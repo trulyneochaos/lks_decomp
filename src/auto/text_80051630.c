@@ -9,3 +9,8 @@ void fn_8005163C(void)
 {
 }
 
+int fn_80051698(void)
+{
+    return 0x1;
+}
+
