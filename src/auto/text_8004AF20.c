@@ -9,6 +9,7 @@ void fn_8004AF20(void)
 }
 
 extern int sprintf(char*, const char*, ...);
+extern int sprintf(char*, const char*, ...);
 int fn_8004AF24(char* buf, void* arg)
 {
     return sprintf(buf, lbl_8045C2BA, arg);
