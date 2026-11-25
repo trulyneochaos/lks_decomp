@@ -5,3 +5,9 @@ int fn_80061B74(void)
 {
     return 0x1;
 }
+
+int fn_80061B7C(void)
+{
+    return 0x1;
+}
+
