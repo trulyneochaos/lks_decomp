@@ -8,6 +8,12 @@ void fn_8004AF20(void)
 {
 }
 
+extern int sprintf(char*, const char*, ...);
+int fn_8004AF24(char* buf, void* arg)
+{
+    return sprintf(buf, lbl_8045C2BA, arg);
+}
+
 void *fn_8004AF38(signed char idx)
 {
     return lbl_80496F20[idx];
