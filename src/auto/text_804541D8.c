@@ -16,3 +16,7 @@ int fn_8045478C(void* p) {
     return *(int*)((char*)p + 0x14);
 }
 
+int fn_80454794(char* p) {
+    return *(int*)(p + 0x18);
+}
+
