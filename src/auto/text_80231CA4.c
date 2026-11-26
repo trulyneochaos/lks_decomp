@@ -5,6 +5,12 @@ int fn_80231CA4(int* p) {
     return p[1];
 }
 
+float fn_80231CAC(int* p) {
+    float a = 0.01745329252f;
+    float b = *(float*)((char*)p[1] + 0xc);
+    return a * b;
+}
+
 float fn_80231CF4(int* p) {
     return *(float*)((char*)p[1] + 0x10);
 }
