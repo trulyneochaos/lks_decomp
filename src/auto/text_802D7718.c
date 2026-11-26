@@ -11,3 +11,9 @@ unsigned char fn_802D7718(void)
 void fn_802D7720(unsigned char a) {
     lbl_80557BB8 = a;
 }
+
+unsigned char fn_802D7728(void)
+{
+    return lbl_80557BB8;
+}
+
