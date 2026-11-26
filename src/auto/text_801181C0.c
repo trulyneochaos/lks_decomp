@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_80118104(void* p);
+void fn_80118104(void* p);
 void fn_801181C8(void) {
 }
 
