@@ -4,3 +4,9 @@
 void fn_800F3F60(void)
 {
 }
+
+unsigned char fn_800F3F64(void* object)
+{
+    return *(unsigned char*)((unsigned char*)object + 0x4);
+}
+
