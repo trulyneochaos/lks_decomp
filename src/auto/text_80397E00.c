@@ -320,10 +320,10 @@ int DVDLowMaskCoverInterrupt(void)
     return 0x1;
 }
 
-extern unsigned long lbl_804F6FE0;
+extern unsigned long lbl_804F6FE0[8];
 unsigned long fn_803B0198(void)
 {
-    return lbl_804F6FE0;
+    return lbl_804F6FE0[0];
 }
 
 int fn_803B05F4(void)
