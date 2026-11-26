@@ -4,3 +4,8 @@
 void fn_80236590(unsigned char* p, unsigned char v) {
     p[8] = v;
 }
+
+void fn_80236598(unsigned char* p, float v) {
+    *(float*)(p + 0x18) = v;
+}
+
