@@ -155,6 +155,11 @@ unsigned long fn_803B659C(void)
     return lbl_805580DC;
 }
 
+extern int lbl_805580E0;
+void fn_803B6FD4(int arg0) {
+    lbl_805580E0 = arg0;
+}
+
 extern unsigned long lbl_80558190;
 unsigned long fn_803B7CDC(void)
 {
