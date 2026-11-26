@@ -22,6 +22,12 @@ void fn_80399B9C(int* p, int v) {
     p[1] = v;
 }
 
+extern unsigned long __OSArenaHi_80557D70;
+unsigned long OSGetMEM1ArenaHi(void)
+{
+    return __OSArenaHi_80557D70;
+}
+
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
 void fn_803A0608(unsigned int* a, unsigned int* b) {
