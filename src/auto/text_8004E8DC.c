@@ -5,3 +5,9 @@ extern void* fn_8007BA14(char* p);
 void* fn_8004E924(char* p) {
     return fn_8007BA14(p + 0x18);
 }
+
+extern void* fn_8007BA5C(char* p);
+void* fn_8004E92C(char* p) {
+    return fn_8007BA5C(p + 0x18);
+}
+
