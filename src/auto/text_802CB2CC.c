@@ -16,6 +16,11 @@ void fn_802CB2EC(void *p, void *q)
     fn_8029EFA4(q, *(void **)((char *)p + 0x4));
 }
 
+void fn_802CB2FC(void* p)
+{
+    fn_8029F028(((void**)p)[2]);
+}
+
 void fn_802CB304(void* p)
 {
     fn_8029F028(((void**)p)[3]);
