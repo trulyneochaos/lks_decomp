@@ -420,6 +420,10 @@ unsigned char fn_8041C38C(void)
     return lbl_805583D9;
 }
 
+void fn_80424398(const char *fmt, ...)
+{
+}
+
 extern unsigned char lbl_805514A0[];
 extern void fn_804249CC(void);
 int fn_8042530C(void *arg0, void *arg1) {
