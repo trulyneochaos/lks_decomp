@@ -122,6 +122,11 @@ double fn_803D4AE4(double x, double *integer) {
     }
 }
 
+int udp_cc_post_stop(void)
+{
+    return -1;
+}
+
 void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
 }
