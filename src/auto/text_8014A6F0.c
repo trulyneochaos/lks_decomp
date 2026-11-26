@@ -29,3 +29,7 @@ void fn_8014A760(void* p) {
     }
 }
 
+void fn_8014A790(void* p) {
+    fn_80152BA0((char*)p + 0x2dc);
+}
+
