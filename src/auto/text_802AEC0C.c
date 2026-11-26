@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern float lbl_8055D58C;
+float fn_80451478(float);
+float fn_802AEC0C(float x) {
+    return fn_80451478(lbl_8055D58C * x);
+}
+
 int fn_802AEC2C(void **handle)
 {
     return *handle != 0;
