@@ -19,3 +19,7 @@ void fn_80096AD4(char* p) {
     *(unsigned char*)(p + 0x3c) = 1;
 }
 
+int fn_80096AF4(char* p) {
+    return *(int*)(p + 0x20);
+}
+
