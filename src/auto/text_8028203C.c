@@ -12,3 +12,10 @@ void fn_80282048(void *self)
 {
     fn_80280528((char *)self + 8);
 }
+
+extern void fn_802805DC(void *self);
+void fn_80282050(void *self)
+{
+    fn_802805DC((char *)self + 8);
+}
+
