@@ -20,3 +20,8 @@ int fn_80454794(char* p) {
     return *(int*)(p + 0x18);
 }
 
+extern int lbl_80558598;
+void* fn_8045479C(void) {
+    return &lbl_80558598;
+}
+
