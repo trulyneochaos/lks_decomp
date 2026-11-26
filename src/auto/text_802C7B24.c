@@ -5,6 +5,10 @@ void fn_802C7B24(unsigned char* p) {
     p[0x42] = 0;
 }
 
+void fn_802C7B38(unsigned char* p, unsigned char v) {
+    p[5] = v;
+}
+
 void fn_802C7B48(unsigned char* p, unsigned char v) {
     p[8] = v;
 }
