@@ -6,3 +6,9 @@ void fn_8018278C(void* self, short v, void* arg)
 {
     fn_800E28C4(self, v, arg);
 }
+
+char* fn_80182794(char* self)
+{
+    return self + 0x32c;
+}
+
