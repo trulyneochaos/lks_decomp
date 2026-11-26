@@ -444,6 +444,11 @@ void fn_803EBFF0(void *self)
     fn_803F473C((char *)self + 8);
 }
 
+int fn_803ED534(void)
+{
+    return 0xb;
+}
+
 int fn_80415720(void)
 {
     return 0x0;
