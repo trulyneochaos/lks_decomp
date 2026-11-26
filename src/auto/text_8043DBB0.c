@@ -16,6 +16,11 @@ void fn_80443208(int *p)
     p[0] = -1;
 }
 
+int fn_80443268(void)
+{
+    return 0xFF;
+}
+
 void fn_80443270(void)
 {
 }
