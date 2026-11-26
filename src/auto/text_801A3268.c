@@ -9,3 +9,9 @@ int fn_801A3268(void)
 void fn_801A3270(void)
 {
 }
+
+int fn_801A3274(void)
+{
+    return 2;
+}
+
