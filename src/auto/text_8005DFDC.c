@@ -13,3 +13,9 @@ void fn_8005DFE4(void* self, void* arg)
     fn_80073A78((char*)self + 0x1f14, arg);
 }
 
+extern void fn_80073C34(void* self, void* arg);
+void fn_8005DFEC(void* self, void* arg)
+{
+    fn_80073C34((char*)self + 0x1f14, arg);
+}
+
