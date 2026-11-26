@@ -5,3 +5,9 @@ void fn_8028B58C(void* p);
 void fn_80289EDC(void* self) {
     fn_8028B58C(*(char**)((char*)self + 4));
 }
+
+void fn_8028B5FC(void* p);
+void fn_80289EE4(void* self) {
+    fn_8028B5FC(*(char**)((char*)self + 4));
+}
+
