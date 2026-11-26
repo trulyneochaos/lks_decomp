@@ -1,2 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern unsigned long lbl_805577B0;
+void fn_80134FFC(void)
+{
+    lbl_805577B0 = 0;
+}
