@@ -448,6 +448,12 @@ void fn_803B5F48(unsigned int* out)
     *out = (unsigned int)&lbl_804F72A0[lbl_8055808C].value;
 }
 
+extern Unk_804F72A0 lbl_804F84A0[3];
+void fn_803B5FB8(unsigned int* out)
+{
+    *out = (unsigned int)&lbl_804F84A0[lbl_80558090].value;
+}
+
 extern unsigned int lbl_805580C0;
 extern unsigned int lbl_805580B4;
 void fn_803B6560(unsigned int* a, unsigned int* b) {
