@@ -5,3 +5,8 @@ int fn_802A5500(void)
 {
     return 0x1;
 }
+
+int fn_802A5508(void) {
+    return 3;
+}
+
