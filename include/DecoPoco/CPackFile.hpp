@@ -5,14 +5,25 @@
 
 class CPackFile
 {
-	private:
-		int PackageType;
-		int Padding1;
-		CPackInfo PackInfo;
 	public:
 		CPackFile();
 		CPackFile(char* FilePointer);
 		virtual ~CPackFile();
+	private:
+		// Padding1 is a class in the original: its inline ctor and dtor are what store 0
+		// into 0x8 before the vptr in the ctors and behind the addic./beq guard in ~CPackFile.
+		class PackPadding
+		{
+			public:
+				PackPadding(int value) { Value = value; }
+				~PackPadding() { Value = 0; }
+				PackPadding& operator=(int value) { Value = value; return *this; }
+				int Value;
+		};
+		int PackageType;
+		PackPadding Padding1;
+		CPackInfo PackInfo;
+	public:
 		void CPackFil1e(const char* filePointer);
 		void DeletePackFile(){};
 		void SetPackPadding();
