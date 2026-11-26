@@ -325,6 +325,13 @@ void fn_803DF1A8(void *self, unsigned short value)
     *(unsigned short *)((char *)self + 0x8) = 0;
 }
 
+void* fn_803DF29C(void* self, void* base)
+{
+    if (base == 0)
+        return *(void**)((char*)self + 0x0);
+    return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
+}
+
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
