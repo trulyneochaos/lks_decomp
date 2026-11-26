@@ -59,6 +59,21 @@ static inline void wrPMC1(register unsigned int v)
     asm { mtspr PMC1, v }
 }
 
+static inline void wrPMC2(register unsigned int v)
+{
+    asm { mtspr PMC2, v }
+}
+
+static inline void wrPMC3(register unsigned int v)
+{
+    asm { mtspr PMC3, v }
+}
+
+static inline void wrPMC4(register unsigned int v)
+{
+    asm { mtspr PMC4, v }
+}
+
 static inline void doSyscall(void)
 {
     asm { sc }
@@ -142,6 +157,21 @@ void PPCMtmmcr1(unsigned int value)
 void PPCMtpmc1(unsigned int value)
 {
     wrPMC1(value);
+}
+
+void PPCMtpmc2(unsigned int value)
+{
+    wrPMC2(value);
+}
+
+void PPCMtpmc3(unsigned int value)
+{
+    wrPMC3(value);
+}
+
+void PPCMtpmc4(unsigned int value)
+{
+    wrPMC4(value);
 }
 
 void OSCreateAlarm(int* p) {
@@ -288,6 +318,12 @@ int DVDLowUnmaskStatusInterrupts(void)
 int DVDLowMaskCoverInterrupt(void)
 {
     return 0x1;
+}
+
+extern unsigned long lbl_804F6FE0;
+unsigned long fn_803B0198(void)
+{
+    return lbl_804F6FE0;
 }
 
 int fn_803B05F4(void)
