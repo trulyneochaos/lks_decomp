@@ -3,6 +3,10 @@
 
 extern void dtor_80068344(void *p);
 extern void fn_800A20D4(void *p);
+int fn_80068A10(void* p) {
+    return *(int*)((char*)p + 0x14);
+}
+
 void fn_80068A44(void* p)
 {
     fn_800A20D4((char*)p - 0x18);
