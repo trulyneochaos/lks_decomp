@@ -6,6 +6,10 @@ void fn_8029ECBC(void* p) {
     fn_8029EC7C((char*)p - 0xd0);
 }
 
+void fn_8029ECC4(void* p) {
+    fn_8029E024((char*)p - 0xd0);
+}
+
 void fn_8029ECD4(void* p) {
     fn_8029EC6C((char*)p - 0xdc);
 }
