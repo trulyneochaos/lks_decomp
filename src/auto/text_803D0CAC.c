@@ -318,6 +318,11 @@ int fn_803E9AB0(void)
     return 2;
 }
 
+int fn_803EAAE8(void)
+{
+    return 0x0;
+}
+
 void fn_803EAF94(const char* fmt) {
     if (lbl_80558380 == 0)
         fn_803EAED8(fmt);
