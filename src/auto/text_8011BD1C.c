@@ -4,3 +4,9 @@
 int fn_8011BD1C(void) {
     return 7;
 }
+
+void fn_8011BBC0(void* p);
+void fn_8011BD24(char* p) {
+    fn_8011BBC0(p - 0xc);
+}
+
