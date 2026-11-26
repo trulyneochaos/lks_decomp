@@ -22,3 +22,8 @@ int fn_802A5540(void) {
     return 5;
 }
 
+int fn_802A5548(void)
+{
+    return 0x4;
+}
+
