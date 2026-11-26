@@ -11,4 +11,13 @@ void fn_8015D634(void* self, int arg, float f) {
     }
     fn_802895B0((char*)self + arg * 0x78 + 0x484, arg, f);
 }
+
+void fn_80289618(void* self, int arg, float f);
+void fn_8015D658(void* self, int arg, float f) {
+    if (f <= lbl_8055AA98) {
+        f = lbl_8055AA7C;
+    }
+    fn_80289618((char*)self + arg * 0x78 + 0x484, arg, f);
+}
+
 #pragma scheduling reset
