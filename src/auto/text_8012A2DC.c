@@ -6,3 +6,10 @@ void fn_8012A2DC(void *object)
 {
     fn_80129B0C((char *)object - 0x10);
 }
+
+extern void fn_80129B08(void *);
+void fn_8012A2E4(void *object)
+{
+    fn_80129B08((char *)object - 0x10);
+}
+
