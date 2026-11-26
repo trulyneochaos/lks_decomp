@@ -85,6 +85,11 @@ void *fn_8044B260(void *p, int flag)
     return p;
 }
 
+void fn_8044B34C(void* p, float v)
+{
+    *(float*)((char*)p + 0x4c) = v;
+}
+
 int fn_8044B35C(char* p) {
     return *(int*)(p + 0x54);
 }
