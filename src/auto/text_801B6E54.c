@@ -12,3 +12,10 @@ float fn_801B6E5C(void)
 {
     return lbl_80555DFC;
 }
+
+extern const float lbl_80555E00;
+float fn_801B6E64(void)
+{
+    return lbl_80555E00;
+}
+
