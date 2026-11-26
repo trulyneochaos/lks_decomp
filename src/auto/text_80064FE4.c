@@ -16,3 +16,9 @@ void fn_80064FE4(void** dest, void** src)
     }
     fn_803209B0(dest, value);
 }
+
+void fn_80065008(unsigned char* self)
+{
+    fn_80084C68(self + 0x90);
+}
+
