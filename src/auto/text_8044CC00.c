@@ -20,3 +20,9 @@ void fn_80453988(void** p) {
 void fn_80453CF0(void** p) {
     *p = lbl_804D6838;
 }
+
+int fn_80454058(void)
+{
+    return 0x0;
+}
+
