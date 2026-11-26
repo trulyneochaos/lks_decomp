@@ -4,7 +4,6 @@
 extern float lbl_8055AA98;
 extern float lbl_8055AA7C;
 void fn_802895B0(void* self, int arg, float f);
-#pragma scheduling off
 void fn_8015D634(void* self, int arg, float f) {
     if (f <= lbl_8055AA98) {
         f = lbl_8055AA7C;
