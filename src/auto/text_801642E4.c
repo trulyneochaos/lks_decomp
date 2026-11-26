@@ -6,4 +6,6 @@ void fn_801642E4(float* dst, const float* src) {
     dst[1] = src[1];
 }
 
+char* fn_801642F8(char* p) { return p + 0x4c; }
+
 char* fn_80164308(char* p) { return p + 0x10; }
