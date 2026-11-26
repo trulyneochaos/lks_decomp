@@ -4,6 +4,13 @@
 extern void fn_80290394(void **);
 extern void fn_80279E34(void *);
 extern void fn_8027A01C(void *, int, void *);
+void fn_80081F1C(void **handle)
+{
+    if (*handle != 0) {
+        fn_80290394(handle);
+    }
+}
+
 int fn_80081F30(void **handle)
 {
     return *handle != 0;
