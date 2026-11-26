@@ -295,6 +295,16 @@ unsigned char fn_803BE7F8(void)
     return lbl_80558211;
 }
 
+extern unsigned int lbl_8055821C;
+unsigned int fn_803BE800(unsigned int value)
+{
+    unsigned int old = lbl_8055821C;
+    int enabled = OSDisableInterrupts();
+    lbl_8055821C = value;
+    OSRestoreInterrupts(enabled);
+    return old;
+}
+
 void fn_803C21D4(unsigned int *object, unsigned int value) {
     object[4] = value;
 }
