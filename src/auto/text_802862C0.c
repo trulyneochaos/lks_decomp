@@ -1,2 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_802862C0(void *object)
+{
+    void (*callback)(int, int, void *) = *(void (**)(int, int, void *))((char *)object + 0x1c);
+
+    if (callback != 0) {
+        callback(0, 0, *(void **)((char *)object + 0x20));
+    }
+}
