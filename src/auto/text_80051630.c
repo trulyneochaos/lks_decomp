@@ -21,6 +21,11 @@ float fn_80051640(void)
     return lbl_80558624;
 }
 
+int fn_80051648(void)
+{
+    return 0x0;
+}
+
 void fn_80051650(void)
 {
 }
