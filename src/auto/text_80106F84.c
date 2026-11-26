@@ -6,6 +6,7 @@ short fn_8006052C(void* p);
 int fn_80060550(void* p);
 void fn_800607FC(void* p);
 void fn_80060784(void* p);
+int fn_800606D8(void* p, short arg);
 short fn_80106F84(void* self) {
     char* p = *(char**)((char*)self + 4);
     if (p == 0) {
