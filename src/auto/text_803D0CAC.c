@@ -480,6 +480,10 @@ int fn_804327EC(void)
     return 0x0;
 }
 
+void fn_804327F4(void* self, int value) {
+    *(int*)((char*)self + 0x1C) = value;
+}
+
 void fn_80432834(int* p, int v) {
     p[1] = v;
 }
