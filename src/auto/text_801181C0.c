@@ -10,3 +10,8 @@ int fn_801181CC(void)
 {
     return 0x1;
 }
+
+void fn_801181D4(char* p, int v) {
+    *(int*)(p + 0x734) = v;
+}
+
