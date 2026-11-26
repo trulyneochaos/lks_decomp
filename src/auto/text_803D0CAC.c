@@ -122,6 +122,12 @@ double fn_803D4AE4(double x, double *integer) {
     }
 }
 
+extern unsigned long lbl_8055830C;
+unsigned long IPCGetBufferLo(void)
+{
+    return lbl_8055830C;
+}
+
 extern char Control_80510200[];
 void fn_803A3084(void *p);
 void fn_803E7378(void)
