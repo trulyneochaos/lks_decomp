@@ -245,6 +245,11 @@ int gdev_cc_close(void)
     return 0x0;
 }
 
+int gdev_cc_shutdown(void)
+{
+    return 0x0;
+}
+
 void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
 }
