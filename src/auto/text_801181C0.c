@@ -79,6 +79,11 @@ void fn_80118250(char* p) {
     fn_80116B98(p - 0xc);
 }
 
+void fn_80115DB8(void* p);
+void fn_80118258(char* p) {
+    fn_80115DB8(p - 0xc);
+}
+
 int fn_80118310(void) {
     return 3;
 }
