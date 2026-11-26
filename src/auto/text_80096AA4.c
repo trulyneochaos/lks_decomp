@@ -15,3 +15,7 @@ void fn_80096AB8(char* p, float* v) {
     *(float*)(p + 0x10) = v[2];
 }
 
+void fn_80096AD4(char* p) {
+    *(unsigned char*)(p + 0x3c) = 1;
+}
+
