@@ -248,6 +248,11 @@ void fn_803EAFDC(const char* fmt) {
         fn_803EAED8(fmt);
 }
 
+void fn_803EAFF4(const char* fmt) {
+    if (lbl_80558380 == 0)
+        fn_803EAED8(fmt);
+}
+
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
