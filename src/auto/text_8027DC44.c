@@ -25,7 +25,6 @@ void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
     case 2:
         v = p->unk_70 + p->unk_74 - v;
         break;
-    case 3:
     default:
         fn_8045BE3C(lbl_8047A544, 0x170, lbl_8047A544 + 0x29e);
         return;
@@ -33,8 +32,7 @@ void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
 
     if (v < p->unk_70) {
         v = p->unk_70;
-    }
-    if (v > p->unk_70 + p->unk_74) {
+    } else if (v > p->unk_70 + p->unk_74) {
         v = p->unk_70 + p->unk_74;
     }
     fn_80454718((char *)p, v, 0);
