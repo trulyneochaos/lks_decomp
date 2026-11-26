@@ -20,3 +20,9 @@ void fn_801AFD28(void)
     fn_802BA184(lbl_804DEBB4);
 }
 
+void fn_802BA248(void *p);
+void fn_801AFD34(void)
+{
+    fn_802BA248(lbl_804DEBB4);
+}
+
