@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_802C7B24(unsigned char* p) {
+    p[0x42] = 0;
+}
+
 void fn_802C7B48(unsigned char* p, unsigned char v) {
     p[8] = v;
 }
