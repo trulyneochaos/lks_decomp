@@ -122,6 +122,12 @@ double fn_803D4AE4(double x, double *integer) {
     }
 }
 
+extern unsigned long lbl_80558310;
+unsigned long IPCGetBufferHi(void)
+{
+    return lbl_80558310;
+}
+
 extern unsigned long lbl_8055830C;
 unsigned long IPCGetBufferLo(void)
 {
