@@ -27,3 +27,8 @@ void fn_80065010(unsigned char* self, void* arg, int index)
     fn_80084AD8(self + 0x90, arg, 0, (short)index);
 }
 
+void fn_80065020(unsigned char* self, void* arg, int index)
+{
+    fn_80084B84(self + 0x90, arg, 0xff, (short)index);
+}
+
