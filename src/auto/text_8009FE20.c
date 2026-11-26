@@ -1,8 +1,22 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_80224F60(void *);
+void fn_8009FE30(char *p) {
+    fn_80224F60(p + 0x2524);
+}
+
 void fn_8009FE58(int* p) {
     p[1] = 0;
+}
+
+int fn_8009FE70(void** p) {
+    typedef int (*Method)(void*);
+    void* object = p[1];
+    if (object != 0) {
+        return (*(Method* volatile*)object)[4](object);
+    }
+    return 0;
 }
 
 void fn_8009FE9C(int* p, int v) {
