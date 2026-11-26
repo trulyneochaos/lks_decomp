@@ -25,6 +25,14 @@ int fn_80137114(void* a, void* p) {
     return fn_8014D080(q);
 }
 
+int fn_80137130(void* a, void* p) {
+    void* q = *(void**)((char*)p + 0x10);
+    if (q == 0) {
+        return 0;
+    }
+    return fn_8014D094(q);
+}
+
 int fn_8013714C(void* a, void* p) {
     int v = *(unsigned short*)((char*)p + 4) & 0xff;
     if (v == 0) {
