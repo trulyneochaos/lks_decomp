@@ -211,6 +211,21 @@ void PPCMtpmc4(unsigned int value)
     wrPMC4(value);
 }
 
+unsigned int PPCMffpscr(void)
+{
+    return rdFPSCR();
+}
+
+void PPCMtfpscr(unsigned int value)
+{
+    wrFPSCR(value);
+}
+
+unsigned int PPCMfhid2(void)
+{
+    return __mfspr(920);
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
@@ -425,6 +440,12 @@ unsigned long fn_803B5800(void)
 void fn_803B5EE8(unsigned int* out)
 {
     *out = (unsigned int)&lbl_804F72A0[lbl_80558090].value;
+}
+
+extern unsigned int lbl_8055808C;
+void fn_803B5F48(unsigned int* out)
+{
+    *out = (unsigned int)&lbl_804F72A0[lbl_8055808C].value;
 }
 
 extern unsigned int lbl_805580C0;
