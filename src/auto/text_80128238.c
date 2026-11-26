@@ -9,6 +9,10 @@ void fn_8012823C(void *p)
 {
 }
 
+void fn_80128240(void *p)
+{
+}
+
 void *fn_80128244(void *p)
 {
     return *(void **)((char *)p + 0xb4);
