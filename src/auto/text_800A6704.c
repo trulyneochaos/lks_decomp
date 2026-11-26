@@ -7,3 +7,9 @@ void fn_800A6704(void)
 {
     lbl_80557688 = 0;
 }
+
+unsigned char fn_800A6710(void)
+{
+    return lbl_80557688;
+}
+
