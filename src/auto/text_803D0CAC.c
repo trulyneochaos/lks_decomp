@@ -257,6 +257,12 @@ int gdev_cc_post_stop(void* arg) {
     return 0;
 }
 
+extern void fn_803DD840(void*);
+int gdev_cc_pre_continue(void* arg) {
+    fn_803DD840(arg);
+    return 0;
+}
+
 int gdev_cc_close(void)
 {
     return 0x0;
