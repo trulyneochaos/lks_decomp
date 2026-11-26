@@ -5,3 +5,9 @@ void *fn_8014A0D8(void *p)
 {
     return (char *)p + 0x364;
 }
+
+void fn_8014A0E8(void *p, unsigned char v)
+{
+    *(unsigned char *)((char *)p + 0x38c) = v;
+}
+
