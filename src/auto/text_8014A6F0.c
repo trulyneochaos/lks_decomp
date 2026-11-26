@@ -51,6 +51,11 @@ void fn_8014A790(void* p) {
     fn_80152BA0((char*)p + 0x2dc);
 }
 
+extern void fn_80152D50(void*);
+void fn_8014A798(void* p) {
+    fn_80152D50((char*)p + 0x2dc);
+}
+
 extern void fn_80152F10(void*);
 void fn_8014A7A0(void* p) {
     fn_80152F10((char*)p + 0x2dc);
