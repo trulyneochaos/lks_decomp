@@ -31,6 +31,15 @@ int fn_8014A728(void* p) {
     return fn_8014E57C(q);
 }
 
+extern short fn_8014E588(void*);
+short fn_8014A744(void* p) {
+    void* q = *(void**)((char*)p + 0x2c);
+    if (q == 0) {
+        return lbl_8055AA38;
+    }
+    return fn_8014E588(q);
+}
+
 void fn_8014A760(void* p) {
     void* q = *(void**)((char*)p + 0x2c);
     if (q != 0) {
