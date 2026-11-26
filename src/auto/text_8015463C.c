@@ -3,3 +3,7 @@
 
 int fn_8007AF64(void*);
 int fn_80154654(void* p) { return fn_8007AF64(*(void**)((char*)p + 0x8c)); }
+
+int fn_800E2760(void*);
+int fn_8015465C(void* p) { return fn_800E2760(*(void**)((char*)p + 0x8c)); }
+
