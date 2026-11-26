@@ -24,3 +24,11 @@ void fn_801BBB1C(Unk801BBB08 *self, float f)
     if (p != 0)
         fn_801BB07C(p, f);
 }
+
+void fn_801BBB38(Unk801BBB08 *self)
+{
+    Unk801BBB08El *p = &self->arr[self->unk0];
+    if (p != 0)
+        fn_801BB07C(p, lbl_8055B9E8);
+}
+
