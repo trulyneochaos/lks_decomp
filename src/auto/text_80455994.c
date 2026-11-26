@@ -5,6 +5,11 @@ extern void fn_80455A90(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern void* fn_80455A3C(void*);
 extern char lbl_804D6A88[];
+void fn_80455AD0(void* p, void* a, void* b) {
+    *(void**)((char*)p + 0x10) = a;
+    *(void**)((char*)p + 0x14) = b;
+}
+
 int fn_80455B70(void)
 {
     return 2;
