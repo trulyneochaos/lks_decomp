@@ -7,3 +7,8 @@ typedef struct {
     unsigned short unk_0x6;
     unsigned char unk_0x8;
 } Unk80082374;
+
+unsigned char fn_8008234C(const unsigned char* data)
+{
+    return *data;
+}
