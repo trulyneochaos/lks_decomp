@@ -5,3 +5,9 @@ void fn_8009E120(float s, float t) {
     *(volatile float*)0xCC008000 = s;
     *(volatile float*)0xCC008000 = t;
 }
+
+void fn_8009E130(float s, float t) {
+    *(volatile float*)0xCC008000 = s;
+    *(volatile float*)0xCC008000 = t;
+}
+
