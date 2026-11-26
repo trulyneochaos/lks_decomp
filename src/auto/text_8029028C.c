@@ -5,3 +5,9 @@ void fn_80289D8C(void* p);
 void fn_8029028C(char* p) {
     fn_80289D8C(p - 0xc);
 }
+
+void dtor_8028CB24(void* p);
+void fn_8029029C(char* p) {
+    dtor_8028CB24(p - 0xc);
+}
+
