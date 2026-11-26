@@ -15,52 +15,48 @@ bool CPackInfo::SetPackFile(char* FilePointer)
 {
 	//Sets the Header Pointer (If the Header is Valid)
 	filePointer = NULL;
-	if(FilePointer == NULL)
+	if(!FilePointer)
 	{
-		//If Pointer is Null, Return False
 		return false;
 	}
 	if(FilePointer[0] != 'P')
 	{
-		//If File Magic is Wrong, Return False
 		return false;
 	}
 	if(FilePointer[1] != 'C')
 	{
-		//If File Magic is Wrong, Return False
 		return false;
 	}
 	if(FilePointer[2] != 'K')
 	{
-		//If File Magic is Wrong, Return False
 		return false;
 	}
 	if(FilePointer[3] != 'F' && FilePointer[3] != 'G')
 	{
-		//If File Magic is Wrong, Return False. Interestingly there are 2 valid headers here.
+		//Interestingly there are 2 valid headers here.
 		return false;
 	}
-	//It has a valid header so it can be the new pointer
 	filePointer = (PackFile*)FilePointer;
 	return true;
 }
 void CPackInfo::SetPackHeader(PackHeaderAccess* File, CPackInfo* Info)
 {
-	//Set File Pointer Pointer to this's pointer
-	PackFile* Pack = Info->filePointer;
 	File->Header = NULL;
-	if(Pack != NULL)
+	if(Info->filePointer != NULL)
 	{
-		//Add instead of normal access so it compiles like the game's
-		File->Header = (PackFileHeader*)((char*)Pack + 0x20);
+		File->Header = (PackFileHeader*)&Info->filePointer->FilePackHeader;
 	}
-	
 }
 
 CPackInfo::PackHeaderAccess::PackHeaderAccess()
 {
 	//Empty Constructor
     Header = NULL;
+}
+CPackInfo::PackHeaderAccess::PackHeaderAccess(char* HeaderPointer)
+{
+	//Constructor with Pointer. Initializes
+    Header = *(PackFileHeader**)HeaderPointer;
 }
 CPackInfo::PackHeaderAccess::PackHeaderAccess(PackFileHeader** HeaderPointer)
 {
