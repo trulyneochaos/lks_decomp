@@ -1,9 +1,7 @@
 #include "DecoPoco\CPackInfo.hpp"
 #include <string.h>
-CPackInfo::CPackInfo()
+CPackInfo::CPackInfo() : filePointer(NULL)
 {
-	//Empty Constructor
-	filePointer = NULL;
 }
 
 CPackInfo::~CPackInfo()
