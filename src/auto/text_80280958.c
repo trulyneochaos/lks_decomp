@@ -12,6 +12,10 @@ void fn_80280978(void* p) {
 void fn_8028097C(void* p) {
 }
 
+unsigned char fn_80280980(void* p) {
+    return *((unsigned char*)p + 0xea);
+}
+
 unsigned char fn_80280988(void* p) {
     return ((unsigned char*)p)[0xe9];
 }
