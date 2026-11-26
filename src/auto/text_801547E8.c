@@ -4,3 +4,8 @@
 int fn_801547E8(char* p) {
     return *(int*)(p + 0x8c);
 }
+
+void fn_801547F0(char* p) {
+    *(int*)(p + 0x20) = 0;
+}
+
