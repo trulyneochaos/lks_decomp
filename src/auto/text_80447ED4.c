@@ -22,6 +22,13 @@ void fn_80449F6C(void *self, unsigned short value)
     *(unsigned short *)((char *)self + 0x8) = 0;
 }
 
+void* fn_8044A060(void* self, void* base)
+{
+    if (base == 0)
+        return *(void**)((char*)self + 0x0);
+    return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
+}
+
 extern void* fn_8044A3D0(void*);
 extern char lbl_804D4668[];
 void* fn_8044A0CC(void** p)
