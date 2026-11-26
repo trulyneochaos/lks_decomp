@@ -11,6 +11,10 @@ void fn_802CAA90(void *self, void *arg) {
     fn_8029EFA4(arg, *(void **)((char *)self + 0x8));
 }
 
+void fn_802CAAA0(void *self, void *arg) {
+    fn_8029EFA4(arg, *(void **)((char *)self + 0xC));
+}
+
 void fn_802CAAC0(void *self, void *arg) {
     fn_8029EFA4(arg, *(void **)((char *)self + 0x14));
 }
