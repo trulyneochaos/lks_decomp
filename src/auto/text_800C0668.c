@@ -8,3 +8,14 @@ typedef struct {
 
 extern UnkState_805576D0 lbl_805576D0;
 extern int lbl_805576D8;
+
+void fn_800C0668(short arg0) {
+    lbl_805576D0.unk4 = 0;
+    lbl_805576D0.unk0 = lbl_805576D0.unk2;
+    lbl_805576D0.unk2 = arg0;
+}
+
+void fn_800C0684(int arg0) {
+    lbl_805576D8 = arg0;
+}
+
