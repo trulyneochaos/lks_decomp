@@ -102,6 +102,11 @@ void PPCMtdec(unsigned int value)
     wrDEC(value);
 }
 
+void fn_80397E38(void)
+{
+    doSyscall();
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
