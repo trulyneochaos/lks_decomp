@@ -126,6 +126,12 @@ unsigned long fn_803B8544(void)
     return lbl_80558180;
 }
 
+extern unsigned long lbl_8055818C;
+unsigned long fn_803B8ACC(void)
+{
+    return lbl_8055818C;
+}
+
 int fn_803C227C(void* p) {
     return *(int*)((char*)p + 0x14);
 }
