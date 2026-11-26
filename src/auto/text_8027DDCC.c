@@ -5,3 +5,9 @@ extern int lbl_805585A0;
 void* fn_8027DDCC(void) {
     return &lbl_805585A0;
 }
+
+int fn_8027DDF4(void)
+{
+    return 0x0;
+}
+
