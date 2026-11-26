@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_80557B20;
+void *fn_8029D430(void *object)
+{
+    return (char *)object + 0x100;
+}
+
 void* fn_8029D448(void) {
     return &lbl_80557B20;
 }
