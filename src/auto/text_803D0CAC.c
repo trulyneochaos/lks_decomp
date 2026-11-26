@@ -131,6 +131,35 @@ double fn_803D4AE4(double x, double *integer) {
     }
 }
 
+double fn_803D4BE0(double x) {
+    double y[2], z = 0.0;
+    int hi = ((int*)&x)[0] & 0x7fffffff;
+    int n;
+    if (hi <= 0x3fe921fb)
+        return fn_803D4014(x, z, 0);
+    if (hi >= 0x7ff00000)
+        return x - x;
+    n = fn_803D2460(x, y) & 3;
+    switch (n) {
+    case 0: return fn_803D4014(y[0], y[1], 1);
+    case 1: return fn_803D27F8(y[0], y[1]);
+    case 2: return -fn_803D4014(y[0], y[1], 1);
+    default: return -fn_803D27F8(y[0], y[1]);
+    }
+}
+
+double fn_803D4CB8(double x) {
+    double y[2], z = 0.0;
+    int hi = ((int*)&x)[0] & 0x7fffffff;
+    int n;
+    if (hi <= 0x3fe921fb)
+        return fn_803D40D4(x, z, 1);
+    if (hi >= 0x7ff00000)
+        return x - x;
+    n = fn_803D2460(x, y);
+    return fn_803D40D4(y[0], y[1], 1 - ((n & 1) << 1));
+}
+
 int udp_cc_post_stop(void)
 {
     return -1;
