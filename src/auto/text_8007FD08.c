@@ -23,3 +23,5 @@ void* fn_8007FD10(char* p) { return p + 0xa8; }
 
 void* fn_8007FD18(char* p) { return p + 0xb8; }
 
+void* fn_8007FD20(char* p) { return p + 0xc8; }
+
