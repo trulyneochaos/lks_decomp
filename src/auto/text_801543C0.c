@@ -7,3 +7,6 @@ int fn_801543F4(void* p) { return fn_8007F5C0(*(void**)((char*)p + 0x8c)); }
 int fn_800E3348(void*);
 int fn_801543FC(void* p) { return fn_800E3348(*(void**)((char*)p + 0x8c)); }
 
+int fn_800E3418(void*);
+int fn_80154404(void* p) { return fn_800E3418(*(void**)((char*)p + 0x8c)); }
+
