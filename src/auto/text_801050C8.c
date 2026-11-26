@@ -13,3 +13,8 @@ typedef struct Unk801050C8Arg {
     unsigned char pad_4[0x4];
     int unk_8;
 } Unk801050C8Arg;
+
+int *fn_80105128(Unk801050C8 *self)
+{
+    return &self->unk_34;
+}
