@@ -20,6 +20,10 @@ unsigned char fn_80280988(void* p) {
     return ((unsigned char*)p)[0xe9];
 }
 
+unsigned char fn_80280990(void* p) {
+    return ((unsigned char*)p)[0xe8];
+}
+
 void fn_80280968(void* p);
 void fn_802809A8(void* p) {
     fn_80280968((char*)p - 0xdc);
