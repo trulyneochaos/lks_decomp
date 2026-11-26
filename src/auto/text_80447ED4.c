@@ -29,6 +29,11 @@ void *fn_8044A108(void *p, int flag)
     return p;
 }
 
+int fn_8044A4DC(void)
+{
+    return 2;
+}
+
 void fn_8044A9A0(void** p) {
     *p = lbl_804D4850;
 }
