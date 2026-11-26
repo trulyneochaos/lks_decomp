@@ -144,6 +144,10 @@ unsigned long IPCGetBufferLo(void)
     return lbl_8055830C;
 }
 
+void fn_803E3E7C(int* arg0, int arg1) {
+    *arg0 = arg1;
+}
+
 void* fn_803E3E84(void* p)
 {
     return *(void**)((char*)p + 0x0);
