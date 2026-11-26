@@ -312,6 +312,14 @@ void fn_803DF134(void* self) {
     fn_803DEADC(*(char**)((char*)self + 4));
 }
 
+void fn_803DF1A8(void *self, unsigned short value)
+{
+    *(unsigned short *)((char *)self + 0xa) = value;
+    *(unsigned int *)((char *)self + 0x0) = 0;
+    *(unsigned int *)((char *)self + 0x4) = 0;
+    *(unsigned short *)((char *)self + 0x8) = 0;
+}
+
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
