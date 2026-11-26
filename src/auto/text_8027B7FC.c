@@ -2,15 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 
-class CObj;
-
 class CVt {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual int v4(int a, int b);
+    virtual int v2(int a, int b);
 };
 
 class CItem {
@@ -28,7 +24,7 @@ extern "C" int fn_8027B7FC(CItem* self, int arg)
     if (self->unk0 == 0) {
         return 0;
     }
-    return self->unk0->v4(self->unkC, arg);
+    return self->unk0->v2(self->unkC, arg);
 }
 
 extern "C" void fn_8027B830(void)
