@@ -32,3 +32,9 @@ int *fn_80105128(Unk801050C8 *self)
 {
     return &self->unk_34;
 }
+
+unsigned short fn_80105130(Unk801050C8 *self)
+{
+    return (unsigned short)(self->unk_3C - self->unk_34);
+}
+
