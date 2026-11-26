@@ -6,3 +6,10 @@ void fn_8005DFDC(void* self, void* arg)
 {
     fn_80073888((char*)self + 0x1f14, arg);
 }
+
+extern void fn_80073A78(void* self, void* arg);
+void fn_8005DFE4(void* self, void* arg)
+{
+    fn_80073A78((char*)self + 0x1f14, arg);
+}
+
