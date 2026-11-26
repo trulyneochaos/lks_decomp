@@ -76,6 +76,10 @@ void OSSetMEM2ArenaLo(int arg0) {
     s_mem2ArenaLo_8055708C = arg0;
 }
 
+void fn_80399FA0(int arg0) {
+    __OSArenaLo_80557088 = arg0;
+}
+
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
 void fn_803A0608(unsigned int* a, unsigned int* b) {
