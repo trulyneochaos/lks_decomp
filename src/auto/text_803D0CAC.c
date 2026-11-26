@@ -172,6 +172,10 @@ void fn_803D4D38(void) {
     fn_803D12B0();
 }
 
+void fn_803D4D3C(void) {
+    fn_803D1520();
+}
+
 extern unsigned long SamplingRate_805582A8;
 void SISetSamplingRate(void* p);
 void fn_803D7DCC(void) {
