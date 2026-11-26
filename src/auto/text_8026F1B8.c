@@ -5,3 +5,9 @@ int fn_8026F1B8(void)
 {
     return 0x1;
 }
+
+int fn_8026F1C0(void)
+{
+    return 0x1;
+}
+
