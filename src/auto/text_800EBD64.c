@@ -29,3 +29,8 @@ void fn_800EBDD4(int* object) {
     object[7] = -1;
 }
 
+extern int fn_80122964(void*);
+int fn_800EBDE0(void* object) {
+    return fn_80122964((char*)object + 0x2C);
+}
+
