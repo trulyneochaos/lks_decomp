@@ -13,3 +13,16 @@ void *fn_80456190(void *p, int flag)
     }
     return p;
 }
+
+extern void fn_8045667C(void *p, int flag);
+void *dtor_80457C74(void *p, int flag)
+{
+    if (p != 0) {
+        fn_8045667C(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+
