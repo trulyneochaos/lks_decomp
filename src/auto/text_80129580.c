@@ -13,3 +13,9 @@ void fn_80129588(void *object)
     fn_8012823C((char *)object - 0x10);
 }
 
+extern void fn_80128238(void *);
+void fn_80129590(void *object)
+{
+    fn_80128238((char *)object - 0x10);
+}
+
