@@ -1,6 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+unsigned int PPCMfmsr(void) {
+    return __mfmsr();
+}
+
+void PPCMtmsr(unsigned int value) {
+    __mtmsr(value);
+}
+
+unsigned int PPCMfhid0(void) {
+    return __mfspr(1008);
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
@@ -15,6 +27,11 @@ extern unsigned int lbl_80557DBC;
 void fn_803A0608(unsigned int* a, unsigned int* b) {
     *a = lbl_80557DB8;
     *b = lbl_80557DBC;
+}
+
+int fn_803AD168(void)
+{
+    return 0x1;
 }
 
 int DVDLowMaskCoverInterrupt(void)
