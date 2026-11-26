@@ -23,3 +23,14 @@ typedef struct {
 } Dst80287F80;
 
 void fn_80287F80(Src80287F80* self, Dst80287F80* dst);
+
+void fn_80287F80(Src80287F80* self, Dst80287F80* dst)
+{
+    dst->unk0 = self->unk64;
+    dst->unk4 = self->unk68;
+    dst->unk8 = self->unk6c;
+    dst->unkc = self->unk70;
+    dst->unk10 = self->unk74;
+    dst->unk14 = self->unk78;
+    dst->unk20 = self->unk60;
+}
