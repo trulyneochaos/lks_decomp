@@ -4,6 +4,7 @@
 extern int fn_803D2460(double, double *);
 extern double fn_803D27F8(double, double);
 extern double fn_803D4014(double, double, int);
+extern double fn_803D40D4(double, double, int);
 extern unsigned char lbl_8054CFA0[];
 extern void fn_80417AC8(void);
 extern int fn_8039AF0C(void *, void *, int, int, void (*)(void), void *);
