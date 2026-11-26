@@ -14,3 +14,11 @@ float fn_800959B4(float x)
     return __fabsf(x);
 }
 
+void fn_800959BC(float* out, float* a, float* b, float t)
+{
+    float r0 = a[0] + t * (b[0] - a[0]);
+    float r1 = a[1] + t * (b[1] - a[1]);
+    out[0] = r0;
+    out[1] = r1;
+}
+
