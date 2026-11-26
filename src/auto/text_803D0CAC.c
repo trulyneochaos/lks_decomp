@@ -437,6 +437,11 @@ int fn_80432708(int* p) {
     return p[3];
 }
 
+int fn_804327EC(void)
+{
+    return 0x0;
+}
+
 void fn_80432834(int* p, int v) {
     p[1] = v;
 }
