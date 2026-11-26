@@ -66,6 +66,9 @@ double fn_803D46D8(double x) {
     }
 }
 
+#pragma dont_inline reset
+#pragma fp_contract on
+
 double fn_803D48F0(double x, int *exp) {
     int hi = ((int *)&x)[0];
     int magnitude = hi & 0x7fffffff;
