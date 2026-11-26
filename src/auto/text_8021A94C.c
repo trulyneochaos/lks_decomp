@@ -7,6 +7,8 @@ typedef struct {
     unsigned short unk_0xa;
 } Unk8021A94C;
 
+void* fn_8021A94C(char* p) { return p + 0x98; }
+
 unsigned short fn_8021A954(Unk8021A94C *self)
 {
     return self->unk_0x8;
