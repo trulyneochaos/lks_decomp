@@ -16,12 +16,15 @@ void fn_80096AA4(char* p) {
 }
 
 void fn_80096AB8(char* p, float* v) {
-    float x = v[0];
-    float y = v[1];
-    float z = v[2];
-    *(float*)(p + 0x8) = x;
-    *(float*)(p + 0xc) = y;
-    *(float*)(p + 0x10) = z;
+    float c;
+    float b;
+    float a;
+    a = v[0];
+    b = v[1];
+    c = v[2];
+    *(volatile float*)(p + 0x8) = a;
+    *(volatile float*)(p + 0xc) = b;
+    *(volatile float*)(p + 0x10) = c;
 }
 
 void fn_80096AD4(char* p) {
