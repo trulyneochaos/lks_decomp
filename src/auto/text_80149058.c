@@ -6,3 +6,10 @@ void fn_80149058(char* self)
 {
     fn_8014D324(*(void**)(self + 0x2c));
 }
+
+extern void fn_8014D564(void*);
+void fn_80149060(char* self)
+{
+    fn_8014D564(*(void**)(self + 0x2c));
+}
+
