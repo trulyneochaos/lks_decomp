@@ -17,6 +17,17 @@ typedef struct {
 
 unsigned char fn_80084C30(unkStruct_84C38* self) { return self->unk18; }
 
+void fn_80084C38(unkStruct_84C38* self)
+{
+    self->unk00 = lbl_80558AE0;
+    self->unk04 = lbl_80558AE0;
+    self->unk08 = lbl_80558AE0;
+    self->unk0C = lbl_80558AE0;
+    self->unk10 = lbl_80558AE4;
+    self->unk14 = 0;
+    self->unk18 = 1;
+}
+
 float fn_80084CA0(void)
 {
     return lbl_80555158;
