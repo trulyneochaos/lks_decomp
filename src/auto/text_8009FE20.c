@@ -11,6 +11,11 @@ void fn_8009FE30(char *p) {
     fn_80224F60(p + 0x2524);
 }
 
+void fn_80224F68(void *);
+void fn_8009FE38(char *p) {
+    fn_80224F68(p + 0x2524);
+}
+
 void fn_8009FE58(int* p) {
     p[1] = 0;
 }
