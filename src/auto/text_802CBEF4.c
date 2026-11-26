@@ -15,6 +15,10 @@ void fn_802CBF14(void *self, void *arg) {
     fn_8029EFA4(arg, *(void **)((char *)self + 0xC));
 }
 
+void fn_802CBF24(void *self, void *arg) {
+    fn_8029EFA4(arg, *(void **)((char *)self + 0x10));
+}
+
 void fn_802CBF34(void *self, void *arg) {
     fn_8029EFA4(arg, *(void **)((char *)self + 0x14));
 }
