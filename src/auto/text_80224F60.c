@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_802B9DF8(void *object);
+void fn_80224F68(void *object, unsigned int value)
+{
+    *(unsigned int *)((unsigned char *)object + 0xC) = value;
+}
+
 void fn_80224F70(void *object)
 {
     fn_802B9DF8((char *)object + 0x154);
