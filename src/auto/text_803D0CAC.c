@@ -175,6 +175,11 @@ int fn_803D9CF4(void)
     return 0x0;
 }
 
+int fn_803D9CFC(void)
+{
+    return 0x0;
+}
+
 int udp_cc_post_stop(void)
 {
     return -1;
