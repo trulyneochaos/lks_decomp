@@ -232,6 +232,15 @@ void fn_804382BC(void) {
     fn_80433214();
 }
 
+extern void* fn_80442E8C(void*);
+extern char lbl_804D3050[];
+void* fn_8043DA4C(void** p)
+{
+    fn_80442E8C(p);
+    *p = lbl_804D3050;
+    return p;
+}
+
 extern void fn_80442FB4(void *p, int flag);
 extern void __dl__FPv(void *p);
 void *fn_8043DA88(void *p, int flag)
