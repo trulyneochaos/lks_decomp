@@ -19,3 +19,10 @@ char* fn_801181DC(char* p) {
     return p + 0x3ec;
 }
 
+void fn_801181E4(char* p, float* out) {
+    float* position = (float*)(p + 0x4cc);
+    out[0] = position[0];
+    out[1] = position[1];
+    out[2] = position[2];
+}
+
