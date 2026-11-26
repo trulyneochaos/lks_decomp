@@ -34,3 +34,10 @@ void fn_80287F80(Src80287F80* self, Dst80287F80* dst)
     dst->unk14 = self->unk78;
     dst->unk20 = self->unk60;
 }
+
+#pragma dont_inline on
+void fn_80287FBC(Src80287F80* self, Dst80287F80* dst)
+{
+    fn_80287F80((Src80287F80*)((unsigned char*)self - 0x54), dst);
+}
+#pragma dont_inline reset
