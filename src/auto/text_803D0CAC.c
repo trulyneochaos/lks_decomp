@@ -9,6 +9,10 @@ extern void fn_80417AC8(void);
 extern int fn_8039AF0C(void *, void *, int, int, void (*)(void), void *);
 extern unsigned char lbl_80558380;
 extern void fn_803EAED8(const char*, ...);
+#pragma fp_contract off
+
+#pragma dont_inline on
+
 extern unsigned int lbl_804C82E8[];
 int fn_803D0CAC(const signed char* left, const signed char* right) {
     unsigned int* ctype = (unsigned int*)lbl_804C82E8[14];
