@@ -9,6 +9,10 @@ void fn_802C7B38(unsigned char* p, unsigned char v) {
     p[5] = v;
 }
 
+void fn_802C7B40(unsigned char* p, unsigned char v) {
+    p[6] = v;
+}
+
 void fn_802C7B48(unsigned char* p, unsigned char v) {
     p[8] = v;
 }
