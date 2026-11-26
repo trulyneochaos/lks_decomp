@@ -15,10 +15,11 @@ int fn_80137114(void* a, void* p) {
     return fn_8014D080(q);
 }
 
-int fn_8013714C(void* p) {
-    if ((*(unsigned short*)((char*)p + 4) & 0xff) == 0) {
+int fn_8013714C(void* a, void* p) {
+    int v = *(unsigned short*)((char*)p + 4) & 0xff;
+    if (v == 0) {
         return 0;
     }
-    return fn_8014ECBC(p);
+    return fn_8014ECBC((void*)v);
 }
 
