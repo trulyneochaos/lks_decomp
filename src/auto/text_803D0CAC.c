@@ -342,6 +342,13 @@ void* fn_803E8E90(void* p)
     return *(void**)((char*)p + 0x0);
 }
 
+void fn_803E9614(unsigned int *p)
+{
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+}
+
 int fn_803E9AB0(void)
 {
     return 2;
