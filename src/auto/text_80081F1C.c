@@ -15,3 +15,12 @@ int fn_80081F30(void **handle)
 {
     return *handle != 0;
 }
+
+void fn_80081F44(void **handle)
+{
+    void *object = *handle;
+    if (object != 0) {
+        fn_80279E34(object);
+    }
+}
+
