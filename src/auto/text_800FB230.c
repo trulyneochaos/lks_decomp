@@ -12,3 +12,9 @@ void fn_800FB238(char *p)
 {
     fn_8007E62C(p + 4);
 }
+
+void fn_800FB240(char *p)
+{
+    fn_8007E62C(p + 4);
+}
+
