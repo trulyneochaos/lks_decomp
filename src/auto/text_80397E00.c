@@ -595,6 +595,10 @@ unsigned long fn_803BC480(void)
     return lbl_805581C8;
 }
 
+void fn_803BC5F4(const char *fmt, ...)
+{
+}
+
 extern unsigned char lbl_80558211;
 unsigned char fn_803BE7F8(void)
 {
