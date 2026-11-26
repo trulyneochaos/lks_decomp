@@ -28,6 +28,11 @@ unsigned char fn_80280990(void* p) {
 void fn_80280998(void* p) {
     fn_80280978((char*)p - 0xd0);
 }
+
+void fn_802809A0(void* p) {
+    fn_80284E4C((char*)p - 0xd0);
+}
+
 #pragma dont_inline reset
 
 void fn_80280968(void* p);
