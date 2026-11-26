@@ -5,3 +5,10 @@ int fn_801CE230(void)
 {
     return 0x1;
 }
+
+extern void fn_804533FC(void *obj, int value);
+void fn_801CE238(void *unused, void *obj)
+{
+    fn_804533FC(obj, 0);
+}
+
