@@ -24,3 +24,8 @@ public:
 };
 
 extern const float lbl_80558B10;
+
+extern "C" void* fn_8008507C(CItem* self)
+{
+    return self->unk1C;
+}
