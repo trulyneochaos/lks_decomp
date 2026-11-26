@@ -13,6 +13,14 @@ void fn_80450418(char *obj)
     fn_8044E958(obj + 0x14);
 }
 
+void fn_804533FC(void *self, unsigned short value)
+{
+    *(unsigned short *)((char *)self + 0xa) = value;
+    *(unsigned int *)((char *)self + 0x0) = 0;
+    *(unsigned int *)((char *)self + 0x4) = 0;
+    *(unsigned short *)((char *)self + 0x8) = 0;
+}
+
 void fn_80453988(void** p) {
     *p = lbl_804D684C;
 }
