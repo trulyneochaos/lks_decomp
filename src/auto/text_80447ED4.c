@@ -4,6 +4,11 @@
 extern char lbl_804D4850[];
 extern void fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
+void fn_80448548(void* p, unsigned long v)
+{
+    *(unsigned long*)((char*)p + 0x48) = v;
+}
+
 void *fn_8044A108(void *p, int flag)
 {
     if (p != 0) {
