@@ -5,3 +5,7 @@ void* fn_80207A64(void* p)
 {
     return *(void**)((char*)p + 0x0);
 }
+
+typedef unsigned char u8;
+int fn_80207AC8(u8* p) { return p[0xe] != 0; }
+
