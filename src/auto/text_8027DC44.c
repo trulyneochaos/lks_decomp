@@ -3,7 +3,9 @@
 typedef struct Unk8027DC44 {
     unsigned char pad_00[0x18];
     int unk_18;
-    unsigned char pad_1C[0x70 - 0x1C];
+    unsigned char pad_1C[0x6C - 0x1C];
+    unsigned char unk_6C;
+    unsigned char pad_6D[0x70 - 0x6D];
     int unk_70;
     int unk_74;
 } Unk8027DC44;
@@ -11,6 +13,33 @@ typedef struct Unk8027DC44 {
 extern char lbl_8047A544[];
 extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
 extern void fn_80454718(char *obj, int pos, int flag);
+void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
+{
+    switch (idx) {
+    case 0:
+        v += p->unk_70;
+        break;
+    case 1:
+        v += p->unk_18;
+        break;
+    case 2:
+        v = p->unk_70 + p->unk_74 - v;
+        break;
+    case 3:
+    default:
+        fn_8045BE3C(lbl_8047A544, 0x170, lbl_8047A544 + 0x29e);
+        return;
+    }
+
+    if (v < p->unk_70) {
+        v = p->unk_70;
+    }
+    if (v > p->unk_70 + p->unk_74) {
+        v = p->unk_70 + p->unk_74;
+    }
+    fn_80454718((char *)p, v, 0);
+}
+
 int fn_8027DCDC(void)
 {
     return 0x20;
