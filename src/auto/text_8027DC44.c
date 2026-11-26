@@ -16,6 +16,11 @@ int fn_8027DCDC(void)
     return 0x20;
 }
 
+int fn_8027DCE4(void)
+{
+    return 0x20;
+}
+
 int fn_8027DCF4(void)
 {
     return 0x1;
