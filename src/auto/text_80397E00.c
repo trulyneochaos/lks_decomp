@@ -39,6 +39,12 @@ unsigned long OSGetArenaHi(void)
     return __OSArenaHi_80557D70;
 }
 
+extern unsigned long __OSArenaLo_80557088;
+unsigned long OSGetMEM1ArenaLo(void)
+{
+    return __OSArenaLo_80557088;
+}
+
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
 void fn_803A0608(unsigned int* a, unsigned int* b) {
