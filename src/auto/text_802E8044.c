@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_802E672C(void* self, void* arg, void* context);
+extern void fn_802E7730(void* self, void* arg, void* context);
+void fn_802E8058(void* self, void* arg, void* context) {
+    fn_802E7730((char*)self - 0x7c, arg, context);
+}
+
 void fn_802E8060(void* self, void* arg, void* context) {
     fn_802E672C((char*)self - 0x7c, arg, context);
 }
