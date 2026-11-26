@@ -247,6 +247,12 @@ void fn_803B6FD4(int arg0) {
     lbl_805580E0 = arg0;
 }
 
+extern unsigned short lbl_805580D4;
+unsigned short fn_803B6FDC(void)
+{
+    return lbl_805580D4;
+}
+
 extern unsigned int lbl_8055811C;
 unsigned int fn_803B76F8(unsigned int value)
 {
