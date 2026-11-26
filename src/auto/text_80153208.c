@@ -4,3 +4,9 @@
 int fn_80153208(void) {
     return 9;
 }
+
+int fn_80153210(void)
+{
+    return 0x0;
+}
+
