@@ -146,6 +146,11 @@ void fn_803E7378(void)
     fn_803A3084(Control_80510200);
 }
 
+void* fn_803E8E90(void* p)
+{
+    return *(void**)((char*)p + 0x0);
+}
+
 int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
 }
