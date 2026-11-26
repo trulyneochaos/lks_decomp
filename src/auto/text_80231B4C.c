@@ -14,7 +14,9 @@ int fn_80231B64(int* p) {
 }
 
 float fn_80231B6C(int* p) {
-    return 0.01745329252f * *(float*)((char*)p[1] + 0xc);
+    float a = 0.01745329252f;
+    float b = *(float*)((char*)p[1] + 0xc);
+    return a * b;
 }
 
 float fn_80231B80(int* p) {
