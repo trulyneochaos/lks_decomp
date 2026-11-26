@@ -22,3 +22,10 @@ int fn_80106FA4(void* self) {
     return fn_80060550(p + 4);
 }
 
+void fn_80106FE4(void* self) {
+    void* p = *(void**)((char*)self + 4);
+    if (p != 0) {
+        fn_800607FC(p);
+    }
+}
+
