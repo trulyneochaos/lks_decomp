@@ -5,3 +5,23 @@ extern int fn_80122928(void*);
 int fn_800EBD64(void* object) {
     return fn_80122928((char*)object + 0x2C);
 }
+
+int fn_800EBD6C(int value) {
+    int result = 0;
+
+    if (value >= 100 && value < 200) {
+        result = 1;
+    } else if (value >= 200 && value < 500) {
+        result = 2;
+    } else if (value >= 500 && value < 600) {
+        result = 3;
+    }
+    return result;
+}
+
+void fn_800EBDBC(int* object) {
+    if (object[7] < 0) {
+        object[7] = 0;
+    }
+}
+
