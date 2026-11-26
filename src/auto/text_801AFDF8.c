@@ -8,6 +8,13 @@ void fn_801AFE18(void)
     fn_802ED1D0(lbl_804DECE4);
 }
 
+extern char lbl_804DECE4[];
+void fn_802ED1E4(void *p);
+void fn_801AFE24(void)
+{
+    fn_802ED1E4(lbl_804DECE4);
+}
+
 void fn_802ED484(void *p);
 void fn_801AFE30(void)
 {
