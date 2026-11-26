@@ -23,6 +23,11 @@ int fn_802AEC40(void **handle)
     return *handle != 0;
 }
 
+extern void fn_80333270(void*, unsigned char);
+void fn_802AEC54(void* object) {
+    fn_80333270(object, 0);
+}
+
 int fn_802AEC5C(void **handle)
 {
     return *handle != 0;
