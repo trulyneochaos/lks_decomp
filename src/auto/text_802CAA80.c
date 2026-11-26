@@ -7,6 +7,10 @@ void fn_802CAA80(void *p, void *q)
     fn_8029EFA4(q, *(void **)((char *)p + 0x4));
 }
 
+void fn_802CAA90(void *self, void *arg) {
+    fn_8029EFA4(arg, *(void **)((char *)self + 0x8));
+}
+
 void fn_802CAAC0(void *self, void *arg) {
     fn_8029EFA4(arg, *(void **)((char *)self + 0x14));
 }
