@@ -12,3 +12,8 @@ unsigned long fn_80327108(void)
     return lbl_80557C50;
 }
 
+unsigned long fn_80327110(void)
+{
+    return lbl_80557C50;
+}
+
