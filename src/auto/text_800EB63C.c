@@ -47,6 +47,11 @@ int fn_800EB688(void)
     return 0x0;
 }
 
+int fn_800EB690(void)
+{
+    return 0x0;
+}
+
 int fn_800EB6A8(void)
 {
     return 0x1;
