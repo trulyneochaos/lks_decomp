@@ -15,3 +15,10 @@ unsigned short fn_80231EEC(Unk8021A94C *self)
 int fn_80231EF4(int* p) {
     return p[1];
 }
+
+float fn_80231EFC(int* p) {
+    float a = 0.01745329252f;
+    float b = *(float*)((char*)p[1] + 0xc);
+    return a * b;
+}
+
