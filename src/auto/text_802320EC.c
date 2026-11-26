@@ -5,3 +5,11 @@ unsigned short fn_802320EC(unsigned char* p)
 {
     return *(unsigned short*)(*(unsigned int*)(p + 4) + 4);
 }
+
+extern unsigned long lbl_80557A30;
+unsigned char* fn_802320F8(unsigned char* p, unsigned int idx)
+{
+    unsigned char* e = *(unsigned char**)(p + 4);
+    return (unsigned char*)(*(unsigned int*)(lbl_80557A30 + 0x164) + ((*(unsigned short*)(e + 2) + idx) << 4));
+}
+
