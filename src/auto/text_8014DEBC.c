@@ -7,5 +7,5 @@ extern int fn_8014DDBC(void* self, short id);
 extern int fn_8014DDD8(void* self, short id);
 #pragma optimize_for_size on
 int fn_8014DEBC(void* self, short id) {
-    return (unsigned int)(fn_8014DDD8(self, id) + 1) >= 1;
+    return fn_8014DDD8(self, id) != -1;
 }
