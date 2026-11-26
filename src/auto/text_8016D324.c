@@ -5,3 +5,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
+
+u16 fn_8016D324(u16 *p)
+{
+    return *p;
+}
