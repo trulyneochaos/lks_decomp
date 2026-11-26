@@ -5,3 +5,10 @@ void fn_8029F028(void* p);
 void fn_802DA748(void* self) {
     fn_8029F028(*(char**)((char*)self + 4));
 }
+
+void fn_8029EFA4(void *a, void *b);
+void fn_802DA750(void *p, void *q)
+{
+    fn_8029EFA4(q, *(void **)((char *)p + 0x4));
+}
+
