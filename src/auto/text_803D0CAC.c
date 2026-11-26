@@ -251,6 +251,12 @@ int gdev_cc_initinterrupts(void* arg) {
     return 0;
 }
 
+extern void fn_803DD83C(void*);
+int gdev_cc_post_stop(void* arg) {
+    fn_803DD83C(arg);
+    return 0;
+}
+
 int gdev_cc_close(void)
 {
     return 0x0;
