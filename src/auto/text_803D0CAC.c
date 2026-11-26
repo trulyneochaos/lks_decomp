@@ -52,20 +52,21 @@ double fn_803D46AC(double x, double y) {
 }
 
 double fn_803D46D8(double x) {
-    double y[2];
-    double zero = 0.0;
-    int hi = ((int *)&x)[0] & 0x7fffffff;
+    double y[2], z = 0.0, r;
+    int hi = ((int*)&x)[0] & 0x7fffffff;
+    int n;
     if (hi <= 0x3fe921fb)
-        return fn_803D27F8(x, zero);
+        return fn_803D27F8(x, z);
     if (hi >= 0x7ff00000)
         return x - x;
-    switch (fn_803D2460(x, y) & 3) {
-    case 0: return fn_803D27F8(y[0], y[1]);
-    case 1: return -fn_803D4014(y[0], y[1], 1);
-    case 2: return -fn_803D27F8(y[0], y[1]);
-    case 3:
-    default: return fn_803D4014(y[0], y[1], 1);
+    n = fn_803D2460(x, y) & 3;
+    switch (n) {
+    case 0: r = fn_803D27F8(y[0], y[1]); break;
+    case 1: r = -fn_803D4014(y[0], y[1], 1); break;
+    case 2: r = -fn_803D27F8(y[0], y[1]); break;
+    default: r = fn_803D4014(y[0], y[1], 1); break;
     }
+    return r;
 }
 
 #pragma dont_inline reset
@@ -225,6 +226,11 @@ void* fn_803E8E90(void* p)
 int fn_803E9AB0(void)
 {
     return 2;
+}
+
+void fn_803EAF94(const char* fmt) {
+    if (lbl_80558380 == 0)
+        fn_803EAED8(fmt);
 }
 
 extern unsigned char lbl_80558390;
