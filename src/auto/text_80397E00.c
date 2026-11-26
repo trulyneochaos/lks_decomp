@@ -91,34 +91,11 @@ static inline void haltLoop(void)
     }
 }
 
-static inline unsigned int rdFPSCR(void)
+static inline unsigned int rdHID2(void)
 {
     register unsigned int v;
-    asm {
-        stwu r1, -0x20(r1)
-        stfd f31, 0x18(r1)
-        mffs f31
-        stfd f31, 0x8(r1)
-        lfd f31, 0x18(r1)
-        lwz v, 0xc(r1)
-        addi r1, r1, 0x20
-    }
+    asm { mfspr v, 920 }
     return v;
-}
-
-static inline void wrFPSCR(register unsigned int v)
-{
-    asm volatile {
-        stwu r1, -0x20(r1)
-        stfd f31, 0x18(r1)
-        li r4, 0
-        stw v, 0xc(r1)
-        stw r4, 0x8(r1)
-        lfd f31, 0x8(r1)
-        mtfsf 0xff, f31
-        lfd f31, 0x18(r1)
-        addi r1, r1, 0x20
-    }
 }
 
 extern unsigned int lbl_80557FE0;
@@ -211,19 +188,37 @@ void PPCMtpmc4(unsigned int value)
     wrPMC4(value);
 }
 
-unsigned int PPCMffpscr(void)
+asm unsigned int PPCMffpscr(void)
 {
-    return rdFPSCR();
+    nofralloc
+    stwu r1, -32(r1)
+    stfd f31, 24(r1)
+    mffs f31
+    stfd f31, 8(r1)
+    lfd f31, 24(r1)
+    lwz r3, 12(r1)
+    addi r1, r1, 32
+    blr
 }
 
-void PPCMtfpscr(unsigned int value)
+asm void PPCMtfpscr(register unsigned int val)
 {
-    wrFPSCR(value);
+    nofralloc
+    stwu r1, -32(r1)
+    stfd f31, 24(r1)
+    li r4, 0
+    stw r3, 12(r1)
+    stw r4, 8(r1)
+    lfd f31, 8(r1)
+    mtfsf 255, f31
+    lfd f31, 24(r1)
+    addi r1, r1, 32
+    blr
 }
 
 unsigned int PPCMfhid2(void)
 {
-    return __mfspr(920);
+    return rdHID2();
 }
 
 void OSCreateAlarm(int* p) {
