@@ -1,2 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void fn_802E672C(void* self, void* arg, void* context);
+void fn_802E8060(void* self, void* arg, void* context) {
+    fn_802E672C((char*)self - 0x7c, arg, context);
+}
