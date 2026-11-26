@@ -3,6 +3,12 @@
 
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
+extern void fn_8044E958(void *obj);
+void fn_80450418(char *obj)
+{
+    fn_8044E958(obj + 0x14);
+}
+
 void fn_80453988(void** p) {
     *p = lbl_804D684C;
 }
