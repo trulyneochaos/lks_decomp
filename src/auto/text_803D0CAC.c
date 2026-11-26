@@ -164,6 +164,10 @@ void fn_803D4D30(void) {
     fn_803D0D54();
 }
 
+void fn_803D4D34(void) {
+    fn_803D1018();
+}
+
 void fn_803D4D38(void) {
     fn_803D12B0();
 }
