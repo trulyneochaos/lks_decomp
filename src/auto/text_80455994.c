@@ -3,6 +3,15 @@
 
 extern void fn_80455A90(void *p, int flag);
 extern void __dl__FPv(void *p);
+extern void* fn_80455A3C(void*);
+extern char lbl_804D6A88[];
+void* fn_80456154(void** p)
+{
+    fn_80455A3C(p);
+    *p = lbl_804D6A88;
+    return p;
+}
+
 void *fn_80456190(void *p, int flag)
 {
     if (p != 0) {
