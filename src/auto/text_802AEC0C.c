@@ -5,3 +5,9 @@ int fn_802AEC2C(void **handle)
 {
     return *handle != 0;
 }
+
+int fn_802AEC40(void **handle)
+{
+    return *handle != 0;
+}
+
