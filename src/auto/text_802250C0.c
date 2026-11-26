@@ -5,3 +5,8 @@ unsigned int fn_802250C8(const unsigned int *words)
 {
     return words[2];
 }
+
+int fn_802250D0(int* p) {
+    return p[3];
+}
+
