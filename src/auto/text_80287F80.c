@@ -40,4 +40,11 @@ void fn_80287FBC(Src80287F80* self, Dst80287F80* dst)
 {
     fn_80287F80((Src80287F80*)((unsigned char*)self - 0x54), dst);
 }
+
+void fn_80287C68(Src80287F80* self, Dst80287F80* dst);
+void fn_80287FC4(Src80287F80* self, Dst80287F80* dst)
+{
+    fn_80287C68((Src80287F80*)((unsigned char*)self - 0x54), dst);
+}
+
 #pragma dont_inline reset
