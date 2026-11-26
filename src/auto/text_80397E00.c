@@ -34,6 +34,11 @@ int fn_803AD168(void)
     return 0x1;
 }
 
+int DVDLowUnmaskStatusInterrupts(void)
+{
+    return 0x1;
+}
+
 int DVDLowMaskCoverInterrupt(void)
 {
     return 0x1;
