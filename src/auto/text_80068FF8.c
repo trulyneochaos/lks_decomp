@@ -5,9 +5,15 @@ typedef struct {
     unsigned char b[4];
 } FourBytes;
 
-void fn_80068FF8(void* dst, void* src)
+extern void* memcpy(void*, const void*, unsigned int);
+void fn_80068FF8(void* dst, const void* src)
 {
-    *(FourBytes*)dst = *(FourBytes*)src;
+    unsigned char* d = (unsigned char*)dst;
+    const unsigned char* s = (const unsigned char*)src;
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+    d[3] = s[3];
 }
 
 void fn_8006901C(void* self, unsigned int val)
