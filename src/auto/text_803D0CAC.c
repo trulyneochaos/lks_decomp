@@ -200,6 +200,13 @@ void fn_80432834(int* p, int v) {
 }
 
 void fn_80434D60(void);
+void fn_80438080(void);
+void fn_80434854(void) {
+    fn_80434D60();
+    fn_80438080();
+}
+
+void fn_80434D60(void);
 void fn_8043C6CC(void);
 void fn_80434878(void) {
     fn_80434D60();
