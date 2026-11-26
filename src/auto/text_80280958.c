@@ -2,9 +2,21 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_802852A0(void* p);
+void fn_80289EC4(void* p);
+void fn_80280958(void* p) {
+    *(int*)((char*)p + 0x108) = 0;
+    fn_80289EC4(p);
+}
+
 void fn_80280964(void* p) {
     fn_802852A0(p);
 }
+
+#pragma dont_inline on
+void fn_80280968(void* p) {
+    (*(void (**)(void))((unsigned int)*(unsigned int**)p + 0x10))();
+}
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_80280978(void* p) {
