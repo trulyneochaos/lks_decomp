@@ -166,6 +166,16 @@ unsigned int fn_803B0FA0(unsigned int value)
     return old;
 }
 
+extern unsigned int lbl_80557FDC;
+unsigned int fn_803B0FE4(unsigned int value)
+{
+    unsigned int old = lbl_80557FDC;
+    int enabled = OSDisableInterrupts();
+    lbl_80557FDC = value;
+    OSRestoreInterrupts(enabled);
+    return old;
+}
+
 extern unsigned long lbl_8055800C;
 unsigned long fn_803B2A48(void)
 {
