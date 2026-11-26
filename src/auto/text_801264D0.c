@@ -22,3 +22,36 @@ typedef struct Unk80126508 {
     unsigned char unk_C;
     unsigned char unk_D;
 } Unk80126508;
+
+extern const float lbl_8055A5D8;
+extern const float lbl_8055A5DC;
+extern const float lbl_8055A5E0;
+extern char lbl_8049ECD8[];
+void fn_801264D0(Unk801264D0 *self)
+{
+    self->unk_00 = lbl_8055A5D8;
+    self->unk_04 = lbl_8055A5D8;
+    self->unk_08 = lbl_8055A5D8;
+    self->unk_14 = lbl_8055A5D8;
+    self->unk_18 = lbl_8055A5D8;
+    self->unk_50 = lbl_8055A5E0;
+    self->unk_54 = lbl_8055A5E0;
+    self->unk_58 = lbl_8055A5E0;
+    self->unk_5C = lbl_8055A5DC;
+    self->unk_60 = lbl_8055A5D8;
+}
+
+void fn_80126508(Unk80126508 *self)
+{
+    self->unk_0 = lbl_8049ECD8;
+    self->unk_4 = 0;
+    self->unk_8 = 0;
+    self->unk_C = 0;
+    self->unk_D = 0;
+}
+
+unsigned char fn_8012652C(Unk80126508 *self)
+{
+    return self->unk_C;
+}
+
