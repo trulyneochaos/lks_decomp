@@ -32,3 +32,9 @@ void fn_80065020(unsigned char* self, void* arg, int index)
     fn_80084B84(self + 0x90, arg, 0xff, (short)index);
 }
 
+extern void fn_80084C30(void*);
+void fn_80065030(unsigned char* self)
+{
+    fn_80084C30(self + 0x90);
+}
+
