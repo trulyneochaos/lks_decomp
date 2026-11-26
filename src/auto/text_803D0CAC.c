@@ -195,6 +195,11 @@ unsigned char fn_8041C38C(void)
     return lbl_805583D9;
 }
 
+unsigned int fn_8042D4FC(const unsigned int *words)
+{
+    return words[2];
+}
+
 int fn_8042D504(void)
 {
     return 0x1;
