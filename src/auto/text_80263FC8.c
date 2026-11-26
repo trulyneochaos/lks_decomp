@@ -13,6 +13,11 @@ void fn_80263FC8(Unk80263FC8 *p, unsigned short v)
     p->unk_5DE = v;
 }
 
+int fn_80263FD0(Unk80263FC8 *p)
+{
+    return p->unk_5E0;
+}
+
 void fn_80263FE8(Unk80263FC8 *p)
 {
     fn_8034616C((char *)p + 0x5D8);
