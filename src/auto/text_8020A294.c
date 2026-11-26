@@ -29,3 +29,7 @@ int fn_8020A2F4(const void* a, const void* b) {
     return *(const unsigned short*)((const char*)a + 0x40) - *(const unsigned short*)((const char*)b + 0x40);
 }
 
+int fn_8020A304(const void* a, const void* b) {
+    return *(const unsigned short*)a - *(const unsigned short*)b;
+}
+
