@@ -4,3 +4,8 @@
 int fn_802D131C(char* p) {
     return *(int*)(p + 0x20);
 }
+
+int fn_802D1324(void* p) {
+    return *(int*)((char*)p + 0x9c);
+}
+
