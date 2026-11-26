@@ -35,6 +35,11 @@ void fn_80399B9C(int* p, int v) {
     p[1] = v;
 }
 
+void fn_80399C30(void* self, unsigned int v)
+{
+    *(unsigned int*)((char*)self + 0x28) = v;
+}
+
 extern unsigned long __OSArenaHi_80557D70;
 unsigned long OSGetMEM1ArenaHi(void)
 {
