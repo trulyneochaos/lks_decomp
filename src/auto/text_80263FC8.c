@@ -27,3 +27,10 @@ void fn_80263FE8(Unk80263FC8 *p)
 {
     fn_8034616C((char *)p + 0x5D8);
 }
+
+extern void fn_80346174(void *p);
+void fn_80263FF0(Unk80263FC8 *p)
+{
+    fn_80346174((char *)p + 0x5D8);
+}
+
