@@ -22,6 +22,11 @@ float fn_80050684(Unk8004B4C4 *self)
     return *(float *)((char *)self + 0x37C);
 }
 
+void *fn_8005068C(Unk8004B4C4 *self)
+{
+    return (char *)self + 0x408;
+}
+
 int fn_80050694(Unk8004B4C4 *self)
 {
     return fn_8014D6AC(self->unk_10);
