@@ -13,3 +13,9 @@ void fn_80289A34(void *self)
     fn_80289924((char *)self - 4);
 }
 
+extern void fn_800800DC(void *self);
+void fn_80289A3C(void *self)
+{
+    fn_800800DC((char *)self - 4);
+}
+
