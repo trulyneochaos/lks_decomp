@@ -13,3 +13,9 @@ float fn_8014F704(void)
     return lbl_8055A99C;
 }
 
+extern const float lbl_8055A9A0;
+float fn_8014F70C(void)
+{
+    return lbl_8055A9A0;
+}
+
