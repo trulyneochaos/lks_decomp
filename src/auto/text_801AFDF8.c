@@ -7,3 +7,10 @@ void fn_801AFE18(void)
 {
     fn_802ED1D0(lbl_804DECE4);
 }
+
+void fn_802ED484(void *p);
+void fn_801AFE30(void)
+{
+    fn_802ED484(lbl_804DECE4);
+}
+
