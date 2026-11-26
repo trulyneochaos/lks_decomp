@@ -8,3 +8,9 @@ typedef struct Unk8004B4C4 {
     unsigned char pad_3C0[0x4C8 - 0x3C0];
     unsigned char unk_4C8;
 } Unk8004B4C4;
+
+extern int fn_8014CF6C(void *);
+int fn_8004B4C4(Unk8004B4C4 *self)
+{
+    return *self->unk_3BC > 0;
+}
