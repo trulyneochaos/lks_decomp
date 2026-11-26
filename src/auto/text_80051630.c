@@ -29,6 +29,10 @@ void fn_80051654(void)
 {
 }
 
+void fn_80051658(void)
+{
+}
+
 int fn_80051698(void)
 {
     return 0x1;
