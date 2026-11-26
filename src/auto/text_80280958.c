@@ -9,6 +9,9 @@ void fn_80280964(void* p) {
 void fn_80280978(void* p) {
 }
 
+void fn_8028097C(void* p) {
+}
+
 void fn_80280968(void* p);
 void fn_802809A8(void* p) {
     fn_80280968((char*)p - 0xdc);
