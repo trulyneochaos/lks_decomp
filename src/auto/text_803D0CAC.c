@@ -225,6 +225,13 @@ void fn_804349C0(void) {
     fn_8043CAD4();
 }
 
+void fn_80399C38(void);
+void fn_80433214(void);
+void fn_804382BC(void) {
+    fn_80399C38();
+    fn_80433214();
+}
+
 extern void fn_80442FB4(void *p, int flag);
 extern void __dl__FPv(void *p);
 void *fn_8043DA88(void *p, int flag)
