@@ -10,6 +10,11 @@ void fn_8011874C(char* p) {
     fn_801185E8(p - 0xc);
 }
 
+void fn_80118690(void* p);
+void fn_80118754(char* p) {
+    fn_80118690(p - 0xc);
+}
+
 int fn_8011875C(void) {
     return 5;
 }
