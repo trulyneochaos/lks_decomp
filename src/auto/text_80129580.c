@@ -6,3 +6,10 @@ void fn_80129580(void *object)
 {
     fn_80128240((char *)object - 0x10);
 }
+
+extern void fn_8012823C(void *);
+void fn_80129588(void *object)
+{
+    fn_8012823C((char *)object - 0x10);
+}
+
