@@ -446,6 +446,11 @@ void fn_80432834(int* p, int v) {
     p[1] = v;
 }
 
+int fn_8043283C(void)
+{
+    return 0x0;
+}
+
 void fn_80434D60(void);
 void fn_80438080(void);
 void fn_80434854(void) {
