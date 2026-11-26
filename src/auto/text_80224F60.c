@@ -19,3 +19,9 @@ void fn_80224F80(void *object)
     fn_802B9F28((char *)object + 0x154);
 }
 
+extern void fn_802B9FE4(void *object);
+void fn_80224F88(void *object)
+{
+    fn_802B9FE4((char *)object + 0x154);
+}
+
