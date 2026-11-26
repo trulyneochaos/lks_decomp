@@ -22,3 +22,22 @@ typedef struct UnkStruct_80099B8C {
 
 extern float lbl_8055912C;
 void fn_80084044(void* p);
+
+void fn_80099B8C(UnkStruct_80099B8C* p) {
+    float f = lbl_8055912C;
+    p->unk34 = 0xFFFF;
+    p->unk3C = 0;
+    p->unk48 = -1;
+    p->unk4C = f;
+    p->unk50 = f;
+    p->unk54 = 1;
+    p->unkC = 1;
+    p->unk1C = 0;
+    p->unk58 = 0;
+    p->unk5C = 0;
+}
+
+void fn_80099BD0(char* p) {
+    fn_80084044(p + 0x10);
+}
+
