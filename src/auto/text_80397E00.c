@@ -1,9 +1,43 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-unsigned int __mfmsr(void);
-void __mtmsr(unsigned int);
-unsigned int __mfspr(int);
+// The original PPCMf/t* functions are written in assembly; these helpers let
+// plain C callers reach the same special registers.
+static inline unsigned int rdMSR(void)
+{
+    register unsigned int v;
+    asm { mfmsr v }
+    return v;
+}
+
+static inline void wrMSR(register unsigned int v)
+{
+    asm { mtmsr v }
+}
+
+static inline unsigned int rdHID0(void)
+{
+    register unsigned int v;
+    asm { mfspr v, HID0 }
+    return v;
+}
+
+static inline void wrHID0(register unsigned int v)
+{
+    asm { mtspr HID0, v }
+}
+
+static inline unsigned int rdL2CR(void)
+{
+    register unsigned int v;
+    asm { mfspr v, L2CR }
+    return v;
+}
+
+static inline void wrL2CR(register unsigned int v)
+{
+    asm { mtspr L2CR, v }
+}
 
 extern unsigned int lbl_80557FE0;
 int OSDisableInterrupts(void);
@@ -28,7 +62,7 @@ unsigned int PPCMfhid0(void)
 
 void fn_80397E18(unsigned int value)
 {
-    __mtspr(1008, value);
+    wrHID0(value);
 }
 
 unsigned int PPCMfl2cr(void)
