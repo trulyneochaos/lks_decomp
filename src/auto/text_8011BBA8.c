@@ -4,3 +4,8 @@
 int fn_8011BBA8(void) {
     return 8;
 }
+
+int fn_8011BBC0(void) {
+    return 3;
+}
+
