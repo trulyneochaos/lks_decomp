@@ -11,6 +11,12 @@ typedef struct Unk8004B4C4 {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8014D6AC(void *);
+extern void fn_8014D614(void *p);
+float fn_8005067C(Unk8004B4C4 *self)
+{
+    return *(float *)((char *)self + 0x378);
+}
+
 int fn_80050694(Unk8004B4C4 *self)
 {
     return fn_8014D6AC(self->unk_10);
