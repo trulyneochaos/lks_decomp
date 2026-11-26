@@ -4,3 +4,11 @@
 void fn_800515D8(void)
 {
 }
+
+void fn_802D8F4C(void *);
+void fn_8004E4EC(void *, int);
+void fn_800515DC(char *p)
+{
+    fn_802D8F4C(p + 4);
+}
+
