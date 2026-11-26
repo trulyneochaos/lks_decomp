@@ -5,3 +5,9 @@ int fn_801536AC(void)
 {
     return 0x0;
 }
+
+int fn_801536B4(void)
+{
+    return 0x0;
+}
+
