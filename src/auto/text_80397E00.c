@@ -26,6 +26,21 @@ unsigned int PPCMfhid0(void)
     return __mfspr(1008);
 }
 
+void fn_80397E18(unsigned int value)
+{
+    __mtspr(1008, value);
+}
+
+unsigned int PPCMfl2cr(void)
+{
+    return __mfspr(1017);
+}
+
+void PPCMtl2cr(unsigned int value)
+{
+    __mtspr(1017, value);
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
@@ -251,6 +266,12 @@ extern unsigned short lbl_805580D4;
 unsigned short fn_803B6FDC(void)
 {
     return lbl_805580D4;
+}
+
+extern unsigned short lbl_805580D2;
+unsigned short fn_803B6FE4(void)
+{
+    return lbl_805580D2;
 }
 
 extern unsigned int lbl_8055811C;
