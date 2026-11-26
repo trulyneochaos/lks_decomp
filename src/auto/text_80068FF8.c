@@ -21,3 +21,12 @@ void* fn_80069024(void* self)
     return (unsigned char*)self + 0x70;
 }
 
+void fn_8006902C(void* self, unsigned char a, unsigned char b, unsigned char c, unsigned char d)
+{
+    unsigned char* p = (unsigned char*)self;
+    p[0x8c] = a;
+    p[0x8d] = b;
+    p[0x8e] = c;
+    p[0x8f] = d;
+}
+
