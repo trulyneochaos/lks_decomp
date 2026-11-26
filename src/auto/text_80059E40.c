@@ -11,3 +11,9 @@ unsigned long fn_80059E4C(void)
 {
     return lbl_80557584;
 }
+
+void *fn_80059E54(char *p)
+{
+    return p + 0x1c;
+}
+
