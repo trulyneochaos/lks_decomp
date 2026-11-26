@@ -10,6 +10,17 @@ void fn_802862C0(void *object)
     }
 }
 
+void fn_802862E4(void *object)
+{
+    void *child = *(void **)((char *)object + 0x10);
+
+    *(void (**)(int, int, void *))((char *)object + 0x1c) = 0;
+    if (child != 0) {
+        void (**vtable)(void *) = *(void (***)(void *))child;
+        vtable[0x48 / sizeof(*vtable)](child);
+    }
+}
+
 void *fn_80286310(void *object)
 {
     return (char *)object + 0x100;
