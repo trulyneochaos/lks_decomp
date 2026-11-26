@@ -5,3 +5,9 @@ void fn_803435A0(void* self, unsigned int val)
 {
     *(unsigned int*)((unsigned char*)self + 0x88) = val;
 }
+
+void fn_803435A8(char *arg, const void *value)
+{
+    fn_8004BDB4(arg + 0x70, value);
+}
+
