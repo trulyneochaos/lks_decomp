@@ -207,3 +207,7 @@ int fn_803C227C(void* p) {
     return *(int*)((char*)p + 0x14);
 }
 
+int fn_803C238C(char* p) {
+    return *(int*)(p + 0x18);
+}
+
