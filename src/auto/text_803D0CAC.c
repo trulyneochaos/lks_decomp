@@ -49,8 +49,6 @@ double fn_803D46AC(double x, double y) {
     return x;
 }
 
-#pragma fp_contract on
-
 double fn_803D46D8(double x) {
     double y[2];
     double zero = 0.0;
