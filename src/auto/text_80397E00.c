@@ -10,6 +10,13 @@ void fn_80399B9C(int* p, int v) {
     p[1] = v;
 }
 
+extern unsigned int lbl_80557DB8;
+extern unsigned int lbl_80557DBC;
+void fn_803A0608(unsigned int* a, unsigned int* b) {
+    *a = lbl_80557DB8;
+    *b = lbl_80557DBC;
+}
+
 int DVDLowMaskCoverInterrupt(void)
 {
     return 0x1;
