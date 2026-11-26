@@ -20,7 +20,7 @@ void fn_80096AD4(char* p) {
 }
 
 int fn_80096AE0(char* p, int v) {
-    return *(int*)(p + 0x20) == v;
+    return v == *(int*)(p + 0x20);
 }
 
 int fn_80096AF4(char* p) {
