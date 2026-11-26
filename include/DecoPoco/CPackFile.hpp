@@ -10,8 +10,9 @@ class CPackFile
 		int Padding1;
 		CPackInfo PackInfo;
 	public:
-		CPackFile():PackageType(0),Padding1(0),PackInfo(){};
-		virtual ~CPackFile(){};
+		CPackFile();
+		CPackFile(char* FilePointer);
+		virtual ~CPackFile();
 		void CPackFil1e(const char* filePointer);
 		void DeletePackFile(){};
 		void SetPackPadding();
