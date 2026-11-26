@@ -28,6 +28,12 @@ unsigned long OSGetMEM1ArenaHi(void)
     return __OSArenaHi_80557D70;
 }
 
+extern unsigned long s_mem2ArenaHi_80557D74;
+unsigned long OSGetMEM2ArenaHi(void)
+{
+    return s_mem2ArenaHi_80557D74;
+}
+
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
 void fn_803A0608(unsigned int* a, unsigned int* b) {
