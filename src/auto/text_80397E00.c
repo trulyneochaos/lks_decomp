@@ -190,6 +190,13 @@ unsigned long fn_803B8ACC(void)
     return lbl_8055818C;
 }
 
+extern void fn_803B8F48(void);
+int fn_803B8B78(void)
+{
+    fn_803B8F48();
+    return 1;
+}
+
 extern unsigned long lbl_805581C8;
 unsigned long fn_803BC480(void)
 {
