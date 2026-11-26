@@ -44,6 +44,11 @@ void fn_80118218(char* p) {
     fn_80346124(p - 0xc);
 }
 
+void fn_80116CDC(void* p);
+void fn_80118220(char* p) {
+    fn_80116CDC(p - 0xc);
+}
+
 int fn_80118310(void) {
     return 3;
 }
