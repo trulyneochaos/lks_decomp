@@ -13,3 +13,12 @@ short fn_80106F84(void* self) {
     }
     return fn_8006052C(p + 4);
 }
+
+int fn_80106FA4(void* self) {
+    char* p = *(char**)((char*)self + 4);
+    if (p == 0) {
+        return 0;
+    }
+    return fn_80060550(p + 4);
+}
+
