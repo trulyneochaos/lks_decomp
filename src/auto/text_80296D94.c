@@ -9,3 +9,7 @@ void fn_80296DCC(void* p) {
     fn_80296D98((char*)p - 0xd0);
 }
 
+void fn_80296DD4(void* p) {
+    fn_80296D94((char*)p - 0xd0);
+}
+
