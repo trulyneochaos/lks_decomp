@@ -13,3 +13,7 @@ unsigned long fn_80198F38(void)
     return lbl_80557800;
 }
 
+void* fn_80198F40(void* p) {
+    return *(void**)((char*)p + 0x10);
+}
+
