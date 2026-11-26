@@ -10,3 +10,8 @@ int fn_8016D544(int* p) {
     return p[3];
 }
 
+int fn_8016D54C(void)
+{
+    return 0x0;
+}
+
