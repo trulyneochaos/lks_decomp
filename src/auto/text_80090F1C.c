@@ -8,3 +8,7 @@ void fn_80090F1C(int* arg0, int arg1) {
 void fn_80090F24(void) {
 }
 
+void fn_80090F28(int* arg0) {
+    arg0[14] = -1;
+}
+
