@@ -4,3 +4,8 @@
 void fn_8020F6B0(int* p, int v) {
     p[1] = v;
 }
+
+void fn_8020F6B8(int* p, int v) {
+    p[2] = v;
+}
+
