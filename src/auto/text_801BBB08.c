@@ -9,3 +9,12 @@ typedef struct Unk801BBB08 {
     unsigned char pad_1[3];
     Unk801BBB08El arr[1];
 } Unk801BBB08;
+
+extern float lbl_8055B9E8;
+extern void fn_801BB07C(void *, float);
+void fn_801BBB1C(Unk801BBB08 *self, float f)
+{
+    Unk801BBB08El *p = &self->arr[self->unk0];
+    if (p != 0)
+        fn_801BB07C(p, f);
+}
