@@ -71,3 +71,8 @@ void fn_8014A7B0(void* p) {
     fn_80153098((char*)p + 0x2dc);
 }
 
+extern void fn_80153170(void*);
+void fn_8014A7B8(void* p) {
+    fn_80153170((char*)p + 0x2dc);
+}
+
