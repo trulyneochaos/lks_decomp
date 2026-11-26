@@ -18,6 +18,11 @@ int fn_80263FD0(Unk80263FC8 *p)
     return p->unk_5E0;
 }
 
+int fn_80263FD8(Unk80263FC8 *p)
+{
+    return p->unk_5DE;
+}
+
 void fn_80263FE8(Unk80263FC8 *p)
 {
     fn_8034616C((char *)p + 0x5D8);
