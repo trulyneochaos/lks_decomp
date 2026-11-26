@@ -6,3 +6,10 @@ void fn_8038845C(char *p)
 {
     fn_80381B90(p + 4);
 }
+
+void fn_80381C98(void *);
+void fn_80388464(char *p)
+{
+    fn_80381C98(p + 4);
+}
+
