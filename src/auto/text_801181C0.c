@@ -30,3 +30,7 @@ int fn_80118200(char* p) {
     return *(int*)(p + 0x4ac);
 }
 
+void fn_80118208(char* p) {
+    fn_80118104(p - 0xc);
+}
+
