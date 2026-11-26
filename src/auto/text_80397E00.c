@@ -91,7 +91,44 @@ static inline void haltLoop(void)
     }
 }
 
+static inline unsigned int rdFPSCR(void)
+{
+    register unsigned int v;
+    asm {
+        stwu r1, -0x20(r1)
+        stfd f31, 0x18(r1)
+        mffs f31
+        stfd f31, 0x8(r1)
+        lfd f31, 0x18(r1)
+        lwz v, 0xc(r1)
+        addi r1, r1, 0x20
+    }
+    return v;
+}
+
+static inline void wrFPSCR(register unsigned int v)
+{
+    asm volatile {
+        stwu r1, -0x20(r1)
+        stfd f31, 0x18(r1)
+        li r4, 0
+        stw v, 0xc(r1)
+        stw r4, 0x8(r1)
+        lfd f31, 0x8(r1)
+        mtfsf 0xff, f31
+        lfd f31, 0x18(r1)
+        addi r1, r1, 0x20
+    }
+}
+
 extern unsigned int lbl_80557FE0;
+extern unsigned int lbl_80558090;
+typedef struct {
+    unsigned char pad0[0x480];
+    unsigned int value;
+    unsigned char pad1[0x17C];
+} Unk_804F72A0;
+extern Unk_804F72A0 lbl_804F72A0[3];
 int OSDisableInterrupts(void);
 void OSRestoreInterrupts(int);
 unsigned int __mfmsr(void);
@@ -383,6 +420,11 @@ extern unsigned long lbl_80558078;
 unsigned long fn_803B5800(void)
 {
     return lbl_80558078;
+}
+
+void fn_803B5EE8(unsigned int* out)
+{
+    *out = (unsigned int)&lbl_804F72A0[lbl_80558090].value;
 }
 
 extern unsigned int lbl_805580C0;
