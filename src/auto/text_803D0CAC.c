@@ -147,6 +147,11 @@ int udp_cc_shutdown(void)
     return -1;
 }
 
+int udp_cc_initialize(void)
+{
+    return -1;
+}
+
 void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
 }
