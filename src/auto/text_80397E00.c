@@ -107,6 +107,11 @@ void fn_80397E38(void)
     doSyscall();
 }
 
+void PPCHalt(void)
+{
+    haltLoop();
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
@@ -344,6 +349,11 @@ extern unsigned short lbl_805580D0;
 unsigned short fn_803B6FEC(void)
 {
     return lbl_805580D0;
+}
+
+void fn_803B700C(unsigned short value)
+{
+    lbl_805580D4 = value;
 }
 
 extern unsigned int lbl_8055811C;
