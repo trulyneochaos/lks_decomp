@@ -11,6 +11,11 @@ void* fn_80442D28(char* p) {
     return fn_8043D68C(p + 0x18);
 }
 
+void fn_80443208(int *p)
+{
+    p[0] = -1;
+}
+
 void fn_80443270(void)
 {
 }
