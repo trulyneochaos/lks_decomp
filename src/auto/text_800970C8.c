@@ -5,3 +5,9 @@ void fn_800970C8(void* p, unsigned long v)
 {
     *(unsigned long*)((char*)p + 0x48) = v;
 }
+
+void fn_800970D0(void* p, float v)
+{
+    *(float*)((char*)p + 0x4c) = v;
+}
+
