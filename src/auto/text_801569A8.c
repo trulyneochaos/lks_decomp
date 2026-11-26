@@ -11,3 +11,8 @@ int fn_801569B0(void)
     return 0x0;
 }
 
+int fn_801569B8(void)
+{
+    return 0x0;
+}
+
