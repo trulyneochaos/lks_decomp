@@ -49,6 +49,11 @@ void fn_80118220(char* p) {
     fn_80116CDC(p - 0xc);
 }
 
+void fn_80116C78(void* p);
+void fn_80118228(char* p) {
+    fn_80116C78(p - 0xc);
+}
+
 void fn_80116988(void* p);
 void fn_80118230(char* p) {
     fn_80116988(p - 0xc);
