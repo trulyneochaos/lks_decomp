@@ -12,6 +12,12 @@ typedef struct Unk801BBB08 {
 
 extern float lbl_8055B9E8;
 extern void fn_801BB07C(void *, float);
+void fn_801BBB08(Unk801BBB08 *self, unsigned char v)
+{
+    if (self->unk0 >= 2) return;
+    self->unk0 = v;
+}
+
 void fn_801BBB1C(Unk801BBB08 *self, float f)
 {
     Unk801BBB08El *p = &self->arr[self->unk0];
