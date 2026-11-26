@@ -6,3 +6,9 @@ void fn_802BE780(void)
 {
     lbl_80557B70 = 0;
 }
+
+unsigned long fn_802BE78C(void)
+{
+    return lbl_80557B70;
+}
+
