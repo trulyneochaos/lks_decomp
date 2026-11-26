@@ -133,6 +133,11 @@ int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
 }
 
+int fn_8042D504(void)
+{
+    return 0x1;
+}
+
 void fn_80432834(int* p, int v) {
     p[1] = v;
 }
