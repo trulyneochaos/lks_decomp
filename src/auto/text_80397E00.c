@@ -1,3 +1,7 @@
+extern unsigned int lbl_805580C0;
+extern unsigned int lbl_805580BC;
+extern unsigned int lbl_805580B8;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -434,6 +438,12 @@ extern unsigned long lbl_80558078;
 unsigned long fn_803B5800(void)
 {
     return lbl_80558078;
+}
+
+void fn_803B5E84(void) {
+    lbl_805580C0 = 0;
+    lbl_805580BC = 0;
+    lbl_805580B8 = 0;
 }
 
 void fn_803B5EE8(unsigned int* out)
