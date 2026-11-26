@@ -31,3 +31,15 @@ int fn_80050694(Unk8004B4C4 *self)
 {
     return fn_8014D6AC(self->unk_10);
 }
+
+void fn_8005069C(Unk8004B4C4 *self, unsigned int index)
+{
+    if (index >= 4) {
+        return;
+    }
+    if (self->unk_10 == 0) {
+        return;
+    }
+    fn_8014D614(self->unk_10);
+}
+
