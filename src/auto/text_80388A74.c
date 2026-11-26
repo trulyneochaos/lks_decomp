@@ -5,3 +5,8 @@ int fn_80388A74(void)
 {
     return 0xFF;
 }
+
+void fn_80388A7C(void)
+{
+}
+
