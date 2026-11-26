@@ -25,3 +25,14 @@ void* fn_8007FD18(char* p) { return p + 0xb8; }
 
 void* fn_8007FD20(char* p) { return p + 0xc8; }
 
+void fn_8007FD28(unkStruct_FD28* self)
+{
+    self->unk0C = 0;
+    self->unk00 = lbl_80498558;
+    self->unk10 = -1;
+    self->unk14 = 0;
+    self->unk18 = lbl_80558A80;
+    self->unk1C = 0;
+    self->unk20 = -1;
+}
+
