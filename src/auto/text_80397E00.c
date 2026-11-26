@@ -43,3 +43,8 @@ int DVDLowMaskCoverInterrupt(void)
 {
     return 0x1;
 }
+
+int fn_803C227C(void* p) {
+    return *(int*)((char*)p + 0x14);
+}
+
