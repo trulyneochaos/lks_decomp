@@ -11,3 +11,9 @@ unsigned short fn_8021A954(Unk8021A94C *self)
 {
     return self->unk_0x8;
 }
+
+unsigned short fn_8021A95C(Unk8021A94C *self)
+{
+    return self->unk_0xa;
+}
+
