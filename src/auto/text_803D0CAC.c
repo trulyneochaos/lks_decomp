@@ -392,6 +392,12 @@ void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
 }
 
+extern void fn_803F473C(void *self);
+void fn_803EBFF0(void *self)
+{
+    fn_803F473C((char *)self + 8);
+}
+
 int fn_80415720(void)
 {
     return 0x0;
