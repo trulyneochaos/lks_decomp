@@ -24,3 +24,11 @@ void fn_80081F44(void **handle)
     }
 }
 
+void fn_80081F58(void **handle, void *arg)
+{
+    void *object = *handle;
+    if (object != 0) {
+        fn_8027A01C(object, 1, arg);
+    }
+}
+
