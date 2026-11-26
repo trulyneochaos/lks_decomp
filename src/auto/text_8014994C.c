@@ -18,10 +18,10 @@ short fn_80149978(void* p, int i) {
     if (*(int*)((char*)p + 0x44) == 0) {
         return lbl_8055AA38;
     }
-    if (i != 0) {
+    if (i) {
         return lbl_8055AA38;
     }
-    return *(short*)((char*)p + 0x38);
+    return *(short*)((char*)p + 0x38 + i * 2);
 }
 
 int fn_801499AC(void* p, int arg) {
