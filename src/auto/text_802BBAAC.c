@@ -8,3 +8,9 @@ void fn_802BBAAC(unsigned int *object, unsigned int value) {
 void fn_802BBAB4(int* p, int v) {
     p[1] = v;
 }
+
+void fn_802BBAC4(void *object, unsigned int value)
+{
+    *(unsigned int *)((unsigned char *)object + 0xC) = value;
+}
+
