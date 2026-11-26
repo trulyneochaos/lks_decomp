@@ -72,7 +72,7 @@ unsigned int PPCMfl2cr(void)
 
 void PPCMtl2cr(unsigned int value)
 {
-    __mtspr(1017, value);
+    wrL2CR(value);
 }
 
 void OSCreateAlarm(int* p) {
