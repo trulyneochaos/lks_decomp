@@ -10,3 +10,8 @@ void fn_8011BD24(char* p) {
     fn_8011BBC0(p - 0xc);
 }
 
+void fn_8011BC68(void* p);
+void fn_8011BD2C(char* p) {
+    fn_8011BC68(p - 0xc);
+}
+
