@@ -9,6 +9,11 @@ int fn_80137330(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 4
 
 int fn_80137344(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 5; }
 
+int fn_801376A0(void)
+{
+    return 0x0;
+}
+
 void fn_801377CC(void* a, void* b) { fn_80136EE0(a, b, lbl_8055A828); }
 
 extern float lbl_8055A82C;
