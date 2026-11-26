@@ -49,23 +49,25 @@ double fn_803D46AC(double x, double y) {
 
 double fn_803D46D8(double x) {
     double y[2];
+    double zero = 0.0;
     int hi = ((int *)&x)[0] & 0x7fffffff;
     if (hi <= 0x3fe921fb)
-        return fn_803D27F8(x, 0.0);
+        return fn_803D27F8(x, zero);
     if (hi >= 0x7ff00000)
         return x - x;
     switch (fn_803D2460(x, y) & 3) {
     case 0: return fn_803D27F8(y[0], y[1]);
     case 1: return -fn_803D4014(y[0], y[1], 1);
     case 2: return -fn_803D27F8(y[0], y[1]);
+    case 3:
     default: return fn_803D4014(y[0], y[1], 1);
     }
 }
 
 double fn_803D48F0(double x, int *exp) {
     int hi = ((int *)&x)[0];
-    int low = ((int *)&x)[1];
     int magnitude = hi & 0x7fffffff;
+    int low = ((int *)&x)[1];
     *exp = 0;
     if (magnitude >= 0x7ff00000 || (magnitude | low) == 0)
         return x;
