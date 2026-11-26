@@ -9,3 +9,9 @@ void fn_802862C0(void *object)
         callback(0, 0, *(void **)((char *)object + 0x20));
     }
 }
+
+void *fn_80286310(void *object)
+{
+    return (char *)object + 0x100;
+}
+
