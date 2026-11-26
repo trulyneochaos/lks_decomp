@@ -40,6 +40,10 @@ void fn_8009FE58(int* p) {
     p[1] = 0;
 }
 
+void fn_8009FE64(int* p) {
+    p[1] = 0;
+}
+
 int fn_8009FE70(void** p) {
     typedef int (*Method)(void*);
     void* object = p[1];
