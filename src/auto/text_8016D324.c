@@ -10,3 +10,12 @@ u16 fn_8016D324(u16 *p)
 {
     return *p;
 }
+
+void fn_8016D32C(u16 *p, u32 value)
+{
+    if (value > 0x64) {
+        value = 0x64;
+    }
+    *p = value;
+}
+
