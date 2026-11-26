@@ -56,6 +56,10 @@ unsigned long OSGetArenaLo(void)
     return __OSArenaLo_80557088;
 }
 
+void OSSetMEM1ArenaHi(int arg0) {
+    __OSArenaHi_80557D70 = arg0;
+}
+
 void OSSetMEM2ArenaHi(int arg0) {
     s_mem2ArenaHi_80557D74 = arg0;
 }
