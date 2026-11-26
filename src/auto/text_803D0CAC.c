@@ -245,6 +245,12 @@ int udp_cc_initialize(void)
     return -1;
 }
 
+extern void fn_803DD5B4(void*);
+int gdev_cc_initinterrupts(void* arg) {
+    fn_803DD5B4(arg);
+    return 0;
+}
+
 int gdev_cc_close(void)
 {
     return 0x0;
