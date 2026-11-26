@@ -132,6 +132,12 @@ void* fn_803DE9FC(void* p) {
     return p;
 }
 
+void fn_803DE2D0(void* p);
+void* fn_803DED88(void* p) {
+    fn_803DE2D0(p);
+    return p;
+}
+
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
