@@ -9,3 +9,9 @@ void fn_8020E7A0(void *object, unsigned int value)
 void fn_8020E7A8(unsigned int *object, unsigned int value) {
     object[4] = value;
 }
+
+void fn_8020E7B0(char *p, unsigned int val)
+{
+    *(unsigned int *)(p + 0x14) = val;
+}
+
