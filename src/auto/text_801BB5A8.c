@@ -6,3 +6,10 @@ unsigned long fn_801BB5A8(void)
 {
     return lbl_80557920;
 }
+
+extern unsigned long lbl_80555E60;
+unsigned long fn_801BB5B0(void)
+{
+    return lbl_80555E60;
+}
+
