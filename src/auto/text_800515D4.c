@@ -16,3 +16,8 @@ void fn_800515DC(char *p)
     fn_802D8F4C(p + 4);
 }
 
+void fn_800515EC(char *p)
+{
+    fn_8004E4EC(p + 4, 0x100);
+}
+
