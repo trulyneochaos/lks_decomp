@@ -7,6 +7,11 @@ void fn_8009FE20(char *p) {
     fn_80224DA4(p + 0x2524);
 }
 
+void fn_80224EE0(void *);
+void fn_8009FE28(char *p) {
+    fn_80224EE0(p + 0x2524);
+}
+
 void fn_8009FE30(char *p) {
     fn_80224F60(p + 0x2524);
 }
