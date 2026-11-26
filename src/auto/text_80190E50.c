@@ -5,9 +5,6 @@ typedef struct {
     int words[2];
 } WordPair;
 
-void fn_80190E50(int* dst, int* src) {
-    int a = src[0];
-    int b = src[1];
-    dst[0] = a;
-    dst[1] = b;
+void fn_80190E50(WordPair* dst, const WordPair* src) {
+    *dst = *src;
 }
