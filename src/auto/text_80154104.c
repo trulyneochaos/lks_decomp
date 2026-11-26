@@ -3,3 +3,6 @@
 
 int fn_8007E774(void*);
 int fn_80154118(void* p) { return fn_8007E774(*(void**)((char*)p + 0x8c)); }
+
+short fn_80154130(void* p) { return *(short*)((char*)p + 0x94); }
+
