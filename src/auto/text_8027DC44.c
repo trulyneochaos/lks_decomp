@@ -18,3 +18,8 @@ int fn_8027DD04(void)
     return 0x1;
 }
 
+int fn_8027DD0C(void)
+{
+    return 0x1;
+}
+
