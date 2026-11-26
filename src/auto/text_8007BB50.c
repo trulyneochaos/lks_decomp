@@ -13,7 +13,7 @@ void fn_8007BB58(void* p, unsigned short f) {
 }
 
 void fn_8007BB68(Unk8007BB50* self, unsigned int f) {
-    self->unk_174 &= ~f;
+    self->unk_174 = self->unk_174 & ~f;
 }
 
 int fn_8007BB78(void* p, unsigned short f) {
