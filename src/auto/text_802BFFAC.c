@@ -7,3 +7,11 @@ void fn_802BFFAC(unsigned int *p)
     p[1] = 0;
     p[2] = 0;
 }
+
+void fn_802BFFC0(int *out, const int *value)
+{
+    out[0] = value[0];
+    out[1] = value[1];
+    out[2] = value[2];
+}
+
