@@ -11,3 +11,8 @@ int fn_80248434(void)
     return 0x1;
 }
 
+int fn_8024843C(void)
+{
+    return 0x1;
+}
+
