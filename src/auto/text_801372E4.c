@@ -29,3 +29,6 @@ void fn_801377F4(void* a, void* b) { fn_80136EE0(a, b, lbl_8055A83C); }
 extern float lbl_8055A840;
 void fn_801377FC(void* a, void* b) { fn_80136EE0(a, b, lbl_8055A840); }
 
+extern float lbl_8055A844;
+void fn_80137804(void* a, void* b) { fn_80136EE0(a, b, lbl_8055A844); }
+
