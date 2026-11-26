@@ -4,3 +4,8 @@
 void fn_801A5024(void* p, int v) {
     *(int*)((char*)p + 0x139c) = v;
 }
+
+void fn_801A502C(void* p, int v) {
+    *(int*)((char*)p + 0x13a0) = v;
+}
+
