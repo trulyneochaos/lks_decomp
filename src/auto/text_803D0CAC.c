@@ -205,6 +205,11 @@ int udp_cc_pre_continue(void)
     return -1;
 }
 
+int udp_cc_peek(void)
+{
+    return 0x0;
+}
+
 int udp_cc_close(void)
 {
     return -1;
