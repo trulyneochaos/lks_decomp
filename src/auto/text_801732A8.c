@@ -5,3 +5,9 @@ int fn_801732A8(void)
 {
     return 0x1;
 }
+
+int fn_801732B0(void)
+{
+    return 0x1;
+}
+
