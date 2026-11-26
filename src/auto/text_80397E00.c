@@ -236,6 +236,16 @@ void fn_803B6FD4(int arg0) {
     lbl_805580E0 = arg0;
 }
 
+extern unsigned int lbl_8055811C;
+unsigned int fn_803B76F8(unsigned int value)
+{
+    unsigned int old = lbl_8055811C;
+    int enabled = OSDisableInterrupts();
+    lbl_8055811C = value;
+    OSRestoreInterrupts(enabled);
+    return old;
+}
+
 extern unsigned long lbl_80558190;
 unsigned long fn_803B7CDC(void)
 {
