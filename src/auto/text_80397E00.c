@@ -1,15 +1,28 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-unsigned int PPCMfmsr(void) {
+unsigned int __mfmsr(void);
+void __mtmsr(unsigned int);
+unsigned int __mfspr(int);
+
+extern unsigned int lbl_80557FE0;
+int OSDisableInterrupts(void);
+void OSRestoreInterrupts(int);
+unsigned int __mfmsr(void);
+void __mtmsr(unsigned int);
+unsigned int __mfspr(int);
+unsigned int PPCMfmsr(void)
+{
     return __mfmsr();
 }
 
-void PPCMtmsr(unsigned int value) {
+void PPCMtmsr(unsigned int value)
+{
     __mtmsr(value);
 }
 
-unsigned int PPCMfhid0(void) {
+unsigned int PPCMfhid0(void)
+{
     return __mfspr(1008);
 }
 
