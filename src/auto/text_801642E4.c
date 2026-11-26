@@ -8,4 +8,6 @@ void fn_801642E4(float* dst, const float* src) {
 
 char* fn_801642F8(char* p) { return p + 0x4c; }
 
+unsigned char fn_80164300(unsigned char* p) { return p[0x3c]; }
+
 char* fn_80164308(char* p) { return p + 0x10; }
