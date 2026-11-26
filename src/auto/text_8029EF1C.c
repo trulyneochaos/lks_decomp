@@ -5,6 +5,10 @@ void* fn_8029EF20(void* p) {
     return *(void**)((char*)p + 0x10);
 }
 
+int fn_8029EF28(int* p) {
+    return p[3];
+}
+
 void fn_8029EF50(void *object, unsigned int value)
 {
     *(unsigned int *)((unsigned char *)object + 0xC) = value;
