@@ -7,7 +7,7 @@ int fn_801370FC(void* a, void* p) {
     return fn_8014D080(*(void**)((char*)p + 0xc));
 }
 
-int fn_80137114(void* p) {
+int fn_80137114(void* a, void* p) {
     void* q = *(void**)((char*)p + 0x10);
     if (q == 0) {
         return 0;
