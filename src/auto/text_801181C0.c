@@ -34,3 +34,7 @@ void fn_80118208(char* p) {
     fn_80118104(p - 0xc);
 }
 
+int fn_80118310(void) {
+    return 3;
+}
+
