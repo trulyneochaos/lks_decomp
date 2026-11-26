@@ -4,3 +4,11 @@ void fn_803A2B6C(void *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_800F7F48(void)
+{
+    if (lbl_80557718 == 0) {
+        return;
+    }
+    fn_803A2B6C(lbl_804DA0B8);
+}
