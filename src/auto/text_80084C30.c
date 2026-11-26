@@ -28,6 +28,8 @@ void fn_80084C38(unkStruct_84C38* self)
     self->unk18 = 1;
 }
 
+void fn_80084C98(float v) { lbl_80555158 = v; }
+
 float fn_80084CA0(void)
 {
     return lbl_80555158;
