@@ -47,7 +47,6 @@ void fn_802809A0(void* p) {
 
 #pragma dont_inline reset
 
-void fn_80280968(void* p);
 void fn_802809A8(void* p) {
     fn_80280968((char*)p - 0xdc);
 }
