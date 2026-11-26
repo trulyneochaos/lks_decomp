@@ -60,3 +60,7 @@ void *fn_8044B260(void *p, int flag)
     return p;
 }
 
+int fn_8044B35C(char* p) {
+    return *(int*)(p + 0x54);
+}
+
