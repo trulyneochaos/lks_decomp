@@ -5,6 +5,11 @@ int fn_8011BBA8(void) {
     return 8;
 }
 
+void fn_8011875C(void* p);
+void fn_8011BBB0(char* p) {
+    fn_8011875C(p - 0xc);
+}
+
 int fn_8011BBC0(void) {
     return 3;
 }
