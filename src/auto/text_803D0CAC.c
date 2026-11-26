@@ -7,6 +7,79 @@ extern double fn_803D4014(double, double, int);
 extern unsigned char lbl_8054CFA0[];
 extern void fn_80417AC8(void);
 extern int fn_8039AF0C(void *, void *, int, int, void (*)(void), void *);
+double fn_803D46D8(double x) {
+    double y[2];
+    int hi = ((int *)&x)[0] & 0x7fffffff;
+    if (hi <= 0x3fe921fb)
+        return fn_803D27F8(x, 0.0);
+    if (hi >= 0x7ff00000)
+        return x - x;
+    switch (fn_803D2460(x, y) & 3) {
+    case 0: return fn_803D27F8(y[0], y[1]);
+    case 1: return -fn_803D4014(y[0], y[1], 1);
+    case 2: return -fn_803D27F8(y[0], y[1]);
+    default: return fn_803D4014(y[0], y[1], 1);
+    }
+}
+
+double fn_803D48F0(double x, int *exp) {
+    int hi = ((int *)&x)[0];
+    int low = ((int *)&x)[1];
+    int magnitude = hi & 0x7fffffff;
+    *exp = 0;
+    if (magnitude >= 0x7ff00000 || (magnitude | low) == 0)
+        return x;
+    if (magnitude < 0x00100000) {
+        x *= 18014398509481984.0;
+        hi = ((int *)&x)[0];
+        magnitude = hi & 0x7fffffff;
+        *exp = -54;
+    }
+    *exp += (magnitude >> 20) - 1022;
+    ((int *)&x)[0] = (hi & 0x800fffff) | 0x3fe00000;
+    return x;
+}
+
+double fn_803D4AE4(double x, double *integer) {
+    int hi = ((int *)&x)[0];
+    unsigned int low = ((unsigned int *)&x)[1];
+    int exponent = ((hi >> 20) & 0x7ff) - 1023;
+    if (exponent < 20) {
+        if (exponent < 0) {
+            ((unsigned int *)integer)[0] = hi & 0x80000000;
+            ((unsigned int *)integer)[1] = 0;
+            return x;
+        } else {
+            int mask = 0x000fffff >> exponent;
+            if (((hi & mask) | low) == 0) {
+                *integer = x;
+                ((unsigned int *)&x)[0] = hi & 0x80000000;
+                ((unsigned int *)&x)[1] = 0;
+                return x;
+            }
+            ((int *)integer)[0] = hi & ~mask;
+            ((unsigned int *)integer)[1] = 0;
+            return x - *integer;
+        }
+    } else if (exponent > 51) {
+        *integer = x;
+        ((unsigned int *)&x)[0] = hi & 0x80000000;
+        ((unsigned int *)&x)[1] = 0;
+        return x;
+    } else {
+        unsigned int mask = 0xffffffffU >> (exponent - 20);
+        if ((low & mask) == 0) {
+            *integer = x;
+            ((unsigned int *)&x)[0] = hi & 0x80000000;
+            ((unsigned int *)&x)[1] = 0;
+            return x;
+        }
+        ((int *)integer)[0] = hi;
+        ((unsigned int *)integer)[1] = low & ~mask;
+        return x - *integer;
+    }
+}
+
 int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
 }
