@@ -8,3 +8,12 @@ void fn_80131CA8(int *value)
     value[2] = 0;
     value[3] = 0;
 }
+
+void fn_80131CC0(int *value)
+{
+    value[0] = 0;
+    value[1] = 0;
+    value[2] = 0;
+    value[3] = 0;
+}
+
