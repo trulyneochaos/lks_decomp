@@ -259,6 +259,10 @@ int fn_804315C0(char* p) {
     return *(int*)(p + 0x20);
 }
 
+int fn_80432708(int* p) {
+    return p[3];
+}
+
 void fn_80432834(int* p, int v) {
     p[1] = v;
 }
