@@ -105,6 +105,12 @@ void fn_803A0608(unsigned int* a, unsigned int* b) {
     *b = lbl_80557DBC;
 }
 
+void OSInitThreadQueue(unsigned int* p)
+{
+    p[1] = 0;
+    p[0] = 0;
+}
+
 void fn_80399C38(void);
 void fn_803A2B6C(void);
 void fn_803A3230(void) {
