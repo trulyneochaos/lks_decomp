@@ -19,3 +19,17 @@ void fn_8016D32C(u16 *p, u32 value)
     *p = value;
 }
 
+#pragma optimize_for_size on
+void *fn_8016D340(u8 *self, u32 value)
+{
+    s32 i;
+
+    for (i = 0; i < 20; i++) {
+        u8 *p = self + i * 0xc;
+        if (value == p[0x690]) {
+            return p + 0x688;
+        }
+    }
+    return 0;
+}
+#pragma optimize_for_size reset
