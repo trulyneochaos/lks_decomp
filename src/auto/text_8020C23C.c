@@ -13,14 +13,14 @@ void* fn_8020C23C(void* self, unsigned int idx)
 
 void* fn_8020C26C(void* self, unsigned int id)
 {
+    unsigned int off;
     char* p = *(char**)((char*)self + 0x30);
     unsigned int i;
-    unsigned int off;
     if (p != 0) {
         for (i = 0, off = 0; i < *(unsigned int*)p; i++, off += 0x20) {
-            char* e = p + off;
-            if (id == *(unsigned int*)(e + 0x10)) {
-                return e + 0x10;
+            unsigned int* e = (unsigned int*)(p + off + 0x10);
+            if (id == *e) {
+                return e;
             }
         }
     }
