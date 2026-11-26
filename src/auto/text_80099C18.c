@@ -5,3 +5,8 @@ char *strcpy(char *dst, const char *src);
 void fn_80099C18(char *self, const char *name) {
     strcpy(self + 0x1c, name);
 }
+
+void fn_80099C20(char *self, short val) {
+    *(short *)(self + 0x34) = val;
+}
+
