@@ -32,9 +32,11 @@ extern "C" void* fn_8008507C(CItem* self)
 
 extern "C" void fn_80085084(CItem* self)
 {
-    if (self->unk18) {
-        self->unk18->v5();
+    // Volatile read: the original re-loads the slot for the call.
+    if (*(CVt* volatile*)&self->unk18 == 0) {
+        return;
     }
+    self->unk18->v5();
 }
 
 extern "C" float fn_800850A8(CItem* self)
