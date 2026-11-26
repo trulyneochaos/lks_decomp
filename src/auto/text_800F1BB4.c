@@ -5,3 +5,9 @@ void fn_800F1BB4(void* object, unsigned int value)
 {
     *(unsigned int*)((unsigned char*)object + 0xCC) = value;
 }
+
+void fn_800F1BBC(void* object, unsigned int value)
+{
+    *(unsigned int*)((unsigned char*)object + 0xD0) = value;
+}
+
