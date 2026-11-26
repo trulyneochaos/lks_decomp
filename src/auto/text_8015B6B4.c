@@ -5,3 +5,9 @@ unsigned char fn_8015B7C4(void* p)
 {
     return *(unsigned char*)((char*)p + 0x7b18);
 }
+
+int fn_8015B7D4(void)
+{
+    return 0x1;
+}
+
