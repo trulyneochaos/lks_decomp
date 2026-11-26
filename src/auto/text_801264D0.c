@@ -43,11 +43,11 @@ void fn_801264D0(Unk801264D0 *self)
 
 void fn_80126508(Unk80126508 *self)
 {
-    self->unk_0 = lbl_8049ECD8;
-    self->unk_4 = 0;
     self->unk_8 = 0;
-    self->unk_C = 0;
+    self->unk_4 = 0;
+    self->unk_0 = lbl_8049ECD8;
     self->unk_D = 0;
+    self->unk_C = 0;
 }
 
 unsigned char fn_8012652C(Unk80126508 *self)
