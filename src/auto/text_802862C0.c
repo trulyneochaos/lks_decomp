@@ -15,3 +15,8 @@ void *fn_80286310(void *object)
     return (char *)object + 0x100;
 }
 
+unsigned char fn_80286320(const void *object)
+{
+    return ((const unsigned char *)object)[0x295];
+}
+
