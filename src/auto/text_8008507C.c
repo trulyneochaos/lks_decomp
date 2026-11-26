@@ -11,7 +11,7 @@ public:
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void v6();
+    virtual float v6();
     virtual void v7();
     virtual float v8();
 };
@@ -29,3 +29,20 @@ extern "C" void* fn_8008507C(CItem* self)
 {
     return self->unk1C;
 }
+
+extern "C" void fn_80085084(CItem* self)
+{
+    if (self->unk18 == 0) {
+        return;
+    }
+    self->unk18->v5();
+}
+
+extern "C" float fn_800850A8(CItem* self)
+{
+    if (self->unk18 == 0) {
+        return lbl_80558B10;
+    }
+    return self->unk18->v8();
+}
+
