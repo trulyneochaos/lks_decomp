@@ -12,3 +12,8 @@ char* fn_80182794(char* self)
     return self + 0x32c;
 }
 
+void fn_8018279C(char* self, unsigned char v)
+{
+    self[0x2f0] = v;
+}
+
