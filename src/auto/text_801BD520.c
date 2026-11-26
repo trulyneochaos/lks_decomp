@@ -3,8 +3,17 @@
 
 extern int lbl_80555744;
 extern int lbl_80555744;
+int fn_801BD520(unsigned int* p) {
+    return *p != 0;
+}
+
 void* fn_801BD530(void) {
     return &lbl_80555744;
+}
+
+void* fn_801BD538(void* p)
+{
+    return *(void**)((char*)p + 0x0);
 }
 
 void* fn_801BD540(char* p) {
