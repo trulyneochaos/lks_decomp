@@ -180,6 +180,10 @@ void fn_803D4D40(void) {
     fn_803D1B04();
 }
 
+void fn_803D4D44(void) {
+    fn_803D1C18();
+}
+
 extern unsigned long SamplingRate_805582A8;
 void SISetSamplingRate(void* p);
 void fn_803D7DCC(void) {
