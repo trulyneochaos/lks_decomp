@@ -107,11 +107,13 @@ void fn_80397E38(void)
     doSyscall();
 }
 
+#pragma push
+#pragma optimization_level 1
 void PPCHalt(void)
 {
     haltLoop();
 }
-
+#pragma pop
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
