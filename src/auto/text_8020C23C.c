@@ -15,14 +15,13 @@ void* fn_8020C26C(void* self, unsigned int id)
 {
     char* p = *(char**)((char*)self + 0x30);
     unsigned int i;
-    unsigned int n;
-    if (p == 0) {
-        return 0;
-    }
-    n = *(unsigned int*)p;
-    for (i = 0; i < n; i++) {
-        if (id == *(unsigned int*)(p + 0x10 + i * 0x20)) {
-            return p + 0x10 + i * 0x20;
+    unsigned int off;
+    if (p != 0) {
+        for (i = 0, off = 0; i < *(unsigned int*)p; i++, off += 0x20) {
+            char* e = p + off;
+            if (id == *(unsigned int*)(e + 0x10)) {
+                return e + 0x10;
+            }
         }
     }
     return 0;
@@ -31,10 +30,10 @@ void* fn_8020C26C(void* self, unsigned int id)
 void* fn_8020C2AC(void* self)
 {
     char* p = *(char**)((char*)self + 0x30);
-    if (p == 0) {
-        return 0;
+    if (p != 0) {
+        return *(void**)p;
     }
-    return *(void**)p;
+    return 0;
 }
 
 int fn_8020C310(void* self)
