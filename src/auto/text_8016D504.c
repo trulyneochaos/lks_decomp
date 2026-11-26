@@ -5,3 +5,8 @@ void fn_8004BDB4(void* p);
 void fn_8016D504(char* p) {
     fn_8004BDB4(p + 0x10);
 }
+
+int fn_8016D544(int* p) {
+    return p[3];
+}
+
