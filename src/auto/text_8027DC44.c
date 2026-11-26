@@ -78,3 +78,8 @@ int fn_8027DD14(Unk8027DC44 *p)
     return p->unk_6C;
 }
 
+int fn_8027DD1C(void)
+{
+    return 0x0;
+}
+
