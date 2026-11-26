@@ -20,3 +20,8 @@ unsigned char fn_8004B4DC(Unk8004B4C4 *self)
     return self->unk_4C8;
 }
 
+int fn_8004B4E4(Unk8004B4C4 *self)
+{
+    return *self->unk_3BC < 24;
+}
+
