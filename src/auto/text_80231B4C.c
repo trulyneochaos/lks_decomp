@@ -12,3 +12,12 @@ int fn_80231B58(int* p) {
 int fn_80231B64(int* p) {
     return p[1];
 }
+
+float fn_80231B6C(int* p) {
+    return 0.01745329252f * *(float*)((char*)p[1] + 0xc);
+}
+
+float fn_80231B80(int* p) {
+    return *(float*)((char*)p[1] + 0x10);
+}
+
