@@ -11,3 +11,6 @@ char* fn_801642F8(char* p) { return p + 0x4c; }
 unsigned char fn_80164300(unsigned char* p) { return p[0x3c]; }
 
 char* fn_80164308(char* p) { return p + 0x10; }
+
+int fn_80164310(unsigned int* p) { return *p == 0; }
+
