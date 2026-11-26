@@ -10,3 +10,8 @@ void fn_804557C4(char *obj)
 int fn_804557CC(void* p) {
     return *(int*)((char*)p + 0x14);
 }
+
+int fn_804557D4(char* p) {
+    return *(int*)(p + 0x18);
+}
+
