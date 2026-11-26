@@ -229,6 +229,10 @@ unsigned int PPCMfhid2(void)
     return rdHID2();
 }
 
+void DBPrintf(const char *fmt, ...)
+{
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
