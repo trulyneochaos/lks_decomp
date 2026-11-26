@@ -21,3 +21,9 @@ void fn_800515EC(char *p)
     fn_8004E4EC(p + 4, 0x100);
 }
 
+void fn_801111F8(void *);
+void fn_800515F8(char *p)
+{
+    fn_801111F8(p + 4);
+}
+
