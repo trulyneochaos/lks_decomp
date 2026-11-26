@@ -215,6 +215,11 @@ void* fn_803E8E90(void* p)
     return *(void**)((char*)p + 0x0);
 }
 
+int fn_803E9AB0(void)
+{
+    return 2;
+}
+
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
