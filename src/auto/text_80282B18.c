@@ -16,6 +16,11 @@ int fn_80282BC0(void)
     return 0x1;
 }
 
+int fn_80282BC8(void)
+{
+    return 0x0;
+}
+
 int fn_80282BE0(void)
 {
     return 0x1;
