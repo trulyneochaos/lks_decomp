@@ -5,3 +5,9 @@ char *fn_8011E738(char *p)
 {
     return p + 0x28c;
 }
+
+void fn_8011E740(char *p)
+{
+    *(unsigned char *)(p + 0x666) = 0xFF;
+}
+
