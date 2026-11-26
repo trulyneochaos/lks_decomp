@@ -19,3 +19,9 @@ void fn_80443208(int *p)
 void fn_80443270(void)
 {
 }
+
+unsigned int fn_80443DE8(void* self)
+{
+    return *(unsigned int*)((char*)self + 0x28);
+}
+
