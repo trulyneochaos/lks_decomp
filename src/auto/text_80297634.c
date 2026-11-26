@@ -7,6 +7,11 @@ void *fn_80297650(void *object)
     return (char *)object + 0x100;
 }
 
+void *fn_80297658(void *object)
+{
+    return (char *)object + 0x100;
+}
+
 void* fn_80297660(void) {
     return &lbl_80557B08;
 }
