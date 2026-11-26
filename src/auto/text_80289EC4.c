@@ -76,3 +76,8 @@ void fn_80289F5C(void* self) {
     fn_8028B170(*(char**)((char*)self + 4));
 }
 
+void fn_8028B30C(void* p);
+void fn_80289F64(void* self) {
+    fn_8028B30C(*(char**)((char*)self + 4));
+}
+
