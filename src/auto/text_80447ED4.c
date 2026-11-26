@@ -9,6 +9,11 @@ void fn_80448548(void* p, unsigned long v)
     *(unsigned long*)((char*)p + 0x48) = v;
 }
 
+int fn_80448550(void* self)
+{
+    return *(int*)((char*)self + 0x48);
+}
+
 extern void* fn_8044A3D0(void*);
 extern char lbl_804D4668[];
 void* fn_8044A0CC(void** p)
