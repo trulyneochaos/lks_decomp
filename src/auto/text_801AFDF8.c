@@ -3,6 +3,12 @@
 
 extern char lbl_804DECE4[];
 void fn_802ED1D0(void *p);
+extern unsigned long lbl_805578E0;
+void fn_801B3BB0(void* p);
+void fn_801AFDF8(void) {
+    fn_801B3BB0((void*)lbl_805578E0);
+}
+
 void fn_801AFE18(void)
 {
     fn_802ED1D0(lbl_804DECE4);
