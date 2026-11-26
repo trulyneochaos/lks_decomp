@@ -21,6 +21,7 @@ class CPackInfo
 			public:
 			PackFileHeader* Header;
 			PackHeaderAccess();
+			PackHeaderAccess(char* HeaderPointer);
 			PackHeaderAccess(PackFileHeader** HeaderPointer);
 			~PackHeaderAccess();
 			void AdvanceHeader();
