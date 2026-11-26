@@ -9,3 +9,7 @@ unsigned short fn_8012D480(char* p) {
     return *(unsigned short*)(p + 0x1c);
 }
 
+unsigned char fn_8012D488(char* p) {
+    return *(unsigned char*)(p + 0x2d);
+}
+
