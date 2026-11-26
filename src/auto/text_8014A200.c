@@ -10,3 +10,6 @@ short fn_8014A210(void* p) { return *(short*)((char*)p + 0x390); }
 
 void fn_8014A294(void* p) { fn_80150D10((char*)p + 0x5c); }
 
+void fn_80150DF0(void* p);
+void fn_8014A29C(void* p) { fn_80150DF0((char*)p + 0x5c); }
+
