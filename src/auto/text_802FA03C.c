@@ -7,13 +7,12 @@ typedef struct {
 
 extern char lbl_80488600[];
 extern int fn_802FA084(void *self, char **entry);
-int fn_802FA03C(void *self, char **entry)
+int fn_802FA03C(void *self, volatile Unk802FA03CIterator *entry)
 {
-    char *copy;
-
-    if (*entry == lbl_80488600) {
+    if (entry->node == lbl_80488600) {
         return 1;
+    } else {
+        Unk802FA03CIterator copy = *entry;
+        return fn_802FA084(self, &copy.node);
     }
-    copy = *entry;
-    return fn_802FA084(self, &copy);
 }
