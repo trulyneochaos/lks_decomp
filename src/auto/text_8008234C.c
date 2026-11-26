@@ -18,7 +18,7 @@ void* fn_80082354(unsigned char* data, unsigned int index)
     if (index >= 64) {
         return 0;
     }
-    return &data[index * 0x28 + 4];
+    return data + index * 0x28 + 4;
 }
 
 void fn_80082374(Unk80082374* data)
