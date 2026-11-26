@@ -1,2 +1,26 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma cplusplus on
+
+// Object at 0x18 whose first word is a vtable.
+class CVt {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual float v8();
+};
+
+class CItem {
+public:
+    unsigned char pad_0x0[0x18];
+    CVt* unk18;
+    void* unk1C;
+};
+
+extern const float lbl_80558B10;
