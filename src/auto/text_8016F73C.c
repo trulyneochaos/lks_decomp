@@ -4,3 +4,8 @@
 int fn_8016F774(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
+
+int fn_8016F798(void) {
+    return 5;
+}
+
