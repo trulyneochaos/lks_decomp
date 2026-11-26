@@ -9,6 +9,12 @@ void fn_8005163C(void)
 {
 }
 
+extern const float lbl_80558624;
+float fn_80051640(void)
+{
+    return lbl_80558624;
+}
+
 int fn_80051698(void)
 {
     return 0x1;
