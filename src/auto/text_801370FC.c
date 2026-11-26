@@ -12,6 +12,11 @@ int fn_80137104(void* a, void* p) {
     return fn_8014D094(*(void**)((char*)p + 0xc));
 }
 
+extern int fn_8014E018(void*);
+int fn_8013710C(void* a, void* p) {
+    return fn_8014E018(*(void**)((char*)p + 0xc));
+}
+
 int fn_80137114(void* a, void* p) {
     void* q = *(void**)((char*)p + 0x10);
     if (q == 0) {
