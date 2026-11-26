@@ -4,3 +4,8 @@
 void fn_800E2D2C(void* self) {
     fn_8007BB68(self, 1);
 }
+
+void fn_800E2D34(void* self) {
+    fn_8007BB58(self, 1);
+}
+
