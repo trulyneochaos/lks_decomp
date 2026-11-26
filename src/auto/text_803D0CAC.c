@@ -480,6 +480,10 @@ int fn_8043283C(void)
     return 0x0;
 }
 
+void fn_80432844(void *self, void *arg) {
+    *(void **)((char *)self + 0x24) = arg;
+}
+
 void fn_80434D60(void);
 void fn_80438080(void);
 void fn_80434854(void) {
