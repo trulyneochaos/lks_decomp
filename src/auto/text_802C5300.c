@@ -6,3 +6,10 @@ void fn_802C5300(void* self, short v, void* arg)
 {
     fn_802C52B4(self, v, arg);
 }
+
+extern void fn_802C52B4(void*, short, void*);
+void fn_802C5308(void* self, short v, void* arg)
+{
+    fn_802C52B4(self, v, arg);
+}
+
