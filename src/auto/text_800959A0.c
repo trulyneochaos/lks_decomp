@@ -8,3 +8,9 @@ void fn_800959A0(float* p, float x, float y, float z, float w)
     p[2] = z;
     p[3] = w;
 }
+
+float fn_800959B4(float x)
+{
+    return __fabsf(x);
+}
+
