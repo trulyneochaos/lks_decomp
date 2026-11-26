@@ -408,6 +408,11 @@ void fn_803B701C(unsigned short value)
     lbl_805580D0 = value;
 }
 
+extern int lbl_80558118;
+void fn_803B7334(void) {
+    lbl_80558118 = 1;
+}
+
 extern unsigned int lbl_8055811C;
 unsigned int fn_803B76F8(unsigned int value)
 {
