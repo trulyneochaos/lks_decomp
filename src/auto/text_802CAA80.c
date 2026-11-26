@@ -22,3 +22,8 @@ void fn_802CAAB0(void *self, void *arg) {
 void fn_802CAAC0(void *self, void *arg) {
     fn_8029EFA4(arg, *(void **)((char *)self + 0x14));
 }
+
+void fn_802CAAD0(void *self, void *arg) {
+    fn_8029EFA4(arg, *(void **)((char *)self + 0x18));
+}
+
