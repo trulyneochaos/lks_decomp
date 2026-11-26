@@ -10,3 +10,9 @@ u8 *fn_8019BDF8(u8 *p)
 {
     return p + 0x35DE4;
 }
+
+u32 fn_8019BE04(u8 *p)
+{
+    return *(u32 *)(p + 0x80);
+}
+
