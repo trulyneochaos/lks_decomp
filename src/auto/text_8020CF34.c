@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned long lbl_80556088;
+void fn_8020CF50(unsigned int* p)
+{
+    p[1] = 0;
+    p[0] = 0;
+}
+
 unsigned long fn_8020CF60(void)
 {
     return lbl_80556088;
