@@ -55,3 +55,8 @@ unsigned char fn_8012652C(Unk80126508 *self)
     return self->unk_C;
 }
 
+void fn_80126534(Unk80126508 *self)
+{
+    self->unk_D |= 1;
+}
+
