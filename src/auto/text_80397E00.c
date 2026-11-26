@@ -67,7 +67,7 @@ void fn_80397E18(unsigned int value)
 
 unsigned int PPCMfl2cr(void)
 {
-    return __mfspr(1017);
+    return rdL2CR();
 }
 
 void PPCMtl2cr(unsigned int value)
