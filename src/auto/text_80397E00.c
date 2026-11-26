@@ -326,6 +326,12 @@ unsigned long fn_803B0198(void)
     return lbl_804F6FE0[0];
 }
 
+extern unsigned long lbl_804F6EE0[8];
+unsigned long DVDLowGetImmBufferReg(void)
+{
+    return lbl_804F6EE0[0];
+}
+
 int fn_803B05F4(void)
 {
     return 0x0;
