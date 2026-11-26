@@ -41,3 +41,8 @@ int fn_80282C18(void)
     return 0x0;
 }
 
+int fn_80282C20(void)
+{
+    return 0x0;
+}
+
