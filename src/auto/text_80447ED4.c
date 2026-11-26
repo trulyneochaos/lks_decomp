@@ -34,6 +34,11 @@ void *fn_8044A108(void *p, int flag)
     return p;
 }
 
+void fn_8044A454(void* p, void* a, void* b) {
+    *(void**)((char*)p + 0x10) = a;
+    *(void**)((char*)p + 0x14) = b;
+}
+
 int fn_8044A4DC(void)
 {
     return 2;
