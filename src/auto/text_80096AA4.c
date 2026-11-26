@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float lbl_80558FCC;
+
+typedef struct Vec3f_ {
+    float x;
+    float y;
+    float z;
+} Vec3f_;
 void fn_80096AA4(char* p) {
     float f = lbl_80558FCC;
     *(float*)(p + 0x24) = f;
@@ -10,9 +16,12 @@ void fn_80096AA4(char* p) {
 }
 
 void fn_80096AB8(char* p, float* v) {
-    *(float*)(p + 0x8) = v[0];
-    *(float*)(p + 0xc) = v[1];
-    *(float*)(p + 0x10) = v[2];
+    float x = v[0];
+    float y = v[1];
+    float z = v[2];
+    *(float*)(p + 0x8) = x;
+    *(float*)(p + 0xc) = y;
+    *(float*)(p + 0x10) = z;
 }
 
 void fn_80096AD4(char* p) {
