@@ -15,13 +15,15 @@ extern void fn_803EAED8(const char*, ...);
 
 extern unsigned int lbl_804C82E8[];
 int fn_803D0CAC(const signed char* left, const signed char* right) {
-    unsigned int* ctype = (unsigned int*)lbl_804C82E8[14];
     signed char a, b;
+    int raw;
     do {
         int c = *left++;
-        a = (c < 0 || c >= 256) ? c : ((const unsigned char*)ctype[4])[c];
+        raw = (c < 0) || (0x100 <= c);
+        a = raw ? c : ((const unsigned char*)((unsigned int*)lbl_804C82E8[14])[4])[c];
         c = *right++;
-        b = (c < 0 || c >= 256) ? c : ((const unsigned char*)ctype[4])[c];
+        raw = (c < 0) || (0x100 <= c);
+        b = raw ? c : ((const unsigned char*)((unsigned int*)lbl_804C82E8[14])[4])[c];
         if (a < b) return -1;
         if (a > b) return 1;
     } while (a != 0);
@@ -29,10 +31,10 @@ int fn_803D0CAC(const signed char* left, const signed char* right) {
 }
 
 double fn_803D4014(double x, double y, int iy) {
-    int high = *(int*)&x;
+    int ix = ((int*)&x)[0] & 0x7fffffff;
     double z, v, r;
-    if ((high & 0x7fffffff) < 0x3e400000 && (int)x == 0) {
-        return x;
+    if (ix < 0x3e400000) {
+        if ((int)x == 0) return x;
     }
     z = x * x;
     v = z * x;
