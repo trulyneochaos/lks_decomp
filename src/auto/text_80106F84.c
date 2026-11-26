@@ -23,6 +23,15 @@ int fn_80106FA4(void* self) {
     return fn_80060550(p + 4);
 }
 
+short fn_8006061C(void* p);
+short fn_80106FC4(void* self) {
+    char* p = *(char**)((char*)self + 4);
+    if (p == 0) {
+        return lbl_8055AA38;
+    }
+    return fn_8006061C(p + 4);
+}
+
 void fn_80106FE4(void* self) {
     void* p = *(void**)((char*)self + 4);
     if (p != 0) {
