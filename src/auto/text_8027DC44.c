@@ -8,6 +8,14 @@ typedef struct Unk8027DC44 {
     int unk_74;
 } Unk8027DC44;
 
+extern char lbl_8047A544[];
+extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void fn_80454718(char *obj, int pos, int flag);
+int fn_8027DCDC(void)
+{
+    return 0x20;
+}
+
 int fn_8027DCF4(void)
 {
     return 0x1;
