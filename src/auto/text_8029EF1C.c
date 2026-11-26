@@ -4,3 +4,8 @@
 void* fn_8029EF20(void* p) {
     return *(void**)((char*)p + 0x10);
 }
+
+void fn_8029EF58(unsigned int *object, unsigned int value) {
+    object[4] = value;
+}
+
