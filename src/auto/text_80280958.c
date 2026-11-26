@@ -6,6 +6,7 @@ void fn_80280964(void* p) {
     fn_802852A0(p);
 }
 
+#pragma dont_inline on
 void fn_80280978(void* p) {
 }
 
@@ -23,6 +24,11 @@ unsigned char fn_80280988(void* p) {
 unsigned char fn_80280990(void* p) {
     return ((unsigned char*)p)[0xe8];
 }
+
+void fn_80280998(void* p) {
+    fn_80280978((char*)p - 0xd0);
+}
+#pragma dont_inline reset
 
 void fn_80280968(void* p);
 void fn_802809A8(void* p) {
