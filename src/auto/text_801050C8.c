@@ -14,6 +14,20 @@ typedef struct Unk801050C8Arg {
     int unk_8;
 } Unk801050C8Arg;
 
+int fn_801050C8(Unk801050C8 *self, Unk801050C8Arg *arg)
+{
+    if (arg->unk_0 < self->unk_34) {
+        return 0;
+    }
+    if (self->unk_3C <= arg->unk_0) {
+        return 0;
+    }
+    if (arg->unk_8 < self->unk_38) {
+        return 0;
+    }
+    return self->unk_40 > arg->unk_8;
+}
+
 int *fn_80105128(Unk801050C8 *self)
 {
     return &self->unk_34;
