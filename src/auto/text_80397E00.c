@@ -63,6 +63,12 @@ void fn_803A0608(unsigned int* a, unsigned int* b) {
     *b = lbl_80557DBC;
 }
 
+extern unsigned long IpcBufferLo_805570C8;
+unsigned long fn_803A395C(void)
+{
+    return IpcBufferLo_805570C8;
+}
+
 int fn_803AD168(void)
 {
     return 0x1;
