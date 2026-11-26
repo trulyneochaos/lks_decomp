@@ -404,6 +404,11 @@ int fn_80425E80(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80425DBC, lbl_805514A0 + 0x1000);
 }
 
+int fn_80429394(void)
+{
+    return 0x0;
+}
+
 unsigned int fn_8042D4FC(const unsigned int *words)
 {
     return words[2];
