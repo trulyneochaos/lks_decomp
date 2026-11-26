@@ -1,7 +1,9 @@
 #include "DecoPoco\CPackInfo.hpp"
 #include <string.h>
-CPackInfo::CPackInfo() : filePointer(NULL)
+CPackInfo::CPackInfo()
 {
+	//Empty Constructor
+	filePointer = NULL;
 }
 
 CPackInfo::~CPackInfo()
@@ -13,19 +15,7 @@ bool CPackInfo::SetPackFile(char* FilePointer)
 {
 	//Sets the Header Pointer (If the Header is Valid)
 	filePointer = NULL;
-	if(!FilePointer)
-	{
-		return false;
-	}
-	if(FilePointer[0] != 'P')
-	{
-		return false;
-	}
-	if(FilePointer[1] != 'C')
-	{
-		return false;
-	}
-	if(FilePointer[2] != 'K')
+	if(FilePointer == NULL || FilePointer[0] != 'P' || FilePointer[1] != 'C' || FilePointer[2] != 'K')
 	{
 		return false;
 	}
@@ -39,11 +29,13 @@ bool CPackInfo::SetPackFile(char* FilePointer)
 }
 void CPackInfo::SetPackHeader(PackHeaderAccess* File, CPackInfo* Info)
 {
+	PackFile* Pack = Info->filePointer;
 	File->Header = NULL;
-	if(Info->filePointer != NULL)
+	if(Pack == NULL)
 	{
-		File->Header = (PackFileHeader*)&Info->filePointer->FilePackHeader;
+		return;
 	}
+	File->Header = (PackFileHeader*)((char*)Pack + 0x20);
 }
 
 CPackInfo::PackHeaderAccess::PackHeaderAccess()
