@@ -5,3 +5,9 @@ char *fn_80381B90(char *dst, const char *src);
 void fn_803893BC(char *self, const char *name) {
     fn_80381B90(self + 0x1c, name);
 }
+
+char *fn_80381C98(char *dst, const char *src);
+void fn_803893C4(char *self, const char *name) {
+    fn_80381C98(self + 0x1c, name);
+}
+
