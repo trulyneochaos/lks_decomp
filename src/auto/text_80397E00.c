@@ -111,6 +111,13 @@ unsigned long fn_803A395C(void)
     return IpcBufferLo_805570C8;
 }
 
+extern void fn_803ACCEC(void);
+int fn_803A82A4(void)
+{
+    fn_803ACCEC();
+    return 1;
+}
+
 extern int lbl_80557EC0;
 void fn_803ACDD8(int arg0) {
     lbl_80557EC0 = arg0;
