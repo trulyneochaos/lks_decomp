@@ -235,6 +235,12 @@ unsigned char fn_8041C38C(void)
     return lbl_805583D9;
 }
 
+extern unsigned char lbl_805514A0[];
+extern void fn_804249CC(void);
+int fn_8042530C(void *arg0, void *arg1) {
+    return fn_8039AF0C(arg0, arg1, 0, 0, fn_804249CC, lbl_805514A0 + 0x1000);
+}
+
 unsigned int fn_8042D4FC(const unsigned int *words)
 {
     return words[2];
