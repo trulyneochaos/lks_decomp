@@ -14,6 +14,14 @@ int fn_80448550(void* self)
     return *(int*)((char*)self + 0x48);
 }
 
+void fn_80449F6C(void *self, unsigned short value)
+{
+    *(unsigned short *)((char *)self + 0xa) = value;
+    *(unsigned int *)((char *)self + 0x0) = 0;
+    *(unsigned int *)((char *)self + 0x4) = 0;
+    *(unsigned short *)((char *)self + 0x8) = 0;
+}
+
 extern void* fn_8044A3D0(void*);
 extern char lbl_804D4668[];
 void* fn_8044A0CC(void** p)
