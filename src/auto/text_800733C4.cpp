@@ -5,3 +5,9 @@ extern "C" int fn_800733C4(void)
 {
     return 0x0;
 }
+
+extern "C" int fn_800733D0(void)
+{
+    return 0x0;
+}
+
