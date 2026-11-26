@@ -462,6 +462,11 @@ int fn_804315C0(char* p) {
     return *(int*)(p + 0x20);
 }
 
+void fn_804317F0(void* self, unsigned int v)
+{
+    *(unsigned int*)((char*)self + 0x28) = v;
+}
+
 int fn_80432708(int* p) {
     return p[3];
 }
