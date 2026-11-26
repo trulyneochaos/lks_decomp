@@ -14,6 +14,7 @@ typedef struct {
 
 extern unsigned char lbl_804AB700[];
 extern const unsigned short lbl_80482C94[];
+
 void fn_802B4F74(volatile Unk802B4F74 *out, const Unk802B4F74Table *table, unsigned short index)
 {
     unsigned short indices[5];
@@ -31,6 +32,3 @@ void fn_802B4F74(volatile Unk802B4F74 *out, const Unk802B4F74Table *table, unsig
     out->unk_0x4 = table->unk_0xc[entry];
     out->unk_0x0 = table->unk_0x1cc[entry];
 }
-typedef struct {
-    unsigned short entries[5];
-} Unk802B4F74Indices;
