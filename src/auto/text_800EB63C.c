@@ -128,3 +128,8 @@ int fn_800EB734(void)
     return 0x1;
 }
 
+int fn_800EB760(void)
+{
+    return 0x4;
+}
+
