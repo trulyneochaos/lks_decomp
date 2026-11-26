@@ -4,3 +4,8 @@
 int fn_80106DE0(char* p) {
     return *(int*)(p + 0x20);
 }
+
+int fn_80106DE8(char* p) {
+    return *(int*)(p + 0x24);
+}
+
