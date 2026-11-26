@@ -200,6 +200,10 @@ int fn_80431584(void)
     return 0x1;
 }
 
+int fn_804315C0(char* p) {
+    return *(int*)(p + 0x20);
+}
+
 void fn_80432834(int* p, int v) {
     p[1] = v;
 }
