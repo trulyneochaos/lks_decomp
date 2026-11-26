@@ -1,11 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct Unk8007BB50 {
+    unsigned char pad_00[0x10];
+    void *unk_10;
+    void *unk_14;
+    unsigned char pad_18[0x174 - 0x18];
+    unsigned short unk_174 : 16;
+} Unk8007BB50;
 
 void fn_8007BB58(void* p, unsigned short f) {
     *(unsigned short*)((char*)p + 0x174) |= f;
 }
 
-void fn_8007BB68(void* p, unsigned short f) {
+void fn_8007BB68(void* p, unsigned int f) {
     *(unsigned short*)((char*)p + 0x174) &= ~f;
 }
 
