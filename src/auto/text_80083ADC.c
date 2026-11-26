@@ -13,3 +13,11 @@ unsigned short fn_80083AEC(char* p) {
     return *(unsigned short*)(q + 0xC);
 }
 
+unsigned short fn_80083B08(char* p) {
+    char* q = *(char**)(p + 0x18);
+    if (q == 0) {
+        return 0;
+    }
+    return *(unsigned short*)(q + 0x18);
+}
+
