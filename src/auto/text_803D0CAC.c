@@ -143,6 +143,11 @@ void* fn_803DEFF0(void* p) {
     return p;
 }
 
+void fn_803DEADC(void* p);
+void fn_803DF134(void* self) {
+    fn_803DEADC(*(char**)((char*)self + 4));
+}
+
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
