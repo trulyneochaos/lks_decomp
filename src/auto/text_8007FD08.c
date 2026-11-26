@@ -20,3 +20,6 @@ extern const float lbl_80558A80;
 void* fn_8007FD08(char* p) { return p + 0x98; }
 
 void* fn_8007FD10(char* p) { return p + 0xa8; }
+
+void* fn_8007FD18(char* p) { return p + 0xb8; }
+
