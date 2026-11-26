@@ -4,3 +4,7 @@
 void fn_80090F1C(int* arg0, int arg1) {
     *arg0 = arg1;
 }
+
+void fn_80090F24(void) {
+}
+
