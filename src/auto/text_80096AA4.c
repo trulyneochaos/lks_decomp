@@ -8,3 +8,10 @@ void fn_80096AA4(char* p) {
     *(float*)(p + 0x28) = f;
     *(float*)(p + 0x2c) = f;
 }
+
+void fn_80096AB8(char* p, float* v) {
+    *(float*)(p + 0x8) = v[0];
+    *(float*)(p + 0xc) = v[1];
+    *(float*)(p + 0x10) = v[2];
+}
+
