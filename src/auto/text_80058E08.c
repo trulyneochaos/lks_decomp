@@ -14,36 +14,42 @@ typedef struct {
     unsigned char field_0x148;
 } Thing;
 
-extern int fn_8008A0C0(void* p);
-void fn_80058E08(void* self, void* src)
+static inline void vec3Add(register const Vec3* a, register const Vec3* b, register Vec3* dst)
 {
-    unsigned char* p = (unsigned char*)self;
-    float* s = (float*)src;
-    float* pos = (float*)(p + 0x30);
-    float* off = (float*)(p + 0x3c);
-    float* out = (float*)(p + 0x24);
-    if (*(unsigned char*)(p + 0x148))
-        return;
-    pos[0] = s[0];
-    pos[1] = s[1];
-    pos[2] = s[2];
-    out[0] = pos[0] + off[0];
-    out[1] = pos[1] + off[1];
-    out[2] = pos[2] + off[2];
+    register float v2;
+    register float v1;
+    register float v0;
+    asm {
+        psq_l   v2, 0(a), 0, 0
+        psq_l   v1, 0(b), 0, 0
+        ps_add  v0, v2, v1
+        psq_l   v2, 8(a), 1, 0
+        psq_l   v1, 8(b), 1, 0
+        psq_st  v0, 0(dst), 0, 0
+        ps_add  v0, v2, v1
+        psq_st  v0, 8(dst), 1, 0
+    }
 }
 
-void fn_80058E50(void* self, Vec3* src)
+extern int fn_8008A0C0(void* p);
+void fn_80058E08(Thing* self, const Vec3* src)
 {
-    unsigned char* p = (unsigned char*)self;
-    Vec3* pos = (Vec3*)(p + 0x30);
-    Vec3* off = (Vec3*)(p + 0x3c);
-    Vec3* out = (Vec3*)(p + 0x24);
-    pos->x = src->x;
-    pos->y = src->y;
-    pos->z = src->z;
-    out->x = pos->x + off->x;
-    out->y = pos->y + off->y;
-    out->z = pos->z + off->z;
+    self->pos.x = src->x;
+    self->pos.y = src->y;
+    self->pos.z = src->z;
+    if (self->field_0x148)
+        return;
+    vec3Add(&self->pos, &self->off, &self->out);
+}
+
+void fn_80058E50(Thing* self, const Vec3* src)
+{
+    float x = src->x;
+    float y = src->y;
+    self->pos.x = x;
+    self->pos.y = y;
+    self->pos.z = src->z;
+    vec3Add(&self->pos, &self->off, &self->out);
 }
 
 int fn_80058E8C(void* self)
