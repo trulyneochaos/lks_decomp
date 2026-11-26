@@ -190,6 +190,11 @@ int fn_803DA5F8(void)
     return 0x0;
 }
 
+int fn_803DA600(void)
+{
+    return 0x0;
+}
+
 int udp_cc_post_stop(void)
 {
     return -1;
