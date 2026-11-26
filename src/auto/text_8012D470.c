@@ -4,3 +4,8 @@
 int fn_8012D478(char* p) {
     return *(int*)(p + 0x18);
 }
+
+unsigned short fn_8012D480(char* p) {
+    return *(unsigned short*)(p + 0x1c);
+}
+
