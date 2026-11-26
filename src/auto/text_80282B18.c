@@ -16,3 +16,8 @@ int fn_80282BE8(void)
     return 0x1;
 }
 
+extern int lbl_805585B8;
+void* fn_80282BF8(void) {
+    return &lbl_805585B8;
+}
+
