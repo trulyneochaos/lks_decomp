@@ -160,6 +160,11 @@ double fn_803D4CB8(double x) {
     return fn_803D40D4(y[0], y[1], 1 - ((n & 1) << 1));
 }
 
+int fn_803D8AE0(void)
+{
+    return 0x0;
+}
+
 int TRKInitializeDispatcher(void)
 {
     return 0x0;
