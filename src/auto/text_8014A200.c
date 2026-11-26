@@ -3,3 +3,6 @@
 
 void fn_80150D10(void* p);
 unsigned char fn_8014A200(void* p) { return *(unsigned char*)((char*)p + 0x3ac); }
+
+short fn_8014A208(void* p) { return *(short*)((char*)p + 0x38e); }
+
