@@ -6,3 +6,10 @@ void fn_80224F70(void *object)
 {
     fn_802B9DF8((char *)object + 0x154);
 }
+
+extern void fn_802B9E68(void *object);
+void fn_80224F78(void *object)
+{
+    fn_802B9E68((char *)object + 0x154);
+}
+
