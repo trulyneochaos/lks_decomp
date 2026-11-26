@@ -5,3 +5,9 @@ int fn_80208484(void)
 {
     return 0x1;
 }
+
+int fn_8020848C(void)
+{
+    return 0x1;
+}
+
