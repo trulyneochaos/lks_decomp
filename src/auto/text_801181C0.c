@@ -26,3 +26,7 @@ void fn_801181E4(char* p, float* out) {
     out[2] = position[2];
 }
 
+int fn_80118200(char* p) {
+    return *(int*)(p + 0x4ac);
+}
+
