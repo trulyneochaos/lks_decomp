@@ -11,3 +11,8 @@ int fn_800EB72C(void)
     return 0x1;
 }
 
+int fn_800EB734(void)
+{
+    return 0x1;
+}
+
