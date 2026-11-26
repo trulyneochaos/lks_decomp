@@ -26,5 +26,3 @@ void fn_8015D67C(void* self, int arg, float f) {
     }
     fn_8028954C((char*)self + arg * 0x78 + 0x484, arg, f);
 }
-
-#pragma scheduling reset
