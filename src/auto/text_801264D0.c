@@ -34,11 +34,11 @@ void fn_801264D0(Unk801264D0 *self)
     self->unk_08 = lbl_8055A5D8;
     self->unk_14 = lbl_8055A5D8;
     self->unk_18 = lbl_8055A5D8;
+    self->unk_5C = lbl_8055A5DC;
+    self->unk_60 = lbl_8055A5D8;
     self->unk_50 = lbl_8055A5E0;
     self->unk_54 = lbl_8055A5E0;
     self->unk_58 = lbl_8055A5E0;
-    self->unk_5C = lbl_8055A5DC;
-    self->unk_60 = lbl_8055A5D8;
 }
 
 void fn_80126508(Unk80126508 *self)
