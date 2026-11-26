@@ -13,3 +13,8 @@ unsigned char fn_800A6710(void)
     return lbl_80557688;
 }
 
+void fn_800A6718(void)
+{
+    fn_804348D0();
+}
+
