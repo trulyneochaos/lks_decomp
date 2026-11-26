@@ -5,3 +5,9 @@ extern char lbl_804D3370[];
 void fn_80444378(void** p) {
     *p = lbl_804D3370;
 }
+
+int fn_80444388(void)
+{
+    return 0x0;
+}
+
