@@ -6,3 +6,8 @@ extern char* fn_803CE8A4(char* a, const char* b);
 int fn_8016748C(void* p) {
     return *(int*)((char*)p + 0x9c);
 }
+
+char* fn_80167494(char* a, const char* b) {
+    return fn_803CE8A4(a, b);
+}
+
