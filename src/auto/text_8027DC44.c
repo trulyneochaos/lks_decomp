@@ -7,3 +7,8 @@ typedef struct Unk8027DC44 {
     int unk_70;
     int unk_74;
 } Unk8027DC44;
+
+int fn_8027DCF4(void)
+{
+    return 0x1;
+}
