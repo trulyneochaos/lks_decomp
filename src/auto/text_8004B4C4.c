@@ -25,3 +25,8 @@ int fn_8004B4E4(Unk8004B4C4 *self)
     return *self->unk_3BC < 24;
 }
 
+int fn_8004B504(Unk8004B4C4 *self)
+{
+    return fn_8014CF6C(self->unk_10);
+}
+
