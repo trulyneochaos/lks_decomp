@@ -7,3 +7,8 @@ typedef struct Unk80263FC8 {
 } Unk80263FC8;
 
 extern void fn_8034616C(void *p);
+
+void fn_80263FE8(Unk80263FC8 *p)
+{
+    fn_8034616C((char *)p + 0x5D8);
+}
