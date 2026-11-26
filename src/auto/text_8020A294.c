@@ -4,3 +4,8 @@
 int fn_8020A294(const void* a, const void* b) {
     return *(const unsigned short*)a - *(const unsigned short*)b;
 }
+
+int fn_8020A2C4(const void* a, const void* b) {
+    return *(const unsigned short*)((const char*)a + 0x18) - *(const unsigned short*)((const char*)b + 0x18);
+}
+
