@@ -53,6 +53,11 @@ int fn_8009FE70(void** p) {
     return 0;
 }
 
+int fn_8009FE94(void)
+{
+    return 0x0;
+}
+
 void fn_8009FE9C(int* p, int v) {
     p[1] = v;
 }
