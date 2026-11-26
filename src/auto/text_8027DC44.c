@@ -48,6 +48,11 @@ int fn_8027DCE4(void)
     return 0x20;
 }
 
+int fn_8027DCEC(void)
+{
+    return 0x4;
+}
+
 int fn_8027DCF4(void)
 {
     return 0x1;
