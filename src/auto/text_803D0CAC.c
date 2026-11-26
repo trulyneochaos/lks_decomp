@@ -455,6 +455,10 @@ int fn_80429394(void)
     return 0x0;
 }
 
+void fn_8042939C(const char *fmt, ...)
+{
+}
+
 unsigned int fn_8042D4FC(const unsigned int *words)
 {
     return words[2];
