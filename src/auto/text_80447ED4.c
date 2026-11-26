@@ -11,3 +11,16 @@ void fn_8044AD88(void** p) {
     *p = lbl_804D4808;
 }
 
+extern void fn_80448508(void *p, int flag);
+extern void __dl__FPv(void *p);
+void *fn_8044B260(void *p, int flag)
+{
+    if (p != 0) {
+        fn_80448508(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+
