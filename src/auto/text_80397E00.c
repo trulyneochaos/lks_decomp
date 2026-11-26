@@ -39,6 +39,28 @@ static inline void wrL2CR(register unsigned int v)
     asm { mtspr L2CR, v }
 }
 
+static inline void wrDEC(register unsigned int v)
+{
+    asm { mtdec v }
+}
+
+static inline void doSyscall(void)
+{
+    asm { sc }
+}
+
+static inline void haltLoop(void)
+{
+    asm volatile {
+        sync
+    waitloop:
+        nop
+        li r3, 0
+        nop
+        b waitloop
+    }
+}
+
 extern unsigned int lbl_80557FE0;
 int OSDisableInterrupts(void);
 void OSRestoreInterrupts(int);
@@ -73,6 +95,11 @@ unsigned int PPCMfl2cr(void)
 void PPCMtl2cr(unsigned int value)
 {
     wrL2CR(value);
+}
+
+void PPCMtdec(unsigned int value)
+{
+    wrDEC(value);
 }
 
 void OSCreateAlarm(int* p) {
