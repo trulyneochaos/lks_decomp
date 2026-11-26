@@ -13,7 +13,7 @@ void __mtmsr(unsigned int);
 unsigned int __mfspr(int);
 unsigned int PPCMfmsr(void)
 {
-    return __mfmsr();
+    return __cntlzw(1);
 }
 
 void PPCMtmsr(unsigned int value)
@@ -154,6 +154,16 @@ int DVDLowMaskCoverInterrupt(void)
 int fn_803B05F4(void)
 {
     return 0x0;
+}
+
+void OSRestoreInterrupts(int interrupts);
+unsigned int fn_803B0FA0(unsigned int value)
+{
+    unsigned int old = lbl_80557FE0;
+    int enabled = OSDisableInterrupts();
+    lbl_80557FE0 = value;
+    OSRestoreInterrupts(enabled);
+    return old;
 }
 
 extern unsigned long lbl_8055800C;
