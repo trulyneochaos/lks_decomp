@@ -5,3 +5,38 @@ extern short lbl_8055AA38;
 int fn_8014994C(void* p) {
     return *(int*)((char*)p + 0x44);
 }
+
+int fn_80149954(void* p, short arg) {
+    if (*(short*)((char*)p + 0x38) != lbl_8055AA38) {
+        return 0;
+    }
+    *(short*)((char*)p + 0x38) = arg;
+    return 1;
+}
+
+short fn_80149978(void* p, int i) {
+    if (*(int*)((char*)p + 0x44) == 0) {
+        return lbl_8055AA38;
+    }
+    if (i != 0) {
+        return lbl_8055AA38;
+    }
+    return *(short*)((char*)p + 0x38);
+}
+
+int fn_801499AC(void* p, int arg) {
+    char* q = (char*)p + 0x38;
+    int off = 0;
+    int n = 4;
+    if (arg == lbl_8055AA38) {
+        return 0;
+    }
+    do {
+        if (arg == *(short*)(q + off)) {
+            return 1;
+        }
+        off += 2;
+    } while (--n);
+    return 0;
+}
+
