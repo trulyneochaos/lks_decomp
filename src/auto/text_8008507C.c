@@ -32,17 +32,16 @@ extern "C" void* fn_8008507C(CItem* self)
 
 extern "C" void fn_80085084(CItem* self)
 {
-    if (self->unk18 == 0) {
-        return;
+    if (self->unk18) {
+        self->unk18->v5();
     }
-    self->unk18->v5();
 }
 
 extern "C" float fn_800850A8(CItem* self)
 {
-    if (self->unk18 == 0) {
-        return lbl_80558B10;
+    if (self->unk18 != 0) {
+        return self->unk18->v6();
     }
-    return self->unk18->v8();
+    return lbl_80558B10;
 }
 
