@@ -14,6 +14,10 @@ int fn_80448550(void* self)
     return *(int*)((char*)self + 0x48);
 }
 
+unsigned char fn_80449650(unsigned char *p) {
+    return p[0x43];
+}
+
 void fn_80449F6C(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
