@@ -270,6 +270,11 @@ void fn_803ACDD8(int arg0) {
     lbl_80557EC0 = arg0;
 }
 
+extern int lbl_80557EC4;
+void fn_803AD008(void) {
+    lbl_80557EC4 = 1;
+}
+
 int fn_803AD168(void)
 {
     return 0x1;
