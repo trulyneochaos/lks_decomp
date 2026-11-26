@@ -6,6 +6,11 @@ void fn_802DFF3C(void *p, unsigned int a, unsigned int b)
     fn_802DFDD4((unsigned char *)p - 8, a, b);
 }
 
+void fn_802DFF44(void *p, unsigned int flags)
+{
+    dtor_80168EA0((unsigned char *)p - 8, flags);
+}
+
 int fn_802DFF4C(void)
 {
     return 0x1;
