@@ -8,6 +8,11 @@ typedef struct Unk8007BB50 {
     unsigned short unk_174;
 } Unk8007BB50;
 
+int fn_8007BB50(void* self)
+{
+    return fn_80088768((char*)self + 0x138);
+}
+
 void fn_8007BB58(void* p, unsigned short f) {
     *(unsigned short*)((char*)p + 0x174) |= f;
 }
