@@ -5,3 +5,9 @@ int fn_8008B638(void)
 {
     return 0x1;
 }
+
+void fn_8008B640(int* p) {
+    p[0] = 0;
+    p[1] = 0;
+}
+
