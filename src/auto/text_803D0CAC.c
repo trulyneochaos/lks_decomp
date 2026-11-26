@@ -160,6 +160,13 @@ double fn_803D4CB8(double x) {
     return fn_803D40D4(y[0], y[1], 1 - ((n & 1) << 1));
 }
 
+void fn_803D0D54(void);
+void fn_803D1018(void);
+void fn_803D12B0(void);
+void fn_803D4D38(void) {
+    fn_803D12B0();
+}
+
 extern unsigned long SamplingRate_805582A8;
 void SISetSamplingRate(void* p);
 void fn_803D7DCC(void) {
