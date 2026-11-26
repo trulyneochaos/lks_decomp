@@ -44,6 +44,21 @@ static inline void wrDEC(register unsigned int v)
     asm { mtdec v }
 }
 
+static inline void wrMMCR0(register unsigned int v)
+{
+    asm { mtspr MMCR0, v }
+}
+
+static inline void wrMMCR1(register unsigned int v)
+{
+    asm { mtspr MMCR1, v }
+}
+
+static inline void wrPMC1(register unsigned int v)
+{
+    asm { mtspr PMC1, v }
+}
+
 static inline void doSyscall(void)
 {
     asm { sc }
@@ -114,6 +129,21 @@ void PPCHalt(void)
     haltLoop();
 }
 #pragma pop
+void PPCMtmmcr0(unsigned int value)
+{
+    wrMMCR0(value);
+}
+
+void PPCMtmmcr1(unsigned int value)
+{
+    wrMMCR1(value);
+}
+
+void PPCMtpmc1(unsigned int value)
+{
+    wrPMC1(value);
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
@@ -184,6 +214,11 @@ void OSSetMEM2ArenaLo(int arg0) {
 
 void fn_80399FA0(int arg0) {
     __OSArenaLo_80557088 = arg0;
+}
+
+extern int lbl_80557D88;
+void fn_8039BECC(void) {
+    lbl_80557D88 = 1;
 }
 
 extern int lbl_80557D80;
