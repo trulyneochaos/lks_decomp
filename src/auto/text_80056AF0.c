@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80056B10(void* self, const char* msg, int mode);
+
 void fn_80056AF0(void* self, const char* msg, int mode)
 {
     if (mode)
