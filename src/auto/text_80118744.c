@@ -4,3 +4,8 @@
 int fn_80118744(void) {
     return 9;
 }
+
+int fn_8011875C(void) {
+    return 5;
+}
+
