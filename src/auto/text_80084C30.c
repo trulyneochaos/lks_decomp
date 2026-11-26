@@ -15,6 +15,8 @@ typedef struct {
     unsigned char unk18;
 } unkStruct_84C38;
 
+unsigned char fn_80084C30(unkStruct_84C38* self) { return self->unk18; }
+
 float fn_80084CA0(void)
 {
     return lbl_80555158;
