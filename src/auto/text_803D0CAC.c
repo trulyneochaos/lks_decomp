@@ -549,6 +549,8 @@ void fn_804327F4(void* self, int value) {
     *(int*)((char*)self + 0x1C) = value;
 }
 
+int fn_80432800(char *p) { return *(int *)(p + 0x2c); }
+
 void fn_80432834(int* p, int v) {
     p[1] = v;
 }
