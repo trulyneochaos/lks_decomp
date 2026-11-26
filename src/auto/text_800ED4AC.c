@@ -5,3 +5,9 @@ int fn_800ED4E0(void)
 {
     return 0x0;
 }
+
+int fn_800ED4EC(void)
+{
+    return 0x0;
+}
+
