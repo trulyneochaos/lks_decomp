@@ -7,6 +7,12 @@ float fn_802AEC0C(float x) {
     return fn_80451478(lbl_8055D58C * x);
 }
 
+extern float lbl_8055D58C;
+float fn_80451410(float);
+float fn_802AEC18(float x) {
+    return fn_80451410(lbl_8055D58C * x);
+}
+
 int fn_802AEC2C(void **handle)
 {
     return *handle != 0;
