@@ -5,3 +5,7 @@ void fn_802852A0(void* p);
 void fn_80280964(void* p) {
     fn_802852A0(p);
 }
+
+void fn_80280978(void* p) {
+}
+
