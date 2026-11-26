@@ -11,6 +11,11 @@ int fn_801D4DA4(void)
     return 0x1;
 }
 
+int fn_801D4DAC(void)
+{
+    return 0x1;
+}
+
 int fn_801D4DB4(void)
 {
     return 0x1;
