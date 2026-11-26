@@ -7,6 +7,46 @@ extern double fn_803D4014(double, double, int);
 extern unsigned char lbl_8054CFA0[];
 extern void fn_80417AC8(void);
 extern int fn_8039AF0C(void *, void *, int, int, void (*)(void), void *);
+extern unsigned char lbl_80558380;
+extern void fn_803EAED8(const char*, ...);
+extern unsigned int lbl_804C82E8[];
+int fn_803D0CAC(const signed char* left, const signed char* right) {
+    unsigned int* ctype = (unsigned int*)lbl_804C82E8[14];
+    signed char a, b;
+    do {
+        int c = *left++;
+        a = (c < 0 || c >= 256) ? c : ((const unsigned char*)ctype[4])[c];
+        c = *right++;
+        b = (c < 0 || c >= 256) ? c : ((const unsigned char*)ctype[4])[c];
+        if (a < b) return -1;
+        if (a > b) return 1;
+    } while (a != 0);
+    return 0;
+}
+
+double fn_803D4014(double x, double y, int iy) {
+    int high = *(int*)&x;
+    double z, v, r;
+    if ((high & 0x7fffffff) < 0x3e400000 && (int)x == 0) {
+        return x;
+    }
+    z = x * x;
+    v = z * x;
+    r = 8.33333333332248946124e-03 + z * (-1.98412698298579493134e-04 +
+        z * (2.75573137070700676789e-06 + z * (-2.50507602534068634195e-08 +
+        z * 1.58969099521155010221e-10)));
+    if (iy == 0) return x + v * (-1.66666666666666324348e-01 + z * r);
+    return x - ((z * (0.5 * y - v * r) - y) - v * -1.66666666666666324348e-01);
+}
+
+double fn_803D46AC(double x, double y) {
+    unsigned int* high = (unsigned int*)&x;
+    *high = (*high & 0x7fffffff) | (*(unsigned int*)&y & 0x80000000);
+    return x;
+}
+
+#pragma fp_contract on
+
 double fn_803D46D8(double x) {
     double y[2];
     int hi = ((int *)&x)[0] & 0x7fffffff;
