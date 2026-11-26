@@ -16,6 +16,9 @@ void fn_8014A29C(void* p) { fn_80150DF0((char*)p + 0x5c); }
 void fn_80150E1C(void* p);
 void fn_8014A2A4(void* p) { fn_80150E1C((char*)p + 0x5c); }
 
+void fn_80150E44(void* p);
+void fn_8014A2AC(void* p) { fn_80150E44((char*)p + 0x5c); }
+
 void fn_80150E4C(void* p);
 void fn_8014A2B4(void* p) { fn_80150E4C((char*)p + 0x5c); }
 
