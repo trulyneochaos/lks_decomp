@@ -635,6 +635,10 @@ unsigned int fn_803C02C8(unsigned int value)
     return old;
 }
 
+void fn_803C21A4(void* p, int v) {
+    *(int*)((char*)p + 0x18) = v;
+}
+
 void fn_803C21D4(unsigned int *object, unsigned int value) {
     object[4] = value;
 }
