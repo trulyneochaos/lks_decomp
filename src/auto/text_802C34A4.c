@@ -5,3 +5,8 @@ char* strcpy(char* dst, const char* src);
 void fn_802C34A4(char* p, const char* src) {
     strcpy(p + 0x20, src);
 }
+
+void fn_802C34AC(char* p, float f) {
+    *(float*)(p + 0x34) = f;
+}
+
