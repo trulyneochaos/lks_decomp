@@ -25,3 +25,7 @@ void fn_800EBDBC(int* object) {
     }
 }
 
+void fn_800EBDD4(int* object) {
+    object[7] = -1;
+}
+
