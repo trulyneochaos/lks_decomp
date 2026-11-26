@@ -38,3 +38,8 @@ unsigned short fn_80105130(Unk801050C8 *self)
     return (unsigned short)(self->unk_3C - self->unk_34);
 }
 
+unsigned short fn_80105144(Unk801050C8 *self)
+{
+    return (unsigned short)(self->unk_40 - self->unk_38);
+}
+
