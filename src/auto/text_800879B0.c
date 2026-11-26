@@ -5,3 +5,9 @@ void fn_800879B0(void *p, float value)
 {
     *(float *)((char *)p + 0xC) = value;
 }
+
+float fn_800879B8(void *p)
+{
+    return *(float *)((char *)p + 0xC);
+}
+
