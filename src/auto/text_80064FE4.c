@@ -44,3 +44,9 @@ void fn_80065038(unsigned char* self)
     fn_80084AA8(self + 0x90);
 }
 
+extern void fn_8008495C(void*);
+void fn_8006504C(unsigned char* self)
+{
+    fn_8008495C(self + 0x90);
+}
+
