@@ -17,7 +17,8 @@ void fn_8018B11C(void) {
 
 void fn_8018B120(unsigned char *self, int value, int *src)
 {
-    *(int *)(self + 0xC) = value;
-    *(int *)(self + 0x8) = *src;
+    int v = *src;
+    *(volatile int *)(self + 0xC) = value;
+    *(volatile int *)(self + 0x8) = v;
 }
 
