@@ -4,3 +4,9 @@
 void fn_80228CBC(int* p, int v) {
     p[2] = v;
 }
+
+unsigned char fn_80228CD8(void* object)
+{
+    return *(unsigned char*)((unsigned char*)object + 0x4);
+}
+
