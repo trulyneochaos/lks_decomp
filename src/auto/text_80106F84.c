@@ -30,6 +30,14 @@ void fn_80106FE4(void* self) {
     }
 }
 
+int fn_80106FF8(void* self, short arg) {
+    char* p = *(char**)((char*)self + 4);
+    if (p != 0) {
+        return fn_800606D8(p + 4, arg);
+    }
+    return 0;
+}
+
 int fn_800606D8(void* p, short arg);
 void fn_80107014(void* self) {
     fn_80060784(*(char**)((char*)self + 4));
