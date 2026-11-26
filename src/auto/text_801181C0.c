@@ -15,3 +15,7 @@ void fn_801181D4(char* p, int v) {
     *(int*)(p + 0x734) = v;
 }
 
+char* fn_801181DC(char* p) {
+    return p + 0x3ec;
+}
+
