@@ -91,6 +91,28 @@ static inline void haltLoop(void)
     }
 }
 
+static inline unsigned int rdFPSCR(void)
+{
+    double t[2];
+    asm {
+        mffs f31
+        stfd f31, t
+    }
+    return ((unsigned int*)&t)[1];
+}
+
+static inline void wrFPSCR(register unsigned int val)
+{
+    double t[2];
+    asm {
+        li r4, 0
+        stw val, t+4
+        stw r4, t
+        lfd f31, t
+        mtfsf 255, f31
+    }
+}
+
 static inline unsigned int rdHID2(void)
 {
     register unsigned int v;
@@ -188,32 +210,14 @@ void PPCMtpmc4(unsigned int value)
     wrPMC4(value);
 }
 
-asm unsigned int PPCMffpscr(void)
+unsigned int PPCMffpscr(void)
 {
-    nofralloc
-    stwu r1, -32(r1)
-    stfd f31, 24(r1)
-    mffs f31
-    stfd f31, 8(r1)
-    lfd f31, 24(r1)
-    lwz r3, 12(r1)
-    addi r1, r1, 32
-    blr
+    return rdFPSCR();
 }
 
-asm void PPCMtfpscr(register unsigned int val)
+void PPCMtfpscr(unsigned int value)
 {
-    nofralloc
-    stwu r1, -32(r1)
-    stfd f31, 24(r1)
-    li r4, 0
-    stw r3, 12(r1)
-    stw r4, 8(r1)
-    lfd f31, 8(r1)
-    mtfsf 255, f31
-    lfd f31, 24(r1)
-    addi r1, r1, 32
-    blr
+    wrFPSCR(value);
 }
 
 unsigned int PPCMfhid2(void)
