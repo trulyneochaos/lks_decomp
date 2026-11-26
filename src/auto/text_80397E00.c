@@ -163,6 +163,13 @@ void fn_803B6560(unsigned int* a, unsigned int* b) {
     *b = lbl_805580B4;
 }
 
+extern unsigned int lbl_805580BC;
+extern unsigned int lbl_805580B0;
+void fn_803B6574(unsigned int* a, unsigned int* b) {
+    *a = lbl_805580BC;
+    *b = lbl_805580B0;
+}
+
 extern unsigned long lbl_805580DC;
 unsigned long fn_803B659C(void)
 {
