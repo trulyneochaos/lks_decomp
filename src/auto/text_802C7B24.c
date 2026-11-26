@@ -4,3 +4,8 @@
 void fn_802C7B48(unsigned char* p, unsigned char v) {
     p[8] = v;
 }
+
+void fn_802C7C70(char* p) {
+    p[0x44] = 1;
+}
+
