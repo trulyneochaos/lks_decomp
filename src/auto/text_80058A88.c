@@ -3,6 +3,8 @@
 
 extern char lbl_804972B8[];
 void fn_80058AC4(void* p);
+extern char lbl_804972B8[];
+void fn_80058AC4(void* p);
 void* fn_80058A88(void* p)
 {
     *(void**)p = lbl_804972B8;
