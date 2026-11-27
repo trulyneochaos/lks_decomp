@@ -107,6 +107,12 @@ extern "C" void fn_801552D4(void* self)
     child->unk_0x24();
 }
 
+#pragma cplusplus on
+extern "C" void fn_801552E8(void* self) {
+    Dispatch* child = *(Dispatch**)((char*)self + 0x8C);
+    child->unk_0x28();
+}
+
 extern "C" void fn_801552FC(void* self)
 {
     (*(Dispatch801552C0**)((char*)self + 0x8C))->unk_0xAC();
