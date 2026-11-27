@@ -10,3 +10,8 @@ public:
 };
 
 extern "C" void fn_8007A1F4(void* p);
+
+extern "C" void fn_800E1520(Object800E1520* p) {
+    fn_8007A1F4(p);
+    p->slot0C();
+}
