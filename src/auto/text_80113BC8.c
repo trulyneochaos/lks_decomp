@@ -12,6 +12,14 @@ void fn_80113BC8(void *self, void *arg)
     }
 }
 
+void fn_80113BE4(void *self, void *arg, int index)
+{
+    void *object = *(void **)((char *)self + 0x55C);
+    if (object != 0) {
+        fn_800A371C(object, index, arg);
+    }
+}
+
 int fn_80113D1C(void)
 {
     return 0x0;
