@@ -63,6 +63,10 @@ void fn_8044A454(void* p, void* a, void* b) {
     *(void**)((char*)p + 0x14) = b;
 }
 
+unsigned char fn_8044A4AC(void* p) {
+    return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
+}
+
 int fn_8044A4DC(void)
 {
     return 2;
