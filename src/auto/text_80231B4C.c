@@ -40,7 +40,8 @@ void fn_80231BB4(unsigned short* flags) {
 }
 
 void fn_80231BC4(unsigned short* flags) {
-    *flags &= ~4;
+    unsigned int value = *flags;
+    *flags = value & ~4u;
 }
 
 int fn_80231BD4(unsigned int flags) {
@@ -53,5 +54,9 @@ int fn_80231BDC(unsigned int flags) {
 
 int fn_80231BE4(unsigned int flags) {
     return (flags >> 4) & 1;
+}
+
+int fn_80231BEC(unsigned int flags) {
+    return (flags >> 5) & 1;
 }
 
