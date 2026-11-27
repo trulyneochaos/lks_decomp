@@ -10,16 +10,13 @@ int sprintf(char *, const char *, ...);
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
 extern char *lbl_80555040;
-extern char lbl_8055DF70[];
-extern char lbl_8055DF78[];
-extern char lbl_8055DF80[];
-extern char lbl_80486730[];
+extern char *lbl_80486740[];
 extern void *lbl_805575D8;
 extern void *lbl_805575DC;
 extern void *fn_80186BE4(void);
-extern int fn_80187150(short x);
-extern void fn_800AEE70(void);
-extern int fn_800B9A74(short x);
+extern int fn_80187150(void *p, short x);
+extern void *fn_800AEE70(int x);
+extern int fn_800B9A74(void *p, short x);
 int fn_802E0CE0(void *arg, int flag)
 {
     int x;
@@ -29,9 +26,10 @@ int fn_802E0CE0(void *arg, int flag)
     if (*(int *)arg == 0) {
         x = *(int *)((char *)arg + 4);
     } else {
-        char *names[4] = { lbl_8055DF70, lbl_8055DF78, lbl_8055DF80, lbl_80486730 };
+        NameTable names;
         char buf[0x40];
-        sprintf(buf, lbl_8049D6D8, names[*(int *)arg]);
+        names = *(NameTable *)lbl_80486740;
+        sprintf(buf, lbl_8049D6D8, names.name[*(int *)arg]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         }
@@ -39,9 +37,7 @@ int fn_802E0CE0(void *arg, int flag)
         OSReport(lbl_80555040);
         x = 0;
     }
-    fn_80186BE4();
-    x = fn_80187150((short)x);
-    fn_800AEE70();
-    fn_800B9A74((short)x);
+    x = fn_80187150(fn_80186BE4(), x);
+    fn_800B9A74(fn_800AEE70(x), x);
     return 1;
 }
