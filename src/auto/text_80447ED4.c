@@ -1,3 +1,14 @@
+typedef struct TRKNode {
+    void *unk_0x0;
+    void *unk_0x4;
+} TRKNode;
+typedef struct TRKNodeList {
+    void *unk_0x0;
+    void *unk_0x4;
+    unsigned short unk_0x8;
+    unsigned short unk_0xA;
+} TRKNodeList;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -308,6 +319,25 @@ void fn_80449F6C(void *self, unsigned short value)
     *(unsigned int *)((char *)self + 0x0) = 0;
     *(unsigned int *)((char *)self + 0x4) = 0;
     *(unsigned short *)((char *)self + 0x8) = 0;
+}
+
+void fn_80449F84(TRKNodeList *list, void *data)
+{
+    if (list->unk_0x0 == 0) {
+        TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+        node->unk_0x4 = 0;
+        node->unk_0x0 = 0;
+        list->unk_0x0 = data;
+        list->unk_0x4 = data;
+        list->unk_0x8++;
+    } else {
+        TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+        node->unk_0x0 = list->unk_0x4;
+        node->unk_0x4 = 0;
+        ((TRKNode *)((char *)list->unk_0x4 + list->unk_0xA))->unk_0x4 = data;
+        list->unk_0x4 = data;
+        list->unk_0x8++;
+    }
 }
 
 void* fn_8044A060(void* self, void* base)
