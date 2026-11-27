@@ -23,3 +23,7 @@ float fn_80231B80(int* p) {
     return *(float*)((char*)p[1] + 0x10);
 }
 
+int fn_80231BD4(unsigned int flags) {
+    return (flags >> 2) & 1;
+}
+
