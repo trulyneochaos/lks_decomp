@@ -35,3 +35,19 @@ void fn_80372550(WordPair* dst, const WordPair* src) {
     *dst = *src;
 }
 
+int fn_80372564(const WordPair* handle) {
+    HandleTarget* target = handle->target;
+
+    if (target == 0) {
+        return 0;
+    }
+    return handle->generation == target->generation;
+}
+
+HandleTarget* fn_80372590(const WordPair* handle) {
+    if (fn_80372564(handle)) {
+        return handle->target;
+    }
+    return 0;
+}
+
