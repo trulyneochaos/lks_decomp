@@ -316,6 +316,7 @@ EXICallback fn_803D571C(int chan, EXICallback callback)
 }
 
 extern unsigned long lbl_805541B0[8];
+#pragma scheduling off
 void EXTIntrruptHandler(short interrupt, OSContext *context)
 {
     int chan;
@@ -337,7 +338,7 @@ void EXTIntrruptHandler(short interrupt, OSContext *context)
         OSSetCurrentContext(context);
     }
 }
-
+#pragma scheduling reset
 int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
 {
     EXIControl *exi = &Ecb_8050D4D0[chan];
