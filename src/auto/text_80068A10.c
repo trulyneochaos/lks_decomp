@@ -9,6 +9,12 @@ public:
 };
 #pragma cplusplus reset
 
+typedef struct Unk80068A18 {
+    char pad_0x0[0x10];
+    unsigned int unk10_hi : 31;
+    unsigned int unk10_b0 : 1;
+} Unk80068A18;
+
 extern void dtor_80068344(void *p);
 extern void fn_800A20D4(void *p);
 int fn_80068A10(void* p) {
