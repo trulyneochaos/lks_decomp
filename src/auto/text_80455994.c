@@ -50,6 +50,11 @@ unsigned char fn_80455B50(void* p)
     return **(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
 }
 
+unsigned char fn_80455B60(void *self)
+{
+    return (*(unsigned char **)(*(char **)((char *)self + 0x14) + 0x8))[3];
+}
+
 int fn_80455B70(void)
 {
     return 2;
