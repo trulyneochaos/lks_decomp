@@ -357,6 +357,14 @@ char* fn_803993B8(void)
     return &lbl_80557D38[0];
 }
 
+unsigned char fn_8039943C(void)
+{
+    if (__OSInIPL) {
+        return 0x40;
+    }
+    return *(unsigned char*)0x80003184;
+}
+
 extern void* lbl_80557080;
 int fn_80399CEC(void* a, void* b);
 extern OSAlarmQueue AlarmQueue_80557D58;
