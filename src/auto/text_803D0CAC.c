@@ -684,7 +684,7 @@ int fn_803DA600(int *mutex)
 
 int fn_803DCBE8(void *arg0, int arg1)
 {
-    return gDBCommTable.unk_0x10(arg0, arg1) ? -1 : 0;
+    return -(gDBCommTable.unk_0x10(arg0, arg1) != 0);
 }
 
 void fn_803DCC24(void)
