@@ -9,6 +9,7 @@ void fn_801543C0(void* p, float* out) {
     out[2] = s[2];
 }
 
+typedef void (*Fn)(void);
 void fn_801543E0(void* p) {
     (*(void (**)(void))(*(unsigned int*)*(unsigned int**)((char*)p + 0x8c) + 0x20))();
 }
@@ -21,7 +22,22 @@ int fn_801543FC(void* p) { return fn_800E3348(*(void**)((char*)p + 0x8c)); }
 int fn_800E3418(void*);
 int fn_80154404(void* p) { return fn_800E3418(*(void**)((char*)p + 0x8c)); }
 
+void fn_8015440C(void* p) {
+    void* o = *(void**)((char*)p + 0x8c);
+    (*(void (**)(void*))(*(char**)o + 0xa0))(o);
+}
+
+void fn_80154420(void* p) {
+    void* o = *(void**)((char*)p + 0x8c);
+    (*(void (**)(void*))(*(char**)o + 0xa4))(o);
+}
+
 int fn_80154434(void* p) {
     return *(int*)((char*)p + 0x90);
+}
+
+void fn_8008877C(void*);
+void fn_80154440(void* p) {
+    fn_8008877C((char*)*(void**)((char*)p + 0x8c) + 0x138);
 }
 
