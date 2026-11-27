@@ -27,6 +27,13 @@ void fn_80079C80(void *self, unsigned int index) {
     }
 }
 
+extern void fn_8042C398(unsigned int);
+void fn_80079C94(void *self, unsigned int index) {
+    if (index <= 3) {
+        fn_8042C398(index);
+    }
+}
+
 int fn_80079CD0(unsigned char *self, unsigned int index, int button) {
     if (index > 3) {
         return 0;
