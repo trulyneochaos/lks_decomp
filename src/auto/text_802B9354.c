@@ -18,3 +18,8 @@ void fn_802B9378(char* p, int a)
     *(unsigned char*)(p + 0x1c) = 1;
 }
 
+void fn_802B9394(char* p)
+{
+    *(unsigned char*)(p + 0x1c) = 1;
+}
+
