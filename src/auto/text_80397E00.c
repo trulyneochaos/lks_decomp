@@ -300,6 +300,11 @@ OSExceptionHandlerFn __OSGetExceptionHandler(unsigned char exception)
     return OSExceptionTable_80557D20[exception];
 }
 
+unsigned char fn_80399398(void)
+{
+    return *(volatile unsigned int*)0xCD006024;
+}
+
 extern int __OSInIPL;
 extern char* lbl_80557078;
 extern char lbl_80557D38[5];
