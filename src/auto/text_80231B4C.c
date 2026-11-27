@@ -27,6 +27,13 @@ int fn_80231B8C(int* p) {
     return *(unsigned short*)((char*)p[1] + 0x14);
 }
 
+unsigned short fn_80231B98(void* self)
+{
+    unsigned char* entry = *(unsigned char**)((unsigned char*)self + 4);
+
+    return *(unsigned short*)(entry + 0x16);
+}
+
 int fn_80231BA4(unsigned int flags) {
     return flags & 1;
 }
