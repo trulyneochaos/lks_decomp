@@ -376,8 +376,6 @@ unsigned char fn_8039943C(void)
     return *(unsigned char*)0x80003184;
 }
 
-extern void* lbl_80557080;
-int fn_80399CEC(void* a, void* b);
 extern OSAlarmQueue AlarmQueue_80557D58;
 extern unsigned char ShutdownFunctionInfo_804B26F8[];
 void DecrementerExceptionHandler(unsigned char, void*);
@@ -446,6 +444,42 @@ int fn_80399BA4(int final)
 void fn_80399C30(void* self, unsigned int v)
 {
     *(unsigned int*)((char*)self + 0x28) = v;
+}
+
+Cell* fn_80399C40(Cell* head, Cell* cell)
+{
+    Cell* next = head;
+    Cell* prev = 0;
+
+    while (next && cell > next) {
+        prev = next;
+        next = next->next;
+    }
+    cell->next = next;
+    cell->prev = prev;
+    if (next) {
+        next->prev = cell;
+        if ((char*)cell + cell->size == (char*)next) {
+            cell->size += next->size;
+            next = next->next;
+            cell->next = next;
+            if (next) {
+                next->prev = cell;
+            }
+        }
+    }
+    if (prev) {
+        prev->next = cell;
+        if ((char*)prev + prev->size == (char*)cell) {
+            prev->size += cell->size;
+            prev->next = next;
+            if (next) {
+                next->prev = prev;
+            }
+        }
+        return head;
+    }
+    return cell;
 }
 
 extern unsigned long __OSArenaHi_80557D70;
