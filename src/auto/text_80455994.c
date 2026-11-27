@@ -5,6 +5,12 @@ extern void fn_80455A90(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern void* fn_80455A3C(void*);
 extern char lbl_804D6A88[];
+typedef struct {
+    unsigned int v[3];
+} Unk_804D6A20;
+extern Unk_804D6A20 lbl_804D6A20;
+extern char lbl_804D69C0[];
+extern char lbl_804D6A2C[];
 void fn_80455AD0(void* p, void* a, void* b) {
     *(void**)((char*)p + 0x10) = a;
     *(void**)((char*)p + 0x14) = b;
