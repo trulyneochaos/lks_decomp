@@ -28,6 +28,19 @@ void* fn_80453610(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
 }
 
+int fn_80453804(void* p, unsigned long sig, unsigned short version, unsigned short count)
+{
+    if (*(unsigned long*)((char*)p + 0x0) != sig)
+        return 0;
+    if (*(unsigned short*)((char*)p + 0x4) != 0xfeff)
+        return 0;
+    if (*(unsigned short*)((char*)p + 0x6) != version)
+        return 0;
+    if (*(unsigned long*)((char*)p + 0x8) < count * 8 + 0x10)
+        return 0;
+    return *(unsigned short*)((char*)p + 0xe) >= count;
+}
+
 void fn_80453988(void** p) {
     *p = lbl_804D684C;
 }
