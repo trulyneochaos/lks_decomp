@@ -46,7 +46,7 @@ unsigned short fn_80448244(const unsigned char *volatile *cursor)
     return value;
 }
 
-unsigned char fn_80448260(const unsigned char **cursor)
+unsigned char fn_80448260(const unsigned char *volatile *cursor)
 {
     unsigned char value = **cursor;
     *cursor += 1;
@@ -239,6 +239,12 @@ unsigned char fn_8044A46C(void *p)
 unsigned char fn_8044A478(void *p)
 {
     return *((unsigned char *)*(void **)((char *)p + 0x14) + 0x16);
+}
+
+int fn_8044A484(void *p)
+{
+    const unsigned char *data = *(unsigned char **)((char *)p + 0x14);
+    return data[0x14] - data[0x16];
 }
 
 unsigned char fn_8044A4AC(void* p) {
