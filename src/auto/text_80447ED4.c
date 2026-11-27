@@ -50,6 +50,10 @@ void fn_804497A8(void* p, float a) {
     *(float*)((char*)p + 0x2c) = a;
 }
 
+void fn_804497B0(void* p, float a) {
+    *(float*)((char*)p + 0x30) = a;
+}
+
 void fn_80449F6C(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
