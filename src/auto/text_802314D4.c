@@ -14,3 +14,9 @@ void* fn_802314F0(void* p)
 {
     return *(void**)((char*)p + 0x0);
 }
+
+unsigned short fn_802314F8(void* p)
+{
+    return *(unsigned short*)(*(char**)p + 0x56);
+}
+
