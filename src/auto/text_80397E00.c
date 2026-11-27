@@ -264,6 +264,11 @@ OSExceptionHandlerFn __OSSetExceptionHandler(unsigned char exception, OSExceptio
     return old;
 }
 
+OSExceptionHandlerFn __OSGetExceptionHandler(unsigned char exception)
+{
+    return OSExceptionTable_80557D20[exception];
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
