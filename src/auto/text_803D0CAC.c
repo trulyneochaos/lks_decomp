@@ -301,27 +301,32 @@ int fn_803D5304(int chan, char *bytes, int length, int mode)
 }
 
 #pragma scheduling off
+#pragma opt_propagation off
 int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
 {
     volatile EXIControl *exi = &Ecb_8050D4D0[chan];
     int enabled = OSDisableInterrupts();
-    volatile unsigned int (*regs)[5] = (volatile unsigned int (*)[5])0xcd006800;
+    unsigned int ioBase = 0xcd000000;
+    volatile unsigned int *regs;
     if ((exi->state & 3) || !(exi->state & 4)) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
     exi->tcCallback = callback;
     if (callback != 0) {
-        regs[chan][0] = (regs[chan][0] & 0x7f5) | 8;
+        regs = (volatile unsigned int *)(ioBase + chan * 0x14);
+        regs[0x1a00] = (regs[0x1a00] & 0x7f5) | 8;
         __OSUnmaskInterrupts(0x200000U >> (chan * 3));
     }
     exi->state |= 1;
-    regs[chan][1] = (unsigned int)buffer & ~31U;
-    regs[chan][2] = length;
-    regs[chan][3] = (mode << 2) | 3;
+    regs = (volatile unsigned int *)(ioBase + chan * 0x14);
+    regs[0x1a01] = (unsigned int)buffer & ~31U;
+    regs[0x1a02] = length;
+    regs[0x1a03] = (mode << 2) | 3;
     OSRestoreInterrupts(enabled);
     return 1;
 }
+#pragma opt_propagation reset
 #pragma scheduling reset
 extern void SetExiInterruptMask(int chan, EXIControl *exi);
 #pragma scheduling off
@@ -481,6 +486,13 @@ void TRKDestructEvent(TRKEvent *event)
     fn_803D8914(event->bufferId);
 }
 
+void fn_803D7EF0(TRKEvent *event, int type)
+{
+    event->type = type;
+    event->id = 0;
+    event->bufferId = -1;
+}
+
 int TRKTerminateNub(void* arg) {
     fn_803D8AE0(arg);
     return 0;
@@ -504,6 +516,10 @@ int fn_803D9CF4(void)
 int fn_803D9CFC(void)
 {
     return 0x0;
+}
+
+void fn_803D9F20(void (*callback)(void)) {
+    lbl_8050F1AC[0] = callback;
 }
 
 void fn_803D9F20(void (*callback)(void));
