@@ -12,3 +12,11 @@ public:
 
 extern "C" void fn_8012911C(void* p, int v);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80126AB0(Cls_80126AB0* p, int v) {
+    if (p->f3() == 0x50) {
+        fn_8012911C(p, v);
+    }
+}
+#pragma cplusplus reset
