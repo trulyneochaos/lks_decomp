@@ -24,3 +24,18 @@ extern "C" int fn_800733D0(void)
     return 0x0;
 }
 
+extern "C" void dtor_800733D8(void)
+{
+}
+
+extern "C" int fn_800733DC(int a, Unk800733DC_Obj* obj)
+{
+    if (obj->unk0 == 1) {
+        return obj->tbl->func(obj, a);
+    }
+    if (obj->unk0 == 2) {
+        return obj->tbl->func(obj, a);
+    }
+    return 0;
+}
+
