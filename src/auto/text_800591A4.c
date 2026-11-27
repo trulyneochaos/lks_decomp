@@ -12,3 +12,14 @@ int fn_80059244(void* self)
 {
     return fn_80089CB8(*(void**)((unsigned char*)self + 0x9c));
 }
+
+extern void fn_80089B08(void* p);
+void fn_80059278(void* self)
+{
+    void* p = *(void**)((unsigned char*)self + 0x9c);
+
+    if (p != 0) {
+        fn_80089B08(p);
+    }
+}
+
