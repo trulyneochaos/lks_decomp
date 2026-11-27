@@ -17,7 +17,7 @@ int fn_80448158(void* p, unsigned long sig, unsigned short version, unsigned sho
     return *(unsigned short*)((char*)p + 0xe) >= count;
 }
 
-unsigned short fn_804481CC(const unsigned char **cursor)
+unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 {
     const unsigned char *bytes = *cursor;
     unsigned short value = bytes[0];
@@ -235,6 +235,24 @@ unsigned char fn_8044A4BC(void* p)
 int fn_8044A4DC(void)
 {
     return 2;
+}
+
+unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+int fn_8044A53C(void* p, unsigned short code) {
+    unsigned short* node;
+    unsigned short result = 0xFFFF;
+    for (node = *(unsigned short**)(*(char**)((char*)p + 0x14) + 0x10); node != 0;
+         node = *(unsigned short**)((char*)node + 8)) {
+        if (node[0] <= code && code <= node[1]) {
+            result = fn_8044A7C8(p, node, code);
+            break;
+        }
+    }
+    if (result != 0xFFFF) {
+        *(unsigned short*)(*(char**)((char*)p + 0x14) + 2) = result;
+        return 1;
+    }
+    return 0;
 }
 
 void fn_8044A5D4(void *self, unsigned char value)
