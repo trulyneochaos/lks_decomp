@@ -60,3 +60,7 @@ int fn_80231BEC(unsigned int flags) {
     return (flags >> 5) & 1;
 }
 
+float fn_80231BF4(int* p) {
+    return *(float*)((char*)p[1] + 0x18);
+}
+
