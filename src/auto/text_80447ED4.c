@@ -197,8 +197,8 @@ float fn_804497D8(void* p)
 
 LinkNode *fn_80449EF8(int *count, LinkNode **it)
 {
+    LinkNode *end = (*it)->next;
     LinkNode *node = *it;
-    LinkNode *end = node->next;
     while (node != end) {
         LinkNode *next = node->next;
         LinkNode *prev = node->prev;
