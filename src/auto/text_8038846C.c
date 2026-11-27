@@ -20,6 +20,7 @@ public:
     virtual Returned* v24(int);
 };
 
+#pragma cplusplus on
 extern "C" void fn_8038846C(Dispatch* self, int a, int b)
 {
     Returned* o = self->v20(a);
