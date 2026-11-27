@@ -6,6 +6,11 @@ void fn_8016D504(char* p, const char *src) {
     fn_8004BDB4(p + 0x10, src);
 }
 
+char *fn_8016D50C(const char *p, char *dst)
+{
+    return fn_8004BDB4(dst, p + 0x10);
+}
+
 int fn_8016D544(int* p) {
     return p[3];
 }
