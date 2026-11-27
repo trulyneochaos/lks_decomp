@@ -9,7 +9,8 @@ void fn_8009AADC(int* p) {
     p[1] = 0;
 }
 
+#pragma optimize_for_size on
 int fn_8009AAEC(int* p) {
     return p[0] != 0;
 }
-
+#pragma optimize_for_size reset
