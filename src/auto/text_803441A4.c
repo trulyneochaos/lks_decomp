@@ -9,3 +9,9 @@ struct Position {
 typedef Position (PositionSource::*PositionGetter)();
 extern const PositionGetter lbl_8048F358[];
 extern "C" unsigned short fn_8023146C(void*);
+
+extern "C" Position fn_803441A4(PositionSource* self)
+{
+    unsigned short index = fn_8023146C((char*)self + 0x5ec);
+    return (self->*lbl_8048F358[index])();
+}
