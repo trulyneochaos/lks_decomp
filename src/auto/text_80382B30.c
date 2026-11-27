@@ -10,21 +10,23 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 int fn_80382B30(u32* p, u8 v)
 {
-    if (v == 0xff) return 1;
-    if (p == 0) return 0;
-    if (p[0] + 0x10000 != 0xffff) return 1;
-    if (p[1] + 0x10000 != 0xffff) return 1;
-    if (p[2] + 0x10000 != 0xffff) return 1;
-    if (p[3] + 0x10000 != 0xffff) return 1;
+    if (v != 0xff) return 1;
+    if (p != 0) {
+        if (p[0] != 0xffffffffu || p[1] != 0xffffffffu || p[2] != 0xffffffffu || p[3] != 0xffffffffu) return 1;
+    }
     return 0;
 }
 
-void fn_80382B98(u8* dst, u8* src, u8 a)
+void fn_80382B98(Col* dst, Col* src, u8 a)
 {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
+    u8 r = src->r;
+    u8 g = src->g;
+    u8 b = src->b;
+    u8 al = src->a;
+    dst->r = r;
+    dst->g = g;
+    dst->b = b;
+    dst->a = al;
     if (a == 0xff) return;
-    dst[3] = src[3] * a / 255;
+    dst->a = src->a * a / 255;
 }
