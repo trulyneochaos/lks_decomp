@@ -237,6 +237,12 @@ void PPCMthid2(unsigned int value)
     __mtspr(920, value);
 }
 
+void PPCDisableSpeculation(void)
+{
+    fn_80397E18(PPCMfhid0() | 0x200);
+}
+#pragma inline_depth reset
+
 void DBPrintf(const char *fmt, ...)
 {
 }
@@ -364,6 +370,7 @@ int fn_803A82A4(void)
 
 extern unsigned char __DVDThreadQueue[8];
 void fn_803A3084(void *);
+extern unsigned char __DVDThreadQueue[8];
 void fn_803A8698(void)
 {
     fn_803A3084(__DVDThreadQueue);
