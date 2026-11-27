@@ -376,7 +376,9 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler);
 void __OSInitAlarm(void)
 {
     if (__OSGetExceptionHandler(8) != DecrementerExceptionHandler) {
-        AlarmQueue_80557D58.head = AlarmQueue_80557D58.tail = 0;
+        OSAlarmQueue* queue = &AlarmQueue_80557D58;
+        queue->tail = 0;
+        queue->head = 0;
         __OSSetExceptionHandler(8, DecrementerExceptionHandler);
         OSRegisterShutdownFunction(ShutdownFunctionInfo_804B26F8);
     }
@@ -389,7 +391,8 @@ void OSCreateAlarm(int* p) {
 
 void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
 {
-    int enabled = OSDisableInterrupts();
+    int enabled;
+    enabled = OSDisableInterrupts();
     alarm->period = 0;
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
@@ -842,5 +845,14 @@ int fn_803C227C(void* p) {
 
 int fn_803C238C(char* p) {
     return *(int*)(p + 0x18);
+}
+
+extern void (*lbl_80557208)(void);
+extern long long fn_803A338C(long long time);
+extern int fn_803AD148(OSAlarm* alarm);
+extern void fn_80399808(OSAlarm* alarm);
+void fn_803C5020(void)
+{
+    lbl_80557208();
 }
 
