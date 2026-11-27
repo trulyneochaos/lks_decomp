@@ -501,6 +501,12 @@ unsigned long fn_803B5800(void)
     return lbl_80558078;
 }
 
+extern void* lbl_804F7190[];
+void* fn_803B5808(int i)
+{
+    return lbl_804F7190[i];
+}
+
 void fn_803B5E84(void) {
     lbl_805580C0 = 0;
     lbl_805580BC = 0;
