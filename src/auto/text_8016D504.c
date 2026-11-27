@@ -19,6 +19,11 @@ void fn_8016D51C(char *p)
     }
 }
 
+int fn_8016D534(char *p)
+{
+    return *(int *)(p + 0x1c) == 0;
+}
+
 int fn_8016D544(int* p) {
     return p[3];
 }
