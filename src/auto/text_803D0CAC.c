@@ -60,7 +60,7 @@ extern void *lbl_804D226C;
 extern int fn_803DF150(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void fn_8000446C(void *dst, int value, unsigned long size);
-extern unsigned int lbl_8050F1A8;
+extern unsigned int lbl_8050F1A8[];
 extern int fn_803D89A4(int *bufferId, void **buffer);
 extern int fn_803D8610(void *buffer, const void *data, unsigned long length);
 extern int fn_803DA250(void *buffer, int *bufferId, int a, int b, int c);
