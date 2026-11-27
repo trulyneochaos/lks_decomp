@@ -21,3 +21,22 @@ void fn_80072390(float* v) {
     v[2] = fn_8007235C(v[2]);
 }
 
+int fn_8007243C(float a, float b, float c) {
+    float d = a - b;
+    if (lbl_8055893C == d) {
+        return 0;
+    }
+    d = fn_8007235C(d);
+    if (d > c) {
+        return 1;
+    }
+    return -(d < -c);
+}
+
+void fn_800724AC(float* v) {
+    float f = lbl_8055893C;
+    v[0] = f;
+    v[1] = f;
+    v[2] = f;
+}
+
