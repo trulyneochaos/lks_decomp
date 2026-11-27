@@ -27,3 +27,8 @@ public:
     virtual void f11();
 };
 #pragma cplusplus reset
+
+extern "C" int fn_8018653C(void* self)
+{
+    return (*(Dispatch8018653C**)((char*)self + 0x8C))->unk_0x10();
+}
