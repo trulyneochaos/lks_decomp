@@ -114,6 +114,11 @@ void fn_8044A5D4(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
+unsigned char fn_8044A7BC(void *self)
+{
+    return (*(unsigned char **)((char *)self + 0x14))[7];
+}
+
 void fn_8044A9A0(void** p) {
     *p = lbl_804D4850;
 }
