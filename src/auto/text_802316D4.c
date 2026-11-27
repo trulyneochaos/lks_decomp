@@ -10,6 +10,15 @@ void fn_80231710(int* p) {
     p[0] = 0;
 }
 
+void fn_8023171C(int* p, unsigned int idx) {
+    char* m;
+    p[0] = 0;
+    m = lbl_80557A30;
+    if (idx < *(unsigned short*)(m + 0xde)) {
+        p[0] = *(int*)(m + 0xc0) + idx * 0x24;
+    }
+}
+
 void fn_802317C4(int* p) {
     p[1] = 0;
 }
