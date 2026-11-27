@@ -17,6 +17,10 @@ unsigned char fn_801151D0(void* p) {
     return *(unsigned char*)((char*)p + 0x708);
 }
 
+void fn_801151D8(void* p) {
+    *(unsigned char*)((char*)p + 0x708) = 1;
+}
+
 void fn_802312B4(void*);
 void fn_801151F8(void* p) {
     fn_802312B4((char*)p + 0x360);
