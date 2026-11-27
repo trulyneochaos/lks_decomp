@@ -11,6 +11,8 @@ public:
 #pragma cplusplus reset
 
 extern char lbl_804995D0[];
+
+#pragma optimize_for_size on
 int fn_8009B2C4(char* p) {
     int sum = 0;
     int i;
@@ -19,6 +21,7 @@ int fn_8009B2C4(char* p) {
     }
     return sum;
 }
+#pragma optimize_for_size reset
 
 #pragma cplusplus on
 extern "C" void fn_8009B2F0(Cls_8009B2F0* p) {
