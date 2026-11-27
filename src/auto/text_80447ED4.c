@@ -60,8 +60,10 @@ unsigned short fn_80448244(const unsigned char *volatile *cursor)
 unsigned char fn_80448260(const unsigned char *volatile *cursor)
 {
     const unsigned char *bytes = *cursor;
-    *cursor += 1;
-    return *bytes;
+    const unsigned char *current = *cursor;
+    unsigned char value = *bytes;
+    *cursor = current + 1;
+    return value;
 }
 
 unsigned short fn_8044827C(unsigned char **pp)
@@ -147,10 +149,12 @@ extern "C" void fn_80449454(void *self, float x, float y)
     };
 
     char *bytes = (char *)self;
-    float scaledY = y / (*(Dimensions **)(bytes + 0x48))->height();
-    float scaledX = x / (*(Dimensions **)(bytes + 0x48))->width();
-    *(float *)(bytes + 0x28) = scaledY;
-    *(float *)(bytes + 0x24) = scaledX;
+    float width;
+
+    y /= (*(Dimensions **)(bytes + 0x48))->height();
+    width = (*(Dimensions **)(bytes + 0x48))->width();
+    *(float *)(bytes + 0x28) = y;
+    *(float *)(bytes + 0x24) = x / width;
 }
 #pragma sdata2_threshold 8
 
@@ -302,8 +306,8 @@ LinkNode *fn_80449F40(int *count, LinkNode **it, LinkNode *node)
     LinkNode *prev = next->prev;
     node->next = next;
     node->prev = prev;
-    next->prev = node;
     prev->next = node;
+    next->prev = node;
     ++*count;
     return node;
 }
@@ -352,6 +356,28 @@ void *fn_8044A108(void *p, int flag)
             __dl__FPv(p);
         }
     }
+    return p;
+}
+
+extern char lbl_804D47B0[];
+extern char lbl_804D4758[];
+extern unsigned int lbl_804D4748[3];
+void *fn_8044A3D0(void *p)
+{
+    *(void **)p = lbl_804D47B0;
+    *(unsigned int *)((char *)p + 4) = lbl_804D4748[0];
+    *(unsigned int *)((char *)p + 8) = lbl_804D4748[1];
+    *(unsigned int *)((char *)p + 12) = lbl_804D4748[2];
+    *(void **)p = lbl_804D4758;
+    *(void **)((char *)p + 16) = 0;
+    *(void **)((char *)p + 20) = 0;
+    return p;
+}
+
+void *fn_8044A414(void *p, int flag)
+{
+    if (p != 0 && flag > 0)
+        __dl__FPv(p);
     return p;
 }
 
