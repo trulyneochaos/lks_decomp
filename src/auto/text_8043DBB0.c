@@ -2,6 +2,17 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* fn_8043D68C(char* p);
+
+#pragma cplusplus on
+class DispatchObject {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14(int);
+};
+#pragma cplusplus reset
+
 int fn_8043DBB0(const void* a, const void* b)
 {
     return fn_803CE6C8(a, b, 0x10) == 0;
@@ -33,9 +44,9 @@ void fn_8043FD74(int *p)
 }
 
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
-void fn_80442C68(void** self)
+void fn_80442C68(void* self)
 {
-    ((void (**)(void*, int))*self)[5](self, 0);
+    (*(void (***)(void*, int))self)[5](self, 0);
 }
 
 void* fn_80442D28(char* p) {
