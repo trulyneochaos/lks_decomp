@@ -256,6 +256,12 @@ extern "C" void fn_801867E4(void* p) {
     (*(Unk8018653CV**)((char*)p + 0x8c))->f35();
 }
 
+extern "C" void fn_801867F8(void* self)
+{
+    Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
+    child->f36();
+}
+
 extern "C" void fn_8018680C(void* self)
 {
     Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
