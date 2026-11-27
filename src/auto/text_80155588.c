@@ -31,6 +31,11 @@ extern "C" void fn_80155588(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))-
 extern "C" void fn_8015559C(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0x98(); }
 #pragma cplusplus on
 extern "C" void fn_801555B0(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0x9C(); }
+
+#pragma cplusplus on
+extern "C" void fn_801555C4(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xA0(); }
+#pragma cplusplus reset
+
 #pragma cplusplus on
 extern "C" void fn_801555EC(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xA8(); }
 #pragma cplusplus reset
