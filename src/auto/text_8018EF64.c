@@ -1,6 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern unsigned int lbl_804A4758[];
+void fn_8018F084(char *self)
+{
+    *(unsigned int *)(self + 0x4) = 0;
+    *(unsigned int **)self = lbl_804A4758;
+    *(unsigned int *)(self + 0x8) = 0;
+    *(unsigned int *)(self + 0xC) = 0;
+    *(unsigned int *)(self + 0x10) = 0;
+}
+
 void fn_8018F0A8(int* p, int v) {
     p[1] = v;
 }
