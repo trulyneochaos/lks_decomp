@@ -10,6 +10,11 @@ void fn_80455AD0(void* p, void* a, void* b) {
     *(void**)((char*)p + 0x14) = b;
 }
 
+unsigned char fn_80455AF4(void* p)
+{
+    return *(unsigned char*)(*(char**)((char*)p + 0x14) + 0x15);
+}
+
 int fn_80455B70(void)
 {
     return 2;
