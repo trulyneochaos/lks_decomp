@@ -229,6 +229,14 @@ unsigned int PPCMfhid2(void)
     return rdHID2();
 }
 
+extern unsigned char __DVDThreadQueue[];
+void fn_803A3084(void *);
+void __mtspr(int, unsigned int);
+void PPCMthid2(unsigned int value)
+{
+    __mtspr(920, value);
+}
+
 void DBPrintf(const char *fmt, ...)
 {
 }
@@ -352,6 +360,13 @@ int fn_803A82A4(void)
 {
     fn_803ACCEC();
     return 1;
+}
+
+extern unsigned char __DVDThreadQueue[8];
+void fn_803A3084(void *);
+void fn_803A8698(void)
+{
+    fn_803A3084(__DVDThreadQueue);
 }
 
 extern int lbl_80557EC0;
