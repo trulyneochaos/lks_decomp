@@ -14,6 +14,10 @@ float fn_802316EC(float** p) {
     return (*p)[6];
 }
 
+float fn_802316F8(float** p) {
+    return (*p)[7];
+}
+
 void fn_80231710(int* p) {
     p[0] = 0;
 }
