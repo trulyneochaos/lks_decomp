@@ -9,3 +9,9 @@ void fn_80156F88(void* self)
     *(unsigned int*)((unsigned char*)self + 0x10) = 0;
     *(unsigned int*)((unsigned char*)self + 0x14) = 0;
 }
+
+int fn_80156FB4(void* self)
+{
+    return *(void**)((unsigned char*)self + 0xc) != 0;
+}
+
