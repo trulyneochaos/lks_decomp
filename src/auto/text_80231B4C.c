@@ -68,3 +68,7 @@ float fn_80231C00(int* p) {
     return *(float*)((char*)p[1] + 0x1c);
 }
 
+int fn_80231C0C(int* p) {
+    return *(unsigned short*)((char*)p[1] + 0x20);
+}
+
