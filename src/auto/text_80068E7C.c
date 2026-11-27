@@ -44,6 +44,15 @@ void fn_80068F48(void* self, float a, float b, float c, float d)
     *(float*)(p + 0x7c) = d;
 }
 
+void fn_80068F5C(void* self, float* src)
+{
+    unsigned char* p = (unsigned char*)self;
+    *(float*)(p + 0x70) = src[0];
+    *(float*)(p + 0x74) = src[1];
+    *(float*)(p + 0x78) = src[2];
+    *(float*)(p + 0x7c) = src[3];
+}
+
 float fn_80068F94(void* self)
 {
     return *(float*)((unsigned char*)self + 0x98);
