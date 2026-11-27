@@ -37,7 +37,32 @@ int fn_801499AC(void* p, int arg) {
     return 0;
 }
 
+int fn_801499F4(void* p) {
+    int i;
+    if (*(int*)((char*)p + 0x44) != 1) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (lbl_8055AA38 != *(short*)((char*)p + 0x38 + i * 2)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void fn_80149A40(void* p) {
+    int i;
+    for (i = 0; i < 4; i++) {
+        *(short*)((char*)p + 0x38 + i * 2) = lbl_8055AA38;
+    }
+    *(int*)((char*)p + 0x40) = 0;
+}
+
 int fn_80149A6C(void* p) {
     return *(int*)((char*)p + 0x4c);
+}
+
+short fn_80149A74(void* p) {
+    return *(short*)((char*)p + 0x50);
 }
 
