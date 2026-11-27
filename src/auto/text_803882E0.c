@@ -13,6 +13,13 @@ public:
 #pragma cplusplus reset
 
 void fn_80381D88(void *);
+#pragma cplusplus on
+extern "C" void fn_803882E0(void *arg, DispatchObject *object)
+{
+    object->slot18(arg, 0);
+}
+#pragma cplusplus reset
+
 void fn_80388300(char *p)
 {
     fn_80381D88(p + 4);
