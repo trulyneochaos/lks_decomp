@@ -87,6 +87,15 @@ double fn_80449524(void *self)
     return *(float *)((char *)self + 0x24) * (double)value;
 }
 
+double fn_80449588(void *self)
+{
+    typedef int (*Method)(void *);
+    void *object = *(void **)((char *)self + 0x48);
+    Method *methods = *(Method **)object;
+    int value = methods[4](object);
+    return *(float *)((char *)self + 0x28) * (double)value;
+}
+
 unsigned char fn_80449650(unsigned char *p) {
     return p[0x43];
 }
