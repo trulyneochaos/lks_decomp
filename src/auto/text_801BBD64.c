@@ -17,3 +17,12 @@ void fn_801BBD64(Unk801BBB08 *self, float f)
     if (p != 0)
         fn_801BB1E4(p, f);
 }
+
+extern void fn_801BA3E0(void *, float);
+void fn_801BBDA0(Unk801BBB08 *self, float f)
+{
+    Unk801BBB08El *p = &self->arr[self->unk0];
+    if (p != 0)
+        fn_801BA3E0(p, f);
+}
+
