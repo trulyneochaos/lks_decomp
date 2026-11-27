@@ -152,3 +152,9 @@ extern "C" void fn_80155388(void* self) {
     child->unk_0x94();
 }
 
+#pragma cplusplus on
+extern "C" void fn_8015539C(void* self) {
+    Dispatch* child = *(Dispatch**)((char*)self + 0x8C);
+    child->unk_0x78();
+}
+
