@@ -447,6 +447,12 @@ void fn_803E7378(void)
     fn_803A3084(Control_80510200);
 }
 
+extern int fn_803E6DB4(void *, unsigned int, unsigned int);
+int fn_803E7B10(void *data)
+{
+    return fn_803E6DB4(data, 0x461, 0x1c);
+}
+
 void* fn_803E8E90(void* p)
 {
     return *(void**)((char*)p + 0x0);
