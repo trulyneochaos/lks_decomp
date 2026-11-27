@@ -38,7 +38,8 @@ typedef struct Unk801544D8Obj {
 int fn_8007FD08(void*);
 int fn_80154510(void* p) { return fn_8007FD08(*(void**)((char*)p + 0x8c)); }
 
-void fn_80154518(void* p) {
-    (*(void (**)(void))(*(unsigned int*)*(unsigned int**)((char*)p + 0x8c) + 0x64))();
+#pragma cplusplus on
+extern "C" void fn_80154518(void* p) {
+    (*(Unk801544D8V**)((char*)p + 0x8c))->f23();
 }
-
+#pragma cplusplus reset
