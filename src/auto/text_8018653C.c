@@ -46,3 +46,8 @@ extern "C" void fn_80186574(void)
 {
 }
 
+#pragma cplusplus on
+extern "C" void fn_8018658C(void* p) {
+    (*(Unk8018653CV**)((char*)p + 0x8c))->f5();
+}
+
