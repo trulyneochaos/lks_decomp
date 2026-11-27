@@ -27,6 +27,11 @@ int fn_80448550(void* self)
     return *(int*)((char*)self + 0x48);
 }
 
+float fn_80449444(const void *self)
+{
+    return *(const float *)((const char *)self + 0x24);
+}
+
 unsigned char fn_80449650(unsigned char *p) {
     return p[0x43];
 }
