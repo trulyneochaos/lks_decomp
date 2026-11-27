@@ -10,3 +10,7 @@ void* fn_8015DFC0(char* p, int i) {
     return p + i * 0x18 + 0xe50;
 }
 
+void* fn_8015DFD0(char* p) {
+    return p + 0x16f4;
+}
+
