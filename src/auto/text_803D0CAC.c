@@ -428,22 +428,6 @@ void fn_803D9F20(void (*callback)(void)) {
     lbl_8050F1AC = callback;
 }
 
-typedef struct TRKEvent {
-    int type;
-    unsigned int id;
-    int bufferId;
-} TRKEvent;
-
-typedef struct TRKEventQueue {
-    int mutex;
-    int count;
-    int head;
-    TRKEvent events[2];
-    unsigned int nextId;
-} TRKEventQueue;
-
-extern TRKEventQueue lbl_8050D7B0;
-
 int fn_803DA5F0(int *mutex)
 {
     return 0x0;
