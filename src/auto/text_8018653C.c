@@ -32,3 +32,17 @@ extern "C" int fn_8018653C(void* self)
 {
     return (*(Dispatch8018653C**)((char*)self + 0x8C))->unk_0x10();
 }
+
+extern "C" int fn_80186550(void* self)
+{
+    Dispatch8018653C* child = *(Dispatch8018653C**)((char*)self + 0x8C);
+    if (child == 0) {
+        return 0;
+    }
+    return child->unk_0x14();
+}
+
+extern "C" void fn_80186574(void)
+{
+}
+
