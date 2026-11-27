@@ -6,3 +6,11 @@ void fn_8020E0F8(void *self)
     *(unsigned char *)((char *)self + 0x0) = 0;
     *(int *)((char *)self + 0x1c) = -1;
 }
+
+void fn_8020E10C(void *self)
+{
+    *(short *)((char *)self + 0x0) = 0;
+    *(short *)((char *)self + 0x2) = 0;
+    *(int *)((char *)self + 0x4) = 0;
+}
+
