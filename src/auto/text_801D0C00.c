@@ -9,8 +9,8 @@ extern const char lbl_8049D6C8[];
 extern char* lbl_80555040;
 extern void (*lbl_805575D8)(void*, const char*);
 extern void* lbl_805575DC;
-extern void fn_80059AB4(void);
-extern void fn_8009FE20(char* p);
+extern unsigned long fn_80059AB4(void);
+extern void fn_8009FE20(unsigned long vm, char* pc);
 
 typedef struct {
     char* name[4];
@@ -18,3 +18,26 @@ typedef struct {
 
 extern Tbl lbl_80473058;
 
+int fn_801D0C00(unsigned int* p, int mode) {
+    Tbl t;
+    char buf[0x40];
+    char* pc;
+    if (mode != 1) {
+        OSReport(lbl_8047329C + 0xd);
+        return 0;
+    }
+    if (p[0] == 0) {
+        pc = (char*)p[1];
+    } else {
+        t = lbl_80473058;
+        sprintf(buf, lbl_8049D6D8, t.name[p[0]]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        pc = 0;
+    }
+    fn_8009FE20(fn_80059AB4(), pc);
+    return 1;
+}
