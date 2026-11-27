@@ -7,6 +7,8 @@ typedef struct {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+unsigned short fn_80231EB0(void* p) { return (*(unsigned short**)((char*)p + 8))[1]; }
+
 unsigned short fn_80231EEC(Unk8021A94C *self)
 {
     return self->unk_0x8;
