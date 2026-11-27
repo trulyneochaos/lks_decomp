@@ -6,9 +6,7 @@ void fn_801652EC(void *self) {
     fn_801652F4((char *)self + 0x4C);
 }
 
-void fn_801652F4(void* p) {
-    float* dst = (float*)p;
-    float* src = *(float**)((char*)p + 0);
+void fn_801652F4(float* dst, const float* src) {
     dst[0] = src[0];
     dst[1] = src[1];
 }
