@@ -21,6 +21,16 @@ void fn_80372514(WordPair* dst, const WordPair* src) {
     *dst = *src;
 }
 
+void fn_80372528(WordPair* handle, HandleTarget* target) {
+    if (target == 0) {
+        handle->generation = 0;
+        handle->target = 0;
+    } else {
+        handle->generation = target->generation;
+        handle->target = target;
+    }
+}
+
 void fn_80372550(WordPair* dst, const WordPair* src) {
     *dst = *src;
 }
