@@ -633,7 +633,7 @@ void fn_803D9F20(void (*callback)(void)) {
 
 int fn_803D9F2C(void)
 {
-    return *(volatile int *)((char *)lbl_8050F1AC);
+    return *(int *)lbl_8050F1A8;
 }
 
 int fn_803DA04C(int arg0, int *arg1)
@@ -728,7 +728,7 @@ int TRKTargetContinue(void) {
 }
 
 unsigned char fn_803DCF2C(void) {
-    return lbl_8050F748;
+    return *(unsigned char *)&lbl_8050F748;
 }
 
 void fn_803DCF3C(unsigned char value) {
@@ -825,6 +825,33 @@ int gdev_cc_write(void* buf, int len) {
         len -= rv;
     }
     return 0;
+}
+
+extern void *fn_803DD4B0(void *p);
+extern void fn_803DD250(void *, void *, unsigned long);
+int gdev_cc_read(void* buf, int len) {
+    unsigned char tmp[0x500];
+    int rv = 0;
+    if (lbl_805582B8 == 0) {
+        return -0x2711;
+    }
+    while ((unsigned long)fn_803DD4B0(lbl_8050FC50) < (unsigned long)len) {
+        int n;
+        rv = 0;
+        n = fn_803DD608();
+        if (n == 0) {
+            continue;
+        }
+        rv = fn_803DD6AC(tmp, len);
+        if (rv != 0) {
+            continue;
+        }
+        fn_803DD358(lbl_8050FC50, tmp, n);
+    }
+    if (rv == 0) {
+        fn_803DD250(lbl_8050FC50, buf, len);
+    }
+    return rv;
 }
 
 int gdev_cc_close(void)
