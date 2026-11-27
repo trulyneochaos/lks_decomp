@@ -29,12 +29,8 @@ typedef void (*Fn)(void*);
 extern "C" void fn_80155588(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0x6C(); }
 #pragma cplusplus on
 extern "C" void fn_8015559C(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0x98(); }
-void fn_801555B0(void* self) {
-    void* o = *(void**)((char*)self + 0x8c);
-    void* vt = *(void**)o;
-    (*(Fn)((char*)vt + 0x9c))(o);
-}
-
+#pragma cplusplus on
+extern "C" void fn_801555B0(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0x9C(); }
 void fn_801555EC(void* self) {
     void* o = *(void**)((char*)self + 0x8c);
     void* vt = *(void**)o;
