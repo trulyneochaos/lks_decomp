@@ -10,3 +10,9 @@ void fn_80392800(void* object)
 {
     *(int*)((char*)object + 0x8) = 0;
 }
+
+void fn_8039280C(void* object)
+{
+    *(int*)((char*)object + 0x8) = 1;
+}
+
