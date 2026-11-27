@@ -7,4 +7,4 @@ void fn_80391398(void) {
     lbl_80557CF0 = lbl_80557CD8;
 }
 
-__declspec(section ".ctors") void* const __sinit_fn_80391398 = (void*)fn_80391398;
+__declspec(section ".ctors") static void* const __sinit_fn_80391398 = (void*)fn_80391398;
