@@ -9,18 +9,17 @@ typedef struct {
     int unk_0x58;
 } Unk800E3B08;
 
-void fn_800E3B08(void *obj)
+#pragma optimize_for_size on
+void fn_800E3B08(Unk800E3B08 *obj)
 {
-    short *fields = obj;
-    fields[0] = 0;
-    fields[1] = 0;
-    fields[2] = 0;
-    *(int *)((char *)obj + 0x58) = 0;
+    obj->unk_0x0 = 0;
+    obj->unk_0x2 = 0;
+    obj->unk_0x4 = 0;
+    obj->unk_0x58 = 0;
 }
-
-int fn_800E3B20(const short *fields)
+int fn_800E3B20(const Unk800E3B08 *obj)
 {
-    return fields[0] != 0;
+    return obj->unk_0x0 != 0;
 }
 
 void fn_800E3B30(void *obj)
