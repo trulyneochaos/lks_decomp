@@ -13,13 +13,11 @@ public:
     virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
     virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23();
 };
-#pragma cplusplus reset
 
-void fn_801544D8(void* p) {
-    (*(void (**)(void))(*(unsigned int*)*(unsigned int**)((char*)p + 0x8c) + 0x38))();
+extern "C" void fn_801544D8(void* p) {
+    (*(Unk801544D8V**)((char*)p + 0x8c))->f12();
 }
 
-#pragma cplusplus on
 extern "C" void fn_801544EC(void* p) {
     (*(Unk801544D8V**)((char*)p + 0x8c))->f11();
 }
