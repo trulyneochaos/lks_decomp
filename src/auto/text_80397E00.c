@@ -415,6 +415,12 @@ int fn_803AD168(void)
     return 0x1;
 }
 
+extern unsigned long FatalFunc_80557F28;
+int fn_803ADEEC(void)
+{
+    return FatalFunc_80557F28 != 0;
+}
+
 int DVDLowUnmaskStatusInterrupts(void)
 {
     return 0x1;
