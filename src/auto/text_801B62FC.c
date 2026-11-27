@@ -19,3 +19,7 @@ int fn_801B6320(int* p) {
     return *(short*)((char*)p + 0x11c);
 }
 
+int fn_801B6328(int* p) {
+    return *(short*)((char*)p + 0x11e);
+}
+
