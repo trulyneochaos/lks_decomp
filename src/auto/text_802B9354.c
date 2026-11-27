@@ -23,3 +23,8 @@ void fn_802B9394(char* p)
     *(unsigned char*)(p + 0x1c) = 1;
 }
 
+void fn_802B93A0(char* p)
+{
+    *(unsigned char*)(p + 0x1c) = 0;
+}
+
