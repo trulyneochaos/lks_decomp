@@ -1,12 +1,23 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef void (*EXICallback)(int chan, void *context);
+
 typedef struct EXIControl {
-    void (*exiCallback)(void);
-    void (*tcCallback)(void);
-    void (*extCallback)(void);
+    EXICallback exiCallback;
+    EXICallback tcCallback;
+    EXICallback extCallback;
     unsigned int state;
-    unsigned char unk_0x10[0x30];
+    int immLen;
+    unsigned char *immBuf;
+    unsigned int dev;
+    unsigned int id;
+    int idTime;
+    int items;
+    struct {
+        unsigned int dev;
+        EXICallback callback;
+    } queue[3];
 } EXIControl;
 
 extern int fn_803D2460(double, double *);
