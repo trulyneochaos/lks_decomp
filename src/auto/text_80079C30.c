@@ -53,6 +53,14 @@ int fn_80079CD0(unsigned char *self, unsigned int index, int button) {
     return fn_80079268(self + index * 0x204 + 4, button);
 }
 
+extern int fn_80079358(unsigned char *, int);
+int fn_80079CF8(unsigned char *self, unsigned int index, int button) {
+    if (index > 3) {
+        return 0;
+    }
+    return fn_80079358(self + index * 0x204 + 4, button);
+}
+
 extern int fn_80079448(unsigned char *, int);
 int fn_80079D20(unsigned char *self, unsigned int index, int button) {
     if (index > 3) {
@@ -71,7 +79,7 @@ int fn_80079D48(unsigned char *self, unsigned int index, unsigned int entry) {
     if (entry >= 17) {
         return 0;
     }
-    record = entry * 5 + (self + index * 0x55);
+    record = (unsigned char *)((unsigned int)(self + index * 0x55) + entry * 5);
     flags = record[0x818];
     if (flags & 0x80) {
         if (flags & 1) {
