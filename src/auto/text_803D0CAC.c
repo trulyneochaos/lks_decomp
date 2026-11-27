@@ -275,6 +275,119 @@ int fn_803D5304(int chan, void *buffer, int length, int mode)
     return 1;
 }
 
+int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
+{
+    EXIControl *exi = &Ecb_8050D4D0[chan];
+    int enabled = OSDisableInterrupts();
+    volatile unsigned int (*regs)[5] = (volatile unsigned int (*)[5])0xcd006800;
+    if ((exi->state & 3) || !(exi->state & 4)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    exi->tcCallback = callback;
+    if (callback != 0) {
+        regs[chan][0] = (regs[chan][0] & 0x7f5) | 8;
+        __OSUnmaskInterrupts(0x200000U >> (chan * 3));
+    }
+    exi->state |= 1;
+    regs[chan][1] = (unsigned int)buffer & ~31U;
+    regs[chan][2] = length;
+    regs[chan][3] = (mode << 2) | 3;
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
+extern void SetExiInterruptMask(int chan, EXIControl *exi);
+EXICallback fn_803D571C(int chan, EXICallback callback)
+{
+    EXIControl *exi = &Ecb_8050D4D0[chan];
+    int enabled = OSDisableInterrupts();
+    EXICallback previous = exi->exiCallback;
+    exi->exiCallback = callback;
+    if (chan != 2)
+        SetExiInterruptMask(chan, exi);
+    else
+        SetExiInterruptMask(0, &Ecb_8050D4D0[0]);
+    OSRestoreInterrupts(enabled);
+    return previous;
+}
+
+extern unsigned long lbl_805541B0[8];
+void EXTIntrruptHandler(short interrupt, OSContext *context)
+{
+    int chan;
+    EXIControl *exi;
+    EXICallback callback;
+
+    chan = (interrupt - 11) / 3;
+    __OSMaskInterrupts(0x500000u >> (3 * chan));
+    exi = &Ecb_8050D4D0[chan];
+    callback = exi->extCallback;
+    exi->state &= ~8;
+    if (callback) {
+        OSContext exceptionContext;
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        exi->extCallback = 0;
+        callback(chan, context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
+}
+
+int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
+{
+    EXIControl *exi = &Ecb_8050D4D0[chan];
+    int enabled;
+    int i;
+
+    enabled = OSDisableInterrupts();
+    if (exi->state & 16) {
+        if (unlockedCallback) {
+            for (i = 0; i < exi->items; i++) {
+                if (exi->queue[i].dev == dev) {
+                    OSRestoreInterrupts(enabled);
+                    return 0;
+                }
+            }
+            exi->queue[exi->items].callback = unlockedCallback;
+            exi->queue[exi->items].dev = dev;
+            exi->items++;
+        }
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    exi->state |= 16;
+    exi->dev = dev;
+    SetExiInterruptMask(chan, exi);
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
+int EXIUnlock(int chan)
+{
+    EXIControl *exi = &Ecb_8050D4D0[chan];
+    int enabled;
+    EXICallback unlockedCallback;
+
+    enabled = OSDisableInterrupts();
+    if (!(exi->state & 16)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    exi->state &= ~16;
+    SetExiInterruptMask(chan, exi);
+    if (0 < exi->items) {
+        unlockedCallback = exi->queue[0].callback;
+        if (0 < --exi->items) {
+            memmove(&exi->queue[0], &exi->queue[1], sizeof(exi->queue[0]) * exi->items);
+        }
+        unlockedCallback(chan, 0);
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 #pragma optimize_for_size reset
 #pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
@@ -312,12 +425,28 @@ void fn_803D9F20(void (*callback)(void)) {
     lbl_8050F1AC = callback;
 }
 
-int fn_803DA5F0(void)
+typedef struct TRKEvent {
+    int type;
+    unsigned int id;
+    int bufferId;
+} TRKEvent;
+
+typedef struct TRKEventQueue {
+    int mutex;
+    int count;
+    int head;
+    TRKEvent events[2];
+    unsigned int nextId;
+} TRKEventQueue;
+
+extern TRKEventQueue lbl_8050D7B0;
+
+int fn_803DA5F0(int *mutex)
 {
     return 0x0;
 }
 
-int fn_803DA5F8(void)
+int fn_803DA5F8(int *mutex)
 {
     return 0x0;
 }
