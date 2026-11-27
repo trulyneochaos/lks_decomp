@@ -6,3 +6,8 @@ extern float lbl_8055794C;
 void fn_801C313C(void* p, unsigned int v) {
     *(unsigned int*)((char*)p + 0xb8) = v;
 }
+
+void fn_801C3144(void* p, float v) {
+    *(float*)((char*)p + 0xb4) = v;
+}
+
