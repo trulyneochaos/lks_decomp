@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* fn_8043D68C(char* p);
+void fn_8043DC64(unsigned char* p) {
+    p[0] = 0;
+    p[1] = 0;
+    *(int*)(p + 4) = 0;
+}
+
 void fn_8043FD74(int *p)
 {
     p[0] = -1;
