@@ -70,10 +70,11 @@ extern "C" int fn_8018653C(void* self)
 extern "C" int fn_80186550(void* self)
 {
     Dispatch8018653C* child = *(Dispatch8018653C**)((char*)self + 0x8C);
-    if (child != 0) {
+    if (child == 0) {
+        return 0;
+    } else {
         return child->unk_0x14();
     }
-    return 0;
 }
 
 extern "C" void fn_80186574(void)
@@ -116,6 +117,12 @@ extern "C" void fn_80186654(void* self)
 {
     Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
     child->f15();
+}
+
+extern "C" void fn_80186690(void* self)
+{
+    Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
+    child->f18();
 }
 
 extern "C" void fn_801866A4(void* p) {
