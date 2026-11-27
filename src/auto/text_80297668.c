@@ -8,3 +8,4 @@ extern char* lbl_80557B08;
 void fn_80297668(void) {
     lbl_80557B08 = lbl_80557AB0;
 }
+__declspec(section ".ctors") void* const __sinit_fn_80297668 = (void*)fn_80297668;
