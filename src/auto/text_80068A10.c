@@ -15,17 +15,14 @@ int fn_80068A10(void* p) {
     return *(int*)((char*)p + 0x14);
 }
 
-#pragma push
-#pragma optimize_for_size on
-int fn_80068A18(void* p) {
-    if (*(unsigned int*)((char*)p + 0x10) & 1) {
-        return 1;
-    }
-    return 0;
-}
-#pragma pop
-
 #pragma cplusplus on
+extern "C" bool fn_80068A18(void* p) {
+    if (*(unsigned int*)((char*)p + 0x10) & 1) {
+        return true;
+    }
+    return false;
+}
+
 extern "C" void fn_80068A34(CVt80068A34* p) {
     p->v1();
 }
