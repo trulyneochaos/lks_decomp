@@ -30,6 +30,11 @@ typedef struct HeapDesc {
     Cell* free;
     Cell* allocated;
 } HeapDesc;
+extern HeapDesc* lbl_80557D6C;
+extern int lbl_80557D68;
+extern void* lbl_80557D60;
+extern void* lbl_80557D64;
+extern void (*lbl_8055720C)(void);
 
 typedef struct OSAlarmQueue {
     OSAlarm* head;
