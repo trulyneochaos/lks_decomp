@@ -14,6 +14,17 @@ struct OSAlarm {
     long long period;
     long long start;
 };
+
+extern long long fn_803A338C(long long time);
+extern int fn_803AD148(OSAlarm* alarm);
+extern void fn_80399808(OSAlarm* alarm);
+
+typedef struct Cell {
+    struct Cell* prev;
+    struct Cell* next;
+    long size;
+} Cell;
+
 typedef struct OSAlarmQueue {
     OSAlarm* head;
     OSAlarm* tail;
@@ -389,15 +400,17 @@ void OSCreateAlarm(int* p) {
     p[1] = 0;
 }
 
+#pragma push
+#pragma scheduling off
 void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
 {
     int enabled;
     enabled = OSDisableInterrupts();
     alarm->period = 0;
-    InsertAlarm(alarm, tick + __OSGetSystemTime(), handler);
+    InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
 }
-
+#pragma pop
 void fn_80399B9C(int* p, int v) {
     p[1] = v;
 }
