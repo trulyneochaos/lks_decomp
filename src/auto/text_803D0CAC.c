@@ -633,7 +633,7 @@ void fn_803D9F20(void (*callback)(void)) {
 
 int fn_803D9F2C(void)
 {
-    return *(int *)((char *)lbl_8050F1AC);
+    return *(volatile int *)((char *)lbl_8050F1AC);
 }
 
 int fn_803DA04C(int arg0, int *arg1)
@@ -805,6 +805,24 @@ int gdev_cc_post_stop(void* arg) {
 extern void fn_803DD840(void*);
 int gdev_cc_pre_continue(void* arg) {
     fn_803DD840(arg);
+    return 0;
+}
+
+extern int lbl_805582B8;
+extern int fn_803DD72C(void *, unsigned long);
+int gdev_cc_write(void* buf, unsigned long len) {
+    int rv;
+    if (lbl_805582B8 == 0) {
+        return -0x2711;
+    }
+    while (len > 0) {
+        rv = fn_803DD72C(buf, len);
+        if (rv == 0) {
+            break;
+        }
+        buf = (char *)buf + rv;
+        len -= rv;
+    }
     return 0;
 }
 
@@ -1025,6 +1043,14 @@ extern void fn_803F473C(void *self);
 void fn_803EBFF0(void *self)
 {
     fn_803F473C((char *)self + 8);
+}
+
+void fn_803ECC84(void) {
+    void** p = (void**)(lbl_80544878 + 0x74);
+    if (*p != 0) {
+        fn_803E8690(*p);
+        *p = 0;
+    }
 }
 
 int fn_803ED534(void)
