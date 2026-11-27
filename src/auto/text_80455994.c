@@ -45,6 +45,11 @@ int fn_80455B70(void)
     return 2;
 }
 
+void fn_80455C88(void *self, unsigned char value)
+{
+    (*(unsigned char **)((char *)self + 0x14))[1] = value;
+}
+
 void* fn_80456154(void** p)
 {
     fn_80455A3C(p);
