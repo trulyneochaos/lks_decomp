@@ -321,20 +321,24 @@ int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
 }
 #pragma scheduling reset
 extern void SetExiInterruptMask(int chan, EXIControl *exi);
+#pragma scheduling off
+#pragma dont_inline on
 EXICallback fn_803D571C(int chan, EXICallback callback)
 {
-    EXIControl *exi = &Ecb_8050D4D0[chan];
+    EXIControl *blocks = Ecb_8050D4D0;
+    EXIControl *exi = &blocks[chan];
     int enabled = OSDisableInterrupts();
     EXICallback previous = exi->exiCallback;
     exi->exiCallback = callback;
     if (chan != 2)
         SetExiInterruptMask(chan, exi);
     else
-        SetExiInterruptMask(0, &Ecb_8050D4D0[0]);
+        SetExiInterruptMask(0, blocks);
     OSRestoreInterrupts(enabled);
     return previous;
 }
-
+#pragma dont_inline reset
+#pragma scheduling reset
 extern unsigned long lbl_805541B0[8];
 #pragma scheduling off
 void EXTIntrruptHandler(short interrupt, OSContext *context)
@@ -358,7 +362,7 @@ void EXTIntrruptHandler(short interrupt, OSContext *context)
         OSSetCurrentContext(context);
     }
 }
-#pragma scheduling reset
+#pragma dont_inline on
 int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
 {
     EXIControl *exi = &Ecb_8050D4D0[chan];
@@ -387,7 +391,6 @@ int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
     OSRestoreInterrupts(enabled);
     return 1;
 }
-
 int EXIUnlock(int chan)
 {
     EXIControl *exi = &Ecb_8050D4D0[chan];
@@ -411,7 +414,7 @@ int EXIUnlock(int chan)
     OSRestoreInterrupts(enabled);
     return 1;
 }
-
+#pragma dont_inline reset
 extern int EXIGetID(int, unsigned int, unsigned int *);
 extern void OSRegisterVersion(const char *);
 extern void SISetSamplingRate(void *);
@@ -427,6 +430,28 @@ void UnlockedHandler(int chan, void *context)
 {
     unsigned int id;
     EXIGetID(chan, 0, &id);
+}
+
+void SIInit(void)
+{
+    static int Initialized;
+    volatile unsigned int *regs = (volatile unsigned int *)0xCD006400;
+    int chan;
+    if (Initialized)
+        return;
+    OSRegisterVersion(__SIVersion);
+    for (chan = 0; chan < 4; chan++)
+        Packet_8050D590[chan][0] = -1;
+    Si_804C87B8[1] = 0;
+    SISetSamplingRate(0);
+    while (regs[13] & 1)
+        ;
+    regs[13] = 0x80000000;
+    __OSSetInterruptHandler(20, SIInterruptHandler);
+    __OSUnmaskInterrupts(0x800);
+    for (chan = 0; chan < 4; chan++)
+        SIGetType(chan);
+    Initialized = 1;
 }
 
 #pragma optimize_for_size reset
@@ -825,6 +850,11 @@ int fn_8043283C(void)
 
 void fn_80432844(void *self, void *arg) {
     *(void **)((char *)self + 0x24) = arg;
+}
+
+void fn_80432E3C(void *self)
+{
+    fn_80433A70(*(void **)((char *)self + 0x20), *(int *)self);
 }
 
 void fn_80434D60(void);
