@@ -15,3 +15,8 @@ void fn_801C314C(void* p) {
     *(unsigned char*)((char*)p + 0xd0) = 1;
 }
 
+void fn_801C3158(float a, float b) {
+    lbl_80557948 = a;
+    lbl_8055794C = b;
+}
+
