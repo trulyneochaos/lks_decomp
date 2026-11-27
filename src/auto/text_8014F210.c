@@ -10,3 +10,14 @@ typedef struct Unk8014F1C4List {
 } Unk8014F1C4List;
 
 void fn_8014CD9C(void*);
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+void fn_8014F210(Unk8014F1C4List *list) {
+    int i;
+    for (i = 0; i < 0x144; i++) {
+        fn_8014CD9C(list->unk_00[i]->unk_E8);
+    }
+}
+#pragma pop
