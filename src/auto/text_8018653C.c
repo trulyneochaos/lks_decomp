@@ -83,3 +83,8 @@ extern "C" void fn_801865F0(void* p) {
     (*(Unk8018653CV**)((char*)p + 0x8c))->f10();
 }
 
+extern "C" void fn_80186604(void* p) {
+    (*(Unk8018653CV**)((char*)p + 0x8c))->f11();
+}
+#pragma cplusplus reset
+
