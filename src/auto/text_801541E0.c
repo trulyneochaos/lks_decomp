@@ -15,7 +15,7 @@ void fn_801535F8(void* p, void* q);
 #pragma cplusplus on
 extern "C" void fn_801541E0(void* p, void* q)
 {
-    (*(Dispatch801541E0**)p)->unk_0x34();
+    ((Dispatch801541E0*)p)->unk_0x34();
     fn_801535F8(p, q);
 }
 #pragma cplusplus reset
