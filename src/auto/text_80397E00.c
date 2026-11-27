@@ -252,6 +252,9 @@ void PPCDisableSpeculation(void)
 struct OSContext;
 extern const char lbl_804B22F0[];
 void OSReport(const char *, ...);
+extern int __OSInIPL;
+extern char* lbl_80557078;
+extern char lbl_80557D38[5];
 void OSDumpContext(struct OSContext *);
 void PPCHalt(void);
 #pragma push
@@ -295,6 +298,29 @@ OSExceptionHandlerFn __OSSetExceptionHandler(unsigned char exception, OSExceptio
 OSExceptionHandlerFn __OSGetExceptionHandler(unsigned char exception)
 {
     return OSExceptionTable_80557D20[exception];
+}
+
+extern int __OSInIPL;
+extern char* lbl_80557078;
+extern char lbl_80557D38[5];
+char* fn_803993B8(void)
+{
+    char* name;
+
+    if (__OSInIPL) {
+        name = lbl_80557078;
+    } else {
+        name = (char*)0x80003194;
+        if (!((name[0] >= '0' && name[0] <= '9') || (name[0] >= 'A' && name[0] <= 'Z'))) {
+            name = (char*)0x80003180;
+        }
+    }
+    lbl_80557D38[0] = name[0];
+    lbl_80557D38[1] = name[1];
+    lbl_80557D38[2] = name[2];
+    lbl_80557D38[3] = name[3];
+    lbl_80557D38[4] = 0;
+    return lbl_80557D38;
 }
 
 void OSCreateAlarm(int* p) {
