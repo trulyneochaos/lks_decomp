@@ -811,7 +811,7 @@ int gdev_cc_pre_continue(void* arg) {
 
 extern int lbl_805582B8;
 extern int fn_803DD72C(void *, unsigned long);
-int gdev_cc_write(void* buf, unsigned long len) {
+int gdev_cc_write(void* buf, int len) {
     int rv;
     if (lbl_805582B8 == 0) {
         return -0x2711;
