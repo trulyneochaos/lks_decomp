@@ -69,4 +69,9 @@ unsigned short fn_80341FF8(unkStruct_41F58 *self)
     return self->unk10;
 }
 
+void fn_80342000(unkStruct_41F58 *self)
+{
+    self->unk19 = 1;
+}
+
 void fn_80190C30(void* p);
