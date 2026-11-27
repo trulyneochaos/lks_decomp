@@ -8,11 +8,6 @@ typedef struct {
     unsigned char unk18;
 } unkStruct_84C38;
 
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-unsigned char fn_80341FC4(unkStruct_84C38* self) { return self->unk18; }
-
 typedef struct {
     unsigned char unk00;
     unsigned char pad_01[0x11];
@@ -24,5 +19,16 @@ typedef struct {
     unsigned char pad_1B;
     int unk1C;
 } unkStruct_41F58;
+
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+#pragma optimize_for_size on
+int fn_80341F48(const unsigned char* p) {
+    return p[0x11f8] != 0;
+}
+#pragma optimize_for_size reset
+
+unsigned char fn_80341FC4(unkStruct_84C38* self) { return self->unk18; }
 
 void fn_80190C30(void* p);
