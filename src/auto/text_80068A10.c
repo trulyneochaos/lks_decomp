@@ -22,10 +22,11 @@ int fn_80068A18(void* p) {
     return 0;
 }
 
-void fn_80068A34(void* p) {
-    (*(void (**)(void*))(*(char**)p + 0xC))(p);
+#pragma cplusplus on
+extern "C" void fn_80068A34(CVt80068A34* p) {
+    p->v1();
 }
-
+#pragma cplusplus reset
 void fn_80068A44(void* p)
 {
     fn_800A20D4((char*)p - 0x18);
