@@ -50,6 +50,31 @@ extern void* lbl_80557080;
 void* fn_80399CEC();
 extern int __OSInIPL;
 
+extern unsigned short lbl_805570B0;
+extern void (*lbl_80557D90)(void);
+void fn_8039E468(void);
+void fn_8039E564(void);
+extern unsigned int lbl_805580B4;
+int VIGetTvFormat(void);
+void fn_803B1E18(void*);
+void fn_803B24FC(int, int, int, int);
+
+struct RenderModeObj {
+    unsigned int viTVmode;
+    unsigned short fbWidth;
+    unsigned short efbHeight;
+    unsigned short xfbHeight;
+    unsigned short viXOrigin;
+    unsigned short viYOrigin;
+    unsigned short viWidth;
+    unsigned short viHeight;
+    unsigned int viXFBWidth;
+    unsigned char field_rendering;
+    unsigned char aa;
+    unsigned char sample_pattern[24];
+    unsigned char vfilter[7];
+};
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -525,11 +550,11 @@ void* fn_80399E6C(void* arenaStart, void* arenaEnd, int maxHeaps)
         hd->size = -1;
         hd->free = hd->allocated = 0;
     }
+    lbl_80557D60 = (void*)((unsigned long)arenaEnd & ~31);
     lbl_80557080 = (void*)-1;
     arenaStart = (void*)((unsigned long)((char*)lbl_80557D6C + arraySize));
     arenaStart = (void*)(((unsigned long)arenaStart + 31) & ~31);
     lbl_80557D64 = arenaStart;
-    lbl_80557D60 = (void*)((unsigned long)arenaEnd & ~31);
     return arenaStart;
 }
 
@@ -544,8 +569,8 @@ int fn_80399EDC(void* start, void* end)
     for (heap = 0; heap < lbl_80557D68; heap++) {
         hd = &lbl_80557D6C[heap];
         if (hd->size < 0) {
-            hd->size = (char*)end - (char*)start;
             cell = (Cell*)start;
+            hd->size = (char*)end - (char*)start;
             cell->prev = 0;
             cell->next = 0;
             cell->size = hd->size;
@@ -628,6 +653,16 @@ void* fn_80399FA8(unsigned long size, unsigned long align)
     return ptr;
 }
 
+void* memset(void* dst, int val, unsigned long n);
+extern char lbl_805580CC;
+void OSClearContext(void* context)
+{
+    *(unsigned short*)((char*)context + 0x1A0) = 0;
+    *(unsigned short*)((char*)context + 0x1A2) = 0;
+    if (context == *(void**)0x800000D8)
+        *(void**)0x800000D8 = 0;
+}
+
 extern int lbl_80557D88;
 void fn_8039BECC(void) {
     lbl_80557D88 = 1;
@@ -636,6 +671,84 @@ void fn_8039BECC(void) {
 extern int lbl_80557D80;
 void fn_8039BEFC(int arg0) {
     lbl_80557D80 = arg0;
+}
+
+void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
+{
+    struct RenderModeObj rmode;
+
+    rmode.fbWidth = fbWidth;
+    rmode.efbHeight = 0x1e0;
+    rmode.xfbHeight = xfbHeight;
+    rmode.viXOrigin = 0x28;
+    rmode.viWidth = 0x280;
+    rmode.viHeight = xfbHeight;
+    switch (VIGetTvFormat()) {
+    case 0:
+    case 2:
+        if (*(unsigned short*)0xCC00206C & 1) {
+            rmode.viTVmode = 2;
+            rmode.viYOrigin = 0;
+            rmode.viXFBWidth = 0;
+        } else {
+            rmode.viTVmode = 0;
+            rmode.viYOrigin = 0;
+            rmode.viXFBWidth = 1;
+        }
+        break;
+    case 1:
+        rmode.viTVmode = 0x14;
+        rmode.viYOrigin = 0;
+        rmode.viXFBWidth = 1;
+        break;
+    case 5:
+        rmode.viTVmode = 4;
+        rmode.viYOrigin = 0x2f;
+        rmode.viXFBWidth = 1;
+        break;
+    }
+    fn_803B1E18(&rmode);
+    fn_803B24FC(0, 0, 0x280, 0x1e0);
+}
+
+unsigned short fn_8039DF6C(void)
+{
+    unsigned short old = lbl_805570B0;
+    unsigned int enc;
+
+    if (old != 0xffff)
+        return old;
+    if (*(int*)0x800000CC == 0)
+        lbl_805570B0 = enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+    else if (*(int*)0x800000CC < 0)
+        lbl_805570B0 = enc = 0;
+    else
+        lbl_805570B0 = enc = 0;
+    lbl_80557D90 = fn_8039E468;
+    return (unsigned short)enc;
+}
+
+unsigned short OSSetFontEncode(unsigned short encode)
+{
+    unsigned short old = lbl_805570B0;
+    unsigned int enc;
+
+    if (old == 0xffff) {
+        if (*(int*)0x800000CC == 0)
+            lbl_805570B0 = enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+        else if (*(int*)0x800000CC < 0)
+            lbl_805570B0 = enc = 0;
+        else
+            lbl_805570B0 = enc = 0;
+        old = enc;
+        lbl_80557D90 = fn_8039E468;
+    }
+    if (encode <= 5) {
+        lbl_805570B0 = encode;
+        if (encode >= 3)
+            lbl_80557D90 = fn_8039E564;
+    }
+    return old;
 }
 
 extern unsigned int lbl_80557DB8;
@@ -820,6 +933,16 @@ void fn_803B5FB8(unsigned int* out)
 void fn_803B6018(unsigned int* out)
 {
     *out = (unsigned int)&lbl_804F84A0[lbl_8055808C].value;
+}
+
+void fn_803B6434(unsigned int a, unsigned int b)
+{
+    int enabled = OSDisableInterrupts();
+    lbl_805580C0 = a;
+    lbl_805580B4 = b;
+    if (a == 0)
+        memset(&lbl_805580CC, 1, 3);
+    OSRestoreInterrupts(enabled);
 }
 
 extern unsigned int lbl_805580C0;
