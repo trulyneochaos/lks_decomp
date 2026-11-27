@@ -454,7 +454,7 @@ int fn_803DA5F8(int *mutex)
     return 0x0;
 }
 
-int fn_803DA600(void)
+int fn_803DA600(int *mutex)
 {
     return 0x0;
 }
