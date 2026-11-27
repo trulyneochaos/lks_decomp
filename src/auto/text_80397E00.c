@@ -255,6 +255,15 @@ void DBPrintf(const char *fmt, ...)
 {
 }
 
+typedef void (*OSExceptionHandlerFn)(unsigned char, void*);
+extern OSExceptionHandlerFn* OSExceptionTable_80557D20;
+OSExceptionHandlerFn __OSSetExceptionHandler(unsigned char exception, OSExceptionHandlerFn handler)
+{
+    OSExceptionHandlerFn old = OSExceptionTable_80557D20[exception];
+    OSExceptionTable_80557D20[exception] = handler;
+    return old;
+}
+
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
