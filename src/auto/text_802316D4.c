@@ -6,6 +6,10 @@ void* fn_802316D4(char** p) {
     return *p + 4;
 }
 
+float fn_802316E0(float** p) {
+    return (*p)[5];
+}
+
 void fn_80231710(int* p) {
     p[0] = 0;
 }
