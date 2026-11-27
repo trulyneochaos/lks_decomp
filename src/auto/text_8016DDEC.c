@@ -5,3 +5,12 @@ int fn_8016DDEC(void)
 {
     return 0x1;
 }
+
+float fn_8016DDF4(const float* v)
+{
+    float lengthSq = v[1] * v[1];
+
+    lengthSq += v[0] * v[0];
+    return lengthSq;
+}
+
