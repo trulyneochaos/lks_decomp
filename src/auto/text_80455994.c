@@ -35,6 +35,11 @@ unsigned char fn_80455B40(void* p) {
     return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
 }
 
+unsigned char fn_80455B50(void* p)
+{
+    return **(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
+}
+
 int fn_80455B70(void)
 {
     return 2;
