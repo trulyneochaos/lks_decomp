@@ -3,6 +3,8 @@
 
 void* fn_80122A28(void* a, void* b, int c);
 float fn_80117EA4(void* p);
+void* fn_80122A28(void* a, void* b, int c);
+float fn_80117EA4(void* p);
 int fn_80206838(void* a, void* b) {
     char* p = (char*)fn_80122A28(a, b, 2);
     float r;
