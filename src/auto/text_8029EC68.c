@@ -7,6 +7,11 @@ void fn_8029EC68(void* p) {
     fn_8029E190(p);
 }
 
+#pragma dont_inline on
+void fn_8029EC7C(void* p) {
+}
+#pragma dont_inline reset
+
 int fn_8029EC80(void* p) {
     return *(unsigned char*)((char*)p + 0xea) != 0;
 }
