@@ -448,10 +448,13 @@ void fn_80399C30(void* self, unsigned int v)
 
 Cell* fn_80399C40(Cell* head, Cell* cell)
 {
-    Cell* next = head;
     Cell* prev = 0;
+    Cell* next = head;
 
-    while (next && cell > next) {
+    while (next) {
+        if (cell <= next) {
+            break;
+        }
         prev = next;
         next = next->next;
     }
@@ -461,9 +464,7 @@ Cell* fn_80399C40(Cell* head, Cell* cell)
         next->prev = cell;
         if ((char*)cell + cell->size == (char*)next) {
             cell->size += next->size;
-            next = next->next;
-            cell->next = next;
-            if (next) {
+            if ((cell->next = next = next->next) != 0) {
                 next->prev = cell;
             }
         }
@@ -481,7 +482,7 @@ Cell* fn_80399C40(Cell* head, Cell* cell)
     }
     return cell;
 }
-
+#pragma optimize_for_size reset
 extern unsigned long __OSArenaHi_80557D70;
 unsigned long OSGetMEM1ArenaHi(void)
 {
@@ -849,10 +850,10 @@ void* fn_803BA610(void* p)
     return (void*)fn_80399CEC(lbl_80557080, p);
 }
 
-int fn_80399DE4(void* a, void* b);
-int fn_803BA61C(void* p)
+void fn_80399DE4();
+void fn_803BA61C(void* p)
 {
-    return fn_80399DE4(lbl_80557080, p);
+    fn_80399DE4(lbl_80557080, p);
 }
 
 extern unsigned int lbl_80557190;
