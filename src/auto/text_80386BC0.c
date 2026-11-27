@@ -8,3 +8,8 @@ int fn_80386BC0(void* arg0) {
 int fn_80386BC8(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
+
+int fn_80386BD0(void* arg0) {
+    return *(int*)((char*)arg0 + 0x40) + (*(unsigned int*)((char*)arg0 + 0x38) >> 28) * 0x1c;
+}
+
