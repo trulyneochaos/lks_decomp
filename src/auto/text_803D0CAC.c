@@ -854,6 +854,13 @@ int fn_80415720(void)
     return 0x0;
 }
 
+extern void fn_80424398(const char *fmt, ...);
+extern const char lbl_804CED34[];
+int fn_80416600(void) {
+    fn_80424398(lbl_804CED34);
+    return 0;
+}
+
 int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
 }
