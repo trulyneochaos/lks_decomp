@@ -712,6 +712,14 @@ void TRKEXICallBack(int chan, OSContext* context) {
     TRKLoadContext(context, 0x500);
 }
 
+int TRKTargetContinue(void) {
+    TRKTargetSetStopped(0);
+    UnreserveEXI2Port();
+    TRKSwapAndGo();
+    ReserveEXI2Port();
+    return 0;
+}
+
 int udp_cc_post_stop(void)
 {
     return -1;
