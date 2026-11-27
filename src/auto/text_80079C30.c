@@ -22,7 +22,7 @@ int fn_80079C5C(unsigned char *self, unsigned int index) {
 }
 
 void fn_80079C80(void *self, unsigned int index) {
-    if (index < 4) {
+    if (index <= 3) {
         fn_8042C3B4(index);
     }
 }
