@@ -46,4 +46,12 @@ unsigned char fn_80341FA8(unkStruct_41F58* self) {
 
 unsigned char fn_80341FC4(unkStruct_84C38* self) { return self->unk18; }
 
+void fn_80341FCC(unkStruct_41F58* self, unsigned char v) {
+    if (self->unk1C != 0) {
+        self->unk18 = v;
+    } else {
+        self->unk18 = 0;
+    }
+}
+
 void fn_80190C30(void* p);
