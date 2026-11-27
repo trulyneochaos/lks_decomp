@@ -101,6 +101,22 @@ void fn_80079DC0(unsigned char *self, unsigned int index, unsigned int entry, un
     record[0x817] = second;
 }
 
+int fn_80079DF0(unsigned char *self, int index, void *state) {
+    if (!(index >= 0 && index <= 3)) {
+        return 0;
+    }
+    return fn_80079598(self + index * 0x204 + 4, state);
+}
+
+float fn_80079E34(unsigned char *self, unsigned int index) {
+    extern float fn_80079538(unsigned char *);
+
+    if (index > 3) {
+        return 0.0f;
+    }
+    return fn_80079538(self + index * 0x204 + 4);
+}
+
 extern int fn_80079598(unsigned char *, void *);
 extern float fn_80079538(unsigned char *);
 extern void *fn_80419B1C(int, void *);
