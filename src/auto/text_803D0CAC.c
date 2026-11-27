@@ -239,7 +239,7 @@ double fn_803D4F94(double x) {
     return fn_803D4D48(x);
 }
 
-extern void (*lbl_8050F1AC)(void);
+extern void (*lbl_8050F1AC[])(void);
 extern EXIControl Ecb_8050D4D0[];
 extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
@@ -454,12 +454,28 @@ void SIInit(void)
     Initialized = 1;
 }
 
+unsigned int SISetXY(unsigned int x, unsigned int y)
+{
+    unsigned int xy = (x << 16) | (y << 8);
+    int enabled = OSDisableInterrupts();
+    xy |= Si_804C87B8[1] & ~0x03FFFF00u;
+    Si_804C87B8[1] = xy;
+    *(volatile unsigned int *)0xCD006430 = xy;
+    OSRestoreInterrupts(enabled);
+    return xy;
+}
+
 #pragma optimize_for_size reset
 #pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
 void SISetSamplingRate(void* p);
 void fn_803D7DCC(void) {
     SISetSamplingRate((void*)SamplingRate_805582A8);
+}
+
+void TRKDestructEvent(TRKEvent *event)
+{
+    fn_803D8914(event->bufferId);
 }
 
 int TRKTerminateNub(void* arg) {
