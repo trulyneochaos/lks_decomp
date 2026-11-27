@@ -27,3 +27,7 @@ int fn_801B6330(void* p) {
     return *(short*)((char*)p + 0x11c) == 0;
 }
 
+int fn_801B6340(void* p) {
+    return *(short*)((char*)p + 0x11c) == 0;
+}
+
