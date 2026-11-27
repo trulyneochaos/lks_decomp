@@ -68,6 +68,17 @@ extern void *TRKGetBuffer(int bufferId);
 extern int fn_803DCBAC(const void *data, unsigned long length);
 #pragma fp_contract off
 
+typedef struct DBCommTable {
+    void (*unk_0x0)(void);
+    void (*unk_0x4)(struct DBCommTable *table);
+    void (*unk_0x8)(void);
+    void (*unk_0xC)(struct DBCommTable *table);
+    int (*unk_0x10)(void *arg0, int arg1);
+} DBCommTable;
+
+extern DBCommTable gDBCommTable;
+extern unsigned char TRK_Use_BBA;
+
 #pragma dont_inline on
 
 extern unsigned int lbl_804C82E8[];
@@ -578,8 +589,57 @@ int fn_803D9CFC(void)
     return 0x0;
 }
 
+int fn_803D9E98(void)
+{
+    unsigned char msg[0x40];
+
+    lbl_8050F1AC[0] = (void (*)(void))1;
+    fn_8000446C(msg, 0, 0x40);
+    *(unsigned int *)msg = 0x40;
+    msg[4] = 0x80;
+    msg[8] = 0;
+    *(unsigned int *)(msg + 0xc) = lbl_8050F1A8++;
+    *(unsigned int *)(msg + 0xc) = lbl_8050F1A8++;
+    fn_803DCBAC(msg, 0x40);
+    return 0;
+}
+
 void fn_803D9F20(void (*callback)(void)) {
     lbl_8050F1AC[0] = callback;
+}
+
+int fn_803D9F2C(void)
+{
+    return (int)lbl_8050F1AC[0];
+}
+
+int fn_803DA04C(int arg0, int *arg1)
+{
+    unsigned char msg[0x40];
+    void *buffer;
+    void *reply;
+    int bufferId;
+    int replyId;
+    int err;
+
+    fn_8000446C(msg, 0, 0x40);
+    msg[4] = 0xd3;
+    *(unsigned int *)msg = 0x40;
+    *(unsigned int *)(msg + 8) = arg0;
+    err = fn_803D89A4(&bufferId, &buffer);
+    if (err == 0)
+        err = fn_803D8610(buffer, msg, 0x40);
+    if (err == 0) {
+        *arg1 = 0;
+        err = fn_803DA250(buffer, &replyId, 3, 3, 0);
+        if (err == 0)
+            reply = TRKGetBuffer(replyId);
+        if (err == 0)
+            *arg1 = *(int *)((char *)reply + 0x20);
+        fn_803D8914(replyId);
+    }
+    fn_803D8914(bufferId);
+    return err;
 }
 
 void fn_803D9F20(void (*callback)(void));
