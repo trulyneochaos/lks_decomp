@@ -24,3 +24,8 @@ void fn_800FB248(char *p, char *q)
     fn_8004BDB4(q, p + 0x10);
 }
 
+void fn_800FB258(char *p, char *q)
+{
+    fn_8004BDB4(q, p + 0x1c);
+}
+
