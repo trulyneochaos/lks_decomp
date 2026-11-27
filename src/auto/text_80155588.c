@@ -14,7 +14,7 @@ public:
     virtual void unk_0x88(); virtual void unk_0x8C(); virtual void unk_0x90(); virtual void unk_0x94();
     virtual void unk_0x98(); virtual void unk_0x9C(); virtual void unk_0xA0(); virtual void unk_0xA4();
     virtual void unk_0xA8(); virtual void unk_0xAC(); virtual void unk_0xB0(); virtual void unk_0xB4();
-    virtual void unk_0xB8(); virtual void unk_0xBC(); virtual void unk_0xC0(); virtual void unk_0xC4();
+    virtual void unk_0xB8(); virtual void unk_0xBC(); virtual void unk_0xC0(short a); virtual void unk_0xC4();
     virtual void unk_0xC8(); virtual void unk_0xCC(); virtual void unk_0xD0(); virtual void unk_0xD4();
     virtual void unk_0xD8(); virtual void unk_0xDC(); virtual void unk_0xE0(); virtual void unk_0xE4();
 };
