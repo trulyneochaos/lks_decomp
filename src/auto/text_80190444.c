@@ -17,6 +17,10 @@ void fn_80190464(char* p) {
     }
 }
 
+int fn_80190480(char* p) {
+    return *(unsigned int*)(p + 0x8) != 0;
+}
+
 void fn_8019052C(char* p) {
     fn_800F7D50(p + 0x10);
 }
