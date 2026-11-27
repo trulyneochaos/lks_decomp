@@ -23,6 +23,13 @@ void fn_8023171C(int* p, unsigned int idx) {
     }
 }
 
+unsigned short fn_80231748(unsigned short** p) {
+    if (*p != 0) {
+        return **p;
+    }
+    return 0;
+}
+
 void fn_802317C4(int* p) {
     p[1] = 0;
 }
