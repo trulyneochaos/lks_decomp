@@ -6,12 +6,13 @@ extern const float lbl_80559DBC;
 
 void fn_800E3480(char *p)
 {
+    float v = lbl_80559DB8;
     p[0x8] = 1;
     *(float *)(p + 0xc) = lbl_80559DBC;
     p[0x10] = 1;
     p[0x1] = 0;
     p[0x0] = 0;
-    *(float *)(p + 0x4) = lbl_80559DB8;
+    *(float *)(p + 0x4) = v;
 }
 
 void fn_800E34AC(char *p)
