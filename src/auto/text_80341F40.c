@@ -55,4 +55,9 @@ void fn_80341FCC(unkStruct_41F58* self, unsigned char v) {
     }
 }
 
+int fn_80341FF0(unkStruct_41F58 *self)
+{
+    return self->unk1C;
+}
+
 void fn_80190C30(void* p);
