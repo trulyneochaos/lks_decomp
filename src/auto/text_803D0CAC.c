@@ -708,7 +708,8 @@ extern void TRKSwapAndGo(void);
 extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
-    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
+    void (*init)(void*, void*) = gDBCommTable.unk_0x0;
+    init(buffer, TRKEXICallBack);
     gDBCommTable.unk_0x18(&gDBCommTable);
     return 0;
 }
@@ -1049,6 +1050,15 @@ void fn_803ECC84(void) {
     void** p = (void**)(lbl_80544878 + 0x74);
     if (*p != 0) {
         fn_803E8690(*p);
+        *p = 0;
+    }
+}
+
+extern void* fn_803EBA90(void* p);
+void fn_803ECCC8(void) {
+    void** p = (void**)(lbl_80544878 + 0x74);
+    if (*p != 0) {
+        fn_803EBA90(*p);
         *p = 0;
     }
 }
