@@ -34,6 +34,13 @@ unsigned short fn_804481CC(const unsigned char **cursor)
     return value;
 }
 
+unsigned short fn_80448244(const unsigned char **cursor)
+{
+    unsigned short value = *(const unsigned short *)*cursor;
+    *cursor += 2;
+    return value;
+}
+
 int fn_8044827C(unsigned char **pp)
 {
     unsigned char *s = *pp;
@@ -100,6 +107,11 @@ void fn_804497A8(void* p, float a) {
 
 void fn_804497B0(void* p, float a) {
     *(float*)((char*)p + 0x30) = a;
+}
+
+void fn_804497B8(void* p, float v)
+{
+    *(float*)((char*)p + 0x2c) += v;
 }
 
 void fn_80449F6C(void *self, unsigned short value)
