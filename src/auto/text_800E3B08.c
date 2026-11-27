@@ -17,3 +17,19 @@ void fn_800E3B08(void *obj)
     fields[2] = 0;
     *(int *)((char *)obj + 0x58) = 0;
 }
+
+int fn_800E3B20(const short *fields)
+{
+    return fields[0] != 0;
+}
+
+void fn_800E3B30(void *obj)
+{
+    short *fields = obj;
+    fields[1] = fields[0];
+    fields[0] = 0;
+    *(int *)((char *)obj + 0x8) = -1;
+}
+
+#pragma optimize_for_size reset
+
