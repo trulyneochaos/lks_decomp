@@ -19,6 +19,11 @@ void fn_80105D24(void *object)
     }
 }
 
+short fn_80105D58(void *object, short arg)
+{
+    return fn_80106F84((char *)object + 0xC, arg);
+}
+
 void fn_80105D80(void *object)
 {
     fn_80106FE4((char *)object + 0xC);
