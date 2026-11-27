@@ -6,6 +6,11 @@ int fn_800D7110(void)
     return 0x80;
 }
 
+int fn_800D7118(void)
+{
+    return 0x7e;
+}
+
 int fn_800D7130(void)
 {
     return 0x64;
