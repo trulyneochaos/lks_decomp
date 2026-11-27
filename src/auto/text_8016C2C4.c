@@ -28,5 +28,10 @@ void fn_8016C2E4(short *value, int flag)
     *value = 0;
 }
 
+int fn_8016C300(const short *value)
+{
+    return *value;
+}
+
 #pragma optimize_for_size reset
 
