@@ -36,6 +36,26 @@ extern void fn_80417AC8(void);
 extern int fn_8039AF0C(void *, void *, int, int, void (*)(void), void *);
 extern unsigned char lbl_80558380;
 extern void fn_803EAED8(const char*, ...);
+typedef struct TRKEvent {
+    int type;
+    unsigned int id;
+    int bufferId;
+} TRKEvent;
+
+typedef struct TRKEventQueue {
+    int mutex;
+    int count;
+    int head;
+    TRKEvent events[2];
+    unsigned int nextId;
+} TRKEventQueue;
+
+extern TRKEventQueue lbl_8050D7B0;
+extern void fn_80433A70(void *self, int index);
+extern void fn_803D8914(int bufferId);
+extern int fn_803DA5F0(int *mutex);
+extern int fn_803DA5F8(int *mutex);
+extern void fn_8000449C(void *destination, const void *source, unsigned long size);
 #pragma fp_contract off
 
 #pragma dont_inline on
@@ -277,9 +297,10 @@ int fn_803D5304(int chan, char *bytes, int length, int mode)
     return 1;
 }
 
+#pragma scheduling off
 int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
 {
-    EXIControl *exi = &Ecb_8050D4D0[chan];
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
     int enabled = OSDisableInterrupts();
     volatile unsigned int (*regs)[5] = (volatile unsigned int (*)[5])0xcd006800;
     if ((exi->state & 3) || !(exi->state & 4)) {
@@ -298,7 +319,7 @@ int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
     OSRestoreInterrupts(enabled);
     return 1;
 }
-
+#pragma scheduling reset
 extern void SetExiInterruptMask(int chan, EXIControl *exi);
 EXICallback fn_803D571C(int chan, EXICallback callback)
 {
@@ -389,6 +410,23 @@ int EXIUnlock(int chan)
     }
     OSRestoreInterrupts(enabled);
     return 1;
+}
+
+extern int EXIGetID(int, unsigned int, unsigned int *);
+extern void OSRegisterVersion(const char *);
+extern void SISetSamplingRate(void *);
+extern void SIInterruptHandler(int, void *);
+extern void __OSSetInterruptHandler(int, void (*)(int, void *));
+extern unsigned int SIGetType(int);
+extern int OSRestoreInterrupts(int);
+extern const char *__SIVersion;
+extern int Si_804C87B8[];
+extern int Packet_8050D590[][8];
+extern int fn_803DEA2C(void *, int, int);
+void UnlockedHandler(int chan, void *context)
+{
+    unsigned int id;
+    EXIGetID(chan, 0, &id);
 }
 
 #pragma optimize_for_size reset
