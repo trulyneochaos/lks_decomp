@@ -1,3 +1,5 @@
+extern unsigned int lbl_805580B0;
+
 extern unsigned int lbl_805580C0;
 extern unsigned int lbl_805580BC;
 extern unsigned int lbl_805580B8;
@@ -685,7 +687,6 @@ void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
     rmode.viHeight = xfbHeight;
     switch (VIGetTvFormat()) {
     case 0:
-    case 2:
         if (*(unsigned short*)0xCC00206C & 1) {
             rmode.viTVmode = 2;
             rmode.viYOrigin = 0;
@@ -700,6 +701,17 @@ void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
         rmode.viTVmode = 0x14;
         rmode.viYOrigin = 0;
         rmode.viXFBWidth = 1;
+        break;
+    case 2:
+        if (*(unsigned short*)0xCC00206C & 1) {
+            rmode.viTVmode = 2;
+            rmode.viYOrigin = 0;
+            rmode.viXFBWidth = 0;
+        } else {
+            rmode.viTVmode = 0;
+            rmode.viYOrigin = 0;
+            rmode.viXFBWidth = 1;
+        }
         break;
     case 5:
         rmode.viTVmode = 4;
@@ -718,12 +730,16 @@ unsigned short fn_8039DF6C(void)
 
     if (old != 0xffff)
         return old;
-    if (*(int*)0x800000CC == 0)
-        lbl_805570B0 = enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
-    else if (*(int*)0x800000CC < 0)
-        lbl_805570B0 = enc = 0;
-    else
-        lbl_805570B0 = enc = 0;
+    if (*(int*)0x800000CC == 0) {
+        enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+        lbl_805570B0 = enc;
+    } else if (*(int*)0x800000CC < 0) {
+        enc = 0;
+        lbl_805570B0 = enc;
+    } else {
+        enc = 0;
+        lbl_805570B0 = enc;
+    }
     lbl_80557D90 = fn_8039E468;
     return (unsigned short)enc;
 }
@@ -734,12 +750,16 @@ unsigned short OSSetFontEncode(unsigned short encode)
     unsigned int enc;
 
     if (old == 0xffff) {
-        if (*(int*)0x800000CC == 0)
-            lbl_805570B0 = enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
-        else if (*(int*)0x800000CC < 0)
-            lbl_805570B0 = enc = 0;
-        else
-            lbl_805570B0 = enc = 0;
+        if (*(int*)0x800000CC == 0) {
+            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            lbl_805570B0 = enc;
+        } else if (*(int*)0x800000CC < 0) {
+            enc = 0;
+            lbl_805570B0 = enc;
+        } else {
+            enc = 0;
+            lbl_805570B0 = enc;
+        }
         old = enc;
         lbl_80557D90 = fn_8039E468;
     }
@@ -942,6 +962,17 @@ void fn_803B6434(unsigned int a, unsigned int b)
     lbl_805580B4 = b;
     if (a == 0)
         memset(&lbl_805580CC, 1, 3);
+    OSRestoreInterrupts(enabled);
+}
+
+extern char lbl_805580C8;
+void fn_803B6498(unsigned int a, unsigned int b)
+{
+    int enabled = OSDisableInterrupts();
+    lbl_805580BC = a;
+    lbl_805580B0 = b;
+    if (a == 0)
+        memset(&lbl_805580C8, 1, 3);
     OSRestoreInterrupts(enabled);
 }
 
