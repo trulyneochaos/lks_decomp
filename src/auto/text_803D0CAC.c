@@ -512,6 +512,40 @@ int fn_803D7F08(const TRKEvent *event)
     return result;
 }
 
+int TRKGetNextEvent(TRKEvent *event)
+{
+    int found = 0;
+
+    fn_803DA5F8(&lbl_8050D7B0.mutex);
+    if (lbl_8050D7B0.count > 0) {
+        fn_8000449C(event, &lbl_8050D7B0.events[lbl_8050D7B0.head], sizeof(*event));
+        ++lbl_8050D7B0.head;
+        --lbl_8050D7B0.count;
+        if (lbl_8050D7B0.head == 2) {
+            lbl_8050D7B0.head = 0;
+        }
+        found = 1;
+    }
+    fn_803DA5F0(&lbl_8050D7B0.mutex);
+    return found;
+}
+
+int TRKInitializeEventQueue(void)
+{
+    fn_803DA600(&lbl_8050D7B0.mutex);
+    fn_803DA5F8(&lbl_8050D7B0.mutex);
+    lbl_8050D7B0.count = 0;
+    lbl_8050D7B0.head = 0;
+    lbl_8050D7B0.nextId = 0x100;
+    fn_803DA5F0(&lbl_8050D7B0.mutex);
+    return 0;
+}
+
+void TRKNubWelcome(void)
+{
+    TRK_board_display("MetroTRK for Revolution v0.");
+}
+
 int TRKTerminateNub(void* arg) {
     fn_803D8AE0(arg);
     return 0;
@@ -789,6 +823,14 @@ void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
 }
 
+extern void* fn_803E8690(void* p);
+void fn_803EBD30(void** p) {
+    if (*p != 0) {
+        fn_803E8690(*p);
+        *p = 0;
+    }
+}
+
 extern void fn_803F473C(void *self);
 void fn_803EBFF0(void *self)
 {
@@ -924,6 +966,11 @@ extern void fn_80433BE0(void *self, int index);
 void fn_8043319C(void *self)
 {
     fn_80433BE0(*(void **)((char *)self + 0x20), *(int *)self);
+}
+
+int fn_804346A0(int value)
+{
+    return fn_803DF150(lbl_804D226C, value);
 }
 
 void fn_80434D60(void);
