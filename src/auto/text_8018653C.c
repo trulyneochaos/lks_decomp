@@ -55,7 +55,10 @@ extern "C" int fn_8018653C(void* self)
 extern "C" int fn_80186550(void* self)
 {
     Dispatch8018653C* child = *(Dispatch8018653C**)((char*)self + 0x8C);
-    return child == 0 ? 0 : child->unk_0x14();
+    if (child != 0) {
+        return child->unk_0x14();
+    }
+    return 0;
 }
 
 extern "C" void fn_80186574(void)
@@ -87,6 +90,13 @@ extern "C" void fn_80186604(void* p) {
 #pragma cplusplus on
 extern "C" void fn_80186618(void* p) {
     (*(Unk8018653CV**)((char*)p + 0x8c))->f12();
+}
+
+#pragma cplusplus on
+extern "C" void fn_80186654(void* self)
+{
+    Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
+    child->f15();
 }
 
 extern "C" void fn_801866F4(void* self)
