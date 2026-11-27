@@ -39,3 +39,7 @@ int fn_80231BD4(unsigned int flags) {
     return (flags >> 2) & 1;
 }
 
+int fn_80231BDC(unsigned int flags) {
+    return (flags >> 3) & 1;
+}
+
