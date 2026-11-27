@@ -17,6 +17,10 @@ void fn_80372504(int* p) {
     p[1] = 0;
 }
 
+void fn_80372514(WordPair* dst, const WordPair* src) {
+    *dst = *src;
+}
+
 void fn_80372550(WordPair* dst, const WordPair* src) {
     *dst = *src;
 }
