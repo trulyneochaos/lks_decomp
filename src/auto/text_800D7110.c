@@ -11,6 +11,11 @@ int fn_800D7118(void)
     return 0x7e;
 }
 
+int fn_800D7120(void)
+{
+    return 0x68;
+}
+
 int fn_800D7130(void)
 {
     return 0x64;
