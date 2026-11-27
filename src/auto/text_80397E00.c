@@ -237,11 +237,19 @@ void PPCMthid2(unsigned int value)
     __mtspr(920, value);
 }
 
+void PPCMtwpar(unsigned int value)
+{
+    __mtspr(921, value);
+}
+
+#pragma auto_inline off
+#pragma dont_inline on
 void PPCDisableSpeculation(void)
 {
     fn_80397E18(PPCMfhid0() | 0x200);
 }
-#pragma inline_depth reset
+#pragma dont_inline reset
+#pragma auto_inline reset
 
 void DBPrintf(const char *fmt, ...)
 {
