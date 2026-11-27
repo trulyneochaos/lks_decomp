@@ -29,6 +29,15 @@ int fn_80341F48(const unsigned char* p) {
     return p[0x11f8] != 0;
 }
 
+void fn_80341F58(unkStruct_41F58* self)
+{
+    self->unk00 = 0;
+    self->unk1C = 0;
+    self->unk18 = 1;
+    self->unk12 = 0;
+    self->unk1A = 0;
+}
+
 unsigned char fn_80341F8C(unkStruct_41F58* self) {
     if (self->unk1C == 0) {
         return 0;
