@@ -844,9 +844,9 @@ int fn_803B8B78(void)
     return 1;
 }
 
-int fn_803BA610(void* p)
+void* fn_803BA610(void* p)
 {
-    return fn_80399CEC(lbl_80557080, p);
+    return (void*)fn_80399CEC(lbl_80557080, p);
 }
 
 int fn_80399DE4(void* a, void* b);
