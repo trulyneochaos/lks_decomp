@@ -9,3 +9,12 @@ void fn_802B9354(char* p)
         *(int*)(p + 0x14) = 0;
     }
 }
+
+void fn_802B9378(char* p, int a)
+{
+    *(int*)(p + 0x10) = a;
+    *(int*)(p + 0x18) = 0;
+    *(int*)(p + 0x14) = 0;
+    *(unsigned char*)(p + 0x1c) = 1;
+}
+
