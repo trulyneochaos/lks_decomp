@@ -25,6 +25,17 @@ float fn_802310D4(void* self)
     return ((float*)(lbl_80557A30 + 0x28))[index];
 }
 
+float fn_80231100(void* self)
+{
+    unsigned char* entry = *(unsigned char**)((unsigned char*)self + 4);
+    unsigned short index = entry[0x29];
+
+    if (index >= 6) {
+        return 0.0f;
+    }
+    return ((float*)(lbl_80557A30 + 0x40))[index];
+}
+
 unsigned short fn_8023135C(void* self)
 {
     unsigned char* entry = *(unsigned char**)((unsigned char*)self + 4);
