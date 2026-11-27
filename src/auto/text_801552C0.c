@@ -124,6 +124,12 @@ extern "C" void fn_80155310(void* self)
     child->unk_0xB0();
 }
 
+extern "C" void fn_80155324(void* self)
+{
+    Dispatch* child = *(Dispatch**)((char*)self + 0x8C);
+    child->unk_0xB4();
+}
+
 extern "C" void fn_8015534C(void* self)
 {
     (*(Dispatch801552C0**)((char*)self + 0x8C))->unk_0x70();
