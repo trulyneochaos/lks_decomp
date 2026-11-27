@@ -34,7 +34,7 @@ extern "C" int fn_80391C08(unsigned long key, unsigned long arg)
         obj = 0;
     else {
         obj = p;
-        if (((CSub *)obj)->v12() != 2)
+        if (((CSub *)obj)->v10() != 2)
             obj = 0;
     }
     if (obj == 0)
