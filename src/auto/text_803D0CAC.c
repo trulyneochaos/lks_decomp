@@ -56,6 +56,9 @@ extern void fn_803D8914(int bufferId);
 extern int fn_803DA5F0(int *mutex);
 extern int fn_803DA5F8(int *mutex);
 extern void fn_8000449C(void *destination, const void *source, unsigned long size);
+extern void *lbl_804D226C;
+extern int fn_803DF150(void *object, int value);
+extern void TRK_board_display(const char *message);
 #pragma fp_contract off
 
 #pragma dont_inline on
