@@ -58,7 +58,7 @@ unsigned short fn_80448244(const unsigned char *volatile *cursor)
 
 unsigned char fn_80448260(const unsigned char *volatile *cursor)
 {
-    unsigned char value = *(const volatile unsigned char *)*cursor;
+    unsigned char value = **cursor;
     *cursor += 1;
     return value;
 }
@@ -145,12 +145,10 @@ extern "C" void fn_80449454(void *self, float x, float y)
     };
 
     char *bytes = (char *)self;
-    float width;
-
-    y /= (*(Dimensions **)(bytes + 0x48))->height();
-    width = (*(Dimensions **)(bytes + 0x48))->width();
-    *(float *)(bytes + 0x28) = y;
-    *(float *)(bytes + 0x24) = x / width;
+    float scaledY = y / (*(Dimensions **)(bytes + 0x48))->height();
+    float scaledX = x / (*(Dimensions **)(bytes + 0x48))->width();
+    *(float *)(bytes + 0x28) = scaledY;
+    *(float *)(bytes + 0x24) = scaledX;
 }
 #pragma sdata2_threshold 8
 
@@ -240,21 +238,21 @@ extern "C" void fn_80449DCC(void *self, int encoding)
     extern const ReadMethod lbl_804D4638[];
     ReadMethod *read = (ReadMethod *)((char *)self + 4);
     const ReadMethod *methods = lbl_804D4638;
-    if (encoding == 2) {
+    switch (encoding) {
+    case 0:
+        *read = methods[0];
+        break;
+    case 1:
+        *read = methods[1];
+        break;
+    case 2:
         *read = methods[2];
-        return;
+        break;
+    case 3:
+    default:
+        *read = methods[3];
+        break;
     }
-    if (encoding < 2) {
-        if (encoding == 0) {
-            *read = methods[0];
-            return;
-        }
-        if (encoding >= 0) {
-            *read = methods[1];
-            return;
-        }
-    }
-    *read = methods[3];
 }
 #pragma cplusplus reset
 void *fn_80449E74(void *self, int flag)
@@ -357,13 +355,12 @@ void *fn_8044A108(void *p, int flag)
 
 extern char lbl_804D47B0[];
 extern char lbl_804D4758[];
-extern unsigned int lbl_804D4748[3];
+typedef struct { unsigned int words[3]; } FontDefaults;
+extern FontDefaults lbl_804D4748;
 void *fn_8044A3D0(void *p)
 {
     *(void **)p = lbl_804D47B0;
-    *(unsigned int *)((char *)p + 4) = lbl_804D4748[0];
-    *(unsigned int *)((char *)p + 8) = lbl_804D4748[1];
-    *(unsigned int *)((char *)p + 12) = lbl_804D4748[2];
+    *(FontDefaults *)((char *)p + 4) = lbl_804D4748;
     *(void **)p = lbl_804D4758;
     *(void **)((char *)p + 16) = 0;
     *(void **)((char *)p + 20) = 0;
@@ -437,18 +434,16 @@ int fn_8044A4F4(void *p)
 }
 
 unsigned int fn_8044A504(void* p) {
-    Rgb3* q = (Rgb3*)(*(char**)((char*)p + 0x14) + 4);
-    return (q->r << 24) | (q->g << 16) | (q->b << 8);
+    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
+    return (q[6] << 8) | (*(unsigned short*)(q + 4) << 16);
 }
 
-void fn_8044A51C(void* p, Rgb3* c) {
-    Rgb3* q = (Rgb3*)(*(char**)((char*)p + 0x14) + 4);
-    unsigned char r = c->r;
-    unsigned char g = c->g;
-    unsigned char b = c->b;
-    q->r = r;
-    q->g = g;
-    q->b = b;
+void fn_8044A51C(void* p, unsigned char* c) {
+    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
+    int i;
+    for (i = 0; i < 3; i++) {
+        q[4 + i] = c[i];
+    }
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
@@ -483,14 +478,15 @@ signed char fn_8044A5E0(void *self)
     return width.advance;
 }
 
-GlyphWidth fn_8044A62C(void *self, unsigned short code)
+Rgb3 fn_8044A62C(void *self, unsigned short code)
 {
     unsigned short *node;
     unsigned short index;
     char *data;
     unsigned short *range;
-    GlyphWidth *width;
-    for (node = *(unsigned short **)(*(char **)((char *)self + 0x14) + 0x10); node != 0;
+    Rgb3 *width;
+    data = *(char **)((char *)self + 0x14);
+    for (node = *(unsigned short **)(data + 0x10); node != 0;
          node = *(unsigned short **)((char *)node + 8)) {
         if (node[0] <= code && code <= node[1]) {
             index = fn_8044A7C8(self, node, code);
@@ -505,11 +501,11 @@ found:
     for (range = *(unsigned short **)(data + 0xc); range != 0;
          range = *(unsigned short **)((char *)range + 4)) {
         if (range[0] <= index && index <= range[1]) {
-            width = (GlyphWidth *)((char *)range + 8) + (index - range[0]);
+            width = (Rgb3 *)((char *)range + 8) + (index - range[0]);
             goto done;
         }
     }
-    width = (GlyphWidth *)(data + 4);
+    width = (Rgb3 *)(data + 4);
 done:
     return *width;
 }
