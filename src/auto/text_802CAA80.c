@@ -42,3 +42,8 @@ void fn_802CAB00(void *p, void *q)
     fn_8029EFA4(q, *(void **)((char *)p + 0x34));
 }
 
+void fn_802CAB10(void *p, void *q)
+{
+    fn_8029EFA4(q, *(void **)((char *)p + 0x38));
+}
+
