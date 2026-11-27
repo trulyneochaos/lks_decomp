@@ -7,3 +7,9 @@ void fn_803C552C(void*, void (*)(void*, short), int, int);
 void fn_800E95D4(void) {
     fn_803C552C(lbl_804D9AF8, fn_800E9594, 0xc, 0x3c);
 }
+
+extern char lbl_804D9DD8[];
+void fn_800E95F0(void) {
+    fn_803C552C(lbl_804D9DD8, fn_800E9594, 0xc, 0x3c);
+}
+
