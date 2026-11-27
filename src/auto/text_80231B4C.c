@@ -41,7 +41,7 @@ void fn_80231BB4(unsigned short* flags) {
 
 void fn_80231BC4(unsigned short* flags) {
     unsigned int value = *flags;
-    *flags = value & ~4u;
+    *flags = value & ~2u;
 }
 
 int fn_80231BD4(unsigned int flags) {
