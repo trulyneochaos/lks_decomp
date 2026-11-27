@@ -11,3 +11,7 @@ void fn_801C3144(void* p, float v) {
     *(float*)((char*)p + 0xb4) = v;
 }
 
+void fn_801C314C(void* p) {
+    *(unsigned char*)((char*)p + 0xd0) = 1;
+}
+
