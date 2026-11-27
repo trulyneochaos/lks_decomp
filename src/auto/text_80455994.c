@@ -25,6 +25,12 @@ unsigned char fn_80455B0C(void *p)
     return *((unsigned char *)*(void **)((char *)p + 0x14) + 0x16);
 }
 
+int fn_80455B18(void *p)
+{
+    const unsigned char *data = *(unsigned char **)((char *)p + 0x14);
+    return data[0x14] - data[0x16];
+}
+
 int fn_80455B70(void)
 {
     return 2;
