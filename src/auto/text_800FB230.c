@@ -19,8 +19,8 @@ void fn_800FB240(char *p)
 }
 
 char *fn_8004BDB4(char *dst, const char *src);
-char *fn_800FB248(const char *p, char *dst)
+void fn_800FB248(char *p, char *q)
 {
-    return fn_8004BDB4(dst, p + 0x10);
+    fn_8004BDB4(q, p + 0x10);
 }
 
