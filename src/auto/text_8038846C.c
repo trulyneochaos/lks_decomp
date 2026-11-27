@@ -1,16 +1,30 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct {
-    int pad[8];
-    void* (*slot20)(void*, int);
-} Vtbl;
+#pragma cplusplus on
+class Returned {
+public:
+    unsigned char pad[0xe];
+    bool unk_0xE;
+};
 
-typedef void* (*Fn)(void*, int);
-void fn_8038846C(void* self, int a, int b)
+class Dispatch {
+public:
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual Returned* v20(int);
+    virtual Returned* v24(int);
+};
+
+extern "C" void fn_8038846C(Dispatch* self, int a, int b)
 {
-    void* o = (*(Fn)(*(int*)self + 0x20))(self, a);
+    Returned* o = self->v20(a);
     if (o != 0) {
-        *(unsigned char*)((char*)o + 0xe) = b == 0;
+        o->unk_0xE = (b == 0);
     }
 }
+#pragma cplusplus reset
