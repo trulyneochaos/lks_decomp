@@ -11,6 +11,34 @@ typedef struct Unk8004B4C4 {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8014E804(void *);
+extern void fn_8014E798(void *, unsigned short);
+void fn_8005148C(Unk8004B4C4 *self, const unsigned char *value)
+{
+    unsigned char a = value[0];
+    unsigned char b = value[1];
+    unsigned char c = value[2];
+    unsigned char d = value[3];
+    unsigned char *bytes = (unsigned char *)self;
+    bytes[0x3E8] = a;
+    bytes[0x3E9] = b;
+    bytes[0x3EA] = c;
+    bytes[0x3EB] = d;
+}
+
+void fn_800514B0(unsigned char *value, const Unk8004B4C4 *self)
+{
+    const unsigned char *bytes = (const unsigned char *)self;
+    value[0] = bytes[0x3E8];
+    value[1] = bytes[0x3E9];
+    value[2] = bytes[0x3EA];
+    value[3] = bytes[0x3EB];
+}
+
+void fn_800514D4(Unk8004B4C4 *self, float value)
+{
+    *(float *)((char *)self + 0x3EC) = value;
+}
+
 int fn_80051510(Unk8004B4C4 *self)
 {
     return fn_8014E804(self->unk_10);
