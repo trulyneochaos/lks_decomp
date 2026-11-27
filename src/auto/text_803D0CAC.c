@@ -228,29 +228,55 @@ extern EXIControl Ecb_8050D4D0[];
 extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
 extern int fn_8039F074(int);
+#pragma scheduling off
+#pragma optimize_for_size on
 void SetExiInterruptMask(int chan, EXIControl *exi) {
+    const EXIControl *blocks = Ecb_8050D4D0;
     switch (chan) {
     case 0:
-        if ((exi->exiCallback || Ecb_8050D4D0[2].exiCallback) && !(exi->state & 16))
-            __OSUnmaskInterrupts(0x410000);
-        else
+        if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
             __OSMaskInterrupts(0x410000);
+        else
+            __OSUnmaskInterrupts(0x410000);
         break;
     case 1:
-        if (exi->exiCallback && !(exi->state & 16))
-            __OSUnmaskInterrupts(0x80000);
-        else
+        if (!exi->exiCallback || (exi->state & 16))
             __OSMaskInterrupts(0x80000);
+        else
+            __OSUnmaskInterrupts(0x80000);
         break;
     case 2:
-        if (fn_8039F074(25) && !(exi->state & 16))
-            __OSUnmaskInterrupts(0x40);
-        else
+        if (!fn_8039F074(25) || (exi->state & 16))
             __OSMaskInterrupts(0x40);
+        else
+            __OSUnmaskInterrupts(0x40);
+        break;
+    case 3:
+    default:
         break;
     }
 }
+#pragma optimize_for_size reset
+#pragma scheduling reset
+extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
+extern int EXISync(int chan);
+int fn_803D5304(int chan, void *buffer, int length, int mode)
+{
+    char *bytes = buffer;
+    while (length != 0) {
+        int chunk = length < 4 ? length : 4;
+        if (!EXIImm(chan, bytes, chunk, mode, 0))
+            return 0;
+        if (!EXISync(chan))
+            return 0;
+        bytes += chunk;
+        length -= chunk;
+    }
+    return 1;
+}
 
+#pragma optimize_for_size reset
+#pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
 void SISetSamplingRate(void* p);
 void fn_803D7DCC(void) {
@@ -451,6 +477,12 @@ extern int fn_803E6DB4(void *, unsigned int, unsigned int);
 int fn_803E7B10(void *data)
 {
     return fn_803E6DB4(data, 0x461, 0x1c);
+}
+
+extern int fn_803E6E94(void *, unsigned int, unsigned int);
+int fn_803E7B1C(void *data)
+{
+    return fn_803E6E94(data, 0x461, 0x1c);
 }
 
 void* fn_803E8E90(void* p)
