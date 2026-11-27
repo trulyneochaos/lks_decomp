@@ -80,3 +80,7 @@ int fn_80231C24(int* p) {
     return *(unsigned short*)((char*)p[1] + 0x24);
 }
 
+int fn_80231C30(int* p) {
+    return *(unsigned short*)((char*)p[1] + 0x26);
+}
+
