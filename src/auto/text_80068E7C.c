@@ -53,6 +53,13 @@ void fn_80068F5C(void* self, float* src)
     *(float*)(p + 0x7c) = src[3];
 }
 
+void fn_80068F80(void* self, float a, float b)
+{
+    unsigned char* p = (unsigned char*)self;
+    *(float*)(p + 0x94) = a;
+    *(float*)(p + 0x98) = b;
+}
+
 float fn_80068F94(void* self)
 {
     return *(float*)((unsigned char*)self + 0x98);
