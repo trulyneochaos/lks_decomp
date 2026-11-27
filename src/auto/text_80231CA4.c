@@ -11,6 +11,10 @@ float fn_80231CAC(int* p) {
     return a * b;
 }
 
+int fn_80231CCC(int* p) {
+    return *(unsigned short*)((char*)p[1] + 0x22);
+}
+
 int fn_80231CD8(int* p) {
     return *(unsigned short*)((char*)p[1] + 0x20);
 }
