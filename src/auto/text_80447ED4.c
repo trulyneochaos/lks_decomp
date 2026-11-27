@@ -85,7 +85,7 @@ int fn_8044B1FC(char* p) {
     return *(int*)(p + 0x54);
 }
 
-extern void fn_80448508(void *p, int flag);
+extern void *fn_80448508(void *p, int flag);
 extern void __dl__FPv(void *p);
 void *fn_8044B260(void *p, int flag)
 {
