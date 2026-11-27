@@ -6,6 +6,10 @@ void fn_80264484(void *p) {
     *(unsigned int *)((char *)p + 0x220) |= 0x40000;
 }
 
+void fn_80264494(void *p) {
+    *(unsigned int *)((char *)p + 0x220) &= ~0x40000;
+}
+
 int fn_802644AC(void *p) {
     return fn_80231408((char *)p + 0x5ec);
 }
