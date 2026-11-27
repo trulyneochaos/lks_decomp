@@ -3,6 +3,7 @@
 
 void fn_8029EC6C(void* p);
 void fn_8029E190(void* p);
+void fn_8029D008(void* p);
 void fn_8029EC68(void* p) {
     fn_8029E190(p);
 }
