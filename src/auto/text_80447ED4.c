@@ -17,6 +17,40 @@ int fn_80448158(void* p, unsigned long sig, unsigned short version, unsigned sho
     return *(unsigned short*)((char*)p + 0xe) >= count;
 }
 
+unsigned short fn_804481CC(const unsigned char **cursor)
+{
+    const unsigned char *bytes = *cursor;
+    unsigned short value = bytes[0];
+
+    if ((value & 0x80) == 0) {
+        *cursor += 1;
+    } else if ((value & 0xe0) == 0xc0) {
+        value = ((value & 0x1f) << 6) | (bytes[1] & 0x3f);
+        *cursor += 2;
+    } else {
+        value = ((value & 0x1f) << 12) | ((bytes[1] & 0x3f) << 6) | (bytes[2] & 0x3f);
+        *cursor += 3;
+    }
+    return value;
+}
+
+int fn_8044827C(unsigned char **pp)
+{
+    unsigned char *s = *pp;
+    int c = s[0];
+    int wide = 0;
+    if ((c >= 0x81 && c < 0xa0) || c >= 0xe0) {
+        wide = 1;
+    }
+    if (wide) {
+        c = (c << 8) | s[1];
+        *pp += 2;
+    } else {
+        *pp += 1;
+    }
+    return c;
+}
+
 void fn_80448548(void* p, unsigned long v)
 {
     *(unsigned long*)((char*)p + 0x48) = v;
@@ -111,6 +145,11 @@ unsigned char fn_8044A478(void *p)
 
 unsigned char fn_8044A4AC(void* p) {
     return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
+}
+
+unsigned char fn_8044A4BC(void* p)
+{
+    return **(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
 }
 
 int fn_8044A4DC(void)
