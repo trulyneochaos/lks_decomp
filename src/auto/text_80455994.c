@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80455A90(void *p, int flag);
+extern void* fn_80455A90(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern void* fn_80455A3C(void*);
 extern char lbl_804D6A88[];
@@ -14,6 +14,14 @@ extern char lbl_804D6A2C[];
 void fn_80455AD0(void* p, void* a, void* b) {
     *(void**)((char*)p + 0x10) = a;
     *(void**)((char*)p + 0x14) = b;
+}
+
+void* fn_80455ADC(void* p)
+{
+    void* old = *(void**)((char*)p + 0x10);
+    *(void**)((char*)p + 0x10) = 0;
+    *(void**)((char*)p + 0x14) = 0;
+    return old;
 }
 
 unsigned char fn_80455AF4(void* p)
