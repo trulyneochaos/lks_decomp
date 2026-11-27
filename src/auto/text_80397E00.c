@@ -248,6 +248,26 @@ void PPCDisableSpeculation(void)
 {
     fn_80397E18(PPCMfhid0() | 0x200);
 }
+
+struct OSContext;
+extern const char lbl_804B22F0[];
+void OSReport(const char *, ...);
+void OSDumpContext(struct OSContext *);
+void PPCHalt(void);
+#pragma push
+#pragma auto_inline off
+#pragma dont_inline on
+void fn_80397F8C(void)
+{
+    unsigned int contextAddress = *(unsigned int *)0xC0;
+    struct OSContext *context = (struct OSContext *)(contextAddress + 0x80000000u);
+
+    OSReport(lbl_804B22F0);
+    OSDumpContext(context);
+    PPCHalt();
+}
+#pragma pop
+
 #pragma dont_inline reset
 #pragma auto_inline reset
 
