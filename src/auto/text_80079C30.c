@@ -33,7 +33,10 @@ void fn_80079C94(void *self, unsigned int index) {
 }
 
 void fn_80079CA8(unsigned char *self, int index) {
-    if (index < 0 || index > 3) {
+    if (index < 0) {
+        return;
+    }
+    if (index > 3) {
         return;
     }
     (self + index * 0x204)[4] = 1;
@@ -93,8 +96,15 @@ void fn_80079DC0(unsigned char *self, unsigned int index, unsigned int entry, un
     if (entry >= 17) {
         return;
     }
-    record = (unsigned char *)((unsigned int)(self + index * 0x55) + entry * 5);
+    record = self + (index * 0x55 + entry * 5);
     record[0x816] = first;
     record[0x817] = second;
+}
+
+extern int fn_80079598(unsigned char *, void *);
+extern float fn_80079538(unsigned char *);
+extern void *fn_80419B1C(int, void *);
+void fn_80079EB0(unsigned char *self) {
+    self[0] = 1;
 }
 
