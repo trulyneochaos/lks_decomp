@@ -189,6 +189,23 @@ float fn_804497D8(void* p)
     return *(float*)((char*)p + 0x2c);
 }
 
+LinkNode *fn_80449EF8(int *count, LinkNode **it)
+{
+    LinkNode *node = *it;
+    LinkNode *end = node->next;
+    while (node != end) {
+        LinkNode *next = node->next;
+        LinkNode *prev = node->prev;
+        next->prev = prev;
+        prev->next = next;
+        (*count)--;
+        node->next = 0;
+        node->prev = 0;
+        node = next;
+    }
+    return end;
+}
+
 void fn_80449F6C(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
@@ -312,6 +329,7 @@ int fn_8044B1FC(char* p) {
 
 extern void *fn_80448508(void *p, int flag);
 extern void __dl__FPv(void *p);
+#pragma dont_inline on
 void *fn_8044B260(void *p, int flag)
 {
     if (p != 0) {
