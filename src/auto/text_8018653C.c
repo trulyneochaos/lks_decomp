@@ -75,3 +75,7 @@ extern "C" void fn_8018658C(void* p) {
     (*(Unk8018653CV**)((char*)p + 0x8c))->f5();
 }
 
+extern "C" void fn_801865DC(void* p) {
+    (*(Unk8018653CV**)((char*)p + 0x8c))->f9();
+}
+
