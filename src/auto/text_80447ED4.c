@@ -103,23 +103,25 @@ float fn_8044944C(const void *self)
     return *(const float *)((const char *)self + 0x28);
 }
 
-void fn_80449454(void *self, float x, float y)
-{
-    typedef int (*Method)(void *);
-    char *bytes = (char *)self;
-    void *object = *(void **)(bytes + 0x48);
-    Method *methods = *(Method **)object;
-    float scaledY = y / methods[4](object);
-    int width;
-
-    object = *(void **)(bytes + 0x48);
-    methods = *(Method **)object;
-    width = methods[3](object);
-    *(float *)(bytes + 0x28) = scaledY;
-    *(float *)(bytes + 0x24) = x / width;
-}
-
 #pragma cplusplus on
+#pragma sdata2_type off
+extern "C" void fn_80449454(void *self, float x, float y)
+{
+    class Dimensions {
+    public:
+        virtual void unk_08() = 0;
+        virtual int width() = 0;
+        virtual int height() = 0;
+    };
+
+    char *bytes = (char *)self;
+    float scaledY = y / (*(Dimensions **)(bytes + 0x48))->height();
+    float scaledX = x / (*(Dimensions **)(bytes + 0x48))->width();
+    *(float *)(bytes + 0x28) = scaledY;
+    *(float *)(bytes + 0x24) = scaledX;
+}
+#pragma sdata2_type reset
+
 extern "C" float fn_80449524(void *self)
 {
     class Dispatch {
