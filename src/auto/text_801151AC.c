@@ -13,6 +13,10 @@ void fn_801151B4(void* p, void* dst) {
     *(float*)((char*)dst + 0x8) = *(float*)((char*)p + 0x514);
 }
 
+unsigned char fn_801151D0(void* p) {
+    return *(unsigned char*)((char*)p + 0x708);
+}
+
 void fn_802312B4(void*);
 void fn_801151F8(void* p) {
     fn_802312B4((char*)p + 0x360);
