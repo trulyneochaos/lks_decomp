@@ -614,6 +614,11 @@ void* fn_803DEFF0(void* p) {
     return p;
 }
 
+int fn_803DF124(void **args, int alignment)
+{
+    return fn_803DEA2C(args[1], alignment, (int)args[2]);
+}
+
 void fn_803DEADC(void* p);
 void fn_803DF134(void* self) {
     fn_803DEADC(*(char**)((char*)self + 4));
