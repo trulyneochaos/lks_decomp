@@ -146,7 +146,7 @@ extern "C" void fn_80449454(void *self, float x, float y)
     *(float *)(bytes + 0x28) = scaledY;
     *(float *)(bytes + 0x24) = scaledX;
 }
-#pragma sdata2_type reset
+#pragma sdata2_threshold 8
 
 extern "C" float fn_80449524(void *self)
 {
