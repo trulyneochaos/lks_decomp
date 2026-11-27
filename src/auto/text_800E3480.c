@@ -22,7 +22,7 @@ void fn_800E34AC(char *p)
     *(float *)(p + 0x4) = lbl_80559DB8;
 }
 
-void fn_800E34C4(char *p)
+void fn_800E34C4(unsigned char *p)
 {
     if (p[0x0] != 0) {
         p[0x0] = 0;
