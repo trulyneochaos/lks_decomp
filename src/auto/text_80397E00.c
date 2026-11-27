@@ -1,3 +1,5 @@
+extern unsigned int lbl_805580AC;
+
 extern unsigned int lbl_805580B0;
 
 extern unsigned int lbl_805580C0;
@@ -973,6 +975,17 @@ void fn_803B6498(unsigned int a, unsigned int b)
     lbl_805580B0 = b;
     if (a == 0)
         memset(&lbl_805580C8, 1, 3);
+    OSRestoreInterrupts(enabled);
+}
+
+extern char lbl_805580C4;
+void fn_803B64FC(unsigned int a, unsigned int b)
+{
+    int enabled = OSDisableInterrupts();
+    lbl_805580B8 = a;
+    lbl_805580AC = b;
+    if (a == 0)
+        memset(&lbl_805580C4, 1, 3);
     OSRestoreInterrupts(enabled);
 }
 
