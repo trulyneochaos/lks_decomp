@@ -7,10 +7,6 @@ typedef struct LinkNode {
     struct LinkNode *next;
     struct LinkNode *prev;
 } LinkNode;
-typedef struct {
-    signed char left, width, advance;
-} GlyphWidth;
-
 extern void *fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
@@ -104,14 +100,15 @@ int fn_80448550(void* self)
 
 void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
 {
-    int a0 = a[0];
-    int a1 = a[1];
-    int a2 = a[2];
-    int a3 = a[3];
-    int b0 = b[0];
-    int b1 = b[1];
-    int b2 = b[2];
-    int b3 = b[3];
+    unsigned char b3, b2, b1, b0, a3, a2, a1, a0;
+    a0 = a[0];
+    a1 = a[1];
+    a2 = a[2];
+    a3 = a[3];
+    b0 = b[0];
+    b1 = b[1];
+    b2 = b[2];
+    b3 = b[3];
     dst[0] = a0;
     dst[1] = a1;
     dst[2] = a2;
