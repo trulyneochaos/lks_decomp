@@ -728,11 +728,11 @@ int TRKTargetContinue(void) {
 }
 
 unsigned char fn_803DCF2C(void) {
-    return *(unsigned char *)&lbl_8050F748;
+    return *(unsigned char *)lbl_8050F748;
 }
 
 void fn_803DCF3C(unsigned char value) {
-    *(unsigned char *)&lbl_8050F748 = value;
+    lbl_8050F748[0] = value;
 }
 
 int udp_cc_post_stop(void)
@@ -829,31 +829,32 @@ int gdev_cc_write(void* buf, int len) {
 
 extern void *fn_803DD4B0(void *p);
 extern void fn_803DD250(void *, void *, unsigned long);
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int gdev_cc_read(void* buf, int len) {
     unsigned char tmp[0x500];
-    int rv = 0;
+    unsigned long rv = 0;
+    unsigned char *cc = lbl_8050FC50;
     if (lbl_805582B8 == 0) {
         return -0x2711;
     }
-    while ((unsigned long)fn_803DD4B0(lbl_8050FC50) < (unsigned long)len) {
-        int n;
+    while ((unsigned long)fn_803DD4B0(cc) < (unsigned long)len) {
         rv = 0;
-        n = fn_803DD608();
-        if (n == 0) {
+        if ((rv = fn_803DD608()) == 0) {
             continue;
         }
-        rv = fn_803DD6AC(tmp, len);
-        if (rv != 0) {
+        if ((rv = fn_803DD6AC(tmp, len)) != 0) {
             continue;
         }
-        fn_803DD358(lbl_8050FC50, tmp, n);
+        fn_803DD358(cc, tmp, rv);
     }
     if (rv == 0) {
         fn_803DD250(lbl_8050FC50, buf, len);
     }
     return rv;
 }
-
+#pragma pop
 int gdev_cc_close(void)
 {
     return 0x0;
@@ -1150,10 +1151,13 @@ int fn_80425E80(void *arg0, void *arg1) {
 int fn_80428CAC(signed char chan) {
     unsigned short value;
     int level = OSDisableInterrupts();
-    if (chan >= 0 && chan < 0x10)
-        value = lbl_805526A8[chan];
-    else
+    if (chan < 0) {
         value = 0;
+    } else if (chan < 0x10) {
+        value = lbl_805526A8[chan];
+    } else {
+        value = 0;
+    }
     OSRestoreInterrupts(level);
     return value;
 }
