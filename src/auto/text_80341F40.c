@@ -27,6 +27,14 @@ typedef struct {
 int fn_80341F48(const unsigned char* p) {
     return p[0x11f8] != 0;
 }
+
+unsigned char fn_80341F8C(unkStruct_41F58* self) {
+    if (self->unk1C == 0) {
+        return 0;
+    }
+    return self->unk19;
+}
+
 #pragma optimize_for_size reset
 
 unsigned char fn_80341FC4(unkStruct_84C38* self) { return self->unk18; }
