@@ -31,8 +31,10 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
     if ((value & 0x80) == 0) {
         *cursor += 1;
     } else if ((value & 0xe0) == 0xc0) {
-        value = ((value & 0x1f) << 6) | (bytes[1] & 0x3f);
-        *cursor += 2;
+        const unsigned char *next = *cursor + 2;
+        unsigned char second = bytes[1];
+        *cursor = next;
+        value = ((value & 0x1f) << 6) | (second & 0x3f);
     } else {
         value = ((value & 0x1f) << 12) | ((bytes[1] & 0x3f) << 6) | (bytes[2] & 0x3f);
         *cursor += 3;
@@ -42,8 +44,10 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 
 unsigned short fn_80448244(const unsigned char *volatile *cursor)
 {
-    unsigned short value = *(const unsigned short *)*cursor;
-    *cursor += 2;
+    const unsigned char *bytes = *cursor;
+    const unsigned char *next = *cursor + 2;
+    unsigned short value = *(const unsigned short *)bytes;
+    *cursor = next;
     return value;
 }
 
@@ -206,6 +210,18 @@ LinkNode *fn_80449EF8(int *count, LinkNode **it)
     return end;
 }
 
+LinkNode *fn_80449F40(int *count, LinkNode **it, LinkNode *node)
+{
+    LinkNode *next = *it;
+    LinkNode *prev = next->prev;
+    node->next = next;
+    node->prev = prev;
+    next->prev = node;
+    prev->next = node;
+    (*count)++;
+    return node;
+}
+
 void fn_80449F6C(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
@@ -267,6 +283,10 @@ int fn_8044A484(void *p)
     return data[0x14] - data[0x16];
 }
 
+signed char fn_8044A498(void* p) {
+    return *((signed char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 2);
+}
+
 unsigned char fn_8044A4AC(void* p) {
     return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
 }
@@ -284,6 +304,11 @@ int fn_8044A4DC(void)
 int fn_8044A4F4(void *p)
 {
     return (*(signed char **)((char *)p + 0x14))[1];
+}
+
+unsigned int fn_8044A504(void* p) {
+    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
+    return (*(unsigned short*)(q + 4) << 16) | (q[6] << 8);
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
@@ -340,6 +365,7 @@ void *fn_8044B260(void *p, int flag)
     }
     return p;
 }
+#pragma dont_inline reset
 
 void fn_8044B34C(void* p, float v)
 {
