@@ -11,3 +11,11 @@ public:
 #pragma cplusplus reset
 
 void fn_801535F8(void* p, void* q);
+
+#pragma cplusplus on
+extern "C" void fn_80155168(void* p, void* q)
+{
+    ((Dispatch80155168*)p)->unk_0x34();
+    fn_801535F8(p, q);
+}
+#pragma cplusplus reset
