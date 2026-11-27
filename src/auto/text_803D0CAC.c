@@ -1046,19 +1046,13 @@ int fn_80425E80(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80425DBC, lbl_805514A0 + 0x1000);
 }
 
-extern unsigned short lbl_805526A8[];
-extern unsigned char lbl_8050F748;
-extern unsigned char lbl_8050FC50[];
-extern int fn_803DD608(void);
-extern int fn_803DD6AC(unsigned char *buf, int len);
-extern void fn_803DD358(void *table, unsigned char *buf, int len);
 int fn_80428CAC(signed char chan) {
     unsigned short value;
     int level = OSDisableInterrupts();
-    if (chan < 0 || chan >= 0x10)
-        value = 0;
-    else
+    if (chan >= 0 && chan < 0x10)
         value = lbl_805526A8[chan];
+    else
+        value = 0;
     OSRestoreInterrupts(level);
     return value;
 }
