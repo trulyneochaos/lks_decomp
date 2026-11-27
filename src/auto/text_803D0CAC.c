@@ -69,11 +69,13 @@ extern int fn_803DCBAC(const void *data, unsigned long length);
 #pragma fp_contract off
 
 typedef struct DBCommTable {
-    void (*unk_0x0)(void);
+    void (*unk_0x0)(void *arg0, void *arg1);
     void (*unk_0x4)(struct DBCommTable *table);
     void (*unk_0x8)(void);
     void (*unk_0xC)(struct DBCommTable *table);
     int (*unk_0x10)(void *arg0, int arg1);
+    void (*unk_0x14)(void);
+    void (*unk_0x18)(struct DBCommTable *table);
 } DBCommTable;
 
 extern DBCommTable gDBCommTable;
