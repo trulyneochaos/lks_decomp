@@ -31,10 +31,10 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
     if ((value & 0x80) == 0) {
         *cursor += 1;
     } else if ((value & 0xe0) == 0xc0) {
-        const unsigned char *next = *cursor + 2;
-        unsigned char second = bytes[1];
-        *cursor = next;
-        value = ((value & 0x1f) << 6) | (second & 0x3f);
+        const unsigned char *current = *cursor;
+        unsigned int low = bytes[1] & 0x3f;
+        *cursor = current + 2;
+        value = ((value & 0x1f) << 6) | low;
     } else {
         value = ((value & 0x1f) << 12) | ((bytes[1] & 0x3f) << 6) | (bytes[2] & 0x3f);
         *cursor += 3;
@@ -110,7 +110,7 @@ float fn_8044944C(const void *self)
 }
 
 #pragma cplusplus on
-#pragma sdata2_type off
+#pragma sdata2_threshold 0
 extern "C" void fn_80449454(void *self, float x, float y)
 {
     class Dimensions {
@@ -340,14 +340,16 @@ void fn_8044A51C(void* p, unsigned char* c) {
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
 int fn_8044A53C(void* p, unsigned short code) {
     unsigned short* node;
-    unsigned short result = 0xFFFF;
+    unsigned short result;
     for (node = *(unsigned short**)(*(char**)((char*)p + 0x14) + 0x10); node != 0;
          node = *(unsigned short**)((char*)node + 8)) {
         if (node[0] <= code && code <= node[1]) {
             result = fn_8044A7C8(p, node, code);
-            break;
+            goto found;
         }
     }
+    result = 0xFFFF;
+found:
     if (result != 0xFFFF) {
         *(unsigned short*)(*(char**)((char*)p + 0x14) + 2) = result;
         return 1;
