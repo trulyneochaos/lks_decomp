@@ -32,3 +32,20 @@ void fn_8010C734(LList* l, LNode* n) {
     }
 }
 
+void fn_8010C778(LList* l, LNode* n) {
+    LNode* h = l->head;
+    if (h == 0) {
+        fn_8010C734(l, n);
+        return;
+    }
+    while (h->next != 0) {
+        h = h->next;
+    }
+    h->next = n;
+    n->prev = h;
+}
+
+int fn_8010C838(LList* l) {
+    return l->head == 0;
+}
+
