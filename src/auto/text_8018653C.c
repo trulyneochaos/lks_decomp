@@ -10,3 +10,20 @@ public:
     virtual int unk_0x14() = 0;
     virtual int unk_0x18() = 0;
 };
+#pragma cplusplus on
+class Unk8018653CV {
+public:
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+};
+#pragma cplusplus reset
