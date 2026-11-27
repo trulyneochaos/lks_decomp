@@ -3,7 +3,12 @@ typedef struct Unk8004B4C4 {
     void *unk_10;
     unsigned char pad_14[0x3BC - 0x14];
     int *unk_3BC;
-    unsigned char pad_3C0[0x4C8 - 0x3C0];
+    unsigned char pad_3C0[0x3E8 - 0x3C0];
+    struct {
+        unsigned char bytes[4];
+    } unk_3E8;
+    float unk_3EC;
+    unsigned char pad_3F0[0x4C8 - 0x3F0];
     unsigned char unk_4C8;
 } Unk8004B4C4;
 
