@@ -10,3 +10,17 @@ void fn_802B31F0(void* p)
 {
     dtor_802AF8F4((char*)p - 0x18);
 }
+
+int fn_802B31F8(void* p)
+{
+    int* v = (int*)p;
+    v[6] = 0;
+    v[5] = 0;
+    v[4] = 0;
+    v[3] = 0;
+    v[2] = 0;
+    v[1] = 0;
+    v[0] = 0;
+    return 1;
+}
+
