@@ -50,15 +50,16 @@ int fn_801499F4(void* p) {
     }
     return 0;
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 void fn_80149A40(void* p) {
     int i;
+    short v = lbl_8055AA38;
     for (i = 0; i < 4; i++) {
-        *(short*)((char*)p + 0x38 + i * 2) = lbl_8055AA38;
+        *(short*)((char*)p + 0x38 + i * 2) = v;
     }
     *(int*)((char*)p + 0x40) = 0;
 }
-
+#pragma optimize_for_size reset
 int fn_80149A6C(void* p) {
     return *(int*)((char*)p + 0x4c);
 }
