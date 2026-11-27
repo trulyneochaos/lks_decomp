@@ -17,11 +17,12 @@ void fn_800E3B08(Unk800E3B08 *obj)
     obj->unk_0x4 = 0;
     obj->unk_0x58 = 0;
 }
+#pragma optimize_for_size on
 int fn_800E3B20(const Unk800E3B08 *obj)
 {
     return obj->unk_0x0 != 0;
 }
-
+#pragma optimize_for_size reset
 void fn_800E3B30(Unk800E3B08 *obj)
 {
     obj->unk_0x2 = obj->unk_0x0;
