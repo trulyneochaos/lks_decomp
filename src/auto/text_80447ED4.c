@@ -34,7 +34,7 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
     return value;
 }
 
-unsigned short fn_80448244(const unsigned char **cursor)
+unsigned short fn_80448244(const unsigned char *volatile *cursor)
 {
     unsigned short value = *(const unsigned short *)*cursor;
     *cursor += 2;
@@ -113,21 +113,34 @@ void fn_80449454(void *self, float x, float y)
     *(float *)(bytes + 0x24) = x / width;
 }
 
-double fn_80449524(void *self)
+#pragma cplusplus on
+extern "C" float fn_80449524(void *self)
 {
-    typedef int (*Method)(void *);
-    void *object = *(void **)((char *)self + 0x48);
-    Method *methods = *(Method **)object;
-    int value = methods[3](object);
-    return *(float *)((char *)self + 0x24) * (double)value;
+    class Dispatch {
+    public:
+        virtual void unk_0x08() = 0;
+        virtual int unk_0x0C() = 0;
+    };
+    Dispatch *object = *(Dispatch **)((char *)self + 0x48);
+    float value = object->unk_0x0C();
+    return *(float *)((char *)self + 0x24) * value;
 }
-
+#pragma cplusplus reset
 double fn_80449588(void *self)
 {
     typedef int (*Method)(void *);
     void *object = *(void **)((char *)self + 0x48);
     Method *methods = *(Method **)object;
     int value = methods[4](object);
+    return *(float *)((char *)self + 0x28) * (double)value;
+}
+
+double fn_804495EC(void *self)
+{
+    typedef int (*Method)(void *);
+    void *object = *(void **)((char *)self + 0x48);
+    Method *methods = *(Method **)object;
+    int value = methods[5](object);
     return *(float *)((char *)self + 0x28) * (double)value;
 }
 
