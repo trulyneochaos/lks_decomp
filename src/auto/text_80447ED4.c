@@ -38,9 +38,9 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
     if ((value & 0x80) == 0) {
         *cursor += 1;
     } else if ((value & 0xe0) == 0xc0) {
-        const unsigned char *current = *cursor;
-        unsigned char second = bytes[1];
-        *cursor = current + 2;
+        const unsigned char *next = *cursor + 2;
+        unsigned int second = bytes[1];
+        *cursor = next;
         value = ((value & 0x1f) << 6) | (second & 0x3f);
     } else {
         value = ((value & 0x1f) << 12) | ((bytes[1] & 0x3f) << 6) | (bytes[2] & 0x3f);
@@ -51,7 +51,7 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 
 unsigned short fn_80448244(const unsigned char *volatile *cursor)
 {
-    unsigned short value = *(const volatile unsigned short *)*cursor;
+    unsigned short value = *(const unsigned short *)*cursor;
     *cursor += 2;
     return value;
 }
@@ -66,10 +66,10 @@ unsigned char fn_80448260(const unsigned char *volatile *cursor)
 unsigned short fn_8044827C(unsigned char **pp)
 {
     unsigned char *s = *pp;
-    unsigned int c = s[0];
+    unsigned char c = s[0];
     unsigned short result;
     int wide = 0;
-    if ((0x81 <= c && c <= 0x9f) || 0xe0 <= c) {
+    if ((0x81 <= c && c < 0xa0) || 0xe0 <= c) {
         wide = 1;
     }
     if (wide) {
@@ -102,10 +102,25 @@ int fn_80448550(void* self)
     return *(int*)((char*)self + 0x48);
 }
 
-void fn_80448FD0(Bytes8 *dst, Bytes4 *a, Bytes4 *b)
+void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
 {
-    dst->a = *a;
-    dst->b = *b;
+    unsigned char b3, b2, b1, b0, a3, a2, a1, a0;
+    a0 = a[0];
+    a1 = a[1];
+    a2 = a[2];
+    a3 = a[3];
+    b0 = b[0];
+    b1 = b[1];
+    b2 = b[2];
+    b3 = b[3];
+    dst[0] = a0;
+    dst[1] = a1;
+    dst[2] = a2;
+    dst[3] = a3;
+    dst[4] = b0;
+    dst[5] = b1;
+    dst[6] = b2;
+    dst[7] = b3;
 }
 
 float fn_80449444(const void *self)
@@ -120,7 +135,6 @@ float fn_8044944C(const void *self)
 
 #pragma cplusplus on
 #pragma sdata2_threshold 0
-#pragma scheduling off
 extern "C" void fn_80449454(void *self, float x, float y)
 {
     class Dimensions {
@@ -138,7 +152,6 @@ extern "C" void fn_80449454(void *self, float x, float y)
     *(float *)(bytes + 0x28) = y;
     *(float *)(bytes + 0x24) = x / width;
 }
-#pragma scheduling on
 #pragma sdata2_threshold 8
 
 extern "C" float fn_80449524(void *self)
@@ -220,7 +233,6 @@ float fn_804497E0(const void *self)
 }
 
 #pragma cplusplus on
-#pragma optimize_for_size on
 extern "C" void fn_80449DCC(void *self, int encoding)
 {
     class TextReader;
@@ -228,25 +240,22 @@ extern "C" void fn_80449DCC(void *self, int encoding)
     extern const ReadMethod lbl_804D4638[];
     ReadMethod *read = (ReadMethod *)((char *)self + 4);
     const ReadMethod *methods = lbl_804D4638;
-    switch (encoding) {
-    case 0:
-        *read = methods[0];
-        break;
-    case 1:
-        *read = methods[1];
-        break;
-    case 2:
+    if (encoding == 2) {
         *read = methods[2];
-        break;
-    case 3:
-        *read = methods[3];
-        break;
-    default:
-        *read = methods[3];
-        break;
+        return;
     }
+    if (encoding < 2) {
+        if (encoding == 0) {
+            *read = methods[0];
+            return;
+        }
+        if (encoding >= 0) {
+            *read = methods[1];
+            return;
+        }
+    }
+    *read = methods[3];
 }
-#pragma optimize_for_size reset
 #pragma cplusplus reset
 void *fn_80449E74(void *self, int flag)
 {
@@ -428,15 +437,18 @@ int fn_8044A4F4(void *p)
 }
 
 unsigned int fn_8044A504(void* p) {
-    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
-    return (q[6] << 8) | (*(unsigned short*)(q + 4) << 16);
+    Rgb3* q = (Rgb3*)(*(char**)((char*)p + 0x14) + 4);
+    return (q->r << 24) | (q->g << 16) | (q->b << 8);
 }
 
 void fn_8044A51C(void* p, Rgb3* c) {
     Rgb3* q = (Rgb3*)(*(char**)((char*)p + 0x14) + 4);
-    q->r = c->r;
-    q->g = c->g;
-    q->b = c->b;
+    unsigned char r = c->r;
+    unsigned char g = c->g;
+    unsigned char b = c->b;
+    q->r = r;
+    q->g = g;
+    q->b = b;
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
