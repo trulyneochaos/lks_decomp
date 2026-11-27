@@ -4,12 +4,21 @@
 extern void* fn_8043D68C(char* p);
 
 #pragma cplusplus on
+class Returned {
+public:
+    unsigned char pad[0xe];
+    bool unk_0xE;
+};
+
 class DispatchObject {
 public:
     virtual void slot08();
     virtual void slot0C();
     virtual void slot10();
     virtual void slot14(int);
+    virtual void slot18();
+    virtual void slot1C();
+    virtual Returned* slot20(int);
 };
 #pragma cplusplus reset
 
@@ -63,7 +72,9 @@ int fn_804417F4(void *p)
 int fn_80441808(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return ((w >> 28) & 0xF) * 0x20 + *(int *)((char *)p + 0x58) + ((w >> 24) & 0xF) * 0x14;
+    int n = (w >> 24) & 0xF;
+    int base = *(int *)((char *)p + 0x58);
+    return base + n * 0x14 + (w >> 28) * 0x20;
 }
 
 int fn_80441828(void *p)
