@@ -499,6 +499,13 @@ Cell* fn_80399C40(Cell* head, Cell* cell)
     return cell;
 }
 
+void* fn_80399E5C(void* heap)
+{
+    void* prev = lbl_80557080;
+    lbl_80557080 = heap;
+    return prev;
+}
+
 extern void (*lbl_8055720C)(void);
 extern HeapDesc* lbl_80557D6C;
 extern int lbl_80557D68;
@@ -1016,5 +1023,10 @@ extern void fn_80399808(OSAlarm* alarm);
 void fn_803C5020(void)
 {
     lbl_80557208();
+}
+
+void fn_803C502C(void)
+{
+    lbl_8055720C();
 }
 
