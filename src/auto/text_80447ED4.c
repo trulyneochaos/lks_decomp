@@ -90,6 +90,11 @@ unsigned char fn_8044A460(void* p)
     return *(unsigned char*)(*(char**)((char*)p + 0x14) + 0x15);
 }
 
+unsigned char fn_8044A478(void *p)
+{
+    return *((unsigned char *)*(void **)((char *)p + 0x14) + 0x16);
+}
+
 unsigned char fn_8044A4AC(void* p) {
     return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
 }
