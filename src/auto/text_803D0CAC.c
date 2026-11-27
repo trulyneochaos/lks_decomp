@@ -606,14 +606,14 @@ int fn_803D9CFC(void)
 int fn_803D9E98(void)
 {
     unsigned char msg[0x40];
-    unsigned int *nextId = (unsigned int *)lbl_8050F1A8;
+    unsigned int *nextId = lbl_8050F1A8;
 
     *(int *)((char *)lbl_8050F1AC) = 1;
     fn_8000446C(msg, 0, 0x40);
     *(unsigned int *)msg = 0x40;
     msg[4] = 0x80;
     msg[8] = 0;
-    *(unsigned int *)(msg + 0xc) = *(unsigned int *)lbl_8050F1A8;
+    *(unsigned int *)(msg + 0xc) = *nextId;
     *nextId += 1;
     *(unsigned int *)(msg + 0xc) = *nextId;
     *nextId += 1;
@@ -627,7 +627,7 @@ void fn_803D9F20(void (*callback)(void)) {
 
 int fn_803D9F2C(void)
 {
-    return (int)lbl_8050F1AC[0];
+    return *(int *)((char *)lbl_8050F1AC);
 }
 
 int fn_803DA04C(int arg0, int *arg1)
@@ -691,6 +691,25 @@ void fn_803DCC54(void)
     if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
         gDBCommTable.unk_0x4(&gDBCommTable);
     }
+}
+
+extern unsigned char lbl_80544878[];
+extern void OSEnableScheduler(void);
+extern void TRKLoadContext(OSContext* context, int id);
+extern void TRKTargetSetStopped(int stopped);
+extern void UnreserveEXI2Port(void);
+extern void TRKSwapAndGo(void);
+extern void ReserveEXI2Port(void);
+extern void TRKEXICallBack(int chan, OSContext* context);
+int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
+    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
+    gDBCommTable.unk_0x18(&gDBCommTable);
+    return 0;
+}
+
+void TRKEXICallBack(int chan, OSContext* context) {
+    OSEnableScheduler();
+    TRKLoadContext(context, 0x500);
 }
 
 int udp_cc_post_stop(void)
