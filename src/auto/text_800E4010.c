@@ -18,11 +18,12 @@ unsigned short fn_800E4040(char *p)
     return *(unsigned short *)(p + 0x11c);
 }
 
+#pragma optimize_for_size on
 int fn_800E4048(char *p, int mask)
 {
     return (*(unsigned short *)(p + 0x11c) & (mask & 0xffff)) != 0;
 }
-
+#pragma optimize_for_size reset
 void fn_800E4060(char *p, unsigned char v)
 {
     fn_800E34F4(p + 0x24a4, v);
