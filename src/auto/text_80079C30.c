@@ -4,9 +4,7 @@
 extern int fn_80079254(unsigned char *);
 extern int fn_80079268(unsigned char *, int);
 extern void fn_8042C3B4(unsigned int);
-extern int fn_80079254(unsigned char *);
-extern int fn_80079268(unsigned char *, int);
-extern void fn_8042C3B4(unsigned int);
+
 int fn_80079C30(unsigned char *self, unsigned int index) {
     if (index > 3) {
         return 0;
@@ -34,16 +32,11 @@ void fn_80079C94(void *self, unsigned int index) {
     }
 }
 
-unsigned char *fn_80079CA8(unsigned char *self, int index) {
-    if (index < 0) {
-        return self;
+void fn_80079CA8(unsigned char *self, int index) {
+    if (index < 0 || index > 3) {
+        return;
     }
-    if (index > 3) {
-        return self;
-    }
-    self += index * 0x204;
-    self[4] = 1;
-    return self;
+    (self + index * 0x204)[4] = 1;
 }
 
 int fn_80079CD0(unsigned char *self, unsigned int index, int button) {
@@ -79,7 +72,7 @@ int fn_80079D48(unsigned char *self, unsigned int index, unsigned int entry) {
     if (entry >= 17) {
         return 0;
     }
-    record = (unsigned char *)((unsigned int)(self + index * 0x55) + entry * 5);
+    record = self + (index * 0x55 + entry * 5);
     flags = record[0x818];
     if (flags & 0x80) {
         if (flags & 1) {
@@ -100,7 +93,7 @@ void fn_80079DC0(unsigned char *self, unsigned int index, unsigned int entry, un
     if (entry >= 17) {
         return;
     }
-    record = entry * 5 + (self + index * 0x55);
+    record = (unsigned char *)((unsigned int)(self + index * 0x55) + entry * 5);
     record[0x816] = first;
     record[0x817] = second;
 }
