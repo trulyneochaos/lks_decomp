@@ -69,12 +69,10 @@ extern "C" int fn_8018653C(void* self)
 
 extern "C" int fn_80186550(void* self)
 {
-    Dispatch8018653C* child = *(Dispatch8018653C**)((char*)self + 0x8C);
-    if (child == 0) {
+    if (*(Dispatch8018653C**)((char*)self + 0x8C) == 0) {
         return 0;
-    } else {
-        return child->unk_0x14();
     }
+    return (*(Dispatch8018653C**)((char*)self + 0x8C))->unk_0x14();
 }
 
 extern "C" void fn_80186574(void)
@@ -169,6 +167,12 @@ extern "C" void fn_80186780(void* self)
 {
     Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
     child->f30();
+}
+
+extern "C" void fn_80186794(void* self)
+{
+    Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
+    child->f31();
 }
 
 #pragma cplusplus reset
