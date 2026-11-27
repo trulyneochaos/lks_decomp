@@ -208,6 +208,10 @@ extern double fn_803D4D48(double);
 void fn_803D4F90(void) {
 }
 
+double fn_803D4F94(double x) {
+    return fn_803D4D48(x);
+}
+
 extern void (*lbl_8050F1AC)(void);
 extern EXIControl Ecb_8050D4D0[];
 extern unsigned int __OSMaskInterrupts(unsigned int);
