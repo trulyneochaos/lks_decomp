@@ -5,3 +5,8 @@ int fn_803573B4(unsigned int flags)
 {
     return (flags >> 2) & 1;
 }
+
+void fn_803573BC(void)
+{
+}
+
