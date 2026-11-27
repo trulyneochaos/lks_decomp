@@ -99,3 +99,9 @@ public:
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801552FC(void* self)
+{
+    (*(Dispatch801552C0**)((char*)self + 0x8C))->unk_0xAC();
+}
