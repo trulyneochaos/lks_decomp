@@ -18,6 +18,15 @@ typedef struct OSAlarmQueue {
     OSAlarm* head;
     OSAlarm* tail;
 } OSAlarmQueue;
+extern OSAlarmQueue AlarmQueue_80557D58;
+extern unsigned char ShutdownFunctionInfo_804B26F8[];
+void DecrementerExceptionHandler(unsigned char, void*);
+void OSRegisterShutdownFunction(void*);
+long long __OSGetSystemTime(void);
+void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler);
+extern void* lbl_80557080;
+int fn_80399CEC(void* a, void* b);
+extern int __OSInIPL;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -330,6 +339,7 @@ void OSRegisterVersion(const char* id)
 extern int __OSInIPL;
 extern char* lbl_80557078;
 extern char lbl_80557D38[5];
+void* memcpy(void*, const void*, unsigned long);
 char* fn_803993B8(void)
 {
     signed char* name = (signed char*)0x80003194;
@@ -339,17 +349,39 @@ char* fn_803993B8(void)
     } else if (name[0] < '0' || ('9' < name[0] && name[0] < 'A') || 'Z' < name[0]) {
         name = (signed char*)0x80003180;
     }
-    lbl_80557D38[0] = name[0];
-    lbl_80557D38[1] = name[1];
-    lbl_80557D38[2] = name[2];
-    lbl_80557D38[3] = name[3];
+    memcpy(lbl_80557D38, name, 4);
     lbl_80557D38[4] = 0;
     return lbl_80557D38;
+}
+
+extern void* lbl_80557080;
+int fn_80399CEC(void* a, void* b);
+extern OSAlarmQueue AlarmQueue_80557D58;
+extern unsigned char ShutdownFunctionInfo_804B26F8[];
+void DecrementerExceptionHandler(unsigned char, void*);
+void OSRegisterShutdownFunction(void*);
+long long __OSGetSystemTime(void);
+void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler);
+void __OSInitAlarm(void)
+{
+    if (__OSGetExceptionHandler(8) != DecrementerExceptionHandler) {
+        AlarmQueue_80557D58.head = AlarmQueue_80557D58.tail = 0;
+        __OSSetExceptionHandler(8, DecrementerExceptionHandler);
+        OSRegisterShutdownFunction(ShutdownFunctionInfo_804B26F8);
+    }
 }
 
 void OSCreateAlarm(int* p) {
     p[0] = 0;
     p[1] = 0;
+}
+
+void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
+{
+    int enabled = OSDisableInterrupts();
+    alarm->period = 0;
+    InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80399B9C(int* p, int v) {
