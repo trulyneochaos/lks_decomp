@@ -20,3 +20,8 @@ unsigned short fn_802314F8(void* p)
     return *(unsigned short*)(*(char**)p + 0x56);
 }
 
+float fn_80231504(void* p)
+{
+    return *(float*)(*(char**)p + 0x20);
+}
+
