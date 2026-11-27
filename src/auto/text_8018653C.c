@@ -59,6 +59,8 @@ public:
     virtual void f43();
     virtual void f44();
     virtual void f45();
+    virtual void f46(short);
+    virtual void f47();
 };
 #pragma cplusplus reset
 
