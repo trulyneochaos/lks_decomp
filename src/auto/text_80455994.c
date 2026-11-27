@@ -11,6 +11,17 @@ typedef struct {
 extern Unk_804D6A20 lbl_804D6A20;
 extern char lbl_804D69C0[];
 extern char lbl_804D6A2C[];
+#pragma push
+#pragma auto_inline off
+void* fn_80455A90(void* p, int flag)
+{
+    if (p != 0 && flag > 0) {
+        __dl__FPv(p);
+    }
+    return p;
+}
+#pragma pop
+
 void fn_80455AD0(void* p, void* a, void* b) {
     *(void**)((char*)p + 0x10) = a;
     *(void**)((char*)p + 0x14) = b;
@@ -19,8 +30,8 @@ void fn_80455AD0(void* p, void* a, void* b) {
 void* fn_80455ADC(void* p)
 {
     void* old = *(void**)((char*)p + 0x10);
-    *(void**)((char*)p + 0x10) = 0;
     *(void**)((char*)p + 0x14) = 0;
+    *(void**)((char*)p + 0x10) = 0;
     return old;
 }
 
