@@ -9,3 +9,13 @@ void fn_802AED28(void)
 {
 }
 
+float fn_802AED2C(float x)
+{
+    return __fabsf(x);
+}
+
+float fn_802AED40(void* self)
+{
+    return *(float*)((unsigned char*)self + 0x44);
+}
+
