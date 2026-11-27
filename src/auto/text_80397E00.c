@@ -266,6 +266,14 @@ void fn_80397F8C(void)
     OSDumpContext(context);
     PPCHalt();
 }
+
+struct DBInterface;
+extern struct DBInterface *__DBInterface;
+int __DBIsExceptionMarked(unsigned char ex)
+{
+    return ((const unsigned int *)__DBInterface)[1] & (1u << ex);
+}
+
 #pragma pop
 
 #pragma dont_inline reset
