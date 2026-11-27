@@ -263,9 +263,8 @@ channel2:
 #pragma scheduling reset
 extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
 extern int EXISync(int chan);
-int fn_803D5304(int chan, void *buffer, int length, int mode)
+int fn_803D5304(int chan, char *bytes, int length, int mode)
 {
-    char *bytes = buffer;
     while (length != 0) {
         int chunk = length < 4 ? length : 4;
         if (!EXIImm(chan, bytes, chunk, mode, 0))
