@@ -10,6 +10,13 @@ void fn_80190444(char* p) {
     }
 }
 
+void fn_80190464(char* p) {
+    unsigned int s = *(unsigned int*)(p + 0x8);
+    if (s - 4 <= 1) {
+        *(unsigned int*)(p + 0x8) = 7;
+    }
+}
+
 void fn_8019052C(char* p) {
     fn_800F7D50(p + 0x10);
 }
