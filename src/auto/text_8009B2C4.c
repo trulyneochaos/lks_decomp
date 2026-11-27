@@ -9,3 +9,10 @@ public:
     virtual void f3() = 0;
 };
 #pragma cplusplus reset
+
+extern char lbl_804995D0[];
+void fn_8009B300(void** p) {
+    p[1] = 0;
+    p[0] = lbl_804995D0;
+    p[2] = 0;
+}
