@@ -192,6 +192,12 @@ extern "C" void fn_80186708(void* self)
     child->f24();
 }
 
+extern "C" void fn_8018671C(void* self)
+{
+    Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
+    child->f25();
+}
+
 #pragma cplusplus on
 extern "C" void fn_80186730(void* self)
 {
