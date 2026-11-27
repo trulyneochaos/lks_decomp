@@ -27,6 +27,9 @@ extern "C" void fn_80155668(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))-
 
 extern "C" void fn_8015567C(void) {}
 
+extern "C" void fn_80155680(void) {}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 class Unk80155588V {
 public:
