@@ -7,7 +7,11 @@ typedef struct LinkNode {
     struct LinkNode *next;
     struct LinkNode *prev;
 } LinkNode;
-extern void fn_8044A414(void *p, int flag);
+typedef struct {
+    signed char left, width, advance;
+} GlyphWidth;
+
+extern void *fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
 typedef struct { unsigned char r, g, b; } Rgb3;
@@ -46,9 +50,11 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 
 unsigned short fn_80448244(const unsigned char *volatile *cursor)
 {
-    const unsigned char *bytes = *cursor;
-    *cursor += 2;
-    return *(const unsigned short *)bytes;
+    const unsigned short *bytes = (const unsigned short *)*cursor;
+    const unsigned char *current = *cursor;
+    unsigned short value = *bytes;
+    *cursor = current + 2;
+    return value;
 }
 
 unsigned char fn_80448260(const unsigned char *volatile *cursor)
@@ -296,9 +302,9 @@ LinkNode *fn_80449F40(int *count, LinkNode **it, LinkNode *node)
     LinkNode *prev = next->prev;
     node->next = next;
     node->prev = prev;
-    prev->next = node;
     next->prev = node;
-    (*count)++;
+    prev->next = node;
+    ++*count;
     return node;
 }
 
@@ -410,11 +416,8 @@ unsigned int fn_8044A504(void* p) {
     return v;
 }
 
-void fn_8044A51C(void* p, unsigned char* c) {
-    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
-    q[4] = c[0];
-    q[5] = c[1];
-    q[6] = c[2];
+void fn_8044A51C(void* p, Rgb3* c) {
+    *(Rgb3*)(*(char**)((char*)p + 0x14) + 4) = *c;
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
