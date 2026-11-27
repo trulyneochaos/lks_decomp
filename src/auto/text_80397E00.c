@@ -521,6 +521,30 @@ void* fn_80399E6C(void* arenaStart, void* arenaEnd, int maxHeaps)
     return arenaStart;
 }
 
+int fn_80399EDC(void* start, void* end)
+{
+    int heap;
+    HeapDesc* hd;
+    Cell* cell;
+
+    start = (void*)(((unsigned long)start + 31) & ~31);
+    end = (void*)((unsigned long)end & ~31);
+    for (heap = 0; heap < lbl_80557D68; heap++) {
+        hd = &lbl_80557D6C[heap];
+        if (hd->size < 0) {
+            hd->size = (char*)end - (char*)start;
+            cell = (Cell*)start;
+            cell->prev = 0;
+            cell->next = 0;
+            cell->size = hd->size;
+            hd->free = cell;
+            hd->allocated = 0;
+            return heap;
+        }
+    }
+    return -1;
+}
+
 #pragma optimize_for_size reset
 extern unsigned long __OSArenaHi_80557D70;
 unsigned long OSGetMEM1ArenaHi(void)
@@ -578,6 +602,18 @@ void OSSetMEM2ArenaLo(int arg0) {
 
 void fn_80399FA0(int arg0) {
     __OSArenaLo_80557088 = arg0;
+}
+
+void* fn_80399FA8(unsigned long size, unsigned long align)
+{
+    void* ptr;
+    unsigned long arenaLo;
+
+    ptr = (void*)((__OSArenaLo_80557088 + align - 1) & ~(align - 1));
+    arenaLo = (unsigned long)ptr + size;
+    arenaLo = (arenaLo + align - 1) & ~(align - 1);
+    __OSArenaLo_80557088 = arenaLo;
+    return ptr;
 }
 
 extern int lbl_80557D88;
