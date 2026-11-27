@@ -1,2 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_801B62FC(void* p, short value) {
+    short* current = (short*)((char*)p + 0x11c);
+    short* previous = (short*)((char*)p + 0x11e);
+    short old = *current;
+
+    if (old == value) {
+        return;
+    }
+    if (*previous != old) {
+        *previous = old;
+    }
+    *current = value;
+}
