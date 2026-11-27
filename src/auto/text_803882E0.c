@@ -17,3 +17,11 @@ void fn_80388300(char *p)
 {
     fn_80381D88(p + 4);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80388308(DispatchObject *object)
+{
+    object->slot14(0);
+}
+#pragma cplusplus reset
+
