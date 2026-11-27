@@ -28,7 +28,7 @@ void fn_80079C80(void *self, unsigned int index) {
 }
 
 int fn_80079CD0(unsigned char *self, unsigned int index, int button) {
-    if (index >= 4) {
+    if (index > 3) {
         return 0;
     }
     return fn_80079268(self + index * 0x204 + 4, button);
