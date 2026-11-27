@@ -16,3 +16,14 @@ public:
     virtual Unk_8008D04C* f1();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8008D04C(Cls_8008D04C* self) {
+    Unk_8008D04C* p = self->f1();
+    if (p != 0) {
+        fn_8009B32C(p);
+        return p->unk_0x8;
+    }
+    return 0;
+}
+#pragma cplusplus reset
