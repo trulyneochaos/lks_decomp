@@ -26,6 +26,8 @@ public:
 #pragma cplusplus on
 extern "C" void fn_80155600(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xF8(); }
 
+extern "C" void fn_80155614(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xFC(); }
+
 extern "C" void fn_80155654(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xE4(); }
 
 extern "C" void fn_80155668(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0x90(); }
