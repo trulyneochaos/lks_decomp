@@ -8,7 +8,7 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
 extern void *memmove(void *dst, const void *src, unsigned long n);
 extern unsigned short lbl_805526A8[];
-extern unsigned char lbl_8050F748;
+extern unsigned char lbl_8050F748[];
 extern unsigned char lbl_8050FC50[];
 extern int fn_803DD608(void);
 extern int fn_803DD6AC(unsigned char *buf, int len);
