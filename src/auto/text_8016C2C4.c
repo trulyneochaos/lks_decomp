@@ -18,5 +18,15 @@ int fn_8016C2D4(const short *value)
 {
     return *value != 0;
 }
+
+void fn_8016C2E4(short *value, int flag)
+{
+    if (flag != 0) {
+        *value = flag;
+        return;
+    }
+    *value = 0;
+}
+
 #pragma optimize_for_size reset
 
