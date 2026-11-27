@@ -7,6 +7,10 @@ void fn_8029EC68(void* p) {
     fn_8029E190(p);
 }
 
+int fn_8029EC80(void* p) {
+    return *(unsigned char*)((char*)p + 0xea) != 0;
+}
+
 void fn_8029ECBC(void* p) {
     fn_8029EC7C((char*)p - 0xd0);
 }
