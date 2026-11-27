@@ -4,6 +4,12 @@
 extern unsigned long fn_8014A978(void);
 extern int fn_8014B214(void* base, int idx);
 extern void fn_8014A294(void* p);
+typedef struct
+{
+    char _0[0x10];
+    int (*unk_10)(void*);
+} Vtbl;
+
 int fn_80141E1C(void* p)
 {
     char* o = *(char**)((char*)p + 0x10);
