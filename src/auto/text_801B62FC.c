@@ -23,3 +23,7 @@ int fn_801B6328(int* p) {
     return *(short*)((char*)p + 0x11e);
 }
 
+int fn_801B6330(void* p) {
+    return *(short*)((char*)p + 0x11c) == 0;
+}
+
