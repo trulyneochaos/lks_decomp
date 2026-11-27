@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804D4850[];
+
+typedef struct LinkNode {
+    struct LinkNode *next;
+    struct LinkNode *prev;
+} LinkNode;
 extern void fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
 int fn_80448158(void* p, unsigned long sig, unsigned short version, unsigned short count)
