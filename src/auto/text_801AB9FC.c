@@ -15,3 +15,15 @@ public:
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void* fn_801AB9FC(Object801AB9FC* p) {
+    fn_801906A0(p);
+    *(char**)p = lbl_804A5168;
+    fn_801905C8((char*)p + 0x1278);
+    fn_8004AF20((char*)p + 0x12c8);
+    fn_8004AF20((char*)p + 0x12d4);
+    p->slot10();
+    return p;
+}
+#pragma cplusplus reset
