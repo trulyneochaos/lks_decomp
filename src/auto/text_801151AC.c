@@ -6,3 +6,9 @@ float fn_801151AC(void)
 {
     return lbl_8055A29C;
 }
+
+void fn_802312B4(void*);
+void fn_801151F8(void* p) {
+    fn_802312B4((char*)p + 0x360);
+}
+
