@@ -9,3 +9,8 @@ int fn_802CACE8(void* self)
 {
     return *(int*)((char*)self + 0x48);
 }
+
+int fn_802CACF0(void* p) {
+    return *(int*)((char*)p + 0x4c);
+}
+
