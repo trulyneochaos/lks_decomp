@@ -38,6 +38,11 @@ void fn_80341F58(unkStruct_41F58* self)
     self->unk1A = 0;
 }
 
+int fn_80341F78(unkStruct_41F58* self)
+{
+    return self->unk1C != 0;
+}
+
 unsigned char fn_80341F8C(unkStruct_41F58* self) {
     if (self->unk1C == 0) {
         return 0;
@@ -68,7 +73,7 @@ void fn_80341FEC(void)
 {
 }
 
-int fn_80341FF0(unkStruct_41F58 *self)
+int fn_80341FF0(unkStruct_41F58* self)
 {
     return self->unk1C;
 }
