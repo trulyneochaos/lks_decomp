@@ -2,6 +2,23 @@ extern unsigned int lbl_805580C0;
 extern unsigned int lbl_805580BC;
 extern unsigned int lbl_805580B8;
 
+struct OSContext;
+typedef struct OSAlarm OSAlarm;
+typedef void (*OSAlarmHandler)(OSAlarm* alarm, struct OSContext* context);
+struct OSAlarm {
+    OSAlarmHandler handler;
+    unsigned int tag;
+    long long fire;
+    OSAlarm* prev;
+    OSAlarm* next;
+    long long period;
+    long long start;
+};
+typedef struct OSAlarmQueue {
+    OSAlarm* head;
+    OSAlarm* tail;
+} OSAlarmQueue;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -315,15 +332,12 @@ extern char* lbl_80557078;
 extern char lbl_80557D38[5];
 char* fn_803993B8(void)
 {
-    char* name;
+    signed char* name = (signed char*)0x80003194;
 
     if (__OSInIPL) {
-        name = lbl_80557078;
-    } else {
-        name = (char*)0x80003194;
-        if (!((name[0] >= '0' && name[0] <= '9') || (name[0] >= 'A' && name[0] <= 'Z'))) {
-            name = (char*)0x80003180;
-        }
+        name = (signed char*)lbl_80557078;
+    } else if (name[0] < '0' || ('9' < name[0] && name[0] < 'A') || 'Z' < name[0]) {
+        name = (signed char*)0x80003180;
     }
     lbl_80557D38[0] = name[0];
     lbl_80557D38[1] = name[1];
