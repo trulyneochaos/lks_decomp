@@ -34,6 +34,16 @@ void fn_80079C94(void *self, unsigned int index) {
     }
 }
 
+void fn_80079CA8(unsigned char *self, int index) {
+    if (index < 0) {
+        return;
+    }
+    if (index > 3) {
+        return;
+    }
+    (self + index * 0x204)[4] = 1;
+}
+
 int fn_80079CD0(unsigned char *self, unsigned int index, int button) {
     if (index > 3) {
         return 0;
