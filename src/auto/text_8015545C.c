@@ -52,3 +52,9 @@ public:
     virtual void unk_0x5C() = 0;
     virtual void unk_0x60() = 0;
 };
+
+extern "C" void fn_8015545C(void* self)
+{
+    Unk8015545CDispatch* child = *(Unk8015545CDispatch**)((char*)self + 0x8C);
+    child->unk_0x3C();
+}
