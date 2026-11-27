@@ -2,6 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_80231408(void *);
+void fn_80264484(void *p) {
+    *(unsigned int *)((char *)p + 0x220) |= 0x40000;
+}
+
 int fn_802644AC(void *p) {
     return fn_80231408((char *)p + 0x5ec);
 }
