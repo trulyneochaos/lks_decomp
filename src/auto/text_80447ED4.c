@@ -32,10 +32,11 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
     if ((value & 0x80) == 0) {
         *cursor += 1;
     } else if ((value & 0xe0) == 0xc0) {
-        const unsigned char *current = *cursor;
-        unsigned int low = bytes[1] & 0x3f;
-        *cursor = current + 2;
-        value = ((value & 0x1f) << 6) | low;
+        const unsigned char *next = *cursor + 2;
+        unsigned char second = bytes[1];
+        unsigned int low = second & 0x3f;
+        *cursor = next;
+        value = low | ((value & 0x1f) << 6);
     } else {
         value = ((value & 0x1f) << 12) | ((bytes[1] & 0x3f) << 6) | (bytes[2] & 0x3f);
         *cursor += 3;
@@ -168,15 +169,21 @@ double fn_80449588(void *self)
     return *(float *)((char *)self + 0x28) * (double)value;
 }
 
-double fn_804495EC(void *self)
+#pragma cplusplus on
+extern "C" float fn_804495EC(void *self)
 {
-    typedef int (*Method)(void *);
-    void *object = *(void **)((char *)self + 0x48);
-    Method *methods = *(Method **)object;
-    int value = methods[5](object);
-    return *(float *)((char *)self + 0x28) * (double)value;
+    class Dispatch {
+    public:
+        virtual void unk_0x08() = 0;
+        virtual void unk_0x0C() = 0;
+        virtual void unk_0x10() = 0;
+        virtual int unk_0x14() = 0;
+    };
+    Dispatch *object = *(Dispatch **)((char *)self + 0x48);
+    float value = object->unk_0x14();
+    return *(float *)((char *)self + 0x28) * value;
 }
-
+#pragma cplusplus reset
 unsigned char fn_80449650(unsigned char *p) {
     return p[0x43];
 }
@@ -217,6 +224,53 @@ float fn_804497D8(void* p)
 float fn_804497E0(const void *self)
 {
     return *(const float *)((const char *)self + 0x30);
+}
+
+void fn_80449DCC(void *self, int encoding)
+{
+    typedef struct {
+        int thisDelta;
+        int vtableOffset;
+        unsigned short (*read)(const unsigned char **);
+    } TextReaderMethod;
+    extern const TextReaderMethod lbl_804D4638[];
+    TextReaderMethod *read = (TextReaderMethod *)((char *)self + 4);
+    switch (encoding) {
+    case 0:
+        *read = lbl_804D4638[0];
+        break;
+    case 1:
+        *read = lbl_804D4638[1];
+        break;
+    case 2:
+        *read = lbl_804D4638[2];
+        break;
+    default:
+        *read = lbl_804D4638[3];
+        break;
+    }
+}
+
+void *fn_80449E74(void *self, int flag)
+{
+    if (self != 0) {
+        void *node = *(void **)((char *)self + 4);
+        void *sentinel = (char *)self + 4;
+        while (node != sentinel) {
+            void *next = *(void **)node;
+            void *prev = *(void **)((char *)node + 4);
+            *(void **)((char *)next + 4) = prev;
+            *(void **)prev = next;
+            --*(unsigned long *)self;
+            *(void **)node = 0;
+            *(void **)((char *)node + 4) = 0;
+            node = next;
+        }
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
 }
 
 LinkNode *fn_80449EF8(int *count, LinkNode **it)
@@ -351,7 +405,9 @@ int fn_8044A4F4(void *p)
 
 unsigned int fn_8044A504(void* p) {
     unsigned char* q = *(unsigned char**)((char*)p + 0x14);
-    return (*(unsigned short*)(q + 4) << 16) | (q[6] << 8);
+    unsigned int v = *(unsigned short*)(q + 4) << 16;
+    v |= q[6] << 8;
+    return v;
 }
 
 void fn_8044A51C(void* p, unsigned char* c) {
