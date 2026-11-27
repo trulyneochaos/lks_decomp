@@ -24,3 +24,31 @@ public:
     virtual void unk_0x4C() = 0;
     virtual void unk_0x50() = 0;
 };
+#pragma cplusplus on
+
+class Unk8015545C {
+public:
+    virtual void unk_0x08() = 0;
+    virtual void unk_0x0C() = 0;
+    virtual void unk_0x10() = 0;
+    virtual void unk_0x14() = 0;
+    virtual void unk_0x18() = 0;
+    virtual void unk_0x1C() = 0;
+    virtual void unk_0x20() = 0;
+    virtual void unk_0x24() = 0;
+    virtual void unk_0x28() = 0;
+    virtual void unk_0x2C() = 0;
+    virtual void unk_0x30() = 0;
+    virtual void unk_0x34() = 0;
+    virtual void unk_0x38() = 0;
+    virtual void unk_0x3C() = 0;
+    virtual void unk_0x40() = 0;
+    virtual void unk_0x44() = 0;
+    virtual void unk_0x48() = 0;
+    virtual void unk_0x4C() = 0;
+    virtual void unk_0x50() = 0;
+    virtual void unk_0x54() = 0;
+    virtual void unk_0x58() = 0;
+    virtual void unk_0x5C() = 0;
+    virtual void unk_0x60() = 0;
+};
