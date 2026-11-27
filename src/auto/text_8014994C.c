@@ -25,18 +25,19 @@ short fn_80149978(void* p, int i) {
 }
 
 int fn_801499AC(void* p, int arg) {
-    char* q = (char*)p + 0x38;
-    int off = 0;
-    int n = 4;
+    int i;
     if (arg == lbl_8055AA38) {
         return 0;
     }
-    do {
-        if (arg == *(short*)(q + off)) {
+    for (i = 0; i < 4; i++) {
+        if (arg == *(short*)((char*)p + 0x38 + i * 2)) {
             return 1;
         }
-        off += 2;
-    } while (--n);
+    }
     return 0;
+}
+
+int fn_80149A6C(void* p) {
+    return *(int*)((char*)p + 0x4c);
 }
 
