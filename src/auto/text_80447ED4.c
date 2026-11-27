@@ -38,11 +38,10 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
     if ((value & 0x80) == 0) {
         *cursor += 1;
     } else if ((value & 0xe0) == 0xc0) {
-        const unsigned char *next = *cursor + 2;
+        const unsigned char *current = *cursor;
         unsigned char second = bytes[1];
-        unsigned int low = second & 0x3f;
-        *cursor = next;
-        value = low | ((value & 0x1f) << 6);
+        *cursor = current + 2;
+        value = ((value & 0x1f) << 6) | (second & 0x3f);
     } else {
         value = ((value & 0x1f) << 12) | ((bytes[1] & 0x3f) << 6) | (bytes[2] & 0x3f);
         *cursor += 3;
@@ -52,31 +51,25 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 
 unsigned short fn_80448244(const unsigned char *volatile *cursor)
 {
-    const unsigned short *bytes = (const unsigned short *)*cursor;
-    const unsigned char *current = *cursor;
-    unsigned short value = *bytes;
-    *cursor = current + 2;
+    unsigned short value = *(const volatile unsigned short *)*cursor;
+    *cursor += 2;
     return value;
 }
 
 unsigned char fn_80448260(const unsigned char *volatile *cursor)
 {
-    const unsigned char *bytes = *cursor;
-    const unsigned char *current = *cursor;
-    unsigned char value = *bytes;
-    *cursor = current + 1;
+    unsigned char value = *(const volatile unsigned char *)*cursor;
+    *cursor += 1;
     return value;
 }
 
 unsigned short fn_8044827C(unsigned char **pp)
 {
     unsigned char *s = *pp;
-    unsigned char c = s[0];
+    unsigned int c = s[0];
     unsigned short result;
     int wide = 0;
-    if (c >= 0x81 && c < 0xa0) {
-        wide = 1;
-    } else if (c >= 0xe0) {
+    if ((0x81 <= c && c <= 0x9f) || 0xe0 <= c) {
         wide = 1;
     }
     if (wide) {
@@ -109,24 +102,10 @@ int fn_80448550(void* self)
     return *(int*)((char*)self + 0x48);
 }
 
-void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
+void fn_80448FD0(Bytes8 *dst, Bytes4 *a, Bytes4 *b)
 {
-    unsigned char a0 = a[0];
-    unsigned char a1 = a[1];
-    unsigned char a2 = a[2];
-    unsigned char a3 = a[3];
-    unsigned char b0 = b[0];
-    unsigned char b1 = b[1];
-    unsigned char b2 = b[2];
-    unsigned char b3 = b[3];
-    dst[0] = a0;
-    dst[1] = a1;
-    dst[2] = a2;
-    dst[3] = a3;
-    dst[4] = b0;
-    dst[5] = b1;
-    dst[6] = b2;
-    dst[7] = b3;
+    dst->a = *a;
+    dst->b = *b;
 }
 
 float fn_80449444(const void *self)
@@ -141,6 +120,7 @@ float fn_8044944C(const void *self)
 
 #pragma cplusplus on
 #pragma sdata2_threshold 0
+#pragma scheduling off
 extern "C" void fn_80449454(void *self, float x, float y)
 {
     class Dimensions {
@@ -158,6 +138,7 @@ extern "C" void fn_80449454(void *self, float x, float y)
     *(float *)(bytes + 0x28) = y;
     *(float *)(bytes + 0x24) = x / width;
 }
+#pragma scheduling on
 #pragma sdata2_threshold 8
 
 extern "C" float fn_80449524(void *self)
@@ -238,31 +219,35 @@ float fn_804497E0(const void *self)
     return *(const float *)((const char *)self + 0x30);
 }
 
-void fn_80449DCC(void *self, int encoding)
+#pragma cplusplus on
+#pragma optimize_for_size on
+extern "C" void fn_80449DCC(void *self, int encoding)
 {
-    typedef struct {
-        int thisDelta;
-        int vtableOffset;
-        unsigned short (*read)(const unsigned char **);
-    } TextReaderMethod;
-    extern const TextReaderMethod lbl_804D4638[];
-    TextReaderMethod *read = (TextReaderMethod *)((char *)self + 4);
+    class TextReader;
+    typedef unsigned short (TextReader::*ReadMethod)(const unsigned char **);
+    extern const ReadMethod lbl_804D4638[];
+    ReadMethod *read = (ReadMethod *)((char *)self + 4);
+    const ReadMethod *methods = lbl_804D4638;
     switch (encoding) {
     case 0:
-        *read = lbl_804D4638[0];
+        *read = methods[0];
         break;
     case 1:
-        *read = lbl_804D4638[1];
+        *read = methods[1];
         break;
     case 2:
-        *read = lbl_804D4638[2];
+        *read = methods[2];
+        break;
+    case 3:
+        *read = methods[3];
         break;
     default:
-        *read = lbl_804D4638[3];
+        *read = methods[3];
         break;
     }
 }
-
+#pragma optimize_for_size reset
+#pragma cplusplus reset
 void *fn_80449E74(void *self, int flag)
 {
     if (self != 0) {
@@ -308,9 +293,9 @@ LinkNode *fn_80449F40(int *count, LinkNode **it, LinkNode *node)
     LinkNode *prev = next->prev;
     node->next = next;
     node->prev = prev;
-    prev->next = node;
     next->prev = node;
-    ++*count;
+    prev->next = node;
+    (*count)++;
     return node;
 }
 
@@ -444,13 +429,14 @@ int fn_8044A4F4(void *p)
 
 unsigned int fn_8044A504(void* p) {
     unsigned char* q = *(unsigned char**)((char*)p + 0x14);
-    unsigned int v = *(unsigned short*)(q + 4) << 16;
-    v |= q[6] << 8;
-    return v;
+    return (q[6] << 8) | (*(unsigned short*)(q + 4) << 16);
 }
 
 void fn_8044A51C(void* p, Rgb3* c) {
-    *(Rgb3*)(*(char**)((char*)p + 0x14) + 4) = *c;
+    Rgb3* q = (Rgb3*)(*(char**)((char*)p + 0x14) + 4);
+    q->r = c->r;
+    q->g = c->g;
+    q->b = c->b;
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
@@ -476,6 +462,44 @@ found:
 void fn_8044A5D4(void *self, unsigned char value)
 {
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
+}
+
+signed char fn_8044A5E0(void *self)
+{
+    typedef GlyphWidth (*Method)(void *);
+    GlyphWidth width = (*(Method **)self)[0x4c / 4](self);
+    return width.advance;
+}
+
+GlyphWidth fn_8044A62C(void *self, unsigned short code)
+{
+    unsigned short *node;
+    unsigned short index;
+    char *data;
+    unsigned short *range;
+    GlyphWidth *width;
+    for (node = *(unsigned short **)(*(char **)((char *)self + 0x14) + 0x10); node != 0;
+         node = *(unsigned short **)((char *)node + 8)) {
+        if (node[0] <= code && code <= node[1]) {
+            index = fn_8044A7C8(self, node, code);
+            goto found;
+        }
+    }
+    index = 0xffff;
+found:
+    if (index == 0xffff)
+        index = *(unsigned short *)(*(char **)((char *)self + 0x14) + 2);
+    data = *(char **)((char *)self + 0x14);
+    for (range = *(unsigned short **)(data + 0xc); range != 0;
+         range = *(unsigned short **)((char *)range + 4)) {
+        if (range[0] <= index && index <= range[1]) {
+            width = (GlyphWidth *)((char *)range + 8) + (index - range[0]);
+            goto done;
+        }
+    }
+    width = (GlyphWidth *)(data + 4);
+done:
+    return *width;
 }
 
 unsigned char fn_8044A7BC(void *self)
