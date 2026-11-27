@@ -3,6 +3,13 @@
 
 extern char lbl_8049BD40[];
 extern char* lbl_80557A30;
+
+static inline char* fn_80231970_entry(unsigned short i) {
+    return *(char**)(lbl_80557A30 + 0xf8) + i * 0x28;
+}
+
+extern char lbl_8049BD40[];
+extern char* lbl_80557A30;
 unsigned short fn_80231958(void* p) { return (*(unsigned short**)((char*)p + 8))[0]; }
 
 unsigned short fn_80231964(void* p) { return (*(unsigned short**)((char*)p + 8))[1]; }
@@ -10,7 +17,7 @@ unsigned short fn_80231964(void* p) { return (*(unsigned short**)((char*)p + 8))
 void fn_80231970(void** out, void* p, int idx) {
     out[1] = 0;
     out[0] = lbl_8049BD40;
-    out[1] = *(char**)(lbl_80557A30 + 0xf8) + (unsigned short)((*(unsigned short**)((char*)p + 8))[2] + idx) * 0x28;
+    out[1] = (unsigned short)((*(unsigned short**)((char*)p + 8))[2] + idx) * 0x28 + (*(char**)(lbl_80557A30 + 0xf8));
 }
 
 unsigned short fn_802319AC(void* p) { return (*(unsigned short**)((char*)p + 8))[3]; }
