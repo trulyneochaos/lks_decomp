@@ -21,8 +21,8 @@ public:
 };
 
 extern "C" unsigned long fn_80059AB4(void);
-extern void *fn_8008FB58(void *node, unsigned long key);
-extern void fn_802C4050(void *obj, unsigned long arg);
+extern "C" void *fn_8008FB58(void *node, unsigned long key);
+extern "C" void fn_802C4050(void *obj, unsigned long arg);
 extern "C" int fn_80391C08(unsigned long key, unsigned long arg)
 {
     void *p = fn_8008FB58((char *)fn_80059AB4() + 0x1684, key);
