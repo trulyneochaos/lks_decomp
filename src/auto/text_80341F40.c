@@ -35,6 +35,13 @@ unsigned char fn_80341F8C(unkStruct_41F58* self) {
     return self->unk19;
 }
 
+unsigned char fn_80341FA8(unkStruct_41F58* self) {
+    if (self->unk1C == 0) {
+        return 0;
+    }
+    return self->unk1A;
+}
+
 #pragma optimize_for_size reset
 
 unsigned char fn_80341FC4(unkStruct_84C38* self) { return self->unk18; }
