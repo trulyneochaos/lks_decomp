@@ -394,6 +394,11 @@ unsigned char fn_8044A4BC(void* p)
     return **(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
 }
 
+unsigned char fn_8044A4CC(void *self)
+{
+    return (*(unsigned char **)(*(char **)((char *)self + 0x14) + 0x8))[3];
+}
+
 int fn_8044A4DC(void)
 {
     return 2;
