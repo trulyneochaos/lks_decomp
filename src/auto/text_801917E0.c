@@ -7,4 +7,9 @@ int fn_801917E0(char* p, int index)
     return fn_80181F60(p + 0x32030, index);
 }
 
+char* fn_801917EC(char* p)
+{
+    return p + 0xBE8;
+}
+
 char* fn_801917F4(char* p) { return p + 0x10; }
