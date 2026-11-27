@@ -117,3 +117,9 @@ extern "C" void fn_801552FC(void* self)
 {
     (*(Dispatch801552C0**)((char*)self + 0x8C))->unk_0xAC();
 }
+
+extern "C" void fn_8015534C(void* self)
+{
+    (*(Dispatch801552C0**)((char*)self + 0x8C))->unk_0x70();
+}
+
