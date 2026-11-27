@@ -9,17 +9,15 @@ extern void fn_8014A294(void* p);
 class VBase
 {
 public:
-    virtual void unk_0();
-    virtual void unk_4();
-    virtual void unk_8();
-    virtual void unk_C();
-    virtual int unk_10(void* p);
+    virtual void unk_0x8();
+    virtual void unk_0xC();
+    virtual int unk_0x10();
 };
 
 extern "C" int fn_80141E1C(void* p)
 {
     VBase* o = *(VBase**)((char*)p + 0x10);
-    int r = o->unk_10(o);
+    int r = o->unk_0x10();
     void* q = (void*)fn_8014A978();
     fn_8014A294((void*)fn_8014B214(q, (short)r));
     return 0;
