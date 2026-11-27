@@ -264,6 +264,11 @@ int fn_8044A4DC(void)
     return 2;
 }
 
+int fn_8044A4F4(void *p)
+{
+    return (*(signed char **)((char *)p + 0x14))[1];
+}
+
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
 int fn_8044A53C(void* p, unsigned short code) {
     unsigned short* node;
