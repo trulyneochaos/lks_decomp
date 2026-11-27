@@ -7,3 +7,5 @@ unsigned short fn_80357854(void* a, void* b) { return *(unsigned short*)((char*)
 
 int fn_8035785C(void* a, void* b) { return *(unsigned char*)((char*)b + 0xb2) & 0xc0; }
 
+void fn_80357868(void) {}
+
