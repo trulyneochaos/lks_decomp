@@ -53,8 +53,10 @@ unsigned short fn_80448244(const unsigned char *volatile *cursor)
 
 unsigned char fn_80448260(const unsigned char *volatile *cursor)
 {
-    unsigned char value = **cursor;
-    *cursor += 1;
+    const unsigned char *bytes = *cursor;
+    const unsigned char *next = *cursor + 1;
+    unsigned char value = *bytes;
+    *cursor = next;
     return value;
 }
 
@@ -237,6 +239,18 @@ void* fn_8044A060(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
 }
 
+void *fn_8044A080(void *self, int index)
+{
+    int i = 0;
+    void *obj = 0;
+    while ((obj = fn_8044A060(self, obj)) != 0) {
+        if (index == i)
+            return obj;
+        i++;
+    }
+    return 0;
+}
+
 extern void* fn_8044A3D0(void*);
 extern char lbl_804D4668[];
 void* fn_8044A0CC(void** p)
@@ -301,6 +315,11 @@ int fn_8044A4DC(void)
     return 2;
 }
 
+unsigned short fn_8044A4E4(void *p)
+{
+    return *(unsigned short *)((char *)*(void **)((char *)*(void **)((char *)p + 0x14) + 0x8) + 0xa);
+}
+
 int fn_8044A4F4(void *p)
 {
     return (*(signed char **)((char *)p + 0x14))[1];
@@ -309,6 +328,13 @@ int fn_8044A4F4(void *p)
 unsigned int fn_8044A504(void* p) {
     unsigned char* q = *(unsigned char**)((char*)p + 0x14);
     return (*(unsigned short*)(q + 4) << 16) | (q[6] << 8);
+}
+
+void fn_8044A51C(void* p, unsigned char* c) {
+    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
+    q[4] = c[0];
+    q[5] = c[1];
+    q[6] = c[2];
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
