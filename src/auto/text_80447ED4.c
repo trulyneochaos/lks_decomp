@@ -100,14 +100,22 @@ int fn_80448550(void* self)
 
 void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
 {
-    dst[0] = a[0];
-    dst[1] = a[1];
-    dst[2] = a[2];
-    dst[3] = a[3];
-    dst[4] = b[0];
-    dst[5] = b[1];
-    dst[6] = b[2];
-    dst[7] = b[3];
+    unsigned char a0 = a[0];
+    unsigned char a1 = a[1];
+    unsigned char a2 = a[2];
+    unsigned char a3 = a[3];
+    unsigned char b0 = b[0];
+    unsigned char b1 = b[1];
+    unsigned char b2 = b[2];
+    unsigned char b3 = b[3];
+    dst[0] = a0;
+    dst[1] = a1;
+    dst[2] = a2;
+    dst[3] = a3;
+    dst[4] = b0;
+    dst[5] = b1;
+    dst[6] = b2;
+    dst[7] = b3;
 }
 
 float fn_80449444(const void *self)
@@ -206,6 +214,11 @@ float fn_804497D8(void* p)
     return *(float*)((char*)p + 0x2c);
 }
 
+float fn_804497E0(const void *self)
+{
+    return *(const float *)((const char *)self + 0x30);
+}
+
 LinkNode *fn_80449EF8(int *count, LinkNode **it)
 {
     LinkNode *end = (*it)->next;
@@ -227,10 +240,10 @@ LinkNode *fn_80449F40(int *count, LinkNode **it, LinkNode *node)
 {
     LinkNode *next = *it;
     LinkNode *prev = next->prev;
-    node->prev = prev;
     node->next = next;
-    next->prev = node;
+    node->prev = prev;
     prev->next = node;
+    next->prev = node;
     (*count)++;
     return node;
 }
