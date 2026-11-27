@@ -97,6 +97,22 @@ float fn_8044944C(const void *self)
     return *(const float *)((const char *)self + 0x28);
 }
 
+void fn_80449454(void *self, float x, float y)
+{
+    typedef int (*Method)(void *);
+    char *bytes = (char *)self;
+    void *object = *(void **)(bytes + 0x48);
+    Method *methods = *(Method **)object;
+    float scaledY = y / methods[4](object);
+    int width;
+
+    object = *(void **)(bytes + 0x48);
+    methods = *(Method **)object;
+    width = methods[3](object);
+    *(float *)(bytes + 0x28) = scaledY;
+    *(float *)(bytes + 0x24) = x / width;
+}
+
 double fn_80449524(void *self)
 {
     typedef int (*Method)(void *);
