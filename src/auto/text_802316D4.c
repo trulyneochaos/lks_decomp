@@ -2,6 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char* lbl_80557A30;
+void* fn_802316D4(char** p) {
+    return *p + 4;
+}
+
 void fn_80231710(int* p) {
     p[0] = 0;
 }
