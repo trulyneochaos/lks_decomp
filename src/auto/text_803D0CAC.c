@@ -20,6 +20,10 @@ typedef struct EXIControl {
     } queue[3];
 } EXIControl;
 
+typedef struct EXIContextBuf {
+    unsigned int data[0xB2];
+} EXIContextBuf;
+
 extern int fn_803D2460(double, double *);
 extern double fn_803D27F8(double, double);
 extern double fn_803D4014(double, double, int);
