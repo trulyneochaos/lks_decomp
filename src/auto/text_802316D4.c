@@ -18,6 +18,11 @@ float fn_802316F8(float** p) {
     return (*p)[7];
 }
 
+float fn_80231704(void* p)
+{
+    return *(float*)(*(char**)p + 0x20);
+}
+
 void fn_80231710(int* p) {
     p[0] = 0;
 }
