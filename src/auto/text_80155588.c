@@ -19,3 +19,6 @@ public:
     virtual void unk_0xD8(); virtual void unk_0xDC(); virtual void unk_0xE0(); virtual void unk_0xE4();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80155654(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xE4(); }
