@@ -1,5 +1,12 @@
 typedef struct {
-    int words[2];
+    unsigned int unk_0x0;
+    unsigned int unk_0x4;
+    unsigned int generation;
+} HandleTarget;
+
+typedef struct {
+    unsigned int generation;
+    HandleTarget* target;
 } WordPair;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
