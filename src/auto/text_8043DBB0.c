@@ -12,6 +12,15 @@ int fn_8043DBDC(const void* a, const void* b)
     return fn_803CE6C8(a, b, 0x14) == 0;
 }
 
+int fn_8043DC08(unsigned short* p)
+{
+    int r = 0;
+    if (p[2] == 0xFEFF && p[3] == 8) {
+        r = 1;
+    }
+    return r;
+}
+
 void fn_8043DC64(unsigned char* p) {
     p[0] = 0;
     p[1] = 0;
