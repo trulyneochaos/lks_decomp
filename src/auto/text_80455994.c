@@ -49,6 +49,11 @@ int fn_80455B70(void)
     return 2;
 }
 
+unsigned short fn_80455B78(void *p)
+{
+    return *(unsigned short *)((char *)*(void **)((char *)*(void **)((char *)p + 0x14) + 0x8) + 0xa);
+}
+
 void fn_80455C88(void *self, unsigned char value)
 {
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
