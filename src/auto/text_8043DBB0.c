@@ -44,11 +44,12 @@ void fn_8043FD74(int *p)
 }
 
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
-void fn_80442C68(void* self)
+#pragma cplusplus on
+extern "C" void fn_80442C68(DispatchObject *object)
 {
-    (*(void (***)(void*, int))self)[5](self, 0);
+    object->slot14(0);
 }
-
+#pragma cplusplus reset
 void* fn_80442D28(char* p) {
     return fn_8043D68C(p + 0x18);
 }
