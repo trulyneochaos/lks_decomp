@@ -3,12 +3,10 @@
 
 float fn_8010B6E4(const float* v)
 {
-    float x;
-    float y;
+    float lengthSq = v[1] * v[1];
 
-    y = v[1];
-    x = v[0];
-    return x * x + y * y;
+    lengthSq += v[0] * v[0];
+    return lengthSq;
 }
 
 void fn_8010B6F8(unsigned char* p)
