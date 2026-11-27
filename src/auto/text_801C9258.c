@@ -9,3 +9,11 @@ int fn_801C9260(void *p, unsigned char *q) {
     return ((int (*)(unsigned short, unsigned int))*(void **)((char *)p + q[1] * 4 + 4))(*(unsigned short *)(q + 2), *(unsigned int *)((char *)p + 0x400));
 }
 
+void fn_801C9284(int* p) {
+    int i;
+    for (i = 0; i < 255; i++) {
+        (p + 1)[i] = 0;
+    }
+    p[256] = 0;
+}
+
