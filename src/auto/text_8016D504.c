@@ -33,3 +33,10 @@ int fn_8016D54C(void)
     return 0x0;
 }
 
+void fn_8016D554(char *p)
+{
+    p[0] = 0;
+    *(int *)(p + 0x4) = -1;
+    *(int *)(p + 0x10) = 0;
+}
+
