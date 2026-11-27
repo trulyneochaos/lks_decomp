@@ -18,6 +18,11 @@ unsigned char fn_80449650(unsigned char *p) {
     return p[0x43];
 }
 
+float fn_80449658(void* self)
+{
+    return *(float*)((unsigned char*)self + 0x44);
+}
+
 void fn_80449F6C(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
