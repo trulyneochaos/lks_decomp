@@ -1,3 +1,5 @@
+extern void (*lbl_805542E8[])(void);
+
 typedef struct LinkNode {
     struct LinkNode *next;
     struct LinkNode *prev;
@@ -9,6 +11,11 @@ typedef struct LinkNode {
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
 extern void fn_8044E958(void *obj);
+void fn_8044CEA0(void (*callback)(void));
+void fn_8044CEA0(void (*callback)(void)) {
+    lbl_805542E8[0] = callback;
+}
+
 int fn_80450410(int* p) {
     return p[1];
 }
