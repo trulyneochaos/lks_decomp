@@ -846,14 +846,15 @@ void fn_803DF1A8(void *self, unsigned short value)
 
 void fn_803DF1C0(TRKNodeList *list, void *data)
 {
-    TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
     if (list->unk_0x0 == 0) {
+        TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
         node->unk_0x4 = 0;
         node->unk_0x0 = 0;
         list->unk_0x0 = data;
         list->unk_0x4 = data;
         list->unk_0x8++;
     } else {
+        TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
         node->unk_0x0 = list->unk_0x4;
         node->unk_0x4 = 0;
         ((TRKNode *)((char *)list->unk_0x4 + list->unk_0xA))->unk_0x4 = data;
