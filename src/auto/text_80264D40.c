@@ -11,3 +11,10 @@ void fn_80264D48(char* p) {
     *(unsigned char*)(p + 0x715) = 1;
 }
 
+void fn_80264D54(char* p) {
+    void* q = *(void**)(p + 0x668);
+    if (q != 0) {
+        fn_800F154C(q);
+    }
+}
+
