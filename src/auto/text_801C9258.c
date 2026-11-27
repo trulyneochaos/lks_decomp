@@ -17,3 +17,7 @@ void fn_801C9284(int* p) {
     p[256] = 0;
 }
 
+void fn_801C92F0(int* p, int i, int v) {
+    (p + 1)[i] = v;
+}
+
