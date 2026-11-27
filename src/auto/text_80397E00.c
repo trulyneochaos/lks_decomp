@@ -452,6 +452,11 @@ void fn_80399C30(void* self, unsigned int v)
     *(unsigned int*)((char*)self + 0x28) = v;
 }
 
+unsigned int fn_80399C38(void* self)
+{
+    return *(unsigned int*)((char*)self + 0x28);
+}
+
 Cell* fn_80399C40(Cell* head, Cell* cell)
 {
     Cell* prev = 0;
@@ -488,6 +493,34 @@ Cell* fn_80399C40(Cell* head, Cell* cell)
     }
     return cell;
 }
+
+extern void (*lbl_8055720C)(void);
+extern HeapDesc* lbl_80557D6C;
+extern int lbl_80557D68;
+extern void* lbl_80557D60;
+extern void* lbl_80557D64;
+void* fn_80399E6C(void* arenaStart, void* arenaEnd, int maxHeaps)
+{
+    unsigned long arraySize;
+    int i;
+    HeapDesc* hd;
+
+    arraySize = sizeof(HeapDesc) * maxHeaps;
+    lbl_80557D6C = arenaStart;
+    lbl_80557D68 = maxHeaps;
+    for (i = 0; i < lbl_80557D68; i++) {
+        hd = &lbl_80557D6C[i];
+        hd->size = -1;
+        hd->free = hd->allocated = 0;
+    }
+    lbl_80557080 = (void*)-1;
+    arenaStart = (void*)((unsigned long)((char*)lbl_80557D6C + arraySize));
+    arenaStart = (void*)(((unsigned long)arenaStart + 31) & ~31);
+    lbl_80557D64 = arenaStart;
+    lbl_80557D60 = (void*)((unsigned long)arenaEnd & ~31);
+    return arenaStart;
+}
+
 #pragma optimize_for_size reset
 extern unsigned long __OSArenaHi_80557D70;
 unsigned long OSGetMEM1ArenaHi(void)
