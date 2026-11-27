@@ -16,7 +16,7 @@ extern char lbl_8055DF80[];
 extern char lbl_80486730[];
 extern void *lbl_805575D8;
 extern void *lbl_805575DC;
-extern unsigned long fn_80186BE4(void);
+extern void *fn_80186BE4(void);
 extern int fn_80187150(short x);
 extern void fn_800AEE70(void);
 extern int fn_800B9A74(short x);
