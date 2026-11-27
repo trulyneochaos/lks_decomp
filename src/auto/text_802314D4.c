@@ -25,3 +25,8 @@ float fn_80231504(void* p)
     return *(float*)(*(char**)p + 0x20);
 }
 
+float fn_80231510(void* p)
+{
+    return *(float*)(*(char**)p + 0x24);
+}
+
