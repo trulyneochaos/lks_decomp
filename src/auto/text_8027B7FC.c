@@ -31,6 +31,11 @@ extern "C" void fn_8027B830(void)
 {
 }
 
+extern "C" int fn_8027B848(CItem* self)
+{
+    return self->unkC != 0;
+}
+
 extern "C" void fn_8027B85C(void* p)
 {
     fn_80290394(((void**)p)[2]);
