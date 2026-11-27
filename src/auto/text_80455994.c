@@ -15,6 +15,11 @@ unsigned char fn_80455AF4(void* p)
     return *(unsigned char*)(*(char**)((char*)p + 0x14) + 0x15);
 }
 
+unsigned char fn_80455B00(void *p)
+{
+    return (*(unsigned char **)((char *)p + 0x14))[0x14];
+}
+
 int fn_80455B70(void)
 {
     return 2;
