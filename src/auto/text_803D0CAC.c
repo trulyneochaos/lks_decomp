@@ -192,6 +192,38 @@ void fn_803D4D44(void) {
     fn_803D1C18();
 }
 
+void fn_803D4F90(void) {
+}
+
+extern void (*lbl_8050F1AC)(void);
+extern double fn_803D4D48(double);
+extern EXIControl Ecb_8050D4D0[];
+extern unsigned int __OSMaskInterrupts(unsigned int);
+extern unsigned int __OSUnmaskInterrupts(unsigned int);
+extern int fn_8039F074(int);
+void SetExiInterruptMask(int chan, EXIControl *exi) {
+    switch (chan) {
+    case 0:
+        if ((exi->exiCallback || Ecb_8050D4D0[2].exiCallback) && !(exi->state & 16))
+            __OSUnmaskInterrupts(0x410000);
+        else
+            __OSMaskInterrupts(0x410000);
+        break;
+    case 1:
+        if (exi->exiCallback && !(exi->state & 16))
+            __OSUnmaskInterrupts(0x80000);
+        else
+            __OSMaskInterrupts(0x80000);
+        break;
+    case 2:
+        if (fn_8039F074(25) && !(exi->state & 16))
+            __OSUnmaskInterrupts(0x40);
+        else
+            __OSMaskInterrupts(0x40);
+        break;
+    }
+}
+
 extern unsigned long SamplingRate_805582A8;
 void SISetSamplingRate(void* p);
 void fn_803D7DCC(void) {
@@ -221,6 +253,10 @@ int fn_803D9CF4(void)
 int fn_803D9CFC(void)
 {
     return 0x0;
+}
+
+void fn_803D9F20(void (*callback)(void)) {
+    lbl_8050F1AC = callback;
 }
 
 int fn_803DA5F0(void)
