@@ -4,6 +4,19 @@
 extern char lbl_804D4850[];
 extern void fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
+int fn_80448158(void* p, unsigned long sig, unsigned short version, unsigned short count)
+{
+    if (*(unsigned long*)((char*)p + 0x0) != sig)
+        return 0;
+    if (*(unsigned short*)((char*)p + 0x4) != 0xfeff)
+        return 0;
+    if (*(unsigned short*)((char*)p + 0x6) != version)
+        return 0;
+    if (*(unsigned long*)((char*)p + 0x8) < count * 8 + 0x10)
+        return 0;
+    return *(unsigned short*)((char*)p + 0xe) >= count;
+}
+
 void fn_80448548(void* p, unsigned long v)
 {
     *(unsigned long*)((char*)p + 0x48) = v;
