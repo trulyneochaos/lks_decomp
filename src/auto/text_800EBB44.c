@@ -5,3 +5,9 @@ int fn_800EBB44(const unsigned char *obj)
 {
     return obj[4] == 0;
 }
+
+void fn_800EBB54(unsigned char *obj)
+{
+    obj[4] = 0;
+}
+
