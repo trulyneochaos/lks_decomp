@@ -732,7 +732,7 @@ unsigned char fn_803DCF2C(void) {
 }
 
 void fn_803DCF3C(unsigned char value) {
-    lbl_8050F748 = value;
+    *(unsigned char *)&lbl_8050F748 = value;
 }
 
 int udp_cc_post_stop(void)
