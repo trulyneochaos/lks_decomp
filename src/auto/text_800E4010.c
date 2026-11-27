@@ -17,3 +17,13 @@ unsigned short fn_800E4040(char *p)
     return *(unsigned short *)(p + 0x11c);
 }
 
+int fn_800E4048(char *p, unsigned short mask)
+{
+    return (*(unsigned short *)(p + 0x11c) & mask) != 0;
+}
+
+void fn_800E4060(char *p, unsigned char v)
+{
+    fn_800E34F4(p + 0x24a4, v);
+}
+
