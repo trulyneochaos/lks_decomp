@@ -5,3 +5,8 @@ void fn_803A02D0(void* p);
 void fn_8015DFA0(char* p, int i) {
     fn_803A02D0(p + i * 0x18 + 0x10f0);
 }
+
+void* fn_8015DFC0(char* p, int i) {
+    return p + i * 0x18 + 0xe50;
+}
+
