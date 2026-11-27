@@ -65,3 +65,9 @@ extern "C" void fn_80155470(void* self)
     child->unk_0x50();
 }
 
+extern "C" void fn_801554AC(void* self)
+{
+    Unk8015545C* child = *(Unk8015545C**)((char*)self + 0x8c);
+    child->unk_0x60();
+}
+
