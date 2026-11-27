@@ -4,3 +4,8 @@
 void fn_802AED24(void)
 {
 }
+
+void fn_802AED28(void)
+{
+}
+
