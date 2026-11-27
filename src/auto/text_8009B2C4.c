@@ -11,8 +11,28 @@ public:
 #pragma cplusplus reset
 
 extern char lbl_804995D0[];
+int fn_8009B2C4(char* p) {
+    int sum = 0;
+    int i;
+    for (i = 0; i < 10; i++) {
+        sum += *(int*)(p + 8 + i * 8);
+    }
+    return sum;
+}
+
+#pragma cplusplus on
+extern "C" void fn_8009B2F0(Cls_8009B2F0* p) {
+    p->f3();
+}
+#pragma cplusplus reset
+
 void fn_8009B300(void** p) {
     p[1] = 0;
     p[0] = lbl_804995D0;
     p[2] = 0;
 }
+
+int fn_8009B384(char* p) {
+    return *(int*)(p + 4) != 0;
+}
+
