@@ -38,6 +38,17 @@ void fn_8043DC64(unsigned char* p) {
     *(int*)(p + 4) = 0;
 }
 
+typedef unsigned char u8;
+typedef unsigned int u32;
+int fn_8043DEDC(u32* p, u8 v)
+{
+    if (v != 0xff) return 1;
+    if (p != 0) {
+        if (p[0] != 0xffffffffu || p[1] != 0xffffffffu || p[2] != 0xffffffffu || p[3] != 0xffffffffu) return 1;
+    }
+    return 0;
+}
+
 void fn_8043FD74(int *p)
 {
     p[0] = -1;
@@ -47,6 +58,27 @@ int fn_804417F4(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
     return *(int *)((char *)p + 0x58) + ((w >> 28) & 0xF) * 0x20;
+}
+
+int fn_80441808(void *p)
+{
+    unsigned int w = *(unsigned int *)((char *)p + 0x4c);
+    return ((w >> 28) & 0xF) * 0x20 + *(int *)((char *)p + 0x58) + ((w >> 24) & 0xF) * 0x14;
+}
+
+int fn_80441828(void *p)
+{
+    unsigned int w = *(unsigned int *)((char *)p + 0x4c);
+    return *(int *)((char *)p + 0x58)
+         + ((w >> 24) & 0xF) * 0x14
+         + ((w >> 28) & 0xF) * 0x20
+         + ((w >> 20) & 0xF) * 4
+         + ((w >> 15) & 0x7) * 4
+         + ((w >> 14) & 1) * 4
+         + ((w >> 8) & 1) * 4
+         + ((w >> 7) & 1) * 4
+         + ((w >> 6) & 1) * 4
+         + ((w >> 5) & 1) * 4;
 }
 
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
