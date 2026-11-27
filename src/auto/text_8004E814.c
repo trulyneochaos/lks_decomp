@@ -11,6 +11,7 @@ typedef struct {
 } Vtbl34;
 
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 int fn_8004E814(void* self, int a, int b)
 {
