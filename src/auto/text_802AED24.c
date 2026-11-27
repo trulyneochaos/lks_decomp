@@ -15,8 +15,27 @@ float fn_802AED2C(float x)
     return (float)d;
 }
 
+float fn_802AED38(void* self)
+{
+    return *(float*)((unsigned char*)self + 0xd8);
+}
+
 float fn_802AED40(void* self)
 {
     return *(float*)((unsigned char*)self + 0x44);
+}
+
+void fn_802AED48(void* self, void* a, void* b, float f)
+{
+    int* sa = (int*)a;
+    int* sb = (int*)b;
+    int* d = (int*)self;
+    d[0] = sa[0];
+    d[1] = sa[1];
+    d[2] = sa[2];
+    d[3] = sb[0];
+    d[4] = sb[1];
+    d[5] = sb[2];
+    *(float*)((unsigned char*)self + 0x18) = f;
 }
 
