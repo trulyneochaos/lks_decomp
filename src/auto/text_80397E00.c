@@ -36,7 +36,7 @@ void OSRegisterShutdownFunction(void*);
 long long __OSGetSystemTime(void);
 void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler);
 extern void* lbl_80557080;
-int fn_80399CEC(void* a, void* b);
+void* fn_80399CEC();
 extern int __OSInIPL;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
