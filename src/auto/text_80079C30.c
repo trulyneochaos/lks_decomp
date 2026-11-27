@@ -15,7 +15,7 @@ int fn_80079C30(unsigned char *self, unsigned int index) {
 }
 
 int fn_80079C5C(unsigned char *self, unsigned int index) {
-    if (index >= 4) {
+    if (index > 3) {
         return 0;
     }
     return fn_80079254(self + index * 0x204 + 4);
@@ -25,5 +25,12 @@ void fn_80079C80(void *self, unsigned int index) {
     if (index < 4) {
         fn_8042C3B4(index);
     }
+}
+
+int fn_80079CD0(unsigned char *self, unsigned int index, int button) {
+    if (index >= 4) {
+        return 0;
+    }
+    return fn_80079268(self + index * 0x204 + 4, button);
 }
 
