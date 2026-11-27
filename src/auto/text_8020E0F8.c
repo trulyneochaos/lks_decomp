@@ -14,3 +14,10 @@ void fn_8020E10C(void *self)
     *(int *)((char *)self + 0x4) = 0;
 }
 
+void fn_8020E120(void *self)
+{
+    *(short *)((char *)self + 0x0) = 0;
+    *(short *)((char *)self + 0x2) = 0;
+    *(int *)((char *)self + 0x4) = 0;
+}
+
