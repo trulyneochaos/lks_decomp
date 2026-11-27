@@ -41,6 +41,13 @@ unsigned short fn_80448244(const unsigned char **cursor)
     return value;
 }
 
+unsigned char fn_80448260(const unsigned char **cursor)
+{
+    unsigned char value = **cursor;
+    *cursor += 1;
+    return value;
+}
+
 int fn_8044827C(unsigned char **pp)
 {
     unsigned char *s = *pp;
@@ -66,6 +73,18 @@ void fn_80448548(void* p, unsigned long v)
 int fn_80448550(void* self)
 {
     return *(int*)((char*)self + 0x48);
+}
+
+void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
+{
+    dst[0] = a[0];
+    dst[1] = a[1];
+    dst[2] = a[2];
+    dst[3] = a[3];
+    dst[4] = b[0];
+    dst[5] = b[1];
+    dst[6] = b[2];
+    dst[7] = b[3];
 }
 
 float fn_80449444(const void *self)
@@ -121,6 +140,11 @@ void fn_804497B0(void* p, float a) {
 void fn_804497B8(void* p, float v)
 {
     *(float*)((char*)p + 0x2c) += v;
+}
+
+void fn_804497C8(void* p, float v)
+{
+    *(float*)((char*)p + 0x30) += v;
 }
 
 void fn_80449F6C(void *self, unsigned short value)
