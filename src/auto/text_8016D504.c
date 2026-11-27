@@ -11,6 +11,14 @@ char *fn_8016D50C(const char *p, char *dst)
     return fn_8004BDB4(dst, p + 0x10);
 }
 
+void fn_8016D51C(char *p)
+{
+    int count = *(int *)(p + 0x1c);
+    if (count > 0) {
+        *(int *)(p + 0x1c) = count - 1;
+    }
+}
+
 int fn_8016D544(int* p) {
     return p[3];
 }
