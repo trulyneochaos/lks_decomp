@@ -29,3 +29,8 @@ void fn_80115AE0(Unk8004B4C4 *self, float value)
     *(float *)((char *)self + 0x358) = value;
 }
 
+float fn_80115AE8(Unk8004B4C4 *self)
+{
+    return *(float *)((char *)self + 0x358);
+}
+
