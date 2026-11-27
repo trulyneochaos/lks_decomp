@@ -4,3 +4,10 @@ typedef struct {
     char unk_0x0[0x20];
     void *unk_0x20;
 } Unk8036C564;
+
+extern int fn_8036DB30(void *, Unk8036C564 *);
+extern int fn_8036CB80(void *);
+int fn_8036C564(Unk8036C564 *obj)
+{
+    return fn_8036DB30(obj->unk_0x20, obj);
+}
