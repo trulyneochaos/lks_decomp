@@ -2,3 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_80357848(void* a, void* b) { return *(unsigned short*)b & 0x800; }
+
+unsigned short fn_80357854(void* a, void* b) { return *(unsigned short*)((char*)b + 0x50); }
+
