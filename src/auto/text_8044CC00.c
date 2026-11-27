@@ -1,3 +1,8 @@
+typedef struct LinkNode {
+    struct LinkNode *next;
+    struct LinkNode *prev;
+} LinkNode;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -26,6 +31,23 @@ void* fn_80453610(void* self, void* base)
     if (base == 0)
         return *(void**)((char*)self + 0x0);
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
+}
+
+LinkNode *fn_8045371C(int *count, LinkNode **it)
+{
+    LinkNode *end = (*it)->next;
+    LinkNode *node = *it;
+    while (node != end) {
+        LinkNode *next = node->next;
+        LinkNode *prev = node->prev;
+        next->prev = prev;
+        prev->next = next;
+        (*count)--;
+        node->next = 0;
+        node->prev = 0;
+        node = next;
+    }
+    return end;
 }
 
 int fn_80453804(void* p, unsigned long sig, unsigned short version, unsigned short count)
