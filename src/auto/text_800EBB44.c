@@ -11,3 +11,8 @@ void fn_800EBB54(unsigned char *obj)
     obj[4] = 0;
 }
 
+void fn_800EBB60(unsigned char *obj)
+{
+    obj[4] = 1;
+}
+
