@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#include <string.h>
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -19,14 +21,7 @@ int fn_80382B30(u32* p, u8 v)
 
 void fn_80382B98(Col* dst, Col* src, u8 a)
 {
-    u8 r = src->r;
-    u8 g = src->g;
-    u8 b = src->b;
-    u8 al = src->a;
-    dst->r = r;
-    dst->g = g;
-    dst->b = b;
-    dst->a = al;
+    memcpy(dst, src, 4);
     if (a == 0xff) return;
     dst->a = src->a * a / 255;
 }
