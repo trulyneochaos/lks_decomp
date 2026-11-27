@@ -15,8 +15,8 @@ extern void *fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
 typedef struct { unsigned char r, g, b; } Rgb3;
-typedef struct { unsigned char b[4]; } Bytes4;
-typedef struct { Bytes4 a; Bytes4 b; } Bytes8;
+typedef struct { unsigned char r, g, b, a; } Rgba4;
+typedef struct { Rgba4 c0; Rgba4 c1; } Rgba4Pair;
 int fn_80448158(void* p, unsigned long sig, unsigned short version, unsigned short count)
 {
     if (*(unsigned long*)((char*)p + 0x0) != sig)
@@ -65,10 +65,10 @@ unsigned char fn_80448260(const unsigned char *volatile *cursor)
 
 unsigned short fn_8044827C(unsigned char **pp)
 {
+    int wide = 0;
     unsigned char *s = *pp;
     unsigned char c = s[0];
     unsigned short result;
-    int wide = 0;
     if ((0x81 <= c && c < 0xa0) || 0xe0 <= c) {
         wide = 1;
     }
@@ -104,15 +104,14 @@ int fn_80448550(void* self)
 
 void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
 {
-    unsigned char b3, b2, b1, b0, a3, a2, a1, a0;
-    a0 = a[0];
-    a1 = a[1];
-    a2 = a[2];
-    a3 = a[3];
-    b0 = b[0];
-    b1 = b[1];
-    b2 = b[2];
-    b3 = b[3];
+    int a0 = a[0];
+    int a1 = a[1];
+    int a2 = a[2];
+    int a3 = a[3];
+    int b0 = b[0];
+    int b1 = b[1];
+    int b2 = b[2];
+    int b3 = b[3];
     dst[0] = a0;
     dst[1] = a1;
     dst[2] = a2;
@@ -471,11 +470,11 @@ void fn_8044A5D4(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
-signed char fn_8044A5E0(void *self)
+int fn_8044A5E0(void *self)
 {
-    typedef GlyphWidth (*Method)(void *);
-    GlyphWidth width = (*(Method **)self)[0x4c / 4](self);
-    return width.advance;
+    typedef Rgb3 (*Method)(void *);
+    Rgb3 width = (*(Method **)self)[0x4c / 4](self);
+    return (signed char)width.b;
 }
 
 Rgb3 fn_8044A62C(void *self, unsigned short code)
