@@ -23,6 +23,11 @@ float fn_80449658(void* self)
     return *(float*)((unsigned char*)self + 0x44);
 }
 
+void fn_8044979C(void* p, float a, float b) {
+    *(float*)((char*)p + 0x2c) = a;
+    *(float*)((char*)p + 0x30) = b;
+}
+
 void fn_80449F6C(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
