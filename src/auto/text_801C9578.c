@@ -4,3 +4,8 @@
 void fn_801C9578(void *p, unsigned int v) {
     *(unsigned int *)((char *)p + 0x400) = v;
 }
+
+int fn_801C9580(void *p, unsigned char *q) {
+    return ((int (*)(unsigned short, unsigned int))*(void **)((char *)p + q[1] * 4 + 4))(*(unsigned short *)(q + 2), *(unsigned int *)((char *)p + 0x400));
+}
+
