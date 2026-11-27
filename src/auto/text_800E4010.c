@@ -27,3 +27,9 @@ void fn_800E4060(char *p, unsigned char v)
     fn_800E34F4(p + 0x24a4, v);
 }
 
+void fn_800E34FC(char *, unsigned char);
+void fn_800E4068(char *p, unsigned char v)
+{
+    fn_800E34FC(p + 0x24a4, v);
+}
+
