@@ -33,6 +33,29 @@ void* fn_80453610(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
 }
 
+extern void __dl__FPv(void *p);
+void *fn_80453698(void *self, int flag)
+{
+    if (self != 0) {
+        void *node = *(void **)((char *)self + 4);
+        void *sentinel = (char *)self + 4;
+        while (node != sentinel) {
+            void *next = *(void **)node;
+            void *prev = *(void **)((char *)node + 4);
+            *(void **)((char *)next + 4) = prev;
+            *(void **)prev = next;
+            --*(unsigned long *)self;
+            *(void **)node = 0;
+            *(void **)((char *)node + 4) = 0;
+            node = next;
+        }
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
+
 LinkNode *fn_8045371C(int *count, LinkNode **it)
 {
     LinkNode *end = (*it)->next;
