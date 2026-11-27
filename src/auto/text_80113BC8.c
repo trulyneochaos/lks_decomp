@@ -20,6 +20,14 @@ void fn_80113BE4(void *self, void *arg, int index)
     }
 }
 
+void fn_80113C04(void *self, int arg1, int arg2)
+{
+    void *object = *(void **)((char *)self + 0x540);
+    if (object != 0) {
+        fn_8007AC30(object, arg1, arg2, 1);
+    }
+}
+
 int fn_80113D1C(void)
 {
     return 0x0;
