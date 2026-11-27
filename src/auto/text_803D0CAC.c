@@ -27,10 +27,6 @@ typedef struct EXIControl {
     } queue[3];
 } EXIControl;
 
-typedef struct EXIContextBuf {
-    unsigned int data[0xB2];
-} EXIContextBuf;
-
 extern int fn_803D2460(double, double *);
 extern double fn_803D27F8(double, double);
 extern double fn_803D4014(double, double, int);
@@ -229,34 +225,41 @@ extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
 extern int fn_8039F074(int);
 #pragma scheduling off
-#pragma optimize_for_size on
 void SetExiInterruptMask(int chan, EXIControl *exi) {
     const EXIControl *blocks = Ecb_8050D4D0;
-    switch (chan) {
-    case 0:
-        if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
-            __OSMaskInterrupts(0x410000);
-        else
-            __OSUnmaskInterrupts(0x410000);
-        break;
-    case 1:
-        if (!exi->exiCallback || (exi->state & 16))
-            __OSMaskInterrupts(0x80000);
-        else
-            __OSUnmaskInterrupts(0x80000);
-        break;
-    case 2:
-        if (!fn_8039F074(25) || (exi->state & 16))
-            __OSMaskInterrupts(0x40);
-        else
-            __OSUnmaskInterrupts(0x40);
-        break;
-    case 3:
-    default:
-        break;
-    }
+    if (chan == 1)
+        goto channel1;
+    if (chan >= 1)
+        goto higher;
+    if (chan >= 0)
+        goto channel0;
+    return;
+
+higher:
+    if (chan >= 3)
+        return;
+    goto channel2;
+
+channel0:
+    if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
+        __OSMaskInterrupts(0x410000);
+    else
+        __OSUnmaskInterrupts(0x410000);
+    return;
+
+channel1:
+    if (!exi->exiCallback || (exi->state & 16))
+        __OSMaskInterrupts(0x80000);
+    else
+        __OSUnmaskInterrupts(0x80000);
+    return;
+
+channel2:
+    if (!fn_8039F074(25) || (exi->state & 16))
+        __OSMaskInterrupts(0x40);
+    else
+        __OSUnmaskInterrupts(0x40);
 }
-#pragma optimize_for_size reset
 #pragma scheduling reset
 extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
 extern int EXISync(int chan);
