@@ -493,6 +493,25 @@ void fn_803D7EF0(TRKEvent *event, int type)
     event->bufferId = -1;
 }
 
+int fn_803D7F08(const TRKEvent *event)
+{
+    int result = 0;
+    fn_803DA5F8(&lbl_8050D7B0.mutex);
+    if (lbl_8050D7B0.count == 2) {
+        result = 0x100;
+    } else {
+        int index = (lbl_8050D7B0.head + lbl_8050D7B0.count) % 2;
+        fn_8000449C(&lbl_8050D7B0.events[index], event, sizeof(*event));
+        lbl_8050D7B0.events[index].id = lbl_8050D7B0.nextId;
+        if (++lbl_8050D7B0.nextId < 0x100) {
+            lbl_8050D7B0.nextId = 0x100;
+        }
+        ++lbl_8050D7B0.count;
+    }
+    fn_803DA5F0(&lbl_8050D7B0.mutex);
+    return result;
+}
+
 int TRKTerminateNub(void* arg) {
     fn_803D8AE0(arg);
     return 0;
@@ -641,6 +660,12 @@ int fn_803DF124(void **args, int alignment)
 void fn_803DEADC(void* p);
 void fn_803DF134(void* self) {
     fn_803DEADC(*(char**)((char*)self + 4));
+}
+
+extern int fn_803DEDB8(void *, int, int);
+int fn_803DF13C(void **args, int alignment)
+{
+    return fn_803DEDB8(args[1], alignment, (int)args[2]);
 }
 
 void fn_803DF1A8(void *self, unsigned short value)
