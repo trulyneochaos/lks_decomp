@@ -15,6 +15,8 @@ extern void *fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
 typedef struct { unsigned char r, g, b; } Rgb3;
+typedef struct { unsigned char b[4]; } Bytes4;
+typedef struct { Bytes4 a; Bytes4 b; } Bytes8;
 int fn_80448158(void* p, unsigned long sig, unsigned short version, unsigned short count)
 {
     if (*(unsigned long*)((char*)p + 0x0) != sig)
