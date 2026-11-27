@@ -43,6 +43,12 @@ void fn_8043FD74(int *p)
     p[0] = -1;
 }
 
+int fn_804417F4(void *p)
+{
+    unsigned int w = *(unsigned int *)((char *)p + 0x4c);
+    return *(int *)((char *)p + 0x58) + ((w >> 28) & 0xF) * 0x20;
+}
+
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 #pragma cplusplus on
 extern "C" void fn_80442C68(DispatchObject *object)
