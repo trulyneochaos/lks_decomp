@@ -35,12 +35,12 @@ void fn_800591F8(void* self, float value)
     }
 }
 
-void fn_8005921C(void* self, double value)
+void fn_8005921C(void* self, float value)
 {
     unsigned char* p = self;
 
     *(float*)(p + 0x70) = value;
-    *(float*)(p + 0x6c) = (float)value + *(float*)(p + 0x74);
+    *(float*)(p + 0x6c) = (float)(double)value + *(float*)(p + 0x74);
 }
 
 int fn_80059244(void* self)
