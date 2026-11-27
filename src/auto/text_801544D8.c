@@ -19,10 +19,11 @@ void fn_801544D8(void* p) {
     (*(void (**)(void))(*(unsigned int*)*(unsigned int**)((char*)p + 0x8c) + 0x38))();
 }
 
-void fn_801544EC(void* p) {
-    (*(void (**)(void))(*(unsigned int*)*(unsigned int**)((char*)p + 0x8c) + 0x34))();
+#pragma cplusplus on
+extern "C" void fn_801544EC(void* p) {
+    (*(Unk801544D8V**)((char*)p + 0x8c))->f11();
 }
-
+#pragma cplusplus reset
 int fn_80154500(void* p) { return fn_8007BA14(*(void**)((char*)p + 0x8c)); }
 
 int fn_8007BA5C(void*);
