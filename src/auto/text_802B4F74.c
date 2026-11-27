@@ -13,14 +13,7 @@ typedef struct {
 } Unk802B4F74Table;
 
 extern unsigned char lbl_804AB700[];
-extern const unsigned short lbl_80482C94[];
-
-static inline void Unk802B4F74_Init(Unk802B4F74 *out)
-{
-    out->unk_0x0 = 0;
-    out->unk_0x8 = lbl_804AB700;
-    out->unk_0x4 = 0;
-}
+extern unsigned short lbl_80482C94[];
 
 void fn_802B4F74(Unk802B4F74 *out, const Unk802B4F74Table *table, unsigned short index)
 {
