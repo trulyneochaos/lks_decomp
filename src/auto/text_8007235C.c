@@ -6,12 +6,16 @@ extern const float lbl_80558934;
 extern const float lbl_80558938;
 extern const float lbl_8055893C;
 float fn_8007235C(float x) {
-    while (x < lbl_80558934) {
-        x += lbl_80558930;
-    }
-    while (lbl_80558938 < x) {
-        x -= lbl_80558930;
-    }
+    goto check1;
+loop1:
+    x += lbl_80558930;
+check1:
+    if (x < lbl_80558934) goto loop1;
+    goto check2;
+loop2:
+    x -= lbl_80558930;
+check2:
+    if (lbl_80558938 < x) goto loop2;
     return x;
 }
 
@@ -35,6 +39,14 @@ int fn_8007243C(float a, float b, float c) {
 
 void fn_800724AC(float* v) {
     float f = lbl_8055893C;
+    v[0] = f;
+    v[1] = f;
+    v[2] = f;
+}
+
+extern const float lbl_80558940;
+void fn_800724C0(float* v) {
+    float f = lbl_80558940;
     v[0] = f;
     v[1] = f;
     v[2] = f;
