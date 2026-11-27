@@ -35,6 +35,10 @@ int fn_80231BAC(unsigned int flags) {
     return (flags >> 1) & 1;
 }
 
+void fn_80231BB4(unsigned short* flags) {
+    *flags |= 2;
+}
+
 void fn_80231BC4(unsigned short* flags) {
     *flags &= ~4;
 }
