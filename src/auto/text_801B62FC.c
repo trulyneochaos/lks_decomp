@@ -14,3 +14,8 @@ void fn_801B62FC(void* p, short value) {
     }
     *current = value;
 }
+
+int fn_801B6320(int* p) {
+    return *(short*)((char*)p + 0x11c);
+}
+
