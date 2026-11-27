@@ -10,7 +10,8 @@ typedef struct {
 
 typedef struct {
     unsigned char unk00;
-    unsigned char pad_01[0x11];
+    unsigned char pad_01[0xf];
+    unsigned short unk10;
     unsigned char unk12;
     unsigned char pad_13[0x05];
     unsigned char unk18;
