@@ -1,7 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef void (*EXICallback)(int chan, void *context);
+typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
+extern void OSClearContext(OSContext *context);
+extern void OSSetCurrentContext(OSContext *context);
+extern int OSDisableInterrupts(void);
+extern int OSRestoreInterrupts(int level);
+extern void *memmove(void *dst, const void *src, unsigned long n);
+
+typedef void (*EXICallback)(int chan, OSContext *context);
 
 typedef struct EXIControl {
     EXICallback exiCallback;
