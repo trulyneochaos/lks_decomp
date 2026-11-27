@@ -11,7 +11,8 @@ void fn_802AED28(void)
 
 float fn_802AED2C(float x)
 {
-    return __fabsf(x);
+    double d = __fabs(x);
+    return (float)d;
 }
 
 float fn_802AED40(void* self)
