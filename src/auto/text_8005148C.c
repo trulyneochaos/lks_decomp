@@ -55,7 +55,22 @@ void fn_800514E4(Unk8004B4C4 *self, unsigned short value)
     fn_8014E798(self->unk_10, value);
 }
 
+extern int fn_8014E7A0(void *);
+int fn_800514F8(Unk8004B4C4 *self)
+{
+    if (self->unk_10 == 0) {
+        return 0;
+    }
+    return fn_8014E7A0(self->unk_10);
+}
+
 int fn_80051510(Unk8004B4C4 *self)
 {
     return fn_8014E804(self->unk_10);
 }
+
+void fn_80051540(Unk8004B4C4 *self)
+{
+    self->unk_404 = 0;
+}
+
