@@ -64,3 +64,7 @@ float fn_80231BF4(int* p) {
     return *(float*)((char*)p[1] + 0x18);
 }
 
+float fn_80231C00(int* p) {
+    return *(float*)((char*)p[1] + 0x1c);
+}
+
