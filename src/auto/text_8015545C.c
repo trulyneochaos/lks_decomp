@@ -58,3 +58,10 @@ extern "C" void fn_8015545C(void* self)
     Unk8015545CDispatch* child = *(Unk8015545CDispatch**)((char*)self + 0x8C);
     child->unk_0x3C();
 }
+
+extern "C" void fn_80155470(void* self)
+{
+    Unk8015545CDispatch* child = *(Unk8015545CDispatch**)((char*)self + 0x8C);
+    child->unk_0x50();
+}
+
