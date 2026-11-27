@@ -404,15 +404,43 @@ void OSCreateAlarm(int* p) {
 #pragma scheduling off
 void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
 {
-    int enabled;
-    enabled = OSDisableInterrupts();
+    int enabled = OSDisableInterrupts();
     alarm->period = 0;
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
 }
+
+void fn_80399784(OSAlarm* alarm, long long start, long long period, OSAlarmHandler handler)
+{
+    int enabled = OSDisableInterrupts();
+    alarm->period = period;
+    alarm->start = fn_803A338C(start);
+    InsertAlarm(alarm, 0, handler);
+    OSRestoreInterrupts(enabled);
+}
+
 #pragma pop
 void fn_80399B9C(int* p, int v) {
     p[1] = v;
+}
+
+int fn_80399BA4(int final)
+{
+    OSAlarm* alarm;
+    OSAlarm* next;
+
+    if (final) {
+        alarm = AlarmQueue_80557D58.head;
+        next = alarm ? alarm->next : 0;
+        while (alarm) {
+            if (!fn_803AD148(alarm)) {
+                fn_80399808(alarm);
+            }
+            alarm = next;
+            next = next ? next->next : 0;
+        }
+    }
+    return 1;
 }
 
 void fn_80399C30(void* self, unsigned int v)
