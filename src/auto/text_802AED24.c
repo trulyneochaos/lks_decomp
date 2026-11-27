@@ -44,3 +44,8 @@ void fn_802AED80(void* self, void* src)
     *(int*)self = *(int*)src;
 }
 
+void fn_802AED8C(void* self, void* src)
+{
+    *(int*)self = *(int*)src;
+}
+
