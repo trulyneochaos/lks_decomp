@@ -37,6 +37,7 @@ int fn_801499AC(void* p, int arg) {
     return 0;
 }
 
+#pragma optimize_for_size on
 int fn_801499F4(void* p) {
     int i;
     if (*(int*)((char*)p + 0x44) != 1) {
@@ -49,7 +50,7 @@ int fn_801499F4(void* p) {
     }
     return 0;
 }
-
+#pragma optimize_for_size reset
 void fn_80149A40(void* p) {
     int i;
     for (i = 0; i < 4; i++) {
