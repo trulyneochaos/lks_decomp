@@ -604,14 +604,17 @@ int fn_803D9CFC(void)
 int fn_803D9E98(void)
 {
     unsigned char msg[0x40];
+    unsigned int *nextId = (unsigned int *)lbl_8050F1A8;
 
-    lbl_8050F1AC[0] = (void (*)(void))1;
+    *(int *)((char *)lbl_8050F1AC) = 1;
     fn_8000446C(msg, 0, 0x40);
     *(unsigned int *)msg = 0x40;
     msg[4] = 0x80;
     msg[8] = 0;
-    *(unsigned int *)(msg + 0xc) = lbl_8050F1A8++;
-    *(unsigned int *)(msg + 0xc) = lbl_8050F1A8++;
+    *(unsigned int *)(msg + 0xc) = *(unsigned int *)lbl_8050F1A8;
+    *nextId += 1;
+    *(unsigned int *)(msg + 0xc) = *nextId;
+    *nextId += 1;
     fn_803DCBAC(msg, 0x40);
     return 0;
 }
@@ -1006,6 +1009,23 @@ int fn_80425D9C(void *arg0, void *arg1) {
 extern void fn_80425DBC(void);
 int fn_80425E80(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80425DBC, lbl_805514A0 + 0x1000);
+}
+
+extern unsigned short lbl_805526A8[];
+extern unsigned char lbl_8050F748;
+extern unsigned char lbl_8050FC50[];
+extern int fn_803DD608(void);
+extern int fn_803DD6AC(unsigned char *buf, int len);
+extern void fn_803DD358(void *table, unsigned char *buf, int len);
+int fn_80428CAC(signed char chan) {
+    unsigned short value;
+    int level = OSDisableInterrupts();
+    if (chan < 0 || chan >= 0x10)
+        value = 0;
+    else
+        value = lbl_805526A8[chan];
+    OSRestoreInterrupts(level);
+    return value;
 }
 
 int fn_80429394(void)
