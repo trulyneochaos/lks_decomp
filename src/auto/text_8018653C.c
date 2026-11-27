@@ -65,6 +65,11 @@ extern "C" void fn_80186574(void)
 {
 }
 
+extern "C" int fn_80186578(void* self)
+{
+    return (*(Dispatch8018653C**)((char*)self + 0x8C))->unk_0x18();
+}
+
 #pragma cplusplus on
 extern "C" void fn_8018658C(void* p) {
     (*(Unk8018653CV**)((char*)p + 0x8c))->f5();
