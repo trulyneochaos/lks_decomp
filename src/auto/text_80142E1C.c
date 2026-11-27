@@ -15,3 +15,13 @@ public:
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_80142E1C(void* p)
+{
+    VBase* o = *(VBase**)((char*)p + 0x10);
+    int r = o->unk_0x10();
+    void* q = (void*)fn_8014A978();
+    fn_8014A7A0((void*)fn_8014B214(q, (short)r));
+    return 0;
+}
