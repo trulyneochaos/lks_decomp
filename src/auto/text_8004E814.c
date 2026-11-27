@@ -1,10 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma push
-#pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" int fn_800E3418(void* p, int a, int b);
+int fn_800E3418(void* p, int a, int b);
 
 typedef int (*FnPtr34)(void* p, int a, int b);
 
@@ -13,6 +10,8 @@ typedef struct {
     FnPtr34 slot34;
 } Vtbl34;
 
+#pragma push
+#pragma use_lmw_stmw on
 int fn_8004E814(void* self, int a, int b)
 {
     int r = 0;
@@ -21,3 +20,4 @@ int fn_8004E814(void* self, int a, int b)
     }
     return r;
 }
+#pragma pop
