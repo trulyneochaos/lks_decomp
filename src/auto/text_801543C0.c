@@ -37,6 +37,7 @@ int fn_80154434(void* p) {
 }
 
 void fn_8008877C(void*);
+void fn_8008877C(void*);
 void fn_80154440(void* p) {
     fn_8008877C((char*)*(void**)((char*)p + 0x8c) + 0x138);
 }
