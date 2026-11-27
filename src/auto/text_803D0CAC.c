@@ -915,6 +915,14 @@ int fn_803E3300(int* ctx, void* buf, unsigned long len) {
     return -0x80;
 }
 
+extern int fn_803E0A20(int, void *, unsigned long);
+int fn_803E33E0(int* ctx, void* buf, unsigned long len) {
+    if (nandIsInitialized()) {
+        return nandConvertErrorCode(fn_803E0A20(*ctx, buf, len));
+    }
+    return -0x80;
+}
+
 void fn_803E3E7C(int* arg0, int arg1) {
     *arg0 = arg1;
 }
