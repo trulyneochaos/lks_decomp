@@ -39,3 +39,8 @@ void fn_802AED48(void* self, void* a, void* b, float f)
     *(float*)((unsigned char*)self + 0x18) = f;
 }
 
+void fn_802AED80(void* self, void* src)
+{
+    *(int*)self = *(int*)src;
+}
+
