@@ -29,9 +29,9 @@ void fn_800E3B30(Unk800E3B08 *obj)
     obj->unk_0x8 = -1;
 }
 
-void fn_800E3B4C(short *fields)
+void fn_800E3B4C(Unk800E3B08 *obj)
 {
-    fields[2] = 0;
+    obj->unk_0x4 = 0;
 }
 
 #pragma optimize_for_size reset
