@@ -9,6 +9,11 @@ void fn_801AFDF8(void) {
     fn_801B3BB0((void*)lbl_805578E0);
 }
 
+extern void fn_802ED0FC(void*, void*, void*);
+void fn_801AFE00(void* a1, void* a2) {
+    fn_802ED0FC(lbl_804DECE4, a1, a2);
+}
+
 void fn_801AFE18(void)
 {
     fn_802ED1D0(lbl_804DECE4);
