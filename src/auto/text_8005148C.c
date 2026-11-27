@@ -58,10 +58,10 @@ void fn_800514E4(Unk8004B4C4 *self, unsigned short value)
 extern int fn_8014E7A0(void *);
 int fn_800514F8(Unk8004B4C4 *self)
 {
-    if (self->unk_10 == 0) {
-        return 0;
+    if (self->unk_10 != 0) {
+        return fn_8014E7A0(self->unk_10);
     }
-    return fn_8014E7A0(self->unk_10);
+    return 0;
 }
 
 int fn_80051510(Unk8004B4C4 *self)
