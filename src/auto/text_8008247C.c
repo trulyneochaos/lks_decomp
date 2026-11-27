@@ -3,3 +3,8 @@
 typedef struct {
     int words[12];
 } WordBlock;
+
+void fn_8008247C(WordBlock* dst, const WordBlock* src)
+{
+    *dst = *src;
+}
