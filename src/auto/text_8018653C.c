@@ -136,5 +136,11 @@ extern "C" void fn_8018676C(void* self)
     child->f29();
 }
 
+extern "C" void fn_80186780(void* self)
+{
+    Unk8018653CV* child = *(Unk8018653CV**)((char*)self + 0x8C);
+    child->f30();
+}
+
 #pragma cplusplus reset
 
