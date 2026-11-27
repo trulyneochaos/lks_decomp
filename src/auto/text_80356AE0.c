@@ -1,9 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+static inline void GXPosition3f32_(float x, float y, float z) {
+    *(volatile float*)0xCC008000 = x;
+    *(volatile float*)0xCC008000 = y;
+    *(volatile float*)0xCC008000 = z;
+}
+
 void fn_80356AE0(float* v) {
-    *(volatile float*)0xCC008000 = v[0];
-    *(volatile float*)0xCC008000 = v[1];
+    float x = v[0];
+    float y = v[1];
+    *(volatile float*)0xCC008000 = x;
+    *(volatile float*)0xCC008000 = y;
     *(volatile float*)0xCC008000 = v[2];
 }
 
