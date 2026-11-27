@@ -163,6 +163,11 @@ void fn_804497C8(void* p, float v)
     *(float*)((char*)p + 0x30) += v;
 }
 
+float fn_804497D8(void* p)
+{
+    return *(float*)((char*)p + 0x2c);
+}
+
 void fn_80449F6C(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
