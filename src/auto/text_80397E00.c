@@ -394,7 +394,7 @@ void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
     int enabled;
     enabled = OSDisableInterrupts();
     alarm->period = 0;
-    InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
+    InsertAlarm(alarm, tick + __OSGetSystemTime(), handler);
     OSRestoreInterrupts(enabled);
 }
 
@@ -772,6 +772,12 @@ int fn_803B8B78(void)
 int fn_803BA610(void* p)
 {
     return fn_80399CEC(lbl_80557080, p);
+}
+
+int fn_80399DE4(void* a, void* b);
+int fn_803BA61C(void* p)
+{
+    return fn_80399DE4(lbl_80557080, p);
 }
 
 extern unsigned int lbl_80557190;
