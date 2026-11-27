@@ -7,6 +7,11 @@ int fn_8043DBB0(const void* a, const void* b)
     return fn_803CE6C8(a, b, 0x10) == 0;
 }
 
+int fn_8043DBDC(const void* a, const void* b)
+{
+    return fn_803CE6C8(a, b, 0x14) == 0;
+}
+
 void fn_8043DC64(unsigned char* p) {
     p[0] = 0;
     p[1] = 0;
