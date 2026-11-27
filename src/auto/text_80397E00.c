@@ -25,6 +25,12 @@ typedef struct Cell {
     long size;
 } Cell;
 
+typedef struct HeapDesc {
+    long size;
+    Cell* free;
+    Cell* allocated;
+} HeapDesc;
+
 typedef struct OSAlarmQueue {
     OSAlarm* head;
     OSAlarm* tail;
