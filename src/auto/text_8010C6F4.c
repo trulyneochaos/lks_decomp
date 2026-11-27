@@ -2,3 +2,33 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct LNode { int unk0; struct LNode* prev; struct LNode* next; } LNode;
 typedef struct LList { int unk0; LNode* head; } LList;
+
+LNode* fn_8010C6F4(LList* l) {
+    LNode* n = l->head;
+    if (n != 0) {
+        l->head = n->next;
+        if (l->head != 0) {
+            l->head->prev = 0;
+        }
+    }
+    if (n != 0) {
+        n->prev = 0;
+        n->next = 0;
+    }
+    return n;
+}
+
+void fn_8010C734(LList* l, LNode* n) {
+    LNode* h = l->head;
+    if (h == 0) {
+        l->head = n;
+        n->prev = 0;
+        l->head->next = 0;
+    } else {
+        l->head = n;
+        n->prev = 0;
+        l->head->next = h;
+        h->prev = l->head;
+    }
+}
+
