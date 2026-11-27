@@ -45,36 +45,46 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 unsigned short fn_80448244(const unsigned char *volatile *cursor)
 {
     const unsigned char *bytes = *cursor;
-    const unsigned char *next = *cursor + 2;
-    unsigned short value = *(const unsigned short *)bytes;
-    *cursor = next;
-    return value;
+    *cursor += 2;
+    return *(const unsigned short *)bytes;
 }
 
 unsigned char fn_80448260(const unsigned char *volatile *cursor)
 {
     const unsigned char *bytes = *cursor;
-    const unsigned char *next = *cursor + 1;
-    unsigned char value = *bytes;
-    *cursor = next;
-    return value;
+    *cursor += 1;
+    return *bytes;
 }
 
-int fn_8044827C(unsigned char **pp)
+unsigned short fn_8044827C(unsigned char **pp)
 {
     unsigned char *s = *pp;
-    int c = s[0];
+    unsigned char c = s[0];
+    unsigned short result;
     int wide = 0;
-    if ((c >= 0x81 && c < 0xa0) || c >= 0xe0) {
+    if (c >= 0x81 && c < 0xa0) {
+        wide = 1;
+    } else if (c >= 0xe0) {
         wide = 1;
     }
     if (wide) {
-        c = (c << 8) | s[1];
+        result = (c << 8) | s[1];
         *pp += 2;
     } else {
+        result = c;
         *pp += 1;
     }
-    return c;
+    return result;
+}
+
+void *fn_80448508(void *p, int flag)
+{
+    if (p != 0) {
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
 }
 
 void fn_80448548(void* p, unsigned long v)
@@ -216,8 +226,8 @@ LinkNode *fn_80449F40(int *count, LinkNode **it, LinkNode *node)
 {
     LinkNode *next = *it;
     LinkNode *prev = next->prev;
-    node->next = next;
     node->prev = prev;
+    node->next = next;
     next->prev = node;
     prev->next = node;
     (*count)++;
