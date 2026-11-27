@@ -11,4 +11,9 @@ public:
 
 extern "C" void fn_8004C378(void* p);
 
+extern "C" void fn_8004B484(Object8004B484* p) {
+    fn_8004C378(p);
+    p->slot0C();
+}
+
 #pragma cplusplus reset
