@@ -31,6 +31,10 @@ int fn_80455B18(void *p)
     return data[0x14] - data[0x16];
 }
 
+unsigned char fn_80455B40(void* p) {
+    return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
+}
+
 int fn_80455B70(void)
 {
     return 2;
