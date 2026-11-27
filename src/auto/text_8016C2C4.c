@@ -13,3 +13,10 @@ float fn_8016C2CC(void)
     return lbl_8055AE04;
 }
 
+#pragma optimize_for_size on
+int fn_8016C2D4(const short *value)
+{
+    return *value != 0;
+}
+#pragma optimize_for_size reset
+
