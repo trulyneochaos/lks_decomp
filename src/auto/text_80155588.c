@@ -17,6 +17,8 @@ public:
     virtual void unk_0xB8(); virtual void unk_0xBC(); virtual void unk_0xC0(short a); virtual void unk_0xC4();
     virtual void unk_0xC8(); virtual void unk_0xCC(); virtual void unk_0xD0(); virtual void unk_0xD4();
     virtual void unk_0xD8(); virtual void unk_0xDC(); virtual void unk_0xE0(); virtual void unk_0xE4();
+    virtual void unk_0xE8(); virtual void unk_0xEC(); virtual void unk_0xF0(); virtual void unk_0xF4();
+    virtual void unk_0xF8(); virtual void unk_0xFC();
 };
 #pragma cplusplus reset
 
