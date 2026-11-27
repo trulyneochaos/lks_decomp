@@ -726,6 +726,14 @@ int TRKTargetContinue(void) {
     return 0;
 }
 
+unsigned char fn_803DCF2C(void) {
+    return lbl_8050F748;
+}
+
+void fn_803DCF3C(unsigned char value) {
+    lbl_8050F748 = value;
+}
+
 int udp_cc_post_stop(void)
 {
     return -1;
@@ -775,6 +783,17 @@ extern void fn_803DD5B4(void*);
 int gdev_cc_initinterrupts(void* arg) {
     fn_803DD5B4(arg);
     return 0;
+}
+
+int gdev_cc_peek(void) {
+    unsigned char buf[0x500];
+    int len = fn_803DD608();
+    if (len <= 0)
+        return 0;
+    if (fn_803DD6AC(buf, len) != 0)
+        return -10009;
+    fn_803DD358(lbl_8050FC50, buf, len);
+    return len;
 }
 
 extern void fn_803DD83C(void*);
@@ -884,6 +903,16 @@ unsigned long IPCGetBufferLo(void)
 
 void IPCSetBufferLo(int arg0) {
     lbl_8055830C = arg0;
+}
+
+extern int nandIsInitialized(void);
+extern int nandConvertErrorCode(int);
+extern int fn_803E095C(int, void *, unsigned long);
+int fn_803E3300(int* ctx, void* buf, unsigned long len) {
+    if (nandIsInitialized()) {
+        return nandConvertErrorCode(fn_803E095C(*ctx, buf, len));
+    }
+    return -0x80;
 }
 
 void fn_803E3E7C(int* arg0, int arg1) {
