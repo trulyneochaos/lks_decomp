@@ -487,9 +487,7 @@ int fn_803D9CFC(void)
     return 0x0;
 }
 
-void fn_803D9F20(void (*callback)(void)) {
-    lbl_8050F1AC = callback;
-}
+void fn_803D9F20(void (*callback)(void));
 
 int fn_803DA5F0(int *mutex)
 {
