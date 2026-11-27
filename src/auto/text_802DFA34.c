@@ -5,3 +5,9 @@ void fn_802DFA50(char* p)
 {
     *(unsigned char*)(p + 0x1c) = 1;
 }
+
+void fn_802DFA5C(char* p)
+{
+    *(unsigned char*)(p + 0x1c) = 0;
+}
+
