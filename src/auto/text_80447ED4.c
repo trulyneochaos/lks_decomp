@@ -321,7 +321,7 @@ int fn_8044A484(void *p)
     return data[0x14] - data[0x16];
 }
 
-signed char fn_8044A498(void* p) {
+int fn_8044A498(void* p) {
     return *((signed char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 2);
 }
 
