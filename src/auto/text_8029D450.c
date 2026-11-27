@@ -3,6 +3,8 @@
 
 extern char lbl_80557AB0[8];
 extern char* lbl_80557B20;
+extern char lbl_80557AB0[8];
+extern char* lbl_80557B20;
 void fn_8029D450(void) {
     lbl_80557B20 = lbl_80557AB0;
 }
