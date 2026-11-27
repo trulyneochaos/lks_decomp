@@ -29,6 +29,8 @@ int fn_80341F48(const unsigned char* p) {
     return p[0x11f8] != 0;
 }
 
+#pragma optimize_for_size reset
+
 void fn_80341F58(unkStruct_41F58* self)
 {
     self->unk00 = 0;
