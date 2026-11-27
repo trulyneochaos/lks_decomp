@@ -20,3 +20,10 @@ void fn_801C3158(float a, float b) {
     lbl_8055794C = b;
 }
 
+extern float lbl_80555EF0;
+extern float lbl_80555EF4;
+void fn_801C3164(float a, float b) {
+    lbl_80555EF0 = a;
+    lbl_80555EF4 = b;
+}
+
