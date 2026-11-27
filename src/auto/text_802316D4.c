@@ -47,6 +47,10 @@ char* fn_80231764(char** p) {
     return *p + 0xc;
 }
 
+float fn_802317B8(float** p) {
+    return (*p)[7];
+}
+
 void fn_802317C4(int* p) {
     p[1] = 0;
 }
