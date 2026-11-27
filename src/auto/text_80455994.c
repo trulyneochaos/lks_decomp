@@ -20,6 +20,11 @@ unsigned char fn_80455B00(void *p)
     return (*(unsigned char **)((char *)p + 0x14))[0x14];
 }
 
+unsigned char fn_80455B0C(void *p)
+{
+    return *((unsigned char *)*(void **)((char *)p + 0x14) + 0x16);
+}
+
 int fn_80455B70(void)
 {
     return 2;
