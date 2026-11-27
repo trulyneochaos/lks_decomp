@@ -6,11 +6,16 @@ typedef struct Unk8014F1C4 {
     void *unk_E8;
 } Unk8014F1C4;
 
+typedef struct Unk8014F1C4List {
+    Unk8014F1C4 *unk_00[0x144];
+} Unk8014F1C4List;
+
 void fn_8014CD3C(void*);
 
 void fn_8014F1C4(Unk8014F1C4 **arg) {
     int i;
-    for (i = 0; i < 0x144; i++) {
-        fn_8014CD3C(arg[i]->unk_E8);
+    int off;
+    for (i = 0, off = 0; i < 0x144; i++, off += 4) {
+        fn_8014CD3C((*(Unk8014F1C4**)((char*)arg + off))->unk_E8);
     }
 }
