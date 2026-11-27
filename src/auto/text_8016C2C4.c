@@ -33,5 +33,10 @@ int fn_8016C300(const short *value)
     return *value;
 }
 
+int fn_8016C308(const short *value)
+{
+    return *value > 0;
+}
+
 #pragma optimize_for_size reset
 
