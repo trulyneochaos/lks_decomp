@@ -9,3 +9,13 @@ void *fn_80072C98(void *self)
     }
     return 0;
 }
+
+void *fn_80072CAC(void *self)
+{
+    void *p = *(void **)((char *)self + 0x8);
+    if (p == 0) {
+        return 0;
+    }
+    return *(void **)((char *)p + 0x1C);
+}
+
