@@ -14,3 +14,7 @@ void* fn_8015DFD0(char* p) {
     return p + 0x16f4;
 }
 
+void* fn_8015DFD8(char* p) {
+    return p + 0x1af4;
+}
+
