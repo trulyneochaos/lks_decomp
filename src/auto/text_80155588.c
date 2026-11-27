@@ -24,6 +24,27 @@ public:
 
 #pragma cplusplus on
 #pragma cplusplus on
+typedef void (*Fn)(void*);
+#pragma cplusplus on
+extern "C" void fn_80155588(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0x6C(); }
+void fn_8015559C(void* self) {
+    void* o = *(void**)((char*)self + 0x8c);
+    void* vt = *(void**)o;
+    (*(Fn)((char*)vt + 0x98))(o);
+}
+
+void fn_801555B0(void* self) {
+    void* o = *(void**)((char*)self + 0x8c);
+    void* vt = *(void**)o;
+    (*(Fn)((char*)vt + 0x9c))(o);
+}
+
+void fn_801555EC(void* self) {
+    void* o = *(void**)((char*)self + 0x8c);
+    void* vt = *(void**)o;
+    (*(Fn)((char*)vt + 0xa8))(o);
+}
+
 extern "C" void fn_80155600(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xF8(); }
 
 extern "C" void fn_80155614(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))->unk_0xFC(); }
