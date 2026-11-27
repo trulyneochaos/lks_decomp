@@ -101,13 +101,17 @@ void fn_80079DC0(unsigned char *self, unsigned int index, unsigned int entry, un
     record[0x817] = second;
 }
 
+#pragma push
+#pragma optimization_level 2
 int fn_80079DF0(unsigned char *self, int index, void *state) {
-    if (!(index >= 0 && index <= 3)) {
+    extern int fn_80079598(unsigned char *, void *);
+    int valid = index >= 0 && index <= 3;
+    if (!valid) {
         return 0;
     }
     return fn_80079598(self + index * 0x204 + 4, state);
 }
-
+#pragma pop
 float fn_80079E34(unsigned char *self, unsigned int index) {
     extern float fn_80079538(unsigned char *);
 
@@ -117,6 +121,27 @@ float fn_80079E34(unsigned char *self, unsigned int index) {
     return fn_80079538(self + index * 0x204 + 4);
 }
 
+extern float fn_80079568(unsigned char *);
+float fn_80079E58(unsigned char *self, unsigned int index) {
+    extern float fn_80079568(unsigned char *);
+
+    if (index > 3) {
+        return 0.0f;
+    }
+    return fn_80079568(self + index * 0x204 + 4);
+}
+
+#pragma push
+#pragma optimization_level 2
+void fn_80079E7C(void *self, int index, void *callback) {
+    extern void *fn_80419B1C(int, void *);
+    int valid = index >= 0 && index <= 3;
+    if (!valid) {
+        return;
+    }
+    fn_80419B1C(index, callback);
+}
+#pragma pop
 extern int fn_80079598(unsigned char *, void *);
 extern float fn_80079538(unsigned char *);
 extern void *fn_80419B1C(int, void *);
