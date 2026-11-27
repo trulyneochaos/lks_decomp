@@ -3,6 +3,8 @@
 
 extern void *fn_80272DEC(void *p);
 extern void fn_80273618(void *p, void *q);
+extern void *fn_80272DEC(void *p);
+extern void fn_80273618(void *p, void *q);
 void fn_80080664(void *p, void *q)
 {
     fn_80273618(fn_80272DEC(p), q);
