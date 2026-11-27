@@ -3,23 +3,24 @@
 
 void fn_800E34F4(char *, unsigned char);
 
-void fn_800E4010(char *p, unsigned short v, int set)
+#pragma optimize_for_size on
+void fn_800E4010(char *p, int v, int set)
 {
     if (set != 0) {
-        *(unsigned short *)(p + 0x11c) |= v;
+        *(unsigned short *)(p + 0x11c) |= v & 0xffff;
     } else {
-        *(unsigned short *)(p + 0x11c) &= ~v;
+        *(unsigned short *)(p + 0x11c) = *(unsigned short *)(p + 0x11c) & ~(v & 0xffff);
     }
 }
-
+#pragma optimize_for_size reset
 unsigned short fn_800E4040(char *p)
 {
     return *(unsigned short *)(p + 0x11c);
 }
 
-int fn_800E4048(char *p, unsigned short mask)
+int fn_800E4048(char *p, int mask)
 {
-    return (*(unsigned short *)(p + 0x11c) & mask) != 0;
+    return (*(unsigned short *)(p + 0x11c) & (mask & 0xffff)) != 0;
 }
 
 void fn_800E4060(char *p, unsigned char v)
