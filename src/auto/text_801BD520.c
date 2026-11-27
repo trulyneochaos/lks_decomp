@@ -3,10 +3,11 @@
 
 extern int lbl_80555744;
 extern int lbl_80555744;
-int fn_801BD520(unsigned int* p) {
-    return *p != 0;
+#pragma optimize_for_size on
+int fn_801BD520(int* p) {
+    return p[0] != 0;
 }
-
+#pragma optimize_for_size reset
 void* fn_801BD530(void) {
     return &lbl_80555744;
 }
