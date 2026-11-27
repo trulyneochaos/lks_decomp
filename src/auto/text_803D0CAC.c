@@ -671,6 +671,23 @@ int fn_803DA600(int *mutex)
     return 0x0;
 }
 
+int fn_803DCBE8(void *arg0, int arg1)
+{
+    return gDBCommTable.unk_0x10(arg0, arg1) ? -1 : 0;
+}
+
+void fn_803DCC24(void)
+{
+    gDBCommTable.unk_0xC(&gDBCommTable);
+}
+
+void fn_803DCC54(void)
+{
+    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
+        gDBCommTable.unk_0x4(&gDBCommTable);
+    }
+}
+
 int udp_cc_post_stop(void)
 {
     return -1;
@@ -787,6 +804,24 @@ void fn_803DF1A8(void *self, unsigned short value)
     *(unsigned int *)((char *)self + 0x0) = 0;
     *(unsigned int *)((char *)self + 0x4) = 0;
     *(unsigned short *)((char *)self + 0x8) = 0;
+}
+
+void fn_803DF1C0(TRKNodeList *list, void *data)
+{
+    TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+    if (list->unk_0x0 == 0) {
+        node->unk_0x4 = 0;
+        node->unk_0x0 = 0;
+        list->unk_0x0 = data;
+        list->unk_0x4 = data;
+        list->unk_0x8++;
+    } else {
+        node->unk_0x0 = list->unk_0x4;
+        node->unk_0x4 = 0;
+        ((TRKNode *)((char *)list->unk_0x4 + list->unk_0xA))->unk_0x4 = data;
+        list->unk_0x4 = data;
+        list->unk_0x8++;
+    }
 }
 
 void* fn_803DF29C(void* self, void* base)
