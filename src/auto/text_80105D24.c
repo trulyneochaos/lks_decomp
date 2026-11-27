@@ -2,6 +2,23 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80106FE4(void *);
+extern void fn_80106ED0(void *);
+extern short fn_80106F84(void *, short);
+extern int fn_80106FA4(void *, short, short);
+void fn_80105D24(void *object)
+{
+    char *p = object;
+    if (*(short *)(p + 0x64) <= 0) {
+        p[0x54] = 0;
+        *(int *)(p + 0x58) = 0;
+        *(int *)(p + 0x5C) = 0;
+        p[0x62] = 0;
+        p[0x63] = 0;
+        *(short *)(p + 0x60) = 0;
+        fn_80106ED0(p + 0xC);
+    }
+}
+
 void fn_80105D80(void *object)
 {
     fn_80106FE4((char *)object + 0xC);
