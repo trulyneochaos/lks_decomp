@@ -79,6 +79,18 @@ typedef struct DBCommTable {
 extern DBCommTable gDBCommTable;
 extern unsigned char TRK_Use_BBA;
 
+typedef struct TRKNode {
+    void *unk_0x0;
+    void *unk_0x4;
+} TRKNode;
+
+typedef struct TRKNodeList {
+    void *unk_0x0;
+    void *unk_0x4;
+    unsigned short unk_0x8;
+    unsigned short unk_0xA;
+} TRKNodeList;
+
 #pragma dont_inline on
 
 extern unsigned int lbl_804C82E8[];
