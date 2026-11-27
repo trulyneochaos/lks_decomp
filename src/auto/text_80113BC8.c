@@ -36,6 +36,15 @@ void fn_80113C1C(void *self)
     }
 }
 
+extern void fn_8007BA14(void *);
+void fn_80113C78(void *self)
+{
+    void *object = *(void **)((char *)self + 0x540);
+    if (object != 0) {
+        fn_8007BA14(object);
+    }
+}
+
 int fn_80113D1C(void)
 {
     return 0x0;
