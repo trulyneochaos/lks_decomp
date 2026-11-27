@@ -23,6 +23,14 @@ float fn_80231B80(int* p) {
     return *(float*)((char*)p[1] + 0x10);
 }
 
+int fn_80231B8C(int* p) {
+    return *(unsigned short*)((char*)p[1] + 0x14);
+}
+
+void fn_80231BC4(unsigned short* flags) {
+    *flags &= ~4;
+}
+
 int fn_80231BD4(unsigned int flags) {
     return (flags >> 2) & 1;
 }
