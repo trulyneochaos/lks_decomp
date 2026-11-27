@@ -349,9 +349,12 @@ char* fn_803993B8(void)
     } else if (name[0] < '0' || ('9' < name[0] && name[0] < 'A') || 'Z' < name[0]) {
         name = (signed char*)0x80003180;
     }
-    memcpy(lbl_80557D38, name, 4);
+    lbl_80557D38[0] = name[0];
+    lbl_80557D38[1] = name[1];
+    lbl_80557D38[2] = name[2];
+    lbl_80557D38[3] = name[3];
     lbl_80557D38[4] = 0;
-    return lbl_80557D38;
+    return &lbl_80557D38[0];
 }
 
 extern void* lbl_80557080;
@@ -753,6 +756,11 @@ int fn_803B8B78(void)
 {
     fn_803B8F48();
     return 1;
+}
+
+int fn_803BA610(void* p)
+{
+    return fn_80399CEC(lbl_80557080, p);
 }
 
 extern unsigned int lbl_80557190;
