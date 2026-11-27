@@ -31,5 +31,10 @@ void fn_800E3B30(void *obj)
     *(int *)((char *)obj + 0x8) = -1;
 }
 
+void fn_800E3B4C(short *fields)
+{
+    fields[2] = 0;
+}
+
 #pragma optimize_for_size reset
 
