@@ -20,10 +20,18 @@ static inline int UnkArg_IsType3(UnkArg* arg) {
     return 0;
 }
 
+static inline void UnkArg_SetValue(UnkArg* arg, unsigned short val) {
+    if (UnkArg_IsType3(arg)) {
+        UnkTarget* t = arg->unk4;
+        if (t->unk0 == 0) {
+            t->unk4 = val;
+        }
+    }
+}
+
 int fn_80268C44(UnkArg* arg, int b) {
     char* obj = (char*)fn_80122A28(arg, b, 2);
     unsigned short val;
-    int ok;
     if (obj != 0) {
         obj -= 0xc;
     }
@@ -31,11 +39,7 @@ int fn_80268C44(UnkArg* arg, int b) {
         return 0;
     }
     val = fn_8034616C(obj + 0x370);
-    ok = 0;
-    if (arg->unk0 == 3 && arg->unk4 != 0) {
-        ok = 1;
-    }
-    if (ok) {
+    if (UnkArg_IsType3(arg)) {
         if (arg->unk4->unk0 == 0) {
             arg->unk4->unk4 = val;
         }
