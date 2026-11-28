@@ -58,6 +58,29 @@ int fn_8043DEDC(u32* p, u8 v)
     return 0;
 }
 
+void fn_803BF2F0(void);
+void fn_803BEA60(int attr, int type);
+void fn_803BF324(int format, int attr, int count, int type, int frac);
+void fn_8043DF98(int normals, int texCoords)
+{
+    int i;
+    fn_803BF2F0();
+    fn_803BEA60(9, 1);
+    if (normals != 0) {
+        fn_803BEA60(11, 1);
+    }
+    for (i = 0; i < texCoords; i++) {
+        fn_803BEA60(i + 13, 1);
+    }
+    fn_803BF324(0, 9, 0, 4, 0);
+    if (normals != 0) {
+        fn_803BF324(0, 11, 1, 5, 0);
+    }
+    for (i = 0; i < texCoords; i++) {
+        fn_803BF324(0, i + 13, 1, 4, 0);
+    }
+}
+
 void fn_8043FD74(int *p)
 {
     p[0] = -1;
@@ -73,8 +96,7 @@ int fn_80441808(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
     int n = (w >> 24) & 0xF;
-    int base = *(int *)((char *)p + 0x58);
-    return base + n * 0x14 + (w >> 28) * 0x20;
+    return (w >> 28) * 0x20 + (*(int *)((char *)p + 0x58) + n * 0x14);
 }
 
 int fn_80441828(void *p)
