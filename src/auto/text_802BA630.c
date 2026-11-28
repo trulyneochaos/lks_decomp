@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float a, b, c, d; } Vec4f;
+typedef struct { float v[4]; } Arr4f;
 typedef struct {
     char pad0[4];
     int f4;
@@ -39,7 +40,7 @@ void fn_802BA630(Unk802BA630 *self, Vec4f *color)
     fn_801AD530(m1, 1.0f, 1.0f, 0.0f);
     fn_801AD418(m1, 30);
     fn_802B97FC(self->x24, 255, 255, 255, 65);
-    c1 = *color;
+    c1.a = color->a; c1.b = color->b; c1.c = color->c; c1.d = color->d;
     fn_802B9810(self->x24, self->f4, self->f14, &c1);
     fn_802E87A0();
     fn_8018A8E4();
@@ -49,6 +50,6 @@ void fn_802BA630(Unk802BA630 *self, Vec4f *color)
     fn_801AD530(m2, 0.0f, 0.0f, 0.0f);
     fn_801AD418(m2, 30);
     fn_802B97FC(self->x40, 255, 255, 255, 255);
-    c2 = *color;
+    c2.a = color->a; c2.b = color->b; c2.c = color->c; c2.d = color->d;
     fn_802B9810(self->x40, self->f8, self->f18, &c2);
 }
