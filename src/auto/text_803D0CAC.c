@@ -1227,6 +1227,21 @@ int fn_803E097C(int fd, void *buf, void *size, void (*callback)(int, void *), in
     return fn_803E1800(fd, buf, (int)size, _isfsFuncCb, request);
 }
 
+extern int fn_803E1A08(int, void*, int, void (*)(int, void*), void*);
+__declspec(noinline) int fn_803E0A40(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
+{
+    char *request;
+    if (buf == 0 || ((unsigned)buf & 31))
+        return -101;
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (request == 0)
+        return -118;
+    *(void (**)(int, void *))(request + 0x100) = callback;
+    *(void **)(request + 0x104) = arg;
+    *(int *)(request + 0x108) = 0;
+    return fn_803E1A08(fd, buf, (int)size, _isfsFuncCb, request);
+}
+
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
