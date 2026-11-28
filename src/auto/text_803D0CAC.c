@@ -719,12 +719,14 @@ extern void UnreserveEXI2Port(void);
 extern void TRKSwapAndGo(void);
 extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer) {
+#pragma optimize_for_size on
+int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char *buffer)
+{
     gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
-    gDBCommTable.unk_0x18(&gDBCommTable);
+    ((void (*)(void))gDBCommTable.unk_0x18)();
     return 0;
 }
-
+#pragma optimize_for_size reset
 void TRKEXICallBack(int chan, OSContext* context) {
     OSEnableScheduler();
     TRKLoadContext(context, 0x500);
@@ -800,17 +802,19 @@ int gdev_cc_initinterrupts(void* arg) {
     return 0;
 }
 
-int gdev_cc_peek(void) {
+int gdev_cc_peek(void)
+{
     unsigned char buf[0x500];
-    int len = fn_803DD608();
-    if (len > 0) {
-        if (fn_803DD6AC(buf, len) == 0)
-            fn_803DD358(lbl_8050FC50, buf, len);
-        else
-            return -10009;
-        return len;
-    }
-    return 0;
+    unsigned short available;
+    int len;
+    available = fn_803DD608();
+    if ((len = available) <= 0)
+        return 0;
+    if (fn_803DD6AC(buf, len) == 0)
+        fn_803DD358(lbl_8050FC50, buf, len);
+    else
+        return -10009;
+    return len;
 }
 
 extern void fn_803DD83C(void*);
@@ -853,22 +857,24 @@ int gdev_cc_read(void* buf, int len) {
     unsigned int rv = 0;
     int n;
     unsigned char *cc;
+    unsigned int count;
     if (lbl_805582B8 == 0) {
         return -0x2711;
     }
+    count = len;
     cc = lbl_8050FC50;
-    while ((unsigned long)fn_803DD4B0(cc) < (unsigned long)len) {
+    while ((unsigned long)fn_803DD4B0(cc) < count) {
         rv = 0;
         if ((n = fn_803DD608()) == 0) {
             continue;
         }
-        if ((rv = fn_803DD6AC(tmp, len)) != 0) {
+        if ((rv = fn_803DD6AC(tmp, count)) != 0) {
             continue;
         }
         fn_803DD358(cc, tmp, n);
     }
     if (rv == 0) {
-        fn_803DD250(lbl_8050FC50, buf, len);
+        fn_803DD250(lbl_8050FC50, buf, count);
     }
     return rv;
 }
@@ -1424,6 +1430,36 @@ unsigned long strnlen(const char *str, unsigned long maxlen)
 void *iosAllocAligned(int heap, unsigned size, unsigned alignment)
 {
     return fn_803E2768(heap, size, alignment);
+}
+
+void IPCiProfInit(void)
+{
+    int i;
+    IpcNumPendingReqs_80558330 = 0;
+    IpcNumUnIssuedReqs_80558334 = 0;
+    for (i = 0; i < 32; i++) {
+        IpcReqPtrArray_8050FE40[i] = 0;
+        IpcFdArray_8050FDC0[i] = -1;
+    }
+}
+
+void IPCiProfQueueReq(void *request, int fd)
+{
+    int i;
+    IpcNumPendingReqs_80558330++;
+    IpcNumUnIssuedReqs_80558334++;
+    for (i = 0; i < 32; i++) {
+        if (IpcReqPtrArray_8050FE40[i] == 0 && IpcFdArray_8050FDC0[i] == -1) {
+            IpcReqPtrArray_8050FE40[i] = request;
+            IpcFdArray_8050FDC0[i] = fd;
+            return;
+        }
+    }
+}
+
+void fn_803E2C94(void)
+{
+    --IpcNumUnIssuedReqs_80558334;
 }
 
 extern int fn_803E2D20(void* a, void* b, void* c, int* d, int e, int f);
