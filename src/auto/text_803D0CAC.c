@@ -1217,6 +1217,25 @@ void* fn_803DF29C(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
 }
 
+extern unsigned int OSGetConsoleType(void);
+extern unsigned int lbl_805582EC;
+extern int __fsFd_80557268;
+extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
+int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg)
+{
+    char* request;
+    if (path == 0)
+        return -101;
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (request == 0)
+        return -118;
+    *(void (**)(int, void*))(request + 0x100) = callback;
+    *(void**)(request + 0x104) = arg;
+    *(int*)(request + 0x108) = 1;
+    *(void**)(request + 0x10c) = path;
+    return IOS_IoctlAsync(__fsFd_80557268, 2, 0, 0, request, 0x1c, _isfsFuncCb, request);
+}
+
 int fn_803E08CC(int fd)
 {
     return fn_803E1CF0(fd);
