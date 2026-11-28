@@ -16,6 +16,23 @@ extern void fn_80454490(void *p);
 extern void fn_803A3084(void *p);
 extern void fn_80454720(void *p);
 
+void *fn_804547B0(void *p)
+{
+    int enabled;
+
+    fn_8045422C(p);
+    ((unsigned char *)p)[0x6f] = 0;
+    *(void **)p = lbl_804D68C8;
+    enabled = OSDisableInterrupts();
+    if (!lbl_805585B0) {
+        fn_803A0298(lbl_80554E10);
+        OSInitThreadQueue(lbl_805585A8);
+        lbl_805585B0 = 1;
+    }
+    OSRestoreInterrupts(enabled);
+    return p;
+}
+
 void *dtor_804548B8(void *p, int flag)
 {
     if (p != 0) {
