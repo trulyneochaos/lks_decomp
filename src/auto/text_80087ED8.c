@@ -22,7 +22,8 @@ public:
 };
 #pragma cplusplus reset
 
-void fn_80087ED8(int *self)
+#pragma cplusplus on
+extern "C" void fn_80087ED8(int *self)
 {
     int i;
     int *slot;
@@ -31,9 +32,10 @@ void fn_80087ED8(int *self)
             int *list = (int *)self[2];
             if (list && i >= 0 && (list ? list[6] : 0) > i && slot[3]) {
                 slot[3] = 0;
-                (*(void (***)(void *, int))list)[16](list, i);
+                ((List80087C60 *)list)->unk_0x40(i);
             }
             slot[3] = 0;
         }
     }
 }
+#pragma cplusplus reset
