@@ -43,7 +43,7 @@ char* fn_80454B7C(char* p, int a, int b)
 extern void fn_803E34C0(void* p, int a, int b);
 extern int fn_803E3300(void* p, int a, int b);
 extern void fn_80454080(void* p, int n);
-char* fn_80454BEC(char* p)
+char* fn_80454BEC(char* p, int a, int b, int c)
 {
     *(int*)(p + 0x14) = 0;
     *(char**)(p + 0x0) = lbl_804D6930;
@@ -58,7 +58,7 @@ char* fn_80454BEC(char* p)
     *(int*)(p + 0x10) = 0;
     *(int*)(p + 0x8) = 0;
     *(char**)(p + 0x164) = p;
-    fn_80454DBC(p);
+    fn_80454DBC(p, a, b, c);
     return p;
 }
 
