@@ -15,3 +15,13 @@ struct PMFTable {
 };
 
 extern PMFTable lbl_80470FA0;
+
+#pragma push
+#pragma optimize_for_size on
+extern "C" int fn_801ABD30(CItem* self)
+{
+    PMFTable tbl = lbl_80470FA0;
+    (self->*tbl.m[self->unk10])();
+    return self->unk10;
+}
+#pragma pop
