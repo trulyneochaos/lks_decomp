@@ -963,6 +963,15 @@ void fn_803DD558(unsigned char** p, IntrCb cb)
     OSRestoreInterrupts(enabled);
 }
 
+void fn_803DD5B4(void* arg)
+{
+    __OSMaskInterrupts(0x18000);
+    __OSMaskInterrupts(0x40);
+    lbl_805582C4 = fn_803DD510;
+    __OSSetInterruptHandler(0x19, (void (*)(int, void*))fn_803DD534);
+    __OSUnmaskInterrupts(0x40);
+}
+
 void fn_803DE2D0(void* p);
 void* fn_803DE9FC(void* p) {
     fn_803DE2D0(p);
