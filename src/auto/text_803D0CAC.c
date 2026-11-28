@@ -692,7 +692,11 @@ int fn_803DCBE8(void *arg0, int arg1)
     return -(gDBCommTable.unk_0x10(arg0, arg1) != 0);
 }
 
-void fn_803DCC24(void)
+extern unsigned long strnlen(const char *, unsigned long);
+extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
+extern int fn_803E1CF0(int);
+extern int fn_803E1C10(int, void *, int, int (*)(int, void *), void *);
+__declspec(noinline) void fn_803DCC24(void)
 {
     gDBCommTable.unk_0xC(&gDBCommTable);
 }
@@ -1213,6 +1217,11 @@ void* fn_803DF29C(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
 }
 
+int fn_803E08CC(int fd)
+{
+    return fn_803E1CF0(fd);
+}
+
 int fn_803E097C(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
 {
     char *request;
@@ -1349,6 +1358,43 @@ void fn_803E3E7C(int* arg0, int arg1) {
 void* fn_803E3E84(void* p)
 {
     return *(void**)((char*)p + 0x0);
+}
+
+extern unsigned char ConfBuf_805103A0[];
+extern unsigned int lbl_80558354, ItemIDOffsetTblOffset_80558358;
+extern int fn_803E6814(void*, void*);
+extern void* memcpy(void*, const void*, unsigned long);
+int fn_803E70D0(void* dst, unsigned int id)
+{
+    struct {
+        unsigned char pad[8];
+        unsigned char type;
+        unsigned char reserved[7];
+        unsigned long length;
+        unsigned char reserved2[4];
+        void* data;
+    } item;
+    int level;
+    int copied = 0;
+    unsigned char* buf;
+    unsigned int table;
+    unsigned short offset;
+    int found;
+
+    level = OSDisableInterrupts();
+    buf = ConfBuf_805103A0;
+    if (id < lbl_80558354 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
+        (offset = *(unsigned short*)((char*)(buf + table) + ((-id) << 1))) != 0) {
+        found = fn_803E6814(buf + *(unsigned short*)(buf + offset), &item);
+    } else {
+        found = 0;
+    }
+    if (found && item.type == 0x60) {
+        memcpy(dst, item.data, item.length);
+        copied = 1;
+    }
+    OSRestoreInterrupts(level);
+    return copied;
 }
 
 extern char Control_80510200[];
