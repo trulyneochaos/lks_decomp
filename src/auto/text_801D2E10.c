@@ -13,14 +13,14 @@ typedef struct {
 } Tbl;
 extern Tbl lbl_80473058;
 
-static inline int Pick801D2E10(int kind, int skip, int value) {
+static inline int Pick801D2E10(int* p, int skip) {
     Tbl t;
     char buf[0x40];
-    if (kind == skip) {
-        return value;
+    if (p[0] == skip) {
+        return p[1];
     }
     t = lbl_80473058;
-    sprintf(buf, lbl_8049D6D8, t.name[kind]);
+    sprintf(buf, lbl_8049D6D8, t.name[p[0]]);
     if (lbl_805575D8 != 0) {
         lbl_805575D8(lbl_805575DC, buf);
     }
