@@ -31,16 +31,18 @@ extern float lbl_80558DBC;
 extern float lbl_80558DC0;
 extern float lbl_80558DC4;
 #pragma optimize_for_size on
-void fn_80093254(void *arg0, void *arg1, void *arg2)
+#pragma cplusplus on
+extern "C" void fn_80093254(void *arg0, void *arg1, void *arg2)
 {
     float position[3];
     float first[3], second[3], third[3], fourth[3];
-    void **object = fn_80056288(lbl_80557568);
-    ((void (*)(void *, float *))((void **)*object)[6])(object, position);
+    Cls_80093254 *object = (Cls_80093254 *)fn_80056288(lbl_80557568);
+    object->v18(position);
     fn_8004CCE0(first, lbl_80558D9C, lbl_80558DA0, lbl_80558DA4);
     fn_8004CCE0(second, lbl_80558DA8, lbl_80558DAC, lbl_80558DB0);
     fn_8004CCE0(third, lbl_80558DB4, lbl_80558DB8, lbl_80558D8C);
     fn_8004CCE0(fourth, lbl_80558DBC, lbl_80558DC0, lbl_80558DC4);
     fn_80092C1C(lbl_80555280, third, fourth, first, second, position, arg0, arg1, arg2);
 }
-
+#pragma cplusplus reset
+#pragma optimize_for_size reset
