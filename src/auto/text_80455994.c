@@ -109,7 +109,7 @@ extern float lbl_8055F908;
 extern float lbl_8055F90C;
 extern char lbl_805585C8[];
 extern unsigned short fn_80455F78(void* p, void* node, unsigned int arg);
-extern void fn_8045604C(void* p, void* a, unsigned int v);
+extern void fn_8045604C(void* p, void* a, unsigned short v);
 int fn_80455BD0(void* p, unsigned int arg)
 {
     unsigned short v;
