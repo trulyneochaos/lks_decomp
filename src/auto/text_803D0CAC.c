@@ -882,7 +882,7 @@ int gdev_cc_initialize(void)
 }
 
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 2
 void fn_803DD204(void *p, int n)
 {
     int i;
@@ -897,30 +897,27 @@ extern void fn_803DD460(void *p, void *buf, int size);
 extern unsigned char lbl_8050F750[];
 extern void fn_803DD50C(void *p);
 #pragma push
-#pragma optimization_level 0
+#pragma peephole off
 void fn_803DD460(void *p, void *buf, int size)
 {
-    unsigned char *s = (unsigned char *)p;
-    *(void **)(s + 0x8) = buf;
-    *(int *)(s + 0xc) = size;
-    *(void **)(s + 0x0) = *(void **)(s + 0x8);
-    *(void **)(s + 0x4) = *(void **)(s + 0x8);
-    *(int *)(s + 0x10) = 0;
-    *(int *)(s + 0x14) = *(int *)(s + 0xc);
-    fn_803DD50C(s + 0x18);
+    volatile unsigned char *s = (volatile unsigned char *)p;
+    *(void * volatile *)(s + 0x8) = buf;
+    *(volatile int *)(s + 0xc) = size;
+    *(void * volatile *)(s + 0x0) = *(void * volatile *)(s + 0x8);
+    *(void * volatile *)(s + 0x4) = *(void * volatile *)(s + 0x8);
+    *(volatile int *)(s + 0x10) = 0;
+    *(volatile int *)(s + 0x14) = *(volatile int *)(s + 0xc);
+    fn_803DD50C((void *)(s + 0x18));
 }
 #pragma pop
 void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
 }
 
-#pragma push
-#pragma peephole off
 void fn_803DD4B8(int* level)
 {
     OSRestoreInterrupts(*level);
 }
-#pragma pop
 
 #pragma push
 #pragma scheduling off
