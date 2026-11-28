@@ -701,14 +701,14 @@ __declspec(noinline) void fn_803DCC24(void)
     gDBCommTable.unk_0xC(&gDBCommTable);
 }
 
-#pragma opt_tail_recursion off
+#pragma opt_tail_calls off
 void fn_803DCC54(void)
 {
     if ((unsigned)TRK_Use_BBA == 0 && (unsigned)gDBCommTable.unk_0x4 != 0) {
         gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
-#pragma opt_tail_recursion reset
+#pragma opt_tail_calls reset
 extern unsigned char lbl_80544878[];
 extern void OSEnableScheduler(void);
 extern void TRKLoadContext(OSContext* context, int id);
@@ -1289,6 +1289,13 @@ __declspec(noinline) int fn_803E0A40(int fd, void *buf, void *size, void (*callb
     *(void **)(request + 0x104) = arg;
     *(int *)(request + 0x108) = 0;
     return fn_803E1A08(fd, buf, (int)size, _isfsFuncCb, request);
+}
+
+extern int fn_803E1758(void *);
+extern int fn_803E1698(void *, int (*)(int, void *), void *);
+int fn_803E0AE4(void *usage)
+{
+    return fn_803E1758(usage);
 }
 
 extern unsigned long lbl_80558310;
