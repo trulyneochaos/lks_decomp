@@ -6,9 +6,21 @@ extern "C" void fn_803A02D0(void* m);
 extern "C" void fn_803A03AC(void* m);
 class Lock802849A4 {
 public:
+    int unk_0x0;
     Lock802849A4() { fn_803A02D0(fn_80291F08() + 0x354); }
     ~Lock802849A4() { fn_803A03AC(fn_80291F08() + 0x354); }
 };
 class Base802849A4 { public: char pad[4]; };
 class Obj802849A4 { public: char pad[0xdc]; Base802849A4 base; char pad2[9]; unsigned char unk_0xE9; };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80292498(char* mgr, Base802849A4* item);
+extern "C" int fn_802849A4(Obj802849A4* p)
+{
+    Lock802849A4 lock;
+    fn_80292498(fn_80291F08(), p ? &p->base : 0);
+    p->unk_0xE9 = 1;
+    return 1;
+}
 #pragma cplusplus reset
