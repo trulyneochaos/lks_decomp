@@ -124,12 +124,12 @@ int fn_80441828(void *p)
          + ((w >> 5) & 1) * 4;
 }
 
-void fn_80442BCC(int arg, void *object)
+#pragma cplusplus on
+extern "C" void fn_80442BCC(int arg, DispatchObject *object)
 {
-    typedef void (*Callback)(void *, int);
-    Callback *table = *(Callback **)object;
-    table[5](object, arg);
+    object->slot14(arg);
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80442BE8(char *self, DispatchObject *object)
