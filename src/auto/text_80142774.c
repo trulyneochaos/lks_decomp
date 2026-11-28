@@ -13,6 +13,7 @@ struct Slot80142774 {
 struct Obj80142774 {
     char pad[8];
     Slot80142774 *tbl;
+    int unk;
     VObj80142774 *obj;
 };
 
