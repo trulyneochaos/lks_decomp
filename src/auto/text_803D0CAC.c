@@ -615,21 +615,21 @@ int fn_803D9CFC(void)
 
 int fn_803D9E98(void)
 {
-    unsigned char msg[0x40];
+    volatile unsigned char msg[0x40];
     volatile unsigned int *nextId = lbl_8050F1A8;
     unsigned int id;
 
     *(volatile unsigned int *)lbl_8050F1AC = 1;
-    fn_8000446C(msg, 0, sizeof(msg));
-    *(volatile unsigned char *)(msg + 4) = 0x80;
+    fn_8000446C((void *)msg, 0, sizeof(msg));
+    msg[4] = 0x80;
     id = *nextId;
     *(volatile unsigned int *)(msg + 0xc) = id;
     *nextId = ++id;
-    *(volatile unsigned int *)msg = sizeof(msg);
-    *(volatile unsigned char *)(msg + 8) = 0;
+    *(unsigned int *)msg = sizeof(msg);
+    msg[8] = 0;
     *nextId = id + 1;
     *(volatile unsigned int *)(msg + 0xc) = id;
-    fn_803DCBAC(msg, sizeof(msg));
+    fn_803DCBAC((void *)msg, sizeof(msg));
     return 0;
 }
 
@@ -1410,6 +1410,20 @@ unsigned long IPCGetBufferLo(void)
 
 void IPCSetBufferLo(int arg0) {
     lbl_8055830C = arg0;
+}
+
+unsigned long strnlen(const char *str, unsigned long maxlen)
+{
+    const char *end = str;
+    while (*end && maxlen--) {
+        ++end;
+    }
+    return end - str;
+}
+
+void *iosAllocAligned(int heap, unsigned size, unsigned alignment)
+{
+    return fn_803E2768(heap, size, alignment);
 }
 
 extern int fn_803E2D20(void* a, void* b, void* c, int* d, int e, int f);
