@@ -19,19 +19,4 @@ int fn_80166810(int* self, int* v)
     }
     return 1;
 }
-extern void probe_c1(void);
-extern void probe_c2(void);
-extern void probe_c3(void);
-int probe2(int a, int b)
-{
-    probe_c1();
-    probe_c2();
-    return a + b;
-}
-int probe3(int a, int b, int c)
-{
-    probe_c1();
-    probe_c2();
-    probe_c3();
-    return a + b + c;
-}
+
