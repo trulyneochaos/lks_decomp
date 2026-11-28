@@ -4,8 +4,6 @@
 struct VObj80142774 {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
     virtual short get();
 };
 struct Slot80142774 {
@@ -25,4 +23,32 @@ extern int fn_80133804(void *, void *);
 extern int fn_80142404(short, float *, int, float, float, float);
 extern void fn_8013C20C(void *, float);
 extern float lbl_8055A8BC;
+}
+
+extern "C" int fn_80142774(Obj80142774 *self, int arg, unsigned int n)
+{
+    int args = arg;
+    float out[3];
+    short a;
+    float x, y;
+    int i0, i1, i2, i3;
+    int r;
+
+    if (n != 7) {
+        return -1;
+    }
+    a = self->obj->get();
+    x = fn_8013375C(self, &args);
+    y = fn_8013375C(self, &args);
+    i0 = fn_80133804(self, &args);
+    i1 = fn_80133804(self, &args);
+    i2 = fn_80133804(self, &args);
+    i3 = fn_80133804(self, &args);
+    r = fn_80142404(a, out, fn_801336B4(self, &args), lbl_8055A8BC, x, y);
+    fn_8013C20C(self->tbl + i0, out[0]);
+    fn_8013C20C(self->tbl + i1, out[1]);
+    fn_8013C20C(self->tbl + i2, out[2]);
+    self->tbl[i3].kind = 2;
+    self->tbl[i3].val = r;
+    return 0;
 }
