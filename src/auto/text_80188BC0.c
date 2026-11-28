@@ -13,8 +13,8 @@ void fn_803BF324(int, int, int, int, int);
 void fn_803C0668(int, int, int);
 void fn_803BECC4(void*);
 void fn_803BF4C4(int, void*);
-volatile float GXWGFifoPosition : 0xCC008000;
-volatile unsigned char GXWGFifoColor : 0xCC008000;
+#define P(v) (*(volatile float *)0xcc008000 = *(const volatile float *)&(v))
+#define C(v) (*(volatile unsigned char *)0xcc008000 = (v))
 #pragma optimize_for_size on
 
 void fn_80188BC0(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
