@@ -946,14 +946,17 @@ void fn_803DD510(void)
     }
 }
 
+volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
 void fn_803DD534(int chan, void* ctx)
 {
-    *(volatile unsigned int*)0xCC003000 = 0x1000;
+    __PIRegs_803DD534[0] = 0x1000;
     if (lbl_805582C4) {
         ((void (*)(int, void*))lbl_805582C4)(chan, ctx);
     }
 }
 
+#pragma push
+#pragma optimize_for_size on
 void fn_803DD558(unsigned char** p, IntrCb cb)
 {
     int enabled = OSDisableInterrupts();
@@ -962,7 +965,7 @@ void fn_803DD558(unsigned char** p, IntrCb cb)
     fn_803DDB2C();
     OSRestoreInterrupts(enabled);
 }
-
+#pragma pop
 void fn_803DD5B4(void* arg)
 {
     __OSMaskInterrupts(0x18000);
@@ -1001,10 +1004,23 @@ extern void fn_803DDE10(unsigned int, void*, unsigned int);
 int fn_803DD6AC(unsigned char* buf, int len)
 {
     int enabled = OSDisableInterrupts();
+    int e;
     fn_803DDE10((((lbl_805582CC & 0x10000) ? 0x800 : 0) + 0xD10000 + 0x1000) << 6 & 0x3FFFFF00, buf, (len + 3) & ~3);
-    lbl_805582C8 = lbl_805582D0 = 0;
-    OSRestoreInterrupts(enabled);
+    e = enabled;
+    lbl_805582D0 = 0;
+    lbl_805582C8 = 0;
+    OSRestoreInterrupts(e);
     return 0;
+}
+
+extern int hId_80558304;
+extern void* iosAllocAligned(int, unsigned, unsigned);
+extern void _isfsFuncCb(int, void*);
+extern int fn_803E1800(int, void*, int, void (*)(int, void*), void*);
+extern unsigned __OSMaskInterrupts(unsigned);
+extern int fn_803DD844(void*, int, int);
+void fn_803DD83C(void* arg)
+{
 }
 
 void fn_803DE2D0(void* p);
