@@ -21,6 +21,25 @@ void fn_80454B50(int a, char* b)
     }
 }
 
+char* fn_80454B7C(char* p)
+{
+    *(int*)(p + 0x14) = 0;
+    *(char**)(p + 0x0) = lbl_804D6930;
+    *(int*)(p + 0x18) = 0;
+    p[0x168] = 0;
+    p[0x169] = 0;
+    p[0x16b] = 0;
+    p[0x16c] = 0;
+    p[0x4] = 0;
+    p[0x16a] = 0;
+    *(int*)(p + 0xc) = 0;
+    *(int*)(p + 0x10) = 0;
+    *(int*)(p + 0x8) = 0;
+    *(char**)(p + 0x164) = p;
+    fn_80454CD4(p);
+    return p;
+}
+
 int fn_80455580(char* self, int a, int b)
 {
     int r;
@@ -28,6 +47,19 @@ int fn_80455580(char* self, int a, int b)
     r = fn_803E3300(self + 0xd8, a, b);
     if (r > 0) {
         fn_80454080(self + 0x14, r);
+    }
+    return r;
+}
+
+extern int fn_803E33E0(void* p, int a, int b);
+extern void fn_804540E4(void* p, int n);
+int fn_804556A0(char* self, int a, int b)
+{
+    int r;
+    fn_803E34C0(self + 0xd8, *(int*)(self + 0x18), 0);
+    r = fn_803E33E0(self + 0xd8, a, b);
+    if (r > 0) {
+        fn_804540E4(self + 0x14, r);
     }
     return r;
 }
