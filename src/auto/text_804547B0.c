@@ -33,6 +33,24 @@ void *fn_804547B0(void *p)
     return p;
 }
 
+extern void fn_804542E8(void *p);
+void *fn_80454834(void *p)
+{
+    int enabled;
+
+    fn_804542E8(p);
+    ((unsigned char *)p)[0x6f] = 0;
+    *(void **)p = lbl_804D68C8;
+    enabled = OSDisableInterrupts();
+    if (!lbl_805585B0) {
+        fn_803A0298(lbl_80554E10);
+        OSInitThreadQueue(lbl_805585A8);
+        lbl_805585B0 = 1;
+    }
+    OSRestoreInterrupts(enabled);
+    return p;
+}
+
 void *dtor_804548B8(void *p, int flag)
 {
     if (p != 0) {
@@ -43,10 +61,19 @@ void *dtor_804548B8(void *p, int flag)
     }
     return p;
 }
+
+#pragma scheduling off
+void fn_80454910(void *p)
+{
+    fn_80454490(p);
+    ((unsigned char *)p)[0x6f] = 0;
+}
+#pragma scheduling reset
 void fn_80454AEC(void *p)
 {
+    unsigned char active = 1;
     int enabled = OSDisableInterrupts();
-    ((volatile unsigned char *)p)[0x6f] = 1;
+    ((unsigned char *)p)[0x6f] = active;
     fn_803A3084(lbl_805585A8);
     OSRestoreInterrupts(enabled);
     fn_80454720(p);
