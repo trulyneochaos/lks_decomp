@@ -210,7 +210,7 @@ typedef struct {
 } Unk_804F72A0;
 extern Unk_804F72A0 lbl_804F72A0[3];
 int OSDisableInterrupts(void);
-void OSRestoreInterrupts(int);
+int OSRestoreInterrupts(int);
 unsigned int __mfmsr(void);
 void __mtmsr(unsigned int);
 unsigned int __mfspr(int);
