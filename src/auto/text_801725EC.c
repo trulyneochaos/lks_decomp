@@ -8,3 +8,18 @@ void fn_801813B0(void *p, Vec3i *out);
 void fn_801CCB08(int a, int b, Vec3i v);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+
+int fn_801725EC(char *self, int type)
+{
+    int mgr;
+    int id;
+    Vec3i v;
+    if (type != 4) {
+        return 0;
+    }
+    mgr = fn_801CBBC4();
+    id = fn_8016FEB0(self);
+    fn_801813B0(self + 8, &v);
+    fn_801CCB08(mgr, id, v);
+    return 1;
+}
