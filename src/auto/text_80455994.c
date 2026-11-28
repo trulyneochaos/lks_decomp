@@ -216,6 +216,16 @@ void* fn_8045632C(void* p)
     return fn_80455ADC(p);
 }
 
+#pragma auto_inline off
+void *fn_8045667C(void *p, int flag)
+{
+    if (p != 0 && flag > 0) {
+        __dl__FPv(p);
+    }
+    return p;
+}
+#pragma auto_inline reset
+
 void* fn_80457C18(void* p)
 {
     fn_8045645C(p);
