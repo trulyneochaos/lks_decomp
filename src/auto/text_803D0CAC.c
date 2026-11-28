@@ -616,18 +616,20 @@ int fn_803D9CFC(void)
 int fn_803D9E98(void)
 {
     unsigned char msg[0x40];
-    unsigned int *nextId = lbl_8050F1A8;
+    volatile unsigned int *nextId = lbl_8050F1A8;
+    unsigned int id;
 
-    *(int *)((char *)lbl_8050F1AC) = 1;
-    fn_8000446C(msg, 0, 0x40);
-    *(unsigned int *)msg = 0x40;
+    *(volatile unsigned int *)lbl_8050F1AC = 1;
+    fn_8000446C(msg, 0, sizeof(msg));
     msg[4] = 0x80;
+    id = *nextId;
+    *(volatile unsigned int *)(msg + 0xc) = id;
+    *nextId = ++id;
+    *(unsigned int *)msg = sizeof(msg);
     msg[8] = 0;
-    *(unsigned int *)(msg + 0xc) = *nextId;
-    *nextId += 1;
-    *(unsigned int *)(msg + 0xc) = *nextId;
-    *nextId += 1;
-    fn_803DCBAC(msg, 0x40);
+    *nextId = id + 1;
+    *(volatile unsigned int *)(msg + 0xc) = id;
+    fn_803DCBAC(msg, sizeof(msg));
     return 0;
 }
 
@@ -1361,6 +1363,18 @@ void IPCInit(void)
         lbl_8055830C = end;
         lbl_80558308 = 1;
     }
+}
+
+void fn_803E0C48(void)
+{
+    unsigned long end;
+    lbl_80558308 = 0;
+    lbl_80558318 = fn_803A3954();
+    end = fn_803A395C();
+    lbl_80558314 = end;
+    lbl_80558310 = lbl_80558318;
+    lbl_8055830C = end;
+    lbl_80558308 = 1;
 }
 
 extern unsigned long lbl_80558310;
