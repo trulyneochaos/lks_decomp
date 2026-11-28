@@ -1161,6 +1161,15 @@ int fn_80415720(void)
     return 0x0;
 }
 
+#pragma push
+#pragma optimize_for_size on
+void fn_80415EE8(int a, int b, unsigned long len, void *buf, int e, int f)
+{
+    DCInvalidateRange(buf, len);
+    fn_80415B38(a, b, len, buf, 1, e, f, 1);
+}
+#pragma pop
+
 extern void fn_80424398(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int fn_80416600(void) {
