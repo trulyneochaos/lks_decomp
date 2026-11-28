@@ -1077,6 +1077,25 @@ void* fn_803DED88(void* p) {
     return p;
 }
 
+void fn_803DEED8(unsigned int *heap, unsigned int mode)
+{
+    if (heap[14] & 4)
+        fn_803A02D0(heap + 8);
+    if (mode & 1) {
+        unsigned int start = heap[6];
+        heap[17] = 0;
+        heap[15] = start;
+    }
+    if (mode & 2) {
+        unsigned int *state;
+        for (state = (unsigned int *)heap[17]; state != 0; state = (unsigned int *)state[3])
+            state[2] = heap[7];
+        heap[16] = heap[7];
+    }
+    if (heap[14] & 4)
+        fn_803A03AC(heap + 8);
+}
+
 void* fn_803DEFF0(void* p) {
     fn_803DE2D0(p);
     return p;
