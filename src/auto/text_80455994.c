@@ -228,7 +228,7 @@ void* fn_80457C18(void* p)
     return p;
 }
 
-extern void fn_8045667C(void *p, int flag);
+extern void *fn_8045667C(void *p, int flag);
 void *dtor_80457C74(void *p, int flag)
 {
     if (p != 0) {
@@ -245,8 +245,8 @@ void *dtor_80457C74(void *p, int flag)
 class CUnk80457CCC {
 public:
     virtual void v08();
-    virtual void v0C();
-    virtual void v10();
+    virtual int v0C();
+    virtual int v10();
     virtual void v14();
     virtual void v18();
     virtual void v1C();
@@ -259,7 +259,8 @@ public:
 };
 
 struct SUnk80457CCC {
-    char pad0[0x28];
+    char pad0[0x24];
+    float unk24;
     float unk28;
     char pad2C[0x48 - 0x2C];
     CUnk80457CCC* unk48;
@@ -274,7 +275,7 @@ extern "C" float fn_80457CCC(SUnk80457CCC* p)
 }
 #pragma pop
 
-extern void fn_8045667C(void *p, int flag);
+extern void *fn_8045667C(void *p, int flag);
 void *dtor_8045A084(void *p, int flag)
 {
     if (p != 0) {
