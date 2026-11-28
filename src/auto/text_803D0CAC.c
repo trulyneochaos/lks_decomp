@@ -881,31 +881,35 @@ int gdev_cc_initialize(void)
     return 0;
 }
 
+#pragma push
+#pragma opt_dead_code off
 void fn_803DD204(void *p, int n)
 {
     int i;
     for (i = 0; i < n; i++) {
     }
 }
-
+#pragma pop
 extern void DCInvalidateRange(void *addr, unsigned long len);
 extern void fn_80415B38(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
 extern void fn_803DD558();
 extern void fn_803DD460(void *p, void *buf, int size);
 extern unsigned char lbl_8050F750[];
 extern void fn_803DD50C(void *p);
+#pragma push
+#pragma optimization_level 1
 void fn_803DD460(void *p, void *buf, int size)
 {
-    volatile unsigned char *s = (volatile unsigned char *)p;
-    *(void * volatile *)(s + 0x8) = buf;
-    *(volatile int *)(s + 0xc) = size;
-    *(void * volatile *)(s + 0x0) = *(void * volatile *)(s + 0x8);
-    *(void * volatile *)(s + 0x4) = *(void * volatile *)(s + 0x8);
-    *(volatile int *)(s + 0x10) = 0;
-    *(volatile int *)(s + 0x14) = *(volatile int *)(s + 0xc);
-    fn_803DD50C((void *)(s + 0x18));
+    unsigned char *s = (unsigned char *)p;
+    *(void **)(s + 0x8) = buf;
+    *(int *)(s + 0xc) = size;
+    *(void **)(s + 0x0) = *(void **)(s + 0x8);
+    *(void **)(s + 0x4) = *(void **)(s + 0x8);
+    *(int *)(s + 0x10) = 0;
+    *(int *)(s + 0x14) = *(int *)(s + 0xc);
+    fn_803DD50C(s + 0x18);
 }
-
+#pragma pop
 void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
 }
@@ -924,6 +928,21 @@ void fn_803DD4DC(int* level)
 #pragma pop
 void fn_803DD50C(void* p)
 {
+}
+
+typedef void (*IntrCb)(int);
+typedef void (*VoidCb)(void);
+extern IntrCb lbl_805582C0;
+extern VoidCb lbl_805582C4;
+extern unsigned char lbl_805582C8;
+extern void fn_803DDB2C(void);
+void fn_803DD510(void)
+{
+    IntrCb cb = lbl_805582C0;
+    lbl_805582C8 = 1;
+    if (cb) {
+        cb(0);
+    }
 }
 
 void fn_803DE2D0(void* p);
