@@ -920,6 +920,10 @@ void fn_803DD4DC(int* level)
     *level = OSDisableInterrupts();
 }
 
+void fn_803DD50C(void* p)
+{
+}
+
 void fn_803DE2D0(void* p);
 void* fn_803DE9FC(void* p) {
     fn_803DE2D0(p);
