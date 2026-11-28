@@ -874,6 +874,13 @@ int gdev_cc_shutdown(void)
     return 0x0;
 }
 
+int gdev_cc_initialize(void)
+{
+    fn_803DD558();
+    fn_803DD460(lbl_8050FC50, lbl_8050F750, 0x500);
+    return 0;
+}
+
 extern void DCInvalidateRange(void *addr, unsigned long len);
 extern void fn_80415B38(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
 extern void fn_803DD558(void);
