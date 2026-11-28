@@ -13,9 +13,9 @@ extern int fn_801C7C0C();
 extern int fn_801C4070(int, int);
 extern void fn_801C2FC8(int, int);
 
-static inline int getArg(int type, int val)
+static inline int getArg(int type, int ok, int val)
 {
-    if (type == 0) {
+    if (type == ok) {
         return val;
     } else {
         NameTbl t = lbl_8046D360;
