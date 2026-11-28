@@ -27,3 +27,12 @@ static inline Entry *getEntry(Table **p, unsigned int idx)
     }
     return &t->entries[idx];
 }
+
+int fn_8018EE14(Table **p, unsigned int idx)
+{
+    Entry *e = getEntry(p, idx);
+    if (e != 0) {
+        return e->unk4 != 0;
+    }
+    return 0;
+}
