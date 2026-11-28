@@ -738,11 +738,13 @@ int TRKTargetContinue(void) {
     return 0;
 }
 
-unsigned char fn_803DCF2C(void) {
+#pragma opt_propagation off
+unsigned char fn_803DCF2C(void)
+{
     unsigned char *p = lbl_8050F748;
     return *p;
 }
-
+#pragma opt_propagation reset
 void fn_803DCF3C(unsigned char value) {
     lbl_8050F748[0] = value;
 }
@@ -1387,6 +1389,12 @@ unsigned int IPCReadReg(int reg)
 {
     return ((volatile unsigned int*)0xCD000000)[reg];
 }
+
+void IPCWriteReg(unsigned int index, unsigned int value)
+{
+    ((volatile unsigned int *)0xCD000000)[index] = value;
+}
+
 #pragma peephole reset
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
