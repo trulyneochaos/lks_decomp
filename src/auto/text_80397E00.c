@@ -931,7 +931,7 @@ int fn_803B05F4(void)
     return 0x0;
 }
 
-void OSRestoreInterrupts(int interrupts);
+void OSRestoreInterrupts(int);
 unsigned int fn_803B0FA0(unsigned int value)
 {
     unsigned int old = lbl_80557FE0;
@@ -983,6 +983,16 @@ extern void* lbl_804F7190[];
 void* fn_803B5808(int i)
 {
     return lbl_804F7190[i];
+}
+
+void fn_803B58C8(void)
+{
+    int i;
+    lbl_80558080 = 0;
+    for (i = 0; i < 32; i++) {
+        lbl_804F7210[i] = 0;
+        lbl_804F7190[i] = 0;
+    }
 }
 
 void fn_803B5E84(void) {
