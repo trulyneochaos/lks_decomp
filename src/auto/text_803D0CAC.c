@@ -997,6 +997,17 @@ int fn_803DD608(void)
     return lbl_805582D0;
 }
 
+extern void fn_803DDE10(unsigned int, void*, unsigned int);
+int fn_803DD6AC(unsigned char* buf, int len)
+{
+    int enabled = OSDisableInterrupts();
+    fn_803DDE10((((lbl_805582CC & 0x10000) ? 0x800 : 0) + 0xD10000 + 0x1000) << 6 & 0x3FFFFF00, buf, (len + 3) & ~3);
+    lbl_805582D0 = 0;
+    lbl_805582C8 = 0;
+    OSRestoreInterrupts(enabled);
+    return 0;
+}
+
 void fn_803DE2D0(void* p);
 void* fn_803DE9FC(void* p) {
     fn_803DE2D0(p);
@@ -1091,6 +1102,16 @@ int fn_803E2F30(void* a, void* b, void* c, int d, int* block)
     block[1] = d;
     return nandConvertErrorCode(fn_803E2D20(a, b, c, block, 1, 0));
 }
+
+int fn_803E2FA8(void* a, void* b, void* c, int d, int* block)
+{
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    block[1] = d;
+    return nandConvertErrorCode(fn_803E2D20(a, b, c, block, 1, 1));
+}
+
 #pragma pop
 
 extern int nandIsInitialized(void);
