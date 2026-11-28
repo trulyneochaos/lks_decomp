@@ -1,2 +1,56 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void *lbl_80557568;
+extern float lbl_804D994C[3];
+extern float lbl_80558DBC, lbl_80558DF4, lbl_80558E18, lbl_80558E1C, lbl_80558E20;
+extern void **fn_80056288(void *);
+extern void fn_80093254(void *, void *, void *);
+extern void fn_80058C0C(void *, int);
+extern void fn_803A7874(float *, float *);
+extern void fn_8008DF50(void);
+extern void fn_8005921C(void *);
+extern void fn_80092BF0(float *, float *, float *, float);
+extern void fn_80058E08(void *, const float *);
+extern void fn_80058F64(void *, float *);
+extern void fn_8005924C(void *, float);
+extern void fn_8004BDB4(float *, const float *);
+#pragma cplusplus on
+class Camera935E0 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(float*);
+};
+#pragma cplusplus off
+#pragma optimize_for_size on
+int fn_800935E0(void *unused, void *actor, float *output)
+{
+    float position[3];
+    struct Vec935E0 { float x, y, z; } origin;
+    float direction[3];
+    struct Vec935E0 copy;
+    float angle, heading;
+    void **object = fn_80056288(lbl_80557568);
+
+    ((void (**)(void *, float *))*object)[6](object, position);
+    fn_80093254(&origin, direction, &angle);
+    if (position[0] < lbl_80558DBC || lbl_80558DF4 < position[0] ||
+        position[2] < lbl_80558E18 || lbl_80558E1C < position[2]) {
+        fn_80058C0C(actor, 0);
+        fn_803A7874(&origin.x, direction);
+        fn_8008DF50();
+        fn_8005921C(actor);
+        return 1;
+    }
+    heading = angle;
+    fn_80092BF0(lbl_804D994C, lbl_804D994C, direction, lbl_80558E20);
+    copy = origin;
+    fn_80058E08(actor, &copy.x);
+    fn_80058F64(actor, lbl_804D994C);
+    fn_8005924C(actor, heading);
+    fn_8004BDB4(output, &origin.x);
+    return 0;
+}
