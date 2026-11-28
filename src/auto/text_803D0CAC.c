@@ -701,13 +701,14 @@ __declspec(noinline) void fn_803DCC24(void)
     gDBCommTable.unk_0xC(&gDBCommTable);
 }
 
+#pragma tail_call off
 void fn_803DCC54(void)
 {
-    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
+    if ((unsigned)TRK_Use_BBA == 0 && (unsigned)gDBCommTable.unk_0x4 != 0) {
         gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
-
+#pragma tail_call reset
 extern unsigned char lbl_80544878[];
 extern void OSEnableScheduler(void);
 extern void TRKLoadContext(OSContext* context, int id);
@@ -1181,6 +1182,11 @@ void fn_803DF14C(void)
 int fn_803DF150(void *object, int value)
 {
     return (*(int (***)(void *, int))object)[0](object, value);
+}
+
+void fn_803DF160(void* self, void* arg)
+{
+    (*(void (***)(void*, void*))self)[1](self, arg);
 }
 
 void fn_803DF1A8(void *self, unsigned short value)
