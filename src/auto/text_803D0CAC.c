@@ -1262,6 +1262,17 @@ int fn_803E08CC(int fd)
     return fn_803E1CF0(fd);
 }
 
+__declspec(noinline) int fn_803E08D0(int fd, void *buf, int size, void (*callback)(int, void *), void *arg)
+{
+    char *request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (request == 0)
+        return -118;
+    *(void (**)(int, void *))(request + 0x100) = callback;
+    *(void **)(request + 0x104) = arg;
+    *(int *)(request + 0x108) = 0;
+    return fn_803E1C10(fd, buf, size, (int (*)(int, void *))_isfsFuncCb, request);
+}
+
 int fn_803E097C(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
 {
     char *request;
