@@ -12,6 +12,8 @@ public:
 };
 class Base802849A4 { public: char pad[4]; };
 class Obj802849A4 { public: char pad[0xdc]; Base802849A4 base; char pad2[9]; unsigned char unk_0xE9; };
+class Head802849A4 { public: char pad[0xdc]; };
+class Item802849A4 : public Head802849A4, public Base802849A4 { public: char pad2[9]; unsigned char unk_0xE9; };
 #pragma cplusplus reset
 
 #pragma cplusplus on
