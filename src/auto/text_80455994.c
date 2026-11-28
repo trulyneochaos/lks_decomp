@@ -1,6 +1,36 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma push
+#pragma cplusplus on
+class CUnk80457CCC {
+public:
+    virtual void v08();
+    virtual int v0C();
+    virtual int v10();
+    virtual int v14();
+    virtual int v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual int v34();
+};
+
+struct SUnk80457CCC {
+    char pad0[0x24];
+    float unk24;
+    float unk28;
+    char pad2C[0x48 - 0x2C];
+    CUnk80457CCC* unk48;
+    char pad4C[0x54 - 0x4C];
+    float unk54;
+};
+
+#pragma pop
+
 extern void* fn_80455A90(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern void* fn_80455A3C(void*);
@@ -251,32 +281,6 @@ void *dtor_80457C74(void *p, int flag)
 
 #pragma push
 #pragma cplusplus on
-class CUnk80457CCC {
-public:
-    virtual void v08();
-    virtual int v0C();
-    virtual int v10();
-    virtual int v14();
-    virtual int v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual int v34();
-};
-
-struct SUnk80457CCC {
-    char pad0[0x24];
-    float unk24;
-    float unk28;
-    char pad2C[0x48 - 0x2C];
-    CUnk80457CCC* unk48;
-    char pad4C[0x54 - 0x4C];
-    float unk54;
-};
-
 extern "C" float fn_80457CCC(SUnk80457CCC* p)
 {
     float f = p->unk28 * (float)(p->unk48 != 0 ? p->unk48->v34() : 0);
