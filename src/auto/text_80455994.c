@@ -148,16 +148,44 @@ void fn_80455C88(void *self, unsigned char value)
 
 void fn_80455DF0(void* p, void* a, unsigned int arg)
 {
-    unsigned short v = fn_80455994_Find(p, arg);
-    if (v == 0xffff) {
-        v = *(unsigned short*)((char*)*(void**)((char*)p + 0x14) + 0x2);
+    unsigned int v;
+    void* node;
+
+    if (arg == *(unsigned short*)((char*)p + 0x18)) {
+        v = *(unsigned short*)((char*)p + 0x1a);
+    } else {
+        *(unsigned short*)((char*)p + 0x18) = arg;
+        for (node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10); node != 0; node = *(void**)((char*)node + 0x8)) {
+            if (*(unsigned short*)node <= arg && arg <= *(unsigned short*)((char*)node + 0x2)) {
+                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, arg));
+                goto done;
+            }
+        }
+        v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
     }
-    fn_8045604C(p, a, v);
+done:
+    fn_8045604C(p, a, v == 0xffff ? *(unsigned short*)((char*)*(void**)((char*)p + 0x14) + 0x2) : v);
 }
 
 int fn_80455EB4(void* p, unsigned int arg)
 {
-    return fn_80455994_Find(p, arg) != 0xffff;
+    unsigned int v;
+    void* node;
+
+    if (arg == *(unsigned short*)((char*)p + 0x18)) {
+        v = *(unsigned short*)((char*)p + 0x1a);
+    } else {
+        *(unsigned short*)((char*)p + 0x18) = arg;
+        for (node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10); node != 0; node = *(void**)((char*)node + 0x8)) {
+            if (*(unsigned short*)node <= arg && arg <= *(unsigned short*)((char*)node + 0x2)) {
+                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, arg));
+                goto done;
+            }
+        }
+        v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
+    }
+done:
+    return v != 0xffff;
 }
 
 unsigned char fn_80455F6C(void *self)
@@ -187,7 +215,7 @@ void* fn_8045632C(void* p)
 {
     return fn_80455ADC(p);
 }
-#pragma dont_inline reset
+
 void* fn_80457C18(void* p)
 {
     fn_8045645C(p);
