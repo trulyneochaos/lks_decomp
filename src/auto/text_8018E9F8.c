@@ -15,15 +15,24 @@ typedef struct {
     Entry entries[1];
 } Table;
 
-static Entry *getEntry(Table **p, unsigned int idx)
+static inline Entry *getEntry(Table **p, unsigned int idx)
 {
     Table *t = *p;
     if (t == 0) {
         return 0;
     }
-    if (idx >= t->count) {
+    if (t->count <= idx) {
         OSReport(lbl_8046E058 + 0x2b);
         return 0;
     }
     return &t->entries[idx];
+}
+
+int fn_8018E9F8(Table **p, unsigned int idx)
+{
+    Entry *e = getEntry(p, idx);
+    if (e != 0) {
+        return e->unk4 != 0;
+    }
+    return 0;
 }
