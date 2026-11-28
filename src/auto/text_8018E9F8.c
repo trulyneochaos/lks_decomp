@@ -1,2 +1,29 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern char lbl_8046E058[];
+void OSReport(const char *fmt, ...);
+
+typedef struct {
+    unsigned int unk0;
+    int unk4;
+    char pad[0x18];
+} Entry;
+
+typedef struct {
+    unsigned int count;
+    char pad[0xc];
+    Entry entries[1];
+} Table;
+
+static Entry *getEntry(Table **p, unsigned int idx)
+{
+    Table *t = *p;
+    if (t == 0) {
+        return 0;
+    }
+    if (idx >= t->count) {
+        OSReport(lbl_8046E058 + 0x2b);
+        return 0;
+    }
+    return &t->entries[idx];
+}
