@@ -1427,6 +1427,39 @@ unsigned long strnlen(const char *str, unsigned long maxlen)
     return end - str;
 }
 
+extern void IPCInit(void);
+extern unsigned long IPCGetBufferLo(void);
+extern unsigned long IPCGetBufferHi(void);
+extern int iosCreateHeap(void *, unsigned int);
+extern void IPCSetBufferLo(int);
+extern void IPCInterruptHandler(int, void *);
+extern void IPCiProfInit(void);
+extern int hid_8055727C;
+int IPCCltInit(void)
+{
+    static int initialized;
+    int result = 0;
+    if (!initialized) {
+        unsigned long low;
+        unsigned long next;
+        initialized = 1;
+        IPCInit();
+        low = IPCGetBufferLo();
+        next = low + 0x1000;
+        if (next > IPCGetBufferHi()) {
+            result = -22;
+        } else {
+            hid_8055727C = iosCreateHeap((void *)low, 0x1000);
+            IPCSetBufferLo(next);
+            __OSSetInterruptHandler(0x1b, IPCInterruptHandler);
+            __OSUnmaskInterrupts(0x10);
+            IPCWriteReg(1, 0x38);
+            IPCiProfInit();
+        }
+    }
+    return result;
+}
+
 void *iosAllocAligned(int heap, unsigned size, unsigned alignment)
 {
     return fn_803E2768(heap, size, alignment);
@@ -1460,6 +1493,26 @@ void IPCiProfQueueReq(void *request, int fd)
 void fn_803E2C94(void)
 {
     --IpcNumUnIssuedReqs_80558334;
+}
+
+void fn_803E2CA4(void* req, int fd)
+{
+    int i;
+    --IpcNumPendingReqs_80558330;
+    for (i = 0; i < 32; i++) {
+        if (IpcReqPtrArray_8050FE40[i] == req && IpcFdArray_8050FDC0[i] == fd) {
+            IpcReqPtrArray_8050FE40[i] = 0;
+            IpcFdArray_8050FDC0[i] = -1;
+            return;
+        }
+    }
+}
+
+int fn_803E2E48(void* path, void* out, void* count)
+{
+    if (nandIsInitialized())
+        return nandConvertErrorCode(fn_803E2D20(path, out, count, 0, 0, 0));
+    return -128;
 }
 
 extern int fn_803E2D20(void* a, void* b, void* c, int* d, int e, int f);
