@@ -2,25 +2,22 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y; } V2;
 typedef struct { float x0, x1, y0, y1; } V4;
-extern V2 fn_80388504(int a, int b);
+extern void fn_80388504(V2 *out, int a, int b);
 
-void fn_8039113C(float *out, int unused, int type, int *p) {
-    float l[4];
+void fn_8039113C(V4 *out, int unused, int type, int *p) {
+    V4 l;
     V2 a, b;
-    l[0] = 0; l[1] = 0; l[2] = 0; l[3] = 0;
-    switch (type) {
-    case 1:
-        a = fn_80388504(p[1], 0);
-        l[0] = a.x; l[2] = a.y;
-        l[1] = a.x; l[3] = a.y;
-        break;
-    case 4:
-    case 8:
-        a = fn_80388504(p[1], 0);
-        l[0] = a.x; l[2] = a.y;
-        b = fn_80388504(p[7], 0);
-        l[1] = b.x; l[3] = b.y;
-        break;
+    *(int *)&l.x0 = 0; *(int *)&l.x1 = 0; *(int *)&l.y0 = 0; *(int *)&l.y1 = 0;
+    if (type == 4 || type == 8) {
+        fn_80388504(&a, p[1], 0);
+        l.x0 = a.x; l.y0 = a.y;
+        fn_80388504(&b, p[7], 0);
+        a = b;
+        l.x1 = a.x; l.y1 = a.y;
+    } else if (type == 1) {
+        fn_80388504(&a, p[1], 0);
+        l.x0 = a.x; l.y0 = a.y;
+        l.x1 = a.x; l.y1 = a.y;
     }
-    out[0] = l[0]; out[1] = l[1]; out[2] = l[2]; out[3] = l[3];
+    *out = l;
 }
