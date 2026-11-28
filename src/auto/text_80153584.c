@@ -24,4 +24,14 @@ typedef struct Obj80153584 {
     float unk_0x80;
 } Obj80153584;
 
-void fn_80181554(void* q, Vec80153584* v, float f);
+void fn_80181554(void* q, Vec80153584 v, float f);
+
+#pragma cplusplus on
+extern "C" void fn_80153584(void* p, void* q)
+{
+    Obj80153584* o = (Obj80153584*)p;
+    if (((Dispatch80153584*)p)->unk_0x74()) {
+        fn_80181554(q, o->pos, o->unk_0x80);
+    }
+}
+#pragma cplusplus reset
