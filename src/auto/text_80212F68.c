@@ -15,3 +15,22 @@ public:
 };
 
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+extern "C" void* fn_80212F68(Object80212F68* p, int flag)
+{
+    if (p != 0) {
+        *(char**)p = lbl_804A6E50;
+        p->slot10();
+        dtor_80168D18((char*)p + 0x1278, -1);
+        dtor_801906E4(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+#pragma pop
