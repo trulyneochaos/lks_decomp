@@ -1170,6 +1170,10 @@ int fn_803DF13C(void **args, int alignment)
     return fn_803DEDB8(args[1], alignment, (int)args[2]);
 }
 
+void fn_803DF14C(void)
+{
+}
+
 void fn_803DF1A8(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
