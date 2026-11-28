@@ -211,6 +211,7 @@ typedef struct {
 extern Unk_804F72A0 lbl_804F72A0[3];
 int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int);
+unsigned int SetInterruptMask(unsigned int, unsigned int);
 unsigned int __mfmsr(void);
 void __mtmsr(unsigned int);
 unsigned int __mfspr(int);
@@ -719,14 +720,13 @@ void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
     rmode.viWidth = 0x280;
     rmode.viHeight = xfbHeight;
     format = VIGetTvFormat();
-    if (format < 2) {
-        if (format == 0) goto ntsc;
-        if (format > 0) goto pal;
-    } else if (format == 2) {
-        goto ntsc;
-    } else if (format == 5) {
-        goto pal60;
-    }
+    if (format == 2) goto ntsc;
+    if ((unsigned int)format >= 2) goto higher;
+    if (format == 0) goto ntsc;
+    if (format >= 0) goto pal;
+    goto configure;
+higher:
+    if (format == 5) goto pal60;
     goto configure;
 ntsc:
     if (*(unsigned short *)0xCC00206C & 1) {
@@ -753,6 +753,7 @@ configure:
     fn_803B24FC(0, 0, 0x280, 0x1e0);
 }
 
+#pragma optimize_for_size off
 unsigned short fn_8039DF6C(void)
 {
     unsigned short old = lbl_805570B0;
@@ -766,6 +767,8 @@ unsigned short fn_8039DF6C(void)
         lbl_805570B0 = enc;
         break;
     case 1:
+    case 2:
+    case 3:
     default:
         enc = 0;
         lbl_805570B0 = enc;
@@ -773,7 +776,6 @@ unsigned short fn_8039DF6C(void)
     lbl_80557D90 = fn_8039E468;
     return (unsigned short)enc;
 }
-
 unsigned short OSSetFontEncode(unsigned short encode)
 {
     unsigned short old = lbl_805570B0;
@@ -870,10 +872,12 @@ void (*fn_8039F074(int interrupt))(short, void*)
 
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
-unsigned int __OSUnmaskInterrupts(unsigned int mask)
+#pragma optimize_for_size off
+unsigned int __OSUnmaskInterrupts(unsigned int requested)
 {
-    unsigned int old, local, changed;
+    unsigned int mask = requested;
     int enabled;
+    unsigned int old, local, changed;
     enabled = OSDisableInterrupts();
     old = *(unsigned int*)0x800000C4;
     local = *(unsigned int*)0x800000C8;
@@ -886,13 +890,15 @@ unsigned int __OSUnmaskInterrupts(unsigned int mask)
     OSRestoreInterrupts(enabled);
     return old;
 }
-
+#pragma optimize_for_size off
 void __OSModuleInit(void)
 {
-    unsigned int* low = (unsigned int*)0x80000000;
-    low[0x30d0 / 4] = low[0x30c8 / 4] = low[0x30cc / 4] = 0;
+    unsigned int zero = 0;
+    register unsigned int* low = (unsigned int*)0x80000000;
+    low[0x30cc / 4] = zero;
+    low[0x30c8 / 4] = zero;
+    low[0x30d0 / 4] = zero;
 }
-
 extern void OSInitThreadQueue(unsigned int* p);
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
