@@ -87,22 +87,25 @@ int fn_80079D48(unsigned char *self, unsigned int index, unsigned int entry) {
     return 0;
 }
 
-void fn_80079DC0(unsigned char *self, unsigned int index, unsigned int entry, unsigned char first, unsigned char second) {
-    unsigned char *record;
-
-    if (index > 3) {
-        return;
-    }
-    if (entry >= 17) {
-        return;
-    }
-    record = self + (index * 0x55 + entry * 5);
-    record[0x816] = first;
-    record[0x817] = second;
+void fn_80079DC0(unsigned char *self, unsigned int index, unsigned int entry, unsigned char first, unsigned char second)
+{
+  unsigned char *record;
+  if (index > 3)
+  {
+    return;
+  }
+  if (entry >= 17)
+  {
+    return;
+  }
+  ;
+  ((self + (index * 0x55)) + (entry * 5))[0x816] = first;
+  ((self + (index * 0x55)) + (entry * 5))[0x817] = second;
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma peephole off
+#pragma optimization_level 1
 int fn_80079DF0(unsigned char *self, int index, void *state) {
     extern int fn_80079598(unsigned char *, void *);
     int valid = index >= 0 && index <= 3;
@@ -132,10 +135,10 @@ float fn_80079E58(unsigned char *self, unsigned int index) {
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma opt_strength_reduction off
 void fn_80079E7C(void *self, int index, void *callback) {
     extern void *fn_80419B1C(int, void *);
-    int valid = index >= 0 && index <= 3;
+    int valid = ((unsigned int)index & 0x80000000u) == 0 && index <= 3;
     if (!valid) {
         return;
     }
