@@ -11,3 +11,14 @@ typedef void (CItem::*PMF)();
 struct PMFTable {
     PMF m[4];
 };
+
+extern PMFTable lbl_804871AC;
+#pragma push
+#pragma optimize_for_size on
+extern "C" int fn_802EA21C(CItem* self)
+{
+    PMFTable tbl = lbl_804871AC;
+    (self->*tbl.m[self->unk10])();
+    return self->unk10;
+}
+#pragma pop
