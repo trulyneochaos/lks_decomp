@@ -1327,6 +1327,17 @@ int fn_803E0AE4(void *usage)
     return fn_803E1758(usage);
 }
 
+int fn_803E0B6C(void (*callback)(int, void *), void *arg)
+{
+    char *request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (__fsFd_80557268 < 0)
+        return -101;
+    *(void (**)(int, void *))(request + 0x100) = callback;
+    *(void **)(request + 0x104) = arg;
+    *(int *)(request + 0x108) = 0;
+    return IOS_IoctlAsync(__fsFd_80557268, 0xd, 0, 0, 0, 0, _isfsFuncCb, request);
+}
+
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
