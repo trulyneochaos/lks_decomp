@@ -21,7 +21,7 @@ void fn_80454B50(int a, char* b)
     }
 }
 
-char* fn_80454B7C(char* p)
+char* fn_80454B7C(char* p, int a, int b)
 {
     *(int*)(p + 0x14) = 0;
     *(char**)(p + 0x0) = lbl_804D6930;
@@ -36,7 +36,7 @@ char* fn_80454B7C(char* p)
     *(int*)(p + 0x10) = 0;
     *(int*)(p + 0x8) = 0;
     *(char**)(p + 0x164) = p;
-    fn_80454CD4(p);
+    fn_80454CD4(p, a, b);
     return p;
 }
 
