@@ -64,3 +64,31 @@ public:
     char unk_0x90[0x1c];
 };
 #pragma opt_common_subs off
+
+extern "C" short fn_80186D7C(Slot80186D7C *self, int arg, int kind)
+{
+    void *manager = fn_8015371C();
+    short id = fn_80153B70(manager, arg, 0x146, kind);
+    float pos[3];
+    float angle;
+    Dispatch80186D7C *actor;
+    short slot;
+    Slot80186D7C *entry;
+    int offset;
+
+    fn_8018119C(fn_8017FA20(), pos, &angle);
+    actor = (Dispatch80186D7C *)fn_80153EB4(fn_8015371C(), id);
+    if (actor != 0) {
+        actor->unk_0x6C(pos, angle);
+    }
+    slot = id - 0x146;
+    actor = (Dispatch80186D7C *)fn_80153EB4(manager, id);
+    offset = slot * sizeof(*self);
+    entry = (Slot80186D7C *)((char *)self + offset);
+    entry->actor = actor;
+    if (actor != 0) {
+        entry->unk_0xBC();
+    }
+    ((Slot80186D7C *)((char *)self + offset))->unk_0xAC(0, lbl_8055B168);
+    return slot;
+}
