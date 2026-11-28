@@ -1174,6 +1174,11 @@ void fn_803DF14C(void)
 {
 }
 
+int fn_803DF150(void *object, int value)
+{
+    return (*(int (***)(void *, int))object)[0](object, value);
+}
+
 void fn_803DF1A8(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
