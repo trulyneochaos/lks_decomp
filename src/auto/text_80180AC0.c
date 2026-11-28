@@ -20,6 +20,9 @@ public:
 #pragma cplusplus on
 extern "C" void* fn_8015371C(void);
 extern "C" Dispatch80180AC0* fn_80153EB4(void* p, short id);
+#pragma cplusplus on
+extern "C" const float lbl_8055B0B0;
+extern "C" const float lbl_8055B0B8;
 extern "C" void fn_80180AC0(void)
 {
     void* mgr = fn_8015371C();
@@ -27,7 +30,7 @@ extern "C" void fn_80180AC0(void)
     for (i = 0x18; i < 0x144; i++) {
         Dispatch80180AC0* o = fn_80153EB4(mgr, (short)i);
         if (o != 0) {
-            o->unk_0xA8(0.0f, 0.5f);
+            o->unk_0xA8(lbl_8055B0B0, lbl_8055B0B8);
         }
     }
 }
