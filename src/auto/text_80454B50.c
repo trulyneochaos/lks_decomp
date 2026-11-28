@@ -5,8 +5,8 @@ extern void fn_80454134(void *obj);
 extern void fn_803E34C0(void* p, int a, int b);
 extern int fn_803E3300(void* p, int a, int b);
 extern void fn_80454080(void* p, int n);
-extern void fn_80454CD4(char* p);
-extern void fn_80454DBC(char* p);
+extern void fn_80454CD4();
+extern void fn_80454DBC();
 extern char lbl_804D6930[];
 typedef void (*CbFn)(int, char*, int);
 void fn_80454B50(int a, char* b)
@@ -37,6 +37,32 @@ char* fn_80454B7C(char* p)
     *(int*)(p + 0x8) = 0;
     *(char**)(p + 0x164) = p;
     fn_80454CD4(p);
+    return p;
+}
+
+extern void fn_803E34C0(void* p, int a, int b);
+extern int fn_803E3300(void* p, int a, int b);
+extern void fn_80454080(void* p, int n);
+extern void fn_80454CD4(char* p);
+extern void fn_80454DBC(char* p);
+extern char lbl_804D6930[];
+typedef void (*CbFn)(int, char*, int);
+char* fn_80454BEC(char* p)
+{
+    *(int*)(p + 0x14) = 0;
+    *(char**)(p + 0x0) = lbl_804D6930;
+    *(int*)(p + 0x18) = 0;
+    p[0x168] = 0;
+    p[0x169] = 0;
+    p[0x16b] = 0;
+    p[0x16c] = 0;
+    p[0x4] = 0;
+    p[0x16a] = 0;
+    *(int*)(p + 0xc) = 0;
+    *(int*)(p + 0x10) = 0;
+    *(int*)(p + 0x8) = 0;
+    *(char**)(p + 0x164) = p;
+    fn_80454DBC(p);
     return p;
 }
 
