@@ -18,3 +18,12 @@ public:
     virtual void v90(int* a, int* b);
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800E1EAC(Obj800E1EAC* self, void* p)
+{
+    int a = fn_803178BC(p, 0);
+    int b = fn_80317904(p, 0);
+    self->v90(&a, &b);
+}
+#pragma cplusplus reset
