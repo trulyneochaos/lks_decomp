@@ -36,3 +36,15 @@ struct S80296A58 {
     struct S80296A58_10* unk10;
     CObj80296A58* unk14;
 };
+
+extern "C" void fn_80296A58(S80296A58* self)
+{
+    self->unk10->unk121 = 1;
+    if (self->unk14 != 0 && self->unk14->v54()) {
+        if (self->unk14->v28()) {
+            self->unk14->v4C(0, 0);
+        } else {
+            self->unk14->v48();
+        }
+    }
+}
