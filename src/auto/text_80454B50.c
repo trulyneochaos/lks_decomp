@@ -43,10 +43,6 @@ char* fn_80454B7C(char* p, int a, int b)
 extern void fn_803E34C0(void* p, int a, int b);
 extern int fn_803E3300(void* p, int a, int b);
 extern void fn_80454080(void* p, int n);
-extern void fn_80454CD4(char* p);
-extern void fn_80454DBC(char* p);
-extern char lbl_804D6930[];
-typedef void (*CbFn)(int, char*, int);
 char* fn_80454BEC(char* p)
 {
     *(int*)(p + 0x14) = 0;
