@@ -2,6 +2,24 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80454134(void *obj);
+extern void fn_803E34C0(void* p, int a, int b);
+extern int fn_803E3300(void* p, int a, int b);
+extern void fn_80454080(void* p, int n);
+extern void fn_80454CD4(char* p);
+extern void fn_80454DBC(char* p);
+extern char lbl_804D6930[];
+typedef void (*CbFn)(int, char*, int);
+int fn_80455580(char* self, int a, int b)
+{
+    int r;
+    fn_803E34C0(self + 0xd8, *(int*)(self + 0x18), 0);
+    r = fn_803E3300(self + 0xd8, a, b);
+    if (r > 0) {
+        fn_80454080(self + 0x14, r);
+    }
+    return r;
+}
+
 void fn_804557C4(char *obj)
 {
     fn_80454134(obj + 0x14);
