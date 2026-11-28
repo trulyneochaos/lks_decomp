@@ -270,12 +270,14 @@ struct SUnk80457CCC {
 extern "C" float fn_80457CCC(SUnk80457CCC* p)
 {
     int n;
+    float f;
     if (p->unk48 != 0) {
         n = p->unk48->v34();
     } else {
         n = 0;
     }
-    return p->unk54 + (float)n * p->unk28;
+    f = (float)n * p->unk28;
+    return p->unk54 + f;
 }
 #pragma pop
 
