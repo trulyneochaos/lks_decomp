@@ -701,14 +701,14 @@ __declspec(noinline) void fn_803DCC24(void)
     gDBCommTable.unk_0xC(&gDBCommTable);
 }
 
-#pragma opt_tail_calls off
+#pragma optimize_for_size off
 void fn_803DCC54(void)
 {
     if ((unsigned)TRK_Use_BBA == 0 && (unsigned)gDBCommTable.unk_0x4 != 0) {
         gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
-#pragma opt_tail_calls reset
+#pragma optimize_for_size reset
 extern unsigned char lbl_80544878[];
 extern void OSEnableScheduler(void);
 extern void TRKLoadContext(OSContext* context, int id);
@@ -1255,6 +1255,24 @@ int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg)
     *(int*)(request + 0x108) = 1;
     *(void**)(request + 0x10c) = path;
     return IOS_IoctlAsync(__fsFd_80557268, 2, 0, 0, request, 0x1c, _isfsFuncCb, request);
+}
+
+extern void *memcpy(void *, const void *, unsigned long);
+__declspec(noinline) int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg)
+{
+    unsigned long length;
+    char *request;
+
+    if (!path || (length = strnlen(path, 64)) == 64)
+        return -101;
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (request == 0)
+        return -118;
+    *(void (**)(int, void *))(request + 0x100) = callback;
+    *(void **)(request + 0x104) = arg;
+    *(int *)(request + 0x108) = 0;
+    memcpy(request, path, length + 1);
+    return IOS_OpenAsync(request, mode, (int (*)(int, void *))_isfsFuncCb, request);
 }
 
 int fn_803E08CC(int fd)
