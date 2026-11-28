@@ -62,13 +62,18 @@ void fn_80087ACC(void* p, unsigned char index, int flag) {
     }
 }
 
-void fn_80087B8C(char* p) {
-    *(unsigned char*)(p + 4) = 0xff;
-    *(char**)p = &lbl_80498CD4[0];
-    *(int*)(p + 8) = 0;
-    *(int*)(p + 0x1c) = 0;
-    *(int*)(p + 0xc) = 0;
-    *(int*)(p + 0x10) = 0;
-    *(int*)(p + 0x14) = 0;
-    *(int*)(p + 0x18) = 0;
+#pragma opt_propagation off
+void fn_80087B8C(Unk80087B8C* p)
+{
+    char* table = lbl_80498CD4;
+    unsigned char value = 0xff;
+    p->unk_0 = table;
+    p->unk_4 = value;
+    p->unk_8 = 0;
+    p->unk_1c = 0;
+    p->unk_c = 0;
+    p->unk_10 = 0;
+    p->unk_14 = 0;
+    p->unk_18 = 0;
 }
+#pragma opt_propagation reset
