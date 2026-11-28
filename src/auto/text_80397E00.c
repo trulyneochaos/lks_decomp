@@ -931,7 +931,6 @@ int fn_803B05F4(void)
     return 0x0;
 }
 
-void OSRestoreInterrupts(int);
 unsigned int fn_803B0FA0(unsigned int value)
 {
     unsigned int old = lbl_80557FE0;
