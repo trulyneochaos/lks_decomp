@@ -17,10 +17,20 @@ public:
     virtual void slot10();
     virtual void slot14(int);
     virtual void slot18();
-    virtual void slot1C();
+    virtual void slot1C(unsigned short, void *);
     virtual Returned* slot20(int);
 };
+
+struct DispatchNode {
+    DispatchNode *next;
+    DispatchNode *prev;
+    DispatchObject *object;
+    unsigned short id;
+    bool disabled;
+};
 #pragma cplusplus reset
+
+extern void fn_80449EF8(void *list, void *iterator);
 
 int fn_8043DBB0(const void* a, const void* b)
 {
