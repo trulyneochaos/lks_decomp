@@ -21,3 +21,21 @@ public:
 #undef V40
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8020421C(void* a, void* b) {
+    char* r = (char*)fn_80122A28(a, b, 1);
+    Object8020421C* o;
+    int v;
+    if (r != 0) {
+        r -= 0xc;
+    }
+    o = (Object8020421C*)r;
+    if (o == 0) {
+        return 0;
+    }
+    v = (unsigned short)o->slot23C();
+    fn_800B8AD0(fn_800AEE70(), v);
+    return 1;
+}
+#pragma cplusplus reset
