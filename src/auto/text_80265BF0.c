@@ -13,7 +13,6 @@ extern const char *lbl_80555040;
 extern const char lbl_8049D6C8[], lbl_8049D6D8[];
 extern const ErrorNames lbl_804786E8;
 extern void fn_80263FF8(void *, unsigned short);
-#pragma optimize_for_size on
 int fn_80265BF0(int *object, void *arg)
 {
     char *obj = fn_80122A28(object, arg, 2);
