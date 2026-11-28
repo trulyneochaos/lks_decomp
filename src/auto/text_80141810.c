@@ -20,14 +20,15 @@ int fn_80141810(void* self, int key)
     int id;
     int val;
     int* e;
-    idx = fn_80133804(self, &key);
+    struct { int key; Ret802BF6F4 result; } args;
+    args.key = key;
+    idx = fn_80133804(self, &args.key);
     id = fn_8014E458(fn_80139F24(self, lbl_8055AA38));
     val = -1;
     if (fn_802BE78C() != 0) {
-        char* r[2];
-        *(long long*)r = fn_802BF6F4(fn_802BE78C(), id);
-        if (r[0] != 0) {
-            val = *(short*)(r[0] + 0x3e);
+        *(long long*)&args.result = fn_802BF6F4(fn_802BE78C(), id);
+        if (args.result.p != 0) {
+            val = *(short*)(args.result.p + 0x3e);
         }
     }
     e = (int*)(*(char**)((char*)self + 8) + idx * 8);
