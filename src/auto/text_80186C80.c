@@ -64,32 +64,33 @@ public:
     Dispatch80186C80 *actor;
     char unk_0x90[0x1c];
 };
-#pragma cplusplus reset
+#pragma cplusplus on
 #pragma opt_common_subs off
-short fn_80186C80(char *self, int arg, int kind)
+extern "C" short fn_80186C80(Slot80186C80 *self, int arg, int kind)
 {
     void *manager = fn_8015371C();
     short id = fn_80153934(manager, arg, 0x146, kind);
     float pos[3];
     float angle;
-    void *actor;
+    Dispatch80186C80 *actor;
     short slot;
-    char *entry;
+    Slot80186C80 *entry;
     int offset;
 
     fn_8018119C(fn_8017FA20(), pos, &angle);
-    actor = fn_80153EB4(fn_8015371C(), id);
+    actor = (Dispatch80186C80 *)fn_80153EB4(fn_8015371C(), id);
     if (actor != 0) {
-        ((void (**)(void *, float *, float))(*(void **)actor))[0x6c / 4](actor, pos, angle);
+        actor->unk_0x6C(pos, angle);
     }
     slot = id - 0x146;
-    actor = fn_80153EB4(manager, id);
-    offset = slot * 0xac;
-    entry = self + offset;
-    *(void **)(entry + 0x8c) = actor;
+    actor = (Dispatch80186C80 *)fn_80153EB4(manager, id);
+    offset = slot * sizeof(*self);
+    entry = (Slot80186C80 *)((char *)self + offset);
+    entry->actor = actor;
     if (actor != 0) {
-        ((void (**)(void *))(*(void **)entry))[0xbc / 4](entry);
+        entry->unk_0xBC();
     }
-    ((void (**)(void *, int, float))(*(void **)(self + offset)))[0xac / 4](self + offset, 0, lbl_8055B168);
+    ((Slot80186C80 *)((char *)self + offset))->unk_0xAC(0, lbl_8055B168);
     return slot;
 }
+#pragma cplusplus reset
