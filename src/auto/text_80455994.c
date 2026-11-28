@@ -146,7 +146,6 @@ void fn_80455C88(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
-extern void fn_8045604C(void* p, void* a, unsigned int v);
 void fn_80455DF0(void* p, void* a, unsigned int arg)
 {
     unsigned int v;
