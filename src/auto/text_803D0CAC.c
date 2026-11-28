@@ -13,6 +13,10 @@ extern unsigned char lbl_8050FC50[];
 extern int fn_803DD608(void);
 extern int fn_803DD6AC(unsigned char *buf, int len);
 extern void fn_803DD358(void *table, unsigned char *buf, int len);
+extern void fn_803DD558(void);
+extern void fn_803DD460(void *p, void *buf, int size);
+extern unsigned char lbl_8050F750[];
+extern void fn_803DD50C(void *p);
 
 typedef void (*EXICallback)(int chan, OSContext *context);
 
@@ -890,6 +894,11 @@ void fn_803DD460(void *p, void *buf, int size)
 
 void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
+}
+
+void fn_803DD4B8(int* level)
+{
+    OSRestoreInterrupts(*level);
 }
 
 void fn_803DE2D0(void* p);
