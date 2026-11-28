@@ -1096,24 +1096,26 @@ void fn_803DEED8(unsigned int *heap, unsigned int mode)
         fn_803A03AC(heap + 8);
 }
 
+#pragma push
+#pragma optimize_for_size on
 unsigned int fn_803DEF78(unsigned int *heap, int alignment)
 {
     unsigned int aligned;
     unsigned int end;
     int level;
-    unsigned int result;
+    
     alignment = __abs(alignment);
     level = OSDisableInterrupts();
     aligned = (heap[15] + alignment - 1) & ~(alignment - 1);
     end = heap[16];
     if (aligned > end)
-        result = 0;
+        alignment = 0;
     else
-        result = end - aligned;
+        alignment = end - aligned;
     OSRestoreInterrupts(level);
-    return result;
+    return alignment;
 }
-
+#pragma pop
 void* fn_803DEFF0(void* p) {
     fn_803DE2D0(p);
     return p;
@@ -1136,6 +1138,20 @@ void *fn_803DF020(unsigned int *pool)
             memset(block, 0, size);
     }
     return block;
+}
+
+void fn_803DF0B4(unsigned int *pool, unsigned int *block)
+{
+    if (block != 0) {
+        unsigned int flags;
+        if (pool[14] & 4)
+            fn_803A02D0(pool + 8);
+        *block = pool[15];
+        flags = pool[14];
+        pool[15] = (unsigned int)block;
+        if (flags & 4)
+            fn_803A03AC(pool + 8);
+    }
 }
 
 int fn_803DF124(void **args, int alignment)
