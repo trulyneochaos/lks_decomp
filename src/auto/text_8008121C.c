@@ -13,3 +13,17 @@ public:
 };
 extern "C" void *lbl_804A92E0[];
 extern "C" void __dl__FPv(void *p);
+
+extern "C" void *fn_8008121C(C_8008121C *p, int flag)
+{
+    if (p != 0) {
+        *(void ***)p = lbl_804A92E0;
+        p->v10();
+        p->v20();
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+#pragma cplusplus reset
