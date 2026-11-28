@@ -8,3 +8,21 @@ typedef struct Grid8029A864 {
     int rows;
     int cols;
 } Grid8029A864;
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+void fn_8029A864(Grid8029A864* grid, void* arg) {
+    Grid8029A864* row;
+    Grid8029A864* cell;
+    int i;
+    int j;
+    for (i = 0, row = grid; i < grid->rows; row = (Grid8029A864*)((char*)row + 0x10), i++) {
+        for (cell = row, j = 0; j < grid->cols; cell = (Grid8029A864*)((char*)cell + 4), j++) {
+            if (cell->items[0][0] != 0) {
+                fn_802753AC(cell->items[0][0], arg);
+            }
+        }
+    }
+}
+#pragma pop
