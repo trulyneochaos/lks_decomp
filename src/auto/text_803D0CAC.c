@@ -638,9 +638,13 @@ void fn_803D9F20(void (*callback)(void)) {
 }
 
 #pragma scheduling off
+extern int fn_803E2D20(void*, void*, void*, int*, int, int);
+extern void nandGenerateAbsPath(char*, const char*);
+extern int nandIsPrivatePath(const char*);
+extern int fn_803E0090(const char*);
 int fn_803D9F2C(void)
 {
-    return (int)lbl_8050F1AC[0] & 0xffff;
+    return *(volatile int *)lbl_8050F1AC;
 }
 #pragma scheduling reset
 int fn_803DA04C(int arg0, int *arg1)
@@ -719,14 +723,15 @@ extern void UnreserveEXI2Port(void);
 extern void TRKSwapAndGo(void);
 extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma optimize_for_size on
+#pragma push
+#pragma global_optimizer off
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char *buffer)
 {
     gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
     ((void (*)(void))gDBCommTable.unk_0x18)();
     return 0;
 }
-#pragma optimize_for_size reset
+#pragma pop
 void TRKEXICallBack(int chan, OSContext* context) {
     OSEnableScheduler();
     TRKLoadContext(context, 0x500);
@@ -852,16 +857,15 @@ extern void fn_803DD250(void *, void *, unsigned long);
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int gdev_cc_read(void* buf, int len) {
+int gdev_cc_read(void* buf, unsigned int count) {
     unsigned char tmp[0x500];
-    unsigned int rv = 0;
+    unsigned char* cc;
     int n;
-    unsigned char *cc;
-    unsigned int count;
+    unsigned int rv = 0;
+    void* dst = buf;
     if (lbl_805582B8 == 0) {
         return -0x2711;
     }
-    count = len;
     cc = lbl_8050FC50;
     while ((unsigned long)fn_803DD4B0(cc) < count) {
         rv = 0;
@@ -874,7 +878,7 @@ int gdev_cc_read(void* buf, int len) {
         fn_803DD358(cc, tmp, n);
     }
     if (rv == 0) {
-        fn_803DD250(lbl_8050FC50, buf, count);
+        fn_803DD250(lbl_8050FC50, dst, count);
     }
     return rv;
 }
@@ -1396,9 +1400,10 @@ unsigned int IPCReadReg(int reg)
     return ((volatile unsigned int*)0xCD000000)[reg];
 }
 
-void IPCWriteReg(unsigned int index, unsigned int value)
+void IPCWriteReg(int index, unsigned int value)
 {
-    ((volatile unsigned int *)0xCD000000)[index] = value;
+    volatile unsigned int *base = (volatile unsigned int *)0xCD000000;
+    base[index] = value;
 }
 
 #pragma peephole reset
@@ -1435,6 +1440,8 @@ extern void IPCSetBufferLo(int);
 extern void IPCInterruptHandler(int, void *);
 extern void IPCiProfInit(void);
 extern int hid_8055727C;
+#pragma push
+#pragma inline off
 int IPCCltInit(void)
 {
     static int initialized;
@@ -1459,7 +1466,7 @@ int IPCCltInit(void)
     }
     return result;
 }
-
+#pragma pop
 void *iosAllocAligned(int heap, unsigned size, unsigned alignment)
 {
     return fn_803E2768(heap, size, alignment);
@@ -1468,8 +1475,7 @@ void *iosAllocAligned(int heap, unsigned size, unsigned alignment)
 void IPCiProfInit(void)
 {
     int i;
-    IpcNumPendingReqs_80558330 = 0;
-    IpcNumUnIssuedReqs_80558334 = 0;
+    IpcNumUnIssuedReqs_80558334 = IpcNumPendingReqs_80558330 = 0;
     for (i = 0; i < 32; i++) {
         IpcReqPtrArray_8050FE40[i] = 0;
         IpcFdArray_8050FDC0[i] = -1;
@@ -1478,11 +1484,13 @@ void IPCiProfInit(void)
 
 void IPCiProfQueueReq(void *request, int fd)
 {
-    int i;
+    int i = 0;
+    void **requests = IpcReqPtrArray_8050FE40;
+    int *fds = IpcFdArray_8050FDC0;
     IpcNumPendingReqs_80558330++;
     IpcNumUnIssuedReqs_80558334++;
-    for (i = 0; i < 32; i++) {
-        if (IpcReqPtrArray_8050FE40[i] == 0 && IpcFdArray_8050FDC0[i] == -1) {
+    for (; i < 32; ++requests, ++fds, ++i) {
+        if (*requests == 0 && *fds == -1) {
             IpcReqPtrArray_8050FE40[i] = request;
             IpcFdArray_8050FDC0[i] = fd;
             return;
@@ -1500,7 +1508,7 @@ void fn_803E2CA4(void* req, int fd)
     int i;
     --IpcNumPendingReqs_80558330;
     for (i = 0; i < 32; i++) {
-        if (IpcReqPtrArray_8050FE40[i] == req && IpcFdArray_8050FDC0[i] == fd) {
+        if (req == IpcReqPtrArray_8050FE40[i] && IpcFdArray_8050FDC0[i] == fd) {
             IpcReqPtrArray_8050FE40[i] = 0;
             IpcFdArray_8050FDC0[i] = -1;
             return;
@@ -1512,6 +1520,13 @@ int fn_803E2E48(void* path, void* out, void* count)
 {
     if (nandIsInitialized())
         return nandConvertErrorCode(fn_803E2D20(path, out, count, 0, 0, 0));
+    return -128;
+}
+
+int fn_803E2EBC(void* path, void* out, void* count)
+{
+    if (nandIsInitialized())
+        return nandConvertErrorCode(fn_803E2D20(path, out, count, 0, 0, 1));
     return -128;
 }
 
