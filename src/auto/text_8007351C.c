@@ -11,3 +11,9 @@ public:
     virtual void vf2();
     virtual void vf3(void* arg);
 };
+
+#pragma optimize_for_size off
+extern "C" void fn_8007351C(void* arg, Unk8007347C* obj) throw() {
+    if (obj->type == 1) obj->vf3(arg);
+    if (obj->type == 2) obj->vf3(arg);
+}
