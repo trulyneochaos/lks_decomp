@@ -107,7 +107,7 @@ int fn_80455B88(void *p)
 extern void fn_8045645C(void* p);
 extern float lbl_8055F908;
 extern float lbl_8055F90C;
-extern char lbl_805585C8[];
+extern char lbl_805585C8[4];
 extern unsigned short fn_80455F78(void* p, void* node, unsigned int arg);
 extern void fn_8045604C(void* p, void* a, unsigned short v);
 int fn_80455BD0(void* p, unsigned int arg)
@@ -257,8 +257,8 @@ public:
     virtual void v08();
     virtual int v0C();
     virtual int v10();
-    virtual void v14();
-    virtual void v18();
+    virtual int v14();
+    virtual int v18();
     virtual void v1C();
     virtual void v20();
     virtual void v24();
