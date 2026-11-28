@@ -900,6 +900,11 @@ unsigned int fn_8039FA84(void)
     return *(unsigned int *)0x80003100;
 }
 
+unsigned int OSGetPhysicalMem2Size(void)
+{
+    return *(unsigned int *)0x80003118;
+}
+
 #pragma pop
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
