@@ -1415,7 +1415,7 @@ void IPCSetBufferLo(int arg0) {
 unsigned long strnlen(const char *str, unsigned long maxlen)
 {
     const char *end = str;
-    while (*end && maxlen--) {
+    while (*(const unsigned char *)end && maxlen--) {
         ++end;
     }
     return end - str;
