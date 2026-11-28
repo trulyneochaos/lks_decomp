@@ -882,7 +882,7 @@ int gdev_cc_initialize(void)
 }
 
 #pragma push
-#pragma opt_dead_code off
+#pragma optimization_level 3
 void fn_803DD204(void *p, int n)
 {
     int i;
@@ -914,10 +914,13 @@ void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
 }
 
+#pragma push
+#pragma optimization_level 1
 void fn_803DD4B8(int* level)
 {
     OSRestoreInterrupts(*level);
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling off
@@ -943,6 +946,23 @@ void fn_803DD510(void)
     if (cb) {
         cb(0);
     }
+}
+
+void fn_803DD534(void)
+{
+    *(volatile unsigned int*)0xCC003000 = 0x1000;
+    if (lbl_805582C4) {
+        lbl_805582C4();
+    }
+}
+
+void fn_803DD558(unsigned char** p, IntrCb cb)
+{
+    int enabled = OSDisableInterrupts();
+    *p = &lbl_805582C8;
+    lbl_805582C0 = cb;
+    fn_803DDB2C();
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_803DE2D0(void* p);
