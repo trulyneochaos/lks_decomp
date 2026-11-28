@@ -1,2 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern int lbl_804DBA20[8];
+extern int fn_8039F8D8(int* queue, int* msg, int block);
+int fn_800FAA60(void) {
+    int msg;
+    fn_8039F8D8(lbl_804DBA20, &msg, 1);
+    return msg;
+}
