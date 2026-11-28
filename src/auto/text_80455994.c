@@ -39,6 +39,8 @@ void fn_80455AD0(void* p, void* a, void* b) {
     *(void**)((char*)p + 0x14) = b;
 }
 
+#pragma push
+#pragma auto_inline off
 void* fn_80455ADC(void* p)
 {
     void* old = *(void**)((char*)p + 0x10);
@@ -46,6 +48,7 @@ void* fn_80455ADC(void* p)
     *(void**)((char*)p + 0x10) = 0;
     return old;
 }
+#pragma pop
 
 unsigned char fn_80455AF4(void* p)
 {
@@ -146,28 +149,22 @@ void fn_80455C88(void *self, unsigned char value)
 extern void fn_8045604C(void* p, void* a, unsigned int v);
 void fn_80455DF0(void* p, void* a, unsigned int arg)
 {
-    unsigned short v;
+    unsigned int v;
     void* node;
 
     if (arg == *(unsigned short*)((char*)p + 0x18)) {
         v = *(unsigned short*)((char*)p + 0x1a);
     } else {
         *(unsigned short*)((char*)p + 0x18) = arg;
-        node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10);
-        for (;;) {
-            if (node == 0) {
-                v = 0xffff;
-                *(unsigned short*)((char*)p + 0x1a) = v;
-                break;
-            }
+        for (node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10); node != 0; node = *(void**)((char*)node + 0x8)) {
             if (*(unsigned short*)node <= arg && arg <= *(unsigned short*)((char*)node + 0x2)) {
-                v = fn_80455F78(p, node, arg);
-                *(unsigned short*)((char*)p + 0x1a) = v;
-                break;
+                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, arg));
+                goto done;
             }
-            node = *(void**)((char*)node + 0x8);
         }
+        v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
     }
+done:
     if (v == 0xffff) {
         v = *(unsigned short*)((char*)*(void**)((char*)p + 0x14) + 0x2);
     }
@@ -176,28 +173,22 @@ void fn_80455DF0(void* p, void* a, unsigned int arg)
 
 int fn_80455EB4(void* p, unsigned int arg)
 {
-    unsigned short v;
+    unsigned int v;
     void* node;
 
     if (arg == *(unsigned short*)((char*)p + 0x18)) {
         v = *(unsigned short*)((char*)p + 0x1a);
     } else {
         *(unsigned short*)((char*)p + 0x18) = arg;
-        node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10);
-        for (;;) {
-            if (node == 0) {
-                v = 0xffff;
-                *(unsigned short*)((char*)p + 0x1a) = v;
-                break;
-            }
+        for (node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10); node != 0; node = *(void**)((char*)node + 0x8)) {
             if (*(unsigned short*)node <= arg && arg <= *(unsigned short*)((char*)node + 0x2)) {
-                v = fn_80455F78(p, node, arg);
-                *(unsigned short*)((char*)p + 0x1a) = v;
-                break;
+                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, arg));
+                goto done;
             }
-            node = *(void**)((char*)node + 0x8);
         }
+        v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
     }
+done:
     return v != 0xffff;
 }
 
@@ -228,7 +219,7 @@ void* fn_8045632C(void* p)
 {
     return fn_80455ADC(p);
 }
-
+#pragma dont_inline reset
 void* fn_80457C18(void* p)
 {
     fn_8045645C(p);
@@ -251,6 +242,20 @@ void *dtor_80457C74(void *p, int flag)
         }
     }
     return p;
+}
+
+float fn_80457CCC(void* p)
+{
+    void* o = *(void**)((char*)p + 0x48);
+    int n;
+    float f;
+    if (o != 0) {
+        n = (*(*(int (***)(void*))o)[13])(o);
+    } else {
+        n = 0;
+    }
+    f = (float)n * *(float*)((char*)p + 0x28);
+    return *(float*)((char*)p + 0x54) + f;
 }
 
 extern void fn_8045667C(void *p, int flag);
