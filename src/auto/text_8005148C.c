@@ -20,18 +20,18 @@ typedef struct Unk8004B4C4 {
 
 extern int fn_8014E804(void *);
 extern void fn_8014E798(void *, unsigned short);
-void fn_8005148C(Unk8004B4C4 *self, const struct Unk8005148C *value)
+void fn_8005148C(Unk8004B4C4 *self, const unsigned char *value)
 {
-    unsigned char a, b, c, d;
-
-    a = value->bytes[0];
-    b = value->bytes[1];
-    c = value->bytes[2];
-    d = value->bytes[3];
-    self->unk_3E8.bytes[0] = a;
-    self->unk_3E8.bytes[1] = b;
-    self->unk_3E8.bytes[2] = c;
-    self->unk_3E8.bytes[3] = d;
+  unsigned char a = value[0];
+  unsigned char b = value[1];
+  unsigned char c = value[2];
+  unsigned char d = value[3];
+  unsigned char *bytes = (unsigned char *) self;
+  bytes[0x3EB] = d;
+  bytes[0 ^ 0x3E8] = a;
+  bytes[0x3E9] = b;
+  bytes[0x3EA] = c;
+  bytes[0x3EB] = d;
 }
 
 void fn_800514B0(struct Unk8005148C *value, const Unk8004B4C4 *self)
