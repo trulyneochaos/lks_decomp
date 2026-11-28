@@ -631,11 +631,12 @@ void fn_803D9F20(void (*callback)(void)) {
     lbl_8050F1AC[0] = callback;
 }
 
+#pragma scheduling off
 int fn_803D9F2C(void)
 {
-    return *(int *)lbl_8050F1A8;
+    return (int)lbl_8050F1AC[0] & 0xffff;
 }
-
+#pragma scheduling reset
 int fn_803DA04C(int arg0, int *arg1)
 {
     unsigned char msg[0x40];
@@ -707,9 +708,8 @@ extern void UnreserveEXI2Port(void);
 extern void TRKSwapAndGo(void);
 extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
-    void (*init)(void*, void*) = gDBCommTable.unk_0x0;
-    init(buffer, TRKEXICallBack);
+int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer) {
+    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
     gDBCommTable.unk_0x18(&gDBCommTable);
     return 0;
 }
@@ -728,7 +728,8 @@ int TRKTargetContinue(void) {
 }
 
 unsigned char fn_803DCF2C(void) {
-    return *(unsigned char *)lbl_8050F748;
+    unsigned char *p = lbl_8050F748;
+    return *p;
 }
 
 void fn_803DCF3C(unsigned char value) {
@@ -789,12 +790,14 @@ int gdev_cc_initinterrupts(void* arg) {
 int gdev_cc_peek(void) {
     unsigned char buf[0x500];
     int len = fn_803DD608();
-    if (len <= 0)
-        return 0;
-    if (fn_803DD6AC(buf, len) != 0)
-        return -10009;
-    fn_803DD358(lbl_8050FC50, buf, len);
-    return len;
+    if (len > 0) {
+        if (fn_803DD6AC(buf, len) == 0)
+            fn_803DD358(lbl_8050FC50, buf, len);
+        else
+            return -10009;
+        return len;
+    }
+    return 0;
 }
 
 extern void fn_803DD83C(void*);
@@ -834,20 +837,22 @@ extern void fn_803DD250(void *, void *, unsigned long);
 #pragma use_lmw_stmw on
 int gdev_cc_read(void* buf, int len) {
     unsigned char tmp[0x500];
-    unsigned long rv = 0;
-    unsigned char *cc = lbl_8050FC50;
+    unsigned int rv = 0;
+    int n;
+    unsigned char *cc;
     if (lbl_805582B8 == 0) {
         return -0x2711;
     }
+    cc = lbl_8050FC50;
     while ((unsigned long)fn_803DD4B0(cc) < (unsigned long)len) {
         rv = 0;
-        if ((rv = fn_803DD608()) == 0) {
+        if ((n = fn_803DD608()) == 0) {
             continue;
         }
         if ((rv = fn_803DD6AC(tmp, len)) != 0) {
             continue;
         }
-        fn_803DD358(cc, tmp, rv);
+        fn_803DD358(cc, tmp, n);
     }
     if (rv == 0) {
         fn_803DD250(lbl_8050FC50, buf, len);
@@ -1108,6 +1113,12 @@ int fn_80416600(void) {
     return 0;
 }
 
+extern const char lbl_804CED50[];
+int fn_80416630(void) {
+    fn_80424398(lbl_804CED50);
+    return 0;
+}
+
 int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
 }
@@ -1151,13 +1162,12 @@ int fn_80425E80(void *arg0, void *arg1) {
 int fn_80428CAC(signed char chan) {
     unsigned short value;
     int level = OSDisableInterrupts();
-    if (chan < 0) {
+    if (chan < 0)
         value = 0;
-    } else if (chan < 0x10) {
+    else if (chan >= 0x10)
+        value = 0;
+    else
         value = lbl_805526A8[chan];
-    } else {
-        value = 0;
-    }
     OSRestoreInterrupts(level);
     return value;
 }
