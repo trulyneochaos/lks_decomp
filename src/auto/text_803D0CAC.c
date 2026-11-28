@@ -13,7 +13,7 @@ extern unsigned char lbl_8050FC50[];
 extern int fn_803DD608(void);
 extern int fn_803DD6AC(unsigned char *buf, int len);
 extern void fn_803DD358(void *table, unsigned char *buf, int len);
-extern void fn_803DD558(void);
+extern void fn_803DD558();
 extern void fn_803DD460(void *p, void *buf, int size);
 extern unsigned char lbl_8050F750[];
 extern void fn_803DD50C(void *p);
@@ -915,11 +915,13 @@ void fn_803DD4B8(int* level)
     OSRestoreInterrupts(*level);
 }
 
+#pragma push
+#pragma scheduling off
 void fn_803DD4DC(int* level)
 {
     *level = OSDisableInterrupts();
 }
-
+#pragma pop
 void fn_803DD50C(void* p)
 {
 }
