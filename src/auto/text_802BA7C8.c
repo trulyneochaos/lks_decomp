@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct { float x, y, z, w; } Vec4;
+typedef struct { float f[4]; } Vec4;
 typedef struct {
     char pad0[4];
     int a4;
@@ -15,3 +15,34 @@ typedef struct {
     int idx;
     float ring[32];
 } Obj;
+
+extern void fn_802E87A0(void);
+extern void fn_8018A8E4(void);
+extern void fn_801AD38C(void*);
+extern void fn_801AD52C(void*, float, float, float);
+extern void fn_801AD530(void*, float, float, float);
+extern void fn_801AD418(void*, int);
+extern void fn_802B97FC(void*, int, int, int, int);
+extern void fn_802B9810(void*, int, int, Vec4);
+void fn_802BA7C8(Obj* self, Vec4* v)
+{
+    char s1[0xc0];
+    char s2[0xc0];
+
+    fn_802E87A0();
+    fn_8018A8E4();
+    fn_801AD38C(s1);
+    fn_801AD52C(s1, self->ring[(++self->idx) & 31], self->ring[(++self->idx) & 31], 1.0f);
+    fn_801AD530(s1, 4.0f, 4.0f, 1.0f);
+    fn_801AD418(s1, 30);
+    fn_802B97FC(self->c24, 255, 255, 255, 115);
+    fn_802B9810(self->c24, self->a4, self->a14, *v);
+    fn_802E87A0();
+    fn_8018A8E4();
+    fn_801AD38C(s2);
+    fn_801AD52C(s2, 0.04 * self->f9c, self->ring[(++self->idx) & 31], 1.0f);
+    fn_801AD530(s2, 1.0f, 1.0f, 1.0f);
+    fn_801AD418(s2, 30);
+    fn_802B97FC(self->c40, 255, 255, 255, 255);
+    fn_802B9810(self->c40, self->a8, self->a18, *v);
+}
