@@ -124,12 +124,51 @@ int fn_80441828(void *p)
          + ((w >> 5) & 1) * 4;
 }
 
+void fn_80442BCC(int arg, void *object)
+{
+    typedef void (*Callback)(void *, int);
+    Callback *table = *(Callback **)object;
+    table[5](object, arg);
+}
+
+#pragma cplusplus on
+extern "C" void fn_80442BE8(char *self, DispatchObject *object)
+{
+    DispatchNode *next = *(DispatchNode **)(self + 0x1c);
+    DispatchNode *end = (DispatchNode *)(self + 0x1c);
+
+    while (next != end) {
+        DispatchNode *node = next;
+        next = node->next;
+        if (object == 0 || node->object == object) {
+            DispatchNode *it = node;
+            fn_80449EF8(self + 0x18, &it);
+            node->object = 0;
+            node->id = 0;
+        }
+    }
+}
+#pragma cplusplus reset
+
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 #pragma cplusplus on
 extern "C" void fn_80442C68(DispatchObject *object)
 {
     object->slot14(0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80442C7C(char *self)
+{
+    DispatchNode *node = *(DispatchNode **)(self + 0x1c);
+    DispatchNode *end = (DispatchNode *)(self + 0x1c);
+    for (; node != end; node = node->next) {
+        if (!node->disabled)
+            node->object->slot1C(node->id, self);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 void* fn_80442D28(char* p) {
     return fn_8043D68C(p + 0x18);
