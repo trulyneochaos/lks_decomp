@@ -881,6 +881,13 @@ int gdev_cc_initialize(void)
     return 0;
 }
 
+void fn_803DD204(void *p, int n)
+{
+    int i;
+    for (i = 0; i < n; i++) {
+    }
+}
+
 extern void DCInvalidateRange(void *addr, unsigned long len);
 extern void fn_80415B38(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
 extern void fn_803DD558(void);
@@ -1175,6 +1182,14 @@ void fn_80415EE8(int a, int b, unsigned long len, void *buf, int e, int f)
     DCInvalidateRange(buf, len);
     fn_80415B38(a, b, len, buf, 1, e, f, 1);
 }
+
+extern void DCFlushRange(void *addr, unsigned long len);
+void fn_80415F5C(int a, int b, unsigned long len, void *buf, int e, int f)
+{
+    DCFlushRange(buf, len);
+    fn_80415B38(a, b, len, buf, 1, e, f, 1);
+}
+
 #pragma pop
 
 extern void fn_80424398(const char *fmt, ...);
