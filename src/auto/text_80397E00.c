@@ -773,6 +773,57 @@ unsigned short OSSetFontEncode(unsigned short encode)
     return old;
 }
 
+#pragma push
+#pragma optimize_for_size on
+void fn_8039EF5C(const char *str, unsigned int *width)
+{
+    unsigned short enc = lbl_805570B0;
+    unsigned char *font;
+    unsigned int index;
+
+    if (enc == 0xffff) {
+        switch (*(int*)0x800000CC) {
+        case 0:
+            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            lbl_805570B0 = enc;
+            break;
+        default:
+            enc = 0;
+            lbl_805570B0 = enc;
+            break;
+        }
+        lbl_80557D90 = fn_8039E468;
+    }
+    ((void (*)(unsigned short, const char *, unsigned char **, unsigned int *))lbl_80557D90)(enc, str, &font, &index);
+    if (width)
+        *width = font[*(unsigned short *)(font + 0x22) + index];
+}
+
+int OSDisableInterrupts(void)
+{
+    unsigned int msr = rdMSR();
+    wrMSR(msr & ~0x8000u);
+    return (msr >> 15) & 1;
+}
+
+int OSEnableInterrupts(void)
+{
+    unsigned int msr = rdMSR();
+    wrMSR(msr | 0x8000u);
+    return (msr >> 15) & 1;
+}
+
+extern void* lbl_804F7210[];
+extern int lbl_80558080;
+extern void (**InterruptHandlerTable_80557DB0)(short, void*);
+void (*__OSSetInterruptHandler(short interrupt, void (*handler)(short, void*)))(short, void*)
+{
+    void (*old)(short, void*) = InterruptHandlerTable_80557DB0[interrupt];
+    InterruptHandlerTable_80557DB0[interrupt] = handler;
+    return old;
+}
+
+#pragma pop
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
 void fn_803A0608(unsigned int* a, unsigned int* b) {
