@@ -885,8 +885,9 @@ int gdev_cc_initialize(void)
 #pragma optimization_level 2
 void fn_803DD204(void *p, int n)
 {
-    int i;
-    for (i = 0; i < n; i++) {
+    int i = 0;
+    while (i < n) {
+        i++;
     }
 }
 #pragma pop
@@ -1067,6 +1068,20 @@ int fn_803E3300(int* ctx, void* buf, unsigned long len) {
     }
     return -0x80;
 }
+
+extern void fn_803E4F90(int, void*);
+extern int fn_803E097C(int, void*, void*, void (*)(int, void*), int*);
+#pragma push
+#pragma optimize_for_size on
+int fn_803E3368(int* ctx, void* b, void* c, int d, int* block)
+{
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    block[1] = d;
+    return nandConvertErrorCode(fn_803E097C(*ctx, b, c, fn_803E4F90, block));
+}
+#pragma pop
 
 extern int fn_803E0A20(int, void *, unsigned long);
 int fn_803E33E0(int* ctx, void* buf, unsigned long len) {
