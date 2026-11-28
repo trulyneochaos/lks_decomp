@@ -946,19 +946,19 @@ void fn_803DD510(void)
     }
 }
 
-void fn_803DD534(void)
+void fn_803DD534(int chan, void* ctx)
 {
     *(volatile unsigned int*)0xCC003000 = 0x1000;
     if (lbl_805582C4) {
-        lbl_805582C4();
+        ((void (*)(int, void*))lbl_805582C4)(chan, ctx);
     }
 }
 
 void fn_803DD558(unsigned char** p, IntrCb cb)
 {
     int enabled = OSDisableInterrupts();
-    *p = &lbl_805582C8;
     lbl_805582C0 = cb;
+    *p = &lbl_805582C8;
     fn_803DDB2C();
     OSRestoreInterrupts(enabled);
 }
@@ -1002,8 +1002,7 @@ int fn_803DD6AC(unsigned char* buf, int len)
 {
     int enabled = OSDisableInterrupts();
     fn_803DDE10((((lbl_805582CC & 0x10000) ? 0x800 : 0) + 0xD10000 + 0x1000) << 6 & 0x3FFFFF00, buf, (len + 3) & ~3);
-    lbl_805582D0 = 0;
-    lbl_805582C8 = 0;
+    lbl_805582C8 = lbl_805582D0 = 0;
     OSRestoreInterrupts(enabled);
     return 0;
 }
@@ -1164,6 +1163,15 @@ int fn_803E381C(void* a, void* b, void* c, int d, int* block)
     }
     block[1] = d;
     return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 0));
+}
+
+int fn_803E3894(void* a, void* b, void* c, int d, int* block)
+{
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    block[1] = d;
+    return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 1));
 }
 
 void fn_803E3E7C(int* arg0, int arg1) {
