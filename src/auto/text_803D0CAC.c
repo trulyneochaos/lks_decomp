@@ -1096,6 +1096,24 @@ void fn_803DEED8(unsigned int *heap, unsigned int mode)
         fn_803A03AC(heap + 8);
 }
 
+unsigned int fn_803DEF78(unsigned int *heap, int alignment)
+{
+    unsigned int aligned;
+    unsigned int end;
+    int level;
+    unsigned int result;
+    alignment = __abs(alignment);
+    level = OSDisableInterrupts();
+    aligned = (heap[15] + alignment - 1) & ~(alignment - 1);
+    end = heap[16];
+    if (aligned > end)
+        result = 0;
+    else
+        result = end - aligned;
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 void* fn_803DEFF0(void* p) {
     fn_803DE2D0(p);
     return p;
@@ -1168,6 +1186,20 @@ void* fn_803DF29C(void* self, void* base)
     if (base == 0)
         return *(void**)((char*)self + 0x0);
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
+}
+
+int fn_803E097C(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
+{
+    char *request;
+    if (buf == 0 || ((unsigned)buf & 31))
+        return -101;
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (request == 0)
+        return -118;
+    *(void (**)(int, void *))(request + 0x100) = callback;
+    *(void **)(request + 0x104) = arg;
+    *(int *)(request + 0x108) = 0;
+    return fn_803E1800(fd, buf, (int)size, _isfsFuncCb, request);
 }
 
 extern unsigned long lbl_80558310;
