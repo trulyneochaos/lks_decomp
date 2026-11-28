@@ -65,3 +65,31 @@ public:
 };
 #pragma cplusplus on
 #pragma opt_common_subs off
+
+extern "C" short fn_80186E78(Slot80186C80 *self, int arg, int kind)
+{
+    void *manager = fn_8015371C();
+    short id = fn_80153A8C(manager, arg, 0x146, kind);
+    float pos[3];
+    float angle;
+    Dispatch80186C80 *actor;
+    short slot;
+    Slot80186C80 *entry;
+    int offset;
+
+    fn_8018119C(fn_8017FA20(), pos, &angle);
+    actor = (Dispatch80186C80 *)fn_80153EB4(fn_8015371C(), id);
+    if (actor != 0) {
+        actor->unk_0x6C(pos, angle);
+    }
+    slot = id - 0x146;
+    actor = (Dispatch80186C80 *)fn_80153EB4(manager, id);
+    offset = slot * sizeof(*self);
+    entry = (Slot80186C80 *)((char *)self + offset);
+    entry->actor = actor;
+    if (actor != 0) {
+        entry->unk_0xBC();
+    }
+    ((Slot80186C80 *)((char *)self + offset))->unk_0xAC(0, lbl_8055B168);
+    return slot;
+}
