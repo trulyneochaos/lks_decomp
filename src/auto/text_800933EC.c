@@ -10,3 +10,24 @@ public:
     virtual void v18(float *position);
 };
 #pragma cplusplus reset
+
+extern char lbl_80555290[4];
+extern void *lbl_80557568;
+extern float lbl_80558D8C, lbl_80558DE4, lbl_80558DE8, lbl_80558DEC, lbl_80558DC0, lbl_80558D94, lbl_80558DF0;
+extern void **fn_80056288(void *);
+extern void fn_8004CCE0(float *, float, float, float);
+extern void fn_80092C1C(void *, float *, float *, float *, float *, float *, void *, void *, void *);
+#pragma optimize_for_size on
+#pragma cplusplus on
+extern "C" void fn_800933EC(void *arg0, void *arg1, void *arg2)
+{
+    float position[3];
+    float first[3], second[3], third[3], fourth[3];
+    Cls_80093254 *object = (Cls_80093254 *)fn_80056288(lbl_80557568);
+    object->v18(position);
+    fn_8004CCE0(first, lbl_80558D8C, lbl_80558DE4, lbl_80558DE8);
+    fn_8004CCE0(second, lbl_80558D8C, lbl_80558DEC, lbl_80558DE8);
+    fn_8004CCE0(third, lbl_80558D8C, lbl_80558DC0, lbl_80558D94);
+    fn_8004CCE0(fourth, lbl_80558D8C, lbl_80558DC0, lbl_80558DF0);
+    fn_80092C1C(lbl_80555290, third, fourth, first, second, position, arg0, arg1, arg2);
+}
