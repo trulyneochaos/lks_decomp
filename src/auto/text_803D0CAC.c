@@ -696,12 +696,12 @@ extern unsigned long strnlen(const char *, unsigned long);
 extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
 extern int fn_803E1CF0(int);
 extern int fn_803E1C10(int, void *, int, int (*)(int, void *), void *);
-__declspec(noinline) void fn_803DCC24(void)
+#pragma opt_tail_call off
+void fn_803DCC24(void)
 {
     gDBCommTable.unk_0xC(&gDBCommTable);
 }
-
-#pragma optimize_for_size off
+#pragma opt_tail_call reset
 void fn_803DCC54(void)
 {
     if ((unsigned)TRK_Use_BBA == 0 && (unsigned)gDBCommTable.unk_0x4 != 0) {
@@ -1227,15 +1227,12 @@ int fn_803DF3B8(void)
 {
     extern unsigned int OSGetConsoleType(void);
     extern unsigned int lbl_805582EC;
-    int result;
     if (!(OSGetConsoleType() & 0x10000000)) {
-        result = 2;
         lbl_805582EC = 0;
-    } else {
-        result = 0;
-        lbl_805582EC = 0xa5ff005a;
+        return 2;
     }
-    return result;
+    lbl_805582EC = 0xa5ff005a;
+    return 0;
 }
 
 extern unsigned int OSGetConsoleType(void);
@@ -1325,6 +1322,17 @@ extern int fn_803E1698(void *, int (*)(int, void *), void *);
 int fn_803E0AE4(void *usage)
 {
     return fn_803E1758(usage);
+}
+
+int fn_803E0AE8(void *usage, void (*callback)(int, void *), void *arg)
+{
+    char *request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (request == 0)
+        return -118;
+    *(void (**)(int, void *))(request + 0x100) = callback;
+    *(void **)(request + 0x104) = arg;
+    *(int *)(request + 0x108) = 0;
+    return fn_803E1698(usage, (int (*)(int, void *))_isfsFuncCb, request);
 }
 
 int fn_803E0B6C(void (*callback)(int, void *), void *arg)
