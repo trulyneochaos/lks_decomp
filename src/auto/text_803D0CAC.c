@@ -882,7 +882,7 @@ int gdev_cc_initialize(void)
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 1
 void fn_803DD204(void *p, int n)
 {
     int i;
@@ -897,7 +897,7 @@ extern void fn_803DD460(void *p, void *buf, int size);
 extern unsigned char lbl_8050F750[];
 extern void fn_803DD50C(void *p);
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 0
 void fn_803DD460(void *p, void *buf, int size)
 {
     unsigned char *s = (unsigned char *)p;
@@ -915,7 +915,7 @@ void* fn_803DD4B0(void* p) {
 }
 
 #pragma push
-#pragma optimization_level 1
+#pragma peephole off
 void fn_803DD4B8(int* level)
 {
     OSRestoreInterrupts(*level);
