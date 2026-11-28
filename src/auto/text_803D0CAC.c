@@ -870,6 +870,24 @@ int gdev_cc_shutdown(void)
     return 0x0;
 }
 
+extern void DCInvalidateRange(void *addr, unsigned long len);
+extern void fn_80415B38(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
+extern void fn_803DD558(void);
+extern void fn_803DD460(void *p, void *buf, int size);
+extern unsigned char lbl_8050F750[];
+extern void fn_803DD50C(void *p);
+void fn_803DD460(void *p, void *buf, int size)
+{
+    unsigned char *s = (unsigned char *)p;
+    *(void **)(s + 0x8) = buf;
+    *(int *)(s + 0xc) = size;
+    *(void **)(s + 0x0) = *(void **)(s + 0x8);
+    *(void **)(s + 0x4) = *(void **)(s + 0x8);
+    *(int *)(s + 0x10) = 0;
+    *(int *)(s + 0x14) = *(int *)(s + 0xc);
+    fn_803DD50C(s + 0x18);
+}
+
 void* fn_803DD4B0(void* p) {
     return *(void**)((char*)p + 0x10);
 }
@@ -956,6 +974,19 @@ unsigned long IPCGetBufferLo(void)
 void IPCSetBufferLo(int arg0) {
     lbl_8055830C = arg0;
 }
+
+extern int fn_803E2D20(void* a, void* b, void* c, int* d, int e, int f);
+#pragma push
+#pragma optimize_for_size on
+int fn_803E2F30(void* a, void* b, void* c, int d, int* block)
+{
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    block[1] = d;
+    return nandConvertErrorCode(fn_803E2D20(a, b, c, block, 1, 0));
+}
+#pragma pop
 
 extern int nandIsInitialized(void);
 extern int nandConvertErrorCode(int);
