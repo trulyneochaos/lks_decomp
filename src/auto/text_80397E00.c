@@ -823,6 +823,11 @@ void (*__OSSetInterruptHandler(short interrupt, void (*handler)(short, void*)))(
     return old;
 }
 
+void (*fn_8039F074(int interrupt))(short, void*)
+{
+    return InterruptHandlerTable_80557DB0[interrupt];
+}
+
 #pragma pop
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
