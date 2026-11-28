@@ -25,5 +25,4 @@ void fn_801006EC(unsigned char* self)
     *(unsigned int*)(self + 0xA4C) = 0;
     self[0xA50] = 1;
 }
-typedef struct VObjVt { char pad0[0xC]; void (*f0C)(void*); char pad1[0xF0]; void (*f100)(void*, int); } VObjVt;
-typedef struct VObj { VObjVt* vt; } VObj;
+
