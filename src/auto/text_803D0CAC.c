@@ -621,12 +621,12 @@ int fn_803D9E98(void)
 
     *(volatile unsigned int *)lbl_8050F1AC = 1;
     fn_8000446C(msg, 0, sizeof(msg));
-    msg[4] = 0x80;
+    *(volatile unsigned char *)(msg + 4) = 0x80;
     id = *nextId;
     *(volatile unsigned int *)(msg + 0xc) = id;
     *nextId = ++id;
-    *(unsigned int *)msg = sizeof(msg);
-    msg[8] = 0;
+    *(volatile unsigned int *)msg = sizeof(msg);
+    *(volatile unsigned char *)(msg + 8) = 0;
     *nextId = id + 1;
     *(volatile unsigned int *)(msg + 0xc) = id;
     fn_803DCBAC(msg, sizeof(msg));
@@ -1021,6 +1021,11 @@ int fn_803DD6AC(unsigned char* buf, int len)
 }
 
 extern int hId_80558304;
+extern void *fn_803E2768(int, unsigned, unsigned);
+extern int IpcNumPendingReqs_80558330;
+extern int IpcNumUnIssuedReqs_80558334;
+extern void *IpcReqPtrArray_8050FE40[32];
+extern int IpcFdArray_8050FDC0[32];
 extern void* iosAllocAligned(int, unsigned, unsigned);
 extern void _isfsFuncCb(int, void*);
 extern int fn_803E1800(int, void*, int, void (*)(int, void*), void*);
@@ -1377,6 +1382,12 @@ void fn_803E0C48(void)
     lbl_80558308 = 1;
 }
 
+#pragma peephole off
+unsigned int IPCReadReg(int reg)
+{
+    return ((volatile unsigned int*)0xCD000000)[reg];
+}
+#pragma peephole reset
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
