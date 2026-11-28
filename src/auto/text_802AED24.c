@@ -25,18 +25,18 @@ float fn_802AED40(void* self)
     return *(float*)((unsigned char*)self + 0x44);
 }
 
-void fn_802AED48(void* self, void* a, void* b, float f)
+void fn_802AED48(void* self, const unsigned int* a, const unsigned int* b, float f)
 {
-    int* sa = (int*)a;
-    int* sb = (int*)b;
-    int* d = (int*)self;
-    d[0] = sa[0];
-    d[1] = sa[1];
-    d[2] = sa[2];
-    d[3] = sb[0];
-    d[4] = sb[1];
-    d[5] = sb[2];
-    *(float*)((unsigned char*)self + 0x18) = f;
+    unsigned int ax = a[0], ay = a[1], az = a[2];
+    unsigned int bx = b[0], by = b[1], bz = b[2];
+    unsigned int* dst = self;
+    dst[0] = ax;
+    dst[1] = ay;
+    dst[2] = az;
+    dst[3] = bx;
+    dst[4] = by;
+    dst[5] = bz;
+    *(float*)((char*)self + 0x18) = f;
 }
 
 void fn_802AED80(void* self, void* src)
@@ -47,5 +47,10 @@ void fn_802AED80(void* self, void* src)
 void fn_802AED8C(void* self, void* src)
 {
     *(int*)self = *(int*)src;
+}
+
+void fn_802AED98(unsigned int* dst, const unsigned int* src)
+{
+    *dst = *src;
 }
 
