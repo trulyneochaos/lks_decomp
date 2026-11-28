@@ -972,6 +972,31 @@ void fn_803DD5B4(void* arg)
     __OSUnmaskInterrupts(0x40);
 }
 
+extern unsigned int lbl_805582CC;
+extern int lbl_805582D0;
+extern void fn_803DDBE8(unsigned int, void*, int);
+int fn_803DD608(void)
+{
+    int enabled;
+    unsigned char status;
+    unsigned int reg;
+    lbl_805582C8 = 0;
+    if (lbl_805582D0 == 0) {
+        enabled = OSDisableInterrupts();
+        fn_803DDBE8(0x34000000, &status, 1);
+        if (!(status & 8)) {
+            fn_803DDBE8(0x34000200, &reg, 4);
+            if ((reg & 0x1F000000) == 0x1F000000) {
+                lbl_805582CC = reg;
+                lbl_805582D0 = reg & 0x1FFF;
+                lbl_805582C8 = 1;
+            }
+        }
+        OSRestoreInterrupts(enabled);
+    }
+    return lbl_805582D0;
+}
+
 void fn_803DE2D0(void* p);
 void* fn_803DE9FC(void* p) {
     fn_803DE2D0(p);
