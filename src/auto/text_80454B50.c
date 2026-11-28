@@ -9,6 +9,18 @@ extern void fn_80454CD4(char* p);
 extern void fn_80454DBC(char* p);
 extern char lbl_804D6930[];
 typedef void (*CbFn)(int, char*, int);
+void fn_80454B50(int a, char* b)
+{
+    char* p = *(char**)(b + 0x148);
+    CbFn fn;
+    p[0x16a] = 0;
+    *(int*)(p + 0x8) = a;
+    fn = *(CbFn*)(p + 0xc);
+    if (fn != 0) {
+        fn(a, p, *(int*)(p + 0x10));
+    }
+}
+
 int fn_80455580(char* self, int a, int b)
 {
     int r;
