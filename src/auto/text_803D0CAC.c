@@ -701,14 +701,14 @@ __declspec(noinline) void fn_803DCC24(void)
     gDBCommTable.unk_0xC(&gDBCommTable);
 }
 
-#pragma tail_call off
+#pragma opt_tail_recursion off
 void fn_803DCC54(void)
 {
     if ((unsigned)TRK_Use_BBA == 0 && (unsigned)gDBCommTable.unk_0x4 != 0) {
         gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
-#pragma tail_call reset
+#pragma opt_tail_recursion reset
 extern unsigned char lbl_80544878[];
 extern void OSEnableScheduler(void);
 extern void TRKLoadContext(OSContext* context, int id);
@@ -1221,6 +1221,21 @@ void* fn_803DF29C(void* self, void* base)
     if (base == 0)
         return *(void**)((char*)self + 0x0);
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
+}
+
+int fn_803DF3B8(void)
+{
+    extern unsigned int OSGetConsoleType(void);
+    extern unsigned int lbl_805582EC;
+    int result;
+    if (!(OSGetConsoleType() & 0x10000000)) {
+        result = 2;
+        lbl_805582EC = 0;
+    } else {
+        result = 0;
+        lbl_805582EC = 0xa5ff005a;
+    }
+    return result;
 }
 
 extern unsigned int OSGetConsoleType(void);
