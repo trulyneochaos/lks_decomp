@@ -1346,6 +1346,23 @@ int fn_803E0B6C(void (*callback)(int, void *), void *arg)
     return IOS_IoctlAsync(__fsFd_80557268, 0xd, 0, 0, 0, 0, _isfsFuncCb, request);
 }
 
+extern unsigned char lbl_80558308;
+extern unsigned long lbl_80558318, lbl_80558314, lbl_80558310, lbl_8055830C;
+extern unsigned long fn_803A3954(void);
+extern unsigned long fn_803A395C(void);
+void IPCInit(void)
+{
+    if (!lbl_80558308) {
+        unsigned long end;
+        lbl_80558318 = fn_803A3954();
+        end = fn_803A395C();
+        lbl_80558314 = end;
+        lbl_80558310 = lbl_80558318;
+        lbl_8055830C = end;
+        lbl_80558308 = 1;
+    }
+}
+
 extern unsigned long lbl_80558310;
 unsigned long IPCGetBufferHi(void)
 {
