@@ -54,3 +54,8 @@ void fn_802AED98(unsigned int* dst, const unsigned int* src)
     *dst = *src;
 }
 
+void fn_802AEDA4(unsigned int* dst, const unsigned int* src)
+{
+    *dst = *src;
+}
+
