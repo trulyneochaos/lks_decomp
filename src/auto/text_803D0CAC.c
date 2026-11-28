@@ -1023,6 +1023,31 @@ void fn_803DD83C(void* arg)
 {
 }
 
+void fn_803DD840(void* arg)
+{
+}
+
+void fn_803DDB2C(void)
+{
+    volatile unsigned* exi = (volatile unsigned*)0xCD006828;
+    __OSMaskInterrupts(0x18000);
+    if ((exi[3] & 1) != 1) {
+        unsigned first;
+        unsigned second;
+        exi[0] = 0;
+        first = 0xB4000000;
+        second = 0xD4000000;
+        exi[0] = (exi[0] & 0x405) | 0xC0;
+        fn_803DD844(&first, 4, 1);
+        if (!(exi[3] & 1)) {
+            fn_803DD844(&second, 4, 1);
+            while (!(exi[3] & 1)) {
+            }
+        }
+        exi[0] &= 0x405;
+    }
+}
+
 void fn_803DE2D0(void* p);
 void* fn_803DE9FC(void* p) {
     fn_803DE2D0(p);
