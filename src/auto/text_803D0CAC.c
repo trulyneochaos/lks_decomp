@@ -901,6 +901,11 @@ void fn_803DD4B8(int* level)
     OSRestoreInterrupts(*level);
 }
 
+void fn_803DD4DC(int* level)
+{
+    *level = OSDisableInterrupts();
+}
+
 void fn_803DE2D0(void* p);
 void* fn_803DE9FC(void* p) {
     fn_803DE2D0(p);
@@ -1013,6 +1018,16 @@ int fn_803E33E0(int* ctx, void* buf, unsigned long len) {
         return nandConvertErrorCode(fn_803E0A20(*ctx, buf, len));
     }
     return -0x80;
+}
+
+extern int fn_803E36F0(void* a, void* b, void* c, int* d, int e, int f);
+int fn_803E381C(void* a, void* b, void* c, int d, int* block)
+{
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    block[1] = d;
+    return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 0));
 }
 
 void fn_803E3E7C(int* arg0, int arg1) {
