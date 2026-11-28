@@ -145,16 +145,18 @@ void fn_8045A904(void *);
 #pragma optimize_for_size on
 int fn_80455BD0(void* p, unsigned int arg)
 {
-    unsigned short v;
+    unsigned int v;
     void *node;
+    unsigned int code;
     if (arg == *(unsigned short *)((char *)p + 0x18)) {
         v = *(unsigned short *)((char *)p + 0x1a);
     } else {
         *(unsigned short *)((char *)p + 0x18) = arg;
+        code = arg;
         for (node = *(void **)((char *)*(void **)((char *)p + 0x14) + 0x10);
              node != 0; node = *(void **)((char *)node + 8)) {
             if (*(unsigned short *)node <= arg && arg <= *(unsigned short *)((char *)node + 2)) {
-                v = (*(unsigned short *)((char *)p + 0x1a) = fn_80455F78(p, node, arg));
+                v = (*(unsigned short *)((char *)p + 0x1a) = fn_80455F78(p, node, code));
                 goto done;
             }
         }
@@ -250,6 +252,25 @@ void *fn_8045667C(void *p, int flag)
     }
     return p;
 }
+
+#pragma push
+#pragma cplusplus on
+extern "C" float fn_804572B0(SUnk80457CCC* p)
+{
+    return p->unk28 * (float)p->unk48->v10();
+}
+
+extern "C" float fn_80457310(SUnk80457CCC* p)
+{
+    return p->unk28 * (float)p->unk48->v14();
+}
+
+extern "C" float fn_80457370(SUnk80457CCC* p)
+{
+    return p->unk28 * (float)p->unk48->v18();
+}
+#pragma pop
+
 #pragma auto_inline reset
 
 void* fn_80457C18(void* p)
