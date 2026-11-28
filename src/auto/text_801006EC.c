@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct VObjVt { char pad0[0xC]; void (*f0C)(void*); char pad1[0xF0]; void (*f100)(void*, int); } VObjVt;
+typedef struct VObj { VObjVt* vt; } VObj;
 void fn_80106368(void*);
 void fn_8010D140(void*);
 void fn_801006EC(unsigned char* self)
