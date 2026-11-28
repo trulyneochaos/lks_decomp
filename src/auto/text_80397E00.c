@@ -670,8 +670,8 @@ void OSClearContext(void* context)
 extern void* memset(void*, int, unsigned long);
 extern unsigned long strlen(const char*);
 extern char* strcpy(char*, const char*);
-int fn_8039B9EC(char* buf, unsigned int argc, unsigned int* argv) {
-    int i;
+int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
+    int n;
     unsigned int j;
     char* p;
     unsigned int* q;
@@ -680,18 +680,18 @@ int fn_8039B9EC(char* buf, unsigned int argc, unsigned int* argv) {
         *(unsigned int*)(buf + 8) = 0;
     } else {
         p = buf + 0x2000;
-        i = argc;
-        while (--i >= 0) {
-            char* s = (char*)argv[i];
+        n = argc;
+        while (--argc >= 0) {
+            char* s = (char*)argv[argc];
             p -= strlen(s) + 1;
             strcpy(p, s);
-            argv[i] = (unsigned int)(p - buf);
+            argv[argc] = p - buf;
         }
-        q = (unsigned int*)(buf + (((unsigned int)(p - buf)) & ~3)) - (argc + 1);
-        for (j = 0; j < argc + 1; j++) {
+        q = (unsigned int*)(buf + ((p - buf) & ~3)) - (n + 1);
+        for (j = 0; j < n + 1; j++) {
             q[j] = argv[j];
         }
-        q[-1] = argc;
+        q[-1] = n;
         *(unsigned int*)(buf + 8) = (char*)(q - 1) - buf;
     }
     return 1;
@@ -710,6 +710,7 @@ void fn_8039BEFC(int arg0) {
 void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
 {
     struct RenderModeObj rmode;
+    int format;
 
     rmode.fbWidth = fbWidth;
     rmode.efbHeight = 0x1e0;
@@ -717,40 +718,37 @@ void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
     rmode.viXOrigin = 0x28;
     rmode.viWidth = 0x280;
     rmode.viHeight = xfbHeight;
-    switch (VIGetTvFormat()) {
-    case 0:
-        if (*(unsigned short*)0xCC00206C & 1) {
-            rmode.viTVmode = 2;
-            rmode.viYOrigin = 0;
-            rmode.viXFBWidth = 0;
-        } else {
-            rmode.viTVmode = 0;
-            rmode.viYOrigin = 0;
-            rmode.viXFBWidth = 1;
-        }
-        break;
-    case 1:
-        rmode.viTVmode = 0x14;
+    format = VIGetTvFormat();
+    if (format < 2) {
+        if (format == 0) goto ntsc;
+        if (format > 0) goto pal;
+    } else if (format == 2) {
+        goto ntsc;
+    } else if (format == 5) {
+        goto pal60;
+    }
+    goto configure;
+ntsc:
+    if (*(unsigned short *)0xCC00206C & 1) {
+        rmode.viTVmode = 2;
+        rmode.viYOrigin = 0;
+        rmode.viXFBWidth = 0;
+    } else {
+        rmode.viTVmode = 0;
         rmode.viYOrigin = 0;
         rmode.viXFBWidth = 1;
-        break;
-    case 2:
-        if (*(unsigned short*)0xCC00206C & 1) {
-            rmode.viTVmode = 2;
-            rmode.viYOrigin = 0;
-            rmode.viXFBWidth = 0;
-        } else {
-            rmode.viTVmode = 0;
-            rmode.viYOrigin = 0;
-            rmode.viXFBWidth = 1;
-        }
-        break;
-    case 5:
-        rmode.viTVmode = 4;
-        rmode.viYOrigin = 0x2f;
-        rmode.viXFBWidth = 1;
-        break;
     }
+    goto configure;
+pal60:
+    rmode.viTVmode = 0x14;
+    rmode.viYOrigin = 0;
+    rmode.viXFBWidth = 1;
+    goto configure;
+pal:
+    rmode.viTVmode = 4;
+    rmode.viYOrigin = 0x2f;
+    rmode.viXFBWidth = 1;
+configure:
     fn_803B1E18(&rmode);
     fn_803B24FC(0, 0, 0x280, 0x1e0);
 }
@@ -874,10 +872,12 @@ extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 unsigned int __OSUnmaskInterrupts(unsigned int mask)
 {
-    int enabled = OSDisableInterrupts();
-    unsigned int old = *(unsigned int*)0x800000C4;
-    unsigned int local = *(unsigned int*)0x800000C8;
-    unsigned int changed = mask & (old | local);
+    unsigned int old, local, changed;
+    int enabled;
+    enabled = OSDisableInterrupts();
+    old = *(unsigned int*)0x800000C4;
+    local = *(unsigned int*)0x800000C8;
+    changed = mask & (old | local);
     mask = old & ~mask;
     *(unsigned int*)0x800000C4 = mask;
     mask |= local;
@@ -890,11 +890,23 @@ unsigned int __OSUnmaskInterrupts(unsigned int mask)
 void __OSModuleInit(void)
 {
     unsigned int* low = (unsigned int*)0x80000000;
-    low[0x30cc / 4] = 0;
-    low[0x30c8 / 4] = 0;
-    low[0x30d0 / 4] = 0;
+    low[0x30d0 / 4] = low[0x30c8 / 4] = low[0x30cc / 4] = 0;
 }
 
+extern void OSInitThreadQueue(unsigned int* p);
+#pragma use_lmw_stmw off
+#pragma optimize_for_size off
+void fn_8039F7B0(unsigned int *queue, unsigned int *messages, unsigned int capacity)
+{
+    OSInitThreadQueue(queue);
+    OSInitThreadQueue(queue + 2);
+    queue[4] = (unsigned int)messages;
+    queue[5] = capacity;
+    queue[6] = 0;
+    queue[7] = 0;
+}
+#pragma optimize_for_size reset
+#pragma use_lmw_stmw reset
 unsigned int fn_8039FA84(void)
 {
     return *(unsigned int *)0x80003100;
