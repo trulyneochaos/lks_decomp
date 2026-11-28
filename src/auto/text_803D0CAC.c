@@ -1100,6 +1100,16 @@ int fn_803E33E0(int* ctx, void* buf, unsigned long len) {
     return -0x80;
 }
 
+extern int fn_803E0A40(int, void*, void*, void (*)(int, void*), int*);
+int fn_803E3448(int* ctx, void* b, void* c, int d, int* block)
+{
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    block[1] = d;
+    return nandConvertErrorCode(fn_803E0A40(*ctx, b, c, fn_803E4F90, block));
+}
+
 extern int fn_803E36F0(void* a, void* b, void* c, int* d, int e, int f);
 int fn_803E381C(void* a, void* b, void* c, int d, int* block)
 {
