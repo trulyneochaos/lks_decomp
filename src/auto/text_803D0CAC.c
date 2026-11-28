@@ -8,6 +8,12 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
 extern void *memmove(void *dst, const void *src, unsigned long n);
 extern unsigned short lbl_805526A8[];
+extern unsigned long IPCGetBufferLo(void);
+extern unsigned long IPCGetBufferHi(void);
+extern void IPCSetBufferLo(int);
+extern int iosCreateHeap(void *base, unsigned int size);
+extern int hid_8055727C;
+extern int __ios_Ipc2(void *request, int (*callback)(int, void *));
 extern unsigned char lbl_8050F748[];
 extern unsigned char lbl_8050FC50[];
 extern int fn_803DD608(void);
@@ -727,8 +733,8 @@ extern void TRKEXICallBack(int chan, OSContext* context);
 #pragma global_optimizer off
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char *buffer)
 {
-    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
-    ((void (*)(void))gDBCommTable.unk_0x18)();
+    ((volatile DBCommTable *)&gDBCommTable)->unk_0x0(buffer, TRKEXICallBack);
+    ((void (*)(void))((volatile DBCommTable *)&gDBCommTable)->unk_0x18)();
     return 0;
 }
 #pragma pop
@@ -1497,7 +1503,7 @@ void IPCiProfQueueReq(void *request, int fd)
         }
     }
 }
-
+#pragma optimize_for_size reset
 void fn_803E2C94(void)
 {
     --IpcNumUnIssuedReqs_80558334;
@@ -1506,8 +1512,8 @@ void fn_803E2C94(void)
 void fn_803E2CA4(void* req, int fd)
 {
     int i;
-    --IpcNumPendingReqs_80558330;
-    for (i = 0; i < 32; i++) {
+    IpcNumPendingReqs_80558330 -= 1;
+    for (i = 0; i != 32; i++) {
         if (req == IpcReqPtrArray_8050FE40[i] && IpcFdArray_8050FDC0[i] == fd) {
             IpcReqPtrArray_8050FE40[i] = 0;
             IpcFdArray_8050FDC0[i] = -1;
@@ -1549,6 +1555,33 @@ int fn_803E2FA8(void* a, void* b, void* c, int d, int* block)
     }
     block[1] = d;
     return nandConvertErrorCode(fn_803E2D20(a, b, c, block, 1, 1));
+}
+
+int fn_803E3020(const char* path)
+{
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    {
+        char absPath[64] = {0};
+        nandGenerateAbsPath(absPath, path);
+        if (nandIsPrivatePath(absPath)) {
+            return -102;
+        }
+        return nandConvertErrorCode(fn_803E0090(absPath));
+    }
+}
+
+int fn_803E30D0(const char* path)
+{
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    {
+        char absPath[64] = {0};
+        nandGenerateAbsPath(absPath, path);
+        return nandConvertErrorCode(fn_803E0090(absPath));
+    }
 }
 
 #pragma pop
