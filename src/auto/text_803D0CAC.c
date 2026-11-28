@@ -890,20 +890,20 @@ void fn_803DD204(void *p, int n)
 
 extern void DCInvalidateRange(void *addr, unsigned long len);
 extern void fn_80415B38(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
-extern void fn_803DD558(void);
+extern void fn_803DD558();
 extern void fn_803DD460(void *p, void *buf, int size);
 extern unsigned char lbl_8050F750[];
 extern void fn_803DD50C(void *p);
 void fn_803DD460(void *p, void *buf, int size)
 {
-    unsigned char *s = (unsigned char *)p;
-    *(void **)(s + 0x8) = buf;
-    *(int *)(s + 0xc) = size;
-    *(void **)(s + 0x0) = *(void **)(s + 0x8);
-    *(void **)(s + 0x4) = *(void **)(s + 0x8);
-    *(int *)(s + 0x10) = 0;
-    *(int *)(s + 0x14) = *(int *)(s + 0xc);
-    fn_803DD50C(s + 0x18);
+    volatile unsigned char *s = (volatile unsigned char *)p;
+    *(void * volatile *)(s + 0x8) = buf;
+    *(volatile int *)(s + 0xc) = size;
+    *(void * volatile *)(s + 0x0) = *(void * volatile *)(s + 0x8);
+    *(void * volatile *)(s + 0x4) = *(void * volatile *)(s + 0x8);
+    *(volatile int *)(s + 0x10) = 0;
+    *(volatile int *)(s + 0x14) = *(volatile int *)(s + 0xc);
+    fn_803DD50C((void *)(s + 0x18));
 }
 
 void* fn_803DD4B0(void* p) {
