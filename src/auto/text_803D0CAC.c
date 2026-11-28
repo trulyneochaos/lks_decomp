@@ -1030,28 +1030,45 @@ void fn_803DD840(void* arg)
 void fn_803DDB2C(void)
 {
     volatile unsigned* exi = (volatile unsigned*)0xCD006828;
+    unsigned second;
+    unsigned first;
     __OSMaskInterrupts(0x18000);
-    if ((exi[3] & 1) != 1) {
-        unsigned first;
-        unsigned second;
-        exi[0] = 0;
-        first = 0xB4000000;
-        second = 0xD4000000;
-        exi[0] = (exi[0] & 0x405) | 0xC0;
-        fn_803DD844(&first, 4, 1);
-        if (!(exi[3] & 1)) {
-            fn_803DD844(&second, 4, 1);
-            while (!(exi[3] & 1)) {
-            }
-        }
-        exi[0] &= 0x405;
+    while ((exi[3] & 1) == 1) {
     }
+    exi[0] = 0;
+    first = 0xB4000000;
+    second = 0xD4000000;
+    exi[0] = (exi[0] & 0x405) | 0xC0;
+    fn_803DD844(&first, 4, 1);
+    while (exi[3] & 1) {
+    }
+    fn_803DD844(&second, 4, 1);
+    while (exi[3] & 1) {
+    }
+    exi[0] &= 0x405;
 }
 
 void fn_803DE2D0(void* p);
 void* fn_803DE9FC(void* p) {
     fn_803DE2D0(p);
     return p;
+}
+
+extern void fn_803DC850(void);
+extern void fn_803A02D0(void *);
+extern void fn_803A03AC(void *);
+extern void fn_803DE110(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+unsigned int fn_803DED04(unsigned int base, unsigned int size, unsigned int flags) {
+    unsigned int end = (base + size) & ~3U;
+    unsigned int start = (base + 3) & ~3U;
+    unsigned int *heap = (unsigned int *)start;
+    if (start > end || end - start < 0x48)
+        return 0;
+    fn_803DE110(start, 0x46524d48, start + 0x48, end, flags);
+    heap[0xf] = heap[6];
+    heap[0x10] = heap[7];
+    heap[0x11] = 0;
+    return start;
 }
 
 void fn_803DE2D0(void* p);
@@ -1063,6 +1080,25 @@ void* fn_803DED88(void* p) {
 void* fn_803DEFF0(void* p) {
     fn_803DE2D0(p);
     return p;
+}
+
+extern void *memset(void *, int, unsigned long);
+void *fn_803DF020(unsigned int *pool)
+{
+    void **block;
+    if (pool[14] & 4)
+        fn_803A02D0(pool + 8);
+    block = (void **)pool[15];
+    if (block != 0)
+        pool[15] = (unsigned int)*block;
+    if (pool[14] & 4)
+        fn_803A03AC(pool + 8);
+    if (block != 0) {
+        unsigned int size = pool[16];
+        if (pool[14] & 1)
+            memset(block, 0, size);
+    }
+    return block;
 }
 
 int fn_803DF124(void **args, int alignment)
