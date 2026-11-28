@@ -165,16 +165,14 @@ void fn_80455DF0(void* p, void* a, unsigned int arg)
         v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
     }
 done:
-    if (v == 0xffff) {
-        v = *(unsigned short*)((char*)*(void**)((char*)p + 0x14) + 0x2);
-    }
-    fn_8045604C(p, a, v);
+    fn_8045604C(p, a, v == 0xffff ? *(unsigned short*)((char*)*(void**)((char*)p + 0x14) + 0x2) : v);
 }
 
 int fn_80455EB4(void* p, unsigned int arg)
 {
     unsigned int v;
     void* node;
+    unsigned short inv;
 
     if (arg == *(unsigned short*)((char*)p + 0x18)) {
         v = *(unsigned short*)((char*)p + 0x1a);
@@ -189,7 +187,8 @@ int fn_80455EB4(void* p, unsigned int arg)
         v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
     }
 done:
-    return v != 0xffff;
+    inv = 0xffff;
+    return v != inv;
 }
 
 unsigned char fn_80455F6C(void *self)
