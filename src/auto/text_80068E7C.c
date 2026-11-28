@@ -68,3 +68,11 @@ float fn_80068F94(void* self)
     return *(float*)((unsigned char*)self + 0x98);
 }
 
+void fn_80068F9C(unsigned char *self, unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+{
+    self[0x6c] = r;
+    self[0x6d] = g;
+    self[0x6e] = b;
+    self[0x6f] = a;
+}
+
