@@ -15,3 +15,15 @@ public:
     virtual void v33(int* a, int* b);
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_803178BC(void* p, int i);
+extern "C" int fn_80317904(void* p, int i);
+extern "C" void fn_800E1E3C(Cls_800E1E3C* self, void* p) {
+    int a;
+    int b;
+    a = fn_803178BC(p, 0);
+    b = fn_80317904(p, 0);
+    self->v33(&a, &b);
+}
+#pragma cplusplus reset
