@@ -667,6 +667,36 @@ void OSClearContext(void* context)
         *(void**)0x800000D8 = 0;
 }
 
+extern void* memset(void*, int, unsigned long);
+extern unsigned long strlen(const char*);
+extern char* strcpy(char*, const char*);
+int fn_8039B9EC(char* buf, unsigned int argc, unsigned int* argv) {
+    int i;
+    unsigned int j;
+    char* p;
+    unsigned int* q;
+    memset(buf, 0, 0x2000);
+    if (argc == 0) {
+        *(unsigned int*)(buf + 8) = 0;
+    } else {
+        p = buf + 0x2000;
+        i = argc;
+        while (--i >= 0) {
+            char* s = (char*)argv[i];
+            p -= strlen(s) + 1;
+            strcpy(p, s);
+            argv[i] = (unsigned int)(p - buf);
+        }
+        q = (unsigned int*)(buf + (((unsigned int)(p - buf)) & ~3)) - (argc + 1);
+        for (j = 0; j < argc + 1; j++) {
+            q[j] = argv[j];
+        }
+        q[-1] = argc;
+        *(unsigned int*)(buf + 8) = (char*)(q - 1) - buf;
+    }
+    return 1;
+}
+
 extern int lbl_80557D88;
 void fn_8039BECC(void) {
     lbl_80557D88 = 1;
@@ -732,13 +762,13 @@ unsigned short fn_8039DF6C(void)
 
     if (old != 0xffff)
         return old;
-    if (*(int*)0x800000CC == 0) {
+    switch (*(int*)0x800000CC) {
+    case 0:
         enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
         lbl_805570B0 = enc;
-    } else if (*(int*)0x800000CC < 0) {
-        enc = 0;
-        lbl_805570B0 = enc;
-    } else {
+        break;
+    case 1:
+    default:
         enc = 0;
         lbl_805570B0 = enc;
     }
@@ -813,6 +843,18 @@ int OSEnableInterrupts(void)
     return (msr >> 15) & 1;
 }
 
+int OSRestoreInterrupts(int enabled)
+{
+    unsigned int msr = __mfmsr();
+    unsigned int adjusted;
+    if (enabled)
+        adjusted = msr | 0x8000;
+    else
+        adjusted = msr & ~0x8000u;
+    __mtmsr(adjusted);
+    return (msr >> 15) & 1;
+}
+
 extern void* lbl_804F7210[];
 extern int lbl_80558080;
 extern void (**InterruptHandlerTable_80557DB0)(short, void*);
@@ -826,6 +868,36 @@ void (*__OSSetInterruptHandler(short interrupt, void (*handler)(short, void*)))(
 void (*fn_8039F074(int interrupt))(short, void*)
 {
     return InterruptHandlerTable_80557DB0[interrupt];
+}
+
+extern unsigned int SetInterruptMask(unsigned int, unsigned int);
+extern unsigned int SetInterruptMask(unsigned int, unsigned int);
+unsigned int __OSUnmaskInterrupts(unsigned int mask)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned int old = *(unsigned int*)0x800000C4;
+    unsigned int local = *(unsigned int*)0x800000C8;
+    unsigned int changed = mask & (old | local);
+    mask = old & ~mask;
+    *(unsigned int*)0x800000C4 = mask;
+    mask |= local;
+    while (changed)
+        changed = SetInterruptMask(changed, mask);
+    OSRestoreInterrupts(enabled);
+    return old;
+}
+
+void __OSModuleInit(void)
+{
+    unsigned int* low = (unsigned int*)0x80000000;
+    low[0x30cc / 4] = 0;
+    low[0x30c8 / 4] = 0;
+    low[0x30d0 / 4] = 0;
+}
+
+unsigned int fn_8039FA84(void)
+{
+    return *(unsigned int *)0x80003100;
 }
 
 #pragma pop
@@ -859,6 +931,39 @@ extern unsigned long IpcBufferLo_805570C8;
 unsigned long fn_803A395C(void)
 {
     return IpcBufferLo_805570C8;
+}
+
+typedef int (*ResetCb)(void);
+extern ResetCb ResetCallback_80557E04;
+extern int StmEhRegistered_80557DF8;
+extern int StmEhDesc_80557DF4;
+extern unsigned char StmEhInBuf_804F1B00[];
+extern unsigned char StmEhOutBuf_804F1B20[];
+extern int __OSDefaultResetCallback(void);
+extern void __OSStateEventHandler(int, void*);
+extern int IOS_IoctlAsync(int, int, void*, unsigned, void*, unsigned, void*, void*);
+ResetCb fn_803A397C(ResetCb callback) {
+    int enabled = OSDisableInterrupts();
+    ResetCb prev = ResetCallback_80557E04;
+    if (callback == 0) {
+        callback = __OSDefaultResetCallback;
+    }
+    ResetCallback_80557E04 = callback;
+    if (StmEhRegistered_80557DF8 == 0) {
+        int e2 = OSDisableInterrupts();
+        if (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void*)__OSStateEventHandler, 0) == 0) {
+            StmEhRegistered_80557DF8 = 1;
+            OSRestoreInterrupts(e2);
+        } else {
+            StmEhRegistered_80557DF8 = 0;
+            OSRestoreInterrupts(e2);
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    if (prev == __OSDefaultResetCallback) {
+        return 0;
+    }
+    return prev;
 }
 
 extern void fn_803ACCEC(void);
@@ -987,7 +1092,7 @@ void* fn_803B5808(int i)
 void fn_803B58C8(void)
 {
     int i;
-    lbl_80558080 = 0;
+    *(volatile int*)&lbl_80558080 = 0;
     for (i = 0; i < 32; i++) {
         lbl_804F7210[i] = 0;
         lbl_804F7190[i] = 0;
