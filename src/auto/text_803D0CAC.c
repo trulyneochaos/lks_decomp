@@ -1795,6 +1795,22 @@ int fn_803E3894(void* a, void* b, void* c, int d, int* block)
     return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 1));
 }
 
+void fn_803E3988(int, void*);
+extern int fn_803E07FC(int, void*);
+int fn_803E3A00(int* file, unsigned int* length)
+{
+    unsigned int status[8] __attribute__((aligned(32)));
+    int result;
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    result = fn_803E07FC(*file, status);
+    if (result == 0 && length != 0) {
+        *length = status[0];
+    }
+    return nandConvertErrorCode(result);
+}
+
 extern int fn_803E3B68(void*, void*, void**, int, int);
 #pragma push
 #pragma optimize_for_size on
@@ -1802,6 +1818,13 @@ int fn_803E3D30(void* path, void* status)
 {
     if (nandIsInitialized())
         return nandConvertErrorCode(fn_803E3B68(path, status, 0, 0, 0));
+    return -128;
+}
+
+int fn_803E3D94(void* path, void* status)
+{
+    if (nandIsInitialized())
+        return nandConvertErrorCode(fn_803E3B68(path, status, 0, 0, 1));
     return -128;
 }
 
