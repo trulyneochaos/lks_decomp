@@ -672,28 +672,29 @@ extern void* memset(void*, int, unsigned long);
 extern unsigned long strlen(const char*);
 extern char* strcpy(char*, const char*);
 int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
-    int n;
-    unsigned int j;
-    char* p;
     unsigned int* q;
+    char* p;
+    unsigned int j;
+    int n;
     memset(buf, 0, 0x2000);
     if (argc == 0) {
         *(unsigned int*)(buf + 8) = 0;
     } else {
-        p = buf + 0x2000;
         n = argc;
+        p = buf + 0x2000;
         while (--argc >= 0) {
             char* s = (char*)argv[argc];
             p -= strlen(s) + 1;
             strcpy(p, s);
             argv[argc] = p - buf;
         }
-        q = (unsigned int*)(buf + ((p - buf) & ~3)) - (n + 1);
+        q = (unsigned int*)(buf + ((p - buf) & ~3));
+        q -= n + 1;
         for (j = 0; j < n + 1; j++) {
             q[j] = argv[j];
         }
         q[-1] = n;
-        *(unsigned int*)(buf + 8) = (char*)(q - 1) - buf;
+        *(unsigned int*)(buf + 8) = (char*)q - 4 - buf;
     }
     return 1;
 }
@@ -767,9 +768,9 @@ unsigned short fn_8039DF6C(void)
         lbl_805570B0 = enc;
         break;
     case 1:
-    case 2:
-    case 3:
+        goto default_encoding;
     default:
+    default_encoding:
         enc = 0;
         lbl_805570B0 = enc;
     }
@@ -797,7 +798,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
     }
     if (encode <= 5) {
         lbl_805570B0 = encode;
-        if (encode >= 3)
+        if (encode >= 3 && encode != 6)
             lbl_80557D90 = fn_8039E564;
     }
     return old;
@@ -870,6 +871,24 @@ void (*fn_8039F074(int interrupt))(short, void*)
     return InterruptHandlerTable_80557DB0[interrupt];
 }
 
+#pragma optimize_for_size off
+unsigned int __OSMaskInterrupts(unsigned int mask)
+{
+    register unsigned int old;
+    unsigned int local, changed;
+    int enabled;
+    enabled = OSDisableInterrupts();
+    old = *(unsigned int*)0x800000C4;
+    local = *(unsigned int*)0x800000C8;
+    changed = mask & ~(old | local);
+    mask |= old;
+    *(unsigned int*)0x800000C4 = mask;
+    mask |= local;
+    while (changed)
+        changed = SetInterruptMask(changed, mask);
+    OSRestoreInterrupts(enabled);
+    return old;
+}
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 #pragma optimize_for_size off
@@ -877,11 +896,12 @@ unsigned int __OSUnmaskInterrupts(unsigned int requested)
 {
     unsigned int mask = requested;
     int enabled;
-    unsigned int old, local, changed;
+    unsigned int old, local, changed, combined;
     enabled = OSDisableInterrupts();
     old = *(unsigned int*)0x800000C4;
     local = *(unsigned int*)0x800000C8;
-    changed = mask & (old | local);
+    combined = old | local;
+    changed = mask & combined;
     mask = old & ~mask;
     *(unsigned int*)0x800000C4 = mask;
     mask |= local;
@@ -921,6 +941,11 @@ unsigned int fn_8039FA84(void)
 unsigned int OSGetPhysicalMem2Size(void)
 {
     return *(unsigned int *)0x80003118;
+}
+
+extern unsigned int __OSMaskInterrupts(unsigned int);
+unsigned int OSGetConsoleSimulatedMem1Size(void) {
+    return *(volatile unsigned int *)0x80003104;
 }
 
 #pragma pop
@@ -966,21 +991,23 @@ extern int __OSDefaultResetCallback(void);
 extern void __OSStateEventHandler(int, void*);
 extern int IOS_IoctlAsync(int, int, void*, unsigned, void*, unsigned, void*, void*);
 ResetCb fn_803A397C(ResetCb callback) {
-    int enabled = OSDisableInterrupts();
-    ResetCb prev = ResetCallback_80557E04;
-    if (callback == 0) {
-        callback = __OSDefaultResetCallback;
+    ResetCb prev;
+    int enabled;
+    enabled = OSDisableInterrupts();
+    prev = ResetCallback_80557E04;
+    if (callback != 0) {
+        *(volatile ResetCb*)&ResetCallback_80557E04 = callback;
+    } else {
+        *(volatile ResetCb*)&ResetCallback_80557E04 = __OSDefaultResetCallback;
     }
-    ResetCallback_80557E04 = callback;
     if (StmEhRegistered_80557DF8 == 0) {
         int e2 = OSDisableInterrupts();
         if (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void*)__OSStateEventHandler, 0) == 0) {
-            StmEhRegistered_80557DF8 = 1;
-            OSRestoreInterrupts(e2);
+            *(volatile int*)&StmEhRegistered_80557DF8 = 1;
         } else {
-            StmEhRegistered_80557DF8 = 0;
-            OSRestoreInterrupts(e2);
+            *(volatile int*)&StmEhRegistered_80557DF8 = 0;
         }
+        OSRestoreInterrupts(e2);
     }
     OSRestoreInterrupts(enabled);
     if (prev == __OSDefaultResetCallback) {
