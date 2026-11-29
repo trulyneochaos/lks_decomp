@@ -2,8 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct S8016557C {
     int a, b;
-    short c, d;
+    unsigned short c, d;
     float e, f;
-    short g, h;
+    unsigned short g, h;
     int i;
 } S8016557C;
+
+void fn_8016557C(S8016557C* dst, S8016557C* src) {
+    *dst = *src;
+}
