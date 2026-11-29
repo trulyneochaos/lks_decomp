@@ -20,7 +20,16 @@ struct Struct80150294 {
     Object80150294 *obj;
     char pad8[0x39];
     char buf[0x20];
-    char flag;
+    unsigned char flag;
 };
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80150294(Struct80150294 *p) {
+    if (p->flag) {
+        p->obj->s7C(p->buf, 0x11);
+        p->flag = 0;
+    }
+}
 #pragma cplusplus reset
