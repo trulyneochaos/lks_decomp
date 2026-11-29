@@ -15,13 +15,13 @@ struct Da184Object {
 #pragma cplusplus reset
 extern int fn_801813B0(void *, float *);
 extern void **lbl_80557778;
-int fn_801DA184(void *input)
+#pragma cplusplus on
+extern "C" int fn_801DA184(void *input)
 {
     float values[3];
-    void **object;
 
     fn_801813B0(input, values);
-    object = ((void *** )*lbl_80557778)[4];
-    ((void (**)(void *, float *))*object)[9](object, values);
+    ((Da184Object **)*lbl_80557778)[4]->v24(values);
     return 1;
 }
+#pragma cplusplus reset
