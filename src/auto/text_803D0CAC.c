@@ -2097,6 +2097,13 @@ int nandIsPrivatePath(const char* path)
     return fn_803CE6C8(path, lbl_804C8A90, 8) == 0;
 }
 
+extern const char lbl_804C8A9C[];
+extern int s_libState_80558338;
+int nandIsInitialized(void)
+{
+    return s_libState_80558338 == 2;
+}
+
 #pragma pop
 
 #pragma pop
