@@ -22,6 +22,6 @@ public:
 
 extern "C" int fn_80119B7C(V754 *o)
 {
-    if (o->v52() > 0 && o->f754 == 0) return 1;
+    if (o->v51() > 0 && o->f754 == 0) return 1;
     return 0;
 }
