@@ -1004,7 +1004,6 @@ void fn_803A0474(char *thread)
     }
 }
 
-extern unsigned int fn_803A1F1C(void);
 extern unsigned int lbl_80557D78;
 extern void fn_8039CE7C(int, unsigned int, int *);
 void fn_803A059C(unsigned int offset, int arg)
