@@ -17,6 +17,10 @@ extern float lbl_804613D0[];
 void fn_80093AC0(void) {
 }
 
+unsigned char fn_80093AC4(unsigned char *p) {
+    return (p + p[0x160c] * 0xc)[0x15f4];
+}
+
 void fn_80093AD8(void) {
 }
 
