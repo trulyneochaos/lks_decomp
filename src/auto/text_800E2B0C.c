@@ -12,3 +12,8 @@ void fn_800E2B0C(void) {
 void fn_800E2B10(void) {
     fn_8007A938();
 }
+
+void fn_800E2B14(void) {
+    fn_8007AACC();
+}
+
