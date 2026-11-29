@@ -6,3 +6,9 @@ void fn_8021F2C4(char *p)
 {
     fn_800F2B60(p + 4);
 }
+
+int fn_8021F2CC(char *p)
+{
+    return *(int *)(p + 0x44) == 2;
+}
+
