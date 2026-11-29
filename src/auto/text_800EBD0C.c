@@ -12,3 +12,9 @@ public:
     virtual int v98();
 };
 extern "C" void fn_80122888(char*, int);
+
+extern "C" void fn_800EBD0C(VObj800EBD0C* p, int a) {
+    if (p->v98() != 0) {
+        fn_80122888((char*)p + 0x2c, a);
+    }
+}
