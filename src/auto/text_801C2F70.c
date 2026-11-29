@@ -12,6 +12,6 @@ void fn_801C2F70(unsigned char *self)
         if (data != 0)
             memset(data, 0, *(unsigned short *)(self + 8));
         *(unsigned short *)(self + 10) = 0;
-        *(float *)(self + 12) = 0.0f;
+        *(float *)(self + 12) = lbl_8055BAE0;
     }
 }
