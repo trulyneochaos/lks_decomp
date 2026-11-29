@@ -10,3 +10,6 @@ int fn_8023C918(void)
 {
     return 0x0;
 }
+
+void fn_8023C920(void) {}
+
