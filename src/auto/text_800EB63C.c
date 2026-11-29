@@ -43,6 +43,9 @@ void fn_800EB674(void) {
 void fn_800EB678(void) {
 }
 
+void fn_800EB67C(void) {
+}
+
 int fn_800EB680(void)
 {
     return 0x0;
