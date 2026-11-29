@@ -23,6 +23,31 @@ public:
 };
 extern const float lbl_80558B10;
 
+extern "C" void fn_800862A4(CItem* self)
+{
+    if (self->unk18 == 0) {
+        return;
+    }
+    self->unk18->v8();
+}
+
+extern "C" float fn_800862C8(CItem* self)
+{
+    if (self->unk18 != 0) {
+        return self->unk18->v9();
+    }
+    return lbl_80558B10;
+}
+
 extern "C" void fn_800862F0(void)
 {
 }
+
+extern "C" CVt* fn_800862F4(CItem* self)
+{
+    if (self->unk10 == 0) {
+        return self->unk18;
+    }
+    return 0;
+}
+
