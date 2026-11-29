@@ -2191,18 +2191,34 @@ int fn_803E4EC0(char* path)
 }
 
 extern char s_homeDir_8050FEC0[];
+#pragma push
+#pragma opt_branch off
 int fn_803E4F3C(char* path)
 {
-    if (!nandIsInitialized())
+    int initialized;
+    if (s_libState_80558338 == 2)
+        initialized = 1;
+    else
+        initialized = 0;
+    if (!initialized)
         return -128;
     strcpy(path, s_homeDir_8050FEC0);
     return 0;
 }
-
+#pragma pop
 void fn_803E4F90(int result, void* block)
 {
     result = nandConvertErrorCode(result);
     (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
+extern int fn_803E4FCC(void*, void*, int*, int, int);
+int fn_803E52A0(void* path, void* type, int callback, int* block)
+{
+    if (s_libState_80558338 != 2)
+        return -128;
+    block[1] = callback;
+    return nandConvertErrorCode(fn_803E4FCC(path, type, block, 1, 1));
 }
 
 #pragma pop
