@@ -12,15 +12,19 @@ class Event80107E80 {
     unsigned int storage[0xb0 / sizeof(unsigned int)];
 
 public:
-    Event80107E80() { fn_80107B30(this); }
+    Event80107E80(void *arg)
+    {
+        fn_80107B30(this);
+        fn_801070E8(this, arg);
+    }
+
     ~Event80107E80() { dtor_80068304(this, 0); }
 };
 
 extern "C" void fn_80107E80(void *self, void *arg)
 {
-    Event80107E80 event;
+    Event80107E80 event(arg);
 
-    fn_801070E8(&event, arg);
     fn_80107BDC(fn_8008B3B8(), &event);
 }
 #pragma cplusplus reset
