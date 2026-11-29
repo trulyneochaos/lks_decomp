@@ -4,3 +4,8 @@
 int fn_8019EE3C(int* p) {
     return p[1];
 }
+
+void fn_8019EE44(void)
+{
+}
+
