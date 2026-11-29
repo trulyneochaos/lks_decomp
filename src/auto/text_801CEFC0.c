@@ -4,11 +4,11 @@ struct G801CEFC0 { int a; float *p; };
 extern struct G801CEFC0 lbl_8055797C;
 void fn_801813B0();
 
-int fn_801CEFC0(void)
+int fn_801CEFC0(void *self)
 {
     float v[3];
     float *p;
-    fn_801813B0(v);
+    fn_801813B0(self, v);
     p = lbl_8055797C.p;
     p[0x1b4 / 4] = v[0];
     p[0x1b8 / 4] = v[1];
