@@ -1390,6 +1390,7 @@ void IPCInit(void)
         lbl_80558308 = 1;
     }
 }
+#pragma dont_inline reset
 
 void fn_803E0C48(void)
 {
