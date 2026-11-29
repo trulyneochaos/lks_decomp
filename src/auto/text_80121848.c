@@ -12,6 +12,6 @@ public:
     virtual int v22();
     char pad[0x284];
     int f288;
-    char pad2[0x680 - 0x28c - 4];
+    char pad2[0x680 - 0x28c];
     unsigned char f680;
 };
