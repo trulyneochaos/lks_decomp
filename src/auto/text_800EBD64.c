@@ -39,3 +39,7 @@ int fn_800EBDE8(void* object) {
     return fn_80122974((char*)object + 0x2C);
 }
 
+float fn_800EBDF0(char *object) {
+    return *(float *)(object + 0x21c);
+}
+
