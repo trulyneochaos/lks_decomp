@@ -46,8 +46,16 @@ static float arg_float(FArg* s)
     if (s->kind == 1) {
         value = s->val;
     } else {
-        ArgNames names = *(const ArgNames*)lbl_80473A48;
+        ArgNames names;
         char message[64];
+        const char* t1 = lbl_80473A48[1];
+        const char* t0 = lbl_80473A48[0];
+        const char* t2 = lbl_80473A48[2];
+        const char* t3 = lbl_80473A48[3];
+        names.n[0] = t0;
+        names.n[1] = t1;
+        names.n[2] = t2;
+        names.n[3] = t3;
         sprintf(message, lbl_8049D6D8, names.n[s->kind]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, message);
@@ -56,4 +64,45 @@ static float arg_float(FArg* s)
         value = lbl_8055C00C;
     }
     return value;
+}
+
+int fn_802012A4(Params* self, int count)
+{
+    typedef struct { float x, y, z; } V3;
+    V3 v;
+    V3 c1;
+    V3 c2;
+    unsigned int value;
+    unsigned short r;
+    float f0, f1, f2, f3;
+    int cond;
+    if (count < 5) {
+        OSReport(lbl_80473AA8 + 0x148);
+        return 0;
+    }
+    value = (unsigned short)arg_int(&self->kind0);
+    f0 = arg_float(&self->a[0]);
+    f1 = arg_float(&self->a[1]);
+    f2 = arg_float(&self->a[2]);
+    v.x = f0;
+    v.y = f1;
+    v.z = f2;
+    if (count == 5) {
+        c1 = v;
+        fn_800ED600();
+        r = fn_800EF680(lbl_8055C00C, value, &c1);
+    } else {
+        f3 = arg_float(&self->a[3]);
+        c2 = v;
+        fn_800ED600();
+        r = fn_800EF680(f3, value, &c2);
+    }
+    cond = 0;
+    if (self->type == 3 && self->ptr != 0)
+        cond = 1;
+    if (cond) {
+        if (self->ptr[0] == 0)
+            self->ptr[1] = r;
+    }
+    return 1;
 }
