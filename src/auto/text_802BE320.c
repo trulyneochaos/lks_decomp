@@ -10,6 +10,6 @@ void fn_802BE320(void **object, void *owner)
     object[1] = 0;
     object[2] = 0;
     object[3] = 0;
-    offset[2] = offset[1] = offset[0] = 0.0f;
+    offset[2] = offset[1] = offset[0] = lbl_8055D940;
     fn_8004BDB4(object + 4, offset);
 }
