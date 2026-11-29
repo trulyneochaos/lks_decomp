@@ -7,11 +7,12 @@ void fn_80100CF8(void*);
 void fn_8010014C(void*);
 void fn_800FDD60(void* p)
 {
-    unsigned int i;
-    char* e = *(char**)((char*)p + 4);
     unsigned int n = *(unsigned int*)((char*)p + 8);
-    for (i = 0; i < n; i++) {
+    char* e = *(char**)((char*)p + 4);
+    unsigned int i = 0;
+    while (i < n) {
         fn_80100CF8(e);
+        i++;
         e += 0xa54;
     }
     fn_8010014C(p);
