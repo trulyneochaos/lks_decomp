@@ -198,6 +198,10 @@ void fn_80443208(int *p)
     p[0] = -1;
 }
 
+void fn_80443214(void)
+{
+}
+
 int fn_80443268(void)
 {
     return 0xFF;
