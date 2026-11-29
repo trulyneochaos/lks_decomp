@@ -14,8 +14,8 @@ decompilati.onl progress badges
 See https://decompilati.onl/docs for documentation.
 -->
 
-[Code Progress]: https://decompilati.onl/trulyneochaos/lks_decomp.svg?mode=shield&measure=code&label=Code
-[Data Progress]: https://decompilati.onl/trulyneochaos/lks_decomp.svg?mode=shield&measure=data&label=Data
+[![Decompiled](https://decompilati.onl/badge/little-king-s-story.svg)](https://decompilati.onl/projects/little-king-s-story)
+[![Matching](https://decompilati.onl/badge/little-king-s-story/matching.svg)](https://decompilati.onl/projects/little-king-s-story)
 [progress]: https://decompilati.onl/trulyneochaos/lks_decomp
 
 <!--
