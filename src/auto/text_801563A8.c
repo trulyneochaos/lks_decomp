@@ -6,10 +6,4 @@ int fn_801563A8(char *self, void ***o) {
     f(o, self + 4);
     return 1;
 }
-typedef struct VObj VObj;
-struct VObj {
-    struct {
-        char pad[0x44];
-        void (*fn)(VObj *, void *);
-    } *vtbl;
-};
+
