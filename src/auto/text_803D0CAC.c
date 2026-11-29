@@ -1497,25 +1497,6 @@ int fn_803E11AC(void)
 }
 
 #pragma auto_inline off
-static inline int iosAllocReq_inl(unsigned int *volatile *out, void *fd, int (*callback)(int, void *), void *context)
-{
-    if (!out) {
-        return -4;
-    } else {
-        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        *out = packet;
-        if (!packet) {
-            return -22;
-        }
-        packet[8] = (unsigned int)callback;
-        (*out)[9] = (unsigned int)context;
-        (*out)[10] = 0;
-        packet[0] = 2;
-        packet[2] = (unsigned int)fd;
-    }
-    return 0;
-}
-
 int fn_803E1698(void *fd, int (*callback)(int, void *), void *context)
 {
     unsigned int *request;
@@ -1828,6 +1809,17 @@ int fn_803E3D94(void* path, void* status)
         return nandConvertErrorCode(fn_803E3B68(path, status, 0, 0, 1));
     return -128;
 }
+
+int fn_803E3DF8(void* path, void* status, void* callback, void** block)
+{
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    block[1] = callback;
+    block[5] = status;
+    return nandConvertErrorCode(fn_803E3B68(path, status, block, 1, 1));
+}
+#pragma pop
 
 void fn_803E3E7C(int* arg0, int arg1) {
     *arg0 = arg1;
