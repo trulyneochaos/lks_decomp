@@ -23,3 +23,5 @@ void* fn_8015DFD8(char* p) {
     return p + 0x1af4;
 }
 
+char* fn_8015DFE0(char* p) { return p + 0x3f48; }
+
