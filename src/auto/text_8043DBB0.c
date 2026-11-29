@@ -238,6 +238,10 @@ void fn_80443240(void *self, int id, unsigned char value)
     ((void (**)(void *, int, unsigned char))(*(void **)self))[14](self, id, value);
 }
 
+void fn_80443264(void)
+{
+}
+
 int fn_80443268(void)
 {
     return 0xFF;
