@@ -13,4 +13,4 @@ void *fn_8016D104(char *p, unsigned int i)
     }
     return 0;
 }
-typedef struct Obj16D { char pad[0x408]; short arr[0x40]; } Obj16D;
+
