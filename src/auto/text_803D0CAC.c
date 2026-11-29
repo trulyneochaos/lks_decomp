@@ -1377,6 +1377,7 @@ extern unsigned char lbl_80558308;
 extern unsigned long lbl_80558318, lbl_80558314, lbl_80558310, lbl_8055830C;
 extern unsigned long fn_803A3954(void);
 extern unsigned long fn_803A395C(void);
+#pragma dont_inline on
 void IPCInit(void)
 {
     if (!lbl_80558308) {
