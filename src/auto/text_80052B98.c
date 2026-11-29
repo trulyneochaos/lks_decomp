@@ -8,5 +8,5 @@ float fn_80052B98(const void *value)
     if (*(const int *)value == 3) {
         return *(const float *)((const char *)value + 4);
     }
-    return 0.0f;
+    return lbl_805586A8;
 }
