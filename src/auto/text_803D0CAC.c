@@ -2136,7 +2136,7 @@ int fn_803E4688(const char *path)
 
 extern const char lbl_804C8A9C[];
 extern int s_libState_80558338;
-int nandIsInitialized(void)
+__declspec(noinline) int nandIsInitialized(void)
 {
     return s_libState_80558338 == 2;
 }
@@ -2232,6 +2232,34 @@ void fn_803E52E8(int result, void* block)
     }
     result = nandConvertErrorCode(result);
     (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
+extern int fn_803E0238(char*, void*, void*);
+int fn_803E5448(const char* path, void* a, void* b)
+{
+    if (!nandIsInitialized())
+        return -128;
+    else {
+        unsigned int absPath[16];
+        absPath[0] = 0;
+        absPath[1] = 0;
+        absPath[2] = 0;
+        absPath[3] = 0;
+        absPath[4] = 0;
+        absPath[5] = 0;
+        absPath[6] = 0;
+        absPath[7] = 0;
+        absPath[8] = 0;
+        absPath[9] = 0;
+        absPath[10] = 0;
+        absPath[11] = 0;
+        absPath[12] = 0;
+        absPath[13] = 0;
+        absPath[14] = 0;
+        absPath[15] = 0;
+        nandGenerateAbsPath((char*)absPath, path);
+        return nandConvertErrorCode(fn_803E0238((char*)absPath, a, b));
+    }
 }
 
 #pragma pop
