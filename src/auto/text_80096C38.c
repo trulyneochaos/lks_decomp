@@ -3,3 +3,7 @@
 
 void fn_80096C38(void) {
 }
+
+void fn_80096C3C(void) {
+}
+
