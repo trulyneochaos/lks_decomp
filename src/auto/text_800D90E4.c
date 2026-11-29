@@ -15,3 +15,11 @@ public:
 };
 
 extern "C" void fn_800728E4(void *, int, int, int);
+
+extern "C" void fn_800D90E4(char *p, Action800D90E4 *action, int id)
+{
+    int value;
+    *(Action800D90E4 **)(p + 0x48) = action;
+    value = action->v1(id);
+    fn_800728E4(p + 0x24, value, id, 1);
+}
