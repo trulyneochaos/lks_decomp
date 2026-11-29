@@ -2,23 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
-class Returned {
-public:
-    unsigned char pad[0xe];
-    bool unk_0xE;
-};
-
-class Dispatch {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual Returned* v20(int);
-    virtual Returned* v24(int);
-};
+#include "../src/auto/dispatch_8038846C.h"
 
 #pragma cplusplus on
 extern "C" void fn_8038846C(Dispatch* self, int a, int b)
