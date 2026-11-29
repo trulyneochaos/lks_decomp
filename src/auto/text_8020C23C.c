@@ -36,6 +36,23 @@ void* fn_8020C2AC(void* self)
     return 0;
 }
 
+void* fn_8020C2C8(void* self, unsigned int id)
+{
+    unsigned int off;
+    char* e;
+    char* p = *(char**)((char*)self + 0x40);
+    unsigned int i;
+    if (p != 0) {
+        for (i = 0, off = 0; i < *(unsigned int*)p; i++, off += 0x60) {
+            e = p + off;
+            if (id == *(unsigned int*)(e + 0x44)) {
+                return e + 0x10;
+            }
+        }
+    }
+    return 0;
+}
+
 int fn_8020C310(void* self)
 {
     return *(int*)((char*)self + 0x48);
