@@ -3,3 +3,9 @@
 extern int sprintf(char *, const char *, ...);
 extern char lbl_804DE320[];
 extern char lbl_80467A00[];
+
+char *fn_80153218(void)
+{
+    sprintf(lbl_804DE320, lbl_80467A00);
+    return lbl_804DE320;
+}
