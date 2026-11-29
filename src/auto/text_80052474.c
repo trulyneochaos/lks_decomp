@@ -10,5 +10,4 @@ void fn_80052474(void *a, float *v) {
     t[1] = z;
     fn_800524A8(a, t);
 }
-typedef struct { float x, y, z; } Vec3_;
-typedef struct { float x, z; } Vec2_;
+
