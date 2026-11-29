@@ -4,3 +4,6 @@
 void fn_802B224C(unsigned char* p, float v) {
     *(float*)(p + 0x18) = v;
 }
+
+void fn_802B2254(char *p, float f) { *(float *)(p + 0x128) = f; }
+
