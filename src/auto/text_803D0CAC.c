@@ -1483,9 +1483,10 @@ int IPCCltInit(void)
 
 int fn_803E11AC(void)
 {
+    unsigned long end;
     int result = 0;
     unsigned long lo = IPCGetBufferLo();
-    unsigned long end = lo + 0x800;
+    end = lo + 0x800;
     if (end > IPCGetBufferHi()) {
         result = -22;
     } else {
