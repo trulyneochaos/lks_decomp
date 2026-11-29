@@ -11,6 +11,13 @@ typedef struct Unk8004B4C4 {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8014D178(void *);
+#pragma optimize tailrecursion on
+extern void fn_8014D16C(void *, int);
+void fn_8004F63C(Unk8004B4C4 *self, short value)
+{
+    fn_8014D16C(self->unk_10, value);
+}
+
 int fn_8004F648(Unk8004B4C4 *self)
 {
     return fn_8014D178(self->unk_10);
