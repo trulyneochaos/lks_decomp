@@ -8,7 +8,7 @@ extern const float lbl_80559CB0;
 void fn_800DC180(char *self)
 {
     if (fn_801CBBC4() != 0) {
-        fn_801CC1C0(fn_801CBBC4(), 0.0f, 0.0f, *(int *)(self + 0x2c));
+        fn_801CC1C0(fn_801CBBC4(), lbl_80559CB0, lbl_80559CB0, *(int *)(self + 0x2c));
     }
     fn_80156FA4(self);
 }
