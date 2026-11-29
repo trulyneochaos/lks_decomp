@@ -35,5 +35,10 @@ void fn_800E3B4C(Unk800E3B08 *obj)
     obj->unk_0x4 = 0;
 }
 
+int fn_800E3B58(const Unk800E3B08 *obj)
+{
+    return obj->unk_0x8 > 0;
+}
+
 #pragma optimize_for_size reset
 
