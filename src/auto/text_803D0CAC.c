@@ -308,9 +308,9 @@ void SetExiInterruptMask(int chan, EXIControl *exi) {
     return;
 
 higher:
-    if (chan >= 3)
-        return;
-    goto channel2;
+    if (chan < 3)
+        goto channel2;
+    return;
 
 channel0:
     if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
@@ -1674,6 +1674,7 @@ int fn_803E3020(const char* path)
 }
 
 typedef struct { unsigned int w[16]; } NandAbsPath;
+#pragma always_inline on
 static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
 {
     int result = 0;
@@ -1780,32 +1781,37 @@ int fn_803E3448(int* ctx, void* b, void* c, int d, int* block)
 extern int fn_803E0168(char *, void (*)(int, void *), void *);
 int fn_803E34C0(int *ctx, int offset, int whence)
 {
-    int mode = -1;
-    int fd;
-    if (!nandIsInitialized()) {
+    int fd, mode;
+    if (!nandIsInitialized())
         return -128;
-    }
     fd = *ctx;
-    switch (whence) {
-    case 0: mode = 0; break;
-    case 1: mode = 1; break;
-    case 2: mode = 2; break;
+    mode = -1;
+    if (whence == 1) {
+        mode = 1;
+    } else if (whence < 1) {
+        if (whence >= 0)
+            mode = 0;
+    } else if (whence < 3) {
+        mode = 2;
     }
     return nandConvertErrorCode(((int (*)(int, int, int))fn_803E08CC)(fd, offset, mode));
 }
 
-int fn_803E3560(int *ctx, void *offset, int whence, void (*callback)(int, void *), void **block)
+int fn_803E3560(int *ctx, void *offset, int whence, int callback, int *block)
 {
     int fd, mode;
     if (!nandIsInitialized())
         return -128;
-    ((void (**)(int, void *))block)[1] = callback;
+    block[1] = callback;
     mode = -1;
     fd = *ctx;
-    switch (whence) {
-    case 0: mode = 0; break;
-    case 1: mode = 1; break;
-    case 2: mode = 2; break;
+    if (whence == 1) {
+        mode = 1;
+    } else if (whence < 1) {
+        if (whence >= 0)
+            mode = 0;
+    } else if (whence < 3) {
+        mode = 2;
     }
     return nandConvertErrorCode(fn_803E08D0(fd, offset, mode, fn_803E4F90, block));
 }
@@ -1869,8 +1875,10 @@ int fn_803E3A00(int* file, unsigned int* length)
         return -0x80;
     }
     result = fn_803E07FC(*file, status);
-    if (result == 0 && length != 0) {
-        *length = status[0];
+    if (result == 0) {
+        if (length != 0) {
+            *length = status[0];
+        }
     }
     return nandConvertErrorCode(result);
 }
@@ -1914,6 +1922,7 @@ void fn_803E3ADC(unsigned int perm, unsigned int *owner, unsigned int *group, un
         *other |= 2;
 }
 
+#pragma inline_depth 0
 void fn_803E3CBC(int result, void *block)
 {
     if (result == 0) {
@@ -1925,7 +1934,7 @@ void fn_803E3CBC(int result, void *block)
     result = nandConvertErrorCode(result);
     (*(void (**)(int, void *))((char *)block + 4))(result, block);
 }
-
+#pragma inline_depth reset
 extern int fn_803E3B68(void*, void*, void**, int, int);
 #pragma push
 #pragma optimize_for_size on
@@ -1976,9 +1985,8 @@ int fn_803E3FA0(const char* path, int* info, unsigned char accType)
     }
     result = nandOpen(path, accType, 0, 0, 0);
     if (result >= 0) {
-        unsigned char mark = 1;
+        ((unsigned char*)info)[0x8a] = 1;
         *info = result;
-        ((unsigned char*)info)[0x8a] = mark;
         return 0;
     }
     return nandConvertErrorCode(result);
