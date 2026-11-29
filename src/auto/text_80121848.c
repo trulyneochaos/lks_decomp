@@ -15,3 +15,13 @@ public:
     char pad2[0x680 - 0x28c];
     unsigned char f680;
 };
+
+extern "C" unsigned char fn_80121848(Obj *o) {
+    unsigned char r = o->f680;
+    if (o->f288 == 0) {
+        r = 0;
+    } else if (o->v22() <= 0) {
+        r = 0;
+    }
+    return r;
+}
