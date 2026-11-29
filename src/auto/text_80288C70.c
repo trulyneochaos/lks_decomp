@@ -12,4 +12,4 @@ void fn_80288C70(void *obj) {
     v[2] = c;
     v[3] = d;
 }
-typedef struct S_80288C70 { void *vt; float a, b, c, d; } S_80288C70;
+
