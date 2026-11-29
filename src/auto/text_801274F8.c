@@ -10,4 +10,4 @@ void fn_801274F8(char *p, int b, int *c) {
     fn_800724AC(p + 0x78);
     *(float *)(p + 0x84) = lbl_8055A5E8;
 }
-typedef struct { int x; } S;
+
