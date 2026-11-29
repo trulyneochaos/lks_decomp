@@ -10,8 +10,8 @@ public:
     virtual void Initialize();
 };
 
-extern void fn_80193564(void *);
-extern char lbl_804AD7C8[];
+extern "C" void fn_80193564(void *);
+extern "C" char lbl_804AD7C8[];
 void *fn_802E88E4(void *self)
 {
     char *table = lbl_804AD7C8;
