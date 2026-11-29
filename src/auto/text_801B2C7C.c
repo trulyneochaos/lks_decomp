@@ -6,13 +6,14 @@ extern void fn_801B208C(void *, int);
 
 int fn_801B2C7C(int p1, int p2, float f)
 {
-    Msg m;
+    Msg2 m;
     m.a = 0;
+    m.d.i = 0;
     m.b = p1;
     m.c = 1;
-    m.d = f;
+    m.d.f = f;
     m.e = 0;
-    m.f = p2;
+    m.g = p2;
     fn_801B208C(&m, 3);
     return 1;
 }
