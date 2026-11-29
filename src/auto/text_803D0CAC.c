@@ -1810,6 +1810,24 @@ int fn_803E3A00(int* file, unsigned int* length)
     return nandConvertErrorCode(result);
 }
 
+void fn_803E3A88(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other)
+{
+    unsigned int bits = 0;
+    if (owner & 1)
+        bits |= 0x10;
+    if (owner & 2)
+        bits |= 0x20;
+    if (group & 1)
+        bits |= 4;
+    if (group & 2)
+        bits |= 8;
+    if (other & 1)
+        bits |= 1;
+    if (other & 2)
+        bits |= 2;
+    *perm = bits;
+}
+
 extern int fn_803E3B68(void*, void*, void**, int, int);
 #pragma push
 #pragma optimize_for_size on
@@ -1847,6 +1865,22 @@ void fn_803E3E7C(int* arg0, int arg1) {
 void* fn_803E3E84(void* p)
 {
     return *(void**)((char*)p + 0x0);
+}
+
+extern int nandOpen(const char*, unsigned char, void*, int, int);
+int fn_803E3FA0(const char* path, int* info, unsigned char accType)
+{
+    int result;
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    result = nandOpen(path, accType, 0, 0, 0);
+    if (result >= 0) {
+        *info = result;
+        ((unsigned char*)info)[0x8a] = 1;
+        return 0;
+    }
+    return nandConvertErrorCode(result);
 }
 
 extern unsigned char ConfBuf_805103A0[];
