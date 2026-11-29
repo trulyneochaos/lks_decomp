@@ -10,3 +10,9 @@ void fn_80099C20(char *self, short val) {
     *(short *)(self + 0x34) = val;
 }
 
+void fn_80099C28(char *self, int a, int *b) {
+    int t = *b;
+    *(volatile int *)(self + 0x40) = a;
+    *(volatile int *)(self + 0x44) = t;
+}
+
