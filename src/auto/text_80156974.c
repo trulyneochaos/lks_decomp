@@ -5,5 +5,4 @@ int fn_80156974(int a, int **b) {
     (*(void (**)(int **))((char *)*b + 0x78))(b);
     return 1;
 }
-typedef struct VT { char pad[0x78]; void (*f)(void *); } VT;
-typedef struct Obj { VT *vt; } Obj;
+
