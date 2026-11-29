@@ -2,9 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct VT { void* pad[4]; void (*f)(void*); } VT;
-typedef struct Obj { VT* vt; } Obj;
+typedef struct Obj { const VT* vt; } Obj;
 extern Obj* lbl_805577D8;
 void fn_80139E5C(void) {
-    lbl_805577D8->vt->f(lbl_805577D8);
+    Obj* o = lbl_805577D8;
+    void (*f)(void*) = o->vt->f;
+    f(o);
     lbl_805577D8 = 0;
 }
