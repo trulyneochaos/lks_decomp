@@ -3,10 +3,28 @@
 typedef struct Node {
     char pad[8];
     struct Node *next;
-    char pad2[0xC];
+    char pad2[0xD];
     unsigned char kind;
 } Node;
 typedef struct {
     Node *head;
     Node *cur;
 } List;
+
+int fn_80090660(List *list, unsigned int kind) {
+    int count = 0;
+    Node *n;
+    list->cur = list->head;
+    while (1) {
+        n = list->cur;
+        if (n == 0) {
+            n = 0;
+        } else {
+            list->cur = n->next;
+        }
+        if (n == 0) break;
+        if (kind == n->kind) count++;
+    }
+    list->cur = 0;
+    return count;
+}
