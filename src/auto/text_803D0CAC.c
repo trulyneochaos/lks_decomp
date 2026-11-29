@@ -1526,8 +1526,8 @@ int fn_803E1698(void *fd, int (*callback)(int, void *), void *context)
 #pragma auto_inline off
 int fn_803E1758(void *fd)
 {
-    unsigned int *volatile request;
-    unsigned int *volatile *out = &request;
+    unsigned int *request;
+    unsigned int **volatile out = &request;
     int result = 0;
     if (!out) {
         result = -4;
@@ -1594,9 +1594,11 @@ void fn_803E2C94(void)
 void fn_803E2CA4(void* req, int fd)
 {
     int i;
-    --*(volatile int*)&IpcNumPendingReqs_80558330;
+    void** reqs = IpcReqPtrArray_8050FE40;
+    int* fds = IpcFdArray_8050FDC0;
+    IpcNumPendingReqs_80558330--;
     for (i = 0; i < 32; i++) {
-        if (req == IpcReqPtrArray_8050FE40[i] && IpcFdArray_8050FDC0[i] == fd) {
+        if (req == reqs[i] && fds[i] == fd) {
             IpcReqPtrArray_8050FE40[i] = 0;
             IpcFdArray_8050FDC0[i] = -1;
             return;
@@ -1672,6 +1674,26 @@ int fn_803E3020(const char* path)
 }
 
 typedef struct { unsigned int w[16]; } NandAbsPath;
+static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
+{
+    int result = 0;
+    if (!out) {
+        result = -4;
+    } else {
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        *out = packet;
+        if (!packet) {
+            result = -22;
+        } else {
+            packet[8] = 0;
+            (*out)[9] = 0;
+            (*out)[10] = 0;
+            packet[0] = 2;
+            packet[2] = (unsigned int)fd;
+        }
+    }
+    return result;
+}
 int fn_803E30D0(const char* path)
 {
     unsigned int absPath[16];
@@ -1696,6 +1718,19 @@ int fn_803E30D0(const char* path)
     absPath[15] = 0;
     nandGenerateAbsPath((char*)absPath, path);
     return nandConvertErrorCode(fn_803E0090((char*)absPath));
+}
+
+extern void fn_803E4F90(int, void *);
+int fn_803E3240(const char *path, int callback, int *block)
+{
+    if (!nandIsInitialized())
+        return -128;
+    else {
+        unsigned int absPath[16] = {0};
+        block[1] = callback;
+        nandGenerateAbsPath((char *)absPath, path);
+        return nandConvertErrorCode(fn_803E0168((char *)absPath, fn_803E4F90, block));
+    }
 }
 
 #pragma pop
@@ -1759,6 +1794,22 @@ int fn_803E34C0(int *ctx, int offset, int whence)
     return nandConvertErrorCode(((int (*)(int, int, int))fn_803E08CC)(fd, offset, mode));
 }
 
+int fn_803E3560(int *ctx, void *offset, int whence, void (*callback)(int, void *), void **block)
+{
+    int fd, mode;
+    if (!nandIsInitialized())
+        return -128;
+    ((void (**)(int, void *))block)[1] = callback;
+    mode = -1;
+    fd = *ctx;
+    switch (whence) {
+    case 0: mode = 0; break;
+    case 1: mode = 1; break;
+    case 2: mode = 2; break;
+    }
+    return nandConvertErrorCode(fn_803E08D0(fd, offset, mode, fn_803E4F90, block));
+}
+
 extern int fn_803E36F0(void* a, void* b, void* c, int* d, int e, int f);
 int fn_803E381C(void* a, void* b, void* c, int d, int* block)
 {
@@ -1778,6 +1829,19 @@ int fn_803E3894(void* a, void* b, void* c, int d, int* block)
     return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 1));
 }
 
+#pragma inline_depth 0
+int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block)
+{
+    void* status = (void*)(((unsigned int)block + 0x53) & ~31U);
+    if (!nandIsInitialized()) {
+        return -0x80;
+    }
+    *(void (**)(int, void*))((char*)block + 4) = callback;
+    ((unsigned int**)block)[3] = blocks;
+    ((unsigned int**)block)[4] = inodes;
+    return nandConvertErrorCode(fn_803DF8D4(status, fn_803E3988, block));
+}
+#pragma inline_depth reset
 void fn_803E3988(int result, void* block)
 {
     unsigned int* status = (unsigned int*)(((unsigned int)block + 0x53) & ~31U);
@@ -1831,10 +1895,12 @@ void fn_803E3A88(unsigned char *perm, unsigned int owner, unsigned int group, un
 
 void fn_803E3ADC(unsigned int perm, unsigned int *owner, unsigned int *group, unsigned int *other)
 {
-    *owner = 0;
-    *group = 0;
-    *other = 0;
-    if (perm & 0x10)
+    unsigned int zero = 0;
+    unsigned int ownerRead = perm & 0x10;
+    *owner = zero;
+    *group = zero;
+    *other = zero;
+    if (ownerRead)
         *owner |= 1;
     if (perm & 0x20)
         *owner |= 2;
@@ -1900,6 +1966,8 @@ void* fn_803E3E84(void* p)
 }
 
 extern int nandOpen(const char*, unsigned char, void*, int, int);
+#pragma push
+#pragma optimize_for_size off
 int fn_803E3FA0(const char* path, int* info, unsigned char accType)
 {
     int result;
@@ -1908,13 +1976,14 @@ int fn_803E3FA0(const char* path, int* info, unsigned char accType)
     }
     result = nandOpen(path, accType, 0, 0, 0);
     if (result >= 0) {
+        unsigned char mark = 1;
         *info = result;
-        ((unsigned char*)info)[0x8a] = 1;
+        ((unsigned char*)info)[0x8a] = mark;
         return 0;
     }
     return nandConvertErrorCode(result);
 }
-
+#pragma pop
 extern unsigned char ConfBuf_805103A0[];
 extern unsigned int lbl_80558354, ItemIDOffsetTblOffset_80558358;
 extern int fn_803E6814(void*, void*);
