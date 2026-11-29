@@ -18,7 +18,7 @@ extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern const char lbl_8049D6C8[], lbl_8049D6D8[];
-extern const ErrorNames802673AC lbl_804786E8;
+extern ErrorNames802673AC lbl_804786E8;
 extern void **lbl_80557778;
 extern void fn_80249C98(void *, float *, int);
 
@@ -42,3 +42,28 @@ static inline float Float802673AC(Arg802673AC *a)
     return 0.0f;
 }
 
+int fn_802673AC(Arg802673AC *args)
+{
+    int idx;
+    char *obj;
+    float vals[4];
+
+    obj = (char *)*lbl_80557778;
+    if (obj != 0) {
+        obj -= 0xc;
+    }
+    if (obj == 0) {
+        return 0;
+    }
+    if (args[0].type == 0) {
+        idx = args[0].u.i;
+    } else {
+        Error802673AC(args[0].type);
+        idx = 0;
+    }
+    vals[0] = Float802673AC(&args[1]);
+    vals[1] = Float802673AC(&args[2]);
+    vals[2] = Float802673AC(&args[3]);
+    fn_80249C98(obj, vals, idx);
+    return 1;
+}
