@@ -1,8 +1,8 @@
 Little King's Story  
-[![Build Status]][actions] [![Decompiled](https://decompilati.onl/badge/little-king-s-story.svg)](https://decompilati.onl/projects/little-king-s-story)
-[![Matching](https://decompilati.onl/badge/little-king-s-story/matching.svg)](https://decompilati.onl/projects/little-king-s-story)
-[![Data](https://decompilati.onl/badge/little-king-s-story/data.svg)](https://decompilati.onl/projects/little-king-s-story)
-[![Functions](https://decompilati.onl/badge/little-king-s-story/functions.svg)](https://decompilati.onl/projects/little-king-s-story)
+[![Build Status]][actions]
+[![Code](https://bytematch.dev/trulyneochaos/lks_decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/trulyneochaos/lks_decomp)
+[![Data](https://bytematch.dev/trulyneochaos/lks_decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/trulyneochaos/lks_decomp)
+[![Functions](https://bytematch.dev/trulyneochaos/lks_decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/trulyneochaos/lks_decomp)
 =============
 
 <!--
@@ -13,8 +13,8 @@ https://github.com/trulyneochaos/lks_decomp/
 [actions]: https://github.com/trulyneochaos/lks_decomp/actions/workflows/build.yml
 
 <!--
-decompilati.onl progress badges
-See https://decompilati.onl/docs for documentation.
+ByteMatch progress badges
+See https://bytematch.dev/docs for documentation.
 -->
 
 <!--
@@ -29,7 +29,7 @@ A work-in-progress decompilation of Little King's Story.
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
 <!-- markdownlint-disable MD033 -->
-<img src="https://decompilati.onl/trulyneochaos/lks_decomp.svg?w=512&h=256" width="512" height="256">
+<img src="https://bytematch.dev/trulyneochaos/lks_decomp.svg?w=512&h=256" width="512" height="256">
 <!-- markdownlint-enable MD033 -->
 
 Supported versions:
