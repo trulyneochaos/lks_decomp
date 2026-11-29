@@ -1689,6 +1689,7 @@ int fn_803E3020(const char* path)
     return nandConvertErrorCode(result);
 }
 
+typedef struct { unsigned int w[16]; } NandAbsPath;
 int fn_803E30D0(const char* path)
 {
     unsigned int absPath[16];
