@@ -2078,6 +2078,16 @@ int fn_803E4220(void** info)
     return nandConvertErrorCode(result);
 }
 
+void fn_803E4314(int result, void* block)
+{
+    if (result == 0) {
+        ((unsigned char**)block)[2][0x89] = 7;
+        ((unsigned char**)block)[2][0x8a] = 2;
+    }
+    result = nandConvertErrorCode(result);
+    (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
 void fn_803E4314(int, void*);
 extern int fn_803CE6C8(const void*, const void*, unsigned int);
 extern const char lbl_804C8A90[];
