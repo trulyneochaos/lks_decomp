@@ -17,3 +17,11 @@ public:
 
 extern "C" void *fn_80087748(void *, int);
 extern "C" void *fn_8008507C(void *);
+
+extern "C" void fn_8007F838(Object8007F838 *self)
+{
+    void *item = fn_80087748((char *)self + 0x98, 0);
+    if (item != 0) {
+        self->ApplyItem(fn_8008507C(item), 1);
+    }
+}
