@@ -5,7 +5,11 @@ struct D { char pad[4]; ~D(); };
 class V {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(int);
+    virtual void v1(int);
 };
+
+extern "C" void fn_800735BC(int a, V *o)
+{
+    D d;
+    o->v1(a);
+}
