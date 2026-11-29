@@ -4,3 +4,4 @@
 void fn_80184618(void)
 {
 }
+__declspec(section ".ctors") void* const __sinit_fn_80184618 = (void*)fn_80184618;
