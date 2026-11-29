@@ -2239,7 +2239,7 @@ int fn_803E5448(const char* path, void* a, void* b)
 {
     if (!nandIsInitialized())
         return -128;
-    else {
+    {
         unsigned int absPath[16];
         absPath[0] = 0;
         absPath[1] = 0;
@@ -2647,5 +2647,13 @@ void *fn_8043DA88(void *p, int flag)
         }
     }
     return p;
+}
+
+void *fn_8043DB50(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
 }
 
