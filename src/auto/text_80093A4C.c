@@ -5,6 +5,12 @@ extern char lbl_8049927C[];
 extern char lbl_80499294[];
 extern float lbl_804613D0[];
 extern const float lbl_80554F9C;
+void *fn_80093A4C(int unused, unsigned i) {
+    if (i < 1) return lbl_8049927C + i * 12;
+    if (i == 1) return lbl_80499294;
+    return 0;
+}
+
 float fn_80093AA0(void)
 {
     return lbl_80554F9C;
