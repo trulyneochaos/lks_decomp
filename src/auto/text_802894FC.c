@@ -2,19 +2,20 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { float x, y, z; } V3;
+typedef struct { char pad[0x3c]; V3 pos; char pad2[0xc]; char flag; } Obj;
 extern float lbl_8055D0C8;
 void fn_804517A0(void*);
 void fn_802894FC(char* p)
 {
-    float v[3];
+    V3 v;
     float z;
     fn_804517A0(p);
     z = lbl_8055D0C8;
+    v.x = z;
+    v.y = z;
+    v.z = z;
     *(char*)(p + 0x58) = 1;
-    *(float*)(p + 0x3c) = z;
-    *(float*)(p + 0x40) = z;
-    *(float*)(p + 0x44) = z;
-    v[0] = z;
-    v[1] = z;
-    v[2] = z;
+    ((V3*)(p + 0x3c))->x = v.x;
+    ((V3*)(p + 0x3c))->y = v.y;
+    ((V3*)(p + 0x3c))->z = v.z;
 }
