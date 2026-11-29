@@ -42,3 +42,13 @@ extern "C" void fn_800E7730();
 #pragma cplusplus reset
 
 extern void **lbl_80557778;
+
+#pragma cplusplus on
+extern "C" int fn_801DF8D4(void)
+{
+    Df8d4Object *object = ((Df8d4Object **)*lbl_80557778)[4];
+    object->v8C();
+    fn_800E7730();
+    return 1;
+}
+#pragma cplusplus reset
