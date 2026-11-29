@@ -9,3 +9,13 @@ struct Sub : public SubBase {
 struct Game { char pad[0x164c]; Sub s; };
 extern "C" void *fn_8016FEB0(void *);
 extern "C" Game *fn_80059AB4(void);
+
+extern "C" int fn_80173FE0(void *obj, int event)
+{
+    if (event != 1) {
+        return 0;
+    }
+    void *r = fn_8016FEB0(obj);
+    fn_80059AB4()->s.v4(r);
+    return 1;
+}
