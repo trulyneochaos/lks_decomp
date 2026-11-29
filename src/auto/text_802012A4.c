@@ -46,16 +46,8 @@ static float arg_float(FArg* s)
     if (s->kind == 1) {
         value = s->val;
     } else {
-        ArgNames names;
+        ArgNames names = *(const ArgNames*)lbl_80473A48;
         char message[64];
-        const char* t1 = lbl_80473A48[1];
-        const char* t0 = lbl_80473A48[0];
-        const char* t2 = lbl_80473A48[2];
-        const char* t3 = lbl_80473A48[3];
-        names.n[0] = t0;
-        names.n[1] = t1;
-        names.n[2] = t2;
-        names.n[3] = t3;
         sprintf(message, lbl_8049D6D8, names.n[s->kind]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, message);
