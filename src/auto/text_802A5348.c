@@ -11,3 +11,15 @@ public:
     virtual void v10();
     virtual void v14(void *);
 };
+
+extern "C" char *fn_80059AB4(void);
+extern "C" void *fn_8008FEC8(void *, int);
+extern "C" void fn_802A5348(void)
+{
+    EntryList802A5348 *list = (EntryList802A5348 *)(fn_80059AB4() + 0x1614);
+    void *entry = fn_8008FEC8(list, 3);
+
+    if (entry != 0) {
+        list->v14(entry);
+    }
+}
