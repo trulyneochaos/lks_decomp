@@ -4,7 +4,7 @@
 extern char lbl_8049A7BC[];
 void fn_80090740(void *);
 void fn_802A1A3C(void *);
-typedef struct S800C41E0 { void *vt; char pad[0x11]; char f19; char pad2[0x16]; char f30[1]; } S800C41E0;
+typedef struct S800C41E0 { void *vt; char pad[0x15]; char f19; char pad2[0x16]; char f30[1]; } S800C41E0;
 S800C41E0 *fn_800C41E0(S800C41E0 *p)
 {
     fn_80090740(p);
