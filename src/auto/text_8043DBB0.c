@@ -68,6 +68,21 @@ int fn_8043DEDC(u32* p, u8 v)
     return 0;
 }
 
+void fn_8043DF44(volatile unsigned char *dst, volatile unsigned char *src, unsigned char alpha)
+{
+    unsigned char r = src[0];
+    unsigned char g = src[1];
+    unsigned char b = src[2];
+    unsigned char a = src[3];
+    dst[0] = r;
+    dst[1] = g;
+    dst[2] = b;
+    dst[3] = a;
+    if (alpha == 255)
+        return;
+    dst[3] = src[3] * alpha / 255;
+}
+
 void fn_803BF2F0(void);
 void fn_803BEA60(int attr, int type);
 void fn_803BF324(int format, int attr, int count, int type, int frac);
@@ -205,13 +220,22 @@ unsigned int fn_80443218(void *self, int id)
     switch (id) {
     case 0x10:
         return *((unsigned char *)self + 0xcd);
-    default:
-        return ((unsigned int (**)(void *, int))(*(void **)self))[13](self, id);
     }
+    return ((unsigned int (**)(void *, int))(*(void **)self))[13](self, id);
 }
 
 void fn_8044323C(void)
 {
+}
+
+void fn_80443240(void *self, int id, unsigned char value)
+{
+    switch (id) {
+    case 0x10:
+        *((unsigned char *)self + 0xcd) = value;
+        return;
+    }
+    ((void (**)(void *, int, unsigned char))(*(void **)self))[14](self, id, value);
 }
 
 int fn_80443268(void)
