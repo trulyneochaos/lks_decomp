@@ -4,6 +4,7 @@
 extern void *fn_801CBBC4(void);
 extern void fn_801CC1C0(void *, float, float, int);
 extern void fn_80156FA4(void *);
+extern const float lbl_80559CB0;
 void fn_800DC180(char *self)
 {
     if (fn_801CBBC4() != 0) {
