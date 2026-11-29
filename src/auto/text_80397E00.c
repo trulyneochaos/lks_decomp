@@ -1005,6 +1005,35 @@ void fn_803A0474(char *thread)
     }
 }
 
+int fn_803A04E0(char *mutex)
+{
+    int enabled = OSDisableInterrupts();
+    char *thread = (char *)fn_803A1F1C();
+    char *owner = *(char **)(mutex + 8);
+    int acquired;
+    if (owner == 0) {
+        char *tail;
+        *(char **)(mutex + 8) = thread;
+        ++*(int *)(mutex + 0xc);
+        tail = *(char **)(thread + 0x2f8);
+        if (tail == 0)
+            *(char **)(thread + 0x2f4) = mutex;
+        else
+            *(char **)(tail + 0x10) = mutex;
+        *(char **)(mutex + 0x14) = tail;
+        acquired = 1;
+        *(char **)(mutex + 0x10) = 0;
+        *(char **)(thread + 0x2f8) = mutex;
+    } else if (owner == thread) {
+        acquired = 1;
+        ++*(int *)(mutex + 0xc);
+    } else {
+        acquired = 0;
+    }
+    OSRestoreInterrupts(enabled);
+    return acquired;
+}
+
 extern unsigned int lbl_80557D78;
 extern void fn_8039CE7C(int, unsigned int, int *);
 void fn_803A059C(unsigned int offset, int arg)
