@@ -652,7 +652,8 @@ extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
 int fn_803D9F2C(void)
 {
-    return *(int*)(&lbl_8050F1AC);
+    void (*volatile* callback)(void) = lbl_8050F1AC;
+    return (int)*callback;
 }
 #pragma scheduling reset
 int fn_803DA04C(int arg0, int *arg1)
@@ -711,7 +712,7 @@ extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
 extern int fn_803E1CF0(int);
 extern int fn_803E1C10(int, void *, int, int (*)(int, void *), void *);
 #pragma push
-#pragma tail_call off
+#pragma peephole off
 void fn_803DCC24(void)
 {
     gDBCommTable.unk_0xC(&gDBCommTable);
@@ -734,10 +735,9 @@ extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
 #pragma push
 #pragma global_optimizer off
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char *buffer)
-{
-    ((volatile DBCommTable *)&gDBCommTable)->unk_0x0(buffer, TRKEXICallBack);
-    ((void (*)(void))((volatile DBCommTable *)&gDBCommTable)->unk_0x18)();
+int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
+    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
+    gDBCommTable.unk_0x18(&gDBCommTable);
     return 0;
 }
 #pragma pop
@@ -1811,11 +1811,10 @@ int fn_803E34C0(int *ctx, int offset, int whence)
         return -128;
     fd = *ctx;
     mode = -1;
-    switch (whence) {
-    case 0: mode = 0; break;
-    case 1: mode = 1; break;
-    case 2: mode = 2; break;
-    case 3: break;
+    switch (whence + 1) {
+    case 1: mode = 0; break;
+    case 2: mode = 1; break;
+    case 3: mode = 2; break;
     }
     return nandConvertErrorCode(((int (*)(int, int, int))fn_803E08CC)(fd, offset, mode));
 }
@@ -2061,6 +2060,8 @@ void nandOpenCallback(int result, void** block)
         ((void (*)(int, void**))block[1])(nandConvertErrorCode(result), block);
     }
 }
+
+void fn_803E4314(int, void*);
 
 int fn_803E4220(void** info)
 {
