@@ -8,3 +8,13 @@ typedef struct Obj126 {
     float total;
     unsigned int count;
 } Obj126;
+
+void fn_80126F4C(Obj126 *o, unsigned int n) {
+    o->mode = 3;
+    o->count = n;
+    if (n == 0) {
+        o->cur = o->total;
+    } else {
+        o->cur = o->total / (float)n;
+    }
+}
