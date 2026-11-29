@@ -30,6 +30,27 @@ struct DispatchNode {
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+class SearchObject {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14();
+    virtual void slot18();
+    virtual void slot1C();
+    virtual void slot20();
+    virtual void slot24();
+    virtual void slot28();
+    virtual void slot2C();
+    virtual void slot30();
+    virtual void slot34();
+    virtual void slot38();
+    virtual void *slot3C(const void *, int);
+    virtual void *slot40(const void *, int);
+};
+#pragma cplusplus reset
+
 extern void fn_80449EF8(void *list, void *iterator);
 
 __declspec(noinline) int fn_8043DBB0(const void* a, const void* b)
@@ -260,8 +281,8 @@ void *fn_80443274(unsigned char *object, const void *key, int recurse)
         void **node = *(void ***)(object + 0x14);
         void **end = (void **)(object + 0x14);
         for (; node != end; node = *node) {
-            void * (**vtable)(void *, const void *, int) = ((void * (***)(void *, const void *, int))node)[-1];
-            void *result = vtable[15](node - 1, key, 1);
+            void **child = node - 1;
+            void *result = (*(void *(***)(void *, const void *, int))child)[15](child, key, 1);
             if (result != 0)
                 return result;
         }
@@ -277,8 +298,8 @@ void *fn_80443320(unsigned char *object, const void *key, int recurse)
         void **node = *(void ***)(object + 0x14);
         void **end = (void **)(object + 0x14);
         for (; node != end; node = *node) {
-            void * (**vtable)(void *, const void *, int) = ((void * (***)(void *, const void *, int))node)[-1];
-            void *result = vtable[16](node - 1, key, 1);
+            void **child = node - 1;
+            void *result = (*(void *(***)(void *, const void *, int))child)[16](child, key, 1);
             if (result != 0)
                 return result;
         }
