@@ -20,3 +20,11 @@ public:
 };
 extern "C" void fn_80113F58(void* p, int v);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8011BA9C(Cls_8011BA9C* p, int v) {
+    if (p->f51() != 0) {
+        fn_80113F58(p, v);
+    }
+}
+#pragma cplusplus reset
