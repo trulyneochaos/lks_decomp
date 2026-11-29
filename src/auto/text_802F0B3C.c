@@ -7,9 +7,7 @@ extern char* fn_801A2F08(char*);
 extern char fn_80181F7C(char*, int);
 extern void fn_80272500(void*, int, int);
 int fn_802F0B3C(char* self) {
-    char c;
     fn_8029EE30(self);
-    c = fn_80181F7C(fn_801A2F08(fn_8005FE94(0)), 0x28);
-    fn_80272500(self + 0x18, c, 0);
+    fn_80272500(self + 0x18, fn_80181F7C(fn_801A2F08(fn_8005FE94(0)), 0x28), 0);
     return 1;
 }
