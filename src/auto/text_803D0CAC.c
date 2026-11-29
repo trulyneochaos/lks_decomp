@@ -2114,7 +2114,9 @@ int nandIsPrivatePath(const char* path)
 int fn_803E4688(const char *path)
 {
     extern const char lbl_804C8A9C[];
-    return fn_803CE6C8(path, lbl_804C8A9C, 9) == 0 && (signed char)path[9] != 0;
+    if (fn_803CE6C8(path, lbl_804C8A9C, 9) == 0 && (signed char)path[9] != 0)
+        return 1;
+    return 0;
 }
 
 extern const char lbl_804C8A9C[];
