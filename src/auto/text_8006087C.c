@@ -5,8 +5,6 @@
 #pragma optimize_for_size on
 extern void memset(void *dst, int value, unsigned int size);
 extern void fn_800607C0(void *p);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
 void fn_8006087C(void *p)
 {
     unsigned int off;
