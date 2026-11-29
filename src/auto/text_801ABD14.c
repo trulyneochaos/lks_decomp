@@ -10,3 +10,6 @@ unsigned int fn_801ABD24(const unsigned int *words)
 {
     return words[2];
 }
+
+void fn_801ABD2C(void) {}
+
