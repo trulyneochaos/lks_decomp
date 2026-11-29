@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates git ninja-build \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir uv==0.13.4
+
+COPY orig/ /orig/
+COPY binutils/ /binutils/
+COPY compilers/ /compilers/
