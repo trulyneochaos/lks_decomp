@@ -105,8 +105,7 @@ int fn_804417F4(void *p)
 int fn_80441808(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    int n = (w >> 24) & 0xF;
-    return (w >> 28) * 0x20 + (*(int *)((char *)p + 0x58) + n * 0x14);
+    return ((w >> 28) & 0xF) * 0x20 + *(int *)((char *)p + 0x58) + ((w >> 24) & 0xF) * 0x14;
 }
 
 int fn_80441828(void *p)
@@ -198,6 +197,20 @@ void fn_80443208(int *p)
 }
 
 void fn_80443214(void)
+{
+}
+
+unsigned int fn_80443218(void *self, int id)
+{
+    switch (id) {
+    case 0x10:
+        return *((unsigned char *)self + 0xcd);
+    default:
+        return ((unsigned int (**)(void *, int))(*(void **)self))[13](self, id);
+    }
+}
+
+void fn_8044323C(void)
 {
 }
 
