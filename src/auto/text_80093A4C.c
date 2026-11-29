@@ -6,3 +6,7 @@ float fn_80093AA0(void)
 {
     return lbl_80554F9C;
 }
+
+void fn_80093AD8(void) {
+}
+
