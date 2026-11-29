@@ -1459,10 +1459,10 @@ extern int hid_8055727C;
 int IPCCltInit(void)
 {
     static int initialized;
+    unsigned long next;
     int result = 0;
     if (!initialized) {
         unsigned long low;
-        unsigned long next;
         initialized = 1;
         IPCInit();
         low = IPCGetBufferLo();
