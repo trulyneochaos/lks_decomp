@@ -5,3 +5,9 @@ void fn_802E3918(void *obj)
 {
     *(int *)((char *)obj + 0x10) = 1;
 }
+
+void fn_802E3924(void *obj)
+{
+    *(int *)((char *)obj + 0x10) = 2;
+}
+
