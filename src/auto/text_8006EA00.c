@@ -6,6 +6,16 @@ extern void* fn_8006DF44(void*);
 extern void* fn_8006DE8C(void*, void*);
 extern void fn_8006E890(void);
 
+void* fn_8006EA00(void* unused, void* p, int flag)
+{
+    if (p != 0) {
+        if (flag != 0)
+            return fn_8006DF44(p);
+        return fn_8006DE8C(p, fn_8006E890);
+    }
+    return p;
+}
+
 void fn_8006EA28(void)
 {
     fn_8006EA2C();
