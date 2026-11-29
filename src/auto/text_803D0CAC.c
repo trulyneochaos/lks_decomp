@@ -652,7 +652,8 @@ extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
 int fn_803D9F2C(void)
 {
-    return *(volatile int *)lbl_8050F1AC;
+    void (**callback)(void) = lbl_8050F1AC;
+    return (int)*callback;
 }
 #pragma scheduling reset
 int fn_803DA04C(int arg0, int *arg1)
@@ -817,17 +818,26 @@ int gdev_cc_initinterrupts(void* arg) {
 
 int gdev_cc_peek(void)
 {
-    unsigned char buf[0x500];
-    unsigned short available;
-    int len;
-    available = fn_803DD608();
-    if ((len = available) <= 0)
-        return 0;
-    if (fn_803DD6AC(buf, len) == 0)
-        fn_803DD358(lbl_8050FC50, buf, len);
-    else
-        return -10009;
-    return len;
+  unsigned char buf[0x500];
+  unsigned short new_var;
+  int len;
+  new_var = fn_803DD608();
+  if ((len = new_var) <= 0)
+  {
+    return 0;
+    if (1)
+    {
+    }
+  }
+  if (fn_803DD6AC(buf, len) == 0)
+  {
+    fn_803DD358(lbl_8050FC50, buf, len);
+  }
+  else
+  {
+    return -10009;
+  }
+  return len;
 }
 
 extern void fn_803DD83C(void*);
@@ -1645,7 +1655,6 @@ int fn_803E2FA8(void* a, void* b, void* c, int d, int* block)
 int fn_803E3020(const char* path)
 {
     unsigned int absPath[16];
-    int result;
     if (!nandIsInitialized()) {
         return -128;
     }
@@ -1666,12 +1675,7 @@ int fn_803E3020(const char* path)
     absPath[14] = 0;
     absPath[15] = 0;
     nandGenerateAbsPath((char*)absPath, path);
-    if (nandIsPrivatePath((char*)absPath)) {
-        result = -102;
-    } else {
-        result = fn_803E0090((char*)absPath);
-    }
-    return nandConvertErrorCode(result);
+    return nandConvertErrorCode(nandIsPrivatePath((char*)absPath) ? -102 : fn_803E0090((char*)absPath));
 }
 
 typedef struct { unsigned int w[16]; } NandAbsPath;
@@ -1804,13 +1808,10 @@ int fn_803E34C0(int *ctx, int offset, int whence)
         return -128;
     fd = *ctx;
     mode = -1;
-    if (whence == 1) {
-        mode = 1;
-    } else if (whence < 1) {
-        if (whence >= 0)
-            mode = 0;
-    } else if (whence < 3) {
-        mode = 2;
+    switch (whence) {
+    case 0: mode = 0; break;
+    case 1: mode = 1; break;
+    case 2: mode = 2; break;
     }
     return nandConvertErrorCode(((int (*)(int, int, int))fn_803E08CC)(fd, offset, mode));
 }
@@ -1885,6 +1886,7 @@ void fn_803E3988(int result, void* block)
 
 void fn_803E3988(int, void*);
 extern int fn_803E07FC(int, void*);
+#pragma optimize_for_size on
 int fn_803E3A00(int* file, unsigned int* length)
 {
     unsigned int status[8] __attribute__((aligned(32)));
@@ -1893,14 +1895,12 @@ int fn_803E3A00(int* file, unsigned int* length)
         return -0x80;
     }
     result = fn_803E07FC(*file, status);
-    if (result == 0) {
-        if (length != 0) {
-            *length = status[0];
-        }
+    if (result == 0 && length != 0) {
+        *length = status[0];
     }
     return nandConvertErrorCode(result);
 }
-
+#pragma optimize_for_size reset
 void fn_803E3A88(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other)
 {
     unsigned int bits = 0;
@@ -1919,9 +1919,11 @@ void fn_803E3A88(unsigned char *perm, unsigned int owner, unsigned int group, un
     *perm = bits;
 }
 
-void fn_803E3ADC(unsigned int perm, unsigned int *owner, unsigned int *group, unsigned int *other)
+void fn_803E3ADC(unsigned int perm, volatile unsigned int *owner, unsigned int *group, volatile unsigned int *other)
 {
-    *other = *group = *owner = 0;
+    *owner = 0;
+    *group = 0;
+    *other = 0;
     if (perm & 0x10)
         *owner |= 1;
     if (perm & 0x20)
@@ -1994,16 +1996,15 @@ extern int nandOpen(const char*, unsigned char, void*, int, int);
 int fn_803E3FA0(const char* path, int* info, unsigned char accType)
 {
     int result;
+    unsigned char mark = 1;
     if (!nandIsInitialized()) {
         return -128;
     }
     result = nandOpen(path, accType, 0, 0, 0);
     if (result >= 0) {
-        unsigned char mark = 1;
-        *(volatile int*)info = result;
-        result = 0;
+        *info = result;
         ((unsigned char*)info)[0x8a] = mark;
-        return result;
+        return 0;
     }
     return nandConvertErrorCode(result);
 }
@@ -2018,11 +2019,9 @@ int fn_803E402C(const char* path, int* info, unsigned char accType)
     }
     result = nandOpen(path, accType, 0, 0, 1);
     if (result >= 0) {
-        unsigned char mark = 1;
-        *(volatile int*)info = result;
-        result = 0;
-        ((unsigned char*)info)[0x8a] = mark;
-        return result;
+        ((unsigned char*)info)[0x8a] = 1;
+        *info = result;
+        return 0;
     }
     return nandConvertErrorCode(result);
 }
@@ -2035,6 +2034,16 @@ int fn_803E40B8(const char* path, void* info, unsigned char accType, void* callb
     block[1] = callback;
     block[2] = info;
     return nandConvertErrorCode(nandOpen(path, accType, block, 1, 0));
+}
+
+int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block)
+{
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    block[1] = callback;
+    block[2] = info;
+    return nandConvertErrorCode(nandOpen(path, accType, block, 1, 1));
 }
 
 #pragma pop
