@@ -6,3 +6,9 @@ void fn_8005EFB8(void)
 {
     fn_8005EEC8();
 }
+
+void fn_8005EFBC(char* self, char v)
+{
+    self[0x1f04] = v;
+}
+
