@@ -9,3 +9,4 @@ int fn_8022D468(char *p) {
     return 1;
 }
 typedef struct { char pad[0x84]; unsigned char a; char pad2[7]; unsigned char b; } S_8022D468;
+void fn_8029EE30();
