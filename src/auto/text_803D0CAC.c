@@ -2026,8 +2026,8 @@ int fn_803E402C(const char* path, int* info, unsigned char accType)
     }
     result = nandOpen(path, accType, 0, 0, 1);
     if (result >= 0) {
-        ((unsigned char*)info)[0x8a] = 1;
         *info = result;
+        ((volatile unsigned char*)info)[0x8a] = 1;
         return 0;
     }
     return nandConvertErrorCode(result);
@@ -2063,6 +2063,22 @@ void nandOpenCallback(int result, void** block)
     } else {
         ((void (*)(int, void**))block[1])(nandConvertErrorCode(result), block);
     }
+}
+
+int fn_803E4220(void** info)
+{
+    int result;
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    if (((unsigned char*)info)[0x8a] != 1) {
+        return -8;
+    }
+    result = fn_803E0AE4(*info);
+    if (result == 0) {
+        ((unsigned char*)info)[0x8a] = 2;
+    }
+    return nandConvertErrorCode(result);
 }
 
 void fn_803E4314(int, void*);
