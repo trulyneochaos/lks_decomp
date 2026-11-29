@@ -102,6 +102,37 @@ done:
     }
     return ret;
 }
+
+extern int fn_8045465C(void *p, int a, int b);
+int fn_80454A18(void *p, int a, int b)
+{
+    int ret;
+    int ok;
+    int enabled = OSDisableInterrupts();
+    while (!fn_803A04E0(lbl_80554E10)) {
+        OSSleepThread(lbl_805585A8);
+        if (((unsigned char *)p)[0x6f] != 0) {
+            OSRestoreInterrupts(enabled);
+            ok = 0;
+            goto done;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    ok = 1;
+done:
+    if (!ok) {
+        return -3;
+    }
+    ret = fn_8045465C(p, a, b);
+    {
+        int e = OSDisableInterrupts();
+        fn_803A03AC(lbl_80554E10);
+        fn_803A3084(lbl_805585A8);
+        OSRestoreInterrupts(e);
+    }
+    return ret;
+}
+
 #pragma scheduling reset
 void fn_80454AEC(void *p)
 {
