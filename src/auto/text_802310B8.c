@@ -42,3 +42,9 @@ unsigned short fn_8023135C(void* self)
 
     return *(unsigned short*)(entry + 0x16);
 }
+
+void fn_80231368(int *p)
+{
+  *p = 0;
+}
+
