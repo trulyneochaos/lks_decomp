@@ -8,6 +8,8 @@ extern "C" void fn_80073D6C(void*);
 extern "C" void fn_80083F70(void*);
 extern "C" void fn_80247A24(void*);
 
+inline void* operator new(unsigned long, void* p) { return p; }
+
 class CBase {
 public:
     CBase() { fn_80073D6C(this); }
