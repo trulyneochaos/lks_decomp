@@ -5,13 +5,12 @@
 
 extern void fn_8033B664(void *);
 extern void fn_8033B6F4(void *);
-void *fn_8033B6A4(void *self) {
-    char *end = (char *)self + 0x4a4;
-    char *entry = (char *)self + 0x414;
+void *fn_8033B6A4(char *self) {
+    char *entry = self + 0x414;
     do {
         fn_8033B664(entry);
         entry += 8;
-    } while (entry < end);
+    } while (entry < self + 0x4a4);
     fn_8033B6F4(self);
     return self;
 }
