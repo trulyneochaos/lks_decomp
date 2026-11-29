@@ -6,3 +6,6 @@ void fn_80100960(void *object)
 {
     fn_801063B0((char *)object + 0xC);
 }
+
+unsigned int fn_80100968(char *p) { return (*(unsigned int *)(p + 0xa4c) >> 1) & 1; }
+
