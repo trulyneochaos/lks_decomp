@@ -10,4 +10,3 @@ void fn_8016C398(char *p) {
     q[0xcc / 4] = 0;
     memset(p + 0xd0, 0, 0xa0);
 }
-struct S_8016C398 { char pad[0xcc]; int a; char buf[0xa0]; };
