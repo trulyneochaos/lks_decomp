@@ -141,6 +141,17 @@ extern char lbl_805585C8[4];
 extern unsigned short fn_80455F78(void* p, void* node, unsigned int arg);
 extern void fn_8045604C(void* p, void* a, unsigned short v);
 void fn_8045A904(void *);
+
+static inline unsigned short LookupGlyph(void *p, unsigned int code)
+{
+    void *node = *(void **)((char *)*(void **)((char *)p + 0x14) + 0x10);
+    for (; node != 0; node = *(void **)((char *)node + 8)) {
+        if (*(unsigned short *)node <= code && code <= *(unsigned short *)((char *)node + 2)) {
+            return fn_80455F78(p, node, code);
+        }
+    }
+    return 0xffff;
+}
 #pragma push
 #pragma optimize_for_size on
 int fn_80455BD0(void* p, unsigned int arg)
