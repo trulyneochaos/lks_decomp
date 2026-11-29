@@ -8,4 +8,4 @@ void fn_8009708C(char *p) {
     *(float *)(p + 0x4c) = lbl_80558FF4;
     *(int *)(p + 0x48) = 0;
 }
-typedef struct { char pad[0x48]; int a; float b; } S8009708C;
+
