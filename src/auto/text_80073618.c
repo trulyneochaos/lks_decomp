@@ -8,3 +8,8 @@ public:
     virtual void unk0C();
     virtual void unk10(void *arg);
 };
+
+extern "C" void fn_80073618(void *arg, Unk80073618 *object) throw()
+{
+    object->unk10(arg);
+}
