@@ -948,6 +948,10 @@ unsigned int OSGetConsoleSimulatedMem1Size(void) {
     return *(volatile unsigned int *)0x80003104;
 }
 
+unsigned int OSGetConsoleSimulatedMem2Size(void) {
+    return *(volatile unsigned int *)0x8000311c;
+}
+
 #pragma pop
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
