@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8004BDB4(void *, const float *);
+extern const float lbl_8055D940;
 void fn_802BE320(void **object, void *owner)
 {
     float offset[3];
