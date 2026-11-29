@@ -1497,10 +1497,29 @@ int fn_803E11AC(void)
 }
 
 #pragma auto_inline off
+static inline int iosAllocReq_inl(unsigned int *volatile *out, void *fd, int (*callback)(int, void *), void *context)
+{
+    if (!out) {
+        return -4;
+    } else {
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        *out = packet;
+        if (!packet) {
+            return -22;
+        }
+        packet[8] = (unsigned int)callback;
+        (*out)[9] = (unsigned int)context;
+        (*out)[10] = 0;
+        packet[0] = 2;
+        packet[2] = (unsigned int)fd;
+    }
+    return 0;
+}
+
 int fn_803E1698(void *fd, int (*callback)(int, void *), void *context)
 {
-    unsigned int *volatile request;
-    unsigned int *volatile *out = &request;
+    unsigned int *request;
+    unsigned int **volatile out = &request;
     int result = 0;
     if (!out) {
         result = -4;
@@ -1738,6 +1757,23 @@ int fn_803E3448(int* ctx, void* b, void* c, int d, int* block)
     }
     block[1] = d;
     return nandConvertErrorCode(fn_803E0A40(*ctx, b, c, fn_803E4F90, block));
+}
+
+extern int fn_803E0168(char *, void (*)(int, void *), void *);
+int fn_803E34C0(int *ctx, int offset, int whence)
+{
+    int mode = -1;
+    int fd;
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    fd = *ctx;
+    switch (whence) {
+    case 0: mode = 0; break;
+    case 1: mode = 1; break;
+    case 2: mode = 2; break;
+    }
+    return nandConvertErrorCode(((int (*)(int, int, int))fn_803E08CC)(fd, offset, mode));
 }
 
 extern int fn_803E36F0(void* a, void* b, void* c, int* d, int e, int f);
