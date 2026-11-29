@@ -37,6 +37,9 @@ int fn_800EB66C(void)
     return 0x0;
 }
 
+void fn_800EB674(void) {
+}
+
 int fn_800EB680(void)
 {
     return 0x0;
