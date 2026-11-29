@@ -174,25 +174,30 @@ void fn_80455C88(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
-void fn_80455DF0(void* p, void* a, unsigned int arg)
+void fn_80455DF0(void *p, void *a, unsigned int arg)
 {
-    unsigned int v;
-    void* node;
-
-    if (arg == *(unsigned short*)((char*)p + 0x18)) {
-        v = *(unsigned short*)((char*)p + 0x1a);
-    } else {
-        *(unsigned short*)((char*)p + 0x18) = arg;
-        for (node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10); node != 0; node = *(void**)((char*)node + 0x8)) {
-            if (*(unsigned short*)node <= arg && arg <= *(unsigned short*)((char*)node + 0x2)) {
-                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, arg));
-                goto done;
-            }
-        }
-        v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
+  void *node;
+  if (arg == (*((unsigned short *) (((char *) p) + 0x18))))
+  {
+    arg = *((unsigned short *) (((char *) p) + 0x1a));
+  }
+  else
+  {
+    *((unsigned short *) (((char *) p) + 0x18)) = arg;
+    for (node = *((void **) (((char *) (*((void **) (((char *) p) + 0x14)))) + 0x10)); node != 0; node = *((void **) (((char *) node) + 0x8)))
+    {
+      if (((*((unsigned short *) node)) <= arg) && (arg <= (*((unsigned short *) (((char *) node) + 0x2)))))
+      {
+        arg = (*((unsigned short *) (((char *) p) + 0x1a)) = fn_80455F78(p, node, arg));
+        goto done;
+      }
     }
-done:
-    fn_8045604C(p, a, v == 0xffff ? *(unsigned short*)((char*)*(void**)((char*)p + 0x14) + 0x2) : v);
+
+    arg = (*((unsigned short *) (((char *) p) + 0x1a)) = 0xffff);
+  }
+  done:
+  fn_8045604C(p, a, (!(arg == 0xffff)) ? (arg) : (*((unsigned short *) (((char *) (*((void **) (((char *) p) + 0x14)))) + 0x2))));
+
 }
 
 int fn_80455EB4(void* p, unsigned int arg)
@@ -257,22 +262,26 @@ void *fn_8045667C(void *p, int flag)
 #pragma cplusplus on
 extern "C" float fn_804572B0(SUnk80457CCC* p)
 {
-    return p->unk28 * (float)p->unk48->v10();
+    return (float)p->unk48->v10() * p->unk28;
 }
 
+extern const double lbl_8055F8F0;
 extern "C" float fn_80457310(SUnk80457CCC* p)
 {
-    return p->unk28 * (float)p->unk48->v14();
+    float value = (float)p->unk48->v14();
+    return p->unk28 * value;
 }
 
 extern "C" float fn_80457370(SUnk80457CCC* p)
 {
-    return p->unk28 * (float)p->unk48->v18();
+    return (float)p->unk48->v18() * p->unk28;
 }
 #pragma pop
 
 #pragma auto_inline reset
 
+#pragma push
+#pragma optimization_level 1
 void* fn_80457C18(void* p)
 {
     float y, x;
@@ -280,14 +289,14 @@ void* fn_80457C18(void* p)
     y = lbl_8055F90C;
     x = lbl_8055F908;
     *(float*)((char*)p + 0x50) = y;
-    *(float*)((char*)p + 0x4c) = x;
     *(float*)((char*)p + 0x54) = y;
+    *(float*)((char*)p + 0x4c) = x;
     *(int*)((char*)p + 0x58) = 4;
     *(int*)((char*)p + 0x5c) = 0;
     *(void**)((char*)p + 0x60) = lbl_805585C8;
     return p;
 }
-
+#pragma pop
 extern void *fn_8045667C(void *p, int flag);
 void *dtor_80457C74(void *p, int flag)
 {
