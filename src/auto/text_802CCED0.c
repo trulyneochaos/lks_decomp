@@ -11,13 +11,13 @@ typedef void (*VFn802CCED0)(void*, int);
 typedef struct Vtbl802CCED0 { VFn802CCED0 fn[8]; } Vtbl802CCED0;
 typedef struct Obj802CCED0 { char pad[0x20]; Vtbl802CCED0* vt; } Obj802CCED0;
 extern "C" int fn_8010C6F4(void);
-void fn_802CCED0(char* p) {
+extern "C" void fn_802CCED0(char* p) {
     int r = fn_8010C6F4();
-    Obj802CCED0* o;
+    VObj802CCED0* o;
     if (r != 0) {
-        o = *(Obj802CCED0**)(p + 0x1c);
+        o = *(VObj802CCED0**)(p + 0x1c);
         if (o != 0) {
-            o->vt->fn[5](o, r);
+            o->v14(r);
         }
     }
 }
