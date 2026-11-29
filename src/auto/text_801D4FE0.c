@@ -3,7 +3,7 @@
 typedef struct {
     char* name[4];
 } Tbl801D4FE0;
-extern const Tbl801D4FE0 lbl_80473058;
+extern Tbl801D4FE0 lbl_80473058;
 extern void OSReport(const char* format, ...);
 extern int sprintf(char* str, const char* format, ...);
 extern const char lbl_8049D6D8[];
