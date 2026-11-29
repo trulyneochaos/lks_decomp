@@ -5,6 +5,10 @@ extern void fn_8007A708(void);
 extern void fn_8007AACC(void);
 extern void fn_8007AB68(void);
 extern void fn_8007A938(void);
+void fn_800E2B0C(void) {
+    fn_8007A708();
+}
+
 void fn_800E2B10(void) {
     fn_8007A938();
 }
