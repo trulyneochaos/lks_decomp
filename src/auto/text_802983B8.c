@@ -4,16 +4,7 @@
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void fn_803A3084(void *p);
-
-static void fn_dis(volatile int *pe)
-{
-    *pe = OSDisableInterrupts();
-}
-
-static void fn_res(volatile int *pe)
-{
-    OSRestoreInterrupts(*pe);
-}
+#pragma optimize_for_size on
 void fn_802983B8(char *self)
 {
     volatile int en;
