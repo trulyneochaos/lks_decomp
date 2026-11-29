@@ -22,3 +22,11 @@ struct EventSearch {
     int id;
     EventObject* result;
 };
+
+extern "C" int fn_800DF0C0(EventObject* object, EventSearch* search)
+{
+    if (object->GetType() == 0x2cd && object->id == search->id) {
+        search->result = object;
+    }
+    return 0;
+}
