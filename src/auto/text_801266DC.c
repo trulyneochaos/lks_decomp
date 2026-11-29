@@ -5,3 +5,9 @@ int fn_801266DC(const unsigned int *object)
 {
     return object[1] != 0;
 }
+
+void fn_80126708(int *p)
+{
+  *p = 0;
+}
+
