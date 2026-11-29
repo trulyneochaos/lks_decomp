@@ -1410,11 +1410,13 @@ unsigned int IPCReadReg(int reg)
     return ((volatile unsigned int*)0xCD000000)[reg];
 }
 
+#pragma dont_inline on
 void IPCWriteReg(int index, unsigned int value)
 {
     volatile unsigned int *base = (volatile unsigned int *)0xCD000000;
     base[index] = value;
 }
+#pragma dont_inline reset
 
 #pragma peephole reset
 extern unsigned long lbl_80558310;
