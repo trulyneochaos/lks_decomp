@@ -11,3 +11,10 @@ struct Sub {
 };
 struct Obj { char pad[0x18]; Sub s; };
 extern "C" int fn_8007C0BC(Sub *);
+
+extern "C" void fn_8004E9A8(Obj *self, float f)
+{
+    if (fn_8007C0BC(&self->s)) {
+        self->s.v23(f);
+    }
+}
