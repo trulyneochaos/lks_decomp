@@ -5,3 +5,8 @@ extern void fn_8006EA2C(void);
 extern void* fn_8006DF44(void*);
 extern void* fn_8006DE8C(void*, void*);
 extern void fn_8006E890(void);
+
+void fn_8006EA28(void)
+{
+    fn_8006EA2C();
+}
