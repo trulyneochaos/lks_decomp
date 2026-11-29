@@ -16,3 +16,14 @@ struct Da1ccObject {
 #pragma cplusplus reset
 extern void fn_80181410(void *, float *);
 extern void **lbl_80557778;
+
+#pragma cplusplus on
+extern "C" int fn_801DA1CC(void *input)
+{
+    float values[3];
+
+    ((Da1ccObject **)*lbl_80557778)[4]->v28(values);
+    fn_80181410(input, values);
+    return 1;
+}
+#pragma cplusplus reset
