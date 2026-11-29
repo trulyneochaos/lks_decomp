@@ -38,3 +38,8 @@ void fn_800E34F4(char *p, unsigned char v)
     p[0x10] = v;
 }
 
+unsigned char fn_800E34FC(unsigned char *p)
+{
+    return p[0x10];
+}
+
