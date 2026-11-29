@@ -12,3 +12,9 @@ public:
     virtual void unk1C();
     virtual void unk20(int);
 };
+
+extern "C" void fn_80119A8C(Unk80119A8C *self, int first, int second)
+{
+    self->unk18(first, second);
+    self->unk20(second);
+}
