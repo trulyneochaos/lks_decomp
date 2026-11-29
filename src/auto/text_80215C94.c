@@ -9,3 +9,4 @@ void fn_80215C94(void)
     fn_80169180();
     lbl_805579E8 = fn_801A0F14();
 }
+__declspec(section ".ctors") void* const __sinit_fn_80215C94 = (void*)fn_80215C94;
