@@ -2141,6 +2141,27 @@ int fn_803E4DB8(int *info)
     return nandConvertErrorCode(fn_803E4B24(info, 0, 0, 0));
 }
 
+int fn_803E4DFC(int *info, int callback, int *block)
+{
+    if (s_libState_80558338 != 2)
+        return -128;
+    block[1] = callback;
+    return nandConvertErrorCode(fn_803E4B24(info, block, 1, 0));
+}
+
+extern char s_currentDir_804C8A40[];
+extern char* strcpy(char*, const char*);
+void fn_803E4E44(int result, void* block)
+{
+    if (result == 0) {
+        int level = OSDisableInterrupts();
+        strcpy(s_currentDir_804C8A40, (char*)block + 0x34);
+        OSRestoreInterrupts(level);
+    }
+    result = nandConvertErrorCode(result);
+    (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
 #pragma pop
 
 #pragma pop
