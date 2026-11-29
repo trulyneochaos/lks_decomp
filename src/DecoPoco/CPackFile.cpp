@@ -1,23 +1,22 @@
 #include "DecoPoco\CPackFile.hpp"
 
-void CPackFile::SetPackPadding()
-{
-	Padding1 = 0;
-}
-
-CPackFile::CPackFile() : Padding1(0)
+CPackFile::CPackFile() : CPackFileBase()
 {
 }
 
 CPackFile::~CPackFile()
 {
-	SetPackPadding();
 }
 
-CPackFile::CPackFile(char* FilePointer)
+CPackFile::CPackFile(char* FilePointer) : CPackFileBase()
 {
-	SetPackPadding();
+	Padding1 = 0;
 	GetPackageType(FilePointer);
+}
+
+void CPackFile::SetPackPadding()
+{
+	Padding1 = 0;
 }
 
 int CPackFile::GetPackageType(char* FilePointer)
