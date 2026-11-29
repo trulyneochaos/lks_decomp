@@ -11,5 +11,4 @@ void fn_80218224(int *param_1)
         (**(void (**)(int *))(*param_1 + 0x10))(param_1);
     }
 }
-typedef struct VObj { struct VObj_vt *vt; } VObj;
-struct VObj_vt { int pad[4]; void (*f)(VObj *); };
+
