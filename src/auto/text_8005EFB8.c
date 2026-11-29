@@ -17,3 +17,8 @@ void fn_8005EFC4(char* self, char v)
     self[0x1f05] = v;
 }
 
+void* fn_8005EFCC(char* self, int i)
+{
+    return self + 0x2ba3c + i * 4;
+}
+
