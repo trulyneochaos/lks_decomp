@@ -9,4 +9,4 @@ void fn_800E3FCC(short *a, int b)
         *a = 0x11;
     }
 }
-typedef struct { short s; char pad[0x5e]; int v; } T800E;
+
