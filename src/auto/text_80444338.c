@@ -2,6 +2,15 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804D3370[];
+extern void __dl__FPv(void *);
+void *fn_80444338(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
 void fn_80444378(void** p) {
     *p = lbl_804D3370;
 }
