@@ -737,6 +737,14 @@ void fn_8044AD88(void** p) {
     *p = lbl_804D4808;
 }
 
+void *fn_8044AD98(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma fp_contract off
