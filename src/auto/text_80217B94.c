@@ -12,4 +12,4 @@ void* fn_80217B94(void* p) {
     *(char**)c = lbl_804A6FD4;
     return p;
 }
-typedef struct Obj_80217B94 { void* vt; char pad[0x78]; void* vt2; } Obj_80217B94;
+
