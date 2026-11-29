@@ -14,3 +14,7 @@ int fn_802CACF0(void* p) {
     return *(int*)((char*)p + 0x4c);
 }
 
+int fn_802CACF8(void* p) {
+    return *(int*)((char*)p + 0x50);
+}
+
