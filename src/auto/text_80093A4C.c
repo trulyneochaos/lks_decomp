@@ -7,6 +7,10 @@ float fn_80093AA0(void)
     return lbl_80554F9C;
 }
 
+void fn_80093AA8(char *p) {
+    *(char *)(p + 0x160c) = 0;
+}
+
 void fn_80093AB4(unsigned char *p) {
     p[0x160c] = 1;
 }
