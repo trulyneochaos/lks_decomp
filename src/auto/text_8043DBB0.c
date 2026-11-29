@@ -127,6 +127,15 @@ void fn_8043DF98(int normals, int texCoords)
     }
 }
 
+extern void __dl__FPv(void *);
+void *fn_8043EA40(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
 void fn_8043FD74(int *p)
 {
     p[0] = -1;
