@@ -1,17 +1,26 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80107B30(void *event);
-void fn_801070E8(void *event, void *arg);
-void *fn_8008B3B8(void);
-void fn_80107BDC(void *manager, void *event);
-void *dtor_80068304(void *event, int mode);
-void fn_80107E80(void *self, void *arg)
-{
-    unsigned int event[0xb0 / sizeof(unsigned int)];
+#pragma cplusplus on
+extern "C" void fn_80107B30(void *event);
+extern "C" void fn_801070E8(void *event, void *arg);
+extern "C" void *fn_8008B3B8(void);
+extern "C" void fn_80107BDC(void *manager, void *event);
+extern "C" void *dtor_80068304(void *event, int mode);
 
-    fn_80107B30(event);
-    fn_801070E8(event, arg);
-    fn_80107BDC(fn_8008B3B8(), event);
-    dtor_80068304(event, 0);
+class Event80107E80 {
+    unsigned int storage[0xb0 / sizeof(unsigned int)];
+
+public:
+    Event80107E80() { fn_80107B30(this); }
+    ~Event80107E80() { dtor_80068304(this, 0); }
+};
+
+extern "C" void fn_80107E80(void *self, void *arg)
+{
+    Event80107E80 event;
+
+    fn_801070E8(&event, arg);
+    fn_80107BDC(fn_8008B3B8(), &event);
 }
+#pragma cplusplus reset
