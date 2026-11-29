@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { char *p[4]; } Types;
+typedef struct { int w0, w1, w2, w3; } W4;
 extern Types lbl_80473A48;
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
