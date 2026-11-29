@@ -23,7 +23,6 @@ void fn_8015463C(void *p)
     ((Fn)(*(void ***)o)[0x78 / 4])(o, 1);
 }
 
-#pragma cplusplus reset
 int fn_80154654(void* p) { return fn_8007AF64(*(void**)((char*)p + 0x8c)); }
 
 int fn_800E2760(void*);
