@@ -30,3 +30,8 @@ float fn_80231510(void* p)
     return *(float*)(*(char**)p + 0x24);
 }
 
+void fn_8023163C(int *p)
+{
+  *p = 0;
+}
+
