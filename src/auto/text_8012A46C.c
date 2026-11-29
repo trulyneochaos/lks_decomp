@@ -39,7 +39,6 @@ extern char lbl_80498020[];
 extern char lbl_80497FF8[];
 extern char lbl_80554F24[];
 extern char lbl_80555A24[];
-void fn_8012A46C(int *self, unsigned char **pp, int flag);
 void fn_8012A46C(int *self, unsigned char **pp, int flag)
 {
     unsigned char *cur;
