@@ -178,7 +178,6 @@ extern "C" void fn_80442CF4(char *self, void *node)
     void *it = self + 0x1c;
     fn_80449F40(self + 0x18, &it, node);
 }
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
