@@ -1,6 +1,8 @@
 Little King's Story  
 [![Build Status]][actions] [![Decompiled](https://decompilati.onl/badge/little-king-s-story.svg)](https://decompilati.onl/projects/little-king-s-story)
 [![Matching](https://decompilati.onl/badge/little-king-s-story/matching.svg)](https://decompilati.onl/projects/little-king-s-story)
+[![Data](https://decompilati.onl/badge/little-king-s-story/data.svg)](https://decompilati.onl/projects/little-king-s-story)
+[![Functions](https://decompilati.onl/badge/little-king-s-story/functions.svg)](https://decompilati.onl/projects/little-king-s-story)
 =============
 
 <!--
