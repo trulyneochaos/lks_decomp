@@ -43,3 +43,7 @@ float fn_800EBDF0(char *object) {
     return *(float *)(object + 0x21c);
 }
 
+void fn_800EBDF8(char *object, char value) {
+    object[0x265] = value;
+}
+
