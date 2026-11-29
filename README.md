@@ -29,7 +29,7 @@ A work-in-progress decompilation of Little King's Story.
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
 <!-- markdownlint-disable MD033 -->
-<img src="https://bytematch.dev/trulyneochaos/lks_decomp.svg?w=512&h=256" width="512" height="256">
+<a href="https://bytematch.dev/trulyneochaos/lks_decomp"><img src="https://bytematch.dev/trulyneochaos/lks_decomp/opengraph-image" width="512" alt="Little King's Story decompilation progress on ByteMatch"></a>
 <!-- markdownlint-enable MD033 -->
 
 Supported versions:
