@@ -32,12 +32,12 @@ struct DispatchNode {
 
 extern void fn_80449EF8(void *list, void *iterator);
 
-int fn_8043DBB0(const void* a, const void* b)
+__declspec(noinline) int fn_8043DBB0(const void* a, const void* b)
 {
     return fn_803CE6C8(a, b, 0x10) == 0;
 }
 
-int fn_8043DBDC(const void* a, const void* b)
+__declspec(noinline) int fn_8043DBDC(const void* a, const void* b)
 {
     return fn_803CE6C8(a, b, 0x14) == 0;
 }
@@ -251,39 +251,41 @@ void fn_80443270(void)
 {
 }
 
+#pragma inline_depth 0
 void *fn_80443274(unsigned char *object, const void *key, int recurse)
 {
     if (fn_8043DBB0(object + 0xb4, key))
         return object;
     if (recurse) {
+        void **node = *(void ***)(object + 0x14);
         void **end = (void **)(object + 0x14);
-        void **node;
-        for (node = *end; node != end; node = *node) {
-            void *result = ((void * (***)(void *, const void *, int))node)[-1][15](node - 1, key, 1);
+        for (; node != end; node = *node) {
+            void * (**vtable)(void *, const void *, int) = ((void * (***)(void *, const void *, int))node)[-1];
+            void *result = vtable[15](node - 1, key, 1);
             if (result != 0)
                 return result;
         }
     }
     return 0;
 }
-
 void *fn_80443320(unsigned char *object, const void *key, int recurse)
 {
     unsigned char *entry = *(unsigned char **)(object + 0x28);
     if (entry != 0 && fn_8043DBDC(entry + 4, key))
         return *(void **)(object + 0x28);
     if (recurse) {
+        void **node = *(void ***)(object + 0x14);
         void **end = (void **)(object + 0x14);
-        void **node;
-        for (node = *end; node != end; node = *node) {
-            void *result = ((void * (***)(void *, const void *, int))node)[-1][16](node - 1, key, 1);
+        for (; node != end; node = *node) {
+            void * (**vtable)(void *, const void *, int) = ((void * (***)(void *, const void *, int))node)[-1];
+            void *result = vtable[16](node - 1, key, 1);
             if (result != 0)
                 return result;
         }
     }
     return 0;
 }
-
+#pragma inline_depth reset
 unsigned int fn_80443DE8(void* self)
 {
     return *(unsigned int*)((char*)self + 0x28);
