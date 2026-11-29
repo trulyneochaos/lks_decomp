@@ -5,3 +5,9 @@ void fn_8008FA04(int *p)
 {
   *p = 0;
 }
+
+void fn_8008FA10(int *p)
+{
+  *p = 0;
+}
+
