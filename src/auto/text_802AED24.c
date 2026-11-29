@@ -25,18 +25,13 @@ float fn_802AED40(void* self)
     return *(float*)((unsigned char*)self + 0x44);
 }
 
-void fn_802AED48(void* self, const unsigned int* a, const unsigned int* b, float f)
+void fn_802AED48(void *self, const void *a, const void *b, float f)
 {
-    unsigned int ax = a[0], ay = a[1], az = a[2];
-    unsigned int bx = b[0], by = b[1], bz = b[2];
-    unsigned int* dst = self;
-    dst[0] = ax;
-    dst[1] = ay;
-    dst[2] = az;
-    dst[3] = bx;
-    dst[4] = by;
-    dst[5] = bz;
-    *(float*)((char*)self + 0x18) = f;
+    typedef struct { unsigned int x, y, z; } Point;
+    struct Segment { Point a, b; float f; } *dst = self;
+    dst->a = *(const Point *)a;
+    dst->b = *(const Point *)b;
+    dst->f = f;
 }
 
 void fn_802AED80(void* self, void* src)
