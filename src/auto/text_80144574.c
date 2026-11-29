@@ -14,3 +14,11 @@ struct Obj {
 };
 struct Owner { char pad[0x10]; Obj *obj; char pad2[0x10]; float limit; };
 extern "C" int fn_80144574(Owner *self);
+
+extern "C" int fn_80144574(Owner *self)
+{
+    if (self->obj->v33() >= self->limit) {
+        return 2;
+    }
+    return 1;
+}
