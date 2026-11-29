@@ -6,3 +6,12 @@ unsigned long fn_801AD9C8(void)
 {
     return lbl_805578E0;
 }
+
+extern unsigned char lbl_805578DD;
+extern unsigned char lbl_805578DC;
+void fn_801AD9D0(void)
+{
+    lbl_805578DD = 0;
+    lbl_805578DC = 0;
+}
+
