@@ -12,8 +12,10 @@ void fn_80157E4C(void)
     unsigned int i;
     if (p != 0) {
         e = *(char**)(p + 0x130);
-        for (i = 0; i < *(unsigned int*)(p + 0x12c); i++) {
+        i = 0;
+        while (i < *(unsigned int*)(p + 0x12c)) {
             fn_80157FF0(e);
+            i++;
             e += 0xc4;
         }
     }
