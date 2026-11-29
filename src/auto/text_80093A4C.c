@@ -7,6 +7,10 @@ float fn_80093AA0(void)
     return lbl_80554F9C;
 }
 
+void fn_80093AB4(unsigned char *p) {
+    p[0x160c] = 1;
+}
+
 extern char lbl_8049927C[];
 extern char lbl_80499294[];
 extern float lbl_804613D0[];
