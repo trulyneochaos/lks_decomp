@@ -712,7 +712,8 @@ extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
 extern int fn_803E1CF0(int);
 extern int fn_803E1C10(int, void *, int, int (*)(int, void *), void *);
 #pragma push
-#pragma peephole off
+#pragma optimize_for_size off
+#pragma global_optimizer off
 void fn_803DCC24(void)
 {
     gDBCommTable.unk_0xC(&gDBCommTable);
@@ -2079,6 +2080,17 @@ int fn_803E4220(void** info)
     return nandConvertErrorCode(result);
 }
 
+int fn_803E428C(void* file, void (*callback)(int, void*), void* block)
+{
+    if (!nandIsInitialized())
+        return -0x80;
+    if (((unsigned char*)file)[0x8a] != 1)
+        return -8;
+    *(void (**)(int, void*))((char*)block + 4) = callback;
+    ((void**)block)[2] = file;
+    return nandConvertErrorCode(fn_803E0AE8(*(void**)file, fn_803E4314, block));
+}
+
 void fn_803E4314(int result, void* block)
 {
     if (result == 0) {
@@ -2102,6 +2114,10 @@ extern int s_libState_80558338;
 int nandIsInitialized(void)
 {
     return s_libState_80558338 == 2;
+}
+
+void nandReportErrorCode(void)
+{
 }
 
 #pragma pop
