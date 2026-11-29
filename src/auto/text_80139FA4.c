@@ -27,6 +27,7 @@ extern "C" char* fn_8014B214(void* a, int b);
 #pragma cplusplus on
 extern "C" void fn_80139FA4(int unused, int b, int c) {
     fn_80139EE0()->slot2C(c);
-    fn_8014B214(fn_8014A978(), b)[0x3ac] = 0;
+    char *r = fn_8014B214(fn_8014A978(), b);
+    r[0x3ac] = 0;
 }
 #pragma cplusplus reset
