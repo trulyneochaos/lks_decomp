@@ -952,6 +952,37 @@ unsigned int OSGetConsoleSimulatedMem2Size(void) {
     return *(volatile unsigned int *)0x8000311c;
 }
 
+int fn_8039FAB4(int enable) {
+    if (enable) {
+        volatile unsigned short *reg = (volatile unsigned short *)0xCC004000;
+        reg[0x8] = 0xff;
+        __OSMaskInterrupts(0xf0000000);
+    }
+    return 1;
+}
+
+extern void MEMIntrruptHandler(short, void *);
+extern void BATConfig(void);
+extern unsigned char ShutdownFunctionInfo_804B3A70[];
+extern unsigned int __OSUnmaskInterrupts(unsigned int);
+void __OSInitMemoryProtection(void)
+{
+    int level = OSDisableInterrupts();
+    volatile unsigned short *mem = (volatile unsigned short *)0xCC004000;
+    mem[0x20 / 2] = 0;
+    mem[0x10 / 2] = 0xFF;
+    __OSMaskInterrupts(0xF0000000);
+    __OSSetInterruptHandler(0, MEMIntrruptHandler);
+    __OSSetInterruptHandler(1, MEMIntrruptHandler);
+    __OSSetInterruptHandler(2, MEMIntrruptHandler);
+    __OSSetInterruptHandler(3, MEMIntrruptHandler);
+    __OSSetInterruptHandler(4, MEMIntrruptHandler);
+    OSRegisterShutdownFunction(ShutdownFunctionInfo_804B3A70);
+    BATConfig();
+    __OSUnmaskInterrupts(0x08000000);
+    OSRestoreInterrupts(level);
+}
+
 #pragma pop
 extern unsigned int lbl_80557DB8;
 extern unsigned int lbl_80557DBC;
