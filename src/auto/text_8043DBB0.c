@@ -172,8 +172,8 @@ extern "C" void fn_80442C7C(char *self)
     }
 }
 
-extern void *fn_80449F40(void *list, void *iterator, void *node);
-void fn_80442CF4(char *self, void *node)
+extern "C" void *fn_80449F40(void *list, void *iterator, void *node);
+extern "C" void fn_80442CF4(char *self, void *node)
 {
     void *it = self + 0x1c;
     fn_80449F40(self + 0x18, &it, node);
