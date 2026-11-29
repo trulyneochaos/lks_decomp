@@ -18,3 +18,9 @@ struct Outer {
 };
 extern Outer **lbl_80557778;
 extern "C" void fn_80181410(void *, char *);
+
+extern "C" int fn_801DF6EC(void *p)
+{
+    fn_80181410(p, (*lbl_80557778)->inner->v33() + 0x3c);
+    return 1;
+}
