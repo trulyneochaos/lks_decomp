@@ -25,11 +25,11 @@ struct Ddc60Object {
 #pragma cplusplus reset
 
 extern void **lbl_80557778;
-int fn_801DDC60(void)
+#pragma cplusplus on
+extern "C" int fn_801DDC60(void)
 {
-    void *object = ((void **)*lbl_80557778)[4];
-    void *method = *(void **)object;
-    method = ((void **)method)[19];
-    ((void (*)(void *))method)(object);
+    Ddc60Object *object = ((Ddc60Object **)*lbl_80557778)[4];
+    object->v4C();
     return 1;
 }
+#pragma cplusplus reset
