@@ -5,3 +5,9 @@ int fn_801249E4(void)
 {
     return 0x1;
 }
+
+void fn_801249EC(int *p)
+{
+  *p = 0;
+}
+
