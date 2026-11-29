@@ -87,6 +87,9 @@ float fn_800EB6B8(void)
     return lbl_80559F70;
 }
 
+void fn_800EB6C0(void) {
+}
+
 int fn_800EB6C4(void)
 {
     return 0x0;
