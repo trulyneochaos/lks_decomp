@@ -13,14 +13,11 @@ public:
     virtual void s60(); virtual void s64(); virtual void s68(); virtual void s6C();
     virtual void s78(int);
 };
-#pragma cplusplus reset
-
+extern "C" {
 int fn_8007AF64(void*);
-typedef int (*Fn)(void *, int);
 void fn_8015463C(void *p)
 {
-    void **o = *(void ***)((char *)p + 0x8c);
-    ((Fn)(*(void ***)o)[0x78 / 4])(o, 1);
+    (*(VObj **)((char *)p + 0x8c))->s78(1);
 }
 
 int fn_80154654(void* p) { return fn_8007AF64(*(void**)((char*)p + 0x8c)); }
@@ -36,4 +33,5 @@ int fn_8015466C(void* p) { return fn_800E2808(*(void**)((char*)p + 0x8c)); }
 
 int fn_800E1A78(void*);
 int fn_80154674(void* p) { return fn_800E1A78(*(void**)((char*)p + 0x8c)); }
+}
 
