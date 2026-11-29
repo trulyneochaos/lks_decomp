@@ -8,6 +8,7 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
 extern void *memmove(void *dst, const void *src, unsigned long n);
 extern unsigned short lbl_805526A8[];
+void fn_803E3988(int result, void* block);
 extern unsigned long IPCGetBufferLo(void);
 extern unsigned long IPCGetBufferHi(void);
 extern void IPCSetBufferLo(int);
@@ -1826,6 +1827,37 @@ void fn_803E3A88(unsigned char *perm, unsigned int owner, unsigned int group, un
     if (other & 2)
         bits |= 2;
     *perm = bits;
+}
+
+void fn_803E3ADC(unsigned int perm, unsigned int *owner, unsigned int *group, unsigned int *other)
+{
+    *owner = 0;
+    *group = 0;
+    *other = 0;
+    if (perm & 0x10)
+        *owner |= 1;
+    if (perm & 0x20)
+        *owner |= 2;
+    if (perm & 4)
+        *group |= 1;
+    if (perm & 8)
+        *group |= 2;
+    if (perm & 1)
+        *other |= 1;
+    if (perm & 2)
+        *other |= 2;
+}
+
+void fn_803E3CBC(int result, void *block)
+{
+    if (result == 0) {
+        unsigned char *status = *(unsigned char **)((char *)block + 0x14);
+        status[6] = *(unsigned int *)((char *)block + 0x20);
+        fn_803E3A88(&status[7], *(unsigned int *)((char *)block + 0x24),
+                    *(unsigned int *)((char *)block + 0x28), *(unsigned int *)((char *)block + 0x2c));
+    }
+    result = nandConvertErrorCode(result);
+    (*(void (**)(int, void *))((char *)block + 4))(result, block);
 }
 
 extern int fn_803E3B68(void*, void*, void**, int, int);
