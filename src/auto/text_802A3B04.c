@@ -17,3 +17,14 @@ public:
     unsigned char unk21;
 };
 
+#pragma opt_propagation off
+
+extern "C" int fn_802A3B04(Object802A3B04 *self) {
+    if (self->slot20() != 0x75) {
+        return 0;
+    }
+    unsigned char state = 1;
+    bool result = true;
+    self->unk21 = state;
+    return result;
+}
