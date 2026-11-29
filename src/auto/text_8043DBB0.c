@@ -251,6 +251,39 @@ void fn_80443270(void)
 {
 }
 
+void *fn_80443274(unsigned char *object, const void *key, int recurse)
+{
+    if (fn_8043DBB0(object + 0xb4, key))
+        return object;
+    if (recurse) {
+        void **end = (void **)(object + 0x14);
+        void **node;
+        for (node = *end; node != end; node = *node) {
+            void *result = ((void * (***)(void *, const void *, int))node)[-1][15](node - 1, key, 1);
+            if (result != 0)
+                return result;
+        }
+    }
+    return 0;
+}
+
+void *fn_80443320(unsigned char *object, const void *key, int recurse)
+{
+    unsigned char *entry = *(unsigned char **)(object + 0x28);
+    if (entry != 0 && fn_8043DBDC(entry + 4, key))
+        return *(void **)(object + 0x28);
+    if (recurse) {
+        void **end = (void **)(object + 0x14);
+        void **node;
+        for (node = *end; node != end; node = *node) {
+            void *result = ((void * (***)(void *, const void *, int))node)[-1][16](node - 1, key, 1);
+            if (result != 0)
+                return result;
+        }
+    }
+    return 0;
+}
+
 unsigned int fn_80443DE8(void* self)
 {
     return *(unsigned int*)((char*)self + 0x28);
