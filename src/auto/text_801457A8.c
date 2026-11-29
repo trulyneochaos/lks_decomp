@@ -14,7 +14,4 @@ void fn_801457A8(char *self)
 }
 typedef struct VT { char pad[0x28]; short (*f)(void *); } VT;
 typedef struct Obj { VT *vt; } Obj;
-struct VObj801457A8;
-struct VTab801457A8 { char pad[0x28]; int (*f28)(struct VObj801457A8 *); };
-struct VObj801457A8 { struct VTab801457A8 *vt; };
-struct S801457A8 { char pad[0x10]; struct VObj801457A8 *obj; };
+
