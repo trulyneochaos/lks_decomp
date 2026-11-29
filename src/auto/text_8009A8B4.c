@@ -6,10 +6,3 @@ void fn_8009A8B4(int arg, void *object)
     void (**table)(void *, int) = *(void (***)(void *, int))object;
     table[3](object, arg);
 }
-#pragma cplusplus on
-class EventReceiver {
-public:
-    virtual void slot08();
-    virtual void slot0C(int);
-};
-#pragma cplusplus reset
