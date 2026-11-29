@@ -10,3 +10,6 @@ int fn_8005B5A4(void)
 {
     return 0x0;
 }
+
+unsigned char fn_8005B5AC(char *p) { return *(unsigned char *)(p + 0xa0); }
+
