@@ -16,3 +16,14 @@ public:
     virtual void Slot14();
     virtual void GetVector(TransformVector *);
 };
+
+extern "C" void fn_8004FDF0(TransformSource *, TransformVector *);
+extern "C" void fn_8004BFF4(void *, void *, void *);
+extern "C" void fn_8004FE90(TransformSource *self, void *dst)
+{
+    TransformVector second;
+    TransformVector first;
+    fn_8004FDF0(self, &first);
+    self->GetVector(&second);
+    fn_8004BFF4(dst, &second, &first);
+}
