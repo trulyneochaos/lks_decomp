@@ -4,7 +4,7 @@ extern void fn_802895B0(void*, float);
 extern float lbl_8055AA98;
 
 static inline void Apply8015D7D8(void* obj, float v) {
-    if (v <= lbl_8055AA98) {
+    if (v <= 0.0f) {
         v = 1.0f;
     }
     fn_802895B0(obj, v);
