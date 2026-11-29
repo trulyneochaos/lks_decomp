@@ -9,10 +9,9 @@ typedef struct {
     u32 unk_0x4;
 } Unk_80118650;
 
-extern void fn_801122E4();
+extern void fn_801122E4(void*, Unk_80118650*, void*);
 
 #pragma optimize_for_size on
-extern void fn_801122E4(void*, Unk_80118650*, void*);
 int fn_80118650(void* p, const Unk_80118650* q, void* context)
 {
     Unk_80118650 local;
