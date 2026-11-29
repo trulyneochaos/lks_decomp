@@ -25,3 +25,10 @@ public:
     virtual void vE8(); virtual void vEC();
     virtual unsigned int vF0();
 };
+
+extern "C" void fn_8004F9B8(Obj8004F9B8 *self)
+{
+    int p = fn_8014CF58(*(int *)((char *)self + 0x10)) + 0x1a4;
+    if (p != 0)
+        fn_80228CBC(p, ~self->vF0() & 0x3ff);
+}
