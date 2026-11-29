@@ -47,6 +47,16 @@ void fn_8014A760(void* p) {
     }
 }
 
+extern float fn_8014E598(void*);
+extern float lbl_8055A92C;
+float fn_8014A774(void* p) {
+    void* q = *(void**)((char*)p + 0x2c);
+    if (q == 0) {
+        return lbl_8055A92C;
+    }
+    return fn_8014E598(q);
+}
+
 void fn_8014A790(void* p) {
     fn_80152BA0((char*)p + 0x2dc);
 }
