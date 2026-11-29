@@ -11,4 +11,3 @@ void fn_8006F3BC(char *p) {
     c.a = *(unsigned char *)(p + 0xf);
     fn_803C1008(&c, *(int *)(p + 0x10));
 }
-typedef struct { unsigned char r, g, b, a; } Col4;
