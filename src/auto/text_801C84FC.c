@@ -23,3 +23,8 @@ public:
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_801C84FC(unsigned int arg, Dispatch801C84FC *object)
+{
+    object->slot4C((unsigned short)arg);
+}
