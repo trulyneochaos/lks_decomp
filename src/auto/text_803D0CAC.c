@@ -652,8 +652,7 @@ extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
 int fn_803D9F2C(void)
 {
-    void (**callback)(void) = lbl_8050F1AC;
-    return (int)*callback;
+    return *(int*)(&lbl_8050F1AC);
 }
 #pragma scheduling reset
 int fn_803DA04C(int arg0, int *arg1)
@@ -711,12 +710,13 @@ extern unsigned long strnlen(const char *, unsigned long);
 extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
 extern int fn_803E1CF0(int);
 extern int fn_803E1C10(int, void *, int, int (*)(int, void *), void *);
-#pragma opt_tail_call off
+#pragma push
+#pragma tail_call off
 void fn_803DCC24(void)
 {
     gDBCommTable.unk_0xC(&gDBCommTable);
 }
-#pragma opt_tail_call reset
+#pragma pop
 void fn_803DCC54(void)
 {
     if ((unsigned)TRK_Use_BBA == 0 && (unsigned)gDBCommTable.unk_0x4 != 0) {
@@ -1605,11 +1605,9 @@ void fn_803E2C94(void)
 void fn_803E2CA4(void* req, int fd)
 {
     int i;
-    void** reqs = IpcReqPtrArray_8050FE40;
-    int* fds = IpcFdArray_8050FDC0;
-    IpcNumPendingReqs_80558330--;
+    --IpcNumPendingReqs_80558330;
     for (i = 0; i < 32; i++) {
-        if (req == reqs[i] && fds[i] == fd) {
+        if (req == IpcReqPtrArray_8050FE40[i] && IpcFdArray_8050FDC0[i] == fd) {
             IpcReqPtrArray_8050FE40[i] = 0;
             IpcFdArray_8050FDC0[i] = -1;
             return;
@@ -1734,6 +1732,7 @@ int fn_803E30D0(const char* path)
 }
 
 extern void fn_803E4F90(int, void *);
+#pragma optimize_for_size off
 int fn_803E3240(const char *path, int callback, int *block)
 {
     if (!nandIsInitialized())
@@ -1761,8 +1760,6 @@ int fn_803E3240(const char *path, int callback, int *block)
         return nandConvertErrorCode(fn_803E0168((char *)absPath, fn_803E4F90, block));
     }
 }
-
-#pragma pop
 
 extern int nandIsInitialized(void);
 extern int nandConvertErrorCode(int);
@@ -1818,6 +1815,7 @@ int fn_803E34C0(int *ctx, int offset, int whence)
     case 0: mode = 0; break;
     case 1: mode = 1; break;
     case 2: mode = 2; break;
+    case 3: break;
     }
     return nandConvertErrorCode(((int (*)(int, int, int))fn_803E08CC)(fd, offset, mode));
 }
@@ -1830,13 +1828,11 @@ int fn_803E3560(int *ctx, void *offset, int whence, int callback, int *block)
     block[1] = callback;
     mode = -1;
     fd = *ctx;
-    if (whence == 1) {
-        mode = 1;
-    } else if (whence < 1) {
-        if (whence >= 0)
-            mode = 0;
-    } else if (whence < 3) {
-        mode = 2;
+    switch (whence) {
+    case 0: mode = 0; break;
+    case 1: mode = 1; break;
+    case 2: mode = 2; break;
+    case 3: break;
     }
     return nandConvertErrorCode(fn_803E08D0(fd, offset, mode, fn_803E4F90, block));
 }
@@ -2021,14 +2017,15 @@ int fn_803E3FA0(const char* path, int* info, unsigned char accType)
 int fn_803E402C(const char* path, int* info, unsigned char accType)
 {
     int result;
+    int status = 0;
     if (!nandIsInitialized()) {
         return -128;
     }
     result = nandOpen(path, accType, 0, 0, 1);
     if (result >= 0) {
+        ((unsigned char*)info)[0x8a] = 1;
         *info = result;
-        ((volatile unsigned char*)info)[0x8a] = 1;
-        return 0;
+        return status;
     }
     return nandConvertErrorCode(result);
 }
