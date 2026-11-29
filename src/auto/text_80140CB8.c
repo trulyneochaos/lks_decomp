@@ -11,3 +11,14 @@ public:
     virtual void unk_0xC();
     virtual int unk_0x10();
 };
+
+extern "C" int fn_80140CB8(void* p)
+{
+    VBase* o = *(VBase**)((char*)p + 0x10);
+    int r = o->unk_0x10();
+    void* q = (void*)fn_8014A978();
+    if (fn_8014B214(q, (short)r) != 0) {
+        fn_8014A688();
+    }
+    return 0;
+}
