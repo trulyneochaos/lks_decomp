@@ -20,11 +20,10 @@ public:
 extern char lbl_80498038[];
 extern void fn_8007BCC8(void *);
 extern void fn_800880C0(void *);
-void *fn_8007B64C(void *p)
-{
+extern "C" void *fn_8007B64C(Object8007B64C *p) {
     fn_8007BCC8(p);
-    *(void **)p = lbl_80498038;
+    *(char **)p = lbl_80498038;
     fn_800880C0((char *)p + 0x138);
-    ((void (**)(void *))*(void ***)p)[3](p);
+    p->slot0C();
     return p;
 }
