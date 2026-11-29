@@ -9,4 +9,17 @@ typedef struct {
     u32 unk_0x4;
 } Unk_80118650;
 
-extern void fn_801122E4(void*, Unk_80118650*);
+extern void fn_801122E4();
+
+#pragma optimize_for_size on
+int fn_80118650(void* p, const Unk_80118650* q)
+{
+    Unk_80118650 local;
+    u16 type = q->unk_0x0;
+    u32 value = q->unk_0x4;
+    *(volatile u32 *)&local.unk_0x4 = value;
+    local.unk_0x0 = type;
+    fn_801122E4(p, &local);
+    return 1;
+}
+#pragma optimize_for_size reset
