@@ -5,12 +5,12 @@
 #include "../src/auto/dispatch_8038846C.h"
 #pragma cplusplus reset
 
-void fn_803884B8(void *self, int a, int b)
+#pragma cplusplus on
+extern "C" void fn_803884B8(Dispatch* self, int a, int b)
 {
-    typedef unsigned char *(*DispatchFn)(void *, int);
-    DispatchFn *table = *(DispatchFn **)self;
-    unsigned char *returned = table[9](self, a);
-    if (returned != 0) {
-        returned[0xe] = (b == 0);
+    Returned* o = self->v24(a);
+    if (o != 0) {
+        o->unk_0xE = (b == 0);
     }
 }
+#pragma cplusplus reset
