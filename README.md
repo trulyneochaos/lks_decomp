@@ -10,13 +10,13 @@ https://github.com/trulyneochaos/lks_decomp/
 [actions]: https://github.com/trulyneochaos/lks_decomp/actions/workflows/build.yml
 
 <!--
-decomp.dev progress badges
-See https://decomp.dev/api for an API overview.
+decompilati.onl progress badges
+See https://decompilati.onl/docs for documentation.
 -->
 
-[Code Progress]: https://decomp.dev/trulyneochaos/lks_decomp.svg?mode=shield&measure=code&label=Code
-[Data Progress]: https://decomp.dev/trulyneochaos/lks_decomp.svg?mode=shield&measure=data&label=Data
-[progress]: https://decomp.dev/trulyneochaos/lks_decomp
+[Code Progress]: https://decompilati.onl/trulyneochaos/lks_decomp.svg?mode=shield&measure=code&label=Code
+[Data Progress]: https://decompilati.onl/trulyneochaos/lks_decomp.svg?mode=shield&measure=data&label=Data
+[progress]: https://decompilati.onl/trulyneochaos/lks_decomp
 
 <!--
 Replace with your Discord server's ID and invite URL.
@@ -30,7 +30,7 @@ A work-in-progress decompilation of Little King's Story.
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
 <!-- markdownlint-disable MD033 -->
-<img src="https://decomp.dev/trulyneochaos/lks_decomp.svg?w=512&h=256" width="512" height="256">
+<img src="https://decompilati.onl/trulyneochaos/lks_decomp.svg?w=512&h=256" width="512" height="256">
 <!-- markdownlint-enable MD033 -->
 
 Supported versions:
