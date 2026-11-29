@@ -7,10 +7,10 @@ extern void *fn_8014E97C(void *);
 extern int fn_8014CF58(void);
 extern void *fn_80056290(void *, int);
 typedef struct { unsigned char a; unsigned char b; } Pair;
-extern Pair fn_8020EDD0(void *, void *, int);
+extern void fn_8020EDD0(Pair *, void *, void *, int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-Pair fn_8020EF08(int index, int arg)
+void fn_8020EF08(Pair *out, int index, int arg)
 {
     Pair fb;
     void *manager;
@@ -19,19 +19,27 @@ Pair fn_8020EF08(int index, int arg)
     fb.a = 0xff;
     fb.b = 0;
     if (index < 0) {
-        return fb;
+        out->a = fb.a;
+        out->b = fb.b;
+        return;
     }
     manager = lbl_80557568;
     context = lbl_80557800;
     if (!manager || !context) {
-        return fb;
+        out->a = fb.a;
+        out->b = fb.b;
+        return;
     }
     entry = fn_8014E97C(context);
     if (!entry) {
-        return fb;
+        out->a = fb.a;
+        out->b = fb.b;
+        return;
     }
     if (!fn_8014CF58()) {
-        return fb;
+        out->a = fb.a;
+        out->b = fb.b;
+        return;
     }
-    return fn_8020EDD0(entry, fn_80056290(manager, index), arg);
+    fn_8020EDD0(out, entry, fn_80056290(manager, index), arg);
 }
