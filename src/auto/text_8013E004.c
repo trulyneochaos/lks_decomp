@@ -7,6 +7,8 @@ int fn_80133804(Ctx*, void*);
 int fn_80139F24(Ctx*, int);
 int fn_8014D96C(int, int, int);
 
+#pragma optimize_for_size on
+#pragma optimize_for_size on
 int fn_8013E004(Ctx* ctx, int arg, unsigned int type)
 {
     short a;
@@ -25,7 +27,10 @@ int fn_8013E004(Ctx* ctx, int arg, unsigned int type)
     b = fn_801336B4(ctx, &arg);
     c = fn_801336B4(ctx, &arg);
     idx = fn_801336B4(ctx, &arg);
-    if (idx >= 2 || idx < 0) {
+    if (idx >= 2) {
+        return -1;
+    }
+    if (idx < 0) {
         return -1;
     }
     r = fn_8014D96C(fn_80139F24(ctx, a), b, c);
