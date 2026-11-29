@@ -15,9 +15,6 @@ void fn_80093AB4(unsigned char *p) {
     p[0x160c] = 1;
 }
 
-extern char lbl_8049927C[];
-extern char lbl_80499294[];
-extern float lbl_804613D0[];
 void fn_80093AC0(void) {
 }
 
