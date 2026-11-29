@@ -4,7 +4,7 @@
 typedef struct { unsigned char pad[0x18]; unsigned char hi:4; unsigned char lo:4; } S80208;
 unsigned char *fn_80208BB0(void);
 unsigned char fn_80208DFC(void) {
-    unsigned char *p = fn_80208BB0();
-    if (p == 0) return 0;
-    return p[0x18] >> 4;
+    S80208 *p = (S80208 *)fn_80208BB0();
+    if (p != 0) return p->hi;
+    return 0;
 }
