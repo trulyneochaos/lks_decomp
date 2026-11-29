@@ -2164,6 +2164,17 @@ void fn_803E4E44(int result, void* block)
     (*(void (**)(int, void*))((char*)block + 4))(result, block);
 }
 
+int fn_803E4EC0(char* path)
+{
+    int level;
+    if (!nandIsInitialized())
+        return -128;
+    level = OSDisableInterrupts();
+    strcpy(path, s_currentDir_804C8A40);
+    OSRestoreInterrupts(level);
+    return 0;
+}
+
 #pragma pop
 
 #pragma pop
