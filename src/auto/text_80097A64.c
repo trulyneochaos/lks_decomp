@@ -10,3 +10,8 @@ unsigned long fn_80097A64(void)
 void fn_80097A6C(void) {
 }
 
+void fn_80097A70(unsigned char *p, int v) {
+    *(int *)(p + 0x1b8) = v;
+    *(int *)(p + 0x184) = v;
+}
+
