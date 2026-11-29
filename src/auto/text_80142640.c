@@ -11,7 +11,7 @@ extern int fn_80133804(void *, void *);
 extern void fn_80142404(short, float *, int, float, float, float);
 extern void fn_8013C20C(void *, float);
 extern float lbl_8055A8BC;
-#pragma peephole off
+#pragma opt_common_subs off
 int fn_80142640(Obj80142640 *self, int arg, unsigned int n)
 {
     int args = arg;
