@@ -12,3 +12,4 @@ void fn_8006F074(void)
     lbl_804D6FBC[0] = 0;
     __register_global_object(lbl_804D6FBC, fn_8006E0E0, lbl_804D6FB0);
 }
+__declspec(section ".ctors") void* const __sinit_fn_8006F074 = (void*)fn_8006F074;
