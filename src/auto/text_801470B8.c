@@ -13,5 +13,4 @@ void fn_801470B8(void)
     fn_8014E8E0(a, v);
     fn_8014D73C();
 }
-typedef struct VObj VObj;
-struct VObj { struct { int pad[10]; int (*f28)(VObj *); } *vt; };
+
