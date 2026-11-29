@@ -21,8 +21,8 @@ static inline int getArgP(int* q, int ok)
     if (type == ok) {
         return q[1];
     } else {
-        NameTbl t = lbl_804760B0;
         char buf[0x40];
+        NameTbl t = lbl_804760B0;
         sprintf(buf, lbl_8049D6D8, t.n[type], t.n[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
