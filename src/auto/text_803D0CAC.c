@@ -863,9 +863,10 @@ extern void fn_803DD250(void *, void *, unsigned long);
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int gdev_cc_read(void* buf, unsigned int count) {
+int gdev_cc_read(void* buf, int len) {
     unsigned char tmp[0x500];
     unsigned char* cc;
+    unsigned int count;
     int n;
     unsigned int rv = 0;
     void* dst = buf;
@@ -873,6 +874,7 @@ int gdev_cc_read(void* buf, unsigned int count) {
         return -0x2711;
     }
     cc = lbl_8050FC50;
+    count = len;
     while ((unsigned long)fn_803DD4B0(cc) < count) {
         rv = 0;
         if ((n = fn_803DD608()) == 0) {
@@ -883,7 +885,7 @@ int gdev_cc_read(void* buf, unsigned int count) {
         }
         fn_803DD358(cc, tmp, n);
     }
-    if (rv == 0) {
+    if (rv < 1u) {
         fn_803DD250(lbl_8050FC50, dst, count);
     }
     return rv;
@@ -1414,6 +1416,7 @@ void IPCWriteReg(int index, unsigned int value)
 
 #pragma peephole reset
 extern unsigned long lbl_80558310;
+#pragma dont_inline on
 unsigned long IPCGetBufferHi(void)
 {
     return lbl_80558310;
@@ -1472,6 +1475,78 @@ int IPCCltInit(void)
     }
     return result;
 }
+
+int fn_803E11AC(void)
+{
+    int result = 0;
+    unsigned long lo = IPCGetBufferLo();
+    unsigned long end = lo + 0x800;
+    if (end > IPCGetBufferHi()) {
+        result = -22;
+    } else {
+        hid_8055727C = iosCreateHeap((void *)lo, 0x800);
+        IPCSetBufferLo(end);
+    }
+    return result;
+}
+
+#pragma auto_inline off
+int fn_803E1698(void *fd, int (*callback)(int, void *), void *context)
+{
+    unsigned int *volatile request;
+    unsigned int *volatile *out = &request;
+    int result = 0;
+    if (!out) {
+        result = -4;
+    } else {
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        *out = packet;
+        if (!packet) {
+            result = -22;
+        } else {
+            packet[8] = (unsigned int)callback;
+            (*out)[9] = (unsigned int)context;
+            (*out)[10] = 0;
+            packet[0] = 2;
+            packet[2] = (unsigned int)fd;
+        }
+    }
+    if (!result)
+        result = __ios_Ipc2(request, callback);
+    return result;
+}
+
+#pragma auto_inline off
+int fn_803E1758(void *fd)
+{
+    unsigned int *volatile request;
+    unsigned int *volatile *out = &request;
+    int result = 0;
+    if (!out) {
+        result = -4;
+    } else {
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        *out = packet;
+        if (!packet) {
+            result = -22;
+        } else {
+            packet[8] = 0;
+            (*out)[9] = 0;
+            (*out)[10] = 0;
+            packet[0] = 2;
+            packet[2] = (unsigned int)fd;
+        }
+    }
+    if (!result)
+        result = __ios_Ipc2(request, 0);
+    return result;
+}
+#pragma auto_inline reset
+
+#pragma auto_inline reset
+
+#pragma auto_inline reset
+
 #pragma pop
 void *iosAllocAligned(int heap, unsigned size, unsigned alignment)
 {
@@ -1503,7 +1578,7 @@ void IPCiProfQueueReq(void *request, int fd)
         }
     }
 }
-#pragma optimize_for_size reset
+#pragma align_loops reset
 void fn_803E2C94(void)
 {
     --IpcNumUnIssuedReqs_80558334;
@@ -1512,8 +1587,8 @@ void fn_803E2C94(void)
 void fn_803E2CA4(void* req, int fd)
 {
     int i;
-    IpcNumPendingReqs_80558330 -= 1;
-    for (i = 0; i != 32; i++) {
+    --*(volatile int*)&IpcNumPendingReqs_80558330;
+    for (i = 0; i < 32; i++) {
         if (req == IpcReqPtrArray_8050FE40[i] && IpcFdArray_8050FDC0[i] == fd) {
             IpcReqPtrArray_8050FE40[i] = 0;
             IpcFdArray_8050FDC0[i] = -1;
@@ -1559,29 +1634,60 @@ int fn_803E2FA8(void* a, void* b, void* c, int d, int* block)
 
 int fn_803E3020(const char* path)
 {
+    unsigned int absPath[16];
+    int result;
     if (!nandIsInitialized()) {
         return -128;
     }
-    {
-        char absPath[64] = {0};
-        nandGenerateAbsPath(absPath, path);
-        if (nandIsPrivatePath(absPath)) {
-            return -102;
-        }
-        return nandConvertErrorCode(fn_803E0090(absPath));
+    absPath[0] = 0;
+    absPath[1] = 0;
+    absPath[2] = 0;
+    absPath[3] = 0;
+    absPath[4] = 0;
+    absPath[5] = 0;
+    absPath[6] = 0;
+    absPath[7] = 0;
+    absPath[8] = 0;
+    absPath[9] = 0;
+    absPath[10] = 0;
+    absPath[11] = 0;
+    absPath[12] = 0;
+    absPath[13] = 0;
+    absPath[14] = 0;
+    absPath[15] = 0;
+    nandGenerateAbsPath((char*)absPath, path);
+    if (nandIsPrivatePath((char*)absPath)) {
+        result = -102;
+    } else {
+        result = fn_803E0090((char*)absPath);
     }
+    return nandConvertErrorCode(result);
 }
 
 int fn_803E30D0(const char* path)
 {
+    unsigned int absPath[16];
     if (!nandIsInitialized()) {
         return -128;
     }
-    {
-        char absPath[64] = {0};
-        nandGenerateAbsPath(absPath, path);
-        return nandConvertErrorCode(fn_803E0090(absPath));
-    }
+    absPath[0] = 0;
+    absPath[1] = 0;
+    absPath[2] = 0;
+    absPath[3] = 0;
+    absPath[4] = 0;
+    absPath[5] = 0;
+    absPath[6] = 0;
+    absPath[7] = 0;
+    absPath[8] = 0;
+    absPath[9] = 0;
+    absPath[10] = 0;
+    absPath[11] = 0;
+    absPath[12] = 0;
+    absPath[13] = 0;
+    absPath[14] = 0;
+    absPath[15] = 0;
+    nandGenerateAbsPath((char*)absPath, path);
+    return nandConvertErrorCode(fn_803E0090((char*)absPath));
 }
 
 #pragma pop
@@ -1680,7 +1786,7 @@ int fn_803E70D0(void* dst, unsigned int id)
     level = OSDisableInterrupts();
     buf = ConfBuf_805103A0;
     if (id < lbl_80558354 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
-        (offset = *(unsigned short*)((char*)(buf + table) + ((-id) << 1))) != 0) {
+        (offset = (-id)[(unsigned short*)(buf + table)]) != 0) {
         found = fn_803E6814(buf + *(unsigned short*)(buf + offset), &item);
     } else {
         found = 0;
