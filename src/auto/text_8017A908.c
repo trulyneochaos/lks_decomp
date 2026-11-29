@@ -6,10 +6,11 @@ extern void* fn_8005FE94(int);
 extern void fn_80060430(void*, int);
 int fn_8017A908(int a, int b)
 {
-    if (b == 1) {
-        unsigned short s = fn_8016FEB0();
-        fn_80060430(fn_8005FE94(0), s);
-        return 1;
+    int s;
+    if (b != 1) {
+        return 0;
     }
-    return 0;
+    s = fn_8016FEB0() & 0xFFFF;
+    fn_80060430(fn_8005FE94(0), s);
+    return 1;
 }
