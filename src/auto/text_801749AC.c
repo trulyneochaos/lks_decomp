@@ -15,5 +15,4 @@ unsigned long fn_801749AC(unsigned long a, int b)
     }
     return 1;
 }
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
+
