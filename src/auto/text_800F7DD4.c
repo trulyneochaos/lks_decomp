@@ -2,10 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_800FA760(void);
+extern const float lbl_8055A0DC;
+extern const float lbl_8055A0E0;
 float fn_800F7DD4(void) {
     int value = fn_800FA760();
     if (value < 0) {
-        return 0.0f;
+        return lbl_8055A0DC;
     }
-    return (float)value / 127.0f;
+    return (float)value / lbl_8055A0E0;
 }
