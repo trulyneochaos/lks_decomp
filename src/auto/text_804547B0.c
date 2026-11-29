@@ -112,10 +112,4 @@ void fn_80454AEC(void *p)
     OSRestoreInterrupts(enabled);
     fn_80454720(p);
 }
-static inline void unlock_804547B0(void)
-{
-    int e = OSDisableInterrupts();
-    fn_803A03AC(lbl_80554E10);
-    fn_803A3084(lbl_805585A8);
-    OSRestoreInterrupts(e);
-}
+
