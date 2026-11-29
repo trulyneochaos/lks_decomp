@@ -1,6 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Unk800D7E2CRef {
+    void *object;
+} Unk800D7E2CRef;
+
+typedef struct Unk800D7E2C {
+    char pad[0x28];
+    unsigned char active;
+    Unk800D7E2CRef ref;
+} Unk800D7E2C;
+
 extern void fn_801B9078(void *, int);
 extern void fn_80156FA4(void *);
 void fn_800D7E2C(char *self)
@@ -12,12 +22,3 @@ void fn_800D7E2C(char *self)
     }
     fn_80156FA4(self);
 }
-typedef struct Unk800D7E2CRef {
-    void *object;
-} Unk800D7E2CRef;
-
-typedef struct Unk800D7E2C {
-    char pad[0x28];
-    unsigned char active;
-    Unk800D7E2CRef ref;
-} Unk800D7E2C;
