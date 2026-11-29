@@ -2081,7 +2081,7 @@ int fn_803E4220(void** info)
 }
 
 #pragma push
-#pragma inline off
+#pragma auto_inline off
 int fn_803E428C(void* file, void (*callback)(int, void*), void* block)
 {
     if (!nandIsInitialized())
@@ -2111,6 +2111,12 @@ int nandIsPrivatePath(const char* path)
     return fn_803CE6C8(path, lbl_804C8A90, 8) == 0;
 }
 
+int fn_803E4688(const char *path)
+{
+    extern const char lbl_804C8A9C[];
+    return fn_803CE6C8(path, lbl_804C8A9C, 9) == 0 && (signed char)path[9] != 0;
+}
+
 extern const char lbl_804C8A9C[];
 extern int s_libState_80558338;
 int nandIsInitialized(void)
@@ -2120,6 +2126,11 @@ int nandIsInitialized(void)
 
 void nandReportErrorCode(void)
 {
+}
+
+void fn_803E4B18(int result, int *done)
+{
+    *done = 1;
 }
 
 #pragma pop
