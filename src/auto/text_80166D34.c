@@ -9,3 +9,13 @@ struct Own_80166D34 {
     int pad;
     Iface_80166D34 sub;
 };
+
+extern "C" int fn_80166D34(Own_80166D34* self, void* arg)
+{
+    int r = 0;
+    int v = self->sub.v1(0x74696d67, arg, 0);
+    if (v != 0) {
+        r = v;
+    }
+    return r;
+}
