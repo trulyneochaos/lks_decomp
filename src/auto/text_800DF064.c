@@ -2,3 +2,16 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void fn_800DF024(void);
+extern void fn_803C552C(void *, void (*)(void), int, int);
+extern void __dl__FPv(void *);
+void *dtor_800DF064(void *p, int flag) {
+    if (p != 0) {
+        fn_803C552C(p, fn_800DF024, 0x1e4, 2);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
