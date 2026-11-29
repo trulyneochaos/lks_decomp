@@ -11,3 +11,12 @@ public:
 };
 extern "C" void *fn_8019BAA0(void);
 extern "C" void fn_8019DAB4(void *, int);
+
+extern "C" void fn_8022F58C(Obj8022F58C *o)
+{
+    void *p = fn_8019BAA0();
+    if (p != 0) {
+        o->v2();
+        fn_8019DAB4(p, 0x26);
+    }
+}
