@@ -4,3 +4,9 @@
 int fn_8020A550(const void* a, const void* b) {
     return *(const unsigned short*)a - *(const unsigned short*)b;
 }
+
+int fn_8020A560(const unsigned short **left, const unsigned short **right)
+{
+    return (*left)[5] - (*right)[5];
+}
+
