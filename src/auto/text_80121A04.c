@@ -5,3 +5,9 @@ int fn_80121A04(void)
 {
     return 0x0;
 }
+
+unsigned char fn_80121A0C(const void* object)
+{
+    return *((const unsigned char*)object + 0x681);
+}
+
