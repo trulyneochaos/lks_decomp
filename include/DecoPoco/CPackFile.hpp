@@ -3,13 +3,12 @@
 
 #include "DecoPoco\CPackInfo.hpp"
 
-class CPackFile
+class CPackFileBase
 {
 	public:
-		CPackFile();
-		CPackFile(char* FilePointer);
-		virtual ~CPackFile();
-	private:
+		CPackFileBase() : Padding1(0) {}
+		virtual ~CPackFileBase() {}
+	protected:
 		// Padding1 is a class in the original: its inline ctor and dtor are what store 0
 		// into 0x8 before the vptr in the ctors and behind the addic./beq guard in ~CPackFile.
 		class PackPadding
@@ -22,6 +21,15 @@ class CPackFile
 		};
 		int PackageType;
 		PackPadding Padding1;
+};
+
+class CPackFile : public CPackFileBase
+{
+	public:
+		CPackFile();
+		CPackFile(char* FilePointer);
+		virtual ~CPackFile();
+	private:
 		CPackInfo PackInfo;
 	public:
 		void CPackFil1e(const char* filePointer);
