@@ -11,3 +11,4 @@ void fn_802E45D4(void)
     lbl_80557C00 = lbl_804AD538;
     __register_global_object(&lbl_80557C00, fn_802E45F8, lbl_804E11D8);
 }
+__declspec(section ".ctors") void* const __sinit_fn_802E45D4 = (void*)fn_802E45D4;
