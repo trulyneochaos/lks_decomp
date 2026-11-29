@@ -1,8 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern const float lbl_8055D040;
+
 void fn_80287F44(char* state) {
-    float zero = 0.0f;
+    float zero = lbl_8055D040;
     volatile float origin[3];
 
     *(volatile unsigned char*)(state + 0x7C) = 1;
