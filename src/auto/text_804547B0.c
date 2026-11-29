@@ -69,6 +69,7 @@ void fn_80454910(void *p)
     ((volatile unsigned char *)p)[0x6f] = 0;
 }
 
+#pragma scheduling reset
 extern int fn_803A04E0(void *p);
 extern void fn_803A03AC(void *p);
 extern void OSSleepThread(void *q);
