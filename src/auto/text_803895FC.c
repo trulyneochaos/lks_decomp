@@ -16,4 +16,4 @@ void fn_803895FC(char* a, char* b) {
     fn_803C41F8(p, 0);
     fn_803C4300(0);
 }
-typedef struct { char pad[0x50]; unsigned char flag : 1; } S50_803895FC;
+
