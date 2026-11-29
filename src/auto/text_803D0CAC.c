@@ -2026,6 +2026,17 @@ int fn_803E402C(const char* path, int* info, unsigned char accType)
     }
     return nandConvertErrorCode(result);
 }
+
+int fn_803E40B8(const char* path, void* info, unsigned char accType, void* callback, void** block)
+{
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    block[1] = callback;
+    block[2] = info;
+    return nandConvertErrorCode(nandOpen(path, accType, block, 1, 0));
+}
+
 #pragma pop
 
 #pragma pop
