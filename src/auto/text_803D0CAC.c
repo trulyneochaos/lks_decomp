@@ -1925,12 +1925,13 @@ void fn_803E3A88(unsigned char *perm, unsigned int owner, unsigned int group, un
     *perm = bits;
 }
 
-void fn_803E3ADC(unsigned int perm, volatile unsigned int *owner, unsigned int *group, volatile unsigned int *other)
+void fn_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other)
 {
+    unsigned int ownerRead = perm & 0x10;
     *owner = 0;
     *group = 0;
     *other = 0;
-    if (perm & 0x10)
+    if (ownerRead)
         *owner |= 1;
     if (perm & 0x20)
         *owner |= 2;
@@ -2062,6 +2063,14 @@ void nandOpenCallback(int result, void** block)
     } else {
         ((void (*)(int, void**))block[1])(nandConvertErrorCode(result), block);
     }
+}
+
+void fn_803E4314(int, void*);
+extern int fn_803CE6C8(const void*, const void*, unsigned int);
+extern const char lbl_804C8A90[];
+int nandIsPrivatePath(const char* path)
+{
+    return fn_803CE6C8(path, lbl_804C8A90, 8) == 0;
 }
 
 #pragma pop
