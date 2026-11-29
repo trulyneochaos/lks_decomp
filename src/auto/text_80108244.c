@@ -14,4 +14,3 @@ void fn_80108244(char **p, int b) {
         e += 0x320;
     } while (i < 9);
 }
-#pragma use_lmw_stmw on
