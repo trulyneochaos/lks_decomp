@@ -24,9 +24,13 @@ extern void fn_80249C98(void *, float *, int);
 
 static inline void Error802673AC(int type)
 {
-    ErrorNames802673AC errors = lbl_804786E8;
+    const char *names[4];
     char message[64];
-    sprintf(message, lbl_8049D6D8, errors.names[type]);
+    names[0] = lbl_804786E8.names[0];
+    names[1] = lbl_804786E8.names[1];
+    names[2] = lbl_804786E8.names[2];
+    names[3] = lbl_804786E8.names[3];
+    sprintf(message, lbl_8049D6D8, names[type]);
     if (lbl_805575D8)
         lbl_805575D8(lbl_805575DC, message);
     OSReport(lbl_8049D6C8, message);
