@@ -3,9 +3,8 @@
 
 extern void (*lbl_804A4570[])(void *);
 void *fn_8018A90C(void *self) {
-    *(void (**)(void *))self = (void (*)(void *))lbl_804A4570;
-    lbl_804A4570[2](self);
+    void (*init)(void *) = lbl_804A4570[2];
+    *(void (***)(void *))self = lbl_804A4570;
+    init(self);
     return self;
 }
-typedef void (*Callback)(void *);
-extern Callback lbl_804A4570[];
