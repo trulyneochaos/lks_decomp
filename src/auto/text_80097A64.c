@@ -6,3 +6,7 @@ unsigned long fn_80097A64(void)
 {
     return lbl_80557670;
 }
+
+void fn_80097A6C(void) {
+}
+
