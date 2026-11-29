@@ -1,5 +1,5 @@
 Little King's Story  
-[![Build Status]][actions] [![Code Progress]][progress] [![Data Progress]][progress]
+[![Build Status]][actions] [![Decompiled]][progress] [![Matching]][progress]
 =============
 
 <!--
@@ -16,7 +16,6 @@ See https://decompilati.onl/docs for documentation.
 
 [![Decompiled](https://decompilati.onl/badge/little-king-s-story.svg)](https://decompilati.onl/projects/little-king-s-story)
 [![Matching](https://decompilati.onl/badge/little-king-s-story/matching.svg)](https://decompilati.onl/projects/little-king-s-story)
-[progress]: https://decompilati.onl/trulyneochaos/lks_decomp
 
 <!--
 Replace with your Discord server's ID and invite URL.
