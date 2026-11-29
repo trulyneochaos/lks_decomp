@@ -24,12 +24,9 @@ static inline int getArgP(int* q, int ok)
         NameTbl t;
         char buf[0x40];
         const char* s;
-        t.n[0] = lbl_804760B0.n[0];
-        t.n[1] = lbl_804760B0.n[1];
-        t.n[2] = lbl_804760B0.n[2];
-        t.n[3] = lbl_804760B0.n[3];
+        t = lbl_804760B0;
         s = t.n[type];
-        sprintf(buf, lbl_8049D6D8, s, t.n[0]);
+        sprintf(buf, lbl_8049D6D8, s);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -37,4 +34,21 @@ static inline int getArgP(int* q, int ok)
         OSReport(lbl_80555040);
         return 0;
     }
+}
+
+int fn_80229E2C(int* p, int n)
+{
+    int a;
+    float x, y;
+    if (n != 3) return 0;
+    a = getArgP(p, 0);
+    x = (float)getArgP(p + 2, 0);
+    y = (float)getArgP(p + 4, 0);
+    fn_8017FA20();
+    if (fn_80229710(fn_801811E4(), a) == 0) {
+        OSReport(lbl_804760C0 + 0xd0);
+        return 0;
+    }
+    fn_800F4010(x, y);
+    return 1;
 }
