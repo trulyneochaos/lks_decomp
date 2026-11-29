@@ -1795,6 +1795,16 @@ int fn_803E3894(void* a, void* b, void* c, int d, int* block)
     return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 1));
 }
 
+extern int fn_803E3B68(void*, void*, void**, int, int);
+#pragma push
+#pragma optimize_for_size on
+int fn_803E3D30(void* path, void* status)
+{
+    if (nandIsInitialized())
+        return nandConvertErrorCode(fn_803E3B68(path, status, 0, 0, 0));
+    return -128;
+}
+
 void fn_803E3E7C(int* arg0, int arg1) {
     *arg0 = arg1;
 }
