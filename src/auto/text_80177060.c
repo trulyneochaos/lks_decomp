@@ -45,7 +45,7 @@ static inline int getArgP(int* q, int ok)
         t.n[2] = src->n[2];
         t.n[3] = src->n[3];
         s = t.n[type];
-        sprintf(buf, lbl_8049D6D8, s, t.n[0]);
+        sprintf(buf, lbl_8049D6D8, s);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
