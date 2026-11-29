@@ -12,3 +12,4 @@ void fn_8020A578(void)
     fn_8007288C(object + 4);
     __register_global_object(object, fn_8020A5C4, lbl_804DF3C8);
 }
+__declspec(section ".ctors") void* const __sinit_fn_8020A578 = (void*)fn_8020A578;
