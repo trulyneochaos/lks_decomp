@@ -34,3 +34,11 @@ void fn_80444390(unsigned int *out, const short *in)
     *out = color.word;
 }
 
+void *fn_80445524(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
