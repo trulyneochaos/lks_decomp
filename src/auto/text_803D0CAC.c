@@ -2080,6 +2080,8 @@ int fn_803E4220(void** info)
     return nandConvertErrorCode(result);
 }
 
+#pragma push
+#pragma inline off
 int fn_803E428C(void* file, void (*callback)(int, void*), void* block)
 {
     if (!nandIsInitialized())
@@ -2090,7 +2092,7 @@ int fn_803E428C(void* file, void (*callback)(int, void*), void* block)
     ((void**)block)[2] = file;
     return nandConvertErrorCode(fn_803E0AE8(*(void**)file, fn_803E4314, block));
 }
-
+#pragma pop
 void fn_803E4314(int result, void* block)
 {
     if (result == 0) {
