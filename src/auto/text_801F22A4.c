@@ -3,6 +3,9 @@
 typedef struct {
     char* name[4];
 } Tbl801F22A4;
+typedef struct {
+    int w0, w1, w2, w3;
+} W801F22A4;
 extern const Tbl801F22A4 lbl_80473548;
 
 extern void OSReport(const char* format, ...);
@@ -23,8 +26,10 @@ int fn_801F22A4(unsigned int* p) {
     if (p[0] == 0) {
         id = p[1];
     } else {
-        Tbl801F22A4 t = lbl_80473548;
+        Tbl801F22A4 t;
         char buf[0x40];
+        const Tbl801F22A4 *s = &lbl_80473548;
+        t = *s;
         sprintf(buf, lbl_8049D6D8, t.name[p[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
@@ -40,8 +45,10 @@ int fn_801F22A4(unsigned int* p) {
     if (p[2] == 0) {
         id2 = p[3];
     } else {
-        Tbl801F22A4 t2 = lbl_80473548;
+        Tbl801F22A4 t2;
         char buf2[0x40];
+        const Tbl801F22A4 *s2 = &lbl_80473548;
+        t2 = *s2;
         sprintf(buf2, lbl_8049D6D8, t2.name[p[2]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
