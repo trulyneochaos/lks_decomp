@@ -762,10 +762,13 @@ unsigned short fn_8039DF6C(void)
 
     if (old != 0xffff)
         return old;
-    if (*(int*)0x800000CC == 0) {
+    switch (*(int*)0x800000CC) {
+    case 0:
         enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
         lbl_805570B0 = enc;
-    } else {
+        break;
+    case -1:
+    default:
         enc = 0;
         lbl_805570B0 = enc;
     }
@@ -793,7 +796,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
     }
     if (encode <= 5) {
         lbl_805570B0 = encode;
-        if (encode >= 3 && encode != 6)
+        if (encode >= 3)
             lbl_80557D90 = fn_8039E564;
     }
     return old;
@@ -983,6 +986,36 @@ void fn_803A0298(unsigned int *queue)
     OSInitThreadQueue(queue);
     queue[2] = 0;
     queue[3] = 0;
+}
+
+void fn_803A0474(char *thread)
+{
+    char *mutex;
+    while ((mutex = *(char **)(thread + 0x2f4)) != 0) {
+        char *next = *(char **)(mutex + 0x10);
+        if (next == 0)
+            *(char **)(thread + 0x2f8) = 0;
+        else
+            *(char **)(next + 0x14) = 0;
+        *(char **)(thread + 0x2f4) = next;
+        *(int *)(mutex + 0xc) = 0;
+        *(char **)(mutex + 8) = 0;
+        fn_803A3084(mutex);
+    }
+}
+
+extern unsigned int fn_803A1F1C(void);
+extern unsigned int lbl_80557D78;
+extern void fn_8039CE7C(int, unsigned int, int *);
+void fn_803A059C(unsigned int offset, int arg)
+{
+    int result;
+    OSDisableInterrupts();
+    fn_80399FA0(0x81280000);
+    fn_80399F88(0x812f0000);
+    result = 0;
+    lbl_80557D78 = *(unsigned int *)0x80003194;
+    fn_8039CE7C(arg, offset | 0x80000000, &result);
 }
 
 #pragma pop
