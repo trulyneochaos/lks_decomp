@@ -7,3 +7,12 @@ typedef struct {
     float target;
     int duration;
 } ValueTransition;
+
+void fn_802EF654(ValueTransition *self, int target, int duration)
+{
+    self->duration = duration;
+    self->target = (float)target;
+    if (duration == 0)
+        self->current = self->target;
+    self->currentInt = (int)self->current;
+}
