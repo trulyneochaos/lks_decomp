@@ -10,10 +10,3 @@ void fn_8007F12C(void *p)
         (*(void (**)(void *, int, int, int))((char *)*(void **)obj + 0xc))(obj, 1, 0, 0);
     }
 }
-#pragma cplusplus on
-
-class C8007F12C {
-public:
-    virtual void v08();
-    virtual void v0C(int, int, int);
-};
