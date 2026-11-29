@@ -127,6 +127,119 @@ void fn_80453988(void** p) {
     *p = lbl_804D684C;
 }
 
+void *fn_80453998(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
+extern float fn_80457CCC(void* obj);
+extern float fn_80457250(void* obj);
+#pragma opt_propagation off
+int fn_804539D8(void* unused, int cmd, float* args)
+{
+    char* obj;
+    float f;
+    float t;
+    float prod;
+    int n;
+    float step;
+    float diff;
+
+    if (cmd == 10) {
+        obj = *(char**)args;
+        f = args[2];
+        t = *(float*)(obj + 0x30);
+        t = t + fn_80457CCC(obj);
+        *(float*)(obj + 0x2c) = f;
+        *(float*)(obj + 0x30) = t;
+        return 3;
+    } else if (cmd < 10) {
+        if (cmd >= 9) {
+            obj = *(char**)args;
+            n = *(int*)(obj + 0x58);
+            if (n > 0) {
+                if (*(unsigned char*)(obj + 0x43) != 0) {
+                    step = *(float*)(obj + 0x44);
+                } else {
+                    step = fn_80457250(obj);
+                }
+                step = (float)n * step;
+                diff = (*(float*)(obj + 0x2c) - args[2]) / step;
+                prod = step * (float)((int)diff + 1);
+                *(float*)(obj + 0x2c) = args[2] + prod;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+extern float fn_804572B0(void* obj);
+extern double __fsel(double, double, double);
+#pragma fp_contract off
+int fn_80453B08(void* unused, float* out, int cmd, float* args)
+{
+    char* a;
+    char* b;
+    float f, t, step, diff, hi, base, e, x0, x1, y;
+    int n;
+
+    switch (cmd) {
+    case 10:
+        a = *(char**)args;
+        out[2] = *(float*)(a + 0x2c);
+        out[1] = *(float*)(a + 0x30);
+        b = *(char**)args;
+        f = args[2];
+        t = *(float*)(b + 0x30);
+        t = t + fn_80457CCC(b);
+        *(float*)(b + 0x2c) = f;
+        *(float*)(b + 0x30) = t;
+        out[0] = *(float*)(a + 0x2c);
+        base = *(float*)(a + 0x30);
+        e = base + fn_804572B0(*(void**)args);
+        x0 = out[1];
+        x1 = out[0];
+        hi = out[2];
+        out[1] = __fsel(e - x0, x0, e);
+        out[0] = __fsel(hi - x1, x1, hi);
+        out[2] = __fsel(hi - x1, hi, x1);
+        out[3] = __fsel(e - x0, e, x0);
+        return 3;
+    case 9:
+            a = *(char**)args;
+            out[0] = *(float*)(a + 0x2c);
+            b = *(char**)args;
+            n = *(int*)(b + 0x58);
+            if (n > 0) {
+                if (*(unsigned char*)(b + 0x43) != 0) {
+                    step = *(float*)(b + 0x44);
+                } else {
+                    step = fn_80457250(b);
+                }
+                step = (float)n * step;
+                diff = (*(float*)(b + 0x2c) - args[2]) / step;
+                *(float*)(b + 0x2c) = args[2] + step * (float)((int)diff + 1);
+            }
+            {
+                out[2] = *(float*)(a + 0x2c);
+                out[1] = *(float*)(a + 0x30);
+                e = out[1] + fn_804572B0(a);
+                x0 = out[0];
+                hi = out[2];
+                out[0] = __fsel(hi - x0, x0, hi);
+                out[2] = __fsel(hi - x0, hi, x0);
+                x1 = out[1];
+                out[1] = __fsel(e - x1, x1, e);
+                out[3] = __fsel(e - x1, e, x1);
+                return 1;
+            }
+            break;
+    }
+    return 0;
+}
 void fn_80453CF0(void** p) {
     *p = lbl_804D6838;
 }
