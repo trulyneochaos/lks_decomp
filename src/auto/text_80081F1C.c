@@ -32,6 +32,14 @@ void fn_80081F58(void **handle, void *arg)
     }
 }
 
+void fn_80081F74(void **handle, void *arg)
+{
+    void *object = *handle;
+    if (object != 0) {
+        fn_8027A01C(object, 0, arg);
+    }
+}
+
 extern void fn_8027B34C(void *);
 void fn_80081F90(void **handle)
 {
