@@ -26,3 +26,11 @@ public:
     virtual void slot50();
     virtual void slot54(unsigned short value);
 };
+
+extern "C" char *fn_8012D790(void *);
+extern "C" unsigned short fn_8012D480(char *);
+extern "C" void fn_8011FF64(Object8011FF64 *self, void *arg)
+{
+    unsigned short value = fn_8012D480(fn_8012D790(arg));
+    self->slot54(value);
+}
