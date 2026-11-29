@@ -22,3 +22,7 @@ public:
     CVt* unk18;
 };
 extern const float lbl_80558B10;
+
+extern "C" void fn_800862F0(void)
+{
+}
