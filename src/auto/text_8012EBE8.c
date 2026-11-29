@@ -13,6 +13,13 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10();
     virtual int v11();
-    char pad[4];
+    char pad[8];
     Sub sub;
 };
+
+extern "C" int fn_8012EBE8(Obj *o) {
+    if (o->v11() == 0) {
+        return 0;
+    }
+    return o->sub.v5();
+}
