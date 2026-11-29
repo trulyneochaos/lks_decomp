@@ -308,9 +308,10 @@ void SetExiInterruptMask(int chan, EXIControl *exi) {
     return;
 
 higher:
-    if (chan < 3)
+    if (chan >= 3)
+        return;
+    else
         goto channel2;
-    return;
 
 channel0:
     if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
@@ -1695,6 +1696,7 @@ static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
     }
     return result;
 }
+#pragma always_inline reset
 int fn_803E30D0(const char* path)
 {
     unsigned int absPath[16];
@@ -1727,8 +1729,24 @@ int fn_803E3240(const char *path, int callback, int *block)
     if (!nandIsInitialized())
         return -128;
     else {
-        unsigned int absPath[16] = {0};
+        unsigned int absPath[16];
         block[1] = callback;
+        absPath[0] = 0;
+        absPath[1] = 0;
+        absPath[2] = 0;
+        absPath[3] = 0;
+        absPath[4] = 0;
+        absPath[5] = 0;
+        absPath[6] = 0;
+        absPath[7] = 0;
+        absPath[8] = 0;
+        absPath[9] = 0;
+        absPath[10] = 0;
+        absPath[11] = 0;
+        absPath[12] = 0;
+        absPath[13] = 0;
+        absPath[14] = 0;
+        absPath[15] = 0;
         nandGenerateAbsPath((char *)absPath, path);
         return nandConvertErrorCode(fn_803E0168((char *)absPath, fn_803E4F90, block));
     }
@@ -1835,7 +1853,7 @@ int fn_803E3894(void* a, void* b, void* c, int d, int* block)
     return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 1));
 }
 
-#pragma inline_depth 0
+#pragma inline off
 int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block)
 {
     void* status = (void*)(((unsigned int)block + 0x53) & ~31U);
@@ -1847,7 +1865,7 @@ int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int
     ((unsigned int**)block)[4] = inodes;
     return nandConvertErrorCode(fn_803DF8D4(status, fn_803E3988, block));
 }
-#pragma inline_depth reset
+#pragma inline reset
 void fn_803E3988(int result, void* block)
 {
     unsigned int* status = (unsigned int*)(((unsigned int)block + 0x53) & ~31U);
@@ -1903,12 +1921,8 @@ void fn_803E3A88(unsigned char *perm, unsigned int owner, unsigned int group, un
 
 void fn_803E3ADC(unsigned int perm, unsigned int *owner, unsigned int *group, unsigned int *other)
 {
-    unsigned int zero = 0;
-    unsigned int ownerRead = perm & 0x10;
-    *owner = zero;
-    *group = zero;
-    *other = zero;
-    if (ownerRead)
+    *other = *group = *owner = 0;
+    if (perm & 0x10)
         *owner |= 1;
     if (perm & 0x20)
         *owner |= 2;
@@ -1985,12 +1999,35 @@ int fn_803E3FA0(const char* path, int* info, unsigned char accType)
     }
     result = nandOpen(path, accType, 0, 0, 0);
     if (result >= 0) {
-        ((unsigned char*)info)[0x8a] = 1;
-        *info = result;
-        return 0;
+        unsigned char mark = 1;
+        *(volatile int*)info = result;
+        result = 0;
+        ((unsigned char*)info)[0x8a] = mark;
+        return result;
     }
     return nandConvertErrorCode(result);
 }
+
+#pragma push
+#pragma optimize_for_size off
+int fn_803E402C(const char* path, int* info, unsigned char accType)
+{
+    int result;
+    if (!nandIsInitialized()) {
+        return -128;
+    }
+    result = nandOpen(path, accType, 0, 0, 1);
+    if (result >= 0) {
+        unsigned char mark = 1;
+        *(volatile int*)info = result;
+        result = 0;
+        ((unsigned char*)info)[0x8a] = mark;
+        return result;
+    }
+    return nandConvertErrorCode(result);
+}
+#pragma pop
+
 #pragma pop
 extern unsigned char ConfBuf_805103A0[];
 extern unsigned int lbl_80558354, ItemIDOffsetTblOffset_80558358;
@@ -2224,12 +2261,13 @@ int fn_80425E80(void *arg0, void *arg1) {
 int fn_80428CAC(signed char chan) {
     unsigned short value;
     int level = OSDisableInterrupts();
-    if (chan < 0)
-        value = 0;
-    else if (chan >= 0x10)
-        value = 0;
-    else
-        value = lbl_805526A8[chan];
+    if (chan < 0) goto invalid;
+    if ((unsigned int)(int)chan >= 16) goto invalid;
+    value = lbl_805526A8[chan];
+    goto restore;
+invalid:
+    value = 0;
+restore:
     OSRestoreInterrupts(level);
     return value;
 }
