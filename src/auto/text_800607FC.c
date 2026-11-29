@@ -6,3 +6,13 @@ void fn_800607FC(char *p)
 {
     fn_800604E4(p + 4);
 }
+
+void fn_80060804(char *p, int v)
+{
+    if (v != 0) {
+        p[1] |= 1;
+    } else {
+        p[1] &= ~1;
+    }
+}
+
