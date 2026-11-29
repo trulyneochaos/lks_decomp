@@ -17,5 +17,3 @@ public:
     unsigned char unk21;
 };
 
-#pragma opt_propagation off
-#pragma schedule off
