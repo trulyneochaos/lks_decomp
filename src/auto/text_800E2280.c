@@ -12,13 +12,81 @@ extern void fn_80317F38(void*, void*, int);
 extern void* fn_80317BA4(void*);
 extern void fn_80335558(void*, int, void*);
 extern void fn_80333470(void*, int);
-extern void* lbl_8048BF60;
+extern char lbl_8048BF60[];
 extern char lbl_80497136[];
 extern char lbl_8049711C[];
-extern char lbl_80554F0C[];
-extern char lbl_805556A4[];
-extern char lbl_805556A8[];
+extern char lbl_80554F0C;
+extern char lbl_805556A4;
+extern char lbl_805556A8;
+#pragma optimize_for_size on
 extern char lbl_80497F78[];
 extern char lbl_80497F58[];
 extern char lbl_8049821F[];
 extern char lbl_804981F9[];
+
+void fn_800E2280(void* self, Col* color)
+{
+    VObj* obj = fn_8007E62C();
+    void* list;
+    unsigned int n, i;
+    if (obj == 0)
+        return;
+    list = fn_8007C188(self);
+    if (list == 0)
+        return;
+    {
+        int ok = 0;
+        if (obj != 0) {
+            void* key = lbl_8048BF60;
+            if (((int (*)(VObj*, void*))obj->vtbl[2])(obj, &key) != 0)
+                ok = 1;
+        }
+        if (!ok)
+            obj = 0;
+    }
+    n = fn_80337CD8(&list);
+    if (obj != 0) {
+        for (i = 0; i < n; i++) {
+            Node* node = fn_80337C4C(&list, i);
+            if (node != 0) {
+                struct { void* p; } r;
+                void* x;
+                Col c;
+                if (node == 0)
+                    fn_8045BE3C(lbl_80497136, 0x26d, lbl_8049711C, lbl_80554F0C, lbl_805556A4);
+                fn_80317F38(&r, obj, node->c);
+                if (r.p != 0) {
+                    x = fn_80317BA4(&r);
+                    c.r = color->r;
+                    c.g = color->g;
+                    c.b = color->b;
+                    c.a = color->a;
+                    fn_80335558(&x, 0, &c);
+                }
+            }
+        }
+    } else {
+        for (i = 0; i < n; i++) {
+            char* p = (char*)fn_80337C4C(&list, i);
+            if (p != 0) {
+                Col c;
+                unsigned int q;
+                c.r = color->r;
+                c.g = color->g;
+                c.b = color->b;
+                c.a = color->a;
+                if (p == 0)
+                    fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_805556A8);
+                q = (unsigned int)(p + 0x3f0);
+                if ((q & 3) != 0)
+                    fn_8045BE3C(lbl_8049821F, 0x1d1, lbl_804981F9);
+                fn_80335558(&q, 0, &c);
+                if (p == 0)
+                    fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_805556A8);
+                if (((unsigned int)(p + 0x3f0) & 3) != 0)
+                    fn_8045BE3C(lbl_8049821F, 0x1d1, lbl_804981F9);
+                fn_80333470(&p, 0);
+            }
+        }
+    }
+}
