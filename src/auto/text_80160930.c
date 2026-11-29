@@ -5,3 +5,6 @@ unsigned char fn_80160930(const unsigned char* data)
 {
     return *data;
 }
+
+int fn_80160938(char* p) { return *(short*)(p + 2) >= 0; }
+
