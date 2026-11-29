@@ -4,3 +4,6 @@
 void fn_800A5170(void)
 {
 }
+#pragma force_active on
+__declspec(section ".ctors") void (*const sConstructor800A5170)(void) = fn_800A5170;
+#pragma force_active reset
