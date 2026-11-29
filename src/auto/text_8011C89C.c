@@ -19,9 +19,17 @@ struct VObj_8011C89C {
     virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
     virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127();
     virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135();
-    virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142();
+    virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140();
     virtual unsigned short v143();
 };
 struct Own_8011C89C { char pad[0x208]; int id; };
 extern void *fn_800AEE70();
 extern VObj_8011C89C *fn_800B3CE4(void *, int);
+
+extern "C" int fn_8011C89C(Own_8011C89C *self) {
+    VObj_8011C89C *o = fn_800B3CE4(fn_800AEE70(), self->id);
+    if (o != 0) {
+        return o->v143();
+    }
+    return -1;
+}
