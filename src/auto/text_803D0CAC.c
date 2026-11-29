@@ -1827,6 +1827,8 @@ int fn_803E3D94(void* path, void* status)
     return -128;
 }
 
+#pragma push
+#pragma optimize_for_size off
 int fn_803E3DF8(void* path, void* status, void* callback, void** block)
 {
     if (!nandIsInitialized()) {
