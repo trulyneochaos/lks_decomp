@@ -13,8 +13,8 @@ void *fn_80093A4C(int unused, unsigned i) {
 }
 
 float fn_80093A7C(int unused, unsigned i) {
-    if (i < 8) return lbl_804613D0[i];
-    return 1.0f;
+    if (i >= 8) return lbl_80558D38;
+    return lbl_804613D0[i];
 }
 
 float fn_80093AA0(void)
