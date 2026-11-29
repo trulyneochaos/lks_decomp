@@ -74,7 +74,6 @@ extern int fn_803A04E0(void *p);
 extern void fn_803A03AC(void *p);
 extern void OSSleepThread(void *q);
 extern int fn_804544E0(void *p, int a, int b);
-#pragma scheduling off
 int fn_80454944(void *p, int a, int b)
 {
     int ret;
