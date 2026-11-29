@@ -25,3 +25,15 @@ struct Owner8024396C {
     Object8024396C *object;
 };
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_8024396C(Owner8024396C *self)
+{
+    Object8024396C *object = self->object;
+    int count;
+
+    while ((count = object->count) != 0) {
+        if (count != 0) {
+            object->remove(count - 1);
+        }
+    }
+}
