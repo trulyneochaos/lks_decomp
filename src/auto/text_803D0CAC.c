@@ -2133,6 +2133,14 @@ void fn_803E4B18(int result, int *done)
     *done = 1;
 }
 
+extern int fn_803E4B24(int *, int *, int, int);
+int fn_803E4DB8(int *info)
+{
+    if (s_libState_80558338 != 2)
+        return -128;
+    return nandConvertErrorCode(fn_803E4B24(info, 0, 0, 0));
+}
+
 #pragma pop
 
 #pragma pop
