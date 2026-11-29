@@ -272,23 +272,24 @@ void fn_80443270(void)
 {
 }
 
-#pragma inline_depth 0
-void *fn_80443274(unsigned char *object, const void *key, int recurse)
+#pragma cplusplus on
+extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse)
 {
     if (fn_8043DBB0(object + 0xb4, key))
         return object;
     if (recurse) {
         void **node = *(void ***)(object + 0x14);
         void **end = (void **)(object + 0x14);
-        for (; node != end; node = *node) {
+        for (; node != end; node = (void **)*node) {
             void **child = node - 1;
-            void *result = (*(void *(***)(void *, const void *, int))child)[15](child, key, 1);
+            void *result = ((SearchObject *)child)->slot3C(key, 1);
             if (result != 0)
                 return result;
         }
     }
     return 0;
 }
+#pragma cplusplus reset
 void *fn_80443320(unsigned char *object, const void *key, int recurse)
 {
     unsigned char *entry = *(unsigned char **)(object + 0x28);
