@@ -11,4 +11,3 @@ int fn_800BD84C(char* p, int v) {
     }
     return 0;
 }
-typedef struct { char pad[0x6c0]; int arr[0x79]; unsigned int cnt; } Unk800BD84C;
