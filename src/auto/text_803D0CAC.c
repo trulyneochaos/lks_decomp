@@ -2221,6 +2221,19 @@ int fn_803E52A0(void* path, void* type, int callback, int* block)
     return nandConvertErrorCode(fn_803E4FCC(path, type, block, 1, 1));
 }
 
+void fn_803E52E8(int result, void* block)
+{
+    if (result == 0 || result == -102) {
+        **(unsigned char**)((char*)block + 0x88) = 2;
+        result = 0;
+    } else if (result == -101) {
+        **(unsigned char**)((char*)block + 0x88) = 1;
+        result = 0;
+    }
+    result = nandConvertErrorCode(result);
+    (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
 #pragma pop
 
 #pragma pop
