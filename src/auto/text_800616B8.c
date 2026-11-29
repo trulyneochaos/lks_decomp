@@ -8,9 +8,9 @@ extern char lbl_804D6FBC[];
 extern char lbl_804D846C[];
 void fn_800616B8(char *param_1)
 {
-    fn_8006E264(&lbl_804D6FBC);
+    fn_8006E264(lbl_804D6FBC);
     fn_80072A80(param_1 + 0x48);
     fn_80072A80(param_1 + 0x24);
     fn_80072A80(param_1);
-    fn_800714E4(&lbl_804D846C);
+    fn_800714E4(lbl_804D846C);
 }
