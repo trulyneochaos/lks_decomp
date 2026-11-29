@@ -1431,6 +1431,7 @@ unsigned long IPCGetBufferLo(void)
 void IPCSetBufferLo(int arg0) {
     lbl_8055830C = arg0;
 }
+#pragma dont_inline reset
 
 unsigned long strnlen(const char *str, unsigned long maxlen)
 {
