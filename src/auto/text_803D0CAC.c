@@ -627,8 +627,7 @@ int fn_803D9E98(void)
     volatile unsigned int *nextId = lbl_8050F1A8;
     unsigned int id;
 
-    *(volatile unsigned int *)lbl_8050F1AC = 1;
-    fn_8000446C((void *)msg, 0, sizeof(msg));
+    fn_8000446C((*(volatile unsigned int *)lbl_8050F1AC = 1, (void *)msg), 0, sizeof(msg));
     msg[4] = 0x80;
     id = *nextId;
     *(volatile unsigned int *)(msg + 0xc) = id;
@@ -2176,20 +2175,36 @@ void fn_803E4E44(int result, void* block)
         strcpy(s_currentDir_804C8A40, (char*)block + 0x34);
         OSRestoreInterrupts(level);
     }
-    result = nandConvertErrorCode(result);
-    (*(void (**)(int, void*))((char*)block + 4))(result, block);
+    (*(void (**)(int, void*))((char*)block + 4))(nandConvertErrorCode(result), block);
 }
 
 int fn_803E4EC0(char* path)
 {
     int level;
-    if (!nandIsInitialized())
+    int initialized = s_libState_80558338 == 2 ? 1 : 0;
+    if (!initialized)
         return -128;
     level = OSDisableInterrupts();
     strcpy(path, s_currentDir_804C8A40);
     OSRestoreInterrupts(level);
     return 0;
 }
+
+extern char s_homeDir_8050FEC0[];
+int fn_803E4F3C(char* path)
+{
+    if (!nandIsInitialized())
+        return -128;
+    strcpy(path, s_homeDir_8050FEC0);
+    return 0;
+}
+
+void fn_803E4F90(int result, void* block)
+{
+    result = nandConvertErrorCode(result);
+    (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
 #pragma pop
 
 #pragma pop
