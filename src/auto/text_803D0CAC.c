@@ -1805,6 +1805,7 @@ int fn_803E3448(int* ctx, void* b, void* c, int d, int* block)
 }
 
 extern int fn_803E0168(char *, void (*)(int, void *), void *);
+#pragma global_optimizer off
 int fn_803E34C0(int *ctx, int offset, int whence)
 {
     int fd, mode;
@@ -1812,14 +1813,29 @@ int fn_803E34C0(int *ctx, int offset, int whence)
         return -128;
     fd = *ctx;
     mode = -1;
-    switch (whence + 1) {
-    case 1: mode = 0; break;
-    case 2: mode = 1; break;
-    case 3: mode = 2; break;
-    }
+    if (whence == 1)
+        goto middle;
+    if (whence >= 1)
+        goto upper;
+    if (whence >= 0)
+        goto lower;
+    goto done;
+upper:
+    if (whence >= 3)
+        goto done;
+    goto last;
+lower:
+    mode = 0;
+    goto done;
+middle:
+    mode = 1;
+    goto done;
+last:
+    mode = 2;
+done:
     return nandConvertErrorCode(((int (*)(int, int, int))fn_803E08CC)(fd, offset, mode));
 }
-
+#pragma global_optimizer reset
 int fn_803E3560(int *ctx, void *offset, int whence, int callback, int *block)
 {
     int fd, mode;
@@ -2174,7 +2190,6 @@ int fn_803E4EC0(char* path)
     OSRestoreInterrupts(level);
     return 0;
 }
-
 #pragma pop
 
 #pragma pop
