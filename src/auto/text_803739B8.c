@@ -11,3 +11,7 @@ int fn_803739B8(Unk8036C564 *obj)
 {
     return fn_8036EA50(obj->unk_0x20, obj);
 }
+
+void fn_803739C4(void) {
+}
+
