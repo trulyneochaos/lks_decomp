@@ -9,5 +9,4 @@ int fn_800D8754(void* self)
     }
     return 0;
 }
-typedef struct VT { void* pad[8]; int (*f20)(void*); } VT;
-typedef struct Obj { VT* vt; char pad[0x20]; unsigned char flag; } Obj;
+
