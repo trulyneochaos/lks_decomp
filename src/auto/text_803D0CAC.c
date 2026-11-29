@@ -1655,6 +1655,7 @@ int fn_803E2FA8(void* a, void* b, void* c, int d, int* block)
 int fn_803E3020(const char* path)
 {
     unsigned int absPath[16];
+    int result;
     if (!nandIsInitialized()) {
         return -128;
     }
@@ -1675,7 +1676,12 @@ int fn_803E3020(const char* path)
     absPath[14] = 0;
     absPath[15] = 0;
     nandGenerateAbsPath((char*)absPath, path);
-    return nandConvertErrorCode(nandIsPrivatePath((char*)absPath) ? -102 : fn_803E0090((char*)absPath));
+    if (nandIsPrivatePath((char*)absPath)) {
+        result = -102;
+    } else {
+        result = fn_803E0090((char*)absPath);
+    }
+    return nandConvertErrorCode(result);
 }
 
 typedef struct { unsigned int w[16]; } NandAbsPath;
@@ -2044,6 +2050,18 @@ int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, vo
     block[1] = callback;
     block[2] = info;
     return nandConvertErrorCode(nandOpen(path, accType, block, 1, 1));
+}
+
+void nandOpenCallback(int result, void** block)
+{
+    if (result >= 0) {
+        *(int*)block[2] = result;
+        ((unsigned char*)block[2])[0x89] = 2;
+        ((unsigned char*)block[2])[0x8a] = 1;
+        ((void (*)(int, void**))block[1])(0, block);
+    } else {
+        ((void (*)(int, void**))block[1])(nandConvertErrorCode(result), block);
+    }
 }
 
 #pragma pop
