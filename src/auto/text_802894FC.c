@@ -17,4 +17,3 @@ void fn_802894FC(char* p)
     v[1] = z;
     v[2] = z;
 }
-typedef struct { float x, y, z; } V3;
