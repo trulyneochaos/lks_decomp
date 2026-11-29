@@ -1363,7 +1363,7 @@ int fn_803E0AE4(void *usage)
     return fn_803E1758(usage);
 }
 
-int fn_803E0AE8(void *usage, void (*callback)(int, void *), void *arg)
+__declspec(noinline) int fn_803E0AE8(void *usage, void (*callback)(int, void *), void *arg)
 {
     char *request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (request == 0)
