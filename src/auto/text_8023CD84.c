@@ -5,3 +5,9 @@ void fn_8023CD84(int *p)
 {
   *p = 0;
 }
+
+void fn_8023CD90(int *p)
+{
+  *p = 0;
+}
+
