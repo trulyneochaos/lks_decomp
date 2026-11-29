@@ -17,3 +17,11 @@ struct B86cObject {
     int fCC;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8027B86C(B86cObject *o, int v)
+{
+    o->f90 = v;
+    o->v24()->fCC = v;
+}
+#pragma cplusplus reset
