@@ -9,4 +9,4 @@ void fn_801B8A0C(char *p) {
     fn_801B8308(p + 0x13c);
     fn_801B7D34(p + 0x150);
 }
-typedef struct S_801B8A0C { float x; char pad[0x138]; char a[0x14]; char b[1]; } S_801B8A0C;
+
