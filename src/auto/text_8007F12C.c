@@ -13,10 +13,10 @@ extern "C" void *fn_8007E62C(void *);
 
 extern int fn_8007C0BC(void);
 extern void *fn_8007E62C(void *);
-void fn_8007F12C(void *p)
+extern "C" void fn_8007F12C(void *p)
 {
     if (fn_8007C0BC() != 0) {
-        void *obj = fn_8007E62C(p);
-        (*(void (**)(void *, int, int, int))((char *)*(void **)obj + 0xc))(obj, 1, 0, 0);
+        C8007F12C *obj = (C8007F12C *)fn_8007E62C(p);
+        obj->v0C(1, 0, 0);
     }
 }
