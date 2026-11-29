@@ -13,8 +13,15 @@ public:
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
-    virtual void v50(); virtual void v51();
+    virtual void v50();
+    virtual int v51();
     virtual int v52();
     char pad[0x754 - 4];
     int f754;
 };
+
+extern "C" int fn_80119B7C(V754 *o)
+{
+    if (o->v52() > 0 && o->f754 == 0) return 1;
+    return 0;
+}
