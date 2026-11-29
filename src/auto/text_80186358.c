@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma optimize_for_size on
+typedef struct { void *vt; char pad[0x88]; int f8c, f90, f94, f98; char f9c; } T80186358;
 extern char lbl_804A4470[];
 extern void fn_8015331C(void *);
 extern void fn_8018B880(void *);
