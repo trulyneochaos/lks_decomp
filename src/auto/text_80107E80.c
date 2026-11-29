@@ -3,7 +3,7 @@
 
 #pragma cplusplus on
 extern "C" void fn_80107B30(void *event);
-extern "C" void fn_801070E8(void *event, void *arg);
+extern "C" void fn_801070E8(void *event, void *arg) throw();
 extern "C" void *fn_8008B3B8(void);
 extern "C" void fn_80107BDC(void *manager, void *event);
 extern "C" void *dtor_80068304(void *event, int mode);
