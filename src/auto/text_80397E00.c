@@ -762,15 +762,10 @@ unsigned short fn_8039DF6C(void)
 
     if (old != 0xffff)
         return old;
-    switch (*(int*)0x800000CC) {
-    case 0:
+    if (*(int*)0x800000CC == 0) {
         enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
         lbl_805570B0 = enc;
-        break;
-    case 1:
-        goto default_encoding;
-    default:
-    default_encoding:
+    } else {
         enc = 0;
         lbl_805570B0 = enc;
     }
@@ -981,6 +976,13 @@ void __OSInitMemoryProtection(void)
     BATConfig();
     __OSUnmaskInterrupts(0x08000000);
     OSRestoreInterrupts(level);
+}
+
+void fn_803A0298(unsigned int *queue)
+{
+    OSInitThreadQueue(queue);
+    queue[2] = 0;
+    queue[3] = 0;
 }
 
 #pragma pop
