@@ -11,5 +11,4 @@ void fn_80223980(char *p)
     }
     fn_80072A80(p + 0x18);
 }
-typedef struct fn_80223980_VT { char pad[0x14]; void (*f)(void *, int); } fn_80223980_VT;
-typedef struct fn_80223980_Obj { char pad0[0x18]; char sub[0x20]; fn_80223980_VT *vt; char pad1[0x360 - 0x3c]; int val; } fn_80223980_Obj;
+
