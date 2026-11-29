@@ -29,3 +29,38 @@ static inline int getArg(int type, int ok, int val)
         return 0;
     }
 }
+
+static inline int getArgP(int* q, int ok)
+{
+    int type = q[0];
+    if (type == ok) {
+        return q[1];
+    } else {
+        NameTbl t = lbl_8046D360;
+        char buf[0x40];
+        sprintf(buf, lbl_8049D6D8, t.n[type]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        return 0;
+    }
+}
+
+int fn_80177060(int* p, int n)
+{
+    int a, b, c;
+    if (n != 2) return 0;
+    a = getArg(p[0], 0, p[1]);
+    b = getArg(p[2], 2, p[3]);
+    c = fn_801C7C0C();
+    if (c != 0) {
+        c = fn_801C4070(c, a);
+    } else {
+        c = 0;
+    }
+    if (c == 0) return 0;
+    fn_801C2FC8(c, b);
+    return 1;
+}
