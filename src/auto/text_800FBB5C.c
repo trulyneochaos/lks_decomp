@@ -8,7 +8,7 @@ void fn_800FBB5C(int *p)
   ((void (*)(int *))v[7])(p + 1);
 }
 
-void fn_800FBB6C(char *p)
+void *fn_800FBB6C(char *p)
 {
-    fn_8007C188(p + 4);
+    return fn_8007C188(p + 4);
 }
