@@ -12,3 +12,10 @@ char *fn_800B4634(char *p, unsigned int i) {
     return *(char **)(p + 0x77e4) + i * 0x6c8;
 }
 
+void fn_800B4798(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e) {
+    if (b > 0x32) {
+        b = 0x32;
+    }
+    fn_800B47B8(a, c, b, e);
+}
+
