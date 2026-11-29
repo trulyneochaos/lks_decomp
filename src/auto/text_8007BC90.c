@@ -11,4 +11,3 @@ void fn_8007BC90(char* p) {
     *(int*)(p + 0x28) = 0;
     *(int*)(p + 0x2c) = 4;
 }
-typedef struct { char pad[0x18]; unsigned char a, b; int c, d, e, f, g; } S_8007BC90;
