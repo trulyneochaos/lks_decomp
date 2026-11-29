@@ -3,8 +3,6 @@
 
 typedef struct { int x; } S;
 extern float lbl_8055A5E8;
-void fn_8012659C(char *, int, int *);
-void fn_800724AC(char *);
 void fn_801274F8(char *p, int b, int *c) {
     int v = *c;
     fn_8012659C(p + 0x10, b, &v);
