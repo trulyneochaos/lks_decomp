@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void *memset(void *, int, unsigned long);
+extern const float lbl_8055BAE0;
+
 void fn_801C2F70(unsigned char *self)
 {
     void *data = *(void **)(self + 4);
