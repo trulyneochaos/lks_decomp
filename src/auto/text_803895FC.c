@@ -5,11 +5,11 @@ typedef struct { char pad[0x50]; unsigned char flag : 1; } S50_803895FC;
 extern void fn_803A680C(void*, void*, void*);
 extern void fn_803C41F8(void*, int);
 extern void fn_803C4300(int);
-void fn_803895FC(char* a, char* b) {
+void fn_803895FC(char* a, S50_803895FC* b) {
     char buf[56];
     void* p;
-    if (*(signed char*)(b + 0x50) < 0) {
-        fn_803A680C(b + 4, a + 0x84, buf);
+    if (b->flag) {
+        fn_803A680C((char*)b + 4, a + 0x84, buf);
         p = buf;
     } else {
         p = a + 0x84;
