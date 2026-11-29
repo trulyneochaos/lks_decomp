@@ -25,7 +25,7 @@ extern const float lbl_80558B10;
 
 extern "C" void fn_800862A4(CItem* self)
 {
-    if (self->unk18 == 0) {
+    if (*(CVt* volatile*)&self->unk18 == 0) {
         return;
     }
     self->unk18->v8();
