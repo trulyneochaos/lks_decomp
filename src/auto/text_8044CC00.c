@@ -244,6 +244,14 @@ void fn_80453CF0(void** p) {
     *p = lbl_804D6838;
 }
 
+void *fn_80453D00(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
 int fn_80454058(void)
 {
     return 0x0;
