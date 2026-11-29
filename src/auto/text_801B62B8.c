@@ -11,14 +11,14 @@ struct VObj_801B62B8 {
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual int v35();
+    virtual void v32(); virtual int v35();
 };
 extern void *lbl_80557568;
 extern int *fn_80056288(void *);
-int fn_801B62B8(void) {
-    int *o = fn_80056288(lbl_80557568);
+extern "C" int fn_801B62B8(void) {
+    VObj_801B62B8 *o = (VObj_801B62B8 *)fn_80056288(lbl_80557568);
     if (o != 0) {
-        return ((int (*)())(*(void ***)o)[0x8c / 4])();
+        return o->v35();
     }
     return 0;
 }
