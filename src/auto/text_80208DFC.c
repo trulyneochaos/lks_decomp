@@ -7,4 +7,3 @@ unsigned char fn_80208DFC(void) {
     if (p == 0) return 0;
     return p[0x18] >> 4;
 }
-typedef struct { unsigned char pad[0x18]; unsigned char hi:4; unsigned char lo:4; } S80208;
