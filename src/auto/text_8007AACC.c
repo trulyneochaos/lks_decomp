@@ -17,3 +17,6 @@ public:
     Entry *entries;
 };
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_8007AB64(void) {
+}
