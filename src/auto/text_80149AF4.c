@@ -13,3 +13,20 @@ typedef struct {
 } CommandHeader;
 
 extern void fn_80134E88(void *, int, const CommandHeader *, const void *);
+
+void fn_80149AF4(void *context, unsigned int id, unsigned short value, float x, float y)
+{
+    volatile Command16Args args;
+    CommandHeader header;
+    volatile CommandHeader defaults;
+
+    args.id = id;
+    args.value = value;
+    args.x = x;
+    args.y = y;
+    defaults.count = 1;
+    defaults.flags = 0;
+    header.count = 1;
+    header.flags = 0;
+    fn_80134E88(context, 0x10, &header, (const void *)&args);
+}
