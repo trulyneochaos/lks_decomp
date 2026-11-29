@@ -134,19 +134,23 @@ extern "C" void fn_80442BCC(int arg, DispatchObject *object)
 #pragma cplusplus on
 extern "C" void fn_80442BE8(char *self, DispatchObject *object)
 {
-    DispatchNode *next = *(DispatchNode **)(self + 0x1c);
-    DispatchNode *end = (DispatchNode *)(self + 0x1c);
-
-    while (next != end) {
-        DispatchNode *node = next;
-        next = node->next;
-        if (object == 0 || node->object == object) {
-            DispatchNode *it = node;
-            fn_80449EF8(self + 0x18, &it);
-            node->object = 0;
-            node->id = 0;
-        }
+  DispatchNode *new_var;
+  DispatchNode *next = *((DispatchNode **) (self + 0x1c));
+  DispatchNode *end = (DispatchNode *) (self + 0x1c);
+  new_var = end;
+  while (next != new_var)
+  {
+    DispatchNode *node = next;
+    next = node->next;
+    if ((object == 0) || (node->object == object))
+    {
+      DispatchNode *it = node;
+      fn_80449EF8(self + 0x18, &it);
+      node->object = 0;
+      node->id = 0;
     }
+  }
+
 }
 #pragma cplusplus reset
 
@@ -167,11 +171,26 @@ extern "C" void fn_80442C7C(char *self)
             node->object->slot1C(node->id, self);
     }
 }
+
+extern void *fn_80449F40(void *list, void *iterator, void *node);
+void fn_80442CF4(char *self, void *node)
+{
+    void *it = self + 0x1c;
+    fn_80449F40(self + 0x18, &it, node);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 void* fn_80442D28(char* p) {
     return fn_8043D68C(p + 0x18);
+}
+
+void fn_804430E8(char *self, char *entry)
+{
+    void *it = self + 0x14;
+    fn_80449F40(self + 0x10, &it, entry + 4);
+    *(char **)(entry + 0xc) = self;
 }
 
 void fn_80443208(int *p)
