@@ -1777,6 +1777,23 @@ int fn_803E3894(void* a, void* b, void* c, int d, int* block)
     return nandConvertErrorCode(fn_803E36F0(a, b, c, block, 1, 1));
 }
 
+void fn_803E3988(int result, void* block)
+{
+    unsigned int* status = (unsigned int*)(((unsigned int)block + 0x53) & ~31U);
+    if (result == 0) {
+        unsigned int* blocks = ((unsigned int**)block)[3];
+        unsigned int* inodes = ((unsigned int**)block)[4];
+        if (blocks != 0) {
+            *blocks = status[1] << 14;
+        }
+        if (inodes != 0) {
+            *inodes = status[5];
+        }
+    }
+    result = nandConvertErrorCode(result);
+    (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
 void fn_803E3988(int, void*);
 extern int fn_803E07FC(int, void*);
 int fn_803E3A00(int* file, unsigned int* length)
