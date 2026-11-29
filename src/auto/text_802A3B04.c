@@ -16,3 +16,6 @@ public:
     unsigned char unk04[0x1d];
     unsigned char unk21;
 };
+
+#pragma opt_propagation off
+#pragma schedule off
