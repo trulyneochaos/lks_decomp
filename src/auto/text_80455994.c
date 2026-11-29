@@ -154,6 +154,7 @@ static inline unsigned short LookupGlyph(void *p, unsigned int code)
 }
 #pragma push
 #pragma optimize_for_size on
+#pragma opt_propagation off
 int fn_80455BD0(void* p, unsigned int arg)
 {
     unsigned int v;
