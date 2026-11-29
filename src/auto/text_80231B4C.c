@@ -91,3 +91,6 @@ int fn_80231C30(int* p) {
     return *(unsigned short*)((char*)p[1] + 0x26);
 }
 
+extern char* lbl_80557A30;
+void fn_80231C3C(int *p, int i) { p[1] = *(int*)(lbl_80557A30 + 0x100) + i * 0x28; }
+
