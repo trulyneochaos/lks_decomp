@@ -7,5 +7,4 @@ void fn_800FB1EC(char *p) {
     ((void (*)(void *))vt[4])(p + 4);
     fn_8012BA98(p + 0x13c);
 }
-struct VT { int a[4]; void (*f)(void *); };
-struct Obj { int x; struct VT *vt; };
+
