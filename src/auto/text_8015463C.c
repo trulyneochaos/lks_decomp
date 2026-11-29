@@ -11,6 +11,7 @@ public:
     virtual void s40(); virtual void s44(); virtual void s48(); virtual void s4C();
     virtual void s50(); virtual void s54(); virtual void s58(); virtual void s5C();
     virtual void s60(); virtual void s64(); virtual void s68(); virtual void s6C();
+    virtual void s70(); virtual void s74();
     virtual void s78(int);
 };
 #pragma cplusplus reset
