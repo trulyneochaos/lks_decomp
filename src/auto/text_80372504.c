@@ -51,3 +51,8 @@ HandleTarget* fn_80372590(const WordPair* handle) {
     return 0;
 }
 
+extern char lbl_804B0F00[];
+void fn_803725D0(int* p) {
+    p[7] = (int)lbl_804B0F00;
+}
+
