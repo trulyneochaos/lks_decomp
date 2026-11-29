@@ -3,7 +3,10 @@
 
 typedef struct { int x; } S4;
 void fn_80086DB4(void *, int, S4 *);
+static inline void g(void *o, S4 *src, int b) {
+    S4 v = *src;
+    fn_80086DB4(o, b, &v);
+}
 void fn_8007FCD0(char *p, S4 *a, int b) {
-    S4 v = *a;
-    fn_80086DB4(p + 0xc8, b, &v);
+    g(p + 0xc8, a, b);
 }
