@@ -14,3 +14,9 @@ float fn_80079538(char *p) {
     return lbl_80558A30;
 }
 
+float fn_80079568(char *p) {
+    if (*(char *)(p + 0x190) != 0) return lbl_80558A30;
+    if (*(unsigned char *)(p + 0x60) == 1) return *(float *)(p + 0x68);
+    return lbl_80558A30;
+}
+
