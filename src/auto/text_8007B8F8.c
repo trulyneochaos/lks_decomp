@@ -17,3 +17,11 @@ public:
 };
 extern "C" int fn_8007F25C(void* p, void* a, int b);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8007B8F8(Cls_8007B8F8* p, int v) {
+    void* r = p->f10();
+    if (r == 0) return 0;
+    return fn_8007F25C(p, r, v);
+}
+#pragma cplusplus reset
