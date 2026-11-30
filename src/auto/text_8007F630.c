@@ -4,3 +4,8 @@
 void fn_8007F630(char *self) {
     self[0x7c] = 1;
 }
+
+void fn_8007F63C(char *self) {
+    self[0x7c] = 0;
+}
+
