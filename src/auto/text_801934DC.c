@@ -25,9 +25,10 @@ void fn_801934DC(S934DC *dst, const S934DC *src)
     *dst = *src;
 }
 
-void fn_80193538(S93538 *dst, const S93538 *src)
+void *fn_80193538(S93538 *dst, const S93538 *src)
 {
     *dst = *src;
+    return dst;
 }
 
 void fn_80193560(void)
