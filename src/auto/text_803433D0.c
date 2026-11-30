@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma optimize_for_size on
 extern void fn_80342980(void *, void *);
-extern float lbl_8055E804;
+extern const float lbl_8055E804;
 void fn_803433D0(char *p, int arg) {
     char *entry;
     unsigned int i;
