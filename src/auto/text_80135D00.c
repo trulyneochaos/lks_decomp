@@ -1,3 +1,5 @@
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -6,18 +8,18 @@ extern "C" void *fn_800733DC(unsigned long, void *);
 extern "C" void fn_80135F38(void *, void *);
 extern "C" void *lbl_805577C0;
 
-class Unk80135D00 {
-public:
-    int pad;
-    void *operator new(unsigned long size, void *heap) { return fn_800733DC(size, heap); }
-    Unk80135D00(void *heap) { fn_80135F38(this, heap); }
-    ~Unk80135D00() {}
-};
-
 extern "C" void *fn_80135D00(void *heap)
 {
+    void *p;
+    void *volatile sp;
+
     if (heap != 0) {
-        lbl_805577C0 = new (heap) Unk80135D00(heap);
+        p = fn_800733DC(4, heap);
+        if (p != 0)
+            sp = __alloca(0);
+        lbl_805577C0 = p;
+        if (p != 0)
+            fn_80135F38(p, heap);
     }
     return lbl_805577C0;
 }
