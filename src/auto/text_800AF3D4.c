@@ -3,6 +3,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
+struct E { void *p; int n; };
 struct V { char pad[0x20]; virtual void v0(); virtual void *v1(int); };
 
 extern "C" void *memcpy(void *, const void *, unsigned);
