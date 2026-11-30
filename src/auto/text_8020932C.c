@@ -8,3 +8,9 @@ unsigned int fn_8020934C(unsigned char *p)
 }
 
 unsigned short fn_80209358(int p) { return *(unsigned short *)(p + 2) & 1; }
+
+int fn_80209364(void)
+{
+    return 0x69000;
+}
+
