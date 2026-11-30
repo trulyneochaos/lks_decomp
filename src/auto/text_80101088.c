@@ -19,3 +19,10 @@ public:
     int f;
 };
 extern "C" int fn_800F6A9C(void *);
+
+extern "C" void fn_80101088(char *self, int unused, Obj *o)
+{
+    if (*(unsigned char *)(self + 0xa50) != 0 && *(unsigned char *)(self + 0xa2) == 0) {
+        o->v11(o->f, fn_800F6A9C(self + 0x9b8));
+    }
+}
