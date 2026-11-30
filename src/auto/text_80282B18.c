@@ -21,6 +21,15 @@ int fn_80282BC8(void)
     return 0x0;
 }
 
+extern char lbl_8047BA5C[];
+extern char lbl_804A9668[];
+extern void fn_8045BE3C(char *, int, char *, ...);
+extern void fn_804557C4(char *, int, int);
+char fn_80282BD0(char *p)
+{
+    return *(char *)(p + 0x169);
+}
+
 unsigned char fn_80282BD8(char *p) { return *(unsigned char *)(p + 0x168); }
 
 int fn_80282BE0(void)
