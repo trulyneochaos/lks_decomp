@@ -11,10 +11,13 @@ void* fn_80207A64(void* p)
 #pragma global_optimizer off
 int fn_80207A6C(unsigned char *self)
 {
-    int v = self[5];
-    if (v < 0xd && v >= 7) return 1;
+    switch (self[5]) {
+    case 7: case 8: case 9: case 10: case 11: case 12:
+        return 1;
+    }
     return 0;
 }
+#pragma global_optimizer reset
 char *fn_80207A94(char *self) { return self + 0x40; }
 
 int fn_80207A9C(char *self)
@@ -22,6 +25,8 @@ int fn_80207A9C(char *self)
     if (self + 0x40 != 0) return *(short *)(self + 0x46);
     return 0;
 }
+
+float fn_80207AB4(unsigned char* p) { return lbl_80555F98[p[0xf]]; }
 
 typedef unsigned char u8;
 int fn_80207AC8(u8* p) { return p[0xe] != 0; }
