@@ -30,3 +30,8 @@ float fn_8014D894(char *self, float x)
     return *(float *)(*(char **)(self + 0xe8) + 0x1b8);
 }
 
+float fn_8014D8D0(char *self)
+{
+    return *(float *)(*(char **)(self + 0xe8) + 0x1b8);
+}
+
