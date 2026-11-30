@@ -5,3 +5,9 @@ int fn_8014CF58(char *self)
 {
     return *(int *)(self + 0xe8);
 }
+
+void fn_8014CF60(char *self, short v)
+{
+    *(short *)(*(char **)(self + 0xe8) + 4) = v;
+}
+
