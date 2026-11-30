@@ -14,6 +14,12 @@ void fn_8014A218(void* p, unsigned int i, short v)
     *(short*)((char*)p + (i & 0xffff) * 2 + 0x3a4) = v;
 }
 
+int fn_8014A230(void* p, unsigned int i)
+{
+    if (i >= 2) return 0;
+    return *(short*)((char*)p + (i & 0xffff) * 2 + 0x3a4);
+}
+
 void fn_8014A294(void* p) { fn_80150D10((char*)p + 0x5c); }
 
 void fn_80150DF0(void* p);
