@@ -22,6 +22,3 @@ void fn_8027BCA0(char *self)
         node = next;
     }
 }
-#pragma push
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
