@@ -14,8 +14,8 @@ int fn_80144330(char *self) {
     if (fn_8014A208() > 0) {
         *(int *)(self + 0x18) += fn_8014A210(a);
     }
-    if (*(unsigned *)(self + 0x18) < *(unsigned *)(self + 0x20)) {
-        return 1;
+    if (*(unsigned *)(self + 0x18) >= *(unsigned *)(self + 0x20)) {
+        return 2;
     }
-    return 2;
+    return 1;
 }
