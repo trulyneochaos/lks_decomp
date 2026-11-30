@@ -8,3 +8,15 @@ void fn_803C552C(void *, void *, int, int);
 void dtor_80138754(void *, int);
 void dtor_801335CC(void *, int);
 void __dl__FPv(void *);
+
+void *fn_801483F0(void *p, int flag)
+{
+    if (p) {
+        fn_803C552C((char *)p + 0x18, (void *)dtor_80138754, 0xb0, 2);
+        dtor_801335CC(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
