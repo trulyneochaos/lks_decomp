@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_802A5B2C(char *p, unsigned int a, unsigned int b) {
-    unsigned int i;
     int r = -1;
+    unsigned int i;
     for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++) {
         unsigned int *e = (unsigned int *)(*(char **)(p + 4) + i * 0x24);
         if (e[2] != 0 && a == e[0] && b == e[1]) {
