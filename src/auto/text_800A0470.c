@@ -6,3 +6,14 @@ void fn_800A0470(short *p)
 {
     *p = 0;
 }
+
+int fn_800A047C(float *a, float *b)
+{
+    float y = *b;
+    float x = *a;
+
+    if (x < y)
+        return -1;
+    return x > y;
+}
+
