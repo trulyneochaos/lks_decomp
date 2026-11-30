@@ -6,6 +6,8 @@ void fn_801B4098(char *p)
     *(int *)(p + 0x14) = 4;
 }
 
+int fn_801B40A4(char *p) { return *(int *)(p + 0x14) == 5; }
+
 void fn_801B40CC(char* p)
 {
     *(char*)(p + 0x18) = 1;
