@@ -15,3 +15,15 @@ public:
 struct G800FD8FC { char pad[0x164c]; Sub800FD8FC sub; };
 extern "C" G800FD8FC *fn_80059AB4();
 extern "C" char *fn_800FD3C8(void *p, unsigned int i);
+
+extern "C" void fn_800FD8FC(void *p)
+{
+    unsigned int i;
+    fn_80059AB4()->sub.v4(0x2d0);
+    for (i = 0; i < *(unsigned int *)((char *)p + 8); i++) {
+        char *o = fn_800FD3C8(p, i);
+        if (o != 0) {
+            *(int *)(o + 0xa48) = 0;
+        }
+    }
+}
