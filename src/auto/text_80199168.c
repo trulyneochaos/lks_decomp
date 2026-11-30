@@ -16,7 +16,7 @@ int fn_80199168(char *p)
     }
     return best;
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 int fn_8019919C(char *p)
 {
     int best = 99999;
@@ -31,4 +31,4 @@ int fn_8019919C(char *p)
     }
     return best;
 }
-
+#pragma optimize_for_size reset
