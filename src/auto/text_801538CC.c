@@ -1,2 +1,16 @@
+#pragma cplusplus on
+
+class Sub801538CC {
+public:
+    virtual void v08();
+    virtual void v0C();
+};
+
+struct Holder801538CC {
+    Sub801538CC **items;
+};
+
+extern int lbl_80555B10;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
