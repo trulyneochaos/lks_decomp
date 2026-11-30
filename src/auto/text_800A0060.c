@@ -10,4 +10,23 @@ public:
     virtual void s14();
     virtual void GetVector(Vec3 *);
 };
+struct IVec { int x, y, z; };
 struct Holder { int pad; Src *src; };
+
+extern "C" void fn_800A0060(Vec3 *out, Holder *h)
+{
+    Vec3 v;
+    if (h->src == 0) {
+        out->x = 0.0f;
+        out->y = 0.0f;
+        out->z = 0.0f;
+    } else {
+        h->src = h->src;
+        h->src->GetVector(&v);
+        int *s = (int *)&v;
+        int *d = (int *)out;
+        d[0] = s[0];
+        d[1] = s[1];
+        d[2] = s[2];
+    }
+}
