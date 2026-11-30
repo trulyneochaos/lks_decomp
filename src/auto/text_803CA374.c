@@ -21,3 +21,13 @@ void *fn_803CA3A0(const void *s, int c, unsigned long n) {
     return 0;
 }
 
+int fn_803CA3CC(const void *a, const void *b, unsigned long n) {
+    const unsigned char *p1 = (const unsigned char *)a - 1;
+    const unsigned char *p2 = (const unsigned char *)b - 1;
+    n++;
+    while (--n) {
+        if (*++p1 != *++p2) return (*p1 < *p2) ? -1 : 1;
+    }
+    return 0;
+}
+
