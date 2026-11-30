@@ -10,6 +10,8 @@ public:
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21();
 };
+extern "C" int fn_80443AB0(void*);
+extern "C" void fn_80443B28(void*, int, int, int);
 extern "C" void fn_80443864(void*);
 extern "C" void fn_804439DC(void*, void*);
 extern "C" int fn_80447E7C(char *p, unsigned int i);
@@ -21,5 +23,10 @@ extern "C" int fn_80447E7C(char *p, unsigned int i)
         return 0;
     }
     return *(int *)(*(char **)(p + 0xfc) + i * 8 + 4);
+}
+
+void fn_80447EA4(VObj *o)
+{
+    o->v21();
 }
 
