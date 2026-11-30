@@ -18,3 +18,8 @@ void fn_8014E47C(char *p, short v)
     *(short *)(*(char **)(p + 0xe8) + 0x1a0) = v;
 }
 
+int fn_8014E488(char *p)
+{
+    return *(short *)(*(char **)(p + 0xe8) + 0x1a0);
+}
+
