@@ -16,3 +16,5 @@ void fn_801811F4(char *p, int v, unsigned int i) {
     *(int *)(p + i * 4 + 0x3b0) = v;
 }
 
+void fn_8018122C(char *p, unsigned int i, float f) { if (i < 8) ((float*)(p + 0x390))[i] = f; }
+
