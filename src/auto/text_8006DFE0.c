@@ -5,3 +5,9 @@ void fn_8006DFE0(unsigned char *p, int v)
 {
     *(int *)(p + 0xe8) = v;
 }
+
+int fn_8006E014(unsigned char *p)
+{
+    return *(int *)(p + 0x90) != 0;
+}
+
