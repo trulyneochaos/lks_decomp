@@ -9,3 +9,9 @@ void fn_802E4558(void)
 void* fn_802E455C(void) {
     return &lbl_80557C00;
 }
+
+int fn_802E4564(void)
+{
+    return 0xdc;
+}
+
