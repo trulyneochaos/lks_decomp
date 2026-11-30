@@ -3,6 +3,8 @@
 
 void fn_802F26B8(void) {}
 
+void fn_802F26BC(void) {}
+
 void fn_802F26C0(void)
 {
 }
