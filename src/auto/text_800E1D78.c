@@ -2,3 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_800E1D80(char *p, short v) { *(short *)(p + 0x1a2) = v; }
+
+int fn_800E1D88(unsigned char *p)
+{
+    return *(short *)(p + 0x1a2);
+}
+
