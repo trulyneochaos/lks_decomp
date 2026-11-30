@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
-extern void fn_8045632C(int, void*);
+extern "C" void fn_8045632C(int, void*);
 struct Base8006C944 {
     char pad[0x20];
 };
