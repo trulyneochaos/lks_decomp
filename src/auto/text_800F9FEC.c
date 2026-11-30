@@ -4,19 +4,24 @@ extern unsigned char lbl_804DB440[];
 
 int fn_800F9FEC(void)
 {
+    int r = -1;
     unsigned int v;
+    unsigned char *p;
 
     if (*(int *)(lbl_804DB440 + 0xa0) == 0) {
-        return -1;
+        goto done;
     }
     if (lbl_804DB440[0xa4] == 0) {
-        return -1;
+        goto done;
     }
-    if (*(int *)(lbl_804DB440 + 0xf8) == 0) {
-        return -1;
+    p = (unsigned char *)*(int *)(lbl_804DB440 + 0xf8);
+    if (p == 0) {
+        goto done;
     }
-    v = *(unsigned int *)(*(int *)(lbl_804DB440 + 0xf8) + 0xc) + *(unsigned int *)(lbl_804DB440 + 0xc0);
-    return v % *(unsigned int *)(lbl_804DB440 + 0x50);
+    v = *(unsigned int *)(p + 0xc) + *(unsigned int *)(lbl_804DB440 + 0xc0);
+    r = v % *(unsigned int *)(lbl_804DB440 + 0x50);
+done:
+    return r;
 }
 
 int fn_800FA03C(void)
