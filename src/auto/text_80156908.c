@@ -23,3 +23,23 @@ typedef struct {
 
 extern const float lbl_8055AA58;
 extern int fn_80155A88(int, int, void *);
+
+void fn_80156908(int p)
+{
+    Big b;
+    b.s.b = 0;
+    b.x = lbl_8055AA58;
+    b.y = lbl_8055AA58;
+    b.z = lbl_8055AA58;
+    b.s.f0 = lbl_8055AA58;
+    b.s.f1 = lbl_8055AA58;
+    b.s.f2 = lbl_8055AA58;
+    b.s.name[0] = 0;
+    b.s.g0 = 0;
+    b.s.g1 = 0;
+    b.s.g2 = 0;
+    b.s.flag = 0;
+    b.s.next = 0;
+    b.s.a = 0xe;
+    fn_80155A88(p, 3, &b.s);
+}
