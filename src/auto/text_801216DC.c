@@ -15,3 +15,16 @@ extern "C" int fn_800EC4AC(void *);
 extern "C" void fn_80051540();
 extern "C" int fn_80050844(int, int);
 extern "C" void fn_8007F63C();
+
+extern "C" void fn_801216DC(char *self)
+{
+    int x;
+    if (*(Obj801216DC **)(self + 0x10) != 0)
+        (*(Obj801216DC **)(self + 0x10))->v27();
+    x = fn_800EC4AC(self);
+    if (x != 0) {
+        fn_80051540();
+        if (fn_80050844(x, 0) != 0)
+            fn_8007F63C();
+    }
+}
