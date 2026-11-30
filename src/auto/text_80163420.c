@@ -1,9 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-char *fn_80163420(char *p)
+unsigned char *fn_80163420(unsigned char *p)
 {
-    if (*p != '\0' && *(short *)(p + 2) >= 0)
+    if (*p != 0 && *(short *)(p + 2) >= 0)
         return p + *(short *)(p + 2) * 0x2c + 4;
     return 0;
 }
