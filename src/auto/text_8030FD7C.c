@@ -15,7 +15,7 @@ void fn_8030FD7C(int self)
     if (p == 0) {
         fn_8045BE3C(lbl_8048B678, 0x2d, lbl_8048B678 + 0xf);
     }
-    a = p[2];
     b = p[3];
+    a = p[2];
     fn_8030FDF4(self, a, b, a, b, p[7], p[8]);
 }
