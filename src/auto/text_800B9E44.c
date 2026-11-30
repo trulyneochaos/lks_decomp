@@ -16,8 +16,10 @@ unsigned char fn_800B9E44(int obj, int id)
 void fn_800B9E6C(int obj, int id, unsigned char value)
 {
     int index = id - 0xC3A5;
-    if (index < 0 || index >= 0x19) {
-        return;
+    if (index < 0) {
+        if (index >= 0x19) {
+            return;
+        }
     }
     ((unsigned char *)*(int *)(obj + 0x79AC))[index] = value;
 }
