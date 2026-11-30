@@ -14,6 +14,14 @@ void fn_8010F76C(void *self)
     *(int *)((char *)self + 0x38) = 0;
 }
 
+void fn_8010F7D4(char *p)
+{
+    float f = lbl_8055A28C;
+    *(int *)(p + 4) = 0;
+    *(int *)(p + 8) = 0;
+    *(float *)(p + 0x1c) = f;
+}
+
 void fn_8010F7EC(void *dest, const void *src)
 {
     memcpy(dest, src, 0x1c);
