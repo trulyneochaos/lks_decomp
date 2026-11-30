@@ -7,3 +7,8 @@ void fn_8004DB78(void *p, float x, float y, float z)
     *(float *)((char *)p + 0x34) = y;
     *(float *)((char *)p + 0x38) = z;
 }
+
+int fn_8004DB88(void *p, unsigned int mask)
+{
+    return (*(unsigned int *)((char *)p + 4) & mask) ? 1 : 0;
+}
