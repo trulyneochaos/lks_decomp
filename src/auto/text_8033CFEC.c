@@ -11,7 +11,7 @@ extern void fn_80166698(void);
 extern int fn_8033CFE4(void);
 extern void fn_8033E9B8(void *, int);
 void fn_8033CFEC(char *p) {
-    signed char c = fn_80190C30(p + 0x18);
+    int c = (signed char)fn_80190C30(p + 0x18);
     fn_8005FE94(0);
     fn_80181F70(fn_801A2F08(), 0x2d, c);
     fn_80166698();
