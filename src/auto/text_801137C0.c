@@ -49,6 +49,11 @@ void fn_801138D0(char *p, unsigned int *dst, int idx)
     }
 }
 
+void fn_8011394C(char *p)
+{
+    *(int *)(p + 0x508) = -1;
+}
+
 void fn_80113958(char *p)
 {
     fn_803A7874(p + 0x4b4);
