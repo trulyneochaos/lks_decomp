@@ -13,8 +13,8 @@ struct VObj_8011BA3C {
     virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70();
 };
 
-extern void *fn_800AEE70();
-extern void fn_800B7E40(void *, int, int);
+extern "C" void *fn_800AEE70();
+extern "C" void fn_800B7E40(void *, int, int);
 
 extern "C" void fn_8011BA3C(VObj_8011BA3C *self)
 {
