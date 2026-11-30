@@ -1,6 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma dont_inline on
+void fn_80148B2C(char* self, unsigned int mask, int on)
+{
+    if (on != 0) {
+        *(unsigned int*)(self + 0x20) |= mask;
+        return;
+    }
+    *(unsigned int*)(self + 0x20) &= ~mask;
+}
+
 void fn_80148B54(char* self, int on) { fn_80148B2C(self, 4, on); }
 
 int fn_80148B60(char* self, unsigned int mask)
