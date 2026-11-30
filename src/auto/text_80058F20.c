@@ -16,3 +16,40 @@ void fn_80058F20(char *p, float *out) {
     out[1] = *(float *)(p + 0x7c);
     out[2] = *(float *)(p + 0x80);
 }
+
+void fn_80058F64(char *self, float *v)
+{
+    float x, y, z;
+
+    if (*(int *)(self + 0x9c) == 0)
+        return;
+    if (*(int *)(self + 0xa0) == 0)
+        return;
+    if (*(int *)(self + 0xa0) != 1)
+        return;
+    x = v[0];
+    y = v[1];
+    z = v[2];
+    *(float *)(self + 0x78) = x;
+    *(float *)(self + 0x7c) = y;
+    *(float *)(self + 0x80) = z;
+    *(float *)(self + 0x84) = x;
+    *(float *)(self + 0x88) = y;
+    *(float *)(self + 0x8c) = z;
+}
+
+void fn_800897A4(float *, char *, char *, float);
+void fn_80058FAC(char *self, float *out)
+{
+    int mode = *(int *)(self + 0xa0);
+
+    if (mode == 0) {
+        fn_800897A4(out, self + 0x30, self + 0x54, *(float *)(self + 0x70));
+        return;
+    }
+    if (mode != 1) return;
+    out[0] = *(float *)(self + 0x84);
+    out[1] = *(float *)(self + 0x88);
+    out[2] = *(float *)(self + 0x8c);
+}
+
