@@ -8,3 +8,31 @@ void fn_8014DA80(void *unused, Ent **head)
     (*head)->used = 0;
     *head = (*head)->next;
 }
+
+void fn_8014DAA4(void *unused, Ent **head, int id, unsigned int sub)
+{
+    Ent *cur = *head;
+    Ent *prev = 0;
+    for (; cur != 0; cur = cur->next) {
+        if (cur->a == id && cur->b == sub) {
+            if (prev != 0) prev->next = cur->next;
+            else *head = cur->next;
+            cur->used = 0;
+        } else {
+            prev = cur;
+        }
+    }
+}
+
+Ent *fn_8014DB04(void *unused, Ent *arr, int n)
+{
+    int off = 0;
+    int i;
+    for (i = 0; i < n; i++) {
+        Ent *p = (Ent *)((char *)arr + off);
+        if (p->used == 0) return p;
+        off += 0x14;
+    }
+    return 0;
+}
+
