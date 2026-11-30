@@ -8,6 +8,11 @@ unsigned char fn_802313C4(unsigned char **p)
 
 unsigned char fn_802313D0(char **p) { return *(unsigned char *)(*p + 1); }
 
+unsigned char fn_802313DC(unsigned char **p)
+{
+    return (*p)[2];
+}
+
 void fn_80231478(int *p)
 {
   *p = 0;
