@@ -1,2 +1,31 @@
+int fn_8020E4B0(char *a, char *b);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+int fn_8020E4B0(char *a, char *b) {
+    unsigned int x = *(unsigned int *)(a + 0x1c);
+    unsigned int y = *(unsigned int *)(b + 0x1c);
+    if (x < y) return -1;
+    return x == y ? 0 : 1;
+}
+
+int fn_8020E4F8(char *p) {
+    char *q = *(char **)(p + 4);
+    if (q == 0) return -1;
+    return *(int *)(q + 0x1c);
+}
+
+void fn_8020E514(unsigned short *p, char *o) {
+    char *arr = *(char **)(p + 2);
+    unsigned int n, i;
+    if (arr == 0) return;
+    n = *p;
+    for (i = 0; i < n; i++) {
+        if (*(unsigned int *)(arr + i * 0x20 + 0x1c) == *(unsigned short *)(o + 6)) {
+            if (i + 1 < n) *(short *)(o + 6) = *(int *)(arr + (i + 1) * 0x20 + 0x1c);
+            else *(short *)(o + 6) = *(int *)(arr + 0x1c);
+            return;
+        }
+    }
+}
+
