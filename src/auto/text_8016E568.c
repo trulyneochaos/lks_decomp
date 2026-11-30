@@ -35,6 +35,36 @@ char *fn_8016E5EC(char *self, unsigned int id)
     }
     return 0;
 }
+
+char *fn_8016E620(char *self, unsigned int id)
+{
+    int i;
+    char *p = self + 0x40;
+    for (i = 0; i < 0x30; i++) {
+        if (*p != 0 && *(unsigned int *)(p + 0x10) == id) return p;
+        p += 0x14;
+    }
+    return 0;
+}
+
+void fn_8016E654(char *self)
+{
+    if (*(int *)(self + 0x3c) < 1) *(int *)(self + 0x3c) = 1;
+    *(int *)(self + 0x3c) = *(int *)(self + 0x3c) + 1;
+    if (*(int *)(self + 0x3c) > 0x7ffffffe) *(int *)(self + 0x3c) = 1;
+}
+
+char *fn_8016E690(char *self)
+{
+    int i;
+    char *p = self + 0x40;
+    for (i = 0; i < 0x30; i++) {
+        if (*p == 0) return p;
+        p += 0x14;
+    }
+    return 0;
+}
+
 #pragma optimize_for_size reset
 void fn_8016E6B8(void)
 {
