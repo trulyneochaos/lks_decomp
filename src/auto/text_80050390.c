@@ -9,7 +9,7 @@ public:
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual int v6C(int);
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual int v6C(int); virtual void* v6C(void*);
 };
 struct Unk80050390 { char pad[0x28c]; VObj* obj; };
 extern "C" char lbl_8045C2BA[];
@@ -18,8 +18,7 @@ extern "C" void OSReport(const char* fmt, ...);
 
 extern "C" int fn_80050390(Unk80050390* self)
 {
-    int arg = *(int*)(lbl_80496F20 + 0xc);
-    int r = self->obj->v6C(arg);
+    int r = self->obj->v6C((int)lbl_80496F20[3]);
     if (r == 0) {
         OSReport(lbl_8045C2BA + 0x1c6);
     }
