@@ -12,3 +12,4 @@ void fn_8014C620(void)
     lbl_805577E8 = (int)((lbl_8055A964 + fn_800A8D58(lbl_8055A944)) / lbl_8055A948);
     lbl_805577EC = (int)((lbl_8055A964 + fn_800A8D58(lbl_8055A944)) / lbl_8055A948);
 }
+__declspec(section ".ctors") void* const __sinit_fn_8014C620 = (void*)fn_8014C620;
