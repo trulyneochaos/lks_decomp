@@ -10,11 +10,13 @@ int fn_800A8E80(char* p) {
     }
     return n;
 }
-
+#pragma optimize_for_size on
 char* fn_800A8EB8(char* p, int i) {
-    return p + ((i + *(int*)(p + 8)) % 0x1f) * 0x24 + 0xc;
+    int k = i + *(int*)(p + 8);
+    k = k % 0x1f;
+    return p + k * 0x24 + 0xc;
 }
-
+#pragma optimize_for_size reset
 void fn_800A8EE0(Blob9* d, const Blob9* s) {
     *d = *s;
 }
