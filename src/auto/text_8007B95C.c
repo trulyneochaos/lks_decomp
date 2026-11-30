@@ -10,10 +10,11 @@ void fn_800879B8(char*);
 void fn_80088464(char*, int, int, int);
 int fn_8007B95C(char* p, int a, int b)
 {
+    int c;
     int r = -1;
-    int v = fn_8007F794();
+    int v;
+    v = fn_8007F794();
     if (v != 0) {
-        int c;
         r = fn_80088898(p + 0x138);
         c = fn_8007E62C(p);
         fn_800879B8(p + 0x98);
