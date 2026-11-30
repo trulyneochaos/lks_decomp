@@ -5,6 +5,14 @@
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
+
+class OSLock {
+public:
+    int level;
+    OSLock() { level = OSDisableInterrupts(); }
+    ~OSLock() { OSRestoreInterrupts(level); }
+};
+
 void fn_802806A4(void **head, void **node)
 {
     int level = OSDisableInterrupts();
