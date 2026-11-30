@@ -9,3 +9,8 @@ int fn_802D1324(void* p) {
     return *(int*)((char*)p + 0x9c);
 }
 
+int fn_802D132C(int param_1)
+{
+    return *(int *)(param_1 + 0xbdc);
+}
+
