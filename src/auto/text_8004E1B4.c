@@ -16,3 +16,14 @@ public:
 extern "C" void *fn_80072C98(void *);
 extern "C" void fn_80072A80(void *);
 extern "C" void fn_800728C0(void *);
+
+extern "C" void fn_8004E1B4(char *self, V8004E1B4 *arg)
+{
+    void *r = fn_80072C98(self + 4);
+    ((V8004E1B4 *)(self + 4))->v3(0);
+    fn_80072A80(self + 4);
+    fn_800728C0(self + 4);
+    if (arg != 0) {
+        arg->v3(r);
+    }
+}
