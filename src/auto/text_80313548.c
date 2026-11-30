@@ -12,12 +12,9 @@ int fn_80313548(char *a, char *b)
 
 int fn_80313584(char *a, char *b)
 {
-    unsigned short ua = *(unsigned short *)(a + 4);
-    unsigned short ub = *(unsigned short *)(b + 4);
-
-    if (ua < ub)
+    if (*(unsigned short *)(a + 4) < *(unsigned short *)(b + 4))
         return 1;
-    if (ua > ub)
+    if (*(unsigned short *)(a + 4) > *(unsigned short *)(b + 4))
         return 0;
     if (*(float *)a < *(float *)b)
         return 1;
