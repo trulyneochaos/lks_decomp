@@ -4,3 +4,9 @@
 void fn_80192090(void)
 {
 }
+
+extern void fn_80072780(void);
+void fn_80192094(void) {
+    fn_80072780();
+}
+
