@@ -16,6 +16,11 @@ int fn_800D7040(void)
     return 0x66;
 }
 
+int fn_800D7048(void)
+{
+    return 0x88;
+}
+
 int fn_800D7050(void)
 {
     return 0x89;
