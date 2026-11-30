@@ -11,3 +11,13 @@ public:
 };
 extern "C" void fn_80148A88(void *);
 extern "C" short fn_8014E488(void);
+
+extern "C" int fn_801371CC(void *unused, char *arg)
+{
+    char *o = *(char **)(arg + 8);
+
+    if ((*(V801371CC **)(o + 0x28))->v7() != 1)
+        return 0;
+    fn_80148A88(o);
+    return fn_8014E488() == *(unsigned short *)(arg + 2);
+}
