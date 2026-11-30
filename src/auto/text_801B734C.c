@@ -5,6 +5,11 @@ void fn_800821F0(unsigned char *p);
 void fn_80082204(unsigned char *p);
 
 extern void fn_80082200(void);
+void fn_801B734C(unsigned char *p)
+{
+    fn_800821F0(p);
+}
+
 void fn_801B7350(void)
 {
     fn_80082200();
