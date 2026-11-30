@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern char lbl_80464F48[];
+extern char lbl_8049BBD8[];
+extern void OSReport(const char *fmt, ...);
+
 void fn_800EC6D0(char *obj, int bit, int set) {
     if (set) {
         *(unsigned *)(obj + 0x1a4) |= (1 << bit);
