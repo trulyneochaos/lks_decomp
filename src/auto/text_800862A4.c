@@ -67,4 +67,3 @@ extern "C" CVt* fn_8008632C(CItem* self)
     return 0;
 }
 
-extern const float lbl_80558B00;
