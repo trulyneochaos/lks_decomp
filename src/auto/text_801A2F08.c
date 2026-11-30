@@ -5,3 +5,9 @@ char *fn_801A2F08(char *self)
 {
     return self + 0x32030;
 }
+
+int fn_801A2F14(char *self)
+{
+    return *(int *)(*(int *)(self + 0x3bc));
+}
+
