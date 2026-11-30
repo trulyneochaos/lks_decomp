@@ -12,19 +12,16 @@ typedef struct {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80089904(float *v);
-void fn_80059070(char *self, const float *src)
+extern void fn_80089904(Vec3 *v);
+void fn_80059070(Thing *self, const Vec3 *src)
 {
-    float *pos = (float *)(self + 0x54);
-    float *off = (float *)(self + 0x60);
-    float *out = (float *)(self + 0x48);
+    int i;
 
-    pos[0] = src[0];
-    pos[1] = src[1];
-    pos[2] = src[2];
-    fn_80089904(pos);
-    out[0] = pos[0] + off[0];
-    out[1] = pos[1] + off[1];
-    out[2] = pos[2] + off[2];
-    fn_80089904(out);
+    self->pos.x = src->x;
+    self->pos.y = src->y;
+    self->pos.z = src->z;
+    fn_80089904(&self->pos);
+    for (i = 0; i < 3; i++)
+        ((float *)&self->out)[i] = ((float *)&self->pos)[i] + ((float *)&self->off)[i];
+    fn_80089904(&self->out);
 }
