@@ -12,3 +12,5 @@ typedef unsigned char u8;
 extern float lbl_80555F98[];
 int fn_80207AC8(u8* p) { return p[0xe] != 0; }
 
+int fn_80207B7C(int a) { return **(int **)(a + 8); }
+
