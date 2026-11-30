@@ -15,7 +15,7 @@ struct Cls_8009FFFC {
 
 #pragma cplusplus on
 extern "C" Cls_8009FFFC_B* fn_8009FFFC(Cls_8009FFFC* p) {
-    int t = p->child ? p->child->f2() : 0;
+    unsigned int t = p->child ? p->child->f2() : 0;
     if (t == 4) return p->child;
     return 0;
 }
