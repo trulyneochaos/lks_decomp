@@ -11,7 +11,30 @@ float fn_8031F358(void* self)
     return *(float*)((unsigned char*)self + 0x98);
 }
 
+void fn_8031F360(void* self, int v)
+{
+    if (v < 0)
+        v = 0;
+    else if (v > 0xff)
+        v = 0xff;
+    *((unsigned char*)self + 0xd1) = v;
+}
+
 void fn_8031F404(void)
 {
+}
+
+int fn_8031F408(char *p, int i, unsigned int *out) {
+    unsigned int *s;
+    if (out == 0) return 0;
+    if (i >= 2) return 0;
+    s = (unsigned int *)(p + i * 0x18 + 0x9c);
+    out[0] = s[0];
+    out[1] = s[1];
+    out[2] = s[2];
+    out[3] = s[3];
+    out[4] = s[4];
+    out[5] = s[5];
+    return 1;
 }
 
