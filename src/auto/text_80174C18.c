@@ -22,3 +22,14 @@ extern "C" void *fn_80186BE4(void);
 extern "C" VObj *fn_801870AC(void *, short);
 extern "C" void fn_80181410(void *, void *);
 
+extern "C" int fn_80174C18(char *self, int k) {
+    char buf[16];
+    VObj *o;
+    if (k != 4) return 0;
+    short id = fn_8016FEB0();
+    o = fn_801870AC(fn_80186BE4(), id);
+    if (o == 0) return 0;
+    o->v10(buf);
+    fn_80181410(self + 8, buf);
+    return 1;
+}
