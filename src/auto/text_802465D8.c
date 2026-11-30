@@ -20,3 +20,10 @@ public:
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma cplusplus on
+extern "C" void fn_8031F274(int a, int b, int c);
+extern "C" void fn_802465F8(int a, int b)
+{
+    fn_8031F274(*(int *)(a + 0xc), 0, b);
+}
