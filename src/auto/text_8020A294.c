@@ -33,6 +33,11 @@ int fn_8020A304(const void* a, const void* b) {
     return *(const unsigned short*)a - *(const unsigned short*)b;
 }
 
+int fn_8020A314(int *a, int *b)
+{
+    return *(unsigned short *)((char *)a + 0x50) - *(unsigned short *)((char *)b + 0x50);
+}
+
 int fn_8020A324(const void* a, const void* b) {
     return *(const unsigned short*)a - *(const unsigned short*)b;
 }
