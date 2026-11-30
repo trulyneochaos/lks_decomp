@@ -9,3 +9,9 @@ public:
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
     virtual void v48(); virtual void v4C(); virtual short v50();
 };
+
+extern "C" int fn_8025A5A8(char *p, VObj8025A5A8 *o) {
+    int a = ((VObj8025A5A8 *)(p + 0xc))->v50();
+    int b = o->v50();
+    return a > b;
+}
