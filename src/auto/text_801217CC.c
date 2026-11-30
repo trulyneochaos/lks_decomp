@@ -7,6 +7,11 @@ unsigned int fn_801217CC(void)
     return 0xffff;
 }
 
+unsigned int fn_801217D8(void)
+{
+    return (unsigned int)&lbl_804663A4[0xa6];
+}
+
 unsigned int fn_801217E8(char* self)
 {
     return *(unsigned int*)(self + 0x67c);
