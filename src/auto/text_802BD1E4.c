@@ -7,3 +7,8 @@ void fn_802BD1F4(char *p, float f) { *(float *)(p + 0x56c) = f; }
 
 float fn_802BD1FC(char *p) { return *(float *)(p + 0x56c); }
 
+char *fn_802BD204(char *p, int i) {
+    if (i < 0 || *(int *)(p + 8) <= i) return 0;
+    return *(char **)(p + 4) + i * 0x58;
+}
+
