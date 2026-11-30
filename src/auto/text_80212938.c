@@ -10,4 +10,12 @@ public:
     int a();
 };
 typedef int (C212938::*Fn212938)();
-extern Fn212938 lbl_80474B20[8];
+struct T212938 { Fn212938 f[8]; };
+extern T212938 lbl_80474B20;
+
+extern "C" int fn_80212938(C212938 *self)
+{
+    T212938 tbl = lbl_80474B20;
+    (self->*tbl.f[self->idx])();
+    return self->ret;
+}
