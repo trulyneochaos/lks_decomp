@@ -10,3 +10,8 @@ void fn_802C552C(int param_1) {
     }
     fn_8027B34C(v);
 }
+
+void fn_802C5540(int param_1, int param_2) {
+    *(int *)(param_1 + 0x120) = param_2;
+}
+
