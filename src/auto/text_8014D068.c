@@ -22,3 +22,8 @@ unsigned char fn_8014D0B8(char *p)
     return *(unsigned char *)(*(char **)(p + 0xe8) + 0xec);
 }
 
+void fn_8014D108(char *p, unsigned char v)
+{
+    *(unsigned char *)(*(char **)(p + 0xe8) + 0xe) = v;
+}
+
