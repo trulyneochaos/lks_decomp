@@ -84,3 +84,8 @@ void fn_8014D1A4(char *a, short b)
     *(short *)(*(char **)(a + 0xe8) + 0x192) = b;
 }
 
+int fn_8014D1B0(char *a)
+{
+    return *(short *)(*(char **)(a + 0xe8) + 0x192);
+}
+
