@@ -5,3 +5,9 @@ unsigned char fn_802F06B8(void *param_1)
 {
     return *(unsigned char *)((char *)param_1 + 0xc8);
 }
+
+void fn_802F06C0(void *param_1, unsigned char param_2)
+{
+    *(unsigned char *)((char *)param_1 + 0xc8) = param_2;
+}
+
