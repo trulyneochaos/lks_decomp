@@ -27,8 +27,8 @@ extern "C" float fn_803A7874(void*, void*);
 extern "C" const float lbl_8055A9A8;
 
 extern "C" int fn_8014F968(Self8014F968 *self) {
+    char buf[20];
     float vec[3];
-    char buf[16];
     char *r;
 
     r = fn_80095E60(fn_80059AB4());
