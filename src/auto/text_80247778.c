@@ -12,3 +12,11 @@ int fn_80247780(char *p, int i)
     return *(int *)(a + 0x24);
 }
 
+char *fn_802477A4(char *p, int i)
+{
+    int idx = *(int *)(p + i * 4 + 0x384);
+    char *a = p + i * 0xe0;
+    a += idx * 0x70;
+    return a + 0x28;
+}
+
