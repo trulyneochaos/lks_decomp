@@ -14,9 +14,10 @@ void fn_800604E4(char *p)
     }
 }
 
+#pragma global_optimizer off
 short fn_8006052C(char *p, int i)
 {
-    if (i >= 0 && i < 8)
-        return *(short *)(p + (i << 5));
-    return lbl_8055AA38;
+    if (i < 0 || i >= 8)
+        return lbl_8055AA38;
+    return *(short *)(p + (i << 5));
 }
