@@ -12,7 +12,7 @@ void fn_8015366C(char* self, unsigned int mask, int set)
 
 int fn_80153694(char* self, unsigned int mask)
 {
-    return (unsigned int)__cntlzw((*(unsigned int*)(self + 8) & mask) - mask) >> 5;
+    return (unsigned int)__cntlzw((mask & *(unsigned int*)(self + 8)) - mask) >> 5;
 }
 
 int fn_801536AC(void)
