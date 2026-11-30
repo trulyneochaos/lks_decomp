@@ -21,6 +21,8 @@ int fn_80231CD8(int* p) {
     return *(unsigned short*)((char*)p[1] + 0x20);
 }
 
+unsigned short fn_80231CE4(char *p) { return (*(unsigned short *)(*(char **)(p + 4) + 0x26) >> 1) & 1; }
+
 float fn_80231CF4(int* p) {
     return *(float*)((char*)p[1] + 0x10);
 }
