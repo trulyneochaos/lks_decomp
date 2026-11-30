@@ -15,3 +15,6 @@ int fn_8008B244(Unk8027DC44 *p)
 {
     return p->unk_6C;
 }
+
+int fn_8008B254(int a, int b) { return b; }
+
