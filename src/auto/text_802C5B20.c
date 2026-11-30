@@ -19,14 +19,4 @@ void *fn_802C5B20(void *p)
     *(float *)(c + 0x60) = f;
     return p;
 }
-typedef struct S802C5B20 {
-    void *vt;
-    char pad4[0x38];
-    char sub[8];
-    int a40;
-    int a44;
-    char pad48[4];
-    char b4c;
-    char pad4d[0x13];
-    float f60;
-} S802C5B20;
+
