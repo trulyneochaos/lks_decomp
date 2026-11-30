@@ -10,3 +10,11 @@ class Obj_800DA308 { public:
     int f9ac;
 };
 struct Arg_800DA308 { int a; int b; Obj_800DA308* c; };
+
+extern "C" int fn_800DA308(Obj_800DA308* o, Arg_800DA308* a) {
+    if (o->v6() == 0x2bc) {
+        if (a->a == o->f9ac) a->c = o;
+        return 1;
+    }
+    return 0;
+}
