@@ -41,4 +41,3 @@ void fn_802C535C(char *p, int n)
 {
     *(unsigned int *)(p + 0x124) |= 1 << n;
 }
-typedef struct { float x, y, z; } Vec3f_;
