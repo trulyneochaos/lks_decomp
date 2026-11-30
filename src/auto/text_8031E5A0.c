@@ -8,7 +8,7 @@ void fn_8031E5A0(char *p, unsigned flags) {
 }
 
 void fn_8031E5E0(char *p, unsigned flags) {
-    if (flags & 1) p[0x124] &= ~1;
+    if (flags & 1) p[0x124] = (unsigned char)p[0x124] & 0xfe;
     if (flags & 2) p[0x124] &= ~2;
     if (flags & 4) p[0x124] &= ~4;
 }
