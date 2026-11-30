@@ -21,6 +21,8 @@ int fn_80282BC8(void)
     return 0x0;
 }
 
+unsigned char fn_80282BD8(char *p) { return *(unsigned char *)(p + 0x168); }
+
 int fn_80282BE0(void)
 {
     return 0x1;
