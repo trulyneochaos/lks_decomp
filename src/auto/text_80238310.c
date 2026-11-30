@@ -5,3 +5,9 @@ char *fn_80238310(char *self)
 {
     return self + 0x234;
 }
+
+int fn_80238318(int param_1)
+{
+    return param_1 + 0x788;
+}
+
