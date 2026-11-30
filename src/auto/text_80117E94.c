@@ -11,3 +11,8 @@ void fn_80117E9C(char* p, float v)
     *(float*)(p + 0x718) = v;
 }
 
+float fn_80117EA4(char* p)
+{
+    return *(float*)(p + 0x718);
+}
+
