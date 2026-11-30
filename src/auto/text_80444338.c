@@ -96,7 +96,7 @@ unsigned char fn_80444930(char *p, unsigned int i)
 extern void *lbl_80554200[];
 extern void fn_803DF160(void *, void *);
 void fn_80444948(char *self, unsigned int i, char v) {
-    *(char *)(self + (i >> 2) * 4 + (i & 3) + 0xd8) = v;
+    *(char *)(self + ((i >> 1) & 0x7ffffffc) + (i & 3) + 0xd8) = v;
 }
 
 void fn_804452F4(Rec *out, Rec *in) {
@@ -108,7 +108,7 @@ void fn_804452F4(Rec *out, Rec *in) {
 void fn_804453A8(char *self) {
     void *p = *(void **)(self + 0xd4);
     if (p != 0) {
-        fn_803DF160(lbl_80554200, p);
+        fn_803DF160(lbl_80554200[0], p);
         *(void **)(self + 0xd4) = 0;
         *(unsigned short *)(self + 0xf8) = 0;
     }
