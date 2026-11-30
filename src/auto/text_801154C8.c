@@ -161,3 +161,11 @@ public:
 extern "C" int fn_80228CE0(void *);
 extern "C" char *fn_8012D790(void *);
 extern "C" unsigned short fn_8012D480(char *);
+
+extern "C" void fn_801154C8(Object801154C8 *self, void *arg)
+{
+    if (fn_80228CE0(self->field20) != 0) {
+        unsigned short value = fn_8012D480(fn_8012D790(arg));
+        self->slot258(value);
+    }
+}
