@@ -9,3 +9,12 @@ public:
 };
 struct Holder { char pad[0xc]; Obj o; };
 extern "C" int fn_8007C800(Obj *);
+
+extern "C" int fn_8012EAB8(Holder *a, Holder *b)
+{
+    if (fn_8007C800(&a->o) == 0) {
+        a->o.v2(*(void **)((char *)b + 0xc));
+        return 0;
+    }
+    return 1;
+}
