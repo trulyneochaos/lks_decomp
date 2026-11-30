@@ -17,8 +17,7 @@ char *fn_80207A94(char *self) { return self + 0x40; }
 
 int fn_80207A9C(char *self)
 {
-    char *p = self + 0x40;
-    if (p != 0) return *(short *)(p + 6);
+    if (self + 0x40 != 0) return *(short *)(self + 0x46);
     return 0;
 }
 
