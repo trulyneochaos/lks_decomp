@@ -23,7 +23,6 @@ int fn_80207A9C(char *self)
 }
 
 typedef unsigned char u8;
-extern float lbl_80555F98[];
 int fn_80207AC8(u8* p) { return p[0xe] != 0; }
 
 int fn_80207ADC(char *self, int bit) { return (*(unsigned *)(self + 0x14) & (1 << (bit - 0x17))) != 0; }
