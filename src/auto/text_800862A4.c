@@ -51,10 +51,10 @@ extern "C" CVt* fn_800862F4(CItem* self)
     return 0;
 }
 
-int fn_80086310(char *self)
+extern "C" int fn_80086310(CItem* self)
 {
-    if (*(int *)(self + 0x10) == 1) {
-        return *(int *)(self + 0x18);
+    if (self->unk10 == 1) {
+        return (int)self->unk18;
     }
     return 0;
 }
