@@ -4,7 +4,7 @@
 class VObj {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v4(); virtual void v5(); virtual int v6(int); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
@@ -18,6 +18,39 @@ extern "C" int fn_80447E7C(char *p, unsigned int i);
 extern "C" void fn_80447EA4(VObj *o);
 
 #pragma cplusplus on
+extern "C" int fn_80445E74(char *p, int a)
+{
+    int r = fn_80443AB0(p);
+    if (r == 0) {
+        int i;
+        int off = 0;
+        for (i = 0; i < *(unsigned char *)(p + 0x100); i++) {
+            VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
+            if (((int (*)(VObj*, int))0, 0)) return 1;
+            off += 8;
+        }
+    }
+    return r;
+}
+
+extern "C" void fn_80445F18(char *p, int a, int b, int c)
+{
+    int i;
+    int off = 0;
+    for (i = 0; i < *(unsigned char *)(p + 0x100); i++) {
+        VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
+        o->v9();
+        off += 8;
+    }
+    fn_80443B28(p, a, b, c);
+}
+
+extern "C" void fn_80445FAC(unsigned char *d, char *s, int n)
+{
+    unsigned char *q = (unsigned char *)(s + n * 4);
+    d[0] = q[0xe4]; d[1] = q[0xe5]; d[2] = q[0xe6]; d[3] = q[0xe7];
+}
+
 extern "C" void fn_80445FD8(char* p, int i, unsigned char* s) {
     char* d = p + i * 4;
     d[0xe4] = s[0];
@@ -33,6 +66,28 @@ extern "C" unsigned char fn_80446004(char *p, unsigned int i)
 
 extern "C" void fn_8044601C(char* p, unsigned int i, unsigned char v) {
     p[(i & ~3u) + (i & 3) + 0xe4] = v;
+}
+
+extern "C" void fn_80446174(char* p, unsigned int f) {
+    fn_80443864(p);
+    if ((p[0xcf] & 1) || !(f & 1)) {
+        int i;
+        int off = 0;
+        for (i = 0; i < *(unsigned char*)(p + 0x100); i++) {
+            (*(VObj**)(*(char**)(p + 0xfc) + off + 4))->v5();
+            off += 8;
+        }
+    }
+}
+
+extern "C" void fn_80446204(char* p, void* a) {
+    int i;
+    int off = 0;
+    for (i = 0; i < *(unsigned char*)(p + 0x100); i++) {
+        (*(VObj**)(*(char**)(p + 0xfc) + off + 4))->v3();
+        off += 8;
+    }
+    fn_804439DC(p, a);
 }
 
 extern "C" int fn_80447E7C(char *p, unsigned int i)
