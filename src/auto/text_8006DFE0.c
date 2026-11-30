@@ -18,6 +18,3 @@ int fn_8006E028(unsigned char *p)
     }
     return *(int *)(p + 8) == 1;
 }
-#pragma cplusplus on
-class VObj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(int a); };
-#pragma cplusplus reset
