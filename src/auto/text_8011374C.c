@@ -24,9 +24,11 @@ public:
 
 extern "C" void fn_8011374C(Obj11374CC *o, Obj11374CB *p) {
     if (o->flags_57c & 0x10000) {
-        int r = 0;
+        int r;
         if (o->sub_540 != 0) {
             r = o->sub_540->v5();
+        } else {
+            r = 0;
         }
         p->v11(p->field_e4, r);
     }
