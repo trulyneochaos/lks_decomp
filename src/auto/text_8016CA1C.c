@@ -5,8 +5,8 @@
 
 int fn_8016CA1C(char *self, int v)
 {
-    short *p = (short *)(self + 4);
     int n = 0;
+    short *p = (short *)(self + 4);
     unsigned int i;
     for (i = 0; i < 100; i++) {
         if (fn_8016C2D4(p) != 0 && v == *p) {
