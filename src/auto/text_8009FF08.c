@@ -3,6 +3,19 @@
 #pragma cplusplus on
 class V9FF08 {
 public:
-    virtual void v0(); virtual void v1(); virtual int v2();
+    virtual void v0(); virtual void v1(); virtual unsigned v2();
 };
 struct S9FF08 { int pad; V9FF08 *child; };
+
+extern "C" V9FF08 *fn_8009FF08(S9FF08 *s) {
+    int t;
+    if (s->child != 0) {
+        t = s->child->v2();
+    } else {
+        t = 0;
+    }
+    if (t == 3) {
+        return s->child;
+    }
+    return 0;
+}
