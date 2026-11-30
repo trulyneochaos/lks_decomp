@@ -6,3 +6,13 @@ unsigned short fn_8008399C(char *p) {
     if (q == 0) return 0;
     return *(unsigned short *)(q + 0xc);
 }
+
+unsigned short fn_800839B8(char *p)
+{
+    char *q = *(char **)(p + 0x20);
+    if (q == 0) {
+        return 0;
+    }
+    return *(unsigned short *)(q + 0x18);
+}
+
