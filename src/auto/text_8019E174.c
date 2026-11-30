@@ -12,7 +12,8 @@ int fn_8019E174(char *self) {
     int r = 0;
     if (fn_8019E388(self, 0) != 0) r = 1;
     fn_8019DC14(self + 0xba4);
-    while (fn_8019DC20(self + 0xba4) != 0) {
+    for (;;) {
+        if (fn_8019DC20(self + 0xba4) == 0) break;
         if (fn_8029EF28() != 0) r = 0;
     }
     fn_8019C0A8(self + 0xba4);
