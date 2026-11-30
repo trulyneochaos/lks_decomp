@@ -17,3 +17,12 @@ void fn_8019B678(void **p)
     p[3] = 0;
 }
 
+void *fn_8019B69C(char *p, int index)
+{
+    if (index >= 0x246)
+        return lbl_8046FBE9;
+    if ((unsigned int)index >= *(unsigned int *)(p + 0xc))
+        return lbl_8046FBE9 + 0x11;
+    return *(void **)(p + index * 4 + 0x10);
+}
+
