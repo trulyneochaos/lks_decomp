@@ -3,3 +3,13 @@
 extern void dtor_80181CE4(void *, int);
 extern void fn_803C552C(void *, void *, int, int);
 extern void __dl__FPv(void *);
+
+void *dtor_8005FF40(void *p, int flag) {
+    if (p != 0) {
+        fn_803C552C((char *)p + 0x89c, dtor_80181CE4, 0xc, 0x20);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
