@@ -10,3 +10,9 @@ void fn_800DE114(char *p)
     *(int *)(p + 0x90) = 0;
     *(unsigned char *)(p + 0x96) = 0;
 }
+
+void fn_800DE138(char *p)
+{
+    *(unsigned char *)(p + 0x18) = 2;
+}
+
