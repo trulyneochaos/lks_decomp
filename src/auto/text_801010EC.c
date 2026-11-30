@@ -25,3 +25,19 @@ public:
     unsigned char pad_0x9b4[0x9c];
     unsigned char unk_0xa50;
 };
+
+extern "C" void fn_800FB8A8(unsigned int a);
+extern "C" void fn_800FB8B0(unsigned int a);
+extern "C" void fn_800FC1C8(unsigned int a);
+extern "C" void fn_801010EC(CObj801010EC* self)
+{
+    if (self->unk_0xa50 != 0) {
+        if (self->v34()) {
+            fn_800FB8A8(self->unk_0x90);
+            fn_800FB8B0(self->unk_0x90);
+        }
+        if (self->unk_0x9b0 != 0) {
+            fn_800FC1C8(self->unk_0x9b0);
+        }
+    }
+}
