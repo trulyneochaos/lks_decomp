@@ -3,6 +3,8 @@
 
 int fn_80121D64(int a, int i) { return a + i * 0x28 + 0x328; }
 
+int fn_80121D74(char *self) { return *(int *)(self + 0x37c); }
+
 void fn_80121D7C(char *self, int v)
 {
     *(int *)(self + 0x37c) = v;
