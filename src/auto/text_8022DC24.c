@@ -10,3 +10,9 @@ void fn_8022DC24(void)
 {
     fn_802C6BF8(lbl_8055AA38);
 }
+
+void fn_8022DC2C(void)
+{
+    OSReport(lbl_8047657F + 0xbe, lbl_804A7538);
+}
+
