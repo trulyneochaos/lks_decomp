@@ -7,8 +7,8 @@
 void fn_80109FD8(void *, void *);
 void fn_801078BC(char *p)
 {
-    unsigned int i = 0;
     char *obj = *(char **)p;
+    unsigned int i = 0;
     do {
         if ((*(unsigned short *)(obj + 4) & 0x80) != 0 && obj != 0) {
             fn_80109FD8(obj, p + 0xbb4);
