@@ -15,4 +15,3 @@ void fn_802EF6D8(char *self, void *a, void *b, void *c)
     *(float *)(self + 0x2c) = lbl_8055E234;
     *(float *)(self + 0x30) = lbl_8055E278 * (float)fn_803D4F94(lbl_8055E270);
 }
-#pragma optimize_for_size on
