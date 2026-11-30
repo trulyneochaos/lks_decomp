@@ -25,8 +25,25 @@ void fn_8012A2F4(void *object)
     fn_80129638((char *)object - 0x10);
 }
 
+#pragma cplusplus on
 extern const float lbl_8055A6A0;
-void fn_8012A2FC(void* self)
+
+class Obj8012A2FC {
+public:
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+};
+
+extern "C" void fn_8012A2FC(Obj8012A2FC* self)
 {
     *(unsigned char*)((char*)self + 0xE) = 0;
     *(unsigned char*)((char*)self + 0xF) = 0x5a;
@@ -36,8 +53,10 @@ void fn_8012A2FC(void* self)
     *(int*)((char*)self + 0x1C) = 0;
     *(int*)((char*)self + 0x8) = 0;
     *(int*)((char*)self + 0x4) = 0;
-    (*(void (**)(void))((char*)*(void**)self + 0x30))();
+    self->v30();
 }
+
+#pragma cplusplus reset
 
 void fn_8012A33C(void)
 {
