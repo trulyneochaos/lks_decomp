@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_801BF70C(void*);
+#pragma dont_inline on
+void fn_801BF70C(void *p) {
+}
+#pragma dont_inline reset
+
 void fn_801BF710(void* p)
 {
     fn_801BF70C(((void**)p)[3]);
