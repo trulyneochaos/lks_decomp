@@ -14,6 +14,15 @@ int fn_8014D80C(char *self)
     return *(short *)(*(char **)(self + 0xe8) + 0x42);
 }
 
+int fn_8014D818(char *self) {
+    return lbl_8055A970 <= *(float *)(*(char **)(self + 0xe8) + 0x1c0);
+}
+
+void fn_8014D838(char *self, int a, float f) {
+    *(int *)(*(char **)(self + 0xe8) + 0x1bc) = a;
+    *(float *)(*(char **)(self + 0xe8) + 0x1c0) = f;
+}
+
 void fn_8014D868(char *self, float x)
 {
     if (x < lbl_8055A974)
