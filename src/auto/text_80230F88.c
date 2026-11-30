@@ -10,6 +10,10 @@ unsigned short fn_80230F94(void *self)
     return **(unsigned short **)((char *)self + 4);
 }
 
+unsigned short fn_80230FA0(int* p) {
+    return *(unsigned short *)(p[1] + 2);
+}
+
 int fn_80230FAC(int* p) {
     return p[1];
 }
