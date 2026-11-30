@@ -13,3 +13,8 @@ void fn_80104E04(char *p) {
     fn_800FB914(v);
 }
 
+void fn_80104E18(char *p) {
+    if (*(int *)(p + 0x90) == 0) return;
+    fn_800FBEB4(p + 0x34c, 0);
+}
+
