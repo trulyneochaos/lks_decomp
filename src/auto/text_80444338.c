@@ -93,6 +93,18 @@ unsigned char fn_80444930(char *p, unsigned int i)
     return *(unsigned char *)(q + (i & 3) + 0xd8);
 }
 
+extern void *lbl_80554200;
+extern void fn_803DF160(void *, void *);
+void fn_80444948(char *self, unsigned int i, char v) {
+    *(char *)(self + (i >> 2) * 4 + (i & 3) + 0xd8) = v;
+}
+
+void fn_804452F4(Rec *out, Rec *in) {
+    V3 tmp = in->v;
+    out->tag = 0;
+    out->v = tmp;
+}
+
 #pragma cplusplus on
 extern "C" void fn_804453F4(VObj *o, int a, int b)
 {
