@@ -11,3 +11,11 @@ int fn_8006E014(unsigned char *p)
     return *(int *)(p + 0x90) != 0;
 }
 
+int fn_8006E028(unsigned char *p)
+{
+    if (*(int *)(p + 0x90) == 0) {
+        return 0;
+    }
+    return *(int *)(p + 8) == 1;
+}
+
