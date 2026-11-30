@@ -21,7 +21,7 @@ void fn_800F7C90(char *self)
     if (*(int *)(self + 8) != 0) {
         fn_8007351C(*(int *)(self + 8), *(int *)(self + 4));
     }
-    *(int *)(self + 0xd4) = 0;
     *(int *)(self + 8) = 0;
+    *(int *)(self + 0xd4) = 0;
     fn_80080698(lbl_804D9398, 0, lbl_8055A0C8);
 }
