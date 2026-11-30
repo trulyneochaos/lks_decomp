@@ -21,6 +21,11 @@ void fn_80289EF4(void* self) {
     fn_8028B800(*(char**)((char*)self + 4));
 }
 
+void fn_8028BCB0(void* p, void* q, void* r);
+void fn_80289EFC(void* self, void* arg) {
+    fn_8028BCB0(*(char**)((char*)self + 4), *(void**)(*(char**)((char*)self + 4) + 0x34), arg);
+}
+
 void fn_8028B6E0(void* p);
 void fn_80289F0C(void* self) {
     fn_8028B6E0(*(char**)((char*)self + 4));
