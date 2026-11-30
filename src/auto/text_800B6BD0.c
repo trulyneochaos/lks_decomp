@@ -14,8 +14,3 @@ int fn_800B6BD0(char *a, char *b)
     }
     return ((signed char *)b)[4] > ((signed char *)a)[4];
 }
-typedef struct T800B6BD0 {
-    short key;
-    short unk2;
-    signed char sub;
-} T800B6BD0;
