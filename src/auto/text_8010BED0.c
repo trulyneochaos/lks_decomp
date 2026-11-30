@@ -15,4 +15,14 @@ public:
     virtual void v10();
     virtual void v14(int);
 };
-#pragma cplusplus reset
+
+void fn_8010BED0(void **p)
+{
+    p[1] = 0;
+    p[2] = 0;
+    p[0] = lbl_8049C5A0;
+    p[3] = 0;
+    p[6] = 0;
+    ((float *)p)[4] = lbl_8055A258;
+    ((float *)p)[5] = lbl_8055A258;
+}
