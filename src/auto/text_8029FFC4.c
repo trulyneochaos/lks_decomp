@@ -6,3 +6,10 @@ extern const float lbl_8055D220;
 void fn_8029FFC4(void)
 {
 }
+
+void fn_8029FFD4(void **p)
+{
+    p[0] = 0;
+    ((float *)p)[1] = lbl_8055D220;
+}
+
