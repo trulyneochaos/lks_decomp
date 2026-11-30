@@ -17,14 +17,19 @@ typedef struct {
 
 int fn_8020AF3C(void *a, int b)
 {
+    unsigned int n;
     char *s;
     char *p;
+    char *q;
 
     s = lbl_805579B8;
     p = s + 0x24;
-    if (*(unsigned char *)(p + 0x10) < 8) {
-        *(int *)(p + 0x14 + (*(unsigned char *)(p + 0x10))++ * 4) =
-            fn_80073314(fn_8007CAA0(b), (int *)lbl_805579B0);
+    n = *(unsigned char *)(p + 0x10);
+    if (n < 8) {
+        *(unsigned char *)(p + 0x10) = n + 1;
+        q = p;
+        q += n * 4;
+        *(int *)(q + 0x14) = fn_80073314(fn_8007CAA0(b), (int *)lbl_805579B0);
     }
     return 1;
 }
