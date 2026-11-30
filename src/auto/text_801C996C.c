@@ -2,3 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_801C996C(void) {}
+
+void fn_801C9970(void)
+{
+}
+
