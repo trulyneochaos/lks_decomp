@@ -24,3 +24,8 @@ void fn_802AFBBC(Unk800FC700* a, const float* b) {
     a->unk_34 = b[2];
 }
 
+void fn_802AFC30(char *p, float v)
+{
+    *(float *)(p + 0x134) = v;
+}
+
