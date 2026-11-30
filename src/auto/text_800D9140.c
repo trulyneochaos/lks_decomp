@@ -11,3 +11,15 @@ public:
     virtual void v2();
     virtual void v3(int);
 };
+
+extern "C" int fn_80072C98(void *);
+extern "C" void fn_80072A80(void *);
+extern "C" void fn_800D9140(char *self)
+{
+    if (*(V800D9140 **)(self + 0x48) != 0 && *(int *)(self + 0x2c) != 0) {
+        int r = fn_80072C98(self + 0x24);
+        fn_80072A80(self + 0x24);
+        (*(V800D9140 **)(self + 0x48))->v3(r);
+    }
+    *(int *)(self + 0x48) = 0;
+}
