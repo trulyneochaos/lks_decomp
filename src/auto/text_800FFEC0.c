@@ -12,12 +12,13 @@ int fn_800FFEC0(int a, int b, signed char c)
     int r = fn_800FFBE0(a, b);
     Res_800FFEC0 local;
 
-    if (r == 0) return 0;
-    if (c >= 0) {
-        if (fn_80101F3C(r, c, &local) != 0 && local.p != 0)
-            return *(int *)((char *)local.p + 0x10);
-    } else {
-        return fn_80100974((void *)r);
+    if (r != 0) {
+        if (c >= 0) {
+            if (fn_80101F3C(r, c, &local) != 0 && local.p != 0)
+                return *(int *)((char *)local.p + 0x10);
+        } else {
+            return fn_80100974((void *)r);
+        }
     }
     return 0;
 }
