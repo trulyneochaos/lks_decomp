@@ -20,3 +20,8 @@ float fn_80231878(char *p)
     return *(float *)(*(char **)(p + 4) + 0x4c);
 }
 
+float fn_80231884(char *p)
+{
+    return *(float *)(*(char **)(p + 4) + 0x50);
+}
+
