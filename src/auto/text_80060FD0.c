@@ -7,19 +7,20 @@ extern unsigned int lbl_804D6F38[4];
 
 int fn_80060FD0(unsigned int *p)
 {
-    if (*p & 2)
+    unsigned int v = *p;
+    if (v & 2)
         return 1;
-    if (*p & 4)
+    if (v & 4)
         return 1;
-    if (*p & 8)
+    if (v & 8)
         return 1;
-    if (*p & 0x100)
+    if (v & 0x100)
         return 1;
-    if (*p & 0x200)
+    if (v & 0x200)
         return 1;
-    if (*p & 0x400)
+    if (v & 0x400)
         return 1;
-    return (*p >> 11) & 1;
+    return (v >> 11) & 1;
 }
 
 void fn_8006103C(int a, int b)
