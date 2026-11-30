@@ -19,3 +19,15 @@ typedef struct Unk_800E9C4C {
     Cls_800E9C4C* unk_0x64;
 } Unk_800E9C4C;
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800E9C4C(Unk_800E9C4C* self) {
+    if (self->unk_0x64 != 0) {
+        self->unk_0x64->f2(self->unk_0x58);
+        memset(self->unk_0x58, 0, self->unk_0x5c);
+    }
+    self->unk_0x58 = 0;
+    self->unk_0x5c = 0;
+    self->unk_0x64 = 0;
+}
+#pragma cplusplus reset
