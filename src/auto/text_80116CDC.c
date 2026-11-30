@@ -5,3 +5,9 @@ void fn_80116CDC(char* self, float v)
 {
     *(float*)(self + 0x3b0) = v;
 }
+
+void fn_80116CE4(char* self)
+{
+    self[0x70a] = 1;
+}
+
