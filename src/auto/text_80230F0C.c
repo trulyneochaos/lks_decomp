@@ -7,3 +7,8 @@ void fn_80230F0C(void) {
 
 void fn_80230F10(void) {
 }
+
+unsigned short fn_80230F14(void) {
+    return *(unsigned short *)(lbl_80557A30 + 0x11e);
+}
+
