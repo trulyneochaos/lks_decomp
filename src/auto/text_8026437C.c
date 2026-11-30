@@ -12,3 +12,10 @@ float fn_80264394(const void *p)
 {
     return *(const float *)((const char *)p + 0x604) - *(const float *)((const char *)p + 0x608);
 }
+
+float fn_802643A4(const void *p)
+{
+    return lbl_8055CB18 -
+           *(const float *)((const char *)p + 0x608) / *(const float *)((const char *)p + 0x604);
+}
+
