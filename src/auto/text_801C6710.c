@@ -16,3 +16,11 @@ public:
     virtual void v8();
     virtual void v9(void *);
 };
+
+extern "C" void fn_801C6710(V *self)
+{
+    char buf[0x800];
+    memset(buf, 0, 0x800);
+    self->v9(buf);
+    fn_801C5E34(self, buf);
+}
