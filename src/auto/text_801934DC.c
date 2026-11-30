@@ -2,18 +2,18 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    unsigned short a[100];
-} A934DC;
+    unsigned short x, y;
+} P934DC;
 
 typedef struct {
-    unsigned int a[40];
-} B934DC;
+    unsigned int x, y;
+} Q934DC;
 
 typedef struct {
     unsigned int f0;
-    A934DC s1;
+    P934DC s1[50];
     unsigned int fcc;
-    B934DC s2;
+    Q934DC s2[20];
 } S934DC;
 
 typedef struct {
