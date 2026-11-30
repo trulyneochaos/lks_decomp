@@ -25,3 +25,5 @@ int fn_8018120C(char *p, unsigned int i) {
 
 void fn_8018122C(char *p, unsigned int i, float f) { if (i < 8) ((float*)(p + 0x390))[i] = f; }
 
+float fn_80181244(char *p, unsigned int i) { if (i < 8) return ((float*)(p + 0x390))[i]; return 0.0f; }
+
