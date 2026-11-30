@@ -7,17 +7,19 @@ int fn_800606D8(char *p, int value)
 {
     int i, j;
 
-    if (lbl_8055AA38 >= value)
-        return 0;
-    for (i = 0; i < 8; i++) {
-        if (*(signed char *)(p + 0x100 + i) > 0) {
-            for (j = 0; j < 0x10; j++) {
-                if (*(short *)(p + i * 0x20 + j * 2) == value) {
-                    for (; j < 0xf; j++)
-                        *(short *)(p + i * 0x20 + j * 2) = *(short *)(p + i * 0x20 + (j + 1) * 2);
-                    *(short *)(p + i * 0x20 + 0x1e) = lbl_8055AA38;
-                    *(signed char *)(p + 0x100 + i) -= 1;
-                    return 1;
+    if (lbl_8055AA38 < value) {
+        for (i = 0; i < 8; i++) {
+            char *base = p + i * 0x20;
+
+            if (*(signed char *)(p + 0x100 + i) > 0) {
+                for (j = 0; j < 0x10; j++) {
+                    if (*(short *)(base + j * 2) == value) {
+                        for (; j < 0xf; j++)
+                            *(short *)(base + j * 2) = *(short *)(base + (j + 1) * 2);
+                        *(short *)(base + 0x1e) = lbl_8055AA38;
+                        *(signed char *)(p + 0x100 + i) -= 1;
+                        return 1;
+                    }
                 }
             }
         }
@@ -35,5 +37,5 @@ void fn_80060784(char *a, unsigned char b, int c)
 
 int fn_800607AC(char *a, unsigned int b)
 {
-    return (b & *(unsigned char *)(a + 2)) != 0;
+    return (*(unsigned char *)(a + 2) & b) != 0;
 }
