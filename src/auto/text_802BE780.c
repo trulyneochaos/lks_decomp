@@ -25,7 +25,7 @@ void fn_802BE794(int *p)
     for (i = 0; i < 0x200; i++)
         p[i + 3] = 0;
 }
-#pragma optimize_for_size on
+
 void fn_802BE7C4(char *p)
 {
     int *q;
