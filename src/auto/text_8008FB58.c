@@ -28,6 +28,7 @@ LNode *fn_8008FB58(LIter *it, unsigned int key)
     return 0;
 }
 
+#pragma optimize_for_size on
 int fn_8008FBA8(int *p, int *x)
 {
     int *tail;
@@ -38,16 +39,16 @@ int fn_8008FBA8(int *p, int *x)
         tail[2] = (int)x;
         if (x != 0) {
             x[1] = (int)tail;
-            x[3] = p[3];
-            x[5] = (int)p;
         }
     }
+    x[3] = p[3];
+    x[5] = (int)p;
     if (++p[3] == 0) {
         p[3] = 1;
     }
     return x[3];
 }
-
+#pragma optimize_for_size reset
 void fn_8008FC18(LNode **head, LNode *n)
 {
     LNode *prev, *next;
