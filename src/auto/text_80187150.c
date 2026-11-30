@@ -62,9 +62,10 @@ int fn_80187150(int param_1, short param_2) {
     return (short)(param_2 + 0x146);
 }
 
-void fn_8018715C(int param_1) {
-    void **obj = *(void ***)(param_1 + 0x8c);
-    void (**vt)(void) = *(void (***)(void))obj;
-    vt[0xcc / 4]();
+#pragma cplusplus on
+
+extern "C" void fn_8018715C(int param_1) {
+    V8018715C *o = *(V8018715C **)(param_1 + 0x8c);
+    o->v49();
 }
 #pragma cplusplus on
