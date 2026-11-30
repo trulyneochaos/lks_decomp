@@ -17,3 +17,9 @@ public:
     char pad[0x53c];
     Sub113454 *sub;
 };
+
+extern "C" void fn_80113454(Obj113454 *o, int a) {
+    if (o->v11() != 0) {
+        o->sub->v16(a);
+    }
+}
