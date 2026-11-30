@@ -7,3 +7,9 @@ int fn_801682D4(char *p, unsigned int idx)
 {
     return fn_8008D868(idx, p + 0xbc5);
 }
+
+void fn_801682E4(char *p, unsigned int idx, int flag)
+{
+    fn_8008D7CC(idx, flag, p + 0xbc5);
+}
+
