@@ -6,16 +6,19 @@ extern "C" char* fn_80291F08(void);
 extern "C" void fn_803A02D0(void*);
 extern "C" void fn_803A03AC(void*);
 extern "C" void fn_8027CDA8(void*);
-class Lock802849A4 {
+class Guard802849A4 {
 public:
     int unk_0x0;
-    Lock802849A4() { fn_803A02D0(fn_80291F08() + 0x354); }
-    ~Lock802849A4() { fn_803A03AC(fn_80291F08() + 0x354); }
+    int unk_0x4;
+    static void lock(Guard802849A4*) { fn_803A02D0(fn_80291F08() + 0x354); }
+    static void unlock(Guard802849A4*) { fn_803A03AC(fn_80291F08() + 0x354); }
+    Guard802849A4() { lock(this); }
+    ~Guard802849A4() { unlock(this); }
 };
 
 extern "C" void fn_80287304(char *self)
 {
-    Lock802849A4 lock;
+    Guard802849A4 guard;
     char *p;
 
     for (p = *(char **)(self + 0xf0); p; p = *(char **)(p + 0xf0))
