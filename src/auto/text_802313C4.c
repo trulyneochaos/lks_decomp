@@ -27,6 +27,8 @@ int fn_80231408(char **p) { return (*(unsigned short *)(*p + 0x10) >> 2) & 1; }
 
 int fn_80231418(char **p) { return (*(unsigned short *)(*p + 0x10) >> 3) & 1; }
 
+int fn_80231428(char **p) { return (*(unsigned short *)(*p + 0x10) >> 4) & 1; }
+
 unsigned short fn_80231460(char **p) { return *(unsigned short *)(*p + 0x12); }
 
 void fn_80231478(int *p)
