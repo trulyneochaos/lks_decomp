@@ -36,7 +36,7 @@ int *fn_8012D758(Unk801050C8 *self)
     return &self->unk_34;
 }
 
-void fn_800ED160(float *a, float t);
+void fn_800ED160(float *a, float *b, float t);
 void fn_8012D790(void)
 {
 }
