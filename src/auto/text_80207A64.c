@@ -39,5 +39,16 @@ unsigned int fn_80207B34(unsigned char *p) {
     return ((4 - x) | (x - 4)) >> 31;
 }
 
+void fn_80207B4C(int *p, int n) {
+    p[2] = n;
+    if (n != 0) {
+        p[0] = *(int *)(n + 0x2c);
+        p[1] = n + 0x18;
+    } else {
+        p[0] = 0;
+        p[1] = 0;
+    }
+}
+
 int fn_80207B7C(int a) { return **(int **)(a + 8); }
 
