@@ -9,7 +9,7 @@ typedef struct {
 
 extern void *lbl_804A7738[];
 extern void fn_80231ED0(void *, unsigned short);
-extern void *fn_80231EF4(void *);
+extern Triple *fn_80231EF4(void *);
 void fn_802D272C(unsigned int *out, unsigned short *p)
 {
     struct { void *vt; unsigned int unk; } s;
