@@ -17,3 +17,17 @@ int fn_800EA22C(void)
 {
     return 0x1;
 }
+
+#pragma global_optimizer off
+int fn_800EA234(char *p)
+{
+    int *q = *(int **)(p + 0x160);
+    unsigned int v;
+
+    if (q != 0) {
+        v = *(unsigned int *)((char *)q + 0x34);
+        if (v >= 0x3e8 && v <= 0x3ee) return 1;
+    }
+    return 0;
+}
+#pragma global_optimizer reset
