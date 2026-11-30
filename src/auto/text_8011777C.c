@@ -16,15 +16,9 @@ void fn_8011779C(char *self, int i, const unsigned int *src) {
 
 int fn_8011780C(char *self, int i) { return *(int *)(self + i * 4 + 0x940) + 0x14; }
 
-void fn_80117820(char *self, int i, float *src) {
-    float b, c;
-    float *p;
-    b = src[1];
-    p = *(float **)(self + i * 4 + 0x940);
-    c = src[2];
-    p[2] = src[0];
-    p[3] = b;
-    p[4] = c;
+void fn_80117820(char *self, int i, const float *src) {
+    float *p = *(float **)(self + i * 4 + 0x940);
+    p[2] = src[0]; p[3] = src[1]; p[4] = src[2];
 }
 
 void *fn_80117848(void *self, int idx)
