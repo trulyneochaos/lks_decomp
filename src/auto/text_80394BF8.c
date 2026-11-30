@@ -20,4 +20,3 @@ void fn_80394BF8(char *self)
         fn_80164F58(*(int*)(self + 8), v, lbl_80493E43);
     }
 }
-typedef struct V3 { int x, y, z; } V3;
