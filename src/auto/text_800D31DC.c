@@ -23,3 +23,11 @@ struct Search800D31DC {
     int id;
     int count;
 };
+
+extern "C" int fn_800D31DC(Object800D31DC* object, Search800D31DC* search)
+{
+    if (object->GetType() == 0x72 && search->id == object->id) {
+        search->count++;
+    }
+    return 0;
+}
