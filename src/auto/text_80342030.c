@@ -3,6 +3,7 @@
 #pragma cplusplus on
 
 typedef struct { float x, y, z; } Vec3;
+typedef float Mtx[3][4];
 
 class Obj80342030 {
 public:
@@ -12,7 +13,7 @@ public:
     virtual void v14();
     virtual void v18();
     virtual void v1C();
-    virtual void v20(Vec3* out, void* arg);
+    virtual void v20(void* out, void* arg);
 };
 
 typedef struct {
@@ -22,3 +23,16 @@ typedef struct {
 
 extern "C" void fn_802B96B8(Vec3* dst, Vec3* src);
 extern "C" float fn_803A7628(Vec3* v);
+
+extern "C" void fn_80342030(Self80342030* self, const Vec3* v)
+{
+    Vec3 b;
+    Vec3 c;
+    Vec3 a;
+    self->obj->v20(&a, self);
+    fn_802B96B8(&b, &a);
+    c.x = v->x - b.x;
+    c.y = v->y - b.y;
+    c.z = v->z - b.z;
+    fn_803A7628(&c);
+}
