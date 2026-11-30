@@ -4,3 +4,6 @@
 int fn_800D6900(void) { return 0x8a; }
 
 int fn_800D6940(void) { return 0x7c; }
+
+int fn_800D6948(void) { return 0x7a; }
+
