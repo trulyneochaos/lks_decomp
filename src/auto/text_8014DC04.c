@@ -100,10 +100,11 @@ int fn_8014DDBC(char *self, int id)
 
 int fn_8014DDD8(char *p, int v)
 {
-    if (*(short *)(*(char **)(p + 0xe8) + 0x166) != v) {
-        return -1;
+    int r = -1;
+    if (*(short *)(*(char **)(p + 0xe8) + 0x166) == v) {
+        r = 9;
     }
-    return 9;
+    return r;
 }
 
 int fn_8014DDF4(char *p, int v)
