@@ -13,4 +13,4 @@ void fn_8029FFE8(int *p) {
     }
     p[5] = 0;
 }
-struct S_8029FFE8 { int a; float b; int pad[2]; int c[2]; };
+
