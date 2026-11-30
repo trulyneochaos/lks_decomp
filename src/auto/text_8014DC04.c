@@ -95,8 +95,9 @@ int fn_8014DDA0(char *self, int id)
 
 int fn_8014DDBC(char *self, int id)
 {
-    if (*(short *)(*(char **)(self + 0xe8) + 0x160) != id) return -1;
-    return 8;
+    int r = -1;
+    if (*(short *)(*(char **)(self + 0xe8) + 0x160) == id) r = 8;
+    return r;
 }
 
 int fn_8014DDD8(char *p, int v)
