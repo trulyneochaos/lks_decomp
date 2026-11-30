@@ -8,6 +8,8 @@ void fn_80116BC8(int a, unsigned char b) { *(unsigned char *)(a + 0x824) = b; }
 
 unsigned char fn_80116BD0(int a) { return *(unsigned char *)(a + 0x824); }
 
+int fn_80116BD8(int a) { return *(char *)(a + 0x829); }
+
 void fn_80116BE4(char *self, char v)
 {
     self[0x829] = v;
