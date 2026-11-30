@@ -12,3 +12,18 @@ int fn_8020C5FC(unsigned char *p, int i)
     return 0;
 }
 
+int fn_8020C628(unsigned char *p, unsigned int id)
+{
+    unsigned char i;
+
+    if (*(int *)(p + 4) != 0) {
+        for (i = 0; i < p[0]; i++) {
+            int e = *(int *)(p + 4) + i * 0x14;
+
+            if (id == *(short *)(e + 0x10))
+                return e;
+        }
+    }
+    return 0;
+}
+
