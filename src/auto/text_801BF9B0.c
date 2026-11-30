@@ -21,3 +21,8 @@ int fn_801BF9E4(char *p)
     return *(int *)(p + 0x3ec);
 }
 
+char *fn_801BF9EC(char *p)
+{
+    return p + 0x2a4;
+}
+
