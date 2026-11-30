@@ -3,6 +3,10 @@
 
 typedef struct Cursor { unsigned int size; unsigned int pos; } Cursor;
 
+void fn_80454074(void)
+{
+}
+
 int fn_80454078(void)
 {
     return 0x1;
