@@ -3,20 +3,19 @@
 
 #pragma cplusplus on
 
-extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
+extern "C" int OSDisableInterrupts(void);
+extern "C" void OSRestoreInterrupts(int);
 
 class OSLock {
 public:
-    int level;
+    volatile int level;
     OSLock() { level = OSDisableInterrupts(); }
     ~OSLock() { OSRestoreInterrupts(level); }
 };
 
-void fn_802806A4(void **head, void **node)
+extern "C" void fn_802806A4(void **head, void **node)
 {
-    int level = OSDisableInterrupts();
+    OSLock lock;
     *node = *head;
     *head = node;
-    OSRestoreInterrupts(level);
 }
