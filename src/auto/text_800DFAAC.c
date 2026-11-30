@@ -8,12 +8,12 @@ extern void fn_8004BDB4(float *dst, const float *src);
 void *fn_800DFAAC(void *self)
 {
     float vec[3];
-    float f = lbl_80559BA8;
 
     fn_80090740(self);
     *(void **)self = lbl_8049AE8C;
     fn_80083F70((char *)self + 0x40);
     ((char *)self)[0x58] = 0;
-    fn_8004BDB4((float *)((char *)self + 0x4c), fn_8004CCE0(vec, f, f, f));
+    fn_8004BDB4((float *)((char *)self + 0x4c),
+                fn_8004CCE0(vec, lbl_80559BA8, lbl_80559BA8, lbl_80559BA8));
     return self;
 }
