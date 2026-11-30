@@ -12,7 +12,7 @@ char *fn_80338A88(char **self)
     int off;
 
     if (*self == 0)
-        fn_8045BE3C(lbl_804AFC72, 0x151, lbl_804AFC58, lbl_804AFC4F, lbl_80556D4C);
+        fn_8045BE3C(lbl_804AFC72, 0x151, lbl_804AFC58, lbl_804AFC4F, &lbl_80556D4C);
     p = *self;
     off = *(int *)(p + 8);
     if (off != 0)
