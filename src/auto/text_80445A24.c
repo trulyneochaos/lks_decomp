@@ -11,17 +11,4 @@ extern "C" int fn_80447E7C(char *p, unsigned int i)
     }
     return *(int *)(*(char **)(p + 0xfc) + i * 8 + 4);
 }
-class VObj {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21();
-};
-extern "C" void fn_80447EA4(VObj *o);
-extern "C" int fn_80443AB0(void*);
-extern "C" void fn_80443B28(void*, int, int, int);
-extern "C" void fn_80443864(void*);
-extern "C" void fn_804439DC(void*, void*);
+
