@@ -14,3 +14,13 @@ public:
     virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_800D3E24(ObjD3E24* self, int* arg)
+{
+    if (self->v20() == 0x85 && fn_800D3E10((int*)self, *arg)) {
+        *((unsigned char*)self + 0x3c) = 1;
+    }
+    return 0;
+}
+#pragma cplusplus reset
