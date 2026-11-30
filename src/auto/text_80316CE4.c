@@ -16,7 +16,17 @@ public:
     virtual int v28();
     virtual int v2C();
     virtual int v30();
-    virtual int v34();
+    virtual unsigned int v34();
 };
 
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_80316CE4(Obj80316CE4* a, Obj80316CE4* b)
+{
+    int vb = b->v34();
+    int va = a->v34();
+
+    if (va == vb && *(int*)((char*)b + 0x18) == *(int*)((char*)a + 0x18))
+        return 1;
+    return 0;
+}
