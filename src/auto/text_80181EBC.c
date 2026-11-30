@@ -5,3 +5,10 @@ unsigned char fn_80181EC4(const unsigned char* data)
 {
     return *data;
 }
+
+extern void fn_8008D7CC(int, int, char *);
+void fn_80181F4C(char *p, int a, int b)
+{
+    fn_8008D7CC(a, b, p + 0x41);
+}
+
