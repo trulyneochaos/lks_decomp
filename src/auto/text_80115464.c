@@ -21,3 +21,8 @@ void fn_8011547C(char *p, int v)
     *(int *)(p + 0x674) = v;
 }
 
+void fn_801154BC(char *p)
+{
+    *(int *)(p + 0x734) = 0;
+}
+
