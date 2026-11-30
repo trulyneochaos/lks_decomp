@@ -3,22 +3,16 @@
 
 int* fn_80315018(int* arg0, int arg1);
 #pragma optimization_level 3
-static inline int fn_80320954_valid(int index)
-{
-    if (index < 0)
-        return 0;
-    if (index >= 0x20)
-        return 0;
-    return 1;
-}
-
 int fn_80320954(int param_1, int param_2)
 {
-    if (param_2 >= 0 && param_2 < 0x20) {
-        int value;
-        return *fn_80315018(&value, param_1 + param_2 * 0x30 + 0x2278);
-    } else {
-        int zero;
-        return *fn_80315018(&zero, 0);
-    }
+    int index = param_2;
+    int value;
+    int zero;
+    if (index < 0)
+        goto invalid;
+    if (param_2 >= 0x20)
+        goto invalid;
+    return *fn_80315018(&value, param_1 + index * 0x30 + 0x2278);
+invalid:
+    return *fn_80315018(&zero, 0);
 }
