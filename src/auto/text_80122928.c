@@ -5,6 +5,15 @@ void* fn_80122928(void* p) { return *(void**)((char*)p + 0x164); }
 
 void fn_80122930(void* p) { *(unsigned char*)((char*)p + 0x161) = 1; }
 
+void fn_8012293C(void* p, int set)
+{
+    if (set != 0) {
+        *(unsigned short*)((char*)p + 0x16c) |= 1;
+    } else {
+        *(unsigned short*)((char*)p + 0x16c) &= ~1u;
+    }
+}
+
 void fn_80122974(char *p) {
     *(unsigned short *)(p + 0x16c) &= 0xfffc;
 }
