@@ -4,3 +4,8 @@
 void fn_800CEA58(char* self, short value) {
     *(short*)(self + 0x2c) = value;
 }
+
+void fn_800CEA60(char* self, int value) {
+    *(int*)(self + 0x40) = value;
+}
+
