@@ -29,16 +29,27 @@ int fn_8007BB78(void* p, unsigned short f) {
 
 void fn_8007BB90(void *self)
 {
-    *(unsigned int *)((char *)self + 0x4) = 0;
-    *(unsigned int *)((char *)self + 0x8) = 0;
-    *(unsigned int *)((char *)self + 0xc) = 0;
-    *(unsigned int *)((char *)self + 0x10) = 0;
-    *(unsigned int *)((char *)self + 0x14) = 0;
+    int zero = 0;
+
+    *(unsigned int *)((char *)self + 0x4) = zero;
+    *(unsigned int *)((char *)self + 0x8) = zero;
+    *(unsigned int *)((char *)self + 0xc) = zero;
+    *(unsigned int *)((char *)self + 0x10) = zero;
+    *(unsigned int *)((char *)self + 0x14) = zero;
 }
 
 int fn_8007BBAC(void *self)
 {
     if (*(unsigned int *)((char *)self + 0x4) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+int fn_8007BBC8(void *self)
+{
+    if (*(unsigned int *)((char *)self + 0x10) == 0 ||
+        *(unsigned int *)((char *)self + 0x14) < 1) {
         return 0;
     }
     return 1;
