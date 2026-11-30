@@ -1,6 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_80228C9C(char *p, char v)
+{
+    *(char *)(p + 5) = v;
+    *(char *)(p + 4) = v;
+    *(short *)(p + 0xc) = 0;
+    *(short *)(p + 0xe) = 1;
+    *(int *)(p + 8) = 0;
+}
+
 void fn_80228CBC(int* p, int v) {
     p[2] = v;
 }
