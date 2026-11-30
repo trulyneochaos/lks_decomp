@@ -15,8 +15,13 @@ extern "C" void fn_80443B28(void*, int, int, int);
 extern "C" void fn_80443864(void*);
 extern "C" void fn_804439DC(void*, void*);
 extern "C" int fn_80447E7C(char *p, unsigned int i);
+extern "C" void fn_80447EA4(VObj *o);
 
 #pragma cplusplus on
+extern "C" void fn_8044601C(char* p, unsigned int i, unsigned char v) {
+    p[(i & ~3u) + (i & 3) + 0xe4] = v;
+}
+
 extern "C" int fn_80447E7C(char *p, unsigned int i)
 {
     if (i >= *(unsigned char *)(p + 0x100)) {
