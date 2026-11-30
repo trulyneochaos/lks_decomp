@@ -7,6 +7,7 @@ typedef struct Obj800DF450 {
     short h24;
     char pad26[0x12];
     int i38;
+    char pad3c[4];
     float f40;
 } Obj800DF450;
 
