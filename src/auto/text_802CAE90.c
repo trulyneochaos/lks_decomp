@@ -7,3 +7,9 @@ void fn_802CAE90(char *p, int a)
 {
     fn_8029EFA4(a, *(int *)(p + 0x74));
 }
+
+void fn_802CAEA0(char* self, int a)
+{
+    fn_8029EFA4(a, *(int*)(self + 0x78));
+}
+
