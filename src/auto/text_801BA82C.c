@@ -5,10 +5,12 @@ extern char lbl_804A57E2[];
 extern char lbl_804A57C8[];
 extern char lbl_804A56CF[];
 extern char lbl_80555E48[1];
+struct S801BA82C { int *p; };
 
 int fn_801BA82C(int **self)
 {
-    if (*self == 0) {
+    int *p = *self;
+    if (p == 0) {
         fn_8045BE3C(lbl_804A57E2, 0x8f, lbl_804A57C8, lbl_804A56CF, lbl_80555E48);
     }
     return (*self)[5];
