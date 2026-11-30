@@ -36,7 +36,7 @@ void fn_80181F4C(char *p, int a, int b)
 
 void fn_80181F70(char *p, int i, char v)
 {
-    p[i + 0x341] = v;
+    (i + p)[0x341] = v;
 }
 
 unsigned char fn_80181F7C(char *p, int i)
