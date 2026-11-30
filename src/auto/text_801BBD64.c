@@ -35,3 +35,11 @@ void fn_801BBDA0(Unk801BBB08 *self, float f)
         fn_801BA3E0(p, f);
 }
 
+void *fn_801BBDBC(Unk801BBB08 *self)
+{
+    Unk801BBB08El *p = &self->arr[self->unk0];
+    if (p != 0)
+        return (char *)p + 0x1c;
+    return 0;
+}
+
