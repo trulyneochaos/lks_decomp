@@ -16,26 +16,23 @@ void fn_802CC6E0(char *p, int base, int n, unsigned int count) {
 void fn_802CC720(void) {}
 
 void fn_802CC8D0(char *p, int addr) {
-    unsigned int idx;
-    int ok;
+    unsigned int idx, j;
+    int ok = 0;
     unsigned char f;
     if (addr == 0) return;
     idx = (unsigned int)(addr - *(int *)(p + 4)) / *(unsigned int *)(p + 0xc);
     if ((int)idx >= 0 && idx < *(unsigned int *)(p + 0x10)) {
-        ok = 0;
         f = *(unsigned char *)(*(int *)(p + 8) + idx);
         if ((f & 1) && !(f & 2)) ok = 1;
-    } else {
-        ok = 0;
     }
     if (!ok) {
         while (1) {}
     }
+    j = idx + 1;
     *(unsigned char *)(*(int *)(p + 8) + idx) = 0;
-    idx++;
-    while (*(unsigned char *)(*(int *)(p + 8) + idx) & 2) {
-        *(unsigned char *)(*(int *)(p + 8) + idx) = 0;
-        idx++;
+    while (*(unsigned char *)(*(int *)(p + 8) + j) & 2) {
+        *(unsigned char *)(*(int *)(p + 8) + j) = 0;
+        j++;
     }
 }
 
@@ -47,4 +44,11 @@ int fn_802CC968(int* p) {
 
 void* fn_802CC970(void* p) {
     return *(void**)((char*)p + 0x10);
+}
+static inline int fn_chk(char *p, unsigned int idx) {
+    unsigned char f;
+    if ((int)idx < 0 || idx >= *(unsigned int *)(p + 0x10)) return 0;
+    f = *(unsigned char *)(*(int *)(p + 8) + idx);
+    if ((f & 1) && !(f & 2)) return 1;
+    return 0;
 }
