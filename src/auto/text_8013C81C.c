@@ -46,3 +46,23 @@ public:
 extern "C" int fn_80139EE0(void *p, int a);
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+class Object8013C81C;
+class Object8013C81CSlot78;
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" int fn_8013C81C(char *self)
+{
+    Object8013C81C *obj;
+    Object8013C81CSlot78 *target;
+    int raw;
+
+    obj = *(Object8013C81C **)(self + 0x10);
+    raw = obj->slot10();
+    target = (Object8013C81CSlot78 *)fn_80139EE0(self, (short)raw);
+    target->slot78();
+    return 0;
+}
+#pragma cplusplus reset
