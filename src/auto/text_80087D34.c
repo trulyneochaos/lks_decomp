@@ -19,3 +19,10 @@ public:
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_80087D34(int a, Obj *o) {
+    if (o != 0) {
+        o->v13(3);
+        o->v11(*(int *)(a + 8), 3);
+    }
+}
