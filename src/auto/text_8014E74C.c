@@ -18,6 +18,9 @@ void fn_8014E774(char *p, int a, int b)
     fn_8008D78C(a, b, p + 0xe6);
 }
 
+extern void fn_8008D840(void *, void *);
+void fn_8014E788(char *p, void *q) { fn_8008D840(q, p + 0xe6); }
+
 void fn_8014E798(char *p, short v)
 {
     *(short *)(p + 0xf4) = v;
