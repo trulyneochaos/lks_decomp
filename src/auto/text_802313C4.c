@@ -18,6 +18,11 @@ unsigned short fn_802313E8(int *p)
     return *(unsigned short *)(*p + 0x10) & 1;
 }
 
+unsigned short fn_802313F8(int *p)
+{
+    return *(unsigned short *)(*p + 0x10) >> 1 & 1;
+}
+
 int fn_80231408(char **p) { return (*(unsigned short *)(*p + 0x10) >> 2) & 1; }
 
 int fn_80231418(char **p) { return (*(unsigned short *)(*p + 0x10) >> 3) & 1; }
