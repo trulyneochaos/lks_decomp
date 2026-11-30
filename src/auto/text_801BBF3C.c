@@ -14,6 +14,7 @@ typedef struct Unk801BBB08 {
 
 extern void fn_801BA56C(void *, float);
 extern const float lbl_8055BA00;
+typedef struct Vec3f { float x, y, z; } Vec3f;
 float fn_801BBF3C(Unk801BBB08 *self)
 {
     Unk801BBB08El *p = &self->arr[self->unk0];
@@ -25,9 +26,13 @@ float fn_801BBF3C(Unk801BBB08 *self)
 
 void fn_801BBF60(unsigned char *self, float *v, float w)
 {
-    *(float *)(self + 0x41C) = v[0];
-    *(float *)(self + 0x420) = v[1];
-    *(float *)(self + 0x424) = v[2];
+    float x = v[0];
+    float y = v[1];
+    float z = v[2];
+
+    *(float *)(self + 0x41C) = x;
+    *(float *)(self + 0x420) = y;
+    *(float *)(self + 0x424) = z;
     *(float *)(self + 0x428) = w;
 }
 
