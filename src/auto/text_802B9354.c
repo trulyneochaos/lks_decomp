@@ -28,3 +28,9 @@ void fn_802B93A0(char* p)
     *(unsigned char*)(p + 0x1c) = 0;
 }
 
+extern void *memset(void *, int, unsigned long);
+void fn_802B93DC(char *p)
+{
+    memset(p, 0, 0xc);
+}
+
