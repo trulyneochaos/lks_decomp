@@ -4,3 +4,9 @@
 float fn_80265234(char *p) {
     return *(float *)(p + 0x6ac);
 }
+
+void fn_8026523C(char *p, float f)
+{
+    *(float *)(p + 0x6ac) = f;
+}
+
