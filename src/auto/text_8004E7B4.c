@@ -21,5 +21,3 @@ public:
     virtual void v30();
     virtual int v34(int a, int b);
 };
-#pragma cplusplus reset
-#pragma pop
