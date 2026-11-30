@@ -35,6 +35,8 @@ int fn_80231448(char **p) { return *(unsigned short *)(*p + 0x12) == 0xffff; }
 
 unsigned short fn_80231460(char **p) { return *(unsigned short *)(*p + 0x12); }
 
+unsigned short fn_8023146C(char **p) { return *(unsigned short *)(*p + 0xe); }
+
 void fn_80231478(int *p)
 {
   *p = 0;
