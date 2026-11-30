@@ -3,9 +3,15 @@
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern void dtor_801937A0(void *p, int flag);
-extern void __dl__FPv(void *p);
-extern void *lbl_804AD7C8[];
+class V {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2();
+    int pad[0x23];
+    void *f90;
+};
+extern "C" void dtor_801937A0(void *p, int flag);
+extern "C" void __dl__FPv(void *p);
+extern "C" void *lbl_804AD7C8[];
 
 void *fn_802E893C(void **p, int f)
 {
