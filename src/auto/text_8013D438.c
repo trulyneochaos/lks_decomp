@@ -39,3 +39,19 @@ extern "C" int fn_801336B4(void *self, void *key);
 extern "C" int fn_80139EE0(void *self, int a);
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8013D438(void *self, int arg, unsigned int event)
+{
+    int key;
+    Object8013D438 *obj;
+
+    key = arg;
+    if (event != 1) {
+        return -1;
+    }
+    obj = (Object8013D438 *)fn_80139EE0(self, (short)fn_801336B4(self, &key));
+    obj->slot78();
+    return 0;
+}
+#pragma cplusplus reset
