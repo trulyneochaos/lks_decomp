@@ -31,3 +31,11 @@ public:
     virtual void c1C();
     virtual int c20(int a, int b);
 };
+
+extern "C" int fn_8004E748(Obj8004E748* self, int a, int b)
+{
+    if (self->v34(a, b) != 0) {
+        return ((Child8004E748*)*(void**)((char*)self + 0x28c))->c20(a, b);
+    }
+    return 0;
+}
