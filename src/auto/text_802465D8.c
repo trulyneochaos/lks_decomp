@@ -23,6 +23,12 @@ public:
 
 #pragma cplusplus on
 extern "C" void fn_8031F274(int a, int b, int c);
+#pragma cplusplus on
+extern "C" void fn_802465D8(int a, CSub *b)
+{
+    b->v11(b->m_e4, *(int *)(a + 0xc));
+}
+
 extern "C" void fn_802465F8(int a, int b)
 {
     fn_8031F274(*(int *)(a + 0xc), 0, b);
