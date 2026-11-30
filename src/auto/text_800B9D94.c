@@ -21,3 +21,4 @@ int fn_800B9D94(int unused, int *b)
     local[2] = b[2];
     return fn_800F1D5C(r, local);
 }
+typedef struct { int x, y, z; } S3;
