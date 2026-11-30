@@ -101,8 +101,8 @@ int fn_8045465C(char *p, int x, unsigned int size)
 
 int fn_80454698(char *p, int x, unsigned int size, int c, int d)
 {
-    unsigned int b = *(unsigned int *)(p + 0x18);
     unsigned int a = *(unsigned int *)(p + 0x14);
+    unsigned int b = *(unsigned int *)(p + 0x18);
     *(int *)(p + 0xc) = c;
     *(int *)(p + 0x10) = d;
     p[0x6c] = 1;
