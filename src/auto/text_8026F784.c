@@ -5,6 +5,6 @@
 
 extern void *lbl_80557568;
 extern void *fn_8016FEB0(void *);
-extern int fn_80056688(void *, void *);
+extern void *fn_80056688(void *, void *);
 extern int fn_8004B4C4(void);
 extern int fn_801703C8(void *, int);
