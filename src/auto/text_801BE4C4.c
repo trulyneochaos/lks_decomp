@@ -5,14 +5,12 @@
 int fn_801BE4C4(char *p)
 {
     int n = 0;
-    int off = 0;
-    int i = 5;
+    int i;
 
-    do {
-        if (*(int *)(p + 0xf660 + off) != 0)
+    for (i = 0; i < 5; i++) {
+        if (*(int *)(p + 0xf660 + i * 0x48) != 0)
             n++;
-        off += 0x48;
-    } while (--i);
+    }
     return n;
 }
 
