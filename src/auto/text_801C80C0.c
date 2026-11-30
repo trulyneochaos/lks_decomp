@@ -29,7 +29,7 @@ extern "C" int fn_801C8120(char *self, unsigned int idx, void *arg)
     return 0;
 }
 
-char *fn_801C8144(char *p, int i)
+extern "C" char *fn_801C8144(char *p, int i)
 {
     return p + i * 0x14 + 0x28;
 }
