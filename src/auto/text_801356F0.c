@@ -20,3 +20,14 @@ struct Ctx {
 
 extern "C" int fn_80148A88(char *);
 extern "C" int fn_8013576C(void *, void *, void *, Ctx *);
+
+extern "C" int fn_801356F0(void *a, char *node, char *value)
+{
+    Ctx ctx;
+
+    if (node == 0) return 0;
+    ctx.unk0 = ((V *)*(void **)(value + 0x28))->v2();
+    ctx.unk8 = value;
+    ctx.unkC = fn_80148A88(value);
+    return fn_8013576C(a, *(void **)(node + 0x14), value, &ctx);
+}
