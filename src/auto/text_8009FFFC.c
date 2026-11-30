@@ -5,10 +5,18 @@ class Cls_8009FFFC_B {
 public:
     virtual void f0();
     virtual void f1();
-    virtual int f2();
+    virtual unsigned int f2();
 };
 struct Cls_8009FFFC {
     int pad0;
     Cls_8009FFFC_B* child;
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" Cls_8009FFFC_B* fn_8009FFFC(Cls_8009FFFC* p) {
+    int t = p->child ? p->child->f2() : 0;
+    if (t == 4) return p->child;
+    return 0;
+}
 #pragma cplusplus reset
