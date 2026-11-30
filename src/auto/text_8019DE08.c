@@ -12,3 +12,5 @@ void fn_8019DE10(void *p) { fn_8008D868(p, lbl_805578CC); }
 
 void fn_8019DE18(void) { fn_802B6570(lbl_8046FD57 + 0x24c); }
 
+void fn_8019DE28(void) { fn_802B6570(lbl_8046FD57 + 0x256); }
+
