@@ -47,17 +47,16 @@ unsigned short fn_80231534(char **p)
     return *(unsigned short *)(*p + 0x54);
 }
 
-void fn_80231540(int *out, int *src, int n)
+void fn_80231540(char **out, char **src, int n)
 {
     char *m;
     unsigned int idx;
-    char *o = *(char **)src;
     *out = 0;
-    idx = (unsigned short)(*(unsigned short *)(o + 0x52) + n);
+    idx = (unsigned short)(*(unsigned short *)(*src + 0x52) + n);
     *out = 0;
     m = lbl_80557A30;
     if (idx < *(unsigned short *)(m + 0xe2)) {
-        *out = *(int *)(m + 0xc4) + idx * 0x24;
+        *out = *(char **)(m + 0xc4) + idx * 0x24;
     }
 }
 
@@ -133,5 +132,14 @@ unsigned char fn_80231630(int* p) {
 void fn_8023163C(int *p)
 {
   *p = 0;
+}
+
+void fn_80231648(int* p, unsigned int idx) {
+    char* m;
+    p[0] = 0;
+    m = lbl_80557A30;
+    if (idx < *(unsigned short*)(m + 0xe2)) {
+        p[0] = *(int*)(m + 0xc4) + idx * 0x24;
+    }
 }
 
