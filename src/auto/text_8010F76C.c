@@ -27,6 +27,16 @@ void fn_8010F790(void *self)
     *(float *)((char *)self + 0x18) = value;
 }
 
+void fn_8010F7B8(void *self)
+{
+    float value = lbl_8055A28C;
+
+    *(int *)((char *)self + 0x18) = 0;
+    *(int *)((char *)self + 0x4) = 0;
+    *(int *)((char *)self + 0x8) = 0;
+    *(float *)((char *)self + 0x1c) = value;
+}
+
 void fn_8010F7D4(char *p)
 {
     float f = lbl_8055A28C;
