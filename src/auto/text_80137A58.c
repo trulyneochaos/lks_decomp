@@ -77,6 +77,11 @@ void fn_80137B00(int a, char *b)
     fn_80135EEC(a, *(int *)(b + 8), 0x19);
 }
 
+void fn_80137B0C(int a, char *b)
+{
+    fn_80135EEC(a, *(int *)(b + 8), 0x1a);
+}
+
 extern void fn_80135E94(void*, int, int);
 void fn_80137B18(void* a, short* b) {
     fn_80135E94(a, *b, 0x1b);
