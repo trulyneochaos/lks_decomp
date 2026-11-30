@@ -182,6 +182,11 @@ unsigned short fn_802312D4(char *a)
     return *(unsigned short *)(*(char **)(a + 4) + 0x1e) >> 3 & 1;
 }
 
+unsigned short fn_802312E4(char *a)
+{
+    return *(unsigned short *)(*(char **)(a + 4) + 0x1e) >> 4 & 1;
+}
+
 unsigned short fn_80231304(char *p)
 {
     return (*(unsigned short *)(*(char **)(p + 4) + 0x1e) >> 6) & 1;
