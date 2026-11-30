@@ -51,3 +51,11 @@ extern "C" CVt* fn_800862F4(CItem* self)
     return 0;
 }
 
+int fn_80086310(char *self)
+{
+    if (*(int *)(self + 0x10) == 1) {
+        return *(int *)(self + 0x18);
+    }
+    return 0;
+}
+extern const float lbl_80558B00;
