@@ -15,15 +15,18 @@ char *fn_80242864(char *p, unsigned int id)
     }
     return 0;
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 char *fn_802428B0(char *p, unsigned int id)
 {
+    int off;
+    char *base;
     int i;
 
-    for (i = 0; i < 0x12c; i++) {
-        char *e = *(char **)(p + 0x24) + i * 0xc;
-        if (id == *(unsigned short *)(e + 0x20))
-            return e + 0x20;
+    for (i = 0, off = 0; i < 0x12c; i++) {
+        base = *(char **)(p + 0x24);
+        if (id == *(unsigned short *)(base + off + 0x20))
+            return base + i * 0xc + 0x20;
+        off += 0xc;
     }
     return 0;
 }
