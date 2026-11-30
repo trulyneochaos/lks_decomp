@@ -52,3 +52,9 @@ void fn_800724C0(float* v) {
     v[2] = f;
 }
 
+void fn_800724D4(float* a, float* b) {
+    if (a[0] > b[0]) a[0] = b[0];
+    if (a[1] > b[1]) a[1] = b[1];
+    if (a[2] > b[2]) a[2] = b[2];
+}
+
