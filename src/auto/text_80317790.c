@@ -47,3 +47,14 @@ int fn_8031794C(int *p, int f) {
     return 0;
 }
 
+int fn_80317994(int *p, int f) {
+    if (p[0] != 0 && p[11] != 0) {
+        if (f != 0) {
+            unsigned int *t = *(unsigned int **)(p[0] + 0x144);
+            t[p[1]] |= 0x400;
+        }
+        return p[11];
+    }
+    return 0;
+}
+
