@@ -9,6 +9,14 @@ void fn_80299EE0(char *p, int v)
     }
 }
 
+void fn_80299F20(char *p, float v)
+{
+    if (v != *(float *)(p + 0xa8)) {
+        *(float *)(p + 0xa8) = v;
+        *(unsigned char *)(p + 0xa2) |= 0x10;
+    }
+}
+
 void fn_80299FA4(char *p, int v) {
     if (v > 0x7f) v = 0x7f;
     else v = v & ~(v >> 31);
@@ -39,6 +47,20 @@ void fn_80299FFC(char *p, float x)
     if (v != *(float *)(p + 0xb8)) {
         *(float *)(p + 0xb8) = v;
         *(unsigned char *)(p + 0xa2) |= 0x10;
+    }
+}
+
+void fn_8029A040(char *self, float x)
+{
+    float v = x + 1.0f;
+    if (v > 1.0f) {
+        v = 1.0f;
+    } else if (v < 0.0f) {
+        v = 0.0f;
+    }
+    if (v != *(float *)(self + 0xbc)) {
+        *(float *)(self + 0xbc) = v;
+        *(unsigned char *)(self + 0xa2) |= 0x10;
     }
 }
 
