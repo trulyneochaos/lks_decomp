@@ -11,7 +11,7 @@ void fn_801CC388(void *self)
 
 int fn_801CC394(char *self, int id, int value)
 {
-    char *p = self + 0x10;
+    unsigned char *p = (unsigned char *)(self + 0x10);
     int count = 0;
     int i;
 
