@@ -23,11 +23,11 @@ int fn_802CB6C4(char* self)
 {
     int n = 0;
     char* p = *(char**)(self + 8);
-    while (*(short*)(p + 0x20) != 10) {
-        n++;
+    for (;;) {
+        if (*(short*)(p + 0x20) == 10) return n;
         p += 0x34;
+        n++;
     }
-    return n;
 }
 
 int fn_802CB6E8(int p) {
