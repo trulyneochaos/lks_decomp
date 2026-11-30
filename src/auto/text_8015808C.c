@@ -7,6 +7,18 @@ char *fn_8015808C(char *p)
     return p + 0xdc;
 }
 
+void fn_80158094(char *p, unsigned short idx, unsigned short mask, int set)
+{
+    if (idx >= 6) {
+        return;
+    }
+    if (set != 0) {
+        *(unsigned short *)(p + idx * 8 + 0xa4) |= mask;
+    } else {
+        *(unsigned short *)(p + idx * 8 + 0xa4) = *(unsigned short *)(p + idx * 8 + 0xa4) & ~mask;
+    }
+}
+
 int fn_801580D4(char *p, unsigned short idx, int arg)
 {
     if (idx < 6) {
