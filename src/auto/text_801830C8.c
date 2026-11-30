@@ -7,3 +7,14 @@ extern void *fn_8018E808(void);
 extern void *fn_8018EE98(void *, int);
 extern void fn_8018E6E8(void *, struct Rec *);
 extern int fn_80182FF0(int, int, int, int, int, char *, int);
+
+int fn_801830C8(int a, int b, int c, int d)
+{
+    struct Rec r;
+    void *p = fn_8018EE98(fn_8018E808(), d);
+    if (p == 0) {
+        return 0;
+    }
+    fn_8018E6E8(p, &r);
+    return fn_80182FF0(a, b, c, r.a, r.b, r.buf, r.c);
+}
