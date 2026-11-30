@@ -5,3 +5,9 @@ void fn_80149340(char *self, unsigned char v)
 {
     *(unsigned char *)(self + 0x2e0) = v;
 }
+
+unsigned char fn_80149348(char *self)
+{
+    return *(unsigned char *)(self + 0x2e0);
+}
+
