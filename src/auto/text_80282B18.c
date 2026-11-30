@@ -51,6 +51,11 @@ void* fn_80282BF8(void) {
 
 int fn_80282C00(char *p) { return *(int *)(p + 0x174); }
 
+int fn_80282C08(char *p)
+{
+    return *(int *)(p + 0x18) - *(int *)(p + 0x170);
+}
+
 int fn_80282C18(void)
 {
     return 0x0;
