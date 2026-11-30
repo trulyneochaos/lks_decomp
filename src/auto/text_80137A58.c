@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80135EEC();
+void fn_80137A58(int a, char *b)
+{
+    fn_80135EEC(a, *(int *)(b + 8), 0xa);
+}
+
 void fn_80137A70(int a, char *b)
 {
     fn_80135EEC(a, *(int *)(b + 8), 0xc);
