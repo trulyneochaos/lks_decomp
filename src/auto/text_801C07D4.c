@@ -12,8 +12,8 @@ void fn_801C07D4(int param_1) {
 }
 
 void fn_801C07F8(int unused, unsigned char *p) {
-    int n = 0x20;
-    do {
+    int i;
+    for (i = 0; i < 0x20; i++) {
         *p++ = 0;
-    } while (--n);
+    }
 }
