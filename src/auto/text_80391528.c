@@ -18,3 +18,10 @@ public:
     virtual void v08();
     virtual void* v0C(unsigned int n);
 };
+
+extern "C" void fn_80391528(void* self, char* src, unsigned int n, CObj* obj)
+{
+    void* p = obj->v0C(n);
+    fn_8008D3D8((char*)p, src, n);
+    fn_800F21E4((char*)self + 0x6c, p, obj);
+}
