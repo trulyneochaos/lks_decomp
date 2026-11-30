@@ -24,3 +24,9 @@ struct Obj155028 {
     char pad[0x8c];
     V155028 *sub;
 };
+
+extern "C" void fn_80155028(Obj155028 *o, int a) {
+    int b = (a == 0);
+    o->sub->v63(1, b);
+    o->sub->v63(2, b);
+}
