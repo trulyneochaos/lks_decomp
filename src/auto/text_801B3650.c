@@ -16,3 +16,55 @@ void fn_801B3664(char *obj, int v) {
     *(int *)(obj + 0xc) = 1;
 }
 
+#pragma global_optimizer off
+void fn_801B3674(char *obj, int k, float a, float b) {
+    switch (k) {
+    case 7:
+        k = (int)(obj + 0x14);
+        break;
+    case 8:
+        k = (int)(obj + 0x48);
+        break;
+    case 9:
+        *(float *)(obj + 0x14) = a;
+        k = (int)(obj + 0x48);
+        *(float *)(obj + 0x18) = b;
+        break;
+    }
+    *(float *)(k + 0) = a;
+    *(float *)(k + 4) = b;
+}
+void fn_801B36C0(char *obj, int k, float a, float b) {
+    if (k == 8) {
+        k = (int)(obj + 0x48);
+    } else if (k < 8) {
+        if (k > 6) {
+            k = (int)(obj + 0x14);
+        }
+    } else if (k < 10) {
+        *(float *)(obj + 0x1c) = a;
+        k = (int)(obj + 0x48);
+        *(float *)(obj + 0x20) = b;
+    }
+    *(float *)(k + 8) = a;
+    *(float *)(k + 0xc) = b;
+}
+
+void fn_801B370C(char *obj, int k, float a, float b, float c) {
+    if (k == 8) {
+        k = (int)(obj + 0x48);
+    } else if (k < 8) {
+        if (k > 6) {
+            k = (int)(obj + 0x14);
+        }
+    } else if (k < 10) {
+        *(float *)(obj + 0x24) = a;
+        k = (int)(obj + 0x48);
+        *(float *)(obj + 0x28) = b;
+        *(float *)(obj + 0x2c) = c;
+    }
+    *(float *)(k + 0x10) = a;
+    *(float *)(k + 0x14) = b;
+    *(float *)(k + 0x18) = c;
+}
+
