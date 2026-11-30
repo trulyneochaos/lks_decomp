@@ -5,3 +5,9 @@ unsigned char fn_80148CE4(void *self)
 {
     return *(unsigned char *)((char *)self + 0x38c) & 1;
 }
+
+int fn_80148CF0(char *p)
+{
+    return (*(unsigned char *)(p + 0x38c) >> 2) & 1;
+}
+
