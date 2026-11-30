@@ -4,4 +4,8 @@
 extern char lbl_804AECC0[];
 extern char lbl_804AECA8[];
 void fn_8045BE3C(char *, int, char *, ...);
+extern char lbl_804AECEB[];
+extern char lbl_804AECD3[];
+void fn_8031765C(void) { fn_8045BE3C(lbl_804AECEB, 0x5a, lbl_804AECD3); }
+
 void fn_80317694(void) { fn_8045BE3C(lbl_804AECC0, 0x57, lbl_804AECA8); }
