@@ -34,3 +34,13 @@ void fn_801B91D4(char *p, float value)
     if (q == 0) return;
     *(float *)(q + 0x48) = value;
 }
+
+void fn_801B91E8(char *p, int v, float f)
+{
+    char *q = *(char **)p;
+
+    if (q == 0) return;
+    *(int *)(q + 0x4c) = v;
+    *(float *)(q + 0x50) = f;
+}
+
