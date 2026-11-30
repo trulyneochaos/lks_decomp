@@ -30,14 +30,6 @@ void fn_80282B18(char *p, int v, int idx)
     fn_804557C4(p, v, 0);
 }
 
-typedef struct Unk80282B18 {
-    unsigned char pad_00[0x18];
-    int unk_18;
-    unsigned char pad_1C[0x170 - 0x1C];
-    int unk_170;
-    int unk_174;
-} Unk80282B18;
-
 int fn_80282BB0(void)
 {
     return 0x20;
