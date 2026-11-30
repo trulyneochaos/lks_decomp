@@ -3,3 +3,20 @@
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
+
+static inline void fn_dis(volatile int* pe) { *pe = OSDisableInterrupts(); }
+
+int fn_802805DC(void** head) {
+    int en;
+    int count;
+    void* node;
+    *(volatile int*)&en = OSDisableInterrupts();
+    count = 0;
+    node = *head;
+    while (node != 0) {
+        node = *(void**)node;
+        count++;
+    }
+    OSRestoreInterrupts(en);
+    return count;
+}
