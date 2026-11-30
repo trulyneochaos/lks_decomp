@@ -4,3 +4,5 @@
 #pragma cplusplus on
 class Disp { public: virtual void v0(); virtual void v1(); virtual void v2(void *, int); };
 struct Obj { char pad[0x50]; unsigned int flags; char pad2[0x48]; Disp *d; };
+
+extern "C" unsigned short fn_8036D2F4(void *p) { return *(unsigned short *)((char *)p + 0x2c); }
