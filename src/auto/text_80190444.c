@@ -27,6 +27,13 @@ int fn_80190494(char* p) {
 
 int fn_801904BC(int p) { return *(int *)(p + 8) == 5; }
 
+int fn_8019050C(char *p) {
+    int r = 0;
+    unsigned int s = *(unsigned int *)(p + 0x1430);
+    if (s != 1 && s != 2) r = 1;
+    return r;
+}
+
 void fn_8019052C(char* p) {
     fn_800F7D50(p + 0x10);
 }
