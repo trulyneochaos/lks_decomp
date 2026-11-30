@@ -14,3 +14,12 @@ unsigned short fn_80083D8C(char *p)
     return *(unsigned short *)(q + 0xc);
 }
 
+unsigned short fn_80083DA8(char *p)
+{
+    char *q = *(char **)(p + 8);
+    if (q == 0) {
+        return 0;
+    }
+    return *(unsigned short *)(q + 0x18);
+}
+
