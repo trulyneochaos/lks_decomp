@@ -18,4 +18,3 @@ void *fn_802977FC(void *p, int flag) {
     }
     return p;
 }
-typedef struct S_802977FC { void *vt; int a; int b; unsigned char c; } S_802977FC;
