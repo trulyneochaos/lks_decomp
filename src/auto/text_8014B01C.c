@@ -6,10 +6,6 @@ void __dl__FPv(void *);
 void fn_803C552C(void *, void *, int, int);
 void dtor_801B6E84(void *, int);
 void dtor_8004B794(void);
-#pragma cplusplus on
-struct Base { int pad[2]; ~Base(); };
-struct Elem { int x; };
-struct Derived : Base { char pad2[0xdc - 0x50 - 8]; Elem e[1]; };
 
 void *dtor_8014B01C(void *p, int f)
 {
