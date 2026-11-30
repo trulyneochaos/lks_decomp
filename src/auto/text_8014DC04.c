@@ -69,6 +69,11 @@ char *fn_8014DCC8(char *p)
     return *(char **)(p + 0xe8) + 0x130;
 }
 
+void fn_8014DCD4(char *self)
+{
+    fn_8014CE04(*(char **)(self + 0xe8));
+}
+
 int fn_8014DDD8(char *p, int v)
 {
     if (*(short *)(*(char **)(p + 0xe8) + 0x166) != v) {
