@@ -16,6 +16,14 @@ unsigned char fn_8022AEF0(unsigned char *p)
     return p[0xa];
 }
 
+void fn_8022AEF8(char* p, short a, short b, int c)
+{
+    *(int*)(p + 4) = c;
+    *(char*)(p + 0xa) = 1;
+    *(short*)(p + 8) = a;
+    *(short*)(p + 0xc) = b;
+}
+
 int fn_8022AF44(char* p)
 {
     return *(short*)(p + 0xc);
