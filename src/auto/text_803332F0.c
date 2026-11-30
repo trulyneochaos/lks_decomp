@@ -9,3 +9,17 @@ extern char lbl_804AF95E[];
 extern char lbl_804AF944[];
 extern char lbl_804AF935[];
 extern char lbl_80556D10;
+
+void fn_803332F0(int *self, int flag)
+{
+    int v;
+    if (*self == 0) {
+        fn_8045BE3C(lbl_804AF95E, 0x17a, lbl_804AF944, lbl_804AF935, &lbl_80556D10);
+    }
+    v = *self;
+    if (flag != 0) {
+        fn_8039A500(v, 0x80);
+    } else {
+        fn_8039A55C(v, 0x80);
+    }
+}
