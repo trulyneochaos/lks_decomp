@@ -27,6 +27,8 @@ static inline void S_setState(short *o, int v)
     o[2] = v;
 }
 
+typedef struct V3 { float x, y, z; } V3;
+
 void fn_80247A84(int *out, const int *in)
 {
     out[1] = in[1];
