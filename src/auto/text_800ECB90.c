@@ -5,3 +5,6 @@ unsigned char fn_800ECBF4(void* p)
 {
     return *(unsigned char*)((char*)p + 0x27a);
 }
+
+unsigned char fn_800ECC08(char *p) { return *(unsigned char *)(p + 0x280); }
+
