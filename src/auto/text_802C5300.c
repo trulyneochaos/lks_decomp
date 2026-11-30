@@ -18,3 +18,19 @@ void fn_802C5310(char *p, int v)
     *(int *)(p + 0x118) = v;
 }
 
+void fn_802C5318(char *p, float *v)
+{
+    *(float *)(p + 0x64) = v[0];
+    *(float *)(p + 0x68) = v[1];
+    *(float *)(p + 0x6c) = v[2];
+    *(unsigned int *)(p + 0x3c) &= ~1;
+}
+
+void fn_802C5340(char *p, float x, float y, float z)
+{
+    *(float *)(p + 0x128) = x;
+    *(float *)(p + 0x12c) = y;
+    *(float *)(p + 0x130) = z;
+    *(unsigned int *)(p + 0x3c) |= 2;
+}
+
