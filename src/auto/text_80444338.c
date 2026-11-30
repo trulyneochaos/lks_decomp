@@ -95,8 +95,12 @@ unsigned char fn_80444930(char *p, unsigned int i)
 
 extern void *lbl_80554200[];
 extern void fn_803DF160(void *, void *);
-void fn_80444948(char *self, unsigned int i, char v) {
-    *(char *)(self + ((i >> 1) & 0x7ffffffc) + (i & 3) + 0xd8) = v;
+void fn_80444948(char *p, unsigned int i, char v) {
+    unsigned int a = i >> 1 & 0x7ffffffc;
+    unsigned int b = i & 3;
+    p += a;
+    p += b;
+    *(char *)(p + 0xd8) = v;
 }
 
 void fn_804452F4(Rec *out, Rec *in) {
