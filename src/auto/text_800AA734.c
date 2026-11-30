@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void __dl__FPv(void *);
-static inline void fn_800AA734_parts(void **a, void **b, void **c) { }
 void *dtor_800AA734(void *self, short flag) {
     volatile short f = flag;
     void * volatile c;
