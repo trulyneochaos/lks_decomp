@@ -10,6 +10,7 @@ void fn_802BD66C(void *self)
     *(int *)((char *)self + 0xc) = 0;
 }
 
+#pragma optimize_for_size on
 void *fn_802BD68C(void *self)
 {
     while (*(void **)((char *)self + 0xc) != 0) {
@@ -17,7 +18,7 @@ void *fn_802BD68C(void *self)
     }
     return self;
 }
-
+#pragma optimize_for_size reset
 int fn_802BD6A4(void *self)
 {
     int count = 0;
