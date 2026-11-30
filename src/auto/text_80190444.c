@@ -33,6 +33,8 @@ int fn_801904D0(char *p) { return *(int *)(p + 8) == 6; }
 
 int fn_801904E4(char *p) { return *(int *)(p + 0x1430) == 1; }
 
+int fn_801904F8(char *p) { return *(int *)(p + 0x1430) == 2; }
+
 int fn_8019050C(char *p) {
     int r = 0;
     unsigned int s = *(unsigned int *)(p + 0x1430);
