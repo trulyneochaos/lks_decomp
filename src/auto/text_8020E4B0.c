@@ -15,8 +15,8 @@ void fn_8020E4DC(unsigned short *p) {
 
 int fn_8020E4F8(char *p) {
     char *q = *(char **)(p + 4);
-    if (q == 0) return -1;
-    return *(int *)(q + 0x1c);
+    if (q != 0) return *(int *)(q + 0x1c);
+    return -1;
 }
 
 void fn_8020E514(unsigned short *p, char *o) {
