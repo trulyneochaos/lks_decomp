@@ -13,10 +13,32 @@ void fn_8008A058(char *p, float v)
     *(float *)(p + 0x1c) = v;
 }
 
+void fn_8008A060(char *p, float v)
+{
+    float n = *(float *)(p + 0x1c) + v;
+    float hi = *(float *)(p + 0x2c);
+    float lo = *(float *)(p + 0x28);
+    float r;
+
+    *(float *)(p + 0x1c) = n;
+    if (lo <= hi) {
+        r = lo >= n ? lo : n;
+    } else {
+        r = hi;
+    }
+    *(float *)(p + 0x1c) = r;
+}
+
 void fn_8008A0A4(char *p, float *v) {
     float a = v[0], b = v[1], c = v[2];
     *(float *)(p + 4) = a;
     *(float *)(p + 8) = b;
     *(float *)(p + 0xc) = c;
+}
+
+void fn_8008A0C0(char *p, float *v) {
+    v[0] = *(float *)(p + 4);
+    v[1] = *(float *)(p + 8);
+    v[2] = *(float *)(p + 0xc);
 }
 
