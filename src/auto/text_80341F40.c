@@ -90,4 +90,9 @@ void fn_80342000(unkStruct_41F58 *self)
     self->unk19 = 1;
 }
 
+unsigned char fn_80342028(unkStruct_41F58 *self)
+{
+    return self->unk12;
+}
+
 void* fn_80190C30(void* p);
