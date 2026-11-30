@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_800F1BB4(void*);
+unsigned int fn_80265600(char *p)
+{
+    unsigned int x = *(unsigned int *)(p + 0x674);
+    return ((2 - x) | (x - 2)) >> 31;
+}
+
 void fn_80265618(char *p)
 {
     *(unsigned char *)(p + 0x709) = 1;
