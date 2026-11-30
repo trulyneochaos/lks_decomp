@@ -13,3 +13,8 @@ void fn_802C5308(void* self, short v, void* arg)
     fn_802C52B4(self, v, arg);
 }
 
+void fn_802C5310(char *p, int v)
+{
+    *(int *)(p + 0x118) = v;
+}
+
