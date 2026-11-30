@@ -17,3 +17,16 @@ struct Owner8016D9EC {
     Dispatch8016D9EC** arr;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8016D9EC(Owner8016D9EC* self, void* a2)
+{
+    unsigned i;
+    for (i = 0; i < 0x24; i++) {
+        Dispatch8016D9EC* o = self->arr[i];
+        if (o != 0) {
+            o->unk_0x148(a2);
+        }
+    }
+}
+#pragma cplusplus reset
