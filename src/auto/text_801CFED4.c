@@ -20,3 +20,18 @@ extern "C" void fn_80181410(void *, void *);
 extern "C" void OSReport(const char *, ...);
 extern "C" char lbl_80472FC8[];
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_801CFED4(void *self)
+{
+    char buf[16];
+
+    if (lbl_8055797C != 0) {
+        lbl_8055797C->v10(buf);
+    } else {
+        OSReport(lbl_80472FC8 + 0x4a);
+    }
+    fn_80181410(self, buf);
+    return 1;
+}
+#pragma cplusplus reset
