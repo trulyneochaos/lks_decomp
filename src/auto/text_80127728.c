@@ -4,9 +4,8 @@
 extern const float lbl_8055A5E8;
 void fn_80127728(float *p, float v)
 {
-    float f = lbl_8055A5E8;
     p[0x21] = v;
-    *(volatile float *)&p[0x23] = f;
+    p[0x23] = lbl_8055A5E8;
 }
 
 void fn_80127738(char *p, float v)
