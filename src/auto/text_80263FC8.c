@@ -1,5 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct Vec3f { float x, y, z; } Vec3f;
+
 typedef struct Unk80263FC8 {
     unsigned char pad_00[0x5DE];
     unsigned short unk_5DE;
