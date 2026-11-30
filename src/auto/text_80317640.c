@@ -24,3 +24,5 @@ void fn_80317694(void) { fn_8045BE3C(lbl_804AECC0, 0x57, lbl_804AECA8); }
 
 void fn_803176B0(void) { fn_8045BE3C(lbl_804AEC6A, 0x52, lbl_804AEC52); }
 
+void fn_803176CC(void) { fn_8045BE3C(lbl_804AEC3F, 0x50, lbl_804AEC27); }
+
