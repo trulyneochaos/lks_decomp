@@ -14,3 +14,9 @@ public:
     virtual void v8();
     virtual void v9();
 };
+
+extern "C" void fn_802BBB70(Obj *o) {
+    if (o != 0 && o->v3() == 1000) {
+        o->v9();
+    }
+}
