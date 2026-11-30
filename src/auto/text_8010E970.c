@@ -16,7 +16,7 @@ void fn_8010E994(int* p) {
     p[1] = 0;
 }
 
-static int *find_tail(int *cur) {
+static inline int *find_tail(int *cur) {
     if (cur == 0) {
         return 0;
     }
