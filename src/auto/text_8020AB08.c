@@ -7,3 +7,18 @@ extern void dtor_8020C4C0(void);
 extern void fn_803C552C(void *, void *, int, int);
 extern void fn_801262A8(void *, int);
 extern void __dl__FPv(void *);
+
+void *fn_8020AB08(void *self, int flag)
+{
+    if (self != 0) {
+        dtor_8010C85C((char *)self + 0x88, -1);
+        fn_803C552C((char *)self + 0x58, (void *)dtor_8020C4C0, 8, 3);
+        if ((char *)self + 0x24 != 0) {
+            fn_801262A8((char *)self + 0x2c, -1);
+        }
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
