@@ -9,7 +9,7 @@ public:
     V8(i) V8(j) V8(k) V8(l) V8(m) V8(n) V8(o)
     V1(p0) V1(p1) V1(p2) V1(p3) V1(p4) V1(p5)
     virtual short v200();
-    char pad[0x3d8];
+    char pad[0x3dc];
     int unk_3e0;
 };
 
