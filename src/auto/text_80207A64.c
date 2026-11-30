@@ -7,5 +7,6 @@ void* fn_80207A64(void* p)
 }
 
 typedef unsigned char u8;
+extern float lbl_80555F98[];
 int fn_80207AC8(u8* p) { return p[0xe] != 0; }
 
