@@ -67,4 +67,4 @@ void fn_8018715C(int param_1) {
     void (**vt)(void) = *(void (***)(void))obj;
     vt[0xcc / 4]();
 }
-
+#pragma cplusplus on
