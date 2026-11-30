@@ -14,8 +14,9 @@ unsigned short fn_80231EB0(void* p) { return (*(unsigned short**)((char*)p + 8))
 unsigned short fn_80231EBC(int p, unsigned short i) { return *(unsigned short *)(*(char **)(p + 8) + i * 2 + 4); }
 
 void fn_80231ED0(char *p, unsigned short i) {
+    int v = *(int *)(lbl_80557A30 + 0x108) + i * 0x14;
     *(unsigned short *)(p + 8) = i;
-    *(int *)(p + 4) = *(int *)(lbl_80557A30 + 0x108) + i * 0x14;
+    *(int *)(p + 4) = v;
 }
 
 unsigned short fn_80231EEC(Unk8021A94C *self)
