@@ -9,7 +9,7 @@ struct PMFTable {
     PMF m[4];
 };
 extern PMFTable lbl_804874EC;
-extern void fn_802ECE7C(void *object);
+extern "C" void fn_802ECE7C(void *object);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
