@@ -39,6 +39,15 @@ int fn_8045BB88(char *p)
     return r;
 }
 
+void fn_8045BBF4(int a, ...)
+{
+    va_list ap;
+    va_start(ap, a);
+    if (lbl_805585DC == 0) {
+        fn_8006FCF4(a, ap);
+    }
+}
+
 void fn_8045C06C(void)
 {
     char *p = (char *)lbl_805585DC;
