@@ -6,7 +6,7 @@
 class VObj { public: virtual int v0(); virtual int v1(); virtual int v2(); };
 struct Self { char pad[0x10]; VObj *o; };
 extern "C" void *fn_801336B4(void *, void *);
-extern "C" void fn_80139FFC(void *, short, int);
+extern "C" void fn_80139FFC(void *, int, int);
 
 extern "C" int fn_8013D780(Self *self, int a, unsigned n)
 {
