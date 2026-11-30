@@ -9,12 +9,10 @@ extern "C" void fn_8027CDA8(void*);
 class Guard802849A4 {
 public:
     int unk_0x0;
-    int unk_0x4;
-    static void lock(Guard802849A4*) { fn_803A02D0(fn_80291F08() + 0x354); }
-    static void unlock(Guard802849A4*) { fn_803A03AC(fn_80291F08() + 0x354); }
-    Guard802849A4() { lock(this); }
-    ~Guard802849A4() { unlock(this); }
+    Guard802849A4() { fn_803A02D0(fn_80291F08() + 0x354); }
+    ~Guard802849A4();
 };
+Guard802849A4::~Guard802849A4() { fn_803A03AC(fn_80291F08() + 0x354); }
 
 extern "C" void fn_80287304(char *self)
 {
