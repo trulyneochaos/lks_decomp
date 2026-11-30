@@ -30,8 +30,10 @@ int fn_8031F4E8(int self, int msg, unsigned int *out, int cls)
     switch (msg) {
     case 0x10001:
         *out = (*(unsigned int *)(self + 0xcc) & 0x60) != 0;
-        return 1;
+        break;
+    default:
+        return fn_8031F1A4(self, msg, out);
     }
-    return fn_8031F1A4(self, msg, out);
+    return 1;
 }
 
