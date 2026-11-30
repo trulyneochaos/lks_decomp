@@ -8,3 +8,15 @@ extern "C" int fn_8016FEB0();
 extern "C" void *fn_80186BE4();
 extern "C" VObj *fn_801870AC(void *, int);
 extern "C" void fn_80181410(void *, void *);
+
+extern "C" int fn_80174C98(char *self, int n)
+{
+    char buf[16];
+    if (n != 4) return 0;
+    int s = fn_8016FEB0();
+    VObj *o = fn_801870AC(fn_80186BE4(), (short)s);
+    if (o == 0) return 0;
+    o->v13(buf);
+    fn_80181410(self + 8, buf);
+    return 1;
+}
