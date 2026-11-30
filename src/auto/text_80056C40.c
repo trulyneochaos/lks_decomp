@@ -5,7 +5,7 @@
 
 void *fn_8014A978();
 void *fn_8005631C(void *, void *);
-int fn_8014CF6C(int);
+short fn_8014CF6C(int);
 int fn_8014B214(void *, short);
 void fn_80148888();
 void fn_80056C40(void *a, void *b)
