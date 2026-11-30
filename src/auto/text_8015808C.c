@@ -9,3 +9,4 @@ int fn_801580D4(char *p, unsigned short idx, int arg)
     }
     return 1;
 }
+int fn_8009A018(void *p, unsigned int mask);
