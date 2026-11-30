@@ -72,9 +72,3 @@ void fn_8033022C(void *self, unsigned int a)
     p[2] = b2;
     p[3] = b3;
 }
-#pragma pack(1)
-typedef struct {
-    unsigned char type;
-    unsigned int val;
-} Msg61;
-#pragma pack()
