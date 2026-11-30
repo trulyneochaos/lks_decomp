@@ -9,4 +9,4 @@ struct VObj_801A114C {
 
 extern "C" void *lbl_80556628;
 extern "C" float lbl_8055B5F0;
-extern "C" void fn_8029FB1C(void *self, int a, int b, void *c, int d, float e, int f);
+extern "C" int fn_8029FB1C(void *self, int a, int b, void *c, int d, float e, int f);
