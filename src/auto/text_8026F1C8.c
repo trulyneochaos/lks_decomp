@@ -21,3 +21,15 @@ extern "C" void fn_801813B0(void *p, Vec3i *out);
 extern "C" void *fn_8005631C(void *manager, int id);
 extern "C" void fn_8004C018(void *object);
 
+extern "C" int fn_8026F1C8(void *self)
+{
+    Vec3i v;
+    int id = fn_8016FEB0(self);
+    fn_801813B0((char *)self + 8, &v);
+    Obj8026F1C8 *object = (Obj8026F1C8 *)fn_8005631C(lbl_80557568, id);
+    if (object != 0) {
+        object->slot14(&v);
+        fn_8004C018(object);
+    }
+    return 1;
+}
