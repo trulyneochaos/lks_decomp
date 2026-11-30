@@ -10,3 +10,12 @@ public:
     virtual void v48(); virtual void v4C(); virtual int v50();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8025A4D0(char* p, VObj8025A4D0* o)
+{
+    short a = ((VObj8025A4D0*)(p + 0xc))->v50();
+    short b = o->v50();
+    return a < b;
+}
+#pragma cplusplus reset
