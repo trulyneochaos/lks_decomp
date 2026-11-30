@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned int lbl_804A4758[];
+void fn_8018EF64(char *p) {
+    int i;
+    for (i = 0; i < 0x20; i++) p[0x1a4 + i * 0x1a8] = 1;
+}
+
 void fn_8018F038(char* self, int i) { *(char*)(self + (i - 1) * 0x1a8 + 0x1a4) = 1; }
 
 void fn_8018F070(int *p)
