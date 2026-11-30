@@ -3,17 +3,17 @@
 
 typedef struct {
     char pad[0x18];
-    unsigned int lo : 13;
+    unsigned int lo : 17;
     unsigned int f : 2;
-    unsigned int hi : 17;
+    unsigned int hi : 13;
 } S_801654F0;
 
 void fn_801654E8(int* p, int v) {
     p[1] = v;
 }
 
-void fn_801654F0(char *p, unsigned int v) {
-    *(unsigned int *)(p + 0x18) = (*(unsigned int *)(p + 0x18) & 0xffff9fff) | ((v & 3) << 13);
+void fn_801654F0(S_801654F0 *p, unsigned int v) {
+    p->f = v;
 }
 
 void fn_80165500(char *p, unsigned short v) {
