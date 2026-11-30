@@ -16,6 +16,15 @@ int fn_8020CB88(char *a) {
     return -1;
 }
 
+int fn_8020CBA4(char* self, unsigned int idx)
+{
+    short* p = *(short**)(self + 0x28);
+    if (p != 0 && idx < 2) {
+        return p[idx + 1];
+    }
+    return 0;
+}
+
 float fn_8020CBD0(unsigned char idx)
 {
     return lbl_80474620[idx];
