@@ -8,3 +8,12 @@ void fn_80096650(float* p, float x, float y, float z, float w)
     p[2] = z;
     p[3] = w;
 }
+
+extern unsigned char lbl_804990F8[];
+extern void fn_800966A4(void);
+extern void fn_803C552C(void *p, void (*cb)(void), int a, int b);
+void fn_80096688(void)
+{
+    fn_803C552C(lbl_804990F8, fn_800966A4, 0x3c, 5);
+}
+
