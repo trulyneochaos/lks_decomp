@@ -6,3 +6,17 @@ extern int fn_8016FEB0(void*);
 extern void* fn_801BB5A8(void);
 extern void fn_801BBC2C(void*, int, int);
 
+int fn_8017AAF0(void* self, int mode) {
+    int a;
+    int b;
+    if (mode != 1 && mode != 2) {
+        return 0;
+    }
+    a = fn_8016FEB0(self);
+    b = 1;
+    if (mode == 2) {
+        b = fn_8016FEB0((char*)self + 8) == 0;
+    }
+    fn_801BBC2C(fn_801BB5A8(), a, b);
+    return 1;
+}
