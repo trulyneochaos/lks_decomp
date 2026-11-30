@@ -10,3 +10,9 @@ unsigned char fn_8015A19C(char *p)
 {
     return *(unsigned char *)(p + 0x128);
 }
+
+void fn_8015A1A4(char *p, unsigned int v)
+{
+    *(unsigned int *)(p + 0x124) = v;
+}
+
