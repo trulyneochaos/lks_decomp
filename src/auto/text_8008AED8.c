@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-#pragma global_optimizer off
 
 typedef struct Item { char pad[0x1c]; } Item;
 typedef struct Iter { void *start; void *cur; } Iter;
@@ -16,13 +15,13 @@ Item *fn_8008AED8(Iter *it, char *name)
     if (name == 0)
         return 0;
     it->cur = it->start;
-    do {
+    for (;;) {
         i = fn_8008AA1C(it);
         if (i == 0)
-            goto not_found;
-    } while (fn_80090AD4(name, (char *)i + 0x1c) != 0);
-    return i;
-not_found:
+            break;
+        if (fn_80090AD4(name, (char *)i + 0x1c) == 0)
+            return i;
+    }
     it->cur = 0;
     return 0;
 }
