@@ -10,8 +10,19 @@ public:
     virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
     virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25();
-    virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void *s30();
+    virtual void s26(); virtual void s27(); virtual void *s28(); virtual void s29(); virtual void *s30();
 };
 extern "C" V80165820 *fn_80165AF4(void *, void *);
 extern "C" void fn_80165494(void *, void *);
 extern "C" void fn_80165508(void *, void *, void *);
+
+extern "C" int fn_80165820(void *a, void *b, void *c, void *d)
+{
+    char buf[0x38];
+    V80165820 *o = fn_80165AF4(a, b);
+    if (o == 0)
+        return 0;
+    fn_80165494(buf, c);
+    fn_80165508(o->s30(), d, buf);
+    return 1;
+}
