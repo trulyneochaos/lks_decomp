@@ -25,3 +25,17 @@ extern void *lbl_80557568;
 extern "C" int fn_8004B4C4(void);
 extern "C" void *fn_8005631C(void *, int);
 extern "C" short fn_8014CF6C(int);
+
+extern "C" void fn_8004FEF0(V *self, int id)
+{
+    short s;
+    if (fn_8004B4C4() == 0)
+        return;
+    s = lbl_8055AA38;
+    if (id != 0) {
+        void *o = fn_8005631C(lbl_80557568, id);
+        if (o != 0)
+            s = fn_8014CF6C(*(int *)((char *)o + 0x10));
+    }
+    self->v46(s);
+}
