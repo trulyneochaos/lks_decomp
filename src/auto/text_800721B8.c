@@ -14,5 +14,16 @@ void fn_800721C4(void)
 {
 }
 
+void fn_800721C8(char* self, unsigned short* a, unsigned short* b)
+{
+    *a = *(unsigned short*)(self + 0xb2);
+    *b = *(unsigned short*)(self + 0xb4);
+}
+
 unsigned short fn_800721DC(char *p) { return *(unsigned short *)(p + 0xb2); }
+
+unsigned short fn_800721E4(char* self)
+{
+    return *(unsigned short*)(self + 0xb4);
+}
 
