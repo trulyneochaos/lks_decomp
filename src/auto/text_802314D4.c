@@ -50,6 +50,11 @@ float fn_802315C4(char **p)
     return *(float *)(*p + 0x30);
 }
 
+float fn_802315D0(char **p)
+{
+    return *(float *)(*p + 0x34);
+}
+
 float fn_802315E8(char **p)
 {
     return *(float *)(*p + 0x38);
