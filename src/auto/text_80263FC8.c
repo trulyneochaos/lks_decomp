@@ -66,4 +66,4 @@ void fn_80264024(char* p, float f) {
 float fn_8026402C(char* p) {
     return *(float*)(p + 0x650);
 }
-
+typedef struct Vec3f { float x, y, z; } Vec3f;
