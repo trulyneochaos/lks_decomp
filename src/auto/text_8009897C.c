@@ -24,4 +24,3 @@ void fn_800989A0(char *self, float x, float y)
     if ((float)(double)x > (float)(double)y)
         *(float *)(self + 0xa3c) = (float)(double)y;
 }
-typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
