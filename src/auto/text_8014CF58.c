@@ -35,3 +35,8 @@ int fn_8014CF9C(char *self)
 
 void fn_8014CFA8(char *self, short v) { *(short *)(*(char **)(self + 0xe8) + 6) = v; }
 
+int fn_8014CFB4(char *p)
+{
+    return *(short *)(*(char **)(p + 0xe8) + 6);
+}
+
