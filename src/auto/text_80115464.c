@@ -5,3 +5,9 @@ unsigned char fn_80115464(char *p)
 {
     return *(unsigned char *)(p + 0x334);
 }
+
+void fn_8011546C(char *p, unsigned char v)
+{
+    *(unsigned char *)(p + 0x334) = v;
+}
+
