@@ -5,3 +5,9 @@ void fn_8011DC88(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0x638) = value;
 }
+
+int fn_8011DC90(char *p)
+{
+    return *(short *)(p + 0x638);
+}
+
