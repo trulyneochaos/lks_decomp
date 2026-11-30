@@ -8,6 +8,11 @@ void fn_8014E74C(int p)
     fn_8008D818(0x72, *(int *)(p + 0xe8) + 0xf0);
 }
 
+void fn_8014E760(int p)
+{
+    fn_8008D818(0x6b, *(int *)(p + 0xe8) + 0x110);
+}
+
 void fn_8014E798(char *p, short v)
 {
     *(short *)(p + 0xf4) = v;
