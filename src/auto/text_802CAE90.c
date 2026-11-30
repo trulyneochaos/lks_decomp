@@ -13,3 +13,8 @@ void fn_802CAEA0(char* self, int a)
     fn_8029EFA4(a, *(int*)(self + 0x78));
 }
 
+void fn_802CAEB0(char* self, int a)
+{
+    fn_8029EFF0(a, *(int*)(self + 0x7c), 0x14);
+}
+
