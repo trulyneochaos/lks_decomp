@@ -9,6 +9,9 @@ void fn_803A03AC(void *);
 void fn_803A24C8(void);
 int fn_8039A820(void);
 void fn_8039A75C(void);
+void fn_8039A6D8(void);
+void fn_8039A738(void);
+void LCDisable(void);
 int fn_804558C0(void) {
     int r;
     fn_803A02D0(lbl_80554E28.mutex);
