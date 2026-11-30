@@ -16,11 +16,12 @@ static inline void osUnlockInterrupts(int &level)
     OSRestoreInterrupts(level);
 }
 
-extern "C" void fn_802806A4(void **head, void **node)
+void fn_802806A4(void **head, void **node)
 {
     int level;
-    osLockInterrupts(level);
+    int *p = &level;
+    *p = OSDisableInterrupts();
     *node = *head;
     *head = node;
-    osUnlockInterrupts(level);
+    OSRestoreInterrupts(*p);
 }
