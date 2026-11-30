@@ -25,12 +25,18 @@ int fn_8031D668(int self, int msg, int value)
 
 int fn_8031D6B0(int self, int msg, unsigned int *out)
 {
+    int cls;
+
     if (out == 0) {
         return 0;
     }
-    if (msg != 0x20001) {
-        return fn_8031F4E8(self, msg, out, 0x20000);
+    cls = 0x20000;
+    switch (msg) {
+    case 0x20001:
+        *out = (*(unsigned int *)(self + 0xcc) >> 8) & 1;
+        break;
+    default:
+        return fn_8031F4E8(self, msg, out, cls);
     }
-    *out = (*(unsigned int *)(self + 0xcc) >> 8) & 1;
     return 1;
 }
