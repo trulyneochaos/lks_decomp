@@ -29,7 +29,6 @@ void fn_802BE794(int *p)
 void fn_802BE7C4(char *p)
 {
     int *q;
-    short v;
 
     q = (int *)(p + 0x18);
     do {
@@ -37,11 +36,10 @@ void fn_802BE7C4(char *p)
         q[1] = 0;
         q += 2;
     } while (q < (int *)(p + 0x28));
-    v = lbl_8055AA38;
     *(char *)(p + 0x14) = -1;
     *(short *)(p + 0x12) = -1;
     *(short *)(p + 0x16) = -1;
-    *(short *)(p + 0x3c) = v;
+    *(short *)(p + 0x3c) = lbl_8055AA38;
     *(int *)(p + 0x44) = 0;
     *(short *)(p + 0x3e) = -1;
     *(int *)(p + 0x28) = 0;
