@@ -5,3 +5,10 @@ void fn_80180640(void *p, unsigned char v)
 {
     *(unsigned char *)((char *)p + 0x38c) = v;
 }
+
+void fn_80180648(void *p, short a, short b)
+{
+    *(short *)((char *)p + 0x10) = a;
+    *(short *)((char *)p + 0x12) = b;
+}
+
