@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_800EC638(int param_1, unsigned int param_2, int param_3) {
-    if (param_2 > 4) {
+    if (param_2 >= 5) {
         return;
     }
     *(int *)(param_1 + param_2 * 4 + 0x18) = param_3;
