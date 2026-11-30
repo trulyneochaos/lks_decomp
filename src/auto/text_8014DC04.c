@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma optimize_for_size on
 extern short lbl_8055AA38;
 extern float lbl_8055A980;
 extern void fn_8014CE04(char *);
@@ -72,6 +73,29 @@ char *fn_8014DCC8(char *p)
 void fn_8014DCD4(char *self)
 {
     fn_8014CE04(*(char **)(self + 0xe8));
+}
+
+int fn_8014DD6C(char *self, int id)
+{
+    short *p = (short *)(*(char **)(self + 0xe8) + 0x130);
+    int i;
+    for (i = 0; i < 16; i++) {
+        if (*p == id) return i;
+        p += 3;
+    }
+    return -1;
+}
+
+int fn_8014DDA0(char *self, int id)
+{
+    if (*(short *)(*(char **)(self + 0xe8) + 0x15a) != id) return -1;
+    return 7;
+}
+
+int fn_8014DDBC(char *self, int id)
+{
+    if (*(short *)(*(char **)(self + 0xe8) + 0x160) != id) return -1;
+    return 8;
 }
 
 int fn_8014DDD8(char *p, int v)
