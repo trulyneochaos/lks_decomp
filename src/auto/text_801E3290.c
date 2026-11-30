@@ -9,9 +9,7 @@ int fn_801E3290(void *self, int idx)
 {
     char *p;
 
-    if (idx < 0)
-        return 0;
-    if (idx > 1)
+    if (idx < 0 || 1 < idx)
         return 0;
     p = fn_80122A28(self, idx, 1);
     if (p != 0)
