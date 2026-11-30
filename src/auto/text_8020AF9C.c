@@ -8,3 +8,14 @@ extern char lbl_804DF54C[];
 extern char lbl_804D846C[];
 extern char lbl_804744A1[];
 extern void *lbl_805579BC;
+
+int fn_8020AF9C(int unused, int id)
+{
+    int v = fn_80052AA4(id);
+    lbl_805579BC = fn_8020C058(lbl_804DF54C, v);
+    if (lbl_805579BC == 0) {
+        fn_80071980(lbl_804D846C, 1);
+        OSReport(lbl_804744A1 + 0x54, v);
+    }
+    return 1;
+}
