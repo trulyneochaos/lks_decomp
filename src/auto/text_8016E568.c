@@ -28,14 +28,14 @@ int fn_8016E5B0(char *self)
 char *fn_8016E5EC(char *self, unsigned int id)
 {
     int i;
-    char *p = self + 0x40;
+    unsigned char *p = (unsigned char *)self + 0x40;
     for (i = 0; i < 0x30; i++) {
-        if (*p != 0 && *(unsigned int *)(p + 4) == id) return p;
+        if (*p != 0 && *(unsigned int *)(p + 4) == id) return (char *)p;
         p += 0x14;
     }
     return 0;
 }
-
+#pragma optimize_for_size reset
 void fn_8016E6B8(void)
 {
 }
