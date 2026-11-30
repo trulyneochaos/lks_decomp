@@ -39,9 +39,9 @@ char *fn_8016E5EC(char *self, unsigned int id)
 char *fn_8016E620(char *self, unsigned int id)
 {
     int i;
-    char *p = self + 0x40;
+    unsigned char *p = (unsigned char *)self + 0x40;
     for (i = 0; i < 0x30; i++) {
-        if (*p != 0 && *(unsigned int *)(p + 0x10) == id) return p;
+        if (*p != 0 && *(unsigned int *)(p + 0x10) == id) return (char *)p;
         p += 0x14;
     }
     return 0;
