@@ -1,2 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern unsigned long lbl_80557BD4;
+
+#pragma optimize_for_size on
+extern unsigned long lbl_80557BD4;
+void fn_802D9A90(char *a, int b)
+{
+    char *p;
+
+    if (b == -1)
+        return;
+    p = a + b * 0xcc;
+    *(unsigned char *)(p + 8) = 0;
+    *(unsigned char *)(p + 9) = 0;
+    lbl_80557BD4--;
+}
