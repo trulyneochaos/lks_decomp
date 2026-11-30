@@ -8,3 +8,14 @@ int fn_8005FE94(int a);
 int fn_8016FEB0(void* p);
 void fn_8016CD68(void* p, void* a);
 
+int fn_8017B528(void* self, int a2)
+{
+    int v;
+
+    if (a2 != 1) {
+        return 0;
+    }
+    v = fn_8005FE94(0);
+    fn_8016CD68((char*)v + 0x32a4c, (void*)fn_8016FEB0(self));
+    return 1;
+}
