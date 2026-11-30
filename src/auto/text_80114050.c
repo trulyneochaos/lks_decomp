@@ -5,3 +5,10 @@ float fn_80114064(char *self)
 {
     return *(float *)(self + 0x740);
 }
+
+extern unsigned char fn_80228CD8(void *);
+unsigned char fn_8011426C(void *p)
+{
+    return fn_80228CD8(*(void **)((char *)p + 0x20));
+}
+
