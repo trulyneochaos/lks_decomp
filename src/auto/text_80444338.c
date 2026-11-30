@@ -89,8 +89,11 @@ void fn_80444904(char *p, int i, unsigned char *c)
 
 unsigned char fn_80444930(char *p, unsigned int i)
 {
-    char *q = p + (i >> 1 & 0x7ffffffc);
-    return *(unsigned char *)(q + (i & 3) + 0xd8);
+    unsigned int a = i >> 1 & 0x7ffffffc;
+    unsigned int b = i & 3;
+    p += a;
+    p += b;
+    return *(unsigned char *)(p + 0xd8);
 }
 
 extern void *lbl_80554200[];
