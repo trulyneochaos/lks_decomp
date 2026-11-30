@@ -19,3 +19,5 @@ public:
     virtual void v20(); virtual void v21();
 };
 extern "C" void fn_80447EA4(VObj *o);
+extern "C" int fn_80443AB0(void*);
+extern "C" void fn_80443B28(void*, int, int, int);
