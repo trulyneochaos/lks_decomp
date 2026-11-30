@@ -173,6 +173,9 @@ int fn_800EB734(void)
 void fn_800EB73C(void) {
 }
 
+void fn_800EB740(void) {
+}
+
 int fn_800EB760(void)
 {
     return 0x4;
