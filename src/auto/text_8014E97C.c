@@ -7,17 +7,12 @@
 int fn_8014E97C(int *param_1, int param_2)
 {
     int i;
-    int n;
     if (param_2 <= 0)
         return 0;
-    n = 0x144;
-    i = 0;
-    do {
-        char *p = (char *)param_1[i];
-        if (param_2 == *(int *)(*(int *)(p + 0xe8)))
-            return (int)p;
-        i++;
-    } while (--n);
+    for (i = 0; i < 0x144; i++) {
+        if (param_2 == *(int *)(*(int *)(*(int *)((char *)param_1 + i * 4) + 0xe8)))
+            return *(int *)((char *)param_1 + i * 4);
+    }
     return 0;
 }
 
