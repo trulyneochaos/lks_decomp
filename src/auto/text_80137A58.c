@@ -7,6 +7,11 @@ void fn_80137A58(int a, char *b)
     fn_80135EEC(a, *(int *)(b + 8), 0xa);
 }
 
+void fn_80137A64(int a, char *b)
+{
+    fn_80135EEC(a, *(int *)(b + 8), 0xb);
+}
+
 void fn_80137A70(int a, char *b)
 {
     fn_80135EEC(a, *(int *)(b + 8), 0xc);
