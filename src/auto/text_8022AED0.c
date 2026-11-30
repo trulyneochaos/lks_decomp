@@ -24,6 +24,18 @@ void fn_8022AEF8(char* p, short a, short b, int c)
     *(short*)(p + 0xc) = b;
 }
 
+void fn_8022AF10(char* p, short add)
+{
+    short n;
+    short cur;
+    if (*(unsigned char*)(p + 0xa) == 0)
+        return;
+    n = *(short*)(p + 8);
+    cur = *(short*)(p + 0xc);
+    cur = cur + add;
+    *(short*)(p + 0xc) = (cur + n) % n;
+}
+
 int fn_8022AF44(char* p)
 {
     return *(short*)(p + 0xc);
