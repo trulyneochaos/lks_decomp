@@ -176,6 +176,13 @@ void fn_800EB73C(void) {
 void fn_800EB740(void) {
 }
 
+void fn_800EB744(void *p, float *out)
+{
+    out[0] = *(float *)((char *)p + 0x154);
+    out[1] = *(float *)((char *)p + 0x158);
+    out[2] = *(float *)((char *)p + 0x15c);
+}
+
 int fn_800EB760(void)
 {
     return 0x4;
