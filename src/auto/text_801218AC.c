@@ -14,12 +14,18 @@ public:
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36();
-    virtual Node1218AC *v37();
+    virtual void v32(); virtual void v33(); virtual void v34();
+    virtual Node1218AC *v35();
+    virtual void v36(); virtual void v37();
 };
 
 extern void *fn_800EC4AC(void *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_801218AC(Obj1218AC *o, float f) {
+    if (((Obj1218AC *)fn_800EC4AC(o))->v35() != 0) {
+        ((Obj1218AC *)fn_800EC4AC(o))->v35()->val = f;
+    }
+}
