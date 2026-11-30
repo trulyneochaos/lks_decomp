@@ -8,3 +8,9 @@ void fn_8011777C(char *self, int i) {
 }
 
 int fn_8011780C(char *self, int i) { return *(int *)(self + i * 4 + 0x940) + 0x14; }
+
+void *fn_80117848(void *self, int idx)
+{
+    return (char *)((void **)((char *)self + 0x940))[idx] + 8;
+}
+
