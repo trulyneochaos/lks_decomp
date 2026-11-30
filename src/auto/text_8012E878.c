@@ -6,6 +6,11 @@ void fn_8012E878(unsigned char *self, unsigned int value)
     *(unsigned int *)(self + 0x168) = value;
 }
 
+short fn_8012E880(char *self)
+{
+    return *(short *)(self + 0x15c);
+}
+
 int fn_8012E888(unsigned char *p)
 {
     return *(int *)(p + 0x160);
