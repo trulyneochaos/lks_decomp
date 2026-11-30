@@ -5,3 +5,9 @@ int fn_8035196C(void *self)
 {
     return *(int *)((char *)self + 0x3c);
 }
+
+int fn_80351974(void *self, char *table)
+{
+    return *(int *)(table + *(unsigned short *)((char *)self + 0x42));
+}
+
