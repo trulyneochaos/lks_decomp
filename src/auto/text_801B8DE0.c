@@ -11,3 +11,15 @@ void fn_801B8DE0(char* p, float* src)
         return;
     *(float*)(p + 0x2c) = src[2];
 }
+
+void fn_801B8E20(char* p, float* src)
+{
+    if (*(unsigned int*)(p + 0x1c) & 0x1000000)
+        *(float*)(p + 0x34) = src[0];
+    if (*(unsigned int*)(p + 0x1c) & 0x2000000)
+        *(float*)(p + 0x38) = src[1];
+    if (!(*(unsigned int*)(p + 0x1c) & 0x4000000))
+        return;
+    *(float*)(p + 0x3c) = src[2];
+}
+
