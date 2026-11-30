@@ -16,3 +16,5 @@ void fn_80121D90(int a, char b) { *(char *)(a + 0x384) = b; }
 
 void fn_80121D98(int a, char b) { *(char *)(a + 0x682) = b; }
 
+unsigned char fn_80121DA0(char *self) { return *(unsigned char *)(self + 0x682); }
+
