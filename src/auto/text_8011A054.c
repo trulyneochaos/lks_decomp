@@ -15,5 +15,16 @@ public:
     virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70();
 };
 
-extern void *fn_800AEE70();
-extern VObj_8011A054 *fn_800B3CE4(void *, int);
+extern "C" void *fn_800AEE70();
+extern "C" VObj_8011A054 *fn_800B3CE4(void *, int);
+
+extern "C" void fn_8011A054(char *self)
+{
+    if (*(signed char *)(self + 0xc09) > 0) {
+        VObj_8011A054 *o = fn_800B3CE4(fn_800AEE70(),
+                                      *(int *)(self + 0xc0c + --*(signed char *)(self + 0xc09) * 4));
+        if (o != 0) {
+            o->v70();
+        }
+    }
+}
