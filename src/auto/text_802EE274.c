@@ -3,6 +3,13 @@
 
 void fn_802EE274(char *p) { p[9] = 2; }
 
+void fn_802EE280(char *p, int a) {
+    *(int *)(p + 0x1c) = a;
+    *(int *)(p + 0x18) = 0;
+    *(int *)(p + 0xc) = 0;
+    *(unsigned char *)(p + 0x24) = 1;
+}
+
 void fn_802EE29C(char* p)
 {
     *(char*)(p + 0x24) = 0;
