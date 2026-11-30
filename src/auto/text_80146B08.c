@@ -16,8 +16,10 @@ extern "C" int fn_801336B4(void *self, int *key);
 extern "C" void fn_80146B08(char *self, int arg)
 {
     int key = arg;
+    int a, b, c;
 
-    fn_801468E4(self, ((VObj80146B08 *)(*(void **)(self + 0x10)))->v10(),
-                ((VObj80146B08 *)(*(void **)(self + 0x10)))->v28(),
-                fn_801336B4(self, &key));
+    c = fn_801336B4(self, &key);
+    b = ((VObj80146B08 *)(*(void **)(self + 0x10)))->v28();
+    a = ((VObj80146B08 *)(*(void **)(self + 0x10)))->v10();
+    fn_801468E4(self, (short)a, (short)b, (short)c);
 }
