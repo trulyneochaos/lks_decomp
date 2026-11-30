@@ -1,5 +1,7 @@
 typedef struct Unk801BBB08El {
-    unsigned char pad[0x20C];
+    unsigned char pad[0x10];
+    float unk10;
+    unsigned char pad_14[0x20C - 0x14];
 } Unk801BBB08El;
 typedef struct Unk801BBB08 {
     unsigned char unk0;
