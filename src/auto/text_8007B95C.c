@@ -19,4 +19,4 @@ int fn_8007B95C(char* p, int a, int b)
     }
     return r;
 }
-#pragma use_lmw_stmw on
+
