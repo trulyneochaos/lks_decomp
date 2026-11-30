@@ -12,4 +12,4 @@ void *fn_802CADC8(int *p, unsigned idx) {
     }
     return fn_8029EFF0(idx, (void *)((int *)p)[0x64/4], 0x18);
 }
-struct S_802CADC8 { char pad[0x64]; void *data; unsigned count; };
+
