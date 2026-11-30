@@ -6,6 +6,11 @@ int fn_800E0410(void)
     return 0x2d2;
 }
 
+int fn_800E0418(void)
+{
+    return 0x2ce;
+}
+
 int fn_800E0420(void)
 {
     return 0x2CB;
