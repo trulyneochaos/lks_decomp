@@ -57,6 +57,12 @@ public:
 };
 
 extern "C" short lbl_8055AA38;
+typedef struct {
+    int a;
+    int b;
+    int c;
+} S80050C30;
+
 extern "C" void fn_80050034(void *self, int *values);
 
 #pragma cplusplus reset
