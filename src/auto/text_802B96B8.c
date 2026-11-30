@@ -25,12 +25,13 @@ void fn_802B96D4(float *dst, const float *src)
     dst[11] = c;
 }
 
-void fn_802B96F0(float *dst, float *src)
+void fn_802B96F0(float *dst, const float *src)
 {
-    float c = src[9];
-    float b = src[5];
-    float a = src[1];
+    float c, b, a;
 
+    a = src[1];
+    b = src[5];
+    c = src[9];
     dst[0] = a;
     dst[1] = b;
     dst[2] = c;
