@@ -3,14 +3,14 @@
 #pragma cplusplus on
 extern "C" int fn_80447E7C(char *p, unsigned int i);
 
-int fn_80447E7C(char *p, unsigned int i)
+#pragma cplusplus on
+extern "C" int fn_80447E7C(char *p, unsigned int i)
 {
     if (i >= *(unsigned char *)(p + 0x100)) {
         return 0;
     }
     return *(int *)(*(char **)(p + 0xfc) + i * 8 + 4);
 }
-#pragma cplusplus on
 class VObj {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
