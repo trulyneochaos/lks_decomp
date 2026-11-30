@@ -29,3 +29,5 @@ float fn_80231CF4(int* p) {
 
 float fn_80231D00(char *p) { return *(float *)(*(char **)(p + 4) + 0x14); }
 
+unsigned short fn_80231D0C(char *p) { return *(unsigned short *)(*(char **)(p + 4) + 0x18); }
+
