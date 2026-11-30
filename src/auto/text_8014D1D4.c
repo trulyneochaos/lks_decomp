@@ -4,6 +4,8 @@
 #pragma optimize_for_size on
 typedef struct Entry { char pad0[4]; int id; char pad1[0x18]; signed char val; char pad2[0xb]; } Entry;
 typedef struct Table { char pad[0x1c]; unsigned count; Entry *entries; } Table;
+typedef struct Inner { char pad[0x190]; short key; } Inner;
+typedef struct Owner { char pad[0xe8]; Inner *inner; } Owner;
 extern Table *fn_8020A620(void);
 static inline Entry *findEntry(Table *t, int key)
 {
