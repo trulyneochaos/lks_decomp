@@ -38,3 +38,8 @@ void fn_80137B24(int a, short *b)
     fn_80135E94(a, (int)*b, 0x1c);
 }
 
+void fn_80137B30(int a, short *b)
+{
+    fn_80135E94(a, (int)*b, 0x1d);
+}
+
