@@ -9,6 +9,10 @@ void fn_8015B3A0(void* arg0, int idx, unsigned char val) {
     *(unsigned char*)((char*)arg0 + idx + 0x1062) = val;
 }
 
+unsigned char fn_8015B3AC(void* arg0, int idx) {
+    return *(unsigned char*)((char*)arg0 + idx + 0x1062);
+}
+
 int fn_8015B3B8(void)
 {
     return 0x1;
