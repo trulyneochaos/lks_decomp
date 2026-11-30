@@ -25,6 +25,11 @@ void fn_8015F7AC(char *p, int v)
     *(unsigned char *)(p + 0x7b19) = 1;
 }
 
+void fn_8015F7FC(char *self)
+{
+    *(int *)(self + 0x7b20) = *(int *)(self + 0x7b20) + 1;
+}
+
 void fn_8015F80C(char *p)
 {
     if (*(int *)(p + 0x7b20) == 0) return;
