@@ -69,6 +69,32 @@ void fn_80454490(char *p)
     }
 }
 
+extern int fn_803A8570();
+extern int fn_803A8488();
+extern void fn_80454080();
+int fn_8045465C(char *p, int x, unsigned int size)
+{
+    unsigned int b = *(unsigned int *)(p + 0x18);
+    unsigned int a = *(unsigned int *)(p + 0x14);
+    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
+        size = (a - b + 0x1f) & ~0x1f;
+    }
+    return fn_803A8570(p + 0x28, x, size, b, *(int *)(p + 0x68), a);
+}
+
+int fn_80454698(char *p, int x, int size, int c, int d)
+{
+    int b = *(int *)(p + 0x18);
+    int a = *(int *)(p + 0x14);
+    *(int *)(p + 0xc) = c;
+    *(int *)(p + 0x10) = d;
+    p[0x6c] = 1;
+    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
+        size = (a - b + 0x1f) & ~0x1f;
+    }
+    return fn_803A8488(p + 0x28, x, size, b, fn_804541D8, *(int *)(p + 0x68)) != 0;
+}
+
 void fn_80454718(char *obj)
 {
     fn_80454134(obj + 0x14);
