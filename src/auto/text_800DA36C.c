@@ -11,3 +11,11 @@ class Obj_800DA36C { public:
 };
 struct Arg_800DA36C { int a; short c; };
 
+extern "C" int fn_800DA36C(Obj_800DA36C* o, Arg_800DA36C* a) {
+    if (o->v6() == 0x2bc) {
+        if (a->a == o->f9ac)
+            a->c++;
+        return 1;
+    }
+    return 0;
+}
