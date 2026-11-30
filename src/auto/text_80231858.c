@@ -4,3 +4,9 @@
 int fn_80231858(int* p) {
     return p[1];
 }
+
+char *fn_80231860(char *p)
+{
+    return *(char **)(p + 4) + 0x20;
+}
+
