@@ -13,8 +13,10 @@ void fn_802B228C(unsigned char *self)
     int r = fn_80166CB8(fn_80166698(), 0x3b);
 
     if (r != 0) {
+        float f = lbl_8055D350;
+
         *self = 2;
-        fn_80164C74(r, 0, lbl_8055D350);
+        fn_80164C74(r, 0, f);
         fn_80164D88(r, 0, lbl_804821F8 + 0x471, 1, lbl_8055D36C);
     }
 }
