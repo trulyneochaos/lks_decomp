@@ -20,6 +20,10 @@ void fn_8016F77C(void* arg0, float val) {
     *(float*)((char*)arg0 + 0x85c) = val;
 }
 
+void fn_8016F784(void* arg0) {
+    *(unsigned char*)((char*)arg0 + 0x26) = 1;
+}
+
 int fn_8016F790(void)
 {
     return 2;
