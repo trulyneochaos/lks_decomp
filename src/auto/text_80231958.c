@@ -22,5 +22,7 @@ void fn_80231970(void** out, void* p, int idx) {
 
 unsigned short fn_802319AC(void* p) { return (*(unsigned short**)((char*)p + 8))[3]; }
 
+unsigned short fn_802319B8(void* p) { return (*(unsigned short**)((char*)p + 8))[4]; }
+
 unsigned short fn_802319C4(void* p) { return (*(unsigned short**)((char*)p + 8))[5]; }
 
