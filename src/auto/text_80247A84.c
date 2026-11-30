@@ -21,6 +21,11 @@ static inline int S_isValid(S *p)
     return r;
 }
 
+static inline void S_setState(short *o, int v)
+{
+    o[2] = v;
+}
+
 void fn_80247A84(int *out, const int *in)
 {
     out[1] = in[1];
@@ -40,7 +45,7 @@ int fn_80247AA0(S *p)
 void fn_80247AD8(S *p)
 {
     if (S_isValid(p)) {
-        p->obj[2] = -2;
+        p->obj[2] = 0xFFFE;
         p->obj = 0;
         p->ref = 0;
     }
@@ -94,21 +99,21 @@ void fn_80247C10(int *p, float *v)
     }
 }
 
-void fn_80247C78(int *p, int *v)
+void fn_80247C78(unsigned *p, unsigned *v)
 {
     int r = 0;
     int ok = 0;
-    char *o = (char *)p[2];
+    unsigned char *o = (unsigned char *)p[2];
     if (o != 0 && p[3] != 0) {
         ok = 1;
     }
-    if (ok && *(int *)p[3] == p[1]) {
+    if (ok && *(unsigned *)p[3] == p[1]) {
         r = 1;
     }
     if (r) {
-        int *d;
+        unsigned *d;
         o[0x78] |= 0x80;
-        d = (int *)(p[2] + 0x7c);
+        d = (unsigned *)(p[2] + 0x7c);
         d[0] = v[0];
         d[1] = v[1];
         d[2] = v[2];
@@ -129,7 +134,6 @@ void fn_80247D38(S *p)
 {
     int r = 0;
     int ok = 0;
-    char *o = (char *)p->obj;
     if (p->obj != 0 && p->ref != 0) {
         ok = 1;
     }
@@ -137,7 +141,7 @@ void fn_80247D38(S *p)
         r = 1;
     }
     if (r) {
-        fn_802457F8(o + 8);
+        fn_802457F8((char *)p->obj + 8);
     }
 }
 
@@ -145,7 +149,6 @@ void fn_80247D90(S *p, int v)
 {
     int r = 0;
     int ok = 0;
-    char *o = (char *)p->obj;
     if (p->obj != 0 && p->ref != 0) {
         ok = 1;
     }
@@ -153,7 +156,7 @@ void fn_80247D90(S *p, int v)
         r = 1;
     }
     if (r) {
-        ((struct { unsigned char pad[0x44]; unsigned char f0 : 1; unsigned char f1 : 7; } *)o)->f0 = v;
+        ((struct { unsigned char pad[0x44]; unsigned char f0 : 1; unsigned char f1 : 7; } *)p->obj)->f0 = v;
     }
 }
 
@@ -161,7 +164,6 @@ void fn_80247DEC(S *p, int v)
 {
     int r = 0;
     int ok = 0;
-    char *o = (char *)p->obj;
     if (p->obj != 0 && p->ref != 0) {
         ok = 1;
     }
@@ -169,7 +171,7 @@ void fn_80247DEC(S *p, int v)
         r = 1;
     }
     if (r) {
-        ((struct { unsigned char pad[0x44]; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } *)o)->f = v;
+        ((struct { unsigned char pad[0x44]; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } *)p->obj)->f = v;
     }
 }
 
@@ -177,7 +179,6 @@ void fn_80247E48(S *p, int v)
 {
     int r = 0;
     int ok = 0;
-    char *o = (char *)p->obj;
     if (p->obj != 0 && p->ref != 0) {
         ok = 1;
     }
@@ -185,7 +186,7 @@ void fn_80247E48(S *p, int v)
         r = 1;
     }
     if (r) {
-        ((struct { unsigned char pad[0x44]; unsigned char a : 3; unsigned char f : 1; unsigned char b : 4; } *)o)->f = v;
+        ((struct { unsigned char pad[0x44]; unsigned char a : 3; unsigned char f : 1; unsigned char b : 4; } *)p->obj)->f = v;
     }
 }
 
@@ -208,8 +209,9 @@ void fn_80247EA4(unsigned *p, char v)
 void *fn_802467D0(void *);
 void *fn_80247EF8(unsigned int *p)
 {
-    int b = 0;
-    int a = 0;
+    int a, b;
+    a = 0;
+    b = 0;
     if (p[2] != 0 && p[3] != 0)
         b = 1;
     if (b && *(unsigned int *)p[3] == p[1])
