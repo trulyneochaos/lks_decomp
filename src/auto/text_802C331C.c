@@ -9,3 +9,11 @@ public:
     char pad[0x15];
     unsigned char t;
 };
+
+extern "C" int fn_802C331C(V802C331C *o, int *cnt) {
+    if (o->t == 0x32 && o->v30() == 5) {
+        *cnt = *cnt + 1;
+        return 1;
+    }
+    return 0;
+}
