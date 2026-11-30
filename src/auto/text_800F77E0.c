@@ -6,5 +6,10 @@ int fn_800F77E0(unsigned char *self)
     return *(int *)(self + 0xd4);
 }
 
+int fn_800F77E8(unsigned char *self)
+{
+    return *(int *)(self + 0xd4) == 1;
+}
+
 void fn_800F77FC(void) {
 }
