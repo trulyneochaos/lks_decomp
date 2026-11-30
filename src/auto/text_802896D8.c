@@ -4,5 +4,5 @@ extern char lbl_8047CDB4[];
 extern void fn_8045BE3C(char *, int, char *, ...);
 extern int fn_80289F44(void *, void *);
 typedef struct S802896D8 {
-    int a; int pad4; int b; int pad0c; int pad10; int pad14; int c;
+    int a; int pad4; int b; int pad0c; int pad10; int c; int pad18;
 } S802896D8;
