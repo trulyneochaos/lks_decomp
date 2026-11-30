@@ -15,3 +15,9 @@ int fn_800A2254(char *p)
 {
     return *(int *)(p + 0x88);
 }
+
+void fn_800A225C(char *p)
+{
+    *(char *)(p + 0x98) = 0;
+}
+
