@@ -2,4 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_80079240(int p) { return *(unsigned char *)(p + 0x60) == 1; }
+
+int fn_80079254(char *p) {
+    return *(char *)(p + 0x190) == 0;
+}
+
 extern float lbl_80558A30;
