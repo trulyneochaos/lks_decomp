@@ -30,6 +30,11 @@ float fn_80231510(void* p)
     return *(float*)(*(char**)p + 0x24);
 }
 
+float fn_8023151C(char **p)
+{
+    return *(float *)(*p + 0x28);
+}
+
 unsigned short fn_80231534(char **p)
 {
     return *(unsigned short *)(*p + 0x54);
