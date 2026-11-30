@@ -9,3 +9,5 @@ void fn_800721C4(void)
 {
 }
 
+unsigned short fn_800721DC(char *p) { return *(unsigned short *)(p + 0xb2); }
+
