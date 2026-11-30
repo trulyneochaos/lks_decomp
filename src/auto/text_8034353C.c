@@ -15,4 +15,10 @@ void fn_803435A8(char *arg, const void *value)
 {
     fn_8004BDB4(arg + 0x70, value);
 }
+
+void fn_803435B0(void* self, float val)
+{
+    *(float*)((unsigned char*)self + 0x68) = val;
+}
+
 typedef struct { int words[8]; } Blob32;
