@@ -5,3 +5,9 @@ void fn_800D0AF4(int param_1)
 {
     *(unsigned char *)(param_1 + 0x18) = 10;
 }
+
+int fn_800D0B00(int param_1)
+{
+    return *(unsigned char *)(param_1 + 0x18) == 5;
+}
+
