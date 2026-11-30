@@ -28,6 +28,22 @@ void fn_80299F40(char *p, float v)
     }
 }
 
+void fn_80299F60(char *p, float x)
+{
+    float v;
+    if (x > lbl_8055D180) {
+        v = lbl_8055D180;
+    } else if (x < lbl_8055D184) {
+        v = lbl_8055D184;
+    } else {
+        v = x;
+    }
+    if (v != *(float *)(p + 0xb0)) {
+        *(float *)(p + 0xb0) = v;
+        *(unsigned char *)(p + 0xa2) |= 0x20;
+    }
+}
+
 void fn_80299FA4(char *p, int v) {
     if (v > 0x7f) v = 0x7f;
     else v = v & ~(v >> 31);
