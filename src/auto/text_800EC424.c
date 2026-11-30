@@ -7,6 +7,8 @@ void fn_800EC424(char *p) {
     *(int *)(p + 0x18) = *(int *)(p + 0x18) + 1;
 }
 
+int fn_800EC45C(char *p) { return *(unsigned short *)(p + 0x276) != 0; }
+
 void fn_800EC470(void *self, void *arg) {
     *(void **)((char *)self + 0x24) = arg;
 }
