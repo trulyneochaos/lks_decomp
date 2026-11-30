@@ -24,3 +24,12 @@ struct Search800CE970 {
     unsigned char flag;
 };
 
+#pragma cplusplus on
+extern "C" int fn_800CE970(Dispatch800CE970* obj, Search800CE970* search)
+{
+    if (obj->GetType() == 0x71 && search->id == obj->id) {
+        search->flag = 1;
+    }
+    return 0;
+}
+#pragma cplusplus reset
