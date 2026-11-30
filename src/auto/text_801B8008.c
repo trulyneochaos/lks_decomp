@@ -4,14 +4,16 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
-extern int lbl_804A55A8;
+extern char lbl_804A55A8[];
 void fn_801B7D34(void *p);
 void fn_800724AC(void *p);
 char *fn_801B8008(char *self)
 {
-    *(void **)(self + 0x18) = &lbl_804A55A8;
+    void *tbl = lbl_804A55A8;
+
+    *(void **)(self + 0x18) = tbl;
     fn_801B7D34(self + 0x18);
-    *(void **)(self + 0x20) = &lbl_804A55A8;
+    *(void **)(self + 0x20) = tbl;
     fn_801B7D34(self + 0x20);
     *(char *)(self + 0x2c) = 0;
     *(char *)(self + 0x2d) = 0;
