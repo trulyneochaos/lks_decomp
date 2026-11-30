@@ -19,7 +19,7 @@ void *fn_80137BB0(void *self)
     }
     return p;
 }
-#pragma optimize_for_size reset
+#pragma global_optimizer off
 void fn_80137BDC(int *dst, char *src, char mode)
 {
     if (src == 0) {
@@ -34,4 +34,4 @@ void fn_80137BDC(int *dst, char *src, char mode)
         break;
     }
 }
-
+#pragma global_optimizer reset
