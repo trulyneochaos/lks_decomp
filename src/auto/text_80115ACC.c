@@ -34,3 +34,8 @@ float fn_80115AE8(Unk8004B4C4 *self)
     return *(float *)((char *)self + 0x358);
 }
 
+void fn_80115AF0(Unk8004B4C4 *self)
+{
+    *(unsigned char *)((char *)self + 0x35c) = 1;
+}
+
