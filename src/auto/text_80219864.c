@@ -18,3 +18,18 @@ public:
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+
+#pragma cplusplus on
+extern "C" void* fn_80219864(Object80219864* p, int flag)
+{
+    if (p != 0) {
+        *(char**)p = lbl_804A7078;
+        p->slot10();
+        dtor_80168D18((char*)p + 0x80, -1);
+        dtor_8029EDD0(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
