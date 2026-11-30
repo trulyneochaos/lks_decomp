@@ -1,2 +1,21 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern char lbl_80497F78[];
+extern char lbl_80497F58[];
+extern char lbl_80554F0C;
+extern char lbl_805550C0;
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+int fn_8007C78C(int p)
+{
+    int base;
+    int off;
+
+    if (*(int *)(p + 0) == 0)
+        fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, &lbl_80554F0C, &lbl_805550C0);
+    base = *(int *)(p + 0);
+    off = *(int *)(base + 0x3c);
+    if (off != 0)
+        return base + off;
+    return 0;
+}
