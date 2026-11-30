@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct B12 { unsigned w[12]; } B12;
 typedef struct S { unsigned a; unsigned id; short *obj; unsigned *ref; } S;
 
 static inline int S_hasRef(S *p)
