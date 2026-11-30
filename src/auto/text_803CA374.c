@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void *memchr(const void *s, int c, unsigned long n) {
-    const unsigned char *p = (const unsigned char *)s - 1;
     unsigned char ch = (unsigned char)c;
+    const unsigned char *p = (const unsigned char *)s - 1;
     n++;
     while (--n) {
         if (*++p == ch) return (void *)p;
