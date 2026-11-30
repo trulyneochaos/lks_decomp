@@ -40,15 +40,63 @@ void fn_80051658(void)
 {
 }
 
-void *fn_8005166C(char *p)
+#pragma cplusplus on
+
+class Object8005166C {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14();
+    virtual void slot18();
+    virtual void slot1C();
+    virtual void slot20();
+    virtual void slot24();
+    virtual void slot28();
+    virtual void slot2C();
+    virtual void slot30();
+    virtual void slot34();
+    virtual void slot38();
+    virtual void slot3C();
+    virtual void slot40();
+    virtual void slot44();
+    virtual void slot48();
+    virtual void slot4C();
+    virtual void slot50();
+    virtual void slot54();
+    virtual void slot58();
+    virtual void slot5C();
+    virtual void slot60();
+    virtual void slot64();
+    virtual void slot68();
+    virtual void slot6C();
+    virtual void slot70();
+    virtual void slot74();
+    virtual void slot78();
+    virtual void slot7C();
+    virtual void slot80();
+    virtual void slot84();
+    virtual void slot88();
+    virtual void slot8C();
+    virtual void slot90();
+    virtual void slot94();
+    virtual void slot98();
+    virtual void slot9C();
+    virtual void slotA0();
+    virtual void slotA4();
+};
+
+extern "C" void fn_8005166C(char *p)
 {
-    return (*(void *(**)(void *))(*(unsigned int *)(p + 0x18) + 0xa4))((void *)(p + 0x18));
+    ((Object8005166C *)(p + 0x18))->slotA4();
 }
 
-void *fn_8005167C(char *p)
+extern "C" void fn_8005167C(char *p)
 {
-    return (*(void *(**)(void *))(*(unsigned int *)(p + 0x18) + 0xa0))((void *)(p + 0x18));
+    ((Object8005166C *)(p + 0x18))->slotA0();
 }
+
+#pragma cplusplus reset
 
 int fn_8004DB88(void *, int);
 void fn_8004BDB4(void *, void *);
