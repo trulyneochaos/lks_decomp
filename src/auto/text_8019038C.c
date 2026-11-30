@@ -15,10 +15,10 @@ void fn_8019038C(S8019038C *p, int param_2)
     p->b = 0;
 }
 
-void fn_801903A4(int param_1, int param_2) {
-    int zero = 0;
-    *(int *)(param_1 + 0x1430) = 2;
-    *(int *)(param_1 + 0x1438) = param_2;
-    *(int *)(param_1 + 0x1434) = zero;
+void fn_801903A4(S8019038C *p, int param_2)
+{
+    p->a = 2;
+    p->c = param_2;
+    p->b = 0;
 }
 
