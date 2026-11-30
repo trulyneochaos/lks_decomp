@@ -1,7 +1,7 @@
 typedef struct {
     short unk_0x0;
     short unk_0x2;
-    short unk_0x4;
+    unsigned short unk_0x4;
     int unk_0x8;
     unsigned char unk_0xc[0x4c];
     int unk_0x58;
