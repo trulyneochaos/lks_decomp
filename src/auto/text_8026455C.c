@@ -4,3 +4,8 @@
 void fn_8026455C(char *self, int v) {
     *(int *)(self + 0xad4) = v;
 }
+
+int fn_80264564(char *self) {
+    return *(int *)(self + 0xad4);
+}
+
