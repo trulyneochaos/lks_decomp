@@ -75,6 +75,7 @@ void fn_8014DCD4(char *self)
     fn_8014CE04(*(char **)(self + 0xe8));
 }
 
+#pragma optimize_for_size on
 int fn_8014DD6C(char *self, int id)
 {
     short *p = (short *)(*(char **)(self + 0xe8) + 0x130);
@@ -85,11 +86,11 @@ int fn_8014DD6C(char *self, int id)
     }
     return -1;
 }
-
 int fn_8014DDA0(char *self, int id)
 {
-    if (*(short *)(*(char **)(self + 0xe8) + 0x15a) != id) return -1;
-    return 7;
+    int r = -1;
+    if (*(short *)(*(char **)(self + 0xe8) + 0x15a) == id) r = 7;
+    return r;
 }
 
 int fn_8014DDBC(char *self, int id)
