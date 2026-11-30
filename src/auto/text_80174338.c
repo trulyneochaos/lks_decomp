@@ -13,3 +13,9 @@ void fn_8017433C(void)
     fn_801E80A8();
 }
 
+extern void fn_801E81A8(void);
+void fn_80174340(void)
+{
+    fn_801E81A8();
+}
+
