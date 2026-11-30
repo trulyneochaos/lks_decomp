@@ -18,3 +18,14 @@ extern char lbl_804D8578[];
 extern void fn_80079C94(void *, int);
 extern void fn_80419964(int);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800643CC(void)
+{
+    lbl_804D6D58[*(int *)(lbl_804D6D8C + 0x6c)]->v1C(4);
+    fn_80079C94(lbl_804D8578, 0);
+    fn_80079C94(lbl_804D8578, 1);
+    fn_80419964(2);
+    fn_80419964(3);
+}
+#pragma cplusplus reset
