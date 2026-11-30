@@ -4,6 +4,17 @@
 void __dl__FPv(void *);
 extern const float lbl_80558AE0;
 extern const float lbl_80558AE4;
+
+typedef struct {
+    float unk00;
+    float unk04;
+    float unk08;
+    float unk0C;
+    float unk10;
+    int unk14;
+    unsigned char unk18;
+} unkStruct_84824;
+
 void *fn_80084824(void *p, int f)
 {
     if (p != 0) {
@@ -18,12 +29,3 @@ void *fn_80084824(void *p, int f)
     if (f > 0) __dl__FPv(p);
     return p;
 }
-typedef struct {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-    float unk10;
-    int unk14;
-    unsigned char unk18;
-} unkStruct_84824;
