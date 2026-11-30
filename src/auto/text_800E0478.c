@@ -7,6 +7,8 @@ int fn_800E0480(void) {
     return 0x84;
 }
 
+int fn_800E0488(void) { return 0x2cc; }
+
 int fn_800E04A0(void) {
     return 0x2d1;
 }
