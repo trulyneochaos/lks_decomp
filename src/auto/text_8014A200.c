@@ -20,6 +20,9 @@ int fn_8014A230(void* p, unsigned int i)
     return *(short*)((char*)p + (i & 0xffff) * 2 + 0x3a4);
 }
 
+void fn_80150BDC(char *p, int v);
+void fn_8014A288(char *p, short v) { fn_80150BDC(p + 0x5c, v); }
+
 void fn_8014A294(void* p) { fn_80150D10((char*)p + 0x5c); }
 
 void fn_80150DF0(void* p);
