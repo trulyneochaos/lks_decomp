@@ -19,6 +19,7 @@ int __register_fragment(void *exception, char *TOC) {
     return -1;
 }
 
+#pragma global_optimizer off
 void __unregister_fragment(int fragmentID) {
     ProcessInfo *f;
     if (fragmentID >= 0 && fragmentID < 1) {
@@ -28,3 +29,4 @@ void __unregister_fragment(int fragmentID) {
         f->active = 0;
     }
 }
+#pragma global_optimizer reset
