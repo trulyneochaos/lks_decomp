@@ -9,6 +9,10 @@ int fn_8020E4B0(char *a, char *b) {
     return x == y ? 0 : 1;
 }
 
+void fn_8020E4DC(unsigned short *p) {
+    fn_803CCC84(*(void **)(p + 2), *p, 0x20, fn_8020E4B0);
+}
+
 int fn_8020E4F8(char *p) {
     char *q = *(char **)(p + 4);
     if (q == 0) return -1;
