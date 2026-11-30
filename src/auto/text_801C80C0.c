@@ -42,7 +42,7 @@ extern "C" void fn_801C8154(char *p, char *s, unsigned int i)
     if (s != 0) {
         strcpy(p + i * 0x40 + 0xf4, s);
     } else {
-        strcpy(p + i * 0x40 + 0xf4, "");
+        strcpy(p + i * 0x40 + 0xf4, &lbl_8047291C[0x11]);
     }
 }
 
@@ -52,7 +52,7 @@ extern "C" void fn_801C8194(char *p, char *s, unsigned int i)
     if (s != 0) {
         strcpy(p + i * 0x40 + 0x4b4, s);
     } else {
-        strcpy(p + i * 0x40 + 0x4b4, "");
+        strcpy(p + 0x4b4 + i * 0x40, lbl_8047291C + 0x11);
     }
 }
 
