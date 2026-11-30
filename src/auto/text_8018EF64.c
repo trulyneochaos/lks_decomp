@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned int lbl_804A4758[];
+void fn_8018F070(int *p)
+{
+    p[2] = -1;
+    p[3] = 0;
+}
+
 void fn_8018F084(char *self)
 {
     *(unsigned int *)(self + 0x4) = 0;
