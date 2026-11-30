@@ -22,5 +22,14 @@ public:
 };
 
 extern CPackInfo::PackHeaderAccess fn_8015E1B0(CPackInfo::PackHeaderAccess* a,
-                                               CPackInfo::PackHeaderAccess* b,
+                                               CPackInfo::PackHeaderAccess b,
                                                char** name);
+
+extern "C" CPackInfo::PackHeaderAccess fn_8015E138(CPackInfo* info, char* name)
+{
+    char* n = name;
+    CPackInfo::PackHeaderAccess header;
+
+    CPackInfo::SetPackHeader(&header, info);
+    return fn_8015E1B0(&header, CPackInfo::PackHeaderAccess(), &n);
+}
