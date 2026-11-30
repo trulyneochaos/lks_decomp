@@ -35,3 +35,13 @@ int fn_802A5548(void)
     return 0x4;
 }
 
+extern char lbl_804AB3F8[];
+void fn_802A5558(unsigned char *p)
+{
+    *(int *)(p + 0x10) = 0;
+    *(char **)p = lbl_804AB3F8;
+    *(int *)(p + 0x14) = 0;
+    *(int *)(p + 8) = 0;
+    *(int *)(p + 4) = 0;
+}
+
