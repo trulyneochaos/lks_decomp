@@ -17,3 +17,8 @@ extern "C" int fn_800DF4E8(short, float, float, int);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_80111EF0(Obj *self, float a, float b, int c)
+{
+    self->unk_3e0 = fn_800DF4E8(self->v200(), a, b, c);
+}
