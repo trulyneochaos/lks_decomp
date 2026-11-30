@@ -45,6 +45,16 @@ void fn_80113C78(void *self)
     }
 }
 
+extern float fn_8007BA5C(void *);
+float fn_80113C8C(void *self)
+{
+    void *object = *(void **)((char *)self + 0x540);
+    if (object != 0) {
+        return fn_8007BA5C(object);
+    }
+    return 0.0f;
+}
+
 int fn_8007F794(void *);
 int fn_80113D04(char *p)
 {
