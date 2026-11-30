@@ -5,3 +5,8 @@ int fn_800D7050(void)
 {
     return 0x89;
 }
+
+int fn_800D7058(void) {
+    return 0x67;
+}
+
