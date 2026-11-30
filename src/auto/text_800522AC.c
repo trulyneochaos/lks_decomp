@@ -3,7 +3,7 @@
 
 void fn_800522AC(void *p, unsigned int v)
 {
-    if (v > 0x40) {
+    if (v >= 0x41) {
         v = 0x41;
     }
     *(short *)((char *)p + 0x3a10) = (short)v;
