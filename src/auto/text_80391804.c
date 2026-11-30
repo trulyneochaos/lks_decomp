@@ -6,3 +6,10 @@ char *fn_80391804(int param_1, const char *param_2)
 {
     return strcpy((char *)(param_1 + 10), param_2);
 }
+
+extern char *strcpy(char *, const char *);
+void fn_8039180C(char *self, const char *src)
+{
+    strcpy(self + 0x2a, src);
+}
+
