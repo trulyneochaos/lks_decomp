@@ -6,4 +6,6 @@ int fn_8011F3FC(char *p) { return *(void **)(p + 0x644) != 0; }
 
 void fn_8011F410(char *p, void *v) { *(void **)(p + 0x644) = v; *(int *)(p + 0x648) = 0; }
 
+void fn_8011F420(char *p) { void *o = *(void **)(p + 0x644); if (o != 0) fn_8034200C(o); }
+
 void *fn_8011F434(char *p) { return *(void **)(p + 0x644); }
