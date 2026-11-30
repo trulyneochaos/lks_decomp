@@ -14,7 +14,7 @@ void fn_80099DD4(char* self, float value) {
         *(float*)(self + 0x50) = lbl_805552E4;
     } else {
         *(float*)(self + 0x4c) = value;
-        *(float*)(self + 0x50) = value;
+        *(float*)(self + 0x50) = (double)value;
     }
 }
 
