@@ -10,3 +10,9 @@ void fn_801B3650(void* self, float x, float y)
 void fn_801B365C(unsigned int *object, unsigned int value) {
     object[4] = value;
 }
+
+void fn_801B3664(char *obj, int v) {
+    *(int *)(obj + 8) = v;
+    *(int *)(obj + 0xc) = 1;
+}
+
