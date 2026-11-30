@@ -4,3 +4,8 @@
 void fn_80122974(char *p) {
     *(unsigned short *)(p + 0x16c) &= 0xfffc;
 }
+
+int fn_80122984(char *p) {
+    return (*(unsigned short *)(p + 0x16c) & 3) != 0;
+}
+
