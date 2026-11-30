@@ -11,3 +11,5 @@ void fn_801B40CC(char* p)
     *(char*)(p + 0x18) = 1;
 }
 
+void fn_801B40D8(char *p) { p[0x18] = 0; }
+
