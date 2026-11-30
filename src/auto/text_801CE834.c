@@ -1,5 +1,3 @@
-#pragma cplusplus on
-
 typedef struct {
     unsigned int unk_0x0;
     unsigned int unk_0x4;
@@ -11,13 +9,6 @@ typedef struct {
     HandleTarget *target;
 } WordPair;
 
-class Handle801CE834 {
-public:
-    ~Handle801CE834() {}
-    void *vt;
-    WordPair pair;
-};
-
 extern void *lbl_804985F4[];
 extern unsigned char *lbl_8055797C[2];
 extern void fn_80372514(WordPair *, const WordPair *);
@@ -28,9 +19,9 @@ extern void fn_801CBA98(unsigned char *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern "C" int fn_801CE834(void)
+int fn_801CE834(void)
 {
-    Handle801CE834 s;
+    struct { void *vt; WordPair pair; } s;
 
     s.vt = lbl_804985F4;
     fn_80372514(&s.pair, (const WordPair *)(lbl_8055797C[1] + 0x160));
