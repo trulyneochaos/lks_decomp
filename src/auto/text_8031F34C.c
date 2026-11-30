@@ -7,6 +7,21 @@ float fn_8031F34C(void* self)
     return -*(float*)((unsigned char*)self + 0x98);
 }
 
+#pragma cplusplus on
+class Obj8031F384 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual int v6(int a, int b);
+    int pad[0x26];
+    int data[12];
+};
+#pragma cplusplus reset
+
 float fn_8031F358(void* self)
 {
     return *(float*)((unsigned char*)self + 0x98);
