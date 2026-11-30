@@ -34,3 +34,8 @@ int fn_8014DC94(char *p)
     return *(short *)(p + 0xc2);
 }
 
+char *fn_8014DCC8(char *p)
+{
+    return *(char **)(p + 0xe8) + 0x130;
+}
+
