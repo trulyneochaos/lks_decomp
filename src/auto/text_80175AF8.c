@@ -45,3 +45,14 @@ extern "C" short fn_8016FEB0();
 extern "C" void* fn_80186BE4();
 extern "C" CUnk80175AF8* fn_801870AC(void*, short);
 extern "C" void fn_8016F998(void*);
+
+extern "C" int fn_80175AF8(char* self, int arg)
+{
+    if (arg != 2) return 0;
+    short s = fn_8016FEB0();
+    CUnk80175AF8* o = fn_801870AC(fn_80186BE4(), s);
+    if (o == 0) return 0;
+    fn_8016F998(self + 8);
+    o->v88();
+    return 1;
+}
