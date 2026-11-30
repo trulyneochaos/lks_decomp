@@ -7,3 +7,11 @@ void fn_80115534(void *self)
 {
     fn_80263FF8(self, 0x1a);
 }
+
+int fn_8011553C(char *self)
+{
+    if (*(int *)(self + 0x5ec) != 0)
+        return fn_80231460(self + 0x5ec);
+    return 0xffff;
+}
+
