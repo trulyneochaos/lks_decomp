@@ -7,6 +7,11 @@ unsigned char fn_80264E24(char *self)
     return *(unsigned char *)(self + 0x6b8);
 }
 
+unsigned char fn_80264E2C(char *self)
+{
+    return *(unsigned char *)(self + 0x6ba);
+}
+
 void fn_80264E44(void* p) {
     fn_802312A8((char*)p + 0x360);
 }
