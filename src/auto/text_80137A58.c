@@ -27,3 +27,9 @@ void fn_80137B18(void* a, short* b) {
     fn_80135E94(a, *b, 0x1b);
 }
 
+extern void fn_80135E94();
+void fn_80137B24(int a, short *b)
+{
+    fn_80135E94(a, (int)*b, 0x1c);
+}
+
