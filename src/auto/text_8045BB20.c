@@ -15,3 +15,9 @@ extern void *lbl_805585DC;
 extern void fn_8006FCF4(int, va_list);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
+
+void fn_8045BB20(int a, int b, ...)
+{
+    va_list ap;
+    va_start(ap, b);
+}
