@@ -10,9 +10,4 @@ char *fn_802332D4(char *p, int n) {
     if (i < 0 || i >= 0x28) return 0;
     return p + i * 0x160 + 0x11c;
 }
-typedef struct { char d[0x160]; } Ent;
-typedef struct { char pad[0x11c]; Ent e[0x28]; unsigned short cur; } Tbl;
-static inline Ent *getEnt(Tbl *t, int i) {
-    if (i < 0 || i >= 0x28) return 0;
-    return &t->e[i];
-}
+
