@@ -24,10 +24,12 @@ int fn_802A5B94(char *p, int a, int b) {
 }
 
 int fn_802A5C04(char *p, int i) {
-    if (*(unsigned int *)(*(char **)(p + 4) + i * 0x24 + 8) != 3) {
-        return -1;
+    char *base = *(char **)(p + 4);
+    int r = -1;
+    if (*(unsigned int *)(base + i * 0x24 + 8) == 3) {
+        r = i;
     }
-    return i;
+    return r;
 }
 
 void fn_802A5C28(char *p, unsigned int n) {
