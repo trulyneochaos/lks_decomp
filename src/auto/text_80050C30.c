@@ -63,20 +63,15 @@ typedef struct {
     int c;
 } S80050C30;
 
-extern "C" void fn_80050034(void *self, int *values);
+extern "C" void fn_80050034(void *self, S80050C30 values);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" int fn_80050C30(char *self, int *src)
 {
-    int local[3];
-
     ((Object80050C30 *)self)->slotC0(lbl_8055AA38);
-    local[0] = src[0];
-    local[1] = src[1];
-    local[2] = src[2];
-    fn_80050034(self, local);
+    ((void (*)(void *, S80050C30))fn_80050034)(self, *(S80050C30 *)src);
     return 1;
 }
 #pragma cplusplus reset
