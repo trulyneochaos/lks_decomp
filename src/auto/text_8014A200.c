@@ -8,6 +8,12 @@ short fn_8014A208(void* p) { return *(short*)((char*)p + 0x38e); }
 
 short fn_8014A210(void* p) { return *(short*)((char*)p + 0x390); }
 
+void fn_8014A218(void* p, unsigned int i, short v)
+{
+    if (i >= 2) return;
+    *(short*)((char*)p + (i & 0xffff) * 2 + 0x3a4) = v;
+}
+
 void fn_8014A294(void* p) { fn_80150D10((char*)p + 0x5c); }
 
 void fn_80150DF0(void* p);
