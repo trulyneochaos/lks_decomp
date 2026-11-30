@@ -15,3 +15,9 @@ void fn_8011343C(char *p)
 {
     *(unsigned char *)(p + 0x2cf) = 1;
 }
+
+void fn_80113448(char *p)
+{
+    *(unsigned char *)(p + 0x2cf) = 0;
+}
+
