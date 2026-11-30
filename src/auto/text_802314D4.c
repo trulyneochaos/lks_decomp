@@ -45,6 +45,10 @@ unsigned char fn_802315AC(char **p)
     return (*p)[0x58];
 }
 
+unsigned char fn_80231630(int* p) {
+    return *(unsigned char*)(*p + 0x5a);
+}
+
 void fn_8023163C(int *p)
 {
   *p = 0;
