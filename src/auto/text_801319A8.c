@@ -11,18 +11,20 @@ int fn_801319A8(int unused, char *a, char *b)
     }
     return 1;
 }
-char *fn_80131A44(unsigned char c, char *p)
+char *fn_80131A44(int c, char *p)
 {
     while (c != 0xa) {
-        p += 1 + (c >> 7);
-        c = *p;
+        p = p + (1 + ((c >> 7) & 1));
+        c = *(unsigned char *)p;
     }
     return p + 1;
 }
-
+#pragma optimize_for_size reset
 void fn_80131CA0(void)
 {
 }
+
+void fn_80131CA4(void) {}
 
 void fn_80131CA8(int *value)
 {
