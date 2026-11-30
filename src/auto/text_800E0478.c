@@ -11,6 +11,8 @@ int fn_800E0488(void) { return 0x2cc; }
 
 int fn_800E0490(void) { return 0x2d3; }
 
+int fn_800E0498(void) { return 0x2ca; }
+
 int fn_800E04A0(void) {
     return 0x2d1;
 }
