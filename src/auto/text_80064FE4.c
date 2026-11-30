@@ -44,6 +44,14 @@ void fn_80065038(unsigned char* self)
     fn_80084AA8(self + 0x90);
 }
 
+extern float lbl_8055885C;
+extern float fn_80084890(void*, float);
+extern char lbl_80497738[];
+float fn_80065040(unsigned char* self)
+{
+    return fn_80084890(self + 0x90, lbl_8055885C);
+}
+
 extern void fn_8008495C(void*);
 void fn_8006504C(unsigned char* self)
 {
