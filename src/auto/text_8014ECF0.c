@@ -11,8 +11,9 @@ int fn_8014ED18(unsigned int x) {
     if (x >= 0x27 && x <= 0x2a) return 1;
     return 0;
 }
+#pragma global_optimizer off
 int fn_8014ED38(unsigned int x) {
     if (x >= 7 && x <= 13) return 1;
     return 0;
 }
-
+#pragma global_optimizer reset
