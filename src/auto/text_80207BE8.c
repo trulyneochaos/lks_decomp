@@ -11,12 +11,21 @@ int fn_80207BE8(char *self)
 #pragma global_optimizer off
 int fn_80207BF8(char *self)
 {
-    char *p = *(char **)(self + 8);
-    unsigned char b = p[5];
+    unsigned char *p = *(unsigned char **)(self + 8);
+    int mode = p[5];
+    int ok;
 
-    if (b == 1)
+    if (p[5] == 1)
         return (int)(p + 0x40);
-    if (b < 0xd && b > 6)
+    switch (mode) {
+    case 7: case 8: case 9: case 10: case 11: case 12:
+        ok = 1;
+        break;
+    default:
+        ok = 0;
+        break;
+    }
+    if (ok)
         return *(int *)(p + 0x4c);
     return 0;
 }
