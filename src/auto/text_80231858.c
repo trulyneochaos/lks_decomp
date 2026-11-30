@@ -40,6 +40,15 @@ char *fn_8023189C(char *p, int i)
     return *(char **)(lbl_80557A30 + 0xcc) + (*(unsigned short *)(e + 0x48) + i) * 0x28;
 }
 
+int fn_802318BC(char *p)
+{
+    char *e = *(char **)(p + 4);
+    if (e != 0) {
+        return *(unsigned short *)(e + 0x40);
+    }
+    return -1;
+}
+
 char *fn_802318D8(char *p) {
     return *(char **)(p + 4) + 0x58;
 }
