@@ -5,3 +5,6 @@ void fn_80050C20(char *obj, float f)
 {
     *(float *)(obj + 0x3c0) = f;
 }
+
+float fn_80050C28(char *p) { return *(float *)(p + 0x3c0); }
+
