@@ -30,6 +30,7 @@ void fn_80454204(int a, char *b)
 
 char *fn_8045422C(char *p, int a)
 {
+    int ok;
     p[0x6c] = 0;
     *(char **)p = lbl_804D6860;
     *(int *)(p + 0x14) = 0;
@@ -45,9 +46,12 @@ char *fn_8045422C(char *p, int a)
     p[0x24] = 0;
     *(int *)(p + 0x20) = 0;
     *(char **)(p + 0x64) = p;
-    if (fn_803A7F90(a, p + 0x28) != 0) {
-        *(int *)(p + 0x14) = *(int *)(p + 0x5c);
-        fn_80454134(p + 0x14, 0, 0);
+    ok = fn_803A7F90(a, p + 0x28);
+    if (ok) {
+        char *q = p + 0x14;
+        int v = *(int *)(p + 0x5c);
+        *(int *)q = v;
+        fn_80454134(q, 0, 0);
         p[0x6d] = 1;
         p[0x6e] = 1;
         p[4] = 1;
@@ -59,9 +63,9 @@ extern void fn_803A82A4(char *);
 extern unsigned int fn_803AC988(char *, void (*)(int, char *));
 void fn_80454490(char *p)
 {
-    if (p[0x6e] != 0 && p[4] != 0) {
+    if (*(unsigned char *)(p + 0x6e) != 0 && *(unsigned char *)(p + 4) != 0) {
         fn_803A82A4(p + 0x28);
-        p[4] = 0;
+        *(unsigned char *)(p + 4) = 0;
     }
 }
 
