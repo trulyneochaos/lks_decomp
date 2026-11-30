@@ -21,6 +21,15 @@ int fn_802ED91C(float* self)
     return lbl_8055E1D4 == self[1];
 }
 
+int fn_802ED934(float* self)
+{
+    if (lbl_8055E1D4 == self[1]) {
+        self[1] = self[0];
+        return 1;
+    }
+    return 0;
+}
+
 int fn_802ED95C(float *p, float x)
 {
     float lo = p[0] - p[1];
