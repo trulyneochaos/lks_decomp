@@ -6,6 +6,11 @@ int fn_800A2234(char *p, unsigned int mask)
     return (*(unsigned int *)(p + 0x8c) & mask) != 0;
 }
 
+int fn_800A224C(char *p)
+{
+    return *(int *)(p + 0x84);
+}
+
 int fn_800A2254(char *p)
 {
     return *(int *)(p + 0x88);
