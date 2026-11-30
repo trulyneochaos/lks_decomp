@@ -32,9 +32,8 @@ int fn_8014DFB8(char *p) {
 
 int fn_8014DFF4(void *self)
 {
-    short g = lbl_8055AA38;
-    short v = *(short *)(*(char **)((char *)self + 0xe8) + 0x15a);
-    return g > v;
+    char *obj = *(char **)((char *)self + 0xe8);
+    return *(short *)(obj + 0x15a) < lbl_8055AA38;
 }
 
 int fn_8014E018(char *p) { char *q = *(char **)(p + 0xe8); return lbl_8055AA38 < *(short *)(q + 0x160); }
