@@ -5,3 +5,5 @@ void fn_8004C308(char *p) { *(unsigned *)(p + 0x348) |= 0xf00000; }
 
 void fn_8004C318(char *p) { *(unsigned int *)(p + 0x348) &= 0xff0fffff; }
 
+void fn_8004C328(char *p) { *(unsigned *)(p + 0x348) |= 0x100000; }
+
