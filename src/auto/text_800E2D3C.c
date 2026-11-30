@@ -18,3 +18,12 @@ public:
     virtual void s41(); virtual void s42();
 };
 extern "C" VT800E2D3C *fn_8007E62C(void *);
+
+extern "C" void fn_800E2D3C(VS800E2D3C *self)
+{
+    VT800E2D3C *o = fn_8007E62C(self);
+    if (o) {
+        self->s42();
+        o->a1(2, 0, 0);
+    }
+}
