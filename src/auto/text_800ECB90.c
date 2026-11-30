@@ -20,9 +20,9 @@ void fn_800ECBAC(char *p, unsigned short f)
     *(unsigned short *)(p + 0x218) |= f;
 }
 
-void fn_800ECBBC(char *p, unsigned short f)
+void fn_800ECBBC(char *p, unsigned int f)
 {
-    *(unsigned short *)(p + 0x218) &= ~f;
+    *(unsigned short *)(p + 0x218) = *(unsigned short *)(p + 0x218) & ~f;
 }
 
 int fn_800ECBCC(char *p, unsigned int f) {
