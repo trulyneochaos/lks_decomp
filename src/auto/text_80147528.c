@@ -22,3 +22,15 @@ extern "C" void *fn_8014A978();
 extern "C" void fn_8014E8E0(void *, short);
 extern "C" void fn_8014B214(void *, short);
 extern void *lbl_80557800;
+
+extern "C" void fn_80147528(Cls80147528 *p)
+{
+    void *g;
+    int v;
+    fn_800651A8();
+    fn_8020A620();
+    g = lbl_80557800;
+    fn_8014E8E0(g, p->o->v8());
+    v = p->o->v2();
+    fn_8014B214(fn_8014A978(), v);
+}
