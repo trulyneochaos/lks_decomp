@@ -22,16 +22,14 @@ extern "C" void fn_80447EA4(VObj *o);
 extern "C" int fn_80445E74(char *p, int a)
 {
     int r = fn_80443AB0(p);
-    if (r == 0) {
-        int off, i;
-        for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
-            VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
-            r = o->v6(a);
-            if (r != 0) return r;
-        }
-        r = 0;
+    int off, i;
+    if (r != 0) return r;
+    for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
+        VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
+        r = o->v6(a);
+        if (r != 0) return r;
     }
-    return r;
+    return 0;
 }
 
 extern "C" void fn_80445F18(char *p, int a, int b, int c)
