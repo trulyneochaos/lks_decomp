@@ -3,6 +3,12 @@
 
 extern float lbl_8055CB7C;
 extern void fn_800ECE24(void *a, void *b, float x, float y);
+typedef struct {
+    float x;
+    float y;
+    float z;
+} Vec3;
+
 void fn_802637B8(void *self, void *a, float *v, float x, float y)
 {
     *(float *)((char *)self + 0x3c8) = v[0];
