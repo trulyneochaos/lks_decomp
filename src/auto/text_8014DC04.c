@@ -26,3 +26,8 @@ char *fn_8014DC18(char *p, int id)
     return 0;
 }
 
+int fn_8014DC94(char *p)
+{
+    return *(short *)(p + 0xc2);
+}
+
