@@ -11,14 +11,14 @@ public:
 
 extern "C" int fn_8007C0BC(void *p);
 extern "C" void fn_80072A80(void *p);
-extern "C" void fn_80156FA4(void *p);
-extern "C" void fn_800DA5F0(char *self) {
+extern "C" int fn_80156FA4(void *p);
+extern "C" void fn_800DA5F0(unsigned char *self) {
     if (fn_8007C0BC(self + 0x24) != 0) {
         ((Obj *)(self + 0x24))->v2(0);
     }
     if (*(int *)(self + 0x164) != 0) {
         fn_80072A80(self + 0x15c);
     }
-    self[0x18] = -1;
-    fn_80156FA4(self);
+    *(unsigned char *)(self + 0x18) = 0xff;
+    fn_80156FA4((void *)self);
 }
