@@ -3,12 +3,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_801C07D4(int param_1) {
-    int n = 0x200;
-    int i = 0;
-    do {
+    int i;
+    for (i = 0; i < 0x200; i++) {
         *(unsigned char *)(param_1 + 0x60 + i) = 0;
-        i++;
-    } while (--n);
+    }
 }
 
 void fn_801C07F8(int unused, unsigned char *p) {
