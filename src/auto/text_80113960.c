@@ -17,3 +17,12 @@ public:
     virtual void v30();
     virtual int v34();
 };
+
+extern "C" int fn_80113960(Disp_80113960* self, int a, int b)
+{
+    if (self->v34() != 0) {
+        Disp_80113960* o = *(Disp_80113960**)((char*)self + 0x540);
+        return o->v20(a, b);
+    }
+    return 0;
+}
