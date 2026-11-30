@@ -68,3 +68,7 @@ short fn_80149A74(void* p) {
     return *(short*)((char*)p + 0x50);
 }
 
+short fn_80149A7C(void* p) {
+    return *(int*)((char*)p + 0x58);
+}
+
