@@ -13,6 +13,17 @@ void fn_80343574(char *p, const void *value)
     fn_8004BDB4(p + 0x34, value);
 }
 
+void fn_8034357C(char *p, unsigned char a, unsigned char b, unsigned char c,
+                 unsigned char d, unsigned char e, unsigned char f)
+{
+    *(unsigned char*)(p + 0x7c) = a;
+    *(unsigned char*)(p + 0x7d) = b;
+    *(unsigned char*)(p + 0x7e) = c;
+    *(unsigned char*)(p + 0x7f) = d;
+    *(unsigned char*)(p + 0x80) = e;
+    *(unsigned char*)(p + 0x81) = f;
+}
+
 void fn_80343598(void* self, unsigned int val)
 {
     *(unsigned int*)((unsigned char*)self + 0x84) = val;
