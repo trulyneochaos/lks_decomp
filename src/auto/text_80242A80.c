@@ -24,14 +24,13 @@ int fn_80242BA8(unsigned char *param_1)
 }
 int fn_80242BE4(unsigned char *param_1)
 {
-    unsigned char *p = *(unsigned char **)(param_1 + 0x24);
     int count = 0;
-    unsigned int i;
-    unsigned int n = *(unsigned int *)p;
     unsigned int off = 0;
+    unsigned int i;
+    unsigned char *p = *(unsigned char **)(param_1 + 0x24);
+    unsigned int n = *(unsigned int *)p;
     for (i = 0; i < n; i++) {
-        unsigned char *e = p + off;
-        if (*(unsigned short *)(e + 0x22) == 1) {
+        if (*(unsigned short *)(p + off + 0x22) == 1) {
             count++;
         }
         off += 0xc;
