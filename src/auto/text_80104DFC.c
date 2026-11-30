@@ -6,3 +6,10 @@ void fn_800FB914(int);
 void fn_800FBEB4(void *, int);
 void fn_800FBF94(void *);
 void fn_80104DFC(char *p) { fn_800F5F5C(p + 0x9b8); }
+
+void fn_80104E04(char *p) {
+    int v = *(int *)(p + 0x90);
+    if (v == 0) return;
+    fn_800FB914(v);
+}
+
