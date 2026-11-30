@@ -1,3 +1,4 @@
+#pragma optimize_for_size on
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -26,18 +27,15 @@ static int *find_tail(int *cur) {
 }
 
 void fn_8010E9A4(int *p, int *x) {
-    int *n;
+    int *tail;
     if (p[1] == 0) {
         p[1] = (int)x;
         return;
     }
-    n = (int *)p[1];
-    while (n[2] != 0) {
-        n = (int *)n[2];
-    }
-    n[2] = (int)x;
+    tail = find_tail((int *)p[1]);
+    tail[2] = (int)x;
     if (x != 0) {
-        x[1] = (int)n;
+        x[1] = (int)tail;
     }
 }
 
