@@ -13,3 +13,9 @@ void fn_80187524(void *p)
     *(unsigned char *)((char *)p + 0x1a0) = 0;
 }
 
+void fn_80187530(void *p, float t)
+{
+    fn_804514D0((float *)((char *)p + 0x188), (float *)((char *)p + 0x190),
+                lbl_8055B188 * t);
+}
+
