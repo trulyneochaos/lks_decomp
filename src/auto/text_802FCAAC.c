@@ -5,3 +5,9 @@ void fn_802FCAAC(unsigned int* out, unsigned int* in, unsigned int mask)
 {
     *out = mask & *in;
 }
+
+void fn_802FCABC(unsigned int *dst, unsigned int *src, unsigned int v)
+{
+    *dst = v | *src;
+}
+
