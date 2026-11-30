@@ -15,3 +15,15 @@ public:
     int f2c;
 };
 struct Arg_8009D37C { int a; unsigned char b; char pad[3]; int c; };
+
+extern "C" int fn_8009D37C(Obj_8009D37C *o, Arg_8009D37C *a) {
+    if (o->v6() == 0x65) {
+        if (o->f26 != 0) {
+            a->a = o->f20;
+            a->b = 1;
+            a->c = o->f2c;
+        }
+        return 1;
+    }
+    return 0;
+}
