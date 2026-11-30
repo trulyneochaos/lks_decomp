@@ -25,3 +25,21 @@ void fn_8012A2F4(void *object)
     fn_80129638((char *)object - 0x10);
 }
 
+extern const float lbl_8055A6A0;
+void fn_8012A2FC(void* self)
+{
+    *(unsigned char*)((char*)self + 0xE) = 0;
+    *(unsigned char*)((char*)self + 0xF) = 0x5a;
+    *(float*)((char*)self + 0x14) = lbl_8055A6A0;
+    *(int*)((char*)self + 0x18) = 2;
+    *(unsigned char*)((char*)self + 0x10) = 0;
+    *(int*)((char*)self + 0x1C) = 0;
+    *(int*)((char*)self + 0x8) = 0;
+    *(int*)((char*)self + 0x4) = 0;
+    (*(void (**)(void))((char*)*(void**)self + 0x30))();
+}
+
+void fn_8012A33C(void)
+{
+}
+
