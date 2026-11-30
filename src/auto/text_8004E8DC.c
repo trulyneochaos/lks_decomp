@@ -40,10 +40,7 @@ extern "C" void fn_8004E934(char* self);
 extern "C" void fn_8004E948(char* self);
 extern "C" void fn_8004E8DC(char* self) { (*(Obj28C**)(self + 0x28c))->v8(); }
 
-void fn_8004E8F0(char* self) {
-    void** vt = *(void***)(*(char**)(self + 0x28c));
-    ((void (*)(void))vt[14])();
-}
+extern "C" void fn_8004E8F0(char* self) { (*(Obj28C**)(self + 0x28c))->v12(); }
 
 void fn_8004E904(char* self) {
     void** vt = *(void***)(*(char**)(self + 0x28c));
