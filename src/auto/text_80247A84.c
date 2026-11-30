@@ -46,7 +46,7 @@ int fn_80247AA0(S *p)
 void fn_80247AD8(S *p)
 {
     if (S_isValid(p)) {
-        p->obj[2] = 0xFFFE;
+        ((unsigned short *)p->obj)[2] = 0xFFFE;
         p->obj = 0;
         p->ref = 0;
     }
@@ -62,45 +62,55 @@ void fn_80247B40(S *p, float *v)
     }
 }
 
-void fn_80247BA8(int *p, float *v)
+void fn_80247BA8(unsigned *p, float *v)
 {
     int r = 0;
     int ok = 0;
     char *o = (char *)p[2];
+    float *d;
+    float a, b, c;
     if (o != 0 && p[3] != 0) {
         ok = 1;
     }
-    if (ok && *(int *)p[3] == p[1]) {
+    if (ok && *(unsigned *)p[3] == p[1]) {
         r = 1;
     }
     if (r) {
-        float *d = (float *)(o + 0x54);
-        d[0] = v[0];
-        d[1] = v[1];
-        d[2] = v[2];
+        d = (float *)(o + 0x54);
+        a = v[0];
+        b = v[1];
+        d[0] = a;
+        c = v[2];
+        d[1] = b;
+        d[2] = c;
     }
 }
 
-void fn_80247C10(int *p, float *v)
+void fn_80247C10(unsigned *p, float *v)
 {
     int r = 0;
     int ok = 0;
     char *o = (char *)p[2];
+    float *d;
+    float a, b, c;
     if (o != 0 && p[3] != 0) {
         ok = 1;
     }
-    if (ok && *(int *)p[3] == p[1]) {
+    if (ok && *(unsigned *)p[3] == p[1]) {
         r = 1;
     }
     if (r) {
-        float *d = (float *)(o + 0x60);
-        d[0] = v[0];
-        d[1] = v[1];
-        d[2] = v[2];
+        d = (float *)(o + 0x60);
+        a = v[0];
+        b = v[1];
+        d[0] = a;
+        c = v[2];
+        d[1] = b;
+        d[2] = c;
     }
 }
 
-void fn_80247C78(unsigned *p, unsigned *v)
+void fn_80247C78(unsigned *p, const B12 *v)
 {
     int r = 0;
     int ok = 0;
@@ -112,21 +122,8 @@ void fn_80247C78(unsigned *p, unsigned *v)
         r = 1;
     }
     if (r) {
-        unsigned *d;
         o[0x78] |= 0x80;
-        d = (unsigned *)(p[2] + 0x7c);
-        d[0] = v[0];
-        d[1] = v[1];
-        d[2] = v[2];
-        d[3] = v[3];
-        d[4] = v[4];
-        d[5] = v[5];
-        d[6] = v[6];
-        d[7] = v[7];
-        d[8] = v[8];
-        d[9] = v[9];
-        d[10] = v[10];
-        d[11] = v[11];
+        *(B12 *)(p[2] + 0x7c) = *v;
     }
 }
 
