@@ -5,6 +5,10 @@ int fn_8016F774(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
 
+void fn_8016F77C(void* arg0, float val) {
+    *(float*)((char*)arg0 + 0x85c) = val;
+}
+
 int fn_8016F790(void)
 {
     return 2;
