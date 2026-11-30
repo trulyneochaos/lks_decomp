@@ -8,3 +8,11 @@ public:
 };
 extern "C" V *fn_8022BCB0(void);
 extern "C" V *fn_8022C9C0(void);
+
+extern "C" int fn_80177C44(int param_1, int param_2)
+{
+    if (param_2 != 0) return 0;
+    if (fn_8022BCB0() != 0) fn_8022BCB0()->v4();
+    if (fn_8022C9C0() != 0) fn_8022C9C0()->v4();
+    return 1;
+}
