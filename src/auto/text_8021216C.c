@@ -4,7 +4,7 @@
 extern void *lbl_80556DD0;
 extern float lbl_8055C178;
 int fn_80166CB8(void *a, int b);
-void fn_80164D88(int a, int b, float c, void *d, int e);
+void fn_80164D88(float a, int b, int c, void *d, int e);
 void fn_8019DF58(void);
 void fn_8021216C(char *p)
 {
@@ -15,7 +15,7 @@ void fn_8021216C(char *p)
         r = fn_80166CB8((void *)o, 0x79);
         if (r != 0 && *(unsigned char *)(p + 0x11f8) != 4) {
             *(unsigned char *)(p + 0x11f8) = 4;
-            fn_80164D88(r, 1, lbl_8055C178, lbl_80556DD0, 1);
+            fn_80164D88(lbl_8055C178, r, 1, lbl_80556DD0, 1);
             fn_8019DF58();
         }
     }
