@@ -15,5 +15,7 @@ void fn_802EE29C(char* p)
     *(char*)(p + 0x24) = 0;
 }
 
+int fn_802EE2A8(char *p) { return *(unsigned int *)(p + 0x1c) <= *(unsigned int *)(p + 0x18); }
+
 void fn_802EE2C8(char *p, int v) { *(int *)(p + 0x1c) += v; }
 
