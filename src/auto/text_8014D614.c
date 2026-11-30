@@ -7,12 +7,12 @@ extern int fn_8023026C(int);
 void fn_8014D614(char *self, int idx, int val)
 {
     if (idx == 0) {
-        int *p = *(int **)(self + 0xe8);
-        p[0xe] = p[idx + 0xc];
+        char *p = *(char **)(self + 0xe8);
+        *(int *)(p + 0x38) = *(int *)(p + idx * 4 + 0x30);
         *(int *)(*(char **)(self + 0xe8) + 0x3c) = fn_8023026C(val);
         if (val < 0) {
             val = 0;
         }
     }
-    ((int *)(*(char **)(self + 0xe8) + 0x30))[idx] = val;
+    *(int *)(*(char **)(self + 0xe8) + idx * 4 + 0x30) = val;
 }
