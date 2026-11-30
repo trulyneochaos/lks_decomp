@@ -3,20 +3,16 @@
 
 extern const float lbl_80558694;
 extern const float lbl_80558698;
+#pragma global_optimizer off
 __declspec(noinline) int fn_8005035C(float x, float a, float b)
 {
-    int r;
-
-    if (x < a) {
-        r = 2;
-    } else if (x < b) {
-        r = 1;
-    } else {
-        r = 0;
-    }
-    return r;
+    if (x < a)
+        return 2;
+    if (x < b)
+        return 1;
+    return 0;
 }
-
+#pragma global_optimizer reset
 int fn_80050384(float x)
 {
     return fn_8005035C(x, lbl_80558694, lbl_80558698);
