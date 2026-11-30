@@ -1,2 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_8008A5F0(void *p);
+void fn_8008A4D4(void *p, int v);
+void fn_8008A894(char *p) {
+    fn_8008A5F0(p + 0x80);
+}
