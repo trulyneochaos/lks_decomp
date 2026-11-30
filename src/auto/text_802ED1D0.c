@@ -7,3 +7,13 @@ void fn_802ED1D0(void *p)
     *(int *)((char *)p + 0x10) = 2;
     *(float *)((char *)p + 0x4) = lbl_8055E1B0;
 }
+
+int fn_802ED1F8(const void *p, int x)
+{
+    if (*(const int *)((const char *)p + 0xc) != *(const int *)((const char *)p + 0x10) &&
+        *(const int *)((const char *)p + 0x10) == x) {
+        return 1;
+    }
+    return 0;
+}
+
