@@ -18,6 +18,15 @@ void fn_801BBD64(Unk801BBB08 *self, float f)
         fn_801BB1E4(p, f);
 }
 
+extern int fn_801BB2F4(void *);
+int fn_801BBD80(Unk801BBB08 *self)
+{
+    Unk801BBB08El *p = &self->arr[self->unk0];
+    if (p != 0)
+        return fn_801BB2F4(p);
+    return -1;
+}
+
 extern void fn_801BA3E0(void *, float);
 void fn_801BBDA0(Unk801BBB08 *self, float f)
 {
