@@ -5,6 +5,11 @@ void fn_80228CBC(int* p, int v) {
     p[2] = v;
 }
 
+int fn_80228CC4(void *object, int v)
+{
+    return *(unsigned char *)((unsigned char *)object + 4) == v;
+}
+
 unsigned char fn_80228CD8(void* object)
 {
     return *(unsigned char*)((unsigned char*)object + 0x4);
