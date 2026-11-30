@@ -1,10 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
-struct Base {
-    char pad[0xc];
-};
-class V : public Base {
+class V {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
@@ -15,6 +12,10 @@ public:
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void v35();
     virtual int v36();
+};
+struct Outer {
+    char pad[0xc];
+    V obj;
     char pad2[0x664];
     int f674;
     char pad3[0xb8];
@@ -22,3 +23,10 @@ public:
 };
 extern const float lbl_8055A29C;
 extern const float lbl_8055A32C;
+
+extern "C" float fn_80117E24(Outer *o)
+{
+    if (o->obj.v36() == 0 && o->f674 == 0xd) return lbl_8055A29C;
+    if (o->f730 != 0) return lbl_8055A29C;
+    return lbl_8055A32C;
+}
