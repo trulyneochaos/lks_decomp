@@ -18,3 +18,21 @@ void* fn_8020DC08(void* self, unsigned int i) {
     if (*(unsigned int*)p <= i) return 0;
     return p + i * 0x54 + 0x10;
 }
+
+void* fn_8020DC30(void* self, int id) {
+    char* p;
+    unsigned int n;
+    unsigned int i;
+    if (id > 0) {
+        p = *(char**)((char*)self + 8);
+        n = *(unsigned short*)p;
+        p += 0x10;
+        for (i = 0; i < n; i++) {
+            if (*(short*)(p + 0x10) == id) return p;
+            if (*(short*)(p + 0x12) == id) return p;
+            p += 0x1c;
+        }
+    }
+    return 0;
+}
+
