@@ -5,3 +5,12 @@ extern char lbl_80484E30[];
 extern char lbl_805567F8;
 extern void OSReport(const char *, ...);
 extern void *fn_8029EFF0(unsigned int, void *, int);
+
+void fn_802CABA8(Arr *self, unsigned int idx)
+{
+    if (self->count <= idx) {
+        OSReport(lbl_80484E30 + 0x1f3, lbl_80484E30 + 0x66, &lbl_805567F8, self->count, idx);
+        idx = 0;
+    }
+    fn_8029EFF0(idx, self->data, 4);
+}
