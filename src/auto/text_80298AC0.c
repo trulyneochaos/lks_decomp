@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma peephole off
+#pragma scheduling 603
 extern unsigned int lbl_805565E0;
 extern unsigned char lbl_80480B80[];
 void fn_80298AC0(int i, unsigned short* p0, unsigned short* p1, unsigned short* p2, unsigned short* p3, unsigned short* p4)
