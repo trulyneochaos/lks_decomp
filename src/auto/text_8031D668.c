@@ -7,6 +7,8 @@ int fn_8031F4E8(int self, int msg, unsigned int *out, int cls);
 int fn_8031F4A0(int self, int msg, int value, int cls);
 int fn_8031D668(int self, int msg, int value)
 {
+    int cls = 0x20000;
+
     switch (msg) {
     case 0x20001:
         if (value != 0) {
@@ -16,7 +18,7 @@ int fn_8031D668(int self, int msg, int value)
         }
         break;
     default:
-        return fn_8031F4A0(self, msg, value, 0x20000);
+        return fn_8031F4A0(self, msg, value, cls);
     }
     return 1;
 }
