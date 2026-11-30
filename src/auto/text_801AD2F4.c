@@ -3,14 +3,16 @@
 
 extern unsigned int fn_802B7FA0(void);
 extern unsigned int fn_802B7FF0(void);
-extern int fn_8005FE94(int);
-extern void fn_80181F4C(int, int, int);
+extern char *fn_8005FE94(int);
+extern void fn_80181F4C(char *, int, int);
 void fn_801AD2F4(char *self, unsigned int idx)
 {
     if (idx < 0x60) {
         char *e = self + idx * 8;
+        unsigned int a;
         e[4] |= 1;
-        if (fn_802B7FA0() == fn_802B7FF0() - 1) {
+        a = fn_802B7FA0();
+        if (a == fn_802B7FF0() - 1) {
             fn_80181F4C(fn_8005FE94(0) + 0x32030, 0x1d7, 1);
         }
     }
