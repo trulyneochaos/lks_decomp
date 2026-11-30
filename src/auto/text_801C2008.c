@@ -7,3 +7,15 @@ typedef struct Buf {
     unsigned short pos;
     float scale;
 } Buf;
+
+void *memset(void *, int, unsigned long);
+void fn_801C2008(Buf *self, void *data, int size)
+{
+    if (data != 0) {
+        self->data = data;
+        self->size = size;
+        memset(data, 0, (unsigned short)size);
+        self->pos = 0;
+        self->scale = 0.0f;
+    }
+}
