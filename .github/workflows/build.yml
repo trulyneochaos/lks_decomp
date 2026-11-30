@@ -66,3 +66,47 @@ jobs:
         with:
           name: ${{ matrix.version }}_report
           path: build/${{ matrix.version }}/report.json
+
+  # Render the units treemap from the build's report and publish it to the
+  # `progress` branch, which the README embeds. A separate job, so the token
+  # that can write to the repository never runs inside the private build image.
+  treemap:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: treemap
+      cancel-in-progress: true
+    env:
+      VERSION: RO3EXJ
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/treemap.py
+          persist-credentials: false
+
+      - name: Download report
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.VERSION }}_report
+          path: report
+
+      - name: Render treemap
+        run: python3 tools/treemap.py report/report.json treemap.svg
+
+      - name: Publish to progress branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q publish
+          cp treemap.svg publish/
+          cd publish
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b progress
+          git add treemap.svg
+          git commit -q -m "Update treemap (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" progress
