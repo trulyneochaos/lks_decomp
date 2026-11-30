@@ -112,6 +112,23 @@ void fn_804452F4(Rec *out, Rec *in) {
     out->v = tmp;
 }
 
+extern int fn_803DF150(void *, int);
+#pragma cplusplus on
+extern "C" void fn_8044532C(VObj *o, int n)
+{
+    unsigned int size;
+    if (n != 0) {
+        size = (unsigned short)((n + 1) << 1);
+        if (size > *(unsigned short *)((char *)o + 0xf8)) {
+            o->v24();
+            *(int *)((char *)o + 0xd4) = fn_803DF150(lbl_80554200[0], size);
+            if (*(int *)((char *)o + 0xd4) != 0)
+                *(unsigned short *)((char *)o + 0xf8) = size;
+        }
+    }
+}
+#pragma cplusplus reset
+
 void fn_804453A8(char *self) {
     void *p = *(void **)(self + 0xd4);
     if (p != 0) {
