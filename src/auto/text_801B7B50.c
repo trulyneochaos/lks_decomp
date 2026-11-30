@@ -12,3 +12,10 @@ void fn_801B7B54(void *p, int v)
     *(int *)((char *)p + 0xa08) = v;
 }
 
+void fn_801B7B5C(void *p, int a, float f, short v)
+{
+    *(float *)((char *)p + 0xa10) = f;
+    *(short *)((char *)p + 0xa14) = v;
+    *(short *)((char *)p + 0xa16) = v;
+}
+
