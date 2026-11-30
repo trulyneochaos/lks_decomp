@@ -15,5 +15,9 @@ int fn_801A3274(void)
     return 2;
 }
 
+void fn_801A327C(void)
+{
+}
+
 void fn_801A3280(void) { }
 
