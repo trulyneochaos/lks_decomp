@@ -12,7 +12,7 @@ void fn_802B9AF0(S9AF0 *p)
         fn_802B970C((float *)&p->e[i][0]);
         i++;
     } while (i < 4);
-    p->a9c = lbl_8055D8D0;
     p->a94 = 0;
     p->a98 = -1;
+    p->a9c = lbl_8055D8D0;
 }
