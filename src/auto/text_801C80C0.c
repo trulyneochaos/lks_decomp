@@ -3,6 +3,9 @@
 #pragma cplusplus on
 class V { public: virtual void v0(); virtual int v1(void *); };
 extern "C" int fn_8018F50C(void *, void *);
+struct EB { char pad[0x10]; };
+class E : public EB { public: virtual void v0(); virtual void v1(); };
+struct S { char pad[0x28]; E e[10]; };
 
 char *strcpy(char *, const char *);
 extern "C" int fn_801C80C0(char *self, int idx, V *o)
