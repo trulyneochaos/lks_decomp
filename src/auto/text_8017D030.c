@@ -6,3 +6,13 @@ extern char lbl_804D846C[];
 unsigned short fn_800721DC(void *);
 unsigned short fn_800721E4(void *);
 void fn_801703C8(void *, int);
+
+int fn_8017D030(char *self)
+{
+    unsigned short a = fn_800721DC(lbl_804D846C);
+    unsigned short b = fn_800721E4(lbl_804D846C);
+
+    fn_801703C8(self, a);
+    fn_801703C8(self + 8, b);
+    return 1;
+}
