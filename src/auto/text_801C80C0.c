@@ -11,7 +11,7 @@ char *strcpy(char *, const char *);
 extern "C" int fn_801C80C0(S *self, int idx, V *o)
 {
     if (o == 0) return 0;
-    return o->v1(&self->e[idx]);
+    else return o->v1(&self->e[idx]);
 }
 
 extern "C" void fn_801C80F4(void) {}
@@ -54,7 +54,7 @@ void fn_801C8194(char *p, char *s, unsigned int i)
     }
 }
 
-char *fn_801C81D4(char *p)
+extern "C" char *fn_801C81D4(char *p)
 {
     return p + 0x8b4;
 }
