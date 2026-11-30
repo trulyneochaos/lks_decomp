@@ -15,3 +15,14 @@ unsigned short fn_8014DC10(char *p)
     return *(unsigned short *)(p + 0xc0);
 }
 
+char *fn_8014DC18(char *p, int id)
+{
+    unsigned int n = *(unsigned short *)(p + 0xc0);
+    unsigned int i;
+    for (i = 0; i < n; i++) {
+        if (*(short *)p == id) return p;
+        p += 0xc;
+    }
+    return 0;
+}
+
