@@ -15,7 +15,7 @@ int fn_8014D80C(char *self)
 }
 
 int fn_8014D818(char *self) {
-    return lbl_8055A970 <= *(float *)(*(char **)(self + 0xe8) + 0x1c0);
+    return *(float *)(*(char **)(self + 0xe8) + 0x1c0) >= lbl_8055A970;
 }
 
 void fn_8014D838(char *self, int a, float f) {
