@@ -36,11 +36,9 @@ unsigned char fn_8014D0B8(char *p)
 #pragma global_optimizer off
 int fn_8014D0C4(char *self)
 {
-    int v = *(unsigned char *)(*(char **)(self + 0xe8) + 0xec);
-    if (v < 0x2b) {
-        if (v >= 0x27) {
-            return 1;
-        }
+    switch (*(unsigned char *)(*(char **)(self + 0xe8) + 0xec)) {
+    case 0x27: case 0x28: case 0x29: case 0x2a:
+        return 1;
     }
     return 0;
 }
