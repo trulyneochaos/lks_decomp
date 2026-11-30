@@ -7,11 +7,12 @@ typedef struct {
     unsigned char unk4 : 4;
 } C8010C89C_Bits;
 
+#pragma optimize_for_size on
 void fn_8010C89C(void *self)
 {
     ((C8010C89C_Bits *)self)->unk4 = 1;
 }
-
+#pragma optimize_for_size reset
 void fn_8010C8B4(void *self)
 {
     *(int *)((char *)self + 8) = 0;
@@ -31,3 +32,4 @@ void fn_8010C8E0(void *self, unsigned short a, unsigned short b, unsigned short 
     *(unsigned short *)((char *)self + 0x10) = c;
     *(unsigned short *)((char *)self + 0x12) = d;
 }
+typedef struct { unsigned int hi : 28; unsigned int lo : 4; } B32;
