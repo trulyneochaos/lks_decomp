@@ -9,6 +9,6 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10();
     virtual unsigned v11(unsigned);
-    char pad[0xb4 - 4];
+    char pad[0xb4];
     unsigned char f_b8;
 };
