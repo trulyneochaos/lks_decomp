@@ -54,11 +54,13 @@ void fn_80444390(unsigned int *out, const short *in)
 
 void fn_80444888(unsigned char *out, const char *p, unsigned int i)
 {
-    const unsigned char *s = (const unsigned char *)(p + (i >> 1) * 4);
-    out[0] = s[0xd8];
-    out[1] = s[0xd9];
-    out[2] = s[0xda];
-    out[3] = s[0xdb];
+    unsigned int j = i >> 1;
+    const unsigned char *s;
+    s = (const unsigned char *)(p + 0xd8) + j * 4;
+    out[0] = s[0];
+    out[1] = s[1];
+    out[2] = s[2];
+    out[3] = s[3];
 }
 
 void fn_804448BC(char *p, unsigned int i, const unsigned char *c)
@@ -71,14 +73,18 @@ void fn_804448BC(char *p, unsigned int i, const unsigned char *c)
     fn_80444904(p, i >> 1, t);
 }
 
-void fn_80444904(char *p, int i, unsigned char *cc)
+void fn_80444904(char *p, int i, unsigned char *c)
 {
-    Rgba4 *c = (Rgba4 *)cc;
-    Rgba4 *d = (Rgba4 *)(p + 0xd8) + i;
-    d->r = c->r;
-    d->g = c->g;
-    d->b = c->b;
-    d->a = c->a;
+    unsigned char u0, u1, u2;
+    p = p + i * 4;
+    u0 = c[0];
+    u1 = c[1];
+    *(unsigned char *)(p + 0xd8) = u0;
+    u2 = c[2];
+    *(unsigned char *)(p + 0xd9) = u1;
+    u1 = c[3];
+    *(unsigned char *)(p + 0xda) = u2;
+    *(unsigned char *)(p + 0xdb) = u1;
 }
 
 unsigned char fn_80444930(char *p, unsigned int i)
@@ -87,7 +93,7 @@ unsigned char fn_80444930(char *p, unsigned int i)
     return *(unsigned char *)(q + (i & 3) + 0xd8);
 }
 
-extern void *lbl_80554200;
+extern void *lbl_80554200[];
 extern void fn_803DF160(void *, void *);
 void fn_80444948(char *self, unsigned int i, char v) {
     *(char *)(self + (i >> 2) * 4 + (i & 3) + 0xd8) = v;
