@@ -3,6 +3,11 @@
 
 extern const float lbl_8055CB44;
 extern const float lbl_8055CB18;
+int fn_8026437C(const void *p)
+{
+    return *(const float *)((const char *)p + 0x5fc) < lbl_8055CB44;
+}
+
 float fn_80264394(const void *p)
 {
     return *(const float *)((const char *)p + 0x604) - *(const float *)((const char *)p + 0x608);
