@@ -30,7 +30,7 @@ void fn_802B93A0(char* p)
 
 int fn_802B93AC(char *p)
 {
-    return *(unsigned int *)(p + 0x18) >= *(unsigned int *)(p + 0x10);
+    return *(unsigned int *)(p + 0x10) <= *(unsigned int *)(p + 0x18);
 }
 
 void fn_802B93CC(char *p, int v)
