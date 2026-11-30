@@ -35,6 +35,12 @@ void fn_8009B300(void** p) {
     p[2] = 0;
 }
 
+void fn_8009B31C(char *p)
+{
+    *(int *)(p + 4) = 0;
+    *(int *)(p + 8) = 0;
+}
+
 #pragma optimize_for_size on
 int fn_8009B384(char* p) {
     return *(int*)(p + 4) != 0;
