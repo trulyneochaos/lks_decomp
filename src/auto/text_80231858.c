@@ -10,3 +10,8 @@ char *fn_80231860(char *p)
     return *(char **)(p + 4) + 0x20;
 }
 
+unsigned short fn_8023186C(char *p)
+{
+    return *(unsigned short *)(*(char **)(p + 4) + 0x44);
+}
+
