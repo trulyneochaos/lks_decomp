@@ -25,7 +25,7 @@ public:
 struct S80097714 {
     unsigned char pad0[0x48];
     C80097714_48 unk48;
-    unsigned char pad4c[0x40];
+    unsigned char pad4c[0x44];
     C80097714_90 unk90;
 };
 
