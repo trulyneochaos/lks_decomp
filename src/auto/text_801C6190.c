@@ -8,6 +8,13 @@ void fn_801C6190(char *p, int v, unsigned int i) {
     }
 }
 
+int fn_801C61A8(char *p, unsigned int i) {
+    if (i < 0x20) {
+        return *(int *)(p + i * 4 + 0x408);
+    }
+    return 0;
+}
+
 void fn_801C61C8(char *self, char *name, unsigned int idx)
 {
     if (idx < 4)
@@ -34,5 +41,16 @@ int fn_801C6254(char *p, unsigned int i)
         return 0;
     }
     return *(int *)(p + i * 4 + 0x584);
+}
+
+void fn_801C6274(char *p)
+{
+    int i;
+    for (i = 0; i < 16; i++) {
+        *(int *)(p + i * 4 + 0x408) = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        *(char *)(p + i * 0x30 + 0x488) = 0;
+    }
 }
 
