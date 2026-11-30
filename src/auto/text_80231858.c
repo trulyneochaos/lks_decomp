@@ -3,6 +3,8 @@
 
 extern char *lbl_80557A30;
 
+extern char *lbl_80557A30;
+
 int fn_80231858(int* p) {
     return p[1];
 }
