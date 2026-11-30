@@ -1,3 +1,11 @@
+typedef struct {
+    unsigned char pad[0xa00];
+    unsigned char flags[0xa0];
+    unsigned short count;
+    int unk_aa4;
+    unsigned short unk_aa8;
+} S802BD7B4;
+
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
