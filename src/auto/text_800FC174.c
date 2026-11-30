@@ -15,7 +15,7 @@ void fn_800FC174(int *self, float *v)
 
 void fn_800FC190(int *self, float *v)
 {
-    float x, y, z;
+    float z, y, x;
 
     x = v[0];
     y = v[1];
@@ -36,4 +36,3 @@ void fn_800FC1AC(int *self, float *v)
     *(float *)((char *)self + 0x2f4) = y;
     *(float *)((char *)self + 0x2f8) = z;
 }
-typedef struct { float x, y, z; } V3;
