@@ -5,3 +5,7 @@ void* fn_8016699C(void* p)
 {
     return *(void**)((char*)p + 0x0);
 }
+
+extern void fn_80166804(void *);
+void fn_801669A4(void *p) { fn_80166804(p); }
+
