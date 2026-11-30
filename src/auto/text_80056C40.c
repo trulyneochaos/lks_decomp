@@ -17,5 +17,3 @@ void fn_80056C40(void *a, void *b)
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
