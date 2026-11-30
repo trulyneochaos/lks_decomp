@@ -3,3 +3,6 @@
 
 extern int fn_80140B64(int a, int b, int c, int d);
 int fn_80140B34(int a, int b, int c) { return fn_80140B64(a, b, c, -1); }
+
+int fn_80140B5C(int a, int b, int c) { return fn_80140B64(a, b, c, -6); }
+
