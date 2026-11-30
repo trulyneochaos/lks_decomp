@@ -13,6 +13,8 @@ int fn_800E1D88(unsigned char *p)
     return *(short *)(p + 0x1a2);
 }
 
+void fn_800E1D90(char *p, int v) { *(int *)(p + 0x1a4) = v; }
+
 void fn_800E1D98(unsigned char *p, int v)
 {
     *(int *)(p + 0x19c) = v;
