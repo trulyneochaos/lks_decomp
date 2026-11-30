@@ -15,3 +15,8 @@ int fn_8011553C(char *self)
     return 0xffff;
 }
 
+void fn_8011555C(char *self)
+{
+    *(char *)(self + 0x6ca) = 1;
+}
+
