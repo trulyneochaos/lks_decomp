@@ -8,3 +8,9 @@ char* fn_8005EAB0(char* self, unsigned int index)
         return 0;
     return *(char**)(self + 0x20) + index * 0x2c;
 }
+
+void fn_8005EAD4(void* dst, char* src)
+{
+    fn_8005EADC(dst, src + 0xc);
+}
+
