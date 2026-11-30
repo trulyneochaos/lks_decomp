@@ -17,4 +17,9 @@ void fn_80242C94(unsigned char *p)
     *(unsigned char *)(p + 0x6851) = 1;
 }
 
+void fn_80242CA0(unsigned char *p)
+{
+    *(unsigned char *)(p + 0x6851) = 0;
+}
+
 void fn_80242CAC(char *p) { *(unsigned char *)(p + 0x6851) = 0; fn_802417E4(p); }
