@@ -27,3 +27,13 @@ extern "C" CUnk801661D4* fn_80165AF4();
 extern "C" void* fn_80166254(void*, unsigned char);
 extern "C" void fn_801662BC(void*, void*);
 extern "C" void fn_8038A008(void*, int);
+
+extern "C" int fn_801661D4(int a, int b, int c, int d)
+{
+    int buf[8];
+    CUnk801661D4* o = fn_80165AF4();
+    if (o == 0) return 0;
+    fn_801662BC(buf, fn_80166254(o->v40(b, 1), c));
+    fn_8038A008(buf, d);
+    return 1;
+}
