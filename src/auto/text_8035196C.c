@@ -11,3 +11,11 @@ int fn_80351974(void *self, char *table)
     return *(int *)(table + *(unsigned short *)((char *)self + 0x42));
 }
 
+float fn_80351980(void *self)
+{
+    char *p = *(char **)((char *)self + 0xc8);
+    float v = *(float *)((char *)self + 0x30) * *(float *)((char *)self + 0x38);
+
+    return v * *(float *)(p + 0x58);
+}
+
