@@ -14,3 +14,9 @@ void fn_801B7350(void)
 {
     fn_80082200();
 }
+
+void fn_801B7354(unsigned char *p)
+{
+    fn_80082204(p);
+}
+
