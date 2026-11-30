@@ -2,11 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern char lbl_804C82E8[];
 
-typedef struct {
-    char pad[0x20];
-    int (*fn)(void);
-} Vt803CA170;
-
 void fn_803CA170(void *a, void *b, void *c)
 {
     (*(void (**)(void *, void *, void *))(*(char **)(lbl_804C82E8 + 0x38) + 0x20))(a, b, c);
