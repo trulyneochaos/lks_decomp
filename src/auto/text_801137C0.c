@@ -32,18 +32,34 @@ void fn_80113814(char *p, float *v)
     *(float *)(p + 0x4bc) = c;
 }
 
+void fn_80113830(char *p, float *v)
+{
+    float c = v[2];
+    float b = v[1];
+    float a = v[0];
+    *(float *)(p + 0x4c0) = a;
+    *(float *)(p + 0x4c4) = b;
+    *(float *)(p + 0x4c8) = c;
+}
+
+void fn_8011384C(char *p, float *v)
+{
+    *(float *)(p + 0x4cc) = v[0];
+    *(float *)(p + 0x4d0) = v[1];
+    *(float *)(p + 0x4d4) = v[2];
+}
+
 extern void fn_803A67AC(void *);
-void fn_801138D0(char *p, unsigned int *dst, int idx)
+void fn_801138D0(char *p, P8 *dst, int idx)
 {
     if (idx == *(int *)(p + 0x508)) {
-        unsigned int *s = (unsigned int *)(p + 0x4d8);
-        unsigned int a, b;
-        b = s[1]; a = s[0]; dst[0] = a; dst[1] = b;
-        b = s[3]; a = s[2]; dst[2] = a; dst[3] = b;
-        b = s[5]; a = s[4]; dst[4] = a; dst[5] = b;
-        b = s[7]; a = s[6]; dst[6] = a; dst[7] = b;
-        b = s[9]; a = s[8]; dst[8] = a; dst[9] = b;
-        b = s[11]; a = s[10]; dst[10] = a; dst[11] = b;
+        P8 *s = (P8 *)(p + 0x4d8);
+        dst[0] = s[0];
+        dst[1] = s[1];
+        dst[2] = s[2];
+        dst[3] = s[3];
+        dst[4] = s[4];
+        dst[5] = s[5];
     } else {
         fn_803A67AC(dst);
     }
