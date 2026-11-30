@@ -47,6 +47,21 @@ void fn_8009B32C(char *p)
     *(int *)(p + 8) = *(int *)(p + 8) + 1;
 }
 
+int fn_8009B348(char *p)
+{
+    int r = 0;
+
+    if (*(int *)(p + 8) != 0) {
+        *(int *)(p + 8) = *(int *)(p + 8) - 1;
+    }
+    if (*(int *)(p + 8) == 0) {
+        r = *(int *)(p + 4);
+        *(int *)(p + 8) = 0;
+        *(int *)(p + 4) = 0;
+    }
+    return r;
+}
+
 #pragma optimize_for_size on
 int fn_8009B384(char* p) {
     return *(int*)(p + 4) != 0;
