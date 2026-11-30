@@ -3,6 +3,11 @@
 
 void fn_80148B54(char* self, int on) { fn_80148B2C(self, 4, on); }
 
+int fn_80148B60(char* self, unsigned int mask)
+{
+    return (unsigned int)__cntlzw((mask & *(unsigned int*)(self + 0x20)) - mask) >> 5;
+}
+
 void fn_80148B90(char *p) {
     unsigned int v = *(unsigned int *)(p + 0x24);
     if ((v & 4) == 4) {
