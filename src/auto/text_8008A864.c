@@ -3,6 +3,11 @@
 
 void fn_8008A5F0(void *p);
 void fn_8008A4D4(void *p, int v);
+void fn_8008A864(char *p, char v) {
+    p[0] = v;
+    p[1] = v;
+}
+
 void fn_8008A870(char *p, char v) { p[1] = v; }
 
 void fn_8008A894(char *p) {
