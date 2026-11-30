@@ -5,8 +5,8 @@ void fn_80330140(unsigned char *p, unsigned int v)
 {
     p[0] = 0x61;
     p[1] = v >> 24;
-    p[3] = v >> 16;
-    p[2] = v >> 8;
+    p[2] = v >> 16;
+    p[3] = v >> 8;
     p[4] = v;
 }
 
@@ -50,5 +50,22 @@ void fn_803301EC(void *self, unsigned int a, unsigned int v)
     p[6] = (unsigned char)(v >> 16);
     p[7] = (unsigned char)(v >> 8);
     p[8] = (unsigned char)v;
+}
+
+void fn_8033022C(void *self, unsigned int a)
+{
+    unsigned char *p = (unsigned char *)self;
+    unsigned int w;
+
+    w = ((unsigned int)p[1] << 24) | ((unsigned int)p[2] << 16);
+    p[0] = 0x61;
+    w |= (unsigned int)p[3] << 8;
+    w |= (unsigned int)p[4];
+    w |= a;
+    w |= 0xfe000000;
+    p[4] = (unsigned char)w;
+    p[1] = (unsigned char)(w >> 24);
+    p[2] = (unsigned char)(w >> 16);
+    p[3] = (unsigned char)(w >> 8);
 }
 
