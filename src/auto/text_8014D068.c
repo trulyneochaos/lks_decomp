@@ -58,6 +58,12 @@ void fn_8014D114(char *p, unsigned idx, short v)
     *(short *)(*(char **)(p + 0xe8) + (idx & 0xff) * 2 + 0x24) = v;
 }
 
+int fn_8014D130(char *p, unsigned idx)
+{
+    if (idx >= 2) return -1;
+    return *(short *)(*(char **)(p + 0xe8) + (idx & 0xff) * 2 + 0x24);
+}
+
 void fn_8014D154(char *a, short b)
 {
     *(short *)(*(char **)(a + 0xe8) + 0x10) = b;
