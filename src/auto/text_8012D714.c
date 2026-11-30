@@ -11,9 +11,12 @@ typedef struct Unk801050C8 {
 
 void fn_8012D714(char *p, float *v, float w)
 {
-    float x = v[0];
-    float y = v[1];
-    float z = v[2];
+    float z;
+    float y;
+    float x;
+    x = v[0];
+    y = v[1];
+    z = v[2];
     *(unsigned char *)(p + 0x30) = 1;
     *(float *)(p + 0x34) = x;
     *(float *)(p + 0x38) = y;
@@ -23,9 +26,12 @@ void fn_8012D714(char *p, float *v, float w)
 
 void fn_8012D73C(char *p, float *v)
 {
-    float x = v[0];
-    float y = v[1];
-    float z = v[2];
+    float z;
+    float y;
+    float x;
+    x = v[0];
+    y = v[1];
+    z = v[2];
     *(float *)(p + 0x34) = x;
     *(float *)(p + 0x38) = y;
     *(float *)(p + 0x3c) = z;
@@ -36,7 +42,6 @@ int *fn_8012D758(Unk801050C8 *self)
     return &self->unk_34;
 }
 
-void fn_800ED160(float *a, float *b, float t);
 void fn_8012D790(void)
 {
 }
