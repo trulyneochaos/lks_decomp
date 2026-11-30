@@ -3,7 +3,7 @@
 #pragma cplusplus on
 
 extern int lbl_805579F0;
-extern int lbl_804A71D0;
+extern int lbl_804A71D0[];
 extern "C" int fn_800733DC(int, int);
 
 extern "C" void fn_8021E218(int a)
