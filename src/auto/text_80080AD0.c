@@ -16,3 +16,8 @@ extern "C" C_80080AD0 *lbl_80557614;
 extern "C" void fn_80080AD0(int arg) {
     lbl_80557614->v0C(arg);
 }
+
+extern "C" void fn_80080AE8(int arg) {
+    lbl_80557614->v14(arg);
+}
+
