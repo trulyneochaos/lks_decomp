@@ -23,6 +23,11 @@ void fn_8014D838(char *self, int a, float f) {
     *(float *)(*(char **)(self + 0xe8) + 0x1c0) = f;
 }
 
+void fn_8014D84C(char *self, int *a, float *b) {
+    *a = *(int *)(*(char **)(self + 0xe8) + 0x1bc);
+    *b = *(float *)(*(char **)(self + 0xe8) + 0x1c0);
+}
+
 void fn_8014D868(char *self, float x)
 {
     if (x < lbl_8055A974)
