@@ -15,3 +15,36 @@ void fn_800D48F0(char* p, short v) {
     p[0x20] = 1;
     p[0x18] = 1;
 }
+
+float fn_800D4904(char* p) {
+    float f = lbl_80559570;
+
+    switch (*(short*)(p + 0x22)) {
+    case 3:
+        f = lbl_80559B8C;
+        break;
+    case 8:
+        f = lbl_80559B78;
+        break;
+    case 9:
+        f = lbl_80559B7C;
+        break;
+    case 10:
+        f = lbl_805594CC;
+        break;
+    case 11:
+        f = lbl_80559B80;
+        break;
+    case 12:
+        f = lbl_80559B84;
+        break;
+    case 13:
+        f = lbl_80559B88;
+        break;
+    case 14:
+        f = lbl_80559718;
+        break;
+    }
+    return f;
+}
+
