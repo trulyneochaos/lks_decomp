@@ -3,3 +3,7 @@
 
 extern char lbl_804A49B0[];
 extern char lbl_8046FBE9[];
+
+void fn_8019B674(void)
+{
+}
