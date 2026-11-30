@@ -17,6 +17,14 @@ void fn_80299F20(char *p, float v)
     }
 }
 
+void fn_80299F40(char *p, float v)
+{
+    if (v != *(float *)(p + 0xac)) {
+        *(float *)(p + 0xac) = v;
+        *(unsigned char *)(p + 0xa2) |= 0x10;
+    }
+}
+
 void fn_80299FA4(char *p, int v) {
     if (v > 0x7f) v = 0x7f;
     else v = v & ~(v >> 31);
