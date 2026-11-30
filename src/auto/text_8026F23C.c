@@ -15,3 +15,14 @@ extern C8026F23C *fn_8005631C(void *, int);
 extern void fn_80181410(void *, void *);
 extern void *lbl_80557568;
 }
+
+extern "C" int fn_8026F23C(char *self)
+{
+    char buf[16];
+    C8026F23C *o = fn_8005631C(lbl_80557568, fn_8016FEB0(self));
+    if (o) {
+        o->v4(buf);
+    }
+    fn_80181410(self + 8, buf);
+    return 1;
+}
