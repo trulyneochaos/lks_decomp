@@ -5,3 +5,8 @@ int fn_801BFDD0(char *self)
 {
     return *(int *)(self + 0x438);
 }
+
+int fn_801BFDD8(char *self) {
+    return *(int *)(self + 0x43c);
+}
+
