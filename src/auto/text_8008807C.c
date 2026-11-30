@@ -14,13 +14,10 @@ void *fn_8008807C(char *work)
 
 void *fn_80088098(char *work, int index)
 {
-    if (index < 0) {
+    if (index < 0 || index >= 4) {
         return 0;
     }
-    if (index < 4) {
-        return ((void **)(work + 0xc))[index];
-    }
-    return 0;
+    return ((void **)(work + 0xc))[index];
 }
 #pragma global_optimizer reset
 
