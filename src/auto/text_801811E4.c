@@ -9,3 +9,10 @@ char *fn_801811EC(char *p) {
     return p + 0x270;
 }
 
+void fn_801811F4(char *p, int v, unsigned int i) {
+    if (i >= 8) {
+        return;
+    }
+    *(int *)(p + i * 4 + 0x3b0) = v;
+}
+
