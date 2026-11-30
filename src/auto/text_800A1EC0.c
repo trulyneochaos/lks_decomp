@@ -6,7 +6,7 @@ unsigned char fn_800A1EC0(const unsigned char* data)
     return *data;
 }
 
-int fn_800A1EC8(char *p)
+int fn_800A1EC8(unsigned char *p)
 {
     if (*p != 0)
         return *(int *)(p + 0xc);
