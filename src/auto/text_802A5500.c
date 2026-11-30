@@ -12,6 +12,8 @@ int fn_802A5508(void) {
 
 int fn_802A5510(void) { return 0x82; }
 
+int fn_802A5518(void) { return 0x75; }
+
 int fn_802A5528(void) {
     return 8;
 }
