@@ -83,6 +83,14 @@ float fn_80113C8C(void *self)
     return 0.0f;
 }
 
+extern void fn_8008877C(void *);
+void fn_80113CA4(void *self)
+{
+    void *object = *(void **)((char *)self + 0x540);
+    if (object == 0) return;
+    fn_8008877C((char *)object + 0x138);
+}
+
 #pragma cplusplus on
 extern "C" int fn_80113CE0(void *self)
 {
