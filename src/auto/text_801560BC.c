@@ -21,5 +21,31 @@ typedef struct {
     S801560BC s;
 } Big801560BC;
 
+typedef struct { float x, y, z; } Vec801560BC;
 extern const float lbl_8055AA58;
 extern int fn_80155A88(int, int, void *);
+
+void fn_801560BC(int p, float *v)
+{
+    Big801560BC b;
+    float x = v[0];
+    float y = v[1];
+    float z = v[2];
+    b.s.b = 0;
+    b.s.f0 = lbl_8055AA58;
+    b.s.f1 = lbl_8055AA58;
+    b.x = lbl_8055AA58;
+    b.y = lbl_8055AA58;
+    b.z = lbl_8055AA58;
+    b.s.name[0] = 0;
+    b.s.g0 = 0;
+    b.s.g1 = 0;
+    b.s.g2 = 0;
+    b.s.flag = 0;
+    b.s.next = 0;
+    b.s.a = 4;
+    b.s.f0 = x;
+    b.s.f1 = y;
+    b.s.f2 = z;
+    fn_80155A88(p, 1, &b.s);
+}
