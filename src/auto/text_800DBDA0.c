@@ -20,3 +20,11 @@ struct Arg800DBDA0 {
     int* items[0x40];
 };
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_800DBDA0(Object800DBDA0* o, Arg800DBDA0* q) {
+    if (o->slot20() == 0x2bf && q->a == *(short*)((char*)o + 0x24) && q->c < 0x40) {
+        q->items[q->c] = (int*)o;
+        q->c++;
+    }
+    return 0;
+}
