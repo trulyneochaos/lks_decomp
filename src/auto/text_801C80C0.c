@@ -5,11 +5,51 @@ class V { public: virtual void v0(); virtual int v1(void *); };
 extern "C" int fn_8018F50C(void *, void *);
 
 char *strcpy(char *, const char *);
+extern "C" int fn_801C80C0(char *self, int idx, V *o)
+{
+    if (o == 0) return 0;
+    return o->v1(self + idx * 0x14 + 0x28);
+}
+
 extern "C" void fn_801C80F4(void) {}
+
+extern "C" void fn_801C80F8(char *self, unsigned int idx)
+{
+    if (idx >= 10) return;
+    V *o = *(V **)(self + idx * 0x14 + 0x28 + 0x10);
+    o->v1(0);
+}
+
+extern "C" int fn_801C8120(char *self, unsigned int idx, void *arg)
+{
+    if (idx < 10)
+        return fn_8018F50C(self + idx * 0x14 + 0x28, arg);
+    return 0;
+}
 
 char *fn_801C8144(char *p, int i)
 {
     return p + i * 0x14 + 0x28;
+}
+
+void fn_801C8154(char *p, char *s, unsigned int i)
+{
+    if (i >= 0xf) return;
+    if (s != 0) {
+        strcpy(p + i * 0x40 + 0xf4, s);
+    } else {
+        strcpy(p + i * 0x40 + 0xf4, "");
+    }
+}
+
+void fn_801C8194(char *p, char *s, unsigned int i)
+{
+    if (i >= 0x10) return;
+    if (s != 0) {
+        strcpy(p + i * 0x40 + 0x4b4, s);
+    } else {
+        strcpy(p + i * 0x40 + 0x4b4, "");
+    }
 }
 
 char *fn_801C81D4(char *p)
