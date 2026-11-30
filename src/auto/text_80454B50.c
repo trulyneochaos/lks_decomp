@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma cplusplus on
+class DtorV { public: virtual void v0(); virtual void v1(); virtual void v2(); };
+extern "C" void __dl__FPv(void *);
+#pragma cplusplus reset
 extern void fn_80454134(void *obj);
 extern void fn_803E34C0(void* p, int a, int b);
 extern int fn_803E3300(void* p, int a, int b);
