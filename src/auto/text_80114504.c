@@ -3,6 +3,11 @@
 
 int fn_8011451C(char *p) { return *(int *)(p + 0x3d4); }
 
+void fn_80114524(char* p, int v)
+{
+    *(int*)(p + 0x3d4) = v;
+}
+
 int fn_8011452C(void)
 {
     return 0x0;
