@@ -13,9 +13,9 @@ extern "C" void fn_8021E218(int a)
         if (p != 0) {
             try {
                 *(int **)(p + 0x24) = (int *)lbl_804A71D0;
-                lbl_805579F0 = p;
             } catch (...) {
             }
         }
+        lbl_805579F0 = p;
     }
 }
