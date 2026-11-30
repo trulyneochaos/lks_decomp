@@ -6,6 +6,23 @@ typedef struct ProcessInfo {
     int active;
 } ProcessInfo;
 
+typedef struct ExcEntry {
+    unsigned int a;
+    unsigned int b;
+    unsigned int start;
+    unsigned int size;
+} ExcEntry;
+
+typedef struct FragOut {
+    unsigned int a, b, c, d, e, f, g, h;
+} FragOut;
+
+typedef struct ProcessInfo2 {
+    ExcEntry *exception;
+    unsigned int TOC;
+    int active;
+} ProcessInfo2;
+
 static ProcessInfo fragmentinfo[1];
 
 int __register_fragment(void *exception, char *TOC) {
