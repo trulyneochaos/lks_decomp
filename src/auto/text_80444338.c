@@ -4,6 +4,7 @@
 typedef struct { int a, b, c; } V3;
 typedef struct { int tag; V3 v; } Rec;
 extern char lbl_804D3370[];
+typedef struct Rgba4 { unsigned char r, g, b, a; } Rgba4;
 void fn_80444904(char *p, int i, unsigned char *c);
 extern unsigned short fn_803D0A48(int);
 #pragma cplusplus on
@@ -103,6 +104,15 @@ void fn_804452F4(Rec *out, Rec *in) {
     V3 tmp = in->v;
     out->tag = 0;
     out->v = tmp;
+}
+
+void fn_804453A8(char *self) {
+    void *p = *(void **)(self + 0xd4);
+    if (p != 0) {
+        fn_803DF160(lbl_80554200, p);
+        *(void **)(self + 0xd4) = 0;
+        *(unsigned short *)(self + 0xf8) = 0;
+    }
 }
 
 #pragma cplusplus on
