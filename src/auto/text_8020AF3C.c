@@ -8,13 +8,6 @@ extern int lbl_805579B0;
 
 #pragma optimize_for_size on
 
-typedef struct {
-    char pad[0x10];
-    unsigned char count;
-    char pad2[3];
-    int arr[8];
-} Sub;
-
 int fn_8020AF3C(void *a, int b)
 {
     unsigned int n;
