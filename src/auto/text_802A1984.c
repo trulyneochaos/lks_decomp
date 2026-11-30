@@ -13,3 +13,10 @@ void fn_802A19A4(char *p)
 {
     *(unsigned char *)(p + 0x24) = 1;
 }
+
+void fn_802A19B0(char *p)
+{
+    *(int *)(p + 0x20) = 0;
+    *(unsigned char *)(p + 0x24) = 0;
+}
+
