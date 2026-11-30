@@ -49,3 +49,5 @@ int fn_8010C838(LList* l) {
     return l->head == 0;
 }
 
+void fn_8010C848(short *p) { *(int *)(p + 2) = 0; p[0] = 0; p[1] = 0; }
+
