@@ -37,6 +37,8 @@ int fn_802A5548(void)
     return 0x4;
 }
 
+int fn_802A5550(void) { return 0x259; }
+
 extern char lbl_804AB3F8[];
 void fn_802A5558(unsigned char *p)
 {
