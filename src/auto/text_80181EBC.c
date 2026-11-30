@@ -8,9 +8,37 @@ unsigned char fn_80181EC4(const unsigned char* data)
     return *data;
 }
 
+void fn_80181ECC(char *p, int a, int b, char v)
+{
+    if (a < 0) return;
+    if (a >= 8) return;
+    if (b < 0) return;
+    if (b >= 8) return;
+    p[a * 8 + b + 1] = v;
+}
+
+int fn_80181F08(unsigned char *p, int a, int b)
+{
+    if (a < 0 || a >= 8) return -1;
+    if (b < 0 || b >= 8) return -1;
+    return p[a * 8 + b + 1];
+}
+
 extern void fn_8008D7CC(int, int, char *);
 void fn_80181F4C(char *p, int a, int b)
 {
     fn_8008D7CC(a, b, p + 0x41);
+}
+
+extern void fn_8008D868(int, char *);
+void fn_80181F9C(char *p, int a)
+{
+    fn_8008D868(a, p + 0x841);
+}
+
+void fn_80181FAC(char *p, int i, void *s) {
+    if (i < 0) return;
+    if (i >= 0x20) return;
+    memcpy(p + i * 0xc + 0x89c, s, 0xc);
 }
 
