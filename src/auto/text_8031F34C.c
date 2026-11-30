@@ -1,3 +1,4 @@
+typedef struct Blob6 { unsigned int w[6]; } Blob6;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -25,16 +26,20 @@ void fn_8031F404(void)
 }
 
 int fn_8031F408(char *p, int i, unsigned int *out) {
-    unsigned int *s;
-    if (out == 0) return 0;
-    if (i >= 2) return 0;
-    s = (unsigned int *)(p + i * 0x18 + 0x9c);
-    out[0] = s[0];
-    out[1] = s[1];
-    out[2] = s[2];
-    out[3] = s[3];
-    out[4] = s[4];
-    out[5] = s[5];
-    return 1;
+    if (out != 0) {
+        if (i < 2) {
+            const unsigned int *s = (const unsigned int *)(p + i * 0x18 + 0x9c);
+            unsigned int a = s[0], b = s[1], c = s[2], d = s[3], e = s[4], f = s[5];
+            out[0] = a;
+            out[1] = b;
+            out[2] = c;
+            out[3] = d;
+            out[4] = e;
+            out[5] = f;
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
 }
 
