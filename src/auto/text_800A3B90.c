@@ -19,3 +19,15 @@ int fn_800A3B9C(char *p, int i)
     return 0;
 }
 
+int fn_800A3BD8(char *p, int i, int j)
+{
+    char *e = *(char **)(p + 4) + i * 0x54;
+    char *r;
+
+    if (*(int *)(e + 4) != 0)
+        r = *(char **)(e + 0xc);
+    else
+        r = 0;
+    return (int)(r + j * 0xa0);
+}
+
