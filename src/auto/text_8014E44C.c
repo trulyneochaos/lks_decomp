@@ -9,3 +9,8 @@ int fn_8014E458(void* arg0) {
     return *(int*)((char*)*(void**)((char*)arg0 + 0xe8) + 0x198);
 }
 
+void fn_8014E47C(char *p, short v)
+{
+    *(short *)(*(char **)(p + 0xe8) + 0x1a0) = v;
+}
+
