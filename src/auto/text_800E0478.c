@@ -19,3 +19,7 @@ int fn_800E04A8(void) {
     return 0x83;
 }
 
+int fn_800E04B0(void) {
+    return 0x2bf;
+}
+
