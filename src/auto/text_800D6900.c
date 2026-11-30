@@ -9,6 +9,8 @@ int fn_800D6910(void) { return 0x87; }
 
 int fn_800D6918(void) { return 0x86; }
 
+int fn_800D6920(void) { return 0x85; }
+
 int fn_800D6940(void) { return 0x7c; }
 
 int fn_800D6948(void) { return 0x7a; }
