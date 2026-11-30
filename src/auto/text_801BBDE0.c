@@ -33,22 +33,21 @@ typedef struct {
 
 extern void fn_801BAC34(void *);
 
-void fn_801BBDE0(unsigned char *self, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+void fn_801BBDE0(Parent801BBDE0 *self, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 {
-    if (self[0x438] == 0) {
-        unsigned char *tmp = self + self[0] * 0x20c;
-        unsigned char *base = tmp + 4;
-        if (base != 0) {
+    if (self->unk438 == 0) {
+        Sub801BBDE0 *sub = &self->subs[self->unk0];
+        if (sub != 0) {
             Unk801BBDE0 s;
             s.c = a;
             s.d = b;
             s.e = c;
             s.f = d;
-            s.p = base + 0x1c;
-            s.f4 = *(float *)(base + 0x1e0);
-            s.f8 = *(float *)(base + 0x1e4);
-            s.a = *(unsigned int *)(base + 0x1e8);
-            s.b = *(unsigned int *)(base + 0x1ec);
+            s.p = &sub->unk1c;
+            s.f4 = sub->f1e0;
+            s.f8 = sub->f1e4;
+            s.a = sub->u1e8;
+            s.b = sub->u1ec;
             fn_801BAC34(&s);
         }
     }
