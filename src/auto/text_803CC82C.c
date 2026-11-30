@@ -6,3 +6,14 @@ struct StringWrite {
     unsigned long pos;
 };
 extern void* memcpy(void*, const void*, unsigned long);
+
+int __StringWrite(struct StringWrite* self, const void* src, unsigned long n)
+{
+    unsigned long count = self->size - self->pos;
+    if (self->pos + n <= self->size) {
+        count = n;
+    }
+    memcpy(self->buffer + self->pos, src, count);
+    self->pos += count;
+    return 1;
+}
