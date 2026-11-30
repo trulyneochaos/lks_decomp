@@ -6,8 +6,8 @@
 class Handler {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void v1(void *owner, int a, int b, int c);
+    virtual int v2(void *owner, int a);
     virtual int v3(void *owner, int a, int b);
 };
 
