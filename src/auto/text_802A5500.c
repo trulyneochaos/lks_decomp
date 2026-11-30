@@ -10,6 +10,8 @@ int fn_802A5508(void) {
     return 3;
 }
 
+int fn_802A5510(void) { return 0x82; }
+
 int fn_802A5528(void) {
     return 8;
 }
