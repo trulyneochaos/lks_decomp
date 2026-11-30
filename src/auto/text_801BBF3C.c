@@ -14,6 +14,23 @@ typedef struct Unk801BBB08 {
 
 extern void fn_801BA56C(void *, float);
 extern const float lbl_8055BA00;
+float fn_801BBF3C(Unk801BBB08 *self)
+{
+    Unk801BBB08El *p = &self->arr[self->unk0];
+
+    if (p != 0)
+        return p->unk10;
+    return lbl_8055BA00;
+}
+
+void fn_801BBF60(unsigned char *self, float *v, float w)
+{
+    *(float *)(self + 0x41C) = v[0];
+    *(float *)(self + 0x420) = v[1];
+    *(float *)(self + 0x424) = v[2];
+    *(float *)(self + 0x428) = w;
+}
+
 void fn_801BBF80(Unk801BBB08 *self, float f)
 {
     Unk801BBB08El *p = &self->arr[self->unk0];
