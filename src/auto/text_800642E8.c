@@ -10,3 +10,9 @@ int fn_800642F0(void)
 {
     return 0x0;
 }
+
+int fn_80064328(char *p)
+{
+    return *(unsigned int *)(p + 0x9c) == 0;
+}
+
