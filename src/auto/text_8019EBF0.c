@@ -10,3 +10,7 @@ void fn_8019EBF8(void* self) {
     fn_801C2590((char*)self + 0xbe8, 0, 0, 0x280, 0x1e0);
 }
 
+void fn_8019EC10(void* self) {
+    fn_801C2590((char*)self + 0xbe8);
+}
+
