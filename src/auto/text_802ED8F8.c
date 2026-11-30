@@ -3,3 +3,8 @@
 extern float lbl_8055E1D0;
 extern float lbl_8055E1D4;
 extern float lbl_8055E1D8;
+
+void fn_802ED914(float* self, float f)
+{
+    self[2] = f;
+}
