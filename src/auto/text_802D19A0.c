@@ -4,3 +4,8 @@
 int fn_802D19A0(char *self) {
     return *(int *)(self + 0x8a4);
 }
+
+void *fn_802D19A8(char *self, int i) {
+    return *(void **)(self + 0x6c0 + i * 4);
+}
+
