@@ -18,11 +18,11 @@ extern "C" void fn_8004C1DC(int p)
     }
 }
 
-void fn_8004C1FC(int p)
+extern "C" void fn_8004C1FC(int p)
 {
-    void *o = *(void **)(p + 0x3f0);
+    Object8004C1DC *o = *(Object8004C1DC **)(p + 0x3f0);
     if (o != 0) {
-        (*(void (**)(void *))(*(char **)o + 0x10))(o);
+        o->slot10();
     }
 }
 
