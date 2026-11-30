@@ -1,6 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_800EC6D0(char *obj, int bit, int set) {
+    if (set) {
+        *(unsigned *)(obj + 0x1a4) |= (1 << bit);
+    } else {
+        *(unsigned *)(obj + 0x1a4) &= ~(1 << bit);
+    }
+}
+
 int fn_800EC708(char *obj, int bit) {
     return (*(unsigned *)(obj + 0x1a4) & (1 << bit)) != 0;
 }
