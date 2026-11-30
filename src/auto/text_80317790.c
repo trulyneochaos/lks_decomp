@@ -23,3 +23,15 @@ int fn_8031782C(int *p, int flag)
     }
     return 0;
 }
+
+int fn_8031794C(int *p, int f) {
+    if (p[0] != 0 && p[9] != 0) {
+        if (f != 0) {
+            unsigned int *t = *(unsigned int **)(p[0] + 0x144);
+            t[p[1]] |= 0x100;
+        }
+        return p[9];
+    }
+    return 0;
+}
+
