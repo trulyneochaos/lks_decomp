@@ -108,10 +108,11 @@ char *fn_803CE738(const char *s, int ch)
 {
     const unsigned char *p = (const unsigned char *)s - 1;
     unsigned long c = (unsigned char)ch;
+    unsigned long x;
     const unsigned char *found = 0;
 
-    while (*++p) {
-        if (*p == c) found = p;
+    while ((x = *++p) != 0) {
+        if (x == c) found = p;
     }
     if (found) return (char *)found;
     if (c) return 0;
