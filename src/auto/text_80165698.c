@@ -14,3 +14,9 @@ void fn_80165698(S_80165698 *p, unsigned int v)
 {
     p->f13 = v;
 }
+
+void fn_801656A8(S_80165698 *p, unsigned int v)
+{
+    p->f15 = v;
+}
+
