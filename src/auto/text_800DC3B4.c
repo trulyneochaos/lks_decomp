@@ -14,3 +14,10 @@ public:
     virtual int slot20();
 };
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_800DC3B4(Object800DC3B4* p, short* q) {
+    if (p->slot20() == 0x83 && *q == *(short*)((char*)p + 0x3c)) {
+        q[1] = q[1] + 1;
+    }
+    return 0;
+}
