@@ -15,3 +15,13 @@ public:
 };
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_80085030(void *, void *);
+extern "C" int fn_80085664(void *);
+extern "C" int fn_8007BAE4(Cls8007BAE4 *self, void *arg)
+{
+    void *o = self->v10();
+    if (o != 0 && fn_80085030(o, arg) != 0)
+        return fn_80085664(o);
+    return 1;
+}
