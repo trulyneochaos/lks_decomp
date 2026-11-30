@@ -42,3 +42,12 @@ struct Data8015677C {
     char buf[0x20];
     int size;
 };
+
+extern "C" int fn_8015677C(Data8015677C *d, Stream8015677C *s)
+{
+    if (s->v30() != 0) {
+        s->v29(d->buf, d->size);
+        return 1;
+    }
+    return 0;
+}
