@@ -15,3 +15,8 @@ unsigned short fn_8023186C(char *p)
     return *(unsigned short *)(*(char **)(p + 4) + 0x44);
 }
 
+float fn_80231878(char *p)
+{
+    return *(float *)(*(char **)(p + 4) + 0x4c);
+}
+
