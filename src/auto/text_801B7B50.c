@@ -6,3 +6,9 @@ void *fn_801B7B50(unsigned char *data, unsigned int index)
 {
     return fn_80082354(data, index);
 }
+
+void fn_801B7B54(void *p, int v)
+{
+    *(int *)((char *)p + 0xa08) = v;
+}
+
