@@ -50,7 +50,7 @@ public:
     virtual void slotB4();
     virtual void slotB8();
     virtual void slotBC();
-    virtual void slotC0();
+    virtual void slotC0(int);
 };
 
 extern "C" short lbl_8055AA38;
