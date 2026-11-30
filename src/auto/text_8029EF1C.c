@@ -35,3 +35,14 @@ void fn_8029EF60(char *p, int v)
     *(int *)(p + 0x68) = v;
 }
 
+void fn_8029EF68(char *p, unsigned int i, int v)
+{
+    if (i > 1) {
+        return;
+    }
+    *(int *)(p + i * 4 + 0x6c) = v;
+}
+
+extern char lbl_80481A6A;
+int fn_8029EF80(int *p) { return p[4] == 0; }
+
