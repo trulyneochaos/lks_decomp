@@ -22,6 +22,23 @@ void fn_8045BB20(int a, int b, ...)
     va_start(ap, b);
 }
 
+int fn_8045BB88(char *p)
+{
+    int en = OSDisableInterrupts();
+    int n = *(unsigned short *)(p + 0xc) - *(unsigned short *)(p + 0x10);
+    int r;
+    if (n < 0) {
+        n += *(unsigned short *)(p + 6);
+    }
+    n = (unsigned short)n;
+    if (*(unsigned short *)(p + 0xe) != 0) {
+        n = (unsigned short)(n + 1);
+    }
+    r = *(int *)(p + 0x14) + n;
+    OSRestoreInterrupts(en);
+    return r;
+}
+
 void fn_8045C06C(void)
 {
     char *p = (char *)lbl_805585DC;
