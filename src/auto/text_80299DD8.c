@@ -4,6 +4,22 @@
 extern float lbl_8055D180;
 extern float lbl_8055D184;
 
+void fn_80299DD8(char *p, float x)
+{
+    float v;
+    if (x > lbl_8055D180) {
+        v = lbl_8055D180;
+    } else if (x < lbl_8055D184) {
+        v = lbl_8055D184;
+    } else {
+        v = x;
+    }
+    if (v != *(float *)(p + 0x100)) {
+        *(float *)(p + 0x100) = v;
+        *(unsigned char *)(p + 0xa2) |= 8;
+    }
+}
+
 void fn_80299EC0(char *p, float v)
 {
     if (v != *(float *)(p + 0xfc)) {
