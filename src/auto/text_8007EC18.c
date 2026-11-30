@@ -11,6 +11,6 @@ unsigned int fn_8007EC18(unsigned int *self)
 {
     unsigned int tmp;
     if (self[0] == 0)
-        fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_805550C0);
+        fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, &lbl_80554F0C, &lbl_805550C0);
     return *fn_8007EC84(&tmp, self[0] + 0x1c);
 }
