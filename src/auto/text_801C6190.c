@@ -22,3 +22,11 @@ void fn_801C623C(char *self, int v, unsigned int i)
     }
 }
 
+int fn_801C6254(char *p, unsigned int i)
+{
+    if (i >= 16) {
+        return 0;
+    }
+    return *(int *)(p + i * 4 + 0x584);
+}
+
