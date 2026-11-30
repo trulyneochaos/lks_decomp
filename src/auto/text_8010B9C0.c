@@ -22,6 +22,8 @@ public:
         *(int *)(self + 0x8c) = 0;
         fn_8010BA9C(self);
     }
+
+    ~C8010B9C0() {}
 };
 
 extern "C" char *fn_8010B9C0(char *self)
