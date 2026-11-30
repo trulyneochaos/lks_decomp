@@ -37,3 +37,9 @@ extern "C" void fn_800EC8D4(void* object, unsigned int value)
     *(unsigned int*)((unsigned char*)object + 0x20) = value;
 }
 
+extern "C" int fn_800EC8DC(int* p) {
+    int r = 0;
+    if (p[8] > 0) r = 1;
+    return r;
+}
+
