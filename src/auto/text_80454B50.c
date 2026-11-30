@@ -85,18 +85,18 @@ extern int fn_803E3368(void* p, int a, int b, void *c, void *d);
 extern int fn_803E3448(void* p, int a, int b, void *c, void *d);
 int fn_804555FC(char *p, int a, int b, int c, int d)
 {
-    int r;
+    int ok;
     *(int*)(p + 0xc) = c;
     *(int*)(p + 0x10) = d;
     p[0x16a] = 1;
     fn_803E34C0(p + 0xd8, *(int*)(p + 0x18), 0);
-    r = fn_803E3368(p + 0xd8, a, b, (void*)fn_80454B50, p + 0x1c);
-    if (r == 0) {
+    ok = fn_803E3368(p + 0xd8, a, b, (void*)fn_80454B50, p + 0x1c) == 0;
+    if (ok) {
         fn_80454080(p + 0x14, b);
     } else {
         p[0x16a] = 0;
     }
-    return r == 0;
+    return ok;
 }
 
 extern int fn_803E33E0(void* p, int a, int b);
