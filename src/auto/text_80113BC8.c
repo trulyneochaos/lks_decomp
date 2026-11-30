@@ -73,6 +73,18 @@ extern "C" int fn_80113C30(void *self)
     }
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" int fn_80113C54(void *self)
+{
+    VObj *object = *(VObj **)((char *)self + 0x540);
+    if (object != 0) {
+        return object->v21();
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern void fn_8007BA14(void *);
