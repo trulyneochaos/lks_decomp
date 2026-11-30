@@ -8,6 +8,29 @@ int fn_80207BE8(char *self)
     return *(unsigned short *)(p + 0x12) << 10;
 }
 
+#pragma global_optimizer off
+int fn_80207BF8(char *self)
+{
+    char *p = *(char **)(self + 8);
+    unsigned char b = p[5];
+
+    if (b == 1)
+        return (int)(p + 0x40);
+    if (b < 0xd && b > 6)
+        return *(int *)(p + 0x4c);
+    return 0;
+}
+#pragma global_optimizer reset
+int fn_80207C48(char *self)
+{
+    char *p = *(char **)(self + 8);
+    unsigned char b = p[5];
+
+    if (b == 2)
+        return (int)(p + 0x40);
+    return 0;
+}
+
 int fn_80207C68(char *self)
 {
     char *p = *(char **)(self + 8);
