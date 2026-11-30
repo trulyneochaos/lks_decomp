@@ -9,9 +9,10 @@ extern void fn_800AE7BC(void);
 extern void fn_80156FA4(void* self);
 void fn_800C37B8(char* self)
 {
-    char* p = fn_80169180();
-    if (p + 0x6a7c) {
-        fn_802E34CC();
+    char* p;
+
+    if ((p = fn_80169180() + 0x6a7c) != 0) {
+        fn_802E34CC(p);
     }
     fn_80236590((unsigned char*)(fn_80169180() + 0x38f0), 1);
     fn_800AE170();
