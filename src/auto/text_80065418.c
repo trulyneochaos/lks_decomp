@@ -8,3 +8,15 @@ extern void fn_803C552C(void *, void *, int, int);
 extern void dtor_800728BC(void *, int);
 extern void *dtor_80065484(void *, int);
 extern void __dl__FPv(void *);
+
+void *dtor_80065418(void *self, int flag)
+{
+    if (self != 0) {
+        dtor_800728BC((char *)self + 0xbb4, -1);
+        fn_803C552C((char *)self + 4, (void *)dtor_80065484, 0x148, 9);
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
