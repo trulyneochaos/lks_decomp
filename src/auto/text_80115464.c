@@ -16,3 +16,8 @@ int fn_80115474(char *p)
     return *(int *)(p + 0x674);
 }
 
+void fn_8011547C(char *p, int v)
+{
+    *(int *)(p + 0x674) = v;
+}
+
