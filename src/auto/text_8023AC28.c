@@ -8,18 +8,17 @@ void fn_8023B69C(void *);
 void *fn_8023ABC4(void *, int);
 void fn_8014E614(void);
 void fn_8014D564(void *, int, int);
-void fn_8023AC28(char *p)
+void fn_8023AC28(short *p)
 {
+    void *r;
     int i;
-    int off = 0;
     fn_8023B69C(p);
-    for (i = 0; i < *(int *)(p + 0x20); i++) {
-        void *r = fn_8023ABC4(p, *(short *)(p + off));
+    for (i = 0; i < *(int *)((char *)p + 0x20); i++) {
+        r = fn_8023ABC4(p, p[i]);
         if (r != 0) {
             fn_8014E614();
             fn_8014D564(r, 0x66, 0);
         }
-        off += 2;
     }
-    *(int *)(p + 0x20) = 0;
+    *(int *)((char *)p + 0x20) = 0;
 }
