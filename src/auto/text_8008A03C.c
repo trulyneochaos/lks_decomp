@@ -29,6 +29,11 @@ void fn_8008A060(char *p, float v)
     *(float *)(p + 0x1c) = r;
 }
 
+float fn_8008A09C(char *p)
+{
+    return *(float *)(p + 0x1c);
+}
+
 void fn_8008A0A4(char *p, float *v) {
     float a = v[0], b = v[1], c = v[2];
     *(float *)(p + 4) = a;
