@@ -6,15 +6,16 @@
 void fn_8033B694(void *p);
 void fn_8033B6F4(char *p)
 {
-    int i;
     int off = 0;
+    unsigned i = 0;
     *(int *)(p + 8) = 0;
     *(int *)(p + 4) = 0;
     *(char *)(p + 0x40c) = 0;
     *(int *)(p + 0x410) = -1;
     *(char *)(p + 0xc) = 0;
-    for (i = 0; i < 0x12; i++) {
+    do {
         fn_8033B694(p + off + 0x414);
+        i++;
         off += 8;
-    }
+    } while (i < 0x12);
 }
