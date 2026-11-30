@@ -4,6 +4,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 extern char lbl_80555EC8;
+typedef struct S801BD1A4 { char e[0x168]; char t[4]; int a; char b; } S801BD1A4;
 void fn_801BD208(void *);
 void *memcpy(void *, const void *, unsigned long);
 void *fn_801BD1A4(char *self) {
@@ -13,7 +14,7 @@ void *fn_801BD1A4(char *self) {
         p += 0x48;
     } while (p < self + 0x168);
     memcpy(self + 0x168, &lbl_80555EC8, 4);
-    *(int *)(self + 0x16c) = 0;
-    self[0x170] = 0;
+    ((int *)self)[0x16c / 4] = 0;
+    ((char *)self)[0x170] = 0;
     return self;
 }
