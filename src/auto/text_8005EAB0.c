@@ -1,2 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_8005EADC(void* dst, char* src);
+char* fn_8005EAB0(char* self, unsigned int index)
+{
+    if (*(unsigned int*)(self + 0x1c) <= index)
+        return 0;
+    return *(char**)(self + 0x20) + index * 0x2c;
+}
