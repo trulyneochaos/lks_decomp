@@ -27,3 +27,39 @@ LNode *fn_8008FB58(LIter *it, unsigned int key)
     it->cur = 0;
     return 0;
 }
+
+int fn_8008FBA8(int *p, int *x)
+{
+    int *tail;
+    if (p[0] == 0) {
+        p[0] = (int)x;
+    } else {
+        tail = find_tail((int *)p[0]);
+        tail[2] = (int)x;
+        if (x != 0) {
+            x[1] = (int)tail;
+            x[3] = p[3];
+            x[5] = (int)p;
+        }
+    }
+    if (++p[3] == 0) {
+        p[3] = 1;
+    }
+    return x[3];
+}
+
+void fn_8008FC18(LNode **head, LNode *n)
+{
+    LNode *prev, *next;
+
+    if (n == 0) return;
+    if (n == 0) return;
+    if (*head == n) *head = (*head)->next;
+    prev = n->prev;
+    next = n->next;
+    if (prev != 0) prev->next = next;
+    if (next != 0) next->prev = prev;
+    n->next = 0;
+    n->prev = 0;
+}
+
