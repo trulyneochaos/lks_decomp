@@ -11,3 +11,8 @@ void fn_80116CE4(char* self)
     self[0x70a] = 1;
 }
 
+void fn_80116CF0(char* self)
+{
+    self[0x70a] = 0;
+}
+
