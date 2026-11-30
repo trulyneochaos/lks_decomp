@@ -8,3 +8,14 @@ extern void fn_8014D324(void *, void *, int);
 extern void *fn_8014DD08(void *, void *, int);
 extern void fn_8014CBC8(void *, int);
 extern short lbl_80557A48;
+
+void fn_8023BFD8(void *a, int unused, void *c, void *d)
+{
+    void *r;
+    fn_8014E464(a);
+    fn_8014E47C(a, c);
+    fn_8014D324(a, d, 1);
+    r = fn_8014DD08(a, c, 0);
+    if (r != 0)
+        fn_8014CBC8(r, -lbl_80557A48);
+}
