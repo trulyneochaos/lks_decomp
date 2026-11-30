@@ -7,3 +7,14 @@ extern void fn_803C552C(void *, void (*)(void *), int, int);
 extern void fn_800DD36C(void *);
 extern void dtor_8004B6C8(void *, int);
 extern void __dl__FPv(void *);
+
+void *dtor_800DD794(void *p, int count)
+{
+    if (p != 0) {
+        fn_803C552C((char *)p + 0x20, fn_800DD36C, 0x30, 2);
+        dtor_8004B6C8(p, 0);
+        if (count > 0)
+            __dl__FPv(p);
+    }
+    return p;
+}
