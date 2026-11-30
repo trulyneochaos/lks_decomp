@@ -13,8 +13,11 @@ extern "C" int fn_802A3468() {
         Cls_802A3468 *o = fn_8008FEC8(fn_80059AB4() + 0x1614, 0x8b);
         if (o != 0) {
             return o->v03(0);
+        } else {
+            return 2;
         }
+    } else {
+        return 2;
     }
-    return 2;
 }
 #pragma cplusplus reset
