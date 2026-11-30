@@ -24,6 +24,10 @@ int fn_800ECBCC(char *p, unsigned int f) {
     return (*(unsigned short *)(p + 0x218) & f) != 0;
 }
 
+unsigned short fn_800ECBE4(char *p) {
+    return *(unsigned short *)(p + 0x218);
+}
+
 unsigned char fn_800ECBF4(void* p)
 {
     return *(unsigned char*)((char*)p + 0x27a);
