@@ -20,3 +20,17 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80182B3C(Dispatch80182B3C** arr, void* a2)
+{
+    int i;
+    Dispatch80182B3C** p = arr;
+
+    for (i = 0; i < 0x80; i++) {
+        if (*p != 0) {
+            (*p)->unk_0x9C(a2);
+        }
+        p++;
+    }
+}
+#pragma cplusplus reset
