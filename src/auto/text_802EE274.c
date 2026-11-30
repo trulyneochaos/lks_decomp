@@ -7,3 +7,6 @@ void fn_802EE29C(char* p)
 {
     *(char*)(p + 0x24) = 0;
 }
+
+void fn_802EE2C8(char *p, int v) { *(int *)(p + 0x1c) += v; }
+
