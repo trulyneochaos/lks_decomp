@@ -17,3 +17,4 @@ void fn_8008F6C4(void)
     fn_803C5434(lbl_804D9590 + 0x13c, (void *)fn_8004AF20, 0, 0xc, 0x33);
     lbl_80557658 = lbl_80558CD4 * lbl_80555DF0;
 }
+__declspec(section ".ctors") void* const __sinit_fn_8008F6C4 = (void*)fn_8008F6C4;
