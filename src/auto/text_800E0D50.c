@@ -18,6 +18,12 @@ void fn_800E0D74(char *p, float f) {
     }
 }
 
+void fn_800E0D94(char *p, float f) {
+    *(float *)(p + 0x48) = f;
+    *(float *)(p + 0x4c) = f;
+    *(float *)(p + 0x50) = f;
+}
+
 void fn_800E0DA4(char *p, char v) { p[0x56] = v; }
 
 void fn_800E0DAC(void* p) {
