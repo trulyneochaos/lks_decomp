@@ -4,6 +4,7 @@
 extern unsigned short lbl_80557640;
 extern unsigned int lbl_804D9590[64];
 extern unsigned int lbl_8055765C;
+#pragma optimize_for_size on
 void fn_8008DB80(void)
 {
     int i;
@@ -14,7 +15,7 @@ void fn_8008DB80(void)
     lbl_80557640 = 0;
     lbl_8055765C = 0;
 }
-
+#pragma optimize_for_size reset
 void fn_8008DBB4(unsigned int value)
 {
     if (lbl_80557640 < 0x40) {
