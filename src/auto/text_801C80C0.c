@@ -8,19 +8,18 @@ class E : public EB { public: virtual void v0(); virtual void v1(); };
 struct S { char pad[0x28]; E e[10]; };
 
 char *strcpy(char *, const char *);
-extern "C" int fn_801C80C0(char *self, int idx, V *o)
+extern "C" int fn_801C80C0(S *self, int idx, V *o)
 {
     if (o == 0) return 0;
-    return o->v1(self + idx * 0x14 + 0x28);
+    return o->v1(&self->e[idx]);
 }
 
 extern "C" void fn_801C80F4(void) {}
 
-extern "C" void fn_801C80F8(char *self, unsigned int idx)
+extern "C" void fn_801C80F8(S *self, unsigned int idx)
 {
     if (idx >= 10) return;
-    V *o = *(V **)(self + idx * 0x14 + 0x28 + 0x10);
-    o->v1(0);
+    self->e[idx].v1();
 }
 
 extern "C" int fn_801C8120(char *self, unsigned int idx, void *arg)
