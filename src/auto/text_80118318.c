@@ -19,5 +19,14 @@ struct VObj_80118318 {
     virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116();
 };
 
-extern int lbl_8049C9B8;
+extern char lbl_8049C9B8[];
 extern "C" void fn_80110534(void *);
+
+extern "C" char *fn_80118318(char *self) {
+    fn_80110534(self);
+    *(void **)self = (void *)&lbl_8049C9B8;
+    *(void **)(self + 0xc) = (char *)&lbl_8049C9B8 + 0x134;
+    ((VObj_80118318 *)self)->v116();
+    *(char *)(self + 0x732) = 0;
+    return self;
+}
