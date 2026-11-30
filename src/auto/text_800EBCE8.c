@@ -3,3 +3,7 @@
 
 void fn_800EBCE8(void) {
 }
+
+void fn_800EBCEC(void) {
+}
+
