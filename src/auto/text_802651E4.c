@@ -7,6 +7,16 @@ void fn_802651E4(int *dst, char *src) {
     dst[2] = *(int *)(src + 0x640);
 }
 
+void fn_80265200(char *dst, float *src) {
+    *(float *)(dst + 0x638) = src[0];
+    *(float *)(dst + 0x63c) = src[1];
+    *(float *)(dst + 0x640) = src[2];
+}
+
+void fn_8026521C(char *p) {
+    *(unsigned char *)(p + 0x354) = 1;
+}
+
 void fn_80265228(char *p)
 {
     *(unsigned char *)(p + 0x354) = 0;
