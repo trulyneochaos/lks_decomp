@@ -4,3 +4,14 @@
 #pragma optimize_for_size on
 
 extern int fn_8009B384(char *);
+
+char *fn_8009B4B4(char *self)
+{
+    int off;
+    unsigned int i;
+    for (i = 0, off = 0; i < *(unsigned int *)(self + 4); i++, off += 0xc) {
+        if (fn_8009B384(*(char **)(self + 8) + off) == 0)
+            return *(char **)(self + 8) + off;
+    }
+    return 0;
+}
