@@ -7,3 +7,14 @@ class V { public: virtual void v0(); virtual void v1(); virtual void v2(); virtu
 extern "C" V *fn_80165AF4(void *, int);
 extern "C" void fn_80166378(void *);
 extern "C" void fn_8016590C(void *, int);
+
+extern "C" void fn_80166308(void *self, void *a, int b)
+{
+    V *o = fn_80165AF4(a, b);
+
+    if (o == 0) {
+        fn_80166378(self);
+    } else {
+        fn_8016590C(self, o->v14(b, 1));
+    }
+}
