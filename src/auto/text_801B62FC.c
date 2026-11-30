@@ -40,3 +40,12 @@ int fn_801B6350(void* p) {
     return 1;
 }
 
+int fn_801B6374(void* p) {
+    short v = *(short*)((char*)p + 0x11c);
+
+    if (v == 0 || v == 0xb || (unsigned short)(v - 4) <= 3) {
+        return 1;
+    }
+    return 0;
+}
+
