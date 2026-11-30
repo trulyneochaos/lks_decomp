@@ -37,3 +37,10 @@ struct S80097774 {
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" unsigned fn_80097774(S80097774* self, unsigned arg)
+{
+    if (self->unk48.unk2C(0) == arg)
+        return 1;
+    return self->unk90.unk2C(0) == arg;
+}
