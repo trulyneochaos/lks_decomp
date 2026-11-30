@@ -15,6 +15,15 @@ void fn_802D8F04(Unk800E3B08 *obj)
     obj->unk_0x4 = 0;
 }
 
+void fn_802D8F10(char *p, int v)
+{
+    if (v != 0) {
+        *(unsigned short *)(p + 4) = *(unsigned short *)(p + 4) & 0xfffe;
+    } else {
+        *(unsigned short *)(p + 4) = *(unsigned short *)(p + 4) | 1;
+    }
+}
+
 void fn_802D8F38(char *p)
 {
     *(unsigned short *)(p + 4) = (*(unsigned short *)(p + 4) & 0x7fff) | 0x4000;
