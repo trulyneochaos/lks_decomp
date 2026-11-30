@@ -9,10 +9,14 @@ extern const float lbl_8055E234;
 extern const float lbl_8055E278;
 void fn_802EF6D8(char *self, void *a, void *b, void *c)
 {
-    fn_802EF654(self + 0x5c, b, *(void **)(self + 0xcc));
+    float f;
+    double d;
+    fn_802EF654(self + 0x5c, a, *(void **)(self + 0xcc));
     fn_802EF654(self + 0x70, b, *(void **)(self + 0xcc));
     *(void **)(self + 0x84) = c;
     fn_803D4F94(lbl_8055E270);
-    *(float *)(self + 0x2c) = lbl_8055E234;
-    *(float *)(self + 0x30) = lbl_8055E278 * (float)fn_803D4F94(lbl_8055E270);
+    f = lbl_8055E234;
+    d = lbl_8055E270;
+    *(float *)(self + 0x2c) = f;
+    *(float *)(self + 0x30) = lbl_8055E278 * (float)fn_803D4F94(d);
 }
