@@ -15,3 +15,10 @@ public:
 extern "C" int fn_800DD038(O *, short);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_800DD04C(O *self, int *arg) {
+    if (self->v6() == 0x2d1 && fn_800DD038(self, (short)*arg) != 0) {
+        *((unsigned char *)self + 0x4c) = 1;
+    }
+    return 0;
+}
