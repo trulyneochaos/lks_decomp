@@ -24,3 +24,10 @@ unsigned char fn_80228CD8(void* object)
     return *(unsigned char*)((unsigned char*)object + 0x4);
 }
 
+int fn_80228CE0(void *object)
+{
+    unsigned char *p = object;
+
+    return p[4] != p[5];
+}
+
