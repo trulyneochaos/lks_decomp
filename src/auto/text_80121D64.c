@@ -5,3 +5,6 @@ void fn_80121D7C(char *self, int v)
 {
     *(int *)(self + 0x37c) = v;
 }
+
+void fn_80121D90(int a, char b) { *(char *)(a + 0x384) = b; }
+
