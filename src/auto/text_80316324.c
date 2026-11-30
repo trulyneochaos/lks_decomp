@@ -18,3 +18,11 @@ public:
     virtual void v10(int);
     Child80316324* child;
 };
+
+extern "C" void fn_80316324(Obj80316324* self)
+{
+    if (self->child)
+        self->child->c0C(0x10001, 0, self);
+    if (self)
+        self->v10(1);
+}
