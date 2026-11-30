@@ -16,6 +16,17 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
 };
 extern "C" void fn_8008877C(char* p);
 extern "C" void* fn_8007BA14(char* p);
@@ -28,15 +39,18 @@ extern "C" void* fn_8004E92C(char* p);
 extern "C" void fn_8004E934(char* self);
 extern "C" void fn_8004E948(char* self);
 void fn_8004E8DC(char* self) {
-    (*(void (**)(void))(*(char**)(self + 0x28c) + 0x28))();
+    void** vt = *(void***)(*(char**)(self + 0x28c));
+    ((void (*)(void))vt[10])();
 }
 
 void fn_8004E8F0(char* self) {
-    (*(void (**)(void))(*(char**)(self + 0x28c) + 0x38))();
+    void** vt = *(void***)(*(char**)(self + 0x28c));
+    ((void (*)(void))vt[14])();
 }
 
 void fn_8004E904(char* self) {
-    (*(void (**)(void))(*(char**)(self + 0x28c) + 0x60))();
+    void** vt = *(void***)(*(char**)(self + 0x28c));
+    ((void (*)(void))vt[24])();
 }
 
 void fn_8004E918(char* self) {
