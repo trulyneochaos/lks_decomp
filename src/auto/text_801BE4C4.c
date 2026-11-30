@@ -19,18 +19,16 @@ unsigned int fn_801BE4F8(char *p)
     unsigned int best = 0;
     unsigned int max = 0;
     int idx = 0;
-    int off = 0;
-    int i = 5;
+    int i;
 
-    do {
-        unsigned int v = *(unsigned int *)(p + 0xf674 + off);
+    for (i = 0; i < 5; i++) {
+        unsigned int v = *(unsigned int *)(p + 0xf674 + i * 0x48);
         if (max < v) {
-            max = v;
             best = idx;
+            max = v;
         }
         idx++;
-        off += 0x48;
-    } while (--i);
+    }
     return best;
 }
 
