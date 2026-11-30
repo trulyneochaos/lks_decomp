@@ -11,3 +11,7 @@ typedef struct {
 typedef struct {
     unsigned int w[768];
 } S93538;
+
+void fn_80193560(void)
+{
+}
