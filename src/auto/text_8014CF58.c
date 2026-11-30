@@ -28,5 +28,10 @@ int fn_8014CF84(char *p)
 
 void fn_8014CF90(int a, short b) { *(short *)(*(int *)(a + 0xe8) + 8) = b; }
 
+int fn_8014CF9C(char *self)
+{
+    return *(short *)(*(char **)(self + 0xe8) + 8);
+}
+
 void fn_8014CFA8(char *self, short v) { *(short *)(*(char **)(self + 0xe8) + 6) = v; }
 
