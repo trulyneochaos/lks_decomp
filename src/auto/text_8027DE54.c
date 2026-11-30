@@ -39,12 +39,14 @@ void fn_8027DE98(unkStruct_DE54* self, float f)
     self->unk16 = 0;
 }
 
+#pragma scheduling off
 void fn_8027DED8(unkStruct_DE54* self, float f)
 {
+    float c = lbl_8055CF20;
     self->unk00 = 0;
-    self->unk04 = lbl_8055CF20 * f;
+    self->unk04 = c * f;
 }
-
+#pragma scheduling reset
 float fn_8027DEF0(unkStruct_DE54* self)
 {
     if (self->unk00 == 0) {
