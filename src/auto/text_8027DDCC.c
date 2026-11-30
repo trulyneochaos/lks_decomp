@@ -6,6 +6,11 @@ void* fn_8027DDCC(void) {
     return &lbl_805585A0;
 }
 
+int fn_8027DDD4(char *p)
+{
+    return *(int *)(p + 0x74);
+}
+
 int fn_8027DDEC(void)
 {
     return 0x0;
