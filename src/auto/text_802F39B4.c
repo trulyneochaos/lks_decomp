@@ -3,6 +3,12 @@
 
 extern unsigned char lbl_8055E348[8];
 static inline void bp(unsigned int v) {
-    *(volatile unsigned char *)0xCC008000 = 0x61;
+    volatile unsigned char *p = (volatile unsigned char *)0xCC008000;
+    *p = 0x61;
     *(volatile unsigned int *)0xCC008000 = v;
+}
+
+void fn_802F3A34(int i) {
+    bp(0xFE00C000);
+    bp(lbl_8055E348[i] << 14);
 }
