@@ -7,3 +7,13 @@ extern char lbl_8046FBE9[];
 void fn_8019B674(void)
 {
 }
+
+void fn_8019B678(void **p)
+{
+    p[1] = 0;
+    p[0] = lbl_804A49B0;
+    p[2] = 0;
+    p[0x24a] = 0;
+    p[3] = 0;
+}
+
