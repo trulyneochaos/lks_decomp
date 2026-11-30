@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 short fn_8014D130(int, int);
-short fn_8014D7F4(int);
+int fn_8014D7F4(int);
 int fn_8004F1F4(int);
 int fn_80207B00();
 int fn_8004F18C(int self) {
