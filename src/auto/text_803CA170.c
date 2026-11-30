@@ -7,9 +7,9 @@ typedef struct {
     int (*fn)(void);
 } Vt803CA170;
 
-int fn_803CA170(void)
+void fn_803CA170(void *a, void *b, void *c)
 {
-    return (*(Vt803CA170 **)(lbl_804C82E8 + 0x38))->fn();
+    (*(void (**)(void *, void *, void *))(*(char **)(lbl_804C82E8 + 0x38) + 0x20))(a, b, c);
 }
 
 int fn_803CA188(unsigned short *out, char *src, int flag)
