@@ -1,14 +1,14 @@
 #pragma global_optimizer off
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 
-extern const float lbl_8055A404;
+extern volatile const float lbl_8055A404;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern const float lbl_8055A500;
 void fn_8011FB9C(int param_1, unsigned short param_2)
 {
-    *(unsigned short *)(param_1 + 0x66c) = param_2;
     *(float *)(param_1 + 0x668) = lbl_8055A404;
+    *(unsigned short *)(param_1 + 0x66c) = param_2;
 }
 
 int fn_8011FBAC(int param_1)
