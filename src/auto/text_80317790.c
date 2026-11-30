@@ -12,6 +12,18 @@ int fn_8031779C(int *p, int f) {
     return 0;
 }
 
+int fn_803177E4(int *p, int flag)
+{
+    if (p[0] != 0 && p[4] != 0) {
+        if (flag != 0) {
+            unsigned int *t = *(unsigned int **)(p[0] + 0x144);
+            t[p[1]] |= 4;
+        }
+        return p[4];
+    }
+    return 0;
+}
+
 int fn_8031782C(int *p, int flag)
 {
     if (p[0] != 0 && p[5] != 0) {
