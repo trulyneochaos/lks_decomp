@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+struct V8 { float x, y, z, w, a, b, c, d; };
+struct V2 { float s, t; };
 void fn_80327974(float *p, float *q) {
     float b = q[1];
     float a = q[0];
