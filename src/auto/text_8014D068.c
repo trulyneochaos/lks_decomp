@@ -17,9 +17,23 @@ int fn_8014D080(char *p)
     return *(unsigned char *)(*(char **)(p + 0xe8) + 0xb) == 0;
 }
 
+int fn_8014D094(char *p)
+{
+    return *(unsigned char *)(*(char **)(p + 0xe8) + 0xb) == 1;
+}
+
 unsigned char fn_8014D0B8(char *p)
 {
     return *(unsigned char *)(*(char **)(p + 0xe8) + 0xec);
+}
+
+int fn_8014D0C4(char *self)
+{
+    unsigned char v = *(unsigned char *)(*(char **)(self + 0xe8) + 0xec);
+    if (v < 0x2b && v >= 0x27) {
+        return 1;
+    }
+    return 0;
 }
 
 void fn_8014D108(char *p, unsigned char v)
