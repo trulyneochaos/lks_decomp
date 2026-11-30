@@ -41,6 +41,12 @@ void fn_8014D108(char *p, unsigned char v)
     *(unsigned char *)(*(char **)(p + 0xe8) + 0xe) = v;
 }
 
+void fn_8014D114(char *p, unsigned idx, short v)
+{
+    if (idx >= 2) return;
+    *(short *)(*(char **)(p + 0xe8) + (idx & 0xff) * 2 + 0x24) = v;
+}
+
 void fn_8014D154(char *a, short b)
 {
     *(short *)(*(char **)(a + 0xe8) + 0x10) = b;
