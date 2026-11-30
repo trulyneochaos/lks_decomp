@@ -21,6 +21,13 @@ void fn_802D4FC0(char *p, int v) {
     *(int *)(p + 0x464) = *(int *)(p + 0x464) + 1;
 }
 
+void fn_802D4FF4(char *p, int v) {
+    *(int *)(p + *(int *)(p + 0x464) * 0x18 + 0x164) = 4;
+    *(int *)(p + *(int *)(p + 0x464) * 0x18 + 0x168) = v;
+    *(char *)(p + *(int *)(p + 0x464) * 0x18 + 0x16c) = 0x30;
+    *(int *)(p + 0x464) = *(int *)(p + 0x464) + 1;
+}
+
 void fn_802D503C(char *p, int v, char c) {
     *(int *)(p + *(int *)(p + 0x464) * 0x18 + 0x164) = 5;
     *(int *)(p + *(int *)(p + 0x464) * 0x18 + 0x168) = v;
