@@ -6,6 +6,8 @@ int fn_8019BC64(int param_1)
   return *(int *)(param_1 + 0x304);
 }
 
+void *fn_8019BC6C(void *p) { return *(void **)((char *)p + 0x308); }
+
 void fn_8019BC74(int *p)
 {
   *p = 0;
