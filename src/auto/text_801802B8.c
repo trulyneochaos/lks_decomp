@@ -17,3 +17,8 @@ int fn_801802D0(int* p) {
     return p[1];
 }
 
+unsigned char fn_801802D8(void* p)
+{
+    return *(unsigned char*)((char*)*(void**)((char*)p + 0xc) + 0x160);
+}
+
