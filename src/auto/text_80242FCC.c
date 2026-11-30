@@ -4,5 +4,13 @@ typedef struct {
     int v[6];
 } Tbl;
 
-extern Tbl lbl_80478100;
+extern const Tbl lbl_80478100;
 extern unsigned char fn_802D7728(void);
+
+int fn_80242FCC(void)
+{
+    Tbl t;
+
+    t = lbl_80478100;
+    return t.v[fn_802D7728()];
+}
