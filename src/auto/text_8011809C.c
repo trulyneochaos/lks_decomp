@@ -11,4 +11,12 @@ public:
     virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
     virtual int v98();
 };
+struct Obj8011809C { char pad[0xc]; VObj8011809C sub; };
 extern "C" void fn_80122888(char*, int);
+
+extern "C" void fn_8011809C(VObj8011809C *p, int a)
+{
+    if (p->v98() != 0 && *((char *)p + 0x731) != 0) {
+        fn_80122888((char *)p + 0x38, a);
+    }
+}
