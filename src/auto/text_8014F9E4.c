@@ -16,12 +16,13 @@ extern "C" int fn_8014DC10(int);
 extern "C" int fn_8014F9E4(int param_1, int *param_2)
 {
     V *o;
+    int g;
     int t;
 
     if (param_2 == 0) return 0;
     o = *(V **)(param_1 + 4);
-    t = fn_8014E8E0(lbl_80557800, (short)o->v8());
+    g = lbl_80557800;
+    t = fn_8014E8E0(g, (short)o->v8());
     *param_2 = fn_8014DC04();
-    fn_8014DC10(t);
-    return t;
+    return fn_8014DC10(t);
 }
