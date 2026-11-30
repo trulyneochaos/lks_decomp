@@ -13,11 +13,11 @@ float fn_8022904C(unsigned char *p)
 
 int fn_80229064(unsigned char *p)
 {
-    unsigned short v;
     if (p[4] == 0)
-        return -1;
-    v = *(unsigned short *)(p + 0xc);
-    if (v % 60 != 59)
-        return -1;
+        goto fail;
+    if (*(unsigned short *)(p + 0xc) % 60 != 59)
+        goto fail;
     return lbl_80476050[p[4]];
+fail:
+    return -1;
 }
