@@ -7,3 +7,9 @@ void fn_800EB034(void *p)
 {
     fn_80126864((char *)p + 0x16c);
 }
+
+void fn_800EB03C(void *p)
+{
+    fn_8009A6D0((char *)p + 0x178);
+}
+
