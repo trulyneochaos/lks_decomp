@@ -4,7 +4,7 @@
 extern int *lbl_805575F4;
 extern void fn_8007CABC(void *);
 extern void *memcpy(void *, const void *, unsigned int);
-#pragma global_register_alloc on
+#pragma optimization_level 3
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
@@ -19,15 +19,17 @@ static inline void put_hdr(int val)
 
 int fn_8007D098(int unused, char *src)
 {
-    int *p = lbl_805575F4;
+    register int *p asm("r30");
+    char *q;
 
+    p = lbl_805575F4;
     p[1] = 4;
     p[0] = 2;
     lbl_805575F4 += 2;
     fn_8007CABC(src);
-    src += 8;
-    fn_8007CABC(src);
-    memcpy(lbl_805575F4, src + 8, 8);
+    q = src + 8;
+    fn_8007CABC(q);
+    memcpy(lbl_805575F4, q + 8, 8);
     lbl_805575F4 += 2;
     return 1;
 }
