@@ -5,7 +5,7 @@ typedef struct {
     char* p;
 } Arg802DDA2C;
 
-extern void fn_802DDA8C(void* p, void* a);
+extern void fn_802DDA8C();
 
 void fn_802DDA2C(char* p, Arg802DDA2C a)
 {
