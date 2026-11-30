@@ -3,6 +3,21 @@
 
 extern void fn_80279E34(void *object);
 
+void *fn_8015815C(char *self, int id)
+{
+    char *p = *(char **)(self + 0xd8);
+    unsigned int n = *(unsigned int *)p;
+    unsigned int i;
+
+    p += 0x10;
+    for (i = 0; i < n; i++) {
+        if (*(int *)p == id)
+            return p;
+        p += 0x30;
+    }
+    return 0;
+}
+
 void fn_80158190(char *self, int a, int b)
 {
     *(int *)(self + 0x134) = a;
