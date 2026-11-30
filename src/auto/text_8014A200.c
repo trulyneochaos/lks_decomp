@@ -22,3 +22,5 @@ void fn_8014A2AC(void* p) { fn_80150E44((char*)p + 0x5c); }
 void fn_80150E4C(void* p);
 void fn_8014A2B4(void* p) { fn_80150E4C((char*)p + 0x5c); }
 
+char* fn_8014A2BC(void* p) { return (char*)p + 0x5c; }
+
