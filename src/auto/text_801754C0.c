@@ -24,3 +24,18 @@ extern "C" VObj* fn_801870AC(int a, short b);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_801754C0(char* self, int mode)
+{
+    if (mode != 4) {
+        return 0;
+    }
+    {
+        int s = fn_8016FEB0();
+        char buf[16];
+
+        fn_801813B0(self + 8, buf);
+        fn_801870AC(fn_80186BE4(), s)->vB8(buf);
+    }
+    return 1;
+}
