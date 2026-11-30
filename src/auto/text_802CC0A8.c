@@ -9,3 +9,17 @@ public:
 };
 extern "C" void* lbl_80557BA0;
 extern "C" void fn_802CA270(void* p);
+
+extern "C" void fn_802CC0A8(void) {
+    char* g = (char*)lbl_80557BA0;
+    if (g != 0) {
+        VObj802CC0A8* o;
+        fn_802CA270(g + 0x14c);
+        fn_802CA270(g + 0x170);
+        o = *(VObj802CC0A8**)g;
+        if (o != 0) {
+            o->v14(*(void**)(g + 4));
+        }
+    }
+    lbl_80557BA0 = 0;
+}
