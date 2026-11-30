@@ -9,11 +9,10 @@ struct VObj_801A114C {
 
 extern "C" void *lbl_80556628;
 extern "C" float lbl_8055B5F0;
-extern "C" int fn_8029FB1C(void *self, int a, int b, void *c, int d, int f, float e);
-
+extern "C" int fn_8029FB1C(float e, void *self, int a, int b, void *c, int d, int f);
 extern "C" void fn_801A114C(VObj_801A114C *self)
 {
-    if (fn_8029FB1C(self, *(int *)((char *)self + 0x68), 1, lbl_80556628, 1, lbl_8055B5F0, 0) != 0) {
+    if (fn_8029FB1C(lbl_8055B5F0, self, *(int *)((char *)self + 0x68), 1, lbl_80556628, 1, 0) != 0) {
         self->v2();
     }
 }
