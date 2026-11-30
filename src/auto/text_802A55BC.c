@@ -6,7 +6,7 @@ typedef struct PoolEntry {
     int unk_04;
     int unk_08;
     int unk_0C;
-    int pad_10[3];
+    int pad_10[4];
     unsigned char flag;
 } PoolEntry;
 
