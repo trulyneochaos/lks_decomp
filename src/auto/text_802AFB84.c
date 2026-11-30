@@ -8,6 +8,7 @@ typedef struct Unk800FC700 {
 extern unsigned char lbl_804D846C[];
 extern float lbl_8055D5B0;
 extern float lbl_8055D5B4;
+typedef struct V3i { int x, y, z; } V3i;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -24,10 +25,12 @@ void fn_802AFBBC(Unk800FC700* a, const float* b) {
     a->unk_34 = b[2];
 }
 
-void fn_802AFBD8(float *dst, float *src)
+void fn_802AFBD8(int *dst, int *src)
 {
-    dst[0] = src[0xb];
-    dst[1] = src[0xc];
+    int b = src[0xc];
+    int a = src[0xb];
+    dst[0] = a;
+    dst[1] = b;
     dst[2] = src[0xd];
 }
 
