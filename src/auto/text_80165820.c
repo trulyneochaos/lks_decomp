@@ -18,11 +18,11 @@ extern "C" void fn_80165508(void *, void *, void *);
 
 extern "C" int fn_80165820(void *a, void *b, void *c, void *d)
 {
-    char buf[0x38];
+    char buf[0x20];
     V80165820 *o = fn_80165AF4(a, b);
     if (o == 0)
         return 0;
     fn_80165494(buf, c);
-    fn_80165508(o->s30(), d, buf);
+    fn_80165508(o->s28(), d, buf);
     return 1;
 }
