@@ -5,11 +5,13 @@ typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 extern const float lbl_8055909C;
 void fn_8009897C(float *dst, float *a, float *b)
 {
-    dst[0] = a[0] - b[0];
-    dst[1] = a[1] - b[1];
+    int i;
+    for (i = 0; i < 2; i++)
+        dst[i] = a[i] - b[i];
     dst[2] = a[2] - b[2];
 }
 
+#pragma optimize_for_size on
 void fn_800989A0(char *self, float x, float y)
 {
     float *p;
@@ -25,3 +27,4 @@ void fn_800989A0(char *self, float x, float y)
     if ((float)(double)x > (float)(double)y)
         *(float *)(self + 0xa3c) = (float)(double)y;
 }
+#pragma optimize_for_size reset
