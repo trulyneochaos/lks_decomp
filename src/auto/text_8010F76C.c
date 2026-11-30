@@ -4,6 +4,16 @@
 extern const float lbl_8055A288;
 extern const float lbl_8055A28C;
 void *memcpy(void *dest, const void *src, unsigned int count);
+void fn_8010F76C(void *self)
+{
+    *(int *)((char *)self + 0x8) = 0;
+    *(int *)((char *)self + 0x4) = 0;
+    *(int *)((char *)self + 0x30) = 0;
+    *(int *)((char *)self + 0x34) = 6;
+    *(int *)((char *)self + 0x3c) = 0;
+    *(int *)((char *)self + 0x38) = 0;
+}
+
 void fn_8010F7EC(void *dest, const void *src)
 {
     memcpy(dest, src, 0x1c);
