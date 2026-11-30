@@ -20,3 +20,15 @@ public:
 };
 
 extern "C" int fn_8007C0BC(void *);
+
+extern "C" void fn_801822C8(Obj801822C8A *self, Obj801822C8B *p)
+{
+    int r;
+
+    if (fn_8007C0BC(self) != 0) {
+        r = self->v5();
+        if (r != 0) {
+            p->v11(p->field_e4, r);
+        }
+    }
+}
