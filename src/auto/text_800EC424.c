@@ -20,3 +20,11 @@ int fn_800EC478(char *p) {
 
 void fn_800EC4A0(char *p, int a, unsigned char b) { *(int *)(p + 0x260) = a; *(unsigned char *)(p + 0x25c) = b; }
 
+char *fn_800EC544(char *p)
+{
+    if (p[0x221] == 0) {
+        return 0;
+    }
+    return p + 0x221;
+}
+
