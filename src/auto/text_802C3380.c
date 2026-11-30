@@ -18,4 +18,3 @@ void *fn_802C3380(void *self)
     *(float *)(o + 0x34) = f;
     return self;
 }
-typedef struct S802C3380 { void *vt; char p0[0x15]; unsigned char a; char p1[6]; unsigned char b; char p2[0xf]; unsigned char c; char p3[3]; float x; float y; } S802C3380;
