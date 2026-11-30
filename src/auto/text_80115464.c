@@ -11,3 +11,8 @@ void fn_8011546C(char *p, unsigned char v)
     *(unsigned char *)(p + 0x334) = v;
 }
 
+int fn_80115474(char *p)
+{
+    return *(int *)(p + 0x674);
+}
+
