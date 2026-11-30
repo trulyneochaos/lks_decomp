@@ -8,3 +8,9 @@ int fn_802C707C(void) {
 void fn_802C7084(void) {
 }
 
+void fn_802C708C(void);
+void fn_802C7088(void)
+{
+    fn_802C708C();
+}
+
