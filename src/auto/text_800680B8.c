@@ -9,6 +9,7 @@ typedef struct S800680B8 {
     unsigned int unk80;
     char pad1[0x1c];
     unsigned int unka0;
+    char pad2[4];
     unsigned char unka8;
 } S800680B8;
 
@@ -18,9 +19,9 @@ int fn_800A224C(char *self);
 void fn_80068434(void *g, int b, int a, unsigned int f);
 int fn_800680B8(unsigned char *self)
 {
+    int ok;
     int a;
     int b;
-    int result;
     void *g;
 
     if (self == 0) {
@@ -33,7 +34,7 @@ int fn_800680B8(unsigned char *self)
     a = fn_800A2254();
     b = fn_800A224C((char *)self);
     fn_80068434(g, b, a, *(unsigned int *)(self + 0xa0));
-    result = 1;
     *(unsigned int *)(self + 0x80) = 4;
-    return result;
+    ok = 1;
+    return ok;
 }
