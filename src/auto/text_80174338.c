@@ -6,3 +6,10 @@ void fn_80174338(void)
 {
     fn_801E610C();
 }
+
+extern void fn_801E80A8(void);
+void fn_8017433C(void)
+{
+    fn_801E80A8();
+}
+
