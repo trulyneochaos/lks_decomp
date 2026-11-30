@@ -9,6 +9,16 @@ void fn_801B9188(char *p, int *src)
     *(int *)(q + 0x30) = *src;
 }
 
+void fn_801B91A0(char *p, int *src, float a, float b)
+{
+    char *q = *(char **)p;
+
+    if (q == 0) return;
+    *(int *)(q + 0x30) = *src;
+    *(float *)(q + 0x44) = a;
+    *(float *)(q + 0x48) = b;
+}
+
 void fn_801B91C0(char *p, float value)
 {
     char *q = *(char **)p;
