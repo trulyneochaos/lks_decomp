@@ -5,7 +5,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual int v3();
-    virtual int v4();
+    virtual void v4();
     virtual void v5();
     virtual void v6();
     virtual void v7();
