@@ -33,3 +33,5 @@ int fn_802AEC5C(void **handle)
     return *handle != 0;
 }
 
+void fn_802AEC70(void) {}
+
