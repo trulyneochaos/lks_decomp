@@ -8,11 +8,11 @@ void fn_8027E34C(unsigned char *self, int x)
 {
     int ok = 0;
 
-    if (x >= 0) {
-        if (x <= 0x7f)
-            ok = 1;
+    if (x >= 0 && x <= 0x7f) {
+        ok = 1;
     }
-    if (ok == 0)
+    if (ok == 0) {
         fn_8045BE3C(lbl_8047AB00, 0x136, lbl_8047AB00 + 0x145, x, 0, 0x7f);
+    }
     self[0x14] = x;
 }
