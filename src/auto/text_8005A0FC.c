@@ -5,3 +5,11 @@
 void __dl__FPv(void *);
 void *dtor_80059A74(void *, int);
 void fn_803C552C(void *, void *, int, int);
+
+void *dtor_8005A0FC(void *p, int f) {
+    if (p != 0) {
+        fn_803C552C((char *)p + 0xac, dtor_80059A74, 0x9c, 1);
+        if (f > 0) __dl__FPv(p);
+    }
+    return p;
+}
