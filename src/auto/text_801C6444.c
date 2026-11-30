@@ -12,5 +12,10 @@ void fn_801C644C(unsigned char* self, float f)
     self[0xfd0] = 1;
 }
 
+void fn_801C645C(unsigned char* self)
+{
+    self[0xfd0] = 0;
+}
+
 void fn_801C6474(char *p) { p[0xfc9] = 0; }
 
