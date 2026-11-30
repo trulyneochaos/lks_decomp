@@ -11,6 +11,11 @@ void fn_801BF9B8(char *p, unsigned int idx)
     *(unsigned char *)(p + 0x10) |= (unsigned char)(1 << idx);
 }
 
+int fn_801BF9D4(char *p, unsigned int idx)
+{
+    return (*(unsigned char *)(p + 0x10) >> idx) & 1;
+}
+
 int fn_801BF9E4(char *p)
 {
     return *(int *)(p + 0x3ec);
