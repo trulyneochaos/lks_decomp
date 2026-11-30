@@ -1,13 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-// An 8-byte-aligned float pair: the unit MWCC's paired-single code generation works on.
-typedef union
-{
-    float f[2];
-    double align;
-} Vec2;
-
 typedef struct
 {
     float x, y, z;
