@@ -21,3 +21,13 @@ int fn_800544B4(int *a, unsigned int i)
     }
     return a[i];
 }
+
+void fn_800544D0(int *a)
+{
+    int i;
+
+    for (i = 0; i < 0x114; i++)
+        a[i] = 0;
+}
+#pragma optimize_for_size reset
+
