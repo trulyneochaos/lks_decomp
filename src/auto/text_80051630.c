@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_8004BDB4(void *, void *);
+
 void fn_8004E4EC(void *);
 void fn_80051630(char *p)
 {
@@ -36,6 +38,16 @@ void fn_80051654(void)
 
 void fn_80051658(void)
 {
+}
+
+void *fn_8005166C(char *p)
+{
+    return (*(void *(**)(void *))(*(unsigned int *)(p + 0x18) + 0xa4))((void *)(p + 0x18));
+}
+
+void *fn_8005167C(char *p)
+{
+    return (*(void *(**)(void *))(*(unsigned int *)(p + 0x18) + 0xa0))((void *)(p + 0x18));
 }
 
 int fn_8004DB88(void *, int);
