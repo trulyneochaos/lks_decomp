@@ -29,7 +29,7 @@ public:
 
 extern "C" void fn_80052238(char *self)
 {
-    int i;
+    unsigned i;
     for (i = 0; i < 0x144; i++) {
         Unit *u = *(Unit **)(self + i * 4 + 0x770);
         if (u->IsActive()) {
