@@ -61,6 +61,11 @@ unsigned char fn_80231284(char *self)
     return *(unsigned char *)(*(char **)(self + 4) + 0x2e);
 }
 
+unsigned char fn_80231290(char **p)
+{
+    return *(unsigned char *)(p[1] + 0x26);
+}
+
 unsigned short fn_8023135C(void* self)
 {
     unsigned char* entry = *(unsigned char**)((unsigned char*)self + 4);
