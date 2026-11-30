@@ -14,3 +14,14 @@ int fn_8015F790(char *p)
     return -1;
 }
 
+void fn_8015F7AC(char *p, int v)
+{
+    if (v < 0) {
+        *(unsigned char *)(p + 0x7b19) = 0;
+        *(int *)(p + 0x7b1c) = -1;
+        return;
+    }
+    *(int *)(p + 0x7b1c) = v;
+    *(unsigned char *)(p + 0x7b19) = 1;
+}
+
