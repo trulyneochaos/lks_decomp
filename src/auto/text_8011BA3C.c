@@ -15,3 +15,13 @@ struct VObj_8011BA3C {
 
 extern void *fn_800AEE70();
 extern void fn_800B7E40(void *, int, int);
+
+extern "C" void fn_8011BA3C(VObj_8011BA3C *self)
+{
+    *(int *)((char *)self + 0xaf0) = 0;
+    fn_800B7E40(fn_800AEE70(), *(int *)((char *)self + 0x18), 1);
+    if (*(unsigned char *)((char *)self + 0x594) != 0) {
+        self->v70();
+    }
+}
+#pragma cplusplus reset
