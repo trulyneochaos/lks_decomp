@@ -5,7 +5,7 @@ extern const float lbl_8055A29C;
 extern const float lbl_8055A2A0;
 void fn_80116B50(char *self, float value)
 {
-    if (value > lbl_8055A29C)
+    if (lbl_8055A29C < value)
         value = lbl_8055A29C;
     else if (value < lbl_8055A2A0)
         value = lbl_8055A2A0;
