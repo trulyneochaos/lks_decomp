@@ -13,6 +13,7 @@ typedef struct Unk801BBB08 {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_801BA56C(void *, float);
+extern const float lbl_8055BA00;
 void fn_801BBF80(Unk801BBB08 *self, float f)
 {
     Unk801BBB08El *p = &self->arr[self->unk0];
