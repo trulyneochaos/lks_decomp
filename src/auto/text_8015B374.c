@@ -5,6 +5,10 @@ unsigned char fn_8015B374(void* arg0) {
     return *(unsigned char*)((char*)arg0 + 0x10b4);
 }
 
+void fn_8015B3A0(void* arg0, int idx, unsigned char val) {
+    *(unsigned char*)((char*)arg0 + idx + 0x1062) = val;
+}
+
 int fn_8015B3B8(void)
 {
     return 0x1;
