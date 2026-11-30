@@ -23,6 +23,7 @@ typedef struct {
     int f44;
     char pad48[8];
     int f50;
+    char pad54[4];
     int f58;
     char pad5c[8];
     int f64;
@@ -56,35 +57,35 @@ typedef struct {
 
 
 
-void fn_802EF174(int p) {
-    *(float *)(p + 0x2c) = lbl_8055E234;
-    *(float *)(p + 0x30) = lbl_8055E238;
-    *(int *)(p + 0x4) = 0;
-    *(int *)(p + 0xc) = 0;
-    *(int *)(p + 0x10) = 0;
-    *(int *)(p + 0x14) = 0;
-    *(unsigned char *)(p + 0xc8) = 0;
-    *(int *)(p + 0xcc) = 0;
-    *(int *)(p + 0x20) = 0x80;
-    *(int *)(p + 0x28) = 0;
-    *(int *)(p + 0x3c) = 0;
-    *(int *)(p + 0x44) = 0;
-    *(int *)(p + 0x50) = 0;
-    *(int *)(p + 0x58) = 0;
-    *(int *)(p + 0x64) = 0;
-    *(int *)(p + 0x6c) = 0;
-    *(int *)(p + 0x78) = 0;
-    *(int *)(p + 0x80) = 0;
-    *(int *)(p + 0x84) = 0;
-    *(int *)(p + 0xbc) = 0;
-    *(int *)(p + 0xc4) = 0;
-    *(int *)(p + 0x90) = 0;
-    *(int *)(p + 0x98) = 0;
-    *(int *)(p + 0xa4) = 0;
-    *(int *)(p + 0xac) = 0;
-    *(int *)(p + 0xb0) = 0;
-    *(float *)(p + 0xd4) = lbl_8055E234;
-    *(int *)(p + 0xdc) = 0;
+void fn_802EF174(Obj_802EF174 *p) {
+    p->f04 = 0;
+    p->f0c = 0;
+    p->f10 = 0;
+    p->f14 = 0;
+    p->fc8 = 0;
+    p->fcc = 0;
+    p->f20 = 0x80;
+    p->f28 = 0;
+    p->f2c = lbl_8055E234;
+    p->f30 = lbl_8055E238;
+    p->f3c = 0;
+    p->f44 = 0;
+    p->f50 = 0;
+    p->f58 = 0;
+    p->f64 = 0;
+    p->f6c = 0;
+    p->f78 = 0;
+    p->f80 = 0;
+    p->f84 = 0;
+    p->fbc = 0;
+    p->fc4 = 0;
+    p->f90 = 0;
+    p->f98 = 0;
+    p->fa4 = 0;
+    p->fac = 0;
+    p->fb0 = 0;
+    p->fd4 = lbl_8055E234;
+    p->fdc = 0;
 }
 
 void fn_802EF1F8(int p) {
