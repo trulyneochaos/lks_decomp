@@ -8,5 +8,7 @@ int fn_80140B3C(int a, int b, int c) { return fn_80140B64(a, b, c, -2); }
 
 int fn_80140B44(int a, int b, int c) { return fn_80140B64(a, b, c, -3); }
 
+int fn_80140B4C(int a, int b, int c) { return fn_80140B64(a, b, c, -4); }
+
 int fn_80140B5C(int a, int b, int c) { return fn_80140B64(a, b, c, -6); }
 
