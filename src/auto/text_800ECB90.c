@@ -15,6 +15,11 @@ void fn_800ECBA0(char *p)
     *(unsigned short *)(p + 0x218) = 0;
 }
 
+void fn_800ECBAC(char *p, unsigned short f)
+{
+    *(unsigned short *)(p + 0x218) |= f;
+}
+
 int fn_800ECBCC(char *p, unsigned int f) {
     return (*(unsigned short *)(p + 0x218) & f) != 0;
 }
