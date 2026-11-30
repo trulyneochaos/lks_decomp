@@ -3,3 +3,12 @@
 
 extern char lbl_80493414[];
 extern void fn_8045BE3C(const char*, int, const char*, ...);
+struct Unk8038AF94 { char pad[0xdc]; unsigned char table[8][2]; };
+
+unsigned char fn_8038AF94(char* self, unsigned int idx)
+{
+    if (idx >= 0x10) {
+        fn_8045BE3C(lbl_80493414, 0x200, lbl_80493414 + 0x130);
+    }
+    return *(unsigned char*)(self + 0xdc + (idx / 4) * 2 + idx % 4);
+}
