@@ -6,6 +6,11 @@ extern short lbl_80476050[];
 
 extern float lbl_804A7358[];
 extern short lbl_80476050[];
+float fn_8022904C(unsigned char *p)
+{
+    return lbl_804A7358[p[4]];
+}
+
 int fn_80229064(unsigned char *p)
 {
     unsigned short v;
