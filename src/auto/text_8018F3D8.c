@@ -15,12 +15,8 @@ char *fn_8018F3D8(int unused, char *p)
 {
     char c = 0;
 
-    while (c != '\r') {
-        c = *p;
-        if (c == '\n')
-            break;
+    while (c != '\r' && (c = *p) != '\n')
         p++;
-    }
     return p + 1;
 }
 
