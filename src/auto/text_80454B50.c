@@ -112,6 +112,22 @@ int fn_804556A0(char* self, int a, int b)
     return r;
 }
 
+int fn_8045571C(char *p, int a, int b, int c, int d)
+{
+    int r;
+    *(int*)(p + 0xc) = c;
+    *(int*)(p + 0x10) = d;
+    p[0x16a] = 1;
+    fn_803E34C0(p + 0xd8, *(int*)(p + 0x18), 0);
+    r = fn_803E3448(p + 0xd8, a, b, (void*)fn_80454B50, p + 0x1c);
+    if (r == 0) {
+        fn_804540E4(p + 0x14, b);
+    } else {
+        p[0x16a] = 0;
+    }
+    return r == 0;
+}
+
 void fn_804557C4(char *obj)
 {
     fn_80454134(obj + 0x14);
