@@ -4,17 +4,20 @@
 extern int lbl_804F0C2C[];
 extern char lbl_804F0BA8[];
 typedef struct N { int v; struct N *next; } N;
+static inline void N_init(N *n, void *next)
+{
+    n->v = 0x1e;
+    n->next = (N *)next;
+}
 #pragma global_optimizer off
 void fn_803953C0(void)
 {
-    char *b = lbl_804F0BA8;
-    int *p = (int *)(b + 0x84);
-    int *q;
-    p[0] = 0x1e;
-    p[1] = (int)b;
-    q = (int *)(b + 0x114);
-    q[0] = 0x1e;
-    q[1] = (int)(b + 0x90);
+    N *a = (N *)(lbl_804F0BA8 + 0x84);
+    N *b = (N *)(lbl_804F0BA8 + 0x114);
+    a->v = 0x1e;
+    a->next = (N *)lbl_804F0BA8;
+    b->v = 0x1e;
+    b->next = (N *)(lbl_804F0BA8 + 0x90);
 }
 #pragma global_optimizer reset
 int fn_80395A6C(void)
