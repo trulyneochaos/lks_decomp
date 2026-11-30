@@ -12,3 +12,15 @@ extern "C" void OSReport(const char *, ...);
 extern "C" void fn_80181410(void *, char *);
 extern char lbl_80472FC8[];
 extern O *lbl_8055797C;
+
+extern "C" int fn_801D0014(void *self)
+{
+    char buf[16];
+    if (lbl_8055797C) {
+        lbl_8055797C->v16(buf);
+    } else {
+        OSReport(lbl_80472FC8 + 0x4a);
+    }
+    fn_80181410(self, buf);
+    return 1;
+}
