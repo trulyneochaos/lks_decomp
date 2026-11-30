@@ -13,5 +13,3 @@ void fn_80327974(float *p, float *q) {
     p[6] *= b;
     p[7] = p[7] * b + 1.0f - b;
 }
-struct V8 { float x, y, z, w, a, b, c, d; };
-struct V2 { float s, t; };
