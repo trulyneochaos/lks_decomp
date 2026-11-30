@@ -33,3 +33,18 @@ void fn_801063C4(char *p, unsigned char v)
         *q = v;
     }
 }
+
+int fn_801063D8(unsigned char *p)
+{
+    int state = p[0];
+
+    if (state == 2) {
+        unsigned char *q = *(unsigned char **)(p + 4);
+        if (q != 0) return *q;
+    } else if (state == 0) {
+        unsigned char *q = *(unsigned char **)(p + 8);
+        if (q != 0) return *(signed char *)(q + 0x19);
+    }
+    return 2;
+}
+
