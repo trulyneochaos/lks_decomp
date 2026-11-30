@@ -55,6 +55,11 @@ float fn_802315D0(char **p)
     return *(float *)(*p + 0x34);
 }
 
+unsigned char fn_802315DC(char **p)
+{
+    return *(unsigned char *)(*p + 0x59);
+}
+
 float fn_802315E8(char **p)
 {
     return *(float *)(*p + 0x38);
