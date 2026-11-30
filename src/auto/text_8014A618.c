@@ -10,3 +10,14 @@ public:
 struct Self { char pad[0x28]; VObj *o; char pad2[0x384 - 0x2c]; int f384; };
 struct Other { char pad[0x40]; int f40; };
 extern "C" void fn_802BE95C(Other *, int);
+
+extern "C" void fn_8014A618(Self *self, Other *other)
+{
+    if (other == 0) {
+        self->f384 = -1;
+    } else {
+        self->f384 = other->f40;
+        short r = self->o->v2();
+        fn_802BE95C(other, r);
+    }
+}
