@@ -7,3 +7,11 @@ char *fn_800608D4(char *base, unsigned int i)
         return 0;
     return base + i * 0x10c;
 }
+
+char *fn_800608F0(char *base, unsigned int i)
+{
+    if (i >= 0x200)
+        return 0;
+    return base + 0xd9c0 + i * 4;
+}
+
