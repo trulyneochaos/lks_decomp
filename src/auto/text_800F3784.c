@@ -3,3 +3,13 @@
 
 extern const float lbl_8055A000;
 extern const float lbl_8055A010;
+
+void fn_800F3784(char *p)
+{
+    float v = lbl_8055A000;
+
+    *(float *)(p + 0x0) = v;
+    *(float *)(p + 0x4) = v;
+    *(float *)(p + 0x8) = v;
+    *(float *)(p + 0xc) = v;
+}
