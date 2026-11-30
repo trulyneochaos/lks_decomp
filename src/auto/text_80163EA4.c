@@ -14,3 +14,14 @@ public:
 
 extern "C" void fn_80163CCC();
 extern "C" void fn_80163E18(void *, int);
+
+extern "C" void fn_80163EA4(void *self, int arg, int flag)
+{
+    if (flag != 0) {
+        fn_80163CCC();
+    } else {
+        (*(Obj80163EA4 **)((char *)self + 0x10))->v38(0);
+        (*(Obj80163EA4 **)((char *)self + 0x10))->v30(arg);
+    }
+    fn_80163E18(self, arg);
+}
