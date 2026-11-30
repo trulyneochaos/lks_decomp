@@ -19,9 +19,4 @@ void* fn_800CC214(void* p) {
     *(char*)(c + 0x338) = 0;
     return p;
 }
-typedef struct S800CC214 {
-    void* vt;
-    char pad4[0x330];
-    int f334;
-    char f338;
-} S800CC214;
+
