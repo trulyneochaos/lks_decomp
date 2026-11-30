@@ -1,5 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma optimize_for_size on
 
 extern void fn_803209B0(void**, void*);
 extern void fn_80084C68(void*);
@@ -56,5 +57,19 @@ extern void fn_8008495C(void*);
 void fn_8006504C(unsigned char* self)
 {
     fn_8008495C(self + 0x90);
+}
+
+char* fn_80065054(int c)
+{
+    int i;
+
+    for (i = 0; i < 0x1f; i++) {
+        char* e = &lbl_80497738[i * 8];
+
+        if (c == *e) {
+            return e;
+        }
+    }
+    return 0;
 }
 
