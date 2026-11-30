@@ -11,6 +11,18 @@ int fn_800642F0(void)
     return 0x0;
 }
 
+void fn_800642F8(char *p, int dec)
+{
+    if (dec != 0) {
+        if (*(int *)(p + 0x9c) == 0) {
+            return;
+        }
+        *(int *)(p + 0x9c) = *(int *)(p + 0x9c) - 1;
+        return;
+    }
+    *(int *)(p + 0x9c) = *(int *)(p + 0x9c) + 1;
+}
+
 int fn_80064328(char *p)
 {
     return *(unsigned int *)(p + 0x9c) == 0;
