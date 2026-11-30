@@ -4,3 +4,9 @@
 void fn_8014DC04(void)
 {
 }
+
+void fn_8014DC08(char *p, short v)
+{
+    *(short *)(p + 0xc0) = v;
+}
+
