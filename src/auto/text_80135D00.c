@@ -11,4 +11,13 @@ public:
     int pad;
     void *operator new(unsigned long size, void *heap) { return fn_800733DC(size, heap); }
     Unk80135D00(void *heap) { fn_80135F38(this, heap); }
+    ~Unk80135D00() {}
 };
+
+extern "C" void *fn_80135D00(void *heap)
+{
+    if (heap != 0) {
+        lbl_805577C0 = new (heap) Unk80135D00(heap);
+    }
+    return lbl_805577C0;
+}
