@@ -13,6 +13,12 @@ void fn_801C30C8(void)
 {
 }
 
+void fn_801C30CC(VObj *p)
+{
+    *(int *)((char *)p + 0xc0) = 0;
+    p->v13();
+}
+
 void fn_801C30E4(char* p) {
     fn_80068F48(p + 0x10);
 }
