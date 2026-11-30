@@ -7,17 +7,23 @@ public:
     virtual void v0(); virtual void v1(int, int, void *);
 };
 
+typedef struct {
+    void *vptr;
+    char pad[0xe4];
+    Obj8031C43C *obj;
+} Self8031C43C;
+
 extern char lbl_804AEDD8[];
 extern void dtor_80320314(void *, int);
-void *fn_8031C43C(void *self)
+extern "C" void *fn_8031C43C(void *self)
 {
-    int *o;
+    Obj8031C43C *o;
 
     if (self != 0) {
-        o = *(int **)((char *)self + 0xe8);
         *(void **)self = lbl_804AEDD8;
+        o = *(Obj8031C43C **)((char *)self + 0xe8);
         if (o != 0) {
-            ((void (*)(int *, int, int, void *))(*(void ***)o)[3])(o, 0x10003, 0, self);
+            o->v1(0x10003, 0, self);
         }
         dtor_80320314(self, 0);
     }
