@@ -10,21 +10,13 @@ void fn_801CAE38(void* unused, char** pp)
     *pp += 2;
 }
 
-void fn_801CAE74(void *unused, char **pp)
+void fn_801CAE74(void* unused, char** pp)
 {
-    register char *p = *pp;
-    char *q;
-
-    *p = 0x1c;
-    q = p + 1;
-    *pp = q;
-    *q = 6;
-    *pp = q + 1;
-    *(unsigned short *)(q + 1) = 1;
+    *(*pp)++ = 0x1c;
+    *(*pp)++ = 6;
+    *(short*)(*pp) = 1;
     *pp += 2;
-    p = *pp;
-    *p = 0x12;
-    *pp = p + 1;
+    *(*pp)++ = 0x12;
 }
 
 void fn_801CAEC0(void *unused, char **pp)
