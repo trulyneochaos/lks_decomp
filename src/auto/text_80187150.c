@@ -57,6 +57,7 @@ public:
 };
 #pragma cplusplus off
 
+
 int fn_80187150(int param_1, short param_2) {
     return (short)(param_2 + 0x146);
 }
