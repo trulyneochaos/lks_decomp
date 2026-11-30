@@ -5,18 +5,17 @@
 extern const short lbl_8055AA38;
 int fn_800606D8(char *p, int value)
 {
-    int i, j;
+    int i;
+    unsigned int j;
 
     if (lbl_8055AA38 < value) {
         for (i = 0; i < 8; i++) {
-            char *base = p + i * 0x20;
-
             if (*(signed char *)(p + 0x100 + i) > 0) {
                 for (j = 0; j < 0x10; j++) {
-                    if (*(short *)(base + j * 2) == value) {
+                    if (*(short *)(p + i * 0x20 + j * 2) == value) {
                         for (; j < 0xf; j++)
-                            *(short *)(base + j * 2) = *(short *)(base + (j + 1) * 2);
-                        *(short *)(base + 0x1e) = lbl_8055AA38;
+                            *(short *)(p + i * 0x20 + j * 2) = *(short *)(p + i * 0x20 + j * 2 + 2);
+                        *(short *)(p + i * 0x20 + 0x1e) = lbl_8055AA38;
                         *(signed char *)(p + 0x100 + i) -= 1;
                         return 1;
                     }
