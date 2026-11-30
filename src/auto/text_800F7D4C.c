@@ -7,3 +7,9 @@ void fn_800F7D4C(void)
 {
     fn_800FA03C();
 }
+
+void fn_800F7D50(void)
+{
+    fn_800F9FEC();
+}
+
