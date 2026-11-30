@@ -46,3 +46,5 @@ void fn_8029EF68(char *p, unsigned int i, int v)
 extern char lbl_80481A6A;
 int fn_8029EF80(int *p) { return p[4] == 0; }
 
+int fn_8029EF90(int *p) { return p[4] == 3; }
+
