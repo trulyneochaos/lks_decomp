@@ -4,3 +4,6 @@
 void fn_8022D354(void)
 {
 }
+
+void fn_8022D358(void) {}
+
