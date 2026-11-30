@@ -5,6 +5,7 @@ extern char lbl_8046FD57[];
 extern char lbl_805578CC[];
 void fn_8008D7CC(int, int, char *);
 void fn_802B6570(char *);
+extern char lbl_805578CC[4];
 void fn_8019DE08(int a, int b) { fn_8008D7CC(a, b, lbl_805578CC); }
 
 void fn_8008D868(void *, void *);
