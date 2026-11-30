@@ -7,4 +7,10 @@ unsigned short fn_803814B0(char *p) {
     return 0;
 }
 
+int fn_803814CC(char *p) {
+    char *q = *(char **)(p + 8);
+    if (q != 0) return (int)q + *(int *)(q + 0x10);
+    return 0;
+}
+
 unsigned short fn_8038150C(char *p) { char *q = *(char **)(p + 0xc); if (q) return *(unsigned short *)(q + 0xc); return 0; }
