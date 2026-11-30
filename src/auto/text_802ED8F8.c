@@ -4,13 +4,18 @@ extern float lbl_8055E1D0;
 extern float lbl_8055E1D4;
 extern float lbl_8055E1D8;
 
+#pragma scheduling off
 void fn_802ED8F8(float* self)
 {
-    self[0] = lbl_8055E1D0;
-    self[1] = lbl_8055E1D4;
-    self[2] = lbl_8055E1D8;
+    float c, b, a;
+    a = lbl_8055E1D0;
+    b = lbl_8055E1D4;
+    c = lbl_8055E1D8;
+    self[0] = a;
+    self[1] = b;
+    self[2] = c;
 }
-
+#pragma scheduling reset
 void fn_802ED914(float* self, float f)
 {
     self[2] = f;
