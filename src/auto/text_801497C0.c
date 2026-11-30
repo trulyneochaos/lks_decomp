@@ -21,7 +21,7 @@ typedef struct Self801497C0 {
     int f58;
 } Self801497C0;
 
-extern short lbl_8055AA38;
+extern const short lbl_8055AA38;
 extern void fn_801493D4(void*, int);
 #pragma global_optimizer off
 void fn_801497C0(void* self, void* ev)
@@ -29,14 +29,14 @@ void fn_801497C0(void* self, void* ev)
     short s;
     int v;
     void* p;
-    short z;
+    int z;
 
     switch (*(int*)((char*)ev + 0x0)) {
     case 0x11:
         p = *(void**)((char*)ev + 0xc);
         v = *(int*)((char*)p + 0x0);
-        s = *(short*)((char*)p + 0x4);
         *(int*)((char*)self + 0x4c) = v;
+        s = *(short*)((char*)p + 0x4);
         *(short*)((char*)self + 0x50) = s;
         *(int*)((char*)self + 0x54) = v;
         *(int*)((char*)self + 0x58) = s;
