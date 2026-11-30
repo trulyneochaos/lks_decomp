@@ -18,3 +18,15 @@ extern void fn_801CBA98(unsigned char *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+int fn_801CE834(void)
+{
+    struct { void *vt; WordPair pair; } s;
+
+    s.vt = lbl_804985F4;
+    fn_80372514(&s.pair, (const WordPair *)(lbl_8055797C[1] + 0x160));
+    fn_8008404C((char *)&s);
+    fn_800840C8((char *)&s);
+    fn_801CBA98(lbl_8055797C[1]);
+    return 1;
+}
