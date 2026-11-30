@@ -5,6 +5,10 @@ void fn_80126C74(void)
 {
 }
 
+void fn_80126C78(void)
+{
+}
+
 int fn_80126C7C(void)
 {
     return 0x0;
