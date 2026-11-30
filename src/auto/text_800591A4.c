@@ -58,6 +58,21 @@ int fn_80059244(void* self)
     return fn_80089CB8(*(void**)((unsigned char*)self + 0x9c));
 }
 
+void fn_8005924C(unsigned char *p, float v)
+{
+    double d = v;
+    *(float *)(p + 0x1c) = v;
+    if (p[0x14b] == 0) {
+        *(float *)(p + 0x18) = (float)d;
+    }
+}
+
+void fn_80059268(char *p, double v)
+{
+    *(float *)(p + 0x1c) = v;
+    *(float *)(p + 0x18) = (float)v;
+}
+
 extern void fn_80089B08(void* p);
 void fn_80059278(void* self)
 {
