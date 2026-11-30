@@ -24,7 +24,7 @@ struct S800C1014 {
 };
 
 extern char lbl_8049A8EC[];
-extern float lbl_805594A4;
+extern const float lbl_805594A4;
 void fn_80090740(void*);
 
 void* fn_800C1014(struct S800C1014* self)
