@@ -11,12 +11,16 @@ extern Ent *fn_8020DC08(int, int);
 extern int fn_8016D254(int, int);
 int fn_802B80F4(void) {
     int h;
-    int count = 0;
-    int i = 0;
+    int count;
+    int i;
     Ent *e;
     fn_8005FE94(0);
     h = fn_80191278();
-    while ((e = fn_8020DC08(fn_8020CF34(), i)) != 0) {
+    count = 0;
+    i = 0;
+    for (;;) {
+        e = fn_8020DC08(fn_8020CF34(), i);
+        if (e == 0) break;
         if (e->n > 0) {
             if (fn_8016D254(h, e->id) != 0) count++;
         }
