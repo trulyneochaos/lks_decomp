@@ -29,7 +29,6 @@ void fn_801497C0(void* self, void* ev)
     short s;
     int v;
     void* p;
-    int z;
 
     switch (*(int*)((char*)ev + 0x0)) {
     case 0x11:
@@ -41,9 +40,8 @@ void fn_801497C0(void* self, void* ev)
         *(int*)((char*)self + 0x54) = v;
         *(int*)((char*)self + 0x58) = s;
         fn_801493D4(self, 2);
-        z = lbl_8055AA38;
         *(int*)((char*)self + 0x4c) = -1;
-        *(short*)((char*)self + 0x50) = z;
+        *(short*)((char*)self + 0x50) = lbl_8055AA38;
         break;
     }
 }
