@@ -4,6 +4,11 @@
 extern float lbl_8055A974;
 extern float lbl_8055A97C;
 
+extern const float lbl_8055A970;
+void fn_8014D800(char *self, short v) {
+    *(short *)(*(char **)(self + 0xe8) + 0x42) = v;
+}
+
 int fn_8014D80C(char *self)
 {
     return *(short *)(*(char **)(self + 0xe8) + 0x42);
