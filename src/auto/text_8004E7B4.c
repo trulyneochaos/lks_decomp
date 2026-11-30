@@ -21,3 +21,13 @@ public:
     virtual void v30();
     virtual int v34(int a, int b);
 };
+
+extern "C" int fn_8004E7B4(Disp* self, int a, int b)
+{
+    if (self->v34(a, b) != 0) {
+        return fn_8007F5C0(*(void**)((char*)self + 0x28c), a, b);
+    }
+    return 0;
+}
+#pragma cplusplus reset
+#pragma pop
