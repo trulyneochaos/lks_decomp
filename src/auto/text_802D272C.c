@@ -19,8 +19,3 @@ void fn_802D272C(unsigned int *out, unsigned short *p)
     out[1] = a;
     out[2] = r[2];
 }
-typedef struct {
-    unsigned int unk_0x0;
-    unsigned int unk_0x4;
-    unsigned int unk_0x8;
-} Triple;
