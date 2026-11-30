@@ -22,5 +22,3 @@ void fn_802B7FF8(unsigned int self, int arg)
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
