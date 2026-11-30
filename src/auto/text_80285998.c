@@ -6,6 +6,8 @@ class Disp { public: virtual void v0(); virtual void v1(void *, int, int); };
 struct Obj { char pad[0x10c]; Disp *d; };
 extern "C" {
 void fn_80284310(void* p);
+extern "C" void fn_802859C0(void) {}
+
 void fn_802859C4(void* p) {
     fn_80284310((char*)p - 0xd0);
 }
