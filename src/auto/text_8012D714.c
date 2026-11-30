@@ -42,6 +42,18 @@ int *fn_8012D758(Unk801050C8 *self)
     return &self->unk_34;
 }
 
+void fn_800ED160(float *a, float *b, float t);
+void fn_8012D760(char *a, char *b)
+{
+    float s = *(float *)(b + 0x40) + *(float *)(a + 0x40);
+    fn_800ED160((float *)(a + 0x34), (float *)(b + 0x34), s * s);
+}
+
+void fn_8012D77C(char *p, float t) {
+    float v = t + *(float *)(p + 0x40);
+    fn_800ED160((float *)(p + 0x34), 0, v * v);
+}
+
 void fn_8012D790(void)
 {
 }
