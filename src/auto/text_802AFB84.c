@@ -24,6 +24,24 @@ void fn_802AFBBC(Unk800FC700* a, const float* b) {
     a->unk_34 = b[2];
 }
 
+void fn_802AFBD8(float *dst, float *src)
+{
+    dst[0] = src[0xb];
+    dst[1] = src[0xc];
+    dst[2] = src[0xd];
+}
+
+void fn_802AFBF4(char *p, float a, float b, float c)
+{
+    if (lbl_804D846C[0x3c] != 0) {
+        *(float *)(p + 0x64) = (lbl_8055D5B0 * a) / lbl_8055D5B4;
+    } else {
+        *(float *)(p + 0x64) = a;
+    }
+    *(float *)(p + 0x68) = b;
+    *(float *)(p + 0x6c) = c;
+}
+
 void fn_802AFC30(char *p, float v)
 {
     *(float *)(p + 0x134) = v;
