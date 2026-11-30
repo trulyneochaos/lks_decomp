@@ -9,10 +9,16 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
+    virtual void v4(float* out);
     virtual void v5();
-    virtual void v6();
+    virtual void v6(float* out);
     virtual void v7();
+};
+
+class CObj {
+public:
+    unsigned char pad[0x10];
+    CVt* child;
 };
 
 extern "C" const float lbl_80559F8C;
