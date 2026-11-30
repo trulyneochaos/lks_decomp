@@ -1,0 +1,12 @@
+typedef struct __eti_init_info {
+    void* eti_start;
+    void* eti_end;
+    void* code_start;
+    unsigned long code_size;
+} __eti_init_info;
+
+extern "C" int __register_fragment(struct __eti_init_info* info, char* TOC);
+extern "C" void __unregister_fragment(int fragmentID);
+__declspec(section ".init") extern __eti_init_info _eti_init_info[];
+
+static int fragmentID = -2;
