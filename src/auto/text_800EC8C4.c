@@ -28,6 +28,10 @@ extern "C" float fn_800EC8C4(void)
     return lbl_80559F8C;
 }
 
+extern "C" unsigned char fn_800EC8CC(unsigned char* p) {
+    return p[0x220];
+}
+
 extern "C" void fn_800EC8D4(void* object, unsigned int value)
 {
     *(unsigned int*)((unsigned char*)object + 0x20) = value;
