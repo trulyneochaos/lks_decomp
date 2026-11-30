@@ -5,9 +5,15 @@
 
 extern char lbl_8047C130[];
 void fn_8045BE3C(char *file, int line, char *msg, ...);
-void fn_80284D04(char *self, int v)
+void fn_80284D04(int self, int v)
 {
-    (void)((v >= 0 && v <= 0x7f) ||
-           (fn_8045BE3C(lbl_8047C130, 0x166, lbl_8047C130 + 0xc9, v, 0, 0x7f), 0));
-    *(char *)(self + 0x105) = v;
+    int ok = 0;
+
+    if (v >= 0 && v <= 0x7f) {
+        ok = 1;
+    }
+    if (ok == 0) {
+        fn_8045BE3C(lbl_8047C130, 0x166, lbl_8047C130 + 0xc9, v, 0, 0x7f);
+    }
+    *(unsigned char *)(self + 0x105) = v;
 }
