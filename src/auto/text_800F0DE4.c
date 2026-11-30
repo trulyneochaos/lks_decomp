@@ -25,8 +25,9 @@ void fn_800F0E60(char *self) { self[0x202a5] = 0; }
 
 void fn_800F0E70(char *self) { self[0x202a7] = 1; }
 
-void fn_800F0E80(char *p)
+char *fn_800F0E80(char *p)
 {
     *(unsigned char *)(p + 0x202a7) = 0;
+    return p;
 }
 
