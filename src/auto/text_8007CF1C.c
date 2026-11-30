@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int *lbl_805575F4;
+extern int *volatile lbl_805575F4;
 extern void *memcpy(void *, const void *, unsigned long);
 extern void fn_8007CABC(int);
 int fn_8007CF1C(int a, char *src)
