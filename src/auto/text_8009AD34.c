@@ -1,2 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma cplusplus on
+class VObj8009AD34 {
+public:
+    virtual void v08(); virtual void v0C();
+};
+extern "C" char lbl_804995DC[];
+extern "C" void fn_8009AAD8(void);
+extern "C" void dtor_8004CD58(void);
+extern "C" void fn_803C5434(void*, void*, void*, int, int);
