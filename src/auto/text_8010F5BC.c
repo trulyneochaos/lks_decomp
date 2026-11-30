@@ -17,13 +17,18 @@ void *fn_8010F5BC(char *self, unsigned int value)
     }
     return 0;
 }
+#pragma global_optimizer off
 int fn_8010F600(int unused, char *a, char *b)
 {
+    int r;
+
     if (a == 0 || b == 0) {
         return -1;
     }
-    if (*(short *)(a + 0x16) == *(short *)(b + 0x16)) {
-        return 0;
+    r = 0;
+    if (*(short *)(a + 0x16) != *(short *)(b + 0x16)) {
+        r = 1;
     }
-    return 1;
+    return r;
 }
+#pragma global_optimizer reset
