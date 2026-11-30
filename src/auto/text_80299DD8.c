@@ -60,14 +60,18 @@ void fn_80299FFC(char *p, float x)
 
 void fn_8029A040(char *self, float x)
 {
-    float v = x + 1.0f;
-    if (v > 1.0f) {
-        v = 1.0f;
+    float hi = 1.0f;
+    float v = x + hi;
+    float r;
+    if (v > hi) {
+        r = hi;
     } else if (v < 0.0f) {
-        v = 0.0f;
+        r = 0.0f;
+    } else {
+        r = v;
     }
-    if (v != *(float *)(self + 0xbc)) {
-        *(float *)(self + 0xbc) = v;
+    if (r != *(float *)(self + 0xbc)) {
+        *(float *)(self + 0xbc) = r;
         *(unsigned char *)(self + 0xa2) |= 0x10;
     }
 }
