@@ -23,3 +23,13 @@ void fn_80158190(char *self, int a, int b)
     *(int *)(self + 0x134) = a;
     *(int *)(self + 0x138) = b;
 }
+
+void fn_8015819C(char *self)
+{
+    void *p = *(void **)(self + 0x8c);
+
+    if (p == 0)
+        return;
+    fn_80279E34(p);
+}
+
