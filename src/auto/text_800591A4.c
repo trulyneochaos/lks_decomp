@@ -43,6 +43,11 @@ void fn_8005921C(void* self, float value)
     *(float*)(p + 0x6c) = (float)(double)value + *(float*)(p + 0x74);
 }
 
+float fn_80059234(char *p)
+{
+    return *(float *)(p + 0x14);
+}
+
 int fn_80059244(void* self)
 {
     return fn_80089CB8(*(void**)((unsigned char*)self + 0x9c));
