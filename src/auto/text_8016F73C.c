@@ -12,6 +12,11 @@ void fn_8016F750(void *p, unsigned short v)
     *(unsigned short *)((char *)p + 0x820) = v;
 }
 
+void fn_8016F758(void *p, unsigned short v)
+{
+    *(unsigned short *)((char *)p + 0x822) = v;
+}
+
 int fn_8016F774(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
