@@ -8,7 +8,7 @@ int fn_8012BED4(char *p, int i)
     if (i < 0 || *(unsigned char *)p <= i) {
         return 0;
     }
-    return *(int *)(*(int *)(p + 4) + i * 0x10 + 4);
+    return *(int *)((char *)*(int **)(p + 4) + i * 0x10 + 4);
 }
 
 void fn_8012BF04(char *p)
