@@ -1,6 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+
 #pragma cplusplus on
 
 class Object800586E8 {
@@ -78,4 +81,26 @@ public:
     virtual void slot120();
 };
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+class Object800586E8;
+#pragma cplusplus reset
+extern int fn_8012E80C(void *p);
+#pragma cplusplus on
+extern "C" void fn_800586E8(char *self)
+{
+    unsigned int i;
+    Object800586E8 *p;
+
+    i = 0;
+    p = *(Object800586E8 **)(self + 0x3ba8);
+    while (i < 0xdc) {
+        if (fn_8012E80C(p) != 0) {
+            p->slot120();
+        }
+        i++;
+        p = (Object800586E8 *)((char *)p + 0x170);
+    }
+}
 #pragma cplusplus reset
