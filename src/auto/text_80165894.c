@@ -13,3 +13,18 @@ public:
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" V80165894 *fn_80165AF4(void *, void *);
+extern "C" void fn_80165650(void *, int, int);
+extern "C" void fn_80165508(void *, void *, void *);
+extern "C" int fn_80165894(void *a, void *b, void *c, void *d)
+{
+    char buf[0x20];
+    V80165894 *o = fn_80165AF4(a, b);
+
+    if (o == 0)
+        return 0;
+    fn_80165650(buf, *(int *)c, 0);
+    fn_80165508(o->s28(), d, buf);
+    return 1;
+}
