@@ -18,3 +18,15 @@ void fn_8014D868(char *self, float x)
     *(float *)(*(char **)(self + 0xe8) + 0x1b8) = x;
 }
 
+float fn_8014D894(char *self, float x)
+{
+    char *o = *(char **)(self + 0xe8);
+    x = *(float *)(o + 0x1b8) + x;
+    if (x < lbl_8055A974)
+        x = lbl_8055A974;
+    if (lbl_8055A97C < x)
+        x = lbl_8055A97C;
+    *(float *)(o + 0x1b8) = x;
+    return *(float *)(*(char **)(self + 0xe8) + 0x1b8);
+}
+
