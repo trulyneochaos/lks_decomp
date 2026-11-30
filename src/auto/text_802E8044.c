@@ -16,3 +16,11 @@ void fn_802E8058(void* self, void* arg, void* context) {
 void fn_802E8060(void* self, void* arg, void* context) {
     fn_802E672C((char*)self - 0x7c, arg, context);
 }
+
+int fn_802E8068(int *p) {
+    p[1] = 0;
+    p[2] = 0;
+    p[0] = 0;
+    return 1;
+}
+
