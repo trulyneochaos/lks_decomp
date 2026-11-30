@@ -70,3 +70,14 @@ int fn_80317994(int *p, int f) {
     return 0;
 }
 
+int fn_803179DC(int *p, int f) {
+    if (p[0] != 0 && p[12] != 0) {
+        if (f != 0) {
+            unsigned int *t = *(unsigned int **)(p[0] + 0x144);
+            t[p[1]] |= 0x800;
+        }
+        return p[12];
+    }
+    return 0;
+}
+
