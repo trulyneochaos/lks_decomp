@@ -67,10 +67,11 @@ void fn_8005924C(unsigned char *p, float v)
     }
 }
 
-void fn_80059268(char *p, double v)
+void fn_80059268(char *p, float v)
 {
+    double d = v;
     *(float *)(p + 0x1c) = v;
-    *(float *)(p + 0x18) = (float)v;
+    *(float *)(p + 0x18) = (float)d;
 }
 
 extern void fn_80089B08(void* p);
