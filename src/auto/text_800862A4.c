@@ -58,4 +58,13 @@ extern "C" int fn_80086310(CItem* self)
     }
     return 0;
 }
+
+extern "C" CVt* fn_8008632C(CItem* self)
+{
+    if (self->unk10 == 2) {
+        return self->unk18;
+    }
+    return 0;
+}
+
 extern const float lbl_80558B00;
