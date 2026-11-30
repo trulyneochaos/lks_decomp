@@ -44,4 +44,3 @@ void fn_803435B0(void* self, float val)
     *(float*)((unsigned char*)self + 0x68) = val;
 }
 
-typedef struct { int words[8]; } Blob32;
