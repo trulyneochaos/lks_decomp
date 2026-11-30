@@ -20,9 +20,12 @@ void fn_802C5310(char *p, int v)
 
 void fn_802C5318(char *p, float *v)
 {
-    *(float *)(p + 0x64) = v[0];
-    *(float *)(p + 0x68) = v[1];
-    *(float *)(p + 0x6c) = v[2];
+    float c = v[2];
+    float b = v[1];
+    float a = v[0];
+    *(float *)(p + 0x64) = a;
+    *(float *)(p + 0x68) = b;
+    *(float *)(p + 0x6c) = c;
     *(unsigned int *)(p + 0x3c) &= ~1;
 }
 
@@ -38,4 +41,4 @@ void fn_802C535C(char *p, int n)
 {
     *(unsigned int *)(p + 0x124) |= 1 << n;
 }
-
+typedef struct { float x, y, z; } Vec3f_;
