@@ -4,14 +4,14 @@
 #pragma optimize_for_size on
 
 extern char lbl_804AFC06[], lbl_804AFBEC[], lbl_804AFBDE[];
-extern char lbl_80556D50[];
+extern char lbl_80556D50;
 extern void fn_8045BE3C(char *, int, char *, char *, char *, ...);
 extern void fn_8039A500(int, int);
 extern void fn_8039A55C(int, int);
 void fn_803392D8(int *self, int flag)
 {
     if (*self == 0) {
-        fn_8045BE3C(lbl_804AFC06, 0x2c, lbl_804AFBEC, lbl_804AFBDE, lbl_80556D50);
+        fn_8045BE3C(lbl_804AFC06, 0x2c, lbl_804AFBEC, lbl_804AFBDE, &lbl_80556D50);
     }
     if (flag != 0) {
         fn_8039A500(*self, 0xe0);
