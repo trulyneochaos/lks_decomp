@@ -13,6 +13,11 @@ unsigned char fn_802313DC(unsigned char **p)
     return (*p)[2];
 }
 
+unsigned short fn_802313E8(int *p)
+{
+    return *(unsigned short *)(*p + 0x10) & 1;
+}
+
 int fn_80231408(char **p) { return (*(unsigned short *)(*p + 0x10) >> 2) & 1; }
 
 void fn_80231478(int *p)
