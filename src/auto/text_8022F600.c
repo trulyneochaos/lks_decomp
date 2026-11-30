@@ -13,8 +13,8 @@ extern void fn_8022F344(void);
 
 void fn_8022F600(void *self)
 {
-    Vec3 tmp;
     Vec3 v;
+    Vec3 tmp;
     fn_8022F344();
     v = *fn_8004CCE0(&tmp, lbl_8055C8E4, lbl_8055C8E8, lbl_8055C8B0);
     fn_8029FA08(self, 0x1a, 0, lbl_80556250, 1, 3, &v, lbl_8055C8E0);
