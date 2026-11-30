@@ -5,3 +5,13 @@ typedef struct {
     unsigned int w[7];
 } Blob7;
 
+void fn_80066B30(Blob7 *dst, const Blob7 *src)
+{
+    *dst = *src;
+}
+
+void fn_80066B6C(Blob7 *dst, const Blob7 *src)
+{
+    *dst = *src;
+}
+
