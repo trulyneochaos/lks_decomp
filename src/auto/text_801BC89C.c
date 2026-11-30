@@ -15,3 +15,12 @@ void fn_801BC8A4(void *self, const float *src)
     dst[2] = src[2];
 }
 
+void fn_801BC8C0(void *self, unsigned char a, unsigned char b, unsigned char c,
+                 unsigned char d)
+{
+    *(unsigned char *)((char *)self + 0x32c0) = a;
+    *(unsigned char *)((char *)self + 0x32c1) = b;
+    *(unsigned char *)((char *)self + 0x32c2) = c;
+    *(unsigned char *)((char *)self + 0x32c3) = d;
+}
+
