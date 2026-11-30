@@ -1,2 +1,37 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern const float lbl_80559108;
+extern const float lbl_8055910C;
+
+int fn_80099880(int a)
+{
+    if (8.0f < *(float *)(*(int *)(a + 4)) && *(float *)(*(int *)(a + 4)) < 20.0f)
+        return 0;
+    return 8.0f < *(float *)(a + 0x14) && *(float *)(a + 0x14) < 20.0f;
+}
+
+int fn_800998DC(int a)
+{
+    if (!(8.0f < *(float *)(*(int *)(a + 4)) && *(float *)(*(int *)(a + 4)) < 20.0f))
+        return 0;
+    return !(8.0f < *(float *)(a + 0x14) && *(float *)(a + 0x14) < 20.0f);
+}
+
+extern const float lbl_80559108;
+extern const float lbl_8055910C;
+int fn_80099938(int a, float lo, float hi)
+{
+    int r = lo < *(float *)(*(int *)(a + 4)) && *(float *)(*(int *)(a + 4)) < hi;
+    if (!r) return 0;
+    if (lo < *(float *)(a + 0x14) && *(float *)(a + 0x14) < hi) return 0;
+    return 1;
+}
+
+int fn_80099980(int a, float lo, float hi)
+{
+    if (lo < *(float *)(*(int *)(a + 4)) && *(float *)(*(int *)(a + 4)) < hi)
+        return 0;
+    return lo < *(float *)(a + 0x14) && *(float *)(a + 0x14) < hi;
+}
+
