@@ -6,3 +6,10 @@ void fn_802E57E8(void* p) {
     *(int*)((char*)p + 0x8) = 0;
     *(int*)((char*)p + 0xc) = 0;
 }
+
+int fn_802E57FC(int *p) {
+    int *q = *(int **)((char *)p + 4);
+    if (q != 0) return *q;
+    return 0;
+}
+
