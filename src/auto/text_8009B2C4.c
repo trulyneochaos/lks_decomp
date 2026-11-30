@@ -66,4 +66,18 @@ int fn_8009B348(char *p)
 int fn_8009B384(char* p) {
     return *(int*)(p + 4) != 0;
 }
+
+void fn_8009B394(char *p)
+{
+    char *q;
+    unsigned int i;
+
+    if (*(int *)(p + 8) == 0) return;
+    for (i = 0; i < *(unsigned int *)(p + 4); i++) {
+        q = (char *)(*(int *)(p + 8) + i * 0xc);
+        *(int *)(q + 4) = 0;
+        *(int *)(q + 8) = 0;
+    }
+}
+
 #pragma optimize_for_size reset
