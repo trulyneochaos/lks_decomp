@@ -6,3 +6,18 @@ void fn_802B8BF0(void* a, void* b, void* c, void* d)
 {
     fn_803BFA38(a, b, c, d, 0, 0x7d);
 }
+
+void fn_802B8BFC(unsigned char* p, void* arg)
+{
+    *(void**)(p + 4) = arg;
+    p[0xc] = 0;
+    p[0x1c] = 0;
+    *(int*)(p + 0x10) = 0;
+    *(int*)(p + 0x18) = 0;
+    *(int*)(p + 0x20) = 0;
+    *(int*)(p + 0x24) = 0;
+    *(int*)(p + 0x14) = 0;
+    *(int*)(p + 0x28) = 0;
+    *(int*)(p + 8) = 9999;
+}
+
