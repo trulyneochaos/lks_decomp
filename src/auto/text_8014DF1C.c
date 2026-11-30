@@ -2,10 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern short lbl_8055AA38;
-int fn_8014DF1C(char *p) {
-    char *q = *(char **)(p + 0xe8);
-    if (*(short *)(q + 0x130) <= lbl_8055AA38 && *(short *)(q + 0x136) <= lbl_8055AA38) return 0;
-    return 1;
+int fn_8014DF1C(char *p)
+{
+  char *q = *((char **) (p + 0xe8));
+  if (((*((short *) ((*((char **) (p + 0xe8))) + 0x130))) <= lbl_8055AA38) && ((*((short *) ((*((char **) (p + 0xe8))) + 0x136))) <= lbl_8055AA38))
+  {
+    return 0;
+  }
+  return 1;
 }
 
 int fn_8014DF4C(char *p) {
