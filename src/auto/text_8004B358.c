@@ -7,8 +7,19 @@ void fn_800728C0(void *);
 void fn_8018B880(void *);
 void fn_8018B8DC(void *);
 typedef struct {
-    char pad0[4];
-    char pad1[0x24];
+    void *vt;
+    char pad0[0x24];
     int f28;
     char pad2[4];
 } Obj;
+
+void *fn_8004B358(Obj *p)
+{
+    *(void **)p = lbl_80497104;
+    fn_8007288C(&p->pad0);
+    fn_8018B880(&p->pad2);
+    fn_800728C0(&p->pad0);
+    p->f28 = 0;
+    fn_8018B8DC(&p->pad2);
+    return p;
+}
