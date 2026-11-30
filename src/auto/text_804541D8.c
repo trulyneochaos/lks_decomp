@@ -72,6 +72,21 @@ void fn_80454490(char *p)
     }
 }
 
+int fn_804544E0(char *p, int x, unsigned int size)
+{
+    unsigned int b = *(unsigned int *)(p + 0x18);
+    unsigned int a = *(unsigned int *)(p + 0x14);
+    int r;
+    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
+        size = (a - b + 0x1f) & ~0x1f;
+    }
+    r = fn_803A8570(p + 0x28, x, size, b, *(int *)(p + 0x68), a);
+    if (r > 0) {
+        fn_80454080(p + 0x14, r);
+    }
+    return r;
+}
+
 extern int fn_803A8570();
 extern int fn_803A8488();
 int fn_8045465C(char *p, int x, unsigned int size)
