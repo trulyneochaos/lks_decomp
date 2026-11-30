@@ -9,6 +9,10 @@ void fn_801C30C4(void)
 {
 }
 
+void fn_801C30C8(void)
+{
+}
+
 void fn_801C30E4(char* p) {
     fn_80068F48(p + 0x10);
 }
