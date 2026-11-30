@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+class Disp { public: virtual void v0(); virtual void v1(void *, int, int); };
+struct Obj { char pad[0x10c]; Disp *d; };
 extern "C" {
 void fn_80284310(void* p);
 void fn_802859C4(void* p) {
