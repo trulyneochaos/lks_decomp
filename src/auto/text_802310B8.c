@@ -177,6 +177,10 @@ unsigned short fn_80231334(char *self)
     return *(unsigned short *)(*(char **)(self + 4) + 0x1e) >> 9 & 1;
 }
 
+unsigned short fn_80231350(char* p) {
+    return *(unsigned short*)(*(char**)(p + 4) + 0xe);
+}
+
 unsigned short fn_8023135C(void* self)
 {
     unsigned char* entry = *(unsigned char**)((unsigned char*)self + 4);
