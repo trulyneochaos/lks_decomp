@@ -4,3 +4,6 @@
 int fn_801BFBF8(int* p) {
     return p[1];
 }
+
+void *fn_801BFC08(void *p) { return *(void **)((char *)p + 0x440); }
+
