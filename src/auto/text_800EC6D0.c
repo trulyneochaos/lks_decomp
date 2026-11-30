@@ -16,3 +16,12 @@ void fn_800EC6D0(char *obj, int bit, int set) {
 int fn_800EC708(char *obj, int bit) {
     return (*(unsigned *)(obj + 0x1a4) & (1 << bit)) != 0;
 }
+
+void fn_800EC728(char *obj, int val, unsigned idx) {
+    if (idx < 8) {
+        *(int *)(obj + idx * 4 + 0x1c8) = val;
+        return;
+    }
+    OSReport(lbl_80464F48, lbl_8049BBD8);
+}
+
