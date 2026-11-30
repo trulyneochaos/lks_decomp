@@ -5,9 +5,10 @@ extern struct E8021E748 lbl_80475BC8[];
 extern int fn_80090AD4(int, int);
 
 int fn_8021E748(int x) {
+    struct E8021E748* p = lbl_80475BC8;
     int i;
-    for (i = 0; i < 0x2f; i++) {
-        if (fn_80090AD4(x, lbl_80475BC8[i].key) == 0) {
+    for (i = 0; i < 0x2f; i++, p++) {
+        if (fn_80090AD4(x, p->key) == 0) {
             return lbl_80475BC8[i].id;
         }
     }
