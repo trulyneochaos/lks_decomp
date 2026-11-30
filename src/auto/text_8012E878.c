@@ -11,3 +11,8 @@ int fn_8012E888(unsigned char *p)
     return *(int *)(p + 0x160);
 }
 
+unsigned int fn_8012E890(unsigned char *self)
+{
+    return *(unsigned int *)(self + 0x168);
+}
+
