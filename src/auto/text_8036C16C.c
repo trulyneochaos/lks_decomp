@@ -4,7 +4,7 @@
 extern char lbl_804B0D78[];
 extern void fn_804533FC(void *, int);
 typedef struct {
-    char pad[0x1c]; void *vt; char a[0xc]; char b[0xc]; short s; char pad2[0x90 - 0x3e]; char c[0x30];
+    char pad[0x1c]; void *vt; char pad1[4]; char a[0xc]; char b[0xc]; short s; char pad2[0x90 - 0x3e]; char c[0x30];
 } Obj;
 
 char *fn_8036C16C(char *p)
