@@ -18,4 +18,15 @@ public:
     virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
     virtual void vD0(); virtual int vD4();
 };
-extern "C" int fn_801144DC(void* obj);
+extern "C" unsigned int fn_801144DC(void* obj);
+
+extern "C" bool fn_80160A90(void* unused, VObj* obj)
+{
+    if (obj == 0) {
+        return false;
+    }
+    if (obj->vD4() < 1) {
+        return false;
+    }
+    return fn_801144DC(obj);
+}
