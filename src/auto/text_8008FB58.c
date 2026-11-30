@@ -2,3 +2,18 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct LNode { int pad[2]; struct LNode *next; unsigned int key; } LNode;
 typedef struct LIter { LNode *head; LNode *cur; } LIter;
+
+LNode *fn_8008FB58(LIter *it, unsigned int key)
+{
+    LNode *n;
+    it->cur = it->head;
+    for (;;) {
+        n = it->cur;
+        if (n == 0) n = 0;
+        else it->cur = n->next;
+        if (n == 0) break;
+        if (key == n->key) return n;
+    }
+    it->cur = 0;
+    return 0;
+}
