@@ -9,3 +9,10 @@ int fn_8011F490(char *p)
     if (o != 0) return fn_80341FA8(o);
     return 0;
 }
+
+void fn_8011F4A8(char *p)
+{
+    *(int *)(p + 0x390) = -1;
+    *(unsigned short *)(p + 0x3a6) = 0xffff;
+}
+
