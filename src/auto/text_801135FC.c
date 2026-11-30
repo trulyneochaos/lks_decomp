@@ -7,3 +7,5 @@ int fn_80113604(char *p) { return *(short *)(p + 0x4b2); }
 
 unsigned char fn_8011360C(char *p) { return *(unsigned char *)(p + 0x732); }
 
+int fn_80113614(char *p) { return *(int *)(p + 0x4a8); }
+
