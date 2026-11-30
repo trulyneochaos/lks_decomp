@@ -6,6 +6,8 @@ extern int fn_80073314(int, int *);
 extern char *lbl_805579B8;
 extern int lbl_805579B0;
 
+#pragma optimize_for_size on
+
 typedef struct {
     char pad[0x10];
     unsigned char count;
