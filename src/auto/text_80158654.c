@@ -6,3 +6,9 @@ unsigned long fn_80158654(void)
 {
     return lbl_80557828;
 }
+
+unsigned long fn_8015865C(void)
+{
+    return lbl_80557828 + 0x133c;
+}
+
