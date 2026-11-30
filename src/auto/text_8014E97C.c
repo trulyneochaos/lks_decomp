@@ -1,6 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma optimize_for_size on
+#pragma global_optimizer off
+
 int fn_8014E97C(int *param_1, int param_2)
 {
     int i;
