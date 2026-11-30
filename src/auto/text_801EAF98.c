@@ -28,16 +28,20 @@ int fn_801EAFF4(int *self)
 {
     unsigned char *g = *lbl_80557778;
     unsigned int value = 0;
-    int valid = 0;
+    int valid;
 
     if (g != 0) {
         value = *(unsigned short *)(g + 0x3a6);
     }
-    if (self[0] == 3 && self[1] != 0) {
+    valid = 0;
+    if ((self[0] == 3) && (self[1] != 0)) {
         valid = 1;
     }
-    if (valid && ((int *)self[1])[0] == 0) {
-        ((int *)self[1])[1] = value;
+    if (valid) {
+        int *q = (int *)self[1];
+        if (q[0] == 0) {
+            q[1] = value;
+        }
     }
     return 1;
 }
