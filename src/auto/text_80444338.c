@@ -52,40 +52,33 @@ void fn_80444390(unsigned int *out, const short *in)
     *out = color.word;
 }
 
-void fn_80444888(unsigned char *out, char *p, unsigned int i)
+void fn_80444888(unsigned char *out, const char *p, unsigned int i)
 {
-    unsigned char *s = (unsigned char *)(p + (i >> 1) * 4);
-    unsigned char a = s[0xd8];
-    unsigned char b = s[0xd9];
-    unsigned char c = s[0xda];
-    unsigned char d = s[0xdb];
-    out[0] = a;
-    out[1] = b;
-    out[2] = c;
-    out[3] = d;
+    const unsigned char *s = (const unsigned char *)(p + (i >> 1) * 4);
+    out[0] = s[0xd8];
+    out[1] = s[0xd9];
+    out[2] = s[0xda];
+    out[3] = s[0xdb];
 }
 
-void fn_804448BC(char *p, unsigned int i, unsigned char *c)
+void fn_804448BC(char *p, unsigned int i, const unsigned char *c)
 {
-    unsigned char a = c[0];
-    unsigned char b = c[1];
-    unsigned char d = c[2];
-    unsigned char e = c[3];
     unsigned char t[4];
-    t[0] = a;
-    t[1] = b;
-    t[2] = d;
-    t[3] = e;
+    t[0] = c[0];
+    t[1] = c[1];
+    t[2] = c[2];
+    t[3] = c[3];
     fn_80444904(p, i >> 1, t);
 }
 
-void fn_80444904(char *p, int i, unsigned char *c)
+void fn_80444904(char *p, int i, unsigned char *cc)
 {
-    unsigned char *d = (unsigned char *)(p + i * 4);
-    d[0xd8] = c[0];
-    d[0xd9] = c[1];
-    d[0xda] = c[2];
-    d[0xdb] = c[3];
+    Rgba4 *c = (Rgba4 *)cc;
+    Rgba4 *d = (Rgba4 *)(p + 0xd8) + i;
+    d->r = c->r;
+    d->g = c->g;
+    d->b = c->b;
+    d->a = c->a;
 }
 
 unsigned char fn_80444930(char *p, unsigned int i)
