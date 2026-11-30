@@ -8,19 +8,23 @@ extern void fn_8029AAB8(void *);
 extern char lbl_804AAA7C[];
 extern char lbl_804AAA58[];
 void fn_8029C544(int *obj) {
+    int level;
+    int *p = &level;
     int *head = obj + 2;
     int *node;
     int *next;
-    int level = OSDisableInterrupts();
+    level = OSDisableInterrupts();
     node = (int *)*head;
     while (node != head) {
+        p = node;
         next = (int *)*node;
-        if (node == 0) {
+        if (p == 0) {
             fn_8045BE3C(lbl_804AAA7C, 0x23d, lbl_804AAA58);
         }
-        fn_8029AAB8((char *)node - 0x114);
+        fn_8029AAB8((char *)p - 0x114);
         node = next;
     }
     OSRestoreInterrupts(level);
 }
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
