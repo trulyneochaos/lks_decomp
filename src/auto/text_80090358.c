@@ -15,3 +15,14 @@ public:
 };
 
 extern "C" void fn_8008FC18(void *);
+
+extern "C" void fn_80090358(char *self, Node *n)
+{
+    if (n != 0) {
+        fn_8008FC18(self);
+        n->n2();
+        if (n != 0) {
+            ((Holder *)(self + 0x10))->Add(n);
+        }
+    }
+}
