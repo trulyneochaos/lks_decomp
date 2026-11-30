@@ -24,3 +24,17 @@ public:
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_800FB8A8(unsigned int a);
+void fn_800FB8B0(unsigned int a);
+void fn_800FC1C8(unsigned int a);
+extern "C" void fn_80101158(CObj80101158* self)
+{
+    if (self->v34()) {
+        fn_800FB8A8(self->unk_0x90);
+        fn_800FB8B0(self->unk_0x90);
+    }
+    if (self->unk_0x9b0 != 0) {
+        fn_800FC1C8(self->unk_0x9b0);
+    }
+}
