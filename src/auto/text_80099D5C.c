@@ -14,3 +14,11 @@ public:
 extern void* fn_80083FF0(void*);
 extern void fn_8036D360(void*, void (*)(void), void*, void*);
 extern void fn_80099DC0(void);
+
+#pragma cplusplus on
+extern "C" void fn_80099D5C(Object80099D5C* p, void* a, void* b) {
+    if (p->slot0C() != 0) {
+        fn_8036D360(fn_80083FF0((char*)p + 0x10), fn_80099DC0, a, b);
+    }
+}
+#pragma cplusplus reset
