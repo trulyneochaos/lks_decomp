@@ -38,6 +38,13 @@ void fn_80051658(void)
 {
 }
 
+int fn_8004DB88(void *, int);
+void fn_8004BDB4(void *, void *);
+void fn_8005168C(char *p)
+{
+    fn_8004DB88(p + 0x344, 0xf00000);
+}
+
 int fn_80051698(void)
 {
     return 0x1;
