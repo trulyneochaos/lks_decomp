@@ -34,8 +34,19 @@ void fn_8014CBC0(char *self, unsigned char v)
     *(unsigned char *)(self + 4) = v;
 }
 
-int fn_8014CBF0(char *self)
+void fn_8014CBC8(char *self, int add)
 {
-    return *(char *)(self + 4);
+    int v = *(char *)(self + 4) + add;
+
+    if (v < 0)
+        v = 0;
+    if (v > 100)
+        v = 100;
+    *(char *)(self + 4) = v;
+}
+
+int fn_8014CBF0(unsigned char *self)
+{
+    return (signed char)self[4];
 }
 
