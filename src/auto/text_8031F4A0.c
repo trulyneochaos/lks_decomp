@@ -8,15 +8,16 @@ int fn_8031F1A4(int self, int msg, unsigned int *out);
 
 int fn_8031F4A0(int self, int msg, int value, int cls)
 {
-    int base = 0x10000;
-
-    if (msg != base + 1) {
+    switch (msg) {
+    case 0x10001:
+        if (value != 0) {
+            *(unsigned int *)(self + 0xcc) |= 0x60;
+        } else {
+            *(unsigned int *)(self + 0xcc) &= ~0x60;
+        }
+        break;
+    default:
         return fn_8031F00C(self, msg, value);
-    }
-    if (value != 0) {
-        *(unsigned int *)(self + 0xcc) |= 0x60;
-    } else {
-        *(unsigned int *)(self + 0xcc) &= ~0x60;
     }
     return 1;
 }
