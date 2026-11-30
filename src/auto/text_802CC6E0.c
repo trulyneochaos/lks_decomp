@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma optimize_for_size on
 void fn_802CC6E0(char *p, int base, int n, unsigned int count) {
     unsigned int i;
     *(unsigned int *)(p + 0x10) = count;
@@ -11,7 +12,7 @@ void fn_802CC6E0(char *p, int base, int n, unsigned int count) {
         *(unsigned char *)(*(int *)(p + 8) + i) = 0;
     }
 }
-
+#pragma optimize_for_size reset
 void fn_802CC720(void) {}
 
 void fn_802CC8D0(char *p, int addr) {
