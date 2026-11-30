@@ -72,3 +72,20 @@ short fn_80149A7C(void* p) {
     return *(int*)((char*)p + 0x58);
 }
 
+#pragma global_optimizer off
+void fn_80149A88(void *p)
+{
+  int v = lbl_8055AA38;
+  void **new_var;
+  char *new_var2;
+  int new_var3;
+  if (1)
+  {
+  }
+  new_var = &p;
+  new_var3 = -1;
+  new_var2 = (char *) (*new_var);
+  *((int *) (new_var2 + 0x54)) = new_var3;
+  *((int *) (new_var2 + 0x58)) = v;
+}
+#pragma global_optimizer reset
