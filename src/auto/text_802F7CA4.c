@@ -17,4 +17,3 @@ float fn_802F7CA4(float x)
     }
     return lbl_8055E368;
 }
-#pragma scheduling off
