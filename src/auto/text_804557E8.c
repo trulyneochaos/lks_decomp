@@ -9,6 +9,18 @@ void fn_803A03AC(void *);
 void fn_803A24C8(void);
 int fn_8039A820(void);
 void fn_8039A75C(void);
+void fn_80455930(void) {
+    while (fn_8039A820() != 0) {
+        fn_803A24C8();
+    }
+    fn_803A03AC(lbl_80554E28.mutex);
+}
+
+void fn_8039A6D8(void);
+void fn_8039A738(void);
+void LCDisable(void);
+void fn_80455970(void) { fn_8039A738(); }
+
 void fn_80455974(void) { fn_8039A75C(); }
 
 void fn_80455978(void) { fn_8039A780(); }
