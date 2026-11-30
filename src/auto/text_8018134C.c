@@ -17,6 +17,14 @@ void fn_80181370(char *p, unsigned int i, int v)
     *(int *)(p + i * 4 + 0x3d0) = v;
 }
 
+int fn_80181388(char *p, unsigned int i)
+{
+    if (i >= 8) {
+        return 0;
+    }
+    return *(int *)(p + i * 4 + 0x3d0);
+}
+
 unsigned char fn_801813A8(char *p)
 {
     return *(unsigned char *)(p + 0x3f0);
