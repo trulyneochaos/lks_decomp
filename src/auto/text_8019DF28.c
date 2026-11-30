@@ -21,6 +21,8 @@ void fn_8019DF68(void) { fn_802B6570(lbl_8046FD57 + 0x2b0); }
 
 void fn_8019DF78(void) { fn_802B6570(lbl_8046FD57 + 0x2ba); }
 
+void fn_8019DF88(void) { fn_802B6570(lbl_8046FD57 + 0x2c4); }
+
 void fn_8019DF98(void) { fn_802B6570(lbl_8046FD57 + 0x2ce); }
 
 void fn_8019DFA8(void) { fn_802B6570(lbl_8046FD57 + 0x2d8); }
