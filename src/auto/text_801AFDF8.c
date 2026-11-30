@@ -32,6 +32,11 @@ void fn_801AFE30(void)
     fn_802ED484(lbl_804DECE4);
 }
 
+int fn_801AFE3C(void)
+{
+    return *(unsigned int*)(lbl_804DECE4 + 0xC) == 0;
+}
+
 extern void fn_802ED1F8(void*, int);
 void fn_801AFE54(void)
 {
