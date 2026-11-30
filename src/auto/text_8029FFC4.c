@@ -2,3 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern const float lbl_8055D220;
+
+void fn_8029FFC4(void)
+{
+}
