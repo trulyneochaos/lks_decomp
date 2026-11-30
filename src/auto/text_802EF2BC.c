@@ -5,5 +5,14 @@ typedef struct {
     float current;
     int currentInt;
     float target;
-    unsigned int duration;
+    int duration;
 } ValueTransition;
+
+void fn_802EF2BC(ValueTransition *self)
+{
+    if (self->duration != 0) {
+        self->current += (self->target - self->current) * (1.0f / (float)self->duration);
+        self->duration--;
+        self->currentInt = (int)self->current;
+    }
+}
