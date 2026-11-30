@@ -40,6 +40,8 @@ void* fn_80282BF8(void) {
     return &lbl_805585B8;
 }
 
+int fn_80282C00(char *p) { return *(int *)(p + 0x174); }
+
 int fn_80282C18(void)
 {
     return 0x0;
