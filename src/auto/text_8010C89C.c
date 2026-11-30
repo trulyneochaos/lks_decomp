@@ -7,6 +7,22 @@ typedef struct {
     unsigned char unk4 : 4;
 } C8010C89C_Bits;
 
+void fn_8010C89C(void *self)
+{
+    ((C8010C89C_Bits *)self)->unk4 = 1;
+}
+
+void fn_8010C8B4(void *self)
+{
+    *(int *)((char *)self + 8) = 0;
+    *(int *)((char *)self + 4) = 0;
+    *(void **)self = lbl_8049C5E0;
+    *(unsigned short *)((char *)self + 0xe) = 0;
+    *(unsigned short *)((char *)self + 0x12) = 0;
+    *(unsigned short *)((char *)self + 0x10) = 0;
+    *(unsigned short *)((char *)self + 0xc) = 0;
+}
+
 void fn_8010C8E0(void *self, unsigned short a, unsigned short b, unsigned short c,
                  unsigned short d)
 {
