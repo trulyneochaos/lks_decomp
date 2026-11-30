@@ -7,3 +7,12 @@ extern void dtor_801CBCA8(void);
 extern void fn_801CBD08(void);
 extern void dtor_801CBD38(void);
 extern void fn_801CBD78(void *);
+
+void *fn_801CBBD4(void *p)
+{
+    fn_801848B0((char *)p + 8);
+    fn_803C5434((char *)p + 0x10, (void *)fn_801CBC54, (void *)dtor_801CBCA8, 0x1e4, 0x48);
+    fn_803C5434((char *)p + 0x8830, (void *)fn_801CBD08, (void *)dtor_801CBD38, 0x30, 0x48);
+    fn_801CBD78(p);
+    return p;
+}
