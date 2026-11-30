@@ -11,3 +11,8 @@ void fn_8012E020(char *self)
     fn_800EC144(*(void **)(self + 0x48));
 }
 
+void fn_8012E028(char *self)
+{
+    *(unsigned char *)(self + 0x2d) = 1;
+}
+
