@@ -17,3 +17,8 @@ int fn_8014D080(char *p)
     return *(unsigned char *)(*(char **)(p + 0xe8) + 0xb) == 0;
 }
 
+unsigned char fn_8014D0B8(char *p)
+{
+    return *(unsigned char *)(*(char **)(p + 0xe8) + 0xec);
+}
+
