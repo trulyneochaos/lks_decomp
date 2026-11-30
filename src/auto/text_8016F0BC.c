@@ -22,3 +22,15 @@ public:
     char pad2[0x4b];
     Obj16F0BCA *sub_70;
 };
+
+extern "C" void fn_8016F0BC(Obj16F0BCC *o, Obj16F0BCB *p) {
+    if (o->sub_70 != 0 && o->flag_24 != 0) {
+        int r;
+        if (o->sub_70 != 0) {
+            r = o->sub_70->v5();
+        } else {
+            r = 0;
+        }
+        p->v11(p->field_e4, r);
+    }
+}
