@@ -15,7 +15,7 @@ void fn_80155BFC(char *self, int idx)
         }
     }
 }
-#pragma global_optimizer reset
+#pragma optimize_for_size on
 void fn_80155C50(char *self)
 {
     char *base = self;
@@ -34,7 +34,7 @@ void fn_80155C50(char *self)
     }
     *(int *)(self + 0x20) = 0;
 }
-
+#pragma optimize_for_size reset
 void fn_80155CBC(char *self)
 {
     *(int *)(self + 0x20) = *(int *)(self + 0x20) + 1;
