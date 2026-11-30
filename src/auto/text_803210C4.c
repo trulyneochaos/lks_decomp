@@ -7,3 +7,5 @@ public:
     virtual void v08();
     virtual void v0C(int, int, int);
 };
+
+extern "C" void fn_803210C4(VObj803210C4 *self) { self->v0C(2, 0, 0); }
