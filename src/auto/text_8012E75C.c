@@ -19,3 +19,20 @@ public:
 #pragma cplusplus reset
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma cplusplus on
+extern "C" void fn_8012E75C(Cls8012E75C* self)
+{
+    self->f144 = 0.0f;
+    self->f148 = 0.0f;
+    self->f14c = 0.0f;
+    self->f150 = 0.0f;
+    self->f154 = 0.0f;
+    self->f158 = 0.0f;
+    self->v1();
+    self->s15c = 0;
+    self->i160 = 0;
+    self->i168 = -1;
+    self->i16c = 0;
+}
+#pragma cplusplus reset
