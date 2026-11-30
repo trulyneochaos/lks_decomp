@@ -4,3 +4,8 @@
 void fn_8014E44C(void* arg0, int val) {
     *(int*)((char*)*(void**)((char*)arg0 + 0xe8) + 0x198) = val;
 }
+
+int fn_8014E458(void* arg0) {
+    return *(int*)((char*)*(void**)((char*)arg0 + 0xe8) + 0x198);
+}
+
