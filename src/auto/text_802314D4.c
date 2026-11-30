@@ -76,6 +76,11 @@ unsigned char fn_802315AC(char **p)
     return (*p)[0x58];
 }
 
+char *fn_802315B8(char **p)
+{
+    return *p + 0x10;
+}
+
 float fn_802315C4(char **p)
 {
     return *(float *)(*p + 0x30);
