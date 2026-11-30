@@ -29,6 +29,11 @@ float fn_80231884(char *p)
     return *(float *)(*(char **)(p + 4) + 0x50);
 }
 
+unsigned short fn_80231890(char *p)
+{
+    return *(unsigned short *)(*(char **)(p + 4) + 0x4a);
+}
+
 char *fn_802318D8(char *p) {
     return *(char **)(p + 4) + 0x58;
 }
