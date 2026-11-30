@@ -27,3 +27,9 @@ struct Ent2 {
 };
 extern "C" int fn_801663AC(void);
 
+extern "C" int fn_80164978(Ent2 *p, int i, VObj *o) {
+    if (fn_801663AC() == 0) return 0;
+    if (o == 0) return 0;
+    o->v15(p->arr[i], 1, 0);
+    return 1;
+}
