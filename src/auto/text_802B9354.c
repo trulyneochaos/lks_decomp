@@ -28,6 +28,16 @@ void fn_802B93A0(char* p)
     *(unsigned char*)(p + 0x1c) = 0;
 }
 
+int fn_802B93AC(char *p)
+{
+    return *(unsigned int *)(p + 0x18) >= *(unsigned int *)(p + 0x10);
+}
+
+void fn_802B93CC(char *p, int v)
+{
+    *(int *)(p + 0x10) += v;
+}
+
 extern void *memset(void *, int, unsigned long);
 void fn_802B93DC(char *p)
 {
