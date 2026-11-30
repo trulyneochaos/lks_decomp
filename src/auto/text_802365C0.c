@@ -1,13 +1,6 @@
 #pragma cplusplus on
 
-struct S802365C0 {
-    unsigned char pad0[0x28];
-    unsigned char buf[0x780];
-    int unk7a8;
-    unsigned char pad7ac[4];
-};
-
-class CObj802365C0 : public S802365C0 {
+class CObj802365C0 {
 public:
     virtual void v08();
     virtual void v0C();
@@ -25,9 +18,26 @@ public:
     virtual void v3C();
 };
 
-extern "C" void fn_802322A0(CObj802365C0* self);
-extern "C" void fn_80233228(CObj802365C0* self);
+struct S802365C0 {
+    unsigned char pad0[0x28];
+    unsigned char buf[0x780];
+    int unk7a8;
+    unsigned char pad7ac[4];
+    CObj802365C0 obj;
+};
+
+extern "C" void fn_802322A0(S802365C0* self);
+extern "C" void fn_80233228(void);
 extern "C" void* memset(void*, int, unsigned long);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_802365C0(S802365C0* self)
+{
+    fn_802322A0(self);
+    fn_80233228();
+    self->unk7a8 = 0x14e;
+    self->obj.v3C();
+    memset(self->buf, 0, 0x780);
+}
