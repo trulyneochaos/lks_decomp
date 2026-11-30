@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Vec3 {
+    float x;
+    float y;
+    float z;
+} Vec3;
+
 void fn_8008A0DC(int, float *);
 void fn_80058F20(char *p, float *out) {
     int a = *(int *)(p + 0x9c);
@@ -19,7 +25,7 @@ void fn_80058F20(char *p, float *out) {
 
 void fn_80058F64(char *self, float *v)
 {
-    float x, y, z;
+    float z, y, x;
 
     if (*(int *)(self + 0x9c) == 0)
         return;
@@ -27,9 +33,9 @@ void fn_80058F64(char *self, float *v)
         return;
     if (*(int *)(self + 0xa0) != 1)
         return;
-    x = v[0];
-    y = v[1];
     z = v[2];
+    y = v[1];
+    x = v[0];
     *(float *)(self + 0x78) = x;
     *(float *)(self + 0x7c) = y;
     *(float *)(self + 0x80) = z;
