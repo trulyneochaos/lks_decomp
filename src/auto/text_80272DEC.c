@@ -6,3 +6,12 @@ extern char lbl_804DF8C0[];
 void fn_80272834(void *);
 void fn_80272E50(void *, int);
 void __register_global_object(void *, void *, void *);
+
+void *fn_80272DEC(void) {
+    if (lbl_80557AA0 == 0) {
+        fn_80272834(lbl_804DF8D0);
+        __register_global_object(lbl_804DF8D0, fn_80272E50, lbl_804DF8C0);
+        lbl_80557AA0 = 1;
+    }
+    return lbl_804DF8D0;
+}
