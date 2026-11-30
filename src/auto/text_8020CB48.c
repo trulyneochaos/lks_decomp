@@ -16,4 +16,9 @@ int fn_8020CB88(char *a) {
     return -1;
 }
 
+float fn_8020CBD0(unsigned char idx)
+{
+    return lbl_80474620[idx];
+}
+
 extern float lbl_80474620[];
