@@ -1,6 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_80114504(int *self)
+{
+    *(unsigned char *)((char *)self + 0x6ba) = 0;
+}
+
 int fn_8011451C(char *p) { return *(int *)(p + 0x3d4); }
 
 void fn_80114524(char* p, int v)
