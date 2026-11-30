@@ -70,6 +70,11 @@ float fn_8023160C(char **p)
     return *(float *)(*p + 0x44);
 }
 
+float fn_80231618(char **p)
+{
+    return *(float *)(*p + 0x48);
+}
+
 unsigned char fn_80231630(int* p) {
     return *(unsigned char*)(*p + 0x5a);
 }
