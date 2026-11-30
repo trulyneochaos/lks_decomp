@@ -5,7 +5,7 @@ extern int lbl_8049C624[];
 void fn_8010E970(int *p) {
     p[2] = 0;
     p[1] = 0;
-    p[0] = (int)&lbl_8049C624;
+    p[0] = (int)lbl_8049C624;
     p[3] = 0;
     p[4] = 0;
 }
