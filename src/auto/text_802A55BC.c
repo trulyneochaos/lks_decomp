@@ -53,3 +53,11 @@ void fn_802A564C(Pool* p) {
     p->cur = -1;
 }
 
+void fn_802A56AC(Pool* p, int i) {
+    if (p->entries == 0) return;
+    p->entries[i].id = -1;
+    p->entries[i].unk_08 = 0;
+    p->entries[i].unk_0C = 0;
+    p->entries[i].flag = 0;
+}
+
