@@ -56,6 +56,7 @@ void fn_8033022C(void *self, unsigned int a)
 {
     unsigned char *p = (unsigned char *)self;
     unsigned int w;
+    unsigned char b1, b2, b3;
 
     w = ((unsigned int)p[1] << 24) | ((unsigned int)p[2] << 16);
     p[0] = 0x61;
@@ -63,9 +64,17 @@ void fn_8033022C(void *self, unsigned int a)
     w |= (unsigned int)p[4];
     w |= a;
     w |= 0xfe000000;
+    b1 = (unsigned char)(w >> 24);
+    b2 = (unsigned char)(w >> 16);
+    b3 = (unsigned char)(w >> 8);
     p[4] = (unsigned char)w;
-    p[1] = (unsigned char)(w >> 24);
-    p[2] = (unsigned char)(w >> 16);
-    p[3] = (unsigned char)(w >> 8);
+    p[1] = b1;
+    p[2] = b2;
+    p[3] = b3;
 }
-
+#pragma pack(1)
+typedef struct {
+    unsigned char type;
+    unsigned int val;
+} Msg61;
+#pragma pack()
