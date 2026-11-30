@@ -14,9 +14,7 @@ int fn_8017D3B0(char *self, int mode)
     int v;
     int t;
 
-    if (mode < 1)
-        return 0;
-    if (mode > 2)
+    if (mode < 1 || mode > 2)
         return 0;
     v = fn_8016FEB0(self);
     fn_8008DBDC();
