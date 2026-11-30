@@ -11,10 +11,11 @@ void fn_802BEC70(void *self)
 void fn_802BEC88(void *self)
 {
     int *p = *(int **)((char *)self + 0x4);
-    unsigned int i;
+    unsigned int i = 0;
 
-    for (i = 0; i < (unsigned int)*(short *)((char *)self + 0x8); i++) {
+    while (i < (unsigned int)*(short *)((char *)self + 0x8)) {
         *(short *)((char *)p + 0x3c) = -1;
+        i++;
         p = (int *)((char *)p + 0x48);
     }
 }
