@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804D3370[];
+void fn_80444904(char *p, int i, unsigned char *c);
 extern unsigned short fn_803D0A48(int);
 #pragma cplusplus on
 class VObj {
