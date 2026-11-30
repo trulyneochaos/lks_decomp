@@ -17,3 +17,17 @@ extern "C" void fn_80181410(void *, void *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_80175A78(char *self, int arg)
+{
+    char buf[0x10];
+    if (arg != 4)
+        return 0;
+    int id = fn_8016FEB0();
+    V80175A78 *o = fn_801870AC(fn_80186BE4(), (short)id);
+    if (o == 0)
+        return 0;
+    o->s17(buf);
+    fn_80181410(self + 8, buf);
+    return 1;
+}
