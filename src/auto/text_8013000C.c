@@ -6,3 +6,9 @@ char *fn_8013000C(void)
 {
     return lbl_80466DDC + 0xa;
 }
+
+char *fn_8013001C(char *p)
+{
+    return p + 4;
+}
+
