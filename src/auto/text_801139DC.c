@@ -19,3 +19,13 @@ public:
     virtual int v34();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_801139DC(Disp_801139DC* self, int a, int b)
+{
+    if (self->v34() != 0) {
+        return fn_8007F5C0(*(void**)((char*)self + 0x540), a, b);
+    }
+    return 0;
+}
+#pragma cplusplus reset
