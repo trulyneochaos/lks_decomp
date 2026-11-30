@@ -20,3 +20,5 @@ unsigned char fn_80121DA0(char *self) { return *(unsigned char *)(self + 0x682);
 
 void fn_80121DA8(char *self, unsigned char v) { *(unsigned char *)(self + 0x683) = v; }
 
+unsigned char fn_80121DB0(char *self) { return *(unsigned char *)(self + 0x683); }
+
