@@ -16,3 +16,13 @@ void fn_802D9A90(char *a, int b)
     *(unsigned char *)(p + 9) = 0;
     lbl_80557BD4--;
 }
+
+#pragma optimize_for_size on
+void fn_802D9AC0(char *a, unsigned char b, int c)
+{
+    if (c != 0)
+        *(unsigned char *)(a + 0x6604) |= b;
+    else
+        *(unsigned char *)(a + 0x6604) = *(unsigned char *)(a + 0x6604) & ~b;
+}
+
