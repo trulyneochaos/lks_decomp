@@ -29,7 +29,7 @@ unsigned long fn_80207DFC(void)
 
 extern void* lbl_804A6888[];
 void* fn_802D7A44(void);
-void* fn_80207E04(int unused, int index) {
+void* fn_80207E04(int unused, unsigned int index) {
     void* p;
     if (index == 5) return fn_802D7A44();
     p = lbl_804A6888[index];
