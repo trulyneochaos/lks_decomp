@@ -9,6 +9,20 @@ void fn_801BF710(void* p)
 
 void fn_801BF718(void) {}
 
+extern void fn_801BF718(void);
+void fn_801BF71C(void)
+{
+    fn_801BF718();
+}
+
+extern void fn_802A32A8(void);
+void fn_801BF720(int *obj, int v) {
+    obj[1] = v;
+    if (v == 0x10) {
+        fn_802A32A8();
+    }
+}
+
 void fn_801BF734(int* p, int v) {
     p[2] = v;
 }
