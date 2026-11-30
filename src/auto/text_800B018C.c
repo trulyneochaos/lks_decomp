@@ -14,6 +14,7 @@ int fn_800B018C(int base)
     }
     return result;
 }
+#pragma optimize_for_size reset
 
 #pragma optimize_for_size on
 int fn_800B01D4(int base, int id)
