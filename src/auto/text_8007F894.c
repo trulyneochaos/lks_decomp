@@ -12,3 +12,20 @@ extern "C" int fn_8007C0BC(void *);
 extern "C" V8007F894 *fn_8007E62C(void *);
 extern "C" int fn_8008774C(void *, int);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8007F894(char *self) {
+    int r;
+    if (fn_8007C0BC(self) == 0) {
+        r = 0;
+    } else {
+        int v = fn_8007E62C(self)->v14(0);
+        if (v == 0) {
+            r = 0;
+        } else {
+            r = fn_8008774C(self + 0x98, v);
+        }
+    }
+    return r;
+}
+#pragma cplusplus reset
