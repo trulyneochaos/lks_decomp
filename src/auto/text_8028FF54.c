@@ -49,5 +49,3 @@ void fn_8028FFA8(Unk8028FF54 *p, unsigned int a, unsigned int b)
     }
 }
 
-#pragma opt_propagation off
-
