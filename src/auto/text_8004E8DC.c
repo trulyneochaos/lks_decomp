@@ -1,7 +1,44 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void* fn_8007BA14(char* p);
+#pragma cplusplus on
+class Obj28C {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+};
+extern "C" void fn_8008877C(char* p);
+extern "C" void* fn_8007BA14(char* p);
+extern "C" void* fn_8007BA5C(char* p);
+extern "C" void fn_8004E8DC(char* self);
+extern "C" void fn_8004E8F0(char* self);
+extern "C" void fn_8004E918(char* self);
+extern "C" void* fn_8004E924(char* p);
+extern "C" void* fn_8004E92C(char* p);
+extern "C" void fn_8004E934(char* self);
+extern "C" void fn_8004E948(char* self);
+void fn_8004E8DC(char* self) {
+    (*(void (**)(void))(*(char**)(self + 0x28c) + 0x28))();
+}
+
+void fn_8004E8F0(char* self) {
+    (*(void (**)(void))(*(char**)(self + 0x28c) + 0x38))();
+}
+
+void fn_8004E904(char* self) {
+    (*(void (**)(void))(*(char**)(self + 0x28c) + 0x60))();
+}
+
 void fn_8004E918(char* self) {
     fn_8008877C(*(char**)(self + 0x28c) + 0x138);
 }
