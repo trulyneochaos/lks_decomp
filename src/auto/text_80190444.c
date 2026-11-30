@@ -25,6 +25,8 @@ int fn_80190494(char* p) {
     return *(unsigned int*)(p + 0x8) == 3;
 }
 
+int fn_801904A8(char *p) { return *(int *)(p + 8) == 4; }
+
 int fn_801904BC(int p) { return *(int *)(p + 8) == 5; }
 
 int fn_8019050C(char *p) {
