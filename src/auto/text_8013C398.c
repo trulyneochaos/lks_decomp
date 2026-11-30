@@ -15,8 +15,8 @@ extern "C" void fn_8013389C(void *, int *, int *);
 extern "C" void fn_80139FA4(void *, short, int *);
 
 extern "C" int fn_8013C398(Self8013C398 *self, int arg, unsigned int event) {
-    int key;
     int buf[1];
+    int key;
     key = arg;
     if (event != 3) {
         return -1;
