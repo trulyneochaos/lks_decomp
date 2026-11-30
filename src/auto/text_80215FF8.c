@@ -1,6 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Obj80215FF8 {
+    char pad0[0x18];
+    int f18;
+    char pad1[0x126c - 0x1c];
+    int f126c;
+    char f1270[0xa];
+} Obj80215FF8;
+
 extern void fn_8029EE30(void *);
 extern void fn_80272558(void *, int, int);
 extern void fn_80216FB8(void *, void *);
