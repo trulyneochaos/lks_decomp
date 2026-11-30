@@ -14,6 +14,8 @@ void fn_8012293C(void* p, int set)
     }
 }
 
+void fn_80122964(void* p) { *(unsigned short*)((char*)p + 0x16c) |= 3; }
+
 void fn_80122974(char *p) {
     *(unsigned short *)(p + 0x16c) &= 0xfffc;
 }
