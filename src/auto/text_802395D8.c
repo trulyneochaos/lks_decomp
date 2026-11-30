@@ -5,3 +5,8 @@ extern const float lbl_8055CA0C;
 float fn_8023963C(float* p) {
     return p[0];
 }
+
+int fn_80239644(float* p) {
+    return p[0] == p[1];
+}
+
