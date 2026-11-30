@@ -26,3 +26,5 @@ float fn_80231EFC(int* p) {
     return a * b;
 }
 
+unsigned short fn_80231F10(int *p) { return *(unsigned short *)((char *)p[1] + 0x10); }
+
