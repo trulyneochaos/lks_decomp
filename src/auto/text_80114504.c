@@ -18,3 +18,8 @@ void fn_80114540(char* p)
     *(int*)(p + 0x748) = -1;
 }
 
+void fn_8011454C(int *self, unsigned char v)
+{
+    *(unsigned char *)((char *)self + 0x59c) = v;
+}
+
