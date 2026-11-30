@@ -5,3 +5,9 @@ void fn_802BE95C(void* p, unsigned short v)
 {
     *(unsigned short*)((char*)p + 0x3c) = v;
 }
+
+int fn_802BE964(char* p)
+{
+    return *(short*)(p + 0x12);
+}
+
