@@ -10,6 +10,11 @@ unsigned char fn_8015B37C(void* self)
     return *(unsigned char*)((unsigned char*)self + 0x10b5);
 }
 
+unsigned char fn_8015B384(void* self)
+{
+    return *(unsigned char*)((unsigned char*)self + 0x10b6);
+}
+
 void fn_8015B3A0(void* arg0, int idx, unsigned char val) {
     *(unsigned char*)((char*)arg0 + idx + 0x1062) = val;
 }
