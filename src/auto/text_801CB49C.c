@@ -21,3 +21,27 @@ int fn_801CB4C4(int x) {
     return fn_801CB4D4(lbl_80472D38, x);
 }
 
+int fn_801CB4D4(void* pa, int pb) {
+    unsigned char* a = (unsigned char*)pa;
+    unsigned char* b = (unsigned char*)pb;
+    int r = 0;
+    while (*a != 0xff) {
+        unsigned int c = *a;
+        if (*b == c) {
+            if (c != 0) {
+                unsigned int d = *++a;
+                if (d == 0xff) break;
+                if (b[1] == d) {
+                    r = 1;
+                    break;
+                }
+            } else {
+                r = 1;
+                break;
+            }
+        }
+        a++;
+    }
+    return r;
+}
+
