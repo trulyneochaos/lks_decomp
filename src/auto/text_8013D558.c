@@ -16,6 +16,6 @@ extern "C" int fn_8013D558(void *a, int b)
     VO *o = fn_80139EE0(a, s);
     if (o == 0)
         return -1;
-    o->v7(f);
+    o->v5(f);
     return 0;
 }
