@@ -17,6 +17,10 @@ unsigned char fn_80296DB4(void* p) {
     return *((unsigned char*)p + 0x11e);
 }
 
+unsigned char fn_80296DBC(void* p) {
+    return *((unsigned char*)p + 0x11d);
+}
+
 void fn_80296DC4(void* p) {
     fn_80296D9C((char*)p - 0xd0);
 }
