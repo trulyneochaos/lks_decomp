@@ -41,3 +41,5 @@ void fn_802C7C70(char* p) {
 
 void fn_802C7C7C(char *self) { self[0x44] = 0; }
 
+void fn_802C7C88(char *self) { self[0x45] = 1; }
+
