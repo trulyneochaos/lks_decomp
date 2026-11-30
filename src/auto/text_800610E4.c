@@ -16,10 +16,4 @@ void *fn_800610E4(void *p) {
     *((char*)q + 0xec) = 0;
     return p;
 }
-extern void fn_8016369C(void*);
-extern void fn_8038222C(void*);
-static inline void sub_init(char *q) {
-    fn_8016369C(q + 4);
-    fn_8038222C(q + 0xc8);
-    q[0xec] = 0;
-}
+
