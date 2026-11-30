@@ -26,6 +26,10 @@ unsigned char fn_802C7B50(unsigned char* p) {
     return p[8];
 }
 
+void fn_802C7C60(unsigned char* p, unsigned char v) {
+    p[0x42] = v;
+}
+
 void fn_802C7C68(char *self, unsigned char v) { *(unsigned char *)(self + 0x43) = v; }
 
 void fn_802C7C70(char* p) {
