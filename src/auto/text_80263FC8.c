@@ -52,13 +52,15 @@ void fn_80264000(Unk80263FC8 *p)
     fn_803461B0((char *)p + 0x5D8);
 }
 
-void fn_80264008(char* p, float* v) {
-    float x = v[0];
-    float y = v[1];
-    float z = v[2];
-    *(float*)(p + 0x644) = x;
-    *(float*)(p + 0x648) = y;
-    *(float*)(p + 0x64c) = z;
+void fn_80264008(char* p, const Vec3f* v) {
+    Vec3f* d = (Vec3f*)(p + 0x644);
+    float z, y, x;
+    x = v->x;
+    y = v->y;
+    z = v->z;
+    d->x = x;
+    d->y = y;
+    d->z = z;
 }
 
 void fn_80264024(char* p, float f) {
