@@ -20,3 +20,13 @@ char *fn_802477A4(char *p, int i)
     return a + 0x28;
 }
 
+void fn_802477C8(char *p, int i)
+{
+    int idx = *(int *)(p + i * 4 + 0x384);
+    char *a = p + i * 0xe0;
+    void *o;
+    a += idx * 0x70;
+    o = *(void **)(a + 0x28);
+    if (o != 0) fn_8027B454(o);
+}
+
