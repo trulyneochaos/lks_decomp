@@ -3,3 +3,14 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+
+extern void fn_8004BDB4(void *dst, const void *src);
+extern void fn_800D7EE8(void *dst, const void *src);
+void fn_800D7E88(char *self, void *other, void *src, float value)
+{
+    *(int *)(self + 0x20) = 0x2c3;
+    *(int *)(self + 0x24) = 1;
+    fn_8004BDB4(self + 0x30, other);
+    fn_800D7EE8(self + 0x3c, src);
+    *(float *)(self + 0x44) = value;
+}
