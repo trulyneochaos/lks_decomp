@@ -8,3 +8,9 @@ int fn_80079254(char *p) {
     return *(char *)(p + 0x190) == 0;
 }
 
+float fn_80079538(char *p) {
+    if (*(char *)(p + 0x190) != 0) return lbl_80558A30;
+    if (*(unsigned char *)(p + 0x60) == 1) return *(float *)(p + 0x64);
+    return lbl_80558A30;
+}
+
