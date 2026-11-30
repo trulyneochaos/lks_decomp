@@ -48,6 +48,11 @@ float fn_80059234(char *p)
     return *(float *)(p + 0x14);
 }
 
+void fn_8005923C(char *p, float v)
+{
+    *(float *)(p + 0x14) = v;
+}
+
 int fn_80059244(void* self)
 {
     return fn_80089CB8(*(void**)((unsigned char*)self + 0x9c));
