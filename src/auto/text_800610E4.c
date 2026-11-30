@@ -6,6 +6,11 @@ extern void fn_8007288C(void*);
 extern void dtor_800728BC(void*);
 extern void fn_8016369C(void*);
 extern void fn_8038222C(void*);
+static inline void sub_init(char *q) {
+    fn_8016369C(q + 4);
+    fn_8038222C(q + 0xc8);
+    q[0xec] = 0;
+}
 void *fn_800610E4(void *p) {
     int *q;
     fn_803C5434(p, (void*)fn_8007288C, (void*)dtor_800728BC, 0x24, 2);
