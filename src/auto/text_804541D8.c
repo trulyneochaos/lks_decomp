@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80454134();
+extern void fn_80454080();
+extern int fn_803A8570();
+extern int fn_803A8488();
 extern void fn_803ACCEC();
 extern int fn_803A7F90();
 extern char lbl_804D6860[];
