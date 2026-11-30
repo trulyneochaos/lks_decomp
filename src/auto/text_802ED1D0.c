@@ -8,6 +8,12 @@ void fn_802ED1D0(void *p)
     *(float *)((char *)p + 0x4) = lbl_8055E1B0;
 }
 
+void fn_802ED1E4(void *arg0)
+{
+    *(int *)((char *)arg0 + 0x10) = 3;
+    *(float *)((char *)arg0 + 4) = 30.0f;
+}
+
 int fn_802ED1F8(const void *p, int x)
 {
     if (*(const int *)((const char *)p + 0xc) != *(const int *)((const char *)p + 0x10) &&
