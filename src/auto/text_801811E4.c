@@ -4,3 +4,8 @@
 char *fn_801811E4(char *p) {
     return p + 0x260;
 }
+
+char *fn_801811EC(char *p) {
+    return p + 0x270;
+}
+
