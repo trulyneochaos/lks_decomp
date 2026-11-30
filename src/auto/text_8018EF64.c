@@ -22,3 +22,6 @@ void fn_8018F084(char *self)
 void fn_8018F0A8(int* p, int v) {
     p[1] = v;
 }
+
+void fn_8018F0B0(int *p, int a, int b) { p[2] = a; p[3] = b; p[4] = a + b; }
+
