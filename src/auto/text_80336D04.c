@@ -10,7 +10,6 @@ extern char lbl_80556D38;
 extern void fn_8045BE3C(const char *, int, const char *, ...);
 extern int fn_80336D80(int *, int);
 extern void fn_80330518(int *, int);
-#pragma use_lmw_stmw on
 void fn_80336D04(int *self, int arg)
 {
     int local;
