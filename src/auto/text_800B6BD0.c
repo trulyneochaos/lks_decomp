@@ -1,2 +1,21 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+int fn_800B6BD0(char *a, char *b)
+{
+    if (*(short *)a > 0 && *(short *)b > 0) {
+        return -1;
+    }
+    if (*(short *)a < 0 && *(short *)b < 0) {
+        return 1;
+    }
+    if (((signed char *)a)[4] > ((signed char *)b)[4]) {
+        return -1;
+    }
+    return ((signed char *)b)[4] > ((signed char *)a)[4];
+}
+typedef struct T800B6BD0 {
+    short key;
+    short unk2;
+    signed char sub;
+} T800B6BD0;
