@@ -24,15 +24,13 @@ void fn_8014DAA4(void *unused, Ent **head, int id, unsigned int sub)
     }
 }
 
-Ent *fn_8014DB04(void *unused, Ent *arr, int n)
+unsigned char *fn_8014DB04(void *unused, unsigned char *arr, int n)
 {
-    int off = 0;
     int i;
-    for (i = 0; i < n; i++) {
-        Ent *p = (Ent *)((char *)arr + off);
-        if (p->used == 0) return p;
-        off += 0x14;
+    int off = 0;
+    for (i = 0; i < n; i++, off += 0x14) {
+        if (arr[off + 3] == 0) return arr + off;
     }
     return 0;
 }
-
+#pragma global_optimizer reset
