@@ -34,6 +34,12 @@ unsigned short fn_80231890(char *p)
     return *(unsigned short *)(*(char **)(p + 4) + 0x4a);
 }
 
+char *fn_8023189C(char *p, int i)
+{
+    char *e = *(char **)(p + 4);
+    return *(char **)(lbl_80557A30 + 0xcc) + (*(unsigned short *)(e + 0x48) + i) * 0x28;
+}
+
 char *fn_802318D8(char *p) {
     return *(char **)(p + 4) + 0x58;
 }
