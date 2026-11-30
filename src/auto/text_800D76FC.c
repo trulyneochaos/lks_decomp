@@ -6,3 +6,9 @@ void fn_800D76FC(char *obj)
 {
     fn_8004BDB4(obj + 0xac);
 }
+
+void fn_800D7704(char *obj)
+{
+    fn_8004BDB4(obj + 0x9c);
+}
+
