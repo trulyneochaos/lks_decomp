@@ -33,15 +33,18 @@ unsigned char fn_8014D0B8(char *p)
     return *(unsigned char *)(*(char **)(p + 0xe8) + 0xec);
 }
 
+#pragma global_optimizer off
 int fn_8014D0C4(char *self)
 {
-    unsigned char v = *(unsigned char *)(*(char **)(self + 0xe8) + 0xec);
-    if (v < 0x2b && v >= 0x27) {
-        return 1;
+    int v = *(unsigned char *)(*(char **)(self + 0xe8) + 0xec);
+    if (v < 0x2b) {
+        if (v >= 0x27) {
+            return 1;
+        }
     }
     return 0;
 }
-
+#pragma global_optimizer reset
 void fn_8014D0F0(char *self, short v)
 {
     *(short *)(*(char **)(self + 0xe8) + 0xc) = v;
@@ -110,5 +113,10 @@ int fn_8014D1B0(char *a)
 void fn_8014D1BC(char *a, short b)
 {
     *(short *)(*(char **)(a + 0xe8) + 0x190) = b;
+}
+
+int fn_8014D1C8(char *p)
+{
+    return *(short *)(*(char **)(p + 0xe8) + 0x190);
 }
 
