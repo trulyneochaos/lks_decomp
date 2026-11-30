@@ -8,3 +8,11 @@ void fn_80080820(char *self, unsigned int i)
     if (*(unsigned char *)(self + 0x24) > i)
         fn_80081370(*(char **)(self + 0x28) + i * 0x150);
 }
+
+int fn_80080840(char *self, unsigned int i, int arg)
+{
+    if (*(unsigned char *)(self + 0x24) <= i)
+        return 0;
+    return fn_80081AD8(*(char **)(self + 0x28) + i * 0x150, arg);
+}
+
