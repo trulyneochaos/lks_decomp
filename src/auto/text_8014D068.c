@@ -36,6 +36,11 @@ int fn_8014D0C4(char *self)
     return 0;
 }
 
+void fn_8014D0F0(char *self, short v)
+{
+    *(short *)(*(char **)(self + 0xe8) + 0xc) = v;
+}
+
 void fn_8014D108(char *p, unsigned char v)
 {
     *(unsigned char *)(*(char **)(p + 0xe8) + 0xe) = v;
