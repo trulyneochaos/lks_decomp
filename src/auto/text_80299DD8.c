@@ -26,8 +26,8 @@ void fn_80299F40(char *p, float v)
 }
 
 void fn_80299FA4(char *p, int v) {
-    if (v <= 0x7f) { v = v & ~(v >> 31); }
-    else { v = 0x7f; }
+    if (v > 0x7f) v = 0x7f;
+    else v = v & ~(v >> 31);
     if (v == *(unsigned char *)(p + 0xa3)) return;
     *(unsigned char *)(p + 0xa3) = v;
     *(unsigned char *)(p + 0xa2) |= 0x80;
@@ -75,5 +75,3 @@ void fn_8029A040(char *self, float x)
         *(unsigned char *)(self + 0xa2) |= 0x10;
     }
 }
-extern float lbl_8055D180;
-extern float lbl_8055D184;
