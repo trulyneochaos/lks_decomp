@@ -42,6 +42,11 @@ void fn_80137AAC(int a, char *b)
     fn_80135EEC(a, *(int *)(b + 8), 0x11);
 }
 
+void fn_80137AB8(int a, char *b)
+{
+    fn_80135EEC(a, *(int *)(b + 8), 0x12);
+}
+
 void fn_80137AD0(int a, char *b)
 {
     fn_80135EEC(a, *(int *)(b + 8), 0x14);
