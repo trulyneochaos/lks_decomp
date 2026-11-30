@@ -4,6 +4,8 @@
 extern void fn_802318D8(int);
 void fn_80116BC0(int a) { fn_802318D8(a + 0x368); }
 
+void fn_80116BC8(int a, unsigned char b) { *(unsigned char *)(a + 0x824) = b; }
+
 void fn_80116BE4(char *self, char v)
 {
     self[0x829] = v;
