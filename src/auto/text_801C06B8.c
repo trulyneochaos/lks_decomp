@@ -5,3 +5,9 @@ int fn_801C06B8(int param_1)
 {
     return param_1 + 0x444;
 }
+
+int fn_801C06C0(int param_1)
+{
+    return param_1 + 0x448;
+}
+
