@@ -11,11 +11,11 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8022AF4C(char* self) {
-    if (*(unsigned char*)(self + 0xa) != 0) {
-        (*(V2AF4C**)self)->v1C();
-        (*(V2AF4C**)self)->v20();
-        (*(V2AF4C**)self)->v24();
+extern "C" void fn_8022AF4C(V2AF4C* self) {
+    if (self->flag_0a != 0) {
+        self->v1C();
+        self->v20();
+        self->v24();
     }
 }
 #pragma cplusplus reset
