@@ -20,6 +20,15 @@ int fn_800EC478(char *p) {
 
 void fn_800EC4A0(char *p, int a, unsigned char b) { *(int *)(p + 0x260) = a; *(unsigned char *)(p + 0x25c) = b; }
 
+int fn_800EC4AC(char *p) { if (*(int *)(p + 8) == 2) return *(int *)(p + 0x10); return 0; }
+
+char *strcpy(char *, const char *);
+#pragma scheduling off
+void fn_800EC528(char *p, char *s) {
+    p[0x221] = '\0';
+    if (s) strcpy(p + 0x221, s);
+}
+#pragma scheduling reset
 char *fn_800EC544(char *p)
 {
     if (p[0x221] == 0) {
