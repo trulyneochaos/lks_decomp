@@ -1,11 +1,98 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+int fn_802A5B2C(char *p, int a, int b) {
+    unsigned int i;
+    for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++) {
+        int *e = (int *)(*(char **)(p + 4) + i * 0x24);
+        if (e[2] != 0 && a == e[0] && b == e[1]) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int fn_802A5B94(char *p, int a, int b) {
+    unsigned int i;
+    for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++) {
+        int *e = (int *)(*(char **)(p + 4) + i * 0x24);
+        if (e[2] == 3 && a == e[0] && b == e[1]) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 int fn_802A5C04(char *p, int i) {
     if (*(unsigned int *)(*(char **)(p + 4) + i * 0x24 + 8) != 3) {
         return -1;
     }
     return i;
+}
+
+void fn_802A5C28(char *p, unsigned int n) {
+    unsigned int i;
+    *(unsigned int *)(p + 0x10) = n;
+    for (i = 0; i < *(unsigned int *)(p + 0x10); i++) {
+        char *e;
+        *(int *)(*(char **)(p + 4) + i * 0x24) = -1;
+        *(int *)(*(char **)(p + 4) + i * 0x24 + 8) = 0;
+        *(int *)(*(char **)(p + 4) + i * 0x24 + 0xc) = -1;
+        *(char *)(*(char **)(p + 4) + i * 0x24 + 0x20) = 0;
+    }
+    for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++) {
+        int *e = (int *)(*(char **)(p + 4) + i * 0x24);
+        if (e[3] == -1) {
+            e[3] = 0;
+        }
+    }
+}
+
+void fn_802A5CC0(char *p, unsigned int id)
+{
+    char *e = *(char **)(p + 4);
+    unsigned int i;
+    for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++, e += 0x24) {
+        if (*(unsigned int *)e == id) {
+            *(unsigned char *)(e + 0x20) = 0;
+        }
+    }
+}
+
+void fn_802A5CF8(char *p)
+{
+    char *e = *(char **)(p + 4);
+    unsigned int i;
+    for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++) {
+        *(unsigned char *)(e + 0x20) = 0;
+        e += 0x24;
+    }
+}
+
+void fn_802A5D24(char *p, unsigned int n)
+{
+    int off = n * 0x24;
+    unsigned int i;
+    *(unsigned int *)(p + 0x14) = n;
+    for (; n < *(unsigned int *)(p + 8); n++) {
+        *(int *)(*(char **)(p + 4) + off) = -1;
+        *(int *)(*(char **)(p + 4) + off + 8) = 0;
+        *(int *)(*(char **)(p + 4) + off + 0xc) = -1;
+        {
+            char *e = *(char **)(p + 4) + off;
+            off += 0x24;
+            *(unsigned char *)(e + 0x20) = 0;
+        }
+    }
+    i = *(unsigned int *)(p + 0x10);
+    off = i * 0x24;
+    for (; i < *(unsigned int *)(p + 0x14); i++) {
+        char *e = *(char **)(p + 4) + off;
+        if (*(int *)(e + 0xc) == -1) {
+            *(int *)(e + 0xc) = 0;
+        }
+        off += 0x24;
+    }
 }
 
 int fn_802A5F20(char *a, char *b)
