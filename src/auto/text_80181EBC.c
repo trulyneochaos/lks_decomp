@@ -47,7 +47,6 @@ void fn_80181F88(char *p, int a, int b)
     fn_8008D7CC(a, b, p + 0x841);
 }
 
-extern void fn_8008D868(int, char *);
 void fn_80181F9C(char *p, int a)
 {
     fn_8008D868(a, p + 0x841);
