@@ -31,3 +31,15 @@ int fn_800A3BD8(char *p, int i, int j)
     return (int)(r + j * 0xa0);
 }
 
+void fn_800A3C08(char *p)
+{
+    *(char **)(p + 0) = lbl_804998A0;
+    *(int *)(p + 4) = -1;
+    *(int *)(p + 8) = 0;
+    *(int *)(p + 0xc) = 0;
+    *(int *)(p + 0x10) = 0;
+    *(int *)(p + 0x14) = 0;
+    *(int *)(p + 0x18) = 0;
+    *(int *)(p + 0x1c) = 0;
+}
+
