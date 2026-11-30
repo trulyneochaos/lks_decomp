@@ -13,5 +13,15 @@ public:
 };
 struct Unk80050390 { char pad[0x28c]; VObj* obj; };
 extern "C" char lbl_8045C2BA[];
-extern "C" char lbl_80496F20[];
+extern "C" void* lbl_80496F20[];
 extern "C" void OSReport(const char* fmt, ...);
+
+extern "C" int fn_80050390(Unk80050390* self)
+{
+    int arg = *(int*)(lbl_80496F20 + 0xc);
+    int r = self->obj->v6C(arg);
+    if (r == 0) {
+        OSReport(lbl_8045C2BA + 0x1c6);
+    }
+    return r;
+}
