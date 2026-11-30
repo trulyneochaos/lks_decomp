@@ -6,8 +6,8 @@
 class Handler {
 public:
     virtual void v0();
-    virtual void v1(void *owner, int a, int b, int c);
-    virtual int v2(void *owner, int a);
+    virtual void v1(void *owner, int a, int b, int c, int d);
+    virtual int v2(void *owner, int a, int b);
     virtual int v3(void *owner, int a, int b);
 };
 
@@ -15,6 +15,19 @@ struct Owner {
     char pad[0x18];
     Handler *handler;
 };
+
+extern "C" void fn_80289864(Owner *o, int a, int b, int c, int d) {
+    Handler *h = o->handler;
+    if (h != 0) {
+        h->v1(o, a, b, c, d);
+    }
+}
+
+extern "C" int fn_802898AC(Owner *o, int a, int b) {
+    Handler *h = o->handler;
+    if (h == 0) return 0;
+    return h->v2(o, a, b);
+}
 
 extern "C" int fn_802898E8(Owner *o, int a, int b) {
     int r = 1;
