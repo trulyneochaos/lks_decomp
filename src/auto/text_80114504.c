@@ -6,6 +6,11 @@ void fn_80114504(int *self)
     *(unsigned char *)((char *)self + 0x6ba) = 0;
 }
 
+void fn_80114510(int *self)
+{
+    *(unsigned char *)((char *)self + 0x6ba) = 1;
+}
+
 int fn_8011451C(char *p) { return *(int *)(p + 0x3d4); }
 
 void fn_80114524(char* p, int v)
