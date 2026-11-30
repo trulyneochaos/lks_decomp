@@ -112,21 +112,15 @@ int fn_8014DDD8(char *p, int v)
 }
 
 #pragma optimize_for_size on
-#pragma global_optimizer off
 int fn_8014DDF4(char *p, int v)
 {
-    int i = 10;
-    int off = 0x3c;
-    int n;
-    char *b = *(char **)(p + 0xe8) + 0x130;
-    for (n = 0; n < 6; n++) {
-        if (v == *(short *)(b + off)) {
+    int i;
+    struct E { short a; short b; short c; } *e = (struct E *)(*(char **)(p + 0xe8) + 0x130);
+    for (i = 10; i < 16; i++) {
+        if (v == e[i].a) {
             return i;
         }
-        i++;
-        off += 6;
     }
     return -1;
 }
-#pragma global_optimizer reset
 #pragma optimize_for_size reset
