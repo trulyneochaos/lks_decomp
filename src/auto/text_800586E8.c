@@ -88,10 +88,12 @@ class Object800586E8;
 #pragma cplusplus reset
 extern int fn_8012E80C(void *p);
 #pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
 extern "C" void fn_800586E8(char *self)
 {
-    unsigned int i;
     Object800586E8 *p;
+    unsigned int i;
 
     i = 0;
     p = *(Object800586E8 **)(self + 0x3ba8);
