@@ -13,5 +13,7 @@ int fn_802BEA70(void* p) {
     return *(int*)((char*)p + 0x44);
 }
 
+int fn_802BEA78(char *a) { return *(short *)(a + 0x34) >= 0; }
+
 int fn_802BEA88(char *a) { return *(int *)(a + 0x30); }
 
