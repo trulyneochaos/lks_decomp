@@ -148,6 +148,9 @@ int fn_800EB714(void)
     return 0x0;
 }
 
+void fn_800EB71C(void) {
+}
+
 extern const float lbl_80559F74;
 float fn_800EB720(void)
 {
