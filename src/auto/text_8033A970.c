@@ -7,3 +7,10 @@ extern char lbl_80555744;
 extern char lbl_80556D6C;
 extern void fn_8045BE3C(char *, int, char *, char *, char *, ...);
 extern void DCFlushRangeNoSync(void *, int);
+
+void fn_8033A970(struct S_8033A970 *s) {
+    if (s->p == 0) {
+        fn_8045BE3C(lbl_804A59AE, 0x26, lbl_804A5994, &lbl_80555744, &lbl_80556D6C);
+    }
+    DCFlushRangeNoSync(s->p, s->p->size);
+}
