@@ -16,5 +16,7 @@ int fn_8008B244(Unk8027DC44 *p)
     return p->unk_6C;
 }
 
+void fn_8008B24C(char *p, char v) { *(p + 0x6c) = v; }
+
 int fn_8008B254(int a, int b) { return b; }
 
