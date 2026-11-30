@@ -29,3 +29,8 @@ void fn_802D8F38(char *p)
     *(unsigned short *)(p + 4) = (*(unsigned short *)(p + 4) & 0x7fff) | 0x4000;
 }
 
+void fn_802D8F4C(Unk800E3B08 *obj)
+{
+    obj->unk_0x4 = (obj->unk_0x4 | 0x8000) & ~0x4000;
+}
+
