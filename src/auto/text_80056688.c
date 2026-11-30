@@ -12,3 +12,11 @@ unsigned short fn_800566A8(char* p)
 {
     return *(unsigned short*)(p + 0x3a14);
 }
+
+int fn_800566B0(char* p, unsigned int i)
+{
+    if (*(unsigned short*)(p + 0x3a14) <= i)
+        return 0;
+    return *(int*)(p + 0x3a18 + i * 4);
+}
+
