@@ -9,10 +9,11 @@ unsigned long fn_801C087C(void)
 }
 
 extern unsigned int lbl_804A5A48[];
-void fn_801C08A8(void *self, unsigned int index, unsigned int first, unsigned int second)
+void fn_801C08A8(unsigned int slots[][2], unsigned int index, unsigned int first, unsigned int second)
 {
-    if (index >= 3) return;
-    *(unsigned int *)((char *)self + index * 8) = first;
-    *(unsigned int *)((char *)self + index * 8 + 4) = second;
+    if (index < 3) {
+        slots[index][0] = first;
+        slots[index][1] = second;
+    }
 }
 
