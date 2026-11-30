@@ -1,3 +1,6 @@
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
@@ -56,4 +59,18 @@ public:
 extern "C" short lbl_8055AA38;
 extern "C" void fn_80050034(void *self, int *values);
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_80050C30(char *self, int *src)
+{
+    int local[3];
+
+    ((Object80050C30 *)self)->slotC0(lbl_8055AA38);
+    local[0] = src[0];
+    local[1] = src[1];
+    local[2] = src[2];
+    fn_80050034(self, local);
+    return 1;
+}
 #pragma cplusplus reset
