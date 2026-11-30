@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 class Unit {
 public:
@@ -25,3 +26,14 @@ public:
     virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67();
     virtual void Update();
 };
+
+extern "C" void fn_80052238(char *self)
+{
+    int i;
+    for (i = 0; i < 0x144; i++) {
+        Unit *u = *(Unit **)(self + i * 4 + 0x770);
+        if (u->IsActive()) {
+            (*(Unit **)(self + i * 4 + 0x770))->Update();
+        }
+    }
+}
