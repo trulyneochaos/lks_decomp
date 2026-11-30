@@ -2,3 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_8008D818(int, int);
 extern void fn_8008D78C(int, int, void *);
+
+void fn_8014E798(char *p, short v)
+{
+    *(short *)(p + 0xf4) = v;
+}
