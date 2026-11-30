@@ -18,6 +18,19 @@ extern "C" int fn_80447E7C(char *p, unsigned int i);
 extern "C" void fn_80447EA4(VObj *o);
 
 #pragma cplusplus on
+extern "C" void fn_80445FD8(char* p, int i, unsigned char* s) {
+    char* d = p + i * 4;
+    d[0xe4] = s[0];
+    d[0xe5] = s[1];
+    d[0xe6] = s[2];
+    d[0xe7] = s[3];
+}
+
+extern "C" unsigned char fn_80446004(char *p, unsigned int i)
+{
+    return *(unsigned char *)(p + (i & ~3) + (i & 3) + 0xe4);
+}
+
 extern "C" void fn_8044601C(char* p, unsigned int i, unsigned char v) {
     p[(i & ~3u) + (i & 3) + 0xe4] = v;
 }
