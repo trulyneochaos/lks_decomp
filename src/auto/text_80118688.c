@@ -6,3 +6,8 @@ extern void fn_801136A4(void);
 void fn_80118688(void) {
     fn_80111208();
 }
+
+void fn_8011868C(void) {
+    fn_801136A4();
+}
+
