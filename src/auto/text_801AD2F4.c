@@ -13,7 +13,8 @@ void fn_801AD2F4(char *self, unsigned int idx)
         e[4] |= 1;
         a = fn_802B7FA0();
         if (a == fn_802B7FF0() - 1) {
-            fn_80181F4C(fn_8005FE94(0) + 0x32030, 0x1d7, 1);
+            char *q = fn_8005FE94(0);
+            fn_80181F4C(q + 0x32030, 0x1d7, 1);
         }
     }
 }
