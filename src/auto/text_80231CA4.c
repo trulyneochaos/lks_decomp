@@ -27,3 +27,5 @@ float fn_80231CF4(int* p) {
     return *(float*)((char*)p[1] + 0x10);
 }
 
+float fn_80231D00(char *p) { return *(float *)(*(char **)(p + 4) + 0x14); }
+
