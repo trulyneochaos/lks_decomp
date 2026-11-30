@@ -45,6 +45,8 @@ void fn_8014DC44(char *p)
     *(short *)(p + 0xc0) = 0;
 }
 
+char *fn_8014DC74(char *self) { return self + 0xc4; }
+
 void fn_8014DC7C(char *p, short v)
 {
     *(short *)(p + 0xe4) = v;
@@ -80,12 +82,12 @@ int fn_8014DD6C(char *self, int id)
 {
     short *p = (short *)(*(char **)(self + 0xe8) + 0x130);
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < 16; p += 3, i++) {
         if (*p == id) return i;
-        p += 3;
     }
     return -1;
 }
+#pragma optimize_for_size reset
 int fn_8014DDA0(char *self, int id)
 {
     int r = -1;
@@ -109,15 +111,22 @@ int fn_8014DDD8(char *p, int v)
     return r;
 }
 
+#pragma optimize_for_size on
+#pragma global_optimizer off
 int fn_8014DDF4(char *p, int v)
 {
-    int i;
+    int i = 10;
+    int off = 0x3c;
+    int n;
     char *b = *(char **)(p + 0xe8) + 0x130;
-    for (i = 0; i < 6; i++) {
-        if (v == *(short *)(b + 0x3c + i * 6)) {
-            return i + 10;
+    for (n = 0; n < 6; n++) {
+        if (v == *(short *)(b + off)) {
+            return i;
         }
+        i++;
+        off += 6;
     }
     return -1;
 }
+#pragma global_optimizer reset
 #pragma optimize_for_size reset
