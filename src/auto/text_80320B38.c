@@ -25,3 +25,10 @@ public:
     char unk04[0x2884];
     Child80320B38 *child;
 };
+
+extern "C" void fn_80320B38(Obj80320B38 *self)
+{
+    if (self->child)
+        self->child->c2C();
+    self->v0C(8, 0, 0);
+}
