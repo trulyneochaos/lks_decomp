@@ -99,6 +99,11 @@ unsigned char fn_8023123C(char **p)
     return (*(unsigned char *)(p[1] + 0x22) >> 4) & 1;
 }
 
+unsigned char fn_8023124C(char **p)
+{
+    return (*(unsigned char *)(p[1] + 0x22) >> 6) & 1;
+}
+
 unsigned char fn_8023126C(char *a)
 {
     return *(unsigned char *)(*(char **)(a + 4) + 0x23);
