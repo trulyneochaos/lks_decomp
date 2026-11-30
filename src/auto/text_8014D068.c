@@ -27,3 +27,8 @@ void fn_8014D108(char *p, unsigned char v)
     *(unsigned char *)(*(char **)(p + 0xe8) + 0xe) = v;
 }
 
+void fn_8014D154(char *a, short b)
+{
+    *(short *)(*(char **)(a + 0xe8) + 0x10) = b;
+}
+
