@@ -13,3 +13,7 @@ int fn_800E04A0(void) {
     return 0x2d1;
 }
 
+int fn_800E04A8(void) {
+    return 0x83;
+}
+
