@@ -8,3 +8,13 @@ int fn_8014D80C(char *self)
 {
     return *(short *)(*(char **)(self + 0xe8) + 0x42);
 }
+
+void fn_8014D868(char *self, float x)
+{
+    if (x < lbl_8055A974)
+        x = lbl_8055A974;
+    if (lbl_8055A97C < x)
+        x = lbl_8055A97C;
+    *(float *)(*(char **)(self + 0xe8) + 0x1b8) = x;
+}
+
