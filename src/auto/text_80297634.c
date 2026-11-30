@@ -3,6 +3,8 @@
 
 extern int lbl_80557B08;
 extern void fn_802977C4(unsigned int);
+int fn_80297634(void *p) { return *(unsigned int *)((char *)p + 0xE34) != 0; }
+
 void fn_80297648(void *p) { fn_802977C4(*(unsigned int *)((char *)p + 0xE34)); }
 
 void *fn_80297650(void *object)
