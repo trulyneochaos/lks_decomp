@@ -8,3 +8,13 @@ struct S { char pad[4]; V *o; };
 extern "C" int fn_8014A978(S *);
 extern "C" int fn_8014B214(int, short);
 extern "C" void fn_80149340(int, int);
+
+extern "C" void fn_8014F41C(S *self)
+{
+    if (self->o != 0) {
+        int a = fn_8014A978(self);
+        int r = fn_8014B214(a, self->o->v2());
+        if (r != 0)
+            fn_80149340(r, 1);
+    }
+}
