@@ -22,6 +22,12 @@ int fn_8014D094(char *p)
     return *(unsigned char *)(*(char **)(p + 0xe8) + 0xb) == 1;
 }
 
+void fn_8014D0AC(char *p, char v)
+{
+    *(char *)(*(char **)(p + 0xe8) + 0xec) = v;
+    fn_8014E7A0(p);
+}
+
 unsigned char fn_8014D0B8(char *p)
 {
     return *(unsigned char *)(*(char **)(p + 0xe8) + 0xec);
