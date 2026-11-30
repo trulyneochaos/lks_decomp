@@ -26,6 +26,9 @@ unsigned char fn_802C7B50(unsigned char* p) {
     return p[8];
 }
 
+void *memset(void *, int, unsigned int);
+void fn_802C7C58(char *self, char v) { self[0x41] = v; }
+
 void fn_802C7C60(unsigned char* p, unsigned char v) {
     p[0x42] = v;
 }
