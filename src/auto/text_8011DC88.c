@@ -16,3 +16,11 @@ void fn_8011DC98(char *p, unsigned short v)
     *(unsigned short *)(p + 0x63a) = v;
 }
 
+void fn_8011DCA0(char *p)
+{
+    unsigned short *f = (unsigned short *)(p + 0x60c);
+    if (*f & 4) {
+        *f = *f | 1;
+    }
+}
+
