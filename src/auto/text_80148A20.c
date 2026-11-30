@@ -16,3 +16,13 @@ struct Self80148A20 {
 extern "C" void fn_800D63E0(int);
 extern "C" void fn_80148974(void *);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80148A20(Self80148A20 *self) {
+    if (self->obj) {
+        fn_800D63E0(self->obj->v2());
+    }
+    self->flags |= -1;
+    fn_80148974(self);
+}
+#pragma cplusplus reset
