@@ -6,3 +6,11 @@ struct S { char pad[0x28]; V *o; };
 extern "C" S *fn_8014B214(int, short);
 extern "C" int fn_8014E8E0(void *, short);
 extern "C" void *lbl_80557800;
+
+extern "C" int fn_8014B3D0(int a, short b) {
+    S *s = fn_8014B214(a, b);
+    if (s == 0) return 0;
+    void *g = lbl_80557800;
+    short r = s->o->v8();
+    return fn_8014E8E0(g, r);
+}
