@@ -10,10 +10,10 @@ void fn_80247A84(int *out, const int *in)
     out[3] = in[3];
 }
 
-int fn_80247AA0(int *p)
+int fn_80247AA0(S *p)
 {
     int r = 0;
-    if (p[2] != 0 && p[3] != 0 && *(int *)p[3] == p[1]) {
+    if (p->obj != 0 && p->ref != 0 && *p->ref == p->id) {
         r = 1;
     }
     return r;
