@@ -13,3 +13,11 @@ int fn_802E57FC(int *p) {
     return 0;
 }
 
+char *fn_802E5818(int *p, int i)
+{
+    if (p[1] != 0) {
+        return (char *)p[2] + i * 0x50;
+    }
+    return 0;
+}
+
