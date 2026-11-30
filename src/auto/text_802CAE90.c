@@ -25,3 +25,10 @@ int fn_802CAEC4(char* self, unsigned int i)
     return fn_8029EFA4(i, *(int*)(self + 0x84));
 }
 
+int fn_802CAEEC(char* self, unsigned int i)
+{
+    if (*(unsigned int*)(self + 0x8c) <= i)
+        return 0;
+    return fn_8029EFF0(i, *(int*)(self + 0x88), 0x28);
+}
+
