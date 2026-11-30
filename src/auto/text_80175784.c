@@ -16,3 +16,21 @@ extern "C" short fn_8016FEB0(void *);
 extern "C" char *fn_80186BE4(void);
 extern "C" V80175784 *fn_801870AC(char *, int);
 extern "C" int fn_801703C8(void *, int);
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+extern "C" int fn_80175784(void *self, int mode)
+{
+    if (mode != 2) {
+        return 0;
+    }
+    {
+        short s = fn_8016FEB0((char *)self + 8);
+        V80175784 *v = fn_801870AC(fn_80186BE4(), s);
+
+        fn_801703C8(self, v->v30());
+    }
+    return 1;
+}
+#pragma pop
