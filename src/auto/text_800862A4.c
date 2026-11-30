@@ -67,3 +67,13 @@ extern "C" CVt* fn_8008632C(CItem* self)
     return 0;
 }
 
+extern const float lbl_80558B00;
+extern "C" void fn_80086348(void* self)
+{
+    *(int*)((char*)self + 0x4) = 0;
+    *(int*)((char*)self + 0x0) = 0;
+    *(int*)((char*)self + 0x8) = 0;
+    *(int*)((char*)self + 0xc) = 0;
+    *(float*)((char*)self + 0x10) = lbl_80558B00;
+}
+
