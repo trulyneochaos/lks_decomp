@@ -7,21 +7,27 @@ void fn_80119D10(char *p, unsigned int id, unsigned char value)
 {
     unsigned int n = *(unsigned short *)(p + 0xc28);
     char *e = *(char **)(p + 0xcb8);
+    char *found;
     unsigned int i;
 
-    for (i = 0; i < n; i++, e += 0x160) {
+    for (i = 0; i < n; i++) {
         switch (*(signed char *)(e + 0x14c)) {
         case 0:
         case 2:
         case 3:
-            if (*(unsigned short *)(e + 0x154) != id) continue;
-            goto found;
+            if (*(unsigned short *)(e + 0x154) == id) {
+                found = e;
+                goto done;
+            }
+            break;
         }
+        e += 0x160;
     }
-    e = 0;
-found:
-    if (e == 0) return;
-    *(unsigned char *)(e + 0x156) = value;
+    found = 0;
+done:
+    if (found != 0) {
+        *(unsigned char *)(found + 0x156) = value;
+    }
 }
 
 #pragma global_optimizer off
