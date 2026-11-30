@@ -11,12 +11,12 @@ void fn_801703C8(void *p, short v);
 int fn_80175CDC(int self, int type)
 {
     short v;
-    char *p;
+    int r;
 
     if (type != 2)
         return 0;
     v = fn_8016FEB0();
-    p = (char *)self + 8;
-    fn_801703C8(p, fn_80187150(fn_80186BE4(), v));
+    r = fn_80187150(fn_80186BE4(), v);
+    fn_801703C8((char *)self + 8, (short)r);
     return 1;
 }
