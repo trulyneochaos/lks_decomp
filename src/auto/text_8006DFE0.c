@@ -14,7 +14,7 @@ extern "C" void fn_8006DFE8(unsigned char *p)
 {
     VObj *o = *(VObj **)(p + 0xe8);
     if (o != 0) {
-        o->v3(0);
+        o->v1(0, p);
     }
 }
 #pragma cplusplus reset
