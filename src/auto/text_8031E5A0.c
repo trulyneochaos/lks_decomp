@@ -8,3 +8,12 @@ void fn_8031E5A0(char *p, unsigned flags) {
 }
 
 char *fn_8031E620(char *p) { return *(char **)(p + 0xf8) + *(unsigned char *)(p + 0x105) * ((*(unsigned short *)(p + 0x106) * 0x30 + 0x1f) & ~0x1f); }
+
+int fn_8031E678(char* p)
+{
+    if (*(int*)(p + 0x100) != 0) {
+        return *(int*)(p + 0x100) + *(unsigned char*)(p + 0x105) * ((*(unsigned short*)(p + 0x106) * 0x30 + 0x1f) & ~0x1f);
+    }
+    return 0;
+}
+
