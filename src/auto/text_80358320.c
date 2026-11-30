@@ -1,6 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void *fn_80358320(char *self)
+{
+    char *p = *(char **)(self + 0x3c);
+    unsigned short off = *(unsigned short *)(self + 0x42);
+
+    while (p != 0 && *(int *)(p + 0xc) != 1)
+        p = *(char **)(p + off);
+    return p;
+}
+
 void fn_80358368(void *self, const void *a, const void *b, float f)
 {
     typedef struct { unsigned int x, y, z; } Point;
@@ -9,3 +19,18 @@ void fn_80358368(void *self, const void *a, const void *b, float f)
     dst->b = *(const Point *)b;
     dst->f = f;
 }
+
+void fn_803583A0(void *self, const void *src)
+{
+    typedef struct { unsigned int a, b, c, d, e, f; float g; } S;
+    S *dst = self;
+    const S *s = src;
+    dst->a = s->a;
+    dst->b = s->b;
+    dst->c = s->c;
+    dst->d = s->d;
+    dst->e = s->e;
+    dst->f = s->f;
+    dst->g = s->g;
+}
+
