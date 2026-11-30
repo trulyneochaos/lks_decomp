@@ -7,14 +7,14 @@ extern char lbl_80556D38;
 
 extern void fn_8045BE3C(char* msg, int line, char* file, ...);
 extern int fn_80336D80(void* self, int x);
-extern unsigned int fn_8032D074(int* p);
+extern int fn_8032D074(int* p);
 
-int fn_80337F2C(char* self)
+int fn_80337F2C(const int* const* self)
 {
     int local;
 
-    if (*(int*)self == 0)
+    if (*self == 0)
         fn_8045BE3C(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556D38);
-    local = fn_80336D80(self, *(int*)((char*)*(int*)self + 0x30));
+    local = fn_80336D80((void*)self, *(const int*)((const char*)*self + 0x30));
     return fn_8032D074(&local) != 0;
 }
