@@ -18,3 +18,10 @@ void fn_802CAEB0(char* self, int a)
     fn_8029EFF0(a, *(int*)(self + 0x7c), 0x14);
 }
 
+int fn_802CAEC4(char* self, unsigned int i)
+{
+    if (*(unsigned int*)(self + 0x8c) <= i)
+        return 0;
+    return fn_8029EFA4(i, *(int*)(self + 0x84));
+}
+
