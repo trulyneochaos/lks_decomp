@@ -3,8 +3,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_8014CD3C(char *p) {
-    int base = (int)(p + 0x44);
-    int *v = (int *)(p + 0x6c);
+    unsigned *e;
+    unsigned base = (unsigned)(p + 0x44);
+    unsigned *v = (unsigned *)(p + 0x6c);
     int i;
     if (*v == 0) {
         *v = -1;
@@ -12,7 +13,7 @@ void fn_8014CD3C(char *p) {
         *v -= base;
     }
     for (i = 0; i < 2; i++) {
-        int *e = (int *)(p + 0x44 + i * 0x14);
+        e = (unsigned *)(base + i * 0x14);
         if (e[4] == 0) {
             e[4] = -1;
         } else {
@@ -22,8 +23,8 @@ void fn_8014CD3C(char *p) {
 }
 
 void fn_8014CD9C(char *p) {
-    int base = (int)(p + 0x44);
-    int *v = (int *)(p + 0x6c);
+    unsigned base = (unsigned)(p + 0x44);
+    unsigned *v = (unsigned *)(p + 0x6c);
     int i;
     if (*v == -1) {
         *v = 0;
@@ -31,7 +32,7 @@ void fn_8014CD9C(char *p) {
         *v = base + *v;
     }
     for (i = 0; i < 2; i++) {
-        int *e = (int *)(p + 0x44 + i * 0x14);
+        unsigned *e = (unsigned *)(base + i * 0x14);
         if (e[4] == -1) {
             e[4] = 0;
         } else {
