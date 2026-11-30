@@ -21,6 +21,13 @@ void fn_801C61C8(char *self, char *name, unsigned int idx)
         strcpy(self + idx * 0x30 + 0x488, name);
 }
 
+void *fn_801C61E4(char *p, unsigned int i) {
+    if (i < 0x20) {
+        return p + i * 0x30 + 0x488;
+    }
+    return 0;
+}
+
 void fn_801C6204(char *p, int v, unsigned int i)
 {
     if (i < 15) {
