@@ -7,3 +7,17 @@ extern void *lbl_80557568;
 extern void *fn_8016FEB0(void *);
 extern int fn_8005631C(void *, void *);
 extern void fn_801703C8(void *, int);
+
+int fn_80270238(char *p, int mode)
+{
+    void *a;
+    int flag;
+    if (mode != 2)
+        return 0;
+    a = fn_8016FEB0(p);
+    flag = 0;
+    if (fn_8005631C(lbl_80557568, a) != 0)
+        flag = 1;
+    fn_801703C8(p + 8, flag);
+    return 1;
+}
