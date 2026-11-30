@@ -61,10 +61,11 @@ extern "C" void fn_8015567C(void) {}
 
 extern "C" void fn_80155680(void) {}
 
-void fn_80155684(int* p, int v)
+extern "C" void fn_80155684(void* p_, int v)
 {
-    p[p[0] + 1] = v;
-    p[0]++;
+    struct List { int count; int items[0x100]; }* p = (struct List*)p_;
+    p->items[p->count] = v;
+    p->count++;
 }
 
 extern "C" void fn_801556A4(int* p)
