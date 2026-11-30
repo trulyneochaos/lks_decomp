@@ -12,3 +12,12 @@ public:
 };
 
 extern "C" void fn_8009AC44(void* p, int v);
+
+extern "C" void fn_8009B260(Object8009B260* self, int param_2)
+{
+    int i;
+    for (i = 9; i >= 0; i--) {
+        fn_8009AC44((char*)self + i * 8 + 4, param_2);
+    }
+    self->slot0C();
+}
