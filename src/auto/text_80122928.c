@@ -9,3 +9,9 @@ int fn_80122984(char *p) {
     return (*(unsigned short *)(p + 0x16c) & 3) != 0;
 }
 
+void fn_8012299C(int *p, int a, int b) {
+    if (a == 0) return;
+    p[0] = a;
+    p[1] = b;
+}
+
