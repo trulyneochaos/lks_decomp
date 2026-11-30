@@ -54,6 +54,8 @@ unsigned short fn_8023177C(char **p)
     return *(unsigned short *)(*p + 8);
 }
 
+int fn_80231788(char **p) { return *(short *)(*p + 2); }
+
 unsigned short fn_80231794(char **p) { return *(unsigned short *)(*p + 6); }
 
 unsigned char fn_802317A0(int *p) { return *(unsigned char *)(*p + 0x22); }
