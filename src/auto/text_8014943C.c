@@ -18,3 +18,17 @@ public:
 };
 
 extern "C" void fn_80134E88(void *, int, const CommandHeader *, int);
+
+extern "C" void fn_8014943C(char *self, int cmd, int value, int data)
+{
+    CommandHeader header;
+    volatile CommandHeader defaults;
+
+    if (value != ((Inner8014943C *)*(void **)(self + 0x28))->v2()) {
+        defaults.flags = value;
+        defaults.count = 0;
+        header.count = 0;
+        header.flags = value;
+        fn_80134E88(self, cmd, &header, data);
+    }
+}
