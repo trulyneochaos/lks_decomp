@@ -6,3 +6,8 @@
 int fn_80224698(int param_1) {
     return param_1 + 0x14;
 }
+
+void fn_802246A0(int param_1) {
+    memset((void *)(param_1 + 0x14), 0, 0x114);
+}
+
