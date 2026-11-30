@@ -5,6 +5,10 @@ typedef struct Unk800FC700 {
     float unk_34;
 } Unk800FC700;
 
+extern unsigned char lbl_804D846C[];
+extern float lbl_8055D5B0;
+extern float lbl_8055D5B4;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
