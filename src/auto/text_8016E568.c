@@ -6,6 +6,36 @@ int fn_8016E568(void)
     return 0x0;
 }
 
+#pragma optimize_for_size on
+char *fn_8016E570(char *self, int id)
+{
+    int i;
+    for (i = 0; i < 0x24; i++) {
+        char *e = *(char **)(*(char **)(self + 0x30) + i * 4);
+        if (e != 0 && id == *(int *)(e + 0xc)) return e;
+    }
+    return 0;
+}
+int fn_8016E5B0(char *self)
+{
+    int i;
+    for (i = 0; i < 0x24; i++) {
+        if (*(int *)(*(char **)(self + 0x30) + i * 4) == 0) return i;
+    }
+    return -1;
+}
+
+char *fn_8016E5EC(char *self, unsigned int id)
+{
+    int i;
+    char *p = self + 0x40;
+    for (i = 0; i < 0x30; i++) {
+        if (*p != 0 && *(unsigned int *)(p + 4) == id) return p;
+        p += 0x14;
+    }
+    return 0;
+}
+
 void fn_8016E6B8(void)
 {
 }
