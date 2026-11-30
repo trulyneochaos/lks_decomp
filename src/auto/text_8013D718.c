@@ -3,7 +3,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
-extern int fn_801336B4(int, int*);
+extern unsigned fn_801336B4(int, int*);
 extern int fn_80139F24(int, int);
 extern void fn_8014E774(int, int, int);
 int fn_8013D718(int a, int b) {
