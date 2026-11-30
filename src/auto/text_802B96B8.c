@@ -1,2 +1,37 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_802B96B8(float *dst, const float *src)
+{
+    float c, b, a;
+
+    a = src[3];
+    b = src[7];
+    c = src[11];
+    dst[0] = a;
+    dst[1] = b;
+    dst[2] = c;
+}
+
+void fn_802B96D4(float *dst, float *src)
+{
+    float c = src[2];
+    float b = src[1];
+    float a = src[0];
+
+    dst[3] = a;
+    dst[7] = b;
+    dst[11] = c;
+}
+
+void fn_802B96F0(float *dst, float *src)
+{
+    float c = src[9];
+    float b = src[5];
+    float a = src[1];
+
+    dst[0] = a;
+    dst[1] = b;
+    dst[2] = c;
+}
+
