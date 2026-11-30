@@ -6,16 +6,21 @@
 extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 
-class OSLock {
-public:
-    volatile int level;
-    OSLock() { level = OSDisableInterrupts(); }
-    ~OSLock() { OSRestoreInterrupts(level); }
-};
+static inline void osLockInterrupts(int &level)
+{
+    level = OSDisableInterrupts();
+}
+
+static inline void osUnlockInterrupts(int &level)
+{
+    OSRestoreInterrupts(level);
+}
 
 extern "C" void fn_802806A4(void **head, void **node)
 {
-    OSLock lock;
+    int level;
+    osLockInterrupts(level);
     *node = *head;
     *head = node;
+    osUnlockInterrupts(level);
 }
