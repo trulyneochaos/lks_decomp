@@ -1,6 +1,6 @@
 extern char lbl_804D9398[];
 extern char lbl_804D846C[];
-extern float lbl_8055A0C8;
+extern const float lbl_8055A0C8;
 extern void fn_80080698(char *, int, float);
 extern unsigned int VIGetTvFormat(void);
 extern void fn_8007210C(char *, int);
@@ -10,3 +10,18 @@ extern void fn_8007351C(int, int);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_800F7C90(char *self)
+{
+    if (VIGetTvFormat() == 1) {
+        fn_8007210C(lbl_804D846C, 3);
+    }
+    fn_800F9968();
+    fn_800F8EBC();
+    if (*(int *)(self + 8) != 0) {
+        fn_8007351C(*(int *)(self + 8), *(int *)(self + 4));
+    }
+    *(int *)(self + 0xd4) = 0;
+    *(int *)(self + 8) = 0;
+    fn_80080698(lbl_804D9398, 0, lbl_8055A0C8);
+}
