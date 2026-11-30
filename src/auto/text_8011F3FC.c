@@ -2,4 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8034200C(void *);
+int fn_8011F3FC(char *p) { return *(void **)(p + 0x644) != 0; }
+
 void *fn_8011F434(char *p) { return *(void **)(p + 0x644); }
