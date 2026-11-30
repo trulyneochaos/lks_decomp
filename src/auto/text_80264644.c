@@ -2,6 +2,15 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern const float lbl_8055CB18;
+void fn_80264644(void *self)
+{
+    float value = lbl_8055CB18;
+
+    *(float *)((char *)self + 0x868) = value;
+    *(float *)((char *)self + 0x86c) = value;
+    *(float *)((char *)self + 0x870) = value;
+}
+
 void fn_80264658(void *self, int value)
 {
     *(int *)((char *)self + 0x6b4) = value;
