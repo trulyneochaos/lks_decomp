@@ -15,13 +15,17 @@ void fn_802CC6E0(char *p, int base, int n, unsigned int count) {
 #pragma optimize_for_size reset
 void fn_802CC720(void) {}
 
+#pragma optimize_for_size on
 void fn_802CC8D0(char *p, int addr) {
     unsigned int idx, j;
-    int ok = 0;
+    int ok;
     unsigned char f;
     if (addr == 0) return;
     idx = (unsigned int)(addr - *(int *)(p + 4)) / *(unsigned int *)(p + 0xc);
-    if ((int)idx >= 0 && idx < *(unsigned int *)(p + 0x10)) {
+    if ((int)idx < 0 || !(*(unsigned int *)(p + 0x10) > idx)) {
+        ok = 0;
+    } else {
+        ok = 0;
         f = *(unsigned char *)(*(int *)(p + 8) + idx);
         if ((f & 1) && !(f & 2)) ok = 1;
     }
@@ -30,12 +34,13 @@ void fn_802CC8D0(char *p, int addr) {
     }
     j = idx + 1;
     *(unsigned char *)(*(int *)(p + 8) + idx) = 0;
-    while (*(unsigned char *)(*(int *)(p + 8) + j) & 2) {
+    for (;;) {
+        if (!(*(unsigned char *)(*(int *)(p + 8) + j) & 2)) return;
         *(unsigned char *)(*(int *)(p + 8) + j) = 0;
         j++;
     }
 }
-
+#pragma optimize_for_size reset
 int fn_802CC95C(int a, int b) { return (a + 1) * b; }
 
 int fn_802CC968(int* p) {
