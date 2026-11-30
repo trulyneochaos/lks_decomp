@@ -60,5 +60,18 @@ extern "C" void fn_80155668(void* p) { (*(Dispatch80155588**)((char*)p + 0x8c))-
 extern "C" void fn_8015567C(void) {}
 
 extern "C" void fn_80155680(void) {}
+
+void fn_80155684(int* p, int v)
+{
+    p[p[0] + 1] = v;
+    p[0]++;
+}
+
+extern "C" void fn_801556A4(int* p)
+{
+    p[0] = 0;
+    p[0x101] = 0;
+}
+
 #pragma cplusplus reset
 
