@@ -14,3 +14,8 @@ int fn_800E7788(int p)
     return 0;
 }
 
+void fn_800E77A8(int p)
+{
+    *(unsigned int *)(p + 0x34) = 0;
+}
+
