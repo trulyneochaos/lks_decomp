@@ -20,13 +20,17 @@ extern "C" void fn_80289864(Owner *o, int a, int b, int c, int d) {
     Handler *h = o->handler;
     if (h != 0) {
         h->v1(o, a, b, c, d);
+        return;
     }
 }
 
 extern "C" int fn_802898AC(Owner *o, int a, int b) {
+    int r = 0;
     Handler *h = o->handler;
-    if (h == 0) return 0;
-    return h->v2(o, a, b);
+    if (h != 0) {
+        r = h->v2(o, a, b);
+    }
+    return r;
 }
 
 extern "C" int fn_802898E8(Owner *o, int a, int b) {
