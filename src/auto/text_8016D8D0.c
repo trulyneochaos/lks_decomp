@@ -31,3 +31,14 @@ public:
     virtual int Check();
 };
 
+extern "C" void fn_8016D8D0(char* self) {
+    unsigned i;
+    for (i = 0; i < 0x24; i++) {
+        Obj* o = (*(Obj***)(self + 0x30))[i];
+        if (o) {
+            if (!o->Check()) {
+                (*(Obj***)(self + 0x30))[i]->Act();
+            }
+        }
+    }
+}
