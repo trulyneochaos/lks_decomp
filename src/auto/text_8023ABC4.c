@@ -14,8 +14,9 @@ extern void** const lbl_80557800;
 
 extern "C" int fn_8023ABC4(void* p, int index) {
     VObj8023ABC4* o = (VObj8023ABC4*)fn_80153EB4(fn_8015371C(), index);
+    void** table = lbl_80557800;
     if (o == 0) {
         return 0;
     }
-    return (int)fn_8014E8E0((void**)lbl_80557800, o->v28());
+    return (int)fn_8014E8E0(table, o->v28());
 }
