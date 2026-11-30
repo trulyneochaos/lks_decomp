@@ -22,3 +22,15 @@ public:
     virtual int v34();
 };
 extern "C" V8011FAA0 *fn_800EC4AC(char *);
+
+extern "C" int fn_8011FAA0(char *self)
+{
+    V8011FAA0 *p = fn_800EC4AC(self);
+
+    if (p == 0) {
+        OSReport(lbl_804663A4 + 0x150, lbl_804663A4 + 0x60, 0x9a1, lbl_8049D554,
+                 *(unsigned int *)(self + 0x288));
+        return 999;
+    }
+    return p->v34();
+}
