@@ -13,6 +13,7 @@ public:
     virtual void v6();
     virtual void v7();
     virtual void v8();
+    virtual void v8b();
     virtual int v9();
 };
 #pragma cplusplus reset
@@ -69,6 +70,17 @@ float fn_80113C8C(void *self)
     }
     return 0.0f;
 }
+
+#pragma cplusplus on
+extern "C" int fn_80113CE0(void *self)
+{
+    VObj *object = *(VObj **)((char *)self + 0x540);
+    if (object != 0) {
+        return object->v9();
+    }
+    return 0;
+}
+#pragma cplusplus reset
 
 int fn_8007F794(void *);
 int fn_80113D04(char *p)
