@@ -58,8 +58,8 @@ extern "C" void fn_800E131C(Object800E131C *self)
 {
     fn_8007A360();
     self->v41();
-    if (fn_802395D8((char *)self + 0x1b0) != 0) {
-        fn_8023963C((char *)self + 0x1b0);
+    if (fn_802395D8(&self->field) != 0) {
+        fn_8023963C(&self->field);
         self->v28(1);
     }
 }
