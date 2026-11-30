@@ -53,6 +53,11 @@ char *fn_802318D8(char *p) {
     return *(char **)(p + 4) + 0x58;
 }
 
+unsigned short fn_802318E4(char *p)
+{
+    return *(unsigned short *)(*(char **)(p + 4) + 0x42);
+}
+
 void fn_802318F0(int *p, int i) {
     p[2] = *(int *)(lbl_80557A30 + 0xf0) + i * 0x14;
 }
