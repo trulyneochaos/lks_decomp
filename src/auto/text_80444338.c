@@ -2,6 +2,20 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804D3370[];
+extern unsigned short fn_803D0A48(int);
+#pragma cplusplus on
+class VObj {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25();
+    virtual void v26(int a, int b, int c);
+};
+#pragma cplusplus reset
 extern void __dl__FPv(void *);
 void *fn_80444338(void *self, int deleting)
 {
@@ -32,6 +46,11 @@ void fn_80444390(unsigned int *out, const short *in)
     color.channel[2] = in[2] < 0 ? 0 : in[2] > 255 ? 255 : in[2];
     color.channel[3] = in[3] < 0 ? 0 : in[3] > 255 ? 255 : in[3];
     *out = color.word;
+}
+
+unsigned char fn_80444930(char *p, unsigned int i)
+{
+    return *(unsigned char *)(p + (i >> 1 & 0x7ffffffc) + (i & 3) + 0xd8);
 }
 
 void *fn_80445524(void *self, int deleting)
