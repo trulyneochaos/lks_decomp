@@ -6,7 +6,7 @@ extern void *fn_8014A978(void *);
 extern void *fn_8014B214(void *, int);
 extern int fn_80148FFC(void *, int);
 
-const double lbl_8055A8A0 = 4503599627370496.0;
+const double lbl_8055A8A0 = 6755399441055744.0;
 
 float fn_8013A070(void *a, int b, int c)
 {
