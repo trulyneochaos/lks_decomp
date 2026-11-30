@@ -1,13 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct {
+typedef union {
+    double align8;
     float m[3][4];
-} __attribute__((aligned(8))) Mat34;
+} Mat34;
 
-typedef struct {
+typedef union {
+    double align8;
     float x, y, z;
-} __attribute__((aligned(8))) Vec;
+} Vec;
 
 extern const float lbl_8055ED04;
 extern const float lbl_8055ED30;
