@@ -52,3 +52,5 @@ void* fn_8004E92C(char* p) {
     return fn_8007BA5C(p + 0x18);
 }
 
+void fn_8004E934(char* self) { (*(Obj28C**)(self + 0x28c))->v11(); }
+
