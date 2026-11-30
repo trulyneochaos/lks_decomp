@@ -6,3 +6,16 @@ int fn_800A3B90(char *p)
 {
     return **(int **)(p + 0x2c0);
 }
+
+int fn_800A3B9C(char *p, int i)
+{
+    char *e = *(char **)(p + 4) + i * 0x54;
+
+    if (*(int *)(e + 8) == 0)
+        return 0;
+    e = *(char **)(e + 4);
+    if (e != 0)
+        return *(int *)(e + 0x28);
+    return 0;
+}
+
