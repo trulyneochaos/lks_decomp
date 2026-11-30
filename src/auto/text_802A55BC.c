@@ -20,6 +20,22 @@ typedef struct Pool {
     int unk_18;
 } Pool;
 
+void fn_802A55BC(Pool* p, PoolEntry* entries, unsigned int count) {
+    unsigned int i;
+    p->count = count;
+    p->entries = entries;
+    for (i = 0; i < p->count; i++) {
+        p->entries[i].id = -1;
+        p->entries[i].unk_08 = 0;
+        p->entries[i].unk_0C = 0;
+        p->entries[i].flag = 0;
+    }
+    p->cur = -1;
+    p->unk_10 = 0;
+    p->total = p->count;
+    p->unk_18 = 0;
+}
+
 void fn_802A5634(Pool* p) {
     p->count = 0;
     p->entries = 0;
