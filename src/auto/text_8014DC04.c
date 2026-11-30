@@ -34,9 +34,9 @@ char *fn_8014DC18(char *p, int id)
 void fn_8014DC44(char *p)
 {
     int i;
-    char *q = p;
     short v = lbl_8055AA38;
     float f = lbl_8055A980;
+    char *q = p;
     for (i = 0; i < 16; i++) {
         *(short *)q = v;
         *(float *)(q + 4) = f;
@@ -118,4 +118,4 @@ int fn_8014DDF4(char *p, int v)
     }
     return -1;
 }
-
+#pragma optimize_for_size reset
