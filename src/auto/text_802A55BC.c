@@ -19,3 +19,9 @@ typedef struct Pool {
     unsigned int total;
     int unk_18;
 } Pool;
+
+void fn_802A5634(Pool* p) {
+    p->count = 0;
+    p->entries = 0;
+    p->cur = -1;
+}
