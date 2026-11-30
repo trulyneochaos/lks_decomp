@@ -31,3 +31,12 @@ int fn_801B6340(void* p) {
     return *(short*)((char*)p + 0x11c) == 0;
 }
 
+int fn_801B6350(void* p) {
+    short v = *(short*)((char*)p + 0x11c);
+
+    if (v == 0 || v == 0xb) {
+        return 0;
+    }
+    return 1;
+}
+
