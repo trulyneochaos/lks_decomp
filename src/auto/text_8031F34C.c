@@ -5,3 +5,8 @@ float fn_8031F358(void* self)
 {
     return *(float*)((unsigned char*)self + 0x98);
 }
+
+void fn_8031F404(void)
+{
+}
+
