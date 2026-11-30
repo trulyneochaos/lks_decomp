@@ -7,16 +7,17 @@ void fn_8018EF64(char *p) {
     for (i = 0; i < 0x20; i++) p[0x1a4 + i * 0x1a8] = 1;
 }
 
+#pragma optimize_for_size on
 int fn_8018EFEC(unsigned char *p) {
-    int i;
     int r = 0;
+    int i = 0;
     unsigned char *q = p;
-    for (i = 0; i < 0x20; i++, q += 0x1a8) {
-        if (q[0x1a4] != 0) { p[i * 0x1a8 + 0x1a4] = 0; r = i + 1; break; }
+    for (; i < 0x20; q += 0x1a8, i++) {
+        if (q[0x1a4] != 0) { (p + i * 0x1a8)[0x1a4] = 0; r = i + 1; break; }
     }
     return r;
 }
-
+#pragma optimize_for_size reset
 void fn_8018F038(char* self, int i) { *(char*)(self + (i - 1) * 0x1a8 + 0x1a4) = 1; }
 
 unsigned char *fn_8018F050(unsigned char *p, int i) { p += (i - 1) * 0x1a8; if (p[0x1a4] == 0) return p; return 0; }
