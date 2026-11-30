@@ -13,3 +13,16 @@ public:
 extern char lbl_804B2280[];
 extern "C" void dtor_8029EDD0(void *, int);
 extern "C" void __dl__FPv(void *);
+
+extern "C" char *fn_80394CDC(char *p, int flag)
+{
+    if (p != 0) {
+        *(void **)p = lbl_804B2280;
+        ((VObj80394CDC *)p)->v0C();
+        dtor_8029EDD0(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
