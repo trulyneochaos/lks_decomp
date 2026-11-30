@@ -10,5 +10,20 @@ public:
     virtual void *v1(unsigned long n);
 };
 extern void *lbl_80557C70;
+struct Tail803411B4 { unsigned char b_e4; char pad[3]; int w_e8; };
 extern "C" void fn_800721F4(void *a, void *b, unsigned long c);
 extern "C" void fn_80341230(void *self, void *obj);
+
+extern "C" int fn_803411B4(unsigned char *self, Obj803411B4 *obj, void *src, unsigned long n)
+{
+    void *h;
+    void *o = obj;
+    *(void **)self = obj;
+    h = obj->v1(n);
+    lbl_80557C70 = h;
+    fn_800721F4(h, src, n);
+    self[0xe4] = 0;
+    *(int *)(self + 0xe8) = 0;
+    fn_80341230(self, o);
+    return 1;
+}
