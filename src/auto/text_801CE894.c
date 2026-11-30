@@ -18,3 +18,16 @@ extern void fn_8008404C(char *);
 extern void fn_800840C8(char *);
 extern void fn_80084128(char *);
 extern void fn_801CBA98(unsigned char *);
+
+int fn_801CE894(void)
+{
+    struct { void *vt; WordPair pair; } s;
+
+    s.vt = lbl_804985F4;
+    fn_80372514(&s.pair, (const WordPair *)(lbl_8055797C[1] + 0x160));
+    fn_800840C8((char *)&s);
+    fn_8008404C((char *)&s);
+    fn_80084128((char *)&s);
+    fn_801CBA98(lbl_8055797C[1]);
+    return 1;
+}
