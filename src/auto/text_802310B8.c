@@ -41,6 +41,11 @@ unsigned char fn_80231190(char *p)
     return *(unsigned char *)(*(char **)(p + 4) + 0x27);
 }
 
+unsigned char fn_802311DC(char *a)
+{
+    return *(unsigned char *)(*(char **)(a + 4) + 0x21) >> 4 & 1;
+}
+
 unsigned char fn_8023126C(char *a)
 {
     return *(unsigned char *)(*(char **)(a + 4) + 0x23);
