@@ -21,7 +21,6 @@ typedef struct Unk8028FF54 {
 void fn_8028FF54(char *p, unsigned int lo, unsigned int hi)
 {
     unsigned int **list = (unsigned int **)(p + 0x14);
-    unsigned int zero = 0;
     unsigned int i;
 
     if (*list == 0)
@@ -31,7 +30,7 @@ void fn_8028FF54(char *p, unsigned int lo, unsigned int hi)
         unsigned int *e = (unsigned int *)((char *)*list + i * 8);
 
         if (lo <= e[1] && e[1] <= hi)
-            e[1] = zero;
+            e[1] = 0;
     }
 }
 
@@ -50,5 +49,5 @@ void fn_8028FFA8(Unk8028FF54 *p, unsigned int a, unsigned int b)
     }
 }
 
-#pragma optimization_level 3
+#pragma opt_propagation off
 
