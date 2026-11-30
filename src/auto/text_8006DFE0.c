@@ -1,5 +1,5 @@
 #pragma cplusplus on
-class VObj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(int a); };
+class VObj { public: virtual void v0(); virtual void v1(int a, void *b); virtual void v2(); virtual void v3(int a); };
 #pragma cplusplus reset
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -8,6 +8,16 @@ void fn_8006DFE0(unsigned char *p, int v)
 {
     *(int *)(p + 0xe8) = v;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8006DFE8(unsigned char *p)
+{
+    VObj *o = *(VObj **)(p + 0xe8);
+    if (o != 0) {
+        o->v3(0);
+    }
+}
+#pragma cplusplus reset
 
 int fn_8006E014(unsigned char *p)
 {
