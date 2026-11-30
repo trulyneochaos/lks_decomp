@@ -7,19 +7,19 @@ typedef struct {
     int (*fn)(void);
 } Vt803CA170;
 
-void fn_803CA170(void)
+int fn_803CA170(void)
 {
-    (*(Vt803CA170 **)(lbl_804C82E8 + 0x38))->fn();
+    return (*(Vt803CA170 **)(lbl_804C82E8 + 0x38))->fn();
 }
 
-int fn_803CA188(unsigned short *out, unsigned char *src, int flag)
+int fn_803CA188(unsigned short *out, char *src, int flag)
 {
     if (src == 0)
         return 0;
     if (flag == 0)
         return -1;
     if (out != 0)
-        *out = *src;
+        *out = *(unsigned char *)src;
     if (*src == 0)
         return 0;
     return 1;
