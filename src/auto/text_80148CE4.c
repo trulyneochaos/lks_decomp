@@ -11,3 +11,8 @@ int fn_80148CF0(char *p)
     return (*(unsigned char *)(p + 0x38c) >> 2) & 1;
 }
 
+int fn_80148CFC(char *p)
+{
+    return (*(unsigned char *)(p + 0x38c) >> 1) & 1;
+}
+
