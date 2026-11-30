@@ -6,30 +6,16 @@
 
 extern int fn_80090AD4(char *a, char *b);
 
-static char *find_entry(void *self, char **name)
-{
-    unsigned int i;
-    char *p = *(char **)((char *)self + 0x94);
-
-    for (i = 0; i < *(unsigned int *)((char *)self + 0x90); i++, p += 0x30) {
-        if (fn_80090AD4(p, *name) == 0)
-            return p;
-    }
-    return 0;
-}
-
 char *fn_8007E6F0(void *self, char *name)
 {
+    char *volatile vname = name;
     unsigned int i;
     char *p = *(char **)((char *)self + 0x94);
-    char *volatile vname = name;
-    char *entry;
 
     __alloca(0);
     for (i = 0; i < *(unsigned int *)((char *)self + 0x90); i++, p += 0x30) {
         if (fn_80090AD4(p, vname) == 0)
             return p;
-        entry = p;
     }
     return 0;
 }
