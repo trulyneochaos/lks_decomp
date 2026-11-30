@@ -11,6 +11,7 @@ void fn_8016640C(char* self, unsigned int bit, int set)
     *(unsigned int*)(self + 0xc0) &= ~mask;
 }
 
+#pragma optimize_for_size on
 int fn_8016643C(char* self, unsigned int bit)
 {
     return (*(unsigned int*)(self + 0xc0) & (1 << bit)) != 0;
