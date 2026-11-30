@@ -7,3 +7,9 @@ void fn_80187518(void *p)
 {
     *(unsigned char *)((char *)p + 0x1a0) = 1;
 }
+
+void fn_80187524(void *p)
+{
+    *(unsigned char *)((char *)p + 0x1a0) = 0;
+}
+
