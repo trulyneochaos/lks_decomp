@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_800EC424(char *p) {
+    if (*(int *)(p + 0x24) > 0) *(int *)(p + 0x24) = *(int *)(p + 0x24) - 1;
+    if (*(unsigned short *)(p + 0x276) != 0) *(unsigned short *)(p + 0x276) = *(unsigned short *)(p + 0x276) - 1;
+    *(int *)(p + 0x18) = *(int *)(p + 0x18) + 1;
+}
+
 void fn_800EC470(void *self, void *arg) {
     *(void **)((char *)self + 0x24) = arg;
 }
