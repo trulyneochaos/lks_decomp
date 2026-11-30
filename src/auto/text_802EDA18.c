@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float lbl_8055E1D4;
+extern const float lbl_8055E1D4;
 void fn_802EDA18(float *p, float v)
 {
     p[0] = v;
@@ -10,11 +10,14 @@ void fn_802EDA18(float *p, float v)
 
 void fn_802EDA24(float *p)
 {
-    if (p[1] > lbl_8055E1D4) {
-        float v = p[1] - p[2];
+    float v = p[1];
+    float k = lbl_8055E1D4;
+
+    if (v > k) {
+        v = v - p[2];
         p[1] = v;
-        if (v < lbl_8055E1D4)
-            p[1] = lbl_8055E1D4;
+        if (v < k)
+            p[1] = k;
     }
 }
 
