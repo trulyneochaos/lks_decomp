@@ -1,16 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma optimize_for_size on
 void *fn_80358320(char *self)
 {
     char *p = *(char **)(self + 0x3c);
-    unsigned short off = *(unsigned short *)(self + 0x42);
 
-    while (p != 0 && *(int *)(p + 0xc) != 1)
-        p = *(char **)(p + off);
+    while (p != 0 && *(int *)(p + 0xc) != 1) {
+        p = *(char **)(p + *(unsigned short *)(self + 0x42));
+        while (p != 0 && *(int *)(p + 0xc) != 1)
+            p = *(char **)(p + *(unsigned short *)(self + 0x42));
+    }
     return p;
 }
-
 void fn_80358368(void *self, const void *a, const void *b, float f)
 {
     typedef struct { unsigned int x, y, z; } Point;
