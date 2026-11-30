@@ -14,3 +14,17 @@ struct Self8013D8F8 {
 extern "C" int fn_801336B4(void *, int *);
 extern "C" void fn_8013375C(void *, int *);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8013D8F8(Self8013D8F8 *self, int arg, unsigned int event) {
+    int key;
+    key = arg;
+    if (event != 2) {
+        return -1;
+    }
+    fn_801336B4(self, &key);
+    fn_8013375C(self, &key);
+    self->obj->v2();
+    return 0;
+}
+#pragma cplusplus reset
