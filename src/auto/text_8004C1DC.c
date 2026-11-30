@@ -10,11 +10,11 @@ public:
 
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8004C1DC(int p)
+extern "C" void fn_8004C1DC(int p)
 {
-    void *o = *(void **)(p + 0x3f0);
+    Object8004C1DC *o = *(Object8004C1DC **)(p + 0x3f0);
     if (o != 0) {
-        (*(void (**)(void *))(*(char **)o + 0xc))(o);
+        o->slot0C();
     }
 }
 
