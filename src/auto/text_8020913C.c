@@ -6,3 +6,16 @@
 extern void __dl__FPv(void *);
 extern void *fn_80207D70(void *, int);
 extern void *fn_80207D30(void *, int);
+
+void *fn_8020913C(void *self, int deleting)
+{
+    if (self != 0) {
+        fn_80207D70((char *)self + 0x24, -1);
+        fn_80207D70((char *)self + 0x18, -1);
+        fn_80207D30((char *)self + 0xC, -1);
+        if (deleting > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
