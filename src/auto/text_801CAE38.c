@@ -10,4 +10,10 @@ void fn_801CAED8(void* unused, char** pp)
     *pp += 2;
 }
 
+void fn_801CAED8(void *unused, char **pp);
+void fn_801CAF14(void *unused, char **pp)
+{
+    fn_801CAED8(unused, pp);
+}
+
 void fn_801CAF18(void* unused, char** pp) { fn_801CAED8(unused, pp); }
