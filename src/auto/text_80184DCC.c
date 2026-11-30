@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma opt_propagation off
 extern const float lbl_8055B140;
 extern const float lbl_8055B144;
 int fn_80184DCC(unsigned char *self)
