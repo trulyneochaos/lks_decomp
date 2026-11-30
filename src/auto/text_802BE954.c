@@ -16,3 +16,8 @@ int fn_802BE964(char* p)
     return *(short*)(p + 0x12);
 }
 
+int fn_802BE96C(char* p, int v)
+{
+    return *(short*)(p + 0x10) == v;
+}
+
