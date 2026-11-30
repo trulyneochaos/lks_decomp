@@ -6,17 +6,13 @@ typedef struct { int v; } Handle;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8009AE8C(char *p);
-extern void fn_8007C9BC(int *p, int v);
-extern int fn_803327B0(int *a, int *b);
+extern Handle fn_8007C9BC(int v);
+extern int fn_803327B0(Handle h, int *a);
 void fn_8009AEFC(char *self, int *arg)
 {
     if (fn_8009AE8C(self) != 0) {
-        int c;
         int a;
-        int b;
         a = *arg;
-        fn_8007C9BC(&b, *(int *)(self + 4));
-        c = b;
-        fn_803327B0(&c, &a);
+        fn_803327B0(fn_8007C9BC(*(int *)(self + 4)), &a);
     }
 }
