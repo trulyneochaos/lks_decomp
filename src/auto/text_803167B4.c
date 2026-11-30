@@ -6,6 +6,21 @@
 extern char lbl_8048C398[];
 class Q803167B4 {
 public:
-    virtual void v0();
     virtual int v1(void *);
 };
+
+extern "C" Q803167B4 *fn_803167B4(Q803167B4 *o)
+{
+    int ok = 0;
+    void *tmp;
+    if (o != 0) {
+        tmp = lbl_8048C398;
+        if (o->v1(&tmp) != 0) {
+            ok = 1;
+        }
+    }
+    if (ok) {
+        return o;
+    }
+    return 0;
+}
