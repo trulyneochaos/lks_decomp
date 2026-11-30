@@ -17,3 +17,13 @@ public:
     virtual void v2C();
     virtual int v30();
 };
+
+extern "C" int fn_802C5160(C802C5160 *self)
+{
+    if (*(unsigned char *)((char *)self + 0x19) != 0x32)
+        return 0;
+    if (self->v30() != 2)
+        return 0;
+    *(unsigned int *)((char *)self + 0x3c) &= ~0x400;
+    return 0;
+}
