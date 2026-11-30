@@ -1,8 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma optimize_for_size on
-#pragma opt_strength_reduction on
 
 unsigned int fn_802F3540(int unused, unsigned char *p)
 {
