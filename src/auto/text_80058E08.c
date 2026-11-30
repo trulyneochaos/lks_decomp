@@ -67,3 +67,10 @@ void fn_80058E94(void* self, void* dst)
     d[2] = s[2];
 }
 
+void fn_80058EB0(Thing* self, const Vec3* src)
+{
+    self->off.x = src->x;
+    self->off.y = src->y;
+    self->off.z = src->z;
+}
+
