@@ -54,6 +54,11 @@ unsigned short fn_8014DC84(char *p)
     return *(unsigned short *)(p + 0xe4);
 }
 
+void fn_8014DC8C(char *p, short v)
+{
+    *(short *)(p + 0xc2) = v;
+}
+
 int fn_8014DC94(char *p)
 {
     return *(short *)(p + 0xc2);
