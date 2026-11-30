@@ -6,11 +6,36 @@ void* fn_80207A64(void* p)
     return *(void**)((char*)p + 0x0);
 }
 
+int fn_80207A6C(unsigned char *self)
+{
+    if (self[5] < 0xd && self[5] > 6) return 1;
+    return 0;
+}
+
 char *fn_80207A94(char *self) { return self + 0x40; }
+
+int fn_80207A9C(char *self)
+{
+    char *p = self + 0x40;
+    if (p != 0) return *(short *)(p + 6);
+    return 0;
+}
 
 typedef unsigned char u8;
 extern float lbl_80555F98[];
 int fn_80207AC8(u8* p) { return p[0xe] != 0; }
+
+int fn_80207B00(unsigned char *p) {
+    unsigned char x = p[5];
+    if (x == 1) return 1;
+    if (x >= 7 && x <= 12) return 1;
+    return 0;
+}
+
+unsigned int fn_80207B34(unsigned char *p) {
+    unsigned int x = p[5];
+    return ((4 - x) | (x - 4)) >> 31;
+}
 
 int fn_80207B7C(int a) { return **(int **)(a + 8); }
 
