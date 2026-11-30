@@ -10,7 +10,7 @@ class Obj11374CC {
 public:
     char pad[0x540];
     Obj11374CA *sub_540;
-    char pad2[0x3c];
+    char pad2[0x38];
     unsigned int flags_57c;
 };
 class Obj11374CB {
@@ -21,3 +21,13 @@ public:
     char pad[0xe0];
     int field_e4;
 };
+
+extern "C" void fn_8011374C(Obj11374CC *o, Obj11374CB *p) {
+    if (o->flags_57c & 0x10000) {
+        int r = 0;
+        if (o->sub_540 != 0) {
+            r = o->sub_540->v5();
+        }
+        p->v11(p->field_e4, r);
+    }
+}
