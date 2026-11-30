@@ -45,6 +45,15 @@ void fn_8010C778(LList* l, LNode* n) {
     n->prev = h;
 }
 
+int fn_8010C7E0(char *p, unsigned int k) {
+    char *n = *(char **)(p + 4);
+    while (n) {
+        if (*(unsigned int *)(n + 0xc) == k) return 1;
+        n = *(char **)(n + 8);
+    }
+    return 0;
+}
+
 int fn_8010C838(LList* l) {
     return l->head == 0;
 }
