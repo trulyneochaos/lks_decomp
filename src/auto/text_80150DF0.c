@@ -2,19 +2,22 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char *strcpy(char *, const char *);
+#pragma global_optimizer off
 void fn_80150DF0(char *obj, int i, const char *s) {
     if (i < 0) return;
-    if (i > 2) return;
-    strcpy(obj + i * 0x20 + 0x8c, s);
-}
-
-char *fn_80150E1C(char *obj, int i) {
-    if (i >= 0 && i < 3) {
-        return obj + i * 0x20 + 0x8c;
+    if (i <= 2) {
+        strcpy(obj + i * 0x20 + 0x8c, s);
+        return;
     }
-    return 0;
 }
-
+#pragma global_optimizer off
+char *fn_80150E1C(char *obj, int i) {
+    if (i < 0 || i > 2) {
+        return 0;
+    }
+    return obj + i * 0x20 + 0x8c;
+}
+#pragma global_optimizer reset
 float fn_80150E44(char *obj) {
     return *(float *)(obj + 0xec);
 }
