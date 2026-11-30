@@ -53,3 +53,14 @@ extern "C" void fn_8007A360(void);
 extern "C" void fn_800E159C(void *);
 extern "C" int fn_802395D8(void *);
 extern "C" void fn_8023963C(void *);
+
+extern "C" void fn_800E12A4(Object800E12A4 *self)
+{
+    fn_8007A360();
+    fn_800E159C(self);
+    if (fn_802395D8(&self->field) != 0) {
+        fn_8023963C(&self->field);
+        self->v28(1);
+    }
+    self->v40();
+}
