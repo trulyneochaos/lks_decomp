@@ -26,3 +26,5 @@ unsigned short fn_802319B8(void* p) { return (*(unsigned short**)((char*)p + 8))
 
 unsigned short fn_802319C4(void* p) { return (*(unsigned short**)((char*)p + 8))[5]; }
 
+float fn_802319D0(void* p) { return *(float*)((char*)*(void**)((char*)p + 8) + 0x10); }
+
