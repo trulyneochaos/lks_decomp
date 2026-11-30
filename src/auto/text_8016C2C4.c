@@ -38,5 +38,19 @@ int fn_8016C308(const short *value)
     return *value > 0;
 }
 
+void fn_8016C31C(unsigned int *value, unsigned int delta)
+{
+    unsigned int v = *value + delta;
+
+    *value = v;
+    if (v > 9999999)
+        *value = 9999999;
+}
+
+void fn_8016C340(int *value, int delta)
+{
+    value[2] += delta;
+}
+
 #pragma optimize_for_size reset
 
