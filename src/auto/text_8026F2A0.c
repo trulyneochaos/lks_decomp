@@ -13,3 +13,19 @@ public:
     virtual void slot18();
     virtual void slot1C(Vec3i*);
 };
+
+extern void *lbl_80557568;
+extern "C" int fn_8016FEB0(void *p);
+extern "C" void fn_801813B0(void *p, Vec3i *out);
+extern "C" void *fn_8005631C(void *manager, int id);
+extern "C" int fn_8026F2A0(void *self)
+{
+    Vec3i v;
+    int id = fn_8016FEB0(self);
+    fn_801813B0((char *)self + 8, &v);
+    Obj8026F2A0 *object = (Obj8026F2A0 *)fn_8005631C(lbl_80557568, id);
+    if (object != 0) {
+        object->slot1C(&v);
+    }
+    return 1;
+}
