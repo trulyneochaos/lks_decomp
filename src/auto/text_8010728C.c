@@ -5,3 +5,12 @@ char *fn_8010728C(void *param_1, unsigned int param_2)
 {
     return *(char **)param_1 + param_2 * 0x320;
 }
+
+char *fn_8010729C(void *param_1, unsigned int param_2)
+{
+    if (param_2 >= 9) {
+        return 0;
+    }
+    return *(char **)param_1 + param_2 * 0x320;
+}
+
