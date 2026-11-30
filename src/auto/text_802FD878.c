@@ -1,4 +1,3 @@
-#pragma optimize_for_size on
 typedef struct Obj { char pad[0x20]; struct Inner *p; } Obj;
 struct Inner { char pad[0x3c]; unsigned short v; };
 // Code of main that had no source file yet: decomp.wtf gave it this one.
