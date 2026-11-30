@@ -115,6 +115,17 @@ void fn_80113CA4(void *self)
 }
 
 #pragma cplusplus on
+extern "C" int fn_80113CBC(void *self)
+{
+    VObj *object = *(VObj **)((char *)self + 0x540);
+    if (object != 0) {
+        return object->v10();
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" int fn_80113CE0(void *self)
 {
     VObj *object = *(VObj **)((char *)self + 0x540);
