@@ -6,6 +6,10 @@ int fn_800ED4E0(void)
     return 0x0;
 }
 
+extern const float lbl_80559F84;
+void fn_800ED4E8(void) {
+}
+
 int fn_800ED4EC(void)
 {
     return 0x0;
