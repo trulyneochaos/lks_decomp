@@ -18,6 +18,11 @@ void fn_8018A8D0(void)
     fn_803C3C14(1, 4, 1, 5);
 }
 
+void fn_8018A8E4(void)
+{
+    fn_803C3C14(1, 4, 5, 5);
+}
+
 void fn_8018A8F8(void)
 {
     fn_803C3C14(1, 3, 1, 5);
