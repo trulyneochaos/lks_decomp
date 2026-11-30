@@ -37,17 +37,17 @@ void fn_80299E1C(char *p, float x, float y)
     } else {
         b = y;
     }
-    if (b >= lbl_8055D184) {
-        if (b == *(float *)(p + 0x104) && a == *(float *)(p + 0x108)) return;
-        *(float *)(p + 0x104) = b;
-        *(float *)(p + 0x108) = a;
-        *(unsigned char *)(p + 0xa2) |= 8;
+    if (b < lbl_8055D184) {
+        if (a != *(float *)(p + 0x108)) {
+            *(float *)(p + 0x108) = a;
+            *(unsigned char *)(p + 0xa2) |= 8;
+        }
         return;
     }
-    if (a != *(float *)(p + 0x108)) {
-        *(float *)(p + 0x108) = a;
-        *(unsigned char *)(p + 0xa2) |= 8;
-    }
+    if (b == *(float *)(p + 0x104) && a == *(float *)(p + 0x108)) return;
+    *(float *)(p + 0x104) = b;
+    *(float *)(p + 0x108) = a;
+    *(unsigned char *)(p + 0xa2) |= 8;
 }
 
 void fn_80299EC0(char *p, float v)
