@@ -8,7 +8,7 @@ public:
 struct S9FF08 { int pad; V9FF08 *child; };
 
 extern "C" V9FF08 *fn_8009FF08(S9FF08 *s) {
-    int t;
+    unsigned t;
     if (s->child != 0) {
         t = s->child->v2();
     } else {
