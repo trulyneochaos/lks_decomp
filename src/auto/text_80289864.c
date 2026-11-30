@@ -17,8 +17,10 @@ struct Owner {
 };
 
 extern "C" int fn_802898E8(Owner *o, int a, int b) {
-    if (o->handler == 0) {
-        return 1;
+    int r = 1;
+    Handler *h = o->handler;
+    if (h != 0) {
+        r = h->v3(o, a, b);
     }
-    return o->handler->v3(o, a, b);
+    return r;
 }
