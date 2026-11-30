@@ -4,3 +4,12 @@
 void fn_80083C2C(void* self, void* p) {
     *(unsigned int*)((char*)p + 0x8) += 0x10000;
 }
+
+int fn_80083C3C(char* p) {
+    char* q = *(char**)(p + 0x10);
+    if (q == 0) {
+        return 0;
+    }
+    return *(unsigned short*)(q + 0xC);
+}
+
