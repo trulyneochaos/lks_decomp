@@ -11,7 +11,7 @@ void fn_802ED1D0(void *p)
 void fn_802ED1E4(void *arg0)
 {
     *(int *)((char *)arg0 + 0x10) = 3;
-    *(float *)((char *)arg0 + 4) = 30.0f;
+    *(float *)((char *)arg0 + 4) = lbl_8055E1B0;
 }
 
 int fn_802ED1F8(const void *p, int x)
