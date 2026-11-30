@@ -15,7 +15,7 @@ int fn_8029EF28(int* p) {
 
 int fn_8029EF30(char *p, unsigned int i)
 {
-    if (i > 1) {
+    if (i >= 2) {
         return 0;
     }
     return *(int *)(p + i * 4 + 0x6c);
