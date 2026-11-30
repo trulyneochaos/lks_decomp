@@ -7,9 +7,7 @@ int fn_80184DCC(unsigned char *self)
 {
     float f = *(float *)(self + 0x38);
 
-    if (f < lbl_8055B140)
-        return 0;
-    if (lbl_8055B144 < f)
+    if (f < lbl_8055B140 || lbl_8055B144 < f)
         return 0;
     return 1;
 }
