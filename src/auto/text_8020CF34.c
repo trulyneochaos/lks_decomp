@@ -18,3 +18,10 @@ unsigned long fn_8020CF60(void)
 {
     return lbl_80556088;
 }
+
+extern unsigned long lbl_804A6B68[];
+unsigned long fn_8020CF68(unsigned int* p, int i)
+{
+    return lbl_804A6B68[i];
+}
+
