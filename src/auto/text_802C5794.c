@@ -4,7 +4,7 @@
 #pragma optimize_for_size on
 
 extern int fn_802C3D00(int);
-void fn_802C5794(char *self, int a, unsigned char b, int c, int d, float e)
+void fn_802C5794(unsigned char *self, int a, unsigned char b, int c, int d, float e)
 {
     *(int *)(self + 0x40) = a;
     self[0x48] = b;
