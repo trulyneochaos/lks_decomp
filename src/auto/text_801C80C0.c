@@ -7,13 +7,15 @@ struct EB { char pad[0x10]; };
 class E : public EB { public: virtual void v0(); virtual void v1(); };
 struct S { char pad[0x28]; E e[10]; };
 
-char *strcpy(char *, const char *);
+extern "C" char *strcpy(char *, const char *);
+extern "C" char lbl_8047291C[];
+#pragma optimize_for_size on
 extern "C" int fn_801C80C0(S *self, int idx, V *o)
 {
     if (o == 0) return 0;
-    else return o->v1(&self->e[idx]);
+    return o->v1(&self->e[idx]);
 }
-
+#pragma optimize_for_size reset
 extern "C" void fn_801C80F4(void) {}
 
 extern "C" void fn_801C80F8(S *self, unsigned int idx)
@@ -34,7 +36,7 @@ extern "C" char *fn_801C8144(char *p, int i)
     return p + i * 0x14 + 0x28;
 }
 
-void fn_801C8154(char *p, char *s, unsigned int i)
+extern "C" void fn_801C8154(char *p, char *s, unsigned int i)
 {
     if (i >= 0xf) return;
     if (s != 0) {
@@ -44,7 +46,7 @@ void fn_801C8154(char *p, char *s, unsigned int i)
     }
 }
 
-void fn_801C8194(char *p, char *s, unsigned int i)
+extern "C" void fn_801C8194(char *p, char *s, unsigned int i)
 {
     if (i >= 0x10) return;
     if (s != 0) {
