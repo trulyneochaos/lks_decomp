@@ -70,6 +70,13 @@ unsigned char fn_80231190(char *p)
     return *(unsigned char *)(*(char **)(p + 4) + 0x27);
 }
 
+unsigned char fn_8023119C(void* self)
+{
+    unsigned char* entry = *(unsigned char**)((unsigned char*)self + 4);
+
+    return entry[0x21] & 1;
+}
+
 unsigned char fn_802311AC(char *p)
 {
     return *(unsigned char *)(*(char **)(p + 4) + 0x21) >> 1 & 1;
@@ -123,6 +130,11 @@ unsigned char fn_8023123C(char **p)
 unsigned char fn_8023124C(char **p)
 {
     return (*(unsigned char *)(p[1] + 0x22) >> 6) & 1;
+}
+
+unsigned char fn_8023125C(char **p)
+{
+    return *(unsigned char *)(p[1] + 0x22) >> 7;
 }
 
 unsigned char fn_8023126C(char *a)
