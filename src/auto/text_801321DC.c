@@ -22,3 +22,37 @@ void fn_801321DC(int *p)
 {
   *p = 0;
 }
+
+void *fn_801321E8(Unk801321DC *p, unsigned short idx, unsigned int sub)
+{
+    Unk801321DC_Entry *e;
+
+    if (idx < p->hdr->count) {
+        e = (Unk801321DC_Entry *)p->arr[idx];
+    } else {
+        return 0;
+    }
+    if (e == 0) {
+        return 0;
+    }
+    if (sub >= e->count) {
+        return 0;
+    }
+    return (char *)e->arr + sub * 0xC;
+}
+
+unsigned short fn_80132240(Unk801321DC *p, unsigned short idx)
+{
+    Unk801321DC_Entry *e;
+
+    if (idx >= p->hdr->count) {
+        e = 0;
+    } else {
+        e = (Unk801321DC_Entry *)p->arr[idx];
+    }
+    if (e != 0) {
+        return e->count;
+    }
+    return 0;
+}
+
