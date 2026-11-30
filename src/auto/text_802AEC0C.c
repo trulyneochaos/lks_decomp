@@ -13,6 +13,8 @@ float fn_802AEC18(float x) {
     return fn_80451410(lbl_8055D58C * x);
 }
 
+int fn_802AEC24(unsigned char *self) { return *(int *)(self + 0xf0); }
+
 int fn_802AEC2C(void **handle)
 {
     return *handle != 0;
