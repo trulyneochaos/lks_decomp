@@ -89,6 +89,14 @@ int fn_8014D178(char *p)
     return *(short *)(*(char **)(p + 0xe8) + 0x2e);
 }
 
+void fn_8014D184(char *p, float *out)
+{
+    float *s = (float *)(*(char **)(p + 0xe8) + 0x14);
+    out[0] = s[0];
+    out[1] = s[1];
+    out[2] = s[2];
+}
+
 void fn_8014D1A4(char *a, short b)
 {
     *(short *)(*(char **)(a + 0xe8) + 0x192) = b;
