@@ -1,6 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    int w0;
+    unsigned int pad:7;
+    unsigned int a:3;
+    unsigned int b:2;
+    unsigned int rest:20;
+} S0ADC;
+
 int fn_803D0A48(unsigned short *s)
 {
     unsigned short *p = s - 1;
@@ -31,14 +39,15 @@ void fn_803D0A64(unsigned short *dst, unsigned short *src, int n)
 
 int fn_803D0AA8(unsigned short *a, unsigned short *b)
 {
+    unsigned int x, y;
     a--;
     b--;
-    for (;;) {
-        unsigned int x = *++a;
-        unsigned int y = *++b;
+    do {
+        x = *++a;
+        y = *++b;
         if (x != y) return x - y;
-        if (x == 0) return 0;
-    }
+    } while (x != 0);
+    return 0;
 }
 
 int fn_803D0ADC(unsigned int *p, int v)
