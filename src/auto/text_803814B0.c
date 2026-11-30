@@ -20,3 +20,10 @@ unsigned char fn_803814EC(char *p) {
 }
 
 unsigned short fn_8038150C(char *p) { char *q = *(char **)(p + 0xc); if (q) return *(unsigned short *)(q + 0xc); return 0; }
+
+int fn_80381528(char *p) {
+    char *q = *(char **)(p + 0xc);
+    if (q != 0) return (int)q + *(int *)(q + 8);
+    return 0;
+}
+
