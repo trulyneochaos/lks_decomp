@@ -4,6 +4,14 @@
 extern float lbl_8055D180;
 extern float lbl_8055D184;
 
+void fn_80299EC0(char *p, float v)
+{
+    if (v != *(float *)(p + 0xfc)) {
+        *(float *)(p + 0xfc) = v;
+        *(unsigned char *)(p + 0xa2) |= 4;
+    }
+}
+
 void fn_80299EE0(char *p, int v)
 {
     if (v != *(int *)(p + 0x10c)) {
