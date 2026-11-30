@@ -11,6 +11,8 @@ extern char *lbl_80557A30;
 
 unsigned short fn_80231EB0(void* p) { return (*(unsigned short**)((char*)p + 8))[1]; }
 
+unsigned short fn_80231EBC(int p, unsigned short i) { return *(unsigned short *)(*(char **)(p + 8) + i * 2 + 4); }
+
 unsigned short fn_80231EEC(Unk8021A94C *self)
 {
     return self->unk_0x8;
