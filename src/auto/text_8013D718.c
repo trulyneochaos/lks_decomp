@@ -9,8 +9,9 @@ extern void fn_8014E774(int, int, int);
 int fn_8013D718(int a, int b) {
     int loc = b;
     short s = fn_801336B4(a, &loc);
-    int r = fn_801336B4(a, &loc);
-    fn_8014E774(fn_80139F24(a, s), 2, r != 0);
+    int f = fn_801336B4(a, &loc) != 0;
+    int o = fn_80139F24(a, s);
+    fn_8014E774(o, 2, f);
     return 0;
 }
 
