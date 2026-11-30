@@ -8,7 +8,7 @@ int fn_80321938(char* self, char* other)
 
     if (a == b)
         return *(float*)(self + 0x98) > *(float*)(other + 0x98);
-    return (a - b) < 0;
+    return a < b;
 }
 
 int fn_80321978(char* self, char* other)
