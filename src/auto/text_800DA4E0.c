@@ -25,3 +25,17 @@ struct Ctx800DA4E0 {
     unsigned short unk4;
     unsigned int count;
 };
+
+extern "C" int fn_800DA4E0(unsigned int key)
+{
+    Ctx800DA4E0 ctx;
+
+    ctx.key = key;
+    ctx.unk4 = 0;
+    ctx.count = 0;
+    fn_80090110(fn_80059AB4() + 0x164c, (void *)fn_800DA308, &ctx);
+    if (ctx.count != 0) {
+        ((Obj_800DA4E0 *)(fn_80059AB4() + 0x164c))->v03(ctx.count);
+    }
+    return 1;
+}
