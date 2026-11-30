@@ -10,7 +10,7 @@ extern char lbl_804983FC[];
 extern char lbl_805550CF;
 extern char lbl_80556D38;
 extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern int fn_80336D80(int *, int);
+extern int fn_80336D80(void *, int);
 extern void fn_80330518(int *, int);
 void fn_80336D04(int *self, int arg)
 {
