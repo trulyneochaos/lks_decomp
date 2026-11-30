@@ -21,3 +21,26 @@ void fn_803C77A4(int *p)
     }
     ((void (*)(int, int))p[2])(p[0], -1);
 }
+
+void fn_803C77DC(void *p)
+{
+    if (lbl_80557080 == -1) {
+        void *hi;
+        void *lo;
+        void *heap;
+        void *end;
+
+        OSReport(lbl_80494098);
+        OSReport(lbl_80494098 + 0x36);
+        lo = OSGetArenaLo();
+        hi = OSGetArenaHi();
+        heap = fn_80399E6C(lo, hi, 1);
+        fn_80399FA0(heap);
+        heap = (void *)(((unsigned int)heap + 31) & ~31);
+        end = (void *)((unsigned int)hi & ~31);
+        fn_80399E5C((void *)fn_80399EDC(heap, end));
+        fn_80399FA0(end);
+    }
+    fn_80399DE4(lbl_80557080, p);
+}
+
