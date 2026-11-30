@@ -3,3 +3,8 @@
 
 extern float lbl_8055A974;
 extern float lbl_8055A97C;
+
+int fn_8014D80C(char *self)
+{
+    return *(short *)(*(char **)(self + 0xe8) + 0x42);
+}
