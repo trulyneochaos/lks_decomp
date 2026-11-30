@@ -14,9 +14,12 @@ void fn_80333270(int *self, int on)
     if (*self == 0) {
         fn_8045BE3C(lbl_804AF9BC, 0x154, lbl_804AF9A2, lbl_804AF998, lbl_80556D08);
     }
-    if (on != 0) {
-        fn_8039A500(*self, 0x20);
-    } else {
-        fn_8039A55C(*self, 0x20);
+    {
+        int h = *self;
+        if (on != 0) {
+            fn_8039A500(h, 0x20);
+        } else {
+            fn_8039A55C(h, 0x20);
+        }
     }
 }
