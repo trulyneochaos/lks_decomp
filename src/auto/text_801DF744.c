@@ -21,3 +21,13 @@ extern const float lbl_80554F98;
 extern "C" void fn_801813B0(void *, float *);
 extern "C" void fn_800E8FB0(void *, char *, float);
 extern "C" void fn_80181410(void *, float *);
+
+extern "C" int fn_801DF744(void *p)
+{
+    float values[3];
+
+    fn_801813B0((char *)p + 0x18, values);
+    fn_800E8FB0(values, (*lbl_80557778)->inner->v33(), lbl_80554F98);
+    fn_80181410(p, values);
+    return 1;
+}
