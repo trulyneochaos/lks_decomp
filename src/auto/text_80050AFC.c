@@ -1,3 +1,5 @@
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 #pragma cplusplus on
 
 class VObj {
@@ -17,3 +19,13 @@ extern "C" VObj *fn_80050844(void *, int);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_80050AFC(unsigned char *p, unsigned int value)
+{
+    if (fn_8004DB88(p + 0x344, 0x100) == 0) {
+        VObj *obj = fn_80050844(p, 0);
+        if (obj != 0) {
+            obj->v7C(value, 1);
+        }
+    }
+}
