@@ -21,6 +21,11 @@ void fn_8011547C(char *p, int v)
     *(int *)(p + 0x674) = v;
 }
 
+int fn_80115484(char *p, unsigned int v)
+{
+    return (*(unsigned int *)(p + 0x67c) & v) != 0;
+}
+
 void fn_801154BC(char *p)
 {
     *(int *)(p + 0x734) = 0;
