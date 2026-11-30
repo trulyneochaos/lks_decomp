@@ -47,6 +47,30 @@ unsigned short fn_80231534(char **p)
     return *(unsigned short *)(*p + 0x54);
 }
 
+void fn_80231540(int *out, int *src, int n)
+{
+    char *m;
+    unsigned int idx;
+    char *o = *(char **)src;
+    *out = 0;
+    idx = (unsigned short)(*(unsigned short *)(o + 0x52) + n);
+    *out = 0;
+    m = lbl_80557A30;
+    if (idx < *(unsigned short *)(m + 0xe2)) {
+        *out = *(int *)(m + 0xc4) + idx * 0x24;
+    }
+}
+
+void fn_80231580(int *out, unsigned int idx)
+{
+    char *m;
+    *out = 0;
+    m = lbl_80557A30;
+    if (idx < *(unsigned short *)(m + 0xda)) {
+        *out = *(int *)(m + 0xbc) + idx * 0x5c;
+    }
+}
+
 unsigned char fn_802315AC(char **p)
 {
     return (*p)[0x58];
