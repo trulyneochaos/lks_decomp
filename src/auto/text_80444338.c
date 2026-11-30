@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct { int a, b, c; } V3;
+typedef struct { int tag; V3 v; } Rec;
 extern char lbl_804D3370[];
 void fn_80444904(char *p, int i, unsigned char *c);
 extern unsigned short fn_803D0A48(int);
@@ -51,28 +53,44 @@ void fn_80444390(unsigned int *out, const short *in)
 
 void fn_80444888(unsigned char *out, char *p, unsigned int i)
 {
-    unsigned char *s;
-    i = i >> 1;
-    s = (unsigned char *)(p + i * 4);
-    out[0] = s[0xd8];
-    out[1] = s[0xd9];
-    out[2] = s[0xda];
-    out[3] = s[0xdb];
+    unsigned char *s = (unsigned char *)(p + (i >> 1) * 4);
+    unsigned char a = s[0xd8];
+    unsigned char b = s[0xd9];
+    unsigned char c = s[0xda];
+    unsigned char d = s[0xdb];
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = d;
 }
 
 void fn_804448BC(char *p, unsigned int i, unsigned char *c)
 {
+    unsigned char a = c[0];
+    unsigned char b = c[1];
+    unsigned char d = c[2];
+    unsigned char e = c[3];
     unsigned char t[4];
-    t[0] = c[0];
-    t[1] = c[1];
-    t[2] = c[2];
-    t[3] = c[3];
+    t[0] = a;
+    t[1] = b;
+    t[2] = d;
+    t[3] = e;
     fn_80444904(p, i >> 1, t);
+}
+
+void fn_80444904(char *p, int i, unsigned char *c)
+{
+    unsigned char *d = (unsigned char *)(p + i * 4);
+    d[0xd8] = c[0];
+    d[0xd9] = c[1];
+    d[0xda] = c[2];
+    d[0xdb] = c[3];
 }
 
 unsigned char fn_80444930(char *p, unsigned int i)
 {
-    return *(unsigned char *)(p + (i >> 1 & 0x7ffffffc) + (i & 3) + 0xd8);
+    char *q = p + (i >> 1 & 0x7ffffffc);
+    return *(unsigned char *)(q + (i & 3) + 0xd8);
 }
 
 #pragma cplusplus on
