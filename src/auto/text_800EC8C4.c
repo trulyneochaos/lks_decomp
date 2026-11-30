@@ -1,13 +1,28 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern const float lbl_80559F8C;
-float fn_800EC8C4(void)
+#pragma cplusplus on
+
+class CVt {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+};
+
+extern "C" const float lbl_80559F8C;
+extern "C" const float lbl_80559F84;
+extern "C" float fn_800EC8C4(void)
 {
     return lbl_80559F8C;
 }
 
-void fn_800EC8D4(void* object, unsigned int value)
+extern "C" void fn_800EC8D4(void* object, unsigned int value)
 {
     *(unsigned int*)((unsigned char*)object + 0x20) = value;
 }
