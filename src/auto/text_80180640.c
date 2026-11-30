@@ -12,3 +12,9 @@ void fn_80180648(void *p, short a, short b)
     *(short *)((char *)p + 0x12) = b;
 }
 
+void fn_80180654(void *p, short *a, short *b)
+{
+    *a = *(short *)((char *)p + 0x10);
+    *b = *(short *)((char *)p + 0x12);
+}
+
