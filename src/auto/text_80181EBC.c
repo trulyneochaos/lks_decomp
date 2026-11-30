@@ -34,6 +34,11 @@ void fn_80181F4C(char *p, int a, int b)
     fn_8008D7CC(a, b, p + 0x41);
 }
 
+void fn_80181F60(char *p, int a)
+{
+    fn_8008D868(a, p + 0x41);
+}
+
 void fn_80181F70(char *p, int i, char v)
 {
     (i + p)[0x341] = v;
