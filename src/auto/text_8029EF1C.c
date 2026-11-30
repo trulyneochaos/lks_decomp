@@ -48,3 +48,16 @@ int fn_8029EF80(int *p) { return p[4] == 0; }
 
 int fn_8029EF90(int *p) { return p[4] == 3; }
 
+char *fn_8029EFA4(int n, char *s) {
+    char *r;
+    int i;
+    if (s == 0) return &lbl_80481A6A;
+    r = s;
+    for (i = 0; i <= n; i++) {
+        r = s;
+        while (*s != 0) s++;
+        s++;
+    }
+    return r;
+}
+
