@@ -26,6 +26,8 @@ void fn_8014A250(void* p, unsigned int i, short v)
     *(short*)((char*)p + (i & 0xffff) * 2 + 0x3a8) = v;
 }
 
+int fn_8014A268(char *p, unsigned idx) { if (idx >= 2) { return 0; } return *(short *)(p + (idx & 0xffff) * 2 + 0x3a8); }
+
 void fn_80150BDC(char *p, int v);
 void fn_8014A288(char *p, short v) { fn_80150BDC(p + 0x5c, v); }
 
