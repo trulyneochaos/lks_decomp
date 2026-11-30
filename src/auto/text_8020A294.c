@@ -42,6 +42,25 @@ int fn_8020A324(const void* a, const void* b) {
     return *(const unsigned short*)a - *(const unsigned short*)b;
 }
 
+char* fn_8020A334(void* self, int id)
+{
+    char* p = *(char**)self;
+    char* e;
+    unsigned int n;
+    unsigned int i;
+    if (p != 0) {
+        n = *(unsigned short*)p;
+        e = p + 8;
+        for (i = 0; i < n; i++) {
+            if (*(int*)e == id) {
+                return e;
+            }
+            e += 0x30;
+        }
+    }
+    return 0;
+}
+
 void fn_8020A370(int *p)
 {
   *p = 0;
