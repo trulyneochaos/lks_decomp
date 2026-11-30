@@ -10,3 +10,8 @@ void fn_8014DC08(char *p, short v)
     *(short *)(p + 0xc0) = v;
 }
 
+unsigned short fn_8014DC10(char *p)
+{
+    return *(unsigned short *)(p + 0xc0);
+}
+
