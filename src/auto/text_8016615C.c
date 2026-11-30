@@ -4,21 +4,24 @@
 #pragma optimize_for_size on
 typedef struct R8016615C { short a, b, c, d; } R8016615C;
 typedef struct Q8016615C { unsigned int x, y; } Q8016615C;
+typedef struct F8016615C { unsigned short a, b, c, d; } F8016615C;
 typedef struct E8016615C { unsigned short a, b, c, d; } E8016615C;
 typedef struct S8016615C { char pad[0x10]; R8016615C e[3]; } S8016615C;
 extern char lbl_804A26E7[];
 extern char lbl_804A26BF[];
 extern void fn_8045BE3C(const char *, int, const char *, ...);
 
-R8016615C fn_8016615C(S8016615C *self, unsigned int idx)
+unsigned long long fn_8016615C(S8016615C *self, unsigned int idx)
 {
-    R8016615C r;
+    E8016615C *e;
+    unsigned int x, y;
     if (idx >= 3) {
         fn_8045BE3C(lbl_804A26E7, 0x8c, lbl_804A26BF);
     }
-    r.a = self->e[idx].a;
-    r.b = self->e[idx].b;
-    r.c = self->e[idx].c;
-    r.d = self->e[idx].d;
-    return r;
+    e = &((E8016615C *)((char *)self + 0x10))[idx];
+    x = e->a << 16;
+    y = e->c << 16;
+    x |= e->b;
+    y |= e->d;
+    return ((unsigned long long)x << 32) | y;
 }
