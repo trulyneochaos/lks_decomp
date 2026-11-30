@@ -4,3 +4,5 @@ extern const char lbl_80477404[];
 extern const char lbl_804A7868[];
 void OSReport(const char *format, ...);
 void fn_8008D7CC(unsigned int index, int flag, char *object);
+
+void fn_80238BDC(void) {}
