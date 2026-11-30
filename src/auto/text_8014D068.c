@@ -6,3 +6,9 @@ void fn_8014D068(char *p, char v)
 {
     *(char *)(*(char **)(p + 0xe8) + 0xb) = v;
 }
+
+unsigned char fn_8014D074(char *self)
+{
+    return *(unsigned char *)(*(char **)(self + 0xe8) + 0xb);
+}
+
