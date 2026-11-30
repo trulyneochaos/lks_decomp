@@ -14,6 +14,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 class C8010B9C0 {
 public:
     C8010B9C0();
+    ~C8010B9C0();
 };
 
 inline C8010B9C0::C8010B9C0()
@@ -28,14 +29,19 @@ inline C8010B9C0::C8010B9C0()
     fn_8010BA9C(this);
 }
 
-extern "C" inline void ctor_8010B9C0(void *p)
+inline C8010B9C0::~C8010B9C0()
 {
-    new (p) C8010B9C0();
+    fn_8007288C(this);
+    *(char *)((char *)this + 0x30) = 0;
+    *(char *)((char *)this + 0x40) = 0;
+    *(char **)((char *)this + 0x80) = lbl_8049C594;
+    *(int *)((char *)this + 0x84) = 0;
+    *(char **)((char *)this + 0x88) = lbl_8049C594;
+    *(int *)((char *)this + 0x8c) = 0;
+    fn_8010BA9C(this);
 }
 
-#pragma cplusplus off
-
-char *fn_8010B9C0(char *self)
+extern "C" char *fn_8010B9C0(char *self)
 {
     fn_8007288C(self);
     *(char *)(self + 0x30) = 0;
