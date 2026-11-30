@@ -47,6 +47,8 @@ char* fn_80231764(char** p) {
     return *p + 0xc;
 }
 
+unsigned short fn_80231794(char **p) { return *(unsigned short *)(*p + 6); }
+
 unsigned char fn_802317A0(int *p) { return *(unsigned char *)(*p + 0x22); }
 
 float fn_802317B8(float** p) {
