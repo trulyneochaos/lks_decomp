@@ -23,13 +23,11 @@ extern "C" int fn_80445E74(char *p, int a)
 {
     int r = fn_80443AB0(p);
     if (r == 0) {
-        int off = 0;
-        int i;
-        for (i = 0; i < *(unsigned char *)(p + 0x100); i++) {
+        int off, i;
+        for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
             VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
             r = o->v6(a);
             if (r != 0) return r;
-            off += 8;
         }
         r = 0;
     }
@@ -38,12 +36,10 @@ extern "C" int fn_80445E74(char *p, int a)
 
 extern "C" void fn_80445F18(char *p, int a, int b, int c)
 {
-    int off = 0;
-    int i;
-    for (i = 0; i < *(unsigned char *)(p + 0x100); i++) {
+    int off, i;
+    for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
         VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
         o->v7(a, b);
-        off += 8;
     }
     fn_80443B28(p, a, b, c);
 }
@@ -58,12 +54,12 @@ extern "C" void fn_80445FAC(unsigned char *d, char *s, int n)
     d[0] = a; d[1] = b; d[2] = c; d[3] = e;
 }
 
-extern "C" void fn_80445FD8(char* p, int i, unsigned char* s) {
-    unsigned char* d = (unsigned char*)p + i * 4 + 0xe4;
-    d[0] = s[0];
-    d[1] = s[1];
-    d[2] = s[2];
-    d[3] = s[3];
+extern "C" void fn_80445FD8(char* p, int i, B4* s) {
+    B4* d = (B4*)(p + 0xe4) + i;
+    d->a = s->a;
+    d->b = s->b;
+    d->c = s->c;
+    d->d = s->d;
 }
 
 extern "C" unsigned char fn_80446004(char *p, unsigned int i)
