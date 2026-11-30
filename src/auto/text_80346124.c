@@ -6,3 +6,6 @@ u16 fn_8034616C(u16 *p)
 {
     return *p;
 }
+
+unsigned short fn_80346174(int a) { return *(unsigned short *)(a + 2); }
+
