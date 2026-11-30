@@ -111,6 +111,9 @@ float fn_800EB6D8(void)
 void fn_800EB6E0(void) {
 }
 
+void fn_800EB6E4(void) {
+}
+
 int fn_800EB6E8(void)
 {
     return 0x0;
