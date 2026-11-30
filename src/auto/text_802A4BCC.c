@@ -16,3 +16,21 @@ public:
 extern "C" int fn_802A3FDC(char *self);
 extern "C" void *fn_801009C0(void *p);
 extern "C" int fn_800FBB5C(void *p);
+
+extern "C" void fn_802A4BCC(char *self, int arg, Obj802A4BCC *p)
+{
+    void *o;
+    void *q;
+    int r;
+
+    if (fn_802A3FDC(self) != 0) {
+        o = *(void **)(self + 0x24);
+        if (o != 0 && arg == 0) {
+            q = fn_801009C0(o);
+            if (q != 0) {
+                r = fn_800FBB5C(q);
+                p->v11(p->field_e4, r);
+            }
+        }
+    }
+}
