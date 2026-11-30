@@ -14,14 +14,14 @@ extern void* memset(void*, int, unsigned int);
 #pragma optimize_for_size on
 void fn_8014DB34(void* a, Entry* p, int count)
 {
+    Entry* q = p;
     int i;
 
-    for (i = 0; i < count; i++) {
-        p->unk0 = -1;
-        p->unk2 = 0;
-        p->unk3 = 0;
-        p->unk10 = 0;
-        memset(p->pad, 0, 0xc);
-        p++;
+    for (i = 0; i < count; i++, q++) {
+        q->unk0 = -1;
+        q->unk2 = 0;
+        q->unk3 = 0;
+        q->unk10 = 0;
+        memset(q->pad, 0, 0xc);
     }
 }
