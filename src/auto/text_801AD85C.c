@@ -11,3 +11,9 @@ char *fn_801AD86C(char *p)
 {
     return p + 0x120;
 }
+
+void fn_801AD874(void *a, char *b)
+{
+    fn_803A67D8(b + 0x120, a);
+}
+
