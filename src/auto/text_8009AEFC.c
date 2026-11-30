@@ -7,18 +7,14 @@ typedef struct { int v; } Handle;
 
 extern int fn_8009AE8C(char *p);
 extern void fn_8007C9BC(int *p, int v);
-extern int fn_803327B0(int *a, int *b);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
+extern int fn_803327B0(Handle h, int *a);
 void fn_8009AEFC(char *self, int *arg)
 {
     if (fn_8009AE8C(self) != 0) {
         int a;
-        int b;
-        int c;
+        Handle b;
         a = *arg;
-        fn_8007C9BC(&b, *(int *)(self + 4));
-        c = b;
-        fn_803327B0(&c, &a);
+        fn_8007C9BC(&b.v, *(int *)(self + 4));
+        fn_803327B0(b, &a);
     }
 }
