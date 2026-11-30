@@ -41,3 +41,15 @@ void fn_802A5634(Pool* p) {
     p->entries = 0;
     p->cur = -1;
 }
+
+void fn_802A564C(Pool* p) {
+    unsigned int i;
+    for (i = 0; i < p->count; i++) {
+        p->entries[i].id = -1;
+        p->entries[i].unk_08 = 0;
+        p->entries[i].unk_0C = 0;
+        p->entries[i].flag = 0;
+    }
+    p->cur = -1;
+}
+
