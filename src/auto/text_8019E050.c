@@ -7,3 +7,9 @@ void fn_8019E050(void)
 {
     fn_802B6570(lbl_8046FD57 + 0x31E);
 }
+
+void fn_8019E060(void)
+{
+    fn_802B6570(lbl_8046FD57 + 0x328);
+}
+
