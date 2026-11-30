@@ -5,3 +5,8 @@ int fn_8016E568(void)
 {
     return 0x0;
 }
+
+void fn_8016E6B8(void)
+{
+}
+
