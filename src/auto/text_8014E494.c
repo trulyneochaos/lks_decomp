@@ -8,10 +8,9 @@ void fn_8014D324(void *, unsigned int, int);
 void fn_8014E494(char *p)
 {
     unsigned int i;
-    int zero = 0;
 
-    *(int *)(*(int *)(p + 0xe8) + 0x19c) = zero;
+    *(int *)(*(int *)(p + 0xe8) + 0x19c) = 0;
     *(short *)(*(int *)(p + 0xe8) + 0x1a0) = lbl_8055AA38;
     for (i = 0x74; i <= 0x8c; i++)
-        fn_8014D324(p, i, zero);
+        fn_8014D324(p, i, 0);
 }
