@@ -10,9 +10,9 @@ public:
     virtual int v8();
 };
 extern int lbl_80557800;
-int fn_8014E8E0(int, short);
-int fn_8014DC04(void);
-int fn_8014DC10(int);
+extern "C" int fn_8014E8E0(int, short);
+extern "C" int fn_8014DC04(void);
+extern "C" int fn_8014DC10(int);
 extern "C" int fn_8014F9E4(int param_1, int *param_2)
 {
     V *o;
