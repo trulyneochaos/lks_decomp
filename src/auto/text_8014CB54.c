@@ -19,7 +19,23 @@ void fn_8014CB94(char *self, unsigned char v)
     *(unsigned char *)(self + 0x38) = v;
 }
 
+void fn_8014CB9C(char *self)
+{
+    *(short *)(self + 0) = -1;
+    *(unsigned char *)(self + 2) = 0;
+    *(unsigned char *)(self + 3) = 0;
+    *(int *)(self + 4) = 0;
+    *(int *)(self + 8) = 0;
+    *(int *)(self + 0xc) = 0;
+}
+
 void fn_8014CBC0(char *self, unsigned char v)
 {
     *(unsigned char *)(self + 4) = v;
 }
+
+int fn_8014CBF0(char *self)
+{
+    return *(char *)(self + 4);
+}
+
