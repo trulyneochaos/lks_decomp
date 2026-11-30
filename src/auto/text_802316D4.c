@@ -60,6 +60,8 @@ unsigned short fn_80231794(char **p) { return *(unsigned short *)(*p + 6); }
 
 unsigned char fn_802317A0(int *p) { return *(unsigned char *)(*p + 0x22); }
 
+unsigned char fn_802317AC(char **p) { return *(unsigned char *)(*p + 0x20); }
+
 float fn_802317B8(float** p) {
     return (*p)[7];
 }
