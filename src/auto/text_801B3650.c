@@ -53,20 +53,22 @@ void fn_801B36C0(char *obj, int k, float a, float b) {
 }
 
 void fn_801B370C(char *obj, int k, float a, float b, float c) {
-    if (k == 8) {
+    switch (k) {
+    case 7:
+        k = (int)(obj + 0x14);
+        break;
+    case 8:
         k = (int)(obj + 0x48);
-    } else if (k < 8) {
-        if (k > 6) {
-            k = (int)(obj + 0x14);
-        }
-    } else if (k < 10) {
+        break;
+    case 9:
         *(float *)(obj + 0x24) = a;
         k = (int)(obj + 0x48);
         *(float *)(obj + 0x28) = b;
         *(float *)(obj + 0x2c) = c;
+        break;
     }
     *(float *)(k + 0x10) = a;
     *(float *)(k + 0x14) = b;
     *(float *)(k + 0x18) = c;
 }
-
+#pragma global_optimizer reset
