@@ -8,6 +8,28 @@ void fn_802CB688(char* self, int a, int c) { fn_802CB70C((int)self, a, *(int*)(s
 
 void fn_802CB694(char* self, int a, int c) { fn_802CB70C((int)self, a, *(int*)(self + 0xc), c); }
 
+int fn_802CB6A0(char* self)
+{
+    int n = 0;
+    char* p = *(char**)(self + 4);
+    for (;;) {
+        if (*(short*)(p + 0x20) == 10) return n;
+        p += 0x34;
+        n++;
+    }
+}
+
+int fn_802CB6C4(char* self)
+{
+    int n = 0;
+    char* p = *(char**)(self + 8);
+    while (*(short*)(p + 0x20) != 10) {
+        n++;
+        p += 0x34;
+    }
+    return n;
+}
+
 int fn_802CB6E8(int p) {
     int n = 0;
     char *q = *(char **)(p + 0xc);
