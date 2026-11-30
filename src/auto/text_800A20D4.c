@@ -8,3 +8,10 @@ public:
     virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(); virtual void unk_0x24();
     virtual void unk_0x28(); virtual void unk_0x2C(); virtual void unk_0x30(void* arg);
 };
+
+extern "C" void fn_800A20F4(char* p)
+{
+    if (p == 0)
+        return;
+    *(int*)(p + 0x80) = 4;
+}
