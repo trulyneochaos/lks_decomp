@@ -6,6 +6,8 @@ void fn_802CB67C(int a, int b, int c) { fn_802CB70C(a, b, *(int *)(a + 4), c); }
 
 void fn_802CB688(char* self, int a, int c) { fn_802CB70C((int)self, a, *(int*)(self + 8), c); }
 
+void fn_802CB694(char* self, int a, int c) { fn_802CB70C((int)self, a, *(int*)(self + 0xc), c); }
+
 int fn_802CB6E8(int p) {
     int n = 0;
     char *q = *(char **)(p + 0xc);
