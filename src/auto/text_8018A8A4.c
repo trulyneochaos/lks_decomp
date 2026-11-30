@@ -3,6 +3,11 @@
 
 void fn_803C3C14(int, int, int, int);
 void fn_803C3520(int, int, int, int, int);
+void fn_8018A8A4(void)
+{
+    fn_803C3520(7, 0, 0, 7, 0);
+}
+
 void fn_8018A8BC(void)
 {
     fn_803C3C14(1, 1, 0, 5);
