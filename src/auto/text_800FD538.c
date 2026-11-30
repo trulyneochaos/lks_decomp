@@ -28,3 +28,16 @@ public:
     virtual void Update();
     char pad[0xa54 - 4];
 };
+
+extern "C" void fn_800FD538(char *self)
+{
+    Obj800FD538 *o = *(Obj800FD538 **)(self + 4);
+    unsigned i = 0;
+    while (i < *(unsigned *)(self + 8)) {
+        if (o->IsActive()) {
+            o->Update();
+        }
+        i++;
+        o++;
+    }
+}
