@@ -15,3 +15,17 @@ typedef struct Unk_8028C5E8 {
     Cls_8028C5E8 *unk_0x0;
 } Unk_8028C5E8;
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void *dtor_8028C5E8(Unk_8028C5E8 *p, int flag) {
+    if (p) {
+        if (p->unk_0x0) {
+            p->unk_0x0->f2();
+        }
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+#pragma cplusplus reset
