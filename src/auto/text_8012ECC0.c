@@ -15,3 +15,9 @@ void fn_8012ECDC(char *dst, float *src)
     *(float *)(dst + 0x158) = src[2];
 }
 
+void fn_8012ECF8(char* p, char* dst) {
+    *(float*)(dst + 0x0) = *(float*)(p + 0x150);
+    *(float*)(dst + 0x4) = *(float*)(p + 0x154);
+    *(float*)(dst + 0x8) = *(float*)(p + 0x158);
+}
+
