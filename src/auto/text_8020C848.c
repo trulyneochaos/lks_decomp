@@ -12,3 +12,5 @@ int fn_8020C880(char* p) {
     return *(int*)(p + 0x8c);
 }
 
+int fn_8020C888(char *p) { return *(unsigned short *)(p + 0x88) * *(unsigned short *)(p + 0x8a); }
+
