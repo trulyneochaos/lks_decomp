@@ -3,6 +3,12 @@
 
 extern int lbl_80557B20;
 extern void fn_8029D45C(void *);
+unsigned int fn_8029D414(void *object)
+{
+    unsigned int v = *(unsigned int *)((char *)object + 0x234);
+    return (-v | v) >> 0x1f;
+}
+
 void fn_8029D428(void *object)
 {
     fn_8029D45C(*(void **)((char *)object + 0x234));
