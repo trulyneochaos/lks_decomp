@@ -18,6 +18,7 @@ int fn_800998DC(int a)
 
 extern const float lbl_80559108;
 extern const float lbl_8055910C;
+#pragma optimize_for_size on
 int fn_80099938(int a, float lo, float hi)
 {
     int r = 0;
@@ -27,11 +28,14 @@ int fn_80099938(int a, float lo, float hi)
     if (lo < *(float *)(a + 0x14) && *(float *)(a + 0x14) < hi) return 0;
     return 1;
 }
-
+#pragma optimize_for_size reset
 int fn_80099980(int a, float lo, float hi)
 {
-    if (lo < *(float *)(*(int *)(a + 4)) && *(float *)(*(int *)(a + 4)) < hi)
-        return 0;
-    return lo < *(float *)(a + 0x14) && *(float *)(a + 0x14) < hi;
+    int r = 0;
+    float f = *(float *)(*(int *)(a + 4));
+    if (lo < f && f < hi)
+        r = 1;
+    f = *(float *)(a + 0x14);
+    return r == 0 && lo < f && f < hi;
 }
 
