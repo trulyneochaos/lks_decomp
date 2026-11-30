@@ -8,6 +8,8 @@ void fn_8019DF28(void)
     fn_802B6570(lbl_8046FD57 + 0x288);
 }
 
+void fn_8019DF48(void) { fn_802B6570(lbl_8046FD57 + 0x29c); }
+
 void fn_8019DF58(void)
 {
     fn_802B6570(lbl_8046FD57 + 0x2a6);
