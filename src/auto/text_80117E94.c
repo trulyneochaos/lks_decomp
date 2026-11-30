@@ -5,3 +5,9 @@ void fn_80117E94(char* p, unsigned char v)
 {
     *(unsigned char*)(p + 0x730) = v;
 }
+
+void fn_80117E9C(char* p, float v)
+{
+    *(float*)(p + 0x718) = v;
+}
+
