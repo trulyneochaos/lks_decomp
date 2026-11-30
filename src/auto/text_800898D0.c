@@ -14,25 +14,35 @@ float fn_800898D0(float x)
     }
     return x;
 }
+#pragma optimize_for_size on
 void fn_80089904(float *v)
 {
-    while (v[0] < lbl_80558B30) {
-        v[0] += lbl_80558B40;
-    }
-    while (lbl_80558B40 <= v[0]) {
-        v[0] -= lbl_80558B40;
-    }
-    while (v[1] < lbl_80558B30) {
-        v[1] += lbl_80558B40;
-    }
-    while (lbl_80558B40 <= v[1]) {
-        v[1] -= lbl_80558B40;
-    }
-    while (v[2] < lbl_80558B30) {
-        v[2] += lbl_80558B40;
-    }
-    while (lbl_80558B40 <= v[2]) {
-        v[2] -= lbl_80558B40;
-    }
-}
+    float x;
 
+    x = v[0];
+    while (x < lbl_80558B30) {
+        x += lbl_80558B40;
+    }
+    while (lbl_80558B40 <= x) {
+        x -= lbl_80558B40;
+    }
+    v[0] = x;
+
+    x = v[1];
+    while (x < lbl_80558B30) {
+        x += lbl_80558B40;
+    }
+    while (lbl_80558B40 <= x) {
+        x -= lbl_80558B40;
+    }
+    v[1] = x;
+
+    x = v[2];
+    while (x < lbl_80558B30) {
+        x += lbl_80558B40;
+    }
+    while (lbl_80558B40 <= x) {
+        x -= lbl_80558B40;
+    }
+    v[2] = x;
+}
