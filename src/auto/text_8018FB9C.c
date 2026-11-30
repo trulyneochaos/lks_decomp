@@ -5,3 +5,9 @@ void fn_8018FB9C(char *self)
 {
     *(char *)(self + 0x143d) = 1;
 }
+
+void fn_8018FBA8(char *self)
+{
+    *(char *)(self + 0x143d) = 0;
+}
+
