@@ -40,6 +40,11 @@ unsigned short fn_80231534(char **p)
     return *(unsigned short *)(*p + 0x54);
 }
 
+unsigned char fn_802315AC(char **p)
+{
+    return (*p)[0x58];
+}
+
 void fn_8023163C(int *p)
 {
   *p = 0;
