@@ -14,9 +14,9 @@ public:
 struct Obj8011809C { char pad[0xc]; VObj8011809C sub; };
 extern "C" void fn_80122888(char*, int);
 
-extern "C" void fn_8011809C(VObj8011809C *p, int a)
+extern "C" void fn_8011809C(Obj8011809C *p, int a)
 {
-    if (p->v98() != 0 && *((char *)p + 0x731) != 0) {
+    if (p->sub.v98() != 0 && *((unsigned char *)p + 0x731) != 0) {
         fn_80122888((char *)p + 0x38, a);
     }
 }
