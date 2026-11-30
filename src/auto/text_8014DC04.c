@@ -3,6 +3,7 @@
 
 extern short lbl_8055AA38;
 extern float lbl_8055A980;
+extern void fn_8014CE04(char *);
 
 void fn_8014DC04(void)
 {
