@@ -11,3 +11,8 @@ int fn_8011DC90(char *p)
     return *(short *)(p + 0x638);
 }
 
+void fn_8011DC98(char *p, unsigned short v)
+{
+    *(unsigned short *)(p + 0x63a) = v;
+}
+
