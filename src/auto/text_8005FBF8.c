@@ -10,3 +10,11 @@ char *fn_8005FBF8(char *base, unsigned int i)
         return 0;
     return base + i * 0x1c4;
 }
+
+void fn_8005FC14(char *base, unsigned int i, int flag)
+{
+    if (i >= 0x1000)
+        return;
+    fn_8008D7CC(i, flag, base + 0x23c10);
+}
+
