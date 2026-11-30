@@ -7,17 +7,17 @@
 extern unsigned int fn_8012EDDC(void);
 void fn_80057F38(char *self, unsigned int n) {
     int offset;
+    unsigned int limit;
     unsigned int i;
 
     if (n < 2) {
         return;
     }
-    offset = 0;
-    for (i = 0; i < n - 1; i++) {
+    limit = n - 1;
+    for (i = 0, offset = 0; i < limit; i++, offset += 4) {
         unsigned int k = fn_8012EDDC() % n;
         int tmp = *(int *)(self + offset + 0x450);
         *(int *)(self + offset + 0x450) = *(int *)(self + k * 4 + 0x450);
         *(int *)(self + k * 4 + 0x450) = tmp;
-        offset += 4;
     }
 }
