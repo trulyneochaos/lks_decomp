@@ -31,6 +31,7 @@ typedef struct {
     int f6c;
     char pad70[8];
     int f78;
+    char pad7c[4];
     int f80;
     int f84;
     char pad88[8];
