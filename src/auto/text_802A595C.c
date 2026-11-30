@@ -65,9 +65,8 @@ void fn_802A5CF8(char *p)
 {
     char *e = *(char **)(p + 4);
     unsigned int i;
-    for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++) {
+    for (i = *(unsigned int *)(p + 0x10); i < *(unsigned int *)(p + 0x14); i++, e += 0x24) {
         *(unsigned char *)(e + 0x20) = 0;
-        e += 0x24;
     }
 }
 
