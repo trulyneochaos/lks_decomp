@@ -14,3 +14,5 @@ int fn_80121D84(int a) { return *(char *)(a + 0x384); }
 
 void fn_80121D90(int a, char b) { *(char *)(a + 0x384) = b; }
 
+void fn_80121D98(int a, char b) { *(char *)(a + 0x682) = b; }
+
