@@ -36,6 +36,13 @@ float fn_80231100(void* self)
     return ((float*)(lbl_80557A30 + 0x40))[index];
 }
 
+float fn_80231184(void* self)
+{
+    unsigned char* entry = *(unsigned char**)((unsigned char*)self + 4);
+
+    return *(float*)(entry + 0x34);
+}
+
 unsigned char fn_80231190(char *p)
 {
     return *(unsigned char *)(*(char **)(p + 4) + 0x27);
