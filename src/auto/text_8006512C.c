@@ -20,7 +20,7 @@ extern "C" int fn_8006512C(void *arg)
             fn_800651B0((void *)p);
         } catch (...) {
             fn_8007347C((void *)p, arg);
-            throw;
+            fn_803C7660(0, 0, 0);
         }
     }
     lbl_805575CC = p;
