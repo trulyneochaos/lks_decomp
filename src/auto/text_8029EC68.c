@@ -19,6 +19,8 @@ int fn_8029EC80(void* p) {
 
 int fn_8029EC94(char *p) { return *(unsigned char *)(p + 0xe9) != 0; }
 
+int fn_8029ECA8(char *p) { return *(unsigned char *)(p + 0xe8) != 0; }
+
 void fn_8029ECBC(void* p) {
     fn_8029EC7C((char*)p - 0xd0);
 }
