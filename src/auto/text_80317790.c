@@ -1,2 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+int fn_8031782C(int *p, int flag)
+{
+    if (p[0] != 0 && p[5] != 0) {
+        if (flag != 0) {
+            unsigned int *t = *(unsigned int **)(p[0] + 0x144);
+            t[p[1]] |= 8;
+        }
+        return p[5];
+    }
+    return 0;
+}
