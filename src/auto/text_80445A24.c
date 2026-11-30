@@ -18,3 +18,4 @@ public:
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21();
 };
+extern "C" void fn_80447EA4(VObj *o);
