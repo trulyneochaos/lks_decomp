@@ -3,10 +3,10 @@
 
 extern short lbl_8055AA38;
 int fn_8014DF4C(char *p) {
-    short g = lbl_8055AA38;
-    short v = *(short *)(*(char **)(p + 0xe8) + 0x130);
-    return v < g;
+    return lbl_8055AA38 > *(short *)(*(char **)(p + 0xe8) + 0x130);
 }
+
+int fn_8014DF70(char *p) { char *q = *(char **)(p + 0xe8); return lbl_8055AA38 < *(short *)(q + 0x136); }
 
 int fn_8014DF94(char *p)
 {
