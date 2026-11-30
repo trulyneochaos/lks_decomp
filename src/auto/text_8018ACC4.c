@@ -8,3 +8,8 @@ extern "C" void fn_8018ACC4(unsigned char *obj)
 {
     obj[4] = 1;
 }
+
+extern "C" void fn_8018AD00(void)
+{
+}
+
