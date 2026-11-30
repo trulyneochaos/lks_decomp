@@ -6,3 +6,9 @@ void fn_80264658(void *self, int value)
 {
     *(int *)((char *)self + 0x6b4) = value;
 }
+
+int fn_80264660(void *p)
+{
+    return *(int *)((char *)p + 0x6b4);
+}
+
