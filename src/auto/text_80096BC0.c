@@ -4,7 +4,7 @@
 extern float lbl_80558FDC;
 extern float lbl_80558FCC;
 extern const float lbl_80557240[];
-extern double fn_8007235C(float);
+extern float fn_8007235C(float);
 void fn_80096BC0(int a, int b, float dt, float *p)
 {
     float f = *p;
