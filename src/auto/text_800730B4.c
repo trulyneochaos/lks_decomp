@@ -34,3 +34,12 @@ unsigned char fn_80073114(char *p, signed char c)
     return old;
 }
 
+int fn_80073194(char *p)
+{
+    char *q = *(char **)(p + 8);
+    if (q == 0) {
+        return 0;
+    }
+    return *(int *)(q + 0x1c) - (int)q;
+}
+
