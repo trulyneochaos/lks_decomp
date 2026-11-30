@@ -11,7 +11,7 @@ extern void fn_8045BE3C(const char *, int, const char *, ...);
 void fn_801BD4BC(void *self)
 {
     if (fn_801BD520() == 0) {
-        fn_8045BE3C(lbl_804A59AE, 0x26, lbl_804A5994, fn_801BD530(), lbl_80555E80);
+        fn_8045BE3C(lbl_804A59AE, 0x26, lbl_804A5994, fn_801BD530(), &lbl_80555E80);
     }
     fn_801BD538(self);
 }
