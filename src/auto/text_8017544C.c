@@ -22,3 +22,17 @@ public:
 extern "C" int fn_8016FEB0(void *);
 extern "C" int fn_80186BE4(void);
 extern "C" VObj* fn_801870AC(int a, short b);
+
+extern "C" int fn_8017544C(char *self, int mode)
+{
+    if (mode != 2) {
+        return 0;
+    }
+    {
+        int s = fn_8016FEB0(self);
+        int f = fn_8016FEB0(self + 8) != 0;
+
+        fn_801870AC(fn_80186BE4(), s)->vB4(f);
+    }
+    return 1;
+}
