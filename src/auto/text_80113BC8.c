@@ -64,6 +64,17 @@ void fn_80113C1C(void *self)
     }
 }
 
+#pragma cplusplus on
+extern "C" int fn_80113C30(void *self)
+{
+    VObj *object = *(VObj **)((char *)self + 0x540);
+    if (object != 0) {
+        return object->v11();
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 extern void fn_8007BA14(void *);
 void fn_80113C78(void *self)
 {
