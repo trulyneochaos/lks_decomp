@@ -4,3 +4,21 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 extern int fn_801336B4(void *self, unsigned int *local);
+
+int fn_8013B904(void *self, unsigned int param2, unsigned int param3)
+{
+    unsigned int local;
+    int a;
+    int b;
+
+    local = param2;
+    if (param3 != 2) {
+        return -1;
+    }
+    a = fn_801336B4(self, &local);
+    b = fn_801336B4(self, &local);
+    if (a != 0) {
+        *(unsigned short *)*(unsigned int *)((char *)self + 0x14) = b - 2;
+    }
+    return 0;
+}
