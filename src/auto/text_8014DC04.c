@@ -67,6 +67,15 @@ int fn_8014DC94(char *p)
     return *(short *)(p + 0xc2);
 }
 
+void fn_8014DC9C(char *self)
+{
+    int i;
+    short v = lbl_8055AA38;
+    for (i = 0; i < 16; i++)
+        *(short *)(self + 0xc4 + i * 2) = v;
+    *(short *)(self + 0xe4) = 0;
+}
+
 char *fn_8014DCC8(char *p)
 {
     return *(char **)(p + 0xe8) + 0x130;
