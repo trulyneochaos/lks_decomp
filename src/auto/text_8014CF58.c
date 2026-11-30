@@ -11,3 +11,8 @@ void fn_8014CF60(char *self, short v)
     *(short *)(*(char **)(self + 0xe8) + 4) = v;
 }
 
+int fn_8014CF6C(char *self)
+{
+    return *(short *)(*(char **)(self + 0xe8) + 4);
+}
+
