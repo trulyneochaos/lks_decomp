@@ -7,9 +7,13 @@ unsigned char fn_800B9E44(int obj, int id)
 {
     int index = id - 0xC3A5;
     unsigned char result = 0;
-    if (index >= 0 && index < 0x19) {
-        result = ((unsigned char *)*(int *)(obj + 0x79AC))[index];
+    if (index < 0) {
+        if (index >= 0x19) {
+            goto done;
+        }
     }
+    result = ((unsigned char *)*(int *)(obj + 0x79AC))[index];
+done:
     return result;
 }
 
