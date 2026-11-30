@@ -30,9 +30,28 @@ char *fn_8014DC18(char *p, int id)
     return 0;
 }
 
+void fn_8014DC44(char *p)
+{
+    int i;
+    char *q = p;
+    short v = lbl_8055AA38;
+    float f = lbl_8055A980;
+    for (i = 0; i < 16; i++) {
+        *(short *)q = v;
+        *(float *)(q + 4) = f;
+        q += 0xc;
+    }
+    *(short *)(p + 0xc0) = 0;
+}
+
 void fn_8014DC7C(char *p, short v)
 {
     *(short *)(p + 0xe4) = v;
+}
+
+unsigned short fn_8014DC84(char *p)
+{
+    return *(unsigned short *)(p + 0xe4);
 }
 
 int fn_8014DC94(char *p)
@@ -43,5 +62,25 @@ int fn_8014DC94(char *p)
 char *fn_8014DCC8(char *p)
 {
     return *(char **)(p + 0xe8) + 0x130;
+}
+
+int fn_8014DDD8(char *p, int v)
+{
+    if (*(short *)(*(char **)(p + 0xe8) + 0x166) != v) {
+        return -1;
+    }
+    return 9;
+}
+
+int fn_8014DDF4(char *p, int v)
+{
+    int i;
+    char *b = *(char **)(p + 0xe8) + 0x130;
+    for (i = 0; i < 6; i++) {
+        if (v == *(short *)(b + 0x3c + i * 6)) {
+            return i + 10;
+        }
+    }
+    return -1;
 }
 
