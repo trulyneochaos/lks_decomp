@@ -65,6 +65,22 @@ char *fn_8045422C(char *p, int a)
     return p;
 }
 
+#pragma cplusplus on
+extern "C" void __dl__FPv(void *);
+extern "C" char *fn_80454418(char *self, int flag) {
+    if (self != 0) {
+        *(char **)self = lbl_804D6860;
+        if (self[0x6d] != 0) {
+            ((V454418 *)self)->v2();
+        }
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
 extern void fn_803A82A4(char *);
 extern unsigned int fn_803AC988(char *, void (*)(int, char *));
 void fn_80454490(char *p)
@@ -90,8 +106,6 @@ int fn_804544E0(char *p, int x, unsigned int size)
     return r;
 }
 
-extern int fn_803A8570();
-extern int fn_803A8488();
 int fn_8045465C(char *p, int x, unsigned int size)
 {
     unsigned int b = *(unsigned int *)(p + 0x18);
