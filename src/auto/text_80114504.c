@@ -23,6 +23,11 @@ int fn_8011452C(void)
     return 0x0;
 }
 
+void fn_80114534(int *self)
+{
+    *(unsigned char *)((char *)self + 0x746) = 0;
+}
+
 void fn_80114540(char* p)
 {
     *(int*)(p + 0x748) = -1;
