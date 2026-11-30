@@ -10,6 +10,11 @@ void fn_8008A864(char *p, char v) {
 
 void fn_8008A870(char *p, char v) { p[1] = v; }
 
+void fn_8008A878(unsigned char *p) {
+    if (p[1] == 0) return;
+    fn_8008A4D4(p + 0x80, -1);
+}
+
 void fn_8008A894(char *p) {
     fn_8008A5F0(p + 0x80);
 }
