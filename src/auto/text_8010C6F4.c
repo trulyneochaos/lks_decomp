@@ -54,6 +54,15 @@ int fn_8010C7E0(char *p, unsigned int k) {
     return 0;
 }
 
+char *fn_8010C810(char *p, unsigned int k) {
+    char *n = *(char **)(p + 4);
+    while (n) {
+        if (*(unsigned int *)(n + 0xc) == k) return n;
+        n = *(char **)(n + 8);
+    }
+    return 0;
+}
+
 int fn_8010C838(LList* l) {
     return l->head == 0;
 }
