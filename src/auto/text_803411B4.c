@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 struct Base803411B4 { char pad[0x20]; };
 class Obj803411B4 : public Base803411B4 {
 public:
