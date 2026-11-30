@@ -1,5 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma pack(1)
+typedef struct {
+    unsigned char type;
+    unsigned int val;
+} Msg61;
+#pragma pack()
+
 
 void fn_80330140(unsigned char *p, unsigned int v)
 {
