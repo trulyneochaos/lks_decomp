@@ -10,3 +10,10 @@ extern "C" char lbl_804995DC[];
 extern "C" void fn_8009AAD8(void);
 extern "C" void dtor_8004CD58(void);
 extern "C" void fn_803C5434(void*, void*, void*, int, int);
+
+extern "C" void* fn_8009AD34(char* p) {
+    *(char**)p = lbl_804995DC;
+    fn_803C5434(p + 4, (void*)fn_8009AAD8, (void*)dtor_8004CD58, 8, 0xa);
+    ((VObj8009AD34*)p)->v0C();
+    return p;
+}
