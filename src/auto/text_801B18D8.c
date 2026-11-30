@@ -14,7 +14,7 @@ extern void dtor_8004B708(void *, int);
 
 int fn_801B18D8(char *self)
 {
-    char buf[0x148];
+    char buf[0x138];
     void *w = fn_801722A4((void **)self);
     int v = fn_8016FEB0(self + 8);
 
