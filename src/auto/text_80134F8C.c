@@ -10,13 +10,14 @@ extern "C" char lbl_8049F978[];
 extern "C" void *fn_80134F8C(void *arg)
 {
     void *p;
-    void *volatile sp;
 
     if (lbl_805577B0 == 0 && arg != 0) {
         p = fn_800733DC(4, arg);
         if (p != 0) {
-            sp = __alloca(0);
-            *(void **)p = (void *)&lbl_8049F978;
+            try {
+                *(void **)p = (void *)lbl_8049F978;
+            } catch (...) {
+            }
         }
         lbl_805577B0 = p;
     }
