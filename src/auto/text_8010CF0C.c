@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef unsigned char u8;
+void fn_8010CF0C(char* p) {
+    p[0x20] = 0;
+    *(int*)(p + 0x24) = 0;
+    *(int*)(p + 0x1c) = 0;
+}
+
 int fn_8010CF20(char* p) {
     return *(int*)(p + 0x24);
 }
