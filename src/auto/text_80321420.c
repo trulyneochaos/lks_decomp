@@ -17,3 +17,10 @@ public:
     Object80321420Sub* unkE8;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80321420(Object80321420* p) {
+    p->unkE8->slot14();
+    p->slot0C(0x10004, 0, p->unkE8);
+}
+#pragma cplusplus reset
