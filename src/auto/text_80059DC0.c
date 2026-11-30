@@ -10,3 +10,18 @@ extern "C" void fn_80059E5C(void *);
 extern "C" void fn_8007347C(void *, void *);
 extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
 extern unsigned long lbl_80557584;
+
+extern "C" int fn_80059DC0(void *arg)
+{
+    int p = fn_800733DC(0x2bb40, arg);
+    if (p != 0) {
+        try {
+            fn_80059E5C((void *)p);
+        } catch (...) {
+            fn_8007347C((void *)p, arg);
+            fn_803C7660(0, 0, 0);
+        }
+    }
+    lbl_80557584 = p;
+    return p;
+}
