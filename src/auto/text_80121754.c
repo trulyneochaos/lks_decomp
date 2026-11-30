@@ -11,3 +11,22 @@ public:
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26();
 };
+
+extern "C" void *fn_800EC4AC(void *);
+extern "C" void fn_80051534(void);
+extern "C" int fn_80050844(void *, int);
+extern "C" void fn_8007F630(void);
+extern "C" void fn_80121754(char *self) {
+    V *v = *(V **)(self + 0x10);
+    void *r;
+    if (v != 0) {
+        v->v26();
+    }
+    r = fn_800EC4AC(self);
+    if (r != 0) {
+        fn_80051534();
+        if (fn_80050844(r, 0) != 0) {
+            fn_8007F630();
+        }
+    }
+}
