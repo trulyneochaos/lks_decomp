@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma global_optimizer off
-#pragma global_optimizer off
 int fn_80168350(int unused, int c)
 {
     switch (c) {
@@ -15,12 +14,10 @@ int fn_80168350(int unused, int c)
     case 0x77: case 0x7a: case 0x7d:
         return 1;
     case 0xa: case 0x12: case 0x55:
-        return 0;
+        break;
     }
     return 0;
 }
-
-#pragma global_optimizer off
 int fn_801683F8(int unused, int c)
 {
     switch (c) {
