@@ -3,7 +3,7 @@
 
 int fn_8014D68C(char *self, int i)
 {
-    return *(int *)(*(int *)(self + 0xe8) + 0x30 + i * 4);
+    return ((int *)(*(int *)(self + 0xe8) + 0x30))[i];
 }
 
 int fn_8014D6A0(char *self)
