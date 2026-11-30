@@ -21,7 +21,7 @@ typedef struct {
     Obj80342030* obj;
 } Self80342030;
 
-extern "C" void fn_802B96B8(Vec3* dst, Vec3* src);
+extern "C" void fn_802B96B8(Vec3* dst, void* src);
 extern "C" float fn_803A7628(Vec3* v);
 
 extern "C" void fn_80342030(Self80342030* self, const Vec3* v)
