@@ -8,3 +8,13 @@ void fn_802ED914(float* self, float f)
 {
     self[2] = f;
 }
+
+int fn_802ED95C(float *p, float x)
+{
+    float lo = p[0] - p[1];
+    if (lo <= x && x < lo + p[2]) {
+        return 1;
+    }
+    return 0;
+}
+
