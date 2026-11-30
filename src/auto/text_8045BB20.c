@@ -21,3 +21,12 @@ void fn_8045BB20(int a, int b, ...)
     va_list ap;
     va_start(ap, b);
 }
+
+void fn_8045C06C(void)
+{
+    char *p = (char *)lbl_805585DC;
+    if (p != 0) {
+        *(unsigned char *)(p + 0x22) = 0;
+    }
+}
+
