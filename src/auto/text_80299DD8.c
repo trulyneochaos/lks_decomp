@@ -20,6 +20,36 @@ void fn_80299DD8(char *p, float x)
     }
 }
 
+void fn_80299E1C(char *p, float x, float y)
+{
+    float a, b;
+    if (x > lbl_8055D180) {
+        a = lbl_8055D180;
+    } else if (x < lbl_8055D184) {
+        a = lbl_8055D184;
+    } else {
+        a = x;
+    }
+    if (y > lbl_8055D180) {
+        b = lbl_8055D180;
+    } else if (y < lbl_8055D184) {
+        b = lbl_8055D184;
+    } else {
+        b = y;
+    }
+    if (b >= lbl_8055D184) {
+        if (b == *(float *)(p + 0x104) && a == *(float *)(p + 0x108)) return;
+        *(float *)(p + 0x104) = b;
+        *(float *)(p + 0x108) = a;
+        *(unsigned char *)(p + 0xa2) |= 8;
+        return;
+    }
+    if (a != *(float *)(p + 0x108)) {
+        *(float *)(p + 0x108) = a;
+        *(unsigned char *)(p + 0xa2) |= 8;
+    }
+}
+
 void fn_80299EC0(char *p, float v)
 {
     if (v != *(float *)(p + 0xfc)) {
@@ -34,6 +64,13 @@ void fn_80299EE0(char *p, int v)
         *(int *)(p + 0x10c) = v;
         *(unsigned char *)(p + 0xa2) |= 0x10;
     }
+}
+
+void fn_80299F00(char *p, int v)
+{
+    if (v == *(int *)(p + 0x110)) return;
+    *(int *)(p + 0x110) = v;
+    *(unsigned char *)(p + 0xa2) |= 0x10;
 }
 
 void fn_80299F20(char *p, float v)
