@@ -85,6 +85,11 @@ float fn_80231618(char **p)
     return *(float *)(*p + 0x48);
 }
 
+float fn_80231624(char **p)
+{
+    return *(float *)(*p + 0x4c);
+}
+
 unsigned char fn_80231630(int* p) {
     return *(unsigned char*)(*p + 0x5a);
 }
