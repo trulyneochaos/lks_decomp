@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 struct Pad { char pad[0x8]; };
-class Obj : public Pad {
+class Obj {
 public:
     virtual void v0();
     virtual void v1();
@@ -247,3 +247,13 @@ public:
 };
 extern "C" void fn_80110534(void *);
 extern char lbl_8049D1C8[];
+
+extern "C" Obj *fn_8011BBC8(Obj *o) {
+    fn_80110534(o);
+    *(char **)o = lbl_8049D1C8;
+    ((char **)o)[3] = lbl_8049D1C8 + 0x134;
+    o->v117();
+    ((char *)o)[0x732] = 1;
+    ((int *)o)[699] = 0;
+    return o;
+}
