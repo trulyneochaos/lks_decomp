@@ -9,6 +9,13 @@ public:
     virtual void unk_0x28(); virtual void unk_0x2C(); virtual void unk_0x30(void* arg);
 };
 
+extern "C" void fn_800A20D4(void* self, int flag, void* arg)
+{
+    if (flag != 0)
+        return;
+    ((Dispatch800A20D4*)self)->unk_0x30(arg);
+}
+
 extern "C" void fn_800A20F4(char* p)
 {
     if (p == 0)
