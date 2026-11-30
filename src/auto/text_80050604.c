@@ -24,3 +24,18 @@ extern "C" char *fn_80207C74(void);
 extern "C" char *fn_80208F20(char *, int);
 extern "C" char *strcpy(char *, const char *);
 #pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma cplusplus on
+extern "C" void fn_80050604(V80050604 *o, char *out)
+{
+    char *r;
+    *(int *)out = o->f56();
+    *(int *)(out + 4) = fn_8014D0B8(*(void **)((char *)o + 0x10));
+    r = fn_80208F20(fn_80207C74(), (short)*(int *)(out + 4));
+    if (r != 0) {
+        strcpy(out + 8, r + 0x2c);
+    }
+}
+#pragma cplusplus reset
