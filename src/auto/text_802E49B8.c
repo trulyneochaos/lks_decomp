@@ -16,4 +16,4 @@ void fn_802E49B8(char* self) {
         fn_802B6570(lbl_80486967 + 0x15);
     }
 }
-typedef struct S802E49B8 { char pad0[0x10]; int f10; char pad1[0x64]; void* f78; char pad2[4]; void* f80; } S802E49B8;
+
