@@ -16,7 +16,7 @@ public:
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" void fn_802BBACC(Obj *o, int *a) {
-    if (o != 0 && o->v4() == 1000) {
+    if (o != 0 && o->v3() == 1000) {
         o->v8(a[0]);
     }
 }
