@@ -11,3 +11,5 @@ void fn_802F26C0(void)
 
 void fn_802F26C4(void) {}
 
+void fn_802F26C8(void) {}
+
