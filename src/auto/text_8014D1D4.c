@@ -7,10 +7,11 @@ typedef struct Table { char pad[0x1c]; unsigned count; Entry *entries; } Table;
 extern Table *fn_8020A620(void);
 static inline Entry *findEntry(Table *t, int key)
 {
-    unsigned i;
+    Entry *e;
     int off = 0;
+    unsigned i;
     for (i = 0; i < t->count; i++) {
-        Entry *e = (Entry *)((char *)t->entries + off);
+        e = (Entry *)((char *)t->entries + off);
         if (key == e->id) return e;
         off += 0x2c;
     }
@@ -21,17 +22,7 @@ int fn_8014D1D4(char *self)
 {
     short key = *(short *)(*(char **)(self + 0xe8) + 0x190);
     int result = -1;
-    Table *t = fn_8020A620();
-    Entry *e;
-    unsigned i;
-    int off = 0;
-    for (i = 0; i < t->count; i++) {
-        e = (Entry *)((char *)t->entries + off);
-        if (key == e->id) goto found;
-        off += 0x2c;
-    }
-    e = 0;
-found:
+    Entry *e = findEntry(fn_8020A620(), key);
     if (e != 0) result = e->val;
     return result;
 }
