@@ -134,7 +134,7 @@ unsigned char fn_8023124C(char **p)
 
 unsigned char fn_8023125C(char **p)
 {
-    return *(unsigned char *)(p[1] + 0x22) >> 7;
+    return (*(unsigned char *)(p[1] + 0x22) >> 7) & 1;
 }
 
 unsigned char fn_8023126C(char *a)
