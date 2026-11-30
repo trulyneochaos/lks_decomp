@@ -4,3 +4,7 @@
 int fn_802C707C(void) {
     return 7;
 }
+
+void fn_802C7084(void) {
+}
+
