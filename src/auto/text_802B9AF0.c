@@ -18,4 +18,3 @@ void fn_802B9AF0(char *p)
     *(int *)(p + 0x98) = -1;
     *(float *)(p + 0x9c) = f;
 }
-typedef struct { char pad0[0x24]; char e[4][0x1c]; int a94; int a98; float a9c; } S9AF0;
