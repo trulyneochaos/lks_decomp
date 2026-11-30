@@ -15,8 +15,8 @@ public:
 extern char lbl_804D6D8C[];
 extern CObj800643CC *lbl_804D6D58[];
 extern char lbl_804D8578[];
-extern void fn_80079C94(void *, int);
-extern void fn_80419964(int);
+extern "C" void fn_80079C94(void *, int);
+extern "C" void fn_80419964(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
