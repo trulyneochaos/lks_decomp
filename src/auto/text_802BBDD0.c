@@ -16,3 +16,8 @@ public:
 
 extern "C" const float lbl_8055D92C;
 extern "C" void fn_801B6EC4(void *self, int flag);
+
+extern "C" void fn_802BBDD0(char *p)
+{
+    fn_801B6EC4(p + 0x44, 1);
+}
