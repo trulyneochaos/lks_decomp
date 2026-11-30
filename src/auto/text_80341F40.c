@@ -90,6 +90,11 @@ void fn_80342000(unkStruct_41F58 *self)
     self->unk19 = 1;
 }
 
+void fn_8034200C(unkStruct_41F58 *self)
+{
+    self->unk1A = 1;
+}
+
 unsigned char fn_80342028(unkStruct_41F58 *self)
 {
     return self->unk12;
