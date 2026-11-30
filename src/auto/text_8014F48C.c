@@ -9,7 +9,7 @@ public:
 };
 
 extern "C" unsigned long fn_8014A978(void);
-extern "C" int fn_8014B214(char *, int);
+extern "C" int fn_8014B214(char *, short);
 extern "C" void fn_80149340(int, int);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
