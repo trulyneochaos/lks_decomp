@@ -40,6 +40,11 @@ void fn_80051658(void)
 {
 }
 
+void fn_8005165C(char *p, void *arg)
+{
+    fn_8004BDB4(arg, p + 0x38c);
+}
+
 #pragma cplusplus on
 
 class Object8005166C {
