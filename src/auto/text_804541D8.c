@@ -17,6 +17,17 @@ void fn_804541D8(int a, char *b)
     }
 }
 
+void fn_80454204(int a, char *b)
+{
+    char *p = *(char **)(b + 0x3c);
+    void (*fn)(int, char *, int);
+    p[0x24] = 0;
+    fn = *(void (**)(int, char *, int))(p + 0x1c);
+    if (fn != 0) {
+        fn(a, p, *(int *)(p + 0x20));
+    }
+}
+
 void fn_80454718(char *obj)
 {
     fn_80454134(obj + 0x14);
