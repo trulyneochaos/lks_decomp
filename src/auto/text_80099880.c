@@ -12,9 +12,8 @@ int fn_80099880(int a)
 
 int fn_800998DC(int a)
 {
-    if (!(8.0f < *(float *)(*(int *)(a + 4)) && *(float *)(*(int *)(a + 4)) < 20.0f))
-        return 0;
-    return !(8.0f < *(float *)(a + 0x14) && *(float *)(a + 0x14) < 20.0f);
+    int r = lbl_80559108 < *(float *)(*(int *)(a + 4)) && *(float *)(*(int *)(a + 4)) < lbl_8055910C;
+    return r && !(lbl_80559108 < *(float *)(a + 0x14) && *(float *)(a + 0x14) < lbl_8055910C);
 }
 
 extern const float lbl_80559108;
