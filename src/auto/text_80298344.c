@@ -14,6 +14,7 @@ struct IntLock298344 {
 extern "C" void fn_80298344(unsigned char *self)
 {
     IntLock298344 lock;
+    IntLock298344 *volatile p = &lock;
     self[0x28] = 0;
     while (fn_80297DBC(self) == 0 && self[0x28] == 0) {
         OSSleepThread(self + 0x2c);
