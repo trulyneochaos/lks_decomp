@@ -6,6 +6,10 @@ void fn_800ECB90(char *p, int v)
     *(int *)(p + 0x268) = v;
 }
 
+int fn_800ECB98(char *p) {
+    return *(int *)(p + 0x268);
+}
+
 unsigned char fn_800ECBF4(void* p)
 {
     return *(unsigned char*)((char*)p + 0x27a);
