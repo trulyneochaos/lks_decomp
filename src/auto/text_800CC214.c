@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct S800CC214 {
+    void* vt;
+    char pad4[0x330];
+    int f334;
+    char f338;
+} S800CC214;
 extern char lbl_8049A55C[];
 extern void fn_80090740(void*);
 extern void fn_8007288C(void*);
