@@ -10,3 +10,9 @@ void fn_801BFFFC(void *p, int v)
 {
     *(int *)((char *)p + 0x43c) = v;
 }
+
+int fn_801C0004(void *p)
+{
+    return *(int *)((char *)p + 0xf504);
+}
+
