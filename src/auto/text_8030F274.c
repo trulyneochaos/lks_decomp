@@ -6,3 +6,20 @@ typedef struct {
     unsigned int *flags;
 } S8030F274;
 extern const float lbl_8055E400;
+
+void fn_8030F274(S8030F274 *self, float x, float y, float z)
+{
+    self->v[0] = x;
+    self->v[1] = y;
+    self->v[2] = z;
+    if (x == y && x == z) {
+        if (lbl_8055E400 == x) {
+            *self->flags |= 0x40000000;
+            return;
+        }
+        *self->flags |= 0x10000000;
+        *self->flags &= 0x3fffffff;
+        return;
+    }
+    *self->flags &= 0x0fffffff;
+}
