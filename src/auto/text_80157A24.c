@@ -21,3 +21,20 @@ typedef struct {
     char pad[0xd8];
     List80157A24 *list;
 } Obj80157A24;
+
+int fn_80157A24(Obj80157A24 *self, void *key) {
+    Entry80157A24 *e;
+    unsigned int i;
+
+    if (self->list != 0) {
+        e = self->list->entries;
+        i = 0;
+        while (i < self->list->count) {
+            if (fn_80090AD4((char *)e + 8, key) == 0)
+                return e->value;
+            i++;
+            e++;
+        }
+    }
+    return -1;
+}
