@@ -11,9 +11,4 @@ public:
     virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
     virtual int v98();
 };
-struct Base8011809C { char pad[0xc]; };
-class Obj8011809C : public Base8011809C {
-public:
-    VObj8011809C sub;
-};
 extern "C" void fn_80122888(char*, int);
