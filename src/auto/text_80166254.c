@@ -17,4 +17,4 @@ char *fn_80166254(char *self, int idx)
     }
     return fn_80386BC0(self) + idx * 0x1c;
 }
-typedef struct S { char pad[0x3c]; unsigned int cnt : 4; unsigned int rest : 28; } S;
+
