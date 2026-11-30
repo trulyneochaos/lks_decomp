@@ -18,9 +18,9 @@ int fn_8020CB88(char *a) {
 
 int fn_8020CBA4(char* self, unsigned int idx)
 {
-    short* p = *(short**)(self + 0x28);
+    char* p = *(char**)(self + 0x28);
     if (p != 0 && idx < 2) {
-        return p[idx + 1];
+        return *(short*)(p + idx * 2 + 2);
     }
     return 0;
 }
