@@ -23,10 +23,10 @@ public:
 
 extern "C" int fn_80316CE4(Obj80316CE4* a, Obj80316CE4* b)
 {
-    int vb = b->v34();
-    int va = a->v34();
+    unsigned int vb = b->v34();
+    unsigned int va = a->v34();
 
-    if (va == vb && *(int*)((char*)b + 0x18) == *(int*)((char*)a + 0x18))
+    if (va == vb && *(unsigned int*)((char*)b + 0x18) == *(unsigned int*)((char*)a + 0x18))
         return 1;
     return 0;
 }
