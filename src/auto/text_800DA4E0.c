@@ -23,7 +23,7 @@ public:
 struct Ctx800DA4E0 {
     unsigned int key;
     unsigned short unk4;
-    unsigned int count;
+    volatile unsigned int count;
 };
 
 extern "C" int fn_800DA4E0(unsigned int key)
