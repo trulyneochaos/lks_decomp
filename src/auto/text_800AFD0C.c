@@ -13,3 +13,13 @@ struct Holder {
 };
 extern "C" void fn_800ED600(void);
 extern "C" void fn_800ED984(void);
+
+extern "C" void fn_800AFD0C(Holder *h)
+{
+    unsigned i;
+    fn_800ED600();
+    fn_800ED984();
+    for (i = 0; i < 0x28; i++) {
+        h->objs[i].v1();
+    }
+}
