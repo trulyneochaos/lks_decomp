@@ -5,3 +5,5 @@ int fn_801135FC(char *p) { return *(int *)(p + 0x540); }
 
 int fn_80113604(char *p) { return *(short *)(p + 0x4b2); }
 
+unsigned char fn_8011360C(char *p) { return *(unsigned char *)(p + 0x732); }
+
