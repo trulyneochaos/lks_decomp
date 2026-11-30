@@ -14,3 +14,12 @@ int fn_8011C878(void *p)
 {
     return *(short *)((char *)p + 0x630);
 }
+
+int fn_8011C880(void *p)
+{
+    if (*(int *)((char *)p + 0x288) != 0) {
+        return *(int *)((char *)p + 0x208);
+    }
+    return -1;
+}
+
