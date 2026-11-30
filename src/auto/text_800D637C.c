@@ -11,3 +11,10 @@ public:
     char flag;
 };
 extern "C" int fn_800D6368(V6 *, int);
+
+extern "C" int fn_800D637C(V6 *o, short *p) {
+    if (o->v6() == 0x8c && fn_800D6368(o, *p) != 0) {
+        o->flag = 0;
+    }
+    return 0;
+}
