@@ -16,3 +16,12 @@ extern int lbl_80557568;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_800D40E8(int self)
+{
+    VObj *o = fn_8005843C(lbl_80557568, *(int *)(self + 0x20));
+    int r = 0;
+    if (o != 0 && fn_8012E80C() != 0 && o->v34() != 0)
+        r = 1;
+    return r;
+}
