@@ -8,3 +8,16 @@ extern void dtor_80247A44(void *, int);
 extern void dtor_800BFCF8(void *, int);
 extern void dtor_8004B6C8(void *, int);
 extern void __dl__FPv(void *);
+
+void *dtor_800BFC8C(void *self, int flag)
+{
+    if (self != 0) {
+        dtor_80247A44((char *)self + 0x9c, -1);
+        dtor_800BFCF8((char *)self + 0x58, -1);
+        dtor_8004B6C8(self, 0);
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
