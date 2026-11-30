@@ -36,7 +36,7 @@ void fn_8014CBC0(char *self, unsigned char v)
 
 void fn_8014CBC8(char *self, int add)
 {
-    int v = *(char *)(self + 4) + add;
+    int v = add + *(char *)(self + 4);
 
     if (v < 0)
         v = 0;
