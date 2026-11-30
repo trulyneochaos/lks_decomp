@@ -10,3 +10,9 @@ int fn_801BE3E4(void)
 {
     return 0x1a0;
 }
+
+int fn_801BE3EC(void)
+{
+    return 0x35ea0;
+}
+
