@@ -30,6 +30,11 @@ void fn_801146F4(int *self, int v)
     }
 }
 
+int fn_8011471C(int *self)
+{
+    return (*(unsigned int *)((char *)self + 0x57c) >> 2) & 1;
+}
+
 void fn_80114728(void* p, int b)
 {
     unsigned int* w = (unsigned int*)((char*)p + 0x57c);
