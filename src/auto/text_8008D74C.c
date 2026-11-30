@@ -13,27 +13,37 @@ void fn_8008D74C(unsigned int bit, int set, unsigned int *arr)
     }
 }
 
-void fn_8008D78C(unsigned int id, int set, unsigned short *tbl) {
-    unsigned short mask = (unsigned short)(1 << (id & 0xf));
-    unsigned int idx = id >> 4;
+void fn_8008D78C(unsigned int bit, int set, unsigned short *arr)
+{
+    unsigned int mask = 1 << (bit & 0xf);
+    unsigned int n = bit >> 4;
+    unsigned int v;
 
-    if (set) {
-        tbl[idx] |= mask;
+    if (set != 0) {
+        v = arr[n];
+        v |= mask;
+        arr[n] = v;
     } else {
-        tbl[idx] &= ~mask;
+        v = arr[n];
+        v &= ~mask;
+        arr[n] = v;
     }
 }
 
 void fn_8008D7CC(int idx, int set, unsigned char *p)
 {
-    int bit = 1 << (idx % 8);
-    int i = idx / 8;
-
-    if (set != 0) {
-        p[i] |= bit;
-    } else {
-        p[i] &= ~bit;
-    }
+  unsigned char *new_var;
+  int i = idx / 8;
+  int bit = 1 << (idx % 8);
+  if (set != 0)
+  {
+    new_var = &p[i];
+    p[i] = (*new_var) | bit;
+  }
+  else
+  {
+    p[i] = p[i] & (~bit);
+  }
 }
 
 int fn_8008D818(unsigned int bit, unsigned int *arr) {
