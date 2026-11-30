@@ -38,10 +38,11 @@ int fn_8014E350(unsigned char *self)
 #pragma global_optimizer off
 void fn_8014E360(unsigned char *self, int index)
 {
-    if (index >= 0 && index < 2) {
-        *(unsigned char *)(*(unsigned char **)(self + 0xe8) + 0x195 + index) = 0;
-        return;
-    }
+  if ((index < 0) || (index >= 2))
+  {
     OSReport(lbl_804677E0 + 0x25, lbl_804A2058, index);
+    return;
+  }
+  *((unsigned char *) (((0, (*((unsigned char **) (self + 0xe8))) + 0x195)) + index)) = 0;
 }
 #pragma global_optimizer reset
