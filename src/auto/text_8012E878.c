@@ -5,3 +5,9 @@ void fn_8012E878(unsigned char *self, unsigned int value)
 {
     *(unsigned int *)(self + 0x168) = value;
 }
+
+int fn_8012E888(unsigned char *p)
+{
+    return *(int *)(p + 0x160);
+}
+
