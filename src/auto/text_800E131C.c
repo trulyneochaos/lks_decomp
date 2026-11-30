@@ -46,8 +46,20 @@ public:
     virtual void v39();
     virtual void v40();
     virtual void v41();
+    char pad[0x1ac];
+    int field;
 };
 
 extern "C" void fn_8007A360(void);
 extern "C" int fn_802395D8(void *);
 extern "C" void fn_8023963C(void *);
+
+extern "C" void fn_800E131C(Object800E131C *self)
+{
+    fn_8007A360();
+    self->v41();
+    if (fn_802395D8((char *)self + 0x1b0) != 0) {
+        fn_8023963C((char *)self + 0x1b0);
+        self->v28(1);
+    }
+}
