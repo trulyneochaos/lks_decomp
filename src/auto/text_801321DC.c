@@ -27,10 +27,10 @@ void *fn_801321E8(Unk801321DC *p, unsigned short idx, unsigned int sub)
 {
     Unk801321DC_Entry *e;
 
-    if (idx < p->hdr->count) {
-        e = (Unk801321DC_Entry *)p->arr[idx];
+    if (idx >= p->hdr->count) {
+        e = 0;
     } else {
-        return 0;
+        e = (Unk801321DC_Entry *)p->arr[idx];
     }
     if (e == 0) {
         return 0;
