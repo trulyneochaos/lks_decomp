@@ -28,6 +28,43 @@ void fn_80454204(int a, char *b)
     }
 }
 
+char *fn_8045422C(char *p, int a)
+{
+    p[0x6c] = 0;
+    *(char **)p = lbl_804D6860;
+    *(int *)(p + 0x14) = 0;
+    *(int *)(p + 0x18) = 0;
+    p[0x6d] = 0;
+    p[0x6e] = 0;
+    p[4] = 0;
+    *(int *)(p + 0x68) = 2;
+    *(int *)(p + 0xc) = 0;
+    *(int *)(p + 0x10) = 0;
+    *(int *)(p + 8) = 0;
+    *(int *)(p + 0x1c) = 0;
+    p[0x24] = 0;
+    *(int *)(p + 0x20) = 0;
+    *(char **)(p + 0x64) = p;
+    if (fn_803A7F90(a, p + 0x28) != 0) {
+        *(int *)(p + 0x14) = *(int *)(p + 0x5c);
+        fn_80454134(p + 0x14, 0, 0);
+        p[0x6d] = 1;
+        p[0x6e] = 1;
+        p[4] = 1;
+    }
+    return p;
+}
+
+extern void fn_803A82A4(char *);
+extern unsigned int fn_803AC988(char *, void (*)(int, char *));
+void fn_80454490(char *p)
+{
+    if (p[0x6e] != 0 && p[4] != 0) {
+        fn_803A82A4(p + 0x28);
+        p[4] = 0;
+    }
+}
+
 void fn_80454718(char *obj)
 {
     fn_80454134(obj + 0x14);
@@ -36,6 +73,18 @@ void fn_80454718(char *obj)
 void fn_80454720(char *p)
 {
     fn_803ACCEC(p + 0x28);
+}
+
+unsigned int fn_80454728(char *p, int a, int b)
+{
+    unsigned int r;
+    *(int *)(p + 0x1c) = a;
+    *(int *)(p + 0x20) = b;
+    r = fn_803AC988(p + 0x28, fn_80454204);
+    if (r != 0) {
+        p[0x24] = 1;
+    }
+    return (-r | r) >> 31;
 }
 
 int fn_80454784(void)
