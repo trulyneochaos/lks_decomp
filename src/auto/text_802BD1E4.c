@@ -5,3 +5,5 @@ unsigned char fn_802BD1E4(char *p) { return *(unsigned char *)(p + 0x568); }
 
 void fn_802BD1F4(char *p, float f) { *(float *)(p + 0x56c) = f; }
 
+float fn_802BD1FC(char *p) { return *(float *)(p + 0x56c); }
+
