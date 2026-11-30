@@ -20,3 +20,10 @@ extern S *lbl_80557B38;
 extern float lbl_8055D358;
 extern "C" void *fn_80186BE4();
 extern "C" V *fn_801870AC(void *, int);
+
+extern "C" void fn_802B3144(float *p)
+{
+    V *o = fn_801870AC(fn_80186BE4(), lbl_80557B38->s);
+    o->v10(p);
+    p[1] = p[1] + lbl_8055D358;
+}
