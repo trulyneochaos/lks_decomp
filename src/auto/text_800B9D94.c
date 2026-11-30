@@ -9,16 +9,16 @@ typedef struct {
 
 void *fn_800ED600(void);
 int fn_800F1D5C(void *table, int *v);
-int fn_800B9D94(int unused, int *b)
+int fn_800B9D94(int unused, Unk800B9D94 b)
 {
     void *r = fn_800ED600();
-    int local[3];
+    Unk800B9D94 local;
 
     if (r != 0) {
-        local[0] = b[0];
-        local[1] = b[1];
-        local[2] = b[2];
-        return fn_800F1D5C(r, local);
+        local.unk0 = b.unk0;
+        local.unk4 = b.unk4;
+        local.unk8 = b.unk8;
+        return fn_800F1D5C(r, &local.unk0);
     }
     return 0;
 }
