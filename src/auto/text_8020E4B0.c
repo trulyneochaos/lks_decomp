@@ -3,10 +3,10 @@ int fn_8020E4B0(char *a, char *b);
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_8020E4B0(char *a, char *b) {
-    unsigned int x = *(unsigned int *)(a + 0x1c);
     unsigned int y = *(unsigned int *)(b + 0x1c);
+    unsigned int x = *(unsigned int *)(a + 0x1c);
     if (x < y) return -1;
-    return x == y ? 0 : 1;
+    return (x << __cntlzw(x ^ y)) >> 31;
 }
 
 void fn_8020E4DC(unsigned short *p) {
