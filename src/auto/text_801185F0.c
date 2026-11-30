@@ -43,20 +43,12 @@ public:
 };
 
 #pragma optimize_for_size on
-class C801185F0Init {
-public:
-    C801185F0Init(char *self)
-    {
-        fn_80110534(self);
-        *(void **)self = lbl_8049CC68;
-        *(void **)(self + 0xc) = lbl_8049CC68 + 0x134;
-        ((C801185F0 *)self)->v1D8();
-        *(char *)(self + 0x732) = 2;
-    }
-};
-
 extern "C" void *fn_801185F0(C801185F0 *self)
 {
-    C801185F0Init init((char *)self);
+    fn_80110534(self);
+    *(void **)self = lbl_8049CC68;
+    *(void **)((char *)self + 0xc) = lbl_8049CC68 + 0x134;
+    self->v1D8();
+    *(char *)((char *)self + 0x732) = 2;
     return self;
 }
