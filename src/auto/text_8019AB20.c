@@ -8,7 +8,6 @@ extern const float lbl_8055B4D0;
 void fn_8019AB20(unsigned char *self)
 {
     char *q;
-    float f;
 
     *(int *)(self + 0x10) = 2;
     self[0x90] = 0;
@@ -21,7 +20,6 @@ void fn_8019AB20(unsigned char *self)
         q = fn_80099334();
         q[0x10] = 0;
     }
-    f = lbl_8055B4D0;
     *(int *)(self + 0x84) = 0;
-    *(float *)(self + 0x8c) = f;
+    *(float *)(self + 0x8c) = lbl_8055B4D0;
 }
