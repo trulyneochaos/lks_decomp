@@ -71,7 +71,6 @@ void fn_80454490(char *p)
 
 extern int fn_803A8570();
 extern int fn_803A8488();
-extern void fn_80454080();
 int fn_8045465C(char *p, int x, unsigned int size)
 {
     unsigned int b = *(unsigned int *)(p + 0x18);
@@ -82,10 +81,10 @@ int fn_8045465C(char *p, int x, unsigned int size)
     return fn_803A8570(p + 0x28, x, size, b, *(int *)(p + 0x68), a);
 }
 
-int fn_80454698(char *p, int x, int size, int c, int d)
+int fn_80454698(char *p, int x, unsigned int size, int c, int d)
 {
-    int b = *(int *)(p + 0x18);
-    int a = *(int *)(p + 0x14);
+    unsigned int b = *(unsigned int *)(p + 0x18);
+    unsigned int a = *(unsigned int *)(p + 0x14);
     *(int *)(p + 0xc) = c;
     *(int *)(p + 0x10) = d;
     p[0x6c] = 1;
