@@ -2,3 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_8004C308(char *p) { *(unsigned *)(p + 0x348) |= 0xf00000; }
+
+void fn_8004C318(char *p) { *(unsigned int *)(p + 0x348) &= 0xff0fffff; }
+
