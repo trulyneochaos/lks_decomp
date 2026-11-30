@@ -33,3 +33,12 @@ void fn_8015819C(char *self)
     fn_80279E34(p);
 }
 
+int *fn_801581B0(char *self)
+{
+    int *p = (int *)(self + 0x8c);
+
+    if (*p == 0)
+        return p;
+    return 0;
+}
+
