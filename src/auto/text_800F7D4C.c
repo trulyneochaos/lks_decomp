@@ -18,3 +18,8 @@ void fn_800F7D54(unsigned char *self, unsigned char v)
     self[0x13f8] = v;
 }
 
+unsigned char fn_800F7D5C(unsigned char *self)
+{
+    return self[0x13fa];
+}
+
