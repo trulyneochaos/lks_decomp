@@ -3,3 +3,10 @@
 
 extern int fn_8008D868(unsigned int index, char *object);
 extern void fn_8008D7CC(unsigned int index, int flag, char *object);
+
+char *fn_8005FBF8(char *base, unsigned int i)
+{
+    if (i >= 0x144)
+        return 0;
+    return base + i * 0x1c4;
+}
