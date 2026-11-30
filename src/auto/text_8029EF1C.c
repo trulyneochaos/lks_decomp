@@ -13,6 +13,14 @@ int fn_8029EF28(int* p) {
     return p[3];
 }
 
+int fn_8029EF30(char *p, unsigned int i)
+{
+    if (i > 1) {
+        return 0;
+    }
+    return *(int *)(p + i * 4 + 0x6c);
+}
+
 void fn_8029EF50(void *object, unsigned int value)
 {
     *(unsigned int *)((unsigned char *)object + 0xC) = value;
@@ -20,5 +28,10 @@ void fn_8029EF50(void *object, unsigned int value)
 
 void fn_8029EF58(unsigned int *object, unsigned int value) {
     object[4] = value;
+}
+
+void fn_8029EF60(char *p, int v)
+{
+    *(int *)(p + 0x68) = v;
 }
 
