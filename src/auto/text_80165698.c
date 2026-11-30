@@ -9,3 +9,8 @@ typedef struct {
     unsigned int f15 : 2;
     unsigned int f17 : 15;
 } S_80165698;
+
+void fn_80165698(S_80165698 *p, unsigned int v)
+{
+    p->f13 = v;
+}
