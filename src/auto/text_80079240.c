@@ -7,4 +7,3 @@ int fn_80079254(char *p) {
     return *(char *)(p + 0x190) == 0;
 }
 
-extern float lbl_80558A30;
