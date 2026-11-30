@@ -5,5 +5,5 @@
 
 extern const char lbl_80484138[];
 extern void OSReport(const char *, ...);
-extern void fn_802C40CC(unsigned int);
+extern int fn_802C40CC(unsigned int);
 extern void fn_80279E34(void *, int);
