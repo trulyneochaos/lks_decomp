@@ -18,3 +18,11 @@ void fn_8006CB60(void *self, float x, float y, float z)
     p[1] = y;
     p[2] = z;
 }
+
+void fn_8006CB70(void *self, float x, float y, float z)
+{
+    *(float *)((char *)self + 0x84) = x;
+    *(float *)((char *)self + 0x88) = y;
+    *(float *)((char *)self + 0x8c) = z;
+}
+
