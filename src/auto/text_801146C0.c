@@ -18,6 +18,18 @@ int fn_801146E8(int *self)
     return (*(unsigned int *)((char *)self + 0x57c) >> 4) & 1;
 }
 
+void fn_801146F4(int *self, int v)
+{
+    unsigned int *f = (unsigned int *)((char *)self + 0x57c);
+
+    if (v != 0) {
+        *f |= 0x4;
+    }
+    else {
+        *f &= ~0x4;
+    }
+}
+
 void fn_80114728(void* p, int b)
 {
     unsigned int* w = (unsigned int*)((char*)p + 0x57c);
