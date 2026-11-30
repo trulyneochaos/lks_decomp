@@ -5,6 +5,8 @@ void fn_8033FF80(int* p, int v) {
     p[1] = v;
 }
 
+void fn_8033FF88(void) {}
+
 void fn_8033FF8C(void)
 {
 }
