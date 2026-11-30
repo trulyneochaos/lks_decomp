@@ -48,10 +48,38 @@ void fn_80444390(unsigned int *out, const short *in)
     *out = color.word;
 }
 
+void fn_80444888(unsigned char *out, char *p, unsigned int i)
+{
+    unsigned char *s;
+    i = i >> 1;
+    s = (unsigned char *)(p + i * 4);
+    out[0] = s[0xd8];
+    out[1] = s[0xd9];
+    out[2] = s[0xda];
+    out[3] = s[0xdb];
+}
+
+void fn_804448BC(char *p, unsigned int i, unsigned char *c)
+{
+    unsigned char t[4];
+    t[0] = c[0];
+    t[1] = c[1];
+    t[2] = c[2];
+    t[3] = c[3];
+    fn_80444904(p, i >> 1, t);
+}
+
 unsigned char fn_80444930(char *p, unsigned int i)
 {
     return *(unsigned char *)(p + (i >> 1 & 0x7ffffffc) + (i & 3) + 0xd8);
 }
+
+#pragma cplusplus on
+extern "C" void fn_804453F4(VObj *o, int a, int b)
+{
+    o->v26(a, b, fn_803D0A48(a));
+}
+#pragma cplusplus reset
 
 void *fn_80445524(void *self, int deleting)
 {
