@@ -23,18 +23,17 @@ unsigned short fn_80117FC8(char *p)
     return 0xffff;
 }
 
+#pragma optimize_for_size on
 int fn_80117FE8(char *p, unsigned int x)
 {
     int n = *(short *)(p + 0x726);
     int found = 0;
+    int i;
 
-    if (n > 0) {
-        do {
-            if (x == *(unsigned short *)(p + 0x71e)) found = 1;
-            p += 2;
-            n--;
-        } while (n != 0);
+    for (i = 0; i < n; i++) {
+        if (x == *(unsigned short *)(p + 0x71e)) found = 1;
+        p += 2;
     }
     return found;
 }
-
+#pragma optimize_for_size reset
