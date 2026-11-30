@@ -13,6 +13,11 @@ void fn_802B1D40(unsigned char *p)
     }
 }
 
+int fn_802B1D58(unsigned char *p)
+{
+    return (unsigned short)(*(short *)(p + 0x1c) - 1) <= 1;
+}
+
 void fn_802B1D80(char* self, float* dst) {
     dst[0] = *(float*)(self + 0x148);
     dst[1] = *(float*)(self + 0x158);
