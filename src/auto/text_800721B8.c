@@ -27,3 +27,8 @@ unsigned short fn_800721E4(char* self)
     return *(unsigned short*)(self + 0xb4);
 }
 
+int fn_800721EC(char* self)
+{
+    return *(short*)(self + 0xc6);
+}
+
