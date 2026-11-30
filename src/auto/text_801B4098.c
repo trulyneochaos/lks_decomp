@@ -5,3 +5,9 @@ void fn_801B4098(char *p)
 {
     *(int *)(p + 0x14) = 4;
 }
+
+void fn_801B40CC(char* p)
+{
+    *(char*)(p + 0x18) = 1;
+}
+
