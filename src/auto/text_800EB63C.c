@@ -124,6 +124,9 @@ int fn_800EB6F0(void)
     return 0x0;
 }
 
+void fn_800EB6F8(void) {
+}
+
 int fn_800EB6FC(void)
 {
     return 0x0;
