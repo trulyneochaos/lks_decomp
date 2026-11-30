@@ -3,7 +3,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
-class VObj { public: virtual int v0(); virtual int v1(); virtual int v2(); };
+class VObj { public: virtual int v0(); virtual int v1(); virtual short v2(); };
 struct Self { char pad[0x10]; VObj *o; };
 extern "C" void *fn_801336B4(void *, void *);
 extern "C" void fn_80139FFC(void *, int, int);
@@ -13,6 +13,7 @@ extern "C" int fn_8013D780(Self *self, int a, unsigned n)
     int tmp = a;
     if (n != 1) return -1;
     int r = fn_801336B4(self, &tmp) != 0;
-    fn_80139FFC(self, self->o->v2(), r);
+    short s = self->o->v2();
+    fn_80139FFC(self, s, r);
     return 0;
 }
