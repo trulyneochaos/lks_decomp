@@ -3,6 +3,8 @@
 
 extern void fn_802E672C(void* self, void* arg, void* context);
 extern void fn_802E7730(void* self, void* arg, void* context);
+unsigned char fn_802E8044(char *p) { return *(unsigned char *)(p + 0x3b); }
+
 void fn_802E8054(void) {}
 
 void fn_802E8058(void* self, void* arg, void* context) {
