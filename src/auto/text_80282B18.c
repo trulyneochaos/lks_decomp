@@ -5,6 +5,39 @@ extern char lbl_8047BA5C[];
 extern void fn_8045BE3C(char *, int, char *, ...);
 extern void fn_804557C4(char *, int, int);
 
+void fn_80282B18(char *p, int v, int idx)
+{
+    switch (idx) {
+    case 1:
+        v += *(int *)(p + 0x18);
+        break;
+    case 0:
+        v += *(int *)(p + 0x170);
+        break;
+    case 2:
+        v = *(int *)(p + 0x170) + *(int *)(p + 0x174) - v;
+        break;
+    default:
+        fn_8045BE3C(lbl_8047BA5C, 0x1b6, lbl_8047BA5C + 0x253);
+        return;
+    }
+
+    if (v < *(int *)(p + 0x170)) {
+        v = *(int *)(p + 0x170);
+    } else if (v > *(int *)(p + 0x170) + *(int *)(p + 0x174)) {
+        v = *(int *)(p + 0x170) + *(int *)(p + 0x174);
+    }
+    fn_804557C4(p, v, 0);
+}
+
+typedef struct Unk80282B18 {
+    unsigned char pad_00[0x18];
+    int unk_18;
+    unsigned char pad_1C[0x170 - 0x1C];
+    int unk_170;
+    int unk_174;
+} Unk80282B18;
+
 int fn_80282BB0(void)
 {
     return 0x20;
