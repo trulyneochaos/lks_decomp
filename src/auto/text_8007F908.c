@@ -9,3 +9,15 @@ public:
 };
 extern "C" int fn_8007C0BC(V *);
 extern "C" int fn_8008507C();
+
+extern "C" int fn_8007F908(V *o) {
+    int r;
+    if (fn_8007C0BC(o) == 0) {
+        r = 0;
+    } else if (o->v10() == 0) {
+        r = 0;
+    } else {
+        r = fn_8008507C();
+    }
+    return r;
+}
