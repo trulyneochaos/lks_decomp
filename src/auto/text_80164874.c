@@ -17,3 +17,9 @@ struct Ent {
     char pad[0x10]; VObj *o10; int pad14; int arr[1];
 };
 extern "C" int fn_801663AC(void);
+
+extern "C" int fn_80164874(Ent *p, int i) {
+    if (fn_801663AC() == 0) return 0;
+    p->o10->v6(p->arr[i]);
+    return 1;
+}
