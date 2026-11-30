@@ -43,3 +43,13 @@ extern "C" int fn_800EC8DC(int* p) {
     return r;
 }
 
+extern "C" void fn_800EC8F4(CObj* o, float* out) {
+    if (o->child != 0) {
+        o->child->v4(out);
+        return;
+    }
+    out[0] = lbl_80559F84;
+    out[1] = lbl_80559F84;
+    out[2] = lbl_80559F84;
+}
+
