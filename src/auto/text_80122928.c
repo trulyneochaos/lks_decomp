@@ -3,6 +3,8 @@
 
 void* fn_80122928(void* p) { return *(void**)((char*)p + 0x164); }
 
+void fn_80122930(void* p) { *(unsigned char*)((char*)p + 0x161) = 1; }
+
 void fn_80122974(char *p) {
     *(unsigned short *)(p + 0x16c) &= 0xfffc;
 }
