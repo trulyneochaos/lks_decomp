@@ -5,3 +5,9 @@ int fn_801A1134(char *self)
 {
     return *(int *)(self + 0xbd8);
 }
+
+void fn_801A113C(char *self, unsigned int v)
+{
+    *(unsigned int *)(self + 0x10) |= v;
+}
+
