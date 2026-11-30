@@ -39,3 +39,8 @@ void fn_80115AF0(Unk8004B4C4 *self)
     *(unsigned char *)((char *)self + 0x35c) = 1;
 }
 
+void fn_80115AFC(Unk8004B4C4 *self)
+{
+    *(unsigned char *)((char *)self + 0x35c) = 0;
+}
+
