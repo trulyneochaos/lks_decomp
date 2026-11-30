@@ -3,31 +3,34 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_8031F00C(char *self, int code, int flag);
-int fn_8031F1A4(char *self, int code, unsigned *out);
+int fn_8031F00C(int self, int msg, int value);
+int fn_8031F1A4(int self, int msg, unsigned int *out);
 
-int fn_8031F4A0(char *self, int code, int flag)
+int fn_8031F4A0(int self, int msg, int value, int cls)
 {
-    if (code != 0x10001) {
-        return fn_8031F00C(self, code, flag);
+    int base = 0x10000;
+
+    if (msg != base + 1) {
+        return fn_8031F00C(self, msg, value);
     }
-    if (flag == 0) {
-        *(unsigned *)(self + 0xcc) &= ~0x60;
+    if (value != 0) {
+        *(unsigned int *)(self + 0xcc) |= 0x60;
     } else {
-        *(unsigned *)(self + 0xcc) |= 0x60;
+        *(unsigned int *)(self + 0xcc) &= ~0x60;
     }
     return 1;
 }
 
-int fn_8031F4E8(char *self, int code, unsigned *out)
+int fn_8031F4E8(int self, int msg, unsigned int *out, int cls)
 {
     if (out == 0) {
         return 0;
     }
-    if (code != 0x10001) {
-        return fn_8031F1A4(self, code, out);
+    switch (msg) {
+    case 0x10001:
+        *out = (*(unsigned int *)(self + 0xcc) & 0x60) != 0;
+        return 1;
     }
-    *out = (*(unsigned *)(self + 0xcc) & 0x60) != 0;
-    return 1;
+    return fn_8031F1A4(self, msg, out);
 }
 
