@@ -6,3 +6,13 @@ void fn_8033E1E0(float *p, float s)
     p[0] *= s;
     p[1] *= s;
 }
+
+void fn_8033E1FC(float *p, float *q)
+{
+    float x = p[0] + q[0];
+    float y = p[1] + q[1];
+
+    p[0] = x;
+    p[1] = y;
+}
+
