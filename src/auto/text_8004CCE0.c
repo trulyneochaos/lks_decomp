@@ -2,4 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_8004BDB4(void *p);
+void fn_8004CCE0(float *p, float a, float b, float c) { p[0] = a; p[1] = b; p[2] = c; }
+
 void fn_8004CCF0(char *p) { fn_8004BDB4(p + 0x38c); }
