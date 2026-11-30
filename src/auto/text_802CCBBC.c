@@ -15,3 +15,15 @@ void fn_802CCBBC(void *p)
     *(void **)c = lbl_804ACB60;
     *(int *)(c + 0xc) = 0;
 }
+
+void fn_802CCBDC(float *out, char *p)
+{
+    if (*(int *)(p + 0xc) != 0) {
+        fn_8010CE20(out, *(unsigned char **)(p + 0xc));
+        return;
+    }
+    out[0] = lbl_8055DAE8;
+    out[1] = lbl_8055DAEC;
+    out[2] = lbl_8055DAF0;
+}
+
