@@ -10,6 +10,21 @@ void fn_80330140(unsigned char *p, unsigned int v)
     p[4] = v;
 }
 
+void fn_80330168(void *self, unsigned int a, unsigned int mask)
+{
+    unsigned char *p = (unsigned char *)self;
+    unsigned int w;
+
+    w = ((unsigned int)p[1] << 24) | ((unsigned int)p[2] << 16) |
+        ((unsigned int)p[3] << 8) | (unsigned int)p[4];
+    p[0] = 0x61;
+    w = (a & mask) | (w & ~mask);
+    p[4] = (unsigned char)w;
+    p[1] = (unsigned char)(w >> 24);
+    p[2] = (unsigned char)(w >> 16);
+    p[3] = (unsigned char)(w >> 8);
+}
+
 void fn_803301C0(void *self, unsigned char a, unsigned int v)
 {
     unsigned char *p = (unsigned char *)self;
@@ -20,5 +35,20 @@ void fn_803301C0(void *self, unsigned char a, unsigned int v)
     p[3] = (unsigned char)(v >> 16);
     p[4] = (unsigned char)(v >> 8);
     p[5] = (unsigned char)v;
+}
+
+void fn_803301EC(void *self, unsigned int a, unsigned int v)
+{
+    unsigned char *p = (unsigned char *)self;
+
+    p[0] = 0x10;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = (unsigned char)(a >> 8);
+    p[4] = (unsigned char)a;
+    p[5] = (unsigned char)(v >> 24);
+    p[6] = (unsigned char)(v >> 16);
+    p[7] = (unsigned char)(v >> 8);
+    p[8] = (unsigned char)v;
 }
 
