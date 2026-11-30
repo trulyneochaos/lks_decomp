@@ -14,3 +14,13 @@ public:
     int pad[0x6f - 2];
     char data[1];
 };
+
+extern "C" Obj800E118C *fn_800E118C(Obj800E118C *p)
+{
+    fn_8007A0A8(p);
+    *(void **)p = lbl_8049B7F0;
+    fn_803C5434((int *)p + 0x6f, (void *)fn_801547F0, (void *)dtor_801547FC, 0x24, 2);
+    fn_8023C920((int *)p + 0x83);
+    p->v1();
+    return p;
+}
