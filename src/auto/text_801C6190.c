@@ -50,6 +50,7 @@ int fn_801C6254(char *p, unsigned int i)
     return *(int *)(p + i * 4 + 0x584);
 }
 
+#pragma optimize_for_size on
 void fn_801C6274(char *p)
 {
     int i;
@@ -60,4 +61,4 @@ void fn_801C6274(char *p)
         *(char *)(p + i * 0x30 + 0x488) = 0;
     }
 }
-
+#pragma optimize_for_size reset
