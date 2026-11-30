@@ -15,3 +15,10 @@ struct P { int a; int b; };
 extern "C" int fn_800BC1AC(O *, int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_800BC1C0(O *self, P *p) {
+    if (self->v6() == 0x7e && fn_800BC1AC(self, p->a) != 0) {
+        p->b = p->b + 1;
+    }
+    return 0;
+}
