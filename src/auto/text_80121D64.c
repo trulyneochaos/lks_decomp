@@ -8,5 +8,7 @@ void fn_80121D7C(char *self, int v)
     *(int *)(self + 0x37c) = v;
 }
 
+int fn_80121D84(int a) { return *(char *)(a + 0x384); }
+
 void fn_80121D90(int a, char b) { *(char *)(a + 0x384) = b; }
 
