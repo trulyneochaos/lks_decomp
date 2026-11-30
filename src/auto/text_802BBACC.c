@@ -4,7 +4,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
+    virtual int v3();
     virtual int v4();
     virtual void v5();
     virtual void v6();
@@ -14,3 +14,9 @@ public:
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_802BBACC(Obj *o, int *a) {
+    if (o != 0 && o->v4() == 1000) {
+        o->v8(a[0]);
+    }
+}
