@@ -4,7 +4,7 @@ extern char lbl_804C82E8[];
 
 typedef struct {
     char pad[0x20];
-    void (*fn)(void);
+    int (*fn)(void);
 } Vt803CA170;
 
 void fn_803CA170(void)
