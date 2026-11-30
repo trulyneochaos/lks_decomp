@@ -9,4 +9,8 @@ public:
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
     virtual void v40(); virtual void v44(); virtual float v48();
 };
-struct Unk8011339C { char pad[0x2d0]; float f2d0; };
+class CObj : public VObj {
+public:
+    char pad[0x2cc];
+    float f2d0;
+};
