@@ -4,13 +4,11 @@
 extern char *strcpy(char *, const char *);
 #pragma global_optimizer off
 void fn_80150DF0(char *obj, int i, const char *s) {
-    if (i < 0) return;
-    if (i <= 2) {
-        strcpy(obj + i * 0x20 + 0x8c, s);
+    if (i < 0 || i > 2) {
         return;
     }
+    strcpy(obj + i * 0x20 + 0x8c, s);
 }
-#pragma global_optimizer off
 char *fn_80150E1C(char *obj, int i) {
     if (i < 0 || i > 2) {
         return 0;
