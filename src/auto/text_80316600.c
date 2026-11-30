@@ -9,3 +9,12 @@ void fn_80316600(char* self, void* a2)
         return;
     fn_80316828(self, count, *(unsigned int*)(self + 0x10), *(void**)(self + 4), a2, 1);
 }
+
+void fn_80316628(char* self, void* a2)
+{
+    int count = *(int*)(self + 0x20);
+    if (count == 0)
+        return;
+    fn_80316828(self, count, *(unsigned int*)(self + 0x14), *(void**)(self + 8), a2, 0);
+}
+
