@@ -2307,6 +2307,26 @@ void fn_803B5AD8(int* p)
     OSRestoreInterrupts(enabled);
 }
 
+void fn_803B5CD4(int* p, int idx)
+{
+    int enabled = OSDisableInterrupts();
+    int* head;
+
+    fn_803B5A54(p);
+    head = (int*)lbl_804F7190[idx];
+    p[0] = (int)head;
+    p[1] = 0;
+    if (head == 0) {
+        lbl_804F7190[idx] = p;
+        lbl_804F7210[idx] = p;
+    } else {
+        ((int*)lbl_804F7190[idx])[1] = (int)p;
+        lbl_804F7190[idx] = p;
+    }
+    p[3] = idx;
+    OSRestoreInterrupts(enabled);
+}
+
 void fn_803B5E84(void) {
     lbl_805580C0 = 0;
     lbl_805580BC = 0;
@@ -2869,9 +2889,10 @@ void fn_803C1954(char *a, int *b)
     *(int *)(a + 0xc) = *b;
 }
 
-void fn_803C2190(unsigned int *p, unsigned int a, unsigned int b)
+void fn_803C2190(Bf2190 *p, unsigned int a, unsigned int b)
 {
-    *p = (*p & ~0xF) | (a & 3) | ((b & 3) << 2);
+    p->a = a;
+    p->b = b;
 }
 
 void fn_803C21A4(void* p, int v) {
