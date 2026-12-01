@@ -1253,6 +1253,10 @@ void __OSInitSystemCall(void)
     ICInvalidateRange(vector, 0x100);
 }
 
+void fn_803A1C84(void)
+{
+}
+
 void OSInitThreadQueue(unsigned int* p)
 {
     p[1] = 0;
