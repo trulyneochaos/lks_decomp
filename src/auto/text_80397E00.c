@@ -1,5 +1,11 @@
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
+typedef struct {
+    float m[3][4];
+} Mtx;
+
+extern float lbl_8055EF44;
+
 typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
 struct OSShutdownFunctionInfo {
     int (*func)(int, unsigned int);
@@ -1565,6 +1571,15 @@ int fn_803A4C34(int param_1, void* param_2)
         return -42;
     }
     lbl_80557E34 = 1;
+    return 0;
+}
+
+int fn_803A4E7C(int value, void* out)
+{
+    if (out != 0) {
+        *(int*)out = value;
+    }
+    lbl_80557E34 = 0;
     return 0;
 }
 
