@@ -2952,6 +2952,31 @@ void fn_803BC5F4(const char *fmt, ...)
 {
 }
 
+void fn_803BCE44(QNode* n) {
+    n->unk_8 = 0;
+    n->state = 3;
+    if (lbl_805581E0 == n) {
+        lbl_805581E0 = n->next;
+        if (n->next != 0) {
+            n->next->prev = 0;
+        } else {
+            lbl_805581E4 = 0;
+            lbl_805581DC = 0;
+            lbl_805581E0 = 0;
+        }
+        return;
+    }
+    if (lbl_805581DC == n) {
+        lbl_805581DC = n->prev;
+        n->prev->next = 0;
+        lbl_805581E4 = lbl_805581E0;
+        return;
+    }
+    lbl_805581E4 = n->next;
+    n->prev->next = n->next;
+    n->next->prev = n->prev;
+}
+
 extern unsigned char lbl_80558211;
 unsigned char fn_803BE7F8(void)
 {
@@ -3005,8 +3030,6 @@ void fn_803C010C(short param_1, unsigned short param_2)
 }
 
 extern int lbl_805581D4, lbl_805581D0;
-void fn_803BCDA8(void *);
-void fn_803BCC1C(void *);
 void fn_803C011C(unsigned short v)
 {
     *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
