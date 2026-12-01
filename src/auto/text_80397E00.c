@@ -1811,7 +1811,7 @@ void fn_803A6E10(float (*m)[4], float x, float y, float z)
     m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 1.0f; m[2][3] = z;
 }
 
-void fn_803A6E44(float (*dst)[4], const float (*src)[4], float x, float y, float z)
+void fn_803A6E44(const float (*src)[4], float (*dst)[4], float x, float y, float z)
 {
     dst[0][0] = src[0][0];
     dst[0][1] = src[0][1];
@@ -1829,9 +1829,11 @@ void fn_803A6E44(float (*dst)[4], const float (*src)[4], float x, float y, float
 
 void fn_803A6E90(float (*m)[4], float x, float y, float z)
 {
-    m[0][0] = x;    m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
-    m[1][0] = 0.0f; m[1][1] = y;    m[1][2] = 0.0f; m[1][3] = 0.0f;
-    m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = z;    m[2][3] = 0.0f;
+    float zero = lbl_8055EF44;
+
+    m[0][0] = x;    m[0][1] = zero; m[0][2] = zero; m[0][3] = zero;
+    m[1][0] = zero; m[1][1] = y;    m[1][2] = zero; m[1][3] = zero;
+    m[2][0] = zero; m[2][1] = zero; m[2][2] = z;    m[2][3] = zero;
 }
 
 float fn_803A7628(const float* v)
@@ -2021,6 +2023,24 @@ int fn_803AD2B4(void)
         if (WaitingQueue_804F6BB0[i].head != (DVDCommandBlock*)&WaitingQueue_804F6BB0[i]) {
             OSRestoreInterrupts(enabled);
             return 1;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return 0;
+}
+
+DVDCommandBlock* fn_803AD30C(void)
+{
+    int enabled;
+    int i;
+    DVDCommandBlock* cmdBlock;
+
+    enabled = OSDisableInterrupts();
+    for (i = 0; i < 4; i++) {
+        cmdBlock = WaitingQueue_804F6BB0[i].head;
+        if (cmdBlock != (DVDCommandBlock*)&WaitingQueue_804F6BB0[i]) {
+            OSRestoreInterrupts(enabled);
+            return cmdBlock;
         }
     }
     OSRestoreInterrupts(enabled);
