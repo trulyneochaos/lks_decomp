@@ -3590,7 +3590,6 @@ void fn_803C01E4(unsigned short a, unsigned short b, unsigned short c)
 }
 
 extern unsigned int lbl_80558240;
-typedef struct { unsigned short d : 4; unsigned short m3 : 1; unsigned short b : 3; unsigned short a : 3; unsigned short keep : 3; unsigned short m2 : 1; unsigned short m1 : 1; } PE148;
 unsigned int fn_803C0200(unsigned int value)
 {
     unsigned int old = lbl_80558240;
