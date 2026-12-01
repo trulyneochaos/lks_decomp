@@ -4,6 +4,11 @@ typedef struct {
     float m[3][4];
 } Mtx;
 
+extern float lbl_8055EF40;
+extern void (*_ctors[])(void);
+extern void (*_dtors[])(void);
+void fn_803D0C38(void);
+
 extern unsigned int lbl_8055710C;
 extern unsigned int lbl_80557EF4;
 extern unsigned int lbl_80557E94;
@@ -1802,16 +1807,12 @@ extern unsigned int MaxEntryNum_80557E70;
 extern void* FstStringStart_80557E74;
 void __DVDFSInit(void)
 {
-    void* bootInfo = (void*)0x80000000;
-    void* fst;
-
-    BootInfo_80557E7C = bootInfo;
-    fst = *(void**)((char*)bootInfo + 0x38);
-    FstStart_80557E78 = fst;
-    if (fst == 0)
+    BootInfo_80557E7C = (void*)0x80000000;
+    FstStart_80557E78 = *(void**)0x80000038;
+    if (FstStart_80557E78 == 0)
         return;
-    MaxEntryNum_80557E70 = *(unsigned int*)((char*)fst + 8);
-    FstStringStart_80557E74 = (char*)fst + MaxEntryNum_80557E70 * 0xc;
+    MaxEntryNum_80557E70 = *(unsigned int*)((char*)FstStart_80557E78 + 8);
+    FstStringStart_80557E74 = (char*)FstStart_80557E78 + MaxEntryNum_80557E70 * 0xc;
 }
 
 extern void fn_803ACCEC(void);
