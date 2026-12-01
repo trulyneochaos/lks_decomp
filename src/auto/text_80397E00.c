@@ -1358,13 +1358,13 @@ int fn_803A3EC4(void)
 void __OSStartPlayRecord(void)
 {
     if (NANDInit() == 0) {
-        *(volatile int *)&PlayRecordTerminate_80557E18 = 0;
-        *(volatile int *)&PlayRecordGet_80557E10 = 0;
-        *(volatile int *)&PlayRecordState_805570D0 = 0;
-        *(volatile int *)&PlayRecordError_80557E14 = 0;
-        *(volatile int *)&PlayRecordRetry_80557E20 = 0;
-        *(volatile int *)&PlayRecordTerminated_80557E1C = 0;
-        *(volatile int *)&PlayRecordLastError_80557E24 = 0;
+        PlayRecordTerminate_80557E18 = 0;
+        PlayRecordGet_80557E10 = 0;
+        PlayRecordState_805570D0 = 0;
+        PlayRecordError_80557E14 = 0;
+        PlayRecordRetry_80557E20 = 0;
+        PlayRecordTerminated_80557E1C = 0;
+        PlayRecordLastError_80557E24 = 0;
         PlayRecordCallback_803A403C(0, 0);
     }
 }
@@ -1424,6 +1424,12 @@ extern __OSExceptionHandler* OSExceptionTable_80557D20;
 void fn_803ACDC8(void)
 {
     fn_803A3084(__DVDThreadQueue);
+}
+
+long long OSGetTime(void);
+unsigned int fn_803ACDD0(void)
+{
+    return 0x80000000;
 }
 
 extern int lbl_80557EC0;
