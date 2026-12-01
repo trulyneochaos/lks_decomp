@@ -2573,12 +2573,30 @@ void fn_803B7930(int* a, int* b, short* c) {
     *c = 0;
 }
 
-extern unsigned int lbl_80558130[20];
+extern unsigned int lbl_80558130, lbl_80558134, lbl_80558138, lbl_8055813C, lbl_80558140, lbl_80558144, lbl_80558148, lbl_8055814C, lbl_80558150, lbl_80558154, lbl_80558158, lbl_8055815C, lbl_80558160, lbl_80558164, lbl_80558168, lbl_8055816C, lbl_80558170, lbl_80558174, lbl_80558178, lbl_8055817C;
 extern char lbl_804FB3A0[], lbl_80502BA0[], lbl_805043A0[];
 void fn_803B7B14(void)
 {
-    int i;
-    for (i = 0; i < 20; i++) lbl_80558130[i] = 0;
+    lbl_80558130 = 0;
+    lbl_80558134 = 0;
+    lbl_80558138 = 0;
+    lbl_8055813C = 0;
+    lbl_80558140 = 0;
+    lbl_80558144 = 0;
+    lbl_80558148 = 0;
+    lbl_8055814C = 0;
+    lbl_80558150 = 0;
+    lbl_80558154 = 0;
+    lbl_80558158 = 0;
+    lbl_8055815C = 0;
+    lbl_80558160 = 0;
+    lbl_80558164 = 0;
+    lbl_80558168 = 0;
+    lbl_8055816C = 0;
+    lbl_80558170 = 0;
+    lbl_80558174 = 0;
+    lbl_80558178 = 0;
+    lbl_8055817C = 0;
 }
 
 extern unsigned long lbl_80558190;
