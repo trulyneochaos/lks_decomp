@@ -7,7 +7,17 @@ extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
 extern const char* lbl_80557198;
-extern int lbl_805581D8, lbl_805581E4, lbl_805581DC, lbl_805581E0;
+typedef struct QNode QNode;
+struct QNode {
+    int state;
+    unsigned int prio;
+    int unk_8;
+    char pad[0x2C];
+    QNode* next;
+    QNode* prev;
+};
+extern int lbl_805581D8;
+extern QNode *lbl_805581E4, *lbl_805581DC, *lbl_805581E0;
 void fn_803BC644(short, void*);
 extern void (*lbl_805580F0)(void);
 extern char lbl_80558108[];
@@ -2526,6 +2536,17 @@ void fn_803B7340(void) {
     }
 }
 
+void fn_803B7690(void) {
+    int level = OSDisableInterrupts();
+    lbl_8055811C = 0;
+    fn_803BC4F8(lbl_804FB280);
+    OSSleepThread(lbl_80558108);
+    fn_803B5164(0);
+    fn_803B5238();
+    lbl_805580F0 = 0;
+    OSRestoreInterrupts(level);
+}
+
 extern unsigned int lbl_8055811C;
 unsigned int fn_803B76F8(unsigned int value)
 {
@@ -2709,20 +2730,28 @@ E38 *fn_803B8AD4(void)
 
 void fn_803B8B14(char *s)
 {
+    float a = *(float *)(s + 0x158);
+    float z = lbl_8055EFC0;
+    float b = *(float *)(s + 0x150);
+    float c = *(float *)(s + 0x148);
+    float d = *(float *)(s + 0x154);
+    float e = *(float *)(s + 0x15c);
+    float o = lbl_8055EFC4;
+    float h = *(float *)(s + 0x14c);
     *(int *)(s + 0x110) = 5;
-    *(float *)(s + 0x114) = *(float *)(s + 0x158);
-    *(float *)(s + 0x118) = *(float *)(s + 0x158);
+    *(float *)(s + 0x114) = a;
+    *(float *)(s + 0x118) = a;
     *(int *)(s + 0x11c) = 0;
-    *(float *)(s + 0x120) = *(float *)(s + 0x150);
-    *(float *)(s + 0x124) = *(float *)(s + 0x148);
-    *(float *)(s + 0x128) = *(float *)(s + 0x154);
-    *(float *)(s + 0x12c) = *(float *)(s + 0x15c);
-    *(float *)(s + 0x130) = lbl_8055EFC0;
-    *(float *)(s + 0x134) = lbl_8055EFC4;
+    *(float *)(s + 0x120) = b;
+    *(float *)(s + 0x124) = c;
+    *(float *)(s + 0x128) = d;
+    *(float *)(s + 0x12c) = e;
+    *(float *)(s + 0x130) = z;
+    *(float *)(s + 0x134) = o;
     *(int *)(s + 0x138) = 0;
     *(int *)(s + 0x13c) = 0;
-    *(float *)(s + 0x140) = *(float *)(s + 0x14c);
-    *(float *)(s + 0x144) = lbl_8055EFC0;
+    *(float *)(s + 0x140) = h;
+    *(float *)(s + 0x144) = z;
     fn_803B8C28();
 }
 
@@ -2988,6 +3017,12 @@ unsigned int fn_803C02C8(unsigned int value)
     lbl_8055823C = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+void fn_803C1264(unsigned int v)
+{
+    unsigned int* p = (unsigned int*)((char*)__GXData + 0x23c);
+    *p = (*p & ~0x180) | ((v & 3) << 7);
 }
 
 void fn_803C1560(void* p, float x, float y, float z)
