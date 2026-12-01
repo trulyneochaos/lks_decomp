@@ -2546,6 +2546,19 @@ void fn_803B8888(void)
     lbl_8055818C = 0;
 }
 
+void fn_803B88A0(char *o, unsigned int v)
+{
+    int en = OSDisableInterrupts();
+    if (*(unsigned short *)(o + 0x38) == v) {
+        OSRestoreInterrupts(en);
+        return;
+    }
+    *(unsigned short *)(o + 0x38) = v;
+    *(unsigned int *)(o + 0x1c) |= 4;
+    if (v == 0) *(unsigned int *)(o + 0x20) = 1;
+    OSRestoreInterrupts(en);
+}
+
 extern int lbl_80558198;
 void fn_803B8AC4(int arg0) {
     lbl_80558198 = arg0;
@@ -2567,6 +2580,25 @@ int fn_803B8B78(void)
 int fn_803B9B88(char *p)
 {
     return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
+}
+
+void fn_803BA0F8(int *p)
+{
+    int e = OSDisableInterrupts();
+    p[13] |= 1;
+    if (p[0] != 0) {
+        ((void (*)(int))lbl_80557194)(p[0]);
+        p[0] = 0;
+    }
+    if (p[1] != 0) {
+        ((void (*)(int))lbl_80557194)(p[1]);
+        p[1] = 0;
+    }
+    if (p[2] != 0) {
+        ((void (*)(int))lbl_80557194)(p[2]);
+        p[2] = 0;
+    }
+    OSRestoreInterrupts(e);
 }
 
 void* fn_803BA610(void* p)
