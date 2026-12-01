@@ -1242,17 +1242,7 @@ void OSRegisterShutdownFunction(void* info_)
          iter != 0 && iter->priority <= info->priority;
          iter = iter->next) {
     }
-    if (iter != 0) {
-        info->next = iter;
-        prev = iter->prev;
-        iter->prev = info;
-        info->prev = prev;
-        if (prev != 0) {
-            prev->next = info;
-        } else {
-            ShutdownFunctionQueue_80557DC8.head = info;
-        }
-    } else {
+    if (iter == 0) {
         tail = ShutdownFunctionQueue_80557DC8.tail;
         if (tail != 0) {
             tail->next = info;
@@ -1262,6 +1252,16 @@ void OSRegisterShutdownFunction(void* info_)
         info->prev = tail;
         info->next = 0;
         ShutdownFunctionQueue_80557DC8.tail = info;
+    } else {
+        info->next = iter;
+        prev = iter->prev;
+        iter->prev = info;
+        info->prev = prev;
+        if (prev != 0) {
+            prev->next = info;
+        } else {
+            ShutdownFunctionQueue_80557DC8.head = info;
+        }
     }
 }
 
@@ -1272,7 +1272,7 @@ int fn_803A06A4(int arg1, int arg2)
     unsigned int priority = 0;
 
     for (info = ShutdownFunctionQueue_80557DC8.head; info != 0; info = info->next) {
-        if (failed && info->priority != priority)
+        if (failed && priority != info->priority)
             break;
         failed |= info->func(arg1, arg2) == 0;
         priority = info->priority;
@@ -1418,11 +1418,32 @@ int OSDisableScheduler(void)
     return reschedule;
 }
 
+void* fn_803A3178(void* param_1, void* param_2, void* param_3, void* param_4)
+{
+    extern char lbl_804F17D8[0x300];
+    extern void OSCancelThread(void*);
+    extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
+    extern void fn_803A2B6C();
+
+    if (param_1 == 0) {
+        if (*(unsigned short*)(lbl_804F17D8 + 0x2c8) != 0) {
+            OSCancelThread(lbl_804F17D8);
+        }
+    } else if (*(unsigned short*)(lbl_804F17D8 + 0x2c8) == 0) {
+        fn_803A2504(lbl_804F17D8, (void (*)(void))param_1, (int)param_2, param_3, (int)param_4, 0x1f, 1);
+        fn_803A2B6C(lbl_804F17D8);
+        return lbl_804F17D8;
+    }
+    return 0;
+}
+
 extern char lbl_804F17D8[0x300];
 extern void OSCancelThread(void*);
 void* fn_803A3210(void)
 {
-    return *(unsigned short*)(&lbl_804F17D8 + 0x2c8) != 0 ? &lbl_804F17D8 : 0;
+    extern char lbl_804F17D8[0x300];
+
+    return *(unsigned short*)(lbl_804F17D8 + 0x2c8) ? lbl_804F17D8 : 0;
 }
 
 unsigned int fn_80399C38();
@@ -1430,6 +1451,26 @@ void fn_803A2B6C();
 void fn_803A3230(void) {
     fn_80399C38();
     fn_803A2B6C();
+}
+
+void fn_803A3254(long long ticks)
+{
+    extern void fn_803A2E04(void*);
+    unsigned char alarm[0x38];
+    int enabled = OSDisableInterrupts();
+    void* thread = *(void**)0x800000E4;
+
+    if (thread == 0) {
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+    OSCreateAlarm((int*)alarm);
+    fn_80399B9C((int*)alarm, (int)thread);
+    fn_80399C30(alarm, (unsigned int)thread);
+    OSSetAlarm((OSAlarm*)alarm, ticks, (OSAlarmHandler)fn_803A3230);
+    fn_803A2E04(thread);
+    fn_80399808((OSAlarm*)alarm);
+    OSRestoreInterrupts(enabled);
 }
 
 long long fn_803A338C(long long time)
@@ -1797,6 +1838,25 @@ unsigned int fn_803AC928(unsigned int value)
     return old;
 }
 
+extern int lbl_80557E8C;
+extern int lbl_80557E88;
+extern unsigned int lbl_80557F10;
+extern char lbl_804F6A20;
+int fn_803AC7C4(void);
+extern int lbl_80557E84;
+void fn_803AB350(void);
+void fn_803AC938(void)
+{
+    int enabled = OSDisableInterrupts();
+
+    lbl_80557E84 = 0;
+    if (lbl_80557E88 != 0) {
+        lbl_80557E88 = 0;
+        fn_803AB350();
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 typedef void (*__OSExceptionHandler)(unsigned char, void*);
 extern __OSExceptionHandler* OSExceptionTable_80557D20;
 void fn_803ACDC8(void)
@@ -1813,6 +1873,15 @@ unsigned int fn_803ACDD0(void)
 extern int lbl_80557EC0;
 void fn_803ACDD8(int arg0) {
     lbl_80557EC0 = arg0;
+}
+
+void fn_803ACEA8(void)
+{
+    lbl_80557EC0 = 0;
+    fn_803AF82C(0);
+    fn_803AF838((void (*)(void))fn_803ACDD8);
+    while (lbl_80557EC0 == 0) {
+    }
 }
 
 extern int lbl_80557EC4;
