@@ -2378,7 +2378,7 @@ void fn_803E7378(void)
     fn_803A3084(Control_80510200);
 }
 
-signed char fn_803E78D8(void)
+unsigned char fn_803E78D8(void)
 {
     unsigned char v;
     if (fn_803E70D0(&v, 1) == 0) {
