@@ -1,3 +1,6 @@
+typedef struct Vec3f { float x, y, z; } Vec3f;
+typedef struct LineVec { Vec3f p; Vec3f n; } LineVec;
+
 typedef struct TRKNode {
     void *unk_0x0;
     void *unk_0x4;
