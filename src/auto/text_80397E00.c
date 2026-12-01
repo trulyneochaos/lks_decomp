@@ -42,6 +42,9 @@ void fn_803B5E84(void);
 void fn_803B6FD0(void);
 
 extern float lbl_8055EF44;
+extern int lbl_805580F4;
+extern int lbl_805580F8;
+extern int lbl_805580FC;
 
 typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
 struct OSShutdownFunctionInfo {
