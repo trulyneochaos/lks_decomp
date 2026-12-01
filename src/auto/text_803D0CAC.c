@@ -3079,6 +3079,16 @@ void fn_803EB5D0(int value)
     fn_803E97A0(lbl_80544730 + 0x40, value);
 }
 
+void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
+{
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+}
+
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
