@@ -2248,6 +2248,16 @@ void fn_803B3B28(void)
     fn_803B3028(2);
 }
 
+void fn_803B3B80(void)
+{
+    unsigned char buf[3];
+    buf[0] = 8;
+    buf[1] = (lbl_80557163 & 0xf) | ((lbl_80557164 & 0xf) << 4);
+    buf[2] = (lbl_80557165 & 7) | ((lbl_80557166 & 7) << 3);
+    fn_803B3474(0xe0, buf, 3);
+    fn_803B3028(2);
+}
+
 void fn_803B3BE4(void)
 {
     unsigned char buf[5];
@@ -2328,6 +2338,11 @@ extern unsigned long lbl_80558038;
 unsigned long fn_803B5284(void)
 {
     return lbl_80558038;
+}
+
+unsigned int fn_803B528C(void)
+{
+    return ((*(volatile unsigned int*)0xCD006C00 >> 6) & 1) ^ 1;
 }
 
 void fn_803B56F0(void)
