@@ -184,6 +184,8 @@ void fn_8044E908(char* p, unsigned char* s)
     *(int*)(p + 0x400) = *(int*)(p + 0x400) + 1;
 }
 
+void fn_8044F1E0(char* p) { *(int*)(p + 0x2c) = *(int*)(*(char**)(p + 0x10) + 4) + lbl_804D5620[(unsigned char)p[0xe]]; }
+
 extern int lbl_804D5620[];
 void fn_8044EC6C(void* a, void* b);
 void fn_8044F208(char* p) { p[0xf] = *(char*)(*(char**)(p + 8) + (unsigned char)p[0xc] + 0xec); }
