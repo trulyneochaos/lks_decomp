@@ -2170,6 +2170,20 @@ void fn_803B56F0(void)
     }
 }
 
+void fn_803B5744(void* a, void* b)
+{
+    if (lbl_80558078 == 0) {
+        OSRegisterVersion(lbl_80557180);
+        fn_803B58C8();
+        fn_803B85BC(a, b);
+        fn_803B7B14();
+        fn_803B5D70();
+        fn_803B6F94();
+        fn_803B7498(0);
+        lbl_80558078 = 1;
+    }
+}
+
 extern unsigned long lbl_80558078;
 unsigned long fn_803B5800(void)
 {
