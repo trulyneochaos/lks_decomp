@@ -174,6 +174,8 @@ int fn_801376A8(void)
     return 0x0;
 }
 
+int fn_801376B0(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0x74; }
+
 void fn_8013773C(int a, char *b)
 {
     fn_80135EEC(a, *(int *)(b + 8), 999);
