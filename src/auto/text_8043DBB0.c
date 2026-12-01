@@ -48,6 +48,10 @@ public:
     virtual void slot38();
     virtual void *slot3C(const void *, int);
     virtual void *slot40(const void *, int);
+    virtual void slot44();
+    virtual void slot48(void *, int);
+    virtual void slot4C();
+    virtual void slot50();
 };
 #pragma cplusplus reset
 
