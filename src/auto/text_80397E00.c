@@ -74,6 +74,7 @@ extern unsigned long lbl_80558188;
 extern unsigned long lbl_8055818C;
 void fn_803B8600(void);
 typedef struct { unsigned pad : 28; unsigned b : 2; unsigned a : 2; } Bf2190;
+typedef struct { unsigned short pad : 14; unsigned short a : 2; } Bf011C;
 extern float lbl_8055EF40;
 extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
 extern unsigned int lbl_805581A0, lbl_805581A4, lbl_805581A8;
