@@ -1204,7 +1204,7 @@ int OSDisableScheduler(void)
 }
 
 unsigned int fn_80399C38();
-void fn_803A2B6C(void);
+void fn_803A2B6C();
 void fn_803A3230(void) {
     fn_80399C38();
     fn_803A2B6C();
