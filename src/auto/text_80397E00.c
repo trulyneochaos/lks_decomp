@@ -2510,12 +2510,11 @@ void fn_803B782C(int n) {
     a = a - lbl_805580F4;
     if (a < 0) a += lbl_805580FC;
     if (n > a) n = a;
-    n = lbl_805580F4 + n;
     {
+        int r = lbl_805580F4 + n;
         int s = lbl_805580FC;
-        lbl_805580F4 = n;
-        if (n < s) return;
-        lbl_805580F4 = n - s;
+        lbl_805580F4 = r;
+        if (r >= s) lbl_805580F4 = r - s;
     }
 }
 #pragma global_optimizer reset
@@ -2664,7 +2663,7 @@ void fn_803B8B14(char *s)
     fn_803B8C28();
 }
 
-extern void fn_803B8F48(void);
+extern void fn_803B8F48();
 int fn_803B8B78(void)
 {
     fn_803B8F48();
