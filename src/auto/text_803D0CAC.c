@@ -2949,6 +2949,8 @@ int fn_803EA184(int a)
     return 1;
 }
 
+int fn_803EA1F0(void) { return 0x14a78; }
+
 int fn_803EAAE8(void)
 {
     return 0x0;
