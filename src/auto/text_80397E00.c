@@ -1,5 +1,21 @@
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
+typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
+struct OSShutdownFunctionInfo {
+    int (*func)(int, unsigned int);
+    unsigned int priority;
+    OSShutdownFunctionInfo* next;
+    OSShutdownFunctionInfo* prev;
+};
+typedef struct {
+    OSShutdownFunctionInfo* head;
+    OSShutdownFunctionInfo* tail;
+} OSShutdownFunctionQueue;
+extern OSShutdownFunctionQueue ShutdownFunctionQueue_80557DC8;
+int __DVDGetCoverStatus(void);
+int __OSGetRTCFlags(unsigned int*);
+int __OSSyncSram(void);
+
 extern unsigned int lbl_805580AC;
 
 extern unsigned int lbl_805580B0;
