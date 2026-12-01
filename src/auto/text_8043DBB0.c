@@ -16,7 +16,7 @@ public:
     virtual void slot0C();
     virtual void slot10();
     virtual void slot14(int);
-    virtual void slot18();
+    virtual void slot18(unsigned short, void *);
     virtual void slot1C(unsigned short, void *);
     virtual Returned* slot20(int);
 };
