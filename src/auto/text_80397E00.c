@@ -3208,6 +3208,32 @@ void *fn_803BC4F8(void *vp)
     return p;
 }
 
+void *fn_803BC538(void *vp)
+{
+    int *p = vp;
+    int en = OSDisableInterrupts();
+    int *cur = (int *)lbl_805581E4;
+    if (cur == p) {
+        lbl_805581D4 = (int)p;
+        lbl_805581D0 = 1;
+        OSRestoreInterrupts(en);
+        return p;
+    }
+    if ((unsigned)p[1] < (unsigned)cur[1]) {
+        lbl_805581D4 = (int)p;
+        lbl_805581D0 = 1;
+        if ((unsigned)cur[0] == 1) {
+            OSDisableInterrupts();
+            *(volatile unsigned short *)0xCC00500A = (*(volatile unsigned short *)0xCC00500A & 0xFF57) | 2;
+            OSRestoreInterrupts(0);
+        }
+        OSRestoreInterrupts(en);
+        return p;
+    }
+    OSRestoreInterrupts(en);
+    return 0;
+}
+
 void fn_803BC5F4(const char *fmt, ...)
 {
 }
@@ -3250,7 +3276,7 @@ void fn_803BCE44(QNode* n) {
     n->unk_8 = 0;
     n->state = 3;
     if (lbl_805581E0 == n) {
-        if (n->next != 0) {
+        if (((QNode* volatile)n->next) != 0) {
             lbl_805581E0 = n->next;
             n->next->prev = 0;
         } else {
@@ -3563,7 +3589,8 @@ unsigned int fn_803C02C8(unsigned int value)
 }
 
 extern unsigned char lbl_80558238;
-extern char lbl_80558230[];
+extern int lbl_80558230[2];
+void fn_803C03F0(void);
 void fn_803C030C(int unused, void *ctx)
 {
     char buf[0x2c8];
