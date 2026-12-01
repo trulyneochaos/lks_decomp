@@ -3820,17 +3820,17 @@ void fn_803C09A8(void)
 
 void fn_803C0B04(unsigned int a, unsigned int b, int c, int d)
 {
-    char* gx;
     GXScis r0, r1;
+    char* gx;
     *(unsigned int*)&r0 = 0;
     r0.x = a;
     r0.y = b;
+    r0.op = 0x49;
     *(unsigned int*)&r1 = 0;
     r1.x = c - 1;
     r1.y = d - 1;
-    r0.op = 0x49;
-    gx = (char*)__GXData;
     r1.op = 0x4a;
+    gx = (char*)__GXData;
     *(GXScis*)(gx + 0x230) = r0;
     *(GXScis*)(gx + 0x234) = r1;
 }
@@ -3991,6 +3991,12 @@ void fn_803C1954(char *a, int *b)
     *(int *)(a + 0xc) = *b;
 }
 
+void fn_803C1B8C(unsigned int v)
+{
+    ((GXBF254 *)((char *)__GXData + 0x254))->f = v;
+    *(unsigned int *)((char *)__GXData + 0x5fc) |= 0x1000004;
+}
+
 void fn_803C2044(char* p, int a, int b, int c, int d, int e, int f, int g, int v)
 {
     fn_803C1E38();
@@ -4006,6 +4012,12 @@ void fn_803C2190(Bf2190 *p, unsigned int a, unsigned int b)
 
 void fn_803C21A4(void* p, int v) {
     *(int*)((char*)p + 0x18) = v;
+}
+
+void fn_803C21AC(GXBF21* p, int idx, int n)
+{
+    p->x = __cntlzw(n - 1) >> 5;
+    p->y = lbl_805571F0[idx];
 }
 
 void fn_803C21D4(unsigned int *object, unsigned int value) {
