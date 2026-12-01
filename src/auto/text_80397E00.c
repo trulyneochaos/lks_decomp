@@ -2527,6 +2527,14 @@ void fn_803B7930(int* a, int* b, short* c) {
     *c = 0;
 }
 
+extern unsigned int lbl_80558130[20];
+extern char lbl_804FB3A0[], lbl_80502BA0[], lbl_805043A0[];
+void fn_803B7B14(void)
+{
+    int i;
+    for (i = 0; i < 20; i++) lbl_80558130[i] = 0;
+}
+
 extern unsigned long lbl_80558190;
 unsigned long fn_803B7CDC(void)
 {
@@ -2720,9 +2728,8 @@ void fn_803C010C(short param_1, unsigned short param_2)
     *(volatile unsigned short*)((volatile unsigned short*)__peReg + 3) = (param_1 << 8) | (param_2 & 0xFF);
 }
 
-void fn_803C01D0(unsigned short a) {
-    unsigned short* p = (unsigned short*)__peReg;
-    p[1] = (p[1] & ~4) | ((a & 1) << 2);
+void fn_803C01D0(unsigned short x) {
+    ((PEBits*)((unsigned short*)__peReg + 1))->b = x;
 }
 
 extern unsigned int lbl_80558240;
