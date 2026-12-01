@@ -13,6 +13,8 @@ typedef struct S80540EC0 {
     unsigned char b28, b29;
 } S80540EC0;
 extern S80540EC0 lbl_80540EC0;
+extern unsigned char lbl_80558360;
+extern unsigned char lbl_80558361;
 extern unsigned char lbl_80540E80[];
 void fn_803EA7D8(void *);
 void fn_803EA9E0(void *, void (*)(void));
