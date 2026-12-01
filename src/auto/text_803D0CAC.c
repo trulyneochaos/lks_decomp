@@ -3255,6 +3255,11 @@ void fn_803EBA5C(void)
     fn_803EBB9C(lbl_805447B8 + 0x68);
 }
 
+void fn_803EBA7C(unsigned char idx, int value)
+{
+    ((int*)lbl_805447B8)[idx] = value;
+}
+
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
