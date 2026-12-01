@@ -3051,6 +3051,11 @@ int fn_803EA184(int a)
     return 1;
 }
 
+int fn_803EA1B4(int a) {
+    fn_803E9B78((unsigned short)(a - 8 - *(unsigned short*)(lbl_80540E80 + 0x12)));
+    return 0;
+}
+
 int fn_803EA1F0(void) { return 0x14a78; }
 
 int fn_803EAAE8(void)
