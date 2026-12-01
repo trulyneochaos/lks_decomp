@@ -47,20 +47,20 @@ void fn_8044CC00(void *pp)
     char *p = pp;
     int i = *(int *)(p + 0x10);
     int j = 0x7f - i;
-    short *t = (short *)(lbl_804D4890 + 0x990);
+    short *t = (short *)(lbl_804D6838 + 0x990);
     if (*(unsigned int *)lbl_805542E8 == 2) {
-        short *u = (short *)(lbl_804D4890 + 0xa90);
+        short *u = (short *)(lbl_804D6838 + 0xa90);
         *(int *)(p + 0x18) = t[i];
         *(int *)(p + 0x1c) = t[j];
-        *(int *)(p + 0x20) = *(short *)(lbl_804D4890 + 0x990);
+        *(int *)(p + 0x20) = *(short *)(lbl_804D6838 + 0x990);
         *(int *)(p + 0x24) = t[0x7f];
         *(int *)(p + 0x28) = u[j];
         *(int *)(p + 0x2c) = u[i];
     } else {
-        int *q = (int *)(lbl_804D4890 + 0x790);
+        int *q = (int *)(lbl_804D6838 + 0x790);
         *(int *)(p + 0x18) = q[i];
         *(int *)(p + 0x1c) = q[j];
-        *(int *)(p + 0x20) = *(int *)(lbl_804D4890 + 0x790);
+        *(int *)(p + 0x20) = *(int *)(lbl_804D6838 + 0x790);
         *(int *)(p + 0x24) = q[0x7f];
         *(int *)(p + 0x28) = 0;
         *(int *)(p + 0x2c) = 0;
@@ -268,6 +268,15 @@ void fn_80450418(char *obj)
     fn_8044E958(obj + 0x14);
 }
 
+extern void fn_8044F568(char *);
+extern void fn_8044F77C(char *);
+extern void fn_8044F88C(char *);
+float fn_804513EC(float x)
+{
+    float y = __frsqrte(x);
+    return y * 0.5f * (3.0f - y * y * x);
+}
+
 void fn_80451748(float* m)
 {
     m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f;
@@ -365,6 +374,17 @@ LinkNode *fn_8045371C(int *count, LinkNode **it)
         node = next;
     }
     return end;
+}
+
+int *fn_804537D4(int *count, int *node) {
+    int *prev = (int *)node[0];
+    int *next = (int *)node[1];
+    prev[1] = (int)next;
+    next[0] = (int)prev;
+    (*count)--;
+    node[0] = 0;
+    node[1] = 0;
+    return prev;
 }
 
 int fn_80453804(void* p, unsigned long sig, unsigned short version, unsigned short count)
