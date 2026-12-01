@@ -102,13 +102,13 @@ void fn_8044E4DC(int i)
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern int *lbl_80554938;
+extern int *lbl_80554938[];
 void fn_8044E508(int *node)
 {
     int en = OSDisableInterrupts();
     int *prev = 0;
     int *last = 0;
-    int *cur = lbl_80554938;
+    int *cur = lbl_80554938[0];
     for (; cur != 0; cur = (int *)*cur) {
         if (cur != node) {
             if (last != 0) {
@@ -122,7 +122,7 @@ void fn_8044E508(int *node)
     if (prev != 0) {
         *prev = 0;
     }
-    lbl_80554938 = last;
+    lbl_80554938[0] = last;
     OSRestoreInterrupts(en);
 }
 
