@@ -163,6 +163,8 @@ extern unsigned int lbl_805580AC;
 
 extern unsigned int lbl_805580B0;
 
+extern unsigned char lbl_804F96A0[];
+
 extern unsigned int lbl_805580C0;
 extern unsigned int lbl_805580BC;
 extern unsigned int lbl_805580B8;
