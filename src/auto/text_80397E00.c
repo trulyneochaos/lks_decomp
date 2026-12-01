@@ -9,6 +9,13 @@ extern char lbl_804C7010[];
 extern const char* lbl_80557198;
 extern int lbl_805581D8, lbl_805581E4, lbl_805581DC, lbl_805581E0;
 void fn_803BC644(short, void*);
+extern void (*lbl_805580F0)(void);
+extern char lbl_80558108[];
+extern unsigned int lbl_8055811C;
+extern unsigned int lbl_80558120;
+extern void fn_803BC4F8(void*);
+extern char lbl_804FB280[];
+void fn_803B7024(void);
 typedef struct { unsigned short a : 12; unsigned short f : 1; unsigned short b : 3; } PeBits;
 typedef struct { unsigned short w0; PeBits bits; } PeRegs;
 typedef struct {
@@ -2841,7 +2848,8 @@ unsigned short fn_803BA6FC(int x)
 
 void fn_803BC320(int i)
 {
-    int* p = (int*)((char*)lbl_805581C0 + i * 0x44);
+    char* base = (char*)lbl_805581C0;
+    int* p = (int*)(base + i * 0x44);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
