@@ -2433,6 +2433,13 @@ void fn_803B58C8(void)
     }
 }
 
+void fn_803B5A28(int* node)
+{
+    node[0] = (int)lbl_804F7190[0];
+    lbl_804F7190[0] = node;
+    node[3] = 0;
+}
+
 void fn_803B5A54(int* p)
 {
     int idx = p[3];
@@ -3340,7 +3347,8 @@ extern unsigned int lbl_8055806C;
 void fn_803BFA28(void)
 {
     unsigned char value = 0x48;
-    *(volatile unsigned char*)0xCC008000 = value;
+    volatile unsigned char* p = (volatile unsigned char*)0xCC008000;
+    *p = value;
 }
 
 void fn_803BFC60(unsigned int v)
