@@ -133,6 +133,8 @@ extern unsigned long lbl_8055818C;
 void fn_803B8600(void);
 typedef struct { unsigned pad : 28; unsigned b : 2; unsigned a : 2; } Bf2190;
 typedef struct { unsigned p0 : 29; unsigned f : 1; unsigned p1 : 2; } Bf3DC8;
+typedef struct { unsigned int p0 : 27; unsigned int f : 1; unsigned int p1 : 4; } Bf3C90;
+typedef struct { unsigned int p0 : 13; unsigned int a : 5; unsigned int p1 : 5; unsigned int b : 5; unsigned int p2 : 4; } Bf33C8;
 typedef struct { unsigned p0 : 8; unsigned a : 5; unsigned p1 : 5; unsigned b : 5; unsigned p2 : 9; } Bf3418;
 extern int lbl_805581D4, lbl_805581D0;
 void fn_803BCDA8(void*);
@@ -3875,10 +3877,9 @@ void fn_803C0910(int idx, unsigned int a, unsigned int b)
 
 void fn_803C094C(unsigned int v)
 {
-    char* g = (char*)__GXData;
-    GXBF254A* p = (GXBF254A*)(g + 0x254);
     unsigned int t = ((v & 1) << 1) | ((v >> 1) & 1);
-    p->f = t;
+    char* g = (char*)__GXData;
+    ((GXBF254A*)(g + 0x254))->f = t;
     *(unsigned int*)(g + 0x5fc) |= 4;
 }
 
