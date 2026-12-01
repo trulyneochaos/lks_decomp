@@ -3575,22 +3575,24 @@ void GXSetMisc(int token, unsigned int val) {
 
 void fn_803C0028(void) {
     int level2;
+    unsigned int zero;
     int level = OSDisableInterrupts();
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = 0x45000002;
     if (*(int*)((char*)__GXData + 0x5fc) != 0) {
         fn_803C03F0();
     }
-    *(volatile unsigned int*)0xCC008000 = 0;
-    *(volatile unsigned int*)0xCC008000 = 0;
-    *(volatile unsigned int*)0xCC008000 = 0;
-    *(volatile unsigned int*)0xCC008000 = 0;
-    *(volatile unsigned int*)0xCC008000 = 0;
-    *(volatile unsigned int*)0xCC008000 = 0;
-    *(volatile unsigned int*)0xCC008000 = 0;
-    *(volatile unsigned int*)0xCC008000 = 0;
+    zero = 0;
+    *(volatile unsigned int*)0xCC008000 = zero;
+    *(volatile unsigned int*)0xCC008000 = zero;
+    *(volatile unsigned int*)0xCC008000 = zero;
+    *(volatile unsigned int*)0xCC008000 = zero;
+    *(volatile unsigned int*)0xCC008000 = zero;
+    *(volatile unsigned int*)0xCC008000 = zero;
+    *(volatile unsigned int*)0xCC008000 = zero;
+    *(volatile unsigned int*)0xCC008000 = zero;
     fn_80397E38();
-    lbl_80558238 = 0;
+    lbl_80558238 = zero;
     OSRestoreInterrupts(level);
     level2 = OSDisableInterrupts();
     while (lbl_80558238 == 0) {
@@ -3637,14 +3639,15 @@ void fn_803C0134(unsigned short param_1)
 void fn_803C0148(int mode, unsigned int b, unsigned int a, unsigned int d)
 {
     PE148 v;
-    *(unsigned short *)&v = *((volatile unsigned short *)__peReg + 1);
+    *(unsigned int *)&v = ((volatile unsigned short *)__peReg)[1];
     v.m1 = (mode == 1 || mode == 3);
-    v.m2 = (mode == 2);
     v.m3 = (mode == 3);
+    v.m2 = (mode == 2);
     v.d = d;
-    v.a = a;
     v.b = b;
-    *((volatile unsigned short *)__peReg + 1) = *(unsigned short *)&v;
+    v.a = a;
+    v.x = 0x41;
+    ((volatile unsigned short *)__peReg)[1] = *(unsigned int *)&v;
 }
 
 void fn_803C01A4(unsigned short param_1) {
@@ -3780,6 +3783,17 @@ void fn_803C094C(unsigned int v)
     *(unsigned int*)(g + 0x5fc) |= 4;
 }
 
+void fn_803C0974(unsigned int v)
+{
+    char* g = (char*)__GXData;
+    unsigned int* p = (unsigned int*)(g + 0x254);
+    *p = (*p & 0xfff7ffff) | ((v & 1) << 19);
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = 0xfe080000;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *p;
+}
+
 void fn_803C09A8(void)
 {
     char* gx;
@@ -3799,6 +3813,15 @@ void fn_803C1264(unsigned int v)
 {
     GXBF* p = (GXBF*)((char*)__GXData + 0x23c);
     p->f = v;
+}
+
+void fn_803C150C(void)
+{
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = 0x550003FF;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = 0x560003FF;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
 void fn_803C1544(float *p, float a, float b, float c, float d, float e, float f)
