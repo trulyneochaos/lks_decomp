@@ -3610,9 +3610,8 @@ extern unsigned int lbl_8055803C;
 extern unsigned int lbl_8055806C;
 void fn_803BFA28(void)
 {
-    unsigned char value;
-    value = 0x48;
-    *(volatile unsigned char*)0xCC008000 = value;
+    int value = 0x48;
+    *(volatile unsigned char*)0xCC008000 = (unsigned char)value;
 }
 
 void fn_803BFC60(unsigned int v)
@@ -4478,6 +4477,60 @@ void fn_803C3468(int i, unsigned int a, unsigned int b)
     *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
+void fn_803C34A4(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+{
+    char *g = (char *)__GXData + 0x200;
+    Bf2190 *r0 = (Bf2190 *)(g + i * 8);
+    Bf2190 *r1 = (Bf2190 *)(g + (i * 2 + 1) * 4);
+    r0->a = a;
+    r0->b = b;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r0;
+    r1->a = c;
+    r1->b = d;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r1;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
+}
+
+void fn_803C3520(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e) {
+    GXBits3520 r;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(unsigned int*)&r = 0;
+    r.op = 0xf3;
+    r.b0 = b;
+    r.b1 = e;
+    r.f1 = a;
+    r.f3 = d;
+    r.f2 = c;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&r;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
+void fn_803C3558(unsigned int a, int b, unsigned int c) {
+    GXBits24 w1;
+    GXBits3558 w2;
+    unsigned int t;
+    *(unsigned int*)&w1 = 0;
+    w1.v = c;
+    w1.op = 0xf4;
+    switch (b) {
+    case 0x11: t = 0; break;
+    case 0x13: t = 1; break;
+    case 0x16: t = 2; break;
+    default: t = 2; break;
+    }
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
+    *(unsigned int*)&w2 = 0;
+    w2.f = t;
+    w2.g = a;
+    w2.op = 0xf5;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w2;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
 void fn_803C3740(unsigned int v)
 {
     unsigned int t = v - 1;
@@ -4502,12 +4555,13 @@ void fn_803C3C64(unsigned int a)
 void fn_803C3CBC(unsigned int a, unsigned int b, unsigned int c)
 {
     GXBF228* r = (GXBF228*)((char*)__GXData + 0x228);
-    r->x = a;
-    r->y = b;
-    r->z = c;
+    GXBF228 v = *r;
+    v.x = a;
+    v.y = b;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)r;
-    *(unsigned int*)r = *(unsigned int*)r;
+    v.z = c;
+    *(volatile GXBF228*)0xCC008000 = v;
+    *r = v;
     *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
@@ -4550,6 +4604,17 @@ void fn_803C3E24(unsigned int a, unsigned int b)
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = *(unsigned int*)&t;
     *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
+void fn_803C3E58(unsigned int a, unsigned int b)
+{
+    ((GX7CBit9*)((char*)__GXData + 0x7c))->bit = b;
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)((char*)__GXData + 0x7c);
+    __GXFlushTextureState();
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = a | 0x68000000;
+    __GXFlushTextureState();
 }
 
 void fn_803C3EC8(unsigned int a, unsigned int b)
@@ -4598,6 +4663,27 @@ void fn_803C416C(float* m) {
     *(float*)(gx + 0x53c) = m[5];
     *(float*)(gx + 0x540) = m[6];
     *(unsigned int*)(gx + 0x5fc) |= 0x8000000;
+}
+
+void fn_803C41B8(float* m) {
+    char* gx = (char*)__GXData;
+    m[0] = (*(int*)(gx + 0x528) != 0) ? lbl_8055F124 : lbl_8055F120;
+    gx = (char*)__GXData;
+    m[1] = *(float*)(gx + 0x52c);
+    m[2] = *(float*)(gx + 0x530);
+    m[3] = *(float*)(gx + 0x534);
+    m[4] = *(float*)(gx + 0x538);
+    m[5] = *(float*)(gx + 0x53c);
+    m[6] = *(float*)(gx + 0x540);
+}
+
+void fn_803C41F8(float* m, int n) {
+    int i;
+    *(volatile unsigned char*)0xCC008000 = 0x10;
+    *(volatile unsigned int*)0xCC008000 = (n << 2) | 0xb0000;
+    for (i = 0; i < 12; i++) {
+        *(volatile float*)0xCC008000 = m[i];
+    }
 }
 
 void fn_803C4248(unsigned int a, unsigned int b) {
