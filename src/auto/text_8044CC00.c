@@ -19,6 +19,11 @@ typedef struct LinkNode {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern float fn_8044F2F8(void *);
+extern int fn_803C5908(float);
+extern float lbl_80495ECC[];
+extern double lbl_80495ED0[];
+extern float lbl_80495ED8[];
 extern char lbl_80554288[];
 extern char lbl_80554278[];
 #pragma sdata_threshold 0
@@ -218,6 +223,18 @@ void fn_8044E908(char* p, unsigned char* s)
     **cur = s[2];
     *cur = *cur + 1;
     *(int*)(p + 0x400) += 1;
+}
+
+void fn_8044ED94(void* pp)
+{
+    char* p = pp;
+    char* q = p + 0xfc;
+    while (*(int*)(p + 0x400) != 0) {
+        fn_8044EC6C(p, q);
+        q += 3;
+        *(int*)(p + 0x400) -= 1;
+    }
+    *(char**)(p + 0x3fc) = p + 0xfc;
 }
 
 void fn_8044F1E0(char* p) { *(int*)(p + 0x2c) = *(int*)(*(char**)(p + 0x10) + 4) + lbl_804D5620[(unsigned char)p[0xe]]; }
