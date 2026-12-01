@@ -1276,6 +1276,15 @@ void fn_803A3230(void) {
     fn_803A2B6C();
 }
 
+long long fn_803A338C(long long time)
+{
+    int enabled = OSDisableInterrupts();
+
+    time += *(long long*)0x800030D8;
+    OSRestoreInterrupts(enabled);
+    return time;
+}
+
 void fn_803C5020(void);
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
@@ -1843,6 +1852,11 @@ extern void OSReport(const char* fmt, ...);
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
+}
+
+void fn_803C501C(void)
+{
+    fn_803C5020();
 }
 
 extern void (*lbl_80557208)(void);
