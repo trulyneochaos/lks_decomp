@@ -3058,6 +3058,11 @@ void fn_803EAE78(void)
     lbl_80558378->f2();
 }
 
+void fn_803EAE9C(int a)
+{
+    fn_803E8844(2, 0, a);
+}
+
 void fn_803EAF94(const char* fmt) {
     if (lbl_80558380 == 0)
         fn_803EAED8(fmt);
