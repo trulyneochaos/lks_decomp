@@ -26,6 +26,7 @@ extern char *lbl_805542EC[];
 #define lbl_805542EC (lbl_805542EC[0])
 #pragma sdata_threshold 8
 extern void fn_8044CC00(void *p);
+extern int lbl_804D5620[];
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
 extern void fn_8044E958();
@@ -108,15 +109,15 @@ void fn_8044E508(int *node)
     int en = OSDisableInterrupts();
     int *prev = 0;
     int *last = 0;
-    int *cur = lbl_80554938[0];
-    for (; cur != 0; cur = (int *)*cur) {
-        if (cur != node) {
-            if (last != 0) {
-                *prev = (int)cur;
-            } else {
-                last = cur;
-            }
+    int *cur;
+    for (cur = lbl_80554938[0]; cur != 0; cur = (int *)*cur) {
+        if (cur == node) continue;
+        if (last != 0) {
+            *prev = (int)cur;
             prev = cur;
+        } else {
+            prev = cur;
+            last = cur;
         }
     }
     if (prev != 0) {
@@ -152,6 +153,16 @@ int fn_8044F234(void* self)
     return (*(int*)(p + 0x68) + *(int*)(p + *(unsigned char*)((char*)self + 0xc) * 4 + 0x6c)) >> 16;
 }
 
+void fn_8044F258(char *self)
+{
+    char *p;
+    fn_8044D828(*(char **)(self + 4), (*(int *)(self + 0x2c) + *(int *)(self + 0x34)) >> 16);
+    fn_8044D860(*(char **)(self + 4), *(int *)(*(char **)(self + 8) + (unsigned char)self[0xc] * 4 + 0xac) >> 16);
+    p = *(char **)(self + 8);
+    fn_8044D918(*(char **)(self + 4), (*(int *)(p + 0x68) + *(int *)(p + (unsigned char)self[0xc] * 4 + 0x6c)) >> 16);
+    fn_8044D898(*(char **)(self + 4), *(unsigned char *)(*(char **)(self + 8) + (unsigned char)self[0xc] + 0xec));
+}
+
 void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
 
 int fn_80450410(int* p) {
@@ -168,6 +179,17 @@ void fn_80451748(float* m)
     m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f;
     m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f;
     m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
+}
+
+extern float fn_8044F2F8(void *);
+extern int fn_803C5908(float);
+extern float lbl_80495ED8;
+void fn_804517A0(float *m)
+{
+    m[0] = 0.0f; m[1] = 0.0f; m[2] = 0.0f;
+    m[3] = 0.0f; m[4] = 0.0f; m[5] = 0.0f;
+    m[6] = 0.0f; m[7] = 0.0f; m[8] = 0.0f;
+    m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
 }
 
 void fn_804533FC(void *self, unsigned short value)
