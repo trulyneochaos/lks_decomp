@@ -2244,7 +2244,7 @@ void fn_803B3B28(void)
 {
     unsigned char buf[3];
     buf[0] = 5;
-    buf[1] = (lbl_80557160 & 3) | ((lbl_80557161 & 0xf) << 2);
+    buf[1] = ((lbl_80557161 & 0xf) << 2) | (lbl_80557160 & 3);
     buf[2] = lbl_80557162;
     fn_803B3474(0xe0, buf, 3);
     fn_803B3028(2);
@@ -2354,6 +2354,16 @@ unsigned int fn_803B5164(unsigned int value)
     lbl_80558070 = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+void fn_803B51A8(void* addr, int size)
+{
+    unsigned int a = (unsigned int)addr;
+    int enabled = OSDisableInterrupts();
+    *(volatile unsigned short*)0xCC005030 = (*(volatile unsigned short*)0xCC005030 & 0xE000) | (a >> 16);
+    *(volatile unsigned short*)0xCC005032 = (*(volatile unsigned short*)0xCC005032 & 0x1F) | a;
+    *(volatile unsigned short*)0xCC005036 = (*(volatile unsigned short*)0xCC005036 & 0x8000) | ((unsigned int)size >> 5);
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_803B5224(void)
@@ -3498,6 +3508,23 @@ unsigned int fn_803C02C8(unsigned int value)
     lbl_8055823C = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+extern unsigned char lbl_80558238;
+extern char lbl_80558230[];
+void fn_803C030C(int unused, void *ctx)
+{
+    char buf[0x2c8];
+    *((unsigned short *)__peReg + 5) |= 8;
+    lbl_80558238 = 1;
+    if (lbl_8055823C != 0) {
+        OSClearContext(buf);
+        OSSetCurrentContext(buf);
+        ((void (*)(void))lbl_8055823C)();
+        OSClearContext(buf);
+        OSSetCurrentContext(ctx);
+    }
+    fn_803A3084(lbl_80558230);
 }
 
 void fn_803C088C(unsigned int a, unsigned int b)
