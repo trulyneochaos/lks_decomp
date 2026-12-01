@@ -2603,9 +2603,9 @@ int fn_803E7CAC(int a)
 
 signed char fn_803E7E20(void)
 {
-    signed char* p = (signed char*)lbl_804C8E38;
     signed char c;
-    char buf[24];
+    signed char* p = (signed char*)lbl_804C8E38;
+    char buf[8];
     if (fn_803E7CB4(lbl_805573C8, buf, 4) != 0) {
         for (; (c = *p) != -1; p += 5) {
             if (strcmp((char*)p + 1, buf) == 0) return c;
@@ -2614,13 +2614,14 @@ signed char fn_803E7E20(void)
     return -1;
 }
 
-int fn_803E7EA4(void)
+signed char fn_803E7EA4(void)
 {
-    unsigned char* p = lbl_804C8E80;
+    signed char* p = (signed char*)lbl_804C8E80;
+    signed char c;
     char buf[24];
     if (fn_803E7CB4(lbl_805573D0, buf, 3) != 0) {
-        for (; *p != 0xff; p += 4) {
-            if (strcmp((char*)p + 1, buf) == 0) return *p;
+        for (; (c = *p) != -1; p += 4) {
+            if (strcmp((char*)p + 1, buf) == 0) return c;
         }
     }
     return -1;
@@ -2725,7 +2726,7 @@ void fn_803E9954(void) {
     int i;
     *(int*)(lbl_805183A0 + 4 + *(volatile unsigned char*)lbl_805183A0 * 4) = OSDisableInterrupts();
     *(volatile unsigned char*)lbl_805183A0 = *(volatile unsigned char*)lbl_805183A0 + 1;
-    *(unsigned char*)(lbl_805183A0 + 0x28802) = 0;
+    *(volatile unsigned char*)(lbl_805183A0 + 0x28802) = 0;
     i = *(volatile unsigned char*)lbl_805183A0 - 1;
     *(volatile unsigned char*)lbl_805183A0 = i;
     OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + (unsigned char)i * 4));
@@ -2810,6 +2811,32 @@ int fn_803E9B24(void)
 
 extern void fn_80424438(void);
 void fn_803E9B50(void) { fn_80424438(); }
+
+int fn_803EA0E8(unsigned short *p)
+{
+    struct {
+        char pad[4];
+        unsigned short a;
+        unsigned short b;
+        unsigned short c;
+        unsigned char d;
+    } buf;
+    buf.d = 0;
+    buf.a = p[0];
+    buf.b = p[1];
+    buf.c = lbl_80540E80[0x1f];
+    lbl_80540E80[0x1e] = 2;
+    fn_803EA7D8(&buf);
+    fn_803EA9E0(&buf, fn_803E9B54);
+    return 1;
+}
+
+void fn_803EA150(void)
+{
+    lbl_80540E80[0x1e] = 0;
+    fn_803EAD04();
+    fn_803EADB0();
+}
 
 int fn_803EAAE8(void)
 {
