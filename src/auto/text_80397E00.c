@@ -1195,6 +1195,16 @@ void fn_803A1910(int *p, int val)
     OSRestoreInterrupts(enabled);
 }
 
+int fn_803A19D8(int *p)
+{
+    int enabled = OSDisableInterrupts();
+    int count = *p;
+    *p = count + 1;
+    fn_803A3084(p + 1);
+    OSRestoreInterrupts(enabled);
+    return count;
+}
+
 void OSInitThreadQueue(unsigned int* p)
 {
     p[1] = 0;
