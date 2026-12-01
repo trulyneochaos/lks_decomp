@@ -4066,7 +4066,7 @@ void fn_803C2044(char* p, int a, int b, int c, int d, int e, int f, int g, int v
 {
     fn_803C1E38();
     *(int*)(p + 0x18) = v;
-    *(unsigned char*)(p + 0x1f) &= ~2;
+    ((Byte1F*)(p + 0x1f))->f = 0;
 }
 
 void fn_803C2190(Bf2190 *p, unsigned int a, unsigned int b)
