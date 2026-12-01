@@ -460,6 +460,12 @@ void fn_804517A0(float *m)
 }
 
 extern float lbl_8055F8A0;
+extern float lbl_8055F8B0;
+extern float lbl_8055F8B8;
+extern float lbl_8055F8BC;
+extern double fn_803D4CB8(double);
+extern float fn_804528B0(void *, void *, int, int);
+extern void fn_80451F1C(void *, void *, float, float, float, float, float, float);
 extern void fn_803A6D94(float);
 void *fn_80451880(void *a, float x)
 {
