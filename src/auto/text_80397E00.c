@@ -1492,8 +1492,8 @@ extern int lbl_80557E30;
 extern int lbl_80557E34;
 extern int lbl_80557E38;
 extern int lbl_80557E3C;
-extern int lbl_804F1E20;
-extern int lbl_804F1E40;
+extern unsigned char lbl_804F1E20[];
+extern unsigned char lbl_804F1E40[];
 extern char lbl_804BFDFC[];
 int fn_803A4E7C(int value, void* out);
 extern int IOS_IoctlAsync(int, int, void*, unsigned, void*, unsigned, void*, void*);
@@ -1726,6 +1726,13 @@ float fn_803A7628(const float* v)
 float fn_803A766C(const float* a, const float* b)
 {
     return a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+}
+
+void fn_803A768C(const float* a, const float* b, float* dst)
+{
+    dst[0] = a[1]*b[2] - a[2]*b[1];
+    dst[1] = a[2]*b[0] - a[0]*b[2];
+    dst[2] = a[0]*b[1] - a[1]*b[0];
 }
 
 extern void fn_803ACCEC(void);
