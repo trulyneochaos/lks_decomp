@@ -1467,9 +1467,11 @@ void fn_803A3254(long long ticks)
 {
     extern void fn_803A2E04(void*);
     unsigned char alarm[0x38];
-    int enabled = OSDisableInterrupts();
-    void* thread = *(void**)0x800000E4;
+    void* thread;
+    int enabled;
 
+    enabled = OSDisableInterrupts();
+    thread = *(void**)0x800000E4;
     if (thread == 0) {
         OSRestoreInterrupts(enabled);
         return;
