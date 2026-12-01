@@ -121,6 +121,10 @@ void fn_803BCDA8(void*);
 void fn_803BCC1C(void*);
 typedef struct { unsigned short pad : 14; unsigned short a : 2; } Bf011C;
 typedef struct { unsigned int x : 8; unsigned int pad : 8; unsigned int d : 4; unsigned int m3 : 1; unsigned int b : 3; unsigned int a : 3; unsigned int keep : 3; unsigned int m2 : 1; unsigned int m1 : 1; } PE148;
+typedef struct { unsigned int a : 18; unsigned int f : 4; unsigned int b : 10; } GXBF254b;
+typedef struct { unsigned int a : 24; unsigned int f : 8; } GXBF174;
+typedef struct { unsigned int x : 8; unsigned int pad : 3; unsigned int p8 : 1; unsigned int p9 : 1; unsigned int p7 : 3; unsigned int p6 : 3; unsigned int p5 : 4; unsigned int p10 : 2; unsigned int p4 : 3; unsigned int p3 : 2; unsigned int p2 : 2; } GX2C98;
+void fn_803C2C98(int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char, unsigned int);
 extern float lbl_8055EF40;
 extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
 extern unsigned int lbl_805581A0, lbl_805581A4, lbl_805581A8;
@@ -3594,24 +3598,19 @@ void GXSetMisc(int token, unsigned int val) {
 }
 
 void fn_803C0028(void) {
-    volatile unsigned char* fb = (volatile unsigned char*)0xCC008000;
-    volatile unsigned int* fw = (volatile unsigned int*)0xCC008000;
     int level = OSDisableInterrupts();
-    *fb = 0x61;
-    *fw = 0x45000002;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = 0x45000002;
     if (*(int*)((char*)__GXData + 0x5fc) != 0) {
         fn_803C03F0();
     }
-    *fw = 0;
-    *fw = 0;
-    *fw = 0;
-    *fw = 0;
-    *fw = 0;
-    *fw = 0;
-    *fw = 0;
-    *fw = 0;
-    fn_80397E38();
-    lbl_80558238 = 0;
+    {
+        unsigned int z = 0;
+        volatile unsigned int* w = (volatile unsigned int*)0xCC008000;
+        *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z;
+        fn_80397E38();
+        lbl_80558238 = z;
+    }
     OSRestoreInterrupts(level);
     level = OSDisableInterrupts();
     while (lbl_80558238 == 0) {
@@ -3968,10 +3967,10 @@ void fn_803C1804(void* p, float x, float y, float z)
 
 void fn_803C1820(char *o, float *a, float *b, float *c)
 {
-    float x = *(float *)(o + 0x34);
+    float x = -*(float *)(o + 0x34);
     float y = *(float *)(o + 0x38);
     float z = *(float *)(o + 0x3c);
-    *a = -x;
+    *a = x;
     *b = -y;
     *c = -z;
 }
