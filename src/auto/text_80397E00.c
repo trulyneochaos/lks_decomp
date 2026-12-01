@@ -2275,7 +2275,7 @@ void fn_803B4B6C(void)
     fn_803B49D8(lbl_804C2060 + lbl_80558020 * 0x22);
 }
 
-void fn_803B4B84(unsigned int v)
+void fn_803B4B84(int v)
 {
     if (lbl_80558020 == v) {
         return;
@@ -2679,7 +2679,8 @@ void fn_803B7284(void)
     }
     if (lbl_80558100 == 1) {
         fn_803B51A8(lbl_804FAE00 + lbl_80558124 * 0x180, 0x180);
-        next = (lbl_80558124 + 1) % 3;
+        next = lbl_80558124 + 1;
+        next %= 3;
         if (next != lbl_80558128)
             lbl_80558124 = next;
     }
@@ -3506,6 +3507,15 @@ void fn_803C08C0(unsigned char* a, unsigned int* b)
 {
     *a = *(unsigned int*)((char*)__GXData + 0x7c);
     *b = (*(unsigned int*)((char*)__GXData + 0x7c) >> 16) & 7;
+}
+
+void fn_803C08DC(unsigned int a, unsigned int b)
+{
+    char* g = (char*)__GXData;
+    *(unsigned int*)(g + 0x7c) = (*(unsigned int*)(g + 0x7c) & 0xffc700ff) | ((a & 0xff) << 8) | ((b & 7) << 19);
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)(g + 0x7c);
+    *(unsigned short*)(g + 2) = 0;
 }
 
 void fn_803C1264(unsigned int v)
