@@ -2504,7 +2504,7 @@ extern unsigned int lbl_80558128;
 extern char lbl_804FB280[];
 extern char lbl_804FAE00[];
 void fn_803B7024(void);
-void fn_803BC538(void*);
+void* fn_803BC538(void*);
 void fn_803B51A8(void*, int);
 void fn_803B7284(void)
 {
