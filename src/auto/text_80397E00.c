@@ -127,6 +127,8 @@ extern unsigned long lbl_80558188;
 extern unsigned long lbl_8055818C;
 void fn_803B8600(void);
 typedef struct { unsigned pad : 28; unsigned b : 2; unsigned a : 2; } Bf2190;
+typedef struct { unsigned p0 : 29; unsigned f : 1; unsigned p1 : 2; } Bf3DC8;
+typedef struct { unsigned p0 : 8; unsigned a : 5; unsigned p1 : 5; unsigned b : 5; unsigned p2 : 9; } Bf3418;
 extern int lbl_805581D4, lbl_805581D0;
 void fn_803BCDA8(void*);
 void fn_803BCC1C(void*);
