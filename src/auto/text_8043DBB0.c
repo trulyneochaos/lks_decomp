@@ -514,18 +514,18 @@ extern "C" void fn_80443918(int arg, ChildA *object)
 {
     object->s10(arg);
 }
+#pragma cplusplus on
 extern "C" void fn_804436D8(char *self, int arg)
 {
     if (self[0xcf] & 1) {
         ((ParentA *)self)->s18();
+        void **node = *(void ***)(self + 0x14);
         void **end = (void **)(self + 0x14);
-        void **node = *(void ***)end;
         for (; node != end; node = (void **)*node) {
             ((ChildA *)(node - 1))->s14(arg);
         }
     }
 }
-
 extern "C" void fn_8044375C(char *self, char *other)
 {
     if (*(int *)(self + 0xc) != 0 && ((other[0x50] >> 3) & 1)) {
