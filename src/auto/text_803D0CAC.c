@@ -43,6 +43,21 @@ extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
+typedef struct {
+    char gpr;
+    char fpr;
+    char reserved[2];
+    char *input_arg_area;
+    char *reg_save_area;
+} __va_list_struct;
+typedef __va_list_struct va_list[1];
+extern void *__builtin_va_info(va_list *);
+#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
+extern char lbl_80542F20[];
+extern char lbl_80557418[];
+extern void fn_803CCA5C(char *, const char *, va_list);
+extern int sprintf(char *, const char *, ...);
+extern void OSReport(const char *, ...);
 extern void fn_803EB1D4(void);
 extern char lbl_80543700[];
 extern void fn_8039AEDC(void (*)(void), void *);
