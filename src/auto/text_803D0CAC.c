@@ -2535,6 +2535,16 @@ unsigned char fn_803E7BA8(void)
 
 void fn_803E7BFC(int p) { fn_803E734C(p, 0x20); }
 
+unsigned char fn_803E7C04(void) {
+    unsigned char v;
+    if (fn_803E70D0(&v, 0x21) == 0) {
+        v = 0;
+    } else if (v != 1) {
+        v = 0;
+    }
+    return v;
+}
+
 int fn_803E7CAC(int a)
 {
     return fn_803E734C(a, 0x1f);
