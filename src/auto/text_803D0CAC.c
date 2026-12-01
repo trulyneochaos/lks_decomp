@@ -2683,8 +2683,8 @@ void fn_803E9614(unsigned int *p)
 }
 
 int fn_803E9628(LHead* h, int n) {
-    LNode* p = h->first;
     int cnt = 0;
+    LNode* p = h->first;
     int m;
     while (p != 0 && p->count <= 0) {
         p = p->next;
@@ -2777,9 +2777,10 @@ int fn_803E9AB0(void)
 
 void fn_803E9AB8(void)
 {
-    unsigned int i = lbl_805183A0[0] - 1;
-    lbl_805183A0[0] = i;
-    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + ((i * 4) & 0x3fc)));
+    int n = lbl_805183A0[0] - 1;
+    int v = *(int*)(lbl_805183A0 + 4 + ((n * 4) & 0x3fc));
+    lbl_805183A0[0] = n;
+    OSRestoreInterrupts(v);
 }
 
 void fn_803E9ADC(void)
@@ -2836,6 +2837,12 @@ void fn_803EA150(void)
     lbl_80540E80[0x1e] = 0;
     fn_803EAD04();
     fn_803EADB0();
+}
+
+int fn_803EA184(int a)
+{
+    fn_803E9F10(lbl_80540E80, a);
+    return 1;
 }
 
 int fn_803EAAE8(void)
