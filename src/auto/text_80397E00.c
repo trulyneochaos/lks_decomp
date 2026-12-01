@@ -1624,6 +1624,26 @@ unsigned int fn_803C02C8(unsigned int value)
     return old;
 }
 
+extern int StmReady_80557DEC;
+extern int StmImDesc_80557DF0;
+extern unsigned char lbl_804F1B40[];
+extern unsigned char lbl_804F1B60[];
+extern int fn_803E1F10(int, int, void*, int, void*, int);
+extern int StmVdInUse_80557DFC;
+extern int NANDInit(void);
+extern int PlayRecordTerminate_80557E18;
+extern int PlayRecordGet_80557E10;
+extern int PlayRecordState_805570D0;
+extern int PlayRecordError_80557E14;
+extern int PlayRecordRetry_80557E20;
+extern int PlayRecordTerminated_80557E1C;
+extern int PlayRecordLastError_80557E24;
+extern void PlayRecordCallback_803A403C(int, int);
+void fn_803C1954(char *a, int *b)
+{
+    *(int *)(a + 0xc) = *b;
+}
+
 void fn_803C21A4(void* p, int v) {
     *(int*)((char*)p + 0x18) = v;
 }
