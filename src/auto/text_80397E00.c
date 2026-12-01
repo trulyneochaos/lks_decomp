@@ -2264,24 +2264,22 @@ void fn_803B58C8(void)
 void fn_803B5A54(int* p)
 {
     int idx = p[3];
-    int* head;
-    int* tail;
+    int* head = (int*)lbl_804F7190[idx];
+    int* tail = (int*)lbl_804F7210[idx];
     int* next;
     int* prev;
 
-    if (lbl_804F7190[idx] == lbl_804F7210[idx]) {
+    if (head == tail) {
         lbl_804F7210[idx] = 0;
         lbl_804F7190[idx] = 0;
         return;
     }
-    head = (int*)lbl_804F7190[idx];
     if (p == head) {
         next = (int*)p[0];
         lbl_804F7190[idx] = next;
         next[1] = 0;
         return;
     }
-    tail = (int*)lbl_804F7210[idx];
     if (p == tail) {
         prev = (int*)p[1];
         lbl_804F7210[idx] = prev;
