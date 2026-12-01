@@ -30,6 +30,20 @@ void fn_8044CEA0(void (*callback)(void)) {
     lbl_805542E8[0] = callback;
 }
 
+void fn_8044D7FC(char *a)
+{
+    *(int *)(lbl_805542EC + lbl_80554288[*(int *)(a + 0x18)] * 100) = 0;
+}
+
+void fn_8044D828(char *a, int b)
+{
+    char *p = lbl_805542EC + lbl_80554288[*(int *)(a + 0x18)] * 100;
+    *(int *)(p + 8) = b;
+    *(unsigned int *)(p + 4) |= 0x10000000;
+}
+
+void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
+
 int fn_80450410(int* p) {
     return p[1];
 }
