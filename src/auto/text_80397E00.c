@@ -3542,9 +3542,6 @@ extern unsigned char lbl_80557169;
 extern unsigned char lbl_8055716A;
 extern unsigned int lbl_80558020;
 extern unsigned int lbl_80558018;
-extern unsigned char lbl_80557170;
-extern unsigned int lbl_80558028;
-extern unsigned int lbl_8055801C;
 extern unsigned char lbl_804C2060[];
 void fn_803B3474(int, void*, int);
 void fn_803B3028(int);
@@ -3564,6 +3561,19 @@ void fn_803C0134(unsigned short param_1)
 {
     volatile unsigned short* reg = (volatile unsigned short*)__peReg;
     reg[1] = (reg[1] & 0xFFEF) | ((param_1 & 1) << 4);
+}
+
+void fn_803C0148(int mode, unsigned int b, unsigned int a, unsigned int d)
+{
+    PE148 v;
+    *(unsigned short *)&v = *((volatile unsigned short *)__peReg + 1);
+    v.m1 = (mode == 1 || mode == 3);
+    v.m2 = (mode == 2);
+    v.m3 = (mode == 3);
+    v.d = d;
+    v.a = a;
+    v.b = b;
+    *((volatile unsigned short *)__peReg + 1) = *(unsigned short *)&v;
 }
 
 void fn_803C01A4(unsigned short param_1) {
