@@ -179,6 +179,8 @@ typedef struct {
     unsigned int p6;
     unsigned int p7a : 31; unsigned int g : 1;
 } GXS21E4;
+typedef struct { unsigned int a : 27; unsigned int z : 1; unsigned int y : 3; unsigned int x : 1; } GXBF228;
+typedef struct { unsigned int a : 25; unsigned int f : 1; unsigned int b : 6; } GXBF22C;
 typedef struct { unsigned char a : 6; unsigned char f : 1; unsigned char b : 1; } Byte1F;
 void fn_803C1E38(void);
 void fn_803BF708(int, int, int*, int*, int*);
@@ -4391,16 +4393,16 @@ void fn_803C31B8(int i, unsigned int a, unsigned int b, unsigned int c, unsigned
     *(unsigned short*)(gx + 2) = 0;
 }
 
-void fn_803C31F8(int i, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
+void fn_803C31F8(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
 {
     char* gx = (char*)__GXData;
     GX31F8 v = *(GX31F8*)(gx + i * 4 + 0x180);
     v.f13 = b;
-    if (b < 2) {
+    if (b <= 1) {
         v.f10 = d;
         v.f14 = c;
     } else {
-        v.f10 = b >> 1;
+        v.f10 = (b & 6) >> 1;
         v.f14 = 3;
     }
     *(volatile unsigned char*)0xCC008000 = 0x61;
