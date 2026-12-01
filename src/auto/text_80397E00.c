@@ -18,6 +18,10 @@ typedef struct {
     OSShutdownFunctionInfo* tail;
 } OSShutdownFunctionQueue;
 extern OSShutdownFunctionQueue ShutdownFunctionQueue_80557DC8;
+extern void* BootInfo_80557E7C;
+extern void* FstStart_80557E78;
+extern unsigned int MaxEntryNum_80557E70;
+extern void* FstStringStart_80557E74;
 unsigned int __DVDGetCoverStatus(void);
 int __OSGetRTCFlags(unsigned int*);
 int __OSSyncSram(void);
