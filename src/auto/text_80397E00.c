@@ -2425,6 +2425,11 @@ void fn_803BA634(unsigned int* a, unsigned int* b) {
     *b = lbl_80557194;
 }
 
+unsigned int fn_803BC398(void)
+{
+    return (*(volatile unsigned short*)0xCC005004 << 16) | *(volatile unsigned short*)0xCC005006;
+}
+
 extern unsigned long lbl_805581C8;
 unsigned long fn_803BC480(void)
 {
