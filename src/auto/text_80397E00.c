@@ -17,6 +17,16 @@ void fn_803B49D8(void*);
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
 extern float lbl_8055F008;
+extern int lbl_805580D8;
+extern void* lbl_805580E4;
+extern int lbl_805580E8;
+extern unsigned short lbl_805580D6;
+extern char lbl_804FA420[];
+extern int lbl_80558114;
+extern unsigned int lbl_80558100;
+extern unsigned int lbl_80558124;
+extern unsigned int lbl_80558128;
+extern char lbl_804FAE00[];
 
 extern unsigned char lbl_80557160;
 extern unsigned char lbl_80557161;
