@@ -4224,6 +4224,11 @@ void fn_803C3024(unsigned int v)
     *(unsigned int*)((char*)__GXData + 0x5fc) |= 6;
 }
 
+void fn_803C3044(int a)
+{
+    fn_803C2C98(a, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
