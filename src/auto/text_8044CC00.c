@@ -20,6 +20,7 @@ typedef struct LinkNode {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80554288[];
+extern char lbl_80554278[];
 extern char *lbl_805542EC;
 extern void fn_8044CC00(void *p);
 extern char lbl_804D6838[];
@@ -48,6 +49,22 @@ void fn_8044D860(char *self, int v) {
     *(unsigned int *)(e + 4) |= 0x40000000;
 }
 
+void fn_8044D898(char *self, int v) {
+    char *e = lbl_805542EC + lbl_80554288[*(int *)(self + 0x18)] * 100;
+    int c;
+    if (v < 0) c = 0;
+    else { c = 0x7f; if (v < 0x80) c = v; }
+    *(int *)(e + 0x10) = c;
+    fn_8044CC00(e);
+    *(unsigned int *)(e + 4) |= 0x40000000;
+}
+
+void fn_8044D918(char *self, int v) {
+    char *e = lbl_805542EC + lbl_80554288[*(int *)(self + 0x18)] * 100;
+    *(int *)(e + 0x14) = v;
+    *(unsigned int *)(e + 4) |= 0x40000000;
+}
+
 int fn_8044F234(void* self)
 {
     char* p = *(char**)((char*)self + 8);
@@ -63,6 +80,13 @@ int fn_80450410(int* p) {
 void fn_80450418(char *obj)
 {
     fn_8044E958(obj + 0x14);
+}
+
+void fn_80451748(float* m)
+{
+    m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f;
+    m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f;
+    m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
 }
 
 void fn_804533FC(void *self, unsigned short value)
