@@ -3832,12 +3832,11 @@ void fn_803C094C(unsigned int v)
 void fn_803C0974(unsigned int v)
 {
     char* g = (char*)__GXData;
-    unsigned int* p = (unsigned int*)(g + 0x254);
-    *p = (*p & 0xfff7ffff) | ((v & 1) << 19);
+    ((GXBF254B*)(g + 0x254))->f = v;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = 0xfe080000;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *p;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(g + 0x254);
 }
 
 void fn_803C09A8(void)
@@ -3939,12 +3938,11 @@ void fn_803C1264(unsigned int v)
 
 void fn_803C150C(void)
 {
-    unsigned int a = 0x55000000 | 0x3FF;
-    unsigned int b = 0x56000000 | 0x3FF;
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = a;
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = b;
+    volatile unsigned int *p = (volatile unsigned int *)0xCC008000;
+    *(volatile unsigned char *)p = 0x61;
+    *p = 0x550003FF;
+    *(volatile unsigned char *)p = 0x61;
+    *p = 0x560003FF;
     *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
@@ -4282,6 +4280,18 @@ void __GXFlushTextureState(void)
 void fn_803C3178(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
     char* gx = (char*)__GXData;
     GXW4* p = (GXW4*)(gx + i * 4 + 0x180);
+    p->f0 = a;
+    p->f1 = b;
+    p->f2 = c;
+    p->f3 = d;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)p;
+    *(unsigned short*)(gx + 2) = 0;
+}
+
+void fn_803C31B8(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
+    char* gx = (char*)__GXData;
+    GXW3* p = (GXW3*)(gx + i * 4 + 0x1c0);
     p->f0 = a;
     p->f1 = b;
     p->f2 = c;
