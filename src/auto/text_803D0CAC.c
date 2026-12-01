@@ -2273,7 +2273,7 @@ int fn_803E5500(int* a, int* b, int* list)
     int x, y;
     *a = 0;
     *b = 0;
-    for (; *list != 0; list++) {
+    while (*list != 0) {
         x = 0;
         y = 0;
         r = fn_803E0238((char*)*list, &x, &y);
@@ -2284,8 +2284,40 @@ int fn_803E5500(int* a, int* b, int* list)
             return r;
         }
         r = 0;
+        list++;
     }
     return r;
+}
+
+int fn_803E56C4(int a, int b, int c, int d, int* blk)
+{
+    if (!nandIsInitialized())
+        return -0x80;
+    blk[1] = d;
+    blk[0x90 / 4] = a;
+    blk[0x94 / 4] = b;
+    blk[0x98 / 4] = c;
+    blk[0xa4 / 4] = 0;
+    blk[0xa8 / 4] = 0;
+    blk[0xac / 4] = 0;
+    blk[0xb0 / 4] = 0;
+    blk[0xb4 / 4] = (int)lbl_804C8BB0;
+    blk[0x7c / 4] = 0x14;
+    return nandConvertErrorCode(fn_803E0370(fn_803E5360(), &blk[0x9c / 4], &blk[0xa0 / 4], fn_803E5770, blk));
+}
+
+int reserveFileDescriptor(void)
+{
+    int ok;
+    int lvl = OSDisableInterrupts();
+    if (lbl_805572B8 == -0xff) {
+        lbl_805572B8 = -0xfe;
+        ok = 0;
+    } else {
+        ok = 1;
+    }
+    OSRestoreInterrupts(lvl);
+    return !ok;
 }
 
 extern void fn_803E6488(void);
