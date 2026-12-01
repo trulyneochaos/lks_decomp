@@ -1527,6 +1527,10 @@ void fn_803A8698(void)
     fn_803A3084(__DVDThreadQueue);
 }
 
+void fn_803A8754(void)
+{
+}
+
 extern void OSSleepThread(void *);
 extern void fn_803ADF00(void);
 extern void fn_803A3084(void *);
