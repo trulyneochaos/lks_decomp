@@ -157,6 +157,10 @@ void fn_80137790(void *a, int *b)
 
 void fn_8013779C(void* a, int* b) { fn_80135EEC(a, b[2], 6); }
 
+void fn_801377A8(void* a, int* b) {
+    fn_80135EEC(a, b[2], 7);
+}
+
 void fn_801377CC(void* a, void* b) { fn_80136EE0(a, b, lbl_8055A828); }
 
 extern float lbl_8055A82C;
