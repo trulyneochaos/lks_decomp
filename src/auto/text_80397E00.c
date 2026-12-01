@@ -1309,21 +1309,22 @@ unsigned short fn_803A15D0(int chan)
 
 void fn_803A1648(int chan, unsigned int value)
 {
-    OSSramEx* sramEx = 0;
+    OSSramEx* sramEx;
     int enabled = OSDisableInterrupts();
 
     if (Scb_804F10A0.locked) {
         OSRestoreInterrupts(enabled);
+        sramEx = 0;
     } else {
         Scb_804F10A0.interruptLevel = enabled;
         Scb_804F10A0.locked = 1;
         sramEx = &Scb_804F10A0.sramEx;
     }
-    if (value == sramEx->wirelessPadID[chan]) {
-        UnlockSram(0, 0x14);
-    } else {
+    if (value != sramEx->wirelessPadID[chan]) {
         sramEx->wirelessPadID[chan] = value;
         UnlockSram(1, 0x14);
+    } else {
+        UnlockSram(0, 0x14);
     }
 }
 
@@ -1555,6 +1556,16 @@ void __OSStartPlayRecord(void)
         PlayRecordLastError_80557E24 = 0;
         PlayRecordCallback_803A403C(0, 0);
     }
+}
+
+int fn_803A4C34(int param_1, void* param_2)
+{
+    lbl_804F1E20 = param_1;
+    if (IOS_IoctlAsync(lbl_805570D8, 0x28, &lbl_804F1E20, 0x20, &lbl_804F1E40, 0x20, (void*)fn_803A4E7C, param_2) < 0) {
+        return -42;
+    }
+    lbl_80557E34 = 1;
+    return 0;
 }
 
 extern unsigned int lbl_80557F48;
