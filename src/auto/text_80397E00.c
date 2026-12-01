@@ -3439,8 +3439,7 @@ void fn_803BFA28(void)
 
 void fn_803BFC60(unsigned int v)
 {
-    unsigned int* p = (unsigned int*)((char*)__GXData + 0x254);
-    *p = (*p & ~0xf) | (v & 0xf);
+    ((GXBF4*)((char*)__GXData + 0x254))->f = v;
     *(unsigned int*)((char*)__GXData + 0x5fc) |= 0x2000004;
 }
 
