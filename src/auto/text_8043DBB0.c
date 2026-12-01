@@ -368,6 +368,7 @@ extern "C" void fn_804439DC(char *self, DispatchObject *object)
     DispatchNode *new_var;
     DispatchNode *next;
     DispatchNode *end;
+    int zero = 0;
     if (o != 0)
         o->slot14();
     next = *(DispatchNode **)(self + 0x20);
@@ -379,8 +380,8 @@ extern "C" void fn_804439DC(char *self, DispatchObject *object)
         if ((object == 0) || (node->object == object)) {
             DispatchNode *it = node;
             fn_80449EF8(self + 0x1c, &it);
-            node->object = 0;
-            node->id = 0;
+            node->object = (DispatchObject *)zero;
+            node->id = zero;
         }
     }
 }
@@ -444,4 +445,108 @@ unsigned int fn_80443DE8(void* self)
 {
     return *(unsigned int*)((char*)self + 0x28);
 }
+#pragma cplusplus on
+class ChildA {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10(int);
+    virtual void s14(int);
+};
+class ChildB {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1C(int);
+};
+class ParentA {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+};
+class ParentB {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1C();
+    virtual void s20();
+};
+class ParentC {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1C();
+    virtual void s20();
+    virtual void s24();
+    virtual void s28();
+    virtual void s2C();
+    virtual void s30();
+    virtual void s34();
+    virtual void s38();
+    virtual void s3C();
+    virtual void s40();
+    virtual void s44();
+    virtual void s48();
+    virtual void s4C();
+    virtual void s50();
+    virtual void s54();
+    virtual void s58();
+    virtual void s5C();
+    virtual void s60();
+};
+extern "C" long long fn_80443CE8(void *);
+extern "C" void fn_8043E6D4(long long *, void *, int *);
 
+extern "C" void fn_80443918(int arg, ChildA *object)
+{
+    object->s10(arg);
+}
+
+extern "C" void fn_804436D8(char *self, int arg)
+{
+    if (self[0xcf] & 1) {
+        ((ParentA *)self)->s18();
+        void **end = (void **)(self + 0x14);
+        void **node = *(void ***)end;
+        for (; node != end; node = (void **)*node) {
+            ((ChildA *)(node - 1))->s14(arg);
+        }
+    }
+}
+
+extern "C" void fn_8044375C(char *self, char *other)
+{
+    if (*(int *)(self + 0xc) != 0 && ((other[0x50] >> 3) & 1)) {
+        long long r;
+        int color;
+        ((ParentC *)self)->s60();
+        color = 0xff00ff;
+        r = fn_80443CE8(self);
+        fn_8043E6D4(&r, self + 0x4c, &color);
+    }
+}
+
+extern "C" void fn_804437D8(char *self, unsigned int flags)
+{
+    ((ParentB *)self)->s20();
+    if ((self[0xcf] & 1) || !(flags & 1)) {
+        void **end = (void **)(self + 0x14);
+        void **node = *(void ***)end;
+        for (; node != end; node = (void **)*node) {
+            ((ChildB *)(node - 1))->s1C(flags);
+        }
+    }
+}
+#pragma cplusplus reset
