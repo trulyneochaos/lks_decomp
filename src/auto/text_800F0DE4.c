@@ -14,7 +14,13 @@ int fn_800F0DF4(char *p)
 }
 void fn_800F0E04(char *p) { (p + 0x20000)[0x2a4] = 1; }
 
-void fn_800F0E14(int p) { char *q = (char *)(p + 0x20000); *(q + 0x2a4) = 0; }
+volatile unsigned char fn_800F0E14(char *p)
+{
+  unsigned int new_var;
+  p[0x202a4] = 0;
+  new_var = p[0x202a4];
+  p[0x202a4] = 0 * new_var;
+}
 
 #pragma global_optimizer off
 unsigned char fn_800F0E24(int self) { return *(unsigned char *)(self + 0x202a4); }
