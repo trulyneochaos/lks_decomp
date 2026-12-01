@@ -2510,6 +2510,13 @@ void fn_803C1570(void* p, float x, float y, float z)
     *(float*)((char*)p + 0x24) = z;
 }
 
+void fn_803C17D8(void* p, float x, float y, float z)
+{
+    *(float*)((char*)p + 0x28) = x;
+    *(float*)((char*)p + 0x2c) = y;
+    *(float*)((char*)p + 0x30) = z;
+}
+
 extern int StmReady_80557DEC;
 extern int StmImDesc_80557DF0;
 extern unsigned char lbl_804F1B40[];
