@@ -2442,6 +2442,10 @@ void fn_803E99FC(void)
 {
 }
 
+void fn_803E9A04(void)
+{
+}
+
 int fn_803E9AB0(void)
 {
     return 2;
