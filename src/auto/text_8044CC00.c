@@ -118,6 +118,7 @@ void fn_8044D918(char *self, int v) {
 }
 
 #pragma optimize_for_size on
+#pragma dont_inline reset
 int fn_8044E44C(int x)
 {
     int i;
@@ -333,6 +334,14 @@ void fn_8044FF78(char *a, char *b) {
     }
     *(unsigned int *)(a + 0xc) = *(unsigned short *)(a + 8);
 }
+
+void fn_80450004(void)
+{
+    if (lbl_80554E0C != 0) return;
+    lbl_80554E0C = 1;
+    lbl_80554E08[0] = 0;
+}
+
 void fn_804501B0(int *a, char *b, int c, int d, int e) {
     int l;
     int z;
