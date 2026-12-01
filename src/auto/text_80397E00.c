@@ -135,7 +135,7 @@ typedef struct { unsigned pad : 28; unsigned b : 2; unsigned a : 2; } Bf2190;
 typedef struct { unsigned p0 : 29; unsigned f : 1; unsigned p1 : 2; } Bf3DC8;
 typedef struct { unsigned int p0 : 27; unsigned int f : 1; unsigned int p1 : 4; } Bf3C90;
 typedef struct { unsigned int p0 : 13; unsigned int a : 5; unsigned int p1 : 5; unsigned int b : 5; unsigned int p2 : 4; } Bf33C8;
-typedef struct { unsigned int a : 11; unsigned int p0 : 1; unsigned int b : 11; unsigned int p1 : 1; unsigned int op : 8; } Bf3308;
+typedef struct { unsigned int op : 8; unsigned int p1 : 1; unsigned int b : 11; unsigned int p0 : 1; unsigned int a : 11; } Bf3308;
 typedef struct { unsigned p0 : 8; unsigned a : 5; unsigned p1 : 5; unsigned b : 5; unsigned p2 : 9; } Bf3418;
 extern int lbl_805581D4, lbl_805581D0;
 void fn_803BCDA8(void*);
@@ -4255,33 +4255,30 @@ void fn_803C2574(unsigned int* a, int b)
     a[0] = v;
 }
 
+#pragma push
+#pragma optimize_for_size on
 void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd)
 {
     unsigned int* p = (unsigned int*)region;
     GXTexRegionBits r;
 
-    if (sizeEven == 1) {
-        sizeEven = 4;
-    } else if (sizeEven > 1) {
-        if (sizeEven < 3)
-            sizeEven = 5;
-    } else if (sizeEven >= 0) {
-        sizeEven = 3;
+    switch (sizeEven) {
+    case 0: sizeEven = 3; break;
+    case 1: sizeEven = 4; break;
+    case 2: sizeEven = 5; break;
+    default: break;
     }
     *(unsigned int*)&r = 0;
     r.addr = tmemAddrEven >> 5;
     r.size0 = sizeEven;
     r.size1 = sizeEven;
     p[0] = *(unsigned int*)&r;
-    if (sizeOdd == 2) {
-        sizeOdd = 5;
-    } else if (sizeOdd > 2) {
-        if (sizeOdd < 4)
-            sizeOdd = 0;
-    } else if (sizeOdd == 0) {
-        sizeOdd = 3;
-    } else if (sizeOdd >= 0) {
-        sizeOdd = 4;
+    switch (sizeOdd) {
+    case 0: sizeOdd = 3; break;
+    case 1: sizeOdd = 4; break;
+    case 2: sizeOdd = 5; break;
+    case 3: sizeOdd = 0; break;
+    default: break;
     }
     ((unsigned char*)region)[0xc] = is32bMipmap;
     ((unsigned char*)region)[0xd] = 1;
@@ -4291,7 +4288,7 @@ void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int 
     r.size1 = sizeOdd;
     p[1] = *(unsigned int*)&r;
 }
-
+#pragma pop
 void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
 {
     r->base = (addr - 0x80000) >> 9;
@@ -4301,13 +4298,17 @@ void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
 
 void fn_803C26DC(void)
 {
-    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
-    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
+    volatile unsigned char* f8 = (volatile unsigned char*)0xCC008000;
+    volatile unsigned int* f32 = (volatile unsigned int*)0xCC008000;
+    unsigned int v;
+
     __GXFlushTextureState();
+    v = 0x66001000;
     *f8 = 0x61;
-    *f32 = 0x66001000;
+    *f32 = v;
+    v += 0x100;
     *f8 = 0x61;
-    *f32 = 0x66001100;
+    *f32 = v;
     __GXFlushTextureState();
 }
 
@@ -4515,17 +4516,23 @@ void fn_803C3308(int i, unsigned int* p)
 {
     unsigned int v0 = p[0];
     unsigned int v1 = p[1];
-    unsigned int w0 = ((i * 2 + 0xe0) << 24) | ((v0 >> 16) & 0x7ff) | ((v1 & 0x7ff) << 12);
-    unsigned int w1 = ((i * 2 + 0xe1) << 24) | ((v1 >> 16) & 0x7ff) | ((v0 & 0x7ff) << 12);
+    Bf3308 w0;
+    Bf3308 w1;
     char* gx;
+    *(unsigned int*)&w0 = (i * 2 + 0xe0) << 24;
+    w0.a = v0 >> 16;
+    w0.b = v1 & 0x7ff;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w0;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w0;
+    *(unsigned int*)&w1 = (i * 2 + 0xe1) << 24;
+    w1.a = v1 >> 16;
+    w1.b = v0 & 0x7ff;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
     gx = (char*)__GXData;
     *(unsigned short*)(gx + 2) = 0;
 }
@@ -4946,15 +4953,17 @@ void fn_803C44CC(float a, float b) {
 void fn_803C44FC(int x, int y, int w, int h)
 {
     char* g = (char*)__GXData;
-    int y1 = y + 0x156;
-    int x1 = x + 0x156;
     GXViewport* a = (GXViewport*)(g + 0x148);
     GXViewport* b = (GXViewport*)(g + 0x14c);
+    int y1 = y + 0x156;
+    int x1 = x + 0x156;
+    int y2 = y1 + h;
+    int x2 = x1 + w;
 
     a->y = y1;
     a->x = x1;
-    b->y = y1 + h - 1;
-    b->x = x1 + w - 1;
+    b->y = y2 - 1;
+    b->x = x2 - 1;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(g + 0x148);
     *(volatile unsigned char*)0xCC008000 = 0x61;
