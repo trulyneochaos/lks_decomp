@@ -12,7 +12,7 @@ typedef struct {
     OSShutdownFunctionInfo* tail;
 } OSShutdownFunctionQueue;
 extern OSShutdownFunctionQueue ShutdownFunctionQueue_80557DC8;
-int __DVDGetCoverStatus(void);
+unsigned int __DVDGetCoverStatus(void);
 int __OSGetRTCFlags(unsigned int*);
 int __OSSyncSram(void);
 
