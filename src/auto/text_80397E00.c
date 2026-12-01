@@ -1688,6 +1688,14 @@ void fn_803A50B8(void)
   }
 }
 
+void __init_cpp(void)
+{
+    void (**p)(void);
+    for (p = _ctors; *p != 0; p++) {
+        (*p)();
+    }
+}
+
 extern float __frsqrte(float);
 extern double fn_803D4BE0(double x);
 extern double fn_803D46D8(double x);
