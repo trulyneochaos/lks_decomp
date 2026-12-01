@@ -2357,6 +2357,31 @@ int reserveFileDescriptor(void)
     return !ok;
 }
 
+extern unsigned char Initialized_8055835E;
+extern unsigned char BgJobStatus_80558348;
+extern unsigned char IsDevKit_8055835C;
+extern const char *__SCVersion;
+extern void OSInitThreadQueue(void *);
+extern int NANDInit(void);
+extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
+void SCInit(void)
+{
+    int en = OSDisableInterrupts();
+    if (Initialized_8055835E) {
+        OSRestoreInterrupts(en);
+        return;
+    }
+    Initialized_8055835E = 1;
+    BgJobStatus_80558348 = 1;
+    OSRestoreInterrupts(en);
+    OSRegisterVersion(__SCVersion);
+    OSInitThreadQueue(Control_80510200);
+    if (OSGetConsoleType() & 0x10000000)
+        IsDevKit_8055835C = 1;
+    if (NANDInit() != 0 || SCReloadConfFileAsync(ConfBuf_805103A0, 0x4000, 0) != 0)
+        BgJobStatus_80558348 = 2;
+}
+
 void fn_803E63FC(int p)
 {
     if (p == 0) {
@@ -2578,11 +2603,12 @@ int fn_803E7CAC(int a)
 
 signed char fn_803E7E20(void)
 {
-    unsigned char* p = lbl_804C8E38;
+    signed char* p = (signed char*)lbl_804C8E38;
+    signed char c;
     char buf[24];
     if (fn_803E7CB4(lbl_805573C8, buf, 4) != 0) {
-        for (; *p != 0xff; p += 5) {
-            if (strcmp((char*)p + 1, buf) == 0) return *p;
+        for (; (c = *p) != -1; p += 5) {
+            if (strcmp((char*)p + 1, buf) == 0) return c;
         }
     }
     return -1;
@@ -2624,9 +2650,11 @@ int* fn_803E8A00(unsigned int n)
 {
     int t = fn_803E9AB0();
     int* r = 0;
-    if ((unsigned char)t < 8 && n < 4) {
+    if ((unsigned char)t < 8) {
         int* e;
         int* slots;
+        if (n >= 4)
+            return 0;
         fn_803E9ADC();
         slots = (int*)(lbl_805183A0 + 0x30000 - 0x7720 + ((unsigned char)t) * 16);
         e = (int*)slots[(unsigned char)n];
@@ -2748,9 +2776,9 @@ int fn_803E9AB0(void)
 
 void fn_803E9AB8(void)
 {
-    unsigned char i = lbl_805183A0[0] - 1;
+    unsigned int i = lbl_805183A0[0] - 1;
     lbl_805183A0[0] = i;
-    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + i * 4));
+    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + ((i * 4) & 0x3fc)));
 }
 
 void fn_803E9ADC(void)
