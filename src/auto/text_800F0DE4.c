@@ -12,7 +12,10 @@ int fn_800F0DF4(char *p)
 {
   p[0x202a3] = 0;
 }
-void fn_800F0E04(char *p) { (p + 0x20000)[0x2a4] = 1; }
+volatile int fn_800F0E04(char *p)
+{
+  *((unsigned char *) (p + 0x202a4)) = 1;
+}
 
 volatile unsigned char fn_800F0E14(char *p)
 {
