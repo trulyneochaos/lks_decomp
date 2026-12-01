@@ -2700,6 +2700,11 @@ int fn_803ED534(void)
 void fn_803F62C8(void) {
 }
 
+void* fn_803F8534(void* p)
+{
+    return fn_803E8690(p);
+}
+
 int fn_80415720(void)
 {
     return 0x0;
