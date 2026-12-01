@@ -65,7 +65,39 @@ void fn_8044D918(char *self, int v) {
     *(unsigned int *)(e + 4) |= 0x40000000;
 }
 
+int fn_8044E44C(int x)
+{
+    int i;
+    for (i = 0; i < 16; i++) {
+        if (lbl_80554278[i] < 0) {
+            lbl_80554278[i] = x;
+            lbl_80554288[x] = i;
+            return i;
+        }
+    }
+    return -1;
+}
+
 int fn_8044E4A0(int i) { return lbl_80554288[i]; }
+
+void fn_8044E4B4(int i)
+{
+    char c = lbl_80554278[i];
+    lbl_80554278[i] = -1;
+    lbl_80554288[c] = -1;
+}
+
+void fn_8044E4DC(int i)
+{
+    char c = lbl_80554288[i];
+    if (c < 0) return;
+    lbl_80554288[i] = -1;
+    lbl_80554278[c] = -1;
+}
+
+extern int lbl_804D5620[];
+void fn_8044EC6C(void* a, void* b);
+void fn_8044F208(char* p) { p[0xf] = *(char*)(*(char**)(p + 8) + (unsigned char)p[0xc] + 0xec); }
 
 int fn_8044F234(void* self)
 {
