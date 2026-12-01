@@ -1923,12 +1923,12 @@ unsigned int fn_803AC928(unsigned int value)
     return old;
 }
 
-extern int lbl_80557E8C;
-extern int lbl_80557E88;
-extern unsigned int lbl_80557F10;
+extern volatile int lbl_80557E8C;
+extern volatile int lbl_80557E88;
+extern volatile unsigned int lbl_80557F10;
 extern char lbl_804F6A20;
 int fn_803AC7C4(void);
-extern int lbl_80557E84;
+extern volatile int lbl_80557E84;
 void fn_803AB350(void);
 void fn_803AC938(void)
 {
