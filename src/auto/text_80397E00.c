@@ -4058,13 +4058,20 @@ void fn_803C1B8C(unsigned int v)
 void fn_803C1BB0(unsigned int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int g)
 {
     char *gx;
-    unsigned int v;
+    unsigned int v = 0;
+    unsigned int t;
+    SETF(v, a, 1, 2);
+    SETF(v, c, 0, 1);
+    SETF(v, b, 6, 0x40);
     if (g == 0)
         e = 0;
-    v = ((d & 0xf0) << 7) | ((d & 0xf) << 2) |
-        (((unsigned int)(-(int)g | g) >> 21) & 0x400) |
-        (((unsigned int)((2 - g) | (g - 2)) >> 22) & 0x200) |
-        ((e & 3) << 7) | ((b & 1) << 6) | (c & 1) | ((a & 1) << 1);
+    SETF(v, e, 7, 0x180);
+    t = (2 - g) | (g - 2);
+    SETF(v, t >> 31, 10, 0x400);
+    t = -g | g;
+    SETF(v, t >> 31, 11, 0x800);
+    SETF(v, d, 2, 0x3c);
+    SETF(v, d, 7, 0x1e000);
     gx = (char *)__GXData;
     *(unsigned int *)(gx + (id & 3) * 4 + 0xb8) = v;
     *(unsigned int *)(gx + 0x5fc) |= 0x1000 << (id & 3);
@@ -4427,10 +4434,12 @@ void fn_803C3C64(unsigned int a)
 {
     char* gx = (char*)__GXData;
     GX3C64 v = *(GX3C64*)(gx + 0x220);
+    unsigned int w;
     v.f = a;
+    w = *(unsigned int*)&v;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile GX3C64*)0xCC008000 = v;
-    *(GX3C64*)(gx + 0x220) = v;
+    *(volatile unsigned int*)0xCC008000 = w;
+    *(unsigned int*)(gx + 0x220) = w;
     *(unsigned short*)(gx + 2) = 0;
 }
 
