@@ -104,6 +104,7 @@ void fn_8044E4DC(int i)
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int *lbl_80554938[];
+#pragma optimize_for_size on
 void fn_8044E508(int *node)
 {
     int en = OSDisableInterrupts();
@@ -126,7 +127,7 @@ void fn_8044E508(int *node)
     lbl_80554938[0] = last;
     OSRestoreInterrupts(en);
 }
-
+#pragma optimize_for_size reset
 void fn_8044E908(char* p, unsigned char* s)
 {
     **(unsigned char**)(p + 0x3fc) = s[0];
@@ -161,6 +162,16 @@ void fn_8044F258(char *self)
     p = *(char **)(self + 8);
     fn_8044D918(*(char **)(self + 4), (*(int *)(p + 0x68) + *(int *)(p + (unsigned char)self[0xc] * 4 + 0x6c)) >> 16);
     fn_8044D898(*(char **)(self + 4), *(unsigned char *)(*(char **)(self + 8) + (unsigned char)self[0xc] + 0xec));
+}
+
+void fn_8044F408(char *self)
+{
+    unsigned char *q = *(unsigned char **)(self + 0x10);
+    int v;
+    *(float *)(self + 0x24) = (float)*(unsigned short *)(*(char **)(self + 0x18) + 2) / 100.0f;
+    v = ((unsigned char)self[0xd] - q[0]) * 100;
+    *(int *)(self + 0x28) = v;
+    *(int *)(self + 0x28) = (v + *(short *)(q + 2)) << 16;
 }
 
 void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
