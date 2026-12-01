@@ -1,5 +1,9 @@
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
+extern float lbl_8055F008;
+extern unsigned int lbl_80557194;
+extern int lbl_805581BC;
+extern char lbl_804C6480[];
 typedef struct {
     float m[3][4];
 } Mtx;
@@ -2228,6 +2232,39 @@ void fn_803B58C8(void)
     }
 }
 
+void fn_803B5A54(int* p)
+{
+    int idx = p[3];
+    int* head;
+    int* tail;
+    int* next;
+    int* prev;
+
+    if (lbl_804F7190[idx] == lbl_804F7210[idx]) {
+        lbl_804F7210[idx] = 0;
+        lbl_804F7190[idx] = 0;
+        return;
+    }
+    head = (int*)lbl_804F7190[idx];
+    if (p == head) {
+        next = (int*)p[0];
+        lbl_804F7190[idx] = next;
+        next[1] = 0;
+        return;
+    }
+    tail = (int*)lbl_804F7210[idx];
+    if (p == tail) {
+        prev = (int*)p[1];
+        lbl_804F7210[idx] = prev;
+        prev[0] = 0;
+        return;
+    }
+    prev = (int*)p[1];
+    next = (int*)p[0];
+    prev[0] = (int)next;
+    next[1] = (int)prev;
+}
+
 void fn_803B5E84(void) {
     lbl_805580C0 = 0;
     lbl_805580BC = 0;
@@ -2368,6 +2405,21 @@ unsigned int fn_803B76F8(unsigned int value)
     return old;
 }
 
+void fn_803B782C(int n) {
+    int a = lbl_805580F8 - 0x24;
+    if (a < 0) a += lbl_805580FC;
+    a = a - lbl_805580F4;
+    if (a < 0) a += lbl_805580FC;
+    if (n > a) n = a;
+    n = lbl_805580F4 + n;
+    {
+        int s = lbl_805580FC;
+        lbl_805580F4 = n;
+        if (n < s) return;
+        lbl_805580F4 = n - s;
+    }
+}
+
 extern unsigned long lbl_80558190;
 unsigned long fn_803B7CDC(void)
 {
@@ -2463,9 +2515,14 @@ extern unsigned char lbl_80557163;
 extern unsigned char lbl_80557164;
 extern unsigned char lbl_80557165;
 extern unsigned char lbl_80557166;
+void OSSetCurrentContext(void*);
+void fn_803B54C8(void);
+extern unsigned int lbl_8055803C;
+extern unsigned int lbl_8055806C;
 void fn_803BFA28(void)
 {
-    *(volatile unsigned char*)0xcc008000 = 0x48;
+    unsigned char value = 0x48;
+    *(volatile unsigned char*)0xCC008000 = value;
 }
 
 extern volatile void* __peReg;
@@ -2485,6 +2542,11 @@ void fn_803B49D8(void*);
 void fn_803C010C(short param_1, unsigned short param_2)
 {
     *(volatile unsigned short*)((volatile unsigned short*)__peReg + 3) = (param_1 << 8) | (param_2 & 0xFF);
+}
+
+void fn_803C01D0(unsigned short a) {
+    unsigned short* p = (unsigned short*)__peReg;
+    p[1] = (p[1] & ~4) | ((a & 1) << 2);
 }
 
 extern unsigned int lbl_80558240;
