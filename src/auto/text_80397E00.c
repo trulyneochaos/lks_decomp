@@ -1696,6 +1696,15 @@ void __init_cpp(void)
     }
 }
 
+void exit(int status)
+{
+    void (**p)(void);
+    for (p = _dtors; *p != 0; p++) {
+        (*p)();
+    }
+    PPCHalt();
+}
+
 extern float __frsqrte(float);
 extern double fn_803D4BE0(double x);
 extern double fn_803D46D8(double x);
