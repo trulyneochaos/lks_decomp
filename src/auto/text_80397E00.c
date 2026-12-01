@@ -2518,6 +2518,19 @@ void fn_803B5420(unsigned int unused, void* ctx)
     OSSetCurrentContext(ctx);
 }
 
+extern unsigned int lbl_80558068;
+extern void* __alloca(unsigned long);
+void fn_803B54C8(void (*handler)(void))
+{
+    void* sp = __alloca(0);
+
+    lbl_80558068 = (unsigned int)sp;
+    sp = (void*)lbl_8055806C;
+    __alloca(8);
+    handler();
+    sp = (void*)lbl_80558068;
+}
+
 void fn_803B56F0(void)
 {
     if (lbl_80558078 == 0) {
@@ -4238,22 +4251,38 @@ void fn_803C2574(unsigned int* a, int b)
 void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd)
 {
     unsigned int* p = (unsigned int*)region;
+    GXTexRegionBits r;
 
-    switch (sizeEven) {
-    case 0: sizeEven = 3; break;
-    case 1: sizeEven = 4; break;
-    case 2: sizeEven = 5; break;
+    if (sizeEven == 1) {
+        sizeEven = 4;
+    } else if (sizeEven < 1) {
+        if (sizeEven >= 0)
+            sizeEven = 3;
+    } else if (sizeEven < 3) {
+        sizeEven = 5;
     }
-    p[0] = ((tmemAddrEven >> 5) & 0x7fff) | ((sizeEven & 7) << 15) | ((sizeEven & 7) << 18);
-    switch (sizeOdd) {
-    case 0: sizeOdd = 3; break;
-    case 1: sizeOdd = 4; break;
-    case 2: sizeOdd = 5; break;
-    case 3: sizeOdd = 0; break;
+    *(unsigned int*)&r = 0;
+    r.addr = tmemAddrEven >> 5;
+    r.size0 = sizeEven;
+    r.size1 = sizeEven;
+    p[0] = *(unsigned int*)&r;
+    if (sizeOdd == 2) {
+        sizeOdd = 5;
+    } else if (sizeOdd < 2) {
+        if (sizeOdd == 0)
+            sizeOdd = 3;
+        else if (sizeOdd >= 0)
+            sizeOdd = 4;
+    } else if (sizeOdd < 4) {
+        sizeOdd = 0;
     }
     ((unsigned char*)region)[0xc] = is32bMipmap;
     ((unsigned char*)region)[0xd] = 1;
-    p[1] = ((tmemAddrOdd >> 5) & 0x7fff) | ((sizeOdd & 7) << 15) | ((sizeOdd & 7) << 18);
+    *(unsigned int*)&r = 0;
+    r.addr = tmemAddrOdd >> 5;
+    r.size0 = sizeOdd;
+    r.size1 = sizeOdd;
+    p[1] = *(unsigned int*)&r;
 }
 
 void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
@@ -4265,11 +4294,13 @@ void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
 
 void fn_803C26DC(void)
 {
+    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
+    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
     __GXFlushTextureState();
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = 0x66001000;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = 0x66001100;
+    *f8 = 0x61;
+    *f32 = 0x66001000;
+    *f8 = 0x61;
+    *f32 = 0x66001100;
     __GXFlushTextureState();
 }
 
@@ -4291,20 +4322,20 @@ unsigned int fn_803C2738(unsigned int v)
 void fn_803C274C(int a, int b)
 {
     char* g = (char*)__GXData;
-    unsigned int* img = (unsigned int*)(g + b * 4 + 0x108);
-    unsigned int* mode = (unsigned int*)(g + b * 4 + 0x128);
+    GXTexSizeBits* img = (GXTexSizeBits*)(g + b * 4 + 0x108);
+    GXTexSizeBits* mode = (GXTexSizeBits*)(g + b * 4 + 0x128);
     unsigned int t;
 
     t = *(unsigned int*)(g + a * 4 + 0x564);
-    *img = (*img & 0xffff0000) | (t & 0x3ff);
-    *mode = (*mode & 0xffff0000) | ((t >> 10) & 0x3ff);
+    img->size = t & 0x3ff;
+    mode->size = (t >> 10) & 0x3ff;
     t = *(unsigned int*)(g + a * 4 + 0x584);
-    *img = (*img & 0xfffeffff) | (((t & 3) == 1) << 16);
-    *mode = (*mode & 0xfffeffff) | ((((t >> 4) & 3) == 1) << 16);
+    img->f = (unsigned int)__cntlzw((t & 3) - 1) >> 5;
+    mode->f = (unsigned int)__cntlzw(((t >> 4) & 3) - 1) >> 5;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *img;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)img;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *mode;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)mode;
     *(unsigned short*)(g + 2) = 0;
 }
 
@@ -4561,16 +4592,16 @@ void fn_803C3740(unsigned int v)
 
 void fn_803C3C14(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
     char* g = (char*)__GXData;
-    unsigned int w = *(unsigned int*)(g + 0x220);
-    w = (w & ~0x800) | ((__cntlzw(a - 3) << 6) & 0x800);
-    w = (w & ~1) | (a & 1);
-    w = (w & ~2) | ((__cntlzw(a - 2) >> 4) & 2);
-    w = (w & ~0xf000) | ((d & 0xf) << 12);
-    w = (w & ~0x700) | ((b & 7) << 8);
-    w = (w & ~0xe0) | ((c & 7) << 5);
+    GXBits220 w = *(GXBits220*)(g + 0x220);
+    w.f11 = (unsigned int)__cntlzw(a - 3) >> 5;
+    w.f0 = a;
+    w.f1 = (unsigned int)__cntlzw(a - 2) >> 5;
+    w.d = d;
+    w.b = b;
+    w.c = c;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w;
-    *(unsigned int*)(g + 0x220) = w;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w;
+    *(GXBits220*)(g + 0x220) = w;
     *(unsigned short*)(g + 2) = 0;
 }
 
@@ -4770,6 +4801,23 @@ void fn_803C4300(unsigned int v)
 {
     ((GXBF6*)((char*)__GXData + 0x80))->lo = v;
     *(unsigned int*)((char*)__GXData + 0x5fc) |= 0x4000000;
+}
+
+void fn_803C4464(int t, float a, float b, float c, float d, float e, float f)
+{
+    char* g;
+
+    if (t == 0) {
+        b = b - lbl_8055F128;
+    }
+    g = (char*)__GXData;
+    *(float*)(g + 0x544) = a;
+    *(float*)(g + 0x548) = b;
+    *(float*)(g + 0x54c) = c;
+    *(float*)(g + 0x550) = d;
+    *(float*)(g + 0x554) = e;
+    *(float*)(g + 0x558) = f;
+    *(unsigned int*)(g + 0x5fc) |= 0x10000000;
 }
 
 void fn_803C44A0(float a, float b, float c, float d, float e, float f)
