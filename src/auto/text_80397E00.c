@@ -189,6 +189,8 @@ extern float lbl_8055EF44;
 void fn_803BF0AC(int, void*);
 typedef struct { unsigned short pad : 11; unsigned short c : 1; unsigned short b : 3; unsigned short a : 1; } PE1E4;
 typedef struct { int id; int v; } E260;
+typedef struct { unsigned int pad : 28; unsigned int f : 1; unsigned int rest : 3; } GX3C64;
+typedef struct { unsigned int p0 : 8; unsigned int f8 : 2; unsigned int f10 : 2; unsigned int f12 : 1; unsigned int f13 : 1; unsigned int f14 : 2; unsigned int rest : 16; } GX31F8;
 typedef struct { unsigned int op : 8; unsigned int pad : 4; unsigned int y : 10; unsigned int x : 10; } GXScis;
 typedef struct { unsigned int pad : 21; unsigned int f : 2; unsigned int rest : 9; } GX2F0;
 extern int lbl_804C62E0[];
@@ -3998,11 +4000,10 @@ void fn_803C1804(void* p, float x, float y, float z)
 
 void fn_803C1820(char *o, float *a, float *b, float *c)
 {
-    float x = *(float *)(o + 0x34);
     float y = *(float *)(o + 0x38);
-    float nx = -x;
+    float x = *(float *)(o + 0x34);
     float z = *(float *)(o + 0x3c);
-    *a = nx;
+    *a = -x;
     *b = -y;
     *c = -z;
 }
