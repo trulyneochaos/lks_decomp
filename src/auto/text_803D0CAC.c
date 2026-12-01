@@ -2932,6 +2932,10 @@ int fn_803ED534(void)
     return 0xb;
 }
 
+void fn_803EE05C(void)
+{
+}
+
 void fn_803F62C8(void) {
 }
 
