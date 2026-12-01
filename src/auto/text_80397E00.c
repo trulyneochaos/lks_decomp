@@ -2282,7 +2282,7 @@ void fn_803B4B6C(void)
 
 void fn_803B4B84(int v)
 {
-    if (lbl_80558020 == v) {
+    if ((int)lbl_80558020 == v) {
         return;
     }
     lbl_80558020 = v;
