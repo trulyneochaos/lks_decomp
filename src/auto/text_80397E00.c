@@ -51,6 +51,7 @@ void fn_803B5E84(void);
 void fn_803B6FD0(void);
 
 extern float lbl_8055EF44;
+typedef struct { unsigned short a : 13; unsigned short b : 1; unsigned short c : 2; } PEBits;
 extern int lbl_805580F4;
 extern int lbl_805580F8;
 extern int lbl_805580FC;
@@ -2626,6 +2627,30 @@ extern unsigned int lbl_80557194;
 void fn_803BA634(unsigned int* a, unsigned int* b) {
     *a = lbl_80557190;
     *b = lbl_80557194;
+}
+
+void fn_803BA648(int *p)
+{
+    unsigned int a = p[6];
+    unsigned int b = p[7];
+    if (lbl_805581BC == 3) {
+        short *t = (short *)(lbl_804C6480 + 0x990);
+        short *u = (short *)(lbl_804C6480 + 0xa90);
+        p[9] = t[a];
+        p[10] = t[127 - a];
+        p[11] = t[127 - b];
+        p[12] = t[b];
+        p[13] = u[127 - a];
+        p[14] = u[a];
+    } else {
+        int *t = (int *)(lbl_804C6480 + 0x790);
+        p[9] = t[a];
+        p[10] = t[127 - a];
+        p[11] = t[127 - b];
+        p[12] = t[b];
+        p[13] = 0;
+        p[14] = 0;
+    }
 }
 
 unsigned int fn_803BC398(void)
