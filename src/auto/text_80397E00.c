@@ -1414,7 +1414,7 @@ int OSDisableScheduler(void)
     return reschedule;
 }
 
-extern char lbl_804F17D8;
+extern char lbl_804F17D8[0x300];
 extern void OSCancelThread(void*);
 void* fn_803A3210(void)
 {
@@ -1574,10 +1574,10 @@ void __OSStartPlayRecord(void)
 int fn_803A4C34(int param_1, void* param_2)
 {
     *(int*)lbl_804F1E20 = param_1;
-    if (IOS_IoctlAsync(lbl_805570D8, 0x28, &lbl_804F1E20, 0x20, &lbl_804F1E40, 0x20, (void*)fn_803A4E7C, param_2) < 0) {
+    if (IOS_IoctlAsync(lbl_805570D8, 0x28, lbl_804F1E20, 0x20, lbl_804F1E40, 0x20, (void*)fn_803A4E7C, param_2) < 0) {
         return -42;
     }
-    lbl_80557E34 = 1;
+    *(volatile int*)&lbl_80557E34 = 1;
     return 0;
 }
 
@@ -1586,7 +1586,7 @@ int fn_803A4E7C(int value, void* out)
     if (out != 0) {
         *(int*)out = value;
     }
-    lbl_80557E34 = 0;
+    *(volatile int*)&lbl_80557E34 = 0;
     return 0;
 }
 
