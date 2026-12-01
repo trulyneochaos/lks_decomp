@@ -1629,23 +1629,26 @@ void __OSStartPlayRecord(void)
     }
 }
 
+#pragma optimize_for_size on
 int fn_803A4C34(int param_1, void* param_2)
 {
     *(int*)lbl_804F1E20 = param_1;
     if (IOS_IoctlAsync(lbl_805570D8, 0x28, lbl_804F1E20, 0x20, lbl_804F1E40, 0x20, (void*)fn_803A4E7C, param_2) < 0) {
         return -42;
     }
-    *(volatile int*)&lbl_80557E34 = 1;
+    lbl_80557E34 = 1;
     return 0;
 }
-
+#pragma optimize_for_size reset
 int fn_803A4E7C(int value, void* out)
 {
+    int rc = 0;
+
     if (out != 0) {
         *(int*)out = value;
     }
-    *(volatile int*)&lbl_80557E34 = 0;
-    return 0;
+    lbl_80557E34 = 0;
+    return rc;
 }
 
 extern unsigned int lbl_80557F48;
@@ -1799,10 +1802,11 @@ extern unsigned int MaxEntryNum_80557E70;
 extern void* FstStringStart_80557E74;
 void __DVDFSInit(void)
 {
+    void* bootInfo = (void*)0x80000000;
     void* fst;
 
-    BootInfo_80557E7C = (void*)0x80000000;
-    fst = *(void**)((char*)BootInfo_80557E7C + 0x38);
+    BootInfo_80557E7C = bootInfo;
+    fst = *(void**)((char*)bootInfo + 0x38);
     FstStart_80557E78 = fst;
     if (fst == 0)
         return;
@@ -1835,6 +1839,11 @@ extern void fn_803A3084(void *);
 void fn_803A8BA8(void)
 {
     fn_803ADF00();
+}
+
+void fn_803A8CBC(void)
+{
+    fn_803AF3C8(0, 0, fn_803A8BAC);
 }
 
 unsigned int fn_803AC928(unsigned int value)
