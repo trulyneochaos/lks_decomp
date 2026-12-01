@@ -2004,6 +2004,11 @@ unsigned int fn_803B5164(unsigned int value)
     return old;
 }
 
+void fn_803B5224(void)
+{
+    *(unsigned short*)0xCC005036 |= 0x8000;
+}
+
 extern unsigned long lbl_80558038;
 unsigned long fn_803B5284(void)
 {
