@@ -2461,16 +2461,18 @@ unsigned int fn_803B528C(void)
 void fn_803B5420(unsigned int unused, void* ctx)
 {
     long long context[89];
+    void (*handler)(void);
 
-    *(volatile unsigned short*)0xCC00500A = (*(volatile unsigned short*)0xCC00500A & 0xFF5F) | 8;
+    *(volatile unsigned short*)0xCC00500A = (*(volatile unsigned short*)0xCC00500A & ~0xA0) | 8;
     OSClearContext(context);
     OSSetCurrentContext(context);
-    if (lbl_80558070 != 0 && lbl_8055803C == 0) {
+    handler = (void (*)(void))lbl_80558070;
+    if (handler != 0 && lbl_8055803C == 0) {
         lbl_8055803C = 1;
-        if (lbl_8055806C == 0) {
-            ((void (*)(void))lbl_80558070)();
-        } else {
+        if (lbl_8055806C != 0) {
             fn_803B54C8();
+        } else {
+            handler();
         }
         lbl_8055803C = 0;
     }
@@ -3656,9 +3658,11 @@ void fn_803C010C(short param_1, unsigned char param_2)
 }
 
 extern int lbl_805581D4, lbl_805581D0;
-void fn_803C011C(unsigned short v)
+void fn_803C011C(unsigned int v)
 {
-    *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
+    unsigned int r = 0;
+    r = (r & ~3) | (v & 3);
+    *(volatile unsigned short *)((char *)__peReg + 8) = r | 4;
 }
 
 void fn_803C0134(unsigned short param_1)
@@ -3836,13 +3840,15 @@ void fn_803C09A8(void)
 void fn_803C0B04(unsigned int a, unsigned int b, int c, int d)
 {
     GXScis r0, r1;
+    int c1 = c - 1;
+    int d1 = d - 1;
     *(unsigned int*)&r0 = 0;
-    *(unsigned int*)&r1 = 0;
     r0.x = a;
     r0.y = b;
-    r1.x = c - 1;
-    r1.y = d - 1;
     r0.op = 0x49;
+    *(unsigned int*)&r1 = 0;
+    r1.x = c1;
+    r1.y = d1;
     r1.op = 0x4a;
     *(GXScis*)((char*)__GXData + 0x230) = r0;
     *(GXScis*)((char*)__GXData + 0x234) = r1;
@@ -3867,11 +3873,11 @@ void fn_803C0B44(unsigned int a, unsigned int b, int c, int d)
 
 void fn_803C0B84(unsigned int v) {
     GXBits238 r;
-    char* g = (char*)__GXData;
+    unsigned int t = (int)((v & 0x7fff) << 1) >> 5;
     *(unsigned int*)&r = 0;
-    r.lo = (int)((v & 0x7fff) << 1) >> 5;
+    r.lo = t;
     r.op = 0x4d;
-    *(unsigned int*)(g + 0x238) = *(unsigned int*)&r;
+    *(GXBits238*)((char*)__GXData + 0x238) = r;
 }
 
 void fn_803C0CC4(unsigned int v) {
@@ -4157,6 +4163,25 @@ unsigned int fn_803C2738(unsigned int v)
     unsigned int old = *(unsigned int*)((char*)__GXData + 0x51c);
     *(unsigned int*)((char*)__GXData + 0x51c) = v;
     return old;
+}
+
+void fn_803C2C98(int a, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6, unsigned int p7, unsigned int p8, unsigned char p9, unsigned int p10)
+{
+    GX2C98 v;
+    *(unsigned int *)&v = 0;
+    v.p2 = p2;
+    v.p3 = p3;
+    v.p4 = p4;
+    v.p10 = p10;
+    v.p5 = p5;
+    v.p6 = p6;
+    v.p7 = p7;
+    v.p9 = p9;
+    v.p8 = p8;
+    v.x = a + 0x10;
+    *(volatile unsigned char *)0xcc008000 = 0x61;
+    *(volatile unsigned int *)0xcc008000 = *(unsigned int *)&v;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
 void fn_803C3024(unsigned int v)
