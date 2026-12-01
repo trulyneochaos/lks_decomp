@@ -1566,7 +1566,7 @@ void __OSStartPlayRecord(void)
 
 int fn_803A4C34(int param_1, void* param_2)
 {
-    lbl_804F1E20 = param_1;
+    *(int*)lbl_804F1E20 = param_1;
     if (IOS_IoctlAsync(lbl_805570D8, 0x28, &lbl_804F1E20, 0x20, &lbl_804F1E40, 0x20, (void*)fn_803A4E7C, param_2) < 0) {
         return -42;
     }
@@ -1608,6 +1608,64 @@ void fn_803A50B8(void)
         fn_803A0DE0();
     }
     fn_803A2B6C(p);
+}
+
+extern float __frsqrte(float);
+extern double fn_803D4BE0(double x);
+extern double fn_803D46D8(double x);
+void fn_803A6CE4(float (*m)[4], const float* axis, float s, float c);
+void fn_803A6C34(float (*m)[4], int axis, float sinA, float cosA)
+{
+    float z = 0.0f;
+    switch (axis) {
+    case 'X':
+    case 'x':
+        m[0][0] = 1.0f; m[0][1] = z;    m[0][2] = z;    m[0][3] = z;
+        m[1][0] = z;    m[1][1] = cosA; m[1][2] = -sinA; m[1][3] = z;
+        m[2][0] = z;    m[2][1] = sinA; m[2][2] = cosA;  m[2][3] = z;
+        break;
+    case 'Y':
+    case 'y':
+        m[0][0] = cosA; m[0][1] = z;    m[0][2] = sinA;  m[0][3] = z;
+        m[1][0] = z;    m[1][1] = 1.0f; m[1][2] = z;     m[1][3] = z;
+        m[2][0] = -sinA; m[2][1] = z;   m[2][2] = cosA;  m[2][3] = z;
+        break;
+    case 'Z':
+    case 'z':
+        m[0][0] = cosA; m[0][1] = -sinA; m[0][2] = z;    m[0][3] = z;
+        m[1][0] = sinA; m[1][1] = cosA;  m[1][2] = z;    m[1][3] = z;
+        m[2][0] = z;    m[2][1] = z;     m[2][2] = 1.0f; m[2][3] = z;
+        break;
+    }
+}
+
+void fn_803A6CE4(float (*m)[4], const float* axis, float s, float c)
+{
+    float x = axis[0];
+    float y = axis[1];
+    float z = axis[2];
+    float sq = x*x + y*y + z*z;
+    float r = __frsqrte(sq);
+    float t;
+
+    r = (3.0f - sq*r*r) * (0.5f*r);
+    x *= r;
+    y *= r;
+    z *= r;
+    t = 1.0f - c;
+
+    m[0][0] = c + t*x*x;
+    m[0][1] = t*x*y - s*z;
+    m[0][2] = t*x*z + s*y;
+    m[0][3] = 0.0f;
+    m[1][0] = t*x*y + s*z;
+    m[1][1] = c + t*y*y;
+    m[1][2] = t*y*z - s*x;
+    m[1][3] = 0.0f;
+    m[2][0] = t*x*z - s*y;
+    m[2][1] = t*y*z + s*x;
+    m[2][2] = c + t*z*z;
+    m[2][3] = 0.0f;
 }
 
 extern void fn_803ACCEC(void);
