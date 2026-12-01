@@ -3195,9 +3195,11 @@ int fn_803EB618(unsigned char* a, unsigned char* b)
         return -1;
     if (a[2] != b[2])
         return -1;
-    if (a[3] != b[3])
+    if (a[3] != b[3]) {
         return -1;
-    return 0;
+    } else {
+        return 0;
+    }
 }
 
 void fn_803EB6B8(unsigned int v)
@@ -3208,6 +3210,11 @@ void fn_803EB6B8(unsigned int v)
 void fn_803EB6C8(unsigned int v)
 {
     *(unsigned int*)(lbl_805447B8 + 0x88) = v;
+}
+
+void fn_803EB6D8(unsigned int v)
+{
+    *(unsigned int*)(lbl_805447B8 + 0x84) = v;
 }
 
 void fn_803EB870(int a, int b, int c)
