@@ -4130,9 +4130,8 @@ void fn_803C24F8(int a, int b)
 
 void fn_803C254C(GX254C* p, unsigned int a, unsigned int c, unsigned short h)
 {
-    p->w0a = 0;
+    *(unsigned int*)p = 0;
     p->c = c;
-    p->w0b = 0;
     p->h = h;
     p->addr = a >> 5;
     p->op = 0x64;
