@@ -2088,6 +2088,15 @@ void fn_803BA61C(void* p)
     fn_80399DE4(lbl_80557080, p);
 }
 
+void fn_803BA628(unsigned int a, unsigned int b)
+{
+    extern unsigned int lbl_80557190;
+    extern unsigned int lbl_80557194;
+
+    lbl_80557190 = a;
+    lbl_80557194 = b;
+}
+
 extern unsigned int lbl_80557190;
 extern unsigned int lbl_80557194;
 void fn_803BA634(unsigned int* a, unsigned int* b) {
