@@ -2546,14 +2546,15 @@ void fn_803B7340(void) {
 }
 
 void fn_803B7690(void) {
-    char* q = lbl_804FB280;
-    int level = OSDisableInterrupts();
-    lbl_8055811C = 0;
-    fn_803BC4F8(q);
+    int level;
+    int zero = 0;
+    level = OSDisableInterrupts();
+    lbl_8055811C = zero;
+    fn_803BC4F8(lbl_804FB280);
     OSSleepThread(lbl_80558108);
     fn_803B5164(0);
     fn_803B5238();
-    lbl_805580F0 = 0;
+    lbl_805580F0 = (void (*)(void))zero;
     OSRestoreInterrupts(level);
 }
 
@@ -2947,6 +2948,26 @@ unsigned int fn_803BC398(void)
     return (*(volatile unsigned short*)0xCC005004 << 16) | *(volatile unsigned short*)0xCC005006;
 }
 
+void fn_803BC3C0(void)
+{
+    int en;
+    fn_803BC5F4(lbl_804C7010 + 0x48, lbl_804C7010 + 0x68, lbl_804C7010 + 0x74);
+    if ((int)lbl_805581C8 != 1) {
+        OSRegisterVersion(lbl_80557198);
+        en = OSDisableInterrupts();
+        __OSSetInterruptHandler(7, fn_803BC644);
+        __OSUnmaskInterrupts(0x1000000);
+        *(volatile unsigned short*)0xcc00500a = (*(volatile unsigned short*)0xcc00500a & -0xa9) | 0x800;
+        *(volatile unsigned short*)0xcc00500a = *(volatile unsigned short*)0xcc00500a & -0xad;
+        lbl_805581D8 = 0;
+        lbl_805581E4 = 0;
+        lbl_805581DC = 0;
+        lbl_805581E0 = 0;
+        lbl_805581C8 = 1;
+        OSRestoreInterrupts(en);
+    }
+}
+
 extern unsigned long lbl_805581C8;
 unsigned long fn_803BC480(void)
 {
@@ -3001,6 +3022,56 @@ unsigned int fn_803BE800(unsigned int value)
     lbl_8055821C = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+void fn_803BF260(int* p)
+{
+    int i = 0;
+    do {
+        p[i * 2] = i;
+        fn_803BF0AC(i, &p[i * 2 + 1]);
+        i++;
+    } while (i < 0x15);
+    p[i * 2] = 0x19;
+    fn_803BF0AC(0x19, &p[i * 2 + 1]);
+    i++;
+    p[i * 2] = 0xff;
+}
+
+void fn_803BF2F0(void)
+{
+    char* g = (char*)__GXData;
+    *(unsigned int*)(g + 0x14) = 0x200;
+    *(unsigned int*)(g + 0x18) = 0;
+    *(unsigned char*)(g + 0x524) = 0;
+    *(unsigned char*)(g + 0x525) = 0;
+    *(unsigned int*)(g + 0x5fc) |= 8;
+}
+
+void fn_803BF688(void)
+{
+    char* g = (char*)__GXData;
+    unsigned int mask = *(unsigned char*)(g + 0x5fb);
+    unsigned int i = 0;
+    char* q = g;
+    do {
+        if (mask & 1) {
+            *(volatile unsigned char*)0xCC008000 = 8;
+            *(volatile unsigned char*)0xCC008000 = 0x70 | i;
+            *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(q + 0x1c);
+            *(volatile unsigned char*)0xCC008000 = 8;
+            *(volatile unsigned char*)0xCC008000 = 0x80 | i;
+            *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(q + 0x3c);
+            *(volatile unsigned char*)0xCC008000 = 8;
+            *(volatile unsigned char*)0xCC008000 = 0x90 | i;
+            *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(q + 0x5c);
+        }
+        mask >>= 1;
+        i++;
+        q += 4;
+    } while (mask != 0);
+    *(volatile unsigned char*)0xCC008000 = 0;
+    *(unsigned char*)(g + 0x5fb) = 0;
 }
 
 extern unsigned char lbl_80557160;
