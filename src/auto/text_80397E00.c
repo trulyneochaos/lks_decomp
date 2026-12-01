@@ -4206,6 +4206,13 @@ void fn_803C4300(unsigned int v)
     *(unsigned int*)((char*)__GXData + 0x5fc) |= 0x4000000;
 }
 
+void fn_803C45E8(unsigned int v) {
+    *(volatile unsigned char*)0xCC008000 = 0x10;
+    *(volatile unsigned int*)0xCC008000 = 0x1005;
+    *(volatile unsigned int*)0xCC008000 = v;
+    *(unsigned short*)((char*)__GXData + 2) = 1;
+}
+
 void fn_803C4EC4(void)
 {
     *(volatile unsigned short*)((char*)__cpReg + 4) = 4;
