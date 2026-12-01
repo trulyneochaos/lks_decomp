@@ -3900,8 +3900,12 @@ void fn_803C0CC4(unsigned int v) {
 
 void fn_803C0CE4(unsigned int v) {
     char* g = (char*)__GXData;
-    *(unsigned int*)(g + 0x23c) = (*(unsigned int*)(g + 0x23c) & ~3) | (v & 2) | (v & 1);
-    *(unsigned int*)(g + 0x24c) = (*(unsigned int*)(g + 0x24c) & ~3) | (v & 2) | (v & 1);
+    GXBitsE* a = (GXBitsE*)(g + 0x23c);
+    GXBitsE* b = (GXBitsE*)(g + 0x24c);
+    a->b0 = v;
+    a->b1 = v >> 1;
+    b->b0 = v;
+    b->b1 = v >> 1;
 }
 
 void fn_803C1008(unsigned char* p, unsigned int c) {
