@@ -1638,6 +1638,10 @@ int fn_803AD168(void)
     return 0x1;
 }
 
+void fn_803AD170(void)
+{
+}
+
 extern unsigned long FatalFunc_80557F28;
 int fn_803ADEEC(void)
 {
