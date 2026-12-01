@@ -2378,6 +2378,17 @@ void fn_803E7378(void)
     fn_803A3084(Control_80510200);
 }
 
+signed char fn_803E78D8(void)
+{
+    unsigned char v;
+    if (fn_803E70D0(&v, 1) == 0) {
+        v = 0;
+    } else if (v != 1) {
+        v = 0;
+    }
+    return v;
+}
+
 int fn_803E71A4(void* dst, unsigned int id);
 int fn_803E792C(void)
 {
@@ -2424,6 +2435,17 @@ unsigned char fn_803E7A18(void)
     return buf[0];
 }
 
+unsigned char fn_803E7A6C(void)
+{
+    unsigned char buf[8];
+    if (fn_803E70D0(buf, 0x11) == 0) {
+        buf[0] = 1;
+    } else if (buf[0] != 0 && buf[0] != 1 && buf[0] != 2) {
+        buf[0] = 1;
+    }
+    return buf[0];
+}
+
 extern int fn_803E6DB4(void *, unsigned int, unsigned int);
 int fn_803E7B10(void *data)
 {
@@ -2454,6 +2476,11 @@ void fn_803E99FC(void)
 }
 
 void fn_803E9A04(void)
+{
+}
+
+int fn_803E7278(void *dst, unsigned int id);
+void fn_803E9A08(void)
 {
 }
 
