@@ -1785,12 +1785,15 @@ extern unsigned int MaxEntryNum_80557E70;
 extern void* FstStringStart_80557E74;
 void __DVDFSInit(void)
 {
+    void* fst;
+
     BootInfo_80557E7C = (void*)0x80000000;
-    FstStart_80557E78 = *(void**)((char*)BootInfo_80557E7C + 0x38);
-    if (FstStart_80557E78 == 0)
+    fst = *(void**)((char*)BootInfo_80557E7C + 0x38);
+    FstStart_80557E78 = fst;
+    if (fst == 0)
         return;
-    MaxEntryNum_80557E70 = *(unsigned int*)((char*)FstStart_80557E78 + 8);
-    FstStringStart_80557E74 = (char*)FstStart_80557E78 + MaxEntryNum_80557E70 * 0xc;
+    MaxEntryNum_80557E70 = *(unsigned int*)((char*)fst + 8);
+    FstStringStart_80557E74 = (char*)fst + MaxEntryNum_80557E70 * 0xc;
 }
 
 extern void fn_803ACCEC(void);
@@ -1863,6 +1866,13 @@ void fn_803ACDC8(void)
     fn_803A3084(__DVDThreadQueue);
 }
 
+extern int lbl_80557E84;
+extern int lbl_80557E8C;
+extern int lbl_80557E88;
+extern unsigned int lbl_80557F10;
+extern char lbl_804F6A20;
+int fn_803AC7C4(void);
+void fn_803AB350(void);
 long long OSGetTime(void);
 unsigned int fn_803ACDD0(void)
 {
