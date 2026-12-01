@@ -74,6 +74,9 @@ typedef struct {
 } GX254C;
 void fn_803C2394(int, int, int);
 typedef struct { unsigned int hi : 22; unsigned int lo : 10; } TB10;
+typedef struct { unsigned int hi : 23; unsigned int bit : 1; unsigned int lo : 8; } GX224Bits;
+typedef struct { unsigned int op : 8; unsigned int pad : 22; unsigned int a : 1; unsigned int b : 1; } GXCmd2;
+typedef struct { unsigned int pad0 : 9; unsigned int bit : 1; unsigned int pad1 : 22; } GX7CBit9;
 typedef struct {
     unsigned int pad0 : 10;
     unsigned int b2 : 3;
@@ -4413,16 +4416,16 @@ void fn_803C31F8(int i, int b, unsigned int c, unsigned int d, unsigned int e, u
     *(unsigned short*)(gx + 2) = 0;
 }
 
-void fn_803C3250(int i, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
+void fn_803C3250(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
 {
     char* gx = (char*)__GXData;
     GX31F8 v = *(GX31F8*)(gx + i * 4 + 0x1c0);
     v.f13 = b;
-    if (b < 2) {
+    if (b <= 1) {
         v.f10 = d;
         v.f14 = c;
     } else {
-        v.f10 = b >> 1;
+        v.f10 = (b & 6) >> 1;
         v.f14 = 3;
     }
     *(volatile unsigned char*)0xCC008000 = 0x61;
