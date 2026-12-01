@@ -14,6 +14,7 @@ extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
 extern unsigned long lbl_805581C8;
+void fn_803BC5F4(const char* fmt, ...);
 extern const char* lbl_80557198;
 typedef struct QNode QNode;
 struct QNode {
@@ -2545,9 +2546,10 @@ void fn_803B7340(void) {
 }
 
 void fn_803B7690(void) {
+    char* q = lbl_804FB280;
     int level = OSDisableInterrupts();
     lbl_8055811C = 0;
-    fn_803BC4F8(lbl_804FB280);
+    fn_803BC4F8(q);
     OSSleepThread(lbl_80558108);
     fn_803B5164(0);
     fn_803B5238();
@@ -3053,6 +3055,11 @@ void fn_803C01B8(unsigned short a, unsigned short b) {
 
 void fn_803C01D0(unsigned short x) {
     ((PEBits*)((unsigned short*)__peReg + 1))->b = x;
+}
+
+void fn_803C01E4(unsigned short a, unsigned short b, unsigned short c)
+{
+    *(volatile unsigned short*)__peReg = (a & 1) | ((b & 7) << 1) | ((c & 1) << 4);
 }
 
 extern unsigned int lbl_80558240;
