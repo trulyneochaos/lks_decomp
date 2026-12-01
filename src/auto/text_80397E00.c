@@ -1,3 +1,9 @@
+extern unsigned char lbl_80557170;
+extern unsigned int lbl_80558028;
+extern unsigned int lbl_8055801C;
+void fn_803B3474(int, void*, int);
+void fn_803B3028(int);
+
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
 extern float lbl_8055F008;
@@ -3014,6 +3020,27 @@ void fn_803BCE44(QNode* n) {
 char* fn_803BCFCC(unsigned int i) {
     if (i >= 0x14) return 0;
     return *(char**)__GXData + i * 16 + 0x3d8;
+}
+
+void GXInitFifoBase(int *f, int base, unsigned int size)
+{
+    int d;
+    f[0] = base;
+    f[1] = base + size - 4;
+    f[2] = size;
+    f[7] = 0;
+    f[3] = size - 0x4000;
+    f[4] = (size >> 1) & 0x7fffffe0;
+    {
+        int e = OSDisableInterrupts();
+        f[5] = base;
+        f[6] = base;
+        d = f[6] - f[5];
+        if (d < 0)
+            d += f[2];
+        f[7] = d;
+        OSRestoreInterrupts(e);
+    }
 }
 
 extern unsigned char lbl_80558211;
