@@ -3670,11 +3670,9 @@ void fn_803C010C(short param_1, unsigned char param_2)
 }
 
 extern int lbl_805581D4, lbl_805581D0;
-void fn_803C011C(unsigned int v)
+void fn_803C011C(unsigned short v)
 {
-    unsigned int r = 0;
-    r = (r & ~3) | (v & 3);
-    *(volatile unsigned short *)((char *)__peReg + 8) = r | 4;
+    *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
 }
 
 void fn_803C0134(unsigned short param_1)
@@ -3913,23 +3911,25 @@ void fn_803C0CE4(unsigned int v) {
 void fn_803C1008(unsigned char* p, unsigned int c) {
     GXBytes4 a, b;
     GXBits24 d;
+    volatile unsigned char* f8 = (volatile unsigned char*)0xCC008000;
+    volatile unsigned int* f32 = (volatile unsigned int*)0xCC008000;
     *(unsigned int*)&a = 0;
     a.b0 = p[0];
     a.b1 = p[3];
     a.op = 0x4f;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&a;
+    *f8 = 0x61;
+    *f32 = *(unsigned int*)&a;
     *(unsigned int*)&b = 0;
     b.b0 = p[2];
     b.b1 = p[1];
     b.op = 0x50;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&b;
+    *f8 = 0x61;
+    *f32 = *(unsigned int*)&b;
     *(unsigned int*)&d = 0;
     d.v = c;
     d.op = 0x51;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&d;
+    *f8 = 0x61;
+    *f32 = *(unsigned int*)&d;
     *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
@@ -4111,13 +4111,18 @@ void* fn_803C21DC(void* p) {
 
 void fn_803C21E4(unsigned int* p, int* a, short* b, short* c, unsigned int* d, unsigned int* e, unsigned int* f, unsigned char* g)
 {
+    unsigned int u2, u0;
+    unsigned char bv;
+    u2 = p[2];
     *a = (p[3] & 0xffffff) << 5;
-    *b = (p[2] & 0x3ff) + 1;
-    *c = ((p[2] >> 10) & 0x3ff) + 1;
+    u0 = p[0];
+    *b = (u2 & 0x3ff) + 1;
+    bv = *((unsigned char*)p + 0x1f);
+    *c = ((u2 >> 10) & 0x3ff) + 1;
     *d = p[5];
-    *e = p[0] & 3;
-    *f = (p[0] >> 2) & 3;
-    *g = *((unsigned char*)p + 0x1f) & 1;
+    *e = u0 & 3;
+    *f = (u0 >> 2) & 3;
+    *g = bv & 1;
 }
 
 unsigned short fn_803C2254(unsigned int *p)
@@ -4163,7 +4168,6 @@ extern void __GXFlushTextureState(void);
 void fn_803C2574(unsigned int* a, int b)
 {
     unsigned int* r = ((unsigned int* (*)(int))*(unsigned int*)((char*)__GXData + 0x51c))(b);
-    unsigned int v;
     unsigned int w1, w2;
     __GXFlushTextureState();
     *(volatile unsigned char*)0xcc008000 = 0x61;
@@ -4171,13 +4175,12 @@ void fn_803C2574(unsigned int* a, int b)
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = r[0];
     __GXFlushTextureState();
-    v = (a[0] & ~0x3ffu) | (r[0] & 0x3ff);
+    ((TB10*)a)->lo = ((TB10*)r)->lo;
     w1 = a[1];
-    r[1] = v;
+    r[1] = a[0];
     w2 = a[2];
     r[2] = w1;
     r[3] = w2;
-    a[0] = v;
 }
 
 void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd)
@@ -4323,13 +4326,15 @@ void fn_803C3178(int i, unsigned int a, unsigned int b, unsigned int c, unsigned
 
 void fn_803C31B8(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
     char* gx = (char*)__GXData;
-    GXW3* p = (GXW3*)(gx + i * 4 + 0x1c0);
-    p->f0 = a;
-    p->f1 = b;
-    p->f2 = c;
-    p->f3 = d;
+    unsigned int* p = (unsigned int*)(gx + i * 4 + 0x1c0);
+    GXW3 w = *(GXW3*)p;
+    w.f0 = a;
+    w.f1 = b;
+    w.f2 = c;
+    w.f3 = d;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)p;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w;
+    *p = *(unsigned int*)&w;
     *(unsigned short*)(gx + 2) = 0;
 }
 
