@@ -2693,6 +2693,11 @@ int fn_803B8B78(void)
     return 1;
 }
 
+int fn_803B8BA0(char* p)
+{
+    return ((lbl_804C62E0[0x5c / 4] + (int)(lbl_8055EFC8 * *(float*)(p + 0x114)) + lbl_804C63A0[0xc0 / 4] + lbl_804C63A0[0xc4 / 4] + lbl_804C63A0[0xc8 / 4] + lbl_804C63A0[0xcc / 4] + lbl_804C63A0[0xd0 / 4]) * 3 + lbl_804C63A0[0xd4 / 4] + lbl_804C63A0[0xd8 / 4] + lbl_804C63A0[0xdc / 4]) * 4;
+}
+
 int fn_803B9B88(char *p)
 {
     return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
@@ -2934,11 +2939,6 @@ void* fn_803C21DC(void* p) {
     return *(void**)((char*)p + 0x10);
 }
 
-extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
-extern unsigned int lbl_805581A0, lbl_805581A4, lbl_805581A8;
-extern char *lbl_805581AC;
-extern double fn_803D4F94(double);
-void fn_803B8C28(void);
 unsigned short fn_803C2254(unsigned int *p)
 {
     return (p[2] & 0x3ff) + 1;
