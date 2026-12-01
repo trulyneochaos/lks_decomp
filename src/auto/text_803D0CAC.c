@@ -53,6 +53,7 @@ extern void fn_803EAE78(void);
 extern void fn_803E9954(void);
 extern unsigned char ConfBuf_805103A0[];
 extern unsigned char lbl_805183A0[];
+extern unsigned char lbl_805447B8[];
 extern void fn_80426324(void);
 extern unsigned char lbl_80557428;
 extern int lbl_8055742C;
