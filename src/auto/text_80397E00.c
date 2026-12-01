@@ -2502,16 +2502,17 @@ unsigned int fn_803B528C(void)
 void fn_803B5420(unsigned int unused, void* ctx)
 {
     long long context[89];
+    void (*handler)(void);
 
     *(volatile unsigned short*)0xCC00500A = (*(volatile unsigned short*)0xCC00500A & ~0xA0) | 8;
     OSClearContext(context);
     OSSetCurrentContext(context);
-    if (lbl_80558070 != 0 && lbl_8055803C == 0) {
+    handler = (void (*)(void))lbl_80558070;
+    if (handler != 0 && lbl_8055803C == 0) {
         lbl_8055803C = 1;
         if (lbl_8055806C != 0) {
-            fn_803B54C8();
+            fn_803B54C8(handler);
         } else {
-            void (*handler)(void) = (void (*)(void))lbl_80558070;
             handler();
         }
         lbl_8055803C = 0;
@@ -2524,13 +2525,9 @@ extern unsigned int lbl_80558068;
 extern void* __alloca(unsigned long);
 void fn_803B54C8(void (*handler)(void))
 {
-    void* sp = __alloca(0);
-
-    lbl_80558068 = (unsigned int)sp;
-    sp = (void*)lbl_8055806C;
+    *(volatile unsigned int*)&lbl_80558068 = (unsigned int)__alloca(0);
     __alloca(8);
     handler();
-    sp = (void*)lbl_80558068;
 }
 
 void fn_803B56F0(void)
@@ -4822,15 +4819,26 @@ void fn_803C43D4(void)
     float m558 = *(float*)(g + 0x558);
     float m55c = *(float*)(g + 0x55c);
     float m560 = *(float*)(g + 0x560);
+    float t1 = m54c * s;
+    float t2 = m550 * s;
+    float t3 = -m550 * s;
+    float t4 = m554 * m560;
+    float t5 = m558 * m560;
+    float t6 = m544 + t1;
+    float t7 = m548 + t2;
+    float t8 = t5 - t4;
+    float t9 = c + t6;
+    float t10 = c + t7;
+    float t11 = t5 + m55c;
 
     *(volatile unsigned char*)0xCC008000 = 0x10;
     *(volatile unsigned int*)0xCC008000 = 0x5101A;
-    *(volatile float*)0xCC008000 = m54c * s;
-    *(volatile float*)0xCC008000 = -m550 * s;
-    *(volatile float*)0xCC008000 = m558 * m560 - m554 * m560;
-    *(volatile float*)0xCC008000 = c + (m544 + m54c * s);
-    *(volatile float*)0xCC008000 = c + (m548 + m550 * s);
-    *(volatile float*)0xCC008000 = m558 * m560 + m55c;
+    *(volatile float*)0xCC008000 = t1;
+    *(volatile float*)0xCC008000 = t3;
+    *(volatile float*)0xCC008000 = t8;
+    *(volatile float*)0xCC008000 = t9;
+    *(volatile float*)0xCC008000 = t10;
+    *(volatile float*)0xCC008000 = t11;
 }
 
 void fn_803C4464(int t, float a, float b, float c, float d, float e, float f)
