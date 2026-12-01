@@ -1210,6 +1210,18 @@ void fn_803A3230(void) {
     fn_803A2B6C();
 }
 
+void fn_803C5020(void);
+extern unsigned short lbl_804B3D68[];
+extern unsigned short* lbl_804BF7A8[];
+unsigned short fn_803A3914(unsigned int c)
+{
+    unsigned short* page;
+    if (c >= 0x10000) return 0;
+    page = lbl_804BF7A8[(c >> 8) & 0xff];
+    if (page == 0) return 0;
+    return page[c & 0xff];
+}
+
 extern unsigned long IpcBufferHi_80557DE0;
 unsigned long fn_803A3954(void)
 {
@@ -1662,6 +1674,20 @@ int fn_803C227C(void* p) {
 
 int fn_803C238C(char* p) {
     return *(int*)(p + 0x18);
+}
+
+extern int lbl_805570D8;
+extern int lbl_80557E30;
+extern int lbl_80557E34;
+extern int lbl_80557E38;
+extern int lbl_80557E3C;
+extern int lbl_804F1E20;
+extern int lbl_804F1E40;
+extern char lbl_804BFDFC[];
+extern void OSReport(const char* fmt, ...);
+int fn_803A4E7C(int value, void* out);
+void fn_803C308C(void)
+{
 }
 
 extern void (*lbl_80557208)(void);
