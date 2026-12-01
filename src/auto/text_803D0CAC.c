@@ -2577,10 +2577,11 @@ void fn_803E83F4(int* p)
 
 unsigned short fn_803E8800(int p)
 {
-    if (((p - 8) & 1) != 0)
+    unsigned char* q = (unsigned char*)p - 8;
+    if (((unsigned int)q & 1) != 0)
         return 0;
     {
-        unsigned char i = *(unsigned char*)(p + 4);
+        unsigned char i = q[4];
         if (i < 9)
             return *(unsigned short*)(lbl_805183A0 + 0x289E8 + i * 16);
     }
