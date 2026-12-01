@@ -32,6 +32,12 @@ extern void fn_8044E6D8(char *a, int b, int c, int d);
 extern void fn_8044FF78(char *a, char *b);
 extern int lbl_804D5620[];
 extern char lbl_804D4890[];
+typedef struct Tbl4890 {
+    char pad[0x790];
+    int a[0x80];
+    short b[0x80];
+    short c[0x80];
+} Tbl4890;
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
 extern void fn_8044E958();
