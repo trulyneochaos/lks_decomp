@@ -4508,17 +4508,17 @@ void fn_803C34A4(int i, unsigned int a, unsigned int b, unsigned int c, unsigned
 }
 
 void fn_803C3520(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e) {
-    volatile unsigned char* f8 = (volatile unsigned char*)0xCC008000;
-    volatile unsigned int* f32 = (volatile unsigned int*)0xCC008000;
-    GXBits3520 r;
-    *f8 = 0x61;
-    *(unsigned int*)&r = 0xf3000000;
-    r.b0 = b;
-    r.b1 = e;
-    r.f1 = a;
-    r.f3 = d;
-    r.f2 = c;
-    *f32 = *(unsigned int*)&r;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    {
+        GXBits3520 r;
+        *(unsigned int*)&r = 0xf3000000;
+        r.b0 = b;
+        r.b1 = e;
+        r.f1 = a;
+        r.f3 = d;
+        r.f2 = c;
+        *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&r;
+    }
     *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
@@ -4605,7 +4605,7 @@ void fn_803C3D20(int a, unsigned int b)
         ((GXBF254C*)((char*)__GXData + 0x254))->f = (unsigned int)__cntlzw(a - 2) >> 5;
         *(unsigned int*)((char*)__GXData + 0x5fc) |= 4;
     }
-    if (lbl_804C7C58[a] == 4) {
+    if (*(volatile unsigned int*)&lbl_804C7C58[a] == 4) {
         GXBF224* q = (GXBF224*)((char*)__GXData + 0x224);
         q->m = a - 4;
         q->op = 0x42;
@@ -4649,18 +4649,18 @@ void fn_803C3E24(unsigned int a, unsigned int b)
     *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
+#pragma optimize_for_size off
 void fn_803C3E58(unsigned int a, unsigned int b)
 {
-    ((GX7CBit9*)((char*)__GXData + 0x7c))->bit = b;
+    char* g = (char*)__GXData;
+    ((GX7CBit9*)(g + 0x7c))->bit = b;
     *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)((char*)__GXData + 0x7c);
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)(g + 0x7c);
     __GXFlushTextureState();
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = a | 0x68000000;
     __GXFlushTextureState();
 }
-
-#pragma optimize_for_size off
 void fn_803C3EC8(unsigned int a, unsigned int b)
 {
     char *g = (char *)__GXData;
