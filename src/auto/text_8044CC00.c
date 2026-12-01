@@ -68,11 +68,13 @@ void fn_8044D918(char *self, int v) {
     *(unsigned int *)(e + 4) |= 0x40000000;
 }
 
+#pragma optimize_for_size on
 int fn_8044E44C(int x)
 {
     int i;
-    for (i = 0; i < 16; i++) {
-        if (lbl_80554278[i] < 0) {
+    char *p = lbl_80554278;
+    for (i = 0; i < 16; i++, p++) {
+        if (*p < 0) {
             lbl_80554278[i] = x;
             lbl_80554288[x] = i;
             return i;
@@ -80,7 +82,7 @@ int fn_8044E44C(int x)
     }
     return -1;
 }
-
+#pragma optimize_for_size reset
 int fn_8044E4A0(int i) { return lbl_80554288[i]; }
 
 void fn_8044E4B4(int i)
