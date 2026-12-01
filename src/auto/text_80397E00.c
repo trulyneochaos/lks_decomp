@@ -3201,8 +3201,9 @@ unsigned long fn_803BC480(void)
 
 void *fn_803BC488(void *vp)
 {
+    int en;
     int *p = vp;
-    int en = OSDisableInterrupts();
+    en = OSDisableInterrupts();
     fn_803BCDA8(p);
     p[0] = 0;
     p[2] = 1;
