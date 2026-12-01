@@ -82,7 +82,7 @@ int fn_8044E4A0(int i) { return lbl_80554288[i]; }
 
 void fn_8044E4B4(int i)
 {
-    char c = lbl_80554278[i];
+    int c = lbl_80554278[i];
     lbl_80554278[i] = -1;
     lbl_80554288[c] = -1;
 }
@@ -93,6 +93,43 @@ void fn_8044E4DC(int i)
     if (c < 0) return;
     lbl_80554288[i] = -1;
     lbl_80554278[c] = -1;
+}
+
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+extern int *lbl_80554938;
+void fn_8044E508(int *node)
+{
+    int en = OSDisableInterrupts();
+    int *prev = 0;
+    int *last = 0;
+    int *cur = lbl_80554938;
+    for (; cur != 0; cur = (int *)*cur) {
+        if (cur != node) {
+            if (last != 0) {
+                *prev = (int)cur;
+            } else {
+                last = cur;
+            }
+            prev = cur;
+        }
+    }
+    if (prev != 0) {
+        *prev = 0;
+    }
+    lbl_80554938 = last;
+    OSRestoreInterrupts(en);
+}
+
+void fn_8044E908(char* p, unsigned char* s)
+{
+    **(unsigned char**)(p + 0x3fc) = s[0];
+    *(unsigned char**)(p + 0x3fc) += 1;
+    **(unsigned char**)(p + 0x3fc) = s[1];
+    *(unsigned char**)(p + 0x3fc) += 1;
+    **(unsigned char**)(p + 0x3fc) = s[2];
+    *(unsigned char**)(p + 0x3fc) += 1;
+    *(int*)(p + 0x400) += 1;
 }
 
 extern int lbl_804D5620[];
