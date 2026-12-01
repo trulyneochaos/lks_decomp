@@ -26,6 +26,12 @@ extern double lbl_80495ED0[];
 extern float lbl_80495ED8[];
 extern char lbl_80554288[];
 extern char lbl_80554278[];
+extern int __esFd_80557530;
+extern char lbl_80557538[];
+extern int lbl_80554E0C;
+extern int IOS_Open(const char *, unsigned int);
+extern int fn_803E1758(void *);
+extern int fn_803E233C(int, int, int, int, void *);
 #pragma sdata_threshold 0
 extern char *lbl_805542EC[];
 #define lbl_805542EC (lbl_805542EC[0])
@@ -256,7 +262,8 @@ int fn_8044F234(void* self)
 void fn_8044F258(char *self)
 {
     char *p;
-    fn_8044D828(*(char **)(self + 4), (*(int *)(self + 0x2c) + *(int *)(self + 0x34)) >> 16);
+    int a = *(int *)(self + 0x2c) + *(int *)(self + 0x34);
+    fn_8044D828(*(char **)(self + 4), a >> 16);
     fn_8044D860(*(char **)(self + 4), *(int *)(*(char **)(self + 8) + (unsigned char)self[0xc] * 4 + 0xac) >> 16);
     p = *(char **)(self + 8);
     fn_8044D918(*(char **)(self + 4), (*(int *)(p + 0x68) + *(int *)(p + (unsigned char)self[0xc] * 4 + 0x6c)) >> 16);
@@ -325,18 +332,18 @@ void fn_80450240(int *self) {
     while (n != 0) {
         next = (int *)n[0];
         if (n != self) {
-            OSDisableInterrupts();
+            int l = OSDisableInterrupts();
             if (lbl_80554E08[0] == 0) n[0] = 0;
             else n[0] = (int)lbl_80554E08[0];
             lbl_80554E08[0] = n;
-            OSRestoreInterrupts(0);
+            OSRestoreInterrupts(l);
         }
         n = next;
     }
     OSRestoreInterrupts(lvl);
     fn_8044E860((char *)(self + 5));
 }
-
+#pragma dont_inline reset
 int fn_80450410(int* p) {
     return p[1];
 }
@@ -344,6 +351,18 @@ int fn_80450410(int* p) {
 void fn_80450418(char *obj)
 {
     fn_8044E958(obj + 0x14);
+}
+
+unsigned int fn_8045107C(unsigned int *p)
+{
+    unsigned int a = *p;
+    unsigned int s = (a << 24) | ((a & 0xff00) << 8) | ((a >> 8) & 0xff00) | (a >> 24);
+    unsigned int r = s >> 8;
+    if (r == 0) {
+        unsigned int b = p[1];
+        r = (b << 24) | ((b & 0xff00) << 8) | ((b >> 8) & 0xff00) | (b >> 24);
+    }
+    return r;
 }
 
 extern void fn_8044F568(char *);
@@ -368,6 +387,14 @@ void fn_804517A0(float *m)
     m[3] = 0.0f; m[4] = 0.0f; m[5] = 0.0f;
     m[6] = 0.0f; m[7] = 0.0f; m[8] = 0.0f;
     m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
+}
+
+extern float lbl_8055F8A0;
+extern void fn_803A6D94(float);
+void *fn_80451880(void *a, float x)
+{
+    fn_803A6D94(lbl_8055F8A0 * x);
+    return a;
 }
 
 void fn_804533FC(void *self, unsigned short value)
