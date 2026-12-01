@@ -2659,6 +2659,11 @@ void fn_803ECCC8(void) {
     }
 }
 
+void fn_803ED278(void)
+{
+    fn_803F5D34();
+}
+
 int fn_803ED534(void)
 {
     return 0xb;
