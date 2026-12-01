@@ -3130,7 +3130,7 @@ void fn_803BCE44(QNode* n) {
 
 char* fn_803BCFCC(unsigned int i) {
     if (i >= 0x14) return 0;
-    return *(char**)__GXData + i * 16 + 0x3d8;
+    return (char*)__GXData + i * 16 + 0x3d8;
 }
 
 void GXInitFifoBase(int *f, int base, unsigned int size)
@@ -3183,10 +3183,11 @@ void __GXFifoInit(void)
 
 void fn_803BEED0(void)
 {
-    char *gx = (char *)__GXData;
+    char *gx;
     unsigned int v, t;
     *(volatile unsigned char *)0xCC008000 = 0x08;
     *(volatile unsigned char *)0xCC008000 = 0x50;
+    gx = (char *)__GXData;
     *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x14);
     *(volatile unsigned char *)0xCC008000 = 0x08;
     *(volatile unsigned char *)0xCC008000 = 0x60;
@@ -3195,7 +3196,7 @@ void fn_803BEED0(void)
         t = 2;
     else
         t = (unsigned int)(-(int)*(unsigned char *)(gx + 0x524) | *(unsigned char *)(gx + 0x524)) >> 31;
-    v = (((0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf)) >> 1) |
+    v = ((((unsigned int)(0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf))) >> 1) |
          ((0x21 - __cntlzw(*(unsigned int *)(gx + 0x18) & 0xffff)) << 3 & 0xfffffff0)) | (t << 2);
     *(volatile unsigned char *)0xCC008000 = 0x10;
     *(volatile unsigned int *)0xCC008000 = 0x1008;
@@ -3258,6 +3259,19 @@ void fn_803BF688(void)
     *(unsigned char*)(g + 0x5fb) = 0;
 }
 
+void fn_803BF9E8(int a, unsigned int b, unsigned int c)
+{
+    int i;
+    if (a == 0x19) a = 10;
+    i = a - 9;
+    *(volatile unsigned char*)0xCC008000 = 8;
+    *(volatile unsigned char*)0xCC008000 = 0xa0 | i;
+    *(volatile unsigned int*)0xCC008000 = b & 0x3fffffff;
+    *(volatile unsigned char*)0xCC008000 = 8;
+    *(volatile unsigned char*)0xCC008000 = 0xb0 | i;
+    *(volatile unsigned int*)0xCC008000 = c;
+}
+
 extern unsigned char lbl_80557160;
 extern unsigned char lbl_80557161;
 extern unsigned char lbl_80557162;
@@ -3273,6 +3287,33 @@ void fn_803BFA28(void)
 {
     unsigned char value = 0x48;
     *(volatile unsigned char*)0xCC008000 = value;
+}
+
+void GXSetMisc(int token, unsigned int val) {
+    char* gx;
+    switch (token) {
+    case 0:
+        return;
+    case 1: {
+        unsigned short v = val;
+        gx = (char*)__GXData;
+        *(unsigned short*)(gx + 4) = v;
+        *(unsigned short*)(gx + 0) = (v == 0);
+        *(unsigned short*)(gx + 2) = 1;
+        if (v != 0) {
+            *(unsigned int*)(gx + 0x5fc) |= 8;
+        }
+        break;
+    }
+    case 2:
+        gx = (char*)__GXData;
+        *(unsigned char*)(gx + 0x5f9) = (val != 0);
+        break;
+    case 3:
+        gx = (char*)__GXData;
+        *(unsigned char*)(gx + 0x5fa) = (val != 0);
+        break;
+    }
 }
 
 void fn_803C00E8(void) {
@@ -3306,6 +3347,12 @@ extern int lbl_805581D4, lbl_805581D0;
 void fn_803C011C(unsigned short v)
 {
     *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
+}
+
+void fn_803C0134(unsigned short param_1)
+{
+    volatile unsigned short* reg = (volatile unsigned short*)__peReg;
+    reg[1] = (reg[1] & 0xFFEF) | ((param_1 & 1) << 4);
 }
 
 void fn_803C01A4(unsigned short param_1) {
