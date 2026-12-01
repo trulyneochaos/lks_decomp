@@ -3624,7 +3624,7 @@ void fn_803C088C(unsigned int a, unsigned int b)
     *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
-void fn_803BF708(int, int, int*, int*, int*);
+
 void fn_803C08C0(unsigned char* a, unsigned int* b)
 {
     *a = *(unsigned int*)((char*)__GXData + 0x7c);
