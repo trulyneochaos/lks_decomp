@@ -2275,6 +2275,13 @@ unsigned int fn_803C02C8(unsigned int value)
     return old;
 }
 
+void fn_803C1570(void* p, float x, float y, float z)
+{
+    *(float*)((char*)p + 0x1c) = x;
+    *(float*)((char*)p + 0x20) = y;
+    *(float*)((char*)p + 0x24) = z;
+}
+
 extern int StmReady_80557DEC;
 extern int StmImDesc_80557DF0;
 extern unsigned char lbl_804F1B40[];
