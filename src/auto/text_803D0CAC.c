@@ -3010,6 +3010,12 @@ void fn_8040B81C(void)
 {
 }
 
+extern void fn_803E9B78(unsigned int);
+extern int fn_80415720(void);
+extern unsigned char lbl_80558360;
+extern unsigned char lbl_80558361;
+void fn_8040D918(void) { }
+
 int fn_80415720(void)
 {
     return 0x0;
