@@ -3872,6 +3872,29 @@ void fn_803C0CE4(unsigned int v) {
     *(unsigned int*)(g + 0x24c) = (*(unsigned int*)(g + 0x24c) & ~3) | (v & 2) | (v & 1);
 }
 
+void fn_803C1008(unsigned char* p, unsigned int c) {
+    GXBytes4 a, b;
+    GXBits24 d;
+    *(unsigned int*)&a = 0;
+    a.b0 = p[0];
+    a.b1 = p[3];
+    a.op = 0x4f;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&a;
+    *(unsigned int*)&b = 0;
+    b.b0 = p[2];
+    b.b1 = p[1];
+    b.op = 0x50;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&b;
+    *(unsigned int*)&d = 0;
+    d.v = c;
+    d.op = 0x51;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&d;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
 void fn_803C1264(unsigned int v)
 {
     GXBF* p = (GXBF*)((char*)__GXData + 0x23c);
@@ -3880,10 +3903,12 @@ void fn_803C1264(unsigned int v)
 
 void fn_803C150C(void)
 {
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = 0x550003FF;
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = 0x560003FF;
+    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
+    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
+    *f8 = 0x61;
+    *f32 = 0x550003FF;
+    *f8 = 0x61;
+    *f32 = 0x560003FF;
     *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
@@ -4029,6 +4054,12 @@ void fn_803C3024(unsigned int v)
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
+}
+
+void fn_803C4300(unsigned int v)
+{
+    ((GXBF6*)((char*)__GXData + 0x80))->lo = v;
+    *(unsigned int*)((char*)__GXData + 0x5fc) |= 0x4000000;
 }
 
 void fn_803C4EC4(void)
