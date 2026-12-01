@@ -2318,10 +2318,8 @@ void fn_803B3B80(void)
 {
     unsigned char buf[3];
     buf[0] = 8;
-    buf[1] = lbl_80557163 & 0xf;
-    buf[1] |= (lbl_80557164 & 0xf) << 4;
-    buf[2] = lbl_80557165 & 7;
-    buf[2] |= (lbl_80557166 & 7) << 3;
+    buf[1] = ((lbl_80557164 & 0xf) << 4) | (lbl_80557163 & 0xf);
+    buf[2] = ((lbl_80557166 & 7) << 3) | (lbl_80557165 & 7);
     fn_803B3474(0xe0, buf, 3);
     fn_803B3028(2);
 }
@@ -2746,6 +2744,18 @@ void* fn_803B65A4(void)
     lbl_805580E8 = n;
     lbl_805580E4 = &lbl_804FA420[n << 7];
     return cur;
+}
+
+void fn_803B6F94(void)
+{
+    lbl_805580D8 = 1;
+    lbl_805580E0 = 0;
+    lbl_805580E4 = lbl_804FA420;
+    lbl_805580E8 = 0;
+    lbl_805580D0 = 0x8000;
+    lbl_805580D2 = 0x8000;
+    lbl_805580D4 = 0x8000;
+    lbl_805580D6 = 0x8000;
 }
 
 extern int lbl_805580E0;
@@ -3800,10 +3810,13 @@ void fn_803C08DC(unsigned int a, unsigned int b)
 void fn_803C0910(int idx, unsigned int a, unsigned int b)
 {
     char* g = (char*)__GXData;
-    unsigned int* p = (unsigned int*)(g + idx * 4 + 0x108);
-    *p = (*p & 0xfff3ffff) | ((a & 1) << 18) | ((b & 1) << 19);
+    GXBF108* p = (GXBF108*)(g + idx * 4 + 0x108);
+    GXBF108 v = *p;
+    v.f18 = a;
+    v.f19 = b;
+    *p = v;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *p;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)p;
     *(unsigned short*)(g + 2) = 0;
 }
 
@@ -4192,6 +4205,16 @@ void fn_803C3024(unsigned int v)
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
+}
+
+void __GXFlushTextureState(void);
+void __GXFlushTextureState(void)
+{
+    char* gx;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    gx = (char*)__GXData;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x174);
+    *(unsigned short*)(gx + 2) = 0;
 }
 
 void fn_803C3740(int v)
