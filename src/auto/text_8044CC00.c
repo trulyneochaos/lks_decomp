@@ -475,6 +475,23 @@ void *fn_80451880(void *a, float x)
     return r;
 }
 
+extern void fn_803A768C(float *, float *, float *);
+extern void fn_803A75E4(float *, float *);
+void fn_80451B20(float *self, float *a, float *b, float *c)
+{
+    float t1[3];
+    float t2[3];
+    float out[3];
+    int i;
+    for (i = 0; i < 3; i++) {
+        t1[i] = c[i] - a[i];
+        t2[i] = b[i] - a[i];
+    }
+    fn_803A768C(t1, t2, out);
+    fn_803A75E4(out, self);
+    *(float *)((char *)self + 0xc) = -(self[0] * a[0] + self[1] * a[1] + self[2] * a[2]);
+}
+
 void fn_80451BD4(float *dst, float *src, unsigned int count)
 {
     float x = src[0];
@@ -501,17 +518,36 @@ void fn_80451BD4(float *dst, float *src, unsigned int count)
     }
 }
 
+void fn_80451E68(void *a, void *b, float x, float y, float z, float w)
+{
+    float t = x * lbl_8055F8B0 * lbl_8055F8BC * lbl_8055F8B8;
+    float r = fn_803D4CB8(t);
+    float s = r * y;
+    fn_80451F1C(a, b, s, -s, -(s * z), s * z, y, w);
+}
+
 float fn_804525C4(float *a, float *b, float *out)
 {
-    float dx = a[0] - b[0];
-    float dy = a[1] - b[1];
-    float dz = a[2] - b[2];
-    float dot = b[3] * dx + b[4] * dy + b[5] * dz;
-    float ex = a[0] - (b[0] + b[3] * dot);
-    float ey = a[1] - (b[1] + b[4] * dot);
-    float ez = a[2] - (b[2] + b[5] * dot);
+    float d[3];
+    float t[3];
+    float e[3];
+    float dot;
+
+    d[0] = a[0] - b[0];
+    d[1] = a[1] - b[1];
+    d[2] = a[2] - b[2];
+    dot = b[3] * d[0] + b[4] * d[1] + b[5] * d[2];
+    t[0] = b[3] * dot;
+    t[1] = b[4] * dot;
+    t[2] = b[5] * dot;
+    t[0] += b[0];
+    t[1] += b[1];
+    t[2] += b[2];
+    e[0] = a[0] - t[0];
+    e[1] = a[1] - t[1];
+    e[2] = a[2] - t[2];
     if (out != 0) *out = dot;
-    return ex * ex + ey * ey + ez * ez;
+    return e[0] * e[0] + e[1] * e[1] + e[2] * e[2];
 }
 
 extern float fn_804528B0(void *, void *, int, int);
@@ -524,7 +560,8 @@ int fn_80453200(void *a, void *b)
 {
     float d = *(float *)((char *)a + 0x18) + *(float *)((char *)b + 0x18);
     float r = fn_804528B0(a, b, 0, 0);
-    return r <= d * d;
+    int res = r <= d * d;
+    return res;
 }
 
 void fn_804533FC(void *self, unsigned short value)
@@ -606,6 +643,22 @@ LinkNode *fn_8045371C(int *count, LinkNode **it)
         node = next;
     }
     return end;
+}
+
+void fn_80453764(void *self)
+{
+    void *node = *(void **)((char *)self + 4);
+    void *sentinel = (char *)self + 4;
+    while (node != sentinel) {
+        void *next = *(void **)node;
+        void *prev = *(void **)((char *)node + 4);
+        *(void **)((char *)next + 4) = prev;
+        *(void **)prev = next;
+        --*(unsigned long *)self;
+        *(void **)node = 0;
+        *(void **)((char *)node + 4) = 0;
+        node = next;
+    }
 }
 
 int *fn_804537D4(int *count, int *node) {
