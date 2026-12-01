@@ -2555,6 +2555,16 @@ void* fn_803C21DC(void* p) {
     return *(void**)((char*)p + 0x10);
 }
 
+extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
+extern unsigned int lbl_805581A0, lbl_805581A4, lbl_805581A8;
+extern char *lbl_805581AC;
+extern double fn_803D4F94(double);
+void fn_803B8C28(void);
+unsigned short fn_803C2254(unsigned int *p)
+{
+    return (p[2] & 0x3ff) + 1;
+}
+
 int fn_803C227C(void* p) {
     return *(int*)((char*)p + 0x14);
 }
