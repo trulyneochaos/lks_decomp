@@ -2474,6 +2474,11 @@ int fn_803E7B1C(void *data)
     return fn_803E6E94(data, 0x461, 0x1c);
 }
 
+int fn_803E7CAC(int a)
+{
+    return fn_803E734C(a, 0x1f);
+}
+
 void* fn_803E8E90(void* p)
 {
     return *(void**)((char*)p + 0x0);
