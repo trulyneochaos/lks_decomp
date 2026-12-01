@@ -1,3 +1,5 @@
+extern unsigned short lbl_804B3D68[];
+extern unsigned short* lbl_804BF7A8[];
 extern unsigned int lbl_805580AC;
 
 extern unsigned int lbl_805580B0;
@@ -1313,6 +1315,53 @@ int __OSUnRegisterStateEvent(void)
     if (result == 0)
         *(volatile int *)&StmEhRegistered_80557DF8 = 0;
     return result;
+}
+
+int fn_803A3EC4(void)
+{
+    *(volatile int *)&StmVdInUse_80557DFC = 0;
+    return 0;
+}
+
+void __OSStartPlayRecord(void)
+{
+    if (NANDInit() == 0) {
+        *(volatile int *)&PlayRecordTerminate_80557E18 = 0;
+        *(volatile int *)&PlayRecordGet_80557E10 = 0;
+        *(volatile int *)&PlayRecordState_805570D0 = 0;
+        *(volatile int *)&PlayRecordError_80557E14 = 0;
+        *(volatile int *)&PlayRecordRetry_80557E20 = 0;
+        *(volatile int *)&PlayRecordTerminated_80557E1C = 0;
+        *(volatile int *)&PlayRecordLastError_80557E24 = 0;
+        PlayRecordCallback_803A403C(0, 0);
+    }
+}
+
+extern unsigned int lbl_80557F48;
+extern char lbl_804BFE48[];
+extern int fn_803E3D94(void*, void*);
+extern int fn_803E30D0(const char*);
+extern int fn_803E2EBC(void*, int, int);
+extern unsigned long long __OSExpireTime;
+extern void fn_803A2E04(void*);
+extern void fn_803A5410(void);
+extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
+extern void fn_803A0DE0(void);
+void fn_803A50B8(void)
+{
+    unsigned char* thread;
+    unsigned char* p;
+
+    thread = (unsigned char*)*(unsigned int*)0x800000dc;
+    while (thread != 0) {
+        fn_803A2E04(thread);
+        thread = (unsigned char*)*(unsigned int*)(thread + 0x2fc);
+    }
+    p = (unsigned char*)(*(unsigned int*)0x80003128 - 0x1320);
+    if (fn_803A2504(p, fn_803A5410, 0, p + 0x1320, 0x1000, 0, 0) == 0) {
+        fn_803A0DE0();
+    }
+    fn_803A2B6C(p);
 }
 
 extern void fn_803ACCEC(void);
