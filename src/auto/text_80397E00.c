@@ -227,6 +227,22 @@ typedef struct {
     unsigned char pad1[0x17C];
 } Unk_804F72A0;
 extern Unk_804F72A0 lbl_804F72A0[3];
+typedef struct OSSramEx {
+    unsigned char pad0[0x1c];
+    unsigned short wirelessPadID[4];
+    unsigned char pad1[0xc];
+} OSSramEx;
+
+typedef struct OSSramControl {
+    unsigned char pad0[0x14];
+    OSSramEx sramEx;
+    int interruptLevel;
+    int locked;
+    int sync;
+} OSSramControl;
+
+extern OSSramControl Scb_804F10A0;
+void UnlockSram(int, int);
 int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int);
 unsigned int SetInterruptMask(unsigned int, unsigned int);
@@ -1335,7 +1351,7 @@ int __OSUnRegisterStateEvent(void)
 
 int fn_803A3EC4(void)
 {
-    *(volatile int *)&StmVdInUse_80557DFC = 0;
+    StmVdInUse_80557DFC = 0;
     return 0;
 }
 
