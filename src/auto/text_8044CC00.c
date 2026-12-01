@@ -385,6 +385,26 @@ void fn_80450418(char *obj)
     fn_8044E958(obj + 0x14);
 }
 
+int ESP_InitLib(void)
+{
+    int r = 0;
+    if (__esFd_80557530 < 0) {
+        __esFd_80557530 = IOS_Open(lbl_80557538, 0);
+        if (__esFd_80557530 < 0) r = __esFd_80557530;
+    }
+    return r;
+}
+
+int ESP_CloseLib(void)
+{
+    int r = 0;
+    if (__esFd_80557530 >= 0) {
+        r = fn_803E1758((void *)__esFd_80557530);
+        if (r == 0) __esFd_80557530 = -1;
+    }
+    return r;
+}
+
 unsigned int fn_8045107C(unsigned int *p)
 {
     unsigned int a = *p;
