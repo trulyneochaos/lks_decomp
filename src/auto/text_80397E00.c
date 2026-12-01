@@ -2514,6 +2514,18 @@ void fn_803B7334(void) {
     lbl_80558118 = 1;
 }
 
+void fn_803B7340(void) {
+    if (lbl_80558120 == 2) {
+        lbl_80558120 = 0;
+        fn_803B7024();
+        if (lbl_805580F0 != 0) {
+            lbl_805580F0();
+        }
+    } else {
+        lbl_80558120 = 1;
+    }
+}
+
 extern unsigned int lbl_8055811C;
 unsigned int fn_803B76F8(unsigned int value)
 {
@@ -2684,13 +2696,13 @@ unsigned long fn_803B8ACC(void)
     return lbl_8055818C;
 }
 
-char *fn_803B8AD4(void)
+E38 *fn_803B8AD4(void)
 {
     unsigned int i;
     if (lbl_805581A0 != 0) {
         i = lbl_805581A4;
         lbl_805581A4 = (i + 1) % lbl_805581A8;
-        return (char *)lbl_805581AC + i * 0x38;
+        return &lbl_805581AC[i];
     }
     return 0;
 }
