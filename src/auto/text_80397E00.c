@@ -4,6 +4,17 @@ typedef struct {
     float m[3][4];
 } Mtx;
 
+extern unsigned int lbl_8055710C;
+extern unsigned int lbl_80557EF4;
+extern unsigned int lbl_80557E94;
+extern int lbl_80557EB4;
+void fn_803A8BAC(void);
+void fn_803AB1A4(void);
+void fn_803AF3C8(int, int, void (*)(void));
+void fn_803AF82C(int);
+void fn_803AF838(void (*)(void));
+void fn_803B01A4(void (*)(void));
+
 extern float lbl_8055EF44;
 
 typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
