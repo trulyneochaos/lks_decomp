@@ -3189,7 +3189,12 @@ void fn_803C01D0(unsigned short x) {
 
 void fn_803C01E4(unsigned short a, unsigned short b, unsigned short c)
 {
-    *(volatile unsigned short*)__peReg = (a & 1) | ((b & 7) << 1) | ((c & 1) << 4);
+    PE1E4 v;
+    *(unsigned short*)&v = 0;
+    v.a = a;
+    v.b = b;
+    v.c = c;
+    *(unsigned short*)__peReg = *(unsigned short*)&v;
 }
 
 extern unsigned int lbl_80558240;
