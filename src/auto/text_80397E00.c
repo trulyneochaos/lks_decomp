@@ -3598,7 +3598,6 @@ unsigned int fn_803C02C8(unsigned int value)
 
 extern unsigned char lbl_80558238;
 extern int lbl_80558230[2];
-void fn_803C03F0(void);
 void fn_803C030C(int unused, void *ctx)
 {
     char buf[0x2c8];
