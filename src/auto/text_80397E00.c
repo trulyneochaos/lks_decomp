@@ -12,6 +12,11 @@ typedef struct {
     float x, y;
 } P2;
 
+extern unsigned long lbl_80558180;
+extern unsigned long lbl_80558184;
+extern unsigned long lbl_80558188;
+extern unsigned long lbl_8055818C;
+void fn_803B8600(void);
 extern float lbl_8055EF40;
 extern void (*_ctors[])(void);
 extern void (*_dtors[])(void);
