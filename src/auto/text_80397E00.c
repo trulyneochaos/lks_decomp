@@ -113,6 +113,7 @@ extern const char* lbl_80557180;
 void fn_803B58C8(void);
 void fn_803B858C(void);
 void fn_803B854C(int*);
+typedef struct { unsigned int a : 28; unsigned int f : 4; } GXBF4;
 typedef struct { unsigned int a : 23; unsigned int f : 2; unsigned int b : 7; } GXBF;
 extern unsigned int* const __GXData;
 void fn_803B7B14(void);
