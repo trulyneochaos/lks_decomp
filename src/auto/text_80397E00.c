@@ -1299,6 +1299,14 @@ void fn_803A8698(void)
     fn_803A3084(__DVDThreadQueue);
 }
 
+extern void OSSleepThread(void *);
+extern void fn_803ADF00(void);
+extern void fn_803A3084(void *);
+void fn_803A8BA8(void)
+{
+    fn_803ADF00();
+}
+
 typedef void (*__OSExceptionHandler)(unsigned char, void*);
 extern __OSExceptionHandler* OSExceptionTable_80557D20;
 void fn_803ACDC8(void)
