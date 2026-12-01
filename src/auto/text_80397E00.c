@@ -107,6 +107,7 @@ extern int lbl_805581D4, lbl_805581D0;
 void fn_803BCDA8(void*);
 void fn_803BCC1C(void*);
 typedef struct { unsigned short pad : 14; unsigned short a : 2; } Bf011C;
+typedef struct { unsigned short d : 4; unsigned short m3 : 1; unsigned short b : 3; unsigned short a : 3; unsigned short keep : 3; unsigned short m2 : 1; unsigned short m1 : 1; } PE148;
 extern float lbl_8055EF40;
 extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
 extern unsigned int lbl_805581A0, lbl_805581A4, lbl_805581A8;
@@ -3462,15 +3463,17 @@ void fn_803BF974(int a, int* o)
 #pragma optimize_for_size reset
 void fn_803BF9E8(int a, unsigned int b, unsigned int c)
 {
+    volatile unsigned char* f8 = (volatile unsigned char*)0xCC008000;
+    volatile unsigned int* f32 = (volatile unsigned int*)0xCC008000;
     int i;
     if (a == 0x19) a = 10;
-    *(volatile unsigned char*)0xCC008000 = 8;
     i = a - 9;
-    *(volatile unsigned char*)0xCC008000 = 0xa0 | i;
-    *(volatile unsigned int*)0xCC008000 = b & 0x3fffffff;
-    *(volatile unsigned char*)0xCC008000 = 8;
-    *(volatile unsigned char*)0xCC008000 = 0xb0 | i;
-    *(volatile unsigned int*)0xCC008000 = c;
+    *f8 = 8;
+    *f8 = 0xa0 | i;
+    *f32 = b & 0x3fffffff;
+    *f8 = 8;
+    *f8 = 0xb0 | i;
+    *f32 = c;
 }
 
 extern unsigned char lbl_80557160;
