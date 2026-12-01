@@ -2408,6 +2408,13 @@ int fn_803E70D0(void* dst, unsigned int id)
     return copied;
 }
 
+int fn_803E734C(int c, int x)
+{
+    unsigned char buf[8];
+    buf[0] = c;
+    return fn_803E6FB8(buf, x, 0x60);
+}
+
 extern char Control_80510200[];
 void fn_803A3084(void *p);
 void fn_803E7378(void)
