@@ -2696,6 +2696,16 @@ unsigned long fn_803B659C(void)
     return lbl_805580DC;
 }
 
+void* fn_803B65A4(void)
+{
+    int i = lbl_805580E8;
+    int n = (i + 1) & 1;
+
+    lbl_805580E8 = n;
+    lbl_805580E4 = &lbl_804FA420[n << 7];
+    return &lbl_804FA420[i << 7];
+}
+
 extern int lbl_805580E0;
 void fn_803B6FD4(int arg0) {
     lbl_805580E0 = arg0;
@@ -3758,6 +3768,13 @@ void fn_803C17E8(float* p, float* a, float* b, float* c)
     z = p[12];
     *b = y;
     *c = z;
+}
+
+void fn_803C1804(void* p, float x, float y, float z)
+{
+    *(float*)((char*)p + 0x34) = -x;
+    *(float*)((char*)p + 0x38) = -y;
+    *(float*)((char*)p + 0x3c) = -z;
 }
 
 extern int StmReady_80557DEC;
