@@ -2044,4 +2044,13 @@ void fn_803C502C(void)
 {
     lbl_8055720C();
 }
-
+extern unsigned int lbl_80557F48;
+extern char lbl_804BFE48[];
+extern int fn_803E3D94(void*, void*);
+extern int fn_803E30D0(const char*);
+extern int fn_803E2EBC(void*, int, int);
+extern unsigned long long __OSExpireTime;
+extern void fn_803A2E04(void*);
+extern void fn_803A5410(void);
+extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
+extern void fn_803A0DE0(void);
