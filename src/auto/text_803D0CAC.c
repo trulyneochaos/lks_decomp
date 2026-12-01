@@ -2884,7 +2884,7 @@ int fn_803EA0E8(unsigned short *p)
     buf.c = cc;
     lbl_80540E80[0x1e] = 2;
     fn_803EA7D8(&buf);
-    fn_803EA9E0(&buf, fn_803E9B54);
+    fn_803EA9E0(&buf, (void (*)(void))fn_803E9B54);
     return 1;
 }
 
