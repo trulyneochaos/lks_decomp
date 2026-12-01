@@ -27,6 +27,15 @@ extern char lbl_805573C8[4];
 extern char lbl_805573D0[4];
 extern unsigned char lbl_804C8E38[];
 extern unsigned char lbl_804C8E80[];
+typedef struct {
+    void (*f0)(int, int, int);
+    void (*f1)(void*);
+    void (*f2)(void);
+} CbTable;
+extern CbTable* lbl_80558378;
+extern void* lbl_8055837C;
+extern void fn_8042690C(void);
+extern void fn_803E8844(int, int, int);
 typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
 extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
@@ -2774,6 +2783,22 @@ void fn_803E936C(void)
 unsigned int fn_803E9428(void)
 {
     return *(unsigned int*)(lbl_805183A0 + 0x30000 - 0x77d8);
+}
+
+void fn_803E958C(int type)
+{
+    int t = fn_803E9AB0();
+
+    switch (type) {
+    case 0:
+        *(int*)(lbl_805183A0 + 0x30000 - 0x7780 + ((unsigned char)t) * 4) = 0;
+        *(int*)(lbl_805183A0 + 0x30000 - 0x77a0 + ((unsigned char)t) * 4) = 0;
+        break;
+    case 1:
+        *(int*)(lbl_805183A0 + 0x30000 - 0x7740 + ((unsigned char)t) * 4) = 0;
+        *(int*)(lbl_805183A0 + 0x30000 - 0x7760 + ((unsigned char)t) * 4) = 0;
+        break;
+    }
 }
 
 void fn_803E9614(unsigned int *p)
