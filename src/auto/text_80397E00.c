@@ -2313,6 +2313,16 @@ void fn_803B4C00(void)
     }
 }
 
+void __VISetRGBModeImm(void)
+{
+    unsigned char buf[2];
+    lbl_80558028 = 3;
+    buf[0] = 1;
+    buf[1] = 3;
+    fn_803B3474(0xe0, buf, 2);
+    fn_803B3028(2);
+}
+
 int __PADDisableRecalibration(int disable)
 {
     unsigned char reg;
@@ -3464,6 +3474,15 @@ unsigned int fn_803C02C8(unsigned int value)
     lbl_8055823C = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+void fn_803C088C(unsigned int a, unsigned int b)
+{
+    char* g = (char*)__GXData;
+    *(unsigned int*)(g + 0x7c) = (*(unsigned int*)(g + 0x7c) & 0xfff8ff00) | (a & 0xff) | ((b & 7) << 16);
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)(g + 0x7c);
+    *(unsigned short*)(g + 2) = 0;
 }
 
 void fn_803BF708(int, int, int*, int*, int*);
