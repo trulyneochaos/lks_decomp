@@ -4,6 +4,16 @@ extern unsigned int lbl_8055801C;
 void fn_803B3474(int, void*, int);
 void fn_803B3028(int);
 
+extern unsigned char lbl_80557167;
+extern unsigned char lbl_80557168;
+extern unsigned char lbl_80557169;
+extern unsigned char lbl_8055716A;
+extern unsigned int lbl_80558020;
+extern unsigned int lbl_80558018;
+extern unsigned char lbl_804C2060[];
+void fn_803B3474(int, void*, int);
+void fn_803B3028(int);
+void fn_803B49D8(void*);
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
 extern float lbl_8055F008;
