@@ -2227,6 +2227,15 @@ unsigned long fn_803B2A48(void)
     return lbl_8055800C;
 }
 
+void fn_803B3AE8(unsigned char v)
+{
+    unsigned char buf[2];
+    buf[0] = 0x6e;
+    buf[1] = v;
+    fn_803B3474(0xe0, buf, 2);
+    fn_803B3028(2);
+}
+
 int __PADDisableRecalibration(int disable)
 {
     unsigned char reg;
