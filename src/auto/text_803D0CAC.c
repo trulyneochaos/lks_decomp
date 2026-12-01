@@ -6,6 +6,11 @@ extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
+extern int lbl_805572B8;
+extern char lbl_804C8BB0[];
+extern int fn_803E5360(void);
+extern void fn_803E5770(void);
+extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
 extern void *memmove(void *dst, const void *src, unsigned long n);
 extern unsigned short lbl_805526A8[];
 void fn_803E3988(int result, void* block);
@@ -2260,6 +2265,27 @@ int fn_803E5448(const char* path, void* a, void* b)
         nandGenerateAbsPath((char*)absPath, path);
         return nandConvertErrorCode(fn_803E0238((char*)absPath, a, b));
     }
+}
+
+int fn_803E5500(int* a, int* b, int* list)
+{
+    int r = -0x75;
+    int x, y;
+    *a = 0;
+    *b = 0;
+    for (; *list != 0; list++) {
+        x = 0;
+        y = 0;
+        r = fn_803E0238((char*)*list, &x, &y);
+        if (r == 0) {
+            *a += x;
+            *b += y;
+        } else if (r != -0x6a) {
+            return r;
+        }
+        r = 0;
+    }
+    return r;
 }
 
 extern void fn_803E6488(void);
