@@ -2377,6 +2377,20 @@ void fn_803E7378(void)
     fn_803A3084(Control_80510200);
 }
 
+int fn_803E71A4(void* dst, unsigned int id);
+int fn_803E792C(void)
+{
+    signed char v;
+    if (fn_803E71A4(&v, 5) == 0) {
+        v = 0;
+    } else if (v < -0x20) {
+        v = -0x20;
+    } else if (v > 0x20) {
+        v = 0x20;
+    }
+    return (signed char)(v & ~1);
+}
+
 extern int fn_803E6DB4(void *, unsigned int, unsigned int);
 int fn_803E7B10(void *data)
 {
