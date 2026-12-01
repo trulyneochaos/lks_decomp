@@ -4484,6 +4484,18 @@ void fn_803C4300(unsigned int v)
     *(unsigned int*)((char*)__GXData + 0x5fc) |= 0x4000000;
 }
 
+void fn_803C44A0(float a, float b, float c, float d, float e, float f)
+{
+    char *g = (char *)__GXData;
+    *(float *)(g + 0x544) = a;
+    *(float *)(g + 0x548) = b;
+    *(float *)(g + 0x54c) = c;
+    *(float *)(g + 0x550) = d;
+    *(float *)(g + 0x554) = e;
+    *(float *)(g + 0x558) = f;
+    *(unsigned int *)(g + 0x5fc) |= 0x10000000;
+}
+
 void fn_803C45E8(unsigned int v) {
     *(volatile unsigned char*)0xCC008000 = 0x10;
     *(volatile unsigned int*)0xCC008000 = 0x1005;
