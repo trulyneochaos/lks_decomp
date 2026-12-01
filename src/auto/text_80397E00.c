@@ -2505,7 +2505,7 @@ void fn_803B5CD4(int* p, int idx)
     fn_803B5A54(p);
     p[0] = (int)lbl_804F7190[idx];
     p[1] = 0;
-    if (lbl_804F7190[idx] != 0) {
+    if (p[0] != 0) {
         ((int*)lbl_804F7190[idx])[1] = (int)p;
         lbl_804F7190[idx] = p;
     } else {
@@ -2551,6 +2551,11 @@ void fn_803B6038(unsigned int* out)
     } else {
         *out = 0;
     }
+}
+
+void fn_803B606C(unsigned int* out)
+{
+    *out = (unsigned int)&lbl_804F96A0[lbl_8055808C * 0x480];
 }
 
 void fn_803B6434(unsigned int a, unsigned int b)
