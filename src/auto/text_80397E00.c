@@ -3012,9 +3012,6 @@ void fn_803C011C(unsigned short v)
     *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
 }
 
-extern void (*lbl_805580F0)(void);
-extern char lbl_80558108[];
-extern void fn_803BC4F8(void*);
 void fn_803C01A4(unsigned short param_1) {
     ((PeRegs*)__peReg)->bits.f = param_1;
 }
