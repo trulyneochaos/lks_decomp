@@ -3247,6 +3247,14 @@ void fn_803EB90C(void)
     lbl_80558390 = lbl_80557410[4];
 }
 
+void fn_803EBA5C(void)
+{
+    if (lbl_805447B8[0x7c] != 0) {
+        return;
+    }
+    fn_803EBB9C(lbl_805447B8 + 0x68);
+}
+
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
