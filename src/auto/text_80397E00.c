@@ -4095,12 +4095,10 @@ void fn_803C21A4(void* p, int v) {
     *(int*)((char*)p + 0x18) = v;
 }
 
-void fn_803C21AC(unsigned int* p, int idx, int n)
+void fn_803C21AC(GXBF21* p, int idx, int n)
 {
-    unsigned int r = *p;
-    r = (r & ~0x10) | (((unsigned int)__cntlzw(n - 1) >> 1) & 0x10);
-    *p = r;
-    *p = (r & ~0xe0) | ((lbl_805571F0[idx] & 7) << 5);
+    p->x = (unsigned int)__cntlzw(n - 1) >> 5;
+    p->y = lbl_805571F0[idx];
 }
 
 void fn_803C21D4(unsigned int *object, unsigned int value) {
