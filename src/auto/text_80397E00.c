@@ -1,6 +1,13 @@
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
 extern float lbl_8055F008;
+extern void* __global_destructor_chain;
+extern int lbl_80558224;
+extern int lbl_80558220;
+extern char lbl_8050D144[];
+extern char lbl_8050D120[];
+extern unsigned char lbl_80558210;
+void fn_803BE0A4(short, void*);
 extern unsigned int lbl_80557194;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
@@ -2747,14 +2754,14 @@ E38 *fn_803B8AD4(void)
 
 void fn_803B8B14(char *s)
 {
-    float a = *(float *)(s + 0x158);
-    float b = *(float *)(s + 0x150);
-    float c = *(float *)(s + 0x148);
-    float d = *(float *)(s + 0x154);
-    float e = *(float *)(s + 0x15c);
     float h = *(float *)(s + 0x14c);
-    float z = lbl_8055EFC0;
     float o = lbl_8055EFC4;
+    float e = *(float *)(s + 0x15c);
+    float d = *(float *)(s + 0x154);
+    float c = *(float *)(s + 0x148);
+    float b = *(float *)(s + 0x150);
+    float z = lbl_8055EFC0;
+    float a = *(float *)(s + 0x158);
     *(int *)(s + 0x110) = 5;
     *(float *)(s + 0x114) = a;
     *(float *)(s + 0x118) = a;
@@ -2788,11 +2795,11 @@ int fn_803B8BA0(char* p)
     s += a[0xc8 / 4];
     s += a[0xcc / 4];
     s += a[0xd0 / 4];
-    s = s * 3;
+    s *= 3;
     s += a[0xd4 / 4];
     s += a[0xd8 / 4];
     s += a[0xdc / 4];
-    return s * 4;
+    return s << 2;
 }
 
 int fn_803B8E94(int* p)
@@ -3012,6 +3019,10 @@ void fn_803C01A4(unsigned short param_1) {
     ((PeRegs*)__peReg)->bits.f = param_1;
 }
 
+void fn_803C01B8(unsigned short a, unsigned short b) {
+    *((unsigned short*)__peReg + 2) = ((a & 1) << 8) | (b & 0xff);
+}
+
 void fn_803C01D0(unsigned short x) {
     ((PEBits*)((unsigned short*)__peReg + 1))->b = x;
 }
@@ -3039,7 +3050,7 @@ unsigned int fn_803C02C8(unsigned int value)
 void fn_803C1264(unsigned int v)
 {
     unsigned int* p = (unsigned int*)((char*)__GXData + 0x23c);
-    *p = (*p & ~0x180) | ((v & 3) << 7);
+    *p = (*p & ~0x180) | ((v << 7) & 0x180);
 }
 
 void fn_803C1560(void* p, float x, float y, float z)
