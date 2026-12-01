@@ -108,13 +108,19 @@ char *fn_8014DD08(char *self, short id, short *out)
 #pragma global_optimizer reset
 int fn_8014DD6C(char *self, int id)
 {
-    short *p = (short *)(*(char **)(self + 0xe8) + 0x130);
-    int i;
-    for (i = 0; i < 16; i++) {
-        if (*p == id) return i;
-        p += 3;
+  short *p = (short *) ((*((char **) (self + 0xe8))) + 0x130);
+  int i;
+  for (i = 0; (i & 0xFFFFu) < 16; i++)
+  {
+    if ((*p) == id)
+    {
+      return i;
     }
-    return -1;
+    p += 3;
+ do { } while (0);
+  }
+
+  return -1;
 }
 #pragma optimize_for_size reset
 int fn_8014DDA0(char *self, int id)
