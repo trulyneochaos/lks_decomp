@@ -28,7 +28,7 @@ extern char *lbl_805542EC[];
 extern void fn_8044CC00(void *p);
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
-extern void fn_8044E958(void *obj);
+extern void fn_8044E958();
 void fn_8044CEA0(void (*callback)(void));
 void fn_8044CEA0(void (*callback)(void)) {
     lbl_805542E8[0] = callback;
