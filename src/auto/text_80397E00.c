@@ -3180,6 +3180,18 @@ unsigned long fn_803BC480(void)
     return lbl_805581C8;
 }
 
+void *fn_803BC488(void *vp)
+{
+    int *p = vp;
+    int en = OSDisableInterrupts();
+    fn_803BCDA8(p);
+    p[0] = 0;
+    p[2] = 1;
+    OSRestoreInterrupts(en);
+    if (p == (int *)lbl_805581E0) fn_803BCC1C(p);
+    return p;
+}
+
 void *fn_803BC4F8(void *vp)
 {
     int *p = vp;
@@ -3358,8 +3370,9 @@ void fn_803BF2F0(void)
 {
     char* g = (char*)__GXData;
     GX2F0 v;
+    unsigned int one = 1;
     *(unsigned int*)&v = 0;
-    v.f = 1;
+    v.f = one;
     *(GX2F0*)(g + 0x14) = v;
     *(unsigned int*)(g + 0x18) = 0;
     *(unsigned char*)(g + 0x524) = 0;
@@ -3502,7 +3515,11 @@ void fn_803C01A4(unsigned short param_1) {
 }
 
 void fn_803C01B8(unsigned short a, unsigned short b) {
-    *((unsigned short*)__peReg + 2) = ((a & 1) << 8) | (b & 0xff);
+    PEBits2 v;
+    *(unsigned short*)&v = 0;
+    v.lo = b;
+    v.hi = a;
+    *((unsigned short*)__peReg + 2) = *(unsigned short*)&v;
 }
 
 void fn_803C01D0(unsigned short x) {
@@ -3575,7 +3592,10 @@ void fn_803C08C0(unsigned char* a, unsigned int* b)
 void fn_803C08DC(unsigned int a, unsigned int b)
 {
     char* g = (char*)__GXData;
-    *(unsigned int*)(g + 0x7c) = (*(unsigned int*)(g + 0x7c) & 0xffc700ff) | ((a & 0xff) << 8) | ((b & 7) << 19);
+    unsigned int v = *(unsigned int*)(g + 0x7c);
+    v = (v & ~0xff00u) | ((a & 0xff) << 8);
+    v = (v & ~0x380000u) | ((b & 7) << 19);
+    *(unsigned int*)(g + 0x7c) = v;
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = *(unsigned int*)(g + 0x7c);
     *(unsigned short*)(g + 2) = 0;
