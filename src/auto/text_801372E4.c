@@ -35,6 +35,11 @@ int fn_801374C0(int a, char *b)
     return *(unsigned short *)(b + 4) == 0x22;
 }
 
+int fn_801374D4(int a, char *b)
+{
+    return *(unsigned short *)(b + 4) == 0x23;
+}
+
 int fn_801374FC(int a, char *b)
 {
     return *(unsigned short *)(b + 4) == 0x25;
