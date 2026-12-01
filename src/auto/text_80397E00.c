@@ -2496,6 +2496,13 @@ unsigned int fn_803C02C8(unsigned int value)
     return old;
 }
 
+void fn_803C1560(void* p, float x, float y, float z)
+{
+    *(float*)((char*)p + 0x10) = x;
+    *(float*)((char*)p + 0x14) = y;
+    *(float*)((char*)p + 0x18) = z;
+}
+
 void fn_803C1570(void* p, float x, float y, float z)
 {
     *(float*)((char*)p + 0x1c) = x;
