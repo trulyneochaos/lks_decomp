@@ -2143,6 +2143,23 @@ unsigned long fn_803B2A48(void)
     return lbl_8055800C;
 }
 
+int __PADDisableRecalibration(int disable)
+{
+    unsigned char reg;
+    unsigned char old;
+    int enabled;
+
+    enabled = OSDisableInterrupts();
+    reg = *(volatile unsigned char*)0x800030E3;
+    old = (reg >> 6) & 1;
+    *(volatile unsigned char*)0x800030E3 = reg & 0xBF;
+    if (disable != 0) {
+        *(volatile unsigned char*)0x800030E3 |= 0x40;
+    }
+    OSRestoreInterrupts(enabled);
+    return old;
+}
+
 extern unsigned int lbl_80558070;
 unsigned int fn_803B5164(unsigned int value)
 {
@@ -2438,6 +2455,22 @@ void fn_803B782C(int n) {
         if (n < s) return;
         lbl_805580F4 = n - s;
     }
+}
+
+void fn_803B78C4(int* a, int* b, short* c) {
+    int v = *a;
+    int q = v / 0x60;
+    if (q != 0) {
+        if (q > 0x14) q = 0x14;
+        if (q < -0x14) q = -0x14;
+        *b = v;
+        *a = *a - q * 0x60;
+        *c = -q;
+        return;
+    }
+    *a = 0;
+    *b = 0;
+    *c = 0;
 }
 
 extern unsigned long lbl_80558190;
