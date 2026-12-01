@@ -16,7 +16,7 @@ extern S80540EC0 lbl_80540EC0;
 extern unsigned char lbl_80540E80[];
 void fn_803EA7D8(void *);
 void fn_803EA9E0(void *, void (*)(void));
-void fn_803E9B54(void);
+void fn_803E9B54(int, signed char);
 void fn_803EAD04(void);
 void fn_803EADB0(void);
 void fn_803E9F10(void *, int);
