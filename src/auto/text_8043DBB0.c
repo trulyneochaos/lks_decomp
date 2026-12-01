@@ -409,6 +409,25 @@ extern "C" void *fn_80443AB0(unsigned char *object, const void *key)
 }
 
 #pragma cplusplus on
+extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int recurse)
+{
+    Returned *r = (Returned *)fn_8043D68C((char *)object + 0x1c);
+    if (r != 0)
+        r->unk_0xE = (a == 0);
+    VObj *e = *(VObj **)(object + 0x28);
+    if (e != 0)
+        e->s24(key, a);
+    if (recurse) {
+        void **node = *(void ***)(object + 0x14);
+        void **end = (void **)(object + 0x14);
+        for (; node != end; node = (void **)*node) {
+            ((VObj *)(node - 1))->s58(key, a, recurse);
+        }
+    }
+}
+#pragma cplusplus off
+
+#pragma cplusplus on
 class VChild {
 public:
     virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
