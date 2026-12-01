@@ -2296,6 +2296,10 @@ int __PADDisableRecalibration(int disable)
 }
 
 extern unsigned int lbl_80558070;
+extern unsigned int lbl_8055803C;
+extern unsigned int lbl_8055806C;
+void OSSetCurrentContext(void*);
+void fn_803B54C8(void);
 unsigned int fn_803B5164(unsigned int value)
 {
     unsigned int old = lbl_80558070;
