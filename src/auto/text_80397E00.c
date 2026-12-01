@@ -24,6 +24,23 @@ void fn_803AF82C(int);
 void fn_803AF838(void (*)(void));
 void fn_803B01A4(void (*)(void));
 
+extern volatile void* __cpReg;
+extern unsigned long lbl_80558078;
+extern const char* lbl_80557180;
+void fn_803B58C8(void);
+void fn_803B858C(void);
+void fn_803B7B14(void);
+void fn_803B5D70(void);
+void fn_803B6F94(void);
+void fn_803B7498(int);
+void fn_803B85BC(void*, void*);
+void fn_803B7690(void);
+void fn_803B5978(void);
+void fn_803B8888(void);
+void fn_803B7B6C(void);
+void fn_803B5E84(void);
+void fn_803B6FD0(void);
+
 extern float lbl_8055EF44;
 
 typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
