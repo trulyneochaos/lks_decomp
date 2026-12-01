@@ -2236,6 +2236,16 @@ void fn_803B3AE8(unsigned char v)
     fn_803B3028(2);
 }
 
+void fn_803B3B28(void)
+{
+    unsigned char buf[3];
+    buf[0] = 5;
+    buf[1] = (lbl_80557160 & 3) | ((lbl_80557161 & 0xf) << 2);
+    buf[2] = lbl_80557162;
+    fn_803B3474(0xe0, buf, 3);
+    fn_803B3028(2);
+}
+
 void fn_803B3BE4(void)
 {
     unsigned char buf[5];
@@ -2246,6 +2256,11 @@ void fn_803B3BE4(void)
     buf[4] = lbl_8055716A & 0x7f;
     fn_803B3474(0xe0, buf, 5);
     fn_803B3028(2);
+}
+
+void fn_803B4B6C(void)
+{
+    fn_803B49D8(lbl_804C2060 + lbl_80558020 * 0x22);
 }
 
 int __PADDisableRecalibration(int disable)
@@ -3101,21 +3116,20 @@ char* fn_803BCFCC(unsigned int i) {
 
 void GXInitFifoBase(int *f, int base, unsigned int size)
 {
-    int d;
+    int z = 0;
     f[0] = base;
     f[1] = base + size - 4;
     f[2] = size;
-    f[7] = 0;
+    f[7] = z;
     f[3] = size - 0x4000;
     f[4] = (size >> 1) & 0x7fffffe0;
     {
         int e = OSDisableInterrupts();
         f[5] = base;
         f[6] = base;
-        d = f[6] - f[5];
-        if (d < 0)
-            d += f[2];
-        f[7] = d;
+        f[7] = z;
+        if (z < 0)
+            f[7] = z + f[2];
         OSRestoreInterrupts(e);
     }
 }
@@ -3202,9 +3216,9 @@ void fn_803BF2F0(void)
 void fn_803BF688(void)
 {
     char* g = (char*)__GXData;
-    unsigned int mask = *(unsigned char*)(g + 0x5fb);
-    unsigned int i = 0;
     char* q = g;
+    unsigned int i = 0;
+    unsigned int mask = *(unsigned char*)(g + 0x5fb);
     do {
         if (mask & 1) {
             *(volatile unsigned char*)0xCC008000 = 8;
