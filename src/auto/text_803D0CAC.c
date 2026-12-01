@@ -2717,6 +2717,11 @@ int fn_803E8E98(int p)
     return 0;
 }
 
+unsigned int fn_803E9428(void)
+{
+    return *(unsigned int*)(lbl_805183A0 + 0x30000 - 0x77d8);
+}
+
 void fn_803E9614(unsigned int *p)
 {
     p[0] = 0;
