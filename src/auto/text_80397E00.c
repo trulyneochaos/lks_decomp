@@ -1846,6 +1846,14 @@ void fn_803A8CBC(void)
     fn_803AF3C8(0, 0, fn_803A8BAC);
 }
 
+void fn_803A8CD0(void)
+{
+    fn_803AF82C(0);
+    fn_803AF838(fn_803A8BAC);
+    lbl_80557EF4 = 0;
+    lbl_80557E94 = 0;
+}
+
 unsigned int fn_803AC928(unsigned int value)
 {
     unsigned int old = lbl_8055710C;
