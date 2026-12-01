@@ -184,6 +184,10 @@ typedef struct {
 } GXS21E4;
 typedef struct { unsigned int a : 27; unsigned int z : 1; unsigned int y : 3; unsigned int x : 1; } GXBF228;
 typedef struct { unsigned int a : 25; unsigned int f : 1; unsigned int b : 6; } GXBF22C;
+typedef struct { unsigned int a : 26; unsigned int b : 3; unsigned int t : 3; } GXBF22C2;
+typedef struct { unsigned int a : 22; unsigned int f : 1; unsigned int b : 9; } GXBF254C;
+typedef struct { unsigned int op : 8; unsigned int c : 13; unsigned int m : 2; unsigned int d : 9; } GXBF224;
+extern unsigned int lbl_804C7C58[];
 typedef struct { unsigned char a : 6; unsigned char f : 1; unsigned char b : 1; } Byte1F;
 void fn_803C1E38(void);
 void fn_803BF708(int, int, int*, int*, int*);
@@ -2488,18 +2492,18 @@ unsigned int fn_803B528C(void)
 void fn_803B5420(unsigned int unused, void* ctx)
 {
     long long context[89];
-    void (*handler)(void);
+    unsigned int handler;
 
     *(volatile unsigned short*)0xCC00500A = (*(volatile unsigned short*)0xCC00500A & ~0xA0) | 8;
     OSClearContext(context);
     OSSetCurrentContext(context);
-    handler = (void (*)(void))lbl_80558070;
+    handler = lbl_80558070;
     if (handler != 0 && lbl_8055803C == 0) {
         lbl_8055803C = 1;
         if (lbl_8055806C != 0) {
             fn_803B54C8();
         } else {
-            handler();
+            ((void (*)(void))handler)();
         }
         lbl_8055803C = 0;
     }
