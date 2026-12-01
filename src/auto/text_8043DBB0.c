@@ -509,11 +509,11 @@ public:
 extern "C" long long fn_80443CE8(void *);
 extern "C" void fn_8043E6D4(long long *, void *, int *);
 
+#pragma cplusplus on
 extern "C" void fn_80443918(int arg, ChildA *object)
 {
     object->s10(arg);
 }
-
 extern "C" void fn_804436D8(char *self, int arg)
 {
     if (self[0xcf] & 1) {
