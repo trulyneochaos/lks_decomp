@@ -193,6 +193,7 @@ typedef struct { unsigned int pad : 21; unsigned int f : 2; unsigned int rest : 
 extern int lbl_804C62E0[];
 extern int lbl_804C63A0[];
 extern float lbl_8055EFC8;
+typedef struct { unsigned int pad : 30; unsigned int b1 : 1; unsigned int b0 : 1; } GXBitsE;
 typedef struct { unsigned int pad : 18; unsigned int f : 2; unsigned int pad2 : 12; } GXBitsC;
 typedef struct { unsigned int op : 8; unsigned int mid : 14; unsigned int lo : 10; } GXBits238;
 typedef struct { unsigned int op : 8; unsigned int z : 8; unsigned int b1 : 8; unsigned int b0 : 8; } GXBytes4;
@@ -4153,6 +4154,27 @@ void fn_803C254C(GX254C* p, unsigned int a, unsigned int c, unsigned short h)
     p->h = h;
     p->addr = a >> 5;
     p->op = 0x64;
+}
+
+extern void __GXFlushTextureState(void);
+void fn_803C2574(unsigned int* a, int b)
+{
+    unsigned int* r = ((unsigned int* (*)(int))*(unsigned int*)((char*)__GXData + 0x51c))(b);
+    unsigned int v;
+    unsigned int w1, w2;
+    __GXFlushTextureState();
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = a[1];
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = r[0];
+    __GXFlushTextureState();
+    v = (a[0] & ~0x3ffu) | (r[0] & 0x3ff);
+    w1 = a[1];
+    r[1] = v;
+    w2 = a[2];
+    r[2] = w1;
+    r[3] = w2;
+    a[0] = v;
 }
 
 void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
