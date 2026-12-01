@@ -3632,14 +3632,12 @@ void fn_803C08C0(unsigned char* a, unsigned int* b)
 
 void fn_803C08DC(unsigned int a, unsigned int b)
 {
-    char* g = (char*)__GXData;
-    unsigned int v = *(unsigned int*)(g + 0x7c);
-    v = (v & ~0xff00u) | ((a & 0xff) << 8);
-    v = (v & ~0x380000u) | ((b & 7) << 19);
-    *(unsigned int*)(g + 0x7c) = v;
+    GX7CBits* r = (GX7CBits*)((char*)__GXData + 0x7c);
+    r->a2 = a;
+    r->b2 = b;
     *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)(g + 0x7c);
-    *(unsigned short*)(g + 2) = 0;
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
 void fn_803C1264(unsigned int v)
