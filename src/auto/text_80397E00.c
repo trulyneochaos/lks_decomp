@@ -2542,6 +2542,15 @@ void fn_803B6018(unsigned int* out)
     *out = (unsigned int)&lbl_804F84A0[lbl_8055808C].value;
 }
 
+void fn_803B6038(unsigned int* out)
+{
+    if (lbl_805580B8 != 0) {
+        *out = (unsigned int)&lbl_804F96A0[lbl_80558090 * 0x480];
+    } else {
+        *out = 0;
+    }
+}
+
 void fn_803B6434(unsigned int a, unsigned int b)
 {
     int enabled = OSDisableInterrupts();
@@ -3128,6 +3137,15 @@ unsigned long fn_803BC480(void)
     return lbl_805581C8;
 }
 
+void *fn_803BC4F8(void *vp)
+{
+    int *p = vp;
+    OSDisableInterrupts();
+    p[2] |= 2;
+    OSRestoreInterrupts(0);
+    return p;
+}
+
 void fn_803BC5F4(const char *fmt, ...)
 {
 }
@@ -3165,15 +3183,13 @@ void fn_803BCDA8(void* p) {
         lbl_805581DC = n;
     }
 }
-#pragma optimize_for_size reset
+#pragma global_optimizer off
 void fn_803BCE44(QNode* n) {
-    QNode* t;
     n->unk_8 = 0;
     n->state = 3;
     if (lbl_805581E0 == n) {
-        t = n->next;
-        if (t != 0) {
-            lbl_805581E0 = t;
+        if (n->next != 0) {
+            lbl_805581E0 = n->next;
             n->next->prev = 0;
         } else {
             lbl_805581E4 = 0;
@@ -3192,7 +3208,7 @@ void fn_803BCE44(QNode* n) {
     n->prev->next = n->next;
     n->next->prev = n->prev;
 }
-
+#pragma global_optimizer reset
 char* fn_803BCFCC(unsigned int i) {
     if (i >= 0x14) return 0;
     return (char*)__GXData + i * 16 + 0x3d8;
