@@ -2589,7 +2589,7 @@ void fn_803B5CD4(int* p, int idx)
     fn_803B5A54(p);
     p[0] = (int)lbl_804F7190[idx];
     p[1] = 0;
-    if (p[0] != 0) {
+    if (lbl_804F7190[idx] != 0) {
         ((int*)lbl_804F7190[idx])[1] = (int)p;
         lbl_804F7190[idx] = p;
     } else {
@@ -3769,6 +3769,24 @@ void fn_803C0910(int idx, unsigned int a, unsigned int b)
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *p;
     *(unsigned short*)(g + 2) = 0;
+}
+
+void fn_803C094C(unsigned int v)
+{
+    unsigned int t = ((v >> 1) & 1) | ((v & 1) << 1);
+    char* g = (char*)__GXData;
+    unsigned int* p = (unsigned int*)(g + 0x254);
+    *p = (*p & 0xffff3fff) | (t << 14);
+    *(unsigned int*)(g + 0x5fc) |= 4;
+}
+
+void fn_803C09A8(void)
+{
+    char* gx;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    gx = (char*)__GXData;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x254);
+    *(unsigned short*)(gx + 2) = 0;
 }
 
 void fn_803C1264(unsigned int v)
