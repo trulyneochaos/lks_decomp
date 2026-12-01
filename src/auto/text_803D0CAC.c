@@ -2687,6 +2687,13 @@ void fn_803E9AB8(void)
     OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4));
 }
 
+void fn_803E9ADC(void)
+{
+    int en = OSDisableInterrupts();
+    *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = en;
+    lbl_805183A0[0]++;
+}
+
 extern int fn_803E734C(int, int);
 extern int fn_803E7CB4(void*, char*, int);
 extern int strcmp(const char*, const char*);
