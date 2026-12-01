@@ -1891,7 +1891,7 @@ unsigned int fn_803ACDD0(void)
     return 0x80000000;
 }
 
-extern int lbl_80557EC0;
+extern volatile int lbl_80557EC0;
 void fn_803ACDD8(int arg0) {
     lbl_80557EC0 = arg0;
 }
