@@ -2440,10 +2440,26 @@ unsigned char fn_803E7A6C(void)
     unsigned char buf[8];
     if (fn_803E70D0(buf, 0x11) == 0) {
         buf[0] = 1;
-    } else if (buf[0] != 0 && buf[0] != 1 && buf[0] != 2) {
-        buf[0] = 1;
+    } else {
+        switch (buf[0]) {
+        case 0:
+        case 1:
+        case 2:
+            break;
+        default:
+            buf[0] = 1;
+            break;
+        }
     }
     return buf[0];
+}
+
+unsigned int fn_803E7AD0(void)
+{
+    unsigned int v;
+    if (fn_803E7278(&v, 0) == 0)
+        v = 0xb49d800;
+    return v;
 }
 
 extern int fn_803E6DB4(void *, unsigned int, unsigned int);
