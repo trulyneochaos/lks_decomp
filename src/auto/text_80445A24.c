@@ -45,11 +45,11 @@ extern "C" void fn_80445F18(char *p, int a, int b, int c)
 extern "C" void fn_80445FAC(unsigned char *d, char *s, int n)
 {
     s = s + n * 4;
-    unsigned char e = s[0xe7];
-    unsigned char c = s[0xe6];
     unsigned char b = s[0xe5];
-    unsigned char a = s[0xe4];
-    d[0] = a; d[1] = b; d[2] = c; d[3] = e;
+    unsigned char c = s[0xe6];
+    unsigned char e = s[0xe7];
+    d[0] = s[0xe4];
+    d[1] = b; d[2] = c; d[3] = e;
 }
 
 extern "C" void fn_80445FD8(char* p, int i, B4* s) {
@@ -62,24 +62,32 @@ extern "C" void fn_80445FD8(char* p, int i, B4* s) {
 
 extern "C" unsigned char fn_80446004(char *p, unsigned int i)
 {
-    char *q = p + (i & ~3);
-    return *(unsigned char *)(q + (i & 3) + 0xe4);
+    unsigned int hi = i & ~3;
+    unsigned int lo = i & 3;
+    return *(unsigned char *)(p + hi + lo + 0xe4);
 }
 
 extern "C" void fn_8044601C(char* p, unsigned int i, unsigned char v) {
     *(p + (i & ~3u) + (i & 3) + 0xe4) = v;
 }
 
-extern "C" void fn_80446174(char* p, unsigned int f) {
-    fn_80443864(p);
-    if ((p[0xcf] & 1) || !(f & 1)) {
-        int off = 0;
-        int i = 0;
-        for (; i < *(unsigned char*)(p + 0x100); i++) {
-            (*(VObj**)(*(char**)(p + 0xfc) + off + 4))->v5();
-            off += 8;
-        }
+extern "C" void fn_80446174(char *p, unsigned int f)
+{
+  unsigned int new_var;
+  new_var = f;
+  fn_80443864(p);
+  if ((p[0xcf] & 1) || (!(new_var & 1)))
+  {
+    int off;
+    int i = 0;
+    off = 0;
+    for (; i < (*((unsigned char *) (p + 0x100))); i++)
+    {
+      (*((VObj **) (((*((char **) (p + 0xfc))) + off) + 4)))->v5();
+      off += 8;
     }
+
+  }
 }
 
 extern "C" void fn_80446204(char* p, void* a) {
