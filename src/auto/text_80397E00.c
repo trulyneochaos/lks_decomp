@@ -59,6 +59,8 @@ extern unsigned long lbl_80558078;
 extern const char* lbl_80557180;
 void fn_803B58C8(void);
 void fn_803B858C(void);
+void fn_803B854C(int*);
+extern unsigned int* const __GXData;
 void fn_803B7B14(void);
 void fn_803B5D70(void);
 void fn_803B6F94(void);
@@ -2662,10 +2664,11 @@ void fn_803B88A0(char *o, unsigned int v)
     OSRestoreInterrupts(en);
 }
 
-void fn_803B8A08(int n, short *a, short *b)
+void fn_803B8A08(unsigned int n, short *b, short *a)
 {
     float f = lbl_8055EFA0 - (float)fn_803D46D8(lbl_8055EFA4 * (float)n / lbl_8055EFA8);
-    int v = (int)(lbl_8055EFB0 * -((float)fn_803D4F94(f * f - lbl_8055EFAC) - f));
+    float g = f * f;
+    int v = (int)(lbl_8055EFB0 * -((float)fn_803D4F94(g - lbl_8055EFAC) - f));
     *a = v;
     *b = 0x7fff - (unsigned short)v;
 }
@@ -2815,8 +2818,8 @@ void fn_803BA634(unsigned int* a, unsigned int* b) {
 void fn_803BA648(int *p)
 {
     char *base = lbl_804C6480;
-    unsigned int a = p[6];
     unsigned int b = p[7];
+    unsigned int a = p[6];
     unsigned int a2 = 127 - a;
     unsigned int b2 = 127 - b;
     if ((unsigned int)lbl_805581BC == 3) {
