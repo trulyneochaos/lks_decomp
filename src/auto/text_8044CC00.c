@@ -87,6 +87,13 @@ void* fn_80453610(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
 }
 
+void* fn_80453630(void* self, void* base)
+{
+    if (base == 0)
+        return *(void**)((char*)self + 0x4);
+    return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa));
+}
+
 extern void __dl__FPv(void *p);
 void *fn_80453698(void *self, int flag)
 {
