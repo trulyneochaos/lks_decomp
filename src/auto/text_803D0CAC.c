@@ -2489,6 +2489,17 @@ int fn_803E9AB0(void)
     return 2;
 }
 
+extern int fn_803E734C(int, int);
+extern int fn_803E7CB4(void*, char*, int);
+extern int strcmp(const char*, const char*);
+extern char lbl_805573C8[4];
+extern char lbl_805573D0[4];
+extern unsigned char lbl_804C8E38[];
+extern unsigned char lbl_804C8E80[];
+void fn_803E9B20(void)
+{
+}
+
 int fn_803EAAE8(void)
 {
     return 0x0;
