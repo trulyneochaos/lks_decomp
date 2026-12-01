@@ -2510,6 +2510,22 @@ void fn_803B78C4(int* a, int* b, short* c) {
     *c = 0;
 }
 
+void fn_803B7930(int* a, int* b, short* c) {
+    int v = *a;
+    int q = v / 0x12;
+    if (q != 0) {
+        if (q > 0x14) q = 0x14;
+        if (q < -0x14) q = -0x14;
+        *b = v;
+        *a = *a - q * 0x12;
+        *c = -q;
+        return;
+    }
+    *a = 0;
+    *b = 0;
+    *c = 0;
+}
+
 extern unsigned long lbl_80558190;
 unsigned long fn_803B7CDC(void)
 {
