@@ -89,6 +89,27 @@ typedef struct OSAlarmQueue {
     OSAlarm* tail;
 } OSAlarmQueue;
 extern OSAlarmQueue AlarmQueue_80557D58;
+
+typedef struct DVDCommandBlock DVDCommandBlock;
+struct DVDCommandBlock {
+    DVDCommandBlock* next;
+    DVDCommandBlock* prev;
+    unsigned int command;
+    int state;
+    unsigned int offset;
+    unsigned int length;
+    void* addr;
+    unsigned int currTransferSize;
+    unsigned int transferredSize;
+    void* id;
+    void* callback;
+    void* userData;
+};
+typedef struct {
+    DVDCommandBlock* head;
+    DVDCommandBlock* tail;
+} DVDCommandQueue;
+extern DVDCommandQueue WaitingQueue_804F6BB0[4];
 extern unsigned char ShutdownFunctionInfo_804B26F8[];
 void DecrementerExceptionHandler(unsigned char, void*);
 void OSRegisterShutdownFunction(void*);
@@ -1705,6 +1726,22 @@ void exit(int status)
     PPCHalt();
 }
 
+void fn_803A67AC(Mtx* m)
+{
+    m->m[0][0] = lbl_8055EF40;
+    m->m[0][1] = lbl_8055EF44;
+    m->m[0][2] = lbl_8055EF44;
+    m->m[0][3] = lbl_8055EF44;
+    m->m[1][0] = lbl_8055EF44;
+    m->m[1][1] = lbl_8055EF40;
+    m->m[1][2] = lbl_8055EF44;
+    m->m[1][3] = lbl_8055EF44;
+    m->m[2][0] = lbl_8055EF44;
+    m->m[2][1] = lbl_8055EF44;
+    m->m[2][2] = lbl_8055EF40;
+    m->m[2][3] = lbl_8055EF44;
+}
+
 extern float __frsqrte(float);
 extern double fn_803D4BE0(double x);
 extern double fn_803D46D8(double x);
@@ -2026,7 +2063,10 @@ void fn_803B5238(void)
 
 unsigned int fn_803B525C(void)
 {
-    return ((*(unsigned short*)0xCC005030 & 0x1fff) << 16) | (*(unsigned short*)0xCC005032 & 0xffe0);
+    unsigned int a = *(unsigned short*)0xCC005030;
+    unsigned int b = *(unsigned short*)0xCC005032;
+
+    return ((a & 0x1fff) << 16) | (b & 0xffe0);
 }
 
 extern unsigned long lbl_80558038;
@@ -2278,6 +2318,22 @@ unsigned int fn_803BE800(unsigned int value)
     lbl_8055821C = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+extern volatile void* __peReg;
+extern unsigned char lbl_80557167;
+extern unsigned char lbl_80557168;
+extern unsigned char lbl_80557169;
+extern unsigned char lbl_8055716A;
+extern unsigned int lbl_80558020;
+extern unsigned int lbl_80558018;
+extern unsigned char lbl_804C2060[];
+void fn_803B3474(int, void*, int);
+void fn_803B3028(int);
+void fn_803B49D8(void*);
+void fn_803C010C(short param_1, unsigned short param_2)
+{
+    *(volatile unsigned short*)((volatile unsigned short*)__peReg + 3) = (param_1 << 8) | (param_2 & 0xFF);
 }
 
 extern unsigned int lbl_80558240;
