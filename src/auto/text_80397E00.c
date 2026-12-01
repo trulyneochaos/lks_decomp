@@ -175,8 +175,8 @@ void fn_803B858C(void);
 void fn_803B854C(int*);
 typedef struct { unsigned int a : 13; unsigned int f : 3; unsigned int b : 16; } GXBF3;
 typedef struct { unsigned int a : 24; unsigned int y : 3; unsigned int x : 1; unsigned int b : 4; } GXBF21;
-typedef struct { unsigned int addr : 15; unsigned int size0 : 3; unsigned int size1 : 3; } GXTexRegionBits;
-typedef struct { unsigned int size : 16; unsigned int f : 1; } GXTexSizeBits;
+typedef struct { unsigned int pad : 11; unsigned int size1 : 3; unsigned int size0 : 3; unsigned int addr : 15; } GXTexRegionBits;
+typedef struct { unsigned int pad : 15; unsigned int f : 1; unsigned int size : 16; } GXTexSizeBits;
 extern unsigned char lbl_805571F0[8];
 typedef struct {
     unsigned int p0a : 28; unsigned int f : 2; unsigned int e : 2;
