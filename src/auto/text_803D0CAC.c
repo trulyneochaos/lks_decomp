@@ -25,6 +25,10 @@ extern int OSEnableInterrupts(void);
 extern char Control_80510200[];
 extern int fn_803E6FB8(void *, unsigned int, unsigned int);
 void fn_803E65C4(void);
+extern void fn_803F5D34(void);
+int fn_803E9AB0(void);
+extern void fn_803E9ADC(void);
+extern void fn_803E9AB8(void);
 extern void fn_803E6488(void);
 extern int lbl_805572B8;
 extern char lbl_804C8BB0[];
@@ -2337,6 +2341,20 @@ int reserveFileDescriptor(void)
     }
     OSRestoreInterrupts(lvl);
     return !ok;
+}
+
+void fn_803E63FC(int p)
+{
+    if (p == 0) {
+        fn_803E6488();
+    } else {
+        if (Control_80510200[0x15a] == 0)
+            *(int *)(Control_80510200 + 0x160) = p;
+        *(int *)(Control_80510200 + 0x17c + Control_80510200[0x15a] * 4) = 0;
+        if (Control_80510200[0x159] == 0 ||
+            fn_803E428C(Control_80510200 + 8, (void (*)(int, void *))fn_803E65C4, Control_80510200 + 0x94) != 0)
+            fn_803E6488();
+    }
 }
 
 extern void fn_803E6488(void);
