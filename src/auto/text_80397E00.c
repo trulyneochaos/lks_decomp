@@ -232,6 +232,7 @@ extern float lbl_8055EFC8;
 typedef struct { unsigned int hi : 16; unsigned int mid : 4; unsigned int lo : 12; } GXBits4248;
 typedef struct { unsigned int op : 8; unsigned int f2 : 2; unsigned int f3 : 3; unsigned int f1 : 3; unsigned int b1 : 8; unsigned int b0 : 8; } GXBits3520;
 typedef struct { unsigned int op : 8; unsigned int pad : 20; unsigned int g : 2; unsigned int f : 2; } GXBits3558;
+typedef struct { unsigned int pad : 16; unsigned int d : 4; unsigned int f11 : 1; unsigned int b : 3; unsigned int c : 3; unsigned int pad2 : 3; unsigned int f1 : 1; unsigned int f0 : 1; } GXBits220;
 typedef struct { unsigned int pad : 30; unsigned int b1 : 1; unsigned int b0 : 1; } GXBitsE;
 typedef struct { unsigned int pad : 18; unsigned int f : 2; unsigned int pad2 : 12; } GXBitsC;
 typedef struct { unsigned int op : 8; unsigned int mid : 14; unsigned int lo : 10; } GXBits238;
@@ -2779,9 +2780,10 @@ void* fn_803B65A4(void)
     int i = lbl_805580E8;
     int n = (i + 1) & 1;
     char* cur = &lbl_804FA420[i << 7];
+    char* next = &lbl_804FA420[n << 7];
 
     lbl_805580E8 = n;
-    lbl_805580E4 = &lbl_804FA420[n << 7];
+    lbl_805580E4 = next;
     return cur;
 }
 
@@ -3845,21 +3847,21 @@ void fn_803C08DC(unsigned int a, unsigned int b)
 
 void fn_803C0910(int idx, unsigned int a, unsigned int b)
 {
-    unsigned int* g = __GXData;
-    GXBF108* p = (GXBF108*)((char*)g + idx * 4 + 0x108);
+    GXBF108* p = (GXBF108*)((char*)__GXData + idx * 4 + 0x108);
+    char* g = (char*)__GXData;
     GXBF108 v = *p;
     v.f18 = a;
     v.f19 = b;
     *p = v;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)p;
-    *(unsigned short*)((char*)g + 2) = 0;
+    *(unsigned short*)(g + 2) = 0;
 }
 
 void fn_803C094C(unsigned int v)
 {
     char* g = (char*)__GXData;
-    ((GXBF254A*)(g + 0x254))->f = ((v & 2) >> 1) | ((v & 1) << 1);
+    ((GXBF254A*)(g + 0x254))->f = ((v & 1) << 1) | ((v >> 1) & 1);
     *(unsigned int*)(g + 0x5fc) |= 4;
 }
 
@@ -4533,8 +4535,8 @@ void fn_803C3558(unsigned int a, int b, unsigned int c) {
     w1.v = c;
     w1.op = 0xf4;
     switch (b) {
-    case 0x11: t = 0; break;
     case 0x13: t = 1; break;
+    case 0x11: t = 0; break;
     case 0x16: t = 2; break;
     default: t = 2; break;
     }
@@ -4555,6 +4557,21 @@ void fn_803C3740(unsigned int v)
     GXBF254b *r = (GXBF254b *)((char *)__GXData + 0x254);
     r->f = t;
     *(unsigned int *)((char *)__GXData + 0x5fc) |= 4;
+}
+
+void fn_803C3C14(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
+    char* g = (char*)__GXData;
+    unsigned int w = *(unsigned int*)(g + 0x220);
+    w = (w & ~0x800) | ((__cntlzw(a - 3) << 6) & 0x800);
+    w = (w & ~1) | (a & 1);
+    w = (w & ~2) | ((__cntlzw(a - 2) >> 4) & 2);
+    w = (w & ~0xf000) | ((d & 0xf) << 12);
+    w = (w & ~0x700) | ((b & 7) << 8);
+    w = (w & ~0xe0) | ((c & 7) << 5);
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w;
+    *(unsigned int*)(g + 0x220) = w;
+    *(unsigned short*)(g + 2) = 0;
 }
 
 void fn_803C3C64(unsigned int a)
