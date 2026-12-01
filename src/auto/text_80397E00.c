@@ -56,6 +56,16 @@ extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
+typedef struct { unsigned int hi : 26; unsigned int lo : 6; } GXBF6;
+typedef struct {
+    unsigned int w0a : 20;
+    unsigned int c : 2;
+    unsigned int w0b : 10;
+    unsigned int op : 8;
+    unsigned int addr : 24;
+    unsigned short h;
+} GX254C;
+void fn_803C2394(int, int, int);
 typedef struct {
     unsigned int pad0 : 10;
     unsigned int b2 : 3;
@@ -3900,6 +3910,13 @@ void fn_803C1804(void* p, float x, float y, float z)
     *(float*)((char*)p + 0x34) = -x;
     *(float*)((char*)p + 0x38) = -y;
     *(float*)((char*)p + 0x3c) = -z;
+}
+
+void fn_803C1820(char *o, float *a, float *b, float *c)
+{
+    *a = -*(float *)(o + 0x34);
+    *b = -*(float *)(o + 0x38);
+    *c = -*(float *)(o + 0x3c);
 }
 
 extern int StmReady_80557DEC;
