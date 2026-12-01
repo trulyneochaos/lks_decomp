@@ -140,6 +140,7 @@ typedef struct { unsigned int pad : 21; unsigned int f : 2; unsigned int rest : 
 extern int lbl_804C62E0[];
 extern int lbl_804C63A0[];
 extern float lbl_8055EFC8;
+typedef struct { unsigned short pad : 7; unsigned short hi : 1; unsigned short lo : 8; } PEBits2;
 typedef struct { unsigned short a : 13; unsigned short b : 1; unsigned short c : 2; } PEBits;
 extern volatile int lbl_805580F4;
 extern volatile int lbl_805580F8;
@@ -2258,8 +2259,8 @@ void fn_803B3B80(void)
 {
     unsigned char buf[3];
     buf[0] = 8;
-    buf[1] = (lbl_80557163 & 0xf) | ((lbl_80557164 & 0xf) << 4);
-    buf[2] = (lbl_80557165 & 7) | ((lbl_80557166 & 7) << 3);
+    buf[1] = ((lbl_80557164 & 0xf) << 4) | (lbl_80557163 & 0xf);
+    buf[2] = ((lbl_80557166 & 7) << 3) | (lbl_80557165 & 7);
     fn_803B3474(0xe0, buf, 3);
     fn_803B3028(2);
 }
@@ -2394,6 +2395,26 @@ unsigned long fn_803B5284(void)
 unsigned int fn_803B528C(void)
 {
     return ((*(volatile unsigned int*)0xCD006C00 >> 6) & 1) ^ 1;
+}
+
+void fn_803B5420(unsigned int unused, void* ctx)
+{
+    long long context[89];
+
+    *(volatile unsigned short*)0xCC00500A = (*(volatile unsigned short*)0xCC00500A & 0xFF5F) | 8;
+    OSClearContext(context);
+    OSSetCurrentContext(context);
+    if (lbl_80558070 != 0 && lbl_8055803C == 0) {
+        lbl_8055803C = 1;
+        if (lbl_8055806C == 0) {
+            ((void (*)(void))lbl_80558070)();
+        } else {
+            fn_803B54C8();
+        }
+        lbl_8055803C = 0;
+    }
+    OSClearContext(context);
+    OSSetCurrentContext(ctx);
 }
 
 void fn_803B56F0(void)
