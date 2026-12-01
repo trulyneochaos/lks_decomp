@@ -1255,10 +1255,10 @@ void OSRegisterShutdownFunction(void* info_)
     }
     if (iter == 0) {
         tail = ShutdownFunctionQueue_80557DC8.tail;
-        if (tail != 0) {
-            tail->next = info;
-        } else {
+        if (tail == 0) {
             ShutdownFunctionQueue_80557DC8.head = info;
+        } else {
+            tail->next = info;
         }
         info->prev = tail;
         info->next = 0;
@@ -1268,10 +1268,10 @@ void OSRegisterShutdownFunction(void* info_)
         prev = iter->prev;
         iter->prev = info;
         info->prev = prev;
-        if (prev != 0) {
-            prev->next = info;
-        } else {
+        if (prev == 0) {
             ShutdownFunctionQueue_80557DC8.head = info;
+        } else {
+            prev->next = info;
         }
     }
 }
