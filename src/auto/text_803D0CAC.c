@@ -2413,6 +2413,17 @@ unsigned char SCGetLanguage(void)
     return buf[0];
 }
 
+unsigned char fn_803E7A18(void)
+{
+    unsigned char buf[8];
+    if (fn_803E70D0(buf, 0xf) == 0) {
+        buf[0] = 1;
+    } else if (buf[0] != 1) {
+        buf[0] = 0;
+    }
+    return buf[0];
+}
+
 extern int fn_803E6DB4(void *, unsigned int, unsigned int);
 int fn_803E7B10(void *data)
 {
