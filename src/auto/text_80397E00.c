@@ -21,6 +21,10 @@ extern int lbl_805580D8;
 extern void* lbl_805580E4;
 extern int lbl_805580E8;
 extern unsigned short lbl_805580D6;
+extern unsigned short lbl_805580D0;
+extern unsigned short lbl_805580D2;
+extern unsigned short lbl_805580D4;
+extern int lbl_805580E0;
 extern char lbl_804FA420[];
 extern int lbl_80558114;
 extern unsigned int lbl_80558100;
@@ -4160,6 +4164,12 @@ void fn_803C3024(unsigned int v)
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
+}
+
+void fn_803C3740(int v)
+{
+    ((GXBF254b *)((char *)__GXData + 0x254))->f = v - 1;
+    *(unsigned int *)((char *)__GXData + 0x5fc) |= 4;
 }
 
 void fn_803C4300(unsigned int v)
