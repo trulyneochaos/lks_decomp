@@ -183,6 +183,8 @@ void fn_801376D8(void* a, short* b) { fn_80135DEC(a, b[0], b[1], 0); }
 
 void fn_801376EC(void* a, short* b) { fn_80135DEC(a, b[0], b[1], 2); }
 
+void fn_80137700(void* a, short* b) { fn_80135DEC(a, b[0], b[1], 3); }
+
 void fn_8013773C(int a, char *b)
 {
     fn_80135EEC(a, *(int *)(b + 8), 999);
