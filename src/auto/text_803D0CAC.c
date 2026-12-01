@@ -2671,6 +2671,28 @@ int* fn_803E8A00(unsigned int n)
     return r;
 }
 
+void* fn_803E8D2C(int* p)
+{
+    int block;
+    fn_803E9ADC();
+    if (p == 0 || *(unsigned short*)((char*)p + 8) == 0) {
+        fn_803E9AB8();
+        return 0;
+    }
+    block = p[0];
+    if (*(int*)(block - 8) != 0) {
+        p[0] = *(int*)(block - 8) + 8;
+    } else {
+        p[0] = 0;
+        p[1] = 0;
+    }
+    *(unsigned short*)((char*)p + 8) = *(unsigned short*)((char*)p + 8) - 1;
+    *(int*)(block - 8) = 0;
+    *(unsigned char*)(block - 2) = 1;
+    fn_803E9AB8();
+    return (void*)block;
+}
+
 void* fn_803E8E90(void* p)
 {
     return *(void**)((char*)p + 0x0);
