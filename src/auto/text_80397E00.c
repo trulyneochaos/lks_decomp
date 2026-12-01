@@ -1449,11 +1449,11 @@ void* fn_803A3178(void* param_1, void* param_2, void* param_3, void* param_4)
 
 extern char lbl_804F17D8[0x300];
 extern void OSCancelThread(void*);
-void* fn_803A3210(void)
+unsigned int fn_803A3210(void)
 {
     extern char lbl_804F17D8[0x300];
 
-    return *(unsigned short*)(lbl_804F17D8 + 0x2c8) ? lbl_804F17D8 : 0;
+    return *(unsigned short*)(lbl_804F17D8 + 0x2c8) ? (unsigned int)lbl_804F17D8 : 0;
 }
 
 unsigned int fn_80399C38();
