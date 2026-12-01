@@ -2700,6 +2700,11 @@ void fn_803C1954(char *a, int *b)
     *(int *)(a + 0xc) = *b;
 }
 
+void fn_803C2190(unsigned int *p, unsigned int a, unsigned int b)
+{
+    *p = (*p & ~0xF) | (a & 3) | ((b & 3) << 2);
+}
+
 void fn_803C21A4(void* p, int v) {
     *(int*)((char*)p + 0x18) = v;
 }
@@ -2720,6 +2725,11 @@ void fn_803B8C28(void);
 unsigned short fn_803C2254(unsigned int *p)
 {
     return (p[2] & 0x3ff) + 1;
+}
+
+unsigned short fn_803C2268(int *p)
+{
+    return (((unsigned int)p[2] >> 10) & 0x3ff) + 1;
 }
 
 int fn_803C227C(void* p) {
