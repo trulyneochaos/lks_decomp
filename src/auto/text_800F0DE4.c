@@ -34,7 +34,12 @@ volatile unsigned long fn_800F0E40(char *p)
   p[0, 0x202a6] = 0;
 }
 
-void fn_800F0E50(int self) { *(unsigned char *)(self + 0x202a5) = 1; }
+volatile int fn_800F0E50(char *self)
+{
+  int new_var;
+  new_var = 1;
+  self[0x202a5] = new_var;
+}
 
 void fn_800F0E60(int self) { *(unsigned char *)(self + 0x202a5) = 0; }
 
