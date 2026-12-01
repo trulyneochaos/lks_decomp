@@ -44,6 +44,7 @@ void fn_803B3028(int);
 
 typedef struct { unsigned int pad : 25; unsigned int f : 3; unsigned int rest : 4; } GXBF254;
 typedef struct { unsigned int op : 8; unsigned int pad : 3; unsigned int size : 11; unsigned int base : 10; } GXTlutReg;
+#define SETF(reg, val, s, m) ((reg) = ((reg) & ~(m)) | (((val) << (s)) & (m)))
 typedef struct GlobalDtorChain {
     struct GlobalDtorChain *next;
     void *dtor;
@@ -4393,10 +4394,29 @@ void fn_803C3250(int i, unsigned int b, unsigned int c, unsigned int d, unsigned
     *(unsigned short*)(gx + 2) = 0;
 }
 
+void fn_803C32A8(int i, unsigned int* p)
+{
+    unsigned int v = *p;
+    unsigned int w0 = ((i * 2 + 0xe0) << 24) | ((v >> 24) & 0xff) | (((v >> 12) & 0xfff) << 8);
+    unsigned int w1 = ((i * 2 + 0xe1) << 24) | ((v >> 8) & 0xff) | (((v >> 4) & 0xfff) << 8);
+    char* gx;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w0;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w1;
+    gx = (char*)__GXData;
+    *(unsigned short*)(gx + 2) = 0;
+}
+
 void fn_803C3740(unsigned int v)
 {
+    unsigned int t = v - 1;
     GXBF254b *r = (GXBF254b *)((char *)__GXData + 0x254);
-    r->f = v - 1;
+    r->f = t;
     *(unsigned int *)((char *)__GXData + 0x5fc) |= 4;
 }
 
