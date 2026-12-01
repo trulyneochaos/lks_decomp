@@ -1,5 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern unsigned char lbl_80540E80[];
+void fn_803EA7D8(void *);
+void fn_803EA9E0(void *, void (*)(void));
+void fn_803E9B54(void);
+void fn_803EAD04(void);
+void fn_803EADB0(void);
+void fn_803E9F10(void *, int);
 
 extern int fn_803E7CB4(void*, char*, int);
 extern int strcmp(const char*, const char*);
@@ -2568,6 +2575,30 @@ int fn_803E7CAC(int a)
     return fn_803E734C(a, 0x1f);
 }
 
+signed char fn_803E7E20(void)
+{
+    unsigned char* p = lbl_804C8E38;
+    char buf[24];
+    if (fn_803E7CB4(lbl_805573C8, buf, 4) != 0) {
+        for (; *p != 0xff; p += 5) {
+            if (strcmp((char*)p + 1, buf) == 0) return *p;
+        }
+    }
+    return -1;
+}
+
+int fn_803E7EA4(void)
+{
+    unsigned char* p = lbl_804C8E80;
+    char buf[24];
+    if (fn_803E7CB4(lbl_805573D0, buf, 3) != 0) {
+        for (; *p != 0xff; p += 4) {
+            if (strcmp((char*)p + 1, buf) == 0) return *p;
+        }
+    }
+    return -1;
+}
+
 void fn_803E83F4(int* p)
 {
     p[1] = 0;
@@ -2586,6 +2617,27 @@ unsigned short fn_803E8800(int p)
             return *(unsigned short*)(lbl_805183A0 + 0x289E8 + i * 16);
     }
     return 0;
+}
+
+int* fn_803E8A00(unsigned int n)
+{
+    int t = fn_803E9AB0();
+    int* r = 0;
+    if ((unsigned char)t < 8 && n < 4) {
+        int* e;
+        int* slots;
+        fn_803E9ADC();
+        slots = (int*)(lbl_805183A0 + 0x30000 - 0x7720 + ((unsigned char)t) * 16);
+        e = (int*)slots[(unsigned char)n];
+        if (e != 0) {
+            r = e + 2;
+            slots[(unsigned char)n] = *e;
+            *e = 0;
+            *(unsigned char*)((char*)e + 6) = 1;
+        }
+        fn_803E9AB8();
+    }
+    return r;
 }
 
 void* fn_803E8E90(void* p)
@@ -2641,14 +2693,17 @@ void fn_803E98C4(void) {
 }
 
 void fn_803E9954(void) {
-    *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = OSDisableInterrupts();
-    lbl_805183A0[0] = lbl_805183A0[0] + 1;
+    int i;
+    *(int*)(lbl_805183A0 + 4 + *(volatile unsigned char*)lbl_805183A0 * 4) = OSDisableInterrupts();
+    *(volatile unsigned char*)lbl_805183A0 = *(volatile unsigned char*)lbl_805183A0 + 1;
     *(unsigned char*)(lbl_805183A0 + 0x28802) = 0;
-    lbl_805183A0[0] = lbl_805183A0[0] - 1;
-    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + (unsigned char)(lbl_805183A0[0] * 4)));
-    while (lbl_805183A0[0] != 0) {
-        lbl_805183A0[0] = lbl_805183A0[0] - 1;
-        OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + (unsigned char)(lbl_805183A0[0] * 4)));
+    i = *(volatile unsigned char*)lbl_805183A0 - 1;
+    *(volatile unsigned char*)lbl_805183A0 = i;
+    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + (unsigned char)i * 4));
+    while (*(volatile unsigned char*)lbl_805183A0 != 0) {
+        i = *(volatile unsigned char*)lbl_805183A0 - 1;
+        *(volatile unsigned char*)lbl_805183A0 = i;
+        OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + (unsigned char)i * 4));
     }
 }
 
@@ -2673,12 +2728,14 @@ int fn_803E9A0C(unsigned int a, unsigned short b)
 {
     if (a >= 8) return 1;
     {
+        unsigned int i;
         int en = OSDisableInterrupts();
         *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = en;
         lbl_805183A0[0]++;
         *(unsigned short*)(lbl_805183A0 + 0x28808 + (a & 0xff) * 2) |= b;
-        lbl_805183A0[0]--;
-        OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4));
+        i = lbl_805183A0[0] - 1;
+        lbl_805183A0[0] = i;
+        OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + ((i * 4) & 0x3fc)));
     }
     return 0;
 }
@@ -2690,8 +2747,9 @@ int fn_803E9AB0(void)
 
 void fn_803E9AB8(void)
 {
-    lbl_805183A0[0]--;
-    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4));
+    unsigned char i = lbl_805183A0[0] - 1;
+    lbl_805183A0[0] = i;
+    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + i * 4));
 }
 
 void fn_803E9ADC(void)
