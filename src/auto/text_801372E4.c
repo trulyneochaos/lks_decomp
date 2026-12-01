@@ -19,6 +19,10 @@ int fn_8013736C(void* a, char* b) {
     return *(unsigned short*)(b + 4) == 8;
 }
 
+int fn_80137380(void* a, char* b) {
+    return *(unsigned short*)(b + 4) == 9;
+}
+
 int fn_80137394(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 10; }
 
 int fn_801373A8(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 11; }
