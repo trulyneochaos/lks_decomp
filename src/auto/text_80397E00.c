@@ -3789,6 +3789,12 @@ void fn_803C09A8(void)
     *(unsigned short*)(gx + 2) = 0;
 }
 
+void fn_803C0CC4(unsigned int v) {
+    char* g = (char*)__GXData;
+    ((GXBitsC*)(g + 0x23c))->f = v;
+    ((GXBitsC*)(g + 0x24c))->f = 0;
+}
+
 void fn_803C1264(unsigned int v)
 {
     GXBF* p = (GXBF*)((char*)__GXData + 0x23c);
