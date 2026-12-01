@@ -3441,6 +3441,11 @@ int fn_80425E80(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80425DBC, lbl_805514A0 + 0x1000);
 }
 
+void fn_80426370(void)
+{
+    fn_803EA1F0();
+}
+
 int fn_80428CAC(signed char chan) {
     unsigned short value;
     int level = OSDisableInterrupts();
