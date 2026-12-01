@@ -2835,7 +2835,9 @@ int fn_803EA0E8(unsigned short *p)
 
 void fn_803EA150(void)
 {
-    lbl_80540E80[0x1e] = 0;
+    unsigned char *q = lbl_80540E80;
+    unsigned char z = 0;
+    q[0x1e] = z;
     fn_803EAD04();
     fn_803EADB0();
 }
@@ -2891,7 +2893,7 @@ void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
 }
 
-extern void* fn_803E8690(void* p);
+extern void* fn_803E8690();
 void fn_803EBD30(void** p) {
     if (*p != 0) {
         fn_803E8690(*p);
