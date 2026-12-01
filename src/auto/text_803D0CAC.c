@@ -2986,6 +2986,20 @@ int fn_803E9B24(void)
 extern void fn_80424438(void);
 void fn_803E9B50(void) { fn_80424438(); }
 
+void fn_803E9B54(int a, signed char b)
+{
+    if (a == 4) {
+        fn_803EB164(b);
+        return;
+    }
+    if (a > 3) {
+        return;
+    }
+    if (a == 0) {
+        return;
+    }
+}
+
 void fn_803EA0BC(unsigned char a, unsigned char b, unsigned short c)
 {
     lbl_80540E80[0x1e] = 0;
@@ -3145,6 +3159,13 @@ int fn_803EB618(unsigned char* a, unsigned char* b)
     if (a[3] != b[3])
         return -1;
     return 0;
+}
+
+void fn_803EB870(int a, int b, int c)
+{
+    void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x84);
+    if (cb != 0)
+        cb(5, a, b, c);
 }
 
 extern unsigned char lbl_80558390;
