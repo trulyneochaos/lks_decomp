@@ -1281,16 +1281,15 @@ int fn_803A06A4(int arg1, int arg2)
     return !failed;
 }
 
-int fn_803A08E4(int arg)
+int fn_803A08E4(unsigned int arg)
 {
     unsigned int flags;
 
-    if (__DVDGetCoverStatus() == 2) {
-        if (arg == 1 && __OSGetRTCFlags(&flags) != 0 && flags == 0)
-            return 1;
-        return 2;
-    }
-    return 3;
+    if (__DVDGetCoverStatus() != 2)
+        return 3;
+    if (arg == 1 && __OSGetRTCFlags(&flags) != 0 && flags == 0)
+        return 1;
+    return 2;
 }
 
 int __OSSyncSram(void)
