@@ -124,6 +124,10 @@ int fn_80137588(void* a, char* b) {
     return *(unsigned short*)(b + 4) == 0x64;
 }
 
+int fn_8013759C(void* a, char* b) {
+    return *(unsigned short*)(b + 4) == 0x65;
+}
+
 int fn_801376A0(void)
 {
     return 0x0;
