@@ -3273,6 +3273,14 @@ void fn_803C4EC4(void)
     *(volatile unsigned short*)((char*)__cpReg + 4) = 4;
 }
 
+void __register_global_object(void *obj, void *dtor, GlobalDtorChain *chain)
+{
+    chain->next = __global_destructor_chain;
+    chain->dtor = dtor;
+    chain->obj = obj;
+    __global_destructor_chain = chain;
+}
+
 extern void (*_ctors[])(void);
 extern void (*_dtors[])(void);
 void fn_803D0C38(void);
