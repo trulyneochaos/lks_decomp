@@ -4577,20 +4577,24 @@ void fn_803C3CF0(unsigned int a)
 void fn_803C3DC8(unsigned int v)
 {
     Bf3DC8 *r = (Bf3DC8 *)((char *)__GXData + 0x220);
-    r->f = v;
+    unsigned int t = *(unsigned int *)r;
+    ((Bf3DC8 *)&t)->f = v;
     *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
+    *(volatile unsigned int *)0xCC008000 = t;
+    *(unsigned int *)r = t;
     *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
 void fn_803C3DF4(unsigned int a, unsigned int b)
 {
     GX224Bits* r = (GX224Bits*)((char*)__GXData + 0x224);
+    unsigned int v;
     r->lo = b;
     r->bit = a;
+    v = *(unsigned int*)r;
     *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
-    *(unsigned int*)r = *(unsigned int*)r;
+    *(volatile unsigned int*)0xcc008000 = v;
+    *(unsigned int*)r = v;
     *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
