@@ -13,6 +13,7 @@ extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
+extern unsigned long lbl_805581C8;
 extern const char* lbl_80557198;
 typedef struct QNode QNode;
 struct QNode {
