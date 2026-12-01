@@ -3248,6 +3248,13 @@ int fn_803C238C(char* p) {
     return *(int*)(p + 0x18);
 }
 
+unsigned int fn_803C2724(unsigned int v)
+{
+    unsigned int old = *(unsigned int*)((char*)__GXData + 0x518);
+    *(unsigned int*)((char*)__GXData + 0x518) = v;
+    return old;
+}
+
 extern unsigned int* const __GXData;
 unsigned int fn_803C2738(unsigned int v)
 {
