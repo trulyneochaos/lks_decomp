@@ -4,6 +4,11 @@ extern float lbl_8055F008;
 extern unsigned int lbl_80557194;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
+extern int* lbl_805581C0;
+extern char lbl_804C7010[];
+extern const char* lbl_80557198;
+extern int lbl_805581D8, lbl_805581E4, lbl_805581DC, lbl_805581E0;
+void fn_803BC644(short, void*);
 typedef struct {
     float m[3][4];
 } Mtx;
