@@ -163,6 +163,10 @@ typedef struct { unsigned int pad : 21; unsigned int f : 2; unsigned int rest : 
 extern int lbl_804C62E0[];
 extern int lbl_804C63A0[];
 extern float lbl_8055EFC8;
+typedef struct { unsigned int pad : 18; unsigned int f : 2; unsigned int pad2 : 12; } GXBitsC;
+typedef struct { unsigned int op : 8; unsigned int mid : 14; unsigned int lo : 10; } GXBits238;
+typedef struct { unsigned int op : 8; unsigned int z : 8; unsigned int b1 : 8; unsigned int b0 : 8; } GXBytes4;
+typedef struct { unsigned int op : 8; unsigned int v : 24; } GXBits24;
 typedef struct { unsigned short pad : 7; unsigned short hi : 1; unsigned short lo : 8; } PEBits2;
 typedef struct { unsigned short a : 13; unsigned short b : 1; unsigned short c : 2; } PEBits;
 extern volatile int lbl_805580F4;
@@ -3746,6 +3750,16 @@ void fn_803C08DC(unsigned int a, unsigned int b)
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
     *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
+void fn_803C0910(int idx, unsigned int a, unsigned int b)
+{
+    char* g = (char*)__GXData;
+    unsigned int* p = (unsigned int*)(g + idx * 4 + 0x108);
+    *p = (*p & 0xfff3ffff) | ((a & 1) << 18) | ((b & 1) << 19);
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *p;
+    *(unsigned short*)(g + 2) = 0;
 }
 
 void fn_803C1264(unsigned int v)
