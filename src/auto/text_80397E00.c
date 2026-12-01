@@ -2881,8 +2881,7 @@ extern void (*lbl_805580F0)(void);
 extern char lbl_80558108[];
 extern void fn_803BC4F8(void*);
 void fn_803C01A4(unsigned short param_1) {
-    unsigned short* p = (unsigned short*)__peReg;
-    p[1] = (p[1] & ~8) | ((param_1 & 1) << 3);
+    ((PeRegs*)__peReg)->bits.f = param_1;
 }
 
 void fn_803C01D0(unsigned short x) {
