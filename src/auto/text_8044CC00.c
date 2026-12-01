@@ -37,20 +37,20 @@ void fn_8044CC00(void *pp)
     char *p = pp;
     int i = *(int *)(p + 0x10);
     int j = 0x7f - i;
-    short *t = (short *)(lbl_804D6838 + 0x990);
+    short *t = (short *)(lbl_804D4890 + 0x990);
     if (*(unsigned int *)lbl_805542E8 == 2) {
-        short *u = (short *)(lbl_804D6838 + 0xa90);
+        short *u = (short *)(lbl_804D4890 + 0xa90);
         *(int *)(p + 0x18) = t[i];
         *(int *)(p + 0x1c) = t[j];
-        *(int *)(p + 0x20) = *(short *)(lbl_804D6838 + 0x990);
+        *(int *)(p + 0x20) = *(short *)(lbl_804D4890 + 0x990);
         *(int *)(p + 0x24) = t[0x7f];
         *(int *)(p + 0x28) = u[j];
         *(int *)(p + 0x2c) = u[i];
     } else {
-        int *q = (int *)(lbl_804D6838 + 0x790);
+        int *q = (int *)(lbl_804D4890 + 0x790);
         *(int *)(p + 0x18) = q[i];
         *(int *)(p + 0x1c) = q[j];
-        *(int *)(p + 0x20) = *(int *)(lbl_804D6838 + 0x790);
+        *(int *)(p + 0x20) = *(int *)(lbl_804D4890 + 0x790);
         *(int *)(p + 0x24) = q[0x7f];
         *(int *)(p + 0x28) = 0;
         *(int *)(p + 0x2c) = 0;
@@ -173,16 +173,41 @@ void fn_8044E66C(void)
     }
 }
 
+void fn_8044E860(char *self)
+{
+    int off;
+    int i;
+    int en = OSDisableInterrupts();
+    if (*(int *)(self + 0x404) != 0) {
+        i = 0;
+        off = 0;
+        do {
+            char *e = lbl_8055493C[0] + off;
+            if (*(char **)(e + 8) == self) {
+                fn_8044D7FC(*(char **)(e + 4));
+                fn_8044E4DC(*(int *)(*(char **)(e + 4) + 0x18));
+                fn_803B5AD8(*(char **)(e + 4));
+                *(int *)(e + 8) = 0;
+            }
+            i++;
+            off += 0x4c;
+        } while (i < 16);
+    }
+    fn_8044E508((int *)self);
+    OSRestoreInterrupts(en);
+}
+
 #pragma optimize_for_size reset
 void fn_8044E908(char* p, unsigned char* s)
 {
-    **(unsigned char**)(p + 0x3fc) = s[0];
-    *(unsigned char**)(p + 0x3fc) = *(unsigned char**)(p + 0x3fc) + 1;
-    **(unsigned char**)(p + 0x3fc) = s[1];
-    *(unsigned char**)(p + 0x3fc) = *(unsigned char**)(p + 0x3fc) + 1;
-    **(unsigned char**)(p + 0x3fc) = s[2];
-    *(unsigned char**)(p + 0x3fc) = *(unsigned char**)(p + 0x3fc) + 1;
-    *(int*)(p + 0x400) = *(int*)(p + 0x400) + 1;
+    unsigned char** cur = (unsigned char**)(p + 0x3fc);
+    **cur = s[0];
+    *cur = *cur + 1;
+    **cur = s[1];
+    *cur = *cur + 1;
+    **cur = s[2];
+    *cur = *cur + 1;
+    *(int*)(p + 0x400) += 1;
 }
 
 void fn_8044F1E0(char* p) { *(int*)(p + 0x2c) = *(int*)(*(char**)(p + 0x10) + 4) + lbl_804D5620[(unsigned char)p[0xe]]; }
