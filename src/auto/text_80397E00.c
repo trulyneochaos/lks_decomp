@@ -1291,11 +1291,12 @@ int __OSSyncSram(void)
 unsigned short fn_803A15D0(int chan)
 {
     unsigned short id;
-    OSSramEx* sramEx = 0;
+    OSSramEx* sramEx;
     int enabled = OSDisableInterrupts();
 
     if (Scb_804F10A0.locked) {
         OSRestoreInterrupts(enabled);
+        sramEx = 0;
     } else {
         Scb_804F10A0.interruptLevel = enabled;
         Scb_804F10A0.locked = 1;
