@@ -2785,8 +2785,7 @@ unsigned short fn_803B6FEC(void)
 void fn_803B6FF4(unsigned int value)
 {
     if (value > 0x8000) {
-        value = 0x8000;
-        lbl_805580D6 = value;
+        lbl_805580D6 = 0x8000;
     }
 }
 
@@ -3823,10 +3822,10 @@ void fn_803C0910(int idx, unsigned int a, unsigned int b)
 
 void fn_803C094C(unsigned int v)
 {
-    unsigned int t = ((v >> 1) & 1) | ((v & 1) << 1);
+    unsigned int t = (v >> 1) & 1;
     char* g = (char*)__GXData;
-    unsigned int* p = (unsigned int*)(g + 0x254);
-    *p = (*p & 0xffff3fff) | (t << 14);
+    t = (t & ~2) | ((v & 1) << 1);
+    ((GXBF254A*)(g + 0x254))->f = t;
     *(unsigned int*)(g + 0x5fc) |= 4;
 }
 
@@ -4092,10 +4091,12 @@ void fn_803C21A4(void* p, int v) {
     *(int*)((char*)p + 0x18) = v;
 }
 
-void fn_803C21AC(GXBF21* p, int idx, int n)
+void fn_803C21AC(unsigned int* p, int idx, int n)
 {
-    p->x = __cntlzw(n - 1) >> 5;
-    p->y = lbl_805571F0[idx];
+    unsigned int r = *p;
+    r = (r & ~0x10) | (((unsigned int)__cntlzw(n - 1) >> 1) & 0x10);
+    *p = r;
+    *p = (r & ~0xe0) | ((lbl_805571F0[idx] & 7) << 5);
 }
 
 void fn_803C21D4(unsigned int *object, unsigned int value) {
@@ -4177,6 +4178,27 @@ void fn_803C2574(unsigned int* a, int b)
     a[0] = v;
 }
 
+void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd)
+{
+    unsigned int* p = (unsigned int*)region;
+
+    switch (sizeEven) {
+    case 0: sizeEven = 3; break;
+    case 1: sizeEven = 4; break;
+    case 2: sizeEven = 5; break;
+    }
+    p[0] = ((tmemAddrEven >> 5) & 0x7fff) | ((sizeEven & 7) << 15) | ((sizeEven & 7) << 18);
+    switch (sizeOdd) {
+    case 0: sizeOdd = 3; break;
+    case 1: sizeOdd = 4; break;
+    case 2: sizeOdd = 5; break;
+    case 3: sizeOdd = 0; break;
+    }
+    ((unsigned char*)region)[0xc] = is32bMipmap;
+    ((unsigned char*)region)[0xd] = 1;
+    p[1] = ((tmemAddrOdd >> 5) & 0x7fff) | ((sizeOdd & 7) << 15) | ((sizeOdd & 7) << 18);
+}
+
 void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
 {
     r->base = (addr - 0x80000) >> 9;
@@ -4234,6 +4256,15 @@ void fn_803C308C(void)
 {
 }
 
+void __GXSetIndirectMask(unsigned int m)
+{
+    GXBF174 *r = (GXBF174 *)((char *)__GXData + 0x174);
+    r->f = m;
+    *(volatile unsigned char *)0xcc008000 = 0x61;
+    *(volatile unsigned int *)0xcc008000 = *(unsigned int *)r;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
+}
+
 void __GXFlushTextureState(void);
 void __GXFlushTextureState(void)
 {
@@ -4241,6 +4272,18 @@ void __GXFlushTextureState(void)
     *(volatile unsigned char*)0xCC008000 = 0x61;
     gx = (char*)__GXData;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x174);
+    *(unsigned short*)(gx + 2) = 0;
+}
+
+void fn_803C3178(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
+    char* gx = (char*)__GXData;
+    GXW4* p = (GXW4*)(gx + i * 4 + 0x180);
+    p->f0 = a;
+    p->f1 = b;
+    p->f2 = c;
+    p->f3 = d;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)p;
     *(unsigned short*)(gx + 2) = 0;
 }
 
