@@ -2470,7 +2470,6 @@ void fn_803E9614(unsigned int *p)
     p[2] = 0;
 }
 
-extern void fn_803E6FB8(void *, unsigned int, unsigned int);
 void fn_803E99FC(void)
 {
 }
