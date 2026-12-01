@@ -3054,6 +3054,16 @@ int fn_803EAAE8(void)
     return 0x0;
 }
 
+void fn_803EADB0(void)
+{
+    fn_80415720();
+    fn_803E9ADC();
+    lbl_80540EC0.b29 = 5;
+    lbl_80540EC0.b28 = 0;
+    lbl_80558361 = 0;
+    fn_803E9AB8();
+}
+
 void fn_803EAE14(void)
 {
     if (lbl_80558378 != 0) {
