@@ -3077,8 +3077,8 @@ unsigned int fn_803C02C8(unsigned int value)
 
 void fn_803C1264(unsigned int v)
 {
-    unsigned int* p = (unsigned int*)((char*)__GXData + 0x23c);
-    *p = (*p & ~0x180) | ((v << 7) & 0x180);
+    GXBF* p = (GXBF*)((char*)__GXData + 0x23c);
+    p->f = v;
 }
 
 void fn_803C1560(void* p, float x, float y, float z)
