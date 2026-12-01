@@ -3156,6 +3156,12 @@ void fn_80418760(void)
     fn_80426684();
 }
 
+void fn_80426594(void);
+void fn_8041876C(void)
+{
+    fn_80426594();
+}
+
 extern unsigned char lbl_805583D9;
 unsigned char fn_8041C38C(void)
 {
