@@ -3647,6 +3647,16 @@ void fn_803C1264(unsigned int v)
     p->f = v;
 }
 
+void fn_803C1544(float *p, float a, float b, float c, float d, float e, float f)
+{
+    p[4] = a;
+    p[5] = b;
+    p[6] = c;
+    p[7] = d;
+    p[8] = e;
+    p[9] = f;
+}
+
 void fn_803C1560(void* p, float x, float y, float z)
 {
     *(float*)((char*)p + 0x10) = x;
