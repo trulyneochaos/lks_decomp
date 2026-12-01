@@ -1357,6 +1357,12 @@ void fn_803A1A38(unsigned int *p, unsigned int value)
     p[6] = 0;
 }
 
+void fn_803A1A64(unsigned char *p)
+{
+    *(unsigned int *)(p + 0x28) = 1;
+    *(long long *)(p + 0x20) = OSGetTime();
+}
+
 extern unsigned char __OSSystemCallVectorStart[];
 extern unsigned char __OSSystemCallVectorEnd[];
 extern void DCFlushRangeNoSync(void*, unsigned int);
