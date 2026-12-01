@@ -7,6 +7,17 @@ void fn_803B3028(int);
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
 extern float lbl_8055F008;
+
+extern unsigned char lbl_80557160;
+extern unsigned char lbl_80557161;
+extern unsigned char lbl_80557162;
+extern unsigned char lbl_80557163;
+extern unsigned char lbl_80557164;
+extern unsigned char lbl_80557165;
+extern unsigned char lbl_80557166;
+void fn_803B3474(int, void*, int);
+void fn_803B3028(int);
+
 typedef struct GlobalDtorChain {
     struct GlobalDtorChain *next;
     void *dtor;
