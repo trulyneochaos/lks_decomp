@@ -316,6 +316,18 @@ extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse
     }
     return 0;
 }
+#pragma cplusplus on
+class VChild {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C();
+    virtual void *s20(const void *);
+    virtual void s24(const void *, int);
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(const void *, int, int);
+};
 #pragma cplusplus off
 unsigned int fn_80443DE8(void* self)
 {
