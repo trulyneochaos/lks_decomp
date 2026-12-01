@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern int fn_803E7CB4(void*, char*, int);
+extern int strcmp(const char*, const char*);
+extern char lbl_805573C8[4];
+extern char lbl_805573D0[4];
+extern unsigned char lbl_804C8E38[];
+extern unsigned char lbl_804C8E80[];
 typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
 extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
