@@ -7,24 +7,27 @@ char *fn_800F0DE4(char *p)
     return p;
 }
 
-void fn_800F0DF4(char *p) { p[0x202a3] = 0; }
+#pragma global_optimizer off
+int fn_800F0DF4(char *p)
+{
+  p[0x202a3] = 0;
+}
+void fn_800F0E04(char *p) { (p + 0x20000)[0x2a4] = 1; }
 
-void fn_800F0E04(int p) { *(unsigned char *)(p + 0x202a4) = 1; }
+void fn_800F0E14(int p) { char *q = (char *)(p + 0x20000); *(q + 0x2a4) = 0; }
 
-void fn_800F0E14(char *p) { p[0x202a4] = 0; }
+#pragma global_optimizer off
+unsigned char fn_800F0E24(int self) { return *(unsigned char *)(self + 0x202a4); }
+void fn_800F0E30(int p) { char *q = (char *)(p + 0x20000); *(q + 0x2a6) = 1; }
 
-unsigned char fn_800F0E24(char *self) { return self[0x202a4]; }
+void fn_800F0E40(int p) { char *q = (char *)(p + 0x20000); *(q + 0x2a6) = 0; }
 
-void fn_800F0E30(char *p) { p[0x202a6] = 1; }
+void fn_800F0E50(int self) { *(unsigned char *)(self + 0x202a5) = 1; }
 
-void fn_800F0E40(char *p) { p[0x202a6] = 0; }
+void fn_800F0E60(int self) { *(unsigned char *)(self + 0x202a5) = 0; }
 
-void fn_800F0E50(char *self) { self[0x202a5] = 1; }
-
-void fn_800F0E60(char *self) { self[0x202a5] = 0; }
-
-void fn_800F0E70(char *self) { self[0x202a7] = 1; }
-
+void fn_800F0E70(int self) { *(unsigned char *)(self + 0x202a7) = 1; }
+#pragma global_optimizer reset
 char *fn_800F0E80(char *p)
 {
     *(unsigned char *)(p + 0x202a7) = 0;
