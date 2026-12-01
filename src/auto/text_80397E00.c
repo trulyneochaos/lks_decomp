@@ -2416,9 +2416,9 @@ void fn_803B51A8(void* addr, int size)
 {
     unsigned int a = (unsigned int)addr;
     int enabled = OSDisableInterrupts();
-    *(volatile unsigned short*)0xCC005030 = (*(volatile unsigned short*)0xCC005030 & 0xE000) | (a >> 16);
-    *(volatile unsigned short*)0xCC005032 = (*(volatile unsigned short*)0xCC005032 & 0x1F) | a;
-    *(volatile unsigned short*)0xCC005036 = (*(volatile unsigned short*)0xCC005036 & 0x8000) | ((unsigned int)size >> 5);
+    *(volatile unsigned short*)0xCC005030 = (*(volatile unsigned short*)0xCC005030 & ~0x1FFF) | (a >> 16);
+    *(volatile unsigned short*)0xCC005032 = (*(volatile unsigned short*)0xCC005032 & ~0xFFE0) | (a & 0xFFFF);
+    *(volatile unsigned short*)0xCC005036 = (*(volatile unsigned short*)0xCC005036 & ~0x7FFF) | ((size >> 5) & 0xFFFF);
     OSRestoreInterrupts(enabled);
 }
 
@@ -2729,10 +2729,12 @@ void* fn_803B65A4(void)
 {
     int i = lbl_805580E8;
     int n = (i + 1) & 1;
+    char* cur = &lbl_804FA420[i << 7];
+    char* next = &lbl_804FA420[n << 7];
 
     lbl_805580E8 = n;
-    lbl_805580E4 = &lbl_804FA420[n << 7];
-    return &lbl_804FA420[i << 7];
+    lbl_805580E4 = next;
+    return cur;
 }
 
 extern int lbl_805580E0;
@@ -3824,18 +3826,16 @@ void fn_803C09A8(void)
 void fn_803C0B04(unsigned int a, unsigned int b, int c, int d)
 {
     GXScis r0, r1;
-    char* gx;
     *(unsigned int*)&r0 = 0;
+    *(unsigned int*)&r1 = 0;
     r0.x = a;
     r0.y = b;
-    r0.op = 0x49;
-    *(unsigned int*)&r1 = 0;
     r1.x = c - 1;
     r1.y = d - 1;
+    r0.op = 0x49;
     r1.op = 0x4a;
-    gx = (char*)__GXData;
-    *(GXScis*)(gx + 0x230) = r0;
-    *(GXScis*)(gx + 0x234) = r1;
+    *(GXScis*)((char*)__GXData + 0x230) = r0;
+    *(GXScis*)((char*)__GXData + 0x234) = r1;
 }
 
 void fn_803C0B44(unsigned int a, unsigned int b, int c, int d)
@@ -3967,10 +3967,11 @@ void fn_803C1804(void* p, float x, float y, float z)
 
 void fn_803C1820(char *o, float *a, float *b, float *c)
 {
-    float x = -*(float *)(o + 0x34);
+    float x = *(float *)(o + 0x34);
     float y = *(float *)(o + 0x38);
+    float nx = -x;
     float z = *(float *)(o + 0x3c);
-    *a = x;
+    *a = nx;
     *b = -y;
     *c = -z;
 }
@@ -4021,6 +4022,28 @@ void fn_803C1BB0(unsigned int id, unsigned int a, unsigned int b, unsigned int c
         *(unsigned int *)(gx + 0xc4) = v;
         *(unsigned int *)(gx + 0x5fc) |= 0xa000;
     }
+}
+
+void fn_803C1D78(unsigned int fmt, int w, int h, int *ow, int *oh, int *extra)
+{
+    int sw, sh, t;
+    switch (fmt) {
+    case 0: case 8: case 14:
+        sw = 3; sh = 3; break;
+    case 1: case 2: case 9: case 17:
+        sw = 3; sh = 2; break;
+    case 3: case 4: case 5: case 6: case 10: case 19: case 22:
+        sw = 2; sh = 2; break;
+    default:
+        sw = 0; sh = 0; break;
+    }
+    if (w == 0) w = 1;
+    if (h == 0) h = 1;
+    t = 0;
+    *ow = (w + (1 << sw) - 1) >> sw;
+    *oh = (h + (1 << sh) - 1) >> sh;
+    if (fmt == 6 || fmt == 22) t = 1;
+    *extra = ((unsigned int)(-t | t) >> 31) + 1;
 }
 
 void fn_803C2044(char* p, int a, int b, int c, int d, int e, int f, int g, int v)
