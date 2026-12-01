@@ -321,6 +321,21 @@ extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse
     return 0;
 }
 
+extern "C" void fn_80443864(char *self, int flag)
+{
+    DispatchNode *node = *(DispatchNode **)(self + 0x20);
+    DispatchNode *end = (DispatchNode *)(self + 0x20);
+    for (; node != end; node = node->next) {
+        if (!node->disabled)
+            node->object->slot18(node->id, self);
+    }
+    if ((*(unsigned char *)(self + 0xcf) & 1) || !(flag & 1)) {
+        SearchObject *o = *(SearchObject **)(self + 0x28);
+        if (o != 0)
+            o->slot1C();
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_80443A7C(char *self, void *node)
 {
