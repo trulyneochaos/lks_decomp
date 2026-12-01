@@ -44,5 +44,7 @@ unsigned char fn_8044420C(char *p, unsigned int i)
 
 void fn_80444224(char *p, unsigned int i, char v)
 {
-    *(char *)(p + (i & ~3) + (i & 3) + 0xd4) = v;
+  unsigned int new_var;
+  new_var = i;
+  *(((p + (new_var & (~3))) + (i & 3)) + 0xd4) = v;
 }
