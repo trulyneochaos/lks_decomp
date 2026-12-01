@@ -2538,6 +2538,13 @@ int fn_803E7CAC(int a)
     return fn_803E734C(a, 0x1f);
 }
 
+void fn_803E83F4(int* p)
+{
+    p[1] = 0;
+    p[0] = 0;
+    *(unsigned short*)(p + 2) = 0;
+}
+
 void* fn_803E8E90(void* p)
 {
     return *(void**)((char*)p + 0x0);
