@@ -344,11 +344,6 @@ void fn_80451748(float* m)
     m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
 }
 
-extern float fn_8044F2F8(void *);
-extern int fn_803C5908(float);
-extern float lbl_80495ECC[];
-extern double lbl_80495ED0[];
-extern float lbl_80495ED8[];
 void fn_804517A0(float *m)
 {
     m[0] = 0.0f; m[1] = 0.0f; m[2] = 0.0f;
