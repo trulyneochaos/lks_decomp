@@ -26,6 +26,11 @@ extern char *lbl_805542EC[];
 #define lbl_805542EC (lbl_805542EC[0])
 #pragma sdata_threshold 8
 extern void fn_8044CC00(void *p);
+extern int *lbl_80554E08_[];
+#define lbl_80554E08 (lbl_80554E08_[0])
+extern void fn_8044FE5C(char *a, char *b, int c);
+extern void fn_8044E6D8(char *a, int b, int c, int d);
+extern void fn_8044FF78(char *a, char *b);
 extern int lbl_804D5620[];
 extern char lbl_804D4890[];
 extern char lbl_804D6838[];
