@@ -95,6 +95,11 @@ int fn_80137524(int a, char *b)
     return *(unsigned short *)(b + 4) == 0x27;
 }
 
+int fn_80137538(int a, char *b)
+{
+    return *(unsigned short *)(b + 4) == 0x28;
+}
+
 int fn_801376A0(void)
 {
     return 0x0;
