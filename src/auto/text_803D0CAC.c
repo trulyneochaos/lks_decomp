@@ -2635,9 +2635,9 @@ void fn_803E98C4(void) {
     *(int*)(lbl_805183A0 + 0x287E8) = 0;
     *(int*)(lbl_805183A0 + 0x28848) = 0;
     *(short*)(lbl_805183A0 + 0x2880C) = 0;
-    lbl_805183A0[0] = 0;
-    *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = OSEnableInterrupts();
-    lbl_805183A0[0] = lbl_805183A0[0] + 1;
+    *(volatile unsigned char*)lbl_805183A0 = 0;
+    *(int*)(lbl_805183A0 + 4 + *(volatile unsigned char*)lbl_805183A0 * 4) = OSEnableInterrupts();
+    *(volatile unsigned char*)lbl_805183A0 = *(volatile unsigned char*)lbl_805183A0 + 1;
 }
 
 void fn_803E9954(void) {
@@ -2710,6 +2710,15 @@ extern unsigned char lbl_804C8E38[];
 extern unsigned char lbl_804C8E80[];
 void fn_803E9B20(void)
 {
+}
+
+int fn_803E9B24(void)
+{
+    int r = fn_804243E8();
+    if (r == 0) {
+        r = 0;
+    }
+    return r;
 }
 
 extern void fn_80424438(void);
