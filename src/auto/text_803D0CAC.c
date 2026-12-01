@@ -2842,6 +2842,8 @@ void fn_803E958C(int type)
         *(int*)(lbl_805183A0 + 0x30000 - 0x7740 + ((unsigned char)t) * 4) = 0;
         *(int*)(lbl_805183A0 + 0x30000 - 0x7760 + ((unsigned char)t) * 4) = 0;
         break;
+    default:
+        break;
     }
 }
 
@@ -3313,6 +3315,10 @@ unsigned char fn_8041C38C(void)
 }
 
 void fn_80422710(void)
+{
+}
+
+void fn_804232EC(void)
 {
 }
 
