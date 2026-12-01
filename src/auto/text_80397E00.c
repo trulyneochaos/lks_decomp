@@ -3242,6 +3242,14 @@ void fn_803BFA28(void)
     *(volatile unsigned char*)0xCC008000 = value;
 }
 
+void fn_803C00E8(void) {
+    char* gx;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    gx = (char*)__GXData;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x22c);
+    *(unsigned short*)(gx + 2) = 0;
+}
+
 extern volatile void* __peReg;
 extern unsigned char lbl_80557167;
 extern unsigned char lbl_80557168;
