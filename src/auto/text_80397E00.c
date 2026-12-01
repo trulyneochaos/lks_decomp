@@ -158,6 +158,7 @@ extern float lbl_8055EF44;
 void fn_803BF0AC(int, void*);
 typedef struct { unsigned short pad : 11; unsigned short c : 1; unsigned short b : 3; unsigned short a : 1; } PE1E4;
 typedef struct { int id; int v; } E260;
+typedef struct { unsigned int op : 8; unsigned int pad : 4; unsigned int y : 10; unsigned int x : 10; } GXScis;
 typedef struct { unsigned int pad : 21; unsigned int f : 2; unsigned int rest : 9; } GX2F0;
 extern int lbl_804C62E0[];
 extern int lbl_804C63A0[];
@@ -3558,6 +3559,31 @@ void GXSetMisc(int token, unsigned int val) {
         *(unsigned char*)(gx + 0x5fa) = (val != 0);
         break;
     }
+}
+
+void fn_803C0028(void) {
+    int level = OSDisableInterrupts();
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = 0x45000002;
+    if (*(int*)((char*)__GXData + 0x5fc) != 0) {
+        fn_803C03F0();
+    }
+    *(volatile unsigned int*)0xCC008000 = 0;
+    *(volatile unsigned int*)0xCC008000 = 0;
+    *(volatile unsigned int*)0xCC008000 = 0;
+    *(volatile unsigned int*)0xCC008000 = 0;
+    *(volatile unsigned int*)0xCC008000 = 0;
+    *(volatile unsigned int*)0xCC008000 = 0;
+    *(volatile unsigned int*)0xCC008000 = 0;
+    *(volatile unsigned int*)0xCC008000 = 0;
+    fn_80397E38();
+    lbl_80558238 = 0;
+    OSRestoreInterrupts(level);
+    level = OSDisableInterrupts();
+    while (lbl_80558238 == 0) {
+        OSSleepThread(lbl_80558230);
+    }
+    OSRestoreInterrupts(level);
 }
 
 void fn_803C00E8(void) {
