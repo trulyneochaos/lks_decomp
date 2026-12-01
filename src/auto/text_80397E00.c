@@ -3963,9 +3963,12 @@ void fn_803C1804(void* p, float x, float y, float z)
 
 void fn_803C1820(char *o, float *a, float *b, float *c)
 {
-    *a = -*(float *)(o + 0x34);
-    *b = -*(float *)(o + 0x38);
-    *c = -*(float *)(o + 0x3c);
+    float x = *(float *)(o + 0x34);
+    float y = *(float *)(o + 0x38);
+    float z = *(float *)(o + 0x3c);
+    *a = -x;
+    *b = -y;
+    *c = -z;
 }
 
 extern int StmReady_80557DEC;
@@ -3986,6 +3989,13 @@ extern void PlayRecordCallback_803A403C(int, int);
 void fn_803C1954(char *a, int *b)
 {
     *(int *)(a + 0xc) = *b;
+}
+
+void fn_803C2044(char* p, int a, int b, int c, int d, int e, int f, int g, int v)
+{
+    fn_803C1E38();
+    *(int*)(p + 0x18) = v;
+    *(unsigned char*)(p + 0x1f) &= ~2;
 }
 
 void fn_803C2190(Bf2190 *p, unsigned int a, unsigned int b)
@@ -4030,6 +4040,19 @@ int fn_803C238C(char* p) {
     return *(int*)(p + 0x18);
 }
 
+void fn_803C24F8(int a, int b)
+{
+    int r = ((int (*)(void))*(unsigned int*)((char*)__GXData + 0x518))();
+    fn_803C2394(a, r, b);
+}
+
+void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
+{
+    r->base = (addr - 0x80000) >> 9;
+    r->size = size;
+    r->op = 0x65;
+}
+
 unsigned int fn_803C2724(unsigned int v)
 {
     unsigned int old = *(unsigned int*)((char*)__GXData + 0x518);
@@ -4065,6 +4088,17 @@ void fn_803C4300(unsigned int v)
 void fn_803C4EC4(void)
 {
     *(volatile unsigned short*)((char*)__cpReg + 4) = 4;
+}
+
+unsigned long strlen(const char* s)
+{
+    const char* p = s - 1;
+    unsigned long n = -1;
+    do {
+        p++;
+        n++;
+    } while (*p != 0);
+    return n;
 }
 
 void __register_global_object(void *obj, void *dtor, GlobalDtorChain *chain)
