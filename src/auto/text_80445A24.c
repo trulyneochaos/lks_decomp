@@ -62,9 +62,10 @@ extern "C" void fn_80445FD8(char* p, int i, B4* s) {
 
 extern "C" unsigned char fn_80446004(char *p, unsigned int i)
 {
-    unsigned int hi = i & ~3;
-    unsigned int lo = i & 3;
-    return *(unsigned char *)(p + hi + lo + 0xe4);
+  int new_var2;
+  int new_var;
+  new_var2 = 3;
+  return *(((p + (i & (~3))) + (new_var = i & new_var2)) + 0xe4);
 }
 
 extern "C" void fn_8044601C(char* p, unsigned int i, unsigned char v) {
