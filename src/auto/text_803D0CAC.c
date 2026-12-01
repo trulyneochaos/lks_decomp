@@ -2387,11 +2387,9 @@ void fn_803E63FC(int p)
     if (p == 0) {
         fn_803E6488();
     } else {
-        unsigned int idx;
         if (((unsigned char *)Control_80510200)[0x15a] == 0)
             *(int *)(Control_80510200 + 0x160) = p;
-        idx = ((unsigned char *)Control_80510200)[0x15a];
-        *(int *)(Control_80510200 + 0x17c + idx * 4) = 0;
+        *(int *)(Control_80510200 + ((unsigned char *)Control_80510200)[0x15a] * 4 + 0x17c) = 0;
         if (((unsigned char *)Control_80510200)[0x159] == 0 ||
             fn_803E428C(Control_80510200 + 8, (void (*)(int, void *))fn_803E65C4, Control_80510200 + 0x94) != 0)
             fn_803E6488();
@@ -2616,9 +2614,9 @@ signed char fn_803E7E20(void)
 
 signed char fn_803E7EA4(void)
 {
-    signed char* p = (signed char*)lbl_804C8E80;
     signed char c;
-    char buf[24];
+    signed char* p = (signed char*)lbl_804C8E80;
+    char buf[8];
     if (fn_803E7CB4(lbl_805573D0, buf, 3) != 0) {
         for (; (c = *p) != -1; p += 4) {
             if (strcmp((char*)p + 1, buf) == 0) return c;
