@@ -137,6 +137,10 @@ extern const char* lbl_80557180;
 void fn_803B58C8(void);
 void fn_803B858C(void);
 void fn_803B854C(int*);
+typedef struct { unsigned int a : 13; unsigned int f : 3; unsigned int b : 16; } GXBF3;
+typedef struct { unsigned int a : 24; unsigned int y : 3; unsigned int x : 1; unsigned int b : 4; } GXBF21;
+extern unsigned char lbl_805571F0[];
+void fn_803C1E38(void);
 void fn_803BF708(int, int, int*, int*, int*);
 typedef struct { unsigned int a : 28; unsigned int f : 4; } GXBF4;
 typedef struct { unsigned int a : 23; unsigned int f : 2; unsigned int b : 7; } GXBF;
@@ -3801,6 +3805,31 @@ void fn_803C09A8(void)
     gx = (char*)__GXData;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x254);
     *(unsigned short*)(gx + 2) = 0;
+}
+
+void fn_803C0B04(unsigned int a, unsigned int b, int c, int d)
+{
+    char* gx;
+    GXScis r0, r1;
+    *(unsigned int*)&r0 = 0;
+    r0.x = a;
+    r0.y = b;
+    *(unsigned int*)&r1 = 0;
+    r1.x = c - 1;
+    r1.y = d - 1;
+    r0.op = 0x49;
+    gx = (char*)__GXData;
+    r1.op = 0x4a;
+    *(GXScis*)(gx + 0x230) = r0;
+    *(GXScis*)(gx + 0x234) = r1;
+}
+
+void fn_803C0B84(unsigned int v) {
+    GXBits238 r;
+    *(unsigned int*)&r = 0;
+    r.lo = (int)((v & 0x7fff) << 1) >> 5;
+    r.op = 0x4d;
+    *(unsigned int*)((char*)__GXData + 0x238) = *(unsigned int*)&r;
 }
 
 void fn_803C0CC4(unsigned int v) {
