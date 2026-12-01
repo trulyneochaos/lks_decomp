@@ -2486,6 +2486,16 @@ unsigned int fn_803E7B40(void)
     return v;
 }
 
+unsigned char fn_803E7BA8(void)
+{
+    unsigned char v;
+    if (fn_803E70D0(&v, 0x20) == 0)
+        v = 1;
+    else if (v != 1)
+        v = 0;
+    return v;
+}
+
 int fn_803E7CAC(int a)
 {
     return fn_803E734C(a, 0x1f);
