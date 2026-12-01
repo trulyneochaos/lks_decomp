@@ -218,6 +218,9 @@ typedef struct { unsigned int pad : 21; unsigned int f : 2; unsigned int rest : 
 extern int lbl_804C62E0[];
 extern int lbl_804C63A0[];
 extern float lbl_8055EFC8;
+typedef struct { unsigned int hi : 16; unsigned int mid : 4; unsigned int lo : 12; } GXBits4248;
+typedef struct { unsigned int op : 8; unsigned int f2 : 2; unsigned int f3 : 3; unsigned int f1 : 3; unsigned int b1 : 8; unsigned int b0 : 8; } GXBits3520;
+typedef struct { unsigned int op : 8; unsigned int pad : 20; unsigned int f : 2; unsigned int g : 2; } GXBits3558;
 typedef struct { unsigned int pad : 30; unsigned int b1 : 1; unsigned int b0 : 1; } GXBitsE;
 typedef struct { unsigned int pad : 18; unsigned int f : 2; unsigned int pad2 : 12; } GXBitsC;
 typedef struct { unsigned int op : 8; unsigned int mid : 14; unsigned int lo : 10; } GXBits238;
