@@ -33,6 +33,8 @@ int fn_8013740C(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0
 
 int fn_80137420(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0x1a; }
 
+int fn_80137434(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0x1b; }
+
 int fn_80137448(int a, char *b)
 {
     return *(unsigned short *)(b + 4) == 0x1c;
