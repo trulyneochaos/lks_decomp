@@ -31,7 +31,7 @@ extern void (*lbl_805580F0)(void);
 extern int lbl_80558108[2];
 extern unsigned int lbl_8055811C;
 extern unsigned int lbl_80558120;
-extern void fn_803BC4F8(void*);
+extern void* fn_803BC4F8(void*);
 extern char lbl_804FB280[];
 void fn_803B7024(void);
 typedef struct { unsigned short a : 12; unsigned short f : 1; unsigned short b : 3; } PeBits;
@@ -2350,18 +2350,16 @@ void fn_803B5AD8(int* p)
 void fn_803B5CD4(int* p, int idx)
 {
     int enabled = OSDisableInterrupts();
-    int* head;
 
     fn_803B5A54(p);
-    head = (int*)lbl_804F7190[idx];
-    p[0] = (int)head;
+    p[0] = (int)lbl_804F7190[idx];
     p[1] = 0;
-    if (head == 0) {
-        lbl_804F7190[idx] = p;
-        lbl_804F7210[idx] = p;
-    } else {
+    if (lbl_804F7190[idx] != 0) {
         ((int*)lbl_804F7190[idx])[1] = (int)p;
         lbl_804F7190[idx] = p;
+    } else {
+        lbl_804F7190[idx] = p;
+        lbl_804F7210[idx] = p;
     }
     p[3] = idx;
     OSRestoreInterrupts(enabled);
@@ -2747,10 +2745,12 @@ unsigned long fn_803B8ACC(void)
 E38 *fn_803B8AD4(void)
 {
     unsigned int i;
+    unsigned int n;
     if (lbl_805581A0 != 0) {
         i = lbl_805581A4;
-        lbl_805581A4 = (i + 1) % lbl_805581A8;
-        return &lbl_805581AC[i];
+        n = lbl_805581A8;
+        lbl_805581A4 = (i + 1) % n;
+        return lbl_805581AC + i;
     }
     return 0;
 }
