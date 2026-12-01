@@ -2273,7 +2273,7 @@ int fn_803E5500(int* a, int* b, int* list)
     int x, y;
     *a = 0;
     *b = 0;
-    while (*list != 0) {
+    for (; *list != 0; list++) {
         x = 0;
         y = 0;
         r = fn_803E0238((char*)*list, &x, &y);
@@ -2284,7 +2284,6 @@ int fn_803E5500(int* a, int* b, int* list)
             return r;
         }
         r = 0;
-        list++;
     }
     return r;
 }
@@ -2311,8 +2310,8 @@ int reserveFileDescriptor(void)
     int ok;
     int lvl = OSDisableInterrupts();
     if (lbl_805572B8 == -0xff) {
-        lbl_805572B8 = -0xfe;
         ok = 0;
+        lbl_805572B8 = -0xfe;
     } else {
         ok = 1;
     }
@@ -2400,6 +2399,11 @@ void fn_803E9614(unsigned int *p)
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
+}
+
+extern void fn_803E6FB8(void *, unsigned int, unsigned int);
+void fn_803E99FC(void)
+{
 }
 
 int fn_803E9AB0(void)
