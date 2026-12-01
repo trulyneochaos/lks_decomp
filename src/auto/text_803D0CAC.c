@@ -2971,6 +2971,10 @@ void fn_803EE05C(void)
 {
 }
 
+void fn_803F5378(void)
+{
+}
+
 void fn_803F62C8(void) {
 }
 
