@@ -1602,19 +1602,24 @@ extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
 extern void fn_803A0DE0(void);
 void fn_803A50B8(void)
 {
-    unsigned char* thread;
-    unsigned char* p;
+  unsigned char *thread;
+  unsigned char *p;
+  thread = (unsigned char *) (*((unsigned int *) 0x800000dc));
+  while (thread != 0)
+  {
+    fn_803A2E04(thread);
+    thread = (unsigned char *) (*((unsigned int *) (thread + 0x2fc)));
+  }
 
-    thread = (unsigned char*)*(unsigned int*)0x800000dc;
-    while (thread != 0) {
-        fn_803A2E04(thread);
-        thread = (unsigned char*)*(unsigned int*)(thread + 0x2fc);
-    }
-    p = (unsigned char*)(*(unsigned int*)0x80003128 - 0x1320);
-    if (fn_803A2504(p, fn_803A5410, 0, p + 0x1320, 0x1000, 0, 0) == 0) {
-        fn_803A0DE0();
-    }
-    fn_803A2B6C(p);
+  p = (unsigned char *) ((*((unsigned int *) 0x80003128)) - 0x1320);
+  if (fn_803A2504((unsigned char *) ((*((unsigned int *) 0x80003128)) - 0x1320), fn_803A5410, 0, p + 0x1320, 0x1000, 0, 0) == 0)
+  {
+    fn_803A0DE0();
+  }
+  fn_803A2B6C(p);
+  if (fn_803A5410)
+  {
+  }
 }
 
 extern float __frsqrte(float);
