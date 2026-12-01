@@ -32,6 +32,11 @@ int fn_80137484(int a, char *b)
     return *(unsigned short *)(b + 4) == 0x1f;
 }
 
+int fn_80137498(int a, char *b)
+{
+    return *(unsigned short *)(b + 4) == 0x20;
+}
+
 int fn_801374C0(int a, char *b)
 {
     return *(unsigned short *)(b + 4) == 0x22;
