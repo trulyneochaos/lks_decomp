@@ -257,7 +257,68 @@ void fn_8044F408(char *self)
     *(int *)(self + 0x28) = (v + *(short *)(q + 2)) << 16;
 }
 
+void fn_8044F9D8(char *self)
+{
+    char *base = *(char **)(self + 0x14);
+    int idx = fn_8044E4A0(*(int *)(self + 0x18));
+    char *e;
+    char *slot;
+    fn_8044E4B4(idx);
+    e = lbl_8055493C[0] + idx * 0x4c;
+    fn_8044D7FC(self);
+    slot = base + (unsigned char)e[0xc] * 0x200 + (unsigned char)e[0xd] * 4;
+    if (*(char **)(slot + 0x408) == e)
+        *(int *)(slot + 0x408) = 0;
+    *(int *)(e + 8) = 0;
+    *(int *)(base + 0x404) -= 1;
+}
+
 void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
+
+void fn_8044FF78(char *a, char *b) {
+    short mode = *(unsigned short *)(b + 8);
+    char *p = (char *)(*(int *)(b + 4) + (int)(b + 0xe)) - 6;
+    *(unsigned short *)(a + 8) = *(unsigned short *)(b + 0xa);
+    *(short *)(a + 0xa) = *(short *)(b + 0xc);
+    if (mode == 1) {
+        fn_8044FE5C(a, p, *(unsigned short *)(a + 8));
+    } else if (mode == 0) {
+        *(unsigned short *)(a + 8) = 1;
+        fn_8044FE5C(a, p, 1);
+    }
+    *(unsigned int *)(a + 0xc) = *(unsigned short *)(a + 8);
+}
+
+void fn_804501B0(int *a, char *b, int c, int d, int e) {
+    fn_8044E6D8((char *)(a + 5), c, d, e);
+    a[1] = 0;
+    fn_8044FF78((char *)a, b);
+    OSDisableInterrupts();
+    if (lbl_80554E08[0] == 0) a[0] = 0;
+    else a[0] = (int)lbl_80554E08[0];
+    lbl_80554E08[0] = a;
+    OSRestoreInterrupts(0);
+}
+
+void fn_80450240(int *self) {
+    int lvl = OSDisableInterrupts();
+    int *n = lbl_80554E08[0];
+    int *next;
+    lbl_80554E08[0] = 0;
+    while (n != 0) {
+        next = (int *)n[0];
+        if (n != self) {
+            OSDisableInterrupts();
+            if (lbl_80554E08[0] == 0) n[0] = 0;
+            else n[0] = (int)lbl_80554E08[0];
+            lbl_80554E08[0] = n;
+            OSRestoreInterrupts(0);
+        }
+        n = next;
+    }
+    OSRestoreInterrupts(lvl);
+    fn_8044E860((char *)(self + 5));
+}
 
 int fn_80450410(int* p) {
     return p[1];
@@ -286,7 +347,9 @@ void fn_80451748(float* m)
 
 extern float fn_8044F2F8(void *);
 extern int fn_803C5908(float);
-extern float lbl_80495ED8;
+extern float lbl_80495ECC[];
+extern double lbl_80495ED0[];
+extern float lbl_80495ED8[];
 void fn_804517A0(float *m)
 {
     m[0] = 0.0f; m[1] = 0.0f; m[2] = 0.0f;
