@@ -2263,6 +2263,19 @@ void fn_803B4B6C(void)
     fn_803B49D8(lbl_804C2060 + lbl_80558020 * 0x22);
 }
 
+void fn_803B4BA4(void)
+{
+    unsigned char buf[2];
+    buf[0] = 3;
+    if (lbl_80557170 == 1) {
+        buf[1] = 0;
+    } else {
+        buf[1] = 1;
+    }
+    fn_803B3474(0xe0, buf, 2);
+    fn_803B3028(2);
+}
+
 int __PADDisableRecalibration(int disable)
 {
     unsigned char reg;
