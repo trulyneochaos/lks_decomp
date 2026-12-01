@@ -2950,6 +2950,17 @@ int fn_803E9B24(void)
 extern void fn_80424438(void);
 void fn_803E9B50(void) { fn_80424438(); }
 
+void fn_803EA0BC(unsigned char a, unsigned char b, unsigned short c)
+{
+    lbl_80540E80[0x1e] = 0;
+    lbl_80540E80[0x1a] = 0;
+    lbl_80540E80[0x1b] = 0;
+    lbl_80540E80[0x1c] = 0;
+    lbl_80540E80[0x1f] = a;
+    lbl_80540E80[0x20] = b;
+    *(unsigned short *)(lbl_80540E80 + 0x12) = c;
+}
+
 int fn_803EA0E8(unsigned short *p)
 {
     struct {
