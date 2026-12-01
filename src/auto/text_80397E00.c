@@ -4621,6 +4621,17 @@ void fn_803C3C64(unsigned int a)
     *(unsigned short*)(gx + 2) = 0;
 }
 
+void fn_803C3C90(unsigned int v)
+{
+    Bf3C90 *r = (Bf3C90 *)((char *)__GXData + 0x220);
+    unsigned int t = *(unsigned int *)r;
+    ((Bf3C90 *)&t)->f = v;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = t;
+    *(unsigned int *)r = t;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
+}
+
 void fn_803C3CBC(unsigned int a, unsigned int b, unsigned int c)
 {
     GXBF228* r = (GXBF228*)((char*)__GXData + 0x228);
@@ -4885,11 +4896,13 @@ void fn_803C44FC(int x, int y, int w, int h)
     char* g = (char*)__GXData;
     GXViewport* a = (GXViewport*)(g + 0x148);
     GXViewport* b = (GXViewport*)(g + 0x14c);
+    int y1 = y + 0x156;
+    int x1 = x + 0x156;
 
-    a->y = y + 0x156;
-    a->x = x + 0x156;
-    b->y = y + 0x156 + h - 1;
-    b->x = x + 0x156 + w - 1;
+    a->y = y1;
+    a->x = x1;
+    b->y = y1 + h - 1;
+    b->x = x1 + w - 1;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(g + 0x148);
     *(volatile unsigned char*)0xCC008000 = 0x61;
