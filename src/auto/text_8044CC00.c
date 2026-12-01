@@ -283,19 +283,19 @@ void fn_8044F408(char *self)
 
 void fn_8044F470(char *self)
 {
-    char *o;
-    int r = fn_803C5908(lbl_80495ED8[0] * (*(float *)(self + 0x24) * fn_8044F2F8(self)));
-    *(short *)(*(char **)(self + 4) + 0x30) = 1;
-    o = *(char **)(self + 4);
-    *(short *)(o + 0xce) = r >> 16;
-    *(short *)(o + 0xd0) = r;
-    *(short *)(o + 0xd2) = 0;
-    *(short *)(o + 0xd4) = 0;
-    *(short *)(o + 0xd6) = 0;
-    *(short *)(o + 0xd8) = 0;
-    *(short *)(o + 0xda) = 0;
-    *(unsigned int *)(*(char **)(self + 4) + 0x1c) &= 0xfffdffff;
-    *(unsigned int *)(*(char **)(self + 4) + 0x1c) |= 0x10001;
+  char *o;
+  int r = fn_803C5908(lbl_80495ED8[0] * ((*((float *) (self + 0x24))) * fn_8044F2F8(self)));
+  *((short *) ((*((char **) (self + 4))) + 0x30)) = 1;
+  o = *((char **) (self + 4));
+  *((short *) (o + 0xce)) = (r >> 16) & 0xFFFF;
+  *((short *) (o + 0xd0)) = r;
+  *((short *) (o + 0xd2)) = 0;
+  *((short *) (o + 0xd4)) = 0;
+  *((short *) (o + 0xd6)) = 0;
+  *((short *) (o + 0xd8)) = 0;
+  *((short *) (o + 0xda)) = 0;
+  *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) &= 0xfffdffff;
+  *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) |= 0x10001;
 }
 
 void fn_8044F9D8(char *self)
@@ -405,6 +405,24 @@ int ESP_CloseLib(void)
     return r;
 }
 
+int fn_804504BC(int a, int b, unsigned int c)
+{
+    struct { void *p; unsigned int n; } vec[2];
+    int args[2];
+    int r;
+    if (__esFd_80557530 < 0) return -0x3f9;
+    if (c & 0x1f) return -0x3f9;
+    args[0] = a;
+    args[1] = b;
+    vec[0].p = args;
+    vec[0].n = 8;
+    vec[1].p = (void *)c;
+    vec[1].n = 0xd8;
+    r = fn_803E233C(__esFd_80557530, 8, 2, 0, vec);
+    __esFd_80557530 = -1;
+    return r;
+}
+
 unsigned int fn_8045107C(unsigned int *p)
 {
     unsigned int a = *p;
@@ -449,6 +467,58 @@ void *fn_80451880(void *a, float x)
     void *r = a;
     fn_803A6D94(y * x);
     return r;
+}
+
+void fn_80451BD4(float *dst, float *src, unsigned int count)
+{
+    float x = src[0];
+    float y = src[1];
+    float z = src[2];
+    unsigned int i;
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = x;
+    dst[4] = y;
+    dst[5] = z;
+    for (i = 1; i < count; i++) {
+        float *s = src + i * 3;
+        float v = s[0];
+        if (v < dst[0]) dst[0] = v;
+        else if (v > dst[3]) dst[3] = v;
+        v = s[1];
+        if (v < dst[1]) dst[1] = v;
+        else if (v > dst[4]) dst[4] = v;
+        v = s[2];
+        if (v < dst[2]) dst[2] = v;
+        else if (v > dst[5]) dst[5] = v;
+    }
+}
+
+float fn_804525C4(float *a, float *b, float *out)
+{
+    float dx = a[0] - b[0];
+    float dy = a[1] - b[1];
+    float dz = a[2] - b[2];
+    float dot = b[3] * dx + b[4] * dy + b[5] * dz;
+    float ex = a[0] - (b[0] + b[3] * dot);
+    float ey = a[1] - (b[1] + b[4] * dot);
+    float ez = a[2] - (b[2] + b[5] * dot);
+    if (out != 0) *out = dot;
+    return ex * ex + ey * ey + ez * ez;
+}
+
+extern float fn_804528B0(void *, void *, int, int);
+extern void fn_80451F1C(void *, void *, float, float, float, float, float, float);
+extern double fn_803D4CB8(double);
+extern float lbl_8055F8B0;
+extern float lbl_8055F8B8;
+extern float lbl_8055F8BC;
+int fn_80453200(void *a, void *b)
+{
+    float d = *(float *)((char *)a + 0x18) + *(float *)((char *)b + 0x18);
+    float r = fn_804528B0(a, b, 0, 0);
+    return r <= d * d;
 }
 
 void fn_804533FC(void *self, unsigned short value)
