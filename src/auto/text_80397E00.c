@@ -27,7 +27,7 @@ extern int lbl_805581D8;
 extern QNode *lbl_805581E4, *lbl_805581DC, *lbl_805581E0;
 void fn_803BC644(short, void*);
 extern void (*lbl_805580F0)(void);
-extern char lbl_80558108[];
+extern int lbl_80558108[2];
 extern unsigned int lbl_8055811C;
 extern unsigned int lbl_80558120;
 extern void fn_803BC4F8(void*);
@@ -2975,6 +2975,11 @@ void fn_803BCE44(QNode* n) {
     lbl_805581E4 = n->next;
     n->prev->next = n->next;
     n->next->prev = n->prev;
+}
+
+char* fn_803BCFCC(unsigned int i) {
+    if (i >= 0x14) return 0;
+    return *(char**)__GXData + i * 16 + 0x3d8;
 }
 
 extern unsigned char lbl_80558211;
