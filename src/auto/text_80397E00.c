@@ -3256,9 +3256,9 @@ extern unsigned char lbl_804C2060[];
 void fn_803B3474(int, void*, int);
 void fn_803B3028(int);
 void fn_803B49D8(void*);
-void fn_803C010C(short param_1, unsigned short param_2)
+void fn_803C010C(short param_1, unsigned char param_2)
 {
-    *(volatile unsigned short*)((volatile unsigned short*)__peReg + 3) = (param_1 << 8) | (param_2 & 0xFF);
+    *(volatile unsigned short*)((volatile unsigned short*)__peReg + 3) = (param_1 << 8) | param_2;
 }
 
 extern int lbl_805581D4, lbl_805581D0;
