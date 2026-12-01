@@ -4,6 +4,10 @@ typedef struct {
     float m[3][4];
 } Mtx;
 
+typedef struct {
+    float x, y;
+} P2;
+
 extern float lbl_8055EF40;
 extern void (*_ctors[])(void);
 extern void (*_dtors[])(void);
