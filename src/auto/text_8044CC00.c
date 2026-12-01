@@ -65,6 +65,8 @@ void fn_8044D918(char *self, int v) {
     *(unsigned int *)(e + 4) |= 0x40000000;
 }
 
+int fn_8044E4A0(int i) { return lbl_80554288[i]; }
+
 int fn_8044F234(void* self)
 {
     char* p = *(char**)((char*)self + 8);
