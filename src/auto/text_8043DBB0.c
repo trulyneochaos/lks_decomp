@@ -353,14 +353,19 @@ extern "C" void fn_80443864(char *self, int flag)
 #pragma cplusplus on
 extern "C" void fn_80443934(SearchObject *self, void *a, int b)
 {
-    self->slot50();
-    if (b != 0) {
-        void **end = (void **)self + 5;
-        void **node;
-        for (node = (void **)end[0]; node != end; node = (void **)node[0]) {
-            ((SearchObject *)(node - 1))->slot48(a, b);
-        }
+  char *new_var;
+  self->slot50();
+  new_var = (char *) self;
+  if (b != 0)
+  {
+    void **node = *((void ***) (new_var + 0x14));
+    void **end = (void **) (((char *) self) + 0x14);
+    for (; node != end; node = (void **) (*node))
+    {
+      ((SearchObject *) (node - 1))->slot48(a, b);
     }
+
+  }
 }
 extern "C" void fn_804439DC(char *self, DispatchObject *object)
 {
@@ -368,7 +373,6 @@ extern "C" void fn_804439DC(char *self, DispatchObject *object)
     DispatchNode *new_var;
     DispatchNode *next;
     DispatchNode *end;
-    int zero = 0;
     if (o != 0)
         o->slot14();
     next = *(DispatchNode **)(self + 0x20);
@@ -380,8 +384,8 @@ extern "C" void fn_804439DC(char *self, DispatchObject *object)
         if ((object == 0) || (node->object == object)) {
             DispatchNode *it = node;
             fn_80449EF8(self + 0x1c, &it);
-            node->object = (DispatchObject *)zero;
-            node->id = zero;
+            node->object = 0;
+            node->id = 0;
         }
     }
 }
