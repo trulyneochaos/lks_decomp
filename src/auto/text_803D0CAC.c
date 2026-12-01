@@ -44,6 +44,8 @@ extern CbTable* lbl_80558378;
 extern void* lbl_8055837C;
 extern void fn_8042690C(void);
 extern void fn_803E8844(int, int, int);
+extern void fn_803EBC50(void*, int, int, int);
+extern int fn_803EA1F0(void);
 typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
 extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
