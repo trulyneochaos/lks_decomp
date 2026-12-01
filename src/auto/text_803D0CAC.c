@@ -2717,6 +2717,11 @@ int fn_803E8E98(int p)
     return 0;
 }
 
+int fn_803E8EB4(int p)
+{
+    return *(unsigned short*)(p + 8) == 0;
+}
+
 unsigned int fn_803E9428(void)
 {
     return *(unsigned int*)(lbl_805183A0 + 0x30000 - 0x77d8);
@@ -2805,14 +2810,15 @@ int fn_803E9A0C(unsigned int a, unsigned short b)
 {
     if (a >= 8) return 1;
     {
-        unsigned int i;
+        int n, v;
         int en = OSDisableInterrupts();
         *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = en;
         lbl_805183A0[0]++;
         *(unsigned short*)(lbl_805183A0 + 0x28808 + (a & 0xff) * 2) |= b;
-        i = lbl_805183A0[0] - 1;
-        lbl_805183A0[0] = i;
-        OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + ((i * 4) & 0x3fc)));
+        n = lbl_805183A0[0] - 1;
+        v = *(int*)(lbl_805183A0 + 4 + ((n * 4) & 0x3fc));
+        lbl_805183A0[0] = n;
+        OSRestoreInterrupts(v);
     }
     return 0;
 }
