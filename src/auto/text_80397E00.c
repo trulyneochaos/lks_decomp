@@ -3447,12 +3447,25 @@ void fn_803BF688(void)
     *(unsigned char*)(g + 0x5fb) = 0;
 }
 
+#pragma optimize_for_size off
+void fn_803BF974(int a, int* o)
+{
+    int i = 9;
+    do {
+        *o = i;
+        fn_803BF708(a, i, o + 1, o + 2, o + 3);
+        i++;
+        o += 4;
+    } while (i <= 20);
+    *o = 0xff;
+}
+#pragma optimize_for_size reset
 void fn_803BF9E8(int a, unsigned int b, unsigned int c)
 {
     int i;
     if (a == 0x19) a = 10;
-    i = a - 9;
     *(volatile unsigned char*)0xCC008000 = 8;
+    i = a - 9;
     *(volatile unsigned char*)0xCC008000 = 0xa0 | i;
     *(volatile unsigned int*)0xCC008000 = b & 0x3fffffff;
     *(volatile unsigned char*)0xCC008000 = 8;
@@ -3585,6 +3598,20 @@ unsigned int fn_803C0200(unsigned int value)
     lbl_80558240 = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+void fn_803C0244(int unused, void *ctx)
+{
+    char buf[0x2c8];
+    unsigned short v = *((unsigned short *)__peReg + 7);
+    if (lbl_80558240 != 0) {
+        OSClearContext(buf);
+        OSSetCurrentContext(buf);
+        ((void (*)(unsigned short))lbl_80558240)(v);
+        OSClearContext(buf);
+        OSSetCurrentContext(ctx);
+    }
+    *((unsigned short *)__peReg + 5) |= 4;
 }
 
 extern unsigned int lbl_8055823C;
