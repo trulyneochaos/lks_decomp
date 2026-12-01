@@ -2184,6 +2184,19 @@ void fn_803B5744(void* a, void* b)
     }
 }
 
+void fn_803B57B8(void)
+{
+    if (lbl_80558078 != 0) {
+        fn_803B7690();
+        fn_803B5978();
+        fn_803B8888();
+        fn_803B7B6C();
+        fn_803B5E84();
+        fn_803B6FD0();
+        lbl_80558078 = 0;
+    }
+}
+
 extern unsigned long lbl_80558078;
 unsigned long fn_803B5800(void)
 {
