@@ -108,7 +108,7 @@ extern int lbl_805581D4, lbl_805581D0;
 void fn_803BCDA8(void*);
 void fn_803BCC1C(void*);
 typedef struct { unsigned short pad : 14; unsigned short a : 2; } Bf011C;
-typedef struct { unsigned short d : 4; unsigned short m3 : 1; unsigned short b : 3; unsigned short a : 3; unsigned short keep : 3; unsigned short m2 : 1; unsigned short m1 : 1; } PE148;
+typedef struct { unsigned int x : 8; unsigned int pad : 8; unsigned int d : 4; unsigned short m3 : 1; unsigned short b : 3; unsigned short a : 3; unsigned short keep : 3; unsigned short m2 : 1; unsigned short m1 : 1; } PE148;
 extern float lbl_8055EF40;
 extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
 extern unsigned int lbl_805581A0, lbl_805581A4, lbl_805581A8;
