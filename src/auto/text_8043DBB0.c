@@ -353,11 +353,11 @@ extern "C" void fn_80443864(char *self, int flag)
 #pragma cplusplus on
 extern "C" void fn_80443934(SearchObject *self, void *a, int b)
 {
+    void **node;
     self->slot50();
     if (b != 0) {
-        void **end = (void **)((char *)self + 0x14);
-        void **node = (void **)*end;
-        for (; node != end; node = (void **)*node) {
+        node = ((void **)self) + 5;
+        for (node = (void **)*node; node != ((void **)self) + 5; node = (void **)*node) {
             ((SearchObject *)(node - 1))->slot48(a, b);
         }
     }
