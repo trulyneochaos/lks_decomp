@@ -3127,6 +3127,16 @@ void fn_803EB130(int a)
     fn_803E9954();
 }
 
+void fn_803EB194(void) {
+    lbl_80557428 = 1;
+    lbl_8055742C = 1;
+    lbl_80558388 = 0;
+    lbl_8055838C = 0;
+    fn_803FCB5C();
+    fn_803EAEAC();
+    fn_803EB90C();
+}
+
 void fn_803EB5D0(int value)
 {
     fn_803E97A0(lbl_80544730 + 0x40, value);
