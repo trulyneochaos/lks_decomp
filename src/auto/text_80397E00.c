@@ -1987,6 +1987,46 @@ void fn_803AD170(void)
 {
 }
 
+DVDCommandBlock* fn_803AD214(void)
+{
+    int enabled;
+    int i;
+    DVDCommandBlock* cmdBlock;
+
+    enabled = OSDisableInterrupts();
+    for (i = 0; i < 4; i++) {
+        if (WaitingQueue_804F6BB0[i].head != (DVDCommandBlock*)&WaitingQueue_804F6BB0[i]) {
+            OSRestoreInterrupts(enabled);
+            enabled = OSDisableInterrupts();
+            cmdBlock = WaitingQueue_804F6BB0[i].head;
+            WaitingQueue_804F6BB0[i].head = cmdBlock->next;
+            cmdBlock->next->prev = (DVDCommandBlock*)&WaitingQueue_804F6BB0[i];
+            OSRestoreInterrupts(enabled);
+            cmdBlock->next = 0;
+            cmdBlock->prev = 0;
+            return cmdBlock;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return 0;
+}
+
+int fn_803AD2B4(void)
+{
+    int enabled;
+    int i;
+
+    enabled = OSDisableInterrupts();
+    for (i = 0; i < 4; i++) {
+        if (WaitingQueue_804F6BB0[i].head != (DVDCommandBlock*)&WaitingQueue_804F6BB0[i]) {
+            OSRestoreInterrupts(enabled);
+            return 1;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return 0;
+}
+
 extern unsigned long FatalFunc_80557F28;
 int fn_803ADEEC(void)
 {
@@ -2319,6 +2359,18 @@ unsigned int fn_803BE800(unsigned int value)
     lbl_8055821C = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+extern unsigned char lbl_80557160;
+extern unsigned char lbl_80557161;
+extern unsigned char lbl_80557162;
+extern unsigned char lbl_80557163;
+extern unsigned char lbl_80557164;
+extern unsigned char lbl_80557165;
+extern unsigned char lbl_80557166;
+void fn_803BFA28(void)
+{
+    *(volatile unsigned char*)0xcc008000 = 0x48;
 }
 
 extern volatile void* __peReg;
