@@ -39,7 +39,7 @@ void fn_804441E0(int p, int i, unsigned char *src)
 
 unsigned char fn_8044420C(char *p, unsigned int i)
 {
-    return *(unsigned char *)(p + (i & ~3) + (i & 3) + 0xd4);
+  return *(((p + (i & (~3))) + (i & 3)) + 0xd4);
 }
 
 void fn_80444224(char *p, unsigned int i, char v)
