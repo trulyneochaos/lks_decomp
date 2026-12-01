@@ -2777,14 +2777,14 @@ void* fn_803B65A4(void)
 
 void fn_803B6F94(void)
 {
-    lbl_805580D8 = 1;
     lbl_805580E0 = 0;
-    lbl_805580E4 = lbl_804FA420;
     lbl_805580E8 = 0;
-    lbl_805580D0 = 0x8000;
-    lbl_805580D2 = 0x8000;
-    lbl_805580D4 = 0x8000;
+    lbl_805580E4 = lbl_804FA420;
+    lbl_805580D8 = 1;
     lbl_805580D6 = 0x8000;
+    lbl_805580D4 = 0x8000;
+    lbl_805580D2 = 0x8000;
+    lbl_805580D0 = 0x8000;
 }
 
 extern int lbl_805580E0;
@@ -3834,15 +3834,14 @@ void fn_803C08DC(unsigned int a, unsigned int b)
 
 void fn_803C0910(int idx, unsigned int a, unsigned int b)
 {
-    char* g = (char*)__GXData;
-    GXBF108* p = (GXBF108*)(g + idx * 4 + 0x108);
+    GXBF108* p = (GXBF108*)((char*)__GXData + idx * 4 + 0x108);
     GXBF108 v = *p;
     v.f18 = a;
     v.f19 = b;
     *p = v;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)p;
-    *(unsigned short*)(g + 2) = 0;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
 void fn_803C094C(unsigned int v)
@@ -4105,6 +4104,8 @@ void fn_803C1D78(unsigned int fmt, int w, int h, int *ow, int *oh, int *extra)
         sw = 3; sh = 2; break;
     case 3: case 4: case 5: case 6: case 10: case 19: case 22:
         sw = 2; sh = 2; break;
+    case 7: case 11: case 12: case 13: case 15: case 16: case 18: case 20: case 21: case 23:
+    case 24: case 60:
     default:
         sw = 0; sh = 0; break;
     }
@@ -4113,7 +4114,7 @@ void fn_803C1D78(unsigned int fmt, int w, int h, int *ow, int *oh, int *extra)
     t = 0;
     *ow = (w + (1 << sw) - 1) >> sw;
     *oh = (h + (1 << sh) - 1) >> sh;
-    if (fmt == 6 || fmt == 22) t = 1;
+    if ((int)fmt == 6 || (int)fmt == 22) t = 1;
     *extra = ((unsigned int)(-t | t) >> 31) + 1;
 }
 
@@ -4695,8 +4696,8 @@ void fn_803C4248(unsigned int a, unsigned int b) {
     *(unsigned int*)&r = 0;
     r.lo = b << 2;
     r.mid = 0xb;
-    r.hi = a;
     *(volatile unsigned char*)0xCC008000 = 0x20;
+    r.hi = a;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&r;
 }
 
@@ -4716,6 +4717,14 @@ void fn_803C44A0(float a, float b, float c, float d, float e, float f)
     *(float *)(g + 0x554) = e;
     *(float *)(g + 0x558) = f;
     *(unsigned int *)(g + 0x5fc) |= 0x10000000;
+}
+
+extern float lbl_8055F130;
+void fn_803C44CC(float a, float b) {
+    char* gx = (char*)__GXData;
+    *(float*)(gx + 0x55c) = lbl_8055F130 * b;
+    *(float*)(gx + 0x560) = lbl_8055F124 + lbl_8055F130 * a;
+    *(unsigned int*)(gx + 0x5fc) |= 0x10000000;
 }
 
 void fn_803C45E8(unsigned int v) {
