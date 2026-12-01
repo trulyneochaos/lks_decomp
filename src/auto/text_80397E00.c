@@ -2742,10 +2742,9 @@ void* fn_803B65A4(void)
     int i = lbl_805580E8;
     int n = (i + 1) & 1;
     char* cur = &lbl_804FA420[i << 7];
-    char* next = &lbl_804FA420[n << 7];
 
     lbl_805580E8 = n;
-    lbl_805580E4 = next;
+    lbl_805580E4 = &lbl_804FA420[n << 7];
     return cur;
 }
 
