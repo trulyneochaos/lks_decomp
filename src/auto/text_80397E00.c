@@ -72,6 +72,7 @@ typedef struct {
     unsigned short h;
 } GX254C;
 void fn_803C2394(int, int, int);
+typedef struct { unsigned int hi : 22; unsigned int lo : 10; } TB10;
 typedef struct {
     unsigned int pad0 : 10;
     unsigned int b2 : 3;
@@ -4206,6 +4207,16 @@ void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
     r->base = (addr - 0x80000) >> 9;
     r->size = size;
     r->op = 0x65;
+}
+
+void fn_803C26DC(void)
+{
+    __GXFlushTextureState();
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = 0x66001000;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = 0x66001100;
+    __GXFlushTextureState();
 }
 
 unsigned int fn_803C2724(unsigned int v)
