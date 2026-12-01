@@ -2708,6 +2708,15 @@ void* fn_803E8E90(void* p)
     return *(void**)((char*)p + 0x0);
 }
 
+int fn_803E8E98(int p)
+{
+    int n = *(int*)(p - 8);
+    if (n != 0) {
+        return n + 8;
+    }
+    return 0;
+}
+
 void fn_803E9614(unsigned int *p)
 {
     p[0] = 0;
@@ -2856,10 +2865,12 @@ int fn_803EA0E8(unsigned short *p)
         char pad2;
         unsigned char d;
     } buf;
+    unsigned short cc;
     buf.d = 0;
+    cc = lbl_80540E80[0x1f];
     buf.a = p[0];
     buf.b = p[1];
-    buf.c = lbl_80540E80[0x1f];
+    buf.c = cc;
     lbl_80540E80[0x1e] = 2;
     fn_803EA7D8(&buf);
     fn_803EA9E0(&buf, fn_803E9B54);
@@ -3036,6 +3047,20 @@ int fn_80416630(void) {
 
 int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
+}
+
+extern void fn_80426684(void);
+extern void fn_803EB1D4(void);
+extern char lbl_80543700[];
+extern void fn_8039AEDC(void (*)(void), void *);
+extern int lbl_80558384;
+extern char lbl_80544700[];
+extern void fn_80399808(void *);
+extern void fn_803EAE78(void);
+extern void fn_803E9954(void);
+void fn_80418760(void)
+{
+    fn_80426684();
 }
 
 extern unsigned char lbl_805583D9;
