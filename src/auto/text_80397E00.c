@@ -46,6 +46,13 @@ extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
+typedef struct {
+    unsigned int pad0 : 10;
+    unsigned int b2 : 3;
+    unsigned int b1 : 3;
+    unsigned int a2 : 8;
+    unsigned int a1 : 8;
+} GX7CBits;
 extern unsigned long lbl_805581C8;
 void fn_803BC5F4(const char* fmt, ...);
 extern const char* lbl_80557198;
