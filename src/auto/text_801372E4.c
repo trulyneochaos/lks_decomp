@@ -134,6 +134,8 @@ int fn_801375C4(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0
 
 int fn_801375EC(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0x69; }
 
+int fn_80137600(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0x6a; }
+
 int fn_80137628(int a, char *b)
 {
     return *(unsigned short *)(b + 4) == 0x6c;
