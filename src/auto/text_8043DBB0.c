@@ -350,30 +350,31 @@ extern "C" void fn_80443864(char *self, int flag)
     }
 }
 
+#pragma cplusplus on
 extern "C" void fn_80443934(SearchObject *self, void *a, int b)
 {
     self->slot50();
     if (b != 0) {
-        void **node = *(void ***)((char *)self + 0x14);
         void **end = (void **)((char *)self + 0x14);
+        void **node = (void **)*end;
         for (; node != end; node = (void **)*node) {
             ((SearchObject *)(node - 1))->slot48(a, b);
         }
     }
 }
-
 extern "C" void fn_804439DC(char *self, DispatchObject *object)
 {
     SearchObject *o = *(SearchObject **)(self + 0x28);
-    DispatchNode *node;
+    DispatchNode *new_var;
     DispatchNode *next;
     DispatchNode *end;
     if (o != 0)
         o->slot14();
     next = *(DispatchNode **)(self + 0x20);
     end = (DispatchNode *)(self + 0x20);
-    while (next != end) {
-        node = next;
+    new_var = end;
+    while (next != new_var) {
+        DispatchNode *node = next;
         next = node->next;
         if ((object == 0) || (node->object == object)) {
             DispatchNode *it = node;
@@ -390,6 +391,21 @@ extern "C" void fn_80443A7C(char *self, void *node)
 {
     void *it = self + 0x20;
     fn_80449F40(self + 0x1c, &it, node);
+}
+
+#pragma cplusplus on
+extern "C" void *fn_80443AB0(unsigned char *object, const void *key)
+{
+    void *r = fn_8043D68C((char *)object + 0x1c);
+    if (r != 0)
+        return r;
+    VObj *e = *(VObj **)(object + 0x28);
+    if (e != 0) {
+        r = e->s20(key);
+        if (r != 0)
+            return r;
+    }
+    return 0;
 }
 
 #pragma cplusplus on
