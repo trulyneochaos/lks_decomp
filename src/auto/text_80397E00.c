@@ -3316,24 +3316,20 @@ char* fn_803BCFCC(unsigned int i) {
 void GXInitFifoBase(int *f, int base, unsigned int size)
 {
     int z = 0;
+    int e;
     f[0] = base;
     f[1] = base + size - 4;
     f[2] = size;
     f[7] = z;
     f[3] = size - 0x4000;
     f[4] = (size >> 1) & 0x7fffffe0;
-    {
-        int e = OSDisableInterrupts();
-        int rw;
-        f[5] = base;
-        f[6] = base;
-        f[7] = z;
-        rw = f[7];
-        if (rw < 0)
-            rw += f[2];
-        f[7] = rw;
-        OSRestoreInterrupts(e);
-    }
+    e = OSDisableInterrupts();
+    f[5] = base;
+    f[6] = base;
+    f[7] = z;
+    if (f[7] < 0)
+        f[7] = f[7] + f[2];
+    OSRestoreInterrupts(e);
 }
 #pragma optimize_for_size reset
 extern unsigned char lbl_80558211;
