@@ -130,6 +130,8 @@ int fn_8013759C(void* a, char* b) {
 
 int fn_801375B0(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0x66; }
 
+int fn_801375EC(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 0x69; }
+
 int fn_801376A0(void)
 {
     return 0x0;
