@@ -1,5 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct S80540EC0 {
+    int w0;
+    int pad[3];
+    unsigned char b10, b11, b12, b13;
+    int pad2[3];
+    void (*cb)(int, int);
+    int pad3;
+    unsigned char b28, b29;
+} S80540EC0;
+extern S80540EC0 lbl_80540EC0;
 extern unsigned char lbl_80540E80[];
 void fn_803EA7D8(void *);
 void fn_803EA9E0(void *, void (*)(void));
@@ -2843,6 +2853,7 @@ int fn_803EA0E8(unsigned short *p)
         unsigned short a;
         unsigned short b;
         unsigned short c;
+        char pad2;
         unsigned char d;
     } buf;
     buf.d = 0;
@@ -2851,7 +2862,7 @@ int fn_803EA0E8(unsigned short *p)
     buf.c = lbl_80540E80[0x1f];
     lbl_80540E80[0x1e] = 2;
     fn_803EA7D8(&buf);
-    fn_803EA9E0(&buf, (void (*)(void))fn_803E9B54);
+    fn_803EA9E0(&buf, fn_803E9B54);
     return 1;
 }
 
