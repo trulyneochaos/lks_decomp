@@ -19,6 +19,9 @@ typedef struct LinkNode {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern char lbl_80554288[];
+extern char *lbl_805542EC;
+extern void fn_8044CC00(void *p);
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
 extern void fn_8044E958(void *obj);
