@@ -982,6 +982,138 @@ void __OSInitMemoryProtection(void)
     OSRestoreInterrupts(level);
 }
 
+asm void fn_8039FDF8(void)
+{
+    nofralloc
+    li r7, 0
+    lis r4, 0x1000
+    addi r4, r4, 2
+    lis r3, 0x9000
+    addi r3, r3, 0x7ff
+    lis r6, 0x1000
+    addi r6, r6, 0x2a
+    lis r5, 0xd000
+    addi r5, r5, 0x7ff
+    isync
+    mtspr 568, r7
+    mtspr 569, r4
+    mtspr 568, r3
+    isync
+    mtspr 560, r7
+    mtspr 561, r4
+    mtspr 560, r3
+    isync
+    mtspr 570, r7
+    mtspr 571, r6
+    mtspr 570, r5
+    isync
+    mtspr 562, r7
+    mtspr 563, r7
+    isync
+    mtspr 564, r7
+    mtspr 565, r7
+    isync
+    mtspr 566, r7
+    mtspr 567, r7
+    isync
+    mtspr 572, r7
+    mtspr 573, r7
+    isync
+    mtspr 574, r7
+    mtspr 575, r7
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
+}
+
+asm void fn_8039FF84(void)
+{
+    nofralloc
+    li r7, 0
+    lis r4, 0x1000
+    addi r4, r4, 2
+    lis r3, 0x9000
+    addi r3, r3, 0xfff
+    lis r6, 0x1000
+    addi r6, r6, 0x2a
+    lis r5, 0xd000
+    addi r5, r5, 0xfff
+    isync
+    mtspr 568, r7
+    mtspr 569, r4
+    mtspr 568, r3
+    isync
+    mtspr 560, r7
+    mtspr 561, r4
+    mtspr 560, r3
+    isync
+    mtspr 570, r7
+    mtspr 571, r6
+    mtspr 570, r5
+    isync
+    mtspr 562, r7
+    mtspr 563, r7
+    isync
+    mtspr 564, r7
+    mtspr 565, r7
+    isync
+    mtspr 566, r7
+    mtspr 567, r7
+    isync
+    mtspr 572, r7
+    mtspr 573, r7
+    isync
+    mtspr 574, r7
+    mtspr 575, r7
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
+}
+
+asm void fn_803A0030(void)
+{
+    nofralloc
+    li r7, 0
+    lis r4, 0x0000
+    addi r4, r4, 2
+    lis r3, 0x8000
+    addi r3, r3, 0xfff
+    isync
+    mtdbatu 0, r7
+    mtdbatl 0, r4
+    mtdbatu 0, r3
+    isync
+    mtibatu 0, r7
+    mtibatl 0, r4
+    mtibatu 0, r3
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
+}
+
+asm void fn_803A0080(unsigned int addr)
+{
+    nofralloc
+    clrlwi r3, r3, 2
+    mtsrr0 r3
+    mfmsr r3
+    rlwinm r3, r3, 0, 28, 25
+    mtsrr1 r3
+    rfi
+}
+
 void fn_803A0298(unsigned int *queue)
 {
     OSInitThreadQueue(queue);
@@ -1059,6 +1191,16 @@ void OSInitThreadQueue(unsigned int* p)
 {
     p[1] = 0;
     p[0] = 0;
+}
+
+extern int Reschedule_80557DD0;
+int OSDisableScheduler(void)
+{
+    int enabled = OSDisableInterrupts();
+    int reschedule = Reschedule_80557DD0;
+    Reschedule_80557DD0 = reschedule + 1;
+    OSRestoreInterrupts(enabled);
+    return reschedule;
 }
 
 unsigned int fn_80399C38();
