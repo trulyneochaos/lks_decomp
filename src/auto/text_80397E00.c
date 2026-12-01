@@ -4457,6 +4457,16 @@ void fn_803C32A8(int i, unsigned int* p)
     *(unsigned short*)(gx + 2) = 0;
 }
 
+void fn_803C3418(unsigned int i, unsigned int v)
+{
+    Bf3418 *r = (Bf3418 *)((char *)__GXData + 0x200 + (i >> 1) * 4);
+    if (i & 1) r->a = v;
+    else r->b = v;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
+}
+
 void fn_803C3740(unsigned int v)
 {
     unsigned int t = v - 1;
@@ -4476,6 +4486,52 @@ void fn_803C3C64(unsigned int a)
     *(volatile unsigned int*)0xCC008000 = w;
     *(unsigned int*)(gx + 0x220) = w;
     *(unsigned short*)(gx + 2) = 0;
+}
+
+void fn_803C3CBC(unsigned int a, unsigned int b, unsigned int c)
+{
+    GXBF228* r = (GXBF228*)((char*)__GXData + 0x228);
+    r->x = a;
+    r->y = b;
+    r->z = c;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)r;
+    *(unsigned int*)r = *(unsigned int*)r;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
+void fn_803C3DC8(unsigned int v)
+{
+    Bf3DC8 *r = (Bf3DC8 *)((char *)__GXData + 0x220);
+    r->f = v;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
+}
+
+void fn_803C3DF4(unsigned int a, unsigned int b)
+{
+    GX224Bits* r = (GX224Bits*)((char*)__GXData + 0x224);
+    r->lo = b;
+    r->bit = a;
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
+    *(unsigned int*)r = *(unsigned int*)r;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
+void fn_803C3EC8(unsigned int a, unsigned int b)
+{
+    char *g = (char *)__GXData;
+    if (*(int *)(g + 0x5fc) != 0) {
+        fn_803C03F0();
+    }
+    if (*(int *)g == 0) {
+        fn_803C07B4();
+    }
+    *(volatile unsigned char *)0xcc008000 = 0x40;
+    *(volatile unsigned int *)0xcc008000 = a;
+    *(volatile unsigned int *)0xcc008000 = b;
 }
 
 void fn_803C4300(unsigned int v)
