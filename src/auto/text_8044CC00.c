@@ -138,6 +138,11 @@ extern int lbl_804D5620[];
 void fn_8044EC6C(void* a, void* b);
 void fn_8044F208(char* p) { p[0xf] = *(char*)(*(char**)(p + 8) + (unsigned char)p[0xc] + 0xec); }
 
+int fn_8044F220(char *self)
+{
+    return (*(int *)(self + 0x2c) + *(int *)(self + 0x34)) >> 16;
+}
+
 int fn_8044F234(void* self)
 {
     char* p = *(char**)((char*)self + 8);
