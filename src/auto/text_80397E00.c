@@ -44,7 +44,7 @@ void fn_803B3028(int);
 
 typedef struct { unsigned int pad : 25; unsigned int f : 3; unsigned int rest : 4; } GXBF254;
 typedef struct { unsigned int op : 8; unsigned int pad : 3; unsigned int size : 11; unsigned int base : 10; } GXTlutReg;
-#define SETF(reg, val, s, m) ((reg) |= (((val) << (s)) & (m)))
+typedef struct { unsigned int pad : 17; unsigned int hi : 4; unsigned int f21 : 1; unsigned int f22 : 1; unsigned int e : 2; unsigned int b : 1; unsigned int lo : 4; unsigned int a : 1; unsigned int c : 1; } GXTexMode;
 typedef struct GlobalDtorChain {
     struct GlobalDtorChain *next;
     void *dtor;
@@ -4342,15 +4342,16 @@ void __GXFlushTextureState(void)
 }
 
 void fn_803C30E4(int i, int idx) {
+    char* t = (char*)lbl_804C7BE0;
     char* gx;
     unsigned int *a, *b;
     unsigned int w;
     if (i == 0) {
-        a = (unsigned int*)((char*)lbl_804C7BE0 + 0 + idx * 4);
-        b = (unsigned int*)((char*)lbl_804C7BE0 + 0x28 + idx * 4);
+        a = (unsigned int*)(t + idx * 4);
+        b = (unsigned int*)(t + 0x28 + idx * 4);
     } else {
-        a = (unsigned int*)((char*)lbl_804C7BE0 + 0x14 + idx * 4);
-        b = (unsigned int*)((char*)lbl_804C7BE0 + 0x3c + idx * 4);
+        a = (unsigned int*)(t + 0x14 + idx * 4);
+        b = (unsigned int*)(t + 0x3c + idx * 4);
     }
     gx = (char*)__GXData + i * 4;
     w = (*a & 0xffffff) | (*(unsigned int*)(gx + 0x180) & 0xff000000);
