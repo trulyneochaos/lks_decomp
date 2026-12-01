@@ -1,7 +1,13 @@
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
 extern float lbl_8055F008;
-extern void* __global_destructor_chain;
+typedef struct GlobalDtorChain {
+    struct GlobalDtorChain *next;
+    void *dtor;
+    void *obj;
+} GlobalDtorChain;
+extern GlobalDtorChain *__global_destructor_chain;
+unsigned int __cntlzw(unsigned int);
 extern int lbl_80558224;
 extern int lbl_80558220;
 extern char lbl_8050D144[];
