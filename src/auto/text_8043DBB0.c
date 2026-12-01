@@ -320,6 +320,14 @@ extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80443A7C(char *self, void *node)
+{
+    void *it = self + 0x20;
+    fn_80449F40(self + 0x1c, &it, node);
+}
+
 #pragma cplusplus on
 class VChild {
 public:
