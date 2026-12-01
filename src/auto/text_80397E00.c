@@ -3643,6 +3643,16 @@ void fn_803C030C(int unused, void *ctx)
     fn_803A3084(lbl_80558230);
 }
 
+void __GXPEInit(void)
+{
+    __OSSetInterruptHandler(0x12, (void (*)(short, void*))fn_803C0244);
+    __OSSetInterruptHandler(0x13, (void (*)(short, void*))fn_803C030C);
+    OSInitThreadQueue((unsigned int*)lbl_80558230);
+    __OSUnmaskInterrupts(0x2000);
+    __OSUnmaskInterrupts(0x1000);
+    *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
+}
+
 void fn_803C088C(unsigned int a, unsigned int b)
 {
     GX7CBits* r = (GX7CBits*)((char*)__GXData + 0x7c);
