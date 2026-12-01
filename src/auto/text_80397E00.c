@@ -1675,6 +1675,36 @@ void fn_803A6CE4(float (*m)[4], const float* axis, float s, float c)
     m[2][3] = 0.0f;
 }
 
+void fn_803A6E10(float (*m)[4], float x, float y, float z)
+{
+    m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = x;
+    m[1][0] = 0.0f; m[1][1] = 1.0f; m[1][2] = 0.0f; m[1][3] = y;
+    m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 1.0f; m[2][3] = z;
+}
+
+void fn_803A6E44(float (*dst)[4], const float (*src)[4], float x, float y, float z)
+{
+    dst[0][0] = src[0][0];
+    dst[0][1] = src[0][1];
+    dst[0][2] = src[0][2];
+    dst[0][3] = src[0][3] + x;
+    dst[1][0] = src[1][0];
+    dst[1][1] = src[1][1];
+    dst[1][2] = src[1][2];
+    dst[1][3] = src[1][3] + y;
+    dst[2][0] = src[2][0];
+    dst[2][1] = src[2][1];
+    dst[2][2] = src[2][2];
+    dst[2][3] = src[2][3] + z;
+}
+
+void fn_803A6E90(float (*m)[4], float x, float y, float z)
+{
+    m[0][0] = x;    m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
+    m[1][0] = 0.0f; m[1][1] = y;    m[1][2] = 0.0f; m[1][3] = 0.0f;
+    m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = z;    m[2][3] = 0.0f;
+}
+
 extern void fn_803ACCEC(void);
 int fn_803A82A4(void)
 {
@@ -1700,6 +1730,23 @@ extern void fn_803A3084(void *);
 void fn_803A8BA8(void)
 {
     fn_803ADF00();
+}
+
+extern unsigned int lbl_8055710C;
+extern unsigned int lbl_80557EF4;
+extern unsigned int lbl_80557E94;
+extern int lbl_80557EB4;
+void fn_803A8BAC(void);
+void fn_803AB1A4(void);
+void fn_803AF3C8(int, int, void (*)(void));
+void fn_803AF82C(int);
+void fn_803AF838(void (*)(void));
+void fn_803B01A4(void (*)(void));
+unsigned int fn_803AC928(unsigned int value)
+{
+    unsigned int old = lbl_8055710C;
+    lbl_8055710C = value;
+    return old;
 }
 
 typedef void (*__OSExceptionHandler)(unsigned char, void*);
