@@ -57,6 +57,9 @@ void fn_803B5E84(void);
 void fn_803B6FD0(void);
 
 extern float lbl_8055EF44;
+extern int lbl_804C62E0[];
+extern int lbl_804C63A0[];
+extern float lbl_8055EFC8;
 typedef struct { unsigned short a : 13; unsigned short b : 1; unsigned short c : 2; } PEBits;
 extern volatile int lbl_805580F4;
 extern volatile int lbl_805580F8;
@@ -2525,8 +2528,10 @@ void fn_803B782C(int n) {
     {
         int r = lbl_805580F4 + n;
         int s = lbl_805580FC;
+        int lt = r < s;
         lbl_805580F4 = r;
-        if (r >= s) lbl_805580F4 = r - s;
+        if (lt) return;
+        lbl_805580F4 = r - s;
     }
 }
 #pragma global_optimizer reset
@@ -2595,12 +2600,13 @@ void fn_803B85BC(void *pa, void *pb)
 {
     unsigned long a = (unsigned long)pa;
     unsigned long b = (unsigned long)pb;
-    if (a <= 0x60 && b != 0 && (b & 0x1f) == 0) {
-        unsigned long c = b + a * 0x140;
+    if (a > 0x60) return;
+    if (b == 0) return;
+    if ((b & 0x1f) == 0) {
         lbl_8055818C = a;
         lbl_80558180 = b;
-        lbl_80558184 = c;
-        lbl_80558188 = c + a * 0x40;
+        lbl_80558184 = b + a * 0x140;
+        lbl_80558188 = lbl_80558184 + (a << 6);
         fn_803B8600();
     }
 }
