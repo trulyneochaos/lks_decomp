@@ -2009,6 +2009,11 @@ void fn_803B5224(void)
     *(unsigned short*)0xCC005036 |= 0x8000;
 }
 
+void fn_803B5238(void)
+{
+    *(unsigned short*)0xCC005036 &= 0x7fff;
+}
+
 extern unsigned long lbl_80558038;
 unsigned long fn_803B5284(void)
 {
