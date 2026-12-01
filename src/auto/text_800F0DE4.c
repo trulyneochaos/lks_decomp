@@ -41,7 +41,18 @@ volatile int fn_800F0E50(char *self)
   self[0x202a5] = new_var;
 }
 
-void fn_800F0E60(int self) { *(unsigned char *)(self + 0x202a5) = 0; }
+int fn_800F0E60(char *self)
+{
+  int new_var;
+  new_var = 0;
+  if ((!new_var) && (!new_var))
+  {
+  }
+  if (!new_var)
+  {
+  }
+  self[0x202a5] = new_var;
+}
 
 void fn_800F0E70(int self) { *(unsigned char *)(self + 0x202a7) = 1; }
 #pragma global_optimizer reset
