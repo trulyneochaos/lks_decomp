@@ -104,6 +104,8 @@ void fn_803B7024(void);
 void fn_803C03F0(void);
 extern int lbl_80558230[2];
 extern unsigned char lbl_80558238;
+typedef struct { unsigned int pad : 16; unsigned int f0 : 4; unsigned int f1 : 4; unsigned int f2 : 4; unsigned int f3 : 4; } GXW4;
+typedef struct { unsigned int pad : 16; unsigned int f0 : 3; unsigned int f1 : 3; unsigned int f2 : 3; unsigned int f3 : 3; unsigned int rest : 4; } GXW3;
 typedef struct { unsigned short a : 12; unsigned short f : 1; unsigned short b : 3; } PeBits;
 typedef struct { unsigned short w0; PeBits bits; } PeRegs;
 typedef struct {
