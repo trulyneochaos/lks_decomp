@@ -85,6 +85,7 @@ extern unsigned int lbl_80558120;
 extern void* fn_803BC4F8(void*);
 extern char lbl_804FB280[];
 void fn_803B7024(void);
+void fn_803C03F0(void);
 extern int lbl_80558230[2];
 extern unsigned char lbl_80558238;
 typedef struct { unsigned short a : 12; unsigned short f : 1; unsigned short b : 3; } PeBits;
