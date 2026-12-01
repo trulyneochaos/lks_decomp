@@ -227,8 +227,8 @@ void fn_8044E908(char* p, unsigned char* s)
 
 void fn_8044ED94(void* pp)
 {
+    char* q = (char*)pp + 0xfc;
     char* p = pp;
-    char* q = p + 0xfc;
     while (*(int*)(p + 0x400) != 0) {
         fn_8044EC6C(p, q);
         q += 3;
@@ -291,9 +291,10 @@ void fn_8044F9D8(char *self)
 
 void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
 
+#pragma dont_inline on
 void fn_8044FF78(char *a, char *b) {
-    short mode = *(unsigned short *)(b + 8);
-    char *p = (char *)(*(int *)(b + 4) + (int)(b + 0xe)) - 6;
+    int mode = *(unsigned short *)(b + 8);
+    char *p = (char *)((int)(b + 0xe) + *(int *)(b + 4)) - 6;
     *(unsigned short *)(a + 8) = *(unsigned short *)(b + 0xa);
     *(short *)(a + 0xa) = *(short *)(b + 0xc);
     if (mode == 1) {
@@ -304,16 +305,16 @@ void fn_8044FF78(char *a, char *b) {
     }
     *(unsigned int *)(a + 0xc) = *(unsigned short *)(a + 8);
 }
-
 void fn_804501B0(int *a, char *b, int c, int d, int e) {
+    int l;
     fn_8044E6D8((char *)(a + 5), c, d, e);
     a[1] = 0;
     fn_8044FF78((char *)a, b);
-    OSDisableInterrupts();
+    l = OSDisableInterrupts();
     if (lbl_80554E08[0] == 0) a[0] = 0;
     else a[0] = (int)lbl_80554E08[0];
     lbl_80554E08[0] = a;
-    OSRestoreInterrupts(0);
+    OSRestoreInterrupts(l);
 }
 
 void fn_80450240(int *self) {
