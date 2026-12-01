@@ -73,7 +73,7 @@ int fn_8044E44C(int x)
 {
     int i;
     char *p = lbl_80554278;
-    for (i = 0; i < 16; i++, p++) {
+    for (i = 0; i < 16; p++, i++) {
         if (*p < 0) {
             lbl_80554278[i] = x;
             lbl_80554288[x] = i;
