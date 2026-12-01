@@ -2427,6 +2427,43 @@ void fn_803B701C(unsigned short value)
     lbl_805580D0 = value;
 }
 
+extern int lbl_805580D8;
+extern void* lbl_805580E4;
+extern int lbl_805580E8;
+extern unsigned short lbl_805580D6;
+extern char lbl_804FA420[];
+extern unsigned short lbl_805580D6;
+extern int lbl_80558114;
+extern unsigned int lbl_80558120;
+extern unsigned int lbl_80558100;
+extern unsigned int lbl_80558124;
+extern unsigned int lbl_80558128;
+extern char lbl_804FB280[];
+extern char lbl_804FAE00[];
+void fn_803B7024(void);
+void fn_803BC538(void*);
+void fn_803B51A8(void*, int);
+void fn_803B7284(void)
+{
+    unsigned int next;
+
+    if (lbl_80558114 == 1)
+        return;
+    if (lbl_80558120 == 1) {
+        lbl_80558120 = 0;
+        fn_803B7024();
+    } else {
+        lbl_80558120 = 2;
+        fn_803BC538(lbl_804FB280);
+    }
+    if (lbl_80558100 == 1) {
+        fn_803B51A8(lbl_804FAE00 + lbl_80558124 * 0x180, 0x180);
+        next = (lbl_80558124 + 1) % 3;
+        if (next != lbl_80558128)
+            lbl_80558124 = next;
+    }
+}
+
 extern int lbl_80558118;
 void fn_803B7334(void) {
     lbl_80558118 = 1;
