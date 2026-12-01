@@ -1,5 +1,5 @@
 extern unsigned char lbl_80557170;
-extern unsigned int lbl_80558028;
+extern int lbl_80558028;
 extern unsigned int lbl_8055801C;
 void fn_803B3474(int, void*, int);
 void fn_803B3028(int);
