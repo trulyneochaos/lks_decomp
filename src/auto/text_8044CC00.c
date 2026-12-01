@@ -21,7 +21,9 @@ typedef struct LinkNode {
 
 extern char lbl_80554288[];
 extern char lbl_80554278[];
+#pragma sdata_threshold 0
 extern char *lbl_805542EC;
+#pragma sdata_threshold 8
 extern void fn_8044CC00(void *p);
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
