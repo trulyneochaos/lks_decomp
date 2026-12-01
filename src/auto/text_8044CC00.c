@@ -31,6 +31,31 @@ extern char lbl_804D6838[];
 extern char lbl_804D684C[];
 extern void fn_8044E958();
 void fn_8044CEA0(void (*callback)(void));
+void fn_8044CC00(void *pp)
+{
+    char *p = pp;
+    int i = *(int *)(p + 0x10);
+    int j = 0x7f - i;
+    short *t = (short *)(lbl_804D6838 + 0x990);
+    if (*(unsigned int *)lbl_805542E8 == 2) {
+        short *u = (short *)(lbl_804D6838 + 0xa90);
+        *(int *)(p + 0x18) = t[i];
+        *(int *)(p + 0x1c) = t[j];
+        *(int *)(p + 0x20) = *(short *)(lbl_804D6838 + 0x990);
+        *(int *)(p + 0x24) = t[0x7f];
+        *(int *)(p + 0x28) = u[j];
+        *(int *)(p + 0x2c) = u[i];
+    } else {
+        int *q = (int *)(lbl_804D6838 + 0x790);
+        *(int *)(p + 0x18) = q[i];
+        *(int *)(p + 0x1c) = q[j];
+        *(int *)(p + 0x20) = *(int *)(lbl_804D6838 + 0x790);
+        *(int *)(p + 0x24) = q[0x7f];
+        *(int *)(p + 0x28) = 0;
+        *(int *)(p + 0x2c) = 0;
+    }
+}
+
 void fn_8044CEA0(void (*callback)(void)) {
     lbl_805542E8[0] = callback;
 }
@@ -132,16 +157,31 @@ void fn_8044E508(int *node)
     lbl_80554938[0] = last;
     OSRestoreInterrupts(en);
 }
+
+void fn_8044E66C(void)
+{
+    int i;
+    int *p;
+    if (lbl_80554E00[0] != 0) {
+        for (i = 0; i < 16; i++) {
+            fn_8044FA88(i);
+        }
+        for (p = lbl_80554938[0]; p != 0; p = (int *)*p) {
+            fn_8044ED94(p);
+        }
+    }
+}
+
 #pragma optimize_for_size reset
 void fn_8044E908(char* p, unsigned char* s)
 {
     **(unsigned char**)(p + 0x3fc) = s[0];
-    *(unsigned char**)(p + 0x3fc) += 1;
+    *(unsigned char**)(p + 0x3fc) = *(unsigned char**)(p + 0x3fc) + 1;
     **(unsigned char**)(p + 0x3fc) = s[1];
-    *(unsigned char**)(p + 0x3fc) += 1;
+    *(unsigned char**)(p + 0x3fc) = *(unsigned char**)(p + 0x3fc) + 1;
     **(unsigned char**)(p + 0x3fc) = s[2];
-    *(unsigned char**)(p + 0x3fc) += 1;
-    *(int*)(p + 0x400) += 1;
+    *(unsigned char**)(p + 0x3fc) = *(unsigned char**)(p + 0x3fc) + 1;
+    *(int*)(p + 0x400) = *(int*)(p + 0x400) + 1;
 }
 
 extern int lbl_804D5620[];
