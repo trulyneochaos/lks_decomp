@@ -3071,6 +3071,18 @@ unsigned int fn_803BE800(unsigned int value)
     return old;
 }
 
+void __GXFifoInit(void)
+{
+    __OSSetInterruptHandler(0x11, fn_803BE0A4);
+    __OSUnmaskInterrupts(0x4000);
+    lbl_80558224 = fn_803A1F1C();
+    lbl_80558220 = 0;
+    memset(lbl_8050D144, 0, 0x24);
+    memset(lbl_8050D120, 0, 0x24);
+    lbl_80558210 = 0;
+    lbl_80558211 = 0;
+}
+
 void fn_803BF260(int* p)
 {
     int i = 0;
