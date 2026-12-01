@@ -2392,6 +2392,11 @@ int fn_803E792C(void)
     return (signed char)(v & ~1);
 }
 
+int fn_803E79A0(void* p)
+{
+    return fn_803E6DB4(p, 2, 9);
+}
+
 extern int fn_803E6DB4(void *, unsigned int, unsigned int);
 int fn_803E7B10(void *data)
 {
