@@ -104,6 +104,11 @@ void fn_8044E4DC(int i)
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int *lbl_80554938[];
+extern int lbl_80554E00[];
+extern char *lbl_8055493C[];
+extern void fn_8044FA88(int);
+extern void fn_8044ED94(void *);
+extern void fn_803B5AD8(void *);
 #pragma optimize_for_size on
 void fn_8044E508(int *node)
 {
