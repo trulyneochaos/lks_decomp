@@ -3058,6 +3058,23 @@ int fn_803EA1B4(int a) {
 
 int fn_803EA1F0(void) { return 0x14a78; }
 
+void fn_803EA1FC(char a) {
+    lbl_80540EC0.w0 = 0;
+    lbl_80540EC0.b10 = 0;
+    lbl_80540EC0.b11 = 0;
+    lbl_80540EC0.b12 = 0;
+    lbl_80540EC0.b13 = 0;
+    lbl_80558360 = 0;
+    fn_80415720();
+    fn_803E9ADC();
+    lbl_80540EC0.b28 = 0;
+    lbl_80540EC0.b29 = 5;
+    lbl_80558361 = 0;
+    fn_803E9AB8();
+    if (lbl_80540EC0.cb != 0)
+        lbl_80540EC0.cb(4, a);
+}
+
 int fn_803EAAE8(void)
 {
     return 0x0;
@@ -3263,6 +3280,11 @@ void fn_803EBA5C(void)
 void fn_803EBA7C(unsigned char idx, int value)
 {
     ((int*)lbl_805447B8)[idx] = value;
+}
+
+void fn_803EBACC(int value)
+{
+    fn_803EBCF0(lbl_805447B8 + 0x68, value);
 }
 
 extern unsigned char lbl_80558390;
