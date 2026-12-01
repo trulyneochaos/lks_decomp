@@ -3617,11 +3617,12 @@ void fn_803C030C(int unused, void *ctx)
 
 void fn_803C088C(unsigned int a, unsigned int b)
 {
-    char* g = (char*)__GXData;
-    *(unsigned int*)(g + 0x7c) = (*(unsigned int*)(g + 0x7c) & 0xfff8ff00) | (a & 0xff) | ((b & 7) << 16);
+    GX7CBits* r = (GX7CBits*)((char*)__GXData + 0x7c);
+    r->a1 = a;
+    r->b1 = b;
     *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)(g + 0x7c);
-    *(unsigned short*)(g + 2) = 0;
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
 void fn_803BF708(int, int, int*, int*, int*);
