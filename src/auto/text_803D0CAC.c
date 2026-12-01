@@ -6,6 +6,7 @@ extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
+extern char Control_80510200[];
 extern int lbl_805572B8;
 extern char lbl_804C8BB0[];
 extern int fn_803E5360(void);
