@@ -3307,6 +3307,13 @@ void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
 }
 
+void fn_803EBB50(void* p, int a, unsigned char b)
+{
+    fn_803E9614((unsigned int*)p);
+    *(int*)((char*)p + 0xc) = a;
+    *((unsigned char*)p + 0x10) = b;
+}
+
 extern void* fn_803E8690();
 void fn_803EBD30(void** p) {
     if (*p != 0) {
