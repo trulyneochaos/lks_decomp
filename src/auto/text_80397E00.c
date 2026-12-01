@@ -1735,6 +1735,20 @@ void fn_803A768C(const float* a, const float* b, float* dst)
     dst[2] = a[0]*b[1] - a[1]*b[0];
 }
 
+extern void* BootInfo_80557E7C;
+extern void* FstStart_80557E78;
+extern unsigned int MaxEntryNum_80557E70;
+extern void* FstStringStart_80557E74;
+void __DVDFSInit(void)
+{
+    BootInfo_80557E7C = (void*)0x80000000;
+    FstStart_80557E78 = *(void**)((char*)BootInfo_80557E7C + 0x38);
+    if (FstStart_80557E78 == 0)
+        return;
+    MaxEntryNum_80557E70 = *(unsigned int*)((char*)FstStart_80557E78 + 8);
+    FstStringStart_80557E74 = (char*)FstStart_80557E78 + MaxEntryNum_80557E70 * 0xc;
+}
+
 extern void fn_803ACCEC(void);
 int fn_803A82A4(void)
 {
@@ -2199,6 +2213,14 @@ int fn_803C238C(char* p) {
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
+}
+
+extern void (*_ctors[])(void);
+extern void (*_dtors[])(void);
+void fn_803D0C38(void);
+void fn_803C5018(void)
+{
+    fn_803D0C38();
 }
 
 void fn_803C501C(void)
