@@ -1283,6 +1283,11 @@ int fn_803A08E4(int arg)
     return 3;
 }
 
+int __OSSyncSram(void)
+{
+    return Scb_804F10A0.sync;
+}
+
 void fn_803A1910(int *p, int val)
 {
     int enabled = OSDisableInterrupts();
