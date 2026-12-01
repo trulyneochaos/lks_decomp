@@ -4468,6 +4468,16 @@ void fn_803C3418(unsigned int i, unsigned int v)
     *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
+void fn_803C3468(int i, unsigned int a, unsigned int b)
+{
+    Bf2190 *r = (Bf2190 *)((char *)__GXData + 0x1c0 + i * 4);
+    r->a = a;
+    r->b = b;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
+}
+
 void fn_803C3740(unsigned int v)
 {
     unsigned int t = v - 1;
