@@ -26,7 +26,10 @@ volatile unsigned char fn_800F0E14(char *p)
 unsigned char fn_800F0E24(int self) { return *(unsigned char *)(self + 0x202a4); }
 void fn_800F0E30(int p) { char *q = (char *)(p + 0x20000); *(q + 0x2a6) = 1; }
 
-void fn_800F0E40(int p) { char *q = (char *)(p + 0x20000); *(q + 0x2a6) = 0; }
+volatile unsigned long fn_800F0E40(char *p)
+{
+  p[0, 0x202a6] = 0;
+}
 
 void fn_800F0E50(int self) { *(unsigned char *)(self + 0x202a5) = 1; }
 
