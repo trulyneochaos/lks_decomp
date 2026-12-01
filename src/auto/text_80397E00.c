@@ -1271,6 +1271,18 @@ int fn_803A06A4(int arg1, int arg2)
     return !failed;
 }
 
+int fn_803A08E4(int arg)
+{
+    unsigned int flags;
+
+    if (__DVDGetCoverStatus() == 2) {
+        if (arg == 1 && __OSGetRTCFlags(&flags) != 0 && flags == 0)
+            return 1;
+        return 2;
+    }
+    return 3;
+}
+
 void fn_803A1910(int *p, int val)
 {
     int enabled = OSDisableInterrupts();
@@ -1389,6 +1401,15 @@ extern unsigned char StmEhInBuf_804F1B00[];
 extern unsigned char StmEhOutBuf_804F1B20[];
 extern int __OSDefaultResetCallback(void);
 extern void __OSStateEventHandler(int, void*);
+extern int lbl_805570D8;
+extern int lbl_80557E30;
+extern int lbl_80557E34;
+extern int lbl_80557E38;
+extern int lbl_80557E3C;
+extern int lbl_804F1E20;
+extern int lbl_804F1E40;
+extern char lbl_804BFDFC[];
+int fn_803A4E7C(int value, void* out);
 extern int IOS_IoctlAsync(int, int, void*, unsigned, void*, unsigned, void*, void*);
 extern int StmReady_80557DEC;
 extern int StmImDesc_80557DF0;
