@@ -3201,6 +3201,13 @@ void fn_803EB870(int a, int b, int c)
         cb(5, a, b, c);
 }
 
+void fn_803EB8A4(int a, int b, int c)
+{
+    void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x84);
+    if (cb != 0)
+        cb(6, a, b, c);
+}
+
 void fn_803EB8D8(int a, int b, int c)
 {
     void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x84);
