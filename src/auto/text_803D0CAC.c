@@ -2739,11 +2739,11 @@ void* fn_803E8E90(void* p)
     return *(void**)((char*)p + 0x0);
 }
 
-int fn_803E8E98(int p)
+int* fn_803E8E98(int* p)
 {
-    int n = *(int*)(p - 8);
+    int* n = *(int**)((char*)p - 8);
     if (n != 0) {
-        return n + 8;
+        return (int*)((char*)n + 8);
     }
     return 0;
 }
