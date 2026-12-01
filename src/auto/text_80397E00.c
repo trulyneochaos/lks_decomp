@@ -1288,6 +1288,44 @@ int __OSSyncSram(void)
     return Scb_804F10A0.sync;
 }
 
+unsigned short fn_803A15D0(int chan)
+{
+    unsigned short id;
+    OSSramEx* sramEx = 0;
+    int enabled = OSDisableInterrupts();
+
+    if (Scb_804F10A0.locked) {
+        OSRestoreInterrupts(enabled);
+    } else {
+        Scb_804F10A0.interruptLevel = enabled;
+        Scb_804F10A0.locked = 1;
+        sramEx = &Scb_804F10A0.sramEx;
+    }
+    id = sramEx->wirelessPadID[chan];
+    UnlockSram(0, 0x14);
+    return id;
+}
+
+void fn_803A1648(int chan, unsigned int value)
+{
+    OSSramEx* sramEx = 0;
+    int enabled = OSDisableInterrupts();
+
+    if (Scb_804F10A0.locked) {
+        OSRestoreInterrupts(enabled);
+    } else {
+        Scb_804F10A0.interruptLevel = enabled;
+        Scb_804F10A0.locked = 1;
+        sramEx = &Scb_804F10A0.sramEx;
+    }
+    if (value == sramEx->wirelessPadID[chan]) {
+        UnlockSram(0, 0x14);
+    } else {
+        sramEx->wirelessPadID[chan] = value;
+        UnlockSram(1, 0x14);
+    }
+}
+
 void fn_803A1910(int *p, int val)
 {
     int enabled = OSDisableInterrupts();
@@ -1304,6 +1342,19 @@ int fn_803A19D8(int *p)
     fn_803A3084(p + 1);
     OSRestoreInterrupts(enabled);
     return count;
+}
+
+extern long long OSGetTime(void);
+void fn_803A1A38(unsigned int *p, unsigned int value)
+{
+    p[0] = value;
+    p[3] = 0;
+    p[2] = 0;
+    p[1] = 0;
+    p[5] = 0xffffffff;
+    p[4] = 0;
+    p[7] = 0;
+    p[6] = 0;
 }
 
 extern unsigned char __OSSystemCallVectorStart[];
