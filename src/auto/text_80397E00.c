@@ -2711,11 +2711,12 @@ int fn_803B8BA0(char* p)
 
 int fn_803B8E94(int* p)
 {
+    int b;
     int a = OSDisableInterrupts();
     p[0x10c / 4] |= 1;
     fn_803B962C(p);
     if (fn_803B9864(p) == 0) {
-        int b = OSDisableInterrupts();
+        b = OSDisableInterrupts();
         p[0x10c / 4] |= 1;
         fn_803B9750(p);
         OSRestoreInterrupts(b);
@@ -2745,15 +2746,15 @@ void fn_803BA0F8(int *p)
     int e = OSDisableInterrupts();
     p[13] |= 1;
     if (p[0] != 0) {
-        ((void (*)(int *))lbl_80557194)((int *)p[0]);
+        ((void (*)(int))lbl_80557194)(p[0]);
         p[0] = 0;
     }
     if (p[1] != 0) {
-        ((void (*)(int *))lbl_80557194)((int *)p[1]);
+        ((void (*)(int))lbl_80557194)(p[1]);
         p[1] = 0;
     }
     if (p[2] != 0) {
-        ((void (*)(int *))lbl_80557194)((int *)p[2]);
+        ((void (*)(int))lbl_80557194)(p[2]);
         p[2] = 0;
     }
     OSRestoreInterrupts(e);
@@ -2907,6 +2908,14 @@ void fn_803B49D8(void*);
 void fn_803C010C(short param_1, unsigned short param_2)
 {
     *(volatile unsigned short*)((volatile unsigned short*)__peReg + 3) = (param_1 << 8) | (param_2 & 0xFF);
+}
+
+extern int lbl_805581D4, lbl_805581D0;
+void fn_803BCDA8(void *);
+void fn_803BCC1C(void *);
+void fn_803C011C(unsigned short v)
+{
+    *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
 }
 
 extern void (*lbl_805580F0)(void);
