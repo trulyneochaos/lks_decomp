@@ -2499,7 +2499,7 @@ void fn_803B782C(int n) {
         lbl_805580F4 = n - s;
     }
 }
-
+#pragma global_optimizer reset
 void fn_803B78C4(int* a, int* b, short* c) {
     int v = *a;
     int q = v / 0x60;
@@ -2550,6 +2550,29 @@ extern unsigned long lbl_80558180;
 unsigned long fn_803B8544(void)
 {
     return lbl_80558180;
+}
+
+void fn_803B858C(void)
+{
+    lbl_8055818C = 0x60;
+    lbl_80558180 = (unsigned long)lbl_804FB3A0;
+    lbl_80558184 = (unsigned long)lbl_80502BA0;
+    lbl_80558188 = (unsigned long)lbl_805043A0;
+    fn_803B8600();
+}
+
+void fn_803B85BC(void *pa, void *pb)
+{
+    unsigned long a = (unsigned long)pa;
+    unsigned long b = (unsigned long)pb;
+    if (a > 0x60) return;
+    if (b == 0) return;
+    if ((b & 0x1f) != 0) return;
+    lbl_8055818C = a;
+    lbl_80558180 = b;
+    lbl_80558184 = b + a * 0x140;
+    lbl_80558188 = lbl_80558184 + a * 0x40;
+    fn_803B8600();
 }
 
 void fn_803B8888(void)
@@ -2646,20 +2669,22 @@ void fn_803BA648(int *p)
 {
     unsigned int a = p[6];
     unsigned int b = p[7];
-    if (lbl_805581BC == 3) {
+    unsigned int a2 = 127 - a;
+    unsigned int b2 = 127 - b;
+    if ((unsigned int)lbl_805581BC == 3) {
         short *t = (short *)(lbl_804C6480 + 0x990);
         short *u = (short *)(lbl_804C6480 + 0xa90);
         p[9] = t[a];
-        p[10] = t[127 - a];
-        p[11] = t[127 - b];
+        p[10] = t[a2];
+        p[11] = t[b2];
         p[12] = t[b];
-        p[13] = u[127 - a];
+        p[13] = u[a2];
         p[14] = u[a];
     } else {
         int *t = (int *)(lbl_804C6480 + 0x790);
         p[9] = t[a];
-        p[10] = t[127 - a];
-        p[11] = t[127 - b];
+        p[10] = t[a2];
+        p[11] = t[b2];
         p[12] = t[b];
         p[13] = 0;
         p[14] = 0;
