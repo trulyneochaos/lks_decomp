@@ -7,6 +7,17 @@ extern void OSSetCurrentContext(OSContext *context);
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
 extern unsigned char lbl_805183A0[];
+typedef struct LNode LNode;
+struct LNode {
+    LNode* next;
+    int pad[2];
+    int count;
+};
+typedef struct LHead {
+    LNode* first;
+    int unk_4;
+    int total;
+} LHead;
 extern void* memset(void*, int, unsigned long);
 extern void fn_803E8148(void);
 extern void fn_803E936C(void);
