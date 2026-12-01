@@ -2521,9 +2521,10 @@ void fn_803B581C(void)
 {
     int* node;
 
-    while (lbl_80558080 != 0) {
-        node = (int*)lbl_80558080;
+    node = (int*)lbl_80558080;
+    if (node != 0)
         lbl_80558080 = node[2];
+    while (node != 0) {
         if (node[3] != 0) {
             if (node[4] != 0)
                 ((void (*)(int*))node[4])(node);
@@ -2532,6 +2533,9 @@ void fn_803B581C(void)
             lbl_804F7190[0] = node;
             node[3] = 0;
         }
+        node = (int*)lbl_80558080;
+        if (node != 0)
+            lbl_80558080 = node[2];
     }
 }
 
@@ -3580,11 +3584,11 @@ void GXSetMisc(int token, unsigned int val) {
     }
     case 2:
         gx = (char*)__GXData;
-        *(unsigned char*)(gx + 0x5f9) = (val != 0);
+        *(unsigned char*)(gx + 0x5f9) = ((0 - val) | val) >> 31;
         break;
     case 3:
         gx = (char*)__GXData;
-        *(unsigned char*)(gx + 0x5fa) = (val != 0);
+        *(unsigned char*)(gx + 0x5fa) = ((0 - val) | val) >> 31;
         break;
     }
 }
@@ -3903,12 +3907,12 @@ void fn_803C1264(unsigned int v)
 
 void fn_803C150C(void)
 {
-    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
-    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
-    *f8 = 0x61;
-    *f32 = 0x550003FF;
-    *f8 = 0x61;
-    *f32 = 0x560003FF;
+    unsigned int a = 0x55000000 | 0x3FF;
+    unsigned int b = 0x56000000 | 0x3FF;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = a;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = b;
     *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
