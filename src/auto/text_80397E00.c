@@ -2270,6 +2270,21 @@ void fn_803B5A54(int* p)
     next[1] = (int)prev;
 }
 
+void fn_803B5AD8(int* p)
+{
+    int enabled = OSDisableInterrupts();
+
+    fn_803B5A54(p);
+    if (*(unsigned short*)((char*)p + 0x38) == 1) {
+        p[8] = 1;
+    }
+    fn_803B854C(p);
+    p[0] = (int)lbl_804F7190[0];
+    lbl_804F7190[0] = p;
+    p[3] = 0;
+    OSRestoreInterrupts(enabled);
+}
+
 void fn_803B5E84(void) {
     lbl_805580C0 = 0;
     lbl_805580BC = 0;
