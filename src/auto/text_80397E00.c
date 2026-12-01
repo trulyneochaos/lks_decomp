@@ -1837,16 +1837,6 @@ void fn_803A8BA8(void)
     fn_803ADF00();
 }
 
-extern unsigned int lbl_8055710C;
-extern unsigned int lbl_80557EF4;
-extern unsigned int lbl_80557E94;
-extern int lbl_80557EB4;
-void fn_803A8BAC(void);
-void fn_803AB1A4(void);
-void fn_803AF3C8(int, int, void (*)(void));
-void fn_803AF82C(int);
-void fn_803AF838(void (*)(void));
-void fn_803B01A4(void (*)(void));
 unsigned int fn_803AC928(unsigned int value)
 {
     unsigned int old = lbl_8055710C;
