@@ -10,6 +10,11 @@ int fn_80137330(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 4
 
 int fn_80137344(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 5; }
 
+int fn_80137448(int a, char *b)
+{
+    return *(unsigned short *)(b + 4) == 0x1c;
+}
+
 int fn_801376A0(void)
 {
     return 0x0;
