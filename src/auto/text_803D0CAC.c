@@ -3057,6 +3057,14 @@ void fn_803EB03C(void)
     fn_8039AEDC(fn_803EB1D4, lbl_80543700 + 0x1000);
 }
 
+void fn_803EB130(int a)
+{
+    lbl_80558384 = a;
+    fn_80399808(lbl_80544700);
+    fn_803EAE78();
+    fn_803E9954();
+}
+
 void fn_803EB5D0(int value)
 {
     fn_803E97A0(lbl_80544730 + 0x40, value);
