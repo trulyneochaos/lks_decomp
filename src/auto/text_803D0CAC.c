@@ -2479,7 +2479,7 @@ unsigned int fn_803E7B40(void)
     unsigned int v;
     if (fn_803E7278(&v, 0x1e) == 0)
         v = 2;
-    else if (v == 0)
+    else if (v < 1)
         v = 1;
     else if (v > 5)
         v = 5;
