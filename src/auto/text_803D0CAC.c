@@ -3288,6 +3288,20 @@ void fn_803EBACC(int value)
     fn_803EBCF0(lbl_805447B8 + 0x68, value);
 }
 
+void fn_803EBAE0(void)
+{
+    int i;
+
+    for (i = 0; i < 0x1a; i++) {
+        unsigned char* obj = *(unsigned char**)(lbl_805447B8 + i * 4);
+        if (obj != 0) {
+            void (*f)(unsigned char*) = *(void (**)(unsigned char*))(obj + 4);
+            if (f != 0)
+                f(obj);
+        }
+    }
+}
+
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
