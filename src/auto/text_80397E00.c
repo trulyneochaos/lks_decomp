@@ -2694,7 +2694,18 @@ int fn_803B8B78(void)
 
 int fn_803B8BA0(char* p)
 {
-    return ((lbl_804C62E0[0x5c / 4] + (int)(lbl_8055EFC8 * *(float*)(p + 0x114)) + lbl_804C63A0[0xc0 / 4] + lbl_804C63A0[0xc4 / 4] + lbl_804C63A0[0xc8 / 4] + lbl_804C63A0[0xcc / 4] + lbl_804C63A0[0xd0 / 4]) * 3 + lbl_804C63A0[0xd4 / 4] + lbl_804C63A0[0xd8 / 4] + lbl_804C63A0[0xdc / 4]) * 4;
+    int* a = lbl_804C63A0;
+    int s = lbl_804C62E0[0x5c / 4] + (int)(lbl_8055EFC8 * *(float*)(p + 0x114));
+    s += a[0xc0 / 4];
+    s += a[0xc4 / 4];
+    s += a[0xc8 / 4];
+    s += a[0xcc / 4];
+    s += a[0xd0 / 4];
+    s = s * 3;
+    s += a[0xd4 / 4];
+    s += a[0xd8 / 4];
+    s += a[0xdc / 4];
+    return s * 4;
 }
 
 int fn_803B8E94(int* p)
@@ -2803,8 +2814,8 @@ void fn_803BA648(int *p)
 
 unsigned short fn_803BA6FC(int x)
 {
-    if (x < -0x387) return 0;
-    if (x > 0x3b) return 0xFF64;
+    if (x <= -0x388) return 0;
+    if (x >= 0x3c) return 0xFF64;
     return ((unsigned short*)lbl_804C6480)[x + 0x388];
 }
 
