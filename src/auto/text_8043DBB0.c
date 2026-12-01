@@ -55,6 +55,20 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+class VObj {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C();
+    virtual void *s20(const void *);
+    virtual void s24(const void *, int);
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(const void *, int, int);
+};
+#pragma cplusplus reset
+
 extern void fn_80449EF8(void *list, void *iterator);
 
 __declspec(noinline) int fn_8043DBB0(const void* a, const void* b)
@@ -335,6 +349,41 @@ extern "C" void fn_80443864(char *self, int flag)
             o->slot1C();
     }
 }
+
+extern "C" void fn_80443934(SearchObject *self, void *a, int b)
+{
+    self->slot50();
+    if (b != 0) {
+        void **node = *(void ***)((char *)self + 0x14);
+        void **end = (void **)((char *)self + 0x14);
+        for (; node != end; node = (void **)*node) {
+            ((SearchObject *)(node - 1))->slot48(a, b);
+        }
+    }
+}
+
+extern "C" void fn_804439DC(char *self, DispatchObject *object)
+{
+    SearchObject *o = *(SearchObject **)(self + 0x28);
+    DispatchNode *node;
+    DispatchNode *next;
+    DispatchNode *end;
+    if (o != 0)
+        o->slot14();
+    next = *(DispatchNode **)(self + 0x20);
+    end = (DispatchNode *)(self + 0x20);
+    while (next != end) {
+        node = next;
+        next = node->next;
+        if ((object == 0) || (node->object == object)) {
+            DispatchNode *it = node;
+            fn_80449EF8(self + 0x1c, &it);
+            node->object = 0;
+            node->id = 0;
+        }
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80443A7C(char *self, void *node)
