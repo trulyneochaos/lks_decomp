@@ -2389,7 +2389,10 @@ void fn_803E63FC(int p)
     } else {
         if (((unsigned char *)Control_80510200)[0x15a] == 0)
             *(int *)(Control_80510200 + 0x160) = p;
-        *(int *)(Control_80510200 + ((unsigned char *)Control_80510200)[0x15a] * 4 + 0x17c) = 0;
+        {
+            int *slot = (int *)(Control_80510200 + 0x17c);
+            slot[((unsigned char *)Control_80510200)[0x15a]] = 0;
+        }
         if (((unsigned char *)Control_80510200)[0x159] == 0 ||
             fn_803E428C(Control_80510200 + 8, (void (*)(int, void *))fn_803E65C4, Control_80510200 + 0x94) != 0)
             fn_803E6488();
@@ -2826,7 +2829,7 @@ int fn_803EA0E8(unsigned short *p)
     buf.c = lbl_80540E80[0x1f];
     lbl_80540E80[0x1e] = 2;
     fn_803EA7D8(&buf);
-    fn_803EA9E0(&buf, fn_803E9B54);
+    fn_803EA9E0(&buf, (void (*)(void))fn_803E9B54);
     return 1;
 }
 
