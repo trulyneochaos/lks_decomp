@@ -57,9 +57,9 @@ void fn_803B6FD0(void);
 
 extern float lbl_8055EF44;
 typedef struct { unsigned short a : 13; unsigned short b : 1; unsigned short c : 2; } PEBits;
-extern int lbl_805580F4;
-extern int lbl_805580F8;
-extern int lbl_805580FC;
+extern volatile int lbl_805580F4;
+extern volatile int lbl_805580F8;
+extern volatile int lbl_805580FC;
 
 typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
 struct OSShutdownFunctionInfo {
@@ -2596,6 +2596,14 @@ void fn_803B88A0(char *o, unsigned int v)
     OSRestoreInterrupts(en);
 }
 
+void fn_803B8A08(int n, short *a, short *b)
+{
+    float f = lbl_8055EFA0 - (float)fn_803D46D8(lbl_8055EFA4 * (float)n / lbl_8055EFA8);
+    int v = (int)(lbl_8055EFB0 * -((float)fn_803D4F94(f * f - lbl_8055EFAC) - f));
+    *a = v;
+    *b = 0x7fff - (unsigned short)v;
+}
+
 extern int lbl_80558198;
 void fn_803B8AC4(int arg0) {
     lbl_80558198 = arg0;
@@ -2605,6 +2613,17 @@ extern unsigned long lbl_8055818C;
 unsigned long fn_803B8ACC(void)
 {
     return lbl_8055818C;
+}
+
+char *fn_803B8AD4(void)
+{
+    unsigned int i;
+    if (lbl_805581A0 != 0) {
+        i = lbl_805581A4;
+        lbl_805581A4 = (i + 1) % lbl_805581A8;
+        return lbl_805581AC + i * 0x38;
+    }
+    return 0;
 }
 
 extern void fn_803B8F48(void);
