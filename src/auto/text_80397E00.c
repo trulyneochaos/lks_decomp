@@ -1435,14 +1435,14 @@ void* fn_803A3178(void* param_1, void* param_2, void* param_3, void* param_4)
     extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
     extern void fn_803A2B6C();
 
-    if (param_1 == 0) {
-        if (*(unsigned short*)(lbl_804F17D8 + 0x2c8) != 0) {
-            OSCancelThread(lbl_804F17D8);
+    if (param_1 != 0) {
+        if (*(unsigned short*)(lbl_804F17D8 + 0x2c8) == 0) {
+            fn_803A2504(lbl_804F17D8, (void (*)(void))param_1, (int)param_2, param_3, (int)param_4, 0x1f, 1);
+            fn_803A2B6C(lbl_804F17D8);
+            return lbl_804F17D8;
         }
-    } else if (*(unsigned short*)(lbl_804F17D8 + 0x2c8) == 0) {
-        fn_803A2504(lbl_804F17D8, (void (*)(void))param_1, (int)param_2, param_3, (int)param_4, 0x1f, 1);
-        fn_803A2B6C(lbl_804F17D8);
-        return lbl_804F17D8;
+    } else if (*(unsigned short*)(lbl_804F17D8 + 0x2c8) != 0) {
+        OSCancelThread(lbl_804F17D8);
     }
     return 0;
 }
