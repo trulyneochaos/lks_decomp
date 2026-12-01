@@ -2653,6 +2653,23 @@ unsigned long fn_803B8544(void)
     return lbl_80558180;
 }
 
+void fn_803B854C(int* q)
+{
+    unsigned char* p = (unsigned char*)q;
+    *(unsigned short*)(p + 0x38) = 0;
+    *(unsigned short*)(p + 0x6c) = 0;
+    *(unsigned int*)(p + 0x1c) = 0x18a80024;
+    *(unsigned short*)(p + 0xe2) = 0;
+    *(unsigned short*)(p + 0xea) = 0;
+    *(unsigned short*)(p + 0xfe) = 0;
+    *(unsigned short*)(p + 0x13c) = 0;
+    *(unsigned short*)(p + 0x132) = 0;
+    *(unsigned short*)(p + 0x134) = 0;
+    *(unsigned short*)(p + 0x136) = 0;
+    *(unsigned short*)(p + 0x138) = 0;
+    *(unsigned short*)(p + 0x13a) = 0;
+}
+
 void fn_803B858C(void)
 {
     lbl_8055818C = 0x60;
@@ -2731,13 +2748,13 @@ E38 *fn_803B8AD4(void)
 void fn_803B8B14(char *s)
 {
     float a = *(float *)(s + 0x158);
-    float z = lbl_8055EFC0;
     float b = *(float *)(s + 0x150);
     float c = *(float *)(s + 0x148);
     float d = *(float *)(s + 0x154);
     float e = *(float *)(s + 0x15c);
-    float o = lbl_8055EFC4;
     float h = *(float *)(s + 0x14c);
+    float z = lbl_8055EFC0;
+    float o = lbl_8055EFC4;
     *(int *)(s + 0x110) = 5;
     *(float *)(s + 0x114) = a;
     *(float *)(s + 0x118) = a;
@@ -2892,8 +2909,8 @@ unsigned short fn_803BA6FC(int x)
 
 void fn_803BC320(int i)
 {
-    char* base = (char*)lbl_805581C0;
-    int* p = (int*)(base + i * 0x44);
+    int off = i * 0x44;
+    int* p = (int*)((char*)lbl_805581C0 + off);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
