@@ -2988,15 +2988,12 @@ void fn_803E9B50(void) { fn_80424438(); }
 
 void fn_803E9B54(int a, signed char b)
 {
-    if (a == 4) {
+    switch (a) {
+    case 0:
+        break;
+    case 4:
         fn_803EB164(b);
-        return;
-    }
-    if (a > 3) {
-        return;
-    }
-    if (a == 0) {
-        return;
+        break;
     }
 }
 
@@ -3077,6 +3074,15 @@ void fn_803EAE78(void)
 void fn_803EAE9C(int a)
 {
     fn_803E8844(2, 0, a);
+}
+
+void fn_803EAED8(const char *a, ...)
+{
+    va_list ap;
+    va_start(ap, a);
+    fn_803CCA5C(lbl_80542F20, a, ap);
+    sprintf(lbl_80542F20, lbl_80557418, lbl_80542F20);
+    OSReport(lbl_80542F20);
 }
 
 void fn_803EAF94(const char* fmt) {
@@ -3268,10 +3274,6 @@ void fn_8040B81C(void)
 {
 }
 
-extern void fn_803E9B78(unsigned int);
-extern int fn_80415720(void);
-extern unsigned char lbl_80558360;
-extern unsigned char lbl_80558361;
 void fn_8040D918(void) { }
 
 int fn_80415720(void)
