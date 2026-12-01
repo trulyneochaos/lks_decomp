@@ -3884,12 +3884,12 @@ void fn_803C0B44(unsigned int a, unsigned int b, int c, int d)
 }
 
 void fn_803C0B84(unsigned int v) {
+    GXBits238* q = (GXBits238*)((char*)__GXData + 0x238);
     GXBits238 r;
-    unsigned int t = (int)((v & 0x7fff) << 1) >> 5;
     *(unsigned int*)&r = 0;
-    r.lo = t;
+    r.lo = (int)((v & 0x7fff) << 1) >> 5;
     r.op = 0x4d;
-    *(GXBits238*)((char*)__GXData + 0x238) = r;
+    *q = r;
 }
 
 void fn_803C0CC4(unsigned int v) {
@@ -4026,6 +4026,13 @@ extern void PlayRecordCallback_803A403C(int, int);
 void fn_803C1954(char *a, int *b)
 {
     *(int *)(a + 0xc) = *b;
+}
+
+void fn_803C1960(char *m, unsigned int n)
+{
+    *(volatile unsigned char *)0xCC008000 = 0x10;
+    *(volatile unsigned int *)0xCC008000 = (((31 - __cntlzw(n)) << 4) & 0x70) + 0x600 | 0xF0000;
+    *(unsigned short *)((char *)__GXData + 2) = 1;
 }
 
 void fn_803C1B8C(unsigned int v)
@@ -4168,19 +4175,21 @@ extern void __GXFlushTextureState(void);
 void fn_803C2574(unsigned int* a, int b)
 {
     unsigned int* r = ((unsigned int* (*)(int))*(unsigned int*)((char*)__GXData + 0x51c))(b);
-    unsigned int w1, w2;
+    unsigned int w1, w2, v;
     __GXFlushTextureState();
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = a[1];
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = r[0];
     __GXFlushTextureState();
-    ((TB10*)a)->lo = ((TB10*)r)->lo;
+    v = a[0];
+    ((TB10*)&v)->lo = ((TB10*)r)->lo;
     w1 = a[1];
-    r[1] = a[0];
+    r[1] = v;
     w2 = a[2];
     r[2] = w1;
     r[3] = w2;
+    a[0] = v;
 }
 
 void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd)
@@ -4342,6 +4351,17 @@ void fn_803C3740(int v)
 {
     ((GXBF254b *)((char *)__GXData + 0x254))->f = v - 1;
     *(unsigned int *)((char *)__GXData + 0x5fc) |= 4;
+}
+
+void fn_803C3C64(unsigned int a)
+{
+    char* gx = (char*)__GXData;
+    GX3C64 v = *(GX3C64*)(gx + 0x220);
+    v.f = a;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile GX3C64*)0xCC008000 = v;
+    *(GX3C64*)(gx + 0x220) = v;
+    *(unsigned short*)(gx + 2) = 0;
 }
 
 void fn_803C4300(unsigned int v)
