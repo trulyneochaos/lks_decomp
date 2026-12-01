@@ -2275,6 +2275,15 @@ void fn_803B4B6C(void)
     fn_803B49D8(lbl_804C2060 + lbl_80558020 * 0x22);
 }
 
+void fn_803B4B84(unsigned int v)
+{
+    if (lbl_80558020 == v) {
+        return;
+    }
+    lbl_80558020 = v;
+    lbl_80558018 |= 0x10;
+}
+
 void fn_803B4BA4(void)
 {
     unsigned char buf[2];
@@ -2286,6 +2295,22 @@ void fn_803B4BA4(void)
     }
     fn_803B3474(0xe0, buf, 2);
     fn_803B3028(2);
+}
+
+void fn_803B4C00(void)
+{
+    unsigned char buf[2];
+    if (lbl_80558028 == 3) {
+        buf[0] = 10;
+        buf[1] = (lbl_8055801C << 1) | 1;
+        fn_803B3474(0xe0, buf, 2);
+        fn_803B3028(2);
+    } else {
+        buf[0] = 10;
+        buf[1] = 0;
+        fn_803B3474(0xe0, buf, 2);
+        fn_803B3028(2);
+    }
 }
 
 int __PADDisableRecalibration(int disable)
@@ -3054,6 +3079,12 @@ unsigned int fn_803BC398(void)
     return (*(volatile unsigned short*)0xCC005004 << 16) | *(volatile unsigned short*)0xCC005006;
 }
 
+void fn_803BC3AC(unsigned int value)
+{
+    *(volatile unsigned short*)0xCC005000 = (unsigned short)(value >> 16);
+    *(volatile unsigned short*)0xCC005002 = (unsigned short)value;
+}
+
 void fn_803BC3C0(void)
 {
     int en;
@@ -3119,11 +3150,13 @@ void fn_803BCDA8(void* p) {
 }
 #pragma optimize_for_size reset
 void fn_803BCE44(QNode* n) {
+    QNode* t;
     n->unk_8 = 0;
     n->state = 3;
     if (lbl_805581E0 == n) {
-        lbl_805581E0 = n->next;
-        if (n->next != 0) {
+        t = n->next;
+        if (t != 0) {
+            lbl_805581E0 = t;
             n->next->prev = 0;
         } else {
             lbl_805581E4 = 0;
@@ -3200,22 +3233,28 @@ void fn_803BEED0(void)
 {
     char *gx;
     unsigned int v, t;
-    *(volatile unsigned char *)0xCC008000 = 0x08;
-    *(volatile unsigned char *)0xCC008000 = 0x50;
+    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
+    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
+    f8[0] = 0x08;
+    f8[0] = 0x50;
     gx = (char *)__GXData;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x14);
-    *(volatile unsigned char *)0xCC008000 = 0x08;
-    *(volatile unsigned char *)0xCC008000 = 0x60;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x18);
+    f32[0] = *(unsigned int *)(gx + 0x14);
+    f8[0] = 0x08;
+    f8[0] = 0x60;
+    f32[0] = *(unsigned int *)(gx + 0x18);
     if (*(unsigned char *)(gx + 0x525) != 0)
         t = 2;
     else
         t = (unsigned int)(-(int)*(unsigned char *)(gx + 0x524) | *(unsigned char *)(gx + 0x524)) >> 31;
-    v = ((((unsigned int)(0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf))) >> 1) |
-         ((0x21 - __cntlzw(*(unsigned int *)(gx + 0x18) & 0xffff)) << 3 & 0xfffffff0)) | (t << 2);
-    *(volatile unsigned char *)0xCC008000 = 0x10;
-    *(volatile unsigned int *)0xCC008000 = 0x1008;
-    *(volatile unsigned int *)0xCC008000 = v;
+    {
+        volatile unsigned char *g8 = (volatile unsigned char *)0xCC008000;
+        volatile unsigned int *g32 = (volatile unsigned int *)0xCC008000;
+        v = ((((unsigned int)(0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf))) >> 1) |
+             ((0x21 - __cntlzw(*(unsigned int *)(gx + 0x18) & 0xffff)) << 3 & 0xfffffff0)) | (t << 2);
+        g8[0] = 0x10;
+        g32[0] = 0x1008;
+        g32[0] = v;
+    }
     *(unsigned short *)(gx + 2) = 1;
 }
 
@@ -3302,6 +3341,13 @@ void fn_803BFA28(void)
 {
     unsigned char value = 0x48;
     *(volatile unsigned char*)0xCC008000 = value;
+}
+
+void fn_803BFC60(unsigned int v)
+{
+    unsigned int* p = (unsigned int*)((char*)__GXData + 0x254);
+    *p = (*p & ~0xf) | (v & 0xf);
+    *(unsigned int*)((char*)__GXData + 0x5fc) |= 0x2000004;
 }
 
 void GXSetMisc(int token, unsigned int val) {
@@ -3444,6 +3490,13 @@ void fn_803C17D8(void* p, float x, float y, float z)
     *(float*)((char*)p + 0x28) = x;
     *(float*)((char*)p + 0x2c) = y;
     *(float*)((char*)p + 0x30) = z;
+}
+
+void fn_803C17E8(float* p, float* a, float* b, float* c)
+{
+    *a = p[10];
+    *b = p[11];
+    *c = p[12];
 }
 
 extern int StmReady_80557DEC;
