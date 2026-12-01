@@ -1895,13 +1895,6 @@ void fn_803ACDC8(void)
     fn_803A3084(__DVDThreadQueue);
 }
 
-extern int lbl_80557E84;
-extern int lbl_80557E8C;
-extern int lbl_80557E88;
-extern unsigned int lbl_80557F10;
-extern char lbl_804F6A20;
-int fn_803AC7C4(void);
-void fn_803AB350(void);
 long long OSGetTime(void);
 unsigned int fn_803ACDD0(void)
 {
@@ -2012,6 +2005,11 @@ void fn_803B5224(void)
 void fn_803B5238(void)
 {
     *(unsigned short*)0xCC005036 &= 0x7fff;
+}
+
+unsigned int fn_803B525C(void)
+{
+    return ((*(unsigned short*)0xCC005030 & 0x1fff) << 16) | (*(unsigned short*)0xCC005032 & 0xffe0);
 }
 
 extern unsigned long lbl_80558038;
