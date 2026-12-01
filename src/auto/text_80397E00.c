@@ -1302,6 +1302,19 @@ ResetCb fn_803A397C(ResetCb callback) {
     return prev;
 }
 
+int __OSUnRegisterStateEvent(void)
+{
+    int result;
+    if (StmEhRegistered_80557DF8 == 0)
+        return 0;
+    if (StmReady_80557DEC == 0)
+        return -6;
+    result = fn_803E1F10(StmImDesc_80557DF0, 0x3002, lbl_804F1B40, 0x20, lbl_804F1B60, 0x20);
+    if (result == 0)
+        *(volatile int *)&StmEhRegistered_80557DF8 = 0;
+    return result;
+}
+
 extern void fn_803ACCEC(void);
 int fn_803A82A4(void)
 {
