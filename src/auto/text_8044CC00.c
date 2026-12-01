@@ -42,6 +42,18 @@ void fn_8044D828(char *a, int b)
     *(unsigned int *)(p + 4) |= 0x10000000;
 }
 
+void fn_8044D860(char *self, int v) {
+    char *e = lbl_805542EC + lbl_80554288[*(int *)(self + 0x18)] * 100;
+    *(int *)(e + 0xc) = v;
+    *(unsigned int *)(e + 4) |= 0x40000000;
+}
+
+int fn_8044F234(void* self)
+{
+    char* p = *(char**)((char*)self + 8);
+    return (*(int*)(p + 0x68) + *(int*)(p + *(unsigned char*)((char*)self + 0xc) * 4 + 0x6c)) >> 16;
+}
+
 void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
 
 int fn_80450410(int* p) {
