@@ -3839,14 +3839,15 @@ void fn_803C08DC(unsigned int a, unsigned int b)
 
 void fn_803C0910(int idx, unsigned int a, unsigned int b)
 {
-    GXBF108* p = (GXBF108*)((char*)__GXData + idx * 4 + 0x108);
+    unsigned int* g = __GXData;
+    GXBF108* p = (GXBF108*)((char*)g + idx * 4 + 0x108);
     GXBF108 v = *p;
     v.f18 = a;
     v.f19 = b;
     *p = v;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)p;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
+    *(unsigned short*)((char*)g + 2) = 0;
 }
 
 void fn_803C094C(unsigned int v)
@@ -4407,7 +4408,8 @@ void fn_803C31B8(int i, unsigned int a, unsigned int b, unsigned int c, unsigned
 void fn_803C31F8(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
 {
     char* gx = (char*)__GXData;
-    GX31F8 v = *(GX31F8*)(gx + i * 4 + 0x180);
+    GX31F8* r = (GX31F8*)(gx + i * 4 + 0x180);
+    GX31F8 v = *r;
     v.f13 = b;
     if (b <= 1) {
         v.f10 = d;
@@ -4420,7 +4422,7 @@ void fn_803C31F8(int i, int b, unsigned int c, unsigned int d, unsigned int e, u
     v.f12 = e;
     v.f8 = f;
     *(volatile GX31F8*)0xCC008000 = v;
-    *(GX31F8*)(gx + i * 4 + 0x180) = v;
+    *r = v;
     *(unsigned short*)(gx + 2) = 0;
 }
 
@@ -4626,6 +4628,7 @@ void fn_803C3E58(unsigned int a, unsigned int b)
     __GXFlushTextureState();
 }
 
+#pragma optimize_for_size off
 void fn_803C3EC8(unsigned int a, unsigned int b)
 {
     char *g = (char *)__GXData;
@@ -4639,7 +4642,6 @@ void fn_803C3EC8(unsigned int a, unsigned int b)
     *(volatile unsigned int *)0xcc008000 = a;
     *(volatile unsigned int *)0xcc008000 = b;
 }
-
 void fn_803C4108(float *m, int t)
 {
     char *g = (char *)__GXData;
