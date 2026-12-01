@@ -106,7 +106,7 @@ extern int fn_803E6FB8(void *, unsigned int, unsigned int);
 void fn_803E65C4(void);
 extern void fn_80415A14(int, void (*)(void), int);
 extern void fn_8042682C(void);
-extern void fn_803EA1FC(void);
+extern void fn_803EA1FC(char);
 extern void fn_803F5D34(void);
 int fn_803E9AB0(void);
 extern void fn_803E9ADC(void);
@@ -2991,10 +2991,12 @@ void fn_803E9B50(void) { fn_80424438(); }
 void fn_803E9B54(int a, signed char b)
 {
     switch (a) {
-    case 0:
-        break;
     case 4:
         fn_803EB164(b);
+        break;
+    case 0:
+        break;
+    default:
         break;
     }
 }
