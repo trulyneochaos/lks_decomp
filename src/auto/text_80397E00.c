@@ -2063,10 +2063,7 @@ void fn_803B5238(void)
 
 unsigned int fn_803B525C(void)
 {
-    unsigned int a = *(unsigned short*)0xCC005030;
-    unsigned int b = *(unsigned short*)0xCC005032;
-
-    return ((a & 0x1fff) << 16) | (b & 0xffe0);
+    return ((*(volatile unsigned short*)0xCC005030 & 0x1fff) << 16) | (*(volatile unsigned short*)0xCC005032 & 0xffe0);
 }
 
 extern unsigned long lbl_80558038;
