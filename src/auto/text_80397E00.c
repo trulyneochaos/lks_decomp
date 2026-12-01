@@ -2504,6 +2504,18 @@ unsigned int fn_803B76F8(unsigned int value)
     return old;
 }
 
+int fn_803B773C(void) {
+    int r = lbl_805580F8 - 0x24;
+    if (r < 0) {
+        r += lbl_805580FC;
+    }
+    r -= lbl_805580F4;
+    if (r < 0) {
+        r += lbl_805580FC;
+    }
+    return r;
+}
+
 void fn_803B782C(int n) {
     int a = lbl_805580F8 - 0x24;
     if (a < 0) a += lbl_805580FC;
@@ -2583,14 +2595,14 @@ void fn_803B85BC(void *pa, void *pb)
 {
     unsigned long a = (unsigned long)pa;
     unsigned long b = (unsigned long)pb;
-    if (a > 0x60) return;
-    if (b == 0) return;
-    if ((b & 0x1f) != 0) return;
-    lbl_8055818C = a;
-    lbl_80558180 = b;
-    lbl_80558184 = b + a * 0x140;
-    lbl_80558188 = lbl_80558184 + a * 0x40;
-    fn_803B8600();
+    if (a <= 0x60 && b != 0 && (b & 0x1f) == 0) {
+        unsigned long c = b + a * 0x140;
+        lbl_8055818C = a;
+        lbl_80558180 = b;
+        lbl_80558184 = c;
+        lbl_80558188 = c + a * 0x40;
+        fn_803B8600();
+    }
 }
 
 void fn_803B8888(void)
@@ -2678,17 +2690,22 @@ int fn_803B9B88(char *p)
 void fn_803BA0F8(int *p)
 {
     int e = OSDisableInterrupts();
-    p[13] |= 1;
-    if (p[0] != 0) {
-        ((void (*)(int))lbl_80557194)(p[0]);
+    unsigned int f = p[13];
+    int x = p[0];
+    f |= 1;
+    p[13] = f;
+    if (x != 0) {
+        ((void (*)(int))lbl_80557194)(x);
         p[0] = 0;
     }
-    if (p[1] != 0) {
-        ((void (*)(int))lbl_80557194)(p[1]);
+    x = p[1];
+    if (x != 0) {
+        ((void (*)(int))lbl_80557194)(x);
         p[1] = 0;
     }
-    if (p[2] != 0) {
-        ((void (*)(int))lbl_80557194)(p[2]);
+    x = p[2];
+    if (x != 0) {
+        ((void (*)(int))lbl_80557194)(x);
         p[2] = 0;
     }
     OSRestoreInterrupts(e);
