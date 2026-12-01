@@ -3152,7 +3152,6 @@ void* fn_803F8534(void* p)
 }
 
 int fn_804243E8(void);
-void fn_803EB164(int);
 void fn_8040447C(void)
 {
 }
