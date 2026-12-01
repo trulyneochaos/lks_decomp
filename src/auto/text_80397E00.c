@@ -2699,6 +2699,32 @@ int fn_803B8BA0(char* p)
     return ((lbl_804C62E0[0x5c / 4] + (int)(lbl_8055EFC8 * *(float*)(p + 0x114)) + lbl_804C63A0[0xc0 / 4] + lbl_804C63A0[0xc4 / 4] + lbl_804C63A0[0xc8 / 4] + lbl_804C63A0[0xcc / 4] + lbl_804C63A0[0xd0 / 4]) * 3 + lbl_804C63A0[0xd4 / 4] + lbl_804C63A0[0xd8 / 4] + lbl_804C63A0[0xdc / 4]) * 4;
 }
 
+int fn_803B8E94(int* p)
+{
+    int a = OSDisableInterrupts();
+    p[0x10c / 4] |= 1;
+    fn_803B962C(p);
+    if (fn_803B9864(p) == 0) {
+        int b = OSDisableInterrupts();
+        p[0x10c / 4] |= 1;
+        fn_803B9750(p);
+        OSRestoreInterrupts(b);
+        OSRestoreInterrupts(a);
+        return 0;
+    }
+    p[0x10c / 4] = (p[0x10c / 4] | 2) & ~1;
+    OSRestoreInterrupts(a);
+    return 1;
+}
+
+void fn_803B8F48(int* p)
+{
+    int a = OSDisableInterrupts();
+    p[0x10c / 4] |= 1;
+    fn_803B9750(p);
+    OSRestoreInterrupts(a);
+}
+
 int fn_803B9B88(char *p)
 {
     return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
@@ -2707,22 +2733,17 @@ int fn_803B9B88(char *p)
 void fn_803BA0F8(int *p)
 {
     int e = OSDisableInterrupts();
-    unsigned int f = p[13];
-    int x = p[0];
-    f |= 1;
-    p[13] = f;
-    if (x != 0) {
-        ((void (*)(int))lbl_80557194)(x);
+    p[13] |= 1;
+    if (p[0] != 0) {
+        ((void (*)(int *))lbl_80557194)((int *)p[0]);
         p[0] = 0;
     }
-    x = p[1];
-    if (x != 0) {
-        ((void (*)(int))lbl_80557194)(x);
+    if (p[1] != 0) {
+        ((void (*)(int *))lbl_80557194)((int *)p[1]);
         p[1] = 0;
     }
-    x = p[2];
-    if (x != 0) {
-        ((void (*)(int))lbl_80557194)(x);
+    if (p[2] != 0) {
+        ((void (*)(int *))lbl_80557194)((int *)p[2]);
         p[2] = 0;
     }
     OSRestoreInterrupts(e);
@@ -2780,6 +2801,13 @@ void fn_803BA648(int *p)
         p[13] = 0;
         p[14] = 0;
     }
+}
+
+unsigned short fn_803BA6FC(int x)
+{
+    if (x < -0x387) return 0;
+    if (x > 0x3b) return 0xFF64;
+    return ((unsigned short*)lbl_804C6480)[x + 0x388];
 }
 
 unsigned int fn_803BC398(void)
