@@ -2348,10 +2348,10 @@ void fn_803E63FC(int p)
     if (p == 0) {
         fn_803E6488();
     } else {
-        if (Control_80510200[0x15a] == 0)
+        if (((unsigned char *)Control_80510200)[0x15a] == 0)
             *(int *)(Control_80510200 + 0x160) = p;
-        *(int *)(Control_80510200 + 0x17c + Control_80510200[0x15a] * 4) = 0;
-        if (Control_80510200[0x159] == 0 ||
+        *(int *)(Control_80510200 + 0x17c + ((unsigned char *)Control_80510200)[0x15a] * 4) = 0;
+        if (((unsigned char *)Control_80510200)[0x159] == 0 ||
             fn_803E428C(Control_80510200 + 8, (void (*)(int, void *))fn_803E65C4, Control_80510200 + 0x94) != 0)
             fn_803E6488();
     }
@@ -2547,6 +2547,18 @@ void fn_803E83F4(int* p)
     *(unsigned short*)(p + 2) = 0;
 }
 
+unsigned short fn_803E8800(int p)
+{
+    if (((p - 8) & 1) != 0)
+        return 0;
+    {
+        unsigned char i = *(unsigned char*)(p + 4);
+        if (i < 9)
+            return *(unsigned short*)(lbl_805183A0 + 0x289E8 + i * 16);
+    }
+    return 0;
+}
+
 void* fn_803E8E90(void* p)
 {
     return *(void**)((char*)p + 0x0);
@@ -2597,6 +2609,18 @@ void fn_803E98C4(void) {
     lbl_805183A0[0] = lbl_805183A0[0] + 1;
 }
 
+void fn_803E9954(void) {
+    *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = OSDisableInterrupts();
+    lbl_805183A0[0] = lbl_805183A0[0] + 1;
+    *(unsigned char*)(lbl_805183A0 + 0x28802) = 0;
+    lbl_805183A0[0] = lbl_805183A0[0] - 1;
+    OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + (unsigned char)(lbl_805183A0[0] * 4)));
+    while (lbl_805183A0[0] != 0) {
+        lbl_805183A0[0] = lbl_805183A0[0] - 1;
+        OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + (unsigned char)(lbl_805183A0[0] * 4)));
+    }
+}
+
 void fn_803E99FC(void)
 {
 }
@@ -2612,6 +2636,20 @@ void fn_803E9A04(void)
 int fn_803E7278(void *dst, unsigned int id);
 void fn_803E9A08(void)
 {
+}
+
+int fn_803E9A0C(unsigned int a, unsigned short b)
+{
+    if (a >= 8) return 1;
+    {
+        int en = OSDisableInterrupts();
+        *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = en;
+        lbl_805183A0[0]++;
+        *(unsigned short*)(lbl_805183A0 + 0x28808 + (a & 0xff) * 2) |= b;
+        lbl_805183A0[0]--;
+        OSRestoreInterrupts(*(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4));
+    }
+    return 0;
 }
 
 int fn_803E9AB0(void)
@@ -2725,6 +2763,17 @@ void fn_803F62C8(void) {
 void* fn_803F8534(void* p)
 {
     return fn_803E8690(p);
+}
+
+extern unsigned char lbl_80540E80[];
+void fn_803EA7D8(void *);
+void fn_803EA9E0(void *, void (*)(void));
+void fn_803E9B54(void);
+void fn_803EAD04(void);
+void fn_803EADB0(void);
+void fn_803E9F10(void *, int);
+void fn_8040B81C(void)
+{
 }
 
 int fn_80415720(void)
