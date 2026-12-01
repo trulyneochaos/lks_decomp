@@ -3209,19 +3209,15 @@ int fn_803EB618(unsigned char* a, unsigned char* b)
         return -1;
     if (a[1] != b[1])
         return -1;
-    a += 2;
-    b += 2;
-    if (a[0] != b[0])
-        return -1;
-    if (a[1] != b[1])
-        return -1;
     if (a[2] != b[2])
         return -1;
-    if (a[3] != b[3]) {
+    if (a[3] != b[3])
         return -1;
-    } else {
-        return 0;
-    }
+    if (a[4] != b[4])
+        return -1;
+    if (a[5] != b[5])
+        return -1;
+    return 0;
 }
 
 void fn_803EB6B8(unsigned int v)
