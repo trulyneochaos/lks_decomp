@@ -3120,6 +3120,25 @@ void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
     dst[5] = src[5];
 }
 
+int fn_803EB618(unsigned char* a, unsigned char* b)
+{
+    if (a[0] != b[0])
+        return -1;
+    if (a[1] != b[1])
+        return -1;
+    a += 2;
+    b += 2;
+    if (a[0] != b[0])
+        return -1;
+    if (a[1] != b[1])
+        return -1;
+    if (a[2] != b[2])
+        return -1;
+    if (a[3] != b[3])
+        return -1;
+    return 0;
+}
+
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
@@ -3259,6 +3278,10 @@ extern void fn_803E9954(void);
 void fn_80418760(void)
 {
     fn_80426684();
+}
+
+void fn_80418764(void) {
+    fn_80426324();
 }
 
 void fn_80418768(void)
