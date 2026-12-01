@@ -1221,6 +1221,56 @@ void fn_803A0608(unsigned int* a, unsigned int* b) {
     *b = lbl_80557DBC;
 }
 
+void OSRegisterShutdownFunction(void* info_)
+{
+    OSShutdownFunctionInfo* info = (OSShutdownFunctionInfo*)info_;
+    OSShutdownFunctionInfo* iter;
+    OSShutdownFunctionInfo* prev;
+    OSShutdownFunctionInfo* tail;
+
+    for (iter = ShutdownFunctionQueue_80557DC8.head;
+         iter != 0 && iter->priority <= info->priority;
+         iter = iter->next) {
+    }
+    if (iter != 0) {
+        info->next = iter;
+        prev = iter->prev;
+        iter->prev = info;
+        info->prev = prev;
+        if (prev != 0) {
+            prev->next = info;
+        } else {
+            ShutdownFunctionQueue_80557DC8.head = info;
+        }
+    } else {
+        tail = ShutdownFunctionQueue_80557DC8.tail;
+        if (tail != 0) {
+            tail->next = info;
+        } else {
+            ShutdownFunctionQueue_80557DC8.head = info;
+        }
+        info->prev = tail;
+        info->next = 0;
+        ShutdownFunctionQueue_80557DC8.tail = info;
+    }
+}
+
+int fn_803A06A4(int arg1, int arg2)
+{
+    OSShutdownFunctionInfo* info;
+    int failed = 0;
+    unsigned int priority = 0;
+
+    for (info = ShutdownFunctionQueue_80557DC8.head; info != 0; info = info->next) {
+        if (failed && info->priority != priority)
+            break;
+        failed |= info->func(arg1, arg2) == 0;
+        priority = info->priority;
+    }
+    failed |= __OSSyncSram() == 0;
+    return !failed;
+}
+
 void fn_803A1910(int *p, int val)
 {
     int enabled = OSDisableInterrupts();
@@ -1289,6 +1339,24 @@ long long fn_803A338C(long long time)
     return time;
 }
 
+unsigned short* fn_803A382C(unsigned short* src, unsigned int* dst)
+{
+    unsigned int c;
+    unsigned int d;
+    c = *src;
+    if (c != 0) src++;
+    if (c < 0xd800 || c > 0xdfff) {
+        *dst = c;
+        return src;
+    }
+    if (c > 0xdbff) return 0;
+    d = *src;
+    src++;
+    if (d < 0xdc00 || d > 0xdfff) return 0;
+    *dst = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
+    return src;
+}
+
 void fn_803C5020(void);
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
@@ -1297,8 +1365,8 @@ unsigned short fn_803A3914(unsigned int c)
     unsigned short* page;
     if (c >= 0x10000) return 0;
     page = lbl_804BF7A8[(c >> 8) & 0xff];
-    if (page == 0) return 0;
-    return page[c & 0xff];
+    if (page != 0) return page[c & 0xff];
+    return 0;
 }
 
 extern unsigned long IpcBufferHi_80557DE0;
