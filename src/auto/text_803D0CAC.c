@@ -19,6 +19,7 @@ extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
+extern unsigned char ConfBuf_805103A0[];
 extern unsigned char lbl_805183A0[];
 typedef struct LNode LNode;
 struct LNode {
