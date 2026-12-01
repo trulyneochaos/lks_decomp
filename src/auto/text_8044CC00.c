@@ -56,7 +56,7 @@ void fn_8044D898(char *self, int v) {
     char *e = lbl_805542EC + lbl_80554288[*(int *)(self + 0x18)] * 100;
     int c;
     if (v < 0) c = 0;
-    else { c = 0x7f; if (v < 0x80) c = v; }
+    else { c = 0x7f; if (v <= 0x7f) c = v; }
     *(int *)(e + 0x10) = c;
     fn_8044CC00(e);
     *(unsigned int *)(e + 4) |= 0x40000000;
