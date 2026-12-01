@@ -1749,18 +1749,21 @@ void exit(int status)
 
 void fn_803A67AC(Mtx* m)
 {
-    m->m[0][0] = lbl_8055EF40;
-    m->m[0][1] = lbl_8055EF44;
-    m->m[0][2] = lbl_8055EF44;
-    m->m[0][3] = lbl_8055EF44;
-    m->m[1][0] = lbl_8055EF44;
-    m->m[1][1] = lbl_8055EF40;
-    m->m[1][2] = lbl_8055EF44;
-    m->m[1][3] = lbl_8055EF44;
-    m->m[2][0] = lbl_8055EF44;
-    m->m[2][1] = lbl_8055EF44;
-    m->m[2][2] = lbl_8055EF40;
-    m->m[2][3] = lbl_8055EF44;
+    P2* p = (P2*)m;
+    P2 zero, onezero, zeroone;
+
+    zero.x = lbl_8055EF44;
+    zero.y = lbl_8055EF44;
+    onezero.x = lbl_8055EF40;
+    onezero.y = lbl_8055EF44;
+    zeroone.x = lbl_8055EF44;
+    zeroone.y = lbl_8055EF40;
+    p[0] = onezero;
+    p[1] = zero;
+    p[2] = zeroone;
+    p[3] = zero;
+    p[4] = zero;
+    p[5] = onezero;
 }
 
 extern float __frsqrte(float);
@@ -2502,6 +2505,11 @@ int fn_803C238C(char* p) {
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
+}
+
+void fn_803C4EC4(void)
+{
+    *(volatile unsigned short*)((char*)__cpReg + 4) = 4;
 }
 
 extern void (*_ctors[])(void);
