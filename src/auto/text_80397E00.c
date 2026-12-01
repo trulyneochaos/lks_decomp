@@ -4765,13 +4765,15 @@ void fn_803C44A0(float a, float b, float c, float d, float e, float f)
 }
 
 extern float lbl_8055F130;
+#pragma fp_contract off
 void fn_803C44CC(float a, float b) {
     char* gx = (char*)__GXData;
-    *(float*)(gx + 0x55c) = lbl_8055F130 * b;
-    *(float*)(gx + 0x560) = lbl_8055F124 + lbl_8055F130 * a;
+    float s = lbl_8055F130;
+    *(float*)(gx + 0x55c) = s * b;
+    *(float*)(gx + 0x560) = lbl_8055F124 + s * a;
     *(unsigned int*)(gx + 0x5fc) |= 0x10000000;
 }
-
+#pragma fp_contract on
 void fn_803C45AC(int a, int b)
 {
     GXScis m;
@@ -4836,6 +4838,15 @@ void __register_global_object(void *obj, void *dtor, GlobalDtorChain *chain)
     chain->dtor = dtor;
     chain->obj = obj;
     __global_destructor_chain = chain;
+}
+
+void __destroy_global_chain(void)
+{
+    GlobalDtorChain *c;
+    while ((c = __global_destructor_chain) != 0) {
+        __global_destructor_chain = c->next;
+        ((void (*)(void *, int))c->dtor)(c->obj, -1);
+    }
 }
 
 extern void (*_ctors[])(void);
