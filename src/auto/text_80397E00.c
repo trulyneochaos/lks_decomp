@@ -3195,9 +3195,9 @@ void *fn_803BC488(void *vp)
 void *fn_803BC4F8(void *vp)
 {
     int *p = vp;
-    OSDisableInterrupts();
+    int en = OSDisableInterrupts();
     p[2] |= 2;
-    OSRestoreInterrupts(0);
+    OSRestoreInterrupts(en);
     return p;
 }
 
