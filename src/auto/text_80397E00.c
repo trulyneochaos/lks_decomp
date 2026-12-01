@@ -1705,6 +1705,24 @@ void fn_803A6E90(float (*m)[4], float x, float y, float z)
     m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = z;    m[2][3] = 0.0f;
 }
 
+float fn_803A7628(const float* v)
+{
+    float sq = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
+    float r;
+
+    if (sq == 0.0f) {
+        return sq;
+    }
+    r = __frsqrte(sq);
+    r = (3.0f - r*r*sq) * (0.5f*r);
+    return sq * r;
+}
+
+float fn_803A766C(const float* a, const float* b)
+{
+    return a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+}
+
 extern void fn_803ACCEC(void);
 int fn_803A82A4(void)
 {
@@ -2157,15 +2175,6 @@ int fn_803C238C(char* p) {
     return *(int*)(p + 0x18);
 }
 
-extern int lbl_805570D8;
-extern int lbl_80557E30;
-extern int lbl_80557E34;
-extern int lbl_80557E38;
-extern int lbl_80557E3C;
-extern int lbl_804F1E20;
-extern int lbl_804F1E40;
-extern char lbl_804BFDFC[];
-extern void OSReport(const char* fmt, ...);
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
