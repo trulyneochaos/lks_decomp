@@ -3703,7 +3703,7 @@ unsigned int fn_803C0200(unsigned int value)
 void fn_803C0244(int unused, void *ctx)
 {
     char buf[0x2c8];
-    unsigned short v = *((unsigned short *)__peReg + 7);
+    unsigned short v = ((unsigned short *)__peReg)[7];
     if (lbl_80558240 != 0) {
         OSClearContext(buf);
         OSSetCurrentContext(buf);
@@ -3711,7 +3711,7 @@ void fn_803C0244(int unused, void *ctx)
         OSClearContext(buf);
         OSSetCurrentContext(ctx);
     }
-    *((unsigned short *)__peReg + 5) |= 4;
+    ((volatile unsigned short *)__peReg)[5] |= 4;
 }
 
 extern unsigned int lbl_8055823C;
@@ -3834,6 +3834,23 @@ void fn_803C0B04(unsigned int a, unsigned int b, int c, int d)
     *(GXScis*)(gx + 0x234) = r1;
 }
 
+void fn_803C0B44(unsigned int a, unsigned int b, int c, int d)
+{
+    char* gx;
+    GXScis r0, r1;
+    *(unsigned int*)&r0 = 0;
+    r0.x = a;
+    r0.y = b;
+    *(unsigned int*)&r1 = 0;
+    r1.x = c - 1;
+    r1.y = d - 1;
+    r0.op = 0x49;
+    gx = (char*)__GXData;
+    r1.op = 0x4a;
+    *(GXScis*)(gx + 0x240) = r0;
+    *(GXScis*)(gx + 0x244) = r1;
+}
+
 void fn_803C0B84(unsigned int v) {
     GXBits238 r;
     *(unsigned int*)&r = 0;
@@ -3846,6 +3863,12 @@ void fn_803C0CC4(unsigned int v) {
     char* g = (char*)__GXData;
     ((GXBitsC*)(g + 0x23c))->f = v;
     ((GXBitsC*)(g + 0x24c))->f = 0;
+}
+
+void fn_803C0CE4(unsigned int v) {
+    char* g = (char*)__GXData;
+    *(unsigned int*)(g + 0x23c) = (*(unsigned int*)(g + 0x23c) & ~3) | (v & 2) | (v & 1);
+    *(unsigned int*)(g + 0x24c) = (*(unsigned int*)(g + 0x24c) & ~3) | (v & 2) | (v & 1);
 }
 
 void fn_803C1264(unsigned int v)
