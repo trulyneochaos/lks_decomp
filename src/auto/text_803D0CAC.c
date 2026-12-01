@@ -3194,6 +3194,11 @@ void fn_803EB6B8(unsigned int v)
     *(unsigned int*)(lbl_805447B8 + 0x80) = v;
 }
 
+void fn_803EB6C8(unsigned int v)
+{
+    *(unsigned int*)(lbl_805447B8 + 0x88) = v;
+}
+
 void fn_803EB870(int a, int b, int c)
 {
     void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x84);
