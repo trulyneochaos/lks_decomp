@@ -111,6 +111,8 @@ extern int lbl_80558230[2];
 extern unsigned char lbl_80558238;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 4; unsigned int f1 : 4; unsigned int f2 : 4; unsigned int f3 : 4; } GXW4;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 3; unsigned int f1 : 3; unsigned int f2 : 3; unsigned int f3 : 3; unsigned int rest : 4; } GXW3;
+typedef struct { unsigned int hi : 16; unsigned int f : 4; unsigned int idx : 12; } GXW42;
+extern float lbl_8055F130;
 typedef struct { unsigned int hi : 8; unsigned int v : 24; } GXW24;
 typedef struct { unsigned int hi : 8; unsigned int v : 20; unsigned int lo : 4; } GXW20;
 extern unsigned int lbl_804C7BE0[];
@@ -3852,9 +3854,8 @@ void fn_803C0910(int idx, unsigned int a, unsigned int b)
 
 void fn_803C094C(unsigned int v)
 {
-    unsigned int t = ((v & 2) >> 1) | ((v & 1) << 1);
     char* g = (char*)__GXData;
-    ((GXBF254A*)(g + 0x254))->f = t;
+    ((GXBF254A*)(g + 0x254))->f = ((v & 2) >> 1) | ((v & 1) << 1);
     *(unsigned int*)(g + 0x5fc) |= 4;
 }
 
