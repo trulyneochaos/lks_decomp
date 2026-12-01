@@ -2283,8 +2283,10 @@ void fn_803B3B80(void)
 {
     unsigned char buf[3];
     buf[0] = 8;
-    buf[1] = ((lbl_80557164 & 0xf) << 4) | (lbl_80557163 & 0xf);
-    buf[2] = ((lbl_80557166 & 7) << 3) | (lbl_80557165 & 7);
+    buf[1] = lbl_80557163 & 0xf;
+    buf[1] |= (lbl_80557164 & 0xf) << 4;
+    buf[2] = lbl_80557165 & 7;
+    buf[2] |= (lbl_80557166 & 7) << 3;
     fn_803B3474(0xe0, buf, 3);
     fn_803B3028(2);
 }
@@ -2492,6 +2494,24 @@ extern void* lbl_804F7190[];
 void* fn_803B5808(int i)
 {
     return lbl_804F7190[i];
+}
+
+void fn_803B581C(void)
+{
+    int* node;
+
+    while (lbl_80558080 != 0) {
+        node = (int*)lbl_80558080;
+        lbl_80558080 = node[2];
+        if (node[3] != 0) {
+            if (node[4] != 0)
+                ((void (*)(int*))node[4])(node);
+            fn_803B5A54(node);
+            node[0] = (int)lbl_804F7190[0];
+            lbl_804F7190[0] = node;
+            node[3] = 0;
+        }
+    }
 }
 
 void fn_803B58C8(void)
@@ -3562,8 +3582,7 @@ void fn_803C011C(unsigned short v)
 
 void fn_803C0134(unsigned short param_1)
 {
-    volatile unsigned short* reg = (volatile unsigned short*)__peReg;
-    reg[1] = (reg[1] & 0xFFEF) | ((param_1 & 1) << 4);
+    ((PE1E4*)((unsigned short*)__peReg + 1))->c = param_1;
 }
 
 void fn_803C0148(int mode, unsigned int b, unsigned int a, unsigned int d)
