@@ -2550,6 +2550,31 @@ void fn_803E9614(unsigned int *p)
     p[2] = 0;
 }
 
+int fn_803E9628(LHead* h, int n) {
+    LNode* p = h->first;
+    int cnt = 0;
+    while (p != 0 && p->count <= 0) {
+        p = p->next;
+        cnt++;
+    }
+    while (p != 0 && n > 0) {
+        int c = p->count;
+        int r = c - n;
+        p->count = r;
+        if (r <= 0) {
+            p->count = 0;
+            cnt++;
+        }
+        n -= c;
+        p = p->next;
+    }
+    if (h->total > 0) {
+        h->total -= n;
+        if (h->total < 0) h->total = 0;
+    }
+    return cnt;
+}
+
 void fn_803E99FC(void)
 {
 }
@@ -2582,6 +2607,9 @@ extern unsigned char lbl_804C8E80[];
 void fn_803E9B20(void)
 {
 }
+
+extern void fn_80424438(void);
+void fn_803E9B50(void) { fn_80424438(); }
 
 int fn_803EAAE8(void)
 {
