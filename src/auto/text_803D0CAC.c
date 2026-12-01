@@ -2773,7 +2773,7 @@ int* fn_803E8E98(int* p)
     return 0;
 }
 
-int fn_803E8EB4(int p)
+unsigned char fn_803E8EB4(int p)
 {
     return *(unsigned short*)(p + 8) == 0;
 }
