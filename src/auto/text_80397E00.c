@@ -3168,7 +3168,10 @@ void fn_803BF260(int* p)
 void fn_803BF2F0(void)
 {
     char* g = (char*)__GXData;
-    *(unsigned int*)(g + 0x14) = 0x200;
+    GX2F0 v;
+    *(unsigned int*)&v = 0;
+    v.f = 1;
+    *(GX2F0*)(g + 0x14) = v;
     *(unsigned int*)(g + 0x18) = 0;
     *(unsigned char*)(g + 0x524) = 0;
     *(unsigned char*)(g + 0x525) = 0;
@@ -3283,6 +3286,13 @@ unsigned int fn_803C02C8(unsigned int value)
     lbl_8055823C = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+void fn_803BF708(int, int, int*, int*, int*);
+void fn_803C08C0(unsigned char* a, unsigned int* b)
+{
+    *a = *(unsigned int*)((char*)__GXData + 0x7c);
+    *b = (*(unsigned int*)((char*)__GXData + 0x7c) >> 16) & 7;
 }
 
 void fn_803C1264(unsigned int v)
