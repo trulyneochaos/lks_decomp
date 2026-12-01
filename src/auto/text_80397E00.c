@@ -38,6 +38,8 @@ extern unsigned char lbl_80557166;
 void fn_803B3474(int, void*, int);
 void fn_803B3028(int);
 
+typedef struct { unsigned int pad : 25; unsigned int f : 3; unsigned int rest : 4; } GXBF254;
+typedef struct { unsigned int op : 8; unsigned int pad : 3; unsigned int size : 11; unsigned int base : 10; } GXTlutReg;
 typedef struct GlobalDtorChain {
     struct GlobalDtorChain *next;
     void *dtor;
