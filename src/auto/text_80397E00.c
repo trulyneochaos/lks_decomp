@@ -3590,31 +3590,30 @@ void GXSetMisc(int token, unsigned int val) {
 }
 
 void fn_803C0028(void) {
-    int level2;
-    unsigned int zero;
+    volatile unsigned char* fb = (volatile unsigned char*)0xCC008000;
+    volatile unsigned int* fw = (volatile unsigned int*)0xCC008000;
     int level = OSDisableInterrupts();
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = 0x45000002;
+    *fb = 0x61;
+    *fw = 0x45000002;
     if (*(int*)((char*)__GXData + 0x5fc) != 0) {
         fn_803C03F0();
     }
-    zero = 0;
-    *(volatile unsigned int*)0xCC008000 = zero;
-    *(volatile unsigned int*)0xCC008000 = zero;
-    *(volatile unsigned int*)0xCC008000 = zero;
-    *(volatile unsigned int*)0xCC008000 = zero;
-    *(volatile unsigned int*)0xCC008000 = zero;
-    *(volatile unsigned int*)0xCC008000 = zero;
-    *(volatile unsigned int*)0xCC008000 = zero;
-    *(volatile unsigned int*)0xCC008000 = zero;
+    *fw = 0;
+    *fw = 0;
+    *fw = 0;
+    *fw = 0;
+    *fw = 0;
+    *fw = 0;
+    *fw = 0;
+    *fw = 0;
     fn_80397E38();
-    lbl_80558238 = zero;
+    lbl_80558238 = 0;
     OSRestoreInterrupts(level);
-    level2 = OSDisableInterrupts();
+    level = OSDisableInterrupts();
     while (lbl_80558238 == 0) {
         OSSleepThread(lbl_80558230);
     }
-    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(level);
 }
 
 void fn_803C00E8(void) {
@@ -4019,6 +4018,12 @@ unsigned int fn_803C2738(unsigned int v)
     unsigned int old = *(unsigned int*)((char*)__GXData + 0x51c);
     *(unsigned int*)((char*)__GXData + 0x51c) = v;
     return old;
+}
+
+void fn_803C3024(unsigned int v)
+{
+    ((GXBF3*)((char*)__GXData + 0x254))->f = v;
+    *(unsigned int*)((char*)__GXData + 0x5fc) |= 6;
 }
 
 int fn_803A4E7C(int value, void* out);
