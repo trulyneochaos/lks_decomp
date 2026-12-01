@@ -1187,6 +1187,14 @@ void fn_803A0608(unsigned int* a, unsigned int* b) {
     *b = lbl_80557DBC;
 }
 
+void fn_803A1910(int *p, int val)
+{
+    int enabled = OSDisableInterrupts();
+    OSInitThreadQueue((unsigned int *)(p + 1));
+    *p = val;
+    OSRestoreInterrupts(enabled);
+}
+
 void OSInitThreadQueue(unsigned int* p)
 {
     p[1] = 0;
