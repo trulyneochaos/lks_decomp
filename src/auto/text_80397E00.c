@@ -3223,9 +3223,11 @@ void *fn_803BC4F8(void *vp)
 
 void *fn_803BC538(void *vp)
 {
+    int en;
     int *p = vp;
-    int en = OSDisableInterrupts();
-    int *cur = (int *)lbl_805581E4;
+    int *cur;
+    en = OSDisableInterrupts();
+    cur = (int *)lbl_805581E4;
     if (cur == p) {
         lbl_805581D4 = (int)p;
         lbl_805581D0 = 1;
@@ -3236,9 +3238,9 @@ void *fn_803BC538(void *vp)
         lbl_805581D4 = (int)p;
         lbl_805581D0 = 1;
         if ((unsigned)cur[0] == 1) {
-            OSDisableInterrupts();
-            *(volatile unsigned short *)0xCC00500A = (*(volatile unsigned short *)0xCC00500A & 0xFF57) | 2;
-            OSRestoreInterrupts(0);
+            int en2 = OSDisableInterrupts();
+            *(volatile unsigned short *)0xCC00500A = (*(volatile unsigned short *)0xCC00500A & ~0xA8) | 2;
+            OSRestoreInterrupts(en2);
         }
         OSRestoreInterrupts(en);
         return p;
@@ -3286,11 +3288,13 @@ void fn_803BCDA8(void* p) {
 }
 #pragma global_optimizer off
 void fn_803BCE44(QNode* n) {
+    QNode* t;
     n->unk_8 = 0;
     n->state = 3;
     if (lbl_805581E0 == n) {
-        if (((QNode* volatile)n->next) != 0) {
-            lbl_805581E0 = n->next;
+        t = n->next;
+        if (t != 0) {
+            lbl_805581E0 = t;
             n->next->prev = 0;
         } else {
             lbl_805581E4 = 0;
@@ -3363,35 +3367,29 @@ void __GXFifoInit(void)
     lbl_80558211 = 0;
 }
 
+#pragma optimize_for_size off
 void fn_803BEED0(void)
 {
-    char *gx;
+    char *gx = (char *)__GXData;
     unsigned int v, t;
-    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
-    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
-    f8[0] = 0x08;
-    f8[0] = 0x50;
-    gx = (char *)__GXData;
-    f32[0] = *(unsigned int *)(gx + 0x14);
-    f8[0] = 0x08;
-    f8[0] = 0x60;
-    f32[0] = *(unsigned int *)(gx + 0x18);
+    *(volatile unsigned char *)0xCC008000 = 0x08;
+    *(volatile unsigned char *)0xCC008000 = 0x50;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x14);
+    *(volatile unsigned char *)0xCC008000 = 0x08;
+    *(volatile unsigned char *)0xCC008000 = 0x60;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x18);
     if (*(unsigned char *)(gx + 0x525) != 0)
         t = 2;
     else
         t = (unsigned int)(-(int)*(unsigned char *)(gx + 0x524) | *(unsigned char *)(gx + 0x524)) >> 31;
-    {
-        volatile unsigned char *g8 = (volatile unsigned char *)0xCC008000;
-        volatile unsigned int *g32 = (volatile unsigned int *)0xCC008000;
-        v = ((((unsigned int)(0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf))) >> 1) |
-             ((0x21 - __cntlzw(*(unsigned int *)(gx + 0x18) & 0xffff)) << 3 & 0xfffffff0)) | (t << 2);
-        g8[0] = 0x10;
-        g32[0] = 0x1008;
-        g32[0] = v;
-    }
+    v = ((((unsigned int)(0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf))) >> 1) |
+         ((0x21 - __cntlzw(*(unsigned int *)(gx + 0x18) & 0xffff)) << 3 & 0xfffffff0)) | (t << 2);
+    *(volatile unsigned char *)0xCC008000 = 0x10;
+    *(volatile unsigned int *)0xCC008000 = 0x1008;
+    *(volatile unsigned int *)0xCC008000 = v;
     *(unsigned short *)(gx + 2) = 1;
 }
-
+#pragma optimize_for_size reset
 void fn_803BF260(int* p)
 {
     int i = 0;
