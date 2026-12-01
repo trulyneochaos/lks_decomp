@@ -210,7 +210,7 @@ extern float lbl_8055EF44;
 void fn_803BF0AC(int, void*);
 typedef struct { unsigned short pad : 11; unsigned short c : 1; unsigned short b : 3; unsigned short a : 1; } PE1E4;
 typedef struct { int id; int v; } E260;
-typedef struct { unsigned int op : 8; unsigned int pad : 4; unsigned int m : 8; unsigned int lo : 8; } GX32A8;
+typedef struct { unsigned int op : 8; unsigned int pad : 4; unsigned int m : 8; unsigned int pad2 : 4; unsigned int lo : 8; } GX32A8;
 typedef struct { unsigned int pad : 28; unsigned int f : 1; unsigned int rest : 3; } GX3C64;
 typedef struct { unsigned int p0 : 8; unsigned int f8 : 2; unsigned int f10 : 2; unsigned int f12 : 1; unsigned int f13 : 1; unsigned int f14 : 2; unsigned int rest : 16; } GX31F8;
 typedef struct { unsigned int op : 8; unsigned int pad : 4; unsigned int y : 10; unsigned int x : 10; } GXScis;
@@ -4069,23 +4069,24 @@ void fn_803C1B8C(unsigned int v)
 void fn_803C1BB0(int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int g)
 {
     char *gx;
-    unsigned int v = 0;
-    unsigned int t;
-    SETF(v, a, 1, 2);
-    SETF(v, c, 0, 1);
-    SETF(v, b, 6, 0x40);
+    GXTexMode m;
+    unsigned int v;
+    int idx = id & 3;
+    *(unsigned int *)&m = 0;
+    m.a = a;
+    m.c = c;
+    m.b = b;
     if (g == 0)
         e = 0;
-    SETF(v, e, 7, 0x180);
-    t = (2 - g) | (g - 2);
-    SETF(v, t >> 31, 9, 0x200);
-    t = -g | g;
-    SETF(v, t >> 31, 10, 0x400);
-    SETF(v, d, 2, 0x3c);
-    SETF(v, d, 7, 0x7800);
+    m.e = e;
+    m.f22 = ((2 - g) | (g - 2)) >> 31;
     gx = (char *)__GXData;
-    *(unsigned int *)(gx + (id & 3) * 4 + 0xb8) = v;
-    *(unsigned int *)(gx + 0x5fc) |= 0x1000 << (id & 3);
+    m.f21 = (-g | g) >> 31;
+    m.lo = d;
+    m.hi = d >> 4;
+    v = *(unsigned int *)&m;
+    *(unsigned int *)(gx + idx * 4 + 0xb8) = v;
+    *(unsigned int *)(gx + 0x5fc) |= 0x1000 << idx;
     if (id == 4) {
         *(unsigned int *)(gx + 0xc0) = v;
         *(unsigned int *)(gx + 0x5fc) |= 0x5000;
@@ -4529,6 +4530,18 @@ void fn_803C3DF4(unsigned int a, unsigned int b)
     *(unsigned short*)((char*)__GXData + 2) = 0;
 }
 
+void fn_803C3E24(unsigned int a, unsigned int b)
+{
+    GXCmd2 t;
+    *(unsigned int*)&t = 0;
+    t.b = b;
+    t.a = a;
+    t.op = 0x44;
+    *(volatile unsigned char*)0xcc008000 = 0x61;
+    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)&t;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
 void fn_803C3EC8(unsigned int a, unsigned int b)
 {
     char *g = (char *)__GXData;
@@ -4541,6 +4554,24 @@ void fn_803C3EC8(unsigned int a, unsigned int b)
     *(volatile unsigned char *)0xcc008000 = 0x40;
     *(volatile unsigned int *)0xcc008000 = a;
     *(volatile unsigned int *)0xcc008000 = b;
+}
+
+void fn_803C4108(float *m, int t)
+{
+    char *g = (char *)__GXData;
+    *(int *)(g + 0x528) = t;
+    *(float *)(g + 0x52c) = m[0];
+    *(float *)(g + 0x534) = m[5];
+    *(float *)(g + 0x53c) = m[10];
+    *(float *)(g + 0x540) = m[11];
+    if (t == 1) {
+        *(float *)(g + 0x530) = m[3];
+        *(float *)(g + 0x538) = m[7];
+    } else {
+        *(float *)(g + 0x530) = m[2];
+        *(float *)(g + 0x538) = m[6];
+    }
+    *(unsigned int *)(g + 0x5fc) |= 0x8000000;
 }
 
 extern float lbl_8055F120;
