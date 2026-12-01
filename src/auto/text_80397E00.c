@@ -2767,6 +2767,20 @@ int fn_803C238C(char* p) {
     return *(int*)(p + 0x18);
 }
 
+extern unsigned int* const __GXData;
+extern int lbl_804C62E0[];
+extern int lbl_804C63A0[];
+extern float lbl_8055EFC8;
+void fn_803B962C(int*);
+int fn_803B9864(int*);
+void fn_803B9750(int*);
+unsigned int fn_803C2738(unsigned int v)
+{
+    unsigned int old = *(unsigned int*)((char*)__GXData + 0x51c);
+    *(unsigned int*)((char*)__GXData + 0x51c) = v;
+    return old;
+}
+
 int fn_803A4E7C(int value, void* out);
 void fn_803C308C(void)
 {
