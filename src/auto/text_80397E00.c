@@ -1414,6 +1414,13 @@ int OSDisableScheduler(void)
     return reschedule;
 }
 
+extern char lbl_804F17D8;
+extern void OSCancelThread(void*);
+void* fn_803A3210(void)
+{
+    return *(unsigned short*)(&lbl_804F17D8 + 0x2c8) != 0 ? &lbl_804F17D8 : 0;
+}
+
 unsigned int fn_80399C38();
 void fn_803A2B6C();
 void fn_803A3230(void) {
@@ -2091,6 +2098,12 @@ void* fn_803C21DC(void* p) {
 
 int fn_803C227C(void* p) {
     return *(int*)((char*)p + 0x14);
+}
+
+extern float lbl_8055EF40;
+unsigned int fn_803C2284(unsigned int *p)
+{
+    return *p & 3;
 }
 
 int fn_803C238C(char* p) {
