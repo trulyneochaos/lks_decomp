@@ -84,6 +84,9 @@ extern unsigned long lbl_80558188;
 extern unsigned long lbl_8055818C;
 void fn_803B8600(void);
 typedef struct { unsigned pad : 28; unsigned b : 2; unsigned a : 2; } Bf2190;
+extern int lbl_805581D4, lbl_805581D0;
+void fn_803BCDA8(void*);
+void fn_803BCC1C(void*);
 typedef struct { unsigned short pad : 14; unsigned short a : 2; } Bf011C;
 extern float lbl_8055EF40;
 extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
@@ -3232,6 +3235,7 @@ char* fn_803BCFCC(unsigned int i) {
     return (char*)__GXData + i * 16 + 0x3d8;
 }
 
+#pragma optimize_for_size off
 void GXInitFifoBase(int *f, int base, unsigned int size)
 {
     int z = 0;
@@ -3243,15 +3247,18 @@ void GXInitFifoBase(int *f, int base, unsigned int size)
     f[4] = (size >> 1) & 0x7fffffe0;
     {
         int e = OSDisableInterrupts();
+        int rw;
         f[5] = base;
         f[6] = base;
         f[7] = z;
-        if (z < 0)
-            f[7] = z + f[2];
+        rw = f[7];
+        if (rw < 0)
+            rw += f[2];
+        f[7] = rw;
         OSRestoreInterrupts(e);
     }
 }
-
+#pragma optimize_for_size reset
 extern unsigned char lbl_80558211;
 unsigned char fn_803BE7F8(void)
 {
