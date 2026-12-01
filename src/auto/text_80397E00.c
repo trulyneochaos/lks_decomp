@@ -3555,9 +3555,9 @@ extern unsigned int lbl_8055803C;
 extern unsigned int lbl_8055806C;
 void fn_803BFA28(void)
 {
-    unsigned char value = 0x48;
-    volatile unsigned char* p = (volatile unsigned char*)0xCC008000;
-    *p = value;
+    unsigned char value;
+    value = 0x48;
+    *(volatile unsigned char*)0xCC008000 = value;
 }
 
 void fn_803BFC60(unsigned int v)
@@ -3858,10 +3858,11 @@ void fn_803C0B44(unsigned int a, unsigned int b, int c, int d)
 
 void fn_803C0B84(unsigned int v) {
     GXBits238 r;
+    char* g = (char*)__GXData;
     *(unsigned int*)&r = 0;
     r.lo = (int)((v & 0x7fff) << 1) >> 5;
     r.op = 0x4d;
-    *(unsigned int*)((char*)__GXData + 0x238) = *(unsigned int*)&r;
+    *(unsigned int*)(g + 0x238) = *(unsigned int*)&r;
 }
 
 void fn_803C0CC4(unsigned int v) {
@@ -4001,6 +4002,28 @@ void fn_803C1B8C(unsigned int v)
     *(unsigned int *)((char *)__GXData + 0x5fc) |= 0x1000004;
 }
 
+void fn_803C1BB0(unsigned int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int g)
+{
+    char *gx;
+    unsigned int v;
+    if (g == 0)
+        e = 0;
+    v = ((d & 0xf0) << 7) | ((d & 0xf) << 2) |
+        (((unsigned int)(-(int)g | g) >> 21) & 0x400) |
+        (((unsigned int)((2 - g) | (g - 2)) >> 22) & 0x200) |
+        ((e & 3) << 7) | ((b & 1) << 6) | (c & 1) | ((a & 1) << 1);
+    gx = (char *)__GXData;
+    *(unsigned int *)(gx + (id & 3) * 4 + 0xb8) = v;
+    *(unsigned int *)(gx + 0x5fc) |= 0x1000 << (id & 3);
+    if (id == 4) {
+        *(unsigned int *)(gx + 0xc0) = v;
+        *(unsigned int *)(gx + 0x5fc) |= 0x5000;
+    } else if (id == 5) {
+        *(unsigned int *)(gx + 0xc4) = v;
+        *(unsigned int *)(gx + 0x5fc) |= 0xa000;
+    }
+}
+
 void fn_803C2044(char* p, int a, int b, int c, int d, int e, int f, int g, int v)
 {
     fn_803C1E38();
@@ -4032,6 +4055,17 @@ void* fn_803C21DC(void* p) {
     return *(void**)((char*)p + 0x10);
 }
 
+void fn_803C21E4(unsigned int* p, int* a, short* b, short* c, unsigned int* d, unsigned int* e, unsigned int* f, unsigned char* g)
+{
+    *a = (p[3] & 0xffffff) << 5;
+    *b = (p[2] & 0x3ff) + 1;
+    *c = ((p[2] >> 10) & 0x3ff) + 1;
+    *d = p[5];
+    *e = p[0] & 3;
+    *f = (p[0] >> 2) & 3;
+    *g = *((unsigned char*)p + 0x1f) & 1;
+}
+
 unsigned short fn_803C2254(unsigned int *p)
 {
     return (p[2] & 0x3ff) + 1;
@@ -4060,6 +4094,16 @@ void fn_803C24F8(int a, int b)
 {
     int r = ((int (*)(void))*(unsigned int*)((char*)__GXData + 0x518))();
     fn_803C2394(a, r, b);
+}
+
+void fn_803C254C(GX254C* p, unsigned int a, unsigned int c, unsigned short h)
+{
+    p->w0a = 0;
+    p->c = c;
+    p->w0b = 0;
+    p->h = h;
+    p->addr = a >> 5;
+    p->op = 0x64;
 }
 
 void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
@@ -4108,7 +4152,7 @@ void fn_803C4EC4(void)
 
 unsigned long strlen(const char* s)
 {
-    const char* p = s - 1;
+    const unsigned char* p = (const unsigned char*)s - 1;
     unsigned long n = -1;
     do {
         p++;
