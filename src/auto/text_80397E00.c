@@ -2403,7 +2403,7 @@ void fn_803B4C00(void)
     unsigned char buf[2];
     if (lbl_80558028 == 3) {
         buf[0] = 10;
-        buf[1] = (lbl_8055801C << 1) | 1;
+        buf[1] = (lbl_8055801C * 2) | 1;
         fn_803B3474(0xe0, buf, 2);
         fn_803B3028(2);
     } else {
@@ -2494,18 +2494,17 @@ unsigned int fn_803B528C(void)
 void fn_803B5420(unsigned int unused, void* ctx)
 {
     long long context[89];
-    unsigned int handler;
 
     *(volatile unsigned short*)0xCC00500A = (*(volatile unsigned short*)0xCC00500A & ~0xA0) | 8;
     OSClearContext(context);
     OSSetCurrentContext(context);
-    handler = lbl_80558070;
-    if (handler != 0 && lbl_8055803C == 0) {
+    if (lbl_80558070 != 0 && lbl_8055803C == 0) {
         lbl_8055803C = 1;
         if (lbl_8055806C != 0) {
             fn_803B54C8();
         } else {
-            ((void (*)(void))handler)();
+            void (*handler)(void) = (void (*)(void))lbl_80558070;
+            handler();
         }
         lbl_8055803C = 0;
     }
@@ -3612,7 +3611,7 @@ extern unsigned char lbl_80557164;
 extern unsigned char lbl_80557165;
 extern unsigned char lbl_80557166;
 void OSSetCurrentContext(void*);
-void fn_803B54C8(void);
+void fn_803B54C8();
 extern unsigned int lbl_8055803C;
 extern unsigned int lbl_8055806C;
 void fn_803BFA28(void)
@@ -4765,6 +4764,18 @@ void fn_803C44CC(float a, float b) {
     *(float*)(gx + 0x55c) = lbl_8055F130 * b;
     *(float*)(gx + 0x560) = lbl_8055F124 + lbl_8055F130 * a;
     *(unsigned int*)(gx + 0x5fc) |= 0x10000000;
+}
+
+void fn_803C45AC(int a, int b)
+{
+    GXScis m;
+    *(unsigned int *)&m = 0;
+    m.x = (a + 0x156) >> 1;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    m.y = (b + 0x156) >> 1;
+    m.op = 0x59;
+    *(volatile GXScis *)0xCC008000 = m;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
 void fn_803C45E8(unsigned int v) {
