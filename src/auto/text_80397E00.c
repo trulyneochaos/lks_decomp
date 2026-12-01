@@ -3014,6 +3014,40 @@ void fn_803BC5F4(const char *fmt, ...)
 {
 }
 
+#pragma optimize_for_size on
+void fn_803BCDA8(void* p) {
+    QNode* n = (QNode*)p;
+    QNode* cur = lbl_805581E0;
+    if (cur == 0) {
+        lbl_805581E0 = n;
+        lbl_805581E4 = n;
+        lbl_805581DC = n;
+        n->prev = 0;
+        n->next = 0;
+        return;
+    }
+    while (cur != 0) {
+        if (n->prio < cur->prio) {
+            n->prev = cur->prev;
+            cur->prev = n;
+            n->next = cur;
+            if (n->prev == 0) {
+                lbl_805581E0 = n;
+            } else {
+                n->prev->next = n;
+            }
+            break;
+        }
+        cur = cur->next;
+    }
+    if (cur == 0) {
+        lbl_805581DC->next = n;
+        n->next = 0;
+        n->prev = lbl_805581DC;
+        lbl_805581DC = n;
+    }
+}
+#pragma optimize_for_size reset
 void fn_803BCE44(QNode* n) {
     n->unk_8 = 0;
     n->state = 3;
@@ -3093,18 +3127,42 @@ void __GXFifoInit(void)
     lbl_80558211 = 0;
 }
 
+void fn_803BEED0(void)
+{
+    char *gx = (char *)__GXData;
+    unsigned int v, t;
+    *(volatile unsigned char *)0xCC008000 = 0x08;
+    *(volatile unsigned char *)0xCC008000 = 0x50;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x14);
+    *(volatile unsigned char *)0xCC008000 = 0x08;
+    *(volatile unsigned char *)0xCC008000 = 0x60;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x18);
+    if (*(unsigned char *)(gx + 0x525) != 0)
+        t = 2;
+    else
+        t = (unsigned int)(-(int)*(unsigned char *)(gx + 0x524) | *(unsigned char *)(gx + 0x524)) >> 31;
+    v = (((0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf)) >> 1) |
+         ((0x21 - __cntlzw(*(unsigned int *)(gx + 0x18) & 0xffff)) << 3 & 0xfffffff0)) | (t << 2);
+    *(volatile unsigned char *)0xCC008000 = 0x10;
+    *(volatile unsigned int *)0xCC008000 = 0x1008;
+    *(volatile unsigned int *)0xCC008000 = v;
+    *(unsigned short *)(gx + 2) = 1;
+}
+
 void fn_803BF260(int* p)
 {
     int i = 0;
+    int off = 0;
     do {
-        p[i * 2] = i;
-        fn_803BF0AC(i, &p[i * 2 + 1]);
+        *(int*)((char*)p + off) = i;
+        fn_803BF0AC(i, (char*)p + off + 4);
         i++;
-    } while (i < 0x15);
-    p[i * 2] = 0x19;
-    fn_803BF0AC(0x19, &p[i * 2 + 1]);
+        off += 8;
+    } while (i <= 0x14);
+    *(int*)((char*)p + i * 8) = 0x19;
+    fn_803BF0AC(0x19, (char*)p + i * 8 + 4);
     i++;
-    p[i * 2] = 0xff;
+    *(int*)((char*)p + i * 8) = 0xff;
 }
 
 void fn_803BF2F0(void)
