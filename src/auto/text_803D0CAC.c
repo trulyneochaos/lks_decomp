@@ -2397,6 +2397,22 @@ int fn_803E79A0(void* p)
     return fn_803E6DB4(p, 2, 9);
 }
 
+extern signed char fn_803E7E20(void);
+unsigned char SCGetLanguage(void)
+{
+    unsigned char buf[8];
+    if (fn_803E70D0(buf, 0xb) == 0) {
+        if (fn_803E7E20() == 0) {
+            buf[0] = 0;
+        } else {
+            buf[0] = 1;
+        }
+    } else if (buf[0] > 9) {
+        buf[0] = 1;
+    }
+    return buf[0];
+}
+
 extern int fn_803E6DB4(void *, unsigned int, unsigned int);
 int fn_803E7B10(void *data)
 {
