@@ -93,6 +93,7 @@ void fn_803B5E84(void);
 void fn_803B6FD0(void);
 
 extern float lbl_8055EF44;
+void fn_803BF0AC(int, void*);
 extern int lbl_804C62E0[];
 extern int lbl_804C63A0[];
 extern float lbl_8055EFC8;
