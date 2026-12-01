@@ -3150,6 +3150,11 @@ int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
 }
 
+void fn_8041875C(void)
+{
+    fn_8042690C();
+}
+
 extern void fn_80426684(void);
 extern void fn_803EB1D4(void);
 extern char lbl_80543700[];
