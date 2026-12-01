@@ -89,7 +89,7 @@ void fn_8044E4B4(int i)
 
 void fn_8044E4DC(int i)
 {
-    char c = lbl_80554288[i];
+    int c = lbl_80554288[i];
     if (c < 0) return;
     lbl_80554288[i] = -1;
     lbl_80554278[c] = -1;
