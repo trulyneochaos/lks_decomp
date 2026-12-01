@@ -44,7 +44,7 @@ void fn_803B3028(int);
 
 typedef struct { unsigned int pad : 25; unsigned int f : 3; unsigned int rest : 4; } GXBF254;
 typedef struct { unsigned int op : 8; unsigned int pad : 3; unsigned int size : 11; unsigned int base : 10; } GXTlutReg;
-#define SETF(reg, val, s, m) ((reg) = ((reg) & ~(m)) | (((val) << (s)) & (m)))
+#define SETF(reg, val, s, m) ((reg) |= (((val) << (s)) & (m)))
 typedef struct GlobalDtorChain {
     struct GlobalDtorChain *next;
     void *dtor;
@@ -4055,7 +4055,7 @@ void fn_803C1B8C(unsigned int v)
     *(unsigned int *)((char *)__GXData + 0x5fc) |= 0x1000004;
 }
 
-void fn_803C1BB0(unsigned int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int g)
+void fn_803C1BB0(int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int g)
 {
     char *gx;
     unsigned int v = 0;
@@ -4067,11 +4067,11 @@ void fn_803C1BB0(unsigned int id, unsigned int a, unsigned int b, unsigned int c
         e = 0;
     SETF(v, e, 7, 0x180);
     t = (2 - g) | (g - 2);
-    SETF(v, t >> 31, 10, 0x400);
+    SETF(v, t >> 31, 9, 0x200);
     t = -g | g;
-    SETF(v, t >> 31, 11, 0x800);
+    SETF(v, t >> 31, 10, 0x400);
     SETF(v, d, 2, 0x3c);
-    SETF(v, d, 7, 0x1e000);
+    SETF(v, d, 7, 0x7800);
     gx = (char *)__GXData;
     *(unsigned int *)(gx + (id & 3) * 4 + 0xb8) = v;
     *(unsigned int *)(gx + 0x5fc) |= 0x1000 << (id & 3);
@@ -4338,6 +4338,29 @@ void __GXFlushTextureState(void)
     *(unsigned short*)(gx + 2) = 0;
 }
 
+void fn_803C30E4(int i, int idx) {
+    char* gx;
+    unsigned int *a, *b;
+    unsigned int w;
+    if (i == 0) {
+        a = (unsigned int*)((char*)lbl_804C7BE0 + 0 + idx * 4);
+        b = (unsigned int*)((char*)lbl_804C7BE0 + 0x28 + idx * 4);
+    } else {
+        a = (unsigned int*)((char*)lbl_804C7BE0 + 0x14 + idx * 4);
+        b = (unsigned int*)((char*)lbl_804C7BE0 + 0x3c + idx * 4);
+    }
+    gx = (char*)__GXData + i * 4;
+    w = (*a & 0xffffff) | (*(unsigned int*)(gx + 0x180) & 0xff000000);
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w;
+    *(unsigned int*)(gx + 0x180) = w;
+    w = (*b & 0xfffff0) | (*(unsigned int*)(gx + 0x1c0) & 0xff00000f);
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w;
+    *(unsigned int*)(gx + 0x1c0) = w;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+
 void fn_803C3178(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
     char* gx = (char*)__GXData;
     GXW4 w = *(GXW4*)(gx + i * 4 + 0x180);
@@ -4407,8 +4430,8 @@ void fn_803C3250(int i, unsigned int b, unsigned int c, unsigned int d, unsigned
 void fn_803C32A8(int i, unsigned int* p)
 {
     unsigned int v = *p;
-    unsigned int w0 = ((i * 2 + 0xe0) << 24) | ((v >> 24) & 0xff) | (((v >> 12) & 0xfff) << 8);
-    unsigned int w1 = ((i * 2 + 0xe1) << 24) | ((v >> 8) & 0xff) | (((v >> 4) & 0xfff) << 8);
+    unsigned int w0 = ((i * 2 + 0xe0) << 24) | (v >> 24) | ((v & 0xff) << 12);
+    unsigned int w1 = ((i * 2 + 0xe1) << 24) | ((v >> 8) & 0xff) | (((v >> 16) & 0xff) << 12);
     char* gx;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = w0;
