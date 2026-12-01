@@ -35,6 +35,11 @@ void fn_80137760(int a, char *b)
     fn_80135EEC(a, *(int *)(b + 8), 1);
 }
 
+extern void fn_80135EEC(void*, int, int);
+void fn_80137778(void* a, int* b) {
+    fn_80135EEC(a, b[2], 3);
+}
+
 void fn_801377CC(void* a, void* b) { fn_80136EE0(a, b, lbl_8055A828); }
 
 extern float lbl_8055A82C;
