@@ -2533,6 +2533,8 @@ unsigned char fn_803E7BA8(void)
     return v;
 }
 
+void fn_803E7BFC(int p) { fn_803E734C(p, 0x20); }
+
 int fn_803E7CAC(int a)
 {
     return fn_803E734C(a, 0x1f);
@@ -2580,6 +2582,19 @@ int fn_803E9628(LHead* h, int n) {
         if (h->total < 0) h->total = 0;
     }
     return cnt;
+}
+
+void fn_803E98C4(void) {
+    memset(lbl_805183A0, 0, 0x28ae0);
+    fn_803E8148();
+    fn_803E936C();
+    *(unsigned char*)(lbl_805183A0 + 0x28802) = 1;
+    *(int*)(lbl_805183A0 + 0x287E8) = 0;
+    *(int*)(lbl_805183A0 + 0x28848) = 0;
+    *(short*)(lbl_805183A0 + 0x2880C) = 0;
+    lbl_805183A0[0] = 0;
+    *(int*)(lbl_805183A0 + 4 + lbl_805183A0[0] * 4) = OSEnableInterrupts();
+    lbl_805183A0[0] = lbl_805183A0[0] + 1;
 }
 
 void fn_803E99FC(void)
