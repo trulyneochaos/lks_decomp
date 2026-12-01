@@ -2556,6 +2556,11 @@ int fn_803B8B78(void)
     return 1;
 }
 
+int fn_803B9B88(char *p)
+{
+    return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
+}
+
 void* fn_803BA610(void* p)
 {
     return (void*)fn_80399CEC(lbl_80557080, p);
