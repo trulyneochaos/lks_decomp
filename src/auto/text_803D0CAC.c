@@ -2507,6 +2507,10 @@ void fn_803E99FC(void)
 {
 }
 
+void fn_803E9A00(void)
+{
+}
+
 void fn_803E9A04(void)
 {
 }
