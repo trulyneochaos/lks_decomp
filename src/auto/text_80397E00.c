@@ -130,6 +130,7 @@ void fn_803B8888(void);
 void fn_803B7B6C(void);
 void fn_803B5E84(void);
 void fn_803B6FD0(void);
+void fn_803B5A54(int* p);
 
 extern float lbl_8055EF44;
 void fn_803BF0AC(int, void*);
