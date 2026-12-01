@@ -2523,11 +2523,15 @@ void fn_803B5420(unsigned int unused, void* ctx)
 
 extern unsigned int lbl_80558068;
 extern void* __alloca(unsigned long);
-void fn_803B54C8(void (*handler)(void))
+void fn_803B54C8(void (*handler)())
 {
-    *(volatile unsigned int*)&lbl_80558068 = (unsigned int)__alloca(0);
+    void* sp = __alloca(0);
+
+    lbl_80558068 = (unsigned int)sp;
+    sp = (void*)lbl_8055806C;
     __alloca(8);
     handler();
+    sp = (void*)lbl_80558068;
 }
 
 void fn_803B56F0(void)
@@ -3874,10 +3878,10 @@ void fn_803C0910(int idx, unsigned int a, unsigned int b)
 
 void fn_803C094C(unsigned int v)
 {
+    unsigned int* p = __GXData;
     unsigned int t = ((v & 1) << 1) | ((v >> 1) & 1);
-    char* g = (char*)__GXData;
-    ((GXBF254A*)(g + 0x254))->f = t;
-    *(unsigned int*)(g + 0x5fc) |= 4;
+    ((GXBF254A*)((char*)p + 0x254))->f = t;
+    p[0x17f] |= 4;
 }
 
 void fn_803C0974(unsigned int v)
@@ -4255,28 +4259,23 @@ void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int 
     unsigned int* p = (unsigned int*)region;
     GXTexRegionBits r;
 
-    if (sizeEven == 1) {
-        sizeEven = 4;
-    } else if (sizeEven < 1) {
-        if (sizeEven >= 0)
-            sizeEven = 3;
-    } else if (sizeEven < 3) {
-        sizeEven = 5;
+    switch (sizeEven) {
+    case 0: sizeEven = 3; break;
+    case 1: sizeEven = 4; break;
+    case 2: sizeEven = 5; break;
+    default: break;
     }
     *(unsigned int*)&r = 0;
     r.addr = tmemAddrEven >> 5;
     r.size0 = sizeEven;
     r.size1 = sizeEven;
     p[0] = *(unsigned int*)&r;
-    if (sizeOdd == 2) {
-        sizeOdd = 5;
-    } else if (sizeOdd < 2) {
-        if (sizeOdd == 0)
-            sizeOdd = 3;
-        else if (sizeOdd >= 0)
-            sizeOdd = 4;
-    } else if (sizeOdd < 4) {
-        sizeOdd = 0;
+    switch (sizeOdd) {
+    case 0: sizeOdd = 3; break;
+    case 1: sizeOdd = 4; break;
+    case 2: sizeOdd = 5; break;
+    case 3: sizeOdd = 0; break;
+    default: break;
     }
     ((unsigned char*)region)[0xc] = is32bMipmap;
     ((unsigned char*)region)[0xd] = 1;
@@ -4333,7 +4332,7 @@ void fn_803C274C(int a, int b)
     mode->size = (t >> 10) & 0x3ff;
     t = *(unsigned int*)(g + a * 4 + 0x584);
     img->f = (unsigned int)__cntlzw((t & 3) - 1) >> 5;
-    mode->f = (unsigned int)__cntlzw(((t >> 4) & 3) - 1) >> 5;
+    mode->f = (unsigned int)__cntlzw(((t >> 2) & 3) - 1) >> 5;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)img;
     *(volatile unsigned char*)0xCC008000 = 0x61;
@@ -4502,6 +4501,49 @@ void fn_803C32A8(int i, unsigned int* p)
     *(volatile unsigned int*)0xCC008000 = w1;
     gx = (char*)__GXData;
     *(unsigned short*)(gx + 2) = 0;
+}
+
+void fn_803C3308(int i, unsigned int* p)
+{
+    unsigned int v0 = p[0];
+    unsigned int v1 = p[1];
+    unsigned int w0 = ((i * 2 + 0xe0) << 24) | ((v0 >> 16) & 0x7ff) | ((v1 & 0x7ff) << 12) | 0x800000;
+    unsigned int w1 = ((i * 2 + 0xe1) << 24) | ((v1 >> 16) & 0x7ff) | ((v0 & 0x7ff) << 12) | 0x800000;
+    char* gx;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w0;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w1;
+    gx = (char*)__GXData;
+    *(unsigned short*)(gx + 2) = 0;
+}
+
+void fn_803C336C(int i, unsigned int* p)
+{
+    unsigned int v = *p;
+    unsigned int w0 = ((i * 2 + 0xe0) << 24) | (v >> 24) | ((v & 0xff) << 12) | 0x800000;
+    unsigned int w1 = ((i * 2 + 0xe1) << 24) | (v >> 24) | (((v >> 16) & 0xff) << 12) | 0x800000;
+    char* gx;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w0;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = w1;
+    gx = (char*)__GXData;
+    *(unsigned short*)(gx + 2) = 0;
+}
+
+void fn_803C33C8(unsigned int i, unsigned int v)
+{
+    Bf33C8 *r = (Bf33C8 *)((char *)__GXData + 0x200 + (i >> 1) * 4);
+    if (i & 1) r->a = v;
+    else r->b = v;
+    *(volatile unsigned char *)0xCC008000 = 0x61;
+    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
+    *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
 void fn_803C3418(unsigned int i, unsigned int v)
