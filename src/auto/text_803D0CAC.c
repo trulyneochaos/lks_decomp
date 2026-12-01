@@ -3312,6 +3312,10 @@ unsigned char fn_8041C38C(void)
     return lbl_805583D9;
 }
 
+void fn_80422710(void)
+{
+}
+
 void fn_80424398(const char *fmt, ...)
 {
 }
