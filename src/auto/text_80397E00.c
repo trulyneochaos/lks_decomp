@@ -2859,8 +2859,8 @@ void fn_803BA634(unsigned int* a, unsigned int* b) {
 void fn_803BA648(int *p)
 {
     char *base = lbl_804C6480;
-    unsigned int b = p[7];
     unsigned int a = p[6];
+    unsigned int b = p[7];
     unsigned int a2 = 127 - a;
     unsigned int b2 = 127 - b;
     if ((unsigned int)lbl_805581BC == 3) {
