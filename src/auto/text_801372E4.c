@@ -65,6 +65,8 @@ void fn_80137760(int a, char *b)
     fn_80135EEC(a, *(int *)(b + 8), 1);
 }
 
+void fn_8013776C(void* a, void* b) { fn_80135EEC(a, *(void**)((char*)b + 8), 2); }
+
 extern void fn_80135EEC(void*, int, int);
 void fn_80137778(void* a, int* b) {
     fn_80135EEC(a, b[2], 3);
