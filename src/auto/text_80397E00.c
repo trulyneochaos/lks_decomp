@@ -1239,6 +1239,20 @@ int fn_803A19D8(int *p)
     return count;
 }
 
+extern unsigned char __OSSystemCallVectorStart[];
+extern unsigned char __OSSystemCallVectorEnd[];
+extern void DCFlushRangeNoSync(void*, unsigned int);
+extern void ICInvalidateRange(void*, unsigned int);
+void __OSInitSystemCall(void)
+{
+    void* vector = (void*)0x80000c00;
+    memcpy(vector, __OSSystemCallVectorStart,
+        __OSSystemCallVectorEnd - __OSSystemCallVectorStart);
+    DCFlushRangeNoSync(vector, 0x100);
+    __sync();
+    ICInvalidateRange(vector, 0x100);
+}
+
 void OSInitThreadQueue(unsigned int* p)
 {
     p[1] = 0;
