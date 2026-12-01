@@ -54,7 +54,12 @@ int fn_800F0E60(char *self)
   self[0x202a5] = new_var;
 }
 
-void fn_800F0E70(int self) { *(unsigned char *)(self + 0x202a7) = 1; }
+volatile char fn_800F0E70(char *self)
+{
+  int new_var;
+  new_var = 1;
+  self[0x202a7] = new_var;
+}
 #pragma global_optimizer reset
 char *fn_800F0E80(char *p)
 {
