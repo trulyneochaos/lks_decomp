@@ -3026,6 +3026,13 @@ void fn_803EAE14(void)
     }
 }
 
+void fn_803EAE78(void)
+{
+    if (lbl_80558378 == 0) return;
+    if (lbl_80558378->f2 == 0) return;
+    lbl_80558378->f2();
+}
+
 void fn_803EAF94(const char* fmt) {
     if (lbl_80558380 == 0)
         fn_803EAED8(fmt);
