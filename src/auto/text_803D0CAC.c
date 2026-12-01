@@ -2435,25 +2435,18 @@ unsigned char fn_803E7A18(void)
     return buf[0];
 }
 
+#pragma global_optimizer off
 unsigned char fn_803E7A6C(void)
 {
     unsigned char buf[8];
     if (fn_803E70D0(buf, 0x11) == 0) {
         buf[0] = 1;
-    } else {
-        switch (buf[0]) {
-        case 0:
-        case 1:
-        case 2:
-            break;
-        default:
-            buf[0] = 1;
-            break;
-        }
+    } else if (buf[0] != 0 && buf[0] != 1 && buf[0] != 2) {
+        buf[0] = 1;
     }
     return buf[0];
 }
-
+#pragma global_optimizer reset
 unsigned int fn_803E7AD0(void)
 {
     unsigned int v;
