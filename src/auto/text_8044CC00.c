@@ -87,6 +87,7 @@ void fn_8044D7FC(char *a)
     *(int *)(lbl_805542EC + lbl_80554288[*(int *)(a + 0x18)] * 100) = 0;
 }
 
+#pragma dont_inline on
 void fn_8044D828(char *a, int b)
 {
     char *p = lbl_805542EC + lbl_80554288[*(int *)(a + 0x18)] * 100;
@@ -221,13 +222,12 @@ void fn_8044E860(char *self)
 #pragma optimize_for_size reset
 void fn_8044E908(char* p, unsigned char* s)
 {
-    unsigned char** cur = (unsigned char**)(p + 0x3fc);
-    **cur = s[0];
-    *cur = *cur + 1;
-    **cur = s[1];
-    *cur = *cur + 1;
-    **cur = s[2];
-    *cur = *cur + 1;
+    **(unsigned char**)(p + 0x3fc) = s[0];
+    *(unsigned char**)(p + 0x3fc) += 1;
+    **(unsigned char**)(p + 0x3fc) = s[1];
+    *(unsigned char**)(p + 0x3fc) += 1;
+    **(unsigned char**)(p + 0x3fc) = s[2];
+    *(unsigned char**)(p + 0x3fc) += 1;
     *(int*)(p + 0x400) += 1;
 }
 
@@ -280,6 +280,23 @@ void fn_8044F408(char *self)
     *(int *)(self + 0x28) = (v + *(short *)(q + 2)) << 16;
 }
 
+void fn_8044F470(char *self)
+{
+    char *o;
+    int r = fn_803C5908(lbl_80495ED8[0] * (*(float *)(self + 0x24) * fn_8044F2F8(self)));
+    *(short *)(*(char **)(self + 4) + 0x30) = 1;
+    o = *(char **)(self + 4);
+    *(short *)(o + 0xce) = r >> 16;
+    *(short *)(o + 0xd0) = r;
+    *(short *)(o + 0xd2) = 0;
+    *(short *)(o + 0xd4) = 0;
+    *(short *)(o + 0xd6) = 0;
+    *(short *)(o + 0xd8) = 0;
+    *(short *)(o + 0xda) = 0;
+    *(unsigned int *)(*(char **)(self + 4) + 0x1c) &= 0xfffdffff;
+    *(unsigned int *)(*(char **)(self + 4) + 0x1c) |= 0x10001;
+}
+
 void fn_8044F9D8(char *self)
 {
     char *base = *(char **)(self + 0x14);
@@ -301,25 +318,31 @@ void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
 #pragma dont_inline on
 void fn_8044FF78(char *a, char *b) {
     int mode = *(unsigned short *)(b + 8);
-    char *p = (char *)((int)(b + 0xe) + *(int *)(b + 4)) - 6;
+    char *q = b + 0xe;
+    char *p = (char *)(*(int *)(b + 4) + (int)q) - 6;
     *(unsigned short *)(a + 8) = *(unsigned short *)(b + 0xa);
     *(short *)(a + 0xa) = *(short *)(b + 0xc);
-    if (mode == 1) {
+    switch (mode) {
+    case 1:
         fn_8044FE5C(a, p, *(unsigned short *)(a + 8));
-    } else if (mode == 0) {
+        break;
+    case 0:
         *(unsigned short *)(a + 8) = 1;
         fn_8044FE5C(a, p, 1);
+        break;
     }
     *(unsigned int *)(a + 0xc) = *(unsigned short *)(a + 8);
 }
 void fn_804501B0(int *a, char *b, int c, int d, int e) {
     int l;
+    int z;
     fn_8044E6D8((char *)(a + 5), c, d, e);
-    a[1] = 0;
+    z = 0;
+    a[1] = z;
     fn_8044FF78((char *)a, b);
     l = OSDisableInterrupts();
-    if (lbl_80554E08[0] == 0) a[0] = 0;
-    else a[0] = (int)lbl_80554E08[0];
+    if (lbl_80554E08[0] != 0) a[0] = (int)lbl_80554E08[0];
+    else a[0] = z;
     lbl_80554E08[0] = a;
     OSRestoreInterrupts(l);
 }
@@ -333,8 +356,8 @@ void fn_80450240(int *self) {
         next = (int *)n[0];
         if (n != self) {
             int l = OSDisableInterrupts();
-            if (lbl_80554E08[0] == 0) n[0] = 0;
-            else n[0] = (int)lbl_80554E08[0];
+            if (lbl_80554E08[0] != 0) n[0] = (int)lbl_80554E08[0];
+            else n[0] = 0;
             lbl_80554E08[0] = n;
             OSRestoreInterrupts(l);
         }
@@ -393,8 +416,10 @@ extern float lbl_8055F8A0;
 extern void fn_803A6D94(float);
 void *fn_80451880(void *a, float x)
 {
-    fn_803A6D94(lbl_8055F8A0 * x);
-    return a;
+    float y = lbl_8055F8A0;
+    void *r = a;
+    fn_803A6D94(y * x);
+    return r;
 }
 
 void fn_804533FC(void *self, unsigned short value)
