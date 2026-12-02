@@ -57,6 +57,7 @@ extern void (*lbl_80495590[])(unsigned short*);
 extern unsigned char lbl_804955C4[];
 extern unsigned char lbl_805449F8[];
 extern unsigned char* lbl_805573F0;
+extern void fn_803FFB64(void*, void*);
 extern void fn_803EE6FC(void);
 extern void fn_803EEDFC(unsigned char*, unsigned char, unsigned short, unsigned char);
 extern void fn_803F6E70(int, void*, void*);
