@@ -5601,7 +5601,6 @@ int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char par
     fn_803FBEB8();
     return 1;
 }
-#pragma optimize_for_size reset
 
 int fn_803FDF14(void) {
     short *p = (short *)fn_803E85A8(2);
@@ -7726,6 +7725,7 @@ char *fn_80414494(unsigned int id)
 }
 
 #pragma optimize_for_size on
+#pragma dead_code off
 char *fn_80414524(void)
 {
     extern unsigned char lbl_80548920[];
@@ -7740,6 +7740,7 @@ char *fn_80414524(void)
     }
     return 0;
 }
+#pragma dead_code reset
 #pragma optimize_for_size reset
 void fn_80414598(unsigned char *self)
 {
