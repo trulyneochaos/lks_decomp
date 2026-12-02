@@ -7134,12 +7134,16 @@ void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
         entry = fn_8040B080(p, event[0]);
         if (entry) {
             flags = entry[0x69];
-            if (flags & 0x10) {
+            if (!(flags & 0x10)) {
+                goto done;
+            } else {
                 entry[0x69] = flags & ~0x10;
                 fn_8040FA3C(entry);
             }
         }
     }
+done:
+    return;
 }
 #pragma global_optimizer reset
 void fn_8040D918(void) { }
@@ -7411,6 +7415,21 @@ void fn_8040FA3C(unsigned char *entry)
     if (lbl_80548508[0x414] >= 4)
         fn_803EAF94(0x90003, lbl_804CDF3C);
     fn_803EB5D0((int)(entry + 0x70));
+}
+
+void fn_8040FB58(unsigned char *timer)
+{
+    int type = *(unsigned short *)(timer + 0x14);
+    if (type == 0xc)
+        goto other;
+    if (type >= 0xc)
+        return;
+    if (type < 0xb)
+        return;
+    fn_8040BD34(*(void **)(timer + 0x10), 5, 0);
+    return;
+other:
+    fn_8040C978(*(int *)(timer + 0x10), 5, 0);
 }
 
 char *fn_804102A4(char *p, unsigned int id)
