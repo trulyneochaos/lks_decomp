@@ -4238,6 +4238,23 @@ void fn_803F1928(void)
     }
 }
 
+void fn_803F201C(unsigned char *p)
+{
+    S80544C58Entry *e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
+    unsigned short id;
+    int i;
+    if (p[0] != 0) return;
+    id = (unsigned short)(p[1] + (p[2] << 8));
+    for (i = 0; i < 4; i++, e++) {
+        if (e->enabled && e->id == id) {
+            e->b118 = p[3];
+            e->w10a = (unsigned short)(p[4] + (p[5] << 8));
+            e->w10c = (unsigned short)(p[6] + (p[7] << 8));
+            return;
+        }
+    }
+}
+
 extern unsigned char fn_803FE114(unsigned short, int);
 extern void fn_803F4E8C(void*, int);
 void fn_803F22D4(unsigned short v)
@@ -4259,6 +4276,22 @@ unsigned short fn_803F23BC(void)
 unsigned char fn_803F2418(void)
 {
     return lbl_80544C58[0x27bf];
+}
+
+unsigned short fn_803F2428(void* key)
+{
+    int i;
+    unsigned char* p = lbl_80544C58 + 0x34;
+
+    for (i = 0; i < 4; i++, p += 0x11c) {
+        if (p[0x119] != 0 && fn_803CA3CC(p + 8, key, 6) == 0)
+            goto found;
+    }
+    p = 0;
+found:
+    if (p == 0)
+        return 0xffff;
+    return *(unsigned short*)p;
 }
 
 int fn_803F337C(void* key)
@@ -4546,6 +4579,13 @@ void fn_803F5034(unsigned char* p) {
         buf[1] = p[0];
         *(unsigned short*)(buf + 2) = p[1] + p[2] * 0x100;
         cb(buf);
+    }
+}
+
+void fn_803F5228(void) {
+    void (*cb)(void) = *(void (**)(void))(lbl_80544C58 + 0x568);
+    if (cb != 0) {
+        cb();
     }
 }
 
