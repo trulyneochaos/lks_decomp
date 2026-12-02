@@ -3319,6 +3319,13 @@ void fn_803EBA7C(unsigned char idx, int value)
     ((int*)lbl_805447B8)[idx] = value;
 }
 
+#pragma dont_inline on
+void* fn_803EBA90(void* a)
+{
+    fn_803E8844(lbl_805447B8[0x7d], lbl_80557410[2], (int)a);
+}
+#pragma dont_inline reset
+
 void fn_803EBAAC(int a, int b, int c)
 {
     fn_803EBC50(lbl_805447B8 + 0x68, a, b, c);
