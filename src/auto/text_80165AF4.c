@@ -21,5 +21,20 @@ public:
 extern "C" void *fn_80163E9C(void *);
 extern "C" void OSReport(const char *, ...);
 extern const char lbl_80468528[];
-extern const char lbl_80555BA4[];
+extern char lbl_80555BA4[8];
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void *fn_80165AF4(char *self, const char *name)
+{
+    LayoutResourceLink *link = (LayoutResourceLink *)fn_80163E9C(*(void **)(self + 0x10));
+    void *resource = link->v3C(name, 1);
+    if (resource == 0) {
+        OSReport(lbl_80468528 + 0x227, lbl_80468528 + 0x2D, 0x36B, lbl_80555BA4,
+                 name, *(int *)(self + 0x14), *(const char **)(self + 0xA8));
+    }
+    return resource;
+}
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
