@@ -279,7 +279,7 @@ typedef struct {
 } CbTable;
 extern CbTable* lbl_80558378;
 extern void* lbl_8055837C;
-extern void fn_8042690C(void);
+extern int fn_8042690C(void);
 extern void fn_803E8844(int, int, int);
 extern void fn_803EBC50(void*, int, int, int);
 extern int fn_803EA1F0(void);
@@ -7430,19 +7430,24 @@ void fn_8040E0F4(unsigned char *self, unsigned int channel)
     }
 }
 
-void fn_8040E268(unsigned char *self, unsigned int channel)
+void fn_8040E268(unsigned char *self, unsigned char channel)
 {
     extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
-    unsigned char flag;
+    int flag;
+    int mode = self[0x6d];
     unsigned int header;
     unsigned char *packet;
-    flag = self[0x6d] != 0 ? 1 : 0;
+    if (mode == 0)
+        flag = 0;
+    else
+        flag = 1;
     header = (flag & 0x7f) << 1;
     packet = fn_803E85A8(2);
     if (packet != 0) {
         unsigned char *payload = packet + 0x11;
+        unsigned int control = (header | 1) | ((unsigned int)channel << 2);
         *(unsigned short *)(packet + 4) = 9;
-        payload[0] = (header | 1) | ((channel & 0xff) << 2);
+        payload[0] = control;
         payload[1] = 0x53;
         payload[2] = 1;
         payload[3] = fn_8040F68C(3, payload);
