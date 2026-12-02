@@ -3344,9 +3344,9 @@ void fn_803ECBF4(void* src) {
 }
 
 void fn_803ECC3C(void* src) {
-    void** p = (void**)(lbl_80544878 + 0x74);
-    *p = fn_803E8408(0x18);
-    memcpy(*p, src, 0x18);
+    void* r = fn_803E8408(0x18);
+    *(void**)(lbl_80544878 + 0x74) = r;
+    memcpy(r, src, 0x18);
 }
 
 void fn_803ECC84(void) {
