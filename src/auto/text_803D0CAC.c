@@ -8944,22 +8944,27 @@ int fn_8042D50C(unsigned char* p)
     return r;
 }
 
-int fn_8042D564(unsigned char* p, int a2, int* out)
+int fn_8042D564(unsigned char *p, int a2, int *out)
 {
-    extern int fn_8042D0BC(void);
-    int idx = fn_8042D0BC();
-    unsigned char* tbl = (unsigned char*)*(unsigned int*)(p + 4);
-    int r;
-    if (idx < 0 || (*(unsigned int*)(tbl + idx * 0xc) & 0xff000000) == 0) {
-        r = 0;
-    } else {
-        out[1] = idx;
-        out[0] = (int)p;
-        out[2] = idx + 1;
-        out[3] = *(int*)(tbl + idx * 0xc + 8);
-        r = 1;
-    }
-    return r;
+  long new_var;
+  extern int fn_8042D0BC(void);
+  int idx = fn_8042D0BC();
+  unsigned char *tbl = (unsigned char *) (*((unsigned int *) (p + 4)));
+  int r;
+  if ((idx < 0) || (((*((unsigned int *) (tbl + (idx * 0xc)))) & 0xff000000) == 0))
+  {
+    r = 0;
+  }
+  else
+  {
+    out[1] = idx;
+    out[0] = (int) p;
+    out[2] = idx + 1;
+    new_var = 0xc;
+    out[3] = *((int *) ((tbl + (idx * new_var)) + 8));
+    r = 1;
+  }
+  return r;
 }
 
 int fn_8042D5E0(int* p, int* out)
@@ -8970,8 +8975,7 @@ int fn_8042D5E0(int* p, int* out)
     unsigned int* entry = (unsigned int*)((char*)tbl + idx * 0xc);
     char* s;
     while (1) {
-        if (idx <= (unsigned int)p[1]) return 0;
-        if ((unsigned int)p[3] <= idx) return 0;
+        if (idx <= (unsigned int)p[1] || (unsigned int)p[3] <= idx) return 0;
         out[0] = (int)base;
         out[1] = (int)idx;
         out[2] = (*entry & 0xff000000) != 0;
@@ -9051,6 +9055,29 @@ void *fn_804310C8(void *p, int f)
     if (p != 0 && f > 0)
         __dl__FPv(p);
     return p;
+}
+
+void fn_80431108(char* self)
+{
+    int flag = 0;
+    char* list;
+    char* node;
+    char* end;
+    void* obj;
+    if (*(int*)(self + 0x14) == 1) {
+        (*(void (**)(char*))(*(int*)self + 0xc))(self);
+        *(float*)(*(int*)(self + 0x24) + 0x10) = *(float*)(self + 0xc);
+        flag = 1;
+    }
+    list = *(char**)(self + 0x20);
+    node = *(char**)(list + 0x10);
+    end = list + 0x10;
+    while (node != end) {
+        obj = *(void**)(node + 8);
+        (*(void (**)(void*, void*, int, int))(*(int*)obj + 0x58))(obj,
+            *(void**)(self + 0x24), flag, 0);
+        node = *(char**)(node);
+    }
 }
 
 int fn_80431584(void)
@@ -9687,6 +9714,34 @@ void fn_804383AC(int a)
     fn = *(void (**)(void))((unsigned char *)*(void **)lbl_805541B0 + 0x20c);
     if (fn != 0)
         fn();
+}
+
+int fn_8043C61C(unsigned char *p, const char *record)
+{
+    int count = *(int *)(p + 0xc);
+    const char *key = record + 0xb4;
+    int result = -1;
+    const char **name = lbl_804D2308;
+    int i = 0;
+    while (i < count) {
+        if (strcmp(key, *name) == 0) {
+            result = i;
+            break;
+        }
+        name++;
+        i++;
+    }
+    name = lbl_804D2C08;
+    i = 0;
+    do {
+        if (strcmp(key, *name) == 0) {
+            result = i + count;
+            break;
+        }
+        i++;
+        name++;
+    } while (i < 10);
+    return result;
 }
 
 int fn_8043C6CC(void* self)
