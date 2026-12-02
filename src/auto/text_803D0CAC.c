@@ -5235,6 +5235,7 @@ int fn_803F893C(unsigned int* s)
     return 1;
 }
 
+#pragma optimize_for_size on
 int fn_803F89B4(unsigned int v) {
     unsigned char *p = lbl_80544C58;
     int i;
