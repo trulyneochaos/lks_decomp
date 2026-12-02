@@ -4053,6 +4053,12 @@ void fn_80434398(void)
 {
 }
 
+extern void fn_8044CEA0(void (*callback)(void));
+void fn_8043469C(void (*cb)(void))
+{
+    fn_8044CEA0(cb);
+}
+
 int fn_804346A0(int value)
 {
     return fn_803DF150(lbl_804D226C, value);
