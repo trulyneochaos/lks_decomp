@@ -4960,7 +4960,7 @@ void fn_803F6E14(void)
     fn_803F38C0();
 }
 
-void fn_803F6E70(int flags, void *idxp, void *cbp) {
+void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
     unsigned char *idx = idxp;
     int i;
     unsigned char *p;
