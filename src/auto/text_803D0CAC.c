@@ -9014,10 +9014,7 @@ int fn_804309D4(void)
     lbl_80553FE0[0] = 0xE0000000;
     lbl_80553FE0[1] = 0xE0002A00;
     lbl_80553FE0[2] = 0xE0003480;
-    __mtspr(914, 0x00040004);
-    __mtspr(915, 0x00050005);
-    __mtspr(916, 0x00060006);
-    __mtspr(917, 0x00070007);
+    asm_mtspr_stub();
     lbl_80558460 = 1;
     return 1;
 }
@@ -9862,6 +9859,7 @@ void fn_8043CDE4(unsigned char* p)
     *(unsigned short*)(p + 0x1c) = 0;
 }
 
+#pragma global_optimizer reset
 int *fn_8043CE1C(int *self, int flag) {
     if (self != 0) {
         self[0] = (int)lbl_804D2F50;
@@ -9907,14 +9905,16 @@ void *fn_8043D68C(unsigned char *p, unsigned int key)
 
 void *fn_8043D8E4(int *self)
 {
+    int *node;
     fn_80444378(self);
-    *(volatile int *)(self + 10) = 0;
-    *(volatile int *)(self + 11) = 0;
+    node = self + 10;
+    *(volatile int *)(node) = 0;
+    *(volatile int *)(node + 1) = 0;
     self[0] = (int)lbl_804D2FD8;
     self[8] = 0;
     self[9] = 0;
-    self[10] = (int)(self + 10);
-    self[11] = (int)(self + 10);
+    node[0] = (int)node;
+    node[1] = (int)node;
     return self;
 }
 
