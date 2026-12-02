@@ -7757,6 +7757,23 @@ void fn_804135A4(unsigned char *self, unsigned short status)
     }
 }
 
+void fn_80413640(int id)
+{
+    unsigned char *self = (unsigned char *)fn_80414494(id);
+    void (*callback)(unsigned short);
+    if (self == 0) {
+        if (lbl_80548920[0x4630] >= 2)
+            ((void (*)(int, char *, int))fn_803EAFAC)(0xa0001, lbl_804CE498, id);
+    } else {
+        if (lbl_80548920[0x4630] >= 4)
+            ((void (*)(int, char *, int))fn_803EAFAC)(0xa0003, lbl_804CE4C8, id);
+        callback = *(void (**)(unsigned short))(self + 0x414);
+        if (callback)
+            callback(*(unsigned short *)(self + 0x472));
+        fn_80414598(self);
+    }
+}
+
 char *fn_80414494(unsigned int id)
 {
     extern unsigned char lbl_80548920[];
