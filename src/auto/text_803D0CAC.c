@@ -3779,11 +3779,11 @@ void fn_803EDB2C(unsigned char* self) {
 
 void fn_803EDFBC(unsigned char* self)
 {
-    unsigned char v = *(unsigned short*)(self + 6);
-    lbl_805448F4[0x101] = v;
-    if (v != 0) {
-        fn_80404360((int)&lbl_8055F748, 0xffff);
-        fn_80404298(0, 0xffff, 1);
+    unsigned short s = *(unsigned short*)(self + 6);
+    lbl_805448F4[0x101] = s;
+    if ((s & 0xff) != 0) {
+        fn_80404360((int)&lbl_8055F748, (unsigned short)0xffff);
+        fn_80404298(0, (unsigned short)0xffff, 1);
     } else {
         fn_80404360((int)&lbl_8055F748, 2);
         fn_80404298(0, 2, 1);
@@ -3887,16 +3887,16 @@ void fn_803EE2E8(void)
 
 void fn_803EE320(unsigned char* a, int b, unsigned int c, void* d)
 {
-    unsigned short* h = (unsigned short*)fn_803E8408(0x20);
-    if (h != 0) {
-        *h = 0x107;
-        fn_803EB5E4((unsigned char*)(h + 4), a);
-        ((unsigned char*)h)[0xe] = b;
+    unsigned char* p = (unsigned char*)fn_803E8408(0x20);
+    if (p != 0) {
+        *(unsigned short*)p = 0x107;
+        fn_803EB5E4(p + 8, a);
+        p[0xe] = b;
         if (b != 0) {
-            ((unsigned char*)h)[0xf] = c;
-            memcpy(h + 8, d, c);
+            p[0xf] = c;
+            memcpy(p + 0x10, d, c);
         }
-        fn_803EBA90(h);
+        fn_803EBA90(p);
     }
 }
 
