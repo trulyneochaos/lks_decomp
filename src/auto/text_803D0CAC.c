@@ -4000,6 +4000,22 @@ void fn_803F00E4(int a) {
     (*(void (**)(int, int))(lbl_80544A28 + 0x224))(10, a);
 }
 
+void fn_803F09B8(unsigned short a, int b)
+{
+    unsigned char* p = (unsigned char*)fn_803E8408(0x14);
+    if (p != 0) {
+        memset(p, 0, 0x14);
+        *(unsigned short*)p = 0x1708;
+        *(unsigned short*)(p + 6) = a;
+        p[8] = 10;
+        *(unsigned short*)(p + 0xc) = 0;
+        p[9] = 2;
+        *(int*)(p + 0x10) = b;
+        p[0xa] = 0;
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803F5378(void)
 {
 }
