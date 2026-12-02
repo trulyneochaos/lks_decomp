@@ -3360,6 +3360,9 @@ void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
 }
 
+#pragma push
+#pragma optimize_for_size off
+#pragma use_lmw_stmw off
 void fn_803EBB50(void* p, int a, unsigned char b)
 {
     fn_803E9614((unsigned int*)p);
@@ -3672,8 +3675,8 @@ int fn_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d)
     buf[0x25] = 0;
     memcpy(buf + 0xff, d, 0x10);
     buf[0xfe] = 1;
-    buf[0x10f] = 1;
     cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
+    buf[0x10f] = 1;
     if (cb) cb(3, buf);
     return 1;
 }
