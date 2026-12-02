@@ -8498,14 +8498,15 @@ int fn_8042690C(void)
     extern unsigned char lbl_80550740[];
     extern const char lbl_804D0D88[];
     extern void fn_8042939C(const char *, ...);
+    int level;
+    int result;
     unsigned char *p;
-    int result, level;
     fn_8042939C(lbl_804D0D88);
-    level = OSDisableInterrupts();
-    result = 0;
     p = lbl_80550740;
+    result = 0;
+    level = OSDisableInterrupts();
     if ((int)p[0x708] == 3) {
-        if ((signed char)p[0x6e8]) {
+        if (*(signed char *)(p + 0x6e8)) {
             if (p[0xc] == 3)
                 fn_803EE2E8();
             p[0x6e8] = 0;
@@ -8688,6 +8689,32 @@ void fn_80429660(int idx, float a, float b)
     *(float*)(p + 0x9c) = a;
     *(float*)(p + 0xa0) = b;
 }
+
+void fn_804299E4(unsigned char *self, float *value, float target)
+{
+    float current = *value;
+    float delta = target - current;
+    float limit, factor;
+    if (*(int *)(self + 0x534) == 0) {
+        factor = delta < 0.0f ? -delta : delta;
+        limit = *(float *)(self + 0x9c);
+        if (factor >= limit) {
+            factor = 1.0f;
+        } else {
+            factor /= limit;
+            factor *= factor;
+            factor *= factor;
+        }
+        *value += factor * *(float *)(self + 0xa0) * delta;
+    } else {
+        limit = *(float *)(self + 0x9c);
+        if (delta < -limit)
+            *value = current + *(float *)(self + 0xa0) * (delta + limit);
+        else if (delta > limit)
+            *value = current + *(float *)(self + 0xa0) * (delta - limit);
+    }
+}
+#pragma fp_contract reset
 
 void fn_8042C398(int param_1)
 {
