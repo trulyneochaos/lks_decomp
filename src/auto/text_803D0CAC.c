@@ -5967,6 +5967,20 @@ void fn_803FF9F4(unsigned char *p, unsigned int value, unsigned int second)
     fn_803FBEB8();
 }
 
+void fn_803FFA38(unsigned char *p, unsigned int a, unsigned int b)
+{
+    *(unsigned short *)(p + 2) = 7;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0x1e;
+    p[9] = 0xc;
+    p[10] = 4;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = b >> 8;
+    fn_803FBEB8();
+}
+
 #pragma optimize_for_size on
 int fn_803FFAF0(int value)
 {
@@ -6010,6 +6024,27 @@ void fn_803FFBA8(unsigned char *p, unsigned int a, unsigned int b)
     p[13] = b;
     p[14] = (b >> 8) & 0xff;
     fn_803FBEB8();
+}
+
+int fn_803FFBEC(int a, int b, int c, unsigned int e)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (!p)
+        return 0;
+    ((short *)p)[1] = 10;
+    ((short *)p)[2] = 0;
+    p[8] = 0x33;
+    p[9] = 0xc;
+    p[10] = 7;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = c;
+    p[15] = c >> 8;
+    p[16] = e;
+    p[17] = (e >> 8) & 0xff;
+    fn_803FBEB8();
+    return 1;
 }
 
 #pragma schedule on
