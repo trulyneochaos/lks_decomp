@@ -7034,6 +7034,25 @@ void fn_8040BD18(unsigned int v, int i)
     ((unsigned int*)(lbl_80548508 + 0x3c))[i - 0x40] = v;
 }
 
+void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
+{
+    unsigned char *entry;
+    unsigned char flags;
+    if (status) {
+        fn_8040A604(p, event[0], event[9]);
+        fn_8040E7C0(p, event[0], 0, event[9]);
+    } else {
+        entry = fn_8040B080(p, event[0]);
+        if (entry) {
+            flags = entry[0x69];
+            if (flags & 0x10) {
+                entry[0x69] = flags & ~0x10;
+                fn_8040FA3C(entry);
+            }
+        }
+    }
+}
+
 void fn_8040D918(void) { }
 
 void fn_8040D91C(int a, void* b)
@@ -7052,6 +7071,27 @@ void fn_8040D9EC(unsigned char *p, int mode)
         else
             fn_8040AA6C(p, 0, 0);
     }
+}
+
+void fn_8040DA74(unsigned char *out, unsigned char *in)
+{
+    unsigned short *flags = (unsigned short *)(in + 0x12);
+    if (*flags & 0x1)
+        out[0] = in[10];
+    if (*flags & 0x2)
+        out[1] = in[11];
+    if (*flags & 0x4)
+        out[2] = in[12];
+    if (*flags & 0x8)
+        out[3] = in[13];
+    if (*flags & 0x10)
+        out[4] = in[14];
+    if (*flags & 0x3f00)
+        out[5] = in[15];
+    if (*flags & 0x20)
+        out[7] = in[16];
+    if (*flags & 0x40)
+        out[8] = in[17];
 }
 
 void fn_8040DB18(void *self, unsigned short value)
@@ -7098,6 +7138,19 @@ void fn_8040DDE0(char *self, int a, int b, int c)
         fn_8040E870(self, a, 0, b, c);
 }
 
+void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
+{
+    unsigned char *p = fn_8040B080(self, index);
+    if (p[2] != 2)
+        return;
+    if (p[0x68] != 4)
+        return;
+    p[0x64] |= 1;
+    p[0x69] |= 8;
+    fn_8040E6A0(self, index, 1, mode);
+    fn_8040F9BC(p, 0x3c);
+}
+
 extern unsigned char *fn_8040B080(unsigned char *, unsigned int);
 extern void fn_8040C978(int, int, int);
 void fn_8040DFE0(unsigned char *p, unsigned int index)
@@ -7124,7 +7177,7 @@ char *fn_804102A4(char *p, unsigned int id)
 extern unsigned char lbl_80548920[];
 unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
 
-#pragma optimize_for_size on
+#pragma global_optimizer off
 void fn_80411BBC(unsigned char *p)
 {
     extern void fn_80412120(void *, int, int);
@@ -7138,7 +7191,7 @@ void fn_80411BBC(unsigned char *p)
         fn_80411A8C(p, status, 0);
     }
 }
-#pragma optimize_for_size reset
+#pragma global_optimizer reset
 int fn_80415720(void)
 {
     return 0x0;
