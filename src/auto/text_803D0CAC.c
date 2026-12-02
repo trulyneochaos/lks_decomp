@@ -6166,6 +6166,20 @@ void fn_8040100C(void)
     lbl_80547918[0x401] = 0;
 }
 
+extern unsigned int fn_80401874(void);
+unsigned int fn_80401050(int callback)
+{
+    unsigned char *base = lbl_80547918;
+    unsigned int status;
+    if (base[0x400]) return 2;
+    if (!callback) return 5;
+    status = fn_80401874();
+    if ((unsigned char)status) return status;
+    *(int *)(base + 0x340) = callback;
+    base[0x400] = 1;
+    return 0;
+}
+
 #pragma scheduling reset
 
 extern void fn_80403A50(int);
