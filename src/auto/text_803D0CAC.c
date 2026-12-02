@@ -4092,6 +4092,15 @@ void fn_803F07E0(unsigned char a, int b) {
     }
 }
 
+void fn_803F0868(void)
+{
+    unsigned short* p = (unsigned short*)fn_803E8408(8);
+    if (p != 0) {
+        *p = 0x170d;
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803F09B8(unsigned short a, int b)
 {
     unsigned char* p = (unsigned char*)fn_803E8408(0x14);
