@@ -7085,6 +7085,44 @@ void fn_8040BD18(unsigned int v, int i)
     ((unsigned int*)(lbl_80548508 + 0x3c))[i - 0x40] = v;
 }
 
+extern int lbl_80558400;
+extern unsigned char lbl_80550740[];
+extern char lbl_804D108C[];
+extern int fn_8040F710(int, int);
+extern void fn_80403D14(int, int, int, int, int);
+extern void fn_8040BD34(void*, int, unsigned short*);
+extern void fn_8040BD78(void*, int, unsigned short*);
+extern void fn_8040BF8C(void*, int, unsigned short*);
+extern void fn_8040C148(void*, int, unsigned short*);
+extern void fn_8040C270(void*, int, unsigned short*);
+extern void fn_8040C3E4(void*, int, unsigned short*);
+extern void fn_8040C504(void*, int, unsigned short*);
+extern void fn_8040C61C(void*, int, unsigned short*);
+extern unsigned char lbl_804CDAE8[];
+extern void fn_8040CA08(void);
+extern void fn_8040CB7C(void);
+extern void fn_8040CED4(void);
+extern void fn_8040CD18(void);
+extern void fn_8040D024(void);
+extern void fn_8040D210(void);
+void fn_8040C978(int self, int event, int data)
+{
+    if (self == 0) {
+        if (lbl_80548508[0x414] >= 2) {
+            ((void (*)(int, void*, int))fn_803EAFAC)(0x90001, lbl_804CDAE8, event);
+        }
+        return;
+    }
+    switch (*(unsigned char*)(self + 0x68)) {
+    case 0: fn_8040CA08(); return;
+    case 1: fn_8040CB7C(); return;
+    case 2: fn_8040CED4(); return;
+    case 3: fn_8040CD18(); return;
+    case 4: fn_8040D024(); return;
+    case 5: fn_8040D210(); return;
+    }
+}
+
 void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
 {
     unsigned char *entry;
@@ -7096,15 +7134,14 @@ void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
         entry = fn_8040B080(p, event[0]);
         if (entry) {
             flags = entry[0x69];
-            if (flags & 0x10) goto cleared;
-            return;
-        cleared:
-            entry[0x69] = flags & ~0x10;
-            fn_8040FA3C(entry);
+            if (flags & 0x10) {
+                entry[0x69] = flags & ~0x10;
+                fn_8040FA3C(entry);
+            }
         }
     }
 }
-
+#pragma global_optimizer reset
 void fn_8040D918(void) { }
 
 void fn_8040D91C(int a, void* b)
@@ -7360,6 +7397,13 @@ void fn_8040F8F0(void *self, int arg)
         ((void (*)(int, char *, int))fn_803EAFAC)(0x90003, lbl_804CDEF8, arg);
     *(void **)((unsigned char *)self + 0x10) = self;
     fn_803EB560(self, 0xb, arg);
+}
+
+void fn_8040F964(int self)
+{
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, char *))fn_803EAF94)(0x90003, lbl_804CDEE8);
+    fn_803EB5D0(self);
 }
 
 extern const char lbl_804CDF18[];
