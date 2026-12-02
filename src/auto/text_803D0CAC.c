@@ -6000,11 +6000,15 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
 {
     unsigned char* p = fn_803E85A8(2);
     if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x12;
-    p[9] = 0xc;
-    p[10] = 7;
+    {
+        unsigned short len = 10, off = 0;
+        unsigned char cmd = 0x12, grp = 0xc, sz = 7;
+        *(unsigned short*)(p + 2) = len;
+        *(unsigned short*)(p + 4) = off;
+        p[8] = cmd;
+        p[9] = grp;
+        p[10] = sz;
+    }
     p[0xb] = k[5];
     p[0xc] = k[4];
     p[0xd] = k[3];
@@ -7196,12 +7200,8 @@ void fn_8040DDE0(char *self, int a, int b, int c)
 void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
 {
     unsigned char *p = fn_8040B080(self, index);
-    if (p[2] != 2)
+    if (!(p[2] == 2 && p[0x68] == 4))
         return;
-    if (p[0x68] == 4)
-        goto start;
-    return;
-start:
     p[0x64] |= 1;
     p[0x69] |= 8;
     fn_8040E6A0(self, index, 1, mode);
