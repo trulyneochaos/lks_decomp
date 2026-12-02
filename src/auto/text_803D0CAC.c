@@ -3599,6 +3599,10 @@ int fn_80431584(void)
     return 0x1;
 }
 
+void fn_80431598(void)
+{
+}
+
 void fn_804315BC(void)
 {
 }
