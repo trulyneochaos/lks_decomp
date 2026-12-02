@@ -3594,6 +3594,20 @@ void fn_803ED0D8(unsigned char* self) {
     }
 }
 
+#pragma push
+#pragma optimize_for_size off
+void fn_803ED164(unsigned char* a) {
+    short* p;
+    fn_803EBACC((int)(lbl_80544878 + 0x58));
+    p = fn_803E8408(0x110);
+    if (p != 0) {
+        fn_803EB5E4((unsigned char*)(p + 4), *(unsigned char**)(lbl_80544878 + 4) + 2);
+        fn_803CE4F0(p + 7, a + 4, 0x20);
+        *p = 0x204;
+        fn_803EBA90(p);
+    }
+}
+
 extern void fn_803CE4F0(void*, const void*, int);
 void fn_803ED1F0(unsigned char* a) {
     short* p;
@@ -3681,6 +3695,16 @@ void fn_803ED684(unsigned char* self) {
         return;
     }
     fn_803EBACC((int)(lbl_805448F4 + 0x54));
+}
+
+void fn_803ED7B4(unsigned char* a, int b, int c, unsigned char d) {
+    unsigned char* p = (unsigned char*)fn_803E8408(0x12);
+    if (p != 0) {
+        fn_803EB5E4(p + 0xb, a);
+        p[0xa] = d;
+        *(unsigned short*)p = 0x105;
+        fn_803EBA90(p);
+    }
 }
 
 void fn_803EE05C(void)
