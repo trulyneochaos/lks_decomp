@@ -6525,6 +6525,7 @@ void fn_8040668C(unsigned short v)
     *(unsigned short*)(lbl_80547D20 + 4) = v;
 }
 
+#pragma optimize_for_size on
 int fn_80406870(void)
 {
     unsigned char *entry = *(unsigned char **)(lbl_80547D20 + 0x7bc);
@@ -6540,7 +6541,7 @@ int fn_80406870(void)
         return result;
     }
 }
-
+#pragma optimize_for_size reset
 void fn_804068DC(void *id, unsigned char value)
 {
     extern char *fn_80407CEC(void *);
@@ -6660,6 +6661,7 @@ void *fn_804091C8(int owner, void *arg)
 }
 
 #pragma optimize_for_size on
+#pragma global_optimizer off
 unsigned char *fn_80409224(unsigned short value)
 {
     unsigned char *entry = lbl_80547D20 + 0x650;
@@ -6674,6 +6676,7 @@ unsigned char *fn_80409224(unsigned short value)
     return 0;
 }
 #pragma optimize_for_size reset
+#pragma global_optimizer reset
 
 void fn_80409270(unsigned char* p)
 {
@@ -7281,6 +7284,13 @@ void fn_8043384C(void)
 {
     void *context = ((void *(*)(void))fn_80399C38)();
     fn_8041A920(context, 1, fn_8043387C);
+}
+
+extern void fn_8043398C(void);
+void fn_8043395C(void)
+{
+    void *context = ((void *(*)(void))fn_80399C38)();
+    fn_8041A920(context, 4, fn_8043398C);
 }
 
 int fn_80433B94(unsigned char* base, int i)
