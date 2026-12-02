@@ -3341,10 +3341,12 @@ void fn_803EB560(void* p, short a, int b) {
     fn_803E96B4(lbl_80544730 + 0x40, p);
 }
 #pragma pop
+#pragma dont_inline on
 void fn_803EB5D0(int value)
 {
     fn_803E97A0(lbl_80544730 + 0x40, value);
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
