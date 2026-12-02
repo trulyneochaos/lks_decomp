@@ -1,8 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma use_lmw_stmw on
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 class Obj80140534 {
 public:
     virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
