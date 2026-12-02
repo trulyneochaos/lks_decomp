@@ -4444,20 +4444,21 @@ void fn_803F4184(unsigned char* p)
 }
 
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_803F47F4(unsigned char* self)
 {
-    unsigned char* g = lbl_80544C58;
-    void (*cb)(void*) = *(void (**)(void*))(g + 0x5a8);
-    fn_803EB5D0((int)(g + 0x590));
-    *(int*)(g + 0x5a8) = 0;
+    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
+    fn_803EB5D0((int)(lbl_80544C58 + 0x590));
+    *(void**)(lbl_80544C58 + 0x5a8) = 0;
     if (cb != 0) {
-        if (*self == 0) {
+        if (self[0] == 0) {
             cb(self + 1);
         } else {
             cb(0);
         }
     }
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 int fn_803F4880(void (*cb)(void*))
 {
@@ -4558,6 +4559,19 @@ void fn_803F4BAC(void* a, void* b)
     if (cb) cb(b, a);
 }
 
+int fn_803F4C44(int n)
+{
+    void* r;
+    if (lbl_80544C58[0x27c0] >= 4) {
+        ((void (*)(int, void*, int))fn_803EAFAC)(0xd0003, lbl_804CA258, n);
+    }
+    *(short*)(lbl_80544C58 + 0x64c) = (n * 0x271) / 1000;
+    r = fn_803E85A8(2);
+    if (r == 0) return 3;
+    fn_803FF98C(r, n);
+    return 0;
+}
+
 void fn_803F4FD8(unsigned char* p) {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x570);
     unsigned char buf[4];
@@ -4582,10 +4596,10 @@ void fn_803F5034(unsigned char* p) {
     }
 }
 
-void fn_803F5228(void) {
-    void (*cb)(void) = *(void (**)(void))(lbl_80544C58 + 0x568);
+void fn_803F5228(void* a) {
+    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x568);
     if (cb != 0) {
-        cb();
+        cb(a);
     }
 }
 
