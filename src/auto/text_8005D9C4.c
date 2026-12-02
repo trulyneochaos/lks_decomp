@@ -5,7 +5,9 @@ extern void fn_803A3254(long long);
 #pragma use_lmw_stmw on
 void fn_8005D9C4(int *p)
 {
-    do {
-        fn_803A3254((long long)((unsigned long long)(*(unsigned int *)0x800000F8 / 4 / 125000) * 10) / 8);
-    } while (*p != -1);
+    while (*p != -1) {
+        unsigned int t = *(unsigned int *)0x800000F8 / 4 / 125000;
+        long long ms = t;
+        fn_803A3254(ms * 10 / 8);
+    }
 }
