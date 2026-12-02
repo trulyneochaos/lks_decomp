@@ -6044,6 +6044,20 @@ void fn_803FFA38(unsigned char *p, unsigned int a, unsigned int b)
     fn_803FBEB8();
 }
 
+int fn_803FFA7C(unsigned char c)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short *)(p + 2) = 4;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0x20;
+    p[9] = 0xc;
+    p[10] = 1;
+    p[0xb] = c;
+    fn_803FBEB8();
+    return 1;
+}
+
 #pragma optimize_for_size on
 int fn_803FFAF0(int value)
 {
@@ -6385,6 +6399,20 @@ void fn_80403888(void)
     fn_80403A50(0x13);
 }
 
+extern void fn_80409270(unsigned char *);
+void fn_80403A50(int handle)
+{
+    unsigned char *p;
+    if (lbl_80547D20[0] >= 3)
+        ((void (*)(int, const char *, int))fn_803EAFAC)(0x80002, lbl_804CBD00, handle);
+    p = fn_80409280(handle);
+    if (p) {
+        fn_80409270(p);
+    } else if (lbl_80547D20[0] >= 2) {
+        ((void (*)(int, const char *, int))fn_803EAFAC)(0x80001, lbl_804CBD34, handle);
+    }
+}
+
 extern unsigned char lbl_804CC054[], lbl_804CC078[];
 extern void *fn_804091C8(int, void *);
 extern void fn_80404480(void *, int, void *);
@@ -6453,6 +6481,30 @@ void fn_80404480(void *entry, int event, void *data)
     case 7: fn_80405478(entry, event, data); return;
     case 8: fn_8040565C(entry, event, data); return;
     }
+}
+
+int fn_80405D9C(unsigned short id, int reason)
+{
+    int result = 1;
+    unsigned char arg = reason;
+    char *entry = fn_80407D74(id);
+    if (!entry) {
+        result = 0;
+    } else {
+        char *node;
+        char *next;
+        if (lbl_80544C58[0x27bf] != 0xe)
+            lbl_80544C58[0x27bf] = arg;
+        for (node = *(char **)(entry + 8); node; node = next) {
+            next = *(char **)(node + 8);
+            fn_80404480(node, 3, &arg);
+        }
+        fn_803F8480(entry + 0x2a);
+        fn_80407BEC(entry);
+    }
+    if (fn_80409864(1))
+        fn_8040967C();
+    return result;
 }
 
 void fn_8040668C(unsigned short v)
