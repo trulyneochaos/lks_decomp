@@ -8,6 +8,7 @@ extern unsigned char lbl_804C9738[];
 extern unsigned char lbl_80544C58[];
 extern unsigned char lbl_80557438[];
 extern int fn_803CA3CC(void*, void*, int);
+extern char lbl_804CA8A8[];
 extern void fn_803FF2F0(void);
 extern void fn_803FFE0C(void);
 extern void fn_803FF84C(void*, void*);
@@ -5148,11 +5149,11 @@ int fn_803F8854(void) {
     int n = 0;
     int a = *(unsigned short*)(b + 0x185c);
     int c;
-    if (a < 7) { if (a < 2) { } else n = 1; }
+    if (a < 7) { if (a >= 2) goto l1; goto s1; l1: n = 1; } s1:
     c = *(unsigned short*)(b + 0x1890);
-    if (c < 7) { if (c < 2) { } else n++; }
+    if (c < 7) { if (c >= 2) goto l2; goto s2; l2: n++; } s2:
     c = *(unsigned short*)(b + 0x18c4);
-    if (c < 7) { if (c < 2) { } else n++; }
+    if (c < 7) { if (c >= 2) n++; }
     return n;
 }
 #pragma global_optimizer reset
@@ -5268,6 +5269,15 @@ int fn_803FA9FC(unsigned int id, int arg)
         return 1;
     p[0x7f] = old;
     return 3;
+}
+
+void fn_803FAED0(void) {
+    if (lbl_80544C58[0x27c0] >= 4) {
+        ((void (*)(int, void*))fn_803EAF94)(0xd0003, lbl_804CB040);
+    }
+    *(int*)(lbl_80544C58 + 0x194c) = 0;
+    memset(lbl_80544C58 + 0x1954, 0xff, 6);
+    fn_803FE708(lbl_80544C58 + 0x27b4);
 }
 
 void fn_803FB2A0(unsigned int id, unsigned short v) {
@@ -5597,6 +5607,10 @@ void fn_80429644(int i, float a, float b) {
 void fn_8042C398(int param_1)
 {
     lbl_80552988[param_1 * 0x538 + 0x520] = 0;
+}
+
+void fn_8042C3B4(int i) {
+    lbl_80552988[i * 0x538 + 0x520] = 1;
 }
 
 unsigned int fn_8042D4FC(const unsigned int *words)
