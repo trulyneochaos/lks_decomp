@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern float lbl_804959D4;
+extern const float lbl_804959D4;
 extern unsigned char lbl_804CA4BC[];
 extern unsigned char lbl_80553FF8[];
 unsigned char* fn_803F5DAC(unsigned char*);
@@ -4467,32 +4467,25 @@ done:
     return 0;
 }
 
-int fn_803F337C(void *key)
+int fn_803F337C(void* key)
 {
-  volatile unsigned int i;
-  unsigned char *found;
-  int new_var;
-  unsigned char *e = lbl_80544C58 + 0x1f30;
-  for (i = 0; i < 0x10; i++, e = e + 0x88)
-  {
-    new_var = 6;
-    {
-      found = e;
-      goto done;
- do { found[0x76] = 0; } while (0);
+    int i;
+    unsigned char* e = lbl_80544C58 + 0x1f30;
+    unsigned char* found;
+
+    for (i = 0; i < 0x10; i++, e += 0x88) {
+        if ((e[0x76] & 0x80) != 0 && fn_803CA3CC(e + 0x1c, key, 6) == 0) {
+            found = e;
+            goto done;
+        }
     }
-  }
-
-  found = 0;
-  done:
-  if (found == 0)
-  {
-    return 0;
-  }
-
-  found[0x76] = 0;
-  fn_803F4E8C(key, 0);
-  return 1;
+    found = 0;
+done:
+    if (found == 0)
+        return 0;
+    found[0x76] = 0;
+    fn_803F4E8C(key, 0);
+    return 1;
 }
 
 int fn_803F3428(void *key)
@@ -4672,13 +4665,14 @@ void fn_803F47F4(unsigned char* self)
 {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
     fn_803EB5D0((int)(lbl_80544C58 + 0x590));
-    *(void (**)(void*))(lbl_80544C58 + 0x5a8) = 0;
-    if (cb) {
-        if (self[0] == 0) {
-            cb(self + 1);
-        } else {
-            cb(0);
-        }
+    *(void**)(lbl_80544C58 + 0x5a8) = 0;
+    if (cb == 0) {
+        return;
+    }
+    if (self[0] == 0) {
+        cb(self + 1);
+    } else {
+        cb(0);
     }
 }
 #pragma global_optimizer reset
@@ -4888,51 +4882,55 @@ void fn_803F5378(void)
 {
 }
 
-int fn_803F5600(int a)
+int fn_803F5600(unsigned int a)
 {
     void* r;
     unsigned char* g = lbl_80544C58;
-    switch (a) {
-    case 0:
-    case 1:
-        if ((g[0x643] & 0x10) == 0) {
-            return 4;
-        }
-        if ((unsigned int)a != *(unsigned short*)(g + 0x16a4)) {
-            if ((unsigned char)fn_803F3B54() == 0) {
-                return 6;
-            }
+    if (a == 0) goto handle;
+    if (a == 1) goto handle;
+    return 5;
+handle:
+    if ((g[0x643] & 0x10) == 0) {
+        return 4;
+    }
+    if (a != *(unsigned short*)(g + 0x16a4)) {
+        if ((unsigned char)fn_803F3B54() != 0) {
             r = fn_803E85A8(2);
-            if (r == 0) {
+            if (r != 0) {
+                fn_80400404(r, a & 0xff);
+                *(unsigned short*)(g + 0x16a4) = a;
+            } else {
                 return 3;
             }
-            fn_80400404(r, a & 0xff);
-            *(unsigned short*)(g + 0x16a4) = a;
+        } else {
+            return 6;
         }
-        return 0;
-    default:
-        return 5;
     }
+    return 0;
 }
 
-int fn_803F56B0(int n)
+int fn_803F56B0(unsigned int n)
 {
     void* r;
-    switch (n) {
-    case 0:
-    case 1:
-        if ((lbl_80544C58[0x643] & 0x20) == 0) return 4;
-        if ((unsigned int)n != *(unsigned short*)(lbl_80544C58 + 0x16a6)) {
-            if ((unsigned char)fn_803F3B54() == 0) return 6;
+    if (n == 0) goto handle;
+    if (n == 1) goto handle;
+    return 5;
+handle:
+    if ((lbl_80544C58[0x643] & 0x20) == 0) return 4;
+    if (n != *(unsigned short*)(lbl_80544C58 + 0x16a6)) {
+        if ((unsigned char)fn_803F3B54() != 0) {
             r = fn_803E85A8(2);
-            if (r == 0) return 3;
-            fn_80400464(r, n & 0xff);
-            *(unsigned short*)(lbl_80544C58 + 0x16a6) = n;
+            if (r != 0) {
+                fn_80400464(r, n & 0xff);
+                *(unsigned short*)(lbl_80544C58 + 0x16a6) = n;
+            } else {
+                return 3;
+            }
+        } else {
+            return 6;
         }
-        return 0;
-    default:
-        return 5;
     }
+    return 0;
 }
 
 int fn_803F5760(int n)
@@ -4985,17 +4983,17 @@ unsigned char* fn_803F5DAC(unsigned char* p)
     return 0;
 }
 
+#pragma opt_propagation off
 unsigned char* fn_803F5E6C(void) {
-    unsigned int i;
     unsigned char* e = lbl_80544C58 + 0x16e4;
+    int i;
     for (i = 0; i < 12; i++) {
         if (e[0x1a] != 0) return e + 8;
         e += 0x1c;
     }
     return 0;
 }
-
-#pragma dont_inline reset
+#pragma opt_propagation reset
 
 #pragma dont_inline on
 void fn_803F62C8(void) {
@@ -5137,9 +5135,9 @@ void fn_803F782C(int a)
 
 void fn_803F7B04(void)
 {
-    unsigned short ffff = 0xffff;
-    *(unsigned short*)(lbl_80544C58 + 0x18f6) = ffff;
-    *(Q4*)(lbl_80544C58 + 0x18f8) = *(Q4*)lbl_80495750;
+    unsigned int* s = lbl_80495750;
+    *(unsigned short*)(lbl_80544C58 + 0x18f6) = 0xffff;
+    *(Q4*)(lbl_80544C58 + 0x18f8) = *(Q4*)s;
     lbl_80544C58[0x1909] = 2;
 }
 
@@ -6127,10 +6125,10 @@ void fn_80432098(int a, int b) {
 }
 
 extern unsigned int lbl_80495750[];
-void fn_804320AC(void **o, unsigned char *a)
+void fn_804320AC(int **o, unsigned char *a)
 {
-    void (*f)(void *, void *) = (*(void (***)(void *, void *))o)[0x18];
-    f(o, *(unsigned char **)(a + 0x10) + 0x10);
+    void (**vt)(int **, void *) = *(void (***)(int **, void *))o;
+    vt[0x18](o, *(unsigned char **)(a + 0x10) + 0x10);
 }
 
 int fn_80432454(char* p) {
