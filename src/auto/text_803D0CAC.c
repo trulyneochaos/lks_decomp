@@ -2970,6 +2970,7 @@ void fn_803E99FC(void)
 {
 }
 
+#pragma dont_inline on
 void fn_803E9A00(void)
 {
 }
@@ -2977,6 +2978,7 @@ void fn_803E9A00(void)
 void fn_803E9A04(void)
 {
 }
+#pragma dont_inline reset
 
 int fn_803E7278(void *dst, unsigned int id);
 void fn_803E9A08(void)
@@ -3812,10 +3814,10 @@ int fn_803EE170(void)
 
 void fn_803EE1A8(void* src)
 {
-    unsigned char* p = (unsigned char*)fn_803E8408(0x28);
+    unsigned short* p = (unsigned short*)fn_803E8408(0x28);
     if (p != 0) {
-        *(unsigned short*)p = 0x102;
-        fn_803CE4F0(p + 8, src, 0x20);
+        *p = 0x102;
+        fn_803CE4F0(p + 4, src, 0x20);
         fn_803EBA90(p);
     }
 }
@@ -3930,6 +3932,19 @@ void fn_803EF310(void) {
     fn_803EBD30((void**)(lbl_80544A28 + 0x228));
     (*(void (**)(int, void*))(lbl_80544A28 + 0x224))(1, buf);
     memset(lbl_80544A28, 0, 0x230);
+}
+
+void fn_803EF7E4(unsigned char* self, unsigned short* o) {
+    unsigned char buf[8];
+    if (o != 0) {
+        buf[1] = (unsigned char)o[3];
+    } else {
+        buf[1] = self[0x16];
+    }
+    buf[0] = 6;
+    if (fn_804015AC() != 0) {
+        (*(void (**)(int, void*))(lbl_80544A28 + 0x224))(3, buf);
+    }
 }
 
 void fn_803F5378(void)
