@@ -4179,15 +4179,15 @@ void fn_803F08A0(unsigned short a)
 #pragma peephole reset
 void fn_803F0904(unsigned char* src, unsigned char a, unsigned char b)
 {
-    volatile unsigned char* p = (volatile unsigned char*)fn_803E8408(0x10);
+    unsigned char* p = (unsigned char*)fn_803E8408(0x10);
     if (p != 0) {
-        memset((void*)p, 0, 0x10);
-        *(volatile unsigned short*)p = 0x1700;
-        *(volatile unsigned short*)(p + 6) = 0xff;
+        memset(p, 0, 0x10);
+        *(unsigned short*)p = 0x1700;
+        *(unsigned short*)(p + 6) = 0xff;
         p[0xe] = b;
         p[0xf] = a;
-        fn_803EB5E4((void*)(p + 8), src);
-        fn_803EBA90((void*)p);
+        fn_803EB5E4(p + 8, src);
+        fn_803EBA90(p);
     } else {
         if (lbl_80558390 >= 1) {
             ((void (*)(int, void*))fn_803EAF94)(0x500, lbl_804C9708);
@@ -6626,6 +6626,18 @@ char *fn_80407CEC(void *key)
     unsigned char *p;
     for (i = 0, p = lbl_80547D20 + 8; i < 4; i++, p += 0x5c) {
         if (p[0] && fn_803CA3CC(p + 0x2a, key, 6) == 0)
+            return (char *)p;
+    }
+    return 0;
+}
+
+char *fn_80407D74(unsigned short id)
+{
+    unsigned char *p = lbl_80547D20;
+    int i;
+    p += 8;
+    for (i = 0; i < 4; ++i, p += 0x5c) {
+        if (p[0] && *(unsigned short *)(p + 0x28) == id)
             return (char *)p;
     }
     return 0;
