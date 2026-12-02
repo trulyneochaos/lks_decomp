@@ -83,6 +83,7 @@ void fn_803F3AAC(void (*)(void));
 void fn_80404298(int, int, int);
 extern unsigned char lbl_80552988[];
 extern unsigned char lbl_80547420[];
+extern unsigned char lbl_804CB040[];
 void fn_803FCD84(void);
 void fn_803FCF10(void);
 void fn_803FD0EC(void);
@@ -5048,19 +5049,23 @@ void fn_803F722C(int i)
 void fn_803F782C(int a)
 {
     unsigned char* b = lbl_80544C58;
-    if (b[0x564] < 4) {
+    unsigned char n = b[0x564];
+    if (n < 4) {
         int c;
         if (a == 0) {
             c = 4;
-            b[b[0x564] * 0x22 + 0x4ec] = 4;
+            b[n * 0x22 + 0x4ec] = 4;
         } else {
             c = 5;
         }
         b = lbl_80544C58;
-        if (b[0x565] != 0x80) {
-            unsigned char* e = b + b[0x565] * 8;
-            if ((e[0x558] & 2) != 0)
-                (*(void (**)(void*, int, int, int))(e + 0x554))(b + b[0x564] * 0x11c + 0x3c, c, 0, a);
+        {
+            unsigned char idx = b[0x565];
+            if (idx != 0x80) {
+                unsigned char* e = b + idx * 8;
+                if ((e[0x558] & 2) != 0)
+                    (*(void (**)(void*, int, int, int))(e + 0x554))(b + b[0x564] * 0x11c + 0x3c, c, 0, a);
+            }
         }
         lbl_80544C58[0x564] = 4;
     }
@@ -5142,11 +5147,11 @@ int fn_803F8854(void) {
     int n = 0;
     int a = *(unsigned short*)(b + 0x185c);
     int c;
-    if (a < 7) { if (a >= 2) n = 1; }
+    if (a < 7) { if (a < 2) { } else n = 1; }
     c = *(unsigned short*)(b + 0x1890);
-    if (c < 7) { if (c >= 2) n++; }
+    if (c < 7) { if (c < 2) { } else n++; }
     c = *(unsigned short*)(b + 0x18c4);
-    if (c < 7) { if (c >= 2) n++; }
+    if (c < 7) { if (c < 2) { } else n++; }
     return n;
 }
 #pragma global_optimizer reset
