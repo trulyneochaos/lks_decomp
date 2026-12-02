@@ -3921,14 +3921,14 @@ void fn_803EE4E4(void)
 
 int fn_803EE51C(unsigned short* p)
 {
-    int i;
-    for (i = 0; i < 2; i++) {
-        unsigned char* row = lbl_804955C4 + i;
-        unsigned char idx = row[(*p & 0xff) * 3];
+    int i = 0;
+    do {
+        unsigned char idx = lbl_804955C4[i + (*p & 0xff) * 3];
         if (idx == 0xd)
             break;
         lbl_80495590[idx](p);
-    }
+        i++;
+    } while (i < 2);
     return 1;
 }
 
@@ -3969,11 +3969,13 @@ void fn_803EF310(void) {
 
 void fn_803EF7E4(unsigned char* self, unsigned short* o) {
     unsigned char buf[8];
+    unsigned char v;
     if (o != 0) {
-        buf[1] = (unsigned char)o[3];
+        v = (unsigned char)o[3];
     } else {
-        buf[1] = self[0x16];
+        v = self[0x16];
     }
+    buf[1] = v;
     buf[0] = 6;
     if (fn_804015AC() != 0) {
         (*(void (**)(int, void*))(lbl_80544A28 + 0x224))(3, buf);
