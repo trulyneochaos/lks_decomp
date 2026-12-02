@@ -5138,6 +5138,12 @@ void fn_8040447C(void)
 {
 }
 
+void fn_8040668C(unsigned short v)
+{
+    *(unsigned short*)(lbl_80547D20 + 2) = v;
+    *(unsigned short*)(lbl_80547D20 + 4) = v;
+}
+
 unsigned char fn_80407E04(void)
 {
     return lbl_80547D20[1];
