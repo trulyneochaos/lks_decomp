@@ -9555,6 +9555,15 @@ void fn_804349C0(void) {
     fn_8043CAD4();
 }
 
+void fn_80434D14(void* a)
+{
+    void* p = (void*)fn_804346A0(0x7a0);
+    if (p == 0)
+        return;
+    if (p != 0)
+        lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
+}
+
 void fn_80399C38(void);
 void fn_80433214(unsigned char *);
 void fn_804382BC(void) {
@@ -9592,8 +9601,9 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
 void fn_8043CAD4(unsigned char* p)
 {
     extern void fn_80432F64(unsigned int);
-    int i = 0;
+    int i;
     fn_80434398();
+    i = 0;
     do {
         fn_80432F64(*(unsigned int*)(p + 0x2ac));
         i++;
