@@ -5516,7 +5516,8 @@ void fn_803FCCB4(void)
 }
 #pragma optimize_for_size reset
 
-#pragma global_optimizer off
+#pragma push
+#pragma optimization_level 2
 void fn_803FCD14(void)
 {
     ((void **)lbl_80547420)[0x21] = (void *)fn_803FCD84;
@@ -5530,7 +5531,7 @@ void fn_803FCD14(void)
     ((void **)lbl_80547420)[0x29] = (void *)fn_803FD60C;
     ((void **)lbl_80547420)[0x2a] = (void *)fn_803FD71C;
 }
-#pragma global_optimizer reset
+#pragma pop
 
 extern void fn_803FD850(int, int);
 void fn_803FDA28(int a)
@@ -7636,6 +7637,31 @@ void fn_80411BBC(unsigned char *p)
     }
 }
 
+void* fn_804125E0(unsigned char* self, void* data)
+{
+    unsigned char* p;
+    unsigned char* node;
+    if (*(unsigned int*)(self + 4) < 0x14) {
+        return 0;
+    }
+    p = *(unsigned char**)(self + 0x68);
+    *(unsigned int*)(self + 4) -= 0x14;
+    *(unsigned char**)(self + 0x68) = p + 0x14;
+    *(int*)(p + 0) = 0;
+    *(int*)(p + 4) = 0;
+    memcpy(p + 0xc, data, 6);
+    if (*(unsigned char**)(self + 8) == 0) {
+        *(unsigned char**)(self + 8) = p;
+    } else {
+        node = *(unsigned char**)(self + 8);
+        while (*(unsigned char**)(node + 4) != 0) {
+            node = *(unsigned char**)(node + 4);
+        }
+        *(unsigned char**)(node + 4) = p;
+    }
+    return p;
+}
+
 char *fn_80414494(unsigned int id)
 {
     extern unsigned char lbl_80548920[];
@@ -7649,6 +7675,7 @@ char *fn_80414494(unsigned int id)
     return 0;
 }
 
+#pragma global_optimizer off
 char *fn_80414524(void)
 {
     extern unsigned char lbl_80548920[];
@@ -7663,7 +7690,7 @@ char *fn_80414524(void)
     }
     return 0;
 }
-
+#pragma global_optimizer reset
 void fn_80414598(unsigned char *self)
 {
     fn_803EB5D0((int)(self + 8));
@@ -8015,6 +8042,15 @@ void fn_80426370(void)
 {
     fn_803EA1F0();
 }
+
+int fn_80426594(void)
+{
+    int level = OSDisableInterrupts();
+    signed char result = lbl_80550740[0x708];
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 #pragma dont_inline reset
 void fn_80426BA0(void)
 {
