@@ -16,9 +16,10 @@ extern "C" void fn_800740F8(void *, int, int);
 
 extern void fn_80073E74(void *, int, void *);
 extern void fn_800740F8(void *, int, int);
-int fn_80122774(char *self, char *allocator, int count)
+#pragma cplusplus on
+extern "C" int fn_80122774(char *self, Allocator_80122774 *allocator, int count)
 {
-    void *buffer = (*(void *(***)(void *, unsigned int))(allocator + 0x20))[3](allocator, (unsigned int)count << 3);
+    void *buffer = allocator->allocate((unsigned int)count << 3);
     if (buffer == 0) {
         return 0;
     }
@@ -26,3 +27,4 @@ int fn_80122774(char *self, char *allocator, int count)
     fn_800740F8(self + 8, lbl_80557780.b, lbl_80557780.a);
     return 1;
 }
+#pragma cplusplus reset
