@@ -15,6 +15,8 @@ extern void fn_803ECF20(void);
 extern unsigned char lbl_805447B8[];
 extern void fn_80429338(int, void*, int, int, int, int);
 extern char lbl_8055F728;
+extern void fn_803F9BC8(int);
+extern void fn_803F7B04(void);
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
@@ -4207,6 +4209,32 @@ void fn_803F1240(unsigned char* p) {
     p[0x12] = v;
     p[0x1c] = 1;
     p[0x16] = 0xff;
+}
+
+void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5)
+{
+    extern unsigned char lbl_804C9A9C[];
+    extern void* fn_803E8408(int);
+    extern void fn_803EBD30(void**);
+    unsigned char* o = (unsigned char*)obj;
+    if (lbl_80558390 >= 5) {
+        ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0x504, lbl_804C9A9C, a4);
+    }
+    o[0x16] = a1;
+    o[0x18] = 1;
+    *(unsigned short*)(o + 0xe) = a2;
+    o[0x13] = a4;
+    o[0x15] = a5;
+    if (a3 != 0) {
+        fn_803EBD30((void**)(o + 4));
+        if (*(unsigned short*)a3 != 0) {
+            *(void**)(o + 4) = fn_803E8408(*(unsigned short*)a3);
+            if (*(void**)(o + 4) != 0) {
+                *(unsigned short*)o = *(unsigned short*)a3;
+                memcpy(*(void**)(o + 4), *(void**)(a3 + 4), *(unsigned short*)a3);
+            }
+        }
+    }
 }
 
 void fn_803F14B0(void)
