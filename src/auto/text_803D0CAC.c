@@ -8003,9 +8003,9 @@ void fn_80418768(void)
 }
 
 int fn_80426594(void);
-void fn_8041876C(void)
+int fn_8041876C(void)
 {
-    fn_80426594();
+    return fn_80426594();
 }
 
 unsigned char fn_80418770(int index)
