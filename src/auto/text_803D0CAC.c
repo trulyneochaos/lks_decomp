@@ -3332,7 +3332,7 @@ void fn_803EBAE0(void)
         pp++;
     }
 }
-
+#pragma pop
 extern unsigned char lbl_80558390;
 void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
@@ -3783,8 +3783,8 @@ extern void fn_803F8FD0(void*, int, void*, void*);
 extern void fn_803F8D30(void*, int, int, void*, void*);
 extern void fn_803F6060(int);
 extern void fn_803F5A98(void*, void*, void*);
-extern void fn_803ED048(void);
-extern void fn_803ED0D8(void);
+extern void fn_803ED048();
+extern void fn_803ED0D8();
 void fn_804315D4(void)
 {
 }
