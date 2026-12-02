@@ -199,6 +199,14 @@ extern void *fn_8044A080(void *, int);
 extern void *fn_8044A060(void *, void *);
 extern void fn_80449FF4(void *, void *);
 extern unsigned char lbl_804D1D78[];
+extern void fn_80449E74(void *, int);
+extern void fn_80444338(void *, int);
+extern int fn_8042D06C(unsigned int *, int, unsigned int *);
+extern int fn_8042D4E8(unsigned int *);
+extern unsigned int fn_8042D4FC(const unsigned int *);
+extern int fn_8042D504(void);
+extern const char *lbl_804D2308[];
+extern const char *lbl_804D2C08[];
 extern const char lbl_804CB8B4[];
 extern int fn_8040402C(void *);
 extern const char lbl_804CBD00[], lbl_804CBD34[];
@@ -7476,12 +7484,10 @@ void fn_8040E598(unsigned char *self, int flag)
 {
     unsigned char *packet = fn_803E85A8(2);
     if (packet != 0) {
-        int mask = (int)(-(unsigned int)flag | (unsigned int)flag) >> 31;
-        unsigned short length = 2;
         *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (mask & 2) | 0xa1;
+        packet[0x14] = (((int)(-(unsigned int)flag | (unsigned int)flag) >> 31) & 2) | 0xa1;
         packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = length;
+        *(unsigned short *)(packet + 2) = 2;
         fn_8040E318(self, 0, packet);
     }
 }
