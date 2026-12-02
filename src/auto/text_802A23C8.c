@@ -10,7 +10,7 @@ extern void fn_80209438(int, int, int);
 #pragma use_lmw_stmw on
 int fn_802A23C8(char *self)
 {
-    int a, b, c;
+    int c, b, a;
     if (*(int *)(self + 0x20) != 0 && *(int *)(*(int *)(self + 0x20) + 0x80) == 3) {
         a = fn_8020A37C();
         b = fn_800A2254(*(int *)(self + 0x20));
