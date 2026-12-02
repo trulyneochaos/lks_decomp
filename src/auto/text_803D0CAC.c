@@ -3229,6 +3229,7 @@ void fn_803EB5D0(int value)
     fn_803E97A0(lbl_80544730 + 0x40, value);
 }
 
+#pragma dont_inline on
 void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
 {
     dst[0] = src[0];
@@ -3238,6 +3239,7 @@ void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
     dst[4] = src[4];
     dst[5] = src[5];
 }
+#pragma dont_inline reset
 
 #pragma global_optimizer off
 int fn_803EB618(unsigned char* a, unsigned char* b)
@@ -3458,17 +3460,15 @@ void fn_803EC280(void)
     }
 }
 
-void fn_803EC7A8(char* p)
+void fn_803EC7A8(unsigned char* p)
 {
     void* r = fn_803E8408(0x110);
-    void* q;
     if (r != 0) {
         *(short*)r = 0x207;
         fn_803EBA90(r);
     }
     *(int*)(p + 0x108) = 0;
-    q = p + 8;
-    (*(void (**)(int, void*))lbl_80544878)(2, q);
+    (*(void (**)(int, unsigned char*))lbl_80544878)(2, p + 8);
 }
 
 void fn_803ECA74(void)
@@ -3704,6 +3704,16 @@ void fn_803ED7B4(unsigned char* a, int b, int c, unsigned char d) {
         p[0xa] = d;
         *(unsigned short*)p = 0x105;
         fn_803EBA90(p);
+    }
+}
+
+void fn_803EDAC0(unsigned char* self) {
+    unsigned char buf[0x10];
+    if (self[0] == 0) {
+        fn_803EB5E4(buf + 8, self + 3);
+        buf[0xe] = 1;
+        buf[0xf] = self[2];
+        (*(void (**)(int, void*))(lbl_805448F4 + 0x50))(7, buf + 8);
     }
 }
 
