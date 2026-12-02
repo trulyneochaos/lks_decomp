@@ -171,7 +171,7 @@ typedef struct S80544C58Entry {
     unsigned char pad3[2];
 } S80544C58Entry;
 extern unsigned char lbl_80544C58[];
-extern void fn_80405D9C(unsigned short, int);
+extern int fn_80405D9C(unsigned short, int);
 extern void* memcpy(void*, const void*, unsigned long);
 extern void* memset(void*, int, unsigned long);
 extern void* fn_803FB8CC(void*);
