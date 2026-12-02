@@ -3787,13 +3787,31 @@ void fn_803EE05C(void)
 
 void fn_803EE060(void)
 {
+    unsigned char* b = lbl_805447B8;
     void* r;
-    lbl_805447B8[0x7e] = 1;
+    b[0x7e] = 1;
     r = fn_803E85A8(2);
     if (r != 0) {
         fn_803FF9C4(r, 0);
     }
     fn_803F3AAC(fn_803EE05C);
+}
+
+int fn_803EE0B0(int a)
+{
+    unsigned short *p;
+    memset(lbl_805448F4, 0, 0x104);
+    fn_803E9A00();
+    fn_803EBA7C(1, (int)&lbl_8055F718);
+    fn_803EBA7C(2, (int)&lbl_8055F720);
+    fn_803E9A04();
+    p = (unsigned short *)fn_803E8408(0xc);
+    if (p != 0) {
+        *p = 0x100;
+        *(int *)(p + 4) = a;
+        fn_803EBA90(p);
+    }
+    return p == 0;
 }
 
 void fn_803EE138(void)
@@ -3860,8 +3878,9 @@ void fn_803EE320(unsigned char* a, int b, unsigned int c, void* d)
 {
     unsigned char* p = (unsigned char*)fn_803E8408(0x20);
     if (p != 0) {
+        unsigned char* s = a;
         *(unsigned short*)p = 0x107;
-        fn_803EB5E4(p + 8, a);
+        fn_803EB5E4(p + 8, s);
         p[0xe] = b;
         if (b != 0) {
             p[0xf] = c;
