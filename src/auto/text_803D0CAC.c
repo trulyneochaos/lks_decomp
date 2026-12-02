@@ -39,6 +39,7 @@ extern unsigned char* lbl_805573F0;
 extern void fn_803EE6FC(void);
 extern void fn_803EEDFC(void);
 extern void fn_803F6E70(int, void*, void*);
+extern void fn_803EEA7C(void*, int);
 void fn_803EBB9C(void*);
 void fn_803E97A0(void*, int);
 void fn_803EBCF0(void*, int);
@@ -3756,6 +3757,19 @@ void fn_803EDB2C(unsigned char* self) {
     }
 }
 
+void fn_803EDFBC(unsigned char* self)
+{
+    unsigned char v = *(unsigned short*)(self + 6);
+    lbl_805448F4[0x101] = v;
+    if (v != 0) {
+        fn_80404360((int)&lbl_8055F748, 0xffff);
+        fn_80404298(0, 0xffff, 1);
+    } else {
+        fn_80404360((int)&lbl_8055F748, 2);
+        fn_80404298(0, 2, 1);
+    }
+}
+
 #pragma global_optimizer reset
 void fn_803EE05C(void)
 {
@@ -3768,6 +3782,15 @@ void fn_803EE138(void)
         *p = 0x101;
         fn_803EBA90(p);
     }
+}
+
+int fn_803EE170(void)
+{
+    int r;
+    fn_803E9A00();
+    r = fn_803F3B54();
+    fn_803E9A04();
+    return r;
 }
 
 void fn_803EE1A8(void* src)
@@ -3787,6 +3810,18 @@ void fn_803EE20C(unsigned char a, unsigned char b)
         *(unsigned short*)p = 0x103;
         p[8] = a;
         p[9] = b;
+        fn_803EBA90(p);
+    }
+}
+
+void fn_803EE264(void* src, int a, int b)
+{
+    unsigned char* p = (unsigned char*)fn_803E8408(0x1c);
+    if (p != 0) {
+        *(unsigned short*)p = 0x200;
+        memcpy(p + 8, src, 10);
+        *(int*)(p + 0x14) = a;
+        *(int*)(p + 0x18) = b;
         fn_803EBA90(p);
     }
 }
@@ -3815,6 +3850,15 @@ void fn_803EE320(unsigned char* a, int b, unsigned int c, void* d)
     }
 }
 
+int fn_803EE49C(void* a)
+{
+    unsigned char r;
+    fn_803E9A00();
+    r = fn_803F337C(a);
+    fn_803E9A04();
+    return r == 0;
+}
+
 void fn_803EE4E4(void)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(8);
@@ -3822,6 +3866,19 @@ void fn_803EE4E4(void)
         *p = 0x10c;
         fn_803EBA90(p);
     }
+}
+
+int fn_803EE51C(unsigned short* p)
+{
+    int i = 0;
+    do {
+        unsigned char idx = lbl_804955C4[(*p & 0xff) * 3 + i];
+        if (idx == 0xd)
+            return 1;
+        lbl_80495590[idx](p);
+        i++;
+    } while (i < 2);
+    return 1;
 }
 
 void fn_803F5378(void)
