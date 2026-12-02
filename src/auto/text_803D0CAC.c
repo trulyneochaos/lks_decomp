@@ -17,7 +17,7 @@ extern unsigned char lbl_80557438[];
 extern int fn_803CA3CC(void*, void*, int);
 extern char lbl_804CA8A8[];
 extern int fn_803FF2F0(void);
-extern void fn_803FFE0C(void);
+extern int fn_803FFE0C(void);
 extern void fn_803FF84C(void*, void*);
 extern unsigned char lbl_804C90A0[];
 extern void fn_803ECB64(void);
