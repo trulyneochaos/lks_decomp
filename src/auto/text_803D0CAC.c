@@ -3713,7 +3713,7 @@ void fn_803ED684(unsigned char* self) {
     fn_803EBACC((int)(lbl_805448F4 + 0x54));
 }
 
-void fn_803ED7B4(unsigned char* a, int b, int c, unsigned char d) {
+void fn_803ED7B4(unsigned char* a, int b, int c, int e, unsigned char d) {
     unsigned char* p = (unsigned char*)fn_803E8408(0x12);
     if (p != 0) {
         fn_803EB5E4(p + 0xb, a);
