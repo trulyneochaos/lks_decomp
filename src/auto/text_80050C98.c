@@ -64,22 +64,19 @@ typedef struct {
 } S80050C98;
 
 extern "C" S80050C98 *fn_8004CCE0(float *p, float a, float b, float c);
-extern "C" void fn_80050034(void *self, S80050C98 *values);
+extern "C" void fn_80050034(void *self, S80050C98 values);
 extern "C" void fn_80050160(char *self, int v);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" int fn_80050C98(char *self)
 {
-    S80050C98 values;
     S80050C98 buf;
-    S80050C98 *p;
+    S80050C98 *values;
     ((Object80050C98 *)self)->slotC0(lbl_8055AA38);
-    p = fn_8004CCE0((float *)&buf, lbl_8055868C, lbl_80558624, lbl_8055868C);
-    memcpy(&values, p, 12);
-    fn_80050034(self, &values);
+    values = fn_8004CCE0((float *)&buf, lbl_8055868C, lbl_80558624, lbl_8055868C);
+    fn_80050034(self, *values);
     fn_80050160(self, 2);
     return 1;
 }
