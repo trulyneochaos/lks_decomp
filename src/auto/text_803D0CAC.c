@@ -6364,6 +6364,22 @@ int fn_8040402C(void *arg)
     return 1;
 }
 
+extern unsigned char lbl_804CC0A4[], lbl_804CC0C8[];
+int fn_804040D0(void *arg)
+{
+    void *entry;
+    if (lbl_80547D20[0] >= 3)
+        ((void (*)(int, void *, void *))fn_803EAFAC)(0x80002, lbl_804CC0A4, arg);
+    entry = fn_804091C8(0, arg);
+    if (entry == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, void *, void *))fn_803EAFAC)(0x80001, lbl_804CC0C8, arg);
+        return 0;
+    }
+    fn_80404480(entry, 0x1b, 0);
+    return 1;
+}
+
 unsigned char fn_80404460(unsigned int v) {
     if (v != 0xff) {
         lbl_80547D20[0] = v;
