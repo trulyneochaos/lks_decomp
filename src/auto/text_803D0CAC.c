@@ -5472,6 +5472,7 @@ void fn_803FCD14(void)
     *(void **)(lbl_80547420 + 0xA4) = (void *)fn_803FD60C;
     *(void **)(lbl_80547420 + 0xA8) = (void *)fn_803FD71C;
 }
+#pragma global_optimizer reset
 
 extern void fn_803FD850(int, int);
 void fn_803FDA28(int a)
@@ -6739,6 +6740,24 @@ void fn_80409480(unsigned int *dst, unsigned int *src)
     b = src[7];
     dst[26] = a;
     dst[27] = b;
+}
+
+void fn_804095D0(unsigned int *dst, unsigned int *src)
+{
+    unsigned int a, b;
+    if (((unsigned char *)src)[6] == 0) return;
+    a = src[2];
+    b = src[3];
+    dst[16] = a;
+    dst[17] = b;
+    a = src[4];
+    b = src[5];
+    dst[18] = a;
+    dst[19] = b;
+    a = src[6];
+    b = src[7];
+    dst[20] = a;
+    dst[21] = b;
 }
 
 extern unsigned char lbl_80540E80[];
