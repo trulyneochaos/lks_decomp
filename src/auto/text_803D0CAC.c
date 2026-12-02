@@ -7618,12 +7618,10 @@ void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
 void fn_8040FD40(unsigned char* self, unsigned short v)
 {
     extern unsigned char lbl_804CDF60[];
-    unsigned short n;
     if (*(unsigned char*)(*(unsigned int*)(self + 0x6c) + 0x72) == 2) {
-        n = *(unsigned short*)(self + 0x98) + v;
-        *(unsigned short*)(self + 0x98) = n;
+        *(unsigned short*)(self + 0x98) = *(unsigned short*)(self + 0x98) + v;
         if (lbl_80548508[0x414] >= 4)
-            ((void (*)(int, void*, int))fn_803EAFAC)(0x90003, lbl_804CDF60, n);
+            ((void (*)(int, void*, int))fn_803EAFAC)(0x90003, lbl_804CDF60, *(unsigned short*)(self + 0x98));
         if (self[0x24] == 1)
             fn_8040AA6C(*(unsigned char**)(self + 0x6c), self[0xd], 1);
     }
