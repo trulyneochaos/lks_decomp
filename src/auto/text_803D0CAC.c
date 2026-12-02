@@ -4593,6 +4593,13 @@ void fn_803F5378(void)
 {
 }
 
+#pragma dont_inline on
+int fn_803F5980(void)
+{
+    return lbl_80544C58[0x1848];
+}
+#pragma dont_inline reset
+
 void fn_803F62C8(void) {
 }
 
