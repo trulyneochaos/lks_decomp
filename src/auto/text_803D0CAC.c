@@ -7916,6 +7916,16 @@ int fn_80419C34(int index, unsigned int value)
     return result;
 }
 
+void fn_80419CE8(int index, int status)
+{
+    unsigned char *entry = lbl_8054CF90[index];
+    void (**callback)(int, int) = (void (**)(int, int))(entry + 0x988);
+    if (*callback != 0)
+        (*callback)(index, status);
+    *callback = 0;
+    entry[0x98c] = 0;
+}
+
 extern unsigned int lbl_805583D4;
 unsigned int fn_8041A05C(void)
 {
