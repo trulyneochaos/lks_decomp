@@ -25,6 +25,7 @@ extern char lbl_80555BA4[8];
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 extern "C" void *fn_80165AF4(char *self, const char *name)
 {
@@ -37,4 +38,5 @@ extern "C" void *fn_80165AF4(char *self, const char *name)
     return resource;
 }
 #pragma use_lmw_stmw reset
+#pragma optimize_for_size reset
 #pragma cplusplus reset
