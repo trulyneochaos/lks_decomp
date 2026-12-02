@@ -3570,7 +3570,7 @@ void fn_803ED000(short a) {
 }
 
 void fn_803ED048(unsigned char* self) {
-    unsigned char buf[0x118];
+    unsigned char buf[0x110];
     unsigned char* o;
     fn_803EB5E4(buf, self + 2);
     memcpy(buf + 6, self + 8, 3);
@@ -3620,7 +3620,7 @@ void fn_803ED1F0(unsigned char* a) {
         fn_803EBA90(p);
     }
 }
-
+#pragma pop
 void fn_803ED278(void)
 {
     fn_803F5D34();
@@ -3651,7 +3651,7 @@ int fn_803ED534(void)
 
 int fn_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d)
 {
-    unsigned char buf[0x118];
+    unsigned char buf[0x110];
     void (*cb)(int, void*);
     fn_803EB5E4(buf, a);
     memcpy(buf + 6, c, 0x1f);
