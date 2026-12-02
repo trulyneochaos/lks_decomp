@@ -3234,7 +3234,7 @@ int fn_803E9B24(void)
     return r;
 }
 
-extern void fn_80424438(void);
+extern void fn_80424438();
 void fn_803E9B50(void) { fn_80424438(); }
 
 void fn_803E9B54(int a, signed char b)
