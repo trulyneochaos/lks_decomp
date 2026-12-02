@@ -5674,6 +5674,13 @@ int fn_8042D698(void)
     return 0x1;
 }
 
+extern char lbl_804D1BE8[];
+void fn_804310AC(void **o) {
+    o[8] = 0;
+    o[0] = lbl_804D1BE8;
+    o[9] = 0;
+}
+
 int fn_80431584(void)
 {
     return 0x1;
