@@ -5457,6 +5457,7 @@ void fn_803FCCB4(void)
 }
 #pragma optimize_for_size reset
 
+#pragma global_optimizer off
 void fn_803FCD14(void)
 {
     void *f0 = (void *)fn_803FCD84;
