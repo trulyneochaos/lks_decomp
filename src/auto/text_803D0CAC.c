@@ -3872,13 +3872,13 @@ void fn_803EE320(unsigned char* a, int b, unsigned int c, void* d)
 }
 
 #pragma dont_inline on
-int fn_803EE49C(void* a)
+unsigned char fn_803EE49C(void* a)
 {
-    unsigned char r;
+    int r;
     fn_803E9A00();
     r = fn_803F337C(a);
     fn_803E9A04();
-    return r == 0;
+    return (r & 0xff) == 0;
 }
 #pragma dont_inline reset
 void fn_803EE4E4(void)
