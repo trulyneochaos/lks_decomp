@@ -5331,6 +5331,25 @@ void* fn_803FB8CC(void* key) {
     return 0;
 }
 
+void fn_803FC120(unsigned char* p)
+{
+    unsigned char a[6];
+    unsigned char b[3];
+    a[5] = p[0];
+    a[4] = p[1];
+    a[3] = p[2];
+    a[2] = p[3];
+    a[1] = p[4];
+    a[0] = p[5];
+    b[2] = p[6];
+    b[1] = p[7];
+    b[0] = p[8];
+    if (p[9] == 1)
+        fn_803F9A9C(a, b);
+    else
+        fn_803F7EB0(a, b);
+}
+
 extern void fn_803F9A9C(void*, void*);
 extern void fn_803F7EB0(void*, void*);
 extern void fn_803FDA28(int);
@@ -5417,13 +5436,13 @@ int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char par
 }
 
 int fn_803FDF14(void) {
-    unsigned char *p = (unsigned char *)fn_803E85A8(2);
+    short *p = (short *)fn_803E85A8(2);
     if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 3;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 2;
-    p[9] = 4;
-    p[10] = 0;
+    p[1] = 3;
+    p[2] = 0;
+    ((char *)p)[8] = 2;
+    ((char *)p)[9] = 4;
+    ((char *)p)[10] = 0;
     fn_803FBEB8();
     return 1;
 }
@@ -5453,6 +5472,22 @@ void fn_803FE228(unsigned char *p, unsigned char *k, unsigned char c) {
     *(unsigned short*)(p + 2) = 10;
     *(unsigned short*)(p + 4) = 0;
     p[8] = 9;
+    p[9] = 4;
+    p[10] = 7;
+    p[0xb] = k[5];
+    p[0xc] = k[4];
+    p[0xd] = k[3];
+    p[0xe] = k[2];
+    p[0xf] = k[1];
+    p[0x10] = k[0];
+    p[0x11] = c;
+    fn_803FBEB8();
+}
+
+void fn_803FE288(unsigned char *p, unsigned char *k, unsigned char c) {
+    *(unsigned short*)(p + 2) = 10;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 10;
     p[9] = 4;
     p[10] = 7;
     p[0xb] = k[5];
