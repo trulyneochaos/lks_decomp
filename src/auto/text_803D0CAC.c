@@ -5120,6 +5120,20 @@ int fn_803FA53C(unsigned int id)
     return 0;
 }
 
+void fn_803FCD14(void)
+{
+    *(void **)(lbl_80547420 + 0x84) = (void *)fn_803FCD84;
+    *(void **)(lbl_80547420 + 0x88) = (void *)fn_803FCF10;
+    *(void **)(lbl_80547420 + 0x8C) = 0;
+    *(void **)(lbl_80547420 + 0x90) = (void *)fn_803FD0EC;
+    *(void **)(lbl_80547420 + 0x94) = (void *)fn_803FD228;
+    *(void **)(lbl_80547420 + 0x98) = (void *)fn_803FD414;
+    *(void **)(lbl_80547420 + 0x9C) = 0;
+    *(void **)(lbl_80547420 + 0xA0) = 0;
+    *(void **)(lbl_80547420 + 0xA4) = (void *)fn_803FD60C;
+    *(void **)(lbl_80547420 + 0xA8) = (void *)fn_803FD71C;
+}
+
 extern void fn_803FD850(int, int);
 void fn_803FDA28(int a)
 {
@@ -5341,6 +5355,12 @@ void fn_80429628(int i, float a, float b)
     unsigned char* p = lbl_80552988 + i * 0x538;
     *(float*)(p + 0x8c) = a;
     *(float*)(p + 0x90) = b;
+}
+
+void fn_80429644(int i, float a, float b) {
+    unsigned char* p = lbl_80552988 + i * 0x538;
+    *(float*)(p + 0x94) = a;
+    *(float*)(p + 0x98) = b;
 }
 
 void fn_8042C398(int param_1)
