@@ -7685,12 +7685,13 @@ unsigned int* fn_80410EE8(unsigned int key)
 unsigned char* fn_80410F44(unsigned char* p, unsigned int lo, unsigned int hi)
 {
     unsigned short n = *(unsigned short*)(p + 8);
-    unsigned short i;
+    unsigned short i = 0;
     p += 0xc;
-    for (i = 0; i < n; i++) {
+    while (i < n) {
         if (*(unsigned short*)(p + 8) >= lo && *(unsigned short*)(p + 8) <= hi) {
             return p;
         }
+        i++;
         p += 0xc;
     }
     return 0;
