@@ -5103,13 +5103,15 @@ int fn_803F87E4(unsigned int a) {
 }
 
 int fn_803F8854(void) {
+    unsigned char *b = lbl_80544C58;
     int n = 0;
-    short a = *(unsigned short*)(lbl_80544C58 + 0x185c);
-    short b = *(unsigned short*)(lbl_80544C58 + 0x1890);
-    short c = *(unsigned short*)(lbl_80544C58 + 0x18c4);
-    if (a < 7 && a >= 2) n = 1;
-    if (b < 7 && b >= 2) n++;
-    if (c < 7 && c >= 2) n++;
+    int a = *(unsigned short*)(b + 0x185c);
+    int c;
+    if (a < 7) { if (a >= 2) n = 1; }
+    c = *(unsigned short*)(b + 0x1890);
+    if (c < 7) { if (c >= 2) n++; }
+    c = *(unsigned short*)(b + 0x18c4);
+    if (c < 7) { if (c >= 2) n++; }
     return n;
 }
 
@@ -5227,7 +5229,7 @@ int fn_803FA9FC(unsigned int id, int arg)
 }
 
 void fn_803FB2A0(unsigned int id, unsigned short v) {
-    unsigned char* p = fn_803F35E8(id);
+    unsigned char* p = ((unsigned char* (*)(unsigned int))fn_803F35E8)(id);
     if (p != 0) {
         unsigned short* q;
         *(unsigned short*)(p + 0x1a) = v | 0x8000;
