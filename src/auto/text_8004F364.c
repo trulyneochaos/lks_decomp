@@ -61,19 +61,17 @@ public:
     virtual int vD4();
     virtual int vD8();
 };
-void fn_8004F364(void *self, int delta)
+extern "C" void fn_8004F364(Obj8004F364 *self, int delta)
 {
     int limit;
-    void **vtable = *(void ***)self;
-    delta += ((int (*)(void *))vtable[0xd4 / 4])(self);
-    vtable = *(void ***)self;
-    limit = ((int (*)(void *))vtable[0xd8 / 4])(self);
-    if (delta < 0)
-        delta = 0;
-    else if (limit <= delta)
-        delta = limit;
-    vtable = *(void ***)self;
-    ((void (*)(void *, int))vtable[0xcc / 4])(self, delta);
+    int current = self->vD4();
+    current += delta;
+    limit = self->vD8();
+    if (current < 0)
+        current = 0;
+    else if (limit <= current)
+        current = limit;
+    self->vCC(current);
 }
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
