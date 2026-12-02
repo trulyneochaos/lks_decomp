@@ -8,6 +8,13 @@ extern unsigned char lbl_805447B8[];
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
+typedef struct S805448F4 {
+    unsigned char pad[0x72];
+    unsigned char b72;
+    unsigned char pad73;
+    unsigned char t74[8];
+    void (*cb)(void);
+} S805448F4;
 extern unsigned char lbl_8055F748;
 extern unsigned char lbl_804C9080[];
 void fn_80404360(int, int);
@@ -3322,19 +3329,19 @@ void fn_803EBACC(int value)
 
 void fn_803EBAE0(void)
 {
-    int i;
     unsigned char** pp = (unsigned char**)lbl_805447B8;
+    int i = 0;
 
-    for (i = 0; i < 0x1a; i++) {
+    do {
         unsigned char* obj = *pp;
+        void (*f)(unsigned char*);
         if (obj == 0) break;
-        {
-            void (*f)(unsigned char*) = *(void (**)(unsigned char*))(obj + 4);
-            if (f == 0) break;
-            f(obj);
-        }
+        f = *(void (**)(unsigned char*))(obj + 4);
+        if (f == 0) break;
+        f(obj);
+        i++;
         pp++;
-    }
+    } while (i < 0x1a);
 }
 #pragma pop
 extern unsigned char lbl_80558390;
@@ -3546,6 +3553,22 @@ void fn_803ED000(short a) {
         p[0] = 0x206;
         p[4] = a;
         fn_803EBA90(p);
+    }
+}
+
+void fn_803ED048(unsigned char* self) {
+    unsigned char buf[0x118];
+    unsigned char* o;
+    fn_803EB5E4(buf, self + 2);
+    memcpy(buf + 6, self + 8, 3);
+    buf[9] = self[0xe];
+    o = (unsigned char*)fn_803F5DAC(self + 2);
+    if (o != 0) {
+        buf[10] = 0;
+    }
+    (*(void (**)(int, void*))lbl_80544878)(0, buf);
+    if (o != 0) {
+        o[0x10] = buf[10];
     }
 }
 
