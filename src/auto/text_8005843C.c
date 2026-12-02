@@ -16,3 +16,17 @@ extern "C" int fn_8012E80C(void *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" VObj *fn_8005843C(int self, unsigned int id)
+{
+    char *p = *(char **)(self + 0x3ba8);
+    unsigned int i;
+
+    for (i = 0; i < 0xdc; i++) {
+        if ((fn_8012E80C(p) != 0 || ((VObj *)p)->v34() != 0) &&
+            id == *(unsigned int *)(p + 0x164))
+            return (VObj *)p;
+        p += 0x170;
+    }
+    return 0;
+}
