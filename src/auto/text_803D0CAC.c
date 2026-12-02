@@ -5875,51 +5875,41 @@ int fn_803FF1AC(unsigned char *addr, unsigned char mode)
 #pragma global_optimizer reset
 int fn_803FF25C(int first, unsigned short second)
 {
-    unsigned short length, reserved;
-    unsigned char opcode, group, size;
     unsigned short *header = fn_803E85A8(2);
     unsigned char *p = (unsigned char *)header;
+    unsigned char firstHi, secondHi;
     if (!header) return 0;
-    length = 7;
-    reserved = 0;
-    header[1] = length;
-    opcode = 13;
-    group = 8;
-    size = 4;
-    header[2] = reserved;
-    p[8] = opcode;
-    p[9] = group;
-    p[10] = size;
+    header[1] = 7;
+    header[2] = 0;
+    firstHi = first >> 8;
+    secondHi = second >> 8;
+    p[8] = 13;
+    p[9] = 8;
+    p[10] = 4;
     p[11] = first;
-    p[12] = first >> 8;
+    p[12] = firstHi;
     p[13] = second;
-    p[14] = second >> 8;
+    p[14] = secondHi;
     fn_803FBEB8();
     return 1;
 }
 
+#pragma global_optimizer off
 int fn_803FF2F0(void)
 {
-    unsigned short length, reserved;
-    unsigned char opcode, group, size;
     unsigned short *header = fn_803E85A8(2);
     unsigned char *p = (unsigned char *)header;
     if (!header) return 0;
-    length = 3;
-    reserved = 0;
-    header[1] = length;
-    opcode = 3;
-    group = 12;
-    size = 0;
-    header[2] = reserved;
-    p[8] = opcode;
-    p[9] = group;
-    p[10] = size;
+    header[1] = 3;
+    header[2] = 0;
+    p[8] = 3;
+    p[9] = 12;
+    p[10] = 0;
     
     fn_803FBEB8();
     return 1;
 }
-
+#pragma global_optimizer reset
 void fn_803FF57C(unsigned char *p, unsigned char *k, unsigned char c)
 {
     *(unsigned short*)(p + 2) = 10;
@@ -5935,6 +5925,26 @@ void fn_803FF57C(unsigned char *p, unsigned char *k, unsigned char c)
     p[0x10] = k[0];
     p[0x11] = c;
     fn_803FBEB8();
+}
+
+int fn_803FF79C(unsigned char* k, unsigned char c)
+{
+    unsigned char* p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short*)(p + 2) = 10;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 0x12;
+    p[9] = 0xc;
+    p[10] = 7;
+    p[0xb] = k[5];
+    p[0xc] = k[4];
+    p[0xd] = k[3];
+    p[0xe] = k[2];
+    p[0xf] = k[1];
+    p[0x10] = k[0];
+    p[0x11] = c;
+    fn_803FBEB8();
+    return 1;
 }
 
 void fn_803FF9F4(unsigned char *p, unsigned int value, unsigned int second)
@@ -6020,6 +6030,21 @@ void fn_803FFE68(unsigned char *p)
     fn_803FBEB8();
 }
 
+int fn_803FFE90(void)
+{
+    short *p = fn_803E85A8(2);
+    if (p == 0)
+        return 0;
+    p[1] = 3;
+    p[2] = 0;
+    ((unsigned char *)p)[8] = 9;
+    ((unsigned char *)p)[9] = 0x10;
+    ((unsigned char *)p)[10] = 0;
+    fn_803FBEB8();
+    return 1;
+}
+
+#pragma scheduling on
 int fn_803FFEF0(unsigned short a)
 {
     unsigned char *p = fn_803E85A8(2);
@@ -6035,6 +6060,34 @@ int fn_803FFEF0(unsigned short a)
     fn_803FBEB8();
     return 1;
 }
+int fn_803FFF6C(unsigned short a)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (!p)
+        return 0;
+    ((unsigned short *)p)[1] = 5;
+    ((unsigned short *)p)[2] = 0;
+    p[8] = 5;
+    p[9] = 0x14;
+    p[10] = 2;
+    p[11] = a;
+    p[12] = a >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
+void fn_80400404(void *buffer, int value)
+{
+    unsigned char *p = buffer;
+    ((unsigned short *)p)[1] = 4;
+    ((unsigned short *)p)[2] = 0;
+    p[8] = 0x43;
+    p[9] = 0xc;
+    p[10] = 1;
+    p[11] = value;
+    fn_803FBEB8();
+}
+#pragma scheduling reset
 
 extern void fn_80403A50(int);
 void fn_80403888(void)
