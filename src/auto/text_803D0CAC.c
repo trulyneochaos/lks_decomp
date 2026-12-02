@@ -141,6 +141,13 @@ extern int fn_8040402C(void *);
 extern const char lbl_804CBD00[], lbl_804CBD34[];
 extern unsigned char *fn_80409280(int);
 extern const char lbl_804CBFB0[], lbl_804CBFD0[];
+extern unsigned char *fn_8040B080(unsigned char *, unsigned int);
+extern void fn_8040A604(unsigned char *, unsigned int, unsigned int);
+extern void fn_8040E7C0(unsigned char *, unsigned int, int, unsigned int);
+extern void fn_8040FA3C(unsigned char *);
+extern void fn_8040E598(unsigned char *, int);
+extern void fn_8040AA6C(unsigned char *, int, int);
+extern void fn_8040E61C(unsigned char *, int);
 extern void *fn_804091C8(int, void *);
 extern void fn_80404480(void *, int, void *);
 extern unsigned char lbl_804CA218[];
@@ -6920,6 +6927,8 @@ unsigned char *fn_8040B080(unsigned char *p, unsigned int index)
 unsigned char *fn_8040B0D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
+    unsigned int odd = id & 1;
+    int previous = id - 1;
     unsigned short i;
     for (i = 0; i < 5; i++) {
         unsigned char *p = lbl_80548508 + i * 0xa4 + 0x68;
@@ -6927,7 +6936,7 @@ unsigned char *fn_8040B0D4(unsigned int id)
             unsigned char slot = p[0xd];
             if (slot == id)
                 return p;
-            if ((id & 1) && (int)slot == (int)(id - 1)) {
+            if (odd && (int)slot == previous) {
                 p[0xd] = slot + 1;
                 return p;
             }
@@ -6935,7 +6944,7 @@ unsigned char *fn_8040B0D4(unsigned int id)
     }
     return 0;
 }
-
+#pragma optimize_for_size reset
 int fn_8040B15C(unsigned char *entry)
 {
     unsigned char *other;
@@ -6983,8 +6992,8 @@ extern void fn_8040B944(void);
 extern void fn_8040BBE4(void);
 void fn_8040B400(void)
 {
-    void (**callbacks)(void) = (void (**)(void))(lbl_80548508 + 0x14);
-    callbacks[0] = fn_8040B47C;
+    void (**callbacks)(void) = (void (**)(void))lbl_80548508;
+    *(callbacks += 5) = fn_8040B47C;
     callbacks[1] = fn_8040B508;
     callbacks[2] = 0;
     callbacks[3] = fn_8040B60C;
@@ -7061,6 +7070,7 @@ char *fn_804102A4(char *p, unsigned int id)
 extern unsigned char lbl_80548920[];
 unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
 
+#pragma optimize_for_size on
 void fn_80411BBC(unsigned char *p)
 {
     extern void fn_80412120(void *, int, int);
@@ -7074,7 +7084,7 @@ void fn_80411BBC(unsigned char *p)
         fn_80411A8C(p, status, 0);
     }
 }
-
+#pragma optimize_for_size reset
 int fn_80415720(void)
 {
     return 0x0;
