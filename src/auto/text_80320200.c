@@ -6,8 +6,8 @@ typedef struct VT { int pad[14]; int (*f38)(Obj *, int); } VT;
 struct Obj { VT *vt; int pad[0x36]; unsigned int *begin; int pad2; int count; };
 static inline unsigned int *find(unsigned int *first, unsigned int *last, unsigned int id)
 {
-    for (; first != last; first++) {
-        if (*first == id) break;
+    while (first != last && *first != id) {
+        first++;
     }
     return first;
 }
