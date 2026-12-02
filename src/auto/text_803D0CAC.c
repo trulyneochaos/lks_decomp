@@ -21,6 +21,7 @@ extern char lbl_8055F728;
 extern void fn_803F9BC8(int);
 extern void fn_803F7B04(void);
 extern unsigned int lbl_80495750[];
+typedef struct { unsigned int a, b, c, d; } Q4;
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
@@ -5272,12 +5273,13 @@ int fn_803FA9FC(unsigned int id, int arg)
 }
 
 void fn_803FAED0(void) {
-    if (lbl_80544C58[0x27c0] >= 4) {
+    unsigned char* b = lbl_80544C58;
+    if (b[0x27c0] >= 4) {
         ((void (*)(int, void*))fn_803EAF94)(0xd0003, lbl_804CB040);
     }
-    *(int*)(lbl_80544C58 + 0x194c) = 0;
+    *(int*)(b + 0x194c) = 0;
     memset(lbl_80544C58 + 0x1954, 0xff, 6);
-    fn_803FE708(lbl_80544C58 + 0x27b4);
+    fn_803FE708(b + 0x27b4);
 }
 
 void fn_803FB2A0(unsigned int id, unsigned short v) {
@@ -5371,6 +5373,18 @@ int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char par
     p[0xd] = param_1[0];
     p[0xe] = param_2;
     p[0xf] = param_3;
+    fn_803FBEB8();
+    return 1;
+}
+
+int fn_803FDF14(void) {
+    unsigned char *p = (unsigned char *)fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short *)(p + 2) = 3;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 2;
+    p[9] = 4;
+    p[10] = 0;
     fn_803FBEB8();
     return 1;
 }
