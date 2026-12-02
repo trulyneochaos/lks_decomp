@@ -7068,6 +7068,11 @@ void fn_8040DFE0(unsigned char *p, unsigned int index)
     fn_8040C978((int)fn_8040B080(p, index), 12, 0);
 }
 
+void fn_8040E00C(unsigned char *p, unsigned int index, int event)
+{
+    fn_8040C978((int)fn_8040B080(p, index), 0xe, event);
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
