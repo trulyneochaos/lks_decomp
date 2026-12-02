@@ -3366,6 +3366,15 @@ void fn_803ECCC8(void) {
     }
 }
 
+void fn_803ECD0C(void) {
+    void** p = (void**)(lbl_80544878 + 0x14);
+    if (*p != 0) {
+        fn_803E8690(*p);
+        *p = 0;
+    }
+    (*(void (**)(int, int))lbl_80544878)(4, 0);
+}
+
 void fn_803ED278(void)
 {
     fn_803F5D34();
