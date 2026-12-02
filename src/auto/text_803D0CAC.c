@@ -4252,6 +4252,10 @@ void fn_803F1928(void)
     }
 }
 
+void fn_803F1F08(unsigned short v) {
+    G80544C58->slots[4].unk54 = v;
+}
+
 void fn_803F201C(unsigned char *p)
 {
     S80544C58Entry *e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
