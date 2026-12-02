@@ -5626,7 +5626,8 @@ void fn_8042C398(int param_1)
 }
 
 void fn_8042C3B4(int i) {
-    lbl_80552988[i * 0x538 + 0x520] = 1;
+    unsigned char *p = lbl_80552988 + i * 0x538;
+    p[0x520] = 1;
 }
 
 unsigned int fn_8042D4FC(const unsigned int *words)
