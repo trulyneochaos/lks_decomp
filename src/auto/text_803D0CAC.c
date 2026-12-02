@@ -6910,6 +6910,7 @@ void fn_8040A7D4(unsigned int id)
     } while (i < 5);
 }
 
+#pragma global_optimizer off
 unsigned char *fn_8040B080(unsigned char *p, unsigned int index)
 {
     extern unsigned char lbl_80548508[];
@@ -6923,7 +6924,7 @@ unsigned char *fn_8040B080(unsigned char *p, unsigned int index)
         return 0;
     return lbl_80548508 + (slot - 1) * 0xa4 + 0x68;
 }
-
+#pragma global_optimizer reset
 unsigned char *fn_8040B0D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
