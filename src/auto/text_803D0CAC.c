@@ -29,6 +29,8 @@ extern void fn_8040CD18(void);
 extern void fn_8040D024(void);
 extern void fn_8040D210(void);
 extern void fn_8040FE08(unsigned char *, int);
+void fn_80404174(unsigned short, void *);
+void *fn_80413490(int, int, int);
 extern void fn_8040AA6C(unsigned char *, int, int);
 extern void fn_8040A01C(unsigned char *, unsigned int, int, int);
 extern const char *lbl_804D2268[];
