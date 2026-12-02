@@ -8869,7 +8869,6 @@ void fn_80431BF0(unsigned char* p, unsigned char v) {
     p[0x24] = v;
 }
 
-extern void fn_804272E0(void *);
 void *fn_80431D4C(void *p, int f) {
     if (p != 0 && f > 0) __dl__FPv(p);
     return p;
