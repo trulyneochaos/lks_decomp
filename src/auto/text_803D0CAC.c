@@ -8406,8 +8406,10 @@ unsigned char fn_804265D0(void) {
     return count;
 }
 
+#pragma global_optimizer off
 void fn_80426618(int channel, int size)
 {
+    unsigned char *base = lbl_80550740;
     struct {
         unsigned short min;
         unsigned short max;
@@ -8423,9 +8425,9 @@ void fn_80426618(int channel, int size)
     params.max = size;
     params.latency = 1;
     params.timeout = 0;
-    fn_803F6F2C(lbl_80550740[0x70a], channel, &params);
+    fn_803F6F2C(base[0x70a], channel, &params);
 }
-
+#pragma global_optimizer reset
 int fn_80426684(int value)
 {
     extern const char lbl_804D0CEC[];
