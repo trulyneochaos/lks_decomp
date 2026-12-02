@@ -1,2 +1,19 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+typedef struct Obj Obj;
+typedef struct VT { int pad[14]; int (*f38)(Obj *, int); } VT;
+struct Obj { VT *vt; int pad[0x36]; unsigned int *begin; int pad2; int count; };
+int fn_80320200(Obj *self, unsigned int id)
+{
+    unsigned int *begin = self->begin;
+    unsigned int *end = begin + self->count;
+    unsigned int *p = begin;
+    while (p != end && *p != id) {
+        p++;
+    }
+    if (p != end) {
+        return self->vt->f38(self, p - begin) != 0;
+    }
+    return 0;
+}
