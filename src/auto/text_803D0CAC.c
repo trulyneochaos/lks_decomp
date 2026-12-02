@@ -7935,6 +7935,15 @@ unsigned int fn_8041A05C(void)
     return value;
 }
 
+int fn_8041A8DC(int index)
+{
+    unsigned char *p = lbl_8054CF90[index];
+    int enabled = OSDisableInterrupts();
+    int value = *(int *)(p + 0x83c);
+    OSRestoreInterrupts(enabled);
+    return value;
+}
+
 #pragma global_optimizer off
 extern unsigned char lbl_805583D2;
 void fn_8041BF70(unsigned int value)
