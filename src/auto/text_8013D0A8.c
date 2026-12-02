@@ -8,7 +8,7 @@ struct Self { char pad[0x10]; VObj *o; };
 extern "C" void *fn_8014A978();
 extern "C" void *fn_8014B214(void *, int);
 extern "C" void fn_801498A4(void *, int);
-extern "C" short fn_801336B4(void *, void *);
+extern "C" int fn_801336B4(void *, void *);
 
 extern void *fn_8014A978(void);
 extern void *fn_8014B214(void *, short);
@@ -18,7 +18,8 @@ extern "C" int fn_8013D0A8(Self *self, int a, unsigned n)
 {
     int tmp = a;
     if (n != 1) return -1;
-    void *p = fn_8014B214(fn_8014A978(), self->o->v4());
+    void *p = fn_8014A978();
+    p = fn_8014B214(p, self->o->v4());
     fn_801498A4(p, fn_801336B4(self, &tmp));
     return 0;
 }
