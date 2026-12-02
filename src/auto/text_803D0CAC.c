@@ -5040,8 +5040,9 @@ void fn_803F71B4(void)
 
 void fn_803F722C(int i)
 {
-    unsigned char* b = lbl_80544C58 + i * 0x22;
-    unsigned char* p = b + 0x4cc;
+    struct E { unsigned char d[0x22]; };
+    struct E* arr = (struct E*)(lbl_80544C58 + 0x4cc);
+    unsigned char* p = arr[i].d;
     memset(p, 0, 0x22);
     p[0x20] = 0;
 }
@@ -5169,9 +5170,10 @@ int fn_803F88B4(void* mac)
 int fn_803F89B4(unsigned int v)
 {
     int i;
-    for (i = 0; i < 2; i++) {
-        if (*(int*)(lbl_80544C58 + 0x192c + i * 4) == 0) {
-            *(unsigned int*)(lbl_80544C58 + 0x192c + i * 4) = v;
+    int* p = (int*)(lbl_80544C58 + 0x192c);
+    for (i = 0; i < 2; i++, p++) {
+        if (*p == 0) {
+            ((unsigned int*)(lbl_80544C58 + 0x192c))[i] = v;
             return 1;
         }
     }
