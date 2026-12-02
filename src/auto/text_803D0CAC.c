@@ -3435,6 +3435,17 @@ void fn_803ECA74(void)
     (*(void (**)(int, void*))lbl_80544878)(3, 0);
 }
 
+void fn_803ECA8C(unsigned char* self)
+{
+    unsigned short* p;
+    (*(void (**)(int, unsigned char*))lbl_80544878)(2, self + 8);
+    p = (unsigned short*)fn_803E8408(0x110);
+    if (p != 0) {
+        *p = 0x207;
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803ECADC(unsigned char* self)
 {
     if (*(int*)(self + 0x108) != 0) {
