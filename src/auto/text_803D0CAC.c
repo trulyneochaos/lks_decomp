@@ -52,8 +52,8 @@ extern void fn_803F8FD0(void*, int, void*, void*);
 extern void fn_803F8D30(void*, int, int, void*, void*);
 extern void fn_803F6060(int);
 extern void fn_803F5A98(void*, void*, void*);
-extern void fn_803ED048(void);
-extern void fn_803ED0D8(void);
+extern void fn_803ED048(unsigned char*);
+extern void fn_803ED0D8(unsigned char*);
 
 extern int fn_803E7CB4(void*, char*, int);
 extern int strcmp(const char*, const char*);
