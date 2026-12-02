@@ -5274,7 +5274,7 @@ int fn_803F89B4(unsigned int v) {
 extern unsigned char lbl_804CA940[];
 extern void fn_803FF508(int);
 extern void fn_803FFA7C(int);
-extern void fn_803FFAF0(int);
+extern int fn_803FFAF0(int);
 #pragma optimize_for_size on
 int fn_803F8A04(unsigned int id) {
     unsigned char *p = lbl_80544C58;
@@ -5516,14 +5516,14 @@ int fn_803FDF14(void) {
     return 1;
 }
 
+#pragma scheduling on
 int fn_803FDF74(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e) {
-    unsigned short *header = fn_803E85A8(2);
-    unsigned char *p = (unsigned char *)header;
+    unsigned char *p = fn_803E85A8(2);
     unsigned char c2, c1, c0;
     if (p == 0) return 0;
     c2 = c[2]; c1 = c[1]; c0 = c[0];
-    header[1] = 12;
-    header[2] = 0;
+    *(unsigned short *)(p + 2) = 12;
+    *(unsigned short *)(p + 4) = 0;
     p[8] = 3;
     p[9] = 4;
     p[10] = 9;
@@ -5535,7 +5535,6 @@ int fn_803FDF74(int a, unsigned short b, const unsigned char *c, unsigned char d
     fn_803FBEB8();
     return 1;
 }
-
 unsigned char fn_803FE114(unsigned short a, int b) {
     unsigned short *header = fn_803E85A8(2);
     unsigned char *p = (unsigned char *)header;
@@ -5814,24 +5813,24 @@ int fn_803FEFF0(unsigned short *p, unsigned short value)
     return 1;
 }
 
-int fn_803FF074(unsigned char *p, int a, int b, unsigned int value)
+int fn_803FF074(unsigned short *p, int a, int b, unsigned short value)
 {
     if (p == 0) {
         p = fn_803E85A8(2);
         if (p == 0)
             return 0;
     }
-    *(unsigned short *)(p + 2) = 9;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 5;
-    p[9] = 8;
-    p[10] = 6;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    p[15] = value;
-    p[16] = value >> 8;
+    p[1] = 9;
+    p[2] = 0;
+    ((unsigned char *)p)[8] = 5;
+    ((unsigned char *)p)[9] = 8;
+    ((unsigned char *)p)[10] = 6;
+    ((unsigned char *)p)[11] = a;
+    ((unsigned char *)p)[12] = a >> 8;
+    ((unsigned char *)p)[13] = b;
+    ((unsigned char *)p)[14] = b >> 8;
+    ((unsigned char *)p)[15] = value;
+    ((unsigned char *)p)[16] = value >> 8;
     fn_803FBEB8();
     return 1;
 }
@@ -5887,6 +5886,20 @@ int fn_803FF25C(int first, unsigned short second)
     p[12] = first >> 8;
     p[13] = second;
     p[14] = second >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
+int fn_803FF2F0(void)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (!p) return 0;
+    *(unsigned short *)(p + 2) = 3;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 3;
+    p[9] = 12;
+    p[10] = 0;
+    
     fn_803FBEB8();
     return 1;
 }
