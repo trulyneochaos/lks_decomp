@@ -7745,6 +7745,15 @@ void fn_8041876C(void)
     fn_80426594();
 }
 
+unsigned char fn_80418770(int index)
+{
+    unsigned char* p = lbl_8054CF90[index];
+    int level = OSDisableInterrupts();
+    unsigned char value = p[0x983];
+    OSRestoreInterrupts(level);
+    return value;
+}
+
 extern unsigned char *lbl_8054CF90[];
 void fn_80419940(int index, int channel)
 {
