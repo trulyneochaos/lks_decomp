@@ -83,14 +83,14 @@ public:
 };
 #pragma cplusplus reset
 
-int fn_8011361C(void *self)
+#pragma cplusplus on
+extern "C" int fn_8011361C(Disp_8011361C *self)
 {
-    void *child;
-    if (((int (**)(void *))*(void **)self)[13](self) &&
-        ((int (**)(void *))*(void **)self)[68](self)) {
-        child = *(void **)((char *)self + 0x540);
+    Child_8011361C *child;
+    if (self->v34() && self->v110()) {
+        child = *(Child_8011361C **)((char *)self + 0x540);
         if (child)
-            return ((int (**)(void *))*(void **)child)[7](child);
+            return child->v1C();
         return 0;
     }
     return 0;
