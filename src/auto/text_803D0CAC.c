@@ -7110,6 +7110,15 @@ void fn_8040DB18(void *self, unsigned short value)
     fn_8040BD34(self, 7, &arg);
 }
 
+void fn_8040DB44(unsigned char *p, unsigned int index)
+{
+    unsigned char *entry = fn_8040B080(p, index);
+    if (p[0x6c] != 5)
+        fn_8040A01C(p, index, 0, 1);
+    else
+        fn_8040C978((int)entry, 9, 0);
+}
+
 void fn_8040DBAC(unsigned char *self, unsigned int index, int unused, unsigned short status)
 {
     unsigned short result = status;
