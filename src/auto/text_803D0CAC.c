@@ -253,7 +253,7 @@ void fn_803E65C4(void);
 extern void fn_80415A14(int, void (*)(void), int);
 extern void fn_8042682C(void);
 extern void fn_803EA1FC(char);
-extern void fn_803F5D34(void);
+extern int fn_803F5D34(void);
 extern void* fn_803EBA90(void* p);
 extern void fn_803F6060(int);
 extern int fn_803F5980(void);
@@ -4212,13 +4212,9 @@ void fn_803F0AF0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
-        unsigned short t0;
-        unsigned short t8;
         memset(p, 0, 0x1c);
-        t0 = 0x170a;
-        t8 = 0xc;
-        p[0] = t0;
-        p[8] = t8;
+        p[0] = 0x170a;
+        p[8] = 0xc;
         p[3] = a;
         fn_803EBA90(p);
     }
