@@ -16,8 +16,9 @@ extern char lbl_8045CAD5[];
 #pragma cplusplus reset
 extern unsigned long fn_800AEE70(void);
 extern void fn_80073C34(void *, void *);
+#pragma cplusplus on
 #pragma global_optimizer off
-void fn_8005DC08(char *self)
+extern "C" void fn_8005DC08(char *self)
 {
     char *manager;
     switch (*(short *)(self + 0x24e8)) {
@@ -26,10 +27,11 @@ void fn_8005DC08(char *self)
         break;
     case 2:
         manager = (char *)fn_800AEE70();
-        (*(void (**volatile *)(void *, unsigned int))(manager + 0xfc))[5](manager + 0xdc, *(unsigned int *)(self + 0x24ec));
+        ((ManagerInterface_8005DC08 *)(manager + 0xdc))->f3(*(unsigned int *)(self + 0x24ec));
         break;
     }
     *(short *)(self + 0x24e8) = 0;
     *(unsigned int *)(self + 0x24ec) = 0;
 }
 #pragma global_optimizer reset
+#pragma cplusplus reset
