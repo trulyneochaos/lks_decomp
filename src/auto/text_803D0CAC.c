@@ -3336,6 +3336,7 @@ void fn_803ECBB0(void) {
     }
 }
 
+extern void* fn_803E8408(int n);
 void fn_803ECC84(void) {
     void** p = (void**)(lbl_80544878 + 0x74);
     if (*p != 0) {
