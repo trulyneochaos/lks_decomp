@@ -4663,9 +4663,10 @@ int fn_803F473C(void* p)
 #pragma dont_inline reset
 void fn_803F47F4(unsigned char* self)
 {
-    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
+    void (**slot)(void*) = (void (**)(void*))(lbl_80544C58 + 0x5a8);
+    void (*cb)(void*) = *slot;
     fn_803EB5D0((int)(lbl_80544C58 + 0x590));
-    *(int*)(lbl_80544C58 + 0x5a8) = 0;
+    *slot = 0;
     if (cb != 0) {
         if (self[0] == 0) {
             cb(self + 1);
@@ -6198,6 +6199,13 @@ void fn_8040DDE0(char *self, int a, int b, int c)
 {
     if ((unsigned char)self[0x6c] == 5)
         fn_8040E870(self, a, 0, b, c);
+}
+
+extern int fn_8040B080(void);
+extern void fn_8040C978(int, int, int);
+void fn_8040DFE0(void)
+{
+    fn_8040C978(fn_8040B080(), 12, 0);
 }
 
 char *fn_804102A4(char *p, unsigned int id)
