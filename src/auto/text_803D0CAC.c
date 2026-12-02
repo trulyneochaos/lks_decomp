@@ -4251,6 +4251,7 @@ void fn_803F1928(void)
         }
     }
 }
+#pragma dont_inline reset
 
 void fn_803F1F08(unsigned short v) {
     G80544C58->slots[4].unk54 = v;
@@ -4272,7 +4273,7 @@ void fn_803F201C(unsigned char *p)
         }
     }
 }
-
+#pragma optimize_for_size off
 extern unsigned char fn_803FE114(unsigned short, int);
 extern void fn_803F4E8C(void*, int);
 void fn_803F22D4(unsigned short v)
