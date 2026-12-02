@@ -1,2 +1,19 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma global_optimizer off
+extern char lbl_80479F08[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+float fn_80279AB8(char *self, int index)
+{
+    int valid = 0;
+
+    if (index >= 0 && index < 4) {
+        valid = 1;
+    }
+    if (!valid) {
+        fn_8045BE3C(lbl_80479F08, 0x50, lbl_80479F08 + 0x4b, index, 0, 4);
+    }
+    return ((float *)(self + 0x5c))[index];
+}
+#pragma global_optimizer reset
