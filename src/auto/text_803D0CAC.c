@@ -3458,6 +3458,17 @@ void fn_803EC280(void)
     }
 }
 
+void fn_803EC7A8(char* p)
+{
+    void* r = fn_803E8408(0x110);
+    if (r != 0) {
+        *(short*)r = 0x207;
+        fn_803EBA90(r);
+    }
+    *(int*)(p + 0x108) = 0;
+    (*(void (**)(int, void*))lbl_80544878)(2, p + 8);
+}
+
 void fn_803ECA74(void)
 {
     (*(void (**)(int, void*))lbl_80544878)(3, 0);
@@ -3569,6 +3580,15 @@ void fn_803ED048(unsigned char* self) {
     (*(void (**)(int, void*))lbl_80544878)(0, buf);
     if (o != 0) {
         o[0x10] = buf[10];
+    }
+}
+
+void fn_803ED0D8(unsigned char* self) {
+    unsigned char* p = (unsigned char*)fn_803E8408(0x110);
+    if (p != 0) {
+        *(unsigned short*)p = 0x203;
+        p[8] = self[1];
+        fn_803EBA90(p);
     }
 }
 
