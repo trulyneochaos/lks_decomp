@@ -8,6 +8,15 @@ extern "C" void *fn_800733DC(unsigned long, void *);
 extern "C" void fn_802CCBBC(void *);
 extern "C" void fn_8010C778(void *, void *);
 
+class ListEntry {
+public:
+    void *operator new(unsigned long size, void *heap) { return fn_800733DC(size, heap); }
+    ListEntry() { fn_802CCBBC(this); }
+
+private:
+    unsigned char data[0x10];
+};
+
 extern "C" void *fn_802CCD2C(void *self)
 {
     void *object;
