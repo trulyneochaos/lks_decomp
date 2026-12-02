@@ -7481,6 +7481,15 @@ other:
     fn_8040C978(*(int *)(timer + 0x10), 5, 0);
 }
 
+void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
+{
+    unsigned char local[8];
+    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
+        local[0] = v;
+        fn_8040C978((int)self, 0xf, (int)local);
+    }
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
@@ -7564,6 +7573,12 @@ void fn_80415484(unsigned int count, unsigned char *data)
 int fn_80415720(void)
 {
     return 0x0;
+}
+
+void fn_80415E74(int a, int b, unsigned long len, void *buf, int e, int f)
+{
+    DCInvalidateRange(buf, len);
+    fn_80415B38(a, b, len, buf, 2, e, f, 1);
 }
 
 #pragma push
