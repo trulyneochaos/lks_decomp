@@ -3615,6 +3615,12 @@ void fn_804317F0(void* self, unsigned int v)
     *(unsigned int*)((char*)self + 0x28) = v;
 }
 
+extern int fn_803F5980(void);
+extern void fn_803F5990(void);
+void fn_80431B08(void)
+{
+}
+
 extern void fn_803ECF20(void);
 extern unsigned char lbl_804C90A0[];
 void fn_80431B74(void)
