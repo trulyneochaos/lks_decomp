@@ -5422,17 +5422,16 @@ extern void fn_803F7EB0(void*, void*);
 extern void fn_803FDA28(int);
 extern void fn_803FDA34(void);
 extern void fn_803FCD14(void);
+#pragma optimize_for_size on
 void fn_803FCCB4(void)
 {
-    void* f;
     memset(lbl_80547420, 0, 0x3ac);
-    f = (void*)fn_803FDA28;
-    *(void**)(lbl_80547420 + 0x20) = f;
-    f = (void*)fn_803FDA34;
-    *(void**)(lbl_80547420 + 0x24) = f;
-    *(unsigned char*)(lbl_80547420 + 0x28) = 5;
+    *(void**)(lbl_80547420 + 0x20) = (void*)fn_803FDA28;
+    *(void**)(lbl_80547420 + 0x24) = (void*)fn_803FDA34;
+    lbl_80547420[0x28] = 5;
     fn_803FCD14();
 }
+#pragma optimize_for_size reset
 
 void fn_803FCD14(void)
 {
