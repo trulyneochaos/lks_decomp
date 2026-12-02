@@ -3315,6 +3315,7 @@ void fn_803EBB50(void* p, int a, unsigned char b)
 }
 
 extern void* fn_803E8690();
+extern void* fn_803E8408(int n);
 void fn_803EBD30(void** p) {
     if (*p != 0) {
         fn_803E8690(*p);
