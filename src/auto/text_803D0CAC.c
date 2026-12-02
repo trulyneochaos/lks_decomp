@@ -7865,13 +7865,12 @@ unsigned char fn_80418770(int index)
 
 void fn_804197FC(int index)
 {
-    unsigned char v = lbl_8054DFA0[index];
-    if (v <= 4) {
-        int r = fn_8041F3F4(v);
+    if (lbl_8054DFA0[index] <= 4) {
+        int r = fn_8041F3F4(lbl_8054DFA0[index]);
         if (r != 0)
             fn_80424398(lbl_804CEF28, r);
     } else {
-        fn_80424398(lbl_804CEF40, v);
+        fn_80424398(lbl_804CEF40, lbl_8054DFA0[index]);
     }
 }
 
@@ -8006,8 +8005,8 @@ unsigned int fn_8041A05C(void)
 int fn_8041A278(void (*callback)(int))
 {
     extern unsigned char lbl_805583D2;
-    unsigned int active;
     unsigned int mode;
+    unsigned int active;
     int enabled;
     if (SCCheckStatus() != 0)
         return 0;
@@ -8731,14 +8730,14 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
     p[0x463] = c;
 }
 
-extern float lbl_80495D90;
+extern float lbl_80495D90[];
 extern unsigned char lbl_804D2F50[];
 void fn_8043CDE4(unsigned char* p)
 {
     *(int*)(p + 4) = 0;
     *(int*)(p + 8) = 0;
     *(int*)(p + 0xc) = 0;
-    *(float*)(p + 0x10) = lbl_80495D90;
+    *(float*)(p + 0x10) = lbl_80495D90[0];
     *(void**)(p + 0) = lbl_804D2F50;
     *(int*)(p + 0x14) = 0;
     *(int*)(p + 0x18) = 0;
