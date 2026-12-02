@@ -4248,10 +4248,10 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
     }
     o[0x16] = a1;
     o[0x18] = 1;
+    has = (a3 != 0);
     *(unsigned short*)(o + 0xe) = a2;
     o[0x13] = a4;
     o[0x15] = a5;
-    has = (a3 != 0);
     if (has) {
         fn_803EBD30((void**)(o + 4));
         if (*(unsigned short*)a3 != 0) {
@@ -4928,10 +4928,10 @@ int fn_803F56B0(unsigned int n)
     return 5;
 }
 
-int fn_803F5760(unsigned int n)
+int fn_803F5760(int n)
 {
     void* r;
-    if (n != 0 && n != 1) return 5;
+    if (n != 0 && n != 1u) return 5;
     if ((lbl_80544C58[0x643] & 0x40) == 0) return 4;
     if ((unsigned char)fn_803F3B54() == 0) return 6;
     r = fn_803E85A8(2);
@@ -6153,6 +6153,12 @@ void fn_80432E14(unsigned char* p)
     *(unsigned int*)(p + 0x10) = 0;
     *(unsigned int*)(p + 0x14) = 0;
     *(unsigned int*)(p + 0x18) = 0;
+}
+
+void fn_80432E28(unsigned char* p)
+{
+    *(float*)(p + 8) = lbl_804959D4;
+    *(float*)(p + 0xc) = lbl_804959D4;
 }
 
 void fn_80432E3C(void *self)
