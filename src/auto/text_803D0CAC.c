@@ -7361,6 +7361,25 @@ void fn_8040E044(unsigned char *entry, unsigned char channel)
     *(unsigned short *)(p + 2) = 4;
     fn_8040FE08(entry, (int)p);
 }
+
+void fn_8040E0F4(unsigned char *self, unsigned char channel)
+{
+    extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
+    unsigned char flag = self[0x6d] == 0 ? 1 : 0;
+    unsigned int header = (flag & 0x7f) << 1;
+    unsigned char *packet = fn_803E85A8(2);
+    if (packet != 0) {
+        unsigned char *payload = packet + 0x11;
+        *(unsigned short *)(packet + 4) = 9;
+        payload[0] = (header | 1) | ((unsigned int)channel << 2);
+        payload[1] = 0x73;
+        payload[2] = 1;
+        payload[3] = fn_8040F68C(3, payload);
+        *(unsigned short *)(packet + 2) = 4;
+        fn_8040FE08(self, (int)packet);
+    }
+}
+
 #pragma optimize_for_size reset
 void fn_8040E598(unsigned char *self, int flag)
 {
@@ -7543,6 +7562,20 @@ char *fn_804102A4(char *p, unsigned int id)
 
 extern unsigned char lbl_80548920[];
 unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
+
+int* fn_80410EE8(int key)
+{
+    unsigned char* b = lbl_80548920;
+    int* p = (int*)(b + 0x1224);
+    int* end = (int*)(b + 0x1224 + *(unsigned short*)(b + 0x1222) * 0x298);
+    while (p < end) {
+        if (*p == key) {
+            return p;
+        }
+        p = (int*)((char*)p + 0x298);
+    }
+    return 0;
+}
 
 #pragma global_optimizer off
 void fn_80411BBC(unsigned char *p)
