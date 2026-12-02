@@ -4006,6 +4006,7 @@ void fn_803EF7E4(unsigned char* self, unsigned short* o) {
     }
 }
 
+#pragma global_optimizer off
 void fn_803EF974(unsigned char* self, unsigned short* o) {
     unsigned char buf[16];
     unsigned int v;
@@ -4020,14 +4021,13 @@ void fn_803EF974(unsigned char* self, unsigned short* o) {
     if (self[0x15] != 0) {
         fn_803F0BB0(self, 0x170b, o);
     } else {
-        unsigned char* p = buf;
         self[0x19] = 1;
-        memset(p, 0, 0x10);
-        fn_803EB5E4(p + 8, self + 8);
-        fn_803EF4E8(self, p);
+        memset(buf, 0, 0x10);
+        fn_803EB5E4(buf + 8, self + 8);
+        fn_803EF4E8(self, buf);
     }
 }
-
+#pragma global_optimizer reset
 void fn_803EFA2C(unsigned char* a, unsigned char* b) {
     unsigned char* d = *(unsigned char**)(b + 0xc);
     fn_80429338(*(unsigned short*)(b + 6) & 0xff, d + *(unsigned short*)(d + 4) + 8, *(unsigned short*)(d + 2), a[0x1b], a[0x13], a[0x15]);
@@ -4207,6 +4207,11 @@ int fn_803F4880(void (*cb)(void*))
 void *fn_803F49D4(void)
 {
     return lbl_80544C58 + 0x648;
+}
+
+unsigned char* fn_803F49E4(void)
+{
+    return lbl_80544C58 + 0x640;
 }
 
 void fn_803F5378(void)
