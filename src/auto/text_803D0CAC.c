@@ -8121,6 +8121,17 @@ int fn_80426594(void)
     return (signed char)result;
 }
 
+extern char lbl_804D0D3C[];
+extern char lbl_804D09D4[];
+extern char lbl_804D09E4[];
+extern char lbl_804D0A08[];
+extern void fn_804266E0(int, int, int, int);
+void fn_8042682C(void)
+{
+    fn_8042939C(lbl_804D0D3C);
+    fn_804266E0(1, -1, 0, 1);
+}
+
 #pragma dont_inline reset
 void fn_80426BA0(void)
 {
