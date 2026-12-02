@@ -6234,6 +6234,13 @@ void fn_8040DB18(void *self, unsigned short value)
     fn_8040BD34(self, 7, &arg);
 }
 
+extern void fn_8040E4B0(char *, int, int, int, int, int);
+void fn_8040DCFC(char *self, int a, int b, int c, int e)
+{
+    if ((unsigned char)self[0x6c] == 5)
+        fn_8040E4B0(self, a, 0, b, c, e);
+}
+
 void fn_8040DDE0(char *self, int a, int b, int c)
 {
     if ((unsigned char)self[0x6c] == 5)
