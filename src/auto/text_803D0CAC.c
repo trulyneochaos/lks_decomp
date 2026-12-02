@@ -8257,22 +8257,23 @@ void fn_8041DDF0(unsigned char *p)
     OSRestoreInterrupts(enabled);
 }
 
+#pragma global_optimizer off
 int fn_8041F3F4(void *p, unsigned char *event)
 {
-    int result = 0;
     int enabled;
-    if (event[0] < 0x20 || event[0] > 0x3f) {
-        result = -1;
-    } else {
+    int result = 0;
+    if (event[0] >= 0x20 && event[0] <= 0x3f) {
         enabled = OSDisableInterrupts();
         lbl_804CF020[event[0] - 0x20](p, event);
         OSRestoreInterrupts(enabled);
         fn_8041A698(p);
         fn_8041A75C(p);
+    } else {
+        result = -1;
     }
     return result;
 }
-
+#pragma global_optimizer reset
 void fn_80422710(void)
 {
 }
