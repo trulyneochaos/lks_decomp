@@ -7423,6 +7423,27 @@ void fn_8040E0F4(unsigned char *self, unsigned int channel)
     }
 }
 
+void fn_8040E268(unsigned char *self, unsigned int channel)
+{
+    extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
+    unsigned char flag;
+    unsigned int header;
+    unsigned char *packet;
+    flag = self[0x6d] != 0 ? 1 : 0;
+    header = (flag & 0x7f) << 1;
+    packet = fn_803E85A8(2);
+    if (packet != 0) {
+        unsigned char *payload = packet + 0x11;
+        *(unsigned short *)(packet + 4) = 9;
+        payload[0] = (header | 1) | ((channel & 0xff) << 2);
+        payload[1] = 0x53;
+        payload[2] = 1;
+        payload[3] = fn_8040F68C(3, payload);
+        *(unsigned short *)(packet + 2) = 4;
+        fn_8040FE08(self, (int)packet);
+    }
+}
+
 #pragma optimize_for_size reset
 void fn_8040E598(unsigned char *self, int flag)
 {
@@ -8091,6 +8112,15 @@ void fn_8041C3D8(int index)
     unsigned char *p = lbl_8054CF90[index];
     p[0x8cb] = p[0x8cc];
     *(int *)(p + 0x838) = p[0x8cc] != 0;
+}
+
+void fn_8041DDF0(unsigned char *p)
+{
+    int enabled = OSDisableInterrupts();
+    p[0] = 0;
+    p[1] = 0;
+    memset(*(void **)(p + 4), 0, *(unsigned int *)(p + 8) * 0x30);
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80422710(void)
