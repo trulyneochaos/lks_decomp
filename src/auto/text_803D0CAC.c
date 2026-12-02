@@ -6600,6 +6600,15 @@ unsigned char fn_8041C38C(void)
     return lbl_805583D9;
 }
 
+char *fn_80407CEC(void *);
+void fn_80409794(void *);
+void fn_8041C3D8(int index)
+{
+    unsigned char *p = lbl_8054CF90[index];
+    p[0x8cb] = p[0x8cc];
+    *(int *)(p + 0x838) = p[0x8cc] != 0;
+}
+
 void fn_80422710(void)
 {
 }
