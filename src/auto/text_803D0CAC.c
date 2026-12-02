@@ -7633,19 +7633,16 @@ other:
 }
 
 #pragma global_optimizer off
+#pragma optimize_for_size on
 void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
 {
     unsigned char local[8];
     local[0] = v;
-    if (self[1] == 0) goto end;
-    if (self[0x68] == 2) goto body;
-    if (self[0x68] == 3) goto body;
-    goto end;
-body:
-    fn_8040C978((int)self, 0xf, (int)local);
-end:
-    ;
+    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
+        fn_8040C978((int)self, 0xf, (int)local);
+    }
 }
+#pragma optimize_for_size reset
 #pragma global_optimizer reset
 void fn_8040FD40(unsigned char* self, unsigned short v)
 {
@@ -8641,9 +8638,10 @@ int fn_80427CE4(void)
 
 void fn_80427D58(int a)
 {
+    unsigned char* base = lbl_80550740;
     if (a == 0) {
         lbl_80558400 = 0;
-        lbl_80550740[0x708] = 0;
+        base[0x708] = 0;
     } else {
         fn_8042939C(lbl_804D108C);
     }
@@ -9132,7 +9130,7 @@ void fn_80431AA0(unsigned char* self)
     unsigned int i;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
         void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        (*(void (**)(void))(*(void***)obj)[4])();
+        ((void (*)(void))(*(void***)obj)[4])();
     }
 }
 
