@@ -7190,7 +7190,7 @@ void fn_80432E14(unsigned char* p)
 
 void fn_80432E28(unsigned char* p)
 {
-    float f = *(const float*)&lbl_804959D4;
+    float f = lbl_804959D4[0];
     *(float*)(p + 8) = f;
     *(float*)(p + 0xc) = f;
 }
