@@ -3686,8 +3686,8 @@ int fn_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d)
     buf[0x25] = 0;
     memcpy(buf + 0xff, d, 0x10);
     buf[0xfe] = 1;
-    cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     buf[0x10f] = 1;
+    cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     if (cb) cb(3, buf);
     return 1;
 }
@@ -3735,20 +3735,28 @@ void fn_803ED7B4(unsigned char* a, int b, int c, int e, unsigned char d) {
     }
 }
 
+#pragma global_optimizer off
 void fn_803EDAC0(unsigned char* self) {
     unsigned char buf[8];
-    void (*f)(int, void*);
     if (self[0] == 0) {
         fn_803EB5E4(buf, self + 3);
         buf[6] = 1;
-        f = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
         buf[7] = self[2];
-        f(7, buf);
+        (*(void (**)(int, void*))(lbl_805448F4 + 0x50))(7, buf);
     }
 }
-
+#pragma global_optimizer reset
 void fn_803EE05C(void)
 {
+}
+
+void fn_803EE2E8(void)
+{
+    unsigned short* p = (unsigned short*)fn_803E8408(8);
+    if (p != 0) {
+        *p = 0x201;
+        fn_803EBA90(p);
+    }
 }
 
 void fn_803F5378(void)
