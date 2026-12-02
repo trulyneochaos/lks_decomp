@@ -4524,7 +4524,7 @@ int fn_803F49F4(int v)
     return old;
 }
 
-void fn_803F4B08(void* src, short a, short b)
+void fn_803F4B08(void* src, short a, unsigned long n)
 {
     unsigned char buf[0x114];
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x61c);
@@ -4532,8 +4532,8 @@ void fn_803F4B08(void* src, short a, short b)
     *(void**)(lbl_80544C58 + 0x61c) = 0;
     if (cb != 0) {
         *(short*)(buf + 0) = a;
-        *(short*)(buf + 2) = b;
-        memcpy(buf + 4, src, 0x10c);
+        *(short*)(buf + 2) = n;
+        memcpy(buf + 4, src, n);
         cb(buf);
     }
 }
