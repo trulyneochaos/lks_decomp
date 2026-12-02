@@ -3666,6 +3666,12 @@ int fn_803ED5D8(unsigned char* a, int b, unsigned char* c, int d)
     return 0;
 }
 
+void fn_803ED65C(void* a)
+{
+    void (*cb)(int, void*) = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
+    if (cb) cb(0, a);
+}
+
 extern void fn_803ED6C0(int a);
 void fn_803ED684(unsigned char* self) {
     if (self[0xc] != 0) {
