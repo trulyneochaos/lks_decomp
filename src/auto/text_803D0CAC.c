@@ -4928,6 +4928,11 @@ unsigned char* fn_803F5E6C(void) {
 void fn_803F62C8(void) {
 }
 
+void fn_803F6DD4(void) {
+    fn_803F6C7C(0, 0, 0, 0x1f);
+    fn_803F9CD8(0, 0, 0x1f);
+}
+
 void* fn_803F8534(void* p)
 {
     return fn_803E8690(p);
