@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern unsigned char lbl_80544730[];
+extern unsigned char lbl_80544C58[];
+extern unsigned char lbl_80557438[];
+extern int fn_803CA3CC(void*, void*, int);
+extern void fn_803FF2F0(void);
 extern unsigned char lbl_804C90A0[];
 extern void fn_803ECB64(void);
 extern void fn_803ECF20(void);
@@ -3881,17 +3885,16 @@ void fn_803EE2E8(void)
 
 void fn_803EE320(unsigned char* a, int b, unsigned int c, void* d)
 {
-    unsigned char* p = (unsigned char*)fn_803E8408(0x20);
-    if (p != 0) {
-        unsigned char* s = a;
-        *(unsigned short*)p = 0x107;
-        fn_803EB5E4(p + 8, s);
-        p[0xe] = b;
+    unsigned short* h = (unsigned short*)fn_803E8408(0x20);
+    if (h != 0) {
+        *h = 0x107;
+        fn_803EB5E4((unsigned char*)(h + 4), a);
+        ((unsigned char*)h)[0xe] = b;
         if (b != 0) {
-            p[0xf] = c;
-            memcpy(p + 0x10, d, c);
+            ((unsigned char*)h)[0xf] = c;
+            memcpy(h + 8, d, c);
         }
-        fn_803EBA90(p);
+        fn_803EBA90(h);
     }
 }
 
@@ -3918,9 +3921,9 @@ int fn_803EE51C(unsigned short* p)
 {
     int i = 0;
     do {
-        unsigned char idx = lbl_804955C4[(*p & 0xff) * 3 + i];
+        unsigned char idx = (lbl_804955C4 + i)[(*p & 0xff) * 3];
         if (idx == 0xd)
-            return 1;
+            break;
         lbl_80495590[idx](p);
         i++;
     } while (i < 2);
@@ -4013,6 +4016,23 @@ void fn_803F09B8(unsigned short a, int b)
         p[9] = 2;
         *(int*)(p + 0x10) = b;
         p[0xa] = 0;
+        fn_803EBA90(p);
+    }
+}
+
+void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e)
+{
+    unsigned char* p = (unsigned char*)fn_803E8408(0x1c);
+    if (p != 0) {
+        memset(p, 0, 0x1c);
+        *(unsigned short*)p = 0x170a;
+        *(unsigned short*)(p + 0x10) = 0xb;
+        *(unsigned short*)(p + 6) = 0xff;
+        *(unsigned short*)(p + 0xe) = b;
+        p[0x12] = c;
+        p[0x13] = d;
+        memcpy(p + 0x14, e, 8);
+        fn_803EB5E4(p + 8, a);
         fn_803EBA90(p);
     }
 }
