@@ -4966,17 +4966,17 @@ int fn_803F6E70(int flags, void *idxp, void *cbp) {
     unsigned char *p;
     if (flags & 4) {
         if (*idx >= 2) return 5;
-        lbl_80544C58[*idx * 8 + 0x558] = 0;
+        (lbl_80544C58 + *idx * 8)[0x558] = 0;
         return 0;
     }
     p = lbl_80544C58;
-    for (i = 0; i < 2; i++, p += 8) {
+    for (i = 0; i < 2; p += 8, i++) {
         if (p[0x558] == 0) {
             if (flags & 2) {
                 if (cbp == 0) return 5;
                 *(void**)(lbl_80544C58 + i * 8 + 0x554) = cbp;
             }
-            lbl_80544C58[i * 8 + 0x558] = flags;
+            (lbl_80544C58 + i * 8)[0x558] = flags;
             *idx = i;
             return 0;
         }
