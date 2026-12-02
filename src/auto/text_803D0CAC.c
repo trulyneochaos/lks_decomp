@@ -4189,6 +4189,7 @@ void fn_803F09B8(unsigned short a, int b)
     }
 }
 
+#pragma optimize_for_size on
 void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
@@ -4205,7 +4206,7 @@ void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned c
         fn_803EBA90(p);
     }
 }
-
+#pragma optimize_for_size off
 void fn_803F0AF0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
@@ -4323,6 +4324,7 @@ void fn_803F1F08(unsigned short v) {
     G80544C58->slots[4].unk54 = v;
 }
 
+#pragma optimize_for_size on
 void fn_803F201C(unsigned char *p)
 {
     S80544C58Entry *e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
@@ -4339,7 +4341,7 @@ void fn_803F201C(unsigned char *p)
         }
     }
 }
-#pragma optimize_for_size off
+#pragma optimize_for_size reset
 extern unsigned char fn_803FE114(unsigned short, int);
 extern void fn_803F4E8C(void*, int);
 void fn_803F22D4(unsigned short v)
@@ -5475,6 +5477,22 @@ int fn_803FDF74(int a, int b, unsigned char *c, unsigned char d, unsigned char e
     return 1;
 }
 
+int fn_803FE19C(int a, int b) {
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short *)(p + 2) = 7;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 7;
+    p[9] = 4;
+    p[10] = 4;
+    p[0xb] = a;
+    p[0xc] = a >> 8;
+    p[0xd] = b;
+    p[0xe] = b >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
 void fn_803FE228(unsigned char *p, unsigned char *k, unsigned char c) {
     *(unsigned short*)(p + 2) = 10;
     *(unsigned short*)(p + 4) = 0;
@@ -5505,6 +5523,21 @@ void fn_803FE288(unsigned char *p, unsigned char *k, unsigned char c) {
     p[0x10] = k[0];
     p[0x11] = c;
     fn_803FBEB8();
+}
+
+int fn_803FE8B4(unsigned short a, unsigned char b) {
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short *)(p + 2) = 6;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0x13;
+    p[9] = 4;
+    p[10] = 3;
+    p[0xb] = a;
+    p[0xc] = a >> 8;
+    p[0xd] = b;
+    fn_803FBEB8();
+    return 1;
 }
 
 unsigned char fn_80404460(unsigned int v) {
