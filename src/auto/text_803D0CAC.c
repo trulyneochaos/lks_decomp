@@ -4223,6 +4223,11 @@ unsigned short fn_803F23BC(void)
     return n;
 }
 
+unsigned char fn_803F2418(void)
+{
+    return lbl_80544C58[0x27bf];
+}
+
 int fn_803F337C(void* key)
 {
     unsigned char* e;
