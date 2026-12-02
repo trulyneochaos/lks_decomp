@@ -6,7 +6,11 @@
 extern void *fn_80165AF4(void *);
 extern void *fn_80165650(void *, void *, int);
 extern void fn_80165508(void *, unsigned int, void *);
-int fn_801655CC(void *a, void *b, unsigned int c, void **d)
+
+#pragma cplusplus on
+#include "src/auto/virtual_80165414.h"
+
+extern "C" int fn_801655CC(void *a, void *b, unsigned int c, void **d)
 {
     char buf[0x28];
     void *object = fn_80165AF4(a);
