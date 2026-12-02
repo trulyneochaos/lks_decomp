@@ -7139,6 +7139,19 @@ void fn_8040BD18(unsigned int v, int i)
     ((unsigned int*)(lbl_80548508 + 0x3c))[i - 0x40] = v;
 }
 
+void fn_8040BD34(void* self, int event, unsigned short* data)
+{
+    switch (*(unsigned char*)((char*)self + 0x6c)) {
+    case 0: fn_8040BD78(self, event, data); return;
+    case 1: fn_8040BF8C(self, event, data); return;
+    case 2: fn_8040C148(self, event, data); return;
+    case 3: fn_8040C270(self, event, data); return;
+    case 4: fn_8040C3E4(self, event, data); return;
+    case 5: fn_8040C504(self, event, data); return;
+    case 6: fn_8040C61C(self, event, data); return;
+    }
+}
+
 extern int lbl_80558400;
 extern unsigned char lbl_80550740[];
 extern char lbl_804D108C[];
@@ -7979,6 +7992,14 @@ unsigned int fn_8041A05C(void)
     unsigned int value = lbl_805583D4;
     OSRestoreInterrupts(enabled);
     return value;
+}
+
+unsigned int fn_8041A640(int index)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned int value = *(unsigned int *)(lbl_8054CF90[index] + 0x8b0);
+    OSRestoreInterrupts(enabled);
+    return value & ~((int)~((value + 1) | (-1 - value)) >> 31);
 }
 
 int fn_8041A8DC(int index)
