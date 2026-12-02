@@ -22,3 +22,20 @@ extern "C" int fn_8016FEB0(void);
 extern "C" float fn_8016F998(void* a);
 extern "C" int fn_80186BE4(void);
 extern "C" VObj* fn_801870AC(int a, short b);
+
+extern "C" int fn_80174E18(char* self, int mode)
+{
+    if (mode != 2) {
+        return 0;
+    }
+    {
+        short s = fn_8016FEB0();
+        float f = fn_8016F998(self + 8);
+        VObj* o = fn_801870AC(fn_80186BE4(), s);
+        if (o == 0) {
+            return 0;
+        }
+        o->vA0(f);
+    }
+    return 1;
+}
