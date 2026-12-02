@@ -3639,13 +3639,13 @@ void fn_803ED164(unsigned char* a) {
 }
 extern void fn_803CE4F0(void*, const void*, int);
 void fn_803ED1F0(unsigned char* a) {
-    void* p;
+    short* p;
     fn_803EBACC((int)(lbl_80544878 + 0x58));
     p = fn_803E8408(0x110);
     if (p != 0) {
-        fn_803EB5E4((unsigned char*)p + 8, lbl_80544878 + 0x1a);
-        fn_803CE4F0((char*)p + 0xe, a + 4, 0x20);
-        *(short*)p = 0x204;
+        fn_803EB5E4((unsigned char*)(p + 4), lbl_80544878 + 0x1a);
+        fn_803CE4F0(p + 7, a + 4, 0x20);
+        *p = 0x204;
         fn_803EBA90(p);
     }
 }
@@ -3773,6 +3773,17 @@ void fn_803EDFBC(unsigned char* self)
 #pragma global_optimizer reset
 void fn_803EE05C(void)
 {
+}
+
+void fn_803EE060(void)
+{
+    void* r;
+    lbl_805447B8[0x7e] = 1;
+    r = fn_803E85A8(2);
+    if (r != 0) {
+        fn_803FF9C4(r, 0);
+    }
+    fn_803F3AAC(fn_803EE05C);
 }
 
 void fn_803EE138(void)
