@@ -25,4 +25,3 @@ int fn_8014399C(void* self, int key)
     return 0;
 }
 #pragma pop
-typedef struct { short v; short pad[13]; } Buf8014399C;
