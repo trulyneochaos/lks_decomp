@@ -60,6 +60,12 @@ extern void fn_8040F868(void *);
 extern void fn_8040DB18(void *, unsigned short);
 extern const float lbl_804959D4[];
 extern unsigned char lbl_804CA4BC[];
+typedef struct {
+    unsigned char flags[8];
+    unsigned char firstAlarm[4][0x30];
+    unsigned char secondAlarm[4][0x30];
+    unsigned char *entries[4];
+} StateAlarmTable;
 extern unsigned char lbl_80553FF8[];
 extern unsigned char* lbl_8054CF90[];
 extern unsigned char lbl_8054DFA0[];
@@ -9452,6 +9458,20 @@ int fn_80433BB0(void *self, int index, int value)
 int fn_80433BE0(void *self, int index)
 {
     return *(unsigned char*)((char*)self + index * 0x68 + 0x62) != 0;
+}
+
+extern char *lbl_80554198;
+extern char *lbl_80554190;
+extern char lbl_804D1EA0[];
+extern void fn_8039F810(void *, int, int);
+extern int fn_8042CD28(unsigned int *, unsigned int *);
+void fn_80433DB8(void) {
+    if (lbl_80554198 != 0) {
+        void (*callback)(void);
+        fn_8039F810(lbl_80554198 + 0x14680, 1, 0);
+        callback = *(void (**)(void))(lbl_80554198 + 0x14348);
+        if (callback != 0) callback();
+    }
 }
 
 extern int fn_803F3B54(void);
