@@ -3207,17 +3207,21 @@ void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
 
 int fn_803EB618(unsigned char* a, unsigned char* b)
 {
+    unsigned char* c;
+    unsigned char* d;
     if (a[0] != b[0])
         return -1;
+    c = a + 2;
+    d = b + 2;
     if (a[1] != b[1])
         return -1;
-    if (a[2] != b[2])
+    if (c[0] != d[0])
         return -1;
-    if (a[3] != b[3])
+    if (c[1] != d[1])
         return -1;
-    if (a[4] != b[4])
+    if (c[2] != d[2])
         return -1;
-    if (a[5] != b[5])
+    if (c[3] != d[3])
         return -1;
     return 0;
 }
@@ -3293,14 +3297,17 @@ void fn_803EBACC(int value)
 void fn_803EBAE0(void)
 {
     int i;
+    unsigned char** pp = (unsigned char**)lbl_805447B8;
 
     for (i = 0; i < 0x1a; i++) {
-        unsigned char* obj = *(unsigned char**)(lbl_805447B8 + i * 4);
-        if (obj != 0) {
+        unsigned char* obj = *pp;
+        if (obj == 0) break;
+        {
             void (*f)(unsigned char*) = *(void (**)(unsigned char*))(obj + 4);
-            if (f != 0)
-                f(obj);
+            if (f == 0) break;
+            f(obj);
         }
+        pp++;
     }
 }
 
@@ -3329,6 +3336,11 @@ extern void fn_803F473C(void *self);
 void fn_803EBFF0(void *self)
 {
     fn_803F473C((char *)self + 8);
+}
+
+void fn_803ECA74(void)
+{
+    (*(void (**)(int, void*))lbl_80544878)(3, 0);
 }
 
 void fn_803ECBB0(void) {
