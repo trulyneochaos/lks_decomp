@@ -7378,10 +7378,12 @@ void fn_8040E61C(unsigned char *p, int flag)
 {
     unsigned char *packet = fn_803E85A8(2);
     if (packet) {
+        unsigned short total = 2;
+        int bits = (-flag | flag) >> 31;
         *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x61;
+        packet[0x14] = (bits & 2) | 0x61;
         packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = 2;
+        *(unsigned short *)(packet + 2) = total;
         fn_8040E318(p, 0, packet);
     }
 }
@@ -7407,10 +7409,15 @@ void fn_8040E98C(unsigned char *p, int flag, unsigned char *packet)
     unsigned char *header;
     if (*offset < 0x10) {
         unsigned char *src = packet + *offset + *len + 7;
-        unsigned char *dst = packet + *len + 0x17;
         unsigned short i;
-        for (i = 0; i < *len; i++)
-            *dst-- = *src--;
+        unsigned char *dst = packet + *len + 0x17;
+        for (i = 0; i < *len;) {
+            unsigned char byte = *src;
+            ++i;
+            --src;
+            *dst = byte;
+            --dst;
+        }
         *offset = 0x10;
     }
     *offset -= 2;
@@ -7572,6 +7579,18 @@ void fn_80414598(unsigned char *self)
     self[0] = 0;
 }
 
+unsigned char fn_804153F4(unsigned char *key, unsigned char *entry)
+{
+    unsigned short type = *(unsigned short *)key;
+    if (type != (*(unsigned short *)(entry + 6) & 0xfff))
+        return 0;
+    if (type == 2)
+        return *(unsigned short *)(key + 4) == *(unsigned short *)(entry + 8);
+    if (type == 4)
+        return *(unsigned int *)(key + 4) == *(unsigned int *)(entry + 8);
+    return fn_803CA3CC(key + 4, entry + 8, 0x10) == 0;
+}
+
 void fn_80415484(unsigned int count, unsigned char *data)
 {
     unsigned short i;
@@ -7680,6 +7699,23 @@ void fn_80419940(int index, int channel)
     if (channel == -1)
         return;
     fn_803F08A0(p[0x8c3]);
+}
+
+extern char lbl_804CEF6C[];
+extern char lbl_804CEF88[];
+extern char lbl_804CEFA4[];
+int fn_80419AB4(int idx, int value)
+{
+    int level;
+    unsigned char* p;
+    int old;
+    fn_80424398(lbl_804CEF6C);
+    level = OSDisableInterrupts();
+    p = lbl_8054CF90[idx];
+    old = *(int*)(p + 0x8a8);
+    *(int*)(p + 0x8a8) = value;
+    OSRestoreInterrupts(level);
+    return old;
 }
 
 int fn_8041D6B8(void *, unsigned int, unsigned char, int);
