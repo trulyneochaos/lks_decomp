@@ -8028,6 +8028,20 @@ void fn_8041BF70(unsigned int value)
     lbl_805583D2 = level;
     OSRestoreInterrupts(enabled);
 }
+
+int fn_8041BFC0(int index);
+int fn_8041C0F8(int index)
+{
+    unsigned char *p = lbl_8054CF90[index];
+    int enabled = OSDisableInterrupts();
+    int handle = *(int *)(p + 0x8bc);
+    int state = *(int *)(p + 0x8dc);
+    OSRestoreInterrupts(enabled);
+    if (handle == -1 || state == 0 || fn_8041BFC0(index) != 0)
+        return 0;
+    return 1;
+}
+
 #pragma global_optimizer reset
 
 extern unsigned char lbl_805583D9;
