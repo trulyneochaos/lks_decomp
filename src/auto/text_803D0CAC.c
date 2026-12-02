@@ -4445,17 +4445,15 @@ done:
 
 int fn_803F337C(void* key)
 {
-    unsigned char* e;
-    unsigned char* found;
     int i;
+    unsigned char* e = lbl_80544C58 + 0x1f30;
+    unsigned char* found;
 
-    e = lbl_80544C58 + 0x1f30;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < 0x10; i++, e += 0x88) {
         if ((e[0x76] & 0x80) != 0 && fn_803CA3CC(e + 0x1c, key, 6) == 0) {
             found = e;
             goto done;
         }
-        e += 0x88;
     }
     found = 0;
 done:
@@ -4932,14 +4930,9 @@ int fn_803F5980(void)
 unsigned char* fn_803F5E6C(void) {
     unsigned char* e = lbl_80544C58 + 0x16e4;
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 12; i++) {
         if (e[0x1a] != 0) return e + 8;
-        if (e[0x36] != 0) return e + 0x24;
-        if (e[0x52] != 0) return e + 0x40;
-        if (e[0x6e] != 0) return e + 0x5c;
-        if (e[0x8a] != 0) return e + 0x78;
-        if (e[0xa6] != 0) return e + 0x94;
-        e += 0xa8;
+        e += 0x1c;
     }
     return 0;
 }
@@ -5189,6 +5182,32 @@ int fn_803FA9FC(unsigned int id, int arg)
     return 3;
 }
 
+void fn_803FB2A0(unsigned int id, unsigned short v) {
+    unsigned char* p = fn_803F35E8(id);
+    if (p != 0) {
+        unsigned short* q;
+        *(unsigned short*)(p + 0x1a) = v | 0x8000;
+        q = (unsigned short*)fn_803F5DAC(p + 0x1c);
+        if (q != 0) {
+            *q = v | 0x8000;
+        }
+    }
+}
+
+extern void fn_803F9A9C(void*, void*);
+extern void fn_803F7EB0(void*, void*);
+extern void fn_803FDA28(int);
+extern void fn_803FDA34(void);
+extern void fn_803FCD14(void);
+void fn_803FCCB4(void)
+{
+    memset(lbl_80547420, 0, 0x3ac);
+    *(void**)(lbl_80547420 + 0x20) = (void*)fn_803FDA28;
+    *(void**)(lbl_80547420 + 0x24) = (void*)fn_803FDA34;
+    lbl_80547420[0x28] = 5;
+    fn_803FCD14();
+}
+
 void fn_803FCD14(void)
 {
     *(void **)(lbl_80547420 + 0x84) = (void *)fn_803FCD84;
@@ -5229,6 +5248,27 @@ int fn_803FDE0C(unsigned int param_1)
     default:
         return 0x114;
     }
+}
+
+int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
+{
+    unsigned char *p = fn_803E85A8(2);
+
+    if (p == 0) {
+        return 0;
+    }
+    *(unsigned short *)(p + 2) = 8;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 1;
+    p[9] = 4;
+    p[10] = 5;
+    p[0xb] = param_1[2];
+    p[0xc] = param_1[1];
+    p[0xd] = param_1[0];
+    p[0xe] = param_2;
+    p[0xf] = param_3;
+    fn_803FBEB8();
+    return 1;
 }
 
 unsigned char fn_80404460(unsigned int v) {
