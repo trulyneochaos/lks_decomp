@@ -7780,6 +7780,20 @@ int fn_80419AB4(int idx, int value)
     return old;
 }
 
+int fn_80419B1C(int idx, int value)
+{
+    int level;
+    unsigned char* p;
+    int old;
+    fn_80424398(lbl_804CEF88);
+    level = OSDisableInterrupts();
+    p = lbl_8054CF90[idx];
+    old = *(int*)(p + 0x8a4);
+    *(int*)(p + 0x8a4) = value;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 int fn_80419BEC(int index)
 {
     int level = OSDisableInterrupts();
