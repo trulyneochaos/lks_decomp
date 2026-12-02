@@ -7447,6 +7447,16 @@ void fn_8040F964(int self)
     fn_803EB5D0(self);
 }
 
+void fn_8040F9BC(unsigned char *entry, int ticks)
+{
+    extern const char lbl_804CDF18[];
+    unsigned char *timer = entry + 0x70;
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, const char *, int))fn_803EAFAC)(0x90003, lbl_804CDF18, ticks);
+    *(unsigned char **)(timer + 0x10) = entry;
+    fn_803EB560(timer, 0xc, ticks);
+}
+
 extern const char lbl_804CDF18[];
 extern const char lbl_804CDF3C[];
 void fn_8040FA3C(unsigned char *entry)
@@ -7509,6 +7519,21 @@ char *fn_80414494(unsigned int id)
     for (i = 0; i < 4; ++i, p += 0x478) {
         if (p[0] && *(unsigned short *)(p + 0x22) == id)
             return (char *)p;
+    }
+    return 0;
+}
+
+char *fn_80414524(void)
+{
+    extern unsigned char lbl_80548920[];
+    unsigned char *p;
+    int i;
+    for (i = 0, p = lbl_80548920 + 0x3c; i < 4; i++, p += 0x478) {
+        if (!p[0]) {
+            memset(p, 0, 0x478);
+            *(unsigned char **)(p + 0x18) = p;
+            return (char *)p;
+        }
     }
     return 0;
 }
