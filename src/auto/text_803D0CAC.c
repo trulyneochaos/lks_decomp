@@ -7075,9 +7075,9 @@ void fn_804317F0(void* self, unsigned int v)
     *(unsigned int*)((char*)self + 0x28) = v;
 }
 
-unsigned int fn_80431898(unsigned char *p, unsigned short index)
+unsigned int fn_80431898(unsigned char *p, int index)
 {
-    return ((unsigned int *)fn_8044A080(p + 8, index))[1];
+    return ((unsigned int *)fn_8044A080(p + 8, (unsigned short)index))[1];
 }
 
 unsigned char fn_80431A68(unsigned char* p)
