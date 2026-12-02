@@ -3588,8 +3588,6 @@ int fn_80432708(int* p) {
     return p[3];
 }
 
-extern void* fn_803E8408(int n);
-extern void* memcpy(void* d, const void* s, unsigned long n);
 void fn_804327E4(void) {
 }
 
