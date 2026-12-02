@@ -6678,11 +6678,10 @@ void *fn_804091C8(int owner, void *arg)
 }
 
 #pragma optimize_for_size on
-#pragma global_optimizer off
 unsigned char *fn_80409224(unsigned short value)
 {
     unsigned char *entry = lbl_80547D20 + 0x650;
-    int i;
+    unsigned short i;
     for (i = 0; i < 8; i++, entry += 0x2c) {
         if (entry[0] == 0) {
             entry[0] = 1;
@@ -6693,7 +6692,6 @@ unsigned char *fn_80409224(unsigned short value)
     return 0;
 }
 #pragma optimize_for_size reset
-#pragma global_optimizer reset
 
 void fn_80409270(unsigned char* p)
 {
@@ -6710,6 +6708,24 @@ unsigned char *fn_80409280(int handle)
             return entry;
     }
     return 0;
+}
+
+void fn_80409480(unsigned int *dst, unsigned int *src)
+{
+    unsigned int a, b;
+    if (((unsigned char *)src)[6] == 0) return;
+    a = src[2];
+    b = src[3];
+    dst[22] = a;
+    dst[23] = b;
+    a = src[4];
+    b = src[5];
+    dst[24] = a;
+    dst[25] = b;
+    a = src[6];
+    b = src[7];
+    dst[26] = a;
+    dst[27] = b;
 }
 
 extern unsigned char lbl_80540E80[];
