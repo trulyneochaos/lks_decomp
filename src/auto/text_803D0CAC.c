@@ -5,7 +5,7 @@ extern const char lbl_804CB708[];
 extern const char lbl_804CB720[];
 extern unsigned short fn_80403AE0(int, void *);
 extern void fn_80400778(void *);
-extern const float lbl_804959D4;
+extern const float lbl_804959D4[];
 extern unsigned char lbl_804CA4BC[];
 extern unsigned char lbl_80553FF8[];
 unsigned char* fn_803F5DAC(unsigned char*);
