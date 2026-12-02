@@ -4008,6 +4008,12 @@ void* fn_803F8534(void* p)
     return fn_803E8690(p);
 }
 
+extern void fn_803FD850(int, int);
+void fn_803FDA28(int a)
+{
+    fn_803FD850(0, a);
+}
+
 int fn_804243E8(void);
 void fn_8040447C(void)
 {
