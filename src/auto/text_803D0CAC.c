@@ -9,6 +9,8 @@ extern unsigned char lbl_804C90A0[];
 extern void fn_803ECB64(void);
 extern void fn_803ECF20(void);
 extern unsigned char lbl_805447B8[];
+extern void fn_80429338(int, void*, int, int, int, int);
+extern char lbl_8055F728[];
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
@@ -3927,7 +3929,7 @@ int fn_803EE51C(unsigned short* p)
 {
     int i = 0;
     do {
-        unsigned char idx = lbl_804955C4[i + (*p & 0xff) * 3];
+        unsigned char idx = (lbl_804955C4 + i)[(*p & 0xff) * 3];
         if (idx == 0xd)
             break;
         lbl_80495590[idx](p);
@@ -3953,13 +3955,13 @@ void fn_803EE6E4(void)
 
 void fn_803EEDFC(unsigned char* a, unsigned char b, unsigned short c, unsigned char d)
 {
-    unsigned char* p = (unsigned char*)fn_803E8408(0x14);
+    unsigned short* p = (unsigned short*)fn_803E8408(0x14);
     if (p) {
-        *(unsigned short*)p = 0x109;
-        p[0xe] = b;
-        *(unsigned short*)(p + 0x10) = c;
-        p[0x12] = d;
-        fn_803EB5E4(p + 8, a);
+        *p = 0x109;
+        *(unsigned char*)(p + 7) = b;
+        p[8] = c;
+        *(unsigned char*)(p + 9) = d;
+        fn_803EB5E4((unsigned char*)(p + 4), a);
         fn_803EBA90(p);
     }
 }
@@ -4000,8 +4002,7 @@ void fn_803EF7E4(unsigned char* self, unsigned short* o) {
 }
 
 void fn_803EF974(unsigned char* self, unsigned short* o) {
-    unsigned char a[8];
-    unsigned char b[16];
+    unsigned char buf[16];
     unsigned int v;
     if (o != 0) {
         v = o[3] & 0xff;
@@ -4011,13 +4012,13 @@ void fn_803EF974(unsigned char* self, unsigned short* o) {
     if (lbl_80558390 >= 4) {
         ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0x503, lbl_804C9354, v);
     }
-    if (self[0x15] == 0) {
-        self[0x19] = 1;
-        memset(a, 0, 0x10);
-        fn_803EB5E4(b, self + 8);
-        fn_803EF4E8(self, a);
-    } else {
+    if (self[0x15] != 0) {
         fn_803F0BB0(self, 0x170b, o);
+    } else {
+        self[0x19] = 1;
+        memset(buf, 0, 0x10);
+        fn_803EB5E4(buf + 8, self + 8);
+        fn_803EF4E8(self, buf);
     }
 }
 
