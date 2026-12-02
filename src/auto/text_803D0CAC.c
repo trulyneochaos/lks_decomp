@@ -4214,7 +4214,7 @@ extern void fn_803EBD30(void**);
 void fn_803F1240(unsigned char* p) {
     unsigned char v;
     if (p[0x16] != 0xff)
-        lbl_80544A28[p[0x16] + 0x214] = 0x10;
+        *(lbl_80544A28 + 0x214 + p[0x16]) = 0x10;
     v = p[0x12];
     fn_803EBD30((void**)(p + 4));
     memset(p, 0, 0x20);
@@ -5274,6 +5274,11 @@ void fn_80429628(int i, float a, float b)
     unsigned char* p = lbl_80552988 + i * 0x538;
     *(float*)(p + 0x8c) = a;
     *(float*)(p + 0x90) = b;
+}
+
+void fn_8042C398(int param_1)
+{
+    lbl_80552988[param_1 * 0x538 + 0x520] = 0;
 }
 
 unsigned int fn_8042D4FC(const unsigned int *words)
