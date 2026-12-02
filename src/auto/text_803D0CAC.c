@@ -3750,6 +3750,15 @@ void fn_803EE05C(void)
 {
 }
 
+void fn_803EE138(void)
+{
+    unsigned short *p = (unsigned short *)fn_803E8408(8);
+    if (p != 0) {
+        *p = 0x101;
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803EE1A8(void* src)
 {
     unsigned char* p = (unsigned char*)fn_803E8408(0x28);
