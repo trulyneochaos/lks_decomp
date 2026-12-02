@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void dtor_802AF8F4(void *p);
+int fn_802B31E0(void)
+{
+    return 0x77;
+}
+
 int fn_802B31E8(void) {
     return 0x78;
 }
