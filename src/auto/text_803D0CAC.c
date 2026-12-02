@@ -7032,6 +7032,19 @@ void fn_8040D91C(int a, void* b)
     fn_803E8690(b);
 }
 
+void fn_8040D9EC(unsigned char *p, int mode)
+{
+    p[0x73] = mode;
+    if (mode == 0)
+        fn_8040FE08(p, 0);
+    if (lbl_80548508[0x64] == 0) {
+        if (mode == 0)
+            fn_8040AA6C(p, 0, 1);
+        else
+            fn_8040AA6C(p, 0, 0);
+    }
+}
+
 void fn_8040DB18(void *self, unsigned short value)
 {
     unsigned short arg = value;
