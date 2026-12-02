@@ -4215,13 +4215,13 @@ void fn_803F0AF0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
-        int v0 = 0x170a;
-        int v8 = 0xc;
+        unsigned short* q;
         memset(p, 0, 0x1c);
-        *(unsigned short*)p = v0;
-        *(unsigned short*)(p + 8) = v8;
-        *(unsigned short*)(p + 3) = a;
-        fn_803EBA90(p);
+        p[0] = 0x170a;
+        q = p;
+        p[8] = 0xc;
+        p[3] = a;
+        fn_803EBA90(q);
     }
 }
 
@@ -5644,16 +5644,16 @@ int fn_803FE7A8(unsigned short a, unsigned short b)
 
 int fn_803FE838(unsigned short a)
 {
-    unsigned char* p = fn_803E85A8(2);
-    if (p == 0)
+    unsigned char *p = fn_803E85A8(2);
+    if (!p)
         return 0;
-    *(unsigned short*)(p + 2) = 5;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x11;
+    ((unsigned short *)p)[2] = 0;
+    ((unsigned short *)p)[1] = 5;
+    p[8] = 17;
     p[9] = 4;
-    p[0xa] = 2;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
+    p[10] = 2;
+    p[11] = a;
+    p[12] = a >> 8;
     fn_803FBEB8();
     return 1;
 }
@@ -5692,7 +5692,7 @@ int fn_803FEB34(unsigned short v)
         return 0;
     *(unsigned short *)(p + 2) = 5;
     *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1d;
+    p[8] = 29;
     p[9] = 4;
     p[10] = 2;
     p[0xb] = v;
@@ -5732,6 +5732,24 @@ void fn_803FEE10(unsigned char *p, unsigned char *k, unsigned char c)
     p[0x10] = k[0];
     p[0x11] = c;
     fn_803FBEB8();
+}
+
+int fn_803FEFF0(unsigned char *p, unsigned int value)
+{
+    if (p == 0) {
+        p = fn_803E85A8(2);
+        if (p == 0)
+            return 0;
+    }
+    *(unsigned short *)(p + 2) = 5;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 4;
+    p[9] = 8;
+    p[10] = 2;
+    p[11] = value;
+    p[12] = value >> 8;
+    fn_803FBEB8();
+    return 1;
 }
 
 unsigned char fn_80404460(unsigned int v) {
@@ -6235,6 +6253,13 @@ void fn_8043319C(void *self)
 
 void fn_804331AC(void)
 {
+}
+
+void fn_804332C8(int i, int status)
+{
+    if (status != 0) return;
+    if (i >= 4) return;
+    lbl_80553FF8[i] = 1;
 }
 
 void fn_80433310(int* p)
