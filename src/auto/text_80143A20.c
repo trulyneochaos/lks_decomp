@@ -7,10 +7,11 @@ int fn_801336B4(void *, int *);
 int fn_80133804(void *, int *);
 int fn_80139F24(void *, int);
 int fn_8014E488(void);
-#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_80143A20(void *self, int key)
 {
-    short a, b, v;
+    short a, b;
+    int v;
     int *e;
     a = fn_801336B4(self, &key);
     b = fn_80133804(self, &key);
@@ -19,7 +20,7 @@ int fn_80143A20(void *self, int key)
         v = fn_8014E488();
     }
     e = (int *)(*(char **)((char *)self + 8) + b * 8);
-    e[1] = v;
+    e[1] = (short)v;
     e[0] = 2;
     return 0;
 }
