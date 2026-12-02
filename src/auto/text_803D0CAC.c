@@ -6445,8 +6445,7 @@ int fn_80403EA4(void *handle, unsigned char *data)
             ((void (*)(int, const char *, void *))fn_803EAFAC)(0x80001, lbl_804CBFD0, handle);
         return 0;
     }
-    data[0x24] = 0;
-    fn_80404480(p, 0x17, data);
+    fn_80404480(p, 0x17, (data[0x24] = 0, data));
     return 1;
 }
 
@@ -6520,6 +6519,7 @@ void fn_80404480(void *entry, int event, void *data)
     }
 }
 
+#pragma global_optimizer off
 void fn_80405CE8(void *address, int unused, unsigned int enabled)
 {
     unsigned char args[7];
@@ -6534,13 +6534,13 @@ void fn_80405CE8(void *address, int unused, unsigned int enabled)
             fn_803EAF94(0x80001, lbl_804CCCC4);
         return;
     }
-    event = -(__cntlzw(enabled) >> 5);
+    event = -(int)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
     for (entry = *(char **)(entry + 8); entry; entry = next) {
         next = *(char **)(entry + 8);
         fn_80404480(entry, (unsigned char)(event + 8), args);
     }
 }
-
+#pragma global_optimizer reset
 int fn_80405D9C(unsigned short id, int reason)
 {
     char *entry;
@@ -6844,6 +6844,25 @@ void fn_80409610(void)
         if (p[0] && *(unsigned short *)(p + 0x28) != 0xffff)
             fn_80405D9C(*(unsigned short *)(p + 0x28), 0xff);
     }
+}
+
+void fn_8040A7D4(unsigned int id)
+{
+    extern unsigned char lbl_80548508[];
+    extern char lbl_804CD4B0[];
+    extern void fn_8040AC94(void *, int);
+    unsigned char *p;
+    int i;
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, void *))fn_803EAF94)(0x90003, lbl_804CD4B0);
+    p = lbl_80548508 + 0x68;
+    i = 0;
+    do {
+        if (*(unsigned int *)(p + 0x6c) == id)
+            fn_8040AC94(p, 0x12);
+        i++;
+        p += 0xa4;
+    } while (i < 5);
 }
 
 extern unsigned char lbl_80540E80[];
