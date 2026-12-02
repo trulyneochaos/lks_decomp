@@ -4651,6 +4651,8 @@ void fn_803F4184(unsigned char* p)
         lbl_80544C58[0x63a] = p[4];
         *(unsigned short*)(lbl_80544C58 + 0x63c) = p[5] + (p[6] << 8);
         *(unsigned short*)(lbl_80544C58 + 0x63e) = p[7] + (p[8] << 8);
+        lbl_80544C58[0x64e] = 4;
+        lbl_80544C58[0x64f] = 4;
     } else {
         lbl_80544C58[0x64f] = 4;
         lbl_80544C58[0x64e] = 4;
@@ -4658,8 +4660,6 @@ void fn_803F4184(unsigned char* p)
         fn_803FF2F0();
         return;
     }
-    lbl_80544C58[0x64e] = 4;
-    lbl_80544C58[0x64f] = 4;
     fn_803EB560(lbl_80544C58 + 0x574, 1, 1);
     fn_803FFE0C();
 }
@@ -5990,7 +5990,7 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
     fn_803FBEB8();
     return 1;
 }
-
+#pragma scheduling reset
 void fn_803FF98C(void *buffer, int value)
 {
     unsigned char *p = buffer;
@@ -7351,10 +7351,9 @@ void fn_804349C0(void) {
 }
 
 void fn_80399C38(void);
-void fn_80433214(void);
+void fn_80433214(unsigned char *);
 void fn_804382BC(void) {
-    fn_80399C38();
-    fn_80433214();
+    fn_80433214(((unsigned char *(*)(void))fn_80399C38)());
 }
 
 int fn_8043C6CC(void* self)
