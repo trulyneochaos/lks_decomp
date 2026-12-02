@@ -4998,19 +4998,19 @@ void fn_803F71B4(void)
 {
     unsigned char* b = lbl_80544C58;
     void (*f)(void*, int, int, int) = 0;
-    int n = 4;
-    if (b[0x565] != 0x80) {
-        unsigned char* e = b + b[0x565] * 8;
+    unsigned char idx = b[0x565];
+    if (idx != 0x80) {
+        unsigned char* e = b + (unsigned char)(idx << 0) * 8;
         if ((e[0x558] & 2) != 0)
             f = *(void (**)(void*, int, int, int))(e + 0x554);
     }
     b = lbl_80544C58;
     b[0x558] = 0;
-    b[0x564] = n;
+    b[0x564] = 4;
     b[0x560] = 0;
     if (f == 0)
         return;
-    f(b + n * 0x11c + 0x3c, 5, 0xc, 0);
+    f(b + b[0x564] * 0x11c + 0x3c, 5, 0xc, 0);
 }
 
 void fn_803F722C(int i)
@@ -5040,6 +5040,16 @@ void fn_803F782C(int a)
         }
         lbl_80544C58[0x564] = 4;
     }
+}
+
+void fn_803F7B04(void)
+{
+    *(unsigned short*)(lbl_80544C58 + 0x18f6) = 0xffff;
+    *(unsigned int*)(lbl_80544C58 + 0x18f8) = lbl_80495750[0];
+    *(unsigned int*)(lbl_80544C58 + 0x18fc) = lbl_80495750[1];
+    *(unsigned int*)(lbl_80544C58 + 0x1900) = lbl_80495750[2];
+    *(unsigned int*)(lbl_80544C58 + 0x1904) = lbl_80495750[3];
+    lbl_80544C58[0x1909] = 2;
 }
 
 int fn_803F8230(unsigned int i)
@@ -5102,6 +5112,7 @@ int fn_803F87E4(unsigned int a) {
     return 0;
 }
 
+#pragma global_optimizer off
 int fn_803F8854(void) {
     unsigned char *b = lbl_80544C58;
     int n = 0;
@@ -5114,7 +5125,7 @@ int fn_803F8854(void) {
     if (c < 7) { if (c >= 2) n++; }
     return n;
 }
-
+#pragma global_optimizer reset
 int fn_803F88B4(void* mac)
 {
     int i;
@@ -5238,6 +5249,12 @@ void fn_803FB2A0(unsigned int id, unsigned short v) {
             *q = v | 0x8000;
         }
     }
+}
+
+void* fn_803FB8CC(void* key) {
+    unsigned char* p = fn_803F36A0(key);
+    if (p != 0) return p + 0x10;
+    return 0;
 }
 
 extern void fn_803F9A9C(void*, void*);
