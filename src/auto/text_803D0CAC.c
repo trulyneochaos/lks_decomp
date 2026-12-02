@@ -109,7 +109,7 @@ extern unsigned char* lbl_805573F0;
 extern void fn_803FFB64(void*, void*);
 extern void fn_803EE6FC(void);
 extern void fn_803EEDFC(unsigned char*, unsigned char, unsigned short, unsigned char);
-extern void fn_803F6E70(int, void*, void*);
+extern int fn_803F6E70(int, void*, void*);
 extern void fn_803EEA7C(void*, int);
 extern unsigned char lbl_80547D20[];
 extern unsigned char lbl_804CA218[];
