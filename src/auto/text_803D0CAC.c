@@ -128,6 +128,12 @@ extern void fn_803EEDFC(unsigned char*, unsigned char, unsigned short, unsigned 
 extern int fn_803F6E70(int, void*, void*);
 extern void fn_803EEA7C(void*, int);
 extern unsigned char lbl_80547D20[];
+extern void *fn_8044A080(void *, int);
+extern const char lbl_804CB8B4[];
+extern int fn_8040402C(void *);
+extern const char lbl_804CBD00[], lbl_804CBD34[];
+extern unsigned char *fn_80409280(int);
+extern const char lbl_804CBFB0[], lbl_804CBFD0[];
 extern unsigned char lbl_804CA218[];
 extern unsigned char lbl_804CA258[];
 extern void fn_803FF98C(void*, int);
