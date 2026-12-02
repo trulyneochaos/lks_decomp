@@ -3487,7 +3487,6 @@ void fn_803ECC84(void) {
     }
 }
 
-extern void fn_803EBA90(void* p);
 void fn_803ECCC8(void) {
     void** p = (void**)(lbl_80544878 + 0x74);
     if (*p != 0) {
