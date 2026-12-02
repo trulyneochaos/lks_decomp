@@ -4717,10 +4717,7 @@ void fn_803F47F4(unsigned char* self)
 {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
     fn_803EB5D0((int)(lbl_80544C58 + 0x590));
-    {
-        void* zero = 0;
-        *(void**)(lbl_80544C58 + 0x5a8) = zero;
-    }
+    *(void**)(lbl_80544C58 + 0x5a8) = 0;
     if (cb != 0) {
         if (self[0] == 0) {
             cb(self + 1);
@@ -6001,15 +5998,11 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
 {
     unsigned char* p = fn_803E85A8(2);
     if (p == 0) return 0;
-    {
-        unsigned short len = 10, off = 0;
-        unsigned char cmd = 0x12, grp = 0xc, sz = 7;
-        *(unsigned short*)(p + 2) = len;
-        *(unsigned short*)(p + 4) = off;
-        p[8] = cmd;
-        p[9] = grp;
-        p[10] = sz;
-    }
+    *(unsigned short*)(p + 2) = 10;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 0x12;
+    p[9] = 0xc;
+    p[10] = 7;
     p[0xb] = k[5];
     p[0xc] = k[4];
     p[0xd] = k[3];
@@ -7271,6 +7264,18 @@ void fn_8040E00C(unsigned char *p, unsigned int index, int event)
     fn_8040C978((int)fn_8040B080(p, index), 0xe, event);
 }
 
+void fn_8040E598(unsigned char *self, int flag)
+{
+    unsigned char *packet = fn_803E85A8(2);
+    if (packet != 0) {
+        *(unsigned short *)(packet + 4) = 0xc;
+        packet[0x14] = (((int)(-(unsigned int)flag | (unsigned int)flag) >> 31) & 2) | 0xa1;
+        packet[0x15] = 1;
+        *(unsigned short *)(packet + 2) = 2;
+        fn_8040E318(self, 0, packet);
+    }
+}
+
 void fn_8040E61C(unsigned char *p, int flag)
 {
     unsigned char *packet = fn_803E85A8(2);
@@ -7346,6 +7351,14 @@ void fn_8040F868(void *self)
         fn_803E8690(item);
     memset(p, 0, 0x78);
     p[0x6c] = 0;
+}
+
+void fn_8040F8F0(void *self, int arg)
+{
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, char *, int))fn_803EAFAC)(0x90003, lbl_804CDEF8, arg);
+    *(void **)((unsigned char *)self + 0x10) = self;
+    fn_803EB560(self, 0xb, arg);
 }
 
 extern const char lbl_804CDF18[];
