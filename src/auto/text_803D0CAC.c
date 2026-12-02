@@ -5139,6 +5139,7 @@ extern unsigned char lbl_804CA940[];
 extern void fn_803FF508(int);
 extern void fn_803FFA7C(int);
 extern void fn_803FFAF0(int);
+#pragma optimize_for_size on
 int fn_803F8A04(unsigned int id) {
     unsigned char *p = lbl_80544C58;
     int i;
@@ -5150,7 +5151,7 @@ int fn_803F8A04(unsigned int id) {
     }
     return 0;
 }
-
+#pragma optimize_for_size reset
 void fn_803F8A58(int a, void *b, int c) {
     if (lbl_80544C58[0x27c0] >= 3) {
         ((void (*)(int, void *, int, void *, int))fn_803EAFDC)(0xd0002, lbl_804CA940, a, b, c);
