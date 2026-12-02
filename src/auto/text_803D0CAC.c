@@ -4986,7 +4986,7 @@ unsigned char* fn_803F5DAC(unsigned char* p)
 #pragma opt_propagation off
 unsigned char* fn_803F5E6C(void) {
     unsigned char* e = lbl_80544C58 + 0x16e4;
-    int i;
+    unsigned char i;
     for (i = 0; i < 12; i++) {
         if (e[0x1a] != 0) return e + 8;
         e += 0x1c;
