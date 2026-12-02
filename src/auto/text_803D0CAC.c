@@ -3360,16 +3360,15 @@ void fn_803EBB48(unsigned char a) {
     lbl_80558390 = a;
 }
 
-#pragma push
-#pragma optimize_for_size off
-#pragma use_lmw_stmw off
+#pragma dont_inline on
 void fn_803EBB50(void* p, int a, unsigned char b)
 {
     fn_803E9614((unsigned int*)p);
     *(int*)((char*)p + 0xc) = a;
     *((unsigned char*)p + 0x10) = b;
 }
-
+#pragma dont_inline reset
+#pragma pop
 extern void* fn_803E8690();
 extern void* fn_803E8408(int n);
 extern void fn_803CE4F0(void*, const void*, int);
