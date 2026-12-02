@@ -4672,6 +4672,17 @@ void fn_803F5228(void* a) {
     }
 }
 
+void fn_803F5248(void)
+{
+    unsigned char* g = lbl_80544C58;
+    *(unsigned char**)(g + 0x1678) = g + 0x6d4;
+    memset(g + 0x658, 0, 0x1020);
+    *(short*)(g + 0x670) = 1;
+    *(short*)(g + 0x674) = 2;
+    *(short*)(g + 0x678) = 0x1002;
+    fn_8040FE6C(*(void**)(g + 0x1678), 4000, 1, g + 0x674, 0, 0);
+}
+
 void fn_803F5378(void)
 {
 }
