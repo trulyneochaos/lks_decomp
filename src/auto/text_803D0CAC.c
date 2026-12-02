@@ -4932,31 +4932,42 @@ int fn_803F56B0(unsigned int n)
     return 5;
 }
 
-int fn_803F5760(int n)
+int fn_803F5760(unsigned int n)
 {
     void* r;
-    int ret;
     if (n != 0 && n != 1) return 5;
-    if ((lbl_80544C58[0x643] & 0x40) == 0) {
-        ret = 4;
-    } else if ((unsigned char)fn_803F3B54() == 0) {
-        ret = 6;
+    if ((lbl_80544C58[0x643] & 0x40) == 0) return 4;
+    if ((unsigned char)fn_803F3B54() == 0) return 6;
+    r = fn_803E85A8(2);
+    if (r != 0) {
+        fn_80400434(r, n);
     } else {
-        r = fn_803E85A8(2);
-        if (r != 0) {
-            fn_80400434(r, n);
-            ret = 0;
-        } else {
-            ret = 3;
-        }
+        return 3;
     }
-    return ret;
+    return 0;
 }
 
 #pragma dont_inline on
 int fn_803F5980(void)
 {
     return lbl_80544C58[0x1848];
+}
+
+unsigned char* fn_803F5DAC(unsigned char* p)
+{
+    unsigned char* e = lbl_80544C58 + 0x16e4;
+    int i;
+    if (lbl_80544C58[0x27c0] >= 3) {
+        ((void (*)(int, void*, int, int, int, int, int, int))fn_803EB024)(0xd0002, lbl_804CA4BC,
+            p[0], p[1], p[2], p[3], p[4], p[5]);
+    }
+    for (i = 0; i < 12; i++) {
+        if (e[0x1a] != 0 && fn_803CA3CC(e + 0xa, p, 6) == 0) {
+            return e + 8;
+        }
+        e += 0x1c;
+    }
+    return 0;
 }
 
 unsigned char* fn_803F5E6C(void) {
@@ -5959,6 +5970,11 @@ void fn_8042C3B4(int i) {
 int fn_8042C838(unsigned char* p, unsigned int idx)
 {
     return *(int*)(p + 8) + (idx % *(unsigned int*)(p + 4)) * 8;
+}
+
+int fn_8042D4E8(unsigned int* p)
+{
+    return *(int*)*p + p[1];
 }
 
 unsigned int fn_8042D4FC(const unsigned int *words)
