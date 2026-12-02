@@ -6585,6 +6585,19 @@ void fn_804315D8(void)
 {
 }
 
+void fn_80431700(unsigned char *p)
+{
+    p[0x18] = 0;
+    p[4] = 0;
+    p[5] = 0;
+    p[6] = 0;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+    p[10] = 0;
+    p[11] = 0;
+}
+
 void fn_804317F0(void* self, unsigned int v)
 {
     *(unsigned int*)((char*)self + 0x28) = v;
