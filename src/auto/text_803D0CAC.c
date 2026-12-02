@@ -4954,6 +4954,17 @@ void fn_803F6DD4(void) {
     fn_803F9CD8(0, 0, 0x1f);
 }
 
+int fn_803F70FC(void *key, unsigned char *out) {
+    unsigned char i;
+    unsigned char *p = lbl_80544C58 + 0x34;
+    for (i = 0; i < 4; i++, p += 0x11c) {
+        if (p[0x119] != 0 && fn_803CA3CC(p + 8, key, 6) == 0) break;
+    }
+    if (i == 4) return 7;
+    *out = lbl_80544C58[i * 0x22 + 0x4ec];
+    return 0;
+}
+
 void fn_803F71B4(void)
 {
     unsigned char* b = lbl_80544C58;
@@ -5354,6 +5365,13 @@ int fn_8043283C(void)
 
 void fn_80432844(void *self, void *arg) {
     *(void **)((char *)self + 0x24) = arg;
+}
+
+void fn_80432E14(unsigned char* p)
+{
+    *(unsigned int*)(p + 0x10) = 0;
+    *(unsigned int*)(p + 0x14) = 0;
+    *(unsigned int*)(p + 0x18) = 0;
 }
 
 void fn_80432E3C(void *self)
