@@ -7665,6 +7665,34 @@ restore:
     return value;
 }
 
+extern unsigned char lbl_805583A0;
+extern unsigned char lbl_8055747C;
+extern char lbl_80557480[4];
+extern char lbl_804CE658[];
+extern void fn_803CC960(const char *, va_list);
+unsigned char fn_80428D64(void)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned char state = lbl_80550740[0x6e5];
+    OSRestoreInterrupts(enabled);
+    return state;
+}
+
+void fn_80429338(int event, void *data, int length, int a, int b, int status)
+{
+    extern unsigned char lbl_80550740[];
+    extern const char lbl_804D1A40[];
+    extern void fn_8042939C(const char *, ...);
+    void (*callback)(int, void *, int);
+    if ((unsigned int)status == 3) {
+        callback = *(void (**)(int, void *, int))(lbl_80550740 + 0x6ec);
+        if (callback)
+            callback(event, data, length);
+    } else {
+        fn_8042939C(lbl_804D1A40, status);
+    }
+}
+
 int fn_80429394(void)
 {
     return 0x0;
@@ -7746,13 +7774,12 @@ int fn_8042D698(void)
 void fn_80430F04(unsigned char *p, int mode, float a, float b, float c)
 {
     float value;
-    int zero = 0;
     *(int *)(p + 0x18) = mode;
     *(float *)(p + 4) = a;
     *(float *)(p + 8) = b;
     *(float *)(p + 0x10) = c;
     *(int *)(p + 0x14) = 0;
-    p[0x1c] = zero;
+    p[0x1c] = 0;
     if (mode == 1)
         value = (float)(double)a;
     else
