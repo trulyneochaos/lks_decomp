@@ -6045,13 +6045,13 @@ void fn_803FF57C(unsigned char *p, unsigned char *k, unsigned char c)
     fn_803FBEB8();
 }
 
-#pragma optimize_for_size on
+#pragma opt_propagation off
 int fn_803FF79C(unsigned char* k, unsigned char c)
 {
     unsigned char* p = fn_803E85A8(2);
     if (p == 0) return 0;
-    ((unsigned short*)p)[1] = 10;
-    ((unsigned short*)p)[2] = 0;
+    *(unsigned short*)(p + 2) = 10;
+    *(unsigned short*)(p + 4) = 0;
     p[8] = 0x12;
     p[9] = 0xc;
     p[10] = 7;
@@ -6065,7 +6065,7 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
     fn_803FBEB8();
     return 1;
 }
-#pragma optimize_for_size reset
+#pragma opt_propagation reset
 void fn_803FF98C(void *buffer, int value)
 {
     unsigned char *p = buffer;
@@ -7747,6 +7747,7 @@ void* fn_804125E0(unsigned char* self, void* data)
 {
     unsigned char* p;
     unsigned char* node;
+    unsigned char* next;
     if (*(unsigned int*)(self + 4) < 0x14) {
         return 0;
     }
@@ -7756,12 +7757,12 @@ void* fn_804125E0(unsigned char* self, void* data)
     *(int*)(p + 0) = 0;
     *(int*)(p + 4) = 0;
     memcpy(p + 0xc, data, 6);
-    if (*(unsigned char**)(self + 8) == 0) {
+    node = *(unsigned char**)(self + 8);
+    if (node == 0) {
         *(unsigned char**)(self + 8) = p;
     } else {
-        node = *(unsigned char**)(self + 8);
-        while (*(unsigned char**)(node + 4) != 0) {
-            node = *(unsigned char**)(node + 4);
+        while ((next = *(unsigned char**)(node + 4)) != 0) {
+            node = next;
         }
         *(unsigned char**)(node + 4) = p;
     }
@@ -8347,14 +8348,15 @@ int fn_8042530C(void *arg0, void *arg1) {
 
 int fn_8042532C(void)
 {
+    unsigned char* base = lbl_80550740;
     unsigned char* p;
     int i;
-    p = lbl_80550740 + 0xe4;
+    p = base + 0xe4;
     for (i = 0; i < 10; i++, p += 0x60) {
         if (p[0x59] > 1)
             fn_803F2F18(p + 0x40);
     }
-    p = lbl_80550740 + 0x4a4;
+    p = base + 0x4a4;
     for (i = 0; i < 6; i++, p += 0x60) {
         if (p[0x59] > 1)
             fn_803F2F18(p + 0x40);
