@@ -5500,12 +5500,10 @@ int fn_803FDE0C(unsigned int param_1)
     case 6:
         return 0x115;
     case 7:
-        return 0x114;
     case 8:
         return 0x114;
-    default:
-        return 0x114;
     }
+    return 0x114;
 }
 
 int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
@@ -6522,6 +6520,27 @@ void fn_80404480(void *entry, int event, void *data)
     }
 }
 
+void fn_80405CE8(void *address, int unused, unsigned int enabled)
+{
+    unsigned char args[7];
+    char *entry;
+    char *next;
+    int event;
+    args[6] = enabled;
+    memcpy(args, address, 6);
+    entry = fn_80407CEC(address);
+    if (!entry) {
+        if (lbl_80547D20[0] >= 2)
+            fn_803EAF94(0x80001, lbl_804CCCC4);
+        return;
+    }
+    event = -(__cntlzw(enabled) >> 5);
+    for (entry = *(char **)(entry + 8); entry; entry = next) {
+        next = *(char **)(entry + 8);
+        fn_80404480(entry, (unsigned char)(event + 8), args);
+    }
+}
+
 int fn_80405D9C(unsigned short id, int reason)
 {
     char *entry;
@@ -6817,6 +6836,16 @@ void fn_804095D0(unsigned int *dst, unsigned int *src)
     dst[21] = b;
 }
 
+void fn_80409610(void)
+{
+    int i;
+    unsigned char *p;
+    for (i = 0, p = lbl_80547D20 + 8; i < 4; i++, p += 0x5c) {
+        if (p[0] && *(unsigned short *)(p + 0x28) != 0xffff)
+            fn_80405D9C(*(unsigned short *)(p + 0x28), 0xff);
+    }
+}
+
 extern unsigned char lbl_80540E80[];
 void fn_803EA7D8(void *);
 void fn_803EA9E0(void *, void (*)(void));
@@ -6880,6 +6909,19 @@ char *fn_804102A4(char *p, unsigned int id)
 
 extern unsigned char lbl_80548920[];
 unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
+
+void fn_80411BBC(unsigned char *p)
+{
+    extern void fn_80412120(void *, int, int);
+    extern void fn_80411A8C(void *, int, int);
+    if (p[0x475]) {
+        p[0x474] = 3;
+        fn_80412120(p, 0, 0);
+    } else {
+        *(unsigned short *)(p + 0x46c) = 0;
+        fn_80411A8C(p, 0, 0);
+    }
+}
 
 int fn_80415720(void)
 {
