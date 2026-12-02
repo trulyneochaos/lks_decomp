@@ -8030,6 +8030,15 @@ unsigned char fn_8041C38C(void)
     return lbl_805583D9;
 }
 
+int fn_8041C394(int index)
+{
+    unsigned char *p = lbl_8054CF90[index];
+    int enabled = OSDisableInterrupts();
+    int value = *(int *)(p + 0x838);
+    OSRestoreInterrupts(enabled);
+    return value;
+}
+
 char *fn_80407CEC(void *);
 void fn_80409794(void *);
 void fn_8041C3D8(int index)
