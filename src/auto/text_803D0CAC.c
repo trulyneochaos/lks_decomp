@@ -7822,6 +7822,17 @@ void fn_804154D4(const char *fmt, ...)
     }
 }
 
+void fn_8041557C(const char *fmt, ...)
+{
+    va_list args;
+    if (lbl_8055747C) {
+        OSReport(lbl_804CE658);
+        va_start(args, fmt);
+        fn_803CC960(fmt, args);
+        va_end(args);
+    }
+}
+
 #pragma global_optimizer reset
 int fn_80415720(void)
 {
@@ -8267,6 +8278,30 @@ void fn_8042682C(void)
 {
     fn_8042939C(lbl_804D0D3C);
     fn_804266E0(1, -1, 0, 1);
+}
+
+extern const char lbl_804D0D70[];
+extern int lbl_8055840C;
+extern void fn_803EE2E8(void);
+int fn_8042686C(void)
+{
+    unsigned char *base = lbl_80550740;
+    int enabled;
+    int result;
+    fn_8042939C(lbl_804D0D70);
+    lbl_8055840C = 1;
+    result = 0;
+    enabled = OSDisableInterrupts();
+    if ((unsigned char)base[0x708] == 3) {
+        if ((signed char)base[0x6e8] != 0) {
+            if (base[0xc] == 3)
+                fn_803EE2E8();
+            base[0x6e8] = 0;
+        }
+        result = 1;
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
 }
 
 #pragma dont_inline reset
