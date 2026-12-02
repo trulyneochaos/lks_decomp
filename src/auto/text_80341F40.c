@@ -25,6 +25,12 @@ typedef struct {
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma optimize_for_size on
+extern void *fn_80190C30(void *p);
+void *fn_80341F40(char *self)
+{
+    return fn_80190C30(self + 0x1210);
+}
+
 int fn_80341F48(const unsigned char* p) {
     return p[0x11f8] != 0;
 }
