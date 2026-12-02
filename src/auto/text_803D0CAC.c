@@ -78,7 +78,7 @@ void fn_803F57F8(int, int, int);
 void fn_803EE6E4(void);
 unsigned short fn_803F23BC(void);
 void fn_803EDAA4(void);
-void fn_803F2F18(void*);
+int fn_803F2F18(void*);
 void fn_803EBF34(void);
 void fn_803EBB50(void*, int, unsigned char);
 extern void (*lbl_80495590[])(unsigned short*);
