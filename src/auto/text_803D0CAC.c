@@ -4489,15 +4489,21 @@ int fn_803F4908(unsigned short* p)
 int fn_803F4954(void* p)
 {
     unsigned char* b = lbl_80544C58;
+    int ret;
     void* r;
     memcpy(b + 0x648, p, 3);
-    if (b[0x64e] < 2)
-        return 0xc;
-    r = fn_803E85A8(2);
-    if (r == 0)
-        return 3;
-    fn_803FFB64(r, p);
-    return 0;
+    if (b[0x64e] <= 1) {
+        ret = 0xc;
+    } else {
+        r = fn_803E85A8(2);
+        if (r != 0) {
+            fn_803FFB64(r, p);
+            ret = 0;
+        } else {
+            ret = 3;
+        }
+    }
+    return ret;
 }
 
 void *fn_803F49D4(void)
@@ -4519,15 +4525,15 @@ int fn_803F49F4(int v)
 
 void fn_803F4B08(void* src, short a, unsigned long n)
 {
-    unsigned char buf[0x110];
+    struct { short a; short b; unsigned char d[0x108]; } m;
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x61c);
     lbl_80544C58[0x650] = 0;
     *(void**)(lbl_80544C58 + 0x61c) = 0;
     if (cb != 0) {
-        *(short*)(buf + 0) = a;
-        *(short*)(buf + 2) = n;
-        memcpy(buf + 4, src, n);
-        cb(buf);
+        m.a = a;
+        m.b = n;
+        memcpy(m.d, src, n);
+        cb(&m);
     }
 }
 
