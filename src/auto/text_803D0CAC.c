@@ -3377,6 +3377,10 @@ void fn_803ECD0C(void) {
     (*(void (**)(int, int))lbl_80544878)(4, 0);
 }
 
+void fn_803ECD68(void) {
+    (*(void (**)(int, int))lbl_80544878)(4, 0);
+}
+
 void fn_803ED278(void)
 {
     fn_803F5D34();
