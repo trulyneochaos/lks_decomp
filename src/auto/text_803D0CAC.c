@@ -5239,15 +5239,25 @@ int fn_803F88B4(void* mac)
     return 0;
 }
 
+#pragma optimize_for_size on
 int fn_803F893C(unsigned int* s)
 {
-    *(Q2*)(lbl_80544C58 + 0x190c) = *(Q2*)s;
-    *(Q2*)(lbl_80544C58 + 0x1914) = *(Q2*)(s + 2);
-    *(Q2*)(lbl_80544C58 + 0x191c) = *(Q2*)(s + 4);
+    unsigned int a, b;
+    unsigned int* d = (unsigned int*)(lbl_80544C58 + 0x190c);
+    a = s[0]; b = s[1];
+    d[0] = a;
+    d[1] = b;
+    a = s[2]; b = s[3];
+    d[2] = a;
+    d[3] = b;
+    a = s[4]; b = s[5];
+    d[4] = a;
+    d[5] = b;
     if (lbl_80544C58[0x27c0] >= 4)
         ((void (*)(int, void*))fn_803EAF94)(0xd0003, lbl_804CA8A8);
     return 1;
 }
+#pragma optimize_for_size reset
 
 #pragma optimize_for_size on
 int fn_803F89B4(unsigned int v) {
