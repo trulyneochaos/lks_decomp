@@ -134,6 +134,8 @@ extern int fn_8040402C(void *);
 extern const char lbl_804CBD00[], lbl_804CBD34[];
 extern unsigned char *fn_80409280(int);
 extern const char lbl_804CBFB0[], lbl_804CBFD0[];
+extern void *fn_804091C8(int, void *);
+extern void fn_80404480(void *, int, void *);
 extern unsigned char lbl_804CA218[];
 extern unsigned char lbl_804CA258[];
 extern void fn_803FF98C(void*, int);
@@ -6649,6 +6651,28 @@ char *fn_80407D74(unsigned short id)
 unsigned char fn_80407E04(void)
 {
     return lbl_80547D20[1];
+}
+
+void fn_80408170(unsigned char *p, int a, int b, unsigned short c)
+{
+    extern unsigned char *fn_80407E14(unsigned short, int, int, int);
+    extern void fn_80406144(void *, int, void *);
+    extern char lbl_804CD1AC[];
+    unsigned char *packet = fn_80407E14(*(unsigned short *)(p + 0x28), 8, 3, b);
+    if (packet == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, const char *))fn_803EAF94)(0x80001, lbl_804CD1AC);
+        return;
+    }
+    packet[0x14] = 0;
+    packet[0x15] = 0;
+    packet[0x16] = a;
+    packet[0x17] = a >> 8;
+    packet[0x18] = c;
+    packet[0x19] = c >> 8;
+    packet[0x1a] = 0;
+    packet[0x1b] = 0;
+    fn_80406144(p, 0, packet);
 }
 
 void fn_80419F5C(int, int);
