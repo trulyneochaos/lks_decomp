@@ -3912,6 +3912,11 @@ void fn_803EE6E4(void)
     fn_803F6E70(4, lbl_805448F4 + 0x95, 0);
 }
 
+void fn_803EF08C(unsigned char* p)
+{
+    fn_803EEA7C(p + 8, 1);
+}
+
 void fn_803EF310(void) {
     unsigned char buf[8];
     unsigned char i;
