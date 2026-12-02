@@ -4151,13 +4151,14 @@ void fn_803F08A0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(8);
     if (p != 0) {
+        unsigned short* q;
         memset(p, 0, 8);
         *p = 0x1701;
+        q = p;
         p[3] = a;
-        fn_803EBA90(p);
+        fn_803EBA90(q);
     }
 }
-#pragma scheduling reset
 void fn_803F0904(unsigned char* src, unsigned char a, unsigned char b)
 {
     unsigned char* p = (unsigned char*)fn_803E8408(0x10);
@@ -4175,7 +4176,7 @@ void fn_803F0904(unsigned char* src, unsigned char a, unsigned char b)
         }
     }
 }
-
+#pragma global_optimizer reset
 void fn_803F09B8(unsigned short a, int b)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x14);
@@ -4665,14 +4666,13 @@ void fn_803F47F4(unsigned char* self)
 {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
     fn_803EB5D0((int)(lbl_80544C58 + 0x590));
-    *(void**)(lbl_80544C58 + 0x5a8) = 0;
-    if (cb == 0) {
-        return;
-    }
-    if (self[0] == 0) {
-        cb(self + 1);
-    } else {
-        cb(0);
+    *(int*)(lbl_80544C58 + 0x5a8) = 0;
+    if (cb != 0) {
+        if (self[0] == 0) {
+            cb(self + 1);
+        } else {
+            cb(0);
+        }
     }
 }
 #pragma global_optimizer reset
@@ -4882,18 +4882,18 @@ void fn_803F5378(void)
 {
 }
 
-int fn_803F5600(unsigned int a)
+int fn_803F5600(int a)
 {
     void* r;
     unsigned char* g = lbl_80544C58;
     if (a == 0) goto handle;
-    if (a == 1) goto handle;
+    if ((unsigned int)a == 1) goto handle;
     return 5;
 handle:
     if ((g[0x643] & 0x10) == 0) {
         return 4;
     }
-    if (a != *(unsigned short*)(g + 0x16a4)) {
+    if ((unsigned int)a != *(unsigned short*)(g + 0x16a4)) {
         if ((unsigned char)fn_803F3B54() != 0) {
             r = fn_803E85A8(2);
             if (r != 0) {
@@ -4909,15 +4909,15 @@ handle:
     return 0;
 }
 
-int fn_803F56B0(unsigned int n)
+int fn_803F56B0(int n)
 {
     void* r;
     if (n == 0) goto handle;
-    if (n == 1) goto handle;
+    if ((unsigned int)n == 1) goto handle;
     return 5;
 handle:
     if ((lbl_80544C58[0x643] & 0x20) == 0) return 4;
-    if (n != *(unsigned short*)(lbl_80544C58 + 0x16a6)) {
+    if ((unsigned int)n != *(unsigned short*)(lbl_80544C58 + 0x16a6)) {
         if ((unsigned char)fn_803F3B54() != 0) {
             r = fn_803E85A8(2);
             if (r != 0) {
@@ -5135,12 +5135,11 @@ void fn_803F782C(int a)
 
 void fn_803F7B04(void)
 {
-    unsigned int* s = lbl_80495750;
     *(unsigned short*)(lbl_80544C58 + 0x18f6) = 0xffff;
-    *(Q4*)(lbl_80544C58 + 0x18f8) = *(Q4*)s;
+    *(Q4*)(lbl_80544C58 + 0x18f8) = *(Q4*)lbl_80495750;
     lbl_80544C58[0x1909] = 2;
 }
-
+#pragma global_optimizer reset
 int fn_803F8230(unsigned int i)
 {
   unsigned short *q = (unsigned short *) ((lbl_80544C58 + (i * 0x34)) + 0x185c);
