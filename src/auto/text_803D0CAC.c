@@ -3492,7 +3492,7 @@ void fn_803ECADC(unsigned char* self)
 void fn_803ECB64(void)
 {
     if (lbl_80558390 >= 4) {
-        fn_803EAF94((const char*)lbl_804C90A0);
+        ((void (*)(int, void*))fn_803EAF94)(0x503, lbl_804C90A0);
     }
     lbl_80544878[0x78] = 0;
     fn_803ECF20();
