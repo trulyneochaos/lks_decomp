@@ -4300,18 +4300,24 @@ unsigned char fn_803F2418(void)
 
 unsigned short fn_803F2428(void* key)
 {
-    int i;
+    unsigned int i;
     unsigned char* p = lbl_80544C58 + 0x34;
+    unsigned char* q;
+    unsigned short r;
 
     for (i = 0; i < 4; i++, p += 0x11c) {
-        if (p[0x119] != 0 && fn_803CA3CC(p + 8, key, 6) == 0)
+        if (p[0x119] != 0 && fn_803CA3CC(p + 8, key, 6) == 0) {
+            q = p;
             goto found;
+        }
     }
-    p = 0;
+    q = 0;
 found:
-    if (p == 0)
-        return 0xffff;
-    return *(unsigned short*)p;
+    if (q != 0)
+        r = *(unsigned short*)q;
+    else
+        r = 0xffff;
+    return r;
 }
 
 int fn_803F2F18(void* key)
