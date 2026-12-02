@@ -3598,6 +3598,7 @@ void fn_803ED0D8(unsigned char* self) {
 
 #pragma push
 #pragma optimize_for_size off
+#pragma dont_inline on
 void fn_803ED164(unsigned char* a) {
     short* p;
     fn_803EBACC((int)(lbl_80544878 + 0x58));
@@ -3609,7 +3610,6 @@ void fn_803ED164(unsigned char* a) {
         fn_803EBA90(p);
     }
 }
-
 extern void fn_803CE4F0(void*, const void*, int);
 void fn_803ED1F0(unsigned char* a) {
     short* p;
@@ -3668,7 +3668,7 @@ int fn_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d)
 
 int fn_803ED5D8(unsigned char* a, int b, unsigned char* c, int d)
 {
-    unsigned char buf[0x118];
+    unsigned char buf[0x110];
     void (*cb)(int, void*);
     if (d) {
         fn_803EB5E4(buf, a);
