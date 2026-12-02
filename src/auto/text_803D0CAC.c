@@ -5733,12 +5733,13 @@ void fn_803FEE10(unsigned char *p, unsigned char *k, unsigned char c)
     fn_803FBEB8();
 }
 
+#pragma global_optimizer off
 int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
 {
     if (p == 0 && (p = fn_803E85A8(2)) == 0)
         return 0;
-    *(unsigned short *)(p + 2) = 9;
-    *(unsigned short *)(p + 4) = 0;
+    ((unsigned short *)p)[1] = 9;
+    ((unsigned short *)p)[2] = 0;
     p[8] = 1;
     p[9] = 8;
     p[10] = 6;
@@ -5751,7 +5752,7 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
     fn_803FBEB8();
     return 1;
 }
-
+#pragma global_optimizer reset
 int fn_803FEFF0(unsigned char *p, unsigned int value)
 {
     if (p == 0) {
@@ -5845,6 +5846,20 @@ int fn_803FF25C(short first, unsigned short second)
     p[14] = second >> 8;
     fn_803FBEB8();
     return 1;
+}
+
+void fn_803FFBA8(unsigned char *p, unsigned int a, unsigned int b)
+{
+    ((short *)p)[1] = 7;
+    ((short *)p)[2] = 0;
+    p[8] = 0x28;
+    p[9] = 0xc;
+    p[10] = 4;
+    p[11] = a;
+    p[12] = (a >> 8) & 0xff;
+    p[13] = b;
+    p[14] = (b >> 8) & 0xff;
+    fn_803FBEB8();
 }
 
 void fn_803FFE68(unsigned char *p)
