@@ -4158,16 +4158,18 @@ void fn_803F0868(void)
     }
 }
 
+#pragma peephole off
 void fn_803F08A0(unsigned short a)
 {
-    volatile unsigned short* p = (volatile unsigned short*)fn_803E8408(8);
+    unsigned short* p = (unsigned short*)fn_803E8408(8);
     if (p != 0) {
-        memset((void*)p, 0, 8);
+        memset(p, 0, 8);
         *p = 0x1701;
         p[3] = a;
-        fn_803EBA90((void*)p);
+        fn_803EBA90(p);
     }
 }
+#pragma peephole reset
 void fn_803F0904(unsigned char* src, unsigned char a, unsigned char b)
 {
     volatile unsigned char* p = (volatile unsigned char*)fn_803E8408(0x10);
@@ -6089,8 +6091,8 @@ int fn_803FFCA8(int a, unsigned int b)
     unsigned char *p = fn_803E85A8(2);
     if (!p)
         return 0;
-    ((short *)p)[1] = 7;
-    ((short *)p)[2] = 0;
+    ((unsigned short *)p)[1] = 7;
+    ((unsigned short *)p)[2] = p == 0;
     p[8] = 0x37;
     p[9] = 0xc;
     p[10] = 4;
@@ -6430,6 +6432,19 @@ void fn_8040668C(unsigned short v)
 {
     *(unsigned short*)(lbl_80547D20 + 2) = v;
     *(unsigned short*)(lbl_80547D20 + 4) = v;
+}
+
+int fn_80406870(void)
+{
+    unsigned char *entry = *(unsigned char **)(lbl_80547D20 + 0x7bc);
+    unsigned char *p, *data;
+    if (entry == 0 || (p = *(unsigned char **)(entry + 0x50)) == 0)
+        return 1;
+    data = p + *(unsigned short *)(p + 4);
+    if ((unsigned short)(data[12] + (data[13] << 8)) > *(unsigned short *)(p + 2) - 8)
+        return 0;
+    *(void **)(entry + 0x50) = 0;
+    return 1;
 }
 
 unsigned char fn_80407E04(void)
@@ -6952,7 +6967,7 @@ void fn_80432E14(unsigned char* p)
 
 void fn_80432E28(unsigned char* p)
 {
-    float f = lbl_804959D4;
+    float f = *(const float*)&lbl_804959D4;
     *(float*)(p + 8) = f;
     *(float*)(p + 0xc) = f;
 }
