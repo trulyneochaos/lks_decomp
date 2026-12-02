@@ -4669,6 +4669,7 @@ int fn_803F3B54(void)
 }
 #pragma dont_inline reset
 
+#pragma global_optimizer off
 void fn_803F4184(unsigned char* p)
 {
     if (p[0] == 0) {
@@ -4689,7 +4690,7 @@ void fn_803F4184(unsigned char* p)
     fn_803EB560(lbl_80544C58 + 0x574, 1, 1);
     fn_803FFE0C();
 }
-
+#pragma global_optimizer reset
 int fn_803F473C(void* p)
 {
     if (p == 0)
@@ -5439,11 +5440,11 @@ void* fn_803FB8CC(void* key) {
     return 0;
 }
 
+#pragma global_optimizer off
 void fn_803FC120(unsigned char* p)
 {
     unsigned char a[6];
     unsigned char b[3];
-    unsigned char* q;
     a[5] = p[0];
     a[4] = p[1];
     a[3] = p[2];
@@ -5453,13 +5454,12 @@ void fn_803FC120(unsigned char* p)
     b[2] = p[6];
     b[1] = p[7];
     b[0] = p[8];
-    q = p + 9;
-    if (*q == 1)
+    if (p[9] == 1)
         fn_803F9A9C(a, b);
     else
         fn_803F7EB0(a, b);
 }
-
+#pragma global_optimizer reset
 void fn_803FCB88(void)
 {
     memset(lbl_80544730, 0, 0x84);
@@ -7249,6 +7249,18 @@ void fn_8040DFE0(unsigned char *p, unsigned int index)
 void fn_8040E00C(unsigned char *p, unsigned int index, int event)
 {
     fn_8040C978((int)fn_8040B080(p, index), 0xe, event);
+}
+
+void fn_8040E61C(unsigned char *p, int flag)
+{
+    unsigned char *packet = fn_803E85A8(2);
+    if (packet) {
+        *(unsigned short *)(packet + 4) = 0xc;
+        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x61;
+        packet[0x15] = 1;
+        *(unsigned short *)(packet + 2) = 2;
+        fn_8040E318(p, 0, packet);
+    }
 }
 
 extern const unsigned char lbl_80495798[];
