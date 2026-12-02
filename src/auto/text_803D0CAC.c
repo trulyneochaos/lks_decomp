@@ -6050,8 +6050,8 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
 {
     unsigned char* p = fn_803E85A8(2);
     if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
+    ((unsigned short*)p)[1] = 10;
+    ((unsigned short*)p)[2] = 0;
     p[8] = 0x12;
     p[9] = 0xc;
     p[10] = 7;
@@ -8398,6 +8398,22 @@ int fn_8042686C(void)
     OSRestoreInterrupts(enabled);
     return result;
 }
+
+void *fn_80426A90(void *callback)
+{
+    extern unsigned char lbl_80550740[];
+    extern const char lbl_804D0DEC[];
+    extern void fn_8042939C(const char *, ...);
+    void *previous;
+    int level;
+    fn_8042939C(lbl_804D0DEC);
+    level = OSDisableInterrupts();
+    previous = *(void **)(lbl_80550740 + 0x6ec);
+    *(void **)(lbl_80550740 + 0x6ec) = callback;
+    OSRestoreInterrupts(level);
+    return previous;
+}
+
 #pragma global_optimizer reset
 void fn_80426BA0(void)
 {
