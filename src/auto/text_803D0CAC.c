@@ -6206,6 +6206,11 @@ int fn_80433B94(unsigned char* base, int i)
     return *(int*)(base + i * 0x68 + 0x50) != 0;
 }
 
+int fn_80433BE0(void *self, int index)
+{
+    return *(unsigned char*)((char*)self + index * 0x68 + 0x62) != 0;
+}
+
 extern int fn_803F3B54(void);
 extern unsigned char lbl_8055F718;
 extern unsigned char lbl_8055F720;
