@@ -4135,17 +4135,17 @@ void fn_803F09B8(unsigned short a, int b)
 
 void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e)
 {
-    unsigned char* p = (unsigned char*)fn_803E8408(0x1c);
+    unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
         memset(p, 0, 0x1c);
-        *(unsigned short*)p = 0x170a;
-        *(unsigned short*)(p + 0x10) = 0xb;
-        *(unsigned short*)(p + 6) = 0xff;
-        *(unsigned short*)(p + 0xe) = b;
-        p[0x12] = c;
-        p[0x13] = d;
-        memcpy(p + 0x14, e, 8);
-        fn_803EB5E4(p + 8, a);
+        p[0] = 0x170a;
+        p[8] = 0xb;
+        p[3] = 0xff;
+        p[7] = b;
+        ((unsigned char*)p)[0x12] = c;
+        ((unsigned char*)p)[0x13] = d;
+        memcpy((unsigned char*)p + 0x14, e, 8);
+        fn_803EB5E4((unsigned char*)p + 8, a);
         fn_803EBA90(p);
     }
 }
