@@ -31,6 +31,12 @@ extern void fn_8040D210(void);
 extern void fn_8040FE08(unsigned char *, int);
 void fn_80404174(unsigned short, void *);
 void *fn_80413490(int, int, int);
+void fn_80444378(void *);
+extern unsigned char lbl_804D2FD8[];
+void fn_804332C8(int, int);
+int fn_80433B94(unsigned char *, int);
+int fn_80433BB0(void *, int, int);
+int fn_80419D3C(int, int, void (*)(int, int));
 extern void fn_8040AA6C(unsigned char *, int, int);
 extern void fn_8040A01C(unsigned char *, unsigned int, int, int);
 extern const char *lbl_804D2268[];
@@ -8789,17 +8795,17 @@ void fn_804299E4(unsigned char *self, float *value, float target)
 {
     float current = *value;
     float delta = target - current;
-    float limit, magnitude, factor;
+    float limit, factor;
     if (*(int *)(self + 0x534) == 0) {
         if (delta < 0.0f)
-            magnitude = -delta;
+            factor = -delta;
         else
-            magnitude = delta;
+            factor = delta;
         limit = *(float *)(self + 0x9c);
-        if (magnitude >= limit) {
+        if (factor >= limit) {
             factor = 1.0f;
         } else {
-            factor = magnitude / limit;
+            factor = factor / limit;
             factor *= factor;
             factor *= factor;
         }
@@ -8813,7 +8819,7 @@ void fn_804299E4(unsigned char *self, float *value, float target)
             *value = current + *(float *)(self + 0xa0) * (delta - limit);
     }
 }
-
+#pragma fp_contract reset
 extern float lbl_805574C0;
 extern float lbl_80558444;
 extern float lbl_80558440;
