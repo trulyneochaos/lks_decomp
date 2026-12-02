@@ -5442,7 +5442,7 @@ void fn_803FC120(unsigned char* p)
 {
     unsigned char a[6];
     unsigned char b[3];
-    unsigned int c;
+    unsigned char* q;
     a[5] = p[0];
     a[4] = p[1];
     a[3] = p[2];
@@ -5452,8 +5452,8 @@ void fn_803FC120(unsigned char* p)
     b[2] = p[6];
     b[1] = p[7];
     b[0] = p[8];
-    c = p[9];
-    if (c == 1)
+    q = p + 9;
+    if (*q == 1)
         fn_803F9A9C(a, b);
     else
         fn_803F7EB0(a, b);
@@ -7084,6 +7084,16 @@ void fn_8040D924(unsigned char *p, int status)
         fn_8040E598(p, 0);
         if (p[0x73] == 0)
             fn_8040AA6C(p, 0, 1);
+    }
+}
+
+void fn_8040D988(unsigned char *p, int status)
+{
+    if (status) {
+        lbl_80548508[0x64] = 1;
+        if (p[0x73] == 0)
+            fn_8040AA6C(p, 0, 0);
+        fn_8040E61C(p, 0);
     }
 }
 
