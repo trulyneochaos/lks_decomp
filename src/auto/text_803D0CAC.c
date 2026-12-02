@@ -4518,12 +4518,11 @@ int fn_803F337C(void* key)
     unsigned char* e = lbl_80544C58 + 0x1f30;
     unsigned char* found;
 
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < 0x10; i++, e += 0x88) {
         if ((e[0x76] & 0x80) != 0 && fn_803CA3CC(e + 0x1c, key, 6) == 0) {
             found = e;
             goto done;
         }
-        e += 0x88;
     }
     found = 0;
 done:
@@ -7237,12 +7236,14 @@ void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
 
 void fn_8040DEA4(unsigned char *p, unsigned int index, int enabled)
 {
+    unsigned char *payload;
     unsigned char *entry = fn_8040B080(p, index);
     if (!(entry[2] == 2 && entry[0x68] == 4))
         return;
+    payload = entry + 0x5a;
     entry[0x5e] = enabled == 0;
     entry[0x69] |= 8;
-    fn_8040E6A0(p, index, 1, entry + 0x5a);
+    fn_8040E6A0(p, index, 1, payload);
     fn_8040F9BC(entry, 0x3c);
 }
 
@@ -7330,6 +7331,19 @@ unsigned char fn_8040F6C4(unsigned short count, const unsigned char *p, unsigned
     while (count--)
         check = lbl_80495798[check ^ *p++];
     return __cntlzw(lbl_80495798[check ^ value] - 0xcf) >> 5;
+}
+
+void fn_8040F868(void *self)
+{
+    unsigned char *p = self;
+    void *item;
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, char *))fn_803EAF94)(0x90003, lbl_804CDEE8);
+    fn_803EB5D0((int)p);
+    while ((item = fn_803E8D2C((int *)(p + 0x18))) != 0)
+        fn_803E8690(item);
+    memset(p, 0, 0x78);
+    p[0x6c] = 0;
 }
 
 char *fn_804102A4(char *p, unsigned int id)
