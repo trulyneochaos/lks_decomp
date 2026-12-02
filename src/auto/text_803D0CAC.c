@@ -7718,21 +7718,23 @@ unsigned char fn_80428D64(void)
     return state;
 }
 
+#pragma global_optimizer off
 void fn_80429338(int event, void *data, int length, int a, int b, int status)
 {
     extern unsigned char lbl_80550740[];
     extern const char lbl_804D1A40[];
     extern void fn_8042939C(const char *, ...);
     void (*callback)(int, void *, int);
+    unsigned char *base = lbl_80550740;
     if ((unsigned int)status == 3) {
-        callback = *(void (**)(int, void *, int))(lbl_80550740 + 0x6ec);
+        callback = *(void (**)(int, void *, int))(base + 0x6ec);
         if (callback)
             callback(event, data, length);
     } else {
         fn_8042939C(lbl_804D1A40, status);
     }
 }
-
+#pragma global_optimizer reset
 int fn_80429394(void)
 {
     return 0x0;
