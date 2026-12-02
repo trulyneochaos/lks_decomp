@@ -6174,7 +6174,7 @@ void fn_80432F54(unsigned char* p)
     p[0x43] = 0;
 }
 
-extern void fn_80433BE0(void *self, int index);
+extern int fn_80433BE0(void *self, int index);
 void fn_8043319C(void *self)
 {
     fn_80433BE0(*(void **)((char *)self + 0x20), *(int *)self);
