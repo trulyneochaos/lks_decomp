@@ -6083,20 +6083,23 @@ void fn_803FFBA8(unsigned char *p, unsigned int a, unsigned int b)
 int fn_803FFBEC(int a, int b, int c, unsigned int e)
 {
     unsigned char *p = fn_803E85A8(2);
+    unsigned char highA, highB;
     if (!p)
         return 0;
+    highA = a >> 8;
+    highB = e >> 8;
     ((short *)p)[1] = 10;
     ((short *)p)[2] = 0;
     p[8] = 0x33;
     p[9] = 0xc;
     p[10] = 7;
     p[11] = a;
-    p[12] = a >> 8;
+    p[12] = highA;
     p[13] = b;
     p[14] = c;
     p[15] = c >> 8;
     p[16] = e;
-    p[17] = (e >> 8) & 0xff;
+    p[17] = highB;
     fn_803FBEB8();
     return 1;
 }
@@ -6936,6 +6939,18 @@ unsigned int fn_80431898(unsigned char *p, unsigned short index)
 unsigned char fn_80431A68(unsigned char* p)
 {
     return p[0x24];
+}
+
+void fn_80431A70(void *state, unsigned int mask, float *position)
+{
+    unsigned char *p = state;
+    float *out = (float *)(p + 0xc);
+    if (!(mask & *(unsigned int *)(p + 0x1c)))
+        return;
+    out[0] = position[0];
+    out[1] = position[1];
+    out[2] = position[2];
+    p[0x18] = 1;
 }
 
 extern int fn_803F5980(void);
