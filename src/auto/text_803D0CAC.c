@@ -8928,10 +8928,14 @@ int fn_8042D50C(unsigned char* p)
     extern int fn_8042D0BC(void);
     int idx = fn_8042D0BC();
     unsigned char* tbl = (unsigned char*)*(unsigned int*)(p + 4);
-    if (idx < 0) return 0;
-    if ((*(unsigned int*)(tbl + idx * 0xc) & 0xff000000) == 0) return 0;
-    *(int*)(p + 0x18) = idx;
-    return 1;
+    int r;
+    if (idx < 0 || (*(unsigned int*)(tbl + idx * 0xc) & 0xff000000) == 0) {
+        r = 0;
+    } else {
+        *(int*)(p + 0x18) = idx;
+        r = 1;
+    }
+    return r;
 }
 
 int fn_8042D564(unsigned char* p, int a2, int* out)
