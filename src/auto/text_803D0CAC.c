@@ -4217,7 +4217,7 @@ extern void fn_803EBD30(void**);
 void fn_803F1240(unsigned char* p) {
     unsigned char v;
     if (p[0x16] != 0xff)
-        *(lbl_80544A28 + 0x214 + p[0x16]) = 0x10;
+        (lbl_80544A28 + p[0x16])[0x214] = 0x10;
     v = p[0x12];
     fn_803EBD30((void**)(p + 4));
     memset(p, 0, 0x20);
