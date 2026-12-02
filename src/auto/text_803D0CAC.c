@@ -5517,23 +5517,21 @@ int fn_803FDF14(void) {
     return 1;
 }
 
-int fn_803FDF74(int a, int b, unsigned char *c, unsigned char d, unsigned char e) {
+int fn_803FDF74(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e) {
     unsigned char *p = fn_803E85A8(2);
+    unsigned char c2, c1, c0;
     if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 0xc;
+    c2 = c[2]; c1 = c[1]; c0 = c[0];
+    *(unsigned short *)(p + 2) = 12;
     *(unsigned short *)(p + 4) = 0;
     p[8] = 3;
     p[9] = 4;
     p[10] = 9;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
-    p[0xd] = b;
-    p[0xe] = b >> 8;
-    p[0xf] = c[2];
-    p[0x10] = c[1];
-    p[0x11] = c[0];
-    p[0x12] = d;
-    p[0x13] = e;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = b >> 8;
+    p[15] = c2; p[16] = c1; p[17] = c0; p[18] = d; p[19] = e;
     fn_803FBEB8();
     return 1;
 }
@@ -5796,6 +5794,9 @@ void fn_8040DDE0(char *self, int a, int b, int c)
     if ((unsigned char)self[0x6c] == 5)
         fn_8040E870(self, a, 0, b, c);
 }
+
+extern unsigned char lbl_80548920[];
+unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
 
 int fn_80415720(void)
 {
