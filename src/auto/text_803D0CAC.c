@@ -5277,7 +5277,7 @@ int fn_803F89B4(unsigned int v) {
 }
 #pragma optimize_for_size reset
 extern unsigned char lbl_804CA940[];
-extern void fn_803FF508(int);
+extern int fn_803FF508(int);
 extern void fn_803FFA7C(int);
 extern int fn_803FFAF0(int);
 #pragma optimize_for_size on
