@@ -8156,14 +8156,16 @@ unsigned int fn_8041A05C(void)
 int fn_8041A278(void (*callback)(int))
 {
     extern unsigned char lbl_805583D2;
-    unsigned int mode;
+    unsigned int flags;
     unsigned int active;
+    unsigned int mode;
     int enabled;
     if (SCCheckStatus() != 0)
         return 0;
     enabled = OSDisableInterrupts();
-    active = lbl_805583D4 != 0;
+    flags = lbl_805583D4;
     mode = lbl_805583D2;
+    active = flags != 0;
     OSRestoreInterrupts(enabled);
     mode = fn_803E7CAC(mode) & 1;
     mode &= ((int (*)(int))fn_803E7BFC)(active);
@@ -8359,6 +8361,14 @@ int fn_80425D9C(void *arg0, void *arg1) {
 extern void fn_80425DBC(void);
 int fn_80425E80(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80425DBC, lbl_805514A0 + 0x1000);
+}
+
+void fn_80426324(int a, int b) {
+    int enabled = OSDisableInterrupts();
+    unsigned char *base = lbl_80550740;
+    *(int *)(base + 0x6f4) = a;
+    *(int *)(base + 0x6f8) = b;
+    OSRestoreInterrupts(enabled);
 }
 
 #pragma dont_inline on
