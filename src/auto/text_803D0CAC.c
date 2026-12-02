@@ -7060,6 +7060,16 @@ void fn_8040D91C(int a, void* b)
     fn_803E8690(b);
 }
 
+void fn_8040D924(unsigned char *p, int status)
+{
+    if (status) {
+        lbl_80548508[0x64] = 0;
+        fn_8040E598(p, 0);
+        if (p[0x73] == 0)
+            fn_8040AA6C(p, 0, 1);
+    }
+}
+
 void fn_8040D9EC(unsigned char *p, int mode)
 {
     p[0x73] = mode;
@@ -7790,6 +7800,13 @@ void fn_8043469C(void (*cb)(void))
 int fn_804346A0(int value)
 {
     return fn_803DF150(lbl_804D226C, value);
+}
+
+void fn_804347E8(void)
+{
+    OSRegisterVersion(lbl_804D2268);
+    fn_80434D60();
+    fn_804357A8();
 }
 
 unsigned char *fn_80434D60(void);
