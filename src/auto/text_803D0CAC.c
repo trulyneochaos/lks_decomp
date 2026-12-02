@@ -5074,6 +5074,17 @@ int fn_803F87E4(unsigned int a) {
     return 0;
 }
 
+int fn_803F8854(void) {
+    int n = 0;
+    short a = *(unsigned short*)(lbl_80544C58 + 0x185c);
+    short b = *(unsigned short*)(lbl_80544C58 + 0x1890);
+    short c = *(unsigned short*)(lbl_80544C58 + 0x18c4);
+    if (a < 7 && a >= 2) n = 1;
+    if (b < 7 && b >= 2) n++;
+    if (c < 7 && c >= 2) n++;
+    return n;
+}
+
 int fn_803F88B4(void* mac)
 {
     int i;
@@ -5125,6 +5136,13 @@ void fn_803F8A58(int a, void *b, int c) {
     memcpy(lbl_80544C58 + 0x22, b, c);
 }
 
+void fn_803F9BE4(void) {
+    if (lbl_80544C58[0x1978] == 3) {
+        fn_803FFA7C(1);
+        fn_803FFAF0(1);
+    }
+}
+
 void fn_803F9C24(unsigned int id)
 {
     unsigned char* p = fn_803F36A0((void*)id);
@@ -5151,6 +5169,26 @@ int fn_803FA53C(unsigned int id)
     if (p != 0 && (p[0x81] & 0x40))
         return 1;
     return 0;
+}
+
+int fn_803FA9FC(unsigned int id, int arg)
+{
+    unsigned char* p = fn_803F35E8(id);
+    unsigned char old;
+    if (p == 0)
+        return 5;
+    if (p[0x81] & 0x40) {
+        lbl_80544C58[0x197e] = arg;
+        return 0;
+    }
+    old = p[0x7f];
+    if (old == 5)
+        return 1;
+    p[0x7f] = 5;
+    if (fn_803FE114(id, arg))
+        return 1;
+    p[0x7f] = old;
+    return 3;
 }
 
 void fn_803FCD14(void)
