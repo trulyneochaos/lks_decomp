@@ -4533,15 +4533,16 @@ int fn_803F49F4(int v)
 
 void fn_803F4B08(void* src, short a, unsigned long n)
 {
-    struct { short a; short b; unsigned char d[0x108]; } m;
+    unsigned char buf[0x110];
+    unsigned char* d = buf + 4;
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x61c);
     lbl_80544C58[0x650] = 0;
     *(void**)(lbl_80544C58 + 0x61c) = 0;
     if (cb != 0) {
-        m.a = a;
-        m.b = n;
-        memcpy(m.d, src, n);
-        cb(&m);
+        *(short*)(buf + 0) = a;
+        *(short*)(buf + 2) = n;
+        memcpy(d, src, n);
+        cb(buf);
     }
 }
 
