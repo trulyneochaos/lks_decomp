@@ -6436,6 +6436,22 @@ void fn_80403A50(int handle)
     }
 }
 
+int fn_80403EA4(void *handle, unsigned char *data)
+{
+    void *p;
+    if (lbl_80547D20[0] >= 3)
+        ((void (*)(int, const char *, void *))fn_803EAFAC)(0x80002, lbl_804CBFB0, handle);
+    p = fn_804091C8(0, handle);
+    if (!p) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, const char *, void *))fn_803EAFAC)(0x80001, lbl_804CBFD0, handle);
+        return 0;
+    }
+    data[0x24] = 0;
+    fn_80404480(p, 0x17, data);
+    return 1;
+}
+
 extern unsigned char lbl_804CC054[], lbl_804CC078[];
 extern void *fn_804091C8(int, void *);
 extern void fn_80404480(void *, int, void *);
@@ -6752,17 +6768,19 @@ void fn_80409270(unsigned char* p)
     *(unsigned short*)(p + 2) = 0;
 }
 
+#pragma global_optimizer off
 unsigned char *fn_80409280(int handle)
 {
-    unsigned char *entry = lbl_80547D20 + 0x650;
+    unsigned char *entry = lbl_80547D20;
     int i;
+    entry += 0x650;
     for (i = 0; i < 8; ++i, entry += 0x2c) {
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
     }
     return 0;
 }
-
+#pragma global_optimizer reset
 void fn_80409480(unsigned int *dst, unsigned int *src)
 {
     unsigned int a, b;
@@ -7420,6 +7438,14 @@ void fn_8043395C(void)
 int fn_80433B94(unsigned char* base, int i)
 {
     return *(int*)(base + i * 0x68 + 0x50) != 0;
+}
+
+int fn_80433BB0(void *self, int index, int value)
+{
+    char *entry = (char *)self + index * 0x68;
+    if (*(int *)(entry + 0x50) != 0 && value == *(int *)(entry + 0x58))
+        return 1;
+    return 0;
 }
 
 int fn_80433BE0(void *self, int index)
