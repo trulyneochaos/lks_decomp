@@ -7886,6 +7886,8 @@ void fn_80415484(unsigned int count, unsigned char *data)
     }
 }
 
+#pragma push
+#pragma peephole off
 void fn_804154D4(const char *fmt, ...)
 {
     va_list args;
@@ -7895,7 +7897,7 @@ void fn_804154D4(const char *fmt, ...)
         fn_803CC960(fmt, args);
     }
 }
-
+#pragma pop
 void fn_8041557C(const char *fmt, ...)
 {
     va_list args;
@@ -8603,6 +8605,18 @@ void* fn_80427514(void)
     return result;
 }
 
+int fn_80427CE4(void)
+{
+    int level = OSDisableInterrupts();
+    if (lbl_80550740[0xc] == 0 && lbl_80550740[0xd] == 0 &&
+        lbl_80550740[0xf] == 4 && lbl_80550740[0x10] == 5) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    OSRestoreInterrupts(level);
+    return 1;
+}
+
 void fn_80427D58(int a)
 {
     if (a == 0) {
@@ -8699,9 +8713,9 @@ void fn_804293EC(int a)
 void fn_8042957C(int index, float x, float y)
 {
     unsigned char *p = lbl_80552988 + index * 0x538;
-    if (0.0f != y) {
-        unsigned short a = (int)(0.5f + 200.0f * x);
-        unsigned short b = (int)(0.5f + 200.0f * y);
+    if (y != 0.0f) {
+        int a = (int)(0.5f + 200.0f * x);
+        int b = (int)(0.5f + 200.0f * y);
         *(unsigned short *)(p + 0x4d0) = a;
         *(unsigned short *)(p + 0x4d2) = b;
     } else {
@@ -8843,6 +8857,17 @@ int fn_8042D504(void)
     return 0x1;
 }
 
+int fn_8042D50C(unsigned char* p)
+{
+    extern int fn_8042D0BC(void);
+    int idx = fn_8042D0BC();
+    unsigned char* tbl = (unsigned char*)*(unsigned int*)(p + 4);
+    if (idx < 0) return 0;
+    if ((*(unsigned int*)(tbl + idx * 0xc) & 0xff000000) == 0) return 0;
+    *(int*)(p + 0x18) = idx;
+    return 1;
+}
+
 int fn_8042D698(void)
 {
     return 0x1;
@@ -8965,8 +8990,9 @@ void *fn_804315DC(unsigned char *p, int flag)
 void fn_80431698(unsigned char *p)
 {
     unsigned int i;
+    void *obj;
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
-        void *obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
+        obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
         (*(void (***)(void *))obj)[3](obj);
     }
 }
@@ -9158,6 +9184,29 @@ void fn_80432A70(void)
     if (fn_8041A8DC(index))
         fn_8041A920((void *)index, 3, 0);
     state[0x41] = 0;
+}
+
+unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
+{
+    extern const float lbl_804959D0[];
+    extern void OSCreateAlarm(void *);
+    unsigned char *base = lbl_80553FF8;
+    *(int *)self = index;
+    self[0x1c] = 0;
+    *(float *)(self + 4) = lbl_804959D0[0];
+    *(int *)(self + 0x20) = value;
+    *(int *)(self + 0x24) = 0;
+    *(int *)(self + 0x28) = 0;
+    self[0x40] = 0;
+    self[0x41] = 0;
+    self[0x44] = 1;
+    if (index < 4) {
+        base[index] = 0;
+        OSCreateAlarm(base + 8 + index * 0x30);
+        OSCreateAlarm(base + 0xc8 + index * 0x30);
+        ((unsigned char **)(base + 0x188))[index] = self;
+    }
+    return self;
 }
 
 void fn_80432E14(unsigned char* p)
@@ -9395,6 +9444,18 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
     p[0x461] = a;
     p[0x462] = b;
     p[0x463] = c;
+}
+
+void fn_8043CAD4(unsigned char* p)
+{
+    extern void fn_80432F64(unsigned int);
+    int i = 0;
+    fn_80434398();
+    do {
+        fn_80432F64(*(unsigned int*)(p + 0x2ac));
+        i++;
+        p += 4;
+    } while (i < 4);
 }
 
 extern float lbl_80495D90[];
