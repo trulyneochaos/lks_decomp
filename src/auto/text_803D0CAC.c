@@ -4149,27 +4149,25 @@ void fn_803F0868(void)
 
 void fn_803F08A0(unsigned short a)
 {
-    unsigned short* p = (unsigned short*)fn_803E8408(8);
+    volatile unsigned short* p = (volatile unsigned short*)fn_803E8408(8);
     if (p != 0) {
-        unsigned short* q;
-        memset(p, 0, 8);
+        memset((void*)p, 0, 8);
         *p = 0x1701;
-        q = p;
         p[3] = a;
-        fn_803EBA90(q);
+        fn_803EBA90((void*)p);
     }
 }
 void fn_803F0904(unsigned char* src, unsigned char a, unsigned char b)
 {
-    unsigned char* p = (unsigned char*)fn_803E8408(0x10);
+    volatile unsigned char* p = (volatile unsigned char*)fn_803E8408(0x10);
     if (p != 0) {
-        memset(p, 0, 0x10);
-        *(unsigned short*)p = 0x1700;
-        *(unsigned short*)(p + 6) = 0xff;
+        memset((void*)p, 0, 0x10);
+        *(volatile unsigned short*)p = 0x1700;
+        *(volatile unsigned short*)(p + 6) = 0xff;
         p[0xe] = b;
         p[0xf] = a;
-        fn_803EB5E4(p + 8, src);
-        fn_803EBA90(p);
+        fn_803EB5E4((void*)(p + 8), src);
+        fn_803EBA90((void*)p);
     } else {
         if (lbl_80558390 >= 1) {
             ((void (*)(int, void*))fn_803EAF94)(0x500, lbl_804C9708);
@@ -4196,18 +4194,18 @@ void fn_803F09B8(unsigned short a, int b)
 #pragma opt_propagation off
 void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e)
 {
-    unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
+    volatile unsigned char* p = (volatile unsigned char*)fn_803E8408(0x1c);
     if (p != 0) {
-        memset(p, 0, 0x1c);
-        p[0] = 0x170a;
-        p[8] = 0xb;
-        p[3] = 0xff;
-        p[7] = b;
-        ((unsigned char*)p)[0x12] = c;
-        ((unsigned char*)p)[0x13] = d;
-        memcpy((unsigned char*)p + 0x14, e, 8);
-        fn_803EB5E4((unsigned char*)p + 8, a);
-        fn_803EBA90(p);
+        memset((void*)p, 0, 0x1c);
+        *(volatile unsigned short*)p = 0x170a;
+        *(volatile unsigned short*)(p + 0x10) = 0xb;
+        *(volatile unsigned short*)(p + 6) = 0xff;
+        *(volatile unsigned short*)(p + 0xe) = b;
+        p[0x12] = c;
+        p[0x13] = d;
+        memcpy((void*)(p + 0x14), e, 8);
+        fn_803EB5E4((void*)(p + 8), a);
+        fn_803EBA90((void*)p);
     }
 }
 #pragma opt_propagation reset
@@ -4215,13 +4213,13 @@ void fn_803F0AF0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
-        unsigned short* q;
+        unsigned short v8;
         memset(p, 0, 0x1c);
+        v8 = 0xc;
         p[0] = 0x170a;
-        q = p;
-        p[8] = 0xc;
+        p[8] = v8;
         p[3] = a;
-        fn_803EBA90(q);
+        fn_803EBA90(p);
     }
 }
 
@@ -4247,7 +4245,6 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
     extern void* fn_803E8408(int);
     extern void fn_803EBD30(void**);
     unsigned char* o = (unsigned char*)obj;
-    unsigned char* src = a3;
     if (lbl_80558390 >= 5) {
         ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0x504, lbl_804C9A9C, a4);
     }
@@ -4256,16 +4253,13 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
     *(unsigned short*)(o + 0xe) = a2;
     o[0x13] = a4;
     o[0x15] = a5;
-    if (src != 0) {
-        fn_803EBD30((void**)(o + 4));
-        if (*(unsigned short*)src != 0) {
-            *(void**)(o + 4) = fn_803E8408(*(unsigned short*)src);
-            if (*(void**)(o + 4) != 0) {
-                *(unsigned short*)o = *(unsigned short*)src;
-                memcpy(*(void**)(o + 4), *(void**)(src + 4), *(unsigned short*)src);
-            }
-        }
-    }
+    if (a3 == 0) return;
+    fn_803EBD30((void**)(o + 4));
+    if (*(unsigned short*)a3 == 0) return;
+    *(void**)(o + 4) = fn_803E8408(*(unsigned short*)a3);
+    if (*(void**)(o + 4) == 0) return;
+    *(unsigned short*)o = *(unsigned short*)a3;
+    memcpy(*(void**)(o + 4), *(void**)(a3 + 4), *(unsigned short*)a3);
 }
 
 int fn_803F137C(unsigned char* obj, unsigned int id)
@@ -5394,6 +5388,7 @@ void fn_803FC120(unsigned char* p)
 {
     unsigned char a[6];
     unsigned char b[3];
+    unsigned char type;
     a[5] = p[0];
     a[4] = p[1];
     a[3] = p[2];
@@ -5403,7 +5398,8 @@ void fn_803FC120(unsigned char* p)
     b[2] = p[6];
     b[1] = p[7];
     b[0] = p[8];
-    if (p[9] == 1)
+    type = p[9];
+    if (type == 1)
         fn_803F9A9C(a, b);
     else
         fn_803F7EB0(a, b);
@@ -5516,7 +5512,7 @@ int fn_803FDF14(void) {
     return 1;
 }
 
-#pragma scheduling on
+#pragma optimize_for_size on
 int fn_803FDF74(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e) {
     unsigned char *p = fn_803E85A8(2);
     unsigned char c2, c1, c0;
@@ -5536,31 +5532,33 @@ int fn_803FDF74(int a, unsigned short b, const unsigned char *c, unsigned char d
     return 1;
 }
 unsigned char fn_803FE114(unsigned short a, int b) {
-    unsigned short *header = fn_803E85A8(2);
-    unsigned char *p = (unsigned char *)header;
+    unsigned char *p = fn_803E85A8(2);
     if (p == 0) return 0;
     
-    header[1] = 6;
-    header[2] = 0;
-    p[8] = 6;
-    p[9] = 4;
-    p[10] = 3;
+    {
+    unsigned short len = 6, offset = 0;
+    unsigned char group = 4, size = 3, hi = a >> 8;
+    *(unsigned short *)(p + 2) = len;
+    *(unsigned short *)(p + 4) = offset;
+    p[8] = len;
+    p[9] = group;
+    p[10] = size;
     p[11] = a;
-    p[12] = a >> 8;
+    p[12] = hi;
     p[13] = b;
     
     
+    }
     fn_803FBEB8();
     return 1;
 }
-
+#pragma optimize_for_size reset
 int fn_803FE19C(int a, unsigned short b) {
-    unsigned short *header = fn_803E85A8(2);
-    unsigned char *p = (unsigned char *)header;
+    unsigned char *p = fn_803E85A8(2);
     if (p == 0) return 0;
     
-    header[1] = 7;
-    header[2] = 0;
+    *(unsigned short *)(p + 2) = 7;
+    *(unsigned short *)(p + 4) = 0;
     p[8] = 7;
     p[9] = 4;
     p[10] = 4;
@@ -5572,7 +5570,7 @@ int fn_803FE19C(int a, unsigned short b) {
     fn_803FBEB8();
     return 1;
 }
-
+#pragma scheduling reset
 void fn_803FE228(unsigned char *p, unsigned char *k, unsigned char c) {
     *(unsigned short*)(p + 2) = 10;
     *(unsigned short*)(p + 4) = 0;
@@ -5628,8 +5626,8 @@ int fn_803FE708(unsigned char *s)
     unsigned char *p = fn_803E85A8(2);
     if (!p)
         return 0;
-    ((unsigned short *)p)[2] = 0;
-    ((unsigned short *)p)[1] = 9;
+    ((volatile unsigned short *)p)[1] = 9;
+    ((volatile unsigned short *)p)[2] = 0;
     p[8] = 14;
     p[9] = 4;
     p[10] = 6;
@@ -5645,44 +5643,43 @@ int fn_803FE708(unsigned char *s)
 
 int fn_803FE7A8(unsigned short a, unsigned short b)
 {
-    unsigned char *p = fn_803E85A8(2);
-    if (!p)
+    unsigned char* p = fn_803E85A8(2);
+    if (p == 0)
         return 0;
-    ((unsigned short *)p)[1] = 7;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 15;
+    *(unsigned short*)(p + 2) = 7;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 0xf;
     p[9] = 4;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
+    p[0xa] = 4;
+    p[0xb] = a;
+    p[0xc] = a >> 8;
+    p[0xd] = b;
+    p[0xe] = b >> 8;
     fn_803FBEB8();
     return 1;
 }
 
 int fn_803FE838(unsigned short a)
 {
-    unsigned char *p = fn_803E85A8(2);
-    if (!p)
+    unsigned char* p = fn_803E85A8(2);
+    if (p == 0)
         return 0;
-    ((unsigned short *)p)[1] = 5;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 17;
+    *(unsigned short*)(p + 2) = 5;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 0x11;
     p[9] = 4;
-    p[10] = 2;
-    p[11] = a;
-    p[12] = a >> 8;
+    p[0xa] = 2;
+    p[0xb] = a;
+    p[0xc] = a >> 8;
     fn_803FBEB8();
     return 1;
 }
-#pragma global_optimizer reset
+#pragma optimize_for_size on
 int fn_803FE8B4(unsigned short a, unsigned char b) {
-    unsigned short *header = fn_803E85A8(2);
-    unsigned char *p = (unsigned char *)header;
+    unsigned char *p = fn_803E85A8(2);
     if (p == 0) return 0;
-    header[1] = 6;
-    header[2] = 0;
+    *(unsigned short *)(p + 2) = 6;
+    *(unsigned short *)(p + 4) = 0;
     p[8] = 19;
     p[9] = 4;
     p[10] = 3;
@@ -5690,14 +5687,13 @@ int fn_803FE8B4(unsigned short a, unsigned char b) {
     fn_803FBEB8();
     return 1;
 }
-
+#pragma optimize_for_size on
 unsigned char fn_803FEA18(void *addr) {
     unsigned char *a = addr;
-    unsigned short *header = fn_803E85A8(2);
-    unsigned char *p = (unsigned char *)header;
+    unsigned char *p = fn_803E85A8(2);
     if (p == 0) return 0;
-    header[1] = 9;
-    header[2] = 0;
+    *(unsigned short *)(p + 4) = 0;
+    *(unsigned short *)(p + 2) = 9;
     p[8] = 26;
     p[9] = 4;
     p[10] = 6;
@@ -5710,13 +5706,12 @@ unsigned char fn_803FEA18(void *addr) {
     fn_803FBEB8();
     return 1;
 }
-
+#pragma optimize_for_size reset
 int fn_803FEAB8(unsigned short a) {
-    unsigned short *header = fn_803E85A8(2);
-    unsigned char *p = (unsigned char *)header;
+    unsigned char *p = fn_803E85A8(2);
     if (p == 0) return 0;
-    header[1] = 5;
-    header[2] = 0;
+    *(unsigned short *)(p + 2) = 5;
+    *(unsigned short *)(p + 4) = 0;
     p[8] = 27;
     p[9] = 4;
     p[10] = 2;
@@ -5724,15 +5719,14 @@ int fn_803FEAB8(unsigned short a) {
     fn_803FBEB8();
     return 1;
 }
-
-#pragma optimize_for_size on
+#pragma global_optimizer reset
 int fn_803FEB34(unsigned short v)
 {
     unsigned char *p = fn_803E85A8(2);
     if (p == 0)
         return 0;
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
+    *(volatile unsigned short *)(p + 2) = 5;
+    *(volatile unsigned short *)(p + 4) = 0;
     p[8] = 29;
     p[9] = 4;
     p[10] = 2;
@@ -5747,8 +5741,8 @@ int fn_803FEBB0(unsigned short v)
     unsigned char *p = fn_803E85A8(2);
     if (p == 0)
         return 0;
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
+    *(volatile unsigned short *)(p + 2) = 5;
+    *(volatile unsigned short *)(p + 4) = 0;
     p[8] = 31;
     p[9] = 4;
     p[10] = 2;
@@ -5780,8 +5774,8 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
 {
     if (p == 0 && (p = fn_803E85A8(2)) == 0)
         return 0;
-    ((unsigned short *)p)[1] = 9;
-    ((unsigned short *)p)[2] = 0;
+    *(unsigned short *)(p + 2) = 9;
+    *(unsigned short *)(p + 4) = 0;
     p[8] = 1;
     p[9] = 8;
     p[10] = 6;
@@ -5795,42 +5789,50 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
     return 1;
 }
 #pragma global_optimizer reset
-int fn_803FEFF0(unsigned short *p, unsigned short value)
+int fn_803FEFF0(unsigned char *p, unsigned int value)
 {
     if (p == 0) {
         p = fn_803E85A8(2);
         if (p == 0)
             return 0;
     }
-    p[1] = 5;
-    p[2] = 0;
-    ((unsigned char *)p)[8] = 4;
-    ((unsigned char *)p)[9] = 8;
-    ((unsigned char *)p)[10] = 2;
-    ((unsigned char *)p)[11] = value;
-    ((unsigned char *)p)[12] = value >> 8;
+    {
+    unsigned short length = 5, offset = 0;
+    unsigned char command = 4, group = 8, size = 2;
+    *(unsigned short *)(p + 2) = length;
+    *(unsigned short *)(p + 4) = offset;
+    p[8] = command;
+    p[9] = group;
+    p[10] = size;
+    p[11] = value;
+    p[12] = value >> 8;
+    }
     fn_803FBEB8();
     return 1;
 }
 
-int fn_803FF074(unsigned short *p, int a, int b, unsigned short value)
+int fn_803FF074(unsigned char *p, int a, int b, unsigned int value)
 {
     if (p == 0) {
         p = fn_803E85A8(2);
         if (p == 0)
             return 0;
     }
-    p[1] = 9;
-    p[2] = 0;
-    ((unsigned char *)p)[8] = 5;
-    ((unsigned char *)p)[9] = 8;
-    ((unsigned char *)p)[10] = 6;
-    ((unsigned char *)p)[11] = a;
-    ((unsigned char *)p)[12] = a >> 8;
-    ((unsigned char *)p)[13] = b;
-    ((unsigned char *)p)[14] = b >> 8;
-    ((unsigned char *)p)[15] = value;
-    ((unsigned char *)p)[16] = value >> 8;
+    {
+    unsigned short length = 9, offset = 0;
+    unsigned char command = 5, group = 8, size = 6;
+    *(unsigned short *)(p + 2) = length;
+    *(unsigned short *)(p + 4) = offset;
+    p[8] = command;
+    p[9] = group;
+    p[10] = size;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = b >> 8;
+    p[15] = value;
+    p[16] = value >> 8;
+    }
     fn_803FBEB8();
     return 1;
 }
@@ -5842,26 +5844,38 @@ int fn_803FF128(unsigned char *p, unsigned int value)
         if (p == 0)
             return 0;
     }
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 6;
-    p[9] = 8;
-    p[10] = 2;
+    {
+    unsigned short length = 5, offset = 0;
+    unsigned char command = 6, group = 8, size = 2;
+    *(unsigned short *)(p + 2) = length;
+    *(unsigned short *)(p + 4) = offset;
+    p[8] = command;
+    p[9] = group;
+    p[10] = size;
     p[11] = value;
     p[12] = value >> 8;
+    }
     fn_803FBEB8();
     return 1;
 }
 
 int fn_803FF1AC(unsigned char *addr, unsigned char mode)
 {
-    unsigned char *p = fn_803E85A8(2);
-    if (!p) return 0;
-    *(unsigned short *)(p + 4) = 0;
-    *(unsigned short *)(p + 2) = 10;
-    p[8] = 11;
-    p[9] = 8;
-    p[10] = 7;
+    unsigned short length, reserved;
+    unsigned char opcode, group, size;
+    unsigned short *header = fn_803E85A8(2);
+    unsigned char *p = (unsigned char *)header;
+    if (!header) return 0;
+    length = 10;
+    reserved = 0;
+    header[1] = length;
+    opcode = 11;
+    group = 8;
+    size = 7;
+    header[2] = reserved;
+    p[8] = opcode;
+    p[9] = group;
+    p[10] = size;
     p[11] = addr[5];
     p[12] = addr[4];
     p[13] = addr[3];
@@ -5875,13 +5889,21 @@ int fn_803FF1AC(unsigned char *addr, unsigned char mode)
 
 int fn_803FF25C(int first, unsigned short second)
 {
-    unsigned char *p = fn_803E85A8(2);
-    if (!p) return 0;
-    *(unsigned short *)(p + 4) = 0;
-    *(unsigned short *)(p + 2) = 7;
-    p[8] = 13;
-    p[9] = 8;
-    p[10] = 4;
+    unsigned short length, reserved;
+    unsigned char opcode, group, size;
+    unsigned short *header = fn_803E85A8(2);
+    unsigned char *p = (unsigned char *)header;
+    if (!header) return 0;
+    length = 7;
+    reserved = 0;
+    header[1] = length;
+    opcode = 13;
+    group = 8;
+    size = 4;
+    header[2] = reserved;
+    p[8] = opcode;
+    p[9] = group;
+    p[10] = size;
     p[11] = first;
     p[12] = first >> 8;
     p[13] = second;
@@ -5892,10 +5914,11 @@ int fn_803FF25C(int first, unsigned short second)
 
 int fn_803FF2F0(void)
 {
-    unsigned char *p = fn_803E85A8(2);
-    if (!p) return 0;
-    *(unsigned short *)(p + 2) = 3;
-    *(unsigned short *)(p + 4) = 0;
+    unsigned short *header = fn_803E85A8(2);
+    unsigned char *p = (unsigned char *)header;
+    if (!header) return 0;
+    header[1] = 3;
+    header[2] = 0;
     p[8] = 3;
     p[9] = 12;
     p[10] = 0;
@@ -5918,6 +5941,22 @@ void fn_803FF9F4(unsigned char *p, unsigned int value, unsigned int second)
     fn_803FBEB8();
 }
 
+#pragma optimize_for_size on
+int fn_803FFAF0(int value)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (!p)
+        return 0;
+    ((volatile short *)p)[1] = 4;
+    ((volatile short *)p)[2] = 0;
+    p[8] = 0x22;
+    p[9] = 0xc;
+    p[10] = 1;
+    p[11] = value;
+    fn_803FBEB8();
+    return 1;
+}
+#pragma optimize_for_size reset
 void fn_803FFB64(void *packet, void *data)
 {
     unsigned char *p = packet;
@@ -6014,6 +6053,17 @@ void fn_8040DDE0(char *self, int a, int b, int c)
 {
     if ((unsigned char)self[0x6c] == 5)
         fn_8040E870(self, a, 0, b, c);
+}
+
+char *fn_804102A4(char *p, unsigned int id)
+{
+    char *node = *(char **)p;
+    while (node) {
+        if (*(unsigned short *)(node + 4) == id)
+            return node;
+        node = *(char **)node;
+    }
+    return 0;
 }
 
 extern unsigned char lbl_80548920[];
@@ -6351,8 +6401,10 @@ void fn_80431BF0(unsigned char* p, unsigned char v) {
 extern unsigned int lbl_80553FF0;
 void fn_80431DCC(void *self, unsigned char *arg)
 {
+    unsigned char *data;
     lbl_80553FF0 = 0;
-    (*(void (**)(void *, void *))(*(unsigned char **)self + 0x5c))(self, *(unsigned char **)(arg + 0x10) + 0x10);
+    data = *(unsigned char **)(arg + 0x10);
+    (*(void (**)(void *, void *))(*(unsigned char **)self + 0x5c))(self, data + 0x10);
 }
 
 void fn_80431DF0(void **o, unsigned char *a) {
