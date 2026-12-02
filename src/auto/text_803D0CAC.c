@@ -5209,6 +5209,28 @@ void fn_803FDA28(int a)
     fn_803FD850(0, a);
 }
 
+int fn_803FDE0C(unsigned int param_1)
+{
+    switch (param_1) {
+    case 0:
+        return 0;
+    case 1:
+        return 0x10b;
+    case 2:
+        return 0x103;
+    case 3:
+        return 0x109;
+    case 4:
+        return 0x10c;
+    case 5:
+        return 0x10d;
+    case 6:
+        return 0x115;
+    default:
+        return 0x114;
+    }
+}
+
 unsigned char fn_80404460(unsigned int v) {
     if (v != 0xff) {
         lbl_80547D20[0] = v;
