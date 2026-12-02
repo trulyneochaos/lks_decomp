@@ -8349,6 +8349,19 @@ void fn_80426618(int channel, int size)
     fn_803F6F2C(lbl_80550740[0x70a], channel, &params);
 }
 
+int fn_80426684(int value)
+{
+    extern const char lbl_804D0CEC[];
+    int enabled;
+    int previous;
+    fn_8042939C(lbl_804D0CEC);
+    enabled = OSDisableInterrupts();
+    previous = *(int *)(lbl_80550740 + 4);
+    *(int *)(lbl_80550740 + 4) = value;
+    OSRestoreInterrupts(enabled);
+    return previous;
+}
+
 extern char lbl_804D0D3C[];
 extern char lbl_804D09D4[];
 extern char lbl_804D09E4[];
