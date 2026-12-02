@@ -13,10 +13,10 @@ extern void fn_80165508(void *, unsigned int, void *);
 extern "C" int fn_801655CC(void *a, void *b, unsigned int c, void **d)
 {
     char buf[0x28];
-    void *object = fn_80165AF4(a);
+    V80165414 *object = (V80165414 *)fn_80165AF4(a);
     if (object == 0)
         return 0;
     fn_80165650(buf, *d, 0);
-    fn_80165508((*(void *(***)(void *, void *, int))object)[16](object, b, 1), (unsigned char)c, buf);
+    fn_80165508(object->s15(b, 1), (unsigned char)c, buf);
     return 1;
 }
