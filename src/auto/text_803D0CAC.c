@@ -3507,7 +3507,7 @@ void fn_803EBF34(void)
     }
 }
 
-extern void fn_803F473C(void *self);
+extern int fn_803F473C(void *self);
 void fn_803EBFF0(void *self)
 {
     fn_803F473C((char *)self + 8);
