@@ -4572,6 +4572,20 @@ int fn_803F4C44(int n)
     return 0;
 }
 
+void fn_803F4F5C(unsigned char* p)
+{
+    unsigned char buf[8];
+    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x570);
+    *(void**)(lbl_80544C58 + 0x570) = 0;
+    if (cb) {
+        buf[0] = 2;
+        buf[1] = p[0];
+        *(unsigned short*)(buf + 2) = p[1] + p[2] * 0x100;
+        *(unsigned short*)(buf + 4) = p[3] + p[4] * 0x100;
+        cb(buf);
+    }
+}
+
 void fn_803F4FD8(unsigned char* p) {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x570);
     unsigned char buf[4];
