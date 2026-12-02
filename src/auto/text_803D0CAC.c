@@ -4562,14 +4562,19 @@ void fn_803F4BAC(void* a, void* b)
 int fn_803F4C44(int n)
 {
     void* r;
+    int ret;
     if (lbl_80544C58[0x27c0] >= 4) {
         ((void (*)(int, void*, int))fn_803EAFAC)(0xd0003, lbl_804CA258, n);
     }
     *(short*)(lbl_80544C58 + 0x64c) = (n * 0x271) / 1000;
     r = fn_803E85A8(2);
-    if (r == 0) return 3;
-    fn_803FF98C(r, n);
-    return 0;
+    if (r != 0) {
+        fn_803FF98C(r, n);
+        ret = 0;
+    } else {
+        ret = 3;
+    }
+    return ret;
 }
 
 void fn_803F4F5C(unsigned char* p)
