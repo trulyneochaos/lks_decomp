@@ -6468,8 +6468,18 @@ int fn_80406870(void)
     data = p + *(unsigned short *)(p + 4);
     if ((unsigned short)(data[12] + (data[13] << 8)) > *(unsigned short *)(p + 2) - 8)
         return 0;
-    *(void **)(entry + 0x50) = 0;
-    return 1;
+    {
+        int result = 1;
+        *(void **)(entry + 0x50) = 0;
+        return result;
+    }
+}
+
+void fn_80406AA4(void *key)
+{
+    char *p = fn_80407CEC(key);
+    if (p && *(int *)(p + 8) == 0)
+        fn_803EB560(p + 0x10, 2, 0x78);
 }
 
 extern void fn_80405EC8(void *);
