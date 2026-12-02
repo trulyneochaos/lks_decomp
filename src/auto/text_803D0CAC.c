@@ -7516,6 +7516,20 @@ void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
     }
 }
 
+void fn_8040FD40(unsigned char* self, unsigned short v)
+{
+    extern unsigned char lbl_804CDF60[];
+    unsigned short n;
+    if (*(unsigned char*)(*(unsigned int*)(self + 0x6c) + 0x72) == 2) {
+        n = *(unsigned short*)(self + 0x98) + v;
+        *(unsigned short*)(self + 0x98) = n;
+        if (lbl_80548508[0x414] >= 4)
+            ((void (*)(int, void*, int))fn_803EAFAC)(0x90003, lbl_804CDF60, n);
+        if (self[0x24] == 1)
+            fn_8040AA6C(*(unsigned char**)(self + 0x6c), self[0xd], 1);
+    }
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
@@ -7632,6 +7646,12 @@ void fn_80415F5C(int a, int b, unsigned long len, void *buf, int e, int f)
 {
     DCFlushRange(buf, len);
     fn_80415B38(a, b, len, buf, 1, e, f, 1);
+}
+
+void fn_80416574(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i)
+{
+    DCFlushRange(buf, len);
+    fn_80415FD0(a, b, c, d, e, len, buf, h, i, 1);
 }
 
 #pragma pop
