@@ -7,6 +7,11 @@ extern unsigned short fn_80403AE0(int, void *);
 extern void fn_80400778(void *);
 extern unsigned char lbl_80548508[];
 extern void fn_8040B400(void);
+extern unsigned char *fn_8040B080(unsigned char *, unsigned int);
+extern void fn_8040C978(int, int, int);
+extern void fn_8040FE08(unsigned char *, int);
+extern void fn_8040AA6C(unsigned char *, int, int);
+extern void fn_8040A01C(unsigned char *, unsigned int, int, int);
 extern const float lbl_804959D4[];
 extern unsigned char lbl_804CA4BC[];
 extern unsigned char lbl_80553FF8[];
@@ -6702,8 +6707,8 @@ void fn_80408170(unsigned char *p, int a, int b, unsigned short c)
             ((void (*)(int, const char *))fn_803EAF94)(0x80001, lbl_804CD1AC);
         return;
     }
-    packet[0x14] = 0;
-    packet[0x15] = 0;
+    ((volatile unsigned char *)packet)[0x14] = 0;
+    ((volatile unsigned char *)packet)[0x15] = 0;
     packet[0x16] = a;
     packet[0x17] = a >> 8;
     packet[0x18] = c;
