@@ -20,4 +20,3 @@ void fn_80078BD0(float *p)
     ((char *)p)[0x56] = 0;
     ((char *)p)[0x57] = 0;
 }
-typedef struct { float x, y, z; } V3;
