@@ -5350,6 +5350,13 @@ void fn_803FC120(unsigned char* p)
         fn_803F7EB0(a, b);
 }
 
+void fn_803FCB88(void)
+{
+    memset(lbl_80544730, 0, 0x84);
+    *(unsigned short*)(lbl_80544730 + 0x7e) = 0x2a4;
+    *(unsigned short*)(lbl_80544730 + 0x80) = 1;
+}
+
 extern void fn_803F9A9C(void*, void*);
 extern void fn_803F7EB0(void*, void*);
 extern void fn_803FDA28(int);
