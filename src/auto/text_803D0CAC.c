@@ -7479,10 +7479,11 @@ void fn_8040E7C0(unsigned char *p, unsigned int size, int flag, unsigned int con
 {
     unsigned char *packet = fn_803E85A8(2);
     if (packet) {
+        unsigned int field = ((unsigned char)size << 2) | 3;
         *(unsigned short *)(packet + 4) = 0xc;
         packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x51;
         packet[0x15] = 5;
-        packet[0x16] = ((unsigned char)size << 2) | 3;
+        packet[0x16] = field;
         packet[0x17] = config | 1;
         *(unsigned short *)(packet + 2) = 4;
         fn_8040E318(p, 0, packet);
