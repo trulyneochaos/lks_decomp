@@ -6393,6 +6393,30 @@ void fn_8040447C(void)
 {
 }
 
+extern void fn_804044CC(void *, int, void *);
+extern void fn_80404760(void *, int, void *);
+extern void fn_804048D0(void *, int, void *);
+extern void fn_80404A38(void *, int, void *);
+extern void fn_80404C7C(void *, int, void *);
+extern void fn_80404E54(void *, int, void *);
+extern void fn_8040521C(void *, int, void *);
+extern void fn_80405478(void *, int, void *);
+extern void fn_8040565C(void *, int, void *);
+void fn_80404480(void *entry, int event, void *data)
+{
+    switch (((unsigned int *)entry)[1]) {
+    case 0: fn_804044CC(entry, event, data); return;
+    case 1: fn_80404760(entry, event, data); return;
+    case 2: fn_804048D0(entry, event, data); return;
+    case 3: fn_80404A38(entry, event, data); return;
+    case 4: fn_80404C7C(entry, event, data); return;
+    case 5: fn_80404E54(entry, event, data); return;
+    case 6: fn_8040521C(entry, event, data); return;
+    case 7: fn_80405478(entry, event, data); return;
+    case 8: fn_8040565C(entry, event, data); return;
+    }
+}
+
 void fn_8040668C(unsigned short v)
 {
     *(unsigned short*)(lbl_80547D20 + 2) = v;
