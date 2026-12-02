@@ -4247,23 +4247,22 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
     extern void* fn_803E8408(int);
     extern void fn_803EBD30(void**);
     unsigned char* o = (unsigned char*)obj;
-    int has;
+    unsigned char* src = a3;
     if (lbl_80558390 >= 5) {
         ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0x504, lbl_804C9A9C, a4);
     }
     o[0x16] = a1;
     o[0x18] = 1;
-    has = (a3 != 0);
     *(unsigned short*)(o + 0xe) = a2;
     o[0x13] = a4;
     o[0x15] = a5;
-    if (has) {
+    if (src != 0) {
         fn_803EBD30((void**)(o + 4));
-        if (*(unsigned short*)a3 != 0) {
-            *(void**)(o + 4) = fn_803E8408(*(unsigned short*)a3);
+        if (*(unsigned short*)src != 0) {
+            *(void**)(o + 4) = fn_803E8408(*(unsigned short*)src);
             if (*(void**)(o + 4) != 0) {
-                *(unsigned short*)o = *(unsigned short*)a3;
-                memcpy(*(void**)(o + 4), *(void**)(a3 + 4), *(unsigned short*)a3);
+                *(unsigned short*)o = *(unsigned short*)src;
+                memcpy(*(void**)(o + 4), *(void**)(src + 4), *(unsigned short*)src);
             }
         }
     }
@@ -5626,18 +5625,18 @@ int fn_803FE708(unsigned char *s)
 
 int fn_803FE7A8(unsigned short a, unsigned short b)
 {
-    unsigned char* p = fn_803E85A8(2);
-    if (p == 0)
+    unsigned char *p = fn_803E85A8(2);
+    if (!p)
         return 0;
-    *(unsigned short*)(p + 2) = 7;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0xf;
+    ((unsigned short *)p)[1] = 7;
+    ((unsigned short *)p)[2] = 0;
+    p[8] = 15;
     p[9] = 4;
-    p[0xa] = 4;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
-    p[0xd] = b;
-    p[0xe] = b >> 8;
+    p[10] = 4;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = b >> 8;
     fn_803FBEB8();
     return 1;
 }
@@ -5676,11 +5675,10 @@ int fn_803FEAB8(unsigned short a) {
     if (p == 0) return 0;
     *(unsigned short *)(p + 2) = 5;
     *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1b;
+    p[8] = 27;
     p[9] = 4;
     p[10] = 2;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
+    p[11] = a; p[12] = a >> 8;
     fn_803FBEB8();
     return 1;
 }
@@ -5708,7 +5706,7 @@ int fn_803FEBB0(unsigned short v)
         return 0;
     *(unsigned short *)(p + 2) = 5;
     *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1f;
+    p[8] = 31;
     p[9] = 4;
     p[10] = 2;
     p[0xb] = v;
@@ -5734,6 +5732,25 @@ void fn_803FEE10(unsigned char *p, unsigned char *k, unsigned char c)
     fn_803FBEB8();
 }
 
+int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
+{
+    if (p == 0 && (p = fn_803E85A8(2)) == 0)
+        return 0;
+    *(unsigned short *)(p + 2) = 9;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 1;
+    p[9] = 8;
+    p[10] = 6;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = b >> 8;
+    p[15] = c;
+    p[16] = c >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
 int fn_803FEFF0(unsigned char *p, unsigned int value)
 {
     if (p == 0) {
@@ -5750,6 +5767,93 @@ int fn_803FEFF0(unsigned char *p, unsigned int value)
     p[12] = value >> 8;
     fn_803FBEB8();
     return 1;
+}
+
+int fn_803FF074(unsigned char *p, int a, int b, unsigned int value)
+{
+    if (p == 0) {
+        p = fn_803E85A8(2);
+        if (p == 0)
+            return 0;
+    }
+    *(unsigned short *)(p + 2) = 9;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 5;
+    p[9] = 8;
+    p[10] = 6;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = b >> 8;
+    p[15] = value;
+    p[16] = value >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
+int fn_803FF128(unsigned char *p, unsigned int value)
+{
+    if (p == 0) {
+        p = fn_803E85A8(2);
+        if (p == 0)
+            return 0;
+    }
+    *(unsigned short *)(p + 2) = 5;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 6;
+    p[9] = 8;
+    p[10] = 2;
+    p[11] = value;
+    p[12] = value >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
+int fn_803FF1AC(unsigned char *addr, unsigned char mode)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (!p) return 0;
+    *(unsigned short *)(p + 2) = 10;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0xb;
+    p[9] = 8;
+    p[10] = 7;
+    p[11] = addr[5];
+    p[12] = addr[4];
+    p[13] = addr[3];
+    p[14] = addr[2];
+    p[15] = addr[1];
+    p[16] = addr[0];
+    p[17] = mode;
+    fn_803FBEB8();
+    return 1;
+}
+
+int fn_803FF25C(short first, unsigned short second)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (!p) return 0;
+    *(unsigned short *)(p + 2) = 7;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0xd;
+    p[9] = 8;
+    p[10] = 4;
+    p[11] = first;
+    p[12] = first >> 8;
+    p[13] = second;
+    p[14] = second >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
+void fn_803FFE68(unsigned char *p)
+{
+    ((short *)p)[1] = 3;
+    ((short *)p)[2] = 0;
+    p[8] = 5;
+    p[9] = 0x10;
+    p[10] = 0;
+    fn_803FBEB8();
 }
 
 unsigned char fn_80404460(unsigned int v) {
@@ -6087,7 +6191,7 @@ void fn_80431598(void)
 void fn_8043159C(void *self) {
     void ***obj = *(void ****)((char *)self + 4);
     if (obj == 0) return;
-    ((void (*)(void *))(*obj)[2])(obj);
+    ((void (*)(void *))(*(void ** volatile *)obj)[2])(obj);
 }
 void fn_804315BC(void)
 {
