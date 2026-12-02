@@ -3750,6 +3750,16 @@ void fn_803EE05C(void)
 {
 }
 
+void fn_803EE1A8(void* src)
+{
+    unsigned char* p = (unsigned char*)fn_803E8408(0x28);
+    if (p != 0) {
+        *(unsigned short*)p = 0x102;
+        fn_803CE4F0(p + 8, src, 0x20);
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803EE2E8(void)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(8);
@@ -3787,6 +3797,11 @@ void fn_8040B81C(void)
 }
 
 void fn_8040D918(void) { }
+
+void fn_8040D91C(int a, void* b)
+{
+    fn_803E8690(b);
+}
 
 int fn_80415720(void)
 {
