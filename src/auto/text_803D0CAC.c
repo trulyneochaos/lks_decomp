@@ -65,7 +65,7 @@ extern unsigned char* lbl_8054CF90[];
 extern unsigned char lbl_8054DFA0[];
 extern const char lbl_804CEF28[];
 extern const char lbl_804CEF40[];
-extern int fn_8041F3F4(unsigned char);
+extern int fn_8041F3F4();
 extern const char lbl_804D0A30[];
 extern const char lbl_804D0A58[];
 unsigned char* fn_803F5DAC(unsigned char*);
