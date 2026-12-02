@@ -7000,11 +7000,11 @@ void fn_8040DDE0(char *self, int a, int b, int c)
         fn_8040E870(self, a, 0, b, c);
 }
 
-extern int fn_8040B080(void);
+extern unsigned char *fn_8040B080(unsigned char *, unsigned int);
 extern void fn_8040C978(int, int, int);
-void fn_8040DFE0(void)
+void fn_8040DFE0(unsigned char *p, unsigned int index)
 {
-    fn_8040C978(fn_8040B080(), 12, 0);
+    fn_8040C978((int)fn_8040B080(p, index), 12, 0);
 }
 
 char *fn_804102A4(char *p, unsigned int id)
