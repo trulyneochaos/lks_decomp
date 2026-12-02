@@ -8083,12 +8083,13 @@ void fn_80426370(void)
     fn_803EA1F0();
 }
 
+extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
 int fn_80426594(void)
 {
     int level = OSDisableInterrupts();
-    signed char result = lbl_80550740[0x708];
+    unsigned char result = lbl_80550740[0x708];
     OSRestoreInterrupts(level);
-    return result;
+    return (signed char)result;
 }
 
 #pragma dont_inline reset
