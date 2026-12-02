@@ -6390,6 +6390,25 @@ unsigned char fn_804015AC(unsigned int id)
     entry[0xc] = 1;
     return fn_804019CC(id);
 }
+
+unsigned char fn_804019CC(unsigned int index)
+{
+    unsigned char *base = lbl_80547918;
+    unsigned char *p = base + index * 0x34;
+    if (base[0x401] >= 4)
+        ((void (*)(int, const char *))fn_803EAF94)(0x1e0003, lbl_804CB8B4);
+    if (*(unsigned short *)(p + 0x14) != 0 || *(unsigned short *)(p + 0x16) != 0) {
+        p[0x10] = 5;
+        if (*(unsigned short *)(p + 0x16) != 0)
+            fn_8040402C((void *)(unsigned int)*(unsigned short *)(p + 0x16));
+        if (*(unsigned short *)(p + 0x14) != 0)
+            fn_8040402C((void *)(unsigned int)*(unsigned short *)(p + 0x14));
+    } else {
+        p[0x10] = 0;
+    }
+    return 0;
+}
+
 #pragma optimize_for_size reset
 
 extern void fn_80403A50(int);
