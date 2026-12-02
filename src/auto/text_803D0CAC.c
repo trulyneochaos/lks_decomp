@@ -3595,6 +3595,10 @@ int fn_80431584(void)
     return 0x1;
 }
 
+void fn_804315BC(void)
+{
+}
+
 int fn_804315C0(char* p) {
     return *(int*)(p + 0x20);
 }
