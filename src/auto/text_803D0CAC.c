@@ -7185,6 +7185,8 @@ extern void fn_8040CED4(void);
 extern void fn_8040CD18(void);
 extern void fn_8040D024(void);
 extern void fn_8040D210(void);
+#pragma push
+#pragma optimize_for_size off
 void fn_8040C978(int self, int event, int data)
 {
     if (self == 0) {
@@ -7202,7 +7204,7 @@ void fn_8040C978(int self, int event, int data)
     case 5: fn_8040D210(); return;
     }
 }
-#pragma global_optimizer reset
+#pragma pop
 void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
 {
     unsigned char *entry;
@@ -7893,7 +7895,6 @@ void fn_8041557C(const char *fmt, ...)
         OSReport(lbl_804CE658);
         va_start(args, fmt);
         fn_803CC960(fmt, args);
-        va_end(args);
     }
 }
 
@@ -8279,6 +8280,12 @@ void fn_804232EC(void)
 
 void fn_80424398(const char *fmt, ...)
 {
+}
+
+int fn_804243E8(void *p)
+{
+    fn_8042939C(lbl_804D09C4);
+    return (*(int (**)(void *))(lbl_80550740 + 0x6f4))(p);
 }
 
 void fn_80424438(int a)
