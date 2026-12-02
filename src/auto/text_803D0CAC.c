@@ -8182,6 +8182,26 @@ int fn_80426594(void)
     return (signed char)result;
 }
 
+void fn_80426618(int channel, int size)
+{
+    struct {
+        unsigned short min;
+        unsigned short max;
+        unsigned short latency;
+        unsigned short timeout;
+        unsigned char mode;
+    } params;
+    if (size > 0)
+        params.mode = 2;
+    else
+        params.mode = 0;
+    params.min = size;
+    params.max = size;
+    params.latency = 1;
+    params.timeout = 0;
+    fn_803F6F2C(lbl_80550740[0x70a], channel, &params);
+}
+
 extern char lbl_804D0D3C[];
 extern char lbl_804D09D4[];
 extern char lbl_804D09E4[];
