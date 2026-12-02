@@ -6005,6 +6005,7 @@ void fn_803FF57C(unsigned char *p, unsigned char *k, unsigned char c)
     fn_803FBEB8();
 }
 
+#pragma optimize_for_size on
 int fn_803FF79C(unsigned char* k, unsigned char c)
 {
     unsigned char* p = fn_803E85A8(2);
@@ -6024,7 +6025,7 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
     fn_803FBEB8();
     return 1;
 }
-#pragma scheduling reset
+#pragma optimize_for_size reset
 void fn_803FF98C(void *buffer, int value)
 {
     unsigned char *p = buffer;
@@ -7513,6 +7514,22 @@ void fn_80414598(unsigned char *self)
     self[0] = 0;
 }
 
+void fn_80415484(unsigned int count, unsigned char *data)
+{
+    unsigned short i;
+    if (count <= 1) return;
+    for (i = 0; i < (int)(count - 1); ++i) {
+        unsigned short *p = (unsigned short *)(data + i * 2);
+        unsigned short next = p[0x28];
+        unsigned short current = p[0x27];
+        if (current > next) {
+            p[0x27] = next;
+            i = 0xffff;
+            p[0x28] = current;
+        }
+    }
+}
+
 #pragma global_optimizer reset
 int fn_80415720(void)
 {
@@ -8163,6 +8180,12 @@ void fn_804347E8(void)
     OSRegisterVersion(lbl_804D2268);
     fn_80434D60();
     fn_804357A8();
+}
+
+void fn_80434818(void *p)
+{
+    fn_804361B0(fn_80434D60(), p);
+    fn_8043C6CC(fn_80434D60());
 }
 
 unsigned char *fn_80434D60(void);
