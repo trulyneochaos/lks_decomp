@@ -6931,6 +6931,23 @@ void fn_8040A6CC(unsigned char *self, unsigned int index)
         fn_8040AC94(entry, 0x13);
 }
 
+void fn_8040A734(void *self)
+{
+    unsigned char *entry;
+    int i;
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, const char *))fn_803EAF94)(0x90003, lbl_804CD4A0);
+    entry = lbl_80548508 + 0x68;
+    i = 0;
+    do {
+        if (*(void **)(entry + 0x6c) == self)
+            fn_8040AC94(entry, 0x10);
+        ++i;
+        entry += 0xa4;
+    } while (i < 5);
+    fn_8040F868(self);
+}
+
 void fn_8040A7D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
