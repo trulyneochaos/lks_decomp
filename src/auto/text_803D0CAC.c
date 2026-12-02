@@ -17,6 +17,7 @@ extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
 extern unsigned char lbl_80544A28[];
+extern unsigned char lbl_80544C58[];
 extern unsigned char lbl_804C9354[];
 extern unsigned char fn_804010CC(void);
 extern unsigned char fn_804015AC(void);
