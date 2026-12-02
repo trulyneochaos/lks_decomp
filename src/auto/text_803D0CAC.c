@@ -1,5 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern unsigned char lbl_805477D0[];
+extern const char lbl_804CB708[];
+extern const char lbl_804CB720[];
+extern unsigned short fn_80403AE0(int, void *);
+extern void fn_80400778(void *);
 extern const float lbl_804959D4;
 extern unsigned char lbl_804CA4BC[];
 extern unsigned char lbl_80553FF8[];
@@ -6021,6 +6026,28 @@ int fn_803FFDAC(void)
     fn_803FBEB8();
     return 1;
 }
+
+#pragma schedule off
+int fn_803FFE0C(void)
+{
+    short *p = fn_803E85A8(2);
+    int length, offset, opcode, group;
+    if (p == 0)
+        return 0;
+    length = 3;
+    offset = 0;
+    p[1] = length;
+    opcode = 3;
+    group = 0x10;
+    p[2] = offset;
+    ((unsigned char *)p)[8] = opcode;
+    ((unsigned char *)p)[9] = group;
+    ((unsigned char *)p)[10] = offset;
+    fn_803FBEB8();
+    return 1;
+}
+#pragma schedule reset
+
 #pragma schedule reset
 void fn_803FFE68(unsigned char *p)
 {
