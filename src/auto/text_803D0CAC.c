@@ -4391,22 +4391,24 @@ found:
     return r;
 }
 
-void fn_803F24C4(unsigned int id, unsigned short v) {
+void fn_803F24C4(unsigned int id, unsigned short v)
+{
+    S80544C58Entry *e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
     unsigned int i = 0;
-    if (G80544C58->slots[1].conn != 0) {
-        if (G80544C58->slots[0].unk34 == id) goto found;
+    if (e[0].enabled) {
+        if (e[0].id == id) goto found;
     }
     i = 1;
-    if (G80544C58->slots[2].conn != 0) {
-        if (G80544C58->slots[1].unk34 == id) goto found;
+    if (e[1].enabled) {
+        if (e[1].id == id) goto found;
     }
     i = 2;
-    if (G80544C58->slots[3].conn != 0) {
-        if (G80544C58->slots[2].unk34 == id) goto found;
+    if (e[2].enabled) {
+        if (e[2].id == id) goto found;
     }
     i = 3;
-    if (G80544C58->slots[4].conn != 0) {
-        if (G80544C58->slots[3].unk34 == id) goto found;
+    if (e[3].enabled) {
+        if (e[3].id == id) goto found;
     }
     i = 4;
 found:
