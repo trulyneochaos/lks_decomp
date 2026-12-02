@@ -3814,8 +3814,9 @@ int fn_803EE0B0(int a)
         *p = 0x100;
         *(int *)(p + 4) = a;
         fn_803EBA90(p);
+        return 0;
     }
-    return p == 0;
+    return 1;
 }
 
 void fn_803EE138(void)
