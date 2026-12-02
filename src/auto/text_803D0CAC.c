@@ -3308,6 +3308,7 @@ void fn_803EB194(void) {
 
 #pragma push
 #pragma optimize_for_size off
+#pragma dont_inline on
 void fn_803EB560(void* p, short a, int b) {
     fn_803E97A0(lbl_80544730 + 0x40, (int)p);
     *(short*)((char*)p + 0x14) = a;
