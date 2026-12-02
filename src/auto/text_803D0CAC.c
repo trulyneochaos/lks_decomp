@@ -6700,6 +6700,21 @@ void fn_80408AA8(unsigned char *p, int a, int b, unsigned short c)
     fn_80406144(p, 0, 0);
 }
 
+void fn_80408E74(void *self, int flags, unsigned short value)
+{
+    unsigned char *packet = fn_80407E14(*(unsigned short *)((char *)self + 0x28), 4, 0xb, flags);
+    if (packet == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, void *))fn_803EAF94)(0x80001, lbl_804CD1AC);
+    } else {
+        packet[0x14] = value;
+        packet[0x15] = value >> 8;
+        packet[0x16] = 1;
+        packet[0x17] = 0;
+        fn_80406144(self, 0, packet);
+    }
+}
+
 void *fn_804091C8(int owner, void *arg)
 {
     unsigned int handle = (unsigned int)arg;
