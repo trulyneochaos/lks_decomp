@@ -26,6 +26,10 @@ typedef struct S805448F4 {
     void (*cb)(void);
 } S805448F4;
 extern unsigned char lbl_8055F748;
+void fn_803F6130(void);
+void fn_803F52C0(void);
+void fn_803F1928(void);
+void fn_803F3960(void);
 extern unsigned char lbl_8055F718;
 extern unsigned char lbl_8055F720;
 extern unsigned char lbl_804C9080[];
@@ -4073,6 +4077,23 @@ unsigned char* fn_803F36A0(void* key)
             return p;
     }
     return 0;
+}
+
+void fn_803F38C0(void)
+{
+    memcpy(lbl_80544C58 + 0x648, lbl_80557438, 3);
+    *(unsigned short*)(lbl_80544C58 + 0x64c) = 0x1400;
+    *(int*)(lbl_80544C58 + 0x584) = 1;
+    *(int*)(lbl_80544C58 + 0x5a0) = 2;
+    *(int*)(lbl_80544C58 + 0x5bc) = 4;
+    *(unsigned short*)(lbl_80544C58 + 0x654) = 0xcc18;
+    *(unsigned short*)(lbl_80544C58 + 0x656) = 0x3f;
+    lbl_80544C58[0x27bd] = 0xff;
+    lbl_80544C58[0x27be] = 0xff;
+    lbl_80544C58[0x64e] = 0;
+    lbl_80544C58[0x64f] = 5;
+    fn_803EB560(lbl_80544C58 + 0x574, 1, 4);
+    fn_803FF2F0();
 }
 
 void fn_803F5378(void)
