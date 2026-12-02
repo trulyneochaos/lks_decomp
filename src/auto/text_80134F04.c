@@ -9,7 +9,7 @@ typedef struct S134F04 {
 } S134F04;
 typedef struct A134F04 {
     int a;
-    short b, c, d, e;
+    unsigned short b, c, d, e;
     int f;
 } A134F04;
 
