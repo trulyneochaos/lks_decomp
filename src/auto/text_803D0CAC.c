@@ -43,7 +43,7 @@ extern unsigned char lbl_80544A28[];
 extern unsigned char lbl_80544C58[];
 extern unsigned char lbl_804C9354[];
 extern unsigned char fn_804010CC(void);
-extern unsigned char fn_804015AC(void);
+extern unsigned char fn_804015AC();
 extern void fn_803F0BB0(void* a, int b, void* c);
 extern void fn_803EF4E8(void* a, void* b);
 typedef struct S805448F4 {
@@ -4250,21 +4250,26 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
     extern void* fn_803E8408(int);
     extern void fn_803EBD30(void**);
     unsigned char* o = (unsigned char*)obj;
+    int has;
     if (lbl_80558390 >= 5) {
         ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0x504, lbl_804C9A9C, a4);
     }
     o[0x16] = a1;
+    has = (a3 != 0);
     o[0x18] = 1;
     *(unsigned short*)(o + 0xe) = a2;
     o[0x13] = a4;
     o[0x15] = a5;
-    if (a3 == 0) return;
-    fn_803EBD30((void**)(o + 4));
-    if (*(unsigned short*)a3 == 0) return;
-    *(void**)(o + 4) = fn_803E8408(*(unsigned short*)a3);
-    if (*(void**)(o + 4) == 0) return;
-    *(unsigned short*)o = *(unsigned short*)a3;
-    memcpy(*(void**)(o + 4), *(void**)(a3 + 4), *(unsigned short*)a3);
+    if (has) {
+        fn_803EBD30((void**)(o + 4));
+        if (*(unsigned short*)a3 != 0) {
+            *(void**)(o + 4) = fn_803E8408(*(unsigned short*)a3);
+            if (*(void**)(o + 4) != 0) {
+                *(unsigned short*)o = *(unsigned short*)a3;
+                memcpy(*(void**)(o + 4), *(void**)(a3 + 4), *(unsigned short*)a3);
+            }
+        }
+    }
 }
 
 int fn_803F137C(unsigned char* obj, unsigned int id)
@@ -6063,6 +6068,27 @@ int fn_803FFCA8(int a, unsigned int b)
     p[14] = (b >> 8) & 0xff;
     fn_803FBEB8();
     return 1;
+}
+
+void fn_803FFD3C(unsigned char *p, int count, unsigned char *data)
+{
+    unsigned short length = (unsigned char)count * 4 - count + 4;
+    unsigned char *dst = p + 12;
+    int i;
+    ((short *)p)[1] = length;
+    ((short *)p)[2] = 0;
+    p[8] = 0x3a;
+    p[9] = 0xc;
+    p[10] = length - 3;
+    p[11] = count;
+    for (i = 0; i < count; i++) {
+        dst[0] = data[2];
+        dst[1] = data[1];
+        dst[2] = data[0];
+        data += 3;
+        dst += 3;
+    }
+    fn_803FBEB8();
 }
 
 #pragma optimize_for_size on
