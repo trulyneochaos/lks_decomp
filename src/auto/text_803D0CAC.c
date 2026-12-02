@@ -8272,6 +8272,12 @@ void fn_80424558(int a)
     lbl_80550740[0x11] = 3;
 }
 
+void fn_804245A4(int a)
+{
+    fn_8042939C(lbl_804D0A58, a, lbl_80550740[0x10]);
+    lbl_80550740[0x10] = 4;
+}
+
 extern unsigned char lbl_805514A0[];
 extern void fn_804249CC(void);
 int fn_8042530C(void *arg0, void *arg1) {
