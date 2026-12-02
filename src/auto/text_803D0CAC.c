@@ -4279,11 +4279,13 @@ int fn_803F137C(unsigned char* obj, unsigned int id)
     return 0;
 }
 #pragma optimize_for_size off
+#pragma dont_inline on
 void fn_803F14B0(void)
 {
     *(unsigned short*)(lbl_80544C58 + 0x4c6) = 0x7d00;
     lbl_80544C58[0x27bf] = 0xff;
 }
+#pragma dont_inline reset
 
 unsigned int fn_803F14CC(unsigned int id)
 {
