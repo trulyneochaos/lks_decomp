@@ -7616,7 +7616,7 @@ void fn_8040FD40(unsigned char* self, unsigned short v)
             fn_8040AA6C(*(unsigned char**)(self + 0x6c), self[0xd], 1);
     }
 }
-
+#pragma global_optimizer reset
 void fn_8040FDCC(unsigned char* self)
 {
     unsigned short n;
@@ -7640,6 +7640,17 @@ void fn_8040FE08(unsigned char *self, int packet)
             break;
         fn_80404174(*(unsigned short *)(self + 0x68), item);
     }
+}
+
+int fn_804101E4(int a, int b, int c)
+{
+    unsigned char *v = (unsigned char *)fn_80413490(a, b, c);
+    if (v == 0)
+        return 0;
+    v[0x474] = 0;
+    *(int *)(v + 0x410) = b;
+    *(int *)(v + 0x414) = c;
+    return 1;
 }
 
 char *fn_804102A4(char *p, unsigned int id)
@@ -7951,12 +7962,13 @@ unsigned char fn_80418770(int index)
 
 void fn_804197FC(int index)
 {
-    if (lbl_8054DFA0[index] <= 4) {
-        int r = fn_8041F3F4(lbl_8054DFA0[index]);
+    unsigned int v = lbl_8054DFA0[index];
+    if (v <= 4) {
+        int r = fn_8041F3F4(v);
         if (r != 0)
             fn_80424398(lbl_804CEF28, r);
     } else {
-        fn_80424398(lbl_804CEF40, lbl_8054DFA0[index]);
+        fn_80424398(lbl_804CEF40, v);
     }
 }
 
