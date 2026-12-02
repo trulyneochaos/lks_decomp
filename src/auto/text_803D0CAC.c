@@ -8423,6 +8423,19 @@ void fn_804382BC(void) {
     fn_80433214(((unsigned char *(*)(void))fn_80399C38)());
 }
 
+void fn_80404174(unsigned short, void *);
+void *fn_80413490(int, int, int);
+void fn_804383AC(int a)
+{
+    void (*fn)(void);
+    if (a == 1) {
+        ((unsigned char *)lbl_805541B0[0])[0x92] = 1;
+    }
+    fn = *(void (**)(void))((unsigned char *)lbl_805541B0[0] + 0x20c);
+    if (fn != 0)
+        fn();
+}
+
 int fn_8043C6CC(void* self)
 {
     if (*(int*)((char*)self + 0x14) != 0x12) {
