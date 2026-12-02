@@ -7656,6 +7656,18 @@ int fn_804101E4(int a, int b, int c)
     return 1;
 }
 
+int fn_80410240(int a, int b, int c)
+{
+    unsigned char *v = (unsigned char *)fn_80413490(a, b, c);
+    if (v == 0)
+        return 0;
+    v[0x474] = 0;
+    *(int *)(v + 0x410) = b;
+    *(int *)(v + 0x414) = c;
+    v[0x475] = 1;
+    return 1;
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
@@ -7943,7 +7955,7 @@ void fn_8041875C(void)
     fn_8042690C();
 }
 
-extern void fn_80426684(void);
+extern int fn_80426684(int);
 extern void fn_803EB1D4(void);
 extern char lbl_80543700[];
 extern void fn_8039AEDC(void (*)(void), void *);
@@ -7952,9 +7964,9 @@ extern char lbl_80544700[];
 extern void fn_80399808(void *);
 extern void fn_803EAE78(void);
 extern void fn_803E9954(void);
-void fn_80418760(void)
+void fn_80418760(int value)
 {
-    fn_80426684();
+    fn_80426684(value);
 }
 
 void fn_80418764(void) {
