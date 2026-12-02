@@ -3761,11 +3761,13 @@ void fn_803EDAC0(unsigned char* self) {
 
 void fn_803EDB2C(unsigned char* self) {
     unsigned char buf[16];
+    void (*cb)(int, void*);
     if (self[0] == 0) {
         fn_803EB5E4(buf, self + 3);
+        cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
         buf[6] = 2;
         buf[8] = self[2];
-        (*(void (**)(int, void*))(lbl_805448F4 + 0x50))(7, buf);
+        cb(7, buf);
     }
 }
 
@@ -4160,6 +4162,7 @@ int fn_80425E80(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80425DBC, lbl_805514A0 + 0x1000);
 }
 
+#pragma dont_inline on
 void fn_80426370(void)
 {
     fn_803EA1F0();
