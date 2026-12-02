@@ -12,3 +12,15 @@ struct PMFTable {
 };
 extern PMFTable lbl_804701D8;
 extern "C" void fn_801A2270(void *object);
+
+#pragma push
+#pragma optimize_for_size on
+extern "C" int fn_8019F878(CItem *self)
+{
+    if (*(int *)((char *)self + 0x7c) == 0)
+        fn_801A2270(self);
+    PMFTable tbl = lbl_804701D8;
+    (self->*tbl.m[self->unk10])();
+    return self->unk10;
+}
+#pragma pop
