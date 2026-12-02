@@ -7214,8 +7214,6 @@ extern void fn_8040CED4(void);
 extern void fn_8040CD18(void);
 extern void fn_8040D024(void);
 extern void fn_8040D210(void);
-#pragma push
-#pragma optimize_for_size off
 void fn_8040C978(int self, int event, int data)
 {
     if (self == 0) {
@@ -7233,7 +7231,7 @@ void fn_8040C978(int self, int event, int data)
     case 5: fn_8040D210(); return;
     }
 }
-#pragma pop
+#pragma global_optimizer reset
 void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
 {
     unsigned char *entry;
@@ -7644,7 +7642,8 @@ void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
 {
     unsigned char local[8];
     local[0] = v;
-    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
+    if (self[1] == 0) return;
+    if (self[0x68] == 2 || self[0x68] == 3) {
         fn_8040C978((int)self, 0xf, (int)local);
     }
 }
@@ -8375,11 +8374,12 @@ int fn_8042530C(void *arg0, void *arg1) {
 
 int fn_8042532C(void)
 {
-    unsigned char* base = lbl_80550740;
-    unsigned char* p;
     int i;
+    unsigned char* p;
+    unsigned char* base = lbl_80550740;
+    i = 0;
     p = base + 0xe4;
-    for (i = 0; i < 10; i++, p += 0x60) {
+    for (; i < 10; i++, p += 0x60) {
         if (p[0x59] > 1)
             fn_803F2F18(p + 0x40);
     }
@@ -8986,10 +8986,11 @@ int fn_8042D5E0(int* p, int* out)
         entry += 3;
         idx++;
     }
-    if ((*(unsigned int*)((char*)tbl + idx * 0xc) & 0xff000000) == 0)
-        p[2] = (int)(idx + 1);
+    if ((*(unsigned int*)((char*)tbl + idx * 0xc) & 0xff000000) != 0)
+        idx = *(int*)((char*)tbl + idx * 0xc + 8);
     else
-        p[2] = *(int*)((char*)tbl + idx * 0xc + 8);
+        idx = idx + 1;
+    p[2] = idx;
     return 1;
 }
 
@@ -9059,23 +9060,24 @@ void *fn_804310C8(void *p, int f)
 
 void fn_80431108(char* self)
 {
-    int flag = 0;
+    int flag;
     char* list;
     char* node;
     char* end;
-    void* obj;
+    void*** obj;
     if (*(int*)(self + 0x14) == 1) {
-        (*(void (**)(char*))(*(int*)self + 0xc))(self);
-        *(float*)(*(int*)(self + 0x24) + 0x10) = *(float*)(self + 0xc);
+        ((void (*)(char*))(*(void***)self)[3])(self);
         flag = 1;
+        *(float*)(*(int*)(self + 0x24) + 0x10) = *(float*)(self + 0xc);
+    } else {
+        flag = 0;
     }
     list = *(char**)(self + 0x20);
     node = *(char**)(list + 0x10);
     end = list + 0x10;
     while (node != end) {
-        obj = *(void**)(node + 8);
-        (*(void (**)(void*, void*, int, int))(*(int*)obj + 0x58))(obj,
-            *(void**)(self + 0x24), flag, 0);
+        obj = *(void****)(node + 8);
+        ((void (*)(void***, void*, int, int))(*obj)[0x58 / 4])(obj, *(void**)(self + 0x24), flag, 0);
         node = *(char**)(node);
     }
 }
@@ -9223,8 +9225,8 @@ void fn_80431AA0(unsigned char* self)
 {
     unsigned int i;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
-        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        ((void (*)(void))(*(void***)obj)[4])();
+        void*** obj = *(void****)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
+        ((void (*)(void***))(*obj)[4])(obj);
     }
 }
 
@@ -9234,12 +9236,13 @@ void fn_80431B08(void)
 {
 }
 
-void fn_80431B0C(unsigned char* self)
+void fn_80431B0C(unsigned char *p)
 {
     unsigned int i;
-    for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
-        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        ((void (*)(void))(*(void***)obj)[6])();
+    void *obj;
+    for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
+        obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
+        (*(void (***)(void *))obj)[6](obj);
     }
 }
 
@@ -9453,6 +9456,16 @@ void fn_80432E58(unsigned char *self, int value)
     }
 }
 
+extern void *lbl_80554200;
+extern int fn_8043DBDC(void *);
+extern void fn_80442CF4(void *, void *);
+int fn_80432EF4(int *self, int arg) {
+    if (fn_80433B94((unsigned char *)self[8], self[0]) == 0) {
+        return 0;
+    }
+    return fn_80433BB0((void *)self[8], self[0], arg);
+}
+
 void fn_80432F54(unsigned char* p)
 {
     p[0x42] = 0;
@@ -9467,6 +9480,14 @@ void fn_8043319C(void *self)
 
 void fn_804331AC(void)
 {
+}
+
+void fn_804331B0(char *p) {
+    int i = *(int *)p;
+    if (i < 4 && *(unsigned char *)(p + 0x44) != 0 && fn_80433B94(*(unsigned char **)(p + 0x20), i) == 0) {
+        *(unsigned char *)(p + 0x1c) = 1;
+        fn_80419F5C(*(int *)p, 1);
+    }
 }
 
 #pragma global_optimizer off
@@ -9799,6 +9820,7 @@ void fn_8043CAD4(unsigned char* p)
 
 extern float lbl_80495D90[];
 extern unsigned char lbl_804D2F50[];
+#pragma global_optimizer off
 void fn_8043CDE4(unsigned char* p)
 {
     float f = lbl_80495D90[0];
@@ -9812,8 +9834,7 @@ void fn_8043CDE4(unsigned char* p)
     *(int*)(p + 0x18) = 0;
     *(unsigned short*)(p + 0x1c) = 0;
 }
-
-#pragma global_optimizer off
+#pragma global_optimizer reset
 void *fn_8043D68C(unsigned char *p, unsigned int key)
 {
     unsigned char *node = *(unsigned char *volatile *)(p + 4);
@@ -9824,6 +9845,19 @@ void *fn_8043D68C(unsigned char *p, unsigned int key)
         node = *(unsigned char **)node;
     }
     return 0;
+}
+
+#pragma global_optimizer off
+int fn_8043D940(char *self, unsigned int *handle, const char *name)
+{
+    int result;
+    if (!fn_8042CD28(handle, (unsigned int *)(self + 4)))
+        return 0;
+    *(unsigned int **)(self + 0x20) = handle;
+    fn_803CE4F0(self + 0x30, name, 0x7f);
+    result = 1;
+    self[0xaf] = 0;
+    return result;
 }
 #pragma global_optimizer reset
 extern void fn_8043D79C(void*, void*, int, int, int);
@@ -9864,6 +9898,20 @@ void *fn_8043DA88(void *p, int flag)
         }
     }
     return p;
+}
+
+extern long long fn_80443CE8(void *);
+extern void fn_8043E6D4(long long *, void *, int *);
+void fn_8043DAE0(int *self, char *other)
+{
+    if ((other[0x50] >> 3) & 1) {
+        long long r;
+        int color;
+        ((void (*)(int *))*(int *)(*self + 0x60))(self);
+        color = 0xff00ff;
+        r = fn_80443CE8(self);
+        fn_8043E6D4(&r, self + 0x13, &color);
+    }
 }
 
 void *fn_8043DB50(void *self, int deleting)
