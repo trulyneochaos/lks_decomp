@@ -7454,10 +7454,12 @@ void fn_8040E598(unsigned char *self, int flag)
 {
     unsigned char *packet = fn_803E85A8(2);
     if (packet != 0) {
+        int mask = (int)(-(unsigned int)flag | (unsigned int)flag) >> 31;
+        unsigned short length = 2;
         *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((int)(-(unsigned int)flag | (unsigned int)flag) >> 31) & 2) | 0xa1;
+        packet[0x14] = (mask & 2) | 0xa1;
         packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = 2;
+        *(unsigned short *)(packet + 2) = length;
         fn_8040E318(self, 0, packet);
     }
 }
@@ -8614,6 +8616,13 @@ void fn_80431BF0(unsigned char* p, unsigned char v) {
 extern void fn_804272E0(void *);
 void *fn_80431D4C(void *p, int f) {
     if (p != 0 && f > 0) __dl__FPv(p);
+    return p;
+}
+
+void *fn_80431D8C(void *p, int f)
+{
+    if (p != 0 && f > 0)
+        __dl__FPv(p);
     return p;
 }
 
