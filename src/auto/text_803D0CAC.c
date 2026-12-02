@@ -12,7 +12,7 @@ extern void fn_803ECB64(void);
 extern void fn_803ECF20(void);
 extern unsigned char lbl_805447B8[];
 extern void fn_80429338(int, void*, int, int, int, int);
-extern char lbl_8055F728[];
+extern char lbl_8055F728;
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
