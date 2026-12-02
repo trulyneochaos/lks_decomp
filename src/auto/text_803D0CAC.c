@@ -3892,6 +3892,15 @@ int fn_803EE51C(unsigned short* p)
     return 1;
 }
 
+void fn_803EE67C(void)
+{
+    memset(lbl_805449F8, 0, 0x2e);
+    if (lbl_805573F0[1] != 0) {
+        fn_803EB6D8((unsigned int)fn_803EE6FC);
+        fn_803F6E70(3, lbl_805448F4 + 0x95, fn_803EEDFC);
+    }
+}
+
 void fn_803F5378(void)
 {
 }
