@@ -5406,7 +5406,7 @@ void fn_803FC120(unsigned char* p)
 {
     unsigned char a[6];
     unsigned char b[3];
-    unsigned char type;
+    unsigned int c;
     a[5] = p[0];
     a[4] = p[1];
     a[3] = p[2];
@@ -5416,8 +5416,8 @@ void fn_803FC120(unsigned char* p)
     b[2] = p[6];
     b[1] = p[7];
     b[0] = p[8];
-    type = p[9];
-    if (type == 1)
+    c = p[9];
+    if (c == 1)
         fn_803F9A9C(a, b);
     else
         fn_803F7EB0(a, b);
@@ -6329,24 +6329,25 @@ int fn_80401408(unsigned int id)
 }
 
 extern unsigned char fn_804019CC(unsigned int);
+#pragma optimize_for_size on
 unsigned char fn_804015AC(unsigned int id)
 {
     unsigned char *base = lbl_80547918;
-    unsigned char *entry;
+    unsigned char *entry = 0;
     unsigned int offset;
     if (!base[0x400]) return 1;
-    if (id > 16) return 5;
-    offset = id * 0x34;
-    entry = base + offset;
-    if (!base[offset]) return 5;
+    if (id <= 16 && (offset = id * 0x34, entry = base + offset, base[offset])) {
+        /* Valid entry. */
+    } else {
+        return 5;
+    }
     entry[0xc] = 1;
     fn_803EB5D0((int)(entry + 0x1c));
     if (entry[0xa] != 1) return 4;
     entry[0xc] = 1;
     return fn_804019CC(id);
 }
-
-#pragma scheduling reset
+#pragma optimize_for_size reset
 
 extern void fn_80403A50(int);
 void fn_80403888(void)
@@ -6827,6 +6828,11 @@ void fn_804317F0(void* self, unsigned int v)
     *(unsigned int*)((char*)self + 0x28) = v;
 }
 
+unsigned int fn_80431898(unsigned char *p, unsigned short index)
+{
+    return ((unsigned int *)fn_8044A080(p + 8, index))[1];
+}
+
 unsigned char fn_80431A68(unsigned char* p)
 {
     return p[0x24];
@@ -6911,7 +6917,7 @@ void fn_80432808(void **self, void ***obj)
 {
     self[1] = obj;
     if (obj != 0) {
-        ((void (*)(void *, void *))(*obj)[3])(obj, self);
+        ((void (*)(void *, void *))(*(void ** volatile *)obj)[3])(obj, self);
     }
 }
 #pragma global_optimizer reset
@@ -6999,11 +7005,14 @@ extern int fn_80409864(int);
 extern void fn_8040967C(void);
 void fn_80433598(int *p)
 {
-    int i;
-    for (i = 0; i < 4; i++) {
-        p[i * 26 + 20] = 0;
-        p[i * 26 + 22] = -1;
-    }
+    p[0x14] = 0;
+    p[0x16] = -1;
+    p[0x2e] = 0;
+    p[0x30] = -1;
+    p[0x48] = 0;
+    p[0x4a] = -1;
+    p[0x62] = 0;
+    p[0x64] = -1;
 }
 
 int fn_80433B94(unsigned char* base, int i)
