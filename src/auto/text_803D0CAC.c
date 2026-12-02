@@ -4689,10 +4689,12 @@ int fn_803F473C(void* p)
 #pragma dont_inline reset
 void fn_803F47F4(unsigned char* self)
 {
-    void (**slot)(void*) = (void (**)(void*))(lbl_80544C58 + 0x5a8);
-    void (*cb)(void*) = *slot;
+    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
     fn_803EB5D0((int)(lbl_80544C58 + 0x590));
-    *slot = 0;
+    {
+        void* zero = 0;
+        *(void**)(lbl_80544C58 + 0x5a8) = zero;
+    }
     if (cb != 0) {
         if (self[0] == 0) {
             cb(self + 1);
@@ -6475,6 +6477,25 @@ int fn_80406870(void)
     }
 }
 
+void fn_804068DC(void *id, unsigned char value)
+{
+    extern char *fn_80407CEC(void *);
+    extern void fn_80409794(void *);
+    char *entry = fn_80407CEC(id);
+    if (entry)
+        entry[0x30] = value;
+    {
+    unsigned char *p = lbl_80547D20 + 8;
+    int i = 0;
+    do {
+        if (p[0] && *(int *)(p + 4) == 2)
+            fn_80409794(p);
+        i++;
+        p += 0x5c;
+    } while (i < 4);
+    }
+}
+
 void fn_80406AA4(void *key)
 {
     char *p = fn_80407CEC(key);
@@ -6560,6 +6581,22 @@ void *fn_804091C8(int owner, void *arg)
     }
     return entry;
 }
+
+#pragma optimize_for_size on
+unsigned char *fn_80409224(unsigned short value)
+{
+    unsigned char *entry = lbl_80547D20 + 0x650;
+    int i;
+    for (i = 0; i < 8; i++, entry += 0x2c) {
+        if (entry[0] == 0) {
+            entry[0] = 1;
+            *(unsigned short *)(entry + 2) = value;
+            return entry;
+        }
+    }
+    return 0;
+}
+#pragma optimize_for_size reset
 
 void fn_80409270(unsigned char* p)
 {
