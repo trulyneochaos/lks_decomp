@@ -7,7 +7,6 @@ extern const float lbl_8055DA14;
 extern const float lbl_8055DA18;
 extern const double lbl_8055DA20;
 extern int fn_80072078(void *);
-#pragma scheduling 604
 int fn_802C3D00(int self)
 {
     float v = lbl_8055DA10;
