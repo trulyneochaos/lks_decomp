@@ -13,6 +13,7 @@ extern void fn_803ECF20(void);
 extern unsigned char lbl_805447B8[];
 extern void fn_80429338(int, void*, int, int, int, int);
 extern char lbl_8055F728;
+typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
@@ -4430,21 +4431,13 @@ void fn_803F4184(unsigned char* p)
         lbl_80544C58[0x63a] = p[4];
         *(unsigned short*)(lbl_80544C58 + 0x63c) = p[5] + (p[6] << 8);
         *(unsigned short*)(lbl_80544C58 + 0x63e) = p[7] + (p[8] << 8);
-        lbl_80544C58[0x64e] = 4;
-        lbl_80544C58[0x64f] = 4;
-    } else {
-        lbl_80544C58[0x64f] = p[0];
-        lbl_80544C58[0x64e] = p[0];
-        fn_803EB560(p, 1, 1);
-        fn_803FF2F0();
-        return;
     }
+    lbl_80544C58[0x64e] = 4;
+    lbl_80544C58[0x64f] = 4;
     fn_803EB560(lbl_80544C58 + 0x574, 1, 1);
     fn_803FFE0C();
 }
-
-#pragma dont_inline on
-#pragma global_optimizer off
+#pragma dont_inline reset
 void fn_803F47F4(unsigned char* self)
 {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
@@ -4526,7 +4519,7 @@ int fn_803F49F4(int v)
 
 void fn_803F4B08(void* src, short a, unsigned long n)
 {
-    unsigned char buf[0x114];
+    unsigned char buf[0x110];
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x61c);
     lbl_80544C58[0x650] = 0;
     *(void**)(lbl_80544C58 + 0x61c) = 0;
