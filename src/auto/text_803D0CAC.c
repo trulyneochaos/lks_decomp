@@ -5587,6 +5587,7 @@ int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char par
     fn_803FBEB8();
     return 1;
 }
+#pragma optimize_for_size reset
 
 int fn_803FDF14(void) {
     short *p = (short *)fn_803E85A8(2);
@@ -7586,6 +7587,20 @@ int* fn_80410EE8(int key)
             return p;
         }
         p = (int*)((char*)p + 0x298);
+    }
+    return 0;
+}
+
+unsigned char* fn_80410F44(unsigned char* p, unsigned int lo, unsigned int hi)
+{
+    unsigned short n = *(unsigned short*)(p + 8);
+    unsigned short i;
+    p += 0xc;
+    for (i = 0; i < n; i++) {
+        if (*(unsigned short*)(p + 8) >= lo && *(unsigned short*)(p + 8) <= hi) {
+            return p;
+        }
+        p += 0xc;
     }
     return 0;
 }
