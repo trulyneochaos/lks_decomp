@@ -4348,6 +4348,29 @@ found:
     return r;
 }
 
+void fn_803F24C4(unsigned int id, unsigned short v) {
+    unsigned int i = 0;
+    if (G80544C58->slots[1].conn != 0) {
+        if (G80544C58->slots[0].unk34 == id) goto found;
+    }
+    i = 1;
+    if (G80544C58->slots[2].conn != 0) {
+        if (G80544C58->slots[1].unk34 == id) goto found;
+    }
+    i = 2;
+    if (G80544C58->slots[3].conn != 0) {
+        if (G80544C58->slots[2].unk34 == id) goto found;
+    }
+    i = 3;
+    if (G80544C58->slots[4].conn != 0) {
+        if (G80544C58->slots[3].unk34 == id) goto found;
+    }
+    i = 4;
+found:
+    if (i >= 4) return;
+    G80544C58->slots[i].unk3a = v;
+}
+
 int fn_803F2F18(void* key)
 {
     unsigned char* e;
@@ -4479,16 +4502,16 @@ void fn_803F3960(void)
     }
 }
 
-void fn_803F3A10(int a)
+void fn_803F3A10(unsigned int a)
 {
     unsigned char *p = lbl_80544C58;
     void (*cb)(int);
-    int v = *(int *)(p + 0x58c);
+    unsigned int v = *(unsigned int *)(p + 0x58c);
     if (v == 0 || v == a) {
         fn_803F1928();
         fn_803F3960();
         p = lbl_80544C58;
-        *(int *)(p + 0x58c) = a;
+        *(unsigned int *)(p + 0x58c) = a;
         p[0x64e] = 0;
         p[0x64f] = 5;
         fn_803EB560(p + 0x574, 1, 4);
@@ -4561,14 +4584,14 @@ int fn_803F4908(unsigned short* p)
     unsigned short x, y;
     if (b[0x64e] < 4)
         return 0xc;
-    y = *(unsigned short*)(b + 0x636);
-    x = *(unsigned short*)(b + 0x638);
-    p[0] = y;
-    p[1] = x;
-    y = *(unsigned short*)(b + 0x63a);
-    x = *(unsigned short*)(b + 0x63c);
-    p[2] = y;
-    p[3] = x;
+    x = *(unsigned short*)(b + 0x636);
+    y = *(unsigned short*)(b + 0x638);
+    p[0] = x;
+    p[1] = y;
+    x = *(unsigned short*)(b + 0x63a);
+    y = *(unsigned short*)(b + 0x63c);
+    p[2] = x;
+    p[3] = y;
     p[4] = *(unsigned short*)(b + 0x63e);
     return 0;
 }
@@ -4718,6 +4741,22 @@ void fn_803F5248(void)
     *(short*)(g + 0x674) = 2;
     *(short*)(g + 0x678) = 0x1002;
     fn_8040FE6C(*(void**)(g + 0x1678), 4000, 1, g + 0x674, 0, 0);
+}
+
+void fn_803F52C0(void)
+{
+    void (*cb)(int);
+    unsigned char* g = lbl_80544C58;
+    fn_803EB5D0((int)(g + 0x658));
+    if (g[0x1674] != 0) {
+        cb = *(void (**)(int))(g + 0x6d0);
+        g[0x1674] = 0;
+        *(void**)(g + 0x6d0) = 0;
+        if (cb != 0) {
+            cb(0);
+        }
+    }
+    fn_803F5248();
 }
 
 void fn_803F5378(void)
