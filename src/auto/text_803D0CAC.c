@@ -3912,6 +3912,21 @@ void fn_803EE6E4(void)
     fn_803F6E70(4, lbl_805448F4 + 0x95, 0);
 }
 
+void fn_803EF310(void) {
+    unsigned char buf[8];
+    unsigned char i;
+    buf[0] = 0;
+    if (fn_804010CC() != 0) {
+        buf[0] = 6;
+    }
+    for (i = 0; i < 0x10; i++) {
+        fn_803EBD30((void**)(lbl_80544A28 + i * 0x20 + 0x14));
+    }
+    fn_803EBD30((void**)(lbl_80544A28 + 0x228));
+    (*(void (**)(int, void*))(lbl_80544A28 + 0x224))(1, buf);
+    memset(lbl_80544A28, 0, 0x230);
+}
+
 void fn_803F5378(void)
 {
 }
@@ -4172,6 +4187,12 @@ void fn_80431B74(void)
 
 void fn_80431BF0(unsigned char* p, unsigned char v) {
     p[0x24] = v;
+}
+
+extern void fn_80429338(int, void*, int, int, int, int);
+extern char lbl_8055F728[];
+void fn_80432098(int a, int b) {
+    *(int*)(a + 0x2c) = b;
 }
 
 int fn_80432454(char* p) {
