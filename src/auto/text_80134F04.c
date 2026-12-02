@@ -3,7 +3,7 @@
 typedef struct S134F04 {
     void **vt;
     int a;
-    short b, c, d, e;
+    unsigned short b, c, d, e;
     int f;
     int g;
 } S134F04;
@@ -12,3 +12,17 @@ typedef struct A134F04 {
     short b, c, d, e;
     int f;
 } A134F04;
+
+int fn_80134F04(S134F04 *self, A134F04 *arg) {
+    self->a = arg->a;
+    self->b = arg->b;
+    self->c = arg->c;
+    self->d = arg->d;
+    self->e = arg->e;
+    self->f = arg->f;
+    self->g = 0;
+    ((void (*)(S134F04 *))self->vt[3])(self);
+    self->a = 0xffff;
+    self->g = 0;
+    return 0;
+}
