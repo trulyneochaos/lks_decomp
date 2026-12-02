@@ -7648,7 +7648,7 @@ void fn_80418768(void)
     fn_80426370();
 }
 
-void fn_80426594(void);
+int fn_80426594(void);
 void fn_8041876C(void)
 {
     fn_80426594();
