@@ -4948,19 +4948,20 @@ int fn_803F5980(void)
 
 int fn_803F5D34(void)
 {
-    if (lbl_80544C58[0x27c0] >= 3) {
+    unsigned char* g = lbl_80544C58;
+    if (g[0x27c0] >= 3) {
         ((void (*)(int, void*))fn_803EAF94)(0xd0002, lbl_804CA49C);
     }
-    if ((lbl_80544C58[0x16ae] & 1) != 0) {
-        return (unsigned char)fn_803FEA18(lbl_80544C58 + 0x16a8) != 0 ? 1 : 3;
+    if ((g[0x16ae] & 1) != 0) {
+        return (unsigned char)fn_803FEA18(g + 0x16a8) != 0 ? 1 : 3;
     }
     return 6;
 }
 
 unsigned char* fn_803F5DAC(unsigned char* p)
 {
-    unsigned char* e = lbl_80544C58 + 0x16e4;
     int i;
+    unsigned char* e = lbl_80544C58 + 0x16e4;
     if (lbl_80544C58[0x27c0] >= 3) {
         ((void (*)(int, void*, int, int, int, int, int, int))fn_803EB024)(0xd0002, lbl_804CA4BC,
             p[0], p[1], p[2], p[3], p[4], p[5]);
@@ -5230,16 +5231,15 @@ int fn_803F88B4(void* mac)
 int fn_803F893C(unsigned int* s)
 {
     unsigned int a, b;
-    unsigned int* d = (unsigned int*)(lbl_80544C58 + 0x190c);
     a = s[0]; b = s[1];
-    d[0] = a;
-    d[1] = b;
+    *(unsigned int*)(lbl_80544C58 + 0x190c) = a;
+    *(unsigned int*)(lbl_80544C58 + 0x1910) = b;
     a = s[2]; b = s[3];
-    d[2] = a;
-    d[3] = b;
+    *(unsigned int*)(lbl_80544C58 + 0x1914) = a;
+    *(unsigned int*)(lbl_80544C58 + 0x1918) = b;
     a = s[4]; b = s[5];
-    d[4] = a;
-    d[5] = b;
+    *(unsigned int*)(lbl_80544C58 + 0x191c) = a;
+    *(unsigned int*)(lbl_80544C58 + 0x1920) = b;
     if (lbl_80544C58[0x27c0] >= 4)
         ((void (*)(int, void*))fn_803EAF94)(0xd0003, lbl_804CA8A8);
     return 1;
@@ -5410,9 +5410,8 @@ extern void fn_803FDA34(void);
 extern void fn_803FCD14(void);
 void fn_803FCCB4(void)
 {
-    unsigned char* p;
-    memset(lbl_80547420, 0, 0x3ac);
-    p = lbl_80547420;
+    unsigned char* p = lbl_80547420;
+    memset(p, 0, 0x3ac);
     *(void**)(p + 0x20) = (void*)fn_803FDA28;
     *(void**)(p + 0x24) = (void*)fn_803FDA34;
     p[0x28] = 5;
