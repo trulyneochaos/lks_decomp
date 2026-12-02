@@ -295,6 +295,11 @@ typedef struct {
 } __va_list_struct;
 typedef __va_list_struct va_list[1];
 extern void *__builtin_va_info(va_list *);
+extern unsigned char lbl_805583A0;
+extern unsigned char lbl_8055747C;
+extern char lbl_80557480[4];
+extern char lbl_804CE658[];
+extern void fn_803CC960(const char *, va_list);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 extern char lbl_80542F20[];
 extern char lbl_80557418[];
