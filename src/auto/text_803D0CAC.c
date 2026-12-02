@@ -7617,13 +7617,8 @@ void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
 {
     unsigned char local[8];
     local[0] = v;
-    if (self[1] != 0) {
-        switch (self[0x68]) {
-        case 2:
-        case 3:
-            fn_8040C978((int)self, 0xf, (int)local);
-            break;
-        }
+    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
+        fn_8040C978((int)self, 0xf, (int)local);
     }
 }
 #pragma global_optimizer reset
@@ -8672,10 +8667,11 @@ void fn_804293EC(int a)
     fn_804293FC(a, lbl_805526E8, 0);
 }
 
+#pragma fp_contract off
 void fn_8042957C(int index, float x, float y)
 {
     unsigned char *p = lbl_80552988 + index * 0x538;
-    if (y != 0.0f) {
+    if (0.0f != y) {
         unsigned short a = (int)(0.5f + 200.0f * x);
         unsigned short b = (int)(0.5f + 200.0f * y);
         *(unsigned short *)(p + 0x4d0) = a;
@@ -8689,7 +8685,7 @@ void fn_8042957C(int index, float x, float y)
     *(unsigned short *)(p + 0x4d4) = 0;
     *(unsigned short *)(p + 0x4d6) = *(unsigned short *)(p + 0x4d0);
 }
-
+#pragma fp_contract reset
 void fn_8042960C(int i, float a, float b) {
     unsigned char *p = lbl_80552988 + i * 0x538;
     *(float *)(p + 0x84) = a;
@@ -9264,6 +9260,12 @@ void fn_804348D0(void) {
 unsigned char fn_804348F4(void)
 {
     return fn_80434D60()[0x90];
+}
+
+void fn_80434918(unsigned char a, unsigned char b, unsigned char c)
+{
+    extern void fn_8043CAC4(unsigned char *, unsigned char, unsigned char, unsigned char);
+    fn_8043CAC4(fn_80434D60(), a, b, c);
 }
 
 void fn_8043CAD4(void);
