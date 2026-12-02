@@ -4986,12 +4986,11 @@ unsigned char* fn_803F5DAC(unsigned char* p)
 }
 
 unsigned char* fn_803F5E6C(void) {
+    unsigned int i;
     unsigned char* e = lbl_80544C58 + 0x16e4;
-    int i;
-    for (i = 0; i < 12; ) {
+    for (i = 0; i < 12; i++) {
         if (e[0x1a] != 0) return e + 8;
         e += 0x1c;
-        i++;
     }
     return 0;
 }
@@ -5138,7 +5137,8 @@ void fn_803F782C(int a)
 
 void fn_803F7B04(void)
 {
-    *(unsigned short*)(lbl_80544C58 + 0x18f6) = 0xffff;
+    unsigned short ffff = 0xffff;
+    *(unsigned short*)(lbl_80544C58 + 0x18f6) = ffff;
     *(Q4*)(lbl_80544C58 + 0x18f8) = *(Q4*)lbl_80495750;
     lbl_80544C58[0x1909] = 2;
 }
@@ -6218,6 +6218,13 @@ void fn_8043319C(void *self)
 
 void fn_804331AC(void)
 {
+}
+
+void fn_80433310(int* p)
+{
+    int i = *p;
+    if (i >= 4) return;
+    lbl_80553FF8[i] = 0;
 }
 
 int fn_80433B94(unsigned char* base, int i)
