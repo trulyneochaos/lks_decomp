@@ -7189,8 +7189,10 @@ void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
     unsigned char *p = fn_8040B080(self, index);
     if (p[2] != 2)
         return;
-    if (p[0x68] != 4)
-        return;
+    if (p[0x68] == 4)
+        goto start;
+    return;
+start:
     p[0x64] |= 1;
     p[0x69] |= 8;
     fn_8040E6A0(self, index, 1, mode);
@@ -7207,6 +7209,15 @@ void fn_8040DFE0(unsigned char *p, unsigned int index)
 void fn_8040E00C(unsigned char *p, unsigned int index, int event)
 {
     fn_8040C978((int)fn_8040B080(p, index), 0xe, event);
+}
+
+extern const unsigned char lbl_80495798[];
+unsigned char fn_8040F68C(unsigned short count, const unsigned char *p)
+{
+    unsigned char check = 0xff;
+    while (count--)
+        check = lbl_80495798[check ^ *p++];
+    return 0xff - check;
 }
 
 char *fn_804102A4(char *p, unsigned int id)
