@@ -7315,11 +7315,12 @@ void fn_8040E00C(unsigned char *p, unsigned int index, int event)
     fn_8040C978((int)fn_8040B080(p, index), 0xe, event);
 }
 
+#pragma optimize_for_size on
 void fn_8040E044(unsigned char *entry, unsigned char channel)
 {
     extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
     unsigned char *p, *frame;
-    unsigned int direction = 1;
+    unsigned char direction = 1;
     if (entry[0x6d] == 0)
         direction = 0;
     direction = (direction & 0x7f) << 1;
@@ -7335,7 +7336,7 @@ void fn_8040E044(unsigned char *entry, unsigned char channel)
     *(unsigned short *)(p + 2) = 4;
     fn_8040FE08(entry, (int)p);
 }
-
+#pragma optimize_for_size reset
 void fn_8040E598(unsigned char *self, int flag)
 {
     unsigned char *packet = fn_803E85A8(2);
@@ -7491,6 +7492,19 @@ void fn_80411BBC(unsigned char *p)
         *(unsigned short *)(p + 0x46c) = 0;
         fn_80411A8C(p, status, 0);
     }
+}
+
+char *fn_80414494(unsigned int id)
+{
+    extern unsigned char lbl_80548920[];
+    unsigned char *p = lbl_80548920;
+    int i;
+    p += 0x3c;
+    for (i = 0; i < 4; ++i, p += 0x478) {
+        if (p[0] && *(unsigned short *)(p + 0x22) == id)
+            return (char *)p;
+    }
+    return 0;
 }
 
 void fn_80414598(unsigned char *self)
