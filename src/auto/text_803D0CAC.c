@@ -5165,6 +5165,12 @@ void fn_803F8A58(int a, void *b, int c) {
     memcpy(lbl_80544C58 + 0x22, b, c);
 }
 
+void fn_803F9BC8(int v)
+{
+    lbl_80544C58[0x1978] = v;
+    memset(lbl_80544C58 + 0x1954, 0xff, 6);
+}
+
 void fn_803F9BE4(void) {
     if (lbl_80544C58[0x1978] == 3) {
         fn_803FFA7C(1);
@@ -5639,7 +5645,9 @@ void fn_80432098(int a, int b) {
 extern unsigned int lbl_80495750[];
 void fn_804320AC(int **o, int *a)
 {
-    ((void (*)(int **, int))(*o)[0x18])(o, a[4] + 0x10);
+    int *vt = *o;
+    int x = a[4] + 0x10;
+    ((void (*)(int **, int))vt[0x18])(o, x);
 }
 
 int fn_80432454(char* p) {
