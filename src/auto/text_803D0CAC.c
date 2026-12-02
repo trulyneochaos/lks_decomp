@@ -3328,6 +3328,14 @@ void fn_803EBFF0(void *self)
     fn_803F473C((char *)self + 8);
 }
 
+void fn_803ECBB0(void) {
+    void** p = (void**)(lbl_80544878 + 0x14);
+    if (*p != 0) {
+        fn_803E8690(*p);
+        *p = 0;
+    }
+}
+
 void fn_803ECC84(void) {
     void** p = (void**)(lbl_80544878 + 0x74);
     if (*p != 0) {
