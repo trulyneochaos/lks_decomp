@@ -3604,6 +3604,8 @@ int fn_80432708(int* p) {
 void fn_804327E4(void) {
 }
 
+void fn_804327E8(void) {}
+
 int fn_804327EC(void)
 {
     return 0x0;
