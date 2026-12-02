@@ -2864,12 +2864,12 @@ void fn_803E958C(int type)
 
     switch (type) {
     case 0:
-        *(int*)(lbl_805183A0 + 0x30000 - 0x7780 + ((unsigned char)t) * 4) = 0;
-        *(int*)(lbl_805183A0 + 0x30000 - 0x77a0 + ((unsigned char)t) * 4) = 0;
+        *(int*)(((unsigned char)t) * 4 + lbl_805183A0 + 0x30000 - 0x7780) = 0;
+        *(int*)(((unsigned char)t) * 4 + lbl_805183A0 + 0x30000 - 0x77a0) = 0;
         break;
     case 1:
-        *(int*)(lbl_805183A0 + 0x30000 - 0x7740 + ((unsigned char)t) * 4) = 0;
-        *(int*)(lbl_805183A0 + 0x30000 - 0x7760 + ((unsigned char)t) * 4) = 0;
+        *(int*)(((unsigned char)t) * 4 + lbl_805183A0 + 0x30000 - 0x7740) = 0;
+        *(int*)(((unsigned char)t) * 4 + lbl_805183A0 + 0x30000 - 0x7760) = 0;
         break;
     }
 }
@@ -3414,6 +3414,14 @@ void fn_803EC0B0(unsigned char* p)
     else fn_803F8D30(p + 8, 0xb, 0, 0, buf);
 }
 
+void fn_803EC220(unsigned char* p)
+{
+    fn_803F6060(0);
+    *(int*)lbl_80544878 = *(int*)(p + 0x18);
+    *(int*)(lbl_80544878 + 8) = *(int*)(p + 0x14);
+    fn_803F5A98(p + 8, fn_803ED048, fn_803ED0D8);
+}
+
 void fn_803ECA74(void)
 {
     (*(void (**)(int, void*))lbl_80544878)(3, 0);
@@ -3509,6 +3517,24 @@ void fn_803ED1F0(unsigned char* a) {
 void fn_803ED278(void)
 {
     fn_803F5D34();
+}
+
+void fn_803ED344(unsigned short* a) {
+    unsigned char buf[0x120 - 8];
+    unsigned char* b = lbl_805448F4;
+    fn_803EB5E4(buf, b + 0xf8);
+    buf[0xfe] = b[0xfe];
+    buf[0xff] = b[0xff];
+    buf[0x100] = b[0x100];
+    if (a != 0 && a[0] == 0) {
+        unsigned long n = 0x20;
+        if (a[1] < 0x20) n = a[1];
+        memcpy(buf + 6, a + 2, n);
+        buf[0x26] = 0;
+    } else {
+        buf[6] = 0;
+    }
+    (*(void (**)(int, void*))(b + 0x50))(2, buf);
 }
 
 int fn_803ED534(void)
