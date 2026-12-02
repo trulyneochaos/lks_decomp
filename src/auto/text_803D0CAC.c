@@ -4605,20 +4605,24 @@ void fn_803F4184(unsigned char* p)
 
 int fn_803F473C(void* p)
 {
-    void* r;
     if (p == 0)
         return 5;
-    if (lbl_80544C58[0x64e] <= 1)
-        return 0xc;
-    r = fn_803E85A8(2);
-    if (r == 0)
+    {
+        void* r;
+        unsigned char* b = lbl_80544C58;
+        if (b[0x64e] <= 1)
+            return 0xc;
+        r = fn_803E85A8(2);
+        if (r != 0) {
+            if ((void*)b != p) {
+                memset(b, 0, 0x20);
+                fn_803CE4F0(b, p, 0x1f);
+            }
+            fn_803FF84C(r, b);
+            return 1;
+        }
         return 3;
-    if ((void*)lbl_80544C58 != p) {
-        memset(lbl_80544C58, 0, 0x20);
-        fn_803CE4F0(lbl_80544C58, p, 0x1f);
     }
-    fn_803FF84C(r, lbl_80544C58);
-    return 1;
 }
 
 #pragma dont_inline reset
@@ -4931,6 +4935,13 @@ void fn_803F62C8(void) {
 void fn_803F6DD4(void) {
     fn_803F6C7C(0, 0, 0, 0x1f);
     fn_803F9CD8(0, 0, 0x1f);
+}
+
+void fn_803F722C(int i)
+{
+    unsigned char* p = lbl_80544C58 + i * 0x22 + 0x4cc;
+    memset(p, 0, 0x22);
+    p[0x20] = 0;
 }
 
 void* fn_803F8534(void* p)
