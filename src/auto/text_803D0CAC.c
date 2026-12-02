@@ -6539,16 +6539,10 @@ void fn_80405CE8(void *address, int unused, unsigned int enabled)
         return;
     }
     event = -(int)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
-    entry = *(char **)(entry + 8);
-    goto check;
-    do {
-        unsigned char code = (unsigned char)(event + 8);
+    for (entry = *(char **)(entry + 8); entry; entry = next) {
         next = *(char **)(entry + 8);
-        fn_80404480(entry, code, args);
-        entry = next;
-check:
-        ;
-    } while (entry);
+        fn_80404480(entry, (unsigned char)((unsigned char)event + 8), args);
+    }
 }
 int fn_80405D9C(unsigned short id, int reason)
 {
@@ -6796,6 +6790,7 @@ void fn_80409270(unsigned char* p)
     *(unsigned short*)(p + 2) = 0;
 }
 
+#pragma global_optimizer off
 #pragma optimize_for_size on
 unsigned char *fn_80409280(int handle)
 {
@@ -6818,6 +6813,7 @@ unsigned char *fn_80409280(int handle)
     return 0;
 }
 #pragma optimize_for_size reset
+#pragma global_optimizer reset
 void fn_80409480(unsigned int *dst, unsigned int *src)
 {
     unsigned int a, b;
@@ -6902,6 +6898,20 @@ void fn_8040A7D4(unsigned int id)
     } while (i < 5);
 }
 
+unsigned char *fn_8040B080(unsigned char *p, unsigned int index)
+{
+    extern unsigned char lbl_80548508[];
+    unsigned char slot;
+    if (!p)
+        return 0;
+    if (index > 0x3d)
+        return 0;
+    slot = (p + index)[0x24];
+    if (!slot)
+        return 0;
+    return lbl_80548508 + (slot - 1) * 0xa4 + 0x68;
+}
+
 unsigned char *fn_8040B0D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
@@ -6923,8 +6933,8 @@ unsigned char *fn_8040B0D4(unsigned int id)
 
 int fn_8040B15C(unsigned char *entry)
 {
-    unsigned int state = 0;
     unsigned char *other;
+    unsigned int state = 0;
     if (entry[0x24] != 0 || (other = *(unsigned char **)(entry + 0x6c)) == 0 ||
         other[0x71] == 0 || *(unsigned int *)(entry + 0x28) > 8000 ||
         *(unsigned short *)(entry + 0x20) > 0x10)
@@ -6932,9 +6942,9 @@ int fn_8040B15C(unsigned char *entry)
     if (entry[0x25] == state)
         return 0;
     entry[0x25] = state;
-    if (state == 0)
-        return 0x30000;
-    return 0x10000;
+    if (state != 0)
+        return 0x10000;
+    return 0x30000;
 }
 
 unsigned int fn_8040B1CC(unsigned char *entry, unsigned int old, unsigned int value)
@@ -6955,6 +6965,31 @@ unsigned int fn_8040B1CC(unsigned char *entry, unsigned int old, unsigned int va
         if (value & 8) flags |= 0x1000;
     }
     return *(unsigned int *)(entry + 0x88) & flags;
+}
+
+extern void fn_804038B4(int);
+extern void fn_8040B47C(void);
+extern void fn_8040B508(void);
+extern void fn_8040B60C(void);
+extern void fn_8040B714(void);
+extern void fn_8040B820(void);
+extern void fn_8040B81C(void);
+extern void fn_8040B944(void);
+extern void fn_8040BBE4(void);
+void fn_8040B400(void)
+{
+    void (**callbacks)(void) = (void (**)(void))(lbl_80548508 + 0x14);
+    callbacks[0] = fn_8040B47C;
+    callbacks[1] = fn_8040B508;
+    callbacks[2] = 0;
+    callbacks[3] = fn_8040B60C;
+    callbacks[4] = fn_8040B714;
+    callbacks[5] = fn_8040B820;
+    callbacks[6] = 0;
+    callbacks[7] = fn_8040B81C;
+    callbacks[8] = fn_8040B944;
+    callbacks[9] = fn_8040BBE4;
+    fn_804038B4(3);
 }
 
 extern unsigned char lbl_80540E80[];
@@ -7025,12 +7060,13 @@ void fn_80411BBC(unsigned char *p)
 {
     extern void fn_80412120(void *, int, int);
     extern void fn_80411A8C(void *, int, int);
+    int status = 0;
     if (p[0x475]) {
         p[0x474] = 3;
-        fn_80412120(p, 0, 0);
+        fn_80412120(p, status, 0);
     } else {
         *(unsigned short *)(p + 0x46c) = 0;
-        fn_80411A8C(p, 0, 0);
+        fn_80411A8C(p, status, 0);
     }
 }
 
@@ -7534,7 +7570,7 @@ void fn_804331AC(void)
 {
 }
 
-#pragma optimize_for_size on
+#pragma global_optimizer off
 void fn_80433214(unsigned char *p)
 {
     int index = *(int *)p;
@@ -7543,7 +7579,7 @@ void fn_80433214(unsigned char *p)
         fn_80419F5C(index, 0);
     }
 }
-#pragma optimize_for_size reset
+#pragma global_optimizer reset
 void fn_804332C8(int i, int status)
 {
     if (status != 0) return;
