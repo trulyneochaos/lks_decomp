@@ -8,7 +8,6 @@
 extern "C" int fn_8004E370(void *, int);
 extern "C" void fn_8007BBFC(void *);
 extern "C" int fn_8018E800(void *) throw();
-extern "C" void fn_8007D9F4(void *, void *, int);
 
 class DrawContext8004DFBC {
 public:
@@ -25,6 +24,8 @@ public:
     ~DrawContext8004DFBC() {}
 };
 
+extern "C" void fn_8007D9F4(void *, DrawContext8004DFBC, int);
+
 #pragma global_optimizer off
 extern "C" void fn_8004DFBC(char *self, unsigned int value, unsigned int *pair)
 {
@@ -32,7 +33,6 @@ extern "C" void fn_8004DFBC(char *self, unsigned int value, unsigned int *pair)
         return;
     if (fn_8004E370(self, 0) == 0)
         return;
-    DrawContext8004DFBC context(value, pair);
-    fn_8007D9F4(self + 0x18, &context, fn_8018E800(pair));
+    fn_8007D9F4(self + 0x18, DrawContext8004DFBC(value, pair), fn_8018E800(pair));
 }
 #pragma global_optimizer reset
