@@ -5011,13 +5011,15 @@ void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
 }
 
 int fn_803F70FC(void *key, unsigned char *out) {
-    unsigned char i;
+    unsigned int i;
+    int j;
     unsigned char *p = lbl_80544C58 + 0x34;
     for (i = 0; i < 4; i++, p += 0x11c) {
         if (p[0x119] != 0 && fn_803CA3CC(p + 8, key, 6) == 0) break;
     }
-    if (i == 4) return 7;
-    *out = lbl_80544C58[i * 0x22 + 0x4ec];
+    j = i & 0xff;
+    if (j == 4) return 7;
+    *out = (lbl_80544C58 + j * 0x22)[0x4ec];
     return 0;
 }
 
