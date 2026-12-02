@@ -4530,6 +4530,11 @@ int fn_804315C0(char* p) {
     return *(int*)(p + 0x20);
 }
 
+void fn_804315C8(int param_1, int param_2, unsigned char param_3)
+{
+    *(unsigned char *)(param_1 + param_2 + 4) = param_3;
+}
+
 extern void* fn_803FB8CC(void*);
 extern void fn_803F8FD0(void*, int, void*, void*);
 extern void fn_803F8D30(void*, int, int, void*, void*);
