@@ -6116,6 +6116,16 @@ void fn_80400588(void)
     p[0x141] = 0;
 }
 
+extern const char lbl_804CB708[], lbl_804CB720[];
+extern unsigned short fn_80403AE0(int, void *);
+extern void fn_80400778(void *);
+extern unsigned char lbl_80547918[];
+void fn_8040100C(void)
+{
+    memset(lbl_80547918, 0, 0x404);
+    lbl_80547918[0x401] = 0;
+}
+
 #pragma scheduling reset
 
 extern void fn_80403A50(int);
