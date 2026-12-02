@@ -17,5 +17,5 @@ void fn_80223648(char *self)
         fn_802236CC(self);
     }
 }
-#pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma use_lmw_stmw on
