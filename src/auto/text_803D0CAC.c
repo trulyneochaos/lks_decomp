@@ -7638,18 +7638,14 @@ other:
 }
 
 #pragma global_optimizer off
-#pragma optimize_for_size on
 void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
 {
     unsigned char local[8];
     local[0] = v;
-    if (self[1] != 0) {
-        if (self[0x68] == 2 || self[0x68] == 3) {
-            fn_8040C978((int)self, 0xf, (int)local);
-        }
+    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
+        fn_8040C978((int)self, 0xf, (int)local);
     }
 }
-#pragma optimize_for_size reset
 #pragma global_optimizer reset
 void fn_8040FD40(unsigned char* self, unsigned short v)
 {
@@ -8376,21 +8372,29 @@ int fn_8042530C(void *arg0, void *arg1) {
 
 int fn_8042532C(void)
 {
-    int i;
-    unsigned char* p;
-    unsigned char* base = lbl_80550740;
-    i = 0;
-    p = base + 0xe4;
-    for (; i < 10; i++, p += 0x60) {
-        if (p[0x59] > 1)
-            fn_803F2F18(p + 0x40);
+  int i;
+  unsigned char *p;
+  unsigned char *base = lbl_80550740;
+  p = base + 0xe4;
+  i = 0;
+  for (; i < 10; i++, p += 0x60)
+  {
+    if (p[0x59] > 1)
+    {
+      fn_803F2F18(p + 0x40);
     }
-    p = base + 0x4a4;
-    for (i = 0; i < 6; i++, p += 0x60) {
-        if (p[0x59] > 1)
-            fn_803F2F18(p + 0x40);
+  }
+
+  p = base + 0x4a4;
+  for (i = 0; i < 6; i++, p = p + 0x60)
+  {
+    if (p[0x59] > 1)
+    {
+      fn_803F2F18(p + 0x40);
     }
-    return 3;
+  }
+
+  return 3;
 }
 
 extern void fn_804272E0(void *);
@@ -9010,10 +9014,7 @@ int fn_804309D4(void)
     lbl_80553FE0[0] = 0xE0000000;
     lbl_80553FE0[1] = 0xE0002A00;
     lbl_80553FE0[2] = 0xE0003480;
-    __mtspr(914, 0x00040004);
-    __mtspr(915, 0x00050005);
-    __mtspr(916, 0x00060006);
-    __mtspr(917, 0x00070007);
+    asm_mtspr_stub();
     lbl_80558460 = 1;
     return 1;
 }
@@ -9264,14 +9265,13 @@ void fn_80431B78(unsigned char *p, void *arg)
 {
     unsigned int i;
     void *obj;
-    void (**vt)(void *, void *);
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
         obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
-        vt = *(void (***)(void *, void *))obj;
-        vt[0x14](obj, arg);
+        (*(void (***)(void *, void *))obj)[0x14](obj, arg);
     }
 }
-
+#pragma global_optimizer reset
+#pragma optimize_for_size reset
 void fn_80431BF0(unsigned char* p, unsigned char v) {
     p[0x24] = v;
 }
@@ -9863,10 +9863,10 @@ int *fn_8043CE1C(int *self, int flag) {
     if (self != 0) {
         self[0] = (int)lbl_804D2F50;
         if (self[6] != 0) {
-            fn_803DF160(lbl_80554200, (void *)self[6]);
+            fn_803DF160(lbl_80554200[0], (void *)self[6]);
         }
         if (self[5] != 0) {
-            fn_803DF160(lbl_80554200, (void *)self[5]);
+            fn_803DF160(lbl_80554200[0], (void *)self[5]);
         }
         if (flag > 0) {
             __dl__FPv(self);
