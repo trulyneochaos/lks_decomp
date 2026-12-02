@@ -5,6 +5,8 @@ extern const char lbl_804CB708[];
 extern const char lbl_804CB720[];
 extern unsigned short fn_80403AE0(int, void *);
 extern void fn_80400778(void *);
+extern unsigned char lbl_80548508[];
+extern void fn_8040B400(void);
 extern const float lbl_804959D4[];
 extern unsigned char lbl_804CA4BC[];
 extern unsigned char lbl_80553FF8[];
@@ -7483,17 +7485,16 @@ void fn_804331AC(void)
 {
 }
 
+#pragma optimize_for_size on
 void fn_80433214(unsigned char *p)
 {
     int index = *(int *)p;
-    if (index >= 4)
-        return;
-    if (p[0x1c] != 0) {
-        *(volatile unsigned char *)(p + 0x1c) = 0;
+    if (index < 4 && p[0x1c] != 0) {
+        p[0x1c] = 0;
         fn_80419F5C(index, 0);
     }
 }
-
+#pragma optimize_for_size reset
 void fn_804332C8(int i, int status)
 {
     if (status != 0) return;
