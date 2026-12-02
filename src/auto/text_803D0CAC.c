@@ -7269,14 +7269,12 @@ void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
 
 void fn_8040DEA4(unsigned char *p, unsigned int index, int enabled)
 {
-    unsigned char *payload;
     unsigned char *entry = fn_8040B080(p, index);
     if (!(entry[2] == 2 && entry[0x68] == 4))
         return;
-    payload = entry + 0x5a;
-    entry[0x5e] = enabled == 0;
+    *(volatile unsigned char *)(entry + 0x5e) = enabled == 0;
     entry[0x69] |= 8;
-    fn_8040E6A0(p, index, 1, payload);
+    fn_8040E6A0(p, index, 1, entry + 0x5a);
     fn_8040F9BC(entry, 0x3c);
 }
 
