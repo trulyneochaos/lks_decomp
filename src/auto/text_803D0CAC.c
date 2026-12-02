@@ -3951,6 +3951,19 @@ void fn_803EE6E4(void)
     fn_803F6E70(4, lbl_805448F4 + 0x95, 0);
 }
 
+void fn_803EEDFC(unsigned char* a, unsigned char b, unsigned short c, unsigned char d)
+{
+    unsigned char* p = (unsigned char*)fn_803E8408(0x14);
+    if (p) {
+        *(unsigned short*)p = 0x109;
+        p[0xe] = b;
+        *(unsigned short*)(p + 0x10) = c;
+        p[0x12] = d;
+        fn_803EB5E4(p + 8, a);
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803EF08C(unsigned char* p)
 {
     fn_803EEA7C(p + 8, 1);
@@ -4365,8 +4378,6 @@ void fn_80431BF0(unsigned char* p, unsigned char v) {
     p[0x24] = v;
 }
 
-extern void fn_80429338(int, void*, int, int, int, int);
-extern char lbl_8055F728[];
 void fn_80432098(int a, int b) {
     *(int*)(a + 0x2c) = b;
 }
