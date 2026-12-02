@@ -3959,13 +3959,14 @@ void fn_803EE6E4(void)
 
 void fn_803EEDFC(unsigned char* a, unsigned char b, unsigned short c, unsigned char d)
 {
-    unsigned short* p = (unsigned short*)fn_803E8408(0x14);
+    unsigned char* p = (unsigned char*)fn_803E8408(0x14);
     if (p) {
-        *p = 0x109;
-        *(unsigned char*)(p + 7) = b;
-        p[8] = c;
-        *(unsigned char*)(p + 9) = d;
-        fn_803EB5E4((unsigned char*)(p + 4), a);
+        unsigned char* q = p + 8;
+        *(unsigned short*)p = 0x109;
+        p[0xe] = b;
+        *(unsigned short*)(p + 0x10) = c;
+        p[0x12] = d;
+        fn_803EB5E4(q, a);
         fn_803EBA90(p);
     }
 }
@@ -4035,6 +4036,21 @@ void fn_803EFA2C(unsigned char* a, unsigned char* b) {
 
 void fn_803F00E4(int a) {
     (*(void (**)(int, int))(lbl_80544A28 + 0x224))(10, a);
+}
+
+void fn_803F07E0(unsigned char a, int b) {
+    short* p;
+    fn_803E9A00();
+    fn_803EBA7C(0x17, (int)lbl_8055F728);
+    fn_803E9A04();
+    p = fn_803E8408(0x34);
+    if (p != 0) {
+        memset(p, 0, 0x34);
+        *p = 0x170c;
+        *(int*)((char*)p + 0x30) = b;
+        *(unsigned char*)(p + 4) = a;
+        fn_803EBA90(p);
+    }
 }
 
 void fn_803F09B8(unsigned short a, int b)
@@ -4145,6 +4161,27 @@ void fn_803F3960(void)
     }
 }
 
+void fn_803F3A10(int a)
+{
+    unsigned char *p = lbl_80544C58;
+    void (*cb)(int);
+    int v = *(int *)(p + 0x58c);
+    if (v == 0 || v == a) {
+        fn_803F1928();
+        fn_803F3960();
+        p = lbl_80544C58;
+        *(int *)(p + 0x58c) = a;
+        p[0x64e] = 0;
+        p[0x64f] = 5;
+        fn_803EB560(p + 0x574, 1, 4);
+        fn_803FF2F0();
+        cb = *(void (**)(int))(p + 0x568);
+        if (cb != 0) {
+            cb(1);
+        }
+    }
+}
+
 void fn_803F47F4(unsigned char* self)
 {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
@@ -4157,6 +4194,14 @@ void fn_803F47F4(unsigned char* self)
             cb(0);
         }
     }
+}
+
+int fn_803F4880(void (*cb)(void*))
+{
+    if (cb != 0) {
+        cb(lbl_80544C58 + 0x630);
+    }
+    return 0;
 }
 
 void *fn_803F49D4(void)
