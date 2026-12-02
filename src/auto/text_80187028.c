@@ -56,18 +56,22 @@ public:
 
 extern void *fn_8015371C(void);
 extern void fn_80153C54(void *, short);
+#pragma cplusplus on
+extern "C" void *fn_8015371C(void);
+extern "C" void fn_80153C54(void *, short);
 #pragma global_optimizer off
-void fn_80187028(char *self)
+extern "C" void fn_80187028(char *self)
 {
-    int i;
     int state;
+    int i;
     fn_8015371C();
     for (i = 0, state = 0; i < 0xc0; i++, self += 0xac) {
         fn_80153C54(fn_8015371C(), (short)(i + 0x146));
         *(int *)(self + 0x8c) = state;
         if (state != 0) {
-            ((void (**)(void *))(*(char **)self + 0xbc))[0](self);
+            reinterpret_cast<Entry870 *>(self)->OnStateChanged();
         }
     }
 }
 #pragma global_optimizer reset
+#pragma cplusplus off
