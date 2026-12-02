@@ -3299,13 +3299,15 @@ void fn_803EB194(void) {
     fn_803EB90C();
 }
 
+#pragma push
+#pragma optimize_for_size off
 void fn_803EB560(void* p, short a, int b) {
     fn_803E97A0(lbl_80544730 + 0x40, (int)p);
     *(short*)((char*)p + 0x14) = a;
     *(int*)((char*)p + 0xc) = b;
     fn_803E96B4(lbl_80544730 + 0x40, p);
 }
-
+#pragma pop
 void fn_803EB5D0(int value)
 {
     fn_803E97A0(lbl_80544730 + 0x40, value);
@@ -4084,16 +4086,16 @@ void fn_803F00E4(int a) {
 }
 
 void fn_803F07E0(unsigned char a, int b) {
-    unsigned char* p;
+    Msg34* p;
     fn_803E9A00();
     fn_803EBA7C(0x17, (int)&lbl_8055F728);
     fn_803E9A04();
     p = fn_803E8408(0x34);
     if (p != 0) {
         memset(p, 0, 0x34);
-        *(short*)p = 0x170c;
-        *(int*)(p + 0x30) = b;
-        p[8] = a;
+        p->id = 0x170c;
+        p->f30 = b;
+        p->b8 = a;
         fn_803EBA90(p);
     }
 }
@@ -4476,12 +4478,17 @@ void fn_803F48C0(unsigned char* p)
 int fn_803F4908(unsigned short* p)
 {
     unsigned char* b = lbl_80544C58;
+    unsigned short x, y;
     if (b[0x64e] < 4)
         return 0xc;
-    p[0] = *(unsigned short*)(b + 0x636);
-    p[1] = *(unsigned short*)(b + 0x638);
-    p[2] = *(unsigned short*)(b + 0x63a);
-    p[3] = *(unsigned short*)(b + 0x63c);
+    x = *(unsigned short*)(b + 0x636);
+    y = *(unsigned short*)(b + 0x638);
+    p[0] = x;
+    p[1] = y;
+    x = *(unsigned short*)(b + 0x63a);
+    y = *(unsigned short*)(b + 0x63c);
+    p[2] = x;
+    p[3] = y;
     p[4] = *(unsigned short*)(b + 0x63e);
     return 0;
 }
