@@ -4228,6 +4228,12 @@ void fn_803F3A10(int a)
     }
 }
 
+int fn_803F3B54(void)
+{
+    return lbl_80544C58[0x64e] == 5;
+}
+
+#pragma dont_inline on
 void fn_803F47F4(unsigned char* self)
 {
     void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
@@ -4241,13 +4247,25 @@ void fn_803F47F4(unsigned char* self)
         }
     }
 }
-
+#pragma dont_inline reset
 int fn_803F4880(void (*cb)(void*))
 {
     if (cb != 0) {
         cb(lbl_80544C58 + 0x630);
     }
     return 0;
+}
+
+void fn_803F48C0(unsigned char* p)
+{
+    if (p[0] != 0)
+        return;
+    lbl_80544C58[0x635] = p[1];
+    lbl_80544C58[0x634] = p[2];
+    lbl_80544C58[0x633] = p[3];
+    lbl_80544C58[0x632] = p[4];
+    lbl_80544C58[0x631] = p[5];
+    lbl_80544C58[0x630] = p[6];
 }
 
 void *fn_803F49D4(void)
@@ -4474,6 +4492,13 @@ int fn_8042D698(void)
 int fn_80431584(void)
 {
     return 0x1;
+}
+
+extern unsigned char* lbl_80557408;
+extern unsigned char lbl_804C9A9C[];
+unsigned char fn_8043158C(unsigned char* p, int n)
+{
+    return p[n + 4];
 }
 
 void fn_80431598(void)
