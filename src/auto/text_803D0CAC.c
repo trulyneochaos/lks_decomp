@@ -4204,24 +4204,24 @@ void fn_803F09B8(unsigned short a, int b)
     }
 }
 
-#pragma opt_propagation off
+#pragma peephole off
 void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e)
 {
-    volatile unsigned char* p = (volatile unsigned char*)fn_803E8408(0x1c);
+    unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
-        memset((void*)p, 0, 0x1c);
-        *(volatile unsigned short*)p = 0x170a;
-        *(volatile unsigned short*)(p + 0x10) = 0xb;
-        *(volatile unsigned short*)(p + 6) = 0xff;
-        *(volatile unsigned short*)(p + 0xe) = b;
-        p[0x12] = c;
-        p[0x13] = d;
-        memcpy((void*)(p + 0x14), e, 8);
-        fn_803EB5E4((void*)(p + 8), a);
-        fn_803EBA90((void*)p);
+        memset(p, 0, 0x1c);
+        p[0] = 0x170a;
+        p[8] = 0xb;
+        p[3] = 0xff;
+        p[7] = b;
+        ((unsigned char*)p)[0x12] = c;
+        ((unsigned char*)p)[0x13] = d;
+        memcpy((unsigned char*)p + 0x14, e, 8);
+        fn_803EB5E4((unsigned char*)p + 8, a);
+        fn_803EBA90(p);
     }
 }
-#pragma opt_propagation reset
+#pragma peephole reset
 void fn_803F0AF0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
@@ -6350,12 +6350,14 @@ extern unsigned char fn_804019CC(unsigned int);
 unsigned char fn_804015AC(unsigned int id)
 {
     unsigned char *base = lbl_80547918;
-    unsigned char *entry = 0;
+    unsigned char *entry;
     unsigned int offset;
     if (!base[0x400]) return 1;
-    if (id <= 16 && (offset = id * 0x34, entry = base + offset, base[offset])) {
-        /* Valid entry. */
-    } else {
+    if (id > 16) goto invalid;
+    offset = id * 0x34;
+    entry = base + offset;
+    if (!base[offset]) {
+invalid:
         return 5;
     }
     entry[0xc] = 1;
@@ -7074,6 +7076,15 @@ void fn_80433598(int *p)
     p[0x4a] = -1;
     p[0x62] = 0;
     p[0x64] = -1;
+}
+
+extern void fn_80399C38(void);
+extern void fn_8043387C(void);
+extern void fn_8041A920(void *, int, void (*)(void));
+void fn_8043384C(void)
+{
+    void *context = ((void *(*)(void))fn_80399C38)();
+    fn_8041A920(context, 1, fn_8043387C);
 }
 
 int fn_80433B94(unsigned char* base, int i)
