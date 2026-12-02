@@ -5360,7 +5360,7 @@ extern unsigned char lbl_80548508[];
 extern char lbl_804CA8A8[];
 void fn_8040BD18(unsigned int v, int i)
 {
-    *(unsigned int*)(lbl_80548508 + (i - 0x40) * 4 + 0x3c) = v;
+    ((unsigned int*)(lbl_80548508 + 0x3c))[i - 0x40] = v;
 }
 
 void fn_8040D918(void) { }
