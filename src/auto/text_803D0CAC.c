@@ -4307,6 +4307,32 @@ found:
     return *(unsigned short*)p;
 }
 
+int fn_803F2F18(void* key)
+{
+    unsigned char* e;
+    unsigned char* found;
+    unsigned int i;
+    unsigned short id;
+
+    e = lbl_80544C58 + 0x34;
+    for (i = 0; i < 4; i++) {
+        if (e[0x119] != 0 && fn_803CA3CC(e + 8, key, 6) == 0) {
+            found = e;
+            goto done;
+        }
+        e += 0x11c;
+    }
+    found = 0;
+done:
+    if (found == 0)
+        id = 0xffff;
+    else
+        id = *(unsigned short*)found;
+    if (fn_803FE114(id, 0x13) == 0)
+        return 3;
+    return 0;
+}
+
 int fn_803F337C(void* key)
 {
     unsigned char* e;
@@ -4871,7 +4897,7 @@ extern unsigned char* lbl_80557408;
 extern unsigned char lbl_804C9A9C[];
 unsigned char fn_8043158C(unsigned char* p, int n)
 {
-    return p[n + 4];
+    return *(p + n + 4);
 }
 
 void fn_80431598(void)
