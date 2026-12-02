@@ -6820,7 +6820,8 @@ void fn_80409270(unsigned char* p)
 unsigned char *fn_80409280(int handle)
 {
     unsigned char *entry = lbl_80547D20 + 0x650;
-    int i, index = 0;
+    int i;
+    unsigned int index = 0;
     for (i = 0; i < 2; ++i) {
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
@@ -7229,6 +7230,17 @@ void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
     fn_8040F9BC(p, 0x3c);
 }
 
+void fn_8040DEA4(unsigned char *p, unsigned int index, int enabled)
+{
+    unsigned char *entry = fn_8040B080(p, index);
+    if (!(entry[2] == 2 && entry[0x68] == 4))
+        return;
+    entry[0x5e] = enabled == 0;
+    entry[0x69] |= 8;
+    fn_8040E6A0(p, index, 1, entry + 0x5a);
+    fn_8040F9BC(entry, 0x3c);
+}
+
 void fn_8040DF48(unsigned char *p, unsigned int index, unsigned int arg)
 {
     unsigned char *entry = fn_8040B080(p, index);
@@ -7259,6 +7271,20 @@ void fn_8040E61C(unsigned char *p, int flag)
         packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x61;
         packet[0x15] = 1;
         *(unsigned short *)(packet + 2) = 2;
+        fn_8040E318(p, 0, packet);
+    }
+}
+
+void fn_8040E7C0(unsigned char *p, unsigned int size, int flag, unsigned int config)
+{
+    unsigned char *packet = fn_803E85A8(2);
+    if (packet) {
+        *(unsigned short *)(packet + 4) = 0xc;
+        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x51;
+        packet[0x15] = 5;
+        packet[0x16] = ((unsigned char)size << 2) | 3;
+        packet[0x17] = config | 1;
+        *(unsigned short *)(packet + 2) = 4;
         fn_8040E318(p, 0, packet);
     }
 }
@@ -7989,6 +8015,7 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
     p[0x463] = c;
 }
 
+#pragma global_optimizer off
 void *fn_8043D68C(unsigned char *p, unsigned int key)
 {
     unsigned char *node = *(unsigned char **)(p + 4);
@@ -8000,7 +8027,7 @@ void *fn_8043D68C(unsigned char *p, unsigned int key)
     }
     return 0;
 }
-
+#pragma global_optimizer reset
 extern void fn_8043D79C(void*, void*, int, int, int);
 void fn_8043D9BC(unsigned char* self, int a, int b, int c)
 {
