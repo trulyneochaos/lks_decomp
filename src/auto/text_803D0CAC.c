@@ -8524,6 +8524,16 @@ void fn_80427D58(int a)
     }
 }
 
+extern char lbl_804D14A8[];
+extern char lbl_804D14C4[];
+extern unsigned int lbl_80551460[];
+void fn_804287E0(unsigned int status)
+{
+    fn_8042939C(lbl_804D14A8);
+    if (status == 2)
+        OSReport(lbl_804D14C4);
+}
+
 int fn_80428CAC(signed char chan) {
     unsigned short value;
     int level = OSDisableInterrupts();
