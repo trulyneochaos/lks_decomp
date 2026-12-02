@@ -4491,6 +4491,18 @@ void fn_803F4FD8(unsigned char* p) {
     }
 }
 
+void fn_803F5034(unsigned char* p) {
+    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x570);
+    unsigned char buf[4];
+    *(void**)(lbl_80544C58 + 0x570) = 0;
+    if (cb != 0) {
+        buf[0] = 4;
+        buf[1] = p[0];
+        *(unsigned short*)(buf + 2) = p[1] + p[2] * 0x100;
+        cb(buf);
+    }
+}
+
 void fn_803F5378(void)
 {
 }
