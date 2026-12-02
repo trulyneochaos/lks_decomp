@@ -6484,11 +6484,48 @@ void fn_8040799C(void *message)
         break;
     }
 }
+
+char *fn_80407CEC(void *key)
+{
+    char *p = (char *)lbl_80547D20 + 8;
+    int i;
+    for (i = 0; i < 4; i++, p += 0x5c) {
+        if (p[0] && fn_803CA3CC(p + 0x2a, key, 6) == 0)
+            return p;
+    }
+    return 0;
+}
+
 #pragma global_optimizer reset
 
 unsigned char fn_80407E04(void)
 {
     return lbl_80547D20[1];
+}
+
+void fn_80419F5C(int, int);
+unsigned char *fn_80407E14(unsigned short, int, int, int);
+void fn_80406144(void *, int, void *);
+extern char lbl_804CD1AC[];
+void fn_803E8AB0(void *, void *);
+unsigned char *fn_80407E14(unsigned short, int, int, int);
+void fn_80406144(void *, int, void *);
+extern char lbl_804CD1AC[];
+void fn_80408AA8(unsigned char *p, int a, int b, unsigned short c)
+{
+    unsigned char *packet = fn_80407E14(*(unsigned short *)(p + 0x28), 4, 7, a);
+    if (packet == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, const char *))fn_803EAF94)(0x80001, lbl_804CD1AC);
+        return;
+    }
+    packet[0x14] = b;
+    packet[0x15] = b >> 8;
+    packet[0x16] = c;
+    packet[0x17] = c >> 8;
+    *(unsigned short *)(packet + 6) = 0;
+    fn_803E8AB0(p + 0x44, packet);
+    fn_80406144(p, 0, 0);
 }
 
 void fn_80409270(unsigned char* p)
