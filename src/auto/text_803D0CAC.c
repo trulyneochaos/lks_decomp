@@ -3603,6 +3603,11 @@ void fn_803ED0D8(unsigned char* self) {
     }
 }
 
+void fn_803ED124(int a, int b, void* c) {
+    fn_803CE4F0(lbl_80544878 + 0x20, c, 0x1f);
+    fn_803F8A04(fn_803ED124);
+}
+
 #pragma push
 #pragma optimize_for_size off
 #pragma dont_inline on
