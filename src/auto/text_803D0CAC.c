@@ -8298,6 +8298,14 @@ void fn_80424488(int a)
     }
 }
 
+void fn_80424500(int a)
+{
+    extern char lbl_804D0A08[];
+    fn_8042939C(lbl_804D0A08, a, lbl_80550740[0xd]);
+    if (lbl_80550740[0xd] != 0)
+        lbl_80550740[0xd] = 8;
+}
+
 void fn_80424558(int a)
 {
     fn_8042939C(lbl_804D0A30, a, lbl_80550740[0x11]);
