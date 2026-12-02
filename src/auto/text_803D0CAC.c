@@ -7246,6 +7246,14 @@ unsigned char fn_8040F68C(unsigned short count, const unsigned char *p)
     return 0xff - check;
 }
 
+unsigned char fn_8040F6C4(unsigned short count, const unsigned char *p, unsigned char value)
+{
+    unsigned char check = 0xff;
+    while (count--)
+        check = lbl_80495798[check ^ *p++];
+    return __cntlzw(lbl_80495798[check ^ value] - 0xcf) >> 5;
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
