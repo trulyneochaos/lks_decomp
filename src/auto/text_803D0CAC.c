@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern float lbl_804959D4;
 extern unsigned char lbl_804CA4BC[];
+unsigned char* fn_803F5DAC(unsigned char*);
 extern unsigned char lbl_80544730[];
 extern void fn_803F9A9C(void*, void*);
 extern void fn_803F7EB0(void*, void*);
@@ -4241,15 +4242,17 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
     extern void* fn_803E8408(int);
     extern void fn_803EBD30(void**);
     unsigned char* o = (unsigned char*)obj;
+    int has;
     if (lbl_80558390 >= 5) {
         ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0x504, lbl_804C9A9C, a4);
     }
+    has = (a3 != 0);
     o[0x16] = a1;
     o[0x18] = 1;
     *(unsigned short*)(o + 0xe) = a2;
     o[0x13] = a4;
     o[0x15] = a5;
-    if (a3 != 0) {
+    if (has) {
         fn_803EBD30((void**)(o + 4));
         if (*(unsigned short*)a3 != 0) {
             *(void**)(o + 4) = fn_803E8408(*(unsigned short*)a3);
@@ -5523,6 +5526,24 @@ void fn_803FE288(unsigned char *p, unsigned char *k, unsigned char c) {
     p[0x10] = k[0];
     p[0x11] = c;
     fn_803FBEB8();
+}
+
+int fn_803FE484(unsigned char *k) {
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short*)(p + 2) = 9;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 0xc;
+    p[9] = 4;
+    p[10] = 6;
+    p[0xb] = k[5];
+    p[0xc] = k[4];
+    p[0xd] = k[3];
+    p[0xe] = k[2];
+    p[0xf] = k[1];
+    p[0x10] = k[0];
+    fn_803FBEB8();
+    return 1;
 }
 
 int fn_803FE8B4(unsigned short a, unsigned char b) {
