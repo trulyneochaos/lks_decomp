@@ -6539,10 +6539,16 @@ void fn_80405CE8(void *address, int unused, unsigned int enabled)
         return;
     }
     event = -(int)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
-    for (entry = *(char **)(entry + 8); entry; entry = next) {
+    entry = *(char **)(entry + 8);
+    goto check;
+    do {
+        unsigned char code = (unsigned char)(event + 8);
         next = *(char **)(entry + 8);
-        fn_80404480(entry, (unsigned char)(event + 8), args);
-    }
+        fn_80404480(entry, code, args);
+        entry = next;
+check:
+        ;
+    } while (entry);
 }
 int fn_80405D9C(unsigned short id, int reason)
 {
@@ -6929,6 +6935,26 @@ int fn_8040B15C(unsigned char *entry)
     if (state == 0)
         return 0x30000;
     return 0x10000;
+}
+
+unsigned int fn_8040B1CC(unsigned char *entry, unsigned int old, unsigned int value)
+{
+    unsigned int changed = value ^ old;
+    unsigned int flags = 0;
+    if (changed & 1) {
+        flags |= 0x10;
+        if (value & 1) flags |= 0x800;
+    }
+    if (changed & 2) {
+        flags |= 8;
+        if (value & 2) flags |= 0x400;
+    }
+    if (changed & 4) flags |= 0x100;
+    if (changed & 8) {
+        flags |= 0x20;
+        if (value & 8) flags |= 0x1000;
+    }
+    return *(unsigned int *)(entry + 0x88) & flags;
 }
 
 extern unsigned char lbl_80540E80[];
