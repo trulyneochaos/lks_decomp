@@ -141,7 +141,7 @@ extern void fn_80415A14(int, void (*)(void), int);
 extern void fn_8042682C(void);
 extern void fn_803EA1FC(char);
 extern void fn_803F5D34(void);
-extern void fn_803EBA90(void* p);
+extern void* fn_803EBA90(void* p);
 extern void fn_803F6060(int);
 extern int fn_803F5980(void);
 extern void fn_803F5990(void);
