@@ -4493,6 +4493,7 @@ int fn_803F3428(void *key)
   return result;
 }
 
+#pragma dont_inline on
 unsigned char* fn_803F35E8(unsigned int id)
 {
     int i;
