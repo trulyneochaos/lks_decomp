@@ -8319,6 +8319,13 @@ void fn_804310AC(void **o) {
     o[9] = 0;
 }
 
+void *fn_804310C8(void *p, int f)
+{
+    if (p != 0 && f > 0)
+        __dl__FPv(p);
+    return p;
+}
+
 int fn_80431584(void)
 {
     return 0x1;
