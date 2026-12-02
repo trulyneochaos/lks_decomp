@@ -4718,6 +4718,12 @@ unsigned char fn_80407E04(void)
     return lbl_80547D20[1];
 }
 
+void fn_80409270(unsigned char* p)
+{
+    p[0] = 0;
+    *(unsigned short*)(p + 2) = 0;
+}
+
 extern unsigned char lbl_80540E80[];
 void fn_803EA7D8(void *);
 void fn_803EA9E0(void *, void (*)(void));
