@@ -7426,10 +7426,11 @@ void fn_8040E0F4(unsigned char *self, unsigned char channel)
     header = (flag & 0x7f) << 1;
     packet = fn_803E85A8(2);
     if (packet != 0) {
-        payload = packet + 0x11;
-        
         *(unsigned short *)(packet + 4) = 9;
-        payload[0] = (header | 1) | ((unsigned int)channel << 2);
+        payload = packet + 0x11;
+        header |= 1;
+        header |= (unsigned int)channel << 2;
+        payload[0] = header;
         payload[1] = 0x73;
         payload[2] = 1;
         payload[3] = fn_8040F68C(3, payload);
@@ -7437,6 +7438,7 @@ void fn_8040E0F4(unsigned char *self, unsigned char channel)
         fn_8040FE08(self, (int)packet);
     }
 }
+#pragma global_optimizer reset
 void fn_8040E268(unsigned char *self, unsigned char channel)
 {
     extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
@@ -8716,11 +8718,11 @@ void fn_804293EC(int a)
 void fn_8042957C(int index, float x, float y)
 {
     unsigned char *p = lbl_80552988 + index * 0x538;
-    if (y != 0.0f) {
-        float a = 0.5f + 200.0f * x;
-        float b = 0.5f + 200.0f * y;
-        *(unsigned short *)(p + 0x4d0) = (int)a;
-        *(unsigned short *)(p + 0x4d2) = (int)b;
+    if (0.0f != y) {
+        unsigned short a = (int)(0.5f + 200.0f * x);
+        unsigned short b = (int)(0.5f + 200.0f * y);
+        *(unsigned short *)(p + 0x4d0) = a;
+        *(unsigned short *)(p + 0x4d2) = b;
     } else {
         *(unsigned short *)(p + 0x4d0) = 40000;
         *(unsigned short *)(p + 0x4d2) = 0;
@@ -9269,11 +9271,13 @@ void fn_80432A70(void)
     state[0x41] = 0;
 }
 
+#pragma global_optimizer off
 unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
 {
     extern const float lbl_804959D0[];
     extern void OSCreateAlarm(void *);
     unsigned char *base = lbl_80553FF8;
+    int offset;
     *(int *)self = index;
     self[0x1c] = 0;
     *(float *)(self + 4) = lbl_804959D0[0];
@@ -9284,14 +9288,15 @@ unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
     self[0x41] = 0;
     self[0x44] = 1;
     if (index < 4) {
+        offset = index * 0x30;
         base[index] = 0;
-        OSCreateAlarm(base + 8 + index * 0x30);
-        OSCreateAlarm(base + 0xc8 + index * 0x30);
+        OSCreateAlarm((base + 8) + offset);
+        OSCreateAlarm((base + 0xc8) + offset);
         ((unsigned char **)(base + 0x188))[index] = self;
     }
     return self;
 }
-
+#pragma global_optimizer reset
 void fn_80432E14(unsigned char* p)
 {
     *(unsigned int*)(p + 0x10) = 0;
@@ -9507,6 +9512,12 @@ void fn_80434918(unsigned char a, unsigned char b, unsigned char c)
 {
     extern void fn_8043CAC4(unsigned char *, unsigned char, unsigned char, unsigned char);
     fn_8043CAC4(fn_80434D60(), a, b, c);
+}
+
+void fn_8043496C(void *self, int a, int b)
+{
+    fn_80434D60();
+    fn_804341B8(self, a, b);
 }
 
 void fn_8043CAD4();
