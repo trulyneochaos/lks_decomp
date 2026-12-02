@@ -27,3 +27,17 @@ public:
     virtual void Update();
 };
 extern "C" Obj800FD660 *fn_800FD3C8(char *, unsigned);
+
+extern "C" int fn_800FD660(char *self)
+{
+    int n = 0;
+    unsigned i;
+    for (i = 0; i < *(unsigned *)(self + 8); i++) {
+        Obj800FD660 *o = fn_800FD3C8(self, i);
+        if (o->IsActive()) {
+            o->Update();
+            n++;
+        }
+    }
+    return n;
+}
