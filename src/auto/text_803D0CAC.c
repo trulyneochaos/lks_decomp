@@ -4493,31 +4493,24 @@ int fn_803F337C(void *key)
 
 int fn_803F3428(void *key)
 {
-  unsigned char *e;
-  unsigned char *found;
-  unsigned char *new_var;
-  int i;
-  int result = 0;
-  e = lbl_80544C58 + 0x1f30;
-  for (i = 0; i < 0x10; i++)
-  {
-    new_var = e;
-    if (((new_var[0x76] & 0x80) != 0) && (fn_803CA3CC(new_var + 0x1c, key, 6) == 0))
-    {
-      found = new_var;
-      goto done;
+    int i;
+    unsigned char *e;
+    unsigned char *found;
+    int result = 0;
+
+    e = lbl_80544C58 + 0x1f30;
+    for (i = 0; i < 0x10; i++) {
+        if ((e[0x76] & 0x80) != 0 && fn_803CA3CC(e + 0x1c, key, 6) == 0) {
+            found = e;
+            goto done;
+        }
+        e += 0x88;
     }
-    e += 0x88;
-  }
-
-  found = 0;
-  done:
-  if (found != 0)
-  {
-    result = (int) (found + 0x35);
-  }
-
-  return result;
+    found = 0;
+done:
+    if (found != 0)
+        result = (int)(found + 0x35);
+    return result;
 }
 
 #pragma dont_inline on
@@ -4951,6 +4944,17 @@ int fn_803F5760(int n)
 int fn_803F5980(void)
 {
     return lbl_80544C58[0x1848];
+}
+
+int fn_803F5D34(void)
+{
+    if (lbl_80544C58[0x27c0] >= 3) {
+        ((void (*)(int, void*))fn_803EAF94)(0xd0002, lbl_804CA49C);
+    }
+    if ((lbl_80544C58[0x16ae] & 1) != 0) {
+        return (unsigned char)fn_803FEA18(lbl_80544C58 + 0x16a8) != 0 ? 1 : 3;
+    }
+    return 6;
 }
 
 unsigned char* fn_803F5DAC(unsigned char* p)
