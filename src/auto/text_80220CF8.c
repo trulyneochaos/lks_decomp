@@ -3,12 +3,13 @@
 
 extern void *fn_8015865C(void);
 extern float fn_8024763C(void *, int);
-int fn_80220CF8(int *p, int mode, float f) {
+int fn_80220CF8(int *p, int mode) {
+    float f;
     int ok;
     if (mode != 1) {
         return 0;
     }
-    fn_8024763C(fn_8015865C(), 0);
+    f = fn_8024763C(fn_8015865C(), 0);
     ok = 0;
     if (p[0] == 3 && p[1] != 0) {
         ok = 1;
