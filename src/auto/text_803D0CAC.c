@@ -7055,6 +7055,21 @@ void fn_8040DCFC(char *self, int a, int b, int c, int e)
         fn_8040E4B0(self, a, 0, b, c, e);
 }
 
+void fn_8040DD24(unsigned char *self, unsigned int index, int mode)
+{
+    unsigned char *p = fn_8040B080(self, index);
+    if (self[0x6c] != 5) {
+        fn_8040A2B0(self, index, 0, 1);
+    } else {
+        if (mode == 0)
+            p[0x69] |= 2;
+        else
+            p[0x69] |= 4;
+        fn_8040E870(self, index, 1, mode, 0x3f7f);
+        fn_8040F9BC(p, 0x3c);
+    }
+}
+
 void fn_8040DDE0(char *self, int a, int b, int c)
 {
     if ((unsigned char)self[0x6c] == 5)
@@ -7750,6 +7765,18 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
     p[0x461] = a;
     p[0x462] = b;
     p[0x463] = c;
+}
+
+void *fn_8043D68C(unsigned char *p, unsigned int key)
+{
+    unsigned char *node = *(unsigned char **)(p + 4);
+    unsigned char *end = p + 4;
+    while (node != end) {
+        if (key == *(unsigned int *)(node + 8))
+            return node;
+        node = *(unsigned char **)node;
+    }
+    return 0;
 }
 
 extern void fn_8043D79C(void*, void*, int, int, int);
