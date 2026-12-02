@@ -7195,7 +7195,7 @@ void fn_8040C978(int self, int event, int data)
     case 5: fn_8040D210(); return;
     }
 }
-
+#pragma global_optimizer reset
 void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
 {
     unsigned char *entry;
@@ -7400,16 +7400,19 @@ void fn_8040E044(unsigned char *entry, unsigned char channel)
     fn_8040FE08(entry, (int)p);
 }
 
-void fn_8040E0F4(unsigned char *self, unsigned char channel)
+void fn_8040E0F4(unsigned char *self, unsigned int channel)
 {
     extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
-    unsigned char flag = self[0x6d] == 0 ? 1 : 0;
-    unsigned int header = (flag & 0x7f) << 1;
-    unsigned char *packet = fn_803E85A8(2);
+    unsigned char flag;
+    unsigned int header;
+    unsigned char *packet;
+    flag = self[0x6d] == 0 ? 1 : 0;
+    header = (flag & 0x7f) << 1;
+    packet = fn_803E85A8(2);
     if (packet != 0) {
         unsigned char *payload = packet + 0x11;
         *(unsigned short *)(packet + 4) = 9;
-        payload[0] = (header | 1) | ((unsigned int)channel << 2);
+        payload[0] = (header | 1) | ((channel & 0xff) << 2);
         payload[1] = 0x73;
         payload[2] = 1;
         payload[3] = fn_8040F68C(3, payload);
@@ -7694,7 +7697,7 @@ char *fn_80414494(unsigned int id)
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma optimize_for_size on
 char *fn_80414524(void)
 {
     extern unsigned char lbl_80548920[];
@@ -7709,7 +7712,7 @@ char *fn_80414524(void)
     }
     return 0;
 }
-#pragma global_optimizer reset
+#pragma optimize_for_size reset
 void fn_80414598(unsigned char *self)
 {
     fn_803EB5D0((int)(self + 8));
@@ -7998,6 +8001,27 @@ unsigned int fn_8041A05C(void)
     unsigned int value = lbl_805583D4;
     OSRestoreInterrupts(enabled);
     return value;
+}
+
+int fn_8041A278(void (*callback)(int))
+{
+    extern unsigned char lbl_805583D2;
+    unsigned int active;
+    unsigned int mode;
+    int enabled;
+    if (SCCheckStatus() != 0)
+        return 0;
+    enabled = OSDisableInterrupts();
+    active = lbl_805583D4 != 0;
+    mode = lbl_805583D2;
+    OSRestoreInterrupts(enabled);
+    mode = fn_803E7CAC(mode) & 1;
+    mode &= ((int (*)(int))fn_803E7BFC)(active);
+    if (mode)
+        fn_803E7384(callback);
+    else if (callback)
+        callback(2);
+    return mode;
 }
 
 unsigned int fn_8041A640(int index)
