@@ -3434,6 +3434,23 @@ void fn_803EC220(unsigned char* p)
     fn_803F5A98(p + 8, fn_803ED048, fn_803ED0D8);
 }
 
+void fn_803EC280(void)
+{
+    void* r;
+    fn_803F6060(0);
+    if ((unsigned short)fn_803F5980() != 0) {
+        fn_803F5990();
+        (*(void (**)(int, void*))lbl_80544878)(4, 0);
+        r = fn_803E8408(0x110);
+        if (r != 0) {
+            *(short*)r = 0x207;
+            fn_803EBA90(r);
+        }
+    } else if (*(int*)(lbl_80544878 + 8) == 0) {
+        fn_803F5D34();
+    }
+}
+
 void fn_803ECA74(void)
 {
     (*(void (**)(int, void*))lbl_80544878)(3, 0);
