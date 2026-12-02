@@ -4349,19 +4349,22 @@ done:
 int fn_803F337C(void* key)
 {
     unsigned char* e;
+    unsigned char* found;
     int i;
 
     e = lbl_80544C58 + 0x1f30;
     for (i = 0; i < 0x10; i++) {
-        if ((e[0x76] & 0x80) != 0 && fn_803CA3CC(e + 0x1c, key, 6) == 0)
-            goto found;
+        if ((e[0x76] & 0x80) != 0 && fn_803CA3CC(e + 0x1c, key, 6) == 0) {
+            found = e;
+            goto done;
+        }
         e += 0x88;
     }
-    e = 0;
-found:
-    if (e == 0)
+    found = 0;
+done:
+    if (found == 0)
         return 0;
-    e[0x76] = 0;
+    found[0x76] = 0;
     fn_803F4E8C(key, 0);
     return 1;
 }
@@ -4471,7 +4474,7 @@ void fn_803F3A10(int a)
 
 int fn_803F3B54(void)
 {
-    return lbl_80544C58[0x64e] == 5;
+    return (unsigned char)(lbl_80544C58[0x64e] == 5);
 }
 
 void fn_803F4184(unsigned char* p)
