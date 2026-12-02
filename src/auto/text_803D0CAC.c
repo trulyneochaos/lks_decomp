@@ -3337,10 +3337,12 @@ void fn_803EBA5C(void)
     fn_803EBB9C(lbl_805447B8 + 0x68);
 }
 
+#pragma dont_inline on
 void fn_803EBA7C(unsigned char idx, int value)
 {
     ((int*)lbl_805447B8)[idx] = value;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void* fn_803EBA90(void* a)
@@ -3834,10 +3836,10 @@ int fn_803EE170(void)
 
 void fn_803EE1A8(void* src)
 {
-    unsigned short* p = (unsigned short*)fn_803E8408(0x28);
+    unsigned char* p = (unsigned char*)fn_803E8408(0x28);
     if (p != 0) {
-        *p = 0x102;
-        fn_803CE4F0(p + 4, src, 0x20);
+        *(unsigned short*)p = 0x102;
+        fn_803CE4F0(p + 8, src, 0x20);
         fn_803EBA90(p);
     }
 }
