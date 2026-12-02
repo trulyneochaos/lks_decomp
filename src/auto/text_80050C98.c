@@ -63,8 +63,8 @@ typedef struct {
     int c;
 } S80050C98;
 
-extern "C" S80050C98 *fn_8004CCE0(float *p, float a, float b, float c);
-extern "C" void fn_80050034(void *self, S80050C98 *values);
+extern "C" S80050C98 fn_8004CCE0(float a, float b, float c);
+extern "C" void fn_80050034(void *self, S80050C98 values);
 extern "C" void fn_80050160(char *self, int v);
 
 #pragma cplusplus reset
@@ -72,11 +72,9 @@ extern "C" void fn_80050160(char *self, int v);
 #pragma cplusplus on
 extern "C" int fn_80050C98(char *self)
 {
-    S80050C98 values;
-    S80050C98 buf;
     ((Object80050C98 *)self)->slotC0(lbl_8055AA38);
-    values = *fn_8004CCE0((float *)&buf, lbl_8055868C, lbl_80558624, lbl_8055868C);
-    fn_80050034(self, &values);
+    S80050C98 v = fn_8004CCE0(lbl_8055868C, lbl_80558624, lbl_8055868C);
+    fn_80050034(self, v);
     fn_80050160(self, 2);
     return 1;
 }
