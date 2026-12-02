@@ -4083,8 +4083,8 @@ unsigned char* fn_803F35E8(unsigned int id)
 
 unsigned char* fn_803F36A0(void* key)
 {
-    int i;
     unsigned char* p = lbl_80544C58 + 0x1f30;
+    int i;
     for (i = 0; i < 16; i++, p += 0x88) {
         if ((p[0x76] & 0x80) && fn_803CA3CC(p + 0x1c, key, 6) == 0)
             return p;
