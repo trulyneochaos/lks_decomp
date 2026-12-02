@@ -6075,14 +6075,21 @@ void fn_803FFA38(unsigned char *p, unsigned int a, unsigned int b)
 
 int fn_803FFA7C(unsigned char c)
 {
-    short *p = (short *)fn_803E85A8(2);
+    unsigned char *p = fn_803E85A8(2);
+    unsigned short type, flags;
+    unsigned char a, b, d;
     if (p == 0) return 0;
-    p[1] = 4;
-    p[2] = 0;
-    ((unsigned char *)p)[8] = 0x20;
-    ((unsigned char *)p)[9] = 0xc;
-    ((unsigned char *)p)[10] = 1;
-    ((unsigned char *)p)[11] = c;
+    type = 4;
+    flags = 0;
+    a = 0x20;
+    b = 0xc;
+    d = 1;
+    *(unsigned short *)(p + 2) = type;
+    *(unsigned short *)(p + 4) = flags;
+    p[8] = a;
+    p[9] = b;
+    p[10] = d;
+    p[0xb] = c;
     fn_803FBEB8();
     return 1;
 }
@@ -6566,7 +6573,7 @@ void fn_80405CE8(void *address, int unused, unsigned int enabled)
     event = -(int)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
     for (entry = *(char **)(entry + 8); entry; entry = next) {
         next = *(char **)(entry + 8);
-        fn_80404480(entry, (unsigned char)((unsigned char)event + 8), args);
+        fn_80404480(entry, (unsigned char)((signed char)event + 8), args);
     }
 }
 int fn_80405D9C(unsigned short id, int reason)
@@ -6815,29 +6822,26 @@ void fn_80409270(unsigned char* p)
     *(unsigned short*)(p + 2) = 0;
 }
 
+extern char lbl_804CDEE8[];
+extern char lbl_804CDEF8[];
 #pragma global_optimizer off
 #pragma optimize_for_size on
 unsigned char *fn_80409280(int handle)
 {
     unsigned char *entry = lbl_80547D20 + 0x650;
     int i;
-    unsigned int index = 0;
     for (i = 0; i < 2; ++i) {
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
-        ++index;
         entry += 0x2c;
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
-        ++index;
         entry += 0x2c;
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
-        ++index;
         entry += 0x2c;
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
-        ++index;
         entry += 0x2c;
     }
     return 0;
@@ -6935,7 +6939,7 @@ void fn_8040A6CC(unsigned char *self, unsigned int index)
         fn_8040AC94(entry, 0x13);
 }
 
-void fn_8040A734(void *self)
+void fn_8040A734(unsigned int id)
 {
     unsigned char *entry;
     int i;
@@ -6944,12 +6948,12 @@ void fn_8040A734(void *self)
     entry = lbl_80548508 + 0x68;
     i = 0;
     do {
-        if (*(void **)(entry + 0x6c) == self)
+        if (*(unsigned int *)(entry + 0x6c) == id)
             fn_8040AC94(entry, 0x10);
         ++i;
         entry += 0xa4;
     } while (i < 5);
-    fn_8040F868(self);
+    fn_8040F868((void *)id);
 }
 
 void fn_8040A7D4(unsigned int id)
@@ -7097,10 +7101,11 @@ void fn_8040D88C(unsigned char *p, int status, unsigned char *event)
         entry = fn_8040B080(p, event[0]);
         if (entry) {
             flags = entry[0x69];
-            if (flags & 0x10) {
-                entry[0x69] = flags & ~0x10;
-                fn_8040FA3C(entry);
-            }
+            if (flags & 0x10) goto cleared;
+            return;
+        cleared:
+            entry[0x69] = flags & ~0x10;
+            fn_8040FA3C(entry);
         }
     }
 }
@@ -7287,6 +7292,27 @@ void fn_8040E7C0(unsigned char *p, unsigned int size, int flag, unsigned int con
         *(unsigned short *)(packet + 2) = 4;
         fn_8040E318(p, 0, packet);
     }
+}
+
+void fn_8040E98C(unsigned char *p, int flag, unsigned char *packet)
+{
+    unsigned short *len = (unsigned short *)(packet + 2);
+    unsigned short *offset = (unsigned short *)(packet + 4);
+    unsigned char *header;
+    if (*offset < 0x10) {
+        unsigned char *src = packet + *offset + *len + 7;
+        unsigned char *dst = packet + *len + 0x17;
+        unsigned short i;
+        for (i = 0; i < *len; i++)
+            *dst-- = *src--;
+        *offset = 0x10;
+    }
+    *offset -= 2;
+    header = packet + *offset;
+    header[8] = (((-flag | flag) >> 31) & 2) | 0x21;
+    header[9] = (*len << 1) | 1;
+    *len += 2;
+    fn_8040E318(p, 0, packet);
 }
 
 extern const unsigned char lbl_80495798[];
@@ -7597,12 +7623,13 @@ int fn_8042D698(void)
 void fn_80430F04(unsigned char *p, int mode, float a, float b, float c)
 {
     float value;
+    int zero = 0;
     *(int *)(p + 0x18) = mode;
     *(float *)(p + 4) = a;
     *(float *)(p + 8) = b;
     *(float *)(p + 0x10) = c;
     *(int *)(p + 0x14) = 0;
-    p[0x1c] = 0;
+    p[0x1c] = zero;
     if (mode == 1)
         value = (float)(double)a;
     else
