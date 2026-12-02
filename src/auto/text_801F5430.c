@@ -4,15 +4,15 @@
 #pragma cplusplus on
 #include "src/auto/object_801F4BB0.h"
 extern Obj801F4BB0 **lbl_80557778;
-#pragma cplusplus reset
-int fn_801F5430(int *p)
+#pragma cplusplus on
+extern "C" int fn_801F5430(S801F4BB0 *p)
 {
-    void *object = *lbl_80557778;
-    short value = (*(short (***)(void *))object)[9](object);
+    short value = (*lbl_80557778)->s7();
     int ok = 0;
-    if (p[0] == 3 && p[1] != 0)
+    if (p->kind == 3 && p->next != 0)
         ok = 1;
-    if (ok && ((int *)p[1])[0] == 0)
-        ((int *)p[1])[1] = value;
+    if (ok && p->next[0] == 0)
+        p->next[1] = value;
     return 1;
 }
+#pragma cplusplus reset
