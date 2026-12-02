@@ -4212,10 +4212,12 @@ void fn_803F0AF0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
+        int v0 = 0x170a;
+        int v8 = 0xc;
         memset(p, 0, 0x1c);
-        p[0] = 0x170a;
-        p[8] = 0xc;
-        p[3] = a;
+        *(unsigned short*)p = v0;
+        *(unsigned short*)(p + 8) = v8;
+        *(unsigned short*)(p + 3) = a;
         fn_803EBA90(p);
     }
 }
@@ -4960,7 +4962,7 @@ int fn_803F5D34(void)
 
 unsigned char* fn_803F5DAC(unsigned char* p)
 {
-    int i;
+    unsigned int i;
     unsigned char* e = lbl_80544C58 + 0x16e4;
     if (lbl_80544C58[0x27c0] >= 3) {
         ((void (*)(int, void*, int, int, int, int, int, int))fn_803EB024)(0xd0002, lbl_804CA4BC,
