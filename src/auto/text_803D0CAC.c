@@ -4276,12 +4276,13 @@ void fn_803F22D4(unsigned short v)
 
 unsigned short fn_803F23BC(void)
 {
+    unsigned char* p = lbl_80544C58;
     unsigned short n = 0;
 
-    if (lbl_80544C58[0x14d] != 0) n = 1;
-    if (lbl_80544C58[0x269] != 0) n = n + 1;
-    if (lbl_80544C58[0x385] != 0) n = n + 1;
-    if (lbl_80544C58[0x4a1] != 0) n = n + 1;
+    if (p[0x14d] != 0) n = 1;
+    if (p[0x269] != 0) n = n + 1;
+    if (p[0x385] != 0) n = n + 1;
+    if (p[0x4a1] != 0) n = n + 1;
     return n;
 }
 
