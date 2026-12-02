@@ -30,6 +30,33 @@ typedef struct S805448F4 {
     void (*cb)(void);
 } S805448F4;
 extern unsigned char lbl_8055F748;
+typedef struct {
+    unsigned char pad0[0x31];
+    unsigned char conn;
+    unsigned char pad32[2];
+    unsigned short unk34;
+    unsigned char pad36[4];
+    unsigned short unk3a;
+    unsigned char pad3c[0x18];
+    unsigned short unk54;
+    unsigned char pad56[2];
+    int unk58;
+    unsigned char pad5c[0xc0];
+} Slot80544C58;
+typedef struct {
+    Slot80544C58 slots[5];
+    unsigned char pad58c[0x38];
+    void (*cb)(void*);
+} Global80544C58;
+typedef struct {
+    unsigned char b0;
+    unsigned char pad[7];
+    unsigned short w8;
+} Msg80544C58;
+typedef struct {
+    unsigned char pad[0x10];
+    unsigned int unk10;
+} P80544C58;
 void fn_803F6130(void);
 void fn_803F52C0(void);
 void fn_803F1928(void);
