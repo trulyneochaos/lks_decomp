@@ -6215,6 +6215,19 @@ unsigned int fn_80401050(int callback)
     return 0;
 }
 
+extern int fn_8040378C(unsigned int);
+int fn_80401408(unsigned int id)
+{
+    unsigned char *base = lbl_80547918;
+    unsigned int offset;
+    if (!base[0x400]) return 1;
+    if (id > 16 || !base[offset = id * 0x34]) return 5;
+    base += offset;
+    if (base[0xa]) return 10;
+    base[0xc] = 1;
+    return fn_8040378C(id);
+}
+
 #pragma scheduling reset
 
 extern void fn_80403A50(int);
