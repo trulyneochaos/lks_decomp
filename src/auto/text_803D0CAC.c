@@ -3356,6 +3356,23 @@ void fn_803EBD30(void** p) {
     }
 }
 
+void fn_803EBE84(void)
+{
+    fn_80404360((int)&lbl_8055F748, 0);
+    fn_803EBAE0();
+    fn_803F537C(0, 0, 0);
+    fn_803F57F8(0, 0, 0);
+    fn_803EE6E4();
+    if (fn_803F23BC() == 0) {
+        *(void (**)(void))(lbl_805448F4 + 0x7c) = fn_803EDAA4;
+        fn_803EBAAC((int)(lbl_805448F4 + 0x74), 0, 1000);
+    } else {
+        lbl_805448F4[0x72] = 1;
+        *(void (**)(void))(lbl_805448F4 + 0x7c) = fn_803EBF34;
+        fn_803EBAAC((int)(lbl_805448F4 + 0x74), 0, 5000);
+    }
+}
+
 extern void fn_803F473C(void *self);
 void fn_803EBFF0(void *self)
 {
@@ -3742,7 +3759,7 @@ void fn_80432E3C(void *self)
     fn_80433A70(*(void **)((char *)self + 0x20), *(int *)self);
 }
 
-extern void fn_803CE4F0(void*, const void*, int);
+
 void fn_80432E4C(void) {}
 
 extern void fn_80433BE0(void *self, int index);
