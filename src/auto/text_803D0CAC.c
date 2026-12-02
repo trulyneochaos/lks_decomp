@@ -6234,6 +6234,26 @@ void fn_80400588(void)
     p[0x141] = 0;
 }
 
+int fn_804005F0(void)
+{
+    unsigned char *p = lbl_805477D0;
+    unsigned short result;
+    if (p[0x141] >= 4)
+        ((void (*)(int, const char *))fn_803EAF94)(0x1e0003, lbl_804CB708);
+    *(unsigned short *)(p + 0x14) = 0;
+    *(unsigned short *)(p + 0x16) = 0;
+    p[0x11] = 1;
+    result = fn_80403AE0(0x11, lbl_805477D0);
+    *(unsigned short *)(p + 0x14) = result;
+    if (result == 0) {
+        if (lbl_805477D0[0x141] >= 2)
+            ((void (*)(int, const char *))fn_803EAF94)(0x1e0001, lbl_804CB720);
+        return 14;
+    }
+    p[0x10] = 1;
+    return 0;
+}
+
 void fn_80400AA8(void)
 {
     unsigned char *p = lbl_805477D0;
@@ -6780,6 +6800,14 @@ void fn_804327FC(void) {
 }
 
 int fn_80432800(char *p) { return *(int *)(p + 0x2c); }
+
+void fn_80432808(void **self, void ***obj)
+{
+    self[1] = obj;
+    if (obj != 0) {
+        ((void (*)(void *, void *))(*obj)[3])(obj, self);
+    }
+}
 
 void fn_80432834(int* p, int v) {
     p[1] = v;
