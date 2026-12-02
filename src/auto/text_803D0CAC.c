@@ -6507,6 +6507,18 @@ int fn_80405D9C(unsigned short id, int reason)
     return result;
 }
 
+int fn_80405E58(unsigned short id)
+{
+    char *node = fn_80407D74(id);
+    if (!node)
+        return 0;
+    for (node = *(char **)(node + 8); node; node = *(char **)(node + 8)) {
+        if (*(int *)(*(char **)(node + 0x30) + 0x20))
+            fn_80404480(node, 6, 0);
+    }
+    return 1;
+}
+
 void fn_8040668C(unsigned short v)
 {
     *(unsigned short*)(lbl_80547D20 + 2) = v;
