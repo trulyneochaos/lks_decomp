@@ -6900,6 +6900,23 @@ void fn_804099DC(void)
     fn_8040B400();
 }
 
+void fn_80409B8C(void *self)
+{
+    unsigned char *entry;
+    int remaining;
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, const char *))fn_803EAF94)(0x90003, lbl_804CD2E8);
+    entry = lbl_80548508 + 0x68;
+    for (remaining = 5; remaining > 0; --remaining, entry += 0xa4) {
+        void *owner = *(void **)(entry + 0x6c);
+        if (owner == 0 || owner == self) {
+            fn_8040DB18(self, 0);
+            return;
+        }
+    }
+    fn_8040DB18(self, 1);
+}
+
 void fn_8040A7D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
