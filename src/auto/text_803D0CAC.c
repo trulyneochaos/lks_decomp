@@ -3381,6 +3381,15 @@ void fn_803ECD68(void) {
     (*(void (**)(int, int))lbl_80544878)(4, 0);
 }
 
+void fn_803ED000(short a) {
+    short* p = fn_803E8408(10);
+    if (p != 0) {
+        p[0] = 0x206;
+        p[4] = a;
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803ED278(void)
 {
     fn_803F5D34();
