@@ -67,6 +67,7 @@ extern const char lbl_804CEF28[];
 extern const char lbl_804CEF40[];
 extern int fn_8041F3F4();
 extern const char lbl_804D0A30[];
+extern const char lbl_804D1074[];
 extern const char lbl_804D0A58[];
 unsigned char* fn_803F5DAC(unsigned char*);
 extern unsigned char lbl_80544730[];
@@ -7617,9 +7618,14 @@ void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
 {
     unsigned char local[8];
     local[0] = v;
-    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
-        fn_8040C978((int)self, 0xf, (int)local);
-    }
+    if (self[1] == 0) goto end;
+    if (self[0x68] == 2) goto body;
+    if (self[0x68] == 3) goto body;
+    goto end;
+body:
+    fn_8040C978((int)self, 0xf, (int)local);
+end:
+    ;
 }
 #pragma global_optimizer reset
 void fn_8040FD40(unsigned char* self, unsigned short v)
@@ -7673,14 +7679,12 @@ int fn_804101E4(int a, int b, int c)
 int fn_80410240(int a, int b, int c)
 {
     unsigned char *v = (unsigned char *)fn_80413490(a, b, c);
-    unsigned char zero = 0;
-    unsigned char one = 1;
     if (v == 0)
         return 0;
-    v[0x474] = zero;
+    v[0x474] = 0;
     *(int *)(v + 0x410) = b;
     *(int *)(v + 0x414) = c;
-    v[0x475] = one;
+    v[0x475] = 1;
     return 1;
 }
 
@@ -7887,7 +7891,7 @@ void fn_80415484(unsigned int count, unsigned char *data)
 }
 
 #pragma push
-#pragma peephole off
+#pragma optimize_for_size on
 void fn_804154D4(const char *fmt, ...)
 {
     va_list args;
@@ -8367,12 +8371,11 @@ int fn_8042532C(void)
 
 extern void fn_804272E0(void *);
 int fn_804253C4(void) {
-    unsigned char state;
     int i;
     unsigned char *entry;
     unsigned char *base = lbl_80550740;
     int enabled = OSDisableInterrupts();
-    state = base[0x6e5];
+    unsigned char state = base[0x6e5];
     OSRestoreInterrupts(enabled);
     if (state) return 3;
     entry = base + 0xe4;
@@ -8714,10 +8717,10 @@ void fn_8042957C(int index, float x, float y)
 {
     unsigned char *p = lbl_80552988 + index * 0x538;
     if (y != 0.0f) {
-        int a = (int)(0.5f + 200.0f * x);
-        int b = (int)(0.5f + 200.0f * y);
-        *(unsigned short *)(p + 0x4d0) = a;
-        *(unsigned short *)(p + 0x4d2) = b;
+        float a = 0.5f + 200.0f * x;
+        float b = 0.5f + 200.0f * y;
+        *(unsigned short *)(p + 0x4d0) = (int)a;
+        *(unsigned short *)(p + 0x4d2) = (int)b;
     } else {
         *(unsigned short *)(p + 0x4d0) = 40000;
         *(unsigned short *)(p + 0x4d2) = 0;
@@ -8762,16 +8765,17 @@ void fn_804299E4(unsigned char *self, float *value, float target)
     float delta = target - current;
     float limit, factor;
     if (*(int *)(self + 0x534) == 0) {
-        factor = delta < 0.0f ? -delta : delta;
+        current = delta < 0.0f ? -delta : delta;
         limit = *(float *)(self + 0x9c);
-        if (factor >= limit) {
+        if (current >= limit) {
             factor = 1.0f;
         } else {
-            factor /= limit;
+            factor = current / limit;
             factor *= factor;
             factor *= factor;
         }
-        *value += factor * *(float *)(self + 0xa0) * delta;
+        factor *= *(float *)(self + 0xa0);
+        *value += factor * delta;
     } else {
         limit = *(float *)(self + 0x9c);
         if (delta < -limit)
@@ -8796,8 +8800,9 @@ void fn_8042C6A8(int index, int result)
 {
     unsigned char *p = lbl_80552988 + index * 0x538;
     if (result == 0 && *(void (**)(int, int))(p + 0x4d8) && p[0x523] == 0) {
+        int status = 1;
         p[0x523] = 1;
-        (*(void (**)(int, int))(p + 0x4d8))(index, 1);
+        (*(void (**)(int, int))(p + 0x4d8))(index, status);
         p[0x522] = 0;
     }
     p[0x51f] = 0;
@@ -8812,10 +8817,12 @@ extern float lbl_805574C0, lbl_80558444, lbl_80558440;
 extern const float lbl_8055F7CC;
 extern const char lbl_80557520[];
 extern const char lbl_804D1B08[];
+extern const char lbl_80557520[8];
 int fn_8042CD28(unsigned int *data, unsigned int *archive)
 {
     unsigned int *nodes;
     unsigned int count;
+    unsigned int offset;
     if (data[0] != 0x55aa382d)
         OSPanic(lbl_80557520, 0x4a, lbl_804D1B08);
     archive[0] = (unsigned int)data;
@@ -8823,8 +8830,9 @@ int fn_8042CD28(unsigned int *data, unsigned int *archive)
     archive[1] = (unsigned int)nodes;
     archive[2] = (unsigned int)((unsigned char *)data + data[3]);
     count = nodes[2];
+    offset = count * 12;
     archive[3] = count;
-    archive[4] = (unsigned int)(nodes + count * 3);
+    archive[4] = (unsigned int)((unsigned char *)nodes + offset);
     archive[5] = data[2];
     archive[6] = 0;
     return 1;
@@ -8832,13 +8840,18 @@ int fn_8042CD28(unsigned int *data, unsigned int *archive)
 
 int fn_8042D06C(unsigned int *archive, int index, unsigned int *entry)
 {
-    unsigned int *nodes = (unsigned int *)archive[1];
-    if (index < 0 || (unsigned int)index >= archive[3] ||
-        (nodes[index * 3] & 0xff000000) != 0)
+    unsigned char *nodes = (unsigned char *)archive[1];
+    unsigned int offset;
+    unsigned int *node;
+    if (index < 0 || (unsigned int)index >= archive[3])
+        return 0;
+    offset = index * 12;
+    if ((*(unsigned int *)(nodes + offset) & 0xff000000) != 0)
         return 0;
     entry[0] = (unsigned int)archive;
-    entry[1] = nodes[index * 3 + 1];
-    entry[2] = nodes[index * 3 + 2];
+    node = (unsigned int *)(nodes + offset);
+    entry[1] = node[1];
+    entry[2] = node[2];
     return 1;
 }
 
@@ -8865,6 +8878,47 @@ int fn_8042D50C(unsigned char* p)
     if (idx < 0) return 0;
     if ((*(unsigned int*)(tbl + idx * 0xc) & 0xff000000) == 0) return 0;
     *(int*)(p + 0x18) = idx;
+    return 1;
+}
+
+int fn_8042D564(unsigned char* p, int a2, int* out)
+{
+    extern int fn_8042D0BC(void);
+    int idx = fn_8042D0BC();
+    unsigned char* tbl = (unsigned char*)*(unsigned int*)(p + 4);
+    if (idx < 0) return 0;
+    if ((*(unsigned int*)(tbl + idx * 0xc) & 0xff000000) == 0) return 0;
+    out[1] = idx;
+    out[0] = (int)p;
+    out[2] = idx + 1;
+    out[3] = *(int*)(tbl + idx * 0xc + 8);
+    return 1;
+}
+
+int fn_8042D5E0(int* p, int* out)
+{
+    unsigned int idx = (unsigned int)p[2];
+    int* base = (int*)p[0];
+    int* tbl = (int*)base[1];
+    unsigned int* entry = (unsigned int*)((char*)tbl + idx * 0xc);
+    char* s;
+    while (1) {
+        if (idx <= (unsigned int)p[1]) return 0;
+        if ((unsigned int)p[3] <= idx) return 0;
+        out[0] = (int)base;
+        out[1] = (int)idx;
+        out[2] = (*entry & 0xff000000) != 0;
+        s = (char*)(base[4] + (*entry & 0xffffff));
+        out[3] = (int)s;
+        if (*s != '.') break;
+        if (s[1] != 0) break;
+        entry += 3;
+        idx++;
+    }
+    if ((*(unsigned int*)((char*)tbl + idx * 0xc) & 0xff000000) == 0)
+        p[2] = (int)(idx + 1);
+    else
+        p[2] = *(int*)((char*)tbl + idx * 0xc + 8);
     return 1;
 }
 
@@ -8987,16 +9041,21 @@ void *fn_804315DC(unsigned char *p, int flag)
     return p;
 }
 
+#pragma global_optimizer off
 void fn_80431698(unsigned char *p)
 {
     unsigned int i;
     void *obj;
+    void (**table)(void *);
+    void (*method)(void *);
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
         obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
-        (*(void (***)(void *))obj)[3](obj);
+        table = *(void (***)(void *))obj;
+        method = table[3];
+        method(obj);
     }
 }
-
+#pragma global_optimizer reset
 void fn_80431700(unsigned char *p)
 {
     p[0x18] = 0;
@@ -9053,16 +9112,43 @@ void fn_80431A70(void *state, unsigned int mask, float *position)
     p[0x18] = 1;
 }
 
+void fn_80431AA0(unsigned char* self)
+{
+    unsigned int i;
+    for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
+        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
+        (*(void (**)(void))(*(void***)obj)[4])();
+    }
+}
+
 extern int fn_803F5980(void);
 extern void fn_803F5990(void);
 void fn_80431B08(void)
 {
 }
 
+void fn_80431B0C(unsigned char* self)
+{
+    unsigned int i;
+    for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
+        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
+        (*(void (**)(void))(*(void***)obj)[6])();
+    }
+}
+
 extern void fn_803ECF20(void);
 extern unsigned char lbl_804C90A0[];
 void fn_80431B74(void)
 {
+}
+
+void fn_80431B78(unsigned char* self, void* arg)
+{
+    unsigned int i;
+    for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
+        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
+        (*(void (**)(void*, void*))(*(void***)obj)[0x14])(obj, arg);
+    }
 }
 
 void fn_80431BF0(unsigned char* p, unsigned char v) {
@@ -9107,6 +9193,7 @@ void fn_804320AC(int **o, unsigned char *a)
     vt[0x18](o, *(unsigned char **)(a + 0x10) + 0x10);
 }
 
+#pragma frame_pointer off
 unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 {
     unsigned int i;
@@ -9117,7 +9204,6 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
     }
     return 0;
 }
-
 int fn_80432454(char* p) {
     return *(int*)(p + 0x24);
 }
@@ -9234,6 +9320,26 @@ void fn_80432E4C(void) {}
 void fn_80432E50(void* p, float f)
 {
     *(float*)((char*)p + 4) = f;
+}
+
+void fn_804341B8(void *, int, int);
+void fn_8043284C(void);
+void fn_80432960(void);
+extern const float lbl_804959D8;
+void fn_80433AFC(int, int, int, int);
+long long OSGetTime(void);
+void fn_80432E58(unsigned char *self, int value)
+{
+    if (self[0x41] == 0) {
+        fn_80433AFC(*(int *)(self + 0x20), *(int *)self, value,
+            (signed char)(int)(lbl_804959D8 * *(float *)(self + 4)));
+        if (fn_8041A8DC(*(int *)self) != 0) {
+            if (self[0x42] == 0)
+                *(long long *)(self + 0x30) = OSGetTime();
+            self[0x42] = 1;
+            self[0x43] = 0;
+        }
+    }
 }
 
 void fn_80432F54(unsigned char* p)
