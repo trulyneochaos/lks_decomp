@@ -4275,10 +4275,10 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
 int fn_803F137C(unsigned char* obj, unsigned int id)
 {
     extern unsigned char* lbl_80557408;
-    unsigned char count = lbl_80557408[0];
+    unsigned char* base = lbl_80557408;
     unsigned char i;
     unsigned int key = (id >> 2) & 0x3f;
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < base[0]; i++) {
         if (key == *(unsigned char*)(*(unsigned char**)(lbl_80557408 + 4) + i * 2)) {
             obj[0x15] = *(unsigned char*)(*(unsigned char**)(lbl_80557408 + 4) + i * 2 + 1);
             return 1;
@@ -5958,6 +5958,19 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
     return 1;
 }
 
+void fn_803FF98C(void *buffer, int value)
+{
+    unsigned char *p = buffer;
+    *(unsigned short *)(p + 2) = 5;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0x18;
+    p[9] = 0xc;
+    p[10] = 2;
+    p[11] = value;
+    p[12] = value >> 8;
+    fn_803FBEB8();
+}
+
 void fn_803FF9F4(unsigned char *p, unsigned int value, unsigned int second)
 {
     *(unsigned short *)(p + 2) = 7;
@@ -6137,21 +6150,21 @@ void fn_803FFE68(unsigned char *p)
     fn_803FBEB8();
 }
 
-#pragma schedule on
+#pragma optimize_for_size on
 int fn_803FFE90(void)
 {
-    short *p = fn_803E85A8(2);
+    unsigned char *p = fn_803E85A8(2);
     if (p == 0)
         return 0;
-    p[1] = 3;
-    p[2] = 0;
-    ((unsigned char *)p)[8] = 9;
-    ((unsigned char *)p)[9] = 0x10;
-    ((unsigned char *)p)[10] = 0;
+    *(unsigned short *)(p + 2) = 3;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 9;
+    p[9] = 0x10;
+    p[10] = 0;
     fn_803FBEB8();
     return 1;
 }
-#pragma schedule reset
+#pragma optimize_for_size reset
 int fn_803FFEF0(unsigned short a)
 {
     unsigned char *p = fn_803E85A8(2);
@@ -6306,6 +6319,24 @@ void fn_80403888(void)
 {
     fn_80403A50(0x11);
     fn_80403A50(0x13);
+}
+
+extern unsigned char lbl_804CC054[], lbl_804CC078[];
+extern void *fn_804091C8(int, void *);
+extern void fn_80404480(void *, int, void *);
+int fn_8040402C(void *arg)
+{
+    void *entry;
+    if (lbl_80547D20[0] >= 3)
+        ((void (*)(int, void *, void *))fn_803EAFAC)(0x80002, lbl_804CC054, arg);
+    entry = fn_804091C8(0, arg);
+    if (entry == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, void *, void *))fn_803EAFAC)(0x80001, lbl_804CC078, arg);
+        return 0;
+    }
+    fn_80404480(entry, 0x1a, 0);
+    return 1;
 }
 
 unsigned char fn_80404460(unsigned int v) {
