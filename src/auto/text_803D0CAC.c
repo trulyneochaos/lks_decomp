@@ -8202,7 +8202,7 @@ extern unsigned char lbl_805583D2;
 void fn_8041BF70(unsigned int value)
 {
     int enabled = OSDisableInterrupts();
-    unsigned char level = value;
+    unsigned int level = value;
     if (value == 0) level = 0;
     if (value >= 0x7f) level = 0x7f;
     lbl_805583D2 = level;
