@@ -4170,6 +4170,10 @@ void fn_80431B74(void)
 {
 }
 
+void fn_80431BF0(unsigned char* p, unsigned char v) {
+    p[0x24] = v;
+}
+
 int fn_80432454(char* p) {
     return *(int*)(p + 0x24);
 }
