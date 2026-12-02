@@ -7497,8 +7497,9 @@ void fn_8040E98C(unsigned char *p, int flag, unsigned char *packet)
     unsigned short *len = (unsigned short *)(packet + 2);
     unsigned short *offset = (unsigned short *)(packet + 4);
     unsigned char *header;
+    unsigned int command;
     if (*offset < 0x10) {
-        unsigned char *src = packet + *offset + *len + 7;
+        unsigned char *src = *len + (packet + *offset) + 7;
         unsigned short i;
         unsigned char *dst = packet + *len + 0x17;
         for (i = 0; i < *len;) {
@@ -7510,9 +7511,10 @@ void fn_8040E98C(unsigned char *p, int flag, unsigned char *packet)
         }
         *offset = 0x10;
     }
+    command = (((-flag | flag) >> 31) & 2) | 0x21;
     *offset -= 2;
     header = packet + *offset;
-    header[8] = (((-flag | flag) >> 31) & 2) | 0x21;
+    header[8] = command;
     header[9] = (*len << 1) | 1;
     *len += 2;
     fn_8040E318(p, 0, packet);
@@ -8253,6 +8255,13 @@ void fn_804232EC(void)
 
 void fn_80424398(const char *fmt, ...)
 {
+}
+
+void fn_80424438(int a)
+{
+    extern char lbl_804D09D4[];
+    fn_8042939C(lbl_804D09D4);
+    (*(void (**)(int))(lbl_80550740 + 0x6f8))(a);
 }
 
 void fn_80424558(int a)
