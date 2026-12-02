@@ -15,7 +15,7 @@ void fn_803EBAE0(void);
 void fn_803F537C(int, int, int);
 void fn_803F57F8(int, int, int);
 void fn_803EE6E4(void);
-short fn_803F23BC(void);
+unsigned short fn_803F23BC(void);
 void fn_803EDAA4(void);
 void fn_803F2F18(void*);
 void fn_803EBF34(void);
@@ -3228,16 +3228,17 @@ void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
     dst[5] = src[5];
 }
 
+#pragma global_optimizer off
 int fn_803EB618(unsigned char* a, unsigned char* b)
 {
     unsigned char* c;
     unsigned char* d;
     if (a[0] != b[0])
         return -1;
-    c = a + 2;
-    d = b + 2;
     if (a[1] != b[1])
         return -1;
+    c = a + 2;
+    d = b + 2;
     if (c[0] != d[0])
         return -1;
     if (c[1] != d[1])
@@ -3248,7 +3249,7 @@ int fn_803EB618(unsigned char* a, unsigned char* b)
         return -1;
     return 0;
 }
-
+#pragma global_optimizer reset
 void fn_803EB6B8(unsigned int v)
 {
     *(unsigned int*)(lbl_805447B8 + 0x80) = v;
@@ -3422,9 +3423,10 @@ void fn_803EC0B0(unsigned char* p)
 
 void fn_803EC220(unsigned char* p)
 {
+    int* g = (int*)lbl_80544878;
     fn_803F6060(0);
-    *(int*)lbl_80544878 = *(int*)(p + 0x18);
-    *(int*)(lbl_80544878 + 8) = *(int*)(p + 0x14);
+    g[0] = *(int*)(p + 0x18);
+    g[2] = *(int*)(p + 0x14);
     fn_803F5A98(p + 8, fn_803ED048, fn_803ED0D8);
 }
 
