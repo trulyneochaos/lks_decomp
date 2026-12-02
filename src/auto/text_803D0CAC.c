@@ -3815,6 +3815,15 @@ void fn_803EE320(unsigned char* a, int b, unsigned int c, void* d)
     }
 }
 
+void fn_803EE4E4(void)
+{
+    unsigned short* p = (unsigned short*)fn_803E8408(8);
+    if (p != 0) {
+        *p = 0x10c;
+        fn_803EBA90(p);
+    }
+}
+
 void fn_803F5378(void)
 {
 }
