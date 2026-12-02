@@ -3,6 +3,11 @@
 extern float lbl_804959D4;
 extern unsigned char lbl_804CA4BC[];
 extern unsigned char lbl_80544730[];
+extern void fn_803F9A9C(void*, void*);
+extern void fn_803F7EB0(void*, void*);
+extern void fn_803FDA28(int);
+extern void fn_803FDA34(void);
+extern void fn_803FCD14(void);
 extern void fn_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char lbl_80544C58[];
