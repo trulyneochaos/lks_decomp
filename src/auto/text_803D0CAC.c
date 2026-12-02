@@ -5941,6 +5941,13 @@ void fn_8042939C(const char *fmt, ...)
 {
 }
 
+extern unsigned char lbl_805526E8[];
+extern void fn_804293FC(int, void*, int);
+void fn_804293EC(int a)
+{
+    fn_804293FC(a, lbl_805526E8, 0);
+}
+
 void fn_8042960C(int i, float a, float b) {
     unsigned char *p = lbl_80552988 + i * 0x538;
     *(float *)(p + 0x84) = a;
