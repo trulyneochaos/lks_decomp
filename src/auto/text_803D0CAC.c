@@ -212,6 +212,7 @@ extern void fn_80407BEC(void *);
 extern int fn_80409864(int);
 extern void fn_8040967C(void);
 extern int fn_80405D9C(unsigned short, int);
+extern void fn_8040F9BC(unsigned char *, int);
 extern void* memcpy(void*, const void*, unsigned long);
 extern void* memset(void*, int, unsigned long);
 extern void* fn_803FB8CC(void*);
@@ -7271,17 +7272,18 @@ void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
     fn_8040F9BC(p, 0x3c);
 }
 
+#pragma global_optimizer off
 void fn_8040DEA4(unsigned char *p, unsigned int index, int enabled)
 {
     unsigned char *entry = fn_8040B080(p, index);
     if (!(entry[2] == 2 && entry[0x68] == 4))
         return;
-    *(volatile unsigned char *)(entry + 0x5e) = enabled == 0;
+    entry[0x5e] = enabled == 0;
     entry[0x69] |= 8;
     fn_8040E6A0(p, index, 1, entry + 0x5a);
     fn_8040F9BC(entry, 0x3c);
 }
-
+#pragma global_optimizer reset
 void fn_8040DF48(unsigned char *p, unsigned int index, unsigned int arg)
 {
     unsigned char *entry = fn_8040B080(p, index);
@@ -7302,6 +7304,27 @@ void fn_8040DFE0(unsigned char *p, unsigned int index)
 void fn_8040E00C(unsigned char *p, unsigned int index, int event)
 {
     fn_8040C978((int)fn_8040B080(p, index), 0xe, event);
+}
+
+void fn_8040E044(unsigned char *entry, unsigned char channel)
+{
+    extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
+    unsigned char *p, *frame;
+    unsigned int direction = 1;
+    if (entry[0x6d] == 0)
+        direction = 0;
+    direction = (direction & 0x7f) << 1;
+    p = fn_803E85A8(2);
+    if (p == 0)
+        return;
+    *(unsigned short *)(p + 4) = 9;
+    frame = p + 0x11;
+    frame[0] = direction | 1 | (channel << 2);
+    frame[1] = 0x3f;
+    frame[2] = 1;
+    frame[3] = fn_8040F68C(3, frame);
+    *(unsigned short *)(p + 2) = 4;
+    fn_8040FE08(entry, (int)p);
 }
 
 void fn_8040E598(unsigned char *self, int flag)
