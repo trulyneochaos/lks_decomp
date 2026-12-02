@@ -3401,12 +3401,14 @@ void fn_803EBB50(void* p, int a, unsigned char b)
 extern void* fn_803E8690();
 extern void* fn_803E8408(int n);
 extern void fn_803CE4F0(void*, const void*, int);
+#pragma dont_inline on
 void fn_803EBD30(void** p) {
     if (*p != 0) {
         fn_803E8690(*p);
         *p = 0;
     }
 }
+#pragma dont_inline reset
 
 void fn_803EBE84(void)
 {
@@ -3919,14 +3921,14 @@ void fn_803EE4E4(void)
 
 int fn_803EE51C(unsigned short* p)
 {
-    int i = 0;
-    do {
-        unsigned char idx = (lbl_804955C4 + i)[(*p & 0xff) * 3];
+    int i;
+    for (i = 0; i < 2; i++) {
+        unsigned char* row = lbl_804955C4 + i;
+        unsigned char idx = row[(*p & 0xff) * 3];
         if (idx == 0xd)
             break;
         lbl_80495590[idx](p);
-        i++;
-    } while (i < 2);
+    }
     return 1;
 }
 
@@ -4033,6 +4035,18 @@ void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned c
         p[0x13] = d;
         memcpy(p + 0x14, e, 8);
         fn_803EB5E4(p + 8, a);
+        fn_803EBA90(p);
+    }
+}
+
+void fn_803F0AF0(unsigned short a)
+{
+    unsigned char* p = (unsigned char*)fn_803E8408(0x1c);
+    if (p != 0) {
+        memset(p, 0, 0x1c);
+        *(unsigned short*)p = 0x170a;
+        *(unsigned short*)(p + 0x10) = 0xc;
+        *(unsigned short*)(p + 6) = a;
         fn_803EBA90(p);
     }
 }
