@@ -24,7 +24,14 @@ extern "C" void *fn_802CCD2C(void *self)
     void *heap = *(void **)((char *)self + 0x1c);
     if (!heap)
         return 0;
-    object = new (heap) ListEntry;
+    object = fn_800733DC(0x10, heap);
+    if (object) {
+        try {
+            object = (ListEntry *)object;
+        } catch (...) {
+        }
+        fn_802CCBBC(object);
+    }
     if (!object)
         return 0;
     fn_8010C778(self, object);
