@@ -15,6 +15,15 @@ extern void fn_8040A01C(unsigned char *, unsigned int, int, int);
 extern const char *lbl_804D2268[];
 #define lbl_804D2268 (lbl_804D2268[0])
 extern unsigned char *fn_80434D60(void);
+extern void fn_804361B0(void *, void *);
+extern int fn_8043C6CC(void *);
+extern void fn_80415FD0(int, int, int, int, int, unsigned long, void *, int, int, int);
+extern void OSRegisterShutdownFunction(void *);
+extern int fn_8042622C(void);
+extern void fn_804184D8(void);
+extern unsigned char lbl_805583A8;
+extern int lbl_805583B8, lbl_805583C0, lbl_8055748C, lbl_805583BC;
+extern unsigned char lbl_804CEDC8[];
 extern void fn_804357A8(void);
 extern const char lbl_804CD2E8[];
 extern const char lbl_804CD48C[];
