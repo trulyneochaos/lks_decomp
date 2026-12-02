@@ -7671,12 +7671,13 @@ int fn_804101E4(int a, int b, int c)
 int fn_80410240(int a, int b, int c)
 {
     unsigned char *v = (unsigned char *)fn_80413490(a, b, c);
+    unsigned char flag = 1;
     if (v == 0)
         return 0;
     v[0x474] = 0;
     *(int *)(v + 0x410) = b;
     *(int *)(v + 0x414) = c;
-    v[0x475] = 1;
+    v[0x475] = flag;
     return 1;
 }
 
@@ -8479,6 +8480,29 @@ int fn_8042686C(void)
     return result;
 }
 
+int fn_8042690C(void)
+{
+    extern unsigned char lbl_80550740[];
+    extern const char lbl_804D0D88[];
+    extern void fn_8042939C(const char *, ...);
+    unsigned char *p;
+    int result, level;
+    fn_8042939C(lbl_804D0D88);
+    p = lbl_80550740;
+    result = 0;
+    level = OSDisableInterrupts();
+    if (p[0x708] == 3) {
+        if ((signed char)p[0x6e8]) {
+            if (p[0xc] == 3)
+                fn_803EE2E8();
+            p[0x6e8] = 0;
+        }
+        result = 1;
+    }
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 void *fn_80426A90(void *callback)
 {
     extern unsigned char lbl_80550740[];
@@ -8533,6 +8557,18 @@ void fn_804287E0(unsigned int status)
     fn_8042939C(lbl_804D14A8);
     if (status == 2)
         OSReport(lbl_804D14C4);
+}
+
+unsigned int fn_80428C58(unsigned int index)
+{
+    int level = OSDisableInterrupts();
+    unsigned int value;
+    if (index < 16)
+        value = lbl_80551460[(unsigned char)index];
+    else
+        value = 0;
+    OSRestoreInterrupts(level);
+    return value;
 }
 
 int fn_80428CAC(signed char chan) {
