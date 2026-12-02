@@ -4382,17 +4382,17 @@ void fn_803F3960(void)
     cb = *(void (**)(void *))(lbl_80544C58 + 0x5a8);
     if (cb != 0) {
         *(void (**)(void *))(lbl_80544C58 + 0x5a8) = 0;
-        cb(0);
+        if (cb != 0) cb(0);
     }
     cb = *(void (**)(void *))(lbl_80544C58 + 0x5c4);
     if (cb != 0) {
         *(void (**)(void *))(lbl_80544C58 + 0x5c4) = 0;
-        cb(buf);
+        if (cb != 0) cb(buf);
     }
     cb = *(void (**)(void *))(lbl_80544C58 + 0x5e0);
     if (cb != 0) {
         *(void (**)(void *))(lbl_80544C58 + 0x5e0) = 0;
-        cb(buf);
+        if (cb != 0) cb(buf);
     }
 }
 
