@@ -5791,10 +5791,10 @@ void fn_8040D91C(int a, void* b)
     fn_803E8690(b);
 }
 
-void fn_8040DDE0(char *self, int a, int b, int c, int d)
+void fn_8040DDE0(char *self, int a, int b, int c)
 {
-    if (*(unsigned char *)(self + 0x6c) != 5) return;
-    fn_8040E870(self, a, 0, b, c, d);
+    if ((unsigned char)self[0x6c] == 5)
+        fn_8040E870(self, a, 0, b, c);
 }
 
 int fn_80415720(void)
