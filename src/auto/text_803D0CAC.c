@@ -5078,10 +5078,8 @@ void fn_803F782C(int a)
             unsigned char idx = b[0x565];
             if (idx != 0x80) {
                 unsigned char* e = b + idx * 8;
-                if ((e[0x558] & 2) != 0) {
-                    void (*f)(void*, int, int, int) = *(void (**)(void*, int, int, int))(e + 0x554);
-                    f(b + b[0x564] * 0x11c + 0x3c, c, 0, a);
-                }
+                if ((e[0x558] & 2) != 0)
+                    (*(void (**)(void*, int, int, int))(e + 0x554))(b + b[0x564] * 0x11c + 0x3c, c, 0, a);
             }
         }
         lbl_80544C58[0x564] = 4;
@@ -5832,6 +5830,12 @@ void fn_80432E4C(void) {}
 void fn_80432E50(void* p, float f)
 {
     *(float*)((char*)p + 4) = f;
+}
+
+void fn_80432F54(unsigned char* p)
+{
+    p[0x42] = 0;
+    p[0x43] = 0;
 }
 
 extern void fn_80433BE0(void *self, int index);
