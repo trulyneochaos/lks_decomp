@@ -4947,6 +4947,40 @@ void fn_803F6DD4(void) {
     fn_803F9CD8(0, 0, 0x1f);
 }
 
+void fn_803F6E14(void)
+{
+    memset(lbl_80544C58, 0, 0x27c4);
+    lbl_80544C58[0x27c0] = 0;
+    fn_803F62C8();
+    fn_803F14B0();
+    fn_803F9BC8(2);
+    fn_803F7B04();
+    fn_803F38C0();
+}
+
+void fn_803F6E70(int flags, void *idxp, void *cbp) {
+    unsigned char *idx = idxp;
+    int i;
+    unsigned char *p;
+    if (flags & 4) {
+        if (*idx >= 2) return;
+        lbl_80544C58[*idx * 8 + 0x558] = 0;
+        return;
+    }
+    p = lbl_80544C58;
+    for (i = 0; i < 2; i++, p += 8) {
+        if (p[0x558] == 0) {
+            if (flags & 2) {
+                if (cbp == 0) return;
+                *(void**)(lbl_80544C58 + i * 8 + 0x554) = cbp;
+            }
+            lbl_80544C58[i * 8 + 0x558] = flags;
+            *idx = i;
+            return;
+        }
+    }
+}
+
 int fn_803F70FC(void *key, unsigned char *out) {
     unsigned char i;
     unsigned char *p = lbl_80544C58 + 0x34;
