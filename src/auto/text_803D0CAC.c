@@ -9860,6 +9860,7 @@ void fn_8043CDE4(unsigned char* p)
 }
 
 #pragma global_optimizer reset
+#pragma global_optimizer reset
 int *fn_8043CE1C(int *self, int flag) {
     if (self != 0) {
         self[0] = (int)lbl_804D2F50;
