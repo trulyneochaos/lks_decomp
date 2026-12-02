@@ -4087,16 +4087,16 @@ void fn_803F00E4(int a) {
 }
 
 void fn_803F07E0(unsigned char a, int b) {
-    Msg34* p;
+    unsigned char* p;
     fn_803E9A00();
     fn_803EBA7C(0x17, (int)&lbl_8055F728);
     fn_803E9A04();
     p = fn_803E8408(0x34);
     if (p != 0) {
         memset(p, 0, 0x34);
-        p->id = 0x170c;
-        p->f30 = b;
-        p->b8 = a;
+        *(short*)p = 0x170c;
+        *(int*)(p + 0x30) = b;
+        p[8] = a;
         fn_803EBA90(p);
     }
 }
@@ -4234,7 +4234,7 @@ done:
 void fn_803F1928(void)
 {
     S80544C58Entry *e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
-    int i;
+    unsigned int i;
     for (i = 0; i < 4; i++, e++) {
         if (e->enabled) {
             fn_80405D9C(e->id, 3);
