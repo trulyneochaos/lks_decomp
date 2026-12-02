@@ -6910,6 +6910,12 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
     p[0x463] = c;
 }
 
+extern void fn_8043D79C(void*, void*, int, int, int);
+void fn_8043D9BC(unsigned char* self, int a, int b, int c)
+{
+    fn_8043D79C(self + 4, self + 0x30, a, b, c);
+}
+
 extern void* fn_80442E8C(void*);
 extern char lbl_804D3050[];
 void* fn_8043DA4C(void** p)
