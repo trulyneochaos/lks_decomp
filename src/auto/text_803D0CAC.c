@@ -3717,6 +3717,9 @@ void fn_80432E3C(void *self)
     fn_80433A70(*(void **)((char *)self + 0x20), *(int *)self);
 }
 
+extern void fn_803CE4F0(void*, const void*, int);
+void fn_80432E4C(void) {}
+
 extern void fn_80433BE0(void *self, int index);
 void fn_8043319C(void *self)
 {
