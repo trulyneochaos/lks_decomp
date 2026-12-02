@@ -6526,11 +6526,11 @@ void fn_8040799C(void *message)
 
 char *fn_80407CEC(void *key)
 {
-    char *p = (char *)lbl_80547D20 + 8;
     int i;
-    for (i = 0; i < 4; i++, p += 0x5c) {
+    unsigned char *p;
+    for (i = 0, p = lbl_80547D20 + 8; i < 4; i++, p += 0x5c) {
         if (p[0] && fn_803CA3CC(p + 0x2a, key, 6) == 0)
-            return p;
+            return (char *)p;
     }
     return 0;
 }
