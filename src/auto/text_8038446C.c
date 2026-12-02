@@ -4,7 +4,7 @@
 #pragma cplusplus on
 class Obj8038446C {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v0();
     virtual void v3(void *, void *);
     virtual Obj8038446C *v4();
 };
