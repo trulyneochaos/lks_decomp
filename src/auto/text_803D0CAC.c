@@ -6519,6 +6519,12 @@ void fn_804332C8(int i, int status)
     lbl_80553FF8[i] = 1;
 }
 
+int fn_804332EC(int* p)
+{
+    if (*p >= 4) return 0;
+    return lbl_80553FF8[*p];
+}
+
 void fn_80433310(int* p)
 {
     int i = *p;
