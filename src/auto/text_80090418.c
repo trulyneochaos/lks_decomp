@@ -3,7 +3,7 @@
 
 #pragma cplusplus on
 
-extern void *fn_8008FB58(void *, int);
+extern "C" void *fn_8008FB58(void *, int);
 
 class CA80090418 {
 public:
