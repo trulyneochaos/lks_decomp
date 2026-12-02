@@ -6846,6 +6846,17 @@ void fn_80409610(void)
     }
 }
 
+int fn_80409864(int id)
+{
+    unsigned char *p = lbl_80547D20 + 8;
+    int i;
+    for (i = 0; i < 4; i++, p += 0x5c) {
+        if (p[0] && *(int *)(p + 4) == id)
+            return (int)p;
+    }
+    return 0;
+}
+
 void fn_8040A7D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
@@ -7436,8 +7447,10 @@ void fn_804331AC(void)
 void fn_80433214(unsigned char *p)
 {
     int index = *(int *)p;
-    if (index < 4 && p[0x1c] != 0) {
-        p[0x1c] = 0;
+    if (index >= 4)
+        return;
+    if (p[0x1c] != 0) {
+        *(volatile unsigned char *)(p + 0x1c) = 0;
         fn_80419F5C(index, 0);
     }
 }
