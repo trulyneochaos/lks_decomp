@@ -9832,6 +9832,18 @@ void fn_8043D9BC(unsigned char* self, int a, int b, int c)
     fn_8043D79C(self + 4, self + 0x30, a, b, c);
 }
 
+extern int strcmp(const char *, const char *);
+int fn_8043D9DC(char *self, char *name)
+{
+    int *node = *(int **)(self + 0x28);
+    int *end = (int *)(self + 0x28);
+    for (; node != end; node = (int *)*node) {
+        if (strcmp(name, (char *)(node + 2)) == 0)
+            return node[0x22];
+    }
+    return 0;
+}
+
 extern void* fn_80442E8C(void*);
 extern char lbl_804D3050[];
 void* fn_8043DA4C(void** p)
