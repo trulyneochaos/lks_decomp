@@ -1,5 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern float lbl_804959D4;
+extern unsigned char lbl_804CA4BC[];
 extern unsigned char lbl_80544730[];
 extern void fn_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
@@ -5019,6 +5021,42 @@ int fn_803F88B4(void* mac)
             return 1;
     }
     return 0;
+}
+
+extern unsigned char lbl_804CA940[];
+extern void fn_803FF508(int);
+extern void fn_803FFA7C(int);
+extern void fn_803FFAF0(int);
+int fn_803F8A04(unsigned int id) {
+    int i;
+    unsigned char *p = lbl_80544C58;
+    for (i = 0; i < 2; i++, p += 4) {
+        if (*(unsigned int *)(p + 0x192c) == id) {
+            *(unsigned int *)(lbl_80544C58 + i * 4 + 0x192c) = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void fn_803F9C24(unsigned int id)
+{
+    unsigned char* p = fn_803F36A0((void*)id);
+    if (p != 0) {
+        void (*cb)(unsigned int, unsigned char*, unsigned char*) = *(void (**)(unsigned int, unsigned char*, unsigned char*))(lbl_80544C58 + 0x1920);
+        if (cb != 0)
+            cb(id, p + 0x22, p + 0x35);
+        if (p[0x7f] == 4 || p[0x7f] == 1) {
+            unsigned char* q;
+            p[0x7f] = 0;
+            if (p[0x80] != 0) {
+                q = *(unsigned char**)p;
+                if (q != 0 && *(unsigned int*)q == 3)
+                    *(int*)(q + 4) = 0;
+            }
+            *(int*)(p + 4) = 0;
+        }
+    }
 }
 
 extern void fn_803FD850(int, int);
