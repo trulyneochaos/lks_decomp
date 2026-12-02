@@ -8,6 +8,12 @@ extern unsigned char lbl_805447B8[];
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
+extern unsigned char lbl_80544A28[];
+extern unsigned char lbl_804C9354[];
+extern unsigned char fn_804010CC(void);
+extern unsigned char fn_804015AC(void);
+extern void fn_803F0BB0(void* a, int b, void* c);
+extern void fn_803EF4E8(void* a, void* b);
 typedef struct S805448F4 {
     unsigned char pad[0x72];
     unsigned char b72;
