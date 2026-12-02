@@ -19,6 +19,7 @@ extern void fn_80429338(int, void*, int, int, int, int);
 extern char lbl_8055F728;
 extern void fn_803F9BC8(int);
 extern void fn_803F7B04(void);
+extern unsigned int lbl_80495750[];
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
@@ -5139,9 +5140,9 @@ extern void fn_803FF508(int);
 extern void fn_803FFA7C(int);
 extern void fn_803FFAF0(int);
 int fn_803F8A04(unsigned int id) {
-    int i;
     unsigned char *p = lbl_80544C58;
-    for (i = 0; i < 2; i++, p += 4) {
+    int i;
+    for (i = 0; i < 2; p += 4, i++) {
         if (*(unsigned int *)(p + 0x192c) == id) {
             *(unsigned int *)(lbl_80544C58 + i * 4 + 0x192c) = 0;
             return 1;
