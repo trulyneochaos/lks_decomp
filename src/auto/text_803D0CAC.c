@@ -2857,6 +2857,7 @@ unsigned int fn_803E9428(void)
     return *(unsigned int*)(lbl_805183A0 + 0x30000 - 0x77d8);
 }
 
+#pragma global_optimizer off
 void fn_803E958C(int type)
 {
     int t = fn_803E9AB0();
@@ -2870,11 +2871,9 @@ void fn_803E958C(int type)
         *(int*)(lbl_805183A0 + 0x30000 - 0x7740 + ((unsigned char)t) * 4) = 0;
         *(int*)(lbl_805183A0 + 0x30000 - 0x7760 + ((unsigned char)t) * 4) = 0;
         break;
-    default:
-        break;
     }
 }
-
+#pragma global_optimizer reset
 void fn_803E9614(unsigned int *p)
 {
     p[0] = 0;
@@ -3388,6 +3387,16 @@ void fn_803EC040(unsigned char* p)
     fn_803F8FD0(p + 8, p[0xe], p + 0xf, buf);
 }
 
+void fn_803EC0B0(unsigned char* p)
+{
+    unsigned char buf[8];
+    void* s = fn_803FB8CC(p + 8);
+    if (s) memcpy(buf, s, 8);
+    else memset(buf, 0, 8);
+    if (p[0xe]) fn_803F8D30(p + 8, 0, p[0xf], p + 0x10, buf);
+    else fn_803F8D30(p + 8, 0xb, 0, 0, buf);
+}
+
 void fn_803ECA74(void)
 {
     (*(void (**)(int, void*))lbl_80544878)(3, 0);
@@ -3448,6 +3457,19 @@ void fn_803ED000(short a) {
     if (p != 0) {
         p[0] = 0x206;
         p[4] = a;
+        fn_803EBA90(p);
+    }
+}
+
+extern void fn_803CE4F0(void*, const void*, int);
+void fn_803ED1F0(unsigned char* a) {
+    short* p;
+    fn_803EBACC((int)(lbl_80544878 + 0x58));
+    p = fn_803E8408(0x110);
+    if (p != 0) {
+        fn_803EB5E4((unsigned char*)(p + 4), lbl_80544878 + 0x1a);
+        fn_803CE4F0(p + 7, a + 4, 0x20);
+        *p = 0x204;
         fn_803EBA90(p);
     }
 }
