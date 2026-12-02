@@ -5488,25 +5488,25 @@ int fn_803FDE0C(unsigned int param_1)
 
 int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
 {
+    short *p = (short *)fn_803E85A8(2);
     unsigned char a, b, c;
-    unsigned char *p = fn_803E85A8(2);
 
     if (p == 0) {
         return 0;
     }
-    *(unsigned short *)(p + 2) = 8;
-    *(unsigned short *)(p + 4) = 0;
+    p[1] = 8;
+    p[2] = 0;
     a = param_1[2];
-    p[8] = 1;
+    ((unsigned char *)p)[8] = 1;
     b = param_1[1];
-    p[9] = 4;
+    ((unsigned char *)p)[9] = 4;
     c = param_1[0];
-    p[10] = 5;
-    p[0xb] = a;
-    p[0xc] = b;
-    p[0xd] = c;
-    p[0xe] = param_2;
-    p[0xf] = param_3;
+    ((unsigned char *)p)[10] = 5;
+    ((unsigned char *)p)[0xb] = a;
+    ((unsigned char *)p)[0xc] = b;
+    ((unsigned char *)p)[0xd] = c;
+    ((unsigned char *)p)[0xe] = param_2;
+    ((unsigned char *)p)[0xf] = param_3;
     fn_803FBEB8();
     return 1;
 }
@@ -5971,6 +5971,18 @@ void fn_803FF98C(void *buffer, int value)
     fn_803FBEB8();
 }
 
+void fn_803FF9C4(void *buffer, int value)
+{
+    unsigned char *p = buffer;
+    *(unsigned short *)(p + 2) = 4;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0x1a;
+    p[9] = 0xc;
+    p[10] = 1;
+    p[11] = value;
+    fn_803FBEB8();
+}
+
 void fn_803FF9F4(unsigned char *p, unsigned int value, unsigned int second)
 {
     *(unsigned short *)(p + 2) = 7;
@@ -6122,18 +6134,13 @@ int fn_803FFDAC(void)
 int fn_803FFE0C(void)
 {
     short *p = fn_803E85A8(2);
-    int length, offset, opcode, group;
     if (p == 0)
         return 0;
-    length = 3;
-    offset = 0;
-    p[1] = length;
-    opcode = 3;
-    group = 0x10;
-    p[2] = offset;
-    ((unsigned char *)p)[8] = opcode;
-    ((unsigned char *)p)[9] = group;
-    ((unsigned char *)p)[10] = offset;
+    p[1] = (unsigned short)3;
+    p[2] = 0;
+    ((unsigned char *)p)[8] = 3;
+    ((unsigned char *)p)[9] = 0x10;
+    ((unsigned char *)p)[10] = 0;
     fn_803FBEB8();
     return 1;
 }
@@ -6310,6 +6317,24 @@ int fn_80401408(unsigned int id)
     if (base[0xa]) return 10;
     base[0xc] = 1;
     return fn_8040378C(id);
+}
+
+extern unsigned char fn_804019CC(unsigned int);
+unsigned char fn_804015AC(unsigned int id)
+{
+    unsigned char *base = lbl_80547918;
+    unsigned char *entry;
+    unsigned int offset;
+    if (!base[0x400]) return 1;
+    if (id > 16) return 5;
+    offset = id * 0x34;
+    entry = base + offset;
+    if (!base[offset]) return 5;
+    entry[0xc] = 1;
+    fn_803EB5D0((int)(entry + 0x1c));
+    if (entry[0xa] != 1) return 4;
+    entry[0xc] = 1;
+    return fn_804019CC(id);
 }
 
 #pragma scheduling reset
