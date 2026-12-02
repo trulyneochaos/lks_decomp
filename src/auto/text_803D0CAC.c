@@ -3614,25 +3614,25 @@ void fn_803ED124(int a, int b, void* c) {
 #pragma optimize_for_size off
 #pragma dont_inline on
 void fn_803ED164(unsigned char* a) {
-    short* p;
+    void* p;
     fn_803EBACC((int)(lbl_80544878 + 0x58));
     p = fn_803E8408(0x110);
     if (p != 0) {
-        fn_803EB5E4((unsigned char*)(p + 4), *(unsigned char**)(lbl_80544878 + 4) + 2);
-        fn_803CE4F0(p + 7, a + 4, 0x20);
-        *p = 0x204;
+        fn_803EB5E4((unsigned char*)p + 8, *(unsigned char**)(lbl_80544878 + 4) + 2);
+        fn_803CE4F0((char*)p + 0xe, a + 4, 0x20);
+        *(short*)p = 0x204;
         fn_803EBA90(p);
     }
 }
 extern void fn_803CE4F0(void*, const void*, int);
 void fn_803ED1F0(unsigned char* a) {
-    short* p;
+    void* p;
     fn_803EBACC((int)(lbl_80544878 + 0x58));
     p = fn_803E8408(0x110);
     if (p != 0) {
-        fn_803EB5E4((unsigned char*)(p + 4), lbl_80544878 + 0x1a);
-        fn_803CE4F0(p + 7, a + 4, 0x20);
-        *p = 0x204;
+        fn_803EB5E4((unsigned char*)p + 8, lbl_80544878 + 0x1a);
+        fn_803CE4F0((char*)p + 0xe, a + 4, 0x20);
+        *(short*)p = 0x204;
         fn_803EBA90(p);
     }
 }
@@ -3724,12 +3724,14 @@ void fn_803ED7B4(unsigned char* a, int b, int c, int e, unsigned char d) {
 }
 
 void fn_803EDAC0(unsigned char* self) {
-    unsigned char buf[0x10];
+    unsigned char buf[8];
+    void (*f)(int, void*);
     if (self[0] == 0) {
-        fn_803EB5E4(buf + 8, self + 3);
-        buf[0xe] = 1;
-        buf[0xf] = self[2];
-        (*(void (**)(int, void*))(lbl_805448F4 + 0x50))(7, buf + 8);
+        fn_803EB5E4(buf, self + 3);
+        buf[6] = 1;
+        f = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
+        buf[7] = self[2];
+        f(7, buf);
     }
 }
 
@@ -4037,6 +4039,13 @@ extern void fn_80433BE0(void *self, int index);
 void fn_8043319C(void *self)
 {
     fn_80433BE0(*(void **)((char *)self + 0x20), *(int *)self);
+}
+
+extern int fn_803F3B54(void);
+extern unsigned char lbl_8055F718;
+extern unsigned char lbl_8055F720;
+void fn_80434398(void)
+{
 }
 
 int fn_804346A0(int value)
