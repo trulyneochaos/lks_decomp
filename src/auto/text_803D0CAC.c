@@ -8365,11 +8365,12 @@ int fn_8042532C(void)
 
 extern void fn_804272E0(void *);
 int fn_804253C4(void) {
+    unsigned char state;
     int i;
     unsigned char *entry;
     unsigned char *base = lbl_80550740;
     int enabled = OSDisableInterrupts();
-    unsigned char state = base[0x6e5];
+    state = base[0x6e5];
     OSRestoreInterrupts(enabled);
     if (state) return 3;
     entry = base + 0xe4;
@@ -8573,6 +8574,33 @@ void *fn_80426AEC(void *callback)
 void fn_80426BA0(void)
 {
     fn_80427020();
+}
+
+extern int fn_80434B9C(void*, void*);
+extern const char lbl_804D1074[];
+void* fn_80427514(void)
+{
+    unsigned char* p = lbl_80550740;
+    void* result = 0;
+    void** q;
+    int level;
+    int i;
+    level = OSDisableInterrupts();
+    if (lbl_80550740[0x6e9] == 0) {
+        for (i = 0; i < 10; i++) {
+            if (p[0x13d] == 0) {
+                fn_8042939C(lbl_804D1074, i);
+                result = lbl_80550740 + i * 0x60 + 0xe4;
+                break;
+            }
+            p += 0x60;
+        }
+    } else {
+        q = *(void***)(lbl_80550740 + 0x18);
+        result = *q;
+    }
+    OSRestoreInterrupts(level);
+    return result;
 }
 
 void fn_80427D58(int a)
@@ -9116,6 +9144,20 @@ int fn_8043283C(void)
 
 void fn_80432844(void *self, void *arg) {
     *(void **)((char *)self + 0x24) = arg;
+}
+
+void fn_80432A70(void)
+{
+    extern void fn_80399C38(void);
+    extern unsigned char *lbl_80554180[];
+    extern void fn_8041A920(void *, int, void (*)(void));
+    unsigned char *state;
+    int index;
+    state = lbl_80554180[((int (*)(void))fn_80399C38)()];
+    index = *(int *)state;
+    if (fn_8041A8DC(index))
+        fn_8041A920((void *)index, 3, 0);
+    state[0x41] = 0;
 }
 
 void fn_80432E14(unsigned char* p)
