@@ -3835,12 +3835,12 @@ void fn_803EE20C(unsigned char a, unsigned char b)
 
 void fn_803EE264(void* src, int a, int b)
 {
-    unsigned char* p = (unsigned char*)fn_803E8408(0x1c);
+    unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
-        *(unsigned short*)p = 0x200;
-        memcpy(p + 8, src, 10);
-        *(int*)(p + 0x14) = a;
-        *(int*)(p + 0x18) = b;
+        *p = 0x200;
+        memcpy(p + 4, src, 10);
+        *(int*)(p + 10) = a;
+        *(int*)(p + 12) = b;
         fn_803EBA90(p);
     }
 }
@@ -3946,6 +3946,32 @@ void fn_803EF7E4(unsigned char* self, unsigned short* o) {
     if (fn_804015AC() != 0) {
         (*(void (**)(int, void*))(lbl_80544A28 + 0x224))(3, buf);
     }
+}
+
+void fn_803EF974(unsigned char* self, unsigned short* o) {
+    unsigned char a[8];
+    unsigned char b[16];
+    unsigned int v;
+    if (o != 0) {
+        v = o[3] & 0xff;
+    } else {
+        v = self[0x16];
+    }
+    if (lbl_80558390 >= 4) {
+        ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0x503, lbl_804C9354, v);
+    }
+    if (self[0x15] == 0) {
+        self[0x19] = 1;
+        memset(a, 0, 0x10);
+        fn_803EB5E4(b, self + 8);
+        fn_803EF4E8(self, a);
+    } else {
+        fn_803F0BB0(self, 0x170b, o);
+    }
+}
+
+void fn_803F00E4(int a) {
+    (*(void (**)(int, int))(lbl_80544A28 + 0x224))(10, a);
 }
 
 void fn_803F5378(void)
