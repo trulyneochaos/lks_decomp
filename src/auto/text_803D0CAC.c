@@ -3907,6 +3907,11 @@ void fn_803EE67C(void)
     }
 }
 
+void fn_803EE6E4(void)
+{
+    fn_803F6E70(4, lbl_805448F4 + 0x95, 0);
+}
+
 void fn_803F5378(void)
 {
 }
