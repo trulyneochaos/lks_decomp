@@ -6917,6 +6917,15 @@ void fn_80409B8C(void *self)
     fn_8040DB18(self, 1);
 }
 
+void fn_8040A6CC(unsigned char *self, unsigned int index)
+{
+    unsigned char *entry = fn_8040B080(self, index);
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, const char *))fn_803EAF94)(0x90003, lbl_804CD48C);
+    if (entry)
+        fn_8040AC94(entry, 0x13);
+}
+
 void fn_8040A7D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
