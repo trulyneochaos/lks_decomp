@@ -3597,6 +3597,17 @@ int fn_804315C0(char* p) {
     return *(int*)(p + 0x20);
 }
 
+extern void* fn_803FB8CC(void*);
+extern void fn_803F8FD0(void*, int, void*, void*);
+extern void fn_803F8D30(void*, int, int, void*, void*);
+extern void fn_803F6060(int);
+extern void fn_803F5A98(void*, void*, void*);
+extern void fn_803ED048(void);
+extern void fn_803ED0D8(void);
+void fn_804315D4(void)
+{
+}
+
 void fn_804317F0(void* self, unsigned int v)
 {
     *(unsigned int*)((char*)self + 0x28) = v;
