@@ -4051,6 +4051,17 @@ void fn_803F0AF0(unsigned short a)
     }
 }
 
+unsigned char* fn_803F35E8(unsigned int id)
+{
+    int i;
+    unsigned char* p = lbl_80544C58 + 0x1f30;
+    for (i = 0; i < 16; i++, p += 0x88) {
+        if ((p[0x76] & 0x80) && *(unsigned short*)(p + 0x18) == id)
+            return p;
+    }
+    return 0;
+}
+
 void fn_803F5378(void)
 {
 }
