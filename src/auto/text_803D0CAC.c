@@ -6089,6 +6089,18 @@ void fn_80400404(void *buffer, int value)
     fn_803FBEB8();
 }
 
+void fn_80400434(void *buffer, int value)
+{
+    unsigned char *p = buffer;
+    ((unsigned short *)buffer)[1] = 4;
+    ((unsigned short *)buffer)[2] = 0;
+    p[8] = 0x45;
+    p[9] = 0xc;
+    p[10] = 1;
+    p[11] = value;
+    fn_803FBEB8();
+}
+
 extern void fn_8040BD34(void *, int, unsigned short *);
 extern unsigned char lbl_805477D0[];
 extern void fn_804006B0(void);
