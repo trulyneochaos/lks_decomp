@@ -2947,10 +2947,12 @@ int fn_803E9A0C(unsigned int a, unsigned short b)
     return 0;
 }
 
+#pragma dont_inline on
 int fn_803E9AB0(void)
 {
     return 2;
 }
+#pragma dont_inline reset
 
 void fn_803E9AB8(void)
 {
