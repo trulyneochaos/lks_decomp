@@ -43,7 +43,7 @@ extern unsigned char lbl_80544A28[];
 extern unsigned char lbl_80544C58[];
 extern unsigned char lbl_804C9354[];
 extern unsigned char fn_804010CC(void);
-extern unsigned char fn_804015AC();
+extern unsigned char fn_804015AC(unsigned int);
 extern void fn_803F0BB0(void* a, int b, void* c);
 extern void fn_803EF4E8(void* a, void* b);
 typedef struct S805448F4 {
@@ -6133,15 +6133,14 @@ int fn_803FFDAC(void)
 #pragma optimize_for_size reset
 int fn_803FFE0C(void)
 {
-    short *p = fn_803E85A8(2);
-    unsigned char *bytes = (unsigned char *)p;
+    volatile short *p = fn_803E85A8(2);
     if (p == 0)
         return 0;
     p[1] = 3;
     p[2] = 0;
-    bytes[8] = 3;
-    bytes[9] = 0x10;
-    bytes[10] = 0;
+    ((unsigned char *)p)[8] = 3;
+    ((unsigned char *)p)[9] = 0x10;
+    ((unsigned char *)p)[10] = 0;
     fn_803FBEB8();
     return 1;
 }
@@ -6980,6 +6979,21 @@ void fn_80433310(int* p)
     int i = *p;
     if (i >= 4) return;
     lbl_80553FF8[i] = 0;
+}
+
+extern char lbl_804CCCC4[];
+extern char *fn_80407CEC(void *);
+extern char *fn_80407D74(unsigned short);
+extern void fn_80407BEC(void *);
+extern int fn_80409864(int);
+extern void fn_8040967C(void);
+void fn_80433598(int *p)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        p[i * 26 + 20] = 0;
+        p[i * 26 + 22] = -1;
+    }
 }
 
 int fn_80433B94(unsigned char* base, int i)
