@@ -4578,6 +4578,11 @@ int fn_80432454(char* p) {
     return *(int*)(p + 0x24);
 }
 
+unsigned char fn_804326FC(void* p)
+{
+    return *(unsigned char*)((char*)p + 0xcf) & 1;
+}
+
 int fn_80432708(int* p) {
     return p[3];
 }
