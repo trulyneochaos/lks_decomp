@@ -28,6 +28,7 @@ extern void fn_803F9BC8(int);
 extern void fn_803F7B04(void);
 extern unsigned int lbl_80495750[];
 typedef struct { unsigned int a, b, c, d; } Q4;
+typedef struct { unsigned int x, y; } Q2;
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
@@ -4911,12 +4912,12 @@ int fn_803F5600(int a)
     return 5;
 }
 
-int fn_803F56B0(unsigned int n)
+int fn_803F56B0(int n)
 {
     void* r;
     if (n == 0 || n == 1) {
         if ((lbl_80544C58[0x643] & 0x20) == 0) return 4;
-        if (n != *(unsigned short*)(lbl_80544C58 + 0x16a6)) {
+        if ((unsigned int)n != *(unsigned short*)(lbl_80544C58 + 0x16a6)) {
             if ((unsigned char)fn_803F3B54() == 0) return 6;
             r = fn_803E85A8(2);
             if (r == 0) return 3;
