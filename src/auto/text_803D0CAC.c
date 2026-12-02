@@ -5181,12 +5181,16 @@ int fn_803F88B4(void* mac)
 int fn_803F893C(unsigned int* s)
 {
     unsigned int* d = (unsigned int*)(lbl_80544C58 + 0x190c);
-    d[0] = s[0];
-    d[1] = s[1];
-    d[2] = s[2];
-    d[3] = s[3];
-    d[4] = s[4];
-    d[5] = s[5];
+    unsigned int a, b;
+    a = s[0]; b = s[1];
+    d[0] = a;
+    d[1] = b;
+    a = s[2]; b = s[3];
+    d[2] = a;
+    d[3] = b;
+    a = s[4]; b = s[5];
+    d[4] = a;
+    d[5] = b;
     if (lbl_80544C58[0x27c0] >= 4)
         ((void (*)(int, void*))fn_803EAF94)(0xd0003, lbl_804CA8A8);
     return 1;
@@ -5297,13 +5301,12 @@ int fn_803FA9FC(unsigned int id, int arg)
 
 void fn_803FAED0(void) {
     unsigned char* b = lbl_80544C58;
-    unsigned char* m;
+    int z = 0;
     if (b[0x27c0] >= 4) {
         ((void (*)(int, void*))fn_803EAF94)(0xd0003, lbl_804CB040);
     }
-    *(int*)(b + 0x194c) = 0;
-    m = lbl_80544C58 + 0x1954;
-    memset(m, 0xff, 6);
+    *(int*)(b + 0x194c) = z;
+    memset(lbl_80544C58 + 0x1954, 0xff, 6);
     fn_803FE708(b + 0x27b4);
 }
 
@@ -5387,6 +5390,7 @@ int fn_803FDE0C(unsigned int param_1)
 
 int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
 {
+    unsigned char a, b, c;
     unsigned char *p = fn_803E85A8(2);
 
     if (p == 0) {
@@ -5394,12 +5398,15 @@ int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char par
     }
     *(unsigned short *)(p + 2) = 8;
     *(unsigned short *)(p + 4) = 0;
+    a = param_1[2];
     p[8] = 1;
+    b = param_1[1];
     p[9] = 4;
+    c = param_1[0];
     p[10] = 5;
-    p[0xb] = param_1[2];
-    p[0xc] = param_1[1];
-    p[0xd] = param_1[0];
+    p[0xb] = a;
+    p[0xc] = b;
+    p[0xd] = c;
     p[0xe] = param_2;
     p[0xf] = param_3;
     fn_803FBEB8();
@@ -5645,6 +5652,13 @@ void fn_80429644(int i, float a, float b) {
     unsigned char* p = lbl_80552988 + i * 0x538;
     *(float*)(p + 0x94) = a;
     *(float*)(p + 0x98) = b;
+}
+
+void fn_80429660(int idx, float a, float b)
+{
+    unsigned char* p = lbl_80552988 + idx * 0x538;
+    *(float*)(p + 0x9c) = a;
+    *(float*)(p + 0xa0) = b;
 }
 
 void fn_8042C398(int param_1)
