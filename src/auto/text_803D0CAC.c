@@ -4142,6 +4142,11 @@ void fn_804317F0(void* self, unsigned int v)
     *(unsigned int*)((char*)self + 0x28) = v;
 }
 
+unsigned char fn_80431A68(unsigned char* p)
+{
+    return p[0x24];
+}
+
 extern int fn_803F5980(void);
 extern void fn_803F5990(void);
 void fn_80431B08(void)
