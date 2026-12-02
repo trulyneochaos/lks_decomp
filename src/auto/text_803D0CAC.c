@@ -4117,6 +4117,24 @@ void fn_803F08A0(unsigned short a)
     }
 }
 
+void fn_803F0904(unsigned char* src, unsigned char a, unsigned char b)
+{
+    unsigned char* p = (unsigned char*)fn_803E8408(0x10);
+    if (p != 0) {
+        memset(p, 0, 0x10);
+        *(unsigned short*)p = 0x1700;
+        *(unsigned short*)(p + 6) = 0xff;
+        p[0xe] = b;
+        p[0xf] = a;
+        fn_803EB5E4(p + 8, src);
+        fn_803EBA90(p);
+    } else {
+        if (lbl_80558390 >= 1) {
+            ((void (*)(int, void*))fn_803EAF94)(0x500, lbl_804C9708);
+        }
+    }
+}
+
 void fn_803F09B8(unsigned short a, int b)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x14);
@@ -4489,6 +4507,11 @@ void fn_803FDA28(int a)
 int fn_804243E8(void);
 void fn_8040447C(void)
 {
+}
+
+unsigned char fn_80407E04(void)
+{
+    return lbl_80547D20[1];
 }
 
 extern unsigned char lbl_80540E80[];
