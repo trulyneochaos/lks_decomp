@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+#pragma optimize_for_size on
 class Obj8038446C {
 public:
     virtual void v0();
@@ -9,16 +10,16 @@ public:
     virtual Obj8038446C *v4();
 };
 
-extern "C" Obj8038446C *fn_8038446C(Obj8038446C *self, int *arg, void *extra)
+extern "C" Obj8038446C *fn_8038446C(Obj8038446C *self, int *arg, int extra)
 {
-    void *key = (void *)arg[1];
+    int key = arg[1];
     Obj8038446C *obj;
     if (key == 0) {
         return 0;
     }
     obj = self->v4();
     if (obj != 0) {
-        obj->v3(key, extra);
+        obj->v3((void *)key, (void *)extra);
     }
     return obj;
 }
