@@ -4994,6 +4994,27 @@ void fn_803F722C(int i)
     p[0x20] = 0;
 }
 
+void fn_803F782C(int a)
+{
+    unsigned char* b = lbl_80544C58;
+    if (b[0x564] < 4) {
+        int c;
+        if (a == 0) {
+            c = 4;
+            b[b[0x564] * 0x22 + 0x4ec] = 4;
+        } else {
+            c = 5;
+        }
+        b = lbl_80544C58;
+        if (b[0x565] != 0x80) {
+            unsigned char* e = b + b[0x565] * 8;
+            if ((e[0x558] & 2) != 0)
+                (*(void (**)(void*, int, int, int))(e + 0x554))(b + b[0x564] * 0x11c + 0x3c, c, 0, a);
+        }
+        lbl_80544C58[0x564] = 4;
+    }
+}
+
 int fn_803F8230(unsigned int i)
 {
     unsigned char *p = lbl_80544C58 + i * 0x34;
@@ -5013,6 +5034,18 @@ int fn_803F8230(unsigned int i)
         return 3;
     }
     return 1;
+}
+
+void fn_803F82E8(void *k)
+{
+    unsigned char *p = lbl_80544C58 + 0x1854;
+    unsigned int i = 0;
+    do {
+        if (p[0xd] != 0 && fn_803CA3CC(p + 0x28, k, 6) == 0)
+            fn_803F8230(i & 0xffff);
+        i++;
+        p += 0x34;
+    } while (i < 3);
 }
 
 void fn_803F8480(void *key) {
