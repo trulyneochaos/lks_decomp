@@ -59,6 +59,7 @@ typedef struct {
     unsigned char pad[0x10];
     unsigned int unk10;
 } P80544C58;
+#define G80544C58 ((Global80544C58*)lbl_80544C58)
 void fn_803F6130(void);
 void fn_803F52C0(void);
 void fn_803F1928(void);
@@ -4481,14 +4482,14 @@ int fn_803F4908(unsigned short* p)
     unsigned short x, y;
     if (b[0x64e] < 4)
         return 0xc;
-    x = *(unsigned short*)(b + 0x636);
-    y = *(unsigned short*)(b + 0x638);
-    p[0] = x;
-    p[1] = y;
-    x = *(unsigned short*)(b + 0x63a);
-    y = *(unsigned short*)(b + 0x63c);
-    p[2] = x;
-    p[3] = y;
+    y = *(unsigned short*)(b + 0x636);
+    x = *(unsigned short*)(b + 0x638);
+    p[0] = y;
+    p[1] = x;
+    y = *(unsigned short*)(b + 0x63a);
+    x = *(unsigned short*)(b + 0x63c);
+    p[2] = y;
+    p[3] = x;
     p[4] = *(unsigned short*)(b + 0x63e);
     return 0;
 }
