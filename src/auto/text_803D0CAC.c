@@ -4162,6 +4162,31 @@ void fn_803F0AF0(unsigned short a)
     }
 }
 
+unsigned int fn_803F14CC(unsigned int id)
+{
+    S80544C58Entry *e = (S80544C58Entry *)lbl_80544C58 + 0;
+    unsigned int r = 0;
+    e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
+    if (e[0].enabled) {
+        if (e[0].id == id) goto done;
+    }
+    r = 1;
+    if (e[1].enabled) {
+        if (e[1].id == id) goto done;
+    }
+    r = 2;
+    if (e[2].enabled) {
+        if (e[2].id == id) goto done;
+    }
+    r = 3;
+    if (e[3].enabled) {
+        if (e[3].id == id) goto done;
+    }
+    r = 4;
+done:
+    return r;
+}
+
 extern unsigned char fn_803FE114(unsigned short, int);
 extern void fn_803F4E8C(void*, int);
 void fn_803F22D4(unsigned short v)
