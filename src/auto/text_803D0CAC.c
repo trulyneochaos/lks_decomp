@@ -134,6 +134,10 @@ extern void fn_80415A14(int, void (*)(void), int);
 extern void fn_8042682C(void);
 extern void fn_803EA1FC(char);
 extern void fn_803F5D34(void);
+extern void fn_803EBA90(void* p);
+extern void fn_803F6060(int);
+extern int fn_803F5980(void);
+extern void fn_803F5990(void);
 int fn_803E9AB0(void);
 extern void fn_803E9ADC(void);
 extern void fn_803E9AB8(void);
@@ -3231,19 +3235,19 @@ void fn_803EB5E4(unsigned char* dst, const unsigned char* src)
 #pragma global_optimizer off
 int fn_803EB618(unsigned char* a, unsigned char* b)
 {
+    unsigned char* c = a + 2;
+    unsigned char* d = b + 2;
     if (a[0] != b[0])
         return -1;
     if (a[1] != b[1])
         return -1;
-    a += 2;
-    b += 2;
-    if (a[0] != b[0])
+    if (c[0] != d[0])
         return -1;
-    if (a[1] != b[1])
+    if (c[1] != d[1])
         return -1;
-    if (a[2] != b[2])
+    if (c[2] != d[2])
         return -1;
-    if (a[3] != b[3])
+    if (c[3] != d[3])
         return -1;
     return 0;
 }
