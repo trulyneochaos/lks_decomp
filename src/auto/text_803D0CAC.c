@@ -5212,8 +5212,8 @@ int fn_803F88B4(void* mac)
 
 int fn_803F893C(unsigned int* s)
 {
-    unsigned int* d = (unsigned int*)(lbl_80544C58 + 0x190c);
     unsigned int a, b;
+    unsigned int* d = (unsigned int*)(lbl_80544C58 + 0x190c);
     a = s[0]; b = s[1];
     d[0] = a;
     d[1] = b;
@@ -5239,7 +5239,7 @@ int fn_803F89B4(unsigned int v) {
     }
     return 0;
 }
-
+#pragma optimize_for_size reset
 extern unsigned char lbl_804CA940[];
 extern void fn_803FF508(int);
 extern void fn_803FFA7C(int);
@@ -5392,10 +5392,12 @@ extern void fn_803FDA34(void);
 extern void fn_803FCD14(void);
 void fn_803FCCB4(void)
 {
+    unsigned char* p;
     memset(lbl_80547420, 0, 0x3ac);
-    *(void**)(lbl_80547420 + 0x20) = (void*)fn_803FDA28;
-    *(void**)(lbl_80547420 + 0x24) = (void*)fn_803FDA34;
-    lbl_80547420[0x28] = 5;
+    p = lbl_80547420;
+    *(void**)(p + 0x20) = (void*)fn_803FDA28;
+    *(void**)(p + 0x24) = (void*)fn_803FDA34;
+    p[0x28] = 5;
     fn_803FCD14();
 }
 
@@ -6223,6 +6225,14 @@ void fn_80433214(void);
 void fn_804382BC(void) {
     fn_80399C38();
     fn_80433214();
+}
+
+int fn_8043C6CC(void* self)
+{
+    if (*(int*)((char*)self + 0x14) != 0x12) {
+        return -1;
+    }
+    return *(int*)((char*)self + 0xb8);
 }
 
 void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
