@@ -3296,9 +3296,9 @@ void fn_803EAED8(const char *a, ...)
     OSReport(lbl_80542F20);
 }
 
-void fn_803EAF94(const char* fmt) {
+void fn_803EAF94(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        fn_803EAED8(fmt);
+        fn_803EAED8((const char *)type, fmt);
 }
 
 void fn_803EAFAC(const char* fmt) {
