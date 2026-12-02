@@ -7549,6 +7549,18 @@ void fn_8040FD40(unsigned char* self, unsigned short v)
     }
 }
 
+void fn_8040FDCC(unsigned char* self)
+{
+    unsigned short n;
+    if (*(unsigned char*)(*(unsigned int*)(self + 0x6c) + 0x72) != 2) return;
+    n = *(unsigned short*)(self + 0x98);
+    if (n != 0) {
+        *(unsigned short*)(self + 0x98) = n - 1;
+    }
+    if (*(unsigned short*)(self + 0x98) != 0) return;
+    self[0x24] = 1;
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
