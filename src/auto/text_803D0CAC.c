@@ -5578,7 +5578,6 @@ int fn_803FDE0C(unsigned int param_1)
     return 0x114;
 }
 
-#pragma optimize_for_size on
 int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
 {
     short *p = (short *)fn_803E85A8(2);
@@ -7467,12 +7466,11 @@ void fn_8040E61C(unsigned char *p, int flag)
 {
     unsigned char *packet = fn_803E85A8(2);
     if (packet) {
-        unsigned short total = 2;
-        int bits = (-flag | flag) >> 31;
+        unsigned short len = 2;
         *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (bits & 2) | 0x61;
+        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x61;
         packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = total;
+        *(unsigned short *)(packet + 2) = len;
         fn_8040E318(p, 0, packet);
     }
 }
