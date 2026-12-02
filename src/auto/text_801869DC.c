@@ -14,4 +14,4 @@ void fn_801869DC(char *self, int flag) {
         *(unsigned char *)(self + 0x9c) = 1;
     }
 }
-typedef struct VT { char pad[0x3c]; void (*f3c)(void *, float *); } VT;
+
