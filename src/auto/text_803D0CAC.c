@@ -5967,7 +5967,7 @@ void fn_803FF98C(void *buffer, int value)
     p[9] = 0xc;
     p[10] = 2;
     p[11] = value;
-    p[12] = value >> 8;
+    p[12] = (unsigned int)value >> 8;
     fn_803FBEB8();
 }
 
@@ -6115,8 +6115,8 @@ void fn_803FFD3C(unsigned char *p, int count, unsigned char *data)
     }
     fn_803FBEB8();
 }
-
-#pragma optimize_for_size on
+#pragma optimize_for_size reset
+#pragma schedule reset
 int fn_803FFDAC(void)
 {
     unsigned char *p = fn_803E85A8(2);
@@ -6134,13 +6134,14 @@ int fn_803FFDAC(void)
 int fn_803FFE0C(void)
 {
     short *p = fn_803E85A8(2);
+    unsigned char *bytes = (unsigned char *)p;
     if (p == 0)
         return 0;
-    p[1] = (unsigned short)3;
+    p[1] = 3;
     p[2] = 0;
-    ((unsigned char *)p)[8] = 3;
-    ((unsigned char *)p)[9] = 0x10;
-    ((unsigned char *)p)[10] = 0;
+    bytes[8] = 3;
+    bytes[9] = 0x10;
+    bytes[10] = 0;
     fn_803FBEB8();
     return 1;
 }
