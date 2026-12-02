@@ -177,6 +177,13 @@ typedef struct S80544C58Entry {
     unsigned char pad3[2];
 } S80544C58Entry;
 extern unsigned char lbl_80544C58[];
+extern char lbl_804CCCC4[];
+extern char *fn_80407CEC(void *);
+extern char *fn_80407D74(unsigned short);
+extern void fn_80404480(void *, int, void *);
+extern void fn_80407BEC(void *);
+extern int fn_80409864(int);
+extern void fn_8040967C(void);
 extern int fn_80405D9C(unsigned short, int);
 extern void* memcpy(void*, const void*, unsigned long);
 extern void* memset(void*, int, unsigned long);
@@ -6353,14 +6360,12 @@ extern unsigned char fn_804019CC(unsigned int);
 unsigned char fn_804015AC(unsigned int id)
 {
     unsigned char *base = lbl_80547918;
-    unsigned char *entry;
+    unsigned char *entry = 0;
     unsigned int offset;
     if (!base[0x400]) return 1;
-    if (id > 16) goto invalid;
-    offset = id * 0x34;
-    entry = base + offset;
-    if (!base[offset]) {
-invalid:
+    if (id <= 16 && (offset = id * 0x34, entry = base + offset, base[offset])) {
+        /* Valid entry. */
+    } else {
         return 5;
     }
     entry[0xc] = 1;
