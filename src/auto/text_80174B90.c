@@ -25,3 +25,17 @@ extern "C" short fn_8016FEB0(void);
 extern "C" void *fn_80186BE4(void);
 extern "C" Obj80174B90 *fn_801870AC(void *, int);
 extern "C" void fn_801813B0(void *, void *);
+
+extern "C" int fn_80174B90(char *self, int kind)
+{
+    unsigned int data[4];
+    if (kind != 4)
+        return 0;
+    short id = fn_8016FEB0();
+    Obj80174B90 *obj = fn_801870AC(fn_80186BE4(), id);
+    if (!obj)
+        return 0;
+    fn_801813B0(self + 8, data);
+    obj->v38(data);
+    return 1;
+}
