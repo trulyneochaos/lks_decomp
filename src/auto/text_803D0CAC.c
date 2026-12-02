@@ -7631,6 +7631,19 @@ void fn_8040FDCC(unsigned char* self)
     self[0x24] = 1;
 }
 
+void fn_8040FE08(unsigned char *self, int packet)
+{
+    void *item;
+    if (packet != 0)
+        fn_803E8AB0(self + 0x18, (void *)packet);
+    while (*(unsigned char *)(self + 0x73) == 0) {
+        item = fn_803E8D2C((int *)(self + 0x18));
+        if (item == 0)
+            break;
+        fn_80404174(*(unsigned short *)(self + 0x68), item);
+    }
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
@@ -7727,7 +7740,7 @@ char *fn_80414494(unsigned int id)
 }
 
 #pragma optimize_for_size on
-#pragma dead_code off
+#pragma opt_lifetimes off
 char *fn_80414524(void)
 {
     extern unsigned char lbl_80548920[];
@@ -7742,7 +7755,7 @@ char *fn_80414524(void)
     }
     return 0;
 }
-#pragma dead_code reset
+#pragma opt_lifetimes reset
 #pragma optimize_for_size reset
 void fn_80414598(unsigned char *self)
 {
@@ -7775,6 +7788,17 @@ void fn_80415484(unsigned int count, unsigned char *data)
             i = 0xffff;
             p[0x28] = current;
         }
+    }
+}
+
+void fn_804154D4(const char *fmt, ...)
+{
+    va_list args;
+    if (lbl_805583A0) {
+        OSReport(lbl_80557480);
+        va_start(args, fmt);
+        fn_803CC960(fmt, args);
+        va_end(args);
     }
 }
 
