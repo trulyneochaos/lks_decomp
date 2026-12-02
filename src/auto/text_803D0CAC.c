@@ -4969,6 +4969,7 @@ void fn_803F71B4(void)
 {
     unsigned char* b = lbl_80544C58;
     void (*f)(void*, int, int, int) = 0;
+    int n = 4;
     if (b[0x565] != 0x80) {
         unsigned char* e = b + b[0x565] * 8;
         if ((e[0x558] & 2) != 0)
@@ -4976,11 +4977,11 @@ void fn_803F71B4(void)
     }
     b = lbl_80544C58;
     b[0x558] = 0;
-    b[0x564] = 4;
+    b[0x564] = n;
     b[0x560] = 0;
     if (f == 0)
         return;
-    f(b + 4 * 0x11c + 0x3c, 5, 0xc, 0);
+    f(b + n * 0x11c + 0x3c, 5, 0xc, 0);
 }
 
 void fn_803F722C(int i)
@@ -4988,6 +4989,20 @@ void fn_803F722C(int i)
     unsigned char* p = lbl_80544C58 + i * 0x22 + 0x4cc;
     memset(p, 0, 0x22);
     p[0x20] = 0;
+}
+
+void fn_803F8480(void *key) {
+    unsigned char *p = lbl_80544C58 + 0x1854;
+    unsigned int i;
+    for (i = 0; i < 3; i++) {
+        if (*(unsigned short*)(p + 8) != 0 &&
+            (key == 0 || (fn_803CA3CC(p + 0x28, key, 6) == 0 && p[0xd] != 0))) {
+            *(unsigned short*)(p + 8) = 0;
+            *(int*)(p + 0x10) = 0;
+            (*(void (**)(int))(p + 4))((unsigned short)i);
+        }
+        p += 0x34;
+    }
 }
 
 void* fn_803F8534(void* p)
