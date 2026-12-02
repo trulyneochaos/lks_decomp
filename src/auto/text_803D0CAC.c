@@ -4278,6 +4278,13 @@ unsigned char* fn_803F49E4(void)
     return lbl_80544C58 + 0x640;
 }
 
+int fn_803F49F4(int v)
+{
+    int old = *(int*)(lbl_80544C58 + 0x568);
+    *(int*)(lbl_80544C58 + 0x568) = v;
+    return old;
+}
+
 void fn_803F5378(void)
 {
 }
