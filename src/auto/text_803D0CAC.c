@@ -3633,13 +3633,13 @@ void fn_803ED124(int a, int b, void* c) {
 #pragma optimize_for_size off
 #pragma dont_inline on
 void fn_803ED164(unsigned char* a) {
-    void* p;
+    short* p;
     fn_803EBACC((int)(lbl_80544878 + 0x58));
     p = fn_803E8408(0x110);
     if (p != 0) {
-        fn_803EB5E4((unsigned char*)p + 8, *(unsigned char**)(lbl_80544878 + 4) + 2);
-        fn_803CE4F0((char*)p + 0xe, a + 4, 0x20);
-        *(short*)p = 0x204;
+        fn_803EB5E4((unsigned char*)(p + 4), *(unsigned char**)(lbl_80544878 + 4) + 2);
+        fn_803CE4F0(p + 7, a + 4, 0x20);
+        *p = 0x204;
         fn_803EBA90(p);
     }
 }
@@ -3754,7 +3754,7 @@ void fn_803EDAC0(unsigned char* self) {
 }
 
 void fn_803EDB2C(unsigned char* self) {
-    unsigned char buf[8];
+    unsigned char buf[16];
     if (self[0] == 0) {
         fn_803EB5E4(buf, self + 3);
         buf[6] = 2;
