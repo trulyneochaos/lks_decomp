@@ -62,18 +62,21 @@ extern void fn_800E7670(void *);
 extern "C" void *fn_8015371C(void);
 extern "C" void *fn_80153EB4(void *, int);
 extern "C" void fn_800E7670(void *);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma cplusplus on
 extern "C" void fn_80180BA0(void)
 {
     void *manager = fn_8015371C();
-    void *object;
+    Dispatch80180BA0 *object;
     int i;
 
     for (i = 1; i < 0x144; i++) {
-        object = fn_80153EB4(manager, (short)i);
+        object = (Dispatch80180BA0 *)fn_80153EB4(manager, (short)i);
         if (object != 0) {
-            ((void (*)(void *))(*(void ***)object)[0xbc / 4])(object);
+            object->unk_0xBC();
             {
-                void *effect = ((void *(*)(void *))(*(void ***)object)[0x64 / 4])(object);
+                void *effect = object->unk_0x64();
                 if (effect != 0)
                     fn_800E7670(effect);
             }
@@ -82,3 +85,4 @@ extern "C" void fn_80180BA0(void)
 }
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
