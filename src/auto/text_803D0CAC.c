@@ -4554,6 +4554,11 @@ void fn_80432E3C(void *self)
 
 void fn_80432E4C(void) {}
 
+void fn_80432E50(void* p, float f)
+{
+    *(float*)((char*)p + 4) = f;
+}
+
 extern void fn_80433BE0(void *self, int index);
 void fn_8043319C(void *self)
 {
