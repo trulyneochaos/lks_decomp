@@ -3334,11 +3334,11 @@ void fn_803EBAE0(void)
 
     do {
         unsigned char* obj = *pp;
-        void (*f)(unsigned char*);
-        if (obj == 0) break;
-        f = *(void (**)(unsigned char*))(obj + 4);
-        if (f == 0) break;
-        f(obj);
+        if (obj != 0) {
+            void (*f)(unsigned char*) = *(void (**)(unsigned char*))(obj + 4);
+            if (f != 0)
+                f(obj);
+        }
         i++;
         pp++;
     } while (i < 0x1a);
@@ -3461,12 +3461,14 @@ void fn_803EC280(void)
 void fn_803EC7A8(char* p)
 {
     void* r = fn_803E8408(0x110);
+    void* q;
     if (r != 0) {
         *(short*)r = 0x207;
         fn_803EBA90(r);
     }
     *(int*)(p + 0x108) = 0;
-    (*(void (**)(int, void*))lbl_80544878)(2, p + 8);
+    q = p + 8;
+    (*(void (**)(int, void*))lbl_80544878)(2, q);
 }
 
 void fn_803ECA74(void)
@@ -3631,6 +3633,48 @@ void fn_803ED344(unsigned short* a) {
 int fn_803ED534(void)
 {
     return 0xb;
+}
+
+int fn_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d)
+{
+    unsigned char buf[0x118];
+    void (*cb)(int, void*);
+    fn_803EB5E4(buf, a);
+    memcpy(buf + 6, c, 0x1f);
+    buf[0x25] = 0;
+    memcpy(buf + 0xff, d, 0x10);
+    buf[0xfe] = 1;
+    buf[0x10f] = 1;
+    cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
+    if (cb) cb(3, buf);
+    return 1;
+}
+
+int fn_803ED5D8(unsigned char* a, int b, unsigned char* c, int d)
+{
+    unsigned char buf[0x118];
+    void (*cb)(int, void*);
+    if (d) {
+        fn_803EB5E4(buf, a);
+        memcpy(buf + 6, c, 0x1f);
+        buf[0x25] = 0;
+        buf[0x10f] = 0;
+        buf[0xfe] = 0;
+        cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
+        if (cb) cb(3, buf);
+    }
+    return 0;
+}
+
+extern void fn_803ED6C0(int a);
+void fn_803ED684(unsigned char* self) {
+    if (self[0xc] != 0) {
+        lbl_805448F4[0x6c] = self[8];
+        *(unsigned short*)(lbl_805448F4 + 0x70) = *(unsigned short*)(self + 0xa);
+        fn_803ED6C0(0);
+        return;
+    }
+    fn_803EBACC((int)(lbl_805448F4 + 0x54));
 }
 
 void fn_803EE05C(void)
