@@ -4170,14 +4170,20 @@ void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned c
 
 void fn_803F0AF0(unsigned short a)
 {
-    unsigned char* p = (unsigned char*)fn_803E8408(0x1c);
+    unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
     if (p != 0) {
         memset(p, 0, 0x1c);
-        *(unsigned short*)p = 0x170a;
-        *(unsigned short*)(p + 0x10) = 0xc;
-        *(unsigned short*)(p + 6) = a;
+        p[0] = 0x170a;
+        p[8] = 0xc;
+        p[3] = a;
         fn_803EBA90(p);
     }
+}
+
+void fn_803F14B0(void)
+{
+    *(unsigned short*)(lbl_80544C58 + 0x4c6) = 0x7d00;
+    lbl_80544C58[0x27bf] = 0xff;
 }
 
 unsigned int fn_803F14CC(unsigned int id)
@@ -4203,6 +4209,17 @@ unsigned int fn_803F14CC(unsigned int id)
     r = 4;
 done:
     return r;
+}
+
+void fn_803F1928(void)
+{
+    S80544C58Entry *e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
+    int i;
+    for (i = 0; i < 4; i++, e++) {
+        if (e->enabled) {
+            fn_80405D9C(e->id, 3);
+        }
+    }
 }
 
 extern unsigned char fn_803FE114(unsigned short, int);
