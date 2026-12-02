@@ -4098,6 +4098,13 @@ void fn_803F0AF0(unsigned short a)
     }
 }
 
+extern unsigned char fn_803FE114(unsigned short, int);
+extern void fn_803F4E8C(void*, int);
+void fn_803F22D4(unsigned short v)
+{
+    *(unsigned short*)(lbl_80544C58 + 0x4c6) = v;
+}
+
 unsigned char* fn_803F35E8(unsigned int id)
 {
     int i;
