@@ -5194,6 +5194,14 @@ void fn_8042939C(const char *fmt, ...)
 {
 }
 
+extern unsigned char lbl_80552988[];
+void fn_80429628(int i, float a, float b)
+{
+    unsigned char* p = lbl_80552988 + i * 0x538;
+    *(float*)(p + 0x8c) = a;
+    *(float*)(p + 0x90) = b;
+}
+
 unsigned int fn_8042D4FC(const unsigned int *words)
 {
     return words[2];
