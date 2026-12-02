@@ -7718,6 +7718,22 @@ int fn_80418244(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80417AC8, lbl_8054CFA0 + 0x1000);
 }
 
+void fn_804186E8(void)
+{
+    unsigned char registered = lbl_805583A8;
+    lbl_805583B8 = 1;
+    if (!registered) {
+        OSRegisterShutdownFunction(lbl_804CEDC8);
+        lbl_805583A8 = 1;
+    }
+    if (fn_8042622C()) {
+        lbl_805583C0 = 0;
+        lbl_8055748C = -1;
+        lbl_805583BC = 0x32;
+        fn_804184D8();
+    }
+}
+
 void fn_80418758(void)
 {
     fn_8042682C();
