@@ -3324,10 +3324,12 @@ void fn_803EBAAC(int a, int b, int c)
     fn_803EBC50(lbl_805447B8 + 0x68, a, b, c);
 }
 
+#pragma dont_inline on
 void fn_803EBACC(int value)
 {
     fn_803EBCF0(lbl_805447B8 + 0x68, value);
 }
+#pragma dont_inline reset
 
 void fn_803EBAE0(void)
 {
