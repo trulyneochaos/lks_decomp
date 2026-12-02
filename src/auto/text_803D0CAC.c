@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern float lbl_804959D4;
 extern unsigned char lbl_804CA4BC[];
+extern unsigned char lbl_80553FF8[];
 unsigned char* fn_803F5DAC(unsigned char*);
 extern unsigned char lbl_80544730[];
 extern void fn_803F9A9C(void*, void*);
@@ -4156,7 +4157,7 @@ void fn_803F08A0(unsigned short a)
         fn_803EBA90(p);
     }
 }
-#pragma optimize_for_size off
+#pragma scheduling reset
 void fn_803F0904(unsigned char* src, unsigned char a, unsigned char b)
 {
     unsigned char* p = (unsigned char*)fn_803E8408(0x10);
@@ -4191,7 +4192,7 @@ void fn_803F09B8(unsigned short a, int b)
     }
 }
 
-#pragma optimize_for_size on
+#pragma optimize_for_size off
 void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
@@ -4208,7 +4209,7 @@ void fn_803F0A48(unsigned char* a, unsigned short b, unsigned char c, unsigned c
         fn_803EBA90(p);
     }
 }
-#pragma optimize_for_size off
+#pragma optimize_for_size on
 void fn_803F0AF0(unsigned short a)
 {
     unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
@@ -4669,11 +4670,10 @@ int fn_803F473C(void* p)
 #pragma dont_inline reset
 void fn_803F47F4(unsigned char* self)
 {
-    unsigned char* g = lbl_80544C58;
-    void (*cb)(void*) = *(void (**)(void*))(g + 0x5a8);
-    fn_803EB5D0((int)(g + 0x590));
-    *(void**)(g + 0x5a8) = 0;
-    if (cb != 0) {
+    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
+    fn_803EB5D0((int)(lbl_80544C58 + 0x590));
+    *(void (**)(void*))(lbl_80544C58 + 0x5a8) = 0;
+    if (cb) {
         if (self[0] == 0) {
             cb(self + 1);
         } else {
@@ -4892,7 +4892,9 @@ int fn_803F5600(int a)
 {
     void* r;
     unsigned char* g = lbl_80544C58;
-    if (a == 0 || a == 1) {
+    switch (a) {
+    case 0:
+    case 1:
         if ((g[0x643] & 0x10) == 0) {
             return 4;
         }
@@ -4908,14 +4910,17 @@ int fn_803F5600(int a)
             *(unsigned short*)(g + 0x16a4) = a;
         }
         return 0;
+    default:
+        return 5;
     }
-    return 5;
 }
 
 int fn_803F56B0(int n)
 {
     void* r;
-    if (n == 0 || n == 1) {
+    switch (n) {
+    case 0:
+    case 1:
         if ((lbl_80544C58[0x643] & 0x20) == 0) return 4;
         if ((unsigned int)n != *(unsigned short*)(lbl_80544C58 + 0x16a6)) {
             if ((unsigned char)fn_803F3B54() == 0) return 6;
@@ -4925,8 +4930,9 @@ int fn_803F56B0(int n)
             *(unsigned short*)(lbl_80544C58 + 0x16a6) = n;
         }
         return 0;
+    default:
+        return 5;
     }
-    return 5;
 }
 
 int fn_803F5760(int n)
@@ -5235,16 +5241,9 @@ int fn_803F88B4(void* mac)
 
 int fn_803F893C(unsigned int* s)
 {
-    unsigned int a, b;
-    a = s[0]; b = s[1];
-    *(unsigned int*)(lbl_80544C58 + 0x190c) = a;
-    *(unsigned int*)(lbl_80544C58 + 0x1910) = b;
-    a = s[2]; b = s[3];
-    *(unsigned int*)(lbl_80544C58 + 0x1914) = a;
-    *(unsigned int*)(lbl_80544C58 + 0x1918) = b;
-    a = s[4]; b = s[5];
-    *(unsigned int*)(lbl_80544C58 + 0x191c) = a;
-    *(unsigned int*)(lbl_80544C58 + 0x1920) = b;
+    *(Q2*)(lbl_80544C58 + 0x190c) = *(Q2*)s;
+    *(Q2*)(lbl_80544C58 + 0x1914) = *(Q2*)(s + 2);
+    *(Q2*)(lbl_80544C58 + 0x191c) = *(Q2*)(s + 4);
     if (lbl_80544C58[0x27c0] >= 4)
         ((void (*)(int, void*))fn_803EAF94)(0xd0003, lbl_804CA8A8);
     return 1;
@@ -5415,11 +5414,13 @@ extern void fn_803FDA34(void);
 extern void fn_803FCD14(void);
 void fn_803FCCB4(void)
 {
-    unsigned char* p = lbl_80547420;
-    memset(p, 0, 0x3ac);
-    *(void**)(p + 0x20) = (void*)fn_803FDA28;
-    *(void**)(p + 0x24) = (void*)fn_803FDA34;
-    p[0x28] = 5;
+    void* f;
+    memset(lbl_80547420, 0, 0x3ac);
+    f = (void*)fn_803FDA28;
+    *(void**)(lbl_80547420 + 0x20) = f;
+    f = (void*)fn_803FDA34;
+    *(void**)(lbl_80547420 + 0x24) = f;
+    *(unsigned char*)(lbl_80547420 + 0x28) = 5;
     fn_803FCD14();
 }
 
@@ -6117,11 +6118,10 @@ void fn_80432098(int a, int b) {
 }
 
 extern unsigned int lbl_80495750[];
-void fn_804320AC(int **o, unsigned char *a)
+void fn_804320AC(void **o, unsigned char *a)
 {
-    void (*f)(int **, void *) = *(void (**)(int **, void *))(*(unsigned char **)o + 0x60);
-    void *q = *(void **)(a + 0x10);
-    f(o, (char *)q + 0x10);
+    void (*f)(void *, void *) = (*(void (***)(void *, void *))o)[0x18];
+    f(o, *(unsigned char **)(a + 0x10) + 0x10);
 }
 
 int fn_80432454(char* p) {
