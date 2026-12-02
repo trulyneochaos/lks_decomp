@@ -6536,6 +6536,21 @@ void fn_80408AA8(unsigned char *p, int a, int b, unsigned short c)
     fn_80406144(p, 0, 0);
 }
 
+void *fn_804091C8(int owner, void *arg)
+{
+    unsigned int handle = (unsigned int)arg;
+    unsigned char *entry = 0;
+    if (handle >= 0x40) {
+        unsigned char *base = lbl_80547D20 + (unsigned short)(handle - 0x40) * 0x7c;
+        entry = base + 0x178;
+        if (base[0x178] == 0)
+            entry = 0;
+        else if (owner != 0 && (unsigned int)owner != *(unsigned int *)(entry + 0x10))
+            entry = 0;
+    }
+    return entry;
+}
+
 void fn_80409270(unsigned char* p)
 {
     p[0] = 0;
