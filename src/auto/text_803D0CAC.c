@@ -157,6 +157,7 @@ extern void fn_8040FA3C(unsigned char *);
 extern void fn_8040E598(unsigned char *, int);
 extern void fn_8040AA6C(unsigned char *, int, int);
 extern void fn_8040E61C(unsigned char *, int);
+extern void fn_8040E318(unsigned char *, int, unsigned char *);
 extern void *fn_804091C8(int, void *);
 extern void fn_80404480(void *, int, void *);
 extern unsigned char lbl_804CA218[];
