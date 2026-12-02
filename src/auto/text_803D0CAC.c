@@ -22,6 +22,8 @@ typedef struct S805448F4 {
     void (*cb)(void);
 } S805448F4;
 extern unsigned char lbl_8055F748;
+extern unsigned char lbl_8055F718;
+extern unsigned char lbl_8055F720;
 extern unsigned char lbl_804C9080[];
 void fn_80404360(int, int);
 void fn_803EBAE0(void);
