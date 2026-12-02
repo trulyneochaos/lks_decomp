@@ -4155,7 +4155,7 @@ void fn_80426370(void)
 {
     fn_803EA1F0();
 }
-
+#pragma dont_inline reset
 void fn_80426BA0(void)
 {
     fn_80427020();
