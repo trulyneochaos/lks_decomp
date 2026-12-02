@@ -7177,7 +7177,7 @@ void fn_8040BD18(unsigned int v, int i)
 
 void fn_8040BD34(void* self, int event, unsigned short* data)
 {
-    switch (*(unsigned char*)((char*)self + 0x6c)) {
+    switch ((unsigned int)*(unsigned char*)((char*)self + 0x6c)) {
     case 0: fn_8040BD78(self, event, data); return;
     case 1: fn_8040BF8C(self, event, data); return;
     case 2: fn_8040C148(self, event, data); return;
@@ -8591,6 +8591,15 @@ void *fn_80426AEC(void *callback)
     return previous;
 }
 
+void fn_80426B48(unsigned char a, unsigned char b)
+{
+    int level = OSDisableInterrupts();
+    lbl_80550740[0x6eb] = a;
+    lbl_80550740[0x6ea] = b;
+    OSRestoreInterrupts(level);
+    fn_803EE20C(a, b);
+}
+
 #pragma global_optimizer reset
 void fn_80426BA0(void)
 {
@@ -9172,7 +9181,7 @@ void fn_80431B0C(unsigned char* self)
     unsigned int i;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
         void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        (*(void (**)(void))(*(void***)obj)[6])();
+        ((void (*)(void))(*(void***)obj)[6])();
     }
 }
 
