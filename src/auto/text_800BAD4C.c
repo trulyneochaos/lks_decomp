@@ -20,15 +20,14 @@ public:
 
 extern "C" void *fn_800BAD4C(void *self, int mode)
 {
-    char buf[0x60];
+    CObj800BAD4C buf;
     void *r;
     char *p;
     char *n;
 
-    fn_800BACE0(buf);
-    *(void **)(buf + 0x20) = self;
+    *(void **)(buf.pad + 0x20) = self;
     p = fn_80059AB4();
-    r = fn_800BAE30(p + 0x1614, buf);
+    r = fn_800BAE30(p + 0x1614, buf.pad);
     if (mode == 2) {
         p = fn_80059AB4();
         n = (char *)fn_8008FB58(p + 0x1614, (unsigned int)r);
@@ -36,6 +35,5 @@ extern "C" void *fn_800BAD4C(void *self, int mode)
             n[0x26] = 1;
         }
     }
-    dtor_800BADD0(buf, -1);
     return r;
 }
