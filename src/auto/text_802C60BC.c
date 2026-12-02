@@ -10,9 +10,7 @@ public:
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual int v8();
+    virtual int v6();
 };
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
