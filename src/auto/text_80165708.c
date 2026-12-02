@@ -15,3 +15,16 @@ extern "C" V80165708 *fn_80165AF4(void *, void *);
 extern "C" void fn_8016534C(void *, void *);
 extern "C" void fn_8016578C(void *, void *);
 extern "C" void *dtor_8004B298(void *, int);
+
+extern "C" int fn_80165708(void *self, void *key, void *value)
+{
+    unsigned char buf[4];
+    V80165708 *object = fn_80165AF4(self, key);
+    if (object == 0) {
+        return 0;
+    }
+    fn_8016534C(buf, value);
+    fn_8016578C(object->s15(key, 1), buf);
+    dtor_8004B298(buf, -1);
+    return 1;
+}
