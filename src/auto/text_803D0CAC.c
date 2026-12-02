@@ -7663,6 +7663,34 @@ void fn_80419940(int index, int channel)
     fn_803F08A0(p[0x8c3]);
 }
 
+int fn_8041D6B8(void *, unsigned int, unsigned char, int);
+int fn_80419C34(int index, unsigned int value)
+{
+    unsigned char *p = lbl_8054CF90[index];
+    int level = OSDisableInterrupts();
+    int ready = *(int *)(p + 0x8dc);
+    int result = *(int *)(p + 0x8bc);
+    unsigned int current = *(unsigned int *)(p + 0x8b8);
+    OSRestoreInterrupts(level);
+    if (result != -1) {
+        if (ready == 0) {
+            result = -2;
+        } else if (current != value) {
+            if (fn_8041D6B8(p + 0x160, value, p[0x98e], 0) == 0) {
+                result = -2;
+            } else {
+                level = OSDisableInterrupts();
+                *(unsigned int *)(p + 0x8b8) = value;
+                OSRestoreInterrupts(level);
+                result = 0;
+            }
+        } else {
+            result = 0;
+        }
+    }
+    return result;
+}
+
 extern unsigned int lbl_805583D4;
 unsigned int fn_8041A05C(void)
 {
@@ -8283,6 +8311,20 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
     p[0x461] = a;
     p[0x462] = b;
     p[0x463] = c;
+}
+
+extern float lbl_80495D90;
+extern unsigned char lbl_804D2F50[];
+void fn_8043CDE4(unsigned char* p)
+{
+    *(int*)(p + 4) = 0;
+    *(int*)(p + 8) = 0;
+    *(int*)(p + 0xc) = 0;
+    *(float*)(p + 0x10) = lbl_80495D90;
+    *(void**)(p + 0) = lbl_804D2F50;
+    *(int*)(p + 0x14) = 0;
+    *(int*)(p + 0x18) = 0;
+    *(unsigned short*)(p + 0x1c) = 0;
 }
 
 #pragma global_optimizer off
