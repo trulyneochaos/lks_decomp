@@ -5562,6 +5562,7 @@ int fn_803FDE0C(unsigned int param_1)
     return 0x114;
 }
 
+#pragma optimize_for_size on
 int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
 {
     short *p = (short *)fn_803E85A8(2);
