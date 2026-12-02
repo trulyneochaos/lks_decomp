@@ -5194,12 +5194,14 @@ void fn_803F7B04(void)
 int fn_803F8230(unsigned int i)
 {
   unsigned short *q = (unsigned short *) ((lbl_80544C58 + (i * 0x34)) + 0x185c);
-  int r;
+  unsigned short new_var;
   unsigned short s;
+  int r;
   if ((i >= 3) || ((s = q[0]) == 0))
   {
     return 7;
   }
+  new_var = q[1];
   if ((q[1] == 0xffff) || (s == 6))
   {
     q[1] = 0xffff;
@@ -5210,7 +5212,7 @@ int fn_803F8230(unsigned int i)
   else
   {
     q[0] = 5;
-    if (fn_803FE114(q[1], 0x13) == 0)
+    if (fn_803FE114(new_var, 0x13) == 0)
     {
       q[0] = s;
       r = 3;
@@ -7346,6 +7348,15 @@ void fn_8040F868(void *self)
     p[0x6c] = 0;
 }
 
+extern const char lbl_804CDF18[];
+extern const char lbl_804CDF3C[];
+void fn_8040FA3C(unsigned char *entry)
+{
+    if (lbl_80548508[0x414] >= 4)
+        fn_803EAF94(0x90003, lbl_804CDF3C);
+    fn_803EB5D0((int)(entry + 0x70));
+}
+
 char *fn_804102A4(char *p, unsigned int id)
 {
     char *node = *(char **)p;
@@ -8059,9 +8070,9 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
 #pragma global_optimizer off
 void *fn_8043D68C(unsigned char *p, unsigned int key)
 {
-    unsigned char *node = *(unsigned char **)(p + 4);
-    unsigned char *end = p + 4;
-    while (node != end) {
+    unsigned char *node = *(unsigned char *volatile *)(p + 4);
+    unsigned int end = (unsigned int)p + 4;
+    while ((unsigned int)node != end) {
         if (key == *(unsigned int *)(node + 8))
             return node;
         node = *(unsigned char **)node;
