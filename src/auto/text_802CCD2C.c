@@ -11,6 +11,7 @@ extern "C" void fn_8010C778(void *, void *);
 class ListEntry {
 public:
     void *operator new(unsigned long size, void *heap) { return fn_800733DC(size, heap); }
+    void operator delete(void *, void *) {}
     ListEntry() { fn_802CCBBC(this); }
 
 private:
