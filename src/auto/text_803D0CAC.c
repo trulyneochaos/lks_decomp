@@ -6504,9 +6504,10 @@ void fn_80404480(void *entry, int event, void *data)
 
 int fn_80405D9C(unsigned short id, int reason)
 {
+    char *entry;
     int result = 1;
     unsigned char arg = reason;
-    char *entry = fn_80407D74(id);
+    entry = fn_80407D74(id);
     if (!entry) {
         result = 0;
     } else {
@@ -6544,7 +6545,7 @@ void fn_8040668C(unsigned short v)
     *(unsigned short*)(lbl_80547D20 + 4) = v;
 }
 
-#pragma optimize_for_size on
+#pragma global_optimizer off
 int fn_80406870(void)
 {
     unsigned char *entry = *(unsigned char **)(lbl_80547D20 + 0x7bc);
@@ -6554,13 +6555,10 @@ int fn_80406870(void)
     data = p + *(unsigned short *)(p + 4);
     if ((unsigned short)(data[12] + (data[13] << 8)) > *(unsigned short *)(p + 2) - 8)
         return 0;
-    {
-        int result = 1;
-        *(void **)(entry + 0x50) = 0;
-        return result;
-    }
+    *(void **)(entry + 0x50) = 0;
+    return 1;
 }
-#pragma optimize_for_size reset
+#pragma global_optimizer reset
 void fn_804068DC(void *id, unsigned char value)
 {
     extern char *fn_80407CEC(void *);
@@ -6701,6 +6699,17 @@ void fn_80409270(unsigned char* p)
 {
     p[0] = 0;
     *(unsigned short*)(p + 2) = 0;
+}
+
+unsigned char *fn_80409280(int handle)
+{
+    unsigned char *entry = lbl_80547D20 + 0x650;
+    int i;
+    for (i = 0; i < 8; ++i, entry += 0x2c) {
+        if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
+            return entry;
+    }
+    return 0;
 }
 
 extern unsigned char lbl_80540E80[];
@@ -7256,6 +7265,15 @@ void fn_8043319C(void *self)
 
 void fn_804331AC(void)
 {
+}
+
+void fn_80433214(unsigned char *p)
+{
+    int index = *(int *)p;
+    if (index < 4 && p[0x1c] != 0) {
+        p[0x1c] = 0;
+        fn_80419F5C(index, 0);
+    }
 }
 
 void fn_804332C8(int i, int status)
