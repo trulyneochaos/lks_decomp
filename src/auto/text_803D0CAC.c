@@ -6572,7 +6572,7 @@ unsigned char fn_80404460(unsigned int v) {
     return lbl_80547D20[0];
 }
 
-int fn_804243E8(void);
+int fn_804243E8();
 void fn_8040447C(void)
 {
 }
