@@ -4897,6 +4897,22 @@ int fn_803F5980(void)
 {
     return lbl_80544C58[0x1848];
 }
+
+unsigned char* fn_803F5E6C(void) {
+    unsigned char* e = lbl_80544C58 + 0x16e4;
+    int i;
+    for (i = 0; i < 2; i++) {
+        if (e[0x1a] != 0) return e + 8;
+        if (e[0x36] != 0) return e + 0x24;
+        if (e[0x52] != 0) return e + 0x40;
+        if (e[0x6e] != 0) return e + 0x5c;
+        if (e[0x8a] != 0) return e + 0x78;
+        if (e[0xa6] != 0) return e + 0x94;
+        e += 0xa8;
+    }
+    return 0;
+}
+
 #pragma dont_inline reset
 
 void fn_803F62C8(void) {
@@ -5308,6 +5324,13 @@ void fn_80433214(void);
 void fn_804382BC(void) {
     fn_80399C38();
     fn_80433214();
+}
+
+void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
+{
+    p[0x461] = a;
+    p[0x462] = b;
+    p[0x463] = c;
 }
 
 extern void* fn_80442E8C(void*);
