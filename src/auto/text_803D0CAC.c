@@ -8366,9 +8366,9 @@ extern void fn_803EE2E8(void);
 #pragma global_optimizer off
 int fn_8042686C(void)
 {
-    unsigned char *base;
     int enabled;
     int result;
+    unsigned char *base;
     fn_8042939C(lbl_804D0D70);
     lbl_8055840C = 1;
     base = lbl_80550740;
