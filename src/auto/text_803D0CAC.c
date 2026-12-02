@@ -8228,6 +8228,16 @@ int fn_80426594(void)
     return (signed char)result;
 }
 
+unsigned char fn_804265D0(void) {
+    int enabled = OSDisableInterrupts();
+    unsigned char *base = lbl_80550740;
+    unsigned short first = *(unsigned short *)(base + 0x744);
+    unsigned short last = *(unsigned short *)(base + 0x746);
+    unsigned char count = last - first;
+    OSRestoreInterrupts(enabled);
+    return count;
+}
+
 void fn_80426618(int channel, int size)
 {
     struct {
