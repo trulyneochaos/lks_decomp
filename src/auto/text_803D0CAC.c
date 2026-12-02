@@ -7678,13 +7678,14 @@ int fn_804101E4(int a, int b, int c)
 int fn_80410240(int a, int b, int c)
 {
     unsigned char *v = (unsigned char *)fn_80413490(a, b, c);
-    unsigned char flag = 1;
+    unsigned char zero = 0;
+    unsigned char one = 1;
     if (v == 0)
         return 0;
-    v[0x474] = 0;
+    v[0x474] = zero;
     *(int *)(v + 0x410) = b;
     *(int *)(v + 0x414) = c;
-    v[0x475] = flag;
+    v[0x475] = one;
     return 1;
 }
 
@@ -8367,6 +8368,32 @@ int fn_8042532C(void)
     return 3;
 }
 
+extern void fn_804272E0(void *);
+int fn_804253C4(void) {
+    unsigned char *base = lbl_80550740;
+    unsigned char *entry;
+    int i;
+    int enabled = OSDisableInterrupts();
+    unsigned char state = base[0x6e5];
+    OSRestoreInterrupts(enabled);
+    if (state) return 3;
+    entry = base + 0xe4;
+    i = 0;
+    do {
+        if (entry[0x59] == 1) fn_804272E0(entry + 0x40);
+        ++i;
+        entry += 0x60;
+    } while (i < 10);
+    entry = base + 0x4a4;
+    i = 0;
+    do {
+        if (entry[0x59] == 1) fn_804272E0(entry + 0x40);
+        ++i;
+        entry += 0x60;
+    } while (i < 6);
+    return 5;
+}
+
 extern void fn_80425478(void);
 int fn_804255D4(void *arg0, void *arg1) {
     return fn_8039AF0C(arg0, arg1, 0, 0, fn_80425478, lbl_805514A0 + 0x1000);
@@ -8690,6 +8717,7 @@ void fn_80429660(int idx, float a, float b)
     *(float*)(p + 0xa0) = b;
 }
 
+#pragma fp_contract off
 void fn_804299E4(unsigned char *self, float *value, float target)
 {
     float current = *value;
@@ -9080,6 +9108,18 @@ void fn_80433598(int *p)
     p[0x4a] = -1;
     p[0x62] = 0;
     p[0x64] = -1;
+}
+
+void fn_804337F8(unsigned char *p)
+{
+    int i;
+    fn_80399808(p + 0x1a0);
+    i = 0;
+    do {
+        fn_80399808(p);
+        i++;
+        p += 0x68;
+    } while (i < 4);
 }
 
 extern void fn_80399C38(void);
