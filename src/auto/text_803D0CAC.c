@@ -4982,8 +4982,10 @@ unsigned char* fn_803F5E6C(void) {
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
 void fn_803F62C8(void) {
 }
+#pragma dont_inline reset
 
 void fn_803F6DD4(void) {
     fn_803F6C7C(0, 0, 0, 0x1f);
