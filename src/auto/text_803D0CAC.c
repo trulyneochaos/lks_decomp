@@ -9041,21 +9041,17 @@ void *fn_804315DC(unsigned char *p, int flag)
     return p;
 }
 
-#pragma global_optimizer off
+#pragma optimize_for_size on
 void fn_80431698(unsigned char *p)
 {
     unsigned int i;
     void *obj;
-    void (**table)(void *);
-    void (*method)(void *);
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
         obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
-        table = *(void (***)(void *))obj;
-        method = table[3];
-        method(obj);
+        (*(void (***)(void *))obj)[3](obj);
     }
 }
-#pragma global_optimizer reset
+#pragma optimize_for_size reset
 void fn_80431700(unsigned char *p)
 {
     p[0x18] = 0;
@@ -9197,8 +9193,9 @@ void fn_804320AC(int **o, unsigned char *a)
 unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 {
     unsigned int i;
+    unsigned int *entry;
     for (i = 0; i < *(unsigned short *)(self + 0x10); ++i) {
-        unsigned int *entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        entry = fn_8044A080(self + 0x18, (unsigned short)i);
         if (entry[0] == key)
             return entry[1];
     }
