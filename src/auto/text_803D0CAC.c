@@ -3667,6 +3667,10 @@ void fn_804315D4(void)
 {
 }
 
+void fn_804315D8(void)
+{
+}
+
 void fn_804317F0(void* self, unsigned int v)
 {
     *(unsigned int*)((char*)self + 0x28) = v;
