@@ -6991,10 +6991,11 @@ extern void fn_8040B820(void);
 extern void fn_8040B81C(void);
 extern void fn_8040B944(void);
 extern void fn_8040BBE4(void);
+#pragma global_optimizer off
 void fn_8040B400(void)
 {
-    void (**callbacks)(void) = (void (**)(void))lbl_80548508;
-    *(callbacks += 5) = fn_8040B47C;
+    void (**callbacks)(void) = (void (**)(void))(lbl_80548508 + 0x14);
+    callbacks[0] = fn_8040B47C;
     callbacks[1] = fn_8040B508;
     callbacks[2] = 0;
     callbacks[3] = fn_8040B60C;
@@ -7006,7 +7007,7 @@ void fn_8040B400(void)
     callbacks[9] = fn_8040BBE4;
     fn_804038B4(3);
 }
-
+#pragma global_optimizer reset
 extern unsigned char lbl_80540E80[];
 void fn_803EA7D8(void *);
 void fn_803EA9E0(void *, void (*)(void));
@@ -7035,6 +7036,16 @@ void fn_8040DB18(void *self, unsigned short value)
 {
     unsigned short arg = value;
     fn_8040BD34(self, 7, &arg);
+}
+
+void fn_8040DBAC(unsigned char *self, unsigned int index, int unused, unsigned short status)
+{
+    unsigned short result = status;
+    unsigned char *p = fn_8040B080(self, index);
+    if (self[0x6c] != 5 && result == 0)
+        fn_8040A6CC(self, index);
+    else
+        fn_8040C978((int)p, 0xb, (int)&result);
 }
 
 extern void fn_8040E4B0(char *, int, int, int, int, int);
