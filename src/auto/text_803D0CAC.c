@@ -7713,7 +7713,7 @@ void fn_80414598(unsigned char *self)
 unsigned char fn_804153F4(unsigned char *key, unsigned char *entry)
 {
     unsigned short type = *(unsigned short *)key;
-    if (type != (*(unsigned short *)(entry + 6) & 0xfff))
+    if (type != (*(unsigned short *)(entry + 6) & 0xfffu))
         return 0;
     if (type == 2)
         return *(unsigned short *)(key + 4) == *(unsigned short *)(entry + 8);
