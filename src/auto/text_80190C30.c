@@ -5,3 +5,9 @@ void* fn_80190C30(void* p)
 {
     return *(void**)((char*)p + 0x0);
 }
+
+void *fn_80190C38(void *self)
+{
+    return (char *)self + 0x25c;
+}
+
