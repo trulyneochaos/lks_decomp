@@ -7,6 +7,7 @@ extern int fn_80166CB8(void *, int);
 extern void fn_802B6DD0(int);
 extern void fn_8019DF38(void);
 extern void fn_802236CC(char *);
+#pragma use_lmw_stmw on
 void fn_80223648(char *self)
 {
     fn_80166CB8(*(void **)(self + 0x78), 0x12);
