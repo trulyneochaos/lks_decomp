@@ -66,6 +66,8 @@ extern unsigned char lbl_8054DFA0[];
 extern const char lbl_804CEF28[];
 extern const char lbl_804CEF40[];
 extern int fn_8041F3F4(unsigned char);
+extern const char lbl_804D0A30[];
+extern const char lbl_804D0A58[];
 unsigned char* fn_803F5DAC(unsigned char*);
 extern unsigned char lbl_80544730[];
 extern void fn_803F9A9C(void*, void*);
@@ -8772,9 +8774,9 @@ void fn_804383AC(int a)
 {
     void (*fn)(void);
     if (a == 1) {
-        ((unsigned char *)lbl_805541B0[0])[0x92] = 1;
+        *(unsigned char *)(lbl_805541B0[0] + 0x92) = 1;
     }
-    fn = *(void (**)(void))((unsigned char *)lbl_805541B0[0] + 0x20c);
+    fn = *(void (**)(void))(lbl_805541B0[0] + 0x20c);
     if (fn != 0)
         fn();
 }
