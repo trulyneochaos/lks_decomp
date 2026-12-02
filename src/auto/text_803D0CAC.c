@@ -5646,8 +5646,8 @@ int fn_803FE838(unsigned short a)
     unsigned char *p = fn_803E85A8(2);
     if (!p)
         return 0;
-    ((unsigned short *)p)[2] = 0;
     ((unsigned short *)p)[1] = 5;
+    ((unsigned short *)p)[2] = 0;
     p[8] = 17;
     p[9] = 4;
     p[10] = 2;
@@ -5656,7 +5656,7 @@ int fn_803FE838(unsigned short a)
     fn_803FBEB8();
     return 1;
 }
-
+#pragma global_optimizer reset
 int fn_803FE8B4(unsigned short a, unsigned char b) {
     unsigned char *p = fn_803E85A8(2);
     if (p == 0) return 0;
@@ -5683,13 +5683,14 @@ int fn_803FEAB8(unsigned short a) {
     return 1;
 }
 
+#pragma global_optimizer off
 int fn_803FEB34(unsigned short v)
 {
     unsigned char *p = fn_803E85A8(2);
     if (p == 0)
         return 0;
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
+    ((unsigned short *)p)[1] = 5;
+    ((unsigned short *)p)[2] = 0;
     p[8] = 29;
     p[9] = 4;
     p[10] = 2;
@@ -5698,7 +5699,7 @@ int fn_803FEB34(unsigned short v)
     fn_803FBEB8();
     return 1;
 }
-
+#pragma global_optimizer reset
 int fn_803FEBB0(unsigned short v)
 {
     unsigned char *p = fn_803E85A8(2);
@@ -6401,14 +6402,12 @@ int fn_804346A0(int value)
     return fn_803DF150(lbl_804D226C, value);
 }
 
-void fn_80434D60(void);
+unsigned char *fn_80434D60(void);
 void fn_80438080(void);
 void fn_80434854(void) {
     fn_80434D60();
     fn_80438080();
 }
-
-void fn_80434D60(void);
 int fn_8043C6CC();
 void fn_80434878(void) {
     fn_80434D60();
