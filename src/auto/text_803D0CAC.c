@@ -5580,25 +5580,25 @@ int fn_803FDE0C(unsigned int param_1)
 
 int fn_803FDE6C(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
 {
-    short *p = (short *)fn_803E85A8(2);
     unsigned char a, b, c;
+    unsigned char *p = fn_803E85A8(2);
 
     if (p == 0) {
         return 0;
     }
-    p[1] = 8;
-    p[2] = 0;
+    *(unsigned short *)(p + 2) = 8;
+    *(unsigned short *)(p + 4) = 0;
     a = param_1[2];
-    ((unsigned char *)p)[8] = 1;
+    p[8] = 1;
     b = param_1[1];
-    ((unsigned char *)p)[9] = 4;
+    p[9] = 4;
     c = param_1[0];
-    ((unsigned char *)p)[10] = 5;
-    ((unsigned char *)p)[0xb] = a;
-    ((unsigned char *)p)[0xc] = b;
-    ((unsigned char *)p)[0xd] = c;
-    ((unsigned char *)p)[0xe] = param_2;
-    ((unsigned char *)p)[0xf] = param_3;
+    p[10] = 5;
+    p[0xb] = a;
+    p[0xc] = b;
+    p[0xd] = c;
+    p[0xe] = param_2;
+    p[0xf] = param_3;
     fn_803FBEB8();
     return 1;
 }
@@ -8231,6 +8231,12 @@ void fn_80424398(const char *fmt, ...)
 {
 }
 
+void fn_80424558(int a)
+{
+    fn_8042939C(lbl_804D0A30, a, lbl_80550740[0x11]);
+    lbl_80550740[0x11] = 3;
+}
+
 extern unsigned char lbl_805514A0[];
 extern void fn_804249CC(void);
 int fn_8042530C(void *arg0, void *arg1) {
@@ -8316,16 +8322,18 @@ void fn_8042682C(void)
 extern const char lbl_804D0D70[];
 extern int lbl_8055840C;
 extern void fn_803EE2E8(void);
+#pragma global_optimizer off
 int fn_8042686C(void)
 {
-    unsigned char *base = lbl_80550740;
+    unsigned char *base;
     int enabled;
     int result;
     fn_8042939C(lbl_804D0D70);
     lbl_8055840C = 1;
+    base = lbl_80550740;
     result = 0;
     enabled = OSDisableInterrupts();
-    if ((unsigned char)base[0x708] == 3) {
+    if ((int)base[0x708] == 3) {
         if ((signed char)base[0x6e8] != 0) {
             if (base[0xc] == 3)
                 fn_803EE2E8();
@@ -8336,8 +8344,7 @@ int fn_8042686C(void)
     OSRestoreInterrupts(enabled);
     return result;
 }
-
-#pragma dont_inline reset
+#pragma global_optimizer reset
 void fn_80426BA0(void)
 {
     fn_80427020();
