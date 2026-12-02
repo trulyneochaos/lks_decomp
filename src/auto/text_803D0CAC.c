@@ -6166,6 +6166,12 @@ void fn_8040D91C(int a, void* b)
     fn_803E8690(b);
 }
 
+void fn_8040DB18(void *self, unsigned short value)
+{
+    unsigned short arg = value;
+    fn_8040BD34(self, 7, &arg);
+}
+
 void fn_8040DDE0(char *self, int a, int b, int c)
 {
     if ((unsigned char)self[0x6c] == 5)
