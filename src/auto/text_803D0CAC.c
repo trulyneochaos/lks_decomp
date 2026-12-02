@@ -6006,6 +6006,7 @@ void fn_803FFBA8(unsigned char *p, unsigned int a, unsigned int b)
     fn_803FBEB8();
 }
 
+#pragma schedule on
 int fn_803FFDAC(void)
 {
     short *p = fn_803E85A8(2);
@@ -6019,7 +6020,7 @@ int fn_803FFDAC(void)
     fn_803FBEB8();
     return 1;
 }
-
+#pragma schedule reset
 void fn_803FFE68(unsigned char *p)
 {
     ((short *)p)[1] = 3;
@@ -6030,6 +6031,7 @@ void fn_803FFE68(unsigned char *p)
     fn_803FBEB8();
 }
 
+#pragma schedule on
 int fn_803FFE90(void)
 {
     short *p = fn_803E85A8(2);
@@ -6043,8 +6045,7 @@ int fn_803FFE90(void)
     fn_803FBEB8();
     return 1;
 }
-
-#pragma scheduling on
+#pragma schedule reset
 int fn_803FFEF0(unsigned short a)
 {
     unsigned char *p = fn_803E85A8(2);
@@ -6087,6 +6088,22 @@ void fn_80400404(void *buffer, int value)
     p[11] = value;
     fn_803FBEB8();
 }
+
+extern void fn_8040BD34(void *, int, unsigned short *);
+extern unsigned char lbl_805477D0[];
+extern void fn_804006B0(void);
+void fn_80400588(void)
+{
+    unsigned char *p = lbl_805477D0;
+    memset(p, 0, 0x144);
+    p[0xca] = 1;
+    *(unsigned short *)(p + 0xcc) = 0x40;
+    p[0x106] = 1;
+    *(unsigned short *)(p + 0x108) = 0x40;
+    *(void (**)(void))(p + 0x2c) = fn_804006B0;
+    p[0x141] = 0;
+}
+
 #pragma scheduling reset
 
 extern void fn_80403A50(int);
