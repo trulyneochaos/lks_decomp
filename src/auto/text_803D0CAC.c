@@ -4237,6 +4237,7 @@ done:
     return r;
 }
 
+#pragma dont_inline on
 void fn_803F1928(void)
 {
     S80544C58Entry *e = (S80544C58Entry *)(lbl_80544C58 + 0x34);
