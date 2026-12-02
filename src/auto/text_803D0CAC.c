@@ -75,6 +75,8 @@ void fn_803FF9C4(void*, int);
 void fn_803F3AAC(void (*)(void));
 void fn_80404298(int, int, int);
 void fn_803EE05C(void);
+void fn_8040FE6C(void*, int, int, void*, int, int);
+void fn_80400404(void*, int);
 void fn_803F537C(int, int, int);
 void fn_803F57F8(int, int, int);
 void fn_803EE6E4(void);
