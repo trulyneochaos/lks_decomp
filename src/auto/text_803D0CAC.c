@@ -4397,6 +4397,16 @@ void fn_803F2754(P80544C58* p) {
     }
 }
 
+int fn_803F2950(int v) {
+    if (v == 0) {
+        G80544C58->slots[4].unk58 = 0;
+    } else {
+        if (G80544C58->slots[4].unk58 != 0) return 2;
+        G80544C58->slots[4].unk58 = v;
+    }
+    return 0;
+}
+
 int fn_803F2F18(void* key)
 {
     unsigned char* e;
