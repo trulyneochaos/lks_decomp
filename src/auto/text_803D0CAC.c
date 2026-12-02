@@ -6548,6 +6548,19 @@ void fn_804068DC(void *id, unsigned char value)
     }
 }
 
+void fn_8040695C(void)
+{
+    extern void fn_80409794(void *);
+    unsigned char *p = lbl_80547D20 + 8;
+    int i = 0;
+    do {
+        if (p[0] && *(int *)(p + 4) == 2)
+            fn_80409794(p);
+        i++;
+        p += 0x5c;
+    } while (i < 4);
+}
+
 void fn_80406AA4(void *key)
 {
     char *p = fn_80407CEC(key);
