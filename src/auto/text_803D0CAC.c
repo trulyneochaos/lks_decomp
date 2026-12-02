@@ -7862,6 +7862,25 @@ void fn_80419940(int index, int channel)
     fn_803F08A0(p[0x8c3]);
 }
 
+int fn_80419A28(int index, int* out)
+{
+    unsigned char* p = lbl_8054CF90[index];
+    int level = OSDisableInterrupts();
+    int r;
+    if (out != 0)
+        *out = p[0x8c1];
+    r = *(int*)(p + 0x8bc);
+    if (r != -1) {
+        if (p[0x8c1] == 0xfd) {
+            r = -1;
+        } else if (*(int*)(p + 0x8dc) == 0) {
+            r = -2;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return r;
+}
+
 extern char lbl_804CEF6C[];
 extern char lbl_804CEF88[];
 extern char lbl_804CEFA4[];
