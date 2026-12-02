@@ -3,6 +3,11 @@
 
 void fn_80118104(void* p);
 void fn_80118104(void* p);
+__declspec(noinline) int fn_801181C0(void *p)
+{
+    return *(int *)((char *)p + 0x73c);
+}
+
 void fn_801181C8(void) {
 }
 
