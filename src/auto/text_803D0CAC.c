@@ -7656,16 +7656,16 @@ char *fn_804102A4(char *p, unsigned int id)
 extern unsigned char lbl_80548920[];
 unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
 
-int* fn_80410EE8(int key)
+unsigned int* fn_80410EE8(unsigned int key)
 {
     unsigned char* b = lbl_80548920;
-    int* p = (int*)(b + 0x1224);
-    int* end = (int*)(b + 0x1224 + *(unsigned short*)(b + 0x1222) * 0x298);
+    unsigned int* p = (unsigned int*)(b + 0x1224);
+    unsigned int* end = (unsigned int*)(b + 0x1224 + *(unsigned short*)(b + 0x1222) * 0x298);
     while (p < end) {
         if (*p == key) {
             return p;
         }
-        p = (int*)((char*)p + 0x298);
+        p = (unsigned int*)((char*)p + 0x298);
     }
     return 0;
 }
