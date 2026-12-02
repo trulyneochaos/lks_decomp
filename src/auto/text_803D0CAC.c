@@ -8370,9 +8370,9 @@ int fn_8042532C(void)
 
 extern void fn_804272E0(void *);
 int fn_804253C4(void) {
-    unsigned char *base = lbl_80550740;
     unsigned char *entry;
     int i;
+    unsigned char *base = lbl_80550740;
     int enabled = OSDisableInterrupts();
     unsigned char state = base[0x6e5];
     OSRestoreInterrupts(enabled);
@@ -8759,6 +8759,40 @@ int fn_8042C838(unsigned char* p, unsigned int idx)
     return *(int*)(p + 8) + (idx % *(unsigned int*)(p + 4)) * 8;
 }
 
+extern float lbl_805574C0, lbl_80558444, lbl_80558440;
+extern const float lbl_8055F7CC;
+extern const char lbl_80557520[];
+extern const char lbl_804D1B08[];
+int fn_8042CD28(unsigned int *data, unsigned int *archive)
+{
+    unsigned int *nodes;
+    unsigned int count;
+    if (data[0] != 0x55aa382d)
+        OSPanic(lbl_80557520, 0x4a, lbl_804D1B08);
+    archive[0] = (unsigned int)data;
+    nodes = (unsigned int *)((unsigned char *)data + data[1]);
+    archive[1] = (unsigned int)nodes;
+    archive[2] = (unsigned int)((unsigned char *)data + data[3]);
+    count = nodes[2];
+    archive[3] = count;
+    archive[4] = (unsigned int)(nodes + count * 3);
+    archive[5] = data[2];
+    archive[6] = 0;
+    return 1;
+}
+
+int fn_8042D06C(unsigned int *archive, int index, unsigned int *entry)
+{
+    unsigned int *nodes = (unsigned int *)archive[1];
+    if (index < 0 || (unsigned int)index >= archive[3] ||
+        (nodes[index * 3] & 0xff000000) != 0)
+        return 0;
+    entry[0] = (unsigned int)archive;
+    entry[1] = nodes[index * 3 + 1];
+    entry[2] = nodes[index * 3 + 2];
+    return 1;
+}
+
 int fn_8042D4E8(unsigned int* p)
 {
     return *(int*)*p + p[1];
@@ -8869,6 +8903,28 @@ void fn_804315D4(void)
 
 void fn_804315D8(void)
 {
+}
+
+void *fn_804315DC(unsigned char *p, int flag)
+{
+    void *node;
+    void *heap;
+    if (p) {
+        *(void **)p = lbl_804D1D78;
+        node = fn_8044A060(p + 8, 0);
+        while (node) {
+            fn_80449FF4(p + 8, node);
+            heap = *(void **)(p + 0x14);
+            if (heap)
+                fn_803DF160(heap, node);
+            else
+                __dl__FPv(node);
+            node = fn_8044A060(p + 8, 0);
+        }
+        if (flag > 0)
+            __dl__FPv(p);
+    }
+    return p;
 }
 
 void fn_80431700(unsigned char *p)
