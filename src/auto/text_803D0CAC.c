@@ -7104,6 +7104,22 @@ void fn_8040B400(void)
     callbacks[9] = fn_8040BBE4;
     fn_804038B4(3);
 }
+
+void fn_8040B47C(int a, int b, unsigned int c, unsigned char d)
+{
+    unsigned char local;
+    int r;
+    local = d;
+    r = fn_8040F710(a, 0);
+    ((unsigned int*)(lbl_80548508 + 0x3c))[b - 0x40] = r;
+    if (r == 0) {
+        fn_80403D14(a, local, b, 4, 0);
+    } else {
+        *(short*)(r + 0x68) = b;
+        fn_8040BD34((void*)r, 0xa, (unsigned short*)&local);
+    }
+}
+
 #pragma global_optimizer reset
 extern unsigned char lbl_80540E80[];
 void fn_803EA7D8(void *);
@@ -7798,6 +7814,18 @@ unsigned char fn_80418770(int index)
     return value;
 }
 
+void fn_804197FC(int index)
+{
+    unsigned char v = lbl_8054DFA0[index];
+    if (v <= 4) {
+        int r = fn_8041F3F4(v);
+        if (r != 0)
+            fn_80424398(lbl_804CEF28, r);
+    } else {
+        fn_80424398(lbl_804CEF40, v);
+    }
+}
+
 extern unsigned char *lbl_8054CF90[];
 void fn_80419940(int index, int channel)
 {
@@ -7882,6 +7910,19 @@ unsigned int fn_8041A05C(void)
     OSRestoreInterrupts(enabled);
     return value;
 }
+
+#pragma global_optimizer off
+extern unsigned char lbl_805583D2;
+void fn_8041BF70(unsigned int value)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned char level = value;
+    if (value == 0) level = 0;
+    if (value >= 0x7f) level = 0x7f;
+    lbl_805583D2 = level;
+    OSRestoreInterrupts(enabled);
+}
+#pragma global_optimizer reset
 
 extern unsigned char lbl_805583D9;
 unsigned char fn_8041C38C(void)
