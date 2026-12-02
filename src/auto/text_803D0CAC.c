@@ -9268,7 +9268,7 @@ void fn_80434918(unsigned char a, unsigned char b, unsigned char c)
     fn_8043CAC4(fn_80434D60(), a, b, c);
 }
 
-void fn_8043CAD4(void);
+void fn_8043CAD4();
 void fn_804349C0(void) {
     fn_80434D60();
     fn_8043CAD4();
@@ -9286,9 +9286,9 @@ void fn_804383AC(int a)
 {
     void (*fn)(void);
     if (a == 1) {
-        *(unsigned char *)(lbl_805541B0[0] + 0x92) = 1;
+        *(unsigned char *)((unsigned char *)*(void **)lbl_805541B0 + 0x92) = 1;
     }
-    fn = *(void (**)(void))(lbl_805541B0[0] + 0x20c);
+    fn = *(void (**)(void))((unsigned char *)*(void **)lbl_805541B0 + 0x20c);
     if (fn != 0)
         fn();
 }
