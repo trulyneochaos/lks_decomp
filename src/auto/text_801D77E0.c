@@ -17,7 +17,7 @@ int fn_801D77E0(int *p, int mode)
     }
     if (ok) {
         if (((int *)p[1])[0] == 0) {
-            ((int *)p[1])[1] = (unsigned char)val;
+            ((int *)p[1])[1] = val;
         }
     }
     return 1;
