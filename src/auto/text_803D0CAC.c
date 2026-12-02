@@ -6047,22 +6047,39 @@ int fn_803FFBEC(int a, int b, int c, unsigned int e)
     return 1;
 }
 
-#pragma schedule on
-int fn_803FFDAC(void)
+int fn_803FFCA8(int a, unsigned int b)
 {
-    short *p = fn_803E85A8(2);
-    if (p == 0)
+    unsigned char *p = fn_803E85A8(2);
+    if (!p)
         return 0;
-    p[1] = 3;
-    p[2] = 0;
-    ((unsigned char *)p)[8] = 1;
-    ((unsigned char *)p)[9] = 0x10;
-    ((unsigned char *)p)[10] = 0;
+    ((short *)p)[1] = 7;
+    ((short *)p)[2] = 0;
+    p[8] = 0x37;
+    p[9] = 0xc;
+    p[10] = 4;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = (b >> 8) & 0xff;
     fn_803FBEB8();
     return 1;
 }
 
-#pragma schedule off
+#pragma optimize_for_size on
+int fn_803FFDAC(void)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0)
+        return 0;
+    *(unsigned short *)(p + 2) = 3;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 1;
+    p[9] = 0x10;
+    p[10] = 0;
+    fn_803FBEB8();
+    return 1;
+}
+#pragma optimize_for_size reset
 int fn_803FFE0C(void)
 {
     short *p = fn_803E85A8(2);
@@ -6189,6 +6206,14 @@ void fn_80400588(void)
     *(unsigned short *)(p + 0x108) = 0x40;
     *(void (**)(void))(p + 0x2c) = fn_804006B0;
     p[0x141] = 0;
+}
+
+void fn_80400AA8(void)
+{
+    unsigned char *p = lbl_805477D0;
+    memcpy(p + 0x70, p + 0x56, 10);
+    fn_80400778(p + 0x56);
+    p[0x6f] = 1;
 }
 
 extern const char lbl_804CB708[], lbl_804CB720[];
