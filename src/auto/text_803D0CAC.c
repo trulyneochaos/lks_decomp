@@ -3362,6 +3362,15 @@ void fn_803EBFF0(void *self)
     fn_803F473C((char *)self + 8);
 }
 
+void fn_803EC040(unsigned char* p)
+{
+    unsigned char buf[8];
+    void* s = fn_803FB8CC(p + 8);
+    if (s) memcpy(buf, s, 8);
+    else memset(buf, 0, 8);
+    fn_803F8FD0(p + 8, p[0xe], p + 0xf, buf);
+}
+
 void fn_803ECA74(void)
 {
     (*(void (**)(int, void*))lbl_80544878)(3, 0);
