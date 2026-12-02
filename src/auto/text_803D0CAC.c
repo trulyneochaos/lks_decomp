@@ -4477,11 +4477,12 @@ int fn_803F337C(void* key)
     unsigned char* e = lbl_80544C58 + 0x1f30;
     unsigned char* found;
 
-    for (i = 0; i < 0x10; i++, e += 0x88) {
+    for (i = 0; i < 0x10; i++) {
         if ((e[0x76] & 0x80) != 0 && fn_803CA3CC(e + 0x1c, key, 6) == 0) {
             found = e;
             goto done;
         }
+        e += 0x88;
     }
     found = 0;
 done:
@@ -6095,28 +6096,30 @@ int fn_803FFCA8(int a, unsigned int b)
     return 1;
 }
 
+#pragma optimize_for_size on
 void fn_803FFD3C(unsigned char *p, int count, unsigned char *data)
 {
-    unsigned short length = (unsigned char)count * 4 - count + 4;
+    int length = (unsigned char)count * 4 - count + 4;
     unsigned char *dst = p + 12;
-    int i;
+    int remaining;
     ((short *)p)[1] = length;
     ((short *)p)[2] = 0;
     p[8] = 0x3a;
     p[9] = 0xc;
-    p[10] = length - 3;
+    p[10] = (unsigned short)length - 3;
     p[11] = count;
-    for (i = 0; i < count; i++) {
+    for (remaining = count; remaining > 0; --remaining) {
+        unsigned char low;
         dst[0] = data[2];
         dst[1] = data[1];
-        dst[2] = data[0];
+        low = data[0];
         data += 3;
+        dst[2] = low;
         dst += 3;
     }
     fn_803FBEB8();
 }
 #pragma optimize_for_size reset
-#pragma schedule reset
 int fn_803FFDAC(void)
 {
     unsigned char *p = fn_803E85A8(2);
@@ -6897,6 +6900,7 @@ void fn_804327FC(void) {
 
 int fn_80432800(char *p) { return *(int *)(p + 0x2c); }
 
+#pragma global_optimizer off
 void fn_80432808(void **self, void ***obj)
 {
     self[1] = obj;
@@ -6904,7 +6908,7 @@ void fn_80432808(void **self, void ***obj)
         ((void (*)(void *, void *))(*obj)[3])(obj, self);
     }
 }
-
+#pragma global_optimizer reset
 void fn_80432834(int* p, int v) {
     p[1] = v;
 }
