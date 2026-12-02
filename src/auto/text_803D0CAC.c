@@ -7216,19 +7216,20 @@ extern void fn_8040D024(void);
 extern void fn_8040D210(void);
 void fn_8040C978(int self, int event, int data)
 {
+    int e = event;
     if (self == 0) {
         if (lbl_80548508[0x414] >= 2) {
-            ((void (*)(int, void*, int))fn_803EAFAC)(0x90001, lbl_804CDAE8, event);
+            ((void (*)(int, void*, int))fn_803EAFAC)(0x90001, lbl_804CDAE8, e);
         }
         return;
     }
     switch (*(unsigned char*)(self + 0x68)) {
-    case 0: fn_8040CA08(); return;
-    case 1: fn_8040CB7C(); return;
-    case 2: fn_8040CED4(); return;
-    case 3: fn_8040CD18(); return;
-    case 4: fn_8040D024(); return;
-    case 5: fn_8040D210(); return;
+    case 0: fn_8040CA08(); break;
+    case 1: fn_8040CB7C(); break;
+    case 2: fn_8040CED4(); break;
+    case 3: fn_8040CD18(); break;
+    case 4: fn_8040D024(); break;
+    case 5: fn_8040D210(); break;
     }
 }
 #pragma global_optimizer reset
@@ -9230,10 +9231,11 @@ void fn_80431AA0(unsigned char* self)
     unsigned int i;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
         void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        (*(void (**)(void*))(*(unsigned char**)obj + 0x10))(obj);
+        void (*f)(void*) = *(void (**)(void*))(*(unsigned char**)obj + 0x10);
+        f(obj);
     }
 }
-
+#pragma frame_pointer reset
 extern int fn_803F5980(void);
 extern void fn_803F5990(void);
 void fn_80431B08(void)
@@ -9465,7 +9467,7 @@ void fn_80432E58(unsigned char *self, int value)
     }
 }
 
-extern void *lbl_80554200;
+extern void *lbl_80554200[];
 extern int fn_8043DBDC(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg) {
@@ -9902,14 +9904,16 @@ void *fn_8043D68C(unsigned char *p, unsigned int key)
 
 void *fn_8043D8E4(int *self)
 {
+    int *node;
     fn_80444378(self);
-    self[10] = 0;
-    self[11] = 0;
+    node = self + 10;
+    node[0] = 0;
+    node[1] = 0;
     self[0] = (int)lbl_804D2FD8;
     self[8] = 0;
     self[9] = 0;
-    self[10] = (int)(self + 10);
-    self[11] = (int)(self + 10);
+    node[0] = (int)node;
+    node[1] = (int)node;
     return self;
 }
 
