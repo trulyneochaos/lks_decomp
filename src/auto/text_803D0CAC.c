@@ -6435,6 +6435,11 @@ void fn_804348D0(void) {
     fn_8043C8CC();
 }
 
+unsigned char fn_804348F4(void)
+{
+    return fn_80434D60()[0x90];
+}
+
 void fn_8043CAD4(void);
 void fn_804349C0(void) {
     fn_80434D60();
