@@ -4109,6 +4109,11 @@ void fn_803F38C0(void)
     fn_803FF2F0();
 }
 
+void *fn_803F49D4(void)
+{
+    return lbl_80544C58 + 0x648;
+}
+
 void fn_803F5378(void)
 {
 }
