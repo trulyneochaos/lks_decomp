@@ -6820,19 +6820,23 @@ void fn_80409270(unsigned char* p)
 unsigned char *fn_80409280(int handle)
 {
     unsigned char *entry = lbl_80547D20 + 0x650;
-    int i;
+    int i, index = 0;
     for (i = 0; i < 2; ++i) {
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
+        ++index;
         entry += 0x2c;
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
+        ++index;
         entry += 0x2c;
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
+        ++index;
         entry += 0x2c;
         if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
             return entry;
+        ++index;
         entry += 0x2c;
     }
     return 0;
@@ -7282,6 +7286,13 @@ void fn_80411BBC(unsigned char *p)
         fn_80411A8C(p, status, 0);
     }
 }
+
+void fn_80414598(unsigned char *self)
+{
+    fn_803EB5D0((int)(self + 8));
+    self[0] = 0;
+}
+
 #pragma global_optimizer reset
 int fn_80415720(void)
 {
