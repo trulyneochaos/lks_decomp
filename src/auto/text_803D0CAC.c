@@ -7642,9 +7642,10 @@ void fn_8040FB94(void* unused, unsigned char* self, unsigned char v)
 {
     unsigned char local[8];
     local[0] = v;
-    if (self[1] == 0) return;
-    if (self[0x68] == 2 || self[0x68] == 3) {
-        fn_8040C978((int)self, 0xf, (int)local);
+    if (self[1] != 0) {
+        if (self[0x68] == 2 || self[0x68] == 3) {
+            fn_8040C978((int)self, 0xf, (int)local);
+        }
     }
 }
 #pragma optimize_for_size reset
@@ -9064,9 +9065,11 @@ void fn_80431108(char* self)
     char* list;
     char* node;
     char* end;
-    void*** obj;
+    void* obj;
+    void (*f)(void*, void*, int, int);
     if (*(int*)(self + 0x14) == 1) {
-        ((void (*)(char*))(*(void***)self)[3])(self);
+        void (*g)(void*) = *(void (**)(void*))(*(unsigned char**)self + 0xc);
+        g(self);
         flag = 1;
         *(float*)(*(int*)(self + 0x24) + 0x10) = *(float*)(self + 0xc);
     } else {
@@ -9076,8 +9079,9 @@ void fn_80431108(char* self)
     node = *(char**)(list + 0x10);
     end = list + 0x10;
     while (node != end) {
-        obj = *(void****)(node + 8);
-        ((void (*)(void***, void*, int, int))(*obj)[0x58 / 4])(obj, *(void**)(self + 0x24), flag, 0);
+        obj = *(void**)(node + 8);
+        f = *(void (**)(void*, void*, int, int))(*(unsigned char**)obj + 0x58);
+        f(obj, *(void**)(self + 0x24), flag, 0);
         node = *(char**)(node);
     }
 }
@@ -9225,8 +9229,8 @@ void fn_80431AA0(unsigned char* self)
 {
     unsigned int i;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
-        void*** obj = *(void****)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        ((void (*)(void***))(*obj)[4])(obj);
+        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
+        (*(void (**)(void*))(*(unsigned char**)obj + 0x10))(obj);
     }
 }
 
@@ -9240,9 +9244,11 @@ void fn_80431B0C(unsigned char *p)
 {
     unsigned int i;
     void *obj;
+    void (**vt)(void *);
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
         obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
-        (*(void (***)(void *))obj)[6](obj);
+        vt = *(void (***)(void *))obj;
+        vt[6](obj);
     }
 }
 
@@ -9252,12 +9258,15 @@ void fn_80431B74(void)
 {
 }
 
-void fn_80431B78(unsigned char* self, void* arg)
+void fn_80431B78(unsigned char *p, void *arg)
 {
     unsigned int i;
-    for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
-        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        ((void (*)(void*, void*))(*(void***)obj)[0x14])(obj, arg);
+    void *obj;
+    void (**vt)(void *, void *);
+    for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
+        obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
+        vt = *(void (***)(void *, void *))obj;
+        vt[0x14](obj, arg);
     }
 }
 
@@ -9499,6 +9508,19 @@ void fn_80433214(unsigned char *p)
         fn_80419F5C(index, 0);
     }
 }
+
+int fn_80433244(int *self, int arg)
+{
+    if (*self >= 4) {
+        return -2;
+    }
+    if (fn_80433B94((unsigned char *)self[8], *self) != 0 || *(unsigned char *)(self + 7) != 0) {
+        return -2;
+    }
+    return fn_80419D3C(*self, arg, fn_804332C8);
+}
+#pragma optimize_for_size reset
+
 #pragma global_optimizer reset
 void fn_804332C8(int i, int status)
 {
@@ -9834,6 +9856,37 @@ void fn_8043CDE4(unsigned char* p)
     *(int*)(p + 0x18) = 0;
     *(unsigned short*)(p + 0x1c) = 0;
 }
+
+int *fn_8043CE1C(int *self, int flag) {
+    if (self != 0) {
+        self[0] = (int)lbl_804D2F50;
+        if (self[6] != 0) {
+            fn_803DF160(lbl_80554200, (void *)self[6]);
+        }
+        if (self[5] != 0) {
+            fn_803DF160(lbl_80554200, (void *)self[5]);
+        }
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
+
+void fn_8043D0F0(char *self, char *arg) {
+    unsigned short i;
+    char *tbl = *(char **)(self + 0xc);
+    int *idx = (int *)(tbl + *(int *)(tbl + 0x10));
+    for (i = 0; i < *(unsigned short *)(*(char **)(self + 0xc) + 0xe); i++) {
+        if (*(unsigned char *)(arg + idx[i] + 0x15) == 1 && fn_8043DBDC(arg + 4) != 0) {
+            char *e = *(char **)(self + 0x18) + i * 16;
+            *(char **)(e + 8) = self;
+            *(unsigned short *)(e + 0xc) = i;
+            fn_80442CF4(arg, *(char **)(self + 0x18) + i * 16);
+        }
+    }
+}
+
 #pragma global_optimizer reset
 void *fn_8043D68C(unsigned char *p, unsigned int key)
 {
@@ -9845,6 +9898,19 @@ void *fn_8043D68C(unsigned char *p, unsigned int key)
         node = *(unsigned char **)node;
     }
     return 0;
+}
+
+void *fn_8043D8E4(int *self)
+{
+    fn_80444378(self);
+    self[10] = 0;
+    self[11] = 0;
+    self[0] = (int)lbl_804D2FD8;
+    self[8] = 0;
+    self[9] = 0;
+    self[10] = (int)(self + 10);
+    self[11] = (int)(self + 10);
+    return self;
 }
 
 #pragma global_optimizer off
@@ -9902,15 +9968,15 @@ void *fn_8043DA88(void *p, int flag)
 
 extern long long fn_80443CE8(void *);
 extern void fn_8043E6D4(long long *, void *, int *);
-void fn_8043DAE0(int *self, char *other)
+void fn_8043DAE0(void ***self, char *other)
 {
+    long long r;
+    int color;
     if ((other[0x50] >> 3) & 1) {
-        long long r;
-        int color;
-        ((void (*)(int *))*(int *)(*self + 0x60))(self);
+        ((void (*)(void *))(*self)[0x18])(self);
         color = 0xff00ff;
         r = fn_80443CE8(self);
-        fn_8043E6D4(&r, self + 0x13, &color);
+        fn_8043E6D4(&r, (char *)self + 0x4c, &color);
     }
 }
 
