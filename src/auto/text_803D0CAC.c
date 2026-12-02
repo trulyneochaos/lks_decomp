@@ -5486,17 +5486,16 @@ void fn_803FCCB4(void)
 #pragma global_optimizer off
 void fn_803FCD14(void)
 {
-    void *f0 = (void *)fn_803FCD84;
-    *(void **)(lbl_80547420 + 0x84) = f0;
-    *(void **)(lbl_80547420 + 0x88) = (void *)fn_803FCF10;
-    *(void **)(lbl_80547420 + 0x8C) = 0;
-    *(void **)(lbl_80547420 + 0x90) = (void *)fn_803FD0EC;
-    *(void **)(lbl_80547420 + 0x94) = (void *)fn_803FD228;
-    *(void **)(lbl_80547420 + 0x98) = (void *)fn_803FD414;
-    *(void **)(lbl_80547420 + 0x9C) = 0;
-    *(void **)(lbl_80547420 + 0xA0) = 0;
-    *(void **)(lbl_80547420 + 0xA4) = (void *)fn_803FD60C;
-    *(void **)(lbl_80547420 + 0xA8) = (void *)fn_803FD71C;
+    ((void **)lbl_80547420)[0x21] = (void *)fn_803FCD84;
+    ((void **)lbl_80547420)[0x22] = (void *)fn_803FCF10;
+    ((void **)lbl_80547420)[0x23] = 0;
+    ((void **)lbl_80547420)[0x24] = (void *)fn_803FD0EC;
+    ((void **)lbl_80547420)[0x25] = (void *)fn_803FD228;
+    ((void **)lbl_80547420)[0x26] = (void *)fn_803FD414;
+    ((void **)lbl_80547420)[0x27] = 0;
+    ((void **)lbl_80547420)[0x28] = 0;
+    ((void **)lbl_80547420)[0x29] = (void *)fn_803FD60C;
+    ((void **)lbl_80547420)[0x2a] = (void *)fn_803FD71C;
 }
 #pragma global_optimizer reset
 
@@ -6076,14 +6075,14 @@ void fn_803FFA38(unsigned char *p, unsigned int a, unsigned int b)
 
 int fn_803FFA7C(unsigned char c)
 {
-    unsigned char *p = fn_803E85A8(2);
+    short *p = (short *)fn_803E85A8(2);
     if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 4;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x20;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[0xb] = c;
+    p[1] = 4;
+    p[2] = 0;
+    ((unsigned char *)p)[8] = 0x20;
+    ((unsigned char *)p)[9] = 0xc;
+    ((unsigned char *)p)[10] = 1;
+    ((unsigned char *)p)[11] = c;
     fn_803FBEB8();
     return 1;
 }
@@ -7040,7 +7039,7 @@ unsigned int fn_8040B1CC(unsigned char *entry, unsigned int old, unsigned int va
 }
 
 extern void fn_804038B4(int);
-extern void fn_8040B47C(void);
+extern void fn_8040B47C(int, int, unsigned int, unsigned char);
 extern void fn_8040B508(void);
 extern void fn_8040B60C(void);
 extern void fn_8040B714(void);
@@ -7052,7 +7051,7 @@ extern void fn_8040BBE4(void);
 void fn_8040B400(void)
 {
     void (**callbacks)(void) = (void (**)(void))(lbl_80548508 + 0x14);
-    callbacks[0] = fn_8040B47C;
+    callbacks[0] = (void (*)(void))fn_8040B47C;
     callbacks[1] = fn_8040B508;
     callbacks[2] = 0;
     callbacks[3] = fn_8040B60C;
@@ -7526,6 +7525,22 @@ int fn_8042D504(void)
 int fn_8042D698(void)
 {
     return 0x1;
+}
+
+void fn_80430F04(unsigned char *p, int mode, float a, float b, float c)
+{
+    float value;
+    *(int *)(p + 0x18) = mode;
+    *(float *)(p + 4) = a;
+    *(float *)(p + 8) = b;
+    *(float *)(p + 0x10) = c;
+    *(int *)(p + 0x14) = 0;
+    p[0x1c] = 0;
+    if (mode == 1)
+        value = (float)(double)a;
+    else
+        value = (float)(double)b;
+    *(float *)(p + 0xc) = value;
 }
 
 void fn_80430F3C(unsigned char *self)
