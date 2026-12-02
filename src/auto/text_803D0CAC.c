@@ -7855,10 +7855,12 @@ unsigned char fn_804153F4(unsigned char *key, unsigned char *entry)
 
 void fn_80415484(unsigned int count, unsigned char *data)
 {
-    unsigned short i;
+    unsigned int i;
+    int end;
     if (count <= 1) return;
-    for (i = 0; i < (int)(count - 1); ++i) {
-        unsigned short *p = (unsigned short *)(data + i * 2);
+    end = (int)count - 1;
+    for (i = 0; (int)(unsigned short)i < end; ++i) {
+        unsigned short *p = (unsigned short *)(data + (unsigned short)i * 2);
         unsigned short next = p[0x28];
         unsigned short current = p[0x27];
         if (current > next) {
@@ -8381,6 +8383,16 @@ int fn_8042686C(void)
 void fn_80426BA0(void)
 {
     fn_80427020();
+}
+
+void fn_80427D58(int a)
+{
+    if (a == 0) {
+        lbl_80558400 = 0;
+        lbl_80550740[0x708] = 0;
+    } else {
+        fn_8042939C(lbl_804D108C);
+    }
 }
 
 int fn_80428CAC(signed char chan) {
