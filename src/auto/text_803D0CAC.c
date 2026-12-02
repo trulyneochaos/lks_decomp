@@ -5095,9 +5095,10 @@ void* fn_803F8534(void* p)
 }
 
 int fn_803F87E4(unsigned int a) {
-    if (a == *(unsigned short*)(lbl_80544C58 + 0x185e) && *(unsigned short*)(lbl_80544C58 + 0x185c) == 4) return 1;
-    if (a == *(unsigned short*)(lbl_80544C58 + 0x1892) && *(unsigned short*)(lbl_80544C58 + 0x1890) == 4) return 1;
-    if (a == *(unsigned short*)(lbl_80544C58 + 0x18c6) && *(unsigned short*)(lbl_80544C58 + 0x18c4) == 4) return 1;
+    unsigned char *b = lbl_80544C58;
+    if (a == *(unsigned short*)(b + 0x185e) && *(unsigned short*)(b + 0x185c) == 4) return 1;
+    if (a == *(unsigned short*)(b + 0x1892) && *(unsigned short*)(b + 0x1890) == 4) return 1;
+    if (a == *(unsigned short*)(b + 0x18c6) && *(unsigned short*)(b + 0x18c4) == 4) return 1;
     return 0;
 }
 
