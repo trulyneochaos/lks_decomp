@@ -6436,11 +6436,10 @@ void fn_80403A50(int handle)
     }
 }
 
-#pragma optimize_for_size on
+#pragma global_optimizer off
 int fn_80403EA4(void *handle, unsigned char *data)
 {
     void *p;
-    void *args = data;
     if (lbl_80547D20[0] >= 3)
         ((void (*)(int, const char *, void *))fn_803EAFAC)(0x80002, lbl_804CBFB0, handle);
     p = fn_804091C8(0, handle);
@@ -6449,11 +6448,11 @@ int fn_80403EA4(void *handle, unsigned char *data)
             ((void (*)(int, const char *, void *))fn_803EAFAC)(0x80001, lbl_804CBFD0, handle);
         return 0;
     }
-    ((volatile unsigned char *)data)[0x24] = 0;
-    fn_80404480(p, 0x17, args);
+    data[0x24] = 0;
+    fn_80404480(p, 0x17, data);
     return 1;
 }
-#pragma optimize_for_size reset
+#pragma global_optimizer reset
 extern unsigned char lbl_804CC054[], lbl_804CC078[];
 extern void *fn_804091C8(int, void *);
 extern void fn_80404480(void *, int, void *);
@@ -6870,6 +6869,14 @@ int fn_80409864(int id)
     return 0;
 }
 
+void fn_804099DC(void)
+{
+    memset(lbl_80548508, 0, 0x418);
+    lbl_80548508[0x65] = 1;
+    lbl_80548508[0x414] = 5;
+    fn_8040B400();
+}
+
 void fn_8040A7D4(unsigned int id)
 {
     extern unsigned char lbl_80548508[];
@@ -6906,6 +6913,22 @@ unsigned char *fn_8040B0D4(unsigned int id)
         }
     }
     return 0;
+}
+
+int fn_8040B15C(unsigned char *entry)
+{
+    unsigned int state = 0;
+    unsigned char *other;
+    if (entry[0x24] != 0 || (other = *(unsigned char **)(entry + 0x6c)) == 0 ||
+        other[0x71] == 0 || *(unsigned int *)(entry + 0x28) > 8000 ||
+        *(unsigned short *)(entry + 0x20) > 0x10)
+        state = 1;
+    if (entry[0x25] == state)
+        return 0;
+    entry[0x25] = state;
+    if (state == 0)
+        return 0x30000;
+    return 0x10000;
 }
 
 extern unsigned char lbl_80540E80[];
