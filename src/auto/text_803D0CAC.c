@@ -7229,6 +7229,16 @@ void fn_8040DE00(unsigned char *self, unsigned int index, int mode)
     fn_8040F9BC(p, 0x3c);
 }
 
+void fn_8040DF48(unsigned char *p, unsigned int index, unsigned int arg)
+{
+    unsigned char *entry = fn_8040B080(p, index);
+    if (!(entry[2] == 2 && entry[0x68] == 4))
+        return;
+    entry[0x69] |= 0x10;
+    fn_8040E7C0(p, index, 1, arg);
+    fn_8040F9BC(entry, 0x3c);
+}
+
 extern unsigned char *fn_8040B080(unsigned char *, unsigned int);
 extern void fn_8040C978(int, int, int);
 void fn_8040DFE0(unsigned char *p, unsigned int index)
