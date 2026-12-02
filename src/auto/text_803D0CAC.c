@@ -87,6 +87,18 @@ void fn_803EB164(int);
 void fn_803EAD04(void);
 void fn_803EADB0(void);
 void fn_803E9F10(void *, int);
+typedef struct S80544C58Entry {
+    unsigned short id;
+    unsigned char pad0[0x108];
+    unsigned short w10a;
+    unsigned short w10c;
+    unsigned char pad2[0xa];
+    unsigned char b118;
+    unsigned char enabled;
+    unsigned char pad3[2];
+} S80544C58Entry;
+extern unsigned char lbl_80544C58[];
+extern void fn_80405D9C(unsigned short, int);
 extern void* memcpy(void*, const void*, unsigned long);
 extern void* memset(void*, int, unsigned long);
 extern void* fn_803FB8CC(void*);
