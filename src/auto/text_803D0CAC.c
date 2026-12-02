@@ -12,7 +12,8 @@ extern void fn_8040C978(int, int, int);
 extern void fn_8040FE08(unsigned char *, int);
 extern void fn_8040AA6C(unsigned char *, int, int);
 extern void fn_8040A01C(unsigned char *, unsigned int, int, int);
-extern const char *lbl_804D2268;
+extern const char *lbl_804D2268[];
+#define lbl_804D2268 (lbl_804D2268[0])
 extern unsigned char *fn_80434D60(void);
 extern void fn_804357A8(void);
 extern const char lbl_804CD2E8[];
