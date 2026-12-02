@@ -8780,14 +8780,17 @@ void fn_804299E4(unsigned char *self, float *value, float target)
 {
     float current = *value;
     float delta = target - current;
-    float limit, factor;
+    float limit, magnitude, factor;
     if (*(int *)(self + 0x534) == 0) {
-        current = delta < 0.0f ? -delta : delta;
+        if (delta < 0.0f)
+            magnitude = -delta;
+        else
+            magnitude = delta;
         limit = *(float *)(self + 0x9c);
-        if (current >= limit) {
+        if (magnitude >= limit) {
             factor = 1.0f;
         } else {
-            factor = current / limit;
+            factor = magnitude / limit;
             factor *= factor;
             factor *= factor;
         }
@@ -8801,6 +8804,30 @@ void fn_804299E4(unsigned char *self, float *value, float target)
             *value = current + *(float *)(self + 0xa0) * (delta - limit);
     }
 }
+
+extern float lbl_805574C0;
+extern float lbl_80558444;
+extern float lbl_80558440;
+void fn_8042C2F8(void)
+{
+    float value = lbl_805574C0;
+    int enabled = OSDisableInterrupts();
+    int i;
+    unsigned char *p;
+    lbl_805574C0 = value;
+    lbl_80558440 = lbl_80558444 = value / 0.38386398553848267f;
+    OSRestoreInterrupts(enabled);
+    i = 3;
+    p = lbl_80552988 + 3 * 0x538;
+    if (fn_8041876C() == 3) {
+        do {
+            fn_80419F5C(i, 0);
+            p[0x51d] = 1;
+            p -= 0x538;
+        } while (--i >= 0);
+    }
+}
+
 #pragma fp_contract reset
 
 void fn_8042C398(int param_1)
@@ -9555,6 +9582,18 @@ void fn_804349C0(void) {
     fn_8043CAD4();
 }
 
+void *fn_80434CA8(char *self, int flag)
+{
+    if (self != 0) {
+        if (self + 0x24 != 0)
+            fn_80449E74(self + 0x24, 0);
+        fn_80444338(self, 0);
+        if (flag > 0)
+            __dl__FPv(self);
+    }
+    return self;
+}
+
 void fn_80434D14(void* a)
 {
     void* p = (void*)fn_804346A0(0x7a0);
@@ -9589,6 +9628,31 @@ int fn_8043C6CC(void* self)
         return -1;
     }
     return *(int*)((char*)self + 0xb8);
+}
+
+void fn_80439890(void *, int, unsigned int *);
+void fn_8043A6C0(void *, int);
+void fn_8043B180(void *, int);
+void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
+{
+    void *object = self[1];
+    void **table = *(void ***)object;
+    void *result = ((void *(*)(void *))table[10])(object);
+    int value = ((int (*)(void *))(*(void ***)result)[25])(result);
+    void *context = self[2];
+
+    switch (event) {
+    case 1:
+        fn_80439890(context, value, flags);
+        break;
+    case 2:
+        fn_8043A6C0(context, value);
+        break;
+    case 0:
+        if (flags[4] & 0x800)
+            fn_8043B180(context, value);
+        break;
+    }
 }
 
 void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
