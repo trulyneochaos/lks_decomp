@@ -5629,7 +5629,7 @@ void fn_80429644(int i, float a, float b) {
 
 void fn_8042C398(int param_1)
 {
-    lbl_80552988[param_1 * 0x538 + 0x520] = 0;
+    *((unsigned char *)lbl_80552988 + param_1 * 0x538 + 0x520) = 0;
 }
 
 void fn_8042C3B4(int i) {
