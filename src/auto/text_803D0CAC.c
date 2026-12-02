@@ -4061,6 +4061,10 @@ void fn_8043319C(void *self)
     fn_80433BE0(*(void **)((char *)self + 0x20), *(int *)self);
 }
 
+void fn_804331AC(void)
+{
+}
+
 extern int fn_803F3B54(void);
 extern unsigned char lbl_8055F718;
 extern unsigned char lbl_8055F720;
