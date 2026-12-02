@@ -4091,7 +4091,7 @@ void fn_803EF7E4(unsigned char* self, unsigned short* o) {
     }
     buf[1] = v;
     buf[0] = 6;
-    if (fn_804015AC() != 0) {
+    if (fn_804015AC((unsigned int)v) != 0) {
         (*(void (**)(int, void*))(lbl_80544A28 + 0x224))(3, buf);
     }
 }
