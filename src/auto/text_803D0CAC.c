@@ -3872,12 +3872,12 @@ void fn_803EE20C(unsigned char a, unsigned char b)
 
 void fn_803EE264(void* src, int a, int b)
 {
-    unsigned short* p = (unsigned short*)fn_803E8408(0x1c);
+    unsigned char* p = (unsigned char*)fn_803E8408(0x1c);
     if (p != 0) {
-        *p = 0x200;
-        memcpy(p + 4, src, 10);
-        *(int*)(p + 10) = a;
-        *(int*)(p + 12) = b;
+        *(unsigned short*)p = 0x200;
+        memcpy(p + 8, src, 10);
+        *(int*)(p + 0x14) = a;
+        *(int*)(p + 0x18) = b;
         fn_803EBA90(p);
     }
 }
@@ -4015,11 +4015,18 @@ void fn_803EF974(unsigned char* self, unsigned short* o) {
     if (self[0x15] != 0) {
         fn_803F0BB0(self, 0x170b, o);
     } else {
+        unsigned char* p = buf;
         self[0x19] = 1;
-        memset(buf, 0, 0x10);
-        fn_803EB5E4(buf + 8, self + 8);
-        fn_803EF4E8(self, buf);
+        memset(p, 0, 0x10);
+        fn_803EB5E4(p + 8, self + 8);
+        fn_803EF4E8(self, p);
     }
+}
+
+void fn_803EFA2C(unsigned char* a, unsigned char* b) {
+    unsigned char* d = *(unsigned char**)(b + 0xc);
+    fn_80429338(*(unsigned short*)(b + 6) & 0xff, d + *(unsigned short*)(d + 4) + 8, *(unsigned short*)(d + 2), a[0x1b], a[0x13], a[0x15]);
+    fn_803EBD30((void**)&d);
 }
 
 void fn_803F00E4(int a) {
@@ -4108,6 +4115,30 @@ void fn_803F38C0(void)
     lbl_80544C58[0x64f] = 5;
     fn_803EB560(lbl_80544C58 + 0x574, 1, 4);
     fn_803FF2F0();
+}
+
+void fn_803F3960(void)
+{
+    unsigned char buf[8];
+    void (*cb)(void *);
+    buf[0] = 0xc;
+    fn_803F6130();
+    fn_803F52C0();
+    cb = *(void (**)(void *))(lbl_80544C58 + 0x5a8);
+    if (cb != 0) {
+        *(void (**)(void *))(lbl_80544C58 + 0x5a8) = 0;
+        cb(0);
+    }
+    cb = *(void (**)(void *))(lbl_80544C58 + 0x5c4);
+    if (cb != 0) {
+        *(void (**)(void *))(lbl_80544C58 + 0x5c4) = 0;
+        cb(buf);
+    }
+    cb = *(void (**)(void *))(lbl_80544C58 + 0x5e0);
+    if (cb != 0) {
+        *(void (**)(void *))(lbl_80544C58 + 0x5e0) = 0;
+        cb(buf);
+    }
 }
 
 void *fn_803F49D4(void)
