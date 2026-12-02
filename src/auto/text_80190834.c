@@ -4,7 +4,10 @@
 
 class CObj80190834 {
 public:
-    unsigned int pad[4];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    unsigned int pad[3];
     int unk10;
 };
 
@@ -16,3 +19,15 @@ struct PMFTable80190834 {
 
 extern PMFTable80190834 lbl_8046E1FC;
 extern "C" void fn_80193150(void *self);
+
+#pragma push
+#pragma optimize_for_size on
+extern "C" int fn_80190834(CObj80190834 *self)
+{
+    PMFTable80190834 tbl;
+    tbl = lbl_8046E1FC;
+    (self->*tbl.m[self->unk10])();
+    fn_80193150(self);
+    return self->unk10;
+}
+#pragma pop
