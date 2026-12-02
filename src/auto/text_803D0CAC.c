@@ -5929,6 +5929,21 @@ int fn_803FF2F0(void)
     fn_803FBEB8();
     return 1;
 }
+
+int fn_803FF508(int a)
+{
+    unsigned char* p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short*)(p + 2) = 4;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 0xa;
+    p[9] = 0xc;
+    p[10] = 1;
+    p[0xb] = a;
+    fn_803FBEB8();
+    return 1;
+}
+
 #pragma global_optimizer reset
 void fn_803FF57C(unsigned char *p, unsigned char *k, unsigned char c)
 {
@@ -6446,6 +6461,28 @@ int fn_80406870(void)
     *(void **)(entry + 0x50) = 0;
     return 1;
 }
+
+extern void fn_80405EC8(void *);
+extern void fn_804079EC(int);
+#pragma global_optimizer off
+void fn_8040799C(void *message)
+{
+    char *p = message;
+    switch (*(unsigned short *)(p + 0x14)) {
+    case 2:
+        fn_80405EC8(*(void **)(p + 0x10));
+        break;
+    case 3:
+        fn_80404480(*(void **)(p + 0x10), 0x1e, 0);
+        break;
+    case 4:
+        fn_804079EC(1);
+        break;
+    case 0x49:
+        break;
+    }
+}
+#pragma global_optimizer reset
 
 unsigned char fn_80407E04(void)
 {
