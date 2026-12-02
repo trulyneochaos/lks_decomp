@@ -35,6 +35,7 @@ void fn_803F3960(void);
 extern unsigned char lbl_8055F718;
 extern unsigned char lbl_8055F720;
 extern unsigned char lbl_804C9080[];
+extern unsigned char lbl_804C9708[];
 void fn_80404360(int, int);
 void fn_803EBAE0(void);
 void* fn_803E85A8(int);
@@ -4138,6 +4139,20 @@ void fn_803F3960(void)
     if (cb != 0) {
         *(void (**)(void *))(lbl_80544C58 + 0x5e0) = 0;
         cb(buf);
+    }
+}
+
+void fn_803F47F4(unsigned char* self)
+{
+    void (*cb)(void*) = *(void (**)(void*))(lbl_80544C58 + 0x5a8);
+    fn_803EB5D0((int)(lbl_80544C58 + 0x590));
+    *(void**)(lbl_80544C58 + 0x5a8) = 0;
+    if (cb != 0) {
+        if (self[0] == 0) {
+            cb(self + 1);
+        } else {
+            cb(0);
+        }
     }
 }
 
