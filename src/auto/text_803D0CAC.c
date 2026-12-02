@@ -4265,8 +4265,8 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
 int fn_803F137C(unsigned char* obj, unsigned int id)
 {
     extern unsigned char* lbl_80557408;
-    unsigned char i;
     unsigned char count = lbl_80557408[0];
+    unsigned char i;
     unsigned int key = (id >> 2) & 0x3f;
     for (i = 0; i < count; i++) {
         if (key == *(unsigned char*)(*(unsigned char**)(lbl_80557408 + 4) + i * 2)) {
@@ -5818,21 +5818,17 @@ int fn_803FF074(unsigned char *p, int a, int b, unsigned int value)
         if (p == 0)
             return 0;
     }
-    {
-    unsigned short length = 9, offset = 0;
-    unsigned char command = 5, group = 8, size = 6;
-    *(unsigned short *)(p + 2) = length;
-    *(unsigned short *)(p + 4) = offset;
-    p[8] = command;
-    p[9] = group;
-    p[10] = size;
+    *(unsigned short *)(p + 2) = 9;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 5;
+    p[9] = 8;
+    p[10] = 6;
     p[11] = a;
     p[12] = a >> 8;
     p[13] = b;
     p[14] = b >> 8;
     p[15] = value;
     p[16] = value >> 8;
-    }
     fn_803FBEB8();
     return 1;
 }
@@ -5914,14 +5910,21 @@ int fn_803FF25C(int first, unsigned short second)
 
 int fn_803FF2F0(void)
 {
+    unsigned short length, reserved;
+    unsigned char opcode, group, size;
     unsigned short *header = fn_803E85A8(2);
     unsigned char *p = (unsigned char *)header;
     if (!header) return 0;
-    header[1] = 3;
-    header[2] = 0;
-    p[8] = 3;
-    p[9] = 12;
-    p[10] = 0;
+    length = 3;
+    reserved = 0;
+    header[1] = length;
+    opcode = 3;
+    group = 12;
+    size = 0;
+    header[2] = reserved;
+    p[8] = opcode;
+    p[9] = group;
+    p[10] = size;
     
     fn_803FBEB8();
     return 1;
@@ -5994,6 +5997,13 @@ void fn_803FFE68(unsigned char *p)
     p[9] = 0x10;
     p[10] = 0;
     fn_803FBEB8();
+}
+
+extern void fn_80403A50(int);
+void fn_80403888(void)
+{
+    fn_80403A50(0x11);
+    fn_80403A50(0x13);
 }
 
 unsigned char fn_80404460(unsigned int v) {
