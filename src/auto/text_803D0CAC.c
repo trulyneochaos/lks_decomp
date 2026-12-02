@@ -6048,7 +6048,7 @@ void fn_803FF57C(unsigned char *p, unsigned char *k, unsigned char c)
     fn_803FBEB8();
 }
 
-#pragma opt_propagation off
+#pragma global_optimizer off
 int fn_803FF79C(unsigned char* k, unsigned char c)
 {
     unsigned char* p = fn_803E85A8(2);
@@ -6068,7 +6068,7 @@ int fn_803FF79C(unsigned char* k, unsigned char c)
     fn_803FBEB8();
     return 1;
 }
-#pragma opt_propagation reset
+#pragma global_optimizer reset
 void fn_803FF98C(void *buffer, int value)
 {
     unsigned char *p = buffer;
@@ -8365,8 +8365,8 @@ int fn_8042532C(void)
 
 extern void fn_804272E0(void *);
 int fn_804253C4(void) {
-    unsigned char *entry;
     int i;
+    unsigned char *entry;
     unsigned char *base = lbl_80550740;
     int enabled = OSDisableInterrupts();
     unsigned char state = base[0x6e5];
@@ -8750,6 +8750,17 @@ void fn_8042C3B4(int i) {
     p[0x520] = 1;
 }
 
+void fn_8042C6A8(int index, int result)
+{
+    unsigned char *p = lbl_80552988 + index * 0x538;
+    if (result == 0 && *(void (**)(int, int))(p + 0x4d8) && p[0x523] == 0) {
+        p[0x523] = 1;
+        (*(void (**)(int, int))(p + 0x4d8))(index, 1);
+        p[0x522] = 0;
+    }
+    p[0x51f] = 0;
+}
+
 int fn_8042C838(unsigned char* p, unsigned int idx)
 {
     return *(int*)(p + 8) + (idx % *(unsigned int*)(p + 4)) * 8;
@@ -8923,6 +8934,15 @@ void *fn_804315DC(unsigned char *p, int flag)
     return p;
 }
 
+void fn_80431698(unsigned char *p)
+{
+    unsigned int i;
+    for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
+        void *obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
+        (*(void (***)(void *))obj)[3](obj);
+    }
+}
+
 void fn_80431700(unsigned char *p)
 {
     p[0x18] = 0;
@@ -8939,6 +8959,22 @@ void fn_80431700(unsigned char *p)
 void fn_804317F0(void* self, unsigned int v)
 {
     *(unsigned int*)((char*)self + 0x28) = v;
+}
+
+void fn_804317F8(unsigned char *p, void *obj)
+{
+    void **node;
+    void *heap;
+    for (node = fn_8044A060(p + 8, 0); node; node = fn_8044A060(p + 8, node)) {
+        if (node[1] == obj)
+            break;
+    }
+    fn_80449FF4(p + 8, node);
+    heap = *(void **)(p + 0x14);
+    if (heap)
+        fn_803DF160(heap, node);
+    else
+        __dl__FPv(node);
 }
 
 unsigned int fn_80431898(unsigned char *p, int index)
@@ -9015,6 +9051,17 @@ void fn_804320AC(int **o, unsigned char *a)
 {
     void (**vt)(int **, void *) = *(void (***)(int **, void *))o;
     vt[0x18](o, *(unsigned char **)(a + 0x10) + 0x10);
+}
+
+unsigned int fn_804321E0(unsigned char *self, unsigned int key)
+{
+    unsigned int i;
+    for (i = 0; i < *(unsigned short *)(self + 0x10); ++i) {
+        unsigned int *entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        if (entry[0] == key)
+            return entry[1];
+    }
+    return 0;
 }
 
 int fn_80432454(char* p) {
