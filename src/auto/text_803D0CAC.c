@@ -5103,23 +5103,25 @@ void fn_803F7B04(void)
 
 int fn_803F8230(unsigned int i)
 {
-    unsigned char *p = lbl_80544C58 + i * 0x34;
+    unsigned short *q = (unsigned short*)(lbl_80544C58 + i * 0x34 + 0x185c);
     unsigned short s;
-    if (i >= 3) return 7;
-    s = *(unsigned short*)(p + 0x185c);
-    if (s == 0) return 7;
-    if (*(unsigned short*)(p + 0x185e) == 0xffff || s == 6) {
-        *(unsigned short*)(p + 0x185e) = 0xffff;
-        *(unsigned short*)(p + 0x185c) = 0;
-        *(unsigned int*)(p + 0x1864) = 0;
-        return 0;
+    int r;
+    if (i >= 3 || (s = q[0]) == 0)
+        return 7;
+    if (q[1] == 0xffff || s == 6) {
+        q[1] = 0xffff;
+        q[0] = 0;
+        *(unsigned int*)(q + 4) = 0;
+        r = 0;
+    } else {
+        q[0] = 5;
+        if (fn_803FE114(q[1], 0x13) == 0) {
+            q[0] = s;
+            r = 3;
+        } else
+            r = 1;
     }
-    *(unsigned short*)(p + 0x185c) = 5;
-    if (fn_803FE114(*(unsigned short*)(p + 0x185e), 0x13) == 0) {
-        *(unsigned short*)(p + 0x185c) = s;
-        return 3;
-    }
-    return 1;
+    return r;
 }
 
 void fn_803F82E8(void *k)
@@ -5561,6 +5563,36 @@ int fn_803FE8B4(unsigned short a, unsigned char b) {
     return 1;
 }
 
+int fn_803FEAB8(unsigned short a) {
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short *)(p + 2) = 5;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0x1b;
+    p[9] = 4;
+    p[10] = 2;
+    p[0xb] = a;
+    p[0xc] = a >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
+int fn_803FEB34(unsigned short v)
+{
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0)
+        return 0;
+    *(unsigned short *)(p + 2) = 5;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0x1d;
+    p[9] = 4;
+    p[10] = 2;
+    p[0xb] = v;
+    p[0xc] = v >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
 unsigned char fn_80404460(unsigned int v) {
     if (v != 0xff) {
         lbl_80547D20[0] = v;
@@ -5996,6 +6028,11 @@ void fn_8043319C(void *self)
 
 void fn_804331AC(void)
 {
+}
+
+int fn_80433B94(unsigned char* base, int i)
+{
+    return *(int*)(base + i * 0x68 + 0x50) != 0;
 }
 
 extern int fn_803F3B54(void);
