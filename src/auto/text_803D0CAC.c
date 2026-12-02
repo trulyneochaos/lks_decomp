@@ -49,7 +49,7 @@ extern unsigned char lbl_804955C4[];
 extern unsigned char lbl_805449F8[];
 extern unsigned char* lbl_805573F0;
 extern void fn_803EE6FC(void);
-extern void fn_803EEDFC(void);
+extern void fn_803EEDFC(unsigned char*, unsigned char, unsigned short, unsigned char);
 extern void fn_803F6E70(int, void*, void*);
 extern void fn_803EEA7C(void*, int);
 void fn_803EBB9C(void*);
@@ -4057,6 +4057,17 @@ unsigned char* fn_803F35E8(unsigned int id)
     unsigned char* p = lbl_80544C58 + 0x1f30;
     for (i = 0; i < 16; i++, p += 0x88) {
         if ((p[0x76] & 0x80) && *(unsigned short*)(p + 0x18) == id)
+            return p;
+    }
+    return 0;
+}
+
+unsigned char* fn_803F36A0(void* key)
+{
+    int i;
+    unsigned char* p = lbl_80544C58 + 0x1f30;
+    for (i = 0; i < 16; i++, p += 0x88) {
+        if ((p[0x76] & 0x80) && fn_803CA3CC(p + 0x1c, key, 6) == 0)
             return p;
     }
     return 0;
