@@ -9,6 +9,7 @@ int fn_80133804(void* self, void* key);
 void fn_8014EE98(void* g, int a, void* buf, int n);
 #pragma push
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_8014399C(void* self, int key)
 {
     Buf8014399C buf;
