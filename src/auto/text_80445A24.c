@@ -114,3 +114,9 @@ void fn_80447EA4(VObj *o)
     o->v21();
 }
 
+extern "C" char lbl_80554220[];
+extern "C" void *fn_80447EB4(void)
+{
+    return lbl_80554220;
+}
+
