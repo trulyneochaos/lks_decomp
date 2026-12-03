@@ -14,8 +14,24 @@ extern float fn_80451410(float);
 extern void fn_80092BF0(float *, float *, float *, float);
 
 typedef struct {
-    char pad0[0xc];
+    char pad0[0x24];
     float x, y, z;
     float ux, uy, uz;
     char pad1[4];
 } Obj80127C44;
+
+void fn_80127C44(Obj80127C44 *self)
+{
+    float v[3];
+    float t[3];
+
+    self->x = fn_8007235C(lbl_8055A640 + self->x);
+    self->y = fn_8007235C(lbl_8055A644 + self->y);
+    self->z = fn_8007235C(lbl_8055A648 + self->z);
+    fn_8004BFF4(v, &self->x, &self->ux);
+    t[0] = fn_80451410(lbl_8055A628 * self->x) * v[0];
+    t[1] = fn_80451410(lbl_8055A628 * self->y) * v[1];
+    t[2] = fn_80451410(lbl_8055A628 * self->z) * v[2];
+    fn_8004BFD8(&self->ux, &self->ux, lbl_8055A64C);
+    fn_80092BF0((float *)self, (float *)self, t, lbl_8055A650);
+}
