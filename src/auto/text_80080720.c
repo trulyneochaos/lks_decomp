@@ -19,4 +19,3 @@ int fn_80080720(char *p, unsigned int i, int a)
     OSReport((char *)0x80460198 + 0x7f);
     return 1;
 }
-extern char lbl_80460198[];
