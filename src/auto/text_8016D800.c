@@ -156,5 +156,7 @@ public:
     virtual void s588(); virtual void s589(); virtual void s590(); virtual void s591();
     virtual void s592(); virtual void s593(); virtual void s594(); virtual void s595();
     virtual void s596(); virtual void s597(); virtual void s598(); virtual void s599();
+    char pad[8];
+    int field_c;
 };
 
