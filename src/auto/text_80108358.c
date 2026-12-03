@@ -16,10 +16,10 @@ extern const Pair lbl_80465BC8[];
 int fn_80108358(int a, int *b, int *out)
 {
     int tmp[3];
-    int n;
+    unsigned int n;
     int count;
     int i;
-    int rem;
+    unsigned int rem;
     Pair *p;
 
     tmp[0] = b[0];
