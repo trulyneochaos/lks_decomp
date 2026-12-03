@@ -6,7 +6,7 @@ extern void __dl__FPv(void *p);
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void *dtor_8005DE60(void *p, int flag)
+void *dtor_8005DE60(void *p, short flag)
 {
     if (p != 0) {
         if (p != 0) {
