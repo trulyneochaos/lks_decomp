@@ -10,7 +10,7 @@ void fn_803C35E4(int, int, int, int);
 void fn_803C30E4(int, int);
 void fn_803C1BB0(int, int, int, int, int, int, int);
 void fn_802EED58(int, int, int, int, float, float, float, float, float);
-extern unsigned short lbl_804D846C;
+extern char lbl_804D846C[];
 extern float lbl_8055E234;
 extern float lbl_8055E238;
 extern float lbl_8055E250;
