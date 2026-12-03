@@ -5,9 +5,9 @@ typedef struct {
     int f8;
     int fc;
     int f10;
-    char pad14[0x14];
-    unsigned char f28;
-    char pad29[0xb];
+    char pad14[0x10];
+    unsigned char f24;
+    char pad25[0xf];
     int f34;
     unsigned char f38;
 } Work;
@@ -34,7 +34,7 @@ int fn_80182FF0(void *a, void *b, int c, int d, void *e, int f, int g)
     fn_8007BBF0(&w, e, f);
     w.f38 = 4;
     w.f34 = 2;
-    w.f28 = 1;
+    w.f24 = 1;
     w.f8 = c;
     w.fc = d;
     w.f10 = (int)b;
