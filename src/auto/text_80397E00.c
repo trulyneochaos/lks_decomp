@@ -497,6 +497,7 @@ static inline unsigned int rdHID2(void)
     return v;
 }
 
+#define HID2 920
 void PPCMthid2_asm(unsigned int);
 
 extern unsigned int lbl_80557FE0;
