@@ -22,6 +22,10 @@ void CPackFile::CPackFile_1(char* FilePointer)
     PackInfo = CPackInfo();
 }
 
+extern "C" int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
+{
+    return self->CPackFile::GetPackageType(FilePointer);
+}
 int CPackFile::GetPackageType(char* FilePointer)
 {
     char magicF[5];
