@@ -22,7 +22,7 @@ void *fn_800DC970(char *name, char *src)
     strcpy(buf + 0x20, name);
     *(int *)(buf + 0x38) = *(int *)src;
     fn_8004BDB4((float *)(buf + 0x3c), (float *)(src + 4));
-    *(void **)(buf + 0x48) = fn_80072160(&lbl_804D846C);
+    *(void **)(buf + 0x48) = fn_80072160(&lbl_804D846C, *(float *)(src + 0x10));
     {
         void *r = fn_800DCCA0(buf);
         dtor_800DCA28(buf, -1);
