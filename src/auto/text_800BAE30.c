@@ -1,2 +1,31 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void *fn_800733DC(int, void *);
+void *fn_800BACE0(void *);
+void fn_8007347C(void *, void *);
+void fn_803C7660(int, int, int);
+void *memcpy(void *, const void *, unsigned long);
+int fn_8008FBA8(void *, void *);
+#pragma use_lmw_stmw on
+#pragma exception_handling on
+#pragma pool_data off
+int fn_800BAE30(char *self, void *src)
+{
+    void *dest;
+
+    if (src == 0)
+        return 0;
+    if (*(unsigned char *)(self + 0x34) == 0)
+        return 0;
+    dest = fn_800733DC(0x60, self + 0x10);
+    if (dest != 0) {
+        fn_800BACE0(dest);
+        fn_8007347C(dest, self + 0x10);
+        fn_803C7660(0, 0, 0);
+    }
+    if (dest == 0)
+        return 0;
+    memcpy(dest, src, 0x60);
+    return fn_8008FBA8(self, dest);
+}
