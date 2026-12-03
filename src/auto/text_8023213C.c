@@ -5,6 +5,7 @@ extern void *fn_800733DC(unsigned long, void *);
 extern void *fn_802321C8(void *);
 extern void fn_802322E0(void *, void *);
 extern void *volatile lbl_80557A38;
+#pragma global_optimizer off
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
