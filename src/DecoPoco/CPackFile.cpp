@@ -24,24 +24,11 @@ CPackFile::CPackFile()
     GetPackageType(0);
 }
 
-#pragma cplusplus on
-#pragma cplusplus reset
-void CPackFile::CPackFile_1(char* FilePointer)
-{
-    PackageType = 0;
-    PackInfo = CPackInfo();
-}
-
 void CPackFile::SetPackPadding()
 {
 }
-#pragma cplusplus reset
 extern "C" const char lbl_805588D0[5];
 extern "C" const char lbl_805588D8[5];
-extern "C" void __dt__9CPackInfoFv(CPackInfo *, int);
-extern "C" void __dl__FPv(void *);
-#pragma cplusplus on
-#pragma cplusplus reset
 int CPackFile::GetPackageType(char* FilePointer)
 {
     char magicF[5];
