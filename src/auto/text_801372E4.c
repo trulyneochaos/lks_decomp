@@ -5,6 +5,11 @@ extern float lbl_8055A828;
 void fn_80136EE0(void* a, void* b, float c);
 void fn_80135EEC(void* a, void* b, int c);
 extern void fn_80135EEC();
+int fn_801372E4(void *a, void *b)
+{
+    return *(unsigned short *)((char *)b + 4) == 0;
+}
+
 int fn_8013731C(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 3; }
 
 int fn_80137330(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 4; }
