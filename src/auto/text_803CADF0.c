@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    char left;
+    unsigned char left;
     char sign;
     unsigned char width_set;
     unsigned char alt;
@@ -37,7 +37,9 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
         base = 10;
 
         if (value < 0) {
-            unsigned_num = -unsigned_num;
+            if (value != -2147483648) {
+                unsigned_num = -unsigned_num;
+            }
             minus = 1;
         }
         break;
@@ -66,12 +68,7 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
         if (n < 10) {
             n += '0';
         } else {
-            n -= 10;
-
-            if (f->conv == 'x')
-                n += 'a';
-            else
-                n += 'A';
+            n = f->conv == 'x' ? n + ('a' - 10) : n + ('A' - 10);
         }
 
         *--p = n;
@@ -86,15 +83,18 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
     if (f->left == 2) {
         f->prec = f->width;
 
-        if (minus || f->sign != 0)
+        if (minus || f->sign != 0) {
             --f->prec;
+        }
 
-        if (base == 16 && f->alt)
+        if (base == 16 && f->alt) {
             f->prec -= 2;
+        }
     }
 
-    if (buf - p + f->prec > 0x1fd)
+    if (buf - p + f->prec > 0x1fd) {
         return 0;
+    }
 
     while (digits < f->prec) {
         *--p = '0';
@@ -116,3 +116,4 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
 
     return p;
 }
+#pragma global_optimizer reset
