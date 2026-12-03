@@ -4,6 +4,8 @@
 extern char lbl_8049AC30[];
 extern void fn_80090740(void *);
 extern void fn_802A1A3C(void *);
+typedef struct { int a; short b; } ZeroPair;
+static const ZeroPair sZeroPair = { 0, 0 };
 typedef struct {
     char pad0[0x1c];
     int f1c;
