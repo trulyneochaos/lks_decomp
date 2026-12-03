@@ -1007,9 +1007,7 @@ unsigned int fn_8039A820(void)
     return (v >> 24) & 0xF;
 }
 
-void* OSGetStackPointer(void) {
-    return (void*)0;
-}
+static inline void* OSGetStackPointer(void) { return (void*)0; }
 
 void* memset(void* dst, int val, unsigned long n);
 extern char lbl_805580CC;
