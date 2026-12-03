@@ -529,7 +529,7 @@ void __mtmsr(unsigned int);
 unsigned int __mfspr(int);
 unsigned int PPCMfmsr(void)
 {
-    return __cntlzw(1);
+    return rdMSR();
 }
 
 void PPCMtmsr(unsigned int value)
