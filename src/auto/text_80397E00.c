@@ -629,12 +629,12 @@ extern void __mtspr(int, unsigned int);
 
 static inline void wrHID2(register unsigned int v)
 {
-    __mtspr(HID2, v);
+    wrHID0(v);
 }
 
 static inline void wrWPAR(register unsigned int v)
 {
-    __mtspr(WPAR, v);
+    wrL2CR(v);
 }
 
 void PPCMthid2(register unsigned int value)
@@ -644,7 +644,7 @@ void PPCMthid2(register unsigned int value)
 #pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
 {
-    wrWPAR(value);
+    wrL2CR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
@@ -656,6 +656,10 @@ extern int fn_803A1F1C(void);
 void PPCDisableSpeculation(void)
 {
     fn_80397E18(PPCMfhid0() | 0x200);
+}
+
+void PPCSetFpNonIEEEMode(void)
+{
 }
 
 struct OSContext;
