@@ -34,6 +34,8 @@ static void copyVec2(float* d, const Vec2_8030CA78* v) {
     d[1] = v->y;
 }
 
+extern void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v,
+                           float sx, float sy, float sz);
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     mtxScalePS(m, (const Vec2_8030CA78*)(const float*)v, s, s, s);
 }
