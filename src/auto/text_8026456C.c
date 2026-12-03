@@ -10,6 +10,14 @@ typedef struct Obj {
     virtual void z10(); virtual void z11(); virtual void z12();
     virtual unsigned short getId();
 } Obj;
+#pragma cplusplus on
+typedef struct ObjB {
+    V64(p) V64(q)
+    virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3(); virtual void z4();
+    virtual void z5(); virtual void z6(); virtual void z7(); virtual void z8(); virtual void z9();
+    virtual void z10(); virtual void z11(); virtual void z12();
+    virtual unsigned short getId(int a);
+} ObjB;
 #pragma cplusplus reset
 
 extern unsigned long fn_800AEE70(void);
@@ -17,9 +25,9 @@ extern int fn_800B3E78(void *mgr, unsigned int i);
 extern int fn_80231BAC(unsigned short id);
 void fn_8026456C(char *self)
 {
-    Obj *obj;
     unsigned int i;
     unsigned short id;
+    Obj *obj;
     *(int *)(self + 0xad8) = -1;
     if (*(signed char *)(self + 0x732) == 0) {
         for (i = 0; i < 0x40; i++) {
