@@ -15,6 +15,7 @@ extern unsigned long long __mod2u(unsigned long long, unsigned long long);
 extern unsigned long long __div2u(unsigned long long, unsigned long long);
 
 #pragma use_lmw_stmw on
+#pragma scheduling on
 #pragma jump_table on
 
 #pragma global_optimizer off
@@ -73,25 +74,21 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        *--p = '0';
-        ++digits;
+        *--p = (++digits, '0');
     }
 
     if (fmt.left == 2) {
         fmt.prec = fmt.width;
 
-        if (minus || fmt.sign != 0) {
+        if (minus || fmt.sign != 0)
             --fmt.prec;
-        }
 
-        if (base == 16 && fmt.width_set) {
+        if (base == 16 && fmt.width_set)
             fmt.prec -= 2;
-        }
     }
 
-    if (pBuf - p + fmt.prec > 0x1fd) {
-        return 0;
-    }
+    if (pBuf - p + fmt.prec > 0x1fd)
+        return (0);
 
     while (digits < fmt.prec) {
         *--p = '0';
