@@ -14,9 +14,10 @@ class CPackFileBase
 {
 	public:
 		CPackFileBase() {}
-		virtual ~CPackFileBase() {}
+		~CPackFileBase() {}
 	public:
 		int PackageType;
+		int PackPadding;
 		CPackInfo PackInfo;
 };
 
