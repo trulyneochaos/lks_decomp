@@ -36,5 +36,4 @@ int fn_8031E32C(int *self, int idx)
     }
     return value;
 }
-typedef struct VTable VTable;
 
