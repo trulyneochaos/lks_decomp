@@ -1,4 +1,4 @@
-// asm2
+// asm
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { float x, y, z; } Vec2_8030CA78;
@@ -53,7 +53,8 @@ void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, flo
     m->m[1][0] = -v->x * sx;
     m->m[1][1] = v->y * sy;
     m->m[1][2] = 0.0f;
-    *(double *)&m->m[2][0] = 0.0;
+    m->m[2][0] = 0.0f;
+    m->m[2][1] = 0.0f;
     m->m[2][2] = sz;
 }
 
