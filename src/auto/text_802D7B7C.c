@@ -24,6 +24,37 @@ typedef struct Script
 
 int fn_800780D4(CmdFuncInfo *info, CmdFuncInfoList *list);
 int fn_800781B4(CmdFuncInfo *info, const char *data, int size);
+int fn_802D7A50();
+int fn_802D7A60();
 
 extern Script *s_script;
 extern CmdFuncInfoList s_cmdFuncInfo[8];
+
+extern unsigned char lbl_80557BCC;
+extern unsigned char lbl_80557BC4;
+int fn_802D7B7C(int a, const char *data, int size)
+{
+    CmdFuncInfo info;
+    unsigned char zero = 0;
+
+    if (lbl_80557BCC == 0)
+    {
+        s_cmdFuncInfo[0].name = "Not set CmdFuncInfo";
+        s_cmdFuncInfo[0].func = (void *)fn_800780D4;
+        s_cmdFuncInfo[0].unk_8 = 0;
+        s_cmdFuncInfo[1].name = "Bad CmdFuncInfo";
+        s_cmdFuncInfo[1].func = (void *)fn_800781B4;
+        s_cmdFuncInfo[1].unk_8 = 0;
+        s_cmdFuncInfo[2].name = 0;
+        s_cmdFuncInfo[2].func = 0;
+        s_cmdFuncInfo[2].unk_8 = 0;
+        lbl_80557BCC = 1;
+    }
+    s_script = (Script *)a;
+    info.count = 0;
+    info.entries = 0;
+    ((unsigned char *)&info)[8] = 0;
+    fn_800780D4(&info, s_cmdFuncInfo);
+    fn_800781B4(&info, data, size);
+    return 1;
+}
