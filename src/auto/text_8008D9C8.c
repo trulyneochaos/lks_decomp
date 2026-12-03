@@ -4,6 +4,7 @@
 extern void fn_8004BDB4(void *dst, const void *src);
 extern const float lbl_80558C00;
 extern int fn_800E7A4C(void *v, float f, void *a, void *b, int c);
+struct V3i { int a, b, c; };
 #pragma optimize_for_size on
 int fn_8008D9C8(void *self, int *v, void *dst, char *arg)
 {
