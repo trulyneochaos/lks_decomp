@@ -2,6 +2,9 @@
 #include "DecoPoco\CPackFile.hpp"
 #include <string.h>
 
+extern "C" void __dt__9CPackInfoFv(CPackInfo *, int);
+extern "C" void __dl__FPv(void *);
+
 #pragma inline_depth 0
 CPackFile::CPackFile()
 {
