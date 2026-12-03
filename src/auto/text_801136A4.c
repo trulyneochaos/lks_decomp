@@ -1,22 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-
-void fn_801136A4(void *self, void *receiver)
-{
-    void **vtable = *(void ***)self;
-    if (((int (*)(void *))vtable[0x34 / 4])(self) &&
-        ((int (*)(void *))(*(void ***)self)[0x110 / 4])(self)) {
-        void *child = *(void **)((char *)self + 0x540);
-        int value;
-        if (child) {
-            value = ((int (*)(void *))(*(void ***)child)[0x1c / 4])(child);
-        } else {
-            value = 0;
-        }
-        ((void (*)(void *, int, int))(*(void ***)receiver)[0x34 / 4])(
-            receiver, *(int *)((char *)receiver + 0xe4), value);
-    }
-}
 #pragma cplusplus on
 class Disp_8011361C {
 public:
@@ -114,3 +97,20 @@ public:
     char pad[0xe0];
     int field_e4;
 };
+
+void fn_801136A4(void *self, void *receiver)
+{
+    void **vtable = *(void ***)self;
+    if (((int (*)(void *))vtable[0x34 / 4])(self) &&
+        ((int (*)(void *))(*(void ***)self)[0x110 / 4])(self)) {
+        void *child = *(void **)((char *)self + 0x540);
+        int value;
+        if (child) {
+            value = ((int (*)(void *))(*(void ***)child)[0x1c / 4])(child);
+        } else {
+            value = 0;
+        }
+        ((void (*)(void *, int, int))(*(void ***)receiver)[0x34 / 4])(
+            receiver, *(int *)((char *)receiver + 0xe4), value);
+    }
+}
