@@ -13,7 +13,8 @@ typedef struct {
     char unk0[0x14];
     unsigned short f0;
     unsigned short unk16;
-    char name[0x10];
+    unsigned char unk18;
+    char name[0xc];
     unsigned int flags;
     float pos[3];
     float dir[3];
