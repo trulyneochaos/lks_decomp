@@ -6,15 +6,13 @@ extern const float lbl_80558C00;
 extern int fn_800E7A4C(void *v, float f, void *a, void *b, int c);
 struct V3i { int a, b, c; };
 #pragma optimize_for_size on
-int fn_8008D9C8(void *self, int *v, void *dst, char *arg)
+int fn_8008D9C8(void *self, const struct V3i *v, void *dst, char *arg)
 {
-    int tmp[3];
+    struct V3i tmp;
     int r;
-    tmp[0] = v[0];
-    tmp[1] = v[1];
-    tmp[2] = v[2];
+    tmp = *v;
     fn_8004BDB4(self, dst);
-    r = fn_800E7A4C(tmp, lbl_80558C00, self, arg, 0);
+    r = fn_800E7A4C(&tmp, lbl_80558C00, self, arg, 0);
     if (r != 0) fn_8004BDB4(self, arg + 0x24);
     return r;
 }
