@@ -20,7 +20,7 @@ public:
     O144688 *obj;
     char pad2[0x4];
     unsigned int count;
-    char pad3[0x14];
+    char pad3[0x1c];
     unsigned int idx;
     unsigned int limit;
 };
