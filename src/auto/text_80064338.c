@@ -18,3 +18,22 @@ extern char lbl_804D6D58[];
 extern char lbl_804D8578[];
 extern void fn_80079EFC(void *, int);
 extern void fn_80079C80(void *, int);
+
+#pragma cplusplus on
+void fn_80064338(void);
+void fn_80064338(void)
+{
+    char *base;
+    unsigned int mask;
+
+    fn_80079EFC(lbl_804D8578, 0);
+    fn_80079EFC(lbl_804D8578, 1);
+    fn_80079C80(lbl_804D8578, 0);
+    fn_80079C80(lbl_804D8578, 1);
+    base = lbl_804D6D58;
+    mask = *(unsigned int *)(base + 0x1e0);
+    mask &= 0xfffffffb;
+    *(unsigned int *)(base + 0x1e0) = mask;
+    ((CObj80064338 **)base)[*(int *)(base + 0x6c)]->v1C(3);
+}
+#pragma cplusplus reset
