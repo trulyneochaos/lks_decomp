@@ -11,7 +11,6 @@ public:
     char pad[0x50 - 0x38];
     int unk50;
 };
-
 extern "C" void fn_8012A7F4(Obj12A7F4 *self, float *out)
 {
     if (self->v4() != 0 && self->v13() != 0 && self->unk50 != 0) {
