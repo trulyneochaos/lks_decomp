@@ -46,3 +46,8 @@ void fn_803461B8(unsigned short *values)
     values[0] = values[1];
 }
 
+void fn_803461C4(u16 *values)
+{
+    values[1] = values[0];
+}
+
