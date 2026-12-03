@@ -30,6 +30,6 @@ void fn_802CCE20(void *dst, int *param_2)
         ((int *)dst)[2] = param_2[5];
     }
 }
-typedef struct {
+typedef struct Vec3 {
     float x, y, z;
 } Vec3;
