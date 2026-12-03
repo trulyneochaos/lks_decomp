@@ -13,21 +13,10 @@ extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPack
 class CPackFileBase
 {
 	public:
-		CPackFileBase() : Padding1(0) {}
+		CPackFileBase() {}
 	public:
-		// Padding1 is a class in the original: its inline ctor and dtor are what store 0
-		// into 0x8 before the vptr in the ctors and behind the addic./beq guard in ~CPackFile.
-		class PackPadding
-		{
-			public:
-				PackPadding(int value) { Value = value; }
-				PackPadding() { Value = 0; }
-				~PackPadding() { Value = 0; }
-				PackPadding& operator=(int value) { Value = value; return *this; }
-				int Value;
-		};
 		int PackageType;
-		PackPadding Padding1;
+		CPackInfo PackInfo;
 };
 
 class CPackFile : public CPackFileBase
