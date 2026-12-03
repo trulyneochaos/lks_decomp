@@ -46,6 +46,15 @@ extern "C" int GetPackageType__9CPackFileFPc(CPackFile *self, char *FilePointer)
 }
 
 
+extern "C" char lbl_80497C20[];
+extern "C" void __ct__9CPackInfoFv(CPackInfo *);
+#pragma force_active on
+void CPackFile::CPackFile_1(char*)
+{
+    PackPadding = 0;
+}
+#pragma force_active reset
+
 char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 {
     unsigned int count = 0;
@@ -88,7 +97,7 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 char* CPackFile::GetFileType()
 {
     int unused;
-    return LoadPackage((char*)this, &unused, 0);
+    const unsigned flags = 0; return LoadPackage((char*)this, &unused, flags);
 }
 
 int CPackFile::GetFileFromPack(const char* name, void* info)
