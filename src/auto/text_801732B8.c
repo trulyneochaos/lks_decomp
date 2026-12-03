@@ -14,7 +14,7 @@ struct S801732B8 {
     unsigned short w6;
 };
 
-extern "C" void fn_802EF168(void);
+extern "C" void *fn_802EF168(void);
 extern "C" S801732B8 *fn_800721C0(const char *);
 extern "C" char *fn_8017FA20(int);
 extern "C" int fn_801808D0(void);
