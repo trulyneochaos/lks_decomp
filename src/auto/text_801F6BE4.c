@@ -7,12 +7,12 @@ extern void fn_800EC560();
 extern int fn_800AEE70(void);
 
 extern void *lbl_805575D8;
-extern void lbl_805575DC();
+extern void *lbl_805575DC;
 extern const char *lbl_80555040;
-static const char *const lbl_8055BFB0 = "Integer";
-static const char *const lbl_8055BFB8 = "Float";
-static const char *const lbl_8055BFC0 = "String";
-static const char *const lbl_804738F0 = "Stack-po";
+extern const char *lbl_8055BFB0;
+extern const char *lbl_8055BFB8;
+extern const char *lbl_8055BFC0;
+extern const char *lbl_804738F0;
 
 typedef struct {
     int unk0;
@@ -21,7 +21,6 @@ typedef struct {
 
 int fn_801F6BE4(Arg *arg, int idx)
 {
-    const char *names[4];
     char buf[0x48];
     int result;
     void (*cb)(const char *);
@@ -32,6 +31,7 @@ int fn_801F6BE4(Arg *arg, int idx)
     if (arg->unk0 == 0) {
         result = arg->unk4;
     } else {
+        const char *names[4];
         names[0] = lbl_8055BFB0;
         names[1] = lbl_8055BFB8;
         names[2] = lbl_8055BFC0;
@@ -39,7 +39,7 @@ int fn_801F6BE4(Arg *arg, int idx)
         sprintf(buf, "Illegal substitution from '%s' to '%s'", names[arg->unk0]);
         cb = lbl_805575D8;
         if (cb != 0) {
-            lbl_805575DC(buf);
+            (*(void (**)(const char *))&lbl_805575DC)(buf);
         }
         OSReport("tfsVMStack:%s\n", buf);
         OSReport(lbl_80555040);
