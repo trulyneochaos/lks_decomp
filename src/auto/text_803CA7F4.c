@@ -128,17 +128,17 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             q++;
         }
         break;
-    case 'L':
-        lf.len = 9;
+    case 't':
+        lf.len = 7;
         break;
     case 'j':
         lf.len = 6;
         break;
     case 'z':
-        lf.len = 7;
-        break;
-    case 't':
         lf.len = 8;
+        break;
+    case 'L':
+        lf.len = 9;
         break;
     default:
         found = 0;
