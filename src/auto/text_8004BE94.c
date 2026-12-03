@@ -19,7 +19,7 @@ public:
 class C8004BE94 {
 public:
     char pad0[0x3b8];
-    float *src;
+    int *src;
 };
 #pragma cplusplus reset
 extern int lbl_80558644;
@@ -28,26 +28,27 @@ extern void fn_802B96B8(void *, void *);
 extern void fn_8004BDB4(void *, void *);
 
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 #pragma cplusplus on
-extern "C" void fn_8004BE94(float *out, VAC *self)
+extern "C" void fn_8004BE94(float *out, C8004BE94 *self)
 {
     int indices[2];
     float tmp[3];
     float buf[16];
     unsigned int i;
     unsigned int off;
-    float *src;
+    int *src;
 
-    src = *(float **)((char *)self + 0x3b8);
-    out[0] = src[0];
-    out[1] = src[1];
-    out[2] = src[2];
+    src = self->src;
+    out[0] = *(float *)((char *)src + 0);
+    out[1] = *(float *)((char *)src + 4);
+    out[2] = *(float *)((char *)src + 8);
     indices[0] = lbl_80558644;
     indices[1] = lbl_80558648;
     i = 0;
     off = 0;
     do {
-        if (self->vAC(buf, *(int *)((char *)indices + off)) != 0) {
+        if (((VAC *)self)->vAC(buf, *(int *)((char *)indices + off)) != 0) {
             fn_802B96B8(tmp, buf);
             fn_8004BDB4(out, tmp);
             return;
@@ -57,4 +58,5 @@ extern "C" void fn_8004BE94(float *out, VAC *self)
     } while (i < 2);
 }
 #pragma cplusplus reset
+#pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
