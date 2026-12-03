@@ -629,12 +629,12 @@ extern void __mtspr(int, unsigned int);
 
 static inline void wrHID2(register unsigned int v)
 {
-    __mtspr(920, v);
+    __mtspr(HID2, v);
 }
 
 static inline void wrWPAR(register unsigned int v)
 {
-    __mtspr(921, v);
+    __mtspr(WPAR, v);
 }
 
 void PPCMthid2(register unsigned int value)
