@@ -4,6 +4,8 @@
 extern void fn_803A67AC(void *);
 extern void *fn_80328FA0(void *, const void *, const void *);
 extern void fn_8032AB14(float *, const void *, const void *, float);
+#pragma push
+#pragma optimize_for_size on
 void fn_8032AF8C(void *self, int unused, const void *data, float frame)
 {
     char *p = self;
@@ -16,3 +18,4 @@ void fn_8032AF8C(void *self, int unused, const void *data, float frame)
     *(float *)(p + 0x38) = scale[1];
     *(float *)(p + 0x48) = scale[2];
 }
+#pragma pop
