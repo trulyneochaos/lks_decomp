@@ -11,6 +11,8 @@ extern int fn_8010153C(char *actor, Point3 *out, int);
 extern float fn_80056880(Point3 *a, const Point3 *b);
 extern float lbl_805557E0;
 #pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 extern "C" char *fn_800FFA2C(char *self, const Point3 *pos)
 {
@@ -37,11 +39,10 @@ extern "C" char *fn_800FFA2C(char *self, const Point3 *pos)
             Point3 point;
             if (fn_80105158(actor) == 0xc) {
                 if (fn_8010153C(actor, &point, 0)) {
-                    fn_80056880(&point, pos);
-                    if (lbl_805557E0 * lbl_805557E0 < fn_80056880(&point, pos)) {
-                        continue;
+                    float d = fn_80056880(&point, pos);
+                    if (d < lbl_805557E0 * lbl_805557E0) {
+                        return actor;
                     }
-                    return actor;
                 }
             }
         }
