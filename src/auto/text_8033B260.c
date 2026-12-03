@@ -8,6 +8,7 @@ extern char lbl_804AE818[16];
 extern char lbl_804AE7FC[26];
 extern char lbl_804AE7F0[10];
 extern char lbl_80556D8C[4];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
 void fn_8033B260(int **param_1, int param_2)
 {
     int *p;
