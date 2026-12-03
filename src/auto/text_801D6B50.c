@@ -5,14 +5,14 @@ typedef struct {
     char* name[4];
 } Tbl801D6B50;
 extern Tbl801D6B50 lbl_80473058;
-extern char lbl_8049D6D8[];
-extern char lbl_8049D6C8[];
-extern void (*lbl_805575D8)(int, char *);
-extern int lbl_805575DC;
-extern char lbl_80555040[];
-int sprintf(char *, const char *, ...);
-void OSReport(const char *, ...);
-int fn_800AEE70(void);
+extern const char lbl_8049D6D8[];
+extern const char lbl_8049D6C8[];
+extern char* lbl_80555040;
+extern void (*lbl_805575D8)(void*, const char*);
+extern void* lbl_805575DC;
+extern int sprintf(char* str, const char* format, ...);
+extern void OSReport(const char* format, ...);
+extern int fn_800AEE70(void);
 int fn_801D6B50(int *self)
 {
     int value;
@@ -25,7 +25,7 @@ int fn_801D6B50(int *self)
 
         sprintf(buf, lbl_8049D6D8, t.name[self[0]]);
         if (lbl_805575D8 != 0) {
-            ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf);
+            lbl_805575D8(lbl_805575DC, buf);
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
