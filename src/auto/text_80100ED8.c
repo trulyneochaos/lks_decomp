@@ -15,7 +15,6 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void v12();
     virtual int v13();
 };
 #pragma cplusplus reset
@@ -24,19 +23,26 @@ extern void fn_80126714(void *p, void *arg);
 extern void fn_8009A450(void *p, void *arg);
 extern void fn_8009A564(void *p, void *arg);
 extern void fn_800F65F8(void *p, void *arg);
-void fn_80100ED8(char *self, void *arg)
+#pragma cplusplus on
+extern "C" void fn_80126714(void *p, void *arg);
+extern "C" void fn_8009A450(void *p, void *arg);
+extern "C" void fn_8009A564(void *p, void *arg);
+extern "C" void fn_800F65F8(void *p, void *arg);
+extern "C" void fn_80100ED8(VBase *self, void *arg)
 {
-    if (*(unsigned char *)(self + 0xa50) == 0)
+    char *p = (char *)self;
+    if (*(unsigned char *)(p + 0xa50) == 0)
         return;
-    if (((int (*)(char *))*(void **)(*(char **)self + 0x34))(self) == 0)
+    if (self->v13() == 0)
         return;
-    if (*(int *)(self + 0x90) == 0)
+    if (*(int *)(p + 0x90) == 0)
         return;
-    if (*(unsigned char *)(self + 0xa1) & 1)
-        fn_80126714(self + 0xa8, arg);
-    if (*(unsigned char *)(self + 0xa1) & 2)
-        fn_8009A450(self + 0xb4, arg);
-    else if (*(unsigned char *)(self + 0xa1) & 4)
-        fn_8009A564(self + 0xb4, arg);
-    fn_800F65F8(self + 0x9b8, arg);
+    if (*(unsigned char *)(p + 0xa1) & 1)
+        fn_80126714(p + 0xa8, arg);
+    if (*(unsigned char *)(p + 0xa1) & 2)
+        fn_8009A450(p + 0xb4, arg);
+    else if (*(unsigned char *)(p + 0xa1) & 4)
+        fn_8009A564(p + 0xb4, arg);
+    fn_800F65F8(p + 0x9b8, arg);
 }
+#pragma cplusplus reset
