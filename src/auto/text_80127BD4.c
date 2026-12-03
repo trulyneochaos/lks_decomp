@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float fn_8007235C(float);
+typedef struct { float x, y, z; } Vec3i;
 void fn_80127BD4(char *self, const float *v, float w)
 {
     *(float *)(self + 0xc) = fn_8007235C(v[0]);
