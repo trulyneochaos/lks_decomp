@@ -22,6 +22,12 @@ void fn_803C77A4(int *p)
     ((void (*)(int, int))p[2])(p[0], -1);
 }
 
+extern char lbl_804C7E7C[];
+void *fn_803C77D0(void)
+{
+    return lbl_804C7E7C;
+}
+
 void fn_803C77DC(void *p)
 {
     if (lbl_80557080 == -1) {
