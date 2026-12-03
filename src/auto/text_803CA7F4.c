@@ -32,6 +32,7 @@ typedef struct {
 } glob_t;
 
 #pragma global_optimizer off
+#pragma opt_common_subs off
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
   char *q;
