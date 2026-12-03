@@ -118,11 +118,10 @@ int GetFileFromPack__9CPackFileFPCcPv(CPackFile* self, const char* name, void* i
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
     PackPadding = 0;
-    GetPackageType(FilePointer);
+    GetPackageType__9CPackFileFPc(this, FilePointer);
     return this;
 }
 
-#if 0
 int CPackFile::GetPackageType(char* FilePointer)
 {
     char magicF[5];
@@ -147,4 +146,6 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     return 0;
 }
+
+#if 0
 #endif
