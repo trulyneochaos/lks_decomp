@@ -46,7 +46,7 @@ class CPackFile : public CPackFileBase
 		// GetPackageType is declared in the middle of the class in the original unit,
 		// between the two groups of member functions.
 		int GetPackageType(char* FilePointer);
-		void DeletePackFile2(){};
+
 		char* LoadPackage(char* name, void* info, unsigned int max);
 		char* GetFileType();
 		int GetFileFromPack(const char* name, void* info);
