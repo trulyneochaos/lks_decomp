@@ -23,7 +23,7 @@ public:
     virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
     virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67();
     virtual void s68(); virtual void s69(); virtual void s70(); virtual void s71();
-    virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75();
+    virtual void s72(); virtual void *s73(); virtual void s74(); virtual void s75();
     virtual void s76(); virtual void s77(); virtual void s78(); virtual void s79();
     virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83();
     virtual void s84(); virtual void s85(); virtual void s86(); virtual void s87();
