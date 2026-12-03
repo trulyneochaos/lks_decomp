@@ -6,7 +6,7 @@
 void fn_800D1FD4(char *self)
 {
     void *a = (void *)fn_800AEE70();
-    int i;
+    unsigned int i;
 
     for (i = 0; i < 0x1e; i++) {
         int b = fn_800B4634(a, i);
