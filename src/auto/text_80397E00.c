@@ -632,7 +632,6 @@ static inline void wrHID2(register unsigned int v)
     wrHID0(v);
 }
 
-#define WPAR 921
 static inline void wrWPAR(register unsigned int v)
 {
     wrL2CR(v);
