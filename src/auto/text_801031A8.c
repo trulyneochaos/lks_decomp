@@ -14,15 +14,16 @@ int fn_801031A8(int *param_1)
     int uVar2;
 
     if (*param_1 == 0) {
-        fn_8045BE3C(lbl_804984AB, 0x2c, lbl_80498491, 0, &lbl_80554F24);
+        fn_8045BE3C(lbl_804984AB, 0x2c, lbl_80498491, &lbl_80554F24, &lbl_805557F8);
     }
     iVar1 = *(int *)(*param_1 + 0x60);
     if (iVar1 != 0) {
         uVar2 = *param_1 + iVar1;
         if ((uVar2 & 3) != 0) {
-            fn_8045BE3C(lbl_80498020, 0x2c, lbl_80497FF8, 0, &lbl_805557F8);
+            fn_8045BE3C(lbl_80498020, 0x2c, lbl_80497FF8);
         }
-        return uVar2;
+    } else {
+        uVar2 = 0;
     }
-    return 0;
+    return uVar2;
 }
