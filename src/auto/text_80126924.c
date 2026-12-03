@@ -23,6 +23,7 @@ int fn_80126924(int *self, int arg)
     self[1] = 0;
     return count;
 }
+
 typedef struct Node80126924 {
     void **vtable;
     struct Node80126924 *next;
