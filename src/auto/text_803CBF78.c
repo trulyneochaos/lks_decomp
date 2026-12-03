@@ -41,7 +41,6 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma peephole off
-#pragma opt_common_subs off
 #pragma global_optimizer off
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
