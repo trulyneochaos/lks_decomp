@@ -16,3 +16,5 @@ void fn_8007347C(void *, void *);
 void fn_803C7660(int, int, int);
 void fn_8008FBA8(int, void *);
 void *memcpy(void *, const void *, unsigned long);
+void fn_802C60BC(void);
+void fn_802C61C4(void);
