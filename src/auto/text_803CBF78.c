@@ -14,17 +14,19 @@ extern char *double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
     unsigned char left;
+    unsigned char sign;
+    unsigned char unk2;
     unsigned char width_set;
-    unsigned char prec_set;
-    unsigned char alt;
+    unsigned char unk4;
     unsigned char len;
-    char conv;
-    char sign;
-    unsigned char pad;
+    unsigned char unk6;
+    unsigned char conv;
+    unsigned char unk8;
+    unsigned char prec_set;
     int width;
     int prec;
+    int widthy;
 } fmt_t;
-#define widthy width
 
 extern char lbl_804C7E90[];
 extern char wstringBase0_80557228;
@@ -32,8 +34,8 @@ extern char wstringBase0_80557228;
 
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
-    char buf[0x270];
     fmt_t f;
+    char buf[0x270];
     int n = 0;
     int len;
     const char *q;
@@ -201,7 +203,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 case 3:
                 case 7:
                 case 8:
-                    *ip = (int)n;
+                    *ip = n;
                     break;
                 case 2:
                     *(short *)ip = n;
@@ -237,7 +239,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                     len--;
                 }
             }
-            while (len < f.width) {
+            while (len < f.widthy) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
@@ -246,7 +248,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         if (len != 0 && write(p, str, len) == 0)
             return -1;
         if (f.left == 0) {
-            while (len < f.width) {
+            while (len < f.widthy) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
