@@ -16,7 +16,7 @@ void fn_803800A8(int a, int b, float *p)
     fn_804517C0(a, b, v);
 }
 #pragma global_optimizer off
-static inline float recip(float x)
+static inline float fx_recip(float x)
 {
     return 1.0f / x;
 }
