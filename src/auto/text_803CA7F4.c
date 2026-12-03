@@ -54,7 +54,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             lf.width_set = 1;
             break;
         case '#':
-            lf.left = 0;
+            lf.prec_set2 = 0;
             break;
         case '+':
             if (lf.width_set == 1)
@@ -146,6 +146,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     }
     if (found)
         c = *++q;
+    lf.len = c;
     switch (c) {
     case 'A':
         if (lf.len == 9) {
