@@ -11,9 +11,10 @@ typedef struct {
     unsigned int flags20;
     unsigned int flags24;
     void *unk28;
+    int pad30;
     void *unk34;
-    short unk3c;
-    char pad3a[0x8];
+    short unk38;
+    char pad3a[0xc];
     int unk44;
     char pad3[0x3a0 - 0x48];
     float unk3a0;
@@ -24,10 +25,10 @@ void fn_8014A394(Obj *self, int arg2, unsigned short arg3)
     self->flags20 = self->flags20 | 3;
     if ((unsigned int)(self->unk44 - 1) <= 1) {
         if (self->unk44 == 1) {
-            fn_8014943C(self, 0xb, self->unk3c, 0);
+            fn_8014943C(self, 0xb, self->unk38, 0);
         }
         if (self->unk44 == 2) {
-            fn_8014943C(self, 0xc, self->unk3c, 0);
+            fn_8014943C(self, 0xc, self->unk38, 0);
         }
         fn_80148888(self);
     } else if (arg2 != 0) {
