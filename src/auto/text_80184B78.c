@@ -17,7 +17,7 @@ typedef struct {
 
 extern void strcpy(char *, const char *);
 extern char *fn_8005FE94(int);
-extern void fn_80181F88(char *, short, int);
+extern int fn_80181F88(char *, short, int);
 extern void fn_80181478(float *, float *, float *, float *);extern void fn_8004BDB4(float *, float *);
 extern void fn_8008D74C(int, int, void *);
 extern void fn_80184C5C(void *, float, float);
