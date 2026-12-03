@@ -11,8 +11,8 @@ typedef struct Self80150410 {
     Obj80150410 *obj;      /* 0x0 */
     char pad[0x180];
     float limit;           /* 0x184 */
-    short idx;             /* 0x18a */
     float vecs[32][3];     /* 0x18c */
+    short idx;             /* 0x18a */
 } Self80150410;
 
 #pragma pack(2)
