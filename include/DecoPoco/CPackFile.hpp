@@ -43,7 +43,7 @@ class CPackFile : public CPackFileBase
 	public:
 		// The game's symbol table lists the ctor/dtor variants with these names too.
 
-		int GetPackageType_DECL_REMOVED(char* FilePointer);
+		int GetPackageType(char* FilePointer);
 		char* LoadPackage(char* name, void* info, unsigned int max);
 		char* GetFileType();
 		int GetFileFromPack(const char* name, void* info);
