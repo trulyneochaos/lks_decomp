@@ -18,6 +18,27 @@ class Guard80290800 {
 public:
     int unk_0x0;
     int unk_0x4;
-    Guard80290800() { fn_803A02D0(fn_80291F08() + 0x354); }
-    ~Guard80290800() { fn_803A03AC(fn_80291F08() + 0x354); }
+    static void lock(Guard80290800 *) { fn_803A02D0(fn_80291F08() + 0x354); }
+    static void unlock(Guard80290800 *) { fn_803A03AC(fn_80291F08() + 0x354); }
+    Guard80290800() { lock(this); }
+    ~Guard80290800() { unlock(this); }
 };
+
+extern "C" void fn_80290800(char *self)
+{
+    char *p;
+    char *next;
+    char *end;
+    Guard80290800 guard;
+
+    end = self + 4;
+    p = *(char **)(self + 4);
+    while (p != end) {
+        next = *(char **)p;
+        if (p == 0)
+            fn_8045BE3C(lbl_804AA42C, 0x23d, lbl_804AA408);
+        fn_8027A2E4(p - 0xe8);
+        p = next;
+    }
+    fn_80290B8C(self);
+}
