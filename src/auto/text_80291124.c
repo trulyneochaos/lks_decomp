@@ -32,4 +32,4 @@ typedef struct {
     char pad[0x50];
     int a;
     int b;
-} S;
+} S2;
