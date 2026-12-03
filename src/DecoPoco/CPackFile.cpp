@@ -125,6 +125,43 @@ void CPackFile::SetPackPadding()
     PackPadding = 0;
 }
 
+char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
+{
+    unsigned int count = 0;
+    bool fill = false;
+    unsigned int nameLen;
+    CPackInfo::PackHeaderAccess header;
+    if (PackageType == 1) {
+        return (char*)fn_800A2474(&PackPadding);
+    }
+    if (PackageType != 2) {
+        return 0;
+    }
+    if (info != 0 && max != 0) {
+        fill = true;
+    }
+    nameLen = strlen(name);
+    SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(&header, &PackInfo);
+    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
+        char* fileName = header.GetFileName();
+        unsigned int fileNameLen = strlen(fileName);
+        if (fileNameLen > nameLen && strcmp(fileName + (fileNameLen - nameLen), name) == 0) {
+            count++;
+            if (fill) {
+                *(int*)((char*)info + 0) = header.GetFileNameLength();
+                *(int*)((char*)info + 4) = header.GetFileSize();
+                *(int*)((char*)info + 8) = (int)header.GetFileName();
+                if (count >= max) {
+                    break;
+                }
+                info = (char*)info + 12;
+            }
+        }
+        header.AdvanceHeader();
+    }
+    return (char*)count;
+}
+
 void SetPackPadding__9CPackFileFv(CPackFile* self)
 {
     self->PackPadding = 0;
