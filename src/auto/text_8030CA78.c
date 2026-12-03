@@ -9,6 +9,7 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
                               register float sx, register float sy, register float sz)
 {
     m->m[2][2] = sz;
+    (void)0;
 }
 extern int asm_probe;
 static inline void probeAsm4(register int* p) // asm
@@ -44,14 +45,13 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    m->m[2][2] = sz;
     m->m[0][0] = v->y * sx;
     m->m[0][1] = v->x * sy;
     m->m[0][2] = 0.0f;
     m->m[1][0] = -v->x * sx;
     m->m[1][1] = v->y * sy;
     m->m[1][2] = 0.0f;
-    m->m[2][0] = 0.0f;
-    m->m[2][1] = 0.0f;
+    *(double *)&m->m[2][0] = 0.0;
+    m->m[2][2] = sz;
 }
 
