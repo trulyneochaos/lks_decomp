@@ -4,7 +4,7 @@
 class Obj801DA0B0 {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(float); virtual void s6(); virtual void s7();
+    virtual void s4(float); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(float); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
@@ -28,10 +28,11 @@ extern void fn_80181410(void *, float *);
 extern "C" int fn_801DA0B0(S801DA0B0 *p, int mode)
 {
     float value;
-    int ok = 0;
+    int ok;
 
     if (mode == 1) {
         (*lbl_80557778)->obj->s8(value);
+        ok = 0;
         if (p->kind == 3 && p->next != 0)
             ok = 1;
         if (ok && p->next->kind == 1)
