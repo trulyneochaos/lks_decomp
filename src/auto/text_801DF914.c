@@ -26,8 +26,7 @@ extern "C" int fn_801DF914(int *p)
     int a;
     int b;
     int ok;
-    (*lbl_80557778)->inner->v33();
-    a = fn_800E7788(0);
+    a = fn_800E7788((*lbl_80557778)->inner->v33());
     b = -1;
     if (a != 0) {
         int *e = fn_800B4068(fn_800AEE70(), a);
