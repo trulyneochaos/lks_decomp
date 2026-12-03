@@ -30,4 +30,3 @@ void fn_800E9FB0(char *self, void *arg)
         fn_801284D0(self, arg);
     }
 }
-typedef struct V3s { float x, y, z; } V3;
