@@ -7,7 +7,7 @@ typedef struct {
     unsigned int sub;
 } Subst;
 
-extern Subst lbl_80473548[];
+extern char *lbl_80473548[];
 extern unsigned int lbl_805575D8;
 extern unsigned int lbl_805575DC;
 extern unsigned int lbl_80555040;
@@ -28,14 +28,14 @@ int fn_801EA378(Subst *p)
         return 0;
 
     sub = p->sub;
-    sprintf(buf2, "tfsVMStack:%s\n", (&lbl_80473548[0])[sub]);
+    sprintf(buf2, "tfsVMStack:%s\n", (char *)&lbl_80473548[sub]);
     cb = (void (*)(char *))lbl_805575D8;
     if (cb != 0)
         cb(buf2);
     OSReport("Illegal substitution from '%s' to '%s'", buf2, buf2);
     OSReport((const char *)lbl_80555040);
     fn_800AEE70();
-    if (fn_800B4654((void *)0, sub) != 0)
+    if (fn_800B4654((void *)lbl_805575DC, sub) != 0)
         fn_8011E74C();
     return 1;
 }
