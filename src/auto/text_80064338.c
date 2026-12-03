@@ -11,8 +11,8 @@ public:
     virtual void v18();
     virtual void v1C(int);
 };
-extern "C" char lbl_804D6D58[];
-extern "C" char lbl_804D8578[];
-extern "C" void fn_80079EFC(void *, int);
-extern "C" void fn_80079C80(void *, int);
+extern char lbl_804D6D58[];
+extern char lbl_804D8578[];
+extern void fn_80079EFC(void *, int);
+extern void fn_80079C80(void *, int);
 #pragma cplusplus reset
