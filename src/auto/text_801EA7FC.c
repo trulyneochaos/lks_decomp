@@ -6,30 +6,37 @@ extern void OSReport(const char *fmt, ...);
 extern void *fn_800AEE70(void);
 extern int fn_800B4654(void *a, int b);
 extern void (*lbl_805575D8)(char *);
-extern const char *lbl_805575DC;
+extern int lbl_805575DC;
 extern const char *lbl_80555040;
 extern const char lbl_8049D6C8[];
 extern const char lbl_8049D6D8[];
 extern const char *lbl_80473548[4];
-int fn_801EA7FC(int *param_1)
+int fn_801EA7FC(int *self)
 {
-    int iVar2;
+    int v;
+    char buf[0x40];
+    const char *args[4];
 
-    if (*param_1 == 0) {
-        iVar2 = param_1[1];
+    if (self[0] == 0) {
+        v = self[1];
     } else {
-        char acStack_48[72];
-        sprintf(acStack_48, lbl_8049D6D8, lbl_80473548[*param_1]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(acStack_48);
+        int i;
+
+        for (i = 0; i < 4; i++) {
+            args[i] = lbl_80473548[i];
         }
-        OSReport(lbl_8049D6C8, acStack_48);
+        sprintf(buf, lbl_8049D6D8, args[self[0]], args[1]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
-        iVar2 = 0;
+        v = 0;
     }
-    iVar2 = fn_800B4654(fn_800AEE70(), iVar2);
-    if (iVar2 != 0) {
-        *(unsigned int *)(iVar2 + 0x214) |= 1;
+    v = fn_800B4654(fn_800AEE70(), v);
+    if (v != 0) {
+        *(unsigned int *)(v + 0x214) |= 1;
+        return 1;
     }
-    return iVar2 != 0;
+    return 0;
 }
