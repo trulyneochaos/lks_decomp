@@ -198,7 +198,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         break;
     case 'd':
         lf.len = 'x';
-        lf.width_set = 1;
+        lf.prec_set2 = 1;
         lf.len = 3;
         lf.prec = 8;
         break;
