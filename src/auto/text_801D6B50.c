@@ -39,15 +39,3 @@ int fn_801D6B50(int *self)
     *(int *)(fn_800AEE70() + 0x78b0) = value;
     return 1;
 }
-extern const char *lbl_8055BDA0[];
-extern const char *lbl_8055BDA8[];
-extern const char *lbl_8055BDB0[];
-extern char lbl_80473048[];
-extern char lbl_8049D6D8[];
-extern char lbl_8049D6C8[];
-extern void *lbl_805575D8;
-extern int lbl_805575DC;
-extern char lbl_80555040[];
-int sprintf(char *, const char *, ...);
-void OSReport(const char *, ...);
-int fn_800AEE70(void);
