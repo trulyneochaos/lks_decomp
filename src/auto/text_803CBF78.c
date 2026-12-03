@@ -14,7 +14,7 @@ extern int double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
     char left;
-    unsigned char zero;
+    unsigned char width_set;
     unsigned char prec_set;
     unsigned char widthy;
     unsigned char len;
