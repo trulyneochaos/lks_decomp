@@ -3,7 +3,7 @@
 
 typedef struct {
     unsigned char left;
-    char sign;
+    unsigned char sign;
     unsigned char width_set;
     unsigned char alt;
     unsigned char len;
