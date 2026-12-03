@@ -8,6 +8,12 @@ typedef struct Unk800FC700 {
     float unk_34;
 } Unk800FC700;
 
+void fn_800FC6B4(char *p, int a, int b)
+{
+    *(int *)(p + 0x10) = a;
+    *(int *)(p + 0x40) = b;
+}
+
 void fn_800FC6C0(char *p, int value)
 {
     *(int *)(p + 0x44) = value;
