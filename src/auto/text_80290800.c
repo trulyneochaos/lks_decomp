@@ -14,17 +14,13 @@ extern "C" void fn_8045BE3C(const char *, int, const char *, ...);
 extern "C" char lbl_804AA42C[];
 extern "C" char lbl_804AA408[];
 
-#pragma always_inline on
 class Guard80290800 {
 public:
     int unk_0x0;
     int unk_0x4;
-    static void lock(Guard80290800 *) { fn_803A02D0(fn_80291F08() + 0x354); }
-    static void unlock(Guard80290800 *) { fn_803A03AC(fn_80291F08() + 0x354); }
-    Guard80290800() { lock(this); }
-    ~Guard80290800() { unlock(this); }
+    Guard80290800() { fn_803A02D0(fn_80291F08() + 0x354); }
+    ~Guard80290800() { fn_803A03AC(fn_80291F08() + 0x354); }
 };
-#pragma always_inline reset
 
 extern "C" void fn_80290800(char *self)
 {
