@@ -4,9 +4,17 @@
 typedef struct {
     unsigned char unk0;
     unsigned char b8;
-    unsigned short h_a;
-    unsigned char pad[0x14];
+    short h_a;
+    char pad[0x14];
 } Args;
+
+typedef struct {
+    char pad0[0x1684];
+    unsigned char unk1684[0x10];
+    unsigned char b1694;
+    char pad1[0x16b8 - 0x1695];
+    unsigned char b16b8;
+} Game;
 
 void fn_802C63EC(void *param_1);
 int fn_80059AB4(void);
