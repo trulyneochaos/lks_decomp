@@ -7,7 +7,7 @@ void *fn_80059AB4(void);
 void fn_802C7B58(void *self, int a, int b);
 void *fn_80056614(void *self, int a);
 void fn_802C7BB8(void *self, int a);
-extern char lbl_80557568;
+extern void *lbl_80557568;
 int fn_801411A8(void *self, int key)
 {
     short a;
