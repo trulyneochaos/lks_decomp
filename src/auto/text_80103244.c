@@ -21,7 +21,7 @@ unsigned int fn_80103244(int *param_1)
     if (iVar1 != 0) {
         uVar2 = *param_1 + iVar1;
         if ((uVar2 & 3) != 0) {
-            fn_8045BE3C(lbl_80498020, 0x2c, lbl_80497FF8, 0, 0);
+            fn_8045BE3C(lbl_80498020, 0x2c, lbl_80497FF8);
         }
     } else {
         uVar2 = 0;
