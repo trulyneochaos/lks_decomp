@@ -11,6 +11,21 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10();
     virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(int, unsigned char);
+    virtual void v15();
     char pad[0xb4];
     unsigned char f_b8;
 };
+
+extern "C" void fn_803889E4(Cls_803889E4 *self, int idx, unsigned char value) {
+    if ((unsigned)idx >= 0x11) {
+        fn_8045BE3C(lbl_80493080, 0x146, lbl_80493080 + 0xe3);
+    }
+    switch (idx) {
+    case 0x10:
+        self->f_b8 = value;
+        break;
+    default:
+        self->v14(idx, value);
+        break;
+    }
+}
