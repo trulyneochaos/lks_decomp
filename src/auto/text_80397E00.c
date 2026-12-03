@@ -534,7 +534,7 @@ unsigned int PPCMfmsr(void)
 
 void PPCMtmsr(unsigned int value)
 {
-    __mtmsr(value);
+    wrMSR(value);
 }
 
 unsigned int PPCMfhid0(void)
