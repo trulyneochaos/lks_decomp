@@ -7,6 +7,7 @@ extern float lbl_8055E3F0;
 typedef struct { float m[3][4]; } Mtx8030CA78;
 // the helper below uses paired-single instructions
 // the helper below uses paired-single instructions
+// the helper below uses paired-single instructions
 static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
                               register float sx, register float sy, register float sz)
 {
