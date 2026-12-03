@@ -10,6 +10,30 @@ typedef struct Self80150410 {
     char pad[0x180];
     float limit;           /* 0x184 */
     short idx;             /* 0x18a */
-    char pad2[0x4];
-    float vecs[32][3];     /* 0x190 */
+    float vecs[32][3];     /* 0x18c */
 } Self80150410;
+
+extern float fn_803A7874(float *a, float *b);
+extern void fn_8004BDB4(float *dst, const float *src);
+void fn_80150410(Self80150410 *self)
+{
+    float buf[3];
+    Obj80150410 *obj;
+
+    if (self->obj) {
+        float *v;
+        short idx;
+
+        obj = self->obj;
+        idx = self->idx;
+        v = self->vecs[idx];
+        ((void (*)(Obj80150410 *, float *))obj->vtable[12])(obj, buf);
+        if (fn_803A7874(v, buf) >= self->limit) {
+            idx = self->idx + 1;
+            self->idx = idx;
+            if (idx >= 0x20)
+                self->idx = 0;
+            fn_8004BDB4(self->vecs[self->idx], buf);
+        }
+    }
+}
