@@ -11,7 +11,7 @@ struct Node8019DCC0 {
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual void v8();
+    virtual void v8(int);
 };
 
 /* object whose vtable slot 0x14 (v3) is called on the +0xba0 sub-object */
