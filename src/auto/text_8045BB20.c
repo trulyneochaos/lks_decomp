@@ -15,6 +15,7 @@ extern void *lbl_805585DC;
 extern void fn_8006FCF4(int, va_list);
 extern char lbl_804D6AE8[];
 extern char lbl_8055754C;
+extern void fn_8045BC8C(unsigned int *);
 extern char lbl_804D6B48[];
 extern void OSReport(const char *, ...);
 extern void PPCHalt(void);
@@ -71,6 +72,45 @@ void fn_8045BC8C(unsigned int *p)
         p = (unsigned int *)*p;
         if (i >= 0x10) break;
     }
+}
+
+void fn_8045BD38(int a, int b, void *ap, ...)
+{
+    int en = OSDisableInterrupts();
+    char *p;
+    unsigned short cur;
+    int d;
+    OSDisableScheduler();
+    fn_803B0FA0(0);
+    fn_803B0FE4(0);
+    fn_8045BC8C((unsigned int *)en);
+    if (lbl_805585DC == 0) {
+        OSReport(lbl_804D6B48, a, b);
+        fn_8006FCF4(a, ap);
+        OSReport(&lbl_8055754C);
+    } else {
+        fn_8045BB20((int)lbl_805585DC, (int)lbl_804D6B48, a, b);
+        fn_8045BB20((int)lbl_805585DC, (int)&lbl_8055754C);
+        p = (char *)lbl_805585DC;
+        cur = *(unsigned short *)(p + 0x20);
+        d = fn_8045BB88(p) - cur;
+        if (d < 0) {
+            d = 0;
+        }
+        *(int *)(p + 0x18) = d;
+        *(unsigned char *)(p + 0x22) = 1;
+    }
+    if (b != 0) {
+        PPCHalt();
+    }
+}
+
+void fn_8045BE3C(int a, ...)
+{
+    va_list ap;
+    va_start(ap, a);
+    fn_8045BD38(a, 1, ap, 0);
+    PPCHalt();
 }
 
 void fn_8045C06C(void)
