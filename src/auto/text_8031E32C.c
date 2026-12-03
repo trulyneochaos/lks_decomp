@@ -53,3 +53,4 @@ struct VTable {
     void (*fn38)(Obj *, int);
 };
 #pragma global_optimizer reset
+#pragma global_optimizer reset
