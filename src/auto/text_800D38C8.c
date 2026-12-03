@@ -41,40 +41,34 @@ void fn_803C7660(int a, int b, int c);
 void *memcpy(void *dst, void *src, int n);
 int fn_8008FBA8(void *p, void *x);
 void fn_800906B4(void *p, int x);
-void dtor_8004B6C8(void *p, int x);
+void *dtor_8004B6C8(void *p, int x);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_800D38C8(int param_1)
 {
-    void *local_20[2];
-    void *unk1c;
-    void *unk18;
-    void *unk14;
-    void *unk10;
-    int unk8;
-    void *unk4;
-    char flag;
-    void *dest;
-    int list;
+    void *volatile self;
+    Node2 *item;
+    Node2 *tmp;
+    int mgr;
     int result;
-    int i;
 
-    fn_800D388C(local_20);
-    flag = 1;
-    unk8 = param_1;
-    i = fn_80059AB4();
-    if (*(unsigned char *)(i + 0x1648) == 0) {
+    fn_800D388C((void **)&self);
+    ((Derived *)self)->base.flag = 1;
+    ((Derived *)self)->base.unk38 = param_1;
+    mgr = fn_80059AB4();
+    if (*(unsigned char *)(mgr + 0x1648) == 0) {
         result = 0;
     } else {
-        dest = fn_800733DC(0x28, (void *)(i + 0x1624));
-        if (dest == 0) {
+        item = fn_800733DC(0x28, (void *)(mgr + 0x1624));
+        if (item == 0) {
             result = 0;
         } else {
-            unk1c = local_20;
-            fn_800D388C(local_20);
-            memcpy(dest, local_20, 0x28);
-            result = fn_8008FBA8((void *)(i + 0x1614), dest);
+            fn_800D388C((void **)&tmp);
+            memcpy(item, &tmp, 0x28);
+            result = fn_8008FBA8((void *)(mgr + 0x1614), item);
         }
     }
-    i = fn_80059AB4();
-    fn_800906B4((void *)(i + 0x1614), result);
-    dtor_8004B6C8(local_20, 0);
+    mgr = fn_80059AB4();
+    fn_800906B4((void *)(mgr + 0x1614), result);
+    dtor_8004B6C8((void *)&self, 0);
 }
