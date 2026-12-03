@@ -12,6 +12,8 @@ extern "C" char lbl_804775C0[];
 #pragma use_lmw_stmw on
 extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 extern "C" void fn_8023D64C(void *self, char *package, void *arg)
 {
     char pack[0x1c];
@@ -24,6 +26,3 @@ extern "C" void fn_8023D64C(void *self, char *package, void *arg)
     }
     __dt__9CPackFileFv((CPackFile *)pack, -1);
 }
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-#pragma cplusplus reset
