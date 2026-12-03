@@ -7,20 +7,20 @@ void fn_800A23DC(void* p)
     dtor_80068304((char*)p - 0x18);
 }
 
-extern const char lbl_80559248[];
-extern const char lbl_80559249[];
-extern const char lbl_8055924A[];
-extern const char lbl_8055924B[];
+extern const signed char lbl_80559248;
+extern const signed char lbl_80559249;
+extern const signed char lbl_8055924A;
+extern const signed char lbl_8055924B;
 int fn_800A23E4(char **out, char *p)
 {
     int g0, g1, g3, g2;
     *out = 0;
     if (p == 0)
         return 0;
-    g0 = lbl_80559248[0];
-    g1 = lbl_80559249[0];
-    g2 = lbl_8055924A[0];
-    g3 = lbl_8055924B[0];
+    g0 = lbl_80559248;
+    g1 = lbl_80559249;
+    g2 = lbl_8055924A;
+    g3 = lbl_8055924B;
     if (p[0] == g0 && p[1] == g1 && p[2] == g2 && p[3] == g3)
         goto success;
     return 0;
