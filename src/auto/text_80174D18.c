@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+#pragma exceptions off
 class VObj {
 public:
     virtual void v08(); virtual void v0C();
@@ -18,3 +19,24 @@ extern "C" int fn_8016FEB0(void* a);
 extern "C" int fn_80186BE4(void);
 extern "C" VObj* fn_801870AC(int a, short b);
 extern "C" int fn_801722A4(void* a);
+
+extern "C" int fn_80174D18(char* self, int mode)
+{
+    if (mode != 3) {
+        return 0;
+    }
+    {
+        short s;
+        VObj* o;
+        int a, b;
+        s = fn_8016FEB0(self);
+        o = fn_801870AC(fn_80186BE4(), s);
+        if (o == 0) {
+            return 0;
+        }
+        a = fn_801722A4(self + 8);
+        b = fn_8016FEB0(self + 0x10);
+        o->v7C(a, b);
+    }
+    return 1;
+}
