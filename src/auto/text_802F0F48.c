@@ -4,7 +4,7 @@
 extern void fn_8029ED78(void);
 extern void fn_802F0FDC(void *);
 extern void fn_8004AF20(void *);
-extern char lbl_804ADB04;
+extern void *lbl_804ADB04[];
 #pragma use_lmw_stmw on
 void *fn_802F0F48(char *self)
 {
