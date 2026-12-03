@@ -5,7 +5,7 @@
 
 extern char lbl_804A6078[];
 extern char lbl_804A5F10[];
-extern char lbl_80555F68[];
+extern double lbl_80555F68;
 extern void fn_801848C0(void *);
 extern void fn_80184928(void *, void *);
 extern void fn_80073DB4(void *, void *);
@@ -14,7 +14,7 @@ extern void fn_800740F8(void *, unsigned, unsigned);
 
 void fn_801CBED0(char *self, char *alloc)
 {
-    unsigned i;
+    int i;
     char *p;
     unsigned v;
     unsigned (*f)(char *, unsigned);
@@ -27,7 +27,7 @@ void fn_801CBED0(char *self, char *alloc)
     do {
         f = *(unsigned (**)(char *, unsigned))(*(char **)(alloc + 0x20) + 0xc);
         v = f(alloc, 0x180);
-        fn_80073DB4(p, lbl_80555F68);
+        fn_80073DB4(p, &lbl_80555F68);
         fn_80073E74(p, 0x30, v);
         fn_800740F8(p, *(unsigned *)(self + 0xc), *(unsigned *)(self + 0x8));
         i++;
