@@ -4,6 +4,7 @@
 extern char *strcpy(char *, const char *);
 extern void fn_8015366C(void *, int, int);
 #pragma cplusplus on
+extern "C" {
 class V154c {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -11,4 +12,5 @@ public:
     virtual void v28(char *name, int val);
     virtual void v2C(char *name, int val);
 };
+}
 #pragma cplusplus reset
