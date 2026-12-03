@@ -36,6 +36,13 @@ int fn_8034617C(unsigned short *p)
     return p[0] != p[1];
 }
 
+void fn_80346198(u16 *values, u16 value)
+{
+    if (values[0] != values[1])
+        return;
+    values[1] = value;
+}
+
 void fn_803461B0(u16 *p, u16 value)
 {
     p[1] = value;
