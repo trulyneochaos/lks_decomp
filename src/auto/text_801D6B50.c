@@ -7,7 +7,7 @@ typedef struct {
 extern Tbl801D6B50 lbl_80473058;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
-extern void *lbl_805575D8;
+extern void (*lbl_805575D8)(int, char *);
 extern int lbl_805575DC;
 extern char lbl_80555040[];
 int sprintf(char *, const char *, ...);
