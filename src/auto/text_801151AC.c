@@ -21,6 +21,11 @@ void fn_801151D8(void* p) {
     *(unsigned char*)((char*)p + 0x708) = 1;
 }
 
+void fn_801151F0(void *p, unsigned short value)
+{
+    *(unsigned short *)((char *)p + 0x4b0) = value;
+}
+
 void fn_802312B4(void*);
 void fn_801151F8(void* p) {
     fn_802312B4((char*)p + 0x360);
