@@ -22,6 +22,7 @@ class CPackFileBase
 		{
 			public:
 				PackPadding(int value) { Value = value; }
+				PackPadding() { Value = 0; }
 				~PackPadding() { Value = 0; }
 				PackPadding& operator=(int value) { Value = value; return *this; }
 				int Value;
