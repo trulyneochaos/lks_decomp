@@ -26,4 +26,4 @@ extern char lbl_80467C28[];
 extern int fn_80155A88(int, int, void *);
 extern int OSReport(const char *, ...);
 extern char *strcpy(char *, const char *);
-extern unsigned int strlen(const char);
+extern unsigned int strlen(const char *);
