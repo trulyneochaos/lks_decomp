@@ -28,17 +28,6 @@ void fn_80291124(int param_1, int param_2)
     fn_8027AF98(param_2, param_1);
     fn_803A03AC(fn_80291F08() + 0x354);
 }
-extern char lbl_804AA3CC[];
-extern char lbl_804AA3A8[];
-extern char lbl_804AA3FC[];
-extern char lbl_804AA3D8[];
-extern char *fn_80291F08(void);
-extern void fn_803A02D0(void *);
-extern void fn_803A03AC(void *);
-extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern void fn_804537D4(void *, int);
-extern void fn_8027AF98(int, int);
-
 typedef struct {
     char pad[0x50];
     int a;
