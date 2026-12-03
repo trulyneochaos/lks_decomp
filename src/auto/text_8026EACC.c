@@ -19,11 +19,11 @@ int fn_8026EACC(char *self, int msg)
     if (msg != 2) return 0;
     id = fn_8016FEB0(self + 8);
     o = fn_8014E97C(lbl_80557800, id);
-    if (o == 0) {
-        OSReport(lbl_80478708 + 0x1f2, lbl_804A8AB0);
-        r = 0xff;
-    } else {
+    r = 0xff;
+    if (o != 0) {
         r = fn_8014D0B8(o);
+    } else {
+        OSReport(lbl_80478708 + 0x1f2, lbl_804A8AB0);
     }
     fn_801703C8(self, (unsigned char)r);
     return 1;
