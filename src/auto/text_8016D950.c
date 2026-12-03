@@ -30,3 +30,21 @@ public:
     virtual void s79(); virtual void s80();
     virtual int Check();
 };
+
+extern "C" void fn_8016D950(char* self) {
+    unsigned i;
+    char* p;
+    for (i = 0; i < 0x24; i++) {
+        Obj* o = (*(Obj***)(self + 0x30))[i];
+        if (o) {
+            if ((unsigned)o->Check() == 1) {
+                (*(Obj***)(self + 0x30))[i]->Act();
+            }
+        }
+    }
+    p = self + 0x40;
+    for (i = 0; i < 0x30; i++) {
+        *p = 0;
+        p += 0x14;
+    }
+}
