@@ -34,8 +34,20 @@ public:
     virtual void v27();
     virtual void v28();
     virtual void v29();
-    virtual void v30();
+    virtual void v30(int, int);
     virtual void v31(int, int);
 };
 
 extern float lbl_80559DB0;
+
+extern "C" void fn_8007AE6C(void *self, void *arg, float f);
+extern "C" void fn_800E1DA0(Obj *self, void *arg, float f)
+{
+    float x = f;
+    if (x < lbl_80559DB0) {
+        self->v31(1, 1);
+    } else {
+        self->v31(2, 1);
+    }
+    fn_8007AE6C(self, arg, f);
+}
