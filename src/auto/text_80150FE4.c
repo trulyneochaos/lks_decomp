@@ -7,3 +7,6 @@ public:
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual int v28();
 };
+extern float lbl_8055A99C;
+extern int lbl_80557800;
+extern int lbl_80557568;
