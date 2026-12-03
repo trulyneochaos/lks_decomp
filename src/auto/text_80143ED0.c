@@ -9,7 +9,8 @@ extern char *fn_80056614(void *, int);
 
 int fn_80143ED0(void *self, int arg, unsigned int a)
 {
-    if (a == 1) {
+    if (a != 1) return 0;
+    {
         int id = fn_801336B4(self, &arg);
         char *o = fn_80056614(lbl_80557568, (short)id);
         if (o == 0) {
