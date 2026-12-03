@@ -9,6 +9,7 @@ public:
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
   virtual void v08(); virtual void v09(); virtual void v10();
   virtual void v12(int, int);
+  char pad[0xe4 - 8 - 0x2c];
 };
 #pragma cplusplus reset
 extern void fn_802465D8(char *, int);
