@@ -1100,14 +1100,15 @@ extern int fn_803E1C10(int, void *, int, int (*)(int, void *), void *);
 #pragma push
 #pragma optimize_for_size off
 #pragma global_optimizer off
-void fn_803DCC24(void)
+int fn_803DCC24(void)
 {
     gDBCommTable.unk_0xC(&gDBCommTable);
+    return 0;
 }
 #pragma pop
 void fn_803DCC54(void)
 {
-    if ((unsigned)TRK_Use_BBA == 0 && (unsigned)gDBCommTable.unk_0x4 != 0) {
+    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
         gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
@@ -1120,14 +1121,13 @@ extern void UnreserveEXI2Port(void);
 extern void TRKSwapAndGo(void);
 extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma push
 #pragma global_optimizer off
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
     gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
     gDBCommTable.unk_0x18(&gDBCommTable);
     return 0;
 }
-#pragma pop
+#pragma global_optimizer reset
 void TRKEXICallBack(int chan, OSContext* context) {
     OSEnableScheduler();
     TRKLoadContext(context, 0x500);
@@ -8691,20 +8691,19 @@ unsigned int fn_80428C58(unsigned int index)
     return value;
 }
 
+#pragma global_optimizer off
 int fn_80428CAC(signed char chan) {
     unsigned short value;
     int level = OSDisableInterrupts();
-    if (chan < 0) goto invalid;
-    if ((unsigned int)(int)chan >= 16) goto invalid;
-    value = lbl_805526A8[chan];
-    goto restore;
-invalid:
-    value = 0;
-restore:
+    if (chan >= 0 && chan < 16) {
+        value = lbl_805526A8[chan];
+    } else {
+        value = 0;
+    }
     OSRestoreInterrupts(level);
     return value;
 }
-
+#pragma global_optimizer reset
 extern unsigned char lbl_805583A0;
 extern unsigned char lbl_8055747C;
 extern char lbl_80557480[4];
