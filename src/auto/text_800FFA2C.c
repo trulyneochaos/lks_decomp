@@ -11,3 +11,40 @@ extern int fn_8010153C(char *actor, Point3 *out, int);
 extern float fn_80056880(Point3 *a, const Point3 *b);
 extern float lbl_805557E0;
 #pragma cplusplus on
+
+extern "C" char *fn_800FFA2C(char *self, const Point3 *pos)
+{
+    class Actor {
+    public:
+        virtual void reserved0() = 0;
+        virtual void reserved1() = 0;
+        virtual void reserved2() = 0;
+        virtual void reserved3() = 0;
+        virtual void reserved4() = 0;
+        virtual void reserved5() = 0;
+        virtual void reserved6() = 0;
+        virtual void reserved7() = 0;
+        virtual void reserved8() = 0;
+        virtual void reserved9() = 0;
+        virtual void reserved10() = 0;
+        virtual void reserved11() = 0;
+        virtual int isEligible() = 0;
+    };
+    char *actor = fn_800FD3C8(self, 0xd0);
+    unsigned int i;
+    for (i = 0xd0; i < *(unsigned int *)(self + 8); i++, actor += 0xa54) {
+        if (fn_80100960(actor) && ((Actor *)actor)->isEligible()) {
+            Point3 point;
+            if (fn_80105158(actor) == 0xc) {
+                if (fn_8010153C(actor, &point, 0)) {
+                    fn_80056880(&point, pos);
+                    if (lbl_805557E0 * lbl_805557E0 < fn_80056880(&point, pos)) {
+                        continue;
+                    }
+                    return actor;
+                }
+            }
+        }
+    }
+    return 0;
+}
