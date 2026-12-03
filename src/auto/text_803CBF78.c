@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned short wchar_t;
 extern char *parse_format_803CA7F4(char *, void *, void *);
-extern char *parse_format(char *, void *, void *);
 extern void *__va_arg(void *, int);
 extern char *strchr(const char *, int);
 extern int strlen(const char *);
