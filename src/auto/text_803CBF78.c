@@ -15,7 +15,7 @@ extern int raise(int, int, int);
 typedef struct {
     char left;
     unsigned char zero;
-    unsigned char prec_set;
+    unsigned char prec;
     unsigned char widthy;
     unsigned char len;
     char conv;
