@@ -812,3 +812,8 @@ int fn_8044B35C(char* p) {
     return *(int*)(p + 0x54);
 }
 
+void fn_8044B364(void *self, unsigned int value)
+{
+    *(unsigned int *)((char *)self + 0x5c) = value;
+}
+
