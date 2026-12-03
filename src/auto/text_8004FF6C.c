@@ -22,7 +22,7 @@ void fn_8004FF6C(int self, int id)
         tmp[1] = *(unsigned int *)(buf + 4);
         tmp[2] = *(unsigned int *)(buf + 8);
         fn_80050034((void *)self, tmp);
-        OSReport((const char *)0x111c8);
+        OSReport(lbl_8045C2BA + 0x1b4);
     } else {
         *(short *)(self + 0x39c) = (short)id;
         if (id < 1) {
