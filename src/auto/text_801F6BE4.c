@@ -7,7 +7,7 @@ extern void fn_800EC560();
 extern int fn_800AEE70(void);
 
 extern void *lbl_805575D8;
-extern void *lbl_805575DC;
+extern void (*lbl_805575DC)(const char *);
 extern const char *lbl_80555040;
 extern const char *lbl_8055BFB0;
 extern const char *lbl_8055BFB8;
@@ -25,6 +25,9 @@ int fn_801F6BE4(Arg *arg, int idx)
     char buf[0x48];
     int result;
     void (*cb)(const char *);
+    const char **tbl;
+    const char *names[4];
+    int i;
 
     if (idx != 1) {
         return 0;
@@ -32,11 +35,10 @@ int fn_801F6BE4(Arg *arg, int idx)
     if (arg->unk0 == 0) {
         result = arg->unk4;
     } else {
-        const char *names[4];
-        names[0] = lbl_8055BFB0;
-        names[1] = lbl_8055BFB8;
-        names[2] = lbl_8055BFC0;
-        names[3] = lbl_804738F0;
+        tbl = lbl_80473900;
+        for (i = 0; i < 4; i++) {
+            names[i] = tbl[i];
+        }
         sprintf(buf, "Illegal substitution from '%s' to '%s'", names[arg->unk0]);
         cb = lbl_805575D8;
         if (cb != 0) {
