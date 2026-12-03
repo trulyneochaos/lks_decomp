@@ -12,6 +12,8 @@ extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPack
 
 #define GETPACKAGETYPE_DECL
 
+extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
+
 class CPackFileBase
 {
 	public:
