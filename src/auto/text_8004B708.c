@@ -1,2 +1,22 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void dtor_8004B794(void);
+void fn_803C552C(void *p, void (*f)(void), int a, int b);
+void dtor_801B6E84(void *p, int f);
+void dtor_8004B6C8(void *p, int f);
+void __dl__FPv(void *p);
+#pragma use_lmw_stmw on
+void *dtor_8004B708(char *p, int f)
+{
+    if (p != 0) {
+        if (p + 0x70 != 0) {
+            fn_803C552C(p + 0xfc, dtor_8004B794, 4, 1);
+            dtor_801B6E84(p + 0x70, 0);
+        }
+        if (p != 0) dtor_8004B6C8(p, 0);
+        if (f > 0) __dl__FPv(p);
+    }
+    return p;
+}
+#pragma use_lmw_stmw on
