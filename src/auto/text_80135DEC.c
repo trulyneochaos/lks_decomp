@@ -21,3 +21,17 @@ extern "C" Entry35DEC *fn_8014B214(void *, int);
 extern "C" void *fn_80148A88(Entry35DEC *);
 extern "C" int fn_8014D5C0(void *, int);
 extern "C" int fn_80148E50(Entry35DEC *, Entry35DEC *, int);
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+extern "C" int fn_80135DEC(void *self, int id, int otherId, int mode)
+{
+    void *table = fn_8014A978();
+    Entry35DEC *entry = fn_8014B214(table, id);
+    if (entry->object->v24() != 1)
+        return 0;
+    if (fn_8014D5C0(fn_80148A88(entry), 1))
+        return 0;
+    return fn_80148E50(entry, fn_8014B214(table, otherId), mode);
+}
