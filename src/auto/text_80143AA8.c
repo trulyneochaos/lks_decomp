@@ -3,7 +3,7 @@
 
 int fn_801336B4(void*, int*);
 int fn_80133804(void*, int*);
-int fn_80139F24(void*, int);
+void* fn_80139F24(void*, int);
 int fn_8014E470(void*);
 void* fn_802BE78C(void);
 long long fn_802BF6F4(void*, int);
