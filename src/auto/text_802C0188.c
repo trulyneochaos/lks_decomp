@@ -25,5 +25,4 @@ int fn_802C0188(int param_1, int param_2)
     p[7] = 0;
     return 1;
 }
-#pragma pop
 
