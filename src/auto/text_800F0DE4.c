@@ -26,7 +26,7 @@ volatile unsigned char fn_800F0E14(char *p)
 }
 
 #pragma global_optimizer off
-unsigned char fn_800F0E24(int self) { return *(unsigned char *)(self + 0x202a4); }
+unsigned char fn_800F0E24(unsigned char *self) { unsigned char *p = self + 0x202a4; unsigned char c = *p; *p = c; return c; }
 volatile unsigned char fn_800F0E30(char *p)
 {
   p[0x202a6 & 0xFFFFFFFFFFFFFFFF] = 1;
