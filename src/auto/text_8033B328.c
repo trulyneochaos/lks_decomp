@@ -11,6 +11,7 @@ extern void fn_8039A55C(void *);
 void fn_8033B328(int *self, int flag)
 {
     int p;
+    unsigned long v;
 
     if (self[0] == 0) {
         fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
@@ -19,9 +20,10 @@ void fn_8033B328(int *self, int flag)
     if (p == 0) {
         fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
     }
-    if (flag == 0) {
-        fn_8039A55C((void *)p);
+    v = *(unsigned long *)self[0];
+    if (flag != 0) {
+        fn_8039A500((void *)p, v);
     } else {
-        fn_8039A500((void *)p, *(unsigned long *)p);
+        fn_8039A55C((void *)p);
     }
 }
