@@ -22,7 +22,7 @@ void fn_801553C4(char *, char *, int);
 void fn_801553C4(char *self, char *name, int val) {
     strcpy(self + 0xc, name);
     *(int *)(self + 0x4c) = val;
-    if ((*(V154c **)(self + 0x8c))->v3C() != 0) {
+    if ((*(V154c **)(self + 0x8c))->v34() != 0) {
         (*(V154c **)(self + 0x8c))->v38(name, val);
     } else {
         fn_8015366C(self, 1, 1);
