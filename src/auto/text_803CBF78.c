@@ -16,12 +16,11 @@ typedef struct {
     unsigned char unk4;
     unsigned char len;
     unsigned char unk6;
-    char conv;
+    unsigned char conv;
     unsigned char unk8;
     unsigned char prec_set;
     int width;
     int prec;
-    int widthy;
 } fmt_t;
 
 extern char stringBase0_80494708[];
