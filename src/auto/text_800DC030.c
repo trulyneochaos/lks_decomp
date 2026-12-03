@@ -21,10 +21,10 @@ struct Result800DC030 {
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-extern char *fn_80059AB4(void);
-extern int fn_800DBFA8(void *, void *);
-extern void fn_80090110(void *, int (*)(void *, void *), void *);
-extern void fn_800DC138(void *);
+extern "C" char *fn_80059AB4(void);
+extern "C" int fn_800DBFA8(void *, void *);
+extern "C" void fn_80090110(void *, int (*)(void *, void *), void *);
+extern "C" void fn_800DC138(void *);
 void fn_800DC030(void)
 {
     unsigned int i;
