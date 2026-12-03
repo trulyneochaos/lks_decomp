@@ -18,7 +18,7 @@ void dtor_8004B678(char *self, int flag);
 void fn_8004B7E0(char *self)
 {
     char buf1[0x50];
-    char buf2[0x80];
+    char buf2[0x110];
     int n;
     short v;
 
@@ -27,7 +27,7 @@ void fn_8004B7E0(char *self)
         n = fn_8014CF6C(*(char **)(self + 0x10));
         v = (short)n;
         fn_800D74FC(buf2, lbl_8045C2BA + 0x31, 0, v, lbl_8045C2BA + 0x39,
-                    0.0f, 0.0f, 0.0f);
+                    lbl_80558624, lbl_8055862C, lbl_80558630);
         fn_800D718C(buf2);
         fn_802C374C(buf1);
         n = fn_8014CF6C(*(char **)(self + 0x10));
