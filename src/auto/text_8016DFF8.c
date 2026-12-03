@@ -6,6 +6,38 @@ typedef struct {
     float y;
 } Vec2;
 
+#pragma use_lmw_stmw on
 extern int fn_8005631C(int, int);
 extern float fn_803A7874(float *, float *);
 extern int lbl_80557568;
+
+int fn_8016DFF8(int self)
+{
+    Vec2 a;
+    Vec2 b;
+    int i;
+    int off;
+    void *obj;
+    void *p;
+
+    if (!fn_8005631C(lbl_80557568, 1)) {
+        return 0;
+    }
+
+    (*(void (**)(void *, int *))(*(int *)(self + 4) + 0x18))(*(void **)(self + 4), (int *)&a);
+    a.x = 0.0f;
+    b.y = -9999.0f;
+    a.y = 0.0f;
+    off = 0;
+    for (i = 0; i < 0x24; i++) {
+        obj = *(void **)(*(int *)(self + 0x30) + off * 4);
+        if (obj != 0) {
+            (*(void (**)(void *, int *))(*(int *)obj + 0x18))(obj, (int *)&b);
+            if (fn_803A7874(&a.x, &b.x) < 6.25f) {
+                return 0;
+            }
+        }
+        off++;
+    }
+    return 1;
+}
