@@ -47,8 +47,6 @@ public:
     virtual void v9c(int);
 };
 
-#pragma cplusplus reset
-
 
 extern void fn_800EBDD4(void);
 extern void fn_800EBDE8(void *self);
