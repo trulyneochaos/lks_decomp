@@ -632,6 +632,7 @@ static inline void wrHID2(register unsigned int v)
     wrHID0(v);
 }
 
+#define WPAR 921
 static inline void wrWPAR(register unsigned int v)
 {
     wrL2CR(v);
@@ -645,7 +646,7 @@ void PPCMthid2(register unsigned int value)
 #pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
 {
-    wrL2CR(value);
+    wrWPAR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
@@ -661,7 +662,7 @@ void PPCDisableSpeculation(void)
 
 void PPCSetFpNonIEEEMode(void)
 {
-    (void)(1.0f / 0.0f);
+    (void)(0.0f / 0.0f);
 }
 
 struct OSContext;
@@ -1007,7 +1008,9 @@ unsigned int fn_8039A820(void)
     return (v >> 24) & 0xF;
 }
 
-static inline void* OSGetStackPointer(void) { return (void*)0; }
+void* OSGetStackPointer(void) {
+    return 0;
+}
 
 void* memset(void* dst, int val, unsigned long n);
 extern char lbl_805580CC;
@@ -1789,11 +1792,13 @@ void fn_803A3254(long long ticks)
 }
 
 unsigned long __mftb(void);
-#pragma peephole on
+#pragma push
+#pragma inline on
 unsigned int OSGetTick(void)
 {
-    return __mftb();
+    return (unsigned int)__mftb();
 }
+#pragma pop
 long long fn_803A338C(long long time)
 {
     int enabled = OSDisableInterrupts();
