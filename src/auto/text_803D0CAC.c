@@ -1104,11 +1104,14 @@ unsigned int fn_803DA7AC(void)
 }
 #pragma inline on
 void PPCMtmsr(unsigned int value);
+#pragma push
+#pragma inline on
+#pragma optimize_for_size on
 void fn_803DA7B4(unsigned int value)
 {
     PPCMtmsr(value);
 }
-
+#pragma pop
 int fn_803DCBE8(void *arg0, int arg1)
 {
     return -(gDBCommTable.unk_0x10(arg0, arg1) != 0);
@@ -2696,7 +2699,6 @@ int fn_803E5500(int* a, int* b, int* list)
     return r;
 }
 
-char* fn_803E5360(void);
 extern char* fn_803E5360(void);
 int fn_803E56C4(int a, int b, int c, int d, int* blk)
 {
