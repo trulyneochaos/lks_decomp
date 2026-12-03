@@ -92,12 +92,14 @@ typedef float PSVec2_t __attribute__((vector_size(8)));
 typedef float __vec2 __attribute__((vector_size(8)));
 typedef __vec2 PSCa78;
 typedef struct { __vec2 v; } UV2_8030CA78;
+float idxF(__vec2* p, int i) { return ((float *)p)[i]; }
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    __vec2 x = v->x;
-    __vec2 r = x * s;
-    __vec2 z = 0.0f;
-    *(volatile __vec2*)&m->m[0][0] = r;
-    *(volatile __vec2*)&m->m[1][0] = r;
+    double vv = *(const double*)v;
+    double sc = *(const double*)&s;
+    double r = vv * sc;
+    double a = r + r;
+    *(volatile double*)&m->m[0][0] = a;
+    *(volatile double*)&m->m[1][0] = a;
 }
 
 typedef float PS8_8030CA78 __attribute__((vector_size(8)));
