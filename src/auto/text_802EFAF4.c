@@ -19,7 +19,7 @@ void fn_802EFAF4(int self)
     unsigned short local_16;
     unsigned short local_18;
 
-    fn_800721C8((void *)((int)&lbl_804D846C + 0), &local_16, &local_18);
+    fn_800721C8(lbl_804D846C, &local_16, &local_18);
     fn_802EE4EC();
     fn_803C3C14(1, 4, 5, 5);
     fn_803BFC60(0);
