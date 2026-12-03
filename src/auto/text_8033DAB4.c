@@ -17,7 +17,8 @@ void fn_8033DAB4(char *self)
     Vec3 tmp;
     Vec3 v;
     fn_8033DE4C(self, fn_80190C30(self + 0x18), 0, lbl_8055E670, lbl_8055E674, lbl_8055E678);
-    v = *fn_8004CCE0(&tmp, lbl_8055E640, lbl_8055E640, lbl_8055E640);
+    fn_8004CCE0(&tmp, lbl_8055E640, lbl_8055E640, lbl_8055E640);
+    v = tmp;
     if (fn_8029FA08(self, 0x57, 0, lbl_80556DB0, 0, 3, &v, lbl_8055E644) != 0)
         *(int *)(self + 0x10) = 3;
 }
