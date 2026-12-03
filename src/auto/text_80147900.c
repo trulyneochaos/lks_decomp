@@ -16,6 +16,7 @@ public:
     virtual int v8();
 };
 struct Cls80147528 { char pad[0x10]; Obj80147528 *o; };
+struct Cls80147900 { char pad[0x10]; Obj80147528 *o; };
 extern "C" void fn_800651A8();
 extern "C" void fn_8020A620();
 extern "C" void *fn_8014A978();
@@ -23,3 +24,19 @@ extern "C" void *fn_8014E8E0(void *, short);
 extern "C" void fn_8014B214(void *, short);
 extern "C" void fn_8014E774(void *, int, int);
 extern void *lbl_80557800;
+
+extern "C" void fn_80147900(Cls80147528 *p)
+{
+    void *g;
+    void *v;
+    void *o;
+    fn_800651A8();
+    fn_8020A620();
+    o = lbl_80557800;
+    g = fn_8014E8E0(o, p->o->v8());
+    v = (void *)p->o->v2();
+    fn_8014B214(fn_8014A978(), (int)v);
+    fn_8014E774(g, 1, 0);
+    fn_8014E774(g, 2, 0);
+    (void)p;
+}
