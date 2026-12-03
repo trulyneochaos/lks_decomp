@@ -17,13 +17,17 @@ public:
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" int fn_8007C0BC(void *);
+#pragma global_optimizer off
 extern "C" void fn_800DEA8C(char *self, int id, B *obj)
 {
-    if (id == 10 || (id >= 0 && id < 2)) {
-        A *p = (A *)(self + 0x4c);
-        if (fn_8007C0BC(p) != 0) {
-            int r = p->v5();
-            obj->v11(((int *)obj)[0x39], r);
+    switch (id) {
+    case 0:
+    case 1:
+    case 10:
+        if (fn_8007C0BC(self + 0x4c) != 0) {
+            obj->v11(((int *)obj)[0x39], ((A *)(self + 0x4c))->v5());
         }
+        break;
     }
 }
+#pragma global_optimizer reset
