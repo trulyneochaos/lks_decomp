@@ -98,19 +98,17 @@ public:
     int field_e4;
 };
 
-void fn_801136A4(void *self, void *receiver)
+#pragma cplusplus on
+extern "C" void fn_801136A4(Disp_8011361C *self, Receiver_801136A4 *receiver)
 {
-    void **vtable = *(void ***)self;
-    if (((int (*)(void *))vtable[0x34 / 4])(self) &&
-        ((int (*)(void *))(*(void ***)self)[0x110 / 4])(self)) {
-        void *child = *(void **)((char *)self + 0x540);
+    if (self->v34() && self->v110()) {
+        Child_8011361C *child = *(Child_8011361C **)((char *)self + 0x540);
         int value;
         if (child) {
-            value = ((int (*)(void *))(*(void ***)child)[0x1c / 4])(child);
+            value = child->v1C();
         } else {
             value = 0;
         }
-        ((void (*)(void *, int, int))(*(void ***)receiver)[0x34 / 4])(
-            receiver, *(int *)((char *)receiver + 0xe4), value);
+        receiver->v34(receiver->field_e4, value);
     }
 }
