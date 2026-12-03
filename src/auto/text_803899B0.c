@@ -17,6 +17,8 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
 void *fn_803899B0(void *self, int flag)
 {
     if (self != 0) {
@@ -24,7 +26,7 @@ void *fn_803899B0(void *self, int flag)
         *(int **)self = lbl_804B1970;
         if (p != 0) {
             if (*(unsigned char *)((char *)p + 0x59) == 0) {
-                (*(void (**)(int *, int))(*(int *)p + 8))(p, -1);
+                ((Base803899B0 *)p)->s08(-1);
                 fn_803DF160(lbl_80557CD0, p);
                 *(int **)((char *)self + 0x28) = 0;
             }
