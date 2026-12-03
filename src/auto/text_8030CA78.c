@@ -132,4 +132,3 @@ void fn_8030CA78c(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     m->m[2][1] = 0.0f;
     m->m[2][2] = s;
 }
-#pragma pop
