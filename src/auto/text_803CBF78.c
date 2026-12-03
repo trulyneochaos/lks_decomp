@@ -266,9 +266,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
         if (format.left == 2) {
             while (field_width < format.width) {
-                char blank = ' ';
-
-                if ((*write)(p, &blank, 1) == 0)
+                if ((*write)(p, " ", 1) == 0)
                     return -1;
 
                 ++field_width;
