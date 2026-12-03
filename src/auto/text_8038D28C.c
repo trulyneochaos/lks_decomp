@@ -33,7 +33,7 @@ struct Self {
     virtual void v26();
     virtual void v27();
     virtual void v28();
-    virtual void v29();
+
 };
 #pragma cplusplus reset
 typedef struct Self Self;
