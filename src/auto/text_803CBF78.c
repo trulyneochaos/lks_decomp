@@ -32,7 +32,7 @@ extern char wstringBase0_80557228;
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
     fmt_t f;
-    char buf[0x200];
+    char buf[0x270];
     int n = 0;
     int len;
     const char *q;
@@ -49,9 +49,11 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         if (q == 0) {
             l = strlen(fmt);
             n += l;
-            if (l == 0 || write(p, fmt, l) != 0)
+            if (l == 0)
                 return n;
-            return -1;
+            if (write(p, fmt, l) == 0)
+                return -1;
+            return n;
         }
         len = q - fmt;
         n += len;
@@ -171,16 +173,16 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 if (f.prec_set == 0) {
                     len = strlen(s);
                 } else {
-                    char *r = memchr(s, 0, f.prec_set);
-                    len = f.prec_set;
+                    char *r = memchr(s, 0, f.prec);
+                    len = f.prec;
                     if (r != 0)
                         len = r - s;
                 }
             } else {
                 c = *s++;
                 len = 1;
-                if (f.prec_set != 0 && f.prec_set < (int)c)
-                    len = f.prec_set;
+                if (f.prec_set != 0 && f.prec < (int)c)
+                    len = f.prec;
             }
             str = (char *)s;
             break;
