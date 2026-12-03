@@ -45,19 +45,19 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
         break;
 
     case 'o':
-        base = 8;
         f->sign = 0;
+        base = 8;
         break;
 
     case 'u':
-        base = 10;
         f->sign = 0;
+        base = 10;
         break;
 
     case 'x':
     case 'X':
-        base = 16;
         f->sign = 0;
+        base = 16;
         break;
     }
 
@@ -76,8 +76,8 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
     } while (unsigned_num != 0);
 
     if (base == 8 && f->alt && *p != '0') {
-        *--p = '0';
         ++digits;
+        *--p = '0';
     }
 
     if (f->left == 2) {
