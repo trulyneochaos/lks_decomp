@@ -46,3 +46,10 @@ int fn_80207C68(char *self)
 
     return *(int *)(p + 0x2c);
 }
+
+extern char lbl_804DF314[];
+void *fn_80207C74(void)
+{
+    return lbl_804DF314;
+}
+
