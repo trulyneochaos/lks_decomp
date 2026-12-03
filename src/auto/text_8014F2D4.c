@@ -9,6 +9,27 @@ extern char lbl_804678E4[];
 extern float lbl_8055A98C;
 extern float lbl_80555AE0;
 extern float lbl_8055A988;
+
+#pragma cplusplus on
+struct VBase {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+};
+typedef struct VBase VBase;
+extern "C" int fn_8014F2D4(char *self, int arg);
+int fn_8014F2D4(char *self, int arg);
+#pragma cplusplus reset
+
 int fn_8014F2D4(char *self, int arg)
 {
     int r = fn_80153EB4(fn_8015371C(), arg);
