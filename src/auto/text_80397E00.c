@@ -1191,6 +1191,8 @@ void (*fn_8039F074(int interrupt))(short, void*)
     return InterruptHandlerTable_80557DB0[interrupt];
 }
 
+unsigned int __OSMaskInterrupts(unsigned int mask);
+
 #pragma optimize_for_size off
 unsigned int __OSMaskInterrupts(unsigned int mask)
 {
