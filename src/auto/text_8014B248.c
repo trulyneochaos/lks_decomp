@@ -12,8 +12,8 @@ extern void fn_800FD8FC(void *);
 extern void fn_800FD974(void *);
 void fn_8014B248(char *self, unsigned int mode)
 {
-    unsigned int i;
     char *p;
+    unsigned int i;
     for (i = 0; i < *(unsigned int *)(self + 0xa48); i++) {
         fn_80149070(*(void **)(self + i * 4 + 0x534), mode);
     }
