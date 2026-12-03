@@ -34,4 +34,4 @@ void fn_800E4794(void)
         }
     }
 }
-typedef struct { int x, y, z; } Vec;
+
