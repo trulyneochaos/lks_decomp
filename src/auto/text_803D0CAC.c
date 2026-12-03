@@ -2698,7 +2698,7 @@ int fn_803E56C4(int a, int b, int c, int d, int* blk)
     blk[0xb0 / 4] = 0;
     blk[0xb4 / 4] = (int)lbl_804C8BB0;
     blk[0x7c / 4] = 0x14;
-    return nandConvertErrorCode(fn_803E0370(fn_803E5360(), &blk[0x9c / 4], &blk[0xa0 / 4], fn_803E5770, blk));
+    return nandConvertErrorCode(fn_803E0370((int)fn_803E5360(), &blk[0x9c / 4], &blk[0xa0 / 4], fn_803E5770, blk));
 }
 
 int reserveFileDescriptor(void)
