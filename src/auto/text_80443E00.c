@@ -48,3 +48,10 @@ void fn_80444224(char *p, unsigned int i, char v)
   new_var = i;
   *(((p + (new_var & (~3))) + (i & 3)) + 0xd4) = v;
 }
+
+extern char lbl_80554210[];
+void *fn_80444318(void)
+{
+    return lbl_80554210;
+}
+
