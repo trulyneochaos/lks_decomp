@@ -13,7 +13,6 @@ extern "C" const char lbl_805588D0[5];
 extern "C" const char lbl_805588D8[5];
 
 extern "C" char lbl_80497C20[];
-int GetPackageType__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __ct__9CPackInfoFv(CPackInfo *);
 // probe
 #pragma force_active on
