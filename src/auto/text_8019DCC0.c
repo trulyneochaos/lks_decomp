@@ -6,7 +6,7 @@ struct Node8019DCC0 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
+    virtual void v3(int);
     virtual void v4();
     virtual void v5();
     virtual void v6();
@@ -36,7 +36,7 @@ extern "C" void fn_8019DCC0(char *self)
     node = (Node8019DCC0 *)fn_8019DC20(self + 0xba4);
     if (node != 0) {
         do {
-            node->v7();
+            node->v8(0);
         } while ((node = (Node8019DCC0 *)fn_8019DC20(self + 0xba4)) != 0);
     }
     fn_8019C0A8(self + 0xba4);
