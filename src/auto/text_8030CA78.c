@@ -8,6 +8,8 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
                               register float sx, register float sy, register float sz)
 {
     m->m[2][2] = sz;
+    m->m[0][0] = sx;
+    m->m[0][1] = sy;
 }
 
 static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
