@@ -10,6 +10,15 @@ extern void *lbl_80557568;
 extern void OSReport(const char *fmt, ...);
 extern char lbl_80478708[];
 
+typedef struct {
+    char pad[0xcc];
+    void (*fn)(void *, int);
+} Vtbl;
+
+typedef struct {
+    Vtbl *vtbl;
+} Obj;
+
 int fn_8026E258(int self, int n)
 {
     int a, b;
@@ -24,6 +33,6 @@ int fn_8026E258(int self, int n)
         OSReport(lbl_80478708);
         return 0;
     }
-    (*(void (**)(void *, int))(*(int *)o + 0xcc))(o, b);
+    (*(void (**)(void *, int))(*(char **)o + 0xcc))(o, b);
     return 1;
 }
