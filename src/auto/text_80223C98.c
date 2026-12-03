@@ -29,7 +29,7 @@ int fn_80223C98(unsigned char* self)
     }
     if (fn_80164EB8(entry, 0))
         *(int*)(self + 0x14) = 2;
-    if (fn_80079CF8(&lbl_804D8578, 0, 4))
+    if (fn_80079CF8(lbl_804D8578, 0, 4))
         *(int*)(self + 0x14) = 3;
     return 0;
 }
