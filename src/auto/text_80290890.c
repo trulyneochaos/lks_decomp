@@ -3,7 +3,6 @@
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 
 extern "C" char *fn_80291F08(void);
 extern "C" void fn_803A02D0(void *);
