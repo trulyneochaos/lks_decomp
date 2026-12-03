@@ -1197,17 +1197,16 @@ extern void ExternalInterruptHandler(unsigned char, void*);
 #pragma optimize_for_size off
 void __OSInterruptInit(void)
 {
-    unsigned int mask;
     *(void**)&InterruptHandlerTable_80557DB0 = (void*)0x80003040;
     memset((void*)0x80003040, 0, 0x80);
     *(unsigned int*)0x800000C4 = 0;
     *(unsigned int*)0x800000C8 = 0;
     *(unsigned int*)0xCC003004 = 0xF0;
     *(unsigned int*)0xCD000034 = 0x40000000;
-    mask = 0x10 | 0x100 | 0x400 | 0x800 | 0x1000;
-    __OSMaskInterrupts(mask);
+    __OSMaskInterrupts(0x1D10);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
+
 
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
