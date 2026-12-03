@@ -8,18 +8,21 @@ typedef struct {
     char pad[3];
 } Entry80371B;
 
+#pragma force_active on
 extern char fn_80371A98;
 int fn_80453610(void *, void *);
 void fn_8036D3E8(int, char *, Entry80371B *, int, void *);
 
-int fn_80371BD8(void *self, void (*cb)(void *, int), int arg, int flag, int doall)
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+int fn_80371BD8(char *self, void (*cb)(void *, int), int arg, int flag, int doall)
 {
     int count = 0;
-    char *entry = (char *)fn_80453610((char *)self + 0xc0, 0);
+    char *entry = (char *)fn_80453610(self + 0xc0, 0);
     char *next;
 
     while (entry != 0) {
-        next = (char *)fn_80453610((char *)self + 0xc0, entry);
+        next = (char *)fn_80453610(self + 0xc0, entry);
         if (flag != 0 || *(int *)(entry + 0xc) == 1) {
             cb(entry, arg);
             count++;
@@ -28,11 +31,12 @@ int fn_80371BD8(void *self, void (*cb)(void *, int), int arg, int flag, int doal
     }
     if (doall != 0) {
         Entry80371B info;
+        void (*handler)() = (void (*)())&fn_80371A98;
         info.field0 = 0;
         info.callback = cb;
         info.arg = arg;
         info.flag = (unsigned char)flag;
-        fn_8036D3E8(*(int *)((char *)self + 0xbc), 0, &info, 1, self);
+        fn_8036D3E8(*(int *)(self + 0xbc), (char *)handler, &info, 1, self);
         count += info.field0;
     }
     return count;
