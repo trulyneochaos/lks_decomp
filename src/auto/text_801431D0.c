@@ -45,13 +45,3 @@ int fn_801431D0(int param_1, int param_2)
     return 0;
 }
 #pragma use_lmw_stmw reset
-typedef struct {
-    int unk0;
-    int unk4;
-} Entry;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    Entry *table;
-} Unk801431D0;
