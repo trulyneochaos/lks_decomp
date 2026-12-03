@@ -39,6 +39,7 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define double2hex double2hex_803CB2B8
 #pragma use_lmw_stmw on
 #pragma jump_table on
+#pragma global_optimizer off
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
     int num_chars, chars_written, field_width;
