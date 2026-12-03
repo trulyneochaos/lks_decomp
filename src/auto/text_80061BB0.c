@@ -17,7 +17,7 @@ void fn_80061BB0(unsigned char *self)
     idx = -1;
     i = 0;
     while (i < 8) {
-        if ((*(int *)&lbl_804D6F38 & lbl_804973D0[i * 2]) != 0) {
+        if ((lbl_804D6F38[0] & lbl_804973D0[i * 2]) != 0) {
             idx = i;
             break;
         }
