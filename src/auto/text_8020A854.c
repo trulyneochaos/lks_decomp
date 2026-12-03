@@ -7,7 +7,7 @@ extern void fn_8020C99C(void);
 extern void fn_8020A904(void);
 
 typedef struct {
-    int unk0;
+    void *unk0;
     int count;
     void *array;
 } Obj_8020A854;
@@ -28,9 +28,8 @@ void fn_8020A854(Obj_8020A854 *self, void *arg, int count)
         if (arr != 0) {
             arr = fn_803C5274(arr, fn_8020C99C, fn_8020A904, 0x2c, count);
         }
+        fn_8007351C(arr, arg);
+        fn_803C7660(0, 0, 0);
         self->array = arr;
     }
-    mem = self->array;
-    fn_8007351C(mem, arg);
-    fn_803C7660(0, 0, 0);
 }
