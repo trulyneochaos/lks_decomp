@@ -18,6 +18,11 @@ typedef struct {
     unsigned short *ctype;
 } ct_t;
 
+typedef struct {
+    char pad0[0x38];
+    ct_t *ct;
+} glob_t;
+
 #pragma global_optimizer off
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
@@ -75,7 +80,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         }
         c = *++q;
     } else {
-        while (c >= 0 && c < 0x100 && ((((unsigned short *)(*(char **)(lbl_804C82E8 + 0x38) + 8))[c]) & 8) != 0) {
+        while (c >= 0 && c < 0x100 && (((ct_t *)(lbl_804C82E8 + 0x38))->ctype[c] & 8) != 0) {
             lf.width = lf.width * 10 + c - '0';
             c = *++q;
         }
@@ -96,7 +101,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             }
             c = *++q;
         } else {
-            while (c >= 0 && c < 0x100 && ((((unsigned short *)(*(char **)(lbl_804C82E8 + 0x38) + 8))[c]) & 8) != 0) {
+            while (c >= 0 && c < 0x100 && (((ct_t *)(lbl_804C82E8 + 0x38))->ctype[c] & 8) != 0) {
                 lf.prec = lf.prec * 10 + c - '0';
                 c = *++q;
             }
