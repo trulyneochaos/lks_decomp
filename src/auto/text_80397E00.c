@@ -1067,6 +1067,8 @@ void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
     fn_803B24FC(0, 0, 0x280, 0x1e0);
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma global_optimizer off
 unsigned short fn_8039DF6C(void)
 {
     unsigned short old = lbl_805570B0;
@@ -1088,6 +1090,7 @@ unsigned short fn_8039DF6C(void)
     lbl_80557D90 = fn_8039E468;
     return (unsigned short)enc;
 }
+#pragma pop
 unsigned short OSSetFontEncode(unsigned short encode)
 {
     unsigned short old = lbl_805570B0;
