@@ -128,6 +128,8 @@ typedef struct {
     float x, y;
 } P2;
 
+#define HID2 920
+
 extern unsigned long lbl_80558180;
 extern unsigned long lbl_80558184;
 extern unsigned long lbl_80558188;
