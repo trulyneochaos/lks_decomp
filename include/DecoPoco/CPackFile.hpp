@@ -10,18 +10,6 @@ extern "C" int fn_800A2474(void *);
 extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
 extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(CPackInfo::PackHeaderAccess *, CPackInfo *);
 
-// The original object exports these under their MWCC-mangled names; declaring them
-// this way makes the C++ definitions below emit and reference exactly those names.
-class CPackFile;
-extern "C" void __ct__9CPackFileFv(CPackFile *);
-extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
-extern "C" void __dt__9CPackFileFv(CPackFile *, int);
-extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
-extern "C" void SetPackPadding__9CPackFileFv(CPackFile *);
-extern "C" char *GetFileType__9CPackFileFv(CPackFile *);
-extern "C" char *LoadPackage__9CPackFileFv(CPackFile *, int, int, int);
-extern "C" int GetFileFromPack__9CPackFileFPCcPv(CPackFile *, const char *, void *);
-
 class CPackFileBase
 {
 	public:
