@@ -5,8 +5,8 @@ typedef struct { float x, y, z; } Vec2_8030CA78;
 extern float lbl_8055E3F0;
 typedef struct { float m[3][4]; } Mtx8030CA78;
 // the helper below is written in assembly (paired-single)
-static inline void mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v,
-                              float sx, float sy, float sz)
+static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
+                              register float sx, register float sy, register float sz)
 {
     m->m[2][2] = sz;
 }
@@ -44,6 +44,7 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
+    m->m[2][2] = sz;
     m->m[0][0] = v->y * sx;
     m->m[0][1] = v->x * sy;
     m->m[0][2] = 0.0f;
@@ -52,6 +53,5 @@ void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, flo
     m->m[1][2] = 0.0f;
     m->m[2][0] = 0.0f;
     m->m[2][1] = 0.0f;
-    m->m[2][2] = sz;
 }
 
