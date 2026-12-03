@@ -1,2 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+unsigned short fn_8038041C(const char *self)
+{
+    const char *data = *(const char *const *)(self + 0xc);
+    return *(const unsigned short *)(data + 8);
+}
