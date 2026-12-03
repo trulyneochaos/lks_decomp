@@ -5,6 +5,19 @@ extern int fn_8007C0BC(void *);
 extern void *fn_80050844(int, int);
 extern void fn_8007EA50(void *, void *);
 extern char lbl_804663A4[];
+
+typedef struct Virt {
+    void (*v00)(void);
+    void (*v04)(void);
+    void (*v08)(void);
+    void (*v0c)(void);
+    void (*v10)(void);
+    void (*v14)(void *);
+    void (*v18)(void);
+    void (*v1c)(void);
+    void (*v20)(void *, void *, const char *);
+} Virt;
+
 void fn_8011DCB8(int param_1)
 {
     char auStack_38[48];
