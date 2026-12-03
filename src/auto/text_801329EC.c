@@ -12,17 +12,15 @@ public:
 
 extern "C" char lbl_80466E70[];
 extern "C" void OSReport(const char *, ...);
-void fn_801329EC(char *self, unsigned short id, void *value)
+extern "C" void fn_801329EC(char *self, unsigned short id, void *value)
 {
     if (id == 0xffff) {
         char *messages = lbl_80466E70;
-        void *object;
-        short (**vtable)(void *);
+        ReportedObject *object;
         OSReport(messages + 0x43);
         OSReport(messages + 0x6f, id);
-        object = *(void **)(self + 8);
-        vtable = *(short (***)(void *))object;
-        OSReport(messages + 0x80, vtable[4](object));
+        object = *(ReportedObject **)(self + 8);
+        OSReport(messages + 0x80, object->slot10());
     } else {
         *(unsigned short *)(self + 0xc) = id;
         *(unsigned short *)(self + 0x11c) = 0;
