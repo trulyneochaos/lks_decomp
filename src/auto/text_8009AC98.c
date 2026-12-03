@@ -3,4 +3,6 @@
 
 #pragma cplusplus on
 #include "DecoPoco/CPackFile.hpp"
+
+extern "C" char *LoadPackage__9CPackFileFv(CPackFile *, int, int, int);
 #pragma cplusplus reset
