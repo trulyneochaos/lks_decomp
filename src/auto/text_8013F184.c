@@ -17,13 +17,18 @@ public:
     virtual int v2();
 };
 
-extern "C" int fn_8013F184(char *self)
+extern "C" int fn_8013F184(char *self, int arg)
 {
-    int cursor = 4;
-    int a = fn_801336B4(self, &cursor);
-    float f1 = fn_8013375C(self, &cursor);
-    float f2 = fn_8013375C(self, &cursor);
-    int b = (*(Inner8013F184 **)(self + 0x10))->v2();
+    int cursor;
+    int a;
+    float f1;
+    float f2;
+    int b;
+
+    a = fn_801336B4(self, &cursor);
+    f1 = fn_8013375C(self, &cursor);
+    f2 = fn_8013375C(self, &cursor);
+    b = (*(Inner8013F184 **)(self + 0x10))->v2();
     f2 *= lbl_8055A8AC;
     a = (short)fn_801336B4(self, &cursor);
     fn_8014B214((void *)fn_8014A978(), (short)b);
