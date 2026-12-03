@@ -35,7 +35,7 @@ class CPackFile : public CPackFileBase
 		CPackFile(char* FilePointer);
 		CPackFile* CPackFile_2(char* FilePointer);
 		virtual ~CPackFile();
-	private:
+	public:
 		CPackInfo PackInfo;
 	public:
 		void CPackFil1e(const char* filePointer);
