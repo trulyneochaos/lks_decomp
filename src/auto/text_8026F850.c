@@ -20,8 +20,8 @@ extern int fn_8016FEB0(char *);
 extern void *fn_8014E97C(int, int);
 extern float fn_8014D8D0(void *);
 
-extern void OSReport(const char *);
-extern int fn_8026F850(S8026F850 *self, int mode) {
+extern void OSReport(const char *, ...);
+int fn_8026F850(S8026F850 *self, int mode) {
     int a;
     int b;
     int ok;
@@ -37,7 +37,6 @@ extern int fn_8026F850(S8026F850 *self, int mode) {
         return 0;
     }
     f = fn_8014D8D0(self);
-
     ok = 0;
     if (self->unk_8 == 3 && self->unk_c != 0) {
         ok = 1;
