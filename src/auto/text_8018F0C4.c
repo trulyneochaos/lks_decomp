@@ -9,3 +9,4 @@ public:
     virtual char *v14(int b, char *p);
 };
 #pragma cplusplus reset
+
