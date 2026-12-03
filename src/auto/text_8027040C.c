@@ -1,12 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_8016FEB0();
-extern void *fn_8005631C();
-extern void OSReport();
-extern void fn_8014D0AC();
-extern int lbl_80557568;
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma global_optimizer off
+extern int fn_8016FEB0(int self);
+extern void *fn_8005631C(void *manager, int id);
+extern void *lbl_80557568;
+extern void OSReport(const char *fmt, ...);
 extern char lbl_80478708[];
+extern void fn_8014D0AC();
 int fn_8027040C(int param_1, int param_2)
 {
     int a;
@@ -23,7 +26,7 @@ int fn_8027040C(int param_1, int param_2)
         OSReport(lbl_80478708);
         return 0;
     }
-    fn_8014D0AC(*(int *)((char *)p + 0x10), b);
+    fn_8014D0AC(*(int *)((char *)p + 0x10), (unsigned char)b);
     (*(void (**)(void *))(*(int *)p + 0x118))(p);
     return 1;
 }
