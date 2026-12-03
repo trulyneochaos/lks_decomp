@@ -117,3 +117,4 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
     return p;
 }
 #pragma global_optimizer reset
+#pragma scheduling reset
