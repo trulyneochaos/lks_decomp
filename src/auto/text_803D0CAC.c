@@ -1098,13 +1098,16 @@ int fn_803DA600(int *mutex)
 
 extern unsigned int PPCMfmsr(void);
 extern unsigned int __mfmsr(void);
-#pragma push
-#pragma inline off
-#pragma pop
+#pragma inline on
 unsigned int fn_803DA7AC(void)
 {
     return PPCMfmsr();
 }
+void fn_803DA7B4(unsigned int value)
+{
+    __builtin_mtmsr(value);
+}
+
 int fn_803DCBE8(void *arg0, int arg1)
 {
     return -(gDBCommTable.unk_0x10(arg0, arg1) != 0);
@@ -2692,7 +2695,7 @@ int fn_803E5500(int* a, int* b, int* list)
     return r;
 }
 
-char* fn_803E5360(void);
+void* fn_803E5360(void);
 int fn_803E56C4(int a, int b, int c, int d, int* blk)
 {
     if (!nandIsInitialized())
