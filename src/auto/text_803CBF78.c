@@ -29,6 +29,14 @@ extern char *longlong2str(long long, char *, fmt_t);
 extern char *float2str(double, char *, fmt_t);
 extern char *double2hex(double, char *, fmt_t);
 extern char lbl_80494708[];
+extern char *long2str_803CADF0(int, char *, fmt_t);
+extern char *longlong2str_803CB018(long long, char *, fmt_t);
+extern char *float2str_803CB7A8(double, char *, fmt_t);
+extern char *double2hex_803CB2B8(double, char *, fmt_t);
+#define long2str long2str_803CADF0
+#define longlong2str longlong2str_803CB018
+#define float2str float2str_803CB7A8
+#define double2hex double2hex_803CB2B8
 #pragma use_lmw_stmw on
 #pragma jump_table on
 #pragma global_optimizer off
@@ -45,12 +53,13 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     char *string_end;
     const char *empty_str = stringBase0_80494708 + 0x2a;
     char fill_char = ' ';
+    int percent = '%';
 
     format_ptr = fmt;
     chars_written = 0;
 
     while (*format_ptr) {
-        if (!(curr_format = strchr(format_ptr, '%'))) {
+        if (!(curr_format = strchr(format_ptr, percent))) {
             num_chars = strlen(format_ptr);
             chars_written += num_chars;
 
@@ -220,7 +229,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
         case '%':
             buff_ptr = buff;
-            *buff_ptr = '%';
+            *buff_ptr = percent;
             num_chars = 1;
             break;
 
