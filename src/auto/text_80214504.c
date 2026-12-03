@@ -25,7 +25,7 @@ extern "C" int fn_80214504(CItem* self)
     if (sum == 0) {
         PMFTable tbl = lbl_80474D3C;
         (self->*tbl.m[self->unk10])();
-    } else if (sum == 0x1e) {
+    } else if ((unsigned int)sum == 0x1e) {
         *(int *)((char *)self + 0x12a4) = 0;
         *(int *)((char *)self + 0x12a0) = 0;
     }
