@@ -3,25 +3,27 @@
 
 #pragma cplusplus on
 class B8 { public: virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3(); };
+void *fn_800974B0(void *self);
 #pragma cplusplus reset
-
 void fn_80096704(void *);
 extern int lbl_80499450[];
 extern int lbl_804994E0[];
 extern int lbl_80499498[];
+#pragma cplusplus on
 void *fn_800974B0(void *self)
 {
-    void **p;
-    p = (void **)((char *)self + 0x48);
+    B8 *p;
+    p = (B8 *)((char *)self + 0x48);
     fn_80096704(self);
     *(int **)self = lbl_80499450;
     fn_80096704(p);
-    *p = lbl_804994E0;
-    ((void (*)(void *))p[3])(p);
-    p = (void **)((char *)self + 0x90);
+    *(int **)p = lbl_804994E0;
+    p->x3();
+    p = (B8 *)((char *)self + 0x90);
     fn_80096704(p);
-    *p = lbl_80499498;
-    ((void (*)(void *))p[3])(p);
-    ((void (*)(void *))(*(void ***)self)[3])(self);
+    *(int **)p = lbl_80499498;
+    p->x3();
+    ((B8 *)self)->x3();
     return self;
 }
+#pragma cplusplus reset
