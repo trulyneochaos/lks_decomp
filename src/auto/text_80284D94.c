@@ -15,20 +15,17 @@ void fn_8045BE3C(char *file, int line, char *msg, ...);
 int fn_80287670(int self, int index);
 void fn_80284D94(int self, int a, int b)
 {
-    int unk8;
-    int unk10;
-    int unk14;
-    unsigned char save;
+    Arg80284D94 arg;
 
     if (*(int *)(self + 0x114) != 0) {
         if (b == 0) {
             fn_8045BE3C(lbl_8047C130, 0x179, lbl_8047C130 + 0x51);
         }
-        unk8 = self + 0x15c;
-        unk10 = (int)&lbl_804DFD28;
-        unk14 = fn_80287670(b, 0);
-        save = *(unsigned char *)(b + 0x58);
-        ((void (*)(int, void *, int))*(void **)(self + 0x114))(a, &unk8, *(int *)(self + 0x118));
-        *(unsigned char *)(b + 0x58) = save;
+        arg.unk0 = self + 0x15c;
+        arg.unk4 = lbl_804DFD28;
+        arg.unk8 = fn_80287670(b, 0);
+        arg.unkC = *(unsigned char *)(b + 0x58);
+        ((void (*)(int, Arg80284D94 *, int))*(void **)(self + 0x114))(a, &arg, *(int *)(self + 0x118));
+        *(unsigned char *)(b + 0x58) = arg.unkC;
     }
 }
