@@ -16,7 +16,7 @@ extern void fn_80092BF0(float *, float *, float *, float);
 typedef struct {
     char pad0[0xc];
     float x, y, z;
-    char pad1[0x18];
+    char pad1[0xc];
     float ux, uy, uz;
     char pad2[0x10];
 } Obj80127C44;
