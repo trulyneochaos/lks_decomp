@@ -5,9 +5,8 @@ typedef struct {
     unsigned char sign;
     unsigned char prec_set;
     unsigned char width_set;
-    int width;
     signed char conv;
-    unsigned char pad[3];
+    int width;
     int prec;
     int widthy;
 } fmt_t;
@@ -20,10 +19,11 @@ char *longlong2str_803CB018(unsigned long long value, char *p, fmt_t *f)
     int n;
     int neg;
     int base;
-    unsigned int hi;
 
+    n = 0;
     s = p - 1;
     *s = 0;
+    neg = 0;
     if (value == 0 && f->prec == 0 && !(f->width_set != 0 && f->conv == 'o'))
         return s;
     base = 10;
@@ -31,6 +31,8 @@ char *longlong2str_803CB018(unsigned long long value, char *p, fmt_t *f)
     case 'X':
     case 'x':
         base = 16;
+        neg = 0;
+        *(&f->prec_set + 4) = 0;
         break;
     case 'd':
     case 'i':
@@ -38,21 +40,19 @@ char *longlong2str_803CB018(unsigned long long value, char *p, fmt_t *f)
         break;
     case 'o':
         base = 8;
+        neg = 0;
+        *(&f->prec_set + 4) = 0;
         break;
     case 'p':
         base = 16;
         break;
     }
-    neg = 0;
-    hi = value >> 32;
-    if (f->conv != 'u' && f->conv != 'o' && f->conv != 'x' && f->conv != 'X' && f->conv != 'p') {
-        if ((int)hi < 0) {
+    if (value != 0 && (long long)value < 0) {
+        if (value != 0x8000000000000000ULL) {
             value = -value;
-            hi = (unsigned int)(value >> 32);
             neg = 1;
         }
     }
-    n = 0;
     do {
         unsigned long long rem = __mod2u(value, base);
         value = __div2u(value, base);
