@@ -14,7 +14,7 @@ typedef struct {
     char pad30[4];
     void *unk34;
     short unk38;
-    char pad3a[0xa];
+    char pad3a[0xc];
     int unk44;
     char pad3[0x3a0 - 0x48];
     float unk3a0;
