@@ -24,7 +24,7 @@ public:
     virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
     virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67();
     virtual void s68(); virtual void s69(); virtual void s70(); virtual void s71();
-    virtual void s72(); virtual void s73(); virtual int s74(); virtual void s75();
+    virtual int s72(); virtual void s73(); virtual int s74(); virtual void s75();
     virtual void s76(); virtual void s77(); virtual void s78(); virtual void s79(char*);
     virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83();
     virtual void s84(); virtual void s85(); virtual void s86(); virtual void s87();
@@ -160,3 +160,19 @@ public:
     int field_c;
 };
 
+int fn_8016E620(char*, int);
+void fn_8016D554();
+extern "C" void fn_8016D800(char* self) {
+    unsigned i;
+    for (i = 0; i < 0x24; i++) {
+        Obj* o = (*(Obj***)(self + 0x30))[i];
+        if (o) {
+            if (o->s74()) {
+                if (fn_8016E620(self, o->field_c)) fn_8016D554();
+                (*(Obj***)(self + 0x30))[i]->s79(self);
+                (*(Obj***)(self + 0x20))[5]->s5(self, (*(Obj***)(self + 0x30))[i]);
+                (*(Obj***)(self + 0x30))[i] = 0;
+            }
+        }
+    }
+}
