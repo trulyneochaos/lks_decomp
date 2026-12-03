@@ -9,10 +9,21 @@ extern void fn_8004AF20(void *);
 extern void fn_80219854(void *);
 extern char lbl_804A7078[];
 
-void *fn_802197C8(void *self)
+#pragma cplusplus on
+
+class Object802197C8 {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+};
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void *fn_802197C8(Object802197C8 *self)
 {
     char *p;
-    char *end;
 
     fn_8029ED78(self);
     *(void **)self = lbl_804A7078;
@@ -20,12 +31,12 @@ void *fn_802197C8(void *self)
     fn_8004AF20((char *)self + 0xd4);
     fn_8004AF20((char *)self + 0xe0);
     p = (char *)self + 0xf0;
-    end = (char *)self + 0xa50;
     do {
         fn_80219854(p);
         p += 8;
-    } while (p < end);
-    fn_80219854(end);
-    (*(void (**)(void *))((char *)*(void **)self + 0x10))(self);
+    } while (p < (char *)self + 0xa50);
+    fn_80219854((char *)self + 0xa50);
+    self->slot10();
     return self;
 }
+#pragma cplusplus reset
