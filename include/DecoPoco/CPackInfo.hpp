@@ -3,6 +3,7 @@
 
 class CPackInfo
 {
+public:
 	struct PackFileHeader
 	{
 		int HeaderOffset;
