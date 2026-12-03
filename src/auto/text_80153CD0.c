@@ -13,16 +13,19 @@ public:
     virtual void slot2();
     virtual void Reset(int);
 };
-#pragma cplusplus reset
-void fn_80153CD0(int **self)
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_80153CD0(int **self)
 {
-    short index = 0;
-    int objectOffset = 0;
-    int slotOffset = 0;
+    int objectOffset, slotOffset;
+    short index;
+    index = 0;
+    objectOffset = 0;
+    slotOffset = 0;
     for (; index < lbl_80555B10; ++index) {
         if (index >= 0 && index < lbl_80555B10) {
-            char *object = (char *)self[1] + objectOffset;
-            (*(void (***)(void *, int))(object + 0x20))[5](object, 0);
+            PoolEntry *object = (PoolEntry *)((char *)self[1] + objectOffset);
+            object->Reset(0);
             *(int *)((char *)self[0] + slotOffset) = 0;
         }
         objectOffset += 0x24;
