@@ -58,6 +58,12 @@ typedef struct {
 
 
 
+extern char lbl_804E1284[];
+void *fn_802EF168(void)
+{
+    return lbl_804E1284;
+}
+
 void fn_802EF174(Obj_802EF174 *p) {
     p->f04 = 0;
     p->f0c = 0;
