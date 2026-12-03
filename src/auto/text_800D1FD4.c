@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
+#pragma opt_proc_dont_save (1)
 void fn_800D1FD4(char *self)
 {
     void *a = (void *)fn_800AEE70();
