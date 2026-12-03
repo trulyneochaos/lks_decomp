@@ -4,8 +4,6 @@ typedef struct { int kind; void *next; } S801DDAF4;
 int fn_80122A28();
 float fn_8008538C();
 float fn_800850A8();
-float (*volatile pfn_8008538C)() = fn_8008538C;
-float (*volatile pfn_800850A8)() = fn_800850A8;
 
 int fn_801DDAF4(S801DDAF4 *self)
 {
@@ -19,8 +17,8 @@ int fn_801DDAF4(S801DDAF4 *self)
         return 0;
     }
     (*(void (**)(void))(*(int *)p + 0x54))();
-    fn_8008538C();
-    f = fn_800850A8();
+    f = pfn_8008538C();
+    f = pfn_800850A8() / f;
     r = 0;
     if (self->kind == 3 && self->next != 0) {
         r = 1;
