@@ -21,6 +21,3 @@ void *fn_800974B0(void *self)
     ((void (*)(void *))(*(void ***)self)[3])(self);
     return self;
 }
-#pragma cplusplus on
-class B8 { public: virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3(); };
-#pragma cplusplus reset
