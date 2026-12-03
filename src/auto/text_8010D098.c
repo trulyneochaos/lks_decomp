@@ -9,11 +9,12 @@ extern void fn_803C5434(void *p, void *ctor, void *dtor, int a, int b);
 extern void fn_8010E994(int *p);
 extern void dtor_8005EB70(void);
 extern void fn_8010DAF0(void *self);
+extern int lbl_8049C600[];
 void *fn_8010D098(void *self)
 {
     char *p = (char *)self;
     fn_8010C8B4(self);
-    *(void **)self = lbl_8049C624;
+    *(void **)self = lbl_8049C600;
     fn_8007288C(p + 0x2c);
     fn_8007288C(p + 0x50);
     fn_803C5434(p + 0x80, (void *)fn_8010E994, (void *)dtor_8005EB70, 0xc, 0x10);
