@@ -6,43 +6,51 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern char *fn_80059AB4(void);
 extern void *fn_800733DC(int size, void *list);
 extern void fn_8007347C(void *p, void *list);
-extern void fn_803C7660(int a, int b, int c);
+extern __declspec(noreturn) void fn_803C7660(int a, int b, int c);
 extern int fn_8008FBA8(void *p, void *x);
 extern int fn_802A3CF0(void *p);
 extern void dtor_8004B6C8(void *p, short flag);
 
-int fn_802A3B58(int arg)
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" int fn_802A3B58(int arg)
 {
-    Entry buf;
+    char buf[0x2c];
     char *obj;
     char *list;
-    void *node;
+    void *p;
     int result;
 
-    fn_802A3CF0(&buf);
+    fn_802A3CF0(buf);
     if (arg > 0) {
-        buf.unk24 = arg;
-        buf.unk28 = arg;
+        *(int *)(buf + 0x24) = arg;
+        *(int *)(buf + 0x28) = arg;
     }
     obj = fn_80059AB4();
     list = obj + 0x164c;
     if (*(unsigned char *)(obj + 0x1680) == 0) {
         result = 0;
     } else {
-        node = fn_800733DC(0x2c, list + 0x10);
-        if (node == 0) {
-            fn_802A3CF0(&buf);
-        } else {
-            fn_8007347C(node, list + 0x10);
+        p = fn_800733DC(0x2c, list + 0x10);
+        if (p != 0) {
+            try {
+                fn_802A3CF0(buf);
+            } catch (...) {
+                fn_8007347C(p, list + 0x10);
+                fn_803C7660(0, 0, 0);
+            }
         }
-        if (node == 0) {
+        if (p == 0) {
             result = 0;
         } else {
-            fn_803C7660(0, 0, 0);
-            memcpy(node, &buf, 0x2c);
-            result = fn_8008FBA8(list, node);
+            memcpy(p, buf, 0x2c);
+            result = fn_8008FBA8(list, p);
         }
     }
-    dtor_8004B6C8(&buf, 0);
+    dtor_8004B6C8(buf, 0);
     return result;
 }
+#pragma use_lmw_stmw reset
+#pragma optimize_for_size reset
+#pragma cplusplus reset
