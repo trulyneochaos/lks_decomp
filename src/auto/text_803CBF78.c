@@ -14,7 +14,7 @@ typedef struct {
     unsigned char unk2;
     unsigned char width_set;
     unsigned char unk4;
-    char len;
+    unsigned char len;
     unsigned char unk6;
     char conv;
     unsigned char unk8;
@@ -33,6 +33,7 @@ extern char *longlong2str(long long, char *, fmt_t);
 extern char *float2str(double, char *, fmt_t);
 extern char *double2hex(double, char *, fmt_t);
 extern char lbl_80494708[];
+#pragma global_optimizer off
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
     fmt_t f;
@@ -45,19 +46,16 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     unsigned int l;
     unsigned char c;
     int v;
-    char padc;
+    char padc = ' ';
 
-    padc = ' ';
     while (*fmt != 0) {
         q = strchr(fmt, '%');
         if (q == 0) {
             l = strlen(fmt);
             n += l;
-            if (l == 0)
-                return n;
-            if (write(p, fmt, l) == 0)
+            if (l != 0 && write(p, fmt, l) == 0)
                 return -1;
-            return n;
+            break;
         }
         len = q - fmt;
         n += len;
@@ -125,22 +123,14 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'F':
         case 'g':
         case 'G':
-            {
-                double d;
-                d = *(double *)__va_arg(arg, 3);
-                str = float2str(d, buf + 0x200, f);
-            }
+            str = float2str(*(double *)__va_arg(arg, 3), buf + 0x200, f);
             if (str == 0)
                 return -1;
             len = buf + 0x200 - 1 - str;
             break;
         case 'a':
         case 'A':
-            {
-                double d;
-                d = *(double *)__va_arg(arg, 3);
-                str = double2hex(d, buf + 0x200, f);
-            }
+            str = double2hex(*(double *)__va_arg(arg, 3), buf + 0x200, f);
             if (str == 0)
                 return -1;
             len = buf + 0x200 - 1 - str;
@@ -156,7 +146,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             } else {
                 s = *(const char **)__va_arg(arg, 1);
                 if (s == 0)
-                    s = &lbl_804C7E90[0x2a];
+                    s = &lbl_80494708[0x2a];
             }
             if (f.left != 0) {
                 c = *s++;
@@ -239,3 +229,4 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     }
     return n;
 }
+#pragma global_optimizer reset
