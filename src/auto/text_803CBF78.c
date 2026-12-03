@@ -167,7 +167,8 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         case 'g':
         case 'G': {
             double value;
-            if (format.len == 9)
+            len = format.len;
+            if (len == 9)
                 value = *(long double *)__va_arg(arg, 3);
             else
                 value = *(double *)__va_arg(arg, 3);
@@ -182,7 +183,8 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         case 'a':
         case 'A': {
             double value;
-            if (format.len == 9)
+            len = format.len;
+            if (len == 9)
                 value = *(long double *)__va_arg(arg, 3);
             else
                 value = *(double *)__va_arg(arg, 3);
@@ -195,7 +197,8 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
         }
         case 's':
-            if (format.len == 5) {
+            len = format.len;
+            if (len == 5) {
                 wchar_t *wcs_ptr = *(wchar_t **)__va_arg(arg, 1);
 
                 if (wcs_ptr == 0)
