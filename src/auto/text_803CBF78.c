@@ -16,7 +16,7 @@ typedef struct {
     unsigned char unk4;
     unsigned char len;
     unsigned char unk6;
-    char conv;
+    signed char conv;
     unsigned char unk8;
     unsigned char prec_set;
     int width;
@@ -33,200 +33,245 @@ extern char *longlong2str(long long, char *, fmt_t);
 extern char *float2str(double, char *, fmt_t);
 extern char *double2hex(double, char *, fmt_t);
 extern char lbl_80494708[];
+#pragma use_lmw_stmw on
+#pragma jump_table on
 #pragma global_optimizer off
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
-    fmt_t f;
-    char buf[0x200];
-    int n = 0;
-    int len;
-    const char *q;
-    const char *s;
-    char *str;
-    unsigned int l;
-    unsigned char c;
-    int v;
-    char padc = ' ';
+    int num_chars, chars_written, field_width;
+    const char *format_ptr;
+    const char *curr_format;
+    fmt_t format;
+    int long_num;
+    long long long_long_num;
+    char buff[512];
+    char *buff_ptr;
+    char *string_end;
+    char fill_char = ' ';
 
-    while (*fmt != 0) {
-        q = strchr(fmt, '%');
-        if (q == 0) {
-            l = strlen(fmt);
-            n += l;
-            if (l != 0 && write(p, fmt, l) == 0)
+    format_ptr = fmt;
+    chars_written = 0;
+
+    while (*format_ptr) {
+        if (!(curr_format = strchr(format_ptr, '%'))) {
+            num_chars = strlen(format_ptr);
+            chars_written += num_chars;
+
+            if (num_chars && !(*write)(p, format_ptr, num_chars))
                 return -1;
+
             break;
         }
-        len = q - fmt;
-        n += len;
-        if (len != 0 && write(p, fmt, len) == 0)
+
+        num_chars = curr_format - format_ptr;
+        chars_written += num_chars;
+
+        if (num_chars && !(*write)(p, format_ptr, num_chars))
             return -1;
-        fmt = parse_format_803CA7F4((char *)q, arg, &f);
-        switch (f.conv) {
+
+        format_ptr = parse_format_803CA7F4((char *)curr_format, arg, &format);
+
+        switch (format.conv) {
         case 'd':
         case 'i':
-            if (f.len == 3)
-                v = *(int *)__va_arg(arg, 1);
-            else if (f.len == 4)
-                v = *(long long *)__va_arg(arg, 2);
-            else if (f.len == 6)
-                v = *(long long *)__va_arg(arg, 2);
-            else if (f.len == 7)
-                v = *(int *)__va_arg(arg, 1);
-            else if (f.len == 8)
-                v = *(int *)__va_arg(arg, 1);
+            if (format.len == 3)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 4)
+                long_long_num = *(long long *)__va_arg(arg, 2);
+            else if (format.len == 7)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 8)
+                long_num = *(int *)__va_arg(arg, 1);
             else
-                v = *(int *)__va_arg(arg, 1);
-            if (f.len == 2)
-                v = (short)v;
-            if (f.len == 1)
-                v = (signed char)v;
-            if (f.len == 4 || f.len == 6)
-                str = longlong2str(v, buf + 0x200, f);
+                long_num = *(int *)__va_arg(arg, 1);
+
+            if (format.len == 2)
+                long_num = (short)long_num;
+
+            if (format.len == 1)
+                long_num = (signed char)long_num;
+
+            if (format.len == 4)
+                buff_ptr = longlong2str(long_long_num, buff + 512, format);
             else
-                str = long2str(v, buf + 0x200, f);
-            if (str == 0)
-                return -1;
-            len = buf + 0x200 - 1 - str;
+                buff_ptr = long2str(long_num, buff + 512, format);
+
+            if (buff_ptr == 0)
+                goto conversion_error;
+
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
+
         case 'o':
         case 'u':
         case 'x':
         case 'X':
-            if (f.len == 3)
-                v = *(int *)__va_arg(arg, 1);
-            else if (f.len == 4)
-                v = *(long long *)__va_arg(arg, 2);
-            else if (f.len == 6)
-                v = *(long long *)__va_arg(arg, 2);
-            else if (f.len == 7)
-                v = *(int *)__va_arg(arg, 1);
-            else if (f.len == 8)
-                v = *(int *)__va_arg(arg, 1);
+            if (format.len == 3)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 4)
+                long_long_num = *(long long *)__va_arg(arg, 2);
+            else if (format.len == 7)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 8)
+                long_num = *(int *)__va_arg(arg, 1);
             else
-                v = *(int *)__va_arg(arg, 1);
-            if (f.len == 2)
-                v = (unsigned short)v;
-            if (f.len == 1)
-                v = (unsigned char)v;
-            if (f.len == 4 || f.len == 6)
-                str = longlong2str(v, buf + 0x200, f);
+                long_num = *(int *)__va_arg(arg, 1);
+
+            if (format.len == 2)
+                long_num = (unsigned short)long_num;
+
+            if (format.len == 1)
+                long_num = (unsigned char)long_num;
+
+            if (format.len == 4)
+                buff_ptr = longlong2str(long_long_num, buff + 512, format);
             else
-                str = long2str(v, buf + 0x200, f);
-            if (str == 0)
-                return -1;
-            len = buf + 0x200 - 1 - str;
+                buff_ptr = long2str(long_num, buff + 512, format);
+
+            if (buff_ptr == 0)
+                goto conversion_error;
+
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
-        case 'e':
-        case 'E':
+
         case 'f':
         case 'F':
+        case 'e':
+        case 'E':
         case 'g':
         case 'G':
-            str = float2str(*(double *)__va_arg(arg, 3), buf + 0x200, f);
-            if (str == 0)
-                return -1;
-            len = buf + 0x200 - 1 - str;
+            buff_ptr = float2str(*(double *)__va_arg(arg, 3), buff + 512, format);
+            if (buff_ptr == 0)
+                goto conversion_error;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
+
         case 'a':
         case 'A':
-            str = double2hex(*(double *)__va_arg(arg, 3), buf + 0x200, f);
-            if (str == 0)
-                return -1;
-            len = buf + 0x200 - 1 - str;
+            buff_ptr = double2hex(*(double *)__va_arg(arg, 3), buff + 512, format);
+            if (buff_ptr == 0)
+                goto conversion_error;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
+
         case 's':
-            if (f.len == 5) {
-                const wchar_t *ws = *(const wchar_t **)__va_arg(arg, 1);
-                if (ws == 0)
-                    ws = (const wchar_t *)&wstringBase0_80557228;
-                if (wcstombs(buf, ws, 0x200) < 0)
-                    return -1;
-                s = buf;
+            if (format.len == 5) {
+                const wchar_t *wcs_ptr = *(const wchar_t **)__va_arg(arg, 1);
+
+                if (wcs_ptr == 0)
+                    wcs_ptr = (const wchar_t *)&wstringBase0_80557228;
+
+                if ((num_chars = wcstombs(buff, wcs_ptr, 512)) < 0)
+                    goto conversion_error;
+
+                buff_ptr = &buff[0];
             } else {
-                s = *(const char **)__va_arg(arg, 1);
-                if (s == 0)
-                    s = &lbl_80494708[0x2a];
+                buff_ptr = *(char **)__va_arg(arg, 1);
             }
-            if (f.left != 0) {
-                c = *s++;
-                len = 1;
-                if (f.prec_set != 0 && f.prec < (int)c)
-                    len = f.prec;
-            } else if (f.prec_set == 0) {
-                len = strlen(s);
+
+            if (buff_ptr == 0)
+                buff_ptr = &lbl_80494708[0x2a];
+
+            if (format.left != 0) {
+                num_chars = (unsigned char)*buff_ptr++;
+
+                if (format.prec_set && num_chars > format.prec)
+                    num_chars = format.prec;
+            } else if (format.prec_set) {
+                num_chars = format.prec;
+
+                if ((string_end = (char *)memchr((unsigned char *)buff_ptr, 0, num_chars)) != 0)
+                    num_chars = string_end - buff_ptr;
             } else {
-                char *r = memchr(s, 0, f.prec);
-                len = f.prec;
-                if (r != 0)
-                    len = r - s;
+                num_chars = strlen(buff_ptr);
             }
-            str = (char *)s;
+
             break;
-        case 'p':
-            c = *fmt;
-            str = (char *)0;
-            len = 1;
-            break;
+
         case 'n':
-            {
-                int *ip = *(int **)__va_arg(arg, 1);
-                if (f.len == 2) {
-                    *(short *)ip = n;
-                } else if (f.len == 4 || f.len == 6) {
-                    *(long long *)ip = n;
-                } else {
-                    *ip = n;
-                }
+            buff_ptr = *(char **)__va_arg(arg, 1);
+
+            switch (format.len) {
+            case 0:
+                *(int *)buff_ptr = chars_written;
+                break;
+            case 2:
+                *(short *)buff_ptr = chars_written;
+                break;
+            case 3:
+            case 7:
+            case 8:
+                *(int *)buff_ptr = chars_written;
+                break;
+            case 4:
+                *(long long *)buff_ptr = chars_written;
+                break;
             }
+
             continue;
+
         case 'c':
-            buf[0] = *(int *)__va_arg(arg, 1);
-            str = buf;
-            len = 1;
+            buff_ptr = buff;
+            *buff_ptr = *(int *)__va_arg(arg, 1);
+            num_chars = 1;
             break;
+
         case '%':
-            buf[0] = '%';
-            str = buf;
-            len = 1;
+            buff_ptr = buff;
+            *buff_ptr = '%';
+            num_chars = 1;
             break;
+
         case 0xFF:
         default:
-            len = strlen(fmt);
-            n += len;
-            if (len != 0 && write(p, fmt, len) == 0)
+        conversion_error:
+            num_chars = strlen(curr_format);
+            chars_written += num_chars;
+
+            if (num_chars && !(*write)(p, curr_format, num_chars))
                 return -1;
-            return n;
+
+            return chars_written;
         }
-        if (f.left != 0) {
-            padc = ' ';
-            if (f.left == 2)
-                padc = '0';
-            if (*str == '+' || *str == '-' || *str == ' ') {
-                if (padc == '0') {
-                    if (write(p, str, 1) == 0)
-                        return -1;
-                    str++;
-                    len--;
-                }
-            }
-            while (len < f.width) {
-                if (write(p, &padc, 1) == 0)
+
+        field_width = num_chars;
+
+        if (format.left == 0) {
+            fill_char = (format.left == 2) ? '0' : ' ';
+
+            if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
+                (fill_char == '0')) {
+                if ((*write)(p, buff_ptr, 1) == 0)
                     return -1;
-                len++;
+
+                ++buff_ptr;
+                num_chars--;
+            }
+
+            while (field_width < format.width) {
+                if ((*write)(p, &fill_char, 1) == 0)
+                    return -1;
+
+                ++field_width;
             }
         }
-        if (len != 0 && write(p, str, len) == 0)
+
+        if (num_chars && !(*write)(p, buff_ptr, num_chars))
             return -1;
-        if (f.left == 0) {
-            while (len < f.width) {
-                if (write(p, &padc, 1) == 0)
+
+        if (format.left != 0) {
+            while (field_width < format.width) {
+                char blank = ' ';
+
+                if ((*write)(p, &blank, 1) == 0)
                     return -1;
-                len++;
+
+                ++field_width;
             }
         }
-        n += len;
+
+        chars_written += field_width;
     }
-    return n;
+
+    return chars_written;
 }
-#pragma global_optimizer reset
