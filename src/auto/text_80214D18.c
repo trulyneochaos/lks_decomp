@@ -7,12 +7,14 @@ extern void *fn_801A0F14(void *);
 extern int fn_8021224C(void *);
 extern int fn_80341F48(void *);
 extern float *fn_8004CCE0(float *, float, float, float);
+typedef struct { float x, y, z; } Vec3;
 extern void fn_8029FA08_(void *, int, int, void *, int, int, float *);
 extern void *lbl_805560D8;
 extern const float lbl_8055C224;
 extern const float lbl_8055C228;
 extern const float lbl_8055C22C;
 extern const float lbl_8055C230;
+extern void fn_8029FA08(void *, int, int, void *, int, int, float *, float);
 #pragma optimize_for_size on
 void fn_80214D18(char *self)
 {
@@ -27,7 +29,7 @@ void fn_80214D18(char *self)
         v[0] = *(int *)(p + 0);
         v[1] = *(int *)(p + 1);
         v[2] = *(int *)(p + 2);
-        fn_8029FA08(self, 0x14, 0, lbl_805560D8, 1, 3, (float *)v);
+        fn_8029FA08(self, 0x14, 0, lbl_805560D8, 1, 3, (float *)v, lbl_8055C224);
     }
 }
 #pragma optimize_for_size reset
