@@ -5,7 +5,7 @@ extern float lbl_8055868C;
 extern float lbl_80558624;
 extern char lbl_8045C2BA[];
 
-void fn_8004CCE0(void *pos);
+void fn_8004CCE0(float *pos, float a, float b, float c);
 int fn_8014CF6C(int a);
 void fn_80050034(void *self, void *pos);
 void OSReport(const char *fmt, ...);
@@ -15,7 +15,7 @@ void fn_8004FF6C(int self, int id)
     unsigned int tmp[3];
     short cur;
 
-    fn_8004CCE0(buf);
+    fn_8004CCE0((float *)buf, lbl_8055868C, lbl_80558624, lbl_8055868C);
     cur = (short)fn_8014CF6C(*(int *)(self + 0x10));
     if (id == cur) {
         tmp[0] = *(unsigned int *)(buf + 0);
