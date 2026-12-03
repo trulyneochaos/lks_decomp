@@ -28,6 +28,30 @@ typedef struct Base {
     int unk3c;
 } Base;
 
+typedef struct Base2 {
+    int vt;
+    int unk4;
+    int unk8;
+    int unkc;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    int unk30;
+    char flag;
+    int unk38;
+    int unk3c;
+    int node0;
+    int node4;
+    int node8;
+    int nodec;
+    int node10;
+} Base2;
+
 typedef struct Derived {
     Base base;
     Node2 node;
