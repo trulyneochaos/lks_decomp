@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+typedef struct S802C5810 {
+    int f0[4];
+    char pad10[0x24];
+    unsigned char f34;
+} S802C5810;
 extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" int fn_802C331C(void *o, int *cnt);
 extern "C" int fn_80059AB4(void);
