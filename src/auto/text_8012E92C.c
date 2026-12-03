@@ -5,12 +5,12 @@ extern void *lbl_80557568;
 extern void *fn_8005631C(void *, int);
 extern void fn_80050988(void *, int, int, int);
 extern void fn_802BE78C(void);
-extern long long fn_802BF6F4(void *, int);
+extern int fn_802BF6F4(void *, int);
 int fn_8012E92C(char *self, unsigned short a, int b)
 {
     void (*fn)(void *);
     void *o;
-    int r;
+    long long r;
 
     fn = *(void (**)(void *))(*(char **)(self + 0xc) + 0xc);
     fn(self + 0xc);
@@ -24,9 +24,9 @@ int fn_8012E92C(char *self, unsigned short a, int b)
     *(int *)(self + 0x168) = b;
     *(int *)(self + 0x16c) = 0;
     fn_802BE78C();
-    r = fn_802BF6F4(*(void **)(self + 0x168), 0);
-    if (r != 0) {
-        *(int *)(self + 0x16c) = r;
+    r = fn_802BF6F4(*(void **)(self + 0x168), b);
+    if ((int)r != 0) {
+        *(int *)(self + 0x16c) = (int)r;
     }
     return 1;
 }
