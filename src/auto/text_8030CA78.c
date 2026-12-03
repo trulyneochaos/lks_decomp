@@ -27,20 +27,7 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
     m->m[2][1] = t2;
     m->m[2][2] = sz;
 }
-extern int asm_probe;
-static inline void probeAsm4(register int* p) // asm
-{
-    // asm
-    /* asm */
-    // asm {
-    // assembly
-    // asm
-    // assembly
-    *p = 1;
-    return;
-}
-static inline void probeAsm(register int* p) { *p = 1; /* asm */ }
-static inline int asm2(int x) { return x; }
+
 
 static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     float x = v->x;
