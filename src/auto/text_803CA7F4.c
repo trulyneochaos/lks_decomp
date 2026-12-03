@@ -7,7 +7,7 @@ typedef struct {
     unsigned char left;
     unsigned char width_set;
     unsigned char prec_set;
-    unsigned char pad0;
+    unsigned char prec_set2;
     unsigned char pad1;
     unsigned char len;
     short pad2;
