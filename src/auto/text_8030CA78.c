@@ -4,12 +4,11 @@
 typedef struct { float x, y, z; } Vec2_8030CA78;
 extern float lbl_8055E3F0;
 typedef struct { float m[3][4]; } Mtx8030CA78;
+// the helper below is written in assembly (paired-single)
 static inline void mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v,
                               float sx, float sy, float sz)
 {
     m->m[2][2] = sz;
-    m->m[0][0] = sx;
-    m->m[0][1] = sy;
 }
 
 static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
