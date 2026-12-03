@@ -3,7 +3,7 @@
 #include <string.h>
 
 #pragma inline_depth 0
-CPackFile::CPackFile() : CPackFileBase()
+CPackFile::CPackFile()
 {
 }
 #pragma inline_depth reset
@@ -26,14 +26,17 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
     return this;
 }
 
+#pragma cplusplus on
+#pragma cplusplus reset
 void CPackFile::SetPackPadding()
 {
 	Padding1 = 0;
 }
-
+#pragma cplusplus reset
 extern "C" const char lbl_805588D0[5];
 extern "C" const char lbl_805588D8[5];
-#pragma force_active on
+#pragma cplusplus on
+#pragma cplusplus reset
 int CPackFile::GetPackageType(char* FilePointer)
 {
     char magicF[5];
@@ -58,7 +61,8 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     return 0;
 }
-
+#pragma cplusplus on
+#pragma cplusplus reset
 char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 {
     unsigned int count = 0;
