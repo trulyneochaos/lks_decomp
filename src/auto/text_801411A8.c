@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 int fn_801336B4(void *self, int *key);
 void *fn_80059AB4(void);
@@ -19,7 +20,7 @@ int fn_801411A8(void *self, int key)
     if (a == 0x11) {
         fn_802C7B58((char *)fn_80059AB4() + 0x28f8, b, 1);
     } else if (a == 0xa) {
-        obj = fn_80056614(&lbl_80557568, a);
+        obj = fn_80056614(lbl_80557568, a);
         if (obj != 0) {
             *(short *)((char *)obj + 0x406) = b;
         }
