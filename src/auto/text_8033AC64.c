@@ -10,7 +10,7 @@ extern char lbl_804AE8E8[];
 extern char lbl_804AE8C8[];
 extern char lbl_804AE890[];
 extern char lbl_80556D80[4];
-extern void fn_8045BE3C(char *, int, char *, char *, int);
+extern void fn_8045BE3C(char *, int, char *, char *, char *);
 
 void fn_8033AC64(S8033AC64 **self, int *out, unsigned char *out2)
 {
