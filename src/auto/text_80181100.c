@@ -27,8 +27,3 @@ void fn_80181100(char* self, float f)
     }
     fn_801870C8(*(float*)(self + 0x2c), v);
 }
-typedef struct {
-    float x;
-    float y;
-    float z;
-} Vec;
