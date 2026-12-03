@@ -82,3 +82,4 @@ void fn_80058EB0(Thing* self, const Vec3* src)
     self->off.z = src->z;
 }
 extern int asm_probe;
+static inline void probeAsm2(register int* p) { *p = 0; }
