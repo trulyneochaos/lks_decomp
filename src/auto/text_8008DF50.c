@@ -13,8 +13,10 @@ extern void OSReport(const char *, ...);
 extern void fn_8045BED0(const char *, int, const char *, ...);
 float fn_8008DF50(float x)
 {
-    if (x == lbl_80558C00) {
-        return lbl_80558C00;
+    float z = lbl_80558C00;
+
+    if (x == z) {
+        return z;
     }
     if (!(x >= lbl_80558C00)) {
         OSReport(lbl_80498F76);
@@ -24,6 +26,7 @@ float fn_8008DF50(float x)
         OSReport(lbl_80498F60);
         return lbl_80558C00;
     }
+#undef lbl_80558C00
     if (!(x > lbl_80558C00)) {
         fn_8045BED0(lbl_804972A4, 0x273, lbl_80497281);
     }
