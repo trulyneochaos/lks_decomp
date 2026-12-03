@@ -31,8 +31,20 @@ class CPackFileBase
 		PackPadding Padding1;
 };
 
-class CPackFile : public CPackFileBase
+class CPackFile
 {
+	public:
+		class PackPadding
+		{
+			public:
+				PackPadding(int value) { Value = value; }
+				PackPadding() { Value = 0; }
+				~PackPadding() { Value = 0; }
+				PackPadding& operator=(int value) { Value = value; return *this; }
+				int Value;
+		};
+		int PackageType;
+		PackPadding Padding1;
 	public:
 		CPackFile();
 		CPackFile(char* FilePointer);
