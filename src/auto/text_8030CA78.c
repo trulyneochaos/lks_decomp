@@ -32,6 +32,28 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
 }
 
 
+#pragma push
+#pragma vector on
+static inline void mtxScalePSv(Mtx8030CA78* m, const Vec2_8030CA78* v,
+                               float sx, float sy, float sz)
+{
+    float x = v->x;
+    float y = v->y;
+    float z = 0.0f;
+    float px = x * sx;
+    float py = y * sy;
+    m->m[0][0] = py;
+    m->m[0][1] = px;
+    m->m[0][2] = z;
+    m->m[1][0] = -px;
+    m->m[1][1] = py;
+    m->m[1][2] = z;
+    m->m[2][0] = z;
+    m->m[2][1] = z;
+    m->m[2][2] = sz;
+}
+#pragma pop
+
 static void copyVec2(float* d, const Vec2_8030CA78* v) {
     d[0] = v->x;
     d[1] = v->y;
@@ -43,17 +65,15 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-#pragma global_optimizer off
     m->m[0][0] = v->y * sx;
     m->m[0][1] = v->x * sy;
-    m->m[0][2] = 0.0f;
+    m->m[0][2] = lbl_8055E3F0;
     m->m[1][0] = -v->x * sx;
     m->m[1][1] = v->y * sy;
-    m->m[1][2] = 0.0f;
-    m->m[2][0] = 0.0f;
-    m->m[2][1] = 0.0f;
+    m->m[1][2] = lbl_8055E3F0;
+    m->m[2][0] = lbl_8055E3F0;
+    m->m[2][1] = lbl_8055E3F0;
     m->m[2][2] = sz;
-#pragma global_optimizer reset
 }
 #pragma push
 #pragma fp_contract on
