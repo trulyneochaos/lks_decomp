@@ -6,7 +6,7 @@ enum sign_options { only_minus, sign_always, space_holder };
 
 typedef struct {
     unsigned char left;
-    unsigned int sign : 8;
+    unsigned char sign;
     unsigned char prec_set;
     unsigned char width_set;
     unsigned char len;
