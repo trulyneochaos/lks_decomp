@@ -3,10 +3,44 @@
 typedef struct {
     char pad[0x10];
     int state;              /* 0x10 */
-    char pad2[0x68];
+    char pad2[0x64];
     int obj;                /* 0x78 */
     char pad3[0x8];
     unsigned char flag;     /* 0x84 */
     char pad4[0x3];
     int count;              /* 0x88 */
 } T8022D810;
+
+extern int fn_80166CB8(int, int);
+extern void fn_80164B68(int, int);
+extern void fn_80164D88(int, int, char *, int);
+extern int fn_80164EB8(int, int);
+extern void fn_802B6570(char *);
+extern float lbl_8055C898;
+extern char lbl_805561F0;
+extern char lbl_80476535[];
+extern int sprintf(char *, const char *, ...);
+void fn_8022D810(T8022D810 *self)
+{
+    int h;
+    char buf[280];
+
+    h = fn_80166CB8(self->obj, 0x16);
+    if (h != 0) {
+        if (self->flag == 0) {
+            self->flag = 1;
+            fn_80164B68(h, 1);
+            fn_80164D88(h, 0, &lbl_805561F0, 1);
+        }
+        if (fn_80164EB8(h, 0) != 0) {
+            if (self->count == 7) {
+                self->state = 3;
+            } else {
+                fn_802B6570(lbl_80476535 + 0x24);
+                self->state = 4;
+                sprintf(buf, lbl_80476535 + 0xd, self->count + 1);
+                fn_80164D88(h, 2, buf, 1);
+            }
+        }
+    }
+}
