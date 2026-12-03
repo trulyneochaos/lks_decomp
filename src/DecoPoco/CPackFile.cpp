@@ -178,7 +178,6 @@ extern "C" int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
     }
     return 0;
 }
-#pragma pop
 char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 {
     unsigned int count = 0;
