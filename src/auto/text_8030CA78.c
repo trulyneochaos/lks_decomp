@@ -10,7 +10,7 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
 {
         // asm
     // asm
-    //     { }
+    //     assembly { }
     (void)0;
 }
 extern int asm_probe;
