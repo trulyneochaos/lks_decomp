@@ -12,7 +12,8 @@ void fn_8008D74C(unsigned int bit, int set, unsigned int *arr);
 typedef struct {
     char unk0[0x14];
     unsigned short f0;
-    char name[0x12];
+    unsigned short unk16;
+    char name[0x10];
     unsigned int flags;
     float pos[3];
     float dir[3];
