@@ -3,6 +3,7 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma global_optimizer off
 extern int fn_80133804(void *self, int *arg);
 extern int fn_801336B4(void *self, int *arg);
 int fn_8013BC40(char *self, int a, unsigned int n)
