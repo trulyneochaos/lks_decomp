@@ -488,7 +488,7 @@ typedef struct DBCommTable {
 } DBCommTable;
 
 extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA[];
+extern volatile unsigned char TRK_Use_BBA;
 
 typedef struct TRKNode {
     void *unk_0x0;
@@ -1018,21 +1018,15 @@ int fn_803D9E98(void)
 {
     volatile unsigned char msg[0x40];
     unsigned int *flag = (unsigned int *)lbl_8050F1AC;
-    unsigned int *nextId = lbl_8050F1A8;
-    unsigned int id;
-    unsigned int id2;
+    unsigned int *p = lbl_8050F1A8;
 
     *flag = 1;
     fn_8000446C((void *)msg, 0, sizeof(msg));
     msg[4] = 0x80;
-    id = *nextId;
-    id2 = id + 1;
-    *(volatile unsigned int *)(msg + 0xc) = id;
-    *nextId = id2;
+    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(p);
     *(volatile unsigned int *)msg = sizeof(msg);
     msg[8] = 0;
-    *nextId = id2 + 1;
-    *(volatile unsigned int *)(msg + 0xc) = id2;
+    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(p);
     fn_803DCBAC((void *)msg, sizeof(msg));
     return 0;
 }
