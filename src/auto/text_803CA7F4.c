@@ -2,8 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void *__va_arg(void *, int);
 extern char lbl_804C82E8[];
-extern void *__va_arg(void *, int);
-extern char lbl_804C82E8[];
 
 typedef struct {
     unsigned char left;
