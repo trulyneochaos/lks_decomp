@@ -1,5 +1,7 @@
 typedef struct Vec3f { float x, y, z; } Vec3f;
 typedef struct LineVec { Vec3f p; Vec3f n; } LineVec;
+typedef struct Vec4f { float x, y, z, w; } Vec4f;
+typedef struct LineVec4 { Vec4f p; Vec4f n; } LineVec4;
 
 typedef struct TRKNode {
     void *unk_0x0;
@@ -441,12 +443,19 @@ unsigned int fn_8045107C(unsigned int *p)
 extern void fn_8044F568(char *);
 extern void fn_8044F77C(char *);
 extern void fn_8044F88C(char *);
+#pragma global_optimizer off
 float fn_804513EC(float x)
 {
-    float y = __frsqrte(x);
-    return y * 0.5f * (3.0f - y * y * x);
-}
+    float y;
+    float r;
 
+    y = __frsqrte(x);
+    r = y * y;
+    r = 3.0f - r * x;
+    r = r * (0.5f * y);
+    return r;
+}
+#pragma global_optimizer reset
 void fn_80451748(float* m)
 {
     m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f;
@@ -454,12 +463,16 @@ void fn_80451748(float* m)
     m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
 }
 
-void fn_804517A0(float *m)
+void fn_804517A0(LineVec *m)
 {
-    m[0] = 0.0f; m[1] = 0.0f; m[2] = 0.0f;
-    m[3] = 0.0f; m[4] = 0.0f; m[5] = 0.0f;
-    m[6] = 0.0f; m[7] = 0.0f; m[8] = 0.0f;
-    m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
+    LineVec *v = m;
+    v[0] = *(LineVec *)m;
+    v->p.x = 0.0f;
+    v->p.y = 0.0f;
+    v->p.z = 0.0f;
+    v->n.x = 0.0f;
+    v->n.y = 0.0f;
+    v->n.z = 0.0f;
 }
 
 extern float lbl_8055F8A0;
@@ -497,9 +510,10 @@ void fn_80451B20(float *self, float *a, float *b, float *c)
 
 void fn_80451BD4(float *dst, float *src, unsigned int count)
 {
-    float x = src[0];
-    float y = src[1];
     float z = src[2];
+    float y = src[1];
+    float x = src[0];
+    float *s = src + 3;
     unsigned int i;
     dst[0] = x;
     dst[1] = y;
@@ -508,7 +522,6 @@ void fn_80451BD4(float *dst, float *src, unsigned int count)
     dst[4] = y;
     dst[5] = z;
     for (i = 1; i < count; i++) {
-        float *s = src + i * 3;
         float v = s[0];
         if (v < dst[0]) dst[0] = v;
         else if (v > dst[3]) dst[3] = v;
@@ -518,15 +531,17 @@ void fn_80451BD4(float *dst, float *src, unsigned int count)
         v = s[2];
         if (v < dst[2]) dst[2] = v;
         else if (v > dst[5]) dst[5] = v;
+        s += 3;
     }
 }
 
-void fn_80451E68(void *a, void *b, float x, float y, float z, float w)
+void fn_80451E68(void *a, void *b, float x, float p, float q, float w)
 {
-    float t = x * lbl_8055F8B0 * lbl_8055F8BC * lbl_8055F8B8;
+    float t = lbl_8055F8B0 * x * lbl_8055F8BC * lbl_8055F8B8;
     float r = fn_803D4CB8(t);
-    float s = r * y;
-    fn_80451F1C(a, b, s, -s, -(s * z), s * z, y, w);
+    float s = r * q;
+    float sp = s * p;
+    fn_80451F1C(a, b, s, -s, -sp, sp, q, w);
 }
 
 float fn_804525C4(float *a, float *b, float *out)
@@ -535,22 +550,26 @@ float fn_804525C4(float *a, float *b, float *out)
     float t[3];
     float e[3];
     float dot;
+    float sum;
+    int i;
 
-    d[0] = a[0] - b[0];
-    d[1] = a[1] - b[1];
-    d[2] = a[2] - b[2];
-    dot = b[3] * d[0] + b[4] * d[1] + b[5] * d[2];
-    t[0] = b[3] * dot;
-    t[1] = b[4] * dot;
-    t[2] = b[5] * dot;
-    t[0] += b[0];
-    t[1] += b[1];
-    t[2] += b[2];
-    e[0] = a[0] - t[0];
-    e[1] = a[1] - t[1];
-    e[2] = a[2] - t[2];
-    if (out != 0) *out = dot;
-    return e[0] * e[0] + e[1] * e[1] + e[2] * e[2];
+    for (i = 0; i < 3; i++)
+        d[i] = a[i] - b[i];
+    dot = 0.0f;
+    for (i = 0; i < 3; i++)
+        dot += b[i + 3] * d[i];
+    for (i = 0; i < 3; i++)
+        t[i] = b[i + 3] * dot;
+    for (i = 0; i < 3; i++)
+        t[i] += b[i];
+    for (i = 0; i < 3; i++)
+        e[i] = a[i] - t[i];
+    sum = 0.0f;
+    for (i = 0; i < 3; i++)
+        sum += e[i] * e[i];
+    if (out != 0)
+        *out = dot;
+    return sum;
 }
 
 extern float fn_804528B0(void *, void *, int, int);
@@ -563,8 +582,8 @@ int fn_80453200(void *a, void *b)
 {
     float d = *(float *)((char *)a + 0x18) + *(float *)((char *)b + 0x18);
     float r = fn_804528B0(a, b, 0, 0);
-    int res = r <= d * d;
-    return res;
+    float square = d * d;
+    return r <= square;
 }
 
 void fn_804533FC(void *self, unsigned short value)
