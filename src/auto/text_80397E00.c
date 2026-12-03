@@ -1,3 +1,5 @@
+typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
+
 extern unsigned char lbl_80557170;
 extern int lbl_80558028;
 extern unsigned int lbl_8055801C;
@@ -672,6 +674,10 @@ int __DBIsExceptionMarked(unsigned char ex)
 #pragma auto_inline reset
 
 void DBPrintf(const char *fmt, ...)
+{
+}
+
+void fn_80399228(void)
 {
 }
 
@@ -2087,6 +2093,12 @@ void fn_803A768C(const float* a, const float* b, float* dst)
     dst[0] = a[1]*b[2] - a[2]*b[1];
     dst[1] = a[2]*b[0] - a[0]*b[2];
     dst[2] = a[0]*b[1] - a[1]*b[0];
+}
+
+float fn_803A7874(float *a, float *b) {
+    float dx = a[1] - b[1];
+    float dy = a[0] - b[0];
+    return dx * dx + dy * dy;
 }
 
 extern void* BootInfo_80557E7C;
@@ -4255,12 +4267,12 @@ void fn_803C2574(unsigned int* a, int b)
     a[0] = v;
 }
 
-#pragma push
-#pragma optimize_for_size on
+#pragma global_optimizer off
 void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd)
 {
     unsigned int* p = (unsigned int*)region;
     GXTexRegionBits r;
+    GXTexRegionBits r2;
 
     switch (sizeEven) {
     case 0: sizeEven = 3; break;
@@ -4274,21 +4286,21 @@ void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int 
     r.size1 = sizeEven;
     p[0] = *(unsigned int*)&r;
     switch (sizeOdd) {
-    case 0: sizeOdd = 3; break;
-    case 1: sizeOdd = 4; break;
-    case 2: sizeOdd = 5; break;
-    case 3: sizeOdd = 0; break;
+    case 0: sizeEven = 3; break;
+    case 1: sizeEven = 4; break;
+    case 2: sizeEven = 5; break;
+    case 3: sizeEven = 0; break;
     default: break;
     }
+    *(unsigned int*)&r2 = 0;
+    r2.addr = tmemAddrOdd >> 5;
+    r2.size0 = sizeEven;
+    r2.size1 = sizeEven;
     ((unsigned char*)region)[0xc] = is32bMipmap;
     ((unsigned char*)region)[0xd] = 1;
-    *(unsigned int*)&r = 0;
-    r.addr = tmemAddrOdd >> 5;
-    r.size0 = sizeOdd;
-    r.size1 = sizeOdd;
-    p[1] = *(unsigned int*)&r;
+    p[1] = *(unsigned int*)&r2;
 }
-#pragma pop
+#pragma global_optimizer reset
 void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
 {
     r->base = (addr - 0x80000) >> 9;
@@ -4514,19 +4526,17 @@ void fn_803C32A8(int i, unsigned int* p)
 
 void fn_803C3308(int i, unsigned int* p)
 {
-    unsigned int v0 = p[0];
-    unsigned int v1 = p[1];
     Bf3308 w0;
     Bf3308 w1;
     char* gx;
     *(unsigned int*)&w0 = (i * 2 + 0xe0) << 24;
-    w0.a = v0 >> 16;
-    w0.b = v1 & 0x7ff;
+    w0.a = *p >> 16;
+    w0.b = p[1] & 0x7ff;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w0;
     *(unsigned int*)&w1 = (i * 2 + 0xe1) << 24;
-    w1.a = v1 >> 16;
-    w1.b = v0 & 0x7ff;
+    w1.a = p[1] >> 16;
+    w1.b = *p & 0x7ff;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
     *(volatile unsigned char*)0xCC008000 = 0x61;
@@ -4896,10 +4906,10 @@ void fn_803C43D4(void)
     float m55c = *(float*)(g + 0x55c);
     float m560 = *(float*)(g + 0x560);
     float t1 = m54c * s;
-    float t2 = m550 * s;
     float t3 = -m550 * s;
-    float t4 = m554 * m560;
+    float t2 = m550 * s;
     float t5 = m558 * m560;
+    float t4 = m554 * m560;
 
     *(volatile unsigned char*)0xCC008000 = 0x10;
     *(volatile unsigned int*)0xCC008000 = 0x5101A;
