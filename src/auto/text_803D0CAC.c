@@ -2697,6 +2697,7 @@ int fn_803E5500(int* a, int* b, int* list)
 }
 
 char* fn_803E5360(void);
+extern char* fn_803E5360(void);
 int fn_803E56C4(int a, int b, int c, int d, int* blk)
 {
     if (!nandIsInitialized())
