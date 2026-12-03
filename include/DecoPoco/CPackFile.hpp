@@ -3,6 +3,11 @@
 
 #include "DecoPoco\CPackInfo.hpp"
 
+class CPackFile;
+
+extern "C" int fn_800A23E4(void *, char *);
+extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
+
 class CPackFileBase
 {
 	public:
