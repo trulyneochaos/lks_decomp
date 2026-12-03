@@ -641,11 +641,12 @@ void PPCMthid2(register unsigned int value)
 {
     wrHID0(value);
 }
+#pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
 {
-    wrL2CR(value);
+    wrWPAR(value);
 }
-
+#pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
 void fn_803A3084(void *);
 extern int fn_803A1F1C(void);
@@ -2113,6 +2114,19 @@ void fn_803A6E90(float (*m)[4], float x, float y, float z)
     m[0][0] = x;    m[0][1] = zero; m[0][2] = zero; m[0][3] = zero;
     m[1][0] = zero; m[1][1] = y;    m[1][2] = zero; m[1][3] = zero;
     m[2][0] = zero; m[2][1] = zero; m[2][2] = z;    m[2][3] = zero;
+}
+
+void fn_803A75E4(Vec3 *v, Vec3 *out)
+{
+    Vec3 *src = v;
+    Vec3 t;
+    float sq = v->x*v->x + v->y*v->y + v->z*v->z;
+    float r = __frsqrte(sq);
+    r = (3.0f - r*r*sq) * (0.5f*r);
+    t.x = v->x*r;
+    t.y = v->y*r;
+    t.z = v->z*r;
+    *out = t;
 }
 
 float fn_803A7628(const float* v)
