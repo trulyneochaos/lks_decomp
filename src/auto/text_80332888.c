@@ -40,4 +40,3 @@ void fn_80332888(void *self)
         fn_8033A438(&tmp3, 0);
     }
 }
-extern char lbl_8048DCE8[];
