@@ -9,6 +9,8 @@ typedef struct VTable {
 typedef struct Obj {
     char pad0[0x28];
     VTable *vt;
+    char pad1[0x2b8];
+    char tail[0x24];
 } Obj;
 
 typedef struct V3 { int a, b, c; } V3;
