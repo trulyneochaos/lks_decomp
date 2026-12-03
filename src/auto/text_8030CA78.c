@@ -29,22 +29,6 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
 }
 
 
-static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    float x = v->x;
-    float y = v->y;
-    float xs = x * s;
-    float ys = y * s;
-    m->m[0][0] = ys;
-    m->m[0][1] = xs;
-    m->m[0][2] = 0.0f;
-    m->m[1][0] = -xs;
-    m->m[1][1] = ys;
-    m->m[1][2] = 0.0f;
-    m->m[2][0] = 0.0f;
-    m->m[2][1] = 0.0f;
-    m->m[2][2] = s;
-}
-
 
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     mtxScalePS(m, v, s, s, s);
