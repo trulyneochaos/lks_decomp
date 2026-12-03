@@ -645,7 +645,7 @@ void PPCMthid2(register unsigned int value)
 #pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
 {
-    wrWPAR(value);
+    wrL2CR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
@@ -5387,5 +5387,7 @@ extern void fn_803A2E04(void*);
 extern void fn_803A5410(void);
 extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
 extern void fn_803A0DE0(void);
+extern double __ppc_fp_zero;
+extern double __ppc_fp_one;
 extern double __ppc_fp_zero;
 extern double __ppc_fp_one;
