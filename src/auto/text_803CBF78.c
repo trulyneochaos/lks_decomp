@@ -201,7 +201,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 case 3:
                 case 7:
                 case 8:
-                    *ip = n;
+                    *ip = (int)n;
                     break;
                 case 2:
                     *(short *)ip = n;
