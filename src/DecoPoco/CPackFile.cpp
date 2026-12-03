@@ -192,7 +192,11 @@ void SetPackPadding__9CPackFileFv(CPackFile* self)
     self->PackPadding = 0;
 }
 
-// (GetPackageType is defined as the class member CPackFile::GetPackageType above.)
+// The original unit exports this member under its extern "C" mangled spelling.
+extern "C" int GetPackageType__9CPackFileFPc(CPackFile *self, char *FilePointer)
+{
+    return self->GetPackageType(FilePointer);
+}
 
 char* CPackFile::GetFileType()
 {
