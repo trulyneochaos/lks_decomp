@@ -1098,11 +1098,11 @@ int fn_803DA600(int *mutex)
 
 extern unsigned int PPCMfmsr(void);
 extern unsigned int __mfmsr(void);
-#pragma inline on
 unsigned int fn_803DA7AC(void)
 {
     return PPCMfmsr();
 }
+#pragma inline on
 void fn_803DA7B4(unsigned int value)
 {
     __builtin_mtmsr(value);
