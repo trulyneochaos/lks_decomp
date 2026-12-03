@@ -98,12 +98,10 @@ CPackFile::CPackFile(char* FilePointer)
     GetPackageType(FilePointer);
 }
 
-CPackFile* CPackFile::CPackFile_2(char* FilePointer)
+void CPackFile::CPackFile_3(char* FilePointer)
 {
-    CPackFile* self = this;
-    self->PackPadding = 0;
-    self->GetPackageType(FilePointer);
-    return self;
+    PackPadding = 0;
+    GetPackageType(FilePointer);
 }
 
 int CPackFile::GetPackageType(char* FilePointer)
