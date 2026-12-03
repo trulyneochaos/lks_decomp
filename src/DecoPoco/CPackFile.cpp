@@ -24,7 +24,7 @@ void CPackFile::CPackFile_1(char* FilePointer)
 
 extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
 #pragma inline_depth 0
-int CPackFile::GetPackageType(char *FilePointer)
+extern "C" int GetPackageType__9CPackFileFPc(CPackFile *self, char *FilePointer)
 {
     char magicF[5];
     char magicG[4];
@@ -37,13 +37,13 @@ int CPackFile::GetPackageType(char *FilePointer)
     }
     if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
         FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
-        PackageType = 1;
-        return fn_800A23E4(&PackPadding, FilePointer);
+        self->PackageType = 1;
+        return fn_800A23E4(&self->PackPadding, FilePointer);
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        SetPackFile__9CPackInfoFPc(&PackInfo, FilePointer, 0);
-        PackageType = 2;
+        SetPackFile__9CPackInfoFPc(&self->PackInfo, FilePointer, 0);
+        self->PackageType = 2;
         return 1;
     }
     return 0;
