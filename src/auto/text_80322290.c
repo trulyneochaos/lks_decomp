@@ -28,14 +28,12 @@ static inline int swap_80322290(int *p)
 
 extern "C" int fn_80322290(Cmp80322290 *a, Cmp80322290 *b)
 {
-    float fa, fb;
-    int x, y;
+    int x = *(unsigned char *)((char *)a + 0xd1);
+    int y = *(unsigned char *)((char *)b + 0xd1);
 
-    x = *(unsigned char *)((char *)a + 0xd1);
-    y = *(unsigned char *)((char *)b + 0xd1);
     if (x == y) {
-        fb = b->v9();
-        fa = a->v9();
+        float fb = b->v9();
+        float fa = a->v9();
         return fa < fb;
     }
     return x < y;
