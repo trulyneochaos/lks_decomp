@@ -14,6 +14,7 @@ extern "C" int GetPackageType__9CPackFileFPc(CPackFile *self, char *FilePointer)
 
 extern "C" char lbl_80497C20[];
 extern "C" void __ct__9CPackInfoFv(CPackInfo *);
+// probe
 #pragma force_active on
 void CPackFile::CPackFile_1(char* FilePointer)
 {
