@@ -41,7 +41,8 @@ extern float lbl_8055AA3C;
 extern void *memset(void *dst, int val, unsigned long n);
 extern char *strcpy(char *dst, const char *src);
 extern void fn_800B2F38(void *self, void *v);
-void *fn_8015331C(void *self)
+#pragma cplusplus on
+extern "C" void *fn_8015331C(Base *self)
 {
     float f;
     float v[3];
@@ -56,7 +57,8 @@ void *fn_8015331C(void *self)
     v[0] = f;
     v[1] = f;
     v[2] = f;
-    fn_800B2F38(self, v);
+    self->setPos(v);
     *(char *)((char *)self + 0x89) = 1;
     return self;
 }
+#pragma cplusplus reset
