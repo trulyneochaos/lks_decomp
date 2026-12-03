@@ -17,6 +17,7 @@ extern unsigned long long __mod2u(unsigned long long, unsigned long long);
 extern unsigned long long __div2u(unsigned long long, unsigned long long);
 
 #pragma use_lmw_stmw on
+#pragma jump_table on
 
 char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
 {
