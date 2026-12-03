@@ -8,7 +8,6 @@ extern char lbl_80556A04;
 extern void fn_8045BE3C(void*, int, void*, void*, void*, ...);
 extern int fn_802F925C(int*, int);
 extern int fn_8033064C(int*, int*);
-#pragma use_lmw_stmw on
 void fn_802F96A8(int* self, int* other) {
     int a = *other;
     int b;
