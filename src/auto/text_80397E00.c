@@ -505,6 +505,12 @@ static inline unsigned int rdHID2(void)
     return v;
 }
 
+void PPCMthid2_asm(unsigned int);
+static inline void wrHID2b(register unsigned int v)
+{
+    PPCMthid2_asm(v);
+}
+
 extern unsigned int lbl_80557FE0;
 extern unsigned int lbl_80558090;
 typedef struct {
