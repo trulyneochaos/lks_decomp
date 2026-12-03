@@ -404,12 +404,6 @@ static inline void wrHID0(register unsigned int v)
     asm { mtspr HID0, v }
 }
 
-static inline void wrHID2(register unsigned int v)
-{
-    __mtspr(920, v);
-}
-
-
 static inline unsigned int rdL2CR(void)
 {
     register unsigned int v;
@@ -632,7 +626,7 @@ void fn_803A3084(void *);
 extern int fn_803A1F1C(void);
 void PPCMthid2(register unsigned int value)
 {
-    wrHID2(value);
+    wrHID0(value);
 }
 void PPCMtwpar(register unsigned int value)
 {
