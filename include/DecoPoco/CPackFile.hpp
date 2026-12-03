@@ -33,11 +33,11 @@ class CPackFile : public CPackFileBase
 		CPackFile(char* FilePointer, int);
 		void CPackFile_1(char* FilePointer);
 		CPackFile* CPackFile_2(char* FilePointer);
+		void CPackFile_3(char* FilePointer);
 	public:
 		void CPackFil1e(const char* filePointer);
 		void DeletePackFile(){};
 		void SetPackPadding();
-		void CPackFile_3(char* FilePointer);
 		// GetPackageType is declared in the middle of the class in the original unit,
 		// between the two groups of member functions. NOTE (1017-9): the target ctor calls
 		// fn_800A23E4 with this+8, i.e. the +0x8 member, not the CPackInfo at +0xc.
