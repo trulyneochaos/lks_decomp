@@ -1,2 +1,41 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern const char *lbl_80466828[];
+extern char lbl_8049D6D8[];
+extern char lbl_8049D6C8[];
+extern const char *lbl_80555040;
+extern int lbl_805575D8;
+extern int lbl_805575DC;
+extern float lbl_8055A5D0;
+void sprintf(char *buf, const char *fmt, ...);
+void OSReport(const char *fmt, ...);
+#pragma global_optimizer off
+float fn_801261B8(unsigned char *self, unsigned int i)
+{
+    char out[0x48];
+    int *p;
+    int v;
+    const char *s;
+
+    if (self[4] <= i) {
+        return lbl_8055A5D0;
+    }
+    *(int *)(*(int *)(self + 8) + i * 4) = 1;
+    p = (int *)(*(int *)(self + 8) + i * 8);
+    v = *p;
+    if (v == 1) {
+        return (float)p[1];
+    }
+    s = lbl_80466828[v];
+    sprintf(out, lbl_8049D6D8, s);
+    if (lbl_805575D8 != 0) {
+        ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, out);
+    }
+    OSReport(lbl_8049D6C8, out);
+    OSReport(lbl_80555040);
+    return lbl_8055A5D0;
+}
+#pragma global_optimizer reset
