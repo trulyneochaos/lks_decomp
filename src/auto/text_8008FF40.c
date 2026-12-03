@@ -22,6 +22,22 @@ public:
 struct Entry8008FF40 {
     int unk00;
     int unk04;
-    int unk08;
+    int *unk08;
     int unk0c;
 };
+
+extern "C" int fn_8008FF40(List8008FF40 *self, int id, Entry8008FF40 *entry)
+{
+    Node8008FEC8 *node = self->head;
+    while (node != 0) {
+        Node8008FEC8 *next = node->next;
+        if (node->v6() == id) {
+            if (entry->unk08 != 0 && (unsigned)entry->unk04 < (unsigned)entry->unk00) {
+                *(int *)(entry->unk08 + entry->unk04 * 4) = node->unk04;
+            }
+            entry->unk04 = entry->unk04 + 1;
+        }
+        node = next;
+    }
+    return entry->unk04;
+}
