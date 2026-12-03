@@ -817,3 +817,8 @@ void fn_8044B364(void *self, unsigned int value)
     *(unsigned int *)((char *)self + 0x5c) = value;
 }
 
+unsigned int fn_8044B36C(const void *self)
+{
+    return *(const unsigned int *)((const char *)self + 0x5c);
+}
+
