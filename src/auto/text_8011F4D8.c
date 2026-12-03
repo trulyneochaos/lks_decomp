@@ -4,6 +4,7 @@
 #pragma cplusplus on
 class CFn8011F4D8 {
 public:
+    void *mPad;
     virtual void v00();
     virtual void v04();
     virtual void v08();
@@ -154,18 +155,19 @@ public:
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *, int);
 extern unsigned char fn_8011360C(void *);
-void fn_8011F4D8(char *self, int a, int b)
+#pragma cplusplus on
+extern "C" void fn_8011F4D8(char *self, int a, int b)
 {
-    void *obj = fn_800B3CE4(fn_800AEE70(), a);
+    CFn8011F4D8 *obj = (CFn8011F4D8 *)fn_800B3CE4(fn_800AEE70(), a);
 
     if (obj != 0) {
         *(int *)(self + 0x390) = a;
-        (*(void (**)(void *, char *))(*(char **)obj + 0xc4))(obj, self + 0x394);
+        obj->vc4(self + 0x394);
         *(unsigned char *)(self + 0x3a4) = fn_8011360C(obj);
-        *(unsigned short *)(self + 0x3a6) =
-            (*(unsigned short (**)(void *))(*(char **)obj + 0x23c))(obj);
+        *(unsigned short *)(self + 0x3a6) = obj->v23c();
     }
     if (b != 0) {
-        (*(void (**)(char *, int))(*(char **)self + 0x9c))(self, 0x3c);
+        ((CFn8011F4D8 *)self)->v9c(0x3c);
     }
 }
+#pragma cplusplus reset
