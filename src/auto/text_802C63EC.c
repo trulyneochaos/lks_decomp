@@ -19,3 +19,32 @@ void *memcpy(void *, const void *, unsigned long);
 void fn_802C60BC(void);
 void fn_802C61C4(void);
 void *__end__catch(void *);
+
+#pragma cplusplus on
+void fn_802C63EC(void *param_1)
+{
+    char *iVar1;
+    void *dest;
+    Args args;
+
+    iVar1 = (char *)fn_80059AB4();
+    args.b8 = 0;
+    args.h_a = *(short *)((int)param_1 + 0x40);
+    fn_80090110(iVar1 + 0x1684, &fn_802C60BC, &args);
+    if (args.b8 == 0 && param_1 != 0 && *(char *)(iVar1 + 0x16b8) != 0) {
+        dest = (void *)fn_800733DC(0x100, iVar1 + 0x1694);
+        if (dest != 0) {
+            try {
+                fn_802C61C4();
+            } catch (...) {
+                fn_8007347C(dest, iVar1 + 0x1694);
+                fn_803C7660(0, 0, 0);
+            }
+        }
+        if (dest != 0) {
+            memcpy(dest, param_1, 0x100);
+            fn_8008FBA8(iVar1 + 0x1684, dest);
+        }
+    }
+}
+#pragma cplusplus reset
