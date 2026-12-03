@@ -389,7 +389,7 @@ extern void fn_803E9AB8(void);
 extern void fn_803E6488(void);
 extern int lbl_805572B8;
 extern char lbl_804C8BB0[];
-extern char *fn_803E5360();
+char *fn_803E5360(void);
 extern void fn_803E5770(void);
 extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
 extern void *memmove(void *dst, const void *src, unsigned long n);
