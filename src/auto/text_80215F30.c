@@ -10,7 +10,7 @@ extern int fn_802158C0(void);
 extern void fn_80065038(int, int, int, int);
 extern void fn_80065020(int, int, int);
 extern void fn_8019DF98(void);
-extern const float lbl_8055C250;
+extern float lbl_8055C250;
 extern void fn_801B2C7C(int, int);
 extern int fn_80065030(int);
 extern void fn_8019BAA0(void);
