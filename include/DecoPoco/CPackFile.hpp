@@ -10,11 +10,7 @@ extern "C" int fn_800A2474(void *);
 extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
 extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(CPackInfo::PackHeaderAccess *, CPackInfo *);
 
-#ifdef __cplusplus
-#define GETPACKAGETYPE_DECL extern "C" int GetPackageType(char* FilePointer)
-#else
-#define GETPACKAGETYPE_DECL int GetPackageType(char* FilePointer)
-#endif
+#define GETPACKAGETYPE_DECL
 
 class CPackFileBase
 {
