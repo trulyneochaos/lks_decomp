@@ -7,7 +7,7 @@
 #pragma optimize_for_size on
 class V {
 public:
-    virtual void v0(); virtual int v3(); virtual short v10();
+    virtual void v0(); virtual void v1(); virtual int v3(); virtual void v4(); virtual short v10();
 };
 extern int lbl_80557800;
 extern "C" int fn_8015371C(void);
