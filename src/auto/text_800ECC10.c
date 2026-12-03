@@ -11,19 +11,19 @@ struct VObj800ECC10 {
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
     virtual void getPos(V3 *);
 };
 #pragma cplusplus reset
 
-void *fn_800ECC10(char *self, void *name)
+#pragma cplusplus on
+extern "C" void *fn_800ECC10(char *self, void *name)
 {
     V3 v;
     V3 w;
-    void *obj = *(void **)(self + 0x10);
+    VObj800ECC10 *obj = *(VObj800ECC10 **)(self + 0x10);
     void *r;
     if (obj != 0) {
-        (*(void (***)(void *, V3 *))obj)[6](obj, &v);
+        obj->getPos(&v);
     } else {
         v.x = lbl_80559F84;
         v.y = lbl_80559F84;
@@ -37,3 +37,4 @@ void *fn_800ECC10(char *self, void *name)
     }
     return r;
 }
+#pragma cplusplus reset
