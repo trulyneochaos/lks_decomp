@@ -11,7 +11,6 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 extern int fn_800EC708(char *obj, int bit);
 extern int fn_800AEE70(void);
 extern void *fn_800B3CE4(void *manager, int id);
@@ -20,15 +19,15 @@ extern float lbl_8055A408;
 int fn_8011FBEC(char *self)
 {
     float v[3];
-    void *o;
-    (*(void (**)(void *, float *))(*(char **)(self + 0x10) + 0x18))(*(void **)(self + 0x10), v);
+    VObj_8011FBEC *o;
+    ((VObj_8011FBEC *)*(void **)(self + 0x10))->v3(v);
     if (fn_800EC708(self, 5)) {
         v[1] = v[1] - lbl_8055A474;
     }
     if (*(int *)(self + 0x644) != 0) {
-        o = fn_800B3CE4((void *)fn_800AEE70(), *(int *)(self + 0x208));
+        o = (VObj_8011FBEC *)fn_800B3CE4((void *)fn_800AEE70(), *(int *)(self + 0x208));
         if (o != 0) {
-            (*(void (**)(void *, float *))(*(char **)o + 0x18))(o, v);
+            o->v3(v);
         }
     }
     return (int)(lbl_8055A408 + v[1]);
