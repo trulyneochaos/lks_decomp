@@ -4,16 +4,18 @@
 typedef unsigned short u16;
 int fn_80346124(char *self)
 {
-    unsigned int v = *(unsigned int *)(self + 0x4ac) & 0xffff;
-    if (v < 0x52) {
-        if (v != 0x1b) {
-            if (v < 0x1b) return 0;
-            if (v < 0x4f) return 0;
-        }
-    } else if (v != 0x66) {
-        return 0;
+    int v = *(unsigned int *)(self + 0x4ac) & 0xffff;
+    int r = 0;
+    switch (v) {
+    case 0x1b:
+    case 0x4f:
+    case 0x50:
+    case 0x51:
+    case 0x66:
+        r = 1;
+        break;
     }
-    return 1;
+    return r;
 }
 
 void fn_80346160(unsigned short *p, unsigned short v)
@@ -32,5 +34,10 @@ unsigned short fn_80346174(int a) { return *(unsigned short *)(a + 2); }
 int fn_8034617C(unsigned short *p)
 {
     return p[0] != p[1];
+}
+
+void fn_803461B0(u16 *p, u16 value)
+{
+    p[1] = value;
 }
 
