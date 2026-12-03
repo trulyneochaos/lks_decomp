@@ -1,8 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#define _savegpr_29() __savegpr(29)
-#define _restgpr_29() __restgpr(29)
+#pragma gpr_save 29
 
 extern int fn_801336B4(char *, int **);
 extern float fn_8013375C(const char *, int **);
