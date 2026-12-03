@@ -55,7 +55,7 @@ void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, flo
     m->m[2][2] = sz;
 #pragma global_optimizer reset
 }
-typedef struct { float x, y, z; } Vec2P_8030CA78;
+typedef struct Vec2P_8030CA78 { float x, y, z; } Vec2P_8030CA78;
 static inline void mtxScalePS2(Mtx8030CA78* m, const Vec2P_8030CA78* v, float s) {
     m->m[0][0] = v->y * s;
     m->m[0][1] = v->x * s;
