@@ -1194,19 +1194,30 @@ void (*fn_8039F074(int interrupt))(short, void*)
 unsigned int __OSMaskInterrupts(unsigned int mask);
 
 extern void ExternalInterruptHandler(unsigned char, void*);
+extern int OSDisableInterrupts(void);
+extern int OSRestoreInterrupts(int);
 #pragma optimize_for_size off
 void __OSInterruptInit(void)
 {
+    int enabled;
+    unsigned int old, local, changed, mask;
     *(void**)&InterruptHandlerTable_80557DB0 = (void*)0x80003040;
     memset((void*)0x80003040, 0, 0x80);
     *(unsigned int*)0x800000C4 = 0;
     *(unsigned int*)0x800000C8 = 0;
     *(unsigned int*)0xCC003004 = 0xF0;
     *(unsigned int*)0xCD000034 = 0x40000000;
-    __OSMaskInterrupts(0x10 | 0x100 | 0x400 | 0x800 | 0x1000);
+    enabled = OSDisableInterrupts();
+    old = 0xFFFFFFF0;
+    local = *(unsigned int*)0x800000C8;
+    changed = ~(old | local) & 0x1D10;
+    *(unsigned int*)0x800000C4 = old | 0;
+    mask = old | local;
+    while (changed)
+        changed = SetInterruptMask(changed, mask);
+    OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
-
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 #pragma optimize_for_size off
