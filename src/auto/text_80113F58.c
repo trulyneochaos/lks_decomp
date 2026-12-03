@@ -9,7 +9,7 @@
 class Obj {
 public:
     V8(a0) V8(a1) V8(a2) V8(a3) V8(a4) V8(a5)
-    V1(a48)
+    V1(a48) V1(a49)
     virtual void vF(int);
 };
 
