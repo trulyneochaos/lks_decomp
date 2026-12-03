@@ -27,3 +27,23 @@ public:
     virtual void slot34(int, int);
 };
 #pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma global_optimizer off
+#pragma cplusplus on
+extern "C" int fn_8007C0BC(void *);
+extern "C" void fn_800D2794(char *self, int id, Receiver800D2794 *receiver)
+{
+    if (fn_8007C0BC(self + 0x94)) {
+        switch (id) {
+        case 0:
+        case 1:
+        case 4:
+            receiver->slot34(((int *)receiver)[0x39], ((Component800D2794 *)(self + 0x94))->slot1C());
+            break;
+        }
+    }
+}
+#pragma cplusplus reset
+#pragma global_optimizer reset
