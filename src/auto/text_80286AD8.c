@@ -13,6 +13,7 @@ extern void fn_8027E3C8(void *, unsigned char);
 extern void fn_8027C6C0(void *);
 extern void fn_8045BE3C(const char *, int, const char *, ...);
 extern char lbl_8047C5C4[];
+extern char lbl_8047C630[];
 #pragma global_optimizer off
 void fn_80286AD8(void *self, int track)
 {
@@ -23,13 +24,13 @@ void fn_80286AD8(void *self, int track)
     fn_80286C54(self);
     node = *(Node **)((char *)self + 0xf0);
     while (node != 0) {
-        if (*(char *)((char *)node + 0x36) != 0) {
+        if (*(unsigned char *)((char *)node + 0x36) != 0) {
             ok = 0;
             if (track >= 0 && track <= 0x7f) {
                 ok = 1;
             }
             if (!ok) {
-                fn_8045BE3C(lbl_8047C5C4, 0x154, lbl_8047C5C4 + 0x5d, track, 0, 0x7f);
+                fn_8045BE3C(lbl_8047C5C4, 0x154, lbl_8047C630, track, 0, 0x7f);
             }
             fn_8027E3C8(node, (unsigned char)track);
         }
