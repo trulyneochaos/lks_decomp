@@ -9,10 +9,10 @@ void *dtor_8004CD58(void *, int);
 int dtor_800AEBF4(char *self, int param_2)
 {
     if (self != 0) {
-        fn_803C552C(self + 0x1b0, &dtor_800AEC94, 0x14, 0x10);
-        fn_803C552C(self + 0x68, &dtor_800AECD4, 0x28, 8);
+        fn_803C552C(self + 0x1b0, (void *)dtor_800AEC94, 0x14, 0x10);
+        fn_803C552C(self + 0x68, (void *)dtor_800AECD4, 0x28, 8);
         if (self != 0) {
-            fn_803C552C(self + 4, &dtor_8004CD58, 8, 10);
+            fn_803C552C(self + 4, (void *)dtor_8004CD58, 8, 10);
         }
         if (0 < param_2) {
             __dl__FPv(self);
