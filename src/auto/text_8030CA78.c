@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { float x, y, z; } Vec2_8030CA78;
+typedef struct { float x, y, z; } __attribute__((__packed__)) Vector2_8030CA78;
 extern float lbl_8055E3F0;
 typedef struct { float m[3][4]; } Mtx8030CA78;
 // the helper below uses paired-single instructions
