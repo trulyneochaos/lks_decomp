@@ -9,3 +9,10 @@ typedef struct {
 } Args;
 
 void fn_802C63EC(void *param_1);
+int fn_80059AB4(void);
+void fn_80090110(int, void *, void *);
+void *fn_800733DC(int, void *);
+void fn_8007347C(void *, void *);
+void fn_803C7660(int, int, int);
+void fn_8008FBA8(int, void *);
+void *memcpy(void *, const void *, unsigned long);
