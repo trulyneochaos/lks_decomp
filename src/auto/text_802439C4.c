@@ -13,9 +13,9 @@ public:
 };
 #pragma cplusplus reset
 extern void fn_802465D8(char *, int);
-#pragma use_lmw_stmw on
+#pragma cplusplus on
 #pragma global_optimizer off
-void fn_802439C4(char *self, char *obj, unsigned int id)
+extern "C" void fn_802439C4(char *self, Obj802439C4 *obj, unsigned int id)
 {
   char *e;
   unsigned int i;
@@ -37,8 +37,8 @@ void fn_802439C4(char *self, char *obj, unsigned int id)
       }
       e += 0xac;
     }
-    (*(void (**)(char *, int, int)) (*((char **) obj) + 0x34))(obj, *((int *) (obj + 0xe4)), *((int *) (self + 0x808)));
+    obj->v12(*((int *) ((char *) obj + 0xe4)), *((int *) (self + 0x808)));
   }
 }
 #pragma global_optimizer reset
-#pragma use_lmw_stmw reset
+#pragma cplusplus reset
