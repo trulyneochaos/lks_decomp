@@ -23,8 +23,8 @@ char *fn_800BACE0(char *self)
     fn_80090740(self);
     *(void **)self = lbl_8049AC30;
     fn_802A1A3C(self + 0x34);
-    *(short *)(self + 0x20) = 0;
     *(short *)(self + 0x22) = 0;
+    *(int *)(self + 0x20) = 0;
     self[0x24] = 0;
     *(int *)(self + 0x1c) = 0;
     self[0x25] = 0;
@@ -36,3 +36,4 @@ char *fn_800BACE0(char *self)
     return self;
 }
 #pragma global_optimizer reset
+typedef struct { int a; short b; } ZeroPair;
