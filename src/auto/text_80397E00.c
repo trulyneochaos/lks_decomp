@@ -2946,6 +2946,10 @@ void fn_803B7340(void) {
     }
 }
 
+void fn_803B73A4(void)
+{
+}
+
 void fn_803B7690(void) {
     int level;
     int zero = 0;
