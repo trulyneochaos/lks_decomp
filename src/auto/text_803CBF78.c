@@ -311,6 +311,5 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         chars_written += field_width;
     }
 
-    (void)convtbl;
     return chars_written;
 }
