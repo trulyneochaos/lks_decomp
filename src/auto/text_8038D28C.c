@@ -36,6 +36,7 @@ struct Self {
     virtual void v29();
 };
 #pragma cplusplus reset
+typedef struct Self Self;
 
 extern void *fn_8038D338(int);
 extern char lbl_80493414[];
