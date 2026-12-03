@@ -10,9 +10,7 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
 {
     register float t0, t1, t2;
     register float u0, u1;
-    // paired-single: load v.x, v.y as a pair, scale by (sx, sy), store the matrix rows
     u0 = v->x;
-    u1 = v->y;
     u1 = v->y;
     t0 = u0 * sx;
     t1 = u1 * sy;
