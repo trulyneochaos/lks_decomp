@@ -29,18 +29,16 @@ extern "C" char *fn_800FFA2C(char *self, const Point3 *pos)
         virtual void reserved8() = 0;
         virtual void reserved9() = 0;
         virtual void reserved10() = 0;
-        virtual void reserved11() = 0;
         virtual int isEligible() = 0;
     };
     char *actor = fn_800FD3C8(self, 0xd0);
     unsigned int i;
     for (i = 0xd0; i < *(unsigned int *)(self + 8); i++, actor += 0xa54) {
         if (fn_80100960(actor) && ((Actor *)actor)->isEligible()) {
-            Point3 point;
+            float point[3];
             if (fn_80105158(actor) == 0xc) {
-                if (fn_8010153C(actor, &point, 0)) {
-                    float d = fn_80056880(&point, pos);
-                    if (d < lbl_805557E0 * lbl_805557E0) {
+                if (fn_8010153C(actor, (Point3 *)point, 0)) {
+                    if (fn_80056880((Point3 *)point, pos) < lbl_805557E0 * lbl_805557E0) {
                         return actor;
                     }
                 }
