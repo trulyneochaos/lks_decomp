@@ -1,12 +1,5 @@
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 
-void __mtspr(int, unsigned int);
-unsigned int __mfspr(int);
-static inline void wrHID2(register unsigned int v)
-{
-    __mtspr(920, v);
-}
-
 extern unsigned char lbl_80557170;
 extern int lbl_80558028;
 extern unsigned int lbl_8055801C;
