@@ -12,20 +12,13 @@ extern "C" void fn_8045BE3C(const char *, int, const char *, ...);
 extern "C" char lbl_804AA42C[];
 extern "C" char lbl_804AA408[];
 
-namespace {
-class GuardBase80290890 {
-    int reserved;
-};
-
-class Guard80290890 : public GuardBase80290890 {
-    int reserved;
+class Guard80290890 {
 public:
-    Guard80290890();
-    ~Guard80290890();
+    int unk_0x0;
+    int unk_0x4;
+    Guard80290890() { fn_803A02D0(fn_80291F08() + 0x354); }
+    ~Guard80290890() {}
 };
-inline Guard80290890::Guard80290890() { fn_803A02D0(fn_80291F08() + 0x354); }
-inline Guard80290890::~Guard80290890() { fn_803A03AC(fn_80291F08() + 0x354); }
-}
 
 extern "C" void fn_80290890(char *self, int arg)
 {
