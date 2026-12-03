@@ -15,6 +15,11 @@ typedef struct {
     unsigned char field_0x148;
 } Thing;
 
+static inline void lksT2(register float* m, register const float* v)
+{
+    m[0] = v[0];
+}
+
 static inline void vec3Add(register const Vec3* a, register const Vec3* b, register Vec3* dst)
 {
     register float v2;
