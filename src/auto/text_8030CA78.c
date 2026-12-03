@@ -10,6 +10,7 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
 {
     //x asm
     // asm {
+    // asm
     //     assembly { }
     m->m[2][2] = sz;
     return;
