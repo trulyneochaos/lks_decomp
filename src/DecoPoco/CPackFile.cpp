@@ -1,5 +1,4 @@
 #pragma cplusplus on
-static int g_testProbeCpp;
 #include "DecoPoco\CPackFile.hpp"
 
 CPackFile::CPackFile() : CPackFileBase()
