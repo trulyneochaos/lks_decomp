@@ -10,25 +10,31 @@ typedef struct { float m[3][4]; } Mtx8030CA78;
 // the helper below uses paired-single instructions
 // the helper below uses paired-single instructions
 // the helper below uses paired-single instructions
+typedef struct {
+    float x, y;
+} PSVec2;
+
+typedef struct {
+    PSVec2 xy;
+    float z;
+} PSVec3;
+
 static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
                               register float sx, register float sy, register float sz)
 {
-    register float t0, t1, t2;
-    register float u0, u1;
-    u0 = v->x;
-    u1 = v->y;
-    t0 = u0 * sx;
-    t1 = u1 * sy;
-    t2 = lbl_8055E3F0;
-    m->m[0][0] = t1;
-    m->m[0][1] = t0;
-    m->m[0][2] = t2;
-    m->m[1][0] = -t0;
-    m->m[1][1] = t1;
-    m->m[1][2] = t2;
-    m->m[2][0] = t2;
-    m->m[2][1] = t2;
+    register PSVec2 s;
+    s.x = sx;
+    s.y = sy;
+    m->m[0][0] = v->y * sx;
+    m->m[0][1] = v->x * sy;
+    m->m[0][2] = lbl_8055E3F0;
+    m->m[1][0] = -v->x * sx;
+    m->m[1][1] = v->y * sy;
+    m->m[1][2] = lbl_8055E3F0;
+    m->m[2][0] = lbl_8055E3F0;
+    m->m[2][1] = lbl_8055E3F0;
     m->m[2][2] = sz;
+    (void)s;
 }
 
 
