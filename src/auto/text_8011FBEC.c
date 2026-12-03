@@ -10,6 +10,8 @@ public:
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
+
 extern int fn_800EC708(char *obj, int bit);
 extern int fn_800AEE70(void);
 extern void *fn_800B3CE4(void *manager, int id);
