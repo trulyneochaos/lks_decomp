@@ -35,6 +35,7 @@ class CPackFile : public CPackFileBase
 		CPackFile* CPackFile_2(char* FilePointer);
 		void CPackFile_3(char* FilePointer);
 	public:
+		void CPackFil1e(const char* filePointer);
 		void DeletePackFile(){};
 		void SetPackPadding();
 		// GetPackageType is declared in the middle of the class in the original unit,
