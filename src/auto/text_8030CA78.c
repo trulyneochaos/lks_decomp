@@ -14,7 +14,6 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
     //     assembly { }
     m->m[2][2] = sz;
     return;
-    return;
 }
 extern int asm_probe;
 static inline void probeAsm4(register int* p) // asm
