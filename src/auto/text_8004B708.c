@@ -6,8 +6,6 @@ void fn_803C552C(void *p, void (*f)(void), int a, int b);
 void dtor_801B6E84(void *p, int f);
 void dtor_8004B6C8(void *p, int f);
 void __dl__FPv(void *p);
-#pragma use_lmw_stmw on
-#pragma global_optimizer off
 void *dtor_8004B708(char *p, int f)
 {
     if (p != 0) {
