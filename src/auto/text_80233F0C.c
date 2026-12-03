@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 
 void fn_80232BEC(void *self, int a, int b);
 int fn_8005FE94(int);
@@ -15,7 +14,7 @@ void fn_80233F0C(char *self)
 
     for (i = 0; i < 0x32; i++) {
         p = self + i * 0x18 + 0x39b8;
-        if (p[0] == 1) {
+        if (*(unsigned char *)(p) == 1) {
             int v = *(int *)(p + 4) + 1;
             *(int *)(p + 4) = v;
             if (*(int *)(p + 8) < v) {
@@ -33,7 +32,7 @@ void fn_80233F0C(char *self)
                 *(int *)(p + 4) = 0;
                 *(int *)(p + 8) = 0;
                 *(int *)(p + 0x14) = 0;
-                p[0] = 0;
+                *(p) = 0;
             }
         }
     }
