@@ -14,7 +14,6 @@ public:
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual void v11();
     virtual int v13();
 };
 #pragma cplusplus reset
@@ -28,6 +27,7 @@ extern "C" void fn_80126714(void *p, void *arg);
 extern "C" void fn_8009A450(void *p, void *arg);
 extern "C" void fn_8009A564(void *p, void *arg);
 extern "C" void fn_800F65F8(void *p, void *arg);
+#pragma cplusplus on
 extern "C" void fn_80100ED8(VBase *self, void *arg)
 {
     char *p = (char *)self;
