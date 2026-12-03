@@ -12,6 +12,7 @@ static inline void mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v,
 }
 extern int asm_probe;
 static inline void probeAsm(register int* p) { *p = 1; }
+static inline int asm2(int x) { return x; }
 
 static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     float x = v->x;
