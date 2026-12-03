@@ -1,5 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 #pragma cplusplus on
 class VObj {
 public:
@@ -22,3 +24,23 @@ extern "C" void fn_800E1B64(void *, int);
 extern "C" void fn_80050700(void *, void *, void *, void *);
 extern float lbl_80558630;
 extern char lbl_80496F20[];
+
+extern "C" void fn_800503F8(char *self)
+{
+    VObj *obj = fn_80050844(self, 3);
+    if (obj != 0) {
+        void *p = fn_8007E62C();
+        if (p != 0) {
+            if (*(int *)((char *)p + 4) != 0) {
+                OSReport(lbl_8045C2BA + 0x1d2);
+            }
+            fn_8031639C(p);
+        }
+        fn_800E2B1C(obj);
+        obj->v78(lbl_80558630, 1);
+        fn_800E1B64(obj, 1);
+        fn_80050700(self, self + 0x18, obj, *(void **)(lbl_80496F20 + 0xc));
+    } else {
+        OSReport(lbl_8045C2BA + 0x1dc);
+    }
+}
