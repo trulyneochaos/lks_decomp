@@ -42,8 +42,6 @@ public:
     virtual void v88();
     virtual void v8c();
     virtual void v90();
-    virtual void v94();
-    virtual void v98();
     virtual void v9c(int);
 };
 
@@ -52,7 +50,11 @@ extern void fn_800EBDD4(void);
 extern void fn_800EBDE8(void *self);
 extern void *fn_80228CD8(void *p);
 extern void fn_80120CDC(void *self, int flag);
-void fn_80120C24(void *self)
+void fn_800EBDD4(void);
+void fn_800EBDE8(void *self);
+void *fn_80228CD8(void *p);
+void fn_80120CDC(void *self, int flag);
+extern "C" void fn_80120C24(void *self)
 {
     void *p;
 
@@ -61,14 +63,14 @@ void fn_80120C24(void *self)
     p = *(void **)((char *)self + 0x14);
     if (p != 0) {
         if ((unsigned char)fn_80228CD8(p) == 8) {
-            (*(void (**)(void *, int))(*(int *)self + 0x9c))(self, 0xca);
+            ((Base80120C24 *)self)->v9c(0xca);
             goto done;
         }
     }
     if (*(short *)((char *)self + 0x672) == 0x12) {
-        (*(void (**)(void *, int))(*(int *)self + 0x9c))(self, 0xcb);
+        ((Base80120C24 *)self)->v9c(0xcb);
     } else {
-        (*(void (**)(void *, int))(*(int *)self + 0x9c))(self, 0xc8);
+        ((Base80120C24 *)self)->v9c(0xc8);
     }
 done:
     fn_80120CDC(self, 1);
