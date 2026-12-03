@@ -1018,14 +1018,18 @@ int fn_803D9CFC(void)
 int fn_803D9E98(void)
 {
     volatile unsigned char msg[0x40];
+    unsigned int *volatile flag = (unsigned int *)lbl_8050F1AC;
+    unsigned int id;
 
     *(volatile unsigned int *)lbl_8050F1AC = 1;
     fn_8000446C((void *)msg, 0, sizeof(msg));
     msg[4] = 0x80;
-    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(lbl_8050F1A8);
+    id = trk_next_id(lbl_8050F1A8);
+    *(volatile unsigned int *)(msg + 0xc) = id;
     *(volatile unsigned int *)msg = sizeof(msg);
     msg[8] = 0;
-    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(lbl_8050F1A8);
+    id = trk_next_id(lbl_8050F1A8);
+    *(volatile unsigned int *)(msg + 0xc) = id;
     fn_803DCBAC((void *)msg, sizeof(msg));
     return 0;
 }
@@ -1273,7 +1277,7 @@ int gdev_cc_read(void* buf, int len) {
     unsigned char tmp[0x500];
     unsigned char* cc;
     unsigned int count;
-    unsigned int rv = 0;
+    int rv = 0;
     int n;
     void* dst = buf;
     if (lbl_805582B8 == 0) {
@@ -1291,7 +1295,7 @@ int gdev_cc_read(void* buf, int len) {
         }
         fn_803DD358(cc, tmp, n);
     }
-    if (rv < 1u) {
+    if ((unsigned)rv < 1u) {
         fn_803DD250(lbl_8050FC50, dst, count);
     }
     return rv;
@@ -9322,6 +9326,12 @@ void fn_80431DF0(void **o, unsigned char *a) {
 
 void fn_80432098(int a, int b) {
     *(int*)(a + 0x2c) = b;
+}
+
+extern char lbl_80554208[];
+void *fn_804320A0(void)
+{
+    return lbl_80554208;
 }
 
 extern unsigned int lbl_80495750[];
