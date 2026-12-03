@@ -60,7 +60,7 @@ extern "C" void fn_80371010(void *self)
     count = fn_8037D650((char *)self + 0xc0, entries, *(unsigned short *)((char *)self + 0xc8));
     for (i = 0; i < count; i++) {
         Obj80371010 *o = (Obj80371010 *)entries[i];
-        o->v06();
+        o->v04();
     }
 }
 #pragma cplusplus reset
