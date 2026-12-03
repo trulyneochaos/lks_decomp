@@ -18,12 +18,14 @@ extern void fn_8022D67C(void *);
 extern void fn_80164BD8(int, int, char *);
 extern char lbl_80476535[];
 extern int sprintf(char *, const char *, ...);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_8022D524(T8022D524 *self)
 {
     int h;
     unsigned int i;
     int val;
-    char buf[280];
+    char buf[256];
 
     if (fn_8029EF80() != 0)
         return;
@@ -44,3 +46,5 @@ void fn_8022D524(T8022D524 *self)
     }
     fn_80166BFC(self->obj, 0x16, 5);
 }
+#pragma optimize_for_size reset
+#pragma use_lmw_stmw reset
