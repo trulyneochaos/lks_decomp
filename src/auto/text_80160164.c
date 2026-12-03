@@ -8,8 +8,6 @@ extern float lbl_8055AB18;
 extern void fn_8015FD54(char *);
 extern void fn_800A0470(short *);
 extern void fn_800724AC(float *);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
 void fn_80160164(char *self)
 {
     unsigned int i;
