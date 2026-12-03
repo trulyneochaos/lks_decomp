@@ -31,4 +31,22 @@ public:
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+
+#pragma cplusplus on
+extern "C" void fn_800CE484(char *self, int id, Receiver800CE484 *receiver)
+{
+    Component800CE484 *comp;
+    if (*(unsigned char *)(self + 0x18) != 0) {
+        switch (id) {
+        case 0:
+        case 1:
+        case 4:
+            comp = (Component800CE484 *)(self + 0x20a4);
+            if (comp != 0 && comp->slot1C() != 0) {
+                receiver->slot34(((int *)receiver)[0x39], comp->slot1C());
+            }
+            break;
+        }
+    }
+}
+#pragma cplusplus reset
