@@ -1,4 +1,4 @@
-// probe4
+#pragma once
 
 #include <revolution/os.h>
 #include <revolution/types.h>
