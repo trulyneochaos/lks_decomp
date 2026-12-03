@@ -38,12 +38,14 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     lf.left = 0;
     lf.width_set = 1;
     lf.prec_set = 0;
+    lf.prec_set2 = 0;
+    lf.pad1 = 0;
     lf.len = 0;
     lf.width = 0;
     lf.prec = 0;
     q = p + 1;
     if (c == '%') {
-        lf.len = '%';
+        lf.len = c;
         *f = lf;
         return q + 1;
     }
@@ -75,7 +77,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             break;
         c = *++q;
     } while (c);
-    if (c == '*') {
+    if (c != '*') {
         lf.width = *(int *)__va_arg(arg, 1);
         if (lf.width < 0) {
             lf.width = -lf.width;
@@ -128,17 +130,17 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             q++;
         }
         break;
-    case 't':
-        lf.len = 7;
+    case 'L':
+        lf.len = 9;
         break;
     case 'j':
         lf.len = 6;
         break;
     case 'z':
-        lf.len = 8;
+        lf.len = 7;
         break;
-    case 'L':
-        lf.len = 9;
+    case 't':
+        lf.len = 8;
         break;
     default:
         found = 0;
@@ -146,8 +148,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     }
     if (found)
         c = *++q;
-    if (found)
-        lf.prec_set2 = 1;
+    lf.len = c;
     switch (c) {
     case 'A':
         if (lf.len == 9) {
@@ -228,7 +229,6 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             lf.len = 5;
         break;
     default:
-        lf.len = c;
         lf.len = 0xff;
         break;
     }
