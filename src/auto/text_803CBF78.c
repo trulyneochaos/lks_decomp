@@ -174,7 +174,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             }
 
             if (buff_ptr == 0)
-                buff_ptr = &lbl_80494708[0x2a];
+                buff_ptr = &stringBase0_80494708[0x2a];
 
             if (format.left != 0) {
                 num_chars = (unsigned char)*buff_ptr++;
