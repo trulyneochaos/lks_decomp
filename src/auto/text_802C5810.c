@@ -32,6 +32,7 @@ extern "C" void fn_802C5810(void *param_1)
     }
 }
 #pragma cplusplus reset
+#pragma cplusplus on
 typedef struct S802C5810 {
     int f0[4];
     char pad10[0x24];
