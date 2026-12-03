@@ -1,6 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
 #pragma cplusplus on
 class CObj80064338 {
 public:
@@ -11,16 +14,15 @@ public:
     virtual void v18();
     virtual void v1C(int);
 };
-#pragma cplusplus reset
 
 extern char lbl_804D6D58[];
 extern char lbl_804D8578[];
-extern void fn_80079EFC(void *, int);
-extern void fn_80079C80(void *, int);
+extern "C" void fn_80079EFC(void *, int);
+extern "C" void fn_80079C80(void *, int);
+#pragma cplusplus reset
 
 #pragma cplusplus on
-void fn_80064338(void);
-void fn_80064338(void)
+extern "C" void fn_80064338(void)
 {
     char *base;
     unsigned int mask;
