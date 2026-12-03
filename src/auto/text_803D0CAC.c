@@ -694,30 +694,31 @@ void SetExiInterruptMask(int chan, EXIControl *exi) {
     return;
 
 higher:
-    if (chan >= 3)
-        return;
-    else
-        goto channel2;
+    if (!(chan < 3))
+        goto out;
+    goto channel2;
 
 channel0:
     if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
         __OSMaskInterrupts(0x410000);
     else
         __OSUnmaskInterrupts(0x410000);
-    return;
+    goto out;
 
 channel1:
     if (!exi->exiCallback || (exi->state & 16))
         __OSMaskInterrupts(0x80000);
     else
         __OSUnmaskInterrupts(0x80000);
-    return;
+    goto out;
 
 channel2:
     if (!fn_8039F074(25) || (exi->state & 16))
         __OSMaskInterrupts(0x40);
     else
         __OSUnmaskInterrupts(0x40);
+out:
+    return;
 }
 #pragma scheduling reset
 extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
@@ -9067,11 +9068,9 @@ void fn_80431108(char* self)
     char* list;
     char* node;
     char* end;
-    void* obj;
-    void (*f)(void*, void*, int, int);
+    void*** obj;
     if (*(int*)(self + 0x14) == 1) {
-        void (*g)(void*) = *(void (**)(void*))(*(unsigned char**)self + 0xc);
-        g(self);
+        ((void (*)(char*))(*(void***)self)[3])(self);
         flag = 1;
         *(float*)(*(int*)(self + 0x24) + 0x10) = *(float*)(self + 0xc);
     } else {
@@ -9081,9 +9080,8 @@ void fn_80431108(char* self)
     node = *(char**)(list + 0x10);
     end = list + 0x10;
     while (node != end) {
-        obj = *(void**)(node + 8);
-        f = *(void (**)(void*, void*, int, int))(*(unsigned char**)obj + 0x58);
-        f(obj, *(void**)(self + 0x24), flag, 0);
+        obj = *(void****)(node + 8);
+        ((void (*)(void***, void*, int, int))(*obj)[0x58 / 4])(obj, *(void**)(self + 0x24), flag, 0);
         node = *(char**)(node);
     }
 }
@@ -9232,8 +9230,7 @@ void fn_80431AA0(unsigned char* self)
     unsigned int i;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
         void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        void (*f)(void*) = *(void (**)(void*))(*(unsigned char**)obj + 0x10);
-        f(obj);
+        ((void (*)(void))(*(void***)obj)[4])();
     }
 }
 #pragma frame_pointer reset
@@ -9863,9 +9860,10 @@ void fn_8043CDE4(unsigned char* p)
 #pragma global_optimizer reset
 int *fn_8043CE1C(int *self, int flag) {
     if (self != 0) {
+        int a = self[6];
         self[0] = (int)lbl_804D2F50;
-        if (self[6] != 0) {
-            fn_803DF160(lbl_80554200[0], (void *)self[6]);
+        if (a != 0) {
+            fn_803DF160(lbl_80554200[0], (void *)a);
         }
         if (self[5] != 0) {
             fn_803DF160(lbl_80554200[0], (void *)self[5]);
@@ -9882,7 +9880,8 @@ void fn_8043D0F0(char *self, char *arg) {
     char *tbl = *(char **)(self + 0xc);
     int *idx = (int *)(tbl + *(int *)(tbl + 0x10));
     for (i = 0; i < *(unsigned short *)(*(char **)(self + 0xc) + 0xe); i++) {
-        if (*(unsigned char *)(arg + idx[i] + 0x15) == 1 && fn_8043DBDC(arg + 4) != 0) {
+        char *obj = arg + idx[i];
+        if (*(unsigned char *)(obj + 0x15) == 1 && fn_8043DBDC(arg + 4) != 0) {
             char *e = *(char **)(self + 0x18) + i * 16;
             *(char **)(e + 8) = self;
             *(unsigned short *)(e + 0xc) = i;
@@ -9910,12 +9909,12 @@ void *fn_8043D8E4(int *self)
     fn_80444378(self);
     node = self + 10;
     *(volatile int *)(node) = 0;
-    *(volatile int *)(node + 1) = 0;
     self[0] = (int)lbl_804D2FD8;
+    *(volatile int *)(node + 1) = 0;
     self[8] = 0;
     self[9] = 0;
-    node[0] = (int)node;
-    node[1] = (int)node;
+    self[10] = (int)node;
+    self[11] = (int)node;
     return self;
 }
 
