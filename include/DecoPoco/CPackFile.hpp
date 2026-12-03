@@ -38,6 +38,7 @@ class CPackFile : public CPackFileBase
 		CPackFile(char* FilePointer);
 		CPackFile* CPackFile_2(char* FilePointer);
 		~CPackFile();
+		virtual void DeletePackFileV() {}
 	public:
 		CPackInfo PackInfo;
 	public:
