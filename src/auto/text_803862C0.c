@@ -17,6 +17,19 @@ extern void dtor_8004B298(void);
 extern void __dl__FPv(void *);
 
 #pragma cplusplus on
+class Base803862C0 {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1C();
+    virtual void s20();
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
 class Sub803862C0 {
 public:
     Sub803862C0();
