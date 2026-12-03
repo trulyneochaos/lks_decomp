@@ -482,7 +482,7 @@ typedef struct DBCommTable {
 } DBCommTable;
 
 extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA;
+extern volatile unsigned char TRK_Use_BBA[];
 
 typedef struct TRKNode {
     void *unk_0x0;
@@ -1011,18 +1011,22 @@ int fn_803D9CFC(void)
 int fn_803D9E98(void)
 {
     volatile unsigned char msg[0x40];
-    volatile unsigned int *nextId = lbl_8050F1A8;
+    unsigned int *flag = (unsigned int *)lbl_8050F1AC;
+    unsigned int *nextId = lbl_8050F1A8;
     unsigned int id;
+    unsigned int id2;
 
-    fn_8000446C((*(volatile unsigned int *)lbl_8050F1AC = 1, (void *)msg), 0, sizeof(msg));
+    *flag = 1;
+    fn_8000446C((void *)msg, 0, sizeof(msg));
     msg[4] = 0x80;
     id = *nextId;
+    id2 = id + 1;
     *(volatile unsigned int *)(msg + 0xc) = id;
-    *nextId = ++id;
-    *(unsigned int *)msg = sizeof(msg);
+    *nextId = id2;
+    *(volatile unsigned int *)msg = sizeof(msg);
     msg[8] = 0;
-    *nextId = id + 1;
-    *(volatile unsigned int *)(msg + 0xc) = id;
+    *nextId = id2 + 1;
+    *(volatile unsigned int *)(msg + 0xc) = id2;
     fn_803DCBAC((void *)msg, sizeof(msg));
     return 0;
 }
@@ -1038,8 +1042,8 @@ extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
 int fn_803D9F2C(void)
 {
-    void (*volatile* callback)(void) = lbl_8050F1AC;
-    return (int)*callback;
+    int *p = (int *)lbl_8050F1AC;
+    return *p;
 }
 #pragma scheduling reset
 int fn_803DA04C(int arg0, int *arg1)
@@ -1123,13 +1127,13 @@ extern void TRKSwapAndGo(void);
 extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
 #pragma global_optimizer off
+#pragma peephole off
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
-    void (*f)(unsigned char*, void*);
-    f = (void (*)(unsigned char*, void*))gDBCommTable.unk_0x0;
-    f(buffer, TRKEXICallBack);
+    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
     gDBCommTable.unk_0x18(&gDBCommTable);
     return 0;
 }
+#pragma peephole reset
 #pragma global_optimizer reset
 void TRKEXICallBack(int chan, OSContext* context) {
     OSEnableScheduler();
