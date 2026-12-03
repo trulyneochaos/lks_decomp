@@ -14,7 +14,7 @@ typedef struct {
     unsigned char prec_set;
     unsigned char alt;
     unsigned char len;
-    unsigned char conv;
+    signed char conv;
     short pad2;
     int width;
     int prec;
