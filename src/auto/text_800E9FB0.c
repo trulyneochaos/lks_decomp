@@ -5,6 +5,7 @@ extern const float lbl_80559EF0;
 extern const float lbl_80559EF4;
 extern const float lbl_80559EF8;
 extern const float lbl_80559EFC;
+typedef struct V3s { float x, y, z; } V3;
 extern void fn_80128474(void *p, float *a, float *b);
 extern void fn_801284D0(void *p, void *arg);
 void fn_800E9FB0(char *self, void *arg)
