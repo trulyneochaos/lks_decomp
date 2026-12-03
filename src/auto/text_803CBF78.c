@@ -79,9 +79,27 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         format_ptr = curr_format;
         format_ptr = parse_format_803CA7F4((char *)format_ptr, arg, &format);
 
-        switch (format.conv) {
-        case 'd':
-        case 'i':
+        conv = format.conv;
+        if (conv == 'd' || conv == 'i')
+            goto do_signed;
+        if (conv == 'o' || conv == 'u' || conv == 'x' || conv == 'X')
+            goto do_unsigned;
+        if (conv == 'e' || conv == 'f' || conv == 'F' || conv == 'E' || conv == 'g' || conv == 'G')
+            goto do_float;
+        if (conv == 'a' || conv == 'A')
+            goto do_hexfloat;
+        if (conv == 's')
+            goto do_string;
+        if (conv == 'n')
+            goto do_count;
+        if (conv == 'c')
+            goto do_char;
+        if (conv == '%')
+            goto do_percent;
+        goto conversion_error;
+
+        if (1) {
+        do_signed:
             if (format.len == 3)
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 4)
@@ -110,14 +128,10 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             num_chars = buffer_end - buff_ptr;
-            break;
+            goto dispatch_done;
+        }
 
-        case 'o':
-        case 'u':
-        case 'x':
-        case 'X':
-            if (conv == 'o' || conv == 'u' || conv == 'x' || conv == 'X') {
-            }
+        if (1) {
         do_unsigned:
             if (format.len == 3)
                 long_num = *(int *)__va_arg(arg, 1);
@@ -147,43 +161,45 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             num_chars = buffer_end - buff_ptr;
-            break;
-
-        case 'e':
-        case 'f':
-        case 'F':
-        case 'E':
-        case 'g':
-        case 'G': {
-            double value;
-            if (format.len == 9)
-                value = *(long double *)__va_arg(arg, 3);
-            else
-                value = *(double *)__va_arg(arg, 3);
-
-            if (!(buff_ptr = float2str(value, buff + 512, format)))
-                goto conversion_error;
-
-            num_chars = buffer_end - buff_ptr;
-            break;
-
+            goto dispatch_done;
         }
-        case 'a':
-        case 'A': {
-            double value;
-            if (format.len == 9)
-                value = *(long double *)__va_arg(arg, 3);
-            else
-                value = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = double2hex(value, buff + 512, format)))
-                goto conversion_error;
+        if (1) {
+        do_float:
+            {
+                double value;
+                if (format.len == 9)
+                    value = *(long double *)__va_arg(arg, 3);
+                else
+                    value = *(double *)__va_arg(arg, 3);
 
-            num_chars = buffer_end - buff_ptr;
-            break;
+                if (!(buff_ptr = float2str(value, buff + 512, format)))
+                    goto conversion_error;
 
+                num_chars = buffer_end - buff_ptr;
+            }
+            goto dispatch_done;
         }
-        case 's':
+
+        if (1) {
+        do_hexfloat:
+            {
+                double value;
+                if (format.len == 9)
+                    value = *(long double *)__va_arg(arg, 3);
+                else
+                    value = *(double *)__va_arg(arg, 3);
+
+                if (!(buff_ptr = double2hex(value, buff + 512, format)))
+                    goto conversion_error;
+
+                num_chars = buffer_end - buff_ptr;
+            }
+            goto dispatch_done;
+        }
+
+        if (1) {
+        do_string:
             if (format.len == 5) {
                 wchar_t *wcs_ptr = *(wchar_t **)__va_arg(arg, 1);
 
@@ -215,9 +231,11 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 num_chars = strlen(buff_ptr);
             }
 
-            break;
+            goto dispatch_done;
+        }
 
-        case 'n':
+        if (1) {
+        do_count:
             buff_ptr = *(char **)__va_arg(arg, 1);
 
             switch (format.len) {
@@ -245,21 +263,25 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             continue;
+        }
 
-        case 'c':
+        if (1) {
+        do_char:
             buff_ptr = buff;
             *buff_ptr = *(int *)__va_arg(arg, 1);
             num_chars = 1;
-            break;
+            goto dispatch_done;
+        }
 
-        case '%':
+        if (1) {
+        do_percent:
             buff_ptr = buff;
             *buff_ptr = percent;
             num_chars = 1;
-            break;
+            goto dispatch_done;
+        }
 
-        case 0xFF:
-        default:
+        if (1) {
         conversion_error:
             num_chars = strlen(curr_format);
             chars_written += num_chars;
@@ -269,6 +291,8 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
             return chars_written;
         }
+
+    dispatch_done:
 
         field_width = num_chars;
 
