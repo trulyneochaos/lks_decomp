@@ -3074,6 +3074,42 @@ void* fn_803E8D2C(int* p)
     return (void*)block;
 }
 
+void* fn_803E8DCC(int* p, int node)
+{
+    int* prev;
+    int* cur;
+    int ret;
+    fn_803E9ADC();
+    if ((unsigned int)node == (unsigned int)p[0]) {
+        fn_803E9AB8();
+        ret = (int)fn_803E8D2C(p);
+    } else {
+        prev = (int*)(node - 8);
+        cur = (int*)(p[0] - 8);
+        for (;;) {
+            if (*(unsigned int*)cur == (unsigned int)prev) {
+                *(int*)cur = *prev;
+                if ((unsigned int)node == (unsigned int)p[1]) {
+                    p[1] = (int)cur + 8;
+                }
+                *(unsigned short*)((char*)p + 8) = *(unsigned short*)((char*)p + 8) - 1;
+                *prev = 0;
+                *(unsigned char*)((char*)prev + 6) = 1;
+                fn_803E9AB8();
+                ret = node;
+                break;
+            }
+            cur = (int*)*(unsigned int*)cur;
+            if (cur == 0) {
+                fn_803E9AB8();
+                ret = 0;
+                break;
+            }
+        }
+    }
+    return (void*)ret;
+}
+
 void* fn_803E8E90(void* p)
 {
     return *(void**)((char*)p + 0x0);
@@ -3559,6 +3595,45 @@ void fn_803EB6D8(unsigned int v)
     *(unsigned int*)(lbl_805447B8 + 0x84) = v;
 }
 
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+void fn_803EB6E8(int a, int b, int c)
+{
+    void (*cb)(int, int, int, int);
+    int t = 0;
+
+    cb = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x80);
+    if (cb != 0)
+        cb(t, a, b, c);
+    cb = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x84);
+    if (cb != 0)
+        cb(t, a, b, c);
+    cb = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x88);
+    if (cb != 0)
+        cb(t, a, b, c);
+    t = 0;
+}
+
+#pragma use_lmw_stmw on
+void fn_803EB7AC(int a, int b, int c)
+{
+    void (*cb)(int, int, int, int);
+
+    cb = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x80);
+    if (cb != 0)
+        cb(1, a, b, c);
+    cb = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x84);
+    if (cb != 0)
+        cb(1, a, b, c);
+    cb = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x88);
+    if (cb != 0)
+        cb(1, a, b, c);
+    cb = 0;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+#pragma optimize_for_size reset
 void fn_803EB870(int a, int b, int c)
 {
     void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(lbl_805447B8 + 0x84);
@@ -4476,6 +4551,29 @@ unsigned int fn_803F14CC(unsigned int id)
     r = 4;
 done:
     return r;
+}
+
+void fn_803F1864(void* key)
+{
+    unsigned int i;
+    unsigned char* p = lbl_80544C58 + 0x34;
+    unsigned char* found;
+    void (*cb)(void*, int, int, int, int);
+
+    for (i = 0; i < 4; i++, p += 0x11c) {
+        if (p[0x119] != 0 && fn_803CA3CC(p + 8, key, 6) == 0) {
+            found = p;
+            goto done;
+        }
+    }
+    found = 0;
+done:
+    if (found != 0) {
+        found[0x119] = 0;
+        cb = *(void (**)(void*, int, int, int, int))(lbl_80544C58 + 0x4c8);
+        if (cb != 0)
+            cb(key, 0, 0, 0, 0);
+    }
 }
 
 #pragma dont_inline on
