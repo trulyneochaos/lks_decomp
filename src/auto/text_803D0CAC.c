@@ -1110,6 +1110,7 @@ void fn_803DCC54(void)
 {
     if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
         gDBCommTable.unk_0x4(&gDBCommTable);
+        (void)TRK_Use_BBA;
     }
 }
 #pragma optimize_for_size reset
@@ -1123,7 +1124,9 @@ extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
 #pragma global_optimizer off
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
-    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
+    void (*f)(unsigned char*, void*);
+    f = (void (*)(unsigned char*, void*))gDBCommTable.unk_0x0;
+    f(buffer, TRKEXICallBack);
     gDBCommTable.unk_0x18(&gDBCommTable);
     return 0;
 }
@@ -8703,6 +8706,20 @@ int fn_80428CAC(signed char chan) {
     OSRestoreInterrupts(level);
     return value;
 }
+
+extern unsigned short lbl_805526C8[];
+int fn_80428D08(signed char chan) {
+    unsigned short value;
+    int level = OSDisableInterrupts();
+    if (chan >= 0 && chan < 16) {
+        value = lbl_805526C8[chan];
+    } else {
+        value = 0;
+    }
+    OSRestoreInterrupts(level);
+    return value;
+}
+
 #pragma global_optimizer reset
 extern unsigned char lbl_805583A0;
 extern unsigned char lbl_8055747C;
