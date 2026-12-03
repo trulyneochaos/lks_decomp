@@ -31,25 +31,13 @@ class CPackFileBase
 		PackPadding Padding1;
 };
 
-class CPackFile
+class CPackFile : public CPackFileBase
 {
-	public:
-		class PackPadding
-		{
-			public:
-				PackPadding(int value) { Value = value; }
-				PackPadding() { Value = 0; }
-				~PackPadding() { Value = 0; }
-				PackPadding& operator=(int value) { Value = value; return *this; }
-				int Value;
-		};
-		int PackageType;
-		PackPadding Padding1;
 	public:
 		CPackFile();
 		CPackFile(char* FilePointer);
 		CPackFile* CPackFile_2(char* FilePointer);
-		virtual ~CPackFile();
+		~CPackFile();
 	public:
 		CPackInfo PackInfo;
 	public:
