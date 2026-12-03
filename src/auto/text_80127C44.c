@@ -14,11 +14,11 @@ extern float fn_80451410(float);
 extern void fn_80092BF0(float *, float *, float *, float);
 
 typedef struct {
-    char pad0[0x24];
+    char pad0[0xc];
     float x, y, z;
     char pad1[0x18];
     float ux, uy, uz;
-    char pad2[4];
+    char pad2[0x10];
 } Obj80127C44;
 
 void fn_80127C44(Obj80127C44 *self)
