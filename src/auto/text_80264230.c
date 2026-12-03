@@ -19,14 +19,15 @@ public:
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual void v14(int, int);
-    virtual void v15();
+    virtual void v14();
+    virtual void v15(int, int);
     virtual void v16();
-    virtual int v17();
-    virtual void v18();
+    virtual void v17();
+    virtual int v18();
     virtual void v19();
     virtual void v20();
     virtual void v21();
+    virtual void v22();
     char pad[0x5f8];
 };
 
@@ -43,9 +44,9 @@ extern "C" int fn_80264230(Object80264230 *self)
         fn_802EDA24((char *)self + 0x5f8);
         if (fn_802ED91C((char *)self + 0x5f8) != 0)
             return 1;
-        self->v13();
+        self->v14();
         fn_80085084(lbl_8055CB14);
-        self->v14(self->v17(), 0);
+        self->v15(self->v18(), 0);
         return 0;
     }
     return 0;
