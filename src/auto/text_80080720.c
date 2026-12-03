@@ -7,7 +7,7 @@ extern int OSReport(const char *, ...);
 extern char lbl_80460198[];
 int fn_80080720(char *p, unsigned int i, int a)
 {
-    if (i >= *(unsigned char *)(p + 0x24)) {
+    if (*(unsigned char *)(p + 0x24) <= i) {
         return 0;
     }
     if (fn_80081458(*(char **)(p + 0x28) + i * 0x150, a) == 0) {
@@ -16,6 +16,6 @@ int fn_80080720(char *p, unsigned int i, int a)
     if (fn_80081A80(*(char **)(p + 0x28) + i * 0x150) == 0) {
         return 0;
     }
-    OSReport((char *)0x80460198 + 0x7f);
+    OSReport(lbl_80460198 + 0x7f);
     return 1;
 }
