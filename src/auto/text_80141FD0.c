@@ -26,13 +26,14 @@ extern "C" void fn_8014943C(void *, int, int, void *);
 #pragma optimize_for_size on
 extern "C" int fn_80141FD0(char *self, int arg)
 {
-    Cmd80141FD0 d;
+    int d;
     short s1 = (short)fn_801336B4(self, &arg);
     float f = fn_8013375C(self, &arg);
     int v = (*(Inner80141FD0 **)(self + 0x10))->v2();
     char *p = (char *)fn_8014A978();
     char *q = fn_8014B214(p, (short)v);
-    d.count = (*(Inner80141FD0 **)0, (*(Inner80141FD0 **)(self + 0x10)))->v2();
+    ((Cmd80141FD0 *)&d)->count = (*(Inner80141FD0 **)(self + 0x10))->v2();
+    ((Cmd80141FD0 *)&d)->value = f;
     fn_8014943C(q, 0xd, s1, &d);
     return 0;
 }
