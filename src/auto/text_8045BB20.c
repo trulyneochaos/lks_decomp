@@ -13,6 +13,8 @@ extern void *__builtin_va_info(va_list *);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 extern void *lbl_805585DC;
 extern void fn_8006FCF4(int, va_list);
+extern char lbl_804D6AE8[];
+extern char lbl_8055754C;
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 
