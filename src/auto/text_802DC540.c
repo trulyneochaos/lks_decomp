@@ -15,17 +15,18 @@ extern "C" int fn_802DC540(void *arg)
 {
     int p;
 
-    if (lbl_80557BE8 != 0)
-        return 0;
-    p = fn_800733DC(0x14c0, arg);
-    if (p != 0) {
-        try {
-            fn_802DBDD0((void *)p);
-        } catch (...) {
-            fn_8007347C((void *)p, arg);
-            fn_803C7660(0, 0, 0);
+    if (lbl_80557BE8 == 0) {
+        p = fn_800733DC(0x14c0, arg);
+        if (p != 0) {
+            try {
+                fn_802DBDD0((void *)p);
+            } catch (...) {
+                fn_8007347C((void *)p, arg);
+                fn_803C7660(0, 0, 0);
+            }
         }
+        lbl_80557BE8 = p;
+        return 1;
     }
-    lbl_80557BE8 = p;
-    return 1;
+    return 0;
 }
