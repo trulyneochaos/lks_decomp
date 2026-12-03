@@ -12,7 +12,6 @@ extern void fn_800B7E40(void *, int, int);
 #define V32(n) V8(n##0) V8(n##1) V8(n##2) V8(n##3)
 struct Obj3C24 {
     V32(p) V32(q) V32(r) V8(s) V8(t) V8(u)
-    virtual void sp();
     virtual void sp(char *, int, char *);
 };
 struct Mgr3C24 {
