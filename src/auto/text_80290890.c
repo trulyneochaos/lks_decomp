@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 extern "C" char *fn_80291F08(void);
 extern "C" void fn_803A02D0(void *);
@@ -20,3 +22,21 @@ public:
     Guard80290890() { lock(this); }
     ~Guard80290890() { unlock(this); }
 };
+
+extern "C" void fn_80290890(char *self, int arg)
+{
+    char *p;
+    char *next;
+    char *end;
+    Guard80290890 guard;
+
+    end = self + 4;
+    p = *(char **)(self + 4);
+    while (p != end) {
+        next = *(char **)p;
+        if (p == 0)
+            fn_8045BE3C(lbl_804AA42C, 0x23d, lbl_804AA408);
+        fn_80279E34(p - 0xe8, arg);
+        p = next;
+    }
+}
