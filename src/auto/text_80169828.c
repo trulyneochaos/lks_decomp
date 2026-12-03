@@ -9,7 +9,7 @@ void fn_80236590(void *p, int flag);
 struct V1 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(int); };
 struct V2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(int); };
 struct V3 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(int); };
-struct Big { int pad[8]; V1 v1; int pad2[3]; V2 v2; int pad3[3]; V3 v3; };
+struct Big { V1 v1; int pad1[37]; V2 v2; int pad2[11]; V3 v3; int pad3[0]; };
 #pragma cplusplus reset
 void fn_80169828(int *param_1, uint param_2)
 {
