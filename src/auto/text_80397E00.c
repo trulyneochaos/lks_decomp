@@ -404,8 +404,6 @@ static inline void wrHID0(register unsigned int v)
     asm { mtspr HID0, v }
 }
 
-void __mtspr(int, unsigned int);
-
 static inline void wrHID2(register unsigned int v)
 {
     __mtspr(920, v);
