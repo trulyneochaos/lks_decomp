@@ -11,4 +11,3 @@ void fn_8036E648(char *self, float a, float b, float *v, void *p)
     *(float *)(self + 0x9060) = a;
     *(float *)(self + 0x905c) = b;
 }
-struct Vec3 { float x, y, z; };
