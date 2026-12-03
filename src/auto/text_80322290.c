@@ -19,14 +19,25 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+static inline int swap_80322290(int *p)
+{
+    int t = *p;
+    *p = 1;
+    return t;
+}
+
 extern "C" int fn_80322290(Cmp80322290 *a, Cmp80322290 *b)
 {
-    if (*(unsigned char *)((char *)a + 0xd1) == *(unsigned char *)((char *)b + 0xd1)) {
-        float fa, fb;
+    float fa, fb;
+    int x, y;
+
+    x = *(unsigned char *)((char *)a + 0xd1);
+    y = *(unsigned char *)((char *)b + 0xd1);
+    if (x == y) {
         fb = b->v9();
         fa = a->v9();
         return fa < fb;
     }
-    return *(unsigned char *)((char *)a + 0xd1) < *(unsigned char *)((char *)b + 0xd1);
+    return x < y;
 }
 #pragma cplusplus reset
