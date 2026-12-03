@@ -9,6 +9,7 @@ extern "C" void __dl__FPv(void *);
 
 CPackFile::~CPackFile()
 {
+    __dt__9CPackInfoFv(&PackInfo, 0);
 }
 
 CPackFile::CPackFile(char* FilePointer)
