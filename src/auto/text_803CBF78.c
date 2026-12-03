@@ -13,8 +13,8 @@ extern int float2str(double, char *, void *);
 extern int double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
-    unsigned char left;
     unsigned char width_set;
+    unsigned char left;
     unsigned char prec_set;
     unsigned char alt;
     unsigned char len;
