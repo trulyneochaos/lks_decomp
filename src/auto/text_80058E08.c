@@ -14,6 +14,7 @@ typedef struct {
     unsigned char pad_0x48[0x100];
     unsigned char field_0x148;
 } Thing;
+// probe
 
 #define LKS_X lks_helper(0, 0)
 static inline void lksT2(register float* m, register const float* v)
