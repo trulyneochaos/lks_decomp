@@ -21,8 +21,8 @@ int fn_80220304(int* p)
         f = *(float*)(p + 1);
     } else {
         char buf[0x40];
-        NameTbl t;
         const NameTbl* src = &lbl_80475E00;
+        NameTbl t;
         t.n[0] = src->n[0];
         t.n[1] = src->n[1];
         t.n[2] = src->n[2];
