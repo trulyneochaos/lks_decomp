@@ -14,5 +14,4 @@ void fn_800E9268(void *a, void *b, void *c, void *d, float f, void *g)
     fn_800E8504(c, dst, b, src, f, d);
     fn_800E8FB0(a, d, f);
 }
-typedef struct Vec3 { int x, y, z; } Vec3;
 
