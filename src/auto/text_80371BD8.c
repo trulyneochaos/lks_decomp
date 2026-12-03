@@ -8,7 +8,7 @@ typedef struct {
     char pad[3];
 } Entry80371B;
 
-#pragma force_active on
+#pragma far_addr on
 extern char fn_80371A98;
 int fn_80453610(void *, void *);
 void fn_8036D3E8(int, char *, Entry80371B *, int, void *);
@@ -31,12 +31,11 @@ int fn_80371BD8(char *self, void (*cb)(void *, int), int arg, int flag, int doal
     }
     if (doall != 0) {
         Entry80371B info;
-        void (*handler)() = (void (*)())&fn_80371A98;
         info.field0 = 0;
         info.callback = cb;
         info.arg = arg;
         info.flag = (unsigned char)flag;
-        fn_8036D3E8(*(int *)(self + 0xbc), (char *)handler, &info, 1, self);
+        fn_8036D3E8(*(int *)(self + 0xbc), &fn_80371A98, &info, 1, self);
         count += info.field0;
     }
     return count;
