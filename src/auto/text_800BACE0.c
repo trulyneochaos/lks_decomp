@@ -37,3 +37,5 @@ char *fn_800BACE0(char *self)
 }
 #pragma global_optimizer reset
 typedef struct { int a; short b; } ZeroPair;
+
+static const ZeroPair sZeroPair = { 0, 0 };
