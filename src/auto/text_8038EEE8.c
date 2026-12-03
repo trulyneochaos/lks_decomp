@@ -20,4 +20,3 @@ void fn_8038EEE8(unsigned char *dst, unsigned char *self, unsigned int idx)
     dst[2] = c;
     dst[3] = d;
 }
-typedef struct { unsigned char r, g, b, a; } Rgba;
