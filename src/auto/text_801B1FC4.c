@@ -14,6 +14,11 @@ typedef struct {
     int (*vt)(void *);
 } Vtbl;
 
+typedef struct {
+    int pad[5];
+    int (*vt)(void *);
+} Vtbl2;
+
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
@@ -32,13 +37,11 @@ int fn_801B1FC4(int param_1, int param_2)
     iVar4 = fn_8015371C();
     for (uVar5 = 0x206; uVar5 < 0x24e; uVar5++) {
         pv = (char *)fn_80153EB4(iVar4, (short)uVar5);
-        if (pv != 0) {
-            if ((*(Vtbl **)pv)->vt(pv) != 0) {
-                pv[0x89] = iVar1;
-                if (iVar1 == 0) {
-                    fn_802C5084((short)uVar5);
-                }
-            }
+        if (pv == 0) continue;
+        if ((*(Vtbl **)pv)->vt(pv) == 0) continue;
+        pv[0x89] = iVar1;
+        if (iVar1 == 0) {
+            fn_802C5084((short)uVar5);
         }
     }
     return 1;
