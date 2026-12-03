@@ -18,6 +18,7 @@ typedef struct {
     float x, y, z;
     char pad1[0x18];
     float ux, uy, uz;
+    /* direction vector */
     char pad2[0x10];
 } Obj80127C44;
 
