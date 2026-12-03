@@ -2278,7 +2278,6 @@ void __DVDClearWaitingQueue(void);
 void fn_803AB678(void);
 void fn_803AF838(void (*)(void));
 void fn_803AAB68(void);
-int fn_803AA854_probe(int x) { return x + 1; }
 void fn_803AA854(void)
 {
     unsigned int state = lbl_80557F04;
