@@ -9,22 +9,21 @@ extern void fn_8008A6C4(void);
 extern void *fn_8008A894(void);
 extern void fn_801B34D8(char *self, void *arg);
 extern void fn_801B3838(char *self, int type, unsigned int value);
-extern void fn_801B3650(char *self, float f);
+extern void fn_801B3650(char *self, float x, float y);
 extern void fn_801B3AE0(char *self, int a, char *b, int c);
 extern void fn_801B40D8(char *self);
 void fn_801ADE1C(unsigned int id)
 {
-    char *p;
-    char *base;
-    float f;
+    char *manager;
+    char *entry;
 
-    p = lbl_805578E0 + 0x1c;
+    manager = lbl_805578E0;
+    entry = manager + 0x1c;
     fn_8008A6C4();
-    fn_801B34D8(p, fn_8008A894());
-    fn_801B3838(p, 7, 0xb4);
-    f = (float)id;
-    fn_801B3650(p, f);
-    fn_801B3AE0(lbl_805578E0, 2, p, 1);
-    fn_801B40D8(lbl_805578E0);
+    fn_801B34D8(entry, fn_8008A894());
+    fn_801B3838(entry, 7, 0xb4);
+    fn_801B3650(entry, (float)id, lbl_8055B810);
+    fn_801B3AE0(manager, 2, entry, 1);
+    fn_801B40D8(manager);
     lbl_805578D8 = 6;
 }
