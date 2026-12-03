@@ -45,7 +45,7 @@ extern "C" int fn_8014A2C4(char *p)
         fn_802C71AC((short)o->get());
         o = *(VObj **)(p + 0x28);
         o->put(tmp);
-        *(float *)(p + 0x3a0) = tmp[0];
+        *(float *)(p + 0x3a0) = tmp[1];
         if (*(int *)(p + 0x44) == 1) {
             fn_8014943C(p, 9, *(short *)(p + 0x38), 0);
         }
