@@ -10,6 +10,7 @@ typedef struct {
 } Vec4;
 
 typedef float __attribute__((vector_size(16), aligned(16))) vec4f;
+typedef __attribute__((altivec(vector__))) float vf4;
 
 #pragma paired on
 void fn_8004BFD8(vec4f* dst, const vec4f* src, float scale)
