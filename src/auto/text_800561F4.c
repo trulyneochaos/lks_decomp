@@ -14,7 +14,7 @@ public:
     virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
     virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
     virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s36(); virtual void *s37(); virtual void s38(); virtual void s39();
     virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
     virtual void s44(); virtual int s45(); virtual void s46(); virtual void s47();
     virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();
