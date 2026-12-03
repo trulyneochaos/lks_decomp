@@ -1193,24 +1193,6 @@ void (*fn_8039F074(int interrupt))(short, void*)
 
 unsigned int __OSMaskInterrupts(unsigned int mask);
 
-#pragma optimize_for_size off
-unsigned int __OSMaskInterrupts(unsigned int mask)
-{
-    register unsigned int old;
-    unsigned int local, changed;
-    int enabled;
-    enabled = OSDisableInterrupts();
-    old = *(unsigned int*)0x800000C4;
-    local = *(unsigned int*)0x800000C8;
-    changed = mask & ~(old | local);
-    mask |= old;
-    *(unsigned int*)0x800000C4 = mask;
-    mask |= local;
-    while (changed)
-        changed = SetInterruptMask(changed, mask);
-    OSRestoreInterrupts(enabled);
-    return old;
-}
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 #pragma optimize_for_size off
