@@ -22,7 +22,7 @@ struct Self {
 extern int fn_80295090(u32, u32, u32, u32, u32, u32, u8);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_8045BE3C(const char *, int, const char *);
+extern void fn_8045BE3C(const char *, int, const char *) __attribute__((noreturn));
 extern void fn_804537D4(void *, void *);
 extern void fn_802806A4(void *, Self *);
 
