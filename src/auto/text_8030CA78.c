@@ -8,8 +8,9 @@ typedef struct { float m[3][4]; } Mtx8030CA78;
 static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
                               register float sx, register float sy, register float sz)
 {
+        // asm
     // asm
-// asm
+    // asm
     (void)0;
 }
 extern int asm_probe;
