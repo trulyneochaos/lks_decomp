@@ -1,2 +1,23 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern int fn_80133804(void *self, int *arg);
+extern int fn_801336B4(void *self, int *arg);
+int fn_8013BC40(char *self, int a, unsigned int n)
+{
+    int args[1];
+    int i, x, y;
+    if (n != 3) return -1;
+    args[0] = a;
+    i = fn_80133804(self, args);
+    x = fn_801336B4(self, args);
+    y = fn_801336B4(self, args);
+    {
+        int *e = (int *)(*(char **)(self + 8) + i * 8);
+        e[1] = (x >= y);
+        e[0] = 2;
+    }
+    return 0;
+}
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
