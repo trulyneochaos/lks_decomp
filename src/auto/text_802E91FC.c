@@ -29,21 +29,3 @@ void fn_802E91FC(unsigned char *self)
         *(int *)(self + 0x10) = 1;
     }
 }
-typedef struct Obj Obj;
-struct Obj {
-    char pad0[0xc];
-    int unk0;
-    char pad1[0x68];
-    void *unk7c;
-    void *unk80;
-    void *unk84;
-    void *unk88;
-    int (*vt0)();
-    int (*vt1)();
-    int (*vt2)();
-    int (*vt3)();
-    int (*vt4)();
-    int (*vt5)();
-    int (*vt6)();
-    int (*vt7)();
-};
