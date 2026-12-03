@@ -19,9 +19,8 @@ public:
     int unk_0x0;
     int unk_0x4;
     static void lock(Guard80290800 *) { fn_803A02D0(fn_80291F08() + 0x354); }
-    static void unlock(Guard80290800 *) { fn_803A03AC(fn_80291F08() + 0x354); }
     Guard80290800() { lock(this); }
-    ~Guard80290800() { unlock(this); }
+    ~Guard80290800() { fn_803A03AC(fn_80291F08() + 0x354); }
 };
 
 extern "C" void fn_80290800(char *self)
