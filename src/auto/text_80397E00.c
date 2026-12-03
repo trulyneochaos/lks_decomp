@@ -677,8 +677,10 @@ void DBPrintf(const char *fmt, ...)
 {
 }
 
+void OSExceptionVector(void);
 void fn_80399228(void)
 {
+	OSExceptionVector();
 }
 
 typedef void (*OSExceptionHandlerFn)(unsigned char, void*);
@@ -1026,10 +1028,10 @@ void fn_8039BEFC(int arg0) {
     lbl_80557D80 = arg0;
 }
 
+#pragma global_optimizer off
 void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
 {
     struct RenderModeObj rmode;
-    int format;
 
     rmode.fbWidth = fbWidth;
     rmode.efbHeight = 0x1e0;
@@ -1037,41 +1039,34 @@ void fn_8039D380(unsigned short fbWidth, unsigned short xfbHeight)
     rmode.viXOrigin = 0x28;
     rmode.viWidth = 0x280;
     rmode.viHeight = xfbHeight;
-    format = VIGetTvFormat();
-    if (format == 2) goto ntsc;
-    if ((unsigned int)format >= 2) goto higher;
-    if (format == 0) goto ntsc;
-    if (format >= 0) goto pal;
-    goto configure;
-higher:
-    if (format == 5) goto pal60;
-    goto configure;
-ntsc:
-    if (*(unsigned short *)0xCC00206C & 1) {
-        rmode.viTVmode = 2;
-        rmode.viYOrigin = 0;
-        rmode.viXFBWidth = 0;
-    } else {
-        rmode.viTVmode = 0;
+    switch (VIGetTvFormat()) {
+    case 0:
+    case 2:
+        if (*(unsigned short *)0xCC00206C & 1) {
+            rmode.viTVmode = 2;
+            rmode.viYOrigin = 0;
+            rmode.viXFBWidth = 0;
+        } else {
+            rmode.viTVmode = 0;
+            rmode.viYOrigin = 0;
+            rmode.viXFBWidth = 1;
+        }
+        break;
+    case 5:
+        rmode.viTVmode = 0x14;
         rmode.viYOrigin = 0;
         rmode.viXFBWidth = 1;
+        break;
+    case 1:
+        rmode.viTVmode = 4;
+        rmode.viYOrigin = 0x2f;
+        rmode.viXFBWidth = 1;
+        break;
     }
-    goto configure;
-pal60:
-    rmode.viTVmode = 0x14;
-    rmode.viYOrigin = 0;
-    rmode.viXFBWidth = 1;
-    goto configure;
-pal:
-    rmode.viTVmode = 4;
-    rmode.viYOrigin = 0x2f;
-    rmode.viXFBWidth = 1;
-configure:
     fn_803B1E18(&rmode);
     fn_803B24FC(0, 0, 0x280, 0x1e0);
 }
-
-#pragma optimize_for_size off
+#pragma global_optimizer reset
 unsigned short fn_8039DF6C(void)
 {
     unsigned short old = lbl_805570B0;
@@ -1079,12 +1074,13 @@ unsigned short fn_8039DF6C(void)
 
     if (old != 0xffff)
         return old;
-    switch (*(int*)0x800000CC) {
+    switch (*(int *)0x800000CC) {
     case 0:
-        enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+        enc = (*(unsigned short *)0xCC00206E & 2) >> 1;
         lbl_805570B0 = enc;
         break;
-    case -1:
+    case 1:
+    case 2:
     default:
         enc = 0;
         lbl_805570B0 = enc;
