@@ -9,7 +9,8 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(int, unsigned char);
+    virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(int, unsigned char);
     char pad[0xb4];
     unsigned char f_b8;
 };
@@ -23,7 +24,7 @@ extern "C" void fn_803889E4(Cls_803889E4 *self, int idx, unsigned char value) {
         self->f_b8 = value;
         break;
     default:
-        self->v13(idx, value);
+        self->v14(idx, value);
         break;
     }
 }
