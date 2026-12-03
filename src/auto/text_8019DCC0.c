@@ -3,6 +3,8 @@
 #pragma cplusplus on
 
 struct Node8019DCC0 {
+    virtual void v_0();
+    virtual void v_1();
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -36,7 +38,7 @@ extern "C" void fn_8019DCC0(char *self)
     node = (Node8019DCC0 *)fn_8019DC20(self + 0xba4);
     if (node != 0) {
         do {
-            node->v8(0);
+            node->v3(0);
         } while ((node = (Node8019DCC0 *)fn_8019DC20(self + 0xba4)) != 0);
     }
     fn_8019C0A8(self + 0xba4);
