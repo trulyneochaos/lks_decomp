@@ -15,3 +15,13 @@ int fn_80166BC4(const void *self)
     return *(const unsigned int *)((const char *)self + 0xbc0) == 0;
 }
 
+void fn_80166BD4(void *self, unsigned int mask, int set)
+{
+    unsigned int *flags = (unsigned int *)((char *)self + 0xbc0);
+    if (set) {
+        *flags |= mask;
+        return;
+    }
+    *flags &= ~mask;
+}
+
