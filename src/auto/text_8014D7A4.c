@@ -20,6 +20,11 @@ void fn_8014D7E8(char* self, short v)
     *(short*)(*(char**)(self + 0xe8) + 0x40) = v;
 }
 
+short fn_8014D7F4(char* self)
+{
+    return *(short*)(*(char**)(self + 0xe8) + 0x40);
+}
+
 void fn_8014D800(char *self, short v) {
     *(short *)(*(char **)(self + 0xe8) + 0x42) = v;
 }
