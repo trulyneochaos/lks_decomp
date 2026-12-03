@@ -5,6 +5,7 @@ class CItem {
 public:
     unsigned int pad[0x24];
     int unk90;
+    unsigned int pad2[0x20];
     int unk10;
 };
 typedef void (CItem::*PMF)();
