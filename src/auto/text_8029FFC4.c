@@ -7,6 +7,12 @@ void fn_8029FFC4(void)
 {
 }
 
+extern char lbl_804E0AE4[];
+void *fn_8029FFC8(void)
+{
+    return lbl_804E0AE4;
+}
+
 void fn_8029FFD4(void **p)
 {
     p[0] = 0;
