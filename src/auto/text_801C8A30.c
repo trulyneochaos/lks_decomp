@@ -187,6 +187,7 @@ public:
 };
 #pragma cplusplus reset
 
+extern unsigned char lbl_804729F8[];
 #pragma cplusplus on
 int fn_8022C9C0();
 int fn_8022AEF0();
@@ -200,7 +201,7 @@ extern "C" void fn_801C8A30(void *self, char *arg)
     if (fn_8022AEF0() == 0) {
         ((V801C8A30 *)p)->v2();
     }
-    ((V801C8A30 *)arg)->v18();
+    ((V801C8A30 *)arg)->v16();
     fn_801C2FC8(arg, (const char *)0x1102e);
     fn_8022C9C8(p, arg);
     *(unsigned char *)((char *)arg + 0xfe9) = 1;
