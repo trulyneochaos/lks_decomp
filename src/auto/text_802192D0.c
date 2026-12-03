@@ -9,3 +9,4 @@ typedef struct {
 extern const char *lbl_8055C320;
 extern const char *lbl_8055C324;
 extern const Pair lbl_804753B0;
+extern const char lbl_804753CA[];
