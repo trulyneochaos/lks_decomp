@@ -3,13 +3,10 @@
 
 #pragma cplusplus on
 class B8 { public: virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3(); };
-void *fn_800974B0(void *self);
-#pragma cplusplus reset
 void fn_80096704(void *);
 extern int lbl_80499450[];
 extern int lbl_804994E0[];
 extern int lbl_80499498[];
-#pragma cplusplus on
 void *fn_800974B0(void *self)
 {
     B8 *p;
