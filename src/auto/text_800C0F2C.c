@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern const double lbl_805595C0;
+extern const float lbl_805595C0;
 extern const float lbl_80559488;
 extern int fn_80059AB4(void);
 extern void *fn_80095E60(void);
