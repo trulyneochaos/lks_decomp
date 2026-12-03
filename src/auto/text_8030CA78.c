@@ -1,4 +1,4 @@
-// asm2
+// asm
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { float x, y, z; } Vec2_8030CA78;
