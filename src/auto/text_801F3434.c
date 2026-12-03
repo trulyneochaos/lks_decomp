@@ -4,6 +4,7 @@
 #pragma cplusplus on
 class C801F3434 {
 public:
+    virtual void vm04();
     virtual void v00();
     virtual void v04();
     virtual void v08();
