@@ -627,14 +627,6 @@ unsigned int PPCMfhid2(void)
 extern unsigned char __DVDThreadQueue[];
 void fn_803A3084(void *);
 extern int fn_803A1F1C(void);
-void PPCMthid2(register unsigned int value)
-{
-    wrHID0(value);
-}
-void PPCMtwpar(register unsigned int value)
-{
-    wrL2CR(value);
-}
 
 #pragma auto_inline off
 #pragma dont_inline on
