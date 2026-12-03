@@ -7,8 +7,37 @@ typedef struct {
     int unk_8;
 } EVFEntry;
 
+typedef struct {
+    char pad[0x20];
+    void *vtable;
+} EVFObj;
+
 extern EVFEntry lbl_804DE9C8[16];
 extern int fn_8045107C(int);
 extern int fn_804510BC(int, int, int);
 extern void OSReport(const char *, ...);
 extern char lbl_8046DE88[];
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+int fn_8018C5E8(int idx, void **obj, int *out)
+{
+    EVFEntry *e;
+    int v;
+    int r;
+
+    if (idx < 0)
+        return 0;
+    if (idx >= 0x10)
+        return 0;
+    e = &lbl_804DE9C8[idx];
+    v = fn_8045107C(e->unk_0);
+    r = (*(int (**)(void **, int))(*(char **)obj + 0x20))(obj, v);
+    v = fn_804510BC(e->unk_0, e->unk_4, r);
+    if (out != 0)
+        *out = r;
+    OSReport(lbl_8046DE88 + 0x58, v);
+    return r;
+}
+#pragma optimize_for_size reset
+#pragma use_lmw_stmw reset
