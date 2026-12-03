@@ -25,6 +25,7 @@ typedef struct {
     int prec;
 } fmt_t;
 #define widthy width
+
 extern char lbl_804C7E90[];
 extern char wstringBase0_80557228;
 #include <stddef.h>
@@ -62,7 +63,8 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         fmt = parse_format_803CA7F4((char *)q, arg, &f);
         if (fmt == 0)
             return -1;
-        switch (f.conv) {
+        c = f.conv;
+        switch (c) {
         case 'd':
         case 'i':
             switch (f.len) {
@@ -136,7 +138,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             {
                 double d;
                 d = *(double *)__va_arg(arg, 3);
-                if (f.conv == 'g' || f.conv == 'G')
+                if (c == 'g' || c == 'G')
                     str = (char *)float2str(d, buf + 0x10, buf + 0x10);
                 else
                     str = (char *)double2hex(d, buf + 0x10, buf + 0x10);
@@ -224,10 +226,9 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             break;
         }
         if (f.left != 0) {
-            unsigned char pad = ' ';
+            padc = ' ';
             if (f.left == 2)
-                pad = '0';
-            padc = pad;
+                padc = '0';
             if (*str == '+' || *str == '-' || *str == ' ') {
                 if (padc == '0') {
                     if (write(p, str, 1) == 0)
