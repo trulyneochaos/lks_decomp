@@ -46,7 +46,7 @@ class CPackFile : public CPackFileBase
 
 		// Only declared here: the definition is the extern "C" free function
 		// GetPackageType__9CPackFileFPc below, the symbol the ROM actually has.
-		int GetPackageType(char* FilePointer);
+		int GetPackageType(char* FilePointer) { return GetPackageType__9CPackFileFPc(this, FilePointer); }
 		char* LoadPackage(char* name, void* info, unsigned int max);
 		char* GetFileType();
 		int GetFileFromPack(const char* name, void* info);
