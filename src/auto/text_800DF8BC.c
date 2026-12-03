@@ -15,19 +15,23 @@ typedef struct {
     float f10;
 } S800DF8BC;
 
-void fn_800DF8BC(float *self, int a, int b, int c, float f1, float f2, float f3, float f4)
-{
-    float *p = self;
+const float lbl_80559D5C = 100.0f;
+const float lbl_80559BE4 = 0.5f;
+const float lbl_80559BAC = 1.0f;
+const float lbl_80559BA8 = 0.0f;
+const double lbl_80559CB8 = 4503599627370496.0;
 
-    p[0] = f1 / 100.0f;
-    p[1] = f2 * 0.5f;
-    p[2] = f3;
-    p[3] = f4;
-    p[4] = 0.0f;
-    p[5] = (float)a;
-    p[6] = (float)b;
-    p[7] = (float)c;
-    p[8] = 0.0f;
-    p[9] = 1.0f;
-    p[10] = 1.0f;
+void fn_800DF8BC(S800DF8BC *self, int a, int b, int c, float f1, float f2, float f3, float f4)
+{
+    self->f0 = f1 / 100.0f;
+    self->f1 = f2 * 0.5f;
+    self->f2 = f3;
+    self->f3 = f4;
+    self->f4 = 0.0f;
+    self->f5 = (float)a;
+    self->f6 = (float)b;
+    self->f7 = (float)c;
+    self->f8 = 0.0f;
+    self->f9 = 1.0f;
+    self->f10 = 1.0f;
 }
