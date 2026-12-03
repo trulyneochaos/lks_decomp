@@ -1,5 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
 typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
 extern unsigned char lbl_805477D0[];
 extern const char lbl_804CB708[];
@@ -1130,9 +1131,14 @@ int fn_803DCC24(void)
 #pragma pop
 void fn_803DCC54(void)
 {
-    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
-        ((double (*)(void))gDBCommTable.unk_0x4)();
-        (void)TRK_Use_BBA;
+    unsigned char f = TRK_Use_BBA;
+    unsigned int p;
+    if (f == 0) {
+        p = (unsigned int)gDBCommTable.unk_0x4;
+        if (p != 0) {
+            ((double (*)(void))p)();
+            (void)TRK_Use_BBA;
+        }
     }
 }
 #pragma optimize_for_size reset
@@ -6552,16 +6558,15 @@ extern const char lbl_804CBBB8[], lbl_804CBBF0[];
 void fn_80402F60(unsigned int id, int on)
 {
     unsigned char *base = lbl_80547918;
-    unsigned char *e = 0;
-    unsigned char i = 0;
-    while (i < 16) {
-        unsigned char *p = base + i * 0x34;
-        if (p[0] != 0 && p[0x10] != 0 && (id == *(unsigned short *)(p + 0x14) || id == *(unsigned short *)(p + 0x16)))
+    E402F60 *e = 0;
+    unsigned int i;
+    for (i = 0; i < 16; i++) {
+        unsigned char *p = base + (unsigned char)i * 0x34;
+        if (p[0] && p[0x10] && (id == *(unsigned short *)(p + 0x14) || id == *(unsigned short *)(p + 0x16)))
             break;
-        i++;
     }
-    if (i != 16)
-        e = base + i * 0x34 + 0x10;
+    if ((unsigned char)i != 16)
+        e = (E402F60 *)(base + (unsigned char)i * 0x34 + 0x10);
     if (e == 0) {
         if (lbl_80547918[0x401] >= 2)
             ((void (*)(int, const char *, unsigned int))fn_803EAFAC)(0x1e0001, lbl_804CBBB8, id);
@@ -6569,9 +6574,9 @@ void fn_80402F60(unsigned int id, int on)
         if (lbl_80547918[0x401] >= 4)
             ((void (*)(int, const char *, unsigned int, int))fn_803EAFC4)(0x1e0003, lbl_804CBBF0, id, on);
         if (on)
-            e[1] |= 0x20;
+            e->f = 1;
         else
-            e[1] &= 0xdf;
+            e->f = 0;
     }
 }
 
