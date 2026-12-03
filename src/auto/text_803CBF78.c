@@ -90,27 +90,30 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         switch (format.conv) {
         case 'd':
         case 'i':
-            if (format.len == 3)
+            len = format.len;
+            if (len == 3)
                 long_num = *(int *)__va_arg(arg, 1);
-            else if (format.len == 4)
-                long_long_num = *(long long *)__va_arg(arg, 2);
-            else if (format.len == 6)
-                long_long_num = *(long long *)__va_arg(arg, 2);
-            else if (format.len == 7)
+            else if (len == 4) {
+                lo = *(int *)__va_arg(arg, 2);
+                hi = *(int *)((char *)__va_arg(arg, 0) + 4);
+            } else if (len == 6) {
+                lo = *(int *)__va_arg(arg, 2);
+                hi = *(int *)((char *)__va_arg(arg, 0) + 4);
+            } else if (len == 7)
                 long_num = *(int *)__va_arg(arg, 1);
-            else if (format.len == 8)
+            else if (len == 8)
                 long_num = *(int *)__va_arg(arg, 1);
             else
                 long_num = *(int *)__va_arg(arg, 1);
 
-            if (format.len == 2)
+            if (len == 2)
                 long_num = (short)long_num;
 
-            if (format.len == 1)
+            if (len == 1)
                 long_num = (signed char)long_num;
 
-            if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format)))
+            if (len == 4 || len == 6) {
+                if (!(buff_ptr = longlong2str_803CB018(((long long)hi << 32) | (unsigned int)lo, buff + 512, format)))
                     goto conversion_error;
             } else {
                 if (!(buff_ptr = long2str(long_num, buff + 512, format)))
