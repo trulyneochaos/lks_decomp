@@ -26,6 +26,6 @@ extern "C" void fn_801073A8(void **self, void *heap)
     }
     *self = array;
     for (unsigned int i = 0; i < 9; i++) {
-        fn_80109454((char *)array + i * 0x320);
+        fn_80109454((char *)self[0] + i * 0x320);
     }
 }
