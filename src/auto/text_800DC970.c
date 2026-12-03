@@ -10,7 +10,7 @@ extern unsigned int strlen(const char *);
 extern char *strcpy(char *, const char *);
 extern void OSReport(const char *, ...);
 extern char lbl_80464944[];
-extern const float lbl_804D846C;
+extern char lbl_804D846C[];
 void *fn_800DC970(char *name, char *src)
 {
     char buf[0x54];
