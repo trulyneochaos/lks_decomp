@@ -18,3 +18,4 @@ void fn_8008FBA8(char *, void *);
 void *memcpy(void *, const void *, unsigned long);
 void fn_802C60BC(void);
 void fn_802C61C4(void);
+void *__end__catch(void *);
