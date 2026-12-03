@@ -7,7 +7,10 @@ typedef struct {
     unsigned char left;
     unsigned char width_set;
     unsigned char prec_set;
+    unsigned char pad0;
+    unsigned char pad1;
     unsigned char len;
+    short pad2;
     int width;
     int prec;
 } fmt_t;
@@ -44,24 +47,24 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         *f = lf;
         return q + 1;
     }
-    found = 1;
     do {
+        found = 1;
         switch (c) {
         case ' ':
-            lf.left = 0;
-            break;
-        case '#':
             lf.width_set = 1;
             break;
+        case '#':
+            lf.left = 0;
+            break;
         case '+':
-            if (lf.width_set != 1)
+            if (lf.width_set == 1)
                 lf.width_set = 2;
             break;
         case '-':
-            lf.left = 1;
+            lf.width_set = 0;
             break;
         case '0':
-            if (lf.left != 0)
+            if (lf.width_set != 0)
                 lf.width_set = 2;
             break;
         default:
@@ -80,7 +83,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         }
         c = *++q;
     } else {
-        while (c >= 0 && c < 0x100 && (((ct_t *)(lbl_804C82E8 + 0x38))->ctype[c] & 8) != 0) {
+        while (c >= 0 && c < 0x100 && (((glob_t *)lbl_804C82E8)->ct->ctype[c] & 8) != 0) {
             lf.width = lf.width * 10 + c - '0';
             c = *++q;
         }
@@ -101,7 +104,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             }
             c = *++q;
         } else {
-            while (c >= 0 && c < 0x100 && (((ct_t *)(lbl_804C82E8 + 0x38))->ctype[c] & 8) != 0) {
+            while (c >= 0 && c < 0x100 && (((glob_t *)lbl_804C82E8)->ct->ctype[c] & 8) != 0) {
                 lf.prec = lf.prec * 10 + c - '0';
                 c = *++q;
             }
@@ -113,15 +116,15 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         lf.len = 2;
         c = q[1];
         if (c == 'h') {
-            lf.len = 1;
+            lf.len = 3;
             q++;
         }
         break;
     case 'l':
-        lf.len = 3;
+        lf.len = 4;
         c = q[1];
         if (c == 'l') {
-            lf.len = 4;
+            lf.len = 5;
             q++;
         }
         break;
@@ -132,10 +135,10 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         lf.len = 6;
         break;
     case 'z':
-        lf.len = 8;
+        lf.len = 7;
         break;
     case 't':
-        lf.len = 7;
+        lf.len = 8;
         break;
     default:
         found = 0;
@@ -153,10 +156,8 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             lf.prec = 1;
             break;
         }
-        if (lf.width_set != 2) {
-            lf.width_set = 1;
+        if (lf.width_set == 2)
             break;
-        }
         lf.len = 0xff;
         break;
     case 'E':
