@@ -3,11 +3,11 @@
 #pragma cplusplus on
 class IBase800F4780 {
 public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void v0(char *, int);
+    virtual void v1(char *, int);
+    virtual void v2(char *, int);
+    virtual void v3(char *, int);
+    virtual void v4(char *, int);
     virtual void v5(char *, int);
 };
 class Obj800F4780 {
