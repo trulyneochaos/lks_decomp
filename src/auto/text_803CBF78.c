@@ -42,6 +42,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     int long_num;
     long long long_long_num;
     char buff[512];
+    /* keep buff after format: buff at r1+0x80 */
     char *buff_ptr;
     char *string_end;
     const char *empty_str = stringBase0_80494708 + 0x2a;
