@@ -1764,6 +1764,7 @@ unsigned int OSGetTick(void)
 {
     return __mftb();
 }
+#pragma inline __mftb
 long long fn_803A338C(long long time)
 {
     int enabled = OSDisableInterrupts();
