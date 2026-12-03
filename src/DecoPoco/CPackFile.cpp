@@ -1,4 +1,5 @@
 #pragma cplusplus on
+static int g_testProbeCpp;
 #include "DecoPoco\CPackFile.hpp"
 
 CPackFile::CPackFile() : CPackFileBase()
@@ -13,6 +14,14 @@ CPackFile::CPackFile(char* FilePointer) : CPackFileBase()
 {
 	Padding1 = 0;
 	GetPackageType(FilePointer);
+}
+
+#pragma inline_depth 0
+CPackFile* CPackFile::CPackFile_2(char* FilePointer)
+{
+    Padding1 = 0;
+    GetPackageType(FilePointer);
+    return this;
 }
 
 void CPackFile::SetPackPadding()
