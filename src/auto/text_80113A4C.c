@@ -48,7 +48,18 @@ public:
     virtual void vA8();
     virtual void vAC();
     virtual void vB0();
-    virtual int vB4(void* a, int b);
+    virtual int vB4(char* a, int b);
 };
 
 extern "C" void fn_80090B8C(void* a, int b, int c, void* d);
+
+extern "C" int fn_80113A4C(Obj_80113A4C* self, int a, int b, int c)
+{
+    if (self->v34() != 0) {
+        int r = self->vB4((char*)self + 0x18, c);
+        if (r != 0)
+            fn_80090B8C((char*)self + 0x18, a, b, (char*)self + 0x8);
+        return r;
+    }
+    return 0;
+}
