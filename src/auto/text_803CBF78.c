@@ -39,9 +39,6 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define float2str float2str_803CB7A8
 #define double2hex double2hex_803CB2B8
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
-#pragma peephole off
-#pragma global_optimizer off
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
     int num_chars, chars_written, field_width;
@@ -59,7 +56,6 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     char fill_char = space;
     char percent = '%';
     char *str_base = stringBase0_80494708;
-    const char *convtbl = (const char *)lbl_804C855C;
 
     format_ptr = format_str;
     chars_written = 0;
