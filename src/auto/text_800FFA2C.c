@@ -10,3 +10,4 @@ extern int fn_80105158(char *actor);
 extern int fn_8010153C(char *actor, Point3 *out, int);
 extern float fn_80056880(Point3 *a, const Point3 *b);
 extern float lbl_805557E0;
+#pragma cplusplus on
