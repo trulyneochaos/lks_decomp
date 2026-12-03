@@ -41,6 +41,9 @@ class CPackFile : public CPackFileBase
 		void CPackFil1e(const char* filePointer);
 		void DeletePackFile(){};
 		void SetPackPadding();
+		// __GetPackageType is the short spelling of the two GetPackageType_* symbols the
+		// unit registers (GetPackageType__9CPackFileFPc), so the source defines them through it.
+		int __GetPackageType(char* FilePointer) { return GetPackageType(FilePointer); }
 		int GetPackageType(char* FilePointer);
 		char* LoadPackage();
 		char* GetFileType();
