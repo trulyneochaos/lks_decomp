@@ -7,7 +7,6 @@ extern void OSReport(const char *fmt, ...);
 extern char lbl_8046D713;
 extern int lbl_80555C20;
 #pragma use_lmw_stmw on
-int sprintf(char *buf, const char *fmt, ...);
 int fn_801808D0(char *self) {
     char buf[0x118];
     int n;
