@@ -7,6 +7,8 @@ extern void fn_800E8FB0(void *p, int x, float f);
 extern void fn_800E92FC(int a, void *b, int c);
 extern int lbl_80557568;
 extern float lbl_80554F98;
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_8026FECC(int param_1, int param_2)
 {
     int *piVar2;
