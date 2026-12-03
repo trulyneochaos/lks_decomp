@@ -4,3 +4,9 @@
 typedef struct {
     int words[12];
 } WordBlock;
+
+void fn_80115D24(unsigned char* self, const WordBlock* src)
+{
+    *(int*)(self + 0x864) = 1;
+    *(WordBlock*)(self + 0x888) = *src;
+}
