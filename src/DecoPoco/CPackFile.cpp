@@ -18,8 +18,16 @@ CPackFile::CPackFile(char* FilePointer)
 }
 
 #pragma inline_depth 0
+CPackFile* CPackFile::CPackFile_1(char* FilePointer)
+{
+    PackageType = 0;
+    GetPackageType(FilePointer);
+    return this;
+}
+
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
+    PackInfo = CPackInfo();
     GetPackageType(FilePointer);
     return this;
 }
@@ -48,7 +56,7 @@ int CPackFile::GetPackageType(char* FilePointer)
     if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
         FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
         PackageType = 1;
-        return fn_800A23E4(&PackInfo, FilePointer);
+        return fn_800A23E4((char*)this + 8, FilePointer);
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
