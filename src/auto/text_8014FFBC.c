@@ -18,7 +18,7 @@ extern "C" void *lbl_80557800;
 extern "C" int fn_8014FFBC(S8014FFBC *self, int a)
 {
     int r;
-    void *o;
+    int *o;
     int g;
 
     fn_80150294(self);
@@ -28,9 +28,9 @@ extern "C" int fn_8014FFBC(S8014FFBC *self, int a)
     if (r != 0)
         return r;
     g = (int)lbl_80557800;
-    o = fn_8014E8E0((void *)g, self->o->v10());
+    o = (int *)fn_8014E8E0((void *)g, self->o->v10());
     if (o != 0)
-        o = (void *)fn_8014D68C(o, 0);
+        o = (int *)fn_8014D68C(o, 0);
     if (fn_802302B8(o) != 0)
         return 0;
     if ((self->flags & 2) == 2)
