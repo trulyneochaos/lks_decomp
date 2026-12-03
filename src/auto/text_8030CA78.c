@@ -93,34 +93,30 @@ typedef float __vec2 __attribute__((vector_size(8)));
 typedef __vec2 PSCa78;
 typedef struct { __vec2 v; } UV2_8030CA78;
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    double vv = *(const double*)v;
-    double sc = *(const double*)&s;
-    double r = vv * sc;
-    double a = r + r;
-    *(volatile double*)&m->m[0][0] = a;
-    *(volatile double*)&m->m[1][0] = a;
+    __vec2 x = v->x;
+    __vec2 r = x * s;
+    __vec2 z = 0.0f;
+    *(volatile __vec2*)&m->m[0][0] = r;
+    *(volatile __vec2*)&m->m[1][0] = r;
 }
 
 typedef float PS8_8030CA78 __attribute__((vector_size(8)));
 typedef struct { float x, y; } PSMtxScaleVec;
 typedef struct { float x, y; } PSMtxScalePair;
 
+#pragma push
+#pragma vector on
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
     __vec2 vv = *(const __vec2*)v;
-    __vec2 a = vv * *(const __vec2*)&sx;
-    __vec2 b = vv * *(const __vec2*)&sy;
+    __vec2 s = *(const __vec2*)&sx;
+    __vec2 a = vv * s;
+    __vec2 b = vv * s;
     *(volatile __vec2*)&m->m[0][0] = a;
     *(volatile __vec2*)&m->m[1][0] = b;
     *(volatile __vec2*)&m->m[2][0] = *(volatile __vec2*)&lbl_8055E3F0;
     m->m[2][2] = sz;
 }
-#pragma push
-#pragma fp_contract on
-#pragma pool_data off
-#pragma ppc_unroll_limit 0
-#pragma scheduling on
-#pragma strict_float off
-#pragma vector on
+#pragma pop
 void fn_8030CA78c(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     m->m[0][0] = v->y * s;
     m->m[0][1] = v->x * s;
