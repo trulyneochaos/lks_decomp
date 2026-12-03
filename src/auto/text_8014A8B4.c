@@ -7,13 +7,10 @@ struct CLifeSimObject {
     unsigned short pad[10];
     virtual void dummy();
 };
-extern "C" {
 #pragma cplusplus off
+
 extern void *fn_800733DC(int, void *);
 extern int OSReport(const char *, ...);
 extern void *lbl_8049F968;
 extern void *lbl_804A1158;
 extern void *lbl_805577E0;
-#pragma cplusplus on
-}
-#pragma cplusplus off
