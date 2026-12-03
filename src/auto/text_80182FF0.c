@@ -1,15 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
-    char pad0[0x8];
-    int f8;
-    int fc;
-    int f10;
-    char pad14[0x10];
-    unsigned char f24;
-    char pad25[0xf];
-    int f34;
-    unsigned char f38;
+    char pad0[0xc];
+    char pad8[0x10];
+    int f18;
+    int f1c;
+    int f20;
+    char pad24[0x4];
+    unsigned char f28;
+    char pad29[0xf];
+    int f38;
+    unsigned char f3c;
 } Work;
 
 extern void fn_8007A01C(Work *w);
@@ -32,14 +33,14 @@ int fn_80182FF0(void *a, void *b, int c, int d, void *e, int f, int g)
     }
     fn_8007A01C(&w);
     fn_8007BBF0(&w, e, f);
-    w.f38 = 4;
-    w.f34 = 2;
-    w.f24 = 1;
-    w.f8 = c;
-    w.fc = d;
-    w.f10 = (int)b;
+    w.f3c = 4;
+    w.f38 = 2;
+    w.f28 = 1;
+    w.f18 = c;
+    w.f1c = d;
+    w.f20 = (int)b;
     fn_8007D9F4(a, &w, 0);
-    fn_8007B840(a, (int)b, w.f34);
+    fn_8007B840(a, (int)b, w.f38);
     dtor_8004CC60(&w, -1);
     return 1;
 }
