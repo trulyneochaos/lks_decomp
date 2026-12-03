@@ -26,6 +26,13 @@ void fn_800FC6C8(float *dst, const float *src)
     dst[7] = src[2];
 }
 
+void fn_800FC6E4(float *dst, const float *src)
+{
+    dst[8] = src[0];
+    dst[9] = src[1];
+    dst[10] = src[2];
+}
+
 void fn_800FC700(Unk800FC700* a, const float* b) {
     a->unk_2C = b[0];
     a->unk_30 = b[1];
