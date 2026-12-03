@@ -11,3 +11,16 @@ void fn_802D91B4(void)
 {
     lbl_80557BD0 = 0;
 }
+
+void fn_802D91C0(unsigned char *self)
+{
+    int i;
+    unsigned char *entry = self;
+    for (i = 0; i < 128; i++) {
+        entry[8] = 0;
+        entry[9] = 0;
+        entry += 0xcc;
+    }
+    self[0x6604] = 3;
+}
+
