@@ -13,8 +13,10 @@ void *dtor_8004B708(char *p, int f)
 {
     if (p != 0) {
         if (p + 0x70 != 0) {
-            fn_803C552C(p + 0xfc, dtor_8004B794, 4, 1);
-            dtor_801B6E84(p + 0x70, 0);
+            if (p + 0x70 != 0) {
+                fn_803C552C(p + 0xfc, dtor_8004B794, 4, 1);
+                dtor_801B6E84(p + 0x70, 0);
+            }
         }
         if (p != 0) dtor_8004B6C8(p, 0);
         if (f > 0) __dl__FPv(p);
