@@ -1,6 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Node80126924 {
+    void **vtable;
+    struct Node80126924 *next;
+} Node80126924;
+
 int fn_80126924(int *self, int arg)
 {
     int **node;
@@ -23,8 +28,3 @@ int fn_80126924(int *self, int arg)
     self[1] = 0;
     return count;
 }
-
-typedef struct Node80126924 {
-    void **vtable;
-    struct Node80126924 *next;
-} Node80126924;
