@@ -3,7 +3,7 @@
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-typedef struct { volatile int level; } IntLock;
+typedef struct { int level; } IntLock;
 static inline void LockInit(IntLock *l) { l->level = OSDisableInterrupts(); }
 static inline void LockDone(IntLock *l) { OSRestoreInterrupts(l->level); }
 extern char lbl_80557AC0;
