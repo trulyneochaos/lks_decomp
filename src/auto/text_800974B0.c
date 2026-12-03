@@ -16,8 +16,8 @@ extern "C" int lbl_80499498[];
 extern "C" void *fn_800974B0(void *self)
 {
     B8 *p;
-    p = (B8 *)((char *)self + 0x48);
     fn_80096704(self);
+    p = (B8 *)((char *)self + 0x48);
     *(int **)self = lbl_80499450;
     fn_80096704(p);
     *(int **)p = lbl_804994E0;
