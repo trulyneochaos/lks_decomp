@@ -19,6 +19,9 @@ typedef struct {
     void *unk1C;
 } S_jmp_buf;
 
+#define TRY_START        { int __try_ = 1; if (setjmp(&__env_) == 0) {
+#define TRY_END          } __try_ = 0; }
+
 extern void *fn_80052AA4(int *);
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *fn_803C5274(void *mem, void *ctor, void *dtor, int size, int count);
