@@ -9662,6 +9662,11 @@ void fn_80434878(void) {
     fn_8043C6CC();
 }
 
+extern void* fn_8043C6E8(void* self, void* id);
+void fn_8043489C(void* arg0) {
+    fn_8043C6E8((void*)fn_80434D60(), arg0);
+}
+
 void fn_8043C8CC(void);
 void fn_804348D0(void) {
     fn_80434D60();
