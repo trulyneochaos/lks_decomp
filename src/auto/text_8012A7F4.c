@@ -1,22 +1,20 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma cplusplus on
 
-typedef struct Obj12A7F4 Obj12A7F4;
-
-struct Obj12A7F4Vtbl {
-    void *pad[4];
-    int (*v4)(Obj12A7F4 *);
-    void *pad2[8];
-    int (*v13)(Obj12A7F4 *);
+class Obj12A7F4 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual int v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual int v13();
+    char pad[0x50 - 0x38];
+    int unk50;
 };
 
-struct Obj12A7F4 {
-    struct Obj12A7F4Vtbl *vtbl;
-};
-
-void fn_8012A7F4(Obj12A7F4 *self, float *out)
+extern "C" void fn_8012A7F4(Obj12A7F4 *self, float *out)
 {
-    if (self->vtbl->v4(self) != 0 && self->vtbl->v13(self) != 0 && *(int *)((char *)self + 0x50) != 0) {
+    if (self->v4() != 0 && self->v13() != 0 && self->unk50 != 0) {
         out[0] = *(float *)((char *)self + 0x60);
         out[1] = *(float *)((char *)self + 0x70);
         out[2] = *(float *)((char *)self + 0x80);
