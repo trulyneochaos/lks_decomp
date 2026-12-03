@@ -26,3 +26,4 @@ int fn_8013C774(Self *self, int a, unsigned n)
     return 0;
 }
 #pragma cplusplus on
+#pragma optimize_for_size on
