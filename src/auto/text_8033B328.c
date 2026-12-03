@@ -13,11 +13,11 @@ void fn_8033B328(int *self, int flag)
     int p;
 
     if (self[0] == 0) {
-        fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94, 0.0f);
+        fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
     }
     p = self[0];
     if (p == 0) {
-        fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94, 0.0f);
+        fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
     }
     if (flag == 0) {
         fn_8039A55C((void *)p);
