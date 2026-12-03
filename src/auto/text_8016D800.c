@@ -4,6 +4,14 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
+class Obj;
+
+class Vt {
+public:
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void fn(char*, Obj*);
+};
+
 class Obj {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -167,9 +175,9 @@ extern "C" void fn_8016D800(char* self) {
     for (i = 0; i < 0x24; i++) {
         Obj* o = (*(Obj***)(self + 0x30))[i];
         if (o) {
-            if (o->s74()) {
-                if (fn_8016E620(self, o->field_c)) fn_8016D554();
-                (*(Obj***)(self + 0x30))[i]->s79(self);
+            if (o->s72()) {
+                if (fn_8016E620(self, (*(Obj***)(self + 0x30))[i]->field_c)) fn_8016D554();
+                (*(Obj***)(self + 0x30))[i]->s77(self);
                 (*(Obj***)(self + 0x20))[5]->s5(self, (*(Obj***)(self + 0x30))[i]);
                 (*(Obj***)(self + 0x30))[i] = 0;
             }
