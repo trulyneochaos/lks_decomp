@@ -3,16 +3,13 @@
 typedef struct {
     unsigned char left;
     unsigned char sign;
-    unsigned char unk2;
-    unsigned char width_set;
-    unsigned char unk4;
-    unsigned char conv;
-    unsigned char unk6;
     unsigned char prec_set;
+    unsigned char width_set;
+    unsigned char len;
+    unsigned char conv;
+    short pad;
     int width;
     int prec;
-    int widthy;
-    int unkc;
 } fmt_t;
 extern unsigned long long __mod2u(unsigned long long, unsigned long long);
 extern unsigned long long __div2u(unsigned long long, unsigned long long);
@@ -76,21 +73,25 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        *--p = (++digits, '0');
+        *--p = '0';
+        ++digits;
     }
 
     if (fmt.left == 2) {
         fmt.prec = fmt.width;
 
-        if (minus || fmt.sign != 0)
+        if (minus || fmt.sign != 0) {
             --fmt.prec;
+        }
 
-        if (base == 16 && fmt.width_set)
+        if (base == 16 && fmt.width_set) {
             fmt.prec -= 2;
+        }
     }
 
-    if (pBuf - p + fmt.prec > 0x1fd)
-        return (0);
+    if (pBuf - p + fmt.prec > 0x1fd) {
+        return 0;
+    }
 
     while (digits < fmt.prec) {
         *--p = '0';
