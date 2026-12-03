@@ -54,6 +54,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     const char space = ' ';
     char fill_char = space;
     char percent = '%';
+    int conv;
 
     format_ptr = format_str;
     chars_written = 0;
