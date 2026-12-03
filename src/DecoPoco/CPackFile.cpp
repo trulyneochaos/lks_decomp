@@ -90,6 +90,14 @@ int GetFileFromPack__9CPackFileFPCcPv(CPackFile* self, const char* name, void* i
 #pragma inline_depth reset
 	
 
+CPackFile::CPackFile(char* FilePointer)
+{
+    *(void **)this = lbl_80497C20;
+    PackageType = 0;
+    PackInfo = CPackInfo();
+    GetPackageType(FilePointer);
+}
+
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
     CPackFile* self = this;
