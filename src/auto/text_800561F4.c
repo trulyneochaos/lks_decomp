@@ -22,7 +22,7 @@ public:
     virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59();
     virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
     virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67();
-    virtual void s68(); virtual void s69(); virtual void s70(); virtual void s71();
+    virtual void s68(); virtual int s69(); virtual void s70(); virtual void s71();
     virtual void s72(); virtual void *s73(); virtual void s74(); virtual void s75();
     virtual void s76(); virtual void s77(); virtual void s78(); virtual void s79();
     virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83();
@@ -43,3 +43,19 @@ public:
     virtual void s140(); virtual void s141(); virtual void s142(); virtual void s143();
     virtual void s144(); virtual void s145(); virtual void s146();
 };
+
+extern "C" void fn_800561F4(char *self)
+{
+    unsigned i;
+    for (i = 0; i < *(unsigned short *)(self + 0x3a14); i++) {
+        Unit *u = *(Unit **)(self + i * 4 + 0x3a18);
+        if (*(char *)((char *)u + 0x4c8) != 0) {
+            if (u->s45()) {
+                char *p = (char *)u->s73();
+                if (p != 0) {
+                    p[1] = 1;
+                }
+            }
+        }
+    }
+}
