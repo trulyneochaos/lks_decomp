@@ -4,8 +4,7 @@ typedef struct Node Node;
 struct Node {
     void *vtable;
     Node *next;
-    unsigned short index;
-    unsigned short pad;
+    int index;
 };
 
 typedef struct Entry {
