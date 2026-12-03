@@ -1,4 +1,3 @@
-#pragma cplusplus on
 #include "DecoPoco\CPackInfo.hpp"
 #include <string.h>
 CPackInfo::CPackInfo()
