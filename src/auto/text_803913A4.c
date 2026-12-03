@@ -3,7 +3,7 @@
 
 extern void *fn_800733DC(unsigned long, void *);
 extern void *lbl_80557CF8;
-extern int lbl_804978C8;
+extern int lbl_804978C8[];
 void fn_803913A4(void *arg)
 {
     int *p = fn_800733DC(0x8c, arg);
