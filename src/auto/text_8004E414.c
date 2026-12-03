@@ -13,7 +13,7 @@ int fn_8004E370(void *p, int i);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-int fn_8004E414(void *self)
+int fn_8004E414(Obj414 *self)
 {
     int i;
     int ok;
@@ -27,10 +27,10 @@ int fn_8004E414(void *self)
     }
     ok = 1;
 done:
-    if (ok && ((int (*)(void *))(*(int **)(*(int *)self + 0x110)))(self) != 0) {
-        int *p = *(int **)((char *)self + 0x28c);
+    if (ok && self->v110(self) != 0) {
+        Obj414 *p = self->p28c;
         if (p != 0) {
-            return ((int (*)(int *))(*(int **)(*(int *)p + 0x1c)))(p);
+            return p->v1c(p);
         }
         return 0;
     }
