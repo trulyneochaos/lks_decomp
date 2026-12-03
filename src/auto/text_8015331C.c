@@ -27,6 +27,7 @@ public:
     virtual void a21();
     virtual void a22();
     virtual void a23();
+    virtual void a24();
     virtual void setPos(float *p);
 };
 #pragma cplusplus reset
