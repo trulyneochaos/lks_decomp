@@ -10080,4 +10080,3 @@ char* fn_803E5360(void)
 {
     return s_homeDir_8050FEC0;
 }
-typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
