@@ -48,7 +48,7 @@ int CPackFile::GetPackageType(char* FilePointer)
     if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
         FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
         PackageType = 1;
-        return fn_800A23E4(&Padding1, FilePointer);
+        return fn_800A23E4(&PackInfo, FilePointer);
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
@@ -67,7 +67,7 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
     unsigned int nameLen;
     CPackInfo::PackHeaderAccess header;
     if (PackageType == 1) {
-        return (char*)fn_800A2474(&Padding1);
+        return (char*)fn_800A2474(&PackInfo);
     }
     if (PackageType != 2) {
         return 0;
