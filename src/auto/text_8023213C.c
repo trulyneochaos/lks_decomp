@@ -15,7 +15,7 @@ extern "C" int fn_8023213C(void *arg)
 
     if (lbl_80557A38 != 0)
         return 1;
-    p = (void *)fn_800733DC(0x3e68, arg);
+    p = fn_800733DC(0x3e68, arg);
     if (p) {
         try {
         } catch (...) {
