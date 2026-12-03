@@ -17,15 +17,8 @@ CPackFile::~CPackFile()
 
 CPackFile::CPackFile(char* FilePointer)
 {
-	GetPackageType(FilePointer);
-}
-
-#pragma inline_depth 0
-CPackFile* CPackFile::CPackFile_1(char* FilePointer)
-{
     PackageType = 0;
     GetPackageType(FilePointer);
-    return this;
 }
 
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
@@ -65,7 +58,7 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        SetPackFile__9CPackInfoFPc(&PackInfo, FilePointer, 0);
+        SetPackFile__9CPackInfoFPc((CPackInfo*)((char*)this + 0xc), FilePointer, 0);
         PackageType = 2;
         return 1;
     }
