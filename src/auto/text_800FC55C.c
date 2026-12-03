@@ -16,7 +16,7 @@ typedef struct {
     Vec e;        /* 0x30 */
     Vec f;        /* 0x3c */
     u8  pad48[8]; /* 0x48 */
-    u8  flag;     /* 0x50 */
+    char flag;    /* 0x50 */
     u8  pad51[3];
     u8  pad54[4];
     Vec g;        /* 0x58 */
@@ -33,12 +33,12 @@ int fn_800FC55C(int self, int a, int b, Struct *p)
     if (id == -1) {
         return 0;
     }
-    if (!fn_800A3234(id, a, b, (int)p, (int)&p->b, (int)&p->g)) {
+    if (!fn_800A3234(id, a, b, &p->a, &p->b, &p->g)) {
         return 0;
     }
     p->d = p->a;
-    p->c = p->b;
     p->f = p->b;
+    p->c = p->b;
     p->flag = 1;
     p->j = p->a;
     p->i = p->b;
