@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    unsigned char unk0;
     unsigned char b8;
     short h_a;
-    char pad[0x14];
 } Args;
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 typedef struct {
     char pad0[0x1684];
@@ -31,27 +31,27 @@ void *__end__catch(void *);
 #pragma cplusplus on
 void fn_802C63EC(void *param_1)
 {
-    char *iVar1;
+    Game *iVar1;
     void *dest;
     Args args;
 
-    iVar1 = (char *)fn_80059AB4();
+    iVar1 = (Game *)fn_80059AB4();
     args.b8 = 0;
     args.h_a = *(short *)((int)param_1 + 0x40);
-    fn_80090110(iVar1 + 0x1684, &fn_802C60BC, &args);
-    if (args.b8 == 0 && param_1 != 0 && *(char *)(iVar1 + 0x16b8) != 0) {
-        dest = (void *)fn_800733DC(0x100, iVar1 + 0x1694);
+    fn_80090110((char *)iVar1 + 0x1684, &fn_802C60BC, &args);
+    if (args.b8 == 0 && param_1 != 0 && *(char *)((char *)iVar1 + 0x16b8) != 0) {
+        dest = (void *)fn_800733DC(0x100, (char *)iVar1 + 0x1694);
         if (dest != 0) {
             try {
                 fn_802C61C4();
             } catch (...) {
-                fn_8007347C(dest, iVar1 + 0x1694);
+                fn_8007347C(dest, (char *)iVar1 + 0x1694);
                 fn_803C7660(0, 0, 0);
             }
         }
         if (dest != 0) {
             memcpy(dest, param_1, 0x100);
-            fn_8008FBA8(iVar1 + 0x1684, dest);
+            fn_8008FBA8((char *)iVar1 + 0x1684, dest);
         }
     }
 }
