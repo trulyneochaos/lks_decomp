@@ -93,11 +93,11 @@ int GetFileFromPack__9CPackFileFPCcPv(CPackFile* self, const char* name, void* i
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
     PackPadding = 0;
-    GetPackageType__9CPackFileFPc(this, FilePointer);
+    GetPackageType(FilePointer);
     return this;
 }
 
-int CPackFile::GetPackageType(char* FilePointer)
+int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
 {
     char magicF[5];
     char magicG[4];
@@ -110,16 +110,23 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
         FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
-        PackageType = 1;
-        return fn_800A23E4(&PackPadding, FilePointer);
+        self->PackageType = 1;
+        return fn_800A23E4(&self->PackPadding, FilePointer);
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        SetPackFile__9CPackInfoFPc(&PackInfo, FilePointer, 0);
-        PackageType = 2;
+        SetPackFile__9CPackInfoFPc(&self->PackInfo, FilePointer, 0);
+        self->PackageType = 2;
         return 1;
     }
     return 0;
 }
+
+char* CPackFile::GetFileType()
+{
+    int unused;
+    return LoadPackage((char*)this, &unused, 0);
+}
+
 #if 0
 #endif
