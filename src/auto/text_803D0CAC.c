@@ -2760,7 +2760,6 @@ void fn_803E63FC(int p)
 extern void fn_803E6488(void);
 extern int lbl_805572B8;
 extern char lbl_804C8BB0[];
-extern int fn_803E5360(void);
 extern void fn_803E5770(void);
 extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
 void fn_803E65C4(void)
