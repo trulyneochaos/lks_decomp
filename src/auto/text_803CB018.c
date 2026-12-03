@@ -12,6 +12,7 @@ typedef struct {
     int width;
     int prec;
     int widthy;
+    int unkc;
 } fmt_t;
 extern unsigned long long __mod2u(unsigned long long, unsigned long long);
 extern unsigned long long __div2u(unsigned long long, unsigned long long);
@@ -39,8 +40,6 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     switch (fmt.conv) {
     case 'd':
     case 'i':
-    case 'u':
-    case 'p':
         base = 10;
 
         if (num < 0) {
@@ -51,13 +50,14 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         }
         break;
     case 'o':
-        base = 8;
-        fmt.sign = 0;
+        base = (fmt.sign = 0) + 8;
+        break;
+    case 'u':
+        base = (fmt.sign = 0) + 10;
         break;
     case 'x':
     case 'X':
-        base = 16;
-        fmt.sign = 0;
+        base = (fmt.sign = 0) + 16;
         break;
     }
 
@@ -68,21 +68,15 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         if (n < 10) {
             n += '0';
         } else {
-            n -= 10;
-            if (fmt.conv == 'x') {
-                n += 'a';
-            } else {
-                n += 'A';
-            }
+            n = fmt.conv == 'x' ? n + ('a' - 10) : n + ('A' - 10);
         }
 
-        ++digits;
         *--p = n;
+        ++digits;
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        *--p = '0';
-        ++digits;
+        *--p = (++digits, '0');
     }
 
     if (fmt.left == 2) {
