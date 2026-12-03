@@ -1103,9 +1103,10 @@ unsigned int fn_803DA7AC(void)
     return PPCMfmsr();
 }
 #pragma inline on
+void PPCMtmsr(unsigned int value);
 void fn_803DA7B4(unsigned int value)
 {
-    __builtin_mtmsr(value);
+    PPCMtmsr(value);
 }
 
 int fn_803DCBE8(void *arg0, int arg1)
