@@ -21,6 +21,3 @@ void fn_80054BAC(char *self)
         p += 4;
     }
 }
-typedef struct {
-    unsigned char pad[0x120];
-} Big120;
