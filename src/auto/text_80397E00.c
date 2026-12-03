@@ -2274,6 +2274,7 @@ extern int lbl_80557EC4;
 extern int MotorState_80557EF0;
 extern unsigned int lbl_80557F04;
 extern unsigned int jumptable_804C027C[];
+extern int lbl_804C027C_dummy;
 void __DVDClearWaitingQueue(void);
 void fn_803AB678(void);
 void fn_803AF838(void (*)(void));
