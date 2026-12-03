@@ -1885,6 +1885,10 @@ void __OSDefaultResetCallback(void)
 {
 }
 
+void __OSDefaultPowerCallback(void)
+{
+}
+
 void __OSStartPlayRecord(void)
 {
     if (NANDInit() == 0) {
