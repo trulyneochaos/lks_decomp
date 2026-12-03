@@ -11,7 +11,7 @@ public:
 };
 
 extern "C" char lbl_80466E70[];
-extern void OSReport(const char *, ...);
+extern "C" void OSReport(const char *, ...);
 void fn_801329EC(char *self, unsigned short id, void *value)
 {
     if (id == 0xffff) {
