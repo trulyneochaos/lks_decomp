@@ -9,3 +9,9 @@ unsigned int fn_80166BA8(void *unused, const unsigned int *words)
     }
     return fn_801668E0(words);
 }
+
+int fn_80166BC4(const void *self)
+{
+    return *(const unsigned int *)((const char *)self + 0xbc0) == 0;
+}
+
