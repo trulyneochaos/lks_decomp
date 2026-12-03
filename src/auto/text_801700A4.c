@@ -10,6 +10,8 @@ extern void *fn_8017FA20(void);
 extern char *fn_801811EC(char *p);
 extern float lbl_80557240;
 extern float fn_8020F1A8(char *obj, float *a, float *b, float f);
+
+typedef struct { float x, y, z; } Vec;
 int fn_801700A4(char *self, int mode)
 {
     float v[3];
@@ -28,7 +30,9 @@ int fn_801700A4(char *self, int mode)
     if (mode == 7) {
         scale = fn_8016F998(self + 0x30);
         fn_80183F00((char *)&lbl_80557240 - 0);
-        return fn_8020F1A8(p, v, w, scale);
+        fn_8020F1A8(p, v, w, scale);
+    } else {
+        fn_8020F1A8(p, v, w, lbl_80557240);
     }
-    return fn_8020F1A8(p, v, w, lbl_80557240);
+    return 1;
 }
