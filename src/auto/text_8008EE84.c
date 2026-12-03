@@ -27,4 +27,3 @@ int fn_8008EE84(unsigned char* self)
     fn_8008EFA4(self, pos, 0);
     return 1;
 }
-typedef struct { float x, y, z; } Vec;
