@@ -10,6 +10,7 @@ struct CLifeSimObject {
 extern "C" {
 #pragma cplusplus off
 extern void *fn_800733DC(int, void *);
+extern char lbl_80467796[];
 extern int OSReport(const char *, ...);
 extern void *lbl_8049F968;
 extern void *lbl_804A1158;
