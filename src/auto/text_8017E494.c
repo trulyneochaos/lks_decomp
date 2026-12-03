@@ -1,2 +1,23 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+int fn_8017E494(char *self, int mode)
+{
+    char *obj;
+    int a, b;
+
+    if (mode != 2) {
+        OSReport("(mode) == 2");
+        return 0;
+    }
+    obj = (char *)fn_80224698((char *)fn_80059AB4() + 0x2524);
+    a = (int)fn_8016FEB0(self);
+    b = (int)fn_8016FEB0(self + 8);
+    if (a == 0) {
+        obj[0xe8] = 0;
+    } else {
+        obj[0xe8] = 1;
+        *(int *)(obj + 0xec) = b;
+    }
+    return 1;
+}
