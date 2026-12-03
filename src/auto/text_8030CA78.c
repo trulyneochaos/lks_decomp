@@ -22,15 +22,7 @@ static inline void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float 
 }
 
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    m->m[0][0] = v->y * s;
-    m->m[0][1] = v->x * s;
-    m->m[0][2] = 0.0f;
-    m->m[1][0] = -v->x * s;
-    m->m[1][1] = v->y * s;
-    m->m[1][2] = 0.0f;
-    m->m[2][0] = 0.0f;
-    m->m[2][1] = 0.0f;
-    m->m[2][2] = s;
+    vec2ToMtxScale(m, v, s);
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
