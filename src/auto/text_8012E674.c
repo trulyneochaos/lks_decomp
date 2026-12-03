@@ -2,8 +2,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *fn_8023C8D0(void *);
-extern void fn_8007BCC8(void *);
+extern "C" void *fn_8023C8D0(void *);
+extern "C" void fn_8007BCC8(void *);
 extern void (*lbl_8049F390[])(void *);
 extern const float lbl_8055A748;
 #pragma cplusplus on
