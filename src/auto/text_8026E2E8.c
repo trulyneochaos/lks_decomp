@@ -3,6 +3,7 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma global_optimizer off
 extern void *lbl_80557568;
 extern char lbl_80478708[];
 extern void OSReport(const char *, ...);
@@ -12,7 +13,8 @@ int fn_8026E2E8(int *self, int kind)
 {
     void *a;
     void *b;
-    int *obj;
+    int **obj;
+    void **vtbl;
 
     if (kind != 2)
         return 0;
@@ -23,6 +25,7 @@ int fn_8026E2E8(int *self, int kind)
         OSReport(lbl_80478708 + 0x29);
         return 0;
     }
-    ((void (*)(void *, void *))*(void **)((char *)obj + 0xd0))(obj, b);
+    vtbl = (void **)*obj;
+    ((void (*)(void *, void *))vtbl[0xd0 / 4])(obj, b);
     return 1;
 }
