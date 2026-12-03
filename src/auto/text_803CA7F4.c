@@ -146,7 +146,6 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     }
     if (found)
         c = *++q;
-    lf.len = c;
     switch (c) {
     case 'A':
         if (lf.len == 9) {
