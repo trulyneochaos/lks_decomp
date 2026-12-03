@@ -19,6 +19,3 @@ void fn_800BC38C(char *p)
     else
         fn_80056AF0(o, *(int *)(p + 0x20), 1);
 }
-struct Obj;
-struct VT { char pad[0xa0]; void (*f)(struct Obj *, float, float); };
-struct Obj { struct VT *vt; };
