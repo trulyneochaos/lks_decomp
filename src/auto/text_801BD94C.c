@@ -9,7 +9,7 @@ typedef struct S801BD94C {
     char name[27];
 } S801BD94C;
 
-typedef struct { char b; char name[27]; } N801BD94C;
+typedef struct { char c[27]; } N801BD94C;
 
 #pragma optimize_for_size on
 void fn_801BD94C(S801BD94C *dst, S801BD94C *src)
