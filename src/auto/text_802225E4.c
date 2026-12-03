@@ -3,9 +3,10 @@
 #pragma cplusplus on
 class CItem {
 public:
-    unsigned int pad[0x24];
-    int unk90;
+    unsigned int pad[4];
     int unk10;
+    int pad2[0x1f];
+    int unk90;
 };
 typedef void (CItem::*PMF)();
 struct PMFTable {
