@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_801CB904(int, void *);
-extern short fn_803D072C(int, int, int);
+extern unsigned short fn_803D072C(int, int, int);
 extern void *fn_80099334(void);
 extern void fn_80099774(void *, unsigned char *, unsigned char *);
 extern void OSReport(const char *, ...);
