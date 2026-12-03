@@ -13,12 +13,14 @@ void fn_80050988(void *o, int a, void *b, int c);
 #pragma cplusplus on
 void *fn_8005631C(void *manager, int id);
 extern int fn_80050A60(char *, int);
+#pragma cplusplus on
+void fn_80050988(void *o, int a, int b, int c);
 extern "C" int fn_8012E9E4(Cls8012E75C *self)
 {
     void *r;
     int s;
 
-    if (self->i160 != 0 && lbl_80557568 != 0 && (r = fn_8005631C((void *)lbl_80557568, 0)) != 0) {
+    if (self->i160 != 0 && lbl_80557568 != 0 && (r = fn_8005631C(lbl_80557568, self->i160)) != 0) {
         fn_80050988(r, 3, fn_80050A60(r, 3), 1);
     }
     s = self->s15c;
