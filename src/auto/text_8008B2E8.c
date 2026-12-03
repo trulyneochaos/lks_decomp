@@ -9,7 +9,7 @@ extern "C" void fn_8007347C(void *, void *);
 extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
 extern "C" void fn_8008B25C(void);
 extern "C" void fn_8008A948(void *);
-extern "C" int *fn_8008FFF0(void *, void *, int);
+extern "C" void fn_8008FFF0(void *, void *, int);
 extern int *lbl_80557628;
 extern "C" int *fn_8008B2E8(void *arg)
 {
