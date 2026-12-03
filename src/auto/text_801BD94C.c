@@ -9,6 +9,8 @@ typedef struct S801BD94C {
     char name[27];
 } S801BD94C;
 
+typedef struct { char c[27]; } N801BD94C;
+
 void fn_801BD94C(S801BD94C *dst, S801BD94C *src)
 {
     *dst = *src;
