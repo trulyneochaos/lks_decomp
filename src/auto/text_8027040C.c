@@ -10,6 +10,11 @@ extern void *lbl_80557568;
 extern void OSReport(const char *fmt, ...);
 extern char lbl_80478708[];
 extern void fn_8014D0AC();
+
+typedef struct {
+    char pad[0x118];
+    void (*fn)(void *);
+} Vtbl;
 int fn_8027040C(int param_1, int param_2)
 {
     int a;
