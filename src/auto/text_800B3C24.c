@@ -13,9 +13,32 @@ extern void fn_800B7E40(void *, int, int);
 struct Obj3C24 {
     V32(p) V32(q) V32(r) V8(s) V8(t) V8(u)
     virtual void sp();
+    virtual void sp(char *, int, char *);
 };
 struct Mgr3C24 {
     virtual void m0(); virtual void m1();
     virtual void rem(void *);
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800B3C24(char *self)
+{
+    unsigned int i;
+    int off;
+    char *q;
+    off = 0;
+    q = self;
+    for (i = 0; i < 0x40; i++, off += 4, q += 4) {
+        Obj3C24 *o = *(Obj3C24 **)(q + 0x76e4);
+        if (o != 0) {
+            fn_80153C54(fn_8015371C(), *(short *)((char *)o + 0x4b2));
+            fn_800B7E40(self, *(int *)(*(char **)(q + 0x76e4) + 0x18), 0);
+            (*(Obj3C24 **)(q + 0x76e4))->sp();
+            ((Mgr3C24 *)(self + 0xc8))->rem(*(void **)(q + 0x76e4));
+            *(int *)(*(char **)(self + 0x77f4) + off + 0x80) = 0;
+            *(int *)(q + 0x76e4) = 0;
+        }
+    }
+}
 #pragma cplusplus reset
