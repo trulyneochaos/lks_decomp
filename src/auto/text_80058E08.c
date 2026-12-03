@@ -5,6 +5,7 @@ typedef struct {
     float x, y, z;
 } Vec3;
 
+
 typedef struct {
     unsigned char pad_0x00[0x24];
     Vec3 out;
