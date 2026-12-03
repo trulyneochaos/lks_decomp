@@ -1,6 +1,38 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Node2 {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkc;
+    void *unk10;
+} Node2;
+
+typedef struct Base {
+    void *vt;
+    int unk4;
+    int unk8;
+    int unkc;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    int unk30;
+    char flag;
+    int unk38;
+    int unk3c;
+} Base;
+
+typedef struct Derived {
+    Base base;
+    Node2 node;
+} Derived;
+
 void *fn_800D388C(void **p);
 int fn_80059AB4();
 void *fn_800733DC(int size, void *p);
