@@ -2183,6 +2183,25 @@ void fn_803A8CD0(void)
     lbl_80557E94 = 0;
 }
 
+extern unsigned int lbl_80557E80;
+extern unsigned char __ErrorInfo[0x100];
+extern unsigned int OSGetTick(void);
+extern void fn_803AF3C8(int, int, void (*)(void));
+extern void fn_803A967C(void);
+void fn_803A8E00(void)
+{
+    int level = OSDisableInterrupts();
+    if (!(lbl_80557E80 < 5))
+        lbl_80557E80 = 0;
+    *(int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x1c) = 0x10;
+    *(int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x20) = 0;
+    *(int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x24) = 0;
+    *(unsigned int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x2c) = OSGetTick();
+    lbl_80557E80++;
+    OSRestoreInterrupts(level);
+    fn_803AF3C8(0, 0, fn_803A967C);
+}
+
 void fn_803AB32C(void)
 {
     if (lbl_80557EB4 != 0) return;
@@ -5248,5 +5267,5 @@ extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
 extern void fn_803A0DE0(void);
 static inline void wrHID2(register unsigned int v)
 {
-    __mtspr(920, v);
+    v = v;
 }
