@@ -12,3 +12,4 @@ void* fn_802C33DC(void* a, void* b, int c)
         return (void*)1;
     return 0;
 }
+#pragma use_lmw_stmw reset
