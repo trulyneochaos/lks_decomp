@@ -13,6 +13,8 @@ typedef struct {
     int prec;
 } fmt_t;
 
+#pragma global_optimizer off
+
 char *long2str_803CADF0(int value, char *buf, fmt_t *f)
 {
     char *p = buf - 1;
