@@ -2,12 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80481728[];
-extern void fn_8045BE3C(char* r3, int line, char* msg);
+extern void fn_8045BE3C(char* file, int line, char* msg, ...);
 extern int fn_8027B210(char* self);
 extern int fn_8029DB98(char* self, int a, int b, int c, int d, int e, int f, int g);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-extern void fn_8045BE3C(char* file, int line, char* msg);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 int fn_8029D048(char* self, int a, int b, int c, int d, int e, int f, int g)
