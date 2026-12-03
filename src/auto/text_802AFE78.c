@@ -8,3 +8,4 @@ extern void *fn_801870AC(void *, int);
 extern int fn_80084044(void *);
 extern void fn_80084174(void *, void *);
 extern float lbl_8055D358;
+extern char lbl_80557B38[];
