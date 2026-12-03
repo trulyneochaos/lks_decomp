@@ -30,8 +30,4 @@ void fn_802B9FE4(unsigned char *self)
     *(int *)(self + 0x1c) = c;
     *(int *)(self + 0x1c) = c;
 }
-typedef struct {
-    void *a;
-    void *b;
-    void *c;
-} Tmp;
+
