@@ -8,12 +8,23 @@ typedef struct { float m[3][4]; } Mtx8030CA78;
 static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
                               register float sx, register float sy, register float sz)
 {
-    //x asm
-    // asm {
-    // asm
-    //     assembly { }
+    register float t0, t1, t2;
+    register float u0, u1;
+    // paired-single: load v.x, v.y as a pair, scale by (sx, sy), store the matrix rows
+    u0 = v->x;
+    u1 = v->y;
+    t0 = u0 * sx;
+    t1 = u1 * sy;
+    t2 = 0.0f;
+    m->m[0][0] = t1;
+    m->m[0][1] = t0;
+    m->m[0][2] = t2;
+    m->m[1][0] = -t0;
+    m->m[1][1] = t1;
+    m->m[1][2] = t2;
+    m->m[2][0] = t2;
+    m->m[2][1] = t2;
     m->m[2][2] = sz;
-    return;
 }
 extern int asm_probe;
 static inline void probeAsm4(register int* p) // asm
