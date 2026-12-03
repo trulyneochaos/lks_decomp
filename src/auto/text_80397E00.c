@@ -1767,12 +1767,12 @@ void fn_803A3254(long long ticks)
     OSRestoreInterrupts(enabled);
 }
 
+unsigned long __mftb(void);
+#pragma inline __mftb
 unsigned int OSGetTick(void)
 {
-    return __mftb();
+    return (unsigned int)__mftb();
 }
-#pragma inline __mftb
-#pragma inline __mftb
 long long fn_803A338C(long long time)
 {
     int enabled = OSDisableInterrupts();
