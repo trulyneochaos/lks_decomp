@@ -1,2 +1,31 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void *fn_8007342C(unsigned int, void *);
+extern void fn_8007351C(void *, void *);
+extern void *fn_8010936C(void *);
+extern void *fn_80107460(void *);
+extern void *fn_803C5274(void *, void *, void *, int, int);
+extern __declspec(noreturn) void fn_803C7660(void *, void *, void *);
+extern void fn_80109454(void *);
+
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma scheduling 750
+extern "C" void fn_801073A8(void **self, void *heap)
+{
+    void *array = fn_8007342C(0x1c30, heap);
+    if (array) {
+        try {
+            array = fn_803C5274(array, (void *)fn_8010936C, (void *)fn_80107460, 0x320, 9);
+        } catch (...) {
+            fn_8007351C(array, heap);
+            fn_803C7660(0, 0, 0);
+        }
+    }
+    *self = array;
+    for (unsigned int i = 0; i < 9; i++) {
+        fn_80109454((char *)array + i * 0x320);
+    }
+}
