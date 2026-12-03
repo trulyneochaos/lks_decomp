@@ -1134,8 +1134,11 @@ extern void TRKEXICallBack(int chan, OSContext* context);
 #pragma push
 #pragma optimization_level 1
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
-    gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
-    gDBCommTable.unk_0x18(&gDBCommTable);
+    void *cb = (void *)TRKEXICallBack;
+    DBCommTable *t;
+    gDBCommTable.unk_0x0(buffer, cb);
+    t = &gDBCommTable;
+    t->unk_0x18(t);
     return 0;
 }
 #pragma pop
