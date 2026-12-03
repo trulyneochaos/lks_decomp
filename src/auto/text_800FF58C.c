@@ -6,20 +6,18 @@
 typedef struct Vec { int x, y, z; } Vec;
 
 extern int fn_80100960(void *);
-extern int fn_801050C8(void *, void *);
+extern int fn_801050C8(void *, Vec);
 void *fn_800FF58C(char *self, Vec *arg)
 {
     unsigned int count = *(unsigned int *)(self + 8);
     char *p = *(char **)(self + 4);
     unsigned int i;
 
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < count; i++, p += 0xa54) {
         if (fn_80100960(p) != 0) {
-            Vec copy = *arg;
-            if (fn_801050C8(p, &copy) != 0)
+            if (fn_801050C8(p, *arg) != 0)
                 return p;
         }
-        p += 0xa54;
     }
     return 0;
 }
