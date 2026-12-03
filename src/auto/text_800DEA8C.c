@@ -16,7 +16,7 @@ public:
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_8007C0BC(void *);
+extern "C" int fn_8007C0BC(void *);
 void fn_800DEA8C(char *self, int id, int **obj)
 {
     if (id == 10 || (id >= 0 && id < 2)) {
