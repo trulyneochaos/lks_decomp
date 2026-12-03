@@ -27,16 +27,17 @@ extern void *lbl_80557800;
 
 extern "C" void fn_80147900(Cls80147528 *p)
 {
-    void *g;
-    void *v;
-    void *o;
-    fn_800651A8();
-    fn_8020A620();
-    o = lbl_80557800;
-    g = fn_8014E8E0(o, p->o->v8());
-    v = (void *)p->o->v2();
-    fn_8014B214(fn_8014A978(), (int)v);
-    fn_8014E774(g, 1, 0);
-    fn_8014E774(g, 2, 0);
-    (void)p;
+  void *g;
+  void *new_var;
+  void *v;
+  void *o;
+  fn_800651A8();
+  fn_8020A620();
+  g = lbl_80557800;
+  o = g;
+  new_var = (g = fn_8014E8E0(o, p->o->v8()));
+  v = (void *) p->o->v2();
+  fn_8014B214(fn_8014A978(), (int) v);
+  fn_8014E774(g, 1, 0);
+  fn_8014E774(new_var, 2, 0);
 }
