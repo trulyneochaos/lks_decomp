@@ -19,7 +19,3 @@ void fn_800B8D60(char* self, unsigned int id)
         self += 4;
     }
 }
-typedef struct B8D60Vt0 { char pad[0x23c]; unsigned int (*getId)(void *); } B8D60Vt0;
-typedef struct B8D60Vt1 { char pad[0x98]; int (*query)(void *); } B8D60Vt1;
-typedef struct B8D60Sub { B8D60Vt1 *vt; } B8D60Sub;
-typedef struct B8D60Obj { B8D60Vt0 *vt; int unk4; int unk8; B8D60Sub sub; } B8D60Obj;
