@@ -18,12 +18,11 @@ public:
 
 extern "C" int fn_8013F184(char *self, int arg)
 {
-    int cursor;
     short a;
     float f1;
     float f2;
-    short a2;
     int b;
+    int cursor;
 
     cursor = arg;
     a = (short)fn_801336B4(self, &cursor);
@@ -31,8 +30,7 @@ extern "C" int fn_8013F184(char *self, int arg)
     f2 = fn_8013375C(self, &cursor);
     f2 = lbl_8055A8AC * f2;
     b = (*(Inner8013F184 **)(self + 0x10))->v2();
-    a2 = (short)fn_801336B4(self, &cursor);
     fn_8014B214((void *)fn_8014A978(), (short)b);
-    fn_80149AF4(self, a, a2, f1, f2);
+    fn_80149AF4(self, a, (short)fn_801336B4(self, &cursor), f1, f2);
     return 0;
 }
