@@ -31,13 +31,3 @@ void fn_80311080(int **self)
     }
 }
 #pragma global_optimizer reset
-typedef struct {
-    char pad0[0x38];
-    const char *name;   /* 0x38 */
-    char pad1[0x14];
-    const char *msg;    /* 0x50 */
-} Blk;
-
-extern Blk lbl_8048B678;
-extern const char lbl_8049730C[];
-extern const char lbl_80497333[];
