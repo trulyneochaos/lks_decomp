@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct VObj VObj;
-typedef struct { char pad[0x118]; void (*fn118)(VObj *); } VTbl;
+typedef struct { char pad[0x118]; int (*fn118)(VObj *); } VTbl;
 struct VObj { VTbl *vt; };
 extern void fn_80228CFC(int, int);
 extern VObj *fn_800EC4AC(char *);
