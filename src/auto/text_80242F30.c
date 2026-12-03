@@ -4,7 +4,9 @@
 #pragma cplusplus on
 
 extern void *fn_800733DC(unsigned long, void *);
-extern void *fn_80242E20(void *);
+extern void fn_80242E20(void *);
+extern void fn_8007347C(void *, void *);
+extern __declspec(noreturn) void fn_803C7660(int, int, int);
 extern void *lbl_80557A80;
 void fn_80242F30(void *arg)
 {
@@ -12,7 +14,12 @@ void fn_80242F30(void *arg)
     if (p == 0) {
         p = fn_800733DC(0x9ac, arg);
         if (p != 0) {
-            fn_80242E20(p);
+            try {
+                fn_80242E20(p);
+            } catch (...) {
+                fn_8007347C(p, arg);
+                fn_803C7660(0, 0, 0);
+            }
         }
         lbl_80557A80 = p;
     }
