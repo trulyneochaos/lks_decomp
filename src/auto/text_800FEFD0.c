@@ -15,6 +15,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
+    virtual void v12();
     virtual int v13();
 };
 
@@ -27,8 +28,8 @@ extern "C" int fn_800FEFD0(char *self, int arg, void *p3_)
 {
     char *p;
     unsigned int i;
-    unsigned int n;
     int count;
+    unsigned int n;
 
     count = 0;
     i = 0;
