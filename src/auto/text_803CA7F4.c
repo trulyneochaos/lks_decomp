@@ -226,6 +226,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             lf.len = 5;
         break;
     default:
+        lf.len = c;
         lf.len = 0xff;
         break;
     }
