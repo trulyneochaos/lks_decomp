@@ -18,7 +18,7 @@ extern "C" int fn_8009AC98(int *out, char *package, char *file)
         int a, b, c, d;
     } entry;
 
-    if (pack.GetPackageType(package) &&
+    if (GetPackageType__9CPackFileFPc(&pack, package) &&
         LoadPackage__9CPackFileFv(&pack, (int)file, (int)&entry, 4)) {
         out[0] = entry.a;
         out[1] = entry.b;
