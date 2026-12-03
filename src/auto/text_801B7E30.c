@@ -5,12 +5,16 @@ typedef struct {
     float x;
 } Float1;
 
+typedef struct {
+    float x;
+} __attribute__((__packed__)) PF1;
+
 void fn_80062088(void *dst, unsigned char a, unsigned char b, unsigned char c, unsigned char d);
+#pragma ps on
 void fn_801B7E30(float *src, float *dst)
 {
     *dst = *src;
 }
-
 void fn_801B7E60(void *dst, unsigned char *p)
 {
     fn_80062088(dst, p[4], p[5], p[6], p[7]);
