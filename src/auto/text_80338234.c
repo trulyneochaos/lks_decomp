@@ -14,7 +14,7 @@ unsigned int fn_80338234(int *param_1)
     unsigned int uVar2;
 
     if (*param_1 == 0) {
-        fn_8045BE3C(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_80556D40);
+        fn_8045BE3C(lbl_804984AB, 0x2c, lbl_80498491, &lbl_80554F24, &lbl_80556D40);
     }
     iVar1 = *(int *)(*param_1 + 4);
     if (iVar1 != 0) {
