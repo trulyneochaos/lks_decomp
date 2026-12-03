@@ -10,6 +10,7 @@ extern "C" void *fn_8014A978();
 extern "C" void *fn_8014B214(void *, int);
 extern "C" void *fn_80148A88(void *);
 extern "C" short fn_8014D1C8(void *);
+extern "C" int fn_80137240(Obj *self, Obj *other);
 
 extern "C" int fn_80137240(Obj *self, Obj *other)
 {
