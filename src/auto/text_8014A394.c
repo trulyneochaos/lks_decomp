@@ -11,10 +11,10 @@ typedef struct {
     unsigned int flags20;
     unsigned int flags24;
     void *unk28;
-    char pad30[4];
-    void *unk34;
     short unk38;
-    char pad3a[0xc];
+    char pad3a[0x4];
+    void *unk34;
+    char pad3b[0x6];
     int unk44;
     char pad3[0x3a0 - 0x48];
     float unk3a0;
