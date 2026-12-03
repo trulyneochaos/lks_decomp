@@ -29,9 +29,3 @@ void fn_80283194(char *self, void (*callback)(void *, int))
     self[0] = 0;
     OSRestoreInterrupts(*saved);
 }
-extern int OSDisableInterrupts(void);
-
-static inline void SaveInterruptLevel(volatile int *level)
-{
-    *level = OSDisableInterrupts();
-}
