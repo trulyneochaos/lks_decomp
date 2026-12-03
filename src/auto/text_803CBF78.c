@@ -10,13 +10,12 @@ extern int wcstombs(char *, const wchar_t *, unsigned int);
 extern int raise(int, int, int);
 typedef struct {
     unsigned char left;
-    unsigned char sign;
-    unsigned char prec_set;
     unsigned char width_set;
+    unsigned char prec_set;
+    unsigned char alt;
     unsigned char len;
     unsigned char conv;
-    unsigned char unk6;
-    unsigned char unk7;
+    short pad2;
     int width;
     int prec;
 } fmt_t;
@@ -42,7 +41,6 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     int long_num;
     long long long_long_num;
     char buff[512];
-    /* keep buff after format: buff at r1+0x80 */
     char *buff_ptr;
     char *string_end;
     const char *empty_str = stringBase0_80494708 + 0x2a;
@@ -50,7 +48,6 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
     format_ptr = fmt;
     chars_written = 0;
-    fill_char = ' ';
 
     while (*format_ptr) {
         if (!(curr_format = strchr(format_ptr, '%'))) {
@@ -174,7 +171,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             }
 
             if (buff_ptr == 0)
-                buff_ptr = &stringBase0_80494708[0x2a];
+                buff_ptr = (char *)empty_str;
 
             if (format.left != 0) {
                 num_chars = (unsigned char)*buff_ptr++;
@@ -266,7 +263,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
         if (format.left == 2) {
             while (field_width < format.width) {
-                if ((*write)(p, " ", 1) == 0)
+                if ((*write)(p, &fill_char, 1) == 0)
                     return -1;
 
                 ++field_width;
