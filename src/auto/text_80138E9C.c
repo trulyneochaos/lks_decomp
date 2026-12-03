@@ -3,6 +3,8 @@
 
 int fn_80138F50(void *self, int a, int b);
 unsigned int fn_8012EDDC(void);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_80138E9C(void *self) {
     int c = fn_80138F50(self, 1, 0) + 1;
     if ((signed char)c > 10) {
