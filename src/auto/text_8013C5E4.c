@@ -52,10 +52,10 @@ extern "C" int fn_8013C5E4(CUnk8013C5E4* self, int arg, unsigned int mode)
     int idx = fn_80133804(self, &arg);
     short s = self->unk10->v10();
     CUnk8013C5E4_Sub2* p = fn_80139EE0(self, s);
-    float v;
-    p->v3C(&v);
+    float v[3];
+    p->v34(v);
     CUnk8013C5E4_Entry* e = &self->unk8[idx];
-    e->value = v;
+    e->value = v[1];
     e->type = 3;
     return 0;
 }
