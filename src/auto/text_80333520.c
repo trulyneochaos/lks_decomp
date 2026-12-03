@@ -6,6 +6,7 @@ extern const char lbl_804AF9CC[];
 extern const char lbl_804AF998[];
 extern int lbl_80556D04;
 #pragma use_lmw_stmw on
+extern float lbl_80556D04f;
 extern void fn_8045BE3C(const char *, int, const char *, int, int);
 extern void fn_803C3EC8(int, int);
 typedef union {
