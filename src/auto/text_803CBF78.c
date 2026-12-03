@@ -13,6 +13,7 @@ extern int float2str(double, char *, void *);
 extern int double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
+    char buf[0x200];
     char left;
     unsigned char zero;
     unsigned char prec_set;
