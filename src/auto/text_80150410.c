@@ -13,6 +13,8 @@ typedef struct Self80150410 {
     float vecs[32][3];     /* 0x18c */
 } Self80150410;
 
+#pragma pack(2)
+
 extern float fn_803A7874(float *a, float *b);
 extern void fn_8004BDB4(float *dst, const float *src);
 void fn_80150410(Self80150410 *self)
