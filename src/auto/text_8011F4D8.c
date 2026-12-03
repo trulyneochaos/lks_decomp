@@ -4,8 +4,6 @@
 #pragma cplusplus on
 class CFn8011F4D8 {
 public:
-    void *mPad;
-    virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0c();
