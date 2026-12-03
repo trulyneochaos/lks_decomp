@@ -5,6 +5,7 @@ extern short lbl_8055AA38;
 extern int fn_80139F24(void *self, short a);
 extern int fn_80133804(void *self, void *cursor);
 extern short fn_8014DC94(int a);
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 int fn_8013CD70(void *self, void *cursor, unsigned int count)
 {
