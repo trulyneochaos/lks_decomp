@@ -162,7 +162,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         lf.len = 0xff;
         break;
     case 'E':
-        if (lf.len == 2 || lf.len == 6 || lf.len == 7 || lf.len == 8 || lf.len == 4 || lf.len == 1) {
+        if (lf.len == 2 || lf.len == 6 || lf.len == 7 || lf.len == 8 || lf.len == 4) {
             lf.len = 0xff;
             break;
         }
