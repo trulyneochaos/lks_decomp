@@ -10,7 +10,7 @@ public:
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(int);
     virtual int v32(); virtual void v33(unsigned int, int);
 };
 
@@ -32,7 +32,7 @@ extern "C" int fn_80144688(Self144688 *self) {
             return 2;
         }
         self->obj->v30();
-        self->obj->v31();
+        self->obj->v33(self->idx, 0);
     }
     return 1;
 }
