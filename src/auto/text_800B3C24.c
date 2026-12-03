@@ -21,15 +21,19 @@ struct Mgr3C24 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 extern "C" void fn_800B3C24(char *self)
 {
-    unsigned int i;
-    int off;
     char *q;
+    int off;
+    Obj3C24 *o;
+    unsigned int i;
+    i = 0;
     off = 0;
     q = self;
-    for (i = 0; i < 0x40; i++, off += 4, q += 4) {
-        Obj3C24 *o = *(Obj3C24 **)(q + 0x76e4);
+    for (; i < 0x40; i++, q += 4, off += 4) {
+        o = *(Obj3C24 **)(q + 0x76e4);
         if (o != 0) {
             fn_80153C54(fn_8015371C(), *(short *)((char *)o + 0x4b2));
             fn_800B7E40(self, *(int *)(*(char **)(q + 0x76e4) + 0x18), 0);
