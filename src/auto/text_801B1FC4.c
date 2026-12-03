@@ -14,6 +14,7 @@ typedef struct {
 } Vtbl;
 
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 int fn_801B1FC4(int param_1, int param_2)
 {
@@ -23,23 +24,21 @@ int fn_801B1FC4(int param_1, int param_2)
     unsigned int uVar5;
 
     OSReport(lbl_80471391 + 0xc0, lbl_804A5379);
-    if (param_2 == 1) {
-        iVar1 = fn_8016FEB0(param_1) != 0;
-        iVar4 = fn_8015371C();
-        uVar5 = 0x206;
-        do {
-            pv = (char *)fn_80153EB4(iVar4, (short)uVar5);
-            if (pv != 0) {
-                if ((*(Vtbl **)pv)->vt(pv) != 0) {
-                    pv[0x89] = iVar1;
-                    if (iVar1 == 0) {
-                        fn_802C5084((short)uVar5);
-                    }
+    if (param_2 != 1) {
+        return 0;
+    }
+    iVar1 = fn_8016FEB0(param_1) != 0;
+    iVar4 = fn_8015371C();
+    for (uVar5 = 0x206; uVar5 < 0x24e; uVar5++) {
+        pv = (char *)fn_80153EB4(iVar4, (short)uVar5);
+        if (pv != 0) {
+            if ((*(Vtbl **)pv)->vt(pv) != 0) {
+                pv[0x89] = iVar1;
+                if (iVar1 == 0) {
+                    fn_802C5084((short)uVar5);
                 }
             }
-            uVar5 = uVar5 + 1;
-        } while (uVar5 < 0x24e);
-        return 1;
+        }
     }
-    return 0;
+    return 1;
 }
