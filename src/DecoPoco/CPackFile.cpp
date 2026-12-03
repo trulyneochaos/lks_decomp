@@ -53,8 +53,6 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     return 0;
 }
-#pragma cplusplus on
-#pragma cplusplus reset
 char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 {
     unsigned int count = 0;
