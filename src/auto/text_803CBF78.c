@@ -42,14 +42,14 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     int long_num;
     long long long_long_num;
     char buff[512];
-    char *buff_end;
     char *buff_ptr;
     char *string_end;
+    const char *empty_str = stringBase0_80494708 + 0x2a;
     char fill_char = ' ';
 
     format_ptr = fmt;
     chars_written = 0;
-    buff_end = buff + 512;
+    fill_char = ' ';
 
     while (*format_ptr) {
         if (!(curr_format = strchr(format_ptr, '%'))) {
@@ -93,14 +93,14 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 long_num = (signed char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff_end, format)))
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format)))
                     goto conversion_error;
             } else {
-                if (!(buff_ptr = long2str(long_num, buff_end, format)))
+                if (!(buff_ptr = long2str(long_num, buff + 512, format)))
                     goto conversion_error;
             }
 
-            num_chars = buff_end - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 'o':
@@ -127,14 +127,14 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 long_num = (unsigned char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff_end, format)))
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format)))
                     goto conversion_error;
             } else {
-                if (!(buff_ptr = long2str(long_num, buff_end, format)))
+                if (!(buff_ptr = long2str(long_num, buff + 512, format)))
                     goto conversion_error;
             }
 
-            num_chars = buff_end - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 'f':
@@ -143,18 +143,18 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'E':
         case 'g':
         case 'G':
-            if (!(buff_ptr = float2str(*(double *)__va_arg(arg, 3), buff_end, format)))
+            if (!(buff_ptr = float2str(*(double *)__va_arg(arg, 3), buff + 512, format)))
                 goto conversion_error;
 
-            num_chars = buff_end - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 'a':
         case 'A':
-            if (!(buff_ptr = double2hex(*(double *)__va_arg(arg, 3), buff_end, format)))
+            if (!(buff_ptr = double2hex(*(double *)__va_arg(arg, 3), buff + 512, format)))
                 goto conversion_error;
 
-            num_chars = buff_end - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 's':
