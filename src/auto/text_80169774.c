@@ -9,9 +9,7 @@ public:
     virtual void v04();
     virtual void v08();
     virtual void v0C();
-    virtual void v10();
     virtual void v14(int);
-    virtual void dummy();
 };
 
 extern "C" void fn_80236590(void*, int);
