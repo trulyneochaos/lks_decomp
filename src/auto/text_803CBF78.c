@@ -13,13 +13,13 @@ extern int float2str(double, char *, void *);
 extern int double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
-    char buf[0x200];
     char left;
     unsigned char zero;
     unsigned char prec_set;
     unsigned char widthy;
     unsigned char len;
     char conv;
+    char buf[0x200];
 } fmt_t;
 extern char lbl_804C7E90[];
 extern char wstringBase0_80557228;
@@ -27,7 +27,7 @@ extern char wstringBase0_80557228;
 
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
-    char f[0x10];
+    fmt_t f;
     int n = 0;
     int len;
     const char *q;
@@ -36,7 +36,6 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     unsigned int l;
     unsigned char c;
     long long ll;
-    unsigned int pad;
     char padc;
 
     padc = ' ';
@@ -53,13 +52,13 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         n += len;
         if (len != 0 && write(p, fmt, len) == 0)
             return -1;
-        fmt = parse_format_803CA7F4((char *)q, arg, f);
+        fmt = parse_format_803CA7F4((char *)q, arg, &f);
         if (fmt == 0)
             return -1;
-        switch (f[5]) {
+        switch (f.conv) {
         case 'd':
         case 'i':
-            switch (f[4]) {
+            switch (f.zero) {
             case 3:
             case 7:
             case 8:
@@ -76,23 +75,23 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 ll = *(int *)__va_arg(arg, 1);
                 break;
             }
-            if (f[4] == 2)
+            if (f.zero == 2)
                 ll = (short)ll;
-            if (f[4] == 1)
+            if (f.zero == 1)
                 ll = (signed char)ll;
-            if (f[4] == 4 || f[4] == 6)
-                str = (char *)longlong2str((int)ll, (int)(ll >> 32), (char *)&f[0] + 0x10, (char *)&f[0] + 0x10);
+            if (f.zero == 4 || f.zero == 6)
+                str = (char *)longlong2str((int)ll, (int)(ll >> 32), f.buf + 0x10, f.buf + 0x10);
             else
-                str = (char *)long2str((int)ll, (char *)&f[0] + 0x10, (char *)&f[0] + 0x10);
+                str = (char *)long2str((int)ll, f.buf + 0x10, f.buf + 0x10);
             if (str == 0)
                 return -1;
-            len = (char *)&f[0] + 0x10 - str;
+            len = f.buf + 0x10 - str;
             break;
         case 'o':
         case 'u':
         case 'x':
         case 'X':
-            switch (f[4]) {
+            switch (f.zero) {
             case 3:
             case 7:
             case 8:
@@ -109,17 +108,17 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 ll = *(int *)__va_arg(arg, 1);
                 break;
             }
-            if (f[4] == 2)
+            if (f.zero == 2)
                 ll = (unsigned short)ll;
-            if (f[4] == 1)
+            if (f.zero == 1)
                 ll = (unsigned char)ll;
-            if (f[4] == 4 || f[4] == 6)
-                str = (char *)longlong2str((int)ll, (int)(ll >> 32), (char *)&f[0] + 0x10, (char *)&f[0] + 0x10);
+            if (f.zero == 4 || f.zero == 6)
+                str = (char *)longlong2str((int)ll, (int)(ll >> 32), f.buf + 0x10, f.buf + 0x10);
             else
-                str = (char *)long2str((int)ll, (char *)&f[0] + 0x10, (char *)&f[0] + 0x10);
+                str = (char *)long2str((int)ll, f.buf + 0x10, f.buf + 0x10);
             if (str == 0)
                 return -1;
-            len = (char *)&f[0] + 0x10 - str;
+            len = f.buf + 0x10 - str;
             break;
         case 'e':
         case 'E':
@@ -130,53 +129,53 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             {
                 double d;
                 d = *(double *)__va_arg(arg, 3);
-                if (f[5] == 'g' || f[5] == 'G')
-                    str = (char *)float2str(d, (char *)&f[0] + 0x10, (char *)&f[0] + 0x10);
+                if (f.conv == 'g' || f.conv == 'G')
+                    str = (char *)float2str(d, f.buf + 0x10, f.buf + 0x10);
                 else
-                    str = (char *)double2hex(d, (char *)&f[0] + 0x10, (char *)&f[0] + 0x10);
+                    str = (char *)double2hex(d, f.buf + 0x10, f.buf + 0x10);
             }
             if (str == 0)
                 return -1;
-            len = (char *)&f[0] + 0x10 - str;
+            len = f.buf + 0x10 - str;
             break;
         case 'a':
         case 'A':
             {
                 double d;
                 d = *(double *)__va_arg(arg, 3);
-                str = (char *)double2hex(d, (char *)&f[0] + 0x10, (char *)&f[0] + 0x10);
+                str = (char *)double2hex(d, f.buf + 0x10, f.buf + 0x10);
             }
             if (str == 0)
                 return -1;
-            len = (char *)&f[0] + 0x10 - str;
+            len = f.buf + 0x10 - str;
             break;
         case 's':
-            if (f[4] == 5) {
+            if (f.zero == 5) {
                 const wchar_t *ws = *(const wchar_t **)__va_arg(arg, 1);
                 if (ws == 0)
                     ws = (const wchar_t *)&wstringBase0_80557228;
-                if (wcstombs(f, ws, 0x200) < 0)
+                if (wcstombs(f.buf, ws, 0x200) < 0)
                     return -1;
-                s = f;
+                s = f.buf;
             } else {
                 s = *(const char **)__va_arg(arg, 1);
                 if (s == 0)
                     s = &lbl_804C7E90[0x2a];
             }
-            if (f[0] == 0) {
-                if (f[3] == 0) {
+            if (f.left == 0) {
+                if (f.prec_set == 0) {
                     len = strlen(s);
                 } else {
-                    char *r = memchr(s, 0, *(int *)&f[8]);
-                    len = *(int *)&f[8];
+                    char *r = memchr(s, 0, f.prec_set);
+                    len = f.prec_set;
                     if (r != 0)
                         len = r - s;
                 }
             } else {
                 c = *s++;
                 len = 1;
-                if (f[3] != 0 && *(int *)&f[8] < (int)c)
-                    len = *(int *)&f[8];
+                if (f.prec_set != 0 && f.prec_set < (int)c)
+                    len = f.prec_set;
             }
             str = (char *)s;
             break;
@@ -188,7 +187,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'n':
             {
                 int *ip = *(int **)__va_arg(arg, 1);
-                switch (f[4]) {
+                switch (f.zero) {
                 case 0:
                 case 3:
                 case 7:
@@ -217,9 +216,9 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             len = 1;
             break;
         }
-        if (f[0] != 0) {
-            pad = ' ';
-            if (f[0] == 2)
+        if (f.left != 0) {
+            unsigned char pad = ' ';
+            if (f.left == 2)
                 pad = '0';
             padc = pad;
             if (*str == '+' || *str == '-' || *str == ' ') {
@@ -230,7 +229,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                     len--;
                 }
             }
-            while (len < *(int *)&f[8]) {
+            while (len < f.widthy) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
@@ -238,8 +237,8 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         }
         if (len != 0 && write(p, str, len) == 0)
             return -1;
-        if (f[0] == 0) {
-            while (len < *(int *)&f[8]) {
+        if (f.left == 0) {
+            while (len < f.widthy) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
