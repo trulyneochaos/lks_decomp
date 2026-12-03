@@ -27,6 +27,4 @@ void fn_8044CB5C(void)
     }
 }
 
-#pragma force_active on
-__declspec(section ".ctors") static void (*const sInitializer)(void) = fn_8044CB5C;
-#pragma force_active reset
+__declspec(section ".ctors") void *const __sinit_fn_8044CB5C = (void *)fn_8044CB5C;
