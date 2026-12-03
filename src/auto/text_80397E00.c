@@ -623,14 +623,14 @@ extern unsigned char __DVDThreadQueue[];
 void fn_803A3084(void *);
 extern int fn_803A1F1C(void);
 void __mtspr(int, unsigned int);
-void PPCMthid2(unsigned int value)
+extern void __mtspr(int, unsigned int);
+void PPCMthid2(register unsigned int value)
 {
-    __mtspr(920, value);
+    wrHID0(value);
 }
-
-void PPCMtwpar(unsigned int value)
+void PPCMtwpar(register unsigned int value)
 {
-    __mtspr(921, value);
+    wrWPAR(value);
 }
 
 #pragma auto_inline off
@@ -977,6 +977,10 @@ void* fn_80399FA8(unsigned long size, unsigned long align)
     return ptr;
 }
 
+void* OSGetStackPointer(void) {
+    return (void*)0;
+}
+
 void* memset(void* dst, int val, unsigned long n);
 extern char lbl_805580CC;
 void OSClearContext(void* context)
@@ -1094,25 +1098,27 @@ unsigned short fn_8039DF6C(void)
 unsigned short OSSetFontEncode(unsigned short encode)
 {
     unsigned short old = lbl_805570B0;
-    unsigned short enc;
+    unsigned int enc;
 
     if (old != 0xffff) {
         enc = old;
-    } else {
-        switch (*(int*)0x800000CC) {
-        case 0:
+        goto set;
+    }
+    {
+        if (*(int*)0x800000CC == 0) {
             enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
             lbl_805570B0 = enc;
-            break;
-        case 1:
-        case 2:
-        default:
+        } else if (*(int*)0x800000CC < 0) {
             enc = 0;
             lbl_805570B0 = enc;
-            break;
+        } else {
+            enc = 0;
+            lbl_805570B0 = enc;
         }
+        enc = (unsigned short)enc;
         lbl_80557D90 = fn_8039E468;
     }
+set:
     if (encode <= 5) {
         lbl_805570B0 = encode;
         if (encode >= 3)
