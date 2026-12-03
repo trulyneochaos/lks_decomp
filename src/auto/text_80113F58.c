@@ -21,14 +21,14 @@ public:
     V1(a120) V1(a121) V1(a122) V1(a123) V1(a124) V1(a125) V1(a126) V1(a127)
     V1(a128) V1(a129) V1(a130) V1(a131) V1(a132) V1(a133) V1(a134) V1(a135)
     V1(a136) V1(a137) V1(a138) V1(a139) V1(a140) V1(a141) V1(a142) V1(a143)
-    V1(a144) V1(a145) V1(a146) V1(a147) V1(a148) V1(a149) V1(a150)
+    V1(a144) V1(a145) V1(a146) V1(a147) V1(a148) V1(a149)
     virtual void vF(int);
 };
 
 extern int fn_80230F94(char *p);
 extern int fn_800AEE70(void);
 extern char *fn_800B3CE4(int a, int b);
-void fn_80113F58(char *self, int add)
+extern "C" void fn_80113F58(char *self, int add)
 {
     char *obj;
     int v;
@@ -36,7 +36,7 @@ void fn_80113F58(char *self, int add)
     if ((unsigned short)fn_80230F94(self + 0x360) == 0xc3a1) {
         obj = fn_800B3CE4(fn_800AEE70(), *(int *)(self + 0x4a8));
         if (obj != 0) {
-            (*(void (**)(char *, int))(*(int *)obj + 0xd0))(obj, 0xf);
+            ((Obj *)obj)->vF(0xf);
             *(unsigned char *)(obj + 0x287) = 1;
             return;
         }
