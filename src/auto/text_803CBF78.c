@@ -116,6 +116,9 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         case 'u':
         case 'x':
         case 'X':
+            if (conv == 'o' || conv == 'u' || conv == 'x' || conv == 'X') {
+            }
+        do_unsigned:
             if (format.len == 3)
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 4)
