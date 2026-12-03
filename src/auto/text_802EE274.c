@@ -19,3 +19,9 @@ int fn_802EE2A8(char *p) { return *(unsigned int *)(p + 0x1c) <= *(unsigned int 
 
 void fn_802EE2C8(char *p, int v) { *(int *)(p + 0x1c) += v; }
 
+extern char lbl_804E1258[];
+void *fn_802EE2D8(void)
+{
+    return lbl_804E1258;
+}
+
