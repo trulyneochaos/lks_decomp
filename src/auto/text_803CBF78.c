@@ -19,7 +19,6 @@ typedef struct {
     unsigned char unk7;
     int width;
     int prec;
-    int unk10;
 } fmt_t;
 
 extern char stringBase0_80494708[];
