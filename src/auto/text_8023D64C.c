@@ -12,7 +12,6 @@ extern "C" char lbl_804775C0[];
 #pragma use_lmw_stmw on
 extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
-extern "C" void __dt__9CPackFileFv(CPackFile *, int);
 extern "C" void fn_8023D64C(void *self, char *package, void *arg)
 {
     char pack[0x1c];
