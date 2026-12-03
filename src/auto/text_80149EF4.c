@@ -14,7 +14,7 @@ typedef struct {
 
 typedef struct {
     unsigned char unk0;
-    char pad1[0x2e0];
+    char pad1[0x2dc];
     void *unk2e0;
     unsigned char unk2e4;
     int unk2e8;
