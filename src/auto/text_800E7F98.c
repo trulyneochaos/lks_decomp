@@ -3,7 +3,6 @@
 
 typedef struct Vec3 { float x, y, z; } Vec3;
 
-int fn_800E786C(float *out, float *a, float *b);
 int fn_800E7F98(float *out, float *a, float *b, float *c)
 {
     out[0] = a[0] + b[0];
