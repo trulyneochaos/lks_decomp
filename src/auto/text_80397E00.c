@@ -1,6 +1,9 @@
 extern double __ppc_fp_zero;
 extern double __ppc_fp_one;
 
+extern double __ppc_fp_zero;
+extern double __ppc_fp_one;
+
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 
 extern unsigned char lbl_80557170;
@@ -664,7 +667,7 @@ void PPCDisableSpeculation(void)
 
 void PPCSetFpNonIEEEMode(void)
 {
-    (void)(0.0f / 0.0f);
+    (void)(__ppc_fp_one / __ppc_fp_zero);
 }
 
 struct OSContext;
@@ -1011,7 +1014,7 @@ unsigned int fn_8039A820(void)
 }
 
 void* OSGetStackPointer(void) {
-    return 0;
+    return (void*)0;
 }
 
 void* memset(void* dst, int val, unsigned long n);
@@ -1794,13 +1797,11 @@ void fn_803A3254(long long ticks)
 }
 
 unsigned long __mftb(void);
-#pragma push
-#pragma inline on
+#pragma inline __mftb
 unsigned int OSGetTick(void)
 {
-    return (unsigned int)__mftb();
+    return __mftb();
 }
-#pragma pop
 long long fn_803A338C(long long time)
 {
     int enabled = OSDisableInterrupts();
