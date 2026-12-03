@@ -5,7 +5,6 @@
 class B8 {
 public:
     virtual void v08();
-    virtual void v0C();
     virtual void v14();
 };
 
