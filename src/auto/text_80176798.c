@@ -10,25 +10,24 @@ typedef struct Vec {
 extern void OSReport(const char *, ...);
 extern int fn_801813B0(char *, float *);
 extern float fn_8016F998(char *);
-extern int fn_80181410(void *, float *);
+extern int fn_80181410(void *, Vec *);
 extern char lbl_8046D320[];
 int fn_80176798(char *self, int mode)
 {
-    float a[3];
-    float b[3];
-    float c[3];
+    Vec a;
+    Vec b;
+    Vec c;
     float f;
-    float t;
 
     if (mode != 10) {
         OSReport(lbl_8046D320 + 0x18);
         return 0;
     }
-    fn_801813B0(self + 0x18, a);
-    fn_801813B0(self + 0x30, b);
+    fn_801813B0(self + 0x18, (float *)&a);
+    fn_801813B0(self + 0x30, (float *)&b);
     f = fn_8016F998(self + 0x48);
-    c[0] = a[0] + (b[0] - a[0]) * f;
-    c[1] = a[1] + (b[1] - a[1]) * f;
-    c[2] = a[2] + (b[2] - a[2]) * f;
-    return fn_80181410(self, c);
+    c.x = a.x + (b.x - a.x) * f;
+    c.y = a.y + (b.y - a.y) * f;
+    c.z = a.z + (b.z - a.z) * f;
+    return fn_80181410(self, &c);
 }
