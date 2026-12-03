@@ -58,6 +58,44 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     return 0;
 }
+
+char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
+{
+    unsigned int count = 0;
+    bool fill = false;
+    unsigned int nameLen;
+    CPackInfo::PackHeaderAccess header;
+    if (PackageType == 1) {
+        return (char*)fn_800A2474(&Padding1);
+    }
+    if (PackageType != 2) {
+        return 0;
+    }
+    if (info != 0 && max != 0) {
+        fill = true;
+    }
+    nameLen = strlen(name);
+    SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(&header, &PackInfo);
+    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
+        char* fileName = header.GetFileName();
+        unsigned int fileNameLen = strlen(fileName);
+        if (fileNameLen > nameLen && strcmp(fileName + (fileNameLen - nameLen), name) == 0) {
+            count++;
+            if (fill) {
+                *(int*)((char*)info + 0) = header.GetFileNameLength();
+                *(int*)((char*)info + 4) = header.GetFileSize();
+                *(int*)((char*)info + 8) = (int)header.GetFileName();
+                if (count >= max) {
+                    break;
+                }
+                info = (char*)info + 12;
+            }
+        }
+        header.AdvanceHeader();
+    }
+    return (char*)count;
+}
+
 #pragma force_active reset
 #pragma inline_depth 0
 char* CPackFile::GetFileType()
@@ -65,4 +103,24 @@ char* CPackFile::GetFileType()
     int unused;
     return LoadPackage((char*)this, &unused, 0);
 }
+
+int CPackFile::GetFileFromPack(const char* name, void* info)
+{
+    CPackInfo::PackHeaderAccess header;
+    if (PackageType != 2) {
+        return 0;
+    }
+    CPackInfo::SetPackHeader(&header, &PackInfo);
+    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
+        if (strcmp(header.GetFileName(), name) == 0) {
+            *(int*)((char*)info + 0) = header.GetFileNameLength();
+            *(int*)((char*)info + 4) = header.GetFileSize();
+            *(int*)((char*)info + 8) = (int)header.GetFileName();
+            return 1;
+        }
+        header.AdvanceHeader();
+    }
+    return 0;
+}
+
 #pragma inline_depth reset
