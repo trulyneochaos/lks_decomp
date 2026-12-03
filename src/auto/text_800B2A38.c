@@ -11,16 +11,16 @@ void fn_800EF3E4(int, int);
 void fn_800B2A38(char *self, int arg)
 {
     unsigned short buf[4];
-    int out;
+    int tmp[4];
     unsigned int i;
     char *p;
     int *obj;
     int ret;
 
     if (*(unsigned char *)(self + 0x78ad) != 0) {
-        buf[0] = 0x22;
-        buf[1] = 0x22;
-        fn_800647FC(buf, lbl_805553D0, &out, 0);
+        tmp[0] = 0x22;
+        tmp[1] = 0x22;
+        fn_800647FC((unsigned short *)tmp, lbl_805553D0, tmp, 0);
         i = 0;
         p = self;
         do {
