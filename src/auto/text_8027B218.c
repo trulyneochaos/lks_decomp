@@ -5,10 +5,10 @@ extern char lbl_80479FC0[];
 extern void fn_8045BE3C(const char *file, int line, const char *format, ...);
 extern void fn_80290A30(int, int *);
 typedef struct VT8027B218 { char pad[0x2c]; void (*f)(int *); } VT8027B218;
-#pragma global_optimizer off
 void fn_8027B218(int *self, int index)
 {
     int ok = 0;
+    VT8027B218 *vt;
     if (index >= 0 && index <= 0x7f) {
         ok = 1;
     }
@@ -19,6 +19,7 @@ void fn_8027B218(int *self, int index)
     if (self[4] != 0) {
         fn_80290A30(self[4], self);
     }
-    (*(void (**)(int *))(*self + 0x2c))(self);
+    vt = *(VT8027B218 **)self;
+    vt->f(self);
 }
 #pragma global_optimizer reset
