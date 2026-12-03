@@ -9,4 +9,11 @@ void fn_80099310(const unsigned char *object, unsigned char *bytes)
     bytes[2] = object[7];
     bytes[3] = object[8];
 }
+
+extern char lbl_804D9964[];
+void *fn_80099334(void)
+{
+    return lbl_804D9964;
+}
+
 #pragma scheduling reset
