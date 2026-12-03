@@ -32,6 +32,7 @@ static inline void vec3Add(register const Vec3* a, register const Vec3* b, regis
     }
 }
 
+// this comment mentions asm
 extern int fn_8008A0C0(void* p);
 void fn_80058E08(Thing* self, const Vec3* src)
 {
