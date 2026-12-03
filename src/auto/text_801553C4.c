@@ -12,5 +12,18 @@ public:
     virtual void v28(char *name, int val);
     virtual int v2C();
 };
+void fn_801553C4(char *, char *, int);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_801553C4(char *self, char *name, int val) {
+    strcpy(self + 0xc, name);
+    *(int *)(self + 0x4c) = val;
+    if ((*(V154c **)(self + 0x8c))->v2C() == 0) {
+        fn_8015366C(self, 1, 1);
+    } else {
+        (*(V154c **)(self + 0x8c))->v28(name, val);
+    }
 }
 #pragma cplusplus reset
