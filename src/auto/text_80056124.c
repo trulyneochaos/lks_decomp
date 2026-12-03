@@ -27,7 +27,4 @@ void fn_80056124(char *self, int arg)
         slot++;
     }
 }
-typedef struct {
-    char pad[0x4c8];
-    char f4c8;
-} Obj80056124;
+
