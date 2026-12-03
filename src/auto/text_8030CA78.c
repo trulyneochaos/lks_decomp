@@ -55,8 +55,14 @@ void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, flo
     m->m[2][2] = sz;
 #pragma global_optimizer reset
 }
-typedef struct Vec2P_8030CA78 { float x, y, z; } Vec2P_8030CA78;
-static inline void mtxScalePS2(Mtx8030CA78* m, const Vec2P_8030CA78* v, float s) {
+#pragma push
+#pragma fp_contract on
+#pragma pool_data off
+#pragma ppc_unroll_limit 0
+#pragma scheduling on
+#pragma strict_float off
+#pragma vector on
+void fn_8030CA78c(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     m->m[0][0] = v->y * s;
     m->m[0][1] = v->x * s;
     m->m[0][2] = 0.0f;
@@ -67,6 +73,4 @@ static inline void mtxScalePS2(Mtx8030CA78* m, const Vec2P_8030CA78* v, float s)
     m->m[2][1] = 0.0f;
     m->m[2][2] = s;
 }
-void fn_8030CA78b(Mtx8030CA78* m, const Vec2P_8030CA78* v, float s) {
-    mtxScalePS2(m, v, s);
-}
+#pragma pop
