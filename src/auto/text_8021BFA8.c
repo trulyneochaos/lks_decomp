@@ -4,12 +4,6 @@
 void fn_8029EE30(char *p);
 void fn_800724AC(char *p);
 void fn_8021D418(char *p);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-#pragma cplusplus on
-extern "C" void fn_8029EE30(char *);
-extern "C" void fn_800724AC(char *);
-extern "C" void fn_8021D418(char *);
 #pragma optimize_for_size on
 int fn_8021BFA8(char *p)
 {
