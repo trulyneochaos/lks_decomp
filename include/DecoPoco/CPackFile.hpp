@@ -14,7 +14,6 @@ class CPackFileBase
 {
 	public:
 		CPackFileBase() : Padding1(0) {}
-		virtual ~CPackFileBase() {}
 	public:
 		// Padding1 is a class in the original: its inline ctor and dtor are what store 0
 		// into 0x8 before the vptr in the ctors and behind the addic./beq guard in ~CPackFile.
