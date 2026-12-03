@@ -47,8 +47,16 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   lf.pad1 = (lf.len = 0);
   lf.width = 0;
   lf.prec = 0;
+  c = *(p + 1);
+  lf.left = 1;
+  lf.width_set = found * 0;
+  lf.prec_set = 0;
+  lf.prec_set2 = 0;
+  lf.pad1 = (lf.len = 0);
+  lf.width = 0;
+  lf.prec = 0;
   q = p;
-  if ((c = *(++q)) == '%')
+  if (c == '%')
   {
     lf.len = c;
     *f = lf;
