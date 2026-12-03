@@ -15,7 +15,7 @@ typedef struct {
     unsigned char field_0x148;
 } Thing;
 
-#define LKS_X lks_helper(0, 0)
+#define LKS_X lks_helper(0, 0) /* asm */
 static inline void lksT2(register float* m, register const float* v)
 {
     m[0] = v[0];
