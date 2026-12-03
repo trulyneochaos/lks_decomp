@@ -1,4 +1,5 @@
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 #pragma cplusplus on
 class A {
 public:
