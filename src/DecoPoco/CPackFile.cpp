@@ -110,27 +110,4 @@ int CPackFile::GetFileFromPack(const char* name, void* info)
 }
 
 #pragma inline_depth reset
-	int CPackFile::GetPackageType(char* FilePointer)
-{
-    char magicF[5];
-    char magicG[4];
-    int i;
-    for (i = 0; i < 5; ++i) {
-        magicF[i] = lbl_805588D0[i];
-    }
-    for (i = 0; i < 4; ++i) {
-        magicG[i] = lbl_805588D8[i];
-    }
-    if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
-        FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
-        PackageType = 1;
-        return fn_800A23E4((char*)this + 8, FilePointer);
-    }
-    if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
-        FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        PackInfo.SetPackFile(FilePointer);
-        PackageType = 2;
-        return 1;
-    }
-    return 0;
-}
+	
