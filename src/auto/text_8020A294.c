@@ -66,3 +66,9 @@ void fn_8020A370(int *p)
   *p = 0;
 }
 
+extern char lbl_804DF3D8[];
+void *fn_8020A37C(void)
+{
+    return lbl_804DF3D8;
+}
+
