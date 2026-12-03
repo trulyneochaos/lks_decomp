@@ -7,3 +7,23 @@ extern void fn_802C21AC(int self);
 extern void fn_802C1BF4(int self);
 extern void fn_802C1EAC(int self);
 extern void fn_802C2008(int self);
+
+void fn_802C1474(int self)
+{
+    unsigned char c;
+
+    if (*(unsigned char *)(self + 0x46) == 0)
+        return;
+    fn_802322A0();
+    fn_803A1B6C((void *)(self + 0x10));
+    c = *(unsigned char *)(self + 0xc);
+    if (c == 0) {
+        fn_802C21AC(self);
+    } else if (c == 1) {
+        fn_802C1BF4(self);
+    } else if (c == 2) {
+        fn_802C1EAC(self);
+    } else if (c == 3) {
+        fn_802C2008(self);
+    }
+}
