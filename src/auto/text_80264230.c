@@ -36,6 +36,7 @@ extern "C" int fn_802ED91C(char *);
 extern "C" void fn_80085084(float);
 extern "C" float lbl_8055CB14;
 
+extern "C" int fn_80264230(Object80264230 *self);
 extern "C" int fn_80264230(Object80264230 *self)
 {
     if (fn_802ED934((char *)self + 0x604) != 0) {
