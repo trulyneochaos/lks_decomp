@@ -9,7 +9,7 @@ void *memcpy(void *, const void *, unsigned long);
 int fn_8008FBA8(void *, void *);
 #pragma use_lmw_stmw on
 #pragma exception_handling on
-#pragma pool_data off
+#pragma cplusplus on
 int fn_800BAE30(char *self, void *src)
 {
     void *dest;
