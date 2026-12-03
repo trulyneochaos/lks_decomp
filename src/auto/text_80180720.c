@@ -17,6 +17,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
+    virtual void v13();
 };
 #pragma cplusplus reset
 
