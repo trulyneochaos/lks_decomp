@@ -15,7 +15,8 @@ static inline void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float 
     m->m[2][0] = 0.0f;
     m->m[2][1] = 0.0f;
     m->m[2][2] = s;
-}void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
+}
+ fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     vec2ToMtxScale(m, v, s);
 }
 
