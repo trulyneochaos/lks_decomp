@@ -24,22 +24,34 @@ extern void fn_80133050(void *);
 #pragma cplusplus on
 extern "C" void fn_80148D08(char *self, int flag)
 {
-    short v;
-
-    if (flag != 0) {
-        fn_8014A688();
+  short v;
+  short c;
+  if (flag != 0)
+  {
+    fn_8014A688();
+  }
+  v = (short) ((Base148D08 *) (*((void **) (self + 0x28))))->get();
+  fn_802C6298(v);
+  v = ((Base148D08 *) (*((void **) (self + 0x28))))->get();
+  c = lbl_8055AA38;
+  if (c == v)
+  {
+    if (self)
+    {
+      fn_802C6C54();
     }
-    v = (short)((Base148D08 *)*(void **)(self + 0x28))->get();
-    fn_802C6298(v);
-    v = (short)((Base148D08 *)*(void **)(self + 0x28))->get();
-    if (lbl_8055AA38 == v) {
-        fn_802C6C54();
-    } else {
-        v = (short)((Base148D08 *)*(void **)(self + 0x28))->get();
-        fn_802C6BF8(v);
-        *(short *)(*(int *)(self + 0x30) + 0x406) = -1;
+    else
+    {
+      fn_802C6C54();
     }
-    fn_80133050(*(void **)(self + 0x34));
-    self[0x2e0] = 0;
+  }
+  else
+  {
+    v = (short) ((Base148D08 *) (*((void **) (self + 0x28))))->get();
+    fn_802C6BF8(v);
+    *((short *) ((*((int *) (self + 0x30))) + 0x406)) = -1;
+  }
+  fn_80133050(*((void **) (self + 0x34)));
+  self[0x2e0] = 0;
 }
 #pragma cplusplus reset
