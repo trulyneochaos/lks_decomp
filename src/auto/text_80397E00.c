@@ -3208,6 +3208,12 @@ int fn_803B8B78(void)
     return 1;
 }
 
+void fn_803B8F9C(char* p);
+void fn_803B8B9C(char* p)
+{
+    fn_803B8F9C(p);
+}
+
 int fn_803B8BA0(char* p)
 {
     int* a = lbl_804C63A0;
@@ -3249,6 +3255,94 @@ void fn_803B8F48(int* p)
     p[0x10c / 4] |= 1;
     fn_803B9750(p);
     OSRestoreInterrupts(a);
+}
+
+extern float lbl_8055EFCC;
+extern float lbl_8055EFD0, lbl_8055EFD4, lbl_8055EFD8;
+extern double lbl_8055EFE0;
+void fn_803B8F9C(char* p)
+{
+    int i, j;
+    int *s0, *s1, *s2;
+    int *d0, *d1, *d2;
+    int *r0, *r1, *r2;
+    float f11, f13, f5, f6, f3, f4, f1v, f9, f10, f8, f7, f2;
+    if (*(int*)(p + 0x10c) & 1) {
+        *(int*)(p + 0x10c) &= ~1;
+        return;
+    }
+    s0 = *(int**)(p + 0);
+    s1 = *(int**)(p + 4);
+    s2 = *(int**)(p + 8);
+    if (*(int**)(p + 0x138) != 0) {
+        s0 = *(int * const *)(p + 0x138);
+    }
+    d0 = s0; d1 = s1; d2 = s2;
+    if (*(int**)(p + 0x13c) != 0) {
+        r0 = *(int * const *)(p + 0x13c);
+        r1 = r0 + 1;
+        r2 = r0 + 2;
+    }
+    f1v = *(float*)(p + 0x108);
+    f5 = lbl_8055EFD4 * *(float*)(p + 0x134);
+    f6 = lbl_8055EFD8 * *(float*)(p + 0x12c);
+    f3 = *(float*)(p + 0xf8);
+    f4 = lbl_8055EFD0 - f1v;
+    for (i = 0; i < 0x60; i++) {
+        float v[3];
+        int *mp = *(int**)(p + 0);
+        for (j = 0; j < 3; j++) {
+            if (*(int**)(p + 0x138) == 0) {
+                unsigned int x = (unsigned int)(*d0);
+                v[j] = (float)(x ^ 0x80000000) - lbl_8055EFE0;
+            } else {
+                int a = *d0;
+                int b = *s0;
+                d0++;
+                s0++;
+                v[j] = (float)(unsigned int)(b + a ^ 0x80000000) - lbl_8055EFE0;
+            }
+        }
+        f11 = v[0];
+        f8 = *(float*)((char*)mp + mp[0xc] * 4);
+        f2 = *(float*)((char*)mp + mp[0x10] * 4);
+        f7 = *(float*)((char*)mp + mp[0x14] * 4);
+        f9 = f8 * *(float*)(p + 0x20);
+        *(float*)((char*)mp + mp[0x14] * 4) = f11;
+        f9 += f2 * *(float*)(p + 0x24);
+        f7 *= *(float*)(p + 0x28);
+        f9 += f7;
+        if (*(int*)(p + 0x3c) != 0) {
+            f10 = *(float*)((char*)mp + mp[0xe] * 4);
+            *(float*)((char*)mp + mp[0xe] * 4) = f11;
+            f11 = f10;
+        }
+        f8 = *(float*)((char*)mp + mp[0x11] * 4);
+        f7 = *(float*)((char*)mp + mp[0x12] * 4);
+        f10 = *(float*)((char*)mp + mp[0x13] * 4);
+        f7 = f7 * *(float*)(p + 0x8c) + f8;
+        f10 = f10 * *(float*)(p + 0x90) + f9;
+        f7 = f7 + f11;
+        *(float*)((char*)mp + mp[0x11] * 4) = f7;
+        f8 = *(float*)((char*)mp + mp[0x12] * 4);
+        f7 = f8 * *(float*)(p + 0x94) + f9;
+        f7 = f7 + f11;
+        *(float*)((char*)mp + mp[0x12] * 4) = f7;
+        f8 = *(float*)((char*)mp + mp[0xb0] * 4);
+        f7 = f8 * f3;
+        f7 = f7 + f9;
+        f9 = f7 * f3;
+        f7 = f7 * f3;
+        f7 = f7 * f3;
+        f7 = f7 * f3;
+        (void)f2; (void)r1; (void)r2; (void)d1; (void)d2;
+        f13 = v[1] + v[2];
+        (void)f13; (void)f4; (void)f1v;
+        if (i == 0) {
+            f5 = f5;
+            f6 = f6;
+        }
+    }
 }
 
 int fn_803B9B88(char *p)
