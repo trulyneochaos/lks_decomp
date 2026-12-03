@@ -11,7 +11,6 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
 {
     register float t0, t1, t2;
     register float u0, u1;
-    m->m[0][0] = v->x;
     u0 = v->x;
     u1 = v->y;
     t0 = u0 * sx;
