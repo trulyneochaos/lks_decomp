@@ -18,7 +18,7 @@ int fn_8013C87C(void *self, void *cursor, unsigned int count)
     right = fn_801336B4(self, &cursor);
     now = fn_8012EDDC();
     entry = *(int **)((char *)self + 8) + index * 2;
-    entry[1] = now - (now / (right - left)) * (right - left) + left + 1;
+    entry[1] = now % (right - left) + left + 1;
     entry[0] = 2;
     return 0;
 }
