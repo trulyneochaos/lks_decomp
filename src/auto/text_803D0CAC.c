@@ -9932,6 +9932,12 @@ void fn_8043CAD4(unsigned char* p)
     } while (i < 4);
 }
 
+unsigned short fn_8043CDD8(const char *self)
+{
+    const char *data = *(const char *const *)(self + 0xc);
+    return *(const unsigned short *)(data + 8);
+}
+
 extern float lbl_80495D90[];
 extern unsigned char lbl_804D2F50[];
 #pragma global_optimizer off
