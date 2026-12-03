@@ -43,3 +43,5 @@ void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, flo
 }
 extern void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v,
                            float sx, float sy, float sz);
+extern void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v,
+                           float sx, float sy, float sz);
