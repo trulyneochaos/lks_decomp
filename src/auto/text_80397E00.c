@@ -1203,10 +1203,9 @@ void __OSInterruptInit(void)
     *(unsigned int*)0x800000C8 = 0;
     *(unsigned int*)0xCC003004 = 0xF0;
     *(unsigned int*)0xCD000034 = 0x40000000;
-    __OSMaskInterrupts(0x1D10);
+    __OSMaskInterrupts(0x10 | 0x100 | 0x400 | 0x800 | 0x1000);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
-
 
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
