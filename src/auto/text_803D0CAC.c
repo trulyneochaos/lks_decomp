@@ -1138,7 +1138,7 @@ extern void TRKEXICallBack(int chan, OSContext* context);
 #pragma peephole off
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
     gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
-    gDBCommTable.unk_0x18(&gDBCommTable);
+    ((DBCommTable*)&gDBCommTable)->unk_0x18((DBCommTable*)&gDBCommTable);
     return 0;
 }
 #pragma peephole reset
