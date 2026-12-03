@@ -14,9 +14,9 @@ typedef struct {
     unsigned char unk2;
     unsigned char width_set;
     unsigned char unk4;
-    unsigned char len;
+    char len;
     unsigned char unk6;
-    unsigned char conv;
+    char conv;
     unsigned char unk8;
     unsigned char prec_set;
     int width;
@@ -28,10 +28,15 @@ extern char lbl_804C7E90[];
 extern char wstringBase0_80557228;
 #include <stddef.h>
 
+extern char *long2str(int, char *, fmt_t);
+extern char *longlong2str(long long, char *, fmt_t);
+extern char *float2str(double, char *, fmt_t);
+extern char *double2hex(double, char *, fmt_t);
+extern char lbl_80494708[];
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
     fmt_t f;
-    char buf[0x270];
+    char buf[0x200];
     int n = 0;
     int len;
     const char *q;
@@ -39,7 +44,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
     char *str;
     unsigned int l;
     unsigned char c;
-    long long ll;
+    int v;
     char padc;
 
     padc = ' ';
@@ -59,73 +64,60 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         if (len != 0 && write(p, fmt, len) == 0)
             return -1;
         fmt = parse_format_803CA7F4((char *)q, arg, &f);
-        if (fmt == 0)
-            return -1;
-        c = f.conv;
-        switch (c) {
+        switch (f.conv) {
         case 'd':
         case 'i':
-            switch (f.len) {
-            case 3:
-            case 7:
-            case 8:
-                ll = *(int *)__va_arg(arg, 1);
-                break;
-            case 4:
-            case 6:
-                {
-                    void *a = __va_arg(arg, 2);
-                    ll = *(long long *)a;
-                }
-                break;
-            default:
-                ll = *(int *)__va_arg(arg, 1);
-                break;
-            }
-            if (f.len == 2)
-                ll = (short)ll;
-            if (f.len == 1)
-                ll = (signed char)ll;
-            if (f.len == 4 || f.len == 6)
-                str = (char *)longlong2str((int)ll, (int)(ll >> 32), buf + 0x10, buf + 0x10);
+            if (f.len == 3)
+                v = *(int *)__va_arg(arg, 1);
+            else if (f.len == 4)
+                v = *(long long *)__va_arg(arg, 2);
+            else if (f.len == 6)
+                v = *(long long *)__va_arg(arg, 2);
+            else if (f.len == 7)
+                v = *(int *)__va_arg(arg, 1);
+            else if (f.len == 8)
+                v = *(int *)__va_arg(arg, 1);
             else
-                str = (char *)long2str((int)ll, buf + 0x10, buf + 0x10);
+                v = *(int *)__va_arg(arg, 1);
+            if (f.len == 2)
+                v = (short)v;
+            if (f.len == 1)
+                v = (signed char)v;
+            if (f.len == 4 || f.len == 6)
+                str = longlong2str(v, buf + 0x200, f);
+            else
+                str = long2str(v, buf + 0x200, f);
             if (str == 0)
                 return -1;
-            len = buf + 0x10 - str;
+            len = buf + 0x200 - 1 - str;
             break;
         case 'o':
         case 'u':
         case 'x':
         case 'X':
-            switch (f.len) {
-            case 3:
-            case 7:
-            case 8:
-                ll = *(int *)__va_arg(arg, 1);
-                break;
-            case 4:
-            case 6:
-                {
-                    void *a = __va_arg(arg, 2);
-                    ll = *(long long *)a;
-                }
-                break;
-            default:
-                ll = *(int *)__va_arg(arg, 1);
-                break;
-            }
-            if (f.len == 2)
-                ll = (unsigned short)ll;
-            if (f.len == 1)
-                ll = (unsigned char)ll;
-            if (f.len == 4 || f.len == 6)
-                str = (char *)longlong2str((int)ll, (int)(ll >> 32), buf + 0x10, buf + 0x10);
+            if (f.len == 3)
+                v = *(int *)__va_arg(arg, 1);
+            else if (f.len == 4)
+                v = *(long long *)__va_arg(arg, 2);
+            else if (f.len == 6)
+                v = *(long long *)__va_arg(arg, 2);
+            else if (f.len == 7)
+                v = *(int *)__va_arg(arg, 1);
+            else if (f.len == 8)
+                v = *(int *)__va_arg(arg, 1);
             else
-                str = (char *)long2str((int)ll, buf + 0x10, buf + 0x10);
+                v = *(int *)__va_arg(arg, 1);
+            if (f.len == 2)
+                v = (unsigned short)v;
+            if (f.len == 1)
+                v = (unsigned char)v;
+            if (f.len == 4 || f.len == 6)
+                str = longlong2str(v, buf + 0x200, f);
+            else
+                str = long2str(v, buf + 0x200, f);
             if (str == 0)
                 return -1;
-            len = buf + 0x10 - str;
+            len = buf + 0x200 - 1 - str;
             break;
         case 'e':
         case 'E':
@@ -136,25 +128,22 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             {
                 double d;
                 d = *(double *)__va_arg(arg, 3);
-                if (c == 'g' || c == 'G')
-                    str = (char *)float2str(d, buf + 0x10, buf + 0x10);
-                else
-                    str = (char *)double2hex(d, buf + 0x10, buf + 0x10);
+                str = float2str(d, buf + 0x200, f);
             }
             if (str == 0)
                 return -1;
-            len = buf + 0x10 - str;
+            len = buf + 0x200 - 1 - str;
             break;
         case 'a':
         case 'A':
             {
                 double d;
                 d = *(double *)__va_arg(arg, 3);
-                str = (char *)double2hex(d, buf + 0x10, buf + 0x10);
+                str = double2hex(d, buf + 0x200, f);
             }
             if (str == 0)
                 return -1;
-            len = buf + 0x10 - str;
+            len = buf + 0x200 - 1 - str;
             break;
         case 's':
             if (f.len == 5) {
@@ -169,20 +158,18 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 if (s == 0)
                     s = &lbl_804C7E90[0x2a];
             }
-            if (f.left == 0) {
-                if (f.prec_set == 0) {
-                    len = strlen(s);
-                } else {
-                    char *r = memchr(s, 0, f.prec);
-                    len = f.prec;
-                    if (r != 0)
-                        len = r - s;
-                }
-            } else {
+            if (f.left != 0) {
                 c = *s++;
                 len = 1;
                 if (f.prec_set != 0 && f.prec < (int)c)
                     len = f.prec;
+            } else if (f.prec_set == 0) {
+                len = strlen(s);
+            } else {
+                char *r = memchr(s, 0, f.prec);
+                len = f.prec;
+                if (r != 0)
+                    len = r - s;
             }
             str = (char *)s;
             break;
@@ -194,34 +181,32 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'n':
             {
                 int *ip = *(int **)__va_arg(arg, 1);
-                switch (f.len) {
-                case 0:
-                case 3:
-                case 7:
-                case 8:
-                    *ip = n;
-                    break;
-                case 2:
+                if (f.len == 2) {
                     *(short *)ip = n;
-                    break;
-                case 4:
-                case 6:
+                } else if (f.len == 4 || f.len == 6) {
                     *(long long *)ip = n;
-                    break;
+                } else {
+                    *ip = n;
                 }
             }
             continue;
         case 'c':
-            c = *(int *)__va_arg(arg, 1);
-            str = (char *)&c;
+            buf[0] = *(int *)__va_arg(arg, 1);
+            str = buf;
             len = 1;
             break;
         case '%':
-        default:
-            c = '%';
-            str = (char *)&c;
+            buf[0] = '%';
+            str = buf;
             len = 1;
             break;
+        case 0xFF:
+        default:
+            len = strlen(fmt);
+            n += len;
+            if (len != 0 && write(p, fmt, len) == 0)
+                return -1;
+            return n;
         }
         if (f.left != 0) {
             padc = ' ';
@@ -235,7 +220,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                     len--;
                 }
             }
-            while (len < f.widthy) {
+            while (len < f.width) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
@@ -244,7 +229,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         if (len != 0 && write(p, str, len) == 0)
             return -1;
         if (f.left == 0) {
-            while (len < f.widthy) {
+            while (len < f.width) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
