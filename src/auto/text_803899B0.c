@@ -17,8 +17,6 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
 void *fn_803899B0(void *self, int flag)
 {
     if (self != 0) {
