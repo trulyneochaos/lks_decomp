@@ -15,16 +15,15 @@ extern "C" void fn_802529F8(void*, int);
 void fn_802529F8(void*, int);
 extern "C" void fn_800B8D60(char* self, unsigned int id)
 {
-    unsigned int i;
-    for (i = 0; i < 0x40; i++) {
-        B8Obj* o = *(B8Obj**)(self + 0x76e4);
-        if (o != 0) {
-            if (id == (o->getId() & 0xffff)) {
-                if (o->sub.query() == 0) {
-                    fn_802529F8(o, 9);
-                }
-            }
+    char* p = self;
+    B8Obj* o;
+    unsigned int i = 0;
+    while (i < 0x40) {
+        o = *(B8Obj**)(p + 0x76e4);
+        if (o && id == (o->getId() & 0xffff) && o->sub.query() == 0) {
+            fn_802529F8(o, 9);
         }
-        self += 4;
+        p += 4;
+        i++;
     }
 }
