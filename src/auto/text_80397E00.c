@@ -1,9 +1,6 @@
 extern double __ppc_fp_zero;
 extern double __ppc_fp_one;
 
-extern double __ppc_fp_zero;
-extern double __ppc_fp_one;
-
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 
 extern unsigned char lbl_80557170;
