@@ -85,9 +85,9 @@ struct Entry8016E4DC {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma optimize_for_size on
-void *fn_8016E4DC(char *self, int index)
+extern "C" void *fn_8016E4DC(char *self, int index)
 {
-    void *entry;
+    Entry8016E4DC *entry;
     int offset;
     if (index >= 0x24) {
         return 0;
@@ -96,11 +96,11 @@ void *fn_8016E4DC(char *self, int index)
         return 0;
     }
     offset = index * 4;
-    entry = *(void **)(*(char **)(self + 0x30) + offset);
+    entry = *(Entry8016E4DC **)(*(char **)(self + 0x30) + offset);
     if (entry == 0) {
         return 0;
     }
-    if ((*(unsigned int (***)(void *))entry)[0x134 / 4](entry) != 2) {
+    if (entry->v75() != 2) {
         return 0;
     }
     return *(void **)(*(char **)(self + 0x30) + offset);
