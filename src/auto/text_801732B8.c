@@ -49,7 +49,7 @@ extern "C" int fn_801732B8(void *self, int mode)
         p = fn_8017FA20(n);
         lbl_80555C18 = fn_801808D0();
         v = fn_80180A94(p);
-        r =         r = v->v3(n);
+        r = v->v3(n);
         fn_802EF168()->field14 = r;
         fn_802EF4A4(fn_802EF168(), fn_8016FEB0(self));
     }
