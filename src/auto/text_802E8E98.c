@@ -37,4 +37,4 @@ void fn_802E8E98(int param_1, unsigned int param_2, unsigned int param_3, unsign
         }
     }
 }
-typedef struct { int a, b, c, d, e; } V5;
+
