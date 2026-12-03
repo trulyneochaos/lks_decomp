@@ -6,5 +6,5 @@ typedef struct {
     unsigned int field8;
 } Blk;
 
-extern unsigned char lbl_804B1B04[];
-extern unsigned char lbl_804B1AE0[];
+extern char lbl_804B1B04[];
+extern char lbl_804B1AE0[];
