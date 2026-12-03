@@ -67,9 +67,9 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
     float x = v->x;
     float y = v->y;
+    float z = 0.0f;
     float xs = x * sx;
     float ys = y * sy;
-    float z = 0.0f;
     m->m[0][0] = ys;
     m->m[0][1] = xs;
     m->m[0][2] = z;
