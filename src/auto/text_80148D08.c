@@ -31,13 +31,3 @@ void fn_80148D08(char *self, int flag)
     fn_80133050(*(void **)(self + 0x34));
     self[0x2e0] = 0;
 }
-#pragma cplusplus on
-class Base148D08 {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    virtual short get();
-};
-#pragma cplusplus reset
