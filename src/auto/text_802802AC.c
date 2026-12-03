@@ -3,7 +3,7 @@
 
 extern char lbl_8047B128[];
 extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern void fn_803B8F9C(char *);
+extern void fn_803B8F9C(char *, char *);
 void fn_802802AC(char *self, int pre, int *info, unsigned int len, int preMax, int fused)
 {
     int buf[3];
@@ -21,6 +21,6 @@ void fn_802802AC(char *self, int pre, int *info, unsigned int len, int preMax, i
         buf[0] = info[0];
         buf[1] = info[1];
         buf[2] = info[2];
-        fn_803B8F9C((char *)buf);
+        fn_803B8F9C((char *)buf, self + 0x44);
     }
 }
