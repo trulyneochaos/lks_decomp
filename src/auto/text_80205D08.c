@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_80116BD0(void);
-int fn_80122A28();
 int fn_80205D08(int *self)
 {
     int *p = (int *)fn_80122A28(self, 2);
