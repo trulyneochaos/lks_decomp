@@ -1,17 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_802318F0(void *, unsigned short);
+extern void fn_802318F0(void *, int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_802D2824(char *self) {
-    unsigned short v = 0xFFFF;
     char *p = self + 4;
-    int i = 0;
+    int i;
     int j;
     char *q;
     char *r;
 
+    i = 0;
     do {
         *(short *)(self + 0x124) = 0;
         j = 0;
@@ -19,7 +19,7 @@ void fn_802D2824(char *self) {
         r = p;
         do {
             *(short *)(q + 4) = 0;
-            fn_802318F0(r + 8, v);
+            fn_802318F0(r + 8, 0xFFFF);
             *(char *)(q + 8) = 0;
             j++;
             r += 0x24;
