@@ -5563,6 +5563,29 @@ void fn_803F8A58(int a, void *b, int c) {
     memcpy(lbl_80544C58 + 0x22, b, c);
 }
 
+void fn_803F8D30(void* self, int b, int c, void* d, void* e)
+{
+    unsigned char* g = lbl_80544C58;
+    unsigned char* p;
+    if (*(int*)(g + 0x194c) != 0) {
+        fn_803EB5D0((int)(g + 0x193c));
+        *(int*)(g + 0x194c) = 0;
+        memset(g + 0x1954, 0xff, 6);
+        if (b != 0) {
+            g[0x27bf] = 0xe;
+            fn_803FE708(self);
+        } else {
+            g[0x27bf] = 0;
+            fn_803FE524(self, c, d);
+            p = fn_803F36A0(self);
+            if (p) {
+                *(int*)(p + 0x10) = *(int*)e;
+                *(int*)(p + 0x14) = ((int*)e)[1];
+            }
+        }
+    }
+}
+
 void fn_803F9BC8(int v)
 {
     lbl_80544C58[0x1978] = v;
@@ -6968,6 +6991,56 @@ char *fn_80407D74(unsigned short id)
 unsigned char fn_80407E04(void)
 {
     return lbl_80547D20[1];
+}
+
+unsigned char *fn_80407E14(unsigned short a, int b, int c, int d)
+{
+    unsigned char *p = fn_803E85A8(2);
+    int v, h;
+
+    if (p == 0)
+        return 0;
+    h = b + 0xc;
+    v = a | 0x2000;
+    p[8] = (unsigned char)v;
+    p[9] = (unsigned char)(v >> 8);
+    p[0xa] = (unsigned char)(b + 8);
+    p[0xb] = (unsigned char)((b + 8) >> 8);
+    p[0xc] = (unsigned char)(b + 4);
+    p[0xd] = (unsigned char)((b + 4) >> 8);
+    p[0xe] = 1;
+    p[0xf] = 0;
+    *(unsigned short *)(p + 4) = 0;
+    *(unsigned short *)(p + 2) = (unsigned short)h;
+    p[0x10] = (unsigned char)c;
+    p[0x11] = (unsigned char)d;
+    p[0x12] = (unsigned char)h;
+    p[0x13] = (unsigned char)(h >> 8);
+    return p;
+}
+
+void fn_80407FD4(int param_1)
+{
+    extern unsigned char *fn_80407E14(unsigned short, int, int, int);
+    extern void fn_80406144(void *, int, void *);
+    extern char lbl_804CD1AC[];
+    unsigned char *packet;
+    unsigned char cVar1;
+
+    cVar1 = *(char *)(*(int *)(param_1 + 0x10) + 0x31) + 1;
+    *(char *)(*(int *)(param_1 + 0x10) + 0x31) = cVar1;
+    *(char *)(param_1 + 0x35) = cVar1;
+    packet = fn_80407E14(*(unsigned short *)(*(int *)(param_1 + 0x10) + 0x28), 4, 2, cVar1);
+    if (packet == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, const char *))fn_803EAF94)(0x80001, lbl_804CD1AC);
+        return;
+    }
+    packet[0x14] = *(unsigned short *)(*(int *)(param_1 + 0x30) + 2);
+    packet[0x15] = *(unsigned short *)(*(int *)(param_1 + 0x30) + 2) >> 8;
+    packet[0x16] = *(unsigned short *)(param_1 + 0x14);
+    packet[0x17] = *(unsigned short *)(param_1 + 0x14) >> 8;
+    fn_80406144((void *)*(int *)(param_1 + 0x10), 0, packet);
 }
 
 void fn_80408170(unsigned char *p, int a, int b, unsigned short c)
