@@ -3,6 +3,7 @@
 
 typedef struct Obj Obj;
 struct Obj {
+    void *vt;
     int (*fn124)(Obj *);
     int (*fn128)(Obj *);
 };
