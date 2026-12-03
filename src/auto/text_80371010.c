@@ -4,6 +4,17 @@
 extern char lbl_8049123C[];
 extern void fn_8045BE3C(char *file, int line, const char *msg, ...);
 extern unsigned short fn_8037D650(void *list, void **out, unsigned short count);
+
+typedef struct Entry80371010 {
+    void *vtable;
+    void *unk_04;
+    void *unk_08;
+    void *unk_0c;
+    void *unk_10;
+    void *unk_14;
+    void *unk_18;
+    void *unk_1c;
+} Entry80371010;
 void fn_80371010(void *self)
 {
     void *entries[0x200];
