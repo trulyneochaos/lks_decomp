@@ -1,5 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+enum justification_options { left_justification, right_justification, zero_fill };
+
+enum sign_options { only_minus, sign_always, space_holder };
+
 typedef struct {
     unsigned char left;
     unsigned char sign;
@@ -74,7 +78,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        *--p = (++digits, '0');
+        *--p = '0';
+        ++digits;
     }
 
     if (fmt.left == 2) {
