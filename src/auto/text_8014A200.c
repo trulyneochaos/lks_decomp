@@ -6,7 +6,7 @@ unsigned char fn_8014A200(void* p) { return *(unsigned char*)((char*)p + 0x3ac);
 
 short fn_8014A208(void* p) { return *(short*)((char*)p + 0x38e); }
 
-short fn_8014A210(void* p) { return *(short*)((char*)p + 0x390); }
+int fn_8014A210(void* p) { return *(short*)((char*)p + 0x390); }
 
 void fn_8014A218(void* p, unsigned int i, short v)
 {
