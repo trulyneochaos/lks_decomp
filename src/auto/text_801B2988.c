@@ -22,7 +22,7 @@ int fn_801B2988(char* args, int count) {
     if (count >= 2) {
         slot = fn_8016FEB0(args + 8);
     }
-    fn_8020EF08(&p, id, 0);
+    fn_8020EF08(&p, (short)id, 0);
     if (p.a != 0xff) {
         if (slot == -1) {
             fn_8015B5E4(fn_80158654(), p.a, 0, 0);
