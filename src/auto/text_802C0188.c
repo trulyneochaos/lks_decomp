@@ -3,6 +3,8 @@
 
 #pragma push
 #pragma stmw
+#pragma push
+#pragma stmw
 extern int lbl_80557B68[2];
 extern int lbl_80557B84;
 int fn_80052AA4(int);
