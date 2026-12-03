@@ -13,7 +13,7 @@ typedef struct Obj {
     void *unk4;
     void *unk8;
     void *unkC;
-    ObjVtbl *vtbl;
+    ObjVtbl **vtbl;
 } Obj;
 
 extern int fn_801336B4(void *self, void *key);
