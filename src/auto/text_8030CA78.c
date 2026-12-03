@@ -10,24 +10,6 @@ typedef union {
     double d;
 } Psf2_8030CA78;
 
-// m[0] = ys, xs, 0 ; m[1] = -xs, ys, 0 ; m[2] = 0, 0, s
-static void mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    Psf2_8030CA78 xy = *(const Psf2_8030CA78*)v;
-    Psf2_8030CA78 a, b;
-    a.f[0] = xy.f[0] * s;
-    a.f[1] = xy.f[1] * s;
-    b.f[0] = -a.f[0];
-    b.f[1] = a.f[1];
-    *(Psf2_8030CA78*)&m->m[0][0] = a;
-    *(Psf2_8030CA78*)&m->m[1][0] = b;
-    *(Psf2_8030CA78*)&m->m[2][0] = a;
-    m->m[0][2] = 0.0f;
-    m->m[1][2] = 0.0f;
-    m->m[2][2] = s;
-}
-
-static void mtxScalePSDummyEndMarker(void) {}
-
 static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     float x = v->x;
     float y = v->y;
@@ -48,15 +30,17 @@ static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     float x = v->x;
     float y = v->y;
-    m->m[0][0] = y * s;
-    m->m[0][1] = x * s;
-    m->m[0][2] = 0.0f;
-    m->m[1][0] = -x * s;
-    m->m[1][1] = y * s;
-    m->m[1][2] = 0.0f;
-    m->m[2][0] = 0.0f;
-    m->m[2][1] = 0.0f;
+    float xs = x * s;
+    float ys = y * s;
+    m->m[0][0] = ys;
+    m->m[0][1] = xs;
+    m->m[1][0] = -xs;
+    m->m[1][1] = ys;
     m->m[2][2] = s;
+    m->m[0][2] = lbl_8055E3F0;
+    m->m[1][2] = lbl_8055E3F0;
+    m->m[2][0] = lbl_8055E3F0;
+    m->m[2][1] = lbl_8055E3F0;
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
