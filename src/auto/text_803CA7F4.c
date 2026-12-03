@@ -32,7 +32,6 @@ typedef struct {
 } glob_t;
 
 #pragma global_optimizer off
-#pragma optimize_for_size on
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
     fmt_t lf;
