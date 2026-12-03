@@ -22,7 +22,6 @@ public:
 };
 class Q80316460B {
 public:
-    virtual int v0(void *);
     virtual int v1(void *);
 };
 
