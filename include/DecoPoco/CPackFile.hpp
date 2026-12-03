@@ -48,14 +48,5 @@ class CPackFile : public CPackFileBase
 // definitions (in CPackFile.cpp) and the callers (src/auto/text_8023D64C.c) one symbol.
 extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __dt__9CPackFileFv(CPackFile *, int);
-// The extern "C" functions cannot be declared as members (that would redefine them),
-// so they reach the data through a layout-compatible view.
-class CPackFileView
-{
-	public:
-		int PackageType;
-		int PackPadding;
-		CPackInfo PackInfo;
-};
 
 #endif
