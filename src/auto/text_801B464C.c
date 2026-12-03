@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct PMF_801B464C { int unk0; short delta; short idx; } PMF_801B464C;
+typedef struct Buf_801B464C { PMF_801B464C pmf[0x18]; } Buf_801B464C;
 typedef struct Obj_801B464C { char pad[0xc4]; int idx; } Obj_801B464C;
 
 extern char lbl_80557568;
@@ -10,7 +11,7 @@ extern void fn_8008DE3C(void);
 extern void __ptmf_scall(void *, int, void *);
 void fn_801B464C(Obj_801B464C *self, int arg)
 {
-    int *p = fn_80056288(&lbl_80557568);
+    void *p = fn_80056288(&lbl_80557568);
     PMF_801B464C *pmf;
     char buf[0xc8];
 
