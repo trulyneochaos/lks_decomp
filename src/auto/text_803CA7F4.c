@@ -4,10 +4,10 @@ extern void *__va_arg(void *, int);
 extern char lbl_804C82E8[];
 
 typedef struct {
-    unsigned char left;
-    unsigned char width_set;
-    unsigned char prec_set;
-    unsigned char len;
+    char left;
+    char width_set;
+    char prec_set;
+    char len;
     int width;
     int prec;
 } fmt_t;
@@ -153,7 +153,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             lf.len = 0xff;
             break;
         }
-        if (        lf.prec_set == 0) {
+        if (lf.prec_set == 0) {
             lf.prec = 6;
             break;
         }
