@@ -5,6 +5,7 @@ typedef struct {
     unsigned char sign;
     unsigned char prec_set;
     unsigned char width_set;
+    unsigned char unk4;
     signed char conv;
     int width;
     int prec;
@@ -32,7 +33,7 @@ char *longlong2str_803CB018(unsigned long long value, char *p, fmt_t *f)
     case 'x':
         base = 16;
         neg = 0;
-        *(&f->prec_set + 4) = 0;
+        f->conv = 0;
         break;
     case 'd':
     case 'i':
@@ -41,7 +42,7 @@ char *longlong2str_803CB018(unsigned long long value, char *p, fmt_t *f)
     case 'o':
         base = 8;
         neg = 0;
-        *(&f->prec_set + 4) = 0;
+        f->conv = 0;
         break;
     case 'p':
         base = 16;
