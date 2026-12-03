@@ -7,10 +7,6 @@ extern char *strchr(const char *, int);
 extern unsigned int strlen(const char *);
 extern void *memchr(const void *, int, unsigned int);
 extern int wcstombs(char *, const wchar_t *, unsigned int);
-extern char *long2str(int, char *, void *);
-extern char *longlong2str(int, int, char *, void *);
-extern char *float2str(double, char *, void *);
-extern char *double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
     unsigned char left;
