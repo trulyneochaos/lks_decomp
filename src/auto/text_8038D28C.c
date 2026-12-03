@@ -40,7 +40,7 @@ typedef struct Self Self;
 
 extern void *fn_8038D338(int);
 extern char lbl_80493414[];
-void fn_8038D28C(void *self, int n)
+void fn_8038D28C(Self *self, int n)
 {
     unsigned int size;
     int r;
@@ -50,7 +50,7 @@ void fn_8038D28C(void *self, int n)
             fn_8045BED0(lbl_80493414, 0x286, lbl_80493414 + 0x2e3, n);
         }
         if (size > *(unsigned short *)((char *)self + 0xfc)) {
-            (**(void (***)(void *))((char *)self))(self);
+            self->v28();
             r = (int)fn_8038D338(n + 1);
             *(int *)((char *)self + 0xd8) = r;
             if (r != 0) {
