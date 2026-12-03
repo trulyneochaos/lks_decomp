@@ -10,7 +10,7 @@ typedef struct S_8008AA80 {
 
 extern char lbl_80498DA0;
 extern void fn_80156F28(void *);
-extern int fn_8008B034(void *, unsigned short);
+extern int fn_8008B034(void *, int);
 void fn_8008AA80(S_8008AA80 *self)
 {
     struct {
