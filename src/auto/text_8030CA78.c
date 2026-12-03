@@ -50,4 +50,5 @@ void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, flo
     m->m[2][1] = 0.0f;
     m->m[2][2] = sz;
 }
+/* probe */
 
