@@ -13,6 +13,13 @@ typedef struct V3i { int x, y, z; } V3i;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+void fn_802AFB84(float *dst, const float *src)
+{
+    dst[8] = src[0];
+    dst[9] = src[1];
+    dst[10] = src[2];
+}
+
 void fn_802AFBA0(float* src, float* dst) {
     dst[0] = src[8];
     dst[1] = src[9];
@@ -27,10 +34,10 @@ void fn_802AFBBC(Unk800FC700* a, const float* b) {
 
 void fn_802AFBD8(int *dst, int *src)
 {
-    int b = src[0xc];
     int a = src[0xb];
-    dst[0] = a;
+    int b = src[0xc];
     dst[1] = b;
+    dst[0] = a;
     dst[2] = src[0xd];
 }
 
