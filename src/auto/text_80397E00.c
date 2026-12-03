@@ -1094,20 +1094,23 @@ unsigned short fn_8039DF6C(void)
 unsigned short OSSetFontEncode(unsigned short encode)
 {
     unsigned short old = lbl_805570B0;
-    unsigned int enc;
+    unsigned short enc;
 
-    if (old == 0xffff) {
-        if (*(int*)0x800000CC == 0) {
+    if (old != 0xffff) {
+        enc = old;
+    } else {
+        switch (*(int*)0x800000CC) {
+        case 0:
             enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
             lbl_805570B0 = enc;
-        } else if (*(int*)0x800000CC < 0) {
+            break;
+        case 1:
+        case 2:
+        default:
             enc = 0;
             lbl_805570B0 = enc;
-        } else {
-            enc = 0;
-            lbl_805570B0 = enc;
+            break;
         }
-        old = enc;
         lbl_80557D90 = fn_8039E468;
     }
     if (encode <= 5) {
@@ -1115,7 +1118,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
         if (encode >= 3)
             lbl_80557D90 = fn_8039E564;
     }
-    return old;
+    return enc;
 }
 
 #pragma push
@@ -2976,6 +2979,13 @@ void fn_803B782C(int n) {
         if (r >= s) lbl_805580F4 = r - s;
     }
 }
+
+extern char lbl_804FB320[];
+void *fn_803B78B8(void)
+{
+    return lbl_804FB320;
+}
+
 #pragma global_optimizer reset
 void fn_803B78C4(int* a, int* b, short* c) {
     int v = *a;
