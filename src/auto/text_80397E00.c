@@ -539,7 +539,7 @@ void PPCMtmsr(unsigned int value)
 
 unsigned int PPCMfhid0(void)
 {
-    return __mfspr(1008);
+    return rdHID0();
 }
 
 void fn_80397E18(unsigned int value)
