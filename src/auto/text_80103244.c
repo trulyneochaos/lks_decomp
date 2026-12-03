@@ -7,4 +7,4 @@ extern char lbl_80498020[];
 extern char lbl_80497FF8[];
 extern char lbl_80554F24;
 extern char lbl_805557F8;
-extern void fn_8045BE3C(char *, int, char *, int, char *);
+extern void fn_8045BE3C(char *, int, char *, char *, char *);
