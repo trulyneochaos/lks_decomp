@@ -25,6 +25,7 @@ public:
     virtual void slot19() = 0;
     virtual void slot20() = 0;
     virtual void slot21() = 0;
+    virtual void slot22() = 0;
     virtual unsigned char count() = 0;
     virtual void slot23() = 0;
     virtual void slot24() = 0;
@@ -34,4 +35,19 @@ public:
 };
 extern "C" char lbl_8049376C[];
 extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void *fn_8039124C(LayoutParts *self, unsigned int index)
+{
+    if (index >= self->count()) {
+        unsigned char count = self->count();
+        fn_8045BED0(lbl_8049376C, 0x363, lbl_8049376C + 0x38d, index, count);
+    }
+    if (index == 0) {
+        return self->first();
+    } else {
+        return self->other(index - 1);
+    }
+}
 #pragma cplusplus reset
