@@ -28,3 +28,20 @@ extern "C" void fn_80050160(char *, int);
 typedef struct { int a, b, c; } S801405BC;
 extern "C" void fn_80050034(void *, S801405BC);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_801405BC(Obj801405BC *self, int arg)
+{
+    int key = arg;
+    S801405BC values;
+    short index = (short)fn_801336B4(self, &key);
+    fn_8013389C(self, (int *)&values, &key);
+    Obj801405BC *o = (Obj801405BC *)fn_80056614(lbl_80557568, index);
+    if (o != 0) {
+        fn_8004FEF0(o, 0);
+        fn_80050160((char *)o, 4);
+        fn_80050034(o, values);
+    }
+    return 0;
+}
+#pragma cplusplus reset
