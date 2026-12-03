@@ -1096,6 +1096,15 @@ int fn_803DA600(int *mutex)
     return 0x0;
 }
 
+extern unsigned int PPCMfmsr(void);
+extern unsigned int __mfmsr(void);
+#pragma push
+#pragma inline off
+#pragma pop
+unsigned int fn_803DA7AC(void)
+{
+    return PPCMfmsr();
+}
 int fn_803DCBE8(void *arg0, int arg1)
 {
     return -(gDBCommTable.unk_0x10(arg0, arg1) != 0);
