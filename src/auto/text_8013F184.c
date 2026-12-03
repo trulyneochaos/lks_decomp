@@ -1,6 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
 extern "C" int fn_801336B4(void *, int *);
@@ -33,6 +32,6 @@ extern "C" int fn_8013F184(char *self, int arg)
     f2 *= lbl_8055A8AC;
     a = (short)fn_801336B4(self, &cursor);
     fn_8014B214((void *)fn_8014A978(), (short)b);
-    fn_80149AF4(self, a, (unsigned short)a, f1, f2);
+    fn_80149AF4(self, a, a, f1, f2);
     return 0;
 }
