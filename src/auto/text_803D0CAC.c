@@ -488,7 +488,7 @@ typedef struct DBCommTable {
 } DBCommTable;
 
 extern DBCommTable gDBCommTable;
-extern unsigned char TRK_Use_BBA[];
+extern volatile unsigned char TRK_Use_BBA;
 
 typedef struct TRKNode {
     void *unk_0x0;
