@@ -83,15 +83,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
         }
         c = *++q;
     } else {
-        int ok;
-        for (;;) {
-            ok = 1;
-            if (c < 0)
-                ok = 0;
-            else if (c < 0x100)
-                ok = (((glob_t *)lbl_804C82E8)->ct->ctype[c] & 8) != 0;
-            if (!ok)
-                break;
+        while (c >= 0 && c < 0x100 && (((glob_t *)lbl_804C82E8)->ct->ctype[c] & 8) != 0) {
             lf.width = lf.width * 10 + c - '0';
             c = *++q;
         }
