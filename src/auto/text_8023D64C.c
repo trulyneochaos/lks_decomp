@@ -8,6 +8,8 @@ extern "C" int GetFileFromPack__9CPackFileFPCcPv(CPackFile *, const char *, void
 extern "C" void fn_8023D6D8(void *, void *, void *, void *);
 extern "C" char lbl_804775C0[];
 
+struct CPackFile;
+
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 extern "C" void fn_8023D64C(void *self, char *package, void *arg)
