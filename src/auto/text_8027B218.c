@@ -20,3 +20,4 @@ void fn_8027B218(int *self, int index)
     }
     (*(void (**)(int *))(*self + 0x2c))(self);
 }
+#pragma global_optimizer reset
