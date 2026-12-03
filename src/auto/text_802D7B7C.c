@@ -10,6 +10,7 @@ typedef struct CmdFuncInfo
 typedef struct CmdFuncInfoList
 {
     int count;
+    char *name;
     void *func;
     int unk_8;
 } CmdFuncInfoList;
