@@ -15,8 +15,6 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void v12();
-    virtual void v12b();
     virtual int v13();
 };
 
@@ -41,7 +39,6 @@ extern "C" int fn_800FEFD0(char *self, int arg, void *p3_)
             if (((Obj *)p)->v13() != 0) {
                 if (fn_800A371C(*(void **)(p + 0x9b0), arg, p3_) != 0) {
                     count++;
-                    i++;
                 }
             }
         }
