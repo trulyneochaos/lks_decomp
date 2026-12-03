@@ -81,8 +81,6 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         format_ptr = parse_format_803CA7F4((char *)format_ptr, arg, &format);
 
         conv = format.conv;
-        if (conv >= 0x48 && conv < 0x68)
-            goto conversion_error;
         if (conv == 'd' || conv == 'i')
             goto do_signed;
         if (conv == 'o' || conv == 'u' || conv == 'x' || conv == 'X')
