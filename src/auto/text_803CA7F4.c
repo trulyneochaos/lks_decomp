@@ -4,12 +4,12 @@ extern void *__va_arg(void *, int);
 extern char lbl_804C82E8[];
 
 typedef struct {
+    int width;
+    int prec;
     unsigned char left;
     unsigned char width_set;
     unsigned char prec_set;
     unsigned char len;
-    int width;
-    int prec;
 } fmt_t;
 
 #pragma global_optimizer off
@@ -20,14 +20,14 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     int c;
     int found;
 
-    q = p + 1;
-    c = *q;
     lf.left = 0;
     lf.width_set = 1;
     lf.prec_set = 0;
     lf.len = 0;
     lf.width = 0;
     lf.prec = 0;
+    q = p + 1;
+    c = *q;
     if (c == '%') {
         lf.len = '%';
         *f = lf;
