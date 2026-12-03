@@ -30,8 +30,6 @@ void CPackFile::SetPackPadding()
 
 extern "C" const char lbl_805588D0[5];
 extern "C" const char lbl_805588D8[5];
-extern "C" int fn_800A23E4(void *, char *);
-extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
 #pragma force_active on
 int CPackFile::GetPackageType(char* FilePointer)
 {
