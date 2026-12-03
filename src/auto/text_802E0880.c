@@ -5,6 +5,10 @@ extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80555040[];
 extern char *lbl_80486740[];
+
+typedef struct {
+    char *name[4];
+} NameTable;
 extern char lbl_80486750[];
 extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
@@ -16,6 +20,7 @@ void fn_800B06F4(void);
 int fn_802E0880(int *self, int mode)
 {
     char out[0x48];
+    char *names[4];
     int v;
 
     if (mode != 1) {
@@ -24,7 +29,11 @@ int fn_802E0880(int *self, int mode)
     if (self[0] == 0) {
         v = self[1];
     } else {
-        sprintf(out, lbl_8049D6D8, lbl_80486740[self[0]]);
+        names[0] = lbl_80486740[0];
+        names[1] = lbl_80486740[1];
+        names[2] = lbl_80486740[2];
+        names[3] = lbl_80486740[3];
+        sprintf(out, lbl_8049D6D8, names[self[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, out);
         }
@@ -36,7 +45,7 @@ int fn_802E0880(int *self, int mode)
         fn_800AEE70();
         fn_800B06F4();
     } else {
-        OSReport((char *)lbl_80486750 + 0x26);
+        OSReport(lbl_80486750 + 0x26);
     }
     return 1;
 }
