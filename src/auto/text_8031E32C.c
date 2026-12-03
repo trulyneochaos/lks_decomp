@@ -38,19 +38,3 @@ int fn_8031E32C(int *self, int idx)
 }
 typedef struct VTable VTable;
 
-typedef struct Obj {
-    VTable *vtable;
-    char pad[0x124];
-    int field128;
-    int field12c;
-    int field130;
-    int field134;
-    int field138;
-} Obj;
-
-struct VTable {
-    char pad[0x38];
-    void (*fn38)(Obj *, int);
-};
-#pragma global_optimizer reset
-#pragma global_optimizer reset
