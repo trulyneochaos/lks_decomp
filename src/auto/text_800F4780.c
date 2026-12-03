@@ -16,6 +16,14 @@ public:
     IBase800F4780 *unk20;
 };
 #pragma cplusplus reset
+void fn_8010FE64(char *);
+void fn_80104200(char *, int, int, int);
+void fn_801008B0(char *);
+void fn_801006EC(char *);
+void fn_800F4DD8(char *);
+void fn_8009A864(char *);
+int fn_80072C98(char *);
+void fn_80072A80(char *);
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
