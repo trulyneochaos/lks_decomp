@@ -15,6 +15,19 @@ typedef struct Entry80371010 {
     void *unk_18;
     void *unk_1c;
 } Entry80371010;
+
+#pragma cplusplus on
+class Obj80371010 {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+};
+#pragma cplusplus reset
 void fn_80371010(void *self)
 {
     void *entries[0x200];
