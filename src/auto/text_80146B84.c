@@ -13,3 +13,17 @@ public:
 extern "C" void fn_801468E4(void *self, int a, int b, int c);
 extern "C" int fn_801336B4(void *self, int *key);
 extern "C" VObj80146B84 *fn_80145B80(void *self);
+
+extern "C" void fn_80146B84(char *self, int arg)
+{
+    int key = arg;
+    int a, b, c;
+    VObj80146B84 *o;
+
+    *(short *)(self + 0xDC) = fn_801336B4(self, &key);
+    c = fn_801336B4(self, &key);
+    o = fn_80145B80(self);
+    b = o->v28();
+    a = o->v10();
+    fn_801468E4(self, (short)a, (short)b, (short)c);
+}
