@@ -26,10 +26,17 @@ extern float fn_803A7628(Vec3 *);
 
 extern Vec3 lbl_804D9990;
 
+static inline void VECSubtract(const Vec3 *a, const Vec3 *b, Vec3 *dst)
+{
+    dst->x = a->x - b->x;
+    dst->y = a->y - b->y;
+    dst->z = a->z - b->z;
+}
+
 int fn_800A44EC(Obj *a, Obj *b)
 {
-    Vec3 v1;
-    Vec3 v2;
+    Vec4 v1;
+    Vec4 v2;
 
     v1.x = a->pos.x - lbl_804D9990.x;
     v1.y = a->pos.y - lbl_804D9990.y;
@@ -37,5 +44,5 @@ int fn_800A44EC(Obj *a, Obj *b)
     v2.x = b->pos.x - lbl_804D9990.x;
     v2.y = b->pos.y - lbl_804D9990.y;
     v2.z = b->pos.z - lbl_804D9990.z;
-    return fn_803A7628(&v2) < fn_803A7628(&v1);
+    return fn_803A7628((Vec3 *)&v2) < fn_803A7628((Vec3 *)&v1);
 }
