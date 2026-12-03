@@ -2223,16 +2223,10 @@ unsigned int fn_803AC928(unsigned int value)
     return old;
 }
 
-extern int MotorState_80557EF0;
-extern unsigned int lbl_80557F04;
 extern volatile int lbl_80557E8C;
 extern volatile int lbl_80557E88;
 extern unsigned int lbl_80557F10;
 extern char lbl_804F6A20[];
-void fn_803AB678(void);
-void fn_803AF82C(int);
-void fn_803AF838(void (*)(void));
-void fn_803AAB68(void);
 int fn_803AC7C4(void);
 extern volatile int lbl_80557E84;
 void fn_803AB350(void);
@@ -3030,6 +3024,33 @@ int fn_803B773C(void) {
         r += lbl_805580FC;
     }
     return r;
+}
+
+extern short lbl_804FA560[];
+void DCInvalidateRange(void*, unsigned int);
+int fn_803B7768(int idx, short *dst, int max)
+{
+    int avail;
+    short *src;
+    int pos;
+    int count;
+    int i;
+
+    avail = lbl_805580F8 - 0x24;
+    if (avail < 0) avail += lbl_805580FC;
+    avail -= lbl_805580F4;
+    if (avail < 0) avail += lbl_805580FC;
+    if (max > avail) max = avail;
+    count = max;
+    src = lbl_804FA560 + idx * 0x168 / 2;
+    pos = lbl_805580F4;
+    for (i = 0; i < count; i++) {
+        *dst++ = src[pos];
+        pos++;
+        if (pos >= lbl_805580FC) pos = 0;
+    }
+    DCInvalidateRange(lbl_804FA560 + idx * 0x168 / 2, lbl_805580FC * 2);
+    return count;
 }
 
 void fn_803B782C(int n) {
