@@ -45,19 +45,19 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
         break;
 
     case 'o':
-        f->sign = 0;
         base = 8;
+        f->sign = 0;
         break;
 
     case 'u':
-        f->sign = 0;
         base = 10;
+        f->sign = 0;
         break;
 
     case 'x':
     case 'X':
-        f->sign = 0;
         base = 16;
+        f->sign = 0;
         break;
     }
 
