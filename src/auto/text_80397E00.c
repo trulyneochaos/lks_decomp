@@ -2278,9 +2278,11 @@ void __DVDClearWaitingQueue(void);
 void fn_803AB678(void);
 void fn_803AF838(void (*)(void));
 void fn_803AAB68(void);
+int fn_803AA854_probe(int x) { return x + 1; }
 void fn_803AA854(void)
 {
     unsigned int state = lbl_80557F04;
+    unsigned int cb;
 
     MotorState_80557EF0 = 1;
     switch (state) {
@@ -2292,14 +2294,12 @@ void fn_803AA854(void)
         break;
     case 30:
     case 31:
-        {
-            unsigned int cb = lbl_80557F10;
-            lbl_80557F10 = (unsigned int)lbl_804F6A20;
-            if (*(int*)(cb + 0x28) != 0) {
-                ((void (*)(int))*(int*)(cb + 0x28))(-4);
-            }
-            fn_803AB350();
+        cb = lbl_80557F10;
+        lbl_80557F10 = (unsigned int)lbl_804F6A20;
+        if (*(int*)(cb + 0x28) != 0) {
+            ((void (*)(int))*(int*)(cb + 0x28))(-4);
         }
+        fn_803AB350();
         return;
     case 28:
         MotorState_80557EF0 = 0;
