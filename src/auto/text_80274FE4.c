@@ -3,15 +3,17 @@
 
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
+#pragma frame_pointer off
 #pragma global_optimizer off
 int fn_80274FE4(unsigned int* self, unsigned int lower, unsigned int upper) {
-    volatile int saved;
-    volatile int* lock = &saved;
+    int lock;
+    int saved;
     unsigned int value;
     int result;
-    *lock = OSDisableInterrupts();
+    saved = OSDisableInterrupts();
+    *(volatile int*)&lock = saved;
     if (self[0] == 0) {
-        OSRestoreInterrupts(*(int*)&saved);
+        OSRestoreInterrupts(saved);
         return 0;
     }
     value = self[4];
@@ -22,14 +24,8 @@ int fn_80274FE4(unsigned int* self, unsigned int lower, unsigned int upper) {
             result = 1;
         }
     }
-    OSRestoreInterrupts(*(int*)&saved);
+    OSRestoreInterrupts(saved);
     return result;
 }
 #pragma global_optimizer reset
-extern int OSDisableInterrupts(void);
-static inline int SaveInterruptState(volatile int* state)
-{
-    int saved = OSDisableInterrupts();
-    *state = saved;
-    return saved;
-}
+#pragma frame_pointer reset
