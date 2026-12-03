@@ -12,15 +12,14 @@ typedef struct {
 
 typedef struct {
     void **vtable;
-    char pad[0x30];
-    int unk34;
-    int unk38;
+    char pad[0x1c];
+    char str[0x1c];
     int f3c;
     int f40;
     int f44;
-    char str[4];
 } VObj;
 
+#pragma use_lmw_stmw on
 int fn_802C4B10(Obj *self, VObj *other)
 {
     int (*fn)(VObj *);
@@ -36,5 +35,5 @@ int fn_802C4B10(Obj *self, VObj *other)
         return 0;
     if (other->f44 != self->f44)
         return 0;
-    return strcmp((const char *)other->str, (const char *)&self->pad[0]) == 0;
+    return strcmp(other->str, self->str) == 0;
 }
