@@ -23,13 +23,4 @@ char *fn_8012D490(char *self)
     *(char *)(p + 0x30) = 0;
     return p;
 }
-typedef struct
-{
-    int a;
-    int b;
-    short c;
-    short pad0;
-    int d[2];
-    int e;
-    int f;
-} S;
+
