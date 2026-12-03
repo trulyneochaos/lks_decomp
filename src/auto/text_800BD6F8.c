@@ -1,7 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma save_gprs_off
-#pragma save_gprs_r31
+#pragma use_lmwx_stmw on
 struct Obj;
 struct VT { char pad[0x38]; void (*f)(struct Obj *, int, int); };
 struct Obj { struct VT *vt; };
