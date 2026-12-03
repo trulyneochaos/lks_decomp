@@ -1760,9 +1760,14 @@ void fn_803A3254(long long ticks)
     OSRestoreInterrupts(enabled);
 }
 
-unsigned int OSGetTick(void)
+static inline unsigned int tick_mftb(void)
 {
     return __mftb();
+}
+
+unsigned int OSGetTick(void)
+{
+    return tick_mftb();
 }
 #pragma inline __mftb
 long long fn_803A338C(long long time)
