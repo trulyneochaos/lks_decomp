@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8045C2BA[];
+extern const float lbl_80558624;
+extern const float lbl_8055862C;
+extern const float lbl_80558630;
 void fn_800D7294(char *self);
 int fn_8014CF6C(char *self);
 void fn_800D74FC(char *self, char *a, int b, int c, char *d, float f1, float f2, float f3);
