@@ -7,7 +7,7 @@ extern const char lbl_804AE7F0[];
 extern const char lbl_80556D8C[];
 void fn_8045BE3C(const char *, int, const char *, ...);
 void fn_803BF9E8(int, void *, unsigned char);
-extern const char lbl_80556D8C[8];
+extern const char lbl_80556D8C[4];
 void fn_8033ADD4(char **self, int id)
 {
     char *header = *self;
