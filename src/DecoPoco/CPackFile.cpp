@@ -131,7 +131,6 @@ void CPackFile::SetPackPadding()
 
 #pragma push
 #pragma name_mangling off
-#if 0
 int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
 {
     char magicF[5];
@@ -156,7 +155,6 @@ int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
     }
     return 0;
 }
-#endif
 #pragma pop
 char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 {
