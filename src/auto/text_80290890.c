@@ -15,8 +15,6 @@ extern "C" char lbl_804AA408[];
 namespace {
 class GuardBase80290890 {
     int reserved;
-public:
-    ~GuardBase80290890() {}
 };
 
 class Guard80290890 : public GuardBase80290890 {
@@ -31,18 +29,17 @@ inline Guard80290890::~Guard80290890() { fn_803A03AC(fn_80291F08() + 0x354); }
 
 extern "C" void fn_80290890(char *self, int arg)
 {
-    char *p;
-    char *next;
-    char *end;
     Guard80290890 guard;
+    char *p;
+    char *end;
 
     end = self + 4;
     p = *(char **)(self + 4);
     while (p != end) {
-        next = *(char **)p;
-        if (p == 0)
+        char *cur = p;
+        p = *(char **)p;
+        if (cur == 0)
             fn_8045BE3C(lbl_804AA42C, 0x23d, lbl_804AA408);
-        fn_80279E34(p - 0xe8, arg);
-        p = next;
+        fn_80279E34(cur - 0xe8, arg);
     }
 }
