@@ -8,6 +8,11 @@ public:
     virtual void v04();
     virtual short get();
 };
+
+class Base148D08b {
+public:
+    virtual short get();
+};
 #pragma cplusplus reset
 
 extern short lbl_8055AA38;
@@ -20,7 +25,6 @@ extern void fn_80133050(void *);
 extern "C" void fn_80148D08(char *self, int flag)
 {
     short v;
-    short c;
 
     if (flag != 0) {
         fn_8014A688();
@@ -28,8 +32,7 @@ extern "C" void fn_80148D08(char *self, int flag)
     v = (short)((Base148D08 *)*(void **)(self + 0x28))->get();
     fn_802C6298(v);
     v = (short)((Base148D08 *)*(void **)(self + 0x28))->get();
-    c = lbl_8055AA38;
-    if (c == v) {
+    if (lbl_8055AA38 == v) {
         fn_802C6C54();
     } else {
         v = (short)((Base148D08 *)*(void **)(self + 0x28))->get();
