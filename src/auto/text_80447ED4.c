@@ -797,6 +797,11 @@ void fn_8044B34C(void* p, float v)
     *(float*)((char*)p + 0x4c) = v;
 }
 
+float fn_8044B354(const void *p)
+{
+    return *(const float *)((const char *)p + 0x4c);
+}
+
 int fn_8044B35C(char* p) {
     return *(int*)(p + 0x54);
 }
