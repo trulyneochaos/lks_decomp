@@ -10,7 +10,7 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10();
     virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(int, unsigned char);
+    virtual void v14(int, int);
     char pad[0xb4];
     unsigned char f_b8;
 };
