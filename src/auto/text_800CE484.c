@@ -31,6 +31,7 @@ public:
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 
 #pragma cplusplus on
 extern "C" void fn_800CE484(char *self, int id, Receiver800CE484 *receiver)
