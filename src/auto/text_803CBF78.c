@@ -92,7 +92,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'u':
         case 'x':
         case 'X':
-            switch (f.zero) {
+            switch (f.len) {
             case 3:
             case 7:
             case 8:
@@ -109,11 +109,11 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 ll = *(int *)__va_arg(arg, 1);
                 break;
             }
-            if (f.zero == 2)
+            if (f.len == 2)
                 ll = (unsigned short)ll;
-            if (f.zero == 1)
+            if (f.len == 1)
                 ll = (unsigned char)ll;
-            if (f.zero == 4 || f.zero == 6)
+            if (f.len == 4 || f.len == 6)
                 str = (char *)longlong2str((int)ll, (int)(ll >> 32), buf + 0x10, buf + 0x10);
             else
                 str = (char *)long2str((int)ll, buf + 0x10, buf + 0x10);
