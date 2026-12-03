@@ -38,8 +38,3 @@ int fn_8020AA34(void *param_1, void *param_2)
     lbl_805579B4 = zero;
     return 1;
 }
-typedef struct {
-    int unk0;
-    int count;
-    void *array;
-} Mgr;
