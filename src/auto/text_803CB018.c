@@ -52,16 +52,13 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         }
         break;
     case 'o':
-        fmt.sign = 0;
         base = 8;
         break;
     case 'u':
-        fmt.sign = 0;
         base = 10;
         break;
     case 'x':
     case 'X':
-        fmt.sign = 0;
         base = 16;
         break;
     }
