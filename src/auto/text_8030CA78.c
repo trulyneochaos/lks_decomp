@@ -36,6 +36,7 @@ static inline void probeAsm4(register int* p) // asm
     // asm
     // assembly
     *p = 1;
+    return;
 }
 static inline void probeAsm(register int* p) { *p = 1; /* asm */ }
 static inline int asm2(int x) { return x; }
@@ -62,6 +63,19 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    mtxScalePS(m, v, sx, sy, sz);
+    float x = v->x;
+    float y = v->y;
+    float xs = x * sx;
+    float ys = y * sy;
+    float z = 0.0f;
+    m->m[0][0] = ys;
+    m->m[0][1] = xs;
+    m->m[0][2] = z;
+    m->m[1][0] = -xs;
+    m->m[1][1] = ys;
+    m->m[1][2] = z;
+    m->m[2][0] = z;
+    m->m[2][1] = z;
+    m->m[2][2] = sz;
 }
 
