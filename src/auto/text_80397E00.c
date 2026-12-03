@@ -380,7 +380,8 @@ struct RenderModeObj {
 
 // The original PPCMf/t* functions are written in assembly; these helpers let
 // plain C callers reach the same special registers.
-static inline unsigned int rdMSR(void){
+static inline unsigned int rdMSR(void)
+{
     register unsigned int v;
     asm { mfmsr v }
     return v;
