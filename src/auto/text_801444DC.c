@@ -1,14 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma cplusplus on
-class Interface_801444DC {
-public:
-    virtual void f0();
-    virtual int f1();
+typedef struct Interface_801444DC Interface_801444DC;
+struct Interface_801444DC {
+    void **vtable;
 };
-#pragma cplusplus reset
-
 extern char lbl_804D846C[];
 extern float lbl_8055A8E0;
 extern int fn_80072160(char *, float);
