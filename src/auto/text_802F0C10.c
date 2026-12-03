@@ -45,9 +45,4 @@ void fn_802F0C10(int param_1)
         fn_8029F910(param_1, iVar3);
     }
 }
-typedef struct {
-    int a;
-    int b;
-    int c;
-    int d;
-} Vec;
+
