@@ -213,7 +213,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
             lf.len = 5;
             break;
         }
-        if (lf.prec_set == 0) {
+        if (lf.prec_set2 == 0) {
             lf.len = 0xff;
             break;
         }
