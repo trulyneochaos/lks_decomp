@@ -15,3 +15,33 @@ extern void fn_803C552C(void *, void *, int, int);
 extern void fn_80453698(void *, int);
 extern void dtor_8004B298(void);
 extern void __dl__FPv(void *);
+
+#pragma cplusplus on
+class Sub803862C0 {
+public:
+    Sub803862C0();
+    virtual ~Sub803862C0();
+};
+#pragma cplusplus reset
+
+void *fn_803862C0(Self803862C0 *self, int deleting)
+{
+    if (self != 0) {
+        void (*fn)(void *);
+        *(char **)self = lbl_804B1770;
+        fn = *(void (**)(void *))((char *)lbl_804B1770 + 0x18);
+        fn(self);
+        if (self->unk40 != 0) {
+            fn_803DF160(lbl_80557CD0, self->unk40);
+            self->unk40 = 0;
+        }
+        fn_803C552C(self->buf28, (void *)dtor_8004B298, 4, 4);
+        if (&self->vt != 0) {
+            fn_80453698(&self->vt, 0);
+        }
+        if (deleting > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
