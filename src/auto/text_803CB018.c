@@ -6,7 +6,7 @@ typedef struct {
     unsigned char prec_set;
     unsigned char width_set;
     int width;
-    char conv;
+    signed char conv;
     unsigned char pad[3];
     int prec;
     int widthy;
@@ -20,6 +20,7 @@ char *longlong2str_803CB018(unsigned long long value, char *p, fmt_t *f)
     int n;
     int neg;
     int base;
+    unsigned int hi;
 
     s = p - 1;
     *s = 0;
@@ -43,9 +44,11 @@ char *longlong2str_803CB018(unsigned long long value, char *p, fmt_t *f)
         break;
     }
     neg = 0;
+    hi = value >> 32;
     if (f->conv != 'u' && f->conv != 'o' && f->conv != 'x' && f->conv != 'X' && f->conv != 'p') {
-        if ((int)(value >> 32) < 0) {
+        if ((int)hi < 0) {
             value = -value;
+            hi = (unsigned int)(value >> 32);
             neg = 1;
         }
     }
