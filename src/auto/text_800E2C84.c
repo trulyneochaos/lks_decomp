@@ -29,9 +29,9 @@ int fn_800E2C84(char *self, int arg0, int arg1)
 
     if (result == 0 && *(char **)(self + 0x17c) != 0) {
         for (i = 0, offset = 0; i < fn_8007A584(self); offset += 0x14, i++) {
-            void *child = *(void **)(*(char **)(self + 0x17c) + offset);
+            DispatchChild *child = *(DispatchChild **)(*(char **)(self + 0x17c) + offset);
             if (child != 0) {
-                result = (*(int (***)(void *, int, int))child)[8](child, arg0, arg1);
+                result = child->dispatch(arg0, arg1);
                 if (result != 0) {
                     break;
                 }
