@@ -18,11 +18,10 @@ CPackFile::CPackFile(char* FilePointer)
     GetPackageType(FilePointer);
 }
 
-CPackFile* CPackFile::CPackFile_2(char* FilePointer)
+CPackFile::CPackFile()
 {
     PackInfo = CPackInfo();
-    GetPackageType(FilePointer);
-    return this;
+    GetPackageType(0);
 }
 
 #pragma cplusplus on
