@@ -13,17 +13,17 @@ extern int float2str(double, char *, void *);
 extern int double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
-    char left;
-    char sign;
+    unsigned char left;
     unsigned char width_set;
+    unsigned char prec_set;
     unsigned char alt;
     unsigned char len;
     char conv;
-    unsigned char pad[2];
+    char sign;
+    unsigned char pad;
     int width;
     int prec;
 } fmt_t;
-#define prec_set prec
 #define widthy width
 extern char lbl_804C7E90[];
 extern char wstringBase0_80557228;
