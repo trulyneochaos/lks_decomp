@@ -1208,10 +1208,11 @@ void __OSInterruptInit(void)
     *(unsigned int*)0xCC003004 = 0xF0;
     *(unsigned int*)0xCD000034 = 0x40000000;
     enabled = OSDisableInterrupts();
-    old = 0xFFFFFFF0;
+    old = *(unsigned int*)0x800000C4;
     local = *(unsigned int*)0x800000C8;
     changed = ~(old | local) & 0x1D10;
-    *(unsigned int*)0x800000C4 = old | 0;
+    old |= 0xFFFFFFF0;
+    *(unsigned int*)0x800000C4 = old;
     mask = old | local;
     while (changed)
         changed = SetInterruptMask(changed, mask);
