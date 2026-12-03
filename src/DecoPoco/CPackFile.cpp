@@ -26,6 +26,12 @@ CPackFile::CPackFile()
 
 #pragma cplusplus on
 #pragma cplusplus reset
+void CPackFile::CPackFile_1(char* FilePointer)
+{
+    PackageType = 0;
+    PackInfo = CPackInfo();
+}
+
 void CPackFile::SetPackPadding()
 {
 }
@@ -54,7 +60,7 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        SetPackFile__9CPackInfoFPc((CPackInfo*)((char*)this + 0xc), FilePointer, 0);
+        PackInfo.SetPackFile(FilePointer);
         PackageType = 2;
         return 1;
     }
