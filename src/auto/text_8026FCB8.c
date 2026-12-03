@@ -8,6 +8,7 @@ extern char *fn_8005631C(void *, int);
 extern void fn_8014D1BC(void *, int);
 extern void fn_8014D1A4(void *, int);
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_8026FCB8(char *self)
 {
     char *o = fn_8005631C(lbl_80557568, fn_8016FEB0(self));
