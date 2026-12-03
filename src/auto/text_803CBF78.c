@@ -29,6 +29,7 @@ extern char *longlong2str(long long, char *, fmt_t);
 extern char *float2str(double, char *, fmt_t);
 extern char *double2hex(double, char *, fmt_t);
 extern char lbl_80494708[];
+extern char lbl_804C855C[];
 extern char *long2str_803CADF0(int, char *, fmt_t);
 extern char *longlong2str_803CB018(long long, char *, fmt_t);
 extern char *float2str_803CB7A8(double, char *, fmt_t);
@@ -39,6 +40,7 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define double2hex double2hex_803CB2B8
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma global_optimizer off
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
     int num_chars, chars_written, field_width;
@@ -55,7 +57,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     const char space = ' ';
     char fill_char = space;
     char percent = '%';
-    int conv;
+    char *str_base = stringBase0_80494708;
 
     format_ptr = format_str;
     chars_written = 0;
@@ -80,27 +82,9 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         format_ptr = curr_format;
         format_ptr = parse_format_803CA7F4((char *)format_ptr, arg, &format);
 
-        conv = format.conv;
-        if (conv == 'd' || conv == 'i')
-            goto do_signed;
-        if (conv == 'o' || conv == 'u' || conv == 'x' || conv == 'X')
-            goto do_unsigned;
-        if (conv == 'e' || conv == 'f' || conv == 'F' || conv == 'E' || conv == 'g' || conv == 'G')
-            goto do_float;
-        if (conv == 'a' || conv == 'A')
-            goto do_hexfloat;
-        if (conv == 's')
-            goto do_string;
-        if (conv == 'n')
-            goto do_count;
-        if (conv == 'c')
-            goto do_char;
-        if (conv == '%')
-            goto do_percent;
-        goto conversion_error;
-
-        if (1) {
-        do_signed:
+        switch (format.conv) {
+        case 'd':
+        case 'i':
             if (format.len == 3)
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 4)
@@ -129,11 +113,12 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             num_chars = buffer_end - buff_ptr;
-            goto dispatch_done;
-        }
+            break;
 
-        if (1) {
-        do_unsigned:
+        case 'o':
+        case 'u':
+        case 'x':
+        case 'X':
             if (format.len == 3)
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 4)
@@ -162,45 +147,43 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             num_chars = buffer_end - buff_ptr;
-            goto dispatch_done;
+            break;
+
+        case 'e':
+        case 'f':
+        case 'F':
+        case 'E':
+        case 'g':
+        case 'G': {
+            double value;
+            if (format.len == 9)
+                value = *(long double *)__va_arg(arg, 3);
+            else
+                value = *(double *)__va_arg(arg, 3);
+
+            if (!(buff_ptr = float2str(value, buff + 512, format)))
+                goto conversion_error;
+
+            num_chars = buffer_end - buff_ptr;
+            break;
+
         }
+        case 'a':
+        case 'A': {
+            double value;
+            if (format.len == 9)
+                value = *(long double *)__va_arg(arg, 3);
+            else
+                value = *(double *)__va_arg(arg, 3);
 
-        if (1) {
-        do_float:
-            {
-                double value;
-                if (format.len == 9)
-                    value = *(long double *)__va_arg(arg, 3);
-                else
-                    value = *(double *)__va_arg(arg, 3);
+            if (!(buff_ptr = double2hex(value, buff + 512, format)))
+                goto conversion_error;
 
-                if (!(buff_ptr = float2str(value, buff + 512, format)))
-                    goto conversion_error;
+            num_chars = buffer_end - buff_ptr;
+            break;
 
-                num_chars = buffer_end - buff_ptr;
-            }
-            goto dispatch_done;
         }
-
-        if (1) {
-        do_hexfloat:
-            {
-                double value;
-                if (format.len == 9)
-                    value = *(long double *)__va_arg(arg, 3);
-                else
-                    value = *(double *)__va_arg(arg, 3);
-
-                if (!(buff_ptr = double2hex(value, buff + 512, format)))
-                    goto conversion_error;
-
-                num_chars = buffer_end - buff_ptr;
-            }
-            goto dispatch_done;
-        }
-
-        if (1) {
-        do_string:
+        case 's':
             if (format.len == 5) {
                 wchar_t *wcs_ptr = *(wchar_t **)__va_arg(arg, 1);
 
@@ -216,7 +199,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             if (buff_ptr == 0)
-                buff_ptr = stringBase0_80494708 + 0x2a;
+                buff_ptr = str_base + 0x2a;
 
             if (format.alt) {
                 num_chars = (unsigned char)*buff_ptr++;
@@ -232,11 +215,9 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 num_chars = strlen(buff_ptr);
             }
 
-            goto dispatch_done;
-        }
+            break;
 
-        if (1) {
-        do_count:
+        case 'n':
             buff_ptr = *(char **)__va_arg(arg, 1);
 
             switch (format.len) {
@@ -264,25 +245,21 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             continue;
-        }
 
-        if (1) {
-        do_char:
+        case 'c':
             buff_ptr = buff;
             *buff_ptr = *(int *)__va_arg(arg, 1);
             num_chars = 1;
-            goto dispatch_done;
-        }
+            break;
 
-        if (1) {
-        do_percent:
+        case '%':
             buff_ptr = buff;
             *buff_ptr = percent;
             num_chars = 1;
-            goto dispatch_done;
-        }
+            break;
 
-        if (1) {
+        case 0xFF:
+        default:
         conversion_error:
             num_chars = strlen(curr_format);
             chars_written += num_chars;
@@ -292,8 +269,6 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
             return chars_written;
         }
-
-    dispatch_done:
 
         field_width = num_chars;
 
@@ -336,3 +311,4 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
     return chars_written;
 }
+#pragma global_optimizer reset
