@@ -14,5 +14,3 @@ public:
 };
 
 extern "C" void fn_80236590(void*, int);
-
-#pragma cplusplus reset
