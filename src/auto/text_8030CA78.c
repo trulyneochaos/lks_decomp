@@ -92,21 +92,15 @@ typedef float PSVec2_t __attribute__((vector_size(8)));
 typedef float __vec2 __attribute__((vector_size(8)));
 typedef __vec2 PSCa78;
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    float x = v->x;
-    float y = v->y;
-    float px = x * s;
-    float py = y * s;
-    m->m[0][0] = py;
-    m->m[0][1] = px;
-    m->m[0][2] = lbl_8055E3F0;
-    m->m[1][0] = -px;
-    m->m[1][1] = py;
-    m->m[1][2] = lbl_8055E3F0;
-    m->m[2][0] = lbl_8055E3F0;
-    m->m[2][1] = lbl_8055E3F0;
-    m->m[2][2] = s;
+    double vv = *(const double*)v;
+    double sc = *(const double*)&s;
+    double r = vv * sc;
+    double a = r + r;
+    *(volatile double*)&m->m[0][0] = a;
+    *(volatile double*)&m->m[1][0] = a;
 }
 
+typedef float PS8_8030CA78 __attribute__((vector_size(8)));
 typedef struct { float x, y; } PSMtxScaleVec;
 typedef struct { float x, y; } PSMtxScalePair;
 
