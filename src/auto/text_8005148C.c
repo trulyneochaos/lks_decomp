@@ -47,6 +47,11 @@ void fn_800514D4(Unk8004B4C4 *self, float value)
     *(float *)((char *)self + 0x3EC) = value;
 }
 
+float fn_800514DC(const Unk8004B4C4 *self)
+{
+    return self->unk_3EC;
+}
+
 void fn_800514E4(Unk8004B4C4 *self, unsigned short value)
 {
     if (self->unk_10 == 0) {
