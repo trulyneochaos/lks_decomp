@@ -205,7 +205,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     case 'i':
         if (lf.len == 3)
             lf.len = 5;
-        else if (lf.prec_set == 0)
+        else if (lf.prec_set2 == 0)
             lf.len = 0xff;
         break;
     case 'o':
