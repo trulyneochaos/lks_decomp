@@ -8,7 +8,6 @@ public:
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
     virtual void v6(int *p);
 };
 #pragma cplusplus reset
