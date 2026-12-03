@@ -13,7 +13,7 @@ typedef struct {
 
 extern int fn_80166CB8(int, int);
 extern void fn_80164B68(int, int);
-extern void fn_80164D88(int, int, char *, float, int);
+extern void fn_80164D88(void *, int, void *, int, float);
 extern int fn_80164EB8(int, int);
 extern void fn_802B6570(char *);
 extern float lbl_8055C898;
@@ -24,14 +24,16 @@ extern int sprintf(char *, const char *, ...);
 void fn_8022D810(T8022D810 *self)
 {
     int h;
+    int o;
     char buf[280];
 
-    h = fn_80166CB8(self->obj, 0x16);
+    o = fn_80166CB8(self->obj, 0x16);
+    h = o;
     if (h != 0) {
         if (self->flag == 0) {
             self->flag = 1;
             fn_80164B68(h, 1);
-            fn_80164D88(h, 0, (char *)&lbl_805561F0, lbl_8055C898, 1);
+            fn_80164D88((void *)o, 0, &lbl_805561F0, lbl_8055C898, 1);
         }
         if (fn_80164EB8(h, 0) != 0) {
             if (self->count == 7) {
@@ -40,7 +42,7 @@ void fn_8022D810(T8022D810 *self)
                 fn_802B6570(lbl_80476535 + 0x24);
                 self->state = 4;
                 sprintf(buf, lbl_80476535 + 0xd, self->count + 1);
-                fn_80164D88(h, 2, buf, lbl_8055C898, 1);
+                fn_80164D88((void *)o, 2, buf, lbl_8055C898, 1);
             }
         }
     }
