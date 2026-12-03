@@ -19,6 +19,13 @@ void fn_800FC6C0(char *p, int value)
     *(int *)(p + 0x44) = value;
 }
 
+void fn_800FC6C8(float *dst, const float *src)
+{
+    dst[5] = src[0];
+    dst[6] = src[1];
+    dst[7] = src[2];
+}
+
 void fn_800FC700(Unk800FC700* a, const float* b) {
     a->unk_2C = b[0];
     a->unk_30 = b[1];
