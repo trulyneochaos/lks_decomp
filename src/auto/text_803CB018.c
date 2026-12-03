@@ -5,8 +5,8 @@ typedef struct {
     unsigned char conv;
     unsigned char left;
     unsigned char sign;
-    unsigned char prec_set;
     unsigned char width_set;
+    unsigned char prec_set;
     int width;
     int prec;
     int widthy;
