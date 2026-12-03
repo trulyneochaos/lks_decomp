@@ -10,9 +10,8 @@ typedef struct {
     char pad[0x20];
     unsigned int flags20;
     unsigned int flags24;
-    void *unk28;
-    char pad34[0xc];
     void *unk34;
+    void *unk28;
     short unk38;
     char pad2[0x44 - 0x3a];
     int unk44;
