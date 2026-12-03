@@ -41,7 +41,7 @@ extern "C" void fn_8045BED0(const char *, int, const char *, ...);
 extern "C" void *fn_8039124C(LayoutParts *self, unsigned int index)
 {
     if (index >= self->count()) {
-        unsigned char count = self->count();
+        unsigned int count = self->count();
         fn_8045BED0(lbl_8049376C, 0x363, lbl_8049376C + 0x38d, index, count);
     }
     if (index == 0) {
