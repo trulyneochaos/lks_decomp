@@ -3,7 +3,7 @@
 typedef struct { float x, y, z; } V3;
 
 extern int lbl_805566CC;
-extern unsigned char lbl_804D846C;
+extern unsigned char lbl_804D846C[0x40];
 extern char lbl_804821F8[];
 
 extern void *fn_80166698(void);
@@ -24,15 +24,14 @@ int fn_802B2384(void)
     fn_80164BD8(r, 1, lbl_805566CC);
     if (*(unsigned char *)((char *)&lbl_804D846C + 0x3c) != 0) {
         V3 v;
-        V3 w;
         v.x = lbl_8055D350;
         v.y = lbl_8055D3B8;
         v.z = lbl_8055D350;
-        w.x = lbl_8055D350;
-        w.y = lbl_8055D400;
-        w.z = lbl_8055D350;
         fn_80164F58(r, &v, (int)(lbl_804821F8 + 0x476));
-        fn_80164F58(r, &w, (int)(lbl_804821F8 + 0x486));
+        v.x = lbl_8055D350;
+        v.y = lbl_8055D400;
+        v.z = lbl_8055D350;
+        fn_80164F58(r, &v, (int)(lbl_804821F8 + 0x486));
     }
     return 1;
 }
