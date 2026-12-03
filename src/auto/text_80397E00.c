@@ -630,7 +630,7 @@ void PPCMthid2(register unsigned int value)
 }
 void PPCMtwpar(register unsigned int value)
 {
-    wrWPAR(value);
+    wrL2CR(value);
 }
 
 #pragma auto_inline off
@@ -1102,9 +1102,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
 
     if (old != 0xffff) {
         enc = old;
-        goto set;
-    }
-    {
+    } else {
         if (*(int*)0x800000CC == 0) {
             enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
             lbl_805570B0 = enc;
@@ -1118,7 +1116,6 @@ unsigned short OSSetFontEncode(unsigned short encode)
         enc = (unsigned short)enc;
         lbl_80557D90 = fn_8039E468;
     }
-set:
     if (encode <= 5) {
         lbl_805570B0 = encode;
         if (encode >= 3)
@@ -1805,13 +1802,13 @@ unsigned long fn_803A395C(void)
     return IpcBufferLo_805570C8;
 }
 
-typedef int (*ResetCb)(void);
+typedef void (*ResetCb)(void);
 extern ResetCb ResetCallback_80557E04;
 extern int StmEhRegistered_80557DF8;
 extern int StmEhDesc_80557DF4;
 extern unsigned char StmEhInBuf_804F1B00[];
 extern unsigned char StmEhOutBuf_804F1B20[];
-extern int __OSDefaultResetCallback(void);
+extern void __OSDefaultResetCallback(void);
 extern void __OSStateEventHandler(int, void*);
 extern int lbl_805570D8;
 extern int lbl_80557E30;
