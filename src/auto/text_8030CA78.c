@@ -14,6 +14,8 @@ typedef struct {
     float x, y;
 } PSVec2;
 
+typedef struct { float x, y; } __attribute__((__packed__)) PSVec2P;
+
 typedef struct {
     PSVec2 xy;
     float z;
