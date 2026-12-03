@@ -36,7 +36,3 @@ void fn_801A97A0(void *arg0, char **list, int count)
         fn_801A97A0(arg0, list + i, count - i);
     }
 }
-typedef struct Item {
-    char pad[0x14];
-    char *name;
-} Item;
