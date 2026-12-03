@@ -12,12 +12,6 @@ extern "C" void __dt__9CPackFileFv(CPackFile *self, int flag)
     __dt__9CPackInfoFv(&self->PackInfo, 0);
 }
 
-extern "C" void __ct__9CPackFileFPc(CPackFile *self, char *FilePointer)
-{
-    self->PackageType = 0;
-    self->GetPackageType(FilePointer);
-}
-
 extern "C" const char lbl_805588D0[5];
 extern "C" const char lbl_805588D8[5];
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile *self, char *FilePointer)
@@ -49,12 +43,38 @@ extern "C" int GetPackageType__9CPackFileFPc(CPackFile *self, char *FilePointer)
 extern "C" char lbl_80497C20[];
 extern "C" void __ct__9CPackInfoFv(CPackInfo *);
 #pragma force_active on
-void CPackFile::CPackFile_1(char*)
+void CPackFile::CPackFile_1(char* FilePointer)
 {
     PackPadding = 0;
+    PackInfo = CPackInfo();
 }
-#pragma force_active reset
 
+extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
+#pragma global_optimizer off
+int CPackFile::GetPackageType(char* FilePointer)
+{
+    char magicF[5];
+    char magicG[4];
+    signed int i;
+    for (i = 0; i < 5; ++i) {
+        magicF[i] = lbl_805588D0[i];
+    }
+    for (i = 0; i < 4; ++i) {
+        magicG[i] = lbl_805588D8[i];
+    }
+    if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
+        FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
+        PackageType = 1;
+        return fn_800A23E4(&PackPadding, FilePointer);
+    }
+    if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
+        FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
+        SetPackFile__9CPackInfoFPc(&PackInfo, FilePointer, 0);
+        PackageType = 2;
+        return 1;
+    }
+    return 0;
+}
 char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 {
     unsigned int count = 0;
@@ -96,8 +116,8 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 #pragma inline_depth 0
 char* CPackFile::GetFileType()
 {
-    int unused;
-    const unsigned flags = 0; return LoadPackage((char*)this, &unused, flags);
+    int unused = 0;
+    return LoadPackage((char*)this, &unused, 0);
 }
 
 int CPackFile::GetFileFromPack(const char* name, void* info)
