@@ -20,9 +20,9 @@ public:
     O144688 *obj;
     char pad2[0x4];
     unsigned int count;
-    char pad3[0x1c];
-    unsigned int limit;
+    char pad3[0x14];
     unsigned int idx;
+    unsigned int limit;
 };
 
 extern "C" int fn_80144688(Self144688 *self) {
