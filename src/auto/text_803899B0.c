@@ -38,3 +38,4 @@ void *fn_803899B0(void *self, int flag)
     }
     return self;
 }
+#pragma cplusplus reset
