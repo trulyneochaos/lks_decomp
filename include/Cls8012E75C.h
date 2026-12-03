@@ -1,6 +1,7 @@
 #ifndef CLS8012E75C_H
 #define CLS8012E75C_H
 
+#pragma cplusplus on
 class Cls8012E75C {
 public:
     virtual void v0();
