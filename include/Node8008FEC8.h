@@ -15,6 +15,7 @@ class Node8008FEC8 : public NodeBase8008FEC8 {
 public:
     int unk04;
     Node8008FEC8 *next;
+    int unk0c;
 };
 
 #endif
