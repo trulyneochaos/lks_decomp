@@ -27,7 +27,6 @@ public:
     void *unk_14;
     void *unk_18;
     void *unk_1c;
-    void *unk_20;
     virtual void v00();
     virtual void v01();
     virtual void v02();
