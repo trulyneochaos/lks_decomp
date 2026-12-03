@@ -21,3 +21,16 @@ void fn_803C13B4();
 void fn_803C26DC();
 void fn_803C00E8();
 void fn_803C1E38();
+
+void fn_8006F16C(Obj_8006F16C *self, unsigned int arg) {
+    if (self->unk_C != 0) {
+        fn_803C0B44(self->unk_4, self->unk_6, self->unk_8, self->unk_A);
+        fn_803C0BA8(self->unk_0, self->unk_2, self->unk_30, self->unk_34);
+        fn_803C3CBC(1, 7, 1);
+        fn_803C3C64(1);
+        fn_803C13B4(self->unk_C, arg & 0xFF);
+        fn_803C26DC();
+        fn_803C00E8();
+        fn_803C1E38(&self->unk_10, self->unk_C, self->unk_0, self->unk_2, self->unk_30, 0, 0, 0);
+    }
+}
