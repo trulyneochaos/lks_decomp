@@ -7,10 +7,6 @@ extern "C" void __dl__FPv(void *);
 
 #pragma inline_depth reset
 
-extern "C" void __dt__9CPackFileFv(CPackFile *self, int flag)
-{
-    __dt__9CPackInfoFv(&self->PackInfo, 0);
-}
 
 extern "C" const char lbl_805588D0[5];
 extern "C" const char lbl_805588D8[5];
@@ -27,11 +23,13 @@ void CPackFile::CPackFile_1(char* FilePointer)
 
 extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
 #pragma global_optimizer off
+#pragma force_active on
+#pragma inline_depth 0
 int CPackFile::GetPackageType(char* FilePointer)
 {
     char magicF[5];
     char magicG[4];
-    signed int i;
+    int i;
     for (i = 0; i < 5; ++i) {
         magicF[i] = lbl_805588D0[i];
     }
