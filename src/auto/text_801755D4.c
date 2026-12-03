@@ -25,3 +25,22 @@ extern "C" int fn_8016FEB0(void *);
 extern "C" int fn_80186BE4(void);
 extern "C" VObj* fn_801870AC(int a, short b);
 extern short lbl_8055AA38;
+
+extern "C" int fn_801755D4(char *self, int mode)
+{
+    if (mode != 2) {
+        return 0;
+    }
+    {
+        int s = fn_8016FEB0(self);
+        int t = fn_8016FEB0(self + 8);
+        VObj *o = fn_801870AC(fn_80186BE4(), s);
+        VObj *p = fn_801870AC(fn_80186BE4(), t);
+        int v = lbl_8055AA38;
+        if (p != 0) {
+            v = p->v10();
+        }
+        o->vC0(v);
+    }
+    return 1;
+}
