@@ -5,6 +5,11 @@ extern float lbl_8055A974;
 extern float lbl_8055A97C;
 
 extern const float lbl_8055A970;
+void fn_8014D7D0(char *self, unsigned char value)
+{
+    *(unsigned char *)(*(char **)(self + 0xe8) + 0x1b5) = value;
+}
+
 void fn_8014D800(char *self, short v) {
     *(short *)(*(char **)(self + 0xe8) + 0x42) = v;
 }
