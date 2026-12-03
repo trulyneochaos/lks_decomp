@@ -639,7 +639,7 @@ static inline void wrWPAR(register unsigned int v)
 
 void PPCMthid2(register unsigned int value)
 {
-    wrHID0(value);
+    wrHID2(value);
 }
 #pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
