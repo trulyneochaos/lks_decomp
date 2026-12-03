@@ -10,7 +10,11 @@ public:
     int unk10;
 };
 
-typedef void (CItem::*PMF)();
+typedef struct {
+    int unk[3];
+} PMF;
+
+extern "C" void __ptmf_scall(void *);
 
 struct PMFTable {
     PMF m[6];
@@ -24,7 +28,7 @@ extern "C" int fn_80214504(CItem* self)
     *(int *)((char *)self + 0x12a0) = sum;
     if (sum == 0) {
         PMFTable tbl = lbl_80474D3C;
-        (self->*tbl.m[self->unk10])();
+        __ptmf_scall(&tbl.m[self->unk10]);
     } else if ((unsigned int)sum == 0x1e) {
         *(int *)((char *)self + 0x12a4) = 0;
         *(int *)((char *)self + 0x12a0) = 0;
