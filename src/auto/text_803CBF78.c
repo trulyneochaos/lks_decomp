@@ -24,7 +24,7 @@ typedef struct {
     int widthy;
 } fmt_t;
 
-extern char lbl_804C7E90[];
+extern char stringBase0_80494708[];
 extern char wstringBase0_80557228;
 #include <stddef.h>
 
@@ -78,6 +78,8 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 4)
                 long_long_num = *(long long *)__va_arg(arg, 2);
+            else if (format.len == 6)
+                long_long_num = *(long long *)__va_arg(arg, 2);
             else if (format.len == 7)
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 8)
@@ -91,7 +93,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             if (format.len == 1)
                 long_num = (signed char)long_num;
 
-            if (format.len == 4)
+            if (format.len == 4 || format.len == 6)
                 buff_ptr = longlong2str(long_long_num, buff + 512, format);
             else
                 buff_ptr = long2str(long_num, buff + 512, format);
@@ -110,6 +112,8 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 4)
                 long_long_num = *(long long *)__va_arg(arg, 2);
+            else if (format.len == 6)
+                long_long_num = *(long long *)__va_arg(arg, 2);
             else if (format.len == 7)
                 long_num = *(int *)__va_arg(arg, 1);
             else if (format.len == 8)
@@ -123,7 +127,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             if (format.len == 1)
                 long_num = (unsigned char)long_num;
 
-            if (format.len == 4)
+            if (format.len == 4 || format.len == 6)
                 buff_ptr = longlong2str(long_long_num, buff + 512, format);
             else
                 buff_ptr = long2str(long_num, buff + 512, format);
@@ -204,6 +208,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 *(int *)buff_ptr = chars_written;
                 break;
             case 4:
+            case 6:
                 *(long long *)buff_ptr = chars_written;
                 break;
             }
