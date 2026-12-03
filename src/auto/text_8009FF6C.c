@@ -8,22 +8,18 @@ public:
 #pragma cplusplus reset
 
 typedef unsigned int (*GetFn)(void *);
-unsigned int fn_8009FF6C(int *self)
+#pragma cplusplus on
+extern "C" V4 *fn_8009FF6C(char *self)
 {
-    int *o = (int *)self[1];
     unsigned int t;
-    if (o != 0)
-        t = ((GetFn *)*(int **)o)[0x10 / 4](o);
-    else
-        t = 0;
+    V4 *o = *(V4 **)(self + 4);
+    t = o ? o->v10() : 0;
     if (t >= 6) {
-        o = (int *)self[1];
-        if (o != 0)
-            t = ((GetFn *)*(int **)o)[0x10 / 4](o);
-        else
-            t = 0;
+        o = *(V4 **)(self + 4);
+        t = o ? o->v10() : 0;
         if (t <= 10)
-            return (unsigned int)self[1];
+            return *(V4 **)(self + 4);
     }
     return 0;
 }
+#pragma cplusplus reset
