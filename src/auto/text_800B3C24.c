@@ -34,7 +34,7 @@ extern "C" void fn_800B3C24(char *self)
         if (o != 0) {
             fn_80153C54(fn_8015371C(), *(short *)((char *)o + 0x4b2));
             fn_800B7E40(self, *(int *)(*(char **)(q + 0x76e4) + 0x18), 0);
-            (*(Obj3C24 **)(q + 0x76e4))->sp();
+            (*(Obj3C24 **)(q + 0x76e4))->sp(self + 0x150, 0, self + 0x77fc);
             ((Mgr3C24 *)(self + 0xc8))->rem(*(void **)(q + 0x76e4));
             *(int *)(*(char **)(self + 0x77f4) + off + 0x80) = 0;
             *(int *)(q + 0x76e4) = 0;
