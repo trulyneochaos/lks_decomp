@@ -17,7 +17,7 @@ public:
     virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
     virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
     virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
-    virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
+    virtual void vC0(short); virtual void vC4(); virtual void vC8(); virtual void vCC();
     virtual int vD0(); virtual int vD4();
 };
 
