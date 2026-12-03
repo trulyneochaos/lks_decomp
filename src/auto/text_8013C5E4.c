@@ -25,7 +25,7 @@ public:
     virtual void v2C();
     virtual void v30();
     virtual void v34();
-    virtual void v38();
+    virtual void v38(float* out);
     virtual void v3C(float* out);
 };
 
@@ -43,3 +43,19 @@ struct CUnk8013C5E4 {
 
 extern "C" int fn_80133804(CUnk8013C5E4* self, int* arg);
 extern "C" CUnk8013C5E4_Sub2* fn_80139EE0(CUnk8013C5E4* self, short v);
+
+extern "C" int fn_8013C5E4(CUnk8013C5E4* self, int arg, unsigned int mode)
+{
+    if (mode != 1) {
+        return -1;
+    }
+    int idx = fn_80133804(self, &arg);
+    short s = self->unk10->v10();
+    CUnk8013C5E4_Sub2* p = fn_80139EE0(self, s);
+    float v;
+    p->v3C(&v);
+    CUnk8013C5E4_Entry* e = &self->unk8[idx];
+    e->value = v;
+    e->type = 3;
+    return 0;
+}
