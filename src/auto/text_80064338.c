@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
-#pragma cplusplus on
 class CObj80064338 {
 public:
     virtual void v08();
