@@ -15,6 +15,11 @@ unsigned char fn_8014D7DC(char* self)
     return *(unsigned char*)(*(char**)(self + 0xe8) + 0x1b5);
 }
 
+void fn_8014D7E8(char* self, short v)
+{
+    *(short*)(*(char**)(self + 0xe8) + 0x40) = v;
+}
+
 void fn_8014D800(char *self, short v) {
     *(short *)(*(char **)(self + 0xe8) + 0x42) = v;
 }
