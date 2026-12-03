@@ -6,8 +6,10 @@ extern float lbl_8055E3F0;
 
 typedef struct { float m[3][4]; } Mtx8030CA78;
 
-static inline void mtxScalePS()
+static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
+                              register float sx, register float sy, register float sz)
 {
+    m->m[2][2] = sz;
 }
 
 static void vec2ToMtxScale(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
