@@ -8,7 +8,7 @@ typedef struct S_8008AA80 {
     /* 0x6c */ unsigned char unk6C;
 } S_8008AA80;
 
-extern char lbl_80498DA0[];
+extern void (*lbl_80498DA0[])(void);
 typedef struct S_8008AA80_vt {
     char pad00[0x08];
     void **vtable;
