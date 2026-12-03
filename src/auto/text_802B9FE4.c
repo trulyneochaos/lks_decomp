@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80483A98[];
+typedef struct {
+    void *a;
+    void *b;
+    void *c;
+} Tmp;
 void *fn_8012FDE8();
 void *fn_800F2DAC();
 void fn_803C2190();
