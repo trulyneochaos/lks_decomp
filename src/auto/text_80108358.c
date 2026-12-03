@@ -5,6 +5,11 @@ typedef struct {
     unsigned int b;
 } Pair;
 
+typedef struct {
+    int a;
+    int b;
+} PairS;
+
 extern int fn_80109220(int *);
 extern const Pair lbl_80465BC8[];
 
@@ -24,24 +29,16 @@ int fn_80108358(int a, int *b, int *out)
     count = 0;
     i = 0;
     rem = n % 100;
-    for (p = (Pair *)lbl_80465BC8; p->a != -1; p++) {
+    p = (Pair *)lbl_80465BC8;
+    while (p->a != 0x7fff) {
         int x = rem + p->a;
         int y = (n - rem) + p->b;
-        if (x < 0)
-            continue;
-        if (y < 0)
-            continue;
-        if (x >= 18)
-            continue;
-        if (y >= 1800)
-            continue;
-        if (x + y < 0)
-            continue;
-        if (x + y >= 1818)
-            continue;
-        out[i] = x + y;
-        count++;
-        i++;
+        if (x >= 0 && y >= 0 && x < 18 && y < 1800 && x + y >= 0 && x + y < 1818) {
+            out[i] = x + y;
+            count++;
+            i++;
+        }
+        p++;
     }
     return count;
 }
