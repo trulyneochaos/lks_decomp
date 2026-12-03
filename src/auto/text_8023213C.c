@@ -7,7 +7,6 @@ extern void fn_802322E0(void *, void *);
 extern void *volatile lbl_80557A38;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 extern "C" int fn_8023213C(void *arg)
 {
     void *p;
