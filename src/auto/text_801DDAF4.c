@@ -4,6 +4,8 @@ typedef struct { int kind; void *next; } S801DDAF4;
 int fn_80122A28();
 float fn_8008538C();
 float fn_800850A8();
+float (*volatile pfn_8008538C)() = fn_8008538C;
+float (*volatile pfn_800850A8)() = fn_800850A8;
 
 int fn_801DDAF4(S801DDAF4 *self)
 {
