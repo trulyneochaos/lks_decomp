@@ -16,13 +16,13 @@ extern "C" char lbl_80497C20[];
 extern "C" void __ct__9CPackInfoFv(CPackInfo *);
 // probe
 #pragma force_active on
-void CPackFile::CPackFile_1(char* FilePointer)
+void CPackFile_1__9CPackFileFPc(CPackFile* self, char* FilePointer)
 {
-    PackPadding = 0;
-    PackInfo = CPackInfo();
+    self->PackPadding = 0;
+    self->PackInfo = CPackInfo();
 }
 
-int CPackFile::GetPackageType(char* FilePointer)
+int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
 {
     char magicF[5];
     char magicG[4];
@@ -35,37 +35,37 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
         FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
-        PackageType = 1;
-        return fn_800A23E4(&PackPadding, FilePointer);
+        self->PackageType = 1;
+        return fn_800A23E4(&self->PackPadding, FilePointer);
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        SetPackFile__9CPackInfoFPc(&PackInfo, FilePointer, 0);
-        PackageType = 2;
+        SetPackFile__9CPackInfoFPc(&self->PackInfo, FilePointer, 0);
+        self->PackageType = 2;
         return 1;
     }
     return 0;
 }
 
 extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
-char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
+char* LoadPackage__9CPackFileFPcPvUi(CPackFile* self, char* name, void* info, unsigned int max)
 {
     unsigned int count = 0;
     bool fill = false;
     unsigned int nameLen;
     CPackInfo::PackHeaderAccess header;
-    if (PackageType == 1) {
-        return (char*)fn_800A2474(&PackInfo);
+    if (self->PackageType == 1) {
+        return (char*)fn_800A2474(&self->PackInfo);
     }
-    if (PackageType != 2) {
+    if (self->PackageType != 2) {
         return 0;
     }
     if (info != 0 && max != 0) {
         fill = true;
     }
     nameLen = strlen(name);
-    CPackInfo::SetPackHeader(&header, &PackInfo);
-    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
+    CPackInfo::SetPackHeader(&header, &self->PackInfo);
+    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&self->PackInfo))) {
         char* fileName = header.GetFileName();
         unsigned int fileNameLen = strlen(fileName);
         if (fileNameLen > nameLen && strcmp(fileName + (fileNameLen - nameLen), name) == 0) {
@@ -87,20 +87,20 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 
 #pragma force_active reset
 #pragma inline_depth 0
-char* CPackFile::GetFileType()
+char* GetFileType__9CPackFileFv(CPackFile* self)
 {
     int unused = 0;
-    return LoadPackage((char*)this, &unused, 0);
+    return LoadPackage__9CPackFileFPcPvUi(self, (char*)self, &unused, 0);
 }
 
-int CPackFile::GetFileFromPack(const char* name, void* info)
+int GetFileFromPack__9CPackFileFPCcPv(CPackFile* self, const char* name, void* info)
 {
     CPackInfo::PackHeaderAccess header;
-    if (PackageType != 2) {
+    if (self->PackageType != 2) {
         return 0;
     }
-    CPackInfo::SetPackHeader(&header, &PackInfo);
-    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
+    CPackInfo::SetPackHeader(&header, &self->PackInfo);
+    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&self->PackInfo))) {
         if (strcmp(header.GetFileName(), name) == 0) {
             *(int*)((char*)info + 0) = header.GetFileNameLength();
             *(int*)((char*)info + 4) = header.GetFileSize();
