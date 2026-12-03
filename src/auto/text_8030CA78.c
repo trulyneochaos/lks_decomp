@@ -19,6 +19,8 @@ typedef struct {
     float z;
 } PSVec3;
 
+#pragma push
+#pragma vector on
 static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
                               register float sx, register float sy, register float sz)
 {
@@ -36,6 +38,7 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
     m->m[2][2] = sz;
     (void)s;
 }
+#pragma pop
 
 
 #pragma push
@@ -88,15 +91,7 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    m->m[0][0] = v->y * sx;
-    m->m[0][1] = v->x * sy;
-    m->m[0][2] = lbl_8055E3F0;
-    m->m[1][0] = -v->x * sx;
-    m->m[1][1] = v->y * sy;
-    m->m[1][2] = lbl_8055E3F0;
-    m->m[2][0] = lbl_8055E3F0;
-    m->m[2][1] = lbl_8055E3F0;
-    m->m[2][2] = sz;
+    mtxScalePS(m, v, sx, sy, sz);
 }
 #pragma push
 #pragma fp_contract on
