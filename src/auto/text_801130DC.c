@@ -11,3 +11,22 @@ public:
     virtual int get(void *out, const char *name);
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801130DC(char *self)
+{
+    char buf[0x30];
+    fn_800EBB6C(self + 0xc);
+    if (*(short *)(self + 0x700) > 0) {
+        *(short *)(self + 0x700) = *(short *)(self + 0x700) - 1;
+    }
+    if (*(unsigned char *)(self + 0x388) != 0) {
+        Obj801130DC *o = (Obj801130DC *)self;
+        if (o->get(buf, lbl_80466058 + 0x60) != 0 || o->get(buf, lbl_80466058 + 0x65) != 0) {
+            *(float *)(self + 0x38c) = *(float *)(buf + 0xc);
+            *(float *)(self + 0x394) = *(float *)(buf + 0x2c);
+        }
+    }
+    *(int *)(self + 0x738) = *(int *)(self + 0x734);
+}
+#pragma cplusplus reset
