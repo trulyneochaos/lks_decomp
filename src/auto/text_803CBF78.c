@@ -11,16 +11,15 @@ extern int raise(int, int, int);
 typedef struct {
     unsigned char left;
     unsigned char sign;
-    unsigned char unk2;
-    unsigned char width_set;
-    unsigned char unk4;
-    unsigned char len;
-    unsigned char unk6;
-    unsigned char conv;
-    unsigned char unk8;
     unsigned char prec_set;
+    unsigned char width_set;
+    unsigned char len;
+    unsigned char conv;
+    unsigned char unk6;
+    unsigned char unk7;
     int width;
     int prec;
+    int unk10;
 } fmt_t;
 
 extern char stringBase0_80494708[];
@@ -92,13 +91,13 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             if (format.len == 1)
                 long_num = (signed char)long_num;
 
-            if (format.len == 4 || format.len == 6)
-                buff_ptr = longlong2str(long_long_num, buff + 512, format);
-            else
-                buff_ptr = long2str(long_num, buff + 512, format);
-
-            if (buff_ptr == 0)
-                goto conversion_error;
+            if (format.len == 4 || format.len == 6) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format)))
+                    goto conversion_error;
+            } else {
+                if (!(buff_ptr = long2str(long_num, buff + 512, format)))
+                    goto conversion_error;
+            }
 
             num_chars = buff + 512 - 1 - buff_ptr;
             break;
@@ -126,13 +125,13 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             if (format.len == 1)
                 long_num = (unsigned char)long_num;
 
-            if (format.len == 4 || format.len == 6)
-                buff_ptr = longlong2str(long_long_num, buff + 512, format);
-            else
-                buff_ptr = long2str(long_num, buff + 512, format);
-
-            if (buff_ptr == 0)
-                goto conversion_error;
+            if (format.len == 4 || format.len == 6) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format)))
+                    goto conversion_error;
+            } else {
+                if (!(buff_ptr = long2str(long_num, buff + 512, format)))
+                    goto conversion_error;
+            }
 
             num_chars = buff + 512 - 1 - buff_ptr;
             break;
@@ -143,17 +142,17 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'E':
         case 'g':
         case 'G':
-            buff_ptr = float2str(*(double *)__va_arg(arg, 3), buff + 512, format);
-            if (buff_ptr == 0)
+            if (!(buff_ptr = float2str(*(double *)__va_arg(arg, 3), buff + 512, format)))
                 goto conversion_error;
+
             num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 'a':
         case 'A':
-            buff_ptr = double2hex(*(double *)__va_arg(arg, 3), buff + 512, format);
-            if (buff_ptr == 0)
+            if (!(buff_ptr = double2hex(*(double *)__va_arg(arg, 3), buff + 512, format)))
                 goto conversion_error;
+
             num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
@@ -240,8 +239,8 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
         field_width = num_chars;
 
-        if (format.left == 0) {
-            fill_char = (format.left == 2) ? '0' : ' ';
+        if (format.left != 2) {
+            fill_char = (format.left == 1) ? '0' : ' ';
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
                 (fill_char == '0')) {
@@ -263,7 +262,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         if (num_chars && !(*write)(p, buff_ptr, num_chars))
             return -1;
 
-        if (format.left != 0) {
+        if (format.left == 2) {
             while (field_width < format.width) {
                 char blank = ' ';
 
