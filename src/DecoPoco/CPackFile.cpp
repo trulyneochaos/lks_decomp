@@ -198,10 +198,6 @@ void SetPackPadding__9CPackFileFv(CPackFile* self)
     self->PackPadding = 0;
 }
 
-// The original unit exports this member under its extern "C" mangled spelling;
-// GetPackageType__9CPackFileFPc is the member's own unmangled symbol (name_mangling off).
-#define GetPackageType__9CPackFileFPc CPackFile::GetPackageType
-
 char* CPackFile::GetFileType()
 {
     int unused;
