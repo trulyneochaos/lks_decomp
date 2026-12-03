@@ -12,5 +12,3 @@ void fn_8027656C(void *a, unsigned short *p) {
     t[12] = a6; t[13] = 0; t[14] = a7; t[15] = 0;
     fn_802772E4(a, t);
 }
-typedef struct { unsigned short v, pad; } HalfPad;
-typedef struct { unsigned short v[8]; } Half8;
