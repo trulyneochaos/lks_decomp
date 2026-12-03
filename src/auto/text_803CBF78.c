@@ -37,7 +37,6 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define longlong2str longlong2str_803CB018
 #define float2str float2str_803CB7A8
 #define double2hex double2hex_803CB2B8
-#pragma global_optimizer off
 #pragma use_lmw_stmw on
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
