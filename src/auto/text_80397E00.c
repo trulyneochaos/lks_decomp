@@ -631,6 +631,11 @@ static inline void wrHID2(register unsigned int v)
     __mtspr(920, v);
 }
 
+static inline void wrWPAR(register unsigned int v)
+{
+    __mtspr(921, v);
+}
+
 void PPCMthid2(register unsigned int value)
 {
     wrHID0(value);
