@@ -4,13 +4,16 @@
 extern unsigned char lbl_80557960;
 extern void *lbl_80557568;
 extern int lbl_804A5B88[];
-extern int fn_8005733C(void *p, int v);
-extern char *fn_8005FE94(int v);
+extern unsigned long fn_8005733C(void *p, int v);
+extern unsigned long fn_8005FE94();
 extern int fn_8016CDD8(int *p);
-extern int fn_8023E494();
-extern int fn_80242B9C(unsigned char *p);
-extern int fn_80242BE4(unsigned char *p);
-extern int fn_80181F60(char *p, int n);
+extern void *fn_8023E494(void);
+extern int fn_80242B9C(void *p);
+extern int fn_80242BE4(void *p);
+extern int fn_80181F60(unsigned int addr, int id);
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_801C4F8C(char *self)
 {
     int a, b, c, d, e, count, i;
@@ -19,9 +22,8 @@ void fn_801C4F8C(char *self)
         a = fn_8005733C(lbl_80557568, 0);
         b = fn_8016CDD8((int *)(fn_8005FE94(0) + 0x32a4c));
         fn_8023E494();
-        c = fn_80242B9C(0);
-        fn_8023E494();
-        d = fn_80242BE4(0);
+        c = fn_80242B9C(fn_8023E494());
+        d = fn_80242BE4(fn_8023E494());
         e = c - d;
         count = 0;
         for (i = 0; i < 10; i++) {
@@ -37,3 +39,5 @@ void fn_801C4F8C(char *self)
         *(int *)(self + 0x45c) = count;
     }
 }
+#pragma optimize_for_size reset
+#pragma use_lmw_stmw reset
