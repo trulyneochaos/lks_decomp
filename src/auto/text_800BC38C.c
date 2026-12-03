@@ -1,6 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+struct Obj;
+struct VT { char pad[0xa0]; void (*f)(struct Obj *, float, float); };
+struct Obj { struct VT *vt; };
 extern void *lbl_80557568;
 extern const float lbl_805594A4;
 extern const float lbl_80559488;
