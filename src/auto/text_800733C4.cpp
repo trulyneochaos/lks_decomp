@@ -15,7 +15,7 @@ struct Unk800733DC_Obj {
 };
 
 struct Unk800733DC_Call {
-    virtual int vcall(Unk800733DC_Obj*, int);
+    virtual int vcall(int, Unk800733DC_Obj*);
 };
 
 extern "C" int fn_800733C4(void)
