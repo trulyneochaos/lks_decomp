@@ -10,6 +10,7 @@ void *fn_80153EB4(int, short);
 void fn_802C5084(short);
 
 typedef struct {
+    void *pad[5];
     int (*vt)(void *);
 } Vtbl;
 
