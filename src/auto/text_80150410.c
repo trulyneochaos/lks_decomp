@@ -5,6 +5,8 @@ typedef struct Obj80150410 {
     void **vtable;
 } Obj80150410;
 
+#pragma pack(2)
+
 typedef struct Self80150410 {
     Obj80150410 *obj;      /* 0x0 */
     char pad[0x180];
