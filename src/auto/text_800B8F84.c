@@ -21,10 +21,4 @@ int fn_800B8F84(char *self, unsigned int id)
     }
     return ret;
 }
-typedef struct Vtbl_800B8F84 {
-    char pad0[0x34];
-    int (*fn34)(void *);
-    char pad1[0x23c - 0x38];
-    unsigned int (*fn23c)(void *);
-} Vtbl_800B8F84;
-typedef struct Obj_800B8F84 { Vtbl_800B8F84 *vtbl; } Obj_800B8F84;
+
