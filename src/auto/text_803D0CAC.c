@@ -6557,16 +6557,26 @@ unsigned char fn_804019CC(unsigned int index)
 extern const char lbl_804CBBB8[], lbl_804CBBF0[];
 void fn_80402F60(unsigned int id, int on)
 {
-    unsigned char *base = lbl_80547918;
+    S402F60 *tbl = (S402F60 *)lbl_80547918;
     E402F60 *e = 0;
-    unsigned int i;
-    for (i = 0; i < 16; i++) {
-        unsigned char *p = base + (unsigned char)i * 0x34;
-        if (p[0] && p[0x10] && (id == *(unsigned short *)(p + 0x14) || id == *(unsigned short *)(p + 0x16)))
-            break;
+    unsigned char i = 0;
+    int n;
+    for (n = 0; n < 4; n++) {
+        S402F60 *p = &tbl[i];
+        if (p->used && p->st && (id == p->a || id == p->b)) break;
+        i++;
+        p = &tbl[i];
+        if (p->used && p->st && (id == p->a || id == p->b)) break;
+        i++;
+        p = &tbl[i];
+        if (p->used && p->st && (id == p->a || id == p->b)) break;
+        i++;
+        p = &tbl[i];
+        if (p->used && p->st && (id == p->a || id == p->b)) break;
+        i++;
     }
-    if ((unsigned char)i != 16)
-        e = (E402F60 *)(base + (unsigned char)i * 0x34 + 0x10);
+    if (i != 16)
+        e = (E402F60 *)&((S402F60 *)lbl_80547918)[i].st;
     if (e == 0) {
         if (lbl_80547918[0x401] >= 2)
             ((void (*)(int, const char *, unsigned int))fn_803EAFAC)(0x1e0001, lbl_804CBBB8, id);
