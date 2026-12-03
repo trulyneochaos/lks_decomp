@@ -1760,12 +1760,11 @@ void fn_803A3254(long long ticks)
     OSRestoreInterrupts(enabled);
 }
 
-#pragma inline_max_size(1)
+#pragma inline on
 unsigned int OSGetTick(void)
 {
     return __mftb();
 }
-
 long long fn_803A338C(long long time)
 {
     int enabled = OSDisableInterrupts();
