@@ -7,10 +7,10 @@ extern char *strchr(const char *, int);
 extern unsigned int strlen(const char *);
 extern void *memchr(const void *, int, unsigned int);
 extern int wcstombs(char *, const wchar_t *, unsigned int);
-extern int long2str(int, char *, void *);
-extern int longlong2str(int, int, char *, void *);
-extern int float2str(double, char *, void *);
-extern int double2hex(double, char *, void *);
+extern char *long2str(int, char *, void *);
+extern char *longlong2str(int, int, char *, void *);
+extern char *float2str(double, char *, void *);
+extern char *double2hex(double, char *, void *);
 extern int raise(int, int, int);
 typedef struct {
     unsigned char left;
@@ -237,7 +237,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                     len--;
                 }
             }
-            while (len < f.widthy) {
+            while (len < f.width) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
@@ -246,7 +246,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         if (len != 0 && write(p, str, len) == 0)
             return -1;
         if (f.left == 0) {
-            while (len < f.widthy) {
+            while (len < f.width) {
                 if (write(p, &padc, 1) == 0)
                     return -1;
                 len++;
