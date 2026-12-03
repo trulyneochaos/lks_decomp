@@ -4,7 +4,7 @@
 extern char lbl_8048B678[];
 extern char lbl_80498D54[];
 extern char lbl_80498D7C[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void fn_8045BE3C(const char *file, int line, const char *msg);
 void fn_8031082C(int *self, float f1, float f2)
 {
     float *p;
