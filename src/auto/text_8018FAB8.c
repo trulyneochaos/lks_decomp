@@ -9,7 +9,9 @@ extern void *fn_800733DC(int size, void *param);
 extern void fn_800F73D8(void *p);
 extern void fn_8007347C(void *a, void *b);
 extern void fn_803C7660(int a, int b, int c);
+void fn_8018FAB8(void *param_1);
 }
+#pragma cplusplus on
 void fn_8018FAB8(void *param_1)
 {
     unsigned char *p;
