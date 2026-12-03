@@ -10,8 +10,6 @@ extern void *fn_8017FA20(void);
 extern char *fn_801811EC(char *p);
 extern float lbl_80557240;
 extern float fn_8020F1A8(char *obj, float *a, float *b, float f);
-
-typedef struct { float x, y, z; } Vec;
 int fn_801700A4(char *self, int mode)
 {
     float v[3];
