@@ -7,7 +7,7 @@ typedef struct Obj {
     V64(p) V64(q)
     virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3(); virtual void z4();
     virtual void z5(); virtual void z6(); virtual void z7(); virtual void z8(); virtual void z9();
-    virtual void z10(); virtual void z11(); virtual void z12(); virtual void z13(); virtual void z14();
+    virtual void z10(); virtual void z11(); virtual void z12();
     virtual unsigned short getId();
 } Obj;
 #pragma cplusplus reset
