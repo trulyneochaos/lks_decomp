@@ -32,11 +32,11 @@ extern "C" int fn_80175530(char* self, int mode)
         int s = fn_8016FEB0(self);
         int t = fn_8016FEB0(self + 8);
         char buf[8];
-        void* o = fn_801870AC(fn_80186BE4(), s);
-        void* p = fn_801870AC(fn_80186BE4(), t);
+        VObj* o = fn_801870AC(fn_80186BE4(), s);
+        VObj* p = fn_801870AC(fn_80186BE4(), t);
 
-        (*(void (**)(void*, char*, char*))(*(int*)p + 0x58))(p, buf, lbl_8046D208 + 0x110);
-        (*(*(void (***)(void*, char*))o + 0xb8))(o, buf);
+        p->v58(buf, lbl_8046D208 + 0x110);
+        o->vB8(buf);
     }
     return 1;
 }
