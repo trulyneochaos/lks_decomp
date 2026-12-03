@@ -11,3 +11,28 @@ extern "C" int fn_8014D68C(void *, int);
 extern "C" int fn_802302B8(void *);
 extern "C" void *lbl_80557800;
 #pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+
+#pragma cplusplus on
+extern "C" int fn_8014FFBC(S8014FFBC *self, int a)
+{
+    int r;
+    void *o;
+
+    fn_80150294(self);
+    r = 0;
+    if ((self->flags & 1) == 1)
+        r = fn_8014FA54(self);
+    if (r != 0)
+        return r;
+    o = fn_8014E8E0(lbl_80557800, self->o->v10());
+    if (o != 0)
+        o = (void *)fn_8014D68C(o, 0);
+    if (fn_802302B8(o) != 0)
+        return 0;
+    if ((self->flags & 2) == 2)
+        r = fn_8014FBB8(self, a);
+    return r;
+}
+#pragma cplusplus reset
