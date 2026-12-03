@@ -13,7 +13,6 @@ typedef struct {
     unsigned int g : 1;
     unsigned int h : 1;
     unsigned int i : 1;
-    unsigned int j : 1;
     unsigned int pad2 : 5;
 } Flags80386C74;
 
