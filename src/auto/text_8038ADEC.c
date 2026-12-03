@@ -13,4 +13,3 @@ void fn_8038ADEC(unsigned char *out, char *self, unsigned int idx)
     out[2] = p[0xde];
     out[3] = p[0xdf];
 }
-struct B4 { unsigned char a, b, c, d; };
