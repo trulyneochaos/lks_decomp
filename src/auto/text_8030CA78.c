@@ -28,6 +28,11 @@ static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030C
 
 
 
+static void copyVec2(float* d, const Vec2_8030CA78* v) {
+    d[0] = v->x;
+    d[1] = v->y;
+}
+
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     mtxScalePS(m, v, s, s, s);
 }
