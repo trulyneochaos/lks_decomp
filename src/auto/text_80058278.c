@@ -12,10 +12,13 @@ extern unsigned char fn_8014D7DC(int);
 extern void fn_80051024(int, int);
 int fn_80058278(char* self)
 {
-    unsigned i = 0;
-    int off = 0;
+    int off;
+    char* e;
+    unsigned i;
+    i = 0;
+    off = 0;
     for (;;) {
-        char* e = self + off;
+        e = self + off;
         if (fn_8004B4C4(*(int*)(e + 0x770)) != 0
             && fn_80050F40(*(int*)(e + 0x770)) != 0
             && fn_8014D7DC(*(int*)(*(int*)(e + 0x770) + 0x10)) == 1) {
