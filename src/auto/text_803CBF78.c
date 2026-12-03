@@ -38,32 +38,32 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define float2str float2str_803CB7A8
 #define double2hex double2hex_803CB2B8
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 #pragma jump_table on
 #pragma global_optimizer off
-int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
+int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
     int num_chars, chars_written, field_width;
     const char *format_ptr;
     const char *curr_format;
     fmt_t format;
-    int long_num;
-    long long long_long_num;
+    signed long long_num;
+    signed long long long_long_num;
     char buff[512];
     char *buff_ptr;
     char *string_end;
-    const char *empty_str = stringBase0_80494708 + 0x2a;
     char fill_char = ' ';
-    int percent = '%';
+    char percent = '%';
 
-    format_ptr = fmt;
+    format_ptr = format_str;
     chars_written = 0;
 
     while (*format_ptr) {
-        if (!(curr_format = strchr(format_ptr, percent))) {
+        if (!(curr_format = strchr(format_ptr, '%'))) {
             num_chars = strlen(format_ptr);
             chars_written += num_chars;
 
-            if (num_chars && !(*write)(p, format_ptr, num_chars))
+            if (num_chars && !(*WriteProc)(WriteProcArg, format_ptr, num_chars))
                 return -1;
 
             break;
@@ -72,10 +72,11 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         num_chars = curr_format - format_ptr;
         chars_written += num_chars;
 
-        if (num_chars && !(*write)(p, format_ptr, num_chars))
+        if (num_chars && !(*WriteProc)(WriteProcArg, format_ptr, num_chars))
             return -1;
 
-        format_ptr = parse_format_803CA7F4((char *)curr_format, arg, &format);
+        format_ptr = curr_format;
+        format_ptr = parse_format_803CA7F4((char *)format_ptr, arg, &format);
 
         switch (format.conv) {
         case 'd':
@@ -150,6 +151,9 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'E':
         case 'g':
         case 'G':
+            if (format.len == 9)
+                long_long_num = 0;
+
             if (!(buff_ptr = float2str(*(double *)__va_arg(arg, 3), buff + 512, format)))
                 goto conversion_error;
 
@@ -158,6 +162,9 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
         case 'a':
         case 'A':
+            if (format.len == 9)
+                long_long_num = 0;
+
             if (!(buff_ptr = double2hex(*(double *)__va_arg(arg, 3), buff + 512, format)))
                 goto conversion_error;
 
@@ -166,12 +173,12 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
         case 's':
             if (format.len == 5) {
-                const wchar_t *wcs_ptr = *(const wchar_t **)__va_arg(arg, 1);
+                wchar_t *wcs_ptr = *(wchar_t **)__va_arg(arg, 1);
 
                 if (wcs_ptr == 0)
-                    wcs_ptr = (const wchar_t *)&wstringBase0_80557228;
+                    wcs_ptr = (wchar_t *)&wstringBase0_80557228;
 
-                if ((num_chars = wcstombs(buff, wcs_ptr, 512)) < 0)
+                if ((num_chars = wcstombs(buff, wcs_ptr, sizeof(buff))) < 0)
                     goto conversion_error;
 
                 buff_ptr = &buff[0];
@@ -180,9 +187,9 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             }
 
             if (buff_ptr == 0)
-                buff_ptr = (char *)empty_str;
+                buff_ptr = "";
 
-            if (format.left != 0) {
+            if (format.alt) {
                 num_chars = (unsigned char)*buff_ptr++;
 
                 if (format.prec_set && num_chars > format.prec)
@@ -206,16 +213,22 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
                 *(int *)buff_ptr = chars_written;
                 break;
             case 2:
-                *(short *)buff_ptr = chars_written;
+                *(signed short *)buff_ptr = chars_written;
                 break;
             case 3:
+                *(signed long *)buff_ptr = chars_written;
+                break;
             case 7:
+                *(signed long *)buff_ptr = chars_written;
+                break;
             case 8:
-                *(int *)buff_ptr = chars_written;
+                *(signed long *)buff_ptr = chars_written;
                 break;
             case 4:
+                *(signed long long *)buff_ptr = chars_written;
+                break;
             case 6:
-                *(long long *)buff_ptr = chars_written;
+                *(signed long long *)buff_ptr = chars_written;
                 break;
             }
 
@@ -239,7 +252,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             num_chars = strlen(curr_format);
             chars_written += num_chars;
 
-            if (num_chars && !(*write)(p, curr_format, num_chars))
+            if (num_chars && !(*WriteProc)(WriteProcArg, curr_format, num_chars))
                 return -1;
 
             return chars_written;
@@ -247,12 +260,12 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
 
         field_width = num_chars;
 
-        if (format.left != 2) {
-            fill_char = (format.left == 1) ? '0' : ' ';
+        if (format.left != 1) {
+            fill_char = (format.left == 2) ? '0' : ' ';
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
                 (fill_char == '0')) {
-                if ((*write)(p, buff_ptr, 1) == 0)
+                if ((*WriteProc)(WriteProcArg, buff_ptr, 1) == 0)
                     return -1;
 
                 ++buff_ptr;
@@ -260,19 +273,19 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
             }
 
             while (field_width < format.width) {
-                if ((*write)(p, &fill_char, 1) == 0)
+                if ((*WriteProc)(WriteProcArg, &fill_char, 1) == 0)
                     return -1;
 
                 ++field_width;
             }
         }
 
-        if (num_chars && !(*write)(p, buff_ptr, num_chars))
+        if (num_chars && !(*WriteProc)(WriteProcArg, buff_ptr, num_chars))
             return -1;
 
-        if (format.left == 2) {
+        if (format.left == 1) {
             while (field_width < format.width) {
-                if ((*write)(p, &fill_char, 1) == 0)
+                if ((*WriteProc)(WriteProcArg, &fill_char, 1) == 0)
                     return -1;
 
                 ++field_width;
