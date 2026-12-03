@@ -2,10 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 
-#pragma use_lmw_stmw on
 int fn_80133804(void *, void *);
 float fn_8013375C(void *, void *);
-#pragma use_lmw_stmw on
 int fn_8013BE98(char *self, int arg, unsigned int count)
 {
     int idx;
