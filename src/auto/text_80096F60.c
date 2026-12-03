@@ -31,8 +31,3 @@ void fn_80096F60(char *self)
     fn_80072780(v1, v1);
     fn_80096824(v2, v1, -v1[1]);
 }
-typedef struct Vec {
-    float x;
-    float y;
-    float z;
-} Vec;
