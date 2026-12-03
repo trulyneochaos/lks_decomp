@@ -17,4 +17,3 @@ void fn_801BC038(int unused, int *p, char *cfg)
     d = *p;
     fn_801B91D4(&d, *(float *)(cfg + 0x1c));
 }
-typedef struct { int v; } W801BC038;
