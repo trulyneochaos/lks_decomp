@@ -1130,7 +1130,7 @@ int fn_803DCC24(void)
 void fn_803DCC54(void)
 {
     if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
-        gDBCommTable.unk_0x4(&gDBCommTable);
+        ((double (*)(void))gDBCommTable.unk_0x4)();
         (void)TRK_Use_BBA;
     }
 }
@@ -1292,7 +1292,7 @@ int gdev_cc_read(void* buf, int len) {
     unsigned char tmp[0x500];
     unsigned char* cc;
     unsigned int count;
-    int rv = 0;
+    unsigned int rv = 0;
     int n;
     void* dst = buf;
     if (lbl_805582B8 == 0) {
@@ -1310,7 +1310,7 @@ int gdev_cc_read(void* buf, int len) {
         }
         fn_803DD358(cc, tmp, n);
     }
-    if ((unsigned)rv < 1u) {
+    if (rv < 1u) {
         fn_803DD250(lbl_8050FC50, dst, count);
     }
     return rv;
@@ -6547,6 +6547,33 @@ unsigned char fn_804019CC(unsigned int index)
     return 0;
 }
 
+extern const char lbl_804CBBB8[], lbl_804CBBF0[];
+void fn_80402F60(unsigned int id, int on)
+{
+    unsigned char *base = lbl_80547918;
+    unsigned char *e = 0;
+    unsigned char i = 0;
+    while (i < 16) {
+        unsigned char *p = base + i * 0x34;
+        if (p[0] != 0 && p[0x10] != 0 && (id == *(unsigned short *)(p + 0x14) || id == *(unsigned short *)(p + 0x16)))
+            break;
+        i++;
+    }
+    if (i != 16)
+        e = base + i * 0x34 + 0x10;
+    if (e == 0) {
+        if (lbl_80547918[0x401] >= 2)
+            ((void (*)(int, const char *, unsigned int))fn_803EAFAC)(0x1e0001, lbl_804CBBB8, id);
+    } else {
+        if (lbl_80547918[0x401] >= 4)
+            ((void (*)(int, const char *, unsigned int, int))fn_803EAFC4)(0x1e0003, lbl_804CBBF0, id, on);
+        if (on)
+            e[1] |= 0x20;
+        else
+            e[1] &= 0xdf;
+    }
+}
+
 #pragma optimize_for_size reset
 
 extern void fn_80403A50(int);
@@ -10053,4 +10080,4 @@ char* fn_803E5360(void)
 {
     return s_homeDir_8050FEC0;
 }
-
+typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
