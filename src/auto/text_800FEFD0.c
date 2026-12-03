@@ -15,7 +15,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void v12();
+    virtual int v12();
     virtual int v13();
 };
 
