@@ -9,9 +9,21 @@ typedef struct S801BD94C {
     char name[27];
 } S801BD94C;
 
-typedef struct { char c[27]; } N801BD94C;
+typedef struct { char b; char name[27]; } N801BD94C;
 
+#pragma optimize_for_size on
 void fn_801BD94C(S801BD94C *dst, S801BD94C *src)
 {
-    *dst = *src;
+    int i;
+    char *d = dst->name;
+    char *s = src->name;
+    dst->e = src->e;
+    dst->t[0] = src->t[0];
+    dst->t[1] = src->t[1];
+    dst->t[2] = src->t[2];
+    dst->t[3] = src->t[3];
+    dst->a = src->a;
+    dst->b = src->b;
+    for (i = 0; i < 27; i++) *d++ = *s++;
 }
+#pragma optimize_for_size reset
