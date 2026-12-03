@@ -8,4 +8,4 @@ struct Self { short a; char pad[2]; int b; char pad2[4]; VObj *o; };
 extern "C" void *fn_8014A978();
 extern "C" void *fn_8014B214(void *, int);
 extern "C" void *fn_80148A88(void *);
-extern "C" short fn_8014D1C8(void *);
+extern "C" short fn_8014D1C8(int);
