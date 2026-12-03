@@ -59,4 +59,7 @@ class CPackFile : public CPackFileBase
 		char* GetFileFromPack();
 };
 
+extern "C" void __ct__13CPackFileBaseFv(CPackFileBase *);
+extern "C" void __dt__13CPackFileBaseFv(CPackFileBase *, int);
+
 #endif
