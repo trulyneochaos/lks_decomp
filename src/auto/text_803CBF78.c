@@ -49,9 +49,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         if (q == 0) {
             l = strlen(fmt);
             n += l;
-            if (l == 0)
-                return n;
-            if (write(p, fmt, l) == 0)
+            if (l != 0 && write(p, fmt, l) == 0)
                 return -1;
             return n;
         }
