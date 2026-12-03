@@ -6,7 +6,6 @@
 extern char lbl_8048BCA0[];
 class Q80316460 {
 public:
-    virtual int v0(void *);
     virtual int v1(void *);
     virtual int v2(void *);
     virtual int v3(void *);
@@ -26,3 +25,26 @@ public:
     virtual int v0(void *);
     virtual int v1(void *);
 };
+
+extern "C" int fn_80316460(Q80316460 *self, Q80316460B *arg)
+{
+    int ok = 0;
+    Q80316460B *p;
+    void *tmp;
+    if (arg != 0) {
+        tmp = lbl_8048BCA0;
+        if (arg->v1(&tmp) != 0) {
+            ok = 1;
+        }
+    }
+    p = 0;
+    if (ok) {
+        p = arg;
+    }
+    if (p != 0) {
+        if (self->v13(*(int *)((char *)p + 0xe8)) != 0) {
+            ok = 1;
+        }
+    }
+    return ok;
+}
