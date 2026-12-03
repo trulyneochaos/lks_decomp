@@ -16,7 +16,6 @@ class VObj {
 public:
     virtual void a0();
     virtual void a1();
-    virtual void a2();
     virtual int get();
     virtual void a4();
     virtual void a5();
