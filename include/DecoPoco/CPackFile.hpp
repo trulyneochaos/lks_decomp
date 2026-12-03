@@ -52,9 +52,6 @@ class CPackFile : public CPackFileBase
 // The original unit's symbols use the extern "C" member spellings; these keep the
 // definitions (in CPackFile.cpp) and the callers (src/auto/text_8023D64C.c) one symbol.
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
-// Keeps the C++ mangled spelling (CPackFile::GetPackageType) present in the unit,
-// which is the name the original object lists.
-inline int CPackFile_GetPackageType_probe(CPackFile *self, char *p) { return self->GetPackageType(p); }
 extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __dt__9CPackFileFv(CPackFile *, int);
 
