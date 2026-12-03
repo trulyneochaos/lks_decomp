@@ -488,7 +488,7 @@ typedef struct DBCommTable {
 } DBCommTable;
 
 extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA;
+extern unsigned char TRK_Use_BBA[];
 
 typedef struct TRKNode {
     void *unk_0x0;
@@ -1014,23 +1014,22 @@ int fn_803D9CFC(void)
     return 0x0;
 }
 
+#pragma global_optimizer off
 int fn_803D9E98(void)
 {
     volatile unsigned char msg[0x40];
-    unsigned int *flag = (unsigned int *)lbl_8050F1AC;
-    unsigned int *p = lbl_8050F1A8;
 
-    *flag = 1;
+    *(volatile unsigned int *)lbl_8050F1AC = 1;
     fn_8000446C((void *)msg, 0, sizeof(msg));
     msg[4] = 0x80;
-    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(p);
+    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(lbl_8050F1A8);
     *(volatile unsigned int *)msg = sizeof(msg);
     msg[8] = 0;
-    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(p);
+    *(volatile unsigned int *)(msg + 0xc) = trk_next_id(lbl_8050F1A8);
     fn_803DCBAC((void *)msg, sizeof(msg));
     return 0;
 }
-
+#pragma global_optimizer reset
 void fn_803D9F20(void (*callback)(void)) {
     lbl_8050F1AC[0] = callback;
 }
@@ -1128,15 +1127,14 @@ extern void UnreserveEXI2Port(void);
 extern void TRKSwapAndGo(void);
 extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma global_optimizer off
-#pragma peephole off
+#pragma push
+#pragma optimization_level 1
 int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
     gDBCommTable.unk_0x0(buffer, TRKEXICallBack);
-    ((DBCommTable*)&gDBCommTable)->unk_0x18((DBCommTable*)&gDBCommTable);
+    gDBCommTable.unk_0x18(&gDBCommTable);
     return 0;
 }
-#pragma peephole reset
-#pragma global_optimizer reset
+#pragma pop
 void TRKEXICallBack(int chan, OSContext* context) {
     OSEnableScheduler();
     TRKLoadContext(context, 0x500);
@@ -1269,14 +1267,14 @@ int gdev_cc_write(void* buf, int len) {
 extern void *fn_803DD4B0(void *p);
 extern void fn_803DD250(void *, void *, unsigned long);
 #pragma push
-#pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma optimization_level 1
 int gdev_cc_read(void* buf, int len) {
     unsigned char tmp[0x500];
     unsigned char* cc;
     unsigned int count;
-    int n;
     unsigned int rv = 0;
+    int n;
     void* dst = buf;
     if (lbl_805582B8 == 0) {
         return -0x2711;
