@@ -1040,11 +1040,13 @@ extern int fn_803E2D20(void*, void*, void*, int*, int, int);
 extern void nandGenerateAbsPath(char*, const char*);
 extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
+#pragma global_optimizer off
 int fn_803D9F2C(void)
 {
     int *p = (int *)lbl_8050F1AC;
     return *p;
 }
+#pragma global_optimizer reset
 #pragma scheduling reset
 int fn_803DA04C(int arg0, int *arg1)
 {
