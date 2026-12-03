@@ -88,35 +88,29 @@ static inline void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v, float 
     (void)dxy;
 }
 #pragma pop
+typedef float __vec2 __attribute__((vector_size(8)));
+typedef __vec2 PSCa78;
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    mtxScalePS(m, v, s, s, s);
+    __vec2 vv = *(const __vec2*)v;
+    __vec2 sc = *(const __vec2*)&s;
+    __vec2 r = vv * sc;
+    __vec2 a = r + r;
+    *(volatile __vec2*)&m->m[0][0] = a;
+    *(volatile __vec2*)&m->m[1][0] = a;
 }
 
 typedef struct { float x, y; } PSMtxScaleVec;
 typedef struct { float x, y; } PSMtxScalePair;
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    PSMtxScaleVec xy;
-    PSMtxScaleVec s;
-    PSMtxScaleVec m0, m1, m2;
-
-    xy.x = v->x;
-    xy.y = v->y;
-    s.x = sx;
-    s.y = sy;
-
-    m0.x = xy.y * s.x;
-    m0.y = xy.x * s.y;
-    m1.x = -xy.x * s.x;
-    m1.y = xy.y * s.y;
-    m2.x = lbl_8055E3F0;
-    m2.y = lbl_8055E3F0;
-
-    *(PSMtxScaleVec*)&m->m[0][0] = m0;
-    *(PSMtxScaleVec*)&m->m[1][0] = m1;
-    *(PSMtxScaleVec*)&m->m[2][0] = m2;
-    m->m[0][2] = lbl_8055E3F0;
-    m->m[1][2] = lbl_8055E3F0;
+    m->m[0][0] = v->y * sx;
+    m->m[0][1] = v->x * sy;
+    m->m[0][2] = 0.0f;
+    m->m[1][0] = -v->x * sx;
+    m->m[1][1] = v->y * sy;
+    m->m[1][2] = 0.0f;
+    m->m[2][0] = 0.0f;
+    m->m[2][1] = 0.0f;
     m->m[2][2] = sz;
 }
 #pragma push
