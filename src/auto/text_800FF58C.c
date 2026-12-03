@@ -7,7 +7,7 @@ typedef struct Vec { int x, y, z; } Vec;
 
 extern int fn_80100960(void *);
 extern int fn_801050C8(void *, Vec);
-void *fn_800FF58C(char *self, Vec *arg)
+void *fn_800FF58C(char *self, const Vec *arg)
 {
     unsigned int count = *(unsigned int *)(self + 8);
     char *p = *(char **)(self + 4);
