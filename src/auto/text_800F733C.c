@@ -5,16 +5,18 @@ extern int fn_800EA208(void *);
 
 unsigned int fn_800F733C(char *self, int a, int b, void **out, unsigned int max)
 {
+    void **p = out;
     unsigned int n = 0;
-    unsigned int i;
     char *e = *(char **)(self + 8);
-    for (i = 0; i < *(unsigned int *)(self + 4); i++) {
+    unsigned int i = 0;
+    while (i < *(unsigned int *)(self + 4)) {
         if (a == fn_800EA208(e) && b == *(int *)(e + 0x190)) {
             n++;
-            *out++ = e;
-            if (n >= max)
+            *p++ = e;
+            if (max <= n)
                 break;
         }
+        i++;
         e += 0x198;
     }
     return n;
