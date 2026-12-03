@@ -25,6 +25,7 @@ extern "C" int fn_8013F184(char *self, int arg)
     float f2;
     int b;
 
+    cursor = arg;
     a = fn_801336B4(self, &cursor);
     f1 = fn_8013375C(self, &cursor);
     f2 = fn_8013375C(self, &cursor);
