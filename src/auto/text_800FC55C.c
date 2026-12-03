@@ -26,3 +26,20 @@ typedef struct {
 
 int fn_800A3234();
 
+int fn_800FC55C(int self, int a, int b, Struct *p)
+{
+    int id = *(int *)(self + 0x2d4);
+    if (id == -1) {
+        return 0;
+    }
+    if (!fn_800A3234(id, a, b, (int)p, (int)&p->b, (int)&p->g)) {
+        return 0;
+    }
+    p->d = p->a;
+    p->c = p->b;
+    p->f = p->b;
+    p->flag = 1;
+    p->j = p->a;
+    p->i = p->b;
+    return 1;
+}
