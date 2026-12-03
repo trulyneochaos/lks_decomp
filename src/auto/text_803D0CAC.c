@@ -10049,3 +10049,8 @@ void *fn_8043DB90(void)
     return lbl_805541D0;
 }
 
+char* fn_803E5360(void)
+{
+    return s_homeDir_8050FEC0;
+}
+
