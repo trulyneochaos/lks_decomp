@@ -8,20 +8,38 @@ void strcpy(char *dst, const char *src);
 float *fn_8004CCE0(float *p, float a, float b, float c);
 void fn_8004BDB4(float *dst, const float *src);
 void fn_8008D74C(unsigned int bit, int set, unsigned int *arr);
+
+typedef struct {
+    unsigned short f0;
+    char name[0x12];
+    unsigned int flags;
+    float pos[3];
+    float dir[3];
+    short unk34;
+    short unk36;
+    float unk38;
+} Obj_801849F8;
 void fn_801849F8(char *self)
 {
+    unsigned short *sp;
+    unsigned int *ip;
+    unsigned char *cp;
     float v[3];
-    *(unsigned short *)(self + 0x14) = 0;
+    float *q;
+    sp = (unsigned short *)self;
+    sp[0xa] = 0;
     strcpy(self + 2, lbl_8046DC1A);
-    *(unsigned char *)(self + 0x17) = 0;
-    *(unsigned char *)(self + 0x16) = 0;
-    *(unsigned int *)(self + 0x18) = 0;
-    fn_8004CCE0(v, lbl_8055B120, lbl_8055B120, lbl_8055B120);
-    fn_8004BDB4((float *)(self + 0x1c), v);
-    fn_8004CCE0(v, lbl_8055B120, lbl_8055B120, lbl_8055B120);
-    fn_8004BDB4((float *)(self + 0x28), v);
-    fn_8008D74C(2, 0, (unsigned int *)(self + 0x18));
-    *(unsigned short *)(self + 0x34) = 0xffff;
-    *(unsigned short *)(self + 0x36) = 0;
+    cp = (unsigned char *)self;
+    cp[0x17] = 0;
+    cp[0x16] = 0;
+    ip = (unsigned int *)self;
+    ip[6] = 0;
+    q = fn_8004CCE0(v, lbl_8055B120, lbl_8055B120, lbl_8055B120);
+    fn_8004BDB4((float *)(self + 0x1c), q);
+    q = fn_8004CCE0(v, lbl_8055B120, lbl_8055B120, lbl_8055B120);
+    fn_8004BDB4((float *)(self + 0x28), q);
+    fn_8008D74C(2, 0, ip + 6);
+    sp[0x1a] = 0xffff;
+    sp[0x1b] = 0;
     *(float *)(self + 0x38) = lbl_8055B124;
 }
