@@ -790,6 +790,12 @@ void *fn_8044B260(void *p, int flag)
     }
     return p;
 }
+
+void fn_8044B344(void *self, float value)
+{
+    *(float *)((char *)self + 0x50) = value;
+}
+
 #pragma dont_inline reset
 
 void fn_8044B34C(void* p, float v)
