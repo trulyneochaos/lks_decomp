@@ -1263,7 +1263,6 @@ unsigned int OSGetPhysicalMem2Size(void)
     return *(unsigned int *)0x80003118;
 }
 
-extern unsigned int __OSMaskInterrupts(unsigned int);
 unsigned int OSGetConsoleSimulatedMem1Size(void) {
     return *(volatile unsigned int *)0x80003104;
 }
