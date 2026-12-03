@@ -13,6 +13,7 @@ typedef struct Unk8027DC44 {
 extern char lbl_8047A544[];
 extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
 extern void fn_80454718(char *obj, int pos, int flag);
+#pragma global_optimizer off
 void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
 {
     switch (idx) {
@@ -37,7 +38,6 @@ void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
     }
     fn_80454718((char *)p, v, 0);
 }
-
 int fn_8027DCDC(void)
 {
     return 0x20;
