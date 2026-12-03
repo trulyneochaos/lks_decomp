@@ -24,8 +24,8 @@ extern "C" void fn_8008FACC(List8008FACC *self)
     Node8008FEC8 *node = self->head;
     while (node != 0) {
         Node8008FEC8 *next = node->next;
-        if (node->v6() != 0) {
-            self->slot5(node);
+        if (node->v4() != 0) {
+            self->slot3(node);
         }
         node = next;
     }
