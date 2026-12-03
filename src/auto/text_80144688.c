@@ -11,7 +11,7 @@ public:
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual int v32();
+    virtual int v32(); virtual void v33();
 };
 
 class Self144688 {
@@ -22,4 +22,17 @@ public:
     unsigned int count;
     char pad3[0x1c];
     unsigned int limit;
+    unsigned int idx;
 };
+
+extern "C" int fn_80144688(Self144688 *self) {
+    if (self->obj->v32() != 0) {
+        self->count = self->count + 1;
+        if (self->count >= self->limit) {
+            return 2;
+        }
+        self->obj->v30();
+        self->obj->v31();
+    }
+    return 1;
+}
