@@ -21,5 +21,3 @@ int fn_8013BC40(char *self, int a, unsigned int n)
     }
     return 0;
 }
-#pragma use_lmw_stmw on
-#pragma global_optimizer off
