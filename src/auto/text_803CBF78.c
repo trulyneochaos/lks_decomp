@@ -38,6 +38,7 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define float2str float2str_803CB7A8
 #define double2hex double2hex_803CB2B8
 #pragma use_lmw_stmw on
+#pragma jump_table off
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
     int num_chars, chars_written, field_width;
