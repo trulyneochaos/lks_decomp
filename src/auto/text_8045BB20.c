@@ -15,6 +15,12 @@ extern void *lbl_805585DC;
 extern void fn_8006FCF4(int, va_list);
 extern char lbl_804D6AE8[];
 extern char lbl_8055754C;
+extern char lbl_804D6B48[];
+extern void OSReport(const char *, ...);
+extern void PPCHalt(void);
+extern int OSDisableScheduler(void);
+extern void fn_803B0FA0(int);
+extern void fn_803B0FE4(int);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 
@@ -47,6 +53,23 @@ void fn_8045BBF4(int a, ...)
     va_start(ap, a);
     if (lbl_805585DC == 0) {
         fn_8006FCF4(a, ap);
+    }
+}
+
+void fn_8045BC8C(unsigned int *p)
+{
+    unsigned int i = 0;
+    fn_8045BBF4((int)lbl_804D6AE8);
+    fn_8045BBF4((int)(lbl_804D6AE8 + 0x28));
+    for (;;) {
+        if (p == 0) break;
+        if ((unsigned int)p + 1 > 0xfffe) break;
+        if (((unsigned int)p & 0x80000000) == 0) break;
+        fn_8045BBF4((int)(lbl_804D6AE8 + 0x48), p[0], p[1]);
+        fn_8045BBF4((int)&lbl_8055754C);
+        i++;
+        p = (unsigned int *)*p;
+        if (i >= 0x10) break;
     }
 }
 
