@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma exceptions off
 extern signed char lbl_80554270[];
 extern signed char lbl_80554271[];
 extern char lbl_80554268[];
@@ -25,3 +26,5 @@ void fn_8044CB5C(void)
         lbl_80554271[0] = 1;
     }
 }
+
+__declspec(section ".ctors") void *const __sinit_fn_8044CB5C = (void *)fn_8044CB5C;
