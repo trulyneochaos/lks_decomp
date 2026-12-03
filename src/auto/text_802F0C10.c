@@ -22,23 +22,26 @@ typedef struct {
     int c;
     int d;
 } Vec;
+typedef struct {
+    float x;
+    float y;
+    float z;
+} Vec2;
 void fn_802F0C10(int param_1)
 {
     int iVar1;
     int iVar2;
     int iVar3;
-    int uStack_28;
-    unsigned int uStack_14;
-    unsigned int local_18;
-    unsigned int uStack_24;
+    Vec v;
 
     iVar1 = fn_80166CB8(*(int *)(param_1 + 0x78), 0x54);
     if (iVar1 != 0) {
-        uStack_14 = fn_80190C30(param_1 + 0x18);
-        uStack_14 ^= 0x80000000;
-        local_18 = 0x43300000;
-        fn_8004CCE0(&uStack_28);
-        fn_80164FFC(iVar1, &uStack_28, lbl_80487B15);
+        v.a = 0;
+        v.b = 0;
+        v.c = 0;
+        v.d = 0;
+        fn_8004CCE0(&v);
+        fn_80164FFC(iVar1, &v, lbl_80487B15);
         fn_80166BFC(*(int *)(param_1 + 0x78), 0x54, 5);
         iVar2 = fn_8019BAA0();
         fn_801917EC();
