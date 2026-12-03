@@ -3,7 +3,7 @@
 #include <string.h>
 
 #pragma inline_depth 0
-CPackFile::CPackFile()
+CPackFile::CPackFile() : CPackFileBase()
 {
 }
 #pragma inline_depth reset
