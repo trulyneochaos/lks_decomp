@@ -10,7 +10,7 @@ extern void fn_80093ADC(int, int, int);
 extern void fn_80058F20(int, void *);
 extern void fn_80058E8C(int, void *);
 extern void fn_800591A4(int, void *);
-extern void fn_801844B0(void *, float, float, float);
+extern void fn_801844B0(void *, float, float, float, int);
 int fn_8017044C(int unused, int x)
 {
     u8 a[0xc], b[0xc], c[0x20];
@@ -29,6 +29,6 @@ int fn_8017044C(int unused, int x)
     f1 = *(float *)(c + 8);
     f2 = *(float *)(c + 0xc);
     f3 = lbl_8055AEAC;
-    fn_801844B0(lbl_804DE6B8, f1, f2, f3);
+    fn_801844B0(lbl_804DE6B8, f1, f2, f3, 0);
     return 1;
 }
