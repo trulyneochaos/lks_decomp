@@ -19,14 +19,14 @@ public:
 };
 
 extern void *lbl_80557568;
-extern void *fn_80056614(void *, int);
-extern void *fn_800AEE70(void);
-extern void fn_800B48F0(void);
-extern void *fn_800B4634(void *, int);
-extern int fn_80059C48(void);
-extern int fn_8004DB88(void *, int);
-extern void *fn_8005631C(void *, int);
-extern int fn_80050F40(void *);
+extern "C" void *fn_80056614(void *, int);
+extern "C" void *fn_800AEE70(void);
+extern "C" void fn_800B48F0(void);
+extern "C" void *fn_800B4634(void *, int);
+extern "C" int fn_80059C48(void);
+extern "C" int fn_8004DB88(void *, int);
+extern "C" void *fn_8005631C(void *, int);
+extern "C" int fn_80050F40(void *);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 extern "C" void fn_800D026C(float f)
@@ -37,7 +37,7 @@ extern "C" void fn_800D026C(float f)
     void *mgr = lbl_80557568;
 
     o = fn_80056614(mgr, 1);
-    ((VBase *)o)->v46(f);
+    ((VBase *)o)->v38(f);
     fn_800AEE70();
     fn_800B48F0();
     for (i = 0; i < 0x1e; i++) {
@@ -49,7 +49,7 @@ extern "C" void fn_800D026C(float f)
                     o = fn_8005631C(mgr, *(int *)(e + 0x288));
                     if (o != 0) {
                         if (fn_80050F40(o) != 0) {
-                            ((VBase *)o)->v46(f);
+                            ((VBase *)o)->v38(f);
                         }
                     }
                 }
