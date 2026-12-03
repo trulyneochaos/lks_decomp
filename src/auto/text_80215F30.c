@@ -11,7 +11,7 @@ extern void fn_80065038(int, int, int, int);
 extern void fn_80065020(int, int, int);
 extern void fn_8019DF98(void);
 extern float lbl_8055C250;
-extern void fn_801B2C7C(int, int);
+extern void fn_801B2C7C(int, int, float);
 extern int fn_80065030(int);
 extern void fn_8019BAA0(void);
 extern void fn_8019DCC0(void);
@@ -35,7 +35,7 @@ void fn_80215F30(int param_1)
             fn_80065020(uVar2, 0x14, -1);
             *(int *)(param_1 + 0x10) = 4;
             fn_8019DF98();
-            fn_801B2C7C(0, 0);
+            fn_801B2C7C(0, 0, lbl_8055C250);
         } else {
             fn_80059AB4();
             uVar2 = fn_802158C0();
