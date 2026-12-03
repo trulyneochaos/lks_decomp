@@ -1,18 +1,19 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_804ACA2C;
-extern void *lbl_804ACA50;
-extern void *lbl_804ACA44;
-extern void *lbl_804ACA38;
+extern double lbl_804ACA2C[];
+extern double lbl_804ACA50[];
+extern double lbl_804ACA44[];
+extern double lbl_804ACA38[];
 void *fn_802C73A0(void *);
 void *fn_802C7414(char *, int);
 extern void fn_803C5434(void *, void *, void *, int, int);
 extern void fn_802C751C(void *);
+#pragma sdata_threshold 0
 void *fn_802C72AC(char *p)
 {
     *(void **)p = &lbl_804ACA2C;
-    fn_803C5434(p + 0x88, &fn_802C73A0, &fn_802C7414, 0xa4, 0x400);
+    fn_803C5434(p + 0x88, fn_802C73A0, fn_802C7414, 0xa4, 0x400);
     *(void **)(p + 0x2909c) = &lbl_804ACA50;
     *(void **)(p + 0x29104) = &lbl_804ACA44;
     *(int *)(p + 0x29108) = 0;
@@ -27,3 +28,4 @@ void *fn_802C72AC(char *p)
     fn_802C751C(p);
     return p;
 }
+#pragma sdata_threshold 8
