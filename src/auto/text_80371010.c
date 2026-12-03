@@ -19,6 +19,15 @@ typedef struct Entry80371010 {
 #pragma cplusplus on
 class Obj80371010 {
 public:
+    void *unk_00;
+    void *unk_04;
+    void *unk_08;
+    void *unk_0c;
+    void *unk_10;
+    void *unk_14;
+    void *unk_18;
+    void *unk_1c;
+    void *unk_20;
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -27,8 +36,8 @@ public:
     virtual void v05();
     virtual void v06();
 };
-#pragma cplusplus reset
-void fn_80371010(void *self)
+#pragma cplusplus on
+extern "C" void fn_80371010(void *self)
 {
     void *entries[0x200];
     unsigned short count;
@@ -42,6 +51,8 @@ void fn_80371010(void *self)
     }
     count = fn_8037D650((char *)self + 0xc0, entries, *(unsigned short *)((char *)self + 0xc8));
     for (i = 0; i < count; i++) {
-        (*(void (**)(void *))(*(char **)entries[i] + 0x18))(entries[i]);
+        Obj80371010 *o = (Obj80371010 *)entries[i];
+        o->v06();
     }
 }
+#pragma cplusplus reset
