@@ -3,17 +3,22 @@
 
 typedef struct Obj_801C24A4 Obj_801C24A4;
 
-struct Obj_801C24A4 {
-    char pad0[4];
-    char *m_text;   /* 0x4 */
-    char pad8[0xb8];
-    int m_flag;     /* 0xc0 */
+typedef struct Vtbl_801C24A4 Vtbl_801C24A4;
+
+struct Vtbl_801C24A4 {
+    char pad0[0x24];
+    int (*fn24)(void *);
+    void (*fn28)(void *, char *);
+    int (*fn2c)(void *, char *);
+    void (*fn30)(void *, int, char *);
 };
 
-int fn_801C24A4_v24(Obj_801C24A4 *self);
-int fn_801C24A4_v2C(Obj_801C24A4 *self, char *buf);
-void fn_801C24A4_v28(Obj_801C24A4 *self, char *buf);
-void fn_801C24A4_v30(Obj_801C24A4 *self, int a, char *buf);
+struct Obj_801C24A4 {
+    Vtbl_801C24A4 *vtable; /* 0x0 */
+    char *m_text;          /* 0x4 */
+    char pad8[0xb8];
+    int m_flag;            /* 0xc0 */
+};
 
 extern void *memset(void *, int, unsigned long);
 void fn_801C24A4(char *self)
