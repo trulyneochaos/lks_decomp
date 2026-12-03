@@ -46,6 +46,11 @@ class CPackFile : public CPackFileBase
 		// GetPackageType is declared in the middle of the class in the original unit,
 		// between the two groups of member functions.
 		int GetPackageType(char* FilePointer);
+	public:
+		// The game's symbol table lists the ctor/dtor variants with these names too.
+		CPackFile* CPackFile_1(char* FilePointer);
+		CPackFile* CPackFile_1();
+		CPackFile* CPackFile_1_2();
 
 		char* LoadPackage(char* name, void* info, unsigned int max);
 		char* GetFileType();
