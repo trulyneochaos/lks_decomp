@@ -3,9 +3,14 @@
 
 typedef struct Obj Obj;
 struct Obj {
-    void *vt;
-    int (*fn124)(Obj *);
-    int (*fn128)(Obj *);
+    void *vt[0x4c];
+};
+
+typedef struct Obj2 Obj2;
+struct Obj2 {
+    void *vt[0x4c];
+    int (*fn124)(Obj2 *);
+    int (*fn128)(Obj2 *);
 };
 
 void fn_80051F18(void *);
