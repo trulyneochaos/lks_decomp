@@ -20,7 +20,7 @@ int fn_8027040C(int param_1, int param_2)
     b = fn_8016FEB0(param_1 + 8);
     p = fn_8005631C(lbl_80557568, a);
     if (p == 0) {
-        OSReport(&lbl_80478708);
+        OSReport(lbl_80478708);
         return 0;
     }
     fn_8014D0AC(*(int *)((char *)p + 0x10), b);
