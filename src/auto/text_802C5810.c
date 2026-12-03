@@ -38,3 +38,4 @@ typedef struct S802C5810 {
     char pad10[0x24];
     unsigned char f34;
 } S802C5810;
+#pragma cplusplus reset
