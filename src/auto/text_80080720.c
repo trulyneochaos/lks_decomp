@@ -4,6 +4,7 @@
 extern int fn_80081458(char *, int);
 extern int fn_80081A80(char *);
 extern int OSReport(const char *, ...);
+extern char lbl_80460198[];
 int fn_80080720(char *p, unsigned int i, int a)
 {
     if (i >= *(unsigned char *)(p + 0x24)) {
