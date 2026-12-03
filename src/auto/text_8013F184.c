@@ -19,19 +19,22 @@ public:
 extern "C" int fn_8013F184(char *self, int arg)
 {
     int cursor;
-    int a;
+    short a;
+    short a2;
     float f1;
     float f2;
+    float f3;
+    float f4;
     int b;
 
     cursor = arg;
-    a = fn_801336B4(self, &cursor);
+    a = (short)fn_801336B4(self, &cursor);
     f1 = fn_8013375C(self, &cursor);
     f2 = fn_8013375C(self, &cursor);
-    f2 *= lbl_8055A8AC;
+    f3 = lbl_8055A8AC * f2;
     b = (*(Inner8013F184 **)(self + 0x10))->v2();
-    a = (short)fn_801336B4(self, &cursor);
+    a2 = (short)fn_801336B4(self, &cursor);
     fn_8014B214((void *)fn_8014A978(), (short)b);
-    fn_80149AF4(self, a, (unsigned short)a, f1, f2);
+    fn_80149AF4(self, a, a2, f1, f3);
     return 0;
 }
