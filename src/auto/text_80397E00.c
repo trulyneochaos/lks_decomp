@@ -3064,6 +3064,10 @@ void fn_803B7B14(void)
     lbl_8055817C = 0;
 }
 
+void fn_803B7B6C(void)
+{
+}
+
 extern unsigned long lbl_80558190;
 unsigned long fn_803B7CDC(void)
 {
