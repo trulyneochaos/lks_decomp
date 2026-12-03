@@ -63,3 +63,46 @@ public:
 #pragma cplusplus reset
 
 extern short lbl_8055AA38;
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma cplusplus on
+extern "C" void *fn_8015371C(void);
+extern "C" void *fn_80153EB4(void *, int);
+extern "C" void fn_801826E8(void *, void *);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma cplusplus on
+extern "C" void fn_801829B0(void **array)
+{
+  void *manager = fn_8015371C();
+  short id = lbl_8055AA38;
+  short *new_var;
+  int i = 0;
+  new_var = &id;
+  while (i < 0x80)
+  {
+    Obj801829B0 *obj = (Obj801829B0 *) array[0];
+    if (obj != 0)
+    {
+      ((Target801829B0 *) obj)->unk_0x14();
+      obj = (Obj801829B0 *) array[0];
+      if ((obj->unk_0x2EC != 0) && (obj->unk_0x2EE != (*new_var)))
+      {
+        Target801829B0 *found = (Target801829B0 *) fn_80153EB4(manager, obj->unk_0x2EE);
+        if (found != 0)
+        {
+          char buf[0x18];
+          found->unk_0xC4(buf);
+          fn_801826E8(array[0], buf);
+        }
+      }
+    }
+    i++;
+    array++;
+  }
+
+}
+#pragma cplusplus reset
+#pragma optimize_for_size reset
+#pragma use_lmw_stmw reset
