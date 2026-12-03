@@ -3,11 +3,13 @@
 
 typedef struct Obj Obj;
 struct Obj {
+    void *unk0;
     void *vt[0x4c];
 };
 
 typedef struct Obj2 Obj2;
 struct Obj2 {
+    void *unk0;
     void *vt[0x4c];
     int (*fn124)(Obj2 *);
     int (*fn128)(Obj2 *);
