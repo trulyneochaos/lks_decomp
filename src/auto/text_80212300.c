@@ -12,9 +12,9 @@ void fn_80212300(char *self)
     if (*(void **)(self + 4) != 0) {
         r = fn_80166CB8(*(void **)(self + 4), 3);
         if (r != 0) {
-            fn_80164BD8((void *)r, 0, &lbl_80474B14);
+            fn_80164BD8((void *)r, 0, lbl_80474B14);
             fn_80166BFC(*(void **)(self + 4), 3, 5);
-            fn_80164BD8((void *)r, 1, &lbl_80474B14);
+            fn_80164BD8((void *)r, 1, lbl_80474B14);
         }
     }
 }
