@@ -12,11 +12,13 @@ void fn_801C7E7C(char *self, void *arg)
         i++;
         p += 0x40;
     }
-    p = self + 0x4b4;
-    i = 0;
-    while (i < 0x10) {
-        fn_801C623C(arg, p, i);
-        i++;
-        p += 0x40;
+    {
+        char *q = self + 0x4b4;
+        unsigned int j = 0;
+        while (j < 0x10) {
+            fn_801C623C(arg, q, j);
+            j++;
+            q += 0x40;
+        }
     }
 }
