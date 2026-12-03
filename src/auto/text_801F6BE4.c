@@ -13,6 +13,7 @@ extern const char *lbl_8055BFB0;
 extern const char *lbl_8055BFB8;
 extern const char *lbl_8055BFC0;
 extern const char *lbl_804738F0;
+extern const char **lbl_80473900;
 
 typedef struct {
     int unk0;
@@ -39,7 +40,7 @@ int fn_801F6BE4(Arg *arg, int idx)
         sprintf(buf, "Illegal substitution from '%s' to '%s'", names[arg->unk0]);
         cb = lbl_805575D8;
         if (cb != 0) {
-            (*(void (**)(const char *))&lbl_805575DC)(buf);
+            cb(buf);
         }
         OSReport("tfsVMStack:%s\n", buf);
         OSReport(lbl_80555040);
