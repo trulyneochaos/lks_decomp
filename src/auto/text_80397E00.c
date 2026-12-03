@@ -5265,7 +5265,3 @@ extern void fn_803A2E04(void*);
 extern void fn_803A5410(void);
 extern int fn_803A2504(void*, void (*)(void), int, void*, int, int, int);
 extern void fn_803A0DE0(void);
-static inline void wrHID2(register unsigned int v)
-{
-    v = v;
-}
