@@ -7,7 +7,7 @@ typedef struct {
     unsigned char width_set;
     unsigned char alt;
     unsigned char len;
-    char conv;
+    unsigned char conv;
     unsigned char pad[2];
     int width;
     int prec;
@@ -17,81 +17,102 @@ typedef struct {
 
 char *long2str_803CADF0(int value, char *buf, fmt_t *f)
 {
-    char *p = buf - 1;
-    int base;
-    int neg = 0;
-    int n = 0;
-    unsigned int v = value;
-    unsigned int d;
-    int r;
+    unsigned long unsigned_num, base;
+    char *p;
+    int n, digits;
+    int minus = 0;
+    unsigned_num = value;
+    minus = 0;
 
-    *p = 0;
-    if (value == 0 && f->prec == 0 && (f->alt == 0 || f->conv != 'o'))
+    p = buf;
+    *--p = 0;
+    digits = 0;
+
+    if (!value && !f->prec && !(f->alt && f->conv == 'o'))
         return p;
+
     switch (f->conv) {
     case 'd':
     case 'i':
-        f->sign = 0;
         base = 10;
+
+        if (value < 0) {
+            unsigned_num = -unsigned_num;
+            minus = 1;
+        }
         break;
+
+    case 'o':
+        base = 8;
+        f->sign = 0;
+        break;
+
     case 'u':
-        f->sign = 0;
         base = 10;
+        f->sign = 0;
         break;
+
     case 'x':
     case 'X':
-        f->sign = 0;
         base = 16;
-        break;
-    default:
-        if (value < 0) {
-            if (value != 0x80000000) {
-                value = -value;
-                neg = 1;
-            }
-        }
-        base = 10;
+        f->sign = 0;
         break;
     }
+
     do {
-        d = v / base;
-        r = v - d * base;
-        v = d;
-        if (r < 10)
-            *--p = r + '0';
-        else if (f->conv == 'x')
-            *--p = r + 'w';
-        else
-            *--p = r + 'A';
-        n++;
-    } while (v != 0);
+        n = unsigned_num % base;
+        unsigned_num /= base;
+
+        if (n < 10) {
+            n += '0';
+        } else {
+            n -= 10;
+
+            if (f->conv == 'x')
+                n += 'a';
+            else
+                n += 'A';
+        }
+
+        *--p = n;
+        ++digits;
+    } while (unsigned_num != 0);
+
     if (base == 8 && f->alt && *p != '0') {
         *--p = '0';
-        n++;
+        ++digits;
     }
-    if (f->width_set == 2) {
+
+    if (f->left == 2) {
         f->prec = f->width;
-        if (neg)
-            f->prec--;
+
+        if (minus || f->sign != 0)
+            --f->prec;
+
         if (base == 16 && f->alt)
             f->prec -= 2;
     }
-    if ((int)(f->prec + (buf - p)) > 0x1fd)
+
+    if (buf - p + f->prec > 0x1fd)
         return 0;
-    while (n < f->prec) {
+
+    while (digits < f->prec) {
         *--p = '0';
-        n++;
+        ++digits;
     }
+
     if (base == 16 && f->alt) {
         *--p = f->conv;
         *--p = '0';
     }
-    if (neg) {
+
+    if (minus) {
         *--p = '-';
     } else if (f->sign == 1) {
         *--p = '+';
     } else if (f->sign == 2) {
         *--p = ' ';
     }
+
     return p;
 }
