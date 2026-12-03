@@ -34,4 +34,3 @@ void fn_8005B5B4(int a, int *p)
     buf3[2] = p[2];
     fn_800B2A38(fn_800AEE70(), buf3);
 }
-typedef struct { int x, y, z; } Vec5B5B4;
