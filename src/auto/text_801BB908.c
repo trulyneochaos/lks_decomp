@@ -3,4 +3,5 @@
 
 #pragma cplusplus on
 #include "DecoPoco/CPackFile.hpp"
+extern "C" void CPackFile__CPackFile_1(CPackFile *);
 #pragma cplusplus reset
