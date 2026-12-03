@@ -8,5 +8,5 @@ extern void fn_8007351C(void *p, int align);
 extern void fn_803C7660(int, int, int);
 extern int fn_80052AA4(int);
 extern void *fn_803C5274(void *self, void (*ctor)(void *, int), void (*dtor)(void *, int), int stride, int count);
-extern void fn_802BE7C4(void *p);
+extern void fn_802BE7C4(void *p, int flag);
 extern void fn_802BF0A8(void *p, int deleting);
