@@ -2,12 +2,21 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 
+class Unk800DAA80 {
+public:
+    char pad[0x20];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(void *arg);
+};
+
 extern "C" {
 void fn_800DAA34(void *p);
 void fn_800DABB4(void *p);
 char *fn_80059AB4(void);
 char *fn_800733DC(int size, void *obj);
-void fn_8007347C(void *arg, void *obj);
+void fn_8007347C(void *arg, Unk800DAA80 *obj);
 void fn_803C7660(void);
 void *memcpy(void *dst, const void *src, unsigned long n);
 void fn_8008FBA8(void *a, void *b);
@@ -21,22 +30,22 @@ extern "C" void fn_800DAA80(void)
 {
     char buf[0xb0];
     char *g;
-    char *obj;
+    Unk800DAA80 *obj;
     char *p;
 
     fn_800DAA34(buf);
     fn_800DABB4(buf);
     g = fn_80059AB4();
-    obj = g + 0x164c;
+    obj = (Unk800DAA80 *)(g + 0x164c);
     if (*(unsigned char *)(g + 0x1680) != 0) {
-        p = fn_800733DC(0xb0, obj + 0x10);
+        p = fn_800733DC(0xb0, obj + 1);
         if (p != 0) {
             try {
                 fn_800DAA34(buf);
             } catch (...) {
             }
         }
-        fn_8007347C(p, obj + 0x10);
+        fn_8007347C(p, obj + 1);
         if (p == 0) return;
         memcpy(p, buf, 0xb0);
         fn_8008FBA8(obj, p);
