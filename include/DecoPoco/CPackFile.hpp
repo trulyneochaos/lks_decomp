@@ -28,6 +28,7 @@ class CPackFile : public CPackFileBase
 	public:
 		CPackFile();
 		CPackFile(char* FilePointer);
+		CPackFile* CPackFile_2(char* FilePointer);
 		virtual ~CPackFile();
 	private:
 		CPackInfo PackInfo;
