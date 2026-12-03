@@ -45,3 +45,6 @@ public:
     virtual void v98(int);
 };
 #pragma cplusplus reset
+
+void *fn_800AEE70(void);
+void *fn_800B4634(void *, int);
