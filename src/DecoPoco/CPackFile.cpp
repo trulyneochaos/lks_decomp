@@ -75,7 +75,7 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
         fill = true;
     }
     nameLen = strlen(name);
-    SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(&header, &PackInfo);
+    CPackInfo::SetPackHeader(&header, &PackInfo);
     while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
         char* fileName = header.GetFileName();
         unsigned int fileNameLen = strlen(fileName);
