@@ -1000,6 +1000,10 @@ int fn_803D8AE0(void)
     return 0x0;
 }
 
+void usr_put_initialize(void)
+{
+}
+
 int TRKInitializeDispatcher(void)
 {
     return 0x0;
