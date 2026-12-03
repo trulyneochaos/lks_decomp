@@ -11,6 +11,7 @@ struct Node8019DCC0 {
     virtual void v5();
     virtual void v6();
     virtual void v7();
+    virtual void v8();
 };
 
 /* object whose vtable slot 0x14 (v3) is called on the +0xba0 sub-object */
@@ -30,15 +31,20 @@ extern "C" void fn_80166D8C(void);
 extern "C" void fn_8019DCC0(char *self)
 {
     Node8019DCC0 *node;
+    int v;
     fn_8019DC14(self + 0xba4);
-    while ((node = (Node8019DCC0 *)fn_8019DC20(self + 0xba4)) != 0) {
-        node->v3();
+    node = (Node8019DCC0 *)fn_8019DC20(self + 0xba4);
+    if (node != 0) {
+        do {
+            node->v7();
+        } while ((node = (Node8019DCC0 *)fn_8019DC20(self + 0xba4)) != 0);
     }
     fn_8019C0A8(self + 0xba4);
     if (*(int *)(self + 0xbcc) != 9999) {
+        v = *(int *)(self + 0xbd4);
         *(int *)(self + 0xbcc) = 9999;
-        if (*(int *)(self + 0xbd4) != 0) {
-            ((Node8019DCC0 *)(self + 0xb80))->v5();
+        if (v != 0) {
+            ((Base8019DCC0 *)(self + 0xba0))->b3();
             *(int *)(self + 0xbd4) = 0;
         }
         if (fn_80166698() != 0) {
