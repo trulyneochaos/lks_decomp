@@ -98,13 +98,6 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
     return self;
 }
 
-#if 0
-int CPackFile::GetPackageType(char* FilePointer)
-{
-    return GetPackageType__9CPackFileFPc(this, FilePointer);
-}
-#endif
-
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
 {
     char magicF[5];
