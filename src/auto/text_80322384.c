@@ -7,3 +7,17 @@ public:
     virtual void v0C(int, int, void *);
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80322384(char *self, void *arg)
+{
+    unsigned int off = 0;
+    unsigned int i = 0;
+    while (i != *(unsigned int *)(self + 0x10)) {
+        Dispatch80322384 *entry = *(Dispatch80322384 **)(*(char **)(self + 4) + off);
+        i++;
+        off += 4;
+        entry->v0C(6, 0, arg);
+    }
+}
+#pragma cplusplus reset
