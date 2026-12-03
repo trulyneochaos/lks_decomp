@@ -3,7 +3,6 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-#pragma global_optimizer off
 extern void *lbl_80557568;
 extern char lbl_80478708[];
 extern void OSReport(const char *, ...);
