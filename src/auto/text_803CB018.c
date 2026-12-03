@@ -52,14 +52,17 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         }
         break;
     case 'o':
-        base = (fmt.sign = 0) + 8;
+        fmt.sign = 0;
+        base = 8;
         break;
     case 'u':
-        base = (fmt.sign = 0) + 10;
+        fmt.sign = 0;
+        base = 10;
         break;
     case 'x':
     case 'X':
-        base = (fmt.sign = 0) + 16;
+        fmt.sign = 0;
+        base = 16;
         break;
     }
 
@@ -78,8 +81,7 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        digits++;
-        *--p = '0';
+        *--p = (++digits, '0');
     }
 
     if (fmt.left == 2) {
@@ -96,8 +98,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         return (0);
 
     while (digits < fmt.prec) {
-        ++digits;
         *--p = '0';
+        ++digits;
     }
 
     if (base == 16 && fmt.width_set) {
