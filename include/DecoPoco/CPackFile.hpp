@@ -14,7 +14,6 @@ class CPackFileBase
 {
 	public:
 		CPackFileBase() {}
-		~CPackFileBase() {}
 	public:
 		int PackageType;
 		int PackPadding;
