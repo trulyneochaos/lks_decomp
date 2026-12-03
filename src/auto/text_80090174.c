@@ -22,3 +22,24 @@ struct List80090174 {
     Node80090174 *head;
     Node80090174 *cursor;
 };
+
+#pragma global_optimizer on
+#pragma optimize_for_size off
+extern "C" void fn_80090174(List80090174 *list, int arg, int value)
+{
+    list->cursor = list->head;
+    for (;;) {
+        Node80090174 *node = list->cursor;
+        if (node == 0) {
+            node = 0;
+        } else {
+            list->cursor = node->next;
+        }
+        if (node == 0) {
+            break;
+        }
+        node->v24(arg, value);
+    }
+    list->cursor = 0;
+}
+#pragma global_optimizer reset
