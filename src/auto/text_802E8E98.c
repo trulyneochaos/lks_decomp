@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct { int a, b, c, d, e; } V5;
+
 void fn_802E8E98(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
 {
     int *piVar4;
