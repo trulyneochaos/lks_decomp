@@ -3,7 +3,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
-class VObj { public: virtual int v0(); virtual int v1(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual short v2(); };
+class VObj { public: virtual int v0(); virtual int v1(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual short v2(); };
 struct Self { short a; char pad[2]; char pad2[8]; int b; char pad3[4]; VObj *o; };
 extern "C" void *fn_8014A978();
 extern "C" void *fn_8014B214(void *, int);
