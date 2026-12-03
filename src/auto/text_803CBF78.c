@@ -188,7 +188,7 @@ int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void
         case 'n':
             {
                 int *ip = *(int **)__va_arg(arg, 1);
-                switch (f.zero) {
+                switch (f.len) {
                 case 0:
                 case 3:
                 case 7:
