@@ -36,7 +36,6 @@ int fn_8031E32C(int *self, int idx)
     }
     return value;
 }
-#pragma global_optimizer reset
 typedef struct VTable VTable;
 
 typedef struct Obj {
