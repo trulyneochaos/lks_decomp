@@ -8,7 +8,7 @@
 extern char lbl_804AF988[];
 extern char lbl_804AF96E[];
 extern char lbl_804AF935[];
-extern char lbl_80556D0C[];
+extern int lbl_80556D0C;
 extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
 extern void fn_803C3EC8(int, int);
 void fn_803335B0(int *self, int flag)
