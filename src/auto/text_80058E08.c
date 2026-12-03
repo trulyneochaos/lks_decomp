@@ -38,7 +38,7 @@ static inline void vec3Add(register const Vec3* a, register const Vec3* b, regis
         psq_st  v0, 8(dst), 1, 0
     }
 }
-
+// probe
 // probe
 
 extern int fn_8008A0C0(void* p);
