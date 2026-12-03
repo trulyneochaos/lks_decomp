@@ -3,6 +3,7 @@
 
 typedef struct { float x, y, z; } Vec2_8030CA78;
 extern float lbl_8055E3F0;
+
 typedef struct { float m[3][4]; } Mtx8030CA78;
 
 typedef union {
