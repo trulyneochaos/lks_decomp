@@ -3,12 +3,14 @@
 
 #pragma use_lmw_stmw on
 void fn_802BD94C(char *self, int i);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_802BDA0C(char *self, int key)
 {
-    int i, off;
+    int off, i;
 
     for (i = 0, off = 0; i < *(unsigned short *)(self + 0xaa0); i++, off += 0x10) {
-        char *p, *next;
+        char *next, *p;
 
         if (*(unsigned char *)(self + 0xa00 + i) != 1)
             continue;
