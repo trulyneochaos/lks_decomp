@@ -9,8 +9,18 @@ public:
 };
 typedef void (CItem::*PMF)();
 struct PMFTable {
-    PMF m[7];
+    PMF m[4];
 };
 extern PMFTable lbl_80475E1C;
 extern "C" void fn_8019DFC8(void *object);
 
+extern "C" int fn_802225E4(CItem *self)
+{
+    if (self->unk90 != 0) {
+        fn_8019DFC8(self);
+        self->unk90 = 0;
+    }
+    PMFTable tbl = lbl_80475E1C;
+    (self->*tbl.m[self->unk10])();
+    return self->unk10;
+}
