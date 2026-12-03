@@ -14,7 +14,7 @@ public:
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual void v11();
+    virtual int v11();
     virtual int v12();
     virtual int v13();
 };
@@ -37,14 +37,14 @@ extern "C" int fn_800FEFD0(char *self, int arg, void *p3_)
     n = *(unsigned int *)(self + 8);
     while (i < n) {
         if (*(void **)(p + 0x9b0) != 0) {
-            if (((Obj *)p)->v13() != 0) {
+            if (((Obj *)p)->v12() != 0) {
                 if (fn_800A371C(*(void **)(p + 0x9b0), arg, p3_) != 0) {
                     count++;
                 }
             }
         }
-        p += 0xa54;
         i++;
+        p += 0xa54;
     }
     return count;
 }
