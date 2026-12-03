@@ -19,6 +19,7 @@ extern unsigned long long __div2u(unsigned long long, unsigned long long);
 #pragma use_lmw_stmw on
 #pragma jump_table on
 
+#pragma global_optimizer off
 char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
 {
     unsigned long long unsigned_num, base;
@@ -38,6 +39,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     switch (fmt.conv) {
     case 'd':
     case 'i':
+    case 'u':
+    case 'p':
         base = 10;
 
         if (num < 0) {
@@ -49,10 +52,6 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         break;
     case 'o':
         base = 8;
-        fmt.sign = 0;
-        break;
-    case 'u':
-        base = 10;
         fmt.sign = 0;
         break;
     case 'x':
@@ -77,8 +76,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
             }
         }
 
-        *--p = n;
         ++digits;
+        *--p = n;
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
