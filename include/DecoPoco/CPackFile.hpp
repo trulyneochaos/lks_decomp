@@ -20,6 +20,8 @@ class CPackFileBase
 		CPackInfo PackInfo;
 };
 
+extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
+
 class CPackFile : public CPackFileBase
 {
 	public:
