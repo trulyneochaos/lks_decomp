@@ -6,9 +6,6 @@ extern "C" void __dt__9CPackInfoFv(CPackInfo *, int);
 extern "C" void __dl__FPv(void *);
 
 #pragma inline_depth 0
-CPackFile::CPackFile()
-{
-}
 #pragma inline_depth reset
 
 CPackFile::~CPackFile()
