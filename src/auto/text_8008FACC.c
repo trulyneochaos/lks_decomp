@@ -14,20 +14,20 @@ public:
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
-    virtual void slot3();
+    virtual void slot3(Node8008FEC8 *node);
     virtual void slot4();
     virtual void slot5(Node8008FEC8 *node);
 };
 
-extern "C" void fn_8008FACC(void **self)
+extern "C" void fn_8008FACC(List8008FACC *self)
 {
-    void **node = (void **)self[0];
+    Node8008FEC8 *node = self->head;
     while (node != 0) {
-        void **next = (void **)node[2];
-        if (((int (**)(void **))node[0])[6](node) != 0) {
-            ((void (**)(void **, void **))self[2])[5](self, node);
+        Node8008FEC8 *next = node->next;
+        if (node->v6() != 0) {
+            self->slot5(node);
         }
         node = next;
     }
-    self[1] = 0;
+    self->unk04 = 0;
 }
