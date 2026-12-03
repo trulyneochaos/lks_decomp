@@ -6,27 +6,25 @@ typedef struct { float x, y, z; } __attribute__((__packed__)) Vector2_8030CA78;
 extern float lbl_8055E3F0;
 typedef struct { float m[3][4]; } Mtx8030CA78;
 // the helper below uses paired-single instructions
-static inline void mtxScalePS(register Mtx8030CA78* m, register const Vec2_8030CA78* v,
-                              register float sx, register float sy, register float sz)
+static inline void mtxScalePS(register Mtx8030CA78* m, register const float* v,
+                              register const float* s)
 {
-    register float t0, t1, t2;
-    register float u0, u1;
-    u0 = v->x;
-    u1 = v->y;
-    t0 = u0 * sx;
-    t1 = u1 * sy;
-    t2 = lbl_8055E3F0;
-    m->m[0][0] = t1;
-    m->m[0][1] = t0;
-    m->m[0][2] = t2;
-    m->m[1][0] = -t0;
-    m->m[1][1] = t1;
-    m->m[1][2] = t2;
-    m->m[2][0] = t2;
-    m->m[2][1] = t2;
-    m->m[2][2] = sz;
+    register float f0, f1, f2;
+    register float f3;
+    f3 = s[2];
+    f0 = s[0];
+    f1 = s[1];
+    f2 = v[0] * f0;
+    m->m[0][1] = f2;
+    m->m[0][0] = v[1] * f1;
+    m->m[0][2] = lbl_8055E3F0;
+    m->m[1][0] = -f2;
+    m->m[1][1] = v[1] * f1;
+    m->m[1][2] = lbl_8055E3F0;
+    m->m[2][0] = lbl_8055E3F0;
+    m->m[2][1] = lbl_8055E3F0;
+    m->m[2][2] = f3;
 }
-
 
 
 static void copyVec2(float* d, const Vec2_8030CA78* v) {
@@ -34,12 +32,20 @@ static void copyVec2(float* d, const Vec2_8030CA78* v) {
     d[1] = v->y;
 }
 
-extern void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v,
-                           float sx, float sy, float sz);
+extern void lks_mtxScalePS(Mtx8030CA78* m, const float* v, const float* s);
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    mtxScalePS(m, (const Vec2_8030CA78*)(const float*)v, s, s, s);
+    float sc[3];
+    sc[0] = s;
+    sc[1] = s;
+    sc[2] = s;
+    mtxScalePS(m, (const float*)v, sc);
 }
 
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    mtxScalePS(m, (const Vec2_8030CA78*)(const float*)v, sx, sy, sz);
+    float sc[3];
+    sc[0] = sx;
+    sc[1] = sy;
+    sc[2] = sz;
+    mtxScalePS(m, (const float*)v, sc);
 }
+
