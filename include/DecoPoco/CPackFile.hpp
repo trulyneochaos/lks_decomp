@@ -6,7 +6,9 @@
 class CPackFile;
 
 extern "C" int fn_800A23E4(void *, char *);
+extern "C" int fn_800A2474(void *);
 extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo *, char *, int);
+extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(CPackInfo::PackHeaderAccess *, CPackInfo *);
 
 // The original object exports these under their MWCC-mangled names; declaring them
 // this way makes the C++ definitions below emit and reference exactly those names.
