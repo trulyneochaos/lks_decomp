@@ -8,6 +8,20 @@ struct ListStorage8008FA1C {
     void *unk04;
 };
 
+struct NodeStorage8008FEC8 {
+    void *vtable;
+    Node8008FEC8 *next;
+};
+
+class Node8008FA1C : public NodeStorage8008FEC8 {
+public:
+    int unk08;
+    int unk0C;
+    unsigned short flags;
+    unsigned short pad;
+    virtual int check(int id);
+};
+
 class List8008FA1C : public ListStorage8008FA1C {
 public:
     virtual void slot0();
@@ -17,3 +31,17 @@ public:
     virtual void slot4();
     virtual void slot5(Node8008FEC8 *node);
 };
+
+extern "C" void fn_8008FA1C(List8008FA1C *self, int id)
+{
+    Node8008FEC8 *node = self->head;
+    while (node != 0) {
+        Node8008FEC8 *next = node->next;
+        if ((node->unk04 & 0x8000) == 0) {
+            int r = node->v5(id);
+            if (r == 0) return;
+            if (r == 1) self->slot3(node);
+        }
+        node = next;
+    }
+}
