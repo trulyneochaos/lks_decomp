@@ -22,3 +22,42 @@ struct VObj_80118764 {
 extern char lbl_8049CF18[];
 extern "C" void fn_80110534(void *);
 extern "C" void fn_80392DD4(void *);
+#pragma optimization_level 4
+
+
+#pragma optimize_for_size on
+#pragma opt_strength_reduction off
+extern "C" char *fn_80118764(char *self) {
+    int *p;
+    int *e;
+    int *p2;
+    int *e2;
+    fn_80110534(self);
+    *(void **)self = lbl_8049CF18;
+    *(void **)(self + 0xc) = lbl_8049CF18 + 0x134;
+    p = (int *)(self + 0xcc4);
+    e = (int *)(self + 0xec4);
+    while (p < e) {
+        *p = 0;
+        p = (int *)((char *)p + 0x10);
+    }
+    p2 = (int *)(self + 0xeec);
+    e2 = (int *)(self + 0x106c);
+    while (p2 < e2) {
+        p2[2] = 0;
+        p2 = (int *)((char *)p2 + 0x10);
+    }
+    ((VObj_80118764 *)self)->v117();
+    *(int *)(self + 0xaf0) = 0;
+    *(char *)(self + 0x732) = 3;
+    *(char *)(self + 0xafc) = 0;
+    *(short *)(self + 0xaf4) = 0;
+    *(short *)(self + 0xc28) = 0;
+    *(int *)(self + 0xcb8) = 0;
+    *(int *)(self + 0xcbc) = 0;
+    *(int *)(self + 0xaf8) = 0;
+    *(int *)(self + 0xcc0) = -1;
+    *(char *)(self + 0xec5) = -1;
+    fn_80392DD4(self);
+    return self;
+}
