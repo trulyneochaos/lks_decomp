@@ -12,7 +12,7 @@ int fn_8013360C(void *);
 int fn_801336B4(void *, void *);
 CObj *fn_80139EE0(void *, short);
 #pragma cplusplus on
-int fn_8013C774(Self *self, int a, unsigned n)
+extern "C" int fn_8013C774(Self *self, int a, unsigned n)
 {
     int tmp = a;
     int v = 1;
@@ -25,5 +25,3 @@ int fn_8013C774(Self *self, int a, unsigned n)
     (*(void (**)(CObj *, int, int))(*(int *)p + 0x7c))(p, r, v);
     return 0;
 }
-#pragma cplusplus on
-#pragma optimize_for_size on
