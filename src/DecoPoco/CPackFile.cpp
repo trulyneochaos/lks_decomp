@@ -7,42 +7,20 @@ extern "C" void __dl__FPv(void *);
 
 #pragma inline_depth reset
 
-CPackFile::~CPackFile()
+extern "C" void __dt__9CPackFileFv(CPackFile *self, int flag)
 {
-    __dt__9CPackInfoFv(&PackInfo, 0);
+    __dt__9CPackInfoFv(&self->PackInfo, 0);
 }
 
-CPackFile::CPackFile(char* FilePointer)
+extern "C" void __ct__9CPackFileFPc(CPackFile *self, char *FilePointer)
 {
-    PackageType = 0;
-    GetPackageType(FilePointer);
+    self->PackageType = 0;
+    self->GetPackageType(FilePointer);
 }
 
-CPackFile::CPackFile()
-{
-    PackInfo = CPackInfo();
-    GetPackageType(0);
-}
-
-void CPackFile::CPackFile_1(char* FilePointer)
-{
-    PackageType = 0;
-    PackInfo = CPackInfo();
-}
-
-void CPackFile::CPackFile_2(char* FilePointer)
-{
-    PackageType = 0;
-    PackInfo = CPackInfo();
-    GetPackageType(FilePointer);
-}
-
-void CPackFile::SetPackPadding()
-{
-}
 extern "C" const char lbl_805588D0[5];
 extern "C" const char lbl_805588D8[5];
-int CPackFile::GetPackageType(char* FilePointer)
+extern "C" int GetPackageType__9CPackFileFPc(CPackFile *self, char *FilePointer)
 {
     char magicF[5];
     char magicG[4];
@@ -55,13 +33,13 @@ int CPackFile::GetPackageType(char* FilePointer)
     }
     if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
         FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
-        PackageType = 1;
-        return fn_800A23E4((char*)this + 8, FilePointer);
+        self->PackageType = 1;
+        return fn_800A23E4((char*)self + 8, FilePointer);
     }
     if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
         FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        PackInfo.SetPackFile(FilePointer);
-        PackageType = 2;
+        self->PackInfo.SetPackFile(FilePointer);
+        self->PackageType = 2;
         return 1;
     }
     return 0;
