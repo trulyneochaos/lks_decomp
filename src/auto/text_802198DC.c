@@ -9,7 +9,6 @@ extern void fn_8023EFC8(void);
 extern void fn_8023E790(void);
 extern void fn_8021B3CC(void *);
 extern void *memset(void *, int, unsigned int);
-#pragma use_lmw_stmw on
 int fn_802198DC(int self) {
     fn_8029EE30();
     *(int *)(self + 0x7c) = 0;
