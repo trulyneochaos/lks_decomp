@@ -16,6 +16,12 @@ extern int fn_8019B69C();
 extern void fn_8029F910();
 extern char lbl_80487B15[];
 extern char lbl_804D6FC8[];
+typedef struct {
+    int a;
+    int b;
+    int c;
+    int d;
+} Vec;
 void fn_802F0C10(int param_1)
 {
     int iVar1;
