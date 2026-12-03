@@ -12,28 +12,29 @@ public:
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
     virtual void destroy();
 };
 
 #pragma cplusplus reset
 
 typedef void (*VFn)(void *);
-void fn_8031E4E8(int param_1)
+#pragma cplusplus on
+extern "C" void fn_8031E4E8(int param_1)
 {
-    if (*(int **)(param_1 + 0x128) != 0) {
-        ((VFn)(*(int **)(*(int **)(param_1 + 0x128) + 0x24)))(*(void **)(param_1 + 0x128));
+    if (*(U8031E4E8 **)(param_1 + 0x128) != 0) {
+        (*(U8031E4E8 **)(param_1 + 0x128))->destroy();
     }
-    if (*(int **)(param_1 + 0x12c) != 0) {
-        ((VFn)(*(int **)(*(int **)(param_1 + 0x12c) + 0x24)))(*(void **)(param_1 + 0x12c));
+    if (*(U8031E4E8 **)(param_1 + 0x12c) != 0) {
+        (*(U8031E4E8 **)(param_1 + 0x12c))->destroy();
     }
-    if (*(int **)(param_1 + 0x130) != 0) {
-        ((VFn)(*(int **)(*(int **)(param_1 + 0x130) + 0x24)))(*(void **)(param_1 + 0x130));
+    if (*(U8031E4E8 **)(param_1 + 0x130) != 0) {
+        (*(U8031E4E8 **)(param_1 + 0x130))->destroy();
     }
-    if (*(int **)(param_1 + 0x134) != 0) {
-        ((VFn)(*(int **)(*(int **)(param_1 + 0x134) + 0x24)))(*(void **)(param_1 + 0x134));
+    if (*(U8031E4E8 **)(param_1 + 0x134) != 0) {
+        (*(U8031E4E8 **)(param_1 + 0x134))->destroy();
     }
-    if (*(int **)(param_1 + 0x138) != 0) {
-        ((VFn)(*(int **)(*(int **)(param_1 + 0x138) + 0x24)))(*(void **)(param_1 + 0x138));
+    if (*(U8031E4E8 **)(param_1 + 0x138) != 0) {
+        (*(U8031E4E8 **)(param_1 + 0x138))->destroy();
     }
 }
+#pragma cplusplus reset
