@@ -12,6 +12,7 @@ public:
     virtual void v28(char *name, int val);
     virtual int v2C(); virtual void v30();
     virtual void v34(); virtual void v38(char *name, int val);
+    virtual int v3C();
 };
 void fn_801553C4(char *, char *, int);
 }
