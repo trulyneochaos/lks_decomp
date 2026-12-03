@@ -2841,6 +2841,10 @@ void fn_803B6F94(void)
     lbl_805580D0 = 0x8000;
 }
 
+void fn_803B6FD0(void)
+{
+}
+
 extern int lbl_805580E0;
 void fn_803B6FD4(int arg0) {
     lbl_805580E0 = arg0;
