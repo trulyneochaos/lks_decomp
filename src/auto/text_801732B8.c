@@ -3,9 +3,9 @@
 #pragma cplusplus on
 
 struct V801732B8 {
-    virtual void v0(); virtual void v1();     virtual void v2(); virtual int v3(int);
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual int v3(int);
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual int v8(); virtual void v9(); virtual void v10(); virtual void v11();
 };
 
 struct S801732B8 {
@@ -41,6 +41,7 @@ extern "C" int fn_801732B8(void *self, int mode)
         char *p;
         V801732B8 *v;
         int n;
+        int r;
 
         fn_802EF168();
         s = fn_800721C0(lbl_804D846C);
@@ -48,9 +49,9 @@ extern "C" int fn_801732B8(void *self, int mode)
         p = fn_8017FA20(n);
         lbl_80555C18 = fn_801808D0();
         v = fn_80180A94(p);
-        v = (V801732B8 *)v->v3(n);
-        fn_802EF168();
-        fn_802EF4A4(fn_802EF168(), 0);
+        r = v->v3(n);
+        fn_802EF168()->field14 = r;
+        fn_802EF4A4(fn_802EF168(), fn_8016FEB0(self));
     }
     return 1;
 }
