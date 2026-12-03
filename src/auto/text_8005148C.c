@@ -74,6 +74,11 @@ int fn_80051510(Unk8004B4C4 *self)
     return fn_8014E804(self->unk_10);
 }
 
+void fn_80051534(char* self)
+{
+    self[0x404] = 1;
+}
+
 void fn_80051540(Unk8004B4C4 *self)
 {
     self->unk_404 = 0;
