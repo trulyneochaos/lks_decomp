@@ -9,8 +9,10 @@ typedef struct {
     float x, y, z, w;
 } Vec4;
 
+typedef float __attribute__((vector_size(16))) vec4f;
+
 #pragma paired on
-void fn_8004BFD8(Vec* dst, const Vec* src, float scale)
+void fn_8004BFD8(Vec4* dst, const Vec4* src, float scale)
 {
     dst->x = src->x * scale;
     dst->y = src->y * scale;
