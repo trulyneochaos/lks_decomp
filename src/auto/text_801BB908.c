@@ -12,18 +12,22 @@ extern "C" char lbl_80471A10[];
 #pragma cplusplus reset
 
 #pragma cplusplus on
-void fn_801BB908(int arg0, char *package, void *arg2, void *arg3)
+extern "C" char *fn_801BB908(int arg0, char *package, void *arg2, void *arg3)
 {
-    char pack[0x1c];
+    char pack[0x18];
+    char *ret;
 
     if (arg0 == 0) {
-        return;
+        return 0;
     }
     CPackFile__CPackFile_1((CPackFile *)pack);
     CPackFile__SetPackPadding((CPackFile *)pack);
-    if (CPackFile__GetPackageType((CPackFile *)pack, package)) {
-        CPackFile__LoadPackage((CPackFile *)pack, lbl_80471A10 + 0x16, arg2, (unsigned int)arg3);
+    if (CPackFile__GetPackageType((CPackFile *)pack, (char *)arg0) == 0) {
+        CPackFile___CPackFile_2((CPackFile *)pack, -1);
+        return 0;
     }
+    ret = CPackFile__LoadPackage((CPackFile *)pack, lbl_80471A10 + 0x16, arg2, (unsigned int)arg3);
     CPackFile___CPackFile_2((CPackFile *)pack, -1);
+    return ret;
 }
 #pragma cplusplus reset
