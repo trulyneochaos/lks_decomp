@@ -12,7 +12,7 @@ CPackFile::~CPackFile()
 {
 }
 
-CPackFile::CPackFile(char* FilePointer) : CPackFileBase()
+CPackFile::CPackFile(char* FilePointer)
 {
 	Padding1 = 0;
 	GetPackageType(FilePointer);
