@@ -26,7 +26,7 @@ class CPackFile : public CPackFileBase
 		CPackFile(char* FilePointer);
 		void CPackFile_1(char* FilePointer);
 		void CPackFile_2(char* FilePointer);
-		virtual ~CPackFile();
+		~CPackFile();
 	public:
 		void CPackFil1e(const char* filePointer);
 		void DeletePackFile(){};
