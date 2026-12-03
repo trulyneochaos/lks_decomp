@@ -5,9 +5,9 @@ typedef struct {
     char left;
     char sign;
     unsigned char width_set;
-    char alt;
+    unsigned char alt;
     unsigned char len;
-    char conv;
+    unsigned char conv;
     unsigned char pad[2];
     int width;
     int prec;
@@ -26,7 +26,7 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
     int r;
 
     *p = 0;
-    if (v == 0 && f->prec == 0 && (f->alt == 0 || f->conv != 'o'))
+    if (value == 0 && f->prec == 0 && (f->alt == 0 || f->conv != 'o'))
         return p;
     switch (f->conv) {
     case 'd':
@@ -45,8 +45,8 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
         break;
     default:
         if (value < 0) {
-            if (v != 0x80000000) {
-                v = -value;
+            if (value != 0x80000000) {
+                value = -value;
                 neg = 1;
             }
         }
