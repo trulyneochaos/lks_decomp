@@ -31,7 +31,7 @@ class CPackFile : public CPackFileBase
 		CPackFile(char* FilePointer);
 		~CPackFile();
 		void CPackFile_1(char* FilePointer);
-		void CPackFile_2(char* FilePointer);
+		CPackFile* CPackFile_2(char* FilePointer);
 	public:
 		void CPackFil1e(const char* filePointer);
 		void DeletePackFile(){};
