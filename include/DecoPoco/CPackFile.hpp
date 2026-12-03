@@ -14,6 +14,7 @@ class CPackFileBase
 {
 	public:
 		CPackFileBase() {}
+		virtual ~CPackFileBase() {}
 	public:
 		int PackageType;
 		CPackInfo PackInfo;
@@ -24,7 +25,6 @@ class CPackFile : public CPackFileBase
 	public:
 		CPackFile();
 		CPackFile(char* FilePointer);
-		CPackFile* CPackFile_2(char* FilePointer);
 		~CPackFile();
 	public:
 		void CPackFil1e(const char* filePointer);
