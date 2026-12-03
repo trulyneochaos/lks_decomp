@@ -23,8 +23,8 @@ typedef struct {
 
 void fn_80127C44(Obj80127C44 *self)
 {
-    float t[3];
     float v[3];
+    float t[3];
 
     self->x = fn_8007235C(lbl_8055A640 + self->x);
     self->y = fn_8007235C(lbl_8055A644 + self->y);
