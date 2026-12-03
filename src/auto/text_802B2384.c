@@ -24,15 +24,14 @@ int fn_802B2384(void)
     fn_80164BD8(r, 1, lbl_805566CC);
     if (lbl_804D846C[0x3c] != 0) {
         float v[3];
-        float w[3];
         v[0] = lbl_8055D350;
         v[1] = lbl_8055D3B8;
         v[2] = lbl_8055D350;
-        w[0] = lbl_8055D350;
-        w[1] = lbl_8055D400;
-        w[2] = lbl_8055D350;
         fn_80164F58(r, v, (int)(lbl_804821F8 + 0x476));
-        fn_80164F58(r, w, (int)(lbl_804821F8 + 0x486));
+        v[0] = lbl_8055D350;
+        v[1] = lbl_8055D400;
+        v[2] = lbl_8055D350;
+        fn_80164F58(r, v, (int)(lbl_804821F8 + 0x486));
     }
     return 1;
 }
