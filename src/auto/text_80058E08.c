@@ -81,5 +81,4 @@ void fn_80058EB0(Thing* self, const Vec3* src)
     self->off.y = src->y;
     self->off.z = src->z;
 }
-
-
+extern int asm_probe;
