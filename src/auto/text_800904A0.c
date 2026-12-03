@@ -23,3 +23,33 @@ struct List800904A0 {
     Node800904A0 *cursor;
     void *vt;
 };
+
+struct List800904A0_vt {
+    virtual void slot00();
+    virtual void slot04();
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14(List800904A0 *, Node800904A0 *);
+};
+
+extern "C" void fn_800904A0(List800904A0 *self, int arg1)
+{
+    Node800904A0 *node;
+    List800904A0 *list;
+
+    list = self;
+    self->cursor = self->head;
+    for (;;) {
+        node = list->cursor;
+        if (node == 0)
+            node = 0;
+        else
+            list->cursor = node->next;
+        if (node == 0)
+            break;
+        if (arg1 == node->slot20())
+            ((void (*)(List800904A0 *, Node800904A0 *))(*(void ***)((char *)list + 8))[5])(list, node);
+    }
+    list->cursor = 0;
+}
