@@ -35,4 +35,3 @@ void fn_80108F2C(char *self, int arg)
         }
     }
 }
-typedef struct { unsigned char r, g, b, a; } Col4;
