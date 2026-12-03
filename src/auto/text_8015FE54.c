@@ -53,3 +53,20 @@ public:
     virtual void vC4(void *);
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" unsigned short fn_80105020(void *);
+extern "C" const float lbl_8055AB10;
+#pragma optimize_for_size on
+extern "C" void fn_8015FE54(char *self, Dispatch8015FE54 *object)
+{
+    *(int *)self = -1;
+    *(unsigned short *)(self + 4) = fn_80105020(object);
+    *(unsigned char *)(self + 6) = 0;
+    *(float *)(self + 0x28) = lbl_8055AB10;
+    object->v18(self + 0x10);
+    object->vC4(self + 0x1c);
+    *(unsigned short *)(self + 0xc) = 0;
+}
+#pragma optimize_for_size reset
+#pragma cplusplus reset
