@@ -17,6 +17,20 @@ public:
     virtual void v60(); virtual void v64();
     virtual int v68(int idx, char *name);
 };
-int fn_801554D4(char *, int, char *);
+int fn_801554D4(char *, unsigned int, char *);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+int fn_801554D4(char *self, unsigned int idx, char *name) {
+    if (idx >= 2) {
+        return 0;
+    }
+    strcpy(self + idx * 0x10 + 0x50, name);
+    if ((*(V154d **)(self + 0x8c))->v34() != 0) {
+        return (*(V154d **)(self + 0x8c))->v68(idx, name);
+    }
+    fn_8015366C(self, 2, 1);
+    return 1;
 }
 #pragma cplusplus reset
