@@ -17,7 +17,7 @@ extern void fn_80164D88(int, int, char *, float, int);
 extern int fn_80164EB8(int, int);
 extern void fn_802B6570(char *);
 extern float lbl_8055C898;
-extern int lbl_805561F0;
+extern void *lbl_805561F0;
 extern char lbl_80476535[];
 extern int sprintf(char *, const char *, ...);
 
