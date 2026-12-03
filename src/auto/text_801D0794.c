@@ -39,8 +39,4 @@ int fn_801D0794(int *param_1)
     }
     return 1;
 }
-typedef struct {
-    int n;
-    int event;
-    void *table[4];
-} Ctx;
+
