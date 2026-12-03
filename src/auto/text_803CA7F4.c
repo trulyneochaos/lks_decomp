@@ -12,6 +12,12 @@ typedef struct {
     int prec;
 } fmt_t;
 
+typedef struct {
+    int pad0;
+    int pad1;
+    unsigned short *ctype;
+} ct_t;
+
 #pragma global_optimizer off
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
@@ -20,6 +26,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     int c;
     int found;
 
+    c = p[1];
     lf.left = 0;
     lf.width_set = 1;
     lf.prec_set = 0;
@@ -27,7 +34,6 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     lf.width = 0;
     lf.prec = 0;
     q = p + 1;
-    c = *q;
     if (c == '%') {
         lf.len = '%';
         *f = lf;
