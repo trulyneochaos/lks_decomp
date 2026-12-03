@@ -19,12 +19,14 @@ int fn_8016DFF8(int self)
     int off;
     void *obj;
     void *p;
+    float f1;
 
     if (!fn_8005631C(lbl_80557568, 1)) {
         return 0;
     }
 
     (*(void (**)(void *, int *))(*(int *)(self + 4) + 0x18))(*(void **)(self + 4), (int *)&a);
+    f1 = 6.25f;
     a.x = 0.0f;
     b.y = -9999.0f;
     a.y = 0.0f;
