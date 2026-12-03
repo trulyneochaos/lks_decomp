@@ -32,7 +32,6 @@ typedef struct {
 } glob_t;
 
 #pragma global_optimizer off
-#pragma scheduling 750
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
     fmt_t lf;
