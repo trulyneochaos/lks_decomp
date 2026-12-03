@@ -12,8 +12,8 @@ extern void *lbl_80555F58;
 void fn_801C9FE0(int param_1, unsigned char **param_2)
 {
     int obj;
-    short val;
     unsigned char a;
+    unsigned short val;
     unsigned char b;
     unsigned short result;
     unsigned char *p;
