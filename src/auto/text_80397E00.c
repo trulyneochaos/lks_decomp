@@ -637,6 +637,7 @@ static inline void wrWPAR(register unsigned int v)
     wrL2CR(v);
 }
 
+
 void PPCMthid2(register unsigned int value)
 {
     wrHID2(value);
@@ -660,6 +661,7 @@ void PPCDisableSpeculation(void)
 
 void PPCSetFpNonIEEEMode(void)
 {
+    (void)(1.0f / 0.0f);
 }
 
 struct OSContext;
@@ -997,6 +999,12 @@ void* fn_80399FA8(unsigned long size, unsigned long align)
     arenaLo = (arenaLo + align - 1) & ~(align - 1);
     __OSArenaLo_80557088 = arenaLo;
     return ptr;
+}
+
+unsigned int fn_8039A820(void)
+{
+    unsigned int v = rdHID2();
+    return (v >> 24) & 0xF;
 }
 
 void* OSGetStackPointer(void) {
@@ -1783,10 +1791,10 @@ void fn_803A3254(long long ticks)
 }
 
 unsigned long __mftb(void);
-#pragma inline __mftb
+#pragma peephole on
 unsigned int OSGetTick(void)
 {
-    return (unsigned int)__mftb();
+    return __mftb();
 }
 long long fn_803A338C(long long time)
 {
