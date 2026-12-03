@@ -54,9 +54,9 @@ class CPackFile : public CPackFileBase
 		void DeletePackFile(){};
 		void SetPackPadding();
 		int GetPackageType(char* FilePointer);
-		char* LoadPackage(int, int, int);
+		char* LoadPackage(char* name, void* info, unsigned int max);
 		char* GetFileType();
-		char* GetFileFromPack();
+		int GetFileFromPack(const char* name, void* info);
 };
 
 extern "C" void __ct__13CPackFileBaseFv(CPackFileBase *);
