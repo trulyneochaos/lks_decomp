@@ -1,5 +1,6 @@
 #pragma cplusplus on
 #include "DecoPoco\CPackFile.hpp"
+#include <string.h>
 
 #pragma inline_depth 0
 CPackFile::CPackFile() : CPackFileBase()
@@ -59,9 +60,9 @@ int CPackFile::GetPackageType(char* FilePointer)
 }
 #pragma force_active reset
 #pragma inline_depth 0
-char *CPackFile::GetFileType()
+char* CPackFile::GetFileType()
 {
     int unused;
-    return LoadPackage__9CPackFileFv(this, unused, 0, 0);
+    return LoadPackage((char*)this, &unused, 0);
 }
 #pragma inline_depth reset
