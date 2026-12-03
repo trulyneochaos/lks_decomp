@@ -19,6 +19,7 @@ typedef struct ObjB {
     virtual unsigned short getId(int a);
 } ObjB;
 #pragma cplusplus reset
+#pragma cplusplus reset
 
 extern unsigned long fn_800AEE70(void);
 extern int fn_800B3E78(void *mgr, unsigned int i);
@@ -27,14 +28,14 @@ void fn_8026456C(char *self)
 {
     unsigned int i;
     unsigned short id;
-    Obj *obj;
+    ObjB *obj;
     *(int *)(self + 0xad8) = -1;
     if (*(signed char *)(self + 0x732) == 0) {
         for (i = 0; i < 0x40; i++) {
-            obj = (Obj *)fn_800B3E78((void *)fn_800AEE70(), i);
-            if (obj && obj != (Obj *)self) {
+            obj = (ObjB *)fn_800B3E78((void *)fn_800AEE70(), i);
+            if (obj && obj != (ObjB *)self) {
                 id = ((Obj *)self)->getId();
-                if (obj->getId() == id && fn_80231BAC(*(unsigned short *)((char *)obj + 0x658))) {
+                if (obj->getId(0) == id && fn_80231BAC(*(unsigned short *)((char *)obj + 0x658))) {
                     *(int *)(self + 0xad8) = *(int *)((char *)obj + 0x18);
                     return;
                 }
