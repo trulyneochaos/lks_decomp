@@ -4,7 +4,7 @@ typedef unsigned short wchar_t;
 extern char *parse_format_803CA7F4(char *, void *, void *);
 extern void *__va_arg(void *, int);
 extern char *strchr(const char *, int);
-extern unsigned int strlen(const char *);
+extern int strlen(const char *);
 extern void *memchr(const void *, int, unsigned int);
 extern int wcstombs(char *, const wchar_t *, unsigned int);
 extern int raise(int, int, int);
