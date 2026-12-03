@@ -624,7 +624,7 @@ unsigned int PPCMfhid2(void)
     return rdHID2();
 }
 
-void __mtspr(int, unsigned int);
+extern void __mtspr(int, unsigned int);
 
 static inline void wrHID2(register unsigned int v)
 {
