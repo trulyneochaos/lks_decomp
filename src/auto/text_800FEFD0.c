@@ -16,6 +16,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
+    virtual void v12b();
     virtual int v13();
 };
 
@@ -23,3 +24,29 @@ extern "C" int fn_800A371C(void *, int, void *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" int fn_800FEFD0(char *self, int arg, void *p3_)
+{
+    char *p;
+    unsigned int i;
+    unsigned int n;
+    int count;
+
+    count = 0;
+    i = 0;
+    p = *(char **)(self + 4);
+    n = *(unsigned int *)(self + 8);
+    while (i < n) {
+        if (*(void **)(p + 0x9b0) != 0) {
+            if (((Obj *)p)->v13() != 0) {
+                if (fn_800A371C(*(void **)(p + 0x9b0), arg, p3_) != 0) {
+                    count++;
+                    i++;
+                }
+            }
+        }
+        p += 0xa54;
+        i++;
+    }
+    return count;
+}
