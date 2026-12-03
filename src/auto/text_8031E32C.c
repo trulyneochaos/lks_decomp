@@ -53,3 +53,4 @@ struct VTable {
     char pad[0x38];
     void (*fn38)(Obj *, int);
 };
+#pragma global_optimizer reset
