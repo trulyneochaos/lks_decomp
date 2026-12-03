@@ -92,8 +92,32 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     mtxScalePS(m, v, s, s, s);
 }
 
+typedef struct { float x, y; } PSMtxScaleVec;
+typedef struct { float x, y; } PSMtxScalePair;
+
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    mtxScalePS(m, v, sx, sy, sz);
+    PSMtxScaleVec xy;
+    PSMtxScaleVec s;
+    PSMtxScaleVec m0, m1, m2;
+
+    xy.x = v->x;
+    xy.y = v->y;
+    s.x = sx;
+    s.y = sy;
+
+    m0.x = xy.y * s.x;
+    m0.y = xy.x * s.y;
+    m1.x = -xy.x * s.x;
+    m1.y = xy.y * s.y;
+    m2.x = lbl_8055E3F0;
+    m2.y = lbl_8055E3F0;
+
+    *(PSMtxScaleVec*)&m->m[0][0] = m0;
+    *(PSMtxScaleVec*)&m->m[1][0] = m1;
+    *(PSMtxScaleVec*)&m->m[2][0] = m2;
+    m->m[0][2] = lbl_8055E3F0;
+    m->m[1][2] = lbl_8055E3F0;
+    m->m[2][2] = sz;
 }
 #pragma push
 #pragma fp_contract on
