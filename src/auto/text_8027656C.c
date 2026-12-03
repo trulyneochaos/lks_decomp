@@ -1,2 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void fn_802772E4(void *, void *);
+void fn_8027656C(void *a, unsigned short *p) {
+    unsigned short t[16];
+    unsigned short a0 = p[0], a1 = p[1], a2 = p[2], a3 = p[3];
+    unsigned short a4 = p[4], a5 = p[5], a6 = p[6], a7 = p[7];
+    t[0] = a0; t[1] = 0; t[2] = a1; t[3] = 0;
+    t[4] = a2; t[5] = 0; t[6] = a3; t[7] = 0;
+    t[8] = a4; t[9] = 0; t[10] = a5; t[11] = 0;
+    t[12] = a6; t[13] = 0; t[14] = a7; t[15] = 0;
+    fn_802772E4(a, t);
+}
+typedef struct { unsigned short v, pad; } HalfPad;
+typedef struct { unsigned short v[8]; } Half8;
