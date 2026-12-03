@@ -19,10 +19,12 @@ int fn_8017A1CC(char *self, int mode)
     int b, a;
     int name;
     void *mgr;
+    int id;
 
     if (mode > 2)
         return 0;
-    fn_80052DB4(fn_8016FEB0(self), buf, fn_8016FEB0(self));
+    id = fn_8016FEB0(self);
+    fn_80052DB4((int)lbl_80557568, buf, id);
     b = 0;
     a = 0;
     if (fn_8008B0C0(fn_8008B3B8(), buf) == 0) {
