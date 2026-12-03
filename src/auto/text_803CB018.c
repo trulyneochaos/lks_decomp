@@ -52,7 +52,7 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         }
         break;
     case 'o':
-        base = (fmt.sign = 0) + 8;
+        base = (unsigned char)(fmt.sign = 0) + 8;
         break;
     case 'u':
         base = (fmt.sign = 0) + 10;
