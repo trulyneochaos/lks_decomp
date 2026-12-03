@@ -22,3 +22,9 @@ struct Object97684 {
     unsigned char pad4c[0x44];
     Transform97684 unk90;
 };
+
+extern "C" void fn_80097684(Object97684 *self, const Vec97684 *value)
+{
+    self->unk48.unk1C(*value);
+    self->unk90.unk1C(*value);
+}
