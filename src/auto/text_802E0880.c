@@ -3,7 +3,7 @@
 
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
-extern char lbl_80555040[];
+extern char *lbl_80555040;
 extern char *lbl_80486740[];
 
 typedef struct {
