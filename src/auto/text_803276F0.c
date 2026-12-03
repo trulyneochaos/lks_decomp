@@ -14,7 +14,7 @@ void fn_803276F0(float *out, float *in)
     float a;
     float b;
 
-    fn_804514D0(&v[1], &v[0]);
+    fn_804514D0(&v[1], &v[0], lbl_8055E4E8 * in[2]);
     a = in[0];
     b = in[1];
     out[0] = a * v[0];
