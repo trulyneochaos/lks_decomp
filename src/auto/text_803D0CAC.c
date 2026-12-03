@@ -1106,7 +1106,7 @@ unsigned int fn_803DA7AC(void)
 void PPCMtmsr(unsigned int value);
 void fn_803DA7B4(unsigned int value)
 {
-    wrMSR(value);
+    PPCMtmsr(value);
 }
 
 int fn_803DCBE8(void *arg0, int arg1)
