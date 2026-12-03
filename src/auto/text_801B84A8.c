@@ -14,9 +14,18 @@ typedef struct {
     float z;
 } Vec3;
 
-void fn_801B84A8(float *self, float *a, Unk8 *b)
+typedef struct {
+    unsigned char unk0[8];
+    unsigned char unk8;
+} Unk8_;
+
+void fn_801B84A8(Vec3 *self, Vec3 *a, Vec3 *b, float t)
 {
-    self[1] = (float)b->unk8;
-    self[2] = (float)b->unk8;
-    self[3] = (float)b->unk8;
+    self->unk4 = b->unk4;
+    if (b->unk4 != 0) {
+        fn_801B7D4C();
+        self->x = t * (a->unk4 - b->unk4) + b->unk4;
+        self->y = t * (a->x - b->x) + b->x;
+        self->z = t * (a->y - b->y) + b->y;
+    }
 }
