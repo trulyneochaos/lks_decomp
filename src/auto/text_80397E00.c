@@ -500,6 +500,7 @@ static inline unsigned int rdHID2(void)
 }
 
 #define HID2 920
+#define WPAR 921
 void PPCMthid2_asm(unsigned int);
 
 extern unsigned int lbl_80557FE0;
