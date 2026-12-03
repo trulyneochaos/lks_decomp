@@ -11,7 +11,7 @@ public:
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual void v28(char *name, int val);
     virtual int v2C(); virtual void v30();
-    virtual void v34(); virtual void v38(char *name, int val);
+    virtual int v34(); virtual void v38(char *name, int val);
     virtual int v3C();
 };
 void fn_801553C4(char *, char *, int);
@@ -22,8 +22,8 @@ void fn_801553C4(char *, char *, int);
 void fn_801553C4(char *self, char *name, int val) {
     strcpy(self + 0xc, name);
     *(int *)(self + 0x4c) = val;
-    if ((*(V154c **)(self + 0x8c))->v2C() != 0) {
-        (*(V154c **)(self + 0x8c))->v28(name, val);
+    if ((*(V154c **)(self + 0x8c))->v3C() != 0) {
+        (*(V154c **)(self + 0x8c))->v38(name, val);
     } else {
         fn_8015366C(self, 1, 1);
     }
