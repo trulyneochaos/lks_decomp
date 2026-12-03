@@ -6,7 +6,7 @@ enum sign_options { only_minus, sign_always, space_holder };
 
 typedef struct {
     unsigned char left;
-    unsigned char sign;
+    unsigned int sign : 8;
     unsigned char prec_set;
     unsigned char width_set;
     unsigned char len;
@@ -52,7 +52,7 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         }
         break;
     case 'o':
-        base = (unsigned char)(fmt.sign = 0) + 8;
+        base = (fmt.sign = 0) + 8;
         break;
     case 'u':
         base = (fmt.sign = 0) + 10;
@@ -78,8 +78,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
+        digits++;
         *--p = '0';
-        ++digits;
     }
 
     if (fmt.left == 2) {
@@ -96,8 +96,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         return (0);
 
     while (digits < fmt.prec) {
-        *--p = '0';
         ++digits;
+        *--p = '0';
     }
 
     if (base == 16 && fmt.width_set) {
