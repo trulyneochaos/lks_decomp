@@ -14,9 +14,9 @@ extern int lbl_80557568;
 #pragma cplusplus on
 extern "C" int fn_8014F2D4(void *self, int a);
 extern "C" void *fn_8014E8E0(void *a, int b);
-extern "C" void *fn_8014CF84(void);
-extern "C" void *fn_8005631C(void *a, void *b);
-extern "C" void *fn_8014A978(void);
+extern "C" int fn_8014CF84(void);
+extern "C" void *fn_8005631C(void *a, int b);
+extern "C" int fn_8014A978(void);
 extern "C" void *fn_8014B214(void *a, int b);
 extern "C" unsigned char fn_8014D0B8(void *a);
 extern "C" int fn_80149068(void *a, int b);
