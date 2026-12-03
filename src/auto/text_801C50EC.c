@@ -47,9 +47,3 @@ void fn_801C50EC(int param_1)
 }
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
-typedef struct {
-    unsigned char pad0[8];
-    unsigned char a;
-    unsigned char b;
-    unsigned char pad1[2];
-} Buf8;
