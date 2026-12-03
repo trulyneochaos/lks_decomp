@@ -13,8 +13,6 @@ typedef struct {
     int prec;
 } fmt_t;
 
-#pragma global_optimizer off
-
 char *long2str_803CADF0(int value, char *buf, fmt_t *f)
 {
     char *p = buf - 1;
@@ -30,6 +28,7 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
         return p;
     switch (f->conv) {
     case 'd':
+    case 'i':
         f->sign = 0;
         base = 10;
         break;
@@ -38,17 +37,14 @@ char *long2str_803CADF0(int value, char *buf, fmt_t *f)
         base = 10;
         break;
     case 'x':
-        f->sign = 0;
-        base = 16;
-        break;
     case 'X':
         f->sign = 0;
         base = 16;
         break;
     default:
-        if ((int)v < 0) {
+        if (value < 0) {
             if (v != 0x80000000) {
-                v = -v;
+                v = -value;
                 neg = 1;
             }
         }
