@@ -25,23 +25,22 @@ struct List8009029C {
     Node8009029C *cursor;
 };
 
-#pragma cplusplus reset
-#pragma global_optimizer off
-void fn_8009029C(void **self, int arg1, int arg2)
+#pragma cplusplus on
+extern "C" void fn_8009029C(List8009029C *self, int arg1, int arg2)
 {
-    void **node;
+    Node8009029C *node;
 
-    self[1] = self[0];
-    while (1) {
-        node = self[1];
+    self->cursor = self->head;
+    for (;;) {
+        node = self->cursor;
         if (node == 0)
             node = 0;
         else
-            self[1] = node[2];
-
+            self->cursor = node->next;
         if (node == 0)
             break;
-        ((void (*)(void *, int, int))(*(void ***)node)[11])(node, arg1, arg2);
+        node->slot2C(arg1, arg2);
     }
-    self[1] = 0;
+    self->cursor = 0;
 }
+#pragma cplusplus reset
