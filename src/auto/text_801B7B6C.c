@@ -3,7 +3,7 @@
 
 extern int lbl_80557568;
 extern unsigned char lbl_804A543C[];
-void *fn_80056614(void *, int);
+void *fn_80056614(void *);
 unsigned char fn_8014D0B8(char *);
 int fn_8014D080(void *);
 int fn_801B7C14(void *, unsigned char, int);
@@ -11,8 +11,9 @@ int fn_801B7B6C(void *self)
 {
     unsigned char a = 0;
     int b = 1;
-    if (lbl_80557568 != 0) {
-        void *p = fn_80056614(&lbl_80557568, 0);
+    int x = lbl_80557568;
+    if (x != 0) {
+        void *p = fn_80056614((void *)x);
         if (p != 0) {
             char *q = *(char **)((char *)p + 0x10);
             if (q != 0) {
