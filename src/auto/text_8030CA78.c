@@ -91,6 +91,7 @@ static inline void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v, float 
 typedef float PSVec2_t __attribute__((vector_size(8)));
 typedef float __vec2 __attribute__((vector_size(8)));
 typedef __vec2 PSCa78;
+typedef struct { __vec2 v; } UV2_8030CA78;
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     double vv = *(const double*)v;
     double sc = *(const double*)&s;
