@@ -13,7 +13,7 @@ void *fn_8027CEB0(int id)
     case 2:
         return lbl_8047A440 + 0x33;
     }
-    fn_8045BE3C(lbl_8047A440, 0x6b, lbl_8047A440 + 0x4a);
+    fn_8045BE3C(lbl_8047A440, 0x6b, lbl_8047A440 + 0xe);
     return lbl_8047A440 + 0x38;
 }
-#pragma global_optimizer off
+#pragma global_optimizer reset
