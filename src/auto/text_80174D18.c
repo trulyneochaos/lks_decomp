@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma exceptions off
 class VObj {
 public:
     virtual void v08(); virtual void v0C();
