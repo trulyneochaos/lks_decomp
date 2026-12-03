@@ -12,7 +12,6 @@ typedef struct {
     unsigned int flags24;
     void *unk28;
     void *unk34;
-    int pad38;
     short unk3c;
     char pad3a[0x8];
     int unk44;
