@@ -3,12 +3,12 @@
 
 #pragma cplusplus on
 
-extern void *fn_800733DC(unsigned long, void *);
-extern void fn_80242E20(void *);
-extern void fn_8007347C(void *, void *);
-extern __declspec(noreturn) void fn_803C7660(int, int, int);
+extern "C" void *fn_800733DC(unsigned long, void *);
+extern "C" void fn_80242E20(void *);
+extern "C" void fn_8007347C(void *, void *);
+extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
 extern void *lbl_80557A80;
-void fn_80242F30(void *arg)
+extern "C" void fn_80242F30(void *arg)
 {
     void *p = lbl_80557A80;
     if (p == 0) {
