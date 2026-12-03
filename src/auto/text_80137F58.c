@@ -11,13 +11,6 @@ extern void fn_8008D3D8(char *dst, char *src, unsigned int n);
 
 extern char lbl_804671BE[];
 extern int lbl_805577C8;
-extern void CPackFile__CPackFile_1(void *self);
-extern int CPackFile__GetPackageType(void *self, const char *name);
-extern void CPackFile___CPackFile_2(void *self, int flag);
-extern void CPackFile__GetFileFromPack(void *self, const char *name, int *out);
-extern void OSReport(const char *fmt);
-extern void *fn_80072F54(void *o, int unused, unsigned char v);
-extern void fn_8008D3D8(char *dst, char *src, unsigned int n);
 #pragma use_lmw_stmw on
 void fn_80137F58(int *out, const char *name, void *obj)
 {
