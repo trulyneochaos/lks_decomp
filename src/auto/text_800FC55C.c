@@ -18,7 +18,8 @@ typedef struct {
     u8  pad48[8]; /* 0x48 */
     u8  flag;     /* 0x50 */
     u8  pad51[3];
-    Vec g;        /* 0x54 */
+    u8  pad54[4];
+    Vec g;        /* 0x58 */
     Vec h;        /* 0x60 */
     Vec i;        /* 0x6c */
     Vec j;        /* 0x78 */
