@@ -17,3 +17,21 @@ extern void fn_800F5E84(void *);
 extern void fn_800F59EC(void *);
 extern void fn_800728C0(void *);
 extern void fn_802DA1D0(void *);
+
+#pragma cplusplus on
+extern "C" void fn_8010A254(char *p)
+{
+    void *q = fn_80072C98(p + 0x90);
+
+    if (q != 0) {
+        void *r = fn_800651A8();
+
+        fn_80072A80(p + 0x90);
+        ((Dispatch8010A254 *)((char *)r + 0x78))->unk_0x14(q);
+    }
+    fn_800F5E84(p + 0x100);
+    fn_800F59EC(p + 0x100);
+    fn_800728C0(p + 0x90);
+    fn_802DA1D0(p + 0x2f0);
+}
+#pragma cplusplus reset
