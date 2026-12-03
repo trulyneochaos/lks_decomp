@@ -43,4 +43,5 @@ struct VBase {
     virtual void v10();
     virtual void v11();
 };
+extern "C" int fn_8014F2D4(char *self, int arg);
 #pragma cplusplus reset
