@@ -6,3 +6,27 @@ extern const float lbl_8055D140;
 extern const float lbl_8055D154;
 extern const float lbl_8055D158;
 extern float *lbl_804AA970[];
+
+static inline float clamp802989C4(float v)
+{
+    if (v > lbl_8055D13C) {
+        v = lbl_8055D13C;
+    } else if (v < lbl_8055D158) {
+        v = lbl_8055D158;
+    }
+    return v;
+}
+
+float fn_802989C4(int *p, float x)
+{
+    float v;
+    float f;
+    float *tbl;
+    int idx;
+
+    v = clamp802989C4(x);
+    f = v * lbl_8055D140;
+    tbl = lbl_804AA970[*p];
+    idx = (int)(f * lbl_8055D154 + lbl_8055D140);
+    return clamp802989C4(tbl[idx]);
+}
