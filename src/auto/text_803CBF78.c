@@ -28,6 +28,7 @@ extern char wstringBase0_80557228;
 int __pformatter_803CBF78(int (*write)(void *, const char *, unsigned int), void *p, const char *fmt, void *arg)
 {
     fmt_t f;
+    char buf[0x200];
     int n = 0;
     int len;
     const char *q;
