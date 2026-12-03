@@ -44,4 +44,13 @@ class CPackFile : public CPackFileBase
 		int GetFileFromPack(const char* name, void* info);
 };
 
+// The original unit's symbols use the extern "C" member spellings; these keep the
+// definitions (in CPackFile.cpp) and the callers (src/auto/text_8023D64C.c) one symbol.
+extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
+extern "C" void __dt__9CPackFileFv(CPackFile *, int);
+extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
+extern "C" char *GetFileType__9CPackFileFv(CPackFile *);
+extern "C" int GetFileFromPack__9CPackFileFPCcPv(CPackFile *, const char *, void *);
+extern "C" char *LoadPackage__9CPackFileFPcPvUi(CPackFile *, char *, void *, unsigned int);
+
 #endif
