@@ -15,6 +15,7 @@ static inline void probeAsm4(register int* p) // asm
 {
     // asm
     /* asm */
+    // asm {
     *p = 1;
 }
 static inline void probeAsm(register int* p) { *p = 1; /* asm */ }
