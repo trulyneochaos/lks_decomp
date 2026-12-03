@@ -9,8 +9,7 @@ typedef struct {
 extern char lbl_804AE8E8[];
 extern char lbl_804AE8C8[];
 extern char lbl_804AE890[];
-extern int lbl_80556D80;
-#define lbl_80556D80_V lbl_80556D80
+extern char lbl_80556D80[4];
 extern void fn_8045BE3C(char *, int, char *, char *, int);
 
 void fn_8033AC64(S8033AC64 **self, int *out, unsigned char *out2)
@@ -19,18 +18,18 @@ void fn_8033AC64(S8033AC64 **self, int *out, unsigned char *out2)
 
     if (out != 0) {
         if (*self == 0) {
-            fn_8045BE3C(lbl_804AE8E8, 0x62, lbl_804AE8C8, lbl_804AE890, lbl_80556D80);
+            fn_8045BE3C(lbl_804AE8E8, 0x62, lbl_804AE8C8, lbl_804AE890, 0);
         }
         p = *self;
-        if (p->unk8 == 0) {
-            *out = 0;
-        } else {
+        if (p->unk8 != 0) {
             *out = (int)p + p->unk8;
+        } else {
+            *out = 0;
         }
     }
     if (out2 != 0) {
         if (*self == 0) {
-            fn_8045BE3C(lbl_804AE8E8, 0x62, lbl_804AE8C8, lbl_804AE890, lbl_80556D80);
+            fn_8045BE3C(lbl_804AE8E8, 0x62, lbl_804AE8C8, lbl_804AE890, 0);
         }
         *out2 = *((unsigned char *)*self + 0x1d);
     }
