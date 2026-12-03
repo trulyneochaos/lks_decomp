@@ -1881,6 +1881,10 @@ int fn_803A3EC4(void)
     return 0;
 }
 
+void __OSDefaultResetCallback(void)
+{
+}
+
 void __OSStartPlayRecord(void)
 {
     if (NANDInit() == 0) {
