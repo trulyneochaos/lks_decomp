@@ -8,6 +8,8 @@ extern int fn_8029DB98(char* self, int a, int b, int c, int d, int e, int f, int
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 extern void fn_8045BE3C(char* file, int line, char* msg);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_8029D048(char* self, int a, int b, int c, int d, int e, int f, int g)
 {
     int r;
@@ -27,4 +29,3 @@ int fn_8029D048(char* self, int a, int b, int c, int d, int e, int f, int g)
     self[0x23c] = 1;
     return 1;
 }
-extern void fn_8045BE3C(char* file, int line, char* msg);
