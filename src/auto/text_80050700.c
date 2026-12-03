@@ -11,7 +11,7 @@ public:
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v60(); virtual void v64(); virtual void* v68(void*, void*); virtual void v6C();
 };
 extern "C" char lbl_8045C2BA[];
 extern "C" void OSReport(const char* fmt, ...);
