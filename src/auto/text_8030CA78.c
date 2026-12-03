@@ -59,7 +59,24 @@ static void copyVec2(float* d, const Vec2_8030CA78* v) {
     d[1] = v->y;
 }
 
-extern void lks_mtxScalePS(Mtx8030CA78* m, const float* v, const float* s);
+#pragma push
+#pragma vector on
+typedef float PSV2_8030CA78 __attribute__((vector_size(8)));
+static inline void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
+    PSV2_8030CA78 vv;
+    __builtin_memcpy(&vv, v, 8);
+    m->m[0][0] = v->y * sx;
+    m->m[0][1] = v->x * sy;
+    m->m[0][2] = lbl_8055E3F0;
+    m->m[1][0] = -v->x * sx;
+    m->m[1][1] = v->y * sy;
+    m->m[1][2] = lbl_8055E3F0;
+    m->m[2][0] = lbl_8055E3F0;
+    m->m[2][1] = lbl_8055E3F0;
+    m->m[2][2] = sz;
+    (void)vv;
+}
+#pragma pop
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     mtxScalePS(m, v, s, s, s);
 }
