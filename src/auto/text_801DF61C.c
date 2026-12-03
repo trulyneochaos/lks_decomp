@@ -21,3 +21,31 @@ struct Outer {
 extern Outer **lbl_80557778;
 extern "C" int fn_800E7780(void);
 extern "C" void fn_80181410(void *, void *);
+
+extern "C" int fn_801DF61C(int *p, int n)
+{
+    int a;
+    int b;
+    int ok;
+    a = (*lbl_80557778)->inner->v33();
+    b = fn_800E7780();
+    ok = 0;
+    if ((p[0] == 3) && (p[1] != 0)) {
+        ok = 1;
+    }
+    if (ok) {
+        int *q = (int *)p[1];
+        if (q[0] == 0) {
+            q[1] = b;
+        }
+    }
+    if (b != 0) {
+        if (n >= 4) {
+            fn_80181410(p + 2, (char *)a + 0xa0);
+        }
+        if (n >= 7) {
+            fn_80181410(p + 8, (char *)a + 0xac);
+        }
+    }
+    return 1;
+}
