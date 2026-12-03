@@ -153,3 +153,9 @@ void *fn_80445524(void *self, int deleting)
     return self;
 }
 
+extern char lbl_80554218[];
+void *fn_80445A04(void)
+{
+    return lbl_80554218;
+}
+
