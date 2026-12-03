@@ -15,13 +15,16 @@ int fn_802322A0(void);
 void fn_80232BEC(int, int, int);
 void fn_800B6C44(void);
 void fn_800E34C4(int);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_800E5FFC(int *self)
 {
-    int ready = 1;
+    int ready;
 
     if (fn_80079CF8(lbl_804D8578, 0, 0xc) == 0)
-        return 0;
+        goto fail;
     fn_800AEE70();
+    ready = 1;
     if (fn_80181F60(fn_8005FE94(0) + 0x32030, 4) != 0)
         ready = 0;
     fn_800651A8();
@@ -42,4 +45,6 @@ int fn_800E5FFC(int *self)
     }
     fn_800E34C4(self[0] + 0x24a4);
     return 2;
+fail:
+    return 0;
 }
