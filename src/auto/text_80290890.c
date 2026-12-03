@@ -16,8 +16,6 @@ extern "C" char lbl_804AA408[];
 namespace {
 class GuardBase80290890 {
     int reserved;
-public:
-    ~GuardBase80290890() {}
 };
 
 class Guard80290890 : public GuardBase80290890 {
