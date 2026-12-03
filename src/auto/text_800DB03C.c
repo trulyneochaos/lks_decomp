@@ -12,6 +12,7 @@ char *strcpy(char *, const char *);
 void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_800DB03C(char *src)
 {
     char buf[0x70];
