@@ -2270,6 +2270,49 @@ void fn_803ACEA8(void)
 }
 
 extern int lbl_80557EC4;
+
+extern int MotorState_80557EF0;
+extern unsigned int lbl_80557F04;
+void __DVDClearWaitingQueue(void);
+void fn_803AB678(void);
+void fn_803AF838(void (*)(void));
+void fn_803AAB68(void);
+void fn_803AA854(void)
+{
+    unsigned int state = lbl_80557F04;
+    unsigned int cb;
+
+    MotorState_80557EF0 = 1;
+    if (state <= 0x2a) {
+        switch (state) {
+        case 4:
+        case 5:
+        case 13:
+        case 15:
+            __DVDClearWaitingQueue();
+            break;
+        case 30:
+        case 31:
+            cb = lbl_80557F10;
+            lbl_80557F10 = (unsigned int)lbl_804F6A20;
+            if (*(int*)(cb + 0x28) != 0) {
+                ((void (*)(int))*(int*)(cb + 0x28))(-4);
+            }
+            fn_803AB350();
+            return;
+        case 28:
+            MotorState_80557EF0 = 0;
+            *(int*)(lbl_80557F10 + 0xc) = 1;
+            fn_803AB678();
+            return;
+        }
+    }
+    if (__OSInIPL != 0) return;
+    MotorState_80557EF0 = 0;
+    fn_803AF82C(1);
+    fn_803AF838(fn_803AAB68);
+}
+
 void fn_803AD008(void) {
     lbl_80557EC4 = 1;
 }
@@ -3030,26 +3073,28 @@ extern short lbl_804FA560[];
 void DCInvalidateRange(void*, unsigned int);
 int fn_803B7768(int idx, short *dst, int max)
 {
-    int avail;
     short *src;
     int pos;
     int count;
     int i;
 
-    avail = lbl_805580F8 - 0x24;
-    if (avail < 0) avail += lbl_805580FC;
-    avail -= lbl_805580F4;
-    if (avail < 0) avail += lbl_805580FC;
-    if (max > avail) max = avail;
+    count = lbl_805580F8 - 0x24;
+    if (count < 0) count += lbl_805580FC;
+    count -= lbl_805580F4;
+    if (count < 0) count += lbl_805580FC;
+    if (max <= count) {
+        goto have;
+    }
     count = max;
-    src = lbl_804FA560 + idx * 0x168 / 2;
+have:
     pos = lbl_805580F4;
+    src = (short *)((char *)lbl_804FA560 + idx * 0x168);
     for (i = 0; i < count; i++) {
         *dst++ = src[pos];
         pos++;
         if (pos >= lbl_805580FC) pos = 0;
     }
-    DCInvalidateRange(lbl_804FA560 + idx * 0x168 / 2, lbl_805580FC * 2);
+    DCInvalidateRange((char *)lbl_804FA560 + idx * 0x168, lbl_805580FC * 2);
     return count;
 }
 
