@@ -1,32 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_8013360C();
-extern int fn_801336B4();
-extern char *fn_80139EE0();
-int fn_8013C774(int self, int a, unsigned int n)
-{
-    int tmp;
-    int r31;
-    char *p;
-
-    if (n > 2) return -1;
-    tmp = a;
-    r31 = 1;
-    {
-        int r30 = fn_8013360C(&tmp);
-        if (n == 2) {
-            r31 = fn_801336B4(self, &tmp);
-        }
-        {
-            char *o = *(char **)(self + 0x10);
-            short v = (*(short (**)(char *))(*(int *)o + 0x10))(o);
-            p = fn_80139EE0(self, v);
-        }
-        (*(void (**)(char *, int, int))(*(int *)p + 0x7c))(p, r30, r31);
-    }
-    return 0;
-}
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
