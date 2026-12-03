@@ -24,6 +24,19 @@ CPackFile::CPackFile()
     GetPackageType(0);
 }
 
+void CPackFile::CPackFile_1(char* FilePointer)
+{
+    PackageType = 0;
+    PackInfo = CPackInfo();
+}
+
+void CPackFile::CPackFile_2(char* FilePointer)
+{
+    PackageType = 0;
+    PackInfo = CPackInfo();
+    GetPackageType(FilePointer);
+}
+
 void CPackFile::SetPackPadding()
 {
 }
