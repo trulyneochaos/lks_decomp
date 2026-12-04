@@ -20,7 +20,7 @@ public:
     virtual void s08(); virtual void s0C(); virtual void *s10(const void *, int);
     virtual void s14(); virtual void s18(); virtual void s1C(); virtual void s20();
     virtual void s24(); virtual void s28(); virtual void s2C(); virtual void s30();
-    virtual void s34(); virtual void s38(); virtual void s3C(); virtual void s40();
+    virtual void s34(); virtual void s38(); virtual void s3C(); virtual void *s40(const void *, int);
 };
 extern "C" int fn_80447E7C(char *p, unsigned int i);
 extern "C" void fn_80447EA4(VObj *o);
@@ -31,7 +31,7 @@ extern "C" int fn_8043DBDC(const void *a, const void *b);
 extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
 {
     int r;
-    int off, i;
+    int i, off;
     if (*(int *)(p + 0x28) != 0) {
         r = fn_8043DBDC((char *)*(int *)(p + 0x28) + 4, key);
         if (r != 0)
@@ -44,13 +44,13 @@ extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
             return *(void **)(*(char **)(p + 0xfc) + i * 8 + 4);
     }
     if (recurse) {
-        VObj **node = *(VObj ***)(p + 0x14);
-        VObj **end = (VObj **)(p + 0x14);
-        for (; node != end; node = (VObj **)*node) {
-            VObj *child = (VObj *)(node - 1);
-            r = (*(int (**)(VObj *, int, int))(*(void **)child))(child, (int)key, 1);
-            if (r != 0)
-                return (void *)r;
+        SearchObject2 *end = (SearchObject2 *)(p + 0x14);
+        SearchObject2 *node = (SearchObject2 *)*(void **)(p + 0x14);
+        for (; node != end; node = (SearchObject2 *)*(void **)node) {
+            SearchObject2 *child = (SearchObject2 *)((void **)node - 1);
+            void *res = child->s10(key, 1);
+            if (res != 0)
+                return res;
         }
     }
     return 0;
