@@ -2641,6 +2641,34 @@ void nandReportErrorCode(void)
 {
 }
 
+extern long long OSGetTime(void);
+extern int fn_803E0B6C(void (*callback)(int, void *), void *arg);
+extern unsigned int fn_803C5B80(unsigned int a, unsigned int b, int c, unsigned int d);
+void fn_803E4B18(int result, int *done);
+int fn_803E4A4C(int chan, unsigned int flags)
+{
+    volatile int done = 0;
+    unsigned long long start, now;
+    unsigned int timeout;
+    unsigned int ticks;
+
+    if (chan == 0 && flags == 2) {
+        start = OSGetTime();
+        fn_803E0B6C((void (*)(int, void *))fn_803E4B18, (void *)&done);
+        timeout = *(volatile unsigned int *)0x800000F8 / 4000;
+        for (;;) {
+            if (done != 0)
+                break;
+            now = OSGetTime();
+            ticks = (unsigned int)((now - start) / timeout);
+            if (ticks < 500)
+                break;
+            timeout = 500;
+        }
+    }
+    return 1;
+}
+
 void fn_803E4B18(int result, int *done)
 {
     *done = 1;
@@ -4086,18 +4114,11 @@ int fn_803ED27C(unsigned char* a, int b, const void* c, int d)
     void (*cb)(int, void*);
     fn_803EB5E4(buf, a);
     fn_803CE4F0((char*)buf + 6, c, 0x20);
-    i = 1;
-    j = 0x17;
-    do {
-        if (d == ((int*)lbl_80495518)[i]) break;
+    for (i = 1, j = 0x17; j != 0; j--) {
+        if ((unsigned)d == ((unsigned*)lbl_80495518)[i]) break;
         i++;
-        j--;
-    } while (j != 0);
-    if (i == 0x18) {
-        buf[0xfe] = 0;
-    } else {
-        buf[0xfe] = 1;
     }
+    buf[0xfe] = i;
     cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     if (cb) cb(4, buf);
     return 1;
@@ -5193,6 +5214,30 @@ int fn_803F4C44(int n)
     return ret;
 }
 
+extern unsigned char lbl_804CA2F4[];
+extern void fn_803FF5DC(void*, unsigned int, int, int);
+int fn_803F4DBC(unsigned int mode, int arg, int flags, void (*callback)(void*))
+{
+    unsigned char *g = lbl_80544C58;
+    void *msg;
+    int result;
+    if (*(void (**)(void*))(g + 0x570) != 0)
+        return 2;
+    if (g[0x27c0] >= 4)
+        ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0xd0003, lbl_804CA2F4, mode);
+    if (mode > 11)
+        mode = 11;
+    msg = fn_803E85A8(2);
+    if (msg != 0) {
+        *(void (**)(void*))(lbl_80544C58 + 0x570) = callback;
+        fn_803FF5DC(msg, mode, arg, flags);
+        result = 0;
+    } else {
+        result = 3;
+    }
+    return result;
+}
+
 void fn_803F4F5C(unsigned char* p)
 {
     unsigned char buf[8];
@@ -6201,6 +6246,34 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
     fn_803FBEB8();
     return 1;
 }
+
+#pragma optimize_for_size on
+int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
+{
+    if (p == 0) {
+        p = fn_803E85A8(2);
+        if (p == 0) return 0;
+    }
+    *(unsigned short *)(p + 2) = 13;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 3;
+    p[9] = 8;
+    p[10] = 10;
+    p[11] = a;
+    p[12] = a >> 8;
+    p[13] = b;
+    p[14] = b >> 8;
+    p[15] = c;
+    p[16] = c >> 8;
+    p[17] = d;
+    p[18] = d >> 8;
+    p[19] = e;
+    p[20] = e >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+#pragma optimize_for_size reset
+
 #pragma global_optimizer reset
 int fn_803FEFF0(unsigned char *p, unsigned int value)
 {
@@ -8221,6 +8294,39 @@ char *fn_804102A4(char *p, unsigned int id)
         if (*(unsigned short *)(node + 4) == id)
             return node;
         node = *(char **)node;
+    }
+    return 0;
+}
+
+void *fn_804102CC(void *self, unsigned id, void *after)
+{
+    void *group;
+    void *entry;
+    int type;
+    if (after == 0)
+        group = ((void **)self)[2];
+    else
+        group = ((void **)after)[1];
+    while (group != 0) {
+        for (entry = *(void **)group; entry; entry = *(void **)entry) {
+            if (((unsigned short *)entry)[2] == 1 &&
+                ((int)((unsigned short *)entry)[3] >> 12) == 6) {
+                for (entry = ((void **)entry)[2]; entry; entry = *(void **)entry) {
+                    type = ((unsigned short *)entry)[3];
+                    if ((type >> 12) == 3 && (type & 4095) == 2 &&
+                        ((unsigned short *)entry)[4] == id)
+                        return group;
+                }
+                break;
+            }
+            if (((unsigned short *)entry)[2] == 3) {
+                type = ((unsigned short *)entry)[3];
+                if ((type >> 12) == 3 && (type & 4095) == 2 &&
+                    ((unsigned short *)entry)[4] == id)
+                    return group;
+            }
+        }
+        group = ((void **)group)[1];
     }
     return 0;
 }
@@ -10409,6 +10515,31 @@ void fn_80399C38(void);
 void fn_80433214(unsigned char *);
 void fn_804382BC(void) {
     fn_80433214(((unsigned char *(*)(void))fn_80399C38)());
+}
+
+extern void fn_80399C30(void *, int);
+extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
+extern void fn_80418758(void);
+extern void fn_8041875C(void);
+void fn_804382E0(void *alarm, void *context)
+{
+    unsigned char *state = (unsigned char *)lbl_805541B0[0];
+    int mode = ((int (*)(void))fn_80399C38)();
+    int done = 0;
+    if (mode == 0) {
+        if (((int (*)(void))fn_80418758)()) {
+            state[0x91] = 1;
+            done = 1;
+        }
+    } else {
+        if (((int (*)(void))fn_8041875C)())
+            done = 1;
+    }
+    if (!done) {
+        fn_80399808(state + 0x5e8);
+        fn_80399C30(state + 0x5e8, mode);
+        OSSetAlarm(state + 0x5e8, (unsigned long)((*(unsigned long *)0x800000F8 >> 2) / 1000 * 100), fn_804382E0);
+    }
 }
 
 void fn_80404174(unsigned short, void *);
