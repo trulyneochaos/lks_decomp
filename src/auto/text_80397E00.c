@@ -2630,9 +2630,9 @@ void fn_803A743C(float *m, float a, float b, float c)
     m[12] = lbl_8055EF68;
     m[13] = lbl_8055EF68;
     m[15] = lbl_8055EF68;
-    m[5] = inv * (c * b) * s;
+    m[5] = (c * b) * s * inv;
     u = inv / a;
-    m[10] = inv * (-(c * b)) * s;
+    m[10] = (-(c * b)) * s * inv;
     m[0] = u;
 }
 
@@ -2811,6 +2811,37 @@ void fn_803A8CD0(void)
     fn_803AF838(fn_803A8BAC);
     lbl_80557EF4 = 0;
     lbl_80557E94 = 0;
+}
+
+int fn_803A8D0C(unsigned int msg)
+{
+    unsigned int uMsg = msg & 0xFFFFFF;
+
+    if (msg == 0x20400) {
+        lbl_80557EF8 = msg;
+        return 1;
+    }
+    if (uMsg == 0x62800 || uMsg == 0x23A00 || uMsg == 0x53000 || uMsg == 0xB5A01) {
+        return 0;
+    }
+    if (uMsg == 0x52000) {
+        if (*(unsigned int *)(lbl_80557F10 + 8) == 0x25 || lbl_80557F14 == (unsigned int)fn_803AAC4C) {
+            return 0;
+        }
+    }
+    if (lbl_80557E98++ == 1) {
+        if (uMsg == lbl_80557EF8) {
+            lbl_80557EF8 = uMsg;
+            return 1;
+        }
+        lbl_80557EF8 = uMsg;
+        return 2;
+    }
+    lbl_80557EF8 = uMsg;
+    if (uMsg == 0x31100 || *(unsigned int *)(lbl_80557F10 + 8) == 5) {
+        return 2;
+    }
+    return 3;
 }
 
 extern unsigned int lbl_80557E80;
@@ -3292,7 +3323,6 @@ void fn_803AAC4C(void)
 
 extern unsigned int lbl_80557E98;
 extern void fn_803A8CD0(void);
-extern void DVDLowRequestError(void (*)(void));
 extern void fn_803A8EC4(void);
 extern void fn_803A98BC(void);
 extern void fn_803A8CBC(void);
@@ -4889,7 +4919,7 @@ void fn_803BCE44(QNode* n) {
 extern char lbl_804E1368[];
 int fn_803C227C(void *p);
 unsigned char fn_803C229C(int a);
-char *fn_803BCED8(int a, int b)
+char *fn_803BCED8(int a, unsigned int b)
 {
     int type;
     unsigned char flag;
