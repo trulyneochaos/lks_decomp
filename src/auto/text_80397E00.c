@@ -2191,6 +2191,9 @@ void fn_803A3254(long long ticks)
 }
 
 unsigned long __mftb(void);
+
+#pragma inline_depth 2
+static inline unsigned int __mftb_inline(void) { return __mftb(); }
 #pragma push
 #pragma optimize_for_size on
 unsigned int OSGetTick(void)
