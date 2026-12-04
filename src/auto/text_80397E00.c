@@ -1449,26 +1449,27 @@ int fn_8039FAB4(int enable) {
     return 1;
 }
 
+void __OSInitMemoryProtection(void);
 void fn_8039FC38(void)
 {
+    (void)__OSInitMemoryProtection;
 }
 
 void fn_8039FD18(void)
 {
-    PPCMtmmcr0(0x1000002);
-    PPCMtmmcr1(0x900003ff);
-    PPCMtpmc1(0x100002a);
-    PPCMtpmc2(0xd00007ff);
-    PPCMtpmc3(0);
-    PPCMtpmc4(0);
-    PPCMtmmcr0(0x12000002);
-    PPCMtmmcr1(0x920001ff);
-    PPCMtpmc1(0x13000002);
-    PPCMtpmc2(0x930000ff);
-    PPCMtpmc3(0);
-    PPCMtpmc4(0);
-    PPCMtmsr(PPCMfmsr() | 0x30);
-    __returnFromInterrupt();
+    wrMMCR0(0x1000002);
+    wrMMCR1(0x900003ff);
+    wrPMC1(0x100002a);
+    wrPMC2(0xd00007ff);
+    wrPMC3(0);
+    wrPMC4(0);
+    wrMMCR0(0x12000002);
+    wrMMCR1(0x920001ff);
+    wrPMC1(0x13000002);
+    wrPMC2(0x930000ff);
+    wrPMC3(0);
+    wrPMC4(0);
+    __returnFromInterrupt(rdMSR(), rdMSR() | 0x30);
 }
 
 extern void MEMIntrruptHandler(short, void *);
@@ -1539,6 +1540,23 @@ asm void fn_8039FDF8(void)
     mflr r3
     mtsrr0 r3
     rfi
+}
+
+void fn_8039FEA4(void)
+{
+    wrMMCR0(0x1000002);
+    wrMMCR1(0x900007ff);
+    wrPMC1(0x100002a);
+    wrPMC2(0xd0000fff);
+    wrPMC3(0);
+    wrPMC4(0);
+    wrMMCR0(0x12000002);
+    wrMMCR1(0x940003ff);
+    wrPMC1(0x16000002);
+    wrPMC2(0x960001ff);
+    wrPMC3(0);
+    wrPMC4(0);
+    __returnFromInterrupt(rdMSR(), rdMSR() | 0x30);
 }
 
 asm void fn_8039FF84(void)
@@ -2009,6 +2027,38 @@ int OSDisableScheduler(void)
     return reschedule;
 }
 
+extern volatile int RunQueueHint_80557DD4;
+extern int SelectThread(int);
+void fn_803A0474(char *);
+void fn_803A2770(void *thread)
+{
+    int enabled = OSDisableInterrupts();
+    char *cur = *(char **)0x800000E4;
+    OSClearContext(cur);
+    if (*(unsigned short *)(cur + 0x2ca) & 1) {
+        char *next = *(char **)(cur + 0x2fc);
+        char *prev = *(char **)(cur + 0x300);
+        if (next == 0)
+            *(char **)0x800000E0 = prev;
+        else
+            *(char **)(next + 0x300) = prev;
+        if (prev == 0)
+            *(char **)0x800000DC = next;
+        else
+            *(char **)(prev + 0x2fc) = next;
+        *(unsigned short *)(cur + 0x2c8) = 0;
+    } else {
+        *(unsigned short *)(cur + 0x2c8) = 8;
+        *(char **)(cur + 0x2d8) = thread;
+    }
+    fn_803A0474(cur);
+    fn_803A3084(cur + 0x2e8);
+    RunQueueHint_80557DD4 = 1;
+    if (RunQueueHint_80557DD4 != 0)
+        SelectThread(0);
+    OSRestoreInterrupts(enabled);
+}
+
 void* fn_803A3178(void* param_1, void* param_2, void* param_3, void* param_4)
 {
     extern char lbl_804F17D8[0x300];
@@ -2224,6 +2274,44 @@ void __OSStartPlayRecord(void)
         PlayRecordLastError_80557E24 = 0;
         PlayRecordCallback_803A403C(0, 0);
     }
+}
+
+extern unsigned char lbl_804F1DC0[0x20];
+extern char lbl_804BFCB8[];
+extern int fn_803E3FA0(const char *, void *, unsigned char);
+extern int fn_803E33E0(void *, void *, unsigned long);
+extern int fn_803E4220(void *);
+extern void *memcpy(void *, const void *, unsigned long);
+int __OSWriteStateFlags(void *flags)
+{
+    unsigned char fileInfo[0x20];
+    unsigned int sum;
+    int result;
+
+    memcpy(lbl_804F1DC0, flags, 0x20);
+    sum = *(unsigned int *)(lbl_804F1DC0 + 0x4) + *(unsigned int *)(lbl_804F1DC0 + 0x8);
+    sum += *(unsigned int *)(lbl_804F1DC0 + 0xc);
+    sum += *(unsigned int *)(lbl_804F1DC0 + 0x10);
+    sum += *(unsigned int *)(lbl_804F1DC0 + 0x14);
+    sum += *(unsigned int *)(lbl_804F1DC0 + 0x18);
+    sum += *(unsigned int *)(lbl_804F1DC0 + 0x1c);
+    *(unsigned int *)lbl_804F1DC0 = sum;
+
+    result = fn_803E3FA0(lbl_804BFCB8, fileInfo, 2);
+    if (result == 0) {
+        result = fn_803E33E0(fileInfo, lbl_804F1DC0, 0x20);
+        if (result != 0x20) {
+            fn_803E4220(fileInfo);
+            return 0;
+        }
+        result = fn_803E4220(fileInfo);
+        if (result != 0) {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+    return 1;
 }
 
 #pragma optimize_for_size on
@@ -2676,17 +2764,13 @@ void fn_803A95A8(unsigned int intType)
 {
     int level;
     unsigned int i;
-    DVDCommandInfo* cmd;
-    unsigned int idx;
 
     level = OSDisableInterrupts();
     i = lbl_80557E80;
     if (i == 0) {
         *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        idx = i - 1;
-        cmd = (DVDCommandInfo*)__ErrorInfo;
-        cmd[idx].intType = intType;
+        *(unsigned int*)((char*)__ErrorInfo + (i - 1) * 0x14 + 0x1c) = intType;
     }
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
@@ -2802,19 +2886,61 @@ void fn_803AC938(void)
     OSRestoreInterrupts(enabled);
 }
 
+extern int lbl_80557E90;
+extern int lbl_80557EA0;
+extern int lbl_80557EA4;
+extern int lbl_80557EA8;
+void fn_803AD36C(DVDCommandBlock*);
 int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
 {
+    extern char lbl_804F6A20[];
+    extern char lbl_804F6A80[];
     int enabled;
-    int type;
 
     enabled = OSDisableInterrupts();
     switch (cmd->state) {
     case -1:
     case 0:
-    case 0xa:
+        if (lbl_80557E90 != 0) {
+            OSRestoreInterrupts(enabled);
+            return 0;
+        }
+        lbl_80557F00 = *(DVDErrorInfo*)cb;
+        lbl_80557E90 = 1;
+        switch (cmd->command) {
+        case 4:
+        case 0x21:
+        case 0x22:
+        case 0x29:
+        case 0x2a:
+            if (cb != 0) {
+                cb(0, cmd);
+            }
+            break;
+        case 1:
+            lbl_80557EA0 = 1;
+            break;
+        }
         break;
     case 3:
+        fn_803AD36C(cmd);
+        cmd->state = 0xa;
+        if (cmd->callback != 0) {
+            ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+        }
+        if (cb != 0) {
+            cb(0, cmd);
+        }
+        break;
+    case 0xa:
         switch (cmd->command) {
+        case 1:
+        case 2:
+        case 0xc:
+            if (cb != 0) {
+                cb(0, cmd);
+            }
+            break;
         case 4:
         case 5:
         case 0xd:
@@ -2824,6 +2950,66 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
         case 0x2a:
         case 0xf:
         case 0x25:
+            if (__OSInIPL != 0) {
+                lbl_80557F10 = (unsigned int)lbl_804F6A20;
+                cmd->state = 0xa;
+                if (cmd->callback != 0) {
+                    ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+                }
+                if (cb != 0) {
+                    cb(0, cmd);
+                }
+                fn_803AB350();
+            }
+            break;
+        case 0:
+            if (lbl_80557E90 != 0) {
+                OSRestoreInterrupts(enabled);
+                return 0;
+            }
+            lbl_80557F00 = *(DVDErrorInfo*)cb;
+            lbl_80557E90 = 1;
+            break;
+        case 3:
+            if (lbl_80557EA8 == 0 && lbl_80557EA4 == 0) {
+                OSRestoreInterrupts(enabled);
+                return 0;
+            }
+            if (lbl_80557EA4 != 0) {
+                fn_80399808((OSAlarm*)lbl_804F6A80);
+                lbl_80557EA4 = 0;
+            }
+            if (cmd->state == 4) {
+                lbl_80557E94 = 3;
+            } else if (cmd->state == 5) {
+                lbl_80557E94 = 4;
+            } else if (cmd->state == 6) {
+                lbl_80557E94 = 1;
+            } else if (cmd->state == 0xb) {
+                lbl_80557E94 = 2;
+            } else if (cmd->state == 7) {
+                lbl_80557E94 = 7;
+            }
+            lbl_80557F10 = (unsigned int)lbl_804F6A20;
+            cmd->state = 0xa;
+            if (cmd->callback != 0) {
+                ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+            }
+            if (cb != 0) {
+                cb(0, cmd);
+            }
+            fn_803AB350();
+            break;
+        default:
+            lbl_80557F10 = (unsigned int)lbl_804F6A20;
+            cmd->state = 0xa;
+            if (cmd->callback != 0) {
+                ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+            }
+            if (cb != 0) {
+                cb(0, cmd);
+            }
+            fn_803AB350();
             break;
         }
         break;
