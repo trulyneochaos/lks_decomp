@@ -1875,7 +1875,7 @@ __declspec(noinline) int fn_803E0AE8(void *usage, void (*callback)(int, void *),
     return fn_803E1698(usage, (int (*)(int, void *))_isfsFuncCb, request);
 }
 
-int fn_803E0B6C(void (*callback)(int, void *), void *arg)
+__declspec(noinline) int fn_803E0B6C(void (*callback)(int, void *), void *arg)
 {
     char *request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (__fsFd_80557268 < 0)
@@ -2871,7 +2871,8 @@ void SCInit(void)
 
 extern void fn_803E6314(void);
 #pragma push
-#pragma inline_depth 0
+#pragma inline off
+#pragma global_optimizer off
 void OpenCallbackFromReload(int result, void *block)
 {
     if (result == 0) {
@@ -10583,12 +10584,15 @@ extern void fn_8041875C(void);
 void fn_804382E0(void *alarm, void *context)
 {
     unsigned char *state = (unsigned char *)lbl_805541B0[0];
-    int mode = ((int (*)(void))fn_80399C38)();
-    int done = 0;
+    unsigned int mode;
+    int done;
+    mode = ((unsigned int (*)(void *))fn_80399C38)(alarm);
+    done = 0;
     if (mode == 0) {
         if (((int (*)(void))fn_80418758)()) {
-            state[0x91] = 1;
+            unsigned char flag = 1;
             done = 1;
+            state[0x91] = flag;
         }
     } else {
         if (((int (*)(void))fn_8041875C)())
