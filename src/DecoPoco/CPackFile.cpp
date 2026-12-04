@@ -99,13 +99,13 @@ CPackFile::CPackFile(char* FilePointer)
     *(void **)this = lbl_80497C20;
     PackageType = 0;
     PackInfo = CPackInfo();
-    GetPackageType(FilePointer);
+    GetPackageType__9CPackFileFPc(this, FilePointer);
 }
 
 void CPackFile::CPackFile_3(char* FilePointer)
 {
     PackPadding = 0;
-    GetPackageType(FilePointer);
+    GetPackageType__9CPackFileFPc(this, FilePointer);
 }
 
 void CPackFile::CPackFile_1(char* FilePointer)
@@ -113,20 +113,45 @@ void CPackFile::CPackFile_1(char* FilePointer)
     *(void **)this = lbl_80497C20;
     PackageType = 0;
     PackInfo = CPackInfo();
-    GetPackageType(FilePointer);
+    GetPackageType__9CPackFileFPc(this, FilePointer);
 }
 
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
     CPackFile* self = this;
     self->PackPadding = 0;
-    self->GetPackageType(FilePointer);
+    GetPackageType__9CPackFileFPc(self, FilePointer);
     return self;
 }
 
 void CPackFile::SetPackPadding()
 {
     PackPadding = 0;
+}
+
+int CPackFile::GetPackageType(char* FilePointer)
+{
+    char magicF[5];
+    char magicG[4];
+    int i;
+    for (i = 0; i < 5; ++i) {
+        magicF[i] = lbl_805588D0[i];
+    }
+    for (i = 0; i < 4; ++i) {
+        magicG[i] = lbl_805588D8[i];
+    }
+    if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
+        FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
+        PackageType = 1;
+        return fn_800A23E4(&PackPadding, FilePointer);
+    }
+    if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
+        FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
+        SetPackFile__9CPackInfoFPc(&PackInfo, FilePointer, 0);
+        PackageType = 2;
+        return 1;
+    }
+    return 0;
 }
 
 int GetPackageType__9CPackFileFPc_v2(CPackFile* self, char* FilePointer)
