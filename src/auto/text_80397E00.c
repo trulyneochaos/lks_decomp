@@ -124,6 +124,7 @@ extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
+extern void (*lbl_804C7010_p)(void);
 typedef struct { unsigned int hi : 26; unsigned int lo : 6; } GXBF6;
 typedef struct {
     unsigned int w0a : 20;
