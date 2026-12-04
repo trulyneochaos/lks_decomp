@@ -734,6 +734,10 @@ extern unsigned char __DVDThreadQueue[];
 void fn_803A3084(void *);
 extern void OSSleepThread(void *);
 extern int fn_803A1F1C(void);
+extern char lbl_804BFDA0[];
+extern int lbl_804F1E00[];
+extern int IOS_Open(char *, int);
+extern int fn_803E1758(void *);
 
 #pragma auto_inline off
 #pragma dont_inline on
@@ -3386,14 +3390,23 @@ int fn_803ACCEC(DVDCommandBlock* cmd)
             break;
         }
         if (cmd->state == 3) {
-            unsigned int t = cmd->command;
-            if (t == 4 || t == 5 || t == 0xd || t == 0x21 || t == 0x22 || t == 0x29 || t == 0x2a || t == 0xf || t == 0x25) {
-                break;
+            switch (cmd->command) {
+            case 4:
+            case 5:
+            case 0xd:
+            case 0x21:
+            case 0x22:
+            case 0x29:
+            case 0x2a:
+            case 0xf:
+            case 0x25:
+                goto done;
             }
         }
         OSSleepThread(__DVDThreadQueue);
         OSRestoreInterrupts(enabled);
     }
+done:
     OSRestoreInterrupts(enabled);
     return 0;
 }
