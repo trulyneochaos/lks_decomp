@@ -10,6 +10,14 @@ extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern float lbl_8055BED4;
+
+typedef struct UnkE4C0C UnkE4C0C;
+
+struct UnkE4C0C {
+    int count;
+    float value;
+};
+
 int fn_801E4C0C(int *self)
 {
     int *obj = fn_80122A28(self, 2);
