@@ -1800,6 +1800,33 @@ int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg)
     return IOS_IoctlAsync(__fsFd_80557268, 2, 0, 0, request, 0x1c, _isfsFuncCb, request);
 }
 
+#pragma push
+#pragma dont_inline on
+#pragma optimize_for_size on
+extern unsigned long strnlen(const char*, unsigned long);
+extern void* iosAllocAligned(int, unsigned int, unsigned int);
+int fn_803E0168(char* path, void (*callback)(int, void*), void* context)
+{
+    char* request;
+    unsigned long len;
+    if (!path || __fsFd_80557268 < 0)
+        goto invalid;
+    len = strnlen(path, 64);
+    if (len == 64) {
+    invalid:
+        return -101;
+    }
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (!request)
+        return -118;
+    memcpy(request, path, len + 1);
+    *(void (**)(int, void*))(request + 0x100) = callback;
+    *(void**)(request + 0x104) = context;
+    *(void**)(request + 0x108) = 0;
+    return IOS_IoctlAsync(__fsFd_80557268, 7, request, 64, 0, 0, _isfsFuncCb, request);
+}
+#pragma pop
+
 #pragma global_optimizer off
 int ISFS_Open(const char *path, int mode)
 {
