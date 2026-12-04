@@ -16,6 +16,8 @@ typedef struct {
     char pad[0x80];
 } Big;
 
+extern void *getStackPointer(void);
+
 void fn_800DD694(short id, void *name)
 {
     int mgr;
