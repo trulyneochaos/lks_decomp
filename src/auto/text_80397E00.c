@@ -2213,7 +2213,7 @@ unsigned long __mftb(void);
 #pragma optimize_for_size on
 unsigned int OSGetTick(void)
 {
-    return __mftb_inline();
+    return (unsigned int)__mftb();
 }
 #pragma pop
 long long fn_803A338C(long long time)
@@ -4368,10 +4368,7 @@ void fn_803B73A4(void);
 void fn_803BC3C0(void);
 unsigned long fn_803BC480(void);
 void* fn_803BC488(void*);
-#pragma push
-#pragma force_active on
-static Ctx *const lbl_804FB280_a = (Ctx *)lbl_804FB280;
-#pragma pop
+#define lbl_804FB280_a ((Ctx *)lbl_804FB280)
 void fn_803B73A8(void)
 {
     lbl_80558124 = 0;
@@ -4618,6 +4615,44 @@ void fn_803B88A0(char *o, unsigned int v)
     *(unsigned int *)(o + 0x1c) |= 4;
     if (v == 0) *(unsigned int *)(o + 0x20) = 1;
     OSRestoreInterrupts(en);
+}
+
+void fn_803B8910(char *param_1, unsigned int *param_2)
+{
+    unsigned short uVar1;
+    unsigned int level;
+
+    level = OSDisableInterrupts();
+    *(unsigned int *)(param_1 + 0x96) = param_2[0];
+    *(unsigned int *)(param_1 + 0x9a) = param_2[1];
+    *(unsigned int *)(param_1 + 0x9e) = param_2[2];
+    *(unsigned int *)(param_1 + 0xa2) = param_2[3];
+    uVar1 = *(unsigned short *)((char *)param_2 + 2);
+    if (uVar1 == 10) {
+        *(unsigned int *)(param_1 + 0xa6) = 0;
+        *(unsigned int *)(param_1 + 0xaa) = 0;
+        *(unsigned int *)(param_1 + 0xae) = 0;
+        *(unsigned int *)(param_1 + 0xb2) = 0;
+        *(unsigned int *)(param_1 + 0xb6) = 0;
+        *(unsigned int *)(param_1 + 0xba) = 0;
+        *(unsigned int *)(param_1 + 0xbe) = 0;
+        *(unsigned int *)(param_1 + 0xc2) = 0;
+        *(unsigned int *)(param_1 + 0xc6) = 0x8000000;
+        *(unsigned int *)(param_1 + 0xca) = 0;
+    } else if (uVar1 == 0x19) {
+        *(unsigned int *)(param_1 + 0xa6) = 0;
+        *(unsigned int *)(param_1 + 0xaa) = 0;
+        *(unsigned int *)(param_1 + 0xae) = 0;
+        *(unsigned int *)(param_1 + 0xb2) = 0;
+        *(unsigned int *)(param_1 + 0xb6) = 0;
+        *(unsigned int *)(param_1 + 0xba) = 0;
+        *(unsigned int *)(param_1 + 0xbe) = 0;
+        *(unsigned int *)(param_1 + 0xc2) = 0;
+        *(unsigned int *)(param_1 + 0xc6) = 0x1000000;
+        *(unsigned int *)(param_1 + 0xca) = 0;
+    }
+    *(unsigned int *)(param_1 + 0x1c) = (*(unsigned int *)(param_1 + 0x1c) & 0xFFFF87FF) | 0x8400;
+    OSRestoreInterrupts(level);
 }
 
 void fn_803B8A08(unsigned int n, short *b, short *a)
