@@ -7,7 +7,7 @@ extern int fn_8008FBA8(int, void *);
 extern void fn_8007347C(int, void *);
 extern void fn_803C7660(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
-extern void dtor_8004B6C8(void *, short);
+extern void dtor_8004B6C8(void *, int);
 extern void fn_800D42A4(void *);
 extern void fn_800D4464(void *, short, int, int, short);
 typedef struct {
@@ -29,12 +29,14 @@ void fn_800D4314(short a, int b, int c, short d)
             dest = (void *)fn_800733DC(0x38, self->sub);
             if (dest != 0) {
                 fn_800D42A4(obj);
-                memcpy(dest, obj, 0x38);
-                fn_8008FBA8((int)self, dest);
             } else {
                 fn_8007347C(0, 0);
             }
             fn_803C7660(0, 0, 0);
+            if (dest != 0) {
+                memcpy(dest, obj, 0x38);
+                fn_8008FBA8((int)self, dest);
+            }
         }
         dtor_8004B6C8(obj, 0);
     }
