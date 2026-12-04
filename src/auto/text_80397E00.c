@@ -281,6 +281,8 @@ typedef struct { unsigned int pad : 18; unsigned int f : 2; unsigned int pad2 : 
 typedef struct { unsigned int op : 8; unsigned int mid : 14; unsigned int lo : 10; } GXBits238;
 typedef struct { unsigned int op : 8; unsigned int z : 8; unsigned int b1 : 8; unsigned int b0 : 8; } GXBytes4;
 typedef struct { unsigned int op : 8; unsigned int v : 24; } GXBits24;
+typedef struct { unsigned int lo : 8; unsigned int hi : 24; } GXBits19A;
+typedef struct { unsigned int lo : 24; unsigned int hi : 8; } GXBits19B;
 typedef struct { unsigned short pad : 7; unsigned short hi : 1; unsigned short lo : 8; } PEBits2;
 typedef struct { unsigned short a : 13; unsigned short b : 1; unsigned short c : 2; } PEBits;
 extern volatile int lbl_805580F4;
@@ -2455,17 +2457,23 @@ void fn_803A75C0(Vec3 *a, Vec3 *b, Vec3 *out);
 float fn_803A766C(const float *a, const float *b);
 void fn_803A76C8(float *pa, float *pb, float *out)
 {
+    float ax = -pa[0];
+    float ay = -pa[1];
+    float az = -pa[2];
+    float bx = -pb[0];
+    float by = -pb[1];
+    float bz = -pb[2];
     float tmp[3];
     float tmp2[3];
     float cr[3];
     float len;
 
-    tmp[0] = -pa[0];
-    tmp[1] = -pa[1];
-    tmp[2] = -pa[2];
-    tmp2[0] = -pb[0];
-    tmp2[1] = -pb[1];
-    tmp2[2] = -pb[2];
+    tmp[0] = ax;
+    tmp[1] = ay;
+    tmp[2] = az;
+    tmp2[0] = bx;
+    tmp2[1] = by;
+    tmp2[2] = bz;
     fn_803A75E4((Vec3 *)tmp, (Vec3 *)tmp);
     fn_803A75E4((Vec3 *)tmp2, (Vec3 *)tmp2);
     fn_803A75C0((Vec3 *)tmp, (Vec3 *)tmp2, (Vec3 *)cr);
@@ -2675,6 +2683,7 @@ int DVDInquiryAsync(char* cmd, void* addr, void* cb)
     extern volatile int lbl_80557E84;
     void fn_803AB350();
     void DCInvalidateRange();
+    unsigned int type;
     int enabled;
     int result;
 
@@ -2683,15 +2692,10 @@ int DVDInquiryAsync(char* cmd, void* addr, void* cb)
     *(int*)(cmd + 0x14) = 0x20;
     *(int*)(cmd + 0x20) = 0;
     *(void**)(cmd + 0x28) = cb;
+    type = *(unsigned int*)(cmd + 8);
     if (lbl_8055710C != 0) {
-        switch (*(int*)(cmd + 8)) {
-        case 1:
-        case 4:
-        case 5:
-        case 0x21:
-        case 0xe:
+        if (type == 1 || type == 4 || type == 5 || type == 0x21 || type == 0xe) {
             DCInvalidateRange(*(void**)(cmd + 0x18), *(unsigned int*)(cmd + 0x14));
-            break;
         }
     }
     enabled = OSDisableInterrupts();
@@ -2764,6 +2768,36 @@ void fn_803AC938(void)
         fn_803AB350();
     }
     OSRestoreInterrupts(enabled);
+}
+
+int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
+{
+    int enabled;
+    int type;
+
+    enabled = OSDisableInterrupts();
+    switch (cmd->state) {
+    case -1:
+    case 0:
+    case 0xa:
+        break;
+    case 3:
+        switch (cmd->command) {
+        case 4:
+        case 5:
+        case 0xd:
+        case 0x21:
+        case 0x22:
+        case 0x29:
+        case 0x2a:
+        case 0xf:
+        case 0x25:
+            break;
+        }
+        break;
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
 }
 
 typedef void (*__OSExceptionHandler)(unsigned char, void*);
@@ -2897,6 +2931,7 @@ extern void fn_803A86A0(unsigned int, int, int);
 extern void DVDLowRequestError(void (*)(void));
 extern void fn_803A8EC4(void);
 extern void fn_803A98BC(void);
+extern void fn_803A8CBC(void);
 void fn_803AB0CC(unsigned int intType)
 {
     int level;
@@ -2907,8 +2942,8 @@ void fn_803AB0CC(unsigned int intType)
     if (i == 0) {
         *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        volatile unsigned char* e = __ErrorInfo;
-        *(unsigned int*)(e + i * 0x14 + 0x14) = intType;
+        i = lbl_80557E80;
+        *(unsigned int*)((char*)__ErrorInfo + i * 0x14 + 0x14) = intType;
     }
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
@@ -5178,19 +5213,19 @@ void fn_803C1AB4(int id, unsigned char *val)
     switch (id) {
     case 0:
         idx = 0;
-        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff00) | *(unsigned int *)val;
+        v = (*(unsigned int *)((char *)__GXData + 0xb0) & ~0xffu) | *(unsigned int *)val;
         break;
     case 1:
         idx = 1;
-        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff00) | *(unsigned int *)val;
+        v = (*(unsigned int *)((char *)__GXData + 0xb4) & ~0xffu) | *(unsigned int *)val;
         break;
     case 2:
         idx = 0;
-        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff) | ((unsigned int)val[3] << 24);
+        v = (*(unsigned int *)((char *)__GXData + 0xb0) & ~0xff000000u) | ((unsigned int)val[3] << 24);
         break;
     case 3:
         idx = 1;
-        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff) | ((unsigned int)val[3] << 24);
+        v = (*(unsigned int *)((char *)__GXData + 0xb4) & ~0xff000000u) | ((unsigned int)val[3] << 24);
         break;
     case 4:
         idx = 0;
