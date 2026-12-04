@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_80122A28(void);
+extern int fn_80122A28(int);
 void sprintf(char *, const char *, ...);
 void OSReport(const char *, ...);
 typedef struct { const char *n[4]; } NameTbl;
@@ -14,7 +14,7 @@ extern char *lbl_80555040;
 
 int fn_80206CD8(int *arg)
 {
-    int r = fn_80122A28();
+    int r = fn_80122A28(2);
     int v;
 
     if (r != 0)
