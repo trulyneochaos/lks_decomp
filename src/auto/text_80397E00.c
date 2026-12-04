@@ -37,6 +37,16 @@ extern unsigned int lbl_80558124;
 extern unsigned int lbl_80558128;
 extern char lbl_804FAE00[];
 
+extern char lbl_804F6BE0[];
+extern char lbl_804F6C6C[];
+extern int lbl_80557F1C;
+extern void (*lbl_80557F20)(int, int);
+extern void DCFlushRange(void*, unsigned int);
+extern int fn_803E3448(char*, char*, unsigned int, void*, char*);
+extern int fn_803E428C(char*, void*, char*);
+extern void fn_803AD3F8(void);
+extern void fn_803AD3CC(void);
+
 extern unsigned char lbl_80557160;
 extern unsigned char lbl_80557161;
 extern unsigned char lbl_80557162;
