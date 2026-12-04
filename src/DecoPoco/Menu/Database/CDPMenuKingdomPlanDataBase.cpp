@@ -22,6 +22,11 @@ private:
 
 extern "C" int fn_8029F028(char* name);
 extern "C" char* fn_8029EFA4(int index, char* text);
+extern "C" void* fn_8029EFF0(unsigned int index, void* p, int size);
+extern "C" void OSReport(const char* fmt, ...);
+extern const char lbl_80485864[];
+extern const char lbl_80485858[];
+extern const char lbl_804AD084[];
 
 int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
