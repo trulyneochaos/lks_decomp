@@ -1468,6 +1468,7 @@ void fn_8039FC38(void)
     (void)__OSInitMemoryProtection;
 }
 
+#pragma inline_max_size 1000
 void fn_8039FD18(void)
 {
     wrMMCR0(0x1000002);
@@ -1484,7 +1485,6 @@ void fn_8039FD18(void)
     wrPMC4(0);
     __returnFromInterrupt(rdMSR(), rdMSR() | 0x30);
 }
-
 extern void MEMIntrruptHandler(short, void *);
 extern void BATConfig(void);
 extern unsigned char ShutdownFunctionInfo_804B3A70[];
@@ -3128,6 +3128,7 @@ void __DVDClearWaitingQueue(void);
 void fn_803AB678(void);
 void fn_803AF838(void (*)(void));
 void fn_803AAB68(unsigned int);
+extern char lbl_804F6B20[];
 void fn_803AA854(void)
 {
     unsigned int state = lbl_80557F04;
