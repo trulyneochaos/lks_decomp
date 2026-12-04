@@ -9,7 +9,7 @@ typedef struct {
     char *reg_save_area;
 } __va_list_struct;
 typedef __va_list_struct va_list[1];
-extern void *__builtin_va_info(va_list *);
+extern void __builtin_va_info(void *);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 extern void *lbl_805585DC;
 extern void fn_8006FCF4(int, va_list);
@@ -74,6 +74,8 @@ void fn_8045BC8C(unsigned int *p)
     }
 }
 
+extern void fn_8045BB20(int a, int b, ...);
+extern int fn_8045BB88(char *);
 void fn_8045BD38(int a, int b, void *ap, ...)
 {
     int en = OSDisableInterrupts();

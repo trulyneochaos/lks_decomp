@@ -1,0 +1,17 @@
+[1/3] MWCC build\RO3EXJ\src\auto\text_80397E00.o
+[2/3] REPORT
+ INFO Loading project .
+ INFO Generating report for 12555 units (using 16 threads)
+ INFO Report generated in 0.392s
+ INFO Writing to build\RO3EXJ\report.json
+[3/3] PROGRESS
+Progress:
+  All: 23.29% fuzzy, 14.71% matched, 0.00% linked (6 / 12555 files)
+    Code: 627644 / 4265600 bytes (10039 / 18229 functions)
+    Data: 108248 / 1343948 bytes (8.05%)
+  Game Code: 23.30% fuzzy, 14.72% matched, 0.00% linked (6 / 12539 files)
+    Code: 627592 / 4264228 bytes (10038 / 18213 functions)
+    Data: 108240 / 281704 bytes (38.42%)
+  SDK Code: 93.93% fuzzy, 46.43% matched, 0.00% linked (0 / 1 files)
+    Code: 52 / 112 bytes (1 / 2 functions)
+    Data: 8 / 20 bytes (40.00%)

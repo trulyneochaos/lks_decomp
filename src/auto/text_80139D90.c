@@ -23,12 +23,14 @@ extern "C" CObj80139D30 *lbl_805577D8;
 extern "C" CObj80139D30 *lbl_805577D8_obj;
 extern "C" void *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
+extern "C" void fn_803C7660(int, int, int);
 extern "C" CObj80139D30 *fn_80139D30(CObj80139D30 *self, unsigned int a, unsigned int b, unsigned int c);
 
 extern "C" int fn_80139D90(void *arg)
 {
-    CObj80139D30 *p;
+    CObj80139D30 *p = 0;
+    int ret = 0;
+    char *e = 0;
 
     if (lbl_805577D8 == 0) {
         p = (CObj80139D30 *)fn_800733DC(0x93c, arg);
@@ -41,7 +43,8 @@ extern "C" int fn_80139D90(void *arg)
             }
         }
         lbl_805577D8_obj = p;
-        return 1;
+        ret = 1;
     }
-    return 0;
+    (void)e;
+    return ret;
 }

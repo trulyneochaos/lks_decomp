@@ -70,7 +70,7 @@ typedef struct GlobalDtorChain {
     void *obj;
 } GlobalDtorChain;
 extern GlobalDtorChain *__global_destructor_chain;
-unsigned int __cntlzw(unsigned int);
+int __cntlzw(unsigned int);
 extern int lbl_80558224;
 extern unsigned char lbl_805571F8[];
 extern float lbl_8055F0B8;
@@ -712,12 +712,11 @@ extern void __mtspr(int, unsigned int);
 
 void PPCMthid2(register unsigned int value)
 {
-    wrHID2(value);
+    wrL2CR(value);
 }
-#pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
 {
-    wrWPAR(value);
+    wrL2CR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
@@ -738,9 +737,6 @@ void PPCDisableSpeculation(void)
 
 void PPCSetFpNonIEEEMode(void)
 {
-    float inf = 1.0f / 0.0f;
-    volatile float *p = &inf;
-    (void)*p;
 }
 
 struct OSContext;
@@ -2789,7 +2785,6 @@ int fn_803A6AC0(const float (*a)[4], float (*b)[4])
 #pragma pop
 
 #pragma pop
-extern float __frsqrte(float);
 extern float lbl_8055EF84;
 extern double fn_803D4BE0(double x);
 extern double fn_803D46D8(double x);
@@ -4226,7 +4221,7 @@ void fn_803B5420(unsigned int unused, void* ctx)
 }
 
 extern unsigned int lbl_80558068;
-extern void* __alloca(unsigned long);
+extern void* __alloca(unsigned int);
 void fn_803B54C8(void (*handler)(void))
 {
     void* sp = __alloca(0);

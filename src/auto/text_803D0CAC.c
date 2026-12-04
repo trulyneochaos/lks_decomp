@@ -330,7 +330,7 @@ typedef struct {
     char *reg_save_area;
 } __va_list_struct;
 typedef __va_list_struct va_list[1];
-extern void *__builtin_va_info(va_list *);
+extern void __builtin_va_info(void *);
 extern unsigned char lbl_805583A0;
 extern unsigned char lbl_8055747C;
 extern char lbl_80557480[4];
@@ -1854,7 +1854,7 @@ int ISFS_Open(const char *path, int mode)
 }
 #pragma global_optimizer reset
 extern void *memcpy(void *, const void *, unsigned long);
-__declspec(noinline) int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg)
+int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg)
 {
     unsigned long length;
     char *request;
@@ -1902,7 +1902,7 @@ int fn_803E08CC(int fd)
     return fn_803E1CF0(fd);
 }
 
-__declspec(noinline) int fn_803E08D0(int fd, void *buf, int size, void (*callback)(int, void *), void *arg)
+int fn_803E08D0(int fd, void *buf, int size, void (*callback)(int, void *), void *arg)
 {
     char *request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (request == 0)
@@ -1928,7 +1928,7 @@ int fn_803E097C(int fd, void *buf, void *size, void (*callback)(int, void *), in
 }
 
 extern int fn_803E1A08(int, void*, int, void (*)(int, void*), void*);
-__declspec(noinline) int fn_803E0A40(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
+int fn_803E0A40(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
 {
     char *request;
     if (buf == 0 || ((unsigned)buf & 31))
@@ -1949,7 +1949,7 @@ int fn_803E0AE4(void *usage)
     return fn_803E1758(usage);
 }
 
-__declspec(noinline) int fn_803E0AE8(void *usage, void (*callback)(int, void *), void *arg)
+int fn_803E0AE8(void *usage, void (*callback)(int, void *), void *arg)
 {
     char *request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (request == 0)
@@ -1960,7 +1960,7 @@ __declspec(noinline) int fn_803E0AE8(void *usage, void (*callback)(int, void *),
     return fn_803E1698(usage, (int (*)(int, void *))_isfsFuncCb, request);
 }
 
-__declspec(noinline) int fn_803E0B6C(void (*callback)(int, void *), void *arg)
+int fn_803E0B6C(void (*callback)(int, void *), void *arg)
 {
     char *request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (__fsFd_80557268 < 0)
@@ -2722,7 +2722,7 @@ int fn_803E4688(const char *path)
 
 extern const char lbl_804C8A9C[];
 extern int s_libState_80558338;
-__declspec(noinline) int nandIsInitialized(void)
+int nandIsInitialized(void)
 {
     return s_libState_80558338 == 2;
 }
@@ -2957,7 +2957,7 @@ void SCInit(void)
 
 extern void fn_803E6314(void);
 #pragma push
-__declspec(noinline) int fn_803E3368(int *, void *, void *, int, int *);
+int fn_803E3368(int *, void *, void *, int, int *);
 void OpenCallbackFromReload(int result, void *block)
 {
     if (result == 0) {

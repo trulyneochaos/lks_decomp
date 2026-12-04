@@ -6,7 +6,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern char *fn_80059AB4(void);
 extern void *fn_800733DC(int size, void *list);
 extern void fn_8007347C(void *p, void *list);
-extern __declspec(noreturn) void fn_803C7660(int a, int b, int c);
+extern void fn_803C7660(int a, int b, int c);
 extern int fn_8008FBA8(void *p, void *x);
 extern int fn_802A3CF0(void *p);
 extern void dtor_8004B6C8(void *p, short flag);
@@ -17,7 +17,6 @@ extern void dtor_8004B6C8(void *p, short flag);
 extern "C" int fn_802A3B58(int arg)
 {
     char buf[0x2c];
-    char *obj;
     char *list;
     void *p;
     int result;
@@ -27,9 +26,8 @@ extern "C" int fn_802A3B58(int arg)
         *(int *)(buf + 0x24) = arg;
         *(int *)(buf + 0x28) = arg;
     }
-    obj = fn_80059AB4();
-    list = obj + 0x164c;
-    if (*(unsigned char *)(obj + 0x1680) == 0) {
+    list = fn_80059AB4() + 0x164c;
+    if (*(unsigned char *)(list + 0x34) == 0) {
         result = 0;
     } else {
         p = fn_800733DC(0x2c, list + 0x10);
