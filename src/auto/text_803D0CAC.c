@@ -1569,6 +1569,11 @@ void* fn_803DE9FC(void* p) {
     return p;
 }
 
+int fn_803DECFC(int p)
+{
+    return *(int *)(p - 0xc);
+}
+
 extern void fn_803DC850(void);
 extern void fn_803A02D0(void *);
 extern void fn_803A03AC(void *);
@@ -6890,7 +6895,7 @@ unsigned char fn_80401340(unsigned int id)
         entry[0xc] = 1;
         fn_804019CC(id);
     }
-    base[offset] = 0;
+    *base = 0;
     entry[0x10] = 0;
     *(unsigned short *)(entry + 0x16) = 0;
     *(unsigned short *)(entry + 0x14) = 0;
