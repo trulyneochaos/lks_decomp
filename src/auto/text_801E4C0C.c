@@ -18,24 +18,31 @@ struct UnkE4C0C {
     float value;
 };
 
-int fn_801E4C0C(int *self)
-{
-    int *obj = fn_80122A28(self, 2);
-    char buf[0x40];
+typedef struct {
+    void *p[4];
+} TblE4C0C;
 
+int fn_801E4C0C(UnkE4C0C *self)
+{
+    int *obj;
+    char buf[0x48];
+    float val;
+
+    obj = fn_80122A28(self, 2);
     if (obj == 0) {
         return 0;
     }
-    if (self[0] == 1) {
-        ((void (*)(void *, float))((int *)*obj)[0x24])(obj, *(float *)(self + 1));
+    if (self->count == 1) {
+        val = self->value;
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80473358[self[0]]);
+        sprintf(buf, lbl_8049D6D8, lbl_80473358[self->count]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
+        val = lbl_8055BED4;
     }
-    ((void (*)(void *, float))((int *)*obj)[0x24])(obj, lbl_8055BED4);
+    (*(void (**)(void *, float))((char *)*obj + 0x90))(obj, val);
     return 1;
 }
