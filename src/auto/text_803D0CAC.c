@@ -1565,6 +1565,41 @@ void* fn_803DE9FC(void* p) {
     return p;
 }
 
+void fn_803DEADC(heap, memory)
+char *heap;
+char *memory;
+{
+    extern void fn_803A02D0(void *);
+    extern void fn_803A03AC(void *);
+    extern void fn_803DE7E4(void *, void *);
+    char *block;
+    char *list;
+    char *range[2];
+    char *prev;
+    char *next;
+    if (memory == 0)
+        return;
+    list = heap + 0x3c;
+    block = memory - 0x10;
+    if (*(unsigned int *)(heap + 0x38) & 4)
+        fn_803A02D0(heap + 0x20);
+    range[0] = block - (*(unsigned short *)(block + 2) >> 8 & 0x7f);
+    range[1] = block + *(unsigned int *)(block + 4) + 0x10;
+    prev = *(char **)(block + 8);
+    next = *(char **)(block + 0xc);
+    if (prev)
+        *(char **)(prev + 0xc) = next;
+    else
+        *(char **)(list + 8) = next;
+    if (next)
+        *(char **)(next + 8) = prev;
+    else
+        *(char **)(list + 0xc) = prev;
+    fn_803DE7E4(list, range);
+    if (*(unsigned int *)(heap + 0x38) & 4)
+        fn_803A03AC(heap + 0x20);
+}
+
 int fn_803DECFC(int p)
 {
     return *(int *)(p - 0xc);
@@ -2893,7 +2928,7 @@ void SCInit(void)
 
 extern void fn_803E6314(void);
 #pragma push
-#pragma auto_inline off
+__declspec(noinline) int fn_803E3368(int *, void *, void *, int, int *);
 void OpenCallbackFromReload(int result, void *block)
 {
     if (result == 0) {
@@ -3889,7 +3924,7 @@ void fn_803EBB50(void* p, int a, unsigned char b)
 }
 #pragma dont_inline reset
 #pragma pop
-extern void* fn_803E8690();
+void* fn_803E8690();
 extern void* fn_803E8408(int n);
 extern void fn_803CE4F0(void*, const void*, int);
 #pragma dont_inline on
@@ -4178,9 +4213,8 @@ int fn_803ED27C(unsigned char* a, int b, const void* c, int d)
     j = 0x17;
     do {
         if ((unsigned)d == ((unsigned*)lbl_80495518)[i]) break;
-        j--;
         i++;
-    } while (j != 0);
+    } while (--j != 0);
     buf[0xfe] = i;
     cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     if (cb) cb(4, buf);
