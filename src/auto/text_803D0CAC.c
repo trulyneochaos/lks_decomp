@@ -6380,14 +6380,9 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
 #pragma schedule off
 int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
 {
-    unsigned short length;
-    int highA;
-    unsigned short offset;
-    int highB;
-    unsigned char command;
-    int highC;
-    unsigned char group, size;
-    int highD, highE;
+    int highE, highD, highC, highB, highA;
+    unsigned char size, group, command;
+    unsigned short offset, length;
 
     if (p == 0) {
         p = fn_803E85A8(2);
@@ -7207,19 +7202,20 @@ int fn_80404298(int arg, int value, int flag)
 
     if (flag == 0) {
         *(unsigned short *)(lbl_80547D20 + 0x7ba) = value;
-    } else {
-        p = fn_804091C8(0, (void *)arg);
-        if (p == 0) {
-            if (lbl_80547D20[0] >= 2)
-                ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
-            return 0;
-        }
-        entry = *(unsigned char **)((char *)p + 0x10);
-        if (entry == 0 || entry[0] == 0 || *(int *)(entry + 4) != 4)
-            return 0;
-        *(unsigned short *)(entry + 0x58) = value;
+        return 1;
     }
-    return 1;
+    p = fn_804091C8(0, (void *)arg);
+    if (p == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
+        return 0;
+    }
+    entry = *(unsigned char **)((char *)p + 0x10);
+    if (entry != 0 && entry[0] != 0 && *(int *)(entry + 4) == 4) {
+        *(unsigned short *)(entry + 0x58) = value;
+        return 1;
+    }
+    return 0;
 }
 
 unsigned char fn_80404460(unsigned int v) {
@@ -8457,14 +8453,14 @@ void fn_8040FE08(unsigned char *self, int packet)
     }
 }
 
-int fn_804101E4(int a, int b, int c)
+int fn_804101E4(int a, int b, int (*c)(int, int))
 {
-    unsigned char *v = (unsigned char *)fn_80413490(a, b, c);
+    unsigned char *v = (unsigned char *)fn_80413490(a, b, (int)c);
     if (v == 0)
         return 0;
     v[0x474] = 0;
     *(int *)(v + 0x410) = b;
-    *(int *)(v + 0x414) = c;
+    *(int *)(v + 0x414) = (int)c;
     return 1;
 }
 
