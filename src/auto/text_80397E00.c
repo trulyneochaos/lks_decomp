@@ -126,6 +126,7 @@ extern int* lbl_805581C0;
 extern char lbl_804C7010[];
 extern void (*lbl_804C7010_p)(void);
 extern void (*lbl_804FA560_p)(void);
+extern void (*lbl_804FB320_p)(void);
 typedef struct { unsigned int hi : 26; unsigned int lo : 6; } GXBF6;
 typedef struct {
     unsigned int w0a : 20;
@@ -2835,6 +2836,7 @@ int fn_803A8D0C(unsigned int msg)
     }
     count = lbl_80557E98 + 1;
     lbl_80557E98 = count;
+    count = lbl_80557E98;
     if (count == 2) {
         if (uMsg == lbl_80557EF8) {
             lbl_80557EF8 = uMsg;
