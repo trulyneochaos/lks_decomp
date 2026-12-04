@@ -31,16 +31,14 @@ typedef struct {
     ct_t *ct;
 } glob_t;
 
-#pragma global_optimizer off
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
+  char *new_var;
   char *q;
-  char *r;
   fmt_t lf;
   int c;
   int found;
   int length_found;
-
   lf.left = 1;
   lf.width_set = found * 0;
   lf.prec_set = 0;
@@ -49,8 +47,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   lf.width = 0;
   lf.prec = 0;
   q = p;
-  r = q;
-  if ((c = *++q) == '%')
+  if ((c = *(++q)) == '%')
   {
     lf.len = c;
     *f = lf;
@@ -95,7 +92,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 
     if (found)
     {
-      c = *++q;
+      c = *(++q);
     }
     else
     {
@@ -111,14 +108,14 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
       lf.left = 0;
       lf.width = -lf.width;
     }
-    c = *++q;
+    c = *(++q);
   }
   else
   {
     while (((c < 0) || (c >= 0x100)) ? (0) : (((glob_t *) lbl_804C82E8)->ct->ctype[c] & 8))
     {
       lf.width = ((lf.width * 10) + c) - '0';
-      c = *++q;
+      c = *(++q);
     }
 
   }
@@ -131,23 +128,23 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   if (c == '.')
   {
     lf.prec_set = 1;
-    c = *++q;
+    c = *(++q);
     if (c == '*')
     {
       lf.prec = *((int *) __va_arg(arg, 1));
-      r = ++q;
+      new_var = ++q;
       if (lf.prec < 0)
       {
         lf.prec_set = 0;
       }
-      c = *r;
+      c = *new_var;
     }
     else
     {
       while (((c < 0) || (c >= 0x100)) ? (0) : (((glob_t *) lbl_804C82E8)->ct->ctype[c] & 8))
       {
         lf.prec = ((lf.prec * 10) + c) - '0';
-        c = *++q;
+        c = *(++q);
       }
 
     }
@@ -159,7 +156,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
       lf.pad1 = 2;
       if (q[1] == 'h')
     {
-      c = *++q;
+      c = *(++q);
       lf.pad1 = 1;
     }
       break;
@@ -169,7 +166,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
       if (q[1] == 'l')
     {
       lf.pad1 = 4;
-      c = *++q;
+      c = *(++q);
     }
       break;
 
@@ -197,7 +194,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 
   if (length_found)
   {
-    c = *++q;
+    c = *(++q);
   }
   lf.len = c;
   switch (c)
@@ -325,3 +322,4 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   *f = lf;
   return q + 1;
 }
+#pragma global_optimizer reset
