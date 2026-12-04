@@ -560,7 +560,6 @@ unsigned int PPCMfl2cr(void)
 {
     return rdL2CR();
 }
-
 void PPCMtl2cr(unsigned int value)
 {
     wrL2CR(value);
@@ -664,7 +663,6 @@ void PPCDisableSpeculation(void)
 
 void PPCSetFpNonIEEEMode(void)
 {
-    (void)(0.0f / 0.0f);
 }
 
 struct OSContext;
@@ -1011,7 +1009,7 @@ unsigned int fn_8039A820(void)
 }
 
 void* OSGetStackPointer(void) {
-    return (void*)0;
+    return &((void**)0)[0] == 0 ? (void*)0 : (void*)1;
 }
 
 void* memset(void* dst, int val, unsigned long n);
@@ -1795,10 +1793,10 @@ void fn_803A3254(long long ticks)
 
 unsigned long __mftb(void);
 #pragma push
-#pragma inline on
+#pragma optimize_for_size on
 unsigned int OSGetTick(void)
 {
-    return __mftb();
+    return (unsigned int)__mftb();
 }
 #pragma pop
 long long fn_803A338C(long long time)
