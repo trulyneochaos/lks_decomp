@@ -16,12 +16,12 @@ struct VHolder {
 };
 #pragma cplusplus reset
 void *fn_8007C188(void *);
-void fn_800FBB5C(int *p)
+#pragma cplusplus on
+extern "C" void fn_800FBB5C(VHolder *p)
 {
-  int *v = *(int **)(p + 1);
-  ((void (*)(int *))v[7])(p + 1);
+    p->sub.v5();
 }
-
+#pragma cplusplus reset
 void *fn_800FBB6C(char *p)
 {
     return fn_8007C188(p + 4);
