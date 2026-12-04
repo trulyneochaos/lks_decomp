@@ -5,6 +5,10 @@ typedef struct Pair {
     int b;
 } Pair;
 
+typedef struct Triple {
+    Pair p[3];
+} Triple;
+
 void fn_802E86C4(void *dst, char *src, void *a)
 {
     Pair *d = (Pair *)dst;
