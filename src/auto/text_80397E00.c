@@ -1255,7 +1255,7 @@ void fn_8039EF5C(const char *str, unsigned int *width)
             lbl_805570B0 = enc;
             break;
         }
-        lbl_80557D90 = fn_8039E468;
+        lbl_80557D90 = (void (*)(void))fn_8039E468;
     }
     ((void (*)(unsigned short, const char *, unsigned char **, unsigned int *))lbl_80557D90)(enc, str, &font, &index);
     if (width)
@@ -1913,6 +1913,41 @@ void fn_803A0A6C(void* self)
     }
     OSDisableScheduler();
     __OSShutdownDevices(1);
+    if (__OSInNandBoot || __OSInReboot) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic(lbl_804B3A80, 0x3d3, lbl_804B3A8C);
+}
+
+extern unsigned int __DVDGetCoverStatus(void);
+extern int __OSGetRTCFlags(unsigned int*);
+int __OSReadStateFlags(void*);
+int __DVDPrepareReset(void);
+void __OSClearRTCFlags(void);
+int __OSWriteStateFlags(void*);
+void __OSLaunchMenu(void);
+void __VISetRGBModeImm(void);
+int fn_803A08E4(unsigned int);
+void __OSReturnToMenu(unsigned char menuMode)
+{
+    unsigned char state[32];
+
+    __OSStopPlayRecord();
+    __OSUnRegisterStateEvent();
+    __DVDPrepareReset();
+    __OSReadStateFlags(state);
+    state[6] = fn_803A08E4(state[6]);
+    state[5] = 3;
+    state[7] = menuMode;
+    __OSClearRTCFlags();
+    __OSWriteStateFlags(state);
+    OSDisableScheduler();
+    __OSShutdownDevices(5);
+    OSEnableScheduler();
+    __OSLaunchMenu();
+    OSDisableScheduler();
+    __VISetRGBModeImm();
     if (__OSInNandBoot || __OSInReboot) {
         __OSInitSTM();
     }
@@ -3331,10 +3366,8 @@ void fn_803ACDC8(void);
 int fn_803ACCEC(DVDCommandBlock* cmd)
 {
     int enabled;
-    int result;
 
-    result = fn_803AC988(cmd, (void (*)(int, DVDCommandBlock*))fn_803ACDC8);
-    if (result == 0) {
+    if (!fn_803AC988(cmd, (void (*)(int, DVDCommandBlock*))fn_803ACDC8)) {
         return -1;
     }
     while (1) {
