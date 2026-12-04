@@ -83,6 +83,17 @@ extern unsigned int lbl_80557F9C;
 extern unsigned char lbl_804F7078[];
 extern unsigned char lbl_804F70F0[];
 
+static inline unsigned int GXFlushW(unsigned int v)
+{
+    lbl_80557F9C = lbl_80557F9C;
+    return v;
+}
+
+static inline void GXSetW(unsigned int v)
+{
+    lbl_80557F98 = lbl_80557F98 | v;
+}
+
 typedef struct {
     int count;
     int unk4;
