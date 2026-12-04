@@ -25,7 +25,8 @@ extern unsigned long long __div2u(unsigned long long, unsigned long long);
 #pragma global_optimizer off
 char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
 {
-    unsigned long long unsigned_num, base;
+    unsigned long long unsigned_num;
+    unsigned int base;
     char *p;
     int n, digits;
     int minus = 0;
@@ -78,8 +79,7 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        ++digits;
-        *--p = '0';
+        *--p = (++digits, '0');
     }
 
     if (fmt.left == 2) {
