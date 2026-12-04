@@ -74,6 +74,7 @@ unsigned int __cntlzw(unsigned int);
 extern int lbl_80558224;
 
 typedef struct { unsigned int pad : 26; unsigned int f1 : 3; unsigned int f2 : 3; } GX2F58;
+typedef struct { unsigned int lo : 3; unsigned int hi : 3; unsigned int pad : 26; } GX2F58R;
 
 typedef struct {
     int count;
@@ -2202,11 +2203,12 @@ int fn_803A5BCC(int param_1)
     v2 = *(unsigned int *)(param_1 + 8);
     v1 = *(unsigned int *)(param_1 + 4);
     if (fn_80450550(v1, v2, 0, &a) == 0 && a == 1) {
-        sprintf(buf, lbl_804BFEC0, (int)v1, (int)v2);
-        if (fn_803E5448(buf, &b, &c) == 0 && c > 2) {
-            return 1;
+        sprintf(buf, lbl_804BFEC0, v1, v2);
+        if (fn_803E5448(buf, &b, &c) == 0) {
+            if (c > 2) {
+                return 1;
+            }
         }
-        return 0;
     }
     return 0;
 }
@@ -2545,13 +2547,15 @@ void fn_803A95A8(unsigned int intType)
 {
     int level;
     unsigned int i;
+    DVDCommandInfo* cmd;
 
     level = OSDisableInterrupts();
     i = lbl_80557E80;
     if (i == 0) {
-        ((DVDErrorInfo*)__ErrorInfo)->lastCommand[4].intType = intType;
+        *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        ((DVDErrorInfo*)__ErrorInfo)->lastCommand[i - 1].intType = intType;
+        cmd = (DVDCommandInfo*)__ErrorInfo;
+        cmd[i - 1].intType = intType;
     }
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
@@ -5222,38 +5226,33 @@ void fn_803C2C98(int a, unsigned int p2, unsigned int p3, unsigned int p4, unsig
 #pragma global_optimizer off
 void fn_803C2F58(int id, unsigned int a, unsigned int b)
 {
-    char* gx;
-    unsigned int w;
-    if ((int)b == 0xff) {
+    GX2F58* r;
+    if (b == 0xff) {
         b = 0;
     }
-    if ((int)a == 0xff) {
+    if (a == 0xff) {
         a = 0;
     }
     switch (id) {
     case 0:
-        gx = (char*)__GXData;
-        w = *(unsigned int*)(gx + 0x170);
-        w = (w & 0xffffffc0) | ((b & 7) << 3) | (a & 7);
-        *(unsigned int*)(gx + 0x170) = w;
+        r = (GX2F58*)((char*)__GXData + 0x170);
+        r->f1 = b;
+        r->f2 = a;
         break;
     case 1:
-        gx = (char*)__GXData;
-        w = *(unsigned int*)(gx + 0x170);
-        w = (w & 0xfffff03f) | ((b & 7) << 9) | ((a & 7) << 6);
-        *(unsigned int*)(gx + 0x170) = w;
+        r = (GX2F58*)((char*)__GXData + 0x170);
+        r->f1 = b;
+        r->f2 = a;
         break;
     case 2:
-        gx = (char*)__GXData;
-        w = *(unsigned int*)(gx + 0x170);
-        w = (w & 0xfffc0fff) | ((b & 7) << 15) | ((a & 7) << 12);
-        *(unsigned int*)(gx + 0x170) = w;
+        r = (GX2F58*)((char*)__GXData + 0x170);
+        r->f1 = b;
+        r->f2 = a;
         break;
     case 3:
-        gx = (char*)__GXData;
-        w = *(unsigned int*)(gx + 0x170);
-        w = (w & 0xff03ffff) | ((b & 7) << 21) | ((a & 7) << 18);
-        *(unsigned int*)(gx + 0x170) = w;
+        r = (GX2F58*)((char*)__GXData + 0x170);
+        r->f1 = b;
+        r->f2 = a;
         break;
     }
     *(volatile unsigned char*)0xCC008000 = 0x61;
