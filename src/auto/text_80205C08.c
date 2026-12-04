@@ -8,8 +8,47 @@ typedef struct {
 extern void OSReport(const char *fmt, ...);
 extern int sprintf(char *str, const char *fmt, ...);
 extern void *fn_80122A28(int);
-extern void fn_80116BC8(void *obj, int value);
+extern void fn_80116BC8(void *obj, char value);
 extern void *lbl_805575D8;
 extern void (*lbl_805575DC)(const char *);
 extern const char *lbl_80555040;
 extern const char **lbl_80473A48;
+
+int fn_80205C08(Obj *arg)
+{
+    char buf[0x48];
+    const char *names[4];
+    int result;
+    void (*cb)(const char *);
+    const char **tbl;
+    int i;
+    char *obj;
+    char t;
+
+    obj = (char *)fn_80122A28(2);
+    if (obj == 0) {
+        return 0;
+    }
+    obj -= 0xc;
+    if (obj == 0) {
+        return 0;
+    }
+    if (arg->unk0 == 0) {
+        t = arg->unk4;
+    } else {
+        tbl = lbl_80473A48;
+        for (i = 0; i < 4; i++) {
+            names[i] = tbl[i];
+        }
+        sprintf(buf, "Illegal substitution from '%s' to '%s'", names[arg->unk0]);
+        cb = lbl_805575D8;
+        if (cb != 0) {
+            cb(buf);
+        }
+        OSReport("tfsVMStack:%s\n", buf);
+        OSReport(lbl_80555040);
+        t = 0;
+    }
+    fn_80116BC8(obj, t);
+    return 1;
+}
