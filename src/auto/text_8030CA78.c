@@ -103,8 +103,6 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     *(volatile double*)&m->m[1][0] = a;
 }
 #pragma ppc_ps reset
-static inline float ca78mul(float a, float b) { return a * b; }
-static inline float ca78neg(float a) { return -a; }
 static inline void ca78st(float* d, float a, float b) { d[0] = a; d[1] = b; }
 
 typedef float PS8_8030CA78 __attribute__((vector_size(8)));
