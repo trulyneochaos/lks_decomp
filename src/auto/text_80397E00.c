@@ -1739,6 +1739,7 @@ void __OSHotReset(void);
 void OSPanic(const char*, int, const char*, ...);
 extern char lbl_804B3A80[];
 extern char lbl_804B3A8C[];
+extern int lbl_80557DC0;
 void fn_803A0A6C(void* self)
 {
     unsigned char state = fn_8039943C();
@@ -1754,7 +1755,7 @@ void fn_803A0A6C(void* self)
         OSDisableScheduler();
         __OSShutdownDevices(4);
         OSEnableScheduler();
-        fn_803A059C((unsigned int)self, 0);
+        fn_803A059C((unsigned int)self, lbl_80557DC0);
     }
     OSDisableScheduler();
     __OSShutdownDevices(1);
@@ -2544,18 +2545,14 @@ void fn_803A95A8(unsigned int intType)
 {
     int level;
     unsigned int i;
-    unsigned int* p;
 
     level = OSDisableInterrupts();
     i = lbl_80557E80;
-    if (i != 0) {
-        p = (unsigned int*)__ErrorInfo;
-        *(unsigned int*)((char*)p + i * 0x14 + 0x14) = intType;
+    if (i == 0) {
+        ((DVDErrorInfo*)__ErrorInfo)->lastCommand[4].intType = intType;
     } else {
-        p = (unsigned int*)__ErrorInfo;
-        *(unsigned int*)((char*)p + 0x78) = intType;
+        ((DVDErrorInfo*)__ErrorInfo)->lastCommand[i - 1].intType = intType;
     }
-    lbl_80557E80 = i;
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
         fn_803ADC68(0x1234568, fn_803A8CD0);
@@ -4857,8 +4854,6 @@ void fn_803C1708(int self, float a, float b)
     } else {
         if (b <= lbl_8055F058 || b >= lbl_8055F070) {
             mode = 0;
-        } else if (b >= lbl_8055F070) {
-            mode = 3;
         } else {
             mode = 2;
         }
