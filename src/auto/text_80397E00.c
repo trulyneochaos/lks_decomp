@@ -2705,6 +2705,32 @@ void fn_803A6E90(float (*m)[4], float x, float y, float z)
     m[2][0] = zero; m[2][1] = zero; m[2][2] = z;    m[2][3] = zero;
 }
 
+extern float lbl_8055EF48;
+extern float lbl_8055EF54;
+extern float lbl_8055EF58;
+extern double fn_803D4CB8(double x);
+void fn_803A71CC(float *m, float a, float b, float c, float d, float e, float f)
+{
+    float t = (float)fn_803D4CB8((double)(lbl_8055EF58 * (lbl_8055EF48 * a)));
+    float inv = lbl_8055EF40 / t;
+    float zero = lbl_8055EF44;
+    float w = lbl_8055EF54;
+    float s = inv / b;
+
+    m[6] = -e;
+    m[10] = w;
+    m[1] = zero;
+    m[2] = -d;
+    m[3] = zero;
+    m[4] = zero;
+    m[7] = zero;
+    m[8] = zero;
+    m[9] = zero;
+    m[11] = zero;
+    m[0] = c * s;
+    m[5] = inv * f;
+}
+
 extern float lbl_8055EF60;
 extern float lbl_8055EF68;
 extern float lbl_8055EF6C;
@@ -2860,7 +2886,7 @@ extern unsigned int lbl_80557E98;
 void fn_803AAC4C(void);
 
 extern void fn_803ACCEC(void);
-int fn_803A82A4(void)
+int fn_803A82A4(void *self)
 {
     fn_803ACCEC();
     return 1;
@@ -4628,7 +4654,8 @@ void fn_803B8910(char *param_1, unsigned int *param_2)
     *(unsigned int *)(param_1 + 0x9e) = param_2[2];
     *(unsigned int *)(param_1 + 0xa2) = param_2[3];
     uVar1 = *(unsigned short *)((char *)param_2 + 2);
-    if (uVar1 == 10) {
+    switch (uVar1) {
+    case 10:
         *(unsigned int *)(param_1 + 0xa6) = 0;
         *(unsigned int *)(param_1 + 0xaa) = 0;
         *(unsigned int *)(param_1 + 0xae) = 0;
@@ -4639,7 +4666,8 @@ void fn_803B8910(char *param_1, unsigned int *param_2)
         *(unsigned int *)(param_1 + 0xc2) = 0;
         *(unsigned int *)(param_1 + 0xc6) = 0x8000000;
         *(unsigned int *)(param_1 + 0xca) = 0;
-    } else if (uVar1 == 0x19) {
+        break;
+    case 0x19:
         *(unsigned int *)(param_1 + 0xa6) = 0;
         *(unsigned int *)(param_1 + 0xaa) = 0;
         *(unsigned int *)(param_1 + 0xae) = 0;
@@ -4650,6 +4678,7 @@ void fn_803B8910(char *param_1, unsigned int *param_2)
         *(unsigned int *)(param_1 + 0xc2) = 0;
         *(unsigned int *)(param_1 + 0xc6) = 0x1000000;
         *(unsigned int *)(param_1 + 0xca) = 0;
+        break;
     }
     *(unsigned int *)(param_1 + 0x1c) = (*(unsigned int *)(param_1 + 0x1c) & 0xFFFF87FF) | 0x8400;
     OSRestoreInterrupts(level);
