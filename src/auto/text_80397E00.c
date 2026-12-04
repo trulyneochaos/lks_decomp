@@ -85,7 +85,7 @@ extern unsigned int lbl_80557F9C;
 extern unsigned char lbl_804F7078[];
 extern unsigned char lbl_804F70F0[];
 
-static inline unsigned int GXFlushW(unsigned int v)
+static inline __attribute__((always_inline)) unsigned int GXFlushW(unsigned int v)
 {
     lbl_80557F9C = lbl_80557F9C;
     return v;
