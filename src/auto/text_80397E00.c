@@ -1292,6 +1292,35 @@ void fn_8039F7B0(unsigned int *queue, unsigned int *messages, unsigned int capac
     queue[6] = 0;
     queue[7] = 0;
 }
+
+int fn_8039F810(int *queue, int msg, unsigned int block)
+{
+    int enabled;
+    int count;
+    int head;
+    int *buf;
+
+    enabled = OSDisableInterrupts();
+    while ((block & 1) == 0) {
+        OSSleepThread(queue);
+        if ((block & 1) != 0) {
+            break;
+        }
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    head = queue[7];
+    count = queue[5];
+    if (count > head) {
+        buf = (int *)queue[4];
+        buf[(queue[6] + head) % count] = msg;
+        queue[7] = queue[7] + 1;
+        fn_803A3084(queue + 2);
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
 unsigned int fn_8039FA84(void)
@@ -2285,6 +2314,7 @@ typedef struct DVDErrorInfo {
 } DVDErrorInfo;
 
 extern DVDErrorInfo lbl_80557F00;
+extern DVDErrorInfo lbl_80557F00;
 extern void fn_803B0490(int);
 extern void fn_803AFCDC(int, void (*)(void));
 void fn_803AAD14(void);
@@ -2409,6 +2439,24 @@ void fn_803AA854(void)
     MotorState_80557EF0 = 0;
     fn_803AF82C(1);
     fn_803AF838(fn_803AAB68);
+}
+
+void fn_803AAC4C(void)
+{
+    int level;
+
+    fn_803B0490(0);
+    level = OSDisableInterrupts();
+    if (lbl_80557E80 >= 5) {
+        lbl_80557E80 = 0;
+    }
+    lbl_80557F00.lastCommand[lbl_80557E80].command = 0x25;
+    lbl_80557F00.lastCommand[lbl_80557E80].offset = 0;
+    lbl_80557F00.lastCommand[lbl_80557E80].length = 0;
+    lbl_80557F00.lastCommand[lbl_80557E80].tick = OSGetTick();
+    lbl_80557E80++;
+    OSRestoreInterrupts(level);
+    fn_803AFCDC(0x20000, fn_803AAD14);
 }
 
 void fn_803AD008(void) {
