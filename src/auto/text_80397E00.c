@@ -2324,7 +2324,7 @@ int fn_803A3D54(int param_1, int param_2, unsigned param_3)
     }
     *(volatile int *)&StmVdInUse_80557DFC = 1;
     OSRestoreInterrupts(0);
-    *(unsigned int *)lbl_804F1B80 = param_1 << 7 | param_3 | param_2 << 3;
+    *(unsigned int *)lbl_804F1B80 = param_1 << 7 | param_2 << 3 | param_3;
     *(unsigned int *)(lbl_804F1B80 + 0x4) = 0;
     *(unsigned int *)(lbl_804F1B80 + 0x8) = 0;
     *(unsigned int *)(lbl_804F1B80 + 0xc) = 0;
@@ -2334,7 +2334,7 @@ int fn_803A3D54(int param_1, int param_2, unsigned param_3)
     *(unsigned int *)(lbl_804F1B80 + 0x1c) = 0;
     r = IOS_IoctlAsync(StmImDesc_80557DF0, 0x5001, lbl_804F1B80, 0x20, lbl_804F1BA0, 0x20, (void *)fn_803A3EC4, 0);
     if (r == 0)
-        return 1;
+        r = 1;
     return r;
 }
 
