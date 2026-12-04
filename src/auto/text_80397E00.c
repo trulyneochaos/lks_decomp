@@ -1068,8 +1068,7 @@ unsigned int fn_8039A820(void)
 }
 
 void* OSGetStackPointer(void) {
-    void* sp;
-    return *(void**)&sp == (void*)0 ? (void*)0 : (void*)0;
+    return (void*)0;
 }
 
 void* memset(void* dst, int val, unsigned long n);
@@ -2750,6 +2749,12 @@ void __DVDFSInit(void)
     MaxEntryNum_80557E70 = *(unsigned int*)((char*)FstStart_80557E78 + 8);
     FstStringStart_80557E74 = (char*)FstStart_80557E78 + MaxEntryNum_80557E70 * 0xc;
 }
+
+extern unsigned int lbl_80557EF8;
+extern unsigned int lbl_80557F10;
+extern unsigned int lbl_80557F14;
+extern unsigned int lbl_80557E98;
+void fn_803AAC4C(void);
 
 extern void fn_803ACCEC(void);
 int fn_803A82A4(void)
