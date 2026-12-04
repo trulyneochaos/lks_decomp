@@ -19,14 +19,13 @@ extern unsigned long long __mod2u(unsigned long long, unsigned long long);
 extern unsigned long long __div2u(unsigned long long, unsigned long long);
 
 #pragma use_lmw_stmw on
-#pragma scheduling on
+#pragma scheduling off
 #pragma jump_table on
 
 #pragma global_optimizer off
 char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
 {
-    unsigned long long unsigned_num;
-    unsigned int base;
+    unsigned long long unsigned_num, base;
     char *p;
     int n, digits;
     int minus = 0;
@@ -53,14 +52,14 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
         }
         break;
     case 'o':
-        base = (fmt.sign = only_minus) + 8;
+        base = (fmt.sign = 0) + 8;
         break;
     case 'u':
-        base = (fmt.sign = only_minus) + 10;
+        base = (fmt.sign = 0) + 10;
         break;
     case 'x':
     case 'X':
-        base = (fmt.sign = only_minus) + 16;
+        base = (fmt.sign = 0) + 16;
         break;
     }
 
@@ -79,7 +78,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        *--p = (++digits, '0');
+        *--p = '0';
+        digits += 1;
     }
 
     if (fmt.left == 2) {
