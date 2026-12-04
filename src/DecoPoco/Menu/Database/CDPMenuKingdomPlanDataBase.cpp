@@ -32,7 +32,7 @@ extern const char lbl_80485858[];
 extern const char lbl_804AD084[];
 extern const char lbl_804AD0A4[];
 extern const char lbl_804AD038[];
-extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo*, char*, int);
+extern "C" int SetPackFile__9CPackInfoFPc(CPackInfo*, char*, int);
 
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
