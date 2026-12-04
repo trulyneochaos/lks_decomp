@@ -3049,6 +3049,39 @@ int fn_803E70D0(void* dst, unsigned int id)
     return copied;
 }
 
+int fn_803E7278(void* dst, unsigned int id)
+{
+    struct {
+        unsigned char pad[8];
+        unsigned char type;
+        unsigned char reserved[7];
+        unsigned long length;
+        unsigned char reserved2[4];
+        void* data;
+    } item;
+    int level;
+    int copied = 0;
+    unsigned char* buf;
+    unsigned int table;
+    unsigned short offset;
+    int found;
+
+    level = OSDisableInterrupts();
+    buf = ConfBuf_805103A0;
+    if (id < lbl_80558354 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
+        (offset = (-id)[(unsigned short*)(buf + table)]) != 0) {
+        found = fn_803E6814(buf + *(unsigned short*)(buf + offset), &item);
+    } else {
+        found = 0;
+    }
+    if (found && item.type == 0xA0) {
+        memcpy(dst, item.data, item.length);
+        copied = 1;
+    }
+    OSRestoreInterrupts(level);
+    return copied;
+}
+
 int fn_803E734C(int c, int x)
 {
     unsigned char buf[8];
@@ -5366,6 +5399,33 @@ int fn_803F4DBC(unsigned int mode, int arg, int flags, void (*callback)(void*))
         result = 3;
     }
     return result;
+}
+
+extern char lbl_804CA320[];
+extern const char *lbl_80557444[];
+extern const char *lbl_8055743C[];
+extern void fn_803EAFAC(const char *);
+extern int fn_803FF79C(unsigned char *, unsigned char);
+void fn_803F4E8C(void *pv, int flag)
+{
+    unsigned char buf[24];
+    unsigned char *p = pv;
+    int useDefault;
+    unsigned char ok;
+
+    if (*(int *)(lbl_80544C58 + 0x570) != 0) {
+        return;
+    }
+    useDefault = p == 0;
+    if (useDefault) {
+        p = buf;
+    }
+    if (*(unsigned char *)(lbl_80544C58 + 0x27c0) >= 4) {
+        ((void (*)(int, char *, const char *))fn_803EAFAC)(0xd0003, lbl_804CA320,
+                    useDefault ? lbl_8055743C[0] : lbl_80557444[0]);
+    }
+    *(int *)(lbl_80544C58 + 0x570) = flag;
+    fn_803FF79C(p, useDefault);
 }
 
 void fn_803F4F5C(unsigned char* p)
