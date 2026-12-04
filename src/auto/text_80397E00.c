@@ -127,6 +127,24 @@ extern char lbl_804C7010[];
 extern void (*lbl_804C7010_p)(void);
 extern void (*lbl_804FA560_p)(void);
 extern void (*lbl_804FB320_p)(void);
+typedef struct {
+    char pad0[4];
+    int f4;
+    char pad8[4];
+    int fc;
+    int f10;
+    int f14;
+    char *f18;
+    int f1c;
+    int f20;
+    unsigned short f24;
+    unsigned short f26;
+    void (*f28)(void);
+    void (*f2c)(void);
+    void (*f30)(void);
+    void (*f34)(void);
+} Ctx;
+extern Ctx lbl_804FB280_s;
 typedef struct { unsigned int hi : 26; unsigned int lo : 6; } GXBF6;
 typedef struct {
     unsigned int w0a : 20;
