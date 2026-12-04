@@ -12,9 +12,17 @@ struct VCallObj {
     virtual void v6();
     virtual void v7();
     virtual void v8() = 0;
+    virtual void v9();
 };
 #pragma cplusplus reset
 void fn_8009AAEC(void *);
+#pragma cplusplus on
+extern "C" void fn_8009AE7C(VCallObj *p)
+{
+    p->v8();
+}
+#pragma cplusplus reset
+
 void fn_8009AE8C(char *p)
 {
     fn_8009AAEC(p + 4);
