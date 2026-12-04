@@ -2598,25 +2598,26 @@ extern double fn_803D4CB8(double);
 void fn_803A743C(float *m, float a, float b, float c)
 {
     float t;
+    float inv;
     float s;
-    float u;
     t = (float)fn_803D4CB8((double)(lbl_8055EF74 * (lbl_8055EF70 * a)));
-    u = lbl_8055EF60 / (c - b);
-    m[0] = lbl_8055EF60 / t / a;
-    m[5] = lbl_8055EF60 / (c - b) * (c * b) / t;
-    m[10] = lbl_8055EF60 / (c - b) * (-(c * b)) / t;
+    inv = lbl_8055EF60 / t;
+    m[0] = inv / a;
     m[14] = lbl_8055EF6C;
     m[1] = lbl_8055EF68;
     m[2] = lbl_8055EF68;
     m[3] = lbl_8055EF68;
     m[4] = lbl_8055EF68;
+    s = lbl_8055EF60 / (c - b);
     m[6] = lbl_8055EF68;
     m[7] = lbl_8055EF68;
     m[8] = lbl_8055EF68;
     m[9] = lbl_8055EF68;
+    m[5] = inv * (c * b) * s;
     m[12] = lbl_8055EF68;
     m[13] = lbl_8055EF68;
     m[15] = lbl_8055EF68;
+    m[10] = inv * (-(c * b)) * s;
 }
 
 void fn_803A75E4(Vec3 *v, Vec3 *out)
@@ -3036,7 +3037,6 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
         }
         if (command == 1) {
             lbl_80557EA0 = 1;
-            break;
         }
         if (cb != 0) {
             cb(0, cmd);
