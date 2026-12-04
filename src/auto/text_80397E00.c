@@ -710,6 +710,11 @@ unsigned int PPCMfhid2(void)
 
 extern void __mtspr(int, unsigned int);
 
+static inline void wrL2CR_named(register unsigned int v)
+{
+    wrL2CR(v);
+}
+
 static inline void wrHID2(register unsigned int v)
 {
     wrL2CR(v);
@@ -2260,6 +2265,42 @@ void OSSleepThread(void *queue)
     OSRestoreInterrupts(enabled);
 }
 
+void fn_803A3084(void* queue)
+{
+    int enabled = OSDisableInterrupts();
+    void* thread;
+    OSThreadQueue* q = (OSThreadQueue*)queue;
+    void* tail;
+    OSThreadQueue* target;
+
+    while ((thread = q->head) != 0) {
+        tail = *(void**)((char*)thread + 0x2e0);
+        if (tail == 0)
+            q->tail = 0;
+        else
+            *(void**)((char*)tail + 0x2e4) = 0;
+        q->head = tail;
+        *(unsigned short*)((char*)thread + 0x2c8) = 1;
+        if (*(int*)((char*)thread + 0x2cc) > 0)
+            continue;
+        target = &lbl_804F1410[*(int*)((char*)thread + 0x2d0)];
+        *(OSThreadQueue**)((char*)thread + 0x2dc) = target;
+        tail = target->head;
+        if (tail == 0)
+            target->head = thread;
+        else
+            *(void**)((char*)tail + 0x2e0) = thread;
+        *(void**)((char*)thread + 0x2e4) = tail;
+        *(void**)((char*)thread + 0x2e0) = 0;
+        target->tail = thread;
+        RunQueueBits_80557DD8 |= 1 << (31 - *(int*)((char*)thread + 0x2d0));
+        RunQueueHint_80557DD4 = 1;
+    }
+    if (RunQueueHint_80557DD4 != 0)
+        SelectThread(0);
+    OSRestoreInterrupts(enabled);
+}
+
 void* fn_803A3178(void* param_1, void* param_2, void* param_3, void* param_4)
 {
     extern char lbl_804F17D8[0x300];
@@ -2569,15 +2610,15 @@ int NWC24SuspendScheduler(void)
         return rt;
     rt = fn_803E1F10(fd, 1, 0, 0, lbl_804F1E00, 0x20);
     if (rt < 0)
-        rt = -0x2a;
-    else
-        rt = 0;
-    if (rt < 0)
-        return rt;
+        return -0x2a;
     rt = *lbl_804F1E00;
     closeRt = fn_803E1758((void *)fd);
     if (closeRt < 0)
-        rt = closeRt;
+        closeRt = -0x2a;
+    if (closeRt >= 0)
+        closeRt = 0;
+    if (closeRt < 0)
+        return closeRt;
     return rt;
 }
 
@@ -3835,21 +3876,23 @@ int fn_803E3560(char*, char*, int, void*, char*);
 void fn_803AD880(unsigned int addr)
 {
     char *base;
-    int *flag;
+    char *file;
+    char *block;
 
-    base = lbl_804F6BE0;
+    file = lbl_804F6BE0;
+    base = file;
+    block = base + 0x160;
     if (addr == 0x80) {
-        if (fn_803E3368(base + 0, base + 0x1e0, 0x80, fn_803AD6F8, base + 0x8c) != 0) {
-            flag = (int*)(base + 0x160);
-            *flag = 1;
-            if (fn_803E3448(base + 0, base + 0x1e0, 0x80, fn_803AD3F8, base + 0x8c) != 0
-                && fn_803E428C(base + 0, fn_803AD3CC, base + 0x8c) != 0
+        if (fn_803E3368(file, block + 0x80, 0x80, fn_803AD6F8, base + 0x8c) != 0) {
+            *(int*)(block + 0x18) = 1;
+            if (fn_803E3448(file, block + 0x80, 0x80, fn_803AD3F8, base + 0x8c) != 0
+                && fn_803E428C(file, fn_803AD3CC, base + 0x8c) != 0
                 && lbl_80557F20 != 0) {
                 lbl_80557F20(2, 0);
             }
         }
     } else {
-        if (fn_803E3560(base + 0, 0, 0, fn_803AD7E0, base + 0x8c) != 0
+        if (fn_803E3560(file, 0, 0, fn_803AD7E0, base + 0x8c) != 0
             && lbl_80557F20 != 0) {
             lbl_80557F20(2, 0);
         }
