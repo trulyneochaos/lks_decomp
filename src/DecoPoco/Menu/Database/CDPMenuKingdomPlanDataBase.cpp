@@ -31,6 +31,8 @@ extern const char lbl_80485858[];
 extern const char lbl_804AD084[];
 extern const char lbl_804AD0A4[];
 
+static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
+
 int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
 	return fn_8029F028(mListName);
@@ -94,7 +96,7 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementImageType(int index, int ty
 		}
 		elemIndex++;
 	}
-	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x136, lbl_804AD084, index, type);
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x136, lbl_804AD0A4, index, type);
 	return 0;
 }
 
