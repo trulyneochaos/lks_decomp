@@ -70,6 +70,8 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#ifndef LKS_ROTOBJECT_DEFINED
+#define LKS_ROTOBJECT_DEFINED
 class RotObject {
 public:
     virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
@@ -94,6 +96,7 @@ public:
 
 extern float lbl_80495DE8;
 extern float lbl_80495E00;
+#endif
 
 extern void fn_80449EF8(void *list, void *iterator);
 
