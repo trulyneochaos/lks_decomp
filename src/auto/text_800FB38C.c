@@ -27,3 +27,10 @@ struct VHolder {
     VSub sub;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800FB38C(VHolder *p)
+{
+    p->sub.v17();
+}
+#pragma cplusplus reset
