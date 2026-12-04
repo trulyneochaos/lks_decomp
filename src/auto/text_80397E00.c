@@ -2612,6 +2612,7 @@ extern float lbl_8055EF74;
 extern double fn_803D4CB8(double);
 void fn_803A743C(float *m, float a, float b, float c)
 {
+    float z = lbl_8055EF68;
     float t;
     float inv;
     float s;
@@ -2620,20 +2621,20 @@ void fn_803A743C(float *m, float a, float b, float c)
     inv = lbl_8055EF60 / t;
     s = lbl_8055EF60 / (c - b);
     m[14] = lbl_8055EF6C;
-    m[1] = lbl_8055EF68;
-    m[2] = lbl_8055EF68;
-    m[3] = lbl_8055EF68;
-    m[4] = lbl_8055EF68;
-    m[6] = lbl_8055EF68;
-    m[7] = lbl_8055EF68;
-    m[8] = lbl_8055EF68;
-    m[9] = lbl_8055EF68;
-    m[12] = lbl_8055EF68;
-    m[13] = lbl_8055EF68;
-    m[15] = lbl_8055EF68;
-    m[5] = (c * b) * s * inv;
+    m[1] = z;
+    m[2] = z;
+    m[3] = z;
+    m[4] = z;
+    m[6] = z;
+    m[7] = z;
+    m[8] = z;
+    m[9] = z;
+    m[12] = z;
+    m[13] = z;
+    m[15] = z;
+    m[5] = inv * (c * b) * s;
     u = inv / a;
-    m[10] = (-(c * b)) * s * inv;
+    m[10] = inv * (-(c * b)) * s;
     m[0] = u;
 }
 
@@ -2817,8 +2818,9 @@ void fn_803A8CD0(void)
 int fn_803A8D0C(unsigned int msg)
 {
     unsigned int uMsg = msg & 0xFFFFFF;
+    int count;
 
-    if (msg == 0x20400) {
+    if (!(msg != 0x20400)) {
         lbl_80557EF8 = msg;
         return 1;
     }
@@ -2830,7 +2832,9 @@ int fn_803A8D0C(unsigned int msg)
             return 0;
         }
     }
-    if (lbl_80557E98++ == 1) {
+    count = lbl_80557E98 + 1;
+    lbl_80557E98 = count;
+    if (count == 2) {
         if (uMsg == lbl_80557EF8) {
             lbl_80557EF8 = uMsg;
             return 1;
@@ -3294,6 +3298,27 @@ void fn_803AA854(void)
     MotorState_80557EF0 = 0;
     fn_803AF82C(1);
     fn_803AF838((void (*)(void))fn_803AAB68);
+}
+
+void fn_803AA918(void* alarm, void* context);
+void fn_803AAB68(unsigned int intType)
+{
+    if (intType == 0x10) {
+        fn_803ADC68(0x1234568, fn_803A8CD0);
+    } else if (intType == 0x20) {
+        fn_803ADC68(0x1234569, fn_803A8CD0);
+    } else if ((intType & 1) != 0) {
+        long long time = __OSGetSystemTime();
+        lbl_80557EEC = (unsigned int)time;
+        lbl_80557EE8 = (unsigned int)(time >> 32);
+        lbl_80557EF4 = 0;
+        lbl_80557E94 = 0;
+        OSCreateAlarm((int*)lbl_804F6B20);
+        OSSetAlarm((OSAlarm*)lbl_804F6B20, (*(unsigned int*)0x800000F8 / 4000) * 100, (OSAlarmHandler)fn_803AA918);
+    } else {
+        fn_803A86A0(0x27, 0);
+        DVDLowRequestError(fn_803A8EC4);
+    }
 }
 
 void fn_803AAC4C(void)
@@ -4266,6 +4291,7 @@ int fn_803B773C(void) {
 }
 
 extern short lbl_804FA560[];
+void (*lbl_804FA560_p)(void);
 void DCInvalidateRange(void*, unsigned int);
 int fn_803B7768(int idx, short *dst, int max)
 {
