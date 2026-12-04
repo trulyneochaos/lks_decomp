@@ -3206,6 +3206,7 @@ void fn_803AB678(void);
 void fn_803AF838(void (*)(void));
 void fn_803AAB68(unsigned int);
 extern char lbl_804F6B20[];
+extern void fn_803A8EC4(void);
 void fn_803AA854(void)
 {
     unsigned int state = lbl_80557F04;
