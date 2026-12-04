@@ -17,7 +17,7 @@ struct Cls80147224 {
     char pad[0x10];
     Obj80147528 *o;
     float field_1c;
-    char pad2[0xb4];
+    char pad2[0xb8];
     int field_d4;
     char pad3[0x8];
     int field_e0;
@@ -38,6 +38,8 @@ extern "C" void fn_80152504(void *, float);
 extern void *lbl_80557800;
 extern float lbl_8055A8E4;
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 extern "C" void fn_80147224(Cls80147224 *p, int arg)
 {
   void *g;
