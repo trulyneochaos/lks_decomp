@@ -75,6 +75,8 @@ extern int lbl_80558224;
 
 typedef struct { unsigned int pad : 26; unsigned int f1 : 3; unsigned int f2 : 3; } GX2F58;
 typedef struct { unsigned int lo : 3; unsigned int hi : 3; unsigned int pad : 26; } GX2F58R;
+typedef struct { unsigned int lo : 3; unsigned int hi : 3; } GX2F58E;
+typedef struct { GX2F58E e[4]; } GX2F58V;
 
 typedef struct {
     int count;
@@ -2385,6 +2387,31 @@ void fn_803A768C(const float* a, const float* b, float* dst)
     dst[0] = a[1]*b[2] - a[2]*b[1];
     dst[1] = a[2]*b[0] - a[0]*b[2];
     dst[2] = a[0]*b[1] - a[1]*b[0];
+}
+
+void fn_803A75E4(Vec3 *v, Vec3 *out);
+void fn_803A75C0(Vec3 *a, Vec3 *b, Vec3 *out);
+float fn_803A766C(const float *a, const float *b);
+void fn_803A76C8(Vec3 *a, Vec3 *b, Vec3 *out)
+{
+    Vec3 na, nb, cross;
+    float len;
+
+    na.x = -a->x;
+    na.y = -a->y;
+    na.z = -a->z;
+    nb.x = -b->x;
+    nb.y = -b->y;
+    nb.z = -b->z;
+    fn_803A75E4(&na, &na);
+    fn_803A75E4(&nb, &nb);
+    fn_803A75C0(&na, &nb, &cross);
+    len = fn_803A766C(&cross.x, &cross.x);
+    if (len > 0.0f) {
+        fn_803A75E4(&cross, out);
+        return;
+    }
+    *out = cross;
 }
 
 void fn_803A77A0(Vec3 *v, Vec3 *axis, Vec3 *out)
