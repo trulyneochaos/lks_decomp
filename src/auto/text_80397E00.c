@@ -1226,7 +1226,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
             lbl_805570B0 = enc;
         }
         enc = (unsigned short)enc;
-        lbl_80557D90 = fn_8039E468;
+        lbl_80557D90 = (void (*)(void))fn_8039E468;
     }
     if (encode <= 5) {
         lbl_805570B0 = encode;
@@ -3326,6 +3326,35 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
     return 1;
 }
 
+int fn_803AC988(DVDCommandBlock*, void (*)(int, DVDCommandBlock*));
+void fn_803ACDC8(void);
+int fn_803ACCEC(DVDCommandBlock* cmd)
+{
+    int enabled;
+    int result;
+
+    result = fn_803AC988(cmd, (void (*)(int, DVDCommandBlock*))fn_803ACDC8);
+    if (result == 0) {
+        return -1;
+    }
+    while (1) {
+        enabled = OSDisableInterrupts();
+        if (cmd->state == 0 || cmd->state == -1 || cmd->state == 0xa) {
+            break;
+        }
+        if (cmd->state == 3) {
+            unsigned int t = cmd->command;
+            if (t == 4 || t == 5 || t == 0xd || t == 0x21 || t == 0x22 || t == 0x29 || t == 0x2a || t == 0xf || t == 0x25) {
+                break;
+            }
+        }
+        OSSleepThread(__DVDThreadQueue);
+        OSRestoreInterrupts(enabled);
+    }
+    OSRestoreInterrupts(enabled);
+    return 0;
+}
+
 typedef void (*__OSExceptionHandler)(unsigned char, void*);
 extern __OSExceptionHandler* OSExceptionTable_80557D20;
 void fn_803ACDC8(void)
@@ -5218,9 +5247,7 @@ int fn_803BE290(void)
     int write;
     int read;
 
-    if (!lbl_80558210)
-        return 0;
-    if (!lbl_80558211)
+    if (lbl_80558210 == 0 || lbl_80558211 == 0)
         return 0;
     if (*(unsigned int *)lbl_8050D144 == *(unsigned int *)lbl_8050D120)
         match++;
