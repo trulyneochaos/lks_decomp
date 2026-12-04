@@ -2310,10 +2310,11 @@ ResetCb fn_803A397C(ResetCb callback) {
     return prev;
 }
 
+extern unsigned char lbl_804F1B80[];
+extern unsigned char lbl_804F1BA0[];
 int fn_803A3D54(int param_1, int param_2, unsigned param_3)
 {
     int r;
-    unsigned int *p;
     if (StmReady_80557DEC == 0)
         return -10;
     OSDisableInterrupts();
@@ -2323,16 +2324,15 @@ int fn_803A3D54(int param_1, int param_2, unsigned param_3)
     }
     *(volatile int *)&StmVdInUse_80557DFC = 1;
     OSRestoreInterrupts(0);
-    p = (unsigned int *)0x804F1B80;
-    *p = param_1 << 7 | param_3 | param_2 << 3;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    p[5] = 0xffffffff;
-    p[6] = 0xffff0000;
-    p[7] = 0;
-    r = IOS_IoctlAsync(StmImDesc_80557DF0, 0x5001, (void *)0x804F1B80, 0x20, (void *)0x804F1BA0, 0x20, (void *)fn_803A3EC4, 0);
+    *(unsigned int *)lbl_804F1B80 = param_1 << 7 | param_3 | param_2 << 3;
+    *(unsigned int *)(lbl_804F1B80 + 0x4) = 0;
+    *(unsigned int *)(lbl_804F1B80 + 0x8) = 0;
+    *(unsigned int *)(lbl_804F1B80 + 0xc) = 0;
+    *(unsigned int *)(lbl_804F1B80 + 0x10) = 0;
+    *(unsigned int *)(lbl_804F1B80 + 0x14) = 0xffffffff;
+    *(unsigned int *)(lbl_804F1B80 + 0x18) = 0xffff0000;
+    *(unsigned int *)(lbl_804F1B80 + 0x1c) = 0;
+    r = IOS_IoctlAsync(StmImDesc_80557DF0, 0x5001, lbl_804F1B80, 0x20, lbl_804F1BA0, 0x20, (void *)fn_803A3EC4, 0);
     if (r == 0)
         return 1;
     return r;
@@ -2548,49 +2548,47 @@ void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4])
 #pragma ppc_ps on
 int fn_803A6AC0(const float (*a)[4], float (*b)[4])
 {
-    float m00 = a[0][0];
-    float m01 = a[0][1];
-    float m10 = a[1][0];
-    float m11 = a[1][1];
-    float m20 = a[2][0];
-    float m21 = a[2][1];
-    float c0, c1, c2, c3, c4, c5, c6, c7, c8;
+    float f0 = a[0][0];
+    float f1 = a[0][1];
+    float f2 = a[1][0];
+    float f3 = a[1][1];
+    float f4 = a[2][0];
+    float f5 = a[2][1];
+    float f6 = f1 * f2;
+    float f7 = f3 * f4;
+    float f8 = f5 * f4;
+    float f11 = f3 * f1;
+    float f13 = f5 * f3;
+    float f12 = f1 * f5;
+    float f10 = f3 * f4;
+    float f9 = f0 * f5;
     float det, inv;
 
-    c0 = m01 * m10;
-    c1 = m11 * m20;
-    c2 = m21 * m20;
-    c3 = m11 * m01;
-    c4 = m21 * m11;
-    c5 = m01 * m21;
-    c6 = m11 * m20;
-    c7 = m00 * m21;
-    c8 = m01 * m20;
-    c0 = m11 * m10 - c0;
-    c1 = m21 * m11 - c1;
-    c2 = m11 * m21 - c2;
-    c3 = m01 * m21 - c3;
-    c4 = m21 * m20 - c4;
-    c5 = m00 * m11 - c5;
-    det = m00 * c1 + m10 * c2 + m20 * c3;
+    f11 = f3 * f6 - f11;
+    f13 = f5 * f7 - f13;
+    f12 = f1 * f8 - f12;
+    f10 = f4 * f5 - f10;
+    f9 = f0 * f3 - f9;
+    f8 = f0 * f1 - f8;
+    det = f0 * f13 + f2 * f12 + f4 * f11;
     if (det == 0.0f)
         return 0;
     inv = __frsqrte(det);
     inv = (inv + inv) - det * (inv * inv) * inv;
-    c1 *= inv;
-    c2 *= inv;
-    c3 *= inv;
-    c4 *= inv;
-    c5 *= inv;
-    c6 *= inv;
-    b[0][0] = c1;
-    b[0][1] = c2;
-    b[1][0] = c3;
-    b[1][1] = c4;
-    b[2][0] = c5;
-    b[2][1] = c6;
-    b[0][2] = c1 * a[0][3] + c2 * a[1][3] - c3 * a[2][3];
-    b[1][2] = c4 * a[0][3] + c5 * a[1][3] - c6 * a[2][3];
+    f13 *= inv;
+    f12 *= inv;
+    f11 *= inv;
+    f10 *= inv;
+    f9 *= inv;
+    f8 *= inv;
+    b[0][0] = f13;
+    b[0][1] = f12;
+    b[1][0] = f11;
+    b[1][1] = f10;
+    b[2][0] = f9;
+    b[2][1] = f8;
+    b[0][2] = f13 * a[0][3] + f12 * a[1][3] - f11 * a[2][3];
+    b[1][2] = f10 * a[0][3] + f9 * a[1][3] - f8 * a[2][3];
     b[0][3] = 0.0f;
     b[1][3] = 0.0f;
     b[2][3] = 0.0f;
@@ -3460,7 +3458,7 @@ void fn_803AB0CC(unsigned int intType)
         lbl_80557E98 = 0;
         fn_803A98BC();
     } else {
-        fn_803A86A0(0x27, 0);
+        fn_803A86A0(0x27, 0, 0);
         DVDLowRequestError(fn_803A8EC4);
     }
 }
