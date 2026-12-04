@@ -15,10 +15,47 @@ extern "C" void fn_80443B28(void*, int, int, int);
 struct B4 { unsigned char a, b, c, d; };
 extern "C" void fn_80443864(void*);
 extern "C" void fn_804439DC(void*, void*);
+class SearchObject2 {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10();
+    virtual void s14(); virtual void s18(); virtual void s1C(); virtual void s20();
+    virtual void s24(); virtual void s28(); virtual void s2C(); virtual void s30();
+    virtual void s34(); virtual void s38(); virtual void s3C(); virtual void s40();
+};
 extern "C" int fn_80447E7C(char *p, unsigned int i);
 extern "C" void fn_80447EA4(VObj *o);
 
 #pragma cplusplus on
+extern "C" int fn_80443DB0(void *p);
+extern "C" int fn_8043DBDC(const void *a, const void *b);
+extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
+{
+    int r;
+    int off, i;
+    if (*(int *)(p + 0x28) != 0) {
+        r = fn_8043DBDC((char *)*(int *)(p + 0x28) + 4, key);
+        if (r != 0)
+            return *(void **)(p + 0x28);
+    }
+    for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
+        VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
+        r = fn_8043DBDC((char *)o + 4, key);
+        if (r != 0)
+            return *(void **)(*(char **)(p + 0xfc) + i * 8 + 4);
+    }
+    if (recurse) {
+        VObj **node = *(VObj ***)(p + 0x14);
+        VObj **end = (VObj **)(p + 0x14);
+        for (; node != end; node = (VObj **)*node) {
+            VObj *child = (VObj *)(node - 1);
+            r = (*(int (**)(VObj *, int, int))(*(void **)child))(child, (int)key, 1);
+            if (r != 0)
+                return (void *)r;
+        }
+    }
+    return 0;
+}
+
 extern "C" int fn_80445E74(char *p, int a)
 {
     int r = fn_80443AB0(p);
