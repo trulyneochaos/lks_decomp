@@ -2618,21 +2618,21 @@ void fn_803A743C(float *m, float a, float b, float c)
     float u;
     t = (float)fn_803D4CB8((double)(lbl_8055EF74 * (lbl_8055EF70 * a)));
     inv = lbl_8055EF60 / t;
+    s = lbl_8055EF60 / (c - b);
     m[14] = lbl_8055EF6C;
     m[1] = lbl_8055EF68;
     m[2] = lbl_8055EF68;
     m[3] = lbl_8055EF68;
     m[4] = lbl_8055EF68;
-    s = lbl_8055EF60 / (c - b);
     m[6] = lbl_8055EF68;
     m[7] = lbl_8055EF68;
     m[8] = lbl_8055EF68;
     m[9] = lbl_8055EF68;
-    u = inv / a;
-    m[5] = inv * (c * b) * s;
     m[12] = lbl_8055EF68;
     m[13] = lbl_8055EF68;
     m[15] = lbl_8055EF68;
+    m[5] = inv * (c * b) * s;
+    u = inv / a;
     m[10] = inv * (-(c * b)) * s;
     m[0] = u;
 }
@@ -3288,7 +3288,6 @@ void fn_803AAC4C(void)
 
 extern unsigned int lbl_80557E98;
 extern void fn_803A8CD0(void);
-extern void fn_803A86A0(unsigned int, int);
 extern void DVDLowRequestError(void (*)(void));
 extern void fn_803A8EC4(void);
 extern void fn_803A98BC(void);
@@ -4882,6 +4881,41 @@ void fn_803BCE44(QNode* n) {
     n->prev->next = n->next;
     n->next->prev = n->prev;
 }
+
+extern char lbl_804E1368[];
+int fn_803C227C(void *p);
+unsigned char fn_803C229C(int a);
+char *fn_803BCED8(int a, int b)
+{
+    int type;
+    unsigned char flag;
+    char *p;
+
+    type = fn_803C227C((void *)a);
+    flag = fn_803C229C(a);
+    switch (type) {
+    case 6:
+        p = lbl_804E1368 + b * 16 + 0x2d8;
+        if (flag != 0) {
+            p = lbl_804E1368 + b * 16 + 0x358;
+        }
+        break;
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        p = lbl_804E1368 + b * 16 + 0x258;
+        break;
+    default:
+        p = lbl_804E1368 + b * 16 + 0x258;
+        if (flag != 0) {
+            p = lbl_804E1368 + b * 16 + 0x2d8;
+        }
+        break;
+    }
+    return p;
+}
+
 #pragma global_optimizer reset
 char* fn_803BCFCC(unsigned int i) {
     if (i >= 0x14) return 0;
