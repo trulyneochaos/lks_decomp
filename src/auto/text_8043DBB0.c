@@ -96,7 +96,6 @@ public:
 
 extern float lbl_80495DE8;
 extern float lbl_80495E00;
-#pragma small_data off
 #endif
 
 extern void fn_80449EF8(void *list, void *iterator);
