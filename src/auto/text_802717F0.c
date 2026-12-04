@@ -32,6 +32,3 @@ void fn_802717F0(unsigned char *self)
         }
     }
 }
-typedef struct {
-    int ids[17];
-} IdTable;
