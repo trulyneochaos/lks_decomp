@@ -125,6 +125,7 @@ extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
 extern void (*lbl_804C7010_p)(void);
+extern void (*lbl_804FA560_p)(void);
 typedef struct { unsigned int hi : 26; unsigned int lo : 6; } GXBF6;
 typedef struct {
     unsigned int w0a : 20;
@@ -2633,8 +2634,8 @@ void fn_803A743C(float *m, float a, float b, float c)
     m[13] = z;
     m[15] = z;
     m[5] = inv * (c * b) * s;
-    u = inv / a;
     m[10] = inv * (-(c * b)) * s;
+    u = inv / a;
     m[0] = u;
 }
 
@@ -3314,7 +3315,7 @@ void fn_803AAB68(unsigned int intType)
         lbl_80557EF4 = 0;
         lbl_80557E94 = 0;
         OSCreateAlarm((int*)lbl_804F6B20);
-        OSSetAlarm((OSAlarm*)lbl_804F6B20, (*(unsigned int*)0x800000F8 / 4000) * 100, (OSAlarmHandler)fn_803AA918);
+        OSSetAlarm((OSAlarm*)lbl_804F6B20, (*(unsigned int*)0x800000F8 / 4 / 1000) * 100, (OSAlarmHandler)fn_803AA918);
     } else {
         fn_803A86A0(0x27, 0);
         DVDLowRequestError(fn_803A8EC4);
@@ -4946,7 +4947,7 @@ void fn_803BCE44(QNode* n) {
 extern char lbl_804E1368[];
 int fn_803C227C(void *p);
 unsigned char fn_803C229C(int a);
-char *fn_803BCED8(int a, unsigned int b)
+char *fn_803BCED8(int a, int b)
 {
     int type;
     unsigned char flag;
