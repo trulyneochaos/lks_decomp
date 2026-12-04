@@ -5,21 +5,34 @@ extern char lbl_804B126C[];
 extern char lbl_804B1248[];
 extern void fn_8045BE3C(const char *, int, const char *, ...);
 typedef unsigned long ulong;
+typedef struct Node Node;
+struct Node {
+    Node *next;
+    unsigned char pad[5];
+    unsigned char flag;
+    unsigned char pad2;
+    unsigned short id;
+};
+typedef struct Obj Obj;
+struct Obj {
+    void **vtable;
+};
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_80389084(char *self, unsigned int arg)
 {
+    char *list;
     char *node;
-    char *list = self + 0x20;
     char *obj;
 
     node = *(char **)(self + 0x20);
+    list = self + 0x20;
     goto check;
     while (1) {
         if (node == 0) {
             fn_8045BE3C(lbl_804B126C, 0x23d, lbl_804B1248);
         }
-        if (*(char *)(node + 0xe) == 0) {
+        if (*(unsigned char *)(node + 0xe) == 0) {
             if (node == 0) {
                 fn_8045BE3C(lbl_804B126C, 0x23d, lbl_804B1248);
             }
