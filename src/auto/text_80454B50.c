@@ -5,7 +5,7 @@
 class DtorV { public: virtual void v0(); virtual void v1(); virtual void v2(); };
 extern "C" void __dl__FPv(void *);
 #pragma cplusplus reset
-extern void fn_80454134(void *obj);
+extern void fn_80454134();
 extern int fn_803E3FA0(void *p, void *q, int n);
 extern int fn_803E3A00(void *p, void *q);
 #pragma cplusplus on
