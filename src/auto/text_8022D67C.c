@@ -7,6 +7,7 @@ extern int fn_80166CB8(int, int);
 extern int fn_80164BD8(int, int, int);
 extern char lbl_80476500[];
 extern char lbl_80476535[];
+extern int lbl_80476535i[];
 extern int lbl_80476554[];
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -46,7 +47,7 @@ int fn_8022D67C(char *self)
 
     if (all == 0) {
         fn_80164BD8(fn_80166CB8(*(int *)(self + 0x78), 0x16), 0,
-                    lbl_80476535[0x1f]);
+                    *lbl_80476554);
     }
     return 0;
 }
