@@ -99,6 +99,7 @@ extern float lbl_80495E00;
 #endif
 
 extern void fn_80449EF8(void *list, void *iterator);
+extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 
 __declspec(noinline) int fn_8043DBB0(const void* a, const void* b)
 {
@@ -493,24 +494,26 @@ extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int r
 
 #pragma cplusplus on
 #pragma cplusplus reset
-long long fn_80443CE8(RotObject *self)
+extern "C" long long fn_80443CE8(void *self)
 {
-    float a = 0.0f;
-    float b = 0.0f;
-    int m = self->unk_0xCC % 3;
+    float a;
+    float b;
+    int m = ((unsigned char *)self)[0xcc] % 3;
+    a = lbl_80495DE8;
+    b = lbl_80495DE8;
     if (m == 1) {
-        a = -self->angle * lbl_80495E00;
-    } else if (m == 0) {
-        a = lbl_80495DE8;
-    } else {
-        a = -self->angle;
+        a = -*(float *)((char *)self + 0x4c) * lbl_80495E00;
+    } else if (m == 2) {
+        a = -*(float *)((char *)self + 0x4c);
+    } else if (m == 3) {
+        a = -*(float *)((char *)self + 0x4c);
     }
     if (m == 1) {
-        b = -self->angle2 * lbl_80495E00;
-    } else if (m == 0) {
-        b = lbl_80495DE8;
-    } else {
-        b = -self->angle2;
+        b = -*(float *)((char *)self + 0x50) * lbl_80495E00;
+    } else if (m == 2) {
+        b = -*(float *)((char *)self + 0x50);
+    } else if (m == 3) {
+        b = -*(float *)((char *)self + 0x50);
     }
     return *(long long *)&a;
 }
