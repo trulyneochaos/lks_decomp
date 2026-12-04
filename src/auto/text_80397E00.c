@@ -2209,10 +2209,6 @@ void fn_803A3254(long long ticks)
 }
 
 unsigned long __mftb(void);
-
-#pragma always_inline on
-static inline unsigned int __mftb_inline(void) { return __mftb(); }
-#pragma always_inline off
 #pragma push
 #pragma optimize_for_size on
 unsigned int OSGetTick(void)
@@ -2346,7 +2342,7 @@ int fn_803A3D54(int param_1, int param_2, unsigned param_3)
     }
     *(volatile int *)&StmVdInUse_80557DFC = 1;
     OSRestoreInterrupts(0);
-    *(unsigned int *)lbl_804F1B80 = param_1 << 7 | param_2 << 3 | param_3;
+    *(unsigned int *)lbl_804F1B80 = (param_1 << 7 | param_2 << 3) | param_3;
     *(unsigned int *)(lbl_804F1B80 + 0x4) = 0;
     *(unsigned int *)(lbl_804F1B80 + 0x8) = 0;
     *(unsigned int *)(lbl_804F1B80 + 0xc) = 0;
