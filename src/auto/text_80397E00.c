@@ -2777,7 +2777,6 @@ int fn_803A8488(int self, int a, int b, int c, int d, int e)
 }
 
 extern unsigned char __DVDThreadQueue[8];
-void fn_803A3084(void *);
 extern unsigned char __DVDThreadQueue[8];
 void fn_803A8698(void)
 {
