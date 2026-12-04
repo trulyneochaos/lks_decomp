@@ -112,14 +112,18 @@ typedef struct { float x, y; } PSMtxScalePair;
 typedef float PSV2x __attribute__((vector_size(8)));
 #pragma push
 #pragma ppc_ps on
+typedef union { __vec2 v; float f[2]; } UVec2Local;
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    __vec2 vv = *(const __vec2*)v;
-    __vec2 s = *(const __vec2*)&sx;
-    __vec2 a = vv * s;
-    __vec2 b = vv * s;
-    *(volatile __vec2*)&m->m[0][0] = a;
-    *(volatile __vec2*)&m->m[1][0] = b;
-    *(volatile __vec2*)&m->m[2][0] = *(volatile __vec2*)&lbl_8055E3F0;
+    UVec2Local vv, s, a, b, z;
+    vv.v = *(const __vec2*)v;
+    s.f[0] = sx;
+    s.f[1] = sy;
+    a.v = vv.v * s.v;
+    b.v = vv.v * s.v;
+    *(volatile __vec2*)&m->m[0][0] = a.v;
+    *(volatile __vec2*)&m->m[1][0] = b.v;
+    z.v = *(volatile __vec2*)&lbl_8055E3F0;
+    *(volatile __vec2*)&m->m[2][0] = z.v;
     m->m[2][2] = sz;
 }
 #pragma pop
