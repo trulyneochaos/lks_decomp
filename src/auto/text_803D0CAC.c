@@ -1572,11 +1572,11 @@ char *memory;
     extern void fn_803A02D0(void *);
     extern void fn_803A03AC(void *);
     extern void fn_803DE7E4(void *, void *);
-    char *block;
     char *list;
+    char *block;
     char *range[2];
-    char *prev;
     char *next;
+    char *prev;
     if (memory == 0)
         return;
     list = heap + 0x3c;
@@ -10707,6 +10707,7 @@ extern void fn_80399C30(void *, int);
 extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
 extern void fn_80418758(void);
 extern void fn_8041875C(void);
+#pragma optimization_level 3
 void fn_804382E0(void *alarm, void *context)
 {
     unsigned char *state = (unsigned char *)lbl_805541B0[0];
@@ -10730,7 +10731,7 @@ void fn_804382E0(void *alarm, void *context)
         OSSetAlarm(state + 0x5e8, (unsigned long)((*(unsigned long *)0x800000F8 >> 2) / 1000 * 100), fn_804382E0);
     }
 }
-
+#pragma optimization_level reset
 void fn_80404174(unsigned short, void *);
 void *fn_80413490(int, int, int);
 void fn_804383AC(int a)
