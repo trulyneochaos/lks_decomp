@@ -4374,7 +4374,7 @@ int fn_803EE5B4(unsigned short *p)
     *(unsigned short *)(lbl_80544878 + 0x18) = *(unsigned char *)(t + (*p & 0xff) * 3 + 2);
     i = 0;
     do {
-        unsigned char b = *(unsigned char *)(i + t + (*p & 0xff) * 3);
+        unsigned char b = *(unsigned char *)(i + ((*p & 0xff) * 3 + t));
 
         if (b == 0x12)
             break;
@@ -7437,6 +7437,31 @@ void fn_8040A540(unsigned char *self)
             (*(void (**)(unsigned int, unsigned char))(p + 0x8c))(state, p[0]);
     }
 }
+
+void fn_8040A604(unsigned char *self, unsigned int param_2, unsigned int param_3)
+{
+    unsigned char *p = fn_8040B080(self, 0);
+    unsigned int state = 0;
+    void (*cb)(unsigned int, unsigned char);
+    if (lbl_80548508[0x414] >= 4)
+        ((void (*)(int, const char *))fn_803EAF94)(0x90003, lbl_804CD468);
+    if (p) {
+        p[0xf] |= param_3;
+        if (param_3 & 2)
+            state |= 0x2000;
+        if (param_3 & 1)
+            state |= 0x40;
+        if (param_3 & 0xfc)
+            state |= 0x80;
+        cb = *(void (**)(unsigned int, unsigned char))(p + 0x8c);
+        if (cb) {
+            state &= *(unsigned int *)(p + 0x88);
+            if (state)
+                cb(state, p[0]);
+        }
+    }
+}
+
 #pragma global_optimizer reset
 void fn_8040A6CC(unsigned char *self, unsigned int index)
 {
