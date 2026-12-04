@@ -72,6 +72,8 @@ typedef struct GlobalDtorChain {
 extern GlobalDtorChain *__global_destructor_chain;
 unsigned int __cntlzw(unsigned int);
 extern int lbl_80558224;
+extern unsigned char lbl_805571F8[];
+extern float lbl_8055F0B8;
 
 typedef struct { unsigned int pad : 26; unsigned int f1 : 3; unsigned int f2 : 3; } GX2F58;
 typedef struct { unsigned int lo : 3; unsigned int hi : 3; unsigned int pad : 26; } GX2F58R;
