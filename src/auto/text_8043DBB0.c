@@ -491,6 +491,8 @@ extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int r
     }
 }
 
+#pragma cplusplus on
+#pragma cplusplus reset
 long long fn_80443CE8(RotObject *self)
 {
     float a = 0.0f;
@@ -512,8 +514,6 @@ long long fn_80443CE8(RotObject *self)
     }
     return *(long long *)&a;
 }
-
-#pragma cplusplus off
 
 #pragma cplusplus on
 class VChild {
@@ -593,7 +593,6 @@ public:
     virtual void s5C();
     virtual void s60();
 };
-extern "C" long long fn_80443CE8(void *);
 extern "C" void fn_8043E6D4(long long *, void *, int *);
 
 #pragma cplusplus on
