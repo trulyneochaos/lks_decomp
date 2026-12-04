@@ -1116,6 +1116,11 @@ void fn_803DA7B4(unsigned int value)
 {
     PPCMtmsr(value);
 }
+
+void TRKUARTInterruptHandler(void)
+{
+}
+
 int fn_803DCBE8(void *arg0, int arg1)
 {
     return -(gDBCommTable.unk_0x10(arg0, arg1) != 0);
@@ -7251,6 +7256,29 @@ void fn_80409B8C(void *self)
     fn_8040DB18(self, 1);
 }
 
+#pragma global_optimizer off
+void fn_8040A540(unsigned char *self)
+{
+    unsigned char *p = fn_8040B080(self, 0);
+    unsigned int state = 0;
+    unsigned char flag;
+    if (lbl_80548508[0x414] >= 4)
+        fn_803EAF94(0x90003, (const char *)lbl_804CD468);
+    if (p) {
+        flag = p[0x64];
+        if ((flag & 2) == 0) {
+            flag |= 2;
+            p[0x64] = flag;
+            if (flag & 4)
+                state = *(unsigned int *)(p + 0x88) & 0x200;
+        }
+        if (flag & 4)
+            state |= fn_8040AB9C(p);
+        if (state && *(void (**)(unsigned int, unsigned char))(p + 0x8c))
+            (*(void (**)(unsigned int, unsigned char))(p + 0x8c))(state, p[0]);
+    }
+}
+#pragma global_optimizer reset
 void fn_8040A6CC(unsigned char *self, unsigned int index)
 {
     unsigned char *entry = fn_8040B080(self, index);
