@@ -97,6 +97,9 @@ static __inline__ void GXSetW(unsigned int v)
     lbl_80557F98 = lbl_80557F98 | v;
 }
 
+#define GXSETW(v) (lbl_80557F98 = lbl_80557F98 | (v))
+#define GXFLUSHW() (lbl_80557F9C = lbl_80557F9C)
+
 typedef struct {
     int count;
     int unk4;
@@ -1064,7 +1067,8 @@ unsigned int fn_8039A820(void)
 }
 
 void* OSGetStackPointer(void) {
-    return &((void**)0)[0] == 0 ? (void*)0 : (void*)1;
+    void* sp;
+    return *(void**)&sp == (void*)0 ? (void*)0 : (void*)0;
 }
 
 void* memset(void* dst, int val, unsigned long n);
@@ -3339,6 +3343,32 @@ void fn_803AD454(unsigned int addr)
     }
     if (lbl_80557F20 != 0) {
         lbl_80557F20(2, 0);
+    }
+}
+
+void fn_803AD6F8(unsigned int addr)
+{
+    char *base;
+    unsigned int i;
+
+    base = lbl_804F6BE0;
+    i = lbl_80557F1C;
+    if (addr == 0x80) {
+        i = *(int*)(base + 0x1e0);
+        lbl_80557F1C = i;
+        if (fn_803E3448(base, (char*)0x80, 0, fn_803AD63C, base + 0x8c) != 0) {
+            if (lbl_80557F20 != 0) {
+                lbl_80557F20(2, 0);
+            }
+        }
+        return;
+    }
+    *(int*)(base + 0x178) = 1;
+    if (fn_803E3448(base, base + 0x160, 0x80, fn_803AD3F8, base + 0x8c) != 0
+        && fn_803E428C(base, fn_803AD3CC, base + 0x8c) != 0) {
+        if (lbl_80557F20 != 0) {
+            lbl_80557F20(2, 0);
+        }
     }
 }
 
