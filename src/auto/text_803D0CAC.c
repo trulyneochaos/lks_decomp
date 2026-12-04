@@ -16,6 +16,7 @@ extern unsigned char lbl_80550740[];
 extern char lbl_804D108C[];
 extern int fn_8040F710(int, int);
 extern void fn_80403D14(int, int, int, int, int);
+extern char lbl_804CD468[];
 extern void fn_8040BD78(void*, int, unsigned short*);
 extern void fn_8040BF8C(void*, int, unsigned short*);
 extern void fn_8040C148(void*, int, unsigned short*);
