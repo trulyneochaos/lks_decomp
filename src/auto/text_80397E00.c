@@ -118,6 +118,7 @@ extern int lbl_80558220;
 extern char lbl_8050D144[];
 extern char lbl_8050D120[];
 extern unsigned char lbl_80558210;
+extern unsigned char lbl_80558211;
 void fn_803BE0A4(short, void*);
 extern unsigned int lbl_80557194;
 extern int lbl_805581BC;
