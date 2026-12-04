@@ -2359,6 +2359,39 @@ unsigned int fn_803AC928(unsigned int value)
     return old;
 }
 
+DVDCommandBlock* fn_803AD30C(void);
+int fn_803AC7C4(DVDCommandBlock *arg)
+{
+    extern char lbl_804F6A20[];
+    extern unsigned int lbl_80557F10;
+    DVDCommandBlock *base = (DVDCommandBlock *)lbl_804F6A20;
+    int enabled = OSDisableInterrupts();
+    int result;
+
+    if (arg->state == 3) {
+        result = 1;
+    } else if (arg->state == 5) {
+        result = 4;
+    } else if (lbl_80557F10 == (unsigned int)base) {
+        DVDCommandBlock *cur = fn_803AD30C();
+        if (cur != 0) {
+            if (arg == cur) {
+                result = 1;
+            } else {
+                result = arg->state;
+            }
+        } else if (arg == base) {
+            result = 0;
+        } else {
+            result = arg->state;
+        }
+    } else {
+        result = arg->state;
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 extern volatile int lbl_80557E8C;
 extern volatile int lbl_80557E88;
 extern unsigned int lbl_80557F10;
