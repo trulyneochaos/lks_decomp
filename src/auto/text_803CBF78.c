@@ -59,8 +59,8 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     int num_chars, chars_written, field_width;
     int literal_count;
     const char *format_ptr;
-    const char *curr_format;
     fmt_t format;
+    const char *curr_format;
     signed long long_num;
     signed long long long_long_num;
     char buff[512];
@@ -70,6 +70,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     char fill_char;
     char percent;
     char *str_base;
+    unsigned char conv;
 
     format_ptr = format_str;
     chars_written = 0;
@@ -97,8 +98,9 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
         format_ptr = curr_format;
         format_ptr = parse_format_803CA7F4((char *)format_ptr, arg, &format);
+        conv = format.conv;
 
-        switch (format.conv) {
+        switch (conv) {
         case 'd':
         case 'i':
             if (format.len == 3)
