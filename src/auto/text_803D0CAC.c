@@ -7736,6 +7736,32 @@ void fn_8040E0F4(unsigned char *self, unsigned char channel)
         fn_8040FE08(self, (int)packet);
     }
 }
+
+void fn_8040E1A4(unsigned char *self, unsigned int flag, int level)
+{
+    extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
+    int mode;
+    unsigned int header;
+    unsigned char *packet;
+    unsigned char *payload;
+    if (self[0x6d] == 0)
+        mode = 1;
+    else
+        mode = 0;
+    header = (mode & 0x7f) << 1;
+    packet = fn_803E85A8(2);
+    if (packet != 0) {
+        *(unsigned short *)(packet + 4) = 9;
+        payload = packet + 0x11;
+        payload[0] = (header | 1) | (flag << 2);
+        payload[1] = ((-level | level) >> 31) & 0x10 | 0xf;
+        payload[2] = 1;
+        payload[3] = fn_8040F68C(3, payload);
+        *(unsigned short *)(packet + 2) = 4;
+        fn_8040FE08(self, (int)packet);
+    }
+}
+
 #pragma global_optimizer reset
 void fn_8040E268(unsigned char *self, unsigned char channel)
 {
@@ -7894,6 +7920,27 @@ void fn_8040FA3C(unsigned char *entry)
     if (lbl_80548508[0x414] >= 4)
         fn_803EAF94(0x90003, lbl_804CDF3C);
     fn_803EB5D0((int)(entry + 0x70));
+}
+
+void fn_8040FA94(unsigned char *self)
+{
+    unsigned short i;
+    for (i = 0; i < 0x3d; i++) {
+        if (self[(unsigned short)i + 0x24] != 0) {
+            self[0x74] = 0;
+            return;
+        }
+    }
+    if (self[0x74] != 0) {
+        int v = 0;
+        self[0x74] = 0;
+        fn_8040BD34(self, 8, (unsigned short *)v);
+    } else {
+        if (lbl_80548508[0x414] >= 4)
+            ((void (*)(int, char *, int))fn_803EAFAC)(0x90003, lbl_804CDEF8, 2);
+        *(void **)(self + 0x10) = self;
+        fn_803EB560(self, 0xb, 2);
+    }
 }
 
 void fn_8040FB58(unsigned char *timer)
@@ -8342,6 +8389,33 @@ void fn_80419940(int index, int channel)
     if (channel == -1)
         return;
     fn_803F08A0(p[0x8c3]);
+}
+
+extern unsigned char lbl_80550E90[];
+extern unsigned char lbl_805583D1;
+extern void fn_8041A090(int, int, void (*)(int, int));
+void fn_80419940(int, int);
+void fn_80419964(int index)
+{
+    int level;
+    int ch;
+    unsigned char *p;
+    memset(lbl_80550E90 + (index + 10) * 0x46 + 1, 0, 0x46);
+    lbl_805583D1 = 1;
+    p = lbl_8054CF90[index];
+    level = OSDisableInterrupts();
+    ch = *(int *)(p + 0x8bc);
+    OSRestoreInterrupts(level);
+    if (ch == -1)
+        return;
+    level = OSDisableInterrupts();
+    if (p[0x986] != 0) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    p[0x986] = 1;
+    OSRestoreInterrupts(level);
+    fn_8041A090(index, 0, fn_80419940);
 }
 
 int fn_80419A28(int index, int* out)
