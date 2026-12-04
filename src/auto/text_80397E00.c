@@ -1203,7 +1203,7 @@ unsigned short fn_8039DF6C(void)
         enc = 0;
         lbl_805570B0 = enc;
     }
-    lbl_80557D90 = fn_8039E468;
+    lbl_80557D90 = (void (*)(void))fn_8039E468;
     return (unsigned short)enc;
 }
 #pragma pop
