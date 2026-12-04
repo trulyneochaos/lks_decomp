@@ -2599,6 +2599,15 @@ DVDCommandBlock* fn_803AD30C(void)
     return 0;
 }
 
+void fn_803AD3F8(void)
+{
+    if (fn_803E428C(lbl_804F6BE0, fn_803AD3CC, lbl_804F6C6C) != 0) {
+        if (lbl_80557F20 != 0) {
+            lbl_80557F20(2, 0);
+        }
+    }
+}
+
 extern char lbl_804F6BE0[];
 extern char lbl_804F6C6C[];
 extern int lbl_80557F1C;
