@@ -2730,7 +2730,7 @@ int fn_803E4A4C(int chan, unsigned int flags)
     }
     return 1;
 }
-
+#pragma optimize_for_size reset
 void fn_803E4B18(int result, int *done)
 {
     *done = 1;
@@ -3127,6 +3127,11 @@ int fn_803E7B1C(void *data)
 void fn_803E7B28(void *a)
 {
     fn_803E6DB4(a, 0x205, 0x1d);
+}
+
+int fn_803E7B34(void *a)
+{
+    return fn_803E6E94(a, 0x205, 0x1d);
 }
 
 unsigned int fn_803E7B40(void)
