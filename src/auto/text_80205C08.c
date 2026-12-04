@@ -12,7 +12,7 @@ extern void fn_80116BC8(void *obj, char value);
 extern void *lbl_805575D8;
 extern void (*lbl_805575DC)(const char *);
 extern const char *lbl_80555040;
-extern const char **lbl_80473A48;
+extern const char *lbl_80473A48[];
 
 int fn_80205C08(Obj *arg)
 {
@@ -23,18 +23,18 @@ int fn_80205C08(Obj *arg)
     const char **tbl;
     int i;
     char *obj;
-    char t;
+    void *ret;
 
-    obj = (char *)fn_80122A28(2);
-    if (obj == 0) {
+    ret = fn_80122A28(2);
+    if (ret == 0) {
         return 0;
     }
-    obj -= 0xc;
+    obj = (char *)ret - 0xc;
     if (obj == 0) {
         return 0;
     }
     if (arg->unk0 == 0) {
-        t = arg->unk4;
+        result = arg->unk4;
     } else {
         tbl = lbl_80473A48;
         for (i = 0; i < 4; i++) {
@@ -47,8 +47,8 @@ int fn_80205C08(Obj *arg)
         }
         OSReport("tfsVMStack:%s\n", buf);
         OSReport(lbl_80555040);
-        t = 0;
+        result = 0;
     }
-    fn_80116BC8(obj, t);
+    fn_80116BC8(obj, result);
     return 1;
 }
