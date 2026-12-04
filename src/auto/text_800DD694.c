@@ -18,6 +18,11 @@ typedef struct {
 
 extern void *getStackPointer(void);
 
+static inline char *sp(void)
+{
+    return (char *)getStackPointer();
+}
+
 void fn_800DD694(short id, void *name)
 {
     int mgr;
