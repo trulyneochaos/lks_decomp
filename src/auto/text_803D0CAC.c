@@ -1680,7 +1680,7 @@ int fn_803DF124(void **args, int alignment)
     return fn_803DEA2C(args[1], alignment, (int)args[2]);
 }
 
-void fn_803DEADC(void* p);
+void fn_803DEADC();
 void fn_803DF134(void* self) {
     fn_803DEADC(*(char**)((char*)self + 4));
 }
@@ -1812,6 +1812,32 @@ __declspec(noinline) int ISFS_OpenAsync(const char *path, int mode, void (*callb
     memcpy(request, path, length + 1);
     return IOS_OpenAsync(request, mode, (int (*)(int, void *))_isfsFuncCb, request);
 }
+
+#pragma global_optimizer off
+extern int fn_803E1F10(int, int, void*, int, void*, int);
+extern int iosFree(int, void*);
+int fn_803E07FC(int fd, void *buf)
+{
+    int result = 0;
+    char *request = 0;
+
+    if (!buf || ((unsigned)buf & 31))
+        result = -101;
+    else {
+        request = iosAllocAligned(hId_80558304, 0x140, 32);
+        if (request == 0)
+            result = -118;
+        else {
+            result = fn_803E1F10(fd, 0xb, 0, 0, request, 8);
+            if (result == 0)
+                memcpy(buf, request, 8);
+        }
+    }
+    if (request != 0)
+        iosFree(hId_80558304, request);
+    return result;
+}
+#pragma global_optimizer reset
 
 int fn_803E08CC(int fd)
 {
@@ -6288,25 +6314,31 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
 #pragma optimize_for_size on
 int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
 {
+    int highA, highB, highC, highD, highE;
     if (p == 0) {
         p = fn_803E85A8(2);
         if (p == 0) return 0;
     }
+    highA = a >> 8;
+    highB = b >> 8;
+    highC = c >> 8;
+    highD = d >> 8;
+    highE = e >> 8;
     *(unsigned short *)(p + 2) = 13;
     *(unsigned short *)(p + 4) = 0;
     p[8] = 3;
     p[9] = 8;
     p[10] = 10;
     p[11] = a;
-    p[12] = a >> 8;
+    p[12] = highA;
     p[13] = b;
-    p[14] = b >> 8;
+    p[14] = highB;
     p[15] = c;
-    p[16] = c >> 8;
+    p[16] = highC;
     p[17] = d;
-    p[18] = d >> 8;
+    p[18] = highD;
     p[19] = e;
-    p[20] = e >> 8;
+    p[20] = highE;
     fn_803FBEB8();
     return 1;
 }
@@ -8897,6 +8929,30 @@ void fn_80419CE8(int index, int status)
         (*callback)(index, status);
     *callback = 0;
     entry[0x98c] = 0;
+}
+
+void fn_80419F5C(int index, int enabled)
+{
+    extern unsigned int lbl_805583D4;
+    unsigned char *entry = lbl_8054CF90[index];
+    int interrupts = OSDisableInterrupts();
+    int *state = (int *)(entry + 0x8d4);
+
+    if (*(int *)(entry + 0x8bc) == -1) {
+        OSRestoreInterrupts(interrupts);
+        return;
+    }
+    if (lbl_805583D4 == 0 && (enabled != 0 || *state != 1)) {
+        OSRestoreInterrupts(interrupts);
+        return;
+    }
+    if ((enabled == 0 && *state == 0) || (enabled == 1 && *state == 1)) {
+        OSRestoreInterrupts(interrupts);
+        return;
+    }
+    *state = ((0U - enabled) | enabled) >> 31;
+    *(int *)(entry + 0x8d0) = 1;
+    OSRestoreInterrupts(interrupts);
 }
 
 extern unsigned int lbl_805583D4;
