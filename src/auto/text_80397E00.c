@@ -2216,7 +2216,7 @@ static inline unsigned int __mftb_inline(void) { return __mftb(); }
 #pragma optimize_for_size on
 unsigned int OSGetTick(void)
 {
-    return (unsigned int)__mftb();
+    return __mftb_inline();
 }
 #pragma pop
 long long fn_803A338C(long long time)
@@ -2430,13 +2430,12 @@ int __OSWriteStateFlags(void *flags)
             return 0;
         }
         result = fn_803E4220(fileInfo);
-        if ((unsigned int)result != 0) {
-            return 0;
+        if (result == 0) {
+            return 1;
         }
-    } else {
         return 0;
     }
-    return 1;
+    return 0;
 }
 #pragma optimize_for_size reset
 int fn_803A4C34(int param_1, void* param_2)
@@ -4372,6 +4371,10 @@ void fn_803B73A4(void);
 void fn_803BC3C0(void);
 unsigned long fn_803BC480(void);
 void* fn_803BC488(void*);
+#pragma push
+#pragma force_active on
+static Ctx *const lbl_804FB280_a = (Ctx *)lbl_804FB280;
+#pragma pop
 void fn_803B73A8(void)
 {
     lbl_80558124 = 0;
