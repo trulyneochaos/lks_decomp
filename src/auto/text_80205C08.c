@@ -12,7 +12,7 @@ extern void fn_80116BC8(void *obj, char value);
 extern void *lbl_805575D8;
 extern void (*lbl_805575DC)(const char *);
 extern const char *lbl_80555040;
-extern const char *lbl_80473A48[];
+extern const char *lbl_80473A48[4];
 
 int fn_80205C08(Obj *arg)
 {
