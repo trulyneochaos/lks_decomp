@@ -10,7 +10,6 @@ struct VCallObj {
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
     virtual void v8() = 0;
     virtual void v9();
 };
