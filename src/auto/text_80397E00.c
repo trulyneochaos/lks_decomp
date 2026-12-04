@@ -74,6 +74,7 @@ unsigned int __cntlzw(unsigned int);
 extern int lbl_80558224;
 extern unsigned char lbl_805571F8[];
 extern float lbl_8055F0B8;
+extern float lbl_8055F0BC;
 
 typedef struct { unsigned int pad : 26; unsigned int f1 : 3; unsigned int f2 : 3; } GX2F58;
 typedef struct { unsigned int lo : 3; unsigned int hi : 3; unsigned int pad : 26; } GX2F58R;
@@ -5678,14 +5679,14 @@ void fn_803C22A8(int *self, int *a, int *b, float *c, float *d, float *e,
     unsigned int lo = (unsigned int)self[1];
     unsigned int hi = (unsigned int)self[0];
 
-    *a = *(unsigned char *)(lbl_805571F8 + ((hi >> 3) & 7));
-    *b = (hi >> 27) & 1;
+    *a = *(unsigned char *)(lbl_805571F8 + ((hi >> 5) & 7));
+    *b = (hi >> 4) & 1;
     *c = (float)(lo & 0xff) * lbl_8055F0B8;
-    *d = (float)((lo >> 16) & 0xff) * lbl_8055F0B8;
-    *e = (float)(short)(signed char)((hi >> 15) & 0xff) * 0.03125f;
-    *f = (hi >> 10) & 1;
-    *g = ((hi >> 23) & 1) == 0;
-    *h = (hi >> 11) & 3;
+    *d = (float)((lo >> 8) & 0xff) * lbl_8055F0B8;
+    *e = (float)(short)(signed char)((hi >> 9) & 0xff) * 0.03125f;
+    *f = (hi >> 21) & 1;
+    *g = ((hi >> 8) & 1) == 0;
+    *h = (hi >> 19) & 3;
 }
 
 int fn_803C238C(char* p) {
