@@ -243,6 +243,7 @@ typedef struct { unsigned int a : 23; unsigned int f : 2; unsigned int b : 7; } 
 typedef struct { unsigned int a : 12; unsigned int f19 : 1; unsigned int f18 : 1; unsigned int b : 18; } GXBF108;
 typedef struct { unsigned int a : 16; unsigned int f : 2; unsigned int b : 14; } GXBF254A;
 typedef struct { unsigned int a : 12; unsigned int f : 1; unsigned int b : 19; } GXBF254B;
+typedef struct { unsigned int f0 : 8; unsigned int f1 : 24; } GXBits19C;
 extern unsigned int* const __GXData;
 void fn_803B7B14(void);
 void fn_803B5D70(void);
@@ -2684,7 +2685,6 @@ int DVDInquiryAsync(char* cmd, void* addr, void* cb)
     void fn_803AB350();
     void DCInvalidateRange();
     unsigned int type;
-    int enabled;
     int result;
 
     *(int*)(cmd + 8) = 0xe;
@@ -2698,14 +2698,14 @@ int DVDInquiryAsync(char* cmd, void* addr, void* cb)
             DCInvalidateRange(*(void**)(cmd + 0x18), *(unsigned int*)(cmd + 0x14));
         }
     }
-    enabled = OSDisableInterrupts();
+    result = OSDisableInterrupts();
     *(int*)(cmd + 0xc) = 2;
-    result = fn_803AD1AC(2, cmd);
+    type = fn_803AD1AC(2, cmd);
     if (lbl_80557F10 == 0 && lbl_80557E84 == 0) {
         fn_803AB350();
     }
-    OSRestoreInterrupts(enabled);
-    return result;
+    OSRestoreInterrupts(result);
+    return type;
 }
 
 unsigned int fn_803AC928(unsigned int value)
