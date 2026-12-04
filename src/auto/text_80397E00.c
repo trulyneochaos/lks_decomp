@@ -3114,7 +3114,7 @@ void fn_803AA854(void)
     if (__OSInIPL != 0) return;
     MotorState_80557EF0 = 0;
     fn_803AF82C(1);
-    fn_803AF838(fn_803AAB68);
+    fn_803AF838((void (*)(void))fn_803AAB68);
 }
 
 void fn_803AAC4C(void)
