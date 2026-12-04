@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned long lbl_80557C50;
+extern float lbl_8055E4C8;
+
+typedef struct { float x, y, z; } Vec;
 void fn_803270EC(int arg0) {
     lbl_80557C50 = arg0;
 }
