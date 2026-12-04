@@ -16,14 +16,13 @@ public:
 struct Cls80147224 {
     char pad[0x10];
     Obj80147528 *o;
-    char pad2[0xc0];
+    float field_1c;
+    char pad2[0xb4];
     int field_d4;
     char pad3[0x8];
     int field_e0;
     int field_e4;
     float field_e8;
-    char pad4[0xc];
-    float field_1c;
 };
 extern "C" void fn_800651A8();
 extern "C" void fn_8020A620();
@@ -38,3 +37,30 @@ extern "C" float fn_8007235C(float);
 extern "C" void fn_80152504(void *, float);
 extern void *lbl_80557800;
 extern float lbl_8055A8E4;
+
+extern "C" void fn_80147224(Cls80147224 *p, int arg)
+{
+  void *g;
+  int v;
+  void *h;
+  float f;
+  fn_800651A8();
+  fn_8020A620();
+  g = lbl_80557800;
+  h = fn_8014E8E0(g, p->o->v8());
+  v = p->o->v2();
+  if (fn_8014B214(fn_8014A978(), v)) {
+    fn_80148B54((void *)v, 0);
+  }
+  fn_8014E774(h, 1, 1);
+  fn_8014E774(h, 2, 1);
+  p->field_d4 = 0;
+  v = fn_801336B4(p, &arg);
+  p->field_e0 = v;
+  p->field_e4 = v + 1;
+  f = fn_801479EC(p);
+  p->field_e8 = f;
+  f = fn_8007235C(f);
+  p->field_e8 = f;
+  fn_80152504(&p->field_1c, lbl_8055A8E4);
+}
