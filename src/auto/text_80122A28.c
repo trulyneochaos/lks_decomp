@@ -4,10 +4,36 @@
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80555040[];
-extern int lbl_80466690[];
+typedef struct { int n[4]; } NameTbl;
+extern const NameTbl lbl_80466690;
 extern int lbl_805575D8;
 extern int lbl_805575DC;
 
 int fn_80122A28(int self, int a, int b);
 void sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
+
+#pragma global_optimizer off
+int fn_80122A28(int self, int a, int b)
+{
+    char out[0x48];
+    int *p;
+    int i;
+
+    if (a == b) {
+        p = (int *)(self + ((b - 1) << 3));
+        if (*p == 0) {
+            return p[1];
+        }
+    } else {
+        NameTbl t = lbl_80466690;
+        sprintf(out, lbl_8049D6D8, t.n[b - 1]);
+        if (lbl_805575D8 != 0) {
+            ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, out);
+        }
+        OSReport(lbl_8049D6C8, out);
+        OSReport(lbl_80555040);
+    }
+    return 0;
+}
+#pragma global_optimizer reset
