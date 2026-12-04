@@ -2864,6 +2864,32 @@ void SCInit(void)
         BgJobStatus_80558348 = 2;
 }
 
+extern void fn_803E6314(void);
+void OpenCallbackFromReload(int result, void *block)
+{
+    if (result == 0) {
+        unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
+        char *entry = Control_80510200 + index * 4;
+        Control_80510200[0x159] = 1;
+        if (fn_803E3368((int *)(Control_80510200 + 8), *(void **)(entry + 0x16c),
+                        *(void **)(entry + 0x174), (int)fn_803E6314,
+                        (int *)(Control_80510200 + 0x94)) == 0)
+            return;
+    }
+    if (((unsigned char *)Control_80510200)[0x15a] == 0)
+        *(int *)(Control_80510200 + 0x160) = result;
+    {
+        unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
+        *(int *)(Control_80510200 + index * 4 + 0x17c) = 0;
+    }
+    if (Control_80510200[0x159]) {
+        if (fn_803E428C(Control_80510200 + 8, (void (*)(int, void *))fn_803E65C4,
+                        Control_80510200 + 0x94) == 0)
+            return;
+    }
+    fn_803E6488();
+}
+
 void fn_803E63FC(int p)
 {
     if (p == 0) {
@@ -4114,10 +4140,13 @@ int fn_803ED27C(unsigned char* a, int b, const void* c, int d)
     void (*cb)(int, void*);
     fn_803EB5E4(buf, a);
     fn_803CE4F0((char*)buf + 6, c, 0x20);
-    for (i = 1, j = 0x17; j != 0; j--) {
+    i = 1;
+    j = 0x17;
+    do {
         if ((unsigned)d == ((unsigned*)lbl_80495518)[i]) break;
         i++;
-    }
+        j--;
+    } while (j != 0);
     buf[0xfe] = i;
     cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     if (cb) cb(4, buf);
@@ -8302,8 +8331,9 @@ char *fn_804102A4(char *p, unsigned int id)
 void *fn_804102CC(void *self, unsigned id, void *after)
 {
     void *group;
-    int type;
     void *entry;
+    int type;
+    void *child;
     if (after == 0)
         group = ((void **)self)[2];
     else
@@ -8312,10 +8342,10 @@ void *fn_804102CC(void *self, unsigned id, void *after)
         for (entry = *(void **)group; entry; entry = *(void **)entry) {
             if (((unsigned short *)entry)[2] == 1 &&
                 ((int)((unsigned short *)entry)[3] >> 12) == 6) {
-                for (entry = ((void **)entry)[2]; entry; entry = *(void **)entry) {
-                    type = ((unsigned short *)entry)[3];
+                for (child = ((void **)entry)[2]; child; child = *(void **)child) {
+                    type = ((unsigned short *)child)[3];
                     if ((type >> 12) == 3 && (type & 4095) == 2 &&
-                        ((unsigned short *)entry)[4] == id)
+                        ((unsigned short *)child)[4] == id)
                         return group;
                 }
                 break;
