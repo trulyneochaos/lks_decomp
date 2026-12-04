@@ -20,6 +20,18 @@ typedef struct {
     int prec;
 } fmt_t;
 
+typedef struct {
+    unsigned char left;
+    unsigned char width_set;
+    unsigned char prec_set;
+    unsigned char prec_set2;
+    unsigned char pad1;
+    unsigned char len;
+    short pad2;
+    int width;
+    int prec;
+} fmt_x;
+
 extern char stringBase0_80494708[];
 extern char wstringBase0_80557228;
 #include <stddef.h>
@@ -38,7 +50,6 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define longlong2str longlong2str_803CB018
 #define float2str float2str_803CB7A8
 #define double2hex double2hex_803CB2B8
-#pragma inline on
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
@@ -54,14 +65,16 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     char *buffer_end;
     char *buff_ptr;
     char *string_end;
-    const char space = ' ';
-    char fill_char = space;
-    char percent = '%';
-    char *str_base = stringBase0_80494708;
+    char fill_char;
+    char percent;
+    char *str_base;
 
-    buffer_end = buff + sizeof(buff) - 1;
     format_ptr = format_str;
     chars_written = 0;
+    fill_char = ' ';
+    percent = '%';
+    str_base = stringBase0_80494708;
+    buffer_end = buff + sizeof(buff) - 1;
 
     while (*format_ptr) {
         if (!(curr_format = strchr(format_ptr, '%'))) {
@@ -274,7 +287,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         field_width = num_chars;
 
         if (format.left != 0) {
-            char pad = (format.left == 2) ? '0' : space;
+            char pad = (format.left == 2) ? '0' : ' ';
             fill_char = pad;
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
@@ -311,5 +324,3 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
     return chars_written;
 }
-#pragma inline reset
-#pragma use_lmw_stmw reset
