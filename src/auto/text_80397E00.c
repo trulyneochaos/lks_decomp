@@ -2635,8 +2635,8 @@ void fn_803A743C(float *m, float a, float b, float c)
     m[13] = z;
     m[15] = z;
     m[5] = inv * (c * b) * s;
-    m[10] = inv * (-(c * b)) * s;
     u = inv / a;
+    m[10] = inv * (-(c * b)) * s;
     m[0] = u;
 }
 
@@ -2836,7 +2836,6 @@ int fn_803A8D0C(unsigned int msg)
     }
     count = lbl_80557E98 + 1;
     lbl_80557E98 = count;
-    count = lbl_80557E98;
     if (count == 2) {
         if (uMsg == lbl_80557EF8) {
             lbl_80557EF8 = uMsg;
@@ -3319,7 +3318,7 @@ void fn_803AAB68(unsigned int intType)
         OSCreateAlarm((int*)lbl_804F6B20);
         OSSetAlarm((OSAlarm*)lbl_804F6B20, (*(unsigned int*)0x800000F8 / 4 / 1000) * 100, (OSAlarmHandler)fn_803AA918);
     } else {
-        fn_803A86A0(0x27, 0);
+        fn_803A86A0(0x27, 0, 0);
         DVDLowRequestError(fn_803A8EC4);
     }
 }
@@ -4256,6 +4255,43 @@ void fn_803B7340(void) {
 
 void fn_803B73A4(void)
 {
+}
+
+extern int lbl_804FB2E0[];
+extern int lbl_804C42E0[];
+extern unsigned short lbl_80557188;
+extern unsigned short lbl_8055718A;
+extern unsigned short lbl_8055718C;
+extern void (*lbl_80558110)(void);
+void fn_803B7334(void);
+void fn_803B7340(void);
+void fn_803B7394(void);
+void fn_803B73A4(void);
+void fn_803BC3C0(void);
+unsigned long fn_803BC480(void);
+void* fn_803BC488(void*);
+void fn_803B73A8(void)
+{
+    lbl_80558124 = 0;
+    lbl_80558118 = (int)lbl_804C42E0;
+    lbl_805580F0 = (void (*)(void))lbl_8055718C;
+    lbl_80558108[0] = 0;
+    lbl_80558110 = fn_803B7334;
+    lbl_804FB2E0[0] = 0x40;
+    lbl_8055718C = 0xcd2;
+    lbl_80557188 = lbl_8055718A;
+    lbl_8055718A = lbl_8055718C;
+    lbl_804FA560_p = fn_803B7340;
+    lbl_804FB320_p = fn_803B7394;
+    lbl_804C7010_p = fn_803B73A4;
+    lbl_80558114 = 0;
+    OSInitThreadQueue((unsigned int*)lbl_80558108);
+    if (fn_803BC480() == 0) {
+        fn_803BC3C0();
+    }
+    fn_803BC488(lbl_804FB280);
+    while (lbl_80558118 == 0) {
+    }
 }
 
 void fn_803B7690(void) {
