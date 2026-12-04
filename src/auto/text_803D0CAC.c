@@ -1050,6 +1050,7 @@ void fn_803D9F20(void (*callback)(void)) {
 extern int fn_803E2D20(void*, void*, void*, int*, int, int);
 extern void nandGenerateAbsPath(char*, const char*);
 extern void nandConvertPath(char*, const char*, const char*);
+extern char s_currentDir_804C8A40[];
 extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
 #pragma global_optimizer off
