@@ -438,7 +438,7 @@ extern int __OSInIPL;
 
 extern unsigned short lbl_805570B0;
 extern void (*lbl_80557D90)(void);
-void fn_8039E468(void);
+unsigned char* fn_8039E468(int, unsigned char*, void*, void*);
 void fn_8039E564(void);
 extern unsigned int lbl_805580B4;
 int VIGetTvFormat(void);
@@ -2484,6 +2484,39 @@ int __OSWriteStateFlags(void *flags)
     }
     return 0;
 }
+
+int NWC24SuspendScheduler(void)
+{
+    int rt;
+    int closeRt;
+    int fd;
+    rt = fn_803A1F1C();
+    if (rt < 0)
+        return rt;
+    fd = IOS_Open(lbl_804BFDA0, 0);
+    if (fd < 0) {
+        if (fd == -6)
+            rt = -0x1d;
+        else
+            rt = -0x2a;
+    } else {
+        rt = 0;
+    }
+    if (rt >= 0) {
+        rt = fn_803E1F10(fd, 1, 0, 0, lbl_804F1E00, 0x20);
+        if (rt < 0)
+            rt = -0x2a;
+        else
+            rt = 0;
+        if (rt >= 0)
+            rt = *lbl_804F1E00;
+        closeRt = fn_803E1758((void *)fd);
+        if (closeRt < 0)
+            rt = closeRt;
+    }
+    return rt;
+}
+
 #pragma optimize_for_size reset
 int fn_803A4C34(int param_1, void* param_2)
 {
