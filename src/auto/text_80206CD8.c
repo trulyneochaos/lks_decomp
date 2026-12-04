@@ -14,7 +14,8 @@ extern char *lbl_80555040;
 
 int fn_80206CD8(int *arg)
 {
-    int r = fn_80122A28(2);
+    int type = arg[0];
+    int r = fn_80122A28(type);
     int v;
 
     if (r != 0)
@@ -22,14 +23,14 @@ int fn_80206CD8(int *arg)
     if (r == 0)
         return 0;
     *(unsigned char *)(r + 0x3e8) = 1;
-    if (*arg == 0) {
+    if (type == 0) {
         v = arg[1];
     } else {
         NameTbl t;
         char buf[0x40];
         const char *s;
         t = lbl_80473A48;
-        s = t.n[*arg];
+        s = t.n[type];
         sprintf(buf, lbl_8049D6D8, s, t.n[0]);
         if (lbl_805575D8)
             lbl_805575D8(lbl_805575DC, buf);
