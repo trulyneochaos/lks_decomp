@@ -68,6 +68,20 @@ typedef struct GlobalDtorChain {
 extern GlobalDtorChain *__global_destructor_chain;
 unsigned int __cntlzw(unsigned int);
 extern int lbl_80558224;
+
+typedef struct {
+    int count;
+    int unk4;
+    int hi0;
+    int lo0;
+    int hi1;
+    int lo1;
+    int hi2;
+    int lo2;
+    int unk20;
+    int unk24;
+    int active;
+} UnkTimeStruct;
 extern int lbl_80558220;
 extern char lbl_8050D144[];
 extern char lbl_8050D120[];
@@ -2107,6 +2121,20 @@ void fn_803A67AC(Mtx* m)
     p[5] = onezero;
 }
 
+extern float lbl_805570F0;
+void fn_803A680C(float (*a)[4], float (*b)[4], float (*c)[4])
+{
+    c[0][0] = a[0][0]*b[0][0] + a[0][1]*b[1][0] + a[0][2]*b[2][0] + a[0][3]*lbl_805570F0;
+    c[0][1] = a[0][0]*b[0][1] + a[0][1]*b[1][1] + a[0][2]*b[2][1] + a[0][3]*lbl_805570F0;
+    c[0][2] = a[0][0]*b[0][2] + a[0][1]*b[1][2] + a[0][2]*b[2][2] + a[0][3]*lbl_805570F0;
+    c[1][0] = a[1][0]*b[0][0] + a[1][1]*b[1][0] + a[1][2]*b[2][0] + a[1][3]*lbl_805570F0;
+    c[1][1] = a[1][0]*b[0][1] + a[1][1]*b[1][1] + a[1][2]*b[2][1] + a[1][3]*lbl_805570F0;
+    c[1][2] = a[1][0]*b[0][2] + a[1][1]*b[1][2] + a[1][2]*b[2][2] + a[1][3]*lbl_805570F0;
+    c[2][0] = a[2][0]*b[0][0] + a[2][1]*b[1][0] + a[2][2]*b[2][0] + a[2][3]*lbl_805570F0;
+    c[2][1] = a[2][0]*b[0][1] + a[2][1]*b[1][1] + a[2][2]*b[2][1] + a[2][3]*lbl_805570F0;
+    c[2][2] = a[2][0]*b[0][2] + a[2][1]*b[1][2] + a[2][2]*b[2][2] + a[2][3]*lbl_805570F0;
+}
+
 extern float __frsqrte(float);
 extern double fn_803D4BE0(double x);
 extern double fn_803D46D8(double x);
@@ -2619,10 +2647,15 @@ extern void fn_803AD3F8(void);
 extern void fn_803AD3CC(void);
 void fn_803AD454(unsigned int addr)
 {
-    if (addr == (unsigned int)(lbl_80557F1C + 1) * 0x80) {
-        DCFlushRange(lbl_804F6BE0 + 0x160, 0x80);
-        if (fn_803E3448(lbl_804F6BE0, lbl_804F6BE0 + 0x160, 0x80, fn_803AD3F8, lbl_804F6BE0 + 0x8c) != 0
-            && fn_803E428C(lbl_804F6BE0, fn_803AD3CC, lbl_804F6BE0 + 0x8c) != 0) {
+    char *base;
+    unsigned int i;
+
+    base = lbl_804F6BE0;
+    i = lbl_80557F1C;
+    if (addr == (i + 1) * 0x80) {
+        DCFlushRange(base + 0x160, 0x80);
+        if (fn_803E3448(base, base + 0x160, 0x80, fn_803AD3F8, base + 0x8c) != 0
+            && fn_803E428C(base, fn_803AD3CC, base + 0x8c) != 0) {
             if (lbl_80557F20 != 0) {
                 lbl_80557F20(2, 0);
             }
