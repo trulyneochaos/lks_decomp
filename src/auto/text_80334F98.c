@@ -7,7 +7,7 @@ extern char lbl_8048DE18[];
 extern char lbl_804AF935[];
 extern char lbl_804AF944[];
 extern char lbl_804AF95E[];
-extern char lbl_80556D10[];
+extern const int lbl_80556D10;
 
 void fn_8045BE3C(const char *, int, const char *, ...);
 void fn_80330140(void *, unsigned int);
@@ -31,9 +31,12 @@ void fn_80334F98(T *p, int idx, unsigned char *data)
     }
     {
         unsigned char *base = (unsigned char *)(p->unk0 + idx * 10);
-        unsigned int v0 = (data[0] | (data[3] << 12) | ((idx * 2 + 0xe0) << 24)) | 0x800000;
-        unsigned int v1 = (data[2] | (data[1] << 12) | ((idx * 2 + 0xe1) << 24)) | 0x800000;
-        fn_80330140(base + 0x40, v0);
-        fn_80330140(base + 0x45, v1);
+        unsigned char b0 = data[0];
+        unsigned char b1 = data[1];
+        unsigned char b2 = data[2];
+        unsigned char b3 = data[3];
+        int t = idx * 2;
+        fn_80330140(base + 0x40, (b0 | (b3 << 12) | ((t + 0xe0) << 24)) | 0x800000);
+        fn_80330140(base + 0x45, (b2 | (b1 << 12) | ((t + 0xe1) << 24)) | 0x800000);
     }
 }
