@@ -8298,11 +8298,12 @@ char *fn_804102A4(char *p, unsigned int id)
     return 0;
 }
 
+#pragma optimize_for_size on
 void *fn_804102CC(void *self, unsigned id, void *after)
 {
     void *group;
-    void *entry;
     int type;
+    void *entry;
     if (after == 0)
         group = ((void **)self)[2];
     else
@@ -8330,7 +8331,7 @@ void *fn_804102CC(void *self, unsigned id, void *after)
     }
     return 0;
 }
-
+#pragma optimize_for_size reset
 extern unsigned char lbl_80548920[];
 unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
 
