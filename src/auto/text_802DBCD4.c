@@ -24,4 +24,4 @@ void fn_802DBCD4(void *a, int n, float *out, float s)
         out[i] = s * (out[i] / sum);
     }
 }
-#pragma global_optimizer off
+#pragma unroll off
