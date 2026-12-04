@@ -31,19 +31,3 @@ int fn_801E4C0C(int *self)
     ((void (*)(void *, float))((int *)*obj)[0x24])(obj, lbl_8055BED4);
     return 1;
 }
-typedef struct UnkE4C0C UnkE4C0C;
-
-struct UnkE4C0C {
-    int count;
-    float value;
-};
-
-extern void *fn_80122A28();
-extern void OSReport(const char *fmt, ...);
-extern void *lbl_80473358[];
-extern char lbl_8049D6D8[];
-extern char lbl_8049D6C8[];
-extern void (*lbl_805575D8)(void *, char *);
-extern void *lbl_805575DC;
-extern const char *lbl_80555040;
-extern float lbl_8055BED4;
