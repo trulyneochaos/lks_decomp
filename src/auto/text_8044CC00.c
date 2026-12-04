@@ -48,6 +48,7 @@ extern int *lbl_80554E08[];
 extern void fn_8044FE5C(char *a, char *b, int c);
 extern void fn_8044E6D8(char *a, int b, int c, int d);
 extern void fn_8044FF78(char *a, char *b);
+extern float lbl_80557540;
 extern int lbl_804D5620[];
 extern char lbl_804D4890[];
 typedef struct Tbl4890 {
@@ -189,6 +190,38 @@ void fn_8044E508(int *node)
     OSRestoreInterrupts(en);
 }
 
+extern int fn_803B5800(void);
+#pragma sdata_threshold 0
+void fn_8044E594(void)
+{
+    char *b;
+    if (fn_803B5800() != 0 && lbl_80554938[0x132] == 0) {
+        int *v;
+        int z = 0;
+        b = (char *)&lbl_80554938[1];
+        lbl_80554E00[1] = (int)b;
+        v = (int *)lbl_80554E00[1];
+        v[0] = z;
+        v[0x13] = z;
+        v[0x26] = z;
+        v[0x39] = z;
+        v[0x4c] = z;
+        v[0x5f] = z;
+        v[0x72] = z;
+        v[0x85] = z;
+        v[0x98] = z;
+        v[0xab] = z;
+        v[0xbe] = z;
+        v[0xd1] = z;
+        v[0xe4] = z;
+        v[0xf7] = z;
+        v[0x10a] = z;
+        v[0x11d] = z;
+        lbl_80554938[0] = 0;
+        lbl_80554938[0x132] = (int *)1;
+    }
+}
+#pragma sdata_threshold 8
 void fn_8044E66C(void)
 {
     int i;
@@ -239,6 +272,51 @@ void fn_8044E908(char* p, unsigned char* s)
     *(int*)(p + 0x400) += 1;
 }
 
+void fn_8044E964(char *p)
+{
+    int i = 0;
+    int v1 = lbl_804D5620[0];
+    int v2 = lbl_804D5620[100];
+    int n;
+    for (n = 2; n != 0; n--) {
+        int a = (i & 0xff) * 4;
+        int b = i & 0xff;
+        i += 8;
+        *(int *)(p + a + 0x28) = *(int *)(p + 8);
+        *(int *)(p + a + 0x6c) = v2;
+        *(char *)(p + b + 0xec) = 0x40;
+        *(int *)(p + a + 0xac) = v1;
+        *(int *)(p + a + 0x2c) = *(int *)(p + 8);
+        *(int *)(p + a + 0x70) = v2;
+        *(char *)(p + b + 0xed) = 0x40;
+        *(int *)(p + a + 0xb0) = v1;
+        *(int *)(p + a + 0x30) = *(int *)(p + 8);
+        *(int *)(p + a + 0x74) = v2;
+        *(char *)(p + b + 0xee) = 0x40;
+        *(int *)(p + a + 0xb4) = v1;
+        *(int *)(p + a + 0x34) = *(int *)(p + 8);
+        *(int *)(p + a + 0x78) = v2;
+        *(char *)(p + b + 0xef) = 0x40;
+        *(int *)(p + a + 0xb8) = v1;
+        *(int *)(p + a + 0x38) = *(int *)(p + 8);
+        *(int *)(p + a + 0x7c) = v2;
+        *(char *)(p + b + 0xf0) = 0x40;
+        *(int *)(p + a + 0xbc) = v1;
+        *(int *)(p + a + 0x3c) = *(int *)(p + 8);
+        *(int *)(p + a + 0x80) = v2;
+        *(char *)(p + b + 0xf1) = 0x40;
+        *(int *)(p + a + 0xc0) = v1;
+        *(int *)(p + a + 0x40) = *(int *)(p + 8);
+        *(int *)(p + a + 0x84) = v2;
+        *(char *)(p + b + 0xf2) = 0x40;
+        *(int *)(p + a + 0xc4) = v1;
+        *(int *)(p + a + 0x44) = *(int *)(p + 8);
+        *(int *)(p + a + 0x88) = v2;
+        *(char *)(p + b + 0xf3) = 0x40;
+        *(int *)(p + a + 0xc8) = v1;
+    }
+}
+
 void fn_8044ED94(void* pp)
 {
     char* q = (char*)pp + 0xfc;
@@ -249,6 +327,45 @@ void fn_8044ED94(void* pp)
         *(int*)(p + 0x400) -= 1;
     }
     *(char**)(p + 0x3fc) = p + 0xfc;
+}
+
+extern int lbl_804D5820[];
+void fn_8044F0C8(char *self)
+{
+  int s = *(int *)(self + 0x30);
+  int v;
+  if (s == 2) return;
+  if (s > 1) {
+    if (s >= 4) return;
+    if (*(int *)(self + 0x34) < -0x2d00000) {
+      *(int *)(self + 0x30) = 4;
+      return;
+    }
+    *(int *)(self + 0x34) = *(int *)(self + 0x34) + *(int *)(self + 0x48);
+    return;
+  }
+  if (s == 0) {
+    v = *(int *)(self + 0x38) + *(int *)(self + 0x3c);
+    *(int *)(self + 0x38) = v;
+    if (v < 0x630000) {
+      *(int *)(self + 0x34) = lbl_804D5820[v >> 16];
+    } else {
+      *(int *)(self + 0x34) = 0;
+    }
+    if (*(int *)(self + 0x34) != 0) return;
+    *(int *)(self + 0x30) = 1;
+    return;
+  }
+  if (s < 0) return;
+  v = *(int *)(self + 0x34) + *(int *)(self + 0x40);
+  *(int *)(self + 0x34) = v;
+  if (v > *(int *)(self + 0x44)) {
+    *(int *)(self + 0x34) = *(int *)(self + 0x44);
+    *(int *)(self + 0x30) = 2;
+  }
+  if (*(int *)(self + 0x34) > -0x2d00000) return;
+  *(int *)(self + 0x30) = 4;
+  *(int *)(*(int *)(self + 8) + (unsigned char)self[0xc] * 0x200 + (unsigned char)self[0xd] * 4 + 0x408) = 0;
 }
 
 void fn_8044F1E0(char* p) { *(int*)(p + 0x2c) = *(int*)(*(char**)(p + 0x10) + 4) + lbl_804D5620[(unsigned char)p[0xe]]; }
@@ -322,6 +439,37 @@ void fn_8044F9D8(char *self)
 }
 
 void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
+
+void fn_8044FA88(int param_1)
+{
+  char *iVar3;
+  char *iVar1;
+  int iVar2;
+
+  iVar3 = lbl_8055493C[0] + param_1 * 0x4c;
+  iVar1 = *(char **)(iVar3 + 8);
+  if (iVar1 != 0) {
+    if ((*(int *)(iVar3 + 0x20) == 0) && (*(unsigned short *)(*(char **)(iVar3 + 4) + 0x38) == 0)) {
+      iVar2 = (int)(iVar1 + (unsigned)*(unsigned char *)(iVar3 + 0xc) * 0x200 + (unsigned)*(unsigned char *)(iVar3 + 0xd) * 4);
+      if (*(char **)(iVar2 + 0x408) == iVar3) {
+        *(int *)(iVar2 + 0x408) = 0;
+      }
+      *(int *)(iVar3 + 0x30) = 4;
+    }
+    fn_8044F0C8(iVar3);
+    if (*(int *)(iVar3 + 0x30) == 4) {
+      *(int *)(iVar3 + 8) = 0;
+      fn_8044D7FC(*(char **)(iVar3 + 4));
+      fn_8044E4DC(*(int *)(*(char **)(iVar3 + 4) + 0x18));
+      fn_803B5AD8(*(char **)(iVar3 + 4));
+      *(int *)(iVar1 + 0x404) = *(int *)(iVar1 + 0x404) - 1;
+    }
+    else {
+      fn_8044F258(iVar3);
+      fn_8044F50C(iVar3);
+    }
+  }
+}
 
 #pragma dont_inline on
 void fn_8044FF78(char *a, char *b) {
@@ -428,6 +576,80 @@ int fn_804504BC(int a, int b, unsigned int c)
     r = fn_803E233C(__esFd_80557530, 8, 2, 0, vec);
     __esFd_80557530 = -1;
     return r;
+}
+
+int ESP_DiGetTmd(unsigned int tmd, unsigned int *tmdSize)
+{
+    int rv = 0;
+    unsigned char __esBuf[256] __attribute__((aligned(32)));
+    IOSIoVector *v = (IOSIoVector *)(__esBuf + 256 - 6 * sizeof(IOSIoVector));
+    unsigned int *p1 = (unsigned int *)__esBuf;
+
+    if (__esFd_80557530 < 0 || tmdSize == 0) {
+        rv = -1017;
+        goto out;
+    }
+    if (tmd & 31) {
+        rv = -1017;
+        goto out;
+    }
+    if (tmd == 0) {
+        v[0].base = (unsigned char *)p1;
+        v[0].length = 4;
+        rv = IOS_Ioctlv(__esFd_80557530, 57, 0, 1, v);
+        if (rv == 0) {
+            *tmdSize = *p1;
+        }
+    } else {
+        if (*tmdSize == 0) {
+            rv = -1017;
+            goto out;
+        }
+        *p1 = *tmdSize;
+        v[0].base = (unsigned char *)p1;
+        v[0].length = 4;
+        v[1].base = (unsigned char *)tmd;
+        v[1].length = *tmdSize;
+        rv = IOS_Ioctlv(__esFd_80557530, 58, 1, 1, v);
+    }
+out:
+    return rv;
+}
+
+int fn_80450A40(int ticketId, unsigned int entries, unsigned int param_3, unsigned int *param_4)
+{
+    int rv = 0;
+    unsigned char buf[256] __attribute__((aligned(32)));
+    IOSIoVector *v = (IOSIoVector *)(buf + 256 - 6 * sizeof(IOSIoVector));
+    int *p1 = (int *)buf;
+    unsigned int *p2 = (unsigned int *)(buf + 32);
+    unsigned int zero = 0;
+
+    if (__esFd_80557530 < 0) {
+        rv = -1017;
+        goto out;
+    }
+    if (param_3 & 31) {
+        rv = -1017;
+        goto out;
+    }
+    *p1 = ticketId;
+    v[0].base = (unsigned char *)p1;
+    v[0].length = 8;
+    if (entries == zero) {
+        v[1].base = (unsigned char *)zero;
+        v[1].length = zero;
+    } else {
+        v[1].base = (unsigned char *)entries;
+        v[1].length = *param_4 << 3;
+        *p2 = *param_4;
+    }
+    v[2].base = (unsigned char *)p2;
+    v[2].length = 4;
+    rv = IOS_Ioctlv(__esFd_80557530, 0x16, 1, 2, v);
+    *param_4 = *p2;
+out:
+    return rv;
 }
 
 unsigned int fn_8045107C(unsigned int *p)
@@ -570,6 +792,28 @@ float fn_804525C4(float *a, float *b, float *out)
     if (out != 0)
         *out = dot;
     return sum;
+}
+
+extern float lbl_80557540;
+float fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
+{
+    float num = a->p.x * b->p.x + a->p.z * b->p.z;
+    float den;
+    if (!(__builtin_fabsf(num) > lbl_80557540))
+        return 2.0f;
+    den = a->p.x * b->n.x + a->p.z * b->n.z;
+    if (!(__builtin_fabsf(a->p.y + den) > lbl_80557540))
+        return 0.0f;
+    if (t != 0) {
+        float s = -(a->p.y + den) / num;
+        if (out != 0) {
+            out->x = a->p.x + a->n.x * s;
+            out->y = a->p.y + a->n.y * s;
+            out->z = a->p.z + a->n.z * s;
+        }
+        *t = s;
+    }
+    return 1.0f;
 }
 
 extern float lbl_8055F8B4;
