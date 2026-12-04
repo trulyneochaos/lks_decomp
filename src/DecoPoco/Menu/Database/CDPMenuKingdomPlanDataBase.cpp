@@ -28,6 +28,7 @@ extern "C" void OSReport(const char* fmt, ...);
 extern const char lbl_80485864[];
 extern const char lbl_80485858[];
 extern const char lbl_804AD084[];
+extern const char lbl_804AD0A4[];
 
 int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
@@ -68,6 +69,31 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 		}
 	}
 	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084, index, type);
+	return 0;
+}
+
+int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementImageType(int index, int type)
+{
+	int elemNum = 0;
+	unsigned int elemIndex = 0;
+	unsigned int count;
+
+	for (;;) {
+		count = mValCount;
+		if (!(elemIndex < count)) break;
+		if (!(elemNum < (unsigned int)index)) {
+			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, lbl_80485858, count, elemIndex);
+			elemIndex = 0;
+		}
+		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
+			if ((unsigned int)elemNum == (unsigned int)index) {
+				return (int)fn_8029EFA4(elemIndex, mElemImage);
+			}
+			elemNum++;
+		}
+		elemIndex++;
+	}
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x136, lbl_804AD084, index, type);
 	return 0;
 }
 
