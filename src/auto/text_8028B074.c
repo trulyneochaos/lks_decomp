@@ -14,8 +14,7 @@ int fn_8028B074(int a, unsigned int idx, unsigned int *out)
     int v;
 
     if (*(unsigned char *)(s + 0x11) != 0) {
-        fn_8045BE3C(0, 0x88, lbl_804A9CA0);
-    }
+        fn_8045BE3C(0, 0x88, lbl_804A9CA0);    }
     res = fn_80298B38(*(unsigned char *)(s + 0x10), *(int *)(s + 0x14), (void *)s);
     if (res == 0) {
         v = 0;
