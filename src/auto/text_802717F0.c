@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_80478B04[34];
+typedef struct {
+    int ids[17];
+} IdTable;
 int fn_80166CB8(void *a, int b);
 void fn_801669A8(void *a, int b, int c);
 void fn_80168024(void *a, int b);
