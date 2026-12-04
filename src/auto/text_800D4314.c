@@ -12,9 +12,12 @@ extern void fn_800D42A4(void *);
 extern void fn_800D4464(void *, short, int, int, short);
 typedef struct {
     char pad[0x10];
+    unsigned char flag;
     char sub[0x24];
 } L800D4314;
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_800D4314(short a, int b, int c, short d)
 {
     L800D4314 *self;
@@ -41,3 +44,5 @@ void fn_800D4314(short a, int b, int c, short d)
         dtor_8004B6C8(obj, 0);
     }
 }
+#pragma optimize_for_size reset
+#pragma use_lmw_stmw reset
