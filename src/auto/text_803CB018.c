@@ -19,7 +19,7 @@ extern unsigned long long __mod2u(unsigned long long, unsigned long long);
 extern unsigned long long __div2u(unsigned long long, unsigned long long);
 
 #pragma use_lmw_stmw on
-#pragma scheduling off
+#pragma scheduling on
 #pragma jump_table on
 
 #pragma global_optimizer off
