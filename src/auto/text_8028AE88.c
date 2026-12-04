@@ -3,7 +3,9 @@
 
 typedef struct {
     unsigned int a;
-    unsigned char b[4];
+    unsigned char b0;
+    unsigned char pad5[3];
+    unsigned char b8;
 } Out8028AE88;
 
 extern int fn_8028A814(void);
@@ -12,10 +14,12 @@ extern int fn_80298B38(unsigned char, unsigned int, unsigned int);
 extern void fn_8045BE3C(int, int, const char *);
 extern char lbl_804A9B38[];
 extern const char lbl_805564C8[];
-int fn_8028AE88(int self, int a2, unsigned int *out)
+int fn_8028AE88(int self, int a2, Out8028AE88 *out)
 {
-    unsigned char fmt[0x10];
+    unsigned char fmt[8];
     unsigned int *res;
+    unsigned int a;
+    unsigned int b;
     unsigned int tmp;
 
     if (fn_8028A814() != 3) {
@@ -25,19 +29,21 @@ int fn_8028AE88(int self, int a2, unsigned int *out)
         return 0;
     }
     tmp = *(unsigned int *)(self + 0x28);
-    if (fmt[9] != 3) {
+    if (fmt[1] != 3) {
         fn_8045BE3C((int)lbl_805564C8, 0x8b, lbl_804A9B38);
     }
-    res = (unsigned int *)fn_80298B38(fmt[8], *(unsigned int *)(fmt + 0xc), tmp);
+    res = (unsigned int *)fn_80298B38(fmt[0], *(unsigned int *)(fmt + 4), tmp);
     if (!res) {
         return 0;
     }
-    *out = *res;
-    out[1] = *((unsigned char *)res + 8);
+    a = *res;
+    b = *((unsigned char *)res + 8);
+    out->a = a;
+    out->b0 = b;
     if (*(unsigned short *)(self + 6) >= 0x103) {
-        *((unsigned char *)out + 8) = *((unsigned char *)res + 9) != 0;
+        out->b8 = *((unsigned char *)res + 9) != 0;
     } else {
-        *((unsigned char *)out + 8) = 0;
+        out->b8 = 0;
     }
     return 1;
 }
