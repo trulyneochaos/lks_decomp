@@ -2049,6 +2049,21 @@ int OSDisableScheduler(void)
 extern volatile int RunQueueHint_80557DD4;
 extern int SelectThread(int);
 void fn_803A0474(char *);
+typedef struct OSThread {
+    struct OSThread* next;
+    struct OSThread* prev;
+    unsigned short state;
+    unsigned short attr;
+    int suspend;
+    int priority;
+    void* queue;
+} OSThread;
+typedef struct OSThreadQueue {
+    OSThread* head;
+    OSThread* tail;
+} OSThreadQueue;
+extern OSThreadQueue lbl_804F1410[32];
+extern volatile int RunQueueBits_80557DD8;
 void fn_803A2770(void *thread)
 {
     char *cur;
@@ -2600,9 +2615,9 @@ void fn_803A743C(float *m, float a, float b, float c)
     float t;
     float inv;
     float s;
+    float u;
     t = (float)fn_803D4CB8((double)(lbl_8055EF74 * (lbl_8055EF70 * a)));
     inv = lbl_8055EF60 / t;
-    m[0] = inv / a;
     m[14] = lbl_8055EF6C;
     m[1] = lbl_8055EF68;
     m[2] = lbl_8055EF68;
@@ -2613,11 +2628,13 @@ void fn_803A743C(float *m, float a, float b, float c)
     m[7] = lbl_8055EF68;
     m[8] = lbl_8055EF68;
     m[9] = lbl_8055EF68;
+    u = inv / a;
     m[5] = inv * (c * b) * s;
     m[12] = lbl_8055EF68;
     m[13] = lbl_8055EF68;
     m[15] = lbl_8055EF68;
     m[10] = inv * (-(c * b)) * s;
+    m[0] = u;
 }
 
 void fn_803A75E4(Vec3 *v, Vec3 *out)
