@@ -7,7 +7,7 @@ typedef struct {
 
 extern void OSReport(const char *fmt, ...);
 extern int sprintf(char *str, const char *fmt, ...);
-extern void *fn_80122A28(void *, int, int);
+extern void *fn_80122A28(void *, int);
 extern void *lbl_805575D8;
 extern void (*lbl_805575DC)(const char *);
 extern const char *lbl_80555040;
@@ -23,8 +23,10 @@ int fn_80204744(Obj *arg)
     int i;
     Obj *obj;
     void **vtbl;
+    float zero;
 
-    obj = (Obj *)fn_80122A28(0, 2, 0);
+    zero = 0.0f;
+    obj = (Obj *)fn_80122A28(0, 2);
     if (obj == 0) {
         return 0;
     }
