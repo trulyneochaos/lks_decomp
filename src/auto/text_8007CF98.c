@@ -40,7 +40,7 @@ int fn_8007CF98(int a, int b)
             v = fn_80331C2C(lbl_804D8EE0.c, t);
             x[2] = v;
             x[1] = v;
-            fn_80086ABC(&lbl_804D8EE0.b, x, buf);
+            fn_8007FABC(lbl_804D8EE0.b, x, buf);
             return 1;
         }
         OSReport(lbl_8045FDD0 + 0x32, t);
