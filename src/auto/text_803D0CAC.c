@@ -4153,7 +4153,7 @@ int fn_803ED27C(unsigned char* a, int b, const void* c, int d)
         if ((unsigned)d == ((unsigned*)lbl_80495518)[i]) break;
         i++;
         j--;
-    } while (j != 0);
+    } while (--j != 0);
     buf[0xfe] = i;
     cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     if (cb) cb(4, buf);
@@ -7030,6 +7030,27 @@ int fn_80403EA4(void *handle, unsigned char *data)
     fn_80404480(p, 0x17, data);
     return 1;
 }
+
+extern char lbl_804CBFFC[];
+extern char lbl_804CC028[];
+int fn_80403F5C(void *arg, unsigned short *data)
+{
+    void *entry;
+    if (lbl_80547D20[0] >= 3)
+        ((void (*)(int, void *, void *, unsigned short))fn_803EAFC4)(0x80002, lbl_804CBFFC, arg, *data);
+    entry = fn_804091C8(0, arg);
+    if (entry == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, void *, void *))fn_803EAFAC)(0x80001, lbl_804CC028, arg);
+        return 0;
+    }
+    if (*data == 0)
+        fn_80404480(entry, 0x18, data);
+    else
+        fn_80404480(entry, 0x19, data);
+    return 1;
+}
+
 #pragma global_optimizer reset
 extern unsigned char lbl_804CC054[], lbl_804CC078[];
 extern void *fn_804091C8(int, void *);
