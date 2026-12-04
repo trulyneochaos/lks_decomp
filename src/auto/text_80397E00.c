@@ -69,6 +69,8 @@ extern GlobalDtorChain *__global_destructor_chain;
 unsigned int __cntlzw(unsigned int);
 extern int lbl_80558224;
 
+typedef struct { unsigned int pad : 26; unsigned int f1 : 3; unsigned int f2 : 3; } GX2F58;
+
 typedef struct {
     int count;
     int unk4;
@@ -1718,6 +1720,47 @@ int fn_803A08E4(unsigned int arg)
     return 2;
 }
 
+extern unsigned char fn_8039943C(void);
+void __OSStopPlayRecord(void);
+int __OSUnRegisterStateEvent(void);
+int OSDisableScheduler(void);
+void __OSShutdownDevices(unsigned int);
+int OSEnableScheduler(void);
+void fn_803A5E90(void*);
+void fn_803A059C(unsigned int, int);
+extern int __OSInNandBoot;
+extern int __OSInReboot;
+int __OSInitSTM(void);
+void __OSHotReset(void);
+void OSPanic(const char*, int, const char*, ...);
+extern char lbl_804B3A80[];
+extern char lbl_804B3A8C[];
+void fn_803A0A6C(void* self)
+{
+    unsigned char state = fn_8039943C();
+
+    __OSStopPlayRecord();
+    __OSUnRegisterStateEvent();
+    if (state == 0x81) {
+        OSDisableScheduler();
+        __OSShutdownDevices(4);
+        OSEnableScheduler();
+        fn_803A5E90(self);
+    } else if (state == 0x80) {
+        OSDisableScheduler();
+        __OSShutdownDevices(4);
+        OSEnableScheduler();
+        fn_803A059C((unsigned int)self, 0);
+    }
+    OSDisableScheduler();
+    __OSShutdownDevices(1);
+    if (__OSInNandBoot || __OSInReboot) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic(lbl_804B3A80, 0x3d3, lbl_804B3A8C);
+}
+
 int __OSSyncSram(void)
 {
     return Scb_804F10A0.sync;
@@ -2154,7 +2197,7 @@ int fn_803A5BCC(int param_1)
     v2 = *(unsigned int *)(param_1 + 8);
     v1 = *(unsigned int *)(param_1 + 4);
     if (fn_80450550(v1, v2, 0, &a) == 0 && a == 1) {
-        sprintf(buf, lbl_804BFEC0, v1, v2);
+        sprintf(buf, lbl_804BFEC0, (int)v1, (int)v2);
         if (fn_803E5448(buf, &b, &c) == 0 && c > 2) {
             return 1;
         }
@@ -2337,6 +2380,28 @@ void fn_803A768C(const float* a, const float* b, float* dst)
     dst[2] = a[0]*b[1] - a[1]*b[0];
 }
 
+void fn_803A77A0(Vec3 *v, Vec3 *axis, Vec3 *out)
+{
+    Vec3 u, n;
+    float t, k;
+    float x, y, z;
+
+    x = -v->x;
+    y = -v->y;
+    z = -v->z;
+    u.x = x;
+    u.y = y;
+    u.z = z;
+    fn_803A75E4(&u, &u);
+    fn_803A75E4(axis, &n);
+    t = fn_803A766C((float*)&u, (float*)&n);
+    k = lbl_8055EF84 * t;
+    out->x = k * n.x - u.x;
+    out->y = k * n.y - u.y;
+    out->z = k * n.z - u.z;
+    fn_803A75E4(out, out);
+}
+
 float fn_803A7874(float *a, float *b) {
     float dx = a[1] - b[1];
     float dy = a[0] - b[0];
@@ -2371,17 +2436,14 @@ extern char lbl_804C0198[];
 extern char lbl_80557100;
 int fn_803A8488(int self, int a, int b, int c, int d, int e)
 {
+    int off;
     if (!(c >= 0) || !((unsigned int)c <= *(unsigned int *)(self + 0x34)))
         OSPanic(lbl_804C0198, 0x337, &lbl_80557100);
     if (!(c + b >= 0) || !((unsigned int)(c + b) < (unsigned int)(*(int *)(self + 0x34) + 0x20)))
         OSPanic(lbl_804C0198, 0x33d, &lbl_80557100);
-    {
-        int off = *(int *)(self + 0x30);
-        void *cb = (void*)fn_803A8558;
-        int off2 = off + (c >> 2);
-        *(int *)(self + 0x38) = d;
-        fn_803AC608(self, a, b, off2, cb, e);
-    }
+    off = *(int *)(self + 0x30);
+    *(int *)(self + 0x38) = d;
+    fn_803AC608(self, a, b, off + (c >> 2), (void*)fn_803A8558, e);
     return 1;
 }
 
@@ -2470,6 +2532,36 @@ void fn_803A8E00(void)
     lbl_80557E80 = lbl_80557E80 + 1;
     OSRestoreInterrupts(level);
     fn_803AF3C8(0, 0, fn_803A967C);
+}
+
+extern void fn_803ADC68(unsigned int, void (*)(void));
+extern unsigned long DVDLowGetImmBufferReg(void);
+void fn_803A95A8(unsigned int intType)
+{
+    int level;
+    unsigned int i;
+    unsigned int* p;
+
+    level = OSDisableInterrupts();
+    i = lbl_80557E80;
+    if (i != 0) {
+        p = (unsigned int*)__ErrorInfo;
+        *(unsigned int*)((char*)p + i * 0x14 + 0x14) = intType;
+    } else {
+        p = (unsigned int*)__ErrorInfo;
+        *(unsigned int*)((char*)p + 0x78) = intType;
+    }
+    lbl_80557E80 = i;
+    OSRestoreInterrupts(level);
+    if (intType == 0x10) {
+        fn_803ADC68(0x1234568, fn_803A8CD0);
+    } else if (intType == 0x20) {
+        fn_803ADC68(0x1234569, fn_803A8CD0);
+    } else if ((intType & 2) != 0) {
+        fn_803ADC68(0x1234567, fn_803A8CBC);
+    } else {
+        fn_803ADC68((unsigned int)DVDLowGetImmBufferReg(), fn_803A8CBC);
+    }
 }
 
 void fn_803AB32C(void)
@@ -2644,6 +2736,8 @@ void fn_803AAC4C(void)
 {
     int level;
     unsigned int *p;
+    unsigned int i;
+    unsigned int tick;
 
     fn_803B0490(0);
     level = OSDisableInterrupts();
@@ -2651,11 +2745,14 @@ void fn_803AAC4C(void)
         lbl_80557E80 = 0;
     }
     p = (unsigned int *)__ErrorInfo;
-    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x1c) = 0x25;
-    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x20) = 0;
-    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x24) = 0;
-    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x2c) = OSGetTick();
-    lbl_80557E80 = lbl_80557E80 + 1;
+    i = lbl_80557E80;
+    *(unsigned int *)((char *)p + i * 0x14 + 0x1c) = 0x25;
+    *(unsigned int *)((char *)p + i * 0x14 + 0x20) = 0;
+    *(unsigned int *)((char *)p + i * 0x14 + 0x24) = 0;
+    tick = OSGetTick();
+    i = lbl_80557E80;
+    lbl_80557E80++;
+    *(unsigned int *)((char *)p + i * 0x14 + 0x2c) = tick;
     OSRestoreInterrupts(level);
     fn_803AFCDC(0x20000, fn_803AAD14);
 }
@@ -4746,20 +4843,23 @@ extern float lbl_8055F070;
 extern float lbl_8055F084;
 void fn_803C1708(int self, float a, float b)
 {
-    int mode = 1;
-    float f4 = lbl_8055F058;
-    float f3 = lbl_8055F058;
+    int mode;
+    float f4;
+    float f3;
 
-    if (a >= lbl_8055F058) {
-        if (!(b <= lbl_8055F058 || b > lbl_8055F070)) {
-            if (b >= lbl_8055F070)
-                mode = 3;
-            else
-                mode = 2;
-        }
-    } else {
+    if (a < lbl_8055F058) {
         mode = 0;
+    } else {
+        if (b <= lbl_8055F058 || b >= lbl_8055F070) {
+            mode = 0;
+        } else if (b >= lbl_8055F070) {
+            mode = 3;
+        } else {
+            mode = 2;
+        }
     }
+    f4 = lbl_8055F058;
+    f3 = lbl_8055F058;
     switch (mode) {
     case 0:
         break;
