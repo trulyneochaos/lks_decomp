@@ -2886,7 +2886,6 @@ extern unsigned int lbl_80557F14;
 extern unsigned int lbl_80557E98;
 void fn_803AAC4C(void);
 
-extern void fn_803ACCEC(void);
 int fn_803A82A4(void *self)
 {
     fn_803ACCEC();
@@ -4656,6 +4655,8 @@ void fn_803B8910(char *param_1, unsigned int *param_2)
     *(unsigned int *)(param_1 + 0xa2) = param_2[3];
     uVar1 = *(unsigned short *)((char *)param_2 + 2);
     switch (uVar1) {
+    case 0:
+        break;
     case 10:
         *(unsigned int *)(param_1 + 0xa6) = 0;
         *(unsigned int *)(param_1 + 0xaa) = 0;
@@ -5208,6 +5209,34 @@ void GXInitFifoBase(int *f, int base, unsigned int size)
         f[7] = f[7] + f[2];
     OSRestoreInterrupts(e);
 }
+
+extern const char lbl_804C7420[];
+extern const char lbl_804C7438[];
+int fn_803BE290(void)
+{
+    int match = 0;
+    int write;
+    int read;
+
+    if (!lbl_80558210)
+        return 0;
+    if (!lbl_80558211)
+        return 0;
+    if (*(unsigned int *)lbl_8050D144 == *(unsigned int *)lbl_8050D120)
+        match++;
+    if (*(unsigned int *)(lbl_8050D144 + 4) == *(unsigned int *)(lbl_8050D120 + 4))
+        match++;
+    if (match == 2)
+        return 1;
+    write = *(unsigned int *)lbl_8050D120 - *(unsigned int *)lbl_8050D144;
+    read = *(unsigned int *)(lbl_8050D120 + 4) - *(unsigned int *)(lbl_8050D144 + 4);
+    if ((write > 0 && read > 0) || (write < 0 && read < 0))
+        return 0;
+    OSReport(lbl_804C7420, *(unsigned int *)lbl_8050D120, *(unsigned int *)(lbl_8050D120 + 4));
+    OSReport(lbl_804C7438, *(unsigned int *)lbl_8050D120, *(unsigned int *)(lbl_8050D120 + 4));
+    return 0;
+}
+
 #pragma optimize_for_size reset
 extern unsigned char lbl_80558211;
 unsigned char fn_803BE7F8(void)
