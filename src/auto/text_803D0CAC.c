@@ -1144,14 +1144,9 @@ int fn_803DCC24(void)
 #pragma pop
 void fn_803DCC54(void)
 {
-    unsigned char f = TRK_Use_BBA;
-    unsigned int p;
-    if (f == 0) {
-        p = (unsigned int)gDBCommTable.unk_0x4;
-        if (p != 0) {
-            ((double (*)(void))p)();
-            (void)TRK_Use_BBA;
-        }
+    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
+        gDBCommTable.unk_0x4(&gDBCommTable);
+        (void)TRK_Use_BBA;
     }
 }
 #pragma optimize_for_size reset
@@ -2679,7 +2674,7 @@ extern unsigned int fn_803C5B80(unsigned int a, unsigned int b, int c, unsigned 
 void fn_803E4B18(int result, int *done);
 int fn_803E4A4C(int chan, unsigned int flags)
 {
-    volatile int done = 0;
+    int done = 0;
     unsigned long long start, now;
     unsigned int timeout;
     unsigned int ticks;
@@ -6924,11 +6919,7 @@ unsigned char fn_80401340(unsigned int id)
     unsigned char *entry = 0;
     unsigned int offset;
     if (!base[0x400]) return 1;
-    if (id <= 16 && (offset = id * 0x34, entry = base + offset, base[offset])) {
-        /* Valid entry. */
-    } else {
-        return 5;
-    }
+    if (id > 16 || (offset = id * 0x34, entry = base + offset, !base[offset])) return 5;
     entry[0xc] = 1;
     fn_803EB5D0((int)(entry + 0x1c));
     if (entry[0xa] == 1) {
