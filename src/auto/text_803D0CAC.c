@@ -2782,6 +2782,7 @@ int fn_803E4DFC(int *info, int callback, int *block)
 
 extern char s_currentDir_804C8A40[];
 extern char* strcpy(char*, const char*);
+extern char* strcpy(char*, const char*);
 void fn_803E4E44(int result, void* block)
 {
     if (result == 0) {
