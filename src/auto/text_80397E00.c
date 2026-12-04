@@ -1932,12 +1932,22 @@ int fn_803A08E4(unsigned int);
 void __OSReturnToMenu(unsigned char menuMode)
 {
     unsigned char state[32];
+    unsigned char discState;
+    unsigned int flags;
 
     __OSStopPlayRecord();
     __OSUnRegisterStateEvent();
     __DVDPrepareReset();
     __OSReadStateFlags(state);
-    state[6] = fn_803A08E4(state[6]);
+    discState = state[6];
+    if (__DVDGetCoverStatus() != 2) {
+        discState = 3;
+    } else if (discState == 1 && __OSGetRTCFlags(&flags) != 0 && flags == 0) {
+        discState = 1;
+    } else {
+        discState = 2;
+    }
+    state[6] = discState;
     state[5] = 3;
     state[7] = menuMode;
     __OSClearRTCFlags();
@@ -4717,8 +4727,6 @@ void fn_803B8910(char *param_1, unsigned int *param_2)
     *(unsigned int *)(param_1 + 0xa2) = param_2[3];
     uVar1 = *(unsigned short *)((char *)param_2 + 2);
     switch (uVar1) {
-    case 0:
-        break;
     case 10:
         *(unsigned int *)(param_1 + 0xa6) = 0;
         *(unsigned int *)(param_1 + 0xaa) = 0;
@@ -5276,9 +5284,9 @@ extern const char lbl_804C7420[];
 extern const char lbl_804C7438[];
 int fn_803BE290(void)
 {
-    int match = 0;
-    int write;
-    int read;
+    unsigned int match = 0;
+    unsigned int write;
+    unsigned int read;
 
     if (lbl_80558210 == 0 || lbl_80558211 == 0)
         return 0;
@@ -5290,7 +5298,7 @@ int fn_803BE290(void)
         return 1;
     write = *(unsigned int *)lbl_8050D120 - *(unsigned int *)lbl_8050D144;
     read = *(unsigned int *)(lbl_8050D120 + 4) - *(unsigned int *)(lbl_8050D144 + 4);
-    if ((write > 0 && read > 0) || (write < 0 && read < 0))
+    if (((int)write > 0 && (int)read > 0) || ((int)write < 0 && (int)read < 0))
         return 0;
     OSReport(lbl_804C7420, *(unsigned int *)lbl_8050D120, *(unsigned int *)(lbl_8050D120 + 4));
     OSReport(lbl_804C7438, *(unsigned int *)lbl_8050D120, *(unsigned int *)(lbl_8050D120 + 4));
