@@ -8,6 +8,7 @@ public:
 	char* GetListText(int index);
 	char* GetListImage(int index);
 	int GetKingdomPlanElementTextType(int index, int type);
+	int GetKingdomPlanElementImageType(int index, int type);
 private:
 	void* mPackFile;
 	char* mListName;
@@ -48,5 +49,25 @@ char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 {
 	return fn_8029EFA4(index, mListImage);
+}
+
+int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
+{
+	int elemNum = 0;
+	int elemIndex = 0;
+
+	for (; (unsigned int)elemIndex < (unsigned int)mValCount; elemIndex++) {
+		if ((unsigned int)elemNum >= (unsigned int)index) {
+			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, lbl_80485858, type, elemNum);
+		}
+		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
+			if ((unsigned int)elemNum == (unsigned int)index) {
+				return (int)fn_8029EFA4(elemIndex, mElemText);
+			}
+			elemNum++;
+		}
+	}
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084, index, type);
+	return 0;
 }
 
