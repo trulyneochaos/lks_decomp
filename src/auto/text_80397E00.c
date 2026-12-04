@@ -2386,6 +2386,32 @@ void fn_803ACDD8(int arg0) {
     lbl_80557EC0 = arg0;
 }
 
+extern unsigned int lbl_80557EE8;
+extern unsigned int lbl_80557EEC;
+unsigned long fn_803B0188(void);
+unsigned int __DVDGetCoverStatus(void)
+{
+    unsigned long reg;
+    long long time;
+
+    lbl_80557EC0 = 0;
+    fn_803B01A4((void (*)(void))fn_803ACDD8);
+    while (lbl_80557EC0 == 0) {
+    }
+    if (!(lbl_80557EC0 & 1)) {
+        return 0;
+    }
+    reg = fn_803B0188();
+    time = __OSGetSystemTime() - *(long long*)&lbl_80557EE8;
+    if (time < (long long)((*(unsigned int*)0x800000F8 >> 2) / 1000 * 100)) {
+        return 0;
+    }
+    if (reg & 1) {
+        return 1;
+    }
+    return 2;
+}
+
 void fn_803ACEA8(void)
 {
     lbl_80557EC0 = 0;
@@ -2528,6 +2554,32 @@ DVDCommandBlock* fn_803AD30C(void)
     }
     OSRestoreInterrupts(enabled);
     return 0;
+}
+
+extern char lbl_804F6BE0[];
+extern char lbl_804F6C6C[];
+extern int lbl_80557F1C;
+extern void (*lbl_80557F20)(int, int);
+extern void DCFlushRange(void*, unsigned int);
+extern int fn_803E3448(char*, char*, unsigned int, void*, char*);
+extern int fn_803E428C(char*, void*, char*);
+extern void fn_803AD3F8(void);
+extern void fn_803AD3CC(void);
+void fn_803AD454(unsigned int addr)
+{
+    if (addr == (unsigned int)(lbl_80557F1C + 1) * 0x80) {
+        DCFlushRange(lbl_804F6BE0 + 0x160, 0x80);
+        if (fn_803E3448(lbl_804F6BE0, lbl_804F6BE0 + 0x160, 0x80, fn_803AD3F8, lbl_804F6BE0 + 0x8c) != 0
+            && fn_803E428C(lbl_804F6BE0, fn_803AD3CC, lbl_804F6BE0 + 0x8c) != 0) {
+            if (lbl_80557F20 != 0) {
+                lbl_80557F20(2, 0);
+            }
+            return;
+        }
+    }
+    if (lbl_80557F20 != 0) {
+        lbl_80557F20(2, 0);
+    }
 }
 
 extern unsigned long FatalFunc_80557F28;
@@ -5438,6 +5490,50 @@ unsigned long strlen(const char* s)
         n++;
     } while (*p != 0);
     return n;
+}
+
+int *__va_arg(char *p, int type)
+{
+    signed char gpr;
+    char *gp = p;
+    int n = 8;
+    int gpr_off = 4;
+    int align = 4;
+    int fpr_off = 0;
+    int sz = 4;
+    int r0 = 0;
+    int *ret;
+    int m;
+
+    gpr = *p;
+    if (type == 3) {
+        gpr = p[1];
+        gp = p + 1;
+        n = 8;
+        fpr_off = 0x20;
+        sz = 8;
+    }
+    if (type == 2) {
+        n = 8;
+        gpr_off = 7;
+        if (gpr & 1)
+            r0 = 1;
+        align = 2;
+    }
+    if (gpr < gpr_off) {
+        int i = gpr + r0;
+        int base = *(int *)(p + 8);
+        *gp = (char)(i + align);
+        ret = (int *)(i * sz + base + fpr_off);
+    } else {
+        m = ~(n - 1);
+        *gp = 8;
+        ret = (int *)(m & (n + *(int *)(p + 4)) - 1);
+        *(int *)(p + 4) = (int)ret + n;
+    }
+    if (type == 0)
+        ret = (int *)*ret;
+    return ret;
 }
 
 void __register_global_object(void *obj, void *dtor, GlobalDtorChain *chain)
