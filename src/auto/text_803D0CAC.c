@@ -2898,8 +2898,7 @@ void SCInit(void)
 
 extern void fn_803E6314(void);
 #pragma push
-#pragma inline off
-#pragma global_optimizer off
+#pragma auto_inline off
 void OpenCallbackFromReload(int result, void *block)
 {
     if (result == 0) {
@@ -2917,7 +2916,7 @@ void OpenCallbackFromReload(int result, void *block)
         unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
         *(int *)(Control_80510200 + index * 4 + 0x17c) = 0;
     }
-    if (Control_80510200[0x159]) {
+    if (((unsigned char *)Control_80510200)[0x159]) {
         if (fn_803E428C(Control_80510200 + 8, (void (*)(int, void *))fn_803E65C4,
                         Control_80510200 + 0x94) == 0)
             return;
@@ -3093,6 +3092,11 @@ extern int fn_803E6E94(void *, unsigned int, unsigned int);
 int fn_803E7B1C(void *data)
 {
     return fn_803E6E94(data, 0x461, 0x1c);
+}
+
+void fn_803E7B28(void *a)
+{
+    fn_803E6DB4(a, 0x205, 0x1d);
 }
 
 unsigned int fn_803E7B40(void)
@@ -4179,9 +4183,9 @@ int fn_803ED27C(unsigned char* a, int b, const void* c, int d)
     j = 0x17;
     do {
         if ((unsigned)d == ((unsigned*)lbl_80495518)[i]) break;
-        i++;
         j--;
-    } while (j);
+        i++;
+    } while (j != 0);
     buf[0xfe] = i;
     cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     if (cb) cb(4, buf);
