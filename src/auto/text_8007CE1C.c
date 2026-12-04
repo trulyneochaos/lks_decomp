@@ -3,8 +3,8 @@
 typedef struct {
     int a;
     int b;
-    int c;
     int d;
+    int c;
     unsigned short h;
     unsigned short h2;
 } G;
