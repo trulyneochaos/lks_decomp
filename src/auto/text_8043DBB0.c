@@ -96,6 +96,7 @@ public:
 
 extern float lbl_80495DE8;
 extern float lbl_80495E00;
+#pragma small_data off
 #endif
 
 extern void fn_80449EF8(void *list, void *iterator);
@@ -493,26 +494,20 @@ extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int r
 
 #pragma cplusplus on
 #pragma cplusplus reset
-extern "C" long long fn_80443CE8(void *self)
+long long fn_80443CE8(RotObject *self)
 {
-    float a;
-    float b;
-    int m = ((unsigned char *)self)[0xcc] % 3;
-    a = lbl_80495DE8;
-    b = lbl_80495DE8;
+    float a = lbl_80495DE8;
+    float b = lbl_80495DE8;
+    int m = self->unk_0xCC % 3;
     if (m == 1) {
-        a = -*(float *)((char *)self + 0x4c) * lbl_80495E00;
+        a = -self->angle * lbl_80495E00;
     } else if (m == 2) {
-        a = -*(float *)((char *)self + 0x4c);
-    } else if (m == 3) {
-        a = -*(float *)((char *)self + 0x4c);
+        a = -self->angle;
     }
     if (m == 1) {
-        b = -*(float *)((char *)self + 0x50) * lbl_80495E00;
+        b = -self->angle2 * lbl_80495E00;
     } else if (m == 2) {
-        b = -*(float *)((char *)self + 0x50);
-    } else if (m == 3) {
-        b = -*(float *)((char *)self + 0x50);
+        b = -self->angle2;
     }
     return *(long long *)&a;
 }
