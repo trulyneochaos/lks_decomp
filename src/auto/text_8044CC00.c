@@ -575,36 +575,43 @@ float fn_804525C4(float *a, float *b, float *out)
 extern float lbl_8055F8B4;
 #pragma sdata_threshold 0
 extern float lbl_8055F8B4;
+#pragma sdata_threshold 0
 #pragma sdata_threshold 8
 int fn_80453138(float *a, float *b)
 {
     float d;
     float acc = lbl_8055F8B4;
+    float sq;
 
     if (a[0] < b[0]) {
         d = a[0] - b[0];
-        acc = acc + d * d;
+        sq = d * d;
+        acc = acc + sq;
     } else if (a[0] > b[3]) {
         d = a[0] - b[3];
-        acc = acc + d * d;
+        sq = d * d;
+        acc = acc + sq;
     }
     if (a[1] < b[1]) {
         d = a[1] - b[1];
-        acc = acc + d * d;
+        sq = d * d;
+        acc = acc + sq;
     } else if (a[1] > b[4]) {
         d = a[1] - b[4];
-        acc = acc + d * d;
+        sq = d * d;
+        acc = acc + sq;
     }
     if (a[2] < b[2]) {
         d = a[2] - b[2];
-        acc = acc + d * d;
+        sq = d * d;
+        acc = acc + sq;
     } else if (a[2] > b[5]) {
         d = a[2] - b[5];
-        acc = acc + d * d;
+        sq = d * d;
+        acc = acc + sq;
     }
     return acc <= a[3] * a[3];
 }
-
 extern float fn_804528B0(void *, void *, int, int);
 extern void fn_80451F1C(void *, void *, float, float, float, float, float, float);
 extern double fn_803D4CB8(double);
