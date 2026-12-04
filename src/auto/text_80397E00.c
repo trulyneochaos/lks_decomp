@@ -639,7 +639,6 @@ static inline void wrWPAR(register unsigned int v)
     wrL2CR(v);
 }
 
-
 void PPCMthid2(register unsigned int value)
 {
     wrHID2(value);
