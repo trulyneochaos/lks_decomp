@@ -1,6 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef float __attribute__((vector_size(16), aligned(16))) vec4f;
+typedef __attribute__((altivec(vector__))) float vf4;
+
 #pragma paired on
 extern unsigned long lbl_80557C50;
 extern float lbl_8055E4C8;
@@ -15,7 +18,7 @@ int fn_80326DFC(float *out, float *m)
             + m01 * (m12 * m20 - m10 * m22)
             + m02 * (m10 * m21 - m11 * m20);
 
-    if (fabsf(d) >= lbl_8055E4C8) {
+    if (__fabsf(d) >= lbl_8055E4C8) {
         float r = 1.0f / d;
         out[0] = (m11 * m22 - m12 * m21) * r;
         out[1] = (m02 * m21 - m01 * m22) * r;
