@@ -246,7 +246,6 @@ extern "C" void fn_80442BE8(char *self, DispatchObject *object)
 }
 #pragma cplusplus reset
 
-extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 #pragma cplusplus on
 extern "C" void fn_80442C68(DispatchObject *object)
 {
