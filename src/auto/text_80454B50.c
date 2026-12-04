@@ -14,7 +14,7 @@ class DV80454CD4 { public: virtual void v0(); virtual void v1(); virtual void v2
 extern void fn_803E34C0(void* p, int a, int b);
 extern int fn_803E3300(void* p, int a, int b);
 extern void fn_80454080(void* p, int n);
-extern void fn_80454CD4();
+extern int fn_80454CD4(char *self, int a, int b);
 extern void fn_80454DBC();
 extern char lbl_804D6930[];
 typedef void (*CbFn)(int, char*, int);
