@@ -2431,7 +2431,7 @@ void fn_803A50B8(void)
   }
 
   p = (unsigned char *) ((*((unsigned int *) 0x80003128)) - 0x1320);
-  if (fn_803A2504((unsigned char *) ((*((unsigned int *) 0x80003128)) - 0x1320), fn_803A5410, 0, p + 0x1320, 0x1000, 0, 0) == 0)
+      if (fn_803A2504((unsigned char *) ((*((unsigned int *) 0x80003128)) - 0x1320), (void (*)(void))fn_803A5410, 0, p + 0x1320, 0x1000, 0, 0) == 0)
   {
     fn_803A0DE0();
   }
