@@ -18,7 +18,7 @@ typedef struct {
 
 extern void *getStackPointer(void);
 
-static inline char *sp(void)
+static inline char *stackptr(void)
 {
     return (char *)getStackPointer();
 }
