@@ -10,7 +10,7 @@ extern "C" void fn_803C5434(void *, void *, void *, int, int);
 extern "C" void fn_8007288C();
 extern "C" void dtor_800728BC();
 extern "C" void fn_80073D6C(void *);
-extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
+extern "C" void fn_803C7660(int, int, int);
 extern "C" char *fn_8017FA5C(void *, void *, void *, void *);
 extern "C" char *lbl_80557860;
 extern "C" char *fn_8017F944(void *heap, void *a, void *b)

@@ -6,7 +6,7 @@
 #pragma optimize_for_size on
 extern "C" int *fn_800733DC(unsigned long, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
+extern "C" void fn_803C7660(int, int, int);
 extern "C" void *fn_8010EA2C(void *);
 extern "C" void fn_8010EB70(int *);
 extern unsigned long lbl_80557768;

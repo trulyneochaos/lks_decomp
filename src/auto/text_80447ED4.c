@@ -664,7 +664,6 @@ done:
 }
 #pragma pop
 extern double __fsel(double, double, double);
-extern float __fsel(float, float, float);
 #pragma dont_inline on
 #pragma fp_contract off
 int fn_8044AB50(void *unused, float *out, int cmd, float *args)

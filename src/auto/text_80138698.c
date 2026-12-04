@@ -13,7 +13,7 @@ extern "C" char *lbl_805577CC;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
+extern "C" void fn_803C7660(int, int, int);
 extern "C" char *fn_80138698(void *heap)
 {
     if (heap != 0) {

@@ -4,7 +4,7 @@
 extern const float lbl_80558694;
 extern const float lbl_80558698;
 #pragma global_optimizer off
-__declspec(noinline) int fn_8005035C(float x, float a, float b)
+int fn_8005035C(float x, float a, float b)
 {
     if (x < a)
         return 2;

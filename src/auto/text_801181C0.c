@@ -3,7 +3,7 @@
 
 void fn_80118104(void* p);
 void fn_80118104(void* p);
-__declspec(noinline) int fn_801181C0(void *p)
+int fn_801181C0(void *p)
 {
     return *(int *)((char *)p + 0x73c);
 }

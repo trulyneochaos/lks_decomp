@@ -13,6 +13,7 @@
 ###
 
 import argparse
+import os
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
@@ -251,14 +252,21 @@ cflags_rel = [
     "-sdata2 0",
 ]
 
-config.linker_version = "Wii/1.5"
+config.linker_version = "GC/3.0a5.2"
+
+# Controlled compiler experiments: set LKS_MW_VERSION to build every object with
+# another compiler version without touching the committed configuration.
+# LKS_UNMARK_ALL=1 additionally treats every object as non-matching, so nothing
+# is linked (and nothing is claimed matched) from a stale result.
+if os.environ.get("LKS_MW_VERSION"):
+    config.linker_version = os.environ["LKS_MW_VERSION"]
 
 
 # Helper function for Dolphin libraries
 def DolphinLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
-        "mw_version": "Wii/1.5",
+        "mw_version": config.linker_version,
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": objects,
@@ -269,7 +277,7 @@ def DolphinLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
 def Rel(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
-        "mw_version": "Wii/1.5",
+        "mw_version": config.linker_version,
         "cflags": cflags_rel,
         "progress_category": "game",
         "objects": objects,
@@ -319,7 +327,7 @@ config.libs = [
         "progress_category": "game",
         "objects": [
             Object(NonMatching, "DecoPoco/Menu/Database/CDPMenuKingdomPlanDataBase.cpp"),
-            Object(NonMatching, "auto/text_8004AEE0.c"),
+            Object(Matching, "auto/text_8004AEE0.c"),
             Object(NonMatching, "auto/text_8004AF20.c"),
             Object(NonMatching, "auto/text_8004AF50.c"),
             Object(NonMatching, "auto/text_8004B020.c"),
@@ -340,7 +348,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8004B4C4.c"),
             Object(NonMatching, "auto/text_8004B50C.c"),
             Object(NonMatching, "auto/text_8004B548.c"),
-            Object(NonMatching, "auto/text_8004B620.c"),
+            Object(Matching, "auto/text_8004B620.c"),
             Object(NonMatching, "auto/text_8004B678.c"),
             Object(NonMatching, "auto/text_8004B6C8.c"),
             Object(NonMatching, "auto/text_8004B708.c"),
@@ -351,7 +359,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8004BCBC.c"),
             Object(NonMatching, "auto/text_8004BDA4.c"),
             Object(NonMatching, "auto/text_8004BDD0.c"),
-            Object(NonMatching, "auto/text_8004BE8C.c"),
+            Object(Matching, "auto/text_8004BE8C.c"),
             Object(NonMatching, "auto/text_8004BE94.c"),
             Object(NonMatching, "auto/text_8004BF48.c"),
             Object(NonMatching, "auto/text_8004BFD8.c"),
@@ -12891,6 +12899,11 @@ config.progress_report_args = [
     # Default is "functionRelocDiffs=none", which is most lenient
     # "--config functionRelocDiffs=data_value",
 ]
+
+if os.environ.get("LKS_UNMARK_ALL"):
+    for _lib in config.libs:
+        for _obj in _lib["objects"]:
+            _obj.completed = False
 
 if args.mode == "configure":
     # Write build.ninja and objdiff.json

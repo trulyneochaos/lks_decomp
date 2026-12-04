@@ -7,7 +7,7 @@
 extern "C" int fn_800733DC(unsigned long, void *);
 extern "C" void fn_801CBBD4(void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
+extern "C" void fn_803C7660(int, int, int);
 extern "C" void fn_801CBD78(int);
 extern "C" void fn_801CBED0(unsigned long, void *);
 extern unsigned long lbl_80557978;

@@ -277,6 +277,15 @@ void fn_8044E908(char* p, unsigned char* s)
     *(int*)(p + 0x400) += 1;
 }
 
+#pragma dont_inline on
+void fn_8044E958(entry, value)
+unsigned char *entry;
+unsigned int value;
+{
+    *(unsigned int *)(entry + 0x68) = value << 16;
+}
+#pragma dont_inline reset
+
 void fn_8044E964(char *p)
 {
     int i = 0;
@@ -674,6 +683,8 @@ extern void fn_8044F568(char *);
 extern void fn_8044F77C(char *);
 extern void fn_8044F88C(char *);
 #pragma global_optimizer off
+extern const float lbl_8055F86C;
+extern const float lbl_8055F870;
 float fn_804513EC(float x)
 {
     float y;

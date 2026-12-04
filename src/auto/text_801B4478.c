@@ -6,7 +6,7 @@
 extern "C" int *fn_800733DC(unsigned long, void *);
 extern "C" void fn_801B40E4(void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" __declspec(noreturn) void fn_803C7660(int, int, int);
+extern "C" void fn_803C7660(int, int, int);
 extern "C" void fn_801B454C(void *);
 extern "C" void fn_800A9580(char *);
 extern unsigned long lbl_805578F8;
@@ -14,6 +14,8 @@ static inline void call_9580(unsigned long x)
 {
     fn_800A9580((char *)x + 0x1d4);
 }
+#pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" unsigned long fn_801B4478(void *arg)
 {
     int *p = fn_800733DC(0xb38, arg);
@@ -29,5 +31,6 @@ extern "C" unsigned long fn_801B4478(void *arg)
     if (p != 0) {
         fn_801B454C(p);
     }
-    return lbl_805578F8;
+    fn_800A9580((char *)(unsigned long)lbl_805578F8 + 0x1d4);
+    return (unsigned long)p;
 }

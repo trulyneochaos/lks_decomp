@@ -29,8 +29,8 @@ void fn_802E638C(char *self)
     unsigned int n;
     unsigned int i;
     char buf[0x100];
-    Blk24 a;
     Blk24 b;
+    Blk24 a;
     int v;
     int r;
 
@@ -43,7 +43,7 @@ void fn_802E638C(char *self)
         if (i == id) {
             fn_802E86C4(&a, obj, i);
             b = a;
-            v = *(int *)((char *)&b + 0x18) - 1;
+            v = *(int *)((char *)&b + 0x14) - 1;
             if ((unsigned int)v <= 2) {
                 *(int *)(self + 0x1270) = 1;
             } else {

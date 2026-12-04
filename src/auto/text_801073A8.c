@@ -6,7 +6,7 @@ extern void fn_8007351C(void *, void *);
 extern void *fn_8010936C(void *);
 extern void *fn_80107460(void *);
 extern void *fn_803C5274(void *, void *, void *, int, int);
-extern __declspec(noreturn) void fn_803C7660(void *, void *, void *);
+extern void fn_803C7660(void *, void *, void *);
 extern void fn_80109454(void *);
 
 #pragma cplusplus on

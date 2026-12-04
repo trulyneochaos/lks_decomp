@@ -12,6 +12,8 @@ extern void fn_80181FDC(void *, void *, void *);
 extern int fn_80181D24(void *);
 extern void fn_801703C8(void *, int);
 extern void dtor_80181CE4(void *, int);
+typedef struct { unsigned int lo, hi, pad; } Lks3W;
+typedef struct { unsigned int a, b; } Lks2W;
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 int fn_8017B85C(void *self, int action)
@@ -20,7 +22,8 @@ int fn_8017B85C(void *self, int action)
     void *obj;
     int t;
     int result;
-    unsigned int a, b, c, d;
+    unsigned int a, b, d, c;
+    char pad;
 
     if (action != 2) {
         return 0;
@@ -34,7 +37,7 @@ int fn_8017B85C(void *self, int action)
     t = (int)fn_8005FE94(0);
     fn_80181FDC(&c, (char *)t + 0x32030, entry);
     result = -1;
-    if (fn_80181D24(&c) == 1) {
+    if ((unsigned int)fn_80181D24(&c) == 1) {
         if (a >= c) {
             unsigned int v = b + (a - c) * 10;
             if (v >= d) {

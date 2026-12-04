@@ -177,7 +177,7 @@ void fn_803EBAE0(void);
 void* fn_803E85A8(int);
 void fn_803FF9C4(void*, int);
 void fn_803F3AAC(void (*)(void));
-void fn_80404298(int, int, int);
+int fn_80404298(int, int, int);
 extern unsigned char lbl_804CC228[];
 extern unsigned char lbl_80552988[];
 extern unsigned char lbl_80547420[];
@@ -330,7 +330,7 @@ typedef struct {
     char *reg_save_area;
 } __va_list_struct;
 typedef __va_list_struct va_list[1];
-extern void *__builtin_va_info(va_list *);
+extern void __builtin_va_info(void *);
 extern unsigned char lbl_805583A0;
 extern unsigned char lbl_8055747C;
 extern char lbl_80557480[4];
@@ -1049,6 +1049,8 @@ void fn_803D9F20(void (*callback)(void)) {
 #pragma scheduling off
 extern int fn_803E2D20(void*, void*, void*, int*, int, int);
 extern void nandGenerateAbsPath(char*, const char*);
+extern void nandConvertPath(char*, const char*, const char*);
+extern char s_currentDir_804C8A40[];
 extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
 #pragma global_optimizer off
@@ -1143,14 +1145,9 @@ int fn_803DCC24(void)
 #pragma pop
 void fn_803DCC54(void)
 {
-    unsigned char f = TRK_Use_BBA;
-    unsigned int p;
-    if (f == 0) {
-        p = (unsigned int)gDBCommTable.unk_0x4;
-        if (p != 0) {
-            ((double (*)(void))p)();
-            (void)TRK_Use_BBA;
-        }
+    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
+        gDBCommTable.unk_0x4(&gDBCommTable);
+        (void)TRK_Use_BBA;
     }
 }
 #pragma optimize_for_size reset
@@ -1569,6 +1566,46 @@ void* fn_803DE9FC(void* p) {
     return p;
 }
 
+void fn_803DEADC(heap, memory)
+char *heap;
+char *memory;
+{
+    extern void fn_803A02D0(void *);
+    extern void fn_803A03AC(void *);
+    extern void fn_803DE7E4(void *, void *);
+    char *list;
+    char *block;
+    char *range[2];
+    char *next;
+    char *prev;
+    if (memory == 0)
+        return;
+    list = heap + 0x3c;
+    block = memory - 0x10;
+    if (*(unsigned int *)(heap + 0x38) & 4)
+        fn_803A02D0(heap + 0x20);
+    range[0] = block - (*(unsigned short *)(block + 2) >> 8 & 0x7f);
+    range[1] = block + *(unsigned int *)(block + 4) + 0x10;
+    prev = *(char **)(block + 8);
+    next = *(char **)(block + 0xc);
+    if (prev)
+        *(char **)(prev + 0xc) = next;
+    else
+        *(char **)(list + 8) = next;
+    if (next)
+        *(char **)(next + 8) = prev;
+    else
+        *(char **)(list + 0xc) = prev;
+    fn_803DE7E4(list, range);
+    if (*(unsigned int *)(heap + 0x38) & 4)
+        fn_803A03AC(heap + 0x20);
+}
+
+int fn_803DECFC(int p)
+{
+    return *(int *)(p - 0xc);
+}
+
 extern void fn_803DC850(void);
 extern void fn_803A02D0(void *);
 extern void fn_803A03AC(void *);
@@ -1674,7 +1711,7 @@ int fn_803DF124(void **args, int alignment)
     return fn_803DEA2C(args[1], alignment, (int)args[2]);
 }
 
-void fn_803DEADC(void* p);
+void fn_803DEADC();
 void fn_803DF134(void* self) {
     fn_803DEADC(*(char**)((char*)self + 4));
 }
@@ -1764,6 +1801,33 @@ int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg)
     return IOS_IoctlAsync(__fsFd_80557268, 2, 0, 0, request, 0x1c, _isfsFuncCb, request);
 }
 
+#pragma push
+#pragma dont_inline on
+#pragma optimize_for_size on
+extern unsigned long strnlen(const char*, unsigned long);
+extern void* iosAllocAligned(int, unsigned int, unsigned int);
+int fn_803E0168(char* path, void (*callback)(int, void*), void* context)
+{
+    char* request;
+    unsigned long len;
+    if (!path || __fsFd_80557268 < 0)
+        goto invalid;
+    len = strnlen(path, 64);
+    if (len == 64) {
+    invalid:
+        return -101;
+    }
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (!request)
+        return -118;
+    memcpy(request, path, len + 1);
+    *(void (**)(int, void*))(request + 0x100) = callback;
+    *(void**)(request + 0x104) = context;
+    *(void**)(request + 0x108) = 0;
+    return IOS_IoctlAsync(__fsFd_80557268, 7, request, 64, 0, 0, _isfsFuncCb, request);
+}
+#pragma pop
+
 #pragma global_optimizer off
 int ISFS_Open(const char *path, int mode)
 {
@@ -1790,7 +1854,7 @@ int ISFS_Open(const char *path, int mode)
 }
 #pragma global_optimizer reset
 extern void *memcpy(void *, const void *, unsigned long);
-__declspec(noinline) int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg)
+int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg)
 {
     unsigned long length;
     char *request;
@@ -1807,12 +1871,38 @@ __declspec(noinline) int ISFS_OpenAsync(const char *path, int mode, void (*callb
     return IOS_OpenAsync(request, mode, (int (*)(int, void *))_isfsFuncCb, request);
 }
 
+#pragma global_optimizer off
+extern int fn_803E1F10(int, int, void*, int, void*, int);
+extern int iosFree(int, void*);
+int fn_803E07FC(int fd, void *buf)
+{
+    int result = 0;
+    char *request = 0;
+
+    if (!buf || ((unsigned)buf & 31))
+        result = -101;
+    else {
+        request = iosAllocAligned(hId_80558304, 0x140, 32);
+        if (request == 0)
+            result = -118;
+        else {
+            result = fn_803E1F10(fd, 0xb, 0, 0, request, 8);
+            if (result == 0)
+                memcpy(buf, request, 8);
+        }
+    }
+    if (request != 0)
+        iosFree(hId_80558304, request);
+    return result;
+}
+#pragma global_optimizer reset
+
 int fn_803E08CC(int fd)
 {
     return fn_803E1CF0(fd);
 }
 
-__declspec(noinline) int fn_803E08D0(int fd, void *buf, int size, void (*callback)(int, void *), void *arg)
+int fn_803E08D0(int fd, void *buf, int size, void (*callback)(int, void *), void *arg)
 {
     char *request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (request == 0)
@@ -1838,7 +1928,7 @@ int fn_803E097C(int fd, void *buf, void *size, void (*callback)(int, void *), in
 }
 
 extern int fn_803E1A08(int, void*, int, void (*)(int, void*), void*);
-__declspec(noinline) int fn_803E0A40(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
+int fn_803E0A40(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg)
 {
     char *request;
     if (buf == 0 || ((unsigned)buf & 31))
@@ -1859,7 +1949,7 @@ int fn_803E0AE4(void *usage)
     return fn_803E1758(usage);
 }
 
-__declspec(noinline) int fn_803E0AE8(void *usage, void (*callback)(int, void *), void *arg)
+int fn_803E0AE8(void *usage, void (*callback)(int, void *), void *arg)
 {
     char *request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (request == 0)
@@ -2632,7 +2722,7 @@ int fn_803E4688(const char *path)
 
 extern const char lbl_804C8A9C[];
 extern int s_libState_80558338;
-__declspec(noinline) int nandIsInitialized(void)
+int nandIsInitialized(void)
 {
     return s_libState_80558338 == 2;
 }
@@ -2641,6 +2731,34 @@ void nandReportErrorCode(void)
 {
 }
 
+extern long long OSGetTime(void);
+extern int fn_803E0B6C(void (*callback)(int, void *), void *arg);
+extern unsigned int fn_803C5B80(unsigned int a, unsigned int b, int c, unsigned int d);
+void fn_803E4B18(int result, int *done);
+int fn_803E4A4C(int chan, unsigned int flags)
+{
+    int done = 0;
+    unsigned long long start, now;
+    unsigned int timeout;
+    unsigned int ticks;
+
+    if (chan == 0 && flags == 2) {
+        start = OSGetTime();
+        fn_803E0B6C((void (*)(int, void *))fn_803E4B18, (void *)&done);
+        timeout = *(volatile unsigned int *)0x800000F8 / 4000;
+        for (;;) {
+            if (done != 0)
+                break;
+            now = OSGetTime();
+            ticks = (unsigned int)((now - start) / timeout);
+            if (ticks < 500)
+                break;
+            timeout = 500;
+        }
+    }
+    return 1;
+}
+#pragma optimize_for_size reset
 void fn_803E4B18(int result, int *done)
 {
     *done = 1;
@@ -2663,6 +2781,7 @@ int fn_803E4DFC(int *info, int callback, int *block)
 }
 
 extern char s_currentDir_804C8A40[];
+extern char* strcpy(char*, const char*);
 extern char* strcpy(char*, const char*);
 void fn_803E4E44(int result, void* block)
 {
@@ -2836,6 +2955,34 @@ void SCInit(void)
         BgJobStatus_80558348 = 2;
 }
 
+extern void fn_803E6314(void);
+#pragma push
+int fn_803E3368(int *, void *, void *, int, int *);
+void OpenCallbackFromReload(int result, void *block)
+{
+    if (result == 0) {
+        unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
+        char *entry = Control_80510200 + index * 4;
+        ((unsigned char *)Control_80510200)[0x159] = 1;
+        if (fn_803E3368((int *)(Control_80510200 + 8), *(void **)(entry + 0x16c),
+                        *(void **)(entry + 0x174), (int)fn_803E6314,
+                        (int *)(Control_80510200 + 0x94)) == 0)
+            return;
+    }
+    if (((unsigned char *)Control_80510200)[0x15a] == 0)
+        *(int *)(Control_80510200 + 0x160) = result;
+    {
+        unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
+        *(int *)(Control_80510200 + index * 4 + 0x17c) = 0;
+    }
+    if (((unsigned char *)Control_80510200)[0x159]) {
+        if (fn_803E428C(Control_80510200 + 8, (void (*)(int, void *))fn_803E65C4,
+                        Control_80510200 + 0x94) == 0)
+            return;
+    }
+    fn_803E6488();
+}
+#pragma pop
 void fn_803E63FC(int p)
 {
     if (p == 0) {
@@ -2896,6 +3043,39 @@ int fn_803E70D0(void* dst, unsigned int id)
         found = 0;
     }
     if (found && item.type == 0x60) {
+        memcpy(dst, item.data, item.length);
+        copied = 1;
+    }
+    OSRestoreInterrupts(level);
+    return copied;
+}
+
+int fn_803E7278(void* dst, unsigned int id)
+{
+    struct {
+        unsigned char pad[8];
+        unsigned char type;
+        unsigned char reserved[7];
+        unsigned long length;
+        unsigned char reserved2[4];
+        void* data;
+    } item;
+    int level;
+    int copied = 0;
+    unsigned char* buf;
+    unsigned int table;
+    unsigned short offset;
+    int found;
+
+    level = OSDisableInterrupts();
+    buf = ConfBuf_805103A0;
+    if (id < lbl_80558354 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
+        (offset = (-id)[(unsigned short*)(buf + table)]) != 0) {
+        found = fn_803E6814(buf + *(unsigned short*)(buf + offset), &item);
+    } else {
+        found = 0;
+    }
+    if (found && item.type == 0xA0) {
         memcpy(dst, item.data, item.length);
         copied = 1;
     }
@@ -3004,6 +3184,16 @@ extern int fn_803E6E94(void *, unsigned int, unsigned int);
 int fn_803E7B1C(void *data)
 {
     return fn_803E6E94(data, 0x461, 0x1c);
+}
+
+void fn_803E7B28(void *a)
+{
+    fn_803E6DB4(a, 0x205, 0x1d);
+}
+
+int fn_803E7B34(void *a)
+{
+    return fn_803E6E94(a, 0x205, 0x1d);
 }
 
 unsigned int fn_803E7B40(void)
@@ -3801,7 +3991,7 @@ void fn_803EBB50(void* p, int a, unsigned char b)
 }
 #pragma dont_inline reset
 #pragma pop
-extern void* fn_803E8690();
+void* fn_803E8690();
 extern void* fn_803E8408(int n);
 extern void fn_803CE4F0(void*, const void*, int);
 #pragma dont_inline on
@@ -4089,15 +4279,10 @@ int fn_803ED27C(unsigned char* a, int b, const void* c, int d)
     i = 1;
     j = 0x17;
     do {
-        if (d == ((int*)lbl_80495518)[i]) break;
+        if ((unsigned)d == ((unsigned*)lbl_80495518)[i]) break;
         i++;
-        j--;
-    } while (j != 0);
-    if (i == 0x18) {
-        buf[0xfe] = 0;
-    } else {
-        buf[0xfe] = 1;
-    }
+    } while (--j != 0);
+    buf[0xfe] = i;
     cb = *(void (**)(int, void*))(lbl_805448F4 + 0x50);
     if (cb) cb(4, buf);
     return 1;
@@ -5193,6 +5378,57 @@ int fn_803F4C44(int n)
     return ret;
 }
 
+extern unsigned char lbl_804CA2F4[];
+extern void fn_803FF5DC(void*, unsigned int, int, int);
+int fn_803F4DBC(unsigned int mode, int arg, int flags, void (*callback)(void*))
+{
+    unsigned char *g = lbl_80544C58;
+    void *msg;
+    int result;
+    if (*(void (**)(void*))(g + 0x570) != 0)
+        return 2;
+    if (g[0x27c0] >= 4)
+        ((void (*)(int, void*, unsigned int))fn_803EAFAC)(0xd0003, lbl_804CA2F4, mode);
+    if (mode > 11)
+        mode = 11;
+    msg = fn_803E85A8(2);
+    if (msg != 0) {
+        *(void (**)(void*))(lbl_80544C58 + 0x570) = callback;
+        fn_803FF5DC(msg, mode, arg, flags);
+        result = 0;
+    } else {
+        result = 3;
+    }
+    return result;
+}
+
+extern char lbl_804CA320[];
+extern const char *lbl_80557444[];
+extern const char *lbl_8055743C[];
+extern void fn_803EAFAC(const char *);
+extern int fn_803FF79C(unsigned char *, unsigned char);
+void fn_803F4E8C(void *pv, int flag)
+{
+    unsigned char buf[24];
+    unsigned char *p = pv;
+    int useDefault;
+    unsigned char ok;
+
+    if (*(int *)(lbl_80544C58 + 0x570) != 0) {
+        return;
+    }
+    useDefault = p == 0;
+    if (useDefault) {
+        p = buf;
+    }
+    if (*(unsigned char *)(lbl_80544C58 + 0x27c0) >= 4) {
+        ((void (*)(int, char *, const char *))fn_803EAFAC)(0xd0003, lbl_804CA320,
+                    useDefault ? lbl_8055743C[0] : lbl_80557444[0]);
+    }
+    *(int *)(lbl_80544C58 + 0x570) = flag;
+    fn_803FF79C(p, useDefault);
+}
+
 void fn_803F4F5C(unsigned char* p)
 {
     unsigned char buf[8];
@@ -6201,6 +6437,50 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
     fn_803FBEB8();
     return 1;
 }
+
+#pragma optimize_for_size on
+#pragma schedule off
+int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
+{
+    int highE, highD, highC, highB, highA;
+    unsigned char size, group, command;
+    unsigned short offset, length;
+
+    if (p == 0) {
+        p = fn_803E85A8(2);
+        if (p == 0) return 0;
+    }
+    length = 13;
+    highA = a >> 8;
+    *(unsigned short *)(p + 2) = length;
+    offset = 0;
+    highB = b >> 8;
+    command = 3;
+    *(unsigned short *)(p + 4) = offset;
+    highC = c >> 8;
+    group = 8;
+    size = 10;
+    p[8] = command;
+    highD = d >> 8;
+    highE = e >> 8;
+    p[9] = group;
+    p[10] = size;
+    p[11] = a;
+    p[12] = highA;
+    p[13] = b;
+    p[14] = highB;
+    p[15] = c;
+    p[16] = highC;
+    p[17] = d;
+    p[18] = highD;
+    p[19] = e;
+    p[20] = highE;
+    fn_803FBEB8();
+    return 1;
+}
+#pragma schedule reset
+#pragma optimize_for_size reset
+
 #pragma global_optimizer reset
 int fn_803FEFF0(unsigned char *p, unsigned int value)
 {
@@ -6788,7 +7068,7 @@ unsigned char fn_80401340(unsigned int id)
         entry[0xc] = 1;
         fn_804019CC(id);
     }
-    base[offset] = 0;
+    *base = 0;
     entry[0x10] = 0;
     *(unsigned short *)(entry + 0x16) = 0;
     *(unsigned short *)(entry + 0x14) = 0;
@@ -6921,6 +7201,27 @@ int fn_80403EA4(void *handle, unsigned char *data)
     fn_80404480(p, 0x17, data);
     return 1;
 }
+
+extern char lbl_804CBFFC[];
+extern char lbl_804CC028[];
+int fn_80403F5C(void *arg, unsigned short *data)
+{
+    void *entry;
+    if (lbl_80547D20[0] >= 3)
+        ((void (*)(int, void *, void *, unsigned short))fn_803EAFC4)(0x80002, lbl_804CBFFC, arg, *data);
+    entry = fn_804091C8(0, arg);
+    if (entry == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, void *, void *))fn_803EAFAC)(0x80001, lbl_804CC028, arg);
+        return 0;
+    }
+    if (*data == 0)
+        fn_80404480(entry, 0x18, data);
+    else
+        fn_80404480(entry, 0x19, data);
+    return 1;
+}
+
 #pragma global_optimizer reset
 extern unsigned char lbl_804CC054[], lbl_804CC078[];
 extern void *fn_804091C8(int, void *);
@@ -6954,6 +7255,29 @@ int fn_804040D0(void *arg)
     }
     fn_80404480(entry, 0x1b, 0);
     return 1;
+}
+
+int fn_80404298(int arg, int value, int flag)
+{
+    void *p;
+    unsigned char *entry;
+
+    if (flag == 0) {
+        *(unsigned short *)(lbl_80547D20 + 0x7ba) = value;
+        return 1;
+    }
+    p = fn_804091C8(0, (void *)arg);
+    if (p == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
+        return 0;
+    }
+    entry = *(unsigned char **)((char *)p + 0x10);
+    if (entry != 0 && entry[0] != 0 && *(int *)(entry + 4) == 4) {
+        *(unsigned short *)(entry + 0x58) = value;
+        return 1;
+    }
+    return 0;
 }
 
 unsigned char fn_80404460(unsigned int v) {
@@ -8191,14 +8515,14 @@ void fn_8040FE08(unsigned char *self, int packet)
     }
 }
 
-int fn_804101E4(int a, int b, int c)
+int fn_804101E4(int a, int b, int (*c)(int, int))
 {
-    unsigned char *v = (unsigned char *)fn_80413490(a, b, c);
+    unsigned char *v = (unsigned char *)fn_80413490(a, b, (int)c);
     if (v == 0)
         return 0;
     v[0x474] = 0;
     *(int *)(v + 0x410) = b;
-    *(int *)(v + 0x414) = c;
+    *(int *)(v + 0x414) = (int)c;
     return 1;
 }
 
@@ -8225,6 +8549,41 @@ char *fn_804102A4(char *p, unsigned int id)
     return 0;
 }
 
+#pragma optimize_for_size on
+void *fn_804102CC(void *self, unsigned id, void *after)
+{
+    void *group;
+    void *entry;
+    int type;
+    void *child;
+    if (after == 0)
+        group = ((void **)self)[2];
+    else
+        group = ((void **)after)[1];
+    while (group != 0) {
+        for (entry = *(void **)group; entry; entry = *(void **)entry) {
+            if (((unsigned short *)entry)[2] == 1 &&
+                ((int)((unsigned short *)entry)[3] >> 12) == 6) {
+                for (child = ((void **)entry)[2]; child; child = *(void **)child) {
+                    type = ((unsigned short *)child)[3];
+                    if ((type >> 12) == 3 && (type & 4095) == 2 &&
+                        ((unsigned short *)child)[4] == id)
+                        return group;
+                }
+                break;
+            }
+            if (((unsigned short *)entry)[2] == 3) {
+                type = ((unsigned short *)entry)[3];
+                if ((type >> 12) == 3 && (type & 4095) == 2 &&
+                    ((unsigned short *)entry)[4] == id)
+                    return group;
+            }
+        }
+        group = ((void **)group)[1];
+    }
+    return 0;
+}
+#pragma optimize_for_size reset
 extern unsigned char lbl_80548920[];
 unsigned char fn_80410CB0(unsigned int v) { if (v != 0xff) lbl_80548920[0x4630] = v; return lbl_80548920[0x4630]; }
 
@@ -8403,6 +8762,24 @@ void fn_80414598(unsigned char *self)
     fn_803EB5D0((int)(self + 8));
     self[0] = 0;
 }
+
+#pragma global_optimizer off
+const unsigned char *fn_80414FD0(const unsigned char *p, unsigned flags, unsigned *out)
+{
+    const unsigned char *next = p;
+    switch (flags & 7) {
+    case 0: *out = 1; break;
+    case 1: *out = 2; break;
+    case 2: *out = 4; break;
+    case 3: *out = 8; break;
+    case 4: *out = 16; break;
+    case 5: *out = p[0]; next = p + 1; break;
+    case 6: *out = (unsigned short)((p[0] << 8) + p[1]); next = p + 2; break;
+    case 7: *out = (unsigned short)(((unsigned)p[0] << 24) + ((unsigned)p[1] << 16) + (p[3] + (p[2] << 8))); next = p + 4; break;
+    }
+    return next;
+}
+#pragma global_optimizer reset
 
 unsigned char fn_804153F4(unsigned char *key, unsigned char *entry)
 {
@@ -8730,6 +9107,30 @@ void fn_80419CE8(int index, int status)
         (*callback)(index, status);
     *callback = 0;
     entry[0x98c] = 0;
+}
+
+void fn_80419F5C(int index, int enabled)
+{
+    extern unsigned int lbl_805583D4;
+    unsigned char *entry = lbl_8054CF90[index];
+    int interrupts = OSDisableInterrupts();
+    int *state = (int *)(entry + 0x8d4);
+
+    if (*(int *)(entry + 0x8bc) == -1) {
+        OSRestoreInterrupts(interrupts);
+        return;
+    }
+    if (lbl_805583D4 == 0 && (enabled != 0 || *state != 1)) {
+        OSRestoreInterrupts(interrupts);
+        return;
+    }
+    if ((enabled == 0 && *state == 0) || ((unsigned int)enabled == 1 && *state == 1)) {
+        OSRestoreInterrupts(interrupts);
+        return;
+    }
+    *state = ((0U - enabled) | enabled) >> 31;
+    *(int *)(entry + 0x8d0) = 1;
+    OSRestoreInterrupts(interrupts);
 }
 
 extern unsigned int lbl_805583D4;
@@ -10411,6 +10812,35 @@ void fn_804382BC(void) {
     fn_80433214(((unsigned char *(*)(void))fn_80399C38)());
 }
 
+extern void fn_80399C30(void *, int);
+extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
+extern void fn_80418758(void);
+extern void fn_8041875C(void);
+#pragma opt_common_subs off
+void fn_804382E0(void *alarm, void *context)
+{
+    unsigned char *state = (unsigned char *)lbl_805541B0[0];
+    unsigned int mode;
+    int done;
+    mode = ((unsigned int (*)(void *))fn_80399C38)(alarm);
+    done = 0;
+    if (mode == 0) {
+        if (((int (*)(void))fn_80418758)()) {
+            unsigned char flag = 1;
+            done = 1;
+            state[0x91] = flag;
+        }
+    } else {
+        if (((int (*)(void))fn_8041875C)())
+            done = 1;
+    }
+    if (!done) {
+        fn_80399808(state + 0x5e8);
+        fn_80399C30(state + 0x5e8, mode);
+        OSSetAlarm(state + 0x5e8, (unsigned long)((*(unsigned long *)0x800000F8 >> 2) / 1000 * 100), fn_804382E0);
+    }
+}
+#pragma opt_common_subs reset
 void fn_80404174(unsigned short, void *);
 void *fn_80413490(int, int, int);
 void fn_804383AC(int a)

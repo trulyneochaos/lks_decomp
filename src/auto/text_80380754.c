@@ -6,7 +6,7 @@ extern char lbl_804A263A[];
 extern char lbl_804A2626[];
 extern void* fn_803DF150(void*, int);
 extern void fn_8045BED0(const char*, int, const char*, ...);
-extern void* __alloca(unsigned long);
+extern void* __alloca(unsigned int);
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" void* lbl_80557CD0;

@@ -70,7 +70,7 @@ typedef struct GlobalDtorChain {
     void *obj;
 } GlobalDtorChain;
 extern GlobalDtorChain *__global_destructor_chain;
-unsigned int __cntlzw(unsigned int);
+int __cntlzw(unsigned int);
 extern int lbl_80558224;
 extern unsigned char lbl_805571F8[];
 extern float lbl_8055F0B8;
@@ -710,26 +710,10 @@ unsigned int PPCMfhid2(void)
 
 extern void __mtspr(int, unsigned int);
 
-static inline void wrL2CR_named(register unsigned int v)
-{
-    wrL2CR(v);
-}
-
-static inline void wrHID2(register unsigned int v)
-{
-    wrL2CR(v);
-}
-
-static inline void wrWPAR(register unsigned int v)
-{
-    wrL2CR(v);
-}
-
 void PPCMthid2(register unsigned int value)
 {
-    wrHID2(value);
+    wrL2CR(value);
 }
-#pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
 {
     wrL2CR(value);
@@ -1094,8 +1078,7 @@ void* fn_80399FA8(unsigned long size, unsigned long align)
 
 unsigned int fn_8039A820(void)
 {
-    unsigned int v = rdHID2();
-    return (v >> 24) & 0xF;
+    return (rdHID2() >> 24) & 0xF;
 }
 
 void* OSGetStackPointer(void) {
@@ -2802,7 +2785,6 @@ int fn_803A6AC0(const float (*a)[4], float (*b)[4])
 #pragma pop
 
 #pragma pop
-extern float __frsqrte(float);
 extern float lbl_8055EF84;
 extern double fn_803D4BE0(double x);
 extern double fn_803D46D8(double x);
@@ -2968,14 +2950,15 @@ void fn_803A75E4(Vec3 *v, Vec3 *out)
 
 float fn_803A7628(const float* v)
 {
+    float half = 0.5f;
     float sq = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
     float r;
 
-    if (sq == 0.0f) {
+    if (sq == half - half) {
         return sq;
     }
     r = __frsqrte(sq);
-    r = (3.0f - r*r*sq) * (0.5f*r);
+    r = (3.0f - r*r*sq) * (r*half);
     return sq * r;
 }
 
@@ -4238,7 +4221,7 @@ void fn_803B5420(unsigned int unused, void* ctx)
 }
 
 extern unsigned int lbl_80558068;
-extern void* __alloca(unsigned long);
+extern void* __alloca(unsigned int);
 void fn_803B54C8(void (*handler)(void))
 {
     void* sp = __alloca(0);

@@ -1,0 +1,50 @@
+{
+ "main/auto/text_8004AEE0": [
+  {
+   "name": "main",
+   "size": 64,
+   "match": 100.0,
+   "target_symbol": 1
+  }
+ ],
+ "main/auto/text_8004B620": [
+  {
+   "name": "fn_8004B620",
+   "size": 88,
+   "match": 100.0,
+   "target_symbol": 1
+  }
+ ],
+ "main/auto/text_8004BE8C": [
+  {
+   "name": "fn_8004BE8C",
+   "size": 8,
+   "match": 100.0,
+   "target_symbol": 1
+  }
+ ],
+ "main/auto/text_800A2070": [
+  {
+   "name": "fn_800A2070",
+   "size": 8,
+   "match": 100.0,
+   "target_symbol": 1
+  }
+ ],
+ "main/auto/text_800BA1D0": [
+  {
+   "name": "fn_800BA1D0",
+   "size": 8,
+   "match": 100.0,
+   "target_symbol": 1
+  }
+ ],
+ "main/auto/text_80182090": [
+  {
+   "name": "fn_80182090",
+   "size": 8,
+   "match": 100.0,
+   "target_symbol": 1
+  }
+ ]
+}
