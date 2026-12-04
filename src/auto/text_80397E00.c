@@ -2816,6 +2816,7 @@ int fn_803AC608(int self, int addr, int len, int a4, void* cb, int cmd)
     int fn_803AD1AC(int, void*);
     int enabled;
     int result;
+    unsigned int type;
 
     *(unsigned int*)(self + 8) = 1;
     *(int*)(self + 0x18) = addr;
@@ -2824,7 +2825,7 @@ int fn_803AC608(int self, int addr, int len, int a4, void* cb, int cmd)
     *(int*)(self + 0x20) = 0;
     *(void**)(self + 0x28) = cb;
     if (lbl_8055710C != 0) {
-        unsigned int type = *(unsigned int*)(self + 8);
+        type = *(unsigned int*)(self + 8);
         if (type == 1 || type == 4 || type == 5 || type == 0x21 || type == 0xe) {
             DCInvalidateRange(*(void**)(self + 0x18), *(unsigned int*)(self + 0x14));
         }
@@ -2944,6 +2945,8 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
     extern char lbl_804F6A20[];
     extern char lbl_804F6A80[];
     int enabled;
+    unsigned int command;
+    void (*callback)(int, DVDCommandBlock*);
 
     enabled = OSDisableInterrupts();
     switch (cmd->state) {
@@ -2955,26 +2958,23 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
         }
         lbl_80557F00 = *(DVDErrorInfo*)cb;
         lbl_80557E90 = 1;
-        switch (cmd->command) {
-        case 4:
-        case 0x21:
-        case 0x22:
-        case 0x29:
-        case 0x2a:
-            if (cb != 0) {
-                cb(0, cmd);
-            }
+        command = cmd->command;
+        if (command == 4 || command == 0x21 || command == 0x22 || command == 0x29 || command == 0x2a) {
             break;
-        case 1:
+        }
+        if (command == 1) {
             lbl_80557EA0 = 1;
-            break;
+        }
+        if (cb != 0) {
+            cb(0, cmd);
         }
         break;
     case 3:
         fn_803AD36C(cmd);
         cmd->state = 0xa;
-        if (cmd->callback != 0) {
-            ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+        callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
+        if (callback != 0) {
+            callback(-3, cmd);
         }
         if (cb != 0) {
             cb(0, cmd);
@@ -3001,8 +3001,9 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
             if (__OSInIPL != 0) {
                 lbl_80557F10 = (unsigned int)lbl_804F6A20;
                 cmd->state = 0xa;
-                if (cmd->callback != 0) {
-                    ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+                callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
+                if (callback != 0) {
+                    callback(-3, cmd);
                 }
                 if (cb != 0) {
                     cb(0, cmd);
@@ -3040,8 +3041,9 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
             }
             lbl_80557F10 = (unsigned int)lbl_804F6A20;
             cmd->state = 0xa;
-            if (cmd->callback != 0) {
-                ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+            callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
+            if (callback != 0) {
+                callback(-3, cmd);
             }
             if (cb != 0) {
                 cb(0, cmd);
@@ -3051,8 +3053,9 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
         default:
             lbl_80557F10 = (unsigned int)lbl_804F6A20;
             cmd->state = 0xa;
-            if (cmd->callback != 0) {
-                ((void (*)(int, DVDCommandBlock*))cmd->callback)(-3, cmd);
+            callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
+            if (callback != 0) {
+                callback(-3, cmd);
             }
             if (cb != 0) {
                 cb(0, cmd);
@@ -3316,6 +3319,7 @@ extern int fn_803E3448(char*, char*, unsigned int, void*, char*);
 extern int fn_803E428C(char*, void*, char*);
 extern void fn_803AD3F8(void);
 extern void fn_803AD3CC(void);
+extern void fn_803AD63C(void);
 void fn_803AD454(unsigned int addr)
 {
     char *base;
@@ -5684,7 +5688,7 @@ void fn_803C22A8(int *self, int *a, int *b, float *c, float *d, float *e,
     *b = (hi >> 4) & 1;
     *c = (float)(lo & 0xff) * lbl_8055F0B8;
     *d = (float)((lo >> 8) & 0xff) * lbl_8055F0B8;
-    *e = (float)(short)(signed char)((hi >> 9) & 0xff) * 0.03125f;
+    *e = (float)(short)(signed char)((hi >> 9) & 0xff) * lbl_8055F0BC;
     *f = (hi >> 21) & 1;
     *g = ((hi >> 8) & 1) == 0;
     *h = (hi >> 19) & 3;
