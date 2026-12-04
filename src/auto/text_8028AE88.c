@@ -20,6 +20,7 @@ int fn_8028AE88(int self, int a2, Out8028AE88 *out)
     unsigned int a;
     unsigned int b;
     unsigned int tmp;
+    unsigned short v;
 
     if (fn_8028A814() != 3) {
         return 0;
@@ -35,14 +36,15 @@ int fn_8028AE88(int self, int a2, Out8028AE88 *out)
     if (!res) {
         return 0;
     }
+    v = *(unsigned short *)(self + 6);
     a = *res;
+    out->a = a;
     b = *((unsigned char *)res + 8);
-    if (*(unsigned short *)(self + 6) >= 0x103) {
+    out->b0 = b;
+    if (v >= 0x103) {
         out->b8 = *((unsigned char *)res + 9) != 0;
     } else {
         out->b8 = 0;
     }
-    out->b0 = b;
-    out->a = a;
     return 1;
 }
