@@ -1345,6 +1345,35 @@ int fn_8039F810(int *queue, int msg, unsigned int block)
     return 1;
 }
 
+int fn_8039F9B4(int *queue, int msg, unsigned int block)
+{
+    int enabled;
+    int count;
+    int head;
+    int *buf;
+
+    enabled = OSDisableInterrupts();
+    while ((block & 1) == 0) {
+        OSSleepThread(queue);
+        if ((block & 1) != 0) {
+            break;
+        }
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    count = queue[5];
+    if (queue[7] < count) {
+        head = (queue[6] + count - 1) % count;
+        queue[6] = head;
+        buf = (int *)queue[4];
+        buf[head] = msg;
+        queue[7] = queue[7] + 1;
+        fn_803A3084(queue + 2);
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
 unsigned int fn_8039FA84(void)
@@ -1771,6 +1800,28 @@ void fn_803A1A64(unsigned char *p)
     *(long long *)(p + 0x20) = OSGetTime();
 }
 
+void fn_803A1AA0(unsigned char *p)
+{
+    long long now;
+    long long delta;
+    long long *minp;
+    long long *maxp;
+
+    if (*(int *)(p + 0x28) != 0) {
+        now = OSGetTime();
+        delta = now - *(long long *)(p + 0x20);
+        *(long long *)(p + 8) = *(long long *)(p + 8) + delta;
+        *(int *)(p + 0x28) = 0;
+        *(int *)(p + 4) = *(int *)(p + 4) + 1;
+        if (delta > *(long long *)(p + 0x10)) {
+            *(long long *)(p + 0x10) = delta;
+        }
+        if (*(long long *)(p + 0x18) > delta) {
+            *(long long *)(p + 0x18) = delta;
+        }
+    }
+}
+
 long long fn_803A1B6C(unsigned char *p)
 {
     long long t = *(long long *)(p + 8);
@@ -2085,6 +2136,33 @@ void fn_803A50B8(void)
   }
 }
 
+extern int fn_80450550(unsigned int, unsigned int, int, unsigned int *);
+extern int fn_803E5448(char *, unsigned int *, unsigned int *);
+extern char lbl_804BFEC0[];
+int fn_803A5BCC(int param_1)
+{
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    char buf[128];
+    unsigned int v1;
+    unsigned int v2;
+
+    a = 0;
+    b = 0;
+    c = 0;
+    v2 = *(unsigned int *)(param_1 + 8);
+    v1 = *(unsigned int *)(param_1 + 4);
+    if (fn_80450550(v1, v2, 0, &a) == 0 && a == 1) {
+        sprintf(buf, lbl_804BFEC0, v1, v2);
+        if (fn_803E5448(buf, &b, &c) == 0 && c > 2) {
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 void __init_cpp(void)
 {
     void (**p)(void);
@@ -2122,20 +2200,16 @@ void fn_803A67AC(Mtx* m)
 }
 
 extern float lbl_805570F0;
-void fn_803A680C(float (*a)[4], float (*b)[4], float (*c)[4])
+#pragma push
+#pragma ppc_ps on
+extern void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
+void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4])
 {
-    c[0][0] = a[0][0]*b[0][0] + a[0][1]*b[1][0] + a[0][2]*b[2][0] + a[0][3]*lbl_805570F0;
-    c[0][1] = a[0][0]*b[0][1] + a[0][1]*b[1][1] + a[0][2]*b[2][1] + a[0][3]*lbl_805570F0;
-    c[0][2] = a[0][0]*b[0][2] + a[0][1]*b[1][2] + a[0][2]*b[2][2] + a[0][3]*lbl_805570F0;
-    c[1][0] = a[1][0]*b[0][0] + a[1][1]*b[1][0] + a[1][2]*b[2][0] + a[1][3]*lbl_805570F0;
-    c[1][1] = a[1][0]*b[0][1] + a[1][1]*b[1][1] + a[1][2]*b[2][1] + a[1][3]*lbl_805570F0;
-    c[1][2] = a[1][0]*b[0][2] + a[1][1]*b[1][2] + a[1][2]*b[2][2] + a[1][3]*lbl_805570F0;
-    c[2][0] = a[2][0]*b[0][0] + a[2][1]*b[1][0] + a[2][2]*b[2][0] + a[2][3]*lbl_805570F0;
-    c[2][1] = a[2][0]*b[0][1] + a[2][1]*b[1][1] + a[2][2]*b[2][1] + a[2][3]*lbl_805570F0;
-    c[2][2] = a[2][0]*b[0][2] + a[2][1]*b[1][2] + a[2][2]*b[2][2] + a[2][3]*lbl_805570F0;
+    PSMTXConcat(a, b, c);
 }
-
+#pragma pop
 extern float __frsqrte(float);
+extern float lbl_8055EF84;
 extern double fn_803D4BE0(double x);
 extern double fn_803D46D8(double x);
 void fn_803A6CE4(float (*m)[4], const float* axis, float s, float c);
@@ -2290,6 +2364,27 @@ int fn_803A82A4(void)
     return 1;
 }
 
+extern void OSPanic(const char*, int, const char*, ...);
+extern int fn_803AC608(int, int, int, int, void*, int);
+extern void fn_803A8558(void);
+extern char lbl_804C0198[];
+extern char lbl_80557100;
+int fn_803A8488(int self, int a, int b, int c, int d, int e)
+{
+    if (!(c >= 0) || !((unsigned int)c <= *(unsigned int *)(self + 0x34)))
+        OSPanic(lbl_804C0198, 0x337, &lbl_80557100);
+    if (!(c + b >= 0) || !((unsigned int)(c + b) < (unsigned int)(*(int *)(self + 0x34) + 0x20)))
+        OSPanic(lbl_804C0198, 0x33d, &lbl_80557100);
+    {
+        int off = *(int *)(self + 0x30);
+        void *cb = (void*)fn_803A8558;
+        int off2 = off + (c >> 2);
+        *(int *)(self + 0x38) = d;
+        fn_803AC608(self, a, b, off2, cb, e);
+    }
+    return 1;
+}
+
 extern unsigned char __DVDThreadQueue[8];
 void fn_803A3084(void *);
 extern unsigned char __DVDThreadQueue[8];
@@ -2361,14 +2456,18 @@ extern void fn_803AF3C8(int, int, void (*)(void));
 extern void fn_803A967C(void);
 void fn_803A8E00(void)
 {
-    int level = OSDisableInterrupts();
+    int level;
+    unsigned int *p;
+
+    level = OSDisableInterrupts();
     if (!(lbl_80557E80 < 5))
         lbl_80557E80 = 0;
-    *(int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x1c) = 0x10;
-    *(int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x20) = 0;
-    *(int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x24) = 0;
-    *(unsigned int*)(__ErrorInfo + lbl_80557E80 * 0x14 + 0x2c) = OSGetTick();
-    lbl_80557E80++;
+    p = (unsigned int *)__ErrorInfo;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x1c) = 0x10;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x20) = 0;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x24) = 0;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x2c) = OSGetTick();
+    lbl_80557E80 = lbl_80557E80 + 1;
     OSRestoreInterrupts(level);
     fn_803AF3C8(0, 0, fn_803A967C);
 }
@@ -2393,30 +2492,33 @@ int fn_803AC7C4(DVDCommandBlock *arg)
     extern char lbl_804F6A20[];
     extern unsigned int lbl_80557F10;
     DVDCommandBlock *base = (DVDCommandBlock *)lbl_804F6A20;
-    int enabled = OSDisableInterrupts();
     int result;
+    int enabled;
 
-    if (arg->state == 3) {
+    if (*(int *)((char *)arg + 0xc) == 3) {
         result = 1;
-    } else if (arg->state == 5) {
+    } else if (*(int *)((char *)arg + 0xc) == 5) {
         result = 4;
-    } else if (lbl_80557F10 == (unsigned int)base) {
-        DVDCommandBlock *cur = fn_803AD30C();
-        if (cur != 0) {
-            if (arg == cur) {
-                result = 1;
-            } else {
-                result = arg->state;
-            }
-        } else if (arg == base) {
-            result = 0;
-        } else {
-            result = arg->state;
-        }
     } else {
-        result = arg->state;
+        enabled = OSDisableInterrupts();
+        if (lbl_80557F10 == (unsigned int)base) {
+            DVDCommandBlock *cur = fn_803AD30C();
+            if (cur != 0) {
+                if (arg == cur) {
+                    result = 1;
+                } else {
+                    result = *(int *)((char *)arg + 0xc);
+                }
+            } else if (arg == base) {
+                result = 0;
+            } else {
+                result = *(int *)((char *)arg + 0xc);
+            }
+        } else {
+            result = *(int *)((char *)arg + 0xc);
+        }
+        OSRestoreInterrupts(enabled);
     }
-    OSRestoreInterrupts(enabled);
     return result;
 }
 
@@ -2474,7 +2576,7 @@ unsigned int __DVDGetCoverStatus(void)
     }
     reg = fn_803B0188();
     time = __OSGetSystemTime() - *(long long*)&lbl_80557EE8;
-    if (time < (long long)((*(unsigned int*)0x800000F8 >> 2) / 1000 * 100)) {
+    if (time < (*(unsigned int*)0x800000F8 >> 2) / 1000 * 100) {
         return 0;
     }
     if (reg & 1) {
@@ -2541,17 +2643,19 @@ void fn_803AA854(void)
 void fn_803AAC4C(void)
 {
     int level;
+    unsigned int *p;
 
     fn_803B0490(0);
     level = OSDisableInterrupts();
     if (lbl_80557E80 >= 5) {
         lbl_80557E80 = 0;
     }
-    lbl_80557F00.lastCommand[lbl_80557E80].command = 0x25;
-    lbl_80557F00.lastCommand[lbl_80557E80].offset = 0;
-    lbl_80557F00.lastCommand[lbl_80557E80].length = 0;
-    lbl_80557F00.lastCommand[lbl_80557E80].tick = OSGetTick();
-    lbl_80557E80++;
+    p = (unsigned int *)__ErrorInfo;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x1c) = 0x25;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x20) = 0;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x24) = 0;
+    *(unsigned int *)((char *)p + lbl_80557E80 * 0x14 + 0x2c) = OSGetTick();
+    lbl_80557E80 = lbl_80557E80 + 1;
     OSRestoreInterrupts(level);
     fn_803AFCDC(0x20000, fn_803AAD14);
 }
@@ -2665,6 +2769,44 @@ void fn_803AD454(unsigned int addr)
     if (lbl_80557F20 != 0) {
         lbl_80557F20(2, 0);
     }
+}
+
+unsigned char SCGetLanguage(void);
+unsigned short OSSetFontEncode(unsigned short encode);
+void OSFatal(unsigned int fg, unsigned int bg, const char* msg);
+signed char fn_803E7EA4(void);
+extern unsigned char lbl_8055EF98;
+extern unsigned char lbl_8055EF99;
+extern unsigned char lbl_8055EF9A;
+extern unsigned char lbl_8055EF9B;
+extern char* lbl_80493F58[];
+extern char* lbl_80493F74[];
+void __DVDShowFatalMessage(void) {
+    char* message;
+    char** messageList;
+    unsigned char bg[4];
+    unsigned char fg[4];
+
+    fg[0] = lbl_8055EF98;
+    fg[1] = lbl_8055EF99;
+    fg[2] = lbl_8055EF9A;
+    fg[3] = lbl_8055EF9B;
+
+    if (SCGetLanguage() == 0) {
+        OSSetFontEncode(1);
+    } else {
+        OSSetFontEncode(0);
+    }
+
+    messageList = (fn_803E7EA4() == 2) ? lbl_80493F58 : lbl_80493F74;
+
+    if (SCGetLanguage() > 6) {
+        message = messageList[1];
+    } else {
+        message = messageList[SCGetLanguage()];
+    }
+
+    OSFatal(*(unsigned int*)fg, 0, message);
 }
 
 extern unsigned long FatalFunc_80557F28;
@@ -4500,6 +4642,40 @@ void fn_803C0CE4(unsigned int v) {
     b->b1 = v >> 1;
 }
 
+extern float lbl_8055F048;
+int fn_803C5908(double);
+int fn_803C0F3C(float f)
+{
+    unsigned int r = fn_803C5908(lbl_8055F048 / f);
+    unsigned int n = r & 0x1ff;
+    int q;
+    int t;
+    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
+    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
+    char *g = (char *)__GXData;
+    unsigned int v;
+
+    *f8 = 0x61;
+    *f32 = (r & 0x1ff) | 0x4e000000;
+    *(unsigned short *)(g + 2) = 0;
+    v = *(unsigned int *)(g + 0x23c);
+    v = (v & ~0x400u) | ((((0x100 - n) | (n - 0x100)) >> 21 & 1) << 10);
+    *(unsigned int *)(g + 0x23c) = v;
+    q = ((*(unsigned int *)(g + 0x234) >> 12) & 0x3ff) + 1;
+    t = ((q - 1) << 8) / n + 1;
+    if (n > 0x80) {
+        if (n < 0x100) {
+            while ((n & 1) == 0)
+                n >>= 1;
+            if (q % n == 0)
+                t++;
+        }
+    }
+    if (t > 0x400)
+        t = 0x400;
+    return t;
+}
+
 void fn_803C1008(unsigned char* p, unsigned int c) {
     GXBytes4 a, b;
     GXBits24 d;
@@ -4563,6 +4739,44 @@ void fn_803C1570(void* p, float x, float y, float z)
     *(float*)((char*)p + 0x1c) = x;
     *(float*)((char*)p + 0x20) = y;
     *(float*)((char*)p + 0x24) = z;
+}
+
+extern float lbl_8055F058;
+extern float lbl_8055F070;
+extern float lbl_8055F084;
+void fn_803C1708(int self, float a, float b)
+{
+    int mode = 1;
+    float f4 = lbl_8055F058;
+    float f3 = lbl_8055F058;
+
+    if (a >= lbl_8055F058) {
+        if (!(b <= lbl_8055F058 || b > lbl_8055F070)) {
+            if (b >= lbl_8055F070)
+                mode = 3;
+            else
+                mode = 2;
+        }
+    } else {
+        mode = 0;
+    }
+    switch (mode) {
+    case 0:
+        break;
+    case 1:
+        f4 = (lbl_8055F070 - b) / (b * a);
+        break;
+    case 2:
+        f3 = (lbl_8055F070 - b) / (a * (b * a));
+        f4 = (lbl_8055F084 * (lbl_8055F070 - b)) / (b * a);
+        break;
+    case 3:
+        f4 = (lbl_8055F070 - b) / (a * (b * a));
+        break;
+    }
+    *(float *)(self + 0x1c) = lbl_8055F070;
+    *(float *)(self + 0x20) = f4;
+    *(float *)(self + 0x24) = f3;
 }
 
 void fn_803C17D8(void* p, float x, float y, float z)
@@ -4905,6 +5119,49 @@ void fn_803C2C98(int a, unsigned int p2, unsigned int p3, unsigned int p4, unsig
     *(unsigned short *)((char *)__GXData + 2) = 0;
 }
 
+#pragma global_optimizer off
+void fn_803C2F58(int id, unsigned int a, unsigned int b)
+{
+    char* gx;
+    unsigned int w;
+    if ((int)b == 0xff) {
+        b = 0;
+    }
+    if ((int)a == 0xff) {
+        a = 0;
+    }
+    switch (id) {
+    case 0:
+        gx = (char*)__GXData;
+        w = *(unsigned int*)(gx + 0x170);
+        w = (w & 0xffffffc0) | ((b & 7) << 3) | (a & 7);
+        *(unsigned int*)(gx + 0x170) = w;
+        break;
+    case 1:
+        gx = (char*)__GXData;
+        w = *(unsigned int*)(gx + 0x170);
+        w = (w & 0xfffff03f) | ((b & 7) << 9) | ((a & 7) << 6);
+        *(unsigned int*)(gx + 0x170) = w;
+        break;
+    case 2:
+        gx = (char*)__GXData;
+        w = *(unsigned int*)(gx + 0x170);
+        w = (w & 0xfffc0fff) | ((b & 7) << 15) | ((a & 7) << 12);
+        *(unsigned int*)(gx + 0x170) = w;
+        break;
+    case 3:
+        gx = (char*)__GXData;
+        w = *(unsigned int*)(gx + 0x170);
+        w = (w & 0xff03ffff) | ((b & 7) << 21) | ((a & 7) << 18);
+        *(unsigned int*)(gx + 0x170) = w;
+        break;
+    }
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)((char*)__GXData + 0x170);
+    *(unsigned int*)((char*)__GXData + 0x5fc) |= 3;
+    *(unsigned short*)((char*)__GXData + 2) = 0;
+}
+#pragma global_optimizer reset
 void fn_803C3024(unsigned int v)
 {
     ((GXBF3*)((char*)__GXData + 0x254))->f = v;
@@ -5588,7 +5845,6 @@ int *__va_arg(char *p, int type)
     int sz = 4;
     int r0 = 0;
     int *ret;
-    int m;
 
     gpr = *p;
     if (type == 3) {
@@ -5611,7 +5867,7 @@ int *__va_arg(char *p, int type)
         *gp = (char)(i + align);
         ret = (int *)(i * sz + base + fpr_off);
     } else {
-        m = ~(n - 1);
+        int m = ~(n - 1);
         *gp = 8;
         ret = (int *)(m & (n + *(int *)(p + 4)) - 1);
         *(int *)(p + 4) = (int)ret + n;
