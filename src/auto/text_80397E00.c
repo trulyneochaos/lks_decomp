@@ -2310,6 +2310,34 @@ ResetCb fn_803A397C(ResetCb callback) {
     return prev;
 }
 
+int fn_803A3D54(int param_1, int param_2, unsigned param_3)
+{
+    int r;
+    unsigned int *p;
+    if (StmReady_80557DEC == 0)
+        return -10;
+    OSDisableInterrupts();
+    if (StmVdInUse_80557DFC != 0) {
+        OSRestoreInterrupts(0);
+        return 0;
+    }
+    *(volatile int *)&StmVdInUse_80557DFC = 1;
+    OSRestoreInterrupts(0);
+    p = (unsigned int *)0x804F1B80;
+    *p = param_1 << 7 | param_3 | param_2 << 3;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0xffffffff;
+    p[6] = 0xffff0000;
+    p[7] = 0;
+    r = IOS_IoctlAsync(StmImDesc_80557DF0, 0x5001, (void *)0x804F1B80, 0x20, (void *)0x804F1BA0, 0x20, (void *)fn_803A3EC4, 0);
+    if (r == 0)
+        return 1;
+    return r;
+}
+
 int __OSUnRegisterStateEvent(void)
 {
     int result;
@@ -2357,9 +2385,10 @@ extern int fn_803E3FA0(const char *, void *, unsigned char);
 extern int fn_803E33E0(void *, void *, unsigned long);
 extern int fn_803E4220(void *);
 extern void *memcpy(void *, const void *, unsigned long);
+#pragma optimize_for_size off
 int __OSWriteStateFlags(void *flags)
 {
-    unsigned char fileInfo[0x20];
+    unsigned char fileInfo[0x80];
     unsigned int sum;
     int result;
 
@@ -2375,12 +2404,12 @@ int __OSWriteStateFlags(void *flags)
     result = fn_803E3FA0(lbl_804BFCB8, fileInfo, 2);
     if (result == 0) {
         result = fn_803E33E0(fileInfo, lbl_804F1DC0, 0x20);
-        if (result != 0x20) {
+        if ((unsigned int)result != 0x20) {
             fn_803E4220(fileInfo);
             return 0;
         }
         result = fn_803E4220(fileInfo);
-        if (result != 0) {
+        if ((unsigned int)result != 0) {
             return 0;
         }
     } else {
@@ -2388,8 +2417,7 @@ int __OSWriteStateFlags(void *flags)
     }
     return 1;
 }
-
-#pragma optimize_for_size on
+#pragma optimize_for_size reset
 int fn_803A4C34(int param_1, void* param_2)
 {
     *(int*)lbl_804F1E20 = param_1;
@@ -2520,47 +2548,49 @@ void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4])
 #pragma ppc_ps on
 int fn_803A6AC0(const float (*a)[4], float (*b)[4])
 {
-    float f0 = a[0][0];
-    float f1 = a[0][1];
-    float f2 = a[1][0];
-    float f3 = a[1][1];
-    float f4 = a[2][0];
-    float f5 = a[2][1];
-    float f6 = a[0][1] * a[1][0];
-    float f7 = a[1][1] * a[2][0];
-    float f8 = a[2][1] * a[2][0];
-    float f11 = a[1][1] * a[0][1];
-    float f13 = a[2][1] * a[1][1];
-    float f12 = a[0][1] * a[2][1];
-    float f10 = a[1][1] * a[2][0];
-    float f9 = a[0][0] * a[2][1];
+    float m00 = a[0][0];
+    float m01 = a[0][1];
+    float m10 = a[1][0];
+    float m11 = a[1][1];
+    float m20 = a[2][0];
+    float m21 = a[2][1];
+    float c0, c1, c2, c3, c4, c5, c6, c7, c8;
     float det, inv;
 
-    f11 = a[1][0] * a[1][1] - f11;
-    f13 = a[1][1] * a[2][1] - f13;
-    f12 = a[2][1] * a[0][1] - f12;
-    f10 = a[1][0] * a[2][1] - f10;
-    f9 = a[0][1] * a[2][0] - f9;
-    f8 = a[0][0] * a[1][1] - f8;
-    det = f0 * f13 + f2 * f12 + f4 * f11;
+    c0 = m01 * m10;
+    c1 = m11 * m20;
+    c2 = m21 * m20;
+    c3 = m11 * m01;
+    c4 = m21 * m11;
+    c5 = m01 * m21;
+    c6 = m11 * m20;
+    c7 = m00 * m21;
+    c8 = m01 * m20;
+    c0 = m11 * m10 - c0;
+    c1 = m21 * m11 - c1;
+    c2 = m11 * m21 - c2;
+    c3 = m01 * m21 - c3;
+    c4 = m21 * m20 - c4;
+    c5 = m00 * m11 - c5;
+    det = m00 * c1 + m10 * c2 + m20 * c3;
     if (det == 0.0f)
         return 0;
     inv = __frsqrte(det);
     inv = (inv + inv) - det * (inv * inv) * inv;
-    f13 *= inv;
-    f12 *= inv;
-    f11 *= inv;
-    f10 *= inv;
-    f9 *= inv;
-    f8 *= inv;
-    b[0][0] = f13;
-    b[0][1] = f12;
-    b[1][0] = f11;
-    b[1][1] = f10;
-    b[2][0] = f9;
-    b[2][1] = f8;
-    b[0][2] = f13 * a[0][3] + f12 * a[1][3] - f11 * a[2][3];
-    b[1][2] = f10 * a[0][3] + f9 * a[1][3] - f8 * a[2][3];
+    c1 *= inv;
+    c2 *= inv;
+    c3 *= inv;
+    c4 *= inv;
+    c5 *= inv;
+    c6 *= inv;
+    b[0][0] = c1;
+    b[0][1] = c2;
+    b[1][0] = c3;
+    b[1][1] = c4;
+    b[2][0] = c5;
+    b[2][1] = c6;
+    b[0][2] = c1 * a[0][3] + c2 * a[1][3] - c3 * a[2][3];
+    b[1][2] = c4 * a[0][3] + c5 * a[1][3] - c6 * a[2][3];
     b[0][3] = 0.0f;
     b[1][3] = 0.0f;
     b[2][3] = 0.0f;
@@ -4263,7 +4293,6 @@ extern unsigned int lbl_80558120;
 extern unsigned int lbl_80558100;
 extern unsigned int lbl_80558124;
 extern unsigned int lbl_80558128;
-extern char lbl_804FB280[];
 extern char lbl_804FAE00[];
 void fn_803B7024(void);
 void* fn_803BC538(void*);
