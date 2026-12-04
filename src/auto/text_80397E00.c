@@ -2,6 +2,10 @@ extern double __ppc_fp_zero;
 extern double __ppc_fp_one;
 
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
+void OSPanic(const char*, int, const char*, ...);
+void fn_803A8558(void);
+char lbl_804C0198[];
+char lbl_80557100;
 
 extern unsigned char lbl_80557170;
 extern int lbl_80558028;
@@ -2751,8 +2755,9 @@ void fn_803AAC4C(void)
     *(unsigned int *)((char *)p + i * 0x14 + 0x24) = 0;
     tick = OSGetTick();
     i = lbl_80557E80;
-    lbl_80557E80++;
     *(unsigned int *)((char *)p + i * 0x14 + 0x2c) = tick;
+    i = lbl_80557E80;
+    lbl_80557E80 = i + 1;
     OSRestoreInterrupts(level);
     fn_803AFCDC(0x20000, fn_803AAD14);
 }
