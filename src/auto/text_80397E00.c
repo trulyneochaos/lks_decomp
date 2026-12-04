@@ -2045,8 +2045,9 @@ extern int SelectThread(int);
 void fn_803A0474(char *);
 void fn_803A2770(void *thread)
 {
+    char *cur;
     int enabled = OSDisableInterrupts();
-    char *cur = *(char **)0x800000E4;
+    cur = *(char **)0x800000E4;
     OSClearContext(cur);
     if (*(unsigned short *)(cur + 0x2ca) & 1) {
         char *next = *(char **)(cur + 0x2fc);
@@ -2802,6 +2803,39 @@ void fn_803AB32C(void)
     if (lbl_80557EB4 != 0) return;
     lbl_80557EB4 = 1;
     fn_803B01A4(fn_803AB1A4);
+}
+
+int fn_803AC608(int self, int addr, int len, int a4, void* cb, int cmd)
+{
+    extern unsigned int lbl_8055710C;
+    extern unsigned int lbl_80557F10;
+    extern volatile int lbl_80557E84;
+    void fn_803AB350(void);
+    void DCInvalidateRange(void*, unsigned int);
+    int fn_803AD1AC(int, void*);
+    int enabled;
+    int result;
+
+    *(int*)(self + 8) = 1;
+    *(int*)(self + 0x18) = addr;
+    *(int*)(self + 0x14) = len;
+    *(int*)(self + 0x10) = a4;
+    *(int*)(self + 0x20) = 0;
+    *(void**)(self + 0x28) = cb;
+    if (lbl_8055710C != 0) {
+        unsigned int type = *(unsigned int*)(self + 8);
+        if (type == 1 || type == 4 || type == 5 || type == 0x21 || type == 0xe) {
+            DCInvalidateRange(*(void**)(self + 0x18), *(unsigned int*)(self + 0x14));
+        }
+    }
+    enabled = OSDisableInterrupts();
+    *(int*)(self + 0xc) = 2;
+    result = fn_803AD1AC(cmd, (void*)self);
+    if (lbl_80557F10 == 0 && lbl_80557E84 == 0) {
+        fn_803AB350();
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
 }
 
 int fn_803AD1AC(int, void*);
@@ -5635,6 +5669,22 @@ extern float lbl_8055EF40;
 unsigned int fn_803C2284(unsigned int *p)
 {
     return *p & 3;
+}
+
+void fn_803C22A8(int *self, int *a, int *b, float *c, float *d, float *e,
+                 unsigned char *f, unsigned char *g, int *h)
+{
+    unsigned int lo = (unsigned int)self[1];
+    unsigned int hi = (unsigned int)self[0];
+
+    *a = *(unsigned char *)(lbl_805571F8 + ((hi >> 3) & 7));
+    *b = (hi >> 27) & 1;
+    *c = (float)(lo & 0xff) * lbl_8055F0B8;
+    *d = (float)((lo >> 16) & 0xff) * lbl_8055F0B8;
+    *e = (float)(short)(signed char)((hi >> 15) & 0xff) * 0.03125f;
+    *f = (hi >> 10) & 1;
+    *g = ((hi >> 23) & 1) == 0;
+    *h = (hi >> 11) & 3;
 }
 
 int fn_803C238C(char* p) {
