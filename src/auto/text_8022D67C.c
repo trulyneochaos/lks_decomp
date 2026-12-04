@@ -47,7 +47,7 @@ int fn_8022D67C(char *self)
 
     if (all == 0) {
         fn_80164BD8(fn_80166CB8(*(int *)(self + 0x78), 0x16), 0,
-                    *lbl_80476554);
+                    lbl_80476535i[7]);
     }
     return 0;
 }
