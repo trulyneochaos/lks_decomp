@@ -6724,13 +6724,15 @@ void fn_804006B0(void)
         ((void (*)(int, const char *))fn_803EAF94)(0x1e0004, lbl_804CB738);
     p = lbl_805477D0;
     p[9] = p[9] + 1;
-    if ((unsigned char)fn_804005F0() == 0) {
-        ((void (*)(int, int, int))*(void **)(p + 0xc4))(2, p[9], 0);
-    } else if (p[9] <= 0xf) {
-        fn_803EB560(p + 0x1c, 0x16, 1);
+    if ((unsigned char)fn_804005F0() != 0) {
+        if (p[9] > 0xf) {
+            p[8] = 0;
+            ((void (*)(int, int, int))*(void **)(p + 0xc4))(1, 0, 0);
+        } else {
+            fn_803EB560(p + 0x1c, 0x16, 1);
+        }
     } else {
-        p[8] = 0;
-        ((void (*)(int, int, int))*(void **)(p + 0xc4))(1, 0, 0);
+        ((void (*)(int, int, int))*(void **)(p + 0xc4))(2, p[9], 0);
     }
 }
 
