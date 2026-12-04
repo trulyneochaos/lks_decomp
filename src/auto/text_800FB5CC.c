@@ -29,5 +29,9 @@ struct VHolder {
     int pad;
     VSub sub;
 };
+#pragma cplusplus on
+extern "C" void fn_800FB5CC(VHolder *p)
+{
+    p->sub.v20();
+}
 #pragma cplusplus reset
-void fn_800FB5CC(char *p) { char *o = p + 4; (**(void (**)(char *))(*(char **)o + 0x58))(o); }
