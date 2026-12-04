@@ -90,8 +90,10 @@ static inline void lks_mtxScalePS(Mtx8030CA78* m, const Vec2_8030CA78* v, float 
 #pragma pop
 typedef float PSVec2_t __attribute__((vector_size(8)));
 typedef float __vec2 __attribute__((vector_size(8)));
+typedef union { __vec2 v; float f[2]; } UVec2_8030CA78;
 typedef __vec2 PSCa78;
 typedef struct { __vec2 v; } UV2_8030CA78;
+#pragma ppc_ps on
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     double vv = *(const double*)v;
     double sc = *(const double*)&s;
@@ -100,11 +102,12 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     *(volatile double*)&m->m[0][0] = a;
     *(volatile double*)&m->m[1][0] = a;
 }
-
+#pragma ppc_ps reset
 typedef float PS8_8030CA78 __attribute__((vector_size(8)));
 typedef struct { float x, y; } PSMtxScaleVec;
 typedef struct { float x, y; } PSMtxScalePair;
 
+typedef float PSV2x __attribute__((vector_size(8)));
 #pragma push
 #pragma vector on
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
