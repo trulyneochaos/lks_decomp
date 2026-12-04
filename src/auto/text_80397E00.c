@@ -1354,6 +1354,33 @@ int fn_8039F810(int *queue, int msg, unsigned int block)
     return 1;
 }
 
+void OSSleepThread(void*);
+int fn_8039F8D8(unsigned char* self, int* arg1, int arg2)
+{
+    int enabled;
+    int flag;
+
+    enabled = OSDisableInterrupts();
+    flag = arg2 & 1;
+    while (1) {
+        if (flag != 0) {
+            OSRestoreInterrupts(enabled);
+            return 0;
+        }
+        OSSleepThread(self + 8);
+        if (*(int*)(self + 0x1c) != 0)
+            break;
+    }
+    if (arg1 != 0) {
+        *arg1 = *(int*)(*(unsigned char**)(self + 0x10) + *(int*)(self + 0x18) * 4);
+    }
+    *(int*)(self + 0x1c) = *(int*)(self + 0x1c) - 1;
+    *(int*)(self + 0x18) = (*(int*)(self + 0x18) + 1) % *(int*)(self + 0x14);
+    fn_803A3084(self);
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 int fn_8039F9B4(int *queue, int msg, unsigned int block)
 {
     int enabled;
@@ -1571,6 +1598,40 @@ void fn_803A0298(unsigned int *queue)
     OSInitThreadQueue(queue);
     queue[2] = 0;
     queue[3] = 0;
+}
+
+extern int fn_803A2238(char *, int);
+void fn_803A02D0(char *mutex)
+{
+    int enabled = OSDisableInterrupts();
+    char *thread = (char *)fn_803A1F1C();
+    char *owner;
+    char *tail;
+    for (;;) {
+        owner = *(char **)(mutex + 8);
+        if (owner == 0) {
+            *(char **)(mutex + 8) = thread;
+            ++*(int *)(mutex + 0xc);
+            tail = *(char **)(thread + 0x2f8);
+            if (tail == 0)
+                *(char **)(thread + 0x2f4) = mutex;
+            else
+                *(char **)(tail + 0x10) = mutex;
+            *(char **)(mutex + 0x14) = tail;
+            *(char **)(mutex + 0x10) = 0;
+            *(char **)(thread + 0x2f8) = mutex;
+            break;
+        }
+        if (owner == thread) {
+            ++*(int *)(mutex + 0xc);
+            break;
+        }
+        *(char **)(thread + 0x2f0) = mutex;
+        fn_803A2238(*(char **)(mutex + 8), *(int *)(thread + 0x2d0));
+        OSSleepThread(mutex);
+        *(char **)(thread + 0x2f0) = 0;
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_803A03AC(char *mutex)
@@ -2392,26 +2453,28 @@ void fn_803A768C(const float* a, const float* b, float* dst)
 void fn_803A75E4(Vec3 *v, Vec3 *out);
 void fn_803A75C0(Vec3 *a, Vec3 *b, Vec3 *out);
 float fn_803A766C(const float *a, const float *b);
-void fn_803A76C8(Vec3 *a, Vec3 *b, Vec3 *out)
+void fn_803A76C8(float *pa, float *pb, float *out)
 {
-    Vec3 na, nb, cross;
+    float tmp[3];
+    float tmp2[3];
+    float cr[3];
     float len;
 
-    na.x = -a->x;
-    na.y = -a->y;
-    na.z = -a->z;
-    nb.x = -b->x;
-    nb.y = -b->y;
-    nb.z = -b->z;
-    fn_803A75E4(&na, &na);
-    fn_803A75E4(&nb, &nb);
-    fn_803A75C0(&na, &nb, &cross);
-    len = fn_803A766C(&cross.x, &cross.x);
+    tmp[0] = -pa[0];
+    tmp[1] = -pa[1];
+    tmp[2] = -pa[2];
+    tmp2[0] = -pb[0];
+    tmp2[1] = -pb[1];
+    tmp2[2] = -pb[2];
+    fn_803A75E4((Vec3 *)tmp, (Vec3 *)tmp);
+    fn_803A75E4((Vec3 *)tmp2, (Vec3 *)tmp2);
+    fn_803A75C0((Vec3 *)tmp, (Vec3 *)tmp2, (Vec3 *)cr);
+    len = fn_803A766C(cr, cr);
     if (len > 0.0f) {
-        fn_803A75E4(&cross, out);
+        fn_803A75E4((Vec3 *)cr, (Vec3 *)out);
         return;
     }
-    *out = cross;
+    *(Vec3 *)out = *(Vec3 *)cr;
 }
 
 void fn_803A77A0(Vec3 *v, Vec3 *axis, Vec3 *out)
@@ -2605,6 +2668,42 @@ void fn_803AB32C(void)
     fn_803B01A4(fn_803AB1A4);
 }
 
+int fn_803AD1AC(int, void*);
+int DVDInquiryAsync(char* cmd, void* addr, void* cb)
+{
+    extern unsigned int lbl_80557F10;
+    extern volatile int lbl_80557E84;
+    void fn_803AB350();
+    void DCInvalidateRange();
+    int enabled;
+    int result;
+
+    *(int*)(cmd + 8) = 0xe;
+    *(void**)(cmd + 0x18) = addr;
+    *(int*)(cmd + 0x14) = 0x20;
+    *(int*)(cmd + 0x20) = 0;
+    *(void**)(cmd + 0x28) = cb;
+    if (lbl_8055710C != 0) {
+        switch (*(int*)(cmd + 8)) {
+        case 1:
+        case 4:
+        case 5:
+        case 0x21:
+        case 0xe:
+            DCInvalidateRange(*(void**)(cmd + 0x18), *(unsigned int*)(cmd + 0x14));
+            break;
+        }
+    }
+    enabled = OSDisableInterrupts();
+    *(int*)(cmd + 0xc) = 2;
+    result = fn_803AD1AC(2, cmd);
+    if (lbl_80557F10 == 0 && lbl_80557E84 == 0) {
+        fn_803AB350();
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 unsigned int fn_803AC928(unsigned int value)
 {
     unsigned int old = lbl_8055710C;
@@ -2790,6 +2889,39 @@ void fn_803AAC4C(void)
     lbl_80557E80 = i + 1;
     OSRestoreInterrupts(level);
     fn_803AFCDC(0x20000, fn_803AAD14);
+}
+
+extern unsigned int lbl_80557E98;
+extern void fn_803A8CD0(void);
+extern void fn_803A86A0(unsigned int, int, int);
+extern void DVDLowRequestError(void (*)(void));
+extern void fn_803A8EC4(void);
+extern void fn_803A98BC(void);
+void fn_803AB0CC(unsigned int intType)
+{
+    int level;
+    unsigned int i;
+
+    level = OSDisableInterrupts();
+    i = lbl_80557E80;
+    if (i == 0) {
+        *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
+    } else {
+        volatile unsigned char* e = __ErrorInfo;
+        *(unsigned int*)(e + i * 0x14 + 0x14) = intType;
+    }
+    OSRestoreInterrupts(level);
+    if (intType == 0x10) {
+        fn_803ADC68(0x1234568, fn_803A8CD0);
+    } else if (intType == 0x20) {
+        fn_803ADC68(0x1234569, fn_803A8CD0);
+    } else if ((intType & 1) != 0) {
+        lbl_80557E98 = 0;
+        fn_803A98BC();
+    } else {
+        fn_803A86A0(0x27, 0, 0);
+        DVDLowRequestError(fn_803A8EC4);
+    }
 }
 
 void fn_803AD008(void) {
@@ -4651,13 +4783,21 @@ void fn_803C07B4(void)
     unsigned int v;
     unsigned int n;
     unsigned int i;
+    unsigned int j;
+    volatile unsigned int* p;
 
     n = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
     *(volatile unsigned char*)0xCC008000 = 0x98;
     *(volatile unsigned short*)0xCC008000 = *(unsigned short*)((char*)__GXData + 4);
     if (n != 0) {
-        for (i = 0; i < n; i++) {
-            *(volatile unsigned int*)0xCC008000 = 0;
+        p = (volatile unsigned int*)0xCC008000;
+        for (j = 0; j < (n & ~31); j += 32) {
+            for (i = 0; i < 8; i++) {
+                *p = 0;
+            }
+        }
+        for (i = 0; i < ((n - j) >> 2); i++) {
+            *p = 0;
         }
     }
     *(unsigned short*)((char*)__GXData + 2) = 1;
@@ -4991,6 +5131,82 @@ void fn_803C1960(char *m, unsigned int n)
     *(unsigned short *)((char *)__GXData + 2) = 1;
 }
 
+void fn_803C19DC(int type, unsigned int *src)
+{
+    char *gx = (char *)__GXData;
+    unsigned int val;
+    int idx;
+
+    if (type > 5) {
+        return;
+    }
+    switch (type) {
+    case 0:
+        val = (*(unsigned int *)(gx + 0xa8) & 0xffffff00) | (*(unsigned int *)src & 0xff);
+        idx = 0;
+        break;
+    case 1:
+        val = (*(unsigned int *)(gx + 0xac) & 0xffffff00) | (*(unsigned int *)src & 0xff);
+        idx = 1;
+        break;
+    case 2:
+        val = (*(unsigned int *)(gx + 0xa8) & 0xffffff00) | *((unsigned char *)src + 3);
+        idx = 0;
+        break;
+    case 3:
+        val = (*(unsigned int *)(gx + 0xac) & 0xffffff00) | *((unsigned char *)src + 3);
+        idx = 1;
+        break;
+    case 4:
+        val = *(unsigned int *)src;
+        idx = 0;
+        break;
+    case 5:
+        val = *(unsigned int *)src;
+        idx = 1;
+        break;
+    }
+    *(unsigned int *)(gx + 0x5fc) |= 0x100 << idx;
+    *(unsigned int *)(gx + 0xa8 + idx * 4) = val;
+}
+
+void fn_803C1AB4(int id, unsigned char *val)
+{
+    unsigned int v;
+    int idx;
+
+    switch (id) {
+    case 0:
+        idx = 0;
+        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff00) | *(unsigned int *)val;
+        break;
+    case 1:
+        idx = 1;
+        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff00) | *(unsigned int *)val;
+        break;
+    case 2:
+        idx = 0;
+        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff) | ((unsigned int)val[3] << 24);
+        break;
+    case 3:
+        idx = 1;
+        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff) | ((unsigned int)val[3] << 24);
+        break;
+    case 4:
+        idx = 0;
+        v = *(unsigned int *)val;
+        break;
+    case 5:
+        idx = 1;
+        v = *(unsigned int *)val;
+        break;
+    default:
+        return;
+    }
+    *(unsigned int *)((char *)__GXData + 0x5fc) |= 0x400 << idx;
+    *(unsigned int *)((char *)__GXData + 0xb0 + idx * 4) = v;
+}
+
 void fn_803C1B8C(unsigned int v)
 {
     ((GXBF254 *)((char *)__GXData + 0x254))->f = v;
@@ -5282,23 +5498,23 @@ void fn_803C2F58(int id, unsigned int a, unsigned int b)
     switch (id) {
     case 0:
         r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->lo = a;
         r->hi = b;
+        r->lo = a;
         break;
     case 1:
         r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->lo = a;
         r->hi = b;
+        r->lo = a;
         break;
     case 2:
         r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->lo = a;
         r->hi = b;
+        r->lo = a;
         break;
     case 3:
         r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->lo = a;
         r->hi = b;
+        r->lo = a;
         break;
     }
     *(volatile unsigned char*)0xCC008000 = 0x61;
