@@ -194,6 +194,7 @@ void fn_8044E508(int *node)
 extern int fn_803B5800(void);
 #pragma sdata_threshold 0
 #pragma optimize_for_size on
+#pragma use_lmw_stmw on
 void fn_8044E594(void)
 {
     char *b;
@@ -223,6 +224,7 @@ void fn_8044E594(void)
         lbl_80554938[0x132] = (int *)1;
     }
 }
+#pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 #pragma sdata_threshold 8
 void fn_8044E66C(void)
@@ -339,34 +341,36 @@ void fn_8044F0C8(char *self)
   if (s == 2) return;
   if (s > 2) {
     if (s >= 4) return;
-    if (*(int *)(self + 0x34) < -0x2d00000) {
-      *(int *)(self + 0x30) = 4;
+    v = *(int *)(self + 0x34);
+    if (v > -0x2d00000) {
+      *(int *)(self + 0x34) = v + *(int *)(self + 0x48);
       return;
     }
-    *(int *)(self + 0x34) = *(int *)(self + 0x34) + *(int *)(self + 0x48);
+    *(int *)(self + 0x30) = 4;
     return;
   }
   if (s == 0) {
     v = *(int *)(self + 0x38) + *(int *)(self + 0x3c);
     *(int *)(self + 0x38) = v;
-    if (v < 0x630000) {
-      *(int *)(self + 0x34) = lbl_804D5820[v >> 16];
-    } else {
+    if (v >= 0x630000) {
       *(int *)(self + 0x34) = 0;
+    } else {
+      *(int *)(self + 0x34) = lbl_804D5820[v >> 16];
     }
     if (*(int *)(self + 0x34) != 0) return;
     *(int *)(self + 0x30) = 1;
     return;
   }
   v = *(int *)(self + 0x34) + *(int *)(self + 0x40);
+  *(int *)(self + 0x34) = v;
   if (v > *(int *)(self + 0x44)) {
     *(int *)(self + 0x34) = *(int *)(self + 0x44);
     *(int *)(self + 0x30) = 2;
   }
-  *(int *)(self + 0x34) = v;
-  if (v > -0x2d00000) return;
-  *(int *)(self + 0x30) = 4;
-  *(int *)(*(int *)(self + 8) + (unsigned char)self[0xc] * 0x200 + (unsigned char)self[0xd] * 4 + 0x408) = 0;
+  if (*(int *)(self + 0x34) <= -0x2d00000) {
+    *(int *)(self + 0x30) = 4;
+    *(int *)(*(int *)(self + 8) + (unsigned char)self[0xc] * 0x200 + (unsigned char)self[0xd] * 4 + 0x408) = 0;
+  }
 }
 
 void fn_8044F1E0(char* p) { *(int*)(p + 0x2c) = *(int*)(*(char**)(p + 0x10) + 4) + lbl_804D5620[(unsigned char)p[0xe]]; }
@@ -441,24 +445,26 @@ void fn_8044F9D8(char *self)
 
 void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
 
+#pragma dont_inline on
 void fn_8044FA88(int param_1)
 {
-  char *iVar3;
   char *iVar1;
-  int iVar2;
+  char *iVar3;
+  char *iVar2;
 
   iVar3 = lbl_8055493C[0] + param_1 * 0x4c;
   iVar1 = *(char **)(iVar3 + 8);
   if (iVar1 != 0) {
-    if ((*(int *)(iVar3 + 0x20) == 0) && (*(unsigned short *)(*(char **)(iVar3 + 4) + 0x38) == 0)) {
-      iVar2 = (int)(iVar1 + (unsigned)*(unsigned char *)(iVar3 + 0xc) * 0x200 + (unsigned)*(unsigned char *)(iVar3 + 0xd) * 4);
+    if (*(int *)(iVar3 + 0x20) == 0 && *(unsigned short *)(*(char **)(iVar3 + 4) + 0x38) == 0) {
+      iVar2 = iVar1 + (unsigned char)iVar3[0xc] * 0x200;
+      iVar2 = iVar2 + (unsigned char)iVar3[0xd] * 4;
       if (*(char **)(iVar2 + 0x408) == iVar3) {
         *(int *)(iVar2 + 0x408) = 0;
       }
       *(int *)(iVar3 + 0x30) = 4;
     }
     fn_8044F0C8(iVar3);
-    if (*(int *)(iVar3 + 0x30) == 4) {
+    if (*(unsigned int *)(iVar3 + 0x30) == 4) {
       *(int *)(iVar3 + 8) = 0;
       fn_8044D7FC(*(char **)(iVar3 + 4));
       fn_8044E4DC(*(int *)(*(char **)(iVar3 + 4) + 0x18));
@@ -471,8 +477,7 @@ void fn_8044FA88(int param_1)
     }
   }
 }
-
-#pragma dont_inline on
+#pragma dont_inline reset
 void fn_8044FF78(char *a, char *b) {
     int mode = *(unsigned short *)(b + 8);
     char *q = b + 0xe;
@@ -590,7 +595,7 @@ int ESP_DiGetTmd(unsigned int tmd, unsigned int *tmdSize)
         rv = -1017;
         goto out;
     }
-    if ((tmd & 31) != 0) {
+    if (tmd & 31) {
         rv = -1017;
         goto out;
     }
@@ -798,11 +803,13 @@ float fn_804525C4(float *a, float *b, float *out)
 extern float lbl_80557540;
 int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
 {
-    float num = a->p.x * b->p.x + a->p.z * b->p.z;
+    const Vec4f *va = (const Vec4f *)a;
+    const Vec4f *vb = (const Vec4f *)b;
+    float num = va->x * vb->x + va->z * vb->z;
     float den;
     if (!(fabsf(num) > lbl_80557540))
         return 2;
-    den = a->p.x * b->n.x + a->p.z * b->n.z;
+    den = va->x * vb->w + va->z * vb->y;
     if (!(fabsf(a->p.y + den) > lbl_80557540))
         return 0;
     if (t != 0) {
