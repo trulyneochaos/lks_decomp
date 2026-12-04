@@ -8,6 +8,7 @@ public:
 	char* GetListText(int index);
 	char* GetListImage(int index);
 	int GetKingdomPlanElementTextType(int index, int type);
+	int SetDBFile(char* file, int size);
 	int GetKingdomPlanElementImageType(int index, int type);
 private:
 	void* mPackFile;
