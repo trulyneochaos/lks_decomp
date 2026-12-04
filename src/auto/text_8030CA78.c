@@ -5,6 +5,7 @@ typedef struct { float x, y, z; } Vec2_8030CA78;
 typedef struct { float x, y, z; } __attribute__((__packed__)) Vector2_8030CA78;
 extern float lbl_8055E3F0;
 typedef struct { float m[3][4]; } Mtx8030CA78;
+inline void ca78st(float* d, float a, float b) { d[0] = a; d[1] = b; }
 // the helper below uses paired-single instructions
 // the helper below uses paired-single instructions
 // the helper below uses paired-single instructions
