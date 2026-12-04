@@ -75,6 +75,7 @@ extern int lbl_80558224;
 extern unsigned char lbl_805571F8[];
 extern float lbl_8055F0B8;
 extern float lbl_8055F0BC;
+extern float lbl_8055F0BC;
 
 typedef struct { unsigned int pad : 26; unsigned int f1 : 3; unsigned int f2 : 3; } GX2F58;
 typedef struct { unsigned int lo : 3; unsigned int hi : 3; unsigned int pad : 26; } GX2F58R;
@@ -2078,6 +2079,43 @@ void fn_803A2770(void *thread)
     OSRestoreInterrupts(enabled);
 }
 
+void OSSleepThread(void *queue)
+{
+    char *cur;
+    char *next;
+    char *prev;
+    int enabled = OSDisableInterrupts();
+    cur = *(char **)0x800000E4;
+    *(unsigned short *)(cur + 0x2c8) = 4;
+    *(void **)(cur + 0x2dc) = queue;
+    next = *(char **)queue;
+    while (next != 0 && *(int *)(next + 0x2d0) <= *(int *)(cur + 0x2d0))
+        next = *(char **)(next + 0x2e0);
+    if (next == 0) {
+        prev = *(char **)((char *)queue + 4);
+        if (prev == 0)
+            *(char **)queue = cur;
+        else
+            *(char **)(prev + 0x2e0) = cur;
+        *(char **)(cur + 0x2e4) = prev;
+        *(char **)(cur + 0x2e0) = 0;
+        *(char **)((char *)queue + 4) = cur;
+    } else {
+        *(char **)(cur + 0x2e0) = next;
+        prev = *(char **)(next + 0x2e4);
+        *(char **)(next + 0x2e4) = cur;
+        *(char **)(cur + 0x2e4) = prev;
+        if (prev == 0)
+            *(char **)queue = cur;
+        else
+            *(char **)(prev + 0x2e0) = cur;
+    }
+    RunQueueHint_80557DD4 = 1;
+    if (RunQueueHint_80557DD4 != 0)
+        SelectThread(0);
+    OSRestoreInterrupts(enabled);
+}
+
 void* fn_803A3178(void* param_1, void* param_2, void* param_3, void* param_4)
 {
     extern char lbl_804F17D8[0x300];
@@ -3349,21 +3387,20 @@ void fn_803AD454(unsigned int addr)
 void fn_803AD6F8(unsigned int addr)
 {
     char *base;
-    unsigned int i;
+    int i;
 
     base = lbl_804F6BE0;
-    i = lbl_80557F1C;
     if (addr == 0x80) {
-        i = *(int*)(base + 0x1e0);
+        i = *(int*)(base + 0x1e0 + 0x18);
         lbl_80557F1C = i;
-        if (fn_803E3448(base, (char*)0x80, 0, fn_803AD63C, base + 0x8c) != 0) {
+        if (fn_803E3560(base, (char*)0x80, 0, fn_803AD63C, base + 0x8c) != 0) {
             if (lbl_80557F20 != 0) {
                 lbl_80557F20(2, 0);
             }
         }
         return;
     }
-    *(int*)(base + 0x178) = 1;
+    *(int*)(base + 0x160 + 0x18) = 1;
     if (fn_803E3448(base, base + 0x160, 0x80, fn_803AD3F8, base + 0x8c) != 0
         && fn_803E428C(base, fn_803AD3CC, base + 0x8c) != 0) {
         if (lbl_80557F20 != 0) {
