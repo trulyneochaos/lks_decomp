@@ -8666,7 +8666,7 @@ const unsigned char *fn_80414FD0(const unsigned char *p, unsigned flags, unsigne
     case 4: *out = 16; break;
     case 5: *out = p[0]; next = p + 1; break;
     case 6: *out = (unsigned short)((p[0] << 8) + p[1]); next = p + 2; break;
-    case 7: *out = (unsigned short)(((unsigned)p[0] << 24) + ((unsigned)p[1] << 16) + ((p[2] << 8) + p[3])); next = p + 4; break;
+    case 7: *out = (unsigned short)(((unsigned)p[0] << 24) + ((unsigned)p[1] << 16) + (p[3] + (p[2] << 8))); next = p + 4; break;
     }
     return next;
 }
