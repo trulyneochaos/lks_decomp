@@ -17,7 +17,7 @@ extern "C" void fn_80443864(void*);
 extern "C" void fn_804439DC(void*, void*);
 class SearchObject2 {
 public:
-    virtual void s08(); virtual void s0C(); virtual void s10();
+    virtual void s08(); virtual void s0C(); virtual void *s10(const void *, int);
     virtual void s14(); virtual void s18(); virtual void s1C(); virtual void s20();
     virtual void s24(); virtual void s28(); virtual void s2C(); virtual void s30();
     virtual void s34(); virtual void s38(); virtual void s3C(); virtual void s40();
