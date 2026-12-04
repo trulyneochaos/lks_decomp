@@ -1481,6 +1481,33 @@ void fn_803A0298(unsigned int *queue)
     queue[3] = 0;
 }
 
+void fn_803A03AC(char *mutex)
+{
+    int enabled = OSDisableInterrupts();
+    char *thread = (char *)fn_803A1F1C();
+    char *owner = *(char **)(mutex + 8);
+    if (owner == thread) {
+        --*(int *)(mutex + 0xc);
+        if (*(int *)(mutex + 0xc) == 0) {
+            char *next = *(char **)(mutex + 0x10);
+            char *prev = *(char **)(mutex + 0x14);
+            if (next == 0)
+                *(char **)(thread + 0x2f8) = prev;
+            else
+                *(char **)(next + 0x14) = prev;
+            if (prev == 0)
+                *(char **)(thread + 0x2f4) = next;
+            else
+                *(char **)(prev + 0x10) = next;
+            *(char **)(mutex + 8) = 0;
+            if (*(int *)(thread + 0x2d0) < *(int *)(thread + 0x2d4))
+                *(int *)(thread + 0x2d0) = fn_803A2048(thread);
+            fn_803A3084(mutex);
+        }
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 void fn_803A0474(char *thread)
 {
     char *mutex;
