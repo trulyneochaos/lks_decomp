@@ -651,6 +651,7 @@ void PPCMtwpar(register unsigned int value)
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
 void fn_803A3084(void *);
+extern void OSSleepThread(void *);
 extern int fn_803A1F1C(void);
 
 #pragma auto_inline off
