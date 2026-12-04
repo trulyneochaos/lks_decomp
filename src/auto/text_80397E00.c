@@ -1240,6 +1240,65 @@ unsigned short OSSetFontEncode(unsigned short encode)
     return enc;
 }
 
+extern unsigned short* lbl_80557D9C;
+extern unsigned short* lbl_80557D98;
+unsigned int fn_8039DC94(unsigned int);
+unsigned char* fn_8039E468(int type, unsigned char* src, void* out1, void* out2)
+{
+    unsigned char* p = src;
+    unsigned short* conv = 0;
+    unsigned char c;
+    int ok;
+
+    switch (type) {
+    case 1:
+        c = *src;
+        conv = lbl_80557D98;
+        if (c != 0) {
+            p = src + 1;
+            ok = 0;
+            if (c >= 0x81) {
+                if (c <= 0x9f)
+                    ok = 1;
+                else if (c >= 0xe0 && c <= 0xfc)
+                    ok = 1;
+            }
+            if (ok) {
+                unsigned char c2 = *p;
+                ok = 0;
+                if (c2 >= 0x40 && c2 <= 0xfc && c2 != 0x7f)
+                    ok = 1;
+                if (ok) {
+                    c = (unsigned char)((c << 8) | *p);
+                    p = p + 1;
+                } else {
+                    conv = 0;
+                }
+            } else {
+                conv = 0;
+            }
+        } else {
+            conv = 0;
+        }
+        break;
+    case 0:
+        c = *src;
+        conv = lbl_80557D9C;
+        if (c != 0) {
+            p = src + 1;
+        } else {
+            conv = 0;
+        }
+        break;
+    default:
+        conv = (unsigned short*)out2;
+        break;
+    }
+    *(unsigned short**)out1 = conv;
+    *(unsigned int*)out2 = fn_8039DC94(c);
+    return p;
+}
+
 #pragma push
 #pragma optimize_for_size on
 void fn_8039EF5C(const char *str, unsigned int *width)
@@ -2491,6 +2550,10 @@ int NWC24SuspendScheduler(void)
     int closeRt;
     int fd;
     rt = fn_803A1F1C();
+    if (rt == 0) {
+        return -1;
+    }
+    rt = 0;
     if (rt < 0)
         return rt;
     fd = IOS_Open(lbl_804BFDA0, 0);
@@ -2502,18 +2565,19 @@ int NWC24SuspendScheduler(void)
     } else {
         rt = 0;
     }
-    if (rt >= 0) {
-        rt = fn_803E1F10(fd, 1, 0, 0, lbl_804F1E00, 0x20);
-        if (rt < 0)
-            rt = -0x2a;
-        else
-            rt = 0;
-        if (rt >= 0)
-            rt = *lbl_804F1E00;
-        closeRt = fn_803E1758((void *)fd);
-        if (closeRt < 0)
-            rt = closeRt;
-    }
+    if (rt < 0)
+        return rt;
+    rt = fn_803E1F10(fd, 1, 0, 0, lbl_804F1E00, 0x20);
+    if (rt < 0)
+        rt = -0x2a;
+    else
+        rt = 0;
+    if (rt < 0)
+        return rt;
+    rt = *lbl_804F1E00;
+    closeRt = fn_803E1758((void *)fd);
+    if (closeRt < 0)
+        rt = closeRt;
     return rt;
 }
 
@@ -3759,6 +3823,39 @@ void fn_803AD6F8(unsigned int addr)
     }
 }
 
+void fn_803AD6F8(unsigned int);
+void fn_803AD3F8(void);
+void fn_803AD3CC(void);
+void fn_803AD7E0(int);
+int fn_803E3368(char*, char*, unsigned int, void*, char*);
+int fn_803E3448(char*, char*, unsigned int, void*, char*);
+int fn_803E428C(char*, void*, char*);
+int fn_803E3560(char*, char*, int, void*, char*);
+#pragma global_optimizer off
+void fn_803AD880(unsigned int addr)
+{
+    char *base;
+    int *flag;
+
+    base = lbl_804F6BE0;
+    if (addr == 0x80) {
+        if (fn_803E3368(base + 0, base + 0x1e0, 0x80, fn_803AD6F8, base + 0x8c) != 0) {
+            flag = (int*)(base + 0x160);
+            *flag = 1;
+            if (fn_803E3448(base + 0, base + 0x1e0, 0x80, fn_803AD3F8, base + 0x8c) != 0
+                && fn_803E428C(base + 0, fn_803AD3CC, base + 0x8c) != 0
+                && lbl_80557F20 != 0) {
+                lbl_80557F20(2, 0);
+            }
+        }
+    } else {
+        if (fn_803E3560(base + 0, 0, 0, fn_803AD7E0, base + 0x8c) != 0
+            && lbl_80557F20 != 0) {
+            lbl_80557F20(2, 0);
+        }
+    }
+}
+#pragma global_optimizer reset
 int fn_803CE6C8(char *, char *, int);
 int fn_803ADCD0(char *a, char *b)
 {
@@ -7213,10 +7310,10 @@ void fn_803C5020(void)
 }
 
 void fn_803C502C(void)
-{
-    lbl_8055720C();
-}
-extern unsigned int lbl_80557F48;
+  {
+      lbl_8055720C();
+  }
+  extern unsigned int lbl_80557F48;
 extern char lbl_804BFE48[];
 extern int fn_803E3D94(void*, void*);
 extern int fn_803E30D0(const char*);
