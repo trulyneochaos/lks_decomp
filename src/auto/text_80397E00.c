@@ -646,7 +646,7 @@ void PPCMthid2(register unsigned int value)
 #pragma global_optimizer off
 void PPCMtwpar(register unsigned int value)
 {
-    wrWPAR(value);
+    wrL2CR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
@@ -2257,6 +2257,36 @@ void fn_803A8CD0(void)
 
 extern unsigned int lbl_80557E80;
 extern unsigned char __ErrorInfo[0x100];
+
+typedef struct DVDCommandInfo {
+    unsigned int command;
+    unsigned int offset;
+    unsigned int length;
+    int intType;
+    unsigned int tick;
+} DVDCommandInfo;
+
+typedef struct DVDErrorInfo {
+    char gameName[4];
+    unsigned char diskNumber;
+    unsigned char gameVersion;
+    unsigned char audioStreaming;
+    unsigned char streamChecking;
+    unsigned int unk_0x8;
+    unsigned int unk_0xc;
+    unsigned int unk_0x10;
+    unsigned int unk_0x14;
+    unsigned int status;
+    unsigned int error;
+    unsigned int dateTime;
+    DVDCommandInfo lastCommand[5];
+    unsigned int nextOffset;
+} DVDErrorInfo;
+
+extern DVDErrorInfo lbl_80557F00;
+extern void fn_803B0490(int);
+extern void fn_803AFCDC(int, void (*)(void));
+void fn_803AAD14(void);
 extern unsigned int OSGetTick(void);
 extern void fn_803AF3C8(int, int, void (*)(void));
 extern void fn_803A967C(void);
