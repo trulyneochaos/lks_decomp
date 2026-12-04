@@ -177,7 +177,7 @@ void fn_803EBAE0(void);
 void* fn_803E85A8(int);
 void fn_803FF9C4(void*, int);
 void fn_803F3AAC(void (*)(void));
-void fn_80404298(int, int, int);
+int fn_80404298(int, int, int);
 extern unsigned char lbl_804CC228[];
 extern unsigned char lbl_80552988[];
 extern unsigned char lbl_80547420[];
@@ -2870,12 +2870,14 @@ void SCInit(void)
 }
 
 extern void fn_803E6314(void);
+#pragma push
+#pragma inline_depth 0
 void OpenCallbackFromReload(int result, void *block)
 {
     if (result == 0) {
         unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
         char *entry = Control_80510200 + index * 4;
-        Control_80510200[0x159] = 1;
+        ((unsigned char *)Control_80510200)[0x159] = 1;
         if (fn_803E3368((int *)(Control_80510200 + 8), *(void **)(entry + 0x16c),
                         *(void **)(entry + 0x174), (int)fn_803E6314,
                         (int *)(Control_80510200 + 0x94)) == 0)
@@ -2894,7 +2896,7 @@ void OpenCallbackFromReload(int result, void *block)
     }
     fn_803E6488();
 }
-
+#pragma pop
 void fn_803E63FC(int p)
 {
     if (p == 0) {
