@@ -31,7 +31,6 @@ typedef struct {
     ct_t *ct;
 } glob_t;
 
-#pragma global_optimizer off
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
   char *new_var;
@@ -41,7 +40,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   int found;
   int length_found;
   lf.left = 1;
-  lf.width_set = found * 0;
+  lf.width_set = 0;
   lf.prec_set = 0;
   lf.prec_set2 = 0;
   lf.pad1 = (lf.len = 0);
