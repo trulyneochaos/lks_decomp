@@ -78,6 +78,11 @@ typedef struct { unsigned int lo : 3; unsigned int hi : 3; unsigned int pad : 26
 typedef struct { unsigned int lo : 3; unsigned int hi : 3; } GX2F58E;
 typedef struct { GX2F58E e[4]; } GX2F58V;
 
+extern unsigned int lbl_80557F98;
+extern unsigned int lbl_80557F9C;
+extern unsigned char lbl_804F7078[];
+extern unsigned char lbl_804F70F0[];
+
 typedef struct {
     int count;
     int unk4;
@@ -1362,6 +1367,7 @@ int fn_8039F8D8(unsigned char* self, int* arg1, int arg2)
 {
     int enabled;
     int flag;
+    int index;
 
     enabled = OSDisableInterrupts();
     flag = arg2 & 1;
@@ -1377,8 +1383,9 @@ int fn_8039F8D8(unsigned char* self, int* arg1, int arg2)
     if (arg1 != 0) {
         *arg1 = *(int*)(*(unsigned char**)(self + 0x10) + *(int*)(self + 0x18) * 4);
     }
+    index = *(int*)(self + 0x18) + 1;
     *(int*)(self + 0x1c) = *(int*)(self + 0x1c) - 1;
-    *(int*)(self + 0x18) = (*(int*)(self + 0x18) + 1) % *(int*)(self + 0x14);
+    *(int*)(self + 0x18) = index % *(int*)(self + 0x14);
     fn_803A3084(self);
     OSRestoreInterrupts(enabled);
     return 1;
@@ -1440,6 +1447,28 @@ int fn_8039FAB4(int enable) {
         __OSMaskInterrupts(0xf0000000);
     }
     return 1;
+}
+
+void fn_8039FC38(void)
+{
+}
+
+void fn_8039FD18(void)
+{
+    PPCMtmmcr0(0x1000002);
+    PPCMtmmcr1(0x900003ff);
+    PPCMtpmc1(0x100002a);
+    PPCMtpmc2(0xd00007ff);
+    PPCMtpmc3(0);
+    PPCMtpmc4(0);
+    PPCMtmmcr0(0x12000002);
+    PPCMtmmcr1(0x920001ff);
+    PPCMtpmc1(0x13000002);
+    PPCMtpmc2(0x930000ff);
+    PPCMtpmc3(0);
+    PPCMtpmc4(0);
+    PPCMtmsr(PPCMfmsr() | 0x30);
+    __returnFromInterrupt();
 }
 
 extern void MEMIntrruptHandler(short, void *);
@@ -2480,7 +2509,8 @@ void fn_803A76C8(float *pa, float *pb, float *out)
     fn_803A75C0((Vec3 *)tmp, (Vec3 *)tmp2, (Vec3 *)cr);
     len = fn_803A766C(cr, cr);
     if (len > 0.0f) {
-        fn_803A75E4((Vec3 *)cr, (Vec3 *)out);
+        float *o = out;
+        fn_803A75E4((Vec3 *)cr, (Vec3 *)o);
         return;
     }
     *(Vec3 *)out = *(Vec3 *)cr;
@@ -2686,26 +2716,28 @@ int DVDInquiryAsync(char* cmd, void* addr, void* cb)
     void DCInvalidateRange();
     unsigned int type;
     int result;
+    int enabled;
+    volatile char* c = cmd;
 
-    *(int*)(cmd + 8) = 0xe;
-    *(void**)(cmd + 0x18) = addr;
-    *(int*)(cmd + 0x14) = 0x20;
-    *(int*)(cmd + 0x20) = 0;
-    *(void**)(cmd + 0x28) = cb;
-    type = *(unsigned int*)(cmd + 8);
+    *(int*)(c + 8) = 0xe;
+    *(void**)(c + 0x18) = addr;
+    *(int*)(c + 0x14) = 0x20;
+    *(int*)(c + 0x20) = 0;
+    *(void**)(c + 0x28) = cb;
+    type = *(unsigned int*)(c + 8);
     if (lbl_8055710C != 0) {
         if (type == 1 || type == 4 || type == 5 || type == 0x21 || type == 0xe) {
-            DCInvalidateRange(*(void**)(cmd + 0x18), *(unsigned int*)(cmd + 0x14));
+            DCInvalidateRange(*(void**)(c + 0x18), *(unsigned int*)(c + 0x14));
         }
     }
-    result = OSDisableInterrupts();
-    *(int*)(cmd + 0xc) = 2;
-    type = fn_803AD1AC(2, cmd);
+    enabled = OSDisableInterrupts();
+    *(volatile int*)(c + 0xc) = 2;
+    result = fn_803AD1AC(2, cmd);
     if (lbl_80557F10 == 0 && lbl_80557E84 == 0) {
         fn_803AB350();
     }
-    OSRestoreInterrupts(result);
-    return type;
+    OSRestoreInterrupts(enabled);
+    return result;
 }
 
 unsigned int fn_803AC928(unsigned int value)
@@ -3164,6 +3196,43 @@ unsigned int fn_803B0FE4(unsigned int value)
     lbl_80557FDC = value;
     OSRestoreInterrupts(enabled);
     return old;
+}
+
+extern unsigned int lbl_80557F98;
+extern unsigned int lbl_80557F9C;
+extern unsigned char lbl_804F7078[];
+extern unsigned char lbl_804F70F0[];
+void fn_803B1BA4(unsigned char *p)
+{
+    unsigned int x;
+    unsigned int v;
+    unsigned char *r9;
+    unsigned char *r6;
+    unsigned int a;
+    unsigned int b;
+
+    r9 = lbl_804F7078;
+    r6 = lbl_804F70F0;
+    x = lbl_80557F98;
+    v = lbl_80557F9C;
+    lbl_80557F9C = v;
+    *(unsigned short *)(r9 + 6) = *(unsigned short *)(p + 0x1a);
+    if (*(unsigned int *)(r6 + 0x28) == 8) {
+        lbl_80557F98 = x | 0x10000000;
+        lbl_80557F98 = x | 0x30000000;
+        *(unsigned short *)(r9 + 4) = *(unsigned char *)(p + 0x1c) | (*(unsigned char *)(p + 0x1d) << 8);
+        a = *(unsigned char *)(p + 0x1f) + 0xac;
+        b = *(unsigned short *)(p + 0x20);
+    } else {
+        lbl_80557F98 = x | 0x10000000;
+        lbl_80557F98 = x | 0x30000000;
+        *(unsigned short *)(r9 + 4) = *(unsigned char *)(p + 0x1c) | (*(unsigned char *)(p + 0x1d) << 8);
+        a = 0;
+        b = 0;
+    }
+    lbl_80557F98 = x | 0x70000000;
+    *(unsigned short *)(r9 + 0xa) = *(unsigned char *)(p + 0x1c) | (a << 7);
+    *(unsigned short *)(r9 + 8) = (a >> 9) | (b << 1);
 }
 
 extern unsigned long lbl_8055800C;
@@ -5213,19 +5282,19 @@ void fn_803C1AB4(int id, unsigned char *val)
     switch (id) {
     case 0:
         idx = 0;
-        v = (*(unsigned int *)((char *)__GXData + 0xb0) & ~0xffu) | *(unsigned int *)val;
+        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff00) | *(unsigned int *)val;
         break;
     case 1:
         idx = 1;
-        v = (*(unsigned int *)((char *)__GXData + 0xb4) & ~0xffu) | *(unsigned int *)val;
+        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff00) | *(unsigned int *)val;
         break;
     case 2:
         idx = 0;
-        v = (*(unsigned int *)((char *)__GXData + 0xb0) & ~0xff000000u) | ((unsigned int)val[3] << 24);
+        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff) | ((unsigned int)val[3] << 24);
         break;
     case 3:
         idx = 1;
-        v = (*(unsigned int *)((char *)__GXData + 0xb4) & ~0xff000000u) | ((unsigned int)val[3] << 24);
+        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff) | ((unsigned int)val[3] << 24);
         break;
     case 4:
         idx = 0;
