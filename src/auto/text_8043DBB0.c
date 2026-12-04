@@ -296,16 +296,18 @@ void fn_80443138(float *dst, char *self, char *other)
     dst[2] = zero;
     dst[3] = zero;
     r = fn_80443CE8(self);
+    z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
     x = *(float *)&r;
     y = *((float *)&r + 1);
-    z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
+    *(float *)&r = x + *(float *)(self + 0x4c);
+    *((float *)&r + 1) = y + *(float *)(self + 0x50);
     dst[0] = x;
     dst[1] = y;
-    dst[2] = x + *(float *)(self + 0x4c);
-    dst[3] = y + *(float *)(self + 0x50);
-    if (z < zero) {
+    dst[2] = *(float *)&r;
+    dst[3] = *((float *)&r + 1);
+    if (!(z >= zero)) {
         dst[1] = -y;
-        dst[3] = -dst[3];
+        dst[3] = -*((float *)&r + 1);
     }
 }
 
@@ -485,6 +487,29 @@ extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int r
         }
     }
 }
+
+long long fn_80443CE8(RotObject *self)
+{
+    float a = 0.0f;
+    float b = 0.0f;
+    int m = self->unk_0xCC % 3;
+    if (m == 1) {
+        a = -self->angle * lbl_80495E00;
+    } else if (m == 0) {
+        a = lbl_80495DE8;
+    } else {
+        a = -self->angle;
+    }
+    if (m == 1) {
+        b = -self->angle2 * lbl_80495E00;
+    } else if (m == 0) {
+        b = lbl_80495DE8;
+    } else {
+        b = -self->angle2;
+    }
+    return *(long long *)&a;
+}
+
 #pragma cplusplus off
 
 #pragma cplusplus on
