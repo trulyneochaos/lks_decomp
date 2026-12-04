@@ -2089,16 +2089,14 @@ void OSSleepThread(void *queue)
     *(unsigned short *)(cur + 0x2c8) = 4;
     *(void **)(cur + 0x2dc) = queue;
     next = *(char **)queue;
-    while (next != 0 && *(int *)(next + 0x2d0) <= *(int *)(cur + 0x2d0)) {
+    while (next != 0 && *(int *)(next + 0x2d0) <= *(int *)(cur + 0x2d0))
         next = *(char **)(next + 0x2e0);
-    }
     if (next == 0) {
         prev = *(char **)((char *)queue + 4);
-        if (prev == 0) {
+        if (prev == 0)
             *(char **)queue = cur;
-        } else {
+        else
             *(char **)(prev + 0x2e0) = cur;
-        }
         *(char **)(cur + 0x2e4) = prev;
         *(char **)(cur + 0x2e0) = 0;
         *(char **)((char *)queue + 4) = cur;
@@ -2107,16 +2105,14 @@ void OSSleepThread(void *queue)
         prev = *(char **)(next + 0x2e4);
         *(char **)(next + 0x2e4) = cur;
         *(char **)(cur + 0x2e4) = prev;
-        if (prev == 0) {
+        if (prev == 0)
             *(char **)queue = cur;
-        } else {
+        else
             *(char **)(prev + 0x2e0) = cur;
-        }
     }
     RunQueueHint_80557DD4 = 1;
-    if (RunQueueHint_80557DD4 != 0) {
+    if (RunQueueHint_80557DD4 != 0)
         SelectThread(0);
-    }
     OSRestoreInterrupts(enabled);
 }
 
@@ -2593,6 +2589,36 @@ void fn_803A6E90(float (*m)[4], float x, float y, float z)
     m[2][0] = zero; m[2][1] = zero; m[2][2] = z;    m[2][3] = zero;
 }
 
+extern float lbl_8055EF60;
+extern float lbl_8055EF68;
+extern float lbl_8055EF6C;
+extern float lbl_8055EF70;
+extern float lbl_8055EF74;
+extern double fn_803D4CB8(double);
+void fn_803A743C(float *m, float a, float b, float c)
+{
+    float t;
+    float s;
+    float u;
+    t = (float)fn_803D4CB8((double)(lbl_8055EF74 * (lbl_8055EF70 * a)));
+    u = lbl_8055EF60 / (c - b);
+    m[0] = lbl_8055EF60 / t / a;
+    m[5] = lbl_8055EF60 / (c - b) * (c * b) / t;
+    m[10] = lbl_8055EF60 / (c - b) * (-(c * b)) / t;
+    m[14] = lbl_8055EF6C;
+    m[1] = lbl_8055EF68;
+    m[2] = lbl_8055EF68;
+    m[3] = lbl_8055EF68;
+    m[4] = lbl_8055EF68;
+    m[6] = lbl_8055EF68;
+    m[7] = lbl_8055EF68;
+    m[8] = lbl_8055EF68;
+    m[9] = lbl_8055EF68;
+    m[12] = lbl_8055EF68;
+    m[13] = lbl_8055EF68;
+    m[15] = lbl_8055EF68;
+}
+
 void fn_803A75E4(Vec3 *v, Vec3 *out)
 {
     Vec3 *src = v;
@@ -3010,6 +3036,7 @@ int fn_803AC988(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
         }
         if (command == 1) {
             lbl_80557EA0 = 1;
+            break;
         }
         if (cb != 0) {
             cb(0, cmd);
@@ -3179,7 +3206,6 @@ void fn_803AB678(void);
 void fn_803AF838(void (*)(void));
 void fn_803AAB68(unsigned int);
 extern char lbl_804F6B20[];
-extern void fn_803A8EC4(void);
 void fn_803AA854(void)
 {
     unsigned int state = lbl_80557F04;
@@ -3409,6 +3435,22 @@ void fn_803AD6F8(unsigned int addr)
             lbl_80557F20(2, 0);
         }
     }
+}
+
+int fn_803CE6C8(char *, char *, int);
+int fn_803ADCD0(char *a, char *b)
+{
+    if (a[0] != '\0' && b[0] != '\0' && fn_803CE6C8(a, b, 4) != 0)
+        return 0;
+    if (a[4] != '\0' && b[4] != '\0' && fn_803CE6C8(a + 4, b + 4, 2) != 0)
+        return 0;
+    if ((unsigned char)a[6] != 0xff && (unsigned char)b[6] != 0xff &&
+        (unsigned char)a[6] != (unsigned char)b[6])
+        return 0;
+    if ((unsigned char)a[7] != 0xff && (unsigned char)b[7] != 0xff &&
+        (unsigned char)a[7] != (unsigned char)b[7])
+        return 0;
+    return 1;
 }
 
 unsigned char SCGetLanguage(void);
@@ -5756,12 +5798,13 @@ void fn_803C22A8(int *self, int *a, int *b, float *c, float *d, float *e,
 
     *a = *(unsigned char *)(lbl_805571F8 + ((hi >> 5) & 7));
     *b = (hi >> 4) & 1;
-    *c = (float)((lo & 0xff) + zero) * lbl_8055F0B8;
-    *d = (float)(((lo >> 8) & 0xff) + zero) * lbl_8055F0B8;
+    *c = (float)(lo & 0xff) * lbl_8055F0B8;
+    *d = (float)((lo >> 8) & 0xff) * lbl_8055F0B8;
     *e = (float)(short)(signed char)((hi >> 9) & 0xff) * lbl_8055F0BC;
     *f = (hi >> 21) & 1;
     *g = (unsigned int)__cntlzw((hi >> 8) & 1) >> 5;
     *h = (hi >> 19) & 3;
+    (void)zero;
 }
 
 int fn_803C238C(char* p) {
