@@ -32,6 +32,8 @@ extern float lbl_80495ED8[];
 extern char lbl_80554288[];
 extern char lbl_80554278[];
 extern int __esFd_80557530;
+typedef struct IOSIoVector { unsigned char *base; unsigned int length; } IOSIoVector;
+extern int IOS_Ioctlv(int, int, unsigned int, unsigned int, IOSIoVector *);
 extern char lbl_80557538[];
 extern int lbl_80554E0C;
 extern int IOS_Open(const char *, unsigned int);
@@ -463,16 +465,14 @@ void fn_80451748(float* m)
     m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
 }
 
-void fn_804517A0(LineVec *m)
+void fn_804517A0(float m[2][3])
 {
-    LineVec *v = m;
-    v[0] = *(LineVec *)m;
-    v->p.x = 0.0f;
-    v->p.y = 0.0f;
-    v->p.z = 0.0f;
-    v->n.x = 0.0f;
-    v->n.y = 0.0f;
-    v->n.z = 0.0f;
+    m[0][0] = 0.0f;
+    m[0][1] = 0.0f;
+    m[0][2] = 0.0f;
+    m[1][0] = 0.0f;
+    m[1][1] = 0.0f;
+    m[1][2] = 0.0f;
 }
 
 extern float lbl_8055F8A0;
@@ -570,6 +570,39 @@ float fn_804525C4(float *a, float *b, float *out)
     if (out != 0)
         *out = dot;
     return sum;
+}
+
+extern float lbl_8055F8B4;
+#pragma sdata_threshold 0
+extern float lbl_8055F8B4;
+#pragma sdata_threshold 8
+int fn_80453138(float *a, float *b)
+{
+    float d;
+    float acc = lbl_8055F8B4;
+
+    if (a[0] < b[0]) {
+        d = a[0] - b[0];
+        acc = acc + d * d;
+    } else if (a[0] > b[3]) {
+        d = a[0] - b[3];
+        acc = acc + d * d;
+    }
+    if (a[1] < b[1]) {
+        d = a[1] - b[1];
+        acc = acc + d * d;
+    } else if (a[1] > b[4]) {
+        d = a[1] - b[4];
+        acc = acc + d * d;
+    }
+    if (a[2] < b[2]) {
+        d = a[2] - b[2];
+        acc = acc + d * d;
+    } else if (a[2] > b[5]) {
+        d = a[2] - b[5];
+        acc = acc + d * d;
+    }
+    return acc <= a[3] * a[3];
 }
 
 extern float fn_804528B0(void *, void *, int, int);
