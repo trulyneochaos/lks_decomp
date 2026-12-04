@@ -103,13 +103,18 @@ void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     *(volatile double*)&m->m[1][0] = a;
 }
 #pragma ppc_ps reset
+static inline float ps_mulsc(float a, float b) { return a * b; }
+static inline float ps_negc(float a) { return -a; }
+static inline void ps_stpc(float* d, float a, float b) { d[0] = a; d[1] = b; }
+static inline void ps_st0(float* d, float a, float b) { d[0] = a; d[1] = b; }
+
 typedef float PS8_8030CA78 __attribute__((vector_size(8)));
 typedef struct { float x, y; } PSMtxScaleVec;
 typedef struct { float x, y; } PSMtxScalePair;
 
 typedef float PSV2x __attribute__((vector_size(8)));
 #pragma push
-#pragma vector on
+#pragma ppc_ps on
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
     __vec2 vv = *(const __vec2*)v;
     __vec2 s = *(const __vec2*)&sx;
