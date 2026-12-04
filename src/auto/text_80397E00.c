@@ -2817,7 +2817,7 @@ int fn_803AC608(int self, int addr, int len, int a4, void* cb, int cmd)
     int enabled;
     int result;
 
-    *(int*)(self + 8) = 1;
+    *(unsigned int*)(self + 8) = 1;
     *(int*)(self + 0x18) = addr;
     *(int*)(self + 0x14) = len;
     *(int*)(self + 0x10) = a4;
@@ -3130,6 +3130,7 @@ void fn_803AB678(void);
 void fn_803AF838(void (*)(void));
 void fn_803AAB68(unsigned int);
 extern char lbl_804F6B20[];
+extern void fn_803A8EC4(void);
 void fn_803AA854(void)
 {
     unsigned int state = lbl_80557F04;
