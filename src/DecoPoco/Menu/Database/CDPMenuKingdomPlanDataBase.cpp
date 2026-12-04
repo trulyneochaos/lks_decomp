@@ -29,7 +29,10 @@ extern "C" void* fn_8029EFF0(unsigned int index, void* p, int size);
 extern "C" void OSReport(const char* fmt, ...);
 extern const char lbl_80485864[];
 extern const char lbl_80485858[];
-extern const char lbl_804AD084[];extern const char lbl_804AD0A4[];
+extern const char lbl_804AD084[];
+extern const char lbl_804AD0A4[];
+extern const char lbl_804AD038[];
+extern "C" void SetPackFile__9CPackInfoFPc(CPackInfo*, char*, int);
 
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
