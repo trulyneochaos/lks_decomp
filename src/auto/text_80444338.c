@@ -143,6 +143,30 @@ extern "C" void fn_804453F4(VObj *o, int a, int b)
 {
     o->v26(a, b, fn_803D0A48(a));
 }
+
+#pragma cplusplus reset
+
+void *memcpy(void *, const void *, unsigned int);
+unsigned short fn_8044545C(char *self, void *src, unsigned int start, unsigned int count)
+{
+    unsigned short used, avail;
+    unsigned char *buf = *(unsigned char **)(self + 0xd4);
+    if (buf == 0)
+        return 0;
+    used = *(unsigned short *)(self + 0xf8);
+    avail = (unsigned short)((used >> 1) - (used != 0));
+    if (start >= avail)
+        return 0;
+    avail = (unsigned short)(avail - start);
+    if (count > avail)
+        count = avail;
+    memcpy(buf + start * 2, src, count * 2);
+    used = (unsigned short)(start + count);
+    *(unsigned short *)(self + 0xfa) = used;
+    *(unsigned short *)(buf + used * 2) = 0;
+    return (unsigned short)count;
+}
+
 #pragma cplusplus reset
 
 void *fn_80445524(void *self, int deleting)
