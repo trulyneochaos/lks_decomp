@@ -2,6 +2,36 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8043E884(void *, int, int);
+extern char lbl_804D32D0[];
+extern void *lbl_80554200[];
+extern char fn_8043DB50[];
+extern void fn_803DF160(void *, void *);
+extern void fn_8043DC78(void *);
+extern void fn_803C552C(void *, void *, int, int);
+extern void fn_80442FB4(void *, int);
+extern void __dl__FPv(void *);
+void *fn_80443F28(void *self, int flag)
+{
+    int *piVar1;
+
+    if (self != 0) {
+        piVar1 = *(int **)((char *)self + 0x28);
+        *(void **)self = lbl_804D32D0;
+        if ((piVar1 != 0) && (*(char *)((char *)piVar1 + 0x54) == '\0')) {
+            (*(void (**)(int *, int))(*(int *)piVar1 + 8))(piVar1, -1);
+            fn_803DF160(lbl_80554200, *(void **)((char *)self + 0x28));
+            *(int *)((char *)self + 0x28) = 0;
+        }
+        fn_8043DC78((char *)self + 0xe4);
+        fn_803C552C((char *)self + 0xd4, fn_8043DB50, 4, 4);
+        fn_80442FB4(self, 0);
+        if (0 < flag) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
+
 void fn_80443FF8(int **p)
 {
     char buf[0x20];
@@ -47,6 +77,41 @@ void fn_80444224(char *p, unsigned int i, char v)
   unsigned int new_var;
   new_var = i;
   *(((p + (new_var & (~3))) + (i & 3)) + 0xd4) = v;
+}
+
+extern int fn_8043DEDC(void *, unsigned char);
+extern void fn_8043DF98(unsigned char);
+extern int fn_80443CE8(void *);
+extern void fn_8043E5DC(void *, void *, unsigned char, int, void *, unsigned char);
+void fn_8044423C(char *self)
+{
+    unsigned char c;
+    unsigned char b;
+    int i;
+    int a;
+    void *p;
+
+    if (*(int *)(self + 0x28) != 0) {
+        (*(void (**)(char *))(*(int *)self + 0x60))(self);
+        c = *(unsigned char *)(self + 0xce);
+        i = fn_8043DEDC(self + 0xd4, c);
+        i = (*(int (**)(int, int, unsigned char))(**(int **)(self + 0x28) + 0xc))(*(int *)(self + 0x28), i, c);
+        fn_8043DF98(*(unsigned char *)(self + 0xe5));
+        if (i != 0) {
+            p = self + 0xd4;
+        } else {
+            p = 0;
+        }
+        a = *(int *)(self + 0xe8);
+        b = *(unsigned char *)(self + 0xe5);
+        {
+            int s[2];
+
+            s[0] = fn_80443CE8(self);
+            s[1] = b;
+            fn_8043E5DC(s, self + 0x4c, b, a, p, *(unsigned char *)(self + 0xce));
+        }
+    }
 }
 
 extern char lbl_80554210[];
