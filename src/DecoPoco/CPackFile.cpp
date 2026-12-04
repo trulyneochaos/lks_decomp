@@ -129,7 +129,7 @@ void CPackFile::SetPackPadding()
     PackPadding = 0;
 }
 
-extern "C" int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
+int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
 {
     char magicF[5];
     char magicG[4];
