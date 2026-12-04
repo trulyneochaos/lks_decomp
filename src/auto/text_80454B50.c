@@ -6,6 +6,11 @@ class DtorV { public: virtual void v0(); virtual void v1(); virtual void v2(); }
 extern "C" void __dl__FPv(void *);
 #pragma cplusplus reset
 extern void fn_80454134(void *obj);
+extern int fn_803E3FA0(void *p, void *q, int n);
+extern int fn_803E3A00(void *p, void *q);
+#pragma cplusplus on
+class DV80454CD4 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); };
+#pragma cplusplus reset
 extern void fn_803E34C0(void* p, int a, int b);
 extern int fn_803E3300(void* p, int a, int b);
 extern void fn_80454080(void* p, int n);
@@ -65,6 +70,21 @@ char* fn_80454BEC(char* p, int a, int b, int c)
     fn_80454DBC(p, a, b, c);
     return p;
 }
+
+#pragma cplusplus on
+extern "C" DtorV *dtor_80454C5C(DtorV *self, int flag) {
+    if (self != 0) {
+        *(char **)self = lbl_804D6930;
+        if (*((char *)self + 0x16b) != 0) {
+            self->v2();
+        }
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
 
 void fn_803E4220(char *);
 void fn_80455530(char *p) {
