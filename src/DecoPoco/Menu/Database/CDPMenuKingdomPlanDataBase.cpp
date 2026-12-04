@@ -29,8 +29,7 @@ extern "C" void* fn_8029EFF0(unsigned int index, void* p, int size);
 extern "C" void OSReport(const char* fmt, ...);
 extern const char lbl_80485864[];
 extern const char lbl_80485858[];
-extern const char lbl_804AD084[];
-extern const char lbl_804AD0A4[];
+extern const char lbl_804AD084[];extern const char lbl_804AD0A4[];
 
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
@@ -97,7 +96,7 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementImageType(int index, int ty
 		}
 		elemIndex++;
 	}
-	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x136, lbl_804AD0A4, index, type);
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x136, lbl_804AD084_img, index, type);
 	return 0;
 }
 
