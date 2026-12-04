@@ -637,7 +637,7 @@ static inline void wrHID2(register unsigned int v)
 
 static inline void wrWPAR(register unsigned int v)
 {
-    __mtspr(921, v);
+    wrL2CR(v);
 }
 
 
