@@ -42,8 +42,8 @@ class CPackFile : public CPackFileBase
 	public:
 		// The game's symbol table lists the ctor/dtor variants with these names too.
 
-		// Only declared here: the definition is the extern "C" free function
-		// GetPackageType__9CPackFileFPc below, the symbol the ROM actually has.
+		// The unit builds with #pragma name_mangling off, so this member definition
+		// emits the ROM's unmangled GetPackageType__9CPackFileFPc symbol.
 		int GetPackageType(char* FilePointer);
 		char* LoadPackage(char* name, void* info, unsigned int max);
 		char* GetFileType();
