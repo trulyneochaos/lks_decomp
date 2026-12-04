@@ -2274,6 +2274,7 @@ extern unsigned char lbl_804F1B40[];
 extern unsigned char lbl_804F1B60[];
 extern int fn_803E1F10(int, int, void*, int, void*, int);
 extern int StmVdInUse_80557DFC;
+int fn_803A3EC4(void);
 extern int NANDInit(void);
 extern int PlayRecordTerminate_80557E18;
 extern int PlayRecordGet_80557E10;
@@ -2514,6 +2515,59 @@ void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4])
 {
     PSMTXConcat(a, b, c);
 }
+
+#pragma push
+#pragma ppc_ps on
+int fn_803A6AC0(const float (*a)[4], float (*b)[4])
+{
+    float f0 = a[0][0];
+    float f1 = a[0][1];
+    float f2 = a[1][0];
+    float f3 = a[1][1];
+    float f4 = a[2][0];
+    float f5 = a[2][1];
+    float f6 = a[0][1] * a[1][0];
+    float f7 = a[1][1] * a[2][0];
+    float f8 = a[2][1] * a[2][0];
+    float f11 = a[1][1] * a[0][1];
+    float f13 = a[2][1] * a[1][1];
+    float f12 = a[0][1] * a[2][1];
+    float f10 = a[1][1] * a[2][0];
+    float f9 = a[0][0] * a[2][1];
+    float det, inv;
+
+    f11 = a[1][0] * a[1][1] - f11;
+    f13 = a[1][1] * a[2][1] - f13;
+    f12 = a[2][1] * a[0][1] - f12;
+    f10 = a[1][0] * a[2][1] - f10;
+    f9 = a[0][1] * a[2][0] - f9;
+    f8 = a[0][0] * a[1][1] - f8;
+    det = f0 * f13 + f2 * f12 + f4 * f11;
+    if (det == 0.0f)
+        return 0;
+    inv = __frsqrte(det);
+    inv = (inv + inv) - det * (inv * inv) * inv;
+    f13 *= inv;
+    f12 *= inv;
+    f11 *= inv;
+    f10 *= inv;
+    f9 *= inv;
+    f8 *= inv;
+    b[0][0] = f13;
+    b[0][1] = f12;
+    b[1][0] = f11;
+    b[1][1] = f10;
+    b[2][0] = f9;
+    b[2][1] = f8;
+    b[0][2] = f13 * a[0][3] + f12 * a[1][3] - f11 * a[2][3];
+    b[1][2] = f10 * a[0][3] + f9 * a[1][3] - f8 * a[2][3];
+    b[0][3] = 0.0f;
+    b[1][3] = 0.0f;
+    b[2][3] = 0.0f;
+    return 1;
+}
+#pragma pop
+
 #pragma pop
 extern float __frsqrte(float);
 extern float lbl_8055EF84;
