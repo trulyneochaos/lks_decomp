@@ -6377,23 +6377,37 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
 }
 
 #pragma optimize_for_size on
+#pragma schedule off
 int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
 {
-    int highA, highB, highC, highD, highE;
+    unsigned short length;
+    int highA;
+    unsigned short offset;
+    int highB;
+    unsigned char command;
+    int highC;
+    unsigned char group, size;
+    int highD, highE;
+
     if (p == 0) {
         p = fn_803E85A8(2);
         if (p == 0) return 0;
     }
+    length = 13;
     highA = a >> 8;
+    *(unsigned short *)(p + 2) = length;
+    offset = 0;
     highB = b >> 8;
+    command = 3;
+    *(unsigned short *)(p + 4) = offset;
     highC = c >> 8;
+    group = 8;
+    size = 10;
+    p[8] = command;
     highD = d >> 8;
     highE = e >> 8;
-    *(unsigned short *)(p + 2) = 13;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 3;
-    p[9] = 8;
-    p[10] = 10;
+    p[9] = group;
+    p[10] = size;
     p[11] = a;
     p[12] = highA;
     p[13] = b;
@@ -6407,6 +6421,7 @@ int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
     fn_803FBEB8();
     return 1;
 }
+#pragma schedule reset
 #pragma optimize_for_size reset
 
 #pragma global_optimizer reset
@@ -6985,7 +7000,11 @@ unsigned char fn_80401340(unsigned int id)
     unsigned char *entry = 0;
     unsigned int offset;
     if (!base[0x400]) return 1;
-    if (id > 16 || (offset = id * 0x34, entry = base + offset, !base[offset])) return 5;
+    if (id <= 16 && (offset = id * 0x34, entry = base + offset, base[offset])) {
+        /* Valid entry. */
+    } else {
+        return 5;
+    }
     entry[0xc] = 1;
     fn_803EB5D0((int)(entry + 0x1c));
     if (entry[0xa] == 1) {
@@ -7188,18 +7207,18 @@ int fn_80404298(int arg, int value, int flag)
 
     if (flag == 0) {
         *(unsigned short *)(lbl_80547D20 + 0x7ba) = value;
-        return 1;
+    } else {
+        p = fn_804091C8(0, (void *)arg);
+        if (p == 0) {
+            if (lbl_80547D20[0] >= 2)
+                ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
+            return 0;
+        }
+        entry = *(unsigned char **)((char *)p + 0x10);
+        if (entry == 0 || entry[0] == 0 || *(int *)(entry + 4) != 4)
+            return 0;
+        *(unsigned short *)(entry + 0x58) = value;
     }
-    p = fn_804091C8(0, (void *)arg);
-    if (p == 0) {
-        if (lbl_80547D20[0] >= 2)
-            ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
-        return 0;
-    }
-    entry = *(unsigned char **)((char *)p + 0x10);
-    if (entry == 0 || entry[0] == 0 || *(int *)(entry + 4) != 4)
-        return 0;
-    *(unsigned short *)(entry + 0x58) = value;
     return 1;
 }
 
@@ -10739,7 +10758,7 @@ extern void fn_80399C30(void *, int);
 extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
 extern void fn_80418758(void);
 extern void fn_8041875C(void);
-#pragma optimization_level 3
+#pragma opt_common_subs off
 void fn_804382E0(void *alarm, void *context)
 {
     unsigned char *state = (unsigned char *)lbl_805541B0[0];
@@ -10763,7 +10782,7 @@ void fn_804382E0(void *alarm, void *context)
         OSSetAlarm(state + 0x5e8, (unsigned long)((*(unsigned long *)0x800000F8 >> 2) / 1000 * 100), fn_804382E0);
     }
 }
-#pragma optimization_level reset
+#pragma opt_common_subs reset
 void fn_80404174(unsigned short, void *);
 void *fn_80413490(int, int, int);
 void fn_804383AC(int a)
