@@ -49,6 +49,7 @@ extern void fn_8044FE5C(char *a, char *b, int c);
 extern void fn_8044E6D8(char *a, int b, int c, int d);
 extern void fn_8044FF78(char *a, char *b);
 extern float lbl_80557540;
+extern float fabsf(float);
 extern int lbl_804D5620[];
 extern char lbl_804D4890[];
 typedef struct Tbl4890 {
@@ -192,6 +193,7 @@ void fn_8044E508(int *node)
 
 extern int fn_803B5800(void);
 #pragma sdata_threshold 0
+#pragma optimize_for_size on
 void fn_8044E594(void)
 {
     char *b;
@@ -221,6 +223,7 @@ void fn_8044E594(void)
         lbl_80554938[0x132] = (int *)1;
     }
 }
+#pragma optimize_for_size reset
 #pragma sdata_threshold 8
 void fn_8044E66C(void)
 {
@@ -280,39 +283,38 @@ void fn_8044E964(char *p)
     int n;
     for (n = 2; n != 0; n--) {
         int a = (i & 0xff) * 4;
-        int b = i & 0xff;
         i += 8;
         *(int *)(p + a + 0x28) = *(int *)(p + 8);
         *(int *)(p + a + 0x6c) = v2;
-        *(char *)(p + b + 0xec) = 0x40;
+        *(char *)(p + a + 0xec) = 0x40;
         *(int *)(p + a + 0xac) = v1;
         *(int *)(p + a + 0x2c) = *(int *)(p + 8);
         *(int *)(p + a + 0x70) = v2;
-        *(char *)(p + b + 0xed) = 0x40;
+        *(char *)(p + a + 0xed) = 0x40;
         *(int *)(p + a + 0xb0) = v1;
         *(int *)(p + a + 0x30) = *(int *)(p + 8);
         *(int *)(p + a + 0x74) = v2;
-        *(char *)(p + b + 0xee) = 0x40;
+        *(char *)(p + a + 0xee) = 0x40;
         *(int *)(p + a + 0xb4) = v1;
         *(int *)(p + a + 0x34) = *(int *)(p + 8);
         *(int *)(p + a + 0x78) = v2;
-        *(char *)(p + b + 0xef) = 0x40;
+        *(char *)(p + a + 0xef) = 0x40;
         *(int *)(p + a + 0xb8) = v1;
         *(int *)(p + a + 0x38) = *(int *)(p + 8);
         *(int *)(p + a + 0x7c) = v2;
-        *(char *)(p + b + 0xf0) = 0x40;
+        *(char *)(p + a + 0xf0) = 0x40;
         *(int *)(p + a + 0xbc) = v1;
         *(int *)(p + a + 0x3c) = *(int *)(p + 8);
         *(int *)(p + a + 0x80) = v2;
-        *(char *)(p + b + 0xf1) = 0x40;
+        *(char *)(p + a + 0xf1) = 0x40;
         *(int *)(p + a + 0xc0) = v1;
         *(int *)(p + a + 0x40) = *(int *)(p + 8);
         *(int *)(p + a + 0x84) = v2;
-        *(char *)(p + b + 0xf2) = 0x40;
+        *(char *)(p + a + 0xf2) = 0x40;
         *(int *)(p + a + 0xc4) = v1;
         *(int *)(p + a + 0x44) = *(int *)(p + 8);
         *(int *)(p + a + 0x88) = v2;
-        *(char *)(p + b + 0xf3) = 0x40;
+        *(char *)(p + a + 0xf3) = 0x40;
         *(int *)(p + a + 0xc8) = v1;
     }
 }
@@ -335,7 +337,7 @@ void fn_8044F0C8(char *self)
   int s = *(int *)(self + 0x30);
   int v;
   if (s == 2) return;
-  if (s > 1) {
+  if (s > 2) {
     if (s >= 4) return;
     if (*(int *)(self + 0x34) < -0x2d00000) {
       *(int *)(self + 0x30) = 4;
@@ -356,14 +358,13 @@ void fn_8044F0C8(char *self)
     *(int *)(self + 0x30) = 1;
     return;
   }
-  if (s < 0) return;
   v = *(int *)(self + 0x34) + *(int *)(self + 0x40);
-  *(int *)(self + 0x34) = v;
   if (v > *(int *)(self + 0x44)) {
     *(int *)(self + 0x34) = *(int *)(self + 0x44);
     *(int *)(self + 0x30) = 2;
   }
-  if (*(int *)(self + 0x34) > -0x2d00000) return;
+  *(int *)(self + 0x34) = v;
+  if (v > -0x2d00000) return;
   *(int *)(self + 0x30) = 4;
   *(int *)(*(int *)(self + 8) + (unsigned char)self[0xc] * 0x200 + (unsigned char)self[0xd] * 4 + 0x408) = 0;
 }
@@ -589,7 +590,7 @@ int ESP_DiGetTmd(unsigned int tmd, unsigned int *tmdSize)
         rv = -1017;
         goto out;
     }
-    if (tmd & 31) {
+    if ((tmd & 31) != 0) {
         rv = -1017;
         goto out;
     }
@@ -795,15 +796,15 @@ float fn_804525C4(float *a, float *b, float *out)
 }
 
 extern float lbl_80557540;
-float fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
+int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
 {
     float num = a->p.x * b->p.x + a->p.z * b->p.z;
     float den;
-    if (!(__builtin_fabsf(num) > lbl_80557540))
-        return 2.0f;
+    if (!(fabsf(num) > lbl_80557540))
+        return 2;
     den = a->p.x * b->n.x + a->p.z * b->n.z;
-    if (!(__builtin_fabsf(a->p.y + den) > lbl_80557540))
-        return 0.0f;
+    if (!(fabsf(a->p.y + den) > lbl_80557540))
+        return 0;
     if (t != 0) {
         float s = -(a->p.y + den) / num;
         if (out != 0) {
@@ -813,7 +814,7 @@ float fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
         }
         *t = s;
     }
-    return 1.0f;
+    return 1;
 }
 
 extern float lbl_8055F8B4;
