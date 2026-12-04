@@ -48,7 +48,7 @@ extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
         SearchObject2 *node = (SearchObject2 *)*(void **)(p + 0x14);
         for (; node != end; node = (SearchObject2 *)*(void **)node) {
             SearchObject2 *child = (SearchObject2 *)((void **)node - 1);
-            void *res = child->s10(key, 1);
+            void *res = child->s40(key, 1);
             if (res != 0)
                 return res;
         }
