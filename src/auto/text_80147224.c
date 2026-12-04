@@ -16,7 +16,6 @@ public:
 struct Cls80147224 {
     char pad[0x10];
     Obj80147528 *o;
-    char pad1[0xc];
     float field_1c;
     char pad2[0xbc];
     int field_d4;
