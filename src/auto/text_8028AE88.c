@@ -3,8 +3,7 @@
 
 typedef struct {
     unsigned int a;
-    unsigned char b0;
-    unsigned char pad5[3];
+    unsigned int b0;
     unsigned char b8;
 } Out8028AE88;
 
@@ -38,12 +37,12 @@ int fn_8028AE88(int self, int a2, Out8028AE88 *out)
     }
     a = *res;
     b = *((unsigned char *)res + 8);
-    out->a = a;
-    out->b0 = b;
     if (*(unsigned short *)(self + 6) >= 0x103) {
         out->b8 = *((unsigned char *)res + 9) != 0;
     } else {
         out->b8 = 0;
     }
+    out->b0 = b;
+    out->a = a;
     return 1;
 }
