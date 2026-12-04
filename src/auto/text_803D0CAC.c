@@ -7124,6 +7124,28 @@ int fn_804040D0(void *arg)
     return 1;
 }
 
+int fn_80404298(int arg, int value, int flag)
+{
+    void *p;
+    unsigned char *entry;
+
+    if (flag == 0) {
+        *(unsigned short *)(lbl_80547D20 + 0x7ba) = value;
+        return 1;
+    }
+    p = fn_804091C8(0, (void *)arg);
+    if (p == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
+        return 0;
+    }
+    entry = *(unsigned char **)((char *)p + 0x10);
+    if (entry == 0 || entry[0] == 0 || *(int *)(entry + 4) != 4)
+        return 0;
+    *(unsigned short *)(entry + 0x58) = value;
+    return 1;
+}
+
 unsigned char fn_80404460(unsigned int v) {
     if (v != 0xff) {
         lbl_80547D20[0] = v;
@@ -8607,6 +8629,24 @@ void fn_80414598(unsigned char *self)
     self[0] = 0;
 }
 
+#pragma global_optimizer off
+const unsigned char *fn_80414FD0(const unsigned char *p, unsigned flags, unsigned *out)
+{
+    const unsigned char *next = p;
+    switch (flags & 7) {
+    case 0: *out = 1; break;
+    case 1: *out = 2; break;
+    case 2: *out = 4; break;
+    case 3: *out = 8; break;
+    case 4: *out = 16; break;
+    case 5: *out = p[0]; next = p + 1; break;
+    case 6: *out = (unsigned short)((p[0] << 8) + p[1]); next = p + 2; break;
+    case 7: *out = (unsigned short)(((unsigned)p[0] << 24) + ((unsigned)p[1] << 16) + ((p[2] << 8) + p[3])); next = p + 4; break;
+    }
+    return next;
+}
+#pragma global_optimizer reset
+
 unsigned char fn_804153F4(unsigned char *key, unsigned char *entry)
 {
     unsigned short type = *(unsigned short *)key;
@@ -8950,7 +8990,7 @@ void fn_80419F5C(int index, int enabled)
         OSRestoreInterrupts(interrupts);
         return;
     }
-    if ((enabled == 0 && *state == 0) || (enabled == 1 && *state == 1)) {
+    if ((enabled == 0 && *state == 0) || ((unsigned int)enabled == 1 && *state == 1)) {
         OSRestoreInterrupts(interrupts);
         return;
     }
