@@ -1,0 +1,11 @@
+{
+ "__fini_cpp_exceptions": "Nintendo SDK library code: __fini_cpp_exceptions from src\\Runtime.PPCEABI.H (__init_cpp_exceptions.cpp)",
+ "__init_cpp_exceptions": "SDK library code: Runtime.PPCEABI.H (Runtime.PPCEABI.H/__init_cpp_exceptions.cpp)",
+ "fn_803CA3A0": "Nintendo SDK library code: __memrchr from lib\\MSL\\src (mem.c)",
+ "fn_803CA3CC": "Nintendo SDK library code: memcmp from lib\\MSL\\src (mem.c)",
+ "fn_803CCDF4": "Nintendo SDK library code: rand from lib\\MSL\\src (rand.c)",
+ "fn_803D0A48": "Nintendo SDK library code: wcslen from lib\\MSL\\src (wchar.c)",
+ "fn_803D0A64": "Nintendo SDK library code: wcsncpy from lib\\MSL\\src (wchar.c)",
+ "fn_803D0AA8": "Nintendo SDK library code: wcscmp from lib\\MSL\\src (wchar.c)",
+ "memchr": "Nintendo SDK library code: memchr from lib\\MSL\\src (mem.c)"
+}
