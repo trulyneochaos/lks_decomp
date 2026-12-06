@@ -3,20 +3,21 @@
 
 typedef struct
 {
-    float y;
-    float x;
-} V2;
+    float a;
+    float b;
+} FloatPair;
 
-static inline float lks_len2(V2 *d)
+static inline float lks_len2(FloatPair *d)
 {
-    return d->y * d->y + d->x * d->x;
+    return d->a * d->a + d->b * d->b;
 }
 
 float fn_800524A8(float *a, float *b)
 {
-    V2 d;
+    float x;
+    float y;
 
-    d.y = a[1] - b[1];
-    d.x = a[0] - b[0];
-    return lks_len2(&d);
+    y = a[1] - b[1];
+    x = a[0] - b[0];
+    return y * y + x * x;
 }
