@@ -2711,6 +2711,7 @@ void fn_803E4314(int result, void* block)
 }
 
 extern int strlen(const char *);
+extern char* strcpy(char *, const char *);
 extern void fn_803CE4F0(void *, const void *, int);
 void fn_803E4370(char *dst, const char *src)
 {
@@ -10556,7 +10557,7 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
-    if (!(fn_804326FC(p) & 0xff)) return 0;
+    if (!(fn_804326FC(p) != 0)) return 0;
     if (fn_80432708(p) == 0) return 1;
     fn_80432708(p);
     return fn_804325FC(p);
