@@ -5143,6 +5143,33 @@ int fn_803F2950(int v) {
     return 0;
 }
 
+extern void fn_803EB5D0(int);
+extern unsigned char lbl_804C9F5C[];
+void fn_803F2994(signed char a, short b, unsigned char *p)
+{
+    unsigned char buf[0x1c];
+    void (*cb)(unsigned char *);
+    cb = *(void (**)(unsigned char *))(lbl_80544C58 + 0x618);
+    fn_803EB5D0((int)(lbl_80544C58 + 0x600));
+    *(void (**)(unsigned char *))(lbl_80544C58 + 0x618) = 0;
+    if (cb != 0) {
+        *(signed char *)(buf + 0x1a) = a;
+        *(short *)(buf + 0x18) = b;
+        if (p != 0) {
+            buf[0] = p[0];
+            buf[1] = p[1];
+            *(int *)(buf + 4) = *(int *)(p + 4);
+            *(int *)(buf + 0xc) = *(int *)(p + 0xc);
+            *(int *)(buf + 0x10) = *(int *)(p + 0x10);
+            *(int *)(buf + 0x14) = *(int *)(p + 0x14);
+        }
+        if (lbl_80544C58[0x27c0] >= 5) {
+            ((void (*)(int, unsigned char*, int))fn_803EAFAC)(0xd0004, lbl_804C9F5C, *(int *)(p + 0x14));
+        }
+        cb(buf);
+    }
+}
+
 int fn_803F2F18(void* key)
 {
     unsigned int i;
