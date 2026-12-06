@@ -31,6 +31,8 @@ typedef struct {
     ct_t *ct;
 } glob_t;
 
+static void fmt_init(fmt_t *lf);
+
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
   char *q;
@@ -40,7 +42,6 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   int length_found;
   q = p + 1;
   lf.left = 1;
-  ll_restart:
   lf.width_set = 0;
   lf.prec_set2 = 0;
   lf.prec_set = 0;
