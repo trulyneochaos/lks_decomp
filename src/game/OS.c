@@ -1204,27 +1204,6 @@ unsigned short fn_8039DF6C(void)
     return (unsigned short)enc;
 }
 #pragma pop
-static inline unsigned short OSGetFontEncodeInl(void)
-{
-    unsigned short old = lbl_805570B0;
-    unsigned int enc;
-
-    if (old != 0xffff)
-        return old;
-    switch (*(int *)0x800000CC) {
-    case 0:
-        enc = (*(unsigned short *)0xCC00206E & 2) >> 1;
-        lbl_805570B0 = enc;
-        break;
-    case 1:
-    case 2:
-    default:
-        enc = 0;
-        lbl_805570B0 = enc;
-    }
-    lbl_80557D90 = (void (*)(void))fn_8039E468;
-    return (unsigned short)enc;
-}
 unsigned short OSSetFontEncode(unsigned short encode)
 {
     unsigned short old = lbl_805570B0;
