@@ -707,7 +707,7 @@ void SetExiInterruptMask(int chan, EXIControl *exi) {
     return;
 
 higher:
-    if (!(chan < 3))
+    if (chan >= 3)
         goto out;
     goto channel2;
 
@@ -1051,8 +1051,6 @@ void fn_803D9F20(void (*callback)(void)) {
 
 #pragma scheduling off
 extern int fn_803E2D20(void*, void*, void*, int*, int, int);
-extern void nandGenerateAbsPath(char*, const char*);
-extern void nandConvertPath(char*, const char*, const char*);
 extern char s_currentDir_804C8A40[];
 extern int nandIsPrivatePath(const char*);
 extern int fn_803E0090(const char*);
@@ -3245,7 +3243,7 @@ unsigned char fn_803E7C58(void) {
 
 int fn_803E7CAC(int a)
 {
-    return fn_803E734C(a, 0x1f);
+    return fn_803E734C(0x1f, a);
 }
 
 signed char fn_803E7E20(void)
@@ -5414,14 +5412,13 @@ void fn_803F4E8C(void *pv, int flag)
 {
     unsigned char buf[24];
     unsigned char *p = pv;
-    int useDefault;
-    unsigned char ok;
+    int useDefault = 0;
 
     if (*(int *)(lbl_80544C58 + 0x570) != 0) {
         return;
     }
-    useDefault = p == 0;
-    if (useDefault) {
+    if (p == 0) {
+        useDefault = 1;
         p = buf;
     }
     if (*(unsigned char *)(lbl_80544C58 + 0x27c0) >= 4) {
@@ -6449,10 +6446,8 @@ int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
     unsigned char size, group, command;
     unsigned short offset, length;
 
-    if (p == 0) {
-        p = fn_803E85A8(2);
-        if (p == 0) return 0;
-    }
+    if (p == 0 && (p = fn_803E85A8(2)) == 0)
+        return 0;
     length = 13;
     highA = a >> 8;
     *(unsigned short *)(p + 2) = length;
@@ -7267,20 +7262,20 @@ int fn_80404298(int arg, int value, int flag)
 
     if (flag == 0) {
         *(unsigned short *)(lbl_80547D20 + 0x7ba) = value;
-        return 1;
+    } else {
+        p = fn_804091C8(0, (void *)arg);
+        if (p == 0) {
+            if (lbl_80547D20[0] >= 2)
+                ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
+            return 0;
+        }
+        entry = *(unsigned char **)((char *)p + 0x10);
+        if (entry != 0 && entry[0] != 0 && *(int *)(entry + 4) == 4)
+            *(unsigned short *)(entry + 0x58) = value;
+        else
+            return 0;
     }
-    p = fn_804091C8(0, (void *)arg);
-    if (p == 0) {
-        if (lbl_80547D20[0] >= 2)
-            ((void (*)(int, unsigned char *, int))fn_803EAFAC)(0x80001, lbl_804CC228, arg);
-        return 0;
-    }
-    entry = *(unsigned char **)((char *)p + 0x10);
-    if (entry != 0 && entry[0] != 0 && *(int *)(entry + 4) == 4) {
-        *(unsigned short *)(entry + 0x58) = value;
-        return 1;
-    }
-    return 0;
+    return 1;
 }
 
 unsigned char fn_80404460(unsigned int v) {
@@ -7455,6 +7450,32 @@ void fn_8040799C(void *message)
     case 0x49:
         break;
     }
+}
+
+extern void fn_80406410(int, void *);
+void *fn_80407B18(void *id)
+{
+    unsigned char *p = lbl_80547D20 + 8;
+    int i;
+    for (i = 0; i < 4; i++, p += 0x5c) {
+        if (p[0] == 0) {
+            memset(p, 0, 0x5c);
+            p[0] = 1;
+            memcpy(p + 0x2a, id, 6);
+            *(int *)(p + 4) = 0;
+            *(unsigned short *)(p + 0x28) = 0xffff;
+            *(int *)(p + 0x50) = 0;
+            *(unsigned short *)(p + 0x32) = 0xffff;
+            *(void **)(p + 0x20) = p;
+            *(unsigned short *)(p + 0x38) = 0;
+            *(unsigned short *)(p + 0x58) = *(unsigned short *)(lbl_80547D20 + 0x7ba);
+            p[0x31] = 0;
+            *(unsigned short *)(lbl_80547D20 + 0x7b8) += 1;
+            fn_80406410(*(unsigned short *)(lbl_80547D20 + 0x7b8) - 1, p);
+            return p;
+        }
+    }
+    return 0;
 }
 
 char *fn_80407CEC(void *key)
@@ -8952,6 +8973,39 @@ unsigned char fn_80418770(int index)
     return value;
 }
 
+extern unsigned int fn_80428C58(unsigned int index);
+void fn_804187E8(int index, int channel)
+{
+    unsigned char *p = lbl_8054CF90[index];
+    if (channel == -1)
+        return;
+    if (channel == 0) {
+        *(int *)(p + 0x8dc) = 1;
+        {
+            void (*cb)(void) = *(void (**)(void))(p + 0x8a4);
+            if (cb != 0)
+                cb();
+        }
+    } else {
+        int level;
+        int ch;
+        unsigned char *p2;
+        void *key;
+        if (*(int *)(p + 0x8bc) == -1)
+            return;
+        p2 = lbl_8054CF90[index];
+        level = OSDisableInterrupts();
+        ch = p2[0x8c3];
+        OSRestoreInterrupts(level);
+        key = (void *)fn_80428C58(ch);
+        if (key != 0)
+            memcpy(&level, key, 6);
+        else
+            memset(&level, 0, 6);
+        fn_803F2F18(&level);
+    }
+}
+
 void fn_804197FC(int index)
 {
     unsigned char v;
@@ -10388,6 +10442,26 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
     }
     return 0;
 }
+
+#pragma global_optimizer off
+void fn_80432258(unsigned char *self, int arg)
+{
+    extern char lbl_805541D0[];
+    unsigned int i;
+    for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
+        void *obj;
+        void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        if (*(void **)((char *)entry + 4) == lbl_805541D0)
+            obj = entry[1];
+        else
+            obj = 0;
+        if (obj != 0) {
+            (*(void (***)(void *, int))obj)[0x14](obj, arg);
+        }
+    }
+}
+#pragma global_optimizer reset
+
 int fn_80432454(char* p) {
     return *(int*)(p + 0x24);
 }
