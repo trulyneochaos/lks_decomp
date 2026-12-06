@@ -25,3 +25,13 @@ typedef struct Obj801535F8 {
 } Obj801535F8;
 
 void fn_801815C4(void* q, Vec801535F8 v, float f);
+
+#pragma cplusplus on
+extern "C" void fn_801535F8(void* p, void* q)
+{
+    Obj801535F8* o = (Obj801535F8*)p;
+    if (((Dispatch801535F8*)p)->unk_0x74()) {
+        fn_801815C4(q, o->pos, o->unk_0x80);
+    }
+}
+#pragma cplusplus reset
