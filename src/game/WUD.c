@@ -1551,14 +1551,12 @@ void fn_803DDE10(unsigned int arg0, void *arg1, unsigned int arg2)
 int fn_803DDEF0(int arg0, unsigned *arg1, int arg2)
 {
     volatile unsigned *exi = (volatile unsigned *)0xCD006828;
-    int count;
-    unsigned *p;
+    int count = arg2;
+    unsigned *p = arg1;
     unsigned first;
     unsigned second;
     int ok;
 
-    p = arg1;
-    count = arg2;
     first = arg0;
     exi[0] = (exi[0] & 0x405) | 0xC0;
     ok = fn_803DD844(&first, 4, 1) == 0;
@@ -3313,8 +3311,45 @@ void fn_803E65C4(void)
 #pragma pop
 
 #pragma pop
+
 extern unsigned char ConfBuf_805103A0[];
 extern unsigned int lbl_80558354, ItemIDOffsetTblOffset_80558358;
+
+int fn_803E6DB4(void* dst, unsigned int len, unsigned int id)
+{
+    struct {
+        unsigned char pad[8];
+        unsigned char type;
+        unsigned char reserved[7];
+        unsigned long length;
+        unsigned char reserved2[4];
+        void* data;
+    } item;
+    int level;
+    int copied = 0;
+    unsigned char* buf;
+    unsigned int table;
+    unsigned short offset;
+    int found;
+
+    level = OSDisableInterrupts();
+    if (dst != 0) {
+        buf = ConfBuf_805103A0;
+        if (id < lbl_80558354 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
+            (offset = (-id)[(unsigned short*)(buf + table)]) != 0) {
+            found = fn_803E6814(buf + *(unsigned short*)(buf + offset), &item);
+        } else {
+            found = 0;
+        }
+        if (found && item.type == 0x60 && item.length == len) {
+            memcpy(dst, item.data, len);
+            copied = 1;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return copied;
+}
+
 extern int fn_803E6814(void*, void*);
 extern void* memcpy(void*, const void*, unsigned long);
 int fn_803E70D0(void* dst, unsigned int id)
@@ -8379,10 +8414,10 @@ void fn_8040AFA4(unsigned char *self)
 {
     int *p;
     while (fn_803E8D2C((int *)(self + 0x30)))
-        fn_803E8690(self);
+        fn_803E8690(self + 0x30);
     *(int *)(self + 0x40) = 0;
     while (fn_803E8D2C((int *)(self + 0x18)))
-        fn_803E8690(self);
+        fn_803E8690(self + 0x18);
     *(int *)(self + 0x28) = 0;
     self[2] = 0;
     if (!self[0x68]) {
@@ -8391,7 +8426,7 @@ void fn_8040AFA4(unsigned char *self)
         p = (int *)*(int *)(self + 0x6c);
         if (p) {
             *(unsigned char *)((unsigned char *)p + self[0xd] + 0x24) = 0;
-            fn_8040FA94((unsigned char *)p);
+            fn_8040FA94((unsigned char *)*(int *)(self + 0x6c));
         }
         fn_8040FA3C(self);
         memset(self, 0, 0xa4);
@@ -11993,12 +12028,12 @@ void fn_803E536C(void *arg0, int arg1, const unsigned short *arg2, const unsigne
     memset(arg0, 0, 0xF0A0);
     *(int *)((char *)arg0 + 4) = arg1;
     *(int *)arg0 = 0x5749424E;
-    if (fn_803D0AA8(arg2, (unsigned short *)&lbl_805572A0) == 0) {
+    if (fn_803D0AA8(arg2, (unsigned short *)lbl_805572A0) == 0) {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x20), lbl_805572A4, 0x20);
     } else {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x20), arg2, 0x20);
     }
-    if (fn_803D0AA8(arg3, (unsigned short *)&lbl_805572A0) == 0) {
+    if (fn_803D0AA8(arg3, (unsigned short *)lbl_805572A0) == 0) {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x60), lbl_805572A4, 0x20);
     } else {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x60), arg3, 0x20);
