@@ -10683,22 +10683,54 @@ int fn_80432708(int* p) {
 
 int fn_80432710(int param_1)
 {
-    int iVar1;
-    if ((*(unsigned char *)(*(int *)(param_1 + 0x2c) + 0xcf) & 1) == 0) return 0;
-    iVar1 = *(int *)(*(int *)(param_1 + 0x2c) + 0xc);
-    if (iVar1 == 0) return 1;
-    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
-    iVar1 = *(int *)(iVar1 + 0xc);
-    if (iVar1 == 0) return 1;
-    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
-    iVar1 = *(int *)(iVar1 + 0xc);
-    if (iVar1 == 0) return 1;
-    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
-    iVar1 = *(int *)(iVar1 + 0xc);
-    if (iVar1 == 0) return 1;
-    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
-    if (*(int *)(iVar1 + 0xc) == 0) return 1;
-    return fn_804325FC((void *)iVar1);
+  unsigned char *new_var;
+  int iVar1;
+  if (((*((unsigned char *) ((*((int *) (param_1 + 0x2c))) + 0xcf))) & 1) == 0)
+  {
+    return 0;
+  }
+  iVar1 = *((int *) ((*((int *) (param_1 + 0x2c))) + 0xc));
+  if (iVar1 == 0)
+  {
+    return 1;
+  }
+  if (((*((unsigned char *) (iVar1 + 0xcf))) & 1) == 0)
+  {
+    return 0;
+  }
+  iVar1 = *((int *) (iVar1 + 0xc));
+  if (iVar1 == 0)
+  {
+    return 1;
+  }
+  if (((*((unsigned char *) (iVar1 + 0xcf))) & 1) == 0)
+  {
+    return 0;
+  }
+  iVar1 = *((int *) (iVar1 + 0xc));
+  if (iVar1 == 0)
+  {
+    return 1;
+  }
+  if (((*((unsigned char *) (iVar1 + 0xcf))) & 1) == 0)
+  {
+    return 0;
+  }
+  iVar1 = *((int *) (iVar1 + 0xc));
+  new_var = (unsigned char *) (iVar1 + 0xcf);
+  if (iVar1 == 0)
+  {
+    return 1;
+  }
+  if (((*new_var) & 1) == 0)
+  {
+    return 0;
+  }
+  if ((*((int *) (iVar1 + 0xc))) == 0)
+  {
+    return 1;
+  }
+  return fn_804325FC((void *) (*((int *) (iVar1 + 0xc))));
 }
 
 void fn_804327E4(void) {
