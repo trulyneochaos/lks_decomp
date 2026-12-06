@@ -110,7 +110,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   length_found = 1;
   switch (c)
   {
-    case 'h': lf.pad1 = 8; if (q[1] == 'h') { lf.pad1 = 2; c = *(++q); } break;
+    case 'h': lf.pad1 = 2; if (q[1] == 'h') { c = *(++q); lf.pad1 = 1; } break;
     case 'l': lf.pad1 = 3; if (q[1] == 'l') { c = *(++q); lf.pad1 = 4; } break;
     case 'L': lf.pad1 = 9; break;
     case 'j': lf.pad1 = 6; break;
