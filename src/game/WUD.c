@@ -8283,27 +8283,29 @@ void fn_8040E044(unsigned char *entry, unsigned char channel)
 #pragma global_optimizer off
 void fn_8040E0F4(unsigned char *self, unsigned char channel)
 {
-    extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
-    unsigned char *payload;
-    unsigned char *packet;
-    unsigned int header;
-    int flag = 1;
-    if (self[0x6d] != 0)
-        flag = 0;
-    header = (flag & 0x7f) << 1;
-    packet = fn_803E85A8(2);
-    if (packet != 0) {
-        *(unsigned short *)(packet + 4) = 9;
-        payload = packet + 0x11;
-        header |= 1;
-        header |= (unsigned int)channel << 2;
-        payload[0] = header;
-        payload[1] = 0x73;
-        payload[2] = 1;
-        payload[3] = fn_8040F68C(3, payload);
-        *(unsigned short *)(packet + 2) = 4;
-        fn_8040FE08(self, (int)packet);
-    }
+  unsigned int new_var;
+  extern unsigned char fn_8040F68C(unsigned short, const unsigned char *);
+  unsigned char *payload;
+  unsigned char *packet;
+  unsigned int header;
+  int flag = 1;
+  if (self[0x6d] != 0)
+  {
+    flag = 0;
+  }
+  header = (flag & 0x7f) << 1;
+  packet = fn_803E85A8(2);
+  if (packet != 0)
+  {
+    payload = packet + 0x11;
+    *((unsigned short *) (packet + 4)) = 9;
+    payload[0] = (header | 1) | (((unsigned int) channel) << 2);
+    payload[1] = 0x73;
+    payload[2] = 1;
+    payload[new_var = 3] = fn_8040F68C(3, payload);
+    *((unsigned short *) (packet + 2)) = 4;
+    fn_8040FE08(self, (int) packet);
+  }
 }
 
 void fn_8040E1A4(unsigned char *self, unsigned int flag, int level)
@@ -10524,8 +10526,8 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
-    if (!fn_804326FC(p)) return 0;
-    if (!fn_80432708(p)) return 1;
+    if (fn_804326FC(p) == 0) return 0;
+    if (fn_80432708(p) == 0) return 1;
     r = fn_80432708(p);
     (void)r;
     return fn_804325FC(p);
