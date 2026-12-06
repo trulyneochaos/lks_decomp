@@ -5691,7 +5691,6 @@ int fn_803F5D34(void)
     return 6;
 }
 
-extern unsigned char lbl_804C9EB8[];
 int fn_803F22E4(unsigned char* p);
 unsigned char* fn_803F5DAC(unsigned char* p)
 {
@@ -9862,7 +9861,11 @@ void fn_80426F4C(int a)
     unsigned char count;
     int n;
 
-    if (a != 0 && lbl_80558412 != lbl_80558411) {
+    if (a != 0) {
+        if (lbl_80558412 == lbl_80558411) {
+            fn_803F3A10((unsigned int)fn_80426BA0);
+            return;
+        }
         n = lbl_80558412 - lbl_80558411;
         count = n < 0x13 ? n : 0x13;
         buf[0] = count;
