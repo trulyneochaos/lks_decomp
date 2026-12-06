@@ -9081,6 +9081,9 @@ void fn_80414598(unsigned char *self)
 }
 
 #pragma global_optimizer off
+unsigned char fn_80410E10(unsigned char *p, int size, int a, int b, int depth);
+unsigned char fn_80415180(const void *a, unsigned alen, const void *b, unsigned blen);
+
 const unsigned char *fn_80414FD0(const unsigned char *p, unsigned flags, unsigned *out)
 {
     const unsigned char *next = p;
@@ -9316,6 +9319,24 @@ void fn_804197FC(int index)
     } else {
         fn_80424398(lbl_804CEF40, v);
     }
+}
+
+void fn_80419868(int index, int type, unsigned short *out)
+{
+    unsigned char *p = lbl_8054CF90[index];
+    int enabled = OSDisableInterrupts();
+    if (out) {
+        if (type == 0) {
+            out[0] = *(short *)(p + 0x87a) - *(short *)(p + 0x874);
+            out[1] = *(short *)(p + 0x87c) - *(short *)(p + 0x876);
+            out[2] = *(short *)(p + 0x87e) - *(short *)(p + 0x878);
+        } else if (type == 1) {
+            out[0] = *(short *)(p + 0x894) - *(short *)(p + 0x88e);
+            out[1] = *(short *)(p + 0x896) - *(short *)(p + 0x890);
+            out[2] = *(short *)(p + 0x898) - *(short *)(p + 0x892);
+        }
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 extern unsigned char *lbl_8054CF90[];
