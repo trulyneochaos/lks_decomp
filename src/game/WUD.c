@@ -1524,6 +1524,58 @@ void fn_803DDB2C(void)
     exi[0] &= 0x405;
 }
 
+void fn_803DDE10(unsigned int arg0, void *arg1, unsigned int arg2)
+{
+    volatile unsigned *exi = (volatile unsigned *)0xCD006828;
+    unsigned int buf;
+    int flag;
+    char *p = (char *)arg1;
+
+    buf = arg0;
+    exi[0] = (exi[0] & 0x405) | 0xC0;
+    flag = fn_803DD844(&buf, 4, 1) == 0;
+    while (exi[3] & 1) {
+    }
+    while ((int)arg2 > 0) {
+        flag |= fn_803DD844(&buf, 4, 0) == 0;
+        while (exi[3] & 1) {
+        }
+        arg2 -= 4;
+        *(unsigned int *)p = buf;
+        p += 4;
+    }
+    exi[0] &= 0x405;
+    (void)flag;
+}
+
+int fn_803DDEF0(int arg0, unsigned *arg1, int arg2)
+{
+    volatile unsigned *exi = (volatile unsigned *)0xCD006828;
+    int count;
+    unsigned *p;
+    unsigned first;
+    unsigned second;
+    int ok;
+
+    p = arg1;
+    count = arg2;
+    first = arg0;
+    exi[0] = (exi[0] & 0x405) | 0xC0;
+    ok = fn_803DD844(&first, 4, 1) == 0;
+    while (exi[3] & 1) {
+    }
+    while (count > 0) {
+        second = *p;
+        p++;
+        ok |= fn_803DD844(&second, 4, 1) == 0;
+        while (exi[3] & 1) {
+        }
+        count -= 4;
+    }
+    exi[0] &= 0x405;
+    return ok == 0;
+}
+
 int fn_803DE640(void *heap, unsigned int start, int end)
 {
     unsigned char *self = (unsigned char *)heap + 0x3c;
@@ -1833,6 +1885,51 @@ int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg)
     *(int*)(request + 0x108) = 1;
     *(void**)(request + 0x10c) = path;
     return IOS_IoctlAsync(__fsFd_80557268, 2, 0, 0, request, 0x1c, _isfsFuncCb, request);
+}
+
+extern void* memcpy(void *, const void *, unsigned long);
+extern int IOS_IoctlvAsync(int, int, unsigned int, unsigned int, void *, void (*)(int, void *), void *);
+int fn_803DFCBC(const char* path, int flag, int* out, void (*callback)(int, void*), void* context)
+{
+    unsigned long len;
+    char* request;
+    void* vec;
+    int numIn;
+    int numOut;
+
+    if (!path || !out || __fsFd_80557268 < 0)
+        return -101;
+    if ((unsigned int)path & 0x1f)
+        return -101;
+    len = strnlen(path, 64);
+    if (len == 64)
+        return -101;
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (!request)
+        return -118;
+    *(void (**)(int, void*))(request + 0x100) = callback;
+    *(void**)(request + 0x104) = context;
+    *(int*)(request + 0x108) = 2;
+    *(int**)(request + 0x10c) = out;
+    vec = (void*)(((unsigned int)request + 0x3f) & ~31);
+    memcpy(vec, path, len + 1);
+    *(void**)request = vec;
+    *(int*)(request + 4) = 0x40;
+    *(int*)(request + 8) = ((unsigned int)vec + 0x5f) & ~31;
+    *(int*)(request + 0xc) = 4;
+    if (flag) {
+        numIn = 2;
+        numOut = 2;
+        **(int**)(request + 8) = *out;
+        *(int*)(request + 0x10) = flag;
+        *(int*)(request + 0x14) = *out * 0xd;
+        *(int*)(request + 0x18) = *(int*)(request + 8);
+        *(int*)(request + 0x1c) = 4;
+    } else {
+        numIn = 1;
+        numOut = 1;
+    }
+    return IOS_IoctlvAsync(__fsFd_80557268, 4, numIn, numOut, request, _isfsFuncCb, request);
 }
 
 #pragma push
@@ -2180,6 +2277,39 @@ int fn_803E1758(void *fd)
     return result;
 }
 
+#pragma auto_inline off
+int fn_803E1C10(int fd, void *a, int b, int (*callback)(int, void *), void *context)
+{
+    unsigned int *packet;
+    unsigned int **volatile out = &packet;
+    int result = 0;
+    if (!out) {
+        result = -4;
+    } else {
+        packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        if (!packet) {
+            result = -22;
+        } else {
+            packet[8] = (unsigned int)callback;
+            packet[9] = (unsigned int)context;
+            packet[10] = 0;
+            packet[0] = 5;
+            packet[2] = (unsigned int)fd;
+        }
+    }
+    if (!result) {
+        result = 0;
+        if (!packet)
+            result = -4;
+        else {
+            packet[3] = (unsigned int)a;
+            packet[4] = (unsigned int)b;
+        }
+        if (!result)
+            result = __ios_Ipc2(packet, callback);
+    }
+    return result;
+}
 extern int fn_803E2040(void *, int, unsigned int, unsigned int, unsigned int *);
 extern void *iosAllocAligned(int, unsigned int, unsigned int);
 int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
@@ -6311,7 +6441,6 @@ void fn_803FC044(unsigned char *p)
     unsigned char out[14];
     int id;
     unsigned char kind;
-    unsigned char extra;
 
     kind = p[0];
     id = (p[1] + (p[2] << 8)) & 0xfff;
@@ -6321,7 +6450,6 @@ void fn_803FC044(unsigned char *p)
     buf[2] = p[6];
     buf[1] = p[7];
     buf[0] = p[8];
-    extra = p[10];
     if (p[9] == 1) {
         fn_803FA57C(buf, id, kind);
         fn_80405AB0(kind, id, buf);
@@ -6329,7 +6457,11 @@ void fn_803FC044(unsigned char *p)
     }
     memset(out, 0, 0xe);
     memcpy(out + 4, buf, 6);
-    fn_803F8090(kind, buf, id, out);
+    if (p[10] == 0) {
+        fn_803F8090(kind, buf, id, out);
+    } else {
+        fn_803F8090(kind, buf, id, out);
+    }
 }
 
 #pragma global_optimizer off
@@ -8239,6 +8371,31 @@ void fn_8040A7D4(unsigned int id)
         i++;
         p += 0xa4;
     } while (i < 5);
+}
+
+extern const char lbl_804CD6A8[];
+extern void fn_8040FA94(unsigned char *);
+void fn_8040AFA4(unsigned char *self)
+{
+    int *p;
+    while (fn_803E8D2C((int *)(self + 0x30)))
+        fn_803E8690(self);
+    *(int *)(self + 0x40) = 0;
+    while (fn_803E8D2C((int *)(self + 0x18)))
+        fn_803E8690(self);
+    *(int *)(self + 0x28) = 0;
+    self[2] = 0;
+    if (!self[0x68]) {
+        if (lbl_80548508[0x414] >= 5)
+            ((void (*)(int, const char *))fn_803EAF94)(0x90004, lbl_804CD6A8);
+        p = (int *)*(int *)(self + 0x6c);
+        if (p) {
+            *(unsigned char *)((unsigned char *)p + self[0xd] + 0x24) = 0;
+            fn_8040FA94((unsigned char *)p);
+        }
+        fn_8040FA3C(self);
+        memset(self, 0, 0xa4);
+    }
 }
 
 #pragma global_optimizer off
@@ -11693,6 +11850,39 @@ void *fn_8043D68C(unsigned char *p, unsigned int key)
     return 0;
 }
 
+int fn_803D0CAC(const signed char *left, const signed char *right);
+int fn_8042D50C(unsigned char *p);
+int fn_8042D564(unsigned char *p, int a2, int *out);
+int fn_8042D5E0(int *p, int *out);
+int fn_8042D698(void);
+extern unsigned char lbl_804D2FD0[];
+extern unsigned char lbl_804D2FD4[];
+int fn_8043D6C0(unsigned char *self, int id)
+{
+    int out[4];
+    int entry[4];
+    int result;
+
+    result = -1;
+    fn_8042D564(lbl_804D2FD0, (int)out, (int *)self);
+    while (fn_8042D5E0(out, entry)) {
+        if (entry[2]) {
+            fn_8042D50C(self);
+            result = fn_8043D6C0(self, id);
+            fn_8042D50C(lbl_804D2FD4);
+            if (result == -1)
+                continue;
+        } else if (fn_803D0CAC((const signed char *)id, (const signed char *)entry[3]) != 0) {
+            continue;
+        } else {
+            result = entry[1];
+        }
+        break;
+    }
+    fn_8042D698();
+    return result;
+}
+
 void *fn_8043D8E4(int *self)
 {
     int *node;
@@ -11796,19 +11986,19 @@ char* fn_803E5360(void)
 
 extern void fn_803D0A64(unsigned short *, const unsigned short *, int);
 extern int fn_803D0AA8(const unsigned short *, const unsigned short *);
-extern unsigned short lbl_805572A0[];
 extern unsigned short lbl_805572A4[];
+extern unsigned char lbl_805572A0[];
 void fn_803E536C(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3)
 {
     memset(arg0, 0, 0xF0A0);
     *(int *)((char *)arg0 + 4) = arg1;
     *(int *)arg0 = 0x5749424E;
-    if (fn_803D0AA8(arg2, lbl_805572A0) == 0) {
+    if (fn_803D0AA8(arg2, (unsigned short *)&lbl_805572A0) == 0) {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x20), lbl_805572A4, 0x20);
     } else {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x20), arg2, 0x20);
     }
-    if (fn_803D0AA8(arg3, lbl_805572A0) == 0) {
+    if (fn_803D0AA8(arg3, (unsigned short *)&lbl_805572A0) == 0) {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x60), lbl_805572A4, 0x20);
     } else {
         fn_803D0A64((unsigned short *)((char *)arg0 + 0x60), arg3, 0x20);
