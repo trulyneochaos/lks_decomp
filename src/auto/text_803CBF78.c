@@ -292,7 +292,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             fill_char = pad;
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
-                (pad == '0')) {
+                (fill_char == '0')) {
                 if ((*WriteProc)(WriteProcArg, buff_ptr, 1) == 0)
                     return -1;
 
