@@ -19,3 +19,10 @@ float fn_801B6E64(void)
     return lbl_80555E00;
 }
 
+extern void *lbl_804A53F8[];
+void fn_801B6E6C(void *self)
+{
+    *(void **)((char *)self + 4) = 0;
+    *(void **)self = lbl_804A53F8;
+}
+
