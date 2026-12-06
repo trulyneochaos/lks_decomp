@@ -1052,6 +1052,8 @@ void fn_803D9F20(void (*callback)(void)) {
 #pragma scheduling off
 extern int fn_803E2D20(void*, void*, void*, int*, int, int);
 extern void nandGenerateAbsPath(char*, const char*);
+extern char s_currentDir_804C8A40[];
+extern void nandConvertPath(char*, const char*, const char*);
 extern int nandIsPrivatePath(const char*);
 extern int nandIsRelativePath(const char*);
 extern int fn_803E0090(const char*);
@@ -10470,6 +10472,29 @@ void fn_80432258(unsigned char *self, int arg)
 
 int fn_80432454(char* p) {
     return *(int*)(p + 0x24);
+}
+
+unsigned char fn_804326FC(void *);
+int fn_80432708(int *);
+int fn_804325FC(void *arg0)
+{
+    void *p;
+    if (!(*(unsigned char *)((char *)arg0 + 0xcf) & 1)) return 0;
+    p = *(void **)((char *)arg0 + 0xc);
+    if (p == 0) return 1;
+    if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
+    p = *(void **)((char *)p + 0xc);
+    if (p == 0) return 1;
+    if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
+    p = *(void **)((char *)p + 0xc);
+    if (p == 0) return 1;
+    if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
+    p = *(void **)((char *)p + 0xc);
+    if (p == 0) return 1;
+    if (!fn_804326FC(p)) return 0;
+    if (!fn_80432708(p)) return 1;
+    fn_80432708(p);
+    return fn_804325FC(p);
 }
 
 unsigned char fn_804326FC(void* p)
