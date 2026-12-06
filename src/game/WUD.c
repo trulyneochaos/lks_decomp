@@ -5,6 +5,10 @@
 #pragma push
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
 typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
+extern char lbl_804CE3E8[];
+extern char lbl_804CE420[];
+extern void fn_80411BF0(int);
+extern void fn_80413784(int);
 extern unsigned char lbl_805477D0[];
 extern const char lbl_804CB708[];
 extern const char lbl_804CB720[];
