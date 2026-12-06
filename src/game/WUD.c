@@ -10041,6 +10041,36 @@ void fn_80426F4C(int a)
     fn_803F3A10((unsigned int)fn_80426BA0);
 }
 
+void* fn_8042743C(void* key)
+{
+    unsigned char* base = lbl_80550740;
+    unsigned char* p;
+    void* result = 0;
+    int level;
+    int i;
+    level = OSDisableInterrupts();
+    p = base + 0x124;
+    for (i = 0; i < 10; i++) {
+        if (fn_803CA3CC(p, key, 6) == 0) {
+            result = base + i * 0x60 + 0xe4;
+            break;
+        }
+        p += 0x60;
+    }
+    if (result == 0) {
+        p = base + 0x4e4;
+        for (i = 0; i < 6; i++) {
+            if (fn_803CA3CC(p, key, 6) == 0) {
+                result = base + i * 0x60 + 0x4a4;
+                break;
+            }
+            p += 0x60;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 extern int fn_80434B9C(void*, void*);
 extern const char lbl_804D1074[];
 void* fn_80427514(void)
@@ -11626,22 +11656,4 @@ char* fn_803E5360(void)
     return s_homeDir_8050FEC0;
 }
 
-// --- fn_803DEC24
-extern void fn_803A02D0(void *);
-extern void fn_803A03AC(void *);
-typedef struct WUDNode_ {
-    char pad[4];
-    unsigned int len;
-    char pad2[4];
-    struct WUDNode_ *next;
-    char pad3[4];
-    unsigned int base;
-} WUDNode;
-typedef struct WUD_ {
-    char pad[0x20];
-    unsigned int lock;
-    char pad2[0x14];
-    unsigned int flags;
-    WUDNode *head;
-} WUDObj;
 #pragma pop
