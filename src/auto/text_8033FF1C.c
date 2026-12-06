@@ -4,3 +4,11 @@
 void fn_8033FF1C(void)
 {
 }
+
+extern void *lbl_804AFF00[];
+void fn_8033FF20(void **self)
+{
+    *(unsigned int *)((char *)self + 4) = 0;
+    self[0] = lbl_804AFF00;
+}
+
