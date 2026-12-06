@@ -97,16 +97,17 @@ typedef struct { __vec2 v; } UV2_8030CA78;
 typedef union { __vec2 v; float f[2]; } UPair8030CA78;
 #pragma ppc_ps on
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    union { __vec2 v; float f[2]; } s2, a;
-    s2.f[0] = s;
-    s2.f[1] = s;
-    a.v = *(const __vec2*)v;
-    *(volatile __vec2*)&m->m[0][0] = a.v * s2.v;
-    m->m[0][2] = lbl_8055E3F0;
-    *(volatile __vec2*)&m->m[1][0] = a.v * s2.v;
-    m->m[1][2] = lbl_8055E3F0;
-    *(volatile __vec2*)&m->m[2][0] = *(volatile __vec2*)&lbl_8055E3F0;
-    m->m[2][2] = s;
+    float* f = &m->m[0][0];
+    const float* p = (const float*)v;
+    f[0] = p[1] * s;
+    f[1] = p[0] * s;
+    f[2] = lbl_8055E3F0;
+    f[4] = -p[0] * s;
+    f[5] = p[1] * s;
+    f[6] = lbl_8055E3F0;
+    f[8] = lbl_8055E3F0;
+    f[9] = lbl_8055E3F0;
+    f[10] = s;
 }
 #pragma ppc_ps reset
 typedef float PS8_8030CA78 __attribute__((vector_size(8)));
