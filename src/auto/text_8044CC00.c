@@ -930,6 +930,18 @@ void* fn_80453630(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa));
 }
 
+void* fn_8045364C(void* self, int index)
+{
+    int i = 0;
+    void* obj = 0;
+    while ((obj = fn_80453610(self, obj)) != 0) {
+        if (index == i)
+            return obj;
+        i++;
+    }
+    return 0;
+}
+
 extern void __dl__FPv(void *p);
 void *fn_80453698(void *self, int flag)
 {
