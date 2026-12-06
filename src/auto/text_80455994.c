@@ -311,6 +311,7 @@ void* fn_80457C18(void* p)
 }
 #pragma global_optimizer reset
 extern void *fn_8045667C(void *p, int flag);
+#pragma dont_inline on
 void *dtor_80457C74(void *p, int flag)
 {
     if (p != 0) {
@@ -321,6 +322,7 @@ void *dtor_80457C74(void *p, int flag)
     }
     return p;
 }
+#pragma dont_inline reset
 
 #pragma push
 #pragma cplusplus on
