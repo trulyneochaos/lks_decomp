@@ -2343,7 +2343,7 @@ int fn_803E3168(const char* path, int callback, int* block)
         absPath[15] = 0;
         nandGenerateAbsPath((char *)absPath, path);
         if (nandIsPrivatePath((char *)absPath)) {
-            return nandConvertErrorCode(-102);
+            return -102;
         }
         return nandConvertErrorCode(fn_803E0168((char *)absPath, fn_803E4F90, block));
     }
@@ -8842,6 +8842,10 @@ void fn_80412DB8(unsigned char *src, unsigned short id, int a3, void *a4)
 }
 
 extern char lbl_804CE37C[];
+extern char lbl_804CE3E8[];
+extern char lbl_804CE420[];
+extern void fn_80411BF0(int);
+extern void fn_80413784(int);
 extern char lbl_804CE498[];
 extern char lbl_804CE4C8[];
 extern char lbl_804CE4F0[];
@@ -10910,6 +10914,26 @@ void fn_80433598(int *p)
     p[0x4a] = -1;
     p[0x62] = 0;
     p[0x64] = -1;
+}
+
+extern void fn_80433330(void);
+void fn_80433724(unsigned char *p, int arg)
+{
+    int i;
+    if (p[0x1ec] != 0) {
+        OSCreateAlarm(p + 0x1a0);
+        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000, fn_80433330);
+        i = 0;
+        do {
+            OSCreateAlarm(p);
+            *(int *)(p + 0x50) = 0;
+            i++;
+            *(int *)(p + 0x58) = -1;
+            p[0x5c] = 1;
+            p[0x62] = 1;
+            p += 0x68;
+        } while (i < 4);
+    }
 }
 
 void fn_804337F8(unsigned char *p)
