@@ -40,8 +40,8 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   int found;
   int length_found;
   q = p + 1;
-  lf.prec_set = 0;
   lf.left = 1;
+  lf.prec_set = 0;
   lf.width_set = 0;
   lf.prec_set2 = 0;
   lf.pad1 = (lf.len = 0);
