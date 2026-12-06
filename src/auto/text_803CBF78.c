@@ -34,6 +34,16 @@ typedef struct {
 } fmt_x;
 
 extern char stringBase0_80494708[];
+enum {
+    normal_argument,
+    char_argument,
+    short_argument,
+    long_argument,
+    long_long_argument,
+    long_double_argument,
+    wchar_argument
+};
+
 extern char wstringBase0_80557228;
 #include <stddef.h>
 
