@@ -40,6 +40,8 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   int c;
   int found;
   int length_found;
+  int j;
+  j = p[1];
   q = p + 1;
   lf.left = 1;
   lf.width_set = found * 0;
@@ -111,7 +113,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   switch (c)
   {
     case 'h': lf.pad1 = 2; if (q[1] == 'h') { c = *(++q); lf.pad1 = 1; } break;
-    case 'l': lf.pad1 = 3; if (q[1] == 'l') { c = *(++q); lf.pad1 = 4; } break;
+    case 'l': lf.pad1 = 3; if (q[1] == 'l') { lf.pad1 = 4; c = *(++q); } break;
     case 'L': lf.pad1 = 9; break;
     case 'j': lf.pad1 = 6; break;
     case 't': lf.pad1 = 8; break;
@@ -133,7 +135,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
       break;
     case 'a': case 'A':
       if (!lf.prec_set) { lf.prec = 0xd; }
-      if ((((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || (lf.pad1 == 8)) || (lf.pad1 == 4)) || (lf.pad1 == 1)) { lf.len = 0xff; }
+      if ((((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || (lf.pad1 == 8)) || (lf.pad1 == 4)) || ( lf.pad1 == 1)) { lf.len = 0xff; }
       break;
     case 'g': case 'G':
       if (!lf.prec) { lf.prec = 1; }
