@@ -39,6 +39,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   int c;
   int found;
   int length_found;
+#pragma global_optimizer off
   q = p + 1;
   lf.prec_set = 0;
   lf.left = 1;
