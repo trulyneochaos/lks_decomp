@@ -311,6 +311,7 @@ extern void fn_803F5A98(void*, void*, void*);
 extern void fn_803ED048(unsigned char*);
 extern void fn_803ED0D8(unsigned char*);
 extern void fn_803F8DF4(void*, int, void*);
+extern unsigned char lbl_80495518[];
 
 extern int fn_803E7CB4(void*, char*, int);
 extern int strcmp(const char*, const char*);
@@ -6472,8 +6473,8 @@ int fn_803FE940(unsigned char* k, unsigned char a, unsigned char b, unsigned sho
 {
     unsigned char* p = fn_803E85A8(2);
     if (p == 0) return 0;
-    ((volatile unsigned short*)p)[1] = 13;
-    ((volatile unsigned short*)p)[2] = 0;
+    *(unsigned short*)(p + 2) = 13;
+    *(unsigned short*)(p + 4) = 0;
     p[8] = 0x19;
     p[9] = 4;
     p[10] = 0xa;
@@ -11035,7 +11036,7 @@ void fn_80433724(unsigned char *p, int arg)
     int i;
     if (p[0x1ec] != 0) {
         OSCreateAlarm(p + 0x1a0);
-        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK / 4000000, fn_80433330);
+        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK / 2000000, fn_80433330);
         i = 0;
         do {
             OSCreateAlarm(p);
