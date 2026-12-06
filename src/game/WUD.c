@@ -2743,23 +2743,17 @@ extern unsigned int fn_803C5B80(unsigned int a, unsigned int b, int c, unsigned 
 void fn_803E4B18(int result, int *done);
 int fn_803E4A4C(int chan, unsigned int flags)
 {
-    int done = 0;
-    unsigned long long start, now;
-    unsigned int timeout;
-    unsigned int ticks;
+    volatile int done;
+    unsigned long long start;
+    unsigned long long ticks;
 
+    done = 0;
     if (chan == 0 && flags == 2) {
         start = OSGetTime();
         fn_803E0B6C((void (*)(int, void *))fn_803E4B18, (void *)&done);
-        timeout = *(volatile unsigned int *)0x800000F8 / 4000;
-        for (;;) {
-            if (done != 0)
+        while ((ticks = (unsigned int)((OSGetTime() - start) / (*(unsigned int *)0x800000F8 / 4000))) < 500) {
+            if (done)
                 break;
-            now = OSGetTime();
-            ticks = (unsigned int)((now - start) / timeout);
-            if (ticks < 500)
-                break;
-            timeout = 500;
         }
     }
     return 1;
@@ -3998,7 +3992,6 @@ void fn_803EBB50(void* p, int a, unsigned char b)
 #pragma dont_inline reset
 #pragma pop
 void* fn_803E8690(void*);
-extern unsigned char fn_803EA290(void);
 extern void* fn_803E8408(int n);
 extern void fn_803CE4F0(void*, const void*, int);
 #pragma dont_inline on
@@ -7732,6 +7725,42 @@ void fn_80409610(void)
         if (p[0] && *(unsigned short *)(p + 0x28) != 0xffff)
             fn_80405D9C(*(unsigned short *)(p + 0x28), 0xff);
     }
+}
+
+extern unsigned char* fn_803F49E4(void);
+extern unsigned char* fn_803F5DAC(unsigned char*);
+extern unsigned char fn_803FE034(unsigned char*, int, int, int, int, int);
+extern void fn_803EAF94(int, const char*);
+extern void fn_803EB560(void*, short, int);
+extern void fn_80407BEC(void*);
+extern char lbl_804CD250[];
+void fn_80409794(void *self)
+{
+    unsigned char *p = self;
+    unsigned char *o;
+    int a, b, c;
+    unsigned char n;
+
+    n = *fn_803F49E4();
+    *(int *)(p + 4) = 3;
+    o = fn_803F5DAC(p + 0x2a);
+    if (o) {
+        a = *(unsigned short *)o;
+        b = o[0xb];
+        c = o[0xd];
+        a |= 0x8000;
+    } else {
+        b = 1;
+        c = 0;
+        a = 0;
+    }
+    if (fn_803FE034(p + 0x2a, 0x18, b, c, a, (n >> 5) & 1) == 0) {
+        if (lbl_80547D20[0] >= 1)
+            fn_803EAF94(0x80000, lbl_804CD250);
+        fn_80407BEC(p);
+        return;
+    }
+    fn_803EB560(p + 0x10, 2, 0x3c);
 }
 
 int fn_80409864(int id)
