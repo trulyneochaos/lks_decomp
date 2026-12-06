@@ -986,6 +986,18 @@ void fn_80453764(void *self)
     }
 }
 
+LinkNode *fn_804537A8(int *count, LinkNode **it, LinkNode *node)
+{
+    LinkNode *next = *it;
+    LinkNode *prev = next->prev;
+    node->next = next;
+    node->prev = prev;
+    next->prev = node;
+    prev->next = node;
+    (*count)++;
+    return node;
+}
+
 int *fn_804537D4(int *count, int *node) {
     int *prev = (int *)node[0];
     int *next = (int *)node[1];
