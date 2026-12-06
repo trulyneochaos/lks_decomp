@@ -2317,6 +2317,7 @@ int fn_803E30D0(const char* path)
 
 extern void nandGenerateAbsPath(char *, const char *);
 extern int nandIsPrivatePath(const char *);
+#pragma optimize_for_size on
 int fn_803E3168(const char* path, int callback, int* block)
 {
     extern void fn_803E4F90(int, void *);
@@ -2348,7 +2349,6 @@ int fn_803E3168(const char* path, int callback, int* block)
         return nandConvertErrorCode(fn_803E0168((char *)absPath, fn_803E4F90, block));
     }
 }
-
 extern void fn_803E4F90(int, void *);
 #pragma optimize_for_size off
 int fn_803E3240(const char *path, int callback, int *block)
@@ -5030,6 +5030,31 @@ void fn_803F22D4(unsigned short v)
     *(unsigned short*)(lbl_80544C58 + 0x4c6) = v;
 }
 
+extern unsigned char lbl_804C9EB8[];
+int fn_803F22E4(unsigned char* p)
+{
+    unsigned char* f;
+    unsigned char* e;
+    unsigned int i;
+    f = 0;
+    if (lbl_80544C58[0x27c0] >= 3) {
+        ((void (*)(int, void*, int, int, int, int, int, int))fn_803EB024)(0xd0002, lbl_804C9EB8,
+            p[0], p[1], p[2], p[3], p[4], p[5]);
+    }
+    e = lbl_80544C58 + 0x34;
+    for (i = 0; i < 4; i++) {
+        if (e[0x119] != 0 && fn_803CA3CC(e + 8, p, 6) == 0) {
+            f = e;
+            break;
+        }
+        e += 0x11c;
+    }
+    if (f != 0) {
+        return 1;
+    }
+    return 0;
+}
+
 unsigned short fn_803F23BC(void)
 {
     unsigned char* p = lbl_80544C58;
@@ -6441,6 +6466,30 @@ int fn_803FE8B4(unsigned short a, unsigned char b) {
     fn_803FBEB8();
     return 1;
 }
+
+int fn_803FE940(unsigned char* k, unsigned char a, unsigned char b, unsigned short c)
+{
+    unsigned char* p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    ((volatile unsigned short*)p)[1] = 13;
+    ((volatile unsigned short*)p)[2] = 0;
+    p[8] = 0x19;
+    p[9] = 4;
+    p[10] = 0xa;
+    p[0xb] = k[5];
+    p[0xc] = k[4];
+    p[0xd] = k[3];
+    p[0xe] = k[2];
+    p[0xf] = k[1];
+    p[0x10] = k[0];
+    p[0x11] = a;
+    p[0x12] = b;
+    p[0x13] = c;
+    p[0x14] = c >> 8;
+    fn_803FBEB8();
+    return 1;
+}
+
 #pragma optimize_for_size on
 unsigned char fn_803FEA18(void *addr) {
     unsigned char *a = addr;
@@ -7664,6 +7713,28 @@ void fn_80407FD4(int param_1)
     packet[0x16] = *(unsigned short *)(param_1 + 0x14);
     packet[0x17] = *(unsigned short *)(param_1 + 0x14) >> 8;
     fn_80406144((void *)*(int *)(param_1 + 0x10), 0, packet);
+}
+
+void fn_80408098(unsigned char *p, unsigned short a, unsigned short b)
+{
+    extern unsigned char *fn_80407E14(unsigned short, int, int, int);
+    extern void fn_80406144(void *, int, void *);
+    extern char lbl_804CD1AC[];
+    unsigned char *packet = fn_80407E14(*(unsigned short *)(*(int *)(p + 0x10) + 0x28), 8, 3, *(unsigned char *)(p + 0x36));
+    if (packet == 0) {
+        if (lbl_80547D20[0] >= 2)
+            ((void (*)(int, const char *))fn_803EAF94)(0x80001, lbl_804CD1AC);
+        return;
+    }
+    packet[0x14] = *(unsigned short *)(p + 0x14);
+    packet[0x15] = *(unsigned short *)(p + 0x14) >> 8;
+    packet[0x16] = *(unsigned short *)(p + 0x16);
+    packet[0x17] = *(unsigned short *)(p + 0x16) >> 8;
+    packet[0x18] = a;
+    packet[0x19] = a >> 8;
+    packet[0x1a] = b;
+    packet[0x1b] = b >> 8;
+    fn_80406144((void *)*(int *)(p + 0x10), 0, packet);
 }
 
 void fn_80408170(unsigned char *p, int a, int b, unsigned short c)
