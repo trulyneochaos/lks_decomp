@@ -2728,6 +2728,32 @@ void fn_803E4370(char *dst, const char *src)
     }
 }
 
+void fn_803E4444(char *arg0, char *arg1, char *arg2) {
+    unsigned int i;
+    char *p;
+
+    p = arg2;
+    for (i = 0; i <= strlen(arg2); i++) {
+        if (*p == 0x2f) {
+            fn_803CE4F0(arg0, arg2, i);
+            arg0[i] = 0;
+            if (arg2[i + 1] == 0) {
+                arg1[0] = 0;
+                return;
+            }
+            strcpy(arg1, &arg2[i + 1]);
+            return;
+        }
+        if (*p == 0) {
+            fn_803CE4F0(arg0, arg2, i);
+            arg0[i] = 0;
+            arg1[0] = 0;
+            return;
+        }
+        p++;
+    }
+}
+
 void fn_803E4314(int, void*);
 extern int fn_803CE6C8(const void*, const void*, unsigned int);
 extern const char lbl_804C8A90[];
@@ -3086,6 +3112,7 @@ int fn_803E70D0(void* dst, unsigned int id)
     return copied;
 }
 
+#pragma optimize_for_size on
 int fn_803E7278(void* dst, unsigned int id)
 {
     struct {
@@ -3118,7 +3145,7 @@ int fn_803E7278(void* dst, unsigned int id)
     OSRestoreInterrupts(level);
     return copied;
 }
-
+#pragma optimize_for_size reset
 int fn_803E734C(int c, int x)
 {
     unsigned char buf[8];
@@ -7447,7 +7474,7 @@ void fn_804068DC(void *id, unsigned char value)
 
 void fn_8040695C(void)
 {
-    extern void fn_80409794(void *);
+    void fn_80409794();
     unsigned char *p = lbl_80547D20 + 8;
     int i = 0;
     do {
