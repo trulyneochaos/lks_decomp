@@ -5561,7 +5561,6 @@ int fn_803F4C44(int n)
     return ret;
 }
 
-extern unsigned char lbl_804CA2C8[];
 extern unsigned char lbl_804CA2F4[];
 extern void fn_803FF5DC(void*, unsigned int, int, int);
 int fn_803F4DBC(unsigned int mode, int arg, int flags, void (*callback)(void*))
