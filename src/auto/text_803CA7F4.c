@@ -31,11 +31,6 @@ typedef struct {
     ct_t *ct;
 } glob_t;
 
-static inline int is_pct(char *p)
-{
-  return p[1] == '%';
-}
-
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
   char *q;
