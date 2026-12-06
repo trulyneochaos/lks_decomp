@@ -43,8 +43,8 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   lf.left = 1;
   lf.width_set = 0;
   lf.prec_set2 = 0;
-  lf.prec_set = 0;
   lf.pad1 = (lf.len = 0);
+  lf.prec_set = 0;
   lf.width = 0;
   lf.prec = 0;
   c = p[1];
@@ -138,7 +138,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     case 'g': case 'G':
       if (!lf.prec) { lf.prec = 1; }
     case 'e': case 'E':
-      if ((((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || ( lf.pad1 == 8)) || (lf.pad1 == 4)) || (lf.pad1 == 1)) { lf.len = 0xff; break; }
+      if ((((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || (lf.pad1 == 8)) || (lf.pad1 == 4)) || (lf.pad1 == 1)) { lf.len = 0xff; break; }
       if (!lf.prec_set) { lf.prec = 6; }
       break;
     case 'p': lf.len = 'x'; lf.prec_set2 = 1; lf.pad1 = 3; lf.prec = 8; break;
