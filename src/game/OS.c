@@ -721,7 +721,7 @@ void PPCMthid2(register unsigned int value)
 }
 void PPCMtwpar(register unsigned int value)
 {
-    __mtspr(921, value);
+    wrL2CR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
@@ -4314,6 +4314,16 @@ void fn_803B581C(void)
 }
 
 void fn_803B58C8(void)
+{
+    int i;
+    *(volatile int*)&lbl_80558080 = 0;
+    for (i = 0; i < 32; i++) {
+        lbl_804F7210[i] = 0;
+        lbl_804F7190[i] = 0;
+    }
+}
+
+void fn_803B5978(void)
 {
     int i;
     *(volatile int*)&lbl_80558080 = 0;
