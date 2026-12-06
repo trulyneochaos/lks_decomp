@@ -291,6 +291,7 @@ extern unsigned char lbl_80544C58[];
 extern void OSCreateAlarm(void *);
 extern long long OSGetTime(void);
 extern unsigned int OS_BUS_CLOCK_SPEED;
+extern unsigned int OS_BUS_CLOCK;
 extern void fn_80399784(void *, long long, long long, void *);
 extern char lbl_804CCCC4[];
 extern char *fn_80407CEC(void *);
