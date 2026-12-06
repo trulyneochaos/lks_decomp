@@ -6438,16 +6438,17 @@ int fn_803FEE70(unsigned char *p, int a, int b, unsigned short c)
     return 1;
 }
 
-#pragma optimize_for_size on
-#pragma schedule off
+#pragma schedule on
 int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
 {
     int highE, highD, highC, highB, highA;
     unsigned char size, group, command;
     unsigned short offset, length;
 
-    if (p == 0 && (p = fn_803E85A8(2)) == 0)
-        return 0;
+    if (p == 0) {
+        p = fn_803E85A8(2);
+        if (p == 0) return 0;
+    }
     length = 13;
     highA = a >> 8;
     *(unsigned short *)(p + 2) = length;
@@ -6476,8 +6477,6 @@ int fn_803FEF24(unsigned char *p, int a, int b, int c, int d, unsigned short e)
     fn_803FBEB8();
     return 1;
 }
-#pragma schedule reset
-#pragma optimize_for_size reset
 
 #pragma global_optimizer reset
 int fn_803FEFF0(unsigned char *p, unsigned int value)
@@ -8976,7 +8975,12 @@ unsigned char fn_80418770(int index)
 extern unsigned int fn_80428C58(unsigned int index);
 void fn_804187E8(int index, int channel)
 {
-    unsigned char *p = lbl_8054CF90[index];
+    int off = index * 4;
+    int ch;
+    unsigned char *p;
+    int level;
+    void *key;
+    p = lbl_8054CF90[index];
     if (channel == -1)
         return;
     if (channel == 0) {
@@ -8987,15 +8991,11 @@ void fn_804187E8(int index, int channel)
                 cb();
         }
     } else {
-        int level;
-        int ch;
-        unsigned char *p2;
-        void *key;
         if (*(int *)(p + 0x8bc) == -1)
             return;
-        p2 = lbl_8054CF90[index];
+        p = *(unsigned char **)((char *)lbl_8054CF90 + off);
         level = OSDisableInterrupts();
-        ch = p2[0x8c3];
+        ch = p[0x8c3];
         OSRestoreInterrupts(level);
         key = (void *)fn_80428C58(ch);
         if (key != 0)
