@@ -1670,6 +1670,24 @@ unsigned int fn_803DEF78(unsigned int *heap, int alignment)
     return alignment;
 }
 #pragma pop
+// --- fn_803DEC24
+extern void fn_803A02D0(void *);
+extern void fn_803A03AC(void *);
+typedef struct WUDNode_ {
+    char pad[4];
+    unsigned int len;
+    char pad2[4];
+    struct WUDNode_ *next;
+    char pad3[4];
+    unsigned int base;
+} WUDNode;
+typedef struct WUD_ {
+    char pad[0x20];
+    unsigned int lock;
+    char pad2[0x14];
+    unsigned int flags;
+    WUDNode *head;
+} WUDObj;
 void* fn_803DEFF0(void* p) {
     fn_803DE2D0(p);
     return p;
