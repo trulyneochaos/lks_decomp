@@ -5691,6 +5691,8 @@ int fn_803F5D34(void)
     return 6;
 }
 
+extern unsigned char lbl_804C9EB8[];
+int fn_803F22E4(unsigned char* p);
 unsigned char* fn_803F5DAC(unsigned char* p)
 {
     unsigned int i;
