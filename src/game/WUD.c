@@ -288,6 +288,10 @@ typedef struct S80544C58Entry {
     unsigned char pad3[2];
 } S80544C58Entry;
 extern unsigned char lbl_80544C58[];
+extern void OSCreateAlarm(void *);
+extern long long OSGetTime(void);
+extern unsigned int OS_BUS_CLOCK_SPEED;
+extern void fn_80399784(void *, long long, long long, void *);
 extern char lbl_804CCCC4[];
 extern char *fn_80407CEC(void *);
 extern char *fn_80407D74(unsigned short);
