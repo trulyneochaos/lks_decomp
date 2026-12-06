@@ -1537,13 +1537,16 @@ int fn_803DE640(void *heap, unsigned int start, int end)
         unsigned char *p = node + 0x10;
         unsigned int sz = *(unsigned int *)(node + 4);
         unsigned int s = m & (unsigned int)(start + (unsigned int)p - 1);
-        if ((int)(s - (unsigned int)p) >= 0 && best > sz) {
-            found = node;
-            best = sz;
-            len = s;
-            if (!mode && sz == start)
-                break;
-        }
+        if ((int)(s - (unsigned int)p) < 0)
+            goto next;
+        if (best <= sz)
+            goto next;
+        found = node;
+        best = sz;
+        len = s;
+        if (!mode && sz == start)
+            break;
+    next:
         node = *(unsigned char **)(node + 0xc);
     }
     if (found == 0)
@@ -1701,21 +1704,6 @@ unsigned int fn_803DEF78(unsigned int *heap, int alignment)
 // --- fn_803DEC24
 extern void fn_803A02D0(void *);
 extern void fn_803A03AC(void *);
-typedef struct WUDNode_ {
-    char pad[4];
-    unsigned int len;
-    char pad2[4];
-    struct WUDNode_ *next;
-    char pad3[4];
-    unsigned int base;
-} WUDNode;
-typedef struct WUDObj_ {
-    char pad[0x20];
-    unsigned int lock;
-    char pad2[0x14];
-    unsigned int flags;
-    WUDNode *head;
-} WUDObj;
 void* fn_803DEFF0(void* p) {
     fn_803DE2D0(p);
     return p;
@@ -5879,6 +5867,30 @@ unsigned char* fn_803F5E6C(void) {
 #pragma dont_inline on
 void fn_803F62C8(void) {
 }
+
+int fn_803F62CC(unsigned char *key)
+{
+    unsigned char *b = lbl_80544C58;
+    unsigned char *p;
+    unsigned short n;
+    unsigned short i;
+
+    if ((b[0x1848] & 4) || *(void **)(b + 0x16dc) == 0)
+        return 0;
+    n = *(unsigned short *)(b + 0x16e0);
+    p = *(void **)(b + 0x16dc);
+    for (i = 0; i < n; i++, p += 0xc) {
+        if (fn_803CA3CC(p + 4, key, 6) == 0 && *(unsigned int *)p == *(unsigned int *)(b + 0x16c0))
+            return 1;
+    }
+    if (i < *(unsigned short *)(b + 0x16e2)) {
+        *(unsigned int *)p = *(unsigned int *)(b + 0x16c0);
+        memcpy(p + 4, key, 6);
+        (*(unsigned short *)(b + 0x16e0))++;
+    }
+    return 0;
+}
+
 #pragma dont_inline reset
 
 void fn_803F6DD4(void) {
@@ -9082,7 +9094,7 @@ void fn_804133BC(int id, int arg)
         if (lbl_80548920[0x4630] >= 2)
             ((void (*)(int, char *, int))fn_803EAFAC)(0xa0001, lbl_804CE420, id);
     }
-    fn_803E8690((void *)arg);
+    ((void (*)(int))fn_803E8690)(arg);
 }
 
 extern char lbl_804CE37C[];
