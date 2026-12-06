@@ -31,18 +31,16 @@ typedef struct {
     ct_t *ct;
 } glob_t;
 
-#pragma global_optimizer off
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
-  char *new_var;
   char *q;
   fmt_t lf;
   int c;
   int found;
   int length_found;
-  q = p + 1;
   lf.left = 1;
-  lf.width_set = found * 0;
+  lf.width_set = 0;
+  q = p + 1;
   lf.prec_set = 0;
   lf.prec_set2 = 0;
   lf.pad1 = (lf.len = 0);
@@ -102,7 +100,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
     {
       while (((c < 0) || (c >= 0x100)) ? (0) : (((glob_t *) lbl_804C82E8)->ct->ctype[c] & 8))
       {
-        lf.prec = ((lf.prec * 10) + c) - '0';
+        lf.prec = (( lf.prec * 10) + c) - '0';
         c = *(++q);
       }
     }
@@ -128,12 +126,12 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
       else if (lf.left == 2) { lf.left = 1; }
       break;
     case 'f': case 'F':
-      if (((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || (lf.pad1 == 8)) || (lf.pad1 == 4)) { lf.len = 0xff; break; }
+      if (((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || ( lf.pad1 == 8)) || (lf.pad1 == 4)) { lf.len = 0xff; break; }
       if (!lf.prec_set) { lf.prec = 6; }
       break;
     case 'a': case 'A':
       if (!lf.prec_set) { lf.prec = 0xd; }
-      if ((((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || (lf.pad1 == 8)) || (lf.pad1 == 4)) || ( lf.pad1 == 1)) { lf.len = 0xff; }
+      if ((((((lf.pad1 == 2) || (lf.pad1 == 6)) || (lf.pad1 == 7)) || (lf.pad1 == 8)) || (lf.pad1 == 4)) || (lf.pad1 == 1)) { lf.len = 0xff; }
       break;
     case 'g': case 'G':
       if (!lf.prec) { lf.prec = 1; }
