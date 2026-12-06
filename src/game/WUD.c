@@ -11029,12 +11029,13 @@ void fn_80433598(int *p)
 }
 
 extern void fn_80433330(void);
+extern unsigned int OS_BUS_CLOCK;
 void fn_80433724(unsigned char *p, int arg)
 {
     int i;
     if (p[0x1ec] != 0) {
         OSCreateAlarm(p + 0x1a0);
-        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000, fn_80433330);
+        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK / 4000000, fn_80433330);
         i = 0;
         do {
             OSCreateAlarm(p);
@@ -11550,5 +11551,5 @@ typedef struct WUD_ {
     char pad2[0x14];
     unsigned int flags;
     WUDNode *head;
-} WUD;
+} WUDObj;
 #pragma pop
