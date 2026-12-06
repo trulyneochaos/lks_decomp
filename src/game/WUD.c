@@ -1712,6 +1712,7 @@ int fn_803DF124(void **args, int alignment)
 {
     return fn_803DEA2C(args[1], alignment, (int)args[2]);
 }
+// __SPLIT__
 
 void fn_803DEADC();
 void fn_803DF134(void* self) {
@@ -8967,6 +8968,25 @@ void fn_80412DB8(unsigned char *src, unsigned short id, int a3, void *a4)
             ((void (*)(int, char *, int))fn_803EAFAC)(0xa0003, lbl_804CE238, *(unsigned short *)(p + 0x22));
     }
     __end_80412DB8: ;
+}
+
+void fn_804133BC(int id, int arg)
+{
+    unsigned char *self = (unsigned char *)fn_80414494(id);
+    if (self == 0) {
+        if (lbl_80548920[0x4630] >= 2)
+            ((void (*)(int, char *, int))fn_803EAFAC)(0xa0001, lbl_804CE420, id);
+    } else {
+        if (self[0] == 3) {
+            if (self[1] & 1)
+                fn_80411BF0(arg);
+            else
+                fn_80413784(arg);
+        } else if (lbl_80548920[0x4630] >= 2) {
+            ((void (*)(int, char *, int))fn_803EAFC4)(0xa0001, lbl_804CE3E8, id);
+        }
+    }
+    fn_803E8690((void *)arg);
 }
 
 extern char lbl_804CE37C[];
