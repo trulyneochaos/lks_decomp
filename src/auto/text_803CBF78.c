@@ -137,18 +137,28 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         case 'u':
         case 'x':
         case 'X':
-            if (format.len == 2) {
-                unsigned short short_num = (unsigned short)*(int *)__va_arg(arg, 1);
-                long_num = short_num;
-            } else if (format.len == 1) {
-                unsigned char char_num = (unsigned char)*(int *)__va_arg(arg, 1);
-                long_num = char_num;
-            } else if (format.len == 4)
+            if (format.len == 3)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 2)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 1)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 4)
                 long_long_num = *(long long *)__va_arg(arg, 2);
             else if (format.len == 6)
                 long_long_num = *(long long *)__va_arg(arg, 2);
+            else if (format.len == 7)
+                long_num = *(int *)__va_arg(arg, 1);
+            else if (format.len == 8)
+                long_num = *(int *)__va_arg(arg, 1);
             else
                 long_num = *(int *)__va_arg(arg, 1);
+
+            if (format.len == 2)
+                long_num = (unsigned short)long_num;
+
+            if (format.len == 1)
+                long_num = (unsigned char)long_num;
 
             if (format.len == 4 || format.len == 6) {
                 if (!(buff_ptr = longlong2str(long_long_num, buff + 520, format))) {
