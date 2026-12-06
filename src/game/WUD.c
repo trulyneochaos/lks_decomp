@@ -1709,7 +1709,7 @@ typedef struct WUDNode_ {
     char pad3[4];
     unsigned int base;
 } WUDNode;
-typedef struct WUD_ {
+typedef struct WUDObj_ {
     char pad[0x20];
     unsigned int lock;
     char pad2[0x14];
