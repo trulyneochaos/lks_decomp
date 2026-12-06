@@ -342,6 +342,27 @@ void fn_80449F84(TRKNodeList *list, void *data)
     }
 }
 
+void fn_80449FF4(TRKNodeList *list, void *data)
+{
+    TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+    TRKNode *prev = (TRKNode *)((char *)node->unk_0x0 + list->unk_0xA);
+
+    if (node->unk_0x0 == 0) {
+        list->unk_0x0 = node->unk_0x4;
+    } else {
+        prev->unk_0x4 = node->unk_0x4;
+    }
+    prev = (TRKNode *)((char *)node->unk_0x4 + list->unk_0xA);
+    if (node->unk_0x4 == 0) {
+        list->unk_0x4 = node->unk_0x0;
+    } else {
+        prev->unk_0x0 = node->unk_0x0;
+    }
+    node->unk_0x0 = 0;
+    node->unk_0x4 = 0;
+    list->unk_0x8--;
+}
+
 void* fn_8044A060(void* self, void* base)
 {
     if (base == 0)
@@ -771,6 +792,29 @@ extern "C" float fn_8044B170(void *self)
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
+
+extern "C" float fn_8044B2B8(void *self)
+{
+    class Dimensions {
+    public:
+        virtual void unk_8() = 0;
+        virtual void unk_c() = 0;
+        virtual void unk_10() = 0;
+        virtual void unk_14() = 0;
+        virtual void unk_18() = 0;
+        virtual void unk_1c() = 0;
+        virtual void unk_20() = 0;
+        virtual void unk_24() = 0;
+        virtual void unk_28() = 0;
+        virtual void unk_2c() = 0;
+        virtual void unk_30() = 0;
+        virtual int height() = 0;
+    };
+    Dimensions *object = (Dimensions *)fn_80448550(self);
+    int height = object ? object->height() : 0;
+    float scale = fn_8044944C(self);
+    return *(float *)((char *)self + 0x50) + (float)height * scale;
+}
 #pragma cplusplus reset
 int fn_8044B1FC(char* p) {
     return *(int*)(p + 0x54);
