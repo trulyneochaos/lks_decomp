@@ -7066,6 +7066,9 @@ void fn_80400464(void *buffer, int value)
 
 extern void fn_8040BD34(void *, int, unsigned short *);
 extern unsigned char lbl_805477D0[];
+extern unsigned char lbl_80547918[];
+extern void fn_8040FE6C(void *, int, int, void *, int, int);
+extern int fn_804101E4(int, int, int (*)(int, int));
 extern void fn_804006B0(void);
 void fn_80400588(void)
 {
