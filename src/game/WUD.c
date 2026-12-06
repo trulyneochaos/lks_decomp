@@ -5,6 +5,7 @@
 #pragma push
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
 typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
+extern char *fn_80414494(unsigned int);
 extern char lbl_804CE3E8[];
 extern char lbl_804CE420[];
 extern void fn_80411BF0(int);
@@ -4174,6 +4175,27 @@ void fn_803EC0B0(unsigned char* p)
     else memset(buf, 0, 8);
     if (p[0xe]) fn_803F8D30(p + 8, 0, p[0xf], p + 0x10, buf);
     else fn_803F8D30(p + 8, 0xb, 0, 0, buf);
+}
+
+void fn_803EC14C(unsigned char* p)
+{
+    unsigned char buf[8];
+    void* s = fn_803FB8CC(p + 8);
+    unsigned int d;
+    if (s) memcpy(buf, s, 8);
+    else memset(buf, 0, 8);
+    d = ((unsigned int*)lbl_80495518)[p[0xe]];
+    if (p[0xf] == 2) {
+        fn_803F8DF4(p + 8, 0xb, buf);
+    } else {
+        if (p[0xf] == 0) {
+            if (d <= 0x17) {
+                int idx = (d >> 3) & 0x3fc;
+                *(unsigned int*)(buf + idx) |= 1 << (d - (d & 0x1fe0));
+            }
+        }
+        fn_803F8DF4(p + 8, 0, buf);
+    }
 }
 
 void fn_803EC220(unsigned char* p)
