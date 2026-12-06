@@ -2147,6 +2147,36 @@ int fn_803E1758(void *fd)
         result = __ios_Ipc2(request, 0);
     return result;
 }
+
+extern int fn_803E2040(void *, int, unsigned int, unsigned int, unsigned int *);
+extern void *iosAllocAligned(int, unsigned int, unsigned int);
+int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
+{
+    unsigned int *packet;
+    unsigned int **volatile out = &packet;
+    int result = 0;
+    if (!out) {
+        result = -4;
+    } else {
+        packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        *out = packet;
+        if (!packet) {
+            result = -0x16;
+        } else {
+            packet[8] = 0;
+            (*out)[9] = 0;
+            (*out)[10] = 0;
+            packet[0] = 7;
+            packet[2] = fd;
+        }
+    }
+    if (!result)
+        result = fn_803E2040(packet, cmd, numIn, numOut, vector);
+    if (!result)
+        result = __ios_Ipc2(packet, 0);
+    return result;
+}
+
 #pragma auto_inline reset
 
 #pragma auto_inline reset
@@ -8909,6 +8939,27 @@ unsigned char* fn_80410F44(unsigned char* p, unsigned int lo, unsigned int hi)
     return 0;
 }
 
+extern const char lbl_804CE004[];
+int fn_80411178(unsigned int, unsigned short, int, int, unsigned char *);
+void fn_80411510(unsigned int a0, unsigned short a1, int count, unsigned short *src)
+{
+    unsigned char buf[0x50];
+    int n = 0;
+    unsigned char *p = buf;
+    int i;
+    for (i = 0; i < count; i++) {
+        *p++ = 0x19;
+        *p++ = src[i] >> 8;
+        *p++ = src[i];
+        if (p - buf > 0x4d) {
+            if (lbl_80548920[0x4630] >= 2)
+                ((void (*)(int, const char *, int, int))fn_803EAFC4)(0xa0001, lbl_804CE004, i, count);
+            break;
+        }
+    }
+    fn_80411178(a0, a1, 6, p - buf, buf);
+}
+
 #pragma global_optimizer off
 void fn_80411BBC(unsigned char *p)
 {
@@ -9325,14 +9376,17 @@ void fn_80419868(int index, int type, unsigned short *out)
     unsigned char *p = lbl_8054CF90[index];
     int enabled = OSDisableInterrupts();
     if (out) {
-        if (type == 0) {
+        switch (type) {
+        case 0:
             out[0] = *(short *)(p + 0x87a) - *(short *)(p + 0x874);
             out[1] = *(short *)(p + 0x87c) - *(short *)(p + 0x876);
             out[2] = *(short *)(p + 0x87e) - *(short *)(p + 0x878);
-        } else if (type == 1) {
+            break;
+        case 1:
             out[0] = *(short *)(p + 0x894) - *(short *)(p + 0x88e);
             out[1] = *(short *)(p + 0x896) - *(short *)(p + 0x890);
             out[2] = *(short *)(p + 0x898) - *(short *)(p + 0x892);
+            break;
         }
     }
     OSRestoreInterrupts(enabled);
@@ -10051,7 +10105,8 @@ void* fn_8042743C(void* key)
     p = base + 0x124;
     for (i = 0; i < 10; i++) {
         if (fn_803CA3CC(p, key, 6) == 0) {
-            result = base + i * 0x60 + 0xe4;
+            unsigned char* e = base + i * 0x60;
+            result = e + 0xe4;
             break;
         }
         p += 0x60;
@@ -10060,7 +10115,8 @@ void* fn_8042743C(void* key)
         p = base + 0x4e4;
         for (i = 0; i < 6; i++) {
             if (fn_803CA3CC(p, key, 6) == 0) {
-                result = base + i * 0x60 + 0x4a4;
+                unsigned char* e = base + i * 0x60;
+                result = e + 0x4a4;
                 break;
             }
             p += 0x60;
