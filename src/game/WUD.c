@@ -1712,7 +1712,6 @@ int fn_803DF124(void **args, int alignment)
 {
     return fn_803DEA2C(args[1], alignment, (int)args[2]);
 }
-// __SPLIT__
 
 void fn_803DEADC();
 void fn_803DF134(void* self) {
@@ -8973,10 +8972,7 @@ void fn_80412DB8(unsigned char *src, unsigned short id, int a3, void *a4)
 void fn_804133BC(int id, int arg)
 {
     unsigned char *self = (unsigned char *)fn_80414494(id);
-    if (self == 0) {
-        if (lbl_80548920[0x4630] >= 2)
-            ((void (*)(int, char *, int))fn_803EAFAC)(0xa0001, lbl_804CE420, id);
-    } else {
+    if (self != 0) {
         if (self[0] == 3) {
             if (self[1] & 1)
                 fn_80411BF0(arg);
@@ -8985,6 +8981,9 @@ void fn_804133BC(int id, int arg)
         } else if (lbl_80548920[0x4630] >= 2) {
             ((void (*)(int, char *, int))fn_803EAFC4)(0xa0001, lbl_804CE3E8, id);
         }
+    } else {
+        if (lbl_80548920[0x4630] >= 2)
+            ((void (*)(int, char *, int))fn_803EAFAC)(0xa0001, lbl_804CE420, id);
     }
     fn_803E8690((void *)arg);
 }
@@ -11107,7 +11106,7 @@ void fn_80433724(unsigned char *p, int arg)
     int i;
     if (p[0x1ec] != 0) {
         OSCreateAlarm(p + 0x1a0);
-        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK / 2000000, fn_80433330);
+        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000, fn_80433330);
         i = 0;
         do {
             OSCreateAlarm(p);
