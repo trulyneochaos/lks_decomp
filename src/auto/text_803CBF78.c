@@ -66,11 +66,12 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     char buff[507];
     char *buff_ptr;
     char *string_end;
-    char fill_char = ' ';
+    char fill_char;
     char percent = '%';
 
     format_ptr = format_str;
     chars_written = 0;
+    fill_char = ' ';
 
     while (*format_ptr) {
         if (!(curr_format = strchr(format_ptr, '%'))) {
@@ -212,7 +213,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 if (wcs_ptr == 0)
                     wcs_ptr = (wchar_t *)&wstringBase0_80557228;
 
-                if ((num_chars = wcstombs(buff, wcs_ptr, sizeof(buff))) < 0)
+                if ((num_chars = wcstombs(buff, wcs_ptr, 8)) < 0)
                     goto conversion_error;
 
                 buff_ptr = &buff[0];
