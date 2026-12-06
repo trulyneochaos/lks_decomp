@@ -2702,7 +2702,7 @@ extern void fn_803CE4F0(void *, const void *, int);
 void fn_803E4370(char *dst, const char *src)
 {
     int n;
-    int i;
+    unsigned int i;
     const char *p;
 
     if (src[0] == '/' && src[1] == 0) {
@@ -2711,8 +2711,9 @@ void fn_803E4370(char *dst, const char *src)
         return;
     }
     n = strlen(src) - 1;
+    i = n + 1;
     p = src + n;
-    for (i = n + 1; i != 0; i--) {
+    while (i-- != 0) {
         if (*p == '/') {
             if (n != 0) {
                 fn_803CE4F0(dst, src, n);
@@ -2737,11 +2738,11 @@ void fn_803E4444(char *arg0, char *arg1, char *arg2) {
         if (*p == 0x2f) {
             fn_803CE4F0(arg0, arg2, i);
             arg0[i] = 0;
-            if (arg2[i + 1] == 0) {
+            if (p[1] == 0) {
                 arg1[0] = 0;
                 return;
             }
-            strcpy(arg1, &arg2[i + 1]);
+            strcpy(arg1, p + 1);
             return;
         }
         if (*p == 0) {
@@ -7456,7 +7457,7 @@ int fn_80406870(void)
 void fn_804068DC(void *id, unsigned char value)
 {
     extern char *fn_80407CEC(void *);
-    extern void fn_80409794(void *);
+    void fn_80409794();
     char *entry = fn_80407CEC(id);
     if (entry)
         entry[0x30] = value;
@@ -10575,7 +10576,6 @@ int fn_80432708(int *);
 int fn_804325FC(void *arg0)
 {
     void *p;
-    int r;
     if (!(*(unsigned char *)((char *)arg0 + 0xcf) & 1)) return 0;
     p = *(void **)((char *)arg0 + 0xc);
     if (p == 0) return 1;
@@ -10588,8 +10588,8 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
-    if (!(fn_804326FC(p) != 0)) return 0;
-    if (fn_80432708(p) == 0) return 1;
+    if (!fn_804326FC(p)) return 0;
+    if (!fn_80432708(p)) return 1;
     fn_80432708(p);
     return fn_804325FC(p);
 }
