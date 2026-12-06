@@ -1,0 +1,114 @@
+// lyt_layout.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 9 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_80383E68.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803842EC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80384414.c
+#pragma push
+#pragma cplusplus on
+struct Tmp { char pad[16]; };
+class V {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(Tmp *, int);
+};
+extern "C" void fn_80381314(Tmp *);
+
+extern "C" void fn_80384414(V *self, int a, int b)
+{
+    Tmp t;
+    fn_80381314(&t);
+    self->v4(&t, b);
+}
+#pragma pop
+
+// --- auto/text_8038446C.c
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+class Obj8038446C {
+public:
+    virtual void v0();
+    virtual void v3(void *, void *);
+    virtual Obj8038446C *v4();
+};
+
+extern "C" Obj8038446C *fn_8038446C(Obj8038446C *self, int *arg, void *extra)
+{
+    void *key = (void *)arg[1];
+    Obj8038446C *obj;
+    if (key == 0) {
+        return 0;
+    }
+    obj = self->v4();
+    if (obj != 0) {
+        obj->v3(key, extra);
+    }
+    return obj;
+}
+#pragma pop
+
+// --- auto/text_803844F0.c
+#pragma push
+#pragma cplusplus on
+class Dispatch803844F0 {
+public:
+    virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10(); virtual void unk_0x14();
+    virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(int); virtual void unk_0x24();
+    virtual void unk_0x28(); virtual void unk_0x2C(); virtual void unk_0x30(); virtual void unk_0x34();
+    virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int, int);
+    virtual void unk_0x48(int, int);
+};
+#pragma cplusplus reset
+#pragma pop
+
+// --- auto/text_80384550.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803848D4.c
+#pragma push
+#pragma cplusplus on
+class Dispatch803848D4 {
+public:
+    virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10(); virtual void unk_0x14();
+    virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(); virtual void unk_0x24();
+    virtual void unk_0x28(); virtual void unk_0x2C(); virtual void unk_0x30(); virtual void unk_0x34();
+    virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44();
+    virtual void unk_0x48(); virtual void unk_0x4C(); virtual void unk_0x50(); virtual void unk_0x54();
+    virtual void unk_0x58(); virtual void unk_0x5C(int, int, int);
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803848D4(void* p, int a, int b) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x5C(a, b, 1); }
+
+extern "C" void fn_803848F8(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x10(); }
+
+extern "C" void fn_80384918(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x14(); }
+
+extern "C" void fn_80384938(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x1C(); }
+#pragma cplusplus reset
+#pragma pop
+
+// --- auto/text_80384958.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80384BB8.c
+#pragma push
+
+#pragma pop

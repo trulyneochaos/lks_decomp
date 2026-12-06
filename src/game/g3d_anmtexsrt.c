@@ -1,0 +1,229 @@
+// g3d_anmtexsrt.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 40 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_80305A68.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80305BC0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80305D14.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80305E64.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803060BC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803060EC.c
+#pragma push
+extern char lbl_8048A448[];
+void *fn_803060EC(void)
+{
+    return lbl_8048A448;
+}
+#pragma pop
+
+// --- auto/text_803060F8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80306128.c
+#pragma push
+extern char lbl_8048A400[];
+void *fn_80306128(void)
+{
+    return lbl_8048A400;
+}
+#pragma pop
+
+// --- auto/text_80306134.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80306280.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803063C0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803066F8.c
+#pragma push
+void* dtor_803162D8(void* p, int flag);
+void* dtor_803066F8(void* p) {
+    if (p != 0) {
+        if (p != 0) {
+            dtor_803162D8(p, 0);
+        }
+    }
+    return p;
+}
+#pragma pop
+
+// --- auto/text_80306738.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80306880.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80306B80.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80306EA8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80306FE8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80307138.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803072E4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80307438.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803075E4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80307738.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80307930.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80307A88.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80307CB0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80308178.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80308420.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8030887C.c
+#pragma push
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern const char lbl_80498B70[];
+extern const char lbl_80498B54[];
+extern const char lbl_80498B44[];
+extern char lbl_80556AD4;
+unsigned short fn_8030887C(int **self)
+{
+    if (!*self) {
+        fn_8045BE3C(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, &lbl_80556AD4);
+    }
+    return *(unsigned short *)((char *)*self + 0x22);
+}
+#pragma pop
+
+// --- auto/text_803088E0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80308C2C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80308DB4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80308EC8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80309064.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80309178.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803092C4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80309630.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803098DC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80309B3C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80309CF4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80309E14.c
+#pragma push
+
+#pragma pop

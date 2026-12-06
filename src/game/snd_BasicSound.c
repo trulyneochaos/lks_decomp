@@ -1,0 +1,353 @@
+// snd_BasicSound.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 31 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_80279B7C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80279CD8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80279E1C.c
+#pragma push
+void fn_80279E1C(unsigned char *state)
+{
+    if (state[0x79] == 0) {
+        state[0x78] = 1;
+    }
+}
+#pragma pop
+
+// --- auto/text_80279E34.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027A01C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027A2C4.c
+#pragma push
+int fn_8027A2C4(char *p)
+{
+    int state = *(int *)(p + 0x7c);
+    int result = 1;
+    if (state != 1 && state != 2)
+        result = 0;
+    return result;
+}
+#pragma pop
+
+// --- auto/text_8027A2E4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027A8E8.c
+#pragma push
+void fn_8027A8E8(int* s) {
+    if (s[0x64 / 4] < s[0x60 / 4]) {
+        s[0x64 / 4]++;
+    }
+    if (s[0xa0 / 4] < s[0x9c / 4]) {
+        s[0xa0 / 4]++;
+    }
+}
+#pragma pop
+
+// --- auto/text_8027A91C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027ACB4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027AE20.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8027AE20(char *self, int arg)
+{
+    if (arg == 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x23e, lbl_80479FC0 + 0x6f);
+    }
+    if (*(int *)(self + 4) != 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x23f, lbl_80479FC0 + 0x94);
+    }
+    *(int *)(self + 4) = arg;
+}
+#pragma pop
+
+// --- auto/text_8027AE9C.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+void fn_8027AE9C(char *self, unsigned int arg)
+{
+    if (arg == 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x24f, lbl_80479FC0 + 0x6f);
+    }
+    if (arg != *(unsigned int *)(self + 4)) {
+        fn_8045BE3C(lbl_80479FC0, 0x250, lbl_80479FC0 + 0xbe);
+    }
+    *(int *)(self + 4) = 0;
+}
+#pragma pop
+
+// --- auto/text_8027AF1C.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8027AF1C(void *p, int v)
+{
+    if (v == 0)
+        fn_8045BE3C(lbl_80479FC0, 0x261, lbl_80479FC0 + 0xe8);
+    if (*(int *)((char *)p + 0x10) != 0)
+        fn_8045BE3C(lbl_80479FC0, 0x262, lbl_80479FC0 + 0x10f);
+    *(int *)((char *)p + 0x10) = v;
+}
+#pragma pop
+
+// --- auto/text_8027AF98.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8027AF98(unsigned int *self, unsigned int p) {
+    if (p == 0) fn_8045BE3C(lbl_80479FC0, 0x272, lbl_80479FC0 + 0xe8);
+    if (p != self[4]) fn_8045BE3C(lbl_80479FC0, 0x273, lbl_80479FC0 + 0x13a);
+    self[4] = 0;
+}
+#pragma pop
+
+// --- auto/text_8027B018.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8027B018(char *self, int arg)
+{
+    if (arg == 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x284, lbl_80479FC0 + 0x167);
+    }
+    if (*(int *)(self + 0x14) != 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x285, lbl_80479FC0 + 0x18d);
+    }
+    *(int *)(self + 0x14) = arg;
+}
+#pragma pop
+
+// --- auto/text_8027B094.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+
+void fn_8027B094(unsigned int *self, unsigned int p) {
+    if (p == 0) fn_8045BE3C(lbl_80479FC0, 0x295, lbl_80479FC0 + 0x167);
+    if (p != self[5]) fn_8045BE3C(lbl_80479FC0, 0x296, lbl_80479FC0 + 0x1b7);
+    self[5] = 0;
+}
+#pragma pop
+
+// --- auto/text_8027B114.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8027B114(char *self, int arg)
+{
+    if (arg == 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x2a7, lbl_80479FC0 + 0x1e2);
+    }
+    if (*(int *)(self + 0x18) != 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x2a8, lbl_80479FC0 + 0x20c);
+    }
+    *(int *)(self + 0x18) = arg;
+}
+#pragma pop
+
+// --- auto/text_8027B190.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8027B190(char *self, int arg)
+{
+    if (arg == 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x2b8, lbl_80479FC0 + 0x1e2);
+    }
+    if (arg != *(unsigned int *)(self + 0x18)) {
+        fn_8045BE3C(lbl_80479FC0, 0x2b9, lbl_80479FC0 + 0x23a);
+    }
+    *(int *)(self + 0x18) = 0;
+}
+#pragma pop
+
+// --- auto/text_8027B210.c
+#pragma push
+unsigned char fn_8027B210(unsigned char *p)
+{
+    return p[0x8d];
+}
+#pragma pop
+
+// --- auto/text_8027B218.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void fn_80290A30(int, int *);
+typedef struct VT8027B218 { char pad[0x2c]; void (*f)(int *); } VT8027B218;
+#pragma global_optimizer off
+void fn_8027B218(int *self, int index)
+{
+    int ok = 0;
+    if (index >= 0 && index <= 0x7f) {
+        ok = 1;
+    }
+    if (!ok) {
+        fn_8045BE3C(lbl_80479FC0, 0x2f4, lbl_80479FC0 + 0x13, index, 0, 0x7f);
+    }
+    *(unsigned char *)((char *)self + 0x8c) = index;
+    if (self[4] != 0) {
+        fn_80290A30(self[4], self);
+    }
+    (*(void (**)(int *))(*self + 0x2c))(self);
+}
+#pragma global_optimizer reset
+#pragma pop
+
+// --- auto/text_8027B2BC.c
+#pragma push
+void fn_8027B2BC(void) {}
+#pragma pop
+
+// --- auto/text_8027B2C0.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern const float lbl_8055CEE0;
+extern const float lbl_8055CEE4;
+#pragma optimize_for_size on
+void fn_8027B2C0(void *p, float x)
+{
+    float value;
+    if (!(x >= *(const volatile float *)&lbl_8055CEE4))
+        fn_8045BE3C(lbl_80479FC0, 0x309, lbl_80479FC0 + 0x26d);
+    if (x > lbl_8055CEE0)
+        value = lbl_8055CEE0;
+    else if (x < lbl_8055CEE4)
+        value = lbl_8055CEE4;
+    else
+        value = x;
+    *(float *)((char *)p + 0xa4) = value;
+}
+#pragma optimize_for_size reset
+#pragma pop
+
+// --- auto/text_8027B34C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027B454.c
+#pragma push
+extern char lbl_80479FC0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+
+void fn_8027B454(void *p, float x)
+{
+    if (!(x >= 0.0f))
+        fn_8045BE3C(lbl_80479FC0, 0x327, lbl_80479FC0 + 0x292);
+    *(float *)((char *)p + 0xb0) = x;
+}
+#pragma pop
+
+// --- auto/text_8027B4BC.c
+#pragma push
+void fn_8027B4BC(void* p, unsigned int v) {
+    *(unsigned int*)((char*)p + 0xb8) = v;
+}
+#pragma pop
+
+// --- auto/text_8027B4C4.c
+#pragma push
+extern char lbl_80479FC0[];
+
+
+void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8027B4C4(char *self, int idx, float value)
+{
+    int ok = 0;
+    if (idx >= 0) {
+        if (idx < 4) {
+            ok = 1;
+        }
+    }
+    if (ok == 0) {
+        fn_8045BE3C(lbl_80479FC0, 0x38d, lbl_80479FC0 + 0x2b6, idx, 0, 4);
+    }
+    if (!(value >= (*(float *)&lbl_8055CEE4))) {
+        fn_8045BE3C(lbl_80479FC0, 0x38e, lbl_80479FC0 + 0x26d);
+    }
+    if (value > (*(float *)&lbl_8055CEE0)) {
+        goto out;
+    }
+    if (value < (*(float *)&lbl_8055CEE4)) {
+        goto out;
+    }
+    *(float *)(self + idx * 4 + 0xd0) = value;
+out:
+    return;
+}
+#pragma pop
+
+// --- auto/text_8027B5A8.c
+#pragma push
+#pragma global_optimizer off
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern char lbl_80479FC0[];
+void fn_8027B5A8(char *self, int idx, float value)
+{
+    int ok = 0;
+
+    if (idx >= 0 && idx < 3)
+        ok = 1;
+    if (!ok) {
+        fn_8045BE3C(lbl_80479FC0, 0x3ad, lbl_80479FC0 + 0x2fd, idx, 0, 3);
+    }
+    *(float *)(self + idx * 4 + 0xc4) = value;
+}
+#pragma pop
+
+// --- auto/text_8027B638.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027B674.c
+#pragma push
+typedef struct R8027B674 { char pad[0x28]; int v; } R8027B674;
+typedef struct VT8027B674 { void *s[9]; R8027B674 *(*f)(void *); } VT8027B674;
+typedef struct Obj8027B674 { VT8027B674 *vt; } Obj8027B674;
+void fn_8027B674(Obj8027B674 *p, int v) {
+    p->vt->f(p)->v = v;
+}
+#pragma pop
+
+// --- auto/text_8027B6B0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8027B6EC.c
+#pragma push
+
+#pragma pop

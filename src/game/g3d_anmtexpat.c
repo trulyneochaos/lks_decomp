@@ -1,0 +1,222 @@
+// g3d_anmtexpat.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 38 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_803011A4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803012FC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80301450.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803015A0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803017F8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80301828.c
+#pragma push
+extern char lbl_80489D78[];
+void *fn_80301828(void)
+{
+    return lbl_80489D78;
+}
+#pragma pop
+
+// --- auto/text_80301834.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80301864.c
+#pragma push
+extern char lbl_80489D30[];
+void *fn_80301864(void)
+{
+    return lbl_80489D30;
+}
+#pragma pop
+
+// --- auto/text_80301870.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803019BC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80301AFC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80301E34.c
+#pragma push
+void* dtor_803162D8(void* p, int flag);
+void* dtor_80301E34(void* p) {
+    if (p != 0) {
+        if (p != 0) {
+            dtor_803162D8(p, 0);
+        }
+    }
+    return p;
+}
+#pragma pop
+
+// --- auto/text_80301E74.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80301FBC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803022BC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803025E4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80302724.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80302874.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80302A20.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80302B74.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80302D20.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80302E74.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8030306C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803031C4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803033EC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803038B4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80303B6C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80303FC8.c
+#pragma push
+extern char lbl_80498BB4[];
+extern char lbl_80498B98[];
+extern char lbl_80498B88[];
+extern char lbl_80556AA8;
+extern void fn_8045BE3C(const char *, int, const char *, const char *, ...);
+typedef struct { char pad[0x32]; unsigned short v; } Inner;
+typedef struct { Inner *p; } Outer;
+
+unsigned short fn_80303FC8(Outer *o)
+{
+    if (o->p == 0) {
+        fn_8045BE3C(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, &lbl_80556AA8);
+    }
+    return o->p->v;
+}
+#pragma pop
+
+// --- auto/text_8030402C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80304378.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80304500.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80304614.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803047B0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803048C4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80304A10.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80304D7C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8030502C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8030528C.c
+#pragma push
+
+#pragma pop

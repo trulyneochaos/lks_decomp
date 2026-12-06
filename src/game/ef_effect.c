@@ -1,0 +1,189 @@
+// ef_effect.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 14 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_8036C230.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036C564.c
+#pragma push
+typedef struct {
+    char unk_0x0[0x20];
+    void *unk_0x20;
+} Unk8036C564;
+
+extern int fn_8036DB30(void *, Unk8036C564 *);
+extern int fn_8036CB80(void *);
+int fn_8036C564(Unk8036C564 *obj)
+{
+    return fn_8036DB30(obj->unk_0x20, obj);
+}
+
+int fn_8036C570(void *obj)
+{
+    return fn_8036CB80(obj);
+}
+#pragma pop
+
+// --- auto/text_8036C574.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036C814.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036CA04.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036CB80.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036CD64.c
+#pragma push
+void fn_8045BE3C(const char *fmt, int line, const char *file, ...);
+int fn_8037D650(void *src, void *dst, unsigned short count);
+int fn_8036E890(int);
+extern char lbl_80490CB0[];
+int fn_8036CD64(unsigned char *self)
+{
+    int total = 0;
+    unsigned short n;
+    unsigned short i;
+    int buf[512];
+
+    if (*(unsigned short *)(self + 0x2c) >= 0x200) {
+        fn_8045BE3C(lbl_80490CB0, 0xbb, lbl_80490CB0 + 0x10f);
+    }
+    n = (unsigned short)fn_8037D650(self + 0x24, buf, *(unsigned short *)(self + 0x2c));
+    for (i = 0; i < n; i++) {
+        total += fn_8036E890(buf[i]);
+    }
+    return total;
+}
+#pragma pop
+
+// --- auto/text_8036CE10.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036D2C4.c
+#pragma push
+#pragma cplusplus on
+class Disp { public: virtual void v0(); virtual void v1(); virtual void v2(void *, int); };
+struct Obj { char pad[0x50]; unsigned int flags; char pad2[0x48]; Disp *d; };
+
+extern "C" void fn_8036D2C4(Obj *o, int a) {
+    if (o->flags & 2) return;
+    o->d->v2(o, a);
+}
+
+extern "C" unsigned short fn_8036D2F4(void *p) { return *(unsigned short *)((char *)p + 0x2c); }
+#pragma pop
+
+// --- auto/text_8036D2FC.c
+#pragma push
+extern char lbl_80490CB0[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void fn_8045364C(void *, unsigned);
+
+void fn_8036D2FC(char *self, unsigned idx) {
+    if (idx >= *(unsigned short *)(self + 0x2c)) {
+        fn_8045BE3C(lbl_80490CB0, 0x1ae, lbl_80490CB0 + 0x162);
+    }
+    fn_8045364C(self + 0x24, idx);
+}
+#pragma pop
+
+// --- auto/text_8036D360.c
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma global_optimizer off
+extern void *fn_80453610(void *, void *);
+extern int fn_80371BD8(void *, int, int, int, int);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size reset
+#pragma global_optimizer reset
+#pragma frame_pointer off
+int fn_8036D360(char *self, int a, int b, int c)
+{
+    int total = 0;
+    void *entry = fn_80453610(self + 0x24, 0);
+    while (entry != 0) {
+        void *next = fn_80453610(self + 0x24, entry);
+        total += fn_80371BD8(entry, a, b, c, 0);
+        entry = next;
+    }
+    return total;
+}
+#pragma pop
+
+// --- auto/text_8036D3E8.c
+#pragma push
+void *fn_80453610(void *list, void *node);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+int fn_8036D3E8(char *self, void (*cb)(void *, void *), void *arg, int flag, void *target)
+{
+    int count = 0;
+    void *node = fn_80453610(self + 0x24, 0);
+
+    while (node != 0) {
+        void *next = fn_80453610(self + 0x24, node);
+        if (flag != 0 || *(int *)((char *)node + 0xc) == 1) {
+            int found;
+            void *p = node;
+            found = 0;
+            for (;;) {
+                if (p == target) {
+                    found = 1;
+                    break;
+                }
+                p = *(void **)((char *)p + 0xf4);
+                if (!p) {
+                    break;
+                }
+            }
+            if (!found) {
+                goto next;
+            }
+            cb(node, arg);
+            count++;
+        }
+    next:
+        node = next;
+    }
+    return count;
+}
+#pragma pop
+
+// --- auto/text_8036D4B8.c
+#pragma push
+extern void fn_803A67D8(void *, void *);
+extern void fn_80371924(void *);
+extern void *fn_80453610(void *, void *);
+void fn_8036D4B8(char *self, void *arg) {
+    void *p;
+    fn_803A67D8(arg, self + 0x54);
+    p = 0;
+    while ((p = fn_80453610(self + 0x24, p)) != 0) {
+        if (*(int *)((char *)p + 0xf4) == 0) {
+            fn_80371924(p);
+        }
+    }
+}
+#pragma pop
+
+// --- auto/text_8036D528.c
+#pragma push
+
+#pragma pop

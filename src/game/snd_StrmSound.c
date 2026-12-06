@@ -1,0 +1,19 @@
+// snd_StrmSound.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_80297154.c
+#pragma push
+extern unsigned char fn_8027B210(unsigned char *);
+
+extern char lbl_8047EA50[];
+extern void fn_8045BE3C(const char *, int, const char *);
+extern unsigned char fn_8027B210(unsigned char *);
+extern void fn_80293D74(char *, int, int, int, int);
+void fn_80297154(unsigned char *self, int a1, int a2, int a3)
+{
+    if (a1 == 0)
+        fn_8045BE3C(lbl_8047EA50, 0x5a, lbl_8047EA50 + 0x12);
+    (*(void (**)(unsigned char *))(*(int *)self + 0x20))(self);
+    fn_80293D74((char *)self + 0x100, a1, a2, a3, fn_8027B210(self));
+}
+#pragma pop

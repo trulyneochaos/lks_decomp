@@ -1,0 +1,203 @@
+// ef_emitter.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 21 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_8036E890.c
+#pragma push
+extern char lbl_8049123C[];
+extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern unsigned short fn_8037D650(void *list, void **out, unsigned short max);
+extern int fn_80373B98(void *entry);
+extern char lbl_8049123C_1[];
+extern char lbl_8049124B[];
+int fn_8036E890(void *self)
+{
+    void *entries[0x200];
+    int total = 0;
+    unsigned short count;
+    unsigned short i;
+
+    if (*(unsigned short *)((char *)self + 0xc8) >= 0x200) {
+        fn_8045BE3C(lbl_8049123C, 0x32, lbl_8049123C + 0xf);
+    }
+    count = fn_8037D650((char *)self + 0xc0, entries, *(unsigned short *)((char *)self + 0xc8));
+    for (i = 0; i < count; i++) {
+        total += fn_80373B98(entries[i]);
+    }
+    return total;
+}
+#pragma pop
+
+// --- auto/text_8036E93C.c
+#pragma push
+extern void fn_8036C574(void*, void*);
+void fn_8036E93C(void** arg0) {
+    fn_8036C574(arg0[0xBC / sizeof(void*)], arg0);
+}
+#pragma pop
+
+// --- auto/text_8036E948.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036EA50.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036ECD8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036EEBC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036F350.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036F794.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036FB7C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80370708.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80370834.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80370E3C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80371010.c
+#pragma push
+extern char lbl_8049123C[];
+extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern unsigned short fn_8037D650(void *list, void **out, unsigned short count);
+
+typedef struct Entry80371010 {
+    void *vtable;
+    void *unk_04;
+    void *unk_08;
+    void *unk_0c;
+    void *unk_10;
+    void *unk_14;
+    void *unk_18;
+    void *unk_1c;
+} Entry80371010;
+
+#pragma cplusplus on
+class Obj80371010 {
+public:
+    void *unk_00;
+    void *unk_04;
+    void *unk_08;
+    void *unk_0c;
+    void *unk_10;
+    void *unk_14;
+    void *unk_18;
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+};
+#pragma cplusplus on
+extern "C" void fn_80371010(void *self)
+{
+    void *entries[0x200];
+    unsigned short count;
+    unsigned short i;
+
+    if (*(unsigned int *)((char *)self + 0x20) & 0x200) {
+        return;
+    }
+    if (*(unsigned short *)((char *)self + 0xc8) >= 0x200) {
+        fn_8045BE3C(lbl_8049123C, 0x3c2, lbl_8049123C + 0xf);
+    }
+    count = fn_8037D650((char *)self + 0xc0, entries, *(unsigned short *)((char *)self + 0xc8));
+    for (i = 0; i < count; i++) {
+        Obj80371010 *o = (Obj80371010 *)entries[i];
+        o->v04();
+    }
+}
+#pragma cplusplus reset
+#pragma pop
+
+// --- auto/text_803710C0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803711D4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803713AC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803717D4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80371924.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80371A2C.c
+#pragma push
+unsigned short fn_80371A2C(char *p) { return *(unsigned short *)(p + 0xc8); }
+#pragma pop
+
+// --- auto/text_80371A34.c
+#pragma push
+struct S_80371A34 { char pad[0xc0]; int x; int y; unsigned short count; };
+extern char lbl_8049123C[];
+extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void fn_8045364C(void *, unsigned);
+
+void fn_80371A34(struct S_80371A34 *s, unsigned idx) {
+    if (idx >= s->count) {
+        fn_8045BE3C(lbl_8049123C, 0x4f5, lbl_8049123C + 0x2ce);
+    }
+    fn_8045364C((char *)s + 0xc0, idx);
+}
+#pragma pop
+
+// --- auto/text_80371A98.c
+#pragma push
+
+#pragma pop

@@ -1,0 +1,79 @@
+// snd_RemoteSpeaker.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 5 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_8028323C.c
+#pragma push
+int fn_8028323C(unsigned char* p, char v)
+{
+    if (*p == 0) {
+        return 0;
+    }
+    p[2] = v;
+    return 1;
+}
+
+extern int fn_8041A920(int, int, void*);
+extern void fn_8045BE3C(void*, int, int);
+extern char lbl_8047BE08[];
+void fn_802836A0(void);
+void fn_802837DC(void);
+void fn_802838F4(void);
+void fn_8045BE3C(void*, int, int);
+void fn_8028325C(unsigned char* p)
+{
+    int v;
+
+    if (p[5] != 0) {
+        return;
+    }
+    v = *(int*)(p + 0xc);
+    if (v == 0) {
+        v = *(int*)(p + 0x10);
+    }
+    *(int*)(p + 0xc) = 0;
+    *(int*)(p + 0x10) = 0;
+    switch (v) {
+    case 0:
+        return;
+    case 1:
+        p[4] = 1;
+        p[5] = 1;
+        *(int*)(p + 8) = 1;
+        fn_8041A920(*(int*)(p + 0x34), 1, fn_802836A0);
+        return;
+    case 2:
+        p[4] = 1;
+        p[5] = 1;
+        *(int*)(p + 8) = 3;
+        fn_8041A920(*(int*)(p + 0x34), 4, fn_802837DC);
+        return;
+    case 3:
+        p[4] = 1;
+        p[5] = 1;
+        *(int*)(p + 8) = 5;
+        fn_8041A920(*(int*)(p + 0x34), 0, fn_802838F4);
+        return;
+    }
+    fn_8045BE3C(lbl_8047BE08, 0x123, (int)lbl_8047BE08 + 0x16);
+}
+#pragma pop
+
+// --- auto/text_80283348.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802836A0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802837DC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802838F4.c
+#pragma push
+
+#pragma pop
