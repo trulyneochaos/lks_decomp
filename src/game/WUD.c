@@ -2311,6 +2311,40 @@ int fn_803E30D0(const char* path)
     return nandConvertErrorCode(fn_803E0090((char*)absPath));
 }
 
+extern void nandGenerateAbsPath(char *, const char *);
+extern int nandIsPrivatePath(const char *);
+int fn_803E3168(const char* path, int callback, int* block)
+{
+    extern void fn_803E4F90(int, void *);
+    if (!nandIsInitialized())
+        return -128;
+    else {
+        unsigned int absPath[16];
+        block[1] = callback;
+        absPath[0] = 0;
+        absPath[1] = 0;
+        absPath[2] = 0;
+        absPath[3] = 0;
+        absPath[4] = 0;
+        absPath[5] = 0;
+        absPath[6] = 0;
+        absPath[7] = 0;
+        absPath[8] = 0;
+        absPath[9] = 0;
+        absPath[10] = 0;
+        absPath[11] = 0;
+        absPath[12] = 0;
+        absPath[13] = 0;
+        absPath[14] = 0;
+        absPath[15] = 0;
+        nandGenerateAbsPath((char *)absPath, path);
+        if (nandIsPrivatePath((char *)absPath)) {
+            return nandConvertErrorCode(-102);
+        }
+        return nandConvertErrorCode(fn_803E0168((char *)absPath, fn_803E4F90, block));
+    }
+}
+
 extern void fn_803E4F90(int, void *);
 #pragma optimize_for_size off
 int fn_803E3240(const char *path, int callback, int *block)
@@ -9803,6 +9837,30 @@ void fn_80426BA0(void)
     fn_80427020();
 }
 
+extern void fn_803F3A10(unsigned int);
+extern void fn_803F4A0C(unsigned short, unsigned char, unsigned char *, void (*)(int));
+extern void fn_80426BA0(void);
+extern unsigned char lbl_804D0EE0[];
+extern unsigned char lbl_80558411;
+extern unsigned char lbl_80558412;
+void fn_80426F4C(int a)
+{
+    unsigned char buf[0x100];
+    unsigned char count;
+    int n;
+
+    if (a != 0 && lbl_80558412 != lbl_80558411) {
+        n = lbl_80558412 - lbl_80558411;
+        count = n < 0x13 ? n : 0x13;
+        buf[0] = count;
+        memcpy(buf + 1, lbl_804D0EE0 + 1 + lbl_80558411 * 0xd, count * 0xd);
+        lbl_80558411 += count;
+        fn_803F4A0C(0xfc4f, count * 0xd + 1, buf, fn_80426F4C);
+        return;
+    }
+    fn_803F3A10((unsigned int)fn_80426BA0);
+}
+
 extern int fn_80434B9C(void*, void*);
 extern const char lbl_804D1074[];
 void* fn_80427514(void)
@@ -11334,4 +11392,23 @@ char* fn_803E5360(void)
 {
     return s_homeDir_8050FEC0;
 }
+
+// --- fn_803DEC24
+extern void fn_803A02D0(void *);
+extern void fn_803A03AC(void *);
+typedef struct WUDNode {
+    char pad[4];
+    unsigned int len;
+    char pad2[4];
+    struct WUDNode *next;
+    char pad3[4];
+    unsigned int base;
+} WUDNode;
+typedef struct WUD {
+    char pad[0x20];
+    unsigned int lock;
+    char pad2[0x14];
+    unsigned int flags;
+    WUDNode *head;
+} WUD;
 #pragma pop
