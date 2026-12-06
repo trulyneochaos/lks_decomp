@@ -41,6 +41,7 @@ extern void fn_8040CD18(void);
 extern void fn_8040D024(void);
 extern void fn_8040D210(void);
 extern void fn_8040FE08(unsigned char *, int);
+struct s805572A0 { unsigned short a; unsigned short b; };
 void fn_80404174(unsigned short, void *);
 void *fn_80413490(int, int, int);
 void fn_80444378(void *);
@@ -5877,8 +5878,8 @@ int fn_803F62CC(unsigned char *key)
 
     if ((b[0x1848] & 4) || *(void **)(b + 0x16dc) == 0)
         return 0;
-    n = *(unsigned short *)(b + 0x16e0);
     p = *(void **)(b + 0x16dc);
+    n = *(unsigned short *)(b + 0x16e0);
     for (i = 0; i < n; i++, p += 0xc) {
         if (fn_803CA3CC(p + 4, key, 6) == 0 && *(unsigned int *)p == *(unsigned int *)(b + 0x16c0))
             return 1;
