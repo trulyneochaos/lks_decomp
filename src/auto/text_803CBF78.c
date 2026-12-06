@@ -63,15 +63,14 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     signed long long_num;
     signed long long long_long_num;
     double long_double_num;
-    char buff[507];
+    char buff[515];
     char *buff_ptr;
     char *string_end;
-    char fill_char;
+    char fill_char = ' ';
     char percent = '%';
 
     format_ptr = format_str;
     chars_written = 0;
-    fill_char = ' ';
 
     while (*format_ptr) {
         if (!(curr_format = strchr(format_ptr, '%'))) {
@@ -213,7 +212,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 if (wcs_ptr == 0)
                     wcs_ptr = (wchar_t *)&wstringBase0_80557228;
 
-                if ((num_chars = wcstombs(buff, wcs_ptr, 8)) < 0)
+                if ((num_chars = wcstombs(buff, wcs_ptr, 508)) < 0)
                     goto conversion_error;
 
                 buff_ptr = &buff[0];
@@ -251,9 +250,6 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 break;
             case 2:
                 *(signed short *)buff_ptr = chars_written;
-                break;
-            case 3:
-                *(signed long *)buff_ptr = chars_written;
                 break;
             case 7:
                 *(signed long *)buff_ptr = chars_written;
@@ -299,11 +295,10 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         field_width = num_chars;
 
         if (format.left != 0) {
-            char pad = (format.left == 2) ? '0' : ' ';
-            fill_char = pad;
+            fill_char = (format.left == 2) ? '0' : ' ';
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
-                (pad == '0')) {
+                (fill_char == '0')) {
                 if ((*WriteProc)(WriteProcArg, buff_ptr, 1) == 0) {
                     return -1;
                 }
@@ -327,7 +322,9 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
         if (format.left == 0) {
             while (field_width < format.width) {
-                if ((*WriteProc)(WriteProcArg, &fill_char, 1) == 0) {
+                char blank = ' ';
+
+                if ((*WriteProc)(WriteProcArg, &blank, 1) == 0) {
                     return -1;
                 }
 
