@@ -261,6 +261,19 @@ void *fn_8045667C(void *p, int flag)
 
 #pragma push
 #pragma cplusplus on
+extern "C" void fn_80457114(SUnk80457CCC* p, float a, float b)
+{
+    float m = (float)p->unk48->v10();
+    float n = (float)p->unk48->v0C();
+    float x = a / m;
+    float y = b / n;
+    p->unk28 = x;
+    p->unk24 = y;
+}
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
 extern "C" float fn_804572B0(SUnk80457CCC* p)
 {
     return (float)p->unk48->v10() * p->unk28;
@@ -281,23 +294,22 @@ extern "C" float fn_80457370(SUnk80457CCC* p)
 
 #pragma auto_inline reset
 
-#pragma push
-#pragma optimization_level 1
+#pragma global_optimizer off
 void* fn_80457C18(void* p)
 {
     float y, x;
     fn_8045645C(p);
-    y = lbl_8055F90C;
     x = lbl_8055F908;
+    y = lbl_8055F90C;
     *(float*)((char*)p + 0x50) = y;
-    *(float*)((char*)p + 0x54) = y;
     *(float*)((char*)p + 0x4c) = x;
+    *(float*)((char*)p + 0x54) = y;
     *(int*)((char*)p + 0x58) = 4;
     *(int*)((char*)p + 0x5c) = 0;
     *(void**)((char*)p + 0x60) = lbl_805585C8;
     return p;
 }
-#pragma pop
+#pragma global_optimizer reset
 extern void *fn_8045667C(void *p, int flag);
 void *dtor_80457C74(void *p, int flag)
 {
@@ -320,6 +332,7 @@ extern "C" float fn_80457CCC(SUnk80457CCC* p)
 #pragma pop
 
 extern void *fn_8045667C(void *p, int flag);
+#pragma dont_inline on
 void *dtor_8045A084(void *p, int flag)
 {
     if (p != 0) {
@@ -330,7 +343,7 @@ void *dtor_8045A084(void *p, int flag)
     }
     return p;
 }
-
+#pragma dont_inline reset
 void fn_8045A158(void *p)
 {
     fn_8045A904(p);
