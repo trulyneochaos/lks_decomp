@@ -31,7 +31,11 @@ typedef struct {
     ct_t *ct;
 } glob_t;
 
-#pragma global_optimizer off
+static inline int is_pct(char *p)
+{
+  return p[1] == '%';
+}
+
 char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
 {
   char *q;
@@ -39,18 +43,16 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
   int c;
   int found;
   int length_found;
-#pragma global_optimizer off
   q = p + 1;
   lf.left = 1;
-  lf.prec_set = 0;
+  ll_restart:
   lf.width_set = 0;
   lf.prec_set2 = 0;
-  lf.pad1 = 0;
-  lf.len = 0;
+  lf.prec_set = 0;
+  lf.pad1 = (lf.len = 0);
   lf.width = 0;
   lf.prec = 0;
-  c = p[1];
-  if (c == '%')
+  if ((c = p[1]) == '%')
   {
     lf.len = c;
     *f = lf;
