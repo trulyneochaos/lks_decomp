@@ -63,7 +63,7 @@ char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
       case '+': lf.width_set = 1; break;
       case ' ': if (lf.width_set != 1) { lf.width_set = 2; } break;
       case '#': lf.prec_set2 = 1; break;
-      case '0': if (1) { lf.left = 2; } break;
+      case '0': if (lf.left != 0) { lf.left = 2; } break;
       default: found = 0; break;
     }
     if (found) { c = *(++q); } else { break; }
