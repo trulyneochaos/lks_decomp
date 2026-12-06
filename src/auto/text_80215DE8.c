@@ -11,7 +11,7 @@ public:
 typedef void (CItem::*PMF)();
 
 struct PMFTable {
-    PMF m[7];
+    PMF m[4];
 };
 
 extern PMFTable lbl_80474EC0;
@@ -25,3 +25,4 @@ extern "C" int fn_80215DE8(CItem* self)
     (self->*tbl.m[self->unk10])();
     return self->unk10;
 }
+#pragma pop
