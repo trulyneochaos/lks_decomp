@@ -3,8 +3,8 @@
 
 typedef struct
 {
-    float x;
     float y;
+    float x;
 } V2;
 
 static inline float lks_len2(V2 *d)
