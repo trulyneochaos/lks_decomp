@@ -1538,16 +1538,13 @@ int fn_803DE640(void *heap, unsigned int start, int end)
         unsigned char *p = node + 0x10;
         unsigned int sz = *(unsigned int *)(node + 4);
         unsigned int s = m & (unsigned int)(start + (unsigned int)p - 1);
-        if ((int)(s - (unsigned int)p) < 0)
-            goto next;
-        if (best <= sz)
-            goto next;
-        found = node;
-        best = sz;
-        len = s;
-        if (!mode && sz == start)
-            break;
-    next:
+        if ((int)(s - (unsigned int)p) >= 0 && best > sz) {
+            found = node;
+            best = sz;
+            len = s;
+            if (!mode && sz == start)
+                break;
+        }
         node = *(unsigned char **)(node + 0xc);
     }
     if (found == 0)
@@ -5872,14 +5869,15 @@ void fn_803F62C8(void) {
 int fn_803F62CC(unsigned char *key)
 {
     unsigned char *b = lbl_80544C58;
-    unsigned char *p;
+    void *base = *(void **)(b + 0x16dc);
     unsigned short n;
+    unsigned char *p;
     unsigned short i;
 
-    if ((b[0x1848] & 4) || *(void **)(b + 0x16dc) == 0)
+    if ((b[0x1848] & 4) || base == 0)
         return 0;
-    p = *(void **)(b + 0x16dc);
     n = *(unsigned short *)(b + 0x16e0);
+    p = base;
     for (i = 0; i < n; i++, p += 0xc) {
         if (fn_803CA3CC(p + 4, key, 6) == 0 && *(unsigned int *)p == *(unsigned int *)(b + 0x16c0))
             return 1;
@@ -6305,6 +6303,33 @@ void* fn_803FB8CC(void* key) {
     unsigned char* p = fn_803F36A0(key);
     if (p != 0) return p + 0x10;
     return 0;
+}
+
+void fn_803FC044(unsigned char *p)
+{
+    unsigned char buf[6];
+    unsigned char out[14];
+    int id;
+    unsigned char kind;
+    unsigned char extra;
+
+    kind = p[0];
+    id = (p[1] + (p[2] << 8)) & 0xfff;
+    buf[5] = p[3];
+    buf[4] = p[4];
+    buf[3] = p[5];
+    buf[2] = p[6];
+    buf[1] = p[7];
+    buf[0] = p[8];
+    extra = p[10];
+    if (p[9] == 1) {
+        fn_803FA57C(buf, id, kind);
+        fn_80405AB0(kind, id, buf);
+        return;
+    }
+    memset(out, 0, 0xe);
+    memcpy(out + 4, buf, 6);
+    fn_803F8090(kind, buf, id, out);
 }
 
 #pragma global_optimizer off
