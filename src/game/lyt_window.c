@@ -1,0 +1,314 @@
+// lyt_window.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 19 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_8038E8D4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8038EBD8.c
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+extern "C" void *lbl_80557CD0;
+extern "C" char lbl_804A263A[];
+extern "C" char lbl_804A2626[];
+extern "C" void *fn_803DF150(void *, unsigned);
+extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+#pragma cplusplus on
+#pragma global_optimizer off
+extern "C" unsigned char *fn_8038EBD8(unsigned count)
+{
+    unsigned char *result;
+    unsigned char *item;
+    unsigned i;
+    result = (unsigned char *)fn_803DF150(lbl_80557CD0, count << 3);
+    if (!result)
+        fn_8045BED0(lbl_804A263A, 0x49, lbl_804A2626);
+    if (!result)
+        return 0;
+    item = result;
+    for (i = 0; i < count; item += 8, ++i) {
+        if (item) {
+            unsigned zero = 0;
+            try {
+                *item = zero;
+            } catch (...) {
+            }
+            *(unsigned *)(item + 4) = zero;
+        }
+    }
+    return result;
+}
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma pop
+
+// --- auto/text_8038EC98.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8038EDD4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8038EEE8.c
+#pragma push
+typedef struct { unsigned char r, g, b, a; } Rgba;
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern char lbl_8049376C[];
+void fn_8038EEE8(unsigned char *dst, unsigned char *self, unsigned int idx)
+{
+    unsigned char *s;
+    unsigned char a, b, c, d;
+    if (idx >= 4) {
+        fn_8045BE3C(lbl_8049376C, 0x217, lbl_8049376C + 0x32d);
+    }
+    s = self + idx * 4;
+    a = s[0xe8];
+    b = s[0xe9];
+    c = s[0xea];
+    d = s[0xeb];
+    dst[0] = a;
+    dst[1] = b;
+    dst[2] = c;
+    dst[3] = d;
+}
+#pragma pop
+
+// --- auto/text_8038EF70.c
+#pragma push
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern char lbl_8049376C[];
+void fn_8038EF70(char *self, unsigned int idx, unsigned char *src)
+{
+    unsigned char a, b, c, d;
+    char *p;
+    if (idx >= 4) {
+        fn_8045BE3C(lbl_8049376C, 0x222, lbl_8049376C + 0x32d);
+    }
+    p = self + idx * 4;
+    a = src[0];
+    b = src[1];
+    p[0xe8] = a;
+    c = src[2];
+    p[0xe9] = b;
+    d = src[3];
+    p[0xea] = c;
+    p[0xeb] = d;
+}
+#pragma pop
+
+// --- auto/text_8038EFF8.c
+#pragma push
+struct Unk8038EFF8 {
+    unsigned char pad[0xe8];
+    unsigned char table[4][4];
+};
+
+extern char lbl_804B1A78[];
+extern char lbl_804B1A40[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+unsigned char fn_8038EFF8(struct Unk8038EFF8 *self, unsigned int index)
+{
+    (void)((index < 0x10) || (fn_8045BE3C(lbl_804B1A78, 0xbf, lbl_804B1A40), 0));
+    return self->table[index >> 2][index & 3];
+}
+#pragma pop
+
+// --- auto/text_8038F064.c
+#pragma push
+extern char lbl_804B1A34[];
+extern char lbl_804B19FC[];
+extern void fn_8045BE3C(const char *, int, const char *, ...);
+void fn_8038F064(char *self, unsigned idx, char val) {
+    if (idx >= 0x10) {
+        fn_8045BE3C(lbl_804B1A34, 0xcc, lbl_804B19FC);
+    }
+    *(char *)(self + (idx >> 2) * 4 + 0xe8 + (idx & 3)) = val;
+}
+#pragma pop
+
+// --- auto/text_8038F0DC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8038F21C.c
+#pragma push
+void fn_80389084(char *p);
+void fn_8038F21C(char *p, unsigned int f)
+{
+  fn_80389084(p);
+  if ((p[0xbb] & 1) || (!(f & 1)))
+  {
+    int off = 0;
+    int i;
+    for (i = 0; i < (*((unsigned char *) (p + 0x104))); i++)
+    {
+      int *vt = *(int **) (*(int *) (p + 0x100) + off + 4);
+      vt = *(int **) ((char *) vt + 0x1c);
+      (*(void (**)(void))((char *) vt - 0x1c))();
+      off += 8;
+    }
+  }
+}
+#pragma pop
+
+// --- auto/text_8038F2AC.c
+#pragma push
+typedef struct VObj VObj;
+struct VObj {
+    void* v0;
+    void* v1;
+    void* v2;
+    void* v3;
+    void* v4;
+    void (*v5)(void*);
+};
+
+void fn_803892C4(void* p, void* a);
+void fn_8038F2AC(char* p, void* a) {
+    int off = 0;
+    int i = 0;
+    for (; i < *(unsigned char*)(p + 0x104); i++) {
+        void* obj = *(void**)(*(char**)(p + 0x100) + off + 4);
+        (*(void (**)(void*, void*))(*(char**)obj + 0x14))(obj, a);
+        off += 8;
+    }
+    fn_803892C4(p, a);
+}
+#pragma pop
+
+// --- auto/text_8038F33C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8038F450.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8038FA30.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803901F4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8039113C.c
+#pragma push
+typedef struct { float x, y; } V2;
+typedef struct { float x0, x1, y0, y1; } V4;
+extern void fn_80388504(V2 *out, int a, int b);
+
+void fn_8039113C(V4 *out, int unused, int type, int *p) {
+    V4 l;
+    V2 a, b;
+    *(int *)&l.x0 = 0; *(int *)&l.x1 = 0; *(int *)&l.y0 = 0; *(int *)&l.y1 = 0;
+    if (type == 4 || type == 8) {
+        fn_80388504(&a, p[1], 0);
+        l.x0 = a.x; l.y0 = a.y;
+        fn_80388504(&b, p[7], 0);
+        a = b;
+        l.x1 = a.x; l.y1 = a.y;
+    } else if (type == 1) {
+        fn_80388504(&a, p[1], 0);
+        l.x0 = a.x; l.y0 = a.y;
+        l.x1 = a.x; l.y1 = a.y;
+    }
+    *out = l;
+}
+#pragma pop
+
+// --- auto/text_8039123C.c
+#pragma push
+unsigned char fn_8039123C(const unsigned char *p)
+{
+    return p[0x104] + 1;
+}
+#pragma pop
+
+// --- auto/text_8039124C.c
+#pragma push
+#pragma cplusplus on
+class LayoutParts {
+public:
+    virtual void slot0() = 0;
+    virtual void slot1() = 0;
+    virtual void slot2() = 0;
+    virtual void slot3() = 0;
+    virtual void slot4() = 0;
+    virtual void slot5() = 0;
+    virtual void slot6() = 0;
+    virtual void slot7() = 0;
+    virtual void slot8() = 0;
+    virtual void slot9() = 0;
+    virtual void slot10() = 0;
+    virtual void slot11() = 0;
+    virtual void slot12() = 0;
+    virtual void slot13() = 0;
+    virtual void slot14() = 0;
+    virtual void slot15() = 0;
+    virtual void slot16() = 0;
+    virtual void slot17() = 0;
+    virtual void slot18() = 0;
+    virtual void slot19() = 0;
+    virtual void slot20() = 0;
+    virtual void slot21() = 0;
+    virtual void slot22() = 0;
+    virtual unsigned char count() = 0;
+    virtual void slot23() = 0;
+    virtual void slot24() = 0;
+    virtual void slot25() = 0;
+    virtual void *first() = 0;
+    virtual void *other(unsigned int index) = 0;
+};
+extern "C" char lbl_8049376C[];
+extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void *fn_8039124C(LayoutParts *self, unsigned int index)
+{
+    if (index >= self->count()) {
+        unsigned int count = self->count();
+        fn_8045BED0(lbl_8049376C, 0x363, lbl_8049376C + 0x38d, index, count);
+    }
+    if (index == 0) {
+        return self->first();
+    } else {
+        return self->other(index - 1);
+    }
+}
+#pragma cplusplus reset
+#pragma pop
+
+// --- auto/text_80391308.c
+#pragma push
+extern char lbl_8049376C[];
+void fn_8045BE3C(const char *, int, const char *, ...);
+
+void *fn_80391308(char *self, unsigned int idx)
+{
+    char *base;
+
+    if (idx >= 8) {
+        fn_8045BE3C(lbl_8049376C, 0x36b, lbl_8049376C + 0x3b0);
+    }
+    if (idx >= *(unsigned char *)(self + 0x104)) {
+        return 0;
+    }
+    base = *(char **)(self + 0x100);
+    return *(void **)(base + idx * 8 + 4);
+}
+#pragma pop

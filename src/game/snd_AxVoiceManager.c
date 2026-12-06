@@ -1,0 +1,71 @@
+// snd_AxVoiceManager.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 7 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_802777D8.c
+#pragma push
+extern char lbl_804A8DF4[];
+extern char lbl_804A8DD0[];
+extern char lbl_80479C00[];
+void fn_8045BE3C(char *, int, char *);
+void fn_804537A8(void *, void *, void *);
+#pragma use_lmw_stmw on
+void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int param_3)
+{
+    unsigned int count;
+    unsigned char *p;
+    unsigned int i;
+    unsigned char *tbl;
+
+    if (param_1[0x24] == 0) {
+        count = param_3 / 0x48;
+        *(unsigned int *)(param_1 + 0x28) = count;
+        p = param_2;
+        tbl = param_1 + 0x10;
+        i = 0;
+        if (count != 0) {
+            for (; i < *(unsigned int *)(param_1 + 0x28); i++) {
+                if (p == 0) {
+                    fn_8045BE3C(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+                }
+                *(unsigned char **)((unsigned char *)&i + 0) = p;
+                fn_804537A8(param_1 + 0xc, &p, p + 0x40);
+                p += 0x48;
+            }
+        }
+        if (p > (unsigned char *)(param_2 + param_3)) {
+            fn_8045BE3C(lbl_80479C00, 0x41, lbl_80479C00 + 0x17);
+        }
+        param_1[0x24] = 1;
+    }
+}
+#pragma pop
+
+// --- auto/text_802778B4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80277DAC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802781B4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80278358.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802784D4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802785F8.c
+#pragma push
+
+#pragma pop

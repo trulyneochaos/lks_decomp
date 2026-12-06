@@ -1,0 +1,141 @@
+// ef_animcurve.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 19 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_80365568.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80365D00.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80366598.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80366F14.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_803674FC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80367798.c
+#pragma push
+unsigned int fn_80367798(int a, int b, int c, int d)
+{
+    union { unsigned int w; unsigned char b[4]; } u;
+    u.w = a * 0x3f81f635 + b * 0x30a74193 + c * 0x371097e7 + d * 0x7b929 + 0x4bf53;
+    u.b[2] ^= u.b[3];
+    u.b[1] ^= u.b[2];
+    u.b[0] ^= u.b[1];
+    return u.w;
+}
+#pragma pop
+
+// --- auto/text_80367818.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80367C80.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80367E34.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80368734.c
+#pragma push
+extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern float lbl_8055EB78, lbl_8055EB9C, lbl_8055EBA0, lbl_8055EBA4, lbl_8055EBA8;
+extern char lbl_80490758[];
+float fn_80368734(unsigned int flags, float t, float p0, float p1)
+{
+    float r;
+    float a, b;
+    float x, y;
+
+    switch (flags & 3) {
+    case 0:
+        return t * (p1 - p0) + p0;
+    case 1:
+        if (flags == 1)
+            return t * (t * (lbl_8055EB9C - lbl_8055EBA0 * t) * (p1 - p0)) + p0;
+        x = (flags >> 3) & 1 ? lbl_8055EBA4 : lbl_8055EB78;
+        y = (flags >> 2) & 1 ? lbl_8055EBA4 : lbl_8055EB78;
+        a = (x + y) - lbl_8055EBA0;
+        b = lbl_8055EB9C + (lbl_8055EBA8 - lbl_8055EBA8 * x);
+        r = t * (t * a) + t * b;
+        r = r + x;
+        return t * (p1 - p0) * r + p0;
+    case 2:
+        return p0;
+    }
+    fn_8045BE3C(lbl_80490758, 0x2f1, lbl_80490758 + 0x320);
+    return lbl_8055EB78;
+}
+#pragma pop
+
+// --- auto/text_80368834.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80369234.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80369750.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80369938.c
+#pragma push
+void fn_80369938(unsigned char *dst, const volatile unsigned char *src)
+{
+    unsigned char first = src[0];
+    unsigned char second = src[1];
+    unsigned short value = *(const volatile unsigned short *)(src + 2);
+
+    dst[0] = first;
+    dst[1] = second;
+    *(unsigned short *)(dst + 2) = value;
+}
+#pragma pop
+
+// --- auto/text_80369954.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80369F14.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036A74C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036A9E0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036AEBC.c
+#pragma push
+
+#pragma pop

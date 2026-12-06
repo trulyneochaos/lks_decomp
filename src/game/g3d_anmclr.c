@@ -1,0 +1,128 @@
+// g3d_anmclr.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 22 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_802FA3EC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FA544.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FA694.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FA8EC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FA91C.c
+#pragma push
+extern char lbl_80488F9C[];
+void *fn_802FA91C(void)
+{
+    return lbl_80488F9C;
+}
+#pragma pop
+
+// --- auto/text_802FA928.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FA958.c
+#pragma push
+extern char lbl_80488F88[];
+void *fn_802FA958(void)
+{
+    return lbl_80488F88;
+}
+#pragma pop
+
+// --- auto/text_802FA964.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FAAB0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FABF0.c
+#pragma push
+void* dtor_803162D8(void* p, int flag);
+void* dtor_802FABF0(void* p) {
+    if (p != 0) {
+        if (p != 0) {
+            dtor_803162D8(p, 0);
+        }
+    }
+    return p;
+}
+#pragma pop
+
+// --- auto/text_802FAC30.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FB08C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FB0F0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FB43C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FB5C4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FB6D8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FB874.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FB988.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FBAD4.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FBE40.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FC0EC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802FC34C.c
+#pragma push
+
+#pragma pop

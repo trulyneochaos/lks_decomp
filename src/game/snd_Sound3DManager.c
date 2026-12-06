@@ -1,0 +1,32 @@
+// snd_Sound3DManager.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 2 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_802896D8.c
+#pragma push
+extern char lbl_8047CDB4[];
+extern void fn_8045BE3C(char *, int, char *, ...);
+extern int fn_80289F44(void *, void *);
+typedef struct S802896D8 {
+    int a; int pad4; int b; int pad0c; int pad10; int c; int pad18;
+} S802896D8;
+
+int fn_802896D8(int unused, void *self) {
+    S802896D8 s;
+    int v;
+    if (self == 0) {
+        fn_8045BE3C(lbl_8047CDB4, 0x43, lbl_8047CDB4 + 0x17);
+    }
+    v = 0;
+    if (fn_80289F44(self, &s) != 0) {
+        v = s.a;
+        v += s.b;
+        v += s.c;
+    }
+    return v * 0x28;
+}
+#pragma pop
+
+// --- auto/text_80289750.c
+#pragma push
+
+#pragma pop

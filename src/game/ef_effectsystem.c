@@ -1,0 +1,120 @@
+// ef_effectsystem.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 10 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_8036D8A0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036DAE8.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036DB30.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036DCB0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036DE30.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036DF90.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036E144.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8036E374.c
+#pragma push
+extern char lbl_80490E88[];
+extern void fn_8045BE3C(char *, int, int);
+extern unsigned short fn_8037D650(void *, void *, unsigned short);
+extern int fn_8036CB80(int);
+int fn_8036E374(void *self, int index)
+{
+    void *entries[0x100];
+    int total = 0;
+    unsigned short count;
+    unsigned short i;
+    int entry;
+
+    if (*(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8) >= 0x100) {
+        fn_8045BE3C(lbl_80490E88, 0xc9, (int)(lbl_80490E88 + 0x170));
+    }
+    entry = *(int *)((char *)self + 0x9018) + index * 0x1c;
+    count = fn_8037D650((void *)entry, entries, *(unsigned short *)(entry + 8));
+    for (i = 0; i < count; i++) {
+        total += fn_8036CB80((int)entries[i]);
+    }
+    return total;
+}
+#pragma pop
+
+// --- auto/text_8036E438.c
+#pragma push
+extern char lbl_80490E88[];
+extern void fn_8045BE3C(char *, int, int);
+extern unsigned short fn_8037D650(void *, void *, unsigned short);
+extern int fn_8036CD64(int);
+extern void fn_8045BE3C();
+int fn_8036E438(void *self, int index)
+{
+    void *entries[0x200];
+    int total = 0;
+    unsigned short count;
+    unsigned short i;
+
+    if (*(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8) >= 0x100) {
+        fn_8045BE3C(lbl_80490E88, 0xdd, lbl_80490E88 + 0x170);
+    }
+    count = fn_8037D650(*(char **)((char *)self + 0x9018) + index * 0x1c,
+                        entries, *(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8));
+    for (i = 0; i < count; i++) {
+        total += fn_8036CD64((int)entries[i]);
+    }
+    return total;
+}
+#pragma pop
+
+// --- auto/text_8036E4FC.c
+#pragma push
+#pragma use_lmw_stmw on
+void fn_8036E4FC(void *self, int idx, void *arg)
+{
+    extern char lbl_80490E88[];
+    extern unsigned int lbl_80490FF8;
+    int list[256];
+    unsigned short n;
+    unsigned short i;
+    char *base;
+    int *obj;
+    void **vt;
+    char *base2;
+
+    base = *(char **)((char *)self + 0x9000 + 0x118) + idx * 0x1c;
+    if (*(unsigned short *)(base + 8) >= 0x100) {
+        fn_8045BE3C(lbl_80490E88, 0x109, lbl_80490FF8);
+    }
+    base2 = *(char **)((char *)self + 0x9000 + 0x118) + idx * 0x1c;
+    n = fn_8037D650(base2, list, *(unsigned short *)(base2 + 8));
+    for (i = 0; i < n; i++) {
+        obj = (int *)list[i];
+        vt = (void **)obj[7];
+        (*(void (**)(int *, void *))(obj[7] + 0x18))(obj, arg);
+    }
+    vt = *(void ***)self;
+    (*(void (**)(void))((char *)*vt + 0xc))();
+}
+#pragma pop

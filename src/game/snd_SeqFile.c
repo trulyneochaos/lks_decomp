@@ -1,0 +1,53 @@
+// snd_SeqFile.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 3 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_80283E10.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80283F70.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_80283FC8.c
+#pragma push
+extern char lbl_8047BFA0[];
+void fn_8045BE3C(const char *, int, const char *);
+unsigned int strlen(const char *);
+int fn_803CE6C8(const char *, const char *, unsigned int);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+int fn_80283FC8(int *self, const char *name, unsigned int *out)
+{
+    int *table;
+    int *entry;
+    int *q;
+    unsigned int i;
+    unsigned int len;
+
+    if (out == 0) {
+        fn_8045BE3C(lbl_8047BFA0, 0x75, lbl_8047BFA0 + 0x13c);
+    }
+    table = (int *)(*self + *(int *)(*self + 0x18));
+    if (table == 0) {
+        return 0;
+    }
+    len = strlen(name);
+    q = table;
+    for (i = 0; i < (unsigned int)table[2]; i++) {
+        entry = (int *)((int)table + *(int *)((int)q + 0xc) + 8);
+        if (entry == 0) {
+            fn_8045BE3C(lbl_8047BFA0, 0x85, lbl_8047BFA0 + 0x166);
+        }
+        if (len == (unsigned int)entry[1] &&
+            fn_803CE6C8(name, (const char *)(entry + 2), len) == 0) {
+            *out = (unsigned int)entry[0];
+            return 1;
+        }
+        q++;
+    }
+    return 0;
+}
+#pragma pop
