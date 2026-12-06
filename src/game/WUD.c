@@ -1051,8 +1051,7 @@ void fn_803D9F20(void (*callback)(void)) {
 
 #pragma scheduling off
 extern int fn_803E2D20(void*, void*, void*, int*, int, int);
-extern char s_currentDir_804C8A40[];
-extern void nandConvertPath(char*, const char*, const char*);
+extern void nandGenerateAbsPath(char*, const char*);
 extern int nandIsPrivatePath(const char*);
 extern int nandIsRelativePath(const char*);
 extern int fn_803E0090(const char*);
@@ -8980,6 +8979,7 @@ void fn_804187E8(int index, int channel)
     int off = index * 4;
     int ch;
     unsigned char *p;
+    unsigned char *q;
     int level;
     void *key;
     p = lbl_8054CF90[index];
@@ -8993,11 +8993,15 @@ void fn_804187E8(int index, int channel)
                 cb();
         }
     } else {
-        if (*(int *)(p + 0x8bc) == -1)
-            return;
-        p = *(unsigned char **)((char *)lbl_8054CF90 + off);
+        int r;
         level = OSDisableInterrupts();
-        ch = p[0x8c3];
+        r = *(int *)(p + 0x8bc);
+        OSRestoreInterrupts(level);
+        if (r == -1)
+            return;
+        q = *(unsigned char **)((char *)lbl_8054CF90 + off);
+        level = OSDisableInterrupts();
+        ch = q[0x8c3];
         OSRestoreInterrupts(level);
         key = (void *)fn_80428C58(ch);
         if (key != 0)
