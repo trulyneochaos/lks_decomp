@@ -3996,6 +3996,7 @@ void fn_803EBB50(void* p, int a, unsigned char b)
 #pragma dont_inline reset
 #pragma pop
 void* fn_803E8690(void*);
+extern unsigned char fn_803EA290(void);
 extern void* fn_803E8408(int n);
 extern void fn_803CE4F0(void*, const void*, int);
 #pragma dont_inline on
