@@ -277,7 +277,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
         field_width = num_chars;
 
-        if (format.left != 0) {
+        if (format.left == 0) {
             fill_char = (format.left == 2) ? '0' : ' ';
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
@@ -303,7 +303,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             return -1;
         }
 
-        if (format.left == 0) {
+        if (format.left == 1) {
             while (field_width < format.width) {
                 char blank = ' ';
 
