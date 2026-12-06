@@ -11424,15 +11424,15 @@ char* fn_803E5360(void)
 // --- fn_803DEC24
 extern void fn_803A02D0(void *);
 extern void fn_803A03AC(void *);
-typedef struct WUDNode {
+typedef struct WUDNode_ {
     char pad[4];
     unsigned int len;
     char pad2[4];
-    struct WUDNode *next;
+    struct WUDNode_ *next;
     char pad3[4];
     unsigned int base;
 } WUDNode;
-typedef struct WUD {
+typedef struct WUD_ {
     char pad[0x20];
     unsigned int lock;
     char pad2[0x14];
