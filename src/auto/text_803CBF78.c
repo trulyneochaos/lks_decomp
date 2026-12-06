@@ -92,8 +92,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         }
 
         format_ptr = curr_format;
-        parse_format_803CA7F4((char *)format_ptr, arg, &format);
-        format_ptr = format_ptr;
+        format_ptr = parse_format_803CA7F4((char *)format_ptr, arg, &format);
 
         switch (format.conv) {
         case 'd':
