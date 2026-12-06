@@ -310,6 +310,7 @@ extern void fn_803F6060(int);
 extern void fn_803F5A98(void*, void*, void*);
 extern void fn_803ED048(unsigned char*);
 extern void fn_803ED0D8(unsigned char*);
+extern void fn_803F8DF4(void*, int, void*);
 
 extern int fn_803E7CB4(void*, char*, int);
 extern int strcmp(const char*, const char*);
