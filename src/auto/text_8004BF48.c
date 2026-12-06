@@ -22,14 +22,14 @@ extern void fn_8004BFD8(void *, void *, float);
 extern void fn_8004BDB4(void *, void *);
 
 typedef char *(*GetFn)(void *);
-#pragma global_optimizer off
-void fn_8004BF48(int **self, void *arg, float f)
+#pragma cplusplus on
+extern "C" void fn_8004BF48(V48 *self, void *arg, float f)
 {
     char *obj;
     float b[3];
     float a[3];
 
-    obj = ((char *(*)(void *))(*(int **)self)[0x94 / 4])(self);
+    obj = self->v94();
     if (obj != 0) {
         *(float *)(obj + 8) = f;
         fn_8004BFF4(a, arg, obj + 0x10);
@@ -37,4 +37,4 @@ void fn_8004BF48(int **self, void *arg, float f)
         fn_8004BDB4(obj + 0x10, b);
     }
 }
-#pragma global_optimizer reset
+#pragma cplusplus reset
