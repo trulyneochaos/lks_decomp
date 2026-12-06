@@ -1523,6 +1523,37 @@ void fn_803DDB2C(void)
     exi[0] &= 0x405;
 }
 
+int fn_803DE640(void *heap, unsigned int start, int end)
+{
+    unsigned char *self = (unsigned char *)heap + 0x3c;
+    unsigned int m = ~(end - 1);
+    unsigned int len;
+    unsigned char *found = 0;
+    unsigned int best = 0xffffffff;
+    unsigned char *node = *(unsigned char **)(self + 4);
+    int mode = (*(unsigned short *)(self + 0x12) & 1) == 0;
+
+    while (node != 0) {
+        unsigned char *p = node + 0x10;
+        unsigned int sz = *(unsigned int *)(node + 4);
+        unsigned int s = m & (unsigned int)(start + (unsigned int)p - 1);
+        if ((int)(s - (unsigned int)p) < 0)
+            goto next;
+        if (best <= sz)
+            goto next;
+        found = node;
+        best = sz;
+        len = s;
+        if (!mode && sz == start)
+            break;
+    next:
+        node = *(unsigned char **)(node + 0xc);
+    }
+    if (found == 0)
+        return 0;
+    return fn_803DE43C(self, found, len, start, 0);
+}
+
 int fn_803DE43C(void *, void *, int, int, int);
 int fn_803DE71C(char *self, unsigned int start, int end)
 {
@@ -2171,19 +2202,18 @@ extern void *iosAllocAligned(int, unsigned int, unsigned int);
 int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
 {
     unsigned int *packet;
-    unsigned int **volatile out = &packet;
+    unsigned int **out = &packet;
     int result = 0;
     if (!out) {
         result = -4;
     } else {
         packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        *out = packet;
         if (!packet) {
             result = -0x16;
         } else {
             packet[8] = 0;
-            (*out)[9] = 0;
-            (*out)[10] = 0;
+            out[1] = 0;
+            out[2] = 0;
             packet[0] = 7;
             packet[2] = fd;
         }
@@ -5609,6 +5639,7 @@ int fn_803F4C44(int n)
     return ret;
 }
 
+extern unsigned char lbl_804CA2C8[];
 extern unsigned char lbl_804CA2F4[];
 extern void fn_803FF5DC(void*, unsigned int, int, int);
 int fn_803F4DBC(unsigned int mode, int arg, int flags, void (*callback)(void*))
@@ -8962,16 +8993,15 @@ int fn_80411178(unsigned int, unsigned short, int, int, unsigned char *);
 void fn_80411510(unsigned int a0, unsigned short a1, int count, unsigned short *src)
 {
     unsigned char buf[0x50];
-    int n = 0;
     unsigned char *p = buf;
-    int i;
-    for (i = 0; i < count; i++) {
+    unsigned int i;
+    for (i = 0; i < (unsigned int)count; i++) {
         *p++ = 0x19;
         *p++ = src[i] >> 8;
         *p++ = src[i];
         if (p - buf > 0x4d) {
             if (lbl_80548920[0x4630] >= 2)
-                ((void (*)(int, const char *, int, int))fn_803EAFC4)(0xa0001, lbl_804CE004, i, count);
+                ((void (*)(int, const char *, int, int))fn_803EAFC4)(0xa0001, lbl_804CE004, (unsigned short)i, count);
             break;
         }
     }
