@@ -2384,6 +2384,8 @@ int fn_803E33E0(int* ctx, void* buf, unsigned long len) {
 }
 
 extern int fn_803E0A40(int, void*, void*, void (*)(int, void*), int*);
+#pragma push
+#pragma optimize_for_size on
 int fn_803E3448(int* ctx, void* b, void* c, int d, int* block)
 {
     if (!nandIsInitialized()) {
@@ -2392,7 +2394,7 @@ int fn_803E3448(int* ctx, void* b, void* c, int d, int* block)
     block[1] = d;
     return nandConvertErrorCode(fn_803E0A40(*ctx, b, c, fn_803E4F90, block));
 }
-
+#pragma pop
 extern int fn_803E0168(char *, void (*)(int, void *), void *);
 #pragma global_optimizer off
 int fn_803E34C0(int *ctx, int offset, int whence)
@@ -10480,6 +10482,7 @@ int fn_80432708(int *);
 int fn_804325FC(void *arg0)
 {
     void *p;
+    int r;
     if (!(*(unsigned char *)((char *)arg0 + 0xcf) & 1)) return 0;
     p = *(void **)((char *)arg0 + 0xc);
     if (p == 0) return 1;
@@ -10494,7 +10497,8 @@ int fn_804325FC(void *arg0)
     if (p == 0) return 1;
     if (!fn_804326FC(p)) return 0;
     if (!fn_80432708(p)) return 1;
-    fn_80432708(p);
+    r = fn_80432708(p);
+    (void)r;
     return fn_804325FC(p);
 }
 
