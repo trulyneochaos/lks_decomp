@@ -2710,6 +2710,37 @@ void fn_803E4314(int result, void* block)
     (*(void (**)(int, void*))((char*)block + 4))(result, block);
 }
 
+extern int strlen(const char *);
+extern void fn_803CE4F0(void *, const void *, int);
+void fn_803E4370(char *dst, const char *src)
+{
+    int n;
+    int i;
+    const char *p;
+
+    if (src[0] == '/' && src[1] == 0) {
+        dst[0] = '/';
+        dst[1] = 0;
+        return;
+    }
+    n = strlen(src) - 1;
+    p = src + n;
+    for (i = n + 1; i != 0; i--) {
+        if (*p == '/') {
+            if (n != 0) {
+                fn_803CE4F0(dst, src, n);
+                dst[n] = 0;
+                return;
+            }
+            dst[0] = '/';
+            dst[1] = 0;
+            return;
+        }
+        n--;
+        p--;
+    }
+}
+
 void fn_803E4314(int, void*);
 extern int fn_803CE6C8(const void*, const void*, unsigned int);
 extern const char lbl_804C8A90[];
@@ -2783,7 +2814,6 @@ int fn_803E4DFC(int *info, int callback, int *block)
 }
 
 extern char s_currentDir_804C8A40[];
-extern char* strcpy(char*, const char*);
 void fn_803E4E44(int result, void* block)
 {
     if (result == 0) {
@@ -10513,6 +10543,7 @@ int fn_80432708(int *);
 int fn_804325FC(void *arg0)
 {
     void *p;
+    int r;
     if (!(*(unsigned char *)((char *)arg0 + 0xcf) & 1)) return 0;
     p = *(void **)((char *)arg0 + 0xc);
     if (p == 0) return 1;
@@ -10525,7 +10556,7 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
-    if (fn_804326FC(p) == 0) return 0;
+    if (!(fn_804326FC(p) & 0xff)) return 0;
     if (fn_80432708(p) == 0) return 1;
     fn_80432708(p);
     return fn_804325FC(p);
@@ -10543,10 +10574,8 @@ int fn_80432708(int* p) {
 int fn_80432710(int param_1)
 {
     int iVar1;
-    int p;
-    p = *(int *)(param_1 + 0x2c);
-    if ((*(unsigned char *)(p + 0xcf) & 1) == 0) return 0;
-    iVar1 = *(int *)(p + 0xc);
+    if ((*(unsigned char *)(*(int *)(param_1 + 0x2c) + 0xcf) & 1) == 0) return 0;
+    iVar1 = *(int *)(*(int *)(param_1 + 0x2c) + 0xc);
     if (iVar1 == 0) return 1;
     if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
     iVar1 = *(int *)(iVar1 + 0xc);
