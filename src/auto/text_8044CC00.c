@@ -1017,6 +1017,13 @@ unsigned short fn_804538F0(const unsigned char *volatile *cursor)
     return value;
 }
 
+unsigned char fn_8045390C(const unsigned char *volatile *cursor)
+{
+    unsigned char value = **cursor;
+    *cursor += 1;
+    return value;
+}
+
 void fn_80453988(void** p) {
     *p = lbl_804D684C;
 }
