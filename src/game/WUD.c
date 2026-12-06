@@ -2746,11 +2746,13 @@ int fn_803E4A4C(int chan, unsigned int flags)
     volatile int done;
     unsigned long long start;
     unsigned long long ticks;
+    void (*cb)(int, void *);
 
-    done = 0;
     if (chan == 0 && flags == 2) {
+        done = 0;
         start = OSGetTime();
-        fn_803E0B6C((void (*)(int, void *))fn_803E4B18, (void *)&done);
+        cb = (void (*)(int, void *))fn_803E4B18;
+        fn_803E0B6C(cb, (void *)&done);
         while ((ticks = (unsigned int)((OSGetTime() - start) / (*(unsigned int *)0x800000F8 / 4000))) < 500) {
             if (done)
                 break;
@@ -2781,7 +2783,6 @@ int fn_803E4DFC(int *info, int callback, int *block)
 }
 
 extern char s_currentDir_804C8A40[];
-extern char* strcpy(char*, const char*);
 extern char* strcpy(char*, const char*);
 void fn_803E4E44(int result, void* block)
 {
@@ -9013,7 +9014,6 @@ void fn_804187E8(int index, int channel)
     int off = index * 4;
     int ch;
     unsigned char *p;
-    unsigned char *q;
     int level;
     void *key;
     p = lbl_8054CF90[index];
@@ -9033,9 +9033,9 @@ void fn_804187E8(int index, int channel)
         OSRestoreInterrupts(level);
         if (r == -1)
             return;
-        q = *(unsigned char **)((char *)lbl_8054CF90 + off);
+        p = *(unsigned char **)((char *)lbl_8054CF90 + off);
         level = OSDisableInterrupts();
-        ch = q[0x8c3];
+        ch = p[0x8c3];
         OSRestoreInterrupts(level);
         key = (void *)fn_80428C58(ch);
         if (key != 0)
