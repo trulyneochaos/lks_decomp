@@ -10513,7 +10513,6 @@ int fn_80432708(int *);
 int fn_804325FC(void *arg0)
 {
     void *p;
-    int r;
     if (!(*(unsigned char *)((char *)arg0 + 0xcf) & 1)) return 0;
     p = *(void **)((char *)arg0 + 0xc);
     if (p == 0) return 1;
@@ -10528,8 +10527,7 @@ int fn_804325FC(void *arg0)
     if (p == 0) return 1;
     if (fn_804326FC(p) == 0) return 0;
     if (fn_80432708(p) == 0) return 1;
-    r = fn_80432708(p);
-    (void)r;
+    fn_80432708(p);
     return fn_804325FC(p);
 }
 
@@ -10540,6 +10538,28 @@ unsigned char fn_804326FC(void* p)
 
 int fn_80432708(int* p) {
     return p[3];
+}
+
+int fn_80432710(int param_1)
+{
+    int iVar1;
+    int p;
+    p = *(int *)(param_1 + 0x2c);
+    if ((*(unsigned char *)(p + 0xcf) & 1) == 0) return 0;
+    iVar1 = *(int *)(p + 0xc);
+    if (iVar1 == 0) return 1;
+    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
+    iVar1 = *(int *)(iVar1 + 0xc);
+    if (iVar1 == 0) return 1;
+    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
+    iVar1 = *(int *)(iVar1 + 0xc);
+    if (iVar1 == 0) return 1;
+    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
+    iVar1 = *(int *)(iVar1 + 0xc);
+    if (iVar1 == 0) return 1;
+    if ((*(unsigned char *)(iVar1 + 0xcf) & 1) == 0) return 0;
+    if (*(int *)(iVar1 + 0xc) == 0) return 1;
+    return fn_804325FC((void *)iVar1);
 }
 
 void fn_804327E4(void) {
