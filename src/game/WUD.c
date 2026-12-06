@@ -698,40 +698,26 @@ extern int fn_8039F074(int);
 #pragma scheduling off
 void SetExiInterruptMask(int chan, EXIControl *exi) {
     const EXIControl *blocks = Ecb_8050D4D0;
-    if (chan == 1)
-        goto channel1;
-    if (chan >= 1)
-        goto higher;
-    if (chan >= 0)
-        goto channel0;
-    return;
-
-higher:
-    if (chan >= 3)
-        goto out;
-    goto channel2;
-
-channel0:
-    if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
-        __OSMaskInterrupts(0x410000);
-    else
-        __OSUnmaskInterrupts(0x410000);
-    goto out;
-
-channel1:
-    if (!exi->exiCallback || (exi->state & 16))
-        __OSMaskInterrupts(0x80000);
-    else
-        __OSUnmaskInterrupts(0x80000);
-    goto out;
-
-channel2:
-    if (!fn_8039F074(25) || (exi->state & 16))
-        __OSMaskInterrupts(0x40);
-    else
-        __OSUnmaskInterrupts(0x40);
-out:
-    return;
+    switch (chan) {
+    case 0:
+        if ((!exi->exiCallback && !blocks[2].exiCallback) || (exi->state & 16))
+            __OSMaskInterrupts(0x410000);
+        else
+            __OSUnmaskInterrupts(0x410000);
+        break;
+    case 1:
+        if (!exi->exiCallback || (exi->state & 16))
+            __OSMaskInterrupts(0x80000);
+        else
+            __OSUnmaskInterrupts(0x80000);
+        break;
+    case 2:
+        if (!fn_8039F074(25) || (exi->state & 16))
+            __OSMaskInterrupts(0x40);
+        else
+            __OSUnmaskInterrupts(0x40);
+        break;
+    }
 }
 #pragma scheduling reset
 extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
@@ -2767,6 +2753,24 @@ int nandIsInitialized(void)
 
 void nandReportErrorCode(void)
 {
+}
+
+void nandGenerateAbsPath(char *absPath, const char *path)
+{
+    if (strlen(path) == 0) {
+        strcpy(absPath, "");
+    } else if (nandIsRelativePath(path)) {
+        nandConvertPath(absPath, s_currentDir_804C8A40, path);
+    } else {
+        unsigned int len = 0xFFFFFFFF;
+        strcpy(absPath, path);
+        len = strlen(absPath);
+        if (len > 0) {
+            if ((absPath[len - 1] == '/') && (len - 1 != 0)) {
+                absPath[len - 1] = '\0';
+            }
+        }
+    }
 }
 
 extern long long OSGetTime(void);
