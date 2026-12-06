@@ -1527,7 +1527,7 @@ int fn_803DE640(void *heap, unsigned int start, int end)
 {
     unsigned char *self = (unsigned char *)heap + 0x3c;
     unsigned int m = ~(end - 1);
-    unsigned int len;
+    unsigned int len = 0;
     unsigned char *found = 0;
     unsigned int best = 0xffffffff;
     unsigned char *node = *(unsigned char **)(self + 4);
@@ -1537,16 +1537,13 @@ int fn_803DE640(void *heap, unsigned int start, int end)
         unsigned char *p = node + 0x10;
         unsigned int sz = *(unsigned int *)(node + 4);
         unsigned int s = m & (unsigned int)(start + (unsigned int)p - 1);
-        if ((int)(s - (unsigned int)p) < 0)
-            goto next;
-        if (best <= sz)
-            goto next;
-        found = node;
-        best = sz;
-        len = s;
-        if (!mode && sz == start)
-            break;
-    next:
+        if ((int)(s - (unsigned int)p) >= 0 && best > sz) {
+            found = node;
+            best = sz;
+            len = s;
+            if (!mode && sz == start)
+                break;
+        }
         node = *(unsigned char **)(node + 0xc);
     }
     if (found == 0)
@@ -5641,6 +5638,8 @@ int fn_803F4C44(int n)
 
 extern unsigned char lbl_804CA2C8[];
 extern unsigned char lbl_804CA2F4[];
+extern const char *lbl_80557444[];
+extern const char *lbl_8055743C[];
 extern void fn_803FF5DC(void*, unsigned int, int, int);
 int fn_803F4DBC(unsigned int mode, int arg, int flags, void (*callback)(void*))
 {
@@ -9073,9 +9072,9 @@ void fn_804133BC(int id, int arg)
     if (self != 0) {
         if (self[0] == 3) {
             if (self[1] & 1)
-                fn_80411BF0(arg);
+                ((void (*)(int))fn_80411BF0)(arg);
             else
-                fn_80413784(arg);
+                ((void (*)(int))fn_80413784)(arg);
         } else if (lbl_80548920[0x4630] >= 2) {
             ((void (*)(int, char *, int))fn_803EAFC4)(0xa0001, lbl_804CE3E8, id);
         }
@@ -10153,8 +10152,7 @@ void* fn_8042743C(void* key)
     p = base + 0x124;
     for (i = 0; i < 10; i++) {
         if (fn_803CA3CC(p, key, 6) == 0) {
-            unsigned char* e = base + i * 0x60;
-            result = e + 0xe4;
+            result = base + i * 0x60 + 0xe4;
             break;
         }
         p += 0x60;
@@ -10163,8 +10161,7 @@ void* fn_8042743C(void* key)
         p = base + 0x4e4;
         for (i = 0; i < 6; i++) {
             if (fn_803CA3CC(p, key, 6) == 0) {
-                unsigned char* e = base + i * 0x60;
-                result = e + 0x4a4;
+                result = base + i * 0x60 + 0x4a4;
                 break;
             }
             p += 0x60;
@@ -11757,6 +11754,27 @@ void *fn_8043DB90(void)
 char* fn_803E5360(void)
 {
     return s_homeDir_8050FEC0;
+}
+
+extern void fn_803D0A64(unsigned short *, const unsigned short *, int);
+extern int fn_803D0AA8(const unsigned short *, const unsigned short *);
+extern unsigned short lbl_805572A0[];
+extern unsigned short lbl_805572A4[];
+void fn_803E536C(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3)
+{
+    memset(arg0, 0, 0xF0A0);
+    *(int *)((char *)arg0 + 4) = arg1;
+    *(int *)arg0 = 0x5749424E;
+    if (fn_803D0AA8(arg2, lbl_805572A0) == 0) {
+        fn_803D0A64((unsigned short *)((char *)arg0 + 0x20), lbl_805572A4, 0x20);
+    } else {
+        fn_803D0A64((unsigned short *)((char *)arg0 + 0x20), arg2, 0x20);
+    }
+    if (fn_803D0AA8(arg3, lbl_805572A0) == 0) {
+        fn_803D0A64((unsigned short *)((char *)arg0 + 0x60), lbl_805572A4, 0x20);
+    } else {
+        fn_803D0A64((unsigned short *)((char *)arg0 + 0x60), arg3, 0x20);
+    }
 }
 
 #pragma pop
