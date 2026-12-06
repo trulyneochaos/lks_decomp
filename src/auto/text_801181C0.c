@@ -90,10 +90,10 @@ void fn_80118258(char* p) {
 }
 
 int fn_801181C0(void* p);
-void fn_80118260(char* p) {
-    fn_801181C0(p - 0xc);
+#pragma dont_inline on
+int fn_80118260(char* p) {
+    return fn_801181C0(p - 0xc);
 }
-
 void fn_800E57BC(void* p);
 void fn_80118268(char* p) {
     fn_800E57BC(p - 0xc);
