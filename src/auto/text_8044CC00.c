@@ -1010,6 +1010,13 @@ int fn_80453804(void* p, unsigned long sig, unsigned short version, unsigned sho
     return *(unsigned short*)((char*)p + 0xe) >= count;
 }
 
+unsigned short fn_804538F0(const unsigned char *volatile *cursor)
+{
+    unsigned short value = *(const unsigned short *)*cursor;
+    *cursor += 2;
+    return value;
+}
+
 void fn_80453988(void** p) {
     *p = lbl_804D684C;
 }
