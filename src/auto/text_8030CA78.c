@@ -94,17 +94,17 @@ typedef float __vec2 __attribute__((vector_size(8)));
 typedef union { __vec2 v; float f[2]; } UVec2_8030CA78;
 typedef __vec2 PSCa78;
 typedef struct { __vec2 v; } UV2_8030CA78;
-#pragma ppc_ps on
 void fn_8030CA78(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
-    double vv = *(const double*)v;
-    double sc = *(const double*)&s;
-    double r = vv * sc;
-    double a = r + r;
-    *(volatile double*)&m->m[0][0] = a;
-    *(volatile double*)&m->m[1][0] = a;
+    m->m[0][0] = v->y * s;
+    m->m[0][1] = v->x * s;
+    m->m[0][2] = 0.0f;
+    m->m[1][0] = -v->x * s;
+    m->m[1][1] = v->y * s;
+    m->m[1][2] = 0.0f;
+    m->m[2][0] = 0.0f;
+    m->m[2][1] = 0.0f;
+    m->m[2][2] = s;
 }
-#pragma ppc_ps reset
-
 typedef float PS8_8030CA78 __attribute__((vector_size(8)));
 typedef struct { float x, y; } PSMtxScaleVec;
 typedef struct { float x, y; } PSMtxScalePair;
@@ -113,20 +113,18 @@ typedef float PSV2x __attribute__((vector_size(8)));
 #pragma push
 #pragma ppc_ps on
 typedef union { __vec2 v; float f[2]; } UVec2Local;
+#pragma ppc_ps on
+#pragma vector on
 void fn_8030CAAC(Mtx8030CA78* m, const Vec2_8030CA78* v, float sx, float sy, float sz) {
-    UVec2Local vv, s, a, b, z;
-    vv.v = *(const __vec2*)v;
-    s.f[0] = sx;
-    s.f[1] = sy;
-    a.v = vv.v * s.v;
-    b.v = vv.v * s.v;
-    *(volatile __vec2*)&m->m[0][0] = a.v;
-    *(volatile __vec2*)&m->m[1][0] = b.v;
-    z.v = *(volatile __vec2*)&lbl_8055E3F0;
-    *(volatile __vec2*)&m->m[2][0] = z.v;
+    __vec2 vv = *(const __vec2*)v;
+    __vec2 a = vv * *(const __vec2*)&sx;
+    __vec2 b = vv * *(const __vec2*)&sx;
+    *(volatile __vec2*)&m->m[0][0] = a;
+    *(volatile __vec2*)&m->m[1][0] = b;
+    *(volatile __vec2*)&m->m[2][0] = *(volatile __vec2*)&lbl_8055E3F0;
     m->m[2][2] = sz;
 }
-#pragma pop
+#pragma ppc_ps reset
 void fn_8030CA78c(Mtx8030CA78* m, const Vec2_8030CA78* v, float s) {
     m->m[0][0] = v->y * s;
     m->m[0][1] = v->x * s;
