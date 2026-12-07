@@ -13,3 +13,6 @@ void *fn_802D7A44(void)
     return lbl_8048628C;
 }
 
+extern int lbl_80557BC8;
+int fn_802D7A50(void) { lbl_80557BC8 = 0; return 1; }
+
