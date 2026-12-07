@@ -6151,12 +6151,12 @@ void fn_803C1804(void* p, float x, float y, float z)
 
 void fn_803C1820(char *o, float *a, float *b, float *c)
 {
-    float y = *(float *)(o + 0x38);
-    float x = *(float *)(o + 0x34);
-    float z = *(float *)(o + 0x3c);
-    *a = -x;
-    *b = -y;
-    *c = -z;
+  float x = *((float *) (0x34 + o));
+  float y = *((float *) (o + 0x38));
+  float z = *((float *) (o + 0x3c));
+  *a = -x;
+  *b = -y;
+  *c = -z;
 }
 
 extern int StmReady_80557DEC;
