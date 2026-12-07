@@ -49,6 +49,12 @@ void fn_802C5374(char *p, int n)
     *(unsigned int *)(p + 0x124) &= ~(1 << n);
 }
 
+#pragma optimize_for_size on
+int fn_802C538C(char *p, int n)
+{
+    return (*(unsigned int *)(p + 0x124) & (1U << n)) > 0U;
+}
+#pragma optimize_for_size reset
 void fn_802C53A8(char *p)
 {
     *(unsigned int *)(p + 0x3c) |= 0x400;
