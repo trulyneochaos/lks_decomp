@@ -793,6 +793,8 @@ extern "C" float fn_8044B170(void *self)
 #pragma fp_contract reset
 #pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma fp_contract off
 extern "C" float fn_8044B2B8(void *self)
 {
     class Dimensions {
@@ -813,7 +815,7 @@ extern "C" float fn_8044B2B8(void *self)
     Dimensions *object = (Dimensions *)fn_80448550(self);
     int height = object ? object->height() : 0;
     float scale = fn_8044944C(self);
-    return *(float *)((char *)self + 0x50) + (float)height * scale;
+    return *(float *)((char *)self + 0x50) + height * scale;
 }
 #pragma cplusplus reset
 int fn_8044B1FC(char* p) {
