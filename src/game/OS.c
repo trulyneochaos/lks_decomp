@@ -1084,15 +1084,22 @@ void* fn_80399FA8(unsigned long size, unsigned long align)
 
 unsigned int fn_8039A820(void)
 {
-    return (rdHID2() >> 24) & 0xF;
+    return (__mfhid2() >> 24) & 0xF;
 }
 
 extern void __OSSaveFPUContext(int a, int b, void *c);
+#pragma global_optimizer off
 void OSSaveFPUContext(int a, int b)
 {
-  __OSSaveFPUContext(a, b, (char *)a + (b & 0));
+    __OSSaveFPUContext(a, b, &((OSCtxFPU *)a)->gpr[0]);
 }
 
+unsigned int fn_8039AD70(void)
+{
+    return *(const unsigned int *)0x800000D4;
+}
+
+#pragma global_optimizer reset
 void* OSGetStackPointer(void) {
     return (void*)0;
 }
