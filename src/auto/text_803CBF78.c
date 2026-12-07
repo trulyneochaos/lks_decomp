@@ -72,12 +72,12 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     fmt_t format;
     signed long long_num;
     signed long long long_long_num;
-    double long_double_num;
+    long double long_double_num;
     char buff[515];
     char *buff_ptr;
     char *string_end;
     char fill_char = ' ';
-    char percent = '%';
+    volatile int pad[2];
 
     format_ptr = format_str;
     chars_written = 0;
@@ -288,7 +288,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
         case '%':
             buff_ptr = buff;
-            *buff_ptr = percent;
+            *buff_ptr = '%';
             num_chars = 1;
             break;
 
