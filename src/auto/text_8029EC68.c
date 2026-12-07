@@ -11,6 +11,12 @@ void fn_8029EC68(void* p) {
     fn_8029E190(p);
 }
 
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void fn_8029EC6C(void *p) { ((VCallObj_8029EC6C *)p)->v2(); }
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 #pragma dont_inline on
 void fn_8029EC7C(void* p) {
 }
