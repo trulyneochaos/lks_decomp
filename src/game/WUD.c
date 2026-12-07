@@ -4833,16 +4833,16 @@ extern int fn_80429394();
 #pragma dont_inline on
 int fn_803EDB98(unsigned char* a, int b, int c)
 {
-    unsigned char* p = lbl_80544848;
     unsigned char* q = lbl_80544848;
+    unsigned char* p = lbl_80544848;
     int r = 0;
     int i;
     for (i = 0; i < 5; i++) {
         if (p[8] == 1 && fn_803EB618(q, a) == 0) {
             if (lbl_80558390 >= 4) {
-                ((void (*)(int, char*, int))fn_803EAFAC)(0x503, lbl_804C9114, p[6]);
+                ((void (*)(int, char*, int))fn_803EAFAC)(0x503, lbl_804C9114, p[i * 9 + 6]);
             }
-            r = ((int (*)(int, int, int))fn_80429394)(p[6], b, c);
+            r = ((int (*)(int, int, int))fn_80429394)(p[i * 9 + 6], b, c);
             break;
         }
         p += 9;
@@ -6671,16 +6671,16 @@ void fn_803FCA7C(unsigned char *p)
 {
     unsigned char a[6];
     unsigned char b[3];
-    a[5] = p[0];
-    a[4] = p[1];
-    a[3] = p[2];
-    a[2] = p[3];
-    a[1] = p[4];
-    a[0] = p[5];
-    b[2] = p[6];
-    b[1] = p[7];
-    b[0] = p[8];
-    fn_803FABF4(a, b, p[9]);
+    b[2] = p[0];
+    b[1] = p[1];
+    b[0] = p[2];
+    a[5] = p[3];
+    a[4] = p[4];
+    a[3] = p[5];
+    a[2] = p[6];
+    a[1] = p[7];
+    a[0] = p[8];
+    fn_803FABF4(a, b, *(p + 9));
 }
 
 #pragma global_optimizer reset
@@ -6697,11 +6697,11 @@ extern void fn_80411510(unsigned int, unsigned short, int, unsigned short *);
 extern int fn_80411178(unsigned int, unsigned short, int, int, unsigned char *);
 int fn_803FCBD4(void)
 {
+    unsigned char pkt[0xfa];
+    unsigned char pargs[2];
     unsigned short a;
     unsigned short b;
     int len;
-    unsigned char pkt[0xfa];
-    unsigned char pargs[2];
     char res;
 
     len = 0;
@@ -9124,25 +9124,28 @@ void fn_8040E4B0(char *self, int a, int flag, int b, int c, int d)
 {
     unsigned char *packet = fn_803E85A8(2);
     unsigned char *frame;
+    unsigned char *p;
+    unsigned char low;
+    unsigned char high;
     if (packet != 0) {
         *(unsigned short *)(packet + 4) = 0xc;
+        frame = packet + 0x18;
         packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x81;
         packet[0x15] = 0x11;
         packet[0x16] = a;
         packet[0x17] = c;
-        frame = packet + 0x18;
-        if (flag != 0) {
+        if (flag != 0)
             frame[0] = 0;
-            frame++;
-        } else {
+        else
             frame[0] = lbl_80548508[0xb];
-            frame++;
-        }
-        frame[0] = 0;
-        frame[1] = b;
-        frame[2] = b >> 8;
-        frame[3] = 0;
-        frame[4] = d;
+        p = frame + 1;
+        low = b;
+        high = b >> 8;
+        p[0] = 0;
+        p[1] = low;
+        p[2] = high;
+        p[3] = 0;
+        p[4] = d;
         *(unsigned short *)(packet + 2) = 0xa;
         fn_8040E318((unsigned char *)self, 0, packet);
     }
@@ -9479,11 +9482,11 @@ int fn_80410F84(void)
             id = *(unsigned int *)(list + 8 + (n - 1) * 0x298) + 1;
         else
             id = 0x10000;
+        args[0] = id >> 24;
         *(unsigned int *)(list + 8 + n * 0x298) = id;
+        args[1] = id >> 16;
         n = *(unsigned short *)(list + 6) + 1;
         *(unsigned short *)(list + 6) = n;
-        args[0] = id >> 24;
-        args[1] = id >> 16;
         args[2] = id >> 8;
         args[3] = id;
         fn_80411178(0, 1, 4, 4, args);
