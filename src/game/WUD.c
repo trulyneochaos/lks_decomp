@@ -1903,7 +1903,7 @@ int fn_803DFCBC(const char* path, int flag, int* out, void (*callback)(int, void
 
     if (path == 0 || flag == 0 || __fsFd_80557268 < 0)
         goto invalid;
-    if ((unsigned int)flag & 0x1f)
+    if (flag & 0x1f)
         goto invalid;
     len = strnlen(path, 64);
     if (len == 64) {
@@ -5289,18 +5289,16 @@ extern char lbl_804C9A18[];
 void fn_803F13D0(void)
 {
     unsigned int i;
-    unsigned char *e;
     if (lbl_80558390 >= 5)
-        ((void (*)(const char *, int))fn_803EAF94)(lbl_804C9A18 + 0x1e4, 0x504);
+        ((void (*)(int, const char *))fn_803EAF94)(0x504, lbl_804C9A18 + 0x1e4);
     for (i = 0; i < 0x10; i++) {
-        e = lbl_80544A28 + i * 0x20;
         if (lbl_80558390 >= 5) {
-            ((void (*)(const char *, int, unsigned int, unsigned int, unsigned int))fn_803EAFDC)(lbl_804C9A18 + 0x220, 0x504, i, e[0x28], e[0x26]);
-            ((void (*)(const char *, int, unsigned int, unsigned int, unsigned int, unsigned int))fn_803EAFF4)(lbl_804C9A18 + 0x244, 0x504, *(unsigned short *)(e + 0x1e), e[0x2c], e[0x23], e[0x22]);
+            ((void (*)(int, const char *, unsigned int, unsigned int, unsigned int))fn_803EAFDC)(0x504, lbl_804C9A18 + 0x220, i, lbl_80544A28[i * 0x20 + 0x28], lbl_80544A28[i * 0x20 + 0x26]);
+            ((void (*)(int, const char *, unsigned int, unsigned int, unsigned int, unsigned int))fn_803EAFF4)(0x504, lbl_804C9A18 + 0x244, *(unsigned short *)(lbl_80544A28 + i * 0x20 + 0x1e), lbl_80544A28[i * 0x20 + 0x2c], lbl_80544A28[i * 0x20 + 0x23], lbl_80544A28[i * 0x20 + 0x22]);
         }
     }
     if (lbl_80558390 >= 5)
-        ((void (*)(const char *, int))fn_803EAF94)(lbl_804C9A18 + 0x280, 0x504);
+        ((void (*)(int, const char *))fn_803EAF94)(0x504, lbl_804C9A18 + 0x280);
 }
 
 #pragma optimize_for_size off
@@ -6841,6 +6839,32 @@ int fn_803FDF74(int a, unsigned short b, const unsigned char *c, unsigned char d
     fn_803FBEB8();
     return 1;
 }
+
+unsigned char fn_803FE034(unsigned char *k, int a, int b, int c, int d, int e) {
+    unsigned char *p = fn_803E85A8(2);
+    if (p == 0) return 0;
+    *(unsigned short *)(p + 2) = 0x10;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 5;
+    p[9] = 4;
+    p[10] = 0xd;
+    p[11] = k[5];
+    p[12] = k[4];
+    p[13] = k[3];
+    p[14] = k[2];
+    p[15] = k[1];
+    p[16] = k[0];
+    p[17] = a;
+    p[18] = a >> 8;
+    p[19] = b;
+    p[20] = c;
+    p[21] = d;
+    p[22] = d >> 8;
+    p[23] = e;
+    fn_803FBEB8();
+    return 1;
+}
+
 unsigned char fn_803FE114(unsigned short a, int b) {
     unsigned char *p = fn_803E85A8(2);
     if (p == 0) return 0;
@@ -9108,10 +9132,10 @@ void fn_8040E4B0(char *self, int a, int flag, int b, int c, int d)
         packet[0x17] = c;
         frame = packet + 0x18;
         if (flag != 0) {
-            *frame = 0;
+            frame[0] = 0;
             frame++;
         } else {
-            *frame = lbl_80548508[0xb];
+            frame[0] = lbl_80548508[0xb];
             frame++;
         }
         frame[0] = 0;
