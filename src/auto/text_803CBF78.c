@@ -73,7 +73,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     signed long long_num;
     signed long long long_long_num;
     double long_double_num;
-    char buff[519];
+    char buff[515];
     char *buff_ptr;
     char *string_end;
     char fill_char = ' ';
