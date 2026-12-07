@@ -25,9 +25,10 @@ void fn_801137F8(char *p, float *v)
 
 void fn_80113814(char *p, float *v)
 {
-    float c = v[2];
-    float b = v[1];
-    float a = v[0];
+    float c, b, a;
+    a = v[0];
+    b = v[1];
+    c = v[2];
     *(float *)(p + 0x4b4) = a;
     *(float *)(p + 0x4b8) = b;
     *(float *)(p + 0x4bc) = c;
@@ -53,27 +54,21 @@ void fn_8011384C(char *p, float *v)
 void fn_80113868(char *p, unsigned int *s, int idx)
 {
     unsigned int *d = (unsigned int *)(p + 0x4d8);
-    unsigned int a, b;
-    b = s[1]; a = s[0]; d[0] = a; d[1] = b;
-    b = s[3]; a = s[2]; d[2] = a; d[3] = b;
-    b = s[5]; a = s[4]; d[4] = a; d[5] = b;
-    b = s[7]; a = s[6]; d[6] = a; d[7] = b;
-    b = s[9]; a = s[8]; d[8] = a; d[9] = b;
-    b = s[11]; a = s[10]; d[10] = a; d[11] = b;
+    unsigned int b, a;
+    a = s[0]; b = s[1]; d[0] = a; d[1] = b;
+    a = s[2]; b = s[3]; d[2] = a; d[3] = b;
+    a = s[4]; b = s[5]; d[4] = a; d[5] = b;
+    a = s[6]; b = s[7]; d[6] = a; d[7] = b;
+    a = s[8]; b = s[9]; d[8] = a; d[9] = b;
+    a = s[10]; b = s[11]; d[10] = a; d[11] = b;
     *(int *)(p + 0x508) = idx;
 }
 
 extern void fn_803A67AC(void *);
-void fn_801138D0(char *p, P8 *dst, int idx)
+void fn_801138D0(char *p, P48 *dst, int idx)
 {
     if (idx == *(int *)(p + 0x508)) {
-        P8 *s = (P8 *)(p + 0x4d8);
-        dst[0] = s[0];
-        dst[1] = s[1];
-        dst[2] = s[2];
-        dst[3] = s[3];
-        dst[4] = s[4];
-        dst[5] = s[5];
+        *dst = *(P48 *)(p + 0x4d8);
     } else {
         fn_803A67AC(dst);
     }
