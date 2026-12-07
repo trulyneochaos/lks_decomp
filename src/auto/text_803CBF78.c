@@ -12,6 +12,7 @@ typedef struct {
     short pad2;
     int width;
     int prec;
+    int pad3;
 } fmt_t2;
 extern void *__va_arg(void *, int);
 extern char *strchr(const char *, int);
