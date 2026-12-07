@@ -22,9 +22,10 @@ void fn_802C5310(char *p, int v)
 
 void fn_802C5318(char *p, float *v)
 {
-    float c = v[2];
-    float b = v[1];
-    float a = v[0];
+    float c, b, a;
+    a = v[0];
+    b = v[1];
+    c = v[2];
     *(float *)(p + 0x64) = a;
     *(float *)(p + 0x68) = b;
     *(float *)(p + 0x6c) = c;
