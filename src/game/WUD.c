@@ -3368,10 +3368,9 @@ int fn_803E6DB4(void* dst, unsigned int len, unsigned int id)
     unsigned int table;
     unsigned short offset;
     int found;
-    void* d = dst;
 
     level = OSDisableInterrupts();
-    if (d != 0) {
+    if ((unsigned long)dst != 0) {
         buf = ConfBuf_805103A0;
         if (id < lbl_80558354 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
             (offset = (-id)[(unsigned short*)(buf + table)]) != 0) {
@@ -3380,7 +3379,7 @@ int fn_803E6DB4(void* dst, unsigned int len, unsigned int id)
             found = 0;
         }
         if (found != 0 && item.type != 0 && item.length == len) {
-            memcpy(d, item.data, len);
+            memcpy(dst, item.data, len);
             copied = 1;
         }
     }
@@ -6566,7 +6565,6 @@ unsigned char fn_803FB7EC(void)
 {
     unsigned char *g = lbl_80544C58;
     unsigned char r;
-    unsigned char *p;
     if (g[0x27c0] >= 4) {
         ((void (*)(int, void *))fn_803EAF94)(0xd0003, lbl_804CB29C);
     }
@@ -6586,7 +6584,6 @@ unsigned char fn_803FB7EC(void)
             }
         }
     }
-    *(int *)(lbl_80544C58 + 0x1938) = 0;
     return 0;
 }
 
@@ -12254,3 +12251,21 @@ void fn_803E536C(void *arg0, int arg1, const unsigned short *arg2, const unsigne
 }
 
 #pragma pop
+// --- auto/text_8042C858.c
+typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
+typedef struct {
+    unsigned short unk0;
+    unsigned short unk2;
+    unsigned int unk4;
+    unsigned int unk8;
+    unsigned int unkC;
+    unsigned int unk10;
+    unsigned int unk14;
+    unsigned int unk18;
+    float unk1C;
+    unsigned char unk20;
+    unsigned char unk21;
+    unsigned char unk22;
+} WUEntry_8042C858;
+extern void fn_803C1E38(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
+extern void fn_803C208C(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
