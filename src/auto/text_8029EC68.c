@@ -1,7 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8029EC6C(void* p);
+#pragma cplusplus on
+struct VCallObj_8029EC6C { virtual void v0(); virtual void v1(); virtual void v2() = 0; };
+#pragma cplusplus reset
 void fn_8029E190(void* p);
 void fn_8029D008(void* p);
 void fn_8029EC68(void* p) {
@@ -44,5 +46,17 @@ void fn_8029ECDC(void* p) {
 
 void fn_8029ECE4(void* p) {
     fn_8029D008((char*)p - 0xdc);
+}
+
+int fn_8029ECEC(char *p, short x) {
+    int i = ((int)*(unsigned short *)(p + 0x22) >> 4) * 4;
+    int r = ((int)*(short *)(p + 0x24) * (int)*(short *)(p + i) +
+             (int)*(short *)(p + 0x26) * (int)*(short *)(p + i + 2) +
+             (((short)(x << 12)) >> 1) * (short)(1 << (*(unsigned short *)(p + 0x22) & 0xf)) >> 10) + 1 >> 1;
+    if (r > 0x7fff) r = 0x7fff;
+    else if (r < -0x8000) r = -0x8000;
+    *(short *)(p + 0x26) = *(short *)(p + 0x24);
+    *(short *)(p + 0x24) = r;
+    return r;
 }
 
