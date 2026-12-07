@@ -6649,15 +6649,15 @@ void fn_803FCA7C(unsigned char *p)
 {
     unsigned char a[6];
     unsigned char b[3];
-    b[2] = p[0];
-    b[1] = p[1];
-    b[0] = p[2];
-    a[5] = p[3];
-    a[4] = p[4];
-    a[3] = p[5];
-    a[2] = p[6];
-    a[1] = p[7];
-    a[0] = p[8];
+    a[5] = p[0];
+    a[4] = p[1];
+    a[3] = p[2];
+    a[2] = p[3];
+    a[1] = p[4];
+    a[0] = p[5];
+    b[2] = p[6];
+    b[1] = p[7];
+    b[0] = p[8];
     fn_803FABF4(a, b, p[9]);
 }
 
@@ -9393,26 +9393,28 @@ unsigned char* fn_80410F44(unsigned char* p, unsigned int lo, unsigned int hi)
 int fn_80410F84(void)
 {
     unsigned char *b = lbl_80548920;
+    unsigned char *list = b + 0x121c;
     unsigned int id;
     unsigned char args[4];
     unsigned short n;
-    if (*(unsigned short *)(b + 0x1222) >= 0x14)
+    if (*(unsigned short *)(list + 6) >= 0x14)
         return 0;
-    memset(b + 0x1224 + *(unsigned short *)(b + 0x1222) * 0x298, 0, 0x298);
-    n = *(unsigned short *)(b + 0x1222);
+    memset(list + 8 + *(unsigned short *)(list + 6) * 0x298, 0, 0x298);
+    n = *(unsigned short *)(list + 6);
     if (n != 0)
-        id = *(unsigned int *)(b + 0x1224 + (n - 1) * 0x298) + 1;
+        id = *(unsigned int *)(list + 8 + (n - 1) * 0x298) + 1;
     else
         id = 0x10000;
-    *(unsigned int *)(b + 0x1224 + n * 0x298) = id;
-    *(unsigned short *)(b + 0x1222) = n + 1;
+    *(unsigned int *)(list + 8 + n * 0x298) = id;
+    n = *(unsigned short *)(list + 6) + 1;
+    *(unsigned short *)(list + 6) = n;
     args[0] = id >> 24;
     args[1] = id >> 16;
     args[2] = id >> 8;
     args[3] = id;
     fn_80411178(0, 1, 4, 4, args);
-    n = *(unsigned short *)(b + 0x1222);
-    return *(unsigned int *)(b + 0x1224 + (n - 1) * 0x298);
+    n = *(unsigned short *)(list + 6);
+    return *(unsigned int *)(list + 8 + (n - 1) * 0x298);
 }
 
 extern const char lbl_804CE004[];
@@ -11725,12 +11727,12 @@ void fn_804337F8(unsigned char *p)
 }
 
 extern void fn_80399C38(void);
-extern void fn_8043387C(void);
+extern void fn_8043387C(int, int);
 extern void fn_8041A920(void *, int, void (*)(void));
 void fn_8043384C(void)
 {
     void *context = ((void *(*)(void))fn_80399C38)();
-    fn_8041A920(context, 1, fn_8043387C);
+    fn_8041A920(context, 1, (void (*)(void))fn_8043387C);
 }
 
 extern void fn_8043398C(void);
