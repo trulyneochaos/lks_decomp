@@ -4604,7 +4604,7 @@ void fn_803ECF20(void)
     int r = fn_803F5F24(*(int*)(g + 4));
     *(int*)(g + 4) = r;
     if (r != 0) {
-        if (fn_803F22E4((unsigned char*)(r + 2)) != 0) {
+        if ((unsigned char)fn_803F22E4((unsigned char*)(r + 2)) != 0) {
             g[0x78] = 0;
         } else {
             g[0x78] = 1;
