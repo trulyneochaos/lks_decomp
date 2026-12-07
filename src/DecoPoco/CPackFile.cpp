@@ -121,7 +121,6 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
     self->PackPadding = 0;
     GetPackageType__9CPackFileFPc(self, FilePointer);
     return self;
-#define CPackFile_2 CPackFile
 }
 
 void CPackFile::SetPackPadding()
