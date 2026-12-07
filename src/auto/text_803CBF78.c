@@ -75,6 +75,11 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
+static inline unsigned char fmt_len(const fmt_t2 *f)
+{
+    return *(const volatile unsigned char *)&f->len;
+}
+
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
     int num_chars, chars_written, field_width;
