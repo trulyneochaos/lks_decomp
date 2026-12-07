@@ -14,8 +14,14 @@ struct Unk800733DC_Obj {
     Unk800733DC_Tbl* tbl;
 };
 
-struct Unk800733DC_Call {
-    virtual int vcall(int, Unk800733DC_Obj*) = 0;
+struct Unk800733DC_CallBase {
+    unsigned char type;
+    unsigned char pad[0x1f];
+};
+
+struct Unk800733DC_Call : Unk800733DC_CallBase {
+    virtual void reserved() = 0;
+    virtual int vcall(int, Unk800733DC_Obj* = 0) = 0;
 };
 
 extern "C" int fn_800733C4(void)
