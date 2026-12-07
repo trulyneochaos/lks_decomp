@@ -66,8 +66,7 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
-    int field_width;
-    int num_chars, chars_written;
+    int num_chars, chars_written, field_width;
     const char *format_ptr;
     const char *curr_format;
     fmt_t format;
