@@ -12,6 +12,8 @@ int fn_801372E4(void *a, void *b)
 
 int fn_801372F4(void *a, void *b) { return *(unsigned short *)((char *)b + 4) == 1; }
 
+int fn_80137308(void *a, void *b) { return *(unsigned short *)((char *)b + 4) == 2; }
+
 int fn_8013731C(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 3; }
 
 int fn_80137330(void* a, void* b) { return *(unsigned short*)((char*)b + 4) == 4; }
