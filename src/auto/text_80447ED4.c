@@ -817,6 +817,8 @@ extern "C" float fn_8044B2B8(void *self)
     float scale = fn_8044944C(self);
     return *(float *)((char *)self + 0x50) + height * scale;
 }
+#pragma fp_contract reset
+#pragma dont_inline reset
 #pragma cplusplus reset
 int fn_8044B1FC(char* p) {
     return *(int*)(p + 0x54);
