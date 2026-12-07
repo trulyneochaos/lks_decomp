@@ -49,3 +49,10 @@ void fn_802C53A8(char *p)
     *(unsigned int *)(p + 0x3c) |= 0x400;
 }
 
+void fn_802C53B8(char *p, float distance, int enable)
+{
+    *(float *)(p + 0x11c) = distance * distance;
+    if (enable)
+        *(unsigned int *)(p + 0x3c) |= 0x400;
+}
+
