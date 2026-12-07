@@ -8,3 +8,10 @@ struct EmbeddedDispatch {
     virtual void dispatch() = 0;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802E3688(char *p) {
+    EmbeddedDispatch *object = (EmbeddedDispatch *)(p + 0xc);
+    object->dispatch();
+}
+#pragma cplusplus reset
