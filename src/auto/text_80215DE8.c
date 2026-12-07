@@ -11,7 +11,7 @@ public:
 typedef void (CItem::*PMF)();
 
 struct PMFTable {
-    PMF m[7];
+    PMF m[5];
 };
 
 extern PMFTable lbl_80474EC0;
