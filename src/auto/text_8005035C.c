@@ -13,9 +13,8 @@ int fn_8005035C(float x, float a, float b)
         return 1;
     return 0;
 }
-#pragma global_optimizer reset
-void fn_80050384(float x)
+#pragma dont_inline reset
+int fn_80050384(float x)
 {
-    fn_8005035C(x, lbl_80558694, lbl_80558698);
+    return fn_8005035C(x, lbl_80558694, lbl_80558698);
 }
-
