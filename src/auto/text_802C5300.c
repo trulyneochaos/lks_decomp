@@ -43,3 +43,9 @@ void fn_802C535C(char *p, int n)
 {
     *(unsigned int *)(p + 0x124) |= 1 << n;
 }
+
+void fn_802C53A8(char *p)
+{
+    *(unsigned int *)(p + 0x3c) |= 0x400;
+}
+
