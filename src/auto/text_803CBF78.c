@@ -12,7 +12,6 @@ typedef struct {
     short pad2;
     int width;
     int prec;
-    int pad3;
 } fmt_t2;
 extern void *__va_arg(void *, int);
 extern char *strchr(const char *, int);
@@ -81,7 +80,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     int num_chars, chars_written, field_width;
     const char *format_ptr;
     const char *curr_format;
-    fmt_t format;
+    fmt_t2 format;
     signed long long_num;
     signed long long long_long_num;
     double long_double_num;
@@ -143,11 +142,11 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 long_num = (signed char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, format))) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, *(fmt_t *)&format))) {
                     goto conversion_error;
                 }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 520, format))) {
+                if (!(buff_ptr = long2str(long_num, buff + 520, *(fmt_t *)&format))) {
                     goto conversion_error;
                 }
             }
@@ -183,11 +182,11 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 long_num = (unsigned char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, format))) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, *(fmt_t *)&format))) {
                     goto conversion_error;
                 }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 520, format))) {
+                if (!(buff_ptr = long2str(long_num, buff + 520, *(fmt_t *)&format))) {
                     goto conversion_error;
                 }
             }
@@ -206,7 +205,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             else
                 long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = float2str(long_double_num, buff + 520, format))) {
+            if (!(buff_ptr = float2str(long_double_num, buff + 520, *(fmt_t *)&format))) {
                 goto conversion_error;
             }
 
@@ -220,7 +219,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             else
                 long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = double2hex(long_double_num, buff + 520, format))) {
+            if (!(buff_ptr = double2hex(long_double_num, buff + 520, *(fmt_t *)&format))) {
                 goto conversion_error;
             }
 
@@ -228,7 +227,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             break;
 
         case 's':
-            if (format.len == 7) {
+            if (format.len == 5) {
                 wchar_t *wcs_ptr = *(wchar_t **)__va_arg(arg, 1);
 
                 if (wcs_ptr == 0)
