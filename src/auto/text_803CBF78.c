@@ -130,16 +130,16 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 long_num = (signed char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, format))) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format))) {
                     goto conversion_error;
                 }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 520, format))) {
+                if (!(buff_ptr = long2str(long_num, buff + 512, format))) {
                     goto conversion_error;
                 }
             }
 
-            num_chars = buff + 520 - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 'o':
@@ -170,16 +170,16 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 long_num = (unsigned char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, format))) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format))) {
                     goto conversion_error;
                 }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 520, format))) {
+                if (!(buff_ptr = long2str(long_num, buff + 512, format))) {
                     goto conversion_error;
                 }
             }
 
-            num_chars = buff + 520 - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 'f':
@@ -193,11 +193,11 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             else
                 long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = float2str(long_double_num, buff + 520, format))) {
+            if (!(buff_ptr = float2str(long_double_num, buff + 512, format))) {
                 goto conversion_error;
             }
 
-            num_chars = buff + 520 - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 'a':
@@ -207,11 +207,11 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             else
                 long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = double2hex(long_double_num, buff + 520, format))) {
+            if (!(buff_ptr = double2hex(long_double_num, buff + 512, format))) {
                 goto conversion_error;
             }
 
-            num_chars = buff + 520 - 1 - buff_ptr;
+            num_chars = buff + 512 - 1 - buff_ptr;
             break;
 
         case 's':
