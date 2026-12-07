@@ -12,11 +12,14 @@ void fn_80280964(void* p) {
     fn_802852A0(p);
 }
 
+#pragma cplusplus on
+struct VCallObj_80280968 { virtual void v0(); virtual void v1(); virtual void v2() = 0; };
 #pragma dont_inline on
-void fn_80280968(void* p) {
-    (*(void (**)(void))((unsigned int)*(unsigned int**)p + 0x10))();
+extern "C" void fn_80280968(void* p) {
+    ((VCallObj_80280968 *)p)->v2();
 }
 #pragma dont_inline reset
+#pragma cplusplus reset
 
 #pragma dont_inline on
 void fn_80280978(void* p) {
