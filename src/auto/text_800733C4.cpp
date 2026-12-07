@@ -54,3 +54,15 @@ extern "C" int fn_800733DC(int a, Unk800733DC_Obj* obj)
     return 0;
 }
 
+extern "C" int fn_8007342C(int a, Unk800733DC_Obj* obj)
+{
+    Unk800733DC_Call* c = (Unk800733DC_Call *)obj;
+    if (obj->unk0 == 1) {
+        return c->vcall(a);
+    }
+    if (obj->unk0 == 2) {
+        return c->vcall(a);
+    }
+    return 0;
+}
+
