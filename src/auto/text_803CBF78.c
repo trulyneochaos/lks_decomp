@@ -2,6 +2,17 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned short wchar_t;
 extern char *parse_format_803CA7F4(char *, void *, void *);
+typedef struct {
+    unsigned char left;
+    unsigned char width_set;
+    unsigned char prec_set;
+    unsigned char alt;
+    unsigned char len;
+    unsigned char conv;
+    short pad2;
+    int width;
+    int prec;
+} fmt_t2;
 extern void *__va_arg(void *, int);
 extern char *strchr(const char *, int);
 extern int strlen(const char *);
@@ -72,11 +83,12 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
     fmt_t format;
     signed long long_num;
     signed long long long_long_num;
-    long double long_double_num;
+    double long_double_num;
     char buff[515];
     char *buff_ptr;
     char *string_end;
     char fill_char = ' ';
+    char percent = '%';
 
     format_ptr = format_str;
     chars_written = 0;
@@ -130,16 +142,16 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 long_num = (signed char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format))) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, format))) {
                     goto conversion_error;
                 }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 512, format))) {
+                if (!(buff_ptr = long2str(long_num, buff + 520, format))) {
                     goto conversion_error;
                 }
             }
 
-            num_chars = buff + 512 - 1 - buff_ptr;
+            num_chars = buff + 520 - 1 - buff_ptr;
             break;
 
         case 'o':
@@ -170,16 +182,16 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 long_num = (unsigned char)long_num;
 
             if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format))) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + 520, format))) {
                     goto conversion_error;
                 }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 512, format))) {
+                if (!(buff_ptr = long2str(long_num, buff + 520, format))) {
                     goto conversion_error;
                 }
             }
 
-            num_chars = buff + 512 - 1 - buff_ptr;
+            num_chars = buff + 520 - 1 - buff_ptr;
             break;
 
         case 'f':
@@ -193,11 +205,11 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             else
                 long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = float2str(long_double_num, buff + 512, format))) {
+            if (!(buff_ptr = float2str(long_double_num, buff + 520, format))) {
                 goto conversion_error;
             }
 
-            num_chars = buff + 512 - 1 - buff_ptr;
+            num_chars = buff + 520 - 1 - buff_ptr;
             break;
 
         case 'a':
@@ -207,11 +219,11 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             else
                 long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = double2hex(long_double_num, buff + 512, format))) {
+            if (!(buff_ptr = double2hex(long_double_num, buff + 520, format))) {
                 goto conversion_error;
             }
 
-            num_chars = buff + 512 - 1 - buff_ptr;
+            num_chars = buff + 520 - 1 - buff_ptr;
             break;
 
         case 's':
@@ -287,7 +299,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
 
         case '%':
             buff_ptr = buff;
-            *buff_ptr = '%';
+            *buff_ptr = percent;
             num_chars = 1;
             break;
 
