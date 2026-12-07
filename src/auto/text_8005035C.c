@@ -4,6 +4,7 @@
 extern const float lbl_80558694;
 extern const float lbl_80558698;
 #pragma global_optimizer off
+#pragma dont_inline on
 int fn_8005035C(float x, float a, float b)
 {
     if (x < a)
@@ -13,8 +14,8 @@ int fn_8005035C(float x, float a, float b)
     return 0;
 }
 #pragma global_optimizer reset
-int fn_80050384(float x)
+void fn_80050384(float x)
 {
-    return fn_8005035C(x, lbl_80558694, lbl_80558698);
+    fn_8005035C(x, lbl_80558694, lbl_80558698);
 }
 
