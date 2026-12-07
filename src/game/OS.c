@@ -2,6 +2,7 @@
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 // --- auto/text_80397E00.c
+typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
 #pragma push
 extern double __ppc_fp_zero;
 extern double __ppc_fp_one;
