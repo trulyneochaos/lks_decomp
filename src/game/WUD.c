@@ -4824,6 +4824,30 @@ void fn_803EDB2C(unsigned char* self) {
     }
 }
 
+extern unsigned char lbl_80544848[];
+extern char lbl_804C9114[];
+extern int fn_803EB618(unsigned char*, unsigned char*);
+extern int fn_80429394();
+int fn_803EDB98(unsigned char* a, int b, int c)
+{
+    unsigned char* p = lbl_80544848;
+    unsigned char* q = lbl_80544848;
+    int r = 0;
+    int i;
+    for (i = 0; i < 5; i++) {
+        if (p[8] == 1 && fn_803EB618(q, a) == 0) {
+            if (lbl_80558390 >= 4) {
+                ((void (*)(int, char*, int))fn_803EAFAC)(0x503, lbl_804C9114, p[6]);
+            }
+            r = ((int (*)(int, int, int))fn_80429394)(p[6], b, c);
+            break;
+        }
+        p += 9;
+        q += 9;
+    }
+    return r;
+}
+
 void fn_803EDFBC(unsigned char* self)
 {
     unsigned short s = *(unsigned short*)(self + 6);
@@ -6666,8 +6690,8 @@ void fn_803FCB88(void)
     *(unsigned short*)(lbl_80544730 + 0x80) = 1;
 }
 
-extern int fn_80410800(void *, int *);
-extern int fn_804104A0(void *, int *);
+extern unsigned short fn_80410800(unsigned short *, int *);
+extern unsigned short fn_804104A0(unsigned char *, int *);
 extern void fn_80411510(unsigned int, unsigned short, int, unsigned short *);
 extern int fn_80411178(unsigned int, unsigned short, int, int, unsigned char *);
 int fn_803FCBD4(void)
