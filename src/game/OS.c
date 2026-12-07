@@ -1088,9 +1088,9 @@ unsigned int fn_8039A820(void)
 }
 
 extern void __OSSaveFPUContext(int a, int b, void *c);
-void OSSaveFPUContext(int a, int b)
+void OSSaveFPUContext(OSCtxFPU *a, int b)
 {
-  __OSSaveFPUContext(a, b, (void *)a);
+  __OSSaveFPUContext((int)a, b, a);
 }
 
 void* OSGetStackPointer(void) {
@@ -2531,6 +2531,12 @@ void __OSDefaultResetCallback(void)
 
 void __OSDefaultPowerCallback(void)
 {
+}
+
+void PlayRecordCallback_803A403C(int, int);
+void fn_803A4030(void)
+{
+    PlayRecordCallback_803A403C(0, 0);
 }
 
 void __OSStartPlayRecord(void)
