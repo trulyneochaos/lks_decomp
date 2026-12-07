@@ -4,6 +4,7 @@
 #pragma cplusplus on
 struct VCallObj_8029EC6C { virtual void v0(); virtual void v1(); virtual void v2() = 0; };
 #pragma cplusplus reset
+void fn_8029EC6C(void* p);
 void fn_8029E190(void* p);
 void fn_8029D008(void* p);
 void fn_8029EC68(void* p) {
