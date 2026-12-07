@@ -36,9 +36,10 @@ void fn_80113814(char *p, float *v)
 
 void fn_80113830(char *p, float *v)
 {
-    float c = v[2];
-    float b = v[1];
-    float a = v[0];
+    float c, b, a;
+    a = v[0];
+    b = v[1];
+    c = v[2];
     *(float *)(p + 0x4c0) = a;
     *(float *)(p + 0x4c4) = b;
     *(float *)(p + 0x4c8) = c;
