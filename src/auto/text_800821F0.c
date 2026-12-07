@@ -1,11 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_800821F0(unsigned char* p)
+#pragma cplusplus on
+struct VT_800821F0;
+struct Obj_800821F0 { char pad[0xA04]; VT_800821F0 *vt; };
+struct VT_800821F0 { void *s[5]; void (*f)(Obj_800821F0 *); };
+#pragma cplusplus reset
+#pragma global_optimizer off
+void fn_800821F0(int *p)
 {
-    (*(void (**)(unsigned char*))(*(unsigned int*)(p + 0xA04) + 0x14))(p);
+    int *vt = *(int **)((char *)p + 0xA04);
+    ((void (*)(int *))vt[5])(p);
 }
-
 void fn_80082200(void)
 {
 }
