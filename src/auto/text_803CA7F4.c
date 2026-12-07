@@ -45,22 +45,21 @@ static void fmt_init(fmt_t *lf)
   lf->prec = 0;
 }
 
-char *parse_format_803CA7F4(char *p, void *arg, fmt_t *f)
+char *parse_format_803CA7F4(const char *p, void *arg, fmt_t *f)
 {
   char *q;
   fmt_t lf;
   int c;
   int found;
   int length_found;
-  q = p + 1;
   lf.left = 1;
   lf.width_set = 0;
-  lf.prec_set2 = 0;
   lf.prec_set = 0;
+  lf.prec_set2 = 0;
   lf.pad1 = 0;
-  lf.len = 0;
   lf.width = 0;
   lf.prec = 0;
+  q = (char *)(p + 1);
   if ((c = p[1]) == '%')
   {
     lf.len = c;
