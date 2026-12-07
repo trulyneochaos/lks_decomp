@@ -255,7 +255,7 @@ extern int lbl_80557EB4;
 void fn_803A8BAC(void);
 void fn_803AB1A4(void);
 void fn_803AF3C8(int, int, void (*)(void));
-void fn_803AF82C(int);
+int fn_803AF82C(int);
 void fn_803AF838(void (*)(void));
 void fn_803B01A4(void (*)(void));
 
