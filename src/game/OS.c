@@ -1086,6 +1086,12 @@ unsigned int fn_8039A820(void)
     return (rdHID2() >> 24) & 0xF;
 }
 
+extern void __OSSaveFPUContext(int a, int b, void *c);
+void OSSaveFPUContext(int a, int b)
+{
+  __OSSaveFPUContext(a, b, (void *)a);
+}
+
 void* OSGetStackPointer(void) {
     return (void*)0;
 }
@@ -2156,6 +2162,11 @@ void OSInitThreadQueue(unsigned int* p)
 {
     p[1] = 0;
     p[0] = 0;
+}
+
+int fn_803A1F1C(void)
+{
+    return *(int *)0x800000E4;
 }
 
 extern int Reschedule_80557DD0;
