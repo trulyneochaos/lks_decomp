@@ -1090,7 +1090,7 @@ unsigned int fn_8039A820(void)
 extern void __OSSaveFPUContext(int a, int b, void *c);
 void OSSaveFPUContext(int a, int b)
 {
-  __OSSaveFPUContext(a, b, (void *)(a + 0));
+  __OSSaveFPUContext(a, b, (char *)a + (b & 0));
 }
 
 void* OSGetStackPointer(void) {
@@ -6416,6 +6416,11 @@ extern float lbl_8055EF40;
 unsigned int fn_803C2284(unsigned int *p)
 {
     return *p & 3;
+}
+
+unsigned int fn_803C2290(unsigned int *p)
+{
+    return (*p >> 2) & 3;
 }
 
 void fn_803C22A8(int *self, int *a, int *b, float *c, float *d, float *e,
