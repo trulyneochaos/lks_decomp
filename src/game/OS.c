@@ -3965,6 +3965,12 @@ int fn_803ADEEC(void)
     return FatalFunc_80557F28 != 0;
 }
 
+int fn_803AF82C(int a)
+{
+    lbl_80557F48 = a;
+    return 1;
+}
+
 unsigned long fn_803B0188(void)
 {
     extern unsigned long lbl_804F6EE0[8];
