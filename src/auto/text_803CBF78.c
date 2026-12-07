@@ -19,16 +19,9 @@ extern int strlen(const char *);
 extern void *memchr(const void *, int, unsigned int);
 extern int wcstombs(char *, const wchar_t *, unsigned int);
 extern int raise(int, int, int);
-typedef struct __attribute__((aligned(8))) {
-    unsigned char left;
-    unsigned char width_set;
-    unsigned char prec_set;
-    unsigned char alt;
-    unsigned char len;
-    unsigned char conv;
-    short pad2;
-    int width;
-    int prec;
+typedef union {
+    fmt_t2 format;
+    double alignment;
 } fmt_t;
 
 typedef struct {
