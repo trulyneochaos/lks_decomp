@@ -3456,12 +3456,14 @@ int fn_803E7278(void* dst, unsigned int id)
     return copied;
 }
 #pragma optimize_for_size reset
+#pragma dont_inline on
 int fn_803E734C(int c, int x)
 {
     unsigned char buf[8];
     buf[0] = c;
     return fn_803E6FB8(buf, x, 0x60);
 }
+#pragma dont_inline reset
 
 extern char Control_80510200[];
 void fn_803A3084(void *p);
@@ -4828,6 +4830,7 @@ extern unsigned char lbl_80544848[];
 extern char lbl_804C9114[];
 extern int fn_803EB618(unsigned char*, unsigned char*);
 extern int fn_80429394();
+#pragma dont_inline on
 int fn_803EDB98(unsigned char* a, int b, int c)
 {
     unsigned char* p = lbl_80544848;
@@ -4847,7 +4850,7 @@ int fn_803EDB98(unsigned char* a, int b, int c)
     }
     return r;
 }
-
+#pragma dont_inline reset
 void fn_803EDFBC(unsigned char* self)
 {
     unsigned short s = *(unsigned short*)(self + 6);
@@ -6698,21 +6701,20 @@ int fn_803FCBD4(void)
 {
     unsigned short a;
     unsigned short b;
-    unsigned short cmd;
     int len;
     unsigned char pkt[0xfa];
     unsigned char pargs[2];
     char res;
 
     len = 0;
-    cmd = 0x1002;
+    a = 0x1002;
     if (fn_80410800(&b, &len) == 0) return 0;
     memset(pkt, 0, 0xfa);
     *(unsigned short*)pkt = 0x000f;
     *(unsigned short*)(pkt + 2) = 1;
     pkt[8] = 1;
     if (fn_804104A0(pkt, &len) == 0) return 0;
-    fn_80411510(len, 5, 1, &cmd);
+    fn_80411510(len, 5, 1, &a);
     pargs[0] = 0;
     pargs[1] = 1;
     fn_80411178(len, 0x8001, 1, 2, pargs);
