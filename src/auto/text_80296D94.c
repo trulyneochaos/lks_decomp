@@ -13,6 +13,12 @@ void fn_80296D98(void* p) {
     fn_80295C38(p);
 }
 
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void fn_80296D9C(void *p) { ((VCallObj_80296D9C *)p)->v2(); }
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 unsigned char fn_80296DAC(void* p) {
     return *((unsigned char*)p + 0x123);
 }
