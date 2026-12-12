@@ -29,8 +29,10 @@ int fn_801D0C00(unsigned int* p, int mode) {
     if (p[0] == 0) {
         pc = (char*)p[1];
     } else {
+        char* n0;
         t = lbl_80473058;
-        sprintf(buf, lbl_8049D6D8, t.name[p[0]]);
+        n0 = t.name[0];
+        sprintf(buf, lbl_8049D6D8, t.name[p[0]], n0);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
