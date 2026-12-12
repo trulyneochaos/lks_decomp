@@ -67,17 +67,21 @@ char *fn_8045422C(char *p, int a)
 
 #pragma cplusplus on
 extern "C" void __dl__FPv(void *);
-extern "C" char *fn_80454418(char *self, int flag) {
-    if (self != 0) {
-        *(char **)self = lbl_804D6860;
-        if (self[0x6d] != 0) {
-            ((V454418 *)self)->v2();
-        }
-        if (flag > 0) {
-            __dl__FPv(self);
-        }
+extern "C" char *fn_80454418(char *self, int flag)
+{
+  if (self != 0)
+  {
+    *((char **) self) = lbl_804D6860;
+    if ((self[0x6d] & 0xFFu) != 0)
+    {
+      ((V454418 *) self)->v2();
     }
-    return self;
+    if (flag > 0)
+    {
+      __dl__FPv(self);
+    }
+  }
+  return self;
 }
 #pragma cplusplus reset
 
@@ -104,6 +108,29 @@ int fn_804544E0(char *p, int x, unsigned int size)
         fn_80454080(p + 0x14, r);
     }
     return r;
+}
+
+int fn_80454568(char *p, int x, unsigned int size, int c, int d)
+{
+    unsigned int a = *(unsigned int *)(p + 0x14);
+    unsigned int b = *(unsigned int *)(p + 0x18);
+    int r;
+    int res;
+    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
+        size = (a - b + 0x1f) & ~0x1f;
+    }
+    *(int *)(p + 0xc) = c;
+    *(int *)(p + 0x10) = d;
+    p[0x6c] = 1;
+    r = fn_803A8488(p + 0x28, x, size, b, fn_804541D8, *(int *)(p + 0x68)) != 0;
+    if (r != 0) {
+        fn_80454080(p + 0x14, size);
+        res = r;
+    } else {
+        p[0x6c] = 0;
+        res = r;
+    }
+    return res;
 }
 
 int fn_8045465C(char *p, int x, unsigned int size)

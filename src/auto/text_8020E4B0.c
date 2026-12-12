@@ -19,17 +19,37 @@ int fn_8020E4F8(char *p) {
     return -1;
 }
 
-void fn_8020E514(unsigned short *p, char *o) {
-    char *arr = *(char **)(p + 2);
-    unsigned int n, i;
-    if (arr == 0) return;
-    n = *p;
-    for (i = 0; i < n; i++) {
-        if (*(unsigned int *)(arr + i * 0x20 + 0x1c) == *(unsigned short *)(o + 6)) {
-            if (i + 1 < n) *(short *)(o + 6) = *(int *)(arr + (i + 1) * 0x20 + 0x1c);
-            else *(short *)(o + 6) = *(int *)(arr + 0x1c);
-            return;
+void fn_8020E514(unsigned short *p, char *o)
+{
+  int new_var;
+  char *arr = *((char **) (p + 2));
+  unsigned short *new_var2;
+  unsigned int n;
+  unsigned int i;
+  if (arr == 0)
+  {
+    return;
+  }
+  new_var = 0x1c;
+  n = *p;
+  for (i = 0; i < n; i++)
+  {
+    if ((*((unsigned int *) ((arr + (i * 0x20)) + new_var))) == (*(new_var2 = (unsigned short *) (o + 6))))
+    {
+      if ((i + 1) < n)
+      {
+        *((short *) (o + 6)) = *((int *) ((arr + ((i + 1) * 0x20)) + new_var));
+      }
+      else
+      {
+        if ((arr && arr) && arr)
+        {
         }
+        *((short *) (o + 6)) = *((int *) (arr + new_var));
+      }
+      return;
     }
+  }
+
 }
 

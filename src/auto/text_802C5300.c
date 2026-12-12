@@ -22,9 +22,10 @@ void fn_802C5310(char *p, int v)
 
 void fn_802C5318(char *p, float *v)
 {
-    float c = v[2];
-    float b = v[1];
-    float a = v[0];
+    float c, b, a;
+    a = v[0];
+    b = v[1];
+    c = v[2];
     *(float *)(p + 0x64) = a;
     *(float *)(p + 0x68) = b;
     *(float *)(p + 0x6c) = c;
@@ -43,3 +44,27 @@ void fn_802C535C(char *p, int n)
 {
     *(unsigned int *)(p + 0x124) |= 1 << n;
 }
+
+void fn_802C5374(char *p, int n)
+{
+    *(unsigned int *)(p + 0x124) &= ~(1 << n);
+}
+
+#pragma optimize_for_size on
+int fn_802C538C(char *p, int n)
+{
+    return (*(unsigned int *)(p + 0x124) & (1U << n)) > 0U;
+}
+#pragma optimize_for_size reset
+void fn_802C53A8(char *p)
+{
+    *(unsigned int *)(p + 0x3c) |= 0x400;
+}
+
+void fn_802C53B8(char *p, float distance, int enable)
+{
+    *(float *)(p + 0x11c) = distance * distance;
+    if (enable)
+        *(unsigned int *)(p + 0x3c) |= 0x400;
+}
+

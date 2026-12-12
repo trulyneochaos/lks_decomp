@@ -43,26 +43,24 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     case 'd':
     case 'i':
         base = 10;
-
         if (num < 0) {
             if (num != 0x8000000000000000LL)
                 unsigned_num = -unsigned_num;
-
             minus = 1;
         }
         break;
     case 'o':
-        fmt.sign = only_minus;
         base = 8;
+        fmt.sign = (unsigned char)(base >> 32);
         break;
     case 'u':
-        fmt.sign = only_minus;
         base = 10;
+        fmt.sign = (unsigned char)(base >> 32);
         break;
     case 'x':
     case 'X':
-        fmt.sign = only_minus;
         base = 16;
+        fmt.sign = (unsigned char)(base >> 32);
         break;
     }
 
@@ -81,7 +79,8 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
     } while (unsigned_num != 0);
 
     if (base == 8 && fmt.width_set && *p != '0') {
-        *--p = (++digits, '0');
+        *--p = '0';
+        ++digits;
     }
 
     if (fmt.left == 2) {
@@ -117,3 +116,4 @@ char *longlong2str_803CB018(signed long long num, char *pBuf, fmt_t fmt)
 
     return p;
 }
+#pragma global_optimizer reset

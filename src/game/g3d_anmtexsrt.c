@@ -1,6 +1,15 @@
 // g3d_anmtexsrt.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 40 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+#pragma cplusplus on
+struct AnmTexSrtTypeProvider {
+    virtual void Reserved0();
+    virtual void Reserved1();
+    virtual void Reserved2();
+    virtual const char* GetType() const = 0;
+};
+#pragma cplusplus reset
+
 // --- auto/text_80305A68.c
 #pragma push
 

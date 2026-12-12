@@ -14,8 +14,14 @@ struct Unk800733DC_Obj {
     Unk800733DC_Tbl* tbl;
 };
 
-struct Unk800733DC_Call {
-    virtual int vcall(int, Unk800733DC_Obj*) = 0;
+struct Unk800733DC_CallBase {
+    unsigned char type;
+    unsigned char pad[0x1f];
+};
+
+struct Unk800733DC_Call : Unk800733DC_CallBase {
+    virtual void reserved() = 0;
+    virtual int vcall(int) = 0;
 };
 
 extern "C" int fn_800733C4(void)
@@ -38,14 +44,24 @@ extern "C" void dtor_800733D8(void)
 
 extern "C" int fn_800733DC(int a, Unk800733DC_Obj* obj)
 {
-    Unk800733DC_Call* c;
+    Unk800733DC_Call* c = (Unk800733DC_Call *)obj;
     if (obj->unk0 == 1) {
-        c = (Unk800733DC_Call *)((char *)obj + 0x20);
-        return c->vcall(a, obj);
+        return c->vcall(a);
     }
     if (obj->unk0 == 2) {
-        c = (Unk800733DC_Call *)((char *)obj + 0x20);
-        return c->vcall(a, obj);
+        return c->vcall(a);
+    }
+    return 0;
+}
+
+extern "C" int fn_8007342C(int a, Unk800733DC_Obj* obj)
+{
+    Unk800733DC_Call* c = (Unk800733DC_Call *)obj;
+    if (obj->unk0 == 1) {
+        return c->vcall(a);
+    }
+    if (obj->unk0 == 2) {
+        return c->vcall(a);
     }
     return 0;
 }

@@ -2,12 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned short wchar_t;
 extern char *parse_format_803CA7F4(char *, void *, void *);
-extern void *__va_arg(void *, int);
-extern char *strchr(const char *, int);
-extern int strlen(const char *);
-extern void *memchr(const void *, int, unsigned int);
-extern int wcstombs(char *, const wchar_t *, unsigned int);
-extern int raise(int, int, int);
 typedef struct {
     unsigned char left;
     unsigned char width_set;
@@ -18,6 +12,16 @@ typedef struct {
     short pad2;
     int width;
     int prec;
+} fmt_t2;
+extern void *__va_arg(void *, int);
+extern char *strchr(const char *, int);
+extern int strlen(const char *);
+extern void *memchr(const void *, int, unsigned int);
+extern int wcstombs(char *, const wchar_t *, unsigned int);
+extern int raise(int, int, int);
+typedef union {
+    fmt_t2 format;
+    double alignment;
 } fmt_t;
 
 typedef struct {
@@ -34,6 +38,16 @@ typedef struct {
 } fmt_x;
 
 extern char stringBase0_80494708[];
+enum {
+    normal_argument,
+    char_argument,
+    short_argument,
+    long_argument,
+    long_long_argument,
+    long_double_argument,
+    wchar_argument
+};
+
 extern char wstringBase0_80557228;
 #include <stddef.h>
 
@@ -53,47 +67,49 @@ extern char *double2hex_803CB2B8(double, char *, fmt_t);
 #define double2hex double2hex_803CB2B8
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-#pragma global_optimizer off
+
+static inline unsigned char fmt_len(const fmt_t2 *f)
+{
+    return *(const volatile unsigned char *)&f->len;
+}
+
 int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), void *WriteProcArg, const char *format_str, void *arg)
 {
     int num_chars, chars_written, field_width;
-    int literal_count;
     const char *format_ptr;
     const char *curr_format;
-    fmt_t format;
+    fmt_t2 format;
+    unsigned char options;
     signed long long_num;
     signed long long long_long_num;
+    double long_double_num;
     char buff[512];
-    char *buffer_end;
     char *buff_ptr;
     char *string_end;
-    char fill_char;
-    char percent;
-    char *str_base;
+    char fill_char = ' ';
+    char percent = '%';
 
     format_ptr = format_str;
     chars_written = 0;
-    fill_char = ' ';
-    percent = '%';
-    str_base = stringBase0_80494708;
-    buffer_end = buff + sizeof(buff) - 1;
 
     while (*format_ptr) {
         if (!(curr_format = strchr(format_ptr, '%'))) {
-            literal_count = strlen(format_ptr);
-            chars_written += literal_count;
+            num_chars = strlen(format_ptr);
+            chars_written += num_chars;
 
-            if (literal_count && !(*WriteProc)(WriteProcArg, format_ptr, literal_count))
+            if (num_chars && !(*WriteProc)(WriteProcArg, format_ptr, num_chars)) {
                 return -1;
+            }
 
             break;
         }
 
-        literal_count = curr_format - format_ptr;
-        chars_written += literal_count;
+        num_chars = curr_format - format_ptr;
+        chars_written += num_chars;
 
-        if (literal_count && !(*WriteProc)(WriteProcArg, format_ptr, literal_count))
+        if (num_chars && !(*WriteProc)(WriteProcArg, format_ptr, num_chars)) {
             return -1;
+        }
 
         format_ptr = curr_format;
         format_ptr = parse_format_803CA7F4((char *)format_ptr, arg, &format);
@@ -101,104 +117,110 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         switch (format.conv) {
         case 'd':
         case 'i':
-            if (format.len == 3)
-                long_num = *(int *)__va_arg(arg, 1);
-            else if (format.len == 4)
+            options = format.len;
+            if (options == 3)
+                long_num = *(long *)__va_arg(arg, 1);
+            else if (options == 4)
                 long_long_num = *(long long *)__va_arg(arg, 2);
-            else if (format.len == 6)
+            else if (options == 6)
                 long_long_num = *(long long *)__va_arg(arg, 2);
-            else if (format.len == 7)
-                long_num = *(int *)__va_arg(arg, 1);
-            else if (format.len == 8)
-                long_num = *(int *)__va_arg(arg, 1);
+            else if (options == 7)
+                long_num = *(size_t *)__va_arg(arg, 1);
+            else if (options == 8)
+                long_num = *(const volatile signed int *)__va_arg(arg, 1);
             else
                 long_num = *(int *)__va_arg(arg, 1);
 
-            if (format.len == 2)
+            options = fmt_len(&format);
+            if (options == 2)
                 long_num = (short)long_num;
 
-            if (format.len == 1)
+            if (options == 1)
                 long_num = (signed char)long_num;
 
-            if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format)))
+            if (options == 4 || options == 6) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + sizeof(buff), *(fmt_t *)&format))) {
                     goto conversion_error;
+                }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 512, format)))
+                if (!(buff_ptr = long2str(long_num, buff + sizeof(buff), *(fmt_t *)&format))) {
                     goto conversion_error;
+                }
             }
 
-            num_chars = buffer_end - buff_ptr;
+            num_chars = buff + sizeof(buff) - 1 - buff_ptr;
             break;
 
         case 'o':
         case 'u':
         case 'x':
         case 'X':
-            if (format.len == 3)
-                long_num = *(int *)__va_arg(arg, 1);
-            else if (format.len == 4)
+            options = format.len;
+            if (options == 3)
+                long_num = *(long *)__va_arg(arg, 1);
+            else if (options == 4)
                 long_long_num = *(long long *)__va_arg(arg, 2);
-            else if (format.len == 6)
+            else if (options == 6)
                 long_long_num = *(long long *)__va_arg(arg, 2);
-            else if (format.len == 7)
-                long_num = *(int *)__va_arg(arg, 1);
-            else if (format.len == 8)
-                long_num = *(int *)__va_arg(arg, 1);
+            else if (options == 7)
+                long_num = *(size_t *)__va_arg(arg, 1);
+            else if (options == 8)
+                long_num = *(const volatile signed int *)__va_arg(arg, 1);
             else
                 long_num = *(int *)__va_arg(arg, 1);
 
-            if (format.len == 2)
+            options = fmt_len(&format);
+            if (options == 2)
                 long_num = (unsigned short)long_num;
 
-            if (format.len == 1)
+            if (options == 1)
                 long_num = (unsigned char)long_num;
 
-            if (format.len == 4 || format.len == 6) {
-                if (!(buff_ptr = longlong2str(long_long_num, buff + 512, format)))
+            if (options == 4 || options == 6) {
+                if (!(buff_ptr = longlong2str(long_long_num, buff + sizeof(buff), *(fmt_t *)&format))) {
                     goto conversion_error;
+                }
             } else {
-                if (!(buff_ptr = long2str(long_num, buff + 512, format)))
+                if (!(buff_ptr = long2str(long_num, buff + sizeof(buff), *(fmt_t *)&format))) {
                     goto conversion_error;
+                }
             }
 
-            num_chars = buffer_end - buff_ptr;
+            num_chars = buff + sizeof(buff) - 1 - buff_ptr;
             break;
 
-        case 'e':
         case 'f':
         case 'F':
+        case 'e':
         case 'E':
         case 'g':
-        case 'G': {
-            double value;
+        case 'G':
             if (format.len == 9)
-                value = *(long double *)__va_arg(arg, 3);
+                long_double_num = *(long double *)__va_arg(arg, 3);
             else
-                value = *(double *)__va_arg(arg, 3);
+                long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = float2str(value, buff + 512, format)))
+            if (!(buff_ptr = float2str(long_double_num, buff + sizeof(buff), *(fmt_t *)&format))) {
                 goto conversion_error;
+            }
 
-            num_chars = buffer_end - buff_ptr;
+            num_chars = buff + sizeof(buff) - 1 - buff_ptr;
             break;
 
-        }
         case 'a':
-        case 'A': {
-            double value;
+        case 'A':
             if (format.len == 9)
-                value = *(long double *)__va_arg(arg, 3);
+                long_double_num = *(long double *)__va_arg(arg, 3);
             else
-                value = *(double *)__va_arg(arg, 3);
+                long_double_num = *(double *)__va_arg(arg, 3);
 
-            if (!(buff_ptr = double2hex(value, buff + 512, format)))
+            if (!(buff_ptr = double2hex(long_double_num, buff + sizeof(buff), *(fmt_t *)&format))) {
                 goto conversion_error;
+            }
 
-            num_chars = buffer_end - buff_ptr;
+            num_chars = buff + sizeof(buff) - 1 - buff_ptr;
             break;
 
-        }
         case 's':
             if (format.len == 5) {
                 wchar_t *wcs_ptr = *(wchar_t **)__va_arg(arg, 1);
@@ -206,7 +228,7 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
                 if (wcs_ptr == 0)
                     wcs_ptr = (wchar_t *)&wstringBase0_80557228;
 
-                if ((num_chars = wcstombs(buff, wcs_ptr, sizeof(buff))) < 0)
+                if ((num_chars = wcstombs(buff, wcs_ptr, 512)) < 0)
                     goto conversion_error;
 
                 buff_ptr = &buff[0];
@@ -215,18 +237,20 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             }
 
             if (buff_ptr == 0)
-                buff_ptr = str_base + 0x2a;
+                buff_ptr = stringBase0_80494708 + 0x2a;
 
             if (format.alt) {
                 num_chars = (unsigned char)*buff_ptr++;
 
-                if (format.prec_set && num_chars > format.prec)
+                if (format.prec_set && num_chars > format.prec) {
                     num_chars = format.prec;
+                }
             } else if (format.prec_set) {
                 num_chars = format.prec;
 
-                if ((string_end = (char *)memchr((unsigned char *)buff_ptr, 0, num_chars)) != 0)
+                if ((string_end = (char *)memchr((unsigned char *)buff_ptr, 0, num_chars)) != 0) {
                     num_chars = string_end - buff_ptr;
+                }
             } else {
                 num_chars = strlen(buff_ptr);
             }
@@ -246,16 +270,16 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             case 3:
                 *(signed long *)buff_ptr = chars_written;
                 break;
-            case 7:
-                *(signed long *)buff_ptr = chars_written;
-                break;
-            case 8:
-                *(signed long *)buff_ptr = chars_written;
-                break;
-            case 4:
+            case 6:
                 *(signed long long *)buff_ptr = chars_written;
                 break;
-            case 6:
+            case 7:
+                *(size_t *)buff_ptr = chars_written;
+                break;
+            case 8:
+                *(signed int *)buff_ptr = chars_written;
+                break;
+            case 4:
                 *(signed long long *)buff_ptr = chars_written;
                 break;
             }
@@ -280,8 +304,9 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
             num_chars = strlen(curr_format);
             chars_written += num_chars;
 
-            if (num_chars && !(*WriteProc)(WriteProcArg, curr_format, num_chars))
+            if (num_chars && !(*WriteProc)(WriteProcArg, curr_format, num_chars)) {
                 return -1;
+            }
 
             return chars_written;
         }
@@ -289,33 +314,38 @@ int __pformatter_803CBF78(int (*WriteProc)(void *, const char *, unsigned int), 
         field_width = num_chars;
 
         if (format.left != 0) {
-            char pad = (format.left == 2) ? '0' : ' ';
-            fill_char = pad;
+            fill_char = (format.left == 2) ? '0' : ' ';
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) &&
-                (pad == '0')) {
-                if ((*WriteProc)(WriteProcArg, buff_ptr, 1) == 0)
+                (fill_char == '0')) {
+                if ((*WriteProc)(WriteProcArg, buff_ptr, 1) == 0) {
                     return -1;
+                }
 
                 ++buff_ptr;
                 num_chars--;
             }
 
             while (field_width < format.width) {
-                if ((*WriteProc)(WriteProcArg, &fill_char, 1) == 0)
+                if ((*WriteProc)(WriteProcArg, &fill_char, 1) == 0) {
                     return -1;
+                }
 
                 ++field_width;
             }
         }
 
-        if (num_chars && !(*WriteProc)(WriteProcArg, buff_ptr, num_chars))
+        if (num_chars && !(*WriteProc)(WriteProcArg, buff_ptr, num_chars)) {
             return -1;
+        }
 
         if (format.left == 0) {
             while (field_width < format.width) {
-                if ((*WriteProc)(WriteProcArg, &fill_char, 1) == 0)
+                char blank = ' ';
+
+                if ((*WriteProc)(WriteProcArg, &blank, 1) == 0) {
                     return -1;
+                }
 
                 ++field_width;
             }

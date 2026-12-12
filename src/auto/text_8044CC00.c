@@ -930,6 +930,18 @@ void* fn_80453630(void* self, void* base)
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa));
 }
 
+void* fn_8045364C(void* self, int index)
+{
+    int i = 0;
+    void* obj = 0;
+    while ((obj = fn_80453610(self, obj)) != 0) {
+        if (index == i)
+            return obj;
+        i++;
+    }
+    return 0;
+}
+
 extern void __dl__FPv(void *p);
 void *fn_80453698(void *self, int flag)
 {
@@ -986,6 +998,18 @@ void fn_80453764(void *self)
     }
 }
 
+LinkNode *fn_804537A8(int *count, LinkNode **it, LinkNode *node)
+{
+    LinkNode *next = *it;
+    LinkNode *prev = next->prev;
+    node->next = next;
+    node->prev = prev;
+    next->prev = node;
+    prev->next = node;
+    (*count)++;
+    return node;
+}
+
 int *fn_804537D4(int *count, int *node) {
     int *prev = (int *)node[0];
     int *next = (int *)node[1];
@@ -1008,6 +1032,20 @@ int fn_80453804(void* p, unsigned long sig, unsigned short version, unsigned sho
     if (*(unsigned long*)((char*)p + 0x8) < count * 8 + 0x10)
         return 0;
     return *(unsigned short*)((char*)p + 0xe) >= count;
+}
+
+unsigned short fn_804538F0(const unsigned char *volatile *cursor)
+{
+    unsigned short value = *(const unsigned short *)*cursor;
+    *cursor += 2;
+    return value;
+}
+
+unsigned char fn_8045390C(const unsigned char *volatile *cursor)
+{
+    unsigned char value = **cursor;
+    *cursor += 1;
+    return value;
 }
 
 void fn_80453988(void** p) {

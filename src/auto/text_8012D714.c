@@ -13,17 +13,19 @@ typedef struct V3 { float x, y, z; } V3;
 
 void fn_8012D714(char *p, float *v, float w)
 {
-    float z;
-    float y;
-    float x;
-    x = v[0];
-    y = v[1];
-    z = v[2];
-    *(unsigned char *)(p + 0x30) = 1;
-    *(float *)(p + 0x34) = x;
-    *(float *)(p + 0x38) = y;
-    *(float *)(p + 0x3c) = z;
-    *(float *)(p + 0x40) = w;
+  float z;
+  float y;
+  float *new_var;
+  float x;
+  x = v[0];
+  y = v[1];
+  z = v[2];
+  *((unsigned char *) (p + 0x30)) = 1;
+  *((float *) (p + 0x34)) = x;
+  *((float *) (p + 0x38)) = y;
+  *((float *) (p + 0x3c)) = z;
+  new_var = &w;
+  *((float *) (p + 0x40)) = *new_var;
 }
 
 void fn_8012D73C(char *p, float *v)
@@ -31,12 +33,13 @@ void fn_8012D73C(char *p, float *v)
     float z;
     float y;
     float x;
+    float *d = (float *)(p + 0x34);
     x = v[0];
     y = v[1];
     z = v[2];
-    *(float *)(p + 0x34) = x;
-    *(float *)(p + 0x38) = y;
-    *(float *)(p + 0x3c) = z;
+    d[0] = x;
+    d[1] = y;
+    d[2] = z;
 }
 
 int *fn_8012D758(Unk801050C8 *self)

@@ -2,6 +2,7 @@
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 // --- auto/text_80397E00.c
+typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
 #pragma push
 extern double __ppc_fp_zero;
 extern double __ppc_fp_one;
@@ -254,7 +255,7 @@ extern int lbl_80557EB4;
 void fn_803A8BAC(void);
 void fn_803AB1A4(void);
 void fn_803AF3C8(int, int, void (*)(void));
-void fn_803AF82C(int);
+int fn_803AF82C(int);
 void fn_803AF838(void (*)(void));
 void fn_803B01A4(void (*)(void));
 
@@ -717,7 +718,7 @@ extern void __mtspr(int, unsigned int);
 
 void PPCMthid2(register unsigned int value)
 {
-    wrL2CR(value);
+    __mtspr(920, value);
 }
 void PPCMtwpar(register unsigned int value)
 {
@@ -1081,11 +1082,21 @@ void* fn_80399FA8(unsigned long size, unsigned long align)
     return ptr;
 }
 
-unsigned int fn_8039A820(void)
+unsigned int fn_8039A820(void) { return (__mfhid2() >> 24) & 15u; }
+
+extern void __OSSaveFPUContext(int a, int b, void *c);
+#pragma global_optimizer off
+void OSSaveFPUContext(int a, int b)
 {
-    return (rdHID2() >> 24) & 0xF;
+    __OSSaveFPUContext(a, b, &((OSCtxFPU *)a)->gpr[0]);
 }
 
+unsigned int fn_8039AD70(void)
+{
+    return *(const unsigned int *)0x800000D4;
+}
+
+#pragma global_optimizer reset
 void* OSGetStackPointer(void) {
     return (void*)0;
 }
@@ -2158,6 +2169,11 @@ void OSInitThreadQueue(unsigned int* p)
     p[0] = 0;
 }
 
+int fn_803A1F1C(void)
+{
+    return *(int *)0x800000E4;
+}
+
 extern int Reschedule_80557DD0;
 int OSDisableScheduler(void)
 {
@@ -2519,6 +2535,12 @@ void __OSDefaultResetCallback(void)
 
 void __OSDefaultPowerCallback(void)
 {
+}
+
+void PlayRecordCallback_803A403C(int, int);
+void fn_803A4030(void)
+{
+    PlayRecordCallback_803A403C(0, 0);
 }
 
 void __OSStartPlayRecord(void)
@@ -2953,9 +2975,12 @@ void fn_803A75E4(Vec3 *v, Vec3 *out)
     *out = t;
 }
 
+extern float lbl_8055EF78;
+extern float lbl_8055EF7C;
+#pragma paired on
 float fn_803A7628(const float* v)
 {
-    float half = 0.5f;
+    float half = lbl_8055EF78;
     float sq = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
     float r;
 
@@ -2963,10 +2988,10 @@ float fn_803A7628(const float* v)
         return sq;
     }
     r = __frsqrte(sq);
-    r = (3.0f - r*r*sq) * (r*half);
+    r = (lbl_8055EF7C - (r*r)*sq) * (r*half);
     return sq * r;
 }
-
+#pragma paired reset
 float fn_803A766C(const float* a, const float* b)
 {
     return a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
@@ -3947,6 +3972,12 @@ int fn_803ADEEC(void)
     return FatalFunc_80557F28 != 0;
 }
 
+int fn_803AF82C(int a)
+{
+    lbl_80557F48 = a;
+    return 1;
+}
+
 unsigned long fn_803B0188(void)
 {
     extern unsigned long lbl_804F6EE0[8];
@@ -4314,6 +4345,16 @@ void fn_803B581C(void)
 }
 
 void fn_803B58C8(void)
+{
+    int i;
+    *(volatile int*)&lbl_80558080 = 0;
+    for (i = 0; i < 32; i++) {
+        lbl_804F7210[i] = 0;
+        lbl_804F7190[i] = 0;
+    }
+}
+
+void fn_803B5978(void)
 {
     int i;
     *(volatile int*)&lbl_80558080 = 0;
@@ -4891,43 +4932,46 @@ void fn_803B88A0(char *o, unsigned int v)
 
 void fn_803B8910(char *param_1, unsigned int *param_2)
 {
-    unsigned short uVar1;
-    unsigned int level;
-
-    level = OSDisableInterrupts();
-    *(unsigned int *)(param_1 + 0x96) = param_2[0];
-    *(unsigned int *)(param_1 + 0x9a) = param_2[1];
-    *(unsigned int *)(param_1 + 0x9e) = param_2[2];
-    *(unsigned int *)(param_1 + 0xa2) = param_2[3];
-    uVar1 = *(unsigned short *)((char *)param_2 + 2);
-    switch (uVar1) {
+  unsigned short uVar1;
+  unsigned int level;
+  level = OSDisableInterrupts();
+  *((unsigned int *) (param_1 + 0x96)) = param_2[0];
+  *((unsigned int *) (param_1 + 0x9a)) = param_2[1];
+  *((unsigned int *) (param_1 + 0x9e)) = param_2[2];
+  *((unsigned int *) (param_1 + 0xa2)) = param_2[3];
+  uVar1 = *((unsigned short *) (((char *) param_2) + 2));
+  switch (uVar1)
+  {
     case 10:
-        *(unsigned int *)(param_1 + 0xa6) = 0;
-        *(unsigned int *)(param_1 + 0xaa) = 0;
-        *(unsigned int *)(param_1 + 0xae) = 0;
-        *(unsigned int *)(param_1 + 0xb2) = 0;
-        *(unsigned int *)(param_1 + 0xb6) = 0;
-        *(unsigned int *)(param_1 + 0xba) = 0;
-        *(unsigned int *)(param_1 + 0xbe) = 0;
-        *(unsigned int *)(param_1 + 0xc2) = 0;
-        *(unsigned int *)(param_1 + 0xc6) = 0x8000000;
-        *(unsigned int *)(param_1 + 0xca) = 0;
-        break;
+      *((unsigned int *) (param_1 + 0xa6)) = 0;
+      *((unsigned int *) (param_1 + 0xaa)) = 0;
+      *((unsigned int *) (param_1 + 0xae)) = 0;
+      *((unsigned int *) (param_1 + 0xb2)) = 0;
+      *((unsigned int *) (param_1 + 0xb6)) = 0;
+      *((unsigned int *) (param_1 + 0xba)) = 0;
+      *((unsigned int *) (param_1 + 0xbe)) = 0;
+      *((unsigned int *) (param_1 + 0xc2)) = 0;
+      *((unsigned int *) (param_1 + 0xc6)) = 0x8000000;
+      *((unsigned int *) (param_1 + 0xca)) = 0;
+      break;
+
     case 0x19:
-        *(unsigned int *)(param_1 + 0xa6) = 0;
-        *(unsigned int *)(param_1 + 0xaa) = 0;
-        *(unsigned int *)(param_1 + 0xae) = 0;
-        *(unsigned int *)(param_1 + 0xb2) = 0;
-        *(unsigned int *)(param_1 + 0xb6) = 0;
-        *(unsigned int *)(param_1 + 0xba) = 0;
-        *(unsigned int *)(param_1 + 0xbe) = 0;
-        *(unsigned int *)(param_1 + 0xc2) = 0;
-        *(unsigned int *)(param_1 + 0xc6) = 0x1000000;
-        *(unsigned int *)(param_1 + 0xca) = 0;
-        break;
-    }
-    *(unsigned int *)(param_1 + 0x1c) = (*(unsigned int *)(param_1 + 0x1c) & 0xFFFF87FF) | 0x8400;
-    OSRestoreInterrupts(level);
+      *((unsigned int *) (param_1 + 0xa6)) = 0;
+      *((unsigned int *) (param_1 + 0xaa)) = 0;
+      *((unsigned int *) (param_1 + 0xae)) = 0;
+      *((unsigned int *) (param_1 + 0xb2)) = 0;
+      *((unsigned int *) (param_1 + 0xb6)) = 0;
+      *((unsigned int *) (param_1 + 0xba)) = 0;
+      *((unsigned int *) (param_1 + 0xc6)) = 0x1000000;
+      *((unsigned int *) (param_1 + 0xbe)) = 0;
+      *((unsigned int *) (param_1 + 0xc2)) = 0;
+      *((unsigned int *) (param_1 + 0xca)) = 0;
+      break;
+
+  }
+
+  *((unsigned int *) (param_1 + 0x1c)) = ((*((unsigned int *) (param_1 + 0x1c))) & 0xFFFF87FF) | 0x8400;
+  OSRestoreInterrupts(level);
 }
 
 void fn_803B8A08(unsigned int n, short *b, short *a)
@@ -6141,12 +6185,12 @@ void fn_803C1804(void* p, float x, float y, float z)
 
 void fn_803C1820(char *o, float *a, float *b, float *c)
 {
-    float y = *(float *)(o + 0x38);
-    float x = *(float *)(o + 0x34);
-    float z = *(float *)(o + 0x3c);
-    *a = -x;
-    *b = -y;
-    *c = -z;
+  float x = *((float *) (0x34 + o));
+  float y = *((float *) (o + 0x38));
+  float z = *((float *) (o + 0x3c));
+  *a = -x;
+  *b = -y;
+  *c = -z;
 }
 
 extern int StmReady_80557DEC;
@@ -6359,6 +6403,11 @@ void fn_803C21E4(unsigned int* p, int* a, short* b, short* c, unsigned int* d, u
     *g = bv & 1;
 }
 
+unsigned int fn_803C2248(unsigned int *p)
+{
+    return (p[3] & 0xFFFFFF) << 5;
+}
+
 unsigned short fn_803C2254(unsigned int *p)
 {
     return (p[2] & 0x3ff) + 1;
@@ -6377,6 +6426,11 @@ extern float lbl_8055EF40;
 unsigned int fn_803C2284(unsigned int *p)
 {
     return *p & 3;
+}
+
+unsigned int fn_803C2290(unsigned int *p)
+{
+    return (*p >> 2) & 3;
 }
 
 void fn_803C22A8(int *self, int *a, int *b, float *c, float *d, float *e,
