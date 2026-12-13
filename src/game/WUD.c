@@ -516,7 +516,7 @@ typedef struct DBCommTable {
     void (*unk_0x8)(void);
     int (*unk_0xC)(struct DBCommTable *table);
     int (*unk_0x10)(void *arg0, int arg1);
-    void (*unk_0x14)(void);
+    int (*unk_0x14)(void);
     void (*unk_0x18)(struct DBCommTable *table);
     void (*unk_0x20)(void);
     void (*unk_0x24)(void);
@@ -1602,27 +1602,23 @@ int fn_803DAF4C(int bufferId)
 
 void TRKPostInterruptEvent(void)
 {
-    TRKEvent event;
+    int type;
 
     if (*(int *)(gTRKState + 0x9c) != 0) {
-        unsigned int exceptionID;
-        int eventType;
-
         *(int *)(gTRKState + 0x9c) = 0;
-        exceptionID = *(unsigned int *)(gTRKCPUState + 0x2f8) & 0xffff;
-        if (exceptionID == 0xd00)
-            eventType = 3;
-        else if (exceptionID == 0x700)
-            eventType = 3;
-        else
-            eventType = 4;
-        event.id = *(unsigned int *)(gTRKCPUState + 0x80);
-        fn_803D7EF0(&event, eventType);
     } else {
-        event.id = *(unsigned int *)(gTRKCPUState + 0x80);
-        fn_803D7EF0(&event, 5);
+        *(int *)(gTRKState + 0x9c) = 0;
+        switch (*(unsigned int *)(gTRKCPUState + 0x2f8) & 0xffff) {
+        case 0xd00:
+        case 0x700:
+            type = 3;
+            break;
+        default:
+            type = 4;
+            break;
+        }
+        fn_803D7EF0((TRKEvent *)&type, 0);
     }
-    fn_803D7F08(&event);
 }
 
 int fn_803DBD88(void);
@@ -2402,15 +2398,34 @@ void TRK_board_display(const char *message)
 {
     OSReport(lbl_8049518C, message);
 }
+
+void UnreserveEXI2Port(void)
+{
+    gDBCommTable.unk_0x20();
+}
+
+void ReserveEXI2Port(void)
+{
+    gDBCommTable.unk_0x24();
+}
+
+int fn_803DCBAC(const void *data, unsigned long length)
+{
+    int result = 1;
+
+    gDBCommTable.unk_0x14();
+    return result;
+}
+
 #pragma pop
 
 void InitializeProgramEndTrap(void)
 {
-    char *instr = (char *)PPCHalt + 4;
+    char *vector = (char *)PPCHalt;
 
-    fn_8000449C(instr, EndofProgramInstruction_80495188, 4);
-    ICInvalidateRange(instr, 4);
-    DCFlushRange(instr, 4);
+    fn_8000449C(vector + 4, EndofProgramInstruction_80495188, 4);
+    ICInvalidateRange(vector + 4, 4);
+    DCFlushRange(vector + 4, 4);
 }
 
 void TRKInitializeTarget(void)
