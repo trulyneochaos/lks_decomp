@@ -1,5 +1,6 @@
 extern void __mtspr(int, unsigned int);
 extern void wrHID4_5E20(unsigned int);
+extern void __mtspr_hid4(int, unsigned int);
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -2796,6 +2797,13 @@ int fn_803A5BCC(int param_1)
         }
     }
     return 0;
+}
+
+extern void __init_cpp(void);
+void __init_user(void)
+{
+    __init_cpp();
+    __init_cpp();
 }
 
 void __init_cpp(void)
