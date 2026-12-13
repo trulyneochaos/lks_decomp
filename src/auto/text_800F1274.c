@@ -25,8 +25,3 @@ void fn_800F1274(unsigned char* self, unsigned short id)
     *(char**)(self + 0x3c) = a;
     *(char**)(self + 0x40) = b;
 }
-typedef struct
-{
-    int w;
-    char* p;
-} Entry;
