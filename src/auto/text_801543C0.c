@@ -26,10 +26,9 @@ public:
     virtual void unk_0x98(); virtual void unk_0x9C(); virtual void unk_0xA0(); virtual void unk_0xA4();
 };
 #pragma cplusplus reset
-void fn_801543E0(void* p) {
-    char* o = *(char**)((char*)p + 0x8c);
-    (*(void (**)(char*))(*(char**)o + 0x20))(o);
-}
+#pragma cplusplus on
+void fn_801543E0(void* p) { (*(Dispatch801543C0**)((char*)p + 0x8c))->unk_0x20(); }
+#pragma cplusplus reset
 
 int fn_801543F4(void* p) { return fn_8007F5C0(*(void**)((char*)p + 0x8c)); }
 
