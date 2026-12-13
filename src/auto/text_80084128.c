@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804985F4[];
-void fn_80372528(void *, int);
-void fn_80372550(void *, void *);
+void __ct__Q34nw4r2ef10HandleBaseFPQ34nw4r2ef12LinkedObject(void *, int);
+void __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(void *, void *);
 void fn_80084128(char *p)
 {
     struct { void *vt; char buf[12]; } s;
     s.vt = lbl_804985F4;
-    fn_80372528(s.buf, 0);
-    fn_80372550(p + 4, s.buf);
+    __ct__Q34nw4r2ef10HandleBaseFPQ34nw4r2ef12LinkedObject(s.buf, 0);
+    __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(p + 4, s.buf);
 }

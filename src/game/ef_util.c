@@ -5,19 +5,19 @@
 #pragma push
 extern char lbl_804920B8[];
 
-extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern void *fn_80453610(void *, void *);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 unsigned short fn_8037D650(void *self, void **array, int count)
 {
     unsigned short i;
 
     if (self == 0)
-        fn_8045BE3C(lbl_804920B8, 0x25, lbl_804920B8 + 0xc);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x25, lbl_804920B8 + 0xc);
     if (array == 0)
-        fn_8045BE3C(lbl_804920B8, 0x26, lbl_804920B8 + 0x2f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x26, lbl_804920B8 + 0x2f);
     i = 0;
     while (i < count) {
-        void *e = fn_80453610(self, 0);
+        void *e = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, 0);
         if (e == 0)
             break;
         array[i] = e;

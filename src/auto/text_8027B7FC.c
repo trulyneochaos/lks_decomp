@@ -17,7 +17,7 @@ public:
     int unkC;
 };
 
-extern "C" void fn_80290394(void*);
+extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void*);
 
 extern "C" int fn_8027B7FC(CItem* self, int arg)
 {
@@ -43,10 +43,10 @@ extern "C" int fn_8027B848(CItem* self)
 
 extern "C" void fn_8027B85C(void* p)
 {
-    fn_80290394(((void**)p)[2]);
+    DetachSound__Q34nw4r3snd11SoundHandleFv(((void**)p)[2]);
 }
 
 extern "C" void fn_8027B864(void* p)
 {
-    fn_80290394(((void**)p)[3]);
+    DetachSound__Q34nw4r3snd11SoundHandleFv(((void**)p)[3]);
 }

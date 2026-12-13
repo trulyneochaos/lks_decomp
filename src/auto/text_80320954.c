@@ -3,7 +3,7 @@
 
 int* fn_80315018(int* arg0, int arg1);
 #pragma optimization_level 3
-int fn_80320954(int param_1, int param_2)
+int GetFog__Q34nw4r3g3d7ScnRootFi(int param_1, int param_2)
 {
     int index = param_2;
     int value;

@@ -3,10 +3,10 @@
 
 void fn_8009FE58(void);
 void dtor_800566D4(void);
-void fn_803C5434(void *, void *, void *, int, int);
+void __construct_array(void *, void *, void *, int, int);
 unsigned short *fn_800BD624(unsigned short *self)
 {
     self[0] = 0;
-    fn_803C5434(self + 2, fn_8009FE58, dtor_800566D4, 8, 0xc4);
+    __construct_array(self + 2, fn_8009FE58, dtor_800566D4, 8, 0xc4);
     return self;
 }

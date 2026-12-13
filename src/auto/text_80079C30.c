@@ -137,17 +137,17 @@ float fn_80079E58(unsigned char *self, unsigned int index) {
 #pragma push
 #pragma opt_strength_reduction off
 void fn_80079E7C(void *self, int index, void *callback) {
-    extern void *fn_80419B1C(int, void *);
+    extern void *WPADSetConnectCallback(int, void *);
     int valid = ((unsigned int)index & 0x80000000u) == 0 && index <= 3;
     if (!valid) {
         return;
     }
-    fn_80419B1C(index, callback);
+    WPADSetConnectCallback(index, callback);
 }
 #pragma pop
 extern int fn_80079598(unsigned char *, void *);
 extern float fn_80079538(unsigned char *);
-extern void *fn_80419B1C(int, void *);
+extern void *WPADSetConnectCallback(int, void *);
 void fn_80079EB0(unsigned char *self) {
     self[0] = 1;
 }

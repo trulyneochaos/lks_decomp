@@ -3,7 +3,7 @@
 
 int *fn_8030FD74(int **out, int *value);
 #pragma global_optimizer off
-int fn_80320888(int param_1, int param_2) {
+int GetCamera__Q34nw4r3g3d7ScnRootFi(int param_1, int param_2) {
     int *value;
     int *zero;
     if (param_2 >= 0 && param_2 < 0x20) {

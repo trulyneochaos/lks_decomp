@@ -7,8 +7,8 @@ extern char lbl_80498F76[];
 extern char lbl_80498F60[];
 extern char lbl_804972A4[];
 extern char lbl_80497281[];
-extern int fn_803CA6E8(float);
-extern float fn_804513EC(float);
+extern int __fpclassifyf(float);
+extern float FrSqrt__Q24nw4r4mathFf(float);
 extern void OSReport(const char *, ...);
 extern void fn_8045BED0(const char *, int, const char *, ...);
 float fn_8008DF50(float x)
@@ -22,7 +22,7 @@ float fn_8008DF50(float x)
         OSReport(lbl_80498F76);
         return lbl_80558C00;
     }
-    if (fn_803CA6E8(x) == 1) {
+    if (__fpclassifyf(x) == 1) {
         OSReport(lbl_80498F60);
         return lbl_80558C00;
     }
@@ -33,5 +33,5 @@ float fn_8008DF50(float x)
     if (x < lbl_80558C00) {
         return lbl_80558C00;
     }
-    return x * fn_804513EC(x);
+    return x * FrSqrt__Q24nw4r4mathFf(x);
 }

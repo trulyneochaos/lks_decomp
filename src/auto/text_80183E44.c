@@ -4,8 +4,8 @@
 typedef struct { float x, y, z, w; } Vec4 __attribute__((aligned(8)));
 
 void fn_80072780(float *, float *);
-float fn_8045153C(float, float);
-float fn_803A7628(const float *);
+float Atan2FIdx__Q24nw4r4mathFff(float, float);
+float PSVECMag(const float *);
 extern float lbl_8055B100;
 extern float lbl_8055B10C;
 void fn_80183E44(float *self, void *unused, const float *a, const float *b)
@@ -18,11 +18,11 @@ void fn_80183E44(float *self, void *unused, const float *a, const float *b)
     d[2] = b[2] - a[2];
     d[3] = 0.0f;
     fn_80072780(d, d);
-    angle = fn_8045153C(d[2], d[0]);
+    angle = Atan2FIdx__Q24nw4r4mathFff(d[2], d[0]);
     self[1] = lbl_8055B10C * angle;
     d[1] = lbl_8055B100;
-    angle = fn_803A7628(d);
-    angle = fn_8045153C(d[1], angle);
+    angle = PSVECMag(d);
+    angle = Atan2FIdx__Q24nw4r4mathFff(d[1], angle);
     self[2] = lbl_8055B100;
     self[0] = lbl_8055B10C * angle;
 }

@@ -37,7 +37,7 @@ void fn_8032DEE0(void) {
 // --- auto/text_8032E3C4.c
 #pragma push
 extern char lbl_8048D698[];
-void fn_8045BE3C(const char *, int, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
 int fn_8032CFA4(int);
 int fn_8032CD68(int, unsigned int);
 int fn_80332DD4(void *, void *);
@@ -52,7 +52,7 @@ int fn_8032E3C4(int self, int *param_2)
     int b;
 
     if (*param_2 == 0) {
-        fn_8045BE3C(lbl_8048D698, 0x144, lbl_8048D698 + 0x67);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x144, lbl_8048D698 + 0x67);
     }
     count = fn_8032CFA4(self);
     ok = 1;

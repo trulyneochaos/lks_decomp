@@ -6,14 +6,14 @@
 extern void fn_801BF73C(void *, void *);
 extern void fn_801BF710(void *);
 extern void fn_801BF720(void *, int);
-extern int fn_803E3610(void *, int, void *, void *, void *);
+extern int NANDReadDirAsync(void *, int, void *, void *, void *);
 extern void fn_801C04EC(void);
 int fn_801BF494(char *self)
 {
     int r;
 
     fn_801BF720(self, 8);
-    r = fn_803E3610(self + 0x20, 0, self + 0x2a0, (void *)fn_801C04EC, self + 0x2a4);
+    r = NANDReadDirAsync(self + 0x20, 0, self + 0x2a0, (void *)fn_801C04EC, self + 0x2a4);
     fn_801BF73C(self, (void *)r);
     if (r != 0) {
         fn_801BF720(self, 0x10);

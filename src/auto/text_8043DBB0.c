@@ -99,16 +99,16 @@ extern float lbl_80495E00;
 #endif
 
 extern void fn_80449EF8(void *list, void *iterator);
-extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
+extern int strncmp(const void* a, const void* b, unsigned long n);
 
 int fn_8043DBB0(const void* a, const void* b)
 {
-    return fn_803CE6C8(a, b, 0x10) == 0;
+    return strncmp(a, b, 0x10) == 0;
 }
 
 int fn_8043DBDC(const void* a, const void* b)
 {
-    return fn_803CE6C8(a, b, 0x14) == 0;
+    return strncmp(a, b, 0x14) == 0;
 }
 
 int fn_8043DC08(unsigned short* p)
@@ -152,26 +152,26 @@ void fn_8043DF44(volatile unsigned char *dst, volatile unsigned char *src, unsig
     dst[3] = src[3] * alpha / 255;
 }
 
-void fn_803BF2F0(void);
-void fn_803BEA60(int attr, int type);
-void fn_803BF324(int format, int attr, int count, int type, int frac);
+void GXClearVtxDesc(void);
+void GXSetVtxDesc(int attr, int type);
+void GXSetVtxAttrFmt(int format, int attr, int count, int type, int frac);
 void fn_8043DF98(int normals, int texCoords)
 {
     int i;
-    fn_803BF2F0();
-    fn_803BEA60(9, 1);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
     if (normals != 0) {
-        fn_803BEA60(11, 1);
+        GXSetVtxDesc(11, 1);
     }
     for (i = 0; i < texCoords; i++) {
-        fn_803BEA60(i + 13, 1);
+        GXSetVtxDesc(i + 13, 1);
     }
-    fn_803BF324(0, 9, 0, 4, 0);
+    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
     if (normals != 0) {
-        fn_803BF324(0, 11, 1, 5, 0);
+        GXSetVtxAttrFmt(0, 11, 1, 5, 0);
     }
     for (i = 0; i < texCoords; i++) {
-        fn_803BF324(0, i + 13, 1, 4, 0);
+        GXSetVtxAttrFmt(0, i + 13, 1, 4, 0);
     }
 }
 

@@ -14,9 +14,9 @@
 // --- auto/text_80283FC8.c
 #pragma push
 extern char lbl_8047BFA0[];
-void fn_8045BE3C(const char *, int, const char *);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *);
 unsigned int strlen(const char *);
-int fn_803CE6C8(const char *, const char *, unsigned int);
+int strncmp(const char *, const char *, unsigned int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 int fn_80283FC8(int *self, const char *name, unsigned int *out)
@@ -28,7 +28,7 @@ int fn_80283FC8(int *self, const char *name, unsigned int *out)
     unsigned int len;
 
     if (out == 0) {
-        fn_8045BE3C(lbl_8047BFA0, 0x75, lbl_8047BFA0 + 0x13c);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x75, lbl_8047BFA0 + 0x13c);
     }
     table = (int *)(*self + *(int *)(*self + 0x18));
     if (table == 0) {
@@ -39,10 +39,10 @@ int fn_80283FC8(int *self, const char *name, unsigned int *out)
     for (i = 0; i < (unsigned int)table[2]; i++) {
         entry = (int *)((int)table + *(int *)((int)q + 0xc) + 8);
         if (entry == 0) {
-            fn_8045BE3C(lbl_8047BFA0, 0x85, lbl_8047BFA0 + 0x166);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x85, lbl_8047BFA0 + 0x166);
         }
         if (len == (unsigned int)entry[1] &&
-            fn_803CE6C8(name, (const char *)(entry + 2), len) == 0) {
+            strncmp(name, (const char *)(entry + 2), len) == 0) {
             *out = (unsigned int)entry[0];
             return 1;
         }

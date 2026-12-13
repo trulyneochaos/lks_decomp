@@ -5,7 +5,7 @@ extern char lbl_80497F78[];
 extern char lbl_80497F58[];
 extern char lbl_80554F0C;
 extern char lbl_80556D34;
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void *fn_803307A4(void *a, unsigned int b);
 
 int fn_803331E4(int *p)
@@ -15,7 +15,7 @@ int fn_803331E4(int *p)
     int tmp[4];
 
     if (*p == 0)
-        fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, &lbl_80554F0C, &lbl_80556D34);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, &lbl_80554F0C, &lbl_80556D34);
     base = (char *)*p;
     off = *(int *)(base + 4);
     if (off != 0)

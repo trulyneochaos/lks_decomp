@@ -75,11 +75,11 @@ void *fn_80306128(void)
 
 // --- auto/text_803066F8.c
 #pragma push
-void* dtor_803162D8(void* p, int flag);
+void* __dt__Q34nw4r3g3d6G3dObjFv(void* p, int flag);
 void* dtor_803066F8(void* p) {
     if (p != 0) {
         if (p != 0) {
-            dtor_803162D8(p, 0);
+            __dt__Q34nw4r3g3d6G3dObjFv(p, 0);
         }
     }
     return p;
@@ -163,7 +163,7 @@ void* dtor_803066F8(void* p) {
 
 // --- auto/text_8030887C.c
 #pragma push
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern const char lbl_80498B70[];
 extern const char lbl_80498B54[];
 extern const char lbl_80498B44[];
@@ -171,7 +171,7 @@ extern char lbl_80556AD4;
 unsigned short fn_8030887C(int **self)
 {
     if (!*self) {
-        fn_8045BE3C(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, &lbl_80556AD4);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, &lbl_80556AD4);
     }
     return *(unsigned short *)((char *)*self + 0x22);
 }

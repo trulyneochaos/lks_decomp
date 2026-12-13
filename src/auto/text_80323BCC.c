@@ -7,10 +7,10 @@ typedef struct S80323BCC {
 
 extern S80323BCC lbl_80557C48;
 extern unsigned char lbl_80557C30;
-void fn_803C3CF0(unsigned char);
+void GXSetZCompLoc(unsigned char);
 unsigned char fn_80334560(void);
 
-void fn_80323BCC(int *p)
+void LoadResMatMisc__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d10ResMatMisc(int *p)
 {
     unsigned char x;
 
@@ -19,7 +19,7 @@ void fn_80323BCC(int *p)
         if (!((lbl_80557C48.flags & 1) && lbl_80557C48.v == x)) {
             lbl_80557C48.v = x;
             lbl_80557C48.flags |= 1;
-            fn_803C3CF0(x);
+            GXSetZCompLoc(x);
             lbl_80557C30 = 1;
         }
     }

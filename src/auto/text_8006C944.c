@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
-extern "C" void fn_8045632C(int, void*);
+extern "C" void RemoveResource__Q34nw4r2ut7ResFontFv(int, void*);
 struct Base8006C944 {
     char pad[0x20];
 };
@@ -15,7 +15,7 @@ extern "C" void fn_8006C944(char* self, V8006C944* obj, unsigned int idx)
     if (idx < 8) {
         int* slot = (int*)(self + idx * 4 + 4);
         if (*slot != 0 && obj != 0) {
-            fn_8045632C(*slot, obj);
+            RemoveResource__Q34nw4r2ut7ResFontFv(*slot, obj);
             obj->v3(*slot);
             *slot = 0;
         }

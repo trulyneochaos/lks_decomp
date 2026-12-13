@@ -7,7 +7,7 @@ extern void fn_800721C8(void *, short *, short *);
 extern void fn_8006F764(void *, int);
 extern void fn_8018A8E4();
 extern void fn_802E872C();
-extern void fn_803C44FC(int, int, int, int);
+extern void GXSetScissor(int, int, int, int);
 void fn_801C56F0(char *p) {
     short b, a;
     fn_800721C8(lbl_804D846C, &b, &a);
@@ -15,6 +15,6 @@ void fn_801C56F0(char *p) {
     fn_8018A8E4();
     fn_802E872C();
     if (*(unsigned char *)(p + 0xfb6) != 0) {
-        fn_803C44FC(*(int *)(p + 0xfb8), *(int *)(p + 0xfbc), *(int *)(p + 0xfc0), *(int *)(p + 0xfc4));
+        GXSetScissor(*(int *)(p + 0xfb8), *(int *)(p + 0xfbc), *(int *)(p + 0xfc0), *(int *)(p + 0xfc4));
     }
 }

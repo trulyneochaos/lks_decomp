@@ -5,8 +5,8 @@ typedef struct { float x, y, z, w; } Vec4 __attribute__((aligned(8)));
 
 typedef float vec[4];
 
-extern float fn_803A7628(const float *);
-extern float fn_8045153C(float, float);
+extern float PSVECMag(const float *);
+extern float Atan2FIdx__Q24nw4r4mathFff(float, float);
 extern float fn_8007235C(float);
 extern float lbl_80558BF4;
 extern float lbl_80558BF8;
@@ -19,11 +19,11 @@ int fn_8008D508(const float *self, char *p, const float *b, float f1, float f2)
     d.y = b[1] - self[1];
     d.z = b[2] - self[2];
     d.w = 0.0f;
-    v = fn_803A7628(&d.x);
+    v = PSVECMag(&d.x);
     if (f1 < v) {
         return 0;
     }
-    v = fn_8045153C(d.z, d.x);
+    v = Atan2FIdx__Q24nw4r4mathFff(d.z, d.x);
     v = lbl_80558BF4 * v;
     v = fn_8007235C(v);
     v = fn_8007235C(v - *(float *)(p + 4));

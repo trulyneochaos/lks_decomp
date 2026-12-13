@@ -8,7 +8,7 @@ public:
     virtual void v0C(int, int, int);
 };
 
-extern "C" void fn_803210C4(VObj803210C4 *self) { self->v0C(2, 0, 0); }
+extern "C" void CalcMaterial__Q34nw4r3g3d7ScnRootFv(VObj803210C4 *self) { self->v0C(2, 0, 0); }
 
-extern "C" void fn_803210E0(VObj803210C4 *self) { self->v0C(3, 0, 0); }
+extern "C" void CalcVtx__Q34nw4r3g3d7ScnRootFv(VObj803210C4 *self) { self->v0C(3, 0, 0); }
 

@@ -7,14 +7,14 @@ extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
 extern void *fn_802D8F60(void *);
 extern void *fn_802D9008(void *, int);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_803C7660(int, int, int);
 #pragma cplusplus on
 extern "C" void *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
 extern "C" void *fn_802D8F60(void *);
 extern "C" void *fn_802D9008(void *, int);
-extern "C" void fn_803C5434(void *, void *, void *, int, int);
+extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_803C7660(int, int, int);
 #pragma cplusplus on
 #pragma exceptions on
@@ -26,7 +26,7 @@ extern "C" int fn_802D90D8(void *arg)
         if (p != 0) {
             try {
                 *(char **)p = lbl_804AD358;
-                fn_803C5434((char *)p + 4, (void *)fn_802D8F60, (void *)fn_802D9008, 0xcc, 0x80);
+                __construct_array((char *)p + 4, (void *)fn_802D8F60, (void *)fn_802D9008, 0xcc, 0x80);
                 *((char *)p + 0x6604) = 3;
             } catch (...) {
                 fn_8007347C(p, arg);

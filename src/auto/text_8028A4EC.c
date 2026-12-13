@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8028A4EC(int p) {
+void __ct__Q44nw4r3snd6detail22SoundArchiveFileReaderFv(int p) {
     *(int*)(p + 0x28) = 0;
     *(int*)(p + 0x2c) = 0;
     *(int*)(p + 0x30) = 0;

@@ -1,16 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_80557080;
+extern int __OSCurrHeap;
 extern char lbl_80494098[];
 extern void OSReport(const char *, ...);
 extern void *OSGetArenaLo(void);
 extern void *OSGetArenaHi(void);
-extern void *fn_80399E6C(void *, void *, int);
-extern void fn_80399FA0(void *);
-extern int fn_80399EDC(void *, void *);
-extern void *fn_80399E5C(void *);
-extern void fn_80399DE4(int, void *);
+extern void *OSInitAlloc(void *, void *, int);
+extern void OSSetArenaLo(void *);
+extern int OSCreateHeap(void *, void *);
+extern void *OSSetCurrentHeap(void *);
+extern void OSFreeToHeap(int, void *);
 void fn_803C77A4(int *p)
 {
     if (p[0] == 0) {
@@ -28,9 +28,9 @@ void *fn_803C77D0(void)
     return lbl_804C7E7C;
 }
 
-void fn_803C77DC(void *p)
+void __sys_free(void *p)
 {
-    if (lbl_80557080 == -1) {
+    if (__OSCurrHeap == -1) {
         void *hi;
         void *lo;
         void *heap;
@@ -40,13 +40,13 @@ void fn_803C77DC(void *p)
         OSReport(lbl_80494098 + 0x36);
         lo = OSGetArenaLo();
         hi = OSGetArenaHi();
-        heap = fn_80399E6C(lo, hi, 1);
-        fn_80399FA0(heap);
+        heap = OSInitAlloc(lo, hi, 1);
+        OSSetArenaLo(heap);
         heap = (void *)(((unsigned int)heap + 31) & ~31);
         end = (void *)((unsigned int)hi & ~31);
-        fn_80399E5C((void *)fn_80399EDC(heap, end));
-        fn_80399FA0(end);
+        OSSetCurrentHeap((void *)OSCreateHeap(heap, end));
+        OSSetArenaLo(end);
     }
-    fn_80399DE4(lbl_80557080, p);
+    OSFreeToHeap(__OSCurrHeap, p);
 }
 

@@ -4,10 +4,10 @@
 // --- auto/text_80298420.c
 #pragma push
 extern char lbl_8047EB58[];
-extern void fn_8045BE3C(char *, int, char *, ...);
-extern void fn_8029787C(void);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
+extern void GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_802983B8(void);
-extern int fn_803A2A2C(void *, int);
+extern int OSJoinThread(void *, int);
 extern void __dl__FPv(void *);
 unsigned char *fn_80298420(unsigned char *self, int flag)
 {
@@ -19,11 +19,11 @@ unsigned char *fn_80298420(unsigned char *self, int flag)
     if ((f != 0) && (f != new_var))
     {
       self[0x31c] = 1;
-      fn_8029787C();
+      GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
       fn_802983B8();
-      if (fn_803A2A2C(self, 0) == 0)
+      if (OSJoinThread(self, 0) == 0)
       {
-        fn_8045BE3C(lbl_8047EB58, 0x69, lbl_8047EB58 + 0x13);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047EB58, 0x69, lbl_8047EB58 + 0x13);
       }
       self[0x31d] = 0;
     }
@@ -47,19 +47,19 @@ unsigned char *fn_80298420(unsigned char *self, int flag)
 // --- auto/text_802985FC.c
 #pragma push
 extern char lbl_8047EB58[];
-extern void fn_8045BE3C(char *, int, char *, ...);
-extern void fn_8029787C(void);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
+extern void GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_802983B8(void);
-extern int fn_803A2A2C(void *, int);
+extern int OSJoinThread(void *, int);
 
 void fn_802985FC(unsigned char *self)
 {
     if (self[0x31d] != 0) {
         self[0x31c] = 1;
-        fn_8029787C();
+        GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
         fn_802983B8();
-        if (fn_803A2A2C(self, 0) == 0)
-            fn_8045BE3C(lbl_8047EB58, 0x69, lbl_8047EB58 + 0x13);
+        if (OSJoinThread(self, 0) == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8047EB58, 0x69, lbl_8047EB58 + 0x13);
         self[0x31d] = 0;
     }
 }
@@ -68,21 +68,21 @@ void fn_802985FC(unsigned char *self)
 // --- auto/text_80298674.c
 #pragma push
 extern char lbl_8047EB58[];
-extern void fn_8029787C(void);
+extern void GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_80298344(void);
-extern void fn_80298014(void);
-extern void fn_8045BE3C(char *, int, char *, ...);
+extern void ExecuteTask__Q44nw4r3snd6detail11TaskManagerFv(void);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 
 int fn_80298674(char *self)
 {
     while (*(unsigned char *)(self + 0x31c) == 0) {
-        fn_8029787C();
+        GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
         fn_80298344();
         if (*(unsigned char *)(self + 0x31c) != 0) break;
-        fn_8029787C();
-        fn_80298014();
+        GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
+        ExecuteTask__Q44nw4r3snd6detail11TaskManagerFv();
         if (**(int **)(self + 0x318) != -0x21524542) {
-            fn_8045BE3C(lbl_8047EB58, 0xa0, lbl_8047EB58 + 0x9c);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8047EB58, 0xa0, lbl_8047EB58 + 0x9c);
         }
     }
     return 0;

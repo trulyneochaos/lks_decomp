@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_80289BEC(int, int);
+extern "C" void StopAllSound__Q34nw4r3snd10SoundActorFi(int, int);
 extern "C" void *fn_800735BC(int, void *);
-extern "C" void fn_80287BD8(void *, int, int);
+extern "C" void __ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(void *, int, int);
 extern "C" void fn_80073618(void *, void *);
 extern "C" void fn_803C7660(int, int, int);
 extern "C" char lbl_804A53D8[];
@@ -20,7 +20,7 @@ extern "C" int fn_801B6F7C(int self, int a, int b)
     Arg arg;
 
     if (*(int *)(self + 4) != 0) {
-        fn_80289BEC(*(int *)(self + 4), 0);
+        StopAllSound__Q34nw4r3snd10SoundActorFi(*(int *)(self + 4), 0);
         {
             void *o = *(void **)(self + 4);
             (*(void (**)(void *, short))(*(int *)o + 8))(o, -1);
@@ -33,7 +33,7 @@ extern "C" int fn_801B6F7C(int self, int a, int b)
     obj = fn_800735BC(0x80, &arg);
     if (obj != 0) {
         try {
-            fn_80287BD8(obj, a, b);
+            __ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(obj, a, b);
         } catch (...) {
             fn_80073618(obj, &arg);
             fn_803C7660(0, 0, 0);

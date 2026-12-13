@@ -3,7 +3,7 @@
 
 extern char lbl_8048C9C8[];
 extern char lbl_804E5240[];
-extern void fn_8045BE3C(char *, int, char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 #pragma global_optimizer off
 char *fn_80326358(int i)
 {
@@ -11,7 +11,7 @@ char *fn_80326358(int i)
     if (i < 0x20 && i >= 0)
         ok = 1;
     if (!ok)
-        fn_8045BE3C(lbl_8048C9C8, 0x65b, lbl_8048C9C8 + 0x3f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x65b, lbl_8048C9C8 + 0x3f);
     if (i < 0x20 && i >= 0)
         return lbl_804E5240 + i * 0x30 + 0x34;
     return 0;

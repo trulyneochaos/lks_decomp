@@ -3,13 +3,13 @@
 
 extern char lbl_80492970[];
 extern char lbl_80557CD0;
-void fn_8045BE3C(const char *file, int line, const char *msg);
+void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
 extern int fn_803DF160(void *);
 extern int fn_803827D4(int);
 void fn_80382734(unsigned char *self, unsigned int n)
 {
     if (n > 8) {
-        fn_8045BE3C(lbl_80492970, 0x58, lbl_80492970 + 0xf);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80492970, 0x58, lbl_80492970 + 0xf);
     }
     if (self[0] < n) {
         if (*(int *)(self + 4) != 0) {

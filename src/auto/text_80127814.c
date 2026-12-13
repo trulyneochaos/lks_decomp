@@ -11,7 +11,7 @@ extern float fn_80451410(float);
 extern float *fn_8004CCE0(float *, float, float, float);
 extern void fn_800724AC(float *);
 extern void fn_8004BFF4(float *, const float *, const float *);
-extern void fn_803A6EB8(void *, const float *, float, float, float);
+extern void PSMTXScaleApply(void *, const float *, float, float, float);
 
 typedef struct {
     char pad0[0x10];

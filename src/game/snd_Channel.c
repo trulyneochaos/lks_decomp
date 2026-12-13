@@ -14,7 +14,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027BE34(void *, int);
 extern char lbl_804A8F54[];
 extern char lbl_804A8F30[];
@@ -27,7 +27,7 @@ void fn_8027BCA0(char *self)
 
         node = *(char **)node;
         if (cur == 0) {
-            fn_8045BE3C(lbl_804A8F54, 0x23d, lbl_804A8F30);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F54, 0x23d, lbl_804A8F30);
         }
         fn_8027BE34(cur - 0xf4, 1);
     }
@@ -47,15 +47,15 @@ void fn_8027BCA0(char *self)
 // --- auto/text_8027C640.c
 #pragma push
 extern float lbl_8055CF18;
-extern void fn_80280724(void *);
-extern void fn_8027DED8(void *, float);
+extern void Reset__Q44nw4r3snd6detail3LfoFv(void *);
+extern void Reset__Q44nw4r3snd6detail12EnvGeneratorFf(void *, float);
 extern void fn_802999D0(void *, int, int);
 extern void fn_80299C6C(void *);
 void fn_8027C640(char *self, int a, int b, int c)
 {
     *(int *)(self + 0xcc) = b;
-    fn_80280724(self + 0x1c);
-    fn_8027DED8(self, lbl_8055CF18);
+    Reset__Q44nw4r3snd6detail3LfoFv(self + 0x1c);
+    Reset__Q44nw4r3snd6detail12EnvGeneratorFf(self, lbl_8055CF18);
     *(int *)(self + 0xa4) = 0;
     fn_802999D0(*(void **)(self + 0xec), a, c);
     fn_80299C6C(*(void **)(self + 0xec));
@@ -108,7 +108,7 @@ void fn_8027C728(unsigned char *p)
 
 // --- auto/text_8027C8EC.c
 #pragma push
-void fn_8027C8EC(int p, int d)
+void UpdateSweep__Q44nw4r3snd6detail7ChannelFi(int p, int d)
 {
     int v = *(int *)(p + 0xa4) + d;
     int max = *(int *)(p + 0xa8);

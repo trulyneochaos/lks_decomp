@@ -11,7 +11,7 @@ typedef struct
 
 extern char lbl_8047C130[];
 extern short lbl_804DFD28[16];
-void fn_8045BE3C(char *file, int line, char *msg, ...);
+void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg, ...);
 int fn_80287670(int self, int index);
 void fn_80284D94(int self, int a, int b)
 {
@@ -19,7 +19,7 @@ void fn_80284D94(int self, int a, int b)
 
     if (*(int *)(self + 0x114) != 0) {
         if (b == 0) {
-            fn_8045BE3C(lbl_8047C130, 0x179, lbl_8047C130 + 0x51);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x179, lbl_8047C130 + 0x51);
         }
         arg.unk0 = self + 0x15c;
         arg.unk4 = lbl_804DFD28;

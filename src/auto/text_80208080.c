@@ -5,7 +5,7 @@
 extern "C" int fn_80052AA4(const int *entry);
 extern "C" void *fn_8007342C(int size);
 extern "C" void fn_8007351C(void *p, void *arg);
-extern "C" void *fn_803C5274(void *p, void *ctor, void *dtor, int a, int b);
+extern "C" void *__construct_new_array(void *p, void *ctor, void *dtor, int a, int b);
 extern "C" void fn_803C7660(int a, int b, int c);
 extern void fn_80209288();
 extern void fn_80208170();
@@ -33,7 +33,7 @@ extern "C" int fn_80208080(int a, int b)
         p = fn_8007342C(id * 0x3c + 0x10);
         if (p != 0) {
             try {
-                p = fn_803C5274(p, (void *)fn_80209288, (void *)fn_80208170, 0x3c, id);
+                p = __construct_new_array(p, (void *)fn_80209288, (void *)fn_80208170, 0x3c, id);
                 fn_8007351C(p, pool);
             } catch (...) {
                 fn_803C7660(0, 0, 0);

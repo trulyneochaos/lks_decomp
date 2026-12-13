@@ -13,7 +13,7 @@ void fn_803800A8(int a, int b, float *p)
             v[i] = 100000.0f;
         }
     }
-    fn_804517C0(a, b, v);
+    MTX34Scale__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(a, b, v);
 }
 #pragma global_optimizer off
 static inline float fx_recip(float x)

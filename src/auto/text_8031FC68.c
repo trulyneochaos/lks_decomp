@@ -10,7 +10,7 @@ static inline int has_bit(void *self, unsigned int n)
     return 0;
 }
 
-void fn_8031FC68(void *self, unsigned int n, int a, int b)
+void G3dProc__Q34nw4r3g3d8ScnGroupFUlUlPv(void *self, unsigned int n, int a, int b)
 {
     if (has_bit(self, n)) return;
     fn_8031FCA4(self, n, a, b);

@@ -8,5 +8,5 @@ extern char lbl_804A23FC[];
 extern void fn_801B6E6C(void *);
 extern void fn_80157F24(void);
 extern void dtor_8004B794(void);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_80083F70(void *);

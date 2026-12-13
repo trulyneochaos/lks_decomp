@@ -5,25 +5,25 @@ extern int lbl_804AFD28[];
 extern int lbl_804AFD08[];
 extern int lbl_804AFCF8[];
 extern char lbl_80556D94;
-extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern void fn_8039A500(void *, unsigned long);
-extern void fn_8039A55C(void *);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void DCStoreRange(void *, unsigned long);
+extern void DCStoreRangeNoSync(void *);
 void fn_8033B328(int *self, int flag)
 {
     int p;
     unsigned long v;
 
     if (self[0] == 0) {
-        fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
+        Panic__Q24nw4r2dbFPCciPCce((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
     }
     p = self[0];
     if (p == 0) {
-        fn_8045BE3C((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
+        Panic__Q24nw4r2dbFPCciPCce((const char *)lbl_804AFD28, 0xd3, (const char *)lbl_804AFD08, (const char *)lbl_804AFCF8, &lbl_80556D94);
     }
     v = *(unsigned long *)self[0];
     if (flag != 0) {
-        fn_8039A500((void *)p, v);
+        DCStoreRange((void *)p, v);
     } else {
-        fn_8039A55C((void *)p);
+        DCStoreRangeNoSync((void *)p);
     }
 }

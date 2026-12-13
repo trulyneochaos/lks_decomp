@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_8045BE3C(void *, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(void *, int, int);
 extern char lbl_8047E048[];
 extern void *memset(void *, int, unsigned int);
 
@@ -35,7 +35,7 @@ void fn_802927BC(Ctx *ctx, u32 a, u32 b, u32 c)
     ctx->unk10 = 0;
     memset(&ctx->unk14, 0, 4);
     if (ctx->unkC > 0x20) {
-        fn_8045BE3C(lbl_8047E048, 0x2a, (int)&lbl_8047E048[0x14]);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E048, 0x2a, (int)&lbl_8047E048[0x14]);
     }
     OSRestoreInterrupts(irq);
 }
@@ -120,7 +120,7 @@ typedef unsigned char u8;
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_8045BE3C(void *, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(void *, int, int);
 extern char lbl_8047E048[];
 
 typedef struct {
@@ -143,16 +143,16 @@ void fn_802929EC(Alloc *p, u32 total)
     level = OSDisableInterrupts();
     idx = (total - p->unk0) / p->unk8;
     if (idx >= 0x20) {
-        fn_8045BE3C(lbl_8047E048, 0x5c, (int)(lbl_8047E048 + 0x32));
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E048, 0x5c, (int)(lbl_8047E048 + 0x32));
     }
     base = (u8 *)p + (idx >> 3) + 0x14;
     mask = 1 << (idx & 7);
     if ((*base & mask) == 0) {
-        fn_8045BE3C(lbl_8047E048, 0x61, (int)(lbl_8047E048 + 0x5f));
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E048, 0x61, (int)(lbl_8047E048 + 0x5f));
     }
     *base = *base & ~mask;
     if (--p->unk10 < 0) {
-        fn_8045BE3C(lbl_8047E048, 100, (int)(lbl_8047E048 + 0x9e));
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E048, 100, (int)(lbl_8047E048 + 0x9e));
     }
     OSRestoreInterrupts(level);
 }

@@ -13,9 +13,9 @@ typedef struct Fn80083CE8_S {
     Fn80083CE8_Vt *vt;
 } Fn80083CE8_S;
 
-int fn_80453610(void *, int);
-void fn_804535A4(void *, void *);
-void fn_80453414(void *, void *);
+int List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, int);
+void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 
 int fn_80083CE8(char *self)
 {
@@ -26,12 +26,12 @@ int fn_80083CE8(char *self)
     if (p == 0) {
         return 0;
     }
-    res = fn_80453610((char *)p + 4, 0);
+    res = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv((char *)p + 4, 0);
     if (res == 0) {
         return 0;
     }
     p->vt->fn(p, (void *)res);
-    fn_804535A4((char *)p + 4, (void *)res);
-    fn_80453414((char *)p + 0x10, (void *)res);
+    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv((char *)p + 4, (void *)res);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv((char *)p + 0x10, (void *)res);
     return res;
 }

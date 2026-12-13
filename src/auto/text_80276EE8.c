@@ -12,13 +12,13 @@ typedef struct S80276EE8 {
 } S80276EE8;
 
 extern char lbl_80479B70[];
-void fn_8045BE3C(char *, int, char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 void fn_80276EE8(char *self, int v)
 {
     unsigned short f = 0x8000;
 
     if (v == 0) {
-        fn_8045BE3C(lbl_80479B70, 0x3e0, lbl_80479B70 + 0x6c);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479B70, 0x3e0, lbl_80479B70 + 0x6c);
     }
     *(int *)(self + 0) = v;
     *(unsigned short *)(self + 8) = f;

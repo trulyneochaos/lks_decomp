@@ -3,7 +3,7 @@
 
 extern void fn_80275E4C(void *, void *);
 
-void fn_8029A60C(char *self, int idx, void *arg)
+void SetAdpcmLoop__Q44nw4r3snd6detail5VoiceFiPCQ44nw4r3snd6detail14AdpcmLoopParam(char *self, int idx, void *arg)
 {
     char *p = self + idx * 16;
     int i;

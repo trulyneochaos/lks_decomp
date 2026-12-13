@@ -3,7 +3,7 @@
 
 // --- auto/text_80283B64.c
 #pragma push
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047BEE0[];
 #pragma global_optimizer off
 void *fn_80283B64(char *self, int index)
@@ -13,7 +13,7 @@ void *fn_80283B64(char *self, int index)
     if (index >= 0 && index < 4)
         valid = 1;
     if (!valid)
-        fn_8045BE3C(lbl_8047BEE0, 0x47, lbl_8047BEE0 + 0x1d, index, 0, 4);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BEE0, 0x47, lbl_8047BEE0 + 0x1d, index, 0, 4);
     return self + index * 0xa8 + 0x38;
 }
 #pragma global_optimizer reset
@@ -23,14 +23,14 @@ void *fn_80283B64(char *self, int index)
 #pragma push
 extern void OSCreateAlarm(void*);
 extern long long OSGetTime(void);
-extern void fn_80399784(void* alarm, long long start, long long period, void* handler);
+extern void OSSetPeriodicAlarm(void* alarm, long long start, long long period, void* handler);
 extern void fn_80283CC8(void*);
 extern unsigned int OS_BUS_CLOCK_SPEED;
-void fn_80283BE8(unsigned char* self, unsigned int arg)
+void Setup__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* self, unsigned int arg)
 {
     if (self[0] == 0) {
         OSCreateAlarm(self + 8);
-        fn_80399784(self + 8, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000,
+        OSSetPeriodicAlarm(self + 8, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000,
                     (void*)fn_80283CC8);
         self[0] = 1;
     }
@@ -39,10 +39,10 @@ void fn_80283BE8(unsigned char* self, unsigned int arg)
 
 // --- auto/text_80283C84.c
 #pragma push
-extern void fn_80399808(void*);
-void fn_80283C84(unsigned char* state) {
+extern void OSCancelAlarm(void*);
+void Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* state) {
     if (*state != 0) {
-        fn_80399808(state + 8);
+        OSCancelAlarm(state + 8);
         *state = 0;
     }
 }

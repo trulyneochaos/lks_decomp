@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char *fn_80291F08(void);
-extern void fn_803A03AC(void *);
+extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern void OSUnlockMutex(void *);
 extern void __dl__FPv(void *);
-void *dtor_8027D2B0(void *p, int flag) {
+void *__dt__Q54nw4r3snd6detail11SoundThread8AutoLockFv(void *p, int flag) {
     if (p != 0) {
-        fn_803A03AC(fn_80291F08() + 0x354);
+        OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         if (flag > 0) {
             __dl__FPv(p);
         }

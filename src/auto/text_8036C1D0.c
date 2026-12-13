@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_804B0D78[];
+extern char __vt__Q34nw4r2ef6Effect[];
 void fn_8036CB80(void *);
 void __dl__FPv(void *);
-void *fn_8036C1D0(void *p, int flag) {
+void *__dt__Q34nw4r2ef6EffectFv(void *p, int flag) {
     if (p != 0) {
-        *(void **)((char *)p + 0x1c) = lbl_804B0D78;
+        *(void **)((char *)p + 0x1c) = __vt__Q34nw4r2ef6Effect;
         fn_8036CB80(p);
         if (flag > 0) {
             __dl__FPv(p);

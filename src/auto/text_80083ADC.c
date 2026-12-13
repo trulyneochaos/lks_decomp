@@ -21,7 +21,7 @@ unsigned short fn_80083B08(char* p) {
     return *(unsigned short*)(q + 0x18);
 }
 
-int fn_80083B24(char* p) {
+int GetNumAllocEmitter__Q34nw4r2ef13MemoryManagerCFv(char* p) {
     char* q = *(char**)(p + 0x18);
     if (q == 0) {
         return 0;

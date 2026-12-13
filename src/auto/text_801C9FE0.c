@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_801CB904(int, void *);
-extern unsigned short fn_803D072C(int, int, int);
+extern unsigned short strtoul(int, int, int);
 extern void *fn_80099334(void);
 extern void fn_80099774(void *, unsigned char *, unsigned char *);
 extern void OSReport(const char *, ...);
@@ -20,7 +20,7 @@ void fn_801C9FE0(int param_1, unsigned char **param_2)
 
     obj = fn_801CB904(0, lbl_80555F58);
     if (obj != 0) {
-        val = fn_803D072C(obj, 0, 10);
+        val = strtoul(obj, 0, 10);
         if (val == 0)
             val = 1;
         p = *param_2;

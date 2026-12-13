@@ -56,11 +56,11 @@ void *fn_802FA958(void)
 
 // --- auto/text_802FABF0.c
 #pragma push
-void* dtor_803162D8(void* p, int flag);
+void* __dt__Q34nw4r3g3d6G3dObjFv(void* p, int flag);
 void* dtor_802FABF0(void* p) {
     if (p != 0) {
         if (p != 0) {
-            dtor_803162D8(p, 0);
+            __dt__Q34nw4r3g3d6G3dObjFv(p, 0);
         }
     }
     return p;

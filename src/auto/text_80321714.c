@@ -7,7 +7,7 @@ public:
     virtual void v0(); virtual void v1(int, int, void *);
 };
 
-extern char lbl_804AEFE8[];
+extern char __vt__Q34nw4r3g3d7ScnRoot[];
 extern "C" void dtor_80320314(void *, int);
 
 struct Obj {
@@ -16,12 +16,12 @@ struct Obj {
     V *sub;
 };
 
-extern "C" void *fn_80321714(void *p)
+extern "C" void *__dt__Q34nw4r3g3d7ScnRootFv(void *p)
 {
     V *o;
 
     if (p != 0) {
-        *(void **)p = lbl_804AEFE8;
+        *(void **)p = __vt__Q34nw4r3g3d7ScnRoot;
         o = *(V **)((char *)p + 0x2888);
         if (o != 0)
             o->v1(0x10003, 0, p);

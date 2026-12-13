@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804A9800[];
-extern void fn_80280700(char *);
+extern void Init__Q44nw4r3snd6detail8LfoParamFv(char *);
 extern void fn_80286590(char *);
 void *fn_802863F0(char *self)
 {
     self[5] = 0;
     *(void **)self = lbl_804A9800;
-    fn_80280700(self + 0x8c);
+    Init__Q44nw4r3snd6detail8LfoParamFv(self + 0x8c);
     *(unsigned char *)(self + 0xa4) = 0;
     *(unsigned char *)(self + 0xa5) = 0;
     *(unsigned short *)(self + 0xa6) = 0;

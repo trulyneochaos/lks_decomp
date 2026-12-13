@@ -13,7 +13,7 @@ typedef struct {
     float unk14;
 } unkStruct_80280700;
 
-void fn_80280700(unkStruct_80280700* self)
+void Init__Q44nw4r3snd6detail8LfoParamFv(unkStruct_80280700* self)
 {
     self->unk00 = lbl_8055CFA8;
     self->unk0C = 1;
@@ -21,7 +21,7 @@ void fn_80280700(unkStruct_80280700* self)
     self->unk08 = 0;
 }
 
-void fn_80280724(unkStruct_80280700* self)
+void Reset__Q44nw4r3snd6detail3LfoFv(unkStruct_80280700* self)
 {
     self->unk10 = 0;
     self->unk14 = lbl_8055CFA8;

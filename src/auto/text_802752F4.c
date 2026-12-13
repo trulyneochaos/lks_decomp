@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80479B70[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma global_optimizer off
 int fn_802752F4(unsigned int a, int b, int c)
 {
@@ -24,7 +24,7 @@ int fn_802752F4(unsigned int a, int b, int c)
         r = b - (a >> 1);
         break;
     default:
-        fn_8045BE3C(lbl_80479B70, 0x15e, lbl_80479B70 + 0x10);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479B70, 0x15e, lbl_80479B70 + 0x10);
         break;
     }
     return r;

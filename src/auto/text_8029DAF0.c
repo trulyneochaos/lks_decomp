@@ -3,7 +3,7 @@
 
 extern float lbl_8055D1C0;
 void fn_80279730(char *);
-void fn_80280700(char *);
+void Init__Q44nw4r3snd6detail8LfoParamFv(char *);
 void fn_8029DAF0(char *self, int a, int b, int c)
 {
     float f;
@@ -26,7 +26,7 @@ void fn_8029DAF0(char *self, int a, int b, int c)
     *(unsigned char *)(self + 0x12b) = 0;
     *(unsigned char *)(self + 0x12c) = 0;
     *(unsigned char *)(self + 0x12d) = 0x7f;
-    fn_80280700(self + 0x114);
+    Init__Q44nw4r3snd6detail8LfoParamFv(self + 0x114);
     *(unsigned char *)(self + 0xeb) = 0;
     *(int *)(self + 0x130) = 0;
 }

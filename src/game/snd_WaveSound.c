@@ -4,7 +4,7 @@
 // --- auto/text_8029D048.c
 #pragma push
 extern char lbl_80481728[];
-extern void fn_8045BE3C(char* file, int line, char* msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char* file, int line, char* msg, ...);
 extern int fn_8027B210(char* self);
 extern int fn_8029DB98(char* self, int a, int b, int c, int d, int e, int f, int g);
 #pragma use_lmw_stmw on
@@ -14,10 +14,10 @@ int fn_8029D048(char* self, int a, int b, int c, int d, int e, int f, int g)
     int r;
     void (*fp)(char*);
     if (a == 0) {
-        fn_8045BE3C(lbl_80481728, 0x4a, lbl_80481728 + 0x12);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80481728, 0x4a, lbl_80481728 + 0x12);
     }
     if (f == 0) {
-        fn_8045BE3C(lbl_80481728, 0x4b, lbl_80481728 + 0x40);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80481728, 0x4b, lbl_80481728 + 0x40);
     }
     fp = *(void (**)(char*))(*(int*)self + 0x20);
     fp(self);
@@ -36,10 +36,10 @@ struct Lock { void *p; };
 
 typedef void (*fnptr)(void *, int);
 void fn_8027ACB4(void);
-void fn_8045BE3C(char* file, int line, char* msg, ...);
-void fn_803A02D0(void *p);
-void fn_803A03AC(void *p);
-void fn_804537D4(void *a, void *b);
+void Panic__Q24nw4r2dbFPCciPCce(char* file, int line, char* msg, ...);
+void OSLockMutex(void *p);
+void OSUnlockMutex(void *p);
+void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *a, void *b);
 void fn_802806A4(void *a, void *b);
 extern char lbl_804AABDC[], lbl_804AABB4[], lbl_804A9F5C[], lbl_804A9F38[];
 void fn_8029D124(int *param_1)
@@ -51,21 +51,21 @@ void fn_8029D124(int *param_1)
     fn_8027ACB4();
     iVar1 = param_1[0x8e];
     if (param_1 == 0) {
-        fn_8045BE3C(lbl_804AABDC, 0x9e, lbl_804AABB4);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AABDC, 0x9e, lbl_804AABB4);
     }
     p = (int *)(iVar1 + 0x10);
     local_8 = p;
-    fn_803A02D0(p);
+    OSLockMutex(p);
     if (*(int *)(iVar1 + 4) == 0) {
-        fn_803A03AC(local_8);
+        OSUnlockMutex(local_8);
     } else {
         if (param_1 == 0) {
-            fn_8045BE3C(lbl_804A9F5C, 0x233, lbl_804A9F38);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A9F5C, 0x233, lbl_804A9F38);
         }
-        fn_804537D4((void *)(iVar1 + 4), param_1 + 0x38);
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((void *)(iVar1 + 4), param_1 + 0x38);
         (*(fnptr *)(*param_1 + 0xc))(param_1, -1);
         fn_802806A4((void *)iVar1, param_1);
-        fn_803A03AC(local_8);
+        OSUnlockMutex(local_8);
     }
 }
 #pragma pop
@@ -85,7 +85,7 @@ void *fn_8029D20C(void *self, int deleting)
 // --- auto/text_8029D24C.c
 #pragma push
 extern char lbl_80481728[];
-extern void fn_8045BE3C(char* file, int line, char* msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char* file, int line, char* msg, ...);
 extern void fn_8029DFA0(int, int);
 #pragma global_optimizer off
 void fn_8029D24C(int self, int index)
@@ -95,7 +95,7 @@ void fn_8029D24C(int self, int index)
         ok = 1;
     }
     if (!ok) {
-        fn_8045BE3C(lbl_80481728, 0x7c, lbl_80481728 + 0x69, index, 0, 0x7f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80481728, 0x7c, lbl_80481728 + 0x69, index, 0, 0x7f);
     }
     fn_8029DFA0(self + 0x100, index);
 }

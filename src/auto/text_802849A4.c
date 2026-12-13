@@ -1,22 +1,22 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
-extern "C" char* fn_80291F08(void);
-extern "C" void fn_803A02D0(void* m);
-extern "C" void fn_803A03AC(void* m);
+extern "C" char* GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern "C" void OSLockMutex(void* m);
+extern "C" void OSUnlockMutex(void* m);
 class Lock802849A4 {
 public:
     int unk_0x0;
-    Lock802849A4() { fn_803A02D0(fn_80291F08() + 0x354); }
-    Lock802849A4(int x) { unk_0x0 = x; fn_803A02D0(fn_80291F08() + 0x354); }
-    ~Lock802849A4() { fn_803A03AC(fn_80291F08() + 0x354); }
+    Lock802849A4() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    Lock802849A4(int x) { unk_0x0 = x; OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    ~Lock802849A4() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 };
 class Guard802849A4 {
 public:
     int unk_0x0;
     int unk_0x4;
-    static void lock(Guard802849A4*) { fn_803A02D0(fn_80291F08() + 0x354); }
-    static void unlock(Guard802849A4*) { fn_803A03AC(fn_80291F08() + 0x354); }
+    static void lock(Guard802849A4*) { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    static void unlock(Guard802849A4*) { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
     Guard802849A4() { lock(this); }
     ~Guard802849A4() { unlock(this); }
 };
@@ -32,7 +32,7 @@ extern "C" void fn_80292498(char* mgr, Base802849A4* item);
 extern "C" int fn_802849A4(Item802849A4* p)
 {
     Lock802849A4 lock(0);
-    fn_80292498(fn_80291F08(), p);
+    fn_80292498(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
     p->unk_0xE9 = 1;
     return 1;
 }

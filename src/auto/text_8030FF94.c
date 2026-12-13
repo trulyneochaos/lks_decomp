@@ -3,15 +3,15 @@
 extern char lbl_8048B678[];
 extern char lbl_80498D7C[];
 extern char lbl_80498D54[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 
 void fn_8030FF94(int *self, float x, float y, float z)
 {
     if (self[0] == 0) {
-        fn_8045BE3C(lbl_8048B678, 0x80, lbl_8048B678 + 0x35);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B678, 0x80, lbl_8048B678 + 0x35);
     }
     if (self[0] == 0) {
-        fn_8045BE3C(lbl_80498D7C, 0x8c, lbl_80498D54);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498D7C, 0x8c, lbl_80498D54);
     }
     {
         int *p = (int *)self[0];

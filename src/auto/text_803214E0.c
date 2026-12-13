@@ -7,7 +7,7 @@ public:
     virtual void v18(); virtual void v1C(); virtual void v20(int);
 };
 
-extern "C" void fn_803265D8(int);
+extern "C" void Invalidate__Q34nw4r3g3d8G3DStateFUl(int);
 extern "C" void fn_803214E0(char* p) {
     VObj803214E0* o;
     if (*(unsigned int *)(p + 0xf0) & 1) {
@@ -17,5 +17,5 @@ extern "C" void fn_803214E0(char* p) {
         o = *(VObj803214E0**)(p + 0xe8);
         o->v20(0);
     }
-    fn_803265D8(4);
+    Invalidate__Q34nw4r3g3d8G3DStateFUl(4);
 }

@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8048DE18[];
 extern char lbl_804AFA50[];
 extern char lbl_804AFA36[];
@@ -18,10 +18,10 @@ void *fn_8033442C(int *src, void *dst)
     int test;
 
     if (((unsigned int)dst & 3) != 0) {
-        fn_8045BE3C(lbl_8048DE18, 0x303, lbl_8048DE18 + 0x6a);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, 0x303, lbl_8048DE18 + 0x6a);
     }
     if (*src == 0) {
-        fn_8045BE3C(lbl_804AFA50, 0xaf, lbl_804AFA36, lbl_804AFA2B, (int)&lbl_80556CFC);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AFA50, 0xaf, lbl_804AFA36, lbl_804AFA2B, (int)&lbl_80556CFC);
     }
     p = (unsigned char *)*src;
     d[0] = p[0];
@@ -31,7 +31,7 @@ void *fn_8033442C(int *src, void *dst)
     *((int *)(d + 4)) = *((int *)(p + 4));
     test = (int)dst & 3;
     if (test != 0) {
-        fn_8045BE3C(lbl_8049828C, 0xaf, lbl_80498266);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049828C, 0xaf, lbl_80498266);
     }
     return dst;
 }

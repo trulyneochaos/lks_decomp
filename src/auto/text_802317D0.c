@@ -3,7 +3,7 @@
 
 extern char *lbl_80557A30;
 extern void fn_8020A2F4(void);
-extern char *fn_803C9838(void *, char *, unsigned short, int, void (*)(void));
+extern char *bsearch(void *, char *, unsigned short, int, void (*)(void));
 void fn_802317D0(char *self, unsigned short id)
 {
     struct {
@@ -14,7 +14,7 @@ void fn_802317D0(char *self, unsigned short id)
     char *entry;
 
     key.id = id;
-    entry = fn_803C9838(&key, *(char **)(lbl_80557A30 + 0xc8),
+    entry = bsearch(&key, *(char **)(lbl_80557A30 + 0xc8),
                         *(unsigned short *)(lbl_80557A30 + 0xe6), 0x68, fn_8020A2F4);
     *(char **)(self + 4) = entry;
     if (entry != 0)

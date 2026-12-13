@@ -3,10 +3,10 @@
 
 extern char lbl_80498398[];
 extern char lbl_80498372[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int *fn_80337D4C(int *p, unsigned int v)
 {
     *p = v;
-    (void)(((v & 3) == 0) || (fn_8045BE3C(lbl_80498398, 0x3a, lbl_80498372), 0));
+    (void)(((v & 3) == 0) || (Panic__Q24nw4r2dbFPCciPCce(lbl_80498398, 0x3a, lbl_80498372), 0));
     return p;
 }

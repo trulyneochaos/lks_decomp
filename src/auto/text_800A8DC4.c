@@ -5,7 +5,7 @@ extern int fn_800A8E80(void *);
 extern float *fn_800A8EB8(void *, int);
 extern void fn_8004CCE0(float *, float, float, float);
 extern void fn_8004BFF4(float *, const float *, const float *);
-extern void fn_803A75E4(const float *, float *);
+extern void PSVECNormalize(const float *, float *);
 extern float lbl_805592E8;
 #pragma optimize_for_size on
 void fn_800A8DC4(float *out, char *self)
@@ -19,6 +19,6 @@ void fn_800A8DC4(float *out, char *self)
         fn_8004BFF4(out, out, point);
     }
     if (lbl_805592E8 != out[0] || lbl_805592E8 != out[1] || lbl_805592E8 != out[2]) {
-        fn_803A75E4(out, out);
+        PSVECNormalize(out, out);
     }
 }

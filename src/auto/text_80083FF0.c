@@ -1,15 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_80372564(void*);
-void fn_80372514(void*, void*);
-int fn_80372590(void*);
+int IsValid__Q34nw4r2ef10HandleBaseCFv(void*);
+void __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(void*, void*);
+int GetPtr__Q34nw4r2ef10HandleBaseCFv(void*);
 int fn_80083FF0(char* p)
 {
     char buf[16];
-    if (fn_80372564(p + 4) == 0) {
+    if (IsValid__Q34nw4r2ef10HandleBaseCFv(p + 4) == 0) {
         return 0;
     }
-    fn_80372514(buf, p + 4);
-    return fn_80372590(buf);
+    __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(buf, p + 4);
+    return GetPtr__Q34nw4r2ef10HandleBaseCFv(buf);
 }

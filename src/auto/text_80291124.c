@@ -5,11 +5,11 @@ extern char lbl_804AA3CC[];
 extern char lbl_804AA3A8[];
 extern char lbl_804AA3FC[];
 extern char lbl_804AA3D8[];
-extern char *fn_80291F08(void);
-extern void fn_803A02D0(void *);
-extern void fn_803A03AC(void *);
-extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern void fn_804537D4(void *, int);
+extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern void OSLockMutex(void *);
+extern void OSUnlockMutex(void *);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, int);
 extern void fn_8027AF98(int, int);
 typedef struct {
     char pad[0x50];
@@ -19,19 +19,19 @@ typedef struct {
 void fn_80291124(int param_1, int param_2)
 {
     int *p = (int *)&param_1;
-    fn_803A02D0(fn_80291F08() + 0x354);
+    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (param_2 == 0) {
-        fn_8045BE3C(lbl_804AA3CC, 0x233, lbl_804AA3A8);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA3CC, 0x233, lbl_804AA3A8);
     }
-    fn_804537D4((char *)param_1 + 0xc, param_2 + 0xf0);
-    fn_803A03AC(fn_80291F08() + 0x354);
-    fn_803A02D0(fn_80291F08() + 0x354);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((char *)param_1 + 0xc, param_2 + 0xf0);
+    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (param_2 == 0) {
-        fn_8045BE3C(lbl_804AA3FC, 0x233, lbl_804AA3D8);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA3FC, 0x233, lbl_804AA3D8);
     }
-    fn_804537D4((void *)param_1, param_2 + 0xe8);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((void *)param_1, param_2 + 0xe8);
     fn_8027AF98(param_2, param_1);
-    fn_803A03AC(fn_80291F08() + 0x354);
+    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 typedef struct {
     char pad[0x50];

@@ -9,14 +9,14 @@ typedef struct E8016615C { unsigned short a, b, c, d; } E8016615C;
 typedef struct S8016615C { char pad[0x10]; R8016615C e[3]; } S8016615C;
 extern char lbl_804A26E7[];
 extern char lbl_804A26BF[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 unsigned long long fn_8016615C(S8016615C *self, unsigned int idx)
 {
     E8016615C *e;
     unsigned int x, y;
     if (idx >= 3) {
-        fn_8045BE3C(lbl_804A26E7, 0x8c, lbl_804A26BF);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A26E7, 0x8c, lbl_804A26BF);
     }
     e = &((E8016615C *)((char *)self + 0x10))[idx];
     x = e->a << 16;

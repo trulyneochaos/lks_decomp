@@ -17,6 +17,9 @@ orig/*/*
 *.map
 *.MAP
 
+# Prototype research corpus (local only)
+/Research/prototype/
+
 # Build files
 build/
 .ninja_*

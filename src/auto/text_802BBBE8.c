@@ -6,7 +6,7 @@ extern char lbl_804A23FC[];
 extern float lbl_8055D918;
 void fn_80126508(void);
 void fn_801B6E6C(void *);
-void fn_803C5434(void *, void *, void *, int, int);
+void __construct_array(void *, void *, void *, int, int);
 void fn_80157F24(void);
 void dtor_8004B794(void);
 char *fn_802BBBE8(char *self)
@@ -19,7 +19,7 @@ char *fn_802BBBE8(char *self)
     p = self + 0x44;
     fn_801B6E6C(p);
     *(void **)p = lbl_804A23FC;
-    fn_803C5434(p + 0x8c, fn_80157F24, dtor_8004B794, 4, 1);
+    __construct_array(p + 0x8c, fn_80157F24, dtor_8004B794, 4, 1);
     f = lbl_8055D918;
     *(unsigned char *)(self + 0xc) = 0xe8;
     *(int *)(self + 0x10) = -1;

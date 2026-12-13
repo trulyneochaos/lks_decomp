@@ -3,7 +3,7 @@
 extern char lbl_805579FC[];
 extern const short lbl_80557A04;
 
-void fn_803C0668(int, int, int);
+void GXBegin(int, int, int);
 void fn_8021EC14(short x, short y, short w, short h, short a)
 {
     extern char lbl_805579FC[];
@@ -20,7 +20,7 @@ void fn_8021EC14(short x, short y, short w, short h, short a)
     short x3 = (short)(y + d0);
     short x4 = (short)(y - d1);
 
-    fn_803C0668(0x80, 0, 4);
+    GXBegin(0x80, 0, 4);
     *(volatile unsigned short *)0xcc008000 = x;
     *(volatile unsigned short *)0xcc008000 = x4;
     *(volatile unsigned short *)0xcc008000 = w;

@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void *__va_arg(void *, int);
-extern char lbl_804C82E8[];
+extern char _current_locale[];
 
 typedef struct {
     unsigned char left;
@@ -88,7 +88,7 @@ char *parse_format_803CA7F4(const char *p, void *arg, fmt_t *f)
   }
   else
   {
-    while (((c < 0) || (c >= 0x100)) ? (0) : (((glob_t *) lbl_804C82E8)->ct->ctype[c] & 8))
+    while (((c < 0) || (c >= 0x100)) ? (0) : (((glob_t *) _current_locale)->ct->ctype[c] & 8))
     {
       lf.width = ((lf.width * 10) + c) - '0';
       c = *(++q);
@@ -112,7 +112,7 @@ char *parse_format_803CA7F4(const char *p, void *arg, fmt_t *f)
     }
     else
     {
-      while (((c < 0) || (c >= 0x100)) ? (0) : (((glob_t *) lbl_804C82E8)->ct->ctype[c] & 8))
+      while (((c < 0) || (c >= 0x100)) ? (0) : (((glob_t *) _current_locale)->ct->ctype[c] & 8))
       {
         lf.prec = ((lf.prec * 10) + c) - '0';
         c = *(++q);

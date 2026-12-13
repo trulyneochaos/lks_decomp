@@ -3,7 +3,7 @@
 
 extern int sprintf(char *, const char *, ...);
 extern int fn_8020DBD4(void);
-extern char *fn_803CE738(void *p, int c);
+extern char *strrchr(void *p, int c);
 extern char lbl_804747E7[];
 int fn_8020D20C(int a, void *b, char *c)
 {
@@ -17,7 +17,7 @@ int fn_8020D20C(int a, void *b, char *c)
     p = (char *)fn_8020DBD4();
     if (p == 0)
         return 0;
-    n = (int)fn_803CE738(p + 0x18, 0x2f);
+    n = (int)strrchr(p + 0x18, 0x2f);
     if (n != 0) {
         n++;
         sprintf(c, lbl_804747E7 + 0x9a, n);

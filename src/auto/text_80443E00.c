@@ -7,7 +7,7 @@ extern void *lbl_80554200[];
 extern char fn_8043DB50[];
 extern void fn_803DF160(void *, void *);
 extern void fn_8043DC78(void *);
-extern void fn_803C552C(void *, void *, int, int);
+extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80442FB4(void *, int);
 extern void __dl__FPv(void *);
 void *fn_80443F28(void *self, int flag)
@@ -23,7 +23,7 @@ void *fn_80443F28(void *self, int flag)
             *(int *)((char *)self + 0x28) = 0;
         }
         fn_8043DC78((char *)self + 0xe4);
-        fn_803C552C((char *)self + 0xd4, fn_8043DB50, 4, 4);
+        __destroy_arr((char *)self + 0xd4, fn_8043DB50, 4, 4);
         fn_80442FB4(self, 0);
         if (0 < flag) {
             __dl__FPv(self);

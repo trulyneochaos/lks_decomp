@@ -3,7 +3,7 @@
 
 extern char lbl_804AAA7C[];
 extern char lbl_804AAA58[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 #pragma use_lmw_stmw on
@@ -18,9 +18,9 @@ void fn_8029C898(char *self, unsigned char value) {
     node = *(char **)(self + 8);
     while (node != head) {
         next = *(char **)node;
-        if (node == 0) fn_8045BE3C(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+        if (node == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
         if (*(unsigned char *)(node - 0x78) != 0) {
-            if (node == 0) fn_8045BE3C(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+            if (node == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
             *(unsigned char *)(node - 0x72) |= value;
         }
         node = next;

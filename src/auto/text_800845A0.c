@@ -11,10 +11,10 @@ typedef struct {
     HandleTarget* target;
 } WordPair;
 
-int fn_80372564(const WordPair* handle);
-void fn_80372514(WordPair* dst, const WordPair* src);
-HandleTarget* fn_80372590(const WordPair* handle);
-void fn_8036D4B8(void* self, void* arg);
+int IsValid__Q34nw4r2ef10HandleBaseCFv(const WordPair* handle);
+void __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(WordPair* dst, const WordPair* src);
+HandleTarget* GetPtr__Q34nw4r2ef10HandleBaseCFv(const WordPair* handle);
+void SetRootMtx__Q34nw4r2ef6EffectFRCQ34nw4r4math5MTX34(void* self, void* arg);
 
 void fn_800845A0(char* self, void* arg) {
     WordPair pair;
@@ -22,24 +22,24 @@ void fn_800845A0(char* self, void* arg) {
     HandleTarget* target;
     int valid;
 
-    if (fn_80372564((WordPair*)(self + 4)) == 0) {
+    if (IsValid__Q34nw4r2ef10HandleBaseCFv((WordPair*)(self + 4)) == 0) {
         valid = 0;
     } else {
-        if (fn_80372564((WordPair*)(self + 4)) == 0) {
+        if (IsValid__Q34nw4r2ef10HandleBaseCFv((WordPair*)(self + 4)) == 0) {
             target = 0;
         } else {
-            fn_80372514(&pair, (WordPair*)(self + 4));
-            target = fn_80372590(&pair);
+            __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(&pair, (WordPair*)(self + 4));
+            target = GetPtr__Q34nw4r2ef10HandleBaseCFv(&pair);
         }
         valid = target != 0;
     }
     if (valid != 0) {
-        if (fn_80372564((WordPair*)(self + 4)) == 0) {
+        if (IsValid__Q34nw4r2ef10HandleBaseCFv((WordPair*)(self + 4)) == 0) {
             target = 0;
         } else {
-            fn_80372514(&pair2, (WordPair*)(self + 4));
-            target = fn_80372590(&pair2);
+            __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(&pair2, (WordPair*)(self + 4));
+            target = GetPtr__Q34nw4r2ef10HandleBaseCFv(&pair2);
         }
-        fn_8036D4B8(target, arg);
+        SetRootMtx__Q34nw4r2ef6EffectFRCQ34nw4r4math5MTX34(target, arg);
     }
 }

@@ -10,7 +10,7 @@ typedef struct {
 
 #pragma far_addr on
 extern char fn_80371A98;
-int fn_80453610(void *, void *);
+int List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 void fn_8036D3E8(int, char *, Entry80371B *, int, void *);
 
 #pragma use_lmw_stmw on
@@ -18,11 +18,11 @@ void fn_8036D3E8(int, char *, Entry80371B *, int, void *);
 int fn_80371BD8(char *self, void (*cb)(void *, int), int arg, int flag, int doall)
 {
     int count = 0;
-    char *entry = (char *)fn_80453610(self + 0xc0, 0);
+    char *entry = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, 0);
     char *next;
 
     while (entry != 0) {
-        next = (char *)fn_80453610(self + 0xc0, entry);
+        next = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, entry);
         if (flag != 0 || *(int *)(entry + 0xc) == 1) {
             cb(entry, arg);
             count++;

@@ -17,9 +17,9 @@ typedef struct {
 extern char lbl_804B1B04[];
 extern char lbl_804B1AE0[];
 
-extern void fn_8042C724(void *);
-extern char *fn_8042C838(void *, int);
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void TPLBind(void *);
+extern char *TPLGet(void *, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8038A5FC(unsigned int *self, unsigned char *a, int b)
 {
     unsigned char *blk;
@@ -29,16 +29,16 @@ void fn_8038A5FC(unsigned int *self, unsigned char *a, int b)
     int n;
 
     if (*(unsigned int *)(a + 8) < 0x80000000u) {
-        fn_8042C724(a);
+        TPLBind(a);
     }
-    blk = (unsigned char *)fn_8042C838(a, b);
+    blk = (unsigned char *)TPLGet(a, b);
     p = *(unsigned char **)blk;
     self[0] = *(unsigned int *)(p + 8);
     *(unsigned short *)((char *)self + 0xa) = *(unsigned short *)p;
     *(unsigned short *)((char *)self + 0x8) = *(unsigned short *)(p + 2);
     n = *(int *)(p + 4);
     if (n > 0xf) {
-        fn_8045BE3C(lbl_804B1B04, 0x77, lbl_804B1AE0);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B1B04, 0x77, lbl_804B1AE0);
     }
     v = self[6];
     self[6] = (v & 0x0fffffff) | (n << 28);

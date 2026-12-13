@@ -13,7 +13,7 @@ public:
 class C8007C188;
 extern "C" int fn_8007C0BC(C8007C188*);
 extern "C" void* fn_8007E62C(C8007C188*);
-extern "C" void fn_8045BE3C();
+extern "C" void Panic__Q24nw4r2dbFPCciPCce();
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
@@ -25,7 +25,7 @@ extern "C" int fn_8007C188(C8007C188* self)
         try {
             r = 0;
         } catch (...) {
-            fn_8045BE3C();
+            Panic__Q24nw4r2dbFPCciPCce();
         }
         return r;
     }

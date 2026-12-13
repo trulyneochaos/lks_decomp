@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80493414[];
-extern void fn_8045BE3C(const char*, int, const char*, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 struct Unk8038AF94 { char pad[0xdc]; unsigned char table[8][2]; };
 
 unsigned char fn_8038AF94(char* self, unsigned int idx)
 {
     if (idx >= 0x10) {
-        fn_8045BE3C(lbl_80493414, 0x200, lbl_80493414 + 0x130);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x200, lbl_80493414 + 0x130);
     }
     return *(unsigned char*)(self + 0xdc + (idx / 4) * 2 + idx % 4);
 }

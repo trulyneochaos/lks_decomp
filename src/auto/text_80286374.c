@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8047C5C4[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma global_optimizer off
 void fn_80286374(char *self, int arg)
 {
@@ -12,7 +12,7 @@ void fn_80286374(char *self, int arg)
         ok = 1;
     }
     if (!ok) {
-        fn_8045BE3C(lbl_8047C5C4, 0x26, lbl_8047C5C4 + 0x11, arg, 0, 0x10);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C5C4, 0x26, lbl_8047C5C4 + 0x11, arg, 0, 0x10);
     }
     *(char *)(self + 4) = arg;
 }

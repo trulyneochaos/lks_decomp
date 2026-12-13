@@ -16,8 +16,8 @@ typedef struct {
     Node *head;
 } List;
 
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
-extern Node *fn_8045371C(int *count, Node **it);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern Node *Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(int *count, Node **it);
 
 #pragma use_lmw_stmw on
 void fn_80381D88(List *list, unsigned int id)
@@ -28,7 +28,7 @@ void fn_80381D88(List *list, unsigned int id)
     Node *removed;
 
     if (list == 0) {
-        fn_8045BE3C((const char *)0x80492304, 0x415, (const char *)0x80492347);
+        Panic__Q24nw4r2dbFPCciPCce((const char *)0x80492304, 0x415, (const char *)0x80492347);
     }
     next = list->head;
     cur = (Node *)&list->head;
@@ -37,14 +37,14 @@ void fn_80381D88(List *list, unsigned int id)
         next = node->next;
         if (id != 0) {
             if (node == 0) {
-                fn_8045BE3C((const char *)0x804B126C, 0x23d, (const char *)0x804B1248);
+                Panic__Q24nw4r2dbFPCciPCce((const char *)0x804B126C, 0x23d, (const char *)0x804B1248);
             }
             if (node->id != id) goto advance;
         }
         removed = node;
-        fn_8045371C((int *)list, &removed);
+        Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((int *)list, &removed);
         if (node == 0) {
-            fn_8045BE3C((const char *)0x804B126C, 0x23d, (const char *)0x804B1248);
+            Panic__Q24nw4r2dbFPCciPCce((const char *)0x804B126C, 0x23d, (const char *)0x804B1248);
         }
         node->id = 0;
         node->unk_0xc = 0;

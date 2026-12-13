@@ -34,7 +34,7 @@ struct SUnk80457CCC {
 extern void* fn_80455A90(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern void* fn_80455A3C(void*);
-extern char lbl_804D6A88[];
+extern char __vt__Q34nw4r2ut7ResFont[];
 typedef struct {
     unsigned int v[3];
 } Unk_804D6A20;
@@ -134,7 +134,7 @@ int fn_80455B88(void *p)
     return (*(signed char **)((char *)p + 0x14))[1];
 }
 
-extern void fn_8045645C(void* p);
+extern void __ct__Q34nw4r2ut10CharWriterFv(void* p);
 extern float lbl_8055F908;
 extern float lbl_8055F90C;
 extern char lbl_805585C8[4];
@@ -175,7 +175,7 @@ void fn_80455C88(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
-void fn_80455DF0(void *p, void *a, unsigned int arg)
+void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void *p, void *a, unsigned int arg)
 {
   void *node;
   if (arg == (*((unsigned short *) (((char *) p) + 0x18))))
@@ -227,14 +227,14 @@ unsigned char fn_80455F6C(void *self)
     return (*(unsigned char **)((char *)self + 0x14))[7];
 }
 
-void* fn_80456154(void** p)
+void* __ct__Q34nw4r2ut7ResFontFv(void** p)
 {
     fn_80455A3C(p);
-    *p = lbl_804D6A88;
+    *p = __vt__Q34nw4r2ut7ResFont;
     return p;
 }
 
-void *fn_80456190(void *p, int flag)
+void *__dt__Q34nw4r2ut7ResFontFv(void *p, int flag)
 {
     if (p != 0) {
         fn_80455A90(p, 0);
@@ -245,13 +245,13 @@ void *fn_80456190(void *p, int flag)
     return p;
 }
 
-void* fn_8045632C(void* p)
+void* RemoveResource__Q34nw4r2ut7ResFontFv(void* p)
 {
     return fn_80455ADC(p);
 }
 
 #pragma auto_inline off
-void *fn_8045667C(void *p, int flag)
+void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag)
 {
     if (p != 0 && flag > 0) {
         __dl__FPv(p);
@@ -261,7 +261,7 @@ void *fn_8045667C(void *p, int flag)
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80457114(SUnk80457CCC* p, float a, float b)
+extern "C" void SetFontSize__Q34nw4r2ut10CharWriterFff(SUnk80457CCC* p, float a, float b)
 {
     float m = (float)p->unk48->v10();
     float n = (float)p->unk48->v0C();
@@ -274,19 +274,19 @@ extern "C" void fn_80457114(SUnk80457CCC* p, float a, float b)
 
 #pragma push
 #pragma cplusplus on
-extern "C" float fn_804572B0(SUnk80457CCC* p)
+extern "C" float GetFontHeight__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     return (float)p->unk48->v10() * p->unk28;
 }
 
 extern const double lbl_8055F8F0;
-extern "C" float fn_80457310(SUnk80457CCC* p)
+extern "C" float GetFontAscent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     float value = (float)p->unk48->v14();
     return p->unk28 * value;
 }
 
-extern "C" float fn_80457370(SUnk80457CCC* p)
+extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     return (float)p->unk48->v18() * p->unk28;
 }
@@ -298,7 +298,7 @@ extern "C" float fn_80457370(SUnk80457CCC* p)
 void* fn_80457C18(void* p)
 {
     float y, x;
-    fn_8045645C(p);
+    __ct__Q34nw4r2ut10CharWriterFv(p);
     x = lbl_8055F908;
     y = lbl_8055F90C;
     *(float*)((char*)p + 0x50) = y;
@@ -310,12 +310,12 @@ void* fn_80457C18(void* p)
     return p;
 }
 #pragma global_optimizer reset
-extern void *fn_8045667C(void *p, int flag);
+extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
 #pragma dont_inline on
 void *dtor_80457C74(void *p, int flag)
 {
     if (p != 0) {
-        fn_8045667C(p, 0);
+        __dt__Q34nw4r2ut10CharWriterFv(p, 0);
         if (flag > 0) {
             __dl__FPv(p);
         }
@@ -333,12 +333,12 @@ extern "C" float fn_80457CCC(SUnk80457CCC* p)
 }
 #pragma pop
 
-extern void *fn_8045667C(void *p, int flag);
+extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
 #pragma dont_inline on
 void *dtor_8045A084(void *p, int flag)
 {
     if (p != 0) {
-        fn_8045667C(p, 0);
+        __dt__Q34nw4r2ut10CharWriterFv(p, 0);
         if (flag > 0) {
             __dl__FPv(p);
         }

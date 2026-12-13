@@ -21,7 +21,7 @@ void *dtor_802804E8(void *self, int deleting)
 // --- auto/text_80280528.c
 #pragma push
 extern char lbl_8047B4A8[];
-extern void fn_8045BE3C(const char*, int, const char*, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 void fn_80280528(unsigned int *head, unsigned int start, unsigned int size)
@@ -32,7 +32,7 @@ void fn_80280528(unsigned int *head, unsigned int start, unsigned int size)
     volatile int level;
 
     if (start == 0) {
-        fn_8045BE3C(lbl_8047B4A8, 0x44, lbl_8047B4A8 + 0x15);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047B4A8, 0x44, lbl_8047B4A8 + 0x15);
     }
     level = OSDisableInterrupts();
     end = (unsigned int *)(start + size);

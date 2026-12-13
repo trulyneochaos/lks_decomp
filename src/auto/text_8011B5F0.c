@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8045BE3C();
+extern void Panic__Q24nw4r2dbFPCciPCce();
 extern int fn_801009C0();
 extern int fn_800FB238();
 extern void fn_8031D6F0();
@@ -15,7 +15,7 @@ void fn_8011B5F0(int param_1, int param_2, int param_3)
 
   iVar1 = param_2 + param_3 * 0x10;
   if (*(int *)(iVar1 + 0xcc4) == 0) {
-    fn_8045BE3C(&lbl_8049719D, 0x38, &lbl_8049717D);
+    Panic__Q24nw4r2dbFPCciPCce(&lbl_8049719D, 0x38, &lbl_8049717D);
   }
   iVar1 = *(int *)(iVar1 + 0xcc4);
   if (iVar1 == 0) {

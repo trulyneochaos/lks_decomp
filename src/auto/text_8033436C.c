@@ -4,11 +4,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8048DE18[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8033436C(int *param_1, unsigned char param_2)
 {
     if (*param_1 == 0)
-        fn_8045BE3C(lbl_8048DE18, 0x2d9, lbl_8048DE18 + 0xf);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, 0x2d9, lbl_8048DE18 + 0xf);
     if (*param_1 != 0)
         *(unsigned char *)*param_1 = param_2;
 }

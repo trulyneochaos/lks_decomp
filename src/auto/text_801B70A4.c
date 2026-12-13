@@ -9,12 +9,12 @@ public:
     virtual void slot0C();
 };
 
-extern "C" void fn_80289BEC(void* p, int v);
+extern "C" void StopAllSound__Q34nw4r3snd10SoundActorFi(void* p, int v);
 
 extern "C" void fn_801B70A4(char* self)
 {
     if (*(Object801B70A4**)(self + 4) != 0) {
-        fn_80289BEC(*(Object801B70A4**)(self + 4), 0);
+        StopAllSound__Q34nw4r3snd10SoundActorFi(*(Object801B70A4**)(self + 4), 0);
         (*(Object801B70A4**)(self + 4))->slot08(-1);
         *(Object801B70A4**)(self + 4) = 0;
     }

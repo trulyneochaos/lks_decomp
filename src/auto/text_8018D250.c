@@ -9,7 +9,7 @@ int fn_8017FA20(void);
 int fn_801811E4(void);
 int fn_80180A94(void);
 void *fn_8007342C(int, int);
-void fn_8039A500(void *, int);
+void DCStoreRange(void *, int);
 int fn_80229574(int, int, void *);
 void fn_8018DDF4(int, int);
 extern void OSReport(const char *, ...);
@@ -50,7 +50,7 @@ int fn_8018D250(int unused, int flag)
   }
   dest = fn_8007342C(size, a);
   memcpy(dest, buf, size);
-  fn_8039A500(dest, size);
+  DCStoreRange(dest, size);
   if (fn_80229574(c, new_var, dest) == 0)
   {
     OSReport(lbl_8046DE88 + 0xa4, new_var);

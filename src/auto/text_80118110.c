@@ -5,7 +5,7 @@ void dtor_80228C5C(void *, int);
 void dtor_802BE61C(void *, int);
 void dtor_8018B89C(void *, int);
 void dtor_800728BC(void *, int);
-void fn_803C552C(void *, void *, int, int);
+void __destroy_arr(void *, void *, int, int);
 void __dl__FPv(void *);
 extern char dtor_800740A0[];
 void *dtor_80118110(void *self, int flag)
@@ -18,7 +18,7 @@ void *dtor_80118110(void *self, int flag)
             dtor_800728BC((char *)self + 0x51c, -1);
         }
         if ((char *)self + 0xc != 0 && (char *)self + 0x38 != 0) {
-            fn_803C552C((char *)self + 0x40, dtor_800740A0, 0x158, 1);
+            __destroy_arr((char *)self + 0x40, dtor_800740A0, 0x158, 1);
         }
         if (flag > 0) {
             __dl__FPv(self);

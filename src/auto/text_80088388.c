@@ -4,7 +4,7 @@
 extern const float lbl_80558B18;
 extern const float lbl_80558B1C;
 extern float fn_80084CA0(void);
-void fn_80316324(void *p);
+void Destroy__Q34nw4r3g3d6G3dObjFv(void *p);
 void fn_80084F78(void *p, int a);
 void fn_8007351C(void *p, int a);
 void fn_80088388(char *self, int param)
@@ -13,7 +13,7 @@ void fn_80088388(char *self, int param)
     char *p;
 
     if (*(void **)(self + 8) != 0) {
-        fn_80316324(*(void **)(self + 8));
+        Destroy__Q34nw4r3g3d6G3dObjFv(*(void **)(self + 8));
         i = 0;
         p = self;
         do {

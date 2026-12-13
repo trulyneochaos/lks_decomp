@@ -3,11 +3,11 @@
 
 extern unsigned int lbl_80557750;
 extern unsigned char lbl_804DBAB8[];
-void fn_803A2B6C(void *);
+void OSResumeThread(void *);
 void fn_800FA8D0(void)
 {
     if (lbl_80557750 == 0) {
         return;
     }
-    fn_803A2B6C(lbl_804DBAB8);
+    OSResumeThread(lbl_804DBAB8);
 }

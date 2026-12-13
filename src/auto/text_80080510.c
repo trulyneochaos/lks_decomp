@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80081370(void *p);
-extern void fn_80291C84(void);
+extern void ShutdownSoundSystem__Q34nw4r3snd11SoundSystemFv(void);
 extern void fn_803B57B8(void);
 void fn_80080510(unsigned char *self) {
     unsigned char i;
@@ -12,7 +12,7 @@ void fn_80080510(unsigned char *self) {
             fn_80081370((void *)(*(int *)(self + 0x28) + i * 0x150));
         }
     }
-    fn_80291C84();
+    ShutdownSoundSystem__Q34nw4r3snd11SoundSystemFv();
     fn_803B57B8();
     self[0x24] = 0;
 }

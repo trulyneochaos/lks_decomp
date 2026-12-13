@@ -7,7 +7,7 @@ void *fn_803C58FC(void)
     return lbl_804C7D84;
 }
 
-unsigned int fn_803C5908(double x)
+unsigned int __cvt_fp2unsigned(double x)
 {
     unsigned int r = 0;
     if (x >= 0.0) {
@@ -25,7 +25,7 @@ unsigned int fn_803C5908(double x)
     return r;
 }
 
-unsigned int fn_803C5EA8(unsigned int hi, unsigned int lo, int n)
+unsigned int __shl2i(unsigned int hi, unsigned int lo, int n)
 {
     return (hi << n) | (lo >> (32 - n)) | (lo << (n - 32));
 }

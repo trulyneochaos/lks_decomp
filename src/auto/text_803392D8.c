@@ -5,19 +5,19 @@
 
 extern char lbl_804AFC06[], lbl_804AFBEC[], lbl_804AFBDE[];
 extern char lbl_80556D50;
-extern void fn_8045BE3C(char *, int, char *, char *, char *, ...);
-extern void fn_8039A500(int, int);
-extern void fn_8039A55C(int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, char *, char *, ...);
+extern void DCStoreRange(int, int);
+extern void DCStoreRangeNoSync(int, int);
 void fn_803392D8(int *self, int flag)
 {
     int h;
     if (*self == 0) {
-        fn_8045BE3C(lbl_804AFC06, 0x2c, lbl_804AFBEC, lbl_804AFBDE, &lbl_80556D50);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AFC06, 0x2c, lbl_804AFBEC, lbl_804AFBDE, &lbl_80556D50);
     }
     h = *self;
     if (flag != 0) {
-        fn_8039A500(h, 0xe0);
+        DCStoreRange(h, 0xe0);
     } else {
-        fn_8039A55C(h, 0xe0);
+        DCStoreRangeNoSync(h, 0xe0);
     }
 }

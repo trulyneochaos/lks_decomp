@@ -4,7 +4,7 @@
 // --- auto/text_802896D8.c
 #pragma push
 extern char lbl_8047CDB4[];
-extern void fn_8045BE3C(char *, int, char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern int fn_80289F44(void *, void *);
 typedef struct S802896D8 {
     int a; int pad4; int b; int pad0c; int pad10; int c; int pad18;
@@ -14,7 +14,7 @@ int fn_802896D8(int unused, void *self) {
     S802896D8 s;
     int v;
     if (self == 0) {
-        fn_8045BE3C(lbl_8047CDB4, 0x43, lbl_8047CDB4 + 0x17);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047CDB4, 0x43, lbl_8047CDB4 + 0x17);
     }
     v = 0;
     if (fn_80289F44(self, &s) != 0) {

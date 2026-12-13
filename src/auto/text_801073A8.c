@@ -5,7 +5,7 @@ extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
 extern void *fn_8010936C(void *);
 extern void *fn_80107460(void *);
-extern void *fn_803C5274(void *, void *, void *, int, int);
+extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_803C7660(void *, void *, void *);
 extern void fn_80109454(void *);
 
@@ -18,7 +18,7 @@ extern "C" void fn_801073A8(void **self, void *heap)
     void *array = fn_8007342C(0x1c30, heap);
     if (array) {
         try {
-            array = fn_803C5274(array, (void *)fn_8010936C, (void *)fn_80107460, 0x320, 9);
+            array = __construct_new_array(array, (void *)fn_8010936C, (void *)fn_80107460, 0x320, 9);
         } catch (...) {
             fn_8007351C(array, heap);
             fn_803C7660(0, 0, 0);

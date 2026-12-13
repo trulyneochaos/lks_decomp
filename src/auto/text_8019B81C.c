@@ -11,7 +11,7 @@ typedef struct {
 typedef __va_list_struct va_list[1];
 extern void __builtin_va_info(void *);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-extern void fn_803CCA5C(int, int, va_list);
+extern void vsprintf(int, int, va_list);
 #pragma use_lmw_stmw on
 int fn_8019B81C(int a, int b, ...)
 {
@@ -19,6 +19,6 @@ int fn_8019B81C(int a, int b, ...)
     int r = a;
 
     va_start(ap, b);
-    fn_803CCA5C(r, b, ap);
+    vsprintf(r, b, ap);
     return r;
 }

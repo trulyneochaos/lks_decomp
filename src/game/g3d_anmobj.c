@@ -5,7 +5,7 @@
 #pragma push
 extern char lbl_8048966C[];
 float fn_803D4D3C(float a, float b);
-void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern float lbl_8055E390;
 float fn_802FCBA0(float a, float b, float c)
 {
@@ -13,7 +13,7 @@ float fn_802FCBA0(float a, float b, float c)
     float e;
 
     if (a >= b)
-        fn_8045BE3C(lbl_8048966C, 0x26, lbl_8048966C + 0xf);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048966C, 0x26, lbl_8048966C + 0xf);
     d = b - a;
     if (c == lbl_8055E390) {
         e = fn_803D4D3C(c, d);

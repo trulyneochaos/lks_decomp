@@ -8,7 +8,7 @@ typedef struct {
 
 
 extern char lbl_804810C4[];
-extern void fn_8045BE3C(char *file, int line, char *str, int a, int b, int c);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *str, int a, int b, int c);
 void fn_8029A3DC(char *self, int index, float *src)
 {
     int ok = 0;
@@ -17,7 +17,7 @@ void fn_8029A3DC(char *self, int index, float *src)
         ok = 1;
     }
     if (ok == 0) {
-        fn_8045BE3C(lbl_804810C4, 0x311, lbl_804810C4 + 0x1dd, index, 0, 4);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x311, lbl_804810C4 + 0x1dd, index, 0, 4);
     }
     {
         float *dst = (float *)(self + index * 0x18);

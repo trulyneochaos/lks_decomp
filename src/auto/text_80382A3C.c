@@ -2,14 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80492970[];
-void fn_8045BE3C(const char *file, int line, const char *msg);
+void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
 void fn_80382A3C(int self, unsigned int *src, unsigned int count)
 {
     unsigned int i;
     float *dst;
 
     if (*(unsigned char *)self < count) {
-        fn_8045BE3C(lbl_80492970, 0x9e, lbl_80492970 + 0x5b);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80492970, 0x9e, lbl_80492970 + 0x5b);
     }
     if (*(unsigned char *)(self + 1) < count) {
         *(unsigned char *)(self + 1) = count;

@@ -3,7 +3,7 @@
 
 #pragma global_optimizer off
 extern char lbl_80479F08[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 float fn_8027989C(char *self, int index)
 {
     int valid = 0;
@@ -12,7 +12,7 @@ float fn_8027989C(char *self, int index)
         valid = 1;
     }
     if (!valid) {
-        fn_8045BE3C(lbl_80479F08, 43, lbl_80479F08 + 0x14, index, 0, 3);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479F08, 43, lbl_80479F08 + 0x14, index, 0, 3);
     }
     return ((float *)(self + 0x30))[index];
 }

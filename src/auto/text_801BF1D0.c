@@ -4,7 +4,7 @@
 extern void fn_801BF9B8(char *p, unsigned int idx);
 extern void *fn_801C0738(void *self, unsigned int idx);
 extern int strcmp(const char *a, const char *b);
-extern void *fn_803E3020(const char *s);
+extern void *NANDDelete(const char *s);
 extern void fn_801BF73C(void *self, void *p);
 extern void fn_801BF720(void *self, int n);
 extern void fn_801BF710(void *self);
@@ -22,7 +22,7 @@ void *fn_801BF1D0(char *self, char *name)
     found = fn_801C0738(self, i);
     if (strcmp(name, found) == 0)
     {
-      obj = fn_803E3020(found);
+      obj = NANDDelete(found);
       fn_801BF73C(self, obj);
       if (obj != 0)
       {

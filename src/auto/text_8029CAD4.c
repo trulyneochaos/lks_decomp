@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80298B38(int, int, int);
 extern char lbl_805565F0[1];
 extern const char lbl_804AAB48[];
@@ -20,7 +20,7 @@ int fn_8029CAD4(Obj8 *self, int idx) {
     if ((unsigned int)idx >= t->count) return 0;
     e = t->ent[idx].e;
     if (e.flag != 0) {
-        fn_8045BE3C(lbl_805565F0, 0x88, lbl_804AAB48);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_805565F0, 0x88, lbl_804AAB48);
     }
     return fn_80298B38(e.type, e.val, ctx);
 }

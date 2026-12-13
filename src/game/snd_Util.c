@@ -4,7 +4,7 @@
 // --- auto/text_80298B38.c
 #pragma push
 extern const char lbl_80481080[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int fn_80298B38(int mode, int base, int offset)
 {
     if (mode == 1) {
@@ -13,7 +13,7 @@ int fn_80298B38(int mode, int base, int offset)
     if (mode == 0) {
         return base;
     }
-    fn_8045BE3C(lbl_80481080, 0x2c8, lbl_80481080 + 0xd);
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80481080, 0x2c8, lbl_80481080 + 0xd);
     return 0;
 }
 #pragma pop

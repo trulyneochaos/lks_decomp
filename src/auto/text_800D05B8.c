@@ -5,8 +5,8 @@ extern void fn_8020A620(void);
 extern int lbl_80462DE8[][4];
 extern void *fn_80053C18(void *self, int id);
 extern float fn_8020CBD0(unsigned char x);
-extern double fn_803D46D8(double x);
-extern double fn_803D4BE0(double x);
+extern double cos(double x);
+extern double sin(double x);
 extern float lbl_80559650;
 extern float lbl_80559488;
 extern void fn_8004CCE0(float *p, float a, float b, float c);
@@ -27,8 +27,8 @@ void fn_800D05B8(void *self, void *arg)
     *(int *)((char *)self + 8) = *(int *)((char *)entry + 0x14);
     kind = *(unsigned char *)((char *)entry + 0x18);
     a = fn_8020CBD0(kind);
-    c = (float)fn_803D4BE0(a);
-    b = (float)fn_803D46D8(a);
+    c = (float)sin(a);
+    b = (float)cos(a);
     fn_8004CCE0(out, lbl_80559650 * b, lbl_80559488, lbl_80559650 * c);
     fn_8004BFF4(self, self, out);
 }

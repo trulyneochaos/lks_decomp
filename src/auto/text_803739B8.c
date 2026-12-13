@@ -7,11 +7,11 @@ typedef struct {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8036EA50(void *, Unk8036C564 *);
-int fn_803739B8(Unk8036C564 *obj)
+int SendClosing__Q34nw4r2ef15ParticleManagerFv(Unk8036C564 *obj)
 {
     return fn_8036EA50(obj->unk_0x20, obj);
 }
 
-void fn_803739C4(void) {
+void DestroyFunc__Q34nw4r2ef15ParticleManagerFv(void) {
 }
 

@@ -19,7 +19,7 @@ typedef struct {
 } EVFSelf;
 
 extern EVFEntry lbl_804DE9C8[16];
-extern int fn_8045107C(int);
+extern int CXGetUncompressedSize(int);
 extern int fn_804510BC(int, int, int);
 extern void OSReport(const char *, ...);
 extern char lbl_8046DE88[];
@@ -37,7 +37,7 @@ int fn_8018C5E8(int idx, EVFObj *obj, int *out)
     if (idx >= 0x10)
         return 0;
     e = &lbl_804DE9C8[idx];
-    v = fn_8045107C(e->unk_0);
+    v = CXGetUncompressedSize(e->unk_0);
     r = (*(int (**)(EVFObj *, int))(*(char **)obj->vtable + 0xc))(obj, v);
     v = fn_804510BC(e->unk_0, e->unk_4, r);
     if (out != 0)

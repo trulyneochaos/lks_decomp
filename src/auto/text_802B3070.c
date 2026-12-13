@@ -4,7 +4,7 @@
 int fn_80336F78(int *self, unsigned idx);
 extern void fn_8007235C(void);
 void fn_804518B8(void *out, float x, float y, float z);
-void fn_803A67D8(void *src, void *dst);
+void PSMTXCopy(void *src, void *dst);
 void fn_803A680C(void *a, void *b, void *o);
 void fn_8020E514(unsigned short *p, char *o);
 extern float lbl_8055D5D0;
@@ -26,9 +26,9 @@ void fn_802B3070(int self, int *p, int a, char *o)
         fn_8007235C();
         z = lbl_8055D58C * (float)y;
         fn_804518B8(s, lbl_8055D350, z, lbl_8055D350);
-        fn_803A67D8((void *)*p, m);
+        PSMTXCopy((void *)*p, m);
         fn_803A680C(m, s, m);
-        fn_803A67D8(m, (void *)*p);
+        PSMTXCopy(m, (void *)*p);
     }
     fn_8020E514((unsigned short *)(self + 8), o);
 }

@@ -3,7 +3,7 @@
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_803A3084(void *p);
+extern void OSWakeupThread(void *p);
 #pragma optimize_for_size on
 void fn_802983B8(char *self)
 {
@@ -11,6 +11,6 @@ void fn_802983B8(char *self)
     volatile int *pe = &en;
     *pe = OSDisableInterrupts();
     *(unsigned char *)(self + 0x28) = 1;
-    fn_803A3084(self + 0x2c);
+    OSWakeupThread(self + 0x2c);
     OSRestoreInterrupts(*pe);
 }

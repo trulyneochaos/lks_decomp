@@ -3,9 +3,9 @@
 
 extern void *lbl_80557938;
 extern void fn_801BFC00(void *);
-extern void fn_803E4220(void);
+extern void NANDClose(void);
 void fn_801C0390(void)
 {
     fn_801BFC00(lbl_80557938);
-    fn_803E4220();
+    NANDClose();
 }

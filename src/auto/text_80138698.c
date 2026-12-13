@@ -5,7 +5,7 @@
 #pragma use_lmw_stmw on
 extern "C" char *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C5434(void *, void *, void *, int, int);
+extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_80150F90();
 extern "C" void dtor_80138754();
 extern "C" void fn_801387A8(void *);
@@ -20,7 +20,7 @@ extern "C" char *fn_80138698(void *heap)
         char *p = fn_800733DC(0x42c, heap);
         if (p != 0) {
             try {
-                fn_803C5434(p + 0x14, (void *)fn_80150F90, (void *)dtor_80138754, 0xb0, 3);
+                __construct_array(p + 0x14, (void *)fn_80150F90, (void *)dtor_80138754, 0xb0, 3);
                 *(int *)(p + 0x3fc) = 0;
                 *(int *)(p + 0x400) = 0;
             } catch (...) {

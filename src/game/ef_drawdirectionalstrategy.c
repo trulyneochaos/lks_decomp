@@ -44,10 +44,10 @@ void* fn_80350E5C(void* object)
 typedef struct { float x, y, z; } Vec3;
 
 extern float lbl_8055EA70;
-float fn_804513EC(float x);
+float FrSqrt__Q24nw4r4mathFf(float x);
 
 extern float lbl_8055EA70;
-float fn_804513EC(float x);
+float FrSqrt__Q24nw4r4mathFf(float x);
 int fn_803518FC(Vec3 *v)
 {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
@@ -55,7 +55,7 @@ int fn_803518FC(Vec3 *v)
 
     if (len < lbl_8055EA70)
         return 0;
-    s = fn_804513EC(len);
+    s = FrSqrt__Q24nw4r4mathFf(len);
     v->x *= s;
     v->y *= s;
     v->z *= s;

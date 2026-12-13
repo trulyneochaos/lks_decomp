@@ -5,7 +5,7 @@ extern int lbl_80554FB4;
 extern char lbl_80497410[];
 extern char lbl_80497510[];
 int fn_802D7728(void);
-int fn_8039DF6C(void);
+int OSGetFontEncode(void);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 int fn_8006444C(int param_1, int param_2)
@@ -29,13 +29,13 @@ int fn_8006444C(int param_1, int param_2)
         count--;
     }
     if (param_2 != 0) {
-        if ((unsigned short)fn_8039DF6C() == 1) {
+        if ((unsigned short)OSGetFontEncode() == 1) {
             if (flag == 0) {
                 v = 0;
             } else {
                 v = 1;
             }
-        } else if ((unsigned short)fn_8039DF6C() == 0) {
+        } else if ((unsigned short)OSGetFontEncode() == 0) {
             if (flag == 0) {
                 v = 1;
             } else {

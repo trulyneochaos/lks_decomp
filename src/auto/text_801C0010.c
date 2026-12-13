@@ -9,7 +9,7 @@ extern void fn_801BF720(int, int);
 extern void *fn_801BF9EC(int);
 extern void *fn_801BFC00(int);
 extern void *fn_801BFAE8(int);
-extern void *fn_803E40B8(void *, void *, int, void *, void *);
+extern void *NANDOpenAsync(void *, void *, int, void *, void *);
 extern void fn_801C00EC(void);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -26,7 +26,7 @@ void fn_801C0010(int param_1)
             fn_801BF720(lbl_80557938, 0xc);
             p = fn_801BF9EC(lbl_80557938);
             q = fn_801BFC00(lbl_80557938);
-            r = fn_803E40B8((void *)fn_801BFAE8(lbl_80557938), q, 3, (void *)fn_801C00EC, p);
+            r = NANDOpenAsync((void *)fn_801BFAE8(lbl_80557938), q, 3, (void *)fn_801C00EC, p);
             fn_801BF73C(lbl_80557938, r);
             if (r != 0) {
                 fn_801BF720(lbl_80557938, 0x10);

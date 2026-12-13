@@ -4,7 +4,7 @@
 // --- auto/text_8031639C.c
 #pragma push
 extern char lbl_8048BC54[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma global_optimizer off
 void *fn_8031639C(void **self)
 {
@@ -12,7 +12,7 @@ void *fn_8031639C(void **self)
     if (child != 0) {
         (*(void (** volatile *)(void *, int, int, void **))child)[3](child, 0x10001, 0, self);
         if (self[1] != 0) {
-            fn_8045BE3C(lbl_8048BC54, 0x38, lbl_8048BC54 + 0xc);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048BC54, 0x38, lbl_8048BC54 + 0xc);
         }
     }
     return child;

@@ -7,7 +7,7 @@ extern float lbl_80558DBC, lbl_80558DF4, lbl_80558E18, lbl_80558E1C, lbl_80558E2
 extern void **fn_80056288(void *);
 extern void fn_80093254(void *, void *, void *);
 extern void fn_80058C0C(void *, int);
-extern void fn_803A7874(float *, float *);
+extern void PSVECSquareDistance(float *, float *);
 extern void fn_8008DF50(void);
 extern void fn_8005921C(void *);
 extern void fn_80092BF0(float *, float *, float *, float);
@@ -40,7 +40,7 @@ int fn_800935E0(void *unused, void *actor, float *output)
     if (position[0] < lbl_80558DBC || lbl_80558DF4 < position[0] ||
         position[2] < lbl_80558E18 || lbl_80558E1C < position[2]) {
         fn_80058C0C(actor, 0);
-        fn_803A7874(&origin.x, direction);
+        PSVECSquareDistance(&origin.x, direction);
         fn_8008DF50();
         fn_8005921C(actor);
         return 1;

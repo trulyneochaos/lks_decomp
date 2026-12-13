@@ -3,9 +3,9 @@
 
 extern char* lbl_80557A30;
 void fn_8020A294(void);
-int fn_803C9838(void*, int, unsigned short, int, void*);
+int bsearch(void*, int, unsigned short, int, void*);
 void fn_80231FA4(char* p, short v)
 {
     short buf = v;
-    *(int*)(p + 4) = fn_803C9838(&buf, *(int*)(lbl_80557A30 + 0x14c), *(unsigned short*)(lbl_80557A30 + 0x14a), 8, fn_8020A294);
+    *(int*)(p + 4) = bsearch(&buf, *(int*)(lbl_80557A30 + 0x14c), *(unsigned short*)(lbl_80557A30 + 0x14a), 8, fn_8020A294);
 }

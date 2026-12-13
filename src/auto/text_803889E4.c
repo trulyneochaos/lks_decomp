@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma global_optimizer off
 #pragma cplusplus on
-extern "C" void fn_8045BE3C(const char *, int, const char *, ...);
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" char lbl_80493080[];
 class Cls_803889E4 {
 public:
@@ -16,7 +16,7 @@ public:
 
 extern "C" void fn_803889E4(Cls_803889E4 *self, int idx, unsigned char value) {
     if ((unsigned)idx >= 0x11) {
-        fn_8045BE3C(lbl_80493080, 0x146, lbl_80493080 + 0xe3);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80493080, 0x146, lbl_80493080 + 0xe3);
     }
     switch (idx) {
     case 0x10:

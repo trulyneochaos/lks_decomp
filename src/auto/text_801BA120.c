@@ -8,7 +8,7 @@ extern "C" void *fn_8007342C(unsigned int);
 extern "C" void fn_8007351C(void *, void *) throw();
 extern "C" void fn_801B92A8(void *);
 extern "C" void fn_801BA1C8(void *);
-extern "C" void *fn_803C5274(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
+extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
 #pragma cplusplus on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -22,7 +22,7 @@ extern "C" void fn_801BA120(void **self, void *heap, int count)
     void *array = fn_8007342C(count * 0x1c8 + 0x10);
     if (array) {
         try {
-            array = fn_803C5274(array, fn_801B92A8, fn_801BA1C8, 0x1c8, count);
+            array = __construct_new_array(array, fn_801B92A8, fn_801BA1C8, 0x1c8, count);
         } catch (...) {
             fn_8007351C(array, heap);
             fn_803C7660(0, 0, 0);

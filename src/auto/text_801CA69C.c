@@ -3,7 +3,7 @@
 
 extern unsigned short *lbl_80555F58;
 extern int fn_801CB904(int, unsigned short *);
-extern short fn_803D072C(int, int, int);
+extern short strtoul(int, int, int);
 void fn_801CA69C(int param_1, unsigned char **param_2)
 {
     unsigned char *p;
@@ -22,7 +22,7 @@ void fn_801CA69C(int param_1, unsigned char **param_2)
         *(unsigned short *)(q + 1) = 0xc0c0;
         *param_2 = *param_2 + 2;
     } else {
-        unsigned short uVar3 = fn_803D072C(iVar2, 0, 10);
+        unsigned short uVar3 = strtoul(iVar2, 0, 10);
         p = *param_2;
         *p = 0x1c;
         q = p + 1;

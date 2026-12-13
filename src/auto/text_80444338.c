@@ -6,7 +6,7 @@ typedef struct { int tag; V3 v; } Rec;
 extern char lbl_804D3370[];
 typedef struct Rgba4 { unsigned char r, g, b, a; } Rgba4;
 void fn_80444904(char *p, int i, unsigned char *c);
-extern unsigned short fn_803D0A48(int);
+extern unsigned short wcslen(int);
 #pragma cplusplus on
 class VObj {
 public:
@@ -141,7 +141,7 @@ void fn_804453A8(char *self) {
 #pragma cplusplus on
 extern "C" void fn_804453F4(VObj *o, int a, int b)
 {
-    o->v26(a, b, fn_803D0A48(a));
+    o->v26(a, b, wcslen(a));
 }
 
 #pragma cplusplus reset

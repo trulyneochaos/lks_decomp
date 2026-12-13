@@ -4,7 +4,7 @@
 // --- auto/text_8036E890.c
 #pragma push
 extern char lbl_8049123C[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern unsigned short fn_8037D650(void *list, void **out, unsigned short max);
 extern int fn_80373B98(void *entry);
 extern char lbl_8049123C_1[];
@@ -17,7 +17,7 @@ int fn_8036E890(void *self)
     unsigned short i;
 
     if (*(unsigned short *)((char *)self + 0xc8) >= 0x200) {
-        fn_8045BE3C(lbl_8049123C, 0x32, lbl_8049123C + 0xf);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x32, lbl_8049123C + 0xf);
     }
     count = fn_8037D650((char *)self + 0xc0, entries, *(unsigned short *)((char *)self + 0xc8));
     for (i = 0; i < count; i++) {
@@ -88,7 +88,7 @@ void fn_8036E93C(void** arg0) {
 // --- auto/text_80371010.c
 #pragma push
 extern char lbl_8049123C[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern unsigned short fn_8037D650(void *list, void **out, unsigned short count);
 
 typedef struct Entry80371010 {
@@ -141,7 +141,7 @@ extern "C" void fn_80371010(void *self)
         return;
     }
     if (*(unsigned short *)((char *)self + 0xc8) >= 0x200) {
-        fn_8045BE3C(lbl_8049123C, 0x3c2, lbl_8049123C + 0xf);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x3c2, lbl_8049123C + 0xf);
     }
     count = fn_8037D650((char *)self + 0xc0, entries, *(unsigned short *)((char *)self + 0xc8));
     for (i = 0; i < count; i++) {
@@ -186,14 +186,14 @@ unsigned short fn_80371A2C(char *p) { return *(unsigned short *)(p + 0xc8); }
 #pragma push
 struct S_80371A34 { char pad[0xc0]; int x; int y; unsigned short count; };
 extern char lbl_8049123C[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
-extern void fn_8045364C(void *, unsigned);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs(void *, unsigned);
 
 void fn_80371A34(struct S_80371A34 *s, unsigned idx) {
     if (idx >= s->count) {
-        fn_8045BE3C(lbl_8049123C, 0x4f5, lbl_8049123C + 0x2ce);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x4f5, lbl_8049123C + 0x2ce);
     }
-    fn_8045364C((char *)s + 0xc0, idx);
+    List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs((char *)s + 0xc0, idx);
 }
 #pragma pop
 

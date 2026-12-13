@@ -9,9 +9,9 @@ typedef struct {
     char field44[0x18];
 } Obj;
 
-int fn_803B8BA0(char* p);
-int fn_803B8C28(char* p);
-void fn_8027265C(void* p, int* a, int* b);
+int AXFXReverbHiExpGetMemSize(char* p);
+int AXFXReverbHiExpInit(char* p);
+void HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(void* p, int* a, int* b);
 int fn_802726B0(void* p, int a, int b);
 void fn_8045BED0(const char* file, int line, const char* msg, ...);
 int fn_8027FBF4(Obj* self)
@@ -23,7 +23,7 @@ int fn_8027FBF4(Obj* self)
     int size;
     int got;
 
-    need = (fn_803B8BA0(self->field44) + 0x87) & ~31;
+    need = (AXFXReverbHiExpGetMemSize(self->field44) + 0x87) & ~31;
     if (self->field10 != 0) {
         v = (unsigned int)self->field10[7] - (unsigned int)self->field10;
     } else {
@@ -32,10 +32,10 @@ int fn_8027FBF4(Obj* self)
     if (need > v) {
         return 0;
     }
-    fn_8027265C(&self->field10, &a, &b);
-    size = fn_803B8C28(self->field44);
+    HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(&self->field10, &a, &b);
+    size = AXFXReverbHiExpInit(self->field44);
     got = fn_802726B0(&self->field10, a, b);
-    if (((fn_803B8BA0(self->field44) + 0x87) & ~31) != ((got + 0x87) & ~31)) {
+    if (((AXFXReverbHiExpGetMemSize(self->field44) + 0x87) & ~31) != ((got + 0x87) & ~31)) {
         fn_8045BED0("snd_FxReverbHi.cpp", 0x8f, "differ between allocated buffer size(%d) and ", size);
     }
     self->flag = 1;

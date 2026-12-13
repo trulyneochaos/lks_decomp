@@ -19,7 +19,7 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80321420(Object80321420* p) {
+extern "C" void ZSort__Q34nw4r3g3d7ScnRootFv(Object80321420* p) {
     p->unkE8->slot14();
     p->slot0C(0x10004, 0, p->unkE8);
 }

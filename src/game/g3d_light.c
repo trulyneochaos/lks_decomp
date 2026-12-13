@@ -31,7 +31,7 @@ void *dtor_80315E2C(void *self, int deleting)
 // --- auto/text_80316114.c
 #pragma push
 extern char lbl_8048BAC0[];
-extern void fn_8045BE3C(char *file, int line, int msg);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, int msg);
 int fn_80316114(int *self, unsigned int idx, int value)
 {
     int ok;
@@ -42,7 +42,7 @@ int fn_80316114(int *self, unsigned int idx, int value)
         ok = 1;
     }
     if (ok == 0) {
-        fn_8045BE3C(lbl_8048BAC0, 0x1dc, (int)(lbl_8048BAC0 + 0x166));
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048BAC0, 0x1dc, (int)(lbl_8048BAC0 + 0x166));
     }
     ok = 0;
     field = self[0];
@@ -68,7 +68,7 @@ int fn_80316114(int *self, unsigned int idx, int value)
 // --- auto/text_80316200.c
 #pragma push
 extern char lbl_8048BAC0[];
-extern void fn_8045BE3C(char *file, int line, int msg);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, int msg);
 int fn_80316200(int *self, int value)
 {
     int ok;
@@ -79,7 +79,7 @@ int fn_80316200(int *self, int value)
         ok = 1;
     }
     if (ok == 0) {
-        fn_8045BE3C(lbl_8048BAC0, 0x1f2, (int)(lbl_8048BAC0 + 0x166));
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048BAC0, 0x1f2, (int)(lbl_8048BAC0 + 0x166));
     }
     ok = 0;
     field = self[0];

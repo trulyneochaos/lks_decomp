@@ -8,7 +8,7 @@ typedef struct {
 } Unk;
 
 extern void* lbl_804AA9A4[];
-extern void* fn_80277664(void);
+extern void* GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
 extern void fn_80278358(void*, void*);
 extern void __dl__FPv(void*);
 void* fn_80298E34(void* p, int n) {
@@ -20,7 +20,7 @@ void* fn_80298E34(void* p, int n) {
             for (j = 0; j < 4; j++) {
                 void* v = *(void**)(q + 0xc);
                 if (v != 0) {
-                    fn_80278358(fn_80277664(), v);
+                    fn_80278358(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), v);
                 }
                 q += 4;
             }

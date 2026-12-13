@@ -3,8 +3,8 @@
 
 extern char lbl_804D6FC8[];
 void fn_8006F764(void *, int);
-void fn_804566BC(void *);
+void SetupGX__Q34nw4r2ut10CharWriterFv(void *);
 void fn_80069088(void *p) {
     fn_8006F764(lbl_804D6FC8, 0);
-    fn_804566BC(p);
+    SetupGX__Q34nw4r2ut10CharWriterFv(p);
 }

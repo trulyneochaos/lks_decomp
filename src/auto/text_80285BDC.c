@@ -2,14 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8047C3A8[];
-extern void fn_8045BE3C(const char* file, int line, const char* format, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* format, ...);
 extern void fn_802848FC(void* self, void* data, int count);
 extern void fn_80284C34(void* self, void* data, int count);
 #pragma use_lmw_stmw on
 void fn_80285BDC(char* self, void* data, int count, void* extra, int extraCount)
 {
     if (data == 0) {
-        fn_8045BE3C(lbl_8047C3A8, 0x7c, lbl_8047C3A8 + 0x3a);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C3A8, 0x7c, lbl_8047C3A8 + 0x3a);
     }
     fn_802848FC(self + 0x100, data, count);
     if (extraCount > 0) {

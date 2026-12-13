@@ -23,7 +23,7 @@ struct Self8014F968 {
 extern "C" char* fn_80059AB4(void);
 extern "C" char* fn_80095E60(char*);
 extern "C" void fn_80058E8C(void*, void*);
-extern "C" float fn_803A7874(void*, void*);
+extern "C" float PSVECSquareDistance(void*, void*);
 extern "C" const float lbl_8055A9A8;
 
 extern "C" int fn_8014F968(Self8014F968 *self) {
@@ -34,5 +34,5 @@ extern "C" int fn_8014F968(Self8014F968 *self) {
     r = fn_80095E60(fn_80059AB4());
     self->obj->v10(buf);
     fn_80058E8C(r, vec);
-    return fn_803A7874(vec, buf) < lbl_8055A9A8;
+    return PSVECSquareDistance(vec, buf) < lbl_8055A9A8;
 }

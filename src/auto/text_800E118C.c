@@ -5,7 +5,7 @@ extern char lbl_8049B7F0[];
 extern "C" void fn_8007A0A8(void *);
 extern "C" void fn_801547F0(void);
 extern "C" void dtor_801547FC(void);
-extern "C" void fn_803C5434(void *, void *, void *, int, int);
+extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_8023C920(void *);
 class Obj800E118C {
 public:
@@ -19,7 +19,7 @@ extern "C" Obj800E118C *fn_800E118C(Obj800E118C *p)
 {
     fn_8007A0A8(p);
     *(void **)p = lbl_8049B7F0;
-    fn_803C5434((int *)p + 0x6f, (void *)fn_801547F0, (void *)dtor_801547FC, 0x24, 2);
+    __construct_array((int *)p + 0x6f, (void *)fn_801547F0, (void *)dtor_801547FC, 0x24, 2);
     fn_8023C920((int *)p + 0x83);
     p->v1();
     return p;

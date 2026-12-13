@@ -8,7 +8,7 @@ typedef struct {
 
 #pragma use_lmw_stmw on
 extern int fn_8005631C(int, int);
-extern float fn_803A7874(float *, float *);
+extern float PSVECSquareDistance(float *, float *);
 extern int lbl_80557568;
 
 int fn_8016DFF8(int self)
@@ -35,7 +35,7 @@ int fn_8016DFF8(int self)
         obj = *(void **)(*(int *)(self + 0x30) + off * 4);
         if (obj != 0) {
             (*(void (**)(void *, int *))(*(int *)obj + 0x18))(obj, (int *)&b);
-            if (fn_803A7874(&a.x, &b.x) < 6.25f) {
+            if (PSVECSquareDistance(&a.x, &b.x) < 6.25f) {
                 return 0;
             }
         }

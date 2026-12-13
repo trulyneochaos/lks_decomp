@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_801813B0(void *, void *);
-extern void fn_803A768C(void *, void *, void *);
+extern void PSVECCrossProduct(void *, void *, void *);
 extern void fn_80181410(void *, void *);
 int fn_801760FC(void *p, int mode)
 {
@@ -15,7 +15,7 @@ int fn_801760FC(void *p, int mode)
     }
     fn_801813B0((char *)p + 0x18, a);
     fn_801813B0((char *)p + 0x30, b);
-    fn_803A768C(a, b, out);
+    PSVECCrossProduct(a, b, out);
     fn_80181410(p, out);
     return 1;
 }

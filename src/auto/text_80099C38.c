@@ -3,7 +3,7 @@
 
 extern char lbl_804984DC[];
 extern char lbl_804984BC[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_80099C38(unsigned char *self, float *out)
 {
     unsigned char *base;
@@ -11,7 +11,7 @@ void fn_80099C38(unsigned char *self, float *out)
 
     if (*(unsigned char **)(self + 0x40) != 0) {
         if (*(unsigned char **)(self + 0x44) == 0) {
-            fn_8045BE3C(lbl_804984DC, 0x53, lbl_804984BC);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
         }
         if (*(unsigned char **)(self + 0x44) != 0) {
             idx = *(int *)(*(unsigned char **)(self + 0x44) + 0x10);

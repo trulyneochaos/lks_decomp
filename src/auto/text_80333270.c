@@ -5,21 +5,21 @@
 #pragma optimize_for_size on
 extern char lbl_804AF9BC[], lbl_804AF9A2[], lbl_804AF998[];
 extern char lbl_80556D08;
-extern void fn_8045BE3C(char *, int, char *, char *, char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, char *, char *, ...);
 #define lbl_80556D08 (&lbl_80556D08)
-extern void fn_8039A500(int, int);
-extern void fn_8039A55C(int, int);
+extern void DCStoreRange(int, int);
+extern void DCStoreRangeNoSync(int, int);
 void fn_80333270(int *self, int on)
 {
     if (*self == 0) {
-        fn_8045BE3C(lbl_804AF9BC, 0x154, lbl_804AF9A2, lbl_804AF998, lbl_80556D08);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AF9BC, 0x154, lbl_804AF9A2, lbl_804AF998, lbl_80556D08);
     }
     {
         int h = *self;
         if (on != 0) {
-            fn_8039A500(h, 0x20);
+            DCStoreRange(h, 0x20);
         } else {
-            fn_8039A55C(h, 0x20);
+            DCStoreRangeNoSync(h, 0x20);
         }
     }
 }

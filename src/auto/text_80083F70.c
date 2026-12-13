@@ -2,10 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* lbl_804985F4[];
-extern void fn_80372504(int*);
+extern void __ct__Q34nw4r2ef10HandleBaseFv(int*);
 void* fn_80083F70(void* p)
 {
     *(void**)p = lbl_804985F4;
-    fn_80372504((int*)((char*)p + 4));
+    __ct__Q34nw4r2ef10HandleBaseFv((int*)((char*)p + 4));
     return p;
 }

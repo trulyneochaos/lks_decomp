@@ -7,12 +7,12 @@ extern void* fn_8007E62C(void);
 extern void* fn_8007C188(void*);
 extern unsigned int fn_80337CD8(void*);
 extern Node* fn_80337C4C(void*, unsigned int);
-extern void fn_8045BE3C(const char*, int, const char*, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern void fn_80317F38(void*, void*, int);
 extern void* fn_80317BA4(void*);
 extern void fn_80335558(void*, int, void*);
 extern void fn_80333470(void*, int);
-extern char lbl_8048BF60[];
+extern char TYPE_NAME__Q34nw4r3g3d6ScnMdl[];
 extern char lbl_80497136[];
 extern char lbl_8049711C[];
 extern char lbl_80554F0C;
@@ -37,7 +37,7 @@ void fn_800E2280(void* self, Col* color)
     {
         int ok = 0;
         if (obj != 0) {
-            void* key = lbl_8048BF60;
+            void* key = TYPE_NAME__Q34nw4r3g3d6ScnMdl;
             if (((int (*)(VObj*, void*))obj->vtbl[2])(obj, &key) != 0)
                 ok = 1;
         }
@@ -53,7 +53,7 @@ void fn_800E2280(void* self, Col* color)
                 void* x;
                 Col c;
                 if (node == 0)
-                    fn_8045BE3C(lbl_80497136, 0x26d, lbl_8049711C, lbl_80554F0C, lbl_805556A4);
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, lbl_80554F0C, lbl_805556A4);
                 fn_80317F38(&r, obj, node->c);
                 if (r.p != 0) {
                     x = fn_80317BA4(&r);
@@ -76,15 +76,15 @@ void fn_800E2280(void* self, Col* color)
                 c.b = color->b;
                 c.a = color->a;
                 if (p == 0)
-                    fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_805556A8);
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_805556A8);
                 q = (unsigned int)(p + 0x3f0);
                 if ((q & 3) != 0)
-                    fn_8045BE3C(lbl_8049821F, 0x1d1, lbl_804981F9);
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_8049821F, 0x1d1, lbl_804981F9);
                 fn_80335558(&q, 0, &c);
                 if (p == 0)
-                    fn_8045BE3C(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_805556A8);
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_805556A8);
                 if (((unsigned int)(p + 0x3f0) & 3) != 0)
-                    fn_8045BE3C(lbl_8049821F, 0x1d1, lbl_804981F9);
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_8049821F, 0x1d1, lbl_804981F9);
                 fn_80333470(&p, 0);
             }
         }

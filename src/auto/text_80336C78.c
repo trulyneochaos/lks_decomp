@@ -5,7 +5,7 @@ extern char lbl_804983EC[];
 extern char lbl_804983D2[];
 extern char lbl_805550CF[];
 extern char lbl_80556D3C[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int *fn_8007C9BC(void *, void *);
 extern char lbl_805550CF[1];
 extern char lbl_80556D3C[1];
@@ -15,7 +15,7 @@ int fn_80336C78(int *self)
     int a[1];
     int off;
     if (*self == 0) {
-        fn_8045BE3C(lbl_804983EC, 0x72, lbl_804983D2, lbl_805550CF, lbl_80556D3C);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983EC, 0x72, lbl_804983D2, lbl_805550CF, lbl_80556D3C);
     }
     off = *(int *)(*self + 0xc);
     if (off != 0) {

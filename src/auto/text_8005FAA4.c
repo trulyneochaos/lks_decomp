@@ -3,13 +3,13 @@
 
 extern void fn_8005FB78(void);
 extern void dtor_8005FB1C(void);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_8014CC90(void *);
 void *fn_8005FAA4(void *p)
 {
     char *q;
     unsigned int i;
-    fn_803C5434(p, (void *)fn_8005FB78, (void *)dtor_8005FB1C, 0x1c4, 0x144);
+    __construct_array(p, (void *)fn_8005FB78, (void *)dtor_8005FB1C, 0x1c4, 0x144);
     q = (char *)p;
     i = 0;
     do {

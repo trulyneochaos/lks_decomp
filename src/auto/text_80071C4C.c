@@ -8,27 +8,27 @@ void fn_80071C4C(char *param_1)
   unsigned int uVar3;
   int iVar3;
 
-  fn_803B2964(*(unsigned int *)(param_1 + 0x48));
+  VISetNextFrameBuffer(*(unsigned int *)(param_1 + 0x48));
   if (*(unsigned char *)(param_1 + 0xb0) != 0) {
-    fn_803B29D0(0);
+    VISetBlack(0);
     *(unsigned char *)(param_1 + 0xb0) = 0;
   }
   if (*(unsigned char *)(param_1 + 0x60) != 0) {
-    fn_803B2850();
+    VIFlush();
     uVar1 = OSDisableInterrupts();
     goto test;
     do {
-      fn_803B1898();
+      VIWaitForRetrace();
 test:
-      uVar2 = fn_803B2A48();
+      uVar2 = VIGetRetraceCount();
     } while (uVar2 <= *(unsigned int *)(param_1 + 0xac) + 1);
     OSRestoreInterrupts(uVar1);
   }
   else {
-    fn_803B2850();
-    fn_803B1898();
+    VIFlush();
+    VIWaitForRetrace();
   }
-  uVar3 = fn_803B2A48();
+  uVar3 = VIGetRetraceCount();
   iVar3 = *(int *)(param_1 + 0x5c);
   *(unsigned int *)(param_1 + 0xac) = uVar3;
   if (iVar3 == 0) {

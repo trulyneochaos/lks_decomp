@@ -3,7 +3,7 @@
 extern char lbl_8049F140[];
 extern float lbl_8055A680;
 void fn_80126508();
-void fn_803C5434();
+void __construct_array();
 void fn_800A1060();
 void fn_800A1118();
 
@@ -36,7 +36,7 @@ void *fn_801295A0(void *p)
     fn_80126508(p);
     *(void **)p = lbl_8049F140;
     *(void **)((char *)p + 0x10) = lbl_8049F140 + 0x30;
-    fn_803C5434((char *)p + 0x1c, fn_800A1060, fn_800A1118, 0x4dc, 6);
+    __construct_array((char *)p + 0x1c, fn_800A1060, fn_800A1118, 0x4dc, 6);
     *(unsigned char *)((char *)p + 0x20) = 0;
     *(unsigned char *)((char *)p + 0x4fc) = 0;
     *(unsigned char *)((char *)p + 0x9d8) = 0;

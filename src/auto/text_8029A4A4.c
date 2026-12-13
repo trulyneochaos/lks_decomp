@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804810C4[];
-extern void fn_8045BE3C(char *file, int line, char *str, ...);
-extern int fn_8029BAF8(void);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *str, ...);
+extern int GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void fn_8029C5C4(int, int);
 extern void fn_80275398(void **, int);
 
@@ -23,10 +23,10 @@ void fn_8029A4A4(char *self, int level)
         ok = 1;
     }
     if (ok == 0) {
-        fn_8045BE3C(lbl_804810C4, 0x319, lbl_804810C4 + 0x229, level, 0, 0xff);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x319, lbl_804810C4 + 0x229, level, 0, 0xff);
     }
     *(int *)(self + 0xa4) = level;
-    fn_8029C5C4(fn_8029BAF8(), (int)self);
+    fn_8029C5C4(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), (int)self);
     if (*(int *)(self + 0xa4) == 1) {
         for (row = self, i = 0; i < *(int *)(self + 0x8c); row += 0x10, i++) {
             for (cell = row, j = 0; j < *(int *)(self + 0x90); cell += 4, j++) {

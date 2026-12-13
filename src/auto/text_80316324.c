@@ -19,7 +19,7 @@ public:
     Child80316324* child;
 };
 
-extern "C" void fn_80316324(Obj80316324* self)
+extern "C" void Destroy__Q34nw4r3g3d6G3dObjFv(Obj80316324* self)
 {
     if (self->child)
         self->child->c0C(0x10001, 0, self);

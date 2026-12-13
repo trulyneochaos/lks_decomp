@@ -60,14 +60,14 @@ typedef struct { unsigned char r, g, b, a; } Rgba;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8049376C[];
 void fn_8038EEE8(unsigned char *dst, unsigned char *self, unsigned int idx)
 {
     unsigned char *s;
     unsigned char a, b, c, d;
     if (idx >= 4) {
-        fn_8045BE3C(lbl_8049376C, 0x217, lbl_8049376C + 0x32d);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049376C, 0x217, lbl_8049376C + 0x32d);
     }
     s = self + idx * 4;
     a = s[0xe8];
@@ -83,14 +83,14 @@ void fn_8038EEE8(unsigned char *dst, unsigned char *self, unsigned int idx)
 
 // --- auto/text_8038EF70.c
 #pragma push
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8049376C[];
 void fn_8038EF70(char *self, unsigned int idx, unsigned char *src)
 {
     unsigned char a, b, c, d;
     char *p;
     if (idx >= 4) {
-        fn_8045BE3C(lbl_8049376C, 0x222, lbl_8049376C + 0x32d);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049376C, 0x222, lbl_8049376C + 0x32d);
     }
     p = self + idx * 4;
     a = src[0];
@@ -113,10 +113,10 @@ struct Unk8038EFF8 {
 
 extern char lbl_804B1A78[];
 extern char lbl_804B1A40[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 unsigned char fn_8038EFF8(struct Unk8038EFF8 *self, unsigned int index)
 {
-    (void)((index < 0x10) || (fn_8045BE3C(lbl_804B1A78, 0xbf, lbl_804B1A40), 0));
+    (void)((index < 0x10) || (Panic__Q24nw4r2dbFPCciPCce(lbl_804B1A78, 0xbf, lbl_804B1A40), 0));
     return self->table[index >> 2][index & 3];
 }
 #pragma pop
@@ -125,10 +125,10 @@ unsigned char fn_8038EFF8(struct Unk8038EFF8 *self, unsigned int index)
 #pragma push
 extern char lbl_804B1A34[];
 extern char lbl_804B19FC[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8038F064(char *self, unsigned idx, char val) {
     if (idx >= 0x10) {
-        fn_8045BE3C(lbl_804B1A34, 0xcc, lbl_804B19FC);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B1A34, 0xcc, lbl_804B19FC);
     }
     *(char *)(self + (idx >> 2) * 4 + 0xe8 + (idx & 3)) = val;
 }
@@ -142,7 +142,7 @@ void fn_8038F064(char *self, unsigned idx, char val) {
 // --- auto/text_8038F21C.c
 #pragma push
 void fn_80389084(char *p);
-void fn_8038F21C(char *p, unsigned int f)
+void AnimateSelf__Q34nw4r3lyt6WindowFUl(char *p, unsigned int f)
 {
   fn_80389084(p);
   if ((p[0xbb] & 1) || (!(f & 1)))
@@ -172,8 +172,8 @@ struct VObj {
     void (*v5)(void*);
 };
 
-void fn_803892C4(void* p, void* a);
-void fn_8038F2AC(char* p, void* a) {
+void UnbindAnimationSelf__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform(void* p, void* a);
+void UnbindAnimationSelf__Q34nw4r3lyt6WindowFPQ34nw4r3lyt13AnimTransform(char* p, void* a) {
     int off = 0;
     int i = 0;
     for (; i < *(unsigned char*)(p + 0x104); i++) {
@@ -181,7 +181,7 @@ void fn_8038F2AC(char* p, void* a) {
         (*(void (**)(void*, void*))(*(char**)obj + 0x14))(obj, a);
         off += 8;
     }
-    fn_803892C4(p, a);
+    UnbindAnimationSelf__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform(p, a);
 }
 #pragma pop
 
@@ -296,14 +296,14 @@ extern "C" void *fn_8039124C(LayoutParts *self, unsigned int index)
 // --- auto/text_80391308.c
 #pragma push
 extern char lbl_8049376C[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 void *fn_80391308(char *self, unsigned int idx)
 {
     char *base;
 
     if (idx >= 8) {
-        fn_8045BE3C(lbl_8049376C, 0x36b, lbl_8049376C + 0x3b0);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049376C, 0x36b, lbl_8049376C + 0x3b0);
     }
     if (idx >= *(unsigned char *)(self + 0x104)) {
         return 0;

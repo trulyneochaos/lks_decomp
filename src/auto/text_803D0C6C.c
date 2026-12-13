@@ -1,14 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern double fn_803D48F0(double, int *);
-extern double fn_803D4978(double, int);
+extern double frexp(double, int *);
+extern double ldexp(double, int);
 
-double fn_803D0C6C(double value, int offset)
+double scalbn(double value, int offset)
 {
     int exponent;
-    double fraction = fn_803D48F0(value, &exponent);
+    double fraction = frexp(value, &exponent);
 
     exponent += offset;
-    return fn_803D4978(fraction, exponent);
+    return ldexp(fraction, exponent);
 }

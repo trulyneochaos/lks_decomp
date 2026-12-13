@@ -4,5 +4,5 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern char lbl_804A8CEC[];
 extern char lbl_804A8CC8[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern void fn_804537D4(void *, void *);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);

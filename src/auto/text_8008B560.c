@@ -6,7 +6,7 @@ extern int fn_8006EA28(void *, int, int, int *, int, int, int);
 extern void fn_8006E268(void *);
 extern int fn_8006EE74(void *, int);
 extern void fn_8006E828(void *);
-extern void fn_803A3254(long long);
+extern void OSSleepTicks(long long);
 extern char lbl_804D6FBC[];
 int fn_8008B560(int a, int b, int c)
 {
@@ -21,7 +21,7 @@ int fn_8008B560(int a, int b, int c)
                 break;
             t = *(unsigned int *)0x800000F8 / 500000;
             v = (unsigned long long)t * 100;
-            fn_803A3254((long long)(v * 10) / 8);
+            OSSleepTicks((long long)(v * 10) / 8);
         }
         fn_8006E828(&lbl_804D6FBC);
     }

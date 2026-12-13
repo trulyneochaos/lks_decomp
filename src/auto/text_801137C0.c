@@ -5,7 +5,7 @@ typedef struct { float x, y, z; } Vec3f_;
 typedef struct { unsigned int a, b; } P8;
 typedef struct { unsigned int w[12]; } P48;
 
-extern void fn_803A7874(void *);
+extern void PSVECSquareDistance(void *);
 void fn_801137C0(char *p, float *v)
 {
     *(float *)(p + 0x4b4) = v[0];
@@ -65,13 +65,13 @@ void fn_80113868(char *p, unsigned int *s, int idx)
     *(int *)(p + 0x508) = idx;
 }
 
-extern void fn_803A67AC(void *);
+extern void PSMTXIdentity(void *);
 void fn_801138D0(char *p, P48 *dst, int idx)
 {
     if (idx == *(int *)(p + 0x508)) {
         *dst = *(P48 *)(p + 0x4d8);
     } else {
-        fn_803A67AC(dst);
+        PSMTXIdentity(dst);
     }
 }
 
@@ -82,5 +82,5 @@ void fn_8011394C(char *p)
 
 void fn_80113958(char *p)
 {
-    fn_803A7874(p + 0x4b4);
+    PSVECSquareDistance(p + 0x4b4);
 }

@@ -73,14 +73,14 @@ void fn_8027A8E8(int* s) {
 // --- auto/text_8027AE20.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027AE20(char *self, int arg)
 {
     if (arg == 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x23e, lbl_80479FC0 + 0x6f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x23e, lbl_80479FC0 + 0x6f);
     }
     if (*(int *)(self + 4) != 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x23f, lbl_80479FC0 + 0x94);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x23f, lbl_80479FC0 + 0x94);
     }
     *(int *)(self + 4) = arg;
 }
@@ -89,7 +89,7 @@ void fn_8027AE20(char *self, int arg)
 // --- auto/text_8027AE9C.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -97,10 +97,10 @@ extern void fn_8045BE3C(const char *, int, const char *, ...);
 void fn_8027AE9C(char *self, unsigned int arg)
 {
     if (arg == 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x24f, lbl_80479FC0 + 0x6f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x24f, lbl_80479FC0 + 0x6f);
     }
     if (arg != *(unsigned int *)(self + 4)) {
-        fn_8045BE3C(lbl_80479FC0, 0x250, lbl_80479FC0 + 0xbe);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x250, lbl_80479FC0 + 0xbe);
     }
     *(int *)(self + 4) = 0;
 }
@@ -109,13 +109,13 @@ void fn_8027AE9C(char *self, unsigned int arg)
 // --- auto/text_8027AF1C.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027AF1C(void *p, int v)
 {
     if (v == 0)
-        fn_8045BE3C(lbl_80479FC0, 0x261, lbl_80479FC0 + 0xe8);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x261, lbl_80479FC0 + 0xe8);
     if (*(int *)((char *)p + 0x10) != 0)
-        fn_8045BE3C(lbl_80479FC0, 0x262, lbl_80479FC0 + 0x10f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x262, lbl_80479FC0 + 0x10f);
     *(int *)((char *)p + 0x10) = v;
 }
 #pragma pop
@@ -123,10 +123,10 @@ void fn_8027AF1C(void *p, int v)
 // --- auto/text_8027AF98.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027AF98(unsigned int *self, unsigned int p) {
-    if (p == 0) fn_8045BE3C(lbl_80479FC0, 0x272, lbl_80479FC0 + 0xe8);
-    if (p != self[4]) fn_8045BE3C(lbl_80479FC0, 0x273, lbl_80479FC0 + 0x13a);
+    if (p == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x272, lbl_80479FC0 + 0xe8);
+    if (p != self[4]) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x273, lbl_80479FC0 + 0x13a);
     self[4] = 0;
 }
 #pragma pop
@@ -134,14 +134,14 @@ void fn_8027AF98(unsigned int *self, unsigned int p) {
 // --- auto/text_8027B018.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027B018(char *self, int arg)
 {
     if (arg == 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x284, lbl_80479FC0 + 0x167);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x284, lbl_80479FC0 + 0x167);
     }
     if (*(int *)(self + 0x14) != 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x285, lbl_80479FC0 + 0x18d);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x285, lbl_80479FC0 + 0x18d);
     }
     *(int *)(self + 0x14) = arg;
 }
@@ -150,11 +150,11 @@ void fn_8027B018(char *self, int arg)
 // --- auto/text_8027B094.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 void fn_8027B094(unsigned int *self, unsigned int p) {
-    if (p == 0) fn_8045BE3C(lbl_80479FC0, 0x295, lbl_80479FC0 + 0x167);
-    if (p != self[5]) fn_8045BE3C(lbl_80479FC0, 0x296, lbl_80479FC0 + 0x1b7);
+    if (p == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x295, lbl_80479FC0 + 0x167);
+    if (p != self[5]) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x296, lbl_80479FC0 + 0x1b7);
     self[5] = 0;
 }
 #pragma pop
@@ -162,14 +162,14 @@ void fn_8027B094(unsigned int *self, unsigned int p) {
 // --- auto/text_8027B114.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027B114(char *self, int arg)
 {
     if (arg == 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x2a7, lbl_80479FC0 + 0x1e2);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x2a7, lbl_80479FC0 + 0x1e2);
     }
     if (*(int *)(self + 0x18) != 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x2a8, lbl_80479FC0 + 0x20c);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x2a8, lbl_80479FC0 + 0x20c);
     }
     *(int *)(self + 0x18) = arg;
 }
@@ -178,14 +178,14 @@ void fn_8027B114(char *self, int arg)
 // --- auto/text_8027B190.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027B190(char *self, int arg)
 {
     if (arg == 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x2b8, lbl_80479FC0 + 0x1e2);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x2b8, lbl_80479FC0 + 0x1e2);
     }
     if (arg != *(unsigned int *)(self + 0x18)) {
-        fn_8045BE3C(lbl_80479FC0, 0x2b9, lbl_80479FC0 + 0x23a);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x2b9, lbl_80479FC0 + 0x23a);
     }
     *(int *)(self + 0x18) = 0;
 }
@@ -202,7 +202,7 @@ unsigned char fn_8027B210(unsigned char *p)
 // --- auto/text_8027B218.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_80290A30(int, int *);
 typedef struct VT8027B218 { char pad[0x2c]; void (*f)(int *); } VT8027B218;
 #pragma global_optimizer off
@@ -213,7 +213,7 @@ void fn_8027B218(int *self, int index)
         ok = 1;
     }
     if (!ok) {
-        fn_8045BE3C(lbl_80479FC0, 0x2f4, lbl_80479FC0 + 0x13, index, 0, 0x7f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x2f4, lbl_80479FC0 + 0x13, index, 0, 0x7f);
     }
     *(unsigned char *)((char *)self + 0x8c) = index;
     if (self[4] != 0) {
@@ -232,7 +232,7 @@ void fn_8027B2BC(void) {}
 // --- auto/text_8027B2C0.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern const float lbl_8055CEE0;
 extern const float lbl_8055CEE4;
 #pragma optimize_for_size on
@@ -240,7 +240,7 @@ void fn_8027B2C0(void *p, float x)
 {
     float value;
     if (!(x >= *(const volatile float *)&lbl_8055CEE4))
-        fn_8045BE3C(lbl_80479FC0, 0x309, lbl_80479FC0 + 0x26d);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x309, lbl_80479FC0 + 0x26d);
     if (x > lbl_8055CEE0)
         value = lbl_8055CEE0;
     else if (x < lbl_8055CEE4)
@@ -260,12 +260,12 @@ void fn_8027B2C0(void *p, float x)
 // --- auto/text_8027B454.c
 #pragma push
 extern char lbl_80479FC0[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 void fn_8027B454(void *p, float x)
 {
     if (!(x >= 0.0f))
-        fn_8045BE3C(lbl_80479FC0, 0x327, lbl_80479FC0 + 0x292);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x327, lbl_80479FC0 + 0x292);
     *(float *)((char *)p + 0xb0) = x;
 }
 #pragma pop
@@ -282,7 +282,7 @@ void fn_8027B4BC(void* p, unsigned int v) {
 extern char lbl_80479FC0[];
 
 
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027B4C4(char *self, int idx, float value)
 {
     int ok = 0;
@@ -292,10 +292,10 @@ void fn_8027B4C4(char *self, int idx, float value)
         }
     }
     if (ok == 0) {
-        fn_8045BE3C(lbl_80479FC0, 0x38d, lbl_80479FC0 + 0x2b6, idx, 0, 4);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x38d, lbl_80479FC0 + 0x2b6, idx, 0, 4);
     }
     if (!(value >= (*(float *)&lbl_8055CEE4))) {
-        fn_8045BE3C(lbl_80479FC0, 0x38e, lbl_80479FC0 + 0x26d);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x38e, lbl_80479FC0 + 0x26d);
     }
     if (value > (*(float *)&lbl_8055CEE0)) {
         goto out;
@@ -312,7 +312,7 @@ out:
 // --- auto/text_8027B5A8.c
 #pragma push
 #pragma global_optimizer off
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80479FC0[];
 void fn_8027B5A8(char *self, int idx, float value)
 {
@@ -321,7 +321,7 @@ void fn_8027B5A8(char *self, int idx, float value)
     if (idx >= 0 && idx < 3)
         ok = 1;
     if (!ok) {
-        fn_8045BE3C(lbl_80479FC0, 0x3ad, lbl_80479FC0 + 0x2fd, idx, 0, 3);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x3ad, lbl_80479FC0 + 0x2fd, idx, 0, 3);
     }
     *(float *)(self + idx * 4 + 0xc4) = value;
 }

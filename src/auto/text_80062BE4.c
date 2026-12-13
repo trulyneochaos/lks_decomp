@@ -5,14 +5,14 @@ extern char lbl_804D846C[];
 extern void fn_803153F4(void);
 extern void fn_80071D3C(void *);
 extern void fn_80071988(void *);
-extern void fn_803C3DC8(int);
+extern void GXSetDither(int);
 extern void fn_802A3468(void);
-extern void *fn_80383320(void *);
+extern void *__ct__Q34nw4r3lyt8DrawInfoFv(void *);
 extern void fn_80167498(void *);
 extern unsigned long fn_80169180(void);
 extern void fn_80071AA8(void *);
 extern void fn_80071C4C(void *);
-extern void *dtor_80383394(void *, int);
+extern void *__dt__Q34nw4r2ut4RectFv(void *, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -33,9 +33,9 @@ extern "C" void fn_80062BE4(void)
         fn_803153F4();
         fn_80071D3C(lbl_804D846C);
         fn_80071988(lbl_804D846C);
-        fn_803C3DC8(1);
+        GXSetDither(1);
         fn_802A3468();
-        fn_80383320(context);
+        __ct__Q34nw4r3lyt8DrawInfoFv(context);
         fn_80167498(context);
         second = (Task *)(fn_80169180() + 0x2690);
         first = (Task *)(fn_80169180() + 0x278);
@@ -45,7 +45,7 @@ extern "C" void fn_80062BE4(void)
         second->slot18();
         fn_80071AA8(lbl_804D846C);
         fn_80071C4C(lbl_804D846C);
-        dtor_80383394(context, -1);
+        __dt__Q34nw4r2ut4RectFv(context, -1);
     }
 }
 #pragma optimize_for_size reset

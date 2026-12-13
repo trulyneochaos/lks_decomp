@@ -14,19 +14,19 @@ public:
 
 void fn_80381D88(void *);
 #pragma cplusplus on
-extern "C" void fn_803882E0(void *arg, DispatchObject *object)
+extern "C" void BindAnimation__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransform(void *arg, DispatchObject *object)
 {
     object->slot18(arg, 0);
 }
 #pragma cplusplus reset
 
-void fn_80388300(char *p)
+void UnbindAnimation__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransform(char *p)
 {
     fn_80381D88(p + 4);
 }
 
 #pragma cplusplus on
-extern "C" void fn_80388308(DispatchObject *object)
+extern "C" void UnbindAllAnimation__Q34nw4r3lyt8MaterialFv(DispatchObject *object)
 {
     object->slot14(0);
 }

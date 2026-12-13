@@ -1,10 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_802917FC(void *self, void *b, int c, int d, int e);
+int detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandlePCcPCQ44nw4r3snd14SoundStartable9StartInfo(void *self, void *b, int c, int d, int e);
 
 extern void fn_80279E1C(void *);
-int fn_802917FC(void *self, void *b, int c, int d, int e)
+int detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandlePCcPCQ44nw4r3snd14SoundStartable9StartInfo(void *self, void *b, int c, int d, int e)
 {
     int v = (*(int (**)(void *, int, int))(*(char **)self + 0x10))(self, c, d);
     int r;

@@ -12,12 +12,12 @@ typedef struct Unk8027DD78 {
 
 extern char lbl_804A90D8[];
 extern char lbl_804A90B0[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 
 int fn_8027DD78(Unk8027DD78 *p)
 {
     if (p->vtbl->unk_28(p) == 0) {
-        fn_8045BE3C(lbl_804A90D8, 0x35, lbl_804A90B0);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A90D8, 0x35, lbl_804A90B0);
     }
     return 0;
 }

@@ -5,7 +5,7 @@
 #pragma global_optimizer off
 extern void fn_80144254(void*, void*);
 extern int lbl_804A1084[];
-extern void fn_803C5434(void*, void*, void*, int, int);
+extern void __construct_array(void*, void*, void*, int, int);
 extern void fn_80150F90(void);
 extern void dtor_80138754(void);
 extern void fn_80148104(void*, void*);
@@ -15,7 +15,7 @@ void* fn_80147B28(int* p, int* q) {
     int a;
     fn_80144254(p, q);
     *p = (int)lbl_804A1084;
-    fn_803C5434(p + 6, (void*)fn_80150F90, (void*)dtor_80138754, 0xb0, 2);
+    __construct_array(p + 6, (void*)fn_80150F90, (void*)dtor_80138754, 0xb0, 2);
     t = (int*)p[1];
     a = q[1];
     switch (*t) {

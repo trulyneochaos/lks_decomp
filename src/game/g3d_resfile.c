@@ -5,7 +5,7 @@
 #pragma push
 extern char lbl_8048DCE8[];
 int fn_80332980(void);
-void fn_8045BE3C(char *file, int line, ...);
+void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, ...);
 int fn_803308E4(void *self);
 int fn_803307F8(void *self, unsigned int i);
 void fn_80338038(int *p);
@@ -26,7 +26,7 @@ void fn_80332888(void *self)
     int tmp3;
 
     if (fn_80332980() == 0)
-        fn_8045BE3C("lbl_8048DCE8", 0xe2, fn_80338038);
+        Panic__Q24nw4r2dbFPCciPCce("lbl_8048DCE8", 0xe2, fn_80338038);
     n = fn_803308E4(self);
     for (i = 0; i < n; i++) {
         tmp1 = fn_803307F8(self, i);

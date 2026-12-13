@@ -5,7 +5,7 @@
 #include "../src/auto/dispatch_8038846C.h"
 
 #pragma cplusplus on
-extern "C" void fn_8038846C(Dispatch* self, int a, int b)
+extern "C" void SetAnimationEnable__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransformb(Dispatch* self, int a, int b)
 {
     Returned* o = self->v20(a);
     if (o != 0) {

@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned char lbl_804E17C0[];
-extern unsigned char lbl_8055E4A0[8];
+extern unsigned char cm2hw__Q34nw4r3g3d4fifo_8055E4A0[8];
 extern unsigned char lbl_80557C30;
 extern void fn_80333520(int *, unsigned char);
 extern void fn_80335098(int *, unsigned char, unsigned char);
-void fn_803245B0(int *object)
+void LoadResMatPix__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d9ResMatPix(int *object)
 {
   unsigned char *config;
   unsigned int *flags;
@@ -25,7 +25,7 @@ void fn_803245B0(int *object)
     unsigned int format;
     *((volatile unsigned char *) 0xcc008000) = 0x61;
     *((volatile unsigned int *) 0xcc008000) = 0xfe07fc3f;
-    format = lbl_8055E4A0[index];
+    format = cm2hw__Q34nw4r3g3d4fifo_8055E4A0[index];
     *((volatile unsigned char *) 0xcc008000) = 0x61;
     *((volatile unsigned int *) 0xcc008000) = ((lbl_804E17C0[3] << 16) | (format << 14)) | (((lbl_804E17C0[2] - 1) << 10) | (lbl_804E17C0[0] | (lbl_804E17C0[1] << 4)));
     *flags |= 1;
@@ -36,7 +36,7 @@ void fn_803245B0(int *object)
 }
 
 extern void fn_803335B0(int *, unsigned char);
-void fn_8032465C(int *object)
+void LoadResMatTevColor__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d14ResMatTevColor(int *object)
 {
   unsigned char *config;
   unsigned int *flags;
@@ -55,7 +55,7 @@ void fn_8032465C(int *object)
     unsigned int format;
     *((volatile unsigned char *) 0xcc008000) = 0x61;
     *((volatile unsigned int *) 0xcc008000) = 0xfe07fc3f;
-    format = lbl_8055E4A0[index];
+    format = cm2hw__Q34nw4r3g3d4fifo_8055E4A0[index];
     *((volatile unsigned char *) 0xcc008000) = 0x61;
     *((volatile unsigned int *) 0xcc008000) = ((lbl_804E17C0[3] << 16) | (format << 14)) | (((lbl_804E17C0[2] - 1) << 10) | (lbl_804E17C0[0] | (lbl_804E17C0[1] << 4)));
     *flags |= 1;
@@ -65,7 +65,7 @@ void fn_8032465C(int *object)
   fn_803335B0(object, previous);
 }
 
-void fn_80324708(int *object)
+void LoadResMatIndMtxAndScale__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d20ResMatIndMtxAndScale(int *object)
 {
     unsigned int mode;
     unsigned char previous;
@@ -78,7 +78,7 @@ void fn_80324708(int *object)
         unsigned int format;
         *(volatile unsigned char *)0xcc008000 = 0x61;
         *(volatile unsigned int *)0xcc008000 = 0xfe07fc3f;
-        format = lbl_8055E4A0[index];
+        format = cm2hw__Q34nw4r3g3d4fifo_8055E4A0[index];
         *(volatile unsigned char *)0xcc008000 = 0x61;
         *(volatile unsigned int *)0xcc008000 =
             (lbl_804E17C0[3] << 16 | format << 14) |

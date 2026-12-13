@@ -4,4 +4,4 @@ extern char lbl_8049BDB0[];
 extern char lbl_8049BD90[];
 extern char lbl_80555744;
 extern char lbl_80556CEC;
-extern void fn_8045BE3C(char *, int, char *, char *, char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, char *, char *, ...);

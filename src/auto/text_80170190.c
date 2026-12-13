@@ -7,7 +7,7 @@ void fn_8017FA20(void);
 int fn_801811EC(void);
 float fn_8016F998(void *);
 void fn_8020F420(int, float *, float *, ...);
-extern float lbl_80557240;
+extern float __float_nan;
 int fn_80170190(char *self, int mode)
 {
     float a[3];

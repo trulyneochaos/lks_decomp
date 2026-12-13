@@ -3,7 +3,7 @@
 
 extern int __StringWrite(void);
 extern int __pformatter_803CBF78(int (*)(void), void *, void *, void *);
-void fn_803CCA5C(char *dst, void *fmt, void *arg)
+void vsprintf(char *dst, void *fmt, void *arg)
 {
     struct { char *dst; int len; int pos; } ctx;
     int n;

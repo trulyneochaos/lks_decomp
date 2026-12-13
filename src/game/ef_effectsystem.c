@@ -39,7 +39,7 @@
 // --- auto/text_8036E374.c
 #pragma push
 extern char lbl_80490E88[];
-extern void fn_8045BE3C(char *, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, int);
 extern unsigned short fn_8037D650(void *, void *, unsigned short);
 extern int fn_8036CB80(int);
 int fn_8036E374(void *self, int index)
@@ -51,7 +51,7 @@ int fn_8036E374(void *self, int index)
     int entry;
 
     if (*(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8) >= 0x100) {
-        fn_8045BE3C(lbl_80490E88, 0xc9, (int)(lbl_80490E88 + 0x170));
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0xc9, (int)(lbl_80490E88 + 0x170));
     }
     entry = *(int *)((char *)self + 0x9018) + index * 0x1c;
     count = fn_8037D650((void *)entry, entries, *(unsigned short *)(entry + 8));
@@ -65,10 +65,10 @@ int fn_8036E374(void *self, int index)
 // --- auto/text_8036E438.c
 #pragma push
 extern char lbl_80490E88[];
-extern void fn_8045BE3C(char *, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, int);
 extern unsigned short fn_8037D650(void *, void *, unsigned short);
 extern int fn_8036CD64(int);
-extern void fn_8045BE3C();
+extern void Panic__Q24nw4r2dbFPCciPCce();
 int fn_8036E438(void *self, int index)
 {
     void *entries[0x200];
@@ -77,7 +77,7 @@ int fn_8036E438(void *self, int index)
     unsigned short i;
 
     if (*(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8) >= 0x100) {
-        fn_8045BE3C(lbl_80490E88, 0xdd, lbl_80490E88 + 0x170);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0xdd, lbl_80490E88 + 0x170);
     }
     count = fn_8037D650(*(char **)((char *)self + 0x9018) + index * 0x1c,
                         entries, *(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8));
@@ -105,7 +105,7 @@ void fn_8036E4FC(void *self, int idx, void *arg)
 
     base = *(char **)((char *)self + 0x9000 + 0x118) + idx * 0x1c;
     if (*(unsigned short *)(base + 8) >= 0x100) {
-        fn_8045BE3C(lbl_80490E88, 0x109, lbl_80490FF8);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x109, lbl_80490FF8);
     }
     base2 = *(char **)((char *)self + 0x9000 + 0x118) + idx * 0x1c;
     n = fn_8037D650(base2, list, *(unsigned short *)(base2 + 8));

@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_8037AF6C(void);
+extern int GetInstance__Q34nw4r2ef8ResourceFv(void);
 extern unsigned int fn_8037C3C8(int, int);
 extern void fn_8037C4F4(int *, int, unsigned int, int);
 extern char *fn_80157758(int *);
@@ -14,7 +14,7 @@ char *fn_8015769C(int unused, const char *name) {
     int h;
     unsigned int n;
     unsigned int i;
-    h = fn_8037AF6C();
+    h = GetInstance__Q34nw4r2ef8ResourceFv();
     if (h == 0) {
         return 0;
     }

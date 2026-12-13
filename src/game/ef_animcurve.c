@@ -56,7 +56,7 @@ unsigned int fn_80367798(int a, int b, int c, int d)
 
 // --- auto/text_80368734.c
 #pragma push
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern float lbl_8055EB78, lbl_8055EB9C, lbl_8055EBA0, lbl_8055EBA4, lbl_8055EBA8;
 extern char lbl_80490758[];
 float fn_80368734(unsigned int flags, float t, float p0, float p1)
@@ -81,7 +81,7 @@ float fn_80368734(unsigned int flags, float t, float p0, float p1)
     case 2:
         return p0;
     }
-    fn_8045BE3C(lbl_80490758, 0x2f1, lbl_80490758 + 0x320);
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x2f1, lbl_80490758 + 0x320);
     return lbl_8055EB78;
 }
 #pragma pop

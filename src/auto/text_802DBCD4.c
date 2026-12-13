@@ -3,7 +3,7 @@
 
 extern float lbl_8055DD68;
 void fn_8009897C(void *dst, void *a, void *b);
-float fn_803A7628(void *p);
+float PSVECMag(void *p);
 void fn_802DBCD4(void *a, int n, float *out, float s)
 {
     float tmp[8];
@@ -13,7 +13,7 @@ void fn_802DBCD4(void *a, int n, float *out, float s)
     out[0] = lbl_8055DD68;
     for (i = 1; i < n; i++) {
         fn_8009897C(tmp, (char *)a + i * 0xc, (char *)a + (i - 1) * 0xc);
-        out[i] = fn_803A7628(tmp);
+        out[i] = PSVECMag(tmp);
     }
     sum = lbl_8055DD68;
     for (i = 1; i < n; i++) {

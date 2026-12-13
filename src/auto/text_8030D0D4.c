@@ -6,7 +6,7 @@ extern char lbl_8049723F[];
 extern char lbl_80497225[];
 extern char lbl_80554F24;
 extern char lbl_80556B28;
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern int *fn_8007C260(void *out, void *p);
 
 int fn_8030D0D4(int *p)
@@ -17,7 +17,7 @@ int fn_8030D0D4(int *p)
     int v = *p;
 
     if (v == 0)
-        fn_8045BE3C(lbl_8049723F, 0x2c, lbl_80497225, &lbl_80554F24, &lbl_80556B28);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, &lbl_80554F24, &lbl_80556B28);
     base = *p;
     off = *(int *)(base + 0x5c);
     if (off != 0)

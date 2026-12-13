@@ -4,7 +4,7 @@
 extern char *lbl_80557938;
 extern void fn_801C07D4(void);
 extern void fn_801C07F8(void *a, void *b);
-extern void *fn_803E4F3C(void *p);
+extern void *NANDGetHomeDir(void *p);
 extern void fn_801BF73C(void *a, void *b);
 extern void fn_801BF710(void *a);
 extern void fn_801BF494(void *a);
@@ -42,7 +42,7 @@ int fn_801BE9C4(char *self)
     }
     fn_801C07F8(self, self + 0xf528);
     fn_801C07F8(self, self + 0xf5a8);
-    result = (int)fn_803E4F3C(self + 0x20);
+    result = (int)NANDGetHomeDir(self + 0x20);
     fn_801BF73C(self, (void *)result);
     fn_801BF710(self);
     if (result != 0) {

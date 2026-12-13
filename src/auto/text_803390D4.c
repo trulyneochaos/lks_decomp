@@ -12,7 +12,7 @@ void fn_803390D4(int a, int b, int c)
     if (c != 0) {
         if (b != 0) {
             w = fn_803391A4(&v);
-            fn_803C3EC8(fn_80338A88(&v) + 0x20, w - 0x20);
+            GXCallDisplayList(fn_80338A88(&v) + 0x20, w - 0x20);
         } else {
             w = fn_803391A4(&v);
             fn_80339208(fn_80338A88(&v) + 0x20, w - 0x20);
@@ -20,7 +20,7 @@ void fn_803390D4(int a, int b, int c)
     } else {
         if (b != 0) {
             w = fn_803391A4(&v);
-            fn_803C3EC8(fn_80338A88(&v), w);
+            GXCallDisplayList(fn_80338A88(&v), w);
         } else {
             w = fn_803391A4(&v);
             fn_80339208(fn_80338A88(&v), w);

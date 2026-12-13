@@ -3,12 +3,12 @@
 
 extern char lbl_804DE700[];
 extern char lbl_804DE7D8[];
-void fn_803BF260(void *);
-void fn_803BF974(int, void *);
-void fn_803BF2F0(void);
+void GXGetVtxDescv(void *);
+void GXGetVtxAttrFmtv(int, void *);
+void GXClearVtxDesc(void);
 void fn_80187594(void)
 {
-    fn_803BF260(lbl_804DE700);
-    fn_803BF974(7, lbl_804DE7D8);
-    fn_803BF2F0();
+    GXGetVtxDescv(lbl_804DE700);
+    GXGetVtxAttrFmtv(7, lbl_804DE7D8);
+    GXClearVtxDesc();
 }

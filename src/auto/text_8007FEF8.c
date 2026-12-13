@@ -3,8 +3,8 @@
 
 extern char lbl_80554F78;
 extern char lbl_80497398[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 unsigned short fn_8007FEF8(char *p) {
-    if (p == 0) fn_8045BE3C(&lbl_80554F78, 0xd2, lbl_80497398);
+    if (p == 0) Panic__Q24nw4r2dbFPCciPCce(&lbl_80554F78, 0xd2, lbl_80497398);
     return *(unsigned short *)(p + 8);
 }

@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80090740(void *);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_8007288C(char *);
 extern void fn_80083F70(void *);
 extern void fn_80083FB0(void *, int);
-extern void fn_80372550(void *, void *);
+extern void __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(void *, void *);
 extern float lbl_80559488;
 extern char lbl_8049A5A8[];
 extern void fn_802BB988();
@@ -23,8 +23,8 @@ void *fn_800C9A8C(void *self)
 
     fn_80090740(self);
     *(void **)p = &lbl_8049A5A8;
-    fn_803C5434(p + 0x20, (void *)fn_802BB988, (void *)dtor_800C9B88, 0x14, 9);
-    fn_803C5434(p + 0xe0, (void *)fn_800C9C58, (void *)dtor_800C9C08, 0x2b4, 9);
+    __construct_array(p + 0x20, (void *)fn_802BB988, (void *)dtor_800C9B88, 0x14, 9);
+    __construct_array(p + 0xe0, (void *)fn_800C9C58, (void *)dtor_800C9C08, 0x2b4, 9);
     fn_8007288C(p + 0x193c);
     fn_80083F70(p + 0x1cf4);
     *(int *)(p + 0x1ce4) = 0;
@@ -45,6 +45,6 @@ void *fn_800C9A8C(void *self)
     *(float *)(p + 0xd8) = lbl_80559488;
     *(float *)(p + 0xdc) = lbl_80559488;
     fn_80083FB0(tmp, 0);
-    fn_80372550(p + 0x1cf8, tmp + 4);
+    __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(p + 0x1cf8, tmp + 4);
     return self;
 }

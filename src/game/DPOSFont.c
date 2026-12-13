@@ -3,8 +3,8 @@
 
 // --- auto/text_8021EB20.c
 #pragma push
-extern unsigned short fn_8039DF6C(void);
-extern int fn_8039EC1C(void *);
+extern unsigned short OSGetFontEncode(void);
+extern int OSInitFont(void *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern char lbl_80475D58[];
 extern void *lbl_805579FC;
@@ -22,7 +22,7 @@ void *fn_8021EB20(unsigned long end)
         lbl_805579FC = (void *)end;
         goto done;
     }
-    mode = fn_8039DF6C();
+    mode = OSGetFontEncode();
     if (mode < 1) {
         if (mode == 0)
             goto configure;
@@ -32,7 +32,7 @@ void *fn_8021EB20(unsigned long end)
 configure:
     if (!(lbl_805579FC = (void *)((end - 0xc00) & ~31UL)))
         OSPanic(lbl_80475D58, 0x160, lbl_80475D58 + 0xd);
-    if (!fn_8039EC1C(lbl_805579FC))
+    if (!OSInitFont(lbl_805579FC))
         OSPanic(lbl_80475D58, 0x164, lbl_80475D58 + 0x2b);
     heap = lbl_805579FC;
     size = *(unsigned short *)((char *)heap + 0x10) << 4;

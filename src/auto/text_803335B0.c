@@ -9,16 +9,16 @@ extern char lbl_804AF988[];
 extern char lbl_804AF96E[];
 extern char lbl_804AF935[];
 extern int lbl_80556D0C;
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
-extern void fn_803C3EC8(int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void GXCallDisplayList(int, int);
 void fn_803335B0(int *self, int flag)
 {
     int v;
     if (self[0] == 0)
-        fn_8045BE3C(lbl_804AF988, 0x17a, lbl_804AF96E, lbl_804AF935, lbl_80556D0C);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AF988, 0x17a, lbl_804AF96E, lbl_804AF935, lbl_80556D0C);
     v = self[0];
     if (flag != 0) {
-        fn_803C3EC8(v, 0x80);
+        GXCallDisplayList(v, 0x80);
     } else {
         *(volatile unsigned char *)0xCC008000 = 0x40;
         *(volatile unsigned int *)0xCC008000 = v;

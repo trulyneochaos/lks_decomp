@@ -4,7 +4,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 extern void fn_80149070(void *, int);
-extern void fn_803C0028(void);
+extern void GXDrawDone(void);
 extern void fn_800DA550(void);
 extern void fn_800DBF04(int);
 extern char *fn_800651A8(void);
@@ -18,7 +18,7 @@ void fn_8014B248(char *self, unsigned int mode)
         fn_80149070(*(void **)(self + i * 4 + 0x534), mode);
     }
     if (mode == 4) {
-        fn_803C0028();
+        GXDrawDone();
         fn_800DA550();
         fn_800DBF04(-1);
         p = fn_800651A8() + 4;

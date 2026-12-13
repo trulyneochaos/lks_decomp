@@ -3,8 +3,8 @@
 
 extern unsigned char lbl_804DFD78[];
 void *fn_802906C8(void *, int);
-void fn_803C552C(void *, void *(*)(void *, int), int, int);
+void __destroy_arr(void *, void *(*)(void *, int), int, int);
 void fn_80290E38(void)
 {
-    fn_803C552C(lbl_804DFD78, fn_802906C8, 0xc, 0x80);
+    __destroy_arr(lbl_804DFD78, fn_802906C8, 0xc, 0x80);
 }

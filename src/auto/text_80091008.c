@@ -20,9 +20,9 @@ typedef struct {
 } S80091008;
 
 extern void OSReport(const char *fmt, ...);
-extern u32 fn_803C1C54(u16, u16, u32, int, int);
-extern void fn_803C1E38(void *buf, u32, u16, u16, u32, int, int, int);
-extern void fn_803C208C(void *buf, int, int, float, float, float);
+extern u32 GXGetTexBufferSize(u16, u16, u32, int, int);
+extern void GXInitTexObj(void *buf, u32, u16, u16, u32, int, int, int);
+extern void GXInitTexObjLOD(void *buf, int, int, float, float, float);
 extern void fn_80325E9C(int size, void *fn, int prio);
 extern void fn_80092710(void);
 extern char lbl_804610A0[];
@@ -42,12 +42,12 @@ void fn_80091008(S80091008 *self, int param_2)
         v = 1 << self->unk8;
         self->unkA = v;
         self->unkC = v;
-        handle = fn_803C1C54((u16)v, (u16)v, self->unk4, 0, 0);
+        handle = GXGetTexBufferSize((u16)v, (u16)v, self->unk4, 0, 0);
         vobj = (void *)param_2;
         slot = *(int *)((u8 *)vobj + 0x20);
         self->unk10 = ((u32 (*)(void *, u32))*(void **)(slot + 0xc))(vobj, handle);
-        fn_803C1E38(self->buf, self->unk10, self->unkA, self->unkC, self->unk4, 0, 0, 0);
-        fn_803C208C(self->buf, 1, 1, 0, 0, 0);
+        GXInitTexObj(self->buf, self->unk10, self->unkA, self->unkC, self->unk4, 0, 0, 0);
+        GXInitTexObjLOD(self->buf, 1, 1, 0, 0, 0);
         fn_80325E9C(0x20, fn_80092710, 2);
         OSReport(lbl_804610A0, handle >> 10);
     }

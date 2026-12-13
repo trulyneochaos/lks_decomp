@@ -11,9 +11,9 @@ typedef struct {
     HandleTarget* target;
 } WordPair;
 
-int fn_80372564(const WordPair*);
-void fn_80372514(WordPair*, const WordPair*);
-HandleTarget* fn_80372590(const WordPair*);
+int IsValid__Q34nw4r2ef10HandleBaseCFv(const WordPair*);
+void __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(WordPair*, const WordPair*);
+HandleTarget* GetPtr__Q34nw4r2ef10HandleBaseCFv(const WordPair*);
 void fn_8036CD64(void*);
 void fn_8036CB80(void*);
 char* fn_8036D894(void);
@@ -24,11 +24,11 @@ void fn_8008404C(char* p)
     WordPair buf;
     HandleTarget* r;
 
-    if (fn_80372564((WordPair*)(p + 4)) == 0) {
+    if (IsValid__Q34nw4r2ef10HandleBaseCFv((WordPair*)(p + 4)) == 0) {
         r = 0;
     } else {
-        fn_80372514(&buf, (WordPair*)(p + 4));
-        r = fn_80372590(&buf);
+        __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(&buf, (WordPair*)(p + 4));
+        r = GetPtr__Q34nw4r2ef10HandleBaseCFv(&buf);
     }
     if (r != 0) {
         fn_8036CD64(r);

@@ -12,7 +12,7 @@ public:
 
 extern void *fn_80073B18(void *, int);
 extern void fn_80072A80(void *);
-extern void fn_804535A4(void *, void *);
+extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 #pragma cplusplus on
 extern "C" void fn_8007380C(char *p)
 {
@@ -20,7 +20,7 @@ extern "C" void fn_8007380C(char *p)
 
     if (q != 0) {
         fn_80072A80(q);
-        fn_804535A4(p + 0x48, q);
+        List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(p + 0x48, q);
         ((Dispatch8007380C *)(p + 0x24))->unk_0x14(q);
     }
     fn_80072A80(p + 0x24);

@@ -3,8 +3,8 @@
 
 void fn_801AD60C(char *p);
 void fn_803A680C(void *a, void *b, void *c);
-void fn_803C4300(void *p);
-void fn_803C41F8(void *a, void *b);
+void GXSetCurrentMtx(void *p);
+void GXLoadPosMtxImm(void *a, void *b);
 void fn_801AD6A4(char *p, char *q)
 {
     fn_803A680C(p + 0x120, p + 0x150, p + 0x120);
@@ -14,6 +14,6 @@ void fn_801AD6A4(char *p, char *q)
     fn_803A680C(p + 0x120, p + 0xc0, p + 0x120);
     fn_803A680C(p + 0x120, p + 0xf0, p + 0x120);
     fn_803A680C(p + 0x120, p + 0x30, p + 0x120);
-    fn_803C4300(q);
-    fn_803C41F8(p + 0x120, q);
+    GXSetCurrentMtx(q);
+    GXLoadPosMtxImm(p + 0x120, q);
 }

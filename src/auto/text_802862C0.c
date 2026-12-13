@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_802862C0(void *object)
+void Cancel__Q54nw4r3snd6detail8SeqSound11SeqLoadTaskFv(void *object)
 {
     void (*callback)(int, int, void *) = *(void (**)(int, int, void *))((char *)object + 0x1c);
 
@@ -10,7 +10,7 @@ void fn_802862C0(void *object)
     }
 }
 
-void fn_802862E4(void *object)
+void OnCancel__Q54nw4r3snd6detail8SeqSound11SeqLoadTaskFv(void *object)
 {
     typedef void (*ChildCallback)(void *);
     ChildCallback callback;
@@ -40,8 +40,8 @@ unsigned char fn_80286320(const void *object)
     return ((const unsigned char *)object)[0x295];
 }
 
-extern int lbl_80557AE0;
-void* fn_80286328(void) {
-    return &lbl_80557AE0;
+extern int typeInfo__Q44nw4r3snd6detail8SeqSound;
+void* GetRuntimeTypeInfo__Q44nw4r3snd6detail8SeqSoundCFv(void) {
+    return &typeInfo__Q44nw4r3snd6detail8SeqSound;
 }
 

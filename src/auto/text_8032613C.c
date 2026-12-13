@@ -3,6 +3,6 @@
 
 extern char lbl_804E2814[];
 int fn_80323514(void* a, int b);
-int fn_8032613C(int x) {
+int SetLightSetting__Q34nw4r3g3d8G3DStateFRCQ34nw4r3g3d12LightSetting(int x) {
     return fn_80323514(lbl_804E2814, x);
 }

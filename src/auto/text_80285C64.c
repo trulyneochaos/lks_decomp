@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *fn_8029787C(void);
+extern void *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_80297A34(void *self, void *data, int count);
 extern void fn_80285D58(void);
 void fn_80285C64(char *self, int *a2, int a3, int a4, int a5)
@@ -30,7 +30,7 @@ void fn_80285C64(char *self, int *a2, int a3, int a4, int a5)
             *(int *)(self + 0x4b4) = (int)q;
             *(void **)(self + 0x4b8) = (void *)fn_80285D58;
             *(void **)(self + 0x4bc) = self;
-            fn_8029787C();
+            GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
             fn_80297A34(self, self + 0x49c, 1);
             ok = 1;
         }

@@ -7,13 +7,13 @@ extern double lbl_804ACA44[];
 extern double lbl_804ACA38[];
 void *fn_802C73A0(void *);
 void *fn_802C7414(char *, int);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_802C751C(void *);
 #pragma sdata_threshold 0
 void *fn_802C72AC(char *p)
 {
     *(void **)p = (void *)&lbl_804ACA2C[0];
-    fn_803C5434(p + 0x88, (void *)&fn_802C73A0, (void *)&fn_802C7414, 0xa4, 0x400);
+    __construct_array(p + 0x88, (void *)&fn_802C73A0, (void *)&fn_802C7414, 0xa4, 0x400);
     *(void **)(p + 0x2909c) = (void *)&lbl_804ACA50[0];
     *(void **)(p + 0x29104) = (void *)&lbl_804ACA44[0];
     *(int *)(p + 0x29108) = 0;

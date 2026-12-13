@@ -4,19 +4,19 @@
 // --- auto/text_8029CB90.c
 #pragma push
 extern char lbl_804815D0[];
-extern void fn_8045BE3C(char *file, int line, char *msg);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 int *fn_8029CB90(int *self, int *data)
 {
     *self = 0;
     if (*data != 0x52574156) {
-        fn_8045BE3C(lbl_804815D0, 0x2a, lbl_804815D0 + 0x11);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804815D0, 0x2a, lbl_804815D0 + 0x11);
     }
     data = (int *)(data[4] + (int)data);
     if (data == 0) {
         return self;
     }
     if (*data != 0x494e464f) {
-        fn_8045BE3C(lbl_804815D0, 0x30, lbl_804815D0 + 0x68);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804815D0, 0x30, lbl_804815D0 + 0x68);
     }
     *self = (int)(data + 2);
     return self;
@@ -38,7 +38,7 @@ void fn_8029CC3C(int* arg0, int arg1) {
 // --- auto/text_8029CE78.c
 #pragma push
 extern char lbl_804815D0[];
-extern void fn_8045BE3C(char *file, int line, char *msg);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 int fn_8029CE78(int *param_1, int *param_2, int param_3)
 {
     int base;
@@ -47,10 +47,10 @@ int fn_8029CE78(int *param_1, int *param_2, int param_3)
     int zero;
 
     if (*param_1 == 0) {
-        fn_8045BE3C(lbl_804815D0, 0x80, lbl_804815D0 + 0xbc);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804815D0, 0x80, lbl_804815D0 + 0xbc);
     }
     if (param_2 == 0) {
-        fn_8045BE3C(lbl_804815D0, 0x81, lbl_804815D0 + 0x102);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804815D0, 0x81, lbl_804815D0 + 0x102);
     }
     zero = (param_3 == 0);
     if (zero) {

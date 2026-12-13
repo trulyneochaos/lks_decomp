@@ -5,11 +5,11 @@ extern char lbl_804A5854[];
 extern char lbl_804A583A[];
 extern char lbl_804A5830[];
 extern char lbl_80556A70;
-extern void fn_8045BE3C(char *, int, char *, char *, char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, char *, char *, ...);
 
 unsigned short fn_802FD940(struct S_802FD940 *s) {
     if (s->p == 0) {
-        fn_8045BE3C(lbl_804A5854, 0x28, lbl_804A583A, lbl_804A5830, &lbl_80556A70);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A5854, 0x28, lbl_804A583A, lbl_804A5830, &lbl_80556A70);
     }
     return s->p->v;
 }
