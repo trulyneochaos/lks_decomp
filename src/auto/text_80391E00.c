@@ -5,7 +5,7 @@
 class CSub {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual int v1(void *);
     virtual int v2(void *);
     virtual void v3();
     virtual void v4();
@@ -27,30 +27,29 @@ extern "C" int fn_80391E00(void *a, void *b)
 {
     void *p;
     void *obj;
+    void *key;
+    void *arg;
 
     if (*(unsigned char *)((char *)a + 0x19) != 0x32)
         return 0;
-    if (((CSub *)a)->v12() != 2)
+    if (((CSub *)a)->v10() != 2)
         return 0;
     if (((CSub *)b)->v2(a) == 0)
         return 0;
-    {
-        void *key = *(void **)((char *)a + 0xc);
-        void *arg = *(void **)((char *)b + 0x4);
-
-        p = fn_8008FB58((char *)fn_80059AB4() + 0x1684, (unsigned long)key);
-        if (p == 0)
+    key = *(void **)((char *)a + 0xc);
+    arg = *(void **)((char *)b + 0x4);
+    p = fn_8008FB58((char *)fn_80059AB4() + 0x1684, (unsigned long)key);
+    if (p == 0)
+        obj = 0;
+    else if (*(unsigned char *)((char *)p + 0x19) != 0x32)
+        obj = 0;
+    else {
+        obj = p;
+        if (((CSub *)obj)->v10() != 2)
             obj = 0;
-        else if (*(unsigned char *)((char *)p + 0x19) != 0x32)
-            obj = 0;
-        else {
-            obj = p;
-            if (((CSub *)obj)->v12() != 2)
-                obj = 0;
-        }
-        if (obj != 0)
-            fn_802C4050(obj, arg);
     }
+    if (obj != 0)
+        fn_802C4050(obj, arg);
     *(int *)((char *)b + 0x8) += 1;
     return 0;
 }
