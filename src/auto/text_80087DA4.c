@@ -23,6 +23,7 @@ public:
     virtual void v12();
     virtual void v13();
     virtual void v13(CItem* it, int arg);
+    virtual void v14(int x, int arg);
     virtual void v15(CItem* it, int arg);
 };
 class COwner {
@@ -34,7 +35,8 @@ extern "C" int fn_80086310(CItem* self);
 
 extern "C" void fn_80087DA4(COwner* self, CItem* it, int arg)
 {
-    if (it != 0) {
-        self->unk8->v15(it, arg);
+    if (it == 0) {
+        return;
     }
+    self->unk8->v15(it, fn_80086310(it));
 }
