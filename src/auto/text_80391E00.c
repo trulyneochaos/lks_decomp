@@ -9,8 +9,7 @@ public:
     virtual int v2(void *);
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void v5();    virtual void v6();
     virtual void v7();
     virtual void v8();
     virtual void v9();
@@ -34,7 +33,7 @@ extern "C" int fn_80391E00(void *a, void *b)
         return 0;
     if (((CSub *)a)->v10() != 2)
         return 0;
-    if (((CSub *)b)->v2(a) == 0)
+    if (((CSub *)b)->v1(a) == 0)
         return 0;
     key = *(void **)((char *)a + 0xc);
     arg = *(void **)((char *)b + 0x4);
