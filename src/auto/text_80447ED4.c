@@ -19,7 +19,6 @@ typedef struct LinkNode {
     struct LinkNode *prev;
 } LinkNode;
 extern void *fn_8044A414(void *p, int flag);
-extern long test_visibility_probe;
 extern void __dl__FPv(void *p);
 extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
 typedef struct { unsigned char r, g, b; } Rgb3;
