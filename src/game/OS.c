@@ -754,7 +754,7 @@ void PPCMthid2(register unsigned int value)
 }
 void PPCMtwpar(register unsigned int value)
 {
-    __mtspr(921, value);
+    wrL2CR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
