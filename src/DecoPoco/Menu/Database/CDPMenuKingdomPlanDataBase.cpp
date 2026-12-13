@@ -28,7 +28,7 @@ extern "C" char* fn_8029EFA4(int index, char* text);
 extern "C" void* fn_8029EFF0(unsigned int index, void* p, int size);
 extern "C" void OSReport(const char* fmt, ...);
 extern const char lbl_80485864[];
-extern const char lbl_80485858[];
+extern char lbl_80485858[];
 extern const char lbl_804AD084[];
 extern const char lbl_804AD0A4[];
 extern const char lbl_804AD038[];
@@ -42,12 +42,11 @@ int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
 	return fn_8029F028(mListName);
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 char* CDPMenuKingdomPlanDataBase::GetListName(int index)
 {
 	return fn_8029EFA4(index, mListName);
 }
-#pragma optimize_for_size reset
 char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 {
 	index = index + 0;
@@ -57,6 +56,11 @@ char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 {
 	return fn_8029EFA4(index, mListImage);
+}
+
+int CDPMenuKingdomPlanDataBase::GetElemVal()
+{
+	return 0;
 }
 
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
