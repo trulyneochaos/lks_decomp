@@ -1322,8 +1322,8 @@ void LCDisable(void)
 
 void fn_8039A738(unsigned int a, unsigned int b, unsigned int c)
 {
-    __mtspr(0x39A, ((b >> 6) & 0x1F) | (c & ~7u));
-    __mtspr(0x39B, ((b << 2) & 0x7C) | a | 0x12);
+    __mtspr(0x39A, ((b >> 5) & 0x3E) | ((a & ~7u) >> 0));
+    __mtspr(0x39B, ((b << 2) & 0x7C) | c | 0x12);
 }
 
 void fn_8039A75C(unsigned int addr, unsigned int val, int count)
@@ -1331,18 +1331,19 @@ void fn_8039A75C(unsigned int addr, unsigned int val, int count)
     PPCMthid2((val >> 7) & 0x1F);
 }
 
-unsigned int fn_8039A780(unsigned int addr, unsigned int n)
+unsigned int fn_8039A780(unsigned int addr, unsigned int len)
 {
-    unsigned int count = (n + 0x1F) >> 5;
-    unsigned int blocks = (count + 0x7F) >> 7;
+    unsigned int n = (len + 0x1F) >> 5;
+    unsigned int blocks = (n + 0x7F) >> 7;
+    unsigned int chunk;
 
-    while (count != 0) {
-        if (count >= 0x80) {
-            fn_8039A75C(addr, 0, count);
-            count = 0;
+    while (n != 0) {
+        if (n >= 0x80) {
+            fn_8039A75C(addr, 0, n);
+            n = 0;
         } else {
             fn_8039A75C(addr, 0, 0);
-            count -= 0x80;
+            n -= 0x80;
         }
         addr += 0x1000;
     }
@@ -1354,8 +1355,7 @@ unsigned int fn_8039A820(void) { return PPCMfhid2() >> 24; }
 #pragma auto_inline on
 int fn_8039A82C(unsigned int n)
 {
-    if (((__mfspr(HID2) >> 4) & 0xF) > n) {
-    }
+    return ((PPCMfhid2() >> 4) & 0xF) > n;
 }
 extern void __OSSaveFPUContext(int a, int b, void *c);
 #pragma global_optimizer off
@@ -1395,6 +1395,11 @@ unsigned int OSGetStackPointer(void) {
     register unsigned int sp;
     __builtin_ppc_get_sp(sp);
     return sp;
+}
+
+int fn_8039AEDC(int (*fn)(void))
+{
+    return fn();
 }
 
 void* memset(void* dst, int val, unsigned long n);
