@@ -22,3 +22,18 @@ public:
     virtual void slot48(int);
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+class DispatchObject2 {
+public:
+    unsigned char pad_0x00[0x48];
+    virtual void slot48(int, int);
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803892AC(DispatchObject *object, int arg)
+{
+    object->slot48(arg);
+}
+#pragma cplusplus reset
