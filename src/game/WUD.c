@@ -1142,36 +1142,40 @@ void fn_803D88D4(unsigned char *self, int flag)
 
 void fn_803D8914(int bufferId)
 {
-    WUDBuf *buf;
+    char *buf;
 
-    if (bufferId == -1 || bufferId < 0 || bufferId >= 3)
+    if (bufferId == -1)
         return;
-    buf = &lbl_8050D7E0[bufferId];
-    fn_803DA5F8(&buf->inUse);
-    buf->inUse = 0;
-    fn_803DA5F0(&buf->inUse);
+    if (bufferId < 0 || bufferId >= 3)
+        return;
+    buf = (char *)lbl_8050D7E0 + (unsigned int)bufferId * 0x890;
+    fn_803DA5F8((int *)buf);
+    *(int *)(buf + 4) = 0;
+    fn_803DA5F0((int *)buf);
 }
 
 void *TRKGetBuffer(int bufferId)
 {
-    WUDBuf *buf = 0;
+    void *buf = 0;
 
     if (bufferId >= 0 && bufferId < 3)
-        buf = lbl_8050D7E0 + bufferId;
+        buf = (void *)((char *)lbl_8050D7E0 + (unsigned int)bufferId * 0x890);
     return buf;
 }
 
 int TRKInitializeMessageBuffers(void)
 {
-    int i;
+    char *buf = (char *)lbl_8050D7E0;
+    int i = 0;
 
-    for (i = 0; i < 3; i++) {
-        WUDBuf *buf = lbl_8050D7E0 + i;
-        fn_803DA600(&buf->inUse);
-        fn_803DA5F8(&buf->inUse);
-        buf->inUse = 0;
-        fn_803DA5F0(&buf->inUse);
-    }
+    do {
+        fn_803DA600((int *)buf);
+        fn_803DA5F8((int *)buf);
+        *(int *)(buf + 4) = 0;
+        fn_803DA5F0((int *)buf);
+        i++;
+        buf += 0x890;
+    } while (i < 3);
     return 0;
 }
 
@@ -1196,10 +1200,11 @@ int TRKInitializeSerialHandler(void)
 
 void fn_803D8B0C(int a)
 {
+    int init = -1;
     TRKEvent event;
     fn_803D7EF0(&event, 2);
     event.id = a;
-    ((volatile int *)lbl_8050F190)[0] = -1;
+    *(int *)(lbl_8050F190 + 0) = init;
     fn_803D7F08(&event);
 }
 
@@ -1251,7 +1256,13 @@ int fn_803D9D04(void)
     return fn_803DC850();
 }
 
-#pragma global_optimizer off
+#pragma inline on
+void fn_803D9DFC(void)
+{
+    int dummy[1];
+
+    (void)dummy;
+}
 int fn_803D9E98(void)
 {
     volatile unsigned char msg[0x40];
@@ -1360,13 +1371,42 @@ int fn_803DA608(int arg0)
     return err;
 }
 
-void fn_803DA6D8(void *dst, unsigned char value, unsigned int count)
+extern void DCFlushRange(void *, unsigned long);
+extern void ICInvalidateRange(void *, unsigned long);
+void fn_803DA6A0(void *addr, unsigned long size)
 {
-    unsigned char *p = (unsigned char *)dst;
-    unsigned int i;
+    void *p = (void *)((unsigned int)addr & ~0x1f);
+    unsigned long len = size + ((unsigned int)addr - (unsigned int)p);
 
-    for (i = 0; i < count; i++)
-        *p++ = value;
+    while ((int)len > 0) {
+        DCFlushRange(p, len);
+        len -= 0x20;
+        p = (char *)p + 0x20;
+    }
+    ICInvalidateRange(addr, size);
+}
+
+void fn_803DA6D8(unsigned char *dst, unsigned char value, unsigned int count)
+{
+    int val = value;
+
+    while (count != 0) {
+        *dst = (unsigned char)val;
+        dst++;
+        count--;
+    }
+}
+
+int fn_803DA790(const unsigned char *s)
+{
+    const unsigned char *p = s - 1;
+    int n = -1;
+
+    do {
+        p++;
+        n++;
+    } while (*p != 0);
+    return n;
 }
 
 extern void fn_8000449C(void *destination, const void *source, unsigned long size);
@@ -1379,10 +1419,26 @@ unsigned int fn_803DA7AC(void)
     return __mfmsr();
 }
 void fn_803DA7B4(unsigned int value);
+extern void PPCMtmsr(unsigned int value);
+extern void __mtmsr(unsigned int value);
 #pragma inline on
 void fn_803DA7B4(unsigned int value)
 {
-    PPCMtmsr(value);
+    __mtmsr(value);
+}
+
+unsigned int fn_803DA7BC(unsigned char *dst, const unsigned char *src, unsigned int count, unsigned int msr1, unsigned int msr2)
+{
+    unsigned int saved = __mfmsr();
+    unsigned int i;
+
+    for (i = 0; i != count; i++) {
+        PPCMtmsr(msr1);
+        dst[i] = src[i];
+        PPCMtmsr(msr2);
+    }
+    PPCMtmsr(saved);
+    return saved;
 }
 
 void TRKUARTInterruptHandler(void)
@@ -5066,6 +5122,11 @@ void fn_803ED7B4(unsigned char* a, int b, int c, int e, unsigned char d) {
         *(unsigned short*)p = 0x105;
         fn_803EBA90(p);
     }
+}
+
+void fn_803EDAA4(void)
+{
+    (*(void (**)(int, int))(lbl_805448F4 + 0x50))(1, 0);
 }
 
 #pragma global_optimizer off
