@@ -4,10 +4,6 @@
 class CDPMenuKingdomPlanDataBase
 {
 public:
-	int GetAreaNameFile();
-	char* GetListName(int index);
-	char* GetListText(int index);
-	char* GetListImage(int index);
 	int GetKingdomPlanElementTextType(int index, int type);
 	int SetDBFile(char* file, int size);
 	int GetKingdomPlanElementImageType(int index, int type);
@@ -21,6 +17,8 @@ public:
 	int mValCount;
 	char* mElemImage;
 };
+
+extern "C" int CDPMenuKingdomPlanDataBase_ctor(CDPMenuKingdomPlanDataBase* self);
 
 extern "C" int fn_8029F028(char* name);
 extern "C" char* fn_8029EFA4(int index, char* text);
