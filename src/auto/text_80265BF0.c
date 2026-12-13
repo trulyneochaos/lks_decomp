@@ -11,12 +11,13 @@ extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern const char lbl_8049D6C8[], lbl_8049D6D8[];
-extern const ErrorNames lbl_804786E8;
+extern ErrorNames lbl_804786E8;
 extern void fn_80263FF8(void *, unsigned short);
 int fn_80265BF0(int *object, void *arg)
 {
     char *obj = fn_80122A28(object, arg, 2);
     unsigned int v;
+    int idx;
     if (obj == 0) {
         return 0;
     }
@@ -25,7 +26,8 @@ int fn_80265BF0(int *object, void *arg)
     } else {
         ErrorNames errors = lbl_804786E8;
         char message[64];
-        sprintf(message, lbl_8049D6D8, errors.names[object[0]]);
+        idx = object[0];
+        sprintf(message, lbl_8049D6D8, errors.names[idx]);
         if (lbl_805575D8)
             lbl_805575D8(lbl_805575DC, message);
         OSReport(lbl_8049D6C8, message);
