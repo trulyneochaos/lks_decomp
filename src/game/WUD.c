@@ -945,7 +945,7 @@ int fn_803D7698(void *p)
         return 0;
     if (!fn_803D748C(entry[1], entry[2], entry[3], entry[4], entry[5]))
         return 0;
-    *entry = -1;
+    Packet_8050D590[index][0] = -1;
     return 1;
 }
 
@@ -959,14 +959,13 @@ void fn_803D7DCC(void) {
 
 void TRKDestructEvent(TRKEvent *event)
 {
-    int bufferId = event->bufferId;
-    fn_803D8914(bufferId);
+    fn_803D8914(event->bufferId);
 }
 
 void fn_803D7EF0(TRKEvent *event, int type)
 {
     event->type = type;
-    event->id = 0;
+    *(int *)((char *)event + 4) = 0;
     event->bufferId = -1;
 }
 
@@ -996,9 +995,10 @@ int TRKGetNextEvent(TRKEvent *event)
     fn_803DA5F8(&lbl_8050D7B0.mutex);
     if (lbl_8050D7B0.count > 0) {
         int head = lbl_8050D7B0.head;
+        int count = lbl_8050D7B0.count;
         fn_8000449C(event, &lbl_8050D7B0.events[head], sizeof(*event));
-        ++lbl_8050D7B0.head;
-        --lbl_8050D7B0.count;
+        lbl_8050D7B0.head = head + 1;
+        lbl_8050D7B0.count = count - 1;
         if (lbl_8050D7B0.head == 2) {
             lbl_8050D7B0.head = 0;
         }
@@ -12056,6 +12056,11 @@ void fn_80434D14(void* a)
         return;
     if (p != 0)
         lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
+}
+
+unsigned char *fn_80434D60(void)
+{
+    return (unsigned char *)lbl_805541B0[0];
 }
 
 void fn_80435724(unsigned char *p)
