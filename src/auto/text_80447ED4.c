@@ -37,6 +37,11 @@ int fn_80448158(void* p, unsigned long sig, unsigned short version, unsigned sho
     return *(unsigned short*)((char*)p + 0xe) >= count;
 }
 
+typedef struct { float angle, value; } TrigEntry;
+extern TrigEntry lbl_804D3520[];
+extern float lbl_80495E40[];
+extern float lbl_80495E44[];
+
 unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 {
     const unsigned char *bytes = *cursor;
@@ -114,22 +119,22 @@ int fn_80448550(void* self)
 void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
 {
     unsigned char b3, b2, b1, b0, a3, a2, a1, a0;
-    a0 = a[0];
-    a1 = a[1];
-    a2 = a[2];
-    a3 = a[3];
-    b0 = b[0];
-    b1 = b[1];
-    b2 = b[2];
     b3 = b[3];
-    dst[0] = a0;
-    dst[1] = a1;
-    dst[2] = a2;
-    dst[3] = a3;
-    dst[4] = b0;
-    dst[5] = b1;
-    dst[6] = b2;
+    b2 = b[2];
+    b1 = b[1];
+    b0 = b[0];
+    a3 = a[3];
+    a2 = a[2];
+    a1 = a[1];
+    a0 = a[0];
     dst[7] = b3;
+    dst[6] = b2;
+    dst[5] = b1;
+    dst[4] = b0;
+    dst[3] = a3;
+    dst[2] = a2;
+    dst[1] = a1;
+    dst[0] = a0;
 }
 
 float fn_80449444(const void *self)
@@ -521,12 +526,12 @@ unsigned int fn_8044A504(void* p) {
     return (q[6] << 8) | (*(unsigned short*)(q + 4) << 16);
 }
 
-void fn_8044A51C(void* p, unsigned char* c) {
-    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
-    int i;
-    for (i = 0; i < 3; i++) {
-        q[4 + i] = c[i];
-    }
+unsigned char* fn_8044A51C(char* p, unsigned char* c) {
+    unsigned char* q = *(unsigned char**)(p + 0x14);
+    q[4] = c[0];
+    q[5] = c[1];
+    q[6] = c[2];
+    return q + 4;
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
