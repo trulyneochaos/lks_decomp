@@ -9,7 +9,8 @@ public:
     virtual int v2(void *);
     virtual void v3();
     virtual void v4();
-    virtual void v5();    virtual void v6();
+    virtual void v5();
+    virtual void v6();
     virtual void v7();
     virtual void v8();
     virtual void v9();
