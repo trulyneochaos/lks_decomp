@@ -36,6 +36,7 @@ struct Unk80391F18 {
     int f18;
 };
 
+extern "C" void *fn_800B3CE4(void *, void *);
 extern "C" unsigned long fn_80059AB4(void);
 extern "C" void *fn_800AEE70(void);
 extern "C" unsigned long fn_80090110(void *a, void *b, void *c);
