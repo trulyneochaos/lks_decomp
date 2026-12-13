@@ -100,6 +100,9 @@ extern float lbl_80495E00;
 
 extern void fn_80449EF8(void *list, void *iterator);
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
+extern void *lbl_80554200[];
+extern void fn_803DF160(void *, void *);
+extern void *fn_803DF150(void *, int);
 
 int fn_8043DBB0(const void* a, const void* b)
 {
