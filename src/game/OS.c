@@ -1,4 +1,5 @@
 extern void __mtspr(int, unsigned int);
+extern void wrHID4_5E20(unsigned int);
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -773,10 +774,10 @@ void OSReport(const char *, ...);
 void PPCMthid4(register unsigned int value)
 {
     if (value & 0x80000000) {
-        __mtspr(1011, value);
+        wrHID4_5E20(value);
     } else {
         OSReport(lbl_804B22B8);
-        __mtspr(1011, value + 0x80000000);
+        wrHID4_5E20(value + 0x80000000);
     }
 }
 
