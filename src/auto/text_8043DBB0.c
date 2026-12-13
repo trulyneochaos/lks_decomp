@@ -195,6 +195,10 @@ void *fn_8043EA40(void *self, int deleting)
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8043F5C8(void* p) { DispatchObject* o = *(DispatchObject**)((char*)p + 0x10); if (o) o->slot10(); }
+#pragma cplusplus reset
+
 void fn_8043FD74(int *p)
 {
     p[0] = -1;
