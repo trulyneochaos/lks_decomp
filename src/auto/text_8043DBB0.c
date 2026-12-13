@@ -364,7 +364,7 @@ void *fn_8043EB8C(void *self, int deleting)
         fn_803DF160(lbl_80554200[0], node);
         node = next;
     }
-    fn_80449E74((char *)self + 0xc, 0);
+    fn_80449E74((int *)((char *)self + 0xc), 0);
     if (deleting > 0) {
         __dl__FPv(self);
     }
@@ -527,8 +527,7 @@ int fn_80441808(void *p)
 int fn_80441828(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return *(int *)((char *)p + 0x58)
-         + ((w >> 24) & 0xF) * 0x14
+    return ((w >> 24) & 0xF) * 0x14
          + ((w >> 28) & 0xF) * 0x20
          + ((w >> 20) & 0xF) * 4
          + ((w >> 15) & 0x7) * 4
@@ -536,7 +535,8 @@ int fn_80441828(void *p)
          + ((w >> 8) & 1) * 4
          + ((w >> 7) & 1) * 4
          + ((w >> 6) & 1) * 4
-         + ((w >> 5) & 1) * 4;
+         + ((w >> 5) & 1) * 4
+         + *(int *)((char *)p + 0x58);
 }
 
 #pragma cplusplus on
