@@ -21,7 +21,6 @@ public:
 extern "C" unsigned long fn_80059AB4(void);
 extern "C" void *fn_8008FB58(void *node, unsigned long key);
 extern "C" void fn_802C4050(void *obj, void *arg);
-
 extern "C" int fn_80391E00(void *a, void *b)
 {
     void *p;
