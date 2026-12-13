@@ -122,9 +122,9 @@ void CPackFile::CPackFile_1(char* FilePointer)
 }
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
-    *(void **)this = lbl_80497C20;
-    PackageType = 0;
-    __ct__9CPackInfoFv(&PackInfo);
+    *(void **)this = (void *)lbl_80497C20;
+    *(int *)((char *)this + 8) = 0;
+    __ct__9CPackInfoFv((CPackInfo *)((char *)this + 0xc));
     GetPackageType__9CPackFileFPc(this, FilePointer);
     return this;
 }
