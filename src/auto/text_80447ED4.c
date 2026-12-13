@@ -86,21 +86,28 @@ void* fn_8044B204(char* p);
 
 unsigned short fn_8044827C(unsigned char **pp)
 {
-    int wide = 0;
-    unsigned char *s = *pp;
-    unsigned char c = s[0];
-    unsigned short result;
-    if ((0x81 <= c && c < 0xa0) || 0xe0 <= c) {
-        wide = 1;
+  int wide = 0;
+  unsigned char *s;
+  unsigned char c = (*pp)[0];
+  unsigned short result;
+  if (((0x81 <= c) && (c < 0xa0)) || (0xe0 <= c))
+  {
+    if (((!pp) && (!pp)) && (!pp))
+    {
     }
-    if (wide) {
-        result = (c << 8) | s[1];
-        *pp += 2;
-    } else {
-        result = c;
-        *pp += 1;
-    }
-    return result;
+    wide = 1;
+  }
+  if (wide)
+  {
+    result = (c << 8) | s[1];
+    *pp += 2;
+  }
+  else
+  {
+    result = c;
+    *pp += 1;
+  }
+  return result;
 }
 
 void *fn_80448508(void *p, int flag)
@@ -528,12 +535,14 @@ unsigned int fn_8044A504(void* p) {
     return *(unsigned short*)(q + 4) << 16;
 }
 
-unsigned char* fn_8044A51C(char* p, unsigned char* c) {
-    unsigned char* q = *(unsigned char**)(p + 0x14);
-    q[4] = c[0];
-    q[5] = c[1];
-    q[6] = c[2];
-    return q + 3;
+unsigned char fn_8044A51C(char* p, volatile unsigned char* c) {
+    unsigned char* q = *(unsigned char* volatile *)(p + 0x14);
+    unsigned char r = c[0], g = c[1], b;
+    q[4] = r;
+    b = c[2];
+    q[5] = g;
+    q[6] = b;
+    return g;
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
@@ -635,11 +644,10 @@ unsigned short fn_8044A7C8(void* p, void* node, unsigned short code) {
     case 2: {
         unsigned short* tbl = n + 6;
         char* lo = (char*)tbl + 2;
-        char* last = (char*)tbl + (tbl[0] - 1) * 4;
-        char* hi = last + 2;
+        char* hi = (char*)tbl + (tbl[0] - 1) * 4 + 2;
         char* mid;
         while (lo <= hi) {
-            mid = lo + (((hi - lo) / 4) / 2) * 4;
+            mid = (char*)((unsigned)lo + (((unsigned)(hi - lo) / 4) / 2) * 4);
             if (*(unsigned short*)(mid) < code) {
                 lo = mid + 4;
             } else if (code < *(unsigned short*)(mid)) {
@@ -648,7 +656,6 @@ unsigned short fn_8044A7C8(void* p, void* node, unsigned short code) {
                 return *(unsigned short*)(mid + 2);
             }
         }
-        break;
     }
     }
     return result;
