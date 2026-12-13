@@ -67,12 +67,6 @@ char* LoadPackage__9CPackFileFPcPvUi(CPackFile* self, char* name, void* info, un
 
 #pragma force_active reset
 #pragma inline_depth 0
-char* GetFileType__9CPackFileFv(CPackFile* self)
-{
-    int unused = 0;
-    return LoadPackage__9CPackFileFPcPvUi(self, (char*)self, &unused, 0);
-}
-
 int GetFileFromPack__9CPackFileFPCcPv(CPackFile* self, const char* name, void* info)
 {
     CPackInfo::PackHeaderAccess header;
@@ -109,13 +103,13 @@ void CPackFile::CPackFile_3(char* FilePointer)
     GetPackageType__9CPackFileFPc(this, FilePointer);
 }
 
+#pragma name_mangling off
 void CPackFile::CPackFile_1(char* FilePointer)
 {
-    *(void **)this = lbl_80497C20;
-    PackageType = 0;
-    __ct__9CPackInfoFv(&PackInfo);
+    *(void **)this = (void *)lbl_80497C20;
+    *(int *)((char *)this + 8) = 0;
+    ((VoidFn)__ct__9CPackInfoFv)((char *)this + 0xc);
 }
-
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
     *(void **)this = lbl_80497C20;
