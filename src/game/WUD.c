@@ -518,6 +518,8 @@ typedef struct DBCommTable {
     int (*unk_0x10)(void *arg0, int arg1);
     void (*unk_0x14)(void);
     void (*unk_0x18)(struct DBCommTable *table);
+    void (*unk_0x20)(void);
+    void (*unk_0x24)(void);
 } DBCommTable;
 
 extern DBCommTable gDBCommTable;
@@ -2413,9 +2415,9 @@ void InitializeProgramEndTrap(void)
 
 void TRKInitializeTarget(void)
 {
-    *(unsigned int *)(gTRKState + 0x98) = 1;
     *(unsigned int *)(gTRKState + 0x8c) = fn_803DA7AC();
     *(unsigned int *)lbl_8050F730 = 0xe0000000;
+    *(unsigned int *)(gTRKState + 0x98) = 1;
 }
 
 int fn_803DC97C(unsigned int addr)
