@@ -46,14 +46,13 @@ public:
 
 extern "C" Obj8038446C *fn_8038446C(Obj8038446C *self, int *arg, void *extra)
 {
-    void *key = (void *)arg[1];
-    Obj8038446C *obj;
-    if (key == 0) {
+    Obj8038446C *obj = (Obj8038446C *)arg[1];
+    if (obj == 0) {
         return 0;
     }
     obj = self->v4();
     if (obj != 0) {
-        obj->v3(key, extra);
+        obj->v3((void *)arg[1], extra);
     }
     return obj;
 }
@@ -62,7 +61,7 @@ extern "C" Obj8038446C *fn_8038446C(Obj8038446C *self, int *arg, void *extra)
 // --- auto/text_803844F0.c
 #pragma push
 #pragma cplusplus on
-class Dispatch803844F0 {
+class Dispatch803844F0R {
 public:
     virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10(); virtual void unk_0x14();
     virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(int); virtual void unk_0x24();
