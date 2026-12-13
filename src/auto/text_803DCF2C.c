@@ -18,7 +18,7 @@ extern const char lbl_804CB720[];
 extern const char lbl_804CB738[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
@@ -678,9 +678,9 @@ void *TRKGetBuffer(int bufferId);
 
 int TRKInitializeMessageBuffers(void);
 
-int fn_803D8AE0(void);
+int TRKTerminateSerialHandler(void);
 
-extern unsigned char lbl_8050F190[];
+extern unsigned char gTRKFramingState[];
 extern char lbl_8050F190c[];
 extern void TRKConstructEvent(TRKEvent *event, int type);
 extern int TRKPostEvent(const TRKEvent *event);
@@ -809,8 +809,8 @@ int TRKTargetReadInstruction(void);
 
 int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
 
-extern unsigned char fn_803DCF2C(void);
-extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
+extern unsigned char GetUseSerialIO(void);
+extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
 extern int GetTRKConnected(void);
 int __read_console(int *ctx, int offset, int *out);
 
@@ -849,7 +849,7 @@ void TRKEXICallBack(int chan, OSContext* context);
 int TRKTargetContinue(void);
 
 #pragma opt_propagation off
-unsigned char fn_803DCF2C(void)
+unsigned char GetUseSerialIO(void)
 {
     unsigned char *p = lbl_8050F748;
     return *p;
@@ -1092,7 +1092,7 @@ void* MEMDestroyExpHeap(void* p);
 
 void MEMFreeToExpHeap();
 
-int fn_803DECFC(int p);
+int MEMGetSizeForMBlockExpHeap(int p);
 
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
@@ -2576,7 +2576,7 @@ void UUSB_Unregister(void);
 void hcisu_h2_send_msg_now(void *, int);
 void RFCOMM_QoSViolationInd(void);
 
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
 void rfc_save_lcid_mcb(unsigned int v, int i);
 

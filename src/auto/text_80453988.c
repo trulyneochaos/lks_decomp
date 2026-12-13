@@ -50,7 +50,7 @@ extern void fn_8044E6D8(char *a, int b, int c, int d);
 extern void fn_8044FF78(char *a, char *b);
 extern float lbl_80557540;
 extern float fabsf(float);
-extern int lbl_804D5620[];
+extern int __HBMSYNVolumeAttenuation[];
 extern char lbl_804D4890[];
 typedef struct Tbl4890 {
     char pad[0x790];
@@ -66,33 +66,33 @@ void fn_8044CC00(void *pp);
 
 void fn_8044CEA0(void (*callback)(void));
 
-void fn_8044D7FC(char *a);
+void HBMMIXReleaseChannel(char *a);
 
 #pragma dont_inline on
-void fn_8044D828(char *a, int b);
+void HBMMIXSetInput(char *a, int b);
 
-void fn_8044D860(char *self, int v);
+void HBMMIXSetAuxA(char *self, int v);
 
-void fn_8044D898(char *self, int v);
+void HBMMIXSetPan(char *self, int v);
 
-void fn_8044D918(char *self, int v);
+void HBMMIXSetFader(char *self, int v);
 
 #pragma optimize_for_size on
 #pragma dont_inline reset
 int fn_8044E44C(int x);
 #pragma optimize_for_size reset
-int fn_8044E4A0(int i);
+int HBMGetIndex(int i);
 
-void fn_8044E4B4(int i);
+void HBMFreeIndex(int i);
 
-void fn_8044E4DC(int i);
+void HBMFreeIndexByKey(int i);
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int *lbl_80554938[];
 extern int lbl_80554E00[];
-extern char *lbl_8055493C[];
-extern void fn_8044FA88(int);
+extern char *__HBMSYNVoice[];
+extern void __HBMSYNServiceVoice(int);
 extern void fn_8044ED94(void *);
 extern void AXFreeVoice(void *);
 #pragma optimize_for_size on
@@ -121,30 +121,30 @@ void fn_8044E964(char *p);
 
 void fn_8044ED94(void* pp);
 
-extern int lbl_804D5820[];
-void fn_8044F0C8(char *self);
+extern int __HBMSYNAttackAttnTable[];
+void __HBMSYNRunVolumeEnvelope(char *self);
 
-void fn_8044F1E0(char* p);
+void __HBMSYNSetupVolume(char* p);
 
-extern int lbl_804D5620[];
-void fn_8044F208(char* p);
+extern int __HBMSYNVolumeAttenuation[];
+void __HBMSYNSetupPan(char* p);
 
-int fn_8044F220(char *self);
+int __HBMSYNGetVoiceInput(char *self);
 
-int fn_8044F234(void* self);
+int __HBMSYNGetVoiceFader(void* self);
 
-void fn_8044F258(char *self);
+void __HBMSYNUpdateMix(char *self);
 
 void fn_8044F408(char *self);
 
 void fn_8044F470(char *self);
 
-void fn_8044F9D8(char *self);
+void __HBMSYNClearVoiceReferences(char *self);
 
-void fn_8044FA7C(char *self);
+void __HBMSYNSetVoiceToRelease(char *self);
 
 #pragma dont_inline on
-void fn_8044FA88(int param_1);
+void __HBMSYNServiceVoice(int param_1);
 #pragma dont_inline reset
 void fn_8044FF78(char *a, char *b);
 

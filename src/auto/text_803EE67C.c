@@ -18,7 +18,7 @@ extern const char lbl_804CB720[];
 extern const char lbl_804CB738[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
@@ -678,9 +678,9 @@ void *TRKGetBuffer(int bufferId);
 
 int TRKInitializeMessageBuffers(void);
 
-int fn_803D8AE0(void);
+int TRKTerminateSerialHandler(void);
 
-extern unsigned char lbl_8050F190[];
+extern unsigned char gTRKFramingState[];
 extern char lbl_8050F190c[];
 extern void TRKConstructEvent(TRKEvent *event, int type);
 extern int TRKPostEvent(const TRKEvent *event);
@@ -809,8 +809,8 @@ int TRKTargetReadInstruction(void);
 
 int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
 
-extern unsigned char fn_803DCF2C(void);
-extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
+extern unsigned char GetUseSerialIO(void);
+extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
 extern int GetTRKConnected(void);
 int __read_console(int *ctx, int offset, int *out);
 
@@ -849,7 +849,7 @@ void TRKEXICallBack(int chan, OSContext* context);
 int TRKTargetContinue(void);
 
 #pragma opt_propagation off
-unsigned char fn_803DCF2C(void);
+unsigned char GetUseSerialIO(void);
 #pragma opt_propagation reset
 void fn_803DCF3C(unsigned char value);
 
@@ -979,7 +979,7 @@ void* MEMDestroyExpHeap(void* p);
 
 void MEMFreeToExpHeap();
 
-int fn_803DECFC(int p);
+int MEMGetSizeForMBlockExpHeap(int p);
 
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
@@ -2336,660 +2336,116 @@ done:
     return 0;
 }
 
-int BTM_SecDeleteDevice(void* key)
-{
-    int i;
-    unsigned char* e = btm_cb + 0x1f30;
-    unsigned char* found;
+int BTM_SecDeleteDevice(void* key);
 
-    for (i = 0; i < 0x10; i++, e += 0x88) {
-        if ((e[0x76] & 0x80) != 0 && memcmp(e + 0x1c, key, 6) == 0) {
-            found = e;
-            goto done;
-        }
-    }
-    found = 0;
-done:
-    if (found == 0)
-        return 0;
-    found[0x76] = 0;
-    BTM_DeleteStoredLinkKey(key, 0);
-    return 1;
-}
-
-int BTM_SecReadDevName(void *key)
-{
-    int i;
-    unsigned char *e;
-    unsigned char *found;
-    int result = 0;
-
-    e = btm_cb + 0x1f30;
-    for (i = 0; i < 0x10; i++) {
-        if ((e[0x76] & 0x80) != 0 && memcmp(e + 0x1c, key, 6) == 0) {
-            found = e;
-            goto done;
-        }
-        e += 0x88;
-    }
-    found = 0;
-done:
-    if (found != 0)
-        result = (int)(found + 0x35);
-    return result;
-}
+int BTM_SecReadDevName(void *key);
 
 #pragma dont_inline on
-unsigned char* btm_find_dev_by_handle(unsigned int id)
-{
-    int i;
-    unsigned char* p = btm_cb + 0x1f30;
-    for (i = 0; i < 16; i++, p += 0x88) {
-        if ((p[0x76] & 0x80) && *(unsigned short*)(p + 0x18) == id)
-            return p;
-    }
-    return 0;
-}
+unsigned char* btm_find_dev_by_handle(unsigned int id);
 
-unsigned char* btm_find_dev(void* key)
-{
-    unsigned char* p = btm_cb + 0x1f30;
-    int i;
-    for (i = 0; i < 16; i++, p += 0x88) {
-        if ((p[0x76] & 0x80) && memcmp(p + 0x1c, key, 6) == 0)
-            return p;
-    }
-    return 0;
-}
+unsigned char* btm_find_dev(void* key);
 
-void btm_dev_init(void)
-{
-    memcpy(btm_cb + 0x648, &lbl_80557438, 3);
-    *(unsigned short*)(btm_cb + 0x64c) = 0x1400;
-    *(int*)(btm_cb + 0x584) = 1;
-    *(int*)(btm_cb + 0x5a0) = 2;
-    *(int*)(btm_cb + 0x5bc) = 4;
-    *(unsigned short*)(btm_cb + 0x654) = 0xcc18;
-    *(unsigned short*)(btm_cb + 0x656) = 0x3f;
-    btm_cb[0x27bd] = 0xff;
-    btm_cb[0x27be] = 0xff;
-    btm_cb[0x64e] = 0;
-    btm_cb[0x64f] = 5;
-    btu_start_timer(btm_cb + 0x574, 1, 4);
-    btsnd_hcic_reset();
-}
+void btm_dev_init(void);
 
-void btm_db_reset(void)
-{
-    unsigned char buf[8];
-    void (*cb)(void *);
-    buf[0] = 0xc;
-    btm_inq_db_reset();
-    btm_discovery_db_reset();
-    cb = *(void (**)(void *))(btm_cb + 0x5a8);
-    if (cb != 0) {
-        *(void (**)(void *))(btm_cb + 0x5a8) = 0;
-        if (cb != 0) cb(0);
-    }
-    cb = *(void (**)(void *))(btm_cb + 0x5c4);
-    if (cb != 0) {
-        *(void (**)(void *))(btm_cb + 0x5c4) = 0;
-        if (cb != 0) cb(buf);
-    }
-    cb = *(void (**)(void *))(btm_cb + 0x5e0);
-    if (cb != 0) {
-        *(void (**)(void *))(btm_cb + 0x5e0) = 0;
-        if (cb != 0) cb(buf);
-    }
-}
+void btm_db_reset(void);
 
-void BTM_DeviceReset(unsigned int a)
-{
-    unsigned char *p = btm_cb;
-    void (*cb)(int);
-    unsigned int v = *(unsigned int *)(p + 0x58c);
-    if (v == 0 || v == a) {
-        btm_acl_device_down();
-        btm_db_reset();
-        p = btm_cb;
-        *(unsigned int *)(p + 0x58c) = a;
-        p[0x64e] = 0;
-        p[0x64f] = 5;
-        btu_start_timer(p + 0x574, 1, 4);
-        btsnd_hcic_reset();
-        cb = *(void (**)(int))(p + 0x568);
-        if (cb != 0) {
-            cb(1);
-        }
-    }
-}
+void BTM_DeviceReset(unsigned int a);
 
-void BTM_SendHciReset(void (*a)(void))
-{
-    unsigned char *p = btm_cb;
-    void (*cb)(int);
-    void (*v)(void) = *(void (**)(void))(p + 0x58c);
-    if (v == 0 || v == a || *(void (**)(void))(p + 0x620) == a) {
-        btm_acl_device_down();
-        btm_db_reset();
-        p = btm_cb;
-        *(void (**)(void))(p + 0x620) = a;
-        p[0x64e] = 0;
-        p[0x64f] = 5;
-        btu_start_timer(p + 0x574, 1, 4);
-        btsnd_hcic_reset();
-        cb = *(void (**)(int))(p + 0x568);
-        if (cb != 0) {
-            cb(1);
-        }
-    }
-}
+void BTM_SendHciReset(void (*a)(void));
 
 #pragma dont_inline on
-int BTM_IsDeviceUp(void)
-{
-    return (unsigned char)(btm_cb[0x64e] == 5);
-}
+int BTM_IsDeviceUp(void);
 #pragma dont_inline reset
 
 #pragma global_optimizer off
-void btm_read_local_version_complete(unsigned char* p)
-{
-    if (p[0] == 0) {
-        btm_cb[0x636] = p[1];
-        *(unsigned short*)(btm_cb + 0x638) = p[2] + (p[3] << 8);
-        btm_cb[0x63a] = p[4];
-        *(unsigned short*)(btm_cb + 0x63c) = p[5] + (p[6] << 8);
-        *(unsigned short*)(btm_cb + 0x63e) = p[7] + (p[8] << 8);
-        btm_cb[0x64e] = 4;
-        btm_cb[0x64f] = 4;
-    } else {
-        btm_cb[0x64f] = 4;
-        btm_cb[0x64e] = 4;
-        btu_start_timer(btm_cb + 0x574, 1, 1);
-        btsnd_hcic_reset();
-        return;
-    }
-    btu_start_timer(btm_cb + 0x574, 1, 1);
-    btsnd_hcic_read_local_features();
-}
+void btm_read_local_version_complete(unsigned char* p);
 #pragma global_optimizer reset
-int BTM_SetLocalDeviceName(void* p)
-{
-    if (p == 0)
-        return 5;
-    {
-        void* r;
-        unsigned char* b = btm_cb;
-        if (b[0x64e] <= 1)
-            return 0xc;
-        r = GKI_getpoolbuf(2);
-        if (r != 0) {
-            if ((void*)b != p) {
-                memset(b, 0, 0x20);
-                strncpy(b, p, 0x1f);
-            }
-            btsnd_hcic_change_name(r, b);
-            return 1;
-        }
-        return 3;
-    }
-}
+int BTM_SetLocalDeviceName(void* p);
 
 #pragma dont_inline reset
-void btm_read_local_name_complete(unsigned char* self)
-{
-    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x5a8);
-    btu_stop_timer((int)(btm_cb + 0x590));
-    *(void**)(btm_cb + 0x5a8) = 0;
-    if (cb != 0) {
-        if (self[0] == 0) {
-            cb(self + 1);
-        } else {
-            cb(0);
-        }
-    }
-}
+void btm_read_local_name_complete(unsigned char* self);
 #pragma global_optimizer reset
 #pragma dont_inline reset
-int BTM_ReadLocalDeviceAddr(void (*cb)(void*))
-{
-    if (cb != 0) {
-        cb(btm_cb + 0x630);
-    }
-    return 0;
-}
+int BTM_ReadLocalDeviceAddr(void (*cb)(void*));
 
-void btm_read_local_addr_complete(unsigned char* p)
-{
-    if (p[0] != 0)
-        return;
-    btm_cb[0x635] = p[1];
-    btm_cb[0x634] = p[2];
-    btm_cb[0x633] = p[3];
-    btm_cb[0x632] = p[4];
-    btm_cb[0x631] = p[5];
-    btm_cb[0x630] = p[6];
-}
+void btm_read_local_addr_complete(unsigned char* p);
 
-int BTM_ReadLocalVersion(unsigned short* p)
-{
-    unsigned char* b = btm_cb;
-    unsigned short x, y;
-    if (b[0x64e] < 4)
-        return 0xc;
-    x = *(unsigned short*)(b + 0x636);
-    y = *(unsigned short*)(b + 0x638);
-    p[0] = x;
-    p[1] = y;
-    x = *(unsigned short*)(b + 0x63a);
-    y = *(unsigned short*)(b + 0x63c);
-    p[2] = x;
-    p[3] = y;
-    p[4] = *(unsigned short*)(b + 0x63e);
-    return 0;
-}
+int BTM_ReadLocalVersion(unsigned short* p);
 
-int BTM_SetDeviceClass(void* p)
-{
-    unsigned char* b = btm_cb;
-    int ret;
-    void* r;
-    memcpy(b + 0x648, p, 3);
-    if (b[0x64e] <= 1) {
-        ret = 0xc;
-    } else {
-        r = GKI_getpoolbuf(2);
-        if (r != 0) {
-            btsnd_hcic_write_dev_class(r, p);
-            ret = 0;
-        } else {
-            ret = 3;
-        }
-    }
-    return ret;
-}
+int BTM_SetDeviceClass(void* p);
 
-void *BTM_ReadDeviceClass(void)
-{
-    return btm_cb + 0x648;
-}
+void *BTM_ReadDeviceClass(void);
 
-unsigned char* BTM_ReadLocalFeatures(void)
-{
-    return btm_cb + 0x640;
-}
+unsigned char* BTM_ReadLocalFeatures(void);
 
-int BTM_RegisterForDeviceStatusNotif(int v)
-{
-    int old = *(int*)(btm_cb + 0x568);
-    *(int*)(btm_cb + 0x568) = v;
-    return old;
-}
+int BTM_RegisterForDeviceStatusNotif(int v);
 
-void btm_vsc_complete(void* src, short a, unsigned long n)
-{
-    unsigned char buf[0x110];
-    unsigned char* d = buf + 4;
-    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x61c);
-    btm_cb[0x650] = 0;
-    *(void**)(btm_cb + 0x61c) = 0;
-    if (cb != 0) {
-        *(short*)(buf + 0) = a;
-        *(short*)(buf + 2) = n;
-        memcpy(d, src, n);
-        cb(buf);
-    }
-}
+void btm_vsc_complete(void* src, short a, unsigned long n);
 
-int BTM_RegisterForVSEvents(int v)
-{
-    if (*(int*)(btm_cb + 0x56c) != 0 && v != 0)
-        return 2;
-    *(int*)(btm_cb + 0x56c) = v;
-    return 0;
-}
+int BTM_RegisterForVSEvents(int v);
 
-void btm_vendor_specific_evt(void* a, void* b)
-{
-    unsigned char* g = btm_cb;
-    void (*cb)(void*, void*);
-    if (*(unsigned short*)(g + 0x63c) != 0x12 && g[0x27c0] >= 4) {
-        ((void (*)(int, void*))LogMsg_0)(0xd0003, lbl_804CA218);
-    }
-    *(int*)(g + 0x61c) = 0;
-    g[0x650] = 0;
-    cb = *(void (**)(void*, void*))(g + 0x56c);
-    if (cb) cb(b, a);
-}
+void btm_vendor_specific_evt(void* a, void* b);
 
-int BTM_WritePageTimeout(int n)
-{
-    void* r;
-    int ret;
-    if (btm_cb[0x27c0] >= 4) {
-        ((void (*)(int, void*, int))LogMsg_1)(0xd0003, lbl_804CA258, n);
-    }
-    *(short*)(btm_cb + 0x64c) = (n * 0x271) / 1000;
-    r = GKI_getpoolbuf(2);
-    if (r != 0) {
-        btsnd_hcic_write_page_tout(r, n);
-        ret = 0;
-    } else {
-        ret = 3;
-    }
-    return ret;
-}
+int BTM_WritePageTimeout(int n);
 
 extern unsigned char lbl_804CA2C8[];
 extern unsigned char lbl_804CA2F4[];
 extern const char *lbl_80557444[];
 extern const char *lbl_8055743C[];
 extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
-int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*))
-{
-    unsigned char *g = btm_cb;
-    void *msg;
-    int result;
-    if (*(void (**)(void*))(g + 0x570) != 0)
-        return 2;
-    if (g[0x27c0] >= 4)
-        ((void (*)(int, void*, unsigned int))LogMsg_1)(0xd0003, lbl_804CA2F4, mode);
-    if (mode > 11)
-        mode = 11;
-    msg = GKI_getpoolbuf(2);
-    if (msg != 0) {
-        *(void (**)(void*))(btm_cb + 0x570) = callback;
-        btsnd_hcic_write_stored_key(msg, mode, arg, flags);
-        result = 0;
-    } else {
-        result = 3;
-    }
-    return result;
-}
+int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*));
 
 extern char lbl_804CA320[];
 extern const char *lbl_80557444[];
 extern const char *lbl_8055743C[];
 extern void LogMsg_1(const char *);
 extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
-void BTM_DeleteStoredLinkKey(void *pv, int flag)
-{
-    unsigned char buf[24];
-    unsigned char *p = pv;
-    int useDefault = 0;
+void BTM_DeleteStoredLinkKey(void *pv, int flag);
 
-    if (*(int *)(btm_cb + 0x570) != 0) {
-        return;
-    }
-    if (p == 0) {
-        useDefault = 1;
-        p = buf;
-    }
-    if (*(unsigned char *)(btm_cb + 0x27c0) >= 4) {
-        ((void (*)(int, char *, const char *))LogMsg_1)(0xd0003, lbl_804CA320,
-                    useDefault ? lbl_8055743C[0] : lbl_80557444[0]);
-    }
-    *(int *)(btm_cb + 0x570) = flag;
-    btsnd_hcic_delete_stored_key(p, useDefault);
-}
+void btm_read_stored_link_key_complete(unsigned char* p);
 
-void btm_read_stored_link_key_complete(unsigned char* p)
-{
-    unsigned char buf[8];
-    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x570);
-    *(void**)(btm_cb + 0x570) = 0;
-    if (cb) {
-        buf[0] = 2;
-        buf[1] = p[0];
-        *(unsigned short*)(buf + 2) = p[1] + p[2] * 0x100;
-        *(unsigned short*)(buf + 4) = p[3] + p[4] * 0x100;
-        cb(buf);
-    }
-}
+void btm_write_stored_link_key_complete(unsigned char* p);
 
-void btm_write_stored_link_key_complete(unsigned char* p) {
-    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x570);
-    unsigned char buf[4];
-    *(void**)(btm_cb + 0x570) = 0;
-    if (cb != 0) {
-        buf[0] = 3;
-        buf[1] = p[0];
-        buf[2] = p[1];
-        cb(buf);
-    }
-}
+void btm_delete_stored_link_key_complete(unsigned char* p);
 
-void btm_delete_stored_link_key_complete(unsigned char* p) {
-    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x570);
-    unsigned char buf[4];
-    *(void**)(btm_cb + 0x570) = 0;
-    if (cb != 0) {
-        buf[0] = 4;
-        buf[1] = p[0];
-        *(unsigned short*)(buf + 2) = p[1] + p[2] * 0x100;
-        cb(buf);
-    }
-}
+void btm_report_device_status(void* a);
 
-void btm_report_device_status(void* a) {
-    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x568);
-    if (cb != 0) {
-        cb(a);
-    }
-}
+void btm_discovery_db_init(void);
 
-void btm_discovery_db_init(void)
-{
-    unsigned char* g = btm_cb;
-    *(unsigned char**)(g + 0x1678) = g + 0x6d4;
-    memset(g + 0x658, 0, 0x1020);
-    *(short*)(g + 0x670) = 1;
-    *(short*)(g + 0x674) = 2;
-    *(short*)(g + 0x678) = 0x1002;
-    SDP_InitDiscoveryDb(*(void**)(g + 0x1678), 4000, 1, g + 0x674, 0, 0);
-}
+void btm_discovery_db_reset(void);
 
-void btm_discovery_db_reset(void)
-{
-    void (*cb)(int);
-    unsigned char* g = btm_cb;
-    btu_stop_timer((int)(g + 0x658));
-    if (g[0x1674] != 0) {
-        cb = *(void (**)(int))(g + 0x6d0);
-        g[0x1674] = 0;
-        *(void**)(g + 0x6d0) = 0;
-        if (cb != 0) {
-            cb(0);
-        }
-    }
-    btm_discovery_db_init();
-}
+void btm_discovery_timeout(void);
 
-void btm_discovery_timeout(void)
-{
-}
+int BTM_SetInquiryScanType(int a);
 
-int BTM_SetInquiryScanType(int a)
-{
-    void* r;
-    if (a == 0) goto handle;
-    if ((unsigned int)a == 1) goto handle;
-    return 5;
-handle:
-    if ((btm_cb[0x643] & 0x10) == 0) return 4;
-    if ((unsigned int)a != *(unsigned short*)(btm_cb + 0x16a4)) {
-        if ((unsigned char)BTM_IsDeviceUp() != 0) {
-            r = GKI_getpoolbuf(2);
-            if (r != 0) {
-                btsnd_hcic_write_inqscan_type(r, a & 0xff);
-                *(unsigned short*)(btm_cb + 0x16a4) = a;
-            } else {
-                return 3;
-            }
-        } else {
-            return 6;
-        }
-    }
-    return 0;
-}
+int BTM_SetPageScanType(int n);
 
-int BTM_SetPageScanType(int n)
-{
-    void* r;
-    if (n == 0) goto handle;
-    if ((unsigned int)n == 1) goto handle;
-    return 5;
-handle:
-    if ((btm_cb[0x643] & 0x20) == 0) return 4;
-    if ((unsigned int)n != *(unsigned short*)(btm_cb + 0x16a6)) {
-        if ((unsigned char)BTM_IsDeviceUp() != 0) {
-            r = GKI_getpoolbuf(2);
-            if (r != 0) {
-                btsnd_hcic_write_pagescan_type(r, n & 0xff);
-                *(unsigned short*)(btm_cb + 0x16a6) = n;
-            } else {
-                return 3;
-            }
-        } else {
-            return 6;
-        }
-    }
-    return 0;
-}
-
-int BTM_SetInquiryMode(int n)
-{
-    void* r;
-    if (n != 0 && n != 1u) return 5;
-    if ((btm_cb[0x643] & 0x40) == 0) return 4;
-    if ((unsigned char)BTM_IsDeviceUp() == 0) return 6;
-    r = GKI_getpoolbuf(2);
-    if (r != 0) {
-        btsnd_hcic_write_inquiry_mode(r, n);
-    } else {
-        return 3;
-    }
-    return 0;
-}
+int BTM_SetInquiryMode(int n);
 
 #pragma dont_inline on
-int BTM_IsInquiryActive(void)
-{
-    return btm_cb[0x1848];
-}
+int BTM_IsInquiryActive(void);
 
-int BTM_CancelRemoteDeviceName(void)
-{
-    unsigned char* g = btm_cb;
-    if (g[0x27c0] >= 3) {
-        ((void (*)(int, void*))LogMsg_0)(0xd0002, lbl_804CA49C);
-    }
-    if ((g[0x16ae] & 1) != 0) {
-        return (unsigned char)btsnd_hcic_rmt_name_req_cancel(g + 0x16a8) != 0 ? 1 : 3;
-    }
-    return 6;
-}
+int BTM_CancelRemoteDeviceName(void);
 
 int BTM_IsAclConnectionUp(unsigned char* p);
-unsigned char* BTM_InqDbRead(unsigned char* p)
-{
-    unsigned int i;
-    unsigned char* e = btm_cb + 0x16e4;
-    if (btm_cb[0x27c0] >= 3) {
-        ((void (*)(int, void*, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804CA4BC,
-            p[0], p[1], p[2], p[3], p[4], p[5]);
-    }
-    for (i = 0; i < 12; i++) {
-        if (e[0x1a] != 0 && memcmp(e + 0xa, p, 6) == 0) {
-            return e + 8;
-        }
-        e += 0x1c;
-    }
-    return 0;
-}
+unsigned char* BTM_InqDbRead(unsigned char* p);
 
 #pragma opt_propagation off
-unsigned char* BTM_InqDbFirst(void) {
-    unsigned char* e = btm_cb + 0x16e4;
-    unsigned char i;
-    for (i = 0; i < 12; i++) {
-        if (e[0x1a] != 0) return e + 8;
-        e += 0x1c;
-    }
-    return 0;
-}
+unsigned char* BTM_InqDbFirst(void);
 #pragma opt_propagation reset
 
 #pragma dont_inline on
-void btm_inq_db_init(void) {
-}
+void btm_inq_db_init(void);
 
-int btm_inq_find_bdaddr(unsigned char *key)
-{
-    unsigned char *b = btm_cb;
-    void *base = *(void **)(b + 0x16dc);
-    unsigned short n;
-    unsigned char *p;
-    unsigned short i;
-
-    if ((b[0x1848] & 4) || base == 0)
-        return 0;
-    n = *(unsigned short *)(b + 0x16e0);
-    p = base;
-    for (i = 0; i < n; i++, p += 0xc) {
-        if (memcmp(p + 4, key, 6) == 0 && *(unsigned int *)p == *(unsigned int *)(b + 0x16c0))
-            return 1;
-    }
-    if (i < *(unsigned short *)(b + 0x16e2)) {
-        *(unsigned int *)p = *(unsigned int *)(b + 0x16c0);
-        memcpy(p + 4, key, 6);
-        (*(unsigned short *)(b + 0x16e0))++;
-    }
-    return 0;
-}
+int btm_inq_find_bdaddr(unsigned char *key);
 
 #pragma dont_inline reset
 
-void btm_inq_rmt_name_failed(void) {
-    btm_process_remote_name(0, 0, 0, 0x1f);
-    btm_sec_rmt_name_request_complete(0, 0, 0x1f);
-}
+void btm_inq_rmt_name_failed(void);
 
-void btm_init(void)
-{
-    memset(btm_cb, 0, 0x27c4);
-    btm_cb[0x27c0] = 0;
-    btm_inq_db_init();
-    btm_acl_init();
-    btm_sec_init(2);
-    btm_sco_init();
-    btm_dev_init();
-}
+void btm_init(void);
 
-int BTM_PmRegister(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return 5;
-        (btm_cb + *idx * 8)[0x558] = 0;
-        return 0;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; p += 8, i++) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return 5;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            (btm_cb + i * 8)[0x558] = flags;
-            *idx = i;
-            return 0;
-        }
-    }
-    return 3;
-}
+int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
 void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
     unsigned char *idx = idxp;
@@ -3014,537 +2470,89 @@ void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
     }
 }
 
-int BTM_ReadPowerMode(void *key, unsigned char *out) {
-    unsigned int i;
-    int j;
-    unsigned char *p = btm_cb + 0x34;
-    for (i = 0; i < 4; i++, p += 0x11c) {
-        if (p[0x119] != 0 && memcmp(p + 8, key, 6) == 0) break;
-    }
-    j = i & 0xff;
-    if (j == 4) return 7;
-    *out = (btm_cb + j * 0x22)[0x4ec];
-    return 0;
-}
+int BTM_ReadPowerMode(void *key, unsigned char *out);
 
-void btm_pm_reset(void)
-{
-    unsigned char* b = btm_cb;
-    void (*f)(void*, int, int, int) = 0;
-    unsigned char idx = b[0x565];
-    if (idx != 0x80) {
-        unsigned char* e = b + (unsigned char)(idx << 0) * 8;
-        if ((e[0x558] & 2) != 0)
-            f = *(void (**)(void*, int, int, int))(e + 0x554);
-    }
-    b = btm_cb;
-    b[0x558] = 0;
-    b[0x564] = 4;
-    b[0x560] = 0;
-    if (f == 0)
-        return;
-    f(b + b[0x564] * 0x11c + 0x3c, 5, 0xc, 0);
-}
+void btm_pm_reset(void);
 
-void btm_pm_sm_alloc(int i)
-{
-    struct E { unsigned char d[0x22]; };
-    struct E* arr = (struct E*)(btm_cb + 0x4cc);
-    unsigned char* p = arr[i].d;
-    memset(p, 0, 0x22);
-    p[0x20] = 0;
-}
+void btm_pm_sm_alloc(int i);
 
-void btm_pm_proc_cmd_status(int a)
-{
-    unsigned char* b = btm_cb;
-    unsigned char n = b[0x564];
-    if (n < 4) {
-        unsigned char* ent = b + n * 0x22;
-        int c;
-        if (a == 0) {
-            c = 4;
-            ent[0x4ec] = 4;
-        } else {
-            c = 5;
-        }
-        b = btm_cb;
-        {
-            unsigned char idx = b[0x565];
-            if (idx != 0x80) {
-                unsigned char* e = b + idx * 8;
-                if ((e[0x558] & 2) != 0) {
-                    unsigned char k = b[0x564];
-                    void (*f)(void*, int, int, int) = *(void (**)(void*, int, int, int))(e + 0x554);
-                    f(b + k * 0x11c + 0x3c, c, 0, a);
-                }
-            }
-        }
-        btm_cb[0x564] = 4;
-    }
-}
+void btm_pm_proc_cmd_status(int a);
 
-void btm_sco_init(void)
-{
-    *(unsigned short*)(btm_cb + 0x18f6) = 0xffff;
-    *(Q4*)(btm_cb + 0x18f8) = *(Q4*)btm_esco_defaults;
-    btm_cb[0x1909] = 2;
-}
+void btm_sco_init(void);
 
 extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
-void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out)
-{
-    unsigned char *p = btm_cb + 0x1854;
-    unsigned int i = 0;
-    int flag = 0;
-    unsigned char tmp[6];
-    unsigned short st;
-    *(unsigned short *)(btm_cb + 0x18f6) = kind;
-    do {
-        st = *(unsigned short *)(p + 8);
-        if ((unsigned short)(st - 1) <= 2 && p[0xd] != 0 && (key == 0 || memcmp(p + 0x28, key, 6) == 0)) {
-            if (kind != 0) {
-                if (st == 3) {
-                    if (kind != 0x23) {
-                        *(unsigned short *)(p + 8) = 0;
-                        (*(void (**)(int))(p + 4))(i & 0xffff);
-                    }
-                } else {
-                    *(unsigned short *)(p + 8) = 1;
-                }
-            } else {
-                if (st == 1)
-                    flag = 1;
-                *(unsigned short *)(p + 8) = 4;
-                *(unsigned short *)(p + 0xa) = id;
-                if (btm_cb[0x1908] == 0) {
-                    *(unsigned char *)(p + 0x2e) = 0;
-                    if (flag) {
-                        *(unsigned short *)(tmp + 0) = *(unsigned short *)(p + 0x1c);
-                        *(unsigned short *)(tmp + 2) = *(unsigned short *)(p + 0x20);
-                        tmp[4] = p[0x22];
-                        BTM_ChangeEScoLinkParms(i & 0xffff, tmp, *(unsigned short *)(tmp + 0), *(unsigned short *)(tmp + 2));
-                    }
-                } else if (out != 0) {
-                    *(unsigned short *)(p + 0x24) = *(unsigned short *)(out + 0);
-                    *(unsigned short *)(p + 0x26) = *(unsigned short *)(out + 2);
-                    *(unsigned short *)(p + 0x28) = *(unsigned short *)(out + 4);
-                    *(unsigned short *)(p + 0x2a) = *(unsigned short *)(out + 6);
-                    *(unsigned short *)(p + 0x2c) = *(unsigned short *)(out + 8);
-                    *(unsigned short *)(p + 0x2e) = *(unsigned short *)(out + 0xa);
-                    *(unsigned short *)(p + 0x30) = *(unsigned short *)(out + 0xc);
-                }
-                (*(void (**)(int))(p + 0))(i & 0xffff);
-            }
-            return;
-        }
-        i++;
-        p += 0x34;
-    } while (i < 3);
-}
+void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out);
 
 #pragma global_optimizer reset
-int BTM_RemoveSco(unsigned int i)
-{
-  unsigned short *q = (unsigned short *) ((btm_cb + (i * 0x34)) + 0x185c);
-  unsigned short new_var;
-  unsigned short s;
-  int r;
-  if ((i >= 3) || ((s = q[0]) == 0))
-  {
-    return 7;
-  }
-  new_var = q[1];
-  if ((q[1] == 0xffff) || (s == 6))
-  {
-    q[1] = 0xffff;
-    q[0] = 0;
-    *((unsigned int *) (q + 4)) = 0;
-    r = 0;
-  }
-  else
-  {
-    q[0] = 5;
-    if (btsnd_hcic_disconnect(new_var, 0x13) == 0)
-    {
-      q[0] = s;
-      r = 3;
-    }
-    else
-    {
-      r = 1;
-    }
-  }
-  return r;
-}
+int BTM_RemoveSco(unsigned int i);
 
-void btm_remove_sco_links(void *k)
-{
-    unsigned char *p = btm_cb + 0x1854;
-    unsigned int i = 0;
-    do {
-        if (p[0xd] != 0 && memcmp(p + 0x28, k, 6) == 0)
-            BTM_RemoveSco(i & 0xffff);
-        i++;
-        p += 0x34;
-    } while (i < 3);
-}
+void btm_remove_sco_links(void *k);
 
-void btm_sco_acl_removed(void *key) {
-    unsigned char *p = btm_cb + 0x1854;
-    unsigned int i;
-    for (i = 0; i < 3; i++) {
-        if (*(unsigned short*)(p + 8) != 0 &&
-            (key == 0 || (memcmp(p + 0x28, key, 6) == 0 && p[0xd] != 0))) {
-            *(unsigned short*)(p + 8) = 0;
-            *(int*)(p + 0x10) = 0;
-            (*(void (**)(int))(p + 4))((unsigned short)i);
-        }
-        p += 0x34;
-    }
-}
+void btm_sco_acl_removed(void *key);
 
-void* btm_route_sco_data(void* p)
-{
-    return GKI_freebuf(p);
-}
+void* btm_route_sco_data(void* p);
 
-int btm_is_sco_active(unsigned int a) {
-    unsigned char *b = btm_cb;
-    if (a == *(unsigned short*)(b + 0x185e) && *(unsigned short*)(b + 0x185c) == 4) return 1;
-    if (a == *(unsigned short*)(b + 0x1892) && *(unsigned short*)(b + 0x1890) == 4) return 1;
-    if (a == *(unsigned short*)(b + 0x18c6) && *(unsigned short*)(b + 0x18c4) == 4) return 1;
-    return 0;
-}
+int btm_is_sco_active(unsigned int a);
 
 #pragma global_optimizer off
-int btm_num_sco_links_active(void) {
-    unsigned char *b = btm_cb;
-    int n = 0;
-    int a = *(unsigned short*)(b + 0x185c);
-    int c;
-    if (a < 7) { if (a >= 2) goto l1; goto s1; l1: n = 1; } s1:
-    c = *(unsigned short*)(b + 0x1890);
-    if (c < 7) { if (c >= 2) goto l2; goto s2; l2: n++; } s2:
-    c = *(unsigned short*)(b + 0x18c4);
-    if (c < 7) { if (c >= 2) n++; }
-    return n;
-}
+int btm_num_sco_links_active(void);
 #pragma global_optimizer reset
-int btm_is_sco_active_by_bdaddr(void* mac)
-{
-    unsigned int i;
-    unsigned char* p = btm_cb + 0x1854;
-    for (i = 0; i < 3; i++, p += 0x34) {
-        if (memcmp(p + 0x28, mac, 6) == 0 && *(unsigned short*)(p + 8) == 4)
-            return 1;
-    }
-    return 0;
-}
+int btm_is_sco_active_by_bdaddr(void* mac);
 
 #pragma optimize_for_size on
-int BTM_SecRegister(unsigned int* s)
-{
-    unsigned int a, b;
-    unsigned int* d = (unsigned int*)(btm_cb + 0x190c);
-    a = s[0]; b = s[1];
-    d[0] = a;
-    d[1] = b;
-    a = s[2]; b = s[3];
-    d[2] = a;
-    d[3] = b;
-    a = s[4]; b = s[5];
-    d[4] = a;
-    d[5] = b;
-    if (btm_cb[0x27c0] >= 4)
-        ((void (*)(int, void*))LogMsg_0)(0xd0003, lbl_804CA8A8);
-    return 1;
-}
+int BTM_SecRegister(unsigned int* s);
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size on
-int BTM_SecAddRmtNameNotifyCallback(unsigned int v) {
-    unsigned char *p = btm_cb;
-    int i;
-    for (i = 0; i < 2; p += 4, i++) {
-        if (*(int *)(p + 0x192c) == 0) {
-            *(unsigned int *)(btm_cb + i * 4 + 0x192c) = v;
-            return 1;
-        }
-    }
-    return 0;
-}
+int BTM_SecAddRmtNameNotifyCallback(unsigned int v);
 #pragma optimize_for_size reset
 extern unsigned char lbl_804CA940[];
 extern int btsnd_hcic_write_pin_type(int);
 extern int btsnd_hcic_write_auth_enable(unsigned char);
 extern int btsnd_hcic_write_encr_mode(int);
 #pragma optimize_for_size on
-int BTM_SecDeleteRmtNameNotifyCallback(unsigned int id) {
-    unsigned char *p = btm_cb;
-    int i;
-    for (i = 0; i < 2; p += 4, i++) {
-        if (*(unsigned int *)(p + 0x192c) == id) {
-            *(unsigned int *)(btm_cb + i * 4 + 0x192c) = 0;
-            return 1;
-        }
-    }
-    return 0;
-}
+int BTM_SecDeleteRmtNameNotifyCallback(unsigned int id);
 #pragma optimize_for_size reset
-void BTM_SetPinType(int a, void *b, int c) {
-    if (btm_cb[0x27c0] >= 3) {
-        ((void (*)(int, void *, int, void *, int))LogMsg_3)(0xd0002, lbl_804CA940, a, b, c);
-    }
-    if (btm_cb[0x64e] > 1) {
-        btsnd_hcic_write_pin_type(a);
-    }
-    btm_cb[0x20] = a;
-    btm_cb[0x21] = c;
-    memcpy(btm_cb + 0x22, b, c);
-}
+void BTM_SetPinType(int a, void *b, int c);
 
-void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e)
-{
-    unsigned char* g = btm_cb;
-    unsigned char* p;
-    if (*(int*)(g + 0x194c) != 0) {
-        btu_stop_timer((int)(g + 0x193c));
-        *(int*)(g + 0x194c) = 0;
-        memset(g + 0x1954, 0xff, 6);
-        if (b != 0) {
-            g[0x27bf] = 0xe;
-            btsnd_hcic_pin_code_neg_reply(self);
-        } else {
-            g[0x27bf] = 0;
-            btsnd_hcic_pin_code_req_reply(self, c, d);
-            p = btm_find_dev(self);
-            if (p) {
-                *(int*)(p + 0x10) = *(int*)e;
-                *(int*)(p + 0x14) = ((int*)e)[1];
-            }
-        }
-    }
-}
+void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e);
 
-void btm_sec_init(int v)
-{
-    btm_cb[0x1978] = v;
-    memset(btm_cb + 0x1954, 0xff, 6);
-}
+void btm_sec_init(int v);
 
-void btm_sec_dev_reset(void) {
-    if (btm_cb[0x1978] == 3) {
-        btsnd_hcic_write_auth_enable(1);
-        btsnd_hcic_write_encr_mode(1);
-    }
-}
+void btm_sec_dev_reset(void);
 
-void btm_sec_abort_access_req(unsigned int id)
-{
-    unsigned char* p = btm_find_dev((void*)id);
-    if (p != 0) {
-        void (*cb)(unsigned int, unsigned char*, unsigned char*) = *(void (**)(unsigned int, unsigned char*, unsigned char*))(btm_cb + 0x1920);
-        if (cb != 0)
-            cb(id, p + 0x22, p + 0x35);
-        if (p[0x7f] == 4 || p[0x7f] == 1) {
-            unsigned char* q;
-            p[0x7f] = 0;
-            if (p[0x80] != 0) {
-                q = *(unsigned char**)p;
-                if (q != 0 && *(unsigned int*)q == 3)
-                    *(int*)(q + 4) = 0;
-            }
-            *(int*)(p + 4) = 0;
-        }
-    }
-}
+void btm_sec_abort_access_req(unsigned int id);
 
-int btm_sec_is_bonding(unsigned int id)
-{
-    unsigned char* p = btm_find_dev_by_handle(id);
-    if (p != 0 && (p[0x81] & 0x40))
-        return 1;
-    return 0;
-}
+int btm_sec_is_bonding(unsigned int id);
 
-int btm_sec_disconnect(unsigned int id, int arg)
-{
-    unsigned char* p = btm_find_dev_by_handle(id);
-    unsigned char old;
-    if (p == 0)
-        return 5;
-    if (p[0x81] & 0x40) {
-        btm_cb[0x197e] = arg;
-        return 0;
-    }
-    old = p[0x7f];
-    if (old == 5)
-        return 1;
-    p[0x7f] = 5;
-    if (btsnd_hcic_disconnect(id, arg))
-        return 1;
-    p[0x7f] = old;
-    return 3;
-}
+int btm_sec_disconnect(unsigned int id, int arg);
 
-void btm_sec_pin_code_request_timeout(void) {
-    unsigned char* b = btm_cb;
-    int z = 0;
-    if (b[0x27c0] >= 4) {
-        ((void (*)(int, void*))LogMsg_0)(0xd0003, lbl_804CB040);
-    }
-    *(int*)(b + 0x194c) = z;
-    memset(btm_cb + 0x1954, 0xff, 6);
-    btsnd_hcic_pin_code_neg_reply(b + 0x27b4);
-}
+void btm_sec_pin_code_request_timeout(void);
 
-void btm_sec_update_clock_offset(unsigned int id, unsigned short v) {
-    unsigned char* p = ((unsigned char* (*)(unsigned int))btm_find_dev_by_handle)(id);
-    if (p != 0) {
-        unsigned short* q;
-        *(unsigned short*)(p + 0x1a) = v | 0x8000;
-        q = (unsigned short*)BTM_InqDbRead(p + 0x1c);
-        if (q != 0) {
-            *q = v | 0x8000;
-        }
-    }
-}
+void btm_sec_update_clock_offset(unsigned int id, unsigned short v);
 
 extern unsigned char btm_sec_execute_procedure(unsigned char *);
 extern unsigned char lbl_804CB29C[];
 extern void LogMsg_0(int, const char *);
-unsigned char btm_sec_collision_timeout(void)
-{
-    unsigned char *g = btm_cb;
-    unsigned char r;
-    if (g[0x27c0] >= 4) {
-        ((void (*)(int, void *))LogMsg_0)(0xd0003, lbl_804CB29C);
-    }
-    *(int *)(btm_cb + 0x196c) = 0;
-    r = btm_sec_execute_procedure(*(unsigned char **)(btm_cb + 0x1938));
-    if (r != 1) {
-        if (*(void **)(*(unsigned char **)(btm_cb + 0x1938) + 4) != 0) {
-            unsigned char *p = *(unsigned char **)(btm_cb + 0x1938);
-            if (p[0x80] != 0) {
-                unsigned char *q = *(unsigned char **)p;
-                if (q != 0 && *(unsigned int *)q == 3)
-                    *(int *)(q + 4) = 0;
-            }
-            {
-                unsigned char *o = *(unsigned char **)(btm_cb + 0x1938);
-                ((void (*)(unsigned char *, unsigned char *, int))*(void **)(o + 4))(o + 0x1c, *(unsigned char **)(o + 8), r);
-            }
-        }
-    }
-    return 0;
-}
+unsigned char btm_sec_collision_timeout(void);
 
-void* btm_read_trusted_mask(void* key) {
-    unsigned char* p = btm_find_dev(key);
-    if (p != 0) return p + 0x10;
-    return 0;
-}
+void* btm_read_trusted_mask(void* key);
 
-void btu_hcif_connection_comp_evt(unsigned char *p)
-{
-    unsigned char buf[6];
-    unsigned char out[14];
-    int id;
-    unsigned char kind;
-
-    kind = p[0];
-    id = (p[1] + (p[2] << 8)) & 0xfff;
-    buf[5] = p[3];
-    buf[4] = p[4];
-    buf[3] = p[5];
-    buf[2] = p[6];
-    buf[1] = p[7];
-    buf[0] = p[8];
-    if (p[9] == 1) {
-        btm_sec_connected(buf, id, kind);
-        l2c_link_hci_conn_comp(kind, id, buf);
-        return;
-    }
-    memset(out, 0, 0xe);
-    memcpy(out + 4, buf, 6);
-    if (p[10] == 0) {
-        btm_sco_connected(kind, buf, id, out);
-    } else {
-        btm_sco_connected(kind, buf, id, out);
-    }
-}
+void btu_hcif_connection_comp_evt(unsigned char *p);
 
 #pragma global_optimizer off
-void btu_hcif_connection_request_evt(unsigned char* p)
-{
-    unsigned char a[6];
-    unsigned char b[3];
-    a[5] = p[0];
-    a[4] = p[1];
-    a[3] = p[2];
-    a[2] = p[3];
-    a[1] = p[4];
-    a[0] = p[5];
-    b[2] = p[6];
-    b[1] = p[7];
-    b[0] = p[8];
-    if (p[9] == 1)
-        btm_sec_conn_req(a, b);
-    else
-        btm_sco_conn_req(a, b);
-}
+void btu_hcif_connection_request_evt(unsigned char* p);
 
-void btu_hcif_link_key_notification_evt(unsigned char *p)
-{
-    unsigned char a[6];
-    unsigned char b[3];
-    b[2] = p[0];
-    b[1] = p[1];
-    b[0] = p[2];
-    a[5] = p[3];
-    a[4] = p[4];
-    a[3] = p[5];
-    a[2] = p[6];
-    a[1] = p[7];
-    a[0] = p[8];
-    btm_sec_link_key_notification(a, b, *(p + 9));
-}
+void btu_hcif_link_key_notification_evt(unsigned char *p);
 
 #pragma global_optimizer reset
-void BTE_Init(void)
-{
-    memset(btu_cb, 0, 0x84);
-    *(unsigned short*)(btu_cb + 0x7e) = 0x2a4;
-    *(unsigned short*)(btu_cb + 0x80) = 1;
-}
+void BTE_Init(void);
 
 extern unsigned short SDP_GetLocalDiRecord(unsigned short *, int *);
 extern unsigned short SDP_SetLocalDiRecord(unsigned char *, int *);
 extern void SDP_AddUuidSequence(unsigned int, unsigned short, int, unsigned short *);
 extern int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-int WBT_ExtCreateRecord(void)
-{
-    unsigned char pkt[0xfa];
-    unsigned char pargs[2];
-    unsigned short a;
-    unsigned short b;
-    int len;
-
-    len = 0;
-    a = 0x1002;
-    if (SDP_GetLocalDiRecord(&b, &len) == 0) return 0;
-    memset(pkt, 0, 0xfa);
-    *(unsigned short*)pkt = 0x000f;
-    *(unsigned short*)(pkt + 2) = 1;
-    pkt[8] = 1;
-    if (SDP_SetLocalDiRecord(pkt, &len) == 0) return 0;
-    SDP_AddUuidSequence(len, 5, 1, &a);
-    pargs[0] = 0;
-    pargs[1] = 1;
-    SDP_AddAttribute(len, 0x8001, 1, 2, pargs);
-    return 1;
-}
+int WBT_ExtCreateRecord(void);
 
 extern void btm_sec_conn_req(void*, void*);
 extern void btm_sco_conn_req(void*, void*);
@@ -3553,950 +2561,130 @@ extern void gap_btm_cback0(int);
 extern void gap_btm_cback1(void);
 extern void gap_conn_init(void);
 #pragma optimize_for_size on
-void GAP_Init(void)
-{
-    memset(gap_cb, 0, 0x3ac);
-    *(void**)(gap_cb + 0x20) = (void*)gap_btm_cback0;
-    *(void**)(gap_cb + 0x24) = (void*)gap_btm_cback1;
-    gap_cb[0x28] = 5;
-    gap_conn_init();
-}
+void GAP_Init(void);
 #pragma optimize_for_size reset
 
 #pragma push
 #pragma optimization_level 2
-void gap_conn_init(void)
-{
-    ((void **)gap_cb)[0x21] = (void *)gap_connect_ind;
-    ((void **)gap_cb)[0x22] = (void *)gap_connect_cfm;
-    ((void **)gap_cb)[0x23] = 0;
-    ((void **)gap_cb)[0x24] = (void *)gap_config_ind;
-    ((void **)gap_cb)[0x25] = (void *)gap_config_cfm;
-    ((void **)gap_cb)[0x26] = (void *)gap_disconnect_ind;
-    ((void **)gap_cb)[0x27] = 0;
-    ((void **)gap_cb)[0x28] = 0;
-    ((void **)gap_cb)[0x29] = (void *)gap_data_ind;
-    ((void **)gap_cb)[0x2a] = (void *)gap_congestion_ind;
-}
+void gap_conn_init(void);
 #pragma pop
 
 extern void btm_cback(int, int);
-void gap_btm_cback0(int a)
-{
-    btm_cback(0, a);
-}
+void gap_btm_cback0(int a);
 
-int gap_convert_btm_status(unsigned int param_1)
-{
-    switch (param_1) {
-    case 0:
-        return 0;
-    case 1:
-        return 0x10b;
-    case 2:
-        return 0x103;
-    case 3:
-        return 0x109;
-    case 4:
-        return 0x10c;
-    case 5:
-        return 0x10d;
-    case 6:
-        return 0x115;
-    case 7:
-    case 8:
-        return 0x114;
-    }
-    return 0x114;
-}
+int gap_convert_btm_status(unsigned int param_1);
 
-int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
-{
-    unsigned char a, b, c;
-    unsigned char *p = GKI_getpoolbuf(2);
+int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3);
 
-    if (p == 0) {
-        return 0;
-    }
-    *(unsigned short *)(p + 2) = 8;
-    *(unsigned short *)(p + 4) = 0;
-    a = param_1[2];
-    p[8] = 1;
-    b = param_1[1];
-    p[9] = 4;
-    c = param_1[0];
-    p[10] = 5;
-    p[0xb] = a;
-    p[0xc] = b;
-    p[0xd] = c;
-    p[0xe] = param_2;
-    p[0xf] = param_3;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-int btsnd_hcic_inq_cancel(void) {
-    short *p = (short *)GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    p[1] = 3;
-    p[2] = 0;
-    ((char *)p)[8] = 2;
-    ((char *)p)[9] = 4;
-    ((char *)p)[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_inq_cancel(void);
 
 #pragma optimize_for_size on
-int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    unsigned char c2, c1, c0;
-    if (p == 0) return 0;
-    c2 = c[2]; c1 = c[1]; c0 = c[0];
-    *(unsigned short *)(p + 2) = 12;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 3;
-    p[9] = 4;
-    p[10] = 9;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    p[15] = c2; p[16] = c1; p[17] = c0; p[18] = d; p[19] = e;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e);
 
-unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    int t;
-    if (p == 0) return 0;
-    t = (d >> 8) & 0xff;
-    *(unsigned short *)(p + 2) = 0x10;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 5;
-    p[9] = 4;
-    p[10] = 0xd;
-    p[11] = k[5];
-    p[12] = k[4];
-    p[13] = k[3];
-    p[14] = k[2];
-    p[15] = k[1];
-    p[16] = k[0];
-    p[17] = a;
-    p[18] = a >> 8;
-    p[19] = b;
-    p[20] = c;
-    p[21] = d;
-    p[22] = t;
-    p[23] = e;
-    btu_hcif_send_cmd();
-    return 1;
-}
+unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e);
 
-unsigned char btsnd_hcic_disconnect(unsigned short a, int b) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    
-    {
-    unsigned short len = 6, offset = 0;
-    unsigned char group = 4, size = 3, hi = a >> 8;
-    *(unsigned short *)(p + 2) = len;
-    *(unsigned short *)(p + 4) = offset;
-    p[8] = len;
-    p[9] = group;
-    p[10] = size;
-    p[11] = a;
-    p[12] = hi;
-    p[13] = b;
-    
-    
-    }
-    btu_hcif_send_cmd();
-    return 1;
-}
+unsigned char btsnd_hcic_disconnect(unsigned short a, int b);
 #pragma optimize_for_size reset
-int btsnd_hcic_add_SCO_conn(int a, unsigned short b) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    
-    *(unsigned short *)(p + 2) = 7;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 7;
-    p[9] = 4;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
 #pragma scheduling reset
-void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c) {
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 9;
-    p[9] = 4;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
 
-void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c) {
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 10;
-    p[9] = 4;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
 
-int btsnd_hcic_link_key_neg_reply(unsigned char *k) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(short*)(p + 2) = 9;
-    *(short*)(p + 4) = 0;
-    *(p + 8) = 0xc;
-    *(p + 9) = 4;
-    *(p + 10) = 6;
-    *(p + 11) = *(k + 5);
-    *(p + 12) = *(k + 4);
-    *(p + 13) = *(k + 3);
-    *(p + 14) = *(k + 2);
-    *(p + 15) = *(k + 1);
-    *(p + 16) = *k;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_link_key_neg_reply(unsigned char *k);
 
-int btsnd_hcic_pin_code_neg_reply(unsigned char *s)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((volatile unsigned short *)p)[1] = 9;
-    ((volatile unsigned short *)p)[2] = 0;
-    p[8] = 14;
-    p[9] = 4;
-    p[10] = 6;
-    p[11] = s[5];
-    p[12] = s[4];
-    p[13] = s[3];
-    p[14] = s[2];
-    p[15] = s[1];
-    p[16] = s[0];
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_pin_code_neg_reply(unsigned char *s);
 
-int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b)
-{
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short*)(p + 2) = 7;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0xf;
-    p[9] = 4;
-    p[0xa] = 4;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
-    p[0xd] = b;
-    p[0xe] = b >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b);
 
-int btsnd_hcic_auth_request(unsigned short a)
-{
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short*)(p + 2) = 5;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x11;
-    p[9] = 4;
-    p[0xa] = 2;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_auth_request(unsigned short a);
 #pragma optimize_for_size on
-int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 6;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 19;
-    p[9] = 4;
-    p[10] = 3;
-    p[11] = a; p[12] = a >> 8; p[13] = b;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b);
 
-int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c)
-{
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 13;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x19;
-    p[9] = 4;
-    p[10] = 0xa;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = a;
-    p[0x12] = b;
-    p[0x13] = c;
-    p[0x14] = c >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c);
 
 #pragma optimize_for_size on
-unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr) {
-    unsigned char *a = addr;
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    if (p == 0) return 0;
-    header[1] = 9;
-    header[2] = 0;
-    p[8] = 26;
-    p[9] = 4;
-    p[10] = 6;
-    p[11] = a[5];
-    p[12] = a[4];
-    p[13] = a[3];
-    p[14] = a[2];
-    p[15] = a[1];
-    p[16] = a[0];
-    btu_hcif_send_cmd();
-    return 1;
-}
+unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr);
 #pragma optimize_for_size reset
-int btsnd_hcic_rmt_features_req(unsigned short a) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 27;
-    p[9] = 4;
-    p[10] = 2;
-    p[11] = a; p[12] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_rmt_features_req(unsigned short a);
 #pragma global_optimizer reset
-int btsnd_hcic_rmt_ver_req(unsigned short v)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(volatile unsigned short *)(p + 2) = 5;
-    *(volatile unsigned short *)(p + 4) = 0;
-    p[8] = 29;
-    p[9] = 4;
-    p[10] = 2;
-    p[0xb] = v;
-    p[0xc] = v >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_rmt_ver_req(unsigned short v);
 #pragma optimize_for_size reset
-int btsnd_hcic_read_rmt_clk_offset(unsigned short v)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(volatile unsigned short *)(p + 2) = 5;
-    *(volatile unsigned short *)(p + 4) = 0;
-    p[8] = 31;
-    p[9] = 4;
-    p[10] = 2;
-    p[0xb] = v;
-    p[0xc] = v >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_read_rmt_clk_offset(unsigned short v);
 
-void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c)
-{
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x2a;
-    p[9] = 4;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c);
 
 #pragma global_optimizer off
-int btsnd_hcic_hold_mode(unsigned char *p, int a, int b, unsigned short c)
-{
-    if (p == 0 && (p = GKI_getpoolbuf(2)) == 0)
-        return 0;
-    *(unsigned short *)(p + 2) = 9;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 1;
-    p[9] = 8;
-    p[10] = 6;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    p[15] = c;
-    p[16] = c >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_hold_mode(unsigned char *p, int a, int b, unsigned short c);
 
 #pragma schedule on
-int btsnd_hcic_sniff_mode(unsigned char *p, int a, int b, int c, int d, unsigned short e)
-{
-    int highE, highD, highC, highB, highA;
-    unsigned char size, group, command;
-    unsigned short offset, length;
-
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0) return 0;
-    }
-    length = 13;
-    highA = a >> 8;
-    *(unsigned short *)(p + 2) = length;
-    offset = 0;
-    highB = b >> 8;
-    command = 3;
-    *(unsigned short *)(p + 4) = offset;
-    highC = c >> 8;
-    group = 8;
-    size = 10;
-    p[8] = command;
-    highD = d >> 8;
-    highE = e >> 8;
-    p[9] = group;
-    p[10] = size;
-    p[11] = a;
-    p[12] = highA;
-    p[13] = b;
-    p[14] = highB;
-    p[15] = c;
-    p[16] = highC;
-    p[17] = d;
-    p[18] = highD;
-    p[19] = e;
-    p[20] = highE;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_sniff_mode(unsigned char *p, int a, int b, int c, int d, unsigned short e);
 
 #pragma global_optimizer reset
-int btsnd_hcic_exit_sniff_mode(unsigned char *p, unsigned int value)
-{
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0)
-            return 0;
-    }
-    {
-    unsigned short length = 5, offset = 0;
-    unsigned char command = 4, group = 8, size = 2;
-    *(unsigned short *)(p + 2) = length;
-    *(unsigned short *)(p + 4) = offset;
-    p[8] = command;
-    p[9] = group;
-    p[10] = size;
-    p[11] = value;
-    p[12] = value >> 8;
-    }
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_exit_sniff_mode(unsigned char *p, unsigned int value);
 
-int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value)
-{
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0)
-            return 0;
-    }
-    *(unsigned short *)(p + 2) = 9;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 5;
-    p[9] = 8;
-    p[10] = 6;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    p[15] = value;
-    p[16] = value >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value);
 
-int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value)
-{
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0)
-            return 0;
-    }
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 6;
-    p[9] = 8;
-    p[10] = 2;
-    p[11] = value;
-    p[12] = value >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value);
 #pragma global_optimizer off
-int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode)
-{
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    if (!header) return 0;
-    header[1] = 10;
-    header[2] = 0;
-    p[8] = 11;
-    p[9] = 8;
-    p[10] = 7;
-    p[11] = addr[5];
-    p[12] = addr[4];
-    p[13] = addr[3];
-    p[14] = addr[2];
-    p[15] = addr[1];
-    p[16] = addr[0];
-    p[17] = mode;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode);
 #pragma global_optimizer reset
-int btsnd_hcic_write_policy_set(int first, unsigned short second)
-{
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    unsigned char firstHi, secondHi;
-    if (!header) return 0;
-    header[1] = 7;
-    header[2] = 0;
-    firstHi = first >> 8;
-    secondHi = second >> 8;
-    p[8] = 13;
-    p[9] = 8;
-    p[10] = 4;
-    p[11] = first;
-    p[12] = firstHi;
-    p[13] = second;
-    p[14] = secondHi;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_write_policy_set(int first, unsigned short second);
 
 #pragma global_optimizer off
-int btsnd_hcic_reset(void)
-{
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    if (!header) return 0;
-    header[1] = 3;
-    header[2] = 0;
-    p[8] = 3;
-    p[9] = 12;
-    p[10] = 0;
-    
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_reset(void);
 
-int btsnd_hcic_write_pin_type(int a)
-{
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 4;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0xa;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[0xb] = a;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_write_pin_type(int a);
 
 #pragma global_optimizer reset
-void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned char c)
-{
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0xd;
-    p[9] = 0xc;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned char c);
 
 #pragma global_optimizer off
-int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c)
-{
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x12;
-    p[9] = 0xc;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c);
 #pragma global_optimizer reset
-void btsnd_hcic_write_page_tout(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x18;
-    p[9] = 0xc;
-    p[10] = 2;
-    p[11] = value;
-    p[12] = (unsigned int)value >> 8;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_page_tout(void *buffer, int value);
 
-void btsnd_hcic_write_scan_enable(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    *(unsigned short *)(p + 2) = 4;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1a;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_scan_enable(void *buffer, int value);
 
-void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second)
-{
-    *(unsigned short *)(p + 2) = 7;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1c;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = value;
-    p[12] = value >> 8;
-    p[13] = second;
-    p[14] = second >> 8;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
 
-void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b)
-{
-    *(unsigned short *)(p + 2) = 7;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1e;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b);
 
-int btsnd_hcic_write_auth_enable(unsigned char c)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    unsigned short type, flags;
-    unsigned char a, b, d;
-    if (p == 0) return 0;
-    type = 4;
-    flags = 0;
-    a = 0x20;
-    b = 0xc;
-    d = 1;
-    *(unsigned short *)(p + 2) = type;
-    *(unsigned short *)(p + 4) = flags;
-    p[8] = a;
-    p[9] = b;
-    p[10] = d;
-    p[0xb] = c;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_write_auth_enable(unsigned char c);
 
 #pragma optimize_for_size on
-int btsnd_hcic_write_encr_mode(int value)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((volatile short *)p)[1] = 4;
-    ((volatile short *)p)[2] = 0;
-    p[8] = 0x22;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_write_encr_mode(int value);
 #pragma optimize_for_size reset
-void btsnd_hcic_write_dev_class(void *packet, void *data)
-{
-    unsigned char *p = packet;
-    unsigned char *value = data;
-    ((short *)p)[1] = 6;
-    ((short *)p)[2] = 0;
-    p[8] = 0x24;
-    p[9] = 0xc;
-    p[10] = 3;
-    p[11] = value[2];
-    p[12] = value[1];
-    p[13] = value[0];
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_dev_class(void *packet, void *data);
 
-void btsnd_hcic_write_auto_flush_tout(unsigned char *p, unsigned int a, unsigned int b)
-{
-    ((short *)p)[1] = 7;
-    ((short *)p)[2] = 0;
-    p[8] = 0x28;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = (a >> 8) & 0xff;
-    p[13] = b;
-    p[14] = (b >> 8) & 0xff;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_auto_flush_tout(unsigned char *p, unsigned int a, unsigned int b);
 
-int btsnd_hcic_set_host_buf_size(int a, int b, int c, unsigned int e)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    unsigned char highA, highB;
-    if (!p)
-        return 0;
-    highA = a >> 8;
-    highB = e >> 8;
-    ((short *)p)[1] = 10;
-    ((short *)p)[2] = 0;
-    p[8] = 0x33;
-    p[9] = 0xc;
-    p[10] = 7;
-    p[11] = a;
-    p[12] = highA;
-    p[13] = b;
-    p[14] = c;
-    p[15] = c >> 8;
-    p[16] = e;
-    p[17] = highB;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_set_host_buf_size(int a, int b, int c, unsigned int e);
 
-int btsnd_hcic_write_link_super_tout(int a, unsigned int b)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((unsigned short *)p)[1] = 7;
-    ((unsigned short *)p)[2] = p == 0;
-    p[8] = 0x37;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = (b >> 8) & 0xff;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_write_link_super_tout(int a, unsigned int b);
 
 #pragma optimize_for_size on
-void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data)
-{
-    int length = (unsigned char)count * 4 - count + 4;
-    unsigned char *dst = p + 12;
-    int remaining;
-    ((short *)p)[1] = length;
-    ((short *)p)[2] = 0;
-    p[8] = 0x3a;
-    p[9] = 0xc;
-    p[10] = (unsigned short)length - 3;
-    p[11] = count;
-    for (remaining = count; remaining > 0; --remaining) {
-        unsigned char low;
-        dst[0] = data[2];
-        dst[1] = data[1];
-        low = data[0];
-        data += 3;
-        dst[2] = low;
-        dst += 3;
-    }
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data);
 #pragma optimize_for_size reset
-int btsnd_hcic_read_local_ver(void)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short *)(p + 2) = 3;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 1;
-    p[9] = 0x10;
-    p[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_read_local_ver(void);
 #pragma optimize_for_size reset
-int btsnd_hcic_read_local_features(void)
-{
-    volatile short *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    p[1] = 3;
-    p[2] = 0;
-    ((unsigned char *)p)[8] = 3;
-    ((unsigned char *)p)[9] = 0x10;
-    ((unsigned char *)p)[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_read_local_features(void);
 #pragma schedule reset
 
 #pragma schedule reset
-void btsnd_hcic_read_buffer_size(unsigned char *p)
-{
-    ((short *)p)[1] = 3;
-    ((short *)p)[2] = 0;
-    p[8] = 5;
-    p[9] = 0x10;
-    p[10] = 0;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_read_buffer_size(unsigned char *p);
 
 #pragma optimize_for_size on
-int btsnd_hcic_read_bd_addr(void)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short *)(p + 2) = 3;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 9;
-    p[9] = 0x10;
-    p[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_read_bd_addr(void);
 #pragma optimize_for_size reset
-int btsnd_hcic_get_link_quality(unsigned short a)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((unsigned short *)p)[1] = 5;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 3;
-    p[9] = 0x14;
-    p[10] = 2;
-    p[11] = a;
-    p[12] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-int btsnd_hcic_read_rssi(unsigned short a)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((unsigned short *)p)[1] = 5;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 5;
-    p[9] = 0x14;
-    p[10] = 2;
-    p[11] = a;
-    p[12] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
+int btsnd_hcic_get_link_quality(unsigned short a);
+int btsnd_hcic_read_rssi(unsigned short a);
 
-void btsnd_hcic_write_inqscan_type(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    ((unsigned short *)p)[1] = 4;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 0x43;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_inqscan_type(void *buffer, int value);
 
-void btsnd_hcic_write_inquiry_mode(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    ((unsigned short *)buffer)[1] = 4;
-    ((unsigned short *)buffer)[2] = 0;
-    p[8] = 0x45;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_inquiry_mode(void *buffer, int value);
 
-void btsnd_hcic_write_pagescan_type(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    ((unsigned short *)buffer)[1] = 4;
-    ((unsigned short *)buffer)[2] = 0;
-    p[8] = 0x47;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
+void btsnd_hcic_write_pagescan_type(void *buffer, int value);
 
 extern void rfc_mx_sm_execute(void *, int, unsigned short *);
 extern unsigned char hd_cb[];
@@ -4504,332 +2692,70 @@ extern unsigned char hh_cb[];
 extern void SDP_InitDiscoveryDb(void *, int, int, void *, int, int);
 extern int SDP_ServiceSearchRequest(int, int, int (*)(int, int));
 extern void hidd_proc_repage_timeout(void);
-void HID_DevInit(void)
-{
-    unsigned char *p = hd_cb;
-    memset(p, 0, 0x144);
-    p[0xca] = 1;
-    *(unsigned short *)(p + 0xcc) = 0x40;
-    p[0x106] = 1;
-    *(unsigned short *)(p + 0x108) = 0x40;
-    *(void (**)(void))(p + 0x2c) = hidd_proc_repage_timeout;
-    p[0x141] = 0;
-}
+void HID_DevInit(void);
 
-int hidd_conn_initiate(void)
-{
-    unsigned char *p = hd_cb;
-    unsigned short result;
-    if (p[0x141] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x1e0003, lbl_804CB708);
-    *(unsigned short *)(p + 0x14) = 0;
-    *(unsigned short *)(p + 0x16) = 0;
-    p[0x11] = 1;
-    result = L2CA_ConnectReq(0x11, hd_cb);
-    *(unsigned short *)(p + 0x14) = result;
-    if (result == 0) {
-        if (hd_cb[0x141] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x1e0001, lbl_804CB720);
-        return 14;
-    }
-    p[0x10] = 1;
-    return 0;
-}
+int hidd_conn_initiate(void);
 
-void hidd_proc_repage_timeout(void)
-{
-    unsigned char *p;
-    if (hd_cb[0x141] >= 5)
-        ((void (*)(int, const char *))LogMsg_0)(0x1e0004, lbl_804CB738);
-    p = hd_cb;
-    p[9] = p[9] + 1;
-    if ((unsigned char)hidd_conn_initiate() != 0) {
-        if (p[9] > 0xf) {
-            p[8] = 0;
-            ((void (*)(int, int, int))*(void **)(p + 0xc4))(1, 0, 0);
-        } else {
-            btu_start_timer(p + 0x1c, 0x16, 1);
-        }
-    } else {
-        ((void (*)(int, int, int))*(void **)(p + 0xc4))(2, p[9], 0);
-    }
-}
+void hidd_proc_repage_timeout(void);
 
-void hidd_pm_inact_timeout(void)
-{
-    unsigned char *p = hd_cb;
-    memcpy(p + 0x70, p + 0x56, 10);
-    hidd_pm_set_now(p + 0x56);
-    p[0x6f] = 1;
-}
+void hidd_pm_inact_timeout(void);
 
 extern const char lbl_804CB708[], lbl_804CB720[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
 extern unsigned char hh_cb[];
-void HID_HostInit(void)
-{
-    memset(hh_cb, 0, 0x404);
-    hh_cb[0x401] = 0;
-}
+void HID_HostInit(void);
 
 extern unsigned int hidh_conn_reg(void);
-unsigned int HID_HostRegister(int callback)
-{
-    unsigned char *base = hh_cb;
-    unsigned int status;
-    if (base[0x400]) return 2;
-    if (!callback) return 5;
-    status = hidh_conn_reg();
-    if ((unsigned char)status) return status;
-    *(int *)(base + 0x340) = callback;
-    base[0x400] = 1;
-    return 0;
-}
+unsigned int HID_HostRegister(int callback);
 
 extern void btu_stop_timer(int value);
 extern unsigned char hidh_conn_disconnect(unsigned int index);
 #pragma optimize_for_size on
-unsigned char HID_HostRemoveDev(unsigned int id)
-{
-    unsigned char *base = hh_cb;
-    unsigned char *entry = 0;
-    unsigned int offset;
-    if (!base[0x400]) return 1;
-    if (id <= 16 && (offset = id * 0x34, entry = base + offset, base[offset])) {
-        /* Valid entry. */
-    } else {
-        return 5;
-    }
-    entry[0xc] = 1;
-    btu_stop_timer((int)(entry + 0x1c));
-    if (entry[0xa] == 1) {
-        entry[0xc] = 1;
-        hidh_conn_disconnect(id);
-    }
-    *base = 0;
-    entry[0x10] = 0;
-    *(unsigned short *)(entry + 0x16) = 0;
-    *(unsigned short *)(entry + 0x14) = 0;
-    return 0;
-}
+unsigned char HID_HostRemoveDev(unsigned int id);
 #pragma optimize_for_size reset
 extern int hidh_conn_initiate(unsigned int);
-int HID_HostOpenDev(unsigned int id)
-{
-    unsigned char *base = hh_cb;
-    unsigned int offset;
-    if (!base[0x400]) return 1;
-    if (id > 16 || !base[offset = id * 0x34]) return 5;
-    base += offset;
-    if (base[0xa]) return 10;
-    base[0xc] = 1;
-    return hidh_conn_initiate(id);
-}
+int HID_HostOpenDev(unsigned int id);
 
 extern unsigned char hidh_conn_disconnect(unsigned int);
 #pragma optimize_for_size on
-unsigned char HID_HostCloseDev(unsigned int id)
-{
-    unsigned char *base = hh_cb;
-    unsigned char *entry = 0;
-    unsigned int offset;
-    if (!base[0x400]) return 1;
-    if (id <= 16 && (offset = id * 0x34, entry = base + offset, base[offset])) {
-        /* Valid entry. */
-    } else {
-        return 5;
-    }
-    entry[0xc] = 1;
-    btu_stop_timer((int)(entry + 0x1c));
-    if (entry[0xa] != 1) return 4;
-    entry[0xc] = 1;
-    return hidh_conn_disconnect(id);
-}
+unsigned char HID_HostCloseDev(unsigned int id);
 
-unsigned char hidh_conn_disconnect(unsigned int index)
-{
-    unsigned char *base = hh_cb;
-    unsigned char *p = base + index * 0x34;
-    if (base[0x401] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x1e0003, lbl_804CB8B4);
-    if (*(unsigned short *)(p + 0x14) != 0 || *(unsigned short *)(p + 0x16) != 0) {
-        p[0x10] = 5;
-        if (*(unsigned short *)(p + 0x16) != 0)
-            L2CA_DisconnectReq((void *)(unsigned int)*(unsigned short *)(p + 0x16));
-        if (*(unsigned short *)(p + 0x14) != 0)
-            L2CA_DisconnectReq((void *)(unsigned int)*(unsigned short *)(p + 0x14));
-    } else {
-        p[0x10] = 0;
-    }
-    return 0;
-}
+unsigned char hidh_conn_disconnect(unsigned int index);
 
 extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind(unsigned int id, int on)
-{
-    S402F60 *tbl = (S402F60 *)hh_cb;
-    E402F60 *e = 0;
-    unsigned char i = 0;
-    int n;
-    for (n = 0; n < 4; n++) {
-        S402F60 *p = &tbl[i];
-        if (p->used && p->st && (id == p->a || id == p->b)) break;
-        i++;
-        p = &tbl[i];
-        if (p->used && p->st && (id == p->a || id == p->b)) break;
-        i++;
-        p = &tbl[i];
-        if (p->used && p->st && (id == p->a || id == p->b)) break;
-        i++;
-        p = &tbl[i];
-        if (p->used && p->st && (id == p->a || id == p->b)) break;
-        i++;
-    }
-    if (i != 16)
-        e = (E402F60 *)&((S402F60 *)hh_cb)[i].st;
-    if (e == 0) {
-        if (hh_cb[0x401] >= 2)
-            ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x1e0001, lbl_804CBBB8, id);
-    } else {
-        if (hh_cb[0x401] >= 4)
-            ((void (*)(int, const char *, unsigned int, int))LogMsg_2)(0x1e0003, lbl_804CBBF0, id, on);
-        if (on)
-            e->f = 1;
-        else
-            e->f = 0;
-    }
-}
+void hidh_l2cif_cong_ind(unsigned int id, int on);
 
 #pragma optimize_for_size reset
 
 extern void L2CA_Deregister(int);
-void hidh_conn_dereg(void)
-{
-    L2CA_Deregister(0x11);
-    L2CA_Deregister(0x13);
-}
+void hidh_conn_dereg(void);
 
 extern void l2cu_release_rcb(unsigned char *);
-void L2CA_Deregister(int handle)
-{
-    unsigned char *p;
-    if (l2cb[0] >= 3)
-        ((void (*)(int, const char *, int))LogMsg_1)(0x80002, lbl_804CBD00, handle);
-    p = l2cu_find_rcb_by_psm(handle);
-    if (p) {
-        l2cu_release_rcb(p);
-    } else if (l2cb[0] >= 2) {
-        ((void (*)(int, const char *, int))LogMsg_1)(0x80001, lbl_804CBD34, handle);
-    }
-}
+void L2CA_Deregister(int handle);
 
 #pragma global_optimizer off
-int L2CA_ConfigReq(void *handle, unsigned char *data)
-{
-    void *p;
-    if (l2cb[0] >= 3)
-        ((void (*)(int, const char *, void *))LogMsg_1)(0x80002, lbl_804CBFB0, handle);
-    p = l2cu_find_ccb_by_cid(0, handle);
-    if (!p) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, const char *, void *))LogMsg_1)(0x80001, lbl_804CBFD0, handle);
-        return 0;
-    }
-    data[0x24] = 0;
-    l2c_csm_execute(p, 0x17, data);
-    return 1;
-}
+int L2CA_ConfigReq(void *handle, unsigned char *data);
 
 extern char lbl_804CBFFC[];
 extern char lbl_804CC028[];
-int L2CA_ConfigRsp(void *arg, unsigned short *data)
-{
-    void *entry;
-    if (l2cb[0] >= 3)
-        ((void (*)(int, void *, void *, unsigned short))LogMsg_2)(0x80002, lbl_804CBFFC, arg, *data);
-    entry = l2cu_find_ccb_by_cid(0, arg);
-    if (entry == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, void *, void *))LogMsg_1)(0x80001, lbl_804CC028, arg);
-        return 0;
-    }
-    if (*data == 0)
-        l2c_csm_execute(entry, 0x18, data);
-    else
-        l2c_csm_execute(entry, 0x19, data);
-    return 1;
-}
+int L2CA_ConfigRsp(void *arg, unsigned short *data);
 
 #pragma global_optimizer reset
 extern unsigned char lbl_804CC054[], lbl_804CC078[];
 extern void *l2cu_find_ccb_by_cid(int, void *);
 extern void l2c_csm_execute(void *, int, void *);
-int L2CA_DisconnectReq(void *arg)
-{
-    void *entry;
-    if (l2cb[0] >= 3)
-        ((void (*)(int, void *, void *))LogMsg_1)(0x80002, lbl_804CC054, arg);
-    entry = l2cu_find_ccb_by_cid(0, arg);
-    if (entry == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, void *, void *))LogMsg_1)(0x80001, lbl_804CC078, arg);
-        return 0;
-    }
-    l2c_csm_execute(entry, 0x1a, 0);
-    return 1;
-}
+int L2CA_DisconnectReq(void *arg);
 
 extern unsigned char lbl_804CC0A4[], lbl_804CC0C8[];
-int L2CA_DisconnectRsp(void *arg)
-{
-    void *entry;
-    if (l2cb[0] >= 3)
-        ((void (*)(int, void *, void *))LogMsg_1)(0x80002, lbl_804CC0A4, arg);
-    entry = l2cu_find_ccb_by_cid(0, arg);
-    if (entry == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, void *, void *))LogMsg_1)(0x80001, lbl_804CC0C8, arg);
-        return 0;
-    }
-    l2c_csm_execute(entry, 0x1b, 0);
-    return 1;
-}
+int L2CA_DisconnectRsp(void *arg);
 
-int L2CA_SetIdleTimeout(int arg, int value, int flag)
-{
-    void *p;
-    unsigned char *entry;
+int L2CA_SetIdleTimeout(int arg, int value, int flag);
 
-    if (flag == 0) {
-        *(unsigned short *)(l2cb + 0x7ba) = value;
-    } else {
-        p = l2cu_find_ccb_by_cid(0, (void *)arg);
-        if (p == 0) {
-            if (l2cb[0] >= 2)
-                ((void (*)(int, unsigned char *, int))LogMsg_1)(0x80001, lbl_804CC228, arg);
-            return 0;
-        }
-        entry = *(unsigned char **)((char *)p + 0x10);
-        if (entry != 0 && entry[0] != 0 && *(int *)(entry + 4) == 4)
-            *(unsigned short *)(entry + 0x58) = value;
-        else
-            return 0;
-    }
-    return 1;
-}
-
-unsigned char L2CA_SetTraceLevel(unsigned int v) {
-    if (v != 0xff) {
-        l2cb[0] = v;
-    }
-    return l2cb[0];
-}
+unsigned char L2CA_SetTraceLevel(unsigned int v);
 
 int App_MEMalloc();
-void L2CA_RegisterCompression(void)
-{
-}
+void L2CA_RegisterCompression(void);
 
 extern void l2c_csm_closed(void *, int, void *);
 extern void l2c_csm_orig_w4_sec_comp(void *, int, void *);
@@ -4840,308 +2766,48 @@ extern void l2c_csm_config(void *, int, void *);
 extern void l2c_csm_open(void *, int, void *);
 extern void l2c_csm_w4_l2cap_disconnect_rsp(void *, int, void *);
 extern void l2c_csm_w4_l2ca_disconnect_rsp(void *, int, void *);
-void l2c_csm_execute(void *entry, int event, void *data)
-{
-    switch (((unsigned int *)entry)[1]) {
-    case 0: l2c_csm_closed(entry, event, data); return;
-    case 1: l2c_csm_orig_w4_sec_comp(entry, event, data); return;
-    case 2: l2c_csm_term_w4_sec_comp(entry, event, data); return;
-    case 3: l2c_csm_w4_l2cap_connect_rsp(entry, event, data); return;
-    case 4: l2c_csm_w4_l2ca_connect_rsp(entry, event, data); return;
-    case 5: l2c_csm_config(entry, event, data); return;
-    case 6: l2c_csm_open(entry, event, data); return;
-    case 7: l2c_csm_w4_l2cap_disconnect_rsp(entry, event, data); return;
-    case 8: l2c_csm_w4_l2ca_disconnect_rsp(entry, event, data); return;
-    }
-}
+void l2c_csm_execute(void *entry, int event, void *data);
 
 #pragma opt_loop_invariants off
-void l2c_link_sec_comp(void *address, int unused, unsigned int enabled)
-{
-    unsigned char args[7];
-    char *entry;
-    char *next;
-    int event;
-    args[6] = enabled;
-    memcpy(args, address, 6);
-    entry = l2cu_find_lcb_by_bd_addr(address);
-    if (!entry) {
-        if (l2cb[0] >= 2)
-            LogMsg_0(0x80001, lbl_804CCCC4);
-        return;
-    }
-    event = -(int)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
-    for (entry = *(char **)(entry + 8); entry; entry = next) {
-        next = *(char **)(entry + 8);
-        l2c_csm_execute(entry, (unsigned char)((signed char)event + 8), args);
-    }
-}
-int l2c_link_hci_disc_comp(unsigned short id, int reason)
-{
-    char *entry;
-    int result = 1;
-    unsigned char arg = reason;
-    entry = l2cu_find_lcb_by_handle(id);
-    if (!entry) {
-        result = 0;
-    } else {
-        char *node;
-        char *next;
-        if (btm_cb[0x27bf] != 0xe)
-            btm_cb[0x27bf] = arg;
-        for (node = *(char **)(entry + 8); node; node = next) {
-            next = *(char **)(node + 8);
-            l2c_csm_execute(node, 3, &arg);
-        }
-        btm_sco_acl_removed(entry + 0x2a);
-        l2cu_release_lcb(entry);
-    }
-    if (l2cu_find_lcb_by_state(1))
-        l2cu_create_conn();
-    return result;
-}
+void l2c_link_sec_comp(void *address, int unused, unsigned int enabled);
+int l2c_link_hci_disc_comp(unsigned short id, int reason);
 
-int l2c_link_hci_qos_violation(unsigned short id)
-{
-    char *node = l2cu_find_lcb_by_handle(id);
-    if (!node)
-        return 0;
-    for (node = *(char **)(node + 8); node; node = *(char **)(node + 8)) {
-        if (*(int *)(*(char **)(node + 0x30) + 0x20))
-            l2c_csm_execute(node, 6, 0);
-    }
-    return 1;
-}
+int l2c_link_hci_qos_violation(unsigned short id);
 
-void l2c_link_processs_num_bufs(unsigned short v)
-{
-    *(unsigned short*)(l2cb + 2) = v;
-    *(unsigned short*)(l2cb + 4) = v;
-}
+void l2c_link_processs_num_bufs(unsigned short v);
 
 #pragma global_optimizer off
-int l2cap_link_chk_pkt_end(void)
-{
-    unsigned char *entry = *(unsigned char **)(l2cb + 0x7bc);
-    unsigned char *p, *data;
-    if (entry == 0 || (p = *(unsigned char **)(entry + 0x50)) == 0)
-        return 1;
-    data = p + *(unsigned short *)(p + 4);
-    if ((unsigned short)(data[12] + (data[13] << 8)) > *(unsigned short *)(p + 2) - 8)
-        return 0;
-    *(void **)(entry + 0x50) = 0;
-    return 1;
-}
+int l2cap_link_chk_pkt_end(void);
 #pragma global_optimizer reset
-void l2c_link_role_changed(void *id, unsigned char value)
-{
-    extern char *l2cu_find_lcb_by_bd_addr(void *);
-    void l2cu_create_conn_after_switch();
-    char *entry = l2cu_find_lcb_by_bd_addr(id);
-    if (entry)
-        entry[0x30] = value;
-    {
-    unsigned char *p = l2cb + 8;
-    int i = 0;
-    do {
-        if (p[0] && *(int *)(p + 4) == 2)
-            l2cu_create_conn_after_switch(p);
-        i++;
-        p += 0x5c;
-    } while (i < 4);
-    }
-}
+void l2c_link_role_changed(void *id, unsigned char value);
 
-void l2c_link_role_change_failed(void)
-{
-    void l2cu_create_conn_after_switch();
-    unsigned char *p = l2cb + 8;
-    int i = 0;
-    do {
-        if (p[0] && *(int *)(p + 4) == 2)
-            l2cu_create_conn_after_switch(p);
-        i++;
-        p += 0x5c;
-    } while (i < 4);
-}
+void l2c_link_role_change_failed(void);
 
-void l2c_pin_code_request(void *key)
-{
-    char *p = l2cu_find_lcb_by_bd_addr(key);
-    if (p && *(int *)(p + 8) == 0)
-        btu_start_timer(p + 0x10, 2, 0x78);
-}
+void l2c_pin_code_request(void *key);
 
 extern void l2c_link_timeout(void *);
 extern void l2c_process_held_packets(int);
 #pragma global_optimizer off
-void l2c_process_timeout(void *message)
-{
-    char *p = message;
-    switch (*(unsigned short *)(p + 0x14)) {
-    case 2:
-        l2c_link_timeout(*(void **)(p + 0x10));
-        break;
-    case 3:
-        l2c_csm_execute(*(void **)(p + 0x10), 0x1e, 0);
-        break;
-    case 4:
-        l2c_process_held_packets(1);
-        break;
-    case 0x49:
-        break;
-    }
-}
+void l2c_process_timeout(void *message);
 
 extern void l2c_link_adjust_allocation(int, void *);
-void *l2cu_allocate_lcb(void *id)
-{
-    unsigned char *p = l2cb + 8;
-    int i;
-    for (i = 0; i < 4; i++, p += 0x5c) {
-        if (p[0] == 0) {
-            memset(p, 0, 0x5c);
-            p[0] = 1;
-            memcpy(p + 0x2a, id, 6);
-            *(int *)(p + 4) = 0;
-            *(unsigned short *)(p + 0x28) = 0xffff;
-            *(int *)(p + 0x50) = 0;
-            *(unsigned short *)(p + 0x32) = 0xffff;
-            *(void **)(p + 0x20) = p;
-            *(unsigned short *)(p + 0x38) = 0;
-            *(unsigned short *)(p + 0x58) = *(unsigned short *)(l2cb + 0x7ba);
-            p[0x31] = 0;
-            *(unsigned short *)(l2cb + 0x7b8) += 1;
-            l2c_link_adjust_allocation(*(unsigned short *)(l2cb + 0x7b8) - 1, p);
-            return p;
-        }
-    }
-    return 0;
-}
+void *l2cu_allocate_lcb(void *id);
 
-char *l2cu_find_lcb_by_bd_addr(void *key)
-{
-    int i;
-    unsigned char *p;
-    for (i = 0, p = l2cb + 8; i < 4; i++, p += 0x5c) {
-        if (p[0] && memcmp(p + 0x2a, key, 6) == 0)
-            return (char *)p;
-    }
-    return 0;
-}
+char *l2cu_find_lcb_by_bd_addr(void *key);
 
-char *l2cu_find_lcb_by_handle(unsigned short id)
-{
-    unsigned char *p = l2cb;
-    int i;
-    p += 8;
-    for (i = 0; i < 4; ++i, p += 0x5c) {
-        if (p[0] && *(unsigned short *)(p + 0x28) == id)
-            return (char *)p;
-    }
-    return 0;
-}
+char *l2cu_find_lcb_by_handle(unsigned short id);
 
 #pragma global_optimizer reset
 
-unsigned char l2cu_get_conn_role(void)
-{
-    return l2cb[1];
-}
+unsigned char l2cu_get_conn_role(void);
 
-unsigned char *l2cu_build_header(unsigned short a, int b, int c, int d)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    int v, h;
+unsigned char *l2cu_build_header(unsigned short a, int b, int c, int d);
 
-    if (p == 0)
-        return 0;
-    h = b + 0xc;
-    v = a | 0x2000;
-    p[8] = (unsigned char)v;
-    p[9] = (unsigned char)(v >> 8);
-    p[0xa] = (unsigned char)(b + 8);
-    p[0xb] = (unsigned char)((b + 8) >> 8);
-    p[0xc] = (unsigned char)(b + 4);
-    p[0xd] = (unsigned char)((b + 4) >> 8);
-    p[0xe] = 1;
-    p[0xf] = 0;
-    *(unsigned short *)(p + 4) = 0;
-    *(unsigned short *)(p + 2) = (unsigned short)h;
-    p[0x10] = (unsigned char)c;
-    p[0x11] = (unsigned char)d;
-    p[0x12] = (unsigned char)h;
-    p[0x13] = (unsigned char)(h >> 8);
-    return p;
-}
+void l2cu_send_peer_connect_req(int param_1);
 
-void l2cu_send_peer_connect_req(int param_1)
-{
-    extern unsigned char *l2cu_build_header(unsigned short, int, int, int);
-    extern void l2c_link_check_send_pkts(void *, int, void *);
-    extern char lbl_804CD1AC[];
-    unsigned char *packet;
-    unsigned char cVar1;
+void l2cu_send_peer_connect_rsp(unsigned char *p, unsigned short a, unsigned short b);
 
-    cVar1 = *(char *)(*(int *)(param_1 + 0x10) + 0x31) + 1;
-    *(char *)(*(int *)(param_1 + 0x10) + 0x31) = cVar1;
-    *(char *)(param_1 + 0x35) = cVar1;
-    packet = l2cu_build_header(*(unsigned short *)(*(int *)(param_1 + 0x10) + 0x28), 4, 2, cVar1);
-    if (packet == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x80001, lbl_804CD1AC);
-        return;
-    }
-    packet[0x14] = *(unsigned short *)(*(int *)(param_1 + 0x30) + 2);
-    packet[0x15] = *(unsigned short *)(*(int *)(param_1 + 0x30) + 2) >> 8;
-    packet[0x16] = *(unsigned short *)(param_1 + 0x14);
-    packet[0x17] = *(unsigned short *)(param_1 + 0x14) >> 8;
-    l2c_link_check_send_pkts((void *)*(int *)(param_1 + 0x10), 0, packet);
-}
-
-void l2cu_send_peer_connect_rsp(unsigned char *p, unsigned short a, unsigned short b)
-{
-    extern unsigned char *l2cu_build_header(unsigned short, int, int, int);
-    extern void l2c_link_check_send_pkts(void *, int, void *);
-    extern char lbl_804CD1AC[];
-    unsigned char *packet = l2cu_build_header(*(unsigned short *)(*(int *)(p + 0x10) + 0x28), 8, 3, *(unsigned char *)(p + 0x36));
-    if (packet == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x80001, lbl_804CD1AC);
-        return;
-    }
-    packet[0x14] = *(unsigned short *)(p + 0x14);
-    packet[0x15] = *(unsigned short *)(p + 0x14) >> 8;
-    packet[0x16] = *(unsigned short *)(p + 0x16);
-    packet[0x17] = *(unsigned short *)(p + 0x16) >> 8;
-    packet[0x18] = a;
-    packet[0x19] = a >> 8;
-    packet[0x1a] = b;
-    packet[0x1b] = b >> 8;
-    l2c_link_check_send_pkts((void *)*(int *)(p + 0x10), 0, packet);
-}
-
-void l2cu_reject_connection(unsigned char *p, int a, int b, unsigned short c)
-{
-    extern unsigned char *l2cu_build_header(unsigned short, int, int, int);
-    extern void l2c_link_check_send_pkts(void *, int, void *);
-    extern char lbl_804CD1AC[];
-    unsigned char *packet = l2cu_build_header(*(unsigned short *)(p + 0x28), 8, 3, b);
-    if (packet == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x80001, lbl_804CD1AC);
-        return;
-    }
-    ((volatile unsigned char *)packet)[0x14] = 0;
-    ((volatile unsigned char *)packet)[0x15] = 0;
-    packet[0x16] = a;
-    packet[0x17] = a >> 8;
-    packet[0x18] = c;
-    packet[0x19] = c >> 8;
-    packet[0x1a] = 0;
-    packet[0x1b] = 0;
-    l2c_link_check_send_pkts(p, 0, packet);
-}
+void l2cu_reject_connection(unsigned char *p, int a, int b, unsigned short c);
 
 void WPADControlMotor(int, int);
 unsigned char *l2cu_build_header(unsigned short, int, int, int);
@@ -5151,146 +2817,30 @@ void GKI_enqueue(void *, void *);
 unsigned char *l2cu_build_header(unsigned short, int, int, int);
 void l2c_link_check_send_pkts(void *, int, void *);
 extern char lbl_804CD1AC[];
-void l2cu_send_peer_disc_rsp(unsigned char *p, int a, int b, unsigned short c)
-{
-    unsigned char *packet = l2cu_build_header(*(unsigned short *)(p + 0x28), 4, 7, a);
-    if (packet == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x80001, lbl_804CD1AC);
-        return;
-    }
-    packet[0x14] = b;
-    packet[0x15] = b >> 8;
-    packet[0x16] = c;
-    packet[0x17] = c >> 8;
-    *(unsigned short *)(packet + 6) = 0;
-    GKI_enqueue(p + 0x44, packet);
-    l2c_link_check_send_pkts(p, 0, 0);
-}
+void l2cu_send_peer_disc_rsp(unsigned char *p, int a, int b, unsigned short c);
 
-void l2cu_send_peer_info_rsp(void *self, int flags, unsigned short value)
-{
-    unsigned char *packet = l2cu_build_header(*(unsigned short *)((char *)self + 0x28), 4, 0xb, flags);
-    if (packet == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, void *))LogMsg_0)(0x80001, lbl_804CD1AC);
-    } else {
-        packet[0x14] = value;
-        packet[0x15] = value >> 8;
-        packet[0x16] = 1;
-        packet[0x17] = 0;
-        l2c_link_check_send_pkts(self, 0, packet);
-    }
-}
+void l2cu_send_peer_info_rsp(void *self, int flags, unsigned short value);
 
-void *l2cu_find_ccb_by_cid(int owner, void *arg)
-{
-    unsigned int handle = (unsigned int)arg;
-    unsigned char *entry = 0;
-    if (handle >= 0x40) {
-        unsigned char *base = l2cb + (unsigned short)(handle - 0x40) * 0x7c;
-        entry = base + 0x178;
-        if (base[0x178] == 0)
-            entry = 0;
-        else if (owner != 0 && (unsigned int)owner != *(unsigned int *)(entry + 0x10))
-            entry = 0;
-    }
-    return entry;
-}
+void *l2cu_find_ccb_by_cid(int owner, void *arg);
 
 #pragma optimize_for_size on
-unsigned char *l2cu_allocate_rcb(unsigned short value)
-{
-    unsigned char *entry = l2cb + 0x650;
-    unsigned short i;
-    for (i = 0; i < 8; i++, entry += 0x2c) {
-        if (entry[0] == 0) {
-            entry[0] = 1;
-            *(unsigned short *)(entry + 2) = value;
-            return entry;
-        }
-    }
-    return 0;
-}
+unsigned char *l2cu_allocate_rcb(unsigned short value);
 #pragma optimize_for_size reset
 
-void l2cu_release_rcb(unsigned char* p)
-{
-    p[0] = 0;
-    *(unsigned short*)(p + 2) = 0;
-}
+void l2cu_release_rcb(unsigned char* p);
 
 extern char lbl_804CDEE8[];
 extern char lbl_804CDEF8[];
 #pragma global_optimizer off
 #pragma optimize_for_size on
-unsigned char *l2cu_find_rcb_by_psm(int handle)
-{
-    unsigned char *entry = l2cb + 0x650;
-    int i;
-    for (i = 0; i < 2; ++i) {
-        if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
-            return entry;
-        entry += 0x2c;
-        if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
-            return entry;
-        entry += 0x2c;
-        if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
-            return entry;
-        entry += 0x2c;
-        if (entry[0] != 0 && *(unsigned short *)(entry + 2) == (unsigned int)handle)
-            return entry;
-        entry += 0x2c;
-    }
-    return 0;
-}
+unsigned char *l2cu_find_rcb_by_psm(int handle);
 #pragma optimize_for_size reset
 #pragma global_optimizer reset
-void l2cu_process_peer_cfg_rsp(unsigned int *dst, unsigned int *src)
-{
-    unsigned int a, b;
-    if (((unsigned char *)src)[6] == 0) return;
-    a = src[2];
-    b = src[3];
-    dst[22] = a;
-    dst[23] = b;
-    a = src[4];
-    b = src[5];
-    dst[24] = a;
-    dst[25] = b;
-    a = src[6];
-    b = src[7];
-    dst[26] = a;
-    dst[27] = b;
-}
+void l2cu_process_peer_cfg_rsp(unsigned int *dst, unsigned int *src);
 
-void l2cu_process_our_cfg_rsp(unsigned int *dst, unsigned int *src)
-{
-    unsigned int a, b;
-    if (((unsigned char *)src)[6] == 0) return;
-    a = src[2];
-    b = src[3];
-    dst[16] = a;
-    dst[17] = b;
-    a = src[4];
-    b = src[5];
-    dst[18] = a;
-    dst[19] = b;
-    a = src[6];
-    b = src[7];
-    dst[20] = a;
-    dst[21] = b;
-}
+void l2cu_process_our_cfg_rsp(unsigned int *dst, unsigned int *src);
 
-void l2cu_device_reset(void)
-{
-    int i;
-    unsigned char *p;
-    for (i = 0, p = l2cb + 8; i < 4; i++, p += 0x5c) {
-        if (p[0] && *(unsigned short *)(p + 0x28) != 0xffff)
-            l2c_link_hci_disc_comp(*(unsigned short *)(p + 0x28), 0xff);
-    }
-}
+void l2cu_device_reset(void);
 
 extern unsigned char* BTM_ReadLocalFeatures(void);
 extern unsigned char* BTM_InqDbRead(unsigned char*);
@@ -5299,260 +2849,38 @@ extern void LogMsg_0(int, const char*);
 extern void btu_start_timer(void*, short, int);
 extern void l2cu_release_lcb(void*);
 extern char lbl_804CD250[];
-void l2cu_create_conn_after_switch(void *self)
-{
-    unsigned char *p = self;
-    unsigned char *o;
-    int a, b, c;
-    unsigned char n;
+void l2cu_create_conn_after_switch(void *self);
 
-    n = *BTM_ReadLocalFeatures();
-    *(int *)(p + 4) = 3;
-    o = BTM_InqDbRead(p + 0x2a);
-    if (o) {
-        a = *(unsigned short *)o;
-        b = o[0xb];
-        c = o[0xd];
-        a |= 0x8000;
-    } else {
-        b = 1;
-        c = 0;
-        a = 0;
-    }
-    if (btsnd_hcic_create_conn(p + 0x2a, 0x18, b, c, a, (n >> 5) & 1) == 0) {
-        if (l2cb[0] >= 1)
-            LogMsg_0(0x80000, lbl_804CD250);
-        l2cu_release_lcb(p);
-        return;
-    }
-    btu_start_timer(p + 0x10, 2, 0x3c);
-}
+int l2cu_find_lcb_by_state(int id);
 
-int l2cu_find_lcb_by_state(int id)
-{
-    unsigned char *p = l2cb + 8;
-    int i;
-    for (i = 0; i < 4; i++, p += 0x5c) {
-        if (p[0] && *(int *)(p + 4) == id)
-            return (int)p;
-    }
-    return 0;
-}
+void RFCOMM_Init(void);
 
-void RFCOMM_Init(void)
-{
-    memset(lbl_80548508, 0, 0x418);
-    lbl_80548508[0x65] = 1;
-    lbl_80548508[0x414] = 5;
-    rfcomm_l2cap_if_init();
-}
-
-void PORT_StartInd(void *self)
-{
-    unsigned char *entry;
-    int remaining;
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD2E8);
-    entry = lbl_80548508 + 0x68;
-    for (remaining = 5; remaining > 0; --remaining, entry += 0xa4) {
-        void *owner = *(void **)(entry + 0x6c);
-        if (owner == 0 || owner == self) {
-            RFCOMM_StartRsp(self, 0);
-            return;
-        }
-    }
-    RFCOMM_StartRsp(self, 1);
-}
+void PORT_StartInd(void *self);
 
 #pragma global_optimizer off
-void PORT_ControlCnf(unsigned char *self)
-{
-    unsigned char *p = port_find_mcb_dlci_port(self, 0);
-    unsigned int state = 0;
-    unsigned char flag;
-    if (lbl_80548508[0x414] >= 4)
-        LogMsg_0(0x90003, (const char *)lbl_804CD468);
-    if (p) {
-        flag = p[0x64];
-        if ((flag & 2) == 0) {
-            flag |= 2;
-            p[0x64] = flag;
-            if (flag & 4)
-                state = *(unsigned int *)(p + 0x88) & 0x200;
-        }
-        if (flag & 4)
-            state |= port_rfc_send_tx_data(p);
-        if (state && *(void (**)(unsigned int, unsigned char))(p + 0x8c))
-            (*(void (**)(unsigned int, unsigned char))(p + 0x8c))(state, p[0]);
-    }
-}
+void PORT_ControlCnf(unsigned char *self);
 
-void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3)
-{
-    unsigned char *p = port_find_mcb_dlci_port(self, 0);
-    unsigned int state = 0;
-    void (*cb)(unsigned int, unsigned char);
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD468);
-    if (p) {
-        p[0xf] |= param_3;
-        if (param_3 & 2)
-            state |= 0x2000;
-        if (param_3 & 1)
-            state |= 0x40;
-        if (param_3 & 0xfc)
-            state |= 0x80;
-        cb = *(void (**)(unsigned int, unsigned char))(p + 0x8c);
-        if (cb) {
-            state &= *(unsigned int *)(p + 0x88);
-            if (state)
-                cb(state, p[0]);
-        }
-    }
-}
+void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3);
 
 #pragma global_optimizer reset
-void PORT_DlcReleaseInd(unsigned char *self, unsigned int index)
-{
-    unsigned char *entry = port_find_mcb_dlci_port(self, index);
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD48C);
-    if (entry)
-        port_rfc_closed(entry, 0x13);
-}
+void PORT_DlcReleaseInd(unsigned char *self, unsigned int index);
 
-void PORT_CloseInd(unsigned int id)
-{
-    unsigned char *entry;
-    int i;
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD4A0);
-    entry = lbl_80548508 + 0x68;
-    i = 0;
-    do {
-        if (*(unsigned int *)(entry + 0x6c) == id)
-            port_rfc_closed(entry, 0x10);
-        ++i;
-        entry += 0xa4;
-    } while (i < 5);
-    rfc_release_multiplexer_channel((void *)id);
-}
+void PORT_CloseInd(unsigned int id);
 
-void Port_TimeOutCloseMux(unsigned int id)
-{
-    extern unsigned char lbl_80548508[];
-    extern char lbl_804CD4B0[];
-    extern void port_rfc_closed(void *, int);
-    unsigned char *p;
-    int i;
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, void *))LogMsg_0)(0x90003, lbl_804CD4B0);
-    p = lbl_80548508 + 0x68;
-    i = 0;
-    do {
-        if (*(unsigned int *)(p + 0x6c) == id)
-            port_rfc_closed(p, 0x12);
-        i++;
-        p += 0xa4;
-    } while (i < 5);
-}
+void Port_TimeOutCloseMux(unsigned int id);
 
 extern const char lbl_804CD6A8[];
 extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self)
-{
-    int *p;
-    while (GKI_dequeue((int *)(self + 0x30)))
-        GKI_freebuf((int *)(self + 0x30));
-    *(int *)(self + 0x40) = 0;
-    while (GKI_dequeue((int *)(self + 0x18)))
-        GKI_freebuf((int *)(self + 0x18));
-    *(int *)(self + 0x28) = 0;
-    self[2] = 0;
-    if (!self[0x68]) {
-        if (lbl_80548508[0x414] >= 5)
-            ((void (*)(int, const char *))LogMsg_0)(0x90004, lbl_804CD6A8);
-        p = (int *)*(int *)(self + 0x6c);
-        if (p) {
-            *(unsigned char *)((unsigned char *)p + self[0xd] + 0x24) = 0;
-            rfc_check_mcb_active((unsigned char *)*(int *)(self + 0x6c));
-        }
-        rfc_port_timer_stop(self);
-        memset(self, 0, 0xa4);
-    }
-}
+void port_release_port(unsigned char *self);
 
 #pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index)
-{
-    extern unsigned char lbl_80548508[];
-    unsigned char slot;
-    if (!p)
-        return 0;
-    if (index > 0x3d)
-        return 0;
-    slot = (p + index)[0x24];
-    if (!slot)
-        return 0;
-    return lbl_80548508 + (slot - 1) * 0xa4 + 0x68;
-}
+unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
 #pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id)
-{
-    extern unsigned char lbl_80548508[];
-    unsigned int odd = id & 1;
-    int previous = id - 1;
-    unsigned short i;
-    for (i = 0; i < 5; i++) {
-        unsigned char *p = lbl_80548508 + i * 0xa4 + 0x68;
-        if (p[1] && *(unsigned int *)(p + 0x6c) == 0) {
-            unsigned char slot = p[0xd];
-            if (slot == id)
-                return p;
-            if (odd && (int)slot == previous) {
-                p[0xd] = slot + 1;
-                return p;
-            }
-        }
-    }
-    return 0;
-}
+unsigned char *port_find_dlci_port(unsigned int id);
 #pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry)
-{
-    unsigned char *other;
-    unsigned int state = 0;
-    if (entry[0x24] != 0 || (other = *(unsigned char **)(entry + 0x6c)) == 0 ||
-        other[0x71] == 0 || *(unsigned int *)(entry + 0x28) > 8000 ||
-        *(unsigned short *)(entry + 0x20) > 0x10)
-        state = 1;
-    if (entry[0x25] == state)
-        return 0;
-    entry[0x25] = state;
-    if (state != 0)
-        return 0x10000;
-    return 0x30000;
-}
+int port_flow_control_user(unsigned char *entry);
 
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value)
-{
-    unsigned int changed = value ^ old;
-    unsigned int flags = 0;
-    if (changed & 1) {
-        flags |= 0x10;
-        if (value & 1) flags |= 0x800;
-    }
-    if (changed & 2) {
-        flags |= 8;
-        if (value & 2) flags |= 0x400;
-    }
-    if (changed & 4) flags |= 0x100;
-    if (changed & 8) {
-        flags |= 0x20;
-        if (value & 8) flags |= 0x1000;
-    }
-    return *(unsigned int *)(entry + 0x88) & flags;
-}
+unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
 extern void L2CA_Register(int);
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
@@ -5564,36 +2892,9 @@ extern void RFCOMM_QoSViolationInd(void);
 extern void RFCOMM_BufDataInd(void);
 extern void RFCOMM_CongestionStatusInd(void);
 #pragma global_optimizer off
-void rfcomm_l2cap_if_init(void)
-{
-    void (**callbacks)(void) = (void (**)(void))(lbl_80548508 + 0x14);
-    callbacks[0] = (void (*)(void))RFCOMM_ConnectInd;
-    callbacks[1] = RFCOMM_ConnectCnf;
-    callbacks[2] = 0;
-    callbacks[3] = RFCOMM_ConfigInd;
-    callbacks[4] = RFCOMM_ConfigCnf;
-    callbacks[5] = RFCOMM_DisconnectInd;
-    callbacks[6] = 0;
-    callbacks[7] = RFCOMM_QoSViolationInd;
-    callbacks[8] = RFCOMM_BufDataInd;
-    callbacks[9] = RFCOMM_CongestionStatusInd;
-    L2CA_Register(3);
-}
+void rfcomm_l2cap_if_init(void);
 
-void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d)
-{
-    unsigned char local;
-    int r;
-    local = d;
-    r = rfc_alloc_multiplexer_channel(a, 0);
-    ((unsigned int*)(lbl_80548508 + 0x3c))[b - 0x40] = r;
-    if (r == 0) {
-        L2CA_ConnectRsp(a, local, b, 4, 0);
-    } else {
-        *(short*)(r + 0x68) = b;
-        rfc_mx_sm_execute((void*)r, 0xa, (unsigned short*)&local);
-    }
-}
+void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d);
 
 #pragma global_optimizer reset
 extern unsigned char hcisu_h2_cb[];
@@ -5602,29 +2903,13 @@ void UUSB_Open(void *, void (*)(void));
 void UUSB_Close(void);
 void UUSB_Unregister(void);
 void hcisu_h2_send_msg_now(void *, int);
-void RFCOMM_QoSViolationInd(void)
-{
-}
+void RFCOMM_QoSViolationInd(void);
 
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
-void rfc_save_lcid_mcb(unsigned int v, int i)
-{
-    ((unsigned int*)(lbl_80548508 + 0x3c))[i - 0x40] = v;
-}
+void rfc_save_lcid_mcb(unsigned int v, int i);
 
-void rfc_mx_sm_execute(void* self, int event, unsigned short* data)
-{
-    switch ((unsigned int)*(unsigned char*)((char*)self + 0x6c)) {
-    case 0: rfc_mx_sm_state_idle(self, event, data); return;
-    case 1: rfc_mx_sm_state_wait_conn_cnf(self, event, data); return;
-    case 2: rfc_mx_sm_state_configure(self, event, data); return;
-    case 3: rfc_mx_sm_sabme_wait_ua(self, event, data); return;
-    case 4: rfc_mx_sm_state_wait_sabme(self, event, data); return;
-    case 5: rfc_mx_sm_state_connected(self, event, data); return;
-    case 6: rfc_mx_sm_state_disc_wait_ua(self, event, data); return;
-    }
-}
+void rfc_mx_sm_execute(void* self, int event, unsigned short* data);
 
 extern int _initialized;
 extern unsigned char _wcb[];
@@ -5646,782 +2931,133 @@ extern void rfc_port_sm_orig_wait_sec_check(void);
 extern void rfc_port_sm_term_wait_sec_check(void);
 extern void rfc_port_sm_opened(void);
 extern void rfc_port_sm_disc_wait_ua(void);
-void rfc_port_sm_execute(int self, int event, int data)
-{
-    int e = event;
-    if (self == 0) {
-        if (lbl_80548508[0x414] >= 2) {
-            ((void (*)(int, void*, int))LogMsg_1)(0x90001, lbl_804CDAE8, e);
-        }
-        return;
-    }
-    switch (*(unsigned char*)(self + 0x68)) {
-    case 0: rfc_port_sm_state_closed(); break;
-    case 1: rfc_port_sm_sabme_wait_ua(); break;
-    case 2: rfc_port_sm_orig_wait_sec_check(); break;
-    case 3: rfc_port_sm_term_wait_sec_check(); break;
-    case 4: rfc_port_sm_opened(); break;
-    case 5: rfc_port_sm_disc_wait_ua(); break;
-    }
-}
+void rfc_port_sm_execute(int self, int event, int data);
 #pragma global_optimizer reset
-void rfc_process_rls(unsigned char *p, int status, unsigned char *event)
-{
-    unsigned char *entry;
-    unsigned char flags;
-    if (status) {
-        PORT_LineStatusInd(p, event[0], event[9]);
-        rfc_send_rls(p, event[0], 0, event[9]);
-    } else {
-        entry = port_find_mcb_dlci_port(p, event[0]);
-        if (entry) {
-            flags = entry[0x69];
-            if (!(flags & 0x10)) {
-                goto done;
-            } else {
-                entry[0x69] = flags & ~0x10;
-                rfc_port_timer_stop(entry);
-            }
-        }
-    }
-done:
-    return;
-}
+void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
 #pragma global_optimizer reset
-void rfc_process_nsc(void) { }
+void rfc_process_nsc(void);
 
-void rfc_process_test_rsp(int a, void* b)
-{
-    GKI_freebuf(b);
-}
+void rfc_process_test_rsp(int a, void* b);
 
-void rfc_process_fcon(unsigned char *p, int status)
-{
-    if (status) {
-        lbl_80548508[0x64] = 0;
-        rfc_send_fcon(p, 0);
-        if (p[0x73] == 0)
-            PORT_FlowInd(p, 0, 1);
-    }
-}
+void rfc_process_fcon(unsigned char *p, int status);
 
-void rfc_process_fcoff(unsigned char *p, int status)
-{
-    if (status) {
-        lbl_80548508[0x64] = 1;
-        if (p[0x73] == 0)
-            PORT_FlowInd(p, 0, 0);
-        rfc_send_fcoff(p, 0);
-    }
-}
+void rfc_process_fcoff(unsigned char *p, int status);
 
-void rfc_process_l2cap_congestion(unsigned char *p, int mode)
-{
-    p[0x73] = mode;
-    if (mode == 0)
-        rfc_check_send_cmd(p, 0);
-    if (lbl_80548508[0x64] == 0) {
-        if (mode == 0)
-            PORT_FlowInd(p, 0, 1);
-        else
-            PORT_FlowInd(p, 0, 0);
-    }
-}
+void rfc_process_l2cap_congestion(unsigned char *p, int mode);
 
-void rfc_set_port_state(unsigned char *out, unsigned char *in)
-{
-    unsigned short *flags = (unsigned short *)(in + 0x12);
-    if (*flags & 0x1)
-        out[0] = in[10];
-    if (*flags & 0x2)
-        out[1] = in[11];
-    if (*flags & 0x4)
-        out[2] = in[12];
-    if (*flags & 0x8)
-        out[3] = in[13];
-    if (*flags & 0x10)
-        out[4] = in[14];
-    if (*flags & 0x3f00)
-        out[5] = in[15];
-    if (*flags & 0x20)
-        out[7] = in[16];
-    if (*flags & 0x40)
-        out[8] = in[17];
-}
+void rfc_set_port_state(unsigned char *out, unsigned char *in);
 
-void RFCOMM_StartRsp(void *self, unsigned short value)
-{
-    unsigned short arg = value;
-    rfc_mx_sm_execute(self, 7, &arg);
-}
+void RFCOMM_StartRsp(void *self, unsigned short value);
 
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index)
-{
-    unsigned char *entry = port_find_mcb_dlci_port(p, index);
-    if (p[0x6c] != 5)
-        PORT_DlcEstablishCnf(p, index, 0, 1);
-    else
-        rfc_port_sm_execute((int)entry, 9, 0);
-}
+void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
 
-void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status)
-{
-    unsigned short result = status;
-    unsigned char *p = port_find_mcb_dlci_port(self, index);
-    if (self[0x6c] != 5 && result == 0)
-        PORT_DlcReleaseInd(self, index);
-    else
-        rfc_port_sm_execute((int)p, 0xb, (int)&result);
-}
+void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
 
 extern void rfc_send_pn(char *, int, int, int, int, int);
-void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e)
-{
-    if ((unsigned char)self[0x6c] == 5)
-        rfc_send_pn(self, a, 0, b, c, e);
-}
+void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e);
 
-void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode)
-{
-    unsigned char *p = port_find_mcb_dlci_port(self, index);
-    if (self[0x6c] != 5) {
-        PORT_PortNegCnf(self, index, 0, 1);
-    } else {
-        if (mode == 0)
-            p[0x69] |= 2;
-        else
-            p[0x69] |= 4;
-        rfc_send_rpn(self, index, 1, mode, 0x3f7f);
-        rfc_port_timer_start(p, 0x3c);
-    }
-}
+void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode);
 
-void RFCOMM_PortNegRsp(char *self, int a, int b, int c)
-{
-    if ((unsigned char)self[0x6c] == 5)
-        rfc_send_rpn(self, a, 0, b, c);
-}
+void RFCOMM_PortNegRsp(char *self, int a, int b, int c);
 
-void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode)
-{
-    unsigned char *p = port_find_mcb_dlci_port(self, index);
-    if (!(p[2] == 2 && p[0x68] == 4))
-        return;
-    p[0x64] |= 1;
-    p[0x69] |= 8;
-    rfc_send_msc(self, index, 1, mode);
-    rfc_port_timer_start(p, 0x3c);
-}
+void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode);
 
 #pragma global_optimizer off
-void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled)
-{
-    unsigned char *entry = port_find_mcb_dlci_port(p, index);
-    if (!(entry[2] == 2 && entry[0x68] == 4))
-        return;
-    entry[0x5e] = enabled == 0;
-    entry[0x69] |= 8;
-    rfc_send_msc(p, index, 1, entry + 0x5a);
-    rfc_port_timer_start(entry, 0x3c);
-}
+void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled);
 #pragma global_optimizer reset
-void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg)
-{
-    unsigned char *entry = port_find_mcb_dlci_port(p, index);
-    if (!(entry[2] == 2 && entry[0x68] == 4))
-        return;
-    entry[0x69] |= 0x10;
-    rfc_send_rls(p, index, 1, arg);
-    rfc_port_timer_start(entry, 0x3c);
-}
+void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg);
 
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
-void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index)
-{
-    rfc_port_sm_execute((int)port_find_mcb_dlci_port(p, index), 12, 0);
-}
+void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index);
 
-void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event)
-{
-    rfc_port_sm_execute((int)port_find_mcb_dlci_port(p, index), 0xe, event);
-}
+void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event);
 
 #pragma optimize_for_size on
-void rfc_send_sabme(unsigned char *entry, unsigned char channel)
-{
-    extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-    unsigned char *p, *frame;
-    unsigned char direction = 1;
-    if (entry[0x6d] == 0)
-        direction = 0;
-    direction = (direction & 0x7f) << 1;
-    p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return;
-    *(unsigned short *)(p + 4) = 9;
-    frame = p + 0x11;
-    frame[0] = direction | 1 | (channel << 2);
-    frame[1] = 0x3f;
-    frame[2] = 1;
-    frame[3] = rfc_calc_fcs(3, frame);
-    *(unsigned short *)(p + 2) = 4;
-    rfc_check_send_cmd(entry, (int)p);
-}
+void rfc_send_sabme(unsigned char *entry, unsigned char channel);
 
 #pragma global_optimizer off
-void rfc_send_ua(unsigned char *self, unsigned char channel)
-{
-  unsigned int new_var;
-  extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-  unsigned char *payload;
-  unsigned char *packet;
-  unsigned int header;
-  int flag = 1;
-  if (self[0x6d] != 0)
-  {
-    flag = 0;
-  }
-  header = (flag & 0x7f) << 1;
-  packet = GKI_getpoolbuf(2);
-  if (packet != 0)
-  {
-    payload = packet + 0x11;
-    *((unsigned short *) (packet + 4)) = 9;
-    payload[0] = (header | 1) | (((unsigned int) channel) << 2);
-    payload[1] = 0x73;
-    payload[2] = 1;
-    payload[new_var = 3] = rfc_calc_fcs(3, payload);
-    *((unsigned short *) (packet + 2)) = 4;
-    rfc_check_send_cmd(self, (int) packet);
-  }
-}
+void rfc_send_ua(unsigned char *self, unsigned char channel);
 
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level)
-{
-    extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-    int mode;
-    unsigned int header;
-    unsigned char *packet;
-    unsigned char *payload;
-    if (self[0x6d] == 0)
-        mode = 1;
-    else
-        mode = 0;
-    header = (mode & 0x7f) << 1;
-    packet = GKI_getpoolbuf(2);
-    if (packet != 0) {
-        *(unsigned short *)(packet + 4) = 9;
-        payload = packet + 0x11;
-        payload[0] = (header | 1) | (flag << 2);
-        payload[1] = ((-level | level) >> 31) & 0x10 | 0xf;
-        payload[2] = 1;
-        payload[3] = rfc_calc_fcs(3, payload);
-        *(unsigned short *)(packet + 2) = 4;
-        rfc_check_send_cmd(self, (int)packet);
-    }
-}
+void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
 
 #pragma global_optimizer reset
-void rfc_send_disc(unsigned char *self, unsigned char channel)
-{
-    extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-    int flag;
-    int mode = self[0x6d];
-    unsigned int header;
-    unsigned char *packet;
-    if (mode == 0)
-        flag = 0;
-    else
-        flag = 1;
-    header = (flag & 0x7f) << 1;
-    packet = GKI_getpoolbuf(2);
-    if (packet != 0) {
-        unsigned char *payload = packet + 0x11;
-        unsigned int control = (header | 1) | ((unsigned int)channel << 2);
-        *(unsigned short *)(packet + 4) = 9;
-        payload[0] = control;
-        payload[1] = 0x53;
-        payload[2] = 1;
-        payload[3] = rfc_calc_fcs(3, payload);
-        *(unsigned short *)(packet + 2) = 4;
-        rfc_check_send_cmd(self, (int)packet);
-    }
-}
+void rfc_send_disc(unsigned char *self, unsigned char channel);
 
-void rfc_send_pn(char *self, int a, int flag, int b, int c, int d)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    unsigned char *frame;
-    unsigned char *p;
-    unsigned char low;
-    unsigned char high;
-    if (packet != 0) {
-        *(unsigned short *)(packet + 4) = 0xc;
-        frame = packet + 0x18;
-        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x81;
-        packet[0x15] = 0x11;
-        packet[0x16] = a;
-        packet[0x17] = c;
-        if (flag != 0)
-            frame[0] = 0;
-        else
-            frame[0] = lbl_80548508[0xb];
-        p = frame + 1;
-        low = b;
-        high = b >> 8;
-        p[0] = 0;
-        p[1] = low;
-        p[2] = high;
-        p[3] = 0;
-        p[4] = d;
-        *(unsigned short *)(packet + 2) = 0xa;
-        rfc_send_buf_uih((unsigned char *)self, 0, packet);
-    }
-}
+void rfc_send_pn(char *self, int a, int flag, int b, int c, int d);
 
 #pragma optimize_for_size reset
-void rfc_send_fcon(unsigned char *self, int flag)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    if (packet != 0) {
-        *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((int)(-(unsigned int)flag | (unsigned int)flag) >> 31) & 2) | 0xa1;
-        packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = 2;
-        rfc_send_buf_uih(self, 0, packet);
-    }
-}
+void rfc_send_fcon(unsigned char *self, int flag);
 
-void rfc_send_fcoff(unsigned char *p, int flag)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    if (packet) {
-        unsigned short len = 2;
-        *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x61;
-        packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = len;
-        rfc_send_buf_uih(p, 0, packet);
-    }
-}
+void rfc_send_fcoff(unsigned char *p, int flag);
 
-void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    if (packet) {
-        unsigned int field = ((unsigned char)size << 2) | 3;
-        *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x51;
-        packet[0x15] = 5;
-        packet[0x16] = field;
-        packet[0x17] = config | 1;
-        *(unsigned short *)(packet + 2) = 4;
-        rfc_send_buf_uih(p, 0, packet);
-    }
-}
+void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config);
 
-void rfc_send_test(unsigned char *p, int flag, unsigned char *packet)
-{
-    unsigned short *len = (unsigned short *)(packet + 2);
-    unsigned short *offset = (unsigned short *)(packet + 4);
-    unsigned char *header;
-    unsigned int command;
-    if (*offset < 0x10) {
-        unsigned char *src = *len + (packet + *offset) + 7;
-        unsigned short i;
-        unsigned char *dst = packet + *len + 0x17;
-        for (i = 0; i < *len;) {
-            unsigned char byte = *src;
-            ++i;
-            --src;
-            *dst = byte;
-            --dst;
-        }
-        *offset = 0x10;
-    }
-    command = (((-flag | flag) >> 31) & 2) | 0x21;
-    *offset -= 2;
-    header = packet + *offset;
-    header[8] = command;
-    header[9] = (*len << 1) | 1;
-    *len += 2;
-    rfc_send_buf_uih(p, 0, packet);
-}
+void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
 
 extern const unsigned char rfc_crctable[];
-unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p)
-{
-    unsigned char check = 0xff;
-    while (count--)
-        check = rfc_crctable[check ^ *p++];
-    return 0xff - check;
-}
+unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p);
 
-unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value)
-{
-    unsigned char check = 0xff;
-    while (count--)
-        check = rfc_crctable[check ^ *p++];
-    return __cntlzw(rfc_crctable[check ^ value] - 0xcf) >> 5;
-}
+unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value);
 
-void rfc_release_multiplexer_channel(void *self)
-{
-    unsigned char *p = self;
-    void *item;
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, char *))LogMsg_0)(0x90003, lbl_804CDEE8);
-    btu_stop_timer((int)p);
-    while ((item = GKI_dequeue((int *)(p + 0x18))) != 0)
-        GKI_freebuf(item);
-    memset(p, 0, 0x78);
-    p[0x6c] = 0;
-}
+void rfc_release_multiplexer_channel(void *self);
 
-void rfc_timer_start(void *self, int arg)
-{
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, char *, int))LogMsg_1)(0x90003, lbl_804CDEF8, arg);
-    *(void **)((unsigned char *)self + 0x10) = self;
-    btu_start_timer(self, 0xb, arg);
-}
+void rfc_timer_start(void *self, int arg);
 
-void rfc_timer_stop(int self)
-{
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, char *))LogMsg_0)(0x90003, lbl_804CDEE8);
-    btu_stop_timer(self);
-}
+void rfc_timer_stop(int self);
 
-void rfc_port_timer_start(unsigned char *entry, int ticks)
-{
-    extern const char lbl_804CDF18[];
-    unsigned char *timer = entry + 0x70;
-    if (lbl_80548508[0x414] >= 4)
-        ((void (*)(int, const char *, int))LogMsg_1)(0x90003, lbl_804CDF18, ticks);
-    *(unsigned char **)(timer + 0x10) = entry;
-    btu_start_timer(timer, 0xc, ticks);
-}
+void rfc_port_timer_start(unsigned char *entry, int ticks);
 
 extern const char lbl_804CDF18[];
 extern const char lbl_804CDF3C[];
-void rfc_port_timer_stop(unsigned char *entry)
-{
-    if (lbl_80548508[0x414] >= 4)
-        LogMsg_0(0x90003, lbl_804CDF3C);
-    btu_stop_timer((int)(entry + 0x70));
-}
+void rfc_port_timer_stop(unsigned char *entry);
 
-void rfc_check_mcb_active(unsigned char *self)
-{
-    unsigned short i;
-    for (i = 0; i < 0x3d; i++) {
-        if (self[(unsigned short)i + 0x24] != 0) {
-            self[0x74] = 0;
-            return;
-        }
-    }
-    if (self[0x74] != 0) {
-        int v = 0;
-        self[0x74] = 0;
-        rfc_mx_sm_execute(self, 8, (unsigned short *)v);
-    } else {
-        if (lbl_80548508[0x414] >= 4)
-            ((void (*)(int, char *, int))LogMsg_1)(0x90003, lbl_804CDEF8, 2);
-        *(void **)(self + 0x10) = self;
-        btu_start_timer(self, 0xb, 2);
-    }
-}
+void rfc_check_mcb_active(unsigned char *self);
 
-void rfcomm_process_timeout(unsigned char *timer)
-{
-    int type = *(unsigned short *)(timer + 0x14);
-    if (type == 0xc)
-        goto other;
-    if (type >= 0xc)
-        return;
-    if (type < 0xb)
-        return;
-    rfc_mx_sm_execute(*(void **)(timer + 0x10), 5, 0);
-    return;
-other:
-    rfc_port_sm_execute(*(int *)(timer + 0x10), 5, 0);
-}
+void rfcomm_process_timeout(unsigned char *timer);
 
 #pragma global_optimizer off
-void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v)
-{
-    unsigned char local[8];
-    local[0] = v;
-    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
-        rfc_port_sm_execute((int)self, 0xf, (int)local);
-    }
-}
+void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v);
 #pragma global_optimizer reset
-void rfc_inc_credit(unsigned char* self, unsigned short v)
-{
-    extern unsigned char lbl_804CDF60[];
-    if (*(unsigned char*)(*(unsigned int*)(self + 0x6c) + 0x72) == 2) {
-        *(unsigned short*)(self + 0x98) = *(unsigned short*)(self + 0x98) + v;
-        if (lbl_80548508[0x414] >= 4)
-            ((void (*)(int, void*, int))LogMsg_1)(0x90003, lbl_804CDF60, *(unsigned short*)(self + 0x98));
-        if (self[0x24] == 1)
-            PORT_FlowInd(*(unsigned char**)(self + 0x6c), self[0xd], 1);
-    }
-}
+void rfc_inc_credit(unsigned char* self, unsigned short v);
 #pragma global_optimizer reset
-void rfc_dec_credit(unsigned char* self)
-{
-    unsigned short n;
-    if (*(unsigned char*)(*(unsigned int*)(self + 0x6c) + 0x72) != 2) return;
-    n = *(unsigned short*)(self + 0x98);
-    if (n != 0) {
-        *(unsigned short*)(self + 0x98) = n - 1;
-    }
-    if (*(unsigned short*)(self + 0x98) != 0) return;
-    self[0x24] = 1;
-}
+void rfc_dec_credit(unsigned char* self);
 
-void rfc_check_send_cmd(unsigned char *self, int packet)
-{
-    void *item;
-    if (packet != 0)
-        GKI_enqueue(self + 0x18, (void *)packet);
-    while (*(unsigned char *)(self + 0x73) == 0) {
-        item = GKI_dequeue((int *)(self + 0x18));
-        if (item == 0)
-            break;
-        L2CA_DataWrite(*(unsigned short *)(self + 0x68), item);
-    }
-}
+void rfc_check_send_cmd(unsigned char *self, int packet);
 
-int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int))
-{
-    unsigned char *v = (unsigned char *)sdp_conn_originate(a, b, (int)c);
-    if (v == 0)
-        return 0;
-    v[0x474] = 0;
-    *(int *)(v + 0x410) = b;
-    *(int *)(v + 0x414) = (int)c;
-    return 1;
-}
+int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int));
 
-int SDP_ServiceSearchAttributeRequest(int a, int b, int c)
-{
-    unsigned char *v = (unsigned char *)sdp_conn_originate(a, b, c);
-    if (v == 0)
-        return 0;
-    v[0x474] = 0;
-    *(int *)(v + 0x410) = b;
-    *(int *)(v + 0x414) = c;
-    v[0x475] = 1;
-    return 1;
-}
+int SDP_ServiceSearchAttributeRequest(int a, int b, int c);
 
-char *SDP_FindAttributeInRec(char *p, unsigned int id)
-{
-    char *node = *(char **)p;
-    while (node) {
-        if (*(unsigned short *)(node + 4) == id)
-            return node;
-        node = *(char **)node;
-    }
-    return 0;
-}
+char *SDP_FindAttributeInRec(char *p, unsigned int id);
 
 #pragma optimize_for_size on
-void *SDP_FindServiceInDb(void *self, unsigned id, void *after)
-{
-    void *group;
-    void *entry;
-    int type;
-    void *child;
-    if (after == 0)
-        group = ((void **)self)[2];
-    else
-        group = ((void **)after)[1];
-    while (group != 0) {
-        for (entry = *(void **)group; entry; entry = *(void **)entry) {
-            if (((unsigned short *)entry)[2] == 1 &&
-                ((int)((unsigned short *)entry)[3] >> 12) == 6) {
-                for (child = ((void **)entry)[2]; child; child = *(void **)child) {
-                    type = ((unsigned short *)child)[3];
-                    if ((type >> 12) == 3 && (type & 4095) == 2 &&
-                        ((unsigned short *)child)[4] == id)
-                        return group;
-                }
-                break;
-            }
-            if (((unsigned short *)entry)[2] == 3) {
-                type = ((unsigned short *)entry)[3];
-                if ((type >> 12) == 3 && (type & 4095) == 2 &&
-                    ((unsigned short *)entry)[4] == id)
-                    return group;
-            }
-        }
-        group = ((void **)group)[1];
-    }
-    return 0;
-}
+void *SDP_FindServiceInDb(void *self, unsigned id, void *after);
 #pragma optimize_for_size reset
 extern unsigned char sdp_cb[];
-unsigned char SDP_SetTraceLevel(unsigned int v) { if (v != 0xff) sdp_cb[0x4630] = v; return sdp_cb[0x4630]; }
+unsigned char SDP_SetTraceLevel(unsigned int v);
 
-unsigned int* sdp_db_find_record(unsigned int key)
-{
-    unsigned char* b = sdp_cb;
-    unsigned int* p = (unsigned int*)(b + 0x1224);
-    unsigned int* end = (unsigned int*)(b + 0x1224 + *(unsigned short*)(b + 0x1222) * 0x298);
-    while (p < end) {
-        if (*p == key) {
-            return p;
-        }
-        p = (unsigned int*)((char*)p + 0x298);
-    }
-    return 0;
-}
+unsigned int* sdp_db_find_record(unsigned int key);
 
-unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsigned int hi)
-{
-    unsigned short n = *(unsigned short*)(p + 8);
-    unsigned short i = 0;
-    p += 0xc;
-    while (i < n) {
-        if (*(unsigned short*)(p + 8) >= lo && *(unsigned short*)(p + 8) <= hi) {
-            return p;
-        }
-        i++;
-        p += 0xc;
-    }
-    return 0;
-}
+unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsigned int hi);
 
-int SDP_CreateRecord(void)
-{
-    unsigned char *b = sdp_cb;
-    unsigned char *list = b + 0x121c;
-    unsigned int id;
-    unsigned char args[4];
-    unsigned short n;
-    if (*(unsigned short *)(list + 6) < 0x14) {
-        memset(list + 8 + *(unsigned short *)(list + 6) * 0x298, 0, 0x298);
-        n = *(unsigned short *)(list + 6);
-        if (n != 0)
-            id = *(unsigned int *)(list + 8 + (n - 1) * 0x298) + 1;
-        else
-            id = 0x10000;
-        args[0] = id >> 24;
-        *(unsigned int *)(list + 8 + n * 0x298 + n * 0) = id;
-        args[1] = id >> 16;
-        n = *(unsigned short *)(list + 6) + 1;
-        *(unsigned short *)(list + 6) = n;
-        args[2] = id >> 8;
-        args[3] = id;
-        SDP_AddAttribute(0, 1, 4, 4, args);
-        n = *(unsigned short *)(list + 6);
-        return *(unsigned int *)(list + 8 + (n - 1) * 0x298);
-    }
-    return 0;
-}
+int SDP_CreateRecord(void);
 
 extern const char lbl_804CE004[];
 int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src)
-{
-    unsigned char buf[0x50];
-    unsigned char *p = buf;
-    unsigned int i;
-    for (i = 0; i < (unsigned int)count; i++) {
-        *p++ = 0x19;
-        *p++ = src[i] >> 8;
-        *p++ = src[i];
-        if (p - buf > 0x4d) {
-            if (sdp_cb[0x4630] >= 2)
-                ((void (*)(int, const char *, int, int))LogMsg_2)(0xa0001, lbl_804CE004, (unsigned short)i, count);
-            break;
-        }
-    }
-    SDP_AddAttribute(a0, a1, 6, p - buf, buf);
-}
+void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src);
 
 #pragma global_optimizer off
-void sdp_disc_connected(unsigned char *p)
-{
-    extern void process_service_search_attr_rsp(void *, int, int);
-    extern void sdp_snd_service_search_req(void *, int, int);
-    int status = 0;
-    if (p[0x475]) {
-        p[0x474] = 3;
-        process_service_search_attr_rsp(p, status, 0);
-    } else {
-        *(unsigned short *)(p + 0x46c) = 0;
-        sdp_snd_service_search_req(p, status, 0);
-    }
-}
+void sdp_disc_connected(unsigned char *p);
 
-void* add_record(unsigned char* self, void* data)
-{
-    unsigned char* p;
-    unsigned char* node;
-    unsigned char* next;
-    if (*(unsigned int*)(self + 4) < 0x14) {
-        return 0;
-    }
-    p = *(unsigned char**)(self + 0x68);
-    *(unsigned int*)(self + 4) -= 0x14;
-    *(unsigned char**)(self + 0x68) = p + 0x14;
-    *(int*)(p + 0) = 0;
-    *(int*)(p + 4) = 0;
-    memcpy(p + 0xc, data, 6);
-    node = *(unsigned char**)(self + 8);
-    if (node == 0) {
-        *(unsigned char**)(self + 8) = p;
-    } else {
-        while ((next = *(unsigned char**)(node + 4)) != 0) {
-            node = next;
-        }
-        *(unsigned char**)(node + 4) = p;
-    }
-    return p;
-}
+void* add_record(unsigned char* self, void* data);
 
 extern char *sdpu_allocate_ccb();
 extern int L2CA_ConfigReq(void *, unsigned char *);
 extern char lbl_804CE238[];
-void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4)
-{
-    unsigned char *p = (unsigned char *)sdpu_allocate_ccb();
-    if (p != 0) {
-        p[0] = 2;
-        memcpy(p + 2, src, 6);
-        *(unsigned short *)(p + 0x22) = id;
-        L2CA_ConnectRsp((int)src, (int)a4, id, 0, 0);
-        L2CA_ConfigReq((void *)id, sdp_cb);
-        if (sdp_cb[0x4630] >= 4)
-            ((void (*)(int, char *, int))LogMsg_1)(0xa0003, lbl_804CE238, *(unsigned short *)(p + 0x22));
-    }
-    __end_80412DB8: ;
-}
+void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4);
 
-void sdp_data_ind(int id, int arg)
-{
-    unsigned char *self = (unsigned char *)sdpu_find_ccb_by_cid(id);
-    if (self != 0) {
-        if (self[0] == 3) {
-            if (self[1] & 1)
-                ((void (*)(int))sdp_disc_server_rsp)(arg);
-            else
-                ((void (*)(int))sdp_server_handle_client_req)(arg);
-        } else if (sdp_cb[0x4630] >= 2) {
-            ((void (*)(int, char *, int))LogMsg_2)(0xa0001, lbl_804CE3E8, id);
-        }
-    } else {
-        if (sdp_cb[0x4630] >= 2)
-            ((void (*)(int, char *, int))LogMsg_1)(0xa0001, lbl_804CE420, id);
-    }
-    ((void (*)(int))GKI_freebuf)(arg);
-}
+void sdp_data_ind(int id, int arg);
 
 extern char lbl_804CE37C[];
 extern char lbl_804CE3E8[];
@@ -6433,50 +3069,11 @@ extern char lbl_804CE4C8[];
 extern char lbl_804CE4F0[];
 extern void sdpu_release_ccb(unsigned char *);
 extern char *sdpu_find_ccb_by_cid(unsigned int);
-void sdp_disconnect(unsigned char *self, unsigned short status)
-{
-    void (*callback)(unsigned short);
-    if (sdp_cb[0x4630] >= 4)
-        ((void (*)(int, char *, int))LogMsg_1)(0xa0003, lbl_804CE37C, *(unsigned short *)(self + 0x22));
-    if (self[0] != 1) {
-        L2CA_DisconnectReq((void *)(unsigned int)*(unsigned short *)(self + 0x22));
-        *(unsigned short *)(self + 0x472) = status;
-    } else {
-        callback = *(void (**)(unsigned short))(self + 0x414);
-        if (callback)
-            callback(status);
-        sdpu_release_ccb(self);
-    }
-}
+void sdp_disconnect(unsigned char *self, unsigned short status);
 
-void sdp_disconnect_cfm(int id)
-{
-    unsigned char *self = (unsigned char *)sdpu_find_ccb_by_cid(id);
-    void (*callback)(unsigned short);
-    if (self == 0) {
-        if (sdp_cb[0x4630] >= 2)
-            ((void (*)(int, char *, int))LogMsg_1)(0xa0001, lbl_804CE498, id);
-    } else {
-        if (sdp_cb[0x4630] >= 4)
-            ((void (*)(int, char *, int))LogMsg_1)(0xa0003, lbl_804CE4C8, id);
-        callback = *(void (**)(unsigned short))(self + 0x414);
-        if (callback)
-            callback(*(unsigned short *)(self + 0x472));
-        sdpu_release_ccb(self);
-    }
-}
+void sdp_disconnect_cfm(int id);
 
-void sdp_conn_timeout(unsigned char *self)
-{
-    void (*callback)(unsigned short);
-    if (sdp_cb[0x4630] >= 4)
-        ((void (*)(int, char *, int, int))LogMsg_2)(0xa0003, lbl_804CE4F0, self[0], *(unsigned short *)(self + 0x22));
-    L2CA_DisconnectReq((void *)(unsigned int)*(unsigned short *)(self + 0x22));
-    callback = *(void (**)(unsigned short))(self + 0x414);
-    if (callback)
-        callback(0x10000 - 15);
-    sdpu_release_ccb(self);
-}
+void sdp_conn_timeout(unsigned char *self);
 
 char *sdpu_find_ccb_by_cid(unsigned int id);
 

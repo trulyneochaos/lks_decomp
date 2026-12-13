@@ -18,7 +18,7 @@ extern const char lbl_804CB720[];
 extern const char lbl_804CB738[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
@@ -678,9 +678,9 @@ void *TRKGetBuffer(int bufferId);
 
 int TRKInitializeMessageBuffers(void);
 
-int fn_803D8AE0(void);
+int TRKTerminateSerialHandler(void);
 
-extern unsigned char lbl_8050F190[];
+extern unsigned char gTRKFramingState[];
 extern char lbl_8050F190c[];
 extern void TRKConstructEvent(TRKEvent *event, int type);
 extern int TRKPostEvent(const TRKEvent *event);
@@ -809,8 +809,8 @@ int TRKTargetReadInstruction(void);
 
 int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
 
-extern unsigned char fn_803DCF2C(void);
-extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
+extern unsigned char GetUseSerialIO(void);
+extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
 extern int GetTRKConnected(void);
 int __read_console(int *ctx, int offset, int *out);
 
@@ -849,7 +849,7 @@ void TRKEXICallBack(int chan, OSContext* context);
 int TRKTargetContinue(void);
 
 #pragma opt_propagation off
-unsigned char fn_803DCF2C(void);
+unsigned char GetUseSerialIO(void);
 #pragma opt_propagation reset
 void fn_803DCF3C(unsigned char value);
 
@@ -979,7 +979,7 @@ void* MEMDestroyExpHeap(void* p);
 
 void MEMFreeToExpHeap();
 
-int fn_803DECFC(int p);
+int MEMGetSizeForMBlockExpHeap(int p);
 
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
@@ -1639,487 +1639,100 @@ void __SCFlushSyncCallback(void)
     OSWakeupThread(Control_80510200);
 }
 
-unsigned char SCGetAspectRatio(void)
-{
-    unsigned char v;
-    if (SCFindU8Item(&v, 1) == 0) {
-        v = 0;
-    } else if (v != 1) {
-        v = 0;
-    }
-    return v;
-}
+unsigned char SCGetAspectRatio(void);
 
 int SCFindS8Item(void* dst, unsigned int id);
-int SCGetDisplayOffsetH(void)
-{
-    signed char v;
-    if (SCFindS8Item(&v, 5) == 0) {
-        v = 0;
-    } else if (v < -0x20) {
-        v = -0x20;
-    } else if (v > 0x20) {
-        v = 0x20;
-    }
-    return (signed char)(v & ~1);
-}
+int SCGetDisplayOffsetH(void);
 
-int SCGetIdleMode(void* p)
-{
-    return SCFindByteArrayItem(p, 2, 9);
-}
+int SCGetIdleMode(void* p);
 
 extern signed char SCGetProductArea(void);
-unsigned char SCGetLanguage(void)
-{
-    unsigned char buf[8];
-    if (SCFindU8Item(buf, 0xb) == 0) {
-        if (SCGetProductArea() == 0) {
-            buf[0] = 0;
-        } else {
-            buf[0] = 1;
-        }
-    } else if (buf[0] > 9) {
-        buf[0] = 1;
-    }
-    return buf[0];
-}
+unsigned char SCGetLanguage(void);
 
-unsigned char SCGetScreenSaverMode(void)
-{
-    unsigned char buf[8];
-    if (SCFindU8Item(buf, 0xf) == 0) {
-        buf[0] = 1;
-    } else if (buf[0] != 1) {
-        buf[0] = 0;
-    }
-    return buf[0];
-}
+unsigned char SCGetScreenSaverMode(void);
 
 #pragma global_optimizer off
-unsigned char SCGetSoundMode(void)
-{
-    unsigned char buf[8];
-    if (SCFindU8Item(buf, 0x11) == 0) {
-        buf[0] = 1;
-    } else if (buf[0] != 0 && buf[0] != 1 && buf[0] != 2) {
-        buf[0] = 1;
-    }
-    return buf[0];
-}
+unsigned char SCGetSoundMode(void);
 #pragma global_optimizer reset
-unsigned int SCGetCounterBias(void)
-{
-    unsigned int v;
-    if (SCFindU32Item(&v, 0) == 0)
-        v = 0xb49d800;
-    return v;
-}
+unsigned int SCGetCounterBias(void);
 
 extern int SCFindByteArrayItem(void *, unsigned int, unsigned int);
-int SCGetBtDeviceInfoArray(void *data)
-{
-    return SCFindByteArrayItem(data, 0x461, 0x1c);
-}
+int SCGetBtDeviceInfoArray(void *data);
 
 extern int SCReplaceByteArrayItem(void *, unsigned int, unsigned int);
-int SCSetBtDeviceInfoArray(void *data)
-{
-    return SCReplaceByteArrayItem(data, 0x461, 0x1c);
-}
+int SCSetBtDeviceInfoArray(void *data);
 
-void SCGetBtCmpDevInfoArray(void *a)
-{
-    SCFindByteArrayItem(a, 0x205, 0x1d);
-}
+void SCGetBtCmpDevInfoArray(void *a);
 
-int SCSetBtCmpDevInfoArray(void *a)
-{
-    return SCReplaceByteArrayItem(a, 0x205, 0x1d);
-}
+int SCSetBtCmpDevInfoArray(void *a);
 
-unsigned int SCGetBtDpdSensibility(void)
-{
-    unsigned int v;
-    if (SCFindU32Item(&v, 0x1e) == 0)
-        v = 2;
-    else if (v < 1)
-        v = 1;
-    else if (v > 5)
-        v = 5;
-    return v;
-}
+unsigned int SCGetBtDpdSensibility(void);
 
-unsigned char SCGetWpadMotorMode(void)
-{
-    unsigned char v;
-    if (SCFindU8Item(&v, 0x20) == 0)
-        v = 1;
-    else if (v != 1)
-        v = 0;
-    return v;
-}
+unsigned char SCGetWpadMotorMode(void);
 
-void SCSetWpadMotorMode(int p) { SCReplaceU8Item(p, 0x20); }
+void SCSetWpadMotorMode(int p);
 
-unsigned char SCGetWpadSensorBarPosition(void) {
-    unsigned char v;
-    if (SCFindU8Item(&v, 0x21) == 0) {
-        v = 0;
-    } else if (v != 1) {
-        v = 0;
-    }
-    return v;
-}
+unsigned char SCGetWpadSensorBarPosition(void);
 
-unsigned char SCGetWpadSpeakerVolume(void) {
-    unsigned char v;
-    if (SCFindU8Item(&v, 0x1f) == 0) {
-        v = 0x59;
-    } else if (v > 0x7f) {
-        v = 0x7f;
-    }
-    return v;
-}
+unsigned char SCGetWpadSpeakerVolume(void);
 
-int SCSetWpadSpeakerVolume(int a)
-{
-    return SCReplaceU8Item(0x1f, a);
-}
+int SCSetWpadSpeakerVolume(int a);
 
-signed char SCGetProductArea(void)
-{
-    signed char c;
-    signed char* p = (signed char*)ProductAreaAndStringTbl;
-    char buf[8];
-    if (__SCF1(lbl_805573C8, buf, 4) != 0) {
-        for (; (c = *p) != -1; p += 5) {
-            if (strcmp((char*)p + 1, buf) == 0) return c;
-        }
-    }
-    return -1;
-}
+signed char SCGetProductArea(void);
 
-signed char SCGetProductGameRegion(void)
-{
-    signed char c;
-    signed char* p = (signed char*)ProductGameRegionAndStringTbl;
-    char buf[8];
-    if (__SCF1(lbl_805573D0, buf, 3) != 0) {
-        for (; (c = *p) != -1; p += 4) {
-            if (strcmp((char*)p + 1, buf) == 0) return c;
-        }
-    }
-    return -1;
-}
+signed char SCGetProductGameRegion(void);
 
-void GKI_init_q(int* p)
-{
-    p[1] = 0;
-    p[0] = 0;
-    *(unsigned short*)(p + 2) = 0;
-}
+void GKI_init_q(int* p);
 
-unsigned short GKI_get_buf_size(int p)
-{
-    unsigned char* q = (unsigned char*)p - 8;
-    if (((unsigned int)q & 1) != 0)
-        return 0;
-    {
-        unsigned char i = q[4];
-        if (i < 9)
-            return *(unsigned short*)(gki_cb + 0x289E8 + i * 16);
-    }
-    return 0;
-}
+unsigned short GKI_get_buf_size(int p);
 
-int* GKI_read_mbox(unsigned int n)
-{
-    int t = GKI_get_taskid();
-    int* r = 0;
-    if ((unsigned char)t < 8) {
-        int* e;
-        int* slots;
-        if (n >= 4)
-            return 0;
-        GKI_disable();
-        slots = (int*)(gki_cb + 0x30000 - 0x7720 + ((unsigned char)t) * 16);
-        e = (int*)slots[(unsigned char)n];
-        if (e != 0) {
-            r = e + 2;
-            slots[(unsigned char)n] = *e;
-            *e = 0;
-            *(unsigned char*)((char*)e + 6) = 1;
-        }
-        GKI_enable();
-    }
-    return r;
-}
+int* GKI_read_mbox(unsigned int n);
 
-void* GKI_dequeue(int* p)
-{
-    int block;
-    GKI_disable();
-    if (p == 0 || *(unsigned short*)((char*)p + 8) == 0) {
-        GKI_enable();
-        return 0;
-    }
-    block = p[0];
-    if (*(int*)(block - 8) != 0) {
-        p[0] = *(int*)(block - 8) + 8;
-    } else {
-        p[0] = 0;
-        p[1] = 0;
-    }
-    *(unsigned short*)((char*)p + 8) = *(unsigned short*)((char*)p + 8) - 1;
-    *(int*)(block - 8) = 0;
-    *(unsigned char*)(block - 2) = 1;
-    GKI_enable();
-    return (void*)block;
-}
+void* GKI_dequeue(int* p);
 
-void* GKI_remove_from_queue(int* p, int node)
-{
-    int* prev;
-    int* cur;
-    int ret;
-    GKI_disable();
-    if ((unsigned int)node == (unsigned int)p[0]) {
-        GKI_enable();
-        ret = (int)GKI_dequeue(p);
-    } else {
-        prev = (int*)(node - 8);
-        cur = (int*)(p[0] - 8);
-        for (;;) {
-            if (*(unsigned int*)cur == (unsigned int)prev) {
-                *(int*)cur = *prev;
-                if ((unsigned int)node == (unsigned int)p[1]) {
-                    p[1] = (int)cur + 8;
-                }
-                *(unsigned short*)((char*)p + 8) = *(unsigned short*)((char*)p + 8) - 1;
-                *prev = 0;
-                *(unsigned char*)((char*)prev + 6) = 1;
-                GKI_enable();
-                ret = node;
-                break;
-            }
-            cur = (int*)*(unsigned int*)cur;
-            if (cur == 0) {
-                GKI_enable();
-                ret = 0;
-                break;
-            }
-        }
-    }
-    return (void*)ret;
-}
+void* GKI_remove_from_queue(int* p, int node);
 
-void* GKI_getfirst(void* p)
-{
-    return *(void**)((char*)p + 0x0);
-}
+void* GKI_getfirst(void* p);
 
-int* GKI_getnext(int* p)
-{
-    int* n = *(int**)((char*)p - 8);
-    if (n != 0) {
-        return (int*)((char*)n + 8);
-    }
-    return 0;
-}
+int* GKI_getnext(int* p);
 
-unsigned char GKI_queue_is_empty(int p)
-{
-    return *(unsigned short*)(p + 8) == 0;
-}
+unsigned char GKI_queue_is_empty(int p);
 
-void gki_timers_init(void)
-{
-    *(int*)(gki_cb + 0x30000 - 0x77c8) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77c4) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77c0) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77a0) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7780) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7760) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7740) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77bc) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x779c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x777c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x775c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x773c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77b8) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7798) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7778) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7758) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7738) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77b4) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7794) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7774) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7754) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7734) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77b0) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7790) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7770) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7750) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7730) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77ac) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x778c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x776c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x774c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x772c) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77a8) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7788) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7768) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7748) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7728) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x77a4) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7784) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7764) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7744) = 0;
-    *(int*)(gki_cb + 0x30000 - 0x7724) = 0;
-}
+void gki_timers_init(void);
 
-unsigned int GKI_get_tick_count(void)
-{
-    return *(unsigned int*)(gki_cb + 0x30000 - 0x77d8);
-}
+unsigned int GKI_get_tick_count(void);
 
 #pragma global_optimizer off
-void GKI_stop_timer(int type)
-{
-    int t = GKI_get_taskid();
-
-    switch (type) {
-    case 0:
-        *(int*)(((unsigned char)t) * 4 + gki_cb + 0x30000 - 0x7780) = 0;
-        *(int*)(((unsigned char)t) * 4 + gki_cb + 0x30000 - 0x77a0) = 0;
-        break;
-    case 1:
-        *(int*)(((unsigned char)t) * 4 + gki_cb + 0x30000 - 0x7740) = 0;
-        *(int*)(((unsigned char)t) * 4 + gki_cb + 0x30000 - 0x7760) = 0;
-        break;
-    }
-}
+void GKI_stop_timer(int type);
 #pragma global_optimizer reset
-void GKI_init_timer_list(unsigned int *p)
-{
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-}
+void GKI_init_timer_list(unsigned int *p);
 
-int GKI_update_timer_list(LHead* h, int n) {
-    int cnt = 0;
-    LNode* p = h->first;
-    int m;
-    while (p != 0 && p->count <= 0) {
-        p = p->next;
-        cnt++;
-    }
-    m = n;
-    while (p != 0 && m > 0) {
-        int c = p->count;
-        int r = c - m;
-        p->count = r;
-        if (r <= 0) {
-            p->count = 0;
-            cnt++;
-        }
-        m -= c;
-        p = p->next;
-    }
-    if (h->total > 0) {
-        h->total -= n;
-        if (h->total < 0) h->total = 0;
-    }
-    return cnt;
-}
+int GKI_update_timer_list(LHead* h, int n);
 
-void GKI_init(void) {
-    memset(gki_cb, 0, 0x28ae0);
-    gki_buffer_init();
-    gki_timers_init();
-    *(unsigned char*)(gki_cb + 0x28802) = 1;
-    *(int*)(gki_cb + 0x287E8) = 0;
-    *(int*)(gki_cb + 0x28848) = 0;
-    *(short*)(gki_cb + 0x2880C) = 0;
-    *(volatile unsigned char*)gki_cb = 0;
-    *(int*)(gki_cb + 4 + *(volatile unsigned char*)gki_cb * 4) = OSEnableInterrupts();
-    *(volatile unsigned char*)gki_cb = *(volatile unsigned char*)gki_cb + 1;
-}
+void GKI_init(void);
 
-void GKI_shutdown(void) {
-    int i;
-    *(int*)(gki_cb + 4 + *(volatile unsigned char*)gki_cb * 4) = OSDisableInterrupts();
-    *(volatile unsigned char*)gki_cb = *(volatile unsigned char*)gki_cb + 1;
-    *(volatile unsigned char*)(gki_cb + 0x28802) = 0;
-    i = *(volatile unsigned char*)gki_cb - 1;
-    *(volatile unsigned char*)gki_cb = i;
-    OSRestoreInterrupts(*(int*)(gki_cb + 4 + (unsigned char)i * 4));
-    while (*(volatile unsigned char*)gki_cb != 0) {
-        i = *(volatile unsigned char*)gki_cb - 1;
-        *(volatile unsigned char*)gki_cb = i;
-        OSRestoreInterrupts(*(int*)(gki_cb + 4 + (unsigned char)i * 4));
-    }
-}
+void GKI_shutdown(void);
 
-void GKI_run(void)
-{
-}
+void GKI_run(void);
 
 #pragma dont_inline on
-void GKI_sched_lock(void)
-{
-}
+void GKI_sched_lock(void);
 
-void GKI_sched_unlock(void)
-{
-}
+void GKI_sched_unlock(void);
 #pragma dont_inline reset
 
 int SCFindU32Item(void *dst, unsigned int id);
-void GKI_delay(void)
-{
-}
+void GKI_delay(void);
 
-int GKI_send_event(unsigned int a, unsigned short b)
-{
-    if (a >= 8) return 1;
-    {
-        int n, v;
-        int en = OSDisableInterrupts();
-        *(int*)(gki_cb + 4 + gki_cb[0] * 4) = en;
-        gki_cb[0]++;
-        *(unsigned short*)(gki_cb + 0x28808 + (a & 0xff) * 2) |= b;
-        n = gki_cb[0] - 1;
-        v = *(int*)(gki_cb + 4 + ((n * 4) & 0x3fc));
-        gki_cb[0] = n;
-        OSRestoreInterrupts(v);
-    }
-    return 0;
-}
+int GKI_send_event(unsigned int a, unsigned short b);
 
 #pragma dont_inline on
-int GKI_get_taskid(void)
-{
-    return 2;
-}
+int GKI_get_taskid(void);
 #pragma dont_inline reset
 
-void GKI_enable(void)
-{
-    int n = gki_cb[0] - 1;
-    int v = *(int*)(gki_cb + 4 + ((n * 4) & 0x3fc));
-    gki_cb[0] = n;
-    OSRestoreInterrupts(v);
-}
+void GKI_enable(void);
 
-void GKI_disable(void)
-{
-    int en = OSDisableInterrupts();
-    *(int*)(gki_cb + 4 + gki_cb[0] * 4) = en;
-    gki_cb[0]++;
-}
+void GKI_disable(void);
 
 extern int SCReplaceU8Item(int, int);
 extern int __SCF1(void*, char*, int);
@@ -2128,121 +1741,32 @@ extern char lbl_805573C8[4];
 extern char lbl_805573D0[4];
 extern unsigned char ProductAreaAndStringTbl[];
 extern unsigned char ProductGameRegionAndStringTbl[];
-void GKI_exception(void)
-{
-}
+void GKI_exception(void);
 
-int GKI_os_malloc(void)
-{
-    int r = App_MEMalloc();
-    if (r == 0) {
-        r = 0;
-    }
-    return r;
-}
+int GKI_os_malloc(void);
 
 extern void App_MEMfree();
-void GKI_os_free(void) { App_MEMfree(); }
+void GKI_os_free(void);
 
-void hcisu_h2_usb_cback(int a, signed char b)
-{
-    switch (a) {
-    case 4:
-        bta_usb_close_evt(b);
-        break;
-    case 0:
-        break;
-    default:
-        break;
-    }
-}
+void hcisu_h2_usb_cback(int a, signed char b);
 
-void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c)
-{
-    hcisu_h2_cb[0x1e] = 0;
-    hcisu_h2_cb[0x1a] = 0;
-    hcisu_h2_cb[0x1b] = 0;
-    hcisu_h2_cb[0x1c] = 0;
-    hcisu_h2_cb[0x1f] = a;
-    hcisu_h2_cb[0x20] = b;
-    *(unsigned short *)(hcisu_h2_cb + 0x12) = c;
-}
+void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c);
 
-int hcisu_h2_open(unsigned short *p)
-{
-    struct {
-        char pad[4];
-        unsigned short a;
-        unsigned short b;
-        unsigned short c;
-        char pad2;
-        unsigned char d;
-    } buf;
-    unsigned short cc;
-    buf.d = 0;
-    cc = hcisu_h2_cb[0x1f];
-    buf.a = p[0];
-    buf.b = p[1];
-    buf.c = cc;
-    hcisu_h2_cb[0x1e] = 2;
-    UUSB_Register(&buf);
-    UUSB_Open(&buf, (void (*)(void))hcisu_h2_usb_cback);
-    return 1;
-}
+int hcisu_h2_open(unsigned short *p);
 
-void hcisu_h2_close(void)
-{
-    unsigned char *q = hcisu_h2_cb;
-    unsigned char z = 0;
-    q[0x1e] = z;
-    UUSB_Close();
-    UUSB_Unregister();
-}
+void hcisu_h2_close(void);
 
-int hcisu_h2_send(int a)
-{
-    hcisu_h2_send_msg_now(hcisu_h2_cb, a);
-    return 1;
-}
+int hcisu_h2_send(int a);
 
-int hcisu_h2_handle_event(int a) {
-    hcisu_h2_receive_msg((unsigned short)(a - 8 - *(unsigned short*)(hcisu_h2_cb + 0x12)));
-    return 0;
-}
+int hcisu_h2_handle_event(int a);
 
-int __ntd_get_allocated_mem_size(void) { return 0x14a78; }
+int __ntd_get_allocated_mem_size(void);
 
-void uusb_CloseDeviceCB(char a) {
-    usb.w0 = 0;
-    usb.b10 = 0;
-    usb.b11 = 0;
-    usb.b12 = 0;
-    usb.b13 = 0;
-    uusb_g_usb_devid_found = 0;
-    IUSB_CloseLib();
-    GKI_disable();
-    usb.b28 = 0;
-    usb.b29 = 5;
-    uusb_g_trace_state_initialized = 0;
-    GKI_enable();
-    if (usb.cb != 0)
-        usb.cb(4, a);
-}
+void uusb_CloseDeviceCB(char a);
 
-int UUSB_WriteBuf(void)
-{
-    return 0x0;
-}
+int UUSB_WriteBuf(void);
 
-void UUSB_Unregister(void)
-{
-    IUSB_CloseLib();
-    GKI_disable();
-    usb.b29 = 5;
-    usb.b28 = 0;
-    uusb_g_trace_state_initialized = 0;
-    GKI_enable();
-}
+void UUSB_Unregister(void);
 
 void bte_hcisu_task(void);
 
@@ -3145,7 +2669,7 @@ void UUSB_Unregister(void);
 void hcisu_h2_send_msg_now(void *, int);
 void RFCOMM_QoSViolationInd(void);
 
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
 void rfc_save_lcid_mcb(unsigned int v, int i);
 

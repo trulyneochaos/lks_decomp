@@ -68,6 +68,8 @@ def main():
     placements = json.loads(a.match.read_text())
     owner = {}
     for p in placements:
+        if "alternate_of" in p:
+            continue
         for r in p["functions"]:
             owner[int(r["addr"], 16)] = p
     func_addrs = sorted(s["addr"] for s in rsyms.values() if s["type"] == "function" and s["sec"] in (".text", ".init"))
@@ -79,14 +81,17 @@ def main():
 
     plan = []
     rejected = []
+    alts = defaultdict(list)
     sources_seen = defaultdict(int)
+    alt_seen = defaultdict(int)
     for p in placements:
-        sources_seen[(p["ref"], p["source"])] += 1
+        (alt_seen if "alternate_of" in p else sources_seen)[(p["ref"], p["source"])] += 1
     for p in placements:
         why = []
         if any(r["status"] != "exact" for r in p["functions"]):
             why.append("non-exact functions in span")
-        if sources_seen[(p["ref"], p["source"])] > 1:
+        key = (p["ref"], p["source"])
+        if sources_seen[key] + ("alternate_of" in p and alt_seen[key]) > 1:
             why.append("reference TU placed in several spans")
         first = int(p["functions"][0]["addr"], 16)
         last = int(p["functions"][-1]["addr"], 16)
@@ -154,10 +159,24 @@ def main():
         if why:
             entry["rejected"] = sorted(set(why))
             rejected.append(entry)
+        elif "alternate_of" in p:
+            alts[p["alternate_of"]].append(entry)
         else:
             plan.append(entry)
+
+    # Each span keeps its other importable references as ordered fallbacks; a
+    # span whose primary failed planning is led by its first alternate.
+    planned = {e["sections"][".text"][0] for e in plan}
+    for e in plan:
+        e["alternates"] = alts.pop(e["sections"][".text"][0], [])
+    for start, entries in alts.items():
+        if start not in planned:
+            entries[0]["alternates"] = entries[1:]
+            plan.append(entries[0])
+    plan.sort(key=lambda e: int(e["sections"][".text"][0], 16))
     a.out.write_text(json.dumps(dict(accepted=plan, rejected=rejected), indent=1))
-    print(f"{len(plan)} importable TUs, {len(rejected)} rejected -> {a.out}")
+    print(f"{len(plan)} importable TUs ({sum(len(e['alternates']) for e in plan)} alternates), "
+          f"{len(rejected)} rejected -> {a.out}")
 
 
 if __name__ == "__main__":

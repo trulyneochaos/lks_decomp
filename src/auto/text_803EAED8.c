@@ -18,7 +18,7 @@ extern const char lbl_804CB720[];
 extern const char lbl_804CB738[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
@@ -678,9 +678,9 @@ void *TRKGetBuffer(int bufferId);
 
 int TRKInitializeMessageBuffers(void);
 
-int fn_803D8AE0(void);
+int TRKTerminateSerialHandler(void);
 
-extern unsigned char lbl_8050F190[];
+extern unsigned char gTRKFramingState[];
 extern char lbl_8050F190c[];
 extern void TRKConstructEvent(TRKEvent *event, int type);
 extern int TRKPostEvent(const TRKEvent *event);
@@ -809,8 +809,8 @@ int TRKTargetReadInstruction(void);
 
 int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
 
-extern unsigned char fn_803DCF2C(void);
-extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
+extern unsigned char GetUseSerialIO(void);
+extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
 extern int GetTRKConnected(void);
 int __read_console(int *ctx, int offset, int *out);
 
@@ -849,7 +849,7 @@ void TRKEXICallBack(int chan, OSContext* context);
 int TRKTargetContinue(void);
 
 #pragma opt_propagation off
-unsigned char fn_803DCF2C(void);
+unsigned char GetUseSerialIO(void);
 #pragma opt_propagation reset
 void fn_803DCF3C(unsigned char value);
 
@@ -979,7 +979,7 @@ void* MEMDestroyExpHeap(void* p);
 
 void MEMFreeToExpHeap();
 
-int fn_803DECFC(int p);
+int MEMGetSizeForMBlockExpHeap(int p);
 
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
@@ -1684,145 +1684,50 @@ int bdcmp(unsigned char* a, unsigned char* b)
     return 0;
 }
 #pragma global_optimizer reset
-void bta_sys_rm_register(unsigned int v)
-{
-    *(unsigned int*)(bta_sys_cb + 0x80) = v;
-}
+void bta_sys_rm_register(unsigned int v);
 
-void bta_sys_compress_register(unsigned int v)
-{
-    *(unsigned int*)(bta_sys_cb + 0x88) = v;
-}
+void bta_sys_compress_register(unsigned int v);
 
-void bta_sys_pm_register(unsigned int v)
-{
-    *(unsigned int*)(bta_sys_cb + 0x84) = v;
-}
+void bta_sys_pm_register(unsigned int v);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void bta_sys_conn_open(int a, int b, int c)
-{
-    void (*cb)(int, int, int, int);
-    int t = 0;
-
-    cb = *(void (**)(int, int, int, int))(bta_sys_cb + 0x80);
-    if (cb != 0)
-        cb(t, a, b, c);
-    cb = *(void (**)(int, int, int, int))(bta_sys_cb + 0x84);
-    if (cb != 0)
-        cb(t, a, b, c);
-    cb = *(void (**)(int, int, int, int))(bta_sys_cb + 0x88);
-    if (cb != 0)
-        cb(t, a, b, c);
-    t = 0;
-}
+void bta_sys_conn_open(int a, int b, int c);
 
 #pragma use_lmw_stmw on
-void bta_sys_conn_close(int a, int b, int c)
-{
-    void (*cb)(int, int, int, int);
-
-    cb = *(void (**)(int, int, int, int))(bta_sys_cb + 0x80);
-    if (cb != 0)
-        cb(1, a, b, c);
-    cb = *(void (**)(int, int, int, int))(bta_sys_cb + 0x84);
-    if (cb != 0)
-        cb(1, a, b, c);
-    cb = *(void (**)(int, int, int, int))(bta_sys_cb + 0x88);
-    if (cb != 0)
-        cb(1, a, b, c);
-    cb = 0;
-}
+void bta_sys_conn_close(int a, int b, int c);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-void bta_sys_sco_close(int a, int b, int c)
-{
-    void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(bta_sys_cb + 0x84);
-    if (cb != 0)
-        cb(5, a, b, c);
-}
+void bta_sys_sco_close(int a, int b, int c);
 
-void bta_sys_idle(int a, int b, int c)
-{
-    void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(bta_sys_cb + 0x84);
-    if (cb != 0)
-        cb(6, a, b, c);
-}
+void bta_sys_idle(int a, int b, int c);
 
-void bta_sys_busy(int a, int b, int c)
-{
-    void (*cb)(int, int, int, int) = *(void (**)(int, int, int, int))(bta_sys_cb + 0x84);
-    if (cb != 0) {
-        cb(7, a, b, c);
-    }
-}
+void bta_sys_busy(int a, int b, int c);
 
-void bta_sys_init(void)
-{
-    memset(bta_sys_cb, 0, 0x8c);
-    ptim_init(bta_sys_cb + 0x68, 0x3e8, lbl_80557410[3]);
-    bta_sys_cb[0x7d] = GKI_get_taskid();
-    appl_trace_level = lbl_80557410[4];
-}
+void bta_sys_init(void);
 
-void bta_sys_timer_update(void)
-{
-    if (bta_sys_cb[0x7c] != 0) {
-        return;
-    }
-    ptim_timer_update(bta_sys_cb + 0x68);
-}
+void bta_sys_timer_update(void);
 
 #pragma dont_inline on
-void bta_sys_register(unsigned char idx, int value)
-{
-    ((int*)bta_sys_cb)[idx] = value;
-}
+void bta_sys_register(unsigned char idx, int value);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void* bta_sys_sendmsg(void* a)
-{
-    GKI_send_msg(bta_sys_cb[0x7d], lbl_80557410[2], (int)a);
-}
+void* bta_sys_sendmsg(void* a);
 #pragma dont_inline reset
 
-void bta_sys_start_timer(int a, int b, int c)
-{
-    ptim_start_timer(bta_sys_cb + 0x68, a, b, c);
-}
+void bta_sys_start_timer(int a, int b, int c);
 
 #pragma dont_inline on
-void bta_sys_stop_timer(int value)
-{
-    ptim_stop_timer(bta_sys_cb + 0x68, value);
-}
+void bta_sys_stop_timer(int value);
 #pragma dont_inline reset
 
-void bta_sys_disable(void)
-{
-    unsigned char** pp = (unsigned char**)bta_sys_cb;
-    int i = 0;
-
-    do {
-        unsigned char* obj = *pp;
-        if (obj != 0) {
-            void (*f)(unsigned char*) = *(void (**)(unsigned char*))(obj + 4);
-            if (f != 0)
-                f(obj);
-        }
-        i++;
-        pp++;
-    } while (i < 0x1a);
-}
+void bta_sys_disable(void);
 #pragma pop
 extern unsigned char appl_trace_level;
-void bta_sys_set_trace_level(unsigned char a) {
-    appl_trace_level = a;
-}
+void bta_sys_set_trace_level(unsigned char a);
 
 #pragma dont_inline on
 void ptim_init(void* p, int a, unsigned char b);
@@ -2636,7 +2541,7 @@ void UUSB_Unregister(void);
 void hcisu_h2_send_msg_now(void *, int);
 void RFCOMM_QoSViolationInd(void);
 
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
 void rfc_save_lcid_mcb(unsigned int v, int i);
 

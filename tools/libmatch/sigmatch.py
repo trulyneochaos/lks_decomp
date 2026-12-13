@@ -310,8 +310,25 @@ def main():
             if not grown:
                 break
 
+    # Alternates: other references whose placement covers exactly the same
+    # span with every function exact. Importers fall back to them when the
+    # chosen reference's unit does not reproduce retail as a whole.
+    taken = {id(r) for r in accepted}
+    by_span = {r["span"]: r for r in accepted}
+    alternates = []
+    seen = set()
+    for r in results:
+        lo, hi = r["span"]
+        if id(r) in taken or r["span"] not in by_span or (r["t"], r["span"]) in seen:
+            continue
+        if r["t"] == by_span[r["span"]]["t"] or not (r["exact"] == len(r["pairs"]) == hi - lo + 1):
+            continue
+        seen.add((r["t"], r["span"]))
+        alternates.append(r)
+
     report = []
-    for r in sorted(accepted, key=lambda r: r["span"][0]):
+    primary = {id(r) for r in accepted}
+    for r in sorted(accepted + alternates, key=lambda r: (r["span"][0], id(r) not in primary)):
         tu = tus[r["t"]]
         rf = tu["funcs"]
         lo, hi = r["span"]
@@ -360,11 +377,15 @@ def main():
                 functions=rows,
             )
         )
+        if id(r) not in primary:
+            report[-1]["alternate_of"] = report[-1]["start"]
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=1))
-    tot = sum(t["exact"] for t in report)
-    full = sum(t["exact"] == t["aligned"] == len(t["functions"]) for t in report)
-    print(f"{len(report)} TU placements, {tot} exact functions, {full} fully exact placements -> {a.out}")
+    main_report = [t for t in report if "alternate_of" not in t]
+    tot = sum(t["exact"] for t in main_report)
+    full = sum(t["exact"] == t["aligned"] == len(t["functions"]) for t in main_report)
+    print(f"{len(main_report)} TU placements, {tot} exact functions, {full} fully exact placements, "
+          f"{len(report) - len(main_report)} alternates -> {a.out}")
 
 
 if __name__ == "__main__":

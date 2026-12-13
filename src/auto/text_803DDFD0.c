@@ -18,7 +18,7 @@ extern const char lbl_804CB720[];
 extern const char lbl_804CB738[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
@@ -678,9 +678,9 @@ void *TRKGetBuffer(int bufferId);
 
 int TRKInitializeMessageBuffers(void);
 
-int fn_803D8AE0(void);
+int TRKTerminateSerialHandler(void);
 
-extern unsigned char lbl_8050F190[];
+extern unsigned char gTRKFramingState[];
 extern char lbl_8050F190c[];
 extern void TRKConstructEvent(TRKEvent *event, int type);
 extern int TRKPostEvent(const TRKEvent *event);
@@ -809,8 +809,8 @@ int TRKTargetReadInstruction(void);
 
 int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
 
-extern unsigned char fn_803DCF2C(void);
-extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
+extern unsigned char GetUseSerialIO(void);
+extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
 extern int GetTRKConnected(void);
 int __read_console(int *ctx, int offset, int *out);
 
@@ -849,7 +849,7 @@ void TRKEXICallBack(int chan, OSContext* context);
 int TRKTargetContinue(void);
 
 #pragma opt_propagation off
-unsigned char fn_803DCF2C(void);
+unsigned char GetUseSerialIO(void);
 #pragma opt_propagation reset
 void fn_803DCF3C(unsigned char value);
 
@@ -969,259 +969,58 @@ void __DBEXIReadRam(unsigned int arg0, void *arg1, unsigned int arg2);
 
 int __DBEXIWriteRam(int arg0, unsigned *arg1, int arg2);
 
-int AllocFromHead_(void *heap, unsigned int start, int end)
-{
-    unsigned char *self = (unsigned char *)heap + 0x3c;
-    unsigned int m = ~(end - 1);
-    unsigned int len = 0;
-    unsigned char *found = 0;
-    unsigned int best = 0xffffffff;
-    unsigned char *node = *(unsigned char **)(self + 4);
-    int mode = (*(unsigned short *)(self + 0x12) & 1) == 0;
-
-    while (node != 0) {
-        unsigned char *p = node + 0x10;
-        unsigned int sz = *(unsigned int *)(node + 4);
-        unsigned int s = m & (unsigned int)(start + (unsigned int)p - 1);
-        if ((int)(s - (unsigned int)p) >= 0 && best > sz) {
-            found = node;
-            best = sz;
-            len = s;
-            if (!mode && sz == start)
-                break;
-        }
-        node = *(unsigned char **)(node + 0xc);
-    }
-    if (found == 0)
-        return 0;
-    return AllocUsedBlockFromFreeBlock_(self, found, len, start, 0);
-}
+int AllocFromHead_(void *heap, unsigned int start, int end);
 
 int AllocUsedBlockFromFreeBlock_(void *, void *, int, int, int);
-int AllocFromTail_(char *self, unsigned int start, int end)
-{
-    unsigned int cur, best, bestlen, len;
-    char *found;
-    char *node;
-    unsigned int m;
-
-    self += 0x3c;
-    m = ~(end - 1);
-    found = 0;
-    best = 0xffffffff;
-    node = *(char **)(self + 4);
-    len = 0;
-    if ((*(unsigned short *)(self + 0x12) & 1) == 0) {
-        while (node != 0) {
-            unsigned int sz = *(unsigned int *)(node + 4);
-            char *p = node + 0x10;
-            unsigned int n = (sz + (unsigned int)p) - start;
-            unsigned int s = m & n;
-            if ((int)(s - (unsigned int)p) < 0)
-                goto next;
-            if (best <= sz)
-                goto next;
-            found = node;
-            best = sz;
-            len = s;
-            if ((*(unsigned short *)(self + 0x12) & 1) == 0 && sz == start)
-                goto out;
-        next:
-            node = *(char **)(node + 8);
-        }
-        if (found == 0)
-            return 0;
-    }
-out:
-    return AllocUsedBlockFromFreeBlock_(self, found, len, start, 1);
-}
+int AllocFromTail_(char *self, unsigned int start, int end);
 
 void MEMiFinalizeHeap(void* p);
-void* MEMDestroyExpHeap(void* p) {
-    MEMiFinalizeHeap(p);
-    return p;
-}
+void* MEMDestroyExpHeap(void* p);
 
-void MEMFreeToExpHeap(heap, memory)
-char *heap;
-char *memory;
-{
-    extern void OSLockMutex(void *);
-    extern void OSUnlockMutex(void *);
-    extern void RecycleRegion_(void *, void *);
-    char *list;
-    char *block;
-    char *range[2];
-    char *next;
-    char *prev;
-    if (memory == 0)
-        return;
-    list = heap + 0x3c;
-    block = memory - 0x10;
-    if (*(unsigned int *)(heap + 0x38) & 4)
-        OSLockMutex(heap + 0x20);
-    range[0] = block - (*(unsigned short *)(block + 2) >> 8 & 0x7f);
-    range[1] = block + *(unsigned int *)(block + 4) + 0x10;
-    prev = *(char **)(block + 8);
-    next = *(char **)(block + 0xc);
-    if (prev)
-        *(char **)(prev + 0xc) = next;
-    else
-        *(char **)(list + 8) = next;
-    if (next)
-        *(char **)(next + 8) = prev;
-    else
-        *(char **)(list + 0xc) = prev;
-    RecycleRegion_(list, range);
-    if (*(unsigned int *)(heap + 0x38) & 4)
-        OSUnlockMutex(heap + 0x20);
-}
+void MEMFreeToExpHeap();
 
-int fn_803DECFC(int p)
-{
-    return *(int *)(p - 0xc);
-}
+int MEMGetSizeForMBlockExpHeap(int p);
 
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
 extern void MEMiInitHeapHead(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned int MEMCreateFrmHeapEx(unsigned int base, unsigned int size, unsigned int flags) {
-    unsigned int end = (base + size) & ~3U;
-    unsigned int start = (base + 3) & ~3U;
-    unsigned int *heap = (unsigned int *)start;
-    if (start > end || end - start < 0x48)
-        return 0;
-    MEMiInitHeapHead(start, 0x46524d48, start + 0x48, end, flags);
-    heap[0xf] = heap[6];
-    heap[0x10] = heap[7];
-    heap[0x11] = 0;
-    return start;
-}
+unsigned int MEMCreateFrmHeapEx(unsigned int base, unsigned int size, unsigned int flags);
 
 void MEMiFinalizeHeap(void* p);
-void* MEMDestroyFrmHeap(void* p) {
-    MEMiFinalizeHeap(p);
-    return p;
-}
+void* MEMDestroyFrmHeap(void* p);
 
-void MEMFreeToFrmHeap(unsigned int *heap, unsigned int mode)
-{
-    if (heap[14] & 4)
-        OSLockMutex(heap + 8);
-    if (mode & 1) {
-        unsigned int start = heap[6];
-        heap[17] = 0;
-        heap[15] = start;
-    }
-    if (mode & 2) {
-        unsigned int *state;
-        for (state = (unsigned int *)heap[17]; state != 0; state = (unsigned int *)state[3])
-            state[2] = heap[7];
-        heap[16] = heap[7];
-    }
-    if (heap[14] & 4)
-        OSUnlockMutex(heap + 8);
-}
+void MEMFreeToFrmHeap(unsigned int *heap, unsigned int mode);
 
 #pragma push
 #pragma optimize_for_size on
-unsigned int MEMGetAllocatableSizeForFrmHeapEx(unsigned int *heap, int alignment)
-{
-    unsigned int aligned;
-    unsigned int end;
-    int level;
-    
-    alignment = __abs(alignment);
-    level = OSDisableInterrupts();
-    aligned = (heap[15] + alignment - 1) & ~(alignment - 1);
-    end = heap[16];
-    if (aligned > end)
-        alignment = 0;
-    else
-        alignment = end - aligned;
-    OSRestoreInterrupts(level);
-    return alignment;
-}
+unsigned int MEMGetAllocatableSizeForFrmHeapEx(unsigned int *heap, int alignment);
 #pragma pop
 // --- MEMGetAllocatableSizeForExpHeapEx
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
-void* MEMDestroyUnitHeap(void* p) {
-    MEMiFinalizeHeap(p);
-    return p;
-}
+void* MEMDestroyUnitHeap(void* p);
 
 extern void *memset(void *, int, unsigned long);
-void *MEMAllocFromUnitHeap(unsigned int *pool)
-{
-    void **block;
-    if (pool[14] & 4)
-        OSLockMutex(pool + 8);
-    block = (void **)pool[15];
-    if (block != 0)
-        pool[15] = (unsigned int)*block;
-    if (pool[14] & 4)
-        OSUnlockMutex(pool + 8);
-    if (block != 0) {
-        unsigned int size = pool[16];
-        if (pool[14] & 1)
-            memset(block, 0, size);
-    }
-    return block;
-}
+void *MEMAllocFromUnitHeap(unsigned int *pool);
 
-void MEMFreeToUnitHeap(unsigned int *pool, unsigned int *block)
-{
-    if (block != 0) {
-        unsigned int flags;
-        if (pool[14] & 4)
-            OSLockMutex(pool + 8);
-        *block = pool[15];
-        flags = pool[14];
-        pool[15] = (unsigned int)block;
-        if (flags & 4)
-            OSUnlockMutex(pool + 8);
-    }
-}
+void MEMFreeToUnitHeap(unsigned int *pool, unsigned int *block);
 
-int fn_803DF124(void **args, int alignment)
-{
-    return MEMAllocFromExpHeapEx(args[1], alignment, (int)args[2]);
-}
+int fn_803DF124(void **args, int alignment);
 
 void MEMFreeToExpHeap();
-void fn_803DF134(void* self) {
-    MEMFreeToExpHeap(*(char**)((char*)self + 4));
-}
+void fn_803DF134(void* self);
 
 extern int MEMAllocFromFrmHeapEx(void *, int, int);
-int fn_803DF13C(void **args, int alignment)
-{
-    return MEMAllocFromFrmHeapEx(args[1], alignment, (int)args[2]);
-}
+int fn_803DF13C(void **args, int alignment);
 
-void fn_803DF14C(void)
-{
-}
+void fn_803DF14C(void);
 
-int fn_803DF150(void *object, int value)
-{
-    return (*(int (***)(void *, int))object)[0](object, value);
-}
+int fn_803DF150(void *object, int value);
 
-void fn_803DF160(void* self, void* arg)
-{
-    (*(void (***)(void*, void*))self)[1](self, arg);
-}
+void fn_803DF160(void* self, void* arg);
 
 extern char lbl_8055F6E8[];
-void fn_803DF170(int *p, int a, int b)
-{
-    *(void **)&p[0] = &lbl_8055F6E8;
-    p[1] = a;
-    p[2] = b;
-    p[3] = 0;
-}
+void fn_803DF170(int *p, int a, int b);
 
 void MEMInitList(void *self, unsigned short value);
 
@@ -2664,7 +2463,7 @@ void UUSB_Unregister(void);
 void hcisu_h2_send_msg_now(void *, int);
 void RFCOMM_QoSViolationInd(void);
 
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
 void rfc_save_lcid_mcb(unsigned int v, int i);
 
