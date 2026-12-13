@@ -15,7 +15,8 @@ extern void OSReport(const char*, ...);
 extern int sprintf(char*, const char*, ...);
 int fn_802E0970(unsigned long* p, int mode)
 {
-    unsigned long tbl[4];
+    struct ErrorTable { unsigned long entry[4]; };
+    struct ErrorTable tbl;
     char buf[0x40];
     unsigned long v;
 
@@ -25,12 +26,8 @@ int fn_802E0970(unsigned long* p, int mode)
     if (*p == 0) {
         v = p[1];
     } else {
-        unsigned long* src = lbl_80486740;
-        tbl[0] = src[0];
-        tbl[1] = src[1];
-        tbl[2] = src[2];
-        tbl[3] = src[3];
-        sprintf(buf, lbl_8049D6D8, tbl[*p]);
+        tbl = *(const struct ErrorTable *)(const void *)lbl_80486740;
+        sprintf(buf, lbl_8049D6D8, tbl.entry[*p], tbl.entry[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
