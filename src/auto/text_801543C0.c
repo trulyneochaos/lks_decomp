@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_8007F5C0(void*);
+#pragma cplusplus on
+class Dispatch80155588;
+#pragma cplusplus reset
 void fn_801543C0(void* p, float* out) {
     float* s = (float*)((char*)*(void**)((char*)p + 0x8c) + 0x24);
     out[0] = s[0];
