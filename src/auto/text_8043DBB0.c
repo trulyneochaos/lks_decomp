@@ -494,10 +494,10 @@ void fn_8043FD74(int *p)
     p[0] = -1;
 }
 
-void *fn_80440FCC(void *self, int deleting)
+void *fn_80440FCC(void *self, int flag)
 {
     if (self != 0) {
-        *(void **)self = lbl_804D3220;
+        *(char **)self = lbl_804D3220;
         (*(void (**)(void *))(*(char **)self + 0x18))(self);
         if (*(void **)((char *)self + 0x58) != 0) {
             fn_803DF160(lbl_80554200[0], *(void **)((char *)self + 0x58));
@@ -505,7 +505,7 @@ void *fn_80440FCC(void *self, int deleting)
         }
         fn_803C552C((char *)self + 0x3c, (void *)fn_8043DB50, 4, 4);
         fn_80449E74((int *)((char *)self + 0x18), 0);
-        if (deleting > 0) {
+        if (flag > 0) {
             __dl__FPv(self);
         }
     }
@@ -521,7 +521,7 @@ int fn_804417F4(void *p)
 int fn_80441808(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return *(int *)((char *)p + 0x58) + ((w >> 28) & 0xF) * 0x20 + ((w >> 24) & 0xF) * 0x14;
+    return ((w >> 24) & 0xF) * 0x14 + *(int *)((char *)p + 0x58) + ((w >> 28) & 0xF) * 0x20;
 }
 
 int fn_80441828(void *p)
@@ -537,6 +537,33 @@ int fn_80441828(void *p)
          + ((w >> 7) & 1) * 4
          + ((w >> 6) & 1) * 4
          + ((w >> 5) & 1) * 4;
+}
+
+void fn_80441880(void *self, unsigned int count)
+{
+    unsigned int i;
+    char *p;
+
+    if (count == 0) {
+        return;
+    }
+    i = *(unsigned int *)((char *)self + 0x50) >> 28;
+    p = (char *)(*(int *)((char *)self + 0x58) + ((*(unsigned int *)((char *)self + 0x50) >> 24) & 0xF) * 0x20);
+    while (i < count) {
+        memset(p, 0, 0x20);
+        p += 0x20;
+        i++;
+    }
+    *(unsigned int *)((char *)self + 0x50) = (*(unsigned int *)((char *)self + 0x50) & 0xF0000000) | ((count & 0xF) << 24);
+}
+
+void fn_80441A64(void *self, unsigned char index, void *arg)
+{
+    char *p = (char *)(*(int *)((char *)self + 0x58) + index * 0x20);
+    int a = fn_803C2284(p);
+    int b = fn_803C2290(p);
+    fn_8043E884(p, arg, 0);
+    fn_803C2190(p, a, b);
 }
 
 #pragma cplusplus on
