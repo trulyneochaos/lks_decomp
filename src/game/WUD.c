@@ -1624,7 +1624,7 @@ void TRKPostInterruptEvent(void)
 }
 
 int fn_803DBD88(void);
-extern int fn_803DBDD4(int, void *, int *, int);
+extern int fn_803DBDD4(void *, void *, int *, int);
 int fn_803DBD88(void)
 {
     int eventList;
@@ -1641,28 +1641,32 @@ extern unsigned char fn_803DCF2C(void);
 extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
 int fn_803DC61C(int *ctx, int offset, int *out)
 {
-    int result;
+    signed char err;
+    int level;
+    int t;
 
     if (!fn_803DCF2C())
         return 1;
     if (fn_803D9F2C() == 0)
         return 1;
-    *out = fn_803DC1D0(0xd1, 0, out, ctx);
-    switch (*out) {
+    t = *out;
+    err = fn_803DC1D0(0xd1, 0, &t, ctx);
+    *out = t;
+    switch (err) {
     case 0:
-        result = 1;
+        level = 0;
         break;
     case 1:
-        result = 0;
+        level = 1;
         break;
     case 2:
-        result = 2;
+        level = 2;
         break;
     default:
-        result = -1;
+        level = -1;
         break;
     }
-    return result;
+    return level;
 }
 
 void TRKUARTInterruptHandler(void)
@@ -1681,17 +1685,18 @@ extern int fn_803E1C10(int, void *, int, int (*)(int, void *), void *);
 #pragma push
 #pragma optimize_for_size off
 #pragma global_optimizer off
-int fn_803DCC24(void)
+void fn_803DCC24(void)
 {
-    gDBCommTable.unk_0xC(&gDBCommTable);
-    return 0;
+    int result = gDBCommTable.unk_0xC(&gDBCommTable);
+
+    (void)result;
 }
 #pragma pop
 void fn_803DCC54(void)
 {
-    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
-        gDBCommTable.unk_0x4(&gDBCommTable);
-        (void)TRK_Use_BBA;
+    if (TRK_Use_BBA == 0) {
+        if (gDBCommTable.unk_0x4 != 0)
+            gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
 #pragma optimize_for_size reset
@@ -1792,24 +1797,15 @@ int gdev_cc_initinterrupts(void* arg) {
 int gdev_cc_peek(void)
 {
   unsigned char buf[0x500];
-  unsigned short new_var;
   int len;
-  new_var = fn_803DD608();
-  if ((len = new_var) <= 0)
-  {
+
+  len = fn_803DD608();
+  if (len <= 0)
     return 0;
-    if (1)
-    {
-    }
-  }
   if (fn_803DD6AC(buf, len) == 0)
-  {
     fn_803DD358(lbl_8050FC50, buf, len);
-  }
   else
-  {
     return -10009;
-  }
   return len;
 }
 
@@ -1865,13 +1861,14 @@ int gdev_cc_read(void* buf, int len) {
         if ((n = fn_803DD608()) == 0) {
             continue;
         }
-        if ((rv = fn_803DD6AC(tmp, count)) != 0) {
+        rv = fn_803DD6AC(tmp, count);
+        if (rv != 0) {
             continue;
         }
         fn_803DD358(cc, tmp, n);
     }
-    if (rv < 1u) {
-        fn_803DD250(lbl_8050FC50, dst, count);
+    if (rv == 0) {
+        fn_803DD250(cc, dst, count);
     }
     return rv;
 }
