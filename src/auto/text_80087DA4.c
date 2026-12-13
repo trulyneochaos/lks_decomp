@@ -22,7 +22,7 @@ public:
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual void v14(CItem* it, int arg);
+    virtual void v13(CItem* it, int arg);
     virtual void v15(CItem* it, int arg);
 };
 class COwner {
