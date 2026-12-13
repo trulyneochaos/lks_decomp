@@ -46,7 +46,6 @@ class CPackFile : public CPackFileBase
 		// emits the ROM's unmangled GetPackageType__9CPackFileFPc symbol.
 		int GetPackageType(char* FilePointer);
 		char* LoadPackage(char* name, void* info, unsigned int max);
-		char* GetFileType();
 		int GetFileFromPack(const char* name, void* info);
 };
 
