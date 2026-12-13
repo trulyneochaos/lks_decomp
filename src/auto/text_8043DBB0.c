@@ -377,11 +377,11 @@ extern "C" void fn_8043F5E8(char *self)
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8043F608(void* p)
+extern "C" void fn_8043F608(void *p)
 {
-    DispatchObject *o = *(DispatchObject **)((char *)p + 0x10);
+    FObj *o = *(FObj **)((char *)p + 0x10);
     if (o != 0)
-        o->slot1C(0, 0);
+        o->s1C();
 }
 #pragma cplusplus reset
 
