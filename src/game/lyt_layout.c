@@ -91,6 +91,8 @@ extern "C" void fn_80384518(void *p)
     self->unk_0x48(1);
 }
 
+#pragma push
+#pragma cplusplus on
 extern "C" void fn_8038453C(Dispatch803844F0 *self)
 {
     self->unk_0x20(0);
