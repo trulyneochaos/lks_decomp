@@ -3,6 +3,7 @@
 
 typedef struct { float x, y, z, w; } Vec4 __attribute__((aligned(8)));
 typedef struct { float x, y, z, w; } Vec4n;
+typedef struct { float x, y, z, w; } Vec4a;
 
 extern void *fn_802644B4(void *);
 extern char *fn_800AEE70(void);
