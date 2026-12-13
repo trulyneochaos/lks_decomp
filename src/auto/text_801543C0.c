@@ -46,10 +46,9 @@ int fn_80154404(void* p) { return fn_800E3418(*(void**)((char*)p + 0x8c)); }
 #pragma cplusplus on
 extern "C" void fn_8015440C(void* p) { (*(Dispatch801543C0**)((char*)p + 0x8c))->unk_0xA0(); }
 #pragma cplusplus reset
-void fn_80154420(void* p) {
-    char* o = *(char**)((char*)p + 0x8c);
-    (*(void (**)(char*))(*(char**)o + 0xa4))(o);
-}
+#pragma cplusplus on
+extern "C" void fn_80154420(void* p) { (*(Dispatch801543C0**)((char*)p + 0x8c))->unk_0xA4(); }
+#pragma cplusplus reset
 
 int fn_80154434(void* p) {
     return *(int*)((char*)p + 0x90);
