@@ -112,23 +112,24 @@ void CPackFile::CPackFile_1(char* FilePointer)
 {
     *(void **)this = lbl_80497C20;
     PackageType = 0;
-    PackInfo = CPackInfo();
+    __ct__9CPackInfoFv(&PackInfo);
 }
 
 CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 {
-    CPackFile* self = this;
-    self->PackPadding = 0;
-    GetPackageType__9CPackFileFPc(self, FilePointer);
-    return self;
+    *(void **)this = lbl_80497C20;
+    PackageType = 0;
+    __ct__9CPackInfoFv(&PackInfo);
+    GetPackageType__9CPackFileFPc(this, FilePointer);
+    return this;
 }
 
+#pragma name_mangling off
+typedef void (*VoidFn)(void *);
 void CPackFile::SetPackPadding()
 {
-    PackPadding = 0;
+    *(int *)((char *)this + 8) = 0;
 }
-
-#pragma name_mangling on
 int CPackFile::GetPackageType(char* FilePointer)
 {
     char magicF[5];
@@ -220,10 +221,10 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 
 #pragma force_active on
 #pragma inline_depth 0
-char *CPackFile::GetFileType()
+char *GetFileType__9CPackFileFv2(CPackFile* self)
 {
     int unused;
-    return LoadPackage__9CPackFileFPcPvUi(this, (char *)this, &unused, 0);
+    return LoadPackage__9CPackFileFPcPvUi(self, (char *)self, &unused, 0);
 }
 #pragma inline_depth reset
 #pragma force_active reset
