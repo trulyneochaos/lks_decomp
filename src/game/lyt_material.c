@@ -64,8 +64,8 @@ void *fn_803862C0(Self803862C0 *self, int deleting)
     }
     return self;
 }
+extern "C" void *fn_803862C0(Self803862C0 *self, int deleting);
 #pragma cplusplus reset
-#pragma pop
 
 // --- auto/text_8038636C.c
 #pragma push
@@ -109,8 +109,9 @@ int fn_80386BE8(void* arg0) {
 int fn_80386C0C(void* arg0) {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
     int base = *(int*)((char*)arg0 + 0x40);
-    return (((w >> 24) & 0xF) * 0x14 + (w >> 28) * 0x1c)
-         + (base + (((w >> 6) & 4) + ((w >> 18) & 0x3C)));
+    return ((w >> 24) & 0xF) * 0x14
+         + (w >> 28) * 0x1c
+         + (base + (int)(((w >> 6) & 4) + ((w >> 18) & 0x3C)));
 }
 
 #pragma opt_propagation off
