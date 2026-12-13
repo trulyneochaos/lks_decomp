@@ -5291,7 +5291,7 @@ void* fn_803BA610(void* p)
     return (void*)fn_80399CEC(lbl_80557080, p);
 }
 
-void fn_80399DE4();
+void fn_80399DE4(void*, void*);
 void fn_803BA61C(void* p)
 {
     fn_80399DE4(lbl_80557080, p);
