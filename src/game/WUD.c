@@ -310,6 +310,7 @@ extern int fn_80405D9C(unsigned short, int);
 extern void fn_8040F9BC(unsigned char *, int);
 extern void* memcpy(void*, const void*, unsigned long);
 extern void* memset(void*, int, unsigned long);
+extern void fn_8000449C(void *, const void *, unsigned long);
 extern void* fn_803FB8CC(void*);
 extern void fn_803F8FD0(void*, int, void*, void*);
 extern void fn_803F8D30(void*, int, int, void*, void*);
@@ -945,7 +946,7 @@ int fn_803D7698(void *p)
         return 0;
     if (!fn_803D748C(entry[1], entry[2], entry[3], entry[4], entry[5]))
         return 0;
-    Packet_8050D590[index][0] = -1;
+    *entry = -1;
     return 1;
 }
 
@@ -1009,19 +1010,21 @@ int TRKGetNextEvent(TRKEvent *event)
 
 int TRKInitializeEventQueue(void)
 {
-    fn_803DA600(&lbl_8050D7B0.mutex);
-    fn_803DA5F8(&lbl_8050D7B0.mutex);
-    lbl_8050D7B0.count = 0;
-    lbl_8050D7B0.head = 0;
-    lbl_8050D7B0.nextId = 0x100;
-    fn_803DA5F0(&lbl_8050D7B0.mutex);
+    TRKEventQueue *q = &lbl_8050D7B0;
+
+    fn_803DA600(&q->mutex);
+    fn_803DA5F8(&q->mutex);
+    q->count = 0;
+    q->head = 0;
+    q->nextId = 0x100;
+    fn_803DA5F0(&q->mutex);
     return 0;
 }
 
 void TRKNubWelcome(void)
 {
     TRK_board_display("MetroTRK for Revolution v0.");
-    lbl_8050D7B0.count = lbl_8050D7B0.count;
+    lbl_8050D7B0.count = 0;
 }
 
 int TRKTerminateNub(void* arg) {
@@ -1033,6 +1036,49 @@ int fn_803D8278(unsigned char *self)
 {
     fn_803DCBAC(self + 0x10, *(unsigned int *)(self + 0x8));
     return 0;
+}
+
+int fn_803D8610(void *ring, const void *src, unsigned long n)
+{
+    unsigned long count = 0;
+    int result = 0;
+    const unsigned char *p = src;
+    while (count < n) {
+        unsigned char c = *p++;
+        unsigned long head = *(unsigned long *)((char *)ring + 0xc);
+        if (head >= 0x880) {
+            result = 0x301;
+        } else {
+            *((unsigned char *)ring + 0x10 + head) = c;
+            *(unsigned long *)((char *)ring + 0xc) = head + 1;
+            result = 0;
+            *(unsigned long *)((char *)ring + 0x8) += 1;
+        }
+        count++;
+        if (result != 0)
+            break;
+    }
+    return result;
+}
+
+int fn_803D8774(void *ring, const void *src, unsigned long n)
+{
+    unsigned long used;
+    unsigned long len;
+    int status = 0;
+
+    if (n == 0) {
+        return 0;
+    }
+    used = *(unsigned long *)((char *)ring + 0x8) - *(unsigned long *)((char *)ring + 0xc);
+    len = n;
+    if (used + len > 0x880) {
+        status = 0x302;
+        len = 0x880 - used;
+    }
+    memcpy((char *)ring + 0x10 + *(unsigned long *)((char *)ring + 0xc), src, len);
+    *(unsigned long *)((char *)ring + 0xc) += len;
+    return status;
 }
 
 int fn_803D8800(unsigned char *self, unsigned char *data, unsigned int len)
@@ -1048,7 +1094,7 @@ int fn_803D8800(unsigned char *self, unsigned char *data, unsigned int len)
         len = room;
     }
     if (len == 1)
-        *(unsigned char *)(self + 0x10 + *(unsigned int *)(self + 0xc)) = *data;
+        self[0x10 + *(unsigned int *)(self + 0xc)] = data[0];
     else
         fn_8000449C(self + 0x10 + *(unsigned int *)(self + 0xc), data, len);
     *(unsigned int *)(self + 0xc) += len;
@@ -1058,15 +1104,16 @@ int fn_803D8800(unsigned char *self, unsigned char *data, unsigned int len)
 
 int fn_803D88A4(unsigned char *self, unsigned int len)
 {
-    int err = 0;
+    int err;
 
+    err = 0;
     if (len > 0x880) {
         err = 0x301;
-        return err;
+    } else {
+        *(unsigned int *)(self + 0xc) = len;
+        if (len > *(unsigned int *)(self + 0x8))
+            *(unsigned int *)(self + 0x8) = len;
     }
-    *(unsigned int *)(self + 0xc) = len;
-    if (len > *(unsigned int *)(self + 0x8))
-        *(unsigned int *)(self + 0x8) = len;
     return err;
 }
 
@@ -1075,7 +1122,7 @@ void fn_803D88D4(unsigned char *self, int flag)
     *(unsigned int *)(self + 0x8) = 0;
     *(unsigned int *)(self + 0xc) = 0;
     if (flag == 0)
-        fn_8000446C(self + 0x10, 0, 0x880);
+        memset(self + 0x10, 0, 0x880);
 }
 
 int fn_803D8AE0(void)
