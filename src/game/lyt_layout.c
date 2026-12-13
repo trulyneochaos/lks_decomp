@@ -90,8 +90,14 @@ extern "C" void fn_80384518(void *p)
     }
     self->unk_0x48(1);
 }
+
+extern "C" void fn_8038453C(Dispatch803844F0 *self)
+{
+    self->unk_0x20(0);
+}
 #pragma cplusplus reset
 #pragma pop
+
 // --- auto/text_80384550.c
 #pragma push
 
