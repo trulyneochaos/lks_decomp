@@ -995,9 +995,9 @@ int fn_803D7F08(const TRKEvent *event)
     } else {
         int index = (lbl_8050D7B0.head + lbl_8050D7B0.count) % 2;
         TRKEvent *dst = &lbl_8050D7B0.events[index];
-        int id = lbl_8050D7B0.nextId;
+        unsigned int id = lbl_8050D7B0.nextId;
         fn_8000449C(dst, event, sizeof(*event));
-        dst->id = id;
+        lbl_8050D7B0.events[index].id = id;
         ++lbl_8050D7B0.nextId;
         if (lbl_8050D7B0.nextId < 0x100) {
             lbl_8050D7B0.nextId = 0x100;
@@ -1163,7 +1163,7 @@ void *TRKGetBuffer(int bufferId)
     void *buf = 0;
 
     if (bufferId >= 0 && bufferId < 3)
-        buf = (void *)((char *)lbl_8050D7E0 + (unsigned int)bufferId * 0x890);
+        buf = &lbl_8050D7E0[bufferId];
     return buf;
 }
 
@@ -1173,14 +1173,14 @@ int TRKInitializeMessageBuffers(void)
     int i = 0;
     int zero = 0;
 
-    do {
+    while (i < 3) {
         fn_803DA600((int *)buf);
         fn_803DA5F8((int *)buf);
         *(int *)(buf + 4) = zero;
         fn_803DA5F0((int *)buf);
         i++;
         buf += 0x890;
-    } while (i < 3);
+    }
     return 0;
 }
 
@@ -1257,16 +1257,9 @@ int fn_803D9D04(void)
     *(unsigned int *)(msg + 0xc) = id;
     *(unsigned int *)msg = sizeof(msg);
     msg[8] = 0;
+    *(unsigned int *)(msg + 0xc) = trk_next_id(lbl_8050F1A8);
     fn_803DCBAC(msg, sizeof(msg));
     return fn_803DC850();
-}
-
-#pragma inline on
-void fn_803D9DFC(void)
-{
-    int dummy[1];
-
-    (void)dummy;
 }
 int fn_803D9E98(void)
 {
@@ -1378,17 +1371,27 @@ int fn_803DA608(int arg0)
 
 extern void DCFlushRange(void *, unsigned long);
 extern void ICInvalidateRange(void *, unsigned long);
+void __dcbf(void *addr, int size);
+void __sync(void);
+void __icbi(void *addr, int size);
+void __isync(void);
+void __dcbst(void *addr, int reg);
+void __dcbf(void *addr, int reg);
+void __icbi(void *addr, int reg);
 void fn_803DA6A0(void *addr, unsigned long size)
 {
     void *p = (void *)((unsigned int)addr & ~0x1f);
     unsigned long len = size + ((unsigned int)addr - (unsigned int)p);
 
     while ((int)len > 0) {
-        DCFlushRange(p, len);
+        __dcbst(p, 1);
+        __dcbf(p, 1);
+        __sync();
+        __icbi(p, 1);
         len -= 0x20;
         p = (char *)p + 0x20;
     }
-    ICInvalidateRange(addr, size);
+    __isync();
 }
 
 void fn_803DA6D8(unsigned char *dst, unsigned char value, unsigned int count)
@@ -1402,9 +1405,9 @@ void fn_803DA6D8(unsigned char *dst, unsigned char value, unsigned int count)
     }
 }
 
-int fn_803DA790(const unsigned char *s)
+int fn_803DA790(const char *s)
 {
-    const unsigned char *p = s - 1;
+    const char *p = s - 1;
     int n = -1;
 
     do {
@@ -1438,12 +1441,17 @@ unsigned int fn_803DA7BC(unsigned char *dst, const unsigned char *src, unsigned 
     unsigned int i;
 
     for (i = 0; i != count; i++) {
-        PPCMtmsr(msr1);
+        mtmsr(msr1);
         dst[i] = src[i];
-        PPCMtmsr(msr2);
+        mtmsr(msr2);
     }
-    PPCMtmsr(saved);
+    mtmsr(saved);
     return saved;
+}
+
+void fn_803DAB40(void *p)
+{
+    *(double *)p = __mffs();
 }
 
 extern unsigned char gTRKState[];
