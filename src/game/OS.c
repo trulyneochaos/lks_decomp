@@ -1364,6 +1364,19 @@ void OSSaveFPUContext(int a, int b)
     __OSSaveFPUContext(a, b, &((OSCtxFPU *)a)->gpr[0]);
 }
 
+void OSSetCurrentContext(void*);
+#pragma global_optimizer off
+void OSSetCurrentContext(void *context)
+{
+    *(void **)0x800000D8 = context;
+    *(void **)0x800000D4 = (void *)((unsigned int)context >> 2);
+    if (context == *(void **)0x800000D8) {
+        *(unsigned int *)((char *)context + 0x19C) |= 0x2000;
+    }
+    __mtmsr(__mfmsr() | 2);
+}
+#pragma global_optimizer reset
+
 unsigned int fn_8039AD70(void)
 {
     return *(const unsigned int *)0x800000D4;
@@ -1410,6 +1423,52 @@ void OSClearContext(void* context)
     *(unsigned short*)((char*)context + 0x1A2) = 0;
     if (context == *(void**)0x800000D8)
         *(void**)0x800000D8 = 0;
+}
+
+void fn_8039AF60(unsigned char* ctx, unsigned int srr0, unsigned int gpr1)
+{
+    *(unsigned int*)(ctx + 0x198) = srr0;
+    *(unsigned int*)(ctx + 0x4) = gpr1;
+    *(unsigned int*)(ctx + 0x19C) = 0x9032;
+    *(unsigned int*)(ctx + 0x80) = 0;
+    *(unsigned int*)(ctx + 0x8C) = 0;
+    *(unsigned int*)(ctx + 0xC) = 0;
+    *(unsigned int*)(ctx + 0x10) = 0;
+    *(unsigned int*)(ctx + 0x14) = 0;
+    *(unsigned int*)(ctx + 0x18) = 0;
+    *(unsigned int*)(ctx + 0x1C) = 0;
+    *(unsigned int*)(ctx + 0x20) = 0;
+    *(unsigned int*)(ctx + 0x24) = 0;
+    *(unsigned int*)(ctx + 0x28) = 0;
+    *(unsigned int*)(ctx + 0x2C) = 0;
+    *(unsigned int*)(ctx + 0x30) = 0;
+    *(unsigned int*)(ctx + 0x38) = 0;
+    *(unsigned int*)(ctx + 0x3C) = 0;
+    *(unsigned int*)(ctx + 0x40) = 0;
+    *(unsigned int*)(ctx + 0x44) = 0;
+    *(unsigned int*)(ctx + 0x48) = 0;
+    *(unsigned int*)(ctx + 0x4C) = 0;
+    *(unsigned int*)(ctx + 0x50) = 0;
+    *(unsigned int*)(ctx + 0x54) = 0;
+    *(unsigned int*)(ctx + 0x58) = 0;
+    *(unsigned int*)(ctx + 0x5C) = 0;
+    *(unsigned int*)(ctx + 0x60) = 0;
+    *(unsigned int*)(ctx + 0x64) = 0;
+    *(unsigned int*)(ctx + 0x68) = 0;
+    *(unsigned int*)(ctx + 0x6C) = 0;
+    *(unsigned int*)(ctx + 0x70) = 0;
+    *(unsigned int*)(ctx + 0x74) = 0;
+    *(unsigned int*)(ctx + 0x78) = 0;
+    *(unsigned int*)(ctx + 0x7C) = 0;
+    *(unsigned int*)(ctx + 0x1A4) = 0;
+    *(unsigned int*)(ctx + 0x1A8) = 0;
+    *(unsigned int*)(ctx + 0x1AC) = 0;
+    *(unsigned int*)(ctx + 0x1B0) = 0;
+    *(unsigned int*)(ctx + 0x1B4) = 0;
+    *(unsigned int*)(ctx + 0x1B8) = 0;
+    *(unsigned int*)(ctx + 0x1BC) = 0;
+    *(unsigned int*)(ctx + 0x1C0) = 0;
+    OSClearContext(ctx);
 }
 
 extern void* memset(void*, int, unsigned long);
