@@ -13,3 +13,33 @@ extern void fn_80115B80(void*, int);
 extern void OSReport(const char*, ...);
 extern int sprintf(char*, const char*, ...);
 extern Types lbl_80473358;
+
+#pragma global_optimizer off
+#pragma cplusplus on
+extern "C" int fn_801E2E30(unsigned long* self, int mode)
+{
+    Types tbl;
+    char buf[0x40];
+    unsigned long v;
+    struct Prefix { int words[3]; };
+    struct Base { int word; };
+    struct Object : Prefix, Base {};
+    Object* p = static_cast<Object*>(static_cast<Base*>(fn_80122A28(self, mode, 2)));
+    if (p == 0) {
+        return 0;
+    }
+    if (self[0] == 0) {
+        v = self[1];
+    } else {
+        tbl = *(const Types *)(const void *)&lbl_80473358;
+        sprintf(buf, lbl_8049D6D8, tbl.p[self[0]], tbl.p[0]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        v = 0;
+    }
+    fn_80115B80(p, v);
+    return 1;
+}
