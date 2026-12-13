@@ -61,7 +61,7 @@ extern "C" Obj8038446C *fn_8038446C(Obj8038446C *self, int *arg, void *extra)
 // --- auto/text_803844F0.c
 #pragma push
 #pragma cplusplus on
-class Dispatch803844F0R {
+class Dispatch803844F0 {
 public:
     virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10(); virtual void unk_0x14();
     virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(int); virtual void unk_0x24();
