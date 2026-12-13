@@ -614,6 +614,11 @@ typedef struct {
     unsigned char pad1[0x17C];
 } Unk_804F72A0;
 extern Unk_804F72A0 lbl_804F72A0[3];
+typedef struct {
+    unsigned char pad0[0x300];
+    unsigned int value;
+} Unk_804F72A0_300;
+extern Unk_804F72A0_300 lbl_804F72A0_300[];
 typedef struct OSSramEx {
     unsigned char pad0[0x1c];
     unsigned short wirelessPadID[4];
@@ -795,10 +800,37 @@ void DBPrintf(const char *fmt, ...)
 {
 }
 
+void __OSGetIOSRev(OSIOSRev *rev)
+{
+    unsigned int a = lbl_80003140;
+    unsigned int b = lbl_80003144;
+    unsigned int t;
+
+    rev->field_0x0 = (unsigned char)(a >> 24);
+    rev->field_0x1 = (unsigned char)(a >> 16);
+    rev->field_0x2 = (unsigned char)(a >> 8);
+    rev->field_0x3 = (unsigned char)a;
+    t = (b >> 24) & 0xF;
+    rev->field_0x4 = (unsigned char)(t + ((b >> 12) & 0xF) * 10);
+    t = (b >> 16) & 0xF;
+    rev->field_0x5 = (unsigned char)(t + ((b >> 8) & 0xF) * 10);
+    rev->field_0x6 = (unsigned short)(((b >> 4) & 0xF) * 10 + (b & 0xF) + 2000);
+}
+
+int InquiryCallback(int result, unsigned int *params)
+{
+    if (params[3] == 0) {
+        *(unsigned short *)0x800030E6 = 1;
+    } else {
+        *(unsigned short *)0x800030E6 = lbl_804F0D00 | 0x8000;
+    }
+    return 0;
+}
+
 void OSExceptionVector(void);
 void fn_80399228(void)
 {
-	OSExceptionVector();
+	((void (*)(void))((char*)OSExceptionVector + 0x38))();
 }
 
 typedef void (*OSExceptionHandlerFn)(unsigned char, void*);
