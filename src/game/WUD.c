@@ -987,20 +987,21 @@ void fn_803D7EF0(TRKEvent *event, int type)
 
 int fn_803D7F08(const TRKEvent *event)
 {
+    TRKEventQueue *q = &lbl_8050D7B0;
     int result = 0;
-    fn_803DA5F8(&lbl_8050D7B0.mutex);
-    if (lbl_8050D7B0.count == 2) {
+
+    fn_803DA5F8(&q->mutex);
+    if (q->count == 2) {
         result = 0x100;
     } else {
-        int index = (lbl_8050D7B0.head + lbl_8050D7B0.count) % 2;
-        fn_8000449C(&lbl_8050D7B0.events[index], event, sizeof(*event));
-        lbl_8050D7B0.events[index].id = lbl_8050D7B0.nextId;
-        if (++lbl_8050D7B0.nextId < 0x100) {
-            lbl_8050D7B0.nextId = 0x100;
-        }
-        ++lbl_8050D7B0.count;
+        TRKEvent *dst = &q->events[q->head + q->count & 1];
+        int id = q->nextId;
+        fn_8000449C(dst, event, sizeof(*event));
+        dst->id = id;
+        q->nextId = q->nextId + 1 < 0x100 ? 0x100 : q->nextId + 1;
+        ++q->count;
     }
-    fn_803DA5F0(&lbl_8050D7B0.mutex);
+    fn_803DA5F0(&q->mutex);
     return result;
 }
 
@@ -1439,6 +1440,12 @@ unsigned int fn_803DA7BC(unsigned char *dst, const unsigned char *src, unsigned 
     }
     PPCMtmsr(saved);
     return saved;
+}
+
+extern unsigned char gTRKState[];
+void TRKTargetSetInputPendingPtr(void *p)
+{
+    *(void **)(gTRKState + 0xa0) = p;
 }
 
 void TRKUARTInterruptHandler(void)
