@@ -122,7 +122,6 @@ public:
     virtual void v115();
     virtual void v116();
     virtual void v117();
-    virtual void v117b();
     virtual void v118();
     virtual void v119();
     virtual void v120();
