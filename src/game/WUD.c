@@ -1620,6 +1620,7 @@ void TRKPostInterruptEvent(void)
     }
 }
 
+int fn_803DBD88(void);
 int fn_803DBD88(void)
 {
     int eventList;
