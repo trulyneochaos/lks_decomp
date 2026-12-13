@@ -8,7 +8,6 @@ public:
     virtual void unk_0x20(); virtual void unk_0x24(); virtual void unk_0x28(); virtual void unk_0x2C();
     virtual void unk_0x30(); virtual void unk_0x34(); virtual void unk_0x38(); virtual void unk_0x3C();
     virtual void unk_0x40(); virtual void unk_0x44();
-    void call40();
 };
 
 #pragma cplusplus reset
