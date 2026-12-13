@@ -754,7 +754,7 @@ void PPCMthid2(register unsigned int value)
 }
 void PPCMtwpar(register unsigned int value)
 {
-    wrL2CR(value);
+    __mtspr(921, value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
@@ -1073,6 +1073,7 @@ void* fn_80399E6C(void* arenaStart, void* arenaEnd, int maxHeaps)
     unsigned long arraySize;
     int i;
     HeapDesc* hd;
+    void* start;
 
     arraySize = sizeof(HeapDesc) * maxHeaps;
     lbl_80557D6C = arenaStart;
@@ -1082,12 +1083,11 @@ void* fn_80399E6C(void* arenaStart, void* arenaEnd, int maxHeaps)
         hd->size = -1;
         hd->free = hd->allocated = 0;
     }
-    lbl_80557D60 = (void*)((unsigned long)arenaEnd & ~31);
     lbl_80557080 = (void*)-1;
-    arenaStart = (void*)((unsigned long)((char*)lbl_80557D6C + arraySize));
-    arenaStart = (void*)(((unsigned long)arenaStart + 31) & ~31);
-    lbl_80557D64 = arenaStart;
-    return arenaStart;
+    lbl_80557D60 = (void*)((unsigned long)arenaEnd & ~31);
+    start = (void*)((char*)lbl_80557D6C + arraySize);
+    lbl_80557D64 = (void*)(((unsigned long)start + 31) & ~31);
+    return (void*)(((unsigned long)start + 31) & ~31);
 }
 
 int fn_80399EDC(void* start, void* end)
@@ -1183,6 +1183,62 @@ void* fn_80399FA8(unsigned long size, unsigned long align)
     arenaLo = (arenaLo + align - 1) & ~(align - 1);
     __OSArenaLo_80557088 = arenaLo;
     return ptr;
+}
+
+void __sync(void);
+unsigned int PPCMfhid0(void);
+void PPCMthid0(unsigned int value);
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
+void DCEnable(void)
+{
+    __sync();
+    wrHID0(PPCMfhid0() | 0x4000);
+}
+#pragma pop
+void DCInvalidateRange(void* addr, unsigned int len)
+{
+    unsigned int n;
+
+    if ((unsigned int)len > 0) {
+        n = (len + ((unsigned int)addr & 0x1F) + 0x1F) >> 5;
+        do {
+            __dcbi(addr, 0);
+            addr = (char*)addr + 0x20;
+            n--;
+        } while (n != 0);
+    }
+}
+
+void DCFlushRange(void* addr, unsigned int len)
+{
+    unsigned int n;
+
+    if ((int)len <= 0)
+        return;
+    n = (len + ((unsigned int)addr & 0x1F) + 0x1F) >> 5;
+    do {
+        __dcbf(addr, 0);
+        addr = (char*)addr + 0x20;
+        n--;
+    } while (n != 0);
+    __sync();
+}
+
+void fn_8039A500(void* addr, unsigned int len)
+{
+    unsigned int n;
+
+    if ((int)len <= 0)
+        return;
+    n = (len + ((unsigned int)addr & 0x1F) + 0x1F) >> 5;
+    do {
+        __dcbst(addr, 0);
+        addr = (char*)addr + 0x20;
+        n--;
+    } while (n != 0);
+    __sync();
 }
 
 unsigned int fn_8039A820(void) { return (__mfhid2() >> 24) & 15u; }
@@ -4553,7 +4609,7 @@ void fn_803B5E84(void) {
 
 void fn_803B5ECC(unsigned int* out)
 {
-    *out = (unsigned int)((Unk_804F72A0*)lbl_804F72A0 + lbl_8055808C * 0x600);
+    *out = (unsigned int)&lbl_804F72A0[lbl_8055808C * 0x600];
 }
 
 void fn_803B5EE8(unsigned int* out)
