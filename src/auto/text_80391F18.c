@@ -12,7 +12,6 @@ public:
     virtual void v5();
     virtual int v6();
     virtual void v7();
-    virtual void v8();
     virtual void v9();
     virtual int v10();
     virtual void v11();
@@ -42,3 +41,22 @@ extern "C" void *fn_800AEE70(void);
 extern "C" unsigned long fn_80090110(void *a, void *b, void *c);
 extern "C" void fn_80391E00(void *, void *);
 extern int lbl_804B21C0;
+
+#pragma cplusplus on
+extern "C" int fn_80391F18(void *a, void *b, void *c)
+{
+    Unk80391F18 msg;
+    void *obj;
+
+    *(void **)&msg.f4 = &lbl_804B21C0;
+    obj = (void *)fn_800B3CE4(fn_800AEE70(), a);
+    if (obj == 0)
+        return 0;
+    msg.f14 = ((CSub *)obj)->v6();
+    msg.f18 = 0;
+    msg.fC = (int)b;
+    msg.f0 = 0;
+    msg.f10 = 0;
+    fn_80090110((char *)fn_80059AB4() + 0x1684, fn_80391E00, &msg);
+    return msg.f10 != 0;
+}
