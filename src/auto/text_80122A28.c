@@ -10,6 +10,9 @@ extern int lbl_805575D8;
 extern int lbl_805575DC;
 extern int lbl_80557778;
 
+int fn_800AEE70(void);
+int fn_800B3E98(int);
+
 int fn_80122A28(char *self, int a, int type);
 void sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
@@ -18,12 +21,10 @@ void OSReport(const char *fmt, ...);
 int fn_80122A28(char *self, int a, int type)
 {
     char out[0x48];
-    int *p;
 
     if (a == type) {
-        p = (int *)(self + ((a - 1) << 3));
-        if (*p == 0) {
-            return p[1];
+        if (*(int *)(self + ((a - 1) << 3)) == 0) {
+            return 1;
         }
     } else {
         NameTbl t = lbl_80466690;
