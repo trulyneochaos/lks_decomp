@@ -494,7 +494,9 @@ void fn_8043FD74(int *p)
     p[0] = -1;
 }
 
-void *fn_80440FCC(void *self, int flag)
+extern int __cntlzw(unsigned int);
+#pragma cplusplus on
+extern "C" void *fn_80440FCC(void *self, int flag)
 {
     if (self != 0) {
         *(char **)self = lbl_804D3220;
@@ -504,14 +506,16 @@ void *fn_80440FCC(void *self, int flag)
             *(void **)((char *)self + 0x58) = 0;
         }
         fn_803C552C((char *)self + 0x3c, (void *)fn_8043DB50, 4, 4);
-        fn_80449E74((int *)((char *)self + 0x18), 0);
+        if ((char *)self + 0x18 != 0) {
+            fn_80449E74((int *)((char *)self + 0x18), 0);
+        }
         if (flag > 0) {
             __dl__FPv(self);
         }
     }
     return self;
 }
-
+#pragma cplusplus reset
 int fn_804417F4(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
@@ -625,6 +629,17 @@ extern "C" void fn_80442CF4(char *self, void *node)
 void* fn_80442D28(char* p) {
     return fn_8043D68C(p + 0x18);
 }
+
+#pragma cplusplus on
+extern "C" void* fn_8043D68C(char* p);
+extern "C" void fn_80442D30(DispatchObject* self, int a, int b)
+{
+    Returned* o = self->slot20(a);
+    if (o != 0) {
+        o->unk_0xE = (b == 0);
+    }
+}
+#pragma cplusplus reset
 
 void fn_804430E8(char *self, char *entry)
 {
