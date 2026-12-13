@@ -4,12 +4,16 @@
 extern "C" char* fn_80291F08(void);
 extern "C" void fn_803A02D0(void* m);
 extern "C" void fn_803A03AC(void* m);
+class LockImpl802849A4 {
+public:
+    int mUnk;
+    LockImpl802849A4(int x) { mUnk = x; fn_803A02D0(fn_80291F08() + 0x354); }
+    ~LockImpl802849A4() { fn_803A03AC(fn_80291F08() + 0x354); }
+};
 class Lock802849A4 {
 public:
-    int unk_0x0;
-    Lock802849A4() { fn_803A02D0(fn_80291F08() + 0x354); }
-    Lock802849A4(int x) { unk_0x0 = x; fn_803A02D0(fn_80291F08() + 0x354); }
-    ~Lock802849A4() { fn_803A03AC(fn_80291F08() + 0x354); }
+    LockImpl802849A4 mImpl;
+    Lock802849A4(int x) : mImpl(x) {}
 };
 class Guard802849A4 {
 public:
