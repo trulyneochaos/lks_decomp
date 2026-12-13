@@ -1639,6 +1639,7 @@ int fn_803DBD88(void)
 
 extern unsigned char fn_803DCF2C(void);
 extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
+extern int fn_803D9F2C(void);
 int fn_803DC61C(int *ctx, int offset, int *out)
 {
     signed char err;
