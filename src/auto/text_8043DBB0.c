@@ -99,6 +99,9 @@ extern float lbl_80495E00;
 #endif
 
 extern void fn_80449EF8(void *list, void *iterator);
+extern void *fn_80449F40(void *list, void *iterator, void *node);
+extern float lbl_80495DB0;
+extern void *lbl_804D3190;
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 extern void *lbl_80554200[];
 extern void fn_803DF160(void *, void *);
@@ -261,7 +264,29 @@ void *fn_8043EB8C(void *self, int deleting)
 }
 
 #pragma cplusplus on
+extern "C" void *fn_8043ED30(char *self, char *name)
+{
+    char *end = self + 0x4;
+    char *node = *(char **)(self + 0x4);
+    for (; node != end; node = *(char **)node) {
+        if (fn_8043DBB0(node + 0x18, name))
+            return node - 4;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8043F5C8(void* p) { DispatchObject* o = *(DispatchObject**)((char*)p + 0x10); if (o) o->slot10(); }
+
+#pragma cplusplus on
+extern "C" void fn_8043F5E8(char *self)
+{
+    DispatchObject *object = *(DispatchObject **)(self + 0x10);
+    if (object != 0)
+        object->slot14(0);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8043F608(void* p)
