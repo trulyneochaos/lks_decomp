@@ -11,7 +11,6 @@ public:
 	int GetKingdomPlanElementTextType(int index, int type);
 	int SetDBFile(char* file, int size);
 	int GetKingdomPlanElementImageType(int index, int type);
-private:
 	void* mPackFile;
 	char* mListName;
 	char* mListText;
@@ -37,21 +36,21 @@ extern "C" int fn_803CE8A4(char* a, const char* b);
 
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
+#pragma optimize_for_size on
 int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
 	return fn_8029F028(mListName);
 }
-
-#pragma optimize_for_size on
+#pragma optimize_for_size reset
 char* CDPMenuKingdomPlanDataBase::GetListName(int index)
 {
-	return fn_8029EFA4(index, mListName);
+	return fn_8029EFA4(index, *(char**)this);
 }
 #pragma optimize_for_size reset
 char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 {
 	index = index + 0;
-	return fn_8029EFA4(index, mListText);
+	return fn_8029EFA4(index, *(char**)this);
 }
 
 char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
