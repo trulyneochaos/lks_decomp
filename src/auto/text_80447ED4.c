@@ -86,10 +86,14 @@ void* fn_8044B204(char* p);
 
 unsigned short fn_8044827C(unsigned char **pp)
 {
+    const char *dot = ".";
     int wide = 0;
     unsigned char *s = *pp;
     unsigned char c = s[0];
     unsigned short result;
+    if (dot[0] == 0) {
+        wide = 0;
+    }
     if ((0x81 <= c && c < 0xa0) || 0xe0 <= c) {
         wide = 1;
     }
@@ -854,7 +858,7 @@ void* fn_8044B204(char* p)
     *(float*)(p + 0x50) = lbl_80495E90;
     *(int*)(p + 0x54) = 4;
     *(int*)(p + 0x58) = 0;
-    *(void**)(p + 0x5c) = lbl_8055426C;
+    *(int**)(p + 0x5c) = lbl_8055426C;
     return p;
 }
 
