@@ -458,8 +458,9 @@ extern "C" void fn_8043F608(void *p)
     if (o != 0)
         o->s1C();
 }
+#pragma cplusplus reset
 
-float fn_8043F628(float *out, char *src)
+void fn_8043F628(float *out, char *src)
 {
     if (src[0x20] == 1) {
         float x = *(float *)(src + 0x18);
@@ -476,7 +477,6 @@ float fn_8043F628(float *out, char *src)
         out[2] = *(float *)(src + 0x18);
         out[3] = *(float *)(src + 0x1c);
     }
-    return 0.0f;
 }
 
 #pragma cplusplus reset
