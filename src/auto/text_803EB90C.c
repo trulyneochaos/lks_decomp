@@ -29,20 +29,20 @@ extern char lbl_804D108C[];
 extern int rfc_alloc_multiplexer_channel(int, int);
 extern void L2CA_ConnectRsp(int, int, int, int, int);
 extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
+extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed(void);
-extern void rfc_port_sm_sabme_wait_ua(void);
-extern void rfc_port_sm_orig_wait_sec_check(void);
-extern void rfc_port_sm_term_wait_sec_check(void);
-extern void rfc_port_sm_opened(void);
-extern void rfc_port_sm_disc_wait_ua(void);
+extern void rfc_port_sm_state_closed_8040CA08(void);
+extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
+extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
+extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
+extern void rfc_port_sm_opened_8040D024(void);
+extern void rfc_port_sm_disc_wait_ua_8040D210(void);
 extern void rfc_check_send_cmd(unsigned char *, int);
 struct s805572A0 { unsigned short a; unsigned short b; };
 void L2CA_DataWrite(unsigned short, void *);
@@ -109,7 +109,7 @@ extern void btm_sco_conn_req(void*, void*);
 extern void gap_btm_cback0(int);
 extern void gap_btm_cback1(void);
 extern void gap_conn_init(void);
-extern void btm_cback(int, int);
+extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
 extern unsigned char lbl_80557438[];
@@ -579,7 +579,7 @@ void fn_803D4D3C(void);
 
 void fn_803D4D40(void);
 
-void fn_803D4D44(void);
+void pow(void);
 
 extern double __ieee754_sqrt(double);
 
@@ -1278,7 +1278,7 @@ int NANDGetLength(int* file, unsigned int* length);
 #pragma optimize_for_size reset
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 
-void nandSplitPerm(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
 
 #pragma inline_depth 0
 void nandGetStatusCallback(int result, void *block);
@@ -1350,7 +1350,7 @@ extern long long OSGetTime(void);
 extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
 extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
 void nandShutdownCallback(int result, int *done);
-int nandOnShutdown(int chan, unsigned int flags);
+int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
 #pragma optimize_for_size reset
 void nandShutdownCallback(int result, int *done);
 
@@ -1775,15 +1775,15 @@ void bta_dm_cancel_rmt_name(void);
 
 extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
 extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback(unsigned char* a, int b, const void* c, int d);
+int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
 
 void bta_dm_pinname_cback(unsigned short* a);
 
-int bta_dm_link_key_request_cback(void);
+int bta_dm_link_key_request_cback_803ED534(void);
 
-int bta_dm_new_link_key_cback(unsigned char* a, int b, unsigned char* c, unsigned char* d);
+int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
 
-int bta_dm_authentication_complete_cback(unsigned char* a, int b, unsigned char* c, int d);
+int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
 
 void bta_dm_local_addr_cback(void* a);
 
@@ -2168,7 +2168,7 @@ void GAP_Init(void);
 void gap_conn_init(void);
 #pragma pop
 
-extern void btm_cback(int, int);
+extern void btm_cback_803FD850(int, int);
 void gap_btm_cback0(int a);
 
 int gap_convert_btm_status(unsigned int param_1);
@@ -2323,7 +2323,7 @@ unsigned char HID_HostCloseDev(unsigned int id);
 unsigned char hidh_conn_disconnect(unsigned int index);
 
 extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind(unsigned int id, int on);
+void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
 
 #pragma optimize_for_size reset
 
@@ -2356,15 +2356,15 @@ unsigned char L2CA_SetTraceLevel(unsigned int v);
 int App_MEMalloc();
 void L2CA_RegisterCompression(void);
 
-extern void l2c_csm_closed(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp(void *, int, void *);
-extern void l2c_csm_config(void *, int, void *);
-extern void l2c_csm_open(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp(void *, int, void *);
+extern void l2c_csm_closed_804044CC(void *, int, void *);
+extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
+extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
+extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
+extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
+extern void l2c_csm_config_80404E54(void *, int, void *);
+extern void l2c_csm_open_8040521C(void *, int, void *);
+extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
+extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
 void l2c_csm_execute(void *entry, int event, void *data);
 
 #pragma opt_loop_invariants off
@@ -2516,20 +2516,20 @@ extern char lbl_804D108C[];
 extern int rfc_alloc_multiplexer_channel(int, int);
 extern void L2CA_ConnectRsp(int, int, int, int, int);
 extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
+extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed(void);
-extern void rfc_port_sm_sabme_wait_ua(void);
-extern void rfc_port_sm_orig_wait_sec_check(void);
-extern void rfc_port_sm_term_wait_sec_check(void);
-extern void rfc_port_sm_opened(void);
-extern void rfc_port_sm_disc_wait_ua(void);
+extern void rfc_port_sm_state_closed_8040CA08(void);
+extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
+extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
+extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
+extern void rfc_port_sm_opened_8040D024(void);
+extern void rfc_port_sm_disc_wait_ua_8040D210(void);
 void rfc_port_sm_execute(int self, int event, int data);
 #pragma global_optimizer reset
 void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
@@ -2720,7 +2720,7 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 #pragma pop
 
-extern void fn_80424398(const char *fmt, ...);
+extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int noAlloc(void);
 
@@ -2836,7 +2836,7 @@ void __a1_3d_data_type(void);
 
 void __a1_unused_report(void);
 
-void fn_80424398(const char *fmt, ...);
+void DEBUGPrint(const char *fmt, ...);
 
 int App_MEMalloc(void *p);
 
@@ -2859,7 +2859,7 @@ int WUDiTerminateDevice(void);
 extern void WUDiRemoveDevice(void *);
 int WUDiDeleteDevice(void);
 
-extern void DeleteAllHandler(void);
+extern void DeleteAllHandler_80425478(void);
 int DeleteAllHandler0(void *arg0, void *arg1);
 
 extern void EnableStackHandler(void);

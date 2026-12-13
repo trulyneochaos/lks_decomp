@@ -13,7 +13,7 @@
 
 // --- auto/text_80279E1C.c
 #pragma push
-void fn_80279E1C(unsigned char *state)
+void StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(unsigned char *state)
 {
     if (state[0x79] == 0) {
         state[0x78] = 1;

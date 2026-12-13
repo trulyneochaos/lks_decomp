@@ -156,7 +156,7 @@ extern char GPFifo[];
 extern unsigned char CPUFifoReady;
 extern unsigned char GPFifoReady;
 void GXCPInterruptHandler(short, void*);
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
@@ -204,7 +204,7 @@ typedef struct {
     unsigned int a1 : 8;
 } GX7CBits;
 extern unsigned long __DSP_init_flag;
-void fn_803BC5F4(const char* fmt, ...);
+void __DSP_debug_printf(const char* fmt, ...);
 extern const char* __DSPVersion;
 typedef struct QNode QNode;
 struct QNode {
@@ -795,7 +795,7 @@ void OSSetPeriodicAlarm(OSAlarm* alarm, long long start, long long period, OSAla
 #pragma pop
 void OSSetAlarmTag(int* p, int v);
 
-int OnReset(int final);
+int OnReset_80399BA4(int final);
 
 void OSSetAlarmUserData(void* self, unsigned int v);
 
@@ -1086,13 +1086,13 @@ void OSInitSemaphore(int *p, int val);
 int OSSignalSemaphore(int *p);
 
 extern long long OSGetTime(void);
-void fn_803A1A38(unsigned int *p, unsigned int value);
+void OSInitStopwatch(unsigned int *p, unsigned int value);
 
-void fn_803A1A64(unsigned char *p);
+void OSStartStopwatch(unsigned char *p);
 
-void fn_803A1AA0(unsigned char *p);
+void OSStopStopwatch(unsigned char *p);
 
-long long fn_803A1B6C(unsigned char *p);
+long long OSCheckStopwatch(unsigned char *p);
 
 extern unsigned char __OSSystemCallVectorStart[];
 extern unsigned char __OSSystemCallVectorEnd[];
@@ -1100,7 +1100,7 @@ extern void DCFlushRangeNoSync(void*, unsigned int);
 extern void ICInvalidateRange(void*, unsigned int);
 void __OSInitSystemCall(void);
 
-void DefaultSwitchThreadCallback(void);
+void DefaultSwitchThreadCallback_803A1C84(void);
 
 void OSInitThreadQueue(unsigned int* p);
 
@@ -1265,7 +1265,7 @@ extern float Unit01;
 #pragma push
 #pragma ppc_ps on
 extern void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
-void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4]);
+void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
 
 #pragma push
 #pragma ppc_ps on
@@ -1317,7 +1317,7 @@ void PSVECAdd(Vec3 *a, Vec3 *b, Vec3 *out);
 float PSVECDotProduct(const float *a, const float *b);
 void C_VECHalfAngle(float *pa, float *pb, float *out);
 
-void fn_803A77A0(Vec3 *v, Vec3 *axis, Vec3 *out);
+void C_VECReflect(Vec3 *v, Vec3 *axis, Vec3 *out);
 
 float PSVECSquareDistance(float *a, float *b);
 
@@ -1457,12 +1457,12 @@ extern unsigned int CurrCommand;
 extern unsigned int jumptable_804C027C[];
 
 void __DVDClearWaitingQueue(void);
-void stateBusy(void);
+void stateBusy_803AB678(void);
 void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
 extern void cbForStateGettingError(void);
-void stateCoverClosed(void);
+void stateCoverClosed_803AA854(void);
 
 void ResetAlarmHandler(void* alarm, void* context);
 void cbForStateReset(unsigned int intType);
@@ -1663,575 +1663,152 @@ unsigned long VIGetRetraceCount(void)
     return retraceCount;
 }
 
-void __VISetFilter4EURGB60(unsigned char v)
-{
-    unsigned char buf[2];
-    buf[0] = 0x6e;
-    buf[1] = v;
-    __VISendI2CData(0xe0, buf, 2);
-    WaitMicroTime(2);
-}
+void __VISetFilter4EURGB60(unsigned char v);
 
-void __VISetCGMS(void)
-{
-    unsigned char buf[3];
-    buf[0] = 5;
-    buf[1] = ((__wd1 & 0xf) << 2) | (__wd0 & 3);
-    buf[2] = __wd2;
-    __VISendI2CData(0xe0, buf, 3);
-    WaitMicroTime(2);
-}
+void __VISetCGMS(void);
 
-void __VISetWSS(void)
-{
-    unsigned char buf[3];
-    buf[0] = 8;
-    buf[1] = ((__gp2 & 0xf) << 4) | (__gp1 & 0xf);
-    buf[2] = ((__gp4 & 7) << 3) | (__gp3 & 7);
-    __VISendI2CData(0xe0, buf, 3);
-    WaitMicroTime(2);
-}
+void __VISetWSS(void);
 
-void __VISetClosedCaption(void)
-{
-    unsigned char buf[5];
-    buf[0] = 0x7a;
-    buf[1] = __cc1 & 0x7f;
-    buf[2] = __cc2 & 0x7f;
-    buf[3] = __cc3 & 0x7f;
-    buf[4] = __cc4 & 0x7f;
-    __VISendI2CData(0xe0, buf, 5);
-    WaitMicroTime(2);
-}
+void __VISetClosedCaption(void);
 
-void __VISetGamma(void)
-{
-    __VISetGammaImm(gammaSet + __gamma * 0x22);
-}
+void __VISetGamma(void);
 
-void VISetGamma(int v)
-{
-    if ((int)__gamma == v) {
-        return;
-    }
-    __gamma = v;
-    Vdac_Flag_Changed |= 0x10;
-}
+void VISetGamma(int v);
 
-void __VISetTrapFilter(void)
-{
-    unsigned char buf[2];
-    buf[0] = 3;
-    if (__filter == 1) {
-        buf[1] = 0;
-    } else {
-        buf[1] = 1;
-    }
-    __VISendI2CData(0xe0, buf, 2);
-    WaitMicroTime(2);
-}
+void __VISetTrapFilter(void);
 
-void __VISetRGBOverDrive(void)
-{
-    unsigned char buf[2];
-    if (Vdac_Flag_Region == 3) {
-        buf[0] = 10;
-        buf[1] = (__level * 2) | 1;
-        __VISendI2CData(0xe0, buf, 2);
-        WaitMicroTime(2);
-    } else {
-        buf[0] = 10;
-        buf[1] = 0;
-        __VISendI2CData(0xe0, buf, 2);
-        WaitMicroTime(2);
-    }
-}
+void __VISetRGBOverDrive(void);
 
-void __VISetRGBModeImm(void)
-{
-    unsigned char buf[2];
-    Vdac_Flag_Region = 3;
-    buf[0] = 1;
-    buf[1] = 3;
-    __VISendI2CData(0xe0, buf, 2);
-    WaitMicroTime(2);
-}
+void __VISetRGBModeImm(void);
 
-int __PADDisableRecalibration(int disable)
-{
-    unsigned char reg;
-    unsigned char old;
-    int enabled;
-
-    enabled = OSDisableInterrupts();
-    reg = *(volatile unsigned char*)0x800030E3;
-    old = (reg >> 6) & 1;
-    *(volatile unsigned char*)0x800030E3 = reg & 0xBF;
-    if (disable != 0) {
-        *(volatile unsigned char*)0x800030E3 |= 0x40;
-    }
-    OSRestoreInterrupts(enabled);
-    return old;
-}
+int __PADDisableRecalibration(int disable);
 
 extern unsigned int __AID_Callback;
 extern unsigned int __AID_Active;
 extern unsigned int __CallbackStack;
 void OSSetCurrentContext(void*);
 void __AICallbackStackSwitch();
-unsigned int AIRegisterDMACallback(unsigned int value)
-{
-    unsigned int old = __AID_Callback;
-    int enabled = OSDisableInterrupts();
-    __AID_Callback = value;
-    OSRestoreInterrupts(enabled);
-    return old;
-}
+unsigned int AIRegisterDMACallback(unsigned int value);
 
-void AIInitDMA(void* addr, int size)
-{
-    unsigned int a = (unsigned int)addr;
-    int enabled = OSDisableInterrupts();
-    *(volatile unsigned short*)0xCC005030 = (*(volatile unsigned short*)0xCC005030 & ~0x1FFF) | (a >> 16);
-    *(volatile unsigned short*)0xCC005032 = (*(volatile unsigned short*)0xCC005032 & ~0xFFE0) | (a & 0xFFFF);
-    *(volatile unsigned short*)0xCC005036 = (*(volatile unsigned short*)0xCC005036 & ~0x7FFF) | ((size >> 5) & 0xFFFF);
-    OSRestoreInterrupts(enabled);
-}
+void AIInitDMA(void* addr, int size);
 
-void AIStartDMA(void)
-{
-    *(unsigned short*)0xCC005036 |= 0x8000;
-}
+void AIStartDMA(void);
 
-void AIStopDMA(void)
-{
-    *(unsigned short*)0xCC005036 &= 0x7fff;
-}
+void AIStopDMA(void);
 
-unsigned int AIGetDMAStartAddr(void)
-{
-    return ((*(volatile unsigned short*)0xCC005030 & 0x1fff) << 16) | (*(volatile unsigned short*)0xCC005032 & 0xffe0);
-}
+unsigned int AIGetDMAStartAddr(void);
 
 extern unsigned long __AI_init_flag;
-unsigned long AICheckInit(void)
-{
-    return __AI_init_flag;
-}
+unsigned long AICheckInit(void);
 
-unsigned int AIGetDSPSampleRate(void)
-{
-    return ((*(volatile unsigned int*)0xCD006C00 >> 6) & 1) ^ 1;
-}
+unsigned int AIGetDSPSampleRate(void);
 
-void __AIDHandler(unsigned int unused, void* ctx)
-{
-    long long context[89];
-    void (*handler)(void);
-
-    *(volatile unsigned short*)0xCC00500A = (*(volatile unsigned short*)0xCC00500A & ~0xA0) | 8;
-    OSClearContext(context);
-    OSSetCurrentContext(context);
-    handler = (void (*)(void))__AID_Callback;
-    if (handler != 0 && __AID_Active == 0) {
-        __AID_Active = 1;
-        if (__CallbackStack != 0) {
-            __AICallbackStackSwitch(handler);
-        } else {
-            handler();
-        }
-        __AID_Active = 0;
-    }
-    OSClearContext(context);
-    OSSetCurrentContext(ctx);
-}
+void __AIDHandler(unsigned int unused, void* ctx);
 
 extern unsigned int __OldStack;
 extern void* __alloca(unsigned int);
-void __AICallbackStackSwitch(void (*handler)(void))
-{
-    void* sp = __alloca(0);
+void __AICallbackStackSwitch(void (*handler)(void));
 
-    __OldStack = (unsigned int)sp;
-    sp = (void*)__CallbackStack;
-    __alloca(8);
-    handler();
-    sp = (void*)__OldStack;
-}
+void AXInit(void);
 
-void AXInit(void)
-{
-    if (__init == 0) {
-        OSRegisterVersion(__AXVersion);
-        __AXInitVoiceStacks();
-        __AXVPBInit();
-        __AXSPBInit();
-        __AXAuxInit();
-        __AXClInit();
-        __AXOutInit(0);
-        __init = 1;
-    }
-}
+void fn_803B5744(void* a, void* b);
 
-void fn_803B5744(void* a, void* b)
-{
-    if (__init == 0) {
-        OSRegisterVersion(__AXVersion);
-        __AXInitVoiceStacks();
-        fn_803B85BC(a, b);
-        __AXSPBInit();
-        __AXAuxInit();
-        __AXClInit();
-        __AXOutInit(0);
-        __init = 1;
-    }
-}
-
-void fn_803B57B8(void)
-{
-    if (__init != 0) {
-        fn_803B7690();
-        __AXAllocInit();
-        fn_803B8888();
-        fn_803B7B6C();
-        fn_803B5E84();
-        fn_803B6FD0();
-        __init = 0;
-    }
-}
+void fn_803B57B8(void);
 
 extern unsigned long __init;
-unsigned long fn_803B5800(void)
-{
-    return __init;
-}
+unsigned long fn_803B5800(void);
 
 extern void* __AXStackHead[];
-void* __AXGetStackHead(int i)
-{
-    return __AXStackHead[i];
-}
+void* __AXGetStackHead(int i);
 
-void __AXServiceCallbackStack(void)
-{
-    int* node;
+void __AXServiceCallbackStack(void);
 
-    node = (int*)__AXCallbackStack;
-    if (node != 0)
-        __AXCallbackStack = node[2];
-    while (node != 0) {
-        if (node[3] != 0) {
-            if (node[4] != 0)
-                ((void (*)(int*))node[4])(node);
-            __AXRemoveFromStack(node);
-            node[0] = (int)__AXStackHead[0];
-            __AXStackHead[0] = node;
-            node[3] = 0;
-        }
-        node = (int*)__AXCallbackStack;
-        if (node != 0)
-            __AXCallbackStack = node[2];
-    }
-}
+void __AXInitVoiceStacks(void);
 
-void __AXInitVoiceStacks(void)
-{
-    int i;
-    *(volatile int*)&__AXCallbackStack = 0;
-    for (i = 0; i < 32; i++) {
-        __AXStackTail[i] = 0;
-        __AXStackHead[i] = 0;
-    }
-}
+void __AXAllocInit(void);
 
-void __AXAllocInit(void)
-{
-    int i;
-    *(volatile int*)&__AXCallbackStack = 0;
-    for (i = 0; i < 32; i++) {
-        __AXStackTail[i] = 0;
-        __AXStackHead[i] = 0;
-    }
-}
+void __AXPushFreeStack(int* node);
 
-void __AXPushFreeStack(int* node)
-{
-    node[0] = (int)__AXStackHead[0];
-    __AXStackHead[0] = node;
-    node[3] = 0;
-}
+void __AXRemoveFromStack(int* p);
 
-void __AXRemoveFromStack(int* p)
-{
-    int idx = p[3];
-    int* head = (int*)__AXStackHead[idx];
-    int* tail = (int*)__AXStackTail[idx];
-    int* next;
-    int* prev;
+void AXFreeVoice(int* p);
 
-    if (head == tail) {
-        __AXStackTail[idx] = 0;
-        __AXStackHead[idx] = 0;
-        return;
-    }
-    if (p == head) {
-        next = (int*)p[0];
-        __AXStackHead[idx] = next;
-        next[1] = 0;
-        return;
-    }
-    if (p == tail) {
-        prev = (int*)p[1];
-        __AXStackTail[idx] = prev;
-        prev[0] = 0;
-        return;
-    }
-    prev = (int*)p[1];
-    next = (int*)p[0];
-    prev[0] = (int)next;
-    next[1] = (int)prev;
-}
+void AXSetVoicePriority(int* p, int idx);
 
-void AXFreeVoice(int* p)
-{
-    int enabled = OSDisableInterrupts();
+void fn_803B5E84(void);
 
-    __AXRemoveFromStack(p);
-    if (*(unsigned short*)((char*)p + 0x38) == 1) {
-        p[8] = 1;
-    }
-    __AXSetPBDefault(p);
-    p[0] = (int)__AXStackHead[0];
-    __AXStackHead[0] = p;
-    p[3] = 0;
-    OSRestoreInterrupts(enabled);
-}
+void __AXGetAuxAInput(unsigned int* out);
 
-void AXSetVoicePriority(int* p, int idx)
-{
-    int enabled = OSDisableInterrupts();
+void __AXGetAuxAOutput(unsigned int* out);
 
-    __AXRemoveFromStack(p);
-    p[0] = (int)__AXStackHead[idx];
-    p[1] = 0;
-    if (__AXStackHead[idx] != 0) {
-        ((int*)__AXStackHead[idx])[1] = (int)p;
-        __AXStackHead[idx] = p;
-    } else {
-        __AXStackHead[idx] = p;
-        __AXStackTail[idx] = p;
-    }
-    p[3] = idx;
-    OSRestoreInterrupts(enabled);
-}
+void __AXGetAuxAInputDpl2(unsigned int* out);
 
-void fn_803B5E84(void) {
-    __AXCallbackAuxA = 0;
-    __AXCallbackAuxB = 0;
-    __AXCallbackAuxC = 0;
-}
-
-void __AXGetAuxAInput(unsigned int* out)
-{
-    if (__AXCallbackAuxA != 0) {
-        *out = (unsigned int)&__AXBufferAuxA[__AXAuxDspWritePosition];
-    } else {
-        *out = 0;
-    }
-}
-
-void __AXGetAuxAOutput(unsigned int* out)
-{
-    *out = (unsigned int)&__AXBufferAuxA[__AXAuxDspReadPosition * 0x600];
-}
-
-void __AXGetAuxAInputDpl2(unsigned int* out)
-{
-    *out = (unsigned int)&__AXBufferAuxA[__AXAuxDspWritePosition].value;
-}
-
-void __AXGetAuxAOutputDpl2R(unsigned int* out)
-{
-    *out = (unsigned int)((char*)&__AXBufferAuxA[__AXAuxDspReadPosition] + 0x180);
-}
+void __AXGetAuxAOutputDpl2R(unsigned int* out);
 
 extern unsigned int __AXAuxDspReadPosition;
 extern Unk_804F72A0 __AXBufferAuxB[3];
-void __AXGetAuxAOutputDpl2Rs(unsigned int* out)
-{
-    *out = (unsigned int)&__AXBufferAuxA[__AXAuxDspReadPosition].value;
-}
+void __AXGetAuxAOutputDpl2Rs(unsigned int* out);
 
-void __AXGetAuxBInput(unsigned int* out)
-{
-    if (__AXCallbackAuxB != 0) {
-        *out = (unsigned int)&__AXBufferAuxB[__AXAuxDspWritePosition];
-    } else {
-        *out = 0;
-    }
-}
+void __AXGetAuxBInput(unsigned int* out);
 
-void __AXGetAuxBInputDpl2(unsigned int* out)
-{
-    *out = (unsigned int)&__AXBufferAuxB[__AXAuxDspWritePosition].value;
-}
+void __AXGetAuxBInputDpl2(unsigned int* out);
 
-void __AXGetAuxBOutputDpl2R(unsigned int* out)
-{
-    *out = (unsigned int)((char*)&__AXBufferAuxB[__AXAuxDspReadPosition] + 0x180);
-}
+void __AXGetAuxBOutputDpl2R(unsigned int* out);
 
-void __AXGetAuxBOutputDpl2Rs(unsigned int* out)
-{
-    *out = (unsigned int)&__AXBufferAuxB[__AXAuxDspReadPosition].value;
-}
+void __AXGetAuxBOutputDpl2Rs(unsigned int* out);
 
-void __AXGetAuxCInput(unsigned int* out)
-{
-    if (__AXCallbackAuxC != 0) {
-        *out = (unsigned int)&__AXBufferAuxC[__AXAuxDspWritePosition * 0x480];
-    } else {
-        *out = 0;
-    }
-}
+void __AXGetAuxCInput(unsigned int* out);
 
-void __AXGetAuxCOutput(unsigned int* out)
-{
-    *out = (unsigned int)&__AXBufferAuxC[__AXAuxDspReadPosition * 0x480];
-}
+void __AXGetAuxCOutput(unsigned int* out);
 
-void AXRegisterAuxACallback(unsigned int a, unsigned int b)
-{
-    int enabled = OSDisableInterrupts();
-    __AXCallbackAuxA = a;
-    __AXContextAuxA = b;
-    if (a == 0)
-        memset(&__clearAuxA, 1, 3);
-    OSRestoreInterrupts(enabled);
-}
+void AXRegisterAuxACallback(unsigned int a, unsigned int b);
 
 extern char __clearAuxB;
-void AXRegisterAuxBCallback(unsigned int a, unsigned int b)
-{
-    int enabled = OSDisableInterrupts();
-    __AXCallbackAuxB = a;
-    __AXContextAuxB = b;
-    if (a == 0)
-        memset(&__clearAuxB, 1, 3);
-    OSRestoreInterrupts(enabled);
-}
+void AXRegisterAuxBCallback(unsigned int a, unsigned int b);
 
 extern char __clearAuxC;
-void AXRegisterAuxCCallback(unsigned int a, unsigned int b)
-{
-    int enabled = OSDisableInterrupts();
-    __AXCallbackAuxC = a;
-    __AXContextAuxC = b;
-    if (a == 0)
-        memset(&__clearAuxC, 1, 3);
-    OSRestoreInterrupts(enabled);
-}
+void AXRegisterAuxCCallback(unsigned int a, unsigned int b);
 
 extern unsigned int __AXCallbackAuxA;
 extern unsigned int __AXContextAuxA;
-void AXGetAuxACallback(unsigned int* a, unsigned int* b) {
-    *a = __AXCallbackAuxA;
-    *b = __AXContextAuxA;
-}
+void AXGetAuxACallback(unsigned int* a, unsigned int* b);
 
 extern unsigned int __AXCallbackAuxB;
 extern unsigned int __AXContextAuxB;
-void AXGetAuxBCallback(unsigned int* a, unsigned int* b) {
-    *a = __AXCallbackAuxB;
-    *b = __AXContextAuxB;
-}
+void AXGetAuxBCallback(unsigned int* a, unsigned int* b);
 
 extern unsigned int __AXCallbackAuxC;
 extern unsigned int __AXContextAuxC;
-void AXGetAuxCCallback(unsigned int* a, unsigned int* b) {
-    *a = __AXCallbackAuxC;
-    *b = __AXContextAuxC;
-}
+void AXGetAuxCCallback(unsigned int* a, unsigned int* b);
 
 extern unsigned long __AXCommandListCycles;
-unsigned long __AXGetCommandListCycles(void)
-{
-    return __AXCommandListCycles;
-}
+unsigned long __AXGetCommandListCycles(void);
 
-void* __AXGetCommandListAddress(void)
-{
-    int i = __AXCommandListPosition;
-    int n = (i + 1) & 1;
-    char* cur = &__AXCommandList[i << 7];
-    char* next = &__AXCommandList[n << 7];
+void* __AXGetCommandListAddress(void);
 
-    __AXCommandListPosition = n;
-    __AXClWrite = next;
-    return cur;
-}
+void __AXClInit(void);
 
-void __AXClInit(void)
-{
-    __AXClMode = 0;
-    __AXCommandListPosition = 0;
-    __AXClWrite = __AXCommandList;
-    __AXCompressor = 1;
-    __AXMasterVolume = 0x8000;
-    __AXAuxAVolume = 0x8000;
-    __AXAuxBVolume = 0x8000;
-    __AXAuxCVolume = 0x8000;
-}
-
-void fn_803B6FD0(void)
-{
-}
+void fn_803B6FD0(void);
 
 extern int __AXClMode;
-void fn_803B6FD4(int arg0) {
-    __AXClMode = arg0;
-}
+void fn_803B6FD4(int arg0);
 
 extern unsigned short __AXAuxAVolume;
-unsigned short fn_803B6FDC(void)
-{
-    return __AXAuxAVolume;
-}
+unsigned short fn_803B6FDC(void);
 
 extern unsigned short __AXAuxBVolume;
-unsigned short fn_803B6FE4(void)
-{
-    return __AXAuxBVolume;
-}
+unsigned short fn_803B6FE4(void);
 
 extern unsigned short __AXAuxCVolume;
-unsigned short fn_803B6FEC(void)
-{
-    return __AXAuxCVolume;
-}
+unsigned short fn_803B6FEC(void);
 
-void fn_803B6FF4(unsigned int value)
-{
-    if (value > 0x8000) {
-        value = 0x8000;
-    }
-    __AXMasterVolume = value;
-}
+void fn_803B6FF4(unsigned int value);
 
-void fn_803B700C(unsigned short value)
-{
-    __AXAuxAVolume = value;
-}
+void fn_803B700C(unsigned short value);
 
-void fn_803B7014(unsigned short value)
-{
-    __AXAuxBVolume = value;
-}
+void fn_803B7014(unsigned short value);
 
-void fn_803B701C(unsigned short value)
-{
-    __AXAuxCVolume = value;
-}
+void fn_803B701C(unsigned short value);
 
 extern int __AXCompressor;
 extern void* __AXClWrite;
@@ -2248,48 +1825,14 @@ extern char lbl_804FAE00[];
 void __AXOutNewFrame(void);
 void* DSPAssertTask(void*);
 void AIInitDMA(void*, int);
-void fn_803B7284(void)
-{
-    unsigned int next;
-
-    if (__AXDSPDoneFlag == 1)
-        return;
-    if (__AXOutDspReady == 1) {
-        __AXOutDspReady = 0;
-        __AXOutNewFrame();
-    } else {
-        __AXOutDspReady = 2;
-        DSPAssertTask(__AXDSPTask);
-    }
-    if (__AXOutputBufferMode == 1) {
-        AIInitDMA(lbl_804FAE00 + __AXAiDmaFrame * 0x180, 0x180);
-        next = __AXAiDmaFrame + 1;
-        next %= 3;
-        if (next != __AXOutFrame)
-            __AXAiDmaFrame = next;
-    }
-}
+void fn_803B7284(void);
 
 extern int __AXDSPInitFlag;
-void __AXDSPInitCallback(void) {
-    __AXDSPInitFlag = 1;
-}
+void __AXDSPInitCallback(void);
 
-void __AXDSPResumeCallback(void) {
-    if (__AXOutDspReady == 2) {
-        __AXOutDspReady = 0;
-        __AXOutNewFrame();
-        if (__AXExceedCallback != 0) {
-            __AXExceedCallback();
-        }
-    } else {
-        __AXOutDspReady = 1;
-    }
-}
+void __AXDSPResumeCallback(void);
 
-void __AXDSPRequestCallback(void)
-{
-}
+void __AXDSPRequestCallback(void);
 
 extern int __AXDramImage[];
 extern int lbl_804C42E0[];
@@ -2305,338 +1848,65 @@ void DSPInit(void);
 unsigned long DSPCheckInit(void);
 void* DSPAddTask(void*);
 #define lbl_804FB280_a ((Ctx *)__AXDSPTask)
-void __AXOutInitDSP(void)
-{
-    __AXAiDmaFrame = 0;
-    __AXDSPInitFlag = (int)lbl_804C42E0;
-    __AXExceedCallback = (void (*)(void))lbl_8055718C;
-    __AXOutThreadQueue[0] = 0;
-    __AXDebugSteppingMode = __AXDSPInitCallback;
-    __AXDramImage[0] = 0x40;
-    lbl_8055718C = 0xcd2;
-    lbl_80557188 = lbl_8055718A;
-    lbl_8055718A = lbl_8055718C;
-    lbl_804FA560_p = __AXDSPResumeCallback;
-    lbl_804FB320_p = __AXDSPDoneCallback;
-    lbl_804C7010_p = __AXDSPRequestCallback;
-    __AXDSPDoneFlag = 0;
-    OSInitThreadQueue((unsigned int*)__AXOutThreadQueue);
-    if (DSPCheckInit() == 0) {
-        DSPInit();
-    }
-    DSPAddTask(__AXDSPTask);
-    while (__AXDSPInitFlag == 0) {
-    }
-}
+void __AXOutInitDSP(void);
 
-void fn_803B7690(void) {
-    int level;
-    int zero = 0;
-    level = OSDisableInterrupts();
-    __AXUserFrameCallback = zero;
-    fn_803BC4F8(__AXDSPTask);
-    OSSleepThread(__AXOutThreadQueue);
-    AIRegisterDMACallback(0);
-    AIStopDMA();
-    __AXExceedCallback = (void (*)(void))zero;
-    OSRestoreInterrupts(level);
-}
+void fn_803B7690(void);
 
 extern unsigned int __AXUserFrameCallback;
-unsigned int AXRegisterCallback(unsigned int value)
-{
-    unsigned int old = __AXUserFrameCallback;
-    int enabled = OSDisableInterrupts();
-    __AXUserFrameCallback = value;
-    OSRestoreInterrupts(enabled);
-    return old;
-}
+unsigned int AXRegisterCallback(unsigned int value);
 
-int AXRmtGetSamplesLeft(void) {
-    int r = __AXRmtDspPtr - 0x24;
-    if (r < 0) {
-        r += __AXRmtBuffLen;
-    }
-    r -= __AXRmtCpuPtr;
-    if (r < 0) {
-        r += __AXRmtBuffLen;
-    }
-    return r;
-}
+int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
 void (*lbl_804FA560_p)(void);
 void DCInvalidateRange(void*, unsigned int);
-int AXRmtGetSamples(int idx, short *dst, int max)
-{
-    short *src;
-    int pos;
-    int count;
-    int i;
-    int ofs;
+int AXRmtGetSamples(int idx, short *dst, int max);
 
-    count = __AXRmtDspPtr - 0x24;
-    if (count < 0) count += __AXRmtBuffLen;
-    count -= __AXRmtCpuPtr;
-    if (count < 0) count += __AXRmtBuffLen;
-    if (max <= count) {
-        goto have;
-    }
-    count = max;
-have:
-    ofs = idx * 0x168;
-    src = (short *)((char *)__AXRmtOutBuffer + ofs);
-    pos = __AXRmtCpuPtr;
-    for (i = 0; i < count; i++) {
-        *dst = src[pos];
-        dst++;
-        pos++;
-        if (pos >= __AXRmtBuffLen) pos = 0;
-    }
-    DCInvalidateRange((char *)__AXRmtOutBuffer + ofs, __AXRmtBuffLen * 2);
-    return count;
-}
+void AXRmtAdvancePtr(int n);
 
-void AXRmtAdvancePtr(int n) {
-    int a = __AXRmtDspPtr - 0x24;
-    if (a < 0) a += __AXRmtBuffLen;
-    a = a - __AXRmtCpuPtr;
-    if (a < 0) a += __AXRmtBuffLen;
-    if (n > a) n = a;
-    {
-        int r = __AXRmtCpuPtr + n;
-        int s = __AXRmtBuffLen;
-        __AXRmtCpuPtr = r;
-        if (r >= s) __AXRmtCpuPtr = r - s;
-    }
-}
-
-void fn_803B7884(int enable)
-{
-    int level = OSDisableInterrupts();
-
-    __AXExceedCallback = (void (*)(void))enable;
-    OSRestoreInterrupts(level);
-}
+void fn_803B7884(int enable);
 
 extern char __AXStudio[];
-void *__AXGetStudio(void)
-{
-    return __AXStudio;
-}
+void *__AXGetStudio(void);
 
 #pragma global_optimizer reset
-void __AXDepopFadeMain(int* a, int* b, short* c) {
-    int v = *a;
-    int q = v / 0x60;
-    if (q != 0) {
-        if (q > 0x14) q = 0x14;
-        if (q < -0x14) q = -0x14;
-        *b = v;
-        *a = *a - q * 0x60;
-        *c = -q;
-        return;
-    }
-    *a = 0;
-    *b = 0;
-    *c = 0;
-}
+void __AXDepopFadeMain(int* a, int* b, short* c);
 
-void __AXDepopFadeRmt(int* a, int* b, short* c) {
-    int v = *a;
-    int q = v / 0x12;
-    if (q != 0) {
-        if (q > 0x14) q = 0x14;
-        if (q < -0x14) q = -0x14;
-        *b = v;
-        *a = *a - q * 0x12;
-        *c = -q;
-        return;
-    }
-    *a = 0;
-    *b = 0;
-    *c = 0;
-}
+void __AXDepopFadeRmt(int* a, int* b, short* c);
 
 extern unsigned int __AXSpbAux3, __AXSpbAux2, __AXSpbAux1, __AXSpbAux0, __AXSpbMain3, __AXSpbMain2, __AXSpbMain1, __AXSpbMain0, __AXSpbACS, __AXSpbACR, __AXSpbACL, __AXSpbABS, __AXSpbABR, __AXSpbABL, __AXSpbAAS, __AXSpbAAR, __AXSpbAAL, __AXSpbAS, __AXSpbAR, __AXSpbAL;
 extern char __s_AXPB[], __s_AXITD[], __s_AXVPB[];
-void __AXSPBInit(void)
-{
-    __AXSpbAux3 = 0;
-    __AXSpbAux2 = 0;
-    __AXSpbAux1 = 0;
-    __AXSpbAux0 = 0;
-    __AXSpbMain3 = 0;
-    __AXSpbMain2 = 0;
-    __AXSpbMain1 = 0;
-    __AXSpbMain0 = 0;
-    __AXSpbACS = 0;
-    __AXSpbACR = 0;
-    __AXSpbACL = 0;
-    __AXSpbABS = 0;
-    __AXSpbABR = 0;
-    __AXSpbABL = 0;
-    __AXSpbAAS = 0;
-    __AXSpbAAR = 0;
-    __AXSpbAAL = 0;
-    __AXSpbAS = 0;
-    __AXSpbAR = 0;
-    __AXSpbAL = 0;
-}
+void __AXSPBInit(void);
 
-void fn_803B7B6C(void)
-{
-}
+void fn_803B7B6C(void);
 
 extern unsigned long __AXNumVoices;
-unsigned long __AXGetNumVoices(void)
-{
-    return __AXNumVoices;
-}
+unsigned long __AXGetNumVoices(void);
 
 extern unsigned long __AXPB;
-unsigned long __AXGetPBs(void)
-{
-    return __AXPB;
-}
+unsigned long __AXGetPBs(void);
 
-void __AXSetPBDefault(int* q)
-{
-    unsigned char* p = (unsigned char*)q;
-    *(unsigned short*)(p + 0x38) = 0;
-    *(unsigned short*)(p + 0x6c) = 0;
-    *(unsigned int*)(p + 0x1c) = 0x18a80024;
-    *(unsigned short*)(p + 0xe2) = 0;
-    *(unsigned short*)(p + 0xea) = 0;
-    *(unsigned short*)(p + 0xfe) = 0;
-    *(unsigned short*)(p + 0x13c) = 0;
-    *(unsigned short*)(p + 0x132) = 0;
-    *(unsigned short*)(p + 0x134) = 0;
-    *(unsigned short*)(p + 0x136) = 0;
-    *(unsigned short*)(p + 0x138) = 0;
-    *(unsigned short*)(p + 0x13a) = 0;
-}
+void __AXSetPBDefault(int* q);
 
-void __AXVPBInit(void)
-{
-    __AXMaxVoices = 0x60;
-    __AXPB = (unsigned long)__s_AXPB;
-    __AXITD = (unsigned long)__s_AXITD;
-    __AXVPB = (unsigned long)__s_AXVPB;
-    __AXVPBInitCommon();
-}
+void __AXVPBInit(void);
 
-void fn_803B85BC(void *pa, void *pb)
-{
-    unsigned long a = (unsigned long)pa;
-    unsigned long b = (unsigned long)pb;
-    if (a > 0x60) return;
-    if (b == 0) return;
-    if ((b & 0x1f) != 0) return;
-    __AXMaxVoices = a;
-    __AXPB = b;
-    __AXITD = b + a * 0x140;
-    __AXVPB = __AXITD + a * 0x40;
-    __AXVPBInitCommon();
-}
+void fn_803B85BC(void *pa, void *pb);
 
-void fn_803B8888(void)
-{
-    __AXPB = 0;
-    __AXITD = 0;
-    __AXVPB = 0;
-    __AXMaxVoices = 0;
-}
+void fn_803B8888(void);
 
-void AXSetVoiceState(char *o, unsigned int v)
-{
-    int en = OSDisableInterrupts();
-    if (*(unsigned short *)(o + 0x38) == v) {
-        OSRestoreInterrupts(en);
-        return;
-    }
-    *(unsigned short *)(o + 0x38) = v;
-    *(unsigned int *)(o + 0x1c) |= 4;
-    if (v == 0) *(unsigned int *)(o + 0x20) = 1;
-    OSRestoreInterrupts(en);
-}
+void AXSetVoiceState(char *o, unsigned int v);
 
-void AXSetVoiceAddr(char *param_1, unsigned int *param_2)
-{
-  unsigned short uVar1;
-  unsigned int level;
-  level = OSDisableInterrupts();
-  *((unsigned int *) (param_1 + 0x96)) = param_2[0];
-  *((unsigned int *) (param_1 + 0x9a)) = param_2[1];
-  *((unsigned int *) (param_1 + 0x9e)) = param_2[2];
-  *((unsigned int *) (param_1 + 0xa2)) = param_2[3];
-  uVar1 = *((unsigned short *) (((char *) param_2) + 2));
-  switch (uVar1)
-  {
-    case 10:
-      *((unsigned int *) (param_1 + 0xa6)) = 0;
-      *((unsigned int *) (param_1 + 0xaa)) = 0;
-      *((unsigned int *) (param_1 + 0xae)) = 0;
-      *((unsigned int *) (param_1 + 0xb2)) = 0;
-      *((unsigned int *) (param_1 + 0xb6)) = 0;
-      *((unsigned int *) (param_1 + 0xba)) = 0;
-      *((unsigned int *) (param_1 + 0xbe)) = 0;
-      *((unsigned int *) (param_1 + 0xc2)) = 0;
-      *((unsigned int *) (param_1 + 0xc6)) = 0x8000000;
-      *((unsigned int *) (param_1 + 0xca)) = 0;
-      break;
+void AXSetVoiceAddr(char *param_1, unsigned int *param_2);
 
-    case 0x19:
-      *((unsigned int *) (param_1 + 0xa6)) = 0;
-      *((unsigned int *) (param_1 + 0xaa)) = 0;
-      *((unsigned int *) (param_1 + 0xae)) = 0;
-      *((unsigned int *) (param_1 + 0xb2)) = 0;
-      *((unsigned int *) (param_1 + 0xb6)) = 0;
-      *((unsigned int *) (param_1 + 0xba)) = 0;
-      *((unsigned int *) (param_1 + 0xc6)) = 0x1000000;
-      *((unsigned int *) (param_1 + 0xbe)) = 0;
-      *((unsigned int *) (param_1 + 0xc2)) = 0;
-      *((unsigned int *) (param_1 + 0xca)) = 0;
-      break;
-
-  }
-
-  *((unsigned int *) (param_1 + 0x1c)) = ((*((unsigned int *) (param_1 + 0x1c))) & 0xFFFF87FF) | 0x8400;
-  OSRestoreInterrupts(level);
-}
-
-void AXGetLpfCoefs(unsigned int n, short *b, short *a)
-{
-    float f = lbl_8055EFA0 - (float)cos(lbl_8055EFA4 * (float)n / lbl_8055EFA8);
-    float g = f * f;
-    int v = (int)(lbl_8055EFB0 * -((float)sqrt(g - lbl_8055EFAC) - f));
-    *a = v;
-    *b = 0x7fff - (unsigned short)v;
-}
+void AXGetLpfCoefs(unsigned int n, short *b, short *a);
 
 extern int __AXMaxDspCycles;
-void AXSetMaxDspCycles(int arg0) {
-    __AXMaxDspCycles = arg0;
-}
+void AXSetMaxDspCycles(int arg0);
 
 extern unsigned long __AXMaxVoices;
-unsigned long AXGetMaxVoices(void)
-{
-    return __AXMaxVoices;
-}
+unsigned long AXGetMaxVoices(void);
 
-E38 *__AXGetCurrentProfile(void)
-{
-    unsigned int i;
-    unsigned int n;
-    if (__AXProfileInitialized != 0) {
-        i = __AXCurrentProfile;
-        n = __AXMaxProfiles;
-        __AXCurrentProfile = (i + 1) % n;
-        return __AXProfile + i;
-    }
-    return 0;
-}
+E38 *__AXGetCurrentProfile(void);
 
 void AXFXReverbHiInit(char *s);
 
@@ -2648,7 +1918,7 @@ void AXFXReverbHiCallback(char* p);
 
 int AXFXReverbHiExpGetMemSize(char* p);
 
-int fn_803B8E94(int* p);
+int AXFXReverbHiExpSettingsUpdate(int* p);
 
 void AXFXReverbHiExpShutdown(int* p);
 
@@ -2669,8 +1939,8 @@ void fn_803BA61C(void* p);
 
 void fn_803BA628(unsigned int a, unsigned int b);
 
-extern unsigned int lbl_80557190;
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXAlloc;
+extern unsigned int __AXFXFree;
 void fn_803BA634(unsigned int* a, unsigned int* b);
 
 void fn_803BA648(int *p);
@@ -2694,7 +1964,7 @@ void *fn_803BC4F8(void *vp);
 
 void *DSPAssertTask(void *vp);
 
-void fn_803BC5F4(const char *fmt, ...);
+void __DSP_debug_printf(const char *fmt, ...);
 
 #pragma optimize_for_size on
 void __DSP_insert_task(void* p);

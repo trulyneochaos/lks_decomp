@@ -29,20 +29,20 @@ extern char lbl_804D108C[];
 extern int rfc_alloc_multiplexer_channel(int, int);
 extern void L2CA_ConnectRsp(int, int, int, int, int);
 extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
+extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed(void);
-extern void rfc_port_sm_sabme_wait_ua(void);
-extern void rfc_port_sm_orig_wait_sec_check(void);
-extern void rfc_port_sm_term_wait_sec_check(void);
-extern void rfc_port_sm_opened(void);
-extern void rfc_port_sm_disc_wait_ua(void);
+extern void rfc_port_sm_state_closed_8040CA08(void);
+extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
+extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
+extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
+extern void rfc_port_sm_opened_8040D024(void);
+extern void rfc_port_sm_disc_wait_ua_8040D210(void);
 extern void rfc_check_send_cmd(unsigned char *, int);
 struct s805572A0 { unsigned short a; unsigned short b; };
 void L2CA_DataWrite(unsigned short, void *);
@@ -109,7 +109,7 @@ extern void btm_sco_conn_req(void*, void*);
 extern void gap_btm_cback0(int);
 extern void gap_btm_cback1(void);
 extern void gap_conn_init(void);
-extern void btm_cback(int, int);
+extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
 extern unsigned char lbl_80557438[];
@@ -579,7 +579,7 @@ void fn_803D4D3C(void);
 
 void fn_803D4D40(void);
 
-void fn_803D4D44(void);
+void pow(void);
 
 extern double __ieee754_sqrt(double);
 
@@ -1278,7 +1278,7 @@ int NANDGetLength(int* file, unsigned int* length);
 #pragma optimize_for_size reset
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 
-void nandSplitPerm(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
 
 #pragma inline_depth 0
 void nandGetStatusCallback(int result, void *block);
@@ -1350,7 +1350,7 @@ extern long long OSGetTime(void);
 extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
 extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
 void nandShutdownCallback(int result, int *done);
-int nandOnShutdown(int chan, unsigned int flags);
+int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
 #pragma optimize_for_size reset
 void nandShutdownCallback(int result, int *done);
 
@@ -1734,15 +1734,15 @@ void bta_dm_cancel_rmt_name(void);
 
 extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
 extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback(unsigned char* a, int b, const void* c, int d);
+int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
 
 void bta_dm_pinname_cback(unsigned short* a);
 
-int bta_dm_link_key_request_cback(void);
+int bta_dm_link_key_request_cback_803ED534(void);
 
-int bta_dm_new_link_key_cback(unsigned char* a, int b, unsigned char* c, unsigned char* d);
+int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
 
-int bta_dm_authentication_complete_cback(unsigned char* a, int b, unsigned char* c, int d);
+int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
 
 void bta_dm_local_addr_cback(void* a);
 
@@ -2127,7 +2127,7 @@ void GAP_Init(void);
 void gap_conn_init(void);
 #pragma pop
 
-extern void btm_cback(int, int);
+extern void btm_cback_803FD850(int, int);
 void gap_btm_cback0(int a);
 
 int gap_convert_btm_status(unsigned int param_1);
@@ -2282,7 +2282,7 @@ unsigned char HID_HostCloseDev(unsigned int id);
 unsigned char hidh_conn_disconnect(unsigned int index);
 
 extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind(unsigned int id, int on);
+void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
 
 #pragma optimize_for_size reset
 
@@ -2315,15 +2315,15 @@ unsigned char L2CA_SetTraceLevel(unsigned int v);
 int App_MEMalloc();
 void L2CA_RegisterCompression(void);
 
-extern void l2c_csm_closed(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp(void *, int, void *);
-extern void l2c_csm_config(void *, int, void *);
-extern void l2c_csm_open(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp(void *, int, void *);
+extern void l2c_csm_closed_804044CC(void *, int, void *);
+extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
+extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
+extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
+extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
+extern void l2c_csm_config_80404E54(void *, int, void *);
+extern void l2c_csm_open_8040521C(void *, int, void *);
+extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
+extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
 void l2c_csm_execute(void *entry, int event, void *data);
 
 #pragma opt_loop_invariants off
@@ -2475,20 +2475,20 @@ extern char lbl_804D108C[];
 extern int rfc_alloc_multiplexer_channel(int, int);
 extern void L2CA_ConnectRsp(int, int, int, int, int);
 extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
+extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed(void);
-extern void rfc_port_sm_sabme_wait_ua(void);
-extern void rfc_port_sm_orig_wait_sec_check(void);
-extern void rfc_port_sm_term_wait_sec_check(void);
-extern void rfc_port_sm_opened(void);
-extern void rfc_port_sm_disc_wait_ua(void);
+extern void rfc_port_sm_state_closed_8040CA08(void);
+extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
+extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
+extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
+extern void rfc_port_sm_opened_8040D024(void);
+extern void rfc_port_sm_disc_wait_ua_8040D210(void);
 void rfc_port_sm_execute(int self, int event, int data);
 #pragma global_optimizer reset
 void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
@@ -2791,16 +2791,16 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 #pragma pop
 
-extern void fn_80424398(const char *fmt, ...);
+extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int noAlloc(void) {
-    fn_80424398(lbl_804CED34);
+    DEBUGPrint(lbl_804CED34);
     return 0;
 }
 
 extern const char lbl_804CED50[];
 int noFree(void) {
-    fn_80424398(lbl_804CED50);
+    DEBUGPrint(lbl_804CED50);
     return 0;
 }
 
@@ -2926,9 +2926,9 @@ void WPADiRecvCallback(int index)
     if (v <= 4) {
         r = WPADiHIDParser(v);
         if (r != 0)
-            fn_80424398(lbl_804CEF28, r);
+            DEBUGPrint(lbl_804CEF28, r);
     } else {
-        fn_80424398(lbl_804CEF40, v);
+        DEBUGPrint(lbl_804CEF40, v);
     }
 }
 
@@ -3016,7 +3016,7 @@ int WPADSetSamplingCallback(int idx, int value)
     int level;
     unsigned char* p;
     int old;
-    fn_80424398(lbl_804CEF6C);
+    DEBUGPrint(lbl_804CEF6C);
     level = OSDisableInterrupts();
     p = _wpdcb[idx];
     old = *(int*)(p + 0x8a8);
@@ -3030,7 +3030,7 @@ int WPADSetConnectCallback(int idx, int value)
     int level;
     unsigned char* p;
     int old;
-    fn_80424398(lbl_804CEF88);
+    DEBUGPrint(lbl_804CEF88);
     level = OSDisableInterrupts();
     p = _wpdcb[idx];
     old = *(int*)(p + 0x8a4);
@@ -3044,7 +3044,7 @@ int WPADSetExtensionCallback(int idx, int value)
     int level;
     unsigned char* p;
     int old;
-    fn_80424398(lbl_804CEFA4);
+    DEBUGPrint(lbl_804CEFA4);
     level = OSDisableInterrupts();
     p = _wpdcb[idx];
     old = *(int*)(p + 0x8a0);
@@ -3311,338 +3311,84 @@ void __a1_unused_report(void)
 {
 }
 
-void fn_80424398(const char *fmt, ...)
-{
-}
+void DEBUGPrint(const char *fmt, ...);
 
-int App_MEMalloc(void *p)
-{
-    fn_8042939C(lbl_804D09C4);
-    return (*(int (**)(void *))(_wcb + 0x6f4))(p);
-}
+int App_MEMalloc(void *p);
 
-void App_MEMfree(int a)
-{
-    extern char lbl_804D09D4[];
-    fn_8042939C(lbl_804D09D4);
-    (*(void (**)(int))(_wcb + 0x6f8))(a);
-}
+void App_MEMfree(int a);
 
-void SyncFlushCallback(int a)
-{
-    extern char lbl_804D09E4[];
-    fn_8042939C(lbl_804D09E4, a, _wcb[0xc]);
-    if (_wcb[0xc] != 0) {
-        if (a == 0)
-            _wcb[0xc] = 0x17;
-        else
-            _wcb[0xc] = 0xff;
-    }
-}
+void SyncFlushCallback(int a);
 
-void DeleteFlushCallback(int a)
-{
-    extern char lbl_804D0A08[];
-    fn_8042939C(lbl_804D0A08, a, _wcb[0xd]);
-    if (_wcb[0xd] != 0)
-        _wcb[0xd] = 8;
-}
+void DeleteFlushCallback(int a);
 
-void ShutFlushCallback(int a)
-{
-    fn_8042939C(lbl_804D0A30, a, _wcb[0x11]);
-    _wcb[0x11] = 3;
-}
+void ShutFlushCallback(int a);
 
-void InitFlushCallback(int a)
-{
-    fn_8042939C(lbl_804D0A58, a, _wcb[0x10]);
-    _wcb[0x10] = 4;
-}
+void InitFlushCallback(int a);
 
 extern unsigned char __WUDHandlerStack[];
 extern void SyncHandler(void);
-int SyncHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, SyncHandler, __WUDHandlerStack + 0x1000);
-}
+int SyncHandler0(void *arg0, void *arg1);
 
-int WUDiTerminateDevice(void)
-{
-  int i;
-  unsigned char *p;
-  unsigned char *base = _wcb;
-  p = base + 0xe4;
-  i = 0;
-  for (; i < 10; i++, p += 0x60)
-  {
-    if (p[0x59] > 1)
-    {
-      btm_remove_acl(p + 0x40);
-    }
-  }
-
-  p = base + 0x4a4;
-  for (i = 0; i < 6; i++, p = p + 0x60)
-  {
-    if (p[0x59] > 1)
-    {
-      btm_remove_acl(p + 0x40);
-    }
-  }
-
-  return 3;
-}
+int WUDiTerminateDevice(void);
 
 extern void WUDiRemoveDevice(void *);
-int WUDiDeleteDevice(void) {
-    int i;
-    unsigned char *entry;
-    unsigned char *base = _wcb;
-    int enabled = OSDisableInterrupts();
-    unsigned char state = base[0x6e5];
-    OSRestoreInterrupts(enabled);
-    if (state) return 3;
-    entry = base + 0xe4;
-    i = 0;
-    do {
-        if (entry[0x59] == 1) WUDiRemoveDevice(entry + 0x40);
-        ++i;
-        entry += 0x60;
-    } while (i < 10);
-    entry = base + 0x4a4;
-    i = 0;
-    do {
-        if (entry[0x59] == 1) WUDiRemoveDevice(entry + 0x40);
-        ++i;
-        entry += 0x60;
-    } while (i < 6);
-    return 5;
-}
+int WUDiDeleteDevice(void);
 
-extern void DeleteAllHandler(void);
-int DeleteAllHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, DeleteAllHandler, __WUDHandlerStack + 0x1000);
-}
+extern void DeleteAllHandler_80425478(void);
+int DeleteAllHandler0(void *arg0, void *arg1);
 
 extern void EnableStackHandler(void);
-int EnableStackHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, EnableStackHandler, __WUDHandlerStack + 0x1000);
-}
+int EnableStackHandler0(void *arg0, void *arg1);
 
 extern void InitHandler(void);
-int InitHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, InitHandler, __WUDHandlerStack + 0x1000);
-}
+int InitHandler0(void *arg0, void *arg1);
 
 extern unsigned int _readNand;
 extern int SCSetBtCmpDevInfoArray(void *);
-void ShutdownHandler(void)
-{
-    unsigned char *base = _wcb;
-    unsigned char *p = base;
-    unsigned int flags;
-    unsigned int a;
-    unsigned int b;
-    switch (p[0x11]) {
-    case 1:
-        flags = _readNand;
-        if (SCCheckStatus() == 1)
-            break;
-        a = SCSetBtDeviceInfoArray(base + 0x750);
-        b = SCSetBtCmpDevInfoArray(base + 0x1d60);
-        if ((flags & a & b) != 0) {
-            p[0x11] = 2;
-            SCFlushAsync(ShutFlushCallback);
-        } else {
-            p[0x11] = 3;
-        }
-        break;
-    case 3:
-        OSCancelAlarm(p + 0x710);
-        BTA_DisableBluetooth();
-        break;
-    }
-}
+void ShutdownHandler(void);
 
 extern void ShutdownHandler(void);
-int ShutdownHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, ShutdownHandler, __WUDHandlerStack + 0x1000);
-}
+int ShutdownHandler0(void *arg0, void *arg1);
 
-void WUDRegisterAllocator(int a, int b) {
-    int enabled = OSDisableInterrupts();
-    unsigned char *base = _wcb;
-    *(int *)(base + 0x6f4) = a;
-    *(int *)(base + 0x6f8) = b;
-    OSRestoreInterrupts(enabled);
-}
+void WUDRegisterAllocator(int a, int b);
 
 #pragma dont_inline on
-void WUDGetAllocatedMemSize(void)
-{
-    __ntd_get_allocated_mem_size();
-}
+void WUDGetAllocatedMemSize(void);
 
 extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
-int WUDGetStatus(void)
-{
-    int level = OSDisableInterrupts();
-    unsigned char result = _wcb[0x708];
-    OSRestoreInterrupts(level);
-    return (signed char)result;
-}
+int WUDGetStatus(void);
 
-unsigned char WUDGetBufferStatus(void) {
-    int enabled = OSDisableInterrupts();
-    unsigned char *base = _wcb;
-    unsigned short first = *(unsigned short *)(base + 0x744);
-    unsigned short last = *(unsigned short *)(base + 0x746);
-    unsigned char count = last - first;
-    OSRestoreInterrupts(enabled);
-    return count;
-}
+unsigned char WUDGetBufferStatus(void);
 
 #pragma global_optimizer off
-void WUDSetSniffMode(int channel, int size)
-{
-    unsigned char *base = _wcb;
-    struct {
-        unsigned short min;
-        unsigned short max;
-        unsigned short latency;
-        unsigned short timeout;
-        unsigned char mode;
-    } params;
-    if (size > 0)
-        params.mode = 2;
-    else
-        params.mode = 0;
-    params.min = size;
-    params.max = size;
-    params.latency = 1;
-    params.timeout = 0;
-    BTM_SetPowerMode(base[0x70a], channel, &params);
-}
+void WUDSetSniffMode(int channel, int size);
 #pragma global_optimizer reset
-int WUDSetSyncSimpleCallback(int value)
-{
-    extern const char lbl_804D0CEC[];
-    int enabled;
-    int previous;
-    fn_8042939C(lbl_804D0CEC);
-    enabled = OSDisableInterrupts();
-    previous = *(int *)(_wcb + 4);
-    *(int *)(_wcb + 4) = value;
-    OSRestoreInterrupts(enabled);
-    return previous;
-}
+int WUDSetSyncSimpleCallback(int value);
 
 extern char lbl_804D0D3C[];
 extern char lbl_804D09D4[];
 extern char lbl_804D09E4[];
 extern char lbl_804D0A08[];
 extern void StartSyncDevice(int, int, int, int);
-void WUDStartFastSyncSimple(void)
-{
-    fn_8042939C(lbl_804D0D3C);
-    StartSyncDevice(1, -1, 0, 1);
-}
+void WUDStartFastSyncSimple(void);
 
 extern const char lbl_804D0D70[];
 extern int _abortSync;
 extern void BTA_DmSearchCancel(void);
 #pragma global_optimizer off
-int WUDCancelSyncDevice(void)
-{
-    int enabled;
-    int result;
-    unsigned char *base;
-    fn_8042939C(lbl_804D0D70);
-    _abortSync = 1;
-    base = _wcb;
-    result = 0;
-    enabled = OSDisableInterrupts();
-    if ((int)base[0x708] == 3) {
-        if ((signed char)base[0x6e8] != 0) {
-            if (base[0xc] == 3)
-                BTA_DmSearchCancel();
-            base[0x6e8] = 0;
-        }
-        result = 1;
-    }
-    OSRestoreInterrupts(enabled);
-    return result;
-}
+int WUDCancelSyncDevice(void);
 
 #pragma global_optimizer off
-int WUDStopSyncSimple(void)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D0D88[];
-    extern void fn_8042939C(const char *, ...);
-    int level;
-    int result;
-    unsigned char *p;
-    fn_8042939C(lbl_804D0D88);
-    p = _wcb;
-    result = 0;
-    level = OSDisableInterrupts();
-    if ((int)p[0x708] == 3) {
-        if (*(signed char *)(p + 0x6e8)) {
-            if (p[0xc] == 3)
-                BTA_DmSearchCancel();
-            p[0x6e8] = 0;
-        }
-        result = 1;
-    }
-    OSRestoreInterrupts(level);
-    return result;
-}
+int WUDStopSyncSimple(void);
 #pragma global_optimizer reset
-void *WUDSetHidRecvCallback(void *callback)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D0DEC[];
-    extern void fn_8042939C(const char *, ...);
-    void *previous;
-    int level;
-    fn_8042939C(lbl_804D0DEC);
-    level = OSDisableInterrupts();
-    previous = *(void **)(_wcb + 0x6ec);
-    *(void **)(_wcb + 0x6ec) = callback;
-    OSRestoreInterrupts(level);
-    return previous;
-}
+void *WUDSetHidRecvCallback(void *callback);
 
-void *WUDSetHidConnCallback(void *callback)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D0E08[];
-    extern void fn_8042939C(const char *, ...);
-    void *previous;
-    int level;
-    fn_8042939C(lbl_804D0E08);
-    level = OSDisableInterrupts();
-    previous = *(void **)(_wcb + 0x6f0);
-    *(void **)(_wcb + 0x6f0) = callback;
-    OSRestoreInterrupts(level);
-    return previous;
-}
+void *WUDSetHidConnCallback(void *callback);
 
-void WUDSetVisibility(unsigned char a, unsigned char b)
-{
-    int level = OSDisableInterrupts();
-    _wcb[0x6eb] = a;
-    _wcb[0x6ea] = b;
-    OSRestoreInterrupts(level);
-    BTA_DmSetVisibility(a, b);
-}
+void WUDSetVisibility(unsigned char a, unsigned char b);
 
 #pragma global_optimizer reset
-void reset_again_cb(void)
-{
-    WUDiInitSub();
-}
+void reset_again_cb(void);
 
 extern void BTM_DeviceReset(unsigned int);
 extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
@@ -3650,155 +3396,30 @@ extern void reset_again_cb(void);
 extern unsigned char patch_install[];
 extern unsigned char install_num;
 extern unsigned char patch_num;
-void install_patch_cb(int a)
-{
-    unsigned char buf[0x100];
-    unsigned char count;
-    int n;
+void install_patch_cb(int a);
 
-    if (a != 0) {
-        if (patch_num == install_num) {
-            BTM_DeviceReset((unsigned int)reset_again_cb);
-            return;
-        }
-        n = patch_num - install_num;
-        count = n < 0x13 ? n : 0x13;
-        buf[0] = count;
-        memcpy(buf + 1, patch_install + 1 + install_num * 0xd, count * 0xd);
-        install_num += count;
-        BTM_VendorSpecificCommand(0xfc4f, count * 0xd + 1, buf, install_patch_cb);
-        return;
-    }
-    BTM_DeviceReset((unsigned int)reset_again_cb);
-}
-
-void* WUDiGetDevInfo(void* key)
-{
-    unsigned char* base = _wcb;
-    unsigned char* p;
-    void* result = 0;
-    int level;
-    int i;
-    level = OSDisableInterrupts();
-    p = base + 0x124;
-    for (i = 0; i < 10; i++) {
-        if (memcmp(p, key, 6) == 0) {
-            result = base + i * 0x60 + 0xe4;
-            break;
-        }
-        p += 0x60;
-    }
-    if (result == 0) {
-        p = base + 0x4e4;
-        for (i = 0; i < 6; i++) {
-            if (memcmp(p, key, 6) == 0) {
-                result = base + i * 0x60 + 0x4a4;
-                break;
-            }
-            p += 0x60;
-        }
-    }
-    OSRestoreInterrupts(level);
-    return result;
-}
+void* WUDiGetDevInfo(void* key);
 
 extern int fn_80434B9C(void*, void*);
 extern const char lbl_804D1074[];
-void* WUDiGetNewDevInfo(void)
-{
-    unsigned char* p = _wcb;
-    void* result = 0;
-    void** q;
-    int level;
-    int i;
-    level = OSDisableInterrupts();
-    if (_wcb[0x6e9] == 0) {
-        for (i = 0; i < 10; i++) {
-            if (p[0x13d] == 0) {
-                fn_8042939C(lbl_804D1074, i);
-                result = _wcb + i * 0x60 + 0xe4;
-                break;
-            }
-            p += 0x60;
-        }
-    } else {
-        q = *(void***)(_wcb + 0x18);
-        result = *q;
-    }
-    OSRestoreInterrupts(level);
-    return result;
-}
+void* WUDiGetNewDevInfo(void);
 
-int WUDIsBusy(void)
-{
-    unsigned char* b = _wcb;
-    int level = OSDisableInterrupts();
-    if (b[0xc] == 0 && b[0xd] == 0 && b[0xf] == 4 && b[0x10] == 5) {
-        OSRestoreInterrupts(level);
-        return 0;
-    }
-    OSRestoreInterrupts(level);
-    return 1;
-}
+int WUDIsBusy(void);
 
-void CleanupCallback(int a)
-{
-    unsigned char* base = _wcb;
-    if (a == 0) {
-        _initialized = 0;
-        base[0x708] = 0;
-    } else {
-        fn_8042939C(lbl_804D108C);
-    }
-}
+void CleanupCallback(int a);
 
 extern char lbl_804D14A8[];
 extern char lbl_804D14C4[];
 extern unsigned int _dev_handle_to_bda[];
-void WUDDeviceStatusCallback(unsigned int status)
-{
-    fn_8042939C(lbl_804D14A8);
-    if (status == 2)
-        OSReport(lbl_804D14C4);
-}
+void WUDDeviceStatusCallback(unsigned int status);
 
-unsigned int _WUDGetDevAddr(unsigned int index)
-{
-    int level = OSDisableInterrupts();
-    unsigned int value;
-    if (index < 16)
-        value = _dev_handle_to_bda[(unsigned char)index];
-    else
-        value = 0;
-    OSRestoreInterrupts(level);
-    return value;
-}
+unsigned int _WUDGetDevAddr(unsigned int index);
 
 #pragma global_optimizer off
-int _WUDGetQueuedSize(signed char chan) {
-    unsigned short value;
-    int level = OSDisableInterrupts();
-    if (chan >= 0 && chan < 16) {
-        value = _dev_handle_queue_size[chan];
-    } else {
-        value = 0;
-    }
-    OSRestoreInterrupts(level);
-    return value;
-}
+int _WUDGetQueuedSize(signed char chan);
 
 extern unsigned short _dev_handle_notack_num[];
-int _WUDGetNotAckedSize(signed char chan) {
-    unsigned short value;
-    int level = OSDisableInterrupts();
-    if (chan >= 0 && chan < 16) {
-        value = _dev_handle_notack_num[chan];
-    } else {
-        value = 0;
-    }
-    OSRestoreInterrupts(level);
-    return value;
-}
+int _WUDGetNotAckedSize(signed char chan);
 
 #pragma global_optimizer reset
 extern unsigned char s_usb_log;
@@ -3806,189 +3427,53 @@ extern unsigned char s_usb_err;
 extern char lbl_80557480[4];
 extern char lbl_804CE658[];
 extern void vprintf(const char *, va_list);
-unsigned char _WUDGetLinkNumber(void)
-{
-    int enabled = OSDisableInterrupts();
-    unsigned char state = _wcb[0x6e5];
-    OSRestoreInterrupts(enabled);
-    return state;
-}
+unsigned char _WUDGetLinkNumber(void);
 
 #pragma global_optimizer off
-void bta_hh_co_data(int event, void *data, int length, int a, int b, int status)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D1A40[];
-    extern void fn_8042939C(const char *, ...);
-    void (*callback)(int, void *, int);
-    unsigned char *base = _wcb;
-    if ((unsigned int)status == 3) {
-        callback = *(void (**)(int, void *, int))(base + 0x6ec);
-        if (callback)
-            callback(event, data, length);
-    } else {
-        fn_8042939C(lbl_804D1A40, status);
-    }
-}
+void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
 
-void bta_hh_co_open(void)
-{
-    extern const char lbl_804D1A58[];
-    extern void fn_8042939C(const char *, ...);
-    fn_8042939C(lbl_804D1A58);
-}
+void bta_hh_co_open(void);
 
-void bta_hh_co_close(void)
-{
-    extern const char lbl_804D1A6C[];
-    extern void fn_8042939C(const char *, ...);
-    fn_8042939C(lbl_804D1A6C);
-}
+void bta_hh_co_close(void);
 
 #pragma global_optimizer reset
-int bta_dm_co_get_compress_memory(void)
-{
-    return 0x0;
-}
+int bta_dm_co_get_compress_memory(void);
 
-void fn_8042939C(const char *fmt, ...)
-{
-}
+void fn_8042939C(const char *fmt, ...);
 
 extern unsigned char lbl_805526E8[];
 extern void fn_804293FC(int, void*, int);
-void fn_804293EC(int a)
-{
-    fn_804293FC(a, lbl_805526E8, 0);
-}
+void fn_804293EC(int a);
 
 #pragma fp_contract off
-void fn_8042957C(int index, float x, float y)
-{
-    unsigned char *p = lbl_80552988 + index * 0x538;
-    if (0.0f != y) {
-        unsigned short a = (int)(0.5f + 200.0f * x);
-        unsigned short b = (int)(0.5f + 200.0f * y);
-        *(unsigned short *)(p + 0x4d0) = a;
-        *(unsigned short *)(p + 0x4d2) = b;
-    } else {
-        *(unsigned short *)(p + 0x4d0) = 40000;
-        *(unsigned short *)(p + 0x4d2) = 0;
-    }
-    *(unsigned short *)(p + 0x4cc) = 0;
-    *(unsigned short *)(p + 0x4ce) = *(unsigned short *)(p + 0x4d0);
-    *(unsigned short *)(p + 0x4d4) = 0;
-    *(unsigned short *)(p + 0x4d6) = *(unsigned short *)(p + 0x4d0);
-}
+void fn_8042957C(int index, float x, float y);
 #pragma fp_contract reset
-void fn_8042960C(int i, float a, float b) {
-    unsigned char *p = lbl_80552988 + i * 0x538;
-    *(float *)(p + 0x84) = a;
-    *(float *)(p + 0x88) = b;
-}
+void fn_8042960C(int i, float a, float b);
 
 extern unsigned char lbl_80552988[];
-void fn_80429628(int i, float a, float b)
-{
-    unsigned char* p = lbl_80552988 + i * 0x538;
-    *(float*)(p + 0x8c) = a;
-    *(float*)(p + 0x90) = b;
-}
+void fn_80429628(int i, float a, float b);
 
-void fn_80429644(int i, float a, float b) {
-    unsigned char* p = lbl_80552988 + i * 0x538;
-    *(float*)(p + 0x94) = a;
-    *(float*)(p + 0x98) = b;
-}
+void fn_80429644(int i, float a, float b);
 
-void fn_80429660(int idx, float a, float b)
-{
-    unsigned char* p = lbl_80552988 + idx * 0x538;
-    *(float*)(p + 0x9c) = a;
-    *(float*)(p + 0xa0) = b;
-}
+void fn_80429660(int idx, float a, float b);
 
 #pragma fp_contract off
-void fn_804299E4(unsigned char *self, float *value, float target)
-{
-    float current = *value;
-    float delta = target - current;
-    float limit, factor;
-    if (*(int *)(self + 0x534) == 0) {
-        if (delta < 0.0f)
-            factor = -delta;
-        else
-            factor = delta;
-        limit = *(float *)(self + 0x9c);
-        if (factor >= limit) {
-            factor = 1.0f;
-        } else {
-            factor = factor / limit;
-            factor *= factor;
-            factor *= factor;
-        }
-        factor *= *(float *)(self + 0xa0);
-        *value += factor * delta;
-    } else {
-        limit = *(float *)(self + 0x9c);
-        if (delta < -limit)
-            *value = current + *(float *)(self + 0xa0) * (delta + limit);
-        else if (delta > limit)
-            *value = current + *(float *)(self + 0xa0) * (delta - limit);
-    }
-}
+void fn_804299E4(unsigned char *self, float *value, float target);
 #pragma fp_contract reset
 extern float lbl_805574C0;
 extern float kp_err_dist_min;
 extern float kp_dist_vv1;
-void fn_8042C2F8(void)
-{
-    float value = lbl_805574C0;
-    int enabled = OSDisableInterrupts();
-    int i;
-    unsigned char *p;
-    lbl_805574C0 = value;
-    kp_dist_vv1 = kp_err_dist_min = value / 0.38386398553848267f;
-    OSRestoreInterrupts(enabled);
-    i = 3;
-    p = lbl_80552988 + 3 * 0x538;
-    if (WPADGetStatus() == 3) {
-        do {
-            WPADControlMotor(i, 0);
-            p[0x51d] = 1;
-            p -= 0x538;
-        } while (--i >= 0);
-    }
-}
+void fn_8042C2F8(void);
 
 #pragma fp_contract reset
 
-void fn_8042C398(int param_1)
-{
-    *((unsigned char *)lbl_80552988 + param_1 * 0x538 + 0x520) = 0;
-}
+void fn_8042C398(int param_1);
 
-void fn_8042C3B4(int i) {
-    unsigned char *p = lbl_80552988 + i * 0x538;
-    p[0x520] = 1;
-}
+void fn_8042C3B4(int i);
 
-void fn_8042C6A8(int index, int result)
-{
-    unsigned char *p = lbl_80552988 + index * 0x538;
-    if (result == 0 && *(void (**)(int, int))(p + 0x4d8) && p[0x523] == 0) {
-        int status = 1;
-        p[0x523] = 1;
-        (*(void (**)(int, int))(p + 0x4d8))(index, status);
-        p[0x522] = 0;
-    }
-    p[0x51f] = 0;
-}
+void fn_8042C6A8(int index, int result);
 
-int TPLGet(unsigned char* p, unsigned int idx)
-{
-    return *(int*)(p + 8) + (idx % *(unsigned int*)(p + 4)) * 8;
-}
+int TPLGet(unsigned char* p, unsigned int idx);
 
 extern float lbl_805574C0, kp_err_dist_min, kp_dist_vv1;
 extern const float lbl_8055F7CC;

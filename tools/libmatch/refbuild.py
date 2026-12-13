@@ -83,7 +83,11 @@ def dtk_jobs(repo: Path, version: str, module: str, inc, outdir: Path):
             if not isinstance(r.options["source"], str):
                 continue  # source=False: asm-only / no source object
             src_dir = Path(r.options["src_dir"] or "src")
-            src = src_dir / r.options["source"]
+            source = r.options["source"]
+            strip = lib.get("strip_prefix")  # e.g. zeldaret/tp's RevolutionLib
+            if strip and source.startswith(strip):
+                source = source[len(strip):]
+            src = src_dir / source
             if not inc.search(str(src)) and not inc.search(str(lib.get("lib", ""))):
                 continue
             if src.suffix not in (".c", ".cpp", ".cp", ".s"):

@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_802806A4(void *p);
+extern void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *p);
 void detail_FreeAmbientArg__Q34nw4r3snd14Sound3DManagerFPvPCQ44nw4r3snd6detail10BasicSound(void *p, int flag)
 {
     if (flag == 0)
         return;
-    fn_802806A4((char *)p + 8);
+    FreeImpl__Q44nw4r3snd6detail8PoolImplFPv((char *)p + 8);
 }
 
 void __ct__Q34nw4r3snd12Sound3DParamFv(void *p)

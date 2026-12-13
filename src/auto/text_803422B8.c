@@ -4,7 +4,7 @@
 extern const float lbl_8055E7A0;
 extern void PSMTXCopy(void *, void *);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(void *, float, float, float);
-extern void fn_803A680C(void *, void *, void *);
+extern void PSMTXConcat(void *, void *, void *);
 void fn_803422B8(unsigned char *self, int *p)
 {
     char m[48];
@@ -15,6 +15,6 @@ void fn_803422B8(unsigned char *self, int *p)
     y = *(float *)(self + 0x5c);
     x = *(float *)(self + 0x58);
     MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(s, lbl_8055E7A0 * x, lbl_8055E7A0 * y, lbl_8055E7A0 * z);
-    fn_803A680C(m, s, m);
+    PSMTXConcat(m, s, m);
     PSMTXCopy(m, (void *)p[0]);
 }

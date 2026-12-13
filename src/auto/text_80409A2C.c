@@ -29,20 +29,20 @@ extern char lbl_804D108C[];
 extern int rfc_alloc_multiplexer_channel(int, int);
 extern void L2CA_ConnectRsp(int, int, int, int, int);
 extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
+extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed(void);
-extern void rfc_port_sm_sabme_wait_ua(void);
-extern void rfc_port_sm_orig_wait_sec_check(void);
-extern void rfc_port_sm_term_wait_sec_check(void);
-extern void rfc_port_sm_opened(void);
-extern void rfc_port_sm_disc_wait_ua(void);
+extern void rfc_port_sm_state_closed_8040CA08(void);
+extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
+extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
+extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
+extern void rfc_port_sm_opened_8040D024(void);
+extern void rfc_port_sm_disc_wait_ua_8040D210(void);
 extern void rfc_check_send_cmd(unsigned char *, int);
 struct s805572A0 { unsigned short a; unsigned short b; };
 void L2CA_DataWrite(unsigned short, void *);
@@ -109,7 +109,7 @@ extern void btm_sco_conn_req(void*, void*);
 extern void gap_btm_cback0(int);
 extern void gap_btm_cback1(void);
 extern void gap_conn_init(void);
-extern void btm_cback(int, int);
+extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
 extern unsigned char lbl_80557438[];
@@ -579,7 +579,7 @@ void fn_803D4D3C(void);
 
 void fn_803D4D40(void);
 
-void fn_803D4D44(void);
+void pow(void);
 
 extern double __ieee754_sqrt(double);
 
@@ -1278,7 +1278,7 @@ int NANDGetLength(int* file, unsigned int* length);
 #pragma optimize_for_size reset
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 
-void nandSplitPerm(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
 
 #pragma inline_depth 0
 void nandGetStatusCallback(int result, void *block);
@@ -1350,7 +1350,7 @@ extern long long OSGetTime(void);
 extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
 extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
 void nandShutdownCallback(int result, int *done);
-int nandOnShutdown(int chan, unsigned int flags);
+int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
 #pragma optimize_for_size reset
 void nandShutdownCallback(int result, int *done);
 
@@ -1734,15 +1734,15 @@ void bta_dm_cancel_rmt_name(void);
 
 extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
 extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback(unsigned char* a, int b, const void* c, int d);
+int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
 
 void bta_dm_pinname_cback(unsigned short* a);
 
-int bta_dm_link_key_request_cback(void);
+int bta_dm_link_key_request_cback_803ED534(void);
 
-int bta_dm_new_link_key_cback(unsigned char* a, int b, unsigned char* c, unsigned char* d);
+int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
 
-int bta_dm_authentication_complete_cback(unsigned char* a, int b, unsigned char* c, int d);
+int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
 
 void bta_dm_local_addr_cback(void* a);
 
@@ -2127,7 +2127,7 @@ void GAP_Init(void);
 void gap_conn_init(void);
 #pragma pop
 
-extern void btm_cback(int, int);
+extern void btm_cback_803FD850(int, int);
 void gap_btm_cback0(int a);
 
 int gap_convert_btm_status(unsigned int param_1);
@@ -2282,7 +2282,7 @@ unsigned char HID_HostCloseDev(unsigned int id);
 unsigned char hidh_conn_disconnect(unsigned int index);
 
 extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind(unsigned int id, int on);
+void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
 
 #pragma optimize_for_size reset
 
@@ -2315,15 +2315,15 @@ unsigned char L2CA_SetTraceLevel(unsigned int v);
 int App_MEMalloc();
 void L2CA_RegisterCompression(void);
 
-extern void l2c_csm_closed(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp(void *, int, void *);
-extern void l2c_csm_config(void *, int, void *);
-extern void l2c_csm_open(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp(void *, int, void *);
+extern void l2c_csm_closed_804044CC(void *, int, void *);
+extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
+extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
+extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
+extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
+extern void l2c_csm_config_80404E54(void *, int, void *);
+extern void l2c_csm_open_8040521C(void *, int, void *);
+extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
+extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
 void l2c_csm_execute(void *entry, int event, void *data);
 
 #pragma opt_loop_invariants off
@@ -2525,100 +2525,16 @@ void Port_TimeOutCloseMux(unsigned int id)
 
 extern const char lbl_804CD6A8[];
 extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self)
-{
-    int *p;
-    while (GKI_dequeue((int *)(self + 0x30)))
-        GKI_freebuf((int *)(self + 0x30));
-    *(int *)(self + 0x40) = 0;
-    while (GKI_dequeue((int *)(self + 0x18)))
-        GKI_freebuf((int *)(self + 0x18));
-    *(int *)(self + 0x28) = 0;
-    self[2] = 0;
-    if (!self[0x68]) {
-        if (rfc_cb[0x414] >= 5)
-            ((void (*)(int, const char *))LogMsg_0)(0x90004, lbl_804CD6A8);
-        p = (int *)*(int *)(self + 0x6c);
-        if (p) {
-            *(unsigned char *)((unsigned char *)p + self[0xd] + 0x24) = 0;
-            rfc_check_mcb_active((unsigned char *)*(int *)(self + 0x6c));
-        }
-        rfc_port_timer_stop(self);
-        memset(self, 0, 0xa4);
-    }
-}
+void port_release_port(unsigned char *self);
 
 #pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index)
-{
-    extern unsigned char rfc_cb[];
-    unsigned char slot;
-    if (!p)
-        return 0;
-    if (index > 0x3d)
-        return 0;
-    slot = (p + index)[0x24];
-    if (!slot)
-        return 0;
-    return rfc_cb + (slot - 1) * 0xa4 + 0x68;
-}
+unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
 #pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id)
-{
-    extern unsigned char rfc_cb[];
-    unsigned int odd = id & 1;
-    int previous = id - 1;
-    unsigned short i;
-    for (i = 0; i < 5; i++) {
-        unsigned char *p = rfc_cb + i * 0xa4 + 0x68;
-        if (p[1] && *(unsigned int *)(p + 0x6c) == 0) {
-            unsigned char slot = p[0xd];
-            if (slot == id)
-                return p;
-            if (odd && (int)slot == previous) {
-                p[0xd] = slot + 1;
-                return p;
-            }
-        }
-    }
-    return 0;
-}
+unsigned char *port_find_dlci_port(unsigned int id);
 #pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry)
-{
-    unsigned char *other;
-    unsigned int state = 0;
-    if (entry[0x24] != 0 || (other = *(unsigned char **)(entry + 0x6c)) == 0 ||
-        other[0x71] == 0 || *(unsigned int *)(entry + 0x28) > 8000 ||
-        *(unsigned short *)(entry + 0x20) > 0x10)
-        state = 1;
-    if (entry[0x25] == state)
-        return 0;
-    entry[0x25] = state;
-    if (state != 0)
-        return 0x10000;
-    return 0x30000;
-}
+int port_flow_control_user(unsigned char *entry);
 
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value)
-{
-    unsigned int changed = value ^ old;
-    unsigned int flags = 0;
-    if (changed & 1) {
-        flags |= 0x10;
-        if (value & 1) flags |= 0x800;
-    }
-    if (changed & 2) {
-        flags |= 8;
-        if (value & 2) flags |= 0x400;
-    }
-    if (changed & 4) flags |= 0x100;
-    if (changed & 8) {
-        flags |= 0x20;
-        if (value & 8) flags |= 0x1000;
-    }
-    return *(unsigned int *)(entry + 0x88) & flags;
-}
+unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
 extern void L2CA_Register(int);
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
@@ -2630,36 +2546,9 @@ extern void RFCOMM_QoSViolationInd(void);
 extern void RFCOMM_BufDataInd(void);
 extern void RFCOMM_CongestionStatusInd(void);
 #pragma global_optimizer off
-void rfcomm_l2cap_if_init(void)
-{
-    void (**callbacks)(void) = (void (**)(void))(rfc_cb + 0x14);
-    callbacks[0] = (void (*)(void))RFCOMM_ConnectInd;
-    callbacks[1] = RFCOMM_ConnectCnf;
-    callbacks[2] = 0;
-    callbacks[3] = RFCOMM_ConfigInd;
-    callbacks[4] = RFCOMM_ConfigCnf;
-    callbacks[5] = RFCOMM_DisconnectInd;
-    callbacks[6] = 0;
-    callbacks[7] = RFCOMM_QoSViolationInd;
-    callbacks[8] = RFCOMM_BufDataInd;
-    callbacks[9] = RFCOMM_CongestionStatusInd;
-    L2CA_Register(3);
-}
+void rfcomm_l2cap_if_init(void);
 
-void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d)
-{
-    unsigned char local;
-    int r;
-    local = d;
-    r = rfc_alloc_multiplexer_channel(a, 0);
-    ((unsigned int*)(rfc_cb + 0x3c))[b - 0x40] = r;
-    if (r == 0) {
-        L2CA_ConnectRsp(a, local, b, 4, 0);
-    } else {
-        *(short*)(r + 0x68) = b;
-        rfc_mx_sm_execute((void*)r, 0xa, (unsigned short*)&local);
-    }
-}
+void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d);
 
 #pragma global_optimizer reset
 extern unsigned char hcisu_h2_cb[];
@@ -2668,29 +2557,13 @@ void UUSB_Open(void *, void (*)(void));
 void UUSB_Close(void);
 void UUSB_Unregister(void);
 void hcisu_h2_send_msg_now(void *, int);
-void RFCOMM_QoSViolationInd(void)
-{
-}
+void RFCOMM_QoSViolationInd(void);
 
 extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
-void rfc_save_lcid_mcb(unsigned int v, int i)
-{
-    ((unsigned int*)(rfc_cb + 0x3c))[i - 0x40] = v;
-}
+void rfc_save_lcid_mcb(unsigned int v, int i);
 
-void rfc_mx_sm_execute(void* self, int event, unsigned short* data)
-{
-    switch ((unsigned int)*(unsigned char*)((char*)self + 0x6c)) {
-    case 0: rfc_mx_sm_state_idle(self, event, data); return;
-    case 1: rfc_mx_sm_state_wait_conn_cnf(self, event, data); return;
-    case 2: rfc_mx_sm_state_configure(self, event, data); return;
-    case 3: rfc_mx_sm_sabme_wait_ua(self, event, data); return;
-    case 4: rfc_mx_sm_state_wait_sabme(self, event, data); return;
-    case 5: rfc_mx_sm_state_connected(self, event, data); return;
-    case 6: rfc_mx_sm_state_disc_wait_ua(self, event, data); return;
-    }
-}
+void rfc_mx_sm_execute(void* self, int event, unsigned short* data);
 
 extern int _initialized;
 extern unsigned char _wcb[];
@@ -2698,569 +2571,113 @@ extern char lbl_804D108C[];
 extern int rfc_alloc_multiplexer_channel(int, int);
 extern void L2CA_ConnectRsp(int, int, int, int, int);
 extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
+extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
+extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed(void);
-extern void rfc_port_sm_sabme_wait_ua(void);
-extern void rfc_port_sm_orig_wait_sec_check(void);
-extern void rfc_port_sm_term_wait_sec_check(void);
-extern void rfc_port_sm_opened(void);
-extern void rfc_port_sm_disc_wait_ua(void);
-void rfc_port_sm_execute(int self, int event, int data)
-{
-    int e = event;
-    if (self == 0) {
-        if (rfc_cb[0x414] >= 2) {
-            ((void (*)(int, void*, int))LogMsg_1)(0x90001, lbl_804CDAE8, e);
-        }
-        return;
-    }
-    switch (*(unsigned char*)(self + 0x68)) {
-    case 0: rfc_port_sm_state_closed(); break;
-    case 1: rfc_port_sm_sabme_wait_ua(); break;
-    case 2: rfc_port_sm_orig_wait_sec_check(); break;
-    case 3: rfc_port_sm_term_wait_sec_check(); break;
-    case 4: rfc_port_sm_opened(); break;
-    case 5: rfc_port_sm_disc_wait_ua(); break;
-    }
-}
+extern void rfc_port_sm_state_closed_8040CA08(void);
+extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
+extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
+extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
+extern void rfc_port_sm_opened_8040D024(void);
+extern void rfc_port_sm_disc_wait_ua_8040D210(void);
+void rfc_port_sm_execute(int self, int event, int data);
 #pragma global_optimizer reset
-void rfc_process_rls(unsigned char *p, int status, unsigned char *event)
-{
-    unsigned char *entry;
-    unsigned char flags;
-    if (status) {
-        PORT_LineStatusInd(p, event[0], event[9]);
-        rfc_send_rls(p, event[0], 0, event[9]);
-    } else {
-        entry = port_find_mcb_dlci_port(p, event[0]);
-        if (entry) {
-            flags = entry[0x69];
-            if (!(flags & 0x10)) {
-                goto done;
-            } else {
-                entry[0x69] = flags & ~0x10;
-                rfc_port_timer_stop(entry);
-            }
-        }
-    }
-done:
-    return;
-}
+void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
 #pragma global_optimizer reset
-void rfc_process_nsc(void) { }
+void rfc_process_nsc(void);
 
-void rfc_process_test_rsp(int a, void* b)
-{
-    GKI_freebuf(b);
-}
+void rfc_process_test_rsp(int a, void* b);
 
-void rfc_process_fcon(unsigned char *p, int status)
-{
-    if (status) {
-        rfc_cb[0x64] = 0;
-        rfc_send_fcon(p, 0);
-        if (p[0x73] == 0)
-            PORT_FlowInd(p, 0, 1);
-    }
-}
+void rfc_process_fcon(unsigned char *p, int status);
 
-void rfc_process_fcoff(unsigned char *p, int status)
-{
-    if (status) {
-        rfc_cb[0x64] = 1;
-        if (p[0x73] == 0)
-            PORT_FlowInd(p, 0, 0);
-        rfc_send_fcoff(p, 0);
-    }
-}
+void rfc_process_fcoff(unsigned char *p, int status);
 
-void rfc_process_l2cap_congestion(unsigned char *p, int mode)
-{
-    p[0x73] = mode;
-    if (mode == 0)
-        rfc_check_send_cmd(p, 0);
-    if (rfc_cb[0x64] == 0) {
-        if (mode == 0)
-            PORT_FlowInd(p, 0, 1);
-        else
-            PORT_FlowInd(p, 0, 0);
-    }
-}
+void rfc_process_l2cap_congestion(unsigned char *p, int mode);
 
-void rfc_set_port_state(unsigned char *out, unsigned char *in)
-{
-    unsigned short *flags = (unsigned short *)(in + 0x12);
-    if (*flags & 0x1)
-        out[0] = in[10];
-    if (*flags & 0x2)
-        out[1] = in[11];
-    if (*flags & 0x4)
-        out[2] = in[12];
-    if (*flags & 0x8)
-        out[3] = in[13];
-    if (*flags & 0x10)
-        out[4] = in[14];
-    if (*flags & 0x3f00)
-        out[5] = in[15];
-    if (*flags & 0x20)
-        out[7] = in[16];
-    if (*flags & 0x40)
-        out[8] = in[17];
-}
+void rfc_set_port_state(unsigned char *out, unsigned char *in);
 
-void RFCOMM_StartRsp(void *self, unsigned short value)
-{
-    unsigned short arg = value;
-    rfc_mx_sm_execute(self, 7, &arg);
-}
+void RFCOMM_StartRsp(void *self, unsigned short value);
 
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index)
-{
-    unsigned char *entry = port_find_mcb_dlci_port(p, index);
-    if (p[0x6c] != 5)
-        PORT_DlcEstablishCnf(p, index, 0, 1);
-    else
-        rfc_port_sm_execute((int)entry, 9, 0);
-}
+void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
 
-void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status)
-{
-    unsigned short result = status;
-    unsigned char *p = port_find_mcb_dlci_port(self, index);
-    if (self[0x6c] != 5 && result == 0)
-        PORT_DlcReleaseInd(self, index);
-    else
-        rfc_port_sm_execute((int)p, 0xb, (int)&result);
-}
+void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
 
 extern void rfc_send_pn(char *, int, int, int, int, int);
-void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e)
-{
-    if ((unsigned char)self[0x6c] == 5)
-        rfc_send_pn(self, a, 0, b, c, e);
-}
+void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e);
 
-void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode)
-{
-    unsigned char *p = port_find_mcb_dlci_port(self, index);
-    if (self[0x6c] != 5) {
-        PORT_PortNegCnf(self, index, 0, 1);
-    } else {
-        if (mode == 0)
-            p[0x69] |= 2;
-        else
-            p[0x69] |= 4;
-        rfc_send_rpn(self, index, 1, mode, 0x3f7f);
-        rfc_port_timer_start(p, 0x3c);
-    }
-}
+void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode);
 
-void RFCOMM_PortNegRsp(char *self, int a, int b, int c)
-{
-    if ((unsigned char)self[0x6c] == 5)
-        rfc_send_rpn(self, a, 0, b, c);
-}
+void RFCOMM_PortNegRsp(char *self, int a, int b, int c);
 
-void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode)
-{
-    unsigned char *p = port_find_mcb_dlci_port(self, index);
-    if (!(p[2] == 2 && p[0x68] == 4))
-        return;
-    p[0x64] |= 1;
-    p[0x69] |= 8;
-    rfc_send_msc(self, index, 1, mode);
-    rfc_port_timer_start(p, 0x3c);
-}
+void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode);
 
 #pragma global_optimizer off
-void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled)
-{
-    unsigned char *entry = port_find_mcb_dlci_port(p, index);
-    if (!(entry[2] == 2 && entry[0x68] == 4))
-        return;
-    entry[0x5e] = enabled == 0;
-    entry[0x69] |= 8;
-    rfc_send_msc(p, index, 1, entry + 0x5a);
-    rfc_port_timer_start(entry, 0x3c);
-}
+void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled);
 #pragma global_optimizer reset
-void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg)
-{
-    unsigned char *entry = port_find_mcb_dlci_port(p, index);
-    if (!(entry[2] == 2 && entry[0x68] == 4))
-        return;
-    entry[0x69] |= 0x10;
-    rfc_send_rls(p, index, 1, arg);
-    rfc_port_timer_start(entry, 0x3c);
-}
+void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg);
 
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
-void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index)
-{
-    rfc_port_sm_execute((int)port_find_mcb_dlci_port(p, index), 12, 0);
-}
+void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index);
 
-void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event)
-{
-    rfc_port_sm_execute((int)port_find_mcb_dlci_port(p, index), 0xe, event);
-}
+void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event);
 
 #pragma optimize_for_size on
-void rfc_send_sabme(unsigned char *entry, unsigned char channel)
-{
-    extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-    unsigned char *p, *frame;
-    unsigned char direction = 1;
-    if (entry[0x6d] == 0)
-        direction = 0;
-    direction = (direction & 0x7f) << 1;
-    p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return;
-    *(unsigned short *)(p + 4) = 9;
-    frame = p + 0x11;
-    frame[0] = direction | 1 | (channel << 2);
-    frame[1] = 0x3f;
-    frame[2] = 1;
-    frame[3] = rfc_calc_fcs(3, frame);
-    *(unsigned short *)(p + 2) = 4;
-    rfc_check_send_cmd(entry, (int)p);
-}
+void rfc_send_sabme(unsigned char *entry, unsigned char channel);
 
 #pragma global_optimizer off
-void rfc_send_ua(unsigned char *self, unsigned char channel)
-{
-  unsigned int new_var;
-  extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-  unsigned char *payload;
-  unsigned char *packet;
-  unsigned int header;
-  int flag = 1;
-  if (self[0x6d] != 0)
-  {
-    flag = 0;
-  }
-  header = (flag & 0x7f) << 1;
-  packet = GKI_getpoolbuf(2);
-  if (packet != 0)
-  {
-    payload = packet + 0x11;
-    *((unsigned short *) (packet + 4)) = 9;
-    payload[0] = (header | 1) | (((unsigned int) channel) << 2);
-    payload[1] = 0x73;
-    payload[2] = 1;
-    payload[new_var = 3] = rfc_calc_fcs(3, payload);
-    *((unsigned short *) (packet + 2)) = 4;
-    rfc_check_send_cmd(self, (int) packet);
-  }
-}
+void rfc_send_ua(unsigned char *self, unsigned char channel);
 
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level)
-{
-    extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-    int mode;
-    unsigned int header;
-    unsigned char *packet;
-    unsigned char *payload;
-    if (self[0x6d] == 0)
-        mode = 1;
-    else
-        mode = 0;
-    header = (mode & 0x7f) << 1;
-    packet = GKI_getpoolbuf(2);
-    if (packet != 0) {
-        *(unsigned short *)(packet + 4) = 9;
-        payload = packet + 0x11;
-        payload[0] = (header | 1) | (flag << 2);
-        payload[1] = ((-level | level) >> 31) & 0x10 | 0xf;
-        payload[2] = 1;
-        payload[3] = rfc_calc_fcs(3, payload);
-        *(unsigned short *)(packet + 2) = 4;
-        rfc_check_send_cmd(self, (int)packet);
-    }
-}
+void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
 
 #pragma global_optimizer reset
-void rfc_send_disc(unsigned char *self, unsigned char channel)
-{
-    extern unsigned char rfc_calc_fcs(unsigned short, const unsigned char *);
-    int flag;
-    int mode = self[0x6d];
-    unsigned int header;
-    unsigned char *packet;
-    if (mode == 0)
-        flag = 0;
-    else
-        flag = 1;
-    header = (flag & 0x7f) << 1;
-    packet = GKI_getpoolbuf(2);
-    if (packet != 0) {
-        unsigned char *payload = packet + 0x11;
-        unsigned int control = (header | 1) | ((unsigned int)channel << 2);
-        *(unsigned short *)(packet + 4) = 9;
-        payload[0] = control;
-        payload[1] = 0x53;
-        payload[2] = 1;
-        payload[3] = rfc_calc_fcs(3, payload);
-        *(unsigned short *)(packet + 2) = 4;
-        rfc_check_send_cmd(self, (int)packet);
-    }
-}
+void rfc_send_disc(unsigned char *self, unsigned char channel);
 
-void rfc_send_pn(char *self, int a, int flag, int b, int c, int d)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    unsigned char *frame;
-    unsigned char *p;
-    unsigned char low;
-    unsigned char high;
-    if (packet != 0) {
-        *(unsigned short *)(packet + 4) = 0xc;
-        frame = packet + 0x18;
-        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x81;
-        packet[0x15] = 0x11;
-        packet[0x16] = a;
-        packet[0x17] = c;
-        if (flag != 0)
-            frame[0] = 0;
-        else
-            frame[0] = rfc_cb[0xb];
-        p = frame + 1;
-        low = b;
-        high = b >> 8;
-        p[0] = 0;
-        p[1] = low;
-        p[2] = high;
-        p[3] = 0;
-        p[4] = d;
-        *(unsigned short *)(packet + 2) = 0xa;
-        rfc_send_buf_uih((unsigned char *)self, 0, packet);
-    }
-}
+void rfc_send_pn(char *self, int a, int flag, int b, int c, int d);
 
 #pragma optimize_for_size reset
-void rfc_send_fcon(unsigned char *self, int flag)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    if (packet != 0) {
-        *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((int)(-(unsigned int)flag | (unsigned int)flag) >> 31) & 2) | 0xa1;
-        packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = 2;
-        rfc_send_buf_uih(self, 0, packet);
-    }
-}
+void rfc_send_fcon(unsigned char *self, int flag);
 
-void rfc_send_fcoff(unsigned char *p, int flag)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    if (packet) {
-        unsigned short len = 2;
-        *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x61;
-        packet[0x15] = 1;
-        *(unsigned short *)(packet + 2) = len;
-        rfc_send_buf_uih(p, 0, packet);
-    }
-}
+void rfc_send_fcoff(unsigned char *p, int flag);
 
-void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config)
-{
-    unsigned char *packet = GKI_getpoolbuf(2);
-    if (packet) {
-        unsigned int field = ((unsigned char)size << 2) | 3;
-        *(unsigned short *)(packet + 4) = 0xc;
-        packet[0x14] = (((-flag | flag) >> 31) & 2) | 0x51;
-        packet[0x15] = 5;
-        packet[0x16] = field;
-        packet[0x17] = config | 1;
-        *(unsigned short *)(packet + 2) = 4;
-        rfc_send_buf_uih(p, 0, packet);
-    }
-}
+void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config);
 
-void rfc_send_test(unsigned char *p, int flag, unsigned char *packet)
-{
-    unsigned short *len = (unsigned short *)(packet + 2);
-    unsigned short *offset = (unsigned short *)(packet + 4);
-    unsigned char *header;
-    unsigned int command;
-    if (*offset < 0x10) {
-        unsigned char *src = *len + (packet + *offset) + 7;
-        unsigned short i;
-        unsigned char *dst = packet + *len + 0x17;
-        for (i = 0; i < *len;) {
-            unsigned char byte = *src;
-            ++i;
-            --src;
-            *dst = byte;
-            --dst;
-        }
-        *offset = 0x10;
-    }
-    command = (((-flag | flag) >> 31) & 2) | 0x21;
-    *offset -= 2;
-    header = packet + *offset;
-    header[8] = command;
-    header[9] = (*len << 1) | 1;
-    *len += 2;
-    rfc_send_buf_uih(p, 0, packet);
-}
+void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
 
 extern const unsigned char rfc_crctable[];
-unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p)
-{
-    unsigned char check = 0xff;
-    while (count--)
-        check = rfc_crctable[check ^ *p++];
-    return 0xff - check;
-}
+unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p);
 
-unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value)
-{
-    unsigned char check = 0xff;
-    while (count--)
-        check = rfc_crctable[check ^ *p++];
-    return __cntlzw(rfc_crctable[check ^ value] - 0xcf) >> 5;
-}
+unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value);
 
-void rfc_release_multiplexer_channel(void *self)
-{
-    unsigned char *p = self;
-    void *item;
-    if (rfc_cb[0x414] >= 4)
-        ((void (*)(int, char *))LogMsg_0)(0x90003, lbl_804CDEE8);
-    btu_stop_timer((int)p);
-    while ((item = GKI_dequeue((int *)(p + 0x18))) != 0)
-        GKI_freebuf(item);
-    memset(p, 0, 0x78);
-    p[0x6c] = 0;
-}
+void rfc_release_multiplexer_channel(void *self);
 
-void rfc_timer_start(void *self, int arg)
-{
-    if (rfc_cb[0x414] >= 4)
-        ((void (*)(int, char *, int))LogMsg_1)(0x90003, lbl_804CDEF8, arg);
-    *(void **)((unsigned char *)self + 0x10) = self;
-    btu_start_timer(self, 0xb, arg);
-}
+void rfc_timer_start(void *self, int arg);
 
-void rfc_timer_stop(int self)
-{
-    if (rfc_cb[0x414] >= 4)
-        ((void (*)(int, char *))LogMsg_0)(0x90003, lbl_804CDEE8);
-    btu_stop_timer(self);
-}
+void rfc_timer_stop(int self);
 
-void rfc_port_timer_start(unsigned char *entry, int ticks)
-{
-    extern const char lbl_804CDF18[];
-    unsigned char *timer = entry + 0x70;
-    if (rfc_cb[0x414] >= 4)
-        ((void (*)(int, const char *, int))LogMsg_1)(0x90003, lbl_804CDF18, ticks);
-    *(unsigned char **)(timer + 0x10) = entry;
-    btu_start_timer(timer, 0xc, ticks);
-}
+void rfc_port_timer_start(unsigned char *entry, int ticks);
 
 extern const char lbl_804CDF18[];
 extern const char lbl_804CDF3C[];
-void rfc_port_timer_stop(unsigned char *entry)
-{
-    if (rfc_cb[0x414] >= 4)
-        LogMsg_0(0x90003, lbl_804CDF3C);
-    btu_stop_timer((int)(entry + 0x70));
-}
+void rfc_port_timer_stop(unsigned char *entry);
 
-void rfc_check_mcb_active(unsigned char *self)
-{
-    unsigned short i;
-    for (i = 0; i < 0x3d; i++) {
-        if (self[(unsigned short)i + 0x24] != 0) {
-            self[0x74] = 0;
-            return;
-        }
-    }
-    if (self[0x74] != 0) {
-        int v = 0;
-        self[0x74] = 0;
-        rfc_mx_sm_execute(self, 8, (unsigned short *)v);
-    } else {
-        if (rfc_cb[0x414] >= 4)
-            ((void (*)(int, char *, int))LogMsg_1)(0x90003, lbl_804CDEF8, 2);
-        *(void **)(self + 0x10) = self;
-        btu_start_timer(self, 0xb, 2);
-    }
-}
+void rfc_check_mcb_active(unsigned char *self);
 
-void rfcomm_process_timeout(unsigned char *timer)
-{
-    int type = *(unsigned short *)(timer + 0x14);
-    if (type == 0xc)
-        goto other;
-    if (type >= 0xc)
-        return;
-    if (type < 0xb)
-        return;
-    rfc_mx_sm_execute(*(void **)(timer + 0x10), 5, 0);
-    return;
-other:
-    rfc_port_sm_execute(*(int *)(timer + 0x10), 5, 0);
-}
+void rfcomm_process_timeout(unsigned char *timer);
 
 #pragma global_optimizer off
-void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v)
-{
-    unsigned char local[8];
-    local[0] = v;
-    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
-        rfc_port_sm_execute((int)self, 0xf, (int)local);
-    }
-}
+void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v);
 #pragma global_optimizer reset
-void rfc_inc_credit(unsigned char* self, unsigned short v)
-{
-    extern unsigned char lbl_804CDF60[];
-    if (*(unsigned char*)(*(unsigned int*)(self + 0x6c) + 0x72) == 2) {
-        *(unsigned short*)(self + 0x98) = *(unsigned short*)(self + 0x98) + v;
-        if (rfc_cb[0x414] >= 4)
-            ((void (*)(int, void*, int))LogMsg_1)(0x90003, lbl_804CDF60, *(unsigned short*)(self + 0x98));
-        if (self[0x24] == 1)
-            PORT_FlowInd(*(unsigned char**)(self + 0x6c), self[0xd], 1);
-    }
-}
+void rfc_inc_credit(unsigned char* self, unsigned short v);
 #pragma global_optimizer reset
-void rfc_dec_credit(unsigned char* self)
-{
-    unsigned short n;
-    if (*(unsigned char*)(*(unsigned int*)(self + 0x6c) + 0x72) != 2) return;
-    n = *(unsigned short*)(self + 0x98);
-    if (n != 0) {
-        *(unsigned short*)(self + 0x98) = n - 1;
-    }
-    if (*(unsigned short*)(self + 0x98) != 0) return;
-    self[0x24] = 1;
-}
+void rfc_dec_credit(unsigned char* self);
 
-void rfc_check_send_cmd(unsigned char *self, int packet)
-{
-    void *item;
-    if (packet != 0)
-        GKI_enqueue(self + 0x18, (void *)packet);
-    while (*(unsigned char *)(self + 0x73) == 0) {
-        item = GKI_dequeue((int *)(self + 0x18));
-        if (item == 0)
-            break;
-        L2CA_DataWrite(*(unsigned short *)(self + 0x68), item);
-    }
-}
+void rfc_check_send_cmd(unsigned char *self, int packet);
 
 int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int));
 
@@ -3358,7 +2775,7 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 #pragma pop
 
-extern void fn_80424398(const char *fmt, ...);
+extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int noAlloc(void);
 
@@ -3474,7 +2891,7 @@ void __a1_3d_data_type(void);
 
 void __a1_unused_report(void);
 
-void fn_80424398(const char *fmt, ...);
+void DEBUGPrint(const char *fmt, ...);
 
 int App_MEMalloc(void *p);
 
@@ -3497,7 +2914,7 @@ int WUDiTerminateDevice(void);
 extern void WUDiRemoveDevice(void *);
 int WUDiDeleteDevice(void);
 
-extern void DeleteAllHandler(void);
+extern void DeleteAllHandler_80425478(void);
 int DeleteAllHandler0(void *arg0, void *arg1);
 
 extern void EnableStackHandler(void);

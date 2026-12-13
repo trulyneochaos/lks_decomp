@@ -11,8 +11,8 @@ void fn_80290294(char* p) {
     fn_8028E2F8(p - 0xc);
 }
 
-void dtor_8028CB24(void* p);
+void __dt__Q34nw4r3snd18SoundArchivePlayerFv(void* p);
 void fn_8029029C(char* p) {
-    dtor_8028CB24(p - 0xc);
+    __dt__Q34nw4r3snd18SoundArchivePlayerFv(p - 0xc);
 }
 

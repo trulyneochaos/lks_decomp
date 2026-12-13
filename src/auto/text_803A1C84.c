@@ -156,7 +156,7 @@ extern char GPFifo[];
 extern unsigned char CPUFifoReady;
 extern unsigned char GPFifoReady;
 void GXCPInterruptHandler(short, void*);
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
@@ -204,7 +204,7 @@ typedef struct {
     unsigned int a1 : 8;
 } GX7CBits;
 extern unsigned long __DSP_init_flag;
-void fn_803BC5F4(const char* fmt, ...);
+void __DSP_debug_printf(const char* fmt, ...);
 extern const char* __DSPVersion;
 typedef struct QNode QNode;
 struct QNode {
@@ -795,7 +795,7 @@ void OSSetPeriodicAlarm(OSAlarm* alarm, long long start, long long period, OSAla
 #pragma pop
 void OSSetAlarmTag(int* p, int v);
 
-int OnReset(int final);
+int OnReset_80399BA4(int final);
 
 void OSSetAlarmUserData(void* self, unsigned int v);
 
@@ -1086,13 +1086,13 @@ void OSInitSemaphore(int *p, int val);
 int OSSignalSemaphore(int *p);
 
 extern long long OSGetTime(void);
-void fn_803A1A38(unsigned int *p, unsigned int value);
+void OSInitStopwatch(unsigned int *p, unsigned int value);
 
-void fn_803A1A64(unsigned char *p);
+void OSStartStopwatch(unsigned char *p);
 
-void fn_803A1AA0(unsigned char *p);
+void OSStopStopwatch(unsigned char *p);
 
-long long fn_803A1B6C(unsigned char *p);
+long long OSCheckStopwatch(unsigned char *p);
 
 extern unsigned char __OSSystemCallVectorStart[];
 extern unsigned char __OSSystemCallVectorEnd[];
@@ -1100,7 +1100,7 @@ extern void DCFlushRangeNoSync(void*, unsigned int);
 extern void ICInvalidateRange(void*, unsigned int);
 void __OSInitSystemCall(void);
 
-void DefaultSwitchThreadCallback(void)
+void DefaultSwitchThreadCallback_803A1C84(void)
 {
 }
 
@@ -1306,61 +1306,22 @@ void OSSleepTicks(long long ticks)
 unsigned long __mftb(void);
 #pragma push
 #pragma optimize_for_size on
-unsigned int OSGetTick(void)
-{
-    return (unsigned int)__mftb();
-}
+unsigned int OSGetTick(void);
 #pragma pop
-long long __OSTimeToSystemTime(long long time)
-{
-    int enabled = OSDisableInterrupts();
+long long __OSTimeToSystemTime(long long time);
 
-    time += *(long long*)0x800030D8;
-    OSRestoreInterrupts(enabled);
-    return time;
-}
-
-unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
-{
-    unsigned int c;
-    unsigned int d;
-    c = *src;
-    if (c != 0) src++;
-    if (c < 0xd800 || c > 0xdfff) {
-        *dst = c;
-        return src;
-    }
-    if (c > 0xdbff) return 0;
-    d = *src;
-    src++;
-    if (d < 0xdc00 || d > 0xdfff) return 0;
-    *dst = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
-    return src;
-}
+unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst);
 
 void fn_803C5020(void);
 extern unsigned short UcsAnsiTable[];
 extern unsigned short* UcsSjisTable[];
-unsigned short OSUTF32toSJIS(unsigned int c)
-{
-    unsigned short* page;
-    if (c >= 0x10000) return 0;
-    page = UcsSjisTable[(c >> 8) & 0xff];
-    if (page != 0) return page[c & 0xff];
-    return 0;
-}
+unsigned short OSUTF32toSJIS(unsigned int c);
 
 extern unsigned long IpcBufferHi_80557DE0;
-unsigned long fn_803A3954(void)
-{
-    return IpcBufferHi_80557DE0;
-}
+unsigned long fn_803A3954(void);
 
 extern unsigned long IpcBufferLo_805570C8;
-unsigned long fn_803A395C(void)
-{
-    return IpcBufferLo_805570C8;
-}
+unsigned long fn_803A395C(void);
 
 typedef void (*ResetCb)(void);
 extern ResetCb ResetCallback_80557E04;
@@ -1397,106 +1358,24 @@ extern int PlayRecordRetry_80557E20;
 extern int PlayRecordTerminated_80557E1C;
 extern int PlayRecordLastError_80557E24;
 extern void PlayRecordCallback_803A403C(int, int);
-ResetCb fn_803A397C(ResetCb callback) {
-    ResetCb prev;
-    int enabled;
-    enabled = OSDisableInterrupts();
-    prev = ResetCallback_80557E04;
-    if (callback != 0) {
-        *(volatile ResetCb*)&ResetCallback_80557E04 = callback;
-    } else {
-        *(volatile ResetCb*)&ResetCallback_80557E04 = __OSDefaultResetCallback;
-    }
-    if (StmEhRegistered_80557DF8 == 0) {
-        int e2 = OSDisableInterrupts();
-        if (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void*)__OSStateEventHandler, 0) == 0) {
-            *(volatile int*)&StmEhRegistered_80557DF8 = 1;
-        } else {
-            *(volatile int*)&StmEhRegistered_80557DF8 = 0;
-        }
-        OSRestoreInterrupts(e2);
-    }
-    OSRestoreInterrupts(enabled);
-    if (prev == __OSDefaultResetCallback) {
-        return 0;
-    }
-    return prev;
-}
+ResetCb fn_803A397C(ResetCb callback);
 
 extern unsigned char StmVdInBuf[];
 extern unsigned char StmVdOutBuf[];
-int __OSSetVIForceDimming(int param_1, int param_2, unsigned param_3)
-{
-    int r;
-    if (StmReady_80557DEC == 0)
-        return -10;
-    OSDisableInterrupts();
-    if (StmVdInUse_80557DFC != 0) {
-        OSRestoreInterrupts(0);
-        return 0;
-    }
-    *(volatile int *)&StmVdInUse_80557DFC = 1;
-    OSRestoreInterrupts(0);
-    *(unsigned int *)StmVdInBuf = (param_1 << 7 | param_2 << 3) | param_3;
-    *(unsigned int *)(StmVdInBuf + 0x4) = 0;
-    *(unsigned int *)(StmVdInBuf + 0x8) = 0;
-    *(unsigned int *)(StmVdInBuf + 0xc) = 0;
-    *(unsigned int *)(StmVdInBuf + 0x10) = 0;
-    *(unsigned int *)(StmVdInBuf + 0x14) = 0xffffffff;
-    *(unsigned int *)(StmVdInBuf + 0x18) = 0xffff0000;
-    *(unsigned int *)(StmVdInBuf + 0x1c) = 0;
-    r = IOS_IoctlAsync(StmImDesc_80557DF0, 0x5001, StmVdInBuf, 0x20, StmVdOutBuf, 0x20, (void *)__OSVIDimReplyHandler, 0);
-    if (r == 0)
-        r = 1;
-    return r;
-}
+int __OSSetVIForceDimming(int param_1, int param_2, unsigned param_3);
 
-int __OSUnRegisterStateEvent(void)
-{
-    int result;
-    if (StmEhRegistered_80557DF8 == 0)
-        return 0;
-    if (StmReady_80557DEC == 0)
-        return -6;
-    result = IOS_Ioctl(StmImDesc_80557DF0, 0x3002, StmImInBuf, 0x20, StmImOutBuf, 0x20);
-    if (result == 0)
-        *(volatile int *)&StmEhRegistered_80557DF8 = 0;
-    return result;
-}
+int __OSUnRegisterStateEvent(void);
 
-int __OSVIDimReplyHandler(void)
-{
-    StmVdInUse_80557DFC = 0;
-    return 0;
-}
+int __OSVIDimReplyHandler(void);
 
-void __OSDefaultResetCallback(void)
-{
-}
+void __OSDefaultResetCallback(void);
 
-void __OSDefaultPowerCallback(void)
-{
-}
+void __OSDefaultPowerCallback(void);
 
 void PlayRecordCallback_803A403C(int, int);
-void PlayRecordAlarmCallback(void)
-{
-    PlayRecordCallback_803A403C(0, 0);
-}
+void PlayRecordAlarmCallback(void);
 
-void __OSStartPlayRecord(void)
-{
-    if (NANDInit() == 0) {
-        PlayRecordTerminate_80557E18 = 0;
-        PlayRecordGet_80557E10 = 0;
-        PlayRecordState_805570D0 = 0;
-        PlayRecordError_80557E14 = 0;
-        PlayRecordRetry_80557E20 = 0;
-        PlayRecordTerminated_80557E1C = 0;
-        PlayRecordLastError_80557E24 = 0;
-        PlayRecordCallback_803A403C(0, 0);
-    }
-}
+void __OSStartPlayRecord(void);
 
 extern unsigned char StateFlags[0x20];
 extern char lbl_804BFCB8[];
@@ -1505,95 +1384,14 @@ extern int NANDWrite(void *, void *, unsigned long);
 extern int NANDClose(void *);
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma optimize_for_size off
-int __OSWriteStateFlags(void *flags)
-{
-    unsigned char fileInfo[0x80];
-    unsigned int sum;
-    int result;
+int __OSWriteStateFlags(void *flags);
 
-    memcpy(StateFlags, flags, 0x20);
-    sum = *(unsigned int *)(StateFlags + 0x4) + *(unsigned int *)(StateFlags + 0x8);
-    sum += *(unsigned int *)(StateFlags + 0xc);
-    sum += *(unsigned int *)(StateFlags + 0x10);
-    sum += *(unsigned int *)(StateFlags + 0x14);
-    sum += *(unsigned int *)(StateFlags + 0x18);
-    sum += *(unsigned int *)(StateFlags + 0x1c);
-    *(unsigned int *)StateFlags = sum;
-
-    result = NANDOpen(lbl_804BFCB8, fileInfo, 2);
-    if (result == 0) {
-        result = NANDWrite(fileInfo, StateFlags, 0x20);
-        if ((unsigned int)result != 0x20) {
-            NANDClose(fileInfo);
-            return 0;
-        }
-        result = NANDClose(fileInfo);
-        if (result == 0) {
-            return 1;
-        }
-        return 0;
-    }
-    return 0;
-}
-
-int NWC24SuspendScheduler(void)
-{
-    int rt;
-    int closeRt;
-    int fd;
-    rt = OSGetCurrentThread();
-    if (rt == 0) {
-        return -1;
-    }
-    rt = 0;
-    if (rt < 0)
-        return rt;
-    fd = IOS_Open(lbl_804BFDA0, 0);
-    if (fd < 0) {
-        if (fd == -6)
-            rt = -0x1d;
-        else
-            rt = -0x2a;
-    } else {
-        rt = 0;
-    }
-    if (rt < 0)
-        return rt;
-    rt = IOS_Ioctl(fd, 1, 0, 0, lbl_804F1E00, 0x20);
-    if (rt < 0)
-        return -0x2a;
-    rt = *lbl_804F1E00;
-    closeRt = IOS_Close((void *)fd);
-    if (closeRt < 0)
-        closeRt = -0x2a;
-    if (closeRt >= 0)
-        closeRt = 0;
-    if (closeRt < 0)
-        return closeRt;
-    return rt;
-}
+int NWC24SuspendScheduler(void);
 
 #pragma optimize_for_size reset
-int fn_803A4C34(int param_1, void* param_2)
-{
-    *(int*)lbl_804F1E20 = param_1;
-    if (IOS_IoctlAsync(lbl_805570D8, 0x28, lbl_804F1E20, 0x20, lbl_804F1E40, 0x20, (void*)fn_803A4E7C, param_2) < 0) {
-        return -42;
-    }
-    lbl_80557E34 = 1;
-    return 0;
-}
+int fn_803A4C34(int param_1, void* param_2);
 #pragma optimize_for_size reset
-int fn_803A4E7C(int value, void* out)
-{
-    int rc = 0;
-
-    if (out != 0) {
-        *(int*)out = value;
-    }
-    lbl_80557E34 = 0;
-    return rc;
-}
+int fn_803A4E7C(int value, void* out);
 
 extern unsigned int spinUpValue;
 extern char lbl_804BFE48[];
@@ -1625,7 +1423,7 @@ extern float Unit01;
 #pragma push
 #pragma ppc_ps on
 extern void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
-void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4]);
+void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
 
 #pragma push
 #pragma ppc_ps on
@@ -1677,7 +1475,7 @@ void PSVECAdd(Vec3 *a, Vec3 *b, Vec3 *out);
 float PSVECDotProduct(const float *a, const float *b);
 void C_VECHalfAngle(float *pa, float *pb, float *out);
 
-void fn_803A77A0(Vec3 *v, Vec3 *axis, Vec3 *out);
+void C_VECReflect(Vec3 *v, Vec3 *axis, Vec3 *out);
 
 float PSVECSquareDistance(float *a, float *b);
 
@@ -1817,12 +1615,12 @@ extern unsigned int CurrCommand;
 extern unsigned int jumptable_804C027C[];
 
 void __DVDClearWaitingQueue(void);
-void stateBusy(void);
+void stateBusy_803AB678(void);
 void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
 extern void cbForStateGettingError(void);
-void stateCoverClosed(void);
+void stateCoverClosed_803AA854(void);
 
 void ResetAlarmHandler(void* alarm, void* context);
 void cbForStateReset(unsigned int intType);
@@ -2178,7 +1976,7 @@ void AXFXReverbHiCallback(char* p);
 
 int AXFXReverbHiExpGetMemSize(char* p);
 
-int fn_803B8E94(int* p);
+int AXFXReverbHiExpSettingsUpdate(int* p);
 
 void AXFXReverbHiExpShutdown(int* p);
 
@@ -2199,8 +1997,8 @@ void fn_803BA61C(void* p);
 
 void fn_803BA628(unsigned int a, unsigned int b);
 
-extern unsigned int lbl_80557190;
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXAlloc;
+extern unsigned int __AXFXFree;
 void fn_803BA634(unsigned int* a, unsigned int* b);
 
 void fn_803BA648(int *p);
@@ -2224,7 +2022,7 @@ void *fn_803BC4F8(void *vp);
 
 void *DSPAssertTask(void *vp);
 
-void fn_803BC5F4(const char *fmt, ...);
+void __DSP_debug_printf(const char *fmt, ...);
 
 #pragma optimize_for_size on
 void __DSP_insert_task(void* p);

@@ -4,7 +4,7 @@
 // --- auto/text_80281FB4.c
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_802806A4(void *, void *);
+extern void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
 extern char lbl_8047B9B0[];
 typedef struct VT { int a; int b; void (*dtor)(void *, int); } VT;
 typedef struct Obj { VT *vt; char pad[0xe8]; int f; } Obj;
@@ -17,7 +17,7 @@ void fn_80281FB4(char *self, int *obj) {
     ((int *)obj)[0x3b] = 0;
     if (obj != 0) {
         ((void (*)(int *, int))(*(int **)((char *)*(int **)obj + 8)))(obj, -1);
-        fn_802806A4(self + 8, obj);
+        FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(self + 8, obj);
     }
 }
 #pragma global_optimizer reset

@@ -2,21 +2,23 @@
 
 Worktree `../lks-decomp-libs` (the user's `decomp` autopilot owns `lks-decomp`
 and commits on `decomp-wtf`). v1 is branch `prototype-recovery-libs`, v2 is
-`libmatch-v2`. Baseline: `main.dol` SHA-1
+`libmatch-v2`, v4 (whole TUs plus code-only units) is `libmatch-v3`. Baseline: `main.dol` SHA-1
 `07ffee3033bb1784c0da378f8034271ef43e7c28` (retail).
 
 ## Result
 
 `ninja` passes the DOL checksum. **106 library translation units are imported
 as `Object(Matching)`, every one 100% code and data in objdiff**, and the linked
-`main.dol` is still byte-identical to retail.
+`main.dol` is still byte-identical to retail. **55 more reference sources are
+imported as code-only units** (`NonMatching`, see below): 140 functions they
+cover compile to 100% that were not matched before.
 
-| Measure | Before | v1 | v2 |
-|---|---|---|---|
-| Matched code | 14.37% | 15.03% | **15.86%** |
-| Matched functions | 9,924 | 10,022 | **10,166** |
-| Library units linked | 0 | 59 | **106** |
-| Library code matched | 46.43% | 99.81% | **99.92%** (432 of 433 functions) |
+| Measure | Before | v1 | v2 | v4 |
+|---|---|---|---|---|
+| Matched code | 14.37% | 15.03% | 15.86% | **17.52%** |
+| Matched functions | 9,924 | 10,022 | 10,166 | **10,397** |
+| Library units linked | 0 | 59 | 106 | **106** |
+| Code-only library units | 0 | 0 | 0 | **55** |
 
 Imported by library: RVL_SDK 25, revolution 19, MSL 17, MetroTRK 15, MSL_C 13,
 nw4r 7, smg2 4, Runtime 2, homebuttonLib 2, other 2. Sources: Petari 43
@@ -51,6 +53,14 @@ retail banner) is in `config/RO3EXJ/sdk-sources.json`.
   static link check, and records provenance. A rejected TU is retried with up
   to 3 alternate references (`--max-alternates`); a span stops when the next
   reference fails for the same reason.
+- Code-only units (`tuimport.py --code-only`, planned by `tuplan.py` as
+  `partial`): a reference source whose whole TU cannot be imported (data
+  placement, open edges, name conflicts) still often compiles its functions
+  exactly. Such a unit takes only the span's `.text`, stays `NonMatching` (the
+  link keeps using the split object, so the DOL cannot change), and is kept
+  only when at least one function newly reaches 100% and no function of its
+  span that was at 100% drops. 316 planned, 55 kept: RVL SDK 30 (85 functions),
+  NW4R 17 (26), MetroTRK 4 (20), MSL/Runtime 4 (9).
 - `names.py` — prototype-independent symbol naming: 2,988 retail symbols got
   real library names (2,342 functions, 646 data), each backed by an exact
   relocation-masked match. `Research/prototype/symbol_renames.csv`.
@@ -80,11 +90,26 @@ object bytes and section alignment.
 A compiled TU may be larger than its split range by functions the retail link
 dead-stripped (the linker strips them again); it is never allowed smaller.
 
+A new split boundary can separate a static function from its caller; dtk then
+globalises it as `name_ADDRESS`. `tuimport` renames such sources, reading the
+emitted names only from the asm of units in the current `splits.txt` (asm of
+earlier passes stays on disk). The end-of-run fuzzy check covers every unit a
+TU or code-only span touched, including named `game/` units.
+
 ## Not recovered
 
 No public reference has LKS's NW4R build (SND/G3D/EF/LYT "final build Jan 4
 2009"), so only 7 NW4R units are importable. Every reference version 2007–2011
-covers about 12–20% of retail's g3d/snd functions. 48 planned TUs remain
-reverted: 21 objdiff (mostly relocation targets at 99.x%, i.e. data layout or
-string differences, not code), 13 that do not compile here (home-button
-library), 9 dtk split overlaps, 3 retail name collisions, 2 link problems.
+covers about 12–20% of retail's g3d/snd functions. 46 planned whole TUs
+remain reverted: 21 objdiff (mostly relocation targets at 99.x%, i.e. data
+layout or string differences, not code), 12 that do not compile here (mostly
+the home-button library), 7 dtk split overlaps, 4 retail name collisions,
+2 link problems. Of 316 code-only candidates, 163 brought no function to 100%
+(their exact functions were already matched, or need the whole TU's context).
+
+References surveyed beyond the corpus above: zeldaret/tp (Wii 2006 and Shield
+2010 SDKs; 22 new open functions, mostly tiny), every doldecomp repository
+(Wii ones already used; GameCube MSL/TRK/Runtime of sms/mkdd/ttyd match nothing
+new; melee/kar/gnt4/sadx/dolsdk are unlicensed), Swiftshine/key (unlisted
+library sources compiled directly; 1 new function). NW4R near LKS's Jan 2009
+build exists only as headers (doldecomp/brawl).

@@ -9,7 +9,7 @@ typedef struct { Ent8 e; int extra; } Ent12;
 typedef struct { int a; int b; unsigned int count; Ent12 ent[1]; } Tab8;
 typedef struct { Tab8 *tab; int ctx; } Obj8;
 
-int fn_8029CAD4(Obj8 *self, int idx) {
+int GetWaveFile__Q44nw4r3snd6detail17WaveArchiveReaderCFi(Obj8 *self, int idx) {
     Tab8 *t = self->tab;
     int ctx;
     Ent8 e;

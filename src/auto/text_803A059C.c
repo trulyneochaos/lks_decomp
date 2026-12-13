@@ -156,7 +156,7 @@ extern char GPFifo[];
 extern unsigned char CPUFifoReady;
 extern unsigned char GPFifoReady;
 void GXCPInterruptHandler(short, void*);
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
@@ -204,7 +204,7 @@ typedef struct {
     unsigned int a1 : 8;
 } GX7CBits;
 extern unsigned long __DSP_init_flag;
-void fn_803BC5F4(const char* fmt, ...);
+void __DSP_debug_printf(const char* fmt, ...);
 extern const char* __DSPVersion;
 typedef struct QNode QNode;
 struct QNode {
@@ -274,8 +274,8 @@ typedef struct { char d[0x38]; } E38;
 extern E38 *__AXProfile;
 extern double sqrt(double);
 void AXFXReverbHiExpInit(void);
-extern void (*_ctors[])(void);
-extern void (*_dtors[])(void);
+extern void (*__init_cpp_exceptions_reference[])(void);
+extern void (*__destroy_global_chain_reference[])(void);
 void abort(void);
 
 extern unsigned int autoInvalidation;
@@ -795,7 +795,7 @@ void OSSetPeriodicAlarm(OSAlarm* alarm, long long start, long long period, OSAla
 #pragma pop
 void OSSetAlarmTag(int* p, int v);
 
-int OnReset(int final);
+int OnReset_80399BA4(int final);
 
 void OSSetAlarmUserData(void* self, unsigned int v);
 
@@ -1250,13 +1250,13 @@ void OSInitSemaphore(int *p, int val);
 int OSSignalSemaphore(int *p);
 
 extern long long OSGetTime(void);
-void fn_803A1A38(unsigned int *p, unsigned int value);
+void OSInitStopwatch(unsigned int *p, unsigned int value);
 
-void fn_803A1A64(unsigned char *p);
+void OSStartStopwatch(unsigned char *p);
 
-void fn_803A1AA0(unsigned char *p);
+void OSStopStopwatch(unsigned char *p);
 
-long long fn_803A1B6C(unsigned char *p);
+long long OSCheckStopwatch(unsigned char *p);
 
 extern unsigned char __OSSystemCallVectorStart[];
 extern unsigned char __OSSystemCallVectorEnd[];
@@ -1264,7 +1264,7 @@ extern void DCFlushRangeNoSync(void*, unsigned int);
 extern void ICInvalidateRange(void*, unsigned int);
 void __OSInitSystemCall(void);
 
-void DefaultSwitchThreadCallback(void);
+void DefaultSwitchThreadCallback_803A1C84(void);
 
 void OSInitThreadQueue(unsigned int* p);
 
@@ -1429,7 +1429,7 @@ extern float Unit01;
 #pragma push
 #pragma ppc_ps on
 extern void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
-void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4]);
+void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
 
 #pragma push
 #pragma ppc_ps on
@@ -1481,7 +1481,7 @@ void PSVECAdd(Vec3 *a, Vec3 *b, Vec3 *out);
 float PSVECDotProduct(const float *a, const float *b);
 void C_VECHalfAngle(float *pa, float *pb, float *out);
 
-void fn_803A77A0(Vec3 *v, Vec3 *axis, Vec3 *out);
+void C_VECReflect(Vec3 *v, Vec3 *axis, Vec3 *out);
 
 float PSVECSquareDistance(float *a, float *b);
 
@@ -1621,12 +1621,12 @@ extern unsigned int CurrCommand;
 extern unsigned int jumptable_804C027C[];
 
 void __DVDClearWaitingQueue(void);
-void stateBusy(void);
+void stateBusy_803AB678(void);
 void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
 extern void cbForStateGettingError(void);
-void stateCoverClosed(void);
+void stateCoverClosed_803AA854(void);
 
 void ResetAlarmHandler(void* alarm, void* context);
 void cbForStateReset(unsigned int intType);
@@ -1982,7 +1982,7 @@ void AXFXReverbHiCallback(char* p);
 
 int AXFXReverbHiExpGetMemSize(char* p);
 
-int fn_803B8E94(int* p);
+int AXFXReverbHiExpSettingsUpdate(int* p);
 
 void AXFXReverbHiExpShutdown(int* p);
 
@@ -2003,8 +2003,8 @@ void fn_803BA61C(void* p);
 
 void fn_803BA628(unsigned int a, unsigned int b);
 
-extern unsigned int lbl_80557190;
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXAlloc;
+extern unsigned int __AXFXFree;
 void fn_803BA634(unsigned int* a, unsigned int* b);
 
 void fn_803BA648(int *p);
@@ -2028,7 +2028,7 @@ void *fn_803BC4F8(void *vp);
 
 void *DSPAssertTask(void *vp);
 
-void fn_803BC5F4(const char *fmt, ...);
+void __DSP_debug_printf(const char *fmt, ...);
 
 #pragma optimize_for_size on
 void __DSP_insert_task(void* p);
@@ -2389,8 +2389,8 @@ void __register_global_object(void *obj, void *dtor, GlobalDtorChain *chain);
 
 void __destroy_global_chain(void);
 
-extern void (*_ctors[])(void);
-extern void (*_dtors[])(void);
+extern void (*__init_cpp_exceptions_reference[])(void);
+extern void (*__destroy_global_chain_reference[])(void);
 void abort(void);
 void fn_803C5018(void);
 

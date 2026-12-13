@@ -5,13 +5,13 @@
 #pragma push
 extern int NANDClose(void *);
 extern void fn_8045BED0(const char *, int, const char *, ...);
-extern void fn_80289EC4(void *);
+extern void Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
 extern void __dt__Q34nw4r3snd12SoundArchiveFv();
 extern void __dl__FPv();
 extern char __vt__Q34nw4r3snd16NandSoundArchive[];
 extern char lbl_8047BA5C[];
 extern int NANDClose(void *);
-extern void fn_80289EC4(void *);
+extern void Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
 void *fn_802820E4(char *p, int flag)
 {
     if (p) {
@@ -25,7 +25,7 @@ void *fn_802820E4(char *p, int flag)
                 fn_8045BED0(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
             *(unsigned char *)(p + 0x1d8) = 0;
         }
-        fn_80289EC4(p);
+        Shutdown__Q34nw4r3snd12SoundArchiveFv(p);
         __dt__Q34nw4r3snd12SoundArchiveFv(p, 0);
         if (flag > 0)
             __dl__FPv(p);
@@ -42,7 +42,7 @@ void *fn_802820E4(char *p, int flag)
 // --- auto/text_8028243C.c
 #pragma push
 extern int NANDClose(void *);
-extern void fn_80289EC4(void *);
+extern void Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
 extern void fn_8045BED0(const char *, int, const char *, ...);
 extern char lbl_8047BA5C[];
 void fn_8028243C(unsigned char *self)
@@ -53,7 +53,7 @@ void fn_8028243C(unsigned char *self)
             fn_8045BED0(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
         self[0x1d8] = 0;
     }
-    fn_80289EC4(self);
+    Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
 }
 #pragma pop
 

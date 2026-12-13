@@ -7,7 +7,7 @@ void PSMTXIdentity(void *p);
 void PSMTXScaleApply(void *dst, void *src, float x, float y, float z);
 void PSMTXTransApply(void *dst, void *src, float x, float y, float z);
 void fn_800BEB24(void *dst, float x, float y, float z);
-void fn_803A680C(void *a, void *b, void *c);
+void PSMTXConcat(void *a, void *b, void *c);
 void fn_800845A0(void *a, void *b);
 
 void fn_800D77E4(int param_1)
@@ -32,8 +32,8 @@ void fn_800D77E4(int param_1)
         PSMTXTransApply(auStack_c8, auStack_c8,
                     *(f32 *)(param_1 + 0xbc), *(f32 *)(param_1 + 0xc0),
                     *(f32 *)(param_1 + 0xc4));
-        fn_803A680C(auStack_c8, auStack_98, auStack_38);
-        fn_803A680C(auStack_38, auStack_68, auStack_38);
+        PSMTXConcat(auStack_c8, auStack_98, auStack_38);
+        PSMTXConcat(auStack_38, auStack_68, auStack_38);
         fn_800845A0((void *)(param_1 + 0x24), auStack_38);
     }
     else if (bVar1 != 0 && bVar1 < 3) {

@@ -7,7 +7,7 @@ extern const double lbl_8055D178;
 extern const double lbl_8055D170;
 extern const double lbl_8055D168;
 extern const double lbl_8055D160;
-extern double fn_803D4D44(double, double);
+extern double pow(double, double);
 int CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(float x)
 {
     float f;
@@ -19,5 +19,5 @@ int CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(float x)
     } else {
         f = x;
     }
-    return (int)(lbl_8055D160 * fn_803D4D44(lbl_8055D168, lbl_8055D170 * ((double)f - lbl_8055D178)));
+    return (int)(lbl_8055D160 * pow(lbl_8055D168, lbl_8055D170 * ((double)f - lbl_8055D178)));
 }

@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_803A680C(void *, void *, void *);
+extern void PSMTXConcat(void *, void *, void *);
 extern void PSMTXCopy(void *, void *);
 extern void GXLoadPosMtxImm(void *, int);
 extern void GXSetCurrentMtx(int);
@@ -13,7 +13,7 @@ void LoadMtx__Q34nw4r3lyt7TextBoxFRCQ34nw4r3lyt8DrawInfo(char *self, void *entry
     };
     float matrix[3][4];
     if (((struct EntryFlags *)entry)->flag) {
-        fn_803A680C((char *)entry + 4, self + 0x84, matrix);
+        PSMTXConcat((char *)entry + 4, self + 0x84, matrix);
     } else {
         PSMTXCopy(self + 0x84, matrix);
     }

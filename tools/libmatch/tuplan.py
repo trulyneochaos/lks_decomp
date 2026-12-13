@@ -155,7 +155,10 @@ def main():
             sections={k: [f"{v[0]:#010x}", f"{v[1]:#010x}"] for k, v in sections.items()},
             functions=[(r["addr"], r["retail"], r["ref"]) for r in p["functions"]],
             stripped=p["stripped_inside"] + p["missing_before"] + p["missing_after"],
+            exact=sum(r["status"] == "exact" for r in p["functions"]),
         )
+        if "alternate_of" in p:
+            entry["alternate_of"] = p["alternate_of"]
         if why:
             entry["rejected"] = sorted(set(why))
             rejected.append(entry)
@@ -174,8 +177,30 @@ def main():
             entries[0]["alternates"] = entries[1:]
             plan.append(entries[0])
     plan.sort(key=lambda e: int(e["sections"][".text"][0], 16))
-    a.out.write_text(json.dumps(dict(accepted=plan, rejected=rejected), indent=1))
+
+    # Code-only (partial) units: a primary placement that cannot be imported
+    # whole may still compile its exact functions. Only its .text is placed
+    # and the unit stays NonMatching; one span per reference source, the one
+    # with the most exact functions.
+    spans = [tuple(int(x, 16) for x in e["sections"][".text"]) for e in plan]
+    best = {}
+    for e in rejected:
+        if not e["exact"] or "alternate_of" in e:
+            continue
+        s, t = (int(x, 16) for x in e["sections"][".text"])
+        if any(a < t and b > s for a, b in spans):
+            continue
+        key = (e["ref"], e["source"])
+        if key not in best or e["exact"] > best[key]["exact"]:
+            best[key] = e
+    partial = []
+    for e in sorted(best.values(), key=lambda e: int(e["sections"][".text"][0], 16)):
+        e = dict(e, sections={".text": e["sections"][".text"]}, partial=True, alternates=[])
+        e.pop("rejected")
+        partial.append(e)
+    a.out.write_text(json.dumps(dict(accepted=plan, partial=partial, rejected=rejected), indent=1))
     print(f"{len(plan)} importable TUs ({sum(len(e['alternates']) for e in plan)} alternates), "
+          f"{len(partial)} code-only TUs ({sum(e['exact'] for e in partial)} exact functions), "
           f"{len(rejected)} rejected -> {a.out}")
 
 
