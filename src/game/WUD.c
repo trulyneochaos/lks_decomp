@@ -10894,6 +10894,14 @@ void fn_80429338(int event, void *data, int length, int a, int b, int status)
         fn_8042939C(lbl_804D1A40, status);
     }
 }
+
+void fn_80429374(void)
+{
+    extern const char lbl_804D1A58[];
+    extern void fn_8042939C(const char *, ...);
+    fn_8042939C(lbl_804D1A58);
+}
+
 #pragma global_optimizer reset
 int fn_80429394(void)
 {
