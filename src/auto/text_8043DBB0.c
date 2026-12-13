@@ -379,6 +379,7 @@ extern "C" void *fn_8043EF4C(char *self)
     *(unsigned char *)(self + 0x20) = 0;
     return self;
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8043F548(void *p, int a)
