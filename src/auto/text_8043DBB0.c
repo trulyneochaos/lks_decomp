@@ -141,8 +141,7 @@ void fn_8043DC78(unsigned char *self) {
     void *data = *(void **)(self + 4);
 
     if (data != 0) {
-        if (data != 0)
-            fn_803DF160(lbl_80554200[0], data);
+        fn_803DF160(lbl_80554200[0], data);
         *(void **)(self + 4) = 0;
         *self = 0;
         self[1] = 0;
