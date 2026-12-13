@@ -354,9 +354,9 @@ extern "C" void fn_8043F5C8(void* p) { DispatchObject* o = *(DispatchObject**)((
 #pragma cplusplus on
 extern "C" void fn_8043F5E8(char *self)
 {
-    DispatchObject *object = *(DispatchObject **)(self + 0x10);
+    Dispatch0 *object = *(Dispatch0 **)(self + 0x10);
     if (object != 0)
-        object->slot14(0);
+        object->s14();
 }
 #pragma cplusplus reset
 
