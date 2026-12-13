@@ -1430,6 +1430,7 @@ extern unsigned int PPCMfmsr(void);
 extern unsigned int __mfmsr(void);
 #pragma inline on
 unsigned int __mfmsr(void);
+#pragma inline on
 unsigned int fn_803DA7AC(void)
 {
     return __mfmsr();
@@ -2267,12 +2268,52 @@ void fn_803DF1C0(TRKNodeList *list, void *data)
     }
 }
 
+void fn_803DF230(TRKNodeList *list, void *data)
+{
+    TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+
+    if (node->unk_0x0 == 0) {
+        list->unk_0x0 = node->unk_0x4;
+    } else {
+        ((TRKNode *)((char *)node->unk_0x0 + list->unk_0xA))->unk_0x4 = node->unk_0x4;
+    }
+    if (node->unk_0x4 == 0) {
+        list->unk_0x4 = node->unk_0x0;
+    } else {
+        ((TRKNode *)((char *)node->unk_0x4 + list->unk_0xA))->unk_0x0 = node->unk_0x0;
+    }
+    node->unk_0x0 = 0;
+    node->unk_0x4 = 0;
+    list->unk_0x8--;
+}
+
 extern unsigned char lbl_8050F730[];
 void TRKInitializeTarget(void)
 {
     *(int *)(gTRKState + 0x98) = 1;
     *(unsigned int *)(gTRKState + 0x8c) = fn_803DA7AC();
     *(unsigned int *)lbl_8050F730 = 0xe0000000;
+}
+
+int fn_803DC97C(unsigned int addr)
+{
+    unsigned int *g;
+    unsigned int base;
+    unsigned int sp;
+
+    base = *(unsigned int *)lbl_8050F730;
+    if ((int)addr < (int)base)
+        goto mem;
+    if ((int)addr >= (int)(base + 0x4000))
+        goto mem;
+    sp = *(unsigned int *)(gTRKCPUState + 0x238);
+    if ((sp & 2) != 0)
+        return 0;
+    if (addr >= 0x7e000000 && addr <= 0x80000000)
+        return 0;
+    return (addr & 0xFFFFFFFC) | 0x80000000;
+mem:
+    return addr | 0x80000000;
 }
 
 void* fn_803DF29C(void* self, void* base)
