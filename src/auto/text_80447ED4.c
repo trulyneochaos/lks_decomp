@@ -19,6 +19,7 @@ typedef struct LinkNode {
     struct LinkNode *prev;
 } LinkNode;
 extern void *fn_8044A414(void *p, int flag);
+extern long test_visibility_probe;
 extern void __dl__FPv(void *p);
 extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
 typedef struct { unsigned char r, g, b; } Rgb3;
@@ -80,13 +81,14 @@ unsigned char fn_80448260(const unsigned char *volatile *cursor)
 unsigned short fn_8044827C(unsigned char **pp)
 {
     int wide = 0;
-    unsigned char c = **pp;
+    unsigned char *s = *pp;
+    unsigned char c = s[0];
     unsigned short result;
     if ((0x81 <= c && c < 0xa0) || 0xe0 <= c) {
         wide = 1;
     }
     if (wide) {
-        result = (c << 8) | (*pp)[1];
+        result = (c << 8) | s[1];
         *pp += 2;
     } else {
         result = c;
@@ -117,23 +119,16 @@ int fn_80448550(void* self)
 
 void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
 {
-    unsigned char b3, b2, b1, b0, a3, a2, a1, a0;
-    b3 = b[3];
-    b2 = b[2];
-    b1 = b[1];
-    b0 = b[0];
-    a3 = a[3];
-    a2 = a[2];
-    a1 = a[1];
-    a0 = a[0];
-    dst[7] = b3;
-    dst[6] = b2;
-    dst[5] = b1;
-    dst[4] = b0;
-    dst[3] = a3;
-    dst[2] = a2;
-    dst[1] = a1;
+    unsigned char a0 = a[0], a1 = a[1], a2 = a[2], a3 = a[3];
+    unsigned char b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
     dst[0] = a0;
+    dst[1] = a1;
+    dst[2] = a2;
+    dst[3] = a3;
+    dst[4] = b0;
+    dst[5] = b1;
+    dst[6] = b2;
+    dst[7] = b3;
 }
 
 float fn_80449444(const void *self)
@@ -525,7 +520,7 @@ int fn_8044A4F4(void *p)
 
 unsigned int fn_8044A504(void* p) {
     unsigned char* q = *(unsigned char**)((char*)p + 0x14);
-    return (q[6] << 8) | (*(unsigned short*)(q + 4) << 16);
+    return *(unsigned short*)(q + 4) << 16;
 }
 
 unsigned char* fn_8044A51C(char* p, unsigned char* c) {
@@ -533,7 +528,7 @@ unsigned char* fn_8044A51C(char* p, unsigned char* c) {
     q[4] = c[0];
     q[5] = c[1];
     q[6] = c[2];
-    return q + 4;
+    return q + 3;
 }
 
 unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
