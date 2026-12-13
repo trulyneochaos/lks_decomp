@@ -964,8 +964,8 @@ void TRKDestructEvent(TRKEvent *event)
 
 void fn_803D7EF0(TRKEvent *event, int type)
 {
-    event->type = type;
-    *(int *)((char *)event + 4) = 0;
+    *event = *(TRKEvent *)&type;
+    event->id = 0;
     event->bufferId = -1;
 }
 
@@ -994,11 +994,10 @@ int TRKGetNextEvent(TRKEvent *event)
 
     fn_803DA5F8(&lbl_8050D7B0.mutex);
     if (lbl_8050D7B0.count > 0) {
-        int head = lbl_8050D7B0.head;
-        int count = lbl_8050D7B0.count;
-        fn_8000449C(event, &lbl_8050D7B0.events[head], sizeof(*event));
-        lbl_8050D7B0.head = head + 1;
-        lbl_8050D7B0.count = count - 1;
+        TRKEvent *events = lbl_8050D7B0.events;
+        fn_8000449C(event, &events[lbl_8050D7B0.head], sizeof(*event));
+        lbl_8050D7B0.head = lbl_8050D7B0.head + 1;
+        lbl_8050D7B0.count = lbl_8050D7B0.count - 1;
         if (lbl_8050D7B0.head == 2) {
             lbl_8050D7B0.head = 0;
         }
@@ -1028,6 +1027,55 @@ void TRKNubWelcome(void)
 int TRKTerminateNub(void* arg) {
     fn_803D8AE0(arg);
     return 0;
+}
+
+int fn_803D8278(unsigned char *self)
+{
+    fn_803DCBAC(self + 0x10, *(unsigned int *)(self + 0x8));
+    return 0;
+}
+
+int fn_803D8800(unsigned char *self, unsigned char *data, unsigned int len)
+{
+    unsigned int room;
+    int err = 0;
+
+    if (len == 0)
+        return 0;
+    room = 0x880 - *(unsigned int *)(self + 0xc);
+    if (room < len) {
+        err = 0x301;
+        len = room;
+    }
+    if (len == 1)
+        *(unsigned char *)(self + 0x10 + *(unsigned int *)(self + 0xc)) = *data;
+    else
+        fn_8000449C(self + 0x10 + *(unsigned int *)(self + 0xc), data, len);
+    *(unsigned int *)(self + 0xc) += len;
+    *(unsigned int *)(self + 0x8) = *(unsigned int *)(self + 0xc);
+    return err;
+}
+
+int fn_803D88A4(unsigned char *self, unsigned int len)
+{
+    int err = 0;
+
+    if (len > 0x880) {
+        err = 0x301;
+        return err;
+    }
+    *(unsigned int *)(self + 0xc) = len;
+    if (len > *(unsigned int *)(self + 0x8))
+        *(unsigned int *)(self + 0x8) = len;
+    return err;
+}
+
+void fn_803D88D4(unsigned char *self, int flag)
+{
+    *(unsigned int *)(self + 0x8) = 0;
+    *(unsigned int *)(self + 0xc) = 0;
+    if (flag == 0)
+        fn_8000446C(self + 0x10, 0, 0x880);
 }
 
 int fn_803D8AE0(void)
