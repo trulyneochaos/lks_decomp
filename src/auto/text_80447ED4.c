@@ -79,6 +79,11 @@ unsigned char fn_80448260(const unsigned char *volatile *cursor)
     return value;
 }
 
+extern float lbl_80495E90;
+extern void* lbl_8055426C;
+void fn_804482DC(void*);
+void* fn_8044B204(char* p);
+
 unsigned short fn_8044827C(unsigned char **pp)
 {
     int wide = 0;
