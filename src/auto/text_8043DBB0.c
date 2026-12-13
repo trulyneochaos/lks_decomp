@@ -387,6 +387,24 @@ extern "C" void fn_8043F548(void *p, int a)
     if (o != 0)
         o->s44(1);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8043F590(DispatchObject *object)
+{
+    object->slot14(0);
+}
+
+#pragma cplusplus on
+extern "C" void fn_8043F5A4(void *p, int a, int b)
+{
+    FObj *o = *(FObj **)((char *)p + 0x10);
+    if (o != 0)
+        o->s58(a, b, 1);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
