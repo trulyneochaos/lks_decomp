@@ -1,7 +1,7 @@
+extern void __mtspr(int, unsigned int);
+
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
-
-extern void __mtspr(int, unsigned int);
 
 // --- auto/text_80397E00.c
 typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
