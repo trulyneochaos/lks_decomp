@@ -9,38 +9,34 @@ extern int fn_800B3E98(void *a, int b);
 extern void fn_800EBDE8(void);
 extern void (*lbl_805575D8)(int ctx, char *buf);
 extern int lbl_805575DC;
-extern char lbl_805575DC_ch;
 extern const char *lbl_80555040;
 extern const char lbl_8049D6C8[];
 extern const char lbl_8049D6D8[];
-extern const char *const lbl_80473900[4];
+extern const NameTbl lbl_80473900;
 extern const char lbl_80473910[];
 
 int fn_801F5964(int *self)
 {
     int v;
     char buf[0x40];
-    const char *args[4];
 
     if (self[0] == 0) {
         v = self[1];
     } else {
-        int i;
-
-        for (i = 0; i < 4; i++) {
-            args[i] = lbl_80473900[i];
-        }
-        sprintf(buf, lbl_8049D6D8, args[self[0]], args[1]);
+        NameTbl names = lbl_80473900;
+        sprintf(buf, lbl_8049D6D8, names.s[self[0]]);
         if (lbl_805575D8 != 0) {
-            lbl_805575D8(buf);
+            lbl_805575D8(lbl_805575DC, buf);
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
         v = 0;
     }
     if (fn_800B3E98(fn_800AEE70(), v)) {
-        return fn_800EBDE8();
+        fn_800EBDE8();
+    } else {
+        OSReport(lbl_80473910 + 0x2b, v);
+        return 0;
     }
-    OSReport(lbl_80473910 + 0x2b, v);
-    return 0;
+    return 1;
 }
