@@ -103,6 +103,11 @@ extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 extern void *lbl_80554200[];
 extern void fn_803DF160(void *, void *);
 extern void *fn_803DF150(void *, int);
+extern float lbl_80495DA8;
+extern float lbl_80495DAC;
+extern char lbl_804D3138[];
+extern char lbl_804D3168[];
+extern int fn_803A67AC(void *);
 
 int fn_8043DBB0(const void* a, const void* b)
 {
@@ -224,8 +229,49 @@ void *fn_8043EA40(void *self, int deleting)
     return self;
 }
 
+extern float lbl_80495DA8;
+extern float lbl_80495DAC;
+extern char lbl_804D3138[];
+extern int fn_803A67AC(void *);
+extern char lbl_804D3168[];
+void *fn_8043EB8C(void *self, int deleting)
+{
+    char *node;
+    char *end;
+    if (self == 0) {
+        return 0;
+    }
+    *(char **)self = lbl_804D3168;
+    end = (char *)self + 0x10;
+    node = *(char **)((char *)self + 0x10);
+    while (node != end) {
+        char *next = *(char **)node;
+        void *it = node;
+        fn_80449EF8((char *)self + 0xc, &it);
+        fn_803DF160(lbl_80554200[0], node);
+        node = next;
+    }
+    if ((char *)self + 0xc != 0) {
+        fn_80449E74((char *)self + 0xc, 0);
+    }
+    if (deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" void fn_8043F5C8(void* p) { DispatchObject* o = *(DispatchObject**)((char*)p + 0x10); if (o) o->slot10(); }
+
+#pragma cplusplus on
+extern "C" void fn_8043F608(void* p)
+{
+    DispatchObject *o = *(DispatchObject **)((char *)p + 0x10);
+    if (o != 0)
+        o->slot1C(0, 0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_8043FD74(int *p)
