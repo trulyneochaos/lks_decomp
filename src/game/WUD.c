@@ -1130,6 +1130,27 @@ int fn_803D8AE0(void)
     return 0x0;
 }
 
+extern unsigned char lbl_8050F190[];
+extern char lbl_8050F190c[];
+extern void fn_803D7EF0(TRKEvent *event, int type);
+extern int fn_803D7F08(const TRKEvent *event);
+extern int fn_803D8BBC(void);
+void TRKInitializeSerialHandler(void)
+{
+    *(int *)(lbl_8050F190 + 0) = -1;
+    *(int *)(lbl_8050F190 + 8) = 0;
+    *(int *)(lbl_8050F190 + 0xc) = 0;
+}
+
+void fn_803D8B0C(int a)
+{
+    TRKEvent event;
+    fn_803D7EF0(&event, 2);
+    event.id = a;
+    *(int *)(lbl_8050F190 + 0) = -1;
+    fn_803D7F08(&event);
+}
+
 void usr_put_initialize(void)
 {
 }
@@ -1235,12 +1256,7 @@ int fn_803DA600(int *mutex)
     return 0x0;
 }
 
-typedef struct WUDBufRing {
-    unsigned char pad[8];
-    unsigned long head;
-    unsigned long tail;
-    unsigned char buf[0x880];
-} WUDBufRing;
+
 extern void fn_8000449C(void *destination, const void *source, unsigned long size);
 extern unsigned int PPCMfmsr(void);
 extern unsigned int __mfmsr(void);
@@ -1955,9 +1971,9 @@ void fn_803DF160(void* self, void* arg)
 }
 
 extern char lbl_8055F6E8[];
-void fn_803DF170(void **p, void *a, void *b)
+void fn_803DF170(int *p, int a, int b)
 {
-    *p = lbl_8055F6E8;
+    p[0] = (int)lbl_8055F6E8;
     p[1] = a;
     p[2] = b;
     p[3] = 0;
