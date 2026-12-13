@@ -134,6 +134,16 @@ int fn_80455B88(void *p)
     return (*(signed char **)((char *)p + 0x14))[1];
 }
 
+unsigned char fn_80455BB0(char* p, volatile unsigned char* c) {
+    unsigned char* q = *(unsigned char* volatile *)(p + 0x14);
+    unsigned char r = c[0], g = c[1], b;
+    q[4] = r;
+    b = c[2];
+    q[5] = g;
+    q[6] = b;
+    return g;
+}
+
 extern void __ct__Q34nw4r2ut10CharWriterFv(void* p);
 extern float lbl_8055F908;
 extern float lbl_8055F90C;
@@ -337,14 +347,10 @@ void *dtor_80457C74(void *p, int flag)
 #pragma cplusplus on
 extern "C" float fn_80457CCC(SUnk80457CCC* p)
 {
-    int n = 0;
-    if (p->unk48 != 0) {
-        n = p->unk48->v34();
-    }
-    {
-        float f = p->unk28 * (float)n;
-        return p->unk54 + f;
-    }
+    CUnk80457CCC* o = p->unk48;
+    int n = o != 0 ? o->v34() : 0;
+    float f = p->unk28 * (float)n;
+    return p->unk54 + f;
 }
 #pragma pop
 
