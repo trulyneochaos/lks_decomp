@@ -5299,7 +5299,7 @@ void* fn_803BA610(void* p)
     return (void*)fn_80399CEC(lbl_80557080, p);
 }
 
-void fn_80399DE4(a, b) int a; void* b; { }
+void fn_80399DE4(a, b) void* a; void* b; { }
 
 void fn_803BA61C(void* p)
 {
