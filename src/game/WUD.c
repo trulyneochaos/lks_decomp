@@ -1586,14 +1586,14 @@ int fn_803DAF4C(int bufferId)
     unsigned char msg[0x40];
     TRKEvent event;
 
-    fn_803DA6D8(msg, 0, sizeof(msg));
+    fn_803DA6D8(msg, 0, 0x40);
     event.type = 0x90;
     event.id = *(unsigned int *)(gTRKCPUState + 0x80);
     *(unsigned int *)msg = 0x40;
     msg[4] = 0x90;
     event.bufferId = *(unsigned int *)(gTRKCPUState + 0x2f8) & 0xffff;
     *(int *)(msg + 8) = bufferId;
-    return fn_803D8610((void *)bufferId, (const void *)msg, 0x40);
+    return fn_803D8610((void *)((unsigned int)bufferId | 0x80000000), (const void *)msg, 0x40);
 }
 
 void TRKPostInterruptEvent(void)
@@ -2391,10 +2391,13 @@ extern void PPCHalt(void);
 extern void ICInvalidateRange(void *, unsigned long);
 extern void DCFlushRange(void *, unsigned long);
 extern char EndofProgramInstruction_80495188[];
+#pragma push
+#pragma optimization_level 1
 void TRK_board_display(const char *message)
 {
     OSReport(lbl_8049518C, message);
 }
+#pragma pop
 
 void InitializeProgramEndTrap(void)
 {
@@ -2428,6 +2431,26 @@ int fn_803DC97C(unsigned int addr)
             return 0;
     }
     return (addr & ~3) | 0x80000000;
+}
+
+int TRKInitializeNub(void);
+void TRKNubWelcome(void);
+void TRKNubMainLoop(void);
+int TRKTerminateNub(void *arg);
+int TRK_mainError_8050F738;
+int TRK_main(void)
+{
+    int err;
+
+    err = TRKInitializeNub();
+    TRK_mainError_8050F738 = err;
+    if (err == 0) {
+        TRKNubWelcome();
+        TRKNubMainLoop();
+        err = TRKTerminateNub(0);
+        TRK_mainError_8050F738 = err;
+    }
+    return err;
 }
 
 void* fn_803DF29C(void* self, void* base)
