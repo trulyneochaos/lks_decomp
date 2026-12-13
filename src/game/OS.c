@@ -761,8 +761,10 @@ void PPCDisableSpeculation(void)
     fn_80397E18(PPCMfhid0() | 0x200);
 }
 
+extern void __mtfsf(unsigned int mask);
 void PPCSetFpNonIEEEMode(void)
 {
+    __mtfsf(0x40);
 }
 
 struct OSContext;
@@ -847,6 +849,18 @@ OSExceptionHandlerFn __OSSetExceptionHandler(unsigned char exception, OSExceptio
 OSExceptionHandlerFn __OSGetExceptionHandler(unsigned char exception)
 {
     return OSExceptionTable_80557D20[exception];
+}
+
+void __OSPSInit(void)
+{
+    unsigned int hid2;
+    unsigned int zero;
+
+    hid2 = PPCMfhid2();
+    PPCMthid2(hid2 | 0xA0000000);
+    ICFlashInvalidate();
+    __sync();
+    zero = 0;
 }
 
 unsigned char fn_80399398(void)
