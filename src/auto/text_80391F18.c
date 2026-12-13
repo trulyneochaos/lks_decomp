@@ -12,6 +12,7 @@ public:
     virtual void v5();
     virtual int v6();
     virtual void v7();
+    virtual void v8();
     virtual void v9();
     virtual int v10();
     virtual void v11();
@@ -52,7 +53,7 @@ extern "C" int fn_80391F18(void *a, void *b, void *c)
     obj = (void *)fn_800B3CE4(fn_800AEE70(), a);
     if (obj == 0)
         return 0;
-    msg.f14 = ((CSub *)obj)->v6();
+    msg.f14 = ((CSub *)obj)->v10();
     msg.f18 = 0;
     msg.fC = (int)b;
     msg.f0 = 0;
