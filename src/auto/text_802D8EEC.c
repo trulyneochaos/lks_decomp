@@ -10,6 +10,9 @@ typedef struct {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern char lbl_804AD348[];
+void fn_802D8EEC(char *p) { *(short *)(p + 4) = 0; *(char **)(p + 0) = lbl_804AD348; }
+
 void fn_802D8F04(Unk800E3B08 *obj)
 {
     obj->unk_0x4 = 0;
