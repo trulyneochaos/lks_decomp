@@ -38,6 +38,11 @@ extern "C" void AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" char* fn_802A0000(void*, int);
 extern "C" int areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(void*, CPackInfo::PackHeaderAccess);
 extern "C" void __dt__Q29CPackInfo16PackHeaderAccessFv(void*, int);
+extern "C" void __ct__9CPackInfoFv(void*);
+extern "C" void __ct__Q29CPackInfo16PackHeaderAccessFv(void*);
+extern "C" char* GetFileName__Q29CPackInfo16PackHeaderAccessFv(void*);
+extern "C" int GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(void*);
+extern "C" int GetFileSize__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" int fn_803CE8A4(char* a, const char* b);
 
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
@@ -56,11 +61,12 @@ int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 		pack.~CPackInfo();
 		return 0;
 	}
-	CPackInfo::SetPackHeader(&header, &pack);
+	void* h = &header;
+	SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo((int)&header, (int)&pack);
 	while (true) {
-		char* name = header.GetFileName();
-		int len = header.GetFileNameLength();
-		int fileSize = header.GetFileSize();
+		char* name = fn_802A0000(h, 0);
+		int len = (int)fn_802A0000(h, 1);
+		int fileSize = (int)fn_802A0000(h, 2);
 		if (fn_803CE8A4(name, lbl_80485864 + 0x85)) {
 			mListName = (char*)len;
 		} else if (fn_803CE8A4(name, lbl_80485864 + 0x8e)) {
@@ -77,14 +83,14 @@ int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 		} else if (fn_803CE8A4(name, lbl_80485864 + 0xb7)) {
 			mElemImage = (char*)len;
 		}
-		header.AdvanceHeader();
-		CPackInfo::SetPackHeader(&header, &pack);
-		if (!header.areUnique(next)) {
+		AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(h);
+		SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo((int)&header, (int)&pack);
+		if (!areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(h, next)) {
 			break;
 		}
 	}
-	next.~PackHeaderAccess();
-	header.~PackHeaderAccess();
+	__dt__Q29CPackInfo16PackHeaderAccessFv(&next, -1);
+	__dt__Q29CPackInfo16PackHeaderAccessFv(&header, -1);
 	pack.~CPackInfo();
 	return 1;
 }
@@ -96,7 +102,7 @@ int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 #pragma optimize_for_size on
 char* CDPMenuKingdomPlanDataBase::GetListName(int index)
 {
-	return fn_8029EFA4(index, mListName);
+	return fn_8029EFA4(index, *(char**)((char*)this + 4));
 }
 #pragma optimize_for_size on
 char* CDPMenuKingdomPlanDataBase::GetListText(int index)
@@ -105,7 +111,7 @@ char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 }
 char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 {
-	return fn_8029EFA4(index, mListImage);
+	return fn_8029EFA4(index, *(char**)((char*)this + 0xc));
 }
 
 int CDPMenuKingdomPlanDataBase::GetElemVal()
