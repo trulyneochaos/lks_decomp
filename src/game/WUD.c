@@ -896,31 +896,39 @@ void UnlockedHandler(int chan, void *context)
 void SIInit(void)
 {
     static int Initialized;
-    volatile unsigned int *regs = (volatile unsigned int *)0xCD006400;
     int chan;
+    int *siMode;
     if (Initialized)
         return;
     OSRegisterVersion(__SIVersion);
-    for (chan = 0; chan < 4; chan++)
-        Packet_8050D590[chan][0] = -1;
-    Si_804C87B8[1] = 0;
+    Packet_8050D590[3][0] = -1;
+    Packet_8050D590[2][0] = -1;
+    Packet_8050D590[1][0] = -1;
+    Packet_8050D590[0][0] = -1;
+    siMode = &Si_804C87B8[1];
+    *siMode = 0;
     SISetSamplingRate(0);
-    while (regs[13] & 1)
+    while (*(volatile unsigned int *)0xCD006434 & 1)
         ;
-    regs[13] = 0x80000000;
+    *(volatile unsigned int *)0xCD006434 = 0x80000000;
     __OSSetInterruptHandler(20, SIInterruptHandler);
     __OSUnmaskInterrupts(0x800);
-    for (chan = 0; chan < 4; chan++)
-        SIGetType(chan);
+    SIGetType(0);
+    SIGetType(1);
+    SIGetType(2);
+    SIGetType(3);
     Initialized = 1;
 }
 
 unsigned int SISetXY(unsigned int x, unsigned int y)
 {
-    unsigned int xy = (x << 16) | (y << 8);
-    int enabled = OSDisableInterrupts();
-    xy |= Si_804C87B8[1] & ~0x03FFFF00u;
+    unsigned int xy;
+    int enabled;
+    xy = (y << 8) | (x << 16);
+    enabled = OSDisableInterrupts();
+    xy = xy | (Si_804C87B8[1] & ~0x03FFFF00u);
     Si_804C87B8[1] = xy;
+    xy = xy;
     *(volatile unsigned int *)0xCD006430 = xy;
     OSRestoreInterrupts(enabled);
     return xy;
@@ -936,7 +944,8 @@ void fn_803D7DCC(void) {
 
 void TRKDestructEvent(TRKEvent *event)
 {
-    fn_803D8914(event->bufferId);
+    int bufferId = event->bufferId;
+    fn_803D8914(bufferId);
 }
 
 void fn_803D7EF0(TRKEvent *event, int type)
@@ -971,7 +980,8 @@ int TRKGetNextEvent(TRKEvent *event)
 
     fn_803DA5F8(&lbl_8050D7B0.mutex);
     if (lbl_8050D7B0.count > 0) {
-        fn_8000449C(event, &lbl_8050D7B0.events[lbl_8050D7B0.head], sizeof(*event));
+        int head = lbl_8050D7B0.head;
+        fn_8000449C(event, &lbl_8050D7B0.events[head], sizeof(*event));
         ++lbl_8050D7B0.head;
         --lbl_8050D7B0.count;
         if (lbl_8050D7B0.head == 2) {
@@ -997,6 +1007,7 @@ int TRKInitializeEventQueue(void)
 void TRKNubWelcome(void)
 {
     TRK_board_display("MetroTRK for Revolution v0.");
+    return;
 }
 
 int TRKTerminateNub(void* arg) {
@@ -1114,13 +1125,21 @@ int fn_803DA600(int *mutex)
     return 0x0;
 }
 
+typedef struct WUDRing {
+    unsigned char pad[8];
+    unsigned long head;
+    unsigned long tail;
+    unsigned char buf[0x880];
+} WUDRing;
+extern void fn_8000449C(void *destination, const void *source, unsigned long size);
 extern unsigned int PPCMfmsr(void);
 extern unsigned int __mfmsr(void);
+#pragma inline on
+unsigned int __mfmsr(void);
 unsigned int fn_803DA7AC(void)
 {
-    return PPCMfmsr();
+    return __mfmsr();
 }
-#pragma inline on
 void PPCMtmsr(unsigned int value);
 #pragma inline on
 void fn_803DA7B4(unsigned int value)
@@ -11922,9 +11941,11 @@ void fn_8043469C(void (*cb)(void))
     fn_8044CEA0(cb);
 }
 
+int fn_803DF150(void *, int);
+int fn_803DF150(void *p, int value);
 int fn_804346A0(int value)
 {
-    return fn_803DF150(lbl_804D226C, value);
+    return fn_803DF150((void *)*(int *)&lbl_804D226C, value);
 }
 
 void fn_804347E8(void)
