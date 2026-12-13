@@ -1061,7 +1061,7 @@ int fn_803D8610(void *ring, const void *src, unsigned long n)
     return result;
 }
 
-int fn_803D8774(void *ring, const void *src, unsigned long n)
+int fn_803D8774(void *ring, void *src, unsigned long n)
 {
     unsigned long used;
     unsigned long len;
@@ -1076,7 +1076,7 @@ int fn_803D8774(void *ring, const void *src, unsigned long n)
         status = 0x302;
         len = 0x880 - used;
     }
-    memcpy((char *)ring + 0x10 + *(unsigned long *)((char *)ring + 0xc), src, len);
+    fn_8000449C((char *)ring + 0x10 + *(unsigned long *)((char *)ring + 0xc), src, len);
     *(unsigned long *)((char *)ring + 0xc) += len;
     return status;
 }
@@ -1235,12 +1235,12 @@ int fn_803DA600(int *mutex)
     return 0x0;
 }
 
-typedef struct WUDRing {
+typedef struct WUDBufRing {
     unsigned char pad[8];
     unsigned long head;
     unsigned long tail;
     unsigned char buf[0x880];
-} WUDRing;
+} WUDBufRing;
 extern void fn_8000449C(void *destination, const void *source, unsigned long size);
 extern unsigned int PPCMfmsr(void);
 extern unsigned int __mfmsr(void);
@@ -1952,6 +1952,15 @@ int fn_803DF150(void *object, int value)
 void fn_803DF160(void* self, void* arg)
 {
     (*(void (***)(void*, void*))self)[1](self, arg);
+}
+
+extern char lbl_8055F6E8[];
+void fn_803DF170(void **p, void *a, void *b)
+{
+    *p = lbl_8055F6E8;
+    p[1] = a;
+    p[2] = b;
+    p[3] = 0;
 }
 
 void fn_803DF1A8(void *self, unsigned short value)
