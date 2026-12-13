@@ -784,7 +784,6 @@ void PPCMthid4(register unsigned int value)
 
 struct OSContext;
 extern const char lbl_804B22F0[];
-void OSReport(const char *, ...);
 extern int __OSInIPL;
 extern char* lbl_80557078;
 extern char lbl_80557D38[5];
