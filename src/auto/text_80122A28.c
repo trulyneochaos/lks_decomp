@@ -10,19 +10,18 @@ extern int lbl_805575D8;
 extern int lbl_805575DC;
 extern int lbl_80557778;
 
-int fn_80122A28(int type);
+int fn_80122A28(char *self, int a, int type);
 void sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 
 #pragma global_optimizer off
-int fn_80122A28(int type)
+int fn_80122A28(char *self, int a, int type)
 {
     char out[0x48];
     int *p;
-    int i;
 
-    if (type == 2) {
-        p = (int *)(lbl_80557778 + ((type - 1) << 3));
+    if (a == type) {
+        p = (int *)(self + ((a - 1) << 3));
         if (*p == 0) {
             return p[1];
         }
