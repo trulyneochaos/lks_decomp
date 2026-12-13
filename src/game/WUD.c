@@ -1139,6 +1139,41 @@ void fn_803D88D4(unsigned char *self, int flag)
         memset(self + 0x10, 0, 0x880);
 }
 
+void fn_803D8914(int bufferId)
+{
+    WUDBuf *buf;
+
+    if (bufferId == -1 || bufferId < 0 || bufferId >= 3)
+        return;
+    buf = &lbl_8050D7E0[bufferId];
+    fn_803DA5F8(&buf->inUse);
+    buf->inUse = 0;
+    fn_803DA5F0(&buf->inUse);
+}
+
+void *TRKGetBuffer(int bufferId)
+{
+    void *buf = 0;
+
+    if (bufferId >= 0 && bufferId < 3)
+        buf = &lbl_8050D7E0[bufferId];
+    return buf;
+}
+
+int TRKInitializeMessageBuffers(void)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        WUDBuf *buf = &lbl_8050D7E0[i];
+        fn_803DA600(&buf->inUse);
+        fn_803DA5F8(&buf->inUse);
+        buf->inUse = 0;
+        fn_803DA5F0(&buf->inUse);
+    }
+    return 0;
+}
+
 int fn_803D8AE0(void)
 {
     return 0x0;
@@ -1886,7 +1921,6 @@ int fn_803DECFC(int p)
     return *(int *)(p - 0xc);
 }
 
-extern void fn_803DC850(void);
 extern void fn_803A02D0(void *);
 extern void fn_803A03AC(void *);
 extern void fn_803DE110(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
@@ -12144,7 +12178,7 @@ int fn_803DF150(void *, int);
 int fn_803DF150(void *p, int value);
 int fn_804346A0(int value)
 {
-    return fn_803DF150((void *)*(int *)&lbl_804D226C, value);
+    return fn_803DF150((void *)lbl_804D226C, value);
 }
 
 void fn_804347E8(void)
