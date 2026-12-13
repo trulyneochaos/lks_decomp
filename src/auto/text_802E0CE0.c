@@ -20,16 +20,19 @@ extern int fn_800B9A74(void *p, short x);
 int fn_802E0CE0(void *arg, int flag)
 {
     int x;
+    int type;
     if (flag != 1) {
         return 0;
     }
-    if (*(int *)arg == 0) {
+    type = *(int *)arg;
+    if (type == 0) {
         x = *(int *)((char *)arg + 4);
     } else {
         NameTable names;
         char buf[0x40];
-        names = *(NameTable *)lbl_80486740;
-        sprintf(buf, lbl_8049D6D8, names.name[*(int *)arg]);
+        typedef struct { unsigned long long first, second; } TableWords;
+        *(TableWords *)&names = *(TableWords *)lbl_80486740;
+        sprintf(buf, lbl_8049D6D8, names.name[type], names.name[0]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         }
