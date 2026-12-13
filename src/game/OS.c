@@ -811,6 +811,12 @@ void fn_80397F8C(void)
     PPCHalt();
 }
 
+void __DBExceptionDestination(void)
+{
+    PPCMtmsr(PPCMfmsr() | 0x30);
+    fn_80397F8C();
+}
+
 struct DBInterface;
 extern struct DBInterface *__DBInterface;
 int __DBIsExceptionMarked(unsigned char ex)
@@ -967,12 +973,15 @@ void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
     OSRestoreInterrupts(enabled);
 }
 
+long long fn_803A338C(long long time);
 void fn_80399784(OSAlarm* alarm, long long start, long long period, OSAlarmHandler handler)
 {
     int enabled = OSDisableInterrupts();
+    OSAlarmHandler h = handler;
+
     alarm->period = period;
     alarm->start = fn_803A338C(start);
-    InsertAlarm(alarm, 0, handler);
+    InsertAlarm(alarm, 0, h);
     OSRestoreInterrupts(enabled);
 }
 
@@ -1047,11 +1056,11 @@ Cell* fn_80399C40(Cell* head, Cell* cell)
     return cell;
 }
 
-void* fn_80399E5C(void* heap)
+void* fn_80399E5C(void* p)
 {
-    void* prev = lbl_80557080;
-    lbl_80557080 = heap;
-    return prev;
+    void* old = lbl_80557080;
+
+    return (lbl_80557080 = p, old);
 }
 
 extern void (*lbl_8055720C)(void);
@@ -4542,9 +4551,19 @@ void fn_803B5E84(void) {
     lbl_805580B8 = 0;
 }
 
+void fn_803B5ECC(unsigned int* out)
+{
+    *out = (unsigned int)((Unk_804F72A0*)lbl_804F72A0 + lbl_8055808C * 0x600);
+}
+
 void fn_803B5EE8(unsigned int* out)
 {
     *out = (unsigned int)&lbl_804F72A0[lbl_80558090].value;
+}
+
+void fn_803B5F08(unsigned int* out)
+{
+    *out = (unsigned int)((char*)&lbl_804F72A0[lbl_8055808C] + 0x180);
 }
 
 extern unsigned int lbl_8055808C;
