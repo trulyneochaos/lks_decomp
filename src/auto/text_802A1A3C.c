@@ -10,3 +10,14 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80090740(void *);
+extern "C" int lbl_804AB008[];
+extern "C" void *fn_802A1A3C(void *self)
+{
+    fn_80090740(self);
+    *(int **)self = lbl_804AB008;
+    ((B8 *)self)->v0c();
+    return self;
+}
+#pragma cplusplus reset
