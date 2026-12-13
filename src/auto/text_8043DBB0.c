@@ -3,6 +3,10 @@
 
 extern void* fn_8043D68C(char* p);
 
+typedef struct {
+    unsigned int w[8];
+} CopyBuf;
+
 #pragma cplusplus on
 class Returned {
 public:
@@ -570,6 +574,23 @@ void fn_80441A64(void *self, unsigned char index, void *arg)
     fn_803C2190(p, a, b);
 }
 
+extern int fn_803C21D4(unsigned int *object, unsigned int value);
+void fn_80441AE8(char *self, unsigned int index, unsigned int *src)
+{
+    unsigned int *dst;
+
+    dst = (unsigned int *)(*(char **)(self + 0x58) + (index << 5));
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+    dst[6] = src[6];
+    dst[7] = src[7];
+    fn_803C21D4(dst, 0);
+}
+
 #pragma cplusplus on
 extern "C" void fn_80442BCC(int arg, DispatchObject *object)
 {
@@ -580,23 +601,20 @@ extern "C" void fn_80442BCC(int arg, DispatchObject *object)
 #pragma cplusplus on
 extern "C" void fn_80442BE8(char *self, DispatchObject *object)
 {
-  DispatchNode *new_var;
-  DispatchNode *next = *((DispatchNode **) (self + 0x1c));
-  DispatchNode *end = (DispatchNode *) (self + 0x1c);
-  new_var = end;
-  while (next != new_var)
-  {
-    DispatchNode *node = next;
-    next = node->next;
-    if ((object == 0) || (node->object == object))
-    {
-      DispatchNode *it = node;
-      fn_80449EF8(self + 0x18, &it);
-      node->object = 0;
-      node->id = 0;
+    DispatchNode *end = (DispatchNode *)(self + 0x1c);
+    DispatchNode *next;
+    DispatchNode *node;
+    next = *(DispatchNode **)(self + 0x1c);
+    while (next != end) {
+        node = next;
+        next = node->next;
+        if (object == 0 || node->object == object) {
+            DispatchNode *it = node;
+            fn_80449EF8(self + 0x18, &it);
+            node->object = 0;
+            node->id = 0;
+        }
     }
-  }
-
 }
 #pragma cplusplus reset
 
@@ -688,13 +706,14 @@ void fn_80443214(void)
 {
 }
 
-unsigned int fn_80443218(void *self, int id)
+void fn_80443218(void *self, int id)
 {
     switch (id) {
     case 0x10:
-        return *((unsigned char *)self + 0xcd);
+        ((unsigned char *)self)[0xcd];
+    default:
+        ((void (**)(void *, int))(*(void **)self))[13](self, id);
     }
-    return ((unsigned int (**)(void *, int))(*(void **)self))[13](self, id);
 }
 
 void fn_8044323C(void)
@@ -707,8 +726,9 @@ void fn_80443240(void *self, int id, unsigned char value)
     case 0x10:
         *((unsigned char *)self + 0xcd) = value;
         return;
+    default:
+        ((void (**)(void *, int, unsigned char))(*(void **)self))[14](self, id, value);
     }
-    ((void (**)(void *, int, unsigned char))(*(void **)self))[14](self, id, value);
 }
 
 void fn_80443264(void)
