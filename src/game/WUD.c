@@ -127,6 +127,7 @@ extern unsigned int lbl_80495750[];
 typedef struct { unsigned int a, b, c, d; } Q4;
 typedef struct { unsigned int x, y; } Q2;
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
+typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
 extern unsigned char* lbl_80557410;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
