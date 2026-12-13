@@ -1521,7 +1521,8 @@ void TRKTargetSetInputPendingPtr(void *p)
 
 int fn_803DAB98(void)
 {
-    *(volatile int *)(gTRKState + 0x98) = 1;
+    volatile int *p = (volatile int *)(gTRKState + 0x98);
+    *p = 1;
     return 0;
 }
 
@@ -1534,6 +1535,101 @@ int TRKTargetStopped(void)
 int fn_803DADD0(void)
 {
     return *(int *)(gTRKCPUState + 0x80);
+}
+
+int fn_803DADE0(int arg0, int arg1, int arg2)
+{
+    if (arg2 == 0) {
+        return 0x703;
+    }
+    *(volatile unsigned int *)(gTRKCPUState + 0x1f8) |= 0x400;
+    *(volatile int *)(gTRKState + 0x0) = 1;
+    *(volatile int *)(gTRKState + 0x4) = 1;
+    *(volatile int *)(gTRKState + 0xc) = arg0;
+    *(volatile int *)(gTRKState + 0x10) = arg1;
+    *(volatile int *)(gTRKState + 0x8) = 0;
+    *(volatile int *)(gTRKState + 0x98) = 0;
+    return 0;
+}
+
+int fn_803DAE5C(int arg0, int arg1)
+{
+    if (arg1 == 0) {
+        return 0x703;
+    }
+    *(volatile int *)(gTRKState + 0x8) = arg0;
+    *(volatile int *)(gTRKState + 0x4) = 0;
+    *(volatile unsigned int *)(gTRKCPUState + 0x1f8) |= 0x400;
+    *(volatile int *)(gTRKState + 0x0) = 1;
+    *(volatile int *)(gTRKState + 0x8) -= 1;
+    *(volatile int *)(gTRKState + 0x98) = 0;
+    return 0;
+}
+
+int fn_803DAEC8(int bufferId)
+{
+    unsigned char msg[0x40];
+    unsigned char *ring;
+
+    fn_8000446C(msg, 0, 0x40);
+    *(unsigned int *)msg = 0x40;
+    msg[4] = 0x91;
+    *(unsigned int *)(msg + 8) = fn_803DBD88();
+    *(unsigned int *)(msg + 0xc) = *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x0);
+    *(unsigned short *)(msg + 0x10) = *(unsigned short *)(gTRKExceptionStatus_804C892C + 0x8);
+    ring = (unsigned char *)TRKGetBuffer(bufferId);
+    return fn_803D8610(ring, msg, 0x40);
+}
+
+int fn_803DAF4C(int bufferId)
+{
+    unsigned char msg[0x40];
+    TRKEvent event;
+
+    fn_803DA6D8(msg, 0, sizeof(msg));
+    event.type = 0x90;
+    event.id = *(unsigned int *)(gTRKCPUState + 0x80);
+    *(unsigned int *)msg = 0x40;
+    msg[4] = 0x90;
+    event.bufferId = *(unsigned int *)(gTRKCPUState + 0x2f8) & 0xffff;
+    *(int *)(msg + 8) = bufferId;
+    return fn_803D8610((void *)bufferId, (const void *)msg, 0x40);
+}
+
+void TRKPostInterruptEvent(void)
+{
+    int eventType;
+    TRKEvent event;
+    unsigned int exceptionID;
+
+    if (gTRKState[0x9c] != 0) {
+        *(unsigned int *)(gTRKState + 0x9c) = 0;
+        exceptionID = *(unsigned short *)(gTRKCPUState + 0x2f8);
+        if (exceptionID == 0xd00 || exceptionID == 0x700)
+            eventType = 5;
+        else
+            eventType = 4;
+        event.id = *(unsigned int *)(gTRKCPUState + 0x80);
+        fn_803D7EF0(&event, eventType);
+        fn_803D7F08(&event);
+    } else {
+        eventType = 3;
+        event.id = *(unsigned int *)(gTRKCPUState + 0x80);
+        fn_803D7EF0(&event, eventType);
+        fn_803D7F08(&event);
+    }
+}
+
+int fn_803DBD88(void)
+{
+    int eventList;
+    int result;
+
+    eventList = 4;
+    result = fn_803DBDD4(0, *(int *)(gTRKCPUState + 0x1f8), &eventList, 1, 0);
+    if (result != 0 || eventList == 4)
+        return result;
+    return 0x700;
 }
 
 void TRKUARTInterruptHandler(void)
@@ -2288,6 +2384,26 @@ void fn_803DF230(TRKNodeList *list, void *data)
 }
 
 extern unsigned char lbl_8050F730[];
+extern char lbl_8049518C[];
+extern void OSReport(const char *, ...);
+extern void PPCHalt(void);
+extern void ICInvalidateRange(void *, unsigned long);
+extern void DCFlushRange(void *, unsigned long);
+extern char EndofProgramInstruction_80495188[];
+void TRK_board_display(const char *message)
+{
+    OSReport(lbl_8049518C, message);
+}
+
+void InitializeProgramEndTrap(void)
+{
+    char *instr = (char *)PPCHalt + 4;
+
+    fn_8000449C(instr, EndofProgramInstruction_80495188, 4);
+    ICInvalidateRange(instr, 4);
+    DCFlushRange(instr, 4);
+}
+
 void TRKInitializeTarget(void)
 {
     *(int *)(gTRKState + 0x98) = 1;
@@ -2297,23 +2413,20 @@ void TRKInitializeTarget(void)
 
 int fn_803DC97C(unsigned int addr)
 {
-    unsigned int *g;
+    unsigned char *state;
     unsigned int base;
-    unsigned int sp;
+    unsigned char sp;
 
     base = *(unsigned int *)lbl_8050F730;
-    if ((int)addr < (int)base)
-        goto mem;
-    if ((int)addr >= (int)(base + 0x4000))
-        goto mem;
-    sp = *(unsigned int *)(gTRKCPUState + 0x238);
-    if ((sp & 2) != 0)
-        return 0;
-    if (addr >= 0x7e000000 && addr <= 0x80000000)
-        return 0;
-    return (addr & 0xFFFFFFFC) | 0x80000000;
-mem:
-    return addr | 0x80000000;
+    if (addr < base || addr >= base + 0x4000) {
+        state = gTRKCPUState;
+        sp = *(unsigned int *)(state + 0x238);
+        if ((sp & 2) != 0)
+            return 0;
+        if (0x7e000000 <= addr && addr <= 0x80000000)
+            return 0;
+    }
+    return (addr & ~3) | 0x80000000;
 }
 
 void* fn_803DF29C(void* self, void* base)
