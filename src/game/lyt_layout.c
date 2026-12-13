@@ -67,7 +67,7 @@ public:
     virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10(); virtual void unk_0x14();
     virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(int); virtual void unk_0x24();
     virtual void unk_0x28(); virtual void unk_0x2C(); virtual void unk_0x30(); virtual void unk_0x34();
-    virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int, int);
+    virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int);
     virtual void unk_0x48(int, int);
 };
 
@@ -77,7 +77,7 @@ extern "C" void fn_803844F0(void *p)
     if (self == 0) {
         return;
     }
-    self->unk_0x44(1, 0, 0);
+    self->unk_0x44(1, 0);
 }
 #pragma cplusplus reset
 #pragma pop
