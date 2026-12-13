@@ -466,7 +466,7 @@ extern "C" void fn_8043F608(void *p)
 }
 #pragma cplusplus reset
 
-void fn_8043F628(float *out, char *src)
+void fn_8043F628(float *out, unsigned char *src)
 {
     if (src[0x20] == 1) {
         float x = *(float *)(src + 0x18);
@@ -504,7 +504,7 @@ void *fn_80440FCC(void *self, int deleting)
             *(void **)((char *)self + 0x58) = 0;
         }
         fn_803C552C((char *)self + 0x3c, (void *)fn_8043DB50, 4, 4);
-        fn_80449E74((char *)self + 0x18, 0);
+        fn_80449E74((int *)((char *)self + 0x18), 0);
         if (deleting > 0) {
             __dl__FPv(self);
         }
@@ -527,7 +527,8 @@ int fn_80441808(void *p)
 int fn_80441828(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return ((w >> 24) & 0xF) * 0x14
+    return *(int *)((char *)p + 0x58)
+         + ((w >> 24) & 0xF) * 0x14
          + ((w >> 28) & 0xF) * 0x20
          + ((w >> 20) & 0xF) * 4
          + ((w >> 15) & 0x7) * 4
@@ -535,8 +536,7 @@ int fn_80441828(void *p)
          + ((w >> 8) & 1) * 4
          + ((w >> 7) & 1) * 4
          + ((w >> 6) & 1) * 4
-         + ((w >> 5) & 1) * 4
-         + *(int *)((char *)p + 0x58);
+         + ((w >> 5) & 1) * 4;
 }
 
 #pragma cplusplus on
