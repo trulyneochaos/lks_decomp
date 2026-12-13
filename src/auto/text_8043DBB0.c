@@ -145,7 +145,7 @@ extern float lbl_80495DB4;
 extern void *lbl_804D3190;
 extern char lbl_804D3220[];
 extern void fn_803C552C(void *, void *, int, int);
-extern void fn_80449E74(void *, int);
+extern void fn_80449E74(int *, int);
 extern void fn_8043DB50(void *);
 
 #pragma cplusplus on
