@@ -1322,8 +1322,8 @@ void LCDisable(void)
 
 void fn_8039A738(unsigned int a, unsigned int b, unsigned int c)
 {
-    __mtspr(0x39A, ((b >> 6) & 0x1F) | (a & ~7u));
-    __mtspr(0x39B, ((b << 2) & 0x7C) | c | 0x12);
+    __mtspr(0x39A, ((b >> 6) & 0x1F) | (c & ~7u));
+    __mtspr(0x39B, ((b << 2) & 0x7C) | a | 0x12);
 }
 
 void fn_8039A75C(unsigned int addr, unsigned int val, int count)
@@ -1354,7 +1354,7 @@ unsigned int fn_8039A820(void) { return PPCMfhid2() >> 24; }
 #pragma auto_inline on
 int fn_8039A82C(unsigned int n)
 {
-    if (((PPCMfhid2() >> 4) & 0xF) > n) {
+    if (((__mfspr(HID2) >> 4) & 0xF) > n) {
     }
 }
 extern void __OSSaveFPUContext(int a, int b, void *c);
