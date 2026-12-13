@@ -24,6 +24,21 @@ void fn_801B7E30(PSF *src, float *dst)
     PSF v = *src;
     *dst = *(float *)&v;
 }
+
+void fn_801B7E3C(unsigned char *self, const unsigned char *src)
+{
+    const volatile unsigned char *bytes = src;
+    unsigned char r = bytes[0];
+    unsigned char g = bytes[1];
+    unsigned char b = bytes[2];
+    unsigned char a = bytes[3];
+
+    self[0x4] = r;
+    self[0x5] = g;
+    self[0x6] = b;
+    self[0x7] = a;
+}
+
 #pragma pop
 void fn_801B7E60(void *dst, unsigned char *p)
 {
