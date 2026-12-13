@@ -733,6 +733,8 @@ unsigned int PPCMfhid2(void)
 }
 
 extern void __mtspr(int, unsigned int);
+extern char lbl_804B22B8[];
+void PPCMthid4(register unsigned int value);
 
 void PPCMthid2(register unsigned int value)
 {
