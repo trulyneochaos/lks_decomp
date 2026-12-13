@@ -143,7 +143,7 @@ extern void *fn_80449F40(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
 extern float lbl_80495DB4;
 extern void *lbl_804D3190;
-extern void *lbl_804D3220;
+extern char lbl_804D3220[];
 extern void fn_803C552C(void *, void *, int, int);
 extern void fn_80449E74(void *, int);
 extern void fn_8043DB50(void *);
@@ -486,6 +486,24 @@ void fn_8043F628(float *out, char *src)
 void fn_8043FD74(int *p)
 {
     p[0] = -1;
+}
+
+void *fn_80440FCC(void *self, int deleting)
+{
+    if (self != 0) {
+        *(void **)self = lbl_804D3220;
+        (*(void (**)(void *))(*(char **)self + 0x18))(self);
+        if (*(void **)((char *)self + 0x58) != 0) {
+            fn_803DF160(lbl_80554200[0], *(void **)((char *)self + 0x58));
+            *(void **)((char *)self + 0x58) = 0;
+        }
+        fn_803C552C((char *)self + 0x3c, (void *)fn_8043DB50, 4, 4);
+        fn_80449E74((char *)self + 0x18, 0);
+        if (deleting > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
 }
 
 int fn_804417F4(void *p)
