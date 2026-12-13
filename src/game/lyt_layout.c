@@ -68,7 +68,7 @@ public:
     virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(int); virtual void unk_0x24();
     virtual void unk_0x28(); virtual void unk_0x2C(); virtual void unk_0x30(); virtual void unk_0x34();
     virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int);
-    virtual void unk_0x48(int);
+    virtual void unk_0x48(int, int);
 };
 
 extern "C" void fn_803844F0(void *p)
@@ -82,13 +82,9 @@ extern "C" void fn_803844F0(void *p)
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80384518(void *p)
+extern "C" void fn_80384518(Dispatch803844F0 *self)
 {
-    Dispatch803844F0 *self = *(Dispatch803844F0 **)((char *)p + 0x10);
-    if (self == 0) {
-        return;
-    }
-    self->unk_0x48(1);
+    self->unk_0x48(0, 1);
 }
 
 #pragma push
