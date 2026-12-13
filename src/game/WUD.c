@@ -495,6 +495,13 @@ static inline unsigned int trk_next_id(unsigned int *p)
     *p = id + 1;
     return id;
 }
+typedef struct WUDBuf {
+    unsigned char pad0[4];
+    int inUse;
+    unsigned char rest[0x888];
+} WUDBuf;
+
+extern WUDBuf lbl_8050D7E0[3];
 extern int fn_803D89A4(int *bufferId, void **buffer);
 extern int fn_803D8610(void *buffer, const void *data, unsigned long length);
 extern int fn_803DA250(void *buffer, int *bufferId, int a, int b, int c);
