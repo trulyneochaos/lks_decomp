@@ -1153,10 +1153,10 @@ void fn_803D8914(int bufferId)
 
 void *TRKGetBuffer(int bufferId)
 {
-    void *buf = 0;
+    WUDBuf *buf = 0;
 
     if (bufferId >= 0 && bufferId < 3)
-        buf = &lbl_8050D7E0[bufferId];
+        buf = lbl_8050D7E0 + bufferId;
     return buf;
 }
 
@@ -1165,7 +1165,7 @@ int TRKInitializeMessageBuffers(void)
     int i;
 
     for (i = 0; i < 3; i++) {
-        WUDBuf *buf = &lbl_8050D7E0[i];
+        WUDBuf *buf = lbl_8050D7E0 + i;
         fn_803DA600(&buf->inUse);
         fn_803DA5F8(&buf->inUse);
         buf->inUse = 0;
@@ -1184,11 +1184,13 @@ extern char lbl_8050F190c[];
 extern void fn_803D7EF0(TRKEvent *event, int type);
 extern int fn_803D7F08(const TRKEvent *event);
 extern int fn_803D8BBC(void);
-void TRKInitializeSerialHandler(void)
+int TRKInitializeSerialHandler(void)
 {
-    *(int *)(lbl_8050F190 + 0) = -1;
+    int init = -1;
+    *(int *)(lbl_8050F190 + 0) = init;
     *(int *)(lbl_8050F190 + 8) = 0;
     *(int *)(lbl_8050F190 + 0xc) = 0;
+    return 0;
 }
 
 void fn_803D8B0C(int a)
@@ -1230,6 +1232,22 @@ int fn_803D9CF4(void)
 int fn_803D9CFC(void)
 {
     return 0x0;
+}
+
+int fn_803DC850(void);
+int fn_803D9D04(void)
+{
+    unsigned char msg[0x40];
+    unsigned int id;
+
+    fn_8000446C(msg, 0, 0x40);
+    msg[4] = 0x80;
+    id = trk_next_id(lbl_8050F1A8);
+    *(unsigned int *)(msg + 0xc) = id;
+    *(unsigned int *)msg = sizeof(msg);
+    msg[8] = 0;
+    fn_803DCBAC(msg, sizeof(msg));
+    return fn_803DC850();
 }
 
 #pragma global_optimizer off
@@ -1341,6 +1359,15 @@ int fn_803DA608(int arg0)
     return err;
 }
 
+void fn_803DA6D8(void *dst, unsigned char value, unsigned int count)
+{
+    unsigned char *p = (unsigned char *)dst;
+    unsigned int i;
+
+    for (i = 0; i < count; i++)
+        *p++ = value;
+}
+
 extern void fn_8000449C(void *destination, const void *source, unsigned long size);
 extern unsigned int PPCMfmsr(void);
 extern unsigned int __mfmsr(void);
@@ -1350,7 +1377,7 @@ unsigned int fn_803DA7AC(void)
 {
     return __mfmsr();
 }
-void PPCMtmsr(unsigned int value);
+void fn_803DA7B4(unsigned int value);
 #pragma inline on
 void fn_803DA7B4(unsigned int value)
 {
