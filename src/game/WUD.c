@@ -2440,7 +2440,9 @@ void ReserveEXI2Port(void)
 
 int fn_803DCBAC(const void *data, unsigned long length)
 {
-    return -(gDBCommTable.unk_0x14() != 0);
+    int result = gDBCommTable.unk_0x14();
+
+    return -(result != 0);
 }
 
 #pragma pop
@@ -10606,6 +10608,14 @@ unsigned char fn_80418770(int index)
     unsigned char value = p[0x983];
     OSRestoreInterrupts(level);
     return value;
+}
+
+unsigned char fn_804187B4(void)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned char state = lbl_805583D8;
+    OSRestoreInterrupts(enabled);
+    return state;
 }
 
 extern unsigned int fn_80428C58(unsigned int index);
