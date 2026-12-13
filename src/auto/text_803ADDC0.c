@@ -2536,657 +2536,105 @@ E38 *__AXGetCurrentProfile(void)
     return 0;
 }
 
-void AXFXReverbHiInit(char *s)
-{
-    float h = *(float *)(s + 0x14c);
-    float o = lbl_8055EFC4;
-    float e = *(float *)(s + 0x15c);
-    float d = *(float *)(s + 0x154);
-    float c = *(float *)(s + 0x148);
-    float b = *(float *)(s + 0x150);
-    float z = lbl_8055EFC0;
-    float a = *(float *)(s + 0x158);
-    *(int *)(s + 0x110) = 5;
-    *(float *)(s + 0x114) = a;
-    *(float *)(s + 0x118) = a;
-    *(int *)(s + 0x11c) = 0;
-    *(float *)(s + 0x120) = b;
-    *(float *)(s + 0x124) = c;
-    *(float *)(s + 0x128) = d;
-    *(float *)(s + 0x12c) = e;
-    *(float *)(s + 0x130) = z;
-    *(float *)(s + 0x134) = o;
-    *(int *)(s + 0x138) = 0;
-    *(int *)(s + 0x13c) = 0;
-    *(float *)(s + 0x140) = h;
-    *(float *)(s + 0x144) = z;
-    AXFXReverbHiExpInit();
-}
+void AXFXReverbHiInit(char *s);
 
 extern void AXFXReverbHiExpShutdown();
-int AXFXReverbHiShutdown(void)
-{
-    AXFXReverbHiExpShutdown();
-    return 1;
-}
+int AXFXReverbHiShutdown(void);
 
 void AXFXReverbHiExpCallback(char* p);
-void AXFXReverbHiCallback(char* p)
-{
-    AXFXReverbHiExpCallback(p);
-}
+void AXFXReverbHiCallback(char* p);
 
-int AXFXReverbHiExpGetMemSize(char* p)
-{
-    int* a = __FilterSizeTable_804C63A0;
-    int s = __EarlySizeTable_804C62E0[0x5c / 4] + (int)(lbl_8055EFC8 * *(float*)(p + 0x114));
-    s += a[0xc0 / 4];
-    s += a[0xc4 / 4];
-    s += a[0xc8 / 4];
-    s += a[0xcc / 4];
-    s += a[0xd0 / 4];
-    s *= 3;
-    s += a[0xd4 / 4];
-    s += a[0xd8 / 4];
-    s += a[0xdc / 4];
-    return s << 2;
-}
+int AXFXReverbHiExpGetMemSize(char* p);
 
-int fn_803B8E94(int* p)
-{
-    int b;
-    int a = OSDisableInterrupts();
-    p[0x10c / 4] |= 1;
-    __BzeroDelayLines(p);
-    if (__InitParams(p) == 0) {
-        b = OSDisableInterrupts();
-        p[0x10c / 4] |= 1;
-        __FreeDelayLine(p);
-        OSRestoreInterrupts(b);
-        OSRestoreInterrupts(a);
-        return 0;
-    }
-    p[0x10c / 4] = (p[0x10c / 4] | 2) & ~1;
-    OSRestoreInterrupts(a);
-    return 1;
-}
+int fn_803B8E94(int* p);
 
-void AXFXReverbHiExpShutdown(int* p)
-{
-    int a = OSDisableInterrupts();
-    p[0x10c / 4] |= 1;
-    __FreeDelayLine(p);
-    OSRestoreInterrupts(a);
-}
+void AXFXReverbHiExpShutdown(int* p);
 
 extern float lbl_8055EFCC;
 extern float lbl_8055EFD0, lbl_8055EFD4, lbl_8055EFD8;
 extern double lbl_8055EFE0;
-void AXFXReverbHiExpCallback(char* p)
-{
-    int i, j;
-    int *s0, *s1, *s2;
-    int *d0, *d1, *d2;
-    int *r0, *r1, *r2;
-    float f11, f13, f5, f6, f3, f4, f1v, f9, f10, f8, f7, f2;
-    if (*(int*)(p + 0x10c) & 1) {
-        *(int*)(p + 0x10c) &= ~1;
-        return;
-    }
-    s0 = *(int**)(p + 0);
-    s1 = *(int**)(p + 4);
-    s2 = *(int**)(p + 8);
-    if (*(int**)(p + 0x138) != 0) {
-        s0 = *(int * const *)(p + 0x138);
-    }
-    d0 = s0; d1 = s1; d2 = s2;
-    if (*(int**)(p + 0x13c) != 0) {
-        r0 = *(int * const *)(p + 0x13c);
-        r1 = r0 + 1;
-        r2 = r0 + 2;
-    }
-    f1v = *(float*)(p + 0x108);
-    f5 = lbl_8055EFD4 * *(float*)(p + 0x134);
-    f6 = lbl_8055EFD8 * *(float*)(p + 0x12c);
-    f3 = *(float*)(p + 0xf8);
-    f4 = lbl_8055EFD0 - f1v;
-    for (i = 0; i < 0x60; i++) {
-        float v[3];
-        int *mp = *(int**)(p + 0);
-        for (j = 0; j < 3; j++) {
-            if (*(int**)(p + 0x138) == 0) {
-                unsigned int x = (unsigned int)(*d0);
-                v[j] = (float)(x ^ 0x80000000) - lbl_8055EFE0;
-            } else {
-                int a = *d0;
-                int b = *s0;
-                d0++;
-                s0++;
-                v[j] = (float)(unsigned int)(b + a ^ 0x80000000) - lbl_8055EFE0;
-            }
-        }
-        f11 = v[0];
-        f8 = *(float*)((char*)mp + mp[0xc] * 4);
-        f2 = *(float*)((char*)mp + mp[0x10] * 4);
-        f7 = *(float*)((char*)mp + mp[0x14] * 4);
-        f9 = f8 * *(float*)(p + 0x20);
-        *(float*)((char*)mp + mp[0x14] * 4) = f11;
-        f9 += f2 * *(float*)(p + 0x24);
-        f7 *= *(float*)(p + 0x28);
-        f9 += f7;
-        if (*(int*)(p + 0x3c) != 0) {
-            f10 = *(float*)((char*)mp + mp[0xe] * 4);
-            *(float*)((char*)mp + mp[0xe] * 4) = f11;
-            f11 = f10;
-        }
-        f8 = *(float*)((char*)mp + mp[0x11] * 4);
-        f7 = *(float*)((char*)mp + mp[0x12] * 4);
-        f10 = *(float*)((char*)mp + mp[0x13] * 4);
-        f7 = f7 * *(float*)(p + 0x8c) + f8;
-        f10 = f10 * *(float*)(p + 0x90) + f9;
-        f7 = f7 + f11;
-        *(float*)((char*)mp + mp[0x11] * 4) = f7;
-        f8 = *(float*)((char*)mp + mp[0x12] * 4);
-        f7 = f8 * *(float*)(p + 0x94) + f9;
-        f7 = f7 + f11;
-        *(float*)((char*)mp + mp[0x12] * 4) = f7;
-        f8 = *(float*)((char*)mp + mp[0xb0] * 4);
-        f7 = f8 * f3;
-        f7 = f7 + f9;
-        f9 = f7 * f3;
-        f7 = f7 * f3;
-        f7 = f7 * f3;
-        f7 = f7 * f3;
-        (void)f2; (void)r1; (void)r2; (void)d1; (void)d2;
-        f13 = v[1] + v[2];
-        (void)f13; (void)f4; (void)f1v;
-        if (i == 0) {
-            f5 = f5;
-            f6 = f6;
-        }
-    }
-}
+void AXFXReverbHiExpCallback(char* p);
 
-int fn_803B9B88(char *p)
-{
-    return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
-}
+int fn_803B9B88(char *p);
 
-void fn_803BA0F8(int *p)
-{
-    int e = OSDisableInterrupts();
-    p[13] |= 1;
-    if (p[0] != 0) {
-        ((void (*)(int))lbl_80557194)(p[0]);
-        p[0] = 0;
-    }
-    if (p[1] != 0) {
-        ((void (*)(int))lbl_80557194)(p[1]);
-        p[1] = 0;
-    }
-    if (p[2] != 0) {
-        ((void (*)(int))lbl_80557194)(p[2]);
-        p[2] = 0;
-    }
-    OSRestoreInterrupts(e);
-}
+void fn_803BA0F8(int *p);
 
-void* fn_803BA610(void* p)
-{
-    return (void*)OSAllocFromHeap(__OSCurrHeap, p);
-}
+void* fn_803BA610(void* p);
 
 void OSFreeToHeap();
-void fn_803BA61C(void* p)
-{
-    OSFreeToHeap(__OSCurrHeap, p);
-}
+void fn_803BA61C(void* p);
 
-void fn_803BA628(unsigned int a, unsigned int b)
-{
-    extern unsigned int lbl_80557190;
-    extern unsigned int lbl_80557194;
-
-    lbl_80557190 = a;
-    lbl_80557194 = b;
-}
+void fn_803BA628(unsigned int a, unsigned int b);
 
 extern unsigned int lbl_80557190;
 extern unsigned int lbl_80557194;
-void fn_803BA634(unsigned int* a, unsigned int* b) {
-    *a = lbl_80557190;
-    *b = lbl_80557194;
-}
+void fn_803BA634(unsigned int* a, unsigned int* b);
 
-void fn_803BA648(int *p)
-{
-    char *base = lbl_804C6480;
-    unsigned int a = p[6];
-    unsigned int b = p[7];
-    unsigned int a2 = 127 - a;
-    unsigned int b2 = 127 - b;
-    if ((unsigned int)lbl_805581BC == 3) {
-        short *t = (short *)(base + 0x990);
-        short *u = (short *)(base + 0xa90);
-        p[9] = t[a];
-        p[10] = t[a2];
-        p[11] = t[b2];
-        p[12] = t[b];
-        p[13] = u[a2];
-        p[14] = u[a];
-    } else {
-        int *t = (int *)(base + 0x790);
-        p[9] = t[a];
-        p[10] = t[a2];
-        p[11] = t[b2];
-        p[12] = t[b];
-        p[13] = 0;
-        p[14] = 0;
-    }
-}
+void fn_803BA648(int *p);
 
-unsigned short fn_803BA6FC(int x)
-{
-    if (x <= -0x388) return 0;
-    if (x >= 0x3c) return 0xFF64;
-    return ((unsigned short*)lbl_804C6480)[x + 0x388];
-}
+unsigned short fn_803BA6FC(int x);
 
-void fn_803BC320(int i)
-{
-    int off = i * 0x44;
-    int* p = (int*)((char*)lbl_805581C0 + off);
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    p[5] = -0x3c0;
-    p[6] = -0x3c0;
-    p[7] = -0x3c0;
-    p[8] = -0x3c0;
-    ((short*)p)[0x40 / 2] = 0;
-    ((short*)p)[0x3c / 2] = 0;
-    ((short*)p)[0x38 / 2] = 0;
-    ((short*)p)[0x34 / 2] = 0;
-    ((short*)p)[0x30 / 2] = 0;
-    ((short*)p)[0x2c / 2] = 0;
-    ((short*)p)[0x28 / 2] = 0;
-    ((short*)p)[0x24 / 2] = 0;
-}
+void fn_803BC320(int i);
 
-unsigned int DSPReadMailFromDSP(void)
-{
-    return (*(volatile unsigned short*)0xCC005004 << 16) | *(volatile unsigned short*)0xCC005006;
-}
+unsigned int DSPReadMailFromDSP(void);
 
-void DSPSendMailToDSP(unsigned int value)
-{
-    *(volatile unsigned short*)0xCC005000 = (unsigned short)(value >> 16);
-    *(volatile unsigned short*)0xCC005002 = (unsigned short)value;
-}
+void DSPSendMailToDSP(unsigned int value);
 
-void DSPInit(void)
-{
-    int en;
-    fn_803BC5F4(lbl_804C7010 + 0x48, lbl_804C7010 + 0x68, lbl_804C7010 + 0x74);
-    if ((int)__DSP_init_flag_805581C8 != 1) {
-        OSRegisterVersion(__DSPVersion);
-        en = OSDisableInterrupts();
-        __OSSetInterruptHandler(7, __DSPHandler);
-        __OSUnmaskInterrupts(0x1000000);
-        *(volatile unsigned short*)0xcc00500a = (*(volatile unsigned short*)0xcc00500a & -0xa9) | 0x800;
-        *(volatile unsigned short*)0xcc00500a = *(volatile unsigned short*)0xcc00500a & -0xad;
-        lbl_805581D8 = 0;
-        __DSP_curr_task = 0;
-        __DSP_last_task = 0;
-        __DSP_first_task = 0;
-        __DSP_init_flag_805581C8 = 1;
-        OSRestoreInterrupts(en);
-    }
-}
+void DSPInit(void);
 
 extern unsigned long __DSP_init_flag_805581C8;
-unsigned long DSPCheckInit(void)
-{
-    return __DSP_init_flag_805581C8;
-}
+unsigned long DSPCheckInit(void);
 
-void *DSPAddTask(void *vp)
-{
-    int en;
-    int *p = vp;
-    en = OSDisableInterrupts();
-    __DSP_insert_task(p);
-    p[0] = 0;
-    p[2] = 1;
-    OSRestoreInterrupts(en);
-    if (p == (int *)__DSP_first_task) __DSP_boot_task(p);
-    return p;
-}
+void *DSPAddTask(void *vp);
 
-void *fn_803BC4F8(void *vp)
-{
-    int *p = vp;
-    int en = OSDisableInterrupts();
-    p[2] |= 2;
-    OSRestoreInterrupts(en);
-    return p;
-}
+void *fn_803BC4F8(void *vp);
 
-void *DSPAssertTask(void *vp)
-{
-    int en;
-    int *p = vp;
-    int *cur;
-    en = OSDisableInterrupts();
-    cur = (int *)__DSP_curr_task;
-    if (cur == p) {
-        __DSP_rude_task = (int)p;
-        __DSP_rude_task_pending = 1;
-        OSRestoreInterrupts(en);
-        return p;
-    }
-    if ((unsigned)p[1] < (unsigned)cur[1]) {
-        __DSP_rude_task = (int)p;
-        __DSP_rude_task_pending = 1;
-        if ((unsigned)cur[0] == 1) {
-            int en2 = OSDisableInterrupts();
-            *(volatile unsigned short *)0xCC00500A = (*(volatile unsigned short *)0xCC00500A & ~0xA8) | 2;
-            OSRestoreInterrupts(en2);
-        }
-        OSRestoreInterrupts(en);
-        return p;
-    }
-    OSRestoreInterrupts(en);
-    return 0;
-}
+void *DSPAssertTask(void *vp);
 
-void fn_803BC5F4(const char *fmt, ...)
-{
-}
+void fn_803BC5F4(const char *fmt, ...);
 
 #pragma optimize_for_size on
-void __DSP_insert_task(void* p) {
-    QNode* n = (QNode*)p;
-    QNode* cur = __DSP_first_task;
-    if (cur == 0) {
-        __DSP_first_task = n;
-        __DSP_curr_task = n;
-        __DSP_last_task = n;
-        n->prev = 0;
-        n->next = 0;
-        return;
-    }
-    while (cur != 0) {
-        if (n->prio < cur->prio) {
-            n->prev = cur->prev;
-            cur->prev = n;
-            n->next = cur;
-            if (n->prev == 0) {
-                __DSP_first_task = n;
-            } else {
-                n->prev->next = n;
-            }
-            break;
-        }
-        cur = cur->next;
-    }
-    if (cur == 0) {
-        __DSP_last_task->next = n;
-        n->next = 0;
-        n->prev = __DSP_last_task;
-        __DSP_last_task = n;
-    }
-}
+void __DSP_insert_task(void* p);
 #pragma global_optimizer off
-void __DSP_remove_task(QNode* n) {
-    QNode* t;
-    n->unk_8 = 0;
-    n->state = 3;
-    if (__DSP_first_task == n) {
-        t = n->next;
-        if (t != 0) {
-            __DSP_first_task = t;
-            n->next->prev = 0;
-        } else {
-            __DSP_curr_task = 0;
-            __DSP_last_task = 0;
-            __DSP_first_task = 0;
-        }
-        return;
-    }
-    if (__DSP_last_task == n) {
-        __DSP_last_task = n->prev;
-        n->prev->next = 0;
-        __DSP_curr_task = __DSP_first_task;
-        return;
-    }
-    __DSP_curr_task = n->next;
-    n->prev->next = n->next;
-    n->next->prev = n->prev;
-}
+void __DSP_remove_task(QNode* n);
 
 extern char saaTexRegion_804E1368[];
 int GXGetTexObjFmt(void *p);
 unsigned char GXGetTexObjMipMap(int a);
-char *__GXDefaultTexRegionCallback(int a, int b)
-{
-    int type;
-    unsigned char flag;
-    char *p;
-
-    type = GXGetTexObjFmt((void *)a);
-    flag = GXGetTexObjMipMap(a);
-    switch (type) {
-    case 6:
-        p = saaTexRegion_804E1368 + b * 16 + 0x2d8;
-        if (flag != 0) {
-            p = saaTexRegion_804E1368 + b * 16 + 0x358;
-        }
-        break;
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-        p = saaTexRegion_804E1368 + b * 16 + 0x258;
-        break;
-    default:
-        p = saaTexRegion_804E1368 + b * 16 + 0x258;
-        if (flag != 0) {
-            p = saaTexRegion_804E1368 + b * 16 + 0x2d8;
-        }
-        break;
-    }
-    return p;
-}
+char *__GXDefaultTexRegionCallback(int a, int b);
 
 #pragma global_optimizer reset
-char* __GXDefaultTlutRegionCallback(unsigned int i) {
-    if (i >= 0x14) return 0;
-    return (char*)__GXData + i * 16 + 0x3d8;
-}
+char* __GXDefaultTlutRegionCallback(unsigned int i);
 
 #pragma optimize_for_size off
-void GXInitFifoBase(int *f, int base, unsigned int size)
-{
-    int z = 0;
-    int e;
-    f[0] = base;
-    f[1] = base + size - 4;
-    f[2] = size;
-    f[7] = z;
-    f[3] = size - 0x4000;
-    f[4] = (size >> 1) & 0x7fffffe0;
-    e = OSDisableInterrupts();
-    f[5] = base;
-    f[6] = base;
-    f[7] = z;
-    if (f[7] < 0)
-        f[7] = f[7] + f[2];
-    OSRestoreInterrupts(e);
-}
+void GXInitFifoBase(int *f, int base, unsigned int size);
 
 extern const char lbl_804C7420[];
 extern const char lbl_804C7438[];
-int CPGPLinkCheck(void)
-{
-    unsigned int match = 0;
-    unsigned int write;
-    unsigned int read;
-
-    if (CPUFifoReady_80558210 == 0 || GPFifoReady_80558211 == 0)
-        return 0;
-    if (*(unsigned int *)CPUFifo_8050D144 == *(unsigned int *)GPFifo_8050D120)
-        match++;
-    if (*(unsigned int *)(CPUFifo_8050D144 + 4) == *(unsigned int *)(GPFifo_8050D120 + 4))
-        match++;
-    if (match == 2)
-        return 1;
-    write = *(unsigned int *)GPFifo_8050D120 - *(unsigned int *)CPUFifo_8050D144;
-    read = *(unsigned int *)(GPFifo_8050D120 + 4) - *(unsigned int *)(CPUFifo_8050D144 + 4);
-    if (((int)write > 0 && (int)read > 0) || ((int)write < 0 && (int)read < 0))
-        return 0;
-    OSReport(lbl_804C7420, *(unsigned int *)GPFifo_8050D120, *(unsigned int *)(GPFifo_8050D120 + 4));
-    OSReport(lbl_804C7438, *(unsigned int *)GPFifo_8050D120, *(unsigned int *)(GPFifo_8050D120 + 4));
-    return 0;
-}
+int CPGPLinkCheck(void);
 
 #pragma optimize_for_size reset
 extern unsigned char GPFifoReady_80558211;
-unsigned char __GXIsGPFifoReady(void)
-{
-    return GPFifoReady_80558211;
-}
+unsigned char __GXIsGPFifoReady(void);
 
 extern unsigned int BreakPointCB_8055821C;
-unsigned int GXSetBreakPtCallback(unsigned int value)
-{
-    unsigned int old = BreakPointCB_8055821C;
-    int enabled = OSDisableInterrupts();
-    BreakPointCB_8055821C = value;
-    OSRestoreInterrupts(enabled);
-    return old;
-}
+unsigned int GXSetBreakPtCallback(unsigned int value);
 
-void __GXFifoInit(void)
-{
-    __OSSetInterruptHandler(0x11, GXCPInterruptHandler);
-    __OSUnmaskInterrupts(0x4000);
-    __GXCurrentThread_80558224 = OSGetCurrentThread();
-    GXOverflowSuspendInProgress_80558220 = 0;
-    memset(CPUFifo_8050D144, 0, 0x24);
-    memset(GPFifo_8050D120, 0, 0x24);
-    CPUFifoReady_80558210 = 0;
-    GPFifoReady_80558211 = 0;
-}
+void __GXFifoInit(void);
 
 #pragma optimize_for_size off
-void __GXSetVCD(void)
-{
-    char *gx = (char *)__GXData;
-    unsigned int v, t;
-    *(volatile unsigned char *)0xCC008000 = 0x08;
-    *(volatile unsigned char *)0xCC008000 = 0x50;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x14);
-    *(volatile unsigned char *)0xCC008000 = 0x08;
-    *(volatile unsigned char *)0xCC008000 = 0x60;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)(gx + 0x18);
-    if (*(unsigned char *)(gx + 0x525) != 0)
-        t = 2;
-    else
-        t = (unsigned int)(-(int)*(unsigned char *)(gx + 0x524) | *(unsigned char *)(gx + 0x524)) >> 31;
-    v = ((((unsigned int)(0x21 - __cntlzw((*(unsigned int *)(gx + 0x14) >> 13) & 0xf))) >> 1) |
-         ((0x21 - __cntlzw(*(unsigned int *)(gx + 0x18) & 0xffff)) << 3 & 0xfffffff0)) | (t << 2);
-    *(volatile unsigned char *)0xCC008000 = 0x10;
-    *(volatile unsigned int *)0xCC008000 = 0x1008;
-    *(volatile unsigned int *)0xCC008000 = v;
-    *(unsigned short *)(gx + 2) = 1;
-}
+void __GXSetVCD(void);
 #pragma optimize_for_size reset
-void GXGetVtxDescv(int* p)
-{
-    int i = 0;
-    int off = 0;
-    do {
-        *(int*)((char*)p + off) = i;
-        GXGetVtxDesc(i, (char*)p + off + 4);
-        i++;
-        off += 8;
-    } while (i <= 0x14);
-    *(int*)((char*)p + i * 8) = 0x19;
-    GXGetVtxDesc(0x19, (char*)p + i * 8 + 4);
-    i++;
-    *(int*)((char*)p + i * 8) = 0xff;
-}
+void GXGetVtxDescv(int* p);
 
-void GXClearVtxDesc(void)
-{
-    char* g = (char*)__GXData;
-    GX2F0 v;
-    unsigned int one = 1;
-    *(unsigned int*)&v = 0;
-    v.f = one;
-    *(GX2F0*)(g + 0x14) = v;
-    *(unsigned int*)(g + 0x18) = 0;
-    *(unsigned char*)(g + 0x524) = 0;
-    *(unsigned char*)(g + 0x525) = 0;
-    *(unsigned int*)(g + 0x5fc) |= 8;
-}
+void GXClearVtxDesc(void);
 
-void __GXSetVAT(void)
-{
-    char* g = (char*)__GXData;
-    char* q = g;
-    unsigned int i = 0;
-    unsigned int mask = *(unsigned char*)(g + 0x5fb);
-    do {
-        if (mask & 1) {
-            *(volatile unsigned char*)0xCC008000 = 8;
-            *(volatile unsigned char*)0xCC008000 = 0x70 | i;
-            *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(q + 0x1c);
-            *(volatile unsigned char*)0xCC008000 = 8;
-            *(volatile unsigned char*)0xCC008000 = 0x80 | i;
-            *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(q + 0x3c);
-            *(volatile unsigned char*)0xCC008000 = 8;
-            *(volatile unsigned char*)0xCC008000 = 0x90 | i;
-            *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(q + 0x5c);
-        }
-        mask >>= 1;
-        i++;
-        q += 4;
-    } while (mask != 0);
-    *(volatile unsigned char*)0xCC008000 = 0;
-    *(unsigned char*)(g + 0x5fb) = 0;
-}
+void __GXSetVAT(void);
 
 #pragma optimize_for_size off
-void GXGetVtxAttrFmtv(int a, int* o)
-{
-    int i = 9;
-    do {
-        *o = i;
-        GXGetVtxAttrFmt(a, i, o + 1, o + 2, o + 3);
-        i++;
-        o += 4;
-    } while (i <= 20);
-    *o = 0xff;
-}
+void GXGetVtxAttrFmtv(int a, int* o);
 #pragma optimize_for_size reset
-void GXSetArray(int a, unsigned int b, unsigned int c)
-{
-    volatile unsigned char* f8 = (volatile unsigned char*)0xCC008000;
-    volatile unsigned int* f32 = (volatile unsigned int*)0xCC008000;
-    int i;
-    if (a == 0x19) a = 10;
-    i = a - 9;
-    *f8 = 8;
-    *f8 = 0xa0 | i;
-    *f32 = b & 0x3fffffff;
-    *f8 = 8;
-    *f8 = 0xb0 | i;
-    *f32 = c;
-}
+void GXSetArray(int a, unsigned int b, unsigned int c);
 
 extern unsigned char __wd0_80557160;
 extern unsigned char __wd1_80557161;
@@ -3199,74 +2647,15 @@ void OSSetCurrentContext(void*);
 void __AICallbackStackSwitch();
 extern unsigned int __AID_Active_8055803C;
 extern unsigned int __CallbackStack_8055806C;
-void GXInvalidateVtxCache(void)
-{
-    int value = 0x48;
-    *(volatile unsigned char*)0xCC008000 = (unsigned char)value;
-}
+void GXInvalidateVtxCache(void);
 
-void GXSetNumTexGens(unsigned int v)
-{
-    ((GXBF4*)((char*)__GXData + 0x254))->f = v;
-    *(unsigned int*)((char*)__GXData + 0x5fc) |= 0x2000004;
-}
+void GXSetNumTexGens(unsigned int v);
 
-void GXSetMisc(int token, unsigned int val) {
-    char* gx;
-    switch (token) {
-    case 0:
-        return;
-    case 1: {
-        unsigned short v = val;
-        gx = (char*)__GXData;
-        *(unsigned short*)(gx + 4) = v;
-        *(unsigned short*)(gx + 0) = (v == 0);
-        *(unsigned short*)(gx + 2) = 1;
-        if (v != 0) {
-            *(unsigned int*)(gx + 0x5fc) |= 8;
-        }
-        break;
-    }
-    case 2:
-        gx = (char*)__GXData;
-        *(unsigned char*)(gx + 0x5f9) = ((0 - val) | val) >> 31;
-        break;
-    case 3:
-        gx = (char*)__GXData;
-        *(unsigned char*)(gx + 0x5fa) = ((0 - val) | val) >> 31;
-        break;
-    }
-}
+void GXSetMisc(int token, unsigned int val);
 
-void GXDrawDone(void) {
-    int level = OSDisableInterrupts();
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = 0x45000002;
-    if (*(int*)((char*)__GXData + 0x5fc) != 0) {
-        __GXSetDirtyState();
-    }
-    {
-        unsigned int z = 0;
-        volatile unsigned int* w = (volatile unsigned int*)0xCC008000;
-        *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z;
-        PPCSync();
-        DrawDone_80558238 = z;
-    }
-    OSRestoreInterrupts(level);
-    level = OSDisableInterrupts();
-    while (DrawDone_80558238 == 0) {
-        OSSleepThread(FinishQueue_80558230);
-    }
-    OSRestoreInterrupts(level);
-}
+void GXDrawDone(void);
 
-void GXPixModeSync(void) {
-    char* gx;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    gx = (char*)__GXData;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x22c);
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXPixModeSync(void);
 
 extern volatile void* __peReg;
 extern unsigned char __cc1_80557167;
@@ -3279,448 +2668,92 @@ extern unsigned char gammaSet_804C2060[];
 void __VISendI2CData(int, void*, int);
 void WaitMicroTime(int);
 void __VISetGammaImm(void*);
-void GXPokeAlphaMode(short param_1, unsigned char param_2)
-{
-    *(volatile unsigned short*)((volatile unsigned short*)__peReg + 3) = (param_1 << 8) | param_2;
-}
+void GXPokeAlphaMode(short param_1, unsigned char param_2);
 
 extern int __DSP_rude_task, __DSP_rude_task_pending;
-void GXPokeAlphaRead(unsigned short v)
-{
-    *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
-}
+void GXPokeAlphaRead(unsigned short v);
 
-void GXPokeAlphaUpdate(unsigned short param_1)
-{
-    ((PE1E4*)((unsigned short*)__peReg + 1))->c = param_1;
-}
+void GXPokeAlphaUpdate(unsigned short param_1);
 
-void GXPokeBlendMode(int mode, unsigned int b, unsigned int a, unsigned int d)
-{
-    PE148 v;
-    *(unsigned int *)&v = ((volatile unsigned short *)__peReg)[1];
-    v.m1 = (mode == 1 || mode == 3);
-    v.m3 = (mode == 3);
-    v.m2 = (mode == 2);
-    v.d = d;
-    v.b = b;
-    v.a = a;
-    v.x = 0x41;
-    ((volatile unsigned short *)__peReg)[1] = *(unsigned int *)&v;
-}
+void GXPokeBlendMode(int mode, unsigned int b, unsigned int a, unsigned int d);
 
-void GXPokeColorUpdate(unsigned short param_1) {
-    ((PeRegs*)__peReg)->bits.f = param_1;
-}
+void GXPokeColorUpdate(unsigned short param_1);
 
-void GXPokeDstAlpha(unsigned short a, unsigned short b) {
-    PEBits2 v;
-    *(unsigned short*)&v = 0;
-    v.lo = b;
-    v.hi = a;
-    *((unsigned short*)__peReg + 2) = *(unsigned short*)&v;
-}
+void GXPokeDstAlpha(unsigned short a, unsigned short b);
 
-void GXPokeDither(unsigned short x) {
-    ((PEBits*)((unsigned short*)__peReg + 1))->b = x;
-}
+void GXPokeDither(unsigned short x);
 
-void GXPokeZMode(unsigned short a, unsigned short b, unsigned short c)
-{
-    PE1E4 v;
-    *(unsigned short*)&v = 0;
-    v.a = a;
-    v.b = b;
-    v.c = c;
-    *(unsigned short*)__peReg = *(unsigned short*)&v;
-}
+void GXPokeZMode(unsigned short a, unsigned short b, unsigned short c);
 
 extern unsigned int TokenCB_80558240;
-unsigned int GXSetDrawSyncCallback(unsigned int value)
-{
-    unsigned int old = TokenCB_80558240;
-    int enabled = OSDisableInterrupts();
-    TokenCB_80558240 = value;
-    OSRestoreInterrupts(enabled);
-    return old;
-}
+unsigned int GXSetDrawSyncCallback(unsigned int value);
 
-void GXTokenInterruptHandler(int unused, void *ctx)
-{
-    char buf[0x2c8];
-    unsigned short v = ((unsigned short *)__peReg)[7];
-    if (TokenCB_80558240 != 0) {
-        OSClearContext(buf);
-        OSSetCurrentContext(buf);
-        ((void (*)(unsigned short))TokenCB_80558240)(v);
-        OSClearContext(buf);
-        OSSetCurrentContext(ctx);
-    }
-    ((volatile unsigned short *)__peReg)[5] |= 4;
-}
+void GXTokenInterruptHandler(int unused, void *ctx);
 
 extern unsigned int DrawDoneCB_8055823C;
-unsigned int GXSetDrawDoneCallback(unsigned int value)
-{
-    unsigned int old = DrawDoneCB_8055823C;
-    int enabled = OSDisableInterrupts();
-    DrawDoneCB_8055823C = value;
-    OSRestoreInterrupts(enabled);
-    return old;
-}
+unsigned int GXSetDrawDoneCallback(unsigned int value);
 
 extern unsigned char DrawDone_80558238;
 extern int FinishQueue_80558230[2];
-void GXFinishInterruptHandler(int unused, void *ctx)
-{
-    char buf[0x2c8];
-    *((unsigned short *)__peReg + 5) |= 8;
-    DrawDone_80558238 = 1;
-    if (DrawDoneCB_8055823C != 0) {
-        OSClearContext(buf);
-        OSSetCurrentContext(buf);
-        ((void (*)(void))DrawDoneCB_8055823C)();
-        OSClearContext(buf);
-        OSSetCurrentContext(ctx);
-    }
-    OSWakeupThread(FinishQueue_80558230);
-}
+void GXFinishInterruptHandler(int unused, void *ctx);
 
-void __GXPEInit(void)
-{
-    __OSSetInterruptHandler(0x12, (void (*)(short, void*))GXTokenInterruptHandler);
-    __OSSetInterruptHandler(0x13, (void (*)(short, void*))GXFinishInterruptHandler);
-    OSInitThreadQueue((unsigned int*)FinishQueue_80558230);
-    __OSUnmaskInterrupts(0x2000);
-    __OSUnmaskInterrupts(0x1000);
-    *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
-}
+void __GXPEInit(void);
 
-void __GXSendFlushPrim(void)
-{
-    unsigned int v;
-    unsigned int n;
-    unsigned int i;
-    unsigned int j;
-    volatile unsigned int* p;
+void __GXSendFlushPrim(void);
 
-    n = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
-    *(volatile unsigned char*)0xCC008000 = 0x98;
-    *(volatile unsigned short*)0xCC008000 = *(unsigned short*)((char*)__GXData + 4);
-    if (n != 0) {
-        p = (volatile unsigned int*)0xCC008000;
-        for (j = 0; j < (n & ~31); j += 32) {
-            for (i = 0; i < 8; i++) {
-                *p = 0;
-            }
-        }
-        for (i = 0; i < ((n - j) >> 2); i++) {
-            *p = 0;
-        }
-    }
-    *(unsigned short*)((char*)__GXData + 2) = 1;
-}
-
-void GXSetLineWidth(unsigned int a, unsigned int b)
-{
-    GX7CBits* r = (GX7CBits*)((char*)__GXData + 0x7c);
-    r->a1 = a;
-    r->b1 = b;
-    *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetLineWidth(unsigned int a, unsigned int b);
 
 
-void fn_803C08C0(unsigned char* a, unsigned int* b)
-{
-    *a = *(unsigned int*)((char*)__GXData + 0x7c);
-    *b = (*(unsigned int*)((char*)__GXData + 0x7c) >> 16) & 7;
-}
+void fn_803C08C0(unsigned char* a, unsigned int* b);
 
-void GXSetPointSize(unsigned int a, unsigned int b)
-{
-    GX7CBits* r = (GX7CBits*)((char*)__GXData + 0x7c);
-    r->a2 = a;
-    r->b2 = b;
-    *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetPointSize(unsigned int a, unsigned int b);
 
-void GXEnableTexOffsets(int idx, unsigned int a, unsigned int b)
-{
-  char *g = (char *) __GXData;
-  GXBF108 *p = (GXBF108 *) ((g + (idx * 4)) + 0x108);
-  GXBF108 *new_var;
-  GXBF108 v = *((GXBF108 *) ((g + (idx * 4)) + 0x108));
-  v.f18 = a;
-  v.f19 = b;
-  *p = v;
-  *((volatile unsigned char *) 0xCC008000) = 0x61;
-  new_var = p;
-  *((volatile unsigned int *) 0xCC008000) = *((unsigned int *) new_var);
-  *((unsigned short *) (g + 2)) = 0;
-}
+void GXEnableTexOffsets(int idx, unsigned int a, unsigned int b);
 
-void GXSetCullMode(unsigned int v)
-{
-    unsigned int* p = __GXData;
-    unsigned int t = ((v & 1) << 1) | ((v >> 1) & 1);
-    ((GXBF254A*)((char*)p + 0x254))->f = t;
-    p[0x17f] |= 4;
-}
+void GXSetCullMode(unsigned int v);
 
-void GXSetCoPlanar(unsigned int v)
-{
-    char* g = (char*)__GXData;
-    ((GXBF254B*)(g + 0x254))->f = v;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = 0xfe080000;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(g + 0x254);
-}
+void GXSetCoPlanar(unsigned int v);
 
-void __GXSetGenMode(void)
-{
-    char* gx;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    gx = (char*)__GXData;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x254);
-    *(unsigned short*)(gx + 2) = 0;
-}
+void __GXSetGenMode(void);
 
-void GXSetDispCopySrc(unsigned int a, unsigned int b, int c, int d)
-{
-    GXScis r0, r1;
-    int c1 = c - 1;
-    int d1 = d - 1;
-    *(unsigned int*)&r0 = 0;
-    r0.x = a;
-    r0.y = b;
-    r0.op = 0x49;
-    *(unsigned int*)&r1 = 0;
-    r1.x = c1;
-    r1.y = d1;
-    r1.op = 0x4a;
-    *(GXScis*)((char*)__GXData + 0x230) = r0;
-    *(GXScis*)((char*)__GXData + 0x234) = r1;
-}
+void GXSetDispCopySrc(unsigned int a, unsigned int b, int c, int d);
 
-void GXSetTexCopySrc(unsigned int a, unsigned int b, int c, int d)
-{
-    char* gx;
-    GXScis r0, r1;
-    *(unsigned int*)&r0 = 0;
-    r0.x = a;
-    r0.y = b;
-    *(unsigned int*)&r1 = 0;
-    r1.x = c - 1;
-    r1.y = d - 1;
-    r0.op = 0x49;
-    gx = (char*)__GXData;
-    r1.op = 0x4a;
-    *(GXScis*)(gx + 0x240) = r0;
-    *(GXScis*)(gx + 0x244) = r1;
-}
+void GXSetTexCopySrc(unsigned int a, unsigned int b, int c, int d);
 
-void GXSetDispCopyDst(unsigned int v) {
-    GXBits238* q = (GXBits238*)((char*)__GXData + 0x238);
-    GXBits238 r;
-    *(unsigned int*)&r = 0;
-    r.lo = (int)((v & 0x7fff) << 1) >> 5;
-    r.op = 0x4d;
-    *q = r;
-}
+void GXSetDispCopyDst(unsigned int v);
 
-void GXSetDispCopyFrame2Field(unsigned int v) {
-    char* g = (char*)__GXData;
-    ((GXBitsC*)(g + 0x23c))->f = v;
-    ((GXBitsC*)(g + 0x24c))->f = 0;
-}
+void GXSetDispCopyFrame2Field(unsigned int v);
 
-void GXSetCopyClamp(unsigned int v) {
-    char* g = (char*)__GXData;
-    GXBitsE* a = (GXBitsE*)(g + 0x23c);
-    GXBitsE* b = (GXBitsE*)(g + 0x24c);
-    a->b0 = v;
-    a->b1 = v >> 1;
-    b->b0 = v;
-    b->b1 = v >> 1;
-}
+void GXSetCopyClamp(unsigned int v);
 
 extern float lbl_8055F048;
 int __cvt_fp2unsigned(double);
-int GXSetDispCopyYScale(float f)
-{
-    unsigned int r = __cvt_fp2unsigned(lbl_8055F048 / f);
-    unsigned int n = r & 0x1ff;
-    int q;
-    int t;
-    volatile unsigned char *f8 = (volatile unsigned char *)0xCC008000;
-    volatile unsigned int *f32 = (volatile unsigned int *)0xCC008000;
-    char *g = (char *)__GXData;
-    unsigned int v;
+int GXSetDispCopyYScale(float f);
 
-    *f8 = 0x61;
-    *f32 = (r & 0x1ff) | 0x4e000000;
-    *(unsigned short *)(g + 2) = 0;
-    v = *(unsigned int *)(g + 0x23c);
-    v = (v & ~0x400u) | ((((0x100 - n) | (n - 0x100)) >> 21 & 1) << 10);
-    *(unsigned int *)(g + 0x23c) = v;
-    q = ((*(unsigned int *)(g + 0x234) >> 12) & 0x3ff) + 1;
-    t = ((q - 1) << 8) / n + 1;
-    if (n > 0x80) {
-        if (n < 0x100) {
-            while ((n & 1) == 0)
-                n >>= 1;
-            if (q % n == 0)
-                t++;
-        }
-    }
-    if (t > 0x400)
-        t = 0x400;
-    return t;
-}
+void GXSetCopyClear(unsigned char* p, unsigned int c);
 
-void GXSetCopyClear(unsigned char* p, unsigned int c) {
-    GXBytes4 a, b;
-    GXBits24 d;
-    volatile unsigned char* f8 = (volatile unsigned char*)0xCC008000;
-    volatile unsigned int* f32 = (volatile unsigned int*)0xCC008000;
-    *(unsigned int*)&a = 0;
-    a.b0 = p[0];
-    a.b1 = p[3];
-    a.op = 0x4f;
-    *f8 = 0x61;
-    *f32 = *(unsigned int*)&a;
-    *(unsigned int*)&b = 0;
-    b.b0 = p[2];
-    b.b1 = p[1];
-    b.op = 0x50;
-    *f8 = 0x61;
-    *f32 = *(unsigned int*)&b;
-    *(unsigned int*)&d = 0;
-    d.v = c;
-    d.op = 0x51;
-    *f8 = 0x61;
-    *f32 = *(unsigned int*)&d;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetDispCopyGamma(unsigned int v);
 
-void GXSetDispCopyGamma(unsigned int v)
-{
-    GXBF* p = (GXBF*)((char*)__GXData + 0x23c);
-    p->f = v;
-}
+void GXClearBoundingBox(void);
 
-void GXClearBoundingBox(void)
-{
-    volatile unsigned int *p = (volatile unsigned int *)0xCC008000;
-    *(volatile unsigned char *)p = 0x61;
-    *p = 0x550003FF;
-    *(volatile unsigned char *)p = 0x61;
-    *p = 0x560003FF;
-    *(unsigned short *)((char *)__GXData + 2) = 0;
-}
+void GXInitLightAttn(float *p, float a, float b, float c, float d, float e, float f);
 
-void GXInitLightAttn(float *p, float a, float b, float c, float d, float e, float f)
-{
-    p[4] = a;
-    p[5] = b;
-    p[6] = c;
-    p[7] = d;
-    p[8] = e;
-    p[9] = f;
-}
+void GXInitLightAttnA(void* p, float x, float y, float z);
 
-void GXInitLightAttnA(void* p, float x, float y, float z)
-{
-    *(float*)((char*)p + 0x10) = x;
-    *(float*)((char*)p + 0x14) = y;
-    *(float*)((char*)p + 0x18) = z;
-}
-
-void GXInitLightAttnK(void* p, float x, float y, float z)
-{
-    *(float*)((char*)p + 0x1c) = x;
-    *(float*)((char*)p + 0x20) = y;
-    *(float*)((char*)p + 0x24) = z;
-}
+void GXInitLightAttnK(void* p, float x, float y, float z);
 
 extern float lbl_8055F058;
 extern float lbl_8055F070;
 extern float lbl_8055F084;
-void GXInitLightDistAttn(int self, float a, float b)
-{
-    int mode;
-    float f4;
-    float f3;
+void GXInitLightDistAttn(int self, float a, float b);
 
-    if (a < lbl_8055F058) {
-        mode = 0;
-    } else {
-        if (b <= lbl_8055F058 || b >= lbl_8055F070) {
-            mode = 0;
-        } else {
-            mode = 2;
-        }
-    }
-    f4 = lbl_8055F058;
-    f3 = lbl_8055F058;
-    switch (mode) {
-    case 0:
-        break;
-    case 1:
-        f4 = (lbl_8055F070 - b) / (b * a);
-        break;
-    case 2:
-        f3 = (lbl_8055F070 - b) / (a * (b * a));
-        f4 = (lbl_8055F084 * (lbl_8055F070 - b)) / (b * a);
-        break;
-    case 3:
-        f4 = (lbl_8055F070 - b) / (a * (b * a));
-        break;
-    }
-    *(float *)(self + 0x1c) = lbl_8055F070;
-    *(float *)(self + 0x20) = f4;
-    *(float *)(self + 0x24) = f3;
-}
+void GXInitLightPos(void* p, float x, float y, float z);
 
-void GXInitLightPos(void* p, float x, float y, float z)
-{
-    *(float*)((char*)p + 0x28) = x;
-    *(float*)((char*)p + 0x2c) = y;
-    *(float*)((char*)p + 0x30) = z;
-}
+void GXGetLightPos(float* p, float* a, float* b, float* c);
 
-void GXGetLightPos(float* p, float* a, float* b, float* c)
-{
-    float x = p[10];
-    float y = p[11];
-    float z;
-    *a = x;
-    z = p[12];
-    *b = y;
-    *c = z;
-}
+void GXInitLightDir(void* p, float x, float y, float z);
 
-void GXInitLightDir(void* p, float x, float y, float z)
-{
-    *(float*)((char*)p + 0x34) = -x;
-    *(float*)((char*)p + 0x38) = -y;
-    *(float*)((char*)p + 0x3c) = -z;
-}
-
-void GXGetLightDir(char *o, float *a, float *b, float *c)
-{
-  float x = *((float *) (0x34 + o));
-  float y = *((float *) (o + 0x38));
-  float z = *((float *) (o + 0x3c));
-  *a = -x;
-  *b = -y;
-  *c = -z;
-}
+void GXGetLightDir(char *o, float *a, float *b, float *c);
 
 extern int StmReady_80557DEC;
 extern int StmImDesc_80557DF0;
@@ -3737,724 +2770,119 @@ extern int PlayRecordRetry_80557E20;
 extern int PlayRecordTerminated_80557E1C;
 extern int PlayRecordLastError_80557E24;
 extern void PlayRecordCallback_803A403C(int, int);
-void GXInitLightColor(char *a, int *b)
-{
-    *(int *)(a + 0xc) = *b;
-}
+void GXInitLightColor(char *a, int *b);
 
-void GXLoadLightObjImm(char *m, unsigned int n)
-{
-    *(volatile unsigned char *)0xCC008000 = 0x10;
-    *(volatile unsigned int *)0xCC008000 = (((31 - __cntlzw(n)) << 4) & 0x70) + 0x600 | 0xF0000;
-    *(unsigned short *)((char *)__GXData + 2) = 1;
-}
+void GXLoadLightObjImm(char *m, unsigned int n);
 
-void GXSetChanAmbColor(int type, unsigned int *src)
-{
-    char *gx = (char *)__GXData;
-    unsigned int val;
-    int idx;
+void GXSetChanAmbColor(int type, unsigned int *src);
 
-    if (type > 5) {
-        return;
-    }
-    switch (type) {
-    case 0:
-        val = (*(unsigned int *)(gx + 0xa8) & 0xffffff00) | (*(unsigned int *)src & 0xff);
-        idx = 0;
-        break;
-    case 1:
-        val = (*(unsigned int *)(gx + 0xac) & 0xffffff00) | (*(unsigned int *)src & 0xff);
-        idx = 1;
-        break;
-    case 2:
-        val = (*(unsigned int *)(gx + 0xa8) & 0xffffff00) | *((unsigned char *)src + 3);
-        idx = 0;
-        break;
-    case 3:
-        val = (*(unsigned int *)(gx + 0xac) & 0xffffff00) | *((unsigned char *)src + 3);
-        idx = 1;
-        break;
-    case 4:
-        val = *(unsigned int *)src;
-        idx = 0;
-        break;
-    case 5:
-        val = *(unsigned int *)src;
-        idx = 1;
-        break;
-    }
-    *(unsigned int *)(gx + 0x5fc) |= 0x100 << idx;
-    *(unsigned int *)(gx + 0xa8 + idx * 4) = val;
-}
+void GXSetChanMatColor(int id, unsigned char *val);
 
-void GXSetChanMatColor(int id, unsigned char *val)
-{
-    unsigned int v;
-    int idx;
+void GXSetNumChans(unsigned int v);
 
-    switch (id) {
-    case 0:
-        idx = 0;
-        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff00) | *(unsigned int *)val;
-        break;
-    case 1:
-        idx = 1;
-        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff00) | *(unsigned int *)val;
-        break;
-    case 2:
-        idx = 0;
-        v = (*(unsigned int *)((char *)__GXData + 0xb0) & 0xffffff) | ((unsigned int)val[3] << 24);
-        break;
-    case 3:
-        idx = 1;
-        v = (*(unsigned int *)((char *)__GXData + 0xb4) & 0xffffff) | ((unsigned int)val[3] << 24);
-        break;
-    case 4:
-        idx = 0;
-        v = *(unsigned int *)val;
-        break;
-    case 5:
-        idx = 1;
-        v = *(unsigned int *)val;
-        break;
-    default:
-        return;
-    }
-    *(unsigned int *)((char *)__GXData + 0x5fc) |= 0x400 << idx;
-    *(unsigned int *)((char *)__GXData + 0xb0 + idx * 4) = v;
-}
+void GXSetChanCtrl(int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int g);
 
-void GXSetNumChans(unsigned int v)
-{
-    ((GXBF254 *)((char *)__GXData + 0x254))->f = v;
-    *(unsigned int *)((char *)__GXData + 0x5fc) |= 0x1000004;
-}
+void __GetImageTileCount(unsigned int fmt, int w, int h, int *ow, int *oh, int *extra);
 
-void GXSetChanCtrl(int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int g)
-{
-    char *gx;
-    GXTexMode m;
-    unsigned int v;
-    int idx = id & 3;
-    *(unsigned int *)&m = 0;
-    m.a = a;
-    m.c = c;
-    m.b = b;
-    if (g == 0)
-        e = 0;
-    m.e = e;
-    m.f22 = ((2 - g) | (g - 2)) >> 31;
-    gx = (char *)__GXData;
-    m.f21 = (-g | g) >> 31;
-    m.lo = d;
-    m.hi = d >> 4;
-    v = *(unsigned int *)&m;
-    *(unsigned int *)(gx + idx * 4 + 0xb8) = v;
-    *(unsigned int *)(gx + 0x5fc) |= 0x1000 << idx;
-    if (id == 4) {
-        *(unsigned int *)(gx + 0xc0) = v;
-        *(unsigned int *)(gx + 0x5fc) |= 0x5000;
-    } else if (id == 5) {
-        *(unsigned int *)(gx + 0xc4) = v;
-        *(unsigned int *)(gx + 0x5fc) |= 0xa000;
-    }
-}
+void GXInitTexObjCI(char* p, int a, int b, int c, int d, int e, int f, int g, int v);
 
-void __GetImageTileCount(unsigned int fmt, int w, int h, int *ow, int *oh, int *extra)
-{
-    int sw, sh, t;
-    switch (fmt) {
-    case 0: case 8: case 14:
-        sw = 3; sh = 3; break;
-    case 1: case 2: case 9: case 17:
-        sw = 3; sh = 2; break;
-    case 3: case 4: case 5: case 6: case 10: case 19: case 22:
-        sw = 2; sh = 2; break;
-    case 7: case 11: case 12: case 13: case 15: case 16: case 18: case 20: case 21: case 23:
-    case 24: case 60:
-    default:
-        sw = 0; sh = 0; break;
-    }
-    if (w == 0) w = 1;
-    if (h == 0) h = 1;
-    t = 0;
-    *ow = (w + (1 << sw) - 1) >> sw;
-    *oh = (h + (1 << sh) - 1) >> sh;
-    if ((int)fmt == 6 || (int)fmt == 22) t = 1;
-    *extra = ((unsigned int)(-t | t) >> 31) + 1;
-}
+void GXInitTexObjWrapMode(Bf2190 *p, unsigned int a, unsigned int b);
 
-void GXInitTexObjCI(char* p, int a, int b, int c, int d, int e, int f, int g, int v)
-{
-    GXInitTexObj();
-    *(int*)(p + 0x18) = v;
-    ((Byte1F*)(p + 0x1f))->f = 0;
-}
+void GXInitTexObjTlut(void* p, int v);
 
-void GXInitTexObjWrapMode(Bf2190 *p, unsigned int a, unsigned int b)
-{
-    p->a = a;
-    p->b = b;
-}
+void fn_803C21AC(GXBF21* p, int idx, int n);
 
-void GXInitTexObjTlut(void* p, int v) {
-    *(int*)((char*)p + 0x18) = v;
-}
+void GXInitTexObjUserData(unsigned int *object, unsigned int value);
 
-void fn_803C21AC(GXBF21* p, int idx, int n)
-{
-    p->x = (unsigned int)__cntlzw(n - 1) >> 5;
-    p->y = GX2HWFiltConv_805571F0[idx];
-}
+void* GXGetTexObjUserData(void* p);
 
-void GXInitTexObjUserData(unsigned int *object, unsigned int value) {
-    object[4] = value;
-}
+void GXGetTexObjAll(unsigned int* p, int* a, short* b, short* c, unsigned int* d, unsigned int* e, unsigned int* f, unsigned char* g);
 
-void* GXGetTexObjUserData(void* p) {
-    return *(void**)((char*)p + 0x10);
-}
+unsigned int fn_803C2248(unsigned int *p);
 
-void GXGetTexObjAll(unsigned int* p, int* a, short* b, short* c, unsigned int* d, unsigned int* e, unsigned int* f, unsigned char* g)
-{
-    unsigned int u2, u0;
-    unsigned char bv;
-    u2 = p[2];
-    *a = (p[3] & 0xffffff) << 5;
-    u0 = p[0];
-    *b = (u2 & 0x3ff) + 1;
-    bv = *((unsigned char*)p + 0x1f);
-    *c = ((u2 >> 10) & 0x3ff) + 1;
-    *d = p[5];
-    *e = u0 & 3;
-    *f = (u0 >> 2) & 3;
-    *g = bv & 1;
-}
+unsigned short GXGetTexObjWidth(unsigned int *p);
 
-unsigned int fn_803C2248(unsigned int *p)
-{
-    return (p[3] & 0xFFFFFF) << 5;
-}
+unsigned short GXGetTexObjHeight(int *p);
 
-unsigned short GXGetTexObjWidth(unsigned int *p)
-{
-    return (p[2] & 0x3ff) + 1;
-}
-
-unsigned short GXGetTexObjHeight(int *p)
-{
-    return (((unsigned int)p[2] >> 10) & 0x3ff) + 1;
-}
-
-int GXGetTexObjFmt(void* p) {
-    return *(int*)((char*)p + 0x14);
-}
+int GXGetTexObjFmt(void* p);
 
 extern float lbl_8055EF40;
-unsigned int GXGetTexObjWrapS(unsigned int *p)
-{
-    return *p & 3;
-}
+unsigned int GXGetTexObjWrapS(unsigned int *p);
 
-unsigned int GXGetTexObjWrapT(unsigned int *p)
-{
-    return (*p >> 2) & 3;
-}
+unsigned int GXGetTexObjWrapT(unsigned int *p);
 
 void GXGetTexObjLODAll(int *self, int *a, int *b, float *c, float *d, float *e,
-                 unsigned char *f, unsigned char *g, int *h)
-{
-    unsigned int lo = (unsigned int)self[1];
-    unsigned int hi = (unsigned int)self[0];
-    unsigned int zero = 0;
+                 unsigned char *f, unsigned char *g, int *h);
 
-    *a = *(unsigned char *)(HW2GXFiltConv_805571F8 + ((hi >> 5) & 7));
-    *b = (hi >> 4) & 1;
-    *c = (float)(lo & 0xff) * lbl_8055F0B8;
-    *d = (float)((lo >> 8) & 0xff) * lbl_8055F0B8;
-    *e = (float)(short)(signed char)((hi >> 9) & 0xff) * lbl_8055F0BC;
-    *f = (hi >> 21) & 1;
-    *g = (unsigned int)__cntlzw((hi >> 8) & 1) >> 5;
-    *h = (hi >> 19) & 3;
-    (void)zero;
-}
+int GXGetTexObjTlut(char* p);
 
-int GXGetTexObjTlut(char* p) {
-    return *(int*)(p + 0x18);
-}
+void GXLoadTexObj(int a, int b);
 
-void GXLoadTexObj(int a, int b)
-{
-    int r = ((int (*)(void))*(unsigned int*)((char*)__GXData + 0x518))();
-    GXLoadTexObjPreLoaded(a, r, b);
-}
-
-void GXInitTlutObj(GX254C* p, unsigned int a, unsigned int c, unsigned short h)
-{
-    *(unsigned int*)p = 0;
-    p->c = c;
-    p->h = h;
-    p->addr = a >> 5;
-    p->op = 0x64;
-}
+void GXInitTlutObj(GX254C* p, unsigned int a, unsigned int c, unsigned short h);
 
 extern void __GXFlushTextureState(void);
-void GXLoadTlut(unsigned int* a, int b)
-{
-    unsigned int* r = ((unsigned int* (*)(int))*(unsigned int*)((char*)__GXData + 0x51c))(b);
-    unsigned int v;
-    __GXFlushTextureState();
-    *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = a[1];
-    *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = r[0];
-    __GXFlushTextureState();
-    v = a[0];
-    ((TB10*)&v)->lo = ((TB10*)r)->lo;
-    r[1] = v;
-    r[2] = a[1];
-    r[3] = a[2];
-    a[0] = v;
-}
+void GXLoadTlut(unsigned int* a, int b);
 
 #pragma global_optimizer off
-void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd)
-{
-    unsigned int* p = (unsigned int*)region;
-    GXTexRegionBits r;
-    GXTexRegionBits r2;
-
-    switch (sizeEven) {
-    case 0: sizeEven = 3; break;
-    case 1: sizeEven = 4; break;
-    case 2: sizeEven = 5; break;
-    default: break;
-    }
-    *(unsigned int*)&r = 0;
-    r.addr = tmemAddrEven >> 5;
-    r.size0 = sizeEven;
-    r.size1 = sizeEven;
-    p[0] = *(unsigned int*)&r;
-    switch (sizeOdd) {
-    case 0: sizeEven = 3; break;
-    case 1: sizeEven = 4; break;
-    case 2: sizeEven = 5; break;
-    case 3: sizeEven = 0; break;
-    default: break;
-    }
-    *(unsigned int*)&r2 = 0;
-    r2.addr = tmemAddrOdd >> 5;
-    r2.size0 = sizeEven;
-    r2.size1 = sizeEven;
-    ((unsigned char*)region)[0xc] = is32bMipmap;
-    ((unsigned char*)region)[0xd] = 1;
-    p[1] = *(unsigned int*)&r2;
-}
+void GXInitTexCacheRegion(void* region, unsigned char is32bMipmap, unsigned int tmemAddrEven, int sizeEven, unsigned int tmemAddrOdd, int sizeOdd);
 #pragma global_optimizer reset
-void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size)
-{
-    r->base = (addr - 0x80000) >> 9;
-    r->size = size;
-    r->op = 0x65;
-}
+void GXInitTlutRegion(GXTlutReg *r, int addr, unsigned int size);
 
-void GXInvalidateTexAll(void)
-{
-    volatile unsigned char* f8 = (volatile unsigned char*)0xCC008000;
-    volatile unsigned int* f32 = (volatile unsigned int*)0xCC008000;
-    unsigned int v;
+void GXInvalidateTexAll(void);
 
-    __GXFlushTextureState();
-    v = 0x66001000;
-    *f8 = 0x61;
-    *f32 = v;
-    v += 0x100;
-    *f8 = 0x61;
-    *f32 = v;
-    __GXFlushTextureState();
-}
-
-unsigned int GXSetTexRegionCallback(unsigned int v)
-{
-    unsigned int old = *(unsigned int*)((char*)__GXData + 0x518);
-    *(unsigned int*)((char*)__GXData + 0x518) = v;
-    return old;
-}
+unsigned int GXSetTexRegionCallback(unsigned int v);
 
 extern unsigned int* const __GXData;
-unsigned int GXSetTlutRegionCallback(unsigned int v)
-{
-    unsigned int old = *(unsigned int*)((char*)__GXData + 0x51c);
-    *(unsigned int*)((char*)__GXData + 0x51c) = v;
-    return old;
-}
+unsigned int GXSetTlutRegionCallback(unsigned int v);
 
-void __SetSURegs(int a, int b)
-{
-    char* g = (char*)__GXData;
-    unsigned int t;
-    GXTexSizeBits* img;
-    GXTexSizeBits* mode;
+void __SetSURegs(int a, int b);
 
-    t = *(unsigned int*)(g + a * 4 + 0x564);
-    img = (GXTexSizeBits*)(g + b * 4 + 0x108);
-    mode = (GXTexSizeBits*)(g + b * 4 + 0x128);
-    img->size = t & 0x3ff;
-    mode->size = (t >> 10) & 0x3ff;
-    t = *(unsigned int*)(g + a * 4 + 0x584);
-    img->f = (unsigned int)__cntlzw((t & 3) - 1) >> 5;
-    mode->f = (unsigned int)__cntlzw(((t >> 2) & 3) - 1) >> 5;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)img;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)mode;
-    *(unsigned short*)(g + 2) = 0;
-}
-
-void GXSetTevIndirect(int a, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6, unsigned int p7, unsigned int p8, unsigned char p9, unsigned int p10)
-{
-    GX2C98 v;
-    *(unsigned int *)&v = 0;
-    v.p2 = p2;
-    v.p3 = p3;
-    v.p4 = p4;
-    v.p10 = p10;
-    v.p5 = p5;
-    v.p6 = p6;
-    v.p7 = p7;
-    v.p9 = p9;
-    v.p8 = p8;
-    v.x = a + 0x10;
-    *(volatile unsigned char *)0xcc008000 = 0x61;
-    *(volatile unsigned int *)0xcc008000 = *(unsigned int *)&v;
-    *(unsigned short *)((char *)__GXData + 2) = 0;
-}
+void GXSetTevIndirect(int a, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6, unsigned int p7, unsigned int p8, unsigned char p9, unsigned int p10);
 
 #pragma global_optimizer off
-void GXSetIndTexOrder(int id, unsigned int a, unsigned int b)
-{
-    GX2F58R* r;
-    if ((int)b == 0xff) {
-        b = 0;
-    }
-    if ((int)a == 0xff) {
-        a = 0;
-    }
-    switch (id) {
-    case 0:
-        r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->hi = b;
-        r->lo = a;
-        break;
-    case 1:
-        r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->hi = b;
-        r->lo = a;
-        break;
-    case 2:
-        r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->hi = b;
-        r->lo = a;
-        break;
-    case 3:
-        r = (GX2F58R*)((char*)__GXData + 0x170);
-        r->hi = b;
-        r->lo = a;
-        break;
-    }
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)((char*)__GXData + 0x170);
-    *(unsigned int*)((char*)__GXData + 0x5fc) |= 3;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetIndTexOrder(int id, unsigned int a, unsigned int b);
 #pragma global_optimizer reset
-void GXSetNumIndStages(unsigned int v)
-{
-    ((GXBF3*)((char*)__GXData + 0x254))->f = v;
-    *(unsigned int*)((char*)__GXData + 0x5fc) |= 6;
-}
+void GXSetNumIndStages(unsigned int v);
 
-void GXSetTevDirect(int a)
-{
-    GXSetTevIndirect(a, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-}
+void GXSetTevDirect(int a);
 
 int fn_803A4E7C(int value, void* out);
-void __GXUpdateBPMask(void)
-{
-}
+void __GXUpdateBPMask(void);
 
-void __GXSetIndirectMask(unsigned int m)
-{
-    GXBF174 *r = (GXBF174 *)((char *)__GXData + 0x174);
-    r->f = m;
-    *(volatile unsigned char *)0xcc008000 = 0x61;
-    *(volatile unsigned int *)0xcc008000 = *(unsigned int *)r;
-    *(unsigned short *)((char *)__GXData + 2) = 0;
-}
+void __GXSetIndirectMask(unsigned int m);
 
 void __GXFlushTextureState(void);
-void __GXFlushTextureState(void)
-{
-    char* gx;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    gx = (char*)__GXData;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)(gx + 0x174);
-    *(unsigned short*)(gx + 2) = 0;
-}
+void __GXFlushTextureState(void);
 
-void GXSetTevOp(int i, int idx) {
-    char* t = (char*)lbl_804C7BE0;
-    char* gx;
-    unsigned int *a, *b;
-    unsigned int w;
-    if (i == 0) {
-        a = (unsigned int*)(t + idx * 4);
-        b = (unsigned int*)(t + 0x28 + idx * 4);
-    } else {
-        a = (unsigned int*)(t + 0x14 + idx * 4);
-        b = (unsigned int*)(t + 0x3c + idx * 4);
-    }
-    gx = (char*)__GXData + i * 4;
-    w = (*a & 0xffffff) | (*(unsigned int*)(gx + 0x180) & 0xff000000);
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w;
-    *(unsigned int*)(gx + 0x180) = w;
-    w = (*b & 0xfffff0) | (*(unsigned int*)(gx + 0x1c0) & 0xff00000f);
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w;
-    *(unsigned int*)(gx + 0x1c0) = w;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetTevOp(int i, int idx);
 
-void GXSetTevColorIn(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
-    char* gx = (char*)__GXData;
-    GXW4 w = *(GXW4*)(gx + i * 4 + 0x180);
-    w.f0 = a;
-    w.f1 = b;
-    w.f2 = c;
-    w.f3 = d;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w;
-    *(unsigned int*)(gx + i * 4 + 0x180) = *(unsigned int*)&w;
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXSetTevColorIn(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 
-void GXSetTevAlphaIn(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
-    char* gx = (char*)__GXData;
-    GXW3 w = *(GXW3*)(gx + i * 4 + 0x1c0);
-    w.f0 = a;
-    w.f1 = b;
-    w.f2 = c;
-    w.f3 = d;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w;
-    *(unsigned int*)(gx + i * 4 + 0x1c0) = *(unsigned int*)&w;
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXSetTevAlphaIn(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 
-void GXSetTevColorOp(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
-{
-    char* gx = (char*)__GXData;
-    GX31F8* r = (GX31F8*)(gx + i * 4 + 0x180);
-    GX31F8 v = *r;
-    v.f13 = b;
-    if (b <= 1) {
-        v.f10 = d;
-        v.f14 = c;
-    } else {
-        v.f10 = (b & 6) >> 1;
-        v.f14 = 3;
-    }
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    v.f12 = e;
-    v.f8 = f;
-    *(volatile GX31F8*)0xCC008000 = v;
-    *r = v;
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXSetTevColorOp(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f);
 
-void GXSetTevAlphaOp(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
-{
-    char* gx = (char*)__GXData;
-    GX31F8 v = *(GX31F8*)(gx + i * 4 + 0x1c0);
-    v.f13 = b;
-    if (b <= 1) {
-        v.f10 = d;
-        v.f14 = c;
-    } else {
-        v.f10 = (b & 6) >> 1;
-        v.f14 = 3;
-    }
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    v.f12 = e;
-    v.f8 = f;
-    *(volatile GX31F8*)0xCC008000 = v;
-    *(GX31F8*)(gx + i * 4 + 0x1c0) = v;
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXSetTevAlphaOp(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f);
 
-void GXSetTevColor(int i, unsigned int* p)
-{
-    unsigned int v = *p;
-    unsigned int w0 = ((i * 2 + 0xe0) << 24) | (v >> 24) | ((v & 0xff) << 12);
-    unsigned int w1 = ((i * 2 + 0xe1) << 24) | ((v >> 8) & 0xff) | (((v >> 16) & 0xff) << 12);
-    char* gx;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w0;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
-    gx = (char*)__GXData;
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXSetTevColor(int i, unsigned int* p);
 
-void GXSetTevColorS10(int i, unsigned int* p)
-{
-    Bf3308 w0;
-    Bf3308 w1;
-    char* gx;
-    *(unsigned int*)&w0 = (i * 2 + 0xe0) << 24;
-    w0.a = *p >> 16;
-    w0.b = p[1] & 0x7ff;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w0;
-    *(unsigned int*)&w1 = (i * 2 + 0xe1) << 24;
-    w1.a = p[1] >> 16;
-    w1.b = *p & 0x7ff;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
-    gx = (char*)__GXData;
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXSetTevColorS10(int i, unsigned int* p);
 
-void GXSetTevKColor(int i, unsigned int* p)
-{
-    unsigned int v = *p;
-    GX32A8 w0;
-    GX32A8 w1;
-    char* gx;
-    *(unsigned int*)&w0 = (i * 2 + 0xe0) << 24;
-    w0.lo = v >> 24;
-    w0.m = v & 0xff;
-    w0.pad = 8;
-    *(unsigned int*)&w1 = (i * 2 + 0xe1) << 24;
-    w1.lo = v >> 24;
-    w1.m = (v >> 16) & 0xff;
-    w1.pad = 8;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w0;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
-    gx = (char*)__GXData;
-    *(unsigned short*)(gx + 2) = 0;
-}
+void GXSetTevKColor(int i, unsigned int* p);
 
-void GXSetTevKColorSel(unsigned int i, unsigned int v)
-{
-    Bf33C8 *r = (Bf33C8 *)((char *)__GXData + 0x200 + (i >> 1) * 4);
-    if (i & 1) r->a = v;
-    else r->b = v;
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
-    *(unsigned short *)((char *)__GXData + 2) = 0;
-}
+void GXSetTevKColorSel(unsigned int i, unsigned int v);
 
-void GXSetTevKAlphaSel(unsigned int i, unsigned int v)
-{
-    Bf3418 *r = (Bf3418 *)((char *)__GXData + 0x200 + (i >> 1) * 4);
-    if (i & 1) r->a = v;
-    else r->b = v;
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
-    *(unsigned short *)((char *)__GXData + 2) = 0;
-}
+void GXSetTevKAlphaSel(unsigned int i, unsigned int v);
 
-void GXSetTevSwapMode(int i, unsigned int a, unsigned int b)
-{
-    Bf2190 *r = (Bf2190 *)((char *)__GXData + 0x1c0 + i * 4);
-    r->a = a;
-    r->b = b;
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = *(unsigned int *)r;
-    *(unsigned short *)((char *)__GXData + 2) = 0;
-}
+void GXSetTevSwapMode(int i, unsigned int a, unsigned int b);
 
-void GXSetTevSwapModeTable(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
-{
-    char *gx = (char *)__GXData;
-    unsigned int *tab = (unsigned int *)(gx + 0x200);
-    int j = i * 2;
-    int k = j + 1;
-    Bf2190 *r0 = (Bf2190 *)&tab[j];
-    r0->a = a;
-    r0->b = b;
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = tab[j];
-    {
-        Bf2190 *r1 = (Bf2190 *)&tab[k];
-        r1->a = c;
-        r1->b = d;
-    }
-    *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = tab[k];
-    *(unsigned short *)(gx + 2) = 0;
-}
+void GXSetTevSwapModeTable(int i, unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 
-void GXSetAlphaCompare(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e) {
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    {
-        GXBits3520 r;
-        *(unsigned int*)&r = 0xf3000000;
-        r.b0 = b;
-        r.b1 = e;
-        r.f1 = a;
-        r.f3 = d;
-        r.f2 = c;
-        *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&r;
-    }
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetAlphaCompare(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e);
 
-void GXSetZTexture(unsigned int a, int b, unsigned int c) {
-    GXBits24 w1;
-    GXBits3558 w2;
-    unsigned int t;
-    *(unsigned int*)&w1 = 0;
-    w1.v = c;
-    w1.op = 0xf4;
-    switch (b) {
-    case 0x13: t = 1; break;
-    case 0x11: t = 0; break;
-    case 0x16: t = 2; break;
-    default: t = 2; break;
-    }
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
-    *(unsigned int*)&w2 = 0;
-    w2.f = t;
-    w2.g = a;
-    w2.op = 0xf5;
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w2;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetZTexture(unsigned int a, int b, unsigned int c);
 
-void GXSetNumTevStages(unsigned int v)
-{
-    unsigned int t = v - 1;
-    GXBF254b *r = (GXBF254b *)((char *)__GXData + 0x254);
-    r->f = t;
-    *(unsigned int *)((char *)__GXData + 0x5fc) |= 4;
-}
+void GXSetNumTevStages(unsigned int v);
 
 void GXSetBlendMode(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 

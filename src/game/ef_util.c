@@ -61,7 +61,7 @@ unsigned short fn_8037D650(void *self, void **array, int count)
 #pragma push
 extern const float lbl_8055ECF8;
 extern const float lbl_8055ED28;
-extern float lbl_80495F08[][4];
+extern float sSinCosTbl__Q24nw4r4math[][4];
 
 typedef struct {
     float a, b;
@@ -86,7 +86,7 @@ void fn_8037FAFC(float *out, float x)
     i = *(unsigned short *)out & 0xff;
     t = *out;
     d = f - t;
-    e = lbl_80495F08[i];
+    e = sSinCosTbl__Q24nw4r4math[i];
     a0 = e[0];
     a1 = e[1];
     b0 = e[2];
@@ -117,7 +117,7 @@ void fn_8037FB6C(float *a, float *out, float x)
     i = *(unsigned short *)a & 0xff;
     t = *a;
     d = f - t;
-    e = lbl_80495F08[i];
+    e = sSinCosTbl__Q24nw4r4math[i];
     a0 = e[0];
     a1 = e[1];
     b0 = e[2];

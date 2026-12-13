@@ -1,0 +1,90 @@
+# Prototype-assisted library recovery — results
+
+Worktree `../lks-decomp-libs` (the user's `decomp` autopilot owns `lks-decomp`
+and commits on `decomp-wtf`). v1 is branch `prototype-recovery-libs`, v2 is
+`libmatch-v2`. Baseline: `main.dol` SHA-1
+`07ffee3033bb1784c0da378f8034271ef43e7c28` (retail).
+
+## Result
+
+`ninja` passes the DOL checksum. **106 library translation units are imported
+as `Object(Matching)`, every one 100% code and data in objdiff**, and the linked
+`main.dol` is still byte-identical to retail.
+
+| Measure | Before | v1 | v2 |
+|---|---|---|---|
+| Matched code | 14.37% | 15.03% | **15.86%** |
+| Matched functions | 9,924 | 10,022 | **10,166** |
+| Library units linked | 0 | 59 | **106** |
+| Library code matched | 46.43% | 99.81% | **99.92%** (432 of 433 functions) |
+
+Imported by library: RVL_SDK 25, revolution 19, MSL 17, MetroTRK 15, MSL_C 13,
+nw4r 7, smg2 4, Runtime 2, homebuttonLib 2, other 2. Sources: Petari 43
+(Korean SMG build, which has LKS's exact OS/DVD/VI/AI/DSP/GX/EXI/SI/NAND/SC/WPAD/THP
+banners), Castaway 28, forecast 8, cf-decomp 5, Rhae 5, Whippy 4,
+TheLastStoryDecomp 4, wiiplay 2, Garigari 2, mlab-decomp 2, mhtri-decomp 1,
+wii-news-channel 1, pokepark-wii-decomp 1 — all CC0.
+
+Provenance per unit (repo URL, commit, ref source, version, license, compiler,
+retail banner) is in `config/RO3EXJ/sdk-sources.json`.
+
+## Pipeline (`tools/libmatch/`)
+
+- `refbuild.py` — compiles a reference decomp's library objects with its own
+  per-object compiler version and flags, without needing that project's DOL.
+- `sigmatch.py` — relocation-masked SHA-1 per function (both sides are
+  relocatable objects), then TU-ordered alignment with dead-strip gaps.
+  538 placements, 3,341 exact functions. Other references whose placement
+  covers the same span with every function exact are kept as alternates
+  (5,148).
+- `flagsearch.py` — recompiles non-exact placements with one change at a time
+  (compiler version, inlining, `-O4,s`, IPA, FP contraction, exceptions,
+  alignment) against the retail DOL and switches a placement to its winning
+  variant. On this corpus only 2 TUs improve (g3d_light with
+  `-fp_contract on`, OSNet with GC/3.0a3); both still fail data placement.
+- `tuplan.py` — accepts placements that are fully exact with closed edges, and
+  places each data section by pairing relocations; 154 importable TUs with
+  1,518 planned alternates.
+- `tuimport.py` — explodes the `game/OS.c` / `game/WUD.c` stand-ins, carves the
+  leftover address ranges into auto units, stages reference sources, rewrites
+  flags, renames symbols, splits, compiles, objdiffs, reverts failures, runs a
+  static link check, and records provenance. A rejected TU is retried with up
+  to 3 alternate references (`--max-alternates`); a span stops when the next
+  reference fails for the same reason.
+- `names.py` — prototype-independent symbol naming: 2,988 retail symbols got
+  real library names (2,342 functions, 646 data), each backed by an exact
+  relocation-masked match. `Research/prototype/symbol_renames.csv`.
+- `protoxref.py` — cross-references the 1,775 prototype/retail delta candidates
+  against `symbols.txt`; 1,252 land on exact retail function boundaries.
+  Prototype addresses are never copied into the retail symbol table.
+
+## Link-breaking bugs found by running the real link
+
+objdiff percentages alone do not prove the DOL reproduces; it ignores trailing
+object bytes and section alignment.
+
+1. **Names.** Imported objects define the real data names (`bta_dm_cb`) while
+   `symbols.txt` and neighbouring units still spelled `lbl_805448F4`, so the
+   link failed with undefined symbols. `tuimport` writes every name a kept TU
+   defines into `symbols.txt` (with its scope), rewrites the references,
+   re-splits, and finishes with a static link check over the exact link list.
+2. **Alignment from flags.** CodeWarrior's `-func_align 16` (and its default
+   when absent) makes `.text` 16-byte aligned, while every retail split object
+   is 4-byte aligned; the linker padded and shifted the section from
+   0x8045107c on. `tuimport` forces `-func_align 4`.
+3. **Alignment from the compiler.** Wii/1.5 emits 16-byte `.text` alignment
+   for `OSNandbootInfo.c` even with `-func_align 4`, shifting everything after
+   0x803a4e98 by 8. A TU is now rejected when any section is aligned more
+   strictly than its retail split object.
+
+A compiled TU may be larger than its split range by functions the retail link
+dead-stripped (the linker strips them again); it is never allowed smaller.
+
+## Not recovered
+
+No public reference has LKS's NW4R build (SND/G3D/EF/LYT "final build Jan 4
+2009"), so only 7 NW4R units are importable. Every reference version 2007–2011
+covers about 12–20% of retail's g3d/snd functions. 48 planned TUs remain
+reverted: 21 objdiff (mostly relocation targets at 99.x%, i.e. data layout or
+string differences, not code), 13 that do not compile here (home-button
+library), 9 dtk split overlaps, 3 retail name collisions, 2 link problems.

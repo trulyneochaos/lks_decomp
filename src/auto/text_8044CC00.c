@@ -50,7 +50,7 @@ extern void fn_8044E6D8(char *a, int b, int c, int d);
 extern void fn_8044FF78(char *a, char *b);
 extern float lbl_80557540;
 extern float fabsf(float);
-extern int lbl_804D5620[];
+extern int __HBMSYNVolumeAttenuation[];
 extern char lbl_804D4890[];
 typedef struct Tbl4890 {
     char pad[0x790];
@@ -91,26 +91,26 @@ void fn_8044CEA0(void (*callback)(void)) {
     lbl_805542E8[0] = callback;
 }
 
-void fn_8044D7FC(char *a)
+void HBMMIXReleaseChannel(char *a)
 {
     *(int *)(lbl_805542EC + lbl_80554288[*(int *)(a + 0x18)] * 100) = 0;
 }
 
 #pragma dont_inline on
-void fn_8044D828(char *a, int b)
+void HBMMIXSetInput(char *a, int b)
 {
     char *p = lbl_805542EC + lbl_80554288[*(int *)(a + 0x18)] * 100;
     *(int *)(p + 8) = b;
     *(unsigned int *)(p + 4) |= 0x10000000;
 }
 
-void fn_8044D860(char *self, int v) {
+void HBMMIXSetAuxA(char *self, int v) {
     char *e = lbl_805542EC + lbl_80554288[*(int *)(self + 0x18)] * 100;
     *(int *)(e + 0xc) = v;
     *(unsigned int *)(e + 4) |= 0x40000000;
 }
 
-void fn_8044D898(char *self, int v) {
+void HBMMIXSetPan(char *self, int v) {
     char *e = lbl_805542EC + lbl_80554288[*(int *)(self + 0x18)] * 100;
     int c;
     if (v < 0) c = 0;
@@ -120,7 +120,7 @@ void fn_8044D898(char *self, int v) {
     *(unsigned int *)(e + 4) |= 0x40000000;
 }
 
-void fn_8044D918(char *self, int v) {
+void HBMMIXSetFader(char *self, int v) {
     char *e = lbl_805542EC + lbl_80554288[*(int *)(self + 0x18)] * 100;
     *(int *)(e + 0x14) = v;
     *(unsigned int *)(e + 4) |= 0x40000000;
@@ -142,16 +142,16 @@ int fn_8044E44C(int x)
     return -1;
 }
 #pragma optimize_for_size reset
-int fn_8044E4A0(int i) { return lbl_80554288[i]; }
+int HBMGetIndex(int i) { return lbl_80554288[i]; }
 
-void fn_8044E4B4(int i)
+void HBMFreeIndex(int i)
 {
     int c = lbl_80554278[i];
     lbl_80554278[i] = -1;
     lbl_80554288[c] = -1;
 }
 
-void fn_8044E4DC(int i)
+void HBMFreeIndexByKey(int i)
 {
     int c = lbl_80554288[i];
     if (c < 0) return;
@@ -163,8 +163,8 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int *lbl_80554938[];
 extern int lbl_80554E00[];
-extern char *lbl_8055493C[];
-extern void fn_8044FA88(int);
+extern char *__HBMSYNVoice[];
+extern void __HBMSYNServiceVoice(int);
 extern void fn_8044ED94(void *);
 extern void AXFreeVoice(void *);
 #pragma optimize_for_size on
@@ -233,7 +233,7 @@ void fn_8044E66C(void)
     int *p;
     if (lbl_80554E00[0] != 0) {
         for (i = 0; i < 16; i++) {
-            fn_8044FA88(i);
+            __HBMSYNServiceVoice(i);
         }
         for (p = lbl_80554938[0]; p != 0; p = (int *)*p) {
             fn_8044ED94(p);
@@ -250,10 +250,10 @@ void fn_8044E860(char *self)
         i = 0;
         off = 0;
         do {
-            char *e = lbl_8055493C[0] + off;
+            char *e = __HBMSYNVoice[0] + off;
             if (*(char **)(e + 8) == self) {
-                fn_8044D7FC(*(char **)(e + 4));
-                fn_8044E4DC(*(int *)(*(char **)(e + 4) + 0x18));
+                HBMMIXReleaseChannel(*(char **)(e + 4));
+                HBMFreeIndexByKey(*(int *)(*(char **)(e + 4) + 0x18));
                 AXFreeVoice(*(char **)(e + 4));
                 *(int *)(e + 8) = 0;
             }
@@ -289,8 +289,8 @@ unsigned int value;
 void fn_8044E964(char *p)
 {
     int i = 0;
-    int v1 = lbl_804D5620[0];
-    int v2 = lbl_804D5620[100];
+    int v1 = __HBMSYNVolumeAttenuation[0];
+    int v2 = __HBMSYNVolumeAttenuation[100];
     int n;
     for (n = 2; n != 0; n--) {
         int a = (i & 0xff) * 4;
@@ -342,8 +342,8 @@ void fn_8044ED94(void* pp)
     *(char**)(p + 0x3fc) = p + 0xfc;
 }
 
-extern int lbl_804D5820[];
-void fn_8044F0C8(char *self)
+extern int __HBMSYNAttackAttnTable[];
+void __HBMSYNRunVolumeEnvelope(char *self)
 {
   int s = *(int *)(self + 0x30);
   int v;
@@ -364,7 +364,7 @@ void fn_8044F0C8(char *self)
     if (v >= 0x630000) {
       *(int *)(self + 0x34) = 0;
     } else {
-      *(int *)(self + 0x34) = lbl_804D5820[v >> 16];
+      *(int *)(self + 0x34) = __HBMSYNAttackAttnTable[v >> 16];
     }
     if (*(int *)(self + 0x34) != 0) return;
     *(int *)(self + 0x30) = 1;
@@ -382,178 +382,39 @@ void fn_8044F0C8(char *self)
   }
 }
 
-void fn_8044F1E0(char* p) { *(int*)(p + 0x2c) = *(int*)(*(char**)(p + 0x10) + 4) + lbl_804D5620[(unsigned char)p[0xe]]; }
+void __HBMSYNSetupVolume(char* p);
 
-extern int lbl_804D5620[];
-void fn_8044F208(char* p) { p[0xf] = *(char*)(*(char**)(p + 8) + (unsigned char)p[0xc] + 0xec); }
+extern int __HBMSYNVolumeAttenuation[];
+void __HBMSYNSetupPan(char* p);
 
-int fn_8044F220(char *self)
-{
-    return (*(int *)(self + 0x2c) + *(int *)(self + 0x34)) >> 16;
-}
+int __HBMSYNGetVoiceInput(char *self);
 
-int fn_8044F234(void* self)
-{
-    char* p = *(char**)((char*)self + 8);
-    return (*(int*)(p + 0x68) + *(int*)(p + *(unsigned char*)((char*)self + 0xc) * 4 + 0x6c)) >> 16;
-}
+int __HBMSYNGetVoiceFader(void* self);
 
-void fn_8044F258(char *self)
-{
-    char *p;
-    int a = *(int *)(self + 0x2c) + *(int *)(self + 0x34);
-    fn_8044D828(*(char **)(self + 4), a >> 16);
-    fn_8044D860(*(char **)(self + 4), *(int *)(*(char **)(self + 8) + (unsigned char)self[0xc] * 4 + 0xac) >> 16);
-    p = *(char **)(self + 8);
-    fn_8044D918(*(char **)(self + 4), (*(int *)(p + 0x68) + *(int *)(p + (unsigned char)self[0xc] * 4 + 0x6c)) >> 16);
-    fn_8044D898(*(char **)(self + 4), *(unsigned char *)(*(char **)(self + 8) + (unsigned char)self[0xc] + 0xec));
-}
+void __HBMSYNUpdateMix(char *self);
 
-void fn_8044F408(char *self)
-{
-    unsigned char *q = *(unsigned char **)(self + 0x10);
-    int v;
-    *(float *)(self + 0x24) = (float)*(unsigned short *)(*(char **)(self + 0x18) + 2) / 100.0f;
-    v = ((unsigned char)self[0xd] - q[0]) * 100;
-    *(int *)(self + 0x28) = v;
-    *(int *)(self + 0x28) = (v + *(short *)(q + 2)) << 16;
-}
+void fn_8044F408(char *self);
 
-void fn_8044F470(char *self)
-{
-  char *o;
-  int r = __cvt_fp2unsigned(lbl_80495ED8[0] * ((*((float *) (self + 0x24))) * fn_8044F2F8(self)));
-  *((short *) ((*((char **) (self + 4))) + 0x30)) = 1;
-  o = *((char **) (self + 4));
-  *((short *) (o + 0xce)) = (r >> 16) & 0xFFFF;
-  *((short *) (o + 0xd0)) = r;
-  *((short *) (o + 0xd2)) = 0;
-  *((short *) (o + 0xd4)) = 0;
-  *((short *) (o + 0xd6)) = 0;
-  *((short *) (o + 0xd8)) = 0;
-  *((short *) (o + 0xda)) = 0;
-  *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) &= 0xfffdffff;
-  *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) |= 0x10001;
-}
+void fn_8044F470(char *self);
 
-void fn_8044F9D8(char *self)
-{
-    char *base = *(char **)(self + 0x14);
-    int idx = fn_8044E4A0(*(int *)(self + 0x18));
-    char *e;
-    char *slot;
-    fn_8044E4B4(idx);
-    e = lbl_8055493C[0] + idx * 0x4c;
-    fn_8044D7FC(self);
-    slot = base + (unsigned char)e[0xc] * 0x200 + (unsigned char)e[0xd] * 4;
-    if (*(char **)(slot + 0x408) == e)
-        *(int *)(slot + 0x408) = 0;
-    *(int *)(e + 8) = 0;
-    *(int *)(base + 0x404) -= 1;
-}
+void __HBMSYNClearVoiceReferences(char *self);
 
-void fn_8044FA7C(char *self) { *(int *)(self + 0x30) = 3; }
+void __HBMSYNSetVoiceToRelease(char *self);
 
 #pragma dont_inline on
-void fn_8044FA88(int param_1)
-{
-  char *iVar1;
-  char *iVar3;
-  char *iVar2;
-
-  iVar3 = lbl_8055493C[0] + param_1 * 0x4c;
-  iVar1 = *(char **)(iVar3 + 8);
-  if (iVar1 != 0) {
-    if (*(int *)(iVar3 + 0x20) == 0 && *(unsigned short *)(*(char **)(iVar3 + 4) + 0x38) == 0) {
-      iVar2 = iVar1 + (unsigned char)iVar3[0xc] * 0x200;
-      iVar2 = iVar2 + (unsigned char)iVar3[0xd] * 4;
-      if (*(char **)(iVar2 + 0x408) == iVar3) {
-        *(int *)(iVar2 + 0x408) = 0;
-      }
-      *(int *)(iVar3 + 0x30) = 4;
-    }
-    fn_8044F0C8(iVar3);
-    if (*(unsigned int *)(iVar3 + 0x30) == 4) {
-      *(int *)(iVar3 + 8) = 0;
-      fn_8044D7FC(*(char **)(iVar3 + 4));
-      fn_8044E4DC(*(int *)(*(char **)(iVar3 + 4) + 0x18));
-      AXFreeVoice(*(char **)(iVar3 + 4));
-      *(int *)(iVar1 + 0x404) = *(int *)(iVar1 + 0x404) - 1;
-    }
-    else {
-      fn_8044F258(iVar3);
-      fn_8044F50C(iVar3);
-    }
-  }
-}
+void __HBMSYNServiceVoice(int param_1);
 #pragma dont_inline reset
-void fn_8044FF78(char *a, char *b) {
-    int mode = *(unsigned short *)(b + 8);
-    char *q = b + 0xe;
-    char *p = (char *)(*(int *)(b + 4) + (int)q) - 6;
-    *(unsigned short *)(a + 8) = *(unsigned short *)(b + 0xa);
-    *(short *)(a + 0xa) = *(short *)(b + 0xc);
-    switch (mode) {
-    case 1:
-        fn_8044FE5C(a, p, *(unsigned short *)(a + 8));
-        break;
-    case 0:
-        *(unsigned short *)(a + 8) = 1;
-        fn_8044FE5C(a, p, 1);
-        break;
-    }
-    *(unsigned int *)(a + 0xc) = *(unsigned short *)(a + 8);
-}
+void fn_8044FF78(char *a, char *b);
 
-void fn_80450004(void)
-{
-    if (lbl_80554E0C != 0) return;
-    lbl_80554E0C = 1;
-    lbl_80554E08[0] = 0;
-}
+void fn_80450004(void);
 
-void fn_804501B0(int *a, char *b, int c, int d, int e) {
-    int l;
-    int z;
-    fn_8044E6D8((char *)(a + 5), c, d, e);
-    z = 0;
-    a[1] = z;
-    fn_8044FF78((char *)a, b);
-    l = OSDisableInterrupts();
-    if (lbl_80554E08[0] != 0) a[0] = (int)lbl_80554E08[0];
-    else a[0] = z;
-    lbl_80554E08[0] = a;
-    OSRestoreInterrupts(l);
-}
+void fn_804501B0(int *a, char *b, int c, int d, int e);
 
-void fn_80450240(int *self) {
-    int lvl = OSDisableInterrupts();
-    int *n = lbl_80554E08[0];
-    int *next;
-    lbl_80554E08[0] = 0;
-    while (n != 0) {
-        next = (int *)n[0];
-        if (n != self) {
-            int l = OSDisableInterrupts();
-            if (lbl_80554E08[0] != 0) n[0] = (int)lbl_80554E08[0];
-            else n[0] = 0;
-            lbl_80554E08[0] = n;
-            OSRestoreInterrupts(l);
-        }
-        n = next;
-    }
-    OSRestoreInterrupts(lvl);
-    fn_8044E860((char *)(self + 5));
-}
+void fn_80450240(int *self);
 #pragma dont_inline reset
-int fn_80450410(int* p) {
-    return p[1];
-}
+int fn_80450410(int* p);
 
-void fn_80450418(char *obj)
-{
-    fn_8044E958(obj + 0x14);
-}
+void fn_80450418(char *obj);
 
 int ESP_InitLib(void);
 

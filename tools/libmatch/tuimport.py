@@ -379,6 +379,7 @@ class Importer:
         self.plan_path = a.plan or self.refs / "plan.json"
         self.match_path = a.match or self.refs / "match.json"
         self.exclude_repos = set(a.exclude_repo)
+        self.max_alternates = a.max_alternates
         self.ref_order = a.ref_first
         self.stand_ins = set(a.explode)
         self.jobs = a.jobs
@@ -452,6 +453,18 @@ class Importer:
         if p.returncode:
             return None
         return json.loads(p.stdout)
+
+    def alignment_excess(self, lp):
+        """Sections the compiled TU aligns more strictly than its retail split
+        object; the linker would pad before them and shift everything after."""
+        stem = Path(lp).with_suffix(".o")
+        ours, theirs = self.root / "build/RO3EXJ/src" / stem, self.root / "build/RO3EXJ/obj" / stem
+        with ours.open("rb") as f, theirs.open("rb") as g:
+            target = {s.name: s["sh_addralign"] for s in ELFFile(g).iter_sections()}
+            return [f"{s.name} aligned {s['sh_addralign']} vs retail {target[s.name]}"
+                    for s in ELFFile(f).iter_sections()
+                    if s.name in target and s["sh_type"] in ("SHT_PROGBITS", "SHT_NOBITS")
+                    and s["sh_addralign"] > target[s.name]]
 
     def fuzzy_by_addr(self, units):
         """units: {objdiff unit: .text start}. Returns {addr: (name, percent)}."""
@@ -904,10 +917,9 @@ class Importer:
             if r is None:
                 bad.append(f"{name} missing in compiled object")
             elif s.get("kind") == "SECTION_CODE":
-                # Code must be byte-exact in size: an object larger than its
-                # split range carries functions the retail link stripped, and
-                # linking it shifts every later unit.
-                if int(r.get("size", 0)) != int(s.get("size", 0)):
+                # Compiled code may be larger by functions the retail link
+                # dead-stripped (the linker strips them again), never smaller.
+                if int(r.get("size", 0)) < int(s.get("size", 0)):
                     bad.append(f"{name} size {int(r.get('size', 0)):#x} vs target {int(s['size']):#x}")
             elif not 0 <= int(s.get("size", 0)) - int(r.get("size", 0)) < 32:
                 # the split may include alignment padding after the last symbol
@@ -922,9 +934,9 @@ class Importer:
 
     # -- names: symbols.txt must spell what the imported objects define
     def reference_pairs(self, tus):
-        """Per TU, external names its reference object references, mapped to the
-        retail (section, address) the paired retail relocation targets. Read
-        from the pre-import split the match was made on."""
+        """Per TU (in order), external names its reference object references,
+        mapped to the retail (section, address) the paired retail relocation
+        targets. Read from the pre-import split the match was made on."""
         match = json.loads(self.match_path.read_text())
         by_key = {(p["ref"], p["source"]): p for p in match}
         syms = {s["name"]: s for s in load_symbols(self.symbols_path)}
@@ -935,7 +947,7 @@ class Importer:
                 cache[path] = {f["name"]: f for f in load_functions(Path(path))} if Path(path).exists() else {}
             return cache[path]
 
-        out = {}
+        out = []
         for tu in tus:
             need = {}
             p = by_key.get((tu["ref"], tu["source"]))
@@ -952,7 +964,7 @@ class Importer:
                     s = syms.get(t[2])
                     if s:
                         need[name] = (s["sec"], s["addr"])
-            out[self.libpath(tu)] = need
+            out.append(need)
         return out
 
     def sync_names(self, staged, pairs):
@@ -1232,7 +1244,23 @@ class Importer:
         baseline = self.fuzzy_by_addr({"main/" + str(Path(n).with_suffix("")): a for n, a in touched.items()})
         log(f"baseline: {len(baseline)} functions, {sum(v[1] == 100.0 for v in baseline.values())} at 100%")
 
-        pairs = self.reference_pairs(chosen)
+        # Alternates (same span, other reference) replace a TU the passes
+        # reject; their reference pairs come from the pre-import split too.
+        taken = {self.libpath(tu) for tu in chosen}
+        for tu in chosen:
+            tu["_fallbacks"] = []
+            for alt in tu.get("alternates", []):
+                lp = self.libpath(alt)
+                if alt["repo"] in self.exclude_repos or (lp in taken and lp != self.libpath(tu)):
+                    continue
+                alt["_license"] = self.license(alt)
+                if alt["_license"] is not None and len(tu["_fallbacks"]) < self.max_alternates:
+                    tu["_fallbacks"].append(alt)
+        every = chosen + [alt for tu in chosen for alt in tu["_fallbacks"]]
+        for tu, need in zip(every, self.reference_pairs(every)):
+            tu["_pairs"] = need
+        pairs = {self.libpath(tu): tu["_pairs"] for tu in chosen}
+        superseded = {}
         link_baseline, _ = self.link_check([], ignore=set())
         link_baseline = set(link_baseline)
         log(f"link check before import: {len(link_baseline)} problems (ignored from here on)")
@@ -1247,6 +1275,21 @@ class Importer:
             splits_x = self.splits_path.read_text()
             cfg_x = self.configure_path.read_text()
             x_objs = dict(configure_objs)
+            for i, tu in enumerate(chosen):
+                lp = self.libpath(tu)
+                if lp in rejected and tu["_fallbacks"]:
+                    why = rejected[lp]
+                    if tu.get("_failed_as") == why:
+                        # the previous reference failed the same way: the span, not the reference, is at fault
+                        tu["_fallbacks"].clear()
+                        continue
+                    alt = tu["_fallbacks"].pop(0)
+                    alt["_fallbacks"] = tu["_fallbacks"]
+                    alt["_failed_as"] = why
+                    superseded.setdefault(lp, []).append(f"{tu['repo']}: {rejected.pop(lp)}")
+                    self.log[lp].append(f"{tu['repo']} rejected; retrying with {alt['repo']}")
+                    pairs[self.libpath(alt)] = alt["_pairs"]
+                    chosen[i] = alt
             cand = [tu for tu in chosen if self.libpath(tu) not in rejected]
             ok_tus, rej = self.plan_layout(cand, sym_addr, Splits(splits_x), x_objs)
             rejected.update({k: f"layout: {v}" for k, v in rej.items()})
@@ -1293,6 +1336,9 @@ class Importer:
                         continue
                     d = self.objdiff("main/" + str(Path(lp).with_suffix("")))
                     ok, why = self.tu_verdict(d)
+                    excess = self.alignment_excess(lp) if ok else []
+                    if excess:
+                        ok, why = False, "; ".join(excess)
                     verdicts[lp] = dict(ok=ok, detail=why or "code and data 100%")
                     if not ok:
                         new_rej[lp] = f"objdiff: {why}"
@@ -1313,9 +1359,13 @@ class Importer:
                 if problems and not new_rej:
                     raise SystemExit("link check failed with problems no TU explains:\n" + "\n".join(problems[:40]))
             if not new_rej:
+                if any(self.libpath(tu) in rejected and tu["_fallbacks"] for tu in chosen):
+                    continue  # layout or source rejections with alternates left to try
                 break
             rejected.update(new_rej)
             log(f"pass {passes}: reverting {len(new_rej)} TUs")
+            for lp, why in sorted(new_rej.items()):
+                log(f"  {lp}: {why[:200]}")
 
         final_splits = Splits(self.splits_path.read_text())
         live = {e["name"] for e in final_splits.entries}
@@ -1350,6 +1400,7 @@ class Importer:
         report = dict(
             matching=sorted(matching),
             reverted={k: v for k, v in sorted(rejected.items())},
+            superseded=dict(sorted(superseded.items())),
             notes={k: sorted(set(v)) for k, v in sorted(self.log.items())},
             exploded=exploded,
             auto_units_removed=sorted(auto0 - auto1),
@@ -1430,6 +1481,8 @@ def main():
                     help="reference repositories whose TUs win overlaps, in order")
     ap.add_argument("--explode", nargs="*", default=["game/OS.c", "game/WUD.c"],
                     help="stand-in units to split back into their marker blocks")
+    ap.add_argument("--max-alternates", type=int, default=3,
+                    help="alternate references tried per span after its first one fails")
     ap.add_argument("--report", type=Path)
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count())
     a = ap.parse_args()

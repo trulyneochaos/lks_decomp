@@ -16,7 +16,7 @@ extern const char lbl_804CB720[];
 extern const char lbl_804CB738[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
@@ -633,7 +633,7 @@ void TRKNubWelcome(void);
 
 int TRKTerminateNub(void* arg);
 
-int fn_803D8AE0(void);
+int TRKTerminateSerialHandler(void);
 
 void usr_put_initialize(void);
 
@@ -710,7 +710,7 @@ void TRKEXICallBack(int chan, OSContext* context);
 int TRKTargetContinue(void);
 
 #pragma opt_propagation off
-unsigned char fn_803DCF2C(void)
+unsigned char GetUseSerialIO(void)
 {
     unsigned char *p = lbl_8050F748;
     return *p;
@@ -961,7 +961,7 @@ void* MEMDestroyExpHeap(void* p);
 
 void MEMFreeToExpHeap();
 
-int fn_803DECFC(int p);
+int MEMGetSizeForMBlockExpHeap(int p);
 
 extern void __TRK_copy_vectors(void);
 extern void OSLockMutex(void *);
@@ -2500,7 +2500,7 @@ void UUSB_Unregister(void);
 void hcisu_h2_send_msg_now(void *, int);
 void RFCOMM_QoSViolationInd(void);
 
-extern unsigned char lbl_80548508[];
+extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
 void rfc_save_lcid_mcb(unsigned int v, int i);
 
