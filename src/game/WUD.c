@@ -724,6 +724,7 @@ double fn_803D4F94(double x) {
 }
 
 extern void (*lbl_8050F1AC[])(void);
+extern unsigned char gTRKCPUState[];
 extern EXIControl Ecb_8050D4D0[];
 extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
@@ -1275,16 +1276,16 @@ int fn_803D9E98(void)
     unsigned char msg[0x40];
     unsigned int id;
 
-    *lbl_8050F1AC = (void (*)(void))1;
-    fn_8000446C((void *)msg, 0, 0x40);
+    *(unsigned int *)lbl_8050F1AC = 1;
+    fn_8000446C(msg, 0, 0x40);
+    *(unsigned int *)msg = 0x40;
     msg[4] = 0x80;
-    msg[0] = 0x40;
     msg[8] = 0;
     id = lbl_8050F1A8[0];
-    lbl_8050F1A8[0] = id + 1;
+    *(unsigned int *)(lbl_8050F1A8 + 0) = id + 1;
     *(unsigned int *)msg = id;
     id = lbl_8050F1A8[0];
-    lbl_8050F1A8[0] = id + 1;
+    *(unsigned int *)(lbl_8050F1A8 + 0) = id + 1;
     *(unsigned int *)msg = id;
     fn_803DCBAC(msg, 0x40);
     return 0;
