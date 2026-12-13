@@ -2,6 +2,12 @@ extern void __mtspr(int, unsigned int);
 extern void wrHID4_5E20(unsigned int);
 extern void __mtspr_hid4(int, unsigned int);
 extern unsigned int lbl_8055808C;
+typedef struct {
+    unsigned char pad0[0x600];
+    unsigned int value;
+    unsigned char pad1[0x1FC];
+} Unk_804F72A0_600;
+extern Unk_804F72A0_600 lbl_804F72A0_600[];
 void __OSFPRInit(void);
 void OSReport(const char *, ...);
 
@@ -957,7 +963,6 @@ void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
 
     enabled = OSDisableInterrupts();
     alarm->period = 0;
-    alarm->start = 0;
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
 }
