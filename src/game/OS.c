@@ -829,11 +829,10 @@ void __OSGetIOSRev(OSIOSRev *rev)
     rev->field_0x1 = (unsigned char)(a >> 16);
     rev->field_0x2 = (unsigned char)(a >> 8);
     rev->field_0x3 = (unsigned char)a;
-    t = (b >> 24) & 0xF;
-    rev->field_0x4 = (unsigned char)(t + ((b >> 12) & 0xF) * 10);
-    t = (b >> 16) & 0xF;
-    rev->field_0x5 = (unsigned char)(t + ((b >> 8) & 0xF) * 10);
-    rev->field_0x6 = (unsigned short)(((b >> 4) & 0xF) * 10 + (b & 0xF) + 2000);
+    rev->field_0x4 = (unsigned char)(((b >> 20) & 0xF) * 10 + ((b >> 24) & 0xF));
+    rev->field_0x5 = (unsigned char)(((b >> 12) & 0xF) * 10 + ((b >> 16) & 0xF));
+    t = b;
+    rev->field_0x6 = (unsigned short)(((b >> 8) & 0xF) * 10 + (t & 0xF) + 2000);
 }
 
 int InquiryCallback(int result, unsigned int *params)
@@ -5299,7 +5298,7 @@ void* fn_803BA610(void* p)
     return (void*)fn_80399CEC(lbl_80557080, p);
 }
 
-void fn_80399DE4(a, b) void* a; void* b; { }
+void fn_80399DE4(a, b) int a; void* b; { }
 
 void fn_803BA61C(void* p)
 {
