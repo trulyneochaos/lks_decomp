@@ -1168,11 +1168,12 @@ int TRKInitializeMessageBuffers(void)
 {
     char *buf = (char *)lbl_8050D7E0;
     int i = 0;
+    int zero = 0;
 
     do {
         fn_803DA600((int *)buf);
         fn_803DA5F8((int *)buf);
-        *(int *)(buf + 4) = 0;
+        *(int *)(buf + 4) = zero;
         fn_803DA5F0((int *)buf);
         i++;
         buf += 0x890;
@@ -5195,6 +5196,12 @@ void fn_803EDFBC(unsigned char* self)
         fn_80404360((int)&lbl_8055F748, 2);
         fn_80404298(0, 2, 1);
     }
+}
+
+void fn_803EE040(void);
+void fn_803EE040(void)
+{
+    (*(void (**)(int, int))(lbl_805448F4 + 0x50))(1, 0);
 }
 
 #pragma global_optimizer reset
