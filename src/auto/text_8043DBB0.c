@@ -106,6 +106,13 @@ extern float lbl_80495DE8;
 extern float lbl_80495E00;
 #endif
 
+typedef struct {
+    unsigned char f0;
+    unsigned char count;
+    unsigned char pad[2];
+    char *data;
+} Vec;
+
 extern void fn_80449EF8(void *list, void *iterator);
 extern void *fn_80449F40(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
@@ -372,9 +379,9 @@ extern "C" void *fn_8043EF4C(char *self)
 #pragma cplusplus on
 extern "C" void fn_8043F548(void *p, int a)
 {
-    DispatchObject *o = *(DispatchObject **)((char *)p + 0x10);
+    FObj45 *o = *(FObj45 **)((char *)p + 0x10);
     if (o != 0)
-        o->slot14(1);
+        o->s44(1);
 }
 #pragma cplusplus reset
 
