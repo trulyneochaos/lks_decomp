@@ -734,7 +734,6 @@ unsigned int PPCMfhid2(void)
     return rdHID2();
 }
 
-extern void __mtspr(int, unsigned int);
 extern char lbl_804B22B8[];
 void PPCMthid4(register unsigned int value);
 
@@ -843,6 +842,15 @@ int InquiryCallback(int result, unsigned int *params)
         *(unsigned short *)0x800030E6 = 1;
     }
     return 0;
+}
+
+void __OSDBIntegrator(void)
+{
+    unsigned int *p = (unsigned int *)0x40;
+
+    p[3] = (unsigned int)__builtin_return_address(0);
+    p[2] = p[2] | 0x80000000;
+    wrMSR(0x30);
 }
 
 void OSExceptionVector(void);
