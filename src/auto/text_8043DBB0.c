@@ -21,6 +21,14 @@ public:
     virtual Returned* slot20(int);
 };
 
+class Dispatch0 {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+};
+
 struct DispatchNode {
     DispatchNode *next;
     DispatchNode *prev;
@@ -174,6 +182,26 @@ void fn_8043DCC8(unsigned char *self, unsigned char b) {
     }
 }
 
+void fn_8043DE48(char *self, float *src, int count)
+{
+    int i;
+    if ((unsigned char)count >= *(unsigned char *)(self + 1)) {
+        *(unsigned char *)(self + 1) = count;
+        for (i = 0; i < count; i++) {
+            float *dst = (float *)(*(char **)(self + 4) + i * 0x20);
+            dst[0] = src[0];
+            dst[1] = src[1];
+            dst[2] = src[2];
+            dst[3] = src[3];
+            dst[4] = src[4];
+            dst[5] = src[5];
+            dst[6] = src[6];
+            dst[7] = src[7];
+            src += 8;
+        }
+    }
+}
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 int fn_8043DEDC(u32* p, u8 v)
@@ -223,6 +251,21 @@ void fn_8043DF98(int normals, int texCoords)
     }
 }
 
+void *fn_8043E9C4(char *self)
+{
+    *(char **)self = lbl_804D3138;
+    *(float *)(self + 0x34) = lbl_80495DA8;
+    *(float *)(self + 0x38) = lbl_80495DA8;
+    *(float *)(self + 0x3c) = lbl_80495DA8;
+    *(float *)(self + 0x40) = lbl_80495DA8;
+    *(float *)(self + 0x44) = lbl_80495DAC;
+    *(float *)(self + 0x48) = lbl_80495DAC;
+    *(float *)(self + 0x4c) = lbl_80495DAC;
+    memset(self + 0x50, 0, 1);
+    fn_803A67AC(self + 4);
+    return self;
+}
+
 extern void __dl__FPv(void *);
 void *fn_8043EA40(void *self, int deleting)
 {
@@ -264,16 +307,45 @@ void *fn_8043EB8C(void *self, int deleting)
 }
 
 #pragma cplusplus on
-extern "C" void *fn_8043ED30(char *self, char *name)
+extern "C" void fn_8043ECFC(char *self, char *node)
+{
+    char *it = self + 0x8;
+    fn_80449F40(self + 0x4, &it, node + 4);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void *fn_8043ED30(char *self, void *key)
 {
     char *end = self + 0x4;
     char *node = *(char **)(self + 0x4);
     for (; node != end; node = *(char **)node) {
-        if (fn_8043DBB0(node + 0x18, name))
+        if (fn_8043DBB0(node + 0x18, key))
             return node - 4;
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_8043EF4C(char *self)
+{
+    char *node = self + 0x8;
+
+    *(int *)(self + 0x8) = 0;
+    *(int *)(self + 0xc) = 0;
+    *(void **)(self + 0x0) = lbl_804D3190;
+    *(int *)(self + 0x4) = 0;
+    *(char **)(self + 0x8) = node;
+    *(char **)(self + 0xc) = node;
+    *(int *)(self + 0x10) = 0;
+    *(int *)(self + 0x14) = 0;
+    *(float *)(self + 0x18) = lbl_80495DB0;
+    *(float *)(self + 0x1c) = lbl_80495DB0;
+    *(unsigned char *)(self + 0x20) = 0;
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
