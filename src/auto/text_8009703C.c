@@ -8,3 +8,15 @@ public:
     virtual void v14();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80096704(void *);
+extern "C" int lbl_80499498[];
+extern "C" void *fn_8009703C(void *self)
+{
+    fn_80096704(self);
+    *(int **)self = lbl_80499498;
+    ((B8 *)self)->v0c();
+    return self;
+}
+#pragma cplusplus reset
