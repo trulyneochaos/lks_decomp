@@ -73,7 +73,6 @@ public:
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_803844F0(void *p);
 extern "C" void fn_803844F0(void *p)
 {
     Dispatch803844F0 *self = *(Dispatch803844F0 **)((char *)p + 0x10);
