@@ -1068,23 +1068,21 @@ int fn_803D8610(void *ring, const void *src, unsigned long n)
     return result;
 }
 
-int fn_803D8774(void *ring, void *src, unsigned long n)
+int fn_803D8774(WUDBufRing *ring, void *src, unsigned long len)
 {
-    unsigned long used;
-    unsigned long len;
-    int status = 0;
+    unsigned long status = 0;
+    unsigned long space;
 
-    if (n == 0) {
+    if (len == 0) {
         return 0;
     }
-    used = *(unsigned long *)((char *)ring + 0x8) - *(unsigned long *)((char *)ring + 0xc);
-    len = n;
-    if (used + len > 0x880) {
+    space = ring->head - ring->tail;
+    if (space < len) {
         status = 0x302;
-        len = 0x880 - used;
+        len = space;
     }
-    fn_8000449C((char *)ring + 0x10 + *(unsigned long *)((char *)ring + 0xc), src, len);
-    *(unsigned long *)((char *)ring + 0xc) += len;
+    fn_8000449C(ring->buf + ring->tail, src, len);
+    ring->tail += len;
     return status;
 }
 
@@ -1154,7 +1152,7 @@ void fn_803D8B0C(int a)
     TRKEvent event;
     fn_803D7EF0(&event, 2);
     event.id = a;
-    *(int *)(lbl_8050F190 + 0) = -1;
+    *(volatile int *)(lbl_8050F190 + 0) = -1;
     fn_803D7F08(&event);
 }
 
@@ -1166,7 +1164,7 @@ void TRKGetInput(void)
         TRKGetBuffer(id);
         fn_803D7EF0(&event, 2);
         event.id = id;
-        *(int *)(lbl_8050F190 + 0) = -1;
+        *(volatile int *)(lbl_8050F190 + 0) = -1;
         fn_803D7F08(&event);
     }
 }
@@ -1990,6 +1988,13 @@ void fn_803DF160(void* self, void* arg)
     (*(void (***)(void*, void*))self)[1](self, arg);
 }
 
+typedef struct WUDBuf {
+    unsigned char pad0[4];
+    int inUse;
+    unsigned char rest[0x888];
+} WUDBuf;
+
+extern WUDBuf lbl_8050D7E0[3];
 extern char lbl_8055F6E8[];
 void fn_803DF170(int *p, int a, int b)
 {
