@@ -74,8 +74,8 @@ void fn_80455AD0(void* p, void* a, void* b) {
 void* fn_80455ADC(void* p)
 {
     void* old = *(void**)((char*)p + 0x10);
-    *(void**)((char*)p + 0x14) = 0;
     *(void**)((char*)p + 0x10) = 0;
+    *(void**)((char*)p + 0x14) = 0;
     return old;
 }
 #pragma pop
