@@ -1,6 +1,8 @@
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+extern void __mtspr(int, unsigned int);
+
 // --- auto/text_80397E00.c
 typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
 #pragma push
@@ -774,8 +776,8 @@ void PPCMthid4(register unsigned int value)
     if (value & 0x80000000) {
         __mtspr(1011, value);
     } else {
-        PSMTXIdentity_804B22B8();
-        __mtspr(1011, value);
+        OSReport(lbl_804B22B8);
+        __mtspr(1011, value + 0x80000000);
     }
 }
 
