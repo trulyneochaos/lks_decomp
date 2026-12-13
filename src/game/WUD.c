@@ -2267,6 +2267,14 @@ void fn_803DF1C0(TRKNodeList *list, void *data)
     }
 }
 
+extern unsigned char lbl_8050F730[];
+void TRKInitializeTarget(void)
+{
+    *(int *)(gTRKState + 0x98) = 1;
+    *(unsigned int *)(gTRKState + 0x8c) = fn_803DA7AC();
+    *(unsigned int *)lbl_8050F730 = 0xe0000000;
+}
+
 void* fn_803DF29C(void* self, void* base)
 {
     if (base == 0)
