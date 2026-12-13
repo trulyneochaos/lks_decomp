@@ -129,7 +129,6 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
     return this;
 }
 
-#pragma name_mangling off
 typedef void (*VoidFn)(void *);
 void CPackFile::SetPackPadding()
 {
