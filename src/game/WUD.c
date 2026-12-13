@@ -994,11 +994,9 @@ int fn_803D7F08(const TRKEvent *event)
         result = 0x100;
     } else {
         int index = (lbl_8050D7B0.head + lbl_8050D7B0.count) % 2;
-        TRKEvent *dst = &lbl_8050D7B0.events[index];
-        unsigned int id = lbl_8050D7B0.nextId;
-        fn_8000449C(dst, event, sizeof(*event));
-        lbl_8050D7B0.events[index].id = id;
-        ++lbl_8050D7B0.nextId;
+        fn_8000449C(&lbl_8050D7B0.events[index], event, sizeof(*event));
+        lbl_8050D7B0.events[index].id = lbl_8050D7B0.nextId;
+        lbl_8050D7B0.nextId = lbl_8050D7B0.nextId + 1;
         if (lbl_8050D7B0.nextId < 0x100) {
             lbl_8050D7B0.nextId = 0x100;
         }
@@ -1150,9 +1148,11 @@ void fn_803D8914(int bufferId)
 
     if (bufferId == -1)
         return;
-    if (bufferId < 0 || bufferId >= 3)
+    if (bufferId < 0)
         return;
-    buf = (char *)lbl_8050D7E0 + (unsigned int)bufferId * 0x890;
+    if (bufferId >= 3)
+        return;
+    buf = (char *)lbl_8050D7E0 + bufferId * 0x890;
     fn_803DA5F8((int *)buf);
     *(int *)(buf + 4) = 0;
     fn_803DA5F0((int *)buf);
@@ -1249,34 +1249,44 @@ int fn_803DC850(void);
 int fn_803D9D04(void)
 {
     unsigned char msg[0x40];
-    unsigned int id;
 
     fn_8000446C(msg, 0, 0x40);
     msg[4] = 0x80;
-    id = trk_next_id(lbl_8050F1A8);
-    *(unsigned int *)(msg + 0xc) = id;
+    *(unsigned int *)(msg + 0xc) = trk_next_id(lbl_8050F1A8);
     *(unsigned int *)msg = sizeof(msg);
     msg[8] = 0;
     *(unsigned int *)(msg + 0xc) = trk_next_id(lbl_8050F1A8);
     fn_803DCBAC(msg, sizeof(msg));
-    return fn_803DC850();
+    fn_803DC850();
+    return 0;
 }
+
+void fn_803D9DFC(void)
+{
+    TRKEvent event;
+
+    *(unsigned int *)lbl_8050F1AC = 0;
+    fn_803D7EF0(&event, 1);
+}
+
+#pragma global_optimizer off
 int fn_803D9E98(void)
 {
-    volatile unsigned char msg[0x40];
-    unsigned int *volatile flag = (unsigned int *)lbl_8050F1AC;
+    unsigned char msg[0x40];
     unsigned int id;
 
-    *(volatile unsigned int *)lbl_8050F1AC = 1;
-    fn_8000446C((void *)msg, 0, sizeof(msg));
+    *lbl_8050F1AC = (void (*)(void))1;
+    fn_8000446C((void *)msg, 0, 0x40);
     msg[4] = 0x80;
-    id = trk_next_id(lbl_8050F1A8);
-    *(volatile unsigned int *)(msg + 0xc) = id;
-    *(volatile unsigned int *)msg = sizeof(msg);
+    msg[0] = 0x40;
     msg[8] = 0;
-    id = trk_next_id(lbl_8050F1A8);
-    *(volatile unsigned int *)(msg + 0xc) = id;
-    fn_803DCBAC((void *)msg, sizeof(msg));
+    id = lbl_8050F1A8[0];
+    lbl_8050F1A8[0] = id + 1;
+    *(unsigned int *)msg = id;
+    id = lbl_8050F1A8[0];
+    lbl_8050F1A8[0] = id + 1;
+    *(unsigned int *)msg = id;
+    fn_803DCBAC(msg, 0x40);
     return 0;
 }
 #pragma global_optimizer reset
@@ -1398,11 +1408,8 @@ void fn_803DA6D8(unsigned char *dst, unsigned char value, unsigned int count)
 {
     int val = value;
 
-    while (count != 0) {
-        *dst = (unsigned char)val;
-        dst++;
-        count--;
-    }
+    for (; count != 0; count--)
+        *dst++ = (unsigned char)val;
 }
 
 int fn_803DA790(const char *s)
@@ -1449,15 +1456,77 @@ unsigned int fn_803DA7BC(unsigned char *dst, const unsigned char *src, unsigned 
     return saved;
 }
 
-void fn_803DAB40(void *p)
+extern unsigned char gTRKExceptionStatus_804C892C[];
+extern unsigned int PPCMfsrr0(void);
+extern void PPCMtsrr0(unsigned int value);
+extern void TerminalReport(void);
+extern void __restorecr(void);
+extern void __restoregpr(void);
+extern void __restoregpr3(void);
+extern unsigned int __mfsrr0(void);
+extern void __mtsrr0(unsigned int);
+#pragma inline on
+void TRKExceptionHandler(unsigned short exceptionID)
 {
-    *(double *)p = __mffs();
+    *(volatile unsigned short *)(gTRKExceptionStatus_804C892C + 0x8) = exceptionID;
+    *(volatile unsigned int *)(gTRKExceptionStatus_804C892C + 0x0) = __mfsrr0();
+    switch (*(volatile unsigned short *)(gTRKExceptionStatus_804C892C + 0x8)) {
+    case 0x200:
+    case 0x300:
+    case 0x400:
+    case 0x600:
+    case 0x700:
+    case 0x800:
+    case 0x1000:
+    case 0x1100:
+    case 0x1200:
+    case 0x1300:
+        break;
+    default:
+        __mtsrr0(__mfsrr0() + 4);
+        *(volatile unsigned char *)(gTRKExceptionStatus_804C892C + 0xd) = 1;
+        break;
+    }
+    __restorecr();
+    __restoregpr();
+    __restoregpr3();
+}
+
+unsigned char gTRKState[];
+extern void TRKPostInterruptEvent(void);
+void TRKInterruptHandlerEnableInterrupts(void)
+{
+    *(unsigned int *)(gTRKState + 0x8c) &= 0x8000;
+    TRKPostInterruptEvent();
+}
+
+double __mffs(void);
+#pragma inline on
+void fn_803DAB40(double *p)
+{
+    *p = __mffs();
+}
+void fn_803DAB64(unsigned int *value)
+{
+    lbl_8050F1AC[0] = (void (*)(void))value;
 }
 
 extern unsigned char gTRKState[];
 void TRKTargetSetInputPendingPtr(void *p)
 {
     *(void **)(gTRKState + 0xa0) = p;
+}
+
+void fn_803DAB98(void)
+{
+    *(int *)(gTRKState + 0x98) = 1;
+    TRKTargetStopped();
+}
+
+int TRKTargetStopped(void)
+{
+    int *p = (int *)(gTRKState + 0x98);
+    return *p;
 }
 
 void TRKUARTInterruptHandler(void)
