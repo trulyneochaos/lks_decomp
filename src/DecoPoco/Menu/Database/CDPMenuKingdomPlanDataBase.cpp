@@ -36,6 +36,8 @@ extern "C" int SetPackFile__9CPackInfoFPc(CPackInfo*, char*, int);
 extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(int, int);
 extern "C" void AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" char* fn_802A0000(void*, int);
+extern "C" int areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(void*, CPackInfo::PackHeaderAccess);
+extern "C" void __dt__Q29CPackInfo16PackHeaderAccessFv(void*, int);
 extern "C" int fn_803CE8A4(char* a, const char* b);
 
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
@@ -96,12 +98,11 @@ char* CDPMenuKingdomPlanDataBase::GetListName(int index)
 {
 	return fn_8029EFA4(index, mListName);
 }
+#pragma optimize_for_size on
 char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 {
-	index = index + 0;
 	return fn_8029EFA4(index, mListText);
 }
-
 char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 {
 	return fn_8029EFA4(index, mListImage);
