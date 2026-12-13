@@ -12,16 +12,16 @@ typedef struct {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80372504(int* p) {
+void __ct__Q34nw4r2ef10HandleBaseFv(int* p) {
     p[0] = 0;
     p[1] = 0;
 }
 
-void fn_80372514(WordPair* dst, const WordPair* src) {
+void __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(WordPair* dst, const WordPair* src) {
     *dst = *src;
 }
 
-void fn_80372528(WordPair* handle, HandleTarget* target) {
+void __ct__Q34nw4r2ef10HandleBaseFPQ34nw4r2ef12LinkedObject(WordPair* handle, HandleTarget* target) {
     if (target == 0) {
         handle->generation = 0;
         handle->target = 0;
@@ -31,11 +31,11 @@ void fn_80372528(WordPair* handle, HandleTarget* target) {
     }
 }
 
-void fn_80372550(WordPair* dst, const WordPair* src) {
+void __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(WordPair* dst, const WordPair* src) {
     *dst = *src;
 }
 
-int fn_80372564(const WordPair* handle) {
+int IsValid__Q34nw4r2ef10HandleBaseCFv(const WordPair* handle) {
     HandleTarget* target = handle->target;
 
     if (target == 0) {
@@ -44,8 +44,8 @@ int fn_80372564(const WordPair* handle) {
     return handle->generation == target->generation;
 }
 
-HandleTarget* fn_80372590(const WordPair* handle) {
-    if (fn_80372564(handle)) {
+HandleTarget* GetPtr__Q34nw4r2ef10HandleBaseCFv(const WordPair* handle) {
+    if (IsValid__Q34nw4r2ef10HandleBaseCFv(handle)) {
         return handle->target;
     }
     return 0;

@@ -3,14 +3,14 @@
 
 extern char lbl_804B17C4[];
 extern char lbl_804B17A0[];
-extern void fn_8045BE3C(char *, int, char *, ...);
-extern void fn_804537A8(void *, void *, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
+extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, int);
 
 void fn_803883E4(int *p, int x)
 {
     int *loc[1];
     int *q = p + 2;
-    if (x == 0) fn_8045BE3C(lbl_804B17C4, 0x233, lbl_804B17A0);
+    if (x == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_804B17C4, 0x233, lbl_804B17A0);
     loc[0] = q;
-    fn_804537A8(p + 1, loc, x);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(p + 1, loc, x);
 }

@@ -1,13 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern char lbl_804C82E8[];
+extern char _current_locale[];
 
-void fn_803CA170(void *a, void *b, void *c)
+void mbtowc(void *a, void *b, void *c)
 {
-    (*(void (**)(void *, void *, void *))(*(char **)(lbl_804C82E8 + 0x38) + 0x20))(a, b, c);
+    (*(void (**)(void *, void *, void *))(*(char **)(_current_locale + 0x38) + 0x20))(a, b, c);
 }
 
-int fn_803CA188(unsigned short *out, char *src, int flag)
+int __mbtowc_noconv(unsigned short *out, char *src, int flag)
 {
     if (src == 0)
         return 0;
@@ -20,7 +20,7 @@ int fn_803CA188(unsigned short *out, char *src, int flag)
     return 1;
 }
 
-int fn_803CA1D4(unsigned char *p, unsigned char v)
+int __wctomb_noconv(unsigned char *p, unsigned char v)
 {
     if (p == 0)
         return 0;

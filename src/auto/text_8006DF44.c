@@ -17,7 +17,7 @@ void fn_8006DF44(char *p)
     }
     return;
 done:
-    fn_803ACCEC(p + 0xa8);
+    DVDCancel(p + 0xa8);
     *(int *)(p + 8) = 0;
     *(int *)(p + 4) = 0;
     *(int *)(p + 0xc) = 0;

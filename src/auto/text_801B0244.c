@@ -5,7 +5,7 @@ extern char lbl_804D846C[];
 #define lbl_8055B860 0.0f
 extern float fn_8016F998(void);
 extern int fn_80072160(void *);
-extern int fn_803C5908(float);
+extern int __cvt_fp2unsigned(float);
 extern void *fn_8015865C(void);
 extern void fn_80247354(void *, int, int);
 
@@ -24,7 +24,7 @@ int fn_801B0244(int a, int n)
     }
     p = fn_8015865C();
     v = fn_80072160(lbl_804D846C);
-    r = fn_803C5908(v + f);
+    r = __cvt_fp2unsigned(v + f);
     fn_80247354(p, 0, r);
     return 1;
 }

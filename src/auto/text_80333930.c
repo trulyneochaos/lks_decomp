@@ -4,5 +4,5 @@ typedef struct {
     unsigned int *bits;
 } Obj_80333930;
 
-extern void fn_8045BE3C(void *file, int line, unsigned long flags);
+extern void Panic__Q24nw4r2dbFPCciPCce(void *file, int line, unsigned long flags);
 extern char lbl_8048DE18[];

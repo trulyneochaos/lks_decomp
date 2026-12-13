@@ -4,9 +4,9 @@
 extern char lbl_80557AB8;
 extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
-extern void *fn_8027B97C(void *, int);
+extern void *__dt__Q44nw4r3snd6detail14ChannelManagerFv(void *, int);
 extern void *__register_global_object(void *, void *, void *);
-void *fn_8027B900(void)
+void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void)
 {
     if (lbl_80557AB8 == 0) {
         void *self = lbl_804DFA18 + 0x8;
@@ -19,7 +19,7 @@ void *fn_8027B900(void)
         *(void **)(lbl_804DFA18 + 0xc) = self;
         lbl_804DFA18[0x10] = 0;
         *(int *)(lbl_804DFA18 + 0x14) = 0;
-        __register_global_object(lbl_804DFA18, fn_8027B97C, lbl_804DFA08);
+        __register_global_object(lbl_804DFA18, __dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08);
         lbl_80557AB8 = 1;
     }
     return lbl_804DFA18;

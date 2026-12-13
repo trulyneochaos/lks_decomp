@@ -4,12 +4,12 @@
 typedef struct { float x, y, z; } V3;
 typedef struct { char pad[0x3c]; V3 pos; char pad2[0xc]; char flag; } Obj;
 extern float lbl_8055D0C8;
-void fn_804517A0(void*);
+void MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(void*);
 void fn_802894FC(char* p)
 {
     V3 v;
     float z;
-    fn_804517A0(p);
+    MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(p);
     z = lbl_8055D0C8;
     v.x = z;
     v.y = z;

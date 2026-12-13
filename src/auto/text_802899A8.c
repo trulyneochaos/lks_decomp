@@ -2,14 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_802806A4(void *p);
-void fn_802899A8(void *p, int flag)
+void detail_FreeAmbientArg__Q34nw4r3snd14Sound3DManagerFPvPCQ44nw4r3snd6detail10BasicSound(void *p, int flag)
 {
     if (flag == 0)
         return;
     fn_802806A4((char *)p + 8);
 }
 
-void fn_802899BC(void *p)
+void __ct__Q34nw4r3snd12Sound3DParamFv(void *p)
 {
     unsigned char *b = (unsigned char *)p;
 

@@ -22,7 +22,7 @@ struct Self8014F390 {
     char vec[0xc];
     float f3c;
 };
-extern "C" float fn_803A7874(void *, void *);
+extern "C" float PSVECSquareDistance(void *, void *);
 extern "C" void fn_8004BDB4(void *, void *);
 #pragma cplusplus reset
 
@@ -31,7 +31,7 @@ extern "C" void fn_8014F390(Self8014F390 *self) {
     char buf[16];
     if (self->obj) {
         self->obj->v10(buf);
-        self->f3c = fn_803A7874(self->vec, buf);
+        self->f3c = PSVECSquareDistance(self->vec, buf);
         fn_8004BDB4(self->vec, buf);
     }
 }

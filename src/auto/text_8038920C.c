@@ -6,7 +6,7 @@ typedef struct Node Node;
 struct Node { void *vmt; Node *next; };
 
 void fn_8038920C(Node *self, void *a, int n);
-void fn_8045BE3C(const char *f, int line, const char *file);
+void Panic__Q24nw4r2dbFPCciPCce(const char *f, int line, const char *file);
 extern const char lbl_804B16F4[];
 extern const char lbl_804B16D0[];
 
@@ -19,7 +19,7 @@ void fn_8038920C(Node *self, void *a, int n)
     if (n != 0) {
         for (p = self->next; p != (Node *)&self->next; p = p->next) {
             if (p == 0) {
-                fn_8045BE3C(lbl_804B16F4, 0x23d, lbl_804B16D0);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804B16F4, 0x23d, lbl_804B16D0);
             }
             (*(void (**)(Node *, void *, int))(*(char **)p + 0x48))(p, a, n);
         }

@@ -13,7 +13,7 @@ typedef struct {
 } Obj_8020A854;
 
 extern void *fn_8007342C(int size);
-extern void *fn_803C5274(void *dst, void *ctor, void *dtor, int size, int count);
+extern void *__construct_new_array(void *dst, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *p, void *arg);
 extern void fn_803C7660(int a, int b, int c);
 void fn_8020A854(Obj_8020A854 *self, void *arg, int count)
@@ -26,7 +26,7 @@ void fn_8020A854(Obj_8020A854 *self, void *arg, int count)
     if (count != 0) {
         arr = fn_8007342C(count * 0x2c + 0x10);
         if (arr != 0) {
-            arr = fn_803C5274(arr, fn_8020C99C, fn_8020A904, 0x2c, count);
+            arr = __construct_new_array(arr, fn_8020C99C, fn_8020A904, 0x2c, count);
         }
         fn_8007351C(arr, arg);
         fn_803C7660(0, 0, 0);

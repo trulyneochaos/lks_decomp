@@ -3,7 +3,7 @@
 
 extern void *fn_800733DC(int size, void *heap);
 extern void fn_8007347C(void *p, void *heap);
-extern void fn_803C5434(void *p, void *ctor, void *dtor, int a, int b);
+extern void __construct_array(void *p, void *ctor, void *dtor, int a, int b);
 extern void fn_803C7660(int a, int b, int c);
 extern void fn_8007BCC8(void);
 extern void dtor_8007BE34(void);
@@ -19,8 +19,8 @@ void *fn_801BC358(void *heap)
 
     p = (char *)fn_800733DC(0x32c8, keep);
     if (p) {
-        fn_803C5434(p, (void *)fn_8007BCC8, (void *)dtor_8007BE34, 0x138, 3);
-        fn_803C5434(p + 0x3b4, (void *)fn_8007BCC8, (void *)dtor_8007BE34, 0x138, 0x20);
+        __construct_array(p, (void *)fn_8007BCC8, (void *)dtor_8007BE34, 0x138, 3);
+        __construct_array(p + 0x3b4, (void *)fn_8007BCC8, (void *)dtor_8007BE34, 0x138, 0x20);
         p[0x32c4] = 0;
         p[0x32c0] = 0x3c;
         p[0x32c1] = 0xa0;

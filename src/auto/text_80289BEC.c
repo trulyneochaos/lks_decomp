@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8027E624(char *a, int b);
-void fn_80289BEC(char *p, int x)
+void StopAllSound__Q34nw4r3snd10SoundActorFi(char *p, int x)
 {
     char *q = p + 8;
     int i = 0;

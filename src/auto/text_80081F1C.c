@@ -1,13 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80290394(void **);
+extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void **);
 extern void fn_80279E34(void *);
 extern void fn_8027A01C(void *, int, void *);
 void fn_80081F1C(void **handle)
 {
     if (*handle != 0) {
-        fn_80290394(handle);
+        DetachSound__Q34nw4r3snd11SoundHandleFv(handle);
     }
 }
 

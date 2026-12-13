@@ -2,14 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804B00F8[], lbl_804B0148[], lbl_804B00E0[], lbl_804B0178[], lbl_804B0190[], lbl_804B00C8[], lbl_804B0160[];
-extern void *lbl_80557C78, *lbl_80557C7C, *lbl_80557C80, *lbl_80557C84, *lbl_80557C88, *lbl_80557C8C, *lbl_80557C90;
+extern void *gEmitterFormDisc__Q24nw4r2ef_80557C78, *gEmitterFormLine__Q24nw4r2ef_80557C7C, *gEmitterFormCylinder__Q24nw4r2ef_80557C80, *gEmitterFormSphere__Q24nw4r2ef_80557C84, *gEmitterFormTorus__Q24nw4r2ef_80557C88, *gEmitterFormCube__Q24nw4r2ef_80557C8C, *gEmitterFormPoint__Q24nw4r2ef_80557C90;
 void fn_8034B56C(void)
 {
-    lbl_80557C78 = lbl_804B00F8;
-    lbl_80557C7C = lbl_804B0148;
-    lbl_80557C80 = lbl_804B00E0;
-    lbl_80557C84 = lbl_804B0178;
-    lbl_80557C88 = lbl_804B0190;
-    lbl_80557C8C = lbl_804B00C8;
-    lbl_80557C90 = lbl_804B0160;
+    gEmitterFormDisc__Q24nw4r2ef_80557C78 = lbl_804B00F8;
+    gEmitterFormLine__Q24nw4r2ef_80557C7C = lbl_804B0148;
+    gEmitterFormCylinder__Q24nw4r2ef_80557C80 = lbl_804B00E0;
+    gEmitterFormSphere__Q24nw4r2ef_80557C84 = lbl_804B0178;
+    gEmitterFormTorus__Q24nw4r2ef_80557C88 = lbl_804B0190;
+    gEmitterFormCube__Q24nw4r2ef_80557C8C = lbl_804B00C8;
+    gEmitterFormPoint__Q24nw4r2ef_80557C90 = lbl_804B0160;
 }

@@ -24,7 +24,7 @@ typedef struct {
 
 extern void *fn_80052AA4(int *);
 extern void *fn_8007342C(u32 size, void *heap);
-extern void *fn_803C5274(void *mem, void *ctor, void *dtor, int size, int count);
+extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
 extern void fn_803C7660(void *, void *, void *);
 extern void *fn_8020932C(void *);
@@ -44,7 +44,7 @@ void *fn_802082E8(S802082E8 *self, int *src)
     if (n != 0) {
         obj = fn_8007342C(n * 0x1c + 0x10, &lbl_80557990);
         if (obj != 0) {
-            obj = fn_803C5274(obj, (void *)fn_8020932C, (void *)fn_802083B0, 0x1c, n);
+            obj = __construct_new_array(obj, (void *)fn_8020932C, (void *)fn_802083B0, 0x1c, n);
         }
         fn_8007351C(obj, &lbl_80557990);
         fn_803C7660(0, 0, 0);

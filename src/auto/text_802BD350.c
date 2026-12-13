@@ -5,7 +5,7 @@ void fn_802BD400(void);
 int fn_80052AA4(void *);
 void *fn_8007342C(int, void *);
 void fn_8007351C(void *, void *);
-void *fn_803C5274(void *, void *, void *, int, int);
+void *__construct_new_array(void *, void *, void *, int, int);
 void fn_803C7660(int, int, int);
 extern void *lbl_80557B48;
 extern int lbl_80557B4C;
@@ -22,7 +22,7 @@ int fn_802BD350(void *self, void *a)
     keep = lbl_80557B48;
     mem = fn_8007342C(n * 0x58 + 0x10, keep);
     if (mem != 0) {
-        fn_803C5274(mem, (void *)fn_802BD400, 0, 0x58, n);
+        __construct_new_array(mem, (void *)fn_802BD400, 0, 0x58, n);
         mem = mem;
     } else {
         fn_8007351C(mem, keep);

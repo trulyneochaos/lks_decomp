@@ -3,14 +3,14 @@
 
 extern char lbl_8049850D[];
 extern char lbl_804984ED[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_800FB6C4(unsigned int **self, int enabled)
 {
     unsigned int *data;
     if (*self == 0)
-        fn_8045BE3C(lbl_8049850D, 0xaf, lbl_804984ED);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049850D, 0xaf, lbl_804984ED);
     data = *self;
     if (data != 0) {
         if (enabled)

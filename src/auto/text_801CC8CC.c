@@ -12,7 +12,7 @@ extern char lbl_80472D8F[];
 int fn_801CC77C(void *out);
 int fn_800826D4(int *p);
 void fn_80083254(void *a, int b, int c, int d, void *e);
-void fn_80372550(void *a, void *b);
+void __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(void *a, void *b);
 int fn_80084044(void *p);
 void OSReport(const char *fmt, ...);
 #pragma use_lmw_stmw on
@@ -30,7 +30,7 @@ int fn_801CC8CC(int a, int b, int *c, int *d, int e)
         src[1] = c[1];
         src[2] = c[2];
         fn_80083254(&mid, fn_800826D4(src), b, e, src);
-        fn_80372550((void *)(v + 4), &mid);
+        __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase((void *)(v + 4), &mid);
         if (fn_80084044((void *)v) != 0) {
             *d = dst;
             return 1;

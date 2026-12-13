@@ -19,7 +19,7 @@
 // --- auto/text_8028D114.c
 #pragma push
 extern char lbl_8047D2B8[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int fn_80289F44(void *self, void *out);
 
 typedef struct S8028D114 {
@@ -33,7 +33,7 @@ int fn_8028D114(int unused, void *self)
     int value;
 
     if (self == 0) {
-        fn_8045BE3C(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
     value = 0;
     if (fn_80289F44(self, &s) != 0) {
@@ -51,7 +51,7 @@ int fn_8028D114(int unused, void *self)
 // --- auto/text_8028D5E8.c
 #pragma push
 int fn_80282C28(int p);
-int fn_80282D98(int p, int a, int n);
+int Create__Q44nw4r3snd6detail10PlayerHeapFPvUl(int p, int a, int n);
 void fn_803C7660();
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -77,7 +77,7 @@ int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n) {
         return 0;
     }
     *size = b;
-    if (fn_80282D98(old, a, n)) {
+    if (Create__Q44nw4r3snd6detail10PlayerHeapFPvUl(old, a, n)) {
         return old;
     }
     return 0;
@@ -97,13 +97,13 @@ int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n) {
 // --- auto/text_8028DF90.c
 #pragma push
 extern char lbl_8047D2B8[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma pop
 
 // --- auto/text_8028DFE0.c
 #pragma push
 extern char lbl_8047D2B8[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 typedef struct S8028DFE0 {
     char pad[0x38];
@@ -114,7 +114,7 @@ typedef struct S8028DFE0 {
 char *fn_8028DFE0(S8028DFE0 *self, unsigned int i)
 {
     if (i >= self->count) {
-        fn_8045BE3C(lbl_8047D2B8, 0x295, lbl_8047D2B8 + 0x28a, i, 0);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x295, lbl_8047D2B8 + 0x28a, i, 0);
     }
     return self->items + i * 0x5c;
 }
@@ -186,7 +186,7 @@ typedef struct Unk8028FF54 {
     Unk8028FF54_Hdr *hdr;
 } Unk8028FF54;
 
-void fn_8028FF54(char *p, unsigned int lo, unsigned int hi)
+void InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(char *p, unsigned int lo, unsigned int hi)
 {
     unsigned int **list = (unsigned int **)(p + 0x14);
     unsigned int i;
@@ -202,7 +202,7 @@ void fn_8028FF54(char *p, unsigned int lo, unsigned int hi)
     }
 }
 
-void fn_8028FFA8(Unk8028FF54 *p, unsigned int a, unsigned int b)
+void InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(Unk8028FF54 *p, unsigned int a, unsigned int b)
 {
     int i;
 

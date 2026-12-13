@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_8027508C(void *);
-int fn_8029A688(char *p)
+int GetCurrentPlayingSample__Q44nw4r3snd6detail5VoiceCFv(char *p)
 {
     void *object = *(void **)(p + 0xc);
     if (object != 0) {

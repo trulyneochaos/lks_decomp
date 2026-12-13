@@ -47,8 +47,8 @@ int fn_80073194(char *p)
     return *(int *)(q + 0x1c) - (int)q;
 }
 
-extern int fn_803DEBA8(int);
-extern int fn_803DEF78(int, int);
+extern int MEMGetTotalFreeSizeForExpHeap(int);
+extern int MEMGetAllocatableSizeForFrmHeapEx(int, int);
 int fn_800731B4(unsigned char *p)
 {
     int q = *(int *)(p + 8);
@@ -57,9 +57,9 @@ int fn_800731B4(unsigned char *p)
     }
     switch (*p) {
     case 1:
-        return fn_803DEBA8(q);
+        return MEMGetTotalFreeSizeForExpHeap(q);
     case 2:
-        return fn_803DEF78(q, (signed char)p[1]);
+        return MEMGetAllocatableSizeForFrmHeapEx(q, (signed char)p[1]);
     }
     return *(int *)(q + 0x1c) - q;
 }

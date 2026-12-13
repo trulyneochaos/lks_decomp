@@ -3,11 +3,11 @@
 
 typedef struct Cursor { unsigned int size; unsigned int pos; } Cursor;
 
-void fn_80454074(void)
+void Cancel__Q34nw4r2ut10FileStreamFv(void)
 {
 }
 
-int fn_80454078(void)
+int CancelAsync__Q34nw4r2ut10FileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv(void)
 {
     return 0x1;
 }

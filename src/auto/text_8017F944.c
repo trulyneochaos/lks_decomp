@@ -6,7 +6,7 @@
 #pragma optimize_for_size on
 extern "C" char *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C5434(void *, void *, void *, int, int);
+extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_8007288C();
 extern "C" void dtor_800728BC();
 extern "C" void fn_80073D6C(void *);
@@ -19,7 +19,7 @@ extern "C" char *fn_8017F944(void *heap, void *a, void *b)
         char *p = fn_800733DC(0x3f4, heap);
         if (p != 0) {
             try {
-                fn_803C5434(p + 0x54, (void *)fn_8007288C, (void *)dtor_800728BC, 0x24, 4);
+                __construct_array(p + 0x54, (void *)fn_8007288C, (void *)dtor_800728BC, 0x24, 4);
                 fn_80073D6C(p + 0xfc);
             } catch (...) {
                 fn_8007347C(p, heap);

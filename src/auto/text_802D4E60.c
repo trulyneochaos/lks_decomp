@@ -1,10 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int *fn_803E3E84(int x);
+extern int *NANDGetUserData(int x);
 void fn_802D4E60(int a, int b)
 {
-    int *p = fn_803E3E84(b);
+    int *p = NANDGetUserData(b);
     p[2] = a;
     p[1] = p[1] + 1;
     if (a >= 0) {

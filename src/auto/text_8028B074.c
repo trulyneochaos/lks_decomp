@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void *fn_80298B38(int, int, void *);
 extern char lbl_80556510;
 extern char lbl_805564B8;
@@ -14,7 +14,7 @@ int fn_8028B074(int a, unsigned int idx, unsigned int *out)
     int v;
 
     if (*(unsigned char *)(s + 0x11) != 0) {
-        fn_8045BE3C(0, 0x88, lbl_804A9CA0);    }
+        Panic__Q24nw4r2dbFPCciPCce(0, 0x88, lbl_804A9CA0);    }
     res = fn_80298B38(*(unsigned char *)(s + 0x10), *(int *)(s + 0x14), (void *)s);
     if (res == 0) {
         v = 0;
@@ -23,7 +23,7 @@ int fn_8028B074(int a, unsigned int idx, unsigned int *out)
     } else {
         int s2 = *(int *)(a + 0x28);
         if (*(unsigned char *)((char *)res + idx * 8 + 5) != 0) {
-            fn_8045BE3C(0, 0x88, lbl_804A9AE8);
+            Panic__Q24nw4r2dbFPCciPCce(0, 0x88, lbl_804A9AE8);
         }
         v = (int)fn_80298B38(*(unsigned char *)((char *)res + idx * 8 + 4),
                              *(int *)((char *)res + idx * 8 + 8), (void *)s2);

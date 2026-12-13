@@ -28,16 +28,16 @@ void fn_80281B98(unsigned int unused, unsigned int a, unsigned int b, unsigned i
 // --- auto/text_80281DB0.c
 #pragma push
 extern char lbl_8047B638[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 unsigned char *fn_80281DB0(int offset, unsigned char *buf, unsigned int *out)
 {
     unsigned int b;
     unsigned char *p;
 
     if (offset == 0)
-        fn_8045BE3C(lbl_8047B638, 0x40b, lbl_8047B638 + 0x2d9);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047B638, 0x40b, lbl_8047B638 + 0x2d9);
     if (out == 0)
-        fn_8045BE3C(lbl_8047B638, 0x40c, lbl_8047B638 + 0x305);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047B638, 0x40c, lbl_8047B638 + 0x305);
     p = buf + offset;
     if (*p != 0xfe) {
         *out = 1;

@@ -8,7 +8,7 @@ typedef struct {
 #pragma pack()
 
 
-void fn_80330140(unsigned char *p, unsigned int v)
+void ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUl(unsigned char *p, unsigned int v)
 {
     p[0] = 0x61;
     p[1] = v >> 24;
@@ -17,7 +17,7 @@ void fn_80330140(unsigned char *p, unsigned int v)
     p[4] = v;
 }
 
-void fn_80330168(void *self, unsigned int a, unsigned int mask)
+void ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(void *self, unsigned int a, unsigned int mask)
 {
     unsigned char *p = (unsigned char *)self;
     unsigned int w;
@@ -32,7 +32,7 @@ void fn_80330168(void *self, unsigned int a, unsigned int mask)
     p[3] = (unsigned char)(w >> 8);
 }
 
-void fn_803301C0(void *self, unsigned char a, unsigned int v)
+void ResWriteCPCmd__Q34nw4r3g3d6detailFPUcUcUl(void *self, unsigned char a, unsigned int v)
 {
     unsigned char *p = (unsigned char *)self;
 
@@ -44,7 +44,7 @@ void fn_803301C0(void *self, unsigned char a, unsigned int v)
     p[5] = (unsigned char)v;
 }
 
-void fn_803301EC(void *self, unsigned int a, unsigned int v)
+void ResWriteXFCmd__Q34nw4r3g3d6detailFPUcUsUl(void *self, unsigned int a, unsigned int v)
 {
     unsigned char *p = (unsigned char *)self;
 
@@ -59,7 +59,7 @@ void fn_803301EC(void *self, unsigned int a, unsigned int v)
     p[8] = (unsigned char)v;
 }
 
-void fn_8033022C(void *self, unsigned int a)
+void ResWriteSSMask__Q34nw4r3g3d6detailFPUcUl(void *self, unsigned int a)
 {
     unsigned char *p = (unsigned char *)self;
     unsigned int w;

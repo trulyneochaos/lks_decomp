@@ -5,7 +5,7 @@
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8029AAB8(void *);
 extern char lbl_804AAA7C[];
 extern char lbl_804AAA58[];
@@ -19,7 +19,7 @@ void fn_8029C544(int *obj) {
     while (node != head) {
         next = (int *)*node;
         if (node == 0) {
-            fn_8045BE3C(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
         }
         fn_8029AAB8((char *)node - 0x114);
         node = next;

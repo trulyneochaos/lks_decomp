@@ -3,7 +3,7 @@
 
 extern unsigned int strlen(const char*);
 extern void* memset(void*, int, unsigned int);
-extern void fn_803CE4F0(char*, const char*, int);
+extern void strncpy(char*, const char*, int);
 extern void* lbl_80497610[];
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -20,6 +20,6 @@ void* fn_80064268(void* self, const char* s)
     if (len > 0xf) {
         len = 0xf;
     }
-    fn_803CE4F0((char*)self + 4, s, len);
+    strncpy((char*)self + 4, s, len);
     return self;
 }

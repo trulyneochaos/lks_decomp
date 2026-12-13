@@ -5,7 +5,7 @@
 extern char lbl_804A7C38[];
 extern void fn_8007288C(void *);
 extern void dtor_800728BC(void *, int);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 
 void *fn_80242E20(void *self)
 {

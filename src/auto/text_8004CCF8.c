@@ -4,12 +4,12 @@
 #pragma use_lmw_stmw on
 void __dl__FPv(void *);
 void *dtor_8004CD58(void *, int);
-void fn_803C552C(void *, void *, int, int);
+void __destroy_arr(void *, void *, int, int);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 void *dtor_8004CCF8(void *p, int f) {
     if (p != 0) {
-        fn_803C552C((char *)p + 4, dtor_8004CD58, 8, 10);
+        __destroy_arr((char *)p + 4, dtor_8004CD58, 8, 10);
         if (f > 0) __dl__FPv(p);
     }
     return p;

@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_803C0028(void);
+void GXDrawDone(void);
 void fn_800AEE70(void);
 void fn_800B2C6C(void);
 void* fn_801B4544(void);
@@ -20,7 +20,7 @@ int fn_80068434(char* self, int arg1, int arg2, int arg3)
     if (arg1 == 0) {
         return 0;
     }
-    fn_803C0028();
+    GXDrawDone();
     fn_800AEE70();
     fn_800B2C6C();
     fn_801B62FC(fn_801B4544(), 0);

@@ -5,7 +5,7 @@
 #pragma use_lmw_stmw on
 extern "C" int fn_80109510(void *);
 extern "C" void *fn_8010729C(void *, unsigned int);
-extern "C" void *fn_80453610(void *, void *);
+extern "C" void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 extern "C" int fn_800A371C(void *, void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -33,7 +33,7 @@ extern "C" int fn_80108774(void *self, void *a, void *b)
             head = list->GetList(0);
             item = 0;
             for (;;) {
-                item = fn_80453610(head, item);
+                item = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(head, item);
                 if (item == 0) {
                     break;
                 }

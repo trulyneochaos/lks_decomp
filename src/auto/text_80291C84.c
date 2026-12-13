@@ -1,40 +1,40 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_804E0388[];
+extern char sTaskThread__Q34nw4r3snd11SoundSystem[];
 extern unsigned char lbl_80557AF0;
-extern void fn_80291F08(void);
+extern void GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void fn_802921D8(void);
-extern void fn_8029787C(void);
+extern void GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_802981F8(void);
 extern void fn_802985FC(char *);
-extern void fn_80283ACC(void);
-extern void fn_80283C84(void);
-extern void fn_8027B900(void);
+extern void GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
+extern void Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
+extern void GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void);
 extern void fn_8027BAC0(void);
-extern void fn_8029BAF8(void);
+extern void GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void fn_8029BD5C(void);
-extern void fn_80277664(void);
+extern void GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
 extern void fn_802778B4(void);
-extern void fn_80272DEC(void);
-extern void fn_80272FC4(void);
-void fn_80291C84(void) {
+extern void GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+extern void Shutdown__Q44nw4r3snd6detail9AxManagerFv(void);
+void ShutdownSoundSystem__Q34nw4r3snd11SoundSystemFv(void) {
     if (lbl_80557AF0 != 0) {
-        fn_80291F08();
+        GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
         fn_802921D8();
-        fn_8029787C();
+        GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
         fn_802981F8();
-        fn_802985FC(lbl_804E0388);
-        fn_80283ACC();
-        fn_80283C84();
-        fn_8027B900();
+        fn_802985FC(sTaskThread__Q34nw4r3snd11SoundSystem);
+        GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv();
+        Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv();
+        GetInstance__Q44nw4r3snd6detail14ChannelManagerFv();
         fn_8027BAC0();
-        fn_8029BAF8();
+        GetInstance__Q44nw4r3snd6detail12VoiceManagerFv();
         fn_8029BD5C();
-        fn_80277664();
+        GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv();
         fn_802778B4();
-        fn_80272DEC();
-        fn_80272FC4();
+        GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        Shutdown__Q44nw4r3snd6detail9AxManagerFv();
         lbl_80557AF0 = 0;
     }
 }

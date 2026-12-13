@@ -4,12 +4,12 @@
 static inline void fn_dis(volatile int *pe) { *pe = OSDisableInterrupts(); }
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_80399C38(void *);
+extern void OSGetAlarmUserData(void *);
 void fn_80283A0C(void *p)
 {
     int en;
     int *pe = &en;
     en = OSDisableInterrupts();
-    fn_80399C38(p);
+    OSGetAlarmUserData(p);
     OSRestoreInterrupts(*(volatile int *)pe);
 }

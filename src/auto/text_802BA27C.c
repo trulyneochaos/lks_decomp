@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8012FDE8();
-extern void fn_803C2190();
+extern void GXInitTexObjWrapMode();
 extern void fn_803C21AC();
 extern char lbl_80483A98[];
 extern float lbl_8055D8D0;

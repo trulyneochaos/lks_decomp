@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_80192090(void);
-void fn_803A7628(void);
+void PSVECMag(void);
 void fn_8019206C(void) {
     fn_80192090();
-    fn_803A7628();
+    PSVECMag();
 }

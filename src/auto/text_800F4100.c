@@ -4,7 +4,7 @@
 extern char lbl_804995B0[];
 extern void fn_800F4178(void);
 extern void dtor_800F41D4(void);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_8007288C(void *);
 extern void fn_80100404(void *);
 extern void fn_8010FC90(void *);
@@ -12,7 +12,7 @@ extern void fn_800F4228(void *, int);
 void *fn_800F4100(void *p)
 {
     char *c = (char *)p;
-    fn_803C5434(p, (void *)fn_800F4178, (void *)dtor_800F41D4, 0x4c, 0x13);
+    __construct_array(p, (void *)fn_800F4178, (void *)dtor_800F41D4, 0x4c, 0x13);
     fn_8007288C(c + 0x5b4);
     fn_80100404(c + 0x5d8);
     *(void **)(c + 0x102c) = lbl_804995B0;

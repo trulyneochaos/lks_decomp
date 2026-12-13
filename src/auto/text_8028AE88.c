@@ -10,7 +10,7 @@ typedef struct {
 extern int fn_8028A814(void);
 extern int fn_8028BE20(int, int, void *);
 extern int fn_80298B38(unsigned char, unsigned int, unsigned int);
-extern void fn_8045BE3C(int, int, const char *);
+extern void Panic__Q24nw4r2dbFPCciPCce(int, int, const char *);
 extern char lbl_804A9B38[];
 extern const char lbl_805564C8[];
 int fn_8028AE88(int self, int a2, Out8028AE88 *out)
@@ -30,7 +30,7 @@ int fn_8028AE88(int self, int a2, Out8028AE88 *out)
     }
     tmp = *(unsigned int *)(self + 0x28);
     if (fmt[1] != 3) {
-        fn_8045BE3C((int)lbl_805564C8, 0x8b, lbl_804A9B38);
+        Panic__Q24nw4r2dbFPCciPCce((int)lbl_805564C8, 0x8b, lbl_804A9B38);
     }
     res = (unsigned int *)fn_80298B38(fmt[0], *(unsigned int *)(fmt + 4), tmp);
     if (!res) {

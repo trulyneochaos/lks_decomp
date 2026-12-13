@@ -9,7 +9,7 @@ typedef struct Vec {
 } Vec;
 
 extern float lbl_8055A2A0;
-extern float fn_803A7874(Vec *a, Vec *b);
+extern float PSVECSquareDistance(Vec *a, Vec *b);
 extern u32 fn_8012DDB4(char *self);
 extern float fn_8012DB5C(char *self);
 extern void fn_8012D7D0(char *self, Vec *out);

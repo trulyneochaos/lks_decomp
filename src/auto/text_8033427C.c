@@ -5,7 +5,7 @@ extern char lbl_804AE62C[];
 extern char lbl_804AE612[];
 extern char lbl_804AE608[];
 extern char lbl_80556CF8[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 int fn_8033427C(int *self, unsigned int a, unsigned int b, int c, int d)
@@ -20,7 +20,7 @@ int fn_8033427C(int *self, unsigned int a, unsigned int b, int c, int d)
   }
   if ((*self) == 0)
   {
-    fn_8045BE3C(lbl_804AE62C, 0x6b, lbl_804AE612, lbl_804AE608, "ref");
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AE62C, 0x6b, lbl_804AE612, lbl_804AE608, "ref");
   }
   new_var = *self;
   base = a * 0x34;

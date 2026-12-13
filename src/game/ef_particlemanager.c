@@ -51,7 +51,7 @@ void *fn_80374448(void *self, int deleting)
 // --- auto/text_80376E30.c
 #pragma push
 #pragma scheduling 603
-void fn_80376E30(char *p, int arg)
+void BeginCalc__Q34nw4r2ef15ParticleManagerFb(char *p, int arg)
 {
     int i = *(int *)(p + 0x38);
 
@@ -65,7 +65,7 @@ void fn_80376E30(char *p, int arg)
         }
     }
 }
-void fn_80376E9C(char *p)
+void EndCalc__Q34nw4r2ef15ParticleManagerFv(char *p)
 {
     int i;
 

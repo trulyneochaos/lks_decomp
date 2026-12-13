@@ -3,4 +3,4 @@
 typedef struct { float x, y, z; } V;
 typedef struct { int pad; V v; } A;
 typedef struct { int pad; A *a; A *b; char c, d; float len; } B;
-extern float fn_803A7628(V *);
+extern float PSVECMag(V *);

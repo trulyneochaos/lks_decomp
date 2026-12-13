@@ -9,8 +9,8 @@ extern char lbl_804AF944[];
 extern char lbl_804AF95E[];
 extern const int lbl_80556D10;
 
-void fn_8045BE3C(const char *, int, const char *, ...);
-void fn_80330140(void *, unsigned int);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUl(void *, unsigned int);
 
 typedef struct {
     unsigned int unk0;
@@ -24,10 +24,10 @@ void fn_80334F98(T *p, int idx, unsigned char *data)
         ok = 1;
     }
     if (ok == 0) {
-        fn_8045BE3C(lbl_8048DE18, 0x694, lbl_8048DE18 + 0x1b6, idx, 0, 3);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, 0x694, lbl_8048DE18 + 0x1b6, idx, 0, 3);
     }
     if (p->unk0 == 0) {
-        fn_8045BE3C(lbl_804AF95E, 0x17a, lbl_804AF944, lbl_804AF935, 0);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AF95E, 0x17a, lbl_804AF944, lbl_804AF935, 0);
     }
     {
         unsigned char *base = (unsigned char *)(p->unk0 + idx * 10);
@@ -36,7 +36,7 @@ void fn_80334F98(T *p, int idx, unsigned char *data)
         unsigned char b2 = data[2];
         unsigned char b3 = data[3];
         int t = idx * 2;
-        fn_80330140(base + 0x40, (b0 | (b3 << 12) | ((t + 0xe0) << 24)) | 0x800000);
-        fn_80330140(base + 0x45, (b2 | (b1 << 12) | ((t + 0xe1) << 24)) | 0x800000);
+        ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUl(base + 0x40, (b0 | (b3 << 12) | ((t + 0xe0) << 24)) | 0x800000);
+        ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUl(base + 0x45, (b2 | (b1 << 12) | ((t + 0xe1) << 24)) | 0x800000);
     }
 }

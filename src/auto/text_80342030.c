@@ -22,7 +22,7 @@ typedef struct {
 } Self80342030;
 
 extern "C" void fn_802B96B8(Vec3* dst, void* src);
-extern "C" float fn_803A7628(Vec3* v);
+extern "C" float PSVECMag(Vec3* v);
 
 extern "C" void fn_80342030(Self80342030* self, const Vec3* v)
 {
@@ -34,5 +34,5 @@ extern "C" void fn_80342030(Self80342030* self, const Vec3* v)
     c.x = v->x - b.x;
     c.y = v->y - b.y;
     c.z = v->z - b.z;
-    fn_803A7628(&c);
+    PSVECMag(&c);
 }

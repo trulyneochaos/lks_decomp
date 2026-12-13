@@ -10,7 +10,7 @@ int fn_8020E4B0(char *a, char *b) {
 }
 
 void fn_8020E4DC(unsigned short *p) {
-    fn_803CCC84(*(void **)(p + 2), *p, 0x20, fn_8020E4B0);
+    qsort(*(void **)(p + 2), *p, 0x20, fn_8020E4B0);
 }
 
 int fn_8020E4F8(char *p) {

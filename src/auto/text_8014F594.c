@@ -4,7 +4,7 @@
 extern void fn_80059BA8(void *, void *);
 extern int fn_800726E0(void *);
 extern void fn_80072780(void *, void *);
-extern float fn_8045153C(float, float);
+extern float Atan2FIdx__Q24nw4r4mathFff(float, float);
 extern float fn_8007235C(float);
 extern const float lbl_8055A990;
 int fn_8014F594(int a, float *out, int b, void *d)
@@ -20,7 +20,7 @@ int fn_8014F594(int a, float *out, int b, void *d)
         float z = v[2];
         float x = v[0];
 
-        *out = fn_8007235C(lbl_8055A990 * fn_8045153C(x, z));
+        *out = fn_8007235C(lbl_8055A990 * Atan2FIdx__Q24nw4r4mathFff(x, z));
     }
     return 1;
 }

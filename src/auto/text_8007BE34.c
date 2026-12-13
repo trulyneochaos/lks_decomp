@@ -7,14 +7,14 @@ void *dtor_8007BDF4(void *, int);
 void *dtor_8007BDB4(void *, int);
 void *dtor_8007FDF4(void *, int);
 void *dtor_8007BD74(void *);
-void fn_803C552C(void *, void *, int, int);
+void __destroy_arr(void *, void *, int, int);
 void *dtor_8007BE34(void *p, short flag) {
     volatile short f = flag;
 
     if (p != 0) {
         dtor_8007BDF4((char *)p + 0x118, -1);
         dtor_8007BDB4((char *)p + 0xf8, -1);
-        fn_803C552C((char *)p + 0x98, (void *)dtor_8007BD74, 0x10, 6);
+        __destroy_arr((char *)p + 0x98, (void *)dtor_8007BD74, 0x10, 6);
         dtor_8007FDF4((char *)p + 0x80, -1);
         if (f > 0) {
             __dl__FPv(p);

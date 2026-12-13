@@ -15,11 +15,11 @@ typedef struct Self803862C0 {
     void *unk40;
 } Self803862C0;
 
-extern char lbl_804B1770[];
+extern char __vt__Q34nw4r3lyt8Material[];
 extern void *lbl_80557CD0;
 extern void fn_803DF160(void *, void *);
-extern void fn_803C552C(void *, void *, int, int);
-extern void fn_80453698(void *, int);
+extern void __destroy_arr(void *, void *, int, int);
+extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 extern void dtor_8004B298(void);
 extern void __dl__FPv(void *);
 
@@ -74,11 +74,11 @@ void *fn_803862C0x(Self803862C0 *self, int deleting);
 #pragma cplusplus reset
 
 typedef void (*VtFunc803862C0)(void *);
-void *fn_803862C0(Self803862C0 *self, int deleting)
+void *__dt__Q34nw4r3lyt8MaterialFv(Self803862C0 *self, int deleting)
 {
     if (self != 0) {
         void (*fn)(void *);
-        char *vt = lbl_804B1770;
+        char *vt = __vt__Q34nw4r3lyt8Material;
         char *p = vt;
         *(char **)self = p;
         fn = *(void (**)(void *))(p + 0x18);
@@ -87,9 +87,9 @@ void *fn_803862C0(Self803862C0 *self, int deleting)
             fn_803DF160(lbl_80557CD0, self->unk40);
             self->unk40 = 0;
         }
-        fn_803C552C(self->buf28, (void *)dtor_8004B298, 4, 4);
+        __destroy_arr(self->buf28, (void *)dtor_8004B298, 4, 4);
         if ((char *)self + 4 != 0) {
-            fn_80453698((char *)self + 4, 0);
+            __dt__Q44nw4r2ut6detail12LinkListImplFv((char *)self + 4, 0);
         }
         if (deleting > 0) {
             __dl__FPv(self);
@@ -99,24 +99,24 @@ void *fn_803862C0(Self803862C0 *self, int deleting)
 }
 
 
-int fn_80386BC0(void* arg0) {
+int GetTexMapAry__Q34nw4r3lyt8MaterialCFv(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
 
-int fn_80386BC8(void* arg0) {
+int GetTexMapAry__Q34nw4r3lyt8MaterialFv(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
 
-int fn_80386BD0(void* arg0) {
+int GetTexSRTAry__Q34nw4r3lyt8MaterialFv(void* arg0) {
     return *(int*)((char*)arg0 + 0x40) + (*(unsigned int*)((char*)arg0 + 0x38) >> 28) * 0x1c;
 }
 
-int fn_80386BE8(void* arg0) {
+int GetTexCoordGenAry__Q34nw4r3lyt8MaterialFv(void* arg0) {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
     return ((w >> 24) & 0xF) * 0x14 + *(int*)((char*)arg0 + 0x40) + (w >> 28) * 0x1c;
 }
 
-int fn_80386C0C(void* arg0) {
+int GetMatColAry__Q34nw4r3lyt8MaterialCFv(void* arg0) {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
     int base = *(int*)((char*)arg0 + 0x40);
     return ((w >> 24) & 0xF) * 0x14
@@ -126,7 +126,7 @@ int fn_80386C0C(void* arg0) {
 
 #pragma opt_propagation off
 #pragma scheduling off
-int fn_80386C74(void* arg0)
+int GetIndTexSRTAry__Q34nw4r3lyt8MaterialFv(void* arg0)
 {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
     unsigned int base = *(unsigned int*)((char*)arg0 + 0x40);

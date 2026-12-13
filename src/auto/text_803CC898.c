@@ -2,9 +2,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_804C7E90[];
-extern int fn_803D0ADC(char *, int);
-extern int fn_803CC7D4(void);
+extern char __files[];
+extern int fwide(char *, int);
+extern int __FileWrite(void);
 extern int __pformatter_803CBF78(int (*)(void), char *, void *, void *);
 
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
     int flag;
 } PFArgs;
 
-int fn_803CC898(int buf, const char *fmt, ...)
+int printf(int buf, const char *fmt, ...)
 {
     PFArgs a;
     va_list ap;
@@ -26,9 +26,9 @@ int fn_803CC898(int buf, const char *fmt, ...)
     a.base = (char *)&buf;
     va_start(ap, fmt);
     a.args = ap;
-    if (fn_803D0ADC(lbl_804C7E90 + 0x50, -1) >= 0) {
+    if (fwide(__files + 0x50, -1) >= 0) {
         return -1;
     }
-    return __pformatter_803CBF78(fn_803CC7D4, lbl_804C7E90 + 0x50, (void *)fmt, &a);
+    return __pformatter_803CBF78(__FileWrite, __files + 0x50, (void *)fmt, &a);
 }
 

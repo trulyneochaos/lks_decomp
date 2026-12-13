@@ -10,7 +10,7 @@ extern void fn_8018354C(char *self, float *v);
 extern void fn_80183674(char *self, float *v);
 extern void *fn_8017FA20(void);
 extern char *fn_801811EC(char *p);
-extern float lbl_80557240;
+extern float __float_nan;
 extern float fn_8020F1A8(char *obj, float *a, float *b, float f);
 int fn_801700A4(char *self, int mode)
 {
@@ -23,16 +23,16 @@ int fn_801700A4(char *self, int mode)
         return 0;
     fn_801813B0(self, v);
     fn_801813B0(self + 0x18, w);
-    fn_8018354C((char *)&lbl_80557240 - 0, v);
-    fn_80183674((char *)&lbl_80557240 - 0, w);
+    fn_8018354C((char *)&__float_nan - 0, v);
+    fn_80183674((char *)&__float_nan - 0, w);
     p = fn_8017FA20();
     p = fn_801811EC(p);
     if (mode == 7) {
         scale = fn_8016F998(self + 0x30);
-        fn_80183F00((char *)&lbl_80557240 - 0);
+        fn_80183F00((char *)&__float_nan - 0);
         fn_8020F1A8(p, v, w, scale);
     } else {
-        fn_8020F1A8(p, v, w, lbl_80557240);
+        fn_8020F1A8(p, v, w, __float_nan);
     }
     return 1;
 }

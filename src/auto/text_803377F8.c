@@ -3,12 +3,12 @@
 
 extern char lbl_804AFB2B[];
 extern char lbl_804AFB05[];
-void fn_8045BE3C(const char *file, int line, const char *fmt, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 unsigned int *fn_803377F8(unsigned int *p, unsigned int v)
 {
     *p = v;
     if ((v & 3) != 0) {
-        fn_8045BE3C(lbl_804AFB2B, 0x10e, lbl_804AFB05);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AFB2B, 0x10e, lbl_804AFB05);
     }
     return p;
 }

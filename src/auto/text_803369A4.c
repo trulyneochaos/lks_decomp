@@ -1,4 +1,4 @@
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8049B9A0[];
 extern char lbl_8049B980[];
 extern char lbl_8049B970[];

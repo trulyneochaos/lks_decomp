@@ -9,7 +9,7 @@ typedef struct {
     unsigned int rest:20;
 } S0ADC;
 
-int fn_803D0A48(unsigned short *s)
+int wcslen(unsigned short *s)
 {
     unsigned short *p = s - 1;
     int n = -1;
@@ -20,7 +20,7 @@ int fn_803D0A48(unsigned short *s)
     return n;
 }
 
-void fn_803D0A64(unsigned short *dst, unsigned short *src, int n)
+void wcsncpy(unsigned short *dst, unsigned short *src, int n)
 {
     src--;
     dst--;
@@ -38,7 +38,7 @@ void fn_803D0A64(unsigned short *dst, unsigned short *src, int n)
 }
 
 #pragma optimize_for_size on
-int fn_803D0AA8(unsigned short *a, unsigned short *b)
+int wcscmp(unsigned short *a, unsigned short *b)
 {
     unsigned int y, x;
     a--;
@@ -49,27 +49,5 @@ int fn_803D0AA8(unsigned short *a, unsigned short *b)
     return x - y;
 }
 #pragma optimize_for_size reset
-int fn_803D0ADC(S0ADC *p, int v)
-{
-    int c;
-    if (p == 0) return 0;
-    if (p->a == 0) return 0;
-    c = p->b;
-    switch (c) {
-    case 0:
-        if (v > 0) {
-            p->b = 2;
-        } else if (v < 0) {
-            p->b = 1;
-        }
-        break;
-    case 1:
-        v = -1;
-        break;
-    case 2:
-        v = 1;
-        break;
-    }
-    return v;
-}
+int fwide(S0ADC *p, int v);
 

@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_80382658(int);
-int fn_8045BE3C(const char *, int, const char *);
+int Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *);
 void OSReport(const char *, ...);
 extern const char lbl_80493080[];
 extern unsigned char lbl_80557CDC;
@@ -20,7 +20,7 @@ int fn_80388A80(int self, int arg2, int arg3)
             node = *(int *)(self + 0x14);
             while (node != head) {
                 if (node == 0)
-                    fn_8045BE3C(lbl_804B16F4, 0x23d, lbl_804B16D0);
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804B16F4, 0x23d, lbl_804B16D0);
                 if (((int (*)(int, int, int))(*(int *)(node - 4) + 0x3c))(node - 4, arg2, arg3) != 0)
                     return arg3;
                 node = *(int *)node;

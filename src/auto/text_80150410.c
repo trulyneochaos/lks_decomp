@@ -17,7 +17,7 @@ typedef struct Self80150410 {
 
 #pragma pack(2)
 
-extern float fn_803A7874(float *a, float *b);
+extern float PSVECSquareDistance(float *a, float *b);
 extern void fn_8004BDB4(float *dst, const float *src);
 void fn_80150410(Self80150410 *self)
 {
@@ -32,7 +32,7 @@ void fn_80150410(Self80150410 *self)
         idx = self->idx;
         v = self->vecs[idx];
         ((void (*)(Obj80150410 *, float *))obj->vtable[12])(obj, buf);
-        if (fn_803A7874(v, buf) >= self->limit) {
+        if (PSVECSquareDistance(v, buf) >= self->limit) {
             idx = self->idx + 1;
             self->idx = idx;
             if (idx >= 0x20)

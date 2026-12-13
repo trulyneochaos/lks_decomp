@@ -3,8 +3,8 @@
 
 void fn_800ED6D0(void);
 void fn_800ED79C(void);
-void fn_803C5434(void*, void*, void*, int, int);
+void __construct_array(void*, void*, void*, int, int);
 void* fn_800ED688(void* p) {
-    fn_803C5434(p, fn_800ED6D0, fn_800ED79C, 0x24, 8);
+    __construct_array(p, fn_800ED6D0, fn_800ED79C, 0x24, 8);
     return p;
 }

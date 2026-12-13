@@ -3,7 +3,7 @@
 
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
-extern void fn_80399808(void *);
+extern void OSCancelAlarm(void *);
 #pragma global_optimizer off
 void fn_80283194(char *self, void (*callback)(void *, int))
 {
@@ -15,9 +15,9 @@ void fn_80283194(char *self, void (*callback)(void *, int))
     zero = 0;
     self[1] = zero;
     self[2] = zero;
-    fn_80399808(self + 0x40);
+    OSCancelAlarm(self + 0x40);
     self[6] = zero;
-    fn_80399808(self + 0x70);
+    OSCancelAlarm(self + 0x70);
     self[7] = zero;
     previous = *(void (**)(void *, int))(self + 0x38);
     if (previous) {

@@ -5,7 +5,7 @@ typedef struct S800FBC90 { int kind; int obj; unsigned count; unsigned *ids; cha
 extern void *fn_80336F78(int *);
 extern void fn_80318598(int *, int);
 extern char fn_80318344(int *);
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80497270[], lbl_80497250[], lbl_8049723F[], lbl_80497225[];
 extern char lbl_80554F24, lbl_805557A8;
 void fn_800FBC90(S800FBC90 *self, unsigned id)
@@ -25,9 +25,9 @@ void fn_800FBC90(S800FBC90 *self, unsigned id)
         for (i = 0; i < (int)self->count; i++) {
             if (id == self->ids[i]) {
                 char v;
-                if (o == 0) fn_8045BE3C(lbl_80497270, 0xa5, lbl_80497250);
+                if (o == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80497270, 0xa5, lbl_80497250);
                 if (o != 0) {
-                    if (o == 0) fn_8045BE3C(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_805557A8);
+                    if (o == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_805557A8);
                     v = (*(unsigned *)(o + 0x14) >> 8) & 1;
                 } else v = 0;
                 self->out[i] = v;

@@ -55,15 +55,5 @@ void fn_8029ECE4(void* p) {
     fn_8029D008((char*)p - 0xdc);
 }
 
-int fn_8029ECEC(char *p, short x) {
-    int i = ((int)*(unsigned short *)(p + 0x22) >> 4) * 4;
-    int r = ((int)*(short *)(p + 0x24) * (int)*(short *)(p + i) +
-             (int)*(short *)(p + 0x26) * (int)*(short *)(p + i + 2) +
-             (((short)(x << 12)) >> 1) * (short)(1 << (*(unsigned short *)(p + 0x22) & 0xf)) >> 10) + 1 >> 1;
-    if (r > 0x7fff) r = 0x7fff;
-    else if (r < -0x8000) r = -0x8000;
-    *(short *)(p + 0x26) = *(short *)(p + 0x24);
-    *(short *)(p + 0x24) = r;
-    return r;
-}
+int DecodeDspAdpcm__Q34nw4r3snd6detailFP10_AXPBADPCMUc(char *p, short x);
 

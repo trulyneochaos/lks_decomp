@@ -5,7 +5,7 @@
 #pragma optimize_for_size on
 extern void fn_8014B164();
 extern void fn_8014B248(void *, int);
-extern void fn_803C0028();
+extern void GXDrawDone();
 extern void fn_800586E8(int);
 extern void fn_80058748(int);
 extern void fn_80052174(int);
@@ -26,7 +26,7 @@ void fn_8014AA0C(char *self)
     unsigned i;
     fn_8014B164();
     fn_8014B248(self, 4);
-    fn_803C0028();
+    GXDrawDone();
     fn_800586E8(lbl_80557568);
     fn_80058748(lbl_80557568);
     fn_80052174(lbl_80557568);

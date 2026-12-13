@@ -22,7 +22,7 @@ public:
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
-extern "C" void fn_8031F274(int a, int b, int c);
+extern "C" void SetMtx__Q34nw4r3g3d6ScnObjFQ44nw4r3g3d6ScnObj13ScnObjMtxTypePCQ34nw4r4math5MTX34(int a, int b, int c);
 #pragma cplusplus on
 extern "C" void fn_802465D8(int a, CSub *b)
 {
@@ -31,5 +31,5 @@ extern "C" void fn_802465D8(int a, CSub *b)
 
 extern "C" void fn_802465F8(int a, int b)
 {
-    fn_8031F274(*(int *)(a + 0xc), 0, b);
+    SetMtx__Q34nw4r3g3d6ScnObjFQ44nw4r3g3d6ScnObj13ScnObjMtxTypePCQ34nw4r4math5MTX34(*(int *)(a + 0xc), 0, b);
 }

@@ -7,7 +7,7 @@ typedef struct {
 } S8030F274;
 extern const float lbl_8055E400;
 
-void fn_8030F274(S8030F274 *self, float x, float y, float z)
+void SetScale__Q34nw4r3g3d13WorldMtxManipFfff(S8030F274 *self, float x, float y, float z)
 {
     self->v[0] = x;
     self->v[1] = y;

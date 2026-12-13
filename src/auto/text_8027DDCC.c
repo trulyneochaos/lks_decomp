@@ -1,9 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_805585A0;
+extern int typeInfo__Q34nw4r2ut19DvdLockedFileStream;
 void* fn_8027DDCC(void) {
-    return &lbl_805585A0;
+    return &typeInfo__Q34nw4r2ut19DvdLockedFileStream;
 }
 
 int fn_8027DDD4(char *p)

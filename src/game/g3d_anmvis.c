@@ -18,10 +18,10 @@
 
 // --- auto/text_8030A718.c
 #pragma push
-extern char lbl_8048ABF8[];
+extern char TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes[];
 void *fn_8030A718(void)
 {
-    return lbl_8048ABF8;
+    return TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes;
 }
 #pragma pop
 
@@ -32,10 +32,10 @@ void *fn_8030A718(void)
 
 // --- auto/text_8030A754.c
 #pragma push
-extern char lbl_8048ABE8[];
+extern char TYPE_NAME__Q34nw4r3g3d9AnmObjVis[];
 void *fn_8030A754(void)
 {
-    return lbl_8048ABE8;
+    return TYPE_NAME__Q34nw4r3g3d9AnmObjVis;
 }
 #pragma pop
 
@@ -51,11 +51,11 @@ void *fn_8030A754(void)
 
 // --- auto/text_8030AA78.c
 #pragma push
-void* dtor_803162D8(void* p, int flag);
+void* __dt__Q34nw4r3g3d6G3dObjFv(void* p, int flag);
 void* dtor_8030AA78(void* p) {
     if (p != 0) {
         if (p != 0) {
-            dtor_803162D8(p, 0);
+            __dt__Q34nw4r3g3d6G3dObjFv(p, 0);
         }
     }
     return p;

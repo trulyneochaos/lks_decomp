@@ -2,7 +2,7 @@ typedef struct Blob6 { unsigned int w[6]; } Blob6;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-float fn_8031F34C(void* self)
+float GetValueForSortOpa__Q34nw4r3g3d6ScnObjCFv(void* self)
 {
     return -*(float*)((unsigned char*)self + 0x98);
 }
@@ -22,12 +22,12 @@ public:
 };
 #pragma cplusplus reset
 
-float fn_8031F358(void* self)
+float GetValueForSortXlu__Q34nw4r3g3d6ScnObjCFv(void* self)
 {
     return *(float*)((unsigned char*)self + 0x98);
 }
 
-void fn_8031F360(void* self, int v)
+void SetPriorityDrawXlu__Q34nw4r3g3d6ScnObjFi(void* self, int v)
 {
     if (v < 0)
         v = 0;
@@ -40,7 +40,7 @@ void fn_8031F404(void)
 {
 }
 
-int fn_8031F408(char *p, int i, unsigned int *out) {
+int GetBoundingVolume__Q34nw4r3g3d6ScnObjCFQ44nw4r3g3d6ScnObj24ScnObjBoundingVolumeTypePQ34nw4r4math4AABB(char *p, int i, unsigned int *out) {
     if (out != 0) {
         if (i < 2) {
             const unsigned int *s = (const unsigned int *)(p + i * 0x18 + 0x9c);

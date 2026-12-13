@@ -3,13 +3,13 @@
 
 extern char lbl_804A9A84[];
 extern char lbl_804A9A54[];
-extern void fn_8045BE3C(char *, int, char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern void fn_80289EFC(int, int);
 
 void fn_80289D8C(char *self, int b)
 {
     if (*(int *)(self + 0x10) == 0) {
-        fn_8045BE3C(lbl_804A9A84, 0xb9, lbl_804A9A54);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A9A84, 0xb9, lbl_804A9A54);
     }
     fn_80289EFC(*(int *)(self + 0x10), b);
 }

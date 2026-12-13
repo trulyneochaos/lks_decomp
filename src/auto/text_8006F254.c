@@ -5,7 +5,7 @@ typedef struct {
 } RGBA8;
 
 
-extern void fn_803C011C(int);
+extern void GXPokeAlphaRead(int);
 #pragma optimize_for_size on
 void fn_8006F254(unsigned char *self)
 {
@@ -13,7 +13,7 @@ void fn_8006F254(unsigned char *self)
     RGBA8 color;
     unsigned int packed;
     self[0] = 1;
-    fn_803C011C(2);
+    GXPokeAlphaRead(2);
     color.r = 0;
     {
     unsigned int depthMask = (1u << 24) - 1;

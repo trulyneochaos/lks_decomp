@@ -6,9 +6,9 @@ int fn_801CE230(void)
     return 0x1;
 }
 
-extern void fn_804533FC(void *obj, int value);
+extern void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *obj, int value);
 void fn_801CE238(void *unused, void *obj)
 {
-    fn_804533FC(obj, 0);
+    List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(obj, 0);
 }
 

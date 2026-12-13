@@ -11,7 +11,7 @@ extern void fn_801917EC();
 extern void fn_801917F4();
 extern void fn_8006F764();
 extern void fn_8019EC18();
-extern void fn_803C3CBC();
+extern void GXSetZMode();
 extern int fn_8019B69C();
 extern void fn_8029F910();
 extern char lbl_80487B15[];
@@ -47,7 +47,7 @@ void fn_802F0C10(int param_1)
         fn_801917F4();
         fn_8006F764(lbl_804D6FC8, 0);
         fn_8019EC18(iVar2);
-        fn_803C3CBC(0, 7, 0);
+        GXSetZMode(0, 7, 0);
         iVar3 = fn_8019BAA0();
         iVar3 = fn_8019B69C(iVar3, 0x1fd);
         fn_8029F910(param_1, iVar3);

@@ -11,8 +11,8 @@ int dtor_80063650(char *param_1, int param_2)
             dtor_80063748((void *)(param_1 + 0x9d0), -1);
         }
         dtor_80063748((void *)(param_1 + 0x988), -1);
-        fn_803C552C((void *)(param_1 + 0x364), dtor_80063788, 0xc4, 8);
-        fn_803C552C((void *)(param_1 + 0xcc), dtor_8005EAF8, 0x140, 2);
+        __destroy_arr((void *)(param_1 + 0x364), dtor_80063788, 0xc4, 8);
+        __destroy_arr((void *)(param_1 + 0xcc), dtor_8005EAF8, 0x140, 2);
         if (param_1 + 0x68 != 0) {
             dtor_8018B89C((void *)(param_1 + 0x94), -1);
             dtor_800728BC((void *)(param_1 + 0x6c), -1);

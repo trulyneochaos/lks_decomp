@@ -9,8 +9,8 @@
 // --- auto/text_803899B0.c
 #pragma push
 extern void fn_803DF160(void *a, void *b);
-extern void fn_803826E4(void *p);
-extern void fn_803C552C(void *p, void *dtor, int a, int b);
+extern void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void *p);
+extern void __destroy_arr(void *p, void *dtor, int a, int b);
 extern void dtor_80388700(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern int lbl_804B1970[];
@@ -36,8 +36,8 @@ extern "C" void *fn_803899B0(void *self, int flag)
                 *(int **)((char *)self + 0x28) = 0;
             }
         }
-        fn_803826E4((char *)self + 0xe8);
-        fn_803C552C((char *)self + 0xd8, dtor_8004B298, 4, 4);
+        Free__Q44nw4r3lyt6detail11TexCoordAryFv((char *)self + 0xe8);
+        __destroy_arr((char *)self + 0xd8, dtor_8004B298, 4, 4);
         dtor_80388700(self, 0);
         if (flag > 0) {
             __dl__FPv(self);
@@ -61,13 +61,13 @@ void fn_80389CC4(char *p) { fn_80382974(p + 0xe8); }
 // --- auto/text_80389CCC.c
 #pragma push
 extern char lbl_8049323C[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_80389CCC(unsigned char *out, unsigned char *self, unsigned int index)
 {
     unsigned char a, b, c, d;
     volatile unsigned char *entry;
     if (index >= 4) {
-        fn_8045BE3C(lbl_8049323C, 0xd8, lbl_8049323C + 0xe2);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049323C, 0xd8, lbl_8049323C + 0xe2);
     }
     entry = self + index * 4;
     a = entry[0xd8];
@@ -84,12 +84,12 @@ void fn_80389CCC(unsigned char *out, unsigned char *self, unsigned int index)
 // --- auto/text_80389D54.c
 #pragma push
 extern char lbl_8049323C[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_80389D54(char *self, unsigned int idx, unsigned char *src) {
     char *d;
     unsigned char a, b, c, e;
     if (idx >= 4) {
-        fn_8045BE3C(lbl_8049323C, 0xe3, lbl_8049323C + 0xe2);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049323C, 0xe3, lbl_8049323C + 0xe2);
     }
     d = self + idx * 4;
     a = src[0];

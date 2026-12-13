@@ -29,13 +29,13 @@ typedef struct {
 } Unk80315020;
 
 extern char lbl_8048B9D0[];
-void fn_8045BE3C(char *file, int line, const char *msg, ...);
+void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
 
 void fn_80315020(Unk80315020 **self)
 {
     Unk80315020 *p;
     if (*self == 0) {
-        fn_8045BE3C(lbl_8048B9D0, 0x20, lbl_8048B9D0 + 0xc);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x20, lbl_8048B9D0 + 0xc);
     }
     p = *self;
     if (p != 0) {
@@ -68,17 +68,17 @@ void fn_80315020(Unk80315020 **self)
 // --- auto/text_803150D8.c
 #pragma push
 extern char lbl_8048B9D0[];
-extern void fn_8045BE3C(char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
 typedef double Vec[6];
 double *fn_803150D8(double **param_1, double *param_2)
 {
     double *src;
 
     if (((unsigned)param_2 & 3) != 0) {
-        fn_8045BE3C(lbl_8048B9D0, 0x3d, lbl_8048B9D0 + 0x2c);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x3d, lbl_8048B9D0 + 0x2c);
     }
     if (*param_1 == 0) {
-        fn_8045BE3C(lbl_8048B9D0, 0x3e, lbl_8048B9D0 + 0xc);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x3e, lbl_8048B9D0 + 0xc);
     }
     if (param_2 != 0) {
         src = *param_1;
@@ -99,19 +99,19 @@ double *fn_803150D8(double **param_1, double *param_2)
 // --- auto/text_803151A0.c
 #pragma push
 extern char lbl_8048B9D0[];
-extern void fn_8045BE3C(char *file, int line, const char *msg, ...);
-extern void fn_803C3990(void *, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
+extern void GXInitFogAdjTable(void *, int, int);
 void fn_803151A0(int *self, int a, unsigned short b, int c)
 {
     int *obj;
 
     if (*self == 0) {
-        fn_8045BE3C(lbl_8048B9D0, 0x81, lbl_8048B9D0 + 0xc);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x81, lbl_8048B9D0 + 0xc);
     }
     obj = (int *)*self;
     if (obj != 0) {
         *(unsigned short *)((char *)obj + 0x1a) = b;
-        fn_803C3990((char *)obj + 0x1c, a, c);
+        GXInitFogAdjTable((char *)obj + 0x1c, a, c);
     }
 }
 #pragma pop
@@ -119,9 +119,9 @@ void fn_803151A0(int *self, int a, unsigned short b, int c)
 // --- auto/text_80315230.c
 #pragma push
 extern char lbl_8048B9D0[];
-extern void fn_8045BE3C(char *file, int line, const char *msg, ...);
-extern void fn_803C3AF0(unsigned char a, unsigned short b, void *c);
-extern void fn_803C3764(int a, float f1, float f2, float f3, float f4, void *p);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
+extern void GXSetFogRangeAdj(unsigned char a, unsigned short b, void *c);
+extern void GXSetFog(int a, float f1, float f2, float f3, float f4, void *p);
 #pragma optimize_for_size on
 void fn_80315230(int **param_1)
 {
@@ -129,19 +129,19 @@ void fn_80315230(int **param_1)
     int *p;
 
     if (param_1[0] == 0) {
-        fn_8045BE3C(lbl_8048B9D0, 0x8f, lbl_8048B9D0 + 0xc);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x8f, lbl_8048B9D0 + 0xc);
     }
     p = *param_1;
     if (p != 0) {
         if (p[0] != 0) {
-            fn_803C3AF0(*((unsigned char *)p + 0x18), *((unsigned short *)((char *)p + 0x1a)),
+            GXSetFogRangeAdj(*((unsigned char *)p + 0x18), *((unsigned short *)((char *)p + 0x1a)),
                         (char *)p + 0x1c);
         }
         local[0] = *((unsigned char *)p + 0x14);
         local[1] = *((unsigned char *)p + 0x15);
         local[2] = *((unsigned char *)p + 0x16);
         local[3] = *((unsigned char *)p + 0x17);
-        fn_803C3764(p[0], *((float *)((char *)p + 4)), *((float *)((char *)p + 8)),
+        GXSetFog(p[0], *((float *)((char *)p + 4)), *((float *)((char *)p + 8)),
                     *((float *)((char *)p + 0xc)), *((float *)((char *)p + 0x10)), local);
     }
 }

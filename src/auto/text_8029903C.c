@@ -3,7 +3,7 @@
 
 extern int fn_802748A0(int);
 typedef void (*cb_t)(void *, int, int);
-void fn_8029903C(unsigned char *self)
+void StopFinished__Q44nw4r3snd6detail5VoiceFv(unsigned char *self)
 {
     int ok;
 

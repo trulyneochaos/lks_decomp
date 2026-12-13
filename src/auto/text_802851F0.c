@@ -3,7 +3,7 @@
 
 extern char lbl_8047C130[];
 extern short lbl_804DFD28[16];
-void fn_8045BE3C(char *file, int line, char *msg, ...);
+void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg, ...);
 void *fn_802851F0(char *self, int index)
 {
   int ok = 0;
@@ -13,7 +13,7 @@ void *fn_802851F0(char *self, int index)
   }
   if (ok == 0)
   {
-    fn_8045BE3C(lbl_8047C130, 0x2fb, lbl_8047C130 + 0x18f, index, 0, 0x20);
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x2fb, lbl_8047C130 + 0x18f, index, 0, 0x20);
   }
   if (index < 0x10)
   {

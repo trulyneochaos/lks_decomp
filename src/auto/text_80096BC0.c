@@ -3,7 +3,7 @@
 
 extern float lbl_80558FDC;
 extern float lbl_80558FCC;
-extern const float lbl_80557240[];
+extern const float __float_nan[];
 extern float fn_8007235C(float);
 void fn_80096BC0(int a, int b, float dt, float *p)
 {
@@ -15,7 +15,7 @@ void fn_80096BC0(int a, int b, float dt, float *p)
     } else {
         v = fn_8007235C(f + v);
         *p = v;
-        if (v == lbl_80557240[0]) {
+        if (v == __float_nan[0]) {
             *p = lbl_80558FCC;
         }
     }

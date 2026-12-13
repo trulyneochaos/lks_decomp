@@ -17,7 +17,7 @@ typedef struct Unk_8028C5E8 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *dtor_8028C5E8(Unk_8028C5E8 *p, int flag) {
+extern "C" void *__dt__Q44nw4r3snd6detail16FileStreamHandleFv(Unk_8028C5E8 *p, int flag) {
     if (p) {
         if (p->unk_0x0) {
             p->unk_0x0->f2();

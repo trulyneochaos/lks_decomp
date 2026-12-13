@@ -37,7 +37,7 @@ bytecopy:
     return dst;
 }
 
-void fn_803CE4F0(char *dst, const char *src, unsigned long n) {
+void strncpy(char *dst, const char *src, unsigned long n) {
     unsigned char *d = (unsigned char *)dst - 1;
     const unsigned char *s = (const unsigned char *)src - 1;
 
@@ -50,7 +50,7 @@ void fn_803CE4F0(char *dst, const char *src, unsigned long n) {
     }
 }
 
-char *fn_803CE534(char *dst, const char *src)
+char *strcat(char *dst, const char *src)
 {
     const unsigned char *s = (const unsigned char *)src - 1;
     unsigned char *d = (unsigned char *)dst - 1;
@@ -60,7 +60,7 @@ char *fn_803CE534(char *dst, const char *src)
     while ((*++d = *++s) != 0) { }
 }
 
-void fn_803CE560(char *dst, const char *src, unsigned long n) {
+void strncat(char *dst, const char *src, unsigned long n) {
     unsigned char *d = (unsigned char *)dst - 1;
     const unsigned char *s = (const unsigned char *)src - 1;
 
@@ -77,7 +77,7 @@ void fn_803CE560(char *dst, const char *src, unsigned long n) {
     *++d = 0;
 }
 
-int fn_803CE6C8(const char *a, const char *b, unsigned long n)
+int strncmp(const char *a, const char *b, unsigned long n)
 {
     const unsigned char *p1 = (const unsigned char *)a - 1;
     const unsigned char *p2 = (const unsigned char *)b - 1;
@@ -104,7 +104,7 @@ char *strchr(const char *s, int c) {
     return (char *)p;
 }
 
-char *fn_803CE738(const char *s, int ch)
+char *strrchr(const char *s, int ch)
 {
     const unsigned char *p = (const unsigned char *)s - 1;
     unsigned long c = (unsigned char)ch;

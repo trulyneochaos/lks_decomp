@@ -16,7 +16,7 @@ struct Owner {
     Handler *handler;
 };
 
-extern "C" void fn_80289864(Owner *o, int a, int b, int c, int d) {
+extern "C" void detail_UpdateAmbientParam__Q34nw4r3snd14Sound3DManagerFPCvUliPQ34nw4r3snd17SoundAmbientParam(Owner *o, int a, int b, int c, int d) {
     Handler *h = o->handler;
     if (h != 0) {
         h->v1(o, a, b, c, d);
@@ -24,7 +24,7 @@ extern "C" void fn_80289864(Owner *o, int a, int b, int c, int d) {
     }
 }
 
-extern "C" int fn_802898AC(Owner *o, int a, int b) {
+extern "C" int detail_GetAmbientPriority__Q34nw4r3snd14Sound3DManagerFPCvUl(Owner *o, int a, int b) {
     int r = 0;
     Handler *h = o->handler;
     if (h != 0) {
@@ -33,7 +33,7 @@ extern "C" int fn_802898AC(Owner *o, int a, int b) {
     return r;
 }
 
-extern "C" int fn_802898E8(Owner *o, int a, int b) {
+extern "C" int detail_GetRequiredVoiceOutCount__Q34nw4r3snd14Sound3DManagerFPCvUl(Owner *o, int a, int b) {
     int r = 1;
     Handler *h = o->handler;
     if (h != 0) {

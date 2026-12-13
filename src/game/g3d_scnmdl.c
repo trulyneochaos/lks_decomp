@@ -18,8 +18,8 @@
 
 // --- auto/text_8031A2D4.c
 #pragma push
-int fn_8031D668(int self, int msg, int value, int base);
-int fn_8031D6B0(int self, int msg, unsigned int *out, int base);
+int SetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleFUlUl(int self, int msg, int value, int base);
+int GetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleCFUlPUl(int self, int msg, unsigned int *out, int base);
 #pragma global_optimizer off
 #pragma optimize_for_size on
 int fn_8031A2D4(int self, int msg, int value)
@@ -33,7 +33,7 @@ int fn_8031A2D4(int self, int msg, int value)
         else
             *(unsigned int *)(self + 0x140) |= 2;
     } else {
-        return fn_8031D668(self, msg, value, base);
+        return SetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleFUlUl(self, msg, value, base);
     }
     return 1;
 }
@@ -49,7 +49,7 @@ int fn_8031A31C(int self, int msg, unsigned int *out)
     if (msg == base + 1) {
         *out = !(*(unsigned int *)(self + 0x140) & 2);
     } else {
-        return fn_8031D6B0(self, msg, out, base);
+        return GetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleCFUlPUl(self, msg, out, base);
     }
     return 1;
 }
@@ -110,7 +110,7 @@ unsigned int fn_8031B424(void* arg0, int arg1) {
 #pragma push
 extern char lbl_804AED60[];
 extern char lbl_8048BF6C[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8031EB14(void *, int);
 #pragma optimize_for_size on
 int *fn_8031B43C(int *self)
@@ -118,7 +118,7 @@ int *fn_8031B43C(int *self)
     if (self != 0) {
         *self = (int)lbl_804AED60;
         if (self[1] != 0) {
-            fn_8045BE3C(lbl_8048BF6C, 0x680, lbl_8048BF6C + 0x232);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048BF6C, 0x680, lbl_8048BF6C + 0x232);
         }
         if (self[0x4f] != 0) {
             (*(void (**)(int *))(*self + 0x38))(self);

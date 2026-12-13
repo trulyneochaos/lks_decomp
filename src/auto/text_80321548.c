@@ -7,12 +7,12 @@ public:
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(void *);
 };
 
-extern "C" void fn_803265D8(int);
+extern "C" void Invalidate__Q34nw4r3g3d8G3DStateFUl(int);
 extern "C" void fn_80321548(char *p) {
     if (*(unsigned int *)(p + 0xf0) & 1) {
         (*(VObj80321548 **)(p + 0xe8))->v24(p + 0xec);
     } else {
         (*(VObj80321548 **)(p + 0xe8))->v24(0);
     }
-    fn_803265D8(4);
+    Invalidate__Q34nw4r3g3d8G3DStateFUl(4);
 }

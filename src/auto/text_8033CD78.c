@@ -7,7 +7,7 @@ extern void fn_8004AF20(void *);
 extern void fn_8033CDF8(void *);
 extern void fn_8033CE24(void);
 extern void fn_8033CE74(void);
-extern void fn_803C5434(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern char lbl_804AFE4C[];
 
 void *fn_8033CD78(char *self) {
@@ -20,6 +20,6 @@ void *fn_8033CD78(char *self) {
         fn_8033CDF8(p);
         p += 0x20;
     } while (p < self + 0xd30);
-    fn_803C5434(self + 0xd30, (void *)fn_8033CE24, (void *)fn_8033CE74, 0x50, 3);
+    __construct_array(self + 0xd30, (void *)fn_8033CE24, (void *)fn_8033CE74, 0x50, 3);
     return self;
 }

@@ -22,9 +22,9 @@ typedef struct {
     unsigned int unk20;
 } Dst80287F80;
 
-void fn_80287F80(Src80287F80* self, Dst80287F80* dst);
+void at_0x0c__Q34nw4r3snd12Sound3DActorFPvPQ44nw4r3snd6detail10BasicSound(Src80287F80* self, Dst80287F80* dst);
 
-void fn_80287F80(Src80287F80* self, Dst80287F80* dst)
+void at_0x0c__Q34nw4r3snd12Sound3DActorFPvPQ44nw4r3snd6detail10BasicSound(Src80287F80* self, Dst80287F80* dst)
 {
     dst->unk0 = self->unk64;
     dst->unk4 = self->unk68;
@@ -38,7 +38,7 @@ void fn_80287F80(Src80287F80* self, Dst80287F80* dst)
 #pragma dont_inline on
 void fn_80287FBC(Src80287F80* self, Dst80287F80* dst)
 {
-    fn_80287F80((Src80287F80*)((unsigned char*)self - 0x54), dst);
+    at_0x0c__Q34nw4r3snd12Sound3DActorFPvPQ44nw4r3snd6detail10BasicSound((Src80287F80*)((unsigned char*)self - 0x54), dst);
 }
 
 void fn_80287C68(Src80287F80* self, Dst80287F80* dst);

@@ -4,7 +4,7 @@
 // --- auto/text_8027CE3C.c
 #pragma push
 extern char lbl_8047A440[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int fn_8027CE3C(int x)
 {
   unsigned long long new_var;
@@ -21,7 +21,7 @@ int fn_8027CE3C(int x)
       return new_var;
 
     default:
-      fn_8045BE3C(lbl_8047A440, 0x5b, lbl_8047A440 + 0xe);
+      Panic__Q24nw4r2dbFPCciPCce(lbl_8047A440, 0x5b, lbl_8047A440 + 0xe);
       return 1;
 
   }
@@ -32,7 +32,7 @@ int fn_8027CE3C(int x)
 // --- auto/text_8027CEB0.c
 #pragma push
 extern char lbl_8047A440[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void *fn_8027CEB0(int id)
 {
     switch (id) {
@@ -43,7 +43,7 @@ void *fn_8027CEB0(int id)
     case 2:
         return lbl_8047A440 + 0x33;
     }
-    fn_8045BE3C(lbl_8047A440, 0x6b, lbl_8047A440 + 0xe);
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8047A440, 0x6b, lbl_8047A440 + 0xe);
     return lbl_8047A440 + 0x38;
 }
 #pragma global_optimizer reset

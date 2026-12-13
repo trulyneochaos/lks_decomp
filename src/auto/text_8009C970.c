@@ -11,11 +11,11 @@ void fn_8009C970(char *self)
     if (handle != 0) {
         if (fn_8009BDE8(self, 0x1000) == 0) {
             fn_80059278(handle, 0xf);
-            fn_803265D8(0x7ff);
+            Invalidate__Q34nw4r3g3d8G3DStateFUl(0x7ff);
             if (fn_801571A4() != 0) {
                 int b;
                 int a;
-                a = fn_80320954(*(int *)(self + 0x1fbc), 0);
+                a = GetFog__Q34nw4r3g3d7ScnRootFi(*(int *)(self + 0x1fbc), 0);
                 b = *(const int *)&lbl_80559178;
                 fn_80157CE4(fn_801571A4(), &a, &b, 1);
             }

@@ -26,7 +26,7 @@ public:
     Child80320B38 *child;
 };
 
-extern "C" void fn_80320B38(Obj80320B38 *self)
+extern "C" void UpdateFrame__Q34nw4r3g3d7ScnRootFv(Obj80320B38 *self)
 {
     if (self->child)
         self->child->c2C();

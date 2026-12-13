@@ -4,12 +4,12 @@
 // --- auto/text_80289E6C.c
 #pragma push
 extern char lbl_8047CED8[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 void fn_80289E6C(int *p, int v)
 {
     if (v == 0) {
-        fn_8045BE3C(lbl_8047CED8, 0x46, lbl_8047CED8 + 0x15);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x46, lbl_8047CED8 + 0x15);
     }
     p[1] = v;
 }
@@ -137,8 +137,8 @@ void fn_80289F74(void* self) {
 // --- auto/text_8028A43C.c
 #pragma push
 extern unsigned int strlen(const char *);
-extern void fn_8045BE3C(const char *, int, const char *, ...);
-extern void fn_803CE4F0(void *, const char *, unsigned int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void strncpy(void *, const char *, unsigned int);
 extern char lbl_8047CED8[];
 void fn_8028A43C(int self, char *name)
 {
@@ -152,9 +152,9 @@ void fn_8028A43C(int self, char *name)
         n = len + 1;
     }
     if (n >= 0x100) {
-        fn_8045BE3C(lbl_8047CED8, 0x173, lbl_8047CED8 + 0x5b);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x173, lbl_8047CED8 + 0x5b);
     }
     *(char *)(self + 8 + n) = 0;
-    fn_803CE4F0((char *)(self + 8), name, len);
+    strncpy((char *)(self + 8), name, len);
 }
 #pragma pop

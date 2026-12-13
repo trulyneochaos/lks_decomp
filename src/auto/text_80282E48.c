@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 
-extern "C" char *fn_80291F08(void);
-extern "C" void fn_803A02D0(void *);
-extern "C" void fn_803A03AC(void *);
+extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern "C" void OSLockMutex(void *);
+extern "C" void OSUnlockMutex(void *);
 
 namespace {
 class ResourceLockBase {
@@ -19,8 +19,8 @@ public:
     ResourceLock();
     ~ResourceLock();
 };
-inline ResourceLock::ResourceLock() { fn_803A02D0(fn_80291F08() + 0x354); }
-inline ResourceLock::~ResourceLock() { fn_803A03AC(fn_80291F08() + 0x354); }
+inline ResourceLock::ResourceLock() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+inline ResourceLock::~ResourceLock() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 }
 
 extern "C" void *fn_8027CF48(void);

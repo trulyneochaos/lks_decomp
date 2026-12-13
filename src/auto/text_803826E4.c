@@ -3,7 +3,7 @@
 
 extern void *lbl_80557CD0;
 extern void fn_803DF160(void *, void *);
-void fn_803826E4(unsigned char *self) {
+void Free__Q44nw4r3lyt6detail11TexCoordAryFv(unsigned char *self) {
     void *data = *(void **)(self + 4);
 
     if (data != 0) {

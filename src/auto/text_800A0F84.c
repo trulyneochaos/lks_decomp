@@ -11,4 +11,4 @@ typedef struct Obj800A0F84 {
 } Obj800A0F84;
 
 void fn_80072780(Vec *out, Vec *in);
-void fn_803A75E4(Vec *dst, Vec *src);
+void PSVECNormalize(Vec *dst, Vec *src);

@@ -9,7 +9,7 @@
 // --- auto/text_8027E0E4.c
 #pragma push
 #pragma global_optimizer off
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047AB00[];
 extern float lbl_8047A900[];
 void fn_8027E0E4(char *self, int index)
@@ -20,7 +20,7 @@ void fn_8027E0E4(char *self, int index)
         ok = 1;
     }
     if (!ok) {
-        fn_8045BE3C(lbl_8047AB00, 0x107, lbl_8047AB00 + 0x51, index, 0, 0x7f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047AB00, 0x107, lbl_8047AB00 + 0x51, index, 0, 0x7f);
     }
     *(float *)(self + 0x10) = lbl_8047A900[index];
 }
@@ -29,7 +29,7 @@ void fn_8027E0E4(char *self, int index)
 // --- auto/text_8027E170.c
 #pragma push
 extern char lbl_8047AB00[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma global_optimizer off
 void fn_8027E170(int self, int index) {
     int ok = 0;
@@ -37,7 +37,7 @@ void fn_8027E170(int self, int index) {
         ok = 1;
     }
     if (!ok) {
-        fn_8045BE3C(lbl_8047AB00, 0x116, lbl_8047AB00 + 0x8f, index, 0, 0x7f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047AB00, 0x116, lbl_8047AB00 + 0x8f, index, 0, 0x7f);
     }
     *(short *)(self + 0x16) = ((index + 1) * (index + 1)) / 4;
 }
@@ -53,7 +53,7 @@ void fn_8027E170(int self, int index) {
 #pragma global_optimizer off
 
 extern char lbl_8047AB00[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027E34C(unsigned char *self, int x)
 {
     int ok = 0;
@@ -62,7 +62,7 @@ void fn_8027E34C(unsigned char *self, int x)
         ok = 1;
     }
     if (ok == 0) {
-        fn_8045BE3C(lbl_8047AB00, 0x136, lbl_8047AB00 + 0x145, x, 0, 0x7f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047AB00, 0x136, lbl_8047AB00 + 0x145, x, 0, 0x7f);
     }
     self[0x14] = x;
 }

@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float fn_803A7874(float *, float *);
+extern float PSVECSquareDistance(float *, float *);
 float fn_80152B00(char *self, float *a, float *b)
 {
     if (*(unsigned int *)(self + 0x90) <= 1) {
@@ -15,5 +15,5 @@ float fn_80152B00(char *self, float *a, float *b)
         d[1] = va[1] - vb[1];
         return d[0] * d[0] + d[1] * d[1];
     }
-    return fn_803A7874(a, b);
+    return PSVECSquareDistance(a, b);
 }

@@ -148,7 +148,7 @@ extern float lbl_80495DB0;
 extern float lbl_80495DB4;
 extern void *lbl_804D3190;
 extern char lbl_804D3220[];
-extern void fn_803C552C(void *, void *, int, int);
+extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80449E74(int *, int);
 extern void fn_8043DB50(void *);
 
@@ -187,7 +187,7 @@ public:
     virtual void f58(int, int, int);
 };
 #pragma cplusplus reset
-extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
+extern int strncmp(const void* a, const void* b, unsigned long n);
 extern void *lbl_80554200[];
 extern void fn_803DF160(void *, void *);
 extern void *fn_803DF150(void *, int);
@@ -195,16 +195,16 @@ extern float lbl_80495DA8;
 extern float lbl_80495DAC;
 extern char lbl_804D3138[];
 extern char lbl_804D3168[];
-extern int fn_803A67AC(void *);
+extern int PSMTXIdentity(void *);
 
 int fn_8043DBB0(const void* a, const void* b)
 {
-    return fn_803CE6C8(a, b, 0x10) == 0;
+    return strncmp(a, b, 0x10) == 0;
 }
 
 int fn_8043DBDC(const void* a, const void* b)
 {
-    return fn_803CE6C8(a, b, 0x14) == 0;
+    return strncmp(a, b, 0x14) == 0;
 }
 
 int fn_8043DC08(unsigned short* p)
@@ -295,26 +295,26 @@ void fn_8043DF44(volatile unsigned char *dst, volatile unsigned char *src, unsig
     dst[3] = src[3] * alpha / 255;
 }
 
-void fn_803BF2F0(void);
-void fn_803BEA60(int attr, int type);
-void fn_803BF324(int format, int attr, int count, int type, int frac);
+void GXClearVtxDesc(void);
+void GXSetVtxDesc(int attr, int type);
+void GXSetVtxAttrFmt(int format, int attr, int count, int type, int frac);
 void fn_8043DF98(int normals, int texCoords)
 {
     int i;
-    fn_803BF2F0();
-    fn_803BEA60(9, 1);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
     if (normals != 0) {
-        fn_803BEA60(11, 1);
+        GXSetVtxDesc(11, 1);
     }
     for (i = 0; i < texCoords; i++) {
-        fn_803BEA60(i + 13, 1);
+        GXSetVtxDesc(i + 13, 1);
     }
-    fn_803BF324(0, 9, 0, 4, 0);
+    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
     if (normals != 0) {
-        fn_803BF324(0, 11, 1, 5, 0);
+        GXSetVtxAttrFmt(0, 11, 1, 5, 0);
     }
     for (i = 0; i < texCoords; i++) {
-        fn_803BF324(0, i + 13, 1, 4, 0);
+        GXSetVtxAttrFmt(0, i + 13, 1, 4, 0);
     }
 }
 
@@ -333,7 +333,7 @@ char *fn_8043E9C4(char *self)
     *(float *)(self + 0x48) = two;
     *(float *)(self + 0x4c) = two;
     memset(&self[0x50], 0, 1);
-    fn_803A67AC(&self[4]);
+    PSMTXIdentity(&self[4]);
     return self;
 }
 
@@ -349,7 +349,7 @@ void *fn_8043EA40(void *self, int deleting)
 extern float lbl_80495DA8;
 extern float lbl_80495DAC;
 extern char lbl_804D3138[];
-extern int fn_803A67AC(void *);
+extern int PSMTXIdentity(void *);
 extern char lbl_804D3168[];
 void *fn_8043EB8C(void *self, int deleting)
 {
@@ -509,7 +509,7 @@ extern "C" void *fn_80440FCC(void *self, int flag)
             fn_803DF160(lbl_80554200[0], *(void **)((char *)self + 0x58));
             *(void **)((char *)self + 0x58) = 0;
         }
-        fn_803C552C((char *)self + 0x3c, (void *)fn_8043DB50, 4, 4);
+        __destroy_arr((char *)self + 0x3c, (void *)fn_8043DB50, 4, 4);
         if ((char *)self + 0x18 != 0) {
             fn_80449E74((int *)((char *)self + 0x18), 0);
         }
@@ -568,13 +568,13 @@ void fn_80441880(void *self, unsigned int count)
 void fn_80441A64(void *self, unsigned char index, void *arg)
 {
     char *p = (char *)(*(int *)((char *)self + 0x58) + index * 0x20);
-    int a = fn_803C2284(p);
-    int b = fn_803C2290(p);
+    int a = GXGetTexObjWrapS(p);
+    int b = GXGetTexObjWrapT(p);
     fn_8043E884(p, arg, 0);
-    fn_803C2190(p, a, b);
+    GXInitTexObjWrapMode(p, a, b);
 }
 
-extern int fn_803C21D4(unsigned int *object, unsigned int value);
+extern int GXInitTexObjUserData(unsigned int *object, unsigned int value);
 void fn_80441AE8(char *self, unsigned int index, unsigned int *src)
 {
     unsigned int *dst;
@@ -588,7 +588,7 @@ void fn_80441AE8(char *self, unsigned int index, unsigned int *src)
     dst[5] = src[5];
     dst[6] = src[6];
     dst[7] = src[7];
-    fn_803C21D4(dst, 0);
+    GXInitTexObjUserData(dst, 0);
 }
 
 #pragma cplusplus on

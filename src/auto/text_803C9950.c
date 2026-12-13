@@ -3,7 +3,7 @@
 
 typedef unsigned int u32;
 typedef int (*fn_803C9950_cb)(void *, u32, u32 *, u32);
-int fn_803C9950(u32 *self, u32 *out)
+int __flush_buffer(u32 *self, u32 *out)
 {
   unsigned long long n = self[9] - self[7];
   int r;

@@ -1,8 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void* fn_80453610(void *, void *);
-extern void fn_804535A4(void *, void *);
+extern void* List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
+extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 typedef struct {
     char pad[0x10];
     void *(*get)(void *);
@@ -14,13 +14,13 @@ int fn_8009A9AC(void *self, int unused, void *target)
 
     if (r == 0)
         return 0;
-    e = fn_80453610(r, 0);
+    e = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(r, 0);
     while (e != 0) {
         if (e == target) {
-            fn_804535A4(r, e);
+            List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(r, e);
             return 1;
         }
-        e = fn_80453610(r, e);
+        e = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(r, e);
     }
     return 0;
 }

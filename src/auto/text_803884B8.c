@@ -6,7 +6,7 @@
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_803884B8(Dispatch* self, int a, int b)
+extern "C" void SetAnimationEnable__Q34nw4r3lyt8MaterialFRCQ34nw4r3lyt12AnimResourceb(Dispatch* self, int a, int b)
 {
     Returned* o = self->v24(a);
     if (o != 0) {

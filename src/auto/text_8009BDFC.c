@@ -4,10 +4,10 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 extern void fn_80321174(int);
-extern void fn_80321420(int);
+extern void ZSort__Q34nw4r3g3d7ScnRootFv(int);
 extern void fn_80321480(int);
 void fn_8009BDFC(int *p, int a) {
     fn_80321174(*p);
-    if (a != 0) fn_80321420(*p);
+    if (a != 0) ZSort__Q34nw4r3g3d7ScnRootFv(*p);
     else fn_80321480(*p);
 }

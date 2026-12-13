@@ -15,7 +15,7 @@ typedef struct {
     Node *head;
 } List;
 
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern const char lbl_80492304[];
 extern const char lbl_804B126C[];
 extern const char lbl_804B1248[];

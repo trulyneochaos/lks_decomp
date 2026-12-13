@@ -3,7 +3,7 @@
 
 void __dl__FPv(void *);
 void fn_802977C4(int *p);
-int *dtor_80220CA4(int *p, int f) {
+int *__dt__Q34nw4r3snd11SoundHandleFv(int *p, int f) {
     if (p != 0) {
         fn_802977C4(p);
         if (f > 0) __dl__FPv(p);

@@ -5,12 +5,12 @@ extern char lbl_80498416[];
 extern char lbl_804983FC[];
 extern char lbl_805550CF;
 extern char lbl_805550B8;
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 char *fn_8007C114(const int *self)
 {
     char *base;
     if (self[0] == 0)
-        fn_8045BE3C(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_805550B8);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_805550B8);
     base = (char *)self[0];
     if (*(int *)(base + 0x48) != 0)
         return base + *(int *)(base + 0x48);

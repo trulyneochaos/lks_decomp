@@ -1,7 +1,7 @@
 typedef struct Vec3f { float x, y, z; } Vec3f;
 typedef struct Mtx44 { float m[4][4]; } Mtx44;
 
-extern void fn_804517A0(Mtx44 *m);
+extern void MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(Mtx44 *m);
 extern void fn_804518B8(Mtx44 *m, float a, float b, float c);
 extern void fn_804518B8p(Mtx44 *m, float *dir);
 extern void fn_803A680C(Mtx44 *a, Mtx44 *b, Mtx44 *c);
@@ -22,7 +22,7 @@ void fn_80059980(Vec3f *pos, const Vec3f *v, unsigned int flags, float s)
     if (flags & 4) {
         t.z = 0.0f;
     }
-    fn_804517A0(&rot);
+    MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(&rot);
     scale.m[1][1] = 0.0f;
     scale.m[2][2] = 0.0f;
     scale.m[3][3] = 1.0f;

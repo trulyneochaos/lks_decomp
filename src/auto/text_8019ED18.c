@@ -28,7 +28,7 @@ static inline int is_heap_ptr(void* p)
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8045BE3C(const char*, int, const char*, ...);
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" char lbl_804976A7;
 extern "C" char lbl_80497674;
 #pragma cplusplus on
@@ -60,7 +60,7 @@ extern "C" void fn_8019ED18(void* self, float value)
         if ((v & 0xffffc000) != 0xe0000000) b5 = 0;
     }
     if (!b5) {
-        fn_8045BE3C(&lbl_804976A7, 0x5d, &lbl_80497674, self);
+        Panic__Q24nw4r2dbFPCciPCce(&lbl_804976A7, 0x5d, &lbl_80497674, self);
     }
     *(float*)((char*)self + 0x54) = value;
 }

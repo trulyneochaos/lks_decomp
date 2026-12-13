@@ -10,8 +10,8 @@ extern Entry lbl_804F0B88;
 extern float lbl_8055ED58;
 extern float lbl_8055ED5C;
 extern signed char lbl_80557CC8;
-void fn_80382888(unsigned char *param_1, unsigned int param_2);
-void fn_80382888(unsigned char *param_1, unsigned int param_2)
+void SetSize__Q44nw4r3lyt6detail11TexCoordAryFUc(unsigned char *param_1, unsigned int param_2);
+void SetSize__Q44nw4r3lyt6detail11TexCoordAryFUc(unsigned char *param_1, unsigned int param_2)
 {
     unsigned char start;
     Entry *table;

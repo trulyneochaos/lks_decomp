@@ -40,14 +40,14 @@ void fn_8027DE98(unkStruct_DE54* self, float f)
 }
 
 #pragma scheduling off
-void fn_8027DED8(unkStruct_DE54* self, float f)
+void Reset__Q44nw4r3snd6detail12EnvGeneratorFf(unkStruct_DE54* self, float f)
 {
     float c = lbl_8055CF20;
     self->unk00 = 0;
     self->unk04 = c * f;
 }
 #pragma scheduling reset
-float fn_8027DEF0(unkStruct_DE54* self)
+float GetValue__Q44nw4r3snd6detail12EnvGeneratorCFv(unkStruct_DE54* self)
 {
     if (self->unk00 == 0) {
         if (lbl_8055CF24 == self->unk10) {

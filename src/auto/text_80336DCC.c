@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern unsigned int fn_80336D80(unsigned int *p, int offset);
 extern unsigned int *fn_80330518(unsigned int *dict, const char *name);
 extern unsigned int *fn_8007C260(unsigned int *dst, const void *p);
@@ -19,7 +19,7 @@ unsigned int fn_80336DCC(unsigned int *p, const char *name)
 
     base = *p;
     if (base == 0) {
-        fn_8045BE3C(lbl_80498416, 0x72, lbl_804983FC, lbl_805550CF, lbl_80556D38);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, lbl_805550CF, lbl_80556D38);
     }
     addr = fn_80336D80(p, *(unsigned int *)(base + 0x14));
     return *(unsigned int *)fn_8007C260(&out, fn_80330518(&addr, name));

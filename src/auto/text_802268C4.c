@@ -11,13 +11,13 @@ extern const f32 lbl_8055C794;
 extern const f32 lbl_8055C700;
 void *fn_80059AB4();
 void fn_80095E38();
-void fn_803265D8();
+void Invalidate__Q34nw4r3g3d8G3DStateFUl();
 void fn_80071D3C();
 void fn_802B9620();
-void fn_803C3C90();
-void fn_803C3C64();
-void fn_803C3DF4();
-void fn_803C3CBC();
+void GXSetAlphaUpdate();
+void GXSetColorUpdate();
+void GXSetDstAlpha();
+void GXSetZMode();
 void fn_802B9B60();
 void fn_802B9BFC();
 void fn_802268C4(unsigned char *self)
@@ -42,14 +42,14 @@ void fn_802268C4(unsigned char *self)
         local_8 = f0;
         local_c = f0;
         local_14 = f2;
-        fn_803265D8(1);
+        Invalidate__Q34nw4r3g3d8G3DStateFUl(1);
     }
     fn_80071D3C(&lbl_804D846C);
     fn_802B9620();
-    fn_803C3C90(1);
-    fn_803C3C64(1);
-    fn_803C3DF4(1, 0);
-    fn_803C3CBC(0, 7, 0);
+    GXSetAlphaUpdate(1);
+    GXSetColorUpdate(1);
+    GXSetDstAlpha(1, 0);
+    GXSetZMode(0, 7, 0);
     if (self[0x3d0] != 0) {
         fn_802B9B60(self + 0x154);
     }

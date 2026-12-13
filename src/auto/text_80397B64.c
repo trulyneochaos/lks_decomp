@@ -11,9 +11,9 @@ extern float lbl_80557044;
 extern float lbl_80557D00;
 extern float lbl_804F0CD4[3];
 extern float lbl_804F0CC8[3];
-extern double fn_803D4CB8(double);
-extern double fn_803D46D8(double);
-extern void fn_803A75E4(float *, float *);
+extern double tan(double);
+extern double cos(double);
+extern void PSVECNormalize(float *, float *);
 void fn_80397B64(float *a, float *b)
 {
     float *const r31 = lbl_804F0CC8;
@@ -33,7 +33,7 @@ void fn_80397B64(float *a, float *b)
     r31[0] = d0;
     r31[1] = d1;
     r31[2] = d2;
-    lbl_80557D00 = lbl_8055EED0 / (float)fn_803D4CB8(t);
-    lbl_80557044 = (float)fn_803D46D8(0.95);
-    fn_803A75E4(r31, r31);
+    lbl_80557D00 = lbl_8055EED0 / (float)tan(t);
+    lbl_80557044 = (float)cos(0.95);
+    PSVECNormalize(r31, r31);
 }

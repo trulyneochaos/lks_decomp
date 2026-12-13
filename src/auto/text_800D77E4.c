@@ -3,9 +3,9 @@
 typedef unsigned char u8;
 typedef float f32;
 typedef signed char s8;
-void fn_803A67AC(void *p);
-void fn_803A6EB8(void *dst, void *src, float x, float y, float z);
-void fn_803A6E44(void *dst, void *src, float x, float y, float z);
+void PSMTXIdentity(void *p);
+void PSMTXScaleApply(void *dst, void *src, float x, float y, float z);
+void PSMTXTransApply(void *dst, void *src, float x, float y, float z);
 void fn_800BEB24(void *dst, float x, float y, float z);
 void fn_803A680C(void *a, void *b, void *c);
 void fn_800845A0(void *a, void *b);
@@ -20,16 +20,16 @@ void fn_800D77E4(int param_1)
 
     bVar1 = *(u8 *)(param_1 + 0x20);
     if (bVar1 == 1) {
-        fn_803A67AC(auStack_68);
-        fn_803A67AC(auStack_98);
-        fn_803A67AC(auStack_c8);
-        fn_803A6EB8(auStack_68, auStack_68,
+        PSMTXIdentity(auStack_68);
+        PSMTXIdentity(auStack_98);
+        PSMTXIdentity(auStack_c8);
+        PSMTXScaleApply(auStack_68, auStack_68,
                     *(f32 *)(param_1 + 0xd4), *(f32 *)(param_1 + 0xd8),
                     *(f32 *)(param_1 + 0xdc));
         fn_800BEB24(auStack_98,
                     *(f32 *)(param_1 + 0xc8), *(f32 *)(param_1 + 0xcc),
                     *(f32 *)(param_1 + 0xd0));
-        fn_803A6E44(auStack_c8, auStack_c8,
+        PSMTXTransApply(auStack_c8, auStack_c8,
                     *(f32 *)(param_1 + 0xbc), *(f32 *)(param_1 + 0xc0),
                     *(f32 *)(param_1 + 0xc4));
         fn_803A680C(auStack_c8, auStack_98, auStack_38);

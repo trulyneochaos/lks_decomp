@@ -11,8 +11,8 @@ typedef struct Unk8027DC44 {
 } Unk8027DC44;
 
 extern char lbl_8047A544[];
-extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
-extern void fn_80454718(char *obj, int pos, int flag);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void Seek__Q34nw4r2ut13DvdFileStreamFlUl(char *obj, int pos, int flag);
 #pragma global_optimizer off
 void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
 {
@@ -27,7 +27,7 @@ void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
         v = p->unk_70 + p->unk_74 - v;
         break;
     default:
-        fn_8045BE3C(lbl_8047A544, 0x170, lbl_8047A544 + 0x29e);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047A544, 0x170, lbl_8047A544 + 0x29e);
         return;
     }
 
@@ -36,7 +36,7 @@ void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
     } else if (v > p->unk_70 + p->unk_74) {
         v = p->unk_70 + p->unk_74;
     }
-    fn_80454718((char *)p, v, 0);
+    Seek__Q34nw4r2ut13DvdFileStreamFlUl((char *)p, v, 0);
 }
 int fn_8027DCDC(void)
 {

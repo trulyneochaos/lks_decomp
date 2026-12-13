@@ -3,14 +3,14 @@
 
 extern void fn_80289A44(void *);
 extern const float lbl_8055D040;
-extern char lbl_804A9910[];
-unsigned char *fn_80287BD8(unsigned char *self, int param_2, int param_3) {
+extern char __vt__Q34nw4r3snd12Sound3DActor[];
+unsigned char *__ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(unsigned char *self, int param_2, int param_3) {
     float zero;
 
     fn_80289A44(self);
     zero = lbl_8055D040;
-    *(char **)self = lbl_804A9910;
-    *(char **)(self + 0x54) = lbl_804A9910 + 0x1c;
+    *(char **)self = __vt__Q34nw4r3snd12Sound3DActor;
+    *(char **)(self + 0x54) = __vt__Q34nw4r3snd12Sound3DActor + 0x1c;
     *(int *)(self + 0x58) = param_3;
     *(int *)(self + 0x5c) = param_2;
     *(int *)(self + 0x60) = 0;

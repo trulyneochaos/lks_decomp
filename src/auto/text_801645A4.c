@@ -3,10 +3,10 @@
 
 extern char lbl_804A25EE[];
 extern char lbl_804A25CC[];
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void *fn_801645A4(char *p) {
     if (p == 0) {
-        fn_8045BE3C(lbl_804A25EE, 0x242, lbl_804A25CC);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A25EE, 0x242, lbl_804A25CC);
     }
     return p - 4;
 }

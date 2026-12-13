@@ -14,7 +14,7 @@
 // --- auto/text_8031CDC0.c
 #pragma push
 extern void __dl__FPv(void *);
-void *dtor_8031CDC0(void *self, int deleting)
+void *__dt__Q34nw4r3g3d16FuncObjCalcWorldFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
         __dl__FPv(self);
@@ -45,9 +45,9 @@ void *dtor_8031CDC0(void *self, int deleting)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_8031F4E8(int self, int msg, unsigned int *out, int cls);
-int fn_8031F4A0(int self, int msg, int value, int cls);
-int fn_8031D668(int self, int msg, int value)
+int GetScnObjOption__Q34nw4r3g3d7ScnLeafCFUlPUl(int self, int msg, unsigned int *out, int cls);
+int SetScnObjOption__Q34nw4r3g3d7ScnLeafFUlUl(int self, int msg, int value, int cls);
+int SetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleFUlUl(int self, int msg, int value)
 {
     int cls = 0x20000;
 
@@ -60,12 +60,12 @@ int fn_8031D668(int self, int msg, int value)
         }
         break;
     default:
-        return fn_8031F4A0(self, msg, value, cls);
+        return SetScnObjOption__Q34nw4r3g3d7ScnLeafFUlUl(self, msg, value, cls);
     }
     return 1;
 }
 
-int fn_8031D6B0(int self, int msg, unsigned int *out)
+int GetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleCFUlPUl(int self, int msg, unsigned int *out)
 {
     int cls;
 
@@ -78,7 +78,7 @@ int fn_8031D6B0(int self, int msg, unsigned int *out)
         *out = (*(unsigned int *)(self + 0xcc) >> 8) & 1;
         break;
     default:
-        return fn_8031F4E8(self, msg, out, cls);
+        return GetScnObjOption__Q34nw4r3g3d7ScnLeafCFUlPUl(self, msg, out, cls);
     }
     return 1;
 }

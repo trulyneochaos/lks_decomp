@@ -27,9 +27,9 @@ void fn_80096664(float *dst, float *src)
 }
 extern unsigned char lbl_804990F8[];
 extern void fn_800966A4(void);
-extern void fn_803C552C(void *p, void (*cb)(void), int a, int b);
+extern void __destroy_arr(void *p, void (*cb)(void), int a, int b);
 void fn_80096688(void)
 {
-    fn_803C552C(lbl_804990F8, fn_800966A4, 0x3c, 5);
+    __destroy_arr(lbl_804990F8, fn_800966A4, 0x3c, 5);
 }
 

@@ -44,7 +44,7 @@ extern "C" void __ct__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" char* GetFileName__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" int GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" int GetFileSize__Q29CPackInfo16PackHeaderAccessFv(void*);
-extern "C" int fn_803CE8A4(char* a, const char* b);
+extern "C" int strstr(char* a, const char* b);
 
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
@@ -68,20 +68,20 @@ int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 		char* name = fn_802A0000(h, 0);
 		int len = (int)fn_802A0000(h, 1);
 		int fileSize = (int)fn_802A0000(h, 2);
-		if (fn_803CE8A4(name, lbl_80485864 + 0x85)) {
+		if (strstr(name, lbl_80485864 + 0x85)) {
 			mListName = (char*)len;
-		} else if (fn_803CE8A4(name, lbl_80485864 + 0x8e)) {
+		} else if (strstr(name, lbl_80485864 + 0x8e)) {
 			mListText = (char*)len;
-		} else if (fn_803CE8A4(name, lbl_80485864 + 0x97)) {
+		} else if (strstr(name, lbl_80485864 + 0x97)) {
 			mListImage = (char*)len;
-		} else if (fn_803CE8A4(name, lbl_80485864 + 0xa1)) {
+		} else if (strstr(name, lbl_80485864 + 0xa1)) {
 			mElemName = (char*)len;
-		} else if (fn_803CE8A4(name, lbl_80485864 + 0xaa)) {
+		} else if (strstr(name, lbl_80485864 + 0xaa)) {
 			mElemText = (char*)len;
-		} else if (fn_803CE8A4(name, lbl_80485864 + 0xb3)) {
+		} else if (strstr(name, lbl_80485864 + 0xb3)) {
 			mVal = (char*)len;
 			mValCount = (unsigned int)fileSize >> 6;
-		} else if (fn_803CE8A4(name, lbl_80485864 + 0xb7)) {
+		} else if (strstr(name, lbl_80485864 + 0xb7)) {
 			mElemImage = (char*)len;
 		}
 		AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(h);

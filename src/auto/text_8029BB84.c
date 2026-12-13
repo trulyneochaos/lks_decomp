@@ -1,16 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80453698(void *p, int flag);
+extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *p, int flag);
 extern void __dl__FPv(void *p);
-void *fn_8029BB84(char *self, int flag)
+void *__dt__Q44nw4r3snd6detail12VoiceManagerFv(char *self, int flag)
 {
     if (self != 0) {
         if (self + 0x10 != 0) {
-            fn_80453698(self + 0x10, 0);
+            __dt__Q44nw4r2ut6detail12LinkListImplFv(self + 0x10, 0);
         }
         if (self + 4 != 0) {
-            fn_80453698(self + 4, 0);
+            __dt__Q44nw4r2ut6detail12LinkListImplFv(self + 4, 0);
         }
         if (flag > 0) {
             __dl__FPv(self);

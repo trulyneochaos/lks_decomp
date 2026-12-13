@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern unsigned int lbl_80555F58;
 int fn_801CB904(int a, unsigned int b);
-unsigned short fn_803D072C(int a, int b, int c);
+unsigned short strtoul(int a, int b, int c);
 
 void fn_801CA44C(void* a1, unsigned char** pp)
 {
@@ -14,7 +14,7 @@ void fn_801CA44C(void* a1, unsigned char** pp)
     if (o == 0) {
         return;
     }
-    v = fn_803D072C(o, 0, 10);
+    v = strtoul(o, 0, 10);
     p = *pp;
     *p++ = 0x1c;
     *pp = p;

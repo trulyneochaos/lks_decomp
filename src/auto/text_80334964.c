@@ -3,8 +3,8 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern void fn_8045BE3C(const char*, int, const char*, ...);
-extern void fn_80330140(unsigned int, unsigned int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
+extern void ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUl(unsigned int, unsigned int);
 extern char lbl_804AF9BC[];
 extern char lbl_804AF9A2[];
 extern char lbl_804AF998[];

@@ -6,7 +6,7 @@ void* fn_8007347C(int, void*);
 void fn_803C7660(int, int, int);
 void fn_80166558(void);
 int fn_801666D4(int, int, int);
-void fn_80383904(void);
+void LytInit__Q24nw4r3lytFv(void);
 extern int lbl_80557840;
 #pragma use_lmw_stmw on
 int fn_80166498(char* self)
@@ -26,7 +26,7 @@ int fn_80166498(char* self)
     lbl_80557840 = r;
     fn = *(int (**)(char*, int))(*(char**)(self + 0x20) + 0xc);
     fn_801666D4(lbl_80557840, fn(self, 0x13e800), 0x13e800);
-    fn_80383904();
+    LytInit__Q24nw4r3lytFv();
     return 1;
 }
 int fn_800733DC(int, void*);
@@ -34,4 +34,4 @@ void* fn_8007347C(int, void*);
 void fn_803C7660(int, int, int);
 void fn_80166558(void);
 int fn_801666D4(int, int, int);
-void fn_80383904(void);
+void LytInit__Q24nw4r3lytFv(void);

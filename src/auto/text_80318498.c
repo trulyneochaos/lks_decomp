@@ -4,7 +4,7 @@
 extern char lbl_8049850D[];
 extern char lbl_804984ED[];
 extern int fn_80336F78(void *, int);
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int fn_80318498(int *self, int on)
 {
     unsigned char *field;
@@ -32,7 +32,7 @@ int fn_80318498(int *self, int on)
         local = obj[0xec / 4];
         res = (int *)fn_80336F78(&local, self[1]);
         if (res == 0)
-            fn_8045BE3C(lbl_8049850D, 0xaf, lbl_804984ED);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049850D, 0xaf, lbl_804984ED);
         if (res != 0) {
             if (on != 0)
                 res[5] |= 0x100;

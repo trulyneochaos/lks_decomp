@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
-void *dtor_80291E18(void *self, int deleting)
+void *__dt__Q54nw4r3snd6detail9AxManager16CallbackListNodeFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
         __dl__FPv(self);

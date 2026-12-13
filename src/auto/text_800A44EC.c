@@ -22,7 +22,7 @@ typedef struct
     Vec3 pos;
 } Obj;
 
-extern float fn_803A7628(Vec3 *);
+extern float PSVECMag(Vec3 *);
 
 extern Vec3 lbl_804D9990;
 
@@ -44,5 +44,5 @@ int fn_800A44EC(Obj *a, Obj *b)
     v2.x = b->pos.x - lbl_804D9990.x;
     v2.y = b->pos.y - lbl_804D9990.y;
     v2.z = b->pos.z - lbl_804D9990.z;
-    return fn_803A7628((Vec3 *)&v2) < fn_803A7628((Vec3 *)&v1);
+    return PSVECMag((Vec3 *)&v2) < PSVECMag((Vec3 *)&v1);
 }

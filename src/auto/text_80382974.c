@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8045BE3C(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80492970[];
 void fn_80382974(int self, unsigned int index, const float *src)
 {
@@ -9,7 +9,7 @@ void fn_80382974(int self, unsigned int index, const float *src)
     int offset;
 
     if (index >= *(unsigned char *)(self + 1)) {
-        fn_8045BE3C(lbl_80492970, 0x90, lbl_80492970 + 0x3a);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80492970, 0x90, lbl_80492970 + 0x3a);
     }
     offset = index * 0x20;
     dst = (float *)(*(int *)(self + 4) + offset);

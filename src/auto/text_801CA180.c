@@ -3,13 +3,13 @@
 
 extern int lbl_80555F58;
 extern int fn_801CB904(int, int);
-extern short fn_803D072C(int, int, int);
+extern short strtoul(int, int, int);
 void fn_801CA180(int unused, unsigned char **out)
 {
     int v = fn_801CB904(0, lbl_80555F58);
 
     if (v != 0) {
-        short r = fn_803D072C(v, 0, 10);
+        short r = strtoul(v, 0, 10);
         *(*out)++ = 0x1d;
         *(*out)++ = 0xd;
         *(short *)(*out) = r;

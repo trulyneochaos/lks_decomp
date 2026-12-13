@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_80381B90(void *);
-void fn_8038845C(char *p)
+void FindAnimationLink__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransform(char *p)
 {
     fn_80381B90(p + 4);
 }
 
 void fn_80381C98(void *);
-void fn_80388464(char *p)
+void FindAnimationLink__Q34nw4r3lyt8MaterialFRCQ34nw4r3lyt12AnimResource(char *p)
 {
     fn_80381C98(p + 4);
 }

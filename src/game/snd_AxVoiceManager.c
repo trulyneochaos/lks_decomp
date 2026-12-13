@@ -6,8 +6,8 @@
 extern char lbl_804A8DF4[];
 extern char lbl_804A8DD0[];
 extern char lbl_80479C00[];
-void fn_8045BE3C(char *, int, char *);
-void fn_804537A8(void *, void *, void *);
+void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
+void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
 #pragma use_lmw_stmw on
 void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int param_3)
 {
@@ -25,15 +25,15 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
         if (count != 0) {
             for (; i < *(unsigned int *)(param_1 + 0x28); i++) {
                 if (p == 0) {
-                    fn_8045BE3C(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
                 }
                 *(unsigned char **)((unsigned char *)&i + 0) = p;
-                fn_804537A8(param_1 + 0xc, &p, p + 0x40);
+                Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(param_1 + 0xc, &p, p + 0x40);
                 p += 0x48;
             }
         }
         if (p > (unsigned char *)(param_2 + param_3)) {
-            fn_8045BE3C(lbl_80479C00, 0x41, lbl_80479C00 + 0x17);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0x41, lbl_80479C00 + 0x17);
         }
         param_1[0x24] = 1;
     }

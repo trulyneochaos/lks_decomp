@@ -3,11 +3,11 @@
 
 extern void* fn_801AA2E8(void);
 extern void* fn_80192090(void*);
-extern void fn_803A75E4(void*, void*);
+extern void PSVECNormalize(void*, void*);
 void* fn_801AA290(void* a, void* b)
 {
     void* x = fn_801AA2E8();
     void* y = fn_80192090(b);
-    fn_803A75E4(y, x);
+    PSVECNormalize(y, x);
     return a;
 }

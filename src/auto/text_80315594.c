@@ -1,9 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_803C1570(void*);
-void fn_80315594(unsigned char* p)
+extern void GXInitLightAttnK(void*);
+void InitLightAttnK__Q34nw4r3g3d8LightObjFfff(unsigned char* p)
 {
-    fn_803C1570(p + 4);
+    GXInitLightAttnK(p + 4);
     *(unsigned int*)p = (*(unsigned int*)p & ~2) | 1;
 }

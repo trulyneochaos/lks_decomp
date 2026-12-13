@@ -11,7 +11,7 @@ static inline unsigned int *find(unsigned int *first, unsigned int *last, unsign
     }
     return first;
 }
-int fn_80320200(Obj *self, unsigned int id)
+int Remove__Q34nw4r3g3d8ScnGroupFPQ34nw4r3g3d6ScnObj(Obj *self, unsigned int id)
 {
     unsigned int *begin = self->begin;
     unsigned int *end = begin + self->count;

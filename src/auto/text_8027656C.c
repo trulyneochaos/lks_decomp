@@ -4,7 +4,7 @@
 typedef struct { unsigned short v, pad; } HalfPad;
 typedef struct { unsigned short v[8]; } Half8;
 extern void fn_802772E4(void *, void *);
-void fn_8027656C(void *a, unsigned short *p) {
+void SetRmtMix__Q44nw4r3snd6detail7AxVoiceFRCQ54nw4r3snd6detail7AxVoice14RemoteMixParam(void *a, unsigned short *p) {
     unsigned short t[16];
     unsigned short a0 = p[0], a1 = p[1], a2 = p[2], a3 = p[3];
     unsigned short a4 = p[4], a5 = p[5], a6 = p[6], a7 = p[7];

@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma optimize_for_size on
 
-extern void fn_803209B0(void**, void*);
+extern void GetLightSet__Q34nw4r3g3d7ScnRootFi(void**, void*);
 extern void fn_80084C68(void*);
 extern void fn_80084AD8(void*, void*, int, int);
 extern void fn_80084B84(void*, void*, int, int);
@@ -15,7 +15,7 @@ void fn_80064FE4(void** dest, void** src)
         dest[1] = 0;
         return;
     }
-    fn_803209B0(dest, value);
+    GetLightSet__Q34nw4r3g3d7ScnRootFi(dest, value);
 }
 
 void fn_80065008(unsigned char* self)

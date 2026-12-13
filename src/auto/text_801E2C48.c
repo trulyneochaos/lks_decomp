@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80122B48(void *, void *);
-extern void fn_803A6AC0(void *, void *);
+extern void PSMTXInverse(void *, void *);
 extern void fn_80123300(void *, void *);
 int fn_801E2C48(char *self)
 {
@@ -10,7 +10,7 @@ int fn_801E2C48(char *self)
     float input[3][4];
 
     fn_80122B48(input, self + 0x60);
-    fn_803A6AC0(input, output);
+    PSMTXInverse(input, output);
     fn_80123300(output, self);
     return 1;
 }

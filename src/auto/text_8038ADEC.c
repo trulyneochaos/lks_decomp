@@ -3,11 +3,11 @@
 
 struct B4 { unsigned char a, b, c, d; };
 extern char lbl_804B1D8C[], lbl_804B1D60[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8038ADEC(unsigned char *out, char *self, unsigned int idx)
 {
     unsigned char *p;
-    if (idx >= 2) fn_8045BE3C(lbl_804B1D8C, 0x5f, lbl_804B1D60);
+    if (idx >= 2) Panic__Q24nw4r2dbFPCciPCce(lbl_804B1D8C, 0x5f, lbl_804B1D60);
     p = (unsigned char *)(self + idx * 4);
     out[0] = p[0xdc];
     out[1] = p[0xdd];

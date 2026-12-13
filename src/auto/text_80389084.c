@@ -3,7 +3,7 @@
 
 extern char lbl_804B126C[];
 extern char lbl_804B1248[];
-extern void fn_8045BE3C(const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 typedef unsigned long ulong;
 typedef struct Node Node;
 struct Node {
@@ -30,15 +30,15 @@ void fn_80389084(char *self, unsigned int arg)
     goto check;
     while (1) {
         if (node == 0) {
-            fn_8045BE3C(lbl_804B126C, 0x23d, lbl_804B1248);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804B126C, 0x23d, lbl_804B1248);
         }
         if (*(unsigned char *)(node + 0xe) == 0) {
             if (node == 0) {
-                fn_8045BE3C(lbl_804B126C, 0x23d, lbl_804B1248);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804B126C, 0x23d, lbl_804B1248);
             }
             obj = *(char **)(node + 8);
             if (node == 0) {
-                fn_8045BE3C(lbl_804B126C, 0x23d, lbl_804B1248);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804B126C, 0x23d, lbl_804B1248);
             }
             ((void (*)(char *, unsigned short, char *))(*(void **)(*(int *)obj + 0x1c)))(obj, *(unsigned short *)(node + 0xc), self);
         }

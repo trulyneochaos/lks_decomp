@@ -3,7 +3,7 @@
 
 extern void *lbl_80557CD0;
 extern void fn_803DF160(void *, void *);
-void fn_8038D3F4(unsigned char *self) {
+void FreeStringBuffer__Q34nw4r3lyt7TextBoxFv(unsigned char *self) {
     void *data = *(void **)(self + 0xd8);
 
     if (data != 0) {

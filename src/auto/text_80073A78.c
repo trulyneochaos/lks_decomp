@@ -13,7 +13,7 @@ int fn_80073A78(int a, char *key)
         return 0;
     prev = 0;
     while (1) {
-        r = fn_80453610(a + 0x48, prev);
+        r = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(a + 0x48, prev);
         prev = r;
         if (r == 0)
             break;

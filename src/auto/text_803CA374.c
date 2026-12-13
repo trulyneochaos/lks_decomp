@@ -11,7 +11,7 @@ void *memchr(const void *s, int c, unsigned long n) {
     return 0;
 }
 
-void *fn_803CA3A0(const void *s, int c, unsigned long n) {
+void *__memrchr(const void *s, int c, unsigned long n) {
     const unsigned char *p = (const unsigned char *)s + n;
     unsigned char ch = (unsigned char)c;
     n++;
@@ -21,7 +21,7 @@ void *fn_803CA3A0(const void *s, int c, unsigned long n) {
     return 0;
 }
 
-int fn_803CA3CC(const void *a, const void *b, unsigned long n) {
+int memcmp(const void *a, const void *b, unsigned long n) {
     const unsigned char *p1 = (const unsigned char *)a - 1;
     const unsigned char *p2 = (const unsigned char *)b - 1;
     n++;

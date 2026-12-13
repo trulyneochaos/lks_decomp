@@ -3,11 +3,11 @@
 
 extern char lbl_80498020[];
 extern char lbl_80497FF8[];
-extern void fn_8045BE3C(char *, int, char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 void *fn_8007C260(unsigned *p, unsigned v) {
     *p = v;
     if (v & 3) {
-        fn_8045BE3C(lbl_80498020, 0x2c, lbl_80497FF8);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8);
     }
     return p;
 }

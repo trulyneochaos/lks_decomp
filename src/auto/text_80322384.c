@@ -9,7 +9,7 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80322384(char *self, void *arg)
+extern "C" void DrawOpa__Q34nw4r3g3d12ScnObjGatherFPQ34nw4r3g3d14ResMdlDrawMode(char *self, void *arg)
 {
     unsigned int off = 0;
     unsigned int i = 0;

@@ -7,10 +7,10 @@ typedef struct Vec3
 } Vec3;
 
 extern float lbl_8055EA44;
-extern float fn_804513EC(void);
+extern float FrSqrt__Q24nw4r4mathFf(void);
 
 extern float lbl_8055EA44;
-extern float fn_804513EC(void);
+extern float FrSqrt__Q24nw4r4mathFf(void);
 int fn_803501EC(float *out, float *a, float *b)
 {
     float len;
@@ -22,7 +22,7 @@ int fn_803501EC(float *out, float *a, float *b)
     if (len < lbl_8055EA44) {
         r = 0;
     } else {
-        float s = fn_804513EC();
+        float s = FrSqrt__Q24nw4r4mathFf();
         out[0] *= s;
         out[1] *= s;
         out[2] *= s;

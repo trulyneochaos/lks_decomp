@@ -10,6 +10,6 @@ extern float lbl_80559E14;
 extern float lbl_80559E18;
 extern float lbl_80559E1C;
 extern void fn_8004CCE0(void *p, float a, float b, float c);
-extern float fn_803A7874(void *p, void *q);
+extern float PSVECSquareDistance(void *p, void *q);
 extern void *fn_800AEE70(void);
 extern void fn_800B2F50(void *h, int a, int b);

@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80557CD8[8];
-extern char* lbl_80557CE0;
+extern char* typeInfo__Q34nw4r3lyt7Picture;
 void fn_80389FA4(void) {
-    lbl_80557CE0 = lbl_80557CD8;
+    typeInfo__Q34nw4r3lyt7Picture = lbl_80557CD8;
 }
 
 __declspec(section ".ctors") void* const __sinit_fn_80389FA4 = (void*)fn_80389FA4;

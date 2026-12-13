@@ -5,11 +5,11 @@
 class CUnk800690C8;
 typedef void (CUnk800690C8::*VoidMethod)();
 extern const VoidMethod lbl_80497920[];
-extern "C" void fn_803C3520(int, int, int, int, int);
+extern "C" void GXSetAlphaCompare(int, int, int, int, int);
 extern "C" void fn_800690C8(CUnk800690C8* self)
 {
     if (*(int*)((char*)self + 0x64) != 0) {
-        fn_803C3520(6, 1, 0, 6, 1);
+        GXSetAlphaCompare(6, 1, 0, 6, 1);
         (self->*lbl_80497920[*(int*)((char*)self + 0x88)])();
     }
 }

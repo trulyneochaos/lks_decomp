@@ -15,7 +15,7 @@ typedef struct { float x, y, z; } Vec3;
 
 extern void *lbl_804985F4[];
 extern unsigned char lbl_8055797C[8];
-extern void fn_80372514(WordPair *, const WordPair *);
+extern void __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(WordPair *, const WordPair *);
 extern void fn_801813B0(void *, void *);
 extern int fn_80084044(void *);
 extern void fn_80084660(void *, void *);
@@ -30,7 +30,7 @@ int fn_801CF5B0(void* arg)
     fn_801813B0(arg, &t);
     s.vt = lbl_804985F4;
     src = (const WordPair *)(lbl_8055797C[1] + 0x160);
-    fn_80372514(&s.pair, src);
+    __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(&s.pair, src);
     if (fn_80084044(&s)) {
         u = t;
         fn_80084660(&s, &u);
