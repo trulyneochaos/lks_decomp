@@ -80,7 +80,7 @@ unsigned char fn_80448260(const unsigned char *volatile *cursor)
 }
 
 extern float lbl_80495E90;
-extern void* lbl_8055426C;
+extern int lbl_8055426C[];
 void fn_804482DC(void*);
 void* fn_8044B204(char* p);
 
@@ -845,6 +845,17 @@ extern "C" float fn_8044B2B8(void *self)
 #pragma cplusplus reset
 int fn_8044B1FC(char* p) {
     return *(int*)(p + 0x54);
+}
+
+void* fn_8044B204(char* p)
+{
+    fn_804482DC(p);
+    *(float*)(p + 0x4c) = lbl_80495E90;
+    *(float*)(p + 0x50) = lbl_80495E90;
+    *(int*)(p + 0x54) = 4;
+    *(int*)(p + 0x58) = 0;
+    *(void**)(p + 0x5c) = lbl_8055426C;
+    return p;
 }
 
 extern void *fn_80448508(void *p, int flag);
