@@ -1,6 +1,7 @@
 extern void __mtspr(int, unsigned int);
 extern void wrHID4_5E20(unsigned int);
 extern void __mtspr_hid4(int, unsigned int);
+extern unsigned int lbl_8055808C;
 void __OSFPRInit(void);
 void OSReport(const char *, ...);
 
@@ -952,8 +953,11 @@ void OSCreateAlarm(int* p) {
 #pragma scheduling off
 void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
 {
-    int enabled = OSDisableInterrupts();
+    int enabled;
+
+    enabled = OSDisableInterrupts();
     alarm->period = 0;
+    alarm->start = 0;
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
 }
