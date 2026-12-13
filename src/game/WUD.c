@@ -515,6 +515,13 @@ typedef struct DBCommTable {
 extern DBCommTable gDBCommTable;
 extern volatile unsigned char TRK_Use_BBA;
 
+typedef struct WUDBufRing {
+    unsigned char pad[8];
+    unsigned long head;
+    unsigned long tail;
+    unsigned char buf[0x880];
+} WUDBufRing;
+
 typedef struct TRKNode {
     void *unk_0x0;
     void *unk_0x4;
@@ -1149,6 +1156,19 @@ void fn_803D8B0C(int a)
     event.id = a;
     *(int *)(lbl_8050F190 + 0) = -1;
     fn_803D7F08(&event);
+}
+
+void TRKGetInput(void)
+{
+    int id = fn_803D8BBC();
+    if (id != -1) {
+        TRKEvent event;
+        TRKGetBuffer(id);
+        fn_803D7EF0(&event, 2);
+        event.id = id;
+        *(int *)(lbl_8050F190 + 0) = -1;
+        fn_803D7F08(&event);
+    }
 }
 
 void usr_put_initialize(void)
@@ -1973,7 +1993,7 @@ void fn_803DF160(void* self, void* arg)
 extern char lbl_8055F6E8[];
 void fn_803DF170(int *p, int a, int b)
 {
-    p[0] = (int)lbl_8055F6E8;
+    *(void **)&p[0] = &lbl_8055F6E8;
     p[1] = a;
     p[2] = b;
     p[3] = 0;
