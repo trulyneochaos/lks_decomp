@@ -1034,6 +1034,28 @@ int fn_80453804(void* p, unsigned long sig, unsigned short version, unsigned sho
     return *(unsigned short*)((char*)p + 0xe) >= count;
 }
 
+unsigned short fn_80453878(const unsigned char *volatile *cursor)
+{
+    const unsigned char *bytes = *cursor;
+    unsigned short value;
+    int c = bytes[0];
+    int second;
+
+    if ((c & 0x80) == 0) {
+        value = c;
+        *cursor += 1;
+    } else if ((c & 0xe0) == 0xc0) {
+        second = bytes[1];
+        value = ((c & 0x1f) << 6) | (second & 0x3f);
+        *cursor += 2;
+    } else {
+        second = bytes[1];
+        value = ((c & 0x1f) << 12) | ((second & 0x3f) << 6) | (bytes[2] & 0x3f);
+        *cursor += 3;
+    }
+    return value;
+}
+
 unsigned short fn_804538F0(const unsigned char *volatile *cursor)
 {
     unsigned short value = *(const unsigned short *)*cursor;
