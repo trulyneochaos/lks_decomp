@@ -18,6 +18,7 @@ extern "C" const char lbl_805588D8[5];
 
 extern "C" char lbl_80497C20[];
 extern "C" void __ct__9CPackInfoFv(CPackInfo *);
+typedef void (*VoidFn)(void *);
 // probe
 #pragma force_active on
 void CPackFile_1__9CPackFileFPc(CPackFile* self, char* FilePointer)
