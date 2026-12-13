@@ -203,16 +203,18 @@ void fn_80455DF0(void *p, void *a, unsigned int arg)
 
 int fn_80455EB4(void* p, unsigned int arg)
 {
-    unsigned int v;
+    unsigned short v;
     void* node;
+    unsigned int code;
 
     if (arg == *(unsigned short*)((char*)p + 0x18)) {
         v = *(unsigned short*)((char*)p + 0x1a);
     } else {
         *(unsigned short*)((char*)p + 0x18) = arg;
+        code = arg;
         for (node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10); node != 0; node = *(void**)((char*)node + 0x8)) {
             if (*(unsigned short*)node <= arg && arg <= *(unsigned short*)((char*)node + 0x2)) {
-                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, arg));
+                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, code));
                 goto done;
             }
         }
@@ -270,6 +272,12 @@ extern "C" void fn_80457114(SUnk80457CCC* p, float a, float b)
     p->unk28 = x;
     p->unk24 = y;
 }
+
+extern "C" float fn_80457250(SUnk80457CCC* p)
+{
+    return p->unk24 * (float)p->unk48->v0C();
+}
+
 #pragma pop
 
 #pragma push
@@ -295,19 +303,20 @@ extern "C" float fn_80457370(SUnk80457CCC* p)
 #pragma auto_inline reset
 
 #pragma global_optimizer off
-void* fn_80457C18(void* p)
+int fn_80457C18(void* p)
 {
-    float y, x;
+    float f0, f1;
+    char* q = (char*)p;
     fn_8045645C(p);
-    x = lbl_8055F908;
-    y = lbl_8055F90C;
-    *(float*)((char*)p + 0x50) = y;
-    *(float*)((char*)p + 0x4c) = x;
-    *(float*)((char*)p + 0x54) = y;
-    *(int*)((char*)p + 0x58) = 4;
-    *(int*)((char*)p + 0x5c) = 0;
-    *(void**)((char*)p + 0x60) = lbl_805585C8;
-    return p;
+    f0 = lbl_8055F90C;
+    f1 = lbl_8055F908;
+    *(float*)(q + 0x50) = f0;
+    *(float*)(q + 0x4c) = f1;
+    *(float*)(q + 0x54) = f0;
+    *(int*)(q + 0x58) = 4;
+    *(int*)(q + 0x5c) = 0;
+    *(void**)(q + 0x60) = lbl_805585C8;
+    return (int)p;
 }
 #pragma global_optimizer reset
 extern void *fn_8045667C(void *p, int flag);
@@ -328,8 +337,14 @@ void *dtor_80457C74(void *p, int flag)
 #pragma cplusplus on
 extern "C" float fn_80457CCC(SUnk80457CCC* p)
 {
-    float f = p->unk28 * (float)(p->unk48 != 0 ? p->unk48->v34() : 0);
-    return p->unk54 + f;
+    int n = 0;
+    if (p->unk48 != 0) {
+        n = p->unk48->v34();
+    }
+    {
+        float f = p->unk28 * (float)n;
+        return p->unk54 + f;
+    }
 }
 #pragma pop
 
