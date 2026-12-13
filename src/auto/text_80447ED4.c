@@ -21,6 +21,7 @@ typedef struct LinkNode {
 extern void *fn_8044A414(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+extern void fn_8044A89C(void* p, void* a, unsigned short index);
 typedef struct { unsigned char r, g, b; } Rgb3;
 typedef struct { unsigned char r, g, b, a; } Rgba4;
 typedef struct { Rgba4 c0; Rgba4 c1; } Rgba4Pair;
@@ -249,21 +250,22 @@ extern "C" void fn_80449DCC(void *self, int encoding)
     extern const ReadMethod lbl_804D4638[];
     ReadMethod *read = (ReadMethod *)((char *)self + 4);
     const ReadMethod *methods = lbl_804D4638;
+    ReadMethod copy;
     switch (encoding) {
     case 0:
-        *read = methods[0];
+        copy = methods[0];
         break;
     case 1:
-        *read = methods[1];
+        copy = methods[1];
         break;
     case 2:
-        *read = methods[2];
+        copy = methods[2];
         break;
     case 3:
-    default:
-        *read = methods[3];
+        copy = methods[3];
         break;
     }
+    *read = copy;
 }
 #pragma cplusplus reset
 void *fn_80449E74(void *self, int flag)
@@ -556,11 +558,11 @@ void fn_8044A5D4(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
-int fn_8044A5E0(void *self)
+signed char fn_8044A5E0(void *self)
 {
     typedef Rgb3 (*Method)(void *);
     Rgb3 width = (*(Method **)self)[0x4c / 4](self);
-    return (signed char)width.b;
+    return width.b;
 }
 
 Rgb3 fn_8044A62C(void *self, unsigned short code)
