@@ -130,9 +130,10 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 }
 
 typedef void (*VoidFn)(void *);
-void CPackFile::SetPackPadding()
+typedef void (*VoidFn)(void *);
+void SetPackPadding__9CPackFileFv(CPackFile* self)
 {
-    *(int *)((char *)this + 8) = 0;
+    *(int *)((char *)self + 8) = 0;
 }
 int CPackFile::GetPackageType(char* FilePointer)
 {
