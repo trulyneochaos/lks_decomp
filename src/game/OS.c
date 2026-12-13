@@ -767,6 +767,18 @@ void PPCSetFpNonIEEEMode(void)
     __mtfsf(0x40);
 }
 
+void __OSFPRInit(void);
+void OSReport(const char *, ...);
+void PPCMthid4(register unsigned int value)
+{
+    if (value & 0x80000000) {
+        __mtspr(1011, value);
+    } else {
+        PSMTXIdentity_804B22B8();
+        __mtspr(1011, value);
+    }
+}
+
 struct OSContext;
 extern const char lbl_804B22F0[];
 void OSReport(const char *, ...);
@@ -823,10 +835,10 @@ void __OSGetIOSRev(OSIOSRev *rev)
 
 int InquiryCallback(int result, unsigned int *params)
 {
-    if (params[3] == 0) {
-        *(unsigned short *)0x800030E6 = 1;
+    if (params[3] != 0) {
+        *(unsigned short *)0x800030E6 = *(unsigned short *)0x804F0D00 | 0x8000;
     } else {
-        *(unsigned short *)0x800030E6 = lbl_804F0D00 | 0x8000;
+        *(unsigned short *)0x800030E6 = 1;
     }
     return 0;
 }
