@@ -10,8 +10,21 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void fn_803A8558(void);
-char lbl_804C0198[];
 char lbl_80557100;
+
+extern unsigned int lbl_80003140;
+extern unsigned int lbl_80003144;
+extern unsigned short lbl_804F0D00;
+extern unsigned char lbl_80000040[];
+typedef struct {
+    unsigned char field_0x0;
+    unsigned char field_0x1;
+    unsigned char field_0x2;
+    unsigned char field_0x3;
+    unsigned char field_0x4;
+    unsigned char field_0x5;
+    unsigned short field_0x6;
+} OSIOSRev;
 
 extern unsigned char lbl_80557170;
 extern int lbl_80558028;
@@ -724,7 +737,7 @@ void PPCMthid2(register unsigned int value)
 }
 void PPCMtwpar(register unsigned int value)
 {
-    wrWPAR(value);
+    wrL2CR(value);
 }
 #pragma global_optimizer reset
 extern unsigned char __DVDThreadQueue[];
