@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static inline int ResFile_IsValid(unsigned char **p) { return *p != 0; }
+static inline int ResFile_IsValid(unsigned char **p) { return *(unsigned int *)p != 1; }
 
 extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
 extern unsigned int fn_8032CBEC(void *self, unsigned int x);
@@ -18,14 +18,14 @@ extern char lbl_8049851E[];
 #pragma optimize_for_size on
 unsigned int fn_8032CFA4(unsigned char **p)
 {
+    unsigned int dict;
     void *pName;
     void **ppName = &pName;
-    unsigned int dict;
     int idx;
     int *r;
 
     pName = lbl_804AF400;
-    (void)(((unsigned int)*p != 1) || (fn_8045BE3C(lbl_804A5854, 0x28, lbl_804A583A, lbl_804A5830, lbl_80556C80), 0));
+    (void)(ResFile_IsValid(p) || (fn_8045BE3C(lbl_804A5854, 0x28, lbl_804A583A, lbl_804A5830, lbl_80556C80), 0));
     dict = fn_8032CBEC(p, *(unsigned int *)(*p + 0x10));
     idx = fn_803305B8(&dict, ppName);
     if (idx != 0) {
