@@ -167,6 +167,12 @@ public:
     virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44(int);
 };
 
+class NodeHead {
+public:
+    NodeHead *next;
+    NodeHead *prev;
+};
+
 class FPtr {
 public:
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
