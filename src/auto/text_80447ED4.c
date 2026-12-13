@@ -349,18 +349,16 @@ void fn_80449F84(TRKNodeList *list, void *data)
 void fn_80449FF4(TRKNodeList *list, void *data)
 {
     TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
-    TRKNode *prev = (TRKNode *)((char *)node->unk_0x0 + list->unk_0xA);
 
     if (node->unk_0x0 == 0) {
         list->unk_0x0 = node->unk_0x4;
     } else {
-        prev->unk_0x4 = node->unk_0x4;
+        ((TRKNode *)((char *)node->unk_0x0 + list->unk_0xA))->unk_0x4 = node->unk_0x4;
     }
-    prev = (TRKNode *)((char *)node->unk_0x4 + list->unk_0xA);
     if (node->unk_0x4 == 0) {
         list->unk_0x4 = node->unk_0x0;
     } else {
-        prev->unk_0x0 = node->unk_0x0;
+        ((TRKNode *)((char *)node->unk_0x4 + list->unk_0xA))->unk_0x0 = node->unk_0x0;
     }
     node->unk_0x0 = 0;
     node->unk_0x4 = 0;
@@ -595,6 +593,22 @@ found:
     width = (Rgb3 *)(data + 4);
 done:
     return *width;
+}
+
+void fn_8044A718(void *self, void *a, unsigned short code)
+{
+    unsigned short *node;
+    unsigned short index;
+    for (node = *(unsigned short **)(*(char **)((char *)self + 0x14) + 0x10); node != 0;
+         node = *(unsigned short **)((char *)node + 8)) {
+        if (node[0] <= code && code <= node[1]) {
+            index = fn_8044A7C8(self, node, code);
+            goto found;
+        }
+    }
+    index = 0xffff;
+found:
+    fn_8044A89C(self, a, index != 0xffff ? index : *(unsigned short *)(*(char **)((char *)self + 0x14) + 2));
 }
 
 unsigned char fn_8044A7BC(void *self)
