@@ -3,7 +3,7 @@
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-void fn_802806A4(void **head, void **node)
+void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void **head, void **node)
 {
     int level = OSDisableInterrupts();
     *node = *head;

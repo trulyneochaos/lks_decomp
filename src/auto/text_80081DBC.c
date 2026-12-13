@@ -11,7 +11,7 @@ void fn_80081DBC(char *self, int arg)
   }
   else
   {
-    r = fn_8028CBDC(self + 8) != 0;
+    r = IsAvailable__Q34nw4r3snd18SoundArchivePlayerCFv(self + 8) != 0;
   }
   if (r != 0)
   {

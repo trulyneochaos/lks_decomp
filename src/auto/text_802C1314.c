@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* memset(void*, int, unsigned long);
-extern void fn_803A1A38(void*, const void*);
-extern void fn_803A1BDC(void*);
-extern void fn_803A1A64(void*);
+extern void OSInitStopwatch(void*, const void*);
+extern void OSResetStopwatch(void*);
+extern void OSStartStopwatch(void*);
 extern void fn_802A19B0(void*);
 extern const char lbl_80483E60[];
 void fn_802C1314(char* self, void* parent)
@@ -14,9 +14,9 @@ void fn_802C1314(char* self, void* parent)
     *(void**)(self + 4) = parent;
     self[0xc] = zero;
     self[0x45] = zero;
-    fn_803A1A38(self + 0x10, lbl_80483E60);
-    fn_803A1BDC(self + 0x10);
-    fn_803A1A64(self + 0x10);
+    OSInitStopwatch(self + 0x10, lbl_80483E60);
+    OSResetStopwatch(self + 0x10);
+    OSStartStopwatch(self + 0x10);
     one = 1;
     *(int*)(self + 8) = zero;
     *(short*)(self + 0x40) = zero;

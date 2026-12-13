@@ -558,7 +558,7 @@ void fn_803D4D3C(void);
 
 void fn_803D4D40(void);
 
-void fn_803D4D44(void);
+void pow(void);
 
 extern double __ieee754_sqrt(double);
 
@@ -755,46 +755,15 @@ void UnlockedHandler(int chan, void *context)
     EXIGetID(chan, 0, &id);
 }
 
-void SIInit(void)
-{
-    static int Initialized;
-    volatile unsigned int *regs = (volatile unsigned int *)0xCD006400;
-    int chan;
-    if (Initialized)
-        return;
-    OSRegisterVersion(__SIVersion);
-    for (chan = 0; chan < 4; chan++)
-        Packet_8050D590[chan][0] = -1;
-    Si_804C87B8[1] = 0;
-    SISetSamplingRate(0);
-    while (regs[13] & 1)
-        ;
-    regs[13] = 0x80000000;
-    __OSSetInterruptHandler(20, SIInterruptHandler);
-    __OSUnmaskInterrupts(0x800);
-    for (chan = 0; chan < 4; chan++)
-        SIGetType(chan);
-    Initialized = 1;
-}
+void SIInit(void);
 
-unsigned int SISetXY(unsigned int x, unsigned int y)
-{
-    unsigned int xy = (x << 16) | (y << 8);
-    int enabled = OSDisableInterrupts();
-    xy |= Si_804C87B8[1] & ~0x03FFFF00u;
-    Si_804C87B8[1] = xy;
-    *(volatile unsigned int *)0xCD006430 = xy;
-    OSRestoreInterrupts(enabled);
-    return xy;
-}
+unsigned int SISetXY(unsigned int x, unsigned int y);
 
 #pragma optimize_for_size reset
 #pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
 void SISetSamplingRate(void* p);
-void SIRefreshSamplingRate(void) {
-    SISetSamplingRate((void*)SamplingRate_805582A8);
-}
+void SIRefreshSamplingRate(void);
 
 void TRKDestructEvent(TRKEvent *event);
 
@@ -1278,7 +1247,7 @@ int NANDGetLength(int* file, unsigned int* length);
 #pragma optimize_for_size reset
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 
-void nandSplitPerm(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
 
 #pragma inline_depth 0
 void nandGetStatusCallback(int result, void *block);
@@ -2772,7 +2741,7 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 #pragma pop
 
-extern void fn_80424398(const char *fmt, ...);
+extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int noAlloc(void);
 
@@ -2882,7 +2851,7 @@ void __a1_3d_data_type(void);
 
 void __a1_unused_report(void);
 
-void fn_80424398(const char *fmt, ...);
+void DEBUGPrint(const char *fmt, ...);
 
 int App_MEMalloc(void *p);
 

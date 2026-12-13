@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void PSMTXTrans(void *, float, float, float);
-extern void fn_803A680C(void *, void *, void *);
+extern void PSMTXConcat(void *, void *, void *);
 void fn_801AD48C(char *p)
 {
     float one = 1.0f;
@@ -11,10 +11,10 @@ void fn_801AD48C(char *p)
 
     PSMTXTrans(a, 0.5f, 0.5f, 0.0f);
     PSMTXTrans(b, 0.5f, 0.5f, 0.0f);
-    fn_803A680C(p + 0x90, p, p + 0x90);
-    fn_803A680C(p + 0x90, p + 0x60, p + 0x90);
-    fn_803A680C(p + 0x90, a, p + 0x90);
-    fn_803A680C(p + 0x90, p + 0x30, p + 0x90);
-    fn_803A680C(p + 0x90, b, p + 0x90);
+    PSMTXConcat(p + 0x90, p, p + 0x90);
+    PSMTXConcat(p + 0x90, p + 0x60, p + 0x90);
+    PSMTXConcat(p + 0x90, a, p + 0x90);
+    PSMTXConcat(p + 0x90, p + 0x30, p + 0x90);
+    PSMTXConcat(p + 0x90, b, p + 0x90);
     (void)one;
 }

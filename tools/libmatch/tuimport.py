@@ -380,6 +380,7 @@ class Importer:
         self.match_path = a.match or self.refs / "match.json"
         self.exclude_repos = set(a.exclude_repo)
         self.max_alternates = a.max_alternates
+        self.partial = a.code_only
         self.ref_order = a.ref_first
         self.stand_ins = set(a.explode)
         self.jobs = a.jobs
@@ -430,7 +431,9 @@ class Importer:
         if not self.match_path.exists() or self.match_path.stat().st_mtime < sym_m:
             log("match.json missing or older than symbols.txt: rerunning dtk split + sigmatch.py")
             self.run([NINJA, f"build/{VERSION}/config.json"])
-            refs = sorted(p for p in (self.refs / "out").iterdir() if (p / "manifest.json").exists())
+            # excluded (e.g. unlicensed) references must not win spans either
+            refs = sorted(p for p in (self.refs / "out").iterdir() if (p / "manifest.json").exists()
+                          and Path(json.loads((p / "manifest.json").read_text())["repo"]).name not in self.exclude_repos)
             cmd = [PYTHON, str(HERE / "sigmatch.py"), "--target", f"build/{VERSION}/obj",
                    "--symbols", str(self.symbols_path), "--out", str(self.match_path)]
             for r in refs:
@@ -465,6 +468,44 @@ class Importer:
                     for s in ELFFile(f).iter_sections()
                     if s.name in target and s["sh_type"] in ("SHT_PROGBITS", "SHT_NOBITS")
                     and s["sh_addralign"] > target[s.name]]
+
+    def blame_pieces(self, problems, staged):
+        """Problems inside an auto object that a cut created: blame the cut(s)
+        beside it, code-only units first."""
+        now = {x["name"]: x["secs"][".text"] for x in Splits(self.splits_path.read_text()).text_entries()}
+        rej = {}
+        for p in problems:
+            for name in re.findall(rf"build/{VERSION}/obj/(auto/\S+?)\.o", p):
+                rng = now.get(name + ".c")
+                if rng is None:
+                    continue
+                ps, pe, _ = rng
+                beside = [tu for tu in staged if int(tu["sections"][".text"][1], 16) == ps
+                          or int(tu["sections"][".text"][0], 16) == pe]
+                for tu in [tu for tu in beside if tu.get("_partial")] or beside:
+                    rej.setdefault(self.libpath(tu), f"link: {p} (beside {name})")
+        return rej
+
+    def code_only_verdict(self, lp, tu, baseline):
+        """A code-only unit is kept when it brings exact functions to 100% and
+        no function of its span that was 100% before drops."""
+        s, t = (int(x, 16) for x in tu["sections"][".text"])
+        after = self.fuzzy_by_addr({"main/" + str(Path(lp).with_suffix("")): s})
+        lost, gained, full = [], 0, 0
+        for addr, (name, pct) in baseline.items():
+            if not s <= addr < t:
+                continue
+            new = after.get(addr, (name, None))[1]
+            full += new == 100.0
+            if pct == 100.0 and new != 100.0:
+                lost.append(f"{name} {new or 0:.2f}%")
+            elif new == 100.0 and pct != 100.0:
+                gained += 1
+        if lost:
+            return False, "would lose " + ", ".join(lost[:6])
+        if not gained:
+            return False, "no function gains a match"
+        return True, f"{gained} functions newly 100%, {full} at 100% in span"
 
     def fuzzy_by_addr(self, units):
         """units: {objdiff unit: .text start}. Returns {addr: (name, percent)}."""
@@ -981,6 +1022,10 @@ class Importer:
                 names_at[m[1]].add(key)
                 local_at[key] = "scope:local" in m[4].split()
         want, rej = {}, {}
+        self.rename_origin = {}
+        # code-only units never share a name: their objects are not linked, so
+        # nothing would catch dtk globalising two same-named locals
+        partial = {self.libpath(tu) for tu in staged if tu.get("_partial")}
         for tu in staged:
             lp = self.libpath(tu)
             textmap = {ref: int(addr, 16) for addr, _, ref in tu["functions"] if ref}
@@ -1018,7 +1063,8 @@ class Importer:
             if lp in rej:
                 continue
             others = names_at.get(name, set()) - {key}
-            dup_ok = local and key[1] % 4 == 0 and all(local_at.get(k) and k[1] % 4 == 0 for k in others)
+            dup_ok = (local and key[1] % 4 == 0 and lp not in partial
+                      and all(local_at.get(k) and k[1] % 4 == 0 for k in others))
             if others and not dup_ok:
                 rej[lp] = f"name {name} already used at " + ", ".join(f"{s}:{a:#x}" for s, a in sorted(others))
                 continue
@@ -1037,6 +1083,7 @@ class Importer:
                 lines[idx] = f"{name} = {m[2]}:0x{m[3]}; // {' '.join(attrs)}"
                 if m[1] != name:
                     renamed[m[1]] = name
+                    self.rename_origin[name] = lp
                     names_at[m[1]].discard(key)
             names_at[name].add(key)
         if rej:
@@ -1058,10 +1105,7 @@ class Importer:
                     out.setdefault((m[2], int(m[3], 16), m[4].split()[0]), (m[1], "scope:local" in m[4].split()))
             return out
         old, new = table(old_text), table(self.symbols_path.read_text())
-        emitted = set()
-        sym_re = re.compile(r'^\s*\.(?:fn|obj|sym) (?:"([^"]+)"|([^,\s]+))', re.M)
-        for p in (self.root / f"build/{VERSION}/asm").rglob("*.s"):
-            emitted.update(q or b for q, b in sym_re.findall(p.read_text(errors="replace")))
+        emitted = self.emitted_names()
         mapping = {}
         for key, (name, _) in old.items():
             if key in new and new[key][0] != name:
@@ -1070,6 +1114,12 @@ class Importer:
                 target = glob if local and glob in emitted else nname
                 if IDENT_RE.match(target) and IDENT_RE.match(name):
                     mapping[name] = target
+        # locals a new split boundary made dtk globalise keep their name in
+        # symbols.txt but are emitted as name_ADDRESS
+        for key, (nname, local) in new.items():
+            glob = f"{nname}_{key[1]:08X}"
+            if local and glob in emitted and glob not in self.emitted0 and IDENT_RE.match(nname):
+                mapping.setdefault(nname, glob)
         if not mapping:
             return
         keys = set(mapping)
@@ -1087,6 +1137,18 @@ class Importer:
                 p.write_text(tok.sub(lambda m: mapping[m[0]], text), encoding="utf-8", errors="surrogateescape")
                 files += 1
         log(f"sources: {len(mapping)} names changed, {files} files rewritten")
+
+    def emitted_names(self):
+        """Every symbol name dtk emitted for the units of the current splits.txt
+        (asm of units from earlier passes stays on disk and must not count)."""
+        emitted = set()
+        sym_re = re.compile(r'^\s*\.(?:fn|obj|sym) (?:"([^"]+)"|([^,\s]+))', re.M)
+        asm = self.root / f"build/{VERSION}/asm"
+        for e in Splits(self.splits_path.read_text()).entries:
+            p = asm / Path(e["name"]).with_suffix(".s")
+            if p.exists():
+                emitted.update(q or b for q, b in sym_re.findall(p.read_text(errors="replace")))
+        return emitted
 
     def blame_text(self, msg, staged):
         """The staged TU whose ranges hold an address or symbol named in msg."""
@@ -1205,6 +1267,11 @@ class Importer:
         order = {r: i for i, r in enumerate(self.ref_order)}
         tus = sorted(plan["accepted"],
                      key=lambda t: (order.get(t["repo"], len(order)), int(t["sections"][".text"][0], 16)))
+        # code-only units come after every whole TU: they only take spans no TU claims
+        for tu in plan.get("partial", []) if self.partial else []:
+            tu["_partial"] = True
+        tus += sorted(plan.get("partial", []) if self.partial else [],
+                      key=lambda t: (order.get(t["repo"], len(order)), int(t["sections"][".text"][0], 16)))
         claimed_text = []
         chosen = []
         for tu in tus:
@@ -1222,6 +1289,10 @@ class Importer:
                 continue
             claimed_text.append((s, t, self.libpath(tu)))
             chosen.append(tu)
+        whole = {self.libpath(tu) for tu in chosen if not tu.get("_partial")}
+        for tu in [tu for tu in chosen if tu.get("_partial") and self.libpath(tu) in whole]:
+            chosen.remove(tu)
+            self.log[self.libpath(tu)].append("code-only unit skipped: a whole TU has this library path")
         libpaths = defaultdict(list)
         for tu in chosen:
             libpaths[self.libpath(tu)].append(tu)
@@ -1264,6 +1335,7 @@ class Importer:
         link_baseline, _ = self.link_check([], ignore=set())
         link_baseline = set(link_baseline)
         log(f"link check before import: {len(link_baseline)} problems (ignored from here on)")
+        self.emitted0 = self.emitted_names()
         rejected = {}
         verdicts = {}
         passes = 0
@@ -1306,10 +1378,12 @@ class Importer:
                 staged.append(tu)
             if len(staged) != len(ok_tus):
                 continue  # re-stage from a clean tree without the rejected TUs
-            matching = {self.libpath(tu) for tu in staged}
+            units = {self.libpath(tu) for tu in staged}
+            matching = {self.libpath(tu) for tu in staged if not tu.get("_partial")}
             pieces, replaced = self.apply(staged, splits_x, cfg_x, sym_addr, matching=matching)
-            log(f"pass {passes}: {len(staged)} TUs, {len(pieces)} carved pieces; compile, rename, split")
-            failed = self.build(sorted(matching))
+            log(f"pass {passes}: {len(matching)} TUs, {len(units - matching)} code-only units, "
+                f"{len(pieces)} carved pieces; compile, rename, split")
+            failed = self.build(sorted(units))
             new_rej = {lp: (self.log[lp] or ["compile failed"])[-1] for lp in failed}
             if not new_rej:
                 new_rej = self.sync_names(staged, pairs)
@@ -1327,12 +1401,18 @@ class Importer:
                 self.rewrite_sources(self.snapshot[self.symbols_path].decode(),
                                      skip={f for tu in staged for f in tu["_files"]})
                 live = {e["name"] for e in Splits(self.splits_path.read_text()).entries}
-                objs = sorted(matching | set(pieces) | {n for v in exploded.values() for n in v if n in live})
+                objs = sorted(units | set(pieces) | {n for v in exploded.values() for n in v if n in live})
                 failed = self.build(objs)
                 for tu in staged:
                     lp = self.libpath(tu)
                     if lp in failed:
                         new_rej[lp] = (self.log[lp] or ["compile failed"])[-1]
+                        continue
+                    if tu.get("_partial"):
+                        ok, why = self.code_only_verdict(lp, tu, baseline)
+                        verdicts[lp] = dict(ok=ok, detail=why)
+                        if not ok:
+                            new_rej[lp] = f"code-only: {why}"
                         continue
                     d = self.objdiff("main/" + str(Path(lp).with_suffix("")))
                     ok, why = self.tu_verdict(d)
@@ -1342,21 +1422,38 @@ class Importer:
                     verdicts[lp] = dict(ok=ok, detail=why or "code and data 100%")
                     if not ok:
                         new_rej[lp] = f"objdiff: {why}"
-                broken = failed - set(pieces) - matching
+                broken = failed - set(pieces) - units
                 if broken:
                     raise SystemExit(f"auto units do not compile after renaming: {sorted(broken)}")
+                now = {x["name"]: x["secs"][".text"] for x in Splits(self.splits_path.read_text()).text_entries()}
                 for olds, news in replaced:
-                    if set(news) & failed:
-                        # a carved piece that no longer compiles takes its TUs with it
-                        e = next(x for x in Splits(splits_x).entries if x["name"] == olds[0])
-                        es, et, _ = e["secs"][".text"]
-                        for tu in staged:
-                            s, t = (int(x, 16) for x in tu["sections"][".text"])
-                            if s < et and t > es:
-                                new_rej.setdefault(self.libpath(tu), f"carving {olds[0]} broke compilation")
+                    for piece in sorted(set(news) & failed):
+                        # a carved piece that no longer compiles takes the cut(s) beside it
+                        # with it, code-only units first
+                        ps, pe, _ = now[piece]
+                        # TUs whose renames the piece now spells, else the cuts beside it
+                        words = set(re.findall(r"\w+", (self.root / "src" / piece).read_text(errors="replace")))
+                        origin = {self.rename_origin[w] for w in words if w in self.rename_origin}
+                        beside = [tu for tu in staged if self.libpath(tu) in origin]
+                        if not beside:
+                            beside = [tu for tu in staged if int(tu["sections"][".text"][1], 16) == ps
+                                      or int(tu["sections"][".text"][0], 16) == pe]
+                        if not beside:
+                            e = next(x for x in Splits(splits_x).entries if x["name"] == olds[0])
+                            es, et, _ = e["secs"][".text"]
+                            beside = [tu for tu in staged if int(tu["sections"][".text"][0], 16) < et
+                                      and int(tu["sections"][".text"][1], 16) > es]
+                        part = [tu for tu in beside if tu.get("_partial")]
+                        for tu in part or beside:
+                            new_rej.setdefault(self.libpath(tu), f"carving {olds[0]} broke {piece}: "
+                                               + (self.log[piece] or ["compile failed"])[-1][-160:])
             if not new_rej:
                 problems, new_rej = self.link_check(staged, ignore=link_baseline)
                 if problems and not new_rej:
+                    new_rej = self.blame_pieces(problems, staged)
+                if problems and not new_rej:
+                    for f in (self.symbols_path, self.splits_path):
+                        (Path("/tmp") / f"tuimport_failed_{f.name}").write_bytes(f.read_bytes())
                     raise SystemExit("link check failed with problems no TU explains:\n" + "\n".join(problems[:40]))
             if not new_rej:
                 if any(self.libpath(tu) in rejected and tu["_fallbacks"] for tu in chosen):
@@ -1370,9 +1467,8 @@ class Importer:
         final_splits = Splits(self.splits_path.read_text())
         live = {e["name"] for e in final_splits.entries}
         rebuilt = (set(pieces) | {n for v in exploded.values() for n in v} | set(touched)) & live
-        rebuilt = {n for n in rebuilt if n.startswith("auto/")}
-        failed = self.build(sorted(matching | rebuilt))
-        if failed:
+        failed = self.build(sorted(units | rebuilt))
+        if failed - {n for n in rebuilt if not n.startswith("auto/")}:
             raise SystemExit(f"final build failed for {sorted(failed)}")
         problems, blame = self.link_check(staged, ignore=link_baseline)
         if problems:
@@ -1399,6 +1495,7 @@ class Importer:
         self.write_provenance(staged, verdicts)
         report = dict(
             matching=sorted(matching),
+            code_only={lp: verdicts[lp]["detail"] for lp in sorted(units - matching)},
             reverted={k: v for k, v in sorted(rejected.items())},
             superseded=dict(sorted(superseded.items())),
             notes={k: sorted(set(v)) for k, v in sorted(self.log.items())},
@@ -1445,6 +1542,7 @@ class Importer:
                 mw_version=tu["mw_version"],
                 retail_banner=banners.get((family, lib)),
                 files=tu["_files"],
+                status="code-only (NonMatching)" if tu.get("_partial") else "Matching",
                 objdiff=verdicts.get(lp, {}).get("detail"),
             ))
         all_units = sorted(prev + units, key=lambda u: u["unit"])
@@ -1483,6 +1581,8 @@ def main():
                     help="stand-in units to split back into their marker blocks")
     ap.add_argument("--max-alternates", type=int, default=3,
                     help="alternate references tried per span after its first one fails")
+    ap.add_argument("--code-only", action="store_true",
+                    help="also import the plan's code-only units (NonMatching) where whole TUs failed")
     ap.add_argument("--report", type=Path)
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count())
     a = ap.parse_args()

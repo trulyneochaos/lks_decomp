@@ -126,7 +126,7 @@ extern char GPFifo_8050D120[];
 extern unsigned char CPUFifoReady_80558210;
 extern unsigned char GPFifoReady_80558211;
 void GXCPInterruptHandler(short, void*);
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
@@ -174,7 +174,7 @@ typedef struct {
     unsigned int a1 : 8;
 } GX7CBits;
 extern unsigned long __DSP_init_flag_805581C8;
-void fn_803BC5F4(const char* fmt, ...);
+void __DSP_debug_printf(const char* fmt, ...);
 extern const char* __DSPVersion;
 typedef struct QNode QNode;
 struct QNode {
@@ -992,13 +992,13 @@ void OSInitSemaphore(int *p, int val);
 int OSSignalSemaphore(int *p);
 
 extern long long OSGetTime(void);
-void fn_803A1A38(unsigned int *p, unsigned int value);
+void OSInitStopwatch(unsigned int *p, unsigned int value);
 
-void fn_803A1A64(unsigned char *p);
+void OSStartStopwatch(unsigned char *p);
 
-void fn_803A1AA0(unsigned char *p);
+void OSStopStopwatch(unsigned char *p);
 
-long long fn_803A1B6C(unsigned char *p);
+long long OSCheckStopwatch(unsigned char *p);
 
 extern unsigned char SystemCallVector[];
 extern unsigned char __OSSystemCallVectorEnd[];
@@ -1170,7 +1170,7 @@ extern float Unit01_805570F0;
 #pragma push
 #pragma ppc_ps on
 extern void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
-void fn_803A680C(const float (*a)[4], const float (*b)[4], float (*c)[4]);
+void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
 
 #pragma push
 #pragma ppc_ps on
@@ -1222,7 +1222,7 @@ void PSVECAdd(Vec3 *a, Vec3 *b, Vec3 *out);
 float PSVECDotProduct(const float *a, const float *b);
 void C_VECHalfAngle(float *pa, float *pb, float *out);
 
-void fn_803A77A0(Vec3 *v, Vec3 *axis, Vec3 *out);
+void C_VECReflect(Vec3 *v, Vec3 *axis, Vec3 *out);
 
 float PSVECSquareDistance(float *a, float *b);
 
@@ -1745,7 +1745,7 @@ void AXFXReverbHiCallback(char* p);
 
 int AXFXReverbHiExpGetMemSize(char* p);
 
-int fn_803B8E94(int* p);
+int AXFXReverbHiExpSettingsUpdate(int* p);
 
 void AXFXReverbHiExpShutdown(int* p);
 
@@ -1765,8 +1765,8 @@ void fn_803BA61C(void* p);
 
 void fn_803BA628(unsigned int a, unsigned int b);
 
-extern unsigned int lbl_80557190;
-extern unsigned int lbl_80557194;
+extern unsigned int __AXFXAlloc;
+extern unsigned int __AXFXFree;
 void fn_803BA634(unsigned int* a, unsigned int* b);
 
 void fn_803BA648(int *p);
@@ -1790,7 +1790,7 @@ void *fn_803BC4F8(void *vp);
 
 void *DSPAssertTask(void *vp);
 
-void fn_803BC5F4(const char *fmt, ...);
+void __DSP_debug_printf(const char *fmt, ...);
 
 #pragma optimize_for_size on
 void __DSP_insert_task(void* p);

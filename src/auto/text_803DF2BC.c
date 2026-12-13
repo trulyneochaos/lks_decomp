@@ -558,7 +558,7 @@ void fn_803D4D3C(void);
 
 void fn_803D4D40(void);
 
-void fn_803D4D44(void);
+void pow(void);
 
 extern double __ieee754_sqrt(double);
 
@@ -1731,374 +1731,89 @@ int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block)
 }
 
 extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
-int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block)
-{
-    if (!nandIsInitialized()) {
-        return -0x80;
-    }
-    block[1] = d;
-    return nandConvertErrorCode(nandCreateDir(a, b, c, block, 1, 0));
-}
+int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
 
-int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block)
-{
-    if (!nandIsInitialized()) {
-        return -0x80;
-    }
-    block[1] = d;
-    return nandConvertErrorCode(nandCreateDir(a, b, c, block, 1, 1));
-}
+int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block);
 
 #pragma inline off
-int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block)
-{
-    void* status = (void*)(((unsigned int)block + 0x53) & ~31U);
-    if (!nandIsInitialized()) {
-        return -0x80;
-    }
-    *(void (**)(int, void*))((char*)block + 4) = callback;
-    ((unsigned int**)block)[3] = blocks;
-    ((unsigned int**)block)[4] = inodes;
-    return nandConvertErrorCode(fn_803DF8D4(status, fn_803E3988, block));
-}
+int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
 #pragma inline reset
-void fn_803E3988(int result, void* block)
-{
-    unsigned int* status = (unsigned int*)(((unsigned int)block + 0x53) & ~31U);
-    if (result == 0) {
-        unsigned int* blocks = ((unsigned int**)block)[3];
-        unsigned int* inodes = ((unsigned int**)block)[4];
-        if (blocks != 0) {
-            *blocks = status[1] << 14;
-        }
-        if (inodes != 0) {
-            *inodes = status[5];
-        }
-    }
-    result = nandConvertErrorCode(result);
-    (*(void (**)(int, void*))((char*)block + 4))(result, block);
-}
+void fn_803E3988(int result, void* block);
 
 void fn_803E3988(int, void*);
 extern int ISFS_GetFileStats(int, void*);
 #pragma optimize_for_size on
-int NANDGetLength(int* file, unsigned int* length)
-{
-    unsigned int status[8] __attribute__((aligned(32)));
-    int result;
-    if (!nandIsInitialized()) {
-        return -0x80;
-    }
-    result = ISFS_GetFileStats(*file, status);
-    if (result == 0 && length != 0) {
-        *length = status[0];
-    }
-    return nandConvertErrorCode(result);
-}
+int NANDGetLength(int* file, unsigned int* length);
 #pragma optimize_for_size reset
-void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other)
-{
-    unsigned int bits = 0;
-    if (owner & 1)
-        bits |= 0x10;
-    if (owner & 2)
-        bits |= 0x20;
-    if (group & 1)
-        bits |= 4;
-    if (group & 2)
-        bits |= 8;
-    if (other & 1)
-        bits |= 1;
-    if (other & 2)
-        bits |= 2;
-    *perm = bits;
-}
+void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 
-void nandSplitPerm(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other)
-{
-    unsigned int ownerRead = perm & 0x10;
-    *owner = 0;
-    *group = 0;
-    *other = 0;
-    if (ownerRead)
-        *owner |= 1;
-    if (perm & 0x20)
-        *owner |= 2;
-    if (perm & 4)
-        *group |= 1;
-    if (perm & 8)
-        *group |= 2;
-    if (perm & 1)
-        *other |= 1;
-    if (perm & 2)
-        *other |= 2;
-}
+void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
 
 #pragma inline_depth 0
-void nandGetStatusCallback(int result, void *block)
-{
-    if (result == 0) {
-        unsigned char *status = *(unsigned char **)((char *)block + 0x14);
-        status[6] = *(unsigned int *)((char *)block + 0x20);
-        nandComposePerm(&status[7], *(unsigned int *)((char *)block + 0x24),
-                    *(unsigned int *)((char *)block + 0x28), *(unsigned int *)((char *)block + 0x2c));
-    }
-    result = nandConvertErrorCode(result);
-    (*(void (**)(int, void *))((char *)block + 4))(result, block);
-}
+void nandGetStatusCallback(int result, void *block);
 #pragma inline_depth reset
 extern int nandGetStatus(void*, void*, void**, int, int);
 #pragma push
 #pragma optimize_for_size on
-int NANDGetStatus(void* path, void* status)
-{
-    if (nandIsInitialized())
-        return nandConvertErrorCode(nandGetStatus(path, status, 0, 0, 0));
-    return -128;
-}
+int NANDGetStatus(void* path, void* status);
 
-int NANDPrivateGetStatus(void* path, void* status)
-{
-    if (nandIsInitialized())
-        return nandConvertErrorCode(nandGetStatus(path, status, 0, 0, 1));
-    return -128;
-}
+int NANDPrivateGetStatus(void* path, void* status);
 
 #pragma push
 #pragma optimize_for_size off
-int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block)
-{
-    if (!nandIsInitialized()) {
-        return -128;
-    }
-    block[1] = callback;
-    block[5] = status;
-    return nandConvertErrorCode(nandGetStatus(path, status, block, 1, 1));
-}
+int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block);
 #pragma pop
 
-void NANDSetUserData(int* arg0, int arg1) {
-    *arg0 = arg1;
-}
+void NANDSetUserData(int* arg0, int arg1);
 
-void* NANDGetUserData(void* p)
-{
-    return *(void**)((char*)p + 0x0);
-}
+void* NANDGetUserData(void* p);
 
 extern int nandOpen(const char*, unsigned char, void*, int, int);
 #pragma push
 #pragma optimize_for_size off
-int NANDOpen(const char* path, int* info, unsigned char accType)
-{
-    int result;
-    unsigned char mark = 1;
-    if (!nandIsInitialized()) {
-        return -128;
-    }
-    result = nandOpen(path, accType, 0, 0, 0);
-    if (result >= 0) {
-        *info = result;
-        ((unsigned char*)info)[0x8a] = mark;
-        return 0;
-    }
-    return nandConvertErrorCode(result);
-}
+int NANDOpen(const char* path, int* info, unsigned char accType);
 
 #pragma push
 #pragma optimize_for_size off
-int NANDPrivateOpen(const char* path, int* info, unsigned char accType)
-{
-    int result;
-    int status = 0;
-    if (!nandIsInitialized()) {
-        return -128;
-    }
-    result = nandOpen(path, accType, 0, 0, 1);
-    if (result >= 0) {
-        ((unsigned char*)info)[0x8a] = 1;
-        *info = result;
-        return status;
-    }
-    return nandConvertErrorCode(result);
-}
+int NANDPrivateOpen(const char* path, int* info, unsigned char accType);
 
-int NANDOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block)
-{
-    if (!nandIsInitialized()) {
-        return -128;
-    }
-    block[1] = callback;
-    block[2] = info;
-    return nandConvertErrorCode(nandOpen(path, accType, block, 1, 0));
-}
+int NANDOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
 
-int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block)
-{
-    if (!nandIsInitialized()) {
-        return -128;
-    }
-    block[1] = callback;
-    block[2] = info;
-    return nandConvertErrorCode(nandOpen(path, accType, block, 1, 1));
-}
+int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
 
-void nandOpenCallback(int result, void** block)
-{
-    if (result >= 0) {
-        *(int*)block[2] = result;
-        ((unsigned char*)block[2])[0x89] = 2;
-        ((unsigned char*)block[2])[0x8a] = 1;
-        ((void (*)(int, void**))block[1])(0, block);
-    } else {
-        ((void (*)(int, void**))block[1])(nandConvertErrorCode(result), block);
-    }
-}
+void nandOpenCallback(int result, void** block);
 
 void nandCloseCallback(int, void*);
 
-int NANDClose(void** info)
-{
-    int result;
-    if (!nandIsInitialized()) {
-        return -128;
-    }
-    if (((unsigned char*)info)[0x8a] != 1) {
-        return -8;
-    }
-    result = ISFS_Close(*info);
-    if (result == 0) {
-        ((unsigned char*)info)[0x8a] = 2;
-    }
-    return nandConvertErrorCode(result);
-}
+int NANDClose(void** info);
 
 #pragma push
 #pragma auto_inline off
-int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block)
-{
-    if (!nandIsInitialized())
-        return -0x80;
-    if (((unsigned char*)file)[0x8a] != 1)
-        return -8;
-    *(void (**)(int, void*))((char*)block + 4) = callback;
-    ((void**)block)[2] = file;
-    return nandConvertErrorCode(ISFS_CloseAsync(*(void**)file, nandCloseCallback, block));
-}
+int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block);
 #pragma pop
-void nandCloseCallback(int result, void* block)
-{
-    if (result == 0) {
-        ((unsigned char**)block)[2][0x89] = 7;
-        ((unsigned char**)block)[2][0x8a] = 2;
-    }
-    result = nandConvertErrorCode(result);
-    (*(void (**)(int, void*))((char*)block + 4))(result, block);
-}
+void nandCloseCallback(int result, void* block);
 
 extern int strlen(const char *);
 extern char* strcpy(char *, const char *);
 extern void strncpy(void *, const void *, int);
-void nandRemoveTailToken(char *dst, const char *src)
-{
-    int n;
-    unsigned int i;
-    const char *p;
+void nandRemoveTailToken(char *dst, const char *src);
 
-    if (src[0] == '/' && src[1] == 0) {
-        dst[0] = '/';
-        dst[1] = 0;
-        return;
-    }
-    n = strlen(src) - 1;
-    i = n + 1;
-    p = src + n;
-    while (i-- != 0) {
-        if (*p == '/') {
-            if (n != 0) {
-                strncpy(dst, src, n);
-                dst[n] = 0;
-                return;
-            }
-            dst[0] = '/';
-            dst[1] = 0;
-            return;
-        }
-        n--;
-        p--;
-    }
-}
-
-void nandGetHeadToken(char *arg0, char *arg1, char *arg2) {
-    unsigned int i;
-    char *p;
-
-    p = arg2;
-    for (i = 0; i <= strlen(arg2); i++) {
-        if (*p == 0x2f) {
-            strncpy(arg0, arg2, i);
-            arg0[i] = 0;
-            if (p[1] == 0) {
-                arg1[0] = 0;
-                return;
-            }
-            strcpy(arg1, p + 1);
-            return;
-        }
-        if (*p == 0) {
-            strncpy(arg0, arg2, i);
-            arg0[i] = 0;
-            arg1[0] = 0;
-            return;
-        }
-        p++;
-    }
-}
+void nandGetHeadToken(char *arg0, char *arg1, char *arg2);
 
 void nandCloseCallback(int, void*);
 extern int strncmp(const void*, const void*, unsigned int);
 extern const char lbl_804C8A90[];
-int nandIsPrivatePath(const char* path)
-{
-    return strncmp(path, lbl_804C8A90, 8) == 0;
-}
+int nandIsPrivatePath(const char* path);
 
-int nandIsUnderPrivatePath(const char *path)
-{
-    extern const char lbl_804C8A9C[];
-    if (strncmp(path, lbl_804C8A9C, 9) == 0 && (signed char)path[9] != 0)
-        return 1;
-    return 0;
-}
+int nandIsUnderPrivatePath(const char *path);
 
 extern const char lbl_804C8A9C[];
 extern int s_libState_80558338;
-int nandIsInitialized(void)
-{
-    return s_libState_80558338 == 2;
-}
+int nandIsInitialized(void);
 
-void nandReportErrorCode(void)
-{
-}
+void nandReportErrorCode(void);
 
-void nandGenerateAbsPath(char *absPath, const char *path)
-{
-    if (strlen(path) == 0) {
-        strcpy(absPath, "");
-    } else if (nandIsRelativePath(path)) {
-        nandConvertPath(absPath, s_currentDir_804C8A40, path);
-    } else {
-        unsigned int len = 0xFFFFFFFF;
-        strcpy(absPath, path);
-        len = strlen(absPath);
-        if (len > 0) {
-            if ((absPath[len - 1] == '/') && (len - 1 != 0)) {
-                absPath[len - 1] = '\0';
-            }
-        }
-    }
-}
+void nandGenerateAbsPath(char *absPath, const char *path);
 
 extern long long OSGetTime(void);
 extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
@@ -2124,93 +1839,29 @@ int nandOnShutdown_803E4A4C(int chan, unsigned int flags)
     return 1;
 }
 #pragma optimize_for_size reset
-void nandShutdownCallback(int result, int *done)
-{
-    *done = 1;
-}
+void nandShutdownCallback(int result, int *done);
 
 extern int fn_803E4B24(int *, int *, int, int);
-int fn_803E4DB8(int *info)
-{
-    if (s_libState_80558338 != 2)
-        return -128;
-    return nandConvertErrorCode(fn_803E4B24(info, 0, 0, 0));
-}
+int fn_803E4DB8(int *info);
 
-int fn_803E4DFC(int *info, int callback, int *block)
-{
-    if (s_libState_80558338 != 2)
-        return -128;
-    block[1] = callback;
-    return nandConvertErrorCode(fn_803E4B24(info, block, 1, 0));
-}
+int fn_803E4DFC(int *info, int callback, int *block);
 
 extern char s_currentDir_804C8A40[];
-void fn_803E4E44(int result, void* block)
-{
-    if (result == 0) {
-        int level = OSDisableInterrupts();
-        strcpy(s_currentDir_804C8A40, (char*)block + 0x34);
-        OSRestoreInterrupts(level);
-    }
-    (*(void (**)(int, void*))((char*)block + 4))(nandConvertErrorCode(result), block);
-}
+void fn_803E4E44(int result, void* block);
 
-int NANDGetCurrentDir(char* path)
-{
-    int level;
-    int initialized = s_libState_80558338 == 2 ? 1 : 0;
-    if (!initialized)
-        return -128;
-    level = OSDisableInterrupts();
-    strcpy(path, s_currentDir_804C8A40);
-    OSRestoreInterrupts(level);
-    return 0;
-}
+int NANDGetCurrentDir(char* path);
 
 extern char s_homeDir_8050FEC0[];
 #pragma push
 #pragma opt_branch off
-int NANDGetHomeDir(char* path)
-{
-    int initialized;
-    if (s_libState_80558338 == 2)
-        initialized = 1;
-    else
-        initialized = 0;
-    if (!initialized)
-        return -128;
-    strcpy(path, s_homeDir_8050FEC0);
-    return 0;
-}
+int NANDGetHomeDir(char* path);
 #pragma pop
-void nandCallback(int result, void* block)
-{
-    result = nandConvertErrorCode(result);
-    (*(void (**)(int, void*))((char*)block + 4))(result, block);
-}
+void nandCallback(int result, void* block);
 
 extern int nandGetType(void*, void*, int*, int, int);
-int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block)
-{
-    if (s_libState_80558338 != 2)
-        return -128;
-    block[1] = callback;
-    return nandConvertErrorCode(nandGetType(path, type, block, 1, 1));
-}
+int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block);
 
-void nandGetTypeCallback(int result, void* block)
-{
-    if (result == 0 || result == -102) {
-        **(unsigned char**)((char*)block + 0x88) = 2;
-        result = 0;
-    } else if (result == -101) {
-        **(unsigned char**)((char*)block + 0x88) = 1;
-        result = 0;
-    }
-    result = nandConvertErrorCode(result);
-    (*(void (**)(int, void*))((char*)block + 4))(result, block);
-}
+void nandGetTypeCallback(int result, void* block);
 
 extern int ISFS_GetUsage(char*, void*, void*);
 int NANDSecretGetUsage(const char* path, void* a, void* b);
@@ -3590,7 +3241,7 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 #pragma pop
 
-extern void fn_80424398(const char *fmt, ...);
+extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int noAlloc(void);
 
@@ -3700,7 +3351,7 @@ void __a1_3d_data_type(void);
 
 void __a1_unused_report(void);
 
-void fn_80424398(const char *fmt, ...);
+void DEBUGPrint(const char *fmt, ...);
 
 int App_MEMalloc(void *p);
 
@@ -4227,31 +3878,13 @@ void *fn_8043DB50(void *self, int deleting);
 extern char lbl_805541D0[];
 void *fn_8043DB90(void);
 
-char* nandGetHomeDir(void)
-{
-    return s_homeDir_8050FEC0;
-}
+char* nandGetHomeDir(void);
 
 extern void wcsncpy(unsigned short *, const unsigned short *, int);
 extern int wcscmp(const unsigned short *, const unsigned short *);
 extern unsigned short lbl_805572A4[];
 extern unsigned char lbl_805572A0[];
-void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3)
-{
-    memset(arg0, 0, 0xF0A0);
-    *(int *)((char *)arg0 + 4) = arg1;
-    *(int *)arg0 = 0x5749424E;
-    if (wcscmp(arg2, (unsigned short *)lbl_805572A0) == 0) {
-        wcsncpy((unsigned short *)((char *)arg0 + 0x20), lbl_805572A4, 0x20);
-    } else {
-        wcsncpy((unsigned short *)((char *)arg0 + 0x20), arg2, 0x20);
-    }
-    if (wcscmp(arg3, (unsigned short *)lbl_805572A0) == 0) {
-        wcsncpy((unsigned short *)((char *)arg0 + 0x60), lbl_805572A4, 0x20);
-    } else {
-        wcsncpy((unsigned short *)((char *)arg0 + 0x60), arg3, 0x20);
-    }
-}
+void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
 
 #pragma pop
 // --- auto/text_8042C858.c

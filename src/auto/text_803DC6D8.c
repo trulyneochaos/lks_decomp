@@ -558,7 +558,7 @@ void fn_803D4D3C(void);
 
 void fn_803D4D40(void);
 
-void fn_803D4D44(void);
+void pow(void);
 
 extern double __ieee754_sqrt(double);
 
@@ -678,14 +678,9 @@ void PPCMtmsr(unsigned int value);
 #pragma inline on
 void __TRK_set_MSR(unsigned int value);
 
-void TRKUARTInterruptHandler(void)
-{
-}
+void TRKUARTInterruptHandler(void);
 
-int TRKReadUARTN(void *arg0, int arg1)
-{
-    return -(gDBCommTable.unk_0x10(arg0, arg1) != 0);
-}
+int TRKReadUARTN(void *arg0, int arg1);
 
 extern unsigned long strnlen(const char *, unsigned long);
 extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
@@ -694,19 +689,9 @@ extern int IOS_SeekAsync(int, void *, int, int (*)(int, void *), void *);
 #pragma push
 #pragma optimize_for_size off
 #pragma global_optimizer off
-int TRKPollUART(void)
-{
-    gDBCommTable.unk_0xC(&gDBCommTable);
-    return 0;
-}
+int TRKPollUART(void);
 #pragma pop
-void EnableEXI2Interrupts(void)
-{
-    if (TRK_Use_BBA == 0 && gDBCommTable.unk_0x4 != 0) {
-        gDBCommTable.unk_0x4(&gDBCommTable);
-        (void)TRK_Use_BBA;
-    }
-}
+void EnableEXI2Interrupts(void);
 #pragma optimize_for_size reset
 extern unsigned char bta_dm_search_cb[];
 extern void OSEnableScheduler(void);
@@ -718,19 +703,9 @@ extern void ReserveEXI2Port(void);
 extern void TRKEXICallBack(int chan, OSContext* context);
 #pragma push
 #pragma optimization_level 1
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable) {
-    void *cb = (void *)TRKEXICallBack;
-    DBCommTable *t;
-    gDBCommTable.unk_0x0(buffer, cb);
-    t = &gDBCommTable;
-    t->unk_0x18(t);
-    return 0;
-}
+int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable);
 #pragma pop
-void TRKEXICallBack(int chan, OSContext* context) {
-    OSEnableScheduler();
-    TRKLoadContext(context, 0x500);
-}
+void TRKEXICallBack(int chan, OSContext* context);
 
 int TRKTargetContinue(void);
 
@@ -1126,7 +1101,7 @@ int NANDGetLength(int* file, unsigned int* length);
 #pragma optimize_for_size reset
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 
-void nandSplitPerm(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
 
 #pragma inline_depth 0
 void nandGetStatusCallback(int result, void *block);
@@ -2620,7 +2595,7 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 #pragma pop
 
-extern void fn_80424398(const char *fmt, ...);
+extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int noAlloc(void);
 
@@ -2730,7 +2705,7 @@ void __a1_3d_data_type(void);
 
 void __a1_unused_report(void);
 
-void fn_80424398(const char *fmt, ...);
+void DEBUGPrint(const char *fmt, ...);
 
 int App_MEMalloc(void *p);
 

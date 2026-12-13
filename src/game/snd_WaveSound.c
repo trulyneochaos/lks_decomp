@@ -40,7 +40,7 @@ void Panic__Q24nw4r2dbFPCciPCce(char* file, int line, char* msg, ...);
 void OSLockMutex(void *p);
 void OSUnlockMutex(void *p);
 void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *a, void *b);
-void fn_802806A4(void *a, void *b);
+void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *a, void *b);
 extern char lbl_804AABDC[], lbl_804AABB4[], lbl_804A9F5C[], lbl_804A9F38[];
 void fn_8029D124(int *param_1)
 {
@@ -64,7 +64,7 @@ void fn_8029D124(int *param_1)
         }
         Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((void *)(iVar1 + 4), param_1 + 0x38);
         (*(fnptr *)(*param_1 + 0xc))(param_1, -1);
-        fn_802806A4((void *)iVar1, param_1);
+        FreeImpl__Q44nw4r3snd6detail8PoolImplFPv((void *)iVar1, param_1);
         OSUnlockMutex(local_8);
     }
 }

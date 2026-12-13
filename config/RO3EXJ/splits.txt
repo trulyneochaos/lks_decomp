@@ -4985,13 +4985,13 @@ auto/text_80083B48.c:
 	extabindex  start:0x8002F280 end:0x8002F28C
 	.text       start:0x80083B48 end:0x80083B98
 
-auto/text_80083B98.c:
+nw4r/ef/ef_memorymanager.cpp:
 	extab       start:0x80009AA4 end:0x80009AAC
 	extabindex  start:0x8002F28C end:0x8002F298
-	.text       start:0x80083B98 end:0x80083C2C
+	.text       start:0x80083B98 end:0x80083C3C
 
-auto/text_80083C2C.c:
-	.text       start:0x80083C2C end:0x80083C98
+auto/text_80083C3C.c:
+	.text       start:0x80083C3C end:0x80083C98
 
 auto/text_80083C98.c:
 	extab       start:0x80009AAC end:0x80009AB4
@@ -41582,7 +41582,7 @@ auto/text_80275B98.c:
 	extabindex  start:0x80042384 end:0x80042390
 	.text       start:0x80275B98 end:0x80275D28
 
-auto/text_80275D28.c:
+ss_nw4r/src/snd/snd_AxVoice.cpp:
 	.text       start:0x80275D28 end:0x80275E4C
 
 auto/text_80275E4C.c:
@@ -41837,15 +41837,10 @@ auto/text_8027D30C.c:
 	extabindex  start:0x800427BC end:0x800427C8
 	.text       start:0x8027D30C end:0x8027D470
 
-auto/text_8027D470.c:
-	extab       start:0x80021AB0 end:0x80021ACC
-	extabindex  start:0x800427C8 end:0x800427D4
-	.text       start:0x8027D470 end:0x8027D4BC
-
-auto/text_8027D4BC.c:
-	extab       start:0x80021ACC end:0x80021AD4
-	extabindex  start:0x800427D4 end:0x800427E0
-	.text       start:0x8027D4BC end:0x8027D548
+lib/nw4r/snd/snd_DvdSoundArchive.cpp:
+	extab       start:0x80021AB0 end:0x80021AD4
+	extabindex  start:0x800427C8 end:0x800427E0
+	.text       start:0x8027D470 end:0x8027D548
 
 auto/text_8027D548.c:
 	extab       start:0x80021AD4 end:0x80021ADC
@@ -41952,7 +41947,7 @@ auto/text_8027EAD8.c:
 	extabindex  start:0x800428F4 end:0x80042900
 	.text       start:0x8027EAD8 end:0x8027EC1C
 
-auto/text_8027EC1C.c:
+nw4r/snd/snd_FrameHeap.cpp:
 	.text       start:0x8027EC1C end:0x8027EC40
 
 auto/text_8027EC40.c:
@@ -42111,7 +42106,7 @@ auto/text_80282058.c:
 	extabindex  start:0x80042A8C end:0x80042A98
 	.text       start:0x80282058 end:0x80282098
 
-auto/text_80282098.c:
+nw4r/snd/snd_NandSoundArchive.cpp:
 	extab       start:0x80021DF0 end:0x80021E0C
 	extabindex  start:0x80042A98 end:0x80042AA4
 	.text       start:0x80282098 end:0x802820E4
@@ -42575,7 +42570,7 @@ game/snd_Sound3DManager.c:
 	extabindex  start:0x80042F90 end:0x80042FA8
 	.text       start:0x802896D8 end:0x80289864
 
-auto/text_80289864.c:
+ss_nw4r/src/snd/snd_Sound3DManager.cpp:
 	.text       start:0x80289864 end:0x80289924
 
 auto/text_80289924.c:
@@ -42797,67 +42792,10 @@ auto/text_8028C694.c:
 	extabindex  start:0x800431B8 end:0x800431C4
 	.text       start:0x8028C694 end:0x8028C7DC
 
-auto/text_8028C7DC.c:
-	extab       start:0x80022F4C end:0x80022F54
-	extabindex  start:0x800431C4 end:0x800431D0
-	.text       start:0x8028C7DC end:0x8028C81C
-
-auto/text_8028C81C.c:
-	extab       start:0x80022F54 end:0x80022F5C
-	extabindex  start:0x800431D0 end:0x800431DC
-	.text       start:0x8028C81C end:0x8028C85C
-
-auto/text_8028C85C.c:
-	extab       start:0x80022F5C end:0x80022F64
-	extabindex  start:0x800431DC end:0x800431E8
-	.text       start:0x8028C85C end:0x8028C89C
-
-auto/text_8028C89C.c:
-	.text       start:0x8028C89C end:0x8028C8BC
-
-auto/text_8028C8BC.c:
-	extab       start:0x80022F64 end:0x80022F6C
-	extabindex  start:0x800431E8 end:0x800431F4
-	.text       start:0x8028C8BC end:0x8028C914
-
-auto/text_8028C914.c:
-	extab       start:0x80022F6C end:0x80022F74
-	extabindex  start:0x800431F4 end:0x80043200
-	.text       start:0x8028C914 end:0x8028C974
-
-auto/text_8028C974.c:
-	.text       start:0x8028C974 end:0x8028C994
-
-auto/text_8028C994.c:
-	extab       start:0x80022F74 end:0x80022F7C
-	extabindex  start:0x80043200 end:0x8004320C
-	.text       start:0x8028C994 end:0x8028C9EC
-
-auto/text_8028C9EC.c:
-	extab       start:0x80022F7C end:0x80022F84
-	extabindex  start:0x8004320C end:0x80043218
-	.text       start:0x8028C9EC end:0x8028CA4C
-
-auto/text_8028CA4C.c:
-	.text       start:0x8028CA4C end:0x8028CA6C
-
-auto/text_8028CA6C.c:
-	extab       start:0x80022F84 end:0x80022F8C
-	extabindex  start:0x80043218 end:0x80043224
-	.text       start:0x8028CA6C end:0x8028CAC4
-
-auto/text_8028CAC4.c:
-	extab       start:0x80022F8C end:0x80022F94
-	extabindex  start:0x80043224 end:0x80043230
-	.text       start:0x8028CAC4 end:0x8028CB24
-
-auto/text_8028CB24.c:
-	extab       start:0x80022F94 end:0x80022F9C
-	extabindex  start:0x80043230 end:0x8004323C
-	.text       start:0x8028CB24 end:0x8028CBDC
-
-auto/text_8028CBDC.c:
-	.text       start:0x8028CBDC end:0x8028CBF8
+lib/nw4r/snd/snd_SoundArchivePlayer.cpp:
+	extab       start:0x80022F4C end:0x80022F9C
+	extabindex  start:0x800431C4 end:0x8004323C
+	.text       start:0x8028C7DC end:0x8028CBF8
 
 game/snd_SoundArchivePlayer.c:
 	extab       start:0x80022F9C end:0x80023444
@@ -42997,7 +42935,7 @@ auto/text_8029170C.c:
 	extabindex  start:0x80043434 end:0x80043440
 	.text       start:0x8029170C end:0x802917FC
 
-auto/text_802917FC.c:
+ss_nw4r/src/snd/snd_SoundStartable.cpp:
 	extab       start:0x80023784 end:0x8002378C
 	extabindex  start:0x80043440 end:0x8004344C
 	.text       start:0x802917FC end:0x802918A8
@@ -43768,7 +43706,7 @@ auto/text_8029D7C0.c:
 	extabindex  start:0x80043BC0 end:0x80043BCC
 	.text       start:0x8029D7C0 end:0x8029D950
 
-auto/text_8029D950.c:
+ss_nw4r/src/snd/snd_WsdFile.cpp:
 	extab       start:0x80024908 end:0x80024910
 	extabindex  start:0x80043BCC end:0x80043BD8
 	.text       start:0x8029D950 end:0x8029DA44
@@ -49367,16 +49305,10 @@ game/g3d_cpu.c:
 	extabindex  start:0x800469BC end:0x800469E0
 	.text       start:0x802F35B4 end:0x802F39B4
 
-auto/text_802F39B4.c:
-	.text       start:0x802F39B4 end:0x802F3AD4
-
-auto/text_802F3AD4.c:
+nw4r/g3d/platform/g3d_gpu.cpp:
 	extab       start:0x80028DD8 end:0x80028DE0
 	extabindex  start:0x800469E0 end:0x800469EC
-	.text       start:0x802F3AD4 end:0x802F3D6C
-
-auto/text_802F3D6C.c:
-	.text       start:0x802F3D6C end:0x802F3DC8
+	.text       start:0x802F39B4 end:0x802F3DC8
 
 game/g3d_gpu.c:
 	extab       start:0x80028DE0 end:0x80028DE8
@@ -50654,16 +50586,10 @@ game/g3d_scnmdl.c:
 	extabindex  start:0x80047A6C end:0x80047ACC
 	.text       start:0x80318654 end:0x8031B4CC
 
-auto/text_8031B4CC.c:
-	.text       start:0x8031B4CC end:0x8031B54C
-
-auto/text_8031B54C.c:
+nw4r/g3d/g3d_scnmdl.cpp:
 	extab       start:0x80029DF4 end:0x80029DFC
 	extabindex  start:0x80047ACC end:0x80047AD8
-	.text       start:0x8031B54C end:0x8031B57C
-
-auto/text_8031B57C.c:
-	.text       start:0x8031B57C end:0x8031B588
+	.text       start:0x8031B4CC end:0x8031B588
 
 auto/text_8031B588.c:
 	extab       start:0x80029DFC end:0x80029E04
@@ -50777,20 +50703,10 @@ auto/text_8031FCA4.c:
 	extabindex  start:0x80047C58 end:0x80047C64
 	.text       start:0x8031FCA4 end:0x8031FFB8
 
-auto/text_8031FFB8.c:
-	extab       start:0x80029FD0 end:0x80029FD8
-	extabindex  start:0x80047C64 end:0x80047C70
-	.text       start:0x8031FFB8 end:0x80320144
-
-auto/text_80320144.c:
-	extab       start:0x80029FD8 end:0x80029FE0
-	extabindex  start:0x80047C70 end:0x80047C7C
-	.text       start:0x80320144 end:0x80320200
-
-auto/text_80320200.c:
-	extab       start:0x80029FE0 end:0x80029FE8
-	extabindex  start:0x80047C7C end:0x80047C88
-	.text       start:0x80320200 end:0x80320284
+lib/nw4r/g3d/g3d_scnobj.cpp:
+	extab       start:0x80029FD0 end:0x80029FE8
+	extabindex  start:0x80047C64 end:0x80047C88
+	.text       start:0x8031FFB8 end:0x80320284
 
 auto/text_80320284.c:
 	extab       start:0x80029FE8 end:0x8002A004
@@ -51592,7 +51508,7 @@ auto/text_80330024.c:
 	extabindex  start:0x80048360 end:0x8004836C
 	.text       start:0x80330024 end:0x80330140
 
-auto/text_80330140.c:
+nw4r/g3d/res/g3d_rescommon.cpp:
 	.text       start:0x80330140 end:0x80330280
 
 auto/text_80330280.c:
@@ -54172,15 +54088,10 @@ auto/text_8036E6D0.c:
 	.text       start:0x8036E6D0 end:0x8036E7F8
 	.ctors      start:0x8045C18C end:0x8045C190
 
-auto/text_8036E7F8.c:
-	extab       start:0x8002B868 end:0x8002B870
-	extabindex  start:0x80049DB8 end:0x80049DC4
-	.text       start:0x8036E7F8 end:0x8036E850
-
-auto/text_8036E850.c:
-	extab       start:0x8002B870 end:0x8002B878
-	extabindex  start:0x80049DC4 end:0x80049DD0
-	.text       start:0x8036E850 end:0x8036E890
+nw4r/ef/ef_emitter.cpp:
+	extab       start:0x8002B868 end:0x8002B878
+	extabindex  start:0x80049DB8 end:0x80049DD0
+	.text       start:0x8036E7F8 end:0x8036E890
 
 game/ef_emitter.c:
 	extab       start:0x8002B878 end:0x8002B920
@@ -54458,15 +54369,10 @@ auto/text_80382164.c:
 auto/text_80382224.c:
 	.text       start:0x80382224 end:0x8038222C
 
-auto/text_8038222C.c:
-	extab       start:0x8002BBA0 end:0x8002BBA8
-	extabindex  start:0x8004A274 end:0x8004A280
-	.text       start:0x8038222C end:0x8038229C
-
-auto/text_8038229C.c:
-	extab       start:0x8002BBA8 end:0x8002BBB0
-	extabindex  start:0x8004A280 end:0x8004A28C
-	.text       start:0x8038229C end:0x8038232C
+lib/nw4r/lyt/lyt_arcResourceAccessor.cpp:
+	extab       start:0x8002BBA0 end:0x8002BBB0
+	extabindex  start:0x8004A274 end:0x8004A28C
+	.text       start:0x8038222C end:0x8038232C
 
 auto/text_8038232C.c:
 	extab       start:0x8002BBB0 end:0x8002BBB8
@@ -54546,18 +54452,10 @@ auto/text_80382A3C.c:
 	extabindex  start:0x8004A31C end:0x8004A328
 	.text       start:0x80382A3C end:0x80382B30
 
-auto/text_80382B30.c:
-	.text       start:0x80382B30 end:0x80382BEC
-
-auto/text_80382BEC.c:
-	extab       start:0x8002BC18 end:0x8002BC20
-	extabindex  start:0x8004A328 end:0x8004A334
-	.text       start:0x80382BEC end:0x80382CD0
-
-auto/text_80382CD0.c:
-	extab       start:0x8002BC20 end:0x8002BC28
-	extabindex  start:0x8004A334 end:0x8004A340
-	.text       start:0x80382CD0 end:0x80383230
+lib/nw4r/lyt/lyt_common.cpp:
+	extab       start:0x8002BC18 end:0x8002BC28
+	extabindex  start:0x8004A328 end:0x8004A340
+	.text       start:0x80382B30 end:0x80383230
 
 auto/text_80383230.c:
 	extab       start:0x8002BC28 end:0x8002BC58
@@ -55400,26 +55298,35 @@ auto/text_803A059C.c:
 RVL_SDK/os/OSSemaphore.c:
 	.text       start:0x803A1910 end:0x803A1A38
 
-auto/text_803A1A38.c:
+revolution/src/os/OSStopwatch.c:
 	.text       start:0x803A1A38 end:0x803A1C04
 
 revolution/OS/OSSync.c:
 	.text       start:0x803A1C04 end:0x803A1C84
 
 auto/text_803A1C84.c:
-	.text       start:0x803A1C84 end:0x803A4E98
+	.text       start:0x803A1C84 end:0x803A3308
+
+revolution/OS/OSTime.c:
+	.text       start:0x803A3308 end:0x803A371C
+
+auto/text_803A371C.c:
+	.text       start:0x803A371C end:0x803A4E98
 
 RVL_SDK/os/OSNandbootInfo.c:
 	.text       start:0x803A4E98 end:0x803A50A0
 	.data       start:0x804BFE48 end:0x804BFE68
 
-auto/text_803A50A0.c:
-	.text       start:0x803A50A0 end:0x803A66F8
+RVL_SDK/os/OSPlayTime.c:
+	.text       start:0x803A50A0 end:0x803A5938
+
+auto/text_803A5938.c:
+	.text       start:0x803A5938 end:0x803A66F8
 
 RVL_SDK/os/__ppc_eabi_init.c:
 	.text       start:0x803A66F8 end:0x803A67AC
 
-auto/text_803A67AC.c:
+revolution/MTX/mtx.c:
 	.text       start:0x803A67AC end:0x803A734C
 
 RVL_SDK/mtx/mtxvec.c:
@@ -55429,21 +55336,78 @@ revolution/MTX/mtx44.c:
 	.text       start:0x803A73A0 end:0x803A75C0
 	.sdata2     start:0x8055EF60 end:0x8055EF78
 
-auto/text_803A75C0.c:
-	.text       start:0x803A75C0 end:0x803ADCD0
+revolution/src/mtx/vec.c:
+	.text       start:0x803A75C0 end:0x803A78F0
+
+auto/text_803A78F0.c:
+	.text       start:0x803A78F0 end:0x803ADCD0
 
 revolution/DVD/dvdidutils.c:
 	.text       start:0x803ADCD0 end:0x803ADDC0
 
 auto/text_803ADDC0.c:
-	.text       start:0x803ADDC0 end:0x803B8B14
+	.text       start:0x803ADDC0 end:0x803B3028
+
+RVL_SDK/vi/i2c.c:
+	.text       start:0x803B3028 end:0x803B3A44
+
+auto/text_803B3A44.c:
+	.text       start:0x803B3A44 end:0x803B5108
+
+RVL_SDK/pad/Pad.c:
+	.text       start:0x803B5108 end:0x803B5164
+
+auto/text_803B5164.c:
+	.text       start:0x803B5164 end:0x803B8B14
 
 revolution/AXFX/AXFXReverbHi.c:
 	.text       start:0x803B8B14 end:0x803B8BA0
 	.sdata2     start:0x8055EFC0 end:0x8055EFC8
 
-auto/text_803B8BA0.c:
-	.text       start:0x803B8BA0 end:0x803C3764
+RVL_SDK/src/axfx/AXFXReverbHiExp.c:
+	.text       start:0x803B8BA0 end:0x803B9B88
+
+auto/text_803B9B88.c:
+	.text       start:0x803B9B88 end:0x803BC644
+
+revolution/DSP/dsp_task.c:
+	.text       start:0x803BC644 end:0x803BCED8
+
+RVL_SDK/gx/GXInit.c:
+	.text       start:0x803BCED8 end:0x803BE0A4
+
+auto/text_803BE0A4.c:
+	.text       start:0x803BE0A4 end:0x803BEA60
+
+revolution/GX/GXAttr.c:
+	.text       start:0x803BEA60 end:0x803BFC84
+
+auto/text_803BFC84.c:
+	.text       start:0x803BFC84 end:0x803C08DC
+
+RVL_SDK/gx/GXGeometry.c:
+	.text       start:0x803C08DC end:0x803C09CC
+
+RVL_SDK/gx/GXFrameBuf.c:
+	.text       start:0x803C09CC end:0x803C1544
+
+revolution/GX/GXLight.c:
+	.text       start:0x803C1544 end:0x803C1C54
+
+auto/text_803C1C54.c:
+	.text       start:0x803C1C54 end:0x803C21E4
+
+revolution/GX/GXTexture.c:
+	.text       start:0x803C21E4 end:0x803C2248
+
+auto/text_803C2248.c:
+	.text       start:0x803C2248 end:0x803C2C98
+
+RVL_SDK/gx/GXBump.c:
+	.text       start:0x803C2C98 end:0x803C30E4
+
+auto/text_803C30E4.c:
+	.text       start:0x803C30E4 end:0x803C3764
 
 revolution/GX/GXPixel.c:
 	.text       start:0x803C3764 end:0x803C3EC8
@@ -55560,23 +55524,10 @@ auto/text_803C7260.c:
 auto/text_803C7660.c:
 	.text       start:0x803C7660 end:0x803C7894
 
-auto/text_803C7894.c:
-	extab       start:0x8002C838 end:0x8002C840
-	extabindex  start:0x8004AC34 end:0x8004AC40
-	.text       start:0x803C7894 end:0x803C79E4
-
-auto/text_803C79E4.c:
-	.text       start:0x803C79E4 end:0x803C7A8C
-
-auto/text_803C7A8C.c:
-	extab       start:0x8002C840 end:0x8002C848
-	extabindex  start:0x8004AC40 end:0x8004AC4C
-	.text       start:0x803C7A8C end:0x803C7C78
-
-auto/text_803C7C78.c:
-	extab       start:0x8002C848 end:0x8002C850
-	extabindex  start:0x8004AC4C end:0x8004AC58
-	.text       start:0x803C7C78 end:0x803C7DA8
+MSL_C/alloc.c:
+	extab       start:0x8002C838 end:0x8002C850
+	extabindex  start:0x8004AC34 end:0x8004AC58
+	.text       start:0x803C7894 end:0x803C7DA8
 
 MSL/ansi_files.c:
 	extab       start:0x8002C850 end:0x8002C860
@@ -55765,29 +55716,20 @@ auto/text_803CD4C8.c:
 	extabindex  start:0x8004ADFC end:0x8004AE08
 	.text       start:0x803CD4C8 end:0x803CE228
 
-auto/text_803CE228.c:
-	.text       start:0x803CE228 end:0x803CE2B8
-
-auto/text_803CE2B8.c:
+MSL_C/scanf.c:
 	extab       start:0x8002C970 end:0x8002C978
 	extabindex  start:0x8004AE08 end:0x8004AE14
-	.text       start:0x803CE2B8 end:0x803CE380
+	.text       start:0x803CE228 end:0x803CE380
 
-auto/text_803CE380.c:
+MSL_C/signal.c:
 	extab       start:0x8002C978 end:0x8002C980
 	extabindex  start:0x8004AE14 end:0x8004AE20
 	.text       start:0x803CE380 end:0x803CE430
 
-auto/text_803CE430.c:
-	.text       start:0x803CE430 end:0x803CE780
-
-auto/text_803CE780.c:
+MSL_C/src/string.c:
 	extab       start:0x8002C980 end:0x8002C988
 	extabindex  start:0x8004AE20 end:0x8004AE2C
-	.text       start:0x803CE780 end:0x803CE8A4
-
-auto/text_803CE8A4.c:
-	.text       start:0x803CE8A4 end:0x803CE910
+	.text       start:0x803CE430 end:0x803CE910
 
 auto/text_803CE910.c:
 	extab       start:0x8002C988 end:0x8002C990
@@ -55909,7 +55851,16 @@ MSL/e_sqrt.c:
 	.sdata2     start:0x8055F6D8 end:0x8055F6E0
 
 auto/text_803D4F90.c:
-	.text       start:0x803D4F90 end:0x803D7DD4
+	.text       start:0x803D4F90 end:0x803D682C
+
+RVL_SDK/exi/EXIUart.c:
+	.text       start:0x803D682C end:0x803D6B60
+
+RVL_SDK/exi/EXICommon.c:
+	.text       start:0x803D6B60 end:0x803D6CEC
+
+auto/text_803D6CEC.c:
+	.text       start:0x803D6CEC end:0x803D7DD4
 
 MetroTRK/debugger/embedded/MetroTRK/Portable/mainloop.c:
 	.text       start:0x803D7DD4 end:0x803D7ECC
@@ -55918,7 +55869,7 @@ MetroTRK/debugger/Portable/nubevent.c:
 	.text       start:0x803D7ECC end:0x803D80F4
 	.bss        start:0x8050D7B0 end:0x8050D7D8
 
-auto/text_803D80F4.c:
+MetroTRK/debugger/embedded/MetroTRK/Portable/nubinit.c:
 	.text       start:0x803D80F4 end:0x803D8278
 
 MetroTRK/debugger/Portable/msg.c:
@@ -55955,8 +55906,17 @@ MetroTRK/debugger/embedded/MetroTRK/Portable/notify.c:
 MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/flush_cache.c:
 	.text       start:0x803DA6A0 end:0x803DA6D8
 
-auto/text_803DA6D8.c:
-	.text       start:0x803DA6D8 end:0x803DC1F0
+MetroTRK/debugger/embedded/MetroTRK/Portable/mem_TRK.c:
+	.text       start:0x803DA6D8 end:0x803DA790
+
+auto/text_803DA790.c:
+	.text       start:0x803DA790 end:0x803DA7AC
+
+MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/targimpl.c:
+	.text       start:0x803DA7AC end:0x803DC1C4
+
+auto/text_803DC1C4.c:
+	.text       start:0x803DC1C4 end:0x803DC1F0
 
 MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/mpc_7xx_603e.c:
 	.text       start:0x803DC1F0 end:0x803DC560
@@ -55965,7 +55925,13 @@ MetroTRK/debugger/embedded/MetroTRK/Export/mslsupp.c:
 	.text       start:0x803DC560 end:0x803DC6D8
 
 auto/text_803DC6D8.c:
-	.text       start:0x803DC6D8 end:0x803DCEF8
+	.text       start:0x803DC6D8 end:0x803DC770
+
+MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c:
+	.text       start:0x803DC770 end:0x803DC9F4
+
+auto/text_803DC9F4.c:
+	.text       start:0x803DC9F4 end:0x803DCEF8
 
 MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/targcont.c:
 	.text       start:0x803DCEF8 end:0x803DCF2C
@@ -55985,7 +55951,7 @@ auto/text_803DD510.c:
 revolution/NdevExi2AD/exi2.c:
 	.text       start:0x803DD844 end:0x803DDFD0
 
-auto/text_803DDFD0.c:
+RVL_SDK/mem/mem_heapCommon.c:
 	.text       start:0x803DDFD0 end:0x803DE43C
 
 RVL_SDK/src/mem/mem_expHeap.c:
@@ -56004,7 +55970,19 @@ RVL_SDK/mem/mem_list.c:
 	.text       start:0x803DF1A8 end:0x803DF2BC
 
 auto/text_803DF2BC.c:
-	.text       start:0x803DF2BC end:0x803E5448
+	.text       start:0x803DF2BC end:0x803E3610
+
+RVL_SDK/src/nand/nand.c:
+	.text       start:0x803E3610 end:0x803E36F0
+
+auto/text_803E36F0.c:
+	.text       start:0x803E36F0 end:0x803E3E8C
+
+revolution/NAND/NANDOpenClose.c:
+	.text       start:0x803E3E8C end:0x803E4370
+
+auto/text_803E4370.c:
+	.text       start:0x803E4370 end:0x803E5448
 
 RVL_SDK/nand/NANDSecret.c:
 	.text       start:0x803E5448 end:0x803E5500
@@ -56036,7 +56014,10 @@ RVL_SDK/bte/bte_init.c:
 	.text       start:0x803EAEAC end:0x803EAED8
 
 auto/text_803EAED8.c:
-	.text       start:0x803EAED8 end:0x803EB6B8
+	.text       start:0x803EAED8 end:0x803EB5E4
+
+RVL_SDK/bte/bd.c:
+	.text       start:0x803EB5E4 end:0x803EB6B8
 
 RVL_SDK/bte/bta_sys_conn.c:
 	.text       start:0x803EB6B8 end:0x803EB90C
@@ -56071,7 +56052,10 @@ revolution/BTE/stack/btm/btm_pm.c:
 	.sdata2     start:0x8055F738 end:0x8055F740
 
 auto/text_803F7B04.c:
-	.text       start:0x803F7B04 end:0x803FCBD4
+	.text       start:0x803F7B04 end:0x803FCB5C
+
+RVL_SDK/bte/btu_init.c:
+	.text       start:0x803FCB5C end:0x803FCBD4
 
 RVL_SDK/bte/wbt_ext.c:
 	.text       start:0x803FCBD4 end:0x803FCCB4
@@ -56100,8 +56084,11 @@ auto/text_804006B0.c:
 revolution/BTE/stack/hid/hidd_pm.c:
 	.text       start:0x80400778 end:0x80400AF4
 
-auto/text_80400AF4.c:
-	.text       start:0x80400AF4 end:0x80407B18
+RVL_SDK/bte/hidh_api.c:
+	.text       start:0x80400AF4 end:0x80401874
+
+auto/text_80401874.c:
+	.text       start:0x80401874 end:0x80407B18
 
 smg2/src/RVL_SDK/bte/l2c_utils.c:
 	.text       start:0x80407B18 end:0x804099DC
@@ -56112,7 +56099,25 @@ RVL_SDK/bte/port_api.c:
 	.text       start:0x804099DC end:0x80409A2C
 
 auto/text_80409A2C.c:
-	.text       start:0x80409A2C end:0x8040FE6C
+	.text       start:0x80409A2C end:0x8040AE28
+
+RVL_SDK/bte/port_utils.c:
+	.text       start:0x8040AE28 end:0x8040B400
+
+RVL_SDK/bte/rfc_l2cap_if.c:
+	.text       start:0x8040B400 end:0x8040BD34
+
+auto/text_8040BD34.c:
+	.text       start:0x8040BD34 end:0x8040DB18
+
+RVL_SDK/bte/rfc_port_if.c:
+	.text       start:0x8040DB18 end:0x8040E044
+
+RVL_SDK/bte/rfc_ts_frames.c:
+	.text       start:0x8040E044 end:0x8040F68C
+
+auto/text_8040F68C.c:
+	.text       start:0x8040F68C end:0x8040FE6C
 
 RVL_SDK/bte/sdp_api.c:
 	.text       start:0x8040FE6C end:0x80410CD4
@@ -56122,15 +56127,24 @@ smg2/src/RVL_SDK/bte/sdp_db.c:
 	.text       start:0x80410CD4 end:0x804119A0
 	.data       start:0x804CDFC8 end:0x804CE060
 
-auto/text_804119A0.c:
-	.text       start:0x804119A0 end:0x80413784
+RVL_SDK/bte/sdp_discovery.c:
+	.text       start:0x804119A0 end:0x80412680
+
+auto/text_80412680.c:
+	.text       start:0x80412680 end:0x80413784
 
 RVL_SDK/bte/sdp_server.c:
 	.text       start:0x80413784 end:0x80414494
 	.data       start:0x804CE520 end:0x804CE560
 
 auto/text_80414494.c:
-	.text       start:0x80414494 end:0x8042C858
+	.text       start:0x80414494 end:0x804232F0
+
+RVL_SDK/wpad/WPADEncrypt.c:
+	.text       start:0x804232F0 end:0x80424398
+
+auto/text_80424398.c:
+	.text       start:0x80424398 end:0x8042C858
 
 auto/text_8042C858.c:
 	.text       start:0x8042C858 end:0x8042CA50
@@ -56224,8 +56238,11 @@ nw4r/math_types.cpp:
 	.text       start:0x80451748 end:0x80451B20
 	.sdata2     start:0x8055F898 end:0x8055F8B0
 
-auto/text_80451B20.c:
-	.text       start:0x80451B20 end:0x804533FC
+nw4r/math/math_geometry.cpp:
+	.text       start:0x80451B20 end:0x804525C4
+
+auto/text_804525C4.c:
+	.text       start:0x804525C4 end:0x804533FC
 
 lib/nw4r/ut/ut_list.cpp:
 	.text       start:0x804533FC end:0x80453698

@@ -14,7 +14,7 @@ void CalcWorldMtx__Q34nw4r3g3d7ScnLeafFPCQ34nw4r4math5MTX34PUl(char *self, int a
             if ((*(unsigned int *)(self + 0xcc) & 0x80000000u) != 0) {
                 PSMTXCopy(arg2, self + 0x3c);
             } else {
-                fn_803A680C(arg2, self + 0xc, self + 0x3c);
+                PSMTXConcat(arg2, self + 0xc, self + 0x3c);
             }
         } else {
             PSMTXCopy(self + 0xc, self + 0x3c);

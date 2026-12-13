@@ -4,14 +4,14 @@
 extern unsigned char TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes[];
 extern unsigned char TYPE_NAME__Q34nw4r3g3d9AnmObjVis[];
 extern unsigned char lbl_80489660[];
-extern unsigned char lbl_8048BC48[];
+extern unsigned char TYPE_NAME__Q34nw4r3g3d6G3dObj[];
 
 static inline int fn_8030C1B0_IsKind3(void **p)
 {
     if (*p == lbl_80489660) {
         return 1;
     }
-    return *p == lbl_8048BC48;
+    return *p == TYPE_NAME__Q34nw4r3g3d6G3dObj;
 }
 
 static inline int fn_8030C1B0_IsKind2(void **p)
@@ -34,7 +34,7 @@ int IsDerivedFrom__Q34nw4r3g3d12AnmObjVisResCFQ44nw4r3g3d6G3dObj7TypeObj(void *s
     if (*p == lbl_80489660) {
         return 1;
     }
-    return *p == lbl_8048BC48;
+    return *p == TYPE_NAME__Q34nw4r3g3d6G3dObj;
 }
 
 int IsDerivedFrom__Q34nw4r3g3d9AnmObjVisCFQ44nw4r3g3d6G3dObj7TypeObj(void *self, void **p)
@@ -51,5 +51,5 @@ int IsDerivedFrom__Q34nw4r3g3d9AnmObjVisCFQ44nw4r3g3d6G3dObj7TypeObj(void *self,
   {
     return 1;
   }
-  return (*p) == lbl_8048BC48;
+  return (*p) == TYPE_NAME__Q34nw4r3g3d6G3dObj;
 }

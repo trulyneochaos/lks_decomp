@@ -5,7 +5,7 @@
 #pragma push
 extern char lbl_804815D0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
-int *fn_8029CB90(int *self, int *data)
+int *__ct__Q44nw4r3snd6detail14WaveFileReaderFPCQ54nw4r3snd6detail8WaveFile10FileHeader(int *self, int *data)
 {
     *self = 0;
     if (*data != 0x52574156) {
@@ -25,7 +25,7 @@ int *fn_8029CB90(int *self, int *data)
 
 // --- auto/text_8029CC3C.c
 #pragma push
-void fn_8029CC3C(int* arg0, int arg1) {
+void __ct__Q44nw4r3snd6detail14WaveFileReaderFPCQ54nw4r3snd6detail8WaveFile8WaveInfo(int* arg0, int arg1) {
     *arg0 = arg1;
 }
 #pragma pop

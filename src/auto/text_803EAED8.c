@@ -558,7 +558,7 @@ void fn_803D4D3C(void);
 
 void fn_803D4D40(void);
 
-void fn_803D4D44(void);
+void pow(void);
 
 extern double __ieee754_sqrt(double);
 
@@ -1101,7 +1101,7 @@ int NANDGetLength(int* file, unsigned int* length);
 #pragma optimize_for_size reset
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 
-void nandSplitPerm(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
 
 #pragma inline_depth 0
 void nandGetStatusCallback(int result, void *block);
@@ -1494,36 +1494,11 @@ void btu_stop_timer(int value)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void bdcpy(unsigned char* dst, const unsigned char* src)
-{
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
-}
+void bdcpy(unsigned char* dst, const unsigned char* src);
 #pragma dont_inline reset
 
 #pragma global_optimizer off
-int bdcmp(unsigned char* a, unsigned char* b)
-{
-    unsigned char* c = a + 2;
-    unsigned char* d = b + 2;
-    if (a[0] != b[0])
-        return -1;
-    if (a[1] != b[1])
-        return -1;
-    if (c[0] != d[0])
-        return -1;
-    if (c[1] != d[1])
-        return -1;
-    if (c[2] != d[2])
-        return -1;
-    if (c[3] != d[3])
-        return -1;
-    return 0;
-}
+int bdcmp(unsigned char* a, unsigned char* b);
 #pragma global_optimizer reset
 void bta_sys_rm_register(unsigned int v);
 
@@ -2673,7 +2648,7 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 #pragma pop
 
-extern void fn_80424398(const char *fmt, ...);
+extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
 int noAlloc(void);
 
@@ -2783,7 +2758,7 @@ void __a1_3d_data_type(void);
 
 void __a1_unused_report(void);
 
-void fn_80424398(const char *fmt, ...);
+void DEBUGPrint(const char *fmt, ...);
 
 int App_MEMalloc(void *p);
 

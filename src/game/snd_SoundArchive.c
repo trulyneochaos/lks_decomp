@@ -18,7 +18,7 @@ void fn_80289E6C(int *p, int v)
 // --- auto/text_80289EC4.c
 #pragma push
 void fn_8028B58C(void* p);
-void fn_80289EC4(char* p) {
+void Shutdown__Q34nw4r3snd12SoundArchiveFv(char* p) {
     *(int*)(p + 4) = 0;
     p[8] = 0x2f;
     p[9] = 0;

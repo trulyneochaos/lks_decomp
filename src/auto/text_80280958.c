@@ -2,10 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_802852A0(void* p);
-void fn_80289EC4(void* p);
+void Shutdown__Q34nw4r3snd12SoundArchiveFv(void* p);
 void fn_80280958(void* p) {
     *(int*)((char*)p + 0x108) = 0;
-    fn_80289EC4(p);
+    Shutdown__Q34nw4r3snd12SoundArchiveFv(p);
 }
 
 void fn_80280964(void* p) {
