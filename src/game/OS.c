@@ -1475,6 +1475,13 @@ void fn_8039AF60(unsigned char* ctx, unsigned int srr0, unsigned int gpr1)
     OSClearContext(ctx);
 }
 
+void __OSContextInit(void)
+{
+    __OSSetExceptionHandler(7, (OSExceptionHandlerFn)OSSwitchFPUContext);
+    *(volatile unsigned int *)0x800000D8 = 0;
+    DBPrintf("Starting debugger\n");
+}
+
 extern void* memset(void*, int, unsigned long);
 extern unsigned long strlen(const char*);
 extern char* strcpy(char*, const char*);
@@ -1506,9 +1513,29 @@ int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
     return 1;
 }
 
+void fn_8039BE90(void (*addr)(void))
+{
+    int __OSInIPL;
+    ICFlashInvalidate();
+    __sync();
+    __isync();
+    addr();
+}
+
 extern int lbl_80557D88;
 void fn_8039BECC(void) {
     lbl_80557D88 = 1;
+}
+
+void __OSGetExecParams(void* params)
+{
+    unsigned int p = (unsigned int)(void*)0x800030F0;
+
+    if (p >= *(volatile unsigned int*)p) {
+        memcpy(params, (void*)p, 0x1C);
+    } else {
+        *(unsigned int*)params = 0;
+    }
 }
 
 extern int lbl_80557D80;
@@ -1582,30 +1609,30 @@ unsigned short fn_8039DF6C(void)
 unsigned short OSSetFontEncode(unsigned short encode)
 {
     unsigned short old = lbl_805570B0;
-    unsigned int enc;
 
-    if (old != 0xffff) {
-        enc = old;
-    } else {
-        if (*(int*)0x800000CC == 0) {
-            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
-            lbl_805570B0 = enc;
-        } else if (*(int*)0x800000CC < 0) {
-            enc = 0;
-            lbl_805570B0 = enc;
-        } else {
-            enc = 0;
-            lbl_805570B0 = enc;
+    if (old == 0xffff) {
+        switch (*(int *)0x800000CC) {
+        case 0:
+            old = (*(unsigned short *)0xCC00206E & 2) >> 1;
+            lbl_805570B0 = old;
+            break;
+        case 1:
+        case 2:
+        default:
+            old = 0;
+            lbl_805570B0 = old;
+            break;
         }
-        enc = (unsigned short)enc;
+        old = (unsigned short)old;
         lbl_80557D90 = (void (*)(void))fn_8039E468;
     }
+
     if (encode <= 5) {
         lbl_805570B0 = encode;
         if (encode >= 3)
             lbl_80557D90 = fn_8039E564;
     }
-    return enc;
+    return old;
 }
 
 extern unsigned short* lbl_80557D9C;
@@ -1676,16 +1703,19 @@ void fn_8039EF5C(const char *str, unsigned int *width)
     unsigned int index;
 
     if (enc == 0xffff) {
-        switch (*(int*)0x800000CC) {
+        switch (*(int *)0x800000CC) {
         case 0:
-            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            enc = (*(unsigned short *)0xCC00206E & 2) >> 1;
             lbl_805570B0 = enc;
             break;
+        case 1:
+        case 2:
         default:
             enc = 0;
             lbl_805570B0 = enc;
             break;
         }
+        enc = (unsigned short)enc;
         lbl_80557D90 = (void (*)(void))fn_8039E468;
     }
     ((void (*)(unsigned short, const char *, unsigned char **, unsigned int *))lbl_80557D90)(enc, str, &font, &index);
@@ -1693,32 +1723,35 @@ void fn_8039EF5C(const char *str, unsigned int *width)
         *width = font[*(unsigned short *)(font + 0x22) + index];
 }
 
+extern unsigned int __mfmsr(void);
+extern void __mtmsr(unsigned int);
+#pragma inline on
+#pragma inline on
 int OSDisableInterrupts(void)
 {
-    unsigned int msr = rdMSR();
-    wrMSR(msr & ~0x8000u);
+    unsigned int msr = __mfmsr();
+    __mtmsr(msr & ~0x8000);
     return (msr >> 15) & 1;
 }
-
 int OSEnableInterrupts(void)
 {
     unsigned int msr = rdMSR();
     wrMSR(msr | 0x8000u);
     return (msr >> 15) & 1;
 }
-
+#pragma inline on
 int OSRestoreInterrupts(int enabled)
 {
-    unsigned int msr = __mfmsr();
+    unsigned int msr;
     unsigned int adjusted;
+
     if (enabled)
-        adjusted = msr | 0x8000;
+        adjusted = rdMSR() | 0x8000;
     else
-        adjusted = msr & ~0x8000u;
-    __mtmsr(adjusted);
+        adjusted = rdMSR() & ~0x8000u;
+    wrMSR(adjusted);
     return (msr >> 15) & 1;
 }
-
 extern void* lbl_804F7210[];
 extern int lbl_80558080;
 extern void (**InterruptHandlerTable_80557DB0)(short, void*);
@@ -1762,6 +1795,23 @@ void __OSInterruptInit(void)
     OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
+
+unsigned int __OSMaskInterrupts(unsigned int mask)
+{
+    unsigned int old;
+    unsigned int enabled;
+    unsigned int oldMask;
+
+    enabled = OSDisableInterrupts();
+    old = *(unsigned int*)0x800000C4;
+    oldMask = *(unsigned int*)0x800000C8;
+    *(unsigned int*)0x800000C4 = mask | old;
+    *(unsigned int*)0x800000C8 = mask | oldMask;
+    if (SetInterruptMask(mask | old | oldMask, 0) == 0)
+        OSRestoreInterrupts(enabled);
+    return old;
+}
+
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 extern unsigned int SetInterruptMask(unsigned int, unsigned int);
 #pragma optimize_for_size off
