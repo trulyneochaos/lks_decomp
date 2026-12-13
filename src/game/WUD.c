@@ -1,3 +1,5 @@
+extern unsigned char lbl_805583D2;
+
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
@@ -2440,9 +2442,9 @@ void ReserveEXI2Port(void)
 
 int fn_803DCBAC(const void *data, unsigned long length)
 {
-    int result = gDBCommTable.unk_0x14();
+    DBCommTable *t = (DBCommTable *)data;
 
-    return -(result != 0);
+    return -(t->unk_0x14() != 0);
 }
 
 #pragma pop
@@ -10954,6 +10956,14 @@ int fn_8041A8DC(int index)
     int value = *(int *)(p + 0x83c);
     OSRestoreInterrupts(enabled);
     return value;
+}
+
+unsigned char fn_8041BF3C(void)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned char state = lbl_805583D2;
+    OSRestoreInterrupts(enabled);
+    return state;
 }
 
 #pragma global_optimizer off
