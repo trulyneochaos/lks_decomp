@@ -14,11 +14,11 @@ void fn_80068E7C(void* self, unsigned int a, unsigned int b)
 void fn_80068E94(void* self, float x, float y)
 {
     unsigned char* p = (unsigned char*)self;
-    float dx = x - *(float*)(p + 0x70);
     float dy = y - *(float*)(p + 0x74);
-    *(float*)(p + 0x74) += dy;
+    float dx = x - *(float*)(p + 0x70);
     *(float*)(p + 0x70) += dx;
     *(float*)(p + 0x78) += dx;
+    *(float*)(p + 0x74) += dy;
     *(float*)(p + 0x7c) += dy;
 }
 
@@ -27,9 +27,9 @@ void fn_80068F0C(void* self, float x, float y)
     unsigned char* p = (unsigned char*)self;
     float dy = y - *(float*)(p + 0x74);
     float dx = x - *(float*)(p + 0x70);
-    *(float*)(p + 0x74) += dy;
     *(float*)(p + 0x70) += dx;
     *(float*)(p + 0x78) += dx;
+    *(float*)(p + 0x74) += dy;
     *(float*)(p + 0x7c) += dy;
 }
 
