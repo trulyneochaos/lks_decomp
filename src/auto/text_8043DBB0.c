@@ -146,7 +146,7 @@ extern void *lbl_804D3190;
 extern void *lbl_804D3220;
 extern void fn_803C552C(void *, void *, int, int);
 extern void fn_80449E74(void *, int);
-extern float fn_8043F628(void *, void *);
+extern void fn_8043DB50(void *);
 
 #pragma cplusplus on
 class FObj {
@@ -458,6 +458,27 @@ extern "C" void fn_8043F608(void *p)
     if (o != 0)
         o->s1C();
 }
+
+float fn_8043F628(float *out, char *src)
+{
+    if (src[0x20] == 1) {
+        float x = *(float *)(src + 0x18);
+        float y = *(float *)(src + 0x1c);
+        float k = lbl_80495DB4;
+        out[2] = x * k;
+        out[1] = y * k;
+        out[0] = -x * k;
+        out[3] = -y * k;
+    } else {
+        float zero = lbl_80495DB0;
+        out[0] = zero;
+        out[1] = zero;
+        out[2] = *(float *)(src + 0x18);
+        out[3] = *(float *)(src + 0x1c);
+    }
+    return 0.0f;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -476,7 +497,7 @@ int fn_804417F4(void *p)
 int fn_80441808(void *p)
 {
     unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return ((w >> 28) & 0xF) * 0x20 + *(int *)((char *)p + 0x58) + ((w >> 24) & 0xF) * 0x14;
+    return *(int *)((char *)p + 0x58) + ((w >> 28) & 0xF) * 0x20 + ((w >> 24) & 0xF) * 0x14;
 }
 
 int fn_80441828(void *p)
