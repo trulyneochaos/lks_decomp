@@ -28,6 +28,8 @@ class CPackFile : public CPackFileBase
 		CPackFile();
 		CPackFile(char* FilePointer);
 		~CPackFile();
+		void dtor_1();
+		CPackFile* dtor_2();
 		CPackFile(char* FilePointer, int);
 		void CPackFile_1(char* FilePointer);
 		CPackFile* CPackFile_2(char* FilePointer);
