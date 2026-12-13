@@ -1232,10 +1232,10 @@ void fn_8039A500(void* addr, unsigned int len)
     if ((int)len <= 0)
         return;
     n = (len + ((unsigned int)addr & 0x1F) + 0x1F) >> 5;
-    do {
+    for (; n != 0; n--) {
         __dcbst(addr, 0);
         addr = (char*)addr + 0x20;
-    } while (--n != 0);
+    }
     __sync();
 }
 
