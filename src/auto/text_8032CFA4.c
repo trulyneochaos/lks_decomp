@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static inline int ResFile_IsValid(unsigned char **p) { return *(unsigned int *)p != 1; }
+static inline int ResFile_IsValid(unsigned char **p) { return *p != (unsigned char *)1; }
 
 extern void fn_8045BE3C(const char *file, int line, const char *msg, ...);
 extern unsigned int fn_8032CBEC(void *self, unsigned int x);
