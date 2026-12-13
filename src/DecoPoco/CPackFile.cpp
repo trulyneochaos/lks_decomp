@@ -225,11 +225,6 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 
 #pragma force_active on
 #pragma inline_depth 0
-char *GetFileType__9CPackFileFv2(CPackFile* self)
-{
-    int unused;
-    return LoadPackage__9CPackFileFPcPvUi(self, (char *)self, &unused, 0);
-}
 #pragma inline_depth reset
 #pragma force_active reset
 #if 0
