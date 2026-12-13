@@ -137,6 +137,36 @@ void fn_8043DC64(unsigned char* p) {
     *(int*)(p + 4) = 0;
 }
 
+void fn_8043DC78(unsigned char *self) {
+    void *data = *(void **)(self + 4);
+
+    if (data != 0) {
+        if (data != 0)
+            fn_803DF160(lbl_80554200[0], data);
+        *(void **)(self + 4) = 0;
+        *self = 0;
+        self[1] = 0;
+    }
+}
+
+void fn_8043DCC8(unsigned char *self, unsigned char b) {
+    void *data;
+
+    if (self[0] < b) {
+        data = *(void **)(self + 4);
+        if (data != 0) {
+            fn_803DF160(lbl_80554200[0], data);
+            *(void **)(self + 4) = 0;
+            *self = 0;
+            self[1] = 0;
+        }
+        data = fn_803DF150(lbl_80554200[0], b << 5);
+        *(void **)(self + 4) = data;
+        if (data != 0)
+            self[0] = b;
+    }
+}
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 int fn_8043DEDC(u32* p, u8 v)
