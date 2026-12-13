@@ -121,6 +121,14 @@ public:
     virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
     virtual void s58(int, int, int);
 };
+
+class FObj45 {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44(int);
+};
 #pragma cplusplus reset
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 extern void *lbl_80554200[];
@@ -197,20 +205,20 @@ void fn_8043DCC8(unsigned char *self, unsigned char b) {
 void fn_8043DE48(char *self, float *src, int count)
 {
     int i;
-    if ((unsigned char)count >= *(unsigned char *)(self + 1)) {
-        *(unsigned char *)(self + 1) = count;
-        for (i = 0; i < count; i++) {
-            float *dst = (float *)(*(char **)(self + 4) + i * 0x20);
-            dst[0] = src[0];
-            dst[1] = src[1];
-            dst[2] = src[2];
-            dst[3] = src[3];
-            dst[4] = src[4];
-            dst[5] = src[5];
-            dst[6] = src[6];
-            dst[7] = src[7];
-            src += 8;
-        }
+    if ((unsigned char)count < *(unsigned char *)(self + 1))
+        return;
+    *(unsigned char *)(self + 1) = count;
+    for (i = 0; i < count; i++) {
+        float *dst = (float *)(*(char **)(self + 4) + i * 0x20);
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+        dst[4] = src[4];
+        dst[5] = src[5];
+        dst[6] = src[6];
+        dst[7] = src[7];
+        src += 8;
     }
 }
 
@@ -360,6 +368,16 @@ extern "C" void *fn_8043EF4C(char *self)
     *(unsigned char *)(self + 0x20) = 0;
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8043F548(void *p, int a)
+{
+    DispatchObject *o = *(DispatchObject **)((char *)p + 0x10);
+    if (o != 0)
+        o->slot14(1);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
