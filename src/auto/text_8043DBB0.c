@@ -705,6 +705,12 @@ extern "C" void fn_80443934(SearchObject *self, void *a, int b)
 
   }
 }
+
+extern "C" void fn_804439C4(DispatchObject2 *object, int arg)
+{
+    object->slot48(0, arg);
+}
+
 extern "C" void fn_804439DC(char *self, DispatchObject *object)
 {
     SearchObject *o = *(SearchObject **)(self + 0x28);
