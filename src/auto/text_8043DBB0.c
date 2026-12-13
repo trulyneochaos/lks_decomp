@@ -120,6 +120,14 @@ int fn_8043DC08(unsigned short* p)
     return r;
 }
 
+int fn_8043DC30(unsigned int* p, unsigned int v) {
+    int r = 0;
+    if (v == p[0] && ((unsigned short*)p)[2] == 0xFEFF && ((unsigned short*)p)[3] == 8) {
+        r = 1;
+    }
+    return r;
+}
+
 void fn_8043DC64(unsigned char* p) {
     p[0] = 0;
     p[1] = 0;
