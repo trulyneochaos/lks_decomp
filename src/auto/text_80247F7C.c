@@ -12,15 +12,12 @@ extern const char *lbl_80555040;
 extern int sprintf(char *, const char *, ...);
 int fn_80247F7C(int *self)
 {
-    char unused[0x80];
-    char buf[16];
-    int idx;
+    char buf[0x40];
     Types t;
 
     if (*self != 0) {
-        idx = *self;
         t = lbl_80478388;
-        sprintf(buf, lbl_8049D6D8, t.p[idx], lbl_8049D6C8);
+        sprintf(buf, lbl_8049D6D8, t.p[*self], t.p[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
