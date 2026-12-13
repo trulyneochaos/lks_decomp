@@ -1521,7 +1521,7 @@ void TRKTargetSetInputPendingPtr(void *p)
 void fn_803DAB98(void)
 {
     *(int *)(gTRKState + 0x98) = 1;
-    TRKTargetStopped();
+    (void)TRKTargetStopped();
 }
 
 int TRKTargetStopped(void)
@@ -7204,6 +7204,7 @@ extern void fn_803FDA28(int);
 extern void fn_803FDA34(void);
 extern void fn_803FCD14(void);
 #pragma optimize_for_size on
+void fn_803FCCB4(void);
 void fn_803FCCB4(void)
 {
     memset(lbl_80547420, 0, 0x3ac);
