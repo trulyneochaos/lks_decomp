@@ -128,28 +128,12 @@ int fn_80386C0C(void* arg0) {
 #pragma scheduling off
 int fn_80386C74(void* arg0)
 {
-    unsigned int flags = *(unsigned int*)((char*)arg0 + 0x38);
+    unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
     unsigned int base = *(unsigned int*)((char*)arg0 + 0x40);
-    unsigned int count14 = (flags >> 24) & 15;
-    unsigned int count1c = flags >> 28;
-    unsigned int size14 = count14 * 0x14;
-    unsigned int bit7 = (flags >> 5) & 4;
-    unsigned int bit8 = (flags >> 6) & 4;
-    unsigned int bit6 = (flags >> 4) & 4;
-    unsigned int size1c = count1c * 0x1c;
-    unsigned int bits78 = bit7 + bit8;
-    unsigned int bit14 = (flags >> 12) & 4;
-    unsigned int count20 = (flags >> 18) & 0x3c;
-    unsigned int count15 = (flags >> 13) & 0x1c;
-    unsigned int bit5 = (flags >> 3) & 4;
-    unsigned int tailBits = count15 + bit5;
-    unsigned int bitsHigh = bit14 + count20;
-    unsigned int bitsLow = bit6 + bits78;
-    unsigned int sizes = size14 + size1c;
-    unsigned int bits = bitsHigh + bitsLow;
-    unsigned int tail = base + tailBits;
-
-    return (bits + sizes) + tail;
+    return ((w >> 24) & 0xF) * 0x14 + (w >> 28) * 0x1c
+         + (((w >> 5) & 4) + ((w >> 6) & 4) + ((w >> 4) & 4)
+            + ((w >> 12) & 4) + ((w >> 18) & 0x3C))
+         + (base + (((w >> 13) & 0x1c) + ((w >> 3) & 4)));
 }
 #pragma scheduling reset
 #pragma opt_propagation reset
