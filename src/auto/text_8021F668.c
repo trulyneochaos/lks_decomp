@@ -3,7 +3,8 @@
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80555040[];
-extern int lbl_805575D8;
+extern void (*lbl_805575D8)(int, char *);
+extern char *lbl_80475E00[];
 extern int lbl_805575DC;
 
 void fn_800AEE70(void);
