@@ -1569,19 +1569,18 @@ int fn_803DAE5C(int arg0, int arg1)
     return 0;
 }
 
-int fn_803DAEC8(int bufferId)
+int fn_803DAEC8(int arg0)
 {
     unsigned char msg[0x40];
-    unsigned char *ring;
 
     fn_8000446C(msg, 0, 0x40);
     *(unsigned int *)msg = 0x40;
-    msg[4] = 0x91;
-    *(unsigned int *)(msg + 8) = fn_803DBD88();
-    *(unsigned int *)(msg + 0xc) = *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x0);
-    *(unsigned short *)(msg + 0x10) = *(unsigned short *)(gTRKExceptionStatus_804C892C + 0x8);
-    ring = (unsigned char *)TRKGetBuffer(bufferId);
-    return fn_803D8610(ring, msg, 0x40);
+    *(unsigned char *)(msg + 4) = 0x91;
+    *(int *)(msg + 8) = 0;
+    *(int *)(msg + 0xc) = fn_803DBD88();
+    *(unsigned int *)(msg + 0x10) = *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x0);
+    *(unsigned int *)(msg + 0x14) = *(unsigned short *)(gTRKExceptionStatus_804C892C + 0x8);
+    return fn_803D8610((void *)arg0, msg, 0x40);
 }
 
 int fn_803DAF4C(int bufferId)
@@ -1622,14 +1621,15 @@ void TRKPostInterruptEvent(void)
 }
 
 int fn_803DBD88(void);
+extern int fn_803DBDD4(int, void *, int *, int);
 int fn_803DBD88(void)
 {
     int eventList;
     int result;
 
     eventList = 4;
-    result = fn_803DBDD4(0, *(int *)(gTRKCPUState + 0x1f8), &eventList, 1, 0);
-    if (result != 0 || eventList == 4)
+    result = fn_803DBDD4(0, (void *)TRKGetBuffer(4), &eventList, 1);
+    if (result != 0 || (unsigned int)eventList == 4)
         return result;
     return 0x700;
 }
@@ -2411,10 +2411,7 @@ void ReserveEXI2Port(void)
 
 int fn_803DCBAC(const void *data, unsigned long length)
 {
-    int result = 1;
-
-    gDBCommTable.unk_0x14();
-    return result;
+    return -(gDBCommTable.unk_0x14() != 0);
 }
 
 #pragma pop
@@ -2423,9 +2420,9 @@ void InitializeProgramEndTrap(void)
 {
     char *vector = (char *)PPCHalt;
 
-    fn_8000449C(vector + 4, EndofProgramInstruction_80495188, 4);
-    ICInvalidateRange(vector + 4, 4);
-    DCFlushRange(vector + 4, 4);
+    fn_8000449C(&vector[4], &EndofProgramInstruction_80495188[0], 4);
+    ICInvalidateRange(&vector[4], 4);
+    DCFlushRange(&vector[4], 4);
 }
 
 void TRKInitializeTarget(void)
@@ -10822,6 +10819,15 @@ void fn_80419F5C(int index, int enabled)
     }
     *state = ((0U - enabled) | enabled) >> 31;
     *(int *)(entry + 0x8d0) = 1;
+    OSRestoreInterrupts(interrupts);
+}
+
+void fn_8041A028(int enable)
+{
+    extern unsigned int lbl_805583D4;
+    int interrupts = OSDisableInterrupts();
+
+    lbl_805583D4 = enable;
     OSRestoreInterrupts(interrupts);
 }
 
