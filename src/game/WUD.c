@@ -1637,6 +1637,43 @@ int fn_803DBD88(void)
     return 0x700;
 }
 
+int fn_803DBDD4(void *addr, void *data, int *length, int a4)
+{
+    int saved[4];
+    unsigned int aligned;
+    int result;
+    unsigned int msr;
+
+    saved[0] = *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x0);
+    saved[1] = *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x4);
+    saved[2] = *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x8);
+    saved[3] = *(unsigned int *)(gTRKExceptionStatus_804C892C + 0xc);
+    *(unsigned char *)(gTRKExceptionStatus_804C892C + 0xd) = 0;
+    aligned = fn_803DC97C((unsigned int)addr);
+    result = fn_803DBF20(aligned, *length, a4 == 0, 0);
+    if (result != 0) {
+        *length = 0;
+    } else {
+        msr = fn_803DA7AC();
+        if (a4 != 0)
+            fn_803DA7BC((unsigned char *)addr, (const unsigned char *)aligned, *length, msr, msr | (*(unsigned int *)(gTRKCPUState + 0x1f8) & 0x10));
+        else
+            fn_803DA7BC((unsigned char *)aligned, (const unsigned char *)addr, *length, msr | (*(unsigned int *)(gTRKCPUState + 0x1f8) & 0x10), msr);
+        fn_803DA6A0((void *)aligned, *length);
+        if ((unsigned int)addr != aligned)
+            fn_803DA6A0(addr, *length);
+    }
+    if (*(unsigned char *)(gTRKExceptionStatus_804C892C + 0xd) != 0) {
+        result = 0x702;
+        *length = 0;
+    }
+    *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x0) = saved[0];
+    *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x4) = saved[1];
+    *(unsigned int *)(gTRKExceptionStatus_804C892C + 0x8) = saved[2];
+    *(unsigned int *)(gTRKExceptionStatus_804C892C + 0xc) = saved[3];
+    return result;
+}
+
 extern unsigned char fn_803DCF2C(void);
 extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
 extern int fn_803D9F2C(void);
@@ -1693,6 +1730,8 @@ void fn_803DCC24(void)
     (void)result;
 }
 #pragma pop
+#pragma push
+#pragma optimize_for_size off
 void fn_803DCC54(void)
 {
     if (TRK_Use_BBA == 0) {
@@ -1700,6 +1739,7 @@ void fn_803DCC54(void)
             gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
+#pragma pop
 #pragma optimize_for_size reset
 extern unsigned char lbl_80544878[];
 extern void OSEnableScheduler(void);
