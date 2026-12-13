@@ -1071,17 +1071,19 @@ int fn_803D8610(void *ring, const void *src, unsigned long n)
 int fn_803D8774(WUDBufRing *ring, void *src, unsigned long len)
 {
     unsigned long status = 0;
-    unsigned long space;
+    unsigned long remain;
+    unsigned char *buffer;
 
     if (len == 0) {
         return 0;
     }
-    space = ring->head - ring->tail;
-    if (space < len) {
+    remain = ring->head - ring->tail;
+    buffer = (unsigned char *)ring + 0x10 + ring->tail;
+    if (len > remain) {
         status = 0x302;
-        len = space;
+        len = remain;
     }
-    fn_8000449C(ring->buf + ring->tail, src, len);
+    fn_8000449C(buffer, src, len);
     ring->tail += len;
     return status;
 }
@@ -1152,7 +1154,7 @@ void fn_803D8B0C(int a)
     TRKEvent event;
     fn_803D7EF0(&event, 2);
     event.id = a;
-    *(volatile int *)(lbl_8050F190 + 0) = -1;
+    ((volatile int *)lbl_8050F190)[0] = -1;
     fn_803D7F08(&event);
 }
 
@@ -1164,7 +1166,7 @@ void TRKGetInput(void)
         TRKGetBuffer(id);
         fn_803D7EF0(&event, 2);
         event.id = id;
-        *(volatile int *)(lbl_8050F190 + 0) = -1;
+        ((volatile int *)lbl_8050F190)[0] = -1;
         fn_803D7F08(&event);
     }
 }
@@ -1274,6 +1276,28 @@ int fn_803DA600(int *mutex)
     return 0x0;
 }
 
+int fn_803DA608(int arg0)
+{
+    void *buffer;
+    void *reply;
+    int bufferId;
+    int replyId;
+    int err;
+
+    err = fn_803D89A4(&bufferId, &buffer);
+    if (err == 0) {
+        if (arg0 == 0x90)
+            fn_803DAF4C(bufferId);
+        else
+            fn_803DAEC8(bufferId);
+        if ((err = fn_803DA250(buffer, &replyId, 2, 3, 1)) == 0) {
+            reply = TRKGetBuffer(replyId);
+            fn_803D8914(bufferId);
+            fn_803D8914(replyId);
+        }
+    }
+    return err;
+}
 
 extern void fn_8000449C(void *destination, const void *source, unsigned long size);
 extern unsigned int PPCMfmsr(void);
@@ -1988,13 +2012,6 @@ void fn_803DF160(void* self, void* arg)
     (*(void (***)(void*, void*))self)[1](self, arg);
 }
 
-typedef struct WUDBuf {
-    unsigned char pad0[4];
-    int inUse;
-    unsigned char rest[0x888];
-} WUDBuf;
-
-extern WUDBuf lbl_8050D7E0[3];
 extern char lbl_8055F6E8[];
 void fn_803DF170(int *p, int a, int b)
 {
