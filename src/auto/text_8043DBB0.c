@@ -141,7 +141,12 @@ typedef struct {
 extern void fn_80449EF8(void *list, void *iterator);
 extern void *fn_80449F40(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
+extern float lbl_80495DB4;
 extern void *lbl_804D3190;
+extern void *lbl_804D3220;
+extern void fn_803C552C(void *, void *, int, int);
+extern void fn_80449E74(void *, int);
+extern float fn_8043F628(void *, void *);
 
 #pragma cplusplus on
 class FObj {
@@ -386,10 +391,11 @@ extern "C" void *fn_8043EF4C(char *self)
 {
     float zero = lbl_80495DB0;
     char *node = self + 0x8;
+    void *vtable = lbl_804D3190;
 
     *(int *)(self + 0x8) = 0;
     *(int *)(self + 0xc) = 0;
-    *(void **)self = lbl_804D3190;
+    *(void **)self = vtable;
     *(int *)(self + 0x4) = 0;
     *(char **)(self + 0x8) = node;
     *(char **)(self + 0xc) = node;
