@@ -1320,6 +1320,12 @@ void LCDisable(void)
     __mtspr(920, rdHID2() & 0xEFFFFFFF);
 }
 
+void fn_8039A738(unsigned int a, unsigned int b, unsigned int c)
+{
+    __mtspr(0x39A, ((b >> 6) & 0x1F) | (a & ~7u));
+    __mtspr(0x39B, ((b << 2) & 0x7C) | c | 0x12);
+}
+
 void fn_8039A75C(unsigned int addr, unsigned int val, int count)
 {
     PPCMthid2((val >> 7) & 0x1F);
@@ -1346,9 +1352,9 @@ unsigned int fn_8039A780(unsigned int addr, unsigned int n)
 unsigned int fn_8039A820(void) { return PPCMfhid2() >> 24; }
 
 #pragma auto_inline on
-int fn_8039A82C(int n)
+int fn_8039A82C(unsigned int n)
 {
-    if (((unsigned int)(rdHID2() << 16) >> 20) > (unsigned int)n) {
+    if (((PPCMfhid2() >> 4) & 0xF) > n) {
     }
 }
 extern void __OSSaveFPUContext(int a, int b, void *c);
@@ -1361,6 +1367,27 @@ void OSSaveFPUContext(int a, int b)
 unsigned int fn_8039AD70(void)
 {
     return *(const unsigned int *)0x800000D4;
+}
+
+int fn_8039AD7C(unsigned char* ctx)
+{
+    register unsigned int gqr;
+
+    gqr = __mfspr(0x390);
+    *(unsigned int*)(ctx + 0x1A8) = gqr;
+    gqr = __mfspr(0x391);
+    *(unsigned int*)(ctx + 0x1AC) = gqr;
+    gqr = __mfspr(0x392);
+    *(unsigned int*)(ctx + 0x1B0) = gqr;
+    gqr = __mfspr(0x393);
+    *(unsigned int*)(ctx + 0x1B4) = gqr;
+    gqr = __mfspr(0x394);
+    *(unsigned int*)(ctx + 0x1B8) = gqr;
+    gqr = __mfspr(0x395);
+    *(unsigned int*)(ctx + 0x1BC) = gqr;
+    gqr = __mfspr(0x396);
+    *(unsigned int*)(ctx + 0x1C0) = gqr;
+    return 0;
 }
 
 #pragma global_optimizer reset
