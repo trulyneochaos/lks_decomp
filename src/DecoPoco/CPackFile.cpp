@@ -86,6 +86,16 @@ int GetFileFromPack__9CPackFileFPCcPv(CPackFile* self, const char* name, void* i
     return 0;
 }
 
+#pragma force_active on
+#pragma inline_depth 0
+char* GetFileType__9CPackFileFv(CPackFile* self)
+{
+    int unused;
+    return LoadPackage__9CPackFileFPcPvUi(self, (char*)self, &unused, 0);
+}
+#pragma inline_depth reset
+#pragma force_active reset
+
 #pragma inline_depth reset
 	
 
