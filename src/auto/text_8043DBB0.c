@@ -113,6 +113,10 @@ typedef struct {
     char *data;
 } Vec;
 
+typedef struct {
+    float x, y, z, w;
+} Quad;
+
 extern void fn_80449EF8(void *list, void *iterator);
 extern void *fn_80449F40(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
@@ -221,12 +225,12 @@ void fn_8043DCC8(unsigned char *self, unsigned char b) {
 
 void fn_8043DE48(Vec *self, float *src, int count)
 {
-    int i;
-    if (self->count < (unsigned char)count) {
-        self->count = (unsigned char)count;
-        for (i = 0; i < count; i++)
-            *(float *)(self->data + i * 0x20) = src[i * 8];
-    }
+    unsigned int off;
+    if (self->count >= (unsigned int)count)
+        return;
+    self->count = (unsigned char)count;
+    for (off = 0; off != (unsigned int)count * 0x20; off += 0x20)
+        *(float *)(self->data + off) = src[off / 4];
 }
 
 typedef unsigned char u8;
@@ -377,13 +381,11 @@ extern "C" void *fn_8043EF4C(char *self)
 }
 
 #pragma cplusplus on
-extern "C" void fn_8043F548(void *p, unsigned short id)
+extern "C" void fn_8043F548(void *p, int a)
 {
     FObj45 *o = *(FObj45 **)((char *)p + 0x10);
-    if (o != 0) {
-        o = *(FObj45 **)((char *)p + 0x10);
+    if (o != 0)
         o->s44(1);
-    }
 }
 #pragma cplusplus reset
 
