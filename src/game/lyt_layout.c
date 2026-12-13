@@ -125,6 +125,8 @@ extern "C" void fn_803848F8(void* p) { Dispatch803848D4* o = *(Dispatch803848D4*
 extern "C" void fn_80384918(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x14(); }
 
 extern "C" void fn_80384938(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x1C(); }
+
+extern "C" void fn_80384958(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x0C(); }
 #pragma cplusplus reset
 #pragma pop
 
