@@ -1530,6 +1530,11 @@ int TRKTargetStopped(void)
     return *p;
 }
 
+int fn_803DADD0(void)
+{
+    return *(int *)(gTRKCPUState + 0x80);
+}
+
 void TRKUARTInterruptHandler(void)
 {
 }
