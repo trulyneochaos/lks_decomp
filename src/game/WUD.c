@@ -1519,10 +1519,10 @@ void TRKTargetSetInputPendingPtr(void *p)
     *(void **)(gTRKState + 0xa0) = p;
 }
 
-void fn_803DAB98(void)
+int fn_803DAB98(void)
 {
-    *(int *)(gTRKState + 0x98) = 1;
-    (void)TRKTargetStopped();
+    *(volatile int *)(gTRKState + 0x98) = 1;
+    return 0;
 }
 
 int TRKTargetStopped(void)
@@ -7249,6 +7249,7 @@ int fn_803FCBD4(void)
 
 extern void fn_803F9A9C(void*, void*);
 extern void fn_803F7EB0(void*, void*);
+void fn_803FCCB4(void);
 extern void fn_803FDA28(int);
 extern void fn_803FDA34(void);
 extern void fn_803FCD14(void);
