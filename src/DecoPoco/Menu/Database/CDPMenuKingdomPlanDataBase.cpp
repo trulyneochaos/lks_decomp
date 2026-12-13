@@ -60,7 +60,7 @@ char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 
 int CDPMenuKingdomPlanDataBase::GetElemVal()
 {
-	return 0;
+	return (int)fn_8029EFF0(mValCount, mVal, 0x40);
 }
 
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
