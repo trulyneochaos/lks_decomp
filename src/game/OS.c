@@ -1309,6 +1309,18 @@ void fn_8039A6D8(void)
     OSRestoreInterrupts(enabled);
 }
 
+void LCDisable(void)
+{
+    unsigned int i;
+    register unsigned int hid2;
+
+    for (i = 0; i < 0x200; i++) {
+        __dcbi((void*)(0xE0000000 + i * 0x20), 0);
+    }
+    hid2 = rdHID2();
+    wrHID2(hid2 & 0xEFFFFFFF);
+}
+
 void fn_8039A75C(unsigned int addr, unsigned int val, int count)
 {
     PPCMthid2((val >> 7) & 0x1F);
@@ -4735,7 +4747,6 @@ void fn_803B5F48(unsigned int* out)
     *out = (unsigned int)&lbl_804F72A0[lbl_8055808C].value;
 }
 
-extern Unk_804F72A0 lbl_804F84A0[3];
 void fn_803B5FB8(unsigned int* out)
 {
     *out = (unsigned int)&lbl_804F84A0[lbl_80558090].value;
