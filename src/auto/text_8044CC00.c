@@ -916,6 +916,25 @@ void fn_80453414(TRKNodeList *list, void *data)
     }
 }
 
+void fn_804535A4(TRKNodeList *list, void *data)
+{
+    TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+
+    if (node->unk_0x0 == 0) {
+        list->unk_0x0 = node->unk_0x4;
+    } else {
+        ((TRKNode *)((char *)node->unk_0x0 + list->unk_0xA))->unk_0x4 = node->unk_0x4;
+    }
+    if (node->unk_0x4 == 0) {
+        list->unk_0x4 = node->unk_0x0;
+    } else {
+        ((TRKNode *)((char *)node->unk_0x4 + list->unk_0xA))->unk_0x0 = node->unk_0x0;
+    }
+    node->unk_0x0 = 0;
+    node->unk_0x4 = 0;
+    list->unk_0x8--;
+}
+
 void* fn_80453610(void* self, void* base)
 {
     if (base == 0)
