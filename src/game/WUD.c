@@ -21,6 +21,7 @@ extern void fn_8040B400(void);
 extern unsigned char *fn_8040B080(unsigned char *, unsigned int);
 extern void fn_8040C978(int, int, int);
 extern int lbl_80558400;
+extern unsigned char lbl_805583D8;
 extern unsigned char lbl_80550740[];
 extern char lbl_804D108C[];
 extern int fn_8040F710(int, int);
@@ -1634,6 +1635,34 @@ int fn_803DBD88(void)
     return 0x700;
 }
 
+extern unsigned char fn_803DCF2C(void);
+extern int fn_803DC1D0(int chan, int mode, void *dst, int *src);
+int fn_803DC61C(int *ctx, int offset, int *out)
+{
+    int result;
+
+    if (!fn_803DCF2C())
+        return 1;
+    if (fn_803D9F2C() == 0)
+        return 1;
+    *out = fn_803DC1D0(0xd1, 0, out, ctx);
+    switch (*out) {
+    case 0:
+        result = 1;
+        break;
+    case 1:
+        result = 0;
+        break;
+    case 2:
+        result = 2;
+        break;
+    default:
+        result = -1;
+        break;
+    }
+    return result;
+}
+
 void TRKUARTInterruptHandler(void)
 {
 }
@@ -2420,9 +2449,9 @@ void InitializeProgramEndTrap(void)
 {
     char *vector = (char *)PPCHalt;
 
-    fn_8000449C(&vector[4], &EndofProgramInstruction_80495188[0], 4);
-    ICInvalidateRange(&vector[4], 4);
-    DCFlushRange(&vector[4], 4);
+    fn_8000449C(vector + 4, EndofProgramInstruction_80495188, 4);
+    ICInvalidateRange(vector + 4, 4);
+    DCFlushRange(vector + 4, 4);
 }
 
 void TRKInitializeTarget(void)
