@@ -1364,8 +1364,10 @@ unsigned int fn_8039AD70(void)
 }
 
 #pragma global_optimizer reset
-void* OSGetStackPointer(void) {
-    return (void*)__builtin_frame_address(0);
+unsigned int OSGetStackPointer(void) {
+    register unsigned int sp;
+    __builtin_ppc_get_sp(sp);
+    return sp;
 }
 
 void* memset(void* dst, int val, unsigned long n);
@@ -5093,6 +5095,14 @@ void fn_803B782C(int n) {
         lbl_805580F4 = r;
         if (r >= s) lbl_805580F4 = r - s;
     }
+}
+
+void fn_803B7884(int enable)
+{
+    int level = OSDisableInterrupts();
+
+    lbl_805580F0 = (void (*)(void))enable;
+    OSRestoreInterrupts(level);
 }
 
 extern char lbl_804FB320[];
