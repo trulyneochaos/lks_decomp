@@ -8,7 +8,6 @@ typedef struct {
     unsigned char pad1[0x1FC];
 } Unk_804F72A0_600;
 extern Unk_804F72A0_600 lbl_804F72A0_600[];
-extern Unk_804F72A0_600 lbl_804F96A0_600[];
 void __OSFPRInit(void);
 void OSReport(const char *, ...);
 
@@ -1307,17 +1306,22 @@ void fn_8039A75C(unsigned int a, unsigned int b, int n)
     __mtspr(913, (b << 2) | (b >> 30) | 0x2);
 }
 
-unsigned int fn_8039A780(unsigned char *addr, unsigned int len)
+unsigned int fn_8039A780(unsigned int addr, unsigned int len)
 {
     unsigned int n = (len + 0x1F) >> 5;
     unsigned int blocks = (n + 0x7F) >> 7;
+    unsigned int chunk;
 
-    while (n >= 0x80) {
-        fn_8039A75C((unsigned int)addr, 0, 0);
-        n -= 0x80;
+    while (n != 0) {
+        if (n >= 0x80) {
+            fn_8039A75C(addr, 0, n);
+            n = 0;
+        } else {
+            fn_8039A75C(addr, 0, 0);
+            n -= 0x80;
+        }
         addr += 0x1000;
     }
-    fn_8039A75C((unsigned int)addr, 0, n);
     return blocks;
 }
 
@@ -1342,7 +1346,7 @@ unsigned int fn_8039AD70(void)
 
 #pragma global_optimizer reset
 void* OSGetStackPointer(void) {
-    return (void*)0;
+    return (void*)__builtin_frame_address(0);
 }
 
 void* memset(void* dst, int val, unsigned long n);
