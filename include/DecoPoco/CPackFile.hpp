@@ -54,5 +54,6 @@ class CPackFile : public CPackFileBase
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __dt__9CPackFileFv(CPackFile *, int);
+extern "C" char* GetFileType__9CPackFileFv(CPackFile *);
 
 #endif
