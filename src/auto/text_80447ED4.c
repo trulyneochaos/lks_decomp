@@ -46,18 +46,19 @@ unsigned short fn_804481CC(const unsigned char *volatile *cursor)
 {
     const unsigned char *bytes = *cursor;
     unsigned short value;
-    int first = bytes[0];
+    int c = bytes[0];
+    int second;
 
-    if ((first & 0x80) == 0) {
+    if ((c & 0x80) == 0) {
+        value = c;
         *cursor += 1;
-        value = first;
-    } else if ((first & 0xe0) == 0xc0) {
-        const unsigned char *next = *cursor + 2;
-        unsigned int second = bytes[1];
-        *cursor = next;
-        value = ((first & 0x1f) << 6) | (second & 0x3f);
+    } else if ((c & 0xe0) == 0xc0) {
+        second = bytes[1];
+        value = ((c & 0x1f) << 6) | (second & 0x3f);
+        *cursor += 2;
     } else {
-        value = ((first & 0x1f) << 12) | ((bytes[1] & 0x3f) << 6) | (bytes[2] & 0x3f);
+        second = bytes[1];
+        value = ((c & 0x1f) << 12) | ((second & 0x3f) << 6) | (bytes[2] & 0x3f);
         *cursor += 3;
     }
     return value;
