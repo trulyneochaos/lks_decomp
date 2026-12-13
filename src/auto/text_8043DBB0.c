@@ -136,6 +136,16 @@ public:
     virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
     virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44(int);
 };
+
+class FPtr {
+public:
+    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
+    virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
+    virtual void f28(); virtual void f2C(); virtual void f30(); virtual void f34();
+    virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44();
+    virtual void f48(); virtual void f4C(); virtual void f50(); virtual void f54();
+    virtual void f58(int, int, int);
+};
 #pragma cplusplus reset
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 extern void *lbl_80554200[];
@@ -209,23 +219,13 @@ void fn_8043DCC8(unsigned char *self, unsigned char b) {
     }
 }
 
-void fn_8043DE48(char *self, float *src, int count)
+void fn_8043DE48(Vec *self, float *src, int count)
 {
     int i;
-    if ((unsigned char)count < *(unsigned char *)(self + 1))
-        return;
-    *(unsigned char *)(self + 1) = count;
-    for (i = 0; i < count; i++) {
-        float *dst = (float *)(*(char **)(self + 4) + i * 0x20);
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-        dst[3] = src[3];
-        dst[4] = src[4];
-        dst[5] = src[5];
-        dst[6] = src[6];
-        dst[7] = src[7];
-        src += 8;
+    if (self->count < (unsigned char)count) {
+        self->count = (unsigned char)count;
+        for (i = 0; i < count; i++)
+            *(float *)(self->data + i * 0x20) = src[i * 8];
     }
 }
 
@@ -377,11 +377,13 @@ extern "C" void *fn_8043EF4C(char *self)
 }
 
 #pragma cplusplus on
-extern "C" void fn_8043F548(void *p, int a)
+extern "C" void fn_8043F548(void *p, unsigned short id)
 {
     FObj45 *o = *(FObj45 **)((char *)p + 0x10);
-    if (o != 0)
+    if (o != 0) {
+        o = *(FObj45 **)((char *)p + 0x10);
         o->s44(1);
+    }
 }
 #pragma cplusplus reset
 
