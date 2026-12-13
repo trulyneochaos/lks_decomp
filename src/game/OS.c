@@ -4745,6 +4745,15 @@ void fn_803B5F48(unsigned int* out)
     *out = (unsigned int)&lbl_804F72A0[lbl_8055808C].value;
 }
 
+void fn_803B5F68(unsigned int* out)
+{
+    if (lbl_805580BC != 0) {
+        *out = (unsigned int)&lbl_804F84A0[lbl_80558090];
+    } else {
+        *out = 0;
+    }
+}
+
 void fn_803B5FB8(unsigned int* out)
 {
     *out = (unsigned int)&lbl_804F84A0[lbl_80558090].value;
