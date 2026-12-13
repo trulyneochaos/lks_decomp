@@ -110,6 +110,18 @@ extern void fn_80449EF8(void *list, void *iterator);
 extern void *fn_80449F40(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
 extern void *lbl_804D3190;
+
+#pragma cplusplus on
+class FObj {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(int, int, int);
+};
+#pragma cplusplus reset
 extern int fn_803CE6C8(const void* a, const void* b, unsigned long n);
 extern void *lbl_80554200[];
 extern void fn_803DF160(void *, void *);
@@ -251,18 +263,22 @@ void fn_8043DF98(int normals, int texCoords)
     }
 }
 
-void *fn_8043E9C4(char *self)
+float lbl_80495DA8;
+float lbl_80495DAC;
+char *fn_8043E9C4(char *self)
 {
+    float one = lbl_80495DA8;
+    float two = lbl_80495DAC;
     *(char **)self = lbl_804D3138;
-    *(float *)(self + 0x34) = lbl_80495DA8;
-    *(float *)(self + 0x38) = lbl_80495DA8;
-    *(float *)(self + 0x3c) = lbl_80495DA8;
-    *(float *)(self + 0x40) = lbl_80495DA8;
-    *(float *)(self + 0x44) = lbl_80495DAC;
-    *(float *)(self + 0x48) = lbl_80495DAC;
-    *(float *)(self + 0x4c) = lbl_80495DAC;
-    memset(self + 0x50, 0, 1);
-    fn_803A67AC(self + 4);
+    *(float *)(self + 0x34) = one;
+    *(float *)(self + 0x38) = one;
+    *(float *)(self + 0x3c) = one;
+    *(float *)(self + 0x40) = one;
+    *(float *)(self + 0x44) = two;
+    *(float *)(self + 0x48) = two;
+    *(float *)(self + 0x4c) = two;
+    memset(&self[0x50], 0, 1);
+    fn_803A67AC(&self[4]);
     return self;
 }
 
@@ -285,7 +301,7 @@ void *fn_8043EB8C(void *self, int deleting)
     char *node;
     char *end;
     if (self == 0) {
-        return 0;
+        goto out;
     }
     *(char **)self = lbl_804D3168;
     end = (char *)self + 0x10;
@@ -297,12 +313,11 @@ void *fn_8043EB8C(void *self, int deleting)
         fn_803DF160(lbl_80554200[0], node);
         node = next;
     }
-    if ((char *)self + 0xc != 0) {
-        fn_80449E74((char *)self + 0xc, 0);
-    }
+    fn_80449E74((char *)self + 0xc, 0);
     if (deleting > 0) {
         __dl__FPv(self);
     }
+out:
     return self;
 }
 
@@ -329,18 +344,19 @@ extern "C" void *fn_8043ED30(char *self, void *key)
 #pragma cplusplus on
 extern "C" void *fn_8043EF4C(char *self)
 {
+    float zero = lbl_80495DB0;
     char *node = self + 0x8;
 
     *(int *)(self + 0x8) = 0;
     *(int *)(self + 0xc) = 0;
-    *(void **)(self + 0x0) = lbl_804D3190;
+    *(void **)self = lbl_804D3190;
     *(int *)(self + 0x4) = 0;
     *(char **)(self + 0x8) = node;
     *(char **)(self + 0xc) = node;
     *(int *)(self + 0x10) = 0;
     *(int *)(self + 0x14) = 0;
-    *(float *)(self + 0x18) = lbl_80495DB0;
-    *(float *)(self + 0x1c) = lbl_80495DB0;
+    *(float *)(self + 0x18) = zero;
+    *(float *)(self + 0x1c) = zero;
     *(unsigned char *)(self + 0x20) = 0;
     return self;
 }
