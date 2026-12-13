@@ -1309,10 +1309,9 @@ void fn_8039A6D8(void)
     OSRestoreInterrupts(enabled);
 }
 
-void fn_8039A75C(unsigned int a, unsigned int b, int n)
+void fn_8039A75C(unsigned int addr, unsigned int val, int count)
 {
-    __mtspr(912, ((b >> 7) & 0x1F) | (a & 0x1FFFFFFF));
-    __mtspr(913, (b << 2) | (b >> 30) | 0x2);
+    PPCMthid2((val >> 7) & 0x1F);
 }
 
 unsigned int fn_8039A780(unsigned int addr, unsigned int n)
@@ -1336,9 +1335,10 @@ unsigned int fn_8039A780(unsigned int addr, unsigned int n)
 unsigned int fn_8039A820(void) { return PPCMfhid2() >> 24; }
 
 #pragma auto_inline on
-unsigned int fn_8039A82C(unsigned int n)
+int fn_8039A82C(int n)
 {
-    return rdHID2();
+    if (((unsigned int)(rdHID2() << 16) >> 20) > (unsigned int)n) {
+    }
 }
 extern void __OSSaveFPUContext(int a, int b, void *c);
 #pragma global_optimizer off
@@ -4729,6 +4729,7 @@ void fn_803B5F08(unsigned int* out)
 }
 
 extern unsigned int lbl_8055808C;
+extern Unk_804F72A0 lbl_804F84A0[3];
 void fn_803B5F48(unsigned int* out)
 {
     *out = (unsigned int)&lbl_804F72A0[lbl_8055808C].value;
