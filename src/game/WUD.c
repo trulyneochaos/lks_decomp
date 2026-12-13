@@ -725,6 +725,7 @@ double fn_803D4F94(double x) {
 
 extern void (*lbl_8050F1AC[])(void);
 extern unsigned char gTRKCPUState[];
+extern unsigned char lbl_804C893C[];
 extern EXIControl Ecb_8050D4D0[];
 extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
@@ -1586,38 +1587,40 @@ int fn_803DAF4C(int bufferId)
     unsigned char msg[0x40];
     TRKEvent event;
 
-    fn_803DA6D8(msg, 0, 0x40);
+    fn_8000446C(msg, 0, 0x40);
+    *(unsigned int *)msg = 0x40;
     event.type = 0x90;
     event.id = *(unsigned int *)(gTRKCPUState + 0x80);
-    *(unsigned int *)msg = 0x40;
     msg[4] = 0x90;
     event.bufferId = *(unsigned int *)(gTRKCPUState + 0x2f8) & 0xffff;
     *(int *)(msg + 8) = bufferId;
-    return fn_803D8610((void *)((unsigned int)bufferId | 0x80000000), (const void *)msg, 0x40);
+    *(int *)(msg + 0xc) = event.bufferId;
+    return fn_803D8610((void *)bufferId, (const void *)msg, 0x40);
 }
 
 void TRKPostInterruptEvent(void)
 {
-    int eventType;
     TRKEvent event;
-    unsigned int exceptionID;
 
-    if (gTRKState[0x9c] != 0) {
-        *(unsigned int *)(gTRKState + 0x9c) = 0;
-        exceptionID = *(unsigned short *)(gTRKCPUState + 0x2f8);
-        if (exceptionID == 0xd00 || exceptionID == 0x700)
-            eventType = 5;
+    if (*(int *)(gTRKState + 0x9c) != 0) {
+        unsigned int exceptionID;
+        int eventType;
+
+        *(int *)(gTRKState + 0x9c) = 0;
+        exceptionID = *(unsigned int *)(gTRKCPUState + 0x2f8) & 0xffff;
+        if (exceptionID == 0xd00)
+            eventType = 3;
+        else if (exceptionID == 0x700)
+            eventType = 3;
         else
             eventType = 4;
         event.id = *(unsigned int *)(gTRKCPUState + 0x80);
         fn_803D7EF0(&event, eventType);
-        fn_803D7F08(&event);
     } else {
-        eventType = 3;
         event.id = *(unsigned int *)(gTRKCPUState + 0x80);
-        fn_803D7EF0(&event, eventType);
-        fn_803D7F08(&event);
+        fn_803D7EF0(&event, 5);
     }
+    fn_803D7F08(&event);
 }
 
 int fn_803DBD88(void);
@@ -2392,7 +2395,7 @@ extern void ICInvalidateRange(void *, unsigned long);
 extern void DCFlushRange(void *, unsigned long);
 extern char EndofProgramInstruction_80495188[];
 #pragma push
-#pragma optimization_level 1
+#pragma peephole off
 void TRK_board_display(const char *message)
 {
     OSReport(lbl_8049518C, message);
@@ -2410,7 +2413,7 @@ void InitializeProgramEndTrap(void)
 
 void TRKInitializeTarget(void)
 {
-    *(int *)(gTRKState + 0x98) = 1;
+    *(unsigned int *)(gTRKState + 0x98) = 1;
     *(unsigned int *)(gTRKState + 0x8c) = fn_803DA7AC();
     *(unsigned int *)lbl_8050F730 = 0xe0000000;
 }
@@ -2451,6 +2454,13 @@ int TRK_main(void)
         TRK_mainError_8050F738 = err;
     }
     return err;
+}
+
+void TRKLoadContext(OSContext *context, int id)
+{
+    unsigned character[8];
+    __sync();
+    context = (OSContext *)context;
 }
 
 void* fn_803DF29C(void* self, void* base)
