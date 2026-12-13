@@ -21,3 +21,13 @@ public:
     virtual void v30();
     virtual int v34(int a, int b);
 };
+
+extern "C" int fn_800E3348(void* p, int a, int b);
+extern "C" int fn_8004E878(Disp* self, int a, int b)
+{
+    int r = 0;
+    if (self->v34(a, b) != 0) {
+        r = fn_800E3348(*(void**)((char*)self + 0x28c), a, b);
+    }
+    return r;
+}
