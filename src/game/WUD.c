@@ -934,6 +934,21 @@ unsigned int SISetXY(unsigned int x, unsigned int y)
     return xy;
 }
 
+extern unsigned char lbl_8050D650[];
+extern int fn_803D748C(int, int, int, int, int);
+int fn_803D7698(void *p)
+{
+    unsigned char *base = lbl_8050D650;
+    int index = ((unsigned int)((unsigned char *)p - base)) / 0x20;
+    int *entry = &Packet_8050D590[index][0];
+    if (*entry == -1)
+        return 0;
+    if (!fn_803D748C(entry[1], entry[2], entry[3], entry[4], entry[5]))
+        return 0;
+    *entry = -1;
+    return 1;
+}
+
 #pragma optimize_for_size reset
 #pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
@@ -1007,7 +1022,7 @@ int TRKInitializeEventQueue(void)
 void TRKNubWelcome(void)
 {
     TRK_board_display("MetroTRK for Revolution v0.");
-    return;
+    lbl_8050D7B0.count = lbl_8050D7B0.count;
 }
 
 int TRKTerminateNub(void* arg) {
@@ -10900,6 +10915,13 @@ void fn_80429374(void)
     extern const char lbl_804D1A58[];
     extern void fn_8042939C(const char *, ...);
     fn_8042939C(lbl_804D1A58);
+}
+
+void fn_80429384(void)
+{
+    extern const char lbl_804D1A6C[];
+    extern void fn_8042939C(const char *, ...);
+    fn_8042939C(lbl_804D1A6C);
 }
 
 #pragma global_optimizer reset
