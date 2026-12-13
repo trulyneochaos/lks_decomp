@@ -37,25 +37,25 @@ extern "C" int fn_803CE8A4(char* a, const char* b);
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
 #pragma optimize_for_size on
-int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
+int GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv(CDPMenuKingdomPlanDataBase* self)
 {
-	return fn_8029F028(mListName);
+	return fn_8029F028(self->mListName);
 }
 #pragma optimize_for_size reset
-char* CDPMenuKingdomPlanDataBase::GetListName(int index)
+char* GetListName__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase* self, int index)
 {
-	return fn_8029EFA4(index, *(char**)this);
+	return fn_8029EFA4(index, self->mListName);
 }
 #pragma optimize_for_size reset
-char* CDPMenuKingdomPlanDataBase::GetListText(int index)
+char* GetListText__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase* self, int index)
 {
 	index = index + 0;
-	return fn_8029EFA4(index, *(char**)this);
+	return fn_8029EFA4(index, self->mListText);
 }
 
-char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
+char* GetListImage__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase* self, int index)
 {
-	return fn_8029EFA4(index, mListImage);
+	return fn_8029EFA4(index, self->mListImage);
 }
 
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
