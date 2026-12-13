@@ -45,7 +45,6 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-void *fn_803862C0(Self803862C0 *self, int deleting);
 #pragma cplusplus reset
 
 // --- auto/text_8038636C.c
@@ -69,6 +68,28 @@ typedef struct {
     unsigned int i : 1;
     unsigned int pad2 : 5;
 } Flags80386C74;
+
+#pragma cplusplus on
+void *fn_803862C0(Self803862C0 *self, int deleting)
+{
+    if (self != 0) {
+        void (*fn)(void *);
+        *(char **)self = lbl_804B1770;
+        fn = *(void (**)(void *))((char *)lbl_804B1770 + 0x18);
+        fn(self);
+        if (self->unk40 != 0) {
+            fn_803DF160(lbl_80557CD0, self->unk40);
+            self->unk40 = 0;
+        }
+        fn_803C552C(self->buf28, (void *)dtor_8004B298, 4, 4);
+        fn_80453698(&self->vt, 0);
+        if (deleting > 0) {
+            __dl__FPv(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
 
 int fn_80386BC0(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
