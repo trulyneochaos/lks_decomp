@@ -70,6 +70,9 @@ typedef struct {
 } Flags80386C74;
 
 #pragma cplusplus on
+void *fn_803862C0x(Self803862C0 *self, int deleting);
+#pragma cplusplus reset
+
 void *fn_803862C0(Self803862C0 *self, int deleting)
 {
     if (self != 0) {
@@ -89,7 +92,6 @@ void *fn_803862C0(Self803862C0 *self, int deleting)
     }
     return self;
 }
-#pragma cplusplus reset
 
 int fn_80386BC0(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
