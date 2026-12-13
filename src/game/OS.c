@@ -1312,13 +1312,11 @@ void fn_8039A6D8(void)
 void LCDisable(void)
 {
     unsigned int i;
-    register unsigned int hid2;
 
     for (i = 0; i < 0x200; i++) {
         __dcbi((void*)(0xE0000000 + i * 0x20), 0);
     }
-    hid2 = rdHID2();
-    wrHID2(hid2 & 0xEFFFFFFF);
+    PPCMthid2(PPCMfhid2() & 0xEFFFFFFF);
 }
 
 void fn_8039A75C(unsigned int addr, unsigned int val, int count)
@@ -1354,9 +1352,9 @@ int fn_8039A82C(int n)
 }
 extern void __OSSaveFPUContext(int a, int b, void *c);
 #pragma global_optimizer off
-void OSSaveFPUContext(int a, int b)
+void OSSaveFPUContext(void *context)
 {
-    __OSSaveFPUContext(a, b, &((OSCtxFPU *)a)->gpr[0]);
+    __OSSaveFPUContext(0, 0, context);
 }
 
 unsigned int fn_8039AD70(void)
