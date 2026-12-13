@@ -82,8 +82,12 @@ extern "C" void fn_803844F0(void *p)
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80384518(Dispatch803844F0 *self)
+extern "C" void fn_80384518(void *p)
 {
+    Dispatch803844F0 *self = *(Dispatch803844F0 **)((char *)p + 0x10);
+    if (self == 0) {
+        return;
+    }
     self->unk_0x48(0, 1);
 }
 
