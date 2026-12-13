@@ -39,6 +39,7 @@ extern "C" char* fn_802A0000(void*, int);
 extern "C" int areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(void*, CPackInfo::PackHeaderAccess);
 extern "C" void __dt__Q29CPackInfo16PackHeaderAccessFv(void*, int);
 extern "C" void __ct__9CPackInfoFv(void*);
+extern "C" void __dt__9CPackInfoFv(void*, int);
 extern "C" void __ct__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" char* GetFileName__Q29CPackInfo16PackHeaderAccessFv(void*);
 extern "C" int GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(void*);
@@ -111,7 +112,7 @@ char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 }
 char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 {
-	return fn_8029EFA4(index, *(char**)((char*)this + 0xc));
+	return fn_8029EFA4(index, mListImage);
 }
 
 int CDPMenuKingdomPlanDataBase::GetElemVal()
