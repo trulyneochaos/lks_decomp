@@ -80,14 +80,13 @@ unsigned char fn_80448260(const unsigned char *volatile *cursor)
 unsigned short fn_8044827C(unsigned char **pp)
 {
     int wide = 0;
-    unsigned char *s = *pp;
-    unsigned char c = s[0];
+    unsigned char c = **pp;
     unsigned short result;
     if ((0x81 <= c && c < 0xa0) || 0xe0 <= c) {
         wide = 1;
     }
     if (wide) {
-        result = (c << 8) | s[1];
+        result = (c << 8) | (*pp)[1];
         *pp += 2;
     } else {
         result = c;
@@ -177,17 +176,20 @@ extern "C" float fn_80449524(void *self)
     float value = object->unk_0x0C();
     return *(float *)((char *)self + 0x24) * value;
 }
-#pragma cplusplus reset
-double fn_80449588(void *self)
-{
-    typedef int (*Method)(void *);
-    void *object = *(void **)((char *)self + 0x48);
-    Method *methods = *(Method **)object;
-    int value = methods[4](object);
-    return *(float *)((char *)self + 0x28) * (double)value;
-}
-
 #pragma cplusplus on
+extern "C" float fn_80449588(void *self)
+{
+    class Dispatch {
+    public:
+        virtual void unk_0x08() = 0;
+        virtual void unk_0x0C() = 0;
+        virtual int unk_0x10() = 0;
+    };
+    Dispatch *object = *(Dispatch **)((char *)self + 0x48);
+    int value = object->unk_0x10();
+    return *(float *)((char *)self + 0x28) * (float)value;
+}
+#pragma cplusplus reset
 extern "C" float fn_804495EC(void *self)
 {
     class Dispatch {
