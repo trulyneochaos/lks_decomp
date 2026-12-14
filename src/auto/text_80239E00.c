@@ -9,7 +9,7 @@ typedef int s32;
 extern void OSLockMutex(void* mutex);
 extern void OSUnlockMutex(void* mutex);
 extern int OSSendMessage(void* queue, void* msg, s32 flags);
-extern int fn_8006E654(const char* fmt, const char* name, u32 a, u32 b, void* c, void* d, void* e);
+extern int fn_8006E654(const char* fmt, const char* name, u32 a, u32 b, void* c, void* d);
 extern char lbl_804D6FBC[];
 
 typedef struct UnkEntry80239E00 {
