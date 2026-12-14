@@ -1,7 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int fn_801336B4(void *self, void *p);
+#pragma cplusplus on
+class Obj13DA54 {
+public:
+    virtual void v08();
+    virtual void v0C();
+    virtual int v10();
+};
+extern "C" unsigned int fn_801336B4(void *self, void *p);
 
 typedef struct Buf {
     unsigned int a;
@@ -15,27 +22,19 @@ extern void *fn_80139F24(void *self, short v);
 extern void fn_8014D8F4(void *p, void *q);
 int fn_8013DA54(void *self, unsigned int arg, unsigned int n)
 {
-    struct {
-        unsigned int a;
-        unsigned short b;
-        unsigned char c;
-        unsigned int d;
-        unsigned int e;
-    } buf;
-    unsigned int r;
-    unsigned short v;
-    short s;
+    Buf buf;
+    void *obj;
+    int s;
 
     buf.a = arg;
     if (n != 4)
         return -1;
-    r = fn_801336B4(self, &buf);
-    v = r;
-    *(unsigned short *)&buf.b = v;
+    buf.b = fn_801336B4(self, &buf);
     buf.c = fn_801336B4(self, &buf);
     buf.d = fn_801336B4(self, &buf);
     buf.e = fn_801336B4(self, &buf);
-    s = (*(short (**)(void))(*(char **)((char *)self + 0x10) + 0x10))();
-    fn_8014D8F4(fn_80139F24(self, s), &buf.b);
+    obj = *(void **)((char *)self + 0x10);
+    s = ((int (*)(void *))(*(void ***)obj)[4])(obj);
+    fn_8014D8F4(fn_80139F24(self, (short)s), &buf.b);
     return 0;
 }
