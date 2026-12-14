@@ -24,15 +24,19 @@ void fn_801FB8F8(Arg_801FB8F8 *self)
     char *obj;
     char *str;
     int i;
-    char buf[16];
+    char *names[4];
+    char buf[64];
     unsigned long r;
 
     if (self->type == 0) {
         str = *(char **)&self->value;
     } else {
         i = self->type;
-        *(T4_801FB8F8 *)buf = *(T4_801FB8F8 *)lbl_80473A48;
-        sprintf(buf, lbl_8049D6D8, ((char **)buf)[i], ((char **)buf)[1]);
+        names[0] = *(char **)lbl_80473A48;
+        names[1] = *(char **)(lbl_80473A48 + 4);
+        names[2] = *(char **)(lbl_80473A48 + 8);
+        names[3] = *(char **)(lbl_80473A48 + 12);
+        sprintf(buf, lbl_8049D6D8, names[i], names[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
