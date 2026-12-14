@@ -13,6 +13,7 @@ extern float fn_8044B354(const void *);
 extern unsigned char fn_80449650(unsigned char *);
 extern float fn_80449658(void *);
 extern float fn_80449444(const void *);
+extern float fn_804497D8(void *);
 extern void *fn_8044B36C(const void *);
 extern unsigned short fn_8044A53C(void *, unsigned short);
 extern void fn_804452F4(Rec *, Rec *);
