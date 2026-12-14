@@ -8,7 +8,7 @@ extern int fn_8005FE94(int);
 extern int fn_80181F60(void *, int);
 extern void fn_800FB748(void *, const char *, int);
 extern char lbl_804658E4[];
-extern int fn_80163E90(void);
+extern int fn_80163E90(unsigned long);
 void fn_801045F0(char *self)
 {
     void *p;
