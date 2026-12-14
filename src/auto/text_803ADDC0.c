@@ -1562,6 +1562,16 @@ int __DVDGetAutoFatalMessaging(void)
     return FatalFunc_80557F28 != 0;
 }
 
+void __DVDPrintFatalMessage(void)
+{
+    void (*func)(void) = (void (*)(void))FatalFunc_80557F28;
+
+    if (FatalFunc_80557F28 == 0) {
+        return;
+    }
+    func();
+}
+
 void lowCallback(int type)
 {
     extern int lowIntType_80557F30;
@@ -1670,6 +1680,18 @@ extern unsigned long retraceCount;
 unsigned long VIGetRetraceCount(void)
 {
     return retraceCount;
+}
+
+int SCGetScreenSaverMode(void);
+extern int __VIDimmingFlag_Enable_80558000;
+int VIEnableDimming(int enable)
+{
+    int enabled = __VIDimmingFlag_Enable_80558000;
+    if (enable == 1 && SCGetScreenSaverMode() != 0) {
+        enable = 1;
+    }
+    __VIDimmingFlag_Enable_80558000 = enable;
+    return enabled;
 }
 
 int VIResetDimmingCount(void) { *(volatile int *)0x804F7148 = 0; return 1; }
