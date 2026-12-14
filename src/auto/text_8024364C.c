@@ -9,15 +9,15 @@ extern void PSMTXIdentity(void *);
 extern void PSMTXTransApply(void *, void *, float, float, float);
 extern void PSMTXConcat(void *, void *, void *);
 extern float lbl_8055CA68;
+extern float lbl_8055CA6C;
 void fn_8024364C_helper(void);
 
 void fn_8024364C(unsigned char *self, void *mtx, const float *pos, float a, float b)
 {
     unsigned char *node;
-    unsigned char *p;
+    float m[16];
     int i;
     int j;
-    unsigned int *cnt;
 
     node = *(unsigned char **)(self + 0x7d0);
     if (node) {
@@ -31,20 +31,21 @@ void fn_8024364C(unsigned char *self, void *mtx, const float *pos, float a, floa
                 continue;
             if (fn_802449D0(node, self + 0x998, *(float *)(self + 0x9a4), *(float *)(self + 0x9a8)) != 0)
                 continue;
-            *(unsigned short *)(node + 4) = 0xffff;
-            cnt = *(unsigned int **)(self + 0x7d4);
-            cnt[j / 4] = cnt[j / 4] + 1;
+            {
+                int *cnt = *(int **)(self + 0x7d4);
+                int k = j / 4;
+
+                cnt[k] = cnt[k] + 1;
+            }
             fn_80245680(node + 8, self + 0x28);
+            *(unsigned short *)(node + 4) = 0xffff;
         }
         PSMTXInverse(mtx, self + 0x7d8);
         *(float *)(self + 0x7e4) = lbl_8055CA68;
         *(float *)(self + 0x7f4) = lbl_8055CA68;
         *(float *)(self + 0x804) = lbl_8055CA68;
-        p = (unsigned char *)&i + 0x18;
-        PSMTXIdentity(p);
-        *(float *)((unsigned char *)&i + 0x8) = lbl_8055CA68;
-        *(float *)((unsigned char *)&i + 0xc) = lbl_8055CA68;
-        PSMTXTransApply(p, self + 0x48, lbl_8055CA68, lbl_8055CA68, 176.0f);
+        PSMTXIdentity(m);
+        PSMTXTransApply(m, self + 0x48, lbl_8055CA68, lbl_8055CA68, 0.9f);
         PSMTXConcat(self + 0x7d8, self + 0x48, self + 0x7d8);
         node = *(unsigned char **)(self + 0x7d0);
         for (i = 0; i < 0x40; i++, node += 0xac) {
