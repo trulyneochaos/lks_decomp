@@ -13,7 +13,7 @@ typedef struct {
 
 class Node5516 {
 public:
-    virtual void slot_s30();
+    virtual void slot_s30(Vec3_80156 *v);
     virtual void slot_s2c(Vec3_80156 *v);
 };
 
