@@ -1152,6 +1152,8 @@ unsigned int OSGetTick(void);
 #pragma pop
 long long __OSTimeToSystemTime(long long time);
 
+extern char lbl_804BFBD0[];
+extern char lbl_804BFBDC[];
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
 {
     unsigned int c;
