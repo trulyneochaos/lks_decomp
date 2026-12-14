@@ -5,7 +5,7 @@ extern float lbl_80559FB4;
 extern float lbl_80559FB8;
 extern float lbl_80559FC4;
 extern float lbl_80559FF0;
-extern int fn_80099334(void);
+extern void *fn_80099334(void);
 extern int fn_800994B4(void);
 int fn_800F1BC4(char *self)
 {
