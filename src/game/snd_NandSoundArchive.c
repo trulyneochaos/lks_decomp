@@ -95,7 +95,12 @@ int fn_8028273C(void) { return 0x178; }
 
 // --- auto/text_80282854.c
 #pragma push
-
+extern char lbl_8047BA5C[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void fn_8045BED0(const char *, int, const char *, ...);
+extern int NANDSeek(void *);
+extern int NANDRead(void *);
+extern void fn_8028A790(void *, void *, unsigned int);
 #pragma pop
 
 // --- auto/text_80282960.c
@@ -118,7 +123,7 @@ int fn_80282A6C(void *self, int param_2, int param_3)
     if (param_2 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x199, lbl_8047BA5C + 0x22f);
     }
-    total = *(int *)(p + 0x170) + *(int *)(p + 0x174);
+    total = *(unsigned int *)(p + 0x170) + *(unsigned int *)(p + 0x174);
     if (*(int *)(p + 0x18) + param_3 < total) {
         param_3 = ((total - *(int *)(p + 0x18)) + 0x1f) & ~0x1f;
     }
