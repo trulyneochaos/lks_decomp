@@ -13,11 +13,22 @@ extern void dtor_80068304(void *, int);
 
 typedef struct {
     unsigned short unk0;
+    unsigned short unk2;
     unsigned short flags;
-    char pad[0x7a];
+    char pad[0x78];
     int unk7c;
 } Obj801079C0;
 
+typedef struct {
+    int a;
+    int b;
+    int c;
+    int unk0c;
+    unsigned char unk10[0x1c];
+    unsigned char flags[9];
+} Args801079C0;
+
+char pad[0x78];
 int fn_801079C0(void *self, int *arg)
 {
     int arr[9];
@@ -27,8 +38,12 @@ int fn_801079C0(void *self, int *arg)
     int j;
     int count;
     int found;
+    int sel;
     Obj801079C0 *obj;
 
+    arr[0] = arg[0];
+    arr[1] = arg[1];
+    arr[2] = arg[2];
     fn_80107920(arg, arr, flags, 0x18);
     count = 0;
     obj = *(Obj801079C0 **)self;
@@ -45,7 +60,13 @@ int fn_801079C0(void *self, int *arg)
             }
         }
     }
-    if (!(fn_8008B3B8() != 0 && fn_8008AF58(3, 0, 0xf423f) != 0)) {
+    sel = 0;
+    if (fn_8008B3B8() != 0) {
+        if (fn_8008AF58(3, 0, 0xf423f) != 0) {
+            sel = 1;
+        }
+    }
+    if (!sel) {
         for (i = 0; i < count; i++) {
             if (flags[i] == 0) {
                 fn_80107B30(ev);
