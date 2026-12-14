@@ -22,3 +22,7 @@ typedef struct Template
     int unk_c;
 } Template;
 
+extern int fn_8008B0CC(void *, char *, void **, int *);
+extern int fn_8008B560(void *, void *, int);
+extern int fn_802BDE6C(Package *);
+
