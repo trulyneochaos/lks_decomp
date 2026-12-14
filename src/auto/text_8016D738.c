@@ -24,7 +24,8 @@ public:
     virtual void f56(); virtual void f57(); virtual void f58(); virtual void f59();
     virtual void f60(); virtual void f61(); virtual void f62(); virtual void f63();
     virtual void f64(); virtual void f65(); virtual void f66(); virtual void f67();
-    virtual void f68(); virtual void f69(); virtual void f70();     virtual void f71(); virtual void f711(); virtual void f72(Obj *);
+    virtual void f68(); virtual void f69(); virtual void f70();     virtual void f71();
+    virtual void f72(Obj *);
 };
 
 class Obj {
