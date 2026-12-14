@@ -3390,7 +3390,7 @@ void WUDSetVisibility(unsigned char a, unsigned char b);
 void reset_again_cb(void);
 
 extern void BTM_DeviceReset(unsigned int);
-extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
+extern int BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
 extern void reset_again_cb(void);
 extern unsigned char patch_install[];
 extern unsigned char install_num;
