@@ -5,7 +5,17 @@ typedef struct { int pad0[2]; V v; char c; char d; char pad1[2]; float len; } B;
 typedef struct { float x, y; } V2;
 typedef struct { int pad0; int unk_4; int unk_8; float unk_c; } Q;
 
-extern float PSVECMag(const V *);
+typedef struct { float x, y, z; } Vec3;
+
+extern float lbl_80559258;
+
+static inline float vecMag3(Vec3 *v)
+{
+    float x = v->x * v->x;
+    float y = v->y * v->y;
+    float z = v->z * v->z;
+    return MtxSqrt(x + y + z);
+}
 
 static inline void PSVECSubtract(const V *a, const V *b, V *out)
 {
@@ -22,38 +32,47 @@ typedef struct { float f[3]; } VV;
 extern float lbl_80559258;
 extern int fn_800A7B60(V2 *a, V2 *b, V2 *c, V2 *d);
 
-int fn_800A38B4(B *self, V *a, V *b, V *out, V *out2, E *flag)
+int fn_800A38B4(char *self, char *a, char *b, char *out, char *out2, char *flag)
 {
     int i;
     int n;
     int found;
-    Q *q;
-    E *e;
-    VV tmp;
-    VV d;
+    float tmp[3];
+    char *e;
 
-    if (self->pad0[1] == 0) {
+    if (*(int *)(self + 0x44) == 0) {
         return 0;
     }
-    q = (Q *)self->pad0[0];
-    n = q->unk_8;
+    n = **(int **)(self + 0x40);
     i = 0;
     found = 0;
     while (i < n) {
-        tmp.f[0] = 0.0f;
-        e = (E *)((char *)self->pad0[0] + i * 0x20);
-        if (fn_800A3C7C(e, (V *)((char *)self + 0x10), (V *)((char *)self + 8), (V *)&tmp,
-                       (V *)((char *)flag + 4), (char *)0)) {
-            d.f[0] = tmp.f[0] - a->x;
-            d.f[1] = tmp.f[1] - a->y;
-            d.f[2] = tmp.f[2] - a->z;
-            if (PSVECMag((V *)&d) < lbl_80559258) {
+        tmp[0] = 0.0f;
+        tmp[1] = 0.0f;
+        tmp[2] = 0.0f;
+        e = (char *)(*(int *)(self + 0x44) + i * 0x20);
+        if (fn_800A3C7C(e, (char *)self + 0x10, b, tmp,
+                       (void *)(flag + 4), e + 4)) {
+            float d[3];
+
+            PSVECSubtract((void *)tmp, (void *)b, (void *)d);
+            if (PSVECMag((void *)d) < lbl_80559258) {
                 found = 1;
-            }
-            if (!found) {
-                i = n;
+                *(float *)(out + 0) = tmp[0];
+                *(float *)(out + 4) = tmp[1];
+                *(float *)(out + 8) = tmp[2];
+                if (flag != 0) {
+                    *(float *)(flag + 0x8) = tmp[0];
+                    *(float *)(flag + 0xc) = tmp[1];
+                    *(float *)(flag + 0x10) = tmp[2];
+                }
+                if (out2 != 0) {
+                    *(char **)(out2 + 8) = (char *)(n + (i * 0x20 + 0x20));
+                    *(char **)(out2 + 0xc) = (char *)(n + i * 0x20);
+                }
             }
         }
+        i++;
     }
-    return 0;
+    return found;
 }
