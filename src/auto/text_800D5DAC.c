@@ -24,3 +24,31 @@ struct Entry800D5DAC {
 };
 #pragma pop
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma push
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" void fn_800D5DAC(short id, const char* first, const char* second)
+{
+    char* list = fn_80059AB4() + 0x1614;
+    Entry800D5DAC entry;
+    entry.id = id;
+    strcpy(entry.first, first);
+    strcpy(entry.second, second);
+    void* node;
+    if (!*(bool*)(list + 0x34)) {
+        node = 0;
+    } else {
+        Entry800D5DAC* copy = new (list + 0x10) Entry800D5DAC;
+        if (!copy) {
+            node = 0;
+        } else {
+            memcpy(copy, &entry, sizeof(entry));
+            node = fn_8008FBA8(list, copy);
+        }
+    }
+    fn_800906B4(list, node);
+    dtor_8004B6C8(&entry, 0);
+}
+#pragma pop
