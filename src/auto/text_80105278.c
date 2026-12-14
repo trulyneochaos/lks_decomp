@@ -13,3 +13,21 @@ public:
 int fn_80105278(char *self, unsigned int idx);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+int fn_80105278(char *self, unsigned int idx) {
+    V5278 *p;
+    int result;
+    if (idx >= 8) {
+        return 0;
+    }
+    p = (V5278 *)(idx * 0xc4 + (int)self + 0x364);
+    result = 0;
+    if (p->v10() != 0) {
+        if (p->v34() != 0) {
+            result = 1;
+        }
+    }
+    return result;
+}
+#pragma cplusplus reset
