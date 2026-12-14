@@ -20,14 +20,14 @@ typedef struct ListHead {
     struct ListHead *end;
 } ListHead;
 
-static inline ListHead *ListInit(void)
+static inline void ListInit(void)
 {
     ListHead *list;
     int level;
 
     level = OSDisableInterrupts();
-    list = (ListHead *)lbl_804DFA44;
     if (lbl_80557AC0 == 0) {
+        list = (ListHead *)lbl_804DFA44;
         *(void **)(lbl_804DFA44 + 0x4) = 0;
         *(void **)(lbl_804DFA44 + 0x8) = 0;
         *(void **)lbl_804DFA44 = 0;
@@ -37,24 +37,26 @@ static inline ListHead *ListInit(void)
         lbl_80557AC0 = 1;
     }
     OSRestoreInterrupts(level);
-    return list;
 }
 
 void fn_8027D14C(char *self, int a, int len)
 {
+    ListHead *head = (ListHead *)lbl_804DFA44;
     char *end = self + len;
-    ListHead *head;
+    ListHead *cur;
+    ListHead *first;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     ListInit();
-    head = (ListHead *)lbl_804DFA44;
-    for (head = (ListHead *)head->next; head != (ListHead *)(lbl_804DFA44 + 0x4); head = (ListHead *)head->next) {
-        if (head == 0) {
+    first = (ListHead *)head->next;
+    while (first != (ListHead *)(lbl_804DFA44 + 0x4)) {
+        cur = first;
+        if (cur == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F84, 0x23d, lbl_804A8F60, 0);
         }
-        ((void (*)(void *, char *, char *)) *(void **)((char *)head + 0x4))(head, self, end);
+        first = (ListHead *)cur->next;
+        ((void (*)(void *, char *, char *)) cur->end)(cur, self, end);
         ListInit();
-        head = (ListHead *)lbl_804DFA44;
     }
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
