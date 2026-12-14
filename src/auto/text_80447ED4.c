@@ -12,6 +12,29 @@ typedef struct TRKNodeList {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+// Positions consumed or produced by the text writer's layout pass, in the
+// original's member order (float members scaled from int sizes).
+typedef struct Nw4rTextPos {
+    int field_0x00;
+    int field_0x04;
+    float x;
+    int field_0x0c;
+    int field_0x10;
+    int field_0x14;
+    int field_0x18;
+    int field_0x1c;
+    int field_0x20;
+    float scaleX;
+    float scaleY;
+    float lineHeight;
+    int field_0x34;
+    int field_0x38;
+    int field_0x3c;
+    int field_0x40;
+    int field_0x44;
+    void *layout;
+} Nw4rTextPos;
+
 extern char lbl_804D4850[];
 
 typedef struct LinkNode {
