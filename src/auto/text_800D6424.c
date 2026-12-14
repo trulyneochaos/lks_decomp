@@ -44,12 +44,4 @@ int fn_800D6424(unsigned char *self)
     }
     return 2;
 }
-extern char lbl_8046361D[];
-extern void *lbl_80557568;
-extern void *fn_8005631C(void *, int);
-extern void fn_80056AF0(void *, int, int);
-extern void fn_802C5548(void *);
-extern void fn_802C558C(void *, void *);
-extern void fn_802C5594(void *);
-extern void dtor_8004B6C8(void *, int);
 
