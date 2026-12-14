@@ -15,7 +15,7 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int fn_80330024(int **, int **);
 
 typedef struct Unk80330280_0 {
-    u32 unk0;
+    void *table;
 } Unk80330280_0;
 
 typedef struct Unk80330280_1 {
@@ -24,11 +24,57 @@ typedef struct Unk80330280_1 {
 
 typedef struct Unk80330280_2 {
     u32 unk0;
-    u32 unk4;
+    u16 unk4;
+    u16 unk6;
     u32 unk8;
 } Unk80330280_2;
 
 typedef struct Unk80330280_3 {
-    u8 pad0[0xc];
-    u16 unkC;
+    u32 table;
 } Unk80330280_3;
+
+void *fn_80330280(Unk80330280_0 *arg0, Unk80330280_1 *arg1)
+{
+    Unk80330280_2 *v;
+    Unk80330280_2 *t;
+    u8 *base;
+    u32 n;
+    u32 idx;
+    u32 sh;
+    void *key;
+    void *tmp;
+
+    if (arg1 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
+    }
+    if (arg0->table == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
+    }
+    n = arg1->unk0;
+    base = (u8 *)arg1 + 4;
+    if (((Unk80330280_3 *)arg0->table)->table == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, (const char *)&lbl_80556A40, (const char *)&lbl_80556CA8);
+    }
+    v = (Unk80330280_2 *)((u8 *)arg0->table + 8);
+    key = (void *)((u8 *)arg0->table + v->unk6 * 16 + 8);
+    for (;;) {
+        u16 cur = v->unk4;
+        if ((cur & 0xfff) < n) {
+            idx = (cur >> 3) & 0x1fff;
+            sh = cur & 7;
+            if (((s8)base[idx] >> sh) & 1) {
+                t = (Unk80330280_2 *)((u8 *)arg0->table + cur * 16 + 8);
+            } else {
+                t = (Unk80330280_2 *)((u8 *)arg0->table + cur * 16 + 8);
+            }
+        } else {
+            t = (Unk80330280_2 *)((u8 *)arg0->table + cur * 16 + 8);
+        }
+        v = t;
+        if (v->unk0 < ((Unk80330280_1 *)&t->unk4)->unk0) {
+            continue;
+        }
+        break;
+    }
+    return v;
+}
