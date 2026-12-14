@@ -55,10 +55,12 @@ extern "C" void fn_80090B8C(void* a, int b, int c, void* d);
 
 extern "C" int fn_80113A4C(Obj_80113A4C* self, int a, int b, int c)
 {
+    char buf[0x38];
+    char out[0x10];
     if (self->v34() != 0) {
-        int r = self->vB4((char*)self + 0x18, c);
+        int r = self->vB4(buf, c);
         if (r != 0)
-            fn_80090B8C((char*)self + 0x18, a, b, (char*)self + 0x8);
+            fn_80090B8C(buf, a, b, out);
         return r;
     }
     return 0;
