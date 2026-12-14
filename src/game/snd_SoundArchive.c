@@ -129,10 +129,6 @@ void fn_80289F74(void* self) {
 
 // --- auto/text_8028A1DC.c
 #pragma push
-struct Len008 {
-    char pad[8];
-    char str[1];
-};
 
 #pragma pop
 
