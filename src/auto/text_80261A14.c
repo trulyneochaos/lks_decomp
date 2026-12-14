@@ -7,7 +7,7 @@ extern int fn_80231BAC(unsigned short);
 extern unsigned short fn_8023146C(void*);
 typedef int (*GetIdFn)();
 #pragma cplusplus on
-extern void fn_80344094(void* dst, void* src);
+extern "C" void fn_80344094(void* dst, void* src);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -38,20 +38,22 @@ extern "C" void fn_80261A14(void* arg0, char* self)
     int skip;
 
     if ((unsigned int)(*(int*)(self + 0x214) + 0x10000) == 0xffff) {
-        skip = 0;
-    } else if (*(int*)(self + 0x5ec) == 0) {
+        goto copy;
+    }
+    if (*(int*)(self + 0x5ec) == 0) {
         skip = 0;
     } else {
-        if (findObject(self) == 0) {
-            skip = 0;
-        } else {
+        if (findObject(self) != 0) {
             skip = fn_8023146C(self + 0x5ec) != 0xffff;
+        } else {
+            skip = 0;
         }
     }
 
     if (skip) {
         fn_80344094(arg0, self);
     } else {
+copy:
         *(Vec61*)arg0 = *(Vec61*)(self + 0x50c);
     }
 }
