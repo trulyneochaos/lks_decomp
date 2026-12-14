@@ -1330,7 +1330,7 @@ extern void strncpy(void *, const void *, int);
 void nandRemoveTailToken(char *dst, const char *src)
 {
     int n;
-    unsigned int i;
+    int i;
     const char *p;
 
     if (src[0] == '/' && src[1] == 0) {
@@ -1339,47 +1339,45 @@ void nandRemoveTailToken(char *dst, const char *src)
         return;
     }
     n = strlen(src) - 1;
-    i = n + 1;
-    p = src + n;
-    while (i-- != 0) {
+    for (i = n; i >= 0; i--) {
+        p = src + i;
         if (*p == '/') {
-            if (n != 0) {
-                strncpy(dst, src, n);
-                dst[n] = 0;
+            if (i != 0) {
+                strncpy(dst, src, i);
+                dst[i] = 0;
                 return;
             }
             dst[0] = '/';
             dst[1] = 0;
             return;
         }
-        n--;
-        p--;
     }
 }
 
-void nandGetHeadToken(char *arg0, char *arg1, char *arg2) {
-    unsigned int i;
-    char *p;
+void nandGetHeadToken(char *head, char *rest, const char *path) {
+    int i;
+    const char *p;
+    const char *q;
 
-    p = arg2;
-    for (i = 0; i <= strlen(arg2); i++) {
-        if (*p == 0x2f) {
-            strncpy(arg0, arg2, i);
-            arg0[i] = 0;
-            if (p[1] == 0) {
-                arg1[0] = 0;
+    p = path;
+    for (i = 0; i <= strlen(path); i++, p++) {
+        if (*p == '/') {
+            strncpy(head, path, i);
+            q = p + 1;
+            head[i] = 0;
+            if (*q == 0) {
+                rest[0] = 0;
                 return;
             }
-            strcpy(arg1, p + 1);
+            strcpy(rest, q);
             return;
         }
         if (*p == 0) {
-            strncpy(arg0, arg2, i);
-            arg0[i] = 0;
-            arg1[0] = 0;
+            strncpy(head, path, i);
+            head[i] = 0;
+            rest[0] = 0;
             return;
         }
-        p++;
     }
 }
 
@@ -1410,17 +1408,19 @@ void nandReportErrorCode(void)
 {
 }
 
+extern int nandIsRelativePath(const char *);
 void nandGenerateAbsPath(char *absPath, const char *path)
 {
+    int len;
+
     if (strlen(path) == 0) {
         strcpy(absPath, "");
-    } else if (nandIsRelativePath(path)) {
+    } else if (nandIsRelativePath(path) != 0) {
         nandConvertPath(absPath, s_currentDir_804C8A40, path);
     } else {
-        unsigned int len = 0xFFFFFFFF;
         strcpy(absPath, path);
         len = strlen(absPath);
-        if (len > 0) {
+        if (len != 0) {
             if ((absPath[len - 1] == '/') && (len - 1 != 0)) {
                 absPath[len - 1] = '\0';
             }
@@ -1435,17 +1435,20 @@ void nandShutdownCallback(int result, int *done);
 int nandOnShutdown_803E4A4C(int chan, unsigned int flags)
 {
     volatile int done;
-    unsigned long long start;
-    unsigned long long ticks;
-    void (*cb)(int, void *);
+    long long start;
+    long long elapsed;
+    unsigned int busyClock;
+    unsigned int ms;
 
     if (chan == 0 && flags == 2) {
         done = 0;
         start = OSGetTime();
-        cb = (void (*)(int, void *))nandShutdownCallback;
-        ISFS_ShutdownAsync(cb, (void *)&done);
-        while ((ticks = (unsigned int)((OSGetTime() - start) / (*(unsigned int *)0x800000F8 / 4000))) < 500) {
-            if (done)
+        ISFS_ShutdownAsync((void (*)(int, void *))nandShutdownCallback, (void *)&done);
+        busyClock = *(unsigned int *)0x800000F8;
+        while (done == 0) {
+            elapsed = OSGetTime() - start;
+            ms = busyClock / 4000;
+            if ((unsigned int)(elapsed / ms) >= 500)
                 break;
         }
     }
@@ -1477,7 +1480,7 @@ extern char s_currentDir_804C8A40[];
 void fn_803E4E44(int result, void* block)
 {
     if (result == 0) {
-        int level = OSDisableInterrupts();
+        unsigned long level = OSDisableInterrupts();
         strcpy(s_currentDir_804C8A40, (char*)block + 0x34);
         OSRestoreInterrupts(level);
     }
@@ -1486,8 +1489,9 @@ void fn_803E4E44(int result, void* block)
 
 int NANDGetCurrentDir(char* path)
 {
+    int initialized = nandIsInitialized();
     int level;
-    int initialized = s_libState_80558338 == 2 ? 1 : 0;
+
     if (!initialized)
         return -128;
     level = OSDisableInterrupts();
@@ -1501,11 +1505,8 @@ extern char s_homeDir_8050FEC0[];
 #pragma opt_branch off
 int NANDGetHomeDir(char* path)
 {
-    int initialized;
-    if (s_libState_80558338 == 2)
-        initialized = 1;
-    else
-        initialized = 0;
+    int initialized = nandIsInitialized();
+
     if (!initialized)
         return -128;
     strcpy(path, s_homeDir_8050FEC0);
@@ -3509,13 +3510,13 @@ void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsi
     memset(arg0, 0, 0xF0A0);
     *(int *)((char *)arg0 + 4) = arg1;
     *(int *)arg0 = 0x5749424E;
-    if (wcscmp(arg2, (unsigned short *)lbl_805572A0) == 0) {
-        wcsncpy((unsigned short *)((char *)arg0 + 0x20), lbl_805572A4, 0x20);
+    if (wcscmp(arg2, *(unsigned short **)lbl_805572A0) == 0) {
+        wcsncpy((unsigned short *)((char *)arg0 + 0x20), *(unsigned short **)lbl_805572A4, 0x20);
     } else {
         wcsncpy((unsigned short *)((char *)arg0 + 0x20), arg2, 0x20);
     }
-    if (wcscmp(arg3, (unsigned short *)lbl_805572A0) == 0) {
-        wcsncpy((unsigned short *)((char *)arg0 + 0x60), lbl_805572A4, 0x20);
+    if (wcscmp(arg3, *(unsigned short **)lbl_805572A0) == 0) {
+        wcsncpy((unsigned short *)((char *)arg0 + 0x60), *(unsigned short **)lbl_805572A4, 0x20);
     } else {
         wcsncpy((unsigned short *)((char *)arg0 + 0x60), arg3, 0x20);
     }
