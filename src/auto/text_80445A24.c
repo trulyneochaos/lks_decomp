@@ -176,7 +176,10 @@ extern "C" void fn_80447D7C(V4 *out, int unused, int type, int *p)
         l.x1 = a.x; l.y1 = a.y;
         break;
     }
-    *out = l;
+    *(int *)&out->x0 = *(int *)&l.x0;
+    *(int *)&out->y0 = *(int *)&l.y0;
+    *(int *)&out->x1 = *(int *)&l.x1;
+    *(int *)&out->y1 = *(int *)&l.y1;
 }
 
 extern "C" char lbl_80554220[];
