@@ -1654,7 +1654,6 @@ int DVDGetCommandBlockStatus(DVDCommandBlock *arg)
 {
     extern char __DVDStopMotorCommandBlock[];
     extern unsigned int executing_80557F10;
-    DVDCommandBlock *base = (DVDCommandBlock *)__DVDStopMotorCommandBlock;
     int result;
     int enabled = OSDisableInterrupts();
 
@@ -1663,7 +1662,7 @@ int DVDGetCommandBlockStatus(DVDCommandBlock *arg)
     } else if (*(volatile int *)((char *)arg + 0xc) == 5) {
         result = 4;
     } else {
-        if (executing_80557F10 == (unsigned int)base) {
+        if (executing_80557F10 == (unsigned int)(DVDCommandBlock *)__DVDStopMotorCommandBlock) {
             DVDCommandBlock *cur = __DVDGetNextWaitingQueue();
             if (cur != 0) {
                 if (arg == cur) {
@@ -1671,7 +1670,7 @@ int DVDGetCommandBlockStatus(DVDCommandBlock *arg)
                 } else {
                     result = *(volatile int *)((char *)arg + 0xc);
                 }
-            } else if (arg == base) {
+            } else if (arg == (DVDCommandBlock *)__DVDStopMotorCommandBlock) {
                 result = 0;
             } else {
                 result = *(volatile int *)((char *)arg + 0xc);
