@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 static int lbl_80556890 = 0x3d;
+#define R(p) ((void *)(p))
 extern float lbl_8055DF2C;
 extern void *fn_80166CB8(void *, int);
 extern unsigned char fn_80166050(void *, int);
@@ -12,3 +13,29 @@ extern int fn_80164CD8(void *, int, float);
 extern void *fn_80166698(void);
 extern void fn_801669A8(void *, int, int);
 
+void fn_802DE4A0(unsigned char *self)
+{
+    char *obj = fn_80166CB8(*(void **)(self + 4), lbl_80556890);
+    if (obj == 0) {
+        return;
+    }
+    if (self[0x13c] == 1) {
+        fn_80165370(obj, 0xa + fn_80166050(obj, lbl_80556890), lbl_80556890);
+        if (fn_80166050(obj, lbl_80556890) >= 0xff - 0xa) {
+            self[0x13c] = 3;
+            fn_80165370(obj, 0xff, lbl_80556890);
+            fn_801649F8(obj, lbl_80556890);
+            fn_801648D8(obj, 3, lbl_80556890);
+            fn_80164CD8(obj, 3, lbl_8055DF2C);
+        }
+    } else if (self[0x13c] == 2) {
+        fn_80165370(obj, fn_80166050(obj, lbl_80556890) - 0xa, lbl_80556890);
+        if (fn_80166050(obj, lbl_80556890) <= 0xa) {
+            self[0x13c] = 0;
+            fn_80165370(obj, 0, lbl_80556890);
+            if (self[0xc] == 0 && self[0xd] == 0) {
+                fn_801669A8(fn_80166698(), lbl_80556890, 0);
+            }
+        }
+    }
+}
