@@ -35,6 +35,14 @@ static inline Vec4 copyVec4(Vec4 v)
     return v;
 }
 
+static inline void copyMemberVec4(Vec4* dst, const Vec4* src)
+{
+    dst->v[0] = src->v[0];
+    dst->v[1] = src->v[1];
+    dst->v[2] = src->v[2];
+    dst->v[3] = src->v[3];
+}
+
 void fn_802BA498(Unk802BA498* self, Vec4* color)
 {
     char m1[0xc0];
@@ -51,10 +59,10 @@ void fn_802BA498(Unk802BA498* self, Vec4* color)
     fn_801AD530(m1, lbl_8055D8E4, lbl_8055D8E4, lbl_8055D8D4);
     fn_801AD418(m1, 30);
     fn_802B97FC(self->unk_0x24, 255, 255, 255, 26);
-    ((float*)&c1)[0] = ((float*)color)[0];
-    ((float*)&c1)[1] = ((float*)color)[1];
-    ((float*)&c1)[2] = ((float*)color)[2];
-    ((float*)&c1)[3] = ((float*)color)[3];
+    c1.v[0] = color->v[0];
+    c1.v[1] = color->v[1];
+    c1.v[2] = color->v[2];
+    c1.v[3] = color->v[3];
     fn_802B9810(self->unk_0x24, self->unk_0x4, self->unk_0x14, &c1);
     fn_802E87A0();
     fn_8018A8E4();
@@ -65,9 +73,9 @@ void fn_802BA498(Unk802BA498* self, Vec4* color)
     fn_801AD530(m2, lbl_8055D8D4, lbl_8055D8D4, lbl_8055D8D4);
     fn_801AD418(m2, 30);
     fn_802B97FC(self->unk_0x40, 255, 255, 255, 255);
-    ((float*)&c2)[0] = ((float*)color)[0];
-    ((float*)&c2)[1] = ((float*)color)[1];
-    ((float*)&c2)[2] = ((float*)color)[2];
-    ((float*)&c2)[3] = ((float*)color)[3];
+    c2.v[0] = color->v[0];
+    c2.v[1] = color->v[1];
+    c2.v[2] = color->v[2];
+    c2.v[3] = color->v[3];
     fn_802B9810(self->unk_0x40, self->unk_0x8, self->unk_0x18, &c2);
 }
