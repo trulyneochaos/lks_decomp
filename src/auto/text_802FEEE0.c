@@ -43,7 +43,11 @@ public:
     virtual unsigned int* GetColor(unsigned int*, int);
 };
 
-extern "C" void fn_802FEEE0(unsigned int*, void*, int);
+extern "C" inline unsigned int* GetSourceColor(void* p, unsigned int* temp, int index)
+{
+    return ((ColorSource*)p)->GetColor(temp, index);
+}
+#pragma cplusplus off
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
