@@ -19,3 +19,4 @@ typedef struct {
     Pair_800D77B4 arr[6];
     unsigned char flags;
 } S800D77B4;
+
