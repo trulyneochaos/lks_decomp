@@ -103,7 +103,6 @@ void fn_80289F54(void* self) {
     fn_8028AF84(*(char**)((char*)self + 4));
 }
 
-void fn_8028B170(void* p);
 typedef void (*Fn8028A1DC)(void *, int, int, char *, int, int);
 typedef int (*Fn8028B170)(void *, void *, void *);
 
