@@ -9,10 +9,10 @@ int fn_80271A50(unsigned char *p, int idx)
     *p = 0x11;
     if (e != 0) {
         p[1] = e->b | 0x80;
-        p[2] = e->c[6] | 0x80;
-        p[3] = e->d | 0x80;
-        p[4] = e->e;
-        p[5] = e->f;
+        p[2] = e->d | 0x80;
+        p[3] = e->e | 0x80;
+        p[4] = e->f;
+        p[5] = e->g;
     } else {
         p[1] = 0xff;
         p[2] = 0xff;
