@@ -8,6 +8,8 @@ int fn_80176A2C(void *self)
 {
     float a = fn_8016F998((char *)self + 0x10);
     float b = fn_8016F998((char *)self + 8);
-    float r = fn_803D4D3C(b, a);
-    fn_8016FB88(self, r);
+    double d = fn_803D4D3C(b, a);
+    int ok = 1;
+    fn_8016FB88(self, d);
+    return ok;
 }
