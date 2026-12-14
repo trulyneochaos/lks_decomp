@@ -3,9 +3,10 @@
 
 typedef struct {
     void *vtbl;             // 0x00
-    int state;              // 0x04
+    unsigned char state;    // 0x04
+    unsigned char pad[3];   // 0x05
     void *tl;               // 0x08
-    unsigned char pad[8];   // 0x0c
+    unsigned char pad2[8];  // 0x0c
     float angle;            // 0x14
 } Unk8018B2E4;
 
