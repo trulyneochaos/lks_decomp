@@ -5,7 +5,9 @@ typedef struct {
 } NameTbl;
 
 typedef struct {
-    float v[3];
+    int x;
+    int y;
+    int z;
 } Vec3_801FAD5C;
 
 extern int sprintf(char *dst, const char *fmt, ...);
@@ -21,3 +23,36 @@ extern const char lbl_8049D6C8[];
 extern const char lbl_8049D6D8[];
 extern const NameTbl lbl_80473900;
 extern const char lbl_80473910[];
+
+int fn_801FAD5C(int *self)
+{
+    int v;
+    char buf[0x40];
+    Vec3_801FAD5C vec;
+    Vec3_801FAD5C vec2;
+    void *obj;
+
+    if (self[0] == 0) {
+        v = self[1];
+    } else {
+        NameTbl tbl;
+
+        tbl = lbl_80473900;
+        sprintf(buf, lbl_8049D6D8, tbl.s[self[0]]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        v = 0;
+    }
+    obj = (void *)fn_800B3CE4(fn_800AEE70(), v);
+    if (obj == 0) {
+        OSReport(lbl_80473910 + 0xc0, v);
+    } else {
+        fn_801813B0((char *)self + 8, &vec);
+        vec2 = vec;
+        fn_80261B48((int)obj, &vec2);
+    }
+    return 1;
+}
