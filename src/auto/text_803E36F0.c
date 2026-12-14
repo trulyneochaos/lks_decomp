@@ -1412,7 +1412,7 @@ void nandGetStatusCallback(int result, void *block)
     (*(void (**)(int, void *))((char *)block + 4))(result, block);
 }
 #pragma dont_inline reset
-extern int nandGetStatus(void*, void*, void**, int, int);
+extern int nandGetStatus(const char*, void*, void**, int, int);
 #pragma push
 #pragma optimize_for_size on
 int NANDGetStatus(void* path, void* status)
