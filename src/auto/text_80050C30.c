@@ -53,7 +53,7 @@ public:
     virtual void slotB4();
     virtual void slotB8();
     virtual void slotBC();
-    virtual void slotC0(int v);
+    virtual void slotC0(int v) = 0;
 };
 
 extern "C" short lbl_8055AA38;
@@ -70,9 +70,8 @@ extern "C" void fn_80050034(void *self, S80050C30 values);
 #pragma cplusplus on
 extern "C" int fn_80050C30(char *self, int *src)
 {
-    S80050C30 values = *(S80050C30 *)src;
     ((Object80050C30 *)self)->slotC0(lbl_8055AA38);
-    fn_80050034(self, values);
+    fn_80050034(self, *(S80050C30 *)src);
     return 1;
 }
 #pragma cplusplus reset
