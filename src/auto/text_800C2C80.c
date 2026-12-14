@@ -19,7 +19,7 @@ extern void fn_8023E494(void);
 extern void fn_8023EFC8(void);
 extern void *fn_800C30EC(Obj *self);
 extern void fn_801CAF1C(Buf *b, void *a, void *c, int d);
-extern void fn_801C2FC8(void *self, Buf *b);
+extern void fn_801C2FC8(void *self, char *b);
 extern void *fn_8019BAA0(void);
 extern int fn_8019E388(void *a, int b);
 extern void fn_8019DAB4(void *a, int b);
