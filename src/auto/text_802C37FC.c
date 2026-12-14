@@ -3,7 +3,7 @@
 
 unsigned long fn_802C34B4(void *self, short x, int y);
 void fn_80158654(void);
-static void fn_80159A84_();
+void fn_80159A84();
 int fn_80081F30(void *p);
 int fn_80081F44(void *p);
 int fn_80081F90(void *p, float f);
