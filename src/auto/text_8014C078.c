@@ -3,8 +3,9 @@
 
 typedef struct {
     int unk0;
-    void *unk4;
-    int unk8;
+    int unk4;
+    unsigned short unk8;
+    short unkA;
     int unkC;
 } Obj_8014C078;
 
