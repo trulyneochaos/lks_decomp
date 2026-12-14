@@ -14,8 +14,11 @@ typedef struct Obj59 {
 } Obj59;
 
 typedef struct Obj59A {
-    unsigned char pad0[0x20];  // 0x0
-    unsigned char mMatrix[0x40];
+    float mVecB[3];            // 0x0
+    unsigned char pad14[0x34]; // 0x14
+    float mVecA[3];            // 0x48
+    unsigned char pad54[0x24]; // 0x54
+    float mVecC[3];            // 0x78
 } Obj59A;
 
 void fn_800596E4_keep(void);
