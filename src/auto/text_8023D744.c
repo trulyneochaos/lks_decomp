@@ -9,26 +9,40 @@ int fn_8023CF28(void *, void *);
 void *fn_8023D820(void *);
 void *fn_800733DC(int, void *);
 extern char lbl_804775C0[];
-#pragma use_lmw_stmw on
-void fn_8023D744(void *self, void *list, void *arg, int flag)
+#pragma cplusplus on
+#pragma exceptions on
+struct Entry {
+    char data[0x3c];
+    Entry() { fn_8023CC10(this); }
+    void *operator new(unsigned long size, void *arg) { return fn_800733DC(size, arg); }
+    void operator delete(void *, void *) {}
+};
+void fn_8023D744(int *self, int *list, void *arg, int flag)
 {
+    int *mem;
     void *obj;
-    void *mem;
 
-    *(int *)list = 0;
-    *(int *)((char *)self + 4) = *(int *)self;
+    *list = 0;
+    self[1] = *self;
+    next:
     obj = fn_8023D820(self);
-    if (obj == 0) goto end;
-    mem = fn_800733DC(0x3c, arg);
-    if (mem == 0) goto report;
-    fn_8023CC10(mem);
-    fn_8023CC60(obj, mem, arg, flag);
+    if (!obj) goto end;
+    mem = (int *)fn_800733DC(0x3c, arg);
+    if (mem) {
+        try {
+            fn_8023CC10(mem);
+        } catch (...) {
+            throw;
+        }
+    }
+    if (!mem) goto err;
+    fn_8023CC60(obj, mem, arg, (unsigned char)flag);
     if (fn_8023CC50(mem) != 0) {
         fn_8023CF28(list, mem);
     }
-    goto end;
-report:
-    OSReport((char *)0x81110c);
+    goto next;
+err:
+    OSReport(lbl_804775C0 + 0xf4);
 end:
-    *(int *)((char *)self + 4) = 0;
+    self[1] = 0;
 }
