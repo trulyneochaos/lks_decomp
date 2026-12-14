@@ -22,7 +22,7 @@ struct Self {
 extern int fn_80295090(u32, u32, u32, u32, u32, u32, u8);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
 extern void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, Self *);
 
@@ -32,12 +32,14 @@ extern char lbl_804AA71C[];
 void fn_80296B48(Self *self)
 {
     int enabled;
+    int intr;
     int *p;
 
     enabled = fn_80295090(self->f10, self->f14, self->f1c, self->f18, self->f20, self->f24, self->f28);
     if (enabled == 0) {
         *(u8 *)(self->f10 + 0x120) = 1;
     }
+    intr = OSDisableInterrupts();
     p = (int *)(self->f10 + 0x190);
     if (self == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA740, 0x233, lbl_804AA71C);
@@ -50,4 +52,5 @@ void fn_80296B48(Self *self)
     }
     p = (int *)self->f10;
     p[0x59] = p[0x59] - 1;
+    OSRestoreInterrupts(intr);
 }
