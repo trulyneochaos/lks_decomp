@@ -26,5 +26,125 @@ void fn_803C6180(void *a, void *b);
 void fn_803C5020(void);
 int fn_803C6A58(void *a, void *b, void *c);
 void fn_803C715C(void *a, void *b, void *c);
-UnkLoc *fn_803C6330(Rec *r);
+unsigned char fn_803C6330(Rec *r);
 int fn_803C5038(void *a, void *b, void *c);
+
+#pragma optimization_level 4
+#pragma optimize_for_size off
+#pragma use_lmw_stmw on
+void fn_803C7260(char *self)
+{
+    Rec r;
+    UnkLoc loc;
+    int offset, tmp;
+    unsigned char op;
+    char *p, **out;
+
+    fn_803C6180(*(void **)(self + 0x290), &loc);
+    if (!loc.unk_00)
+        fn_803C5020();
+    *(char **)(self + 0x288) = (*(unsigned short *)loc.unk_00 >> 4 & 1) ?
+        *(char **)(self + 0x27c) : *(char **)(self + 0x284);
+    if (!*(char **)(self + 0x294)) {
+        *(UnkLoc *)&r = loc;
+        r.p18 = *(char **)(self + 0x284);
+        r.p1C = *(char **)(self + 0x288);
+        r.p20 = *(char **)(self + 0x27c);
+        op = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
+        for (;;) {
+            switch (op) {
+            case 0: case 2: case 3: case 4: case 5: case 6: case 7:
+            case 8: case 9: case 10: case 11: case 12: case 15: case 16:
+                op = (unsigned char)fn_803C6330(&r);
+                continue;
+            case 13: break;
+            default:
+                fn_803C5020();
+            }
+            break;
+        }
+        out = (char **)(r.p1C + *(short *)(r.f8 + 2));
+        *(char **)(self + 0x294) = out[1];
+        *(char **)(self + 0x298) = out[0];
+        *(int *)(self + 0x29c) = 0;
+        *(char ***)(self + 0x2a0) = out;
+    } else {
+        *(int *)(self + 0x2a0) = 0;
+    }
+    *(UnkLoc *)&r = loc;
+    r.p18 = *(char **)(self + 0x284);
+    r.p1C = *(char **)(self + 0x288);
+    r.p20 = *(char **)(self + 0x27c);
+    op = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
+    for (;;) {
+        switch (op) {
+        case 15:
+            if ((signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+                goto found;
+            break;
+        case 16:
+            if ((signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+                goto found;
+            break;
+        case 14: {
+            int i;
+            char *list = (char *)r.f8;
+            char *type = *(char **)(self + 0x294);
+            int matched = 0;
+            for (i = 0; i < *(unsigned short *)(list + 2); i++)
+                if ((signed char)fn_803C5038(type, ((void **)(list + 12))[i], &tmp)) {
+                    matched = 1;
+                    break;
+                }
+            if (!matched) {
+                p = (char *)r.f8;
+                fn_803C6A58(self, &loc, p);
+                out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 8));
+                out[0] = *(char **)(self + 0x298);
+                out[1] = *(char **)(self + 0x294);
+                out[2] = *(char **)(self + 0x29c);
+                out[5] = p;
+                fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(int *)(p + 4));
+            }
+            break;
+        }
+        case 0: case 2: case 3: case 4: case 5: case 6: case 7:
+        case 8: case 9: case 10: case 11: case 12: case 13:
+            break;
+        default:
+            fn_803C5020();
+            goto found;
+        }
+        op = (unsigned char)fn_803C6330(&r);
+    }
+found:
+    if (op == 16) {
+        p = (char *)r.f8;
+        fn_803C6A58(self, &loc, p);
+        out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
+        out[0] = *(char **)(self + 0x298);
+        out[1] = *(char **)(self + 0x294);
+        out[2] = *(char **)(self + 0x29c);
+        if (**(char **)(self + 0x294) == '*') {
+            out[3] = (char *)&out[4];
+            out[4] = **(char ***)(self + 0x298) + offset;
+        } else {
+            out[3] = *(char **)(self + 0x298) + offset;
+        }
+        fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(int *)(p + 8));
+    } else {
+        p = (char *)r.f8;
+        fn_803C6A58(self, &loc, p);
+        out = (char **)(*(char **)(self + 0x288) + *(short *)(p + 10));
+        out[0] = *(char **)(self + 0x298);
+        out[1] = *(char **)(self + 0x294);
+        out[2] = *(char **)(self + 0x29c);
+        if (**(char **)(self + 0x294) == '*') {
+            out[3] = (char *)&out[4];
+            out[4] = **(char ***)(self + 0x298) + offset;
+        } else {
+            out[3] = *(char **)(self + 0x298) + offset;
+        }
+        fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(unsigned short *)(p + 8));
+    }
+}
