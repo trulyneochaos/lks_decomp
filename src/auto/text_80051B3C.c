@@ -39,6 +39,7 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
     for (i = 0; i < 0x20; i++) {
         name[i] = 0;
     }
+    name[0x1f] = 0;
     obj = fn_80207C74();
     fn_8020CF34();
     switch (a) {
