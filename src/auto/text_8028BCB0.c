@@ -2,9 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct Acc {
+    unsigned short pad1;
     unsigned short bits : 2;
     unsigned short off : 13;
     unsigned short sel : 1;
+    int next;
+    int prev;
+    int index;
+    int value;
 } Acc;
 
 extern int strlen(const char *);
