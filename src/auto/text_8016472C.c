@@ -1,19 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma cplusplus on
-class LayoutVirtual {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-};
-extern "C" void OSReport(const char *, ...);
-extern "C" int fn_801663AC(char *, unsigned int);
+extern void OSReport(const char *, ...);
+extern int fn_801663AC(char *, unsigned int);
 extern const char lbl_80468528[];
 extern const char lbl_804A24E1[];
-#pragma cplusplus reset
 int fn_8016472C(char *self, char *arg1, int index, float value, char *arg4)
 {
     char *result = ((char *(*)(char *, int, int))API_GETVTB(*(void **)arg1, 0xC))(arg1, 0, 0);
