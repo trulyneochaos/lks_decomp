@@ -11,24 +11,34 @@ extern float lbl_80559650;
 extern float lbl_80559488;
 extern void fn_8004CCE0(float *p, float a, float b, float c);
 extern void fn_8004BFF4(void *dst, const void *a, const void *b);
-void fn_800D05B8(void *self, void *arg)
-{
-    void *entry;
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    int x;
+    int y;
+    int z;
     unsigned char kind;
-    float a, b, c;
+} Entry;
+
+void fn_800D05B8(Entry *self, void *arg)
+{
+    int *entry;
+    unsigned char kind;
+    float a, s, c;
     float out[3];
-    int i;
+    int *e2;
 
     fn_8020A620();
-    i = *(int *)((char *)arg + 0x40);
-    entry = fn_80053C18(lbl_80462DE8[i], 0);
-    *(int *)((char *)self + 0) = *(int *)((char *)entry + 0xc);
-    *(int *)((char *)self + 4) = *(int *)((char *)entry + 0x10);
-    *(int *)((char *)self + 8) = *(int *)((char *)entry + 0x14);
-    kind = *(unsigned char *)((char *)entry + 0x18);
+    e2 = lbl_80462DE8[*(int *)((char *)arg + 0x40)];
+    entry = fn_80053C18(e2, 0);
+    *(int *)((char *)self + 0) = entry[3];
+    *(int *)((char *)self + 4) = entry[4];
+    *(int *)((char *)self + 8) = entry[5];
+    kind = *((unsigned char *)entry + 0x18);
     a = fn_8020CBD0(kind);
-    c = (float)sin(a);
-    b = (float)cos(a);
-    fn_8004CCE0(out, lbl_80559650 * b, lbl_80559488, lbl_80559650 * c);
+    s = (float)sin(a);
+    c = (float)cos(a);
+    fn_8004CCE0(out, lbl_80559650 * c, lbl_80559488, lbl_80559650 * s);
     fn_8004BFF4(self, self, out);
 }
