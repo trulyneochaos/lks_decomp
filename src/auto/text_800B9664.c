@@ -36,7 +36,8 @@ struct Object800B9664 {
 };
 #pragma cplusplus off
 
-void fn_800B9664(char *self, unsigned int flags)
+#pragma cplusplus on
+extern "C" void fn_800B9664(char *self, unsigned int flags)
 {
     if (flags & 1) {
         unsigned int i;
@@ -45,7 +46,7 @@ void fn_800B9664(char *self, unsigned int flags)
             if (base) {
                 char *obj = base + i * 0x6c8;
                 if (*(int *)(obj + 0x288))
-                    (*(void (***)(void *))obj)[31](obj);
+                    ((Object800B9664 *)obj)->unk_7C();
             }
         }
     }
@@ -55,13 +56,14 @@ void fn_800B9664(char *self, unsigned int flags)
             char *obj = (unsigned int)i >= 64 ? 0 : *(char **)(self + i * 4 + 0x76e4);
             if (obj) {
                 obj += 12;
-                (*(void (***)(void *))obj)[31](obj);
+                ((Object800B9664 *)obj)->unk_7C();
             }
         }
     }
     if (flags & 4) {
         char *obj = *(char **)(self + 0x77e8);
         if (obj)
-            (*(void (***)(void *))obj)[31](obj);
+            ((Object800B9664 *)obj)->unk_7C();
     }
 }
+#pragma cplusplus off
