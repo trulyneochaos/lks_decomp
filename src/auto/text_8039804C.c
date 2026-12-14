@@ -1539,13 +1539,13 @@ void __OSLaunchMenu(void)
     OSSetArenaHi(0x812f0000);
     if (ESP_InitLib() != 0)
         return;
-    result = ESP_GetTicketViews(1, 2, 0, &count);
+    result = ESP_GetTicketViews(0x100000002ULL, 0, &count);
     if (count != 1 || result != 0)
         return;
     views = (int)OSAllocFromMEM1ArenaLo((count * 0xd8 + 31) & ~31, 32);
-    if (ESP_GetTicketViews(1, 2, views, &count) != 0)
+    if (ESP_GetTicketViews(0x100000002ULL, views, &count) != 0)
         return;
-    if (ESP_LaunchTitle(1, 2, views) != 0)
+    if (ESP_LaunchTitle(0x100000002ULL, views) != 0)
         return;
     for (;;) {}
 }
