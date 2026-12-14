@@ -11,13 +11,12 @@ extern void *fn_80122A28(void *, int);
 extern void (*lbl_805575D8)(const char *);
 extern char *lbl_805575DC;
 extern const char *lbl_80555040;
-extern const char **lbl_80473A48;
+extern const char *lbl_80473A48[4];
 extern const float lbl_8055C00C;
 int fn_80204744(Obj *arg)
 {
     char buf[0x48];
-    int result;
-    void (*cb)(const char *);
+    const char *names[4];
     void *obj;
     void **vtbl;
 
@@ -26,19 +25,23 @@ int fn_80204744(Obj *arg)
         return 0;
     }
     if (arg->unk0 == 1) {
-        result = arg->unk4;
+        float val = arg->unk4;
+
+        vtbl = *(void ***)obj;
+        ((void (*)(void *, float))vtbl[0x10])(obj, val);
     } else {
-        sprintf(buf, "Illegal substitution from '%s' to '%s'",
-                lbl_80473A48[0], lbl_80473A48[arg->unk0]);
-        cb = lbl_805575D8;
-        if (cb != 0) {
-            cb(buf);
+        names[0] = lbl_80473A48[0];
+        names[1] = lbl_80473A48[1];
+        names[2] = lbl_80473A48[2];
+        names[3] = lbl_80473A48[3];
+        sprintf(buf, "Illegal substitution from '%s' to '%s'", names[arg->unk0]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(buf);
         }
         OSReport("tfsVMStack:%s\n", buf);
         OSReport(lbl_80555040);
-        result = 0;
+        vtbl = *(void ***)obj;
+        ((void (*)(void *, float))vtbl[0x10])(obj, lbl_8055C00C);
     }
-    vtbl = *(void ***)obj;
-    ((void (*)(void *, float))vtbl[0x10])(obj, lbl_8055C00C);
     return 1;
 }
