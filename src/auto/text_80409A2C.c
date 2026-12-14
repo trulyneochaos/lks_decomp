@@ -2459,18 +2459,17 @@ void PORT_ParNegCnf(unsigned char *p_port, unsigned int dlci, unsigned int mtu, 
     }
 }
 
-typedef struct { const char *p0; const char *p150; const char *p160; const char *p178; } SLogs80409A2C;
-extern SLogs80409A2C logs_80409A2C;
+extern const char lbl_804CD278[];
 void PORT_PortNegCnf(unsigned char *self, unsigned int index, unsigned int param_3, unsigned int param_4)
 {
     extern void RFCOMM_ControlReq(unsigned char *, unsigned int, int);
     extern void RFCOMM_DlcReleaseReq(unsigned char *, unsigned int);
     unsigned char *p = port_find_mcb_dlci_port(self, index);
     if (rfc_cb[0x414] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x90003, logs_80409A2C.p150);
+        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD278 + 0x150);
     if (p == 0) {
         if (rfc_cb[0x414] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x90001, logs_80409A2C.p160);
+            ((void (*)(int, const char *))LogMsg_0)(0x90001, lbl_804CD278 + 0x160);
     } else if (param_4) {
         p[0xe] = 0xe;
         RFCOMM_DlcReleaseReq(self, p[0xd]);
@@ -2479,7 +2478,7 @@ void PORT_PortNegCnf(unsigned char *self, unsigned int index, unsigned int param
         if (!(p[0x64] & 1))
             RFCOMM_ControlReq(*(unsigned char **)(p + 0x6c), p[0xd], (int)(p + 0x5a));
         else if (rfc_cb[0x414] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x90001, logs_80409A2C.p178);
+            ((void (*)(int, const char *))LogMsg_0)(0x90001, lbl_804CD278 + 0x178);
     }
 }
 
