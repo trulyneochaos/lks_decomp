@@ -5,9 +5,7 @@ typedef struct Ent {
     short y;
     float z;
     float w;
-    unsigned int unk10[8];
-    int unk30;
-    unsigned int unk34;
+    unsigned int unk10[10];
     unsigned int unk38;
     unsigned char unk3C;
     unsigned int unk3D;
