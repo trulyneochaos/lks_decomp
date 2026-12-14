@@ -30,7 +30,7 @@ int fn_8023D554(int a, char *b)
 {
     void *p = fn_8007CAA0(b);
     float f = fn_80052B98(b + 8);
-    Obj *o = (Obj *)fn_800733DC(0x3c, (int)lbl_80557A6C);
+    Obj *o = (Obj *)fn_800733DC(0x3c, lbl_80557A6C);
     int v;
     float f2;
 
