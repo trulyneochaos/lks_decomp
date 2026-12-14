@@ -67,6 +67,14 @@ struct Head8007A1F4 {
     virtual void m54(void*);
 };
 
+struct Obj8007A1F4 {
+    char pad0[0x178];
+    Inner8007A1F4* p178;
+    Dispatch8007A1F4b* p17c;
+    Head8007A1F4* p180;
+    void* p184;
+};
+
 extern void fn_8031639C(void*);
 extern void fn_8007B778(char*, void*);
 extern void Destroy__Q34nw4r3g3d6G3dObjFv();
