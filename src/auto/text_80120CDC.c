@@ -71,7 +71,6 @@ public:
     virtual void i18();
     virtual void i1c();
     virtual void i20();
-    virtual int i30(int);
     virtual int i60(int);
 };
 
@@ -94,9 +93,9 @@ extern "C" void fn_80120CDC(char *self, int flag)
 
     *(unsigned char *)(self + 0x684) = 1;
     obj = fn_800EC4AC();
-    n = ((Base80120CDC_inner *)self)->i60(0);
+    n = ((Base80120CDC *)self)->vd0(0);
     if (n > 0) {
-        ((Base80120CDC_inner *)self)->i60(-n);
+        ((Base80120CDC *)self)->vd0(-n);
     }
     fn_80051024(obj, 0);
     p = *(void **)(self + 0x14);
@@ -112,7 +111,7 @@ extern "C" void fn_80120CDC(char *self, int flag)
     if (n > 0x18 && flag != 0) {
         fn_802328C0((void *)fn_802322A0(), 0, n);
     }
-    *(unsigned int *)(self + 0x214) = *(unsigned int *)(self + 0x214) & ~0x3800000;
+    *(unsigned int *)(self + 0x214) = ~0x37ffffff | (*(unsigned int *)(self + 0x214) & 0x37ffffff);
     fn_800B3CE4(fn_800AEE70(), *(void **)(self + 0x23c));
     *(int *)(self + 0x658) = *(int *)(self + 0x23c);
     fn_800ECBAC(self, 1);
