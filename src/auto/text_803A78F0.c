@@ -86,6 +86,7 @@ extern int NANDWriteAsync(char*, char*, unsigned int, void*, char*);
 extern int NANDCloseAsync(char*, void*, char*);
 extern void cbForNandWrite(void);
 extern void cbForNandClose(void);
+extern void cbForNandWrite0(void);
 
 extern unsigned char __wd0;
 extern unsigned char __wd1;
