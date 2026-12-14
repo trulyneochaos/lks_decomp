@@ -21,6 +21,16 @@ public:
     virtual void unk_0x20();
 };
 
+class New8007A1F4 {
+public:
+    virtual void unk_0x74();
+};
+
+class Destroy8007A1F4 {
+public:
+    virtual int unk_0x38();
+};
+
 class Dispatch8007A1F4c {
 public:
     virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10();
@@ -85,6 +95,9 @@ extern void Destroy__Q34nw4r3g3d6G3dObjFv(void*);
 extern "C" void fn_8007A1F4(Unk8007A1F4* p, Dispatch8007A1F4b* q)
 {
     p->unk_0x180->unk_0x6C();
+    if (p->unk_0x180 != 0) {
+        p->unk_0x180->unk_0x6C();
+    }
     if (p->unk_0x178 != 0) {
         while (p->unk_0x178->unk_0x38() > 0) {
         }
