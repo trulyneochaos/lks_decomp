@@ -15,19 +15,81 @@ extern char lbl_804AE768[], lbl_804AE740[];
 extern char lbl_804981E9[], lbl_804981C2[];
 extern char lbl_8049F2FF[], lbl_8049F2D8[];
 
-#define NW4R_ASSERT3(addr, file, line, msg)                  \
-    {                                                       \
-        unsigned int chk = (unsigned int)(addr);            \
-        if ((chk & 3) != 0)                                 \
-            Panic__Q24nw4r2dbFPCciPCce(file, line, msg);    \
-    }
+static inline void *AssertMtx(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049832E, 0x28, lbl_80498308);
+    return (char *)p + ofs;
+}
 
-#define NW4R_ASSERT32(addr, file, line, msg)                \
-    {                                                       \
-        unsigned int chk = (unsigned int)(addr);            \
-        if ((chk & 0x1f) != 0)                              \
-            Panic__Q24nw4r2dbFPCciPCce(file, line, msg);    \
-    }
+static inline void *AssertTex(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
+    return (char *)p + ofs;
+}
+static inline void *AssertTlut(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804982C2, 0x6b, lbl_8049829C);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxPos(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049821F, 0x1d1, lbl_804981F9);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxNrm(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049828C, 0xaf, lbl_80498266);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxClr(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497FE8, 0xf3, lbl_80497FC0);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxTex(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497FB0, 0x154, lbl_80497F88);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResMdl(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498256, 0x17a, lbl_8049822F);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResMat(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AE768, 0x19d, lbl_804AE740);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResTex(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804981E9, 0x201, lbl_804981C2);
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResTlut(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049F2FF, 0x25, lbl_8049F2D8);
+    return (char *)p + ofs;
+}
 
 int fn_80317F38(int *self, int *src, int count)
 {
