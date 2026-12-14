@@ -17,7 +17,10 @@ extern int fn_800DE40C(void *self);
 extern void fn_800DE494(void *self);
 extern int dtor_800DE5E8(void *self, short flag);
 extern void fn_802A2AD0(void *p);
-typedef struct UnkBuf { char pad[0x1c0]; } UnkBuf;
+typedef struct Buf1F8 {
+    char pad[0x1f8];
+    char data[0x1c0];
+} Buf1F8;
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
