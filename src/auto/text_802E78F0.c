@@ -15,7 +15,7 @@ void fn_802E78F0(char* self)
 
     if (*(int*)(self + 0x66c) == 0) {
         v = *fn_8004CCE0(&tmp, lbl_8055E088, lbl_8055E088, lbl_8055E088);
-        if (fn_8029FA08(self, 0x49, 2, &lbl_80556928, 0, 3, &v, lbl_8055E0A0) != 0) {
+        if (fn_8029FA08(self, 0x49, 2, (void*)lbl_80556928, 0, 3, &v, lbl_8055E0A0) != 0) {
             *(int*)(self + 0x10) = 3;
         }
     }
