@@ -9,6 +9,7 @@ struct Obj53770 {
 };
 
 typedef struct Vt53770 {
+    char pad[0x34];
     void (*fn)(void *, int, int);
 } Vt53770;
 
