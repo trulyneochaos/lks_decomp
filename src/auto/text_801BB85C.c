@@ -18,8 +18,8 @@ void fn_801BB85C(char *p) {
             fn_801BB07C(q, 0.0f);
         }
     }
-    p[0x438] = 0;
     *(float *)(p + 0x428) = 0.0f;
+    p[0x438] = 0;
     for (i = 0, q = p + 4; i < 2; i++, q += 0x20c) {
         fn_801BA108(q);
     }
