@@ -8,7 +8,7 @@ void OSReport(const char*, ...);
 int OSDisableInterrupts();
 void OSRestoreInterrupts(int);
 int MEMCreateFrmHeapEx(void *, int, int);
-void *MEMCreateExpHeapEx(void *, int, int);
+int MEMCreateExpHeapEx(void *, int, int);
 int fn_800728E4(char *p, char *base, int size, int mode) {
     int enabled;
     int *pe;
