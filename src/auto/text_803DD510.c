@@ -952,8 +952,8 @@ void __DBIntrHandler(int chan, void* ctx)
 void DBInitComm(unsigned char** p, IntrCb cb)
 {
     int enabled = OSDisableInterrupts();
-    *p = &__DBEXIInputFlag;
     __DBMtrCallback = cb;
+    *p = &__DBEXIInputFlag;
     __DBEXIInit();
     OSRestoreInterrupts(enabled);
 }
