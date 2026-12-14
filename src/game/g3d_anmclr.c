@@ -18,7 +18,17 @@
 
 // --- auto/text_802FA8EC.c
 #pragma push
+typedef struct ResNameData {
+    unsigned int len;
+    char str[4];
+} ResNameData;
 
+typedef struct TypeObj {
+    const ResNameData *mName;
+} TypeObj;
+
+extern char lbl_80488F9C[];
+extern void *fn_802FA91C(void);
 #pragma pop
 
 // --- auto/text_802FA91C.c
