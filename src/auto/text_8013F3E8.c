@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_80133804(void *, int *);
-short fn_801336B4(void *, int *);
+int fn_801336B4(void *, int *);
 int fn_8013A194(void *, int, int, int, int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
