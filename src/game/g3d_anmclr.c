@@ -27,8 +27,13 @@ typedef struct TypeObj {
     const ResNameData *mName;
 } TypeObj;
 
+typedef const char *(*G3dObjGetTypeNameFn)(struct G3dObj *);
+typedef struct G3dObjVtbl {
+    unsigned char pad[0x14];
+    G3dObjGetTypeNameFn getTypeName;
+} G3dObjVtbl;
 struct G3dObj {
-    const char *(*vt[6])(struct G3dObj *);
+    G3dObjVtbl *vtbl;
 };
 typedef struct G3dObj G3dObj;
 
@@ -51,7 +56,7 @@ void *fn_802FA91C(void)
 
 const char *fn_802FA928(G3dObj *self)
 {
-    return (const char *)self->vt[5](self) + 4;
+    return (*(const char *(*)(G3dObj *))(*(void ***)self + 5))(self) + 4;
 }
 
 #pragma pop
