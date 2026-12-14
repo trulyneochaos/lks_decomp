@@ -14,9 +14,8 @@ extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *p, void *q);
 typedef struct Obj_801FB8F8 Obj_801FB8F8;
 struct Obj_801FB8F8 {
-    void **vtable;
-    char pad[0x238];
-    unsigned long (*vf)(Obj_801FB8F8 *);
+    char vtable[0x23c];
+    unsigned long (*vf)(struct Obj_801FB8F8 *);
 };
 typedef struct { void *p[4]; } T4_801FB8F8;
 
