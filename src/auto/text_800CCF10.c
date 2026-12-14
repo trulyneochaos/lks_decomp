@@ -5,7 +5,7 @@
 class A {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6();
+    virtual void v5();
     virtual int v7();
 };
 
@@ -19,3 +19,28 @@ public:
 
 extern "C" int fn_8007C0BC(void *);
 extern "C" float lbl_805594A4;
+
+extern "C" void fn_800CCF10(char *self, int id, B *obj)
+{
+    switch (id) {
+    case 2:
+        if (fn_8007C0BC(self + 0x50) != 0) {
+            obj->v11(((int *)obj)[0x39], ((A *)(self + 0x50))->v7());
+        }
+        break;
+    case 3:
+        if (fn_8007C0BC(self + 0x50) != 0) {
+            if (*(float *)(self + 0x308) < lbl_805594A4) {
+                obj->v11(((int *)obj)[0x39], ((A *)(self + 0x50))->v7());
+            }
+        }
+        break;
+    case 10:
+        if (fn_8007C0BC(self + 0x50) != 0) {
+            if (*(float *)(self + 0x308) == lbl_805594A4) {
+                obj->v11(((int *)obj)[0x39], ((A *)(self + 0x50))->v7());
+            }
+        }
+        break;
+    }
+}
