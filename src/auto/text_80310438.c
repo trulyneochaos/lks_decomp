@@ -13,7 +13,7 @@ typedef struct {
 
 typedef struct {
     int sel;
-    float pad[3];
+    float pad[6];
     float f[6];
 } Out;
 
