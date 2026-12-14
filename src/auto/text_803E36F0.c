@@ -1261,14 +1261,14 @@ int NANDSeek(int *ctx, int offset, int whence);
 #pragma global_optimizer reset
 int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
 
-extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
+extern int nandCreateDir(const char* path, unsigned int perm, unsigned int attr, void* block, int isAsync, int hasPrivateAccess);
 int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block)
 {
     if (!nandIsInitialized()) {
         return -0x80;
     }
     block[1] = d;
-    return nandConvertErrorCode(nandCreateDir(a, b, c, block, 1, 0));
+    return nandConvertErrorCode(nandCreateDir(a, (unsigned int)b, (unsigned int)c, block, 1, 0));
 }
 
 int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block)
@@ -1277,7 +1277,7 @@ int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block)
         return -0x80;
     }
     block[1] = d;
-    return nandConvertErrorCode(nandCreateDir(a, b, c, block, 1, 1));
+    return nandConvertErrorCode(nandCreateDir(a, (unsigned int)b, (unsigned int)c, block, 1, 1));
 }
 
 #pragma inline off
@@ -1316,6 +1316,7 @@ extern int ISFS_GetFileStats(int, void*);
 int NANDGetLength(int* file, unsigned int* length)
 {
     unsigned int status[8] __attribute__((aligned(32)));
+    unsigned char pad[40];
     int result;
     if (!nandIsInitialized()) {
         return -0x80;
@@ -1325,10 +1326,8 @@ int NANDGetLength(int* file, unsigned int* length)
         if (length != 0) {
             *length = status[0];
         }
-        result = 0;
-        goto out;
+        return result;
     }
-out:
     return nandConvertErrorCode(result);
 }
 #pragma optimize_for_size reset
