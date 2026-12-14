@@ -85,20 +85,15 @@ void fn_80389CCC(unsigned char *out, unsigned char *self, unsigned int index)
 #pragma push
 extern char lbl_8049323C[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_80389D54(char *self, unsigned int idx, unsigned char *src) {
-    char *d;
-    unsigned char a, b, c, e;
+void fn_80389D54(unsigned char *self, unsigned int idx, const unsigned char *src) {
+    unsigned char *slot;
     if (idx >= 4) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049323C, 0xe3, lbl_8049323C + 0xe2);
     }
-    d = self + idx * 4;
-    a = src[0];
-    b = src[1];
-    d[0xd8] = a;
-    c = src[2];
-    d[0xd9] = b;
-    e = src[3];
-    d[0xda] = c;
-    d[0xdb] = e;
+    slot = self + idx * 4;
+    slot[0xd8] = src[0];
+    slot[0xd9] = src[1];
+    slot[0xda] = src[2];
+    slot[0xdb] = src[3];
 }
 #pragma pop
