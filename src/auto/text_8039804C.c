@@ -1009,11 +1009,10 @@ void* OSAllocFromHeap(int heap, unsigned int size)
         else
             hd->free = next;
     }
-    next = hd->allocated;
-    cell->next = next;
+    cell->next = hd->allocated;
     cell->prev = 0;
-    if (next)
-        next->prev = cell;
+    if (cell->next)
+        cell->next->prev = cell;
     hd->allocated = cell;
     return (char*)cell + 32;
 }
@@ -1670,9 +1669,9 @@ unsigned short OSSetFontEncode(unsigned short encode)
     return old;
 }
 
-extern unsigned short* FontDataAnsi;
-extern unsigned short* FontDataSjis;
-unsigned int GetFontCode();
+extern unsigned short* FontDataAnsi_80557D9C;
+extern unsigned short* FontDataSjis_80557D98;
+unsigned int GetFontCode(int, unsigned short);
 unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2)
 {
     unsigned short* conv;
@@ -1682,14 +1681,14 @@ unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2
     switch (type) {
     case 0:
         c = *src;
-        conv = FontDataAnsi;
+        conv = FontDataAnsi_80557D9C;
         if (c != 0) {
             src = src + 1;
         }
         break;
     case 1:
         c = *src;
-        conv = FontDataSjis;
+        conv = FontDataSjis_80557D98;
         if (c != 0) {
             src = src + 1;
             ok = 0;
