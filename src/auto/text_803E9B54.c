@@ -300,6 +300,7 @@ typedef struct S80540EC0 {
     int pad3;
     unsigned char b28, b29;
     unsigned char pad4[2];
+    tGKI_QUEUE_HDR q2c;
     unsigned short w34;
     unsigned char pad5[2];
     unsigned char b38;
