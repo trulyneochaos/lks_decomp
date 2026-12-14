@@ -32,9 +32,10 @@ int fn_803364F8(Unk80336A20_0 *);
 int fn_80336940(Unk80336A20_1 **);
 int fn_80090AD4(void *, void *);
 void fn_80336274(Unk80336A20_0 *, int *, int *);
+#pragma use_lmw_stmw on
 int fn_80336A20(Unk80336A20_0 *a, Unk80336A20_1 **b, Unk80336A20_2 *c, Unk80336A20_1 *d)
 {
-    Unk80336A20_1 *v;
+    Unk80336A20_3 *v;
     int i;
     int j;
 
@@ -47,9 +48,26 @@ int fn_80336A20(Unk80336A20_0 *a, Unk80336A20_1 **b, Unk80336A20_2 *c, Unk80336A
     if (((Unk80336A20_2 *)a)->unk8 != 0) {
         return 1;
     }
-    fn_803368C4(a);
-    v = (Unk80336A20_1 *)fn_803368C4;
-    fn_803368C4(a);
-    v = 0;
+    v = fn_803368C4(a);
+    if (v == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
+    }
+    if (d != (Unk80336A20_1 *)v->unk0) {
+        return 0;
+    }
+    if (v == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
+    }
+    if (fn_80090AD4(&v[1], c) != 0) {
+        return 0;
+    }
+    if (fn_803364F8(a) == 0) {
+        if (fn_80336940(b) != 0) {
+            return 0;
+        }
+        j = c->unk0;
+        i = (*b)->unk0;
+        fn_80336274(a, &i, &j);
+    }
     return 1;
 }
