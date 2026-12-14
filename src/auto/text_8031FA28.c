@@ -1,8 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct fn_8031FA28_ent fn_8031FA28_ent;
-
 extern int fn_8031FA04(void*, void*, void*);
 typedef int (*fn_8031FA28_cb)(void*, void*, void*, int);
 int fn_8031FA28(void* p, void* a, void* b, int c)
