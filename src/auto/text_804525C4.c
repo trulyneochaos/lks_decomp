@@ -1,4 +1,5 @@
 typedef struct Vec3f { float x, y, z; } Vec3f;
+typedef float v2sf __attribute__((vector_size(8)));
 typedef struct LineVec { Vec3f p; Vec3f n; } LineVec;
 typedef struct Vec4f { float x, y, z, w; } Vec4f;
 typedef struct LineVec4 { Vec4f p; Vec4f n; } LineVec4;
@@ -200,32 +201,19 @@ void Set__Q34nw4r4math4AABBFPCQ34nw4r4math4VEC3Ui(float *dst, float *src, unsign
 
 void Set__Q34nw4r4math7FRUSTUMFffffRCQ34nw4r4math5MTX34(void *a, void *b, float x, float p, float q, float w);
 
-float fn_804525C4(float *a, float *b, float *out)
+typedef float v4sf __attribute__((vector_size(16)));
+typedef float v2sf __attribute__((vector_size(8)));
+float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 {
-    float d[3];
-    float t[3];
-    float e[3];
-    float dot;
-    float sum;
-    int i;
-
-    for (i = 0; i < 3; i++)
-        d[i] = a[i] - b[i];
-    dot = 0.0f;
-    for (i = 0; i < 3; i++)
-        dot += b[i + 3] * d[i];
-    for (i = 0; i < 3; i++)
-        t[i] = b[i + 3] * dot;
-    for (i = 0; i < 3; i++)
-        t[i] += b[i];
-    for (i = 0; i < 3; i++)
-        e[i] = a[i] - t[i];
-    sum = 0.0f;
-    for (i = 0; i < 3; i++)
-        sum += e[i] * e[i];
-    if (out != 0)
-        *out = dot;
-    return sum;
+    v2sf ax = *(v2sf *)&a->x;
+    v2sf ay = *(v2sf *)&a->y;
+    v2sf bx = *(v2sf *)&b->x;
+    v2sf by = *(v2sf *)&b->y;
+    v2sf dx = ax - bx;
+    v2sf dy = ay - by;
+    ((v2sf *)&a->x)[0] = dx;
+    ((v2sf *)&a->x)[1] = dy;
+    return a->x;
 }
 
 extern float lbl_80557540;
