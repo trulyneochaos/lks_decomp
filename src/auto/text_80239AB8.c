@@ -14,7 +14,8 @@ char* strcpy(char* dest, const char* src);
 typedef struct Entry {
     u32 state;
     u32 unk4;
-    char pad0[0xfc];
+    char pad0[0xf8];
+    u32 unk100;
     u32 count;
     char name[0x40];
     char pad1[0x4];
@@ -28,18 +29,18 @@ void* fn_80239AB8(u8* self, u32 a, const s32* src, u32 b, char* name, u32 c, u32
     Entry* entry;
     u32 idx;
     u32 i;
-    u32 c44 = 1;
+    u32 one = 1;
 
-    *(u8*)(self + 0x4c44) = c44;
+    self[0x4c44] = one;
     OSLockMutex(self + 0x4ad4);
     idx = *(u32*)(self + 0x4ad0);
-    *(u8*)(self + 0x4c44) = 0;
+    self[0x4c44] = 0;
     entry = 0;
     if (*(u32*)(self + idx * 0x1b8 + 0x13d0) == 0) {
         entry = (Entry*)(self + idx * 0x1b8 + 0x13d0);
         *(u32*)(self + 0x4ad0) = (idx + 1) & 0x1f;
         OSUnlockMutex(self + 0x4ad4);
-        entry->state = c44;
+        entry->state = one;
         entry->unk4 = a;
         entry->count = b;
         for (i = 0; i < entry->count; i++) {
