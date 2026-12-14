@@ -34,20 +34,19 @@ void fn_80239D00(u8* self, u32 a, u32 b, u32 c, u32 d, const f32* e) {
     entry = 0;
     p = self + idx * 0x1b8 + 0x13d0;
     if (*(u32*)p == 0) {
-        self[0x4ad0] += 1;
-        self[0x4ad0] &= 0x1f;
+        ((u32*)self)[0x4ad0 / 4] = (idx + 1) & 0x1f;
         entry = (UnkEntry*)p;
         OSUnlockMutex(self + 0x4ad4);
-        ((u32*)entry)[0] = 4;
-        ((u32*)entry)[0x154 / 4] = a;
-        ((u32*)entry)[0x158 / 4] = b;
-        *(f32*)((u8*)entry + 0x15c) = e[0];
-        *(f32*)((u8*)entry + 0x160) = e[1];
-        *(f32*)((u8*)entry + 0x164) = e[2];
-        ((u32*)entry)[0x1b0 / 4] = d;
+        entry->unk0 = 4;
+        entry->unk154 = a;
+        entry->unk158 = b;
+        entry->unk15c = e[0];
+        entry->unk160 = e[1];
+        entry->unk164 = e[2];
+        entry->unk1b0 = d;
         OSLockMutex(self + 0x4aec);
-        if (((u32*)entry)[0x1b0 / 4] != 0) {
-            ((u32*)entry)[0x1b0 / 4] = 0;
+        if (entry->unk1b0 != 0) {
+            entry->unk1b0 = 0;
             ((u32*)self)[0x3cc / 4] += 1;
         }
         OSUnlockMutex(self + 0x4aec);
