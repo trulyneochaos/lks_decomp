@@ -40,6 +40,7 @@ int fn_803C6330(Rec *r);
 int fn_803C5038(void *a, void *b, void *c);
 
 #pragma optimization_level 4
+#pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma use_lmw_stmw on
 void fn_803C7260(char *self)
@@ -104,7 +105,7 @@ void fn_803C7260(char *self)
             char *entry = list;
             int matched;
             for (i = 0; i < *(unsigned short *)(list + 2); entry += 4, i++)
-                if ((signed char)fn_803C5038(type, *(void **)(entry + 12), &tmp)) {
+                if (TestAnon(type, entry, &tmp)) {
                     matched = 1;
                     goto checked;
                 }
