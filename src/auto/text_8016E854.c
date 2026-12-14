@@ -32,7 +32,9 @@ void fn_8016E854(unsigned char *p)
     *(short *)(p + 0x822) = -1;
     p[0x840] = 0;
     fn_800724AC(p + 0x844);
-    v[0] = v[1] = v[2] = lbl_8055AE44;
+    v[0] = lbl_8055AE44;
+    v[1] = lbl_8055AE44;
+    v[2] = lbl_8055AE44;
     *(float *)(p + 0x850) = v[0];
     *(float *)(p + 0x854) = v[1];
     *(float *)(p + 0x858) = v[2];
