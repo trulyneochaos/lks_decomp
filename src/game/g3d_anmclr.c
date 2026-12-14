@@ -27,6 +27,8 @@ typedef struct TypeObj {
     const ResNameData *mName;
 } TypeObj;
 
+typedef struct G3dObj G3dObj;
+
 extern char lbl_80488F9C[];
 extern void *fn_802FA91C(void);
 #pragma pop
