@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-struct E80271A50 { unsigned char a, b, c[7], d, e, f, g; };
+struct E80271A50 { unsigned char a, b, c[6], d, e, f, g; };
 extern struct E80271A50 lbl_80479218[];
 int fn_80271A50(unsigned char *p, int idx)
 {
