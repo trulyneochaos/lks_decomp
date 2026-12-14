@@ -13,3 +13,51 @@ extern void fn_80296824(void);
 extern int fn_8029BF08(void *self, int channels, int voices, int priority, void *callback, void *callbackArg);
 extern void fn_80299908(void *);
 #pragma use_lmw_stmw on
+static inline int LockInterrupts(AutoInterruptLock *lock)
+{
+    lock->mIntrStatus = OSDisableInterrupts();
+    return lock->mIntrStatus;
+}
+
+int fn_802955C8(void *self, int voices)
+{
+    char *entry;
+    char *p;
+    int count;
+    int i;
+    void *param;
+    void *instance;
+    AutoInterruptLock lock;
+
+    lock.mIntrStatus = OSDisableInterrupts();
+    if (*(int *)((char *)self + 0x820) == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0x3ec, lbl_8047E4CC + 0x38f);
+    entry = (char *)self + 0xb74;
+    count = 0;
+    p = entry;
+    while (count < *(int *)((char *)self + 0x828)) {
+        if (*(unsigned char *)p != 0) {
+            instance = GetInstance__Q44nw4r3snd6detail12VoiceManagerFv();
+            if (fn_8029BF08(instance, *(int *)(p + 0xc), voices, 0xff, fn_80296824, p) == 0) {
+                param = 0;
+                i = 0;
+                while (i < count) {
+                    if (*(void **)(entry + 4) != 0) {
+                        fn_80299908(*(void **)(entry + 4));
+                        *(void **)(entry + 4) = 0;
+                    }
+                    entry += 0x38;
+                    i++;
+                }
+                OSRestoreInterrupts(lock.mIntrStatus);
+                return 0;
+            }
+            *(void **)(p + 4) = param;
+            *(unsigned char *)((char *)param + 0xa1) = 1;
+        }
+        p += 0x38;
+        count++;
+    }
+    OSRestoreInterrupts(lock.mIntrStatus);
+    return 1;
+}
