@@ -2232,6 +2232,8 @@ void cbForNandOpen(void);
 extern char lbl_804C0570[];
 extern int NandInfoInt[];
 extern char lbl_804C058C[];
+extern char NandCb_804F6C6C[];
+extern unsigned int __DVDLayoutFormat;
 extern int NANDPrivateCreateAsync(const char*, void*, int, void*, void*);
 extern int NANDPrivateCreateDirAsync(const char*, void*, int, void*, void*);
 extern void cbForNandCreate(int);
@@ -2242,9 +2244,9 @@ void cbForNandCreate(int result)
 {
     if (result != 0) {
         if (result == -6) {
-            ExistFlag = 1;
         }
         if (result == -6) {
+            ExistFlag = 1;
             if (NANDPrivateOpenAsync(lbl_804C0570, NandInfo, 3, cbForNandOpen, NandCb) != 0) {
                 if (Callback != 0) {
                     Callback(2, 0);
