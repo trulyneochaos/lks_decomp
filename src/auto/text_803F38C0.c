@@ -2525,6 +2525,35 @@ int btm_inq_find_bdaddr(unsigned char *key)
     return 0;
 }
 
+unsigned char *btm_inq_db_new(unsigned char *addr)
+{
+    unsigned char *p = btm_cb + 0x16e4;
+    unsigned char *oldest = p;
+    unsigned char i;
+    unsigned int time = 0xffffffff;
+    void (*cb)(void *, int);
+
+    for (i = 0; i < 12; i++, p += 0x1c) {
+        if (!p[0x1a]) {
+            memset(p, 0, 0x1c);
+            memcpy(p + 10, addr, 6);
+            p[0x1a] = 1;
+            return p;
+        }
+        if (*(unsigned int *)p < time) {
+            oldest = p;
+            time = *(unsigned int *)p;
+        }
+    }
+    cb = *(void (**)(void *, int))(btm_cb + 0x16bc);
+    if (cb)
+        cb(oldest + 8, 0);
+    memset(oldest, 0, 0x1c);
+    memcpy(oldest + 10, addr, 6);
+    oldest[0x1a] = 1;
+    return oldest;
+}
+
 int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond)
 {
     void* buf;
