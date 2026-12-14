@@ -17,7 +17,6 @@ struct Obj_801FB8F8 {
     char vtable[0x23c];
     unsigned long (*vf)(struct Obj_801FB8F8 *);
 };
-typedef struct Obj_801FB8F8 Obj_801FB8F8;
 typedef struct { void *p[4]; } T4_801FB8F8;
 
 typedef struct {
