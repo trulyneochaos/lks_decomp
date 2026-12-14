@@ -27,7 +27,7 @@ public:
     virtual void unk_0x14(); virtual void unk_0x18(); virtual void unk_0x1C();
     virtual void unk_0x20(); virtual void unk_0x24(); virtual void unk_0x28();
     virtual void unk_0x2C(); virtual void unk_0x30(); virtual void unk_0x34();
-    virtual void unk_0x38();
+    virtual int unk_0x38();
 };
 
 struct Unk8007A1F4 {
