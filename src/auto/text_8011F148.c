@@ -6,7 +6,8 @@
 extern "C" {
 void* fn_80090740(void*);
 void fn_800E09A8(void*);
-int fn_800EC4AC(char*);void fn_800CD620(void*, unsigned int);
+int fn_800EC4AC(char*);
+void fn_800CD620(void*, unsigned int);
 char* fn_80059AB4();
 void* fn_800733DC(unsigned long, void*);
 void fn_8007347C(void*, void*);
