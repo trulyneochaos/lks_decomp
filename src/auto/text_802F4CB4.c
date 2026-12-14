@@ -12,17 +12,13 @@ struct G3dObj {
     void *vtable;
 };
 
-struct G3dObjVtbl {
-    void *slots[7];
-    TypeObj (*GetTypeObj)(G3dObj *);
-    const char *(*GetTypeName)(G3dObj *);
+struct Vtbl {
+    void *slots[5];
+    TypeObj *(*GetTypeObj)(G3dObj *);
 };
 
-extern int GetTypeObj__Q34nw4r3g3d6ScnMdlCFv(void *);
-int fn_802F4CB4(void *self)
+const char *fn_802F4CB4(G3dObj *self)
 {
-    int (*vt)[5] = *(int (**)[5])self;
-    int obj = ((int (*)(void *))(*vt)[5])(self);
-    char *name = ((char *(*)(int))((int *)obj)[4])(obj);
-    return (int)(name + 4);
+    TypeObj *obj = ((struct Vtbl *)*(void **)self)->GetTypeObj(self);
+    return obj->mpName + 4;
 }
