@@ -24,8 +24,9 @@ extern short lbl_8055AA38;
 extern "C" void fn_801529C4(char *self)
 {
     if (fn_80149068(self, 0x3f) != 0) {
+        short lim;
         int v = (*(Inner801529C4 **)(self + 0x28))->v2();
-        short lim = lbl_8055AA38;
+        lim = lbl_8055AA38;
         int r;
         do {
             r = fn_8014B214(fn_8014A978(), (short)v);
