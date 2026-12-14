@@ -769,18 +769,17 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         f = args[2];
         fn_8044979C(b, f, fn_804497E0(b) + fn_8044B170(b));
         out[0] = fn_804497D8(a);
-        out[1] = fn_804497E0(a) + fn_80449588(a);
+        out[1] = fn_804497E0(a) + fn_80449588(*(void **)args);
         {
-            float f0 = out[1];
-            float f6 = out[1];
-            float f7 = out[0];
-            float f5 = out[2];
-            float t0 = f0 - f6;
-            float t1 = f5 - f7;
-            out[1] = __fsel(t0, f6, f0);
-            out[0] = __fsel(t1, f7, f5);
-            out[2] = __fsel(t1, f5, f7);
-            out[3] = __fsel(t0, f0, f6);
+            float t0 = out[1] - out[1];
+            float t1 = out[2] - out[0];
+            float c0 = out[1];
+            float c1 = out[0];
+            float c2 = out[2];
+            out[1] = __fsel(t0, c0, c0);
+            out[0] = __fsel(t1, c1, c2);
+            out[2] = __fsel(t1, c2, c1);
+            out[3] = __fsel(t0, c0, c0);
         }
         return 3;
     }
@@ -795,7 +794,9 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         if (n > 0) {
             float cur;
             float base;
-            if (fn_80449650((unsigned char *)b) != 0)
+            int ok;
+            ok = fn_80449650((unsigned char *)b);
+            if (ok != 0)
                 step = fn_80449658(b);
             else
                 step = fn_80449524(b);
@@ -806,16 +807,15 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
             out[1] = fn_804497E0(a);
             out[1] = out[1] + fn_80449588(a);
             {
-                float f2 = out[1];
-                float f6 = out[0];
-                float f4 = out[2];
-                float f0 = f2 + out[1];
-                float f1 = f4 - f6;
-                float f3 = f0 - f2;
-                out[0] = __fsel(f1, f6, f4);
-                out[2] = __fsel(f1, f4, f6);
-                out[1] = __fsel(f3, f2, f0);
-                out[3] = __fsel(f3, f0, f2);
+                float t0 = out[1] - out[1];
+                float t1 = out[2] - out[0];
+                float c0 = out[1];
+                float c1 = out[0];
+                float c2 = out[2];
+                out[0] = __fsel(t1, c1, c2);
+                out[2] = __fsel(t1, c2, c1);
+                out[1] = __fsel(t0, c0, c0);
+                out[3] = __fsel(t0, c0, c0);
             }
             return 1;
         }
