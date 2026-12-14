@@ -15,6 +15,13 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_804A8F84[];
 extern char lbl_804A8F60[];
 
+#pragma cplusplus on
+template <class T> T *GetInstance(T *obj)
+{
+    return obj;
+}
+#pragma cplusplus reset
+
 void fn_8027D30C(void *self, unsigned char *msg, int msgSize)
 {
     Node *cur;
