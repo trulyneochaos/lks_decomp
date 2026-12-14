@@ -49,4 +49,3 @@ int fn_801FAA7C(int* q)
     }
     return 1;
 }
-typedef struct { float x, y, z; } Vec;
