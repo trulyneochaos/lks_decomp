@@ -8,36 +8,28 @@ typedef struct {
 extern void OSReport(const char *fmt, ...);
 extern int sprintf(char *str, const char *fmt, ...);
 extern void *fn_80122A28(void *, int);
-extern void *lbl_805575D8;
-extern void (*lbl_805575DC)(const char *);
+extern void (*lbl_805575D8)(const char *);
+extern char *lbl_805575DC;
 extern const char *lbl_80555040;
 extern const char **lbl_80473A48;
-extern float lbl_8055C00C;
+extern const float lbl_8055C00C;
 int fn_80204744(Obj *arg)
 {
     char buf[0x48];
     int result;
     void (*cb)(const char *);
-    const char **tbl;
-    const char *names[4];
-    int i;
-    Obj *obj;
+    void *obj;
     void **vtbl;
-    float zero;
 
-    zero = 0.0f;
-    obj = (Obj *)fn_80122A28(0, 2);
+    obj = fn_80122A28(0, 2);
     if (obj == 0) {
         return 0;
     }
     if (arg->unk0 == 1) {
         result = arg->unk4;
     } else {
-        tbl = lbl_80473A48;
-        for (i = 0; i < 4; i++) {
-            names[i] = tbl[i];
-        }
-        sprintf(buf, "Illegal substitution from '%s' to '%s'", names[arg->unk0]);
+        sprintf(buf, "Illegal substitution from '%s' to '%s'",
+                lbl_80473A48[0], lbl_80473A48[arg->unk0]);
         cb = lbl_805575D8;
         if (cb != 0) {
             cb(buf);
