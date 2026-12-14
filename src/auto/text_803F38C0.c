@@ -115,6 +115,7 @@ extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
 extern unsigned char lbl_80557438[];
 extern int memcmp(void*, void*, int);
+extern unsigned char lbl_804CA2C8[];
 extern char lbl_804CA8A8[];
 extern int btsnd_hcic_reset(void);
 extern int btsnd_hcic_read_local_features(void);
@@ -2378,6 +2379,22 @@ int BTM_SetInquiryMode(int n)
 int BTM_IsInquiryActive(void)
 {
     return btm_cb[0x1848];
+}
+
+int BTM_ReadRemoteDeviceName(unsigned char* p, void* cb)
+{
+    unsigned int i;
+    unsigned char* e = btm_cb + 0x16e4;
+    if (btm_cb[0x27c0] >= 3) {
+        ((void (*)(int, void*, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804CA45C,
+            p[0], p[1], p[2], p[3], p[4], p[5]);
+    }
+    for (i = 0; i < 12; i++, e += 0x1c) {
+        if (e[0x1a] != 0 && memcmp(e + 0xa, p, 6) == 0) {
+            return btm_initiate_rem_name(p, (void*)(e + 8), 1, 0x28, cb, 0);
+        }
+    }
+    return 6;
 }
 
 int BTM_CancelRemoteDeviceName(void)
