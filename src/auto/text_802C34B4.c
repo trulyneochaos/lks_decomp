@@ -30,7 +30,7 @@ int fn_8015D464(void *self);
 
 int fn_802C34B4(WStr *str, void *arg2, int arg3)
 {
-    int type = 0x15;
+    u16 type = 0x15;
     switch (fn_802B695C(str)) {
     case 9:
         break;
@@ -39,22 +39,30 @@ int fn_802C34B4(WStr *str, void *arg2, int arg3)
             return type;
         }
         if (arg3 != -1) {
-            type = fn_800BA088(arg2, 0x15);
-            type = fn_8015C614(fn_80158654(), type, str);
+            type = fn_8015C614(fn_80158654(), arg3, str);
             if (type >= 0x15) {
                 type = fn_8015C640(fn_80158654(), str);
             }
             OSReport(lbl_80484138, type, str);
             return type;
         }
-        type = fn_8015C614(fn_80158654(), arg3, str);
+        type = fn_800BA088(arg2, 0x15);
+        type = fn_8015C614(fn_80158654(), type, str);
         if (type >= 0x15) {
             type = fn_8015C640(fn_80158654(), str);
         }
         OSReport(lbl_80484138, type, str);
         return type;
     default:
-        type = fn_802B67F0(str);
+        if (fn_8015CD2C(fn_80158654()) == 1) {
+            type = fn_8015CD84(fn_80158654());
+        }
+        if (fn_8015D09C(fn_80158654()) == 1) {
+            type = fn_8015D0F4(fn_80158654());
+        }
+        if (fn_8015D40C(fn_80158654()) == 1) {
+            type = fn_8015D464(fn_80158654());
+        }
         break;
     }
     return type;
