@@ -17,7 +17,7 @@ typedef union { ArgNames a; const char* p[4]; } ArgNameTable;
 typedef struct { int kind; float val; } FArg;
 typedef struct {
     unsigned int kind0;
-    unsigned int val0;
+    unsigned int value;
     int type;
     int* ptr;
     FArg a[4];
