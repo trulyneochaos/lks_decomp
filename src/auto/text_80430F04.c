@@ -3595,12 +3595,12 @@ void fn_804341B8(void *, int, int);
 void fn_8043284C(void);
 void fn_80432960(void);
 extern const float lbl_804959D8;
-void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
+void Play__Q210homebutton9RemoteSpkFliSc(unsigned char *, int, int, signed char);
 long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value)
 {
     if (self[0x41] == 0) {
-        Play__Q210homebutton9RemoteSpkFliSc(*(int *)(self + 0x20), *(int *)self, value,
+        Play__Q210homebutton9RemoteSpkFliSc((unsigned char *)*(int *)(self + 0x20), *(int *)self, value,
             (signed char)(int)(*(float *)(self + 4) * lbl_804959D8));
         if (WPADIsSpeakerEnabled(*(int *)self) != 0) {
             if (self[0x42] == 0)
