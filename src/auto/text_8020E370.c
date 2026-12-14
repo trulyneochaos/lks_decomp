@@ -21,6 +21,16 @@ extern void fn_8020E4B0(void);
 extern void qsort(void *base, u32 count, u32 size, void *cmp);
 
 #pragma cplusplus on
+struct E370Entry {
+    char data[0x20];
+    static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
+    static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
+    E370Entry();
+    ~E370Entry();
+};
+#pragma cplusplus off
+
+#pragma cplusplus on
 extern "C" void fn_8020E370(S8020E370 *self, void *heap, void *src, u16 count)
 {
     int i;
