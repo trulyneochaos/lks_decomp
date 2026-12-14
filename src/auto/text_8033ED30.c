@@ -20,10 +20,11 @@ extern void fn_8027B5A8(char *self, int idx, float value);
 extern int lbl_804AFE94[3];
 void fn_8033ED30(char *self, int *p)
 {
+    struct Indices { int id[3]; } indices = *(struct Indices *)lbl_804AFE94;
     int idx;
     float v;
 
-    idx = lbl_804AFE94[0];
+    idx = indices.id[0];
     v = *(float *)(self + 0x20);
     if (p[0] != 0) {
         fn_8027B5A8((char *)p[0], idx, v);
