@@ -11,7 +11,7 @@ static inline void Apply8015D7D8(void* obj, float v) {
 
 void fn_8015D7D8(char* self, float v)
 {
-    int i;
+    unsigned int i;
     Apply8015D7D8(self + 0x484, v);
     Apply8015D7D8(self + 0x4fc, v);
     for (i = 0; i < 5; i++) {
