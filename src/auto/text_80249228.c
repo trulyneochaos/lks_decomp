@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void OSReport(const char *fmt, ...);
-extern void fn_8017FA20();
+extern void *fn_8017FA20();
 extern int lbl_80478398[];
 extern const char *lbl_80478388[];
 extern char lbl_8049D6D8[];
