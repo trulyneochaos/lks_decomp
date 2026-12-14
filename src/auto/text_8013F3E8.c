@@ -8,11 +8,12 @@ int fn_8013A194(void *, int, int, int, int);
 #pragma optimize_for_size on
 int fn_8013F3E8(void *self, int key)
 {
+    int idx;
     short a;
     int b;
     short c;
     int d;
-    int idx;
+    int result;
     int local = key;
     int *p;
 
@@ -20,10 +21,10 @@ int fn_8013F3E8(void *self, int key)
     a = fn_801336B4(self, &local);
     b = fn_801336B4(self, &local);
     c = fn_801336B4(self, &local);
-    d = fn_801336B4(self, &local);
-    d = d != 0;
+    d = fn_801336B4(self, &local) != 0;
+    result = fn_8013A194(self, a, b, c, d);
     p = (int *)(*(int *)((char *)self + 8) + idx * 8);
-    p[1] = fn_8013A194(self, a, b, c, d);
+    p[1] = result;
     p[0] = 2;
     return 0;
 }
