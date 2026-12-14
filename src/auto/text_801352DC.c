@@ -15,7 +15,9 @@ int fn_801352E8(int a, int b)
 
 int fn_80135308(int a, int b)
 {
-    return a == 1 && b == 0x271c;
+    if (a != 1 || b != 0x271c)
+        return 0;
+    return 1;
 }
 
 int fn_80135328(int a, int b)
