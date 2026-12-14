@@ -62,9 +62,6 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
 // --- auto/text_802784D4.c
 #pragma push
 #pragma use_lmw_stmw on
-typedef struct AutoInterruptLock {
-    volatile int mIntrStatus;
-} AutoInterruptLock;
 
 #pragma pop
 
