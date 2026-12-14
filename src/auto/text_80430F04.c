@@ -3707,6 +3707,8 @@ void fn_80433598(int *p)
 }
 
 extern void fn_80433330(void);
+extern void *__ct__Q210homebutton9RemoteSpkFPv(unsigned char *, void *);
+extern void *__dt__Q210homebutton9RemoteSpkFv(unsigned char *, int);
 extern unsigned int OS_BUS_CLOCK;
 extern char __vt__Q210homebutton9RemoteSpk[];
 extern char *spInstance__Q210homebutton9RemoteSpk;
