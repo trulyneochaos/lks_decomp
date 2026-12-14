@@ -28,7 +28,7 @@ typedef struct TypeObj {
 } TypeObj;
 
 typedef struct G3dObj {
-    void **vt;
+    const char *(*vt[6])(void *);
 } G3dObj;
 
 extern char lbl_80488F9C[];
