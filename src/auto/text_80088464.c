@@ -9,6 +9,11 @@ typedef struct {
     int field;
 } Self;
 
+typedef struct {
+    char pad[4];
+    float val;
+} FloatArg;
+
 void fn_80087ACC(int *, int, int);
 int fn_80088A74(int, int, unsigned int, int);
 #pragma use_lmw_stmw on
