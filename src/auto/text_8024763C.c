@@ -20,10 +20,7 @@ static int playerGet(Out *out, char *self, int index)
     int *info;
     int valid;
 
-    if (index == -1)
-        info = 0;
-    else
-        info = (int *)(self + index * 0xe0 + (*(unsigned int *)(self + index * 4 + 0x384) * 0x70) + 0x28);
+    info = (int *)(self + index * 0xe0 + (*(unsigned int *)(self + index * 4 + 0x384) * 0x70) + 0x28);
     if (info == 0)
         return 0;
     valid = 0;
