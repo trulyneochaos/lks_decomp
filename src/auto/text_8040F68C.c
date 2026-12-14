@@ -2954,9 +2954,9 @@ typedef struct {
 } AH_RFCOMM_CB;
 typedef struct {
     AH_RFCOMM_CB rfc;
-    unsigned char pad2[0x398];
+    unsigned char pad2[0x2cc];
     AH_RFC_MCB rfc_mcb[1];
-    unsigned char pad3[0x10];
+    unsigned char pad3[0xc];
     unsigned char trace;
     unsigned char pad4[3];
 } AH_RFC_CB;
