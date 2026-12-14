@@ -7,13 +7,9 @@ extern float lbl_8055A994;
 extern float lbl_80555AE0;
 extern float fn_8007235C(float);
 extern float fn_800A8D58(float);
-
-typedef struct Angle {
-    float value;
-} Angle;
-
 int fn_8014F60C(int self, float *out, float a, float b, float y)
 {
+    float t;
     float v;
     float limit;
 
@@ -29,7 +25,9 @@ cont:
     if (y == 0.0f) {
         goto done;
     }
-    *out = v / (lbl_8055A994 / (lbl_8055A98C / y));
+    t = lbl_8055A98C / y;
+    t = lbl_8055A994 * t;
+    *out = v / (t * t);
     if (fn_800A8D58(*out) < limit) {
         if (*out < 0.0f) {
             *out = -limit;
