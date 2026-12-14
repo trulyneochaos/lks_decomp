@@ -24,6 +24,7 @@ typedef struct Obj {
     void** vt;
 } Obj;
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_802D1A88(char* self, void* other)
 {
     V3 a;
