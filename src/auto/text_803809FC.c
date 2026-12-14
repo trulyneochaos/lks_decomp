@@ -10,6 +10,6 @@ typedef struct {
 } UnkStruct;
 
 extern char lbl_80492304[];
-extern void fn_80382680(void *);
+extern int fn_80382680(void *);
 extern void fn_803883E4(void *, void *);
 extern void fn_8045BED0(const char *, int, const char *, ...);
