@@ -4,7 +4,7 @@
 typedef struct Unk8020E8FC Unk8020E8FC;
 typedef struct Unk8020E8FCVtbl {
     char pad[0x18];
-    void (*fn_18)(Unk8020E8FC *, void *, unsigned int *);
+    void (*fn_18)(void *, void *, unsigned int *);
 } Unk8020E8FCVtbl;
 struct Unk8020E8FC {
     char pad[0x10];
