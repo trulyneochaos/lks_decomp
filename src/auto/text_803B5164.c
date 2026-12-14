@@ -1622,6 +1622,13 @@ unsigned int AIGetDMAStartAddr(void)
     return ((*(volatile unsigned short*)0xCC005030 & 0x1fff) << 16) | (*(volatile unsigned short*)0xCC005032 & 0xffe0);
 }
 
+unsigned short AIGetDMALength(void)
+{
+  volatile unsigned short *new_var;
+  new_var = (volatile unsigned short *) 0xCC005036;
+  return (((*new_var) & 0xFFFFFFFFFFFFFFFFu) & 0x7FFF) << 5;
+}
+
 extern unsigned long __AI_init_flag;
 unsigned long AICheckInit(void)
 {
@@ -1659,13 +1666,9 @@ extern unsigned int __OldStack;
 extern void* __alloca(unsigned int);
 void __AICallbackStackSwitch(void (*handler)(void))
 {
-    void* sp = __alloca(0);
-
-    __OldStack = (unsigned int)sp;
-    sp = (void*)__CallbackStack;
-    __alloca(8);
-    handler();
-    sp = (void*)__OldStack;
+    __OldStack = (unsigned int)&__OldStack;
+    __CallbackStack = __CallbackStack - 8;
+    OSDisableInterrupts();
 }
 
 void AXInit(void)
@@ -1988,15 +1991,15 @@ unsigned long __AXGetCommandListCycles(void)
     return __AXCommandListCycles;
 }
 
-void* __AXGetCommandListAddress(void)
+char* __AXGetCommandListAddress(void)
 {
+    char* base = __AXCommandList;
     int pos = __AXCommandListPosition;
-    char* cur = &__AXCommandList[pos << 7];
-    int n = (pos + 1) & 1;
-    char* next = &__AXCommandList[n << 7];
+    char* cur = base + (pos << 7);
 
-    __AXCommandListPosition = n;
-    __AXClWrite = next;
+    pos = (pos + 1) & 1;
+    __AXCommandListPosition = pos;
+    __AXClWrite = base + (pos << 7);
     return cur;
 }
 
