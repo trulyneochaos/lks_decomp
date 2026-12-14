@@ -6,31 +6,17 @@ extern int fn_801CB904(int, unsigned short *);
 extern short strtoul(int, int, int);
 void fn_801CA69C(int param_1, unsigned char **param_2)
 {
-    unsigned char *p;
-    unsigned char *q;
-    int iVar2;
-
-    iVar2 = fn_801CB904(0, lbl_80555F58);
-    if (iVar2 == 0) {
-        p = *param_2;
-        *p = 0x1c;
-        q = p + 1;
-        *param_2 = q;
-        *q = 7;
-        p = q + 1;
-        *param_2 = p;
-        *(unsigned short *)(q + 1) = 0xc0c0;
-        *param_2 = *param_2 + 2;
+    int str = fn_801CB904(0, lbl_80555F58);
+    if (!str) {
+        *(*param_2)++ = 0x1c;
+        *(*param_2)++ = 7;
+        *(unsigned short *)*param_2 = 0xc0c0;
+        *param_2 += 2;
     } else {
-        unsigned short uVar3 = strtoul(iVar2, 0, 10);
-        p = *param_2;
-        *p = 0x1c;
-        q = p + 1;
-        *param_2 = q;
-        *q = 7;
-        p = q + 1;
-        *param_2 = p;
-        *(unsigned short *)(q + 1) = uVar3;
-        *param_2 = *param_2 + 2;
+        unsigned short value = strtoul(str, 0, 10);
+        *(*param_2)++ = 0x1c;
+        *(*param_2)++ = 7;
+        *(unsigned short *)*param_2 = value;
+        *param_2 += 2;
     }
 }
