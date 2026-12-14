@@ -1,7 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct Unk8020E6A4 {
-    char pad[0xc];
+    char pad[0x8];
+    struct Unk8020E6A4* unk8;
     struct Unk8020E6A4* unkC;
     struct Unk8020E6A4* unk10;
     struct Unk8020E6A4* unk14;
@@ -18,7 +19,8 @@ extern unsigned int cmp_b;
 
 void fn_8020E6A4(Unk8020E6A4* self, int* param_2)
 {
-    int num;
+    int n;
+    int m;
     unsigned int flags;
     Unk8020E6A4* ptr;
 
@@ -26,28 +28,30 @@ void fn_8020E6A4(Unk8020E6A4* self, int* param_2)
     if (param_2 == 0) {
         return;
     }
-    num = -1;
+    n = -1;
     if (self->unkC != 0) {
-        num = (int)(*(int (**)(Unk8020E6A4*, int))(*(char**)self->unkC + 0x2c))(self->unkC, 0);
+        n = (int)(*(int (**)(Unk8020E6A4*, int))(*(char**)self->unkC + 0x2c))(self->unkC, 0);
     }
     ptr = self->unk14;
-    if (ptr != 0 && num < (int)ptr->unk50) {
-        num = (int)ptr->unk50;
+    if (ptr != 0 && (unsigned int)n < ptr->unk50) {
+        n = (int)ptr->unk50;
     }
+    m = -1;
     ptr = self->unk10;
     if (ptr != 0) {
-        if ((int)ptr->unkC < num) {
-            num = (int)ptr->unkC;
-        }
+        m = (int)ptr->unkC;
     }
-    if (num + 0x10000 < 0x10000) {
-        *(short*)((char*)self + 0x126) = (short)num;
+    if ((unsigned int)m < (unsigned int)n) {
+        m = n;
+    }
+    if (m + 0x10000 < 0x10000) {
+        *(short*)((char*)self + 0x126) = (short)m;
         flags |= 2;
     }
     if (self->unk10 != 0) {
         flags |= 4;
     }
-    *(void**)((char*)self + 0x120) = self;
+    *(Unk8020E6A4**)((char*)self + 0x120) = self;
     fn_8031E5A0(self, flags);
     *(char*)((char*)self + 0x125) = 0;
 }
