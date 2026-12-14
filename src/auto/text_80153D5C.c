@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_80555B10;
-void *fn_80153EB4(void **work, int index)
+void *fn_80153EB4(void ***handle, int index)
 {
     if (index < 0 || index >= lbl_80555B10) {
         return 0;
     }
-    return work[index];
+    return (*handle)[index];
 }
 
 int fn_80153EE0(int x)
