@@ -150,8 +150,6 @@ typedef struct Unk80282B18 {
     int unk_174;
 } Unk80282B18;
 
-extern char lbl_8047BA5C[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Seek__Q34nw4r2ut14NandFileStreamFlUl(char *, int, int);
 
 void fn_80282B18(Unk80282B18 *p, int v, int idx)
