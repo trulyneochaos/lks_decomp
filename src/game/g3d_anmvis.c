@@ -13,7 +13,7 @@
 
 // --- auto/text_8030A6E8.c
 #pragma push
-typedef int (*AnmObjGetTypeNameFn)(void* self);
+typedef const char* (*AnmObjGetTypeNameFn)(void* self);
 typedef struct AnmObjVtbl {
     unsigned char pad[0x14];
     AnmObjGetTypeNameFn getTypeName;
