@@ -28,7 +28,7 @@ public:
 
 class Group {
 public:
-    unsigned char pad[0x10];
+    unsigned char pad[8];
     void *mHead;
     void *mTail;
     virtual void v08();
