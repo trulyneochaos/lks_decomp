@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 
+typedef struct Info {
+    unsigned char pad[0x14];
+    float value;
+} Info;
+
 extern char lbl_804D9398[];
 void OSLockMutex(void *p);
 void OSUnlockMutex(void *p);
