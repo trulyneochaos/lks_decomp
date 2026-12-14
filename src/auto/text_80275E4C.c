@@ -11,3 +11,5 @@ typedef struct {
     char pad[0x14 - 8];
     int state;
 } Obj_80275E4C;
+
+static const char lbl_80479B70[0x47] = "";
