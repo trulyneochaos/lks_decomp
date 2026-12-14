@@ -26,7 +26,7 @@ typedef struct Obj {
 } Obj;
 
 struct ObjVt {
-    void (*vt[0x100])(Obj *);
+    void (*vt[0x100])(void *);
 };
 
 extern void fn_800E7670();
