@@ -16,10 +16,14 @@ extern int __GXCurrentThread_80558224;
 extern int GXOverflowSuspendInProgress_80558220;
 extern int __GXOverflowCount_80558214;
 extern void (*BreakPointCB_8055821C)(void);
+extern unsigned short __cpRegGX[];
+extern unsigned short __cpRegPE[];
 extern void OSResumeThread_gx(void*);
 extern void OSSuspendThread_gx(void*);
 extern void OSClearContext_gx(void*);
 extern void OSSetCurrentContext_gx(void*);
+typedef struct { unsigned int pad0; unsigned int f4; unsigned int f8; unsigned int fc; unsigned int f10; }
+    GXCPData_;
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -1890,6 +1894,43 @@ char *__GXDefaultTexRegionCallback(int a, int b);
 char* __GXDefaultTlutRegionCallback(unsigned int i);
 
 #pragma optimize_for_size off
+void GXCPInterruptHandler(short n, void* context)
+{
+    void* ctx;
+    if ((__GXData[2] & 0x08) && (__GXData[3] & 0x02))
+    {
+        OSResumeThread_gx((void*)__GXCurrentThread_80558224);
+        GXOverflowSuspendInProgress_80558220 = 0;
+        __GXData[4] |= 0x03;
+        *(volatile unsigned short*)((char*)__cpReg + 4) = __GXData[4];
+    }
+    if ((__GXData[2] & 0x04) && (__GXData[3] & 0x01))
+    {
+        if (++__GXOverflowCount_80558214)
+        {
+            __GXData[2] = (__GXData[2] & ~0x03) | 0x08;
+            *(volatile unsigned short*)((char*)__cpReg + 2) = __GXData[2];
+            __GXData[4] = (__GXData[4] | 1) & ~3;
+            *(volatile unsigned short*)((char*)__cpReg + 4) = __GXData[4];
+            GXOverflowSuspendInProgress_80558220 = 1;
+            OSSuspendThread_gx((void*)__GXCurrentThread_80558224);
+        }
+    }
+    if ((__GXData[2] & 0x20) && (__GXData[3] & 0x10))
+    {
+        __GXData[2] &= ~0x20;
+        *(volatile unsigned short*)((char*)__cpReg + 2) = __GXData[2];
+        if (BreakPointCB_8055821C)
+        {
+            OSClearContext_gx(&ctx);
+            OSSetCurrentContext_gx(&ctx);
+            (*BreakPointCB_8055821C)();
+            OSClearContext_gx(&ctx);
+            OSSetCurrentContext_gx(context);
+        }
+    }
+}
+
 void GXInitFifoBase(int *f, int base, unsigned int size)
 {
     int z = 0;
