@@ -1076,7 +1076,6 @@ int InitializeUART(void)
     return 0;
 }
 
-extern unsigned int OSGetConsoleType(void);
 extern unsigned int Enabled;
 extern int __fsFd_80557268;
 extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
@@ -1169,6 +1168,49 @@ int ISFS_DeleteAsync(char* path, void (*callback)(int, void*), void* context)
     *(void**)(request + 0x108) = 0;
     return IOS_IoctlAsync(__fsFd_80557268, 7, request, 64, 0, 0, _isfsFuncCb, request);
 }
+
+int ISFS_GetUsage(char* path, void* usedBlocks, void* freeBlocks)
+{
+    char* alloc = 0;
+    char* in;
+    char* out;
+    int sub = 4;
+    int len;
+    int result;
+    if (path == 0 || __fsFd_80557268 < 0 || usedBlocks == 0 || freeBlocks == 0) {
+        result = -101;
+        goto out;
+    }
+    len = strnlen(path, 0x40);
+    if (len == 0x40) {
+        result = -101;
+        goto out;
+    }
+    alloc = iosAllocAligned(hId_80558304, 0x140, 0x20);
+    if (alloc == 0) {
+        result = -22;
+        goto out;
+    }
+    in = (char*)(((unsigned int)alloc + 0x37) & ~31U);
+    memcpy(in, path, len + 1);
+    *(char**)(alloc + 0) = in;
+    *(int*)(alloc + 4) = 0x40;
+    *(char**)(alloc + 8) = in;
+    out = (char*)(((unsigned int)in + 0x5f) & ~31U);
+    *(int*)(alloc + 0xc) = sub;
+    *(char**)(alloc + 0x10) = out;
+    *(int*)(alloc + 0x14) = sub;
+    result = IOS_Ioctlv(__fsFd_80557268, 0xc, 2, 1, alloc);
+    if (result == 0) {
+        *(unsigned int*)usedBlocks = *(unsigned int*)in;
+        *(unsigned int*)freeBlocks = *(unsigned int*)out;
+    }
+out:
+    if (alloc)
+        iosFree(hId_80558304, alloc);
+    return result;
+}
+
 #pragma pop
 
 #pragma global_optimizer off
@@ -1902,8 +1944,8 @@ int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block)
     fd = *ctx;
     switch (whence) {
     case 0: mode = 0; break;
-    case 1: mode = 1; break;
     case 2: mode = 2; break;
+    case 1: mode = 1; break;
     case 3: break;
     }
     return nandConvertErrorCode(((int (*)(int, void *, int, void (*)(int, void *), void *))ISFS_SeekAsync)(fd, offset, mode, nandCallback, block));
