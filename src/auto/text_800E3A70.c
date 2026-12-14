@@ -19,7 +19,7 @@ int fn_800E3A70(Vec *self)
     Vec dir;
 
     fn_8004CCE0(&dir.x, lbl_80559E38, lbl_80559E10, lbl_80559E3C);
-    if (PSVECSquareDistance(&dir, self) < lbl_80559E40) {
+    if (PSVECSquareDistance(&dir, (float *)self) < lbl_80559E40) {
         if (self->y < lbl_80559E44) {
             fn_800AEE70();
             fn_800B2F50(7, 0);
