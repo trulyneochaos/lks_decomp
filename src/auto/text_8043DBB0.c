@@ -182,7 +182,7 @@ public:
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
     virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
     virtual void f28(); virtual void f2C(); virtual void f30(); virtual void f34();
-    virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44();
+    virtual void f38(); virtual void f3C(int); virtual void f40(); virtual void f44();
     virtual void f48(); virtual void f4C(); virtual void f50(); virtual void f54();
     virtual void f58(int, int, int);
 };
@@ -428,6 +428,14 @@ extern "C" void fn_8043F548(void *p, int a)
     FObj45 *o = *(FObj45 **)((char *)p + 0x10);
     if (o != 0)
         o->s44(1);
+}
+
+#pragma cplusplus on
+extern "C" void fn_8043F56C(void *p)
+{
+    FPtr *o = *(FPtr **)((char *)p + 0x10);
+    if (o != 0)
+        o->f48();
 }
 
 #pragma cplusplus on
@@ -820,21 +828,20 @@ extern "C" void fn_804439C4(DispatchObject2 *object, int arg)
     object->slot48(0, arg);
 }
 
+#pragma cplusplus on
 extern "C" void fn_804439DC(char *self, DispatchObject *object)
 {
-    SearchObject *o = *(SearchObject **)(self + 0x28);
-    DispatchNode *new_var;
     DispatchNode *next;
     DispatchNode *end;
+    SearchObject *o = *(SearchObject **)(self + 0x28);
     if (o != 0)
         o->slot14();
     next = *(DispatchNode **)(self + 0x20);
     end = (DispatchNode *)(self + 0x20);
-    new_var = end;
-    while (next != new_var) {
+    while (next != end) {
         DispatchNode *node = next;
         next = node->next;
-        if ((object == 0) || (node->object == object)) {
+        if (object == 0 || node->object == object) {
             DispatchNode *it = node;
             fn_80449EF8(self + 0x1c, &it);
             node->object = 0;
@@ -842,9 +849,6 @@ extern "C" void fn_804439DC(char *self, DispatchObject *object)
         }
     }
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_80443A7C(char *self, void *node)
 {
     void *it = self + 0x20;
