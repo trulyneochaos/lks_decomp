@@ -38,7 +38,8 @@ int fn_801FB8F8(Arg_801FB8F8 *self)
         str = *(char **)&self->value;
     } else {
         i = self->type;
-        names[0] = *(char **)(lbl_80473A48 + 0);        names[1] = *(char **)(lbl_80473A48 + 4);
+        names[0] = *(char **)(lbl_80473A48 + 0);
+        names[1] = *(char **)(lbl_80473A48 + 4);
         names[2] = *(char **)(lbl_80473A48 + 8);
         names[3] = *(char **)(lbl_80473A48 + 12);
         sprintf(buf, lbl_8049D6D8, names[i], names[1]);
