@@ -11,18 +11,35 @@ extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
 #pragma cplusplus on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+extern "C" void __ct__9CPackFileFv(CPackFile *);
+extern "C" void __dt__9CPackFileFv(CPackFile *, int);
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" void CPackFile__CPackFile_2(CPackFile *);
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" void CPackFile__CPackFile_2(CPackFile *);
+extern "C" void __dt__9CPackFileFv(CPackFile *, int);
+struct Fn8009AC98Locals
+{
+  char pack[0x1c];
+  int entry[8];
+};
 extern "C" int fn_8009AC98(int *out, char *package, char *file)
 {
-  unsigned char new_var;
-  CPackFile pack;
-  void *entry[4];
-  if (GetPackageType__9CPackFileFPc(&pack, package) && LoadPackage__9CPackFileFv(&pack, (int) file, (int) entry, 4))
+  char pack[0x1c];
+  void *entry[8];
+  CPackFile__CPackFile_2((CPackFile *) pack);
+  if (GetPackageType__9CPackFileFPc((CPackFile *) pack, package) && LoadPackage__9CPackFileFv((CPackFile *) pack, (int) file, (int) entry, 4))
   {
-    new_var = ((int *) entry)[0];
-    out[0] = new_var;
-    out[1] = ((int *) entry)[1];
+    *(int *) &out[0] = *(int *) &entry[0];
+    *(int *) &out[1] = *(int *) &entry[1];
+    __dt__9CPackFileFv((CPackFile *) pack, -1);
     return 1;
   }
+  __dt__9CPackFileFv((CPackFile *) pack, -1);
   return 0;
 }
 #pragma use_lmw_stmw reset
