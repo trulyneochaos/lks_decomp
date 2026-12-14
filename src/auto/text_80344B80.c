@@ -8,12 +8,13 @@ extern void fn_800ED42C(Vec3 *dst, void *src, float f);
 
 void fn_80344B80(Vec3 *out, void *arg)
 {
-    Vec3 t, v;
+    Vec3 t, r;
     Vec3 *base;
-    float vv[3];
-    float w, s;
-    float *src;
+    float yaw;
 
     if (fn_80264564(arg) & 1)
-        vv[0] = *(float *)((char *)&w - 4 - (int)(&w - &s) + 0x14) ;
+        yaw = (float)(int)fn_80264564(arg);
+    else
+        yaw = 1.0f;
+    r.x = -((float)fn_80264564(arg) - yaw) * *(float *)0 + 1.0f;
 }
