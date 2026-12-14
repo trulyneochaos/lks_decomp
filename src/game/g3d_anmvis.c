@@ -61,6 +61,7 @@ typedef struct VisHolder {
     VisObj* obj;
 } VisHolder;
 
+#pragma push
 #pragma cplusplus on
 class AnmObjC {
 public:
@@ -69,6 +70,7 @@ public:
     const char* getTypeName() const;
 };
 #pragma cplusplus reset
+#pragma pop
 
 #pragma pop
 
