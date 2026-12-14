@@ -14,11 +14,21 @@
 // --- auto/text_80283FC8.c
 #pragma push
 extern char lbl_8047BFA0[];
-void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 unsigned int strlen(const char *);
 int strncmp(const char *, const char *, unsigned int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+void *fn_80283F70(int *self)
+{
+    if (self[0] == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x65, lbl_8047BFA0 + 0x114);
+    {
+        int *q = (int *)self[1];
+        return (char *)(q[2] + (int)q);
+    }
+}
+
 int fn_80283FC8(int *self, const char *name, unsigned int *out)
 {
     int *table;
