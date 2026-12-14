@@ -6,3 +6,18 @@
 struct B8ASub { V8(a) V8(b) V8(c) V8(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual int query(); };
 struct B8AObj { V64(p) V64(q) virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3(); virtual void z4(); virtual void z5(); virtual void z6(); virtual void z7(); virtual void z8(); virtual void z9(); virtual void z10(); virtual void z11(); virtual void z12(); virtual unsigned int getId();
   int unk4, unk8; B8ASub sub; };
+
+extern "C" void fn_800B8AD0(char* self, unsigned int id)
+{
+    char* p = self;
+    B8AObj* o;
+    unsigned int i = 0;
+    while (i < 0x40) {
+        o = *(B8AObj**)(p + 0x76e4);
+        if (o && id == (o->getId() & 0xffff)) {
+            o->pa0();
+        }
+        p += 4;
+        i++;
+    }
+}
