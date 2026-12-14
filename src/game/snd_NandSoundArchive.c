@@ -66,6 +66,24 @@ void fn_8028243C(unsigned char *self)
     }
     Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
 }
+
+int NANDClose(void *);
+int NANDOpen(const char *, void *);
+int fn_802825B4(unsigned char *self, char *path, unsigned int len)
+{
+    if (self[0x1d8] != 0) {
+        NANDClose(self + 0x14c);
+        self[0x1d8] = 0;
+    }
+    if (path == 0)
+        return 0;
+    if (len < 0x178)
+        return 0;
+    NANDOpen(path, self + 0x14c);
+    self[0x1d8] = 1;
+    return 1;
+}
+
 #pragma pop
 
 // --- auto/text_802824AC.c
@@ -110,6 +128,8 @@ extern char lbl_8047BA5C[];
 extern void fn_8045BED0(const char *, int, const char *, ...);
 extern int NANDSeek(void *, int, int);
 extern int NANDRead(void *, void *, int);
+extern int lbl_80557AD0;
+extern char lbl_80557AD4;
 #pragma pop
 
 // --- auto/text_80282960.c
