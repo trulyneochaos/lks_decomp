@@ -2003,7 +2003,7 @@ int BTM_SetAfhChannels(unsigned char chan, unsigned char chmask)
         ((void (*)(int, const char*, ...))LogMsg_4)(0xd0002, lbl_804CA0F8, b[0x27bd], chan, b[0x27be], chmask);
     }
     g = btm_cb;
-    if ((*(unsigned char*)(btm_cb + 0x645) & 0x10) == 0 && (*(unsigned char*)(btm_cb + 0x644) & 0x20) == 0 && (g[0x645] & 0x20) == 0) {
+    if ((*(unsigned char*)(btm_cb + 0x645) & 0x10) == 0 && (g[0x644] & 0x20) == 0 && (g[0x645] & 0x20) == 0) {
         return 4;
     }
     g = btm_cb;
@@ -2435,8 +2435,10 @@ int BTM_IsInquiryActive(void)
     return btm_cb[0x1848];
 }
 
+#pragma use_lmw_stmw on
 int BTM_ReadRemoteDeviceName(unsigned char* p, void* cb)
 {
+    int status;
     int i;
     unsigned char* e;
     if (btm_cb[0x27c0] >= 3) {
@@ -2446,12 +2448,13 @@ int BTM_ReadRemoteDeviceName(unsigned char* p, void* cb)
     e = btm_cb + 0x16e4;
     for (i = 0; i < 12; i++, e += 0x1c) {
         if (e[0x1a] != 0 && memcmp(e + 0xa, p, 6) == 0) {
-            return btm_initiate_rem_name(p, (void*)(e + 8), 1, 0x28, cb, 0);
+            status = btm_initiate_rem_name(p, (void*)(e + 8), 1, 0x28, cb, 0);
+            return status;
         }
     }
     return 6;
 }
-
+#pragma use_lmw_stmw reset
 int BTM_CancelRemoteDeviceName(void)
 {
     unsigned char* g = btm_cb;
@@ -3584,7 +3587,6 @@ void setPointed__Q310homebutton3gui9ComponentFib(int param_1, int param_2, unsig
 extern void* btm_read_trusted_mask(void*);
 extern void BTM_SecBond(void*, int, void*, void*);
 extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
 extern void BTM_StartInquiry(void*, void*, void*);
 extern void bta_dm_inq_results_cb();
 extern void bta_dm_inq_cmpl_cb();
