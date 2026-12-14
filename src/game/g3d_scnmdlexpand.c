@@ -18,7 +18,7 @@
 
 // --- auto/text_8031BEE8.c
 #pragma push
-extern int Remove(void *self, unsigned int idx);
+extern int Remove__Q34nw4r3g3d8ScnGroupFUl(void *self, unsigned int idx);
 
 #pragma pop
 
@@ -28,16 +28,14 @@ extern int Remove(void *self, unsigned int idx);
 int fn_8031BEE8(void *self, unsigned int idx)
 {
     unsigned int *begin;
+    unsigned int i;
 
     if (!Remove(self, idx))
         return 0;
 
     begin = *(unsigned int **)((char *)self + 0xec);
-    if (idx < *(unsigned int *)((char *)self + 0xe4)) {
-        unsigned int i;
-        for (i = idx; i < *(unsigned int *)((char *)self + 0xe4) - 1; i++)
-            begin[i] = begin[i + 1];
-    }
+    for (i = idx; i < *(unsigned int *)((char *)self + 0xe4) - 1; i++)
+        begin[i] = begin[i + 1];
     return 1;
 }
 
