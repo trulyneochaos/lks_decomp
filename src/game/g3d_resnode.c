@@ -18,5 +18,15 @@
 
 // --- auto/text_8033878C.c
 #pragma push
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048E420[];
+extern float lbl_8055E5E0;
 
+typedef struct Unk80337E80
+{
+    char pad0[0x14];
+    unsigned int flags;
+    char pad18[0x18];
+    float x, y, z;
+} Unk80337E80;
 #pragma pop
