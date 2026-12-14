@@ -45,3 +45,34 @@ extern const char *lbl_80555040;
 extern const char *lbl_8049D6C8;
 extern const char *lbl_8049D6D8;
 extern const char *NameTbl80204288[4];
+extern const char *lbl_80473A48[4];
+
+int fn_80204288(void *self, Sub80204288 *sub)
+{
+    char out[0x10];
+    Obj80204288 *obj;
+    char *p;
+
+    p = fn_80122A28(self, sub, 2);
+    if (p != 0) {
+        p -= 12;
+        if (p != 0) {
+            obj = (Obj80204288 *)p;
+            if (obj->vt->unk54(obj, 0)) {
+                if (sub->type == 1) {
+                    fn_800862A4(obj, sub->value);
+                } else {
+                    sprintf(out, lbl_8049D6D8, NameTbl80204288[sub->type]);
+                    if (lbl_805575D8 != 0) {
+                        ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, out);
+                    }
+                    OSReport(lbl_8049D6C8, out);
+                    OSReport(lbl_80555040);
+                }
+                fn_800862A4(obj, 0.0f);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
