@@ -20,22 +20,23 @@ extern void OSReport(const char *, ...);
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int fn_8008AB98(char *self, const char *name, void **out, int arg, int flag)
+#pragma cplusplus on
+extern "C" int fn_8008AB98(char *self, const char *name, void **out, int arg, int flag)
 {
-    int size;
     void *data;
+    int size;
     int ok;
     if (!out)
         return 0;
     *out = 0;
     size = fn_8006EFB4(lbl_804D6FBC, name, 1);
-    data = ((void *(*)(void *, int, int))(*(void ***)(self + 0x68))[4])(self + 0x48, size, 0);
+    data = ((Allocator8AB98 *)(self + 0x48))->allocate(size, 0);
     if (!data) {
         OSReport(lbl_80460EC7, name, size);
         return 0;
     }
     if (flag)
-        ((void (*)(void *, void *))(*(void ***)(self + 0x68))[5])(self + 0x48, data);
+        ((Allocator8AB98 *)(self + 0x48))->vf14(data);
     *out = data;
     ok = 0;
     if (fn_8006E488(lbl_804D6FBC, name, data, arg, 0, 0))
