@@ -12,9 +12,8 @@ char *fn_8012F928(char *p, int i)
     return p + i * 0xc + 0x64;
 }
 
-int fn_8012F938(unsigned int *p)
+int fn_8012F938(int *p)
 {
-    unsigned int x = *p;
-    return ((int)x >> 31) + (x >= 8);
+    return *p >= 8;
 }
 
