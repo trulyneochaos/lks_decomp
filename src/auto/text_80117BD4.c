@@ -133,9 +133,6 @@ typedef struct {
     unsigned int fbc;
     unsigned int fc0;
 } G3DResNodeBrief;
-
 extern float lbl_8055A2A4;
 extern float lbl_8055A2A8;
 extern float lbl_8055A2AC;
-
-void fn_80117BD4(char *self);
