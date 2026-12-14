@@ -14,3 +14,15 @@ typedef struct GetTypeNameObj {
     GetTypeNameVt* vt;
 } GetTypeNameObj;
 
+typedef struct GetTypeNameObj2 {
+    struct {
+        char pad[0x14];
+        int (*fn)(void);
+    }* vt;
+} GetTypeNameObj2;
+
+int fn_803058C4(GetTypeNameObj* obj) {
+    GetTypeNameVt* vt = obj->vt;
+    void* name = vt->v05();
+    return (int)name + 4;
+}
