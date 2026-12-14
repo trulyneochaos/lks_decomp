@@ -15,7 +15,7 @@ extern char *fn_800EDCF0(char *, unsigned short);
 extern signed char fn_80060340(void);
 extern char *fn_8005FE94(int);
 extern int fn_80181F4C(char *, unsigned short, int);
-extern unsigned long lbl_80557710;
+extern unsigned long *lbl_80557710;
 extern unsigned short lbl_805556F0[];
 void fn_800F154C(char *self)
 {
