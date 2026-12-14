@@ -25,3 +25,34 @@ public:
     virtual void vf4(float*);
 };
 #pragma optimize_for_size on
+
+#pragma cplusplus on
+extern "C" int fn_8009371C(void *unused, void *actor, float *output)
+{
+    float position[3];
+    struct Vec935E0 { unsigned int x, y, z; } origin;
+    float direction[3];
+    struct Vec935E0 copy;
+    float angle, heading;
+    void **object;
+
+    object = fn_80056288(lbl_80557568);
+    ((Camera935E0*)object)->vf4(position);
+    fn_80093320(&origin, direction, &angle);
+    if (position[0] < lbl_80558E24 || lbl_80558E28 < position[0] ||
+        position[2] < lbl_80558DE0 || lbl_80558E00 < position[2]) {
+        fn_80058C0C(actor, 0);
+        PSVECSquareDistance((float *)&origin, direction);
+        fn_8008DF50();
+        fn_8005921C(actor);
+        return 1;
+    }
+    heading = angle;
+    fn_80092BF0(lbl_804D994C, lbl_804D994C, direction, lbl_80558E20);
+    copy = origin;
+    fn_80058E08(actor, (float *)&copy);
+    fn_80058F64(actor, lbl_804D994C);
+    fn_8005924C(actor, heading);
+    fn_8004BDB4(output, (float *)&origin);
+    return 0;
+}
