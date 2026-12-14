@@ -22,8 +22,8 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
     unsigned long v;
     struct Prefix { int words[3]; };
     struct Base { int word; };
-    struct Object { int field0[4]; Vtable* vtable; char rest[0xa0]; };
-    Object* p = static_cast<Object*>(static_cast<void*>(fn_80122A28(self, mode, 2)));
+    struct Object : Base { Vtable* vtable; };
+    Object* p = static_cast<Object*>(static_cast<Base*>(fn_80122A28(self, mode, 2)));
     if (p == 0) {
         return 0;
     }
