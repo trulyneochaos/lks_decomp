@@ -13,20 +13,23 @@ typedef struct {
 } OwnerB37C;
 
 int fn_801BA0A0(char *self);
+#pragma optimize_for_size on
 char *fn_801BB37C(char *self)
 {
-    int i;
+    unsigned int i;
     int n;
+    int offset;
 
     i = fn_801BA0A0(self);
     if (i != 0) {
-        n = 0;
-        do {
-            if (*(unsigned int *)(self + n + 0x1f8) == (unsigned int)i) {
-                return self + n + 0x1f4;
+        offset = 0;
+        for (n = 2; n; --n) {
+            char *slot = self + offset;
+            if (*(unsigned int *)(slot + 0x1f8) == i) {
+                return slot + 0x1f4;
             }
-            n += 8;
-        } while (n < 0x10);
+            offset += 8;
+        }
     }
     return 0;
 }
