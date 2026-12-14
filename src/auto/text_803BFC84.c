@@ -2204,22 +2204,21 @@ static void __GXSendFlushPrim_(unsigned int numD)
     }
 }
 
+#pragma optimization_level 4
+#pragma optimize_for_size off
 void __GXSendFlushPrim(void)
 {
+    unsigned int i;
     unsigned int numD;
-    int i;
 
     numD = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
     *(volatile unsigned char*)0xCC008000 = 0x98;
     *(volatile unsigned short*)0xCC008000 = *(unsigned short*)((char*)__GXData + 4);
-    if (numD != 0) {
-        for (i = 0; i < numD; i += 4) {
-            *(volatile unsigned int*)0xCC008000 = 0;
-        }
+    for (i = 0; i < numD; i += 4) {
+        *(volatile unsigned int*)0xCC008000 = 0;
     }
     *(unsigned short*)((char*)__GXData + 2) = 1;
 }
-
 void fn_803C0F00(unsigned int);
 void GXSetLineWidth(unsigned int a, unsigned int b)
 {
