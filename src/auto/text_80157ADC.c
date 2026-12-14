@@ -3,6 +3,12 @@
 
 #pragma use_lmw_stmw on
 
+typedef struct {
+    int v0;
+    int v1;
+    int v2;
+} Vec3;
+
 int fn_801575D0(void *a, void *b);
 void fn_80157AA0(void *a, void *b, void *c, int d, void *e);
 void fn_80157ADC(void *a, void *b, void *c, int *src, int *out) {
