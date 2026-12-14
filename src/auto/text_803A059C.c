@@ -1208,6 +1208,11 @@ void OSReturnToMenu(void)
     OSPanic(lbl_804B3A80, 0x348, lbl_804B3AB8);
 }
 
+void OSResetSystem(int arg)
+{
+    OSPanic(lbl_804B3A80, 0x46a, lbl_804B3C8C);
+}
+
 int __OSSyncSram(void)
 {
     return Scb_804F10A0.sync;
