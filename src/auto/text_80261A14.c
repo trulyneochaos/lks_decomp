@@ -8,6 +8,30 @@ extern unsigned short fn_8023146C(void*);
 typedef int (*GetIdFn)();
 #pragma cplusplus on
 extern void fn_80344094(void* dst, void* src);
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
+#define V64(n) V8(n##a) V8(n##b) V8(n##c) V8(n##d) V8(n##e) V8(n##f) V8(n##g) V8(n##h)
+#define V4(n) V8(n##a) V8(n##b) V8(n##c) V8(n##d)
+struct FDObj { V64(p) V64(q) V8(a) virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3(); virtual void a8(); virtual unsigned int getId(); };
+struct Vec61 { int x,y,z; };
+static inline void* findObject(char* self)
+{
+    void *found = 0;
+    unsigned int i;
+
+    for (i = 0; i < 0x40; i++) {
+        void *p = fn_800B3E78(fn_800AEE70(0), i);
+        if (p != 0) {
+            if ((unsigned short)((FDObj *)p)->getId() == (unsigned short)((FDObj *)self)->getId() && fn_80231BAC(*(unsigned short *)((char *)p + 0x658))) {
+                found = p;
+                break;
+            }
+        }
+    }
+    return found;
+}
 #pragma cplusplus reset
 void fn_80261A14(void* arg0, char* self)
 {
