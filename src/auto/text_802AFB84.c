@@ -32,13 +32,9 @@ void fn_802AFBBC(Unk800FC700* a, const float* b) {
     a->unk_34 = b[2];
 }
 
-void fn_802AFBD8(int *dst, int *src)
+void fn_802AFBD8(void* dst, char* src)
 {
-    int a = src[0xb];
-    int b = src[0xc];
-    dst[1] = b;
-    dst[0] = a;
-    dst[2] = src[0xd];
+    *(V3i*)dst = *(const V3i*)(src + 0x2C);
 }
 
 void fn_802AFBF4(char *p, float a, float b, float c)
