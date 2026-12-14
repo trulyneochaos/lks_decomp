@@ -6,8 +6,9 @@ extern unsigned char lbl_804E11A8[];
 extern int lbl_804D8578[];
 int fn_802E3E90(int arg0, int arg1)
 {
+    unsigned char idx;
     int ret = 0;
-    int idx = 0xff;
+    idx = 0xff;
 
     switch (arg1) {
     case 0:
@@ -25,8 +26,8 @@ int fn_802E3E90(int arg0, int arg1)
     }
 
     if (idx == 0xff) {
-        ret = fn_80079CF8((const char *)&lbl_804D8578, arg0, 0);
-    } else if (lbl_804E11A8[arg0 * 0xc + idx * 3] == 1) {
+        ret = fn_80079CF8((const char *)&lbl_804D8578, arg0, arg1);
+    } else if (*(lbl_804E11A8 + arg0 * 0xc + idx * 3) == 1) {
         ret = 1;
     }
     return ret;
