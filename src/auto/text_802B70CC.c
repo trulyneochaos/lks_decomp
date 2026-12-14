@@ -5,14 +5,18 @@ int sprintf(char *, const char *, ...);
 int fn_8012EDDC(void);
 
 extern char lbl_804837C0[];
-int fn_802B70CC(char *buf, int param_2, signed char a, signed char b)
+int fn_802B70CC(char *buf, int param_2, signed char x, signed char y)
 {
-    if (a < 0 || a > 1) {
-        a = fn_8012EDDC() & 1;
-    }
-    if (b < 0 || b > 3) {
-        b = fn_8012EDDC() & 3;
-    }
-    sprintf(buf, (char *)0x11051, a * 0x14 + b + param_2 * 4);
-    return 1;
+  signed char b = y;
+  signed char a = x;
+  if ((a < 0) || (a > 1))
+  {
+    a = fn_8012EDDC() & 1;
+  }
+  if ((b < 0) || (b > 3))
+  {
+    b = fn_8012EDDC() & 3;
+  }
+  sprintf(buf, lbl_804837C0 + 0x4d, (5 * (4 * a)) + (b + (param_2 * 4)));
+  return 1;
 }
