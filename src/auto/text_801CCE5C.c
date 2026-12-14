@@ -31,9 +31,9 @@ float fn_801CCE5C(Obj801CCE5C *obj)
         return obj->f4;
     }
     ((int *)tbl)[0] = *(int *)(lbl_80472DE8 + 0);
-    tbl[1] = lbl_80472DE8[1];
-    tbl[2] = lbl_80472DE8[2];
-    tbl[3] = lbl_80472DE8[3];
+    ((int *)tbl)[1] = *(int *)(lbl_80472DE8 + 4);
+    ((int *)tbl)[2] = *(int *)(lbl_80472DE8 + 8);
+    ((int *)tbl)[3] = *(int *)(lbl_80472DE8 + 12);
     sprintf(msg, lbl_8049D6D8, tbl[obj->f0 - 1]);
     if (lbl_805575D8 != 0) {
         ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, msg);
