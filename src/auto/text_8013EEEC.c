@@ -6,7 +6,7 @@ extern int fn_80133804(void *, int *);
 extern void fn_8013C20C(void *, float);
 extern int fn_80067F0C(void *, float *, int, int);
 extern void *fn_800651A8(void);
-int fn_8013EEEC(char *self, unsigned int mode, int arg)
+int fn_8013EEEC(char *self, int arg, unsigned int mode)
 {
     float v[4];
     int a, b, c, d, e, f;
