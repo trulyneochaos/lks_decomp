@@ -72,3 +72,36 @@ public:
 struct Vec3 {
     int x, y, z;
 };
+
+#pragma cplusplus on
+extern "C" void fn_80106368(void*);
+extern "C" void fn_8010D140(void*);
+extern "C" void fn_8010653C(unsigned char*, void*, Vec3*, void*, void*);
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_80102544(unsigned char* self, void* a, const Vec3* v, void* c, void* d)
+{
+    unsigned int i;
+    unsigned char* child;
+    Dispatch80102544* obj = (Dispatch80102544*)self;
+    Vec3 tmp;
+
+    fn_80106368(self + 0xC);
+    child = self + 0xCC;
+    self[0xA2] = 0;
+    for (i = 0; i < 2; ++i) {
+        fn_8010D140(child);
+        child += 0x140;
+    }
+    obj->unk_100(0);
+    self[0x360] = 2;
+    obj->unk_c();
+    *(unsigned int*)(self + 0xA48) = 0;
+    *(unsigned int*)(self + 0xA4C) = 0;
+    self[0xA50] = 1;
+    tmp = *v;
+    fn_8010653C(self + 0xC, a, &tmp, c, d);
+}
+#pragma cplusplus reset
