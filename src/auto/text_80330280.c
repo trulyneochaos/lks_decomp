@@ -23,8 +23,8 @@ typedef struct Unk80330280_1 {
 } Unk80330280_1;
 
 typedef struct Unk80330280_2 {
-    u32 pad0;
-    u32 pad4;
+    u32 unk0;
+    u32 unk4;
     u32 unk8;
 } Unk80330280_2;
 
