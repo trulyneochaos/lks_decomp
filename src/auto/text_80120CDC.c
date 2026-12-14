@@ -59,3 +59,75 @@ public:
     virtual void vcc();
     virtual int vd0(int);
 };
+
+class Base80120CDC_inner {
+public:
+    virtual void i00();
+    virtual void i04();
+    virtual void i08();
+    virtual void i0c();
+    virtual void i10();
+    virtual void i14();
+    virtual void i18();
+    virtual void i1c();
+    virtual void i20();
+    virtual void i24();
+    virtual void i28();
+    virtual void i2c();
+    virtual void i30();
+    virtual void i34();
+    virtual void i38();
+    virtual void i3c();
+    virtual void i40();
+    virtual void i44();
+    virtual void i48();
+    virtual void i4c();
+    virtual void i50();
+    virtual void i54();
+    virtual void i58();
+    virtual void i5c();
+    virtual void i60(int);
+};
+
+extern char *fn_800EC4AC(void);
+extern void fn_80051024(void *p, int v);
+extern unsigned char fn_80228CD8(void *p);
+extern void fn_80228C9C(void *p, int v);
+extern void *fn_800AEE70(void);
+extern int fn_800B3CE4(void *p, void *q);
+extern void fn_801143C8(void *p, int v);
+extern int fn_800B61E8(void *p, int q);
+extern void *fn_802322A0(void);
+extern void fn_802328C0(void *p, int a, int b);
+extern void fn_800ECBAC(void *self, int v);
+extern "C" void fn_80120CDC(char *self, int flag)
+{
+    char *obj;
+    int n;
+    void *p;
+
+    *(unsigned char *)(self + 0x684) = 1;
+    obj = fn_800EC4AC();
+    n = ((Base80120CDC *)self)->vd0(0);
+    if (n > 0) {
+        ((Base80120CDC *)obj)->vd0(-n);
+    }
+    fn_80051024(obj, 0);
+    p = *(void **)(self + 0x14);
+    if (p != 0 && fn_80228CD8(p) != 8) {
+        fn_80228C9C(p, 0);
+    }
+    if (fn_800B3CE4(fn_800AEE70(), *(void **)(self + 0x208)) != 0) {
+        fn_801143C8(obj, *(int *)(self + 0xc));
+    }
+    fn_800B61E8(fn_800AEE70(), *(int *)*(void **)(obj + 0x3bc));
+    p = *(void **)(obj + 0x3bc);
+    n = *(int *)p;
+    if (n > 0x18 && flag != 0) {
+        fn_802328C0((void *)fn_802322A0(), 0, n);
+    }
+    *(unsigned int *)(self + 0x214) = *(unsigned int *)(self + 0x214) & 0x7ffffff;
+    fn_800B3CE4(fn_800AEE70(), *(void **)(self + 0x23c));
+    *(int *)(self + 0x658) = *(int *)(self + 0x23c);
+    fn_800ECBAC(self, 1);
+}
