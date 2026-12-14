@@ -1754,12 +1754,9 @@ void bta_dm_auth_reply(unsigned char* p)
 
 void bta_dm_search_start(unsigned char* p)
 {
-    int a, b;
     BTM_ClearInqDb(0);
-    a = *(int*)(p + 0x18);
-    b = *(int*)(p + 0x14);
-    ((int*)bta_dm_search_cb)[0] = a;
-    ((int*)bta_dm_search_cb)[2] = b;
+    *(int*)bta_dm_search_cb = *(int*)(p + 0x18);
+    *(int*)(bta_dm_search_cb + 8) = *(int*)(p + 0x14);
     BTM_StartInquiry(p + 8, bta_dm_inq_results_cb, bta_dm_inq_cmpl_cb);
 }
 
