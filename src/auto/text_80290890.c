@@ -17,19 +17,21 @@ public:
     int unk_0x0;
     int unk_0x4;
     Guard80290890() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
-    ~Guard80290890() {}
+    ~Guard80290890() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 };
 
 extern "C" void fn_80290890(char *self, int arg)
 {
-    Guard80290890 guard;
-    char *p;
     char *end;
+    char *p;
+    char *cur;
+    char *unused = (char *)0;
 
+    Guard80290890 guard;
     end = self + 4;
     p = *(char **)(self + 4);
     while (p != end) {
-        char *cur = p;
+        cur = p;
         p = *(char **)p;
         if (cur == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804AA42C, 0x23d, lbl_804AA408);
