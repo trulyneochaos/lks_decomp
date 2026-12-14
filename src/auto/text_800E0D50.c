@@ -3,7 +3,14 @@
 
 extern float lbl_80559D80;
 void fn_800E0D50(char *p, float *v, float a, float b) {
-    float x = v[0], y = v[1], z = v[2];
+    float z;
+    float y;
+    float x;
+
+    x = v[0];
+    y = v[1];
+    z = v[2];
+
     *(float *)(p + 0x34) = a;
     *(float *)(p + 0x24) = x;
     *(float *)(p + 0x28) = y;
