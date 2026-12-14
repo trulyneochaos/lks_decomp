@@ -25,6 +25,11 @@ struct Obj2 {
     void *pad[4];
     short (*fn)(Obj2 *);
 };
+
+static short objCall(Obj2 *o)
+{
+    return o->fn(o);
+}
 typedef struct Obj1 Obj1;
 struct Obj1 {
     char pad[0x28];
