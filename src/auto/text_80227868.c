@@ -48,10 +48,10 @@ public:
     virtual void nA4();
     virtual void nA8();
     virtual void nAC();
-    virtual void *nBC();
     virtual void nB0();
     virtual void nB4();
     virtual void nB8();
+    virtual void *nBC();
 
     char pad0[0xe4];
     int fieldE4;
@@ -130,7 +130,7 @@ extern void *fn_800B3FB8(void *, int);
 extern void *fn_800EC4C8(void *);
 
 #pragma cplusplus on
-extern "C" void fn_80227868(Cls_80227806 *self, int idx, Cls_80227806 *arg2)
+extern "C" void fn_80227868(void *self, int idx, Cls_80227806 *arg2)
 {
     void *o = 0;
 
@@ -167,7 +167,7 @@ extern "C" void fn_80227868(Cls_80227806 *self, int idx, Cls_80227806 *arg2)
         return;
     }
     if (o != 0) {
-        arg2->v34(self->fieldE4, o);
+        arg2->v34(((Cls_80227806 *)self)->fieldE4, o);
     }
 }
 #pragma cplusplus reset
