@@ -30,6 +30,7 @@ class Group {
 public:
     unsigned char pad[0x10];
     void *mHead;
+    void *mTail;
     virtual void v08();
     virtual void v0C();
     virtual void v10();
