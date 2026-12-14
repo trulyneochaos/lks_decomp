@@ -3,9 +3,8 @@
 
 typedef struct { char pad[0x20]; } Base4E04C;
 typedef struct { Base4E04C b; char pad0[4]; void *f28; char pad1[8]; } Slot4E04C;
-typedef struct { char pad0[0x264]; Slot4E04C s[4]; int f30c; } Pad4; struct Obj4E04Cb { char pad0[0x264]; Slot4E04C s[4]; };
-#define OBJ_PAD4 (0x264 + 4*0x38)
-typedef struct { char pad0[0x264]; Slot4E04C s[4]; unsigned int padh[0xc]; unsigned int f348; int f3b0; char pad2[0x114]; unsigned char f4c8; } Obj4E04C;
+#define PAD345 ((0x348 - (0x264 + 4 * 0x38)) / 4)
+typedef struct { char pad0[0x264]; Slot4E04C s[4]; unsigned int padh[PAD345]; unsigned int f348; int f3b0; char pad2[0x114]; unsigned char f4c8; } Obj4E04C;
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
