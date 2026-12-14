@@ -29,6 +29,7 @@ struct Entry802AF794 {
     char pad[0x3c];
     char first[0x40];
     short tail;
+    Entry802AF794() { fn_800A2108(this); }
 };
 #pragma pop
 
