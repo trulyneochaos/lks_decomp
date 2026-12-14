@@ -3,5 +3,5 @@
 
 extern char lbl_80557608[];
 
-int fn_802BE85C(void);
+int fn_802BE85C(char *);
 void fn_802BEA90(void *, unsigned char, short);
