@@ -17,9 +17,18 @@ extern void fn_800F7DB0(unsigned char *object, const volatile unsigned char *val
 extern unsigned char *fn_8005FE94(void);
 extern int SCGetSoundMode(void);
 extern void fn_800F8AB4(unsigned char a);
+typedef struct {
+    unsigned int field_0;
+    int field_4;
+    int field_8;
+    unsigned char pad_c[0x1430];
+    unsigned char field_143c;
+} Handle;
+
 int fn_80190268(unsigned char *self, char *name)
 {
     int ret;
+    int mode;
     unsigned char buf[4];
 
     OSReport(lbl_8046E180 + 0x37, lbl_804A47B4);
@@ -29,21 +38,25 @@ int fn_80190268(unsigned char *self, char *name)
         *(int *)(self + 4) = (int)fn_8018F9B8((char *)fn_8018F67C(), name, lbl_804DEA88);
         if (*(int *)(self + 4) != 0) {
             *(int *)(self + 8) = 1;
-            *(unsigned char *)(self + 0x143c) = 0;
+            self[0x143c] = 0;
             fn_800F7D64(self + 0x10, 0);
             fn_800F7D6C(self + 0x10, lbl_8055B24C);
-            buf[0] = *(volatile unsigned char *)(lbl_8055B248 + 0);
-            buf[1] = *(volatile unsigned char *)(lbl_8055B248 + 1);
-            buf[2] = *(volatile unsigned char *)(lbl_8055B248 + 2);
-            buf[3] = *(volatile unsigned char *)(lbl_8055B248 + 3);
+            buf[0] = lbl_8055B248[0];
+            buf[1] = lbl_8055B248[1];
+            buf[2] = lbl_8055B248[2];
+            buf[3] = lbl_8055B248[3];
             fn_800F7DB0(self + 0x10, buf);
         }
     }
-    ret = (*(int *)(self + 8) - 1) == 0;
-    fn_8005FE94();
-    if (*(short *)(fn_8005FE94() - 0) != 0) {
-        ret = 0;
+    mode = (*(int *)(self + 8) - 1) == 0;
+    ret = 0;
+    if (*(short *)(fn_8005FE94() + 0x5a) == 0) {
+        if ((unsigned char)SCGetSoundMode() != 0) {
+            ret = 1;
+        }
+    } else {
+        ret = 1;
     }
     fn_800F8AB4(ret);
-    return ret;
+    return mode;
 }
