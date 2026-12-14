@@ -3,7 +3,7 @@
 
 #pragma cplusplus on
 struct AXPBADPCM_80276BF4 {
-    char a[16];
+    unsigned short a[8];
     unsigned short gain;
     unsigned short pred_scale;
     short yn1;
@@ -18,26 +18,19 @@ void fn_80276BF4(unsigned short *outPredScale, unsigned short *outYn1, unsigned 
                  unsigned short *predScale) {
     struct AXPBADPCM_80276BF4 adpcm;
     unsigned int endPos;
-    int i;
 
-    for (i = 0; i < 16; i += 2) {
-        adpcm.a[i] = dataAddr[i];
-        adpcm.a[i + 1] = dataAddr[i + 1];
-    }
+    memcpy(adpcm.a, dataAddr, 0x20);
     adpcm.gain = predScale[0];
     adpcm.pred_scale = predScale[1];
     adpcm.yn1 = predScale[2];
     adpcm.yn2 = predScale[3];
 
     if (gain != 0) {
-        unsigned int s = currentPos;
-        unsigned int e = offset;
+        endPos = (offset + 0x80000000) * 2 + 2;
         if (currentPos != 0) {
-            unsigned int q = e / 14;
-            unsigned int r = e - q * 14;
-            unsigned int hi = ((e + 0x80000000) * 2 + 2) >> 28;
-            currentPos = ((s + 0x80000000) * 2) + r + hi + 2;
-            endPos = ((e + 0x80000000) * 2) + 2;
+            unsigned int r = offset % 14;
+            unsigned int hi = endPos >> 28;
+            currentPos = (currentPos + 0x80000000) * 2 + r + hi + 2;
             while (currentPos < endPos) {
                 if ((currentPos % 14) == 0) {
                     adpcm.pred_scale = dataAddr[currentPos >> 1];
