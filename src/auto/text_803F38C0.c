@@ -2235,7 +2235,7 @@ extern unsigned char lbl_804CA2C8[];
 extern unsigned char lbl_804CA2F4[];
 extern const char *lbl_80557444[];
 extern const char *lbl_8055743C[];
-extern void BTM_Inquiry(int, int*);
+extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
 int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*))
 {
     unsigned char *g = btm_cb;
