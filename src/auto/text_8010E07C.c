@@ -10,3 +10,17 @@ static inline int *find_tail(int *cur) {
     }
     return cur;
 }
+
+#pragma optimize_for_size on
+void fn_8010E07C(int *p, int *x) {
+    int *tail;
+    if (p[29] == 0) {
+        p[29] = (int)x;
+        return;
+    }
+    tail = find_tail((int *)p[29]);
+    tail[2] = (int)x;
+    if (x != 0) {
+        x[1] = (int)tail;
+    }
+}
