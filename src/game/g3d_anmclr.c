@@ -27,6 +27,7 @@ typedef struct TypeObj {
     const ResNameData *mName;
 } TypeObj;
 
+struct G3dObj;
 typedef const char *(*G3dObjGetTypeNameFn)(struct G3dObj *);
 typedef struct G3dObjVtbl {
     unsigned char pad[0x14];
