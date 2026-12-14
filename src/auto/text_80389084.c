@@ -14,6 +14,16 @@ struct Node {
     unsigned char pad;
     unsigned short id;
 };
+struct Obj;
+typedef struct NodeList NodeList;
+struct NodeList {
+    unsigned char pad0[0x20];
+    Node *first;
+    unsigned char pad1[4];
+    struct Obj *unk28;
+    unsigned char pad2[0x8f];
+    unsigned char unkBB;
+};
 typedef struct Obj Obj;
 struct Obj {
     void **vtable;
