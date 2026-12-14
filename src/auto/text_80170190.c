@@ -7,7 +7,8 @@ void fn_8017FA20(void);
 int fn_801811EC(void);
 float fn_8016F998(void *);
 void fn_8020F420(int, float *, float *, ...);
-extern float __float_nan;
+extern float __float_nan[];
+#define NAN (*(float*)__float_nan)
 int fn_80170190(char *self, int mode)
 {
     float a[3];
@@ -21,10 +22,10 @@ int fn_80170190(char *self, int mode)
     fn_8017FA20();
     obj = fn_801811EC();
     if (mode == 7) {
-        fn_8016F998(self + 0x30);
-        fn_8020F420(obj, a, b);
+        float scale = fn_8016F998(self + 0x30);
+        fn_8020F420(obj, a, b, scale);
     } else {
-        fn_8020F420(obj, a, b);
+        fn_8020F420(obj, a, b, __float_nan);
     }
     return 1;
 }
