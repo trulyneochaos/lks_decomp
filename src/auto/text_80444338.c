@@ -15,6 +15,7 @@ extern float fn_80449658(void *);
 extern float fn_80449444(const void *);
 extern void *fn_8044B36C(const void *);
 extern unsigned short fn_8044A53C(void *, unsigned short);
+extern void fn_804452F4(Rec *, Rec *);
 typedef struct Rgba4 { unsigned char r, g, b, a; } Rgba4;
 void fn_80444904(char *p, int i, unsigned char *c);
 extern unsigned short wcslen(int);
