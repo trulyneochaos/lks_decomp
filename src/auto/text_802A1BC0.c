@@ -24,6 +24,11 @@ extern "C" void dtor_8004B6C8(void *, short);
 extern "C" char lbl_804D846C[];
 #pragma cplusplus reset
 
+struct Buf802A1BC0 {
+    char pad[0x20];
+    char b8[0x2c];
+};
+
 extern "C" void *fn_802A1BC0(int a, void *b, float f)
 {
     char tmp[0x1c0];
@@ -35,20 +40,24 @@ extern "C" void *fn_802A1BC0(int a, void *b, float f)
     fn_802A1A3C(tmp + 0x20);
     v = (int)fn_80072160(lbl_804D846C, f);
     obj = (char *)fn_80059AB4() + 0x164c;
-    p = 0;
-    if (*(unsigned char *)(obj + 0x34) != 0) {
-        desc = obj + 0x10;
-        p = fn_800733DC(0x2c, desc);
-        if (p != 0) {
-            fn_802A1A3C(tmp + 0x20);
-        }
-        fn_8007347C(p, desc);
-        fn_803C7660(0, 0, 0);
+    if (*(unsigned char *)(obj + 0x34) == 0) {
+        v = 0;
+        goto done;
     }
+    desc = obj + 0x10;
+    p = (char *)fn_800733DC(0x2c, desc);
     if (p != 0) {
-        memcpy(p, tmp + 0x20, 0x2c);
-        v = (int)fn_8008FBA8(obj, p);
+        fn_802A1A3C(tmp + 0x20);
     }
+    fn_8007347C(p, desc);
+    fn_803C7660(0, 0, 0);
+    if (p == 0) {
+        v = 0;
+        goto done;
+    }
+    memcpy(p, tmp + 0x20, 0x2c);
+    v = (int)fn_8008FBA8(obj, p);
+done:
     dtor_8004B6C8(tmp + 0x20, 0);
     return (void *)v;
 }
