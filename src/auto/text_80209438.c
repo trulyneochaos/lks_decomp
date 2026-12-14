@@ -14,25 +14,28 @@ extern void fn_80209564(void *, void *, void *, int, int);
 struct Pack { char data[0x1c]; };
 void fn_80209438(void *self, void *arg)
 {
-    char pack[0x1c];
-    int info[2];
-    int i;
+    struct Pack pack;
+    unsigned int info[2];
+    unsigned int i;
+    int j;
 
-    CPackFile_1__9CPackFileFPc(pack);
-    GetPackageType__9CPackFileFPc(pack, (char *)arg);
+    CPackFile_1__9CPackFileFPc(&pack);
+    GetPackageType__9CPackFileFPc(&pack, (char *)arg);
     OSReport(lbl_8047416C + 0x12);
-    for (i = 0; i < 0x19; i++) {
-        if (lbl_804A6950[i] == 0) {
+    for (j = 0; j < 0x19; j++) {
+        if (lbl_804A6950[j] == 0) {
             continue;
         }
-        if (GetFileFromPack__9CPackFileFPCcPv(pack, lbl_804A6950[i], info)) {
-            fn_80209564(self, (void *)info[0], (char *)self + 4, info[1], i);
+        if (GetFileFromPack__9CPackFileFPCcPv(&pack, lbl_804A6950[j], info)) {
+            fn_80209564(self, (void *)info[0], (char *)self + 4, info[1], j);
         }
+    }
+    for (i = 0; i < 0x19; i++) {
     }
     OSReport(lbl_8047416C + 0x48);
     OSReport(lbl_8047416C + 0x7e, fn_80073194((char *)self + 4), fn_80073208((char *)self + 4));
     OSReport(lbl_8047416C + 0x48, fn_80073194((char *)self + 4), fn_80073208((char *)self + 4));
-    __dt__9CPackFileFv(pack, -1);
+    __dt__9CPackFileFv(&pack, -1);
 }
 #pragma cplusplus on
 extern "C" void CPackFile_1__9CPackFileFPc(void *);
