@@ -12,7 +12,7 @@ extern char lbl_8045FDD0[];
 extern char lbl_80498108[];
 extern int fn_8007C0BC(void *);
 extern int fn_803307F8(void *, int);
-extern void fn_8007DE44(void *, int, int *);
+extern int fn_8007DE50(void *, int *, int *);
 extern void fn_8007FC28(void *, void *);
 extern void fn_8007FBD8(void *, void *);
 extern void fn_8007D9F4(void *, void *, int);
