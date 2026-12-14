@@ -1,3 +1,5 @@
+void fn_8033F2C4(char *a, unsigned char **b, int c, int d);
+// struct Unk8033F2C4 { char pad[0x20]; unsigned char field_20; };
 #pragma use_lmw_stmw on
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -6,7 +8,6 @@ void fn_8033F2C4(char *a, unsigned char **b, int c, int d)
 {
     unsigned char *t;
     unsigned char *key;
-    unsigned char k;
     int i;
     int j;
 
@@ -18,19 +19,18 @@ void fn_8033F2C4(char *a, unsigned char **b, int c, int d)
     j = c - 1;
     for (;;) {
         key = b[i];
-        k = key[0x20];
         if (d != 0) {
-            while (b[i][0x20] < k) {
+            while (b[i][0x20] < key[0x20]) {
                 i++;
             }
-            while (b[j][0x20] > k) {
+            while (b[j][0x20] > key[0x20]) {
                 j--;
             }
         } else {
-            while (b[i][0x20] > k) {
+            while (b[i][0x20] > key[0x20]) {
                 i++;
             }
-            while (b[j][0x20] < k) {
+            while (b[j][0x20] < key[0x20]) {
                 j--;
             }
         }
