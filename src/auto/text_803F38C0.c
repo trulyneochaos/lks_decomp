@@ -2179,6 +2179,7 @@ int BTM_WritePageTimeout(int n)
 }
 
 extern unsigned char lbl_804CA2C8[];
+extern unsigned char lbl_804CA2C8[];
 extern unsigned char lbl_804CA2F4[];
 extern const char *lbl_80557444[];
 extern const char *lbl_8055743C[];
