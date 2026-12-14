@@ -18,48 +18,53 @@ MTX34 *MTX34Scale(MTX34 *pOut, const MTX34 *pIn, const VEC3 *pScale)
     MTX34Scale__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3((float *)pOut, (float *)pIn, (float *)pScale);
     return pOut;
 }
-int fn_80327488(char *self, unsigned int *dst, float *a, float *scale, char *node, unsigned int flags, char *out)
-{
-    unsigned int f = *(unsigned int *)node;
-    unsigned int res = 0;
 
-    if (!(f & 2)) {
-        if (f & 4) {
-            if (flags & 1) {
-                PSMTXCopy(a, (float *)dst);
+MTX34 *MTX34Trans(MTX34 *pOut, const MTX34 *pIn, const VEC3 *pTrans)
+{
+    MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3((float *)pOut, (float *)pIn, (float *)pTrans);
+    return pOut;
+}
+int fn_80327488(MTX34 *self, u32 *dst, MTX34 *a, VEC3 *scale, char *node, u32 mask, char *out)
+{
+    u32 flags = *(u32 *)node;
+
+    if (!(flags & 2)) {
+        if (flags & 4) {
+            if (mask & 1) {
+                PSMTXCopy((float *)a, (float *)dst);
             } else {
-                MTX34Scale__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3((float *)self, a, scale);
+                MTX34Scale(self, a, scale);
             }
-        } else if (f & 0x20) {
-            if (flags & 1) {
-                PSMTXTransApply(a, (float *)self, *(float *)(node + 0x28), *(float *)(node + 0x38), *(float *)(node + 0x48));
+        } else if (flags & 0x20) {
+            if (mask & 1) {
+                PSMTXTransApply((float *)a, (float *)self, *(float *)(node + 0x28), *(float *)(node + 0x38), *(float *)(node + 0x48));
             } else {
-                PSMTXScaleApply(scale[0], scale[1], scale[2], (float *)(node + 0x1c), (float *)dst);
-                PSMTXConcat((float *)dst, a, (float *)self);
+                PSMTXScaleApply(scale->x, scale->y, scale->z, (float *)(node + 0x1c), (float *)dst);
+                PSMTXConcat((float *)dst, (float *)a, (float *)self);
             }
         } else {
-            if (flags & 1) {
-                PSMTXConcat((float *)self, (float *)(node + 0x1c), a);
+            if (mask & 1) {
+                PSMTXConcat((float *)self, (float *)(node + 0x1c), (float *)a);
             } else {
-                MTX34Scale__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(a, (float *)self, scale);
+                MTX34Scale(a, self, scale);
             }
-            PSMTXConcat((float *)(node + 0x1c), a, (float *)self);
+            PSMTXConcat((float *)(node + 0x1c), (float *)a, (float *)self);
         }
     }
-    if (!(f & 8)) {
-        *(float *)(out + 0) = *(float *)(node + 4);
-        *(float *)(out + 4) = *(float *)(node + 8);
-        *(float *)(out + 8) = *(float *)(node + 0xc);
-        res = 0;
-    } else {
+    if (flags & 8) {
         *(float *)(out + 8) = lbl_8055E4D8;
         *(float *)(out + 4) = lbl_8055E4D8;
         *(float *)(out + 0) = lbl_8055E4D8;
-        res = 0x40000000u;
+        mask |= 0x40000000u;
+    } else {
+        *(float *)(out + 0) = *(float *)(node + 4);
+        *(float *)(out + 4) = *(float *)(node + 8);
+        *(float *)(out + 8) = *(float *)(node + 0xc);
+        mask &= ~2u;
     }
-    res = (res | (unsigned int)out) << 2;
-    if (f & 0x10) {
-        res |= 0x1000;
+    mask <<= 2;
+    if (flags & 0x10) {
+        mask |= 0x1000;
     }
-    return res & 0xfffffff0;
+    return mask & 0xfffffff0;
 }
