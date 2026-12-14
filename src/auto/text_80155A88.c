@@ -32,7 +32,7 @@ int fn_80155A88(List* list, int idx, Ent* data)
 
     num = 0;
     for (i = 0; i < list->count; i++) {
-        if (list->entries[i].unk3C == 0) {
+        if ((list->entries[i].unk3C & 0xff) == 0) {
             e = (Ent*)((char*)list->entries + 0x44 * num);
             break;
         }
