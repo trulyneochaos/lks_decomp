@@ -65,8 +65,8 @@ extern char lbl_8048E7F0[];
 
 #pragma pop
 
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
+#pragma use_lmw_stmw off
+#pragma optimize_for_size off
 void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
 {
     unsigned char *p;
