@@ -21,10 +21,10 @@ extern char lbl_804A8F30[];
 void fn_8027BCA0(char *self)
 {
     char *node;
+    char *cur;
 
     for (node = *(char **)(self + 8); node != self + 8; ) {
-        char *cur = node;
-
+        cur = node;
         node = *(char **)node;
         if (cur == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F54, 0x23d, lbl_804A8F30);
@@ -32,10 +32,76 @@ void fn_8027BCA0(char *self)
         fn_8027BE34(cur - 0xf4, 1);
     }
 }
+
+#pragma push
+extern float lbl_8055CEF0;
+extern float lbl_8055CEF4;
+extern void Init__Q44nw4r3snd6detail8LfoParamFv(void *);
+extern void fn_8027DE98(void *);
+void fn_8027BD0C(char *self, int a, int b)
+{
+    *(int *)(self + 0xf0) = 0;
+    *(int *)(self + 0xdc) = a;
+    *(int *)(self + 0xe0) = b;
+    *(int *)(self + 0xe4) = 0;
+    *(int *)(self + 0xe8) = 0;
+    *(char *)(self + 0x35) = 0;
+    *(char *)(self + 0x38) = 1;
+    *(char *)(self + 0x39) = 0;
+    *(char *)(self + 0x3a) = 0;
+    *(int *)(self + 0xcc) = 0;
+    *(int *)(self + 0xc4) = 0x3c;
+    *(int *)(self + 0xc8) = 0x3c;
+    *(float *)(self + 0xac) = lbl_8055CEF4;
+    *(float *)(self + 0xb0) = lbl_8055CEF0;
+    *(float *)(self + 0xb4) = lbl_8055CEF0;
+    *(float *)(self + 0xb8) = lbl_8055CEF4;
+    *(float *)(self + 0x3c) = lbl_8055CEF4;
+    *(float *)(self + 0x9c) = lbl_8055CEF0;
+    *(float *)(self + 0x40) = lbl_8055CEF4;
+    *(float *)(self + 0x44) = lbl_8055CEF0;
+    *(float *)(self + 0x48) = lbl_8055CEF0;
+    *(float *)(self + 0x4c) = lbl_8055CEF0;
+    *(int *)(self + 0x50) = 0;
+    *(int *)(self + 0x54) = 1;
+    *(float *)(self + 0x58) = lbl_8055CEF4;
+    *(float *)(self + 0x5c) = lbl_8055CEF0;
+    *(float *)(self + 0x60) = lbl_8055CEF0;
+    *(float *)(self + 0x64) = lbl_8055CEF0;
+    *(float *)(self + 0x68) = lbl_8055CEF0;
+    *(float *)(self + 0x6c) = lbl_8055CEF4;
+    *(float *)(self + 0x7c) = lbl_8055CEF0;
+    *(float *)(self + 0x8c) = lbl_8055CEF0;
+    *(float *)(self + 0x70) = lbl_8055CEF4;
+    *(float *)(self + 0x80) = lbl_8055CEF0;
+    *(float *)(self + 0x90) = lbl_8055CEF0;
+    *(float *)(self + 0x74) = lbl_8055CEF4;
+    *(float *)(self + 0x84) = lbl_8055CEF0;
+    *(float *)(self + 0x94) = lbl_8055CEF0;
+    *(float *)(self + 0x78) = lbl_8055CEF4;
+    *(float *)(self + 0x88) = lbl_8055CEF0;
+    *(float *)(self + 0x98) = lbl_8055CEF0;
+    *(unsigned char *)(self + 0xbc) = 0xff;
+    *(unsigned char *)(self + 0xbd) = 0xff;
+    *(unsigned short *)(self + 0xbe) = 0;
+    *(unsigned short *)(self + 0xc0) = 0;
+    *(float *)(self + 0xa0) = lbl_8055CEF0;
+    *(int *)(self + 0xa8) = 0;
+    *(int *)(self + 0xa4) = 0;
+    fn_8027DE98(self);
+    Init__Q44nw4r3snd6detail8LfoParamFv(self + 0x1c);
+    *(char *)(self + 0x34) = 0;
+    *(int *)(self + 0xd0) = 0;
+    *(int *)(self + 0xd4) = 0;
+    *(int *)(self + 0xd8) = 0;
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_8027BD0C.c
 #pragma push
+#define SETF(off, val) (*(float *)(self + (off)) = (val))
 
 #pragma pop
 
@@ -120,10 +186,10 @@ void UpdateSweep__Q44nw4r3snd6detail7ChannelFi(int p, int d)
 
 void fn_8027C90C(int param_1, unsigned int param_2, unsigned char param_3, float f1)
 {
+    *(unsigned int *)(param_1 + 0xa4) = 0;
     *(float *)(param_1 + 0xa0) = f1;
     *(unsigned int *)(param_1 + 0xa8) = param_2;
     *(unsigned char *)(param_1 + 0x38) = param_3;
-    *(unsigned int *)(param_1 + 0xa4) = 0;
 }
 #pragma pop
 
