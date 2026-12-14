@@ -8,10 +8,15 @@ typedef struct S8014BBD0 {
     unsigned char d;
 } S8014BBD0;
 
-void fn_8014BBD0(char *dst, char *src)
+void fn_8014BBD0(volatile char *dst, const volatile char *src)
 {
-    *(short *)dst = *(short *)src;
-    *(float *)(dst + 4) = *(float *)(src + 4);
-    dst[8] = src[8];
-    dst[9] = src[9];
+    short s = *(const volatile short *)src;
+    float f = *(const volatile float *)(src + 4);
+    char b8 = src[8];
+    char b9 = src[9];
+
+    *(volatile short *)dst = s;
+    *(volatile float *)(dst + 4) = f;
+    dst[8] = b8;
+    dst[9] = b9;
 }
