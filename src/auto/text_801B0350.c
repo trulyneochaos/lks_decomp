@@ -53,7 +53,7 @@ int fn_801B0350(const char *name, int a, int b, int c, int d, int mode)
     ctx = fn_8018FCD0();
     fn_8021E2C4(manager, ctx + 16, fn_801C4070(fn_801C7C0C(), 4));
     obj = fn_801C4070(fn_801C7C0C(), 4);
-    (*(void (***)(void *, int))obj)[4](obj, 1);
+    ((Object801B0350 *)obj)->unk10(1);
     index = fn_8021E748(name);
     if (index >= 0)
         fn_8021E5D8(manager, index, 3);
