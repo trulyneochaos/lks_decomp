@@ -5,8 +5,12 @@ typedef struct { char pad[0x48]; int a; float b; } S8009708C;
 extern float lbl_80558FF4;
 extern void fn_80096748(void *);
 void fn_8009708C(char *p) {
+    float f;
+    int z;
     fn_80096748(p);
-    *(float *)(p + 0x4c) = lbl_80558FF4;
-    *(int *)(p + 0x48) = 0;
+    z = 0;
+    f = lbl_80558FF4;
+    *(int *)(p + 0x48) = z;
+    *(float *)(p + 0x4c) = f;
 }
 
