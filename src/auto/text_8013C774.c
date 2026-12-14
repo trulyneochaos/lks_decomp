@@ -8,9 +8,9 @@ class VObj { public: virtual int v0(); virtual int v1(); virtual int v2(); virtu
 class CObj { public: virtual short v2(); };
 struct Self { char pad[0x10]; VObj *o; };
 
-int fn_8013360C(void *);
-int fn_801336B4(void *, void *);
-CObj *fn_80139EE0(void *, short);
+extern "C" int fn_8013360C(void *, void * = 0);
+extern "C" int fn_801336B4(void *, void *);
+extern "C" CObj *fn_80139EE0(void *, short);
 #pragma cplusplus on
 extern "C" int fn_8013C774(Self *self, int a, unsigned n)
 {
