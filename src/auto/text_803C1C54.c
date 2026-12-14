@@ -2098,8 +2098,7 @@ void __GetImageTileCount(unsigned int fmt, int w, int h, int *ow, int *oh, int *
     *extra = ((unsigned int)(-t | t) >> 31) + 1;
 }
 
-void GXGetTexTileShiftB(int fmt, int *rowTileS, int *colTileS);
-void GXGetTexTileShiftB(int fmt, int *rowTileS, int *colTileS)
+void GXNewTexTileShifts(int fmt, int *rowTileS, int *colTileS)
 {
     switch (fmt) {
     case 0: case 8: case 14:
