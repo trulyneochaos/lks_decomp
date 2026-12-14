@@ -1346,16 +1346,16 @@ void IPCReInit(void)
 }
 
 #pragma peephole off
+extern int fn_803E1900(int, void *, unsigned long);
 unsigned int IPCReadReg(int reg)
 {
-    return ((volatile unsigned int*)0xCD000000)[reg];
+    return *(volatile unsigned int *)(0xCD000000 + reg * 4);
 }
 
 #pragma dont_inline on
 void IPCWriteReg(int index, unsigned int value)
 {
-    volatile unsigned int *base = (volatile unsigned int *)0xCD000000;
-    base[index] = value;
+    *(volatile unsigned int *)(0xCD000000 + index * 4) = value;
 }
 #pragma dont_inline reset
 
@@ -1452,8 +1452,8 @@ int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context)
             result = -22;
         } else {
             packet[8] = (unsigned int)callback;
-            (*out)[9] = (unsigned int)context;
-            (*out)[10] = 0;
+            packet[9] = (unsigned int)context;
+            packet[10] = 0;
             packet[0] = 2;
             packet[2] = (unsigned int)fd;
         }
@@ -1816,10 +1816,10 @@ int NANDPrivateDeleteAsync(const char *path, int callback, int *block)
 
 extern int nandIsInitialized(void);
 extern int nandConvertErrorCode(int);
-extern int ISFS_Read(int, void *, unsigned long);
+extern int ISFS_Read(int, long, unsigned long);
 int NANDRead(int* ctx, void* buf, unsigned long len) {
     if (nandIsInitialized()) {
-        return nandConvertErrorCode(ISFS_Read(*ctx, buf, len));
+        return nandConvertErrorCode(ISFS_Read(*ctx, (long)buf, len));
     }
     return -0x80;
 }
