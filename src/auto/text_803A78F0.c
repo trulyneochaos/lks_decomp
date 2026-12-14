@@ -1339,6 +1339,24 @@ void __DVDFSInit(void)
     FstStringStart_80557E74 = (char*)FstStart_80557E78 + MaxEntryNum_80557E70 * 0xc;
 }
 
+int DVDFastOpen(int entrynum, void* fileinfo)
+{
+    void* fst;
+
+    if (entrynum < 0 || (unsigned int)entrynum >= MaxEntryNum_80557E70) {
+        return 0;
+    }
+    fst = (char*)FstStart_80557E78 + entrynum * 0xc;
+    if ((*(unsigned int*)fst & 0xFF000000) == 0) {
+        return 0;
+    }
+    *(unsigned int*)((char*)fileinfo + 0x30) = *(unsigned int*)((char*)fst + 4) >> __DVDLayoutFormat;
+    *(unsigned int*)((char*)fileinfo + 0x34) = *(unsigned int*)((char*)FstStart_80557E78 + entrynum * 0xc + 8);
+    *(unsigned int*)((char*)fileinfo + 0x38) = 0;
+    *(unsigned int*)((char*)fileinfo + 0xc) = 0;
+    return 1;
+}
+
 extern unsigned int LastError;
 extern unsigned int executing;
 extern unsigned int LastState;
@@ -2137,6 +2155,8 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void)
 }
 
 void __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock)
+/* stage: 1 */
+
 {
     int enabled;
     DVDCommandBlock* prev;
