@@ -1,5 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 class Cls_801C47F4 {
 public:
@@ -20,3 +21,9 @@ public:
 };
 extern "C" void fn_801C487C(void* p, int v);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801C47F4(Cls_801C47F4* self, int v) {
+    self->f3();
+    fn_801C487C(self, v);
+}
