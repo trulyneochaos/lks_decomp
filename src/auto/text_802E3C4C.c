@@ -13,12 +13,12 @@ typedef unsigned int u32;
 extern int fn_80079CD0(u8 *, u32, int);
 extern float fn_80079E34(u8 *, u32);
 extern float fn_80079E58(u8 *, u32);
-extern void fn_802E3AB4(u8 *, int);
+extern void fn_802E3AB4(u8 *, u32);
 
 void fn_802E3C4C(void) {
     float f31, f29, f30;
     u8 flags[4];
-    int i, j;
+    u32 i, j;
     u8 *p;
 
     f29 = lbl_8055E000;
