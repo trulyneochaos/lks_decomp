@@ -3715,6 +3715,7 @@ extern char *spInstance__Q210homebutton9RemoteSpk;
 extern void OSCreateAlarm(void *);
 extern void OSCancelAlarm(void *);
 extern void __dl__FPv(void *);
+extern char __vt__Q210homebutton9RemoteSpk[];
 void fn_80433724(unsigned char *p, int arg)
 {
     int i;
