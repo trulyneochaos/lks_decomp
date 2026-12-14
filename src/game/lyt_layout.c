@@ -70,14 +70,20 @@ public:
     virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int);
     virtual void unk_0x48(int, int);
 };
+class Dispatch803844F0a {
+public:
+    virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10(); virtual void unk_0x14();
+    virtual void unk_0x18(); virtual void unk_0x1C(); virtual void unk_0x20(int); virtual void unk_0x24();
+    virtual void unk_0x28(); virtual void unk_0x2C(); virtual void unk_0x30(); virtual void unk_0x34();
+    virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int);
+};
 
-extern "C" void BindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(void *p)
+extern "C" void BindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(Dispatch803844F0 *p)
 {
-    Dispatch803844F0 *self = *(Dispatch803844F0 **)((char *)p + 0x10);
-    if (self == 0) {
+    if (p == 0) {
         return;
     }
-    self->unk_0x44(1, 0);
+    p->unk_0x44(1, 0);
 }
 
 #pragma push
