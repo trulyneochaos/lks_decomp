@@ -2,6 +2,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
+typedef int s32;
 
 extern char lbl_8046D713[];
 
