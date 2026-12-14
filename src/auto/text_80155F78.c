@@ -11,6 +11,8 @@ typedef struct {
 
 #pragma cplusplus reset
 
+#pragma cplusplus reset
+
 #pragma cplusplus on
 
 class Node5516 {
