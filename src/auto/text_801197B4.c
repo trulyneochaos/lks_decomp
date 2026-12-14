@@ -4,7 +4,7 @@
 /* a per-object entry of the list fn_801011B8 returns */
 typedef struct Entry801197B4 {
     char pad0[0x16];
-    unsigned short prm;
+    unsigned char prm;
 } Entry801197B4;
 
 typedef struct List801197B4 {
