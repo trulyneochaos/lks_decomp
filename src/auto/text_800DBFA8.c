@@ -19,3 +19,16 @@ struct Arg800DBFA8 {
     unsigned short count;
     Object800DBFA8 *items[0x40];
 };
+
+extern "C" int fn_800DBFA8(Object800DBFA8* o, Arg800DBFA8* q) {
+    if (o->slot20() == 0x2bf) {
+        int a = *(int*)((char*)o + 0x20);
+        if ((300 <= a && a <= 379) || a == 200) {
+            if (q->count < 0x40) {
+                q->items[q->count] = o;
+                q->count++;
+            }
+        }
+    }
+    return 0;
+}
