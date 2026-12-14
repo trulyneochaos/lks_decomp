@@ -27,7 +27,8 @@ public:
     virtual void v58();
     virtual void v5C();
     virtual int v60();
-    unsigned int field_210;
+    unsigned int field_4;
+    char pad_8[0x20c];
     unsigned int field_214;
 };
 class Child_800EC0BC {
