@@ -45,10 +45,8 @@ void fn_802861A8(SeqTask *self)
     int result;
     void *data;
 
-    void ***stream = self->stream;
-    ((void (*)(void *, int, int))(*stream)[17])(stream, 0, 0);
-    stream = self->stream;
-    result = ((int (*)(void *, void *, int))(*stream)[5])(stream, self->buffer, self->size);
+    ((SeqStream *)self->stream)->Seek(0, 0);
+    result = ((SeqStream *)self->stream)->Read(self->buffer, self->size);
     self->stream = 0;
     if (result == -3) {
         if (self->callback)
