@@ -73,11 +73,12 @@ public:
 #pragma cplusplus reset
 void fn_80106368(void*);
 void fn_8010D140(void*);
-void fn_801006EC(unsigned char* self)
+#pragma cplusplus on
+extern "C" void fn_801006EC(unsigned char* self)
 {
     unsigned int i;
     unsigned char* child;
-    void** vt;
+    Dispatch801006EC* obj = (Dispatch801006EC*)self;
 
     fn_80106368(self + 0xC);
     child = self + 0xCC;
@@ -86,12 +87,10 @@ void fn_801006EC(unsigned char* self)
         fn_8010D140(child);
         child += 0x140;
     }
-    vt = *(void***)self;
-    ((void (*)(void*, int))vt[0x100 / 4])(self, 0);
+    obj->unk_100(0);
     self[0x360] = 2;
-    ((void (*)(void*))vt[0xC / 4])(self);
+    obj->unk_c();
     *(unsigned int*)(self + 0xA48) = 0;
     *(unsigned int*)(self + 0xA4C) = 0;
     self[0xA50] = 1;
 }
-
