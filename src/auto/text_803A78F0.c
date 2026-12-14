@@ -2287,6 +2287,7 @@ void cbForNandSeek1(unsigned int addr)
 extern int NANDPrivateOpenAsync(const char*, void*, int, void*, void*);
 void cbForNandWrite0(void);
 void cbForNandOpen(void);
+void cbForNandSeek0(int);
 extern char lbl_804C0570[];
 extern int NandInfoInt[];
 extern char lbl_804C058C[];
