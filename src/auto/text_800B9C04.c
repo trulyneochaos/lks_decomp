@@ -17,12 +17,14 @@ typedef struct {
     short (*fn_24)(void *);
 } VTbl800B;
 
+extern char *lbl_800B9C04_gp;
+
 void fn_800B9C04(char *self, int id)
 {
     unsigned int n;
     unsigned int m;
     char *obj;
-    int (*vt)(void *);
+    char *p;
 
     if (id == lbl_8055AA38) {
         obj = 0;
@@ -30,10 +32,9 @@ void fn_800B9C04(char *self, int id)
         n = 0;
         m = 0;
         while (n < 0x5f) {
-            obj = *(char **)(*(int *)(self + 0x77f4) + m);
-            if (obj != 0) {
-                vt = (int (*)(void *))((void **)*(void **)obj)[9];
-                if (id == ((short (*)(void *))vt)(obj)) {
+            p = *(char **)(*(int *)(self + 0x77f4) + m);
+            if (p != 0) {
+                if (id == ((VTbl800B *)*(void **)p)->fn_24(p)) {
                     obj = *(char **)(*(int *)(self + 0x77f4) + n * 4);
                     goto out;
                 }
