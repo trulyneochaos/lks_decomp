@@ -27,11 +27,11 @@ public:
 #pragma optimize_for_size on
 #pragma global_optimizer off
 
-int fn_802C6140(void *self, short *p)
+extern "C" int fn_802C6140(Obj802C6140 *self, short *p)
 {
-    if (*(unsigned char *)((char *)self + 0x19) != 0x32) return 0;
-    if (((int (*)(void *))(((void **)self)[0]))(self) != 6) return 0;
+    if (*((unsigned char *)self + 0x19) != 0x32) return 0;
+    if (self->v6() != 6) return 0;
     if (*p != *(short *)((char *)self + 0x40)) return 0;
-    *(unsigned char *)((char *)self + 0x30) = 1;
+    *((unsigned char *)self + 0x30) = 1;
     return 0;
 }
