@@ -27,6 +27,8 @@ extern void *fn_800730CC(unsigned char *);
 extern void *fn_8031F828(void *, int, int);
 extern void fn_80051F18(void);
 }
+extern void fn_8009B300(void);
+extern void fn_80065FC8(void);
 
 struct F428Entry {
     char data[0xc];
@@ -39,16 +41,18 @@ struct F428Entry {
 #pragma use_lmw_stmw on
 extern "C" void fn_800FD428(S800FD428 *self, void *heap)
 {
-    S800FD428 *p = self;
+    void *obj;
 
-    p->unk24 = 0x30;
-    p->unk28 = new (heap) F428Entry[0x30];
+    self->unk28 = 0;
+    self->unk24 = 0x30;
+    obj = new (heap) F428Entry[0x30];
+    self->unk28 = obj;
     fn_803C7660(0, 0, 0);
-    fn_8010FCD0(p->unk2c, heap, 0x30);
-    p->unk24 = 0;
-    p->unk10 = fn_8007342C(p->unk0 * 4, heap);
-    p->unk6c = fn_8031F828(fn_800730CC((unsigned char *)heap), 0, 0x140);
+    fn_8010FCD0(self->unk2c, heap, 0x30);
+    self->unk24 = 0;
+    self->unk10 = fn_8007342C(self->unk8 * 4, heap);
+    self->unk6c = fn_8031F828(fn_800730CC((unsigned char *)heap), 0, 0x140);
     fn_80051F18();
-    p->unk70 = fn_8031F828(fn_800730CC((unsigned char *)heap), 0, 0x140);
+    self->unk70 = fn_8031F828(fn_800730CC((unsigned char *)heap), 0, 0x140);
     fn_80051F18();
 }
