@@ -18,6 +18,7 @@ public:
     virtual void f11();
     virtual void f12();
     virtual void f13();
+    virtual void f14();
 };
 extern "C" void fn_801C487C(void* p, int v);
 #pragma cplusplus reset
