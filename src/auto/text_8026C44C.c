@@ -22,17 +22,16 @@ int fn_8026C44C(int *self)
     unsigned short tag;
     int ok;
     int k;
-    int *p;
+    int n;
 
-    p = (int *)fn_80122A28((char *)self, 0, 2);
-    if (p == 0) {
+    n = (int)fn_80122A28((char *)self, 0, 2);
+    if (n != 0) {
+        n -= 0xc;
+    }
+    if (n == 0) {
         return 0;
     }
-    p = (int *)((char *)p - 0xc);
-    if (p == 0) {
-        return 0;
-    }
-    tag = fn_80230F94((char *)p + 0x360);
+    tag = fn_80230F94((char *)n + 0x360);
     if (self[0] == 0) {
         ok = self[1];
     } else {
