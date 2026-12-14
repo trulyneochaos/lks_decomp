@@ -257,6 +257,19 @@ public:
     virtual void vf20();
     virtual void vf21(void *);
     virtual void vf22(void *);
+    virtual int getValue();
+};
+class GuiManager8043 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual GuiComponent8043 *getComponent();
 };
 #pragma pop
 extern void *fn_8044A060(void *, void *);
@@ -3989,7 +4002,7 @@ extern void OSSetAlarmUserData(void *, int);
 extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
 extern void WPADStartFastSimpleSync(void);
 extern void WPADStopSimpleSync(void);
-#pragma opt_common_subs off
+#pragma force_frame off
 void fn_804382E0(void *alarm, void *context)
 {
     unsigned char *state = (unsigned char *)lbl_805541B0[0];
@@ -4013,7 +4026,6 @@ void fn_804382E0(void *alarm, void *context)
         OSSetAlarm(state + 0x5e8, (unsigned long)((*(unsigned long *)0x800000F8 >> 2) / 1000 * 100), fn_804382E0);
     }
 }
-#pragma opt_common_subs reset
 void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
 int fn_804383AC(int a)
