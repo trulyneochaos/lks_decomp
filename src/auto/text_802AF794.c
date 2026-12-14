@@ -32,6 +32,11 @@ struct Extra802AF794 {
     int d2;
     char pad[0x80];
 };
+struct Body802AF794 {
+    void* vt;
+    int d1;
+    char pad[0x3c];
+};
 struct Entry802AF794 {
     char base[32];
     int one;
@@ -47,13 +52,14 @@ struct Entry802AF794 {
 };
 inline void Entry802AF794::init()
 {
-    Extra802AF794* t = (Extra802AF794*)((char*)this + 0x20);
-    t->vt = lbl_804AB5B0;
-    t->vt2 = lbl_804AB5B0 + 0x20;
+    Body802AF794* t = (Body802AF794*)((char*)this + 0x20);
+    char* p = (char*)t;
+    *(char**)t = lbl_804AB5B0;
+    *(char**)(p + 0x18) = lbl_804AB5B0 + 0x20;
     t->d1 = 1;
-    t->d2 = 1;
+    *(int*)(p + 0x14) = 1;
     fn_800A21DC(t, lbl_804AB6DC, 0x40, 0x40);
-    *(int*)((char*)t + 0x60) = 1;
+    *(int*)(p + 0x60) = 1;
 }
 
 extern "C" void fn_803C7660(int, int, int);
@@ -63,7 +69,8 @@ extern "C" void fn_802AF794(int arg0, int arg1)
     List802AF794* list = (List802AF794*)fn_8008B3B8();
     void* node;
 
-    if (!fn_8008AED8(list, &entry) && fn_8008B0C0(list, &entry)) {
+    entry.init();
+    if (!fn_8008AED8(list, (char*)&entry + 0x1c) && fn_8008B0C0(list, (char*)&entry + 0x1c)) {
         if (!list->flag) {
             node = 0;
         } else {
