@@ -10,7 +10,7 @@ public:
     virtual void v14();
 };
 extern "C" void *fn_802A1A3C(void *self);
-extern "C" void fn_80072160(void *self, float f);
+extern "C" void *fn_80072160(void *self, float f);
 extern "C" void *fn_80059AB4(void);
 extern "C" void *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
