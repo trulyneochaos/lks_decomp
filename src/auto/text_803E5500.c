@@ -1402,6 +1402,48 @@ int nandCalcUsage(int* a, int* b, int* list)
     return r;
 }
 
+extern char *nandGetHomeDir(void);
+int NANDCheck(unsigned int blocks, unsigned int inodes, unsigned int *answer)
+{
+    int homeBlocks = -1;
+    int homeInodes = -1;
+    int userBlocks = -1;
+    int userInodes = -1;
+    int result;
+
+    if (!nandIsInitialized())
+        return -128;
+    result = ISFS_GetUsage(nandGetHomeDir(), &homeBlocks, &homeInodes);
+    if (result)
+        return nandConvertErrorCode(result);
+    result = nandCalcUsage(&userBlocks, &userInodes, (int *)USER_DIR_LIST);
+    if (result)
+        return nandConvertErrorCode(result);
+
+    {
+        unsigned int userBlocksUsed;
+        unsigned int userInodesUsed;
+        unsigned int homeInodesUsed;
+        unsigned int homeBlocksUsed;
+        unsigned int flags;
+        userInodesUsed = userInodes;
+        userBlocksUsed = userBlocks;
+        homeInodesUsed = homeInodes;
+        homeBlocksUsed = homeBlocks;
+        flags = 0;
+        if (homeBlocksUsed + blocks > 1024)
+            flags |= 1;
+        if (homeInodesUsed + inodes > 33)
+            flags |= 2;
+        if (userBlocksUsed + blocks > 17408)
+            flags |= 4;
+        if (userInodesUsed + inodes > 4000)
+            flags |= 8;
+        *answer = flags;
+        return 0;
+    }
+}
+
 extern char* nandGetHomeDir(void);
 int fn_803E56C4(int a, int b, int c, int d, int* blk)
 {
