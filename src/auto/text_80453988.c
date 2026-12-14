@@ -462,7 +462,6 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
     }
     return 0;
 }
-#pragma cplusplus reset
 #pragma fp_contract reset
 int fn_80454058(void)
 {
