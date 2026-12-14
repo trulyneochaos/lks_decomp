@@ -34,9 +34,54 @@ typedef struct VObj {
     Vec pos;             /* 0x50 */
     u8 pad5c[0x264];     /* 0x5c */
     void **field2C0;     /* 0x2c0 */
+    u32 field2C4;        /* 0x2c4 */
     u32 field2D0;        /* 0x2d0 */
     u8 pad2d4[4];        /* 0x2d4 */
     int field2D8;        /* 0x2d8 */
     u8 pad2dc[0x20];     /* 0x2dc */
     int field2FC;        /* 0x2fc */
 } VObj;
+
+#pragma use_lmw_stmw on
+float fn_800FCEE4(VObj *self, const Vec *vec, int arg2, int *arg3, unsigned int max)
+{
+    Vec out;
+    Entry *list;
+    Entry *cur;
+    int n;
+    int i;
+    int count;
+    u32 v;
+
+    n = self->field2D8;
+    list = *(Entry **)((char *)self + 4);
+    count = 0;
+    cur = 0;
+    for (i = 0; i < n; i++) {
+        cur = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(list, cur);
+        if (cur == 0)
+            break;
+        v = self->field2D0;
+        if (v == 0)
+            continue;
+        {
+            Vec *vpos = self->field2D0 >= 0
+                ? (Vec *)((char *)self + self->field2D0 * 0x94 + 0xa0)
+                : &self->pos;
+            int mode = arg2 ^ 1;
+            int r;
+
+            PSMTXMultVec((const float (*)[4])((char *)self + 0x3c), mode ? &out : vpos, mode ? vpos : &out);
+            r = fn_80453138((float *)vpos, (float *)&vec->x);
+            if (r == 0)
+                continue;
+            *arg3++ = (int)self;
+            *arg3++ = (int)cur;
+            *arg3++ = arg2;
+            count++;
+            if (count >= (int)max)
+                break;
+        }
+    }
+    return (float)count;
+}
