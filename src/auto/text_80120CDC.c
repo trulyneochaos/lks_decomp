@@ -112,7 +112,7 @@ extern "C" void fn_80120CDC(char *self, int flag)
     if (n > 0x18 && flag != 0) {
         fn_802328C0((void *)fn_802322A0(), 0, n);
     }
-    *(unsigned int *)(self + 0x214) = *(unsigned int *)(self + 0x214) & 0x7ffffff;
+    *(unsigned int *)(self + 0x214) = *(unsigned int *)(self + 0x214) & ~0x3800000;
     fn_800B3CE4(fn_800AEE70(), *(void **)(self + 0x23c));
     *(int *)(self + 0x658) = *(int *)(self + 0x23c);
     fn_800ECBAC(self, 1);
