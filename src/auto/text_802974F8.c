@@ -46,9 +46,10 @@ namespace nw4r {
 } // namespace nw4r
 
 typedef struct {
-    u8 pad00[0x40];
+    u8 pad00[0x48];
+    u8 pad44[0x44 - 0x48 + 0x48 - 0x44];
     u32 unk40;
-    u8 pad44[0x8c - 0x44];
+    u8 pad41[0x8c - 0x44];
     u8 unk8c;
     u8 pad8d[0xe0 - 0x8d];
     nw4r::ut::LinkListNode node;
@@ -89,14 +90,23 @@ extern "C" void fn_802974F8(Obj *self) {
     mutex = (u8 *)list + 0x10;
     OSLockMutex(mutex);
 
+    NW4R_NULL_ASSERT_AT(0x233, self);
     list->Erase(&self->node);
 
     end = list->GetEndIter();
     for (it = list->GetBeginIter(); it != end; ++it) {
+        int p;
+        NW4R_NULL_ASSERT_AT(0x23d, it.mPointer);
         entry = (Entry *)((u8 *)it.mPointer - 0x40);
-        if ((int)(entry->unk54 + entry->unk98) < max)
+        p = entry->unk54 + entry->unk98;
+        if (p > 0x7f)
+            p = 0x7f;
+        else if (p < 0)
+            p = 0;
+        if (max < p)
             break;
     }
+    NW4R_NULL_ASSERT_AT(0x233, self);
     list->Insert(it, &self->node);
     OSUnlockMutex(mutex);
 }
