@@ -21,3 +21,17 @@ public:
     virtual void v30();
     virtual int v34();
 };
+
+extern "C" int fn_800F4998(char *self, int a, int b, char *c)
+{
+    if (*(int *)(self + 0xf88) != 0) {
+        Part800F4998 *p = (Part800F4998 *)(self + 0x5d8);
+        if (p->v34() != 0) {
+            if (fn_800FC55C(*(void **)(self + 0xf88), a, b, c) != 0) {
+                *(char **)(c + 0x68) = self + 0x5d8;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
