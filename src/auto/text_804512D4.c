@@ -193,6 +193,31 @@ float FrSqrt__Q24nw4r4mathFf(float x)
     return r;
 }
 
+float fn_80451410(float x)
+{
+    float f = __fabsf(x);
+    P2 *tbl;
+    P2 *e;
+    float d, t;
+    int i;
+
+    if (f > lbl_8055F878) {
+        do {
+            f -= lbl_8055F878;
+        } while (f > lbl_8055F878);
+    }
+    i = *(unsigned short *)&f & 0xff;
+    t = f;
+    d = f - t;
+    tbl = (P2 *)sSinCosTbl__Q24nw4r4math;
+    e = (P2 *)((char *)tbl + i * 16);
+    t = e[0].a + e[1].a * d;
+    if (x < lbl_8055F87C) {
+        t = -t;
+    }
+    return t;
+}
+
 void fn_804516E4(float *dst, float *a, float *b, float t)
 {
     float x0, x1, x2, x3;
@@ -249,6 +274,9 @@ extern float lbl_8055F8B4;
 extern float lbl_8055F8B4;
 #pragma sdata_threshold 0
 #pragma sdata_threshold 8
+typedef struct ExpTab { float a; float b; } ExpTab;
+extern ExpTab lbl_804D5E20[];
+extern ExpTab lbl_804D5F28[];
 int fn_80453138(float *a, float *b);
 extern float fn_804528B0(void *, void *, int, int);
 extern void Set__Q34nw4r4math7FRUSTUMFffffffRCQ34nw4r4math5MTX34(void *, void *, float, float, float, float, float, float);
