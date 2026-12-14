@@ -5,12 +5,15 @@ extern void fn_8009EF80(void *, float, float);
 typedef struct Vtx {
     float x, y, z;
 } Vtx;
-void *fn_8010B610(const short *a)
+typedef struct Pair {
+    int a, b;
+} Pair;
+void fn_8009EF80(void* self, float x, float y);
+unsigned long long fn_8010B610(const short *a)
 {
     float d[2];
-    short s = a[6];
-    d[0] = (float)(s + a[8]) * 0.5f;
-    d[1] = (float)(a[9] + a[7]) * 0.5f;
-    fn_8009EF80(d, d[0], d[1]);
-    return *(void **)d;
+    float x = (float)(a[6] + a[8]) * 0.5f;
+    float y = (float)(a[7] + a[9]) * 0.5f;
+    fn_8009EF80(d, x, y);
+    return *(unsigned long long *)d;
 }
