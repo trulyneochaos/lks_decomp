@@ -10,3 +10,24 @@ extern void fn_802E6718(void *);
 extern void fn_8004AF20(void *);
 extern void fn_801BD220(void *);
 extern char lbl_804AD760[];
+
+void *fn_802E6678(char *self) {
+    char *p;
+    fn_8029ED78(self);
+    fn_801665CC(self + 0x7c);
+    *(void **)self = lbl_804AD760;
+    *(void **)(self + 0x7c) = lbl_804AD760 + 0x24;
+    fn_8007288C(self + 0x80);
+    p = self + 0xac;
+    do {
+        fn_802E6718(p);
+        p += 0xc;
+    } while (p < self + 0x5bc);
+    fn_8004AF20(self + 0x5c4);
+    fn_8004AF20(self + 0x5d0);
+    fn_801BD220(self + 0x5dc);
+    fn_8007288C(self + 0x5fc);
+    fn_8007288C(self + 0x620);
+    fn_801BD220(self + 0x644);
+    return self;
+}
