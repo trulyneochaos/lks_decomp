@@ -63,3 +63,4 @@ void fn_8004ED0C(Obj8004ED0C *self, int a, int b)
         }
     }
 }
+#pragma use_lmw_stmw on
