@@ -2,6 +2,11 @@
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 // --- auto/text_80289E6C.c
+struct Len008 {
+    char pad[8];
+    char str[1];
+};
+
 #pragma push
 extern char lbl_8047CED8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
