@@ -10,6 +10,8 @@ typedef struct Unk801F5FC4 {
     unsigned char unk_334;
 } Unk801F5FC4;
 
+typedef struct { char *p[4]; } Tab801F5FC4;
+
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80473AA8[];
