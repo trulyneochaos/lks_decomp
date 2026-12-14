@@ -21,3 +21,14 @@ public:
     char unk04[0xe0];
     int count;
 };
+
+extern "C" void fn_80051F18(Object80051F18 *object)
+{
+    int count;
+
+    while ((count = object->count) != 0) {
+        if (count != 0) {
+            object->remove(count - 1);
+        }
+    }
+}
