@@ -12,6 +12,7 @@ int sprintf(char*, const char*, ...);
 void OSReport(const char*, ...);
 int fn_800ED600(void);
 unsigned short fn_800EF680(float, unsigned int, void*);
+typedef struct { const char* n[2]; } ArgNames2;
 typedef struct { const char* n[4]; } ArgNames;
 typedef union { ArgNames a; const char* p[4]; } ArgNameTable;
 typedef struct { int kind; float val; } FArg;
@@ -74,6 +75,7 @@ int fn_802012A4(Params* self, int count)
     typedef struct { float x, y, z; } V3;
     V3 v;
     V3 c;
+    V3 cp;
     unsigned int value;
     unsigned short r;
     float f0, f1, f2, f3;
@@ -90,14 +92,20 @@ int fn_802012A4(Params* self, int count)
     v.y = f1;
     v.z = f2;
     if (count == 5) {
-        c = v;
+        {
+            V3 tmp = v;
+            cp = tmp;
+        }
         fn_800ED600();
-        r = fn_800EF680(lbl_8055C00C, value, &c);
+        r = fn_800EF680(lbl_8055C00C, value, &cp);
     } else {
         f3 = arg_float(&self->a[3]);
-        c = v;
+        {
+            V3 tmp = v;
+            cp = tmp;
+        }
         fn_800ED600();
-        r = fn_800EF680(f3, value, &c);
+        r = fn_800EF680(f3, value, &cp);
     }
     cond = 0;
     if (self->type == 3 && self->ptr != 0)
