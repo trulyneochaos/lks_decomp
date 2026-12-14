@@ -10,7 +10,7 @@ typedef struct Obj_8023318C {
 } Obj_8023318C;
 
 
-void fn_80232BEC(void *self, void *a, void *b);
+void fn_80232BEC(void *self, void *a, int b);
 void fn_8023318C(void *self)
 {
     int i;
@@ -18,7 +18,7 @@ void fn_8023318C(void *self)
     for (i = 0; i < 0x32; i++) {
         unsigned char *p = (unsigned char *)self + i * 8;
         if (*(void **)(p + 0x3828) != 0) {
-            fn_80232BEC(self, *(void **)(p + 0x3828), *(void **)(p + 0x382c));
+            fn_80232BEC(self, *(void **)(p + 0x3828), *(int *)(p + 0x382c));
             *(void **)(p + 0x3828) = 0;
             *(int *)(p + 0x382c) = -1;
         }
