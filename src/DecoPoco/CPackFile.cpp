@@ -130,11 +130,14 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 }
 
 typedef void (*VoidFn)(void *);
-typedef void (*VoidFn)(void *);
+#pragma force_active on
+#pragma inline_depth 0
 void SetPackPadding__9CPackFileFv(CPackFile* self)
 {
     *(int *)((char *)self + 8) = 0;
 }
+#pragma inline_depth reset
+#pragma force_active reset
 int CPackFile::GetPackageType(char* FilePointer)
 {
     char magicF[5];
