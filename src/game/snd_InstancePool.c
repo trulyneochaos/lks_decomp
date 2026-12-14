@@ -4,7 +4,9 @@
 // --- auto/text_80280390.c
 #pragma push
 extern char lbl_8047B4A8[];
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
 #pragma pop
 
 // --- auto/text_802804E8.c
