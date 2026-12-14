@@ -9,14 +9,9 @@ int fn_8023CF28(void *, void *);
 void *fn_8023D820(void *);
 void *fn_800733DC(int, void *);
 extern char lbl_804775C0[];
-#pragma cplusplus on
-#pragma exceptions on
-struct Entry {
-    char data[0x3c];
-    Entry() { fn_8023CC10(this); }
-    void *operator new(unsigned long size, void *arg) { return fn_800733DC(size, arg); }
-    void operator delete(void *, void *) {}
-};
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 void fn_8023D744(int *self, int *list, void *arg, int flag)
 {
     int *mem;
@@ -29,11 +24,8 @@ void fn_8023D744(int *self, int *list, void *arg, int flag)
     if (!obj) goto end;
     mem = (int *)fn_800733DC(0x3c, arg);
     if (mem) {
-        try {
-            fn_8023CC10(mem);
-        } catch (...) {
-            throw;
-        }
+        __alloca(0);
+        fn_8023CC10(mem);
     }
     if (!mem) goto err;
     fn_8023CC60(obj, mem, arg, (unsigned char)flag);
