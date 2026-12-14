@@ -16,7 +16,7 @@ void fn_800FA798(void)
     int en;
     if (*(int *)(lbl_804DB440 + 0xa0) != 0) {
         fn_800F9968();
-        if (*(int *)(lbl_804DB440 + 0xa0) != 0 && *(char *)(lbl_804DB440 + 0xa4) == 0) {
+        if (*(int *)(lbl_804DB440 + 0xa0) != 0 && *(unsigned char *)(lbl_804DB440 + 0xa4) == 0) {
             *(int *)(lbl_804DB440 + 0xa0) = 0;
             DVDClose(lbl_804DB440);
         }
