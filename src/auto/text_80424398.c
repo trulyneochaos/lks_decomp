@@ -22,6 +22,9 @@ extern unsigned char rfc_cb[];
 extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
+extern int _initialized_80558400;
+extern unsigned char __bte_trace_level_80558404;
+extern void BTA_Init(void);
 extern int _initialized;
 extern unsigned char _sensorBarPos;
 extern unsigned char _wcb[];
@@ -2963,18 +2966,19 @@ int InitHandler0(void *arg0, void *arg1) {
 
 extern unsigned int _readNand;
 extern int SCSetBtCmpDevInfoArray(void *);
+extern unsigned int _readNand_80558408;
 void ShutdownHandler(void)
 {
-    unsigned char *base = _wcb;
-    unsigned char *p = base;
+    unsigned char *p = _wcb;
     int flag;
     switch (p[0x11]) {
     case 1:
-        flag = _readNand;
-        if (SCCheckStatus() == 1)
+        p = _wcb;
+        flag = _readNand_80558408;
+        if (SCCheckStatus() == 1u)
             break;
-        flag &= SCSetBtDeviceInfoArray(base + 0x750);
-        flag &= SCSetBtCmpDevInfoArray(base + 0x1d60);
+        flag &= SCSetBtDeviceInfoArray(p + 0x750);
+        flag &= SCSetBtCmpDevInfoArray(p + 0x1d60);
         if (flag) {
             p[0x11] = 2;
             SCFlushAsync(ShutFlushCallback);
@@ -3127,11 +3131,14 @@ int WUDStopSyncSimple(void)
 extern char lbl_804D0DB8[];
 extern char lbl_804D0DD0[];
 extern unsigned char BTM_SetAfhChannels(unsigned char, unsigned char);
+#pragma optimization_level 4
+#pragma global_optimizer on
 int WUDSetDisableChannel(signed char channel)
 {
+    signed char state;
     int result = 0;
+    unsigned char *wcb = _wcb;
     int level;
-    unsigned int state;
     int low, high;
     unsigned char status;
 
@@ -3139,11 +3146,12 @@ int WUDSetDisableChannel(signed char channel)
     if (channel < 0 || channel > 13)
         return 0;
     level = OSDisableInterrupts();
-    state = (signed char)_wcb[0x708];
+    state = (signed char)wcb[0x708];
     OSRestoreInterrupts(level);
-    if (state == 3) {
+    if ((unsigned int)state == 3) {
         if (channel == 0) {
-            low = high = 255;
+            low = 255;
+            high = 255;
         } else {
             int center = (channel + 1) * 5;
             low = center - 14;
@@ -3159,8 +3167,6 @@ int WUDSetDisableChannel(signed char channel)
     }
     return result;
 }
-
-#pragma global_optimizer reset
 void *WUDSetHidRecvCallback(void *callback)
 {
     extern unsigned char _wcb[];
