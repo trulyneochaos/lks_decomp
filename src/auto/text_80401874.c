@@ -185,7 +185,7 @@ extern unsigned char bta_dm_reg;
 extern unsigned char bta_dm_search_reg;
 extern unsigned char lbl_804C9080[];
 extern unsigned char lbl_804C9708[];
-void L2CA_SetIdleTimeoutByBdAddr(int, int);
+int L2CA_SetIdleTimeoutByBdAddr(void *, unsigned short);
 void bta_sys_disable(void);
 void* GKI_getpoolbuf(int);
 void btsnd_hcic_write_scan_enable(void*, int);
