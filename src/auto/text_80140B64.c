@@ -6,7 +6,8 @@ struct Slot { int type, value; };
 struct Context { int pad[2]; Slot *slots; int unk; Owner *owner; };
 #pragma options align=powerpc
 union Handle { long long bits; struct { char *ptr; int tag; } data; };
-#pragma pack(pop)
+#pragma options align=reset
+struct HandlePair { char *ptr; int tag; };
 extern "C" {
 int fn_801336B4(Context *, int *);
 int fn_80133804(Context *, int *);
