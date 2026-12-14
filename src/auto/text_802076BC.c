@@ -13,4 +13,4 @@ extern void OSReport(const char*, ...);
 
 int fn_80122A28(char* self, int a, int type);
 void fn_801813B0(char* self, void* out);
-void fn_800EBF1C(char* p, void* out, float z);
+int fn_800EBF1C(char* p, void* out, float z);
