@@ -10,9 +10,11 @@ extern void fn_80276F64(void *, void *);
 
 typedef struct {
     char pad0[0x08];
-    u16 f8;    char pad0a[0x14];
+    u16 f8;
+    char pad0a[0x14];
     u16 f1e;
-    char pad20[0x04];
+    char pad20[0x02];
+    u16 f22;
     u16 f24;
     u16 f26;
     u16 f28;
@@ -23,6 +25,24 @@ typedef struct {
     u16 f32;
     u16 f34;
 } Unk80275494;
+
+typedef struct {
+    char pad0[0x08];
+    u16 f8;
+    char pad0a[0x0a];
+    u16 f1e;
+    u32 f1c;
+    char pad22[0x70];
+    u16 f92;
+    u16 f94;
+} Unk80275494Obj;
+
+typedef struct {
+    char pad0[0x08];
+    u16 f8;
+    char pad0a[0x0a];
+    u32 f0;
+} Unk80275494Root;
 
 int fn_80275494(Unk80275494 *self)
 {
