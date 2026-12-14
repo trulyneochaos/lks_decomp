@@ -12,6 +12,7 @@ extern float __float_neg;
 extern float lbl_80558A1C;
 extern float __float_nan;
 typedef struct Vec4 { float x, y, z, w; } Vec4;
+int fn_80078D88(unsigned char *self, Vec *dir);
 float PSVECSquareMag(Vec4 *v);
 
 int fn_80078D88(unsigned char *self, Vec *dir)
@@ -33,9 +34,7 @@ int fn_80078D88(unsigned char *self, Vec *dir)
         return 0;
     }
     fn_80072780(&v, dir);
-    ((Vec *)(self + 0x40 + self[0x54] * 12))->x = v.x;
-    ((Vec *)(self + 0x40 + self[0x54] * 12))->y = v.y;
-    ((Vec *)(self + 0x40 + self[0x54] * 12))->z = v.z;
+    ((Vec *)(self + 0x40 + self[0x54] * 12))[0] = v;
     self[0x54]++;
     if ((unsigned char)self[0x54] >= 4) {
         self[0x54] = 0;
