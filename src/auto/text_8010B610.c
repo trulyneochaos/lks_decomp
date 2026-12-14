@@ -14,6 +14,8 @@ Pair fn_8010B610(const short *a)
     float x = 0.5f * (float)(a[6] + a[8]);
     float y = 0.5f * (float)(a[7] + a[9]);
     Pair p;
-    fn_8009EF80(&p, x, y);
+    p = ((Pair (*)(void *, float, float))fn_8009EF80)(&p, x, y);
     return p;
 }
+#if 0
+#endif
