@@ -2,10 +2,19 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    void** vtable;
-} obj_t;
+    unsigned int unk0;
+    const char* (*getTypeName)(void);
+    const char* (*getTypeName1)(void);
+    const char* (*getTypeName2)(void);
+    const char* (*getTypeName3)(void);
+    const char* (*getTypeName4)(void);
+} vtable_t;
 
 typedef struct {
-    char pad[0x14];
-    char* (*getTypeName)(void);
-} vtable_t;
+    const vtable_t* vtable;
+} obj_t;
+
+const char* fn_802FA248(obj_t* obj) {
+    vtable_t* vt = (vtable_t*)obj->vtable;
+    return vt->getTypeName() + 4;
+}
