@@ -26,10 +26,32 @@ class Group {
 public:
     unsigned char pad[0x10];
     void *mHead;
-    virtual Result2* v18(int);
-    virtual Result2* v1C(int);
-    virtual unsigned char f20();
-    virtual Item* f24(unsigned char);
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual Result2* v54(int);
+    virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+    virtual unsigned char v64();
+    virtual void v68();
+    virtual Item* v6C(unsigned char);
 };
 
 class Node {
