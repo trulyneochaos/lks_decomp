@@ -2931,7 +2931,7 @@ typedef struct {
     unsigned char pad[0x10];
     void *p_cback;
     unsigned char pad2[0x14];
-    unsigned char cmd_q[0xc];
+    struct { void *p_first; void *p_last; unsigned short count; } cmd_q;
     unsigned char port_inx[0x3e];
     unsigned char bd_addr[6];
     unsigned short lcid;
