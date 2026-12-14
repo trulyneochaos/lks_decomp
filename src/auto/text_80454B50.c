@@ -14,6 +14,7 @@ class DV80454CD4 { public: virtual void v0(); virtual void v1(); virtual void v2
 extern void NANDSeek(void* p, int a, int b);
 extern int NANDRead(void* p, int a, int b);
 extern void Skip__Q44nw4r2ut10FileStream12FilePositionFl(void* p, int n);
+void NANDClose(char *);
 extern int fn_80454CD4(char *self, int a, int b);
 extern void fn_80454DBC();
 extern char lbl_804D6930[];
