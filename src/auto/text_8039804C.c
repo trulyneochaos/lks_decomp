@@ -1287,6 +1287,33 @@ void ICEnable(void)
     wrHID0(rdHID0() | 0x8000);
 }
 
+void __LCEnable(void)
+{
+    unsigned int msr;
+    unsigned int hid2;
+    unsigned int i;
+    unsigned int batu;
+
+    msr = __mfmsr();
+    __mtmsr(msr | 0x1000);
+    for (i = 0; i < 0x400; i++) {
+        __dcbt((void*)0x80000000, 0);
+        __dcbst((void*)0x80000000, 0);
+    }
+    hid2 = __mfspr(0x3F5);
+    __mtspr(0x3F5, hid2 | 0x100F0000);
+    __mtdbatl(3, 0xE0000002);
+    __mtdbatu(3, 0xE0001FFE);
+    __isync();
+    {
+        unsigned int* p = (unsigned int*)0xE0000000;
+        for (i = 0; i < 0x200; i++) {
+            __dcbz_l(p, 0);
+            p += 8;
+        }
+    }
+}
+
 void __LCEnable(void);
 void LCEnable(void)
 {
@@ -1648,58 +1675,42 @@ extern unsigned short* FontDataSjis;
 unsigned int GetFontCode();
 unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2)
 {
-    unsigned char* p = src;
-    unsigned short* conv = 0;
-    unsigned char c;
+    unsigned short* conv;
+    unsigned short c = 0;
     int ok;
 
     switch (type) {
-    case 1:
-        c = *src;
-        conv = FontDataSjis;
-        if (c != 0) {
-            p = src + 1;
-            ok = 0;
-            if (c >= 0x81) {
-                if (c <= 0x9f)
-                    ok = 1;
-                else if (c >= 0xe0 && c <= 0xfc)
-                    ok = 1;
-            }
-            if (ok) {
-                unsigned char c2 = *p;
-                ok = 0;
-                if (c2 >= 0x40 && c2 <= 0xfc && c2 != 0x7f)
-                    ok = 1;
-                if (ok) {
-                    c = (unsigned char)((c << 8) | *p);
-                    p = p + 1;
-                } else {
-                    conv = 0;
-                }
-            } else {
-                conv = 0;
-            }
-        } else {
-            conv = 0;
-        }
-        break;
     case 0:
         c = *src;
         conv = FontDataAnsi;
         if (c != 0) {
-            p = src + 1;
-        } else {
-            conv = 0;
+            src = src + 1;
         }
         break;
-    default:
-        conv = (unsigned short*)out2;
+    case 1:
+        c = *src;
+        conv = FontDataSjis;
+        if (c != 0) {
+            src = src + 1;
+            ok = 0;
+            if ((c >= 0x81 && c <= 0x9f) || (c >= 0xe0 && c <= 0xfc))
+                ok = 1;
+            if (ok) {
+                unsigned int c2 = *src;
+                ok = 0;
+                if (c2 >= 0x40 && c2 <= 0xfc && c2 != 0x7f)
+                    ok = 1;
+                if (ok) {
+                    c = (unsigned short)((c << 8) | *(volatile unsigned char*)src);
+                    src = src + 1;
+                }
+            }
+        }
         break;
     }
     *(unsigned short**)out1 = conv;
-    *(unsigned int*)out2 = GetFontCode(c);
-    return p;
+    *(unsigned int*)out2 = GetFontCode(type, c);
+    return src;
 }
 
 #pragma push
