@@ -19,5 +19,5 @@ int fn_800AEE70(void);
 int fn_800BA088(WStr *str, u32 a);
 void *fn_80158654(void);
 int fn_8015C614(void *self, u32 a, void *b);
-void *fn_8015C640(void *self, void *a);
+int fn_8015C640(void *self, void *a);
 int OSReport(const char *fmt, ...);
