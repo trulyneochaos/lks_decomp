@@ -11,20 +11,22 @@ struct Unk {
     char *field_0;
     int field_4;
     int field_8;
+    void *field_c;
 };
 
+extern "C" void *__alloca(unsigned int size);
 extern "C" void fn_802A625C(int a)
 {
-    int *alloca_buf[4];
+    void *frame = __alloca(4);
 
     if (lbl_80557B28 == 0) {
-        int p = fn_800733DC(0xc, a);
+        struct Unk *p = (struct Unk *)fn_800733DC(0xc, a);
         if (p != 0) {
-            *(char **)(p + 0x0) = lbl_804AB408;
-            *(int *)(p + 0x4) = 0;
-            *(int *)(p + 0x8) = 0;
-            alloca_buf[2] = (int *)0;
+            *(void **)frame = p;
+            p->field_0 = lbl_804AB408;
+            p->field_4 = 0;
+            p->field_8 = 0;
         }
-        lbl_80557B28 = p;
+        lbl_80557B28 = (int)p;
     }
 }
