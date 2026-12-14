@@ -28,8 +28,6 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
     if (b == 0) {
         return 0;
     }
-    int ok = 0;
-    *(volatile int*)&ok = 0;
     if (self[0] == 0) {
         v = self[1];
     } else {
@@ -42,6 +40,6 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
         OSReport(lbl_80555040);
         v = 0;
     }
-    (static_cast<Object*>(p)->vtable->fn_54)(p, 2, v != 0);
+    (p->vtable->fn_54)(p, 2, v != 0);
     return 1;
 }
