@@ -700,7 +700,6 @@ void SISetSamplingRate(void* p)
         extern int VIGetTvFormat(void);
         int level;
         SI_XYCfg *cfg;
-        extern unsigned long SamplingRate_805582A8;
         if (rate > 11)
             rate = 11;
         level = OSDisableInterrupts();
