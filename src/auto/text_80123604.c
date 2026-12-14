@@ -15,18 +15,19 @@ typedef struct { void *p[4]; } T4;
 extern void *lbl_80466690[4];
 extern float lbl_8055A558;
 extern int sprintf(char *str, const char *fmt, ...);
+extern void OSReport(const char *fmt, ...);
 void fn_80123604(float *out, Arg *args)
 {
     char buf[0x40];
     void *names[4];
+    int i;
 
     if (args[0].type == 1) {
         out[0] = args[0].value;
     } else {
-        names[0] = lbl_80466690[0];
-        names[1] = lbl_80466690[1];
-        names[2] = lbl_80466690[2];
-        names[3] = lbl_80466690[3];
+        for (i = 0; i < 4; i++) {
+            names[i] = ((void **)lbl_80466690)[i];
+        }
         sprintf(buf, lbl_8049D6D8, names[0], names[args[0].type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
@@ -38,10 +39,9 @@ void fn_80123604(float *out, Arg *args)
     if (args[1].type == 1) {
         out[1] = args[1].value;
     } else {
-        names[0] = lbl_80466690[0];
-        names[1] = lbl_80466690[1];
-        names[2] = lbl_80466690[2];
-        names[3] = lbl_80466690[3];
+        for (i = 0; i < 4; i++) {
+            names[i] = ((void **)lbl_80466690)[i];
+        }
         sprintf(buf, lbl_8049D6D8, names[0], names[args[1].type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
@@ -53,10 +53,9 @@ void fn_80123604(float *out, Arg *args)
     if (args[2].type == 1) {
         out[2] = args[2].value;
     } else {
-        names[0] = lbl_80466690[0];
-        names[1] = lbl_80466690[1];
-        names[2] = lbl_80466690[2];
-        names[3] = lbl_80466690[3];
+        for (i = 0; i < 4; i++) {
+            names[i] = ((void **)lbl_80466690)[i];
+        }
         sprintf(buf, lbl_8049D6D8, names[0], names[args[2].type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
