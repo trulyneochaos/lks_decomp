@@ -3601,7 +3601,7 @@ void fn_80432E58(unsigned char *self, int value)
 {
     if (self[0x41] == 0) {
         Play__Q210homebutton9RemoteSpkFliSc(*(int *)(self + 0x20), *(int *)self, value,
-            (signed char)(int)(lbl_804959D8 * *(float *)(self + 4)));
+            (signed char)(int)(*(float *)(self + 4) * lbl_804959D8));
         if (WPADIsSpeakerEnabled(*(int *)self) != 0) {
             if (self[0x42] == 0)
                 *(long long *)(self + 0x30) = OSGetTime();
@@ -3894,6 +3894,15 @@ unsigned char *fn_80434D60(void)
     return (unsigned char *)lbl_805541B0[0];
 }
 
+typedef struct RemoteSpkSlot {
+    unsigned char pad[0x50];
+    int playState;
+    int playId;
+    unsigned char pad2[0xc];
+} RemoteSpkSlot;
+typedef struct RemoteSpk {
+    RemoteSpkSlot slot[4];
+} RemoteSpk;
 void fn_80435724(unsigned char *p)
 {
     int index = 0;
