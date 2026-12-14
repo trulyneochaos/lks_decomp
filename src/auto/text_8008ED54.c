@@ -17,7 +17,7 @@ void fn_8004CCE0(Vec* p, float a, float b, float c);
 void fn_8004BDB4(Vec* dst, const Vec* src);
 float fn_8007235C(float x);
 void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(Mtx* m, float a, float b, float c);
-void PSMTXMultVec(const Mtx m, const Vec* src, Vec* dst);
+void PSMTXMultVec(Mtx m, const Vec* src, Vec* dst);
 void fn_8004BFF4(Vec* dst, const Vec* a, const Vec* b);
 void fn_8008EFA4(void* self, const Vec* pos, int arg);
 
