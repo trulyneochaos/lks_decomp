@@ -4,13 +4,20 @@
 struct B4 { unsigned char a, b, c, d; };
 extern char lbl_804B1D8C[], lbl_804B1D60[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_8038ADEC(unsigned char *out, char *self, unsigned int idx)
+void fn_8038ADEC(unsigned char *out, unsigned char *self, unsigned int idx)
 {
-    unsigned char *p;
-    if (idx >= 2) Panic__Q24nw4r2dbFPCciPCce(lbl_804B1D8C, 0x5f, lbl_804B1D60);
-    p = (unsigned char *)(self + idx * 4);
-    out[0] = p[0xdc];
-    out[1] = p[0xdd];
-    out[2] = p[0xde];
-    out[3] = p[0xdf];
+    unsigned char a, b, c, d;
+    volatile unsigned char *entry;
+    if (idx >= 2) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B1D8C, 0x5f, lbl_804B1D60);
+    }
+    entry = self + idx * 4;
+    a = entry[0xdc];
+    b = entry[0xdd];
+    c = entry[0xde];
+    d = entry[0xdf];
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = d;
 }
