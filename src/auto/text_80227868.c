@@ -26,7 +26,7 @@ public:
 };
 #pragma cplusplus reset
 
-extern char lbl_80557568[];
+extern void *lbl_80557568;
 extern char lbl_80557568_raw[];
 extern void fn_8005369C(void *);
 extern void *fn_80056288(void *);
@@ -43,14 +43,14 @@ extern "C" void fn_80227868(void *arg0, int idx, Cls_80227806 *arg2)
     void *o = 0;
 
     if (idx < 2) {
-        fn_8005369C(&lbl_80557568[0]);
-        o = fn_80056288(&lbl_80557568[0]);
+        fn_8005369C(lbl_80557568_raw);
+        o = fn_80056288(lbl_80557568_raw);
         if (o != 0) {
             o = ((Cls_80227806 *)o)->v2C();
         }
     } else if (idx < 0x146) {
-        fn_8005369C(&lbl_80557568[0]);
-        o = fn_80056614(&lbl_80557568[0], (short)idx);
+        fn_8005369C(lbl_80557568_raw);
+        o = fn_80056614(lbl_80557568_raw, (short)idx);
         if (o != 0) {
             o = ((Cls_80227806 *)o)->v2C();
         }
@@ -59,7 +59,7 @@ extern "C" void fn_80227868(void *arg0, int idx, Cls_80227806 *arg2)
         fn_80182810();
     } else if (idx < 0x24E) {
         fn_800AEE70();
-        o = fn_800B3FB8(&lbl_80557568[0], (short)idx);
+        o = fn_800B3FB8(lbl_80557568_raw, (short)idx);
         if (o == 0) {
             goto done;
         }
