@@ -3,7 +3,7 @@
 
 typedef struct
 {
-    unsigned char pad[0x148];
+    unsigned char pad[0x178];
 } Unk8022AFC4;
 
 extern char lbl_804D846C[];
