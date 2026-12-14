@@ -15,8 +15,7 @@ int fn_801B1330(void *self, int a)
     if (a != 1) {
         return 0;
     }
-    id = fn_8016FEB0(self);
-    switch (id) {
+    switch (fn_8016FEB0(self)) {
     case 0:
         fn_8015A5E8(fn_80158654(), 1);
         fn_8015CD04((char *)fn_80158654(), 0);
