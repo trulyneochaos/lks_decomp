@@ -21,10 +21,10 @@ extern "C" void *fn_8009ADA0(char *, int);
 void *fn_8009ADA0(char *self, int arg)
 {
     *(char **)self = lbl_804995DC;
-    __construct_array(self + 4, (void *)fn_8009AAD8, (void *)dtor_8004CD58, 8, 10);
-    (*(void (**)(void *))(*(char **)self + 0xc))(self);
+    __construct_array(self + 4, (void *)fn_8009AAD8, (void *)dtor_8004CD58, 8, 0xa);
+    ((VObj8009ADA0 *)self)->v0C();
     if (arg != 0) {
-        (*(void (**)(void *, int))(*(char **)self + 0x14))(self, arg);
+        ((VObj8009ADA0 *)self)->v14(arg);
     }
     return self;
 }
