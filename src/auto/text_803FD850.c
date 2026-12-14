@@ -2405,15 +2405,15 @@ int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b) {
 }
 
 #pragma push
-#pragma optimization_level 4
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
+#pragma optimize_for_size off
+#pragma use_lmw_stmw off
 int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c)
 {
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 13;
-    *(unsigned short*)(p + 4) = 0;
+    unsigned short *header = GKI_getpoolbuf(2);
+    unsigned char *p = (unsigned char *)header;
+    if (!header) return 0;
+    header[1] = 13;
+    header[2] = 0;
     p[8] = 0x19;
     p[9] = 4;
     p[10] = 0xa;
@@ -2527,15 +2527,6 @@ unsigned char btsnd_hcic_setup_esco_conn(unsigned short handle, unsigned int tx_
 
 int btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, int b, int c, int d, int e, int f) {
     int t, b1, b2, b3, c1, c2, c3, e1, f1;
-    t = (d >> 8) & 0xff;
-    b1 = (b >> 8) & 0xff;
-    b2 = (b >> 16) & 0xff;
-    b3 = (b >> 24) & 0xff;
-    c1 = (c >> 8) & 0xff;
-    c2 = (c >> 16) & 0xff;
-    c3 = (c >> 24) & 0xff;
-    e1 = (e >> 8) & 0xff;
-    f1 = (f >> 8) & 0xff;
     *(unsigned short *)(p + 2) = 0x18;
     *(unsigned short *)(p + 4) = 0;
     p[8] = 0x29;
@@ -2548,18 +2539,27 @@ int btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, int b, int c
     p[15] = k[1];
     p[16] = k[0];
     p[17] = b;
+    b1 = (b >> 8) & 0xff;
+    b2 = (b >> 16) & 0xff;
+    b3 = (b >> 24) & 0xff;
     p[18] = b1;
     p[19] = b2;
     p[20] = b3;
     p[21] = c;
+    c1 = (c >> 8) & 0xff;
+    c2 = (c >> 16) & 0xff;
+    c3 = (c >> 24) & 0xff;
     p[22] = c1;
     p[23] = c2;
     p[24] = c3;
     p[25] = d;
+    t = (d >> 8) & 0xff;
     p[26] = t;
     p[27] = e;
+    e1 = (e >> 8) & 0xff;
     p[28] = e1;
     p[29] = f;
+    f1 = (f >> 8) & 0xff;
     p[30] = f1;
     btu_hcif_send_cmd();
     return;
