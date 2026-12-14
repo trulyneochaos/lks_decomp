@@ -5,7 +5,7 @@ typedef struct Obj Obj;
 typedef void (*DestroyFn)(Obj *, void *);
 struct Obj {
     char pad0[0x80];
-    char inner[0x520];
+    char inner[0x578];
     void *unk5f8;
     char pad5fc[0x64];
     void *unk660;
