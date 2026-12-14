@@ -13,6 +13,17 @@ typedef struct {
 } Tbl801D7284;
 
 typedef struct {
+    int unk_4;
+    int id;
+} EntR;
+
+typedef struct {
+    char unk_0x0[0x1c];
+    int count;
+    EntR* entries;
+} MgrR;
+
+typedef struct {
     char unk_0x0[0x1c];
     unsigned int count;
     Entry801D7284* entries;
@@ -31,7 +42,7 @@ extern char lbl_80557568[];
 int fn_801D7284(int* arg0, int arg1)
 {
     char buf[0x40];
-    char* names[4];
+    Tbl801D7284 names;
     int id;
     Mgr801D7284* m;
     Entry801D7284* e;
@@ -43,11 +54,8 @@ int fn_801D7284(int* arg0, int arg1)
     if (arg0[0] == 0) {
         id = arg0[1];
     } else {
-        names[0] = (char*)lbl_80473058[0];
-        names[1] = (char*)lbl_80473058[1];
-        names[2] = (char*)lbl_80473058[2];
-        names[3] = (char*)lbl_80473058[3];
-        sprintf(buf, lbl_8049D6D8, names[arg0[0]]);
+        *(Tbl801D7284*)&names = *(Tbl801D7284*)lbl_80473058;
+        sprintf(buf, lbl_8049D6D8, names.name[arg0[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
