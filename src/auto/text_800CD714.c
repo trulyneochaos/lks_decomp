@@ -29,7 +29,7 @@ extern float lbl_805595D4;
 extern float lbl_80559A14;
 extern "C" void *fn_8005631C(void *, int);
 extern "C" V *fn_80050844(void *, int);
-extern "C" int fn_800E0AA4(void *, void *);
+extern "C" int fn_800E0AA4(void *, void *, ...);
 extern "C" void fn_8004FDF0(void *, void *, float, float);
 extern "C" int fn_8004E66C(void *, void *);
 extern "C" void fn_8007E818(void *, void *);
