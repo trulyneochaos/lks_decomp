@@ -56,7 +56,7 @@
 
 #pragma pop
 
-void fn_8035F194(void);
+char *fn_8035F194(char *);
 void fn_8035F2CC(void);
 typedef void (*strategy_fn)(void);
 strategy_fn fn_8035F14C(int a, int b) {
