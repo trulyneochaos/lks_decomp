@@ -57,8 +57,9 @@ static inline BasicSound *GetLowestPrioritySound(ExternalSoundPlayer *player,
 
 static inline int CalcCurrentPlayerPriority(BasicSound *sound) {
     int v = *(u8 *)((u8 *)sound + 0x74) + *(int *)((u8 *)sound + 0x40);
-    int t = v & ~(v >> 31);
-    return t < 0x7f ? t : 0x7f;
+    if (v > 0x7f)
+        return 0x7f;
+    return (int)(v & ~(v >> 31));
 }
 
 #pragma pop
