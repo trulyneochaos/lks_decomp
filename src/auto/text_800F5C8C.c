@@ -3,6 +3,13 @@
 
 #pragma use_lmw_stmw on
 typedef unsigned char u8;
+
+typedef struct {
+    char pad0[0x40];
+    void *table;
+    u8 flag;
+} F5C8C;
+
 extern void *fn_8007342C(unsigned size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
