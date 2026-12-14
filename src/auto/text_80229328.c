@@ -10,7 +10,7 @@ extern "C" void dtor_8009EF30(void *);
 
 struct Entry {
     char data[0x68];
-    static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
+    static void *operator new[](unsigned long size, void *heap) throw() { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
     Entry();
     ~Entry();
