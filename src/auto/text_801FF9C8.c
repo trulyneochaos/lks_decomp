@@ -16,7 +16,7 @@ extern void *lbl_80473AA8[];
 extern void *lbl_80473A48[];
 extern int (*lbl_805575D8)(int, int, int, int);
 extern void *lbl_805575DC;
-extern void *lbl_80555040[];
+extern void *lbl_80555040;
 extern int OSReport(const char *fmt, ...);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *fn_800AEE70(void);
@@ -26,31 +26,34 @@ extern unsigned char fn_80115464(void *obj);
 int fn_801FF9C8(Unk801FF9C8 *self, int param_2)
 {
     int i;
+    int unk;
     void *obj;
-    int r;
-    unsigned char v;
     int ret;
-    char buf[0x10];
+    unsigned char v;
+    char txt[0x40];
+    void *names[4];
 
     if (self->unk_0 == 0) {
         i = self->unk_4;
     } else {
-        *(char **)(buf + 0 * 4) = lbl_80473A48[0];
-        *(char **)(buf + 1 * 4) = lbl_80473A48[1];
-        *(char **)(buf + 2 * 4) = lbl_80473A48[2];
-        *(char **)(buf + 3 * 4) = lbl_80473A48[3];
-        i = self->unk_0;
-        sprintf(buf, (const char *)lbl_8049D6D8, *(char **)(buf + 0 * 4), *(char **)(buf + i * 4));
+        unk = self->unk_0;
+        names[0] = lbl_80473A48[0];
+        names[1] = lbl_80473A48[1];
+        names[2] = lbl_80473A48[2];
+        names[3] = lbl_80473A48[3];
+        sprintf(txt, (const char *)lbl_8049D6D8, names[unk]);
         if (lbl_805575D8 != 0) {
-            lbl_805575D8((int)lbl_805575DC, (int)buf, (int)self, param_2);
+            lbl_805575D8((int)lbl_805575DC, (int)txt, (int)self, param_2);
         }
-        OSReport((const char *)lbl_8049D6C8, buf);
+        OSReport((const char *)lbl_8049D6C8, txt);
         OSReport((const char *)lbl_80555040);
         i = 0;
     }
     obj = fn_800B3CE4(fn_800AEE70(), i);
     if (obj == 0) {
         OSReport((const char *)lbl_80473AA8, i);
+    }
+    if (obj == 0) {
         return 0;
     }
     v = fn_80115464(obj);
