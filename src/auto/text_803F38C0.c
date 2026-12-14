@@ -1995,6 +1995,27 @@ int BTM_IsDeviceUp(void)
 {
     return (unsigned char)(btm_cb[0x64e] == 5);
 }
+
+int BTM_SetAfhChannels(unsigned char chan, unsigned char chmask)
+{
+    unsigned char* g = btm_cb;
+    if (g[0x27c0] >= 3) {
+        ((void (*)(int, const char*, ...))LogMsg_4)(0xd0002, lbl_804CA0F8, g[0x27bd], chan, g[0x27be], chmask);
+    }
+    if ((g[0x645] & 0x10) == 0 && (g[0x644] & 0x20) == 0 && (g[0x645] & 0x20) == 0) {
+        return 4;
+    }
+    if (g[0x27bd] != chan || g[0x27be] != chmask) {
+        if ((unsigned char)btsnd_hcic_set_afh_channels(chan, chmask) != 0) {
+            g[0x27bd] = chan;
+            g[0x27be] = chmask;
+        } else {
+            return 3;
+        }
+    }
+    return 0;
+}
+
 #pragma dont_inline reset
 
 #pragma global_optimizer off
@@ -2128,6 +2149,33 @@ int BTM_RegisterForDeviceStatusNotif(int v)
     return old;
 }
 
+void *GKI_getbuf(int);
+void btsnd_hcic_vendor_spec_cmd(void*, int, int, int);
+extern char lbl_804CA194[];
+extern char lbl_804CA1D4[];
+int BTM_VendorSpecificCommand(unsigned short opcode, unsigned char param_len, unsigned char *p_param_buf, void (*p_cb)(int))
+{
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, void*, int, int))LogMsg_0)(0xd0003, lbl_804CA194, opcode, param_len);
+
+    if (btm_cb[0x650] != 0) {
+        if (btm_cb[0x27c0] >= 4)
+            LogMsg_0(0xd0003, lbl_804CA1D4);
+        return 2;
+    }
+
+    if (GKI_getbuf(param_len + 0xb) != 0) {
+        *(void **)(btm_cb + 0x61c) = (void *)p_cb;
+        if (p_cb != 0)
+            btm_cb[0x650] = 1;
+        btsnd_hcic_vendor_spec_cmd(*(void **)(btm_cb + 0x61c), opcode, param_len, (int)p_param_buf);
+        if (p_cb != 0)
+            return 1;
+        return 0;
+    }
+    return 3;
+}
+
 void btm_vsc_complete(void* src, short a, unsigned long n)
 {
     unsigned char buf[0x110];
@@ -2187,7 +2235,7 @@ extern unsigned char lbl_804CA2C8[];
 extern unsigned char lbl_804CA2F4[];
 extern const char *lbl_80557444[];
 extern const char *lbl_8055743C[];
-extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
+extern void BTM_Inquiry(int, int*);
 int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*))
 {
     unsigned char *g = btm_cb;
