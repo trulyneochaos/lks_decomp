@@ -31,7 +31,7 @@ int __write_console(__file_handle handle, unsigned char * buffer, size_t * count
 	return 0;
 }
 
-inline UARTError __init_uart_console(void)
+static UARTError __init_uart_console(void)
 {
 	UARTError err = 0;
 
