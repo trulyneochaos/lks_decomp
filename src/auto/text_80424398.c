@@ -2878,29 +2878,41 @@ int WUDiTerminateDevice(void)
 }
 
 extern void WUDiRemoveDevice(void *);
-int WUDiDeleteDevice(void) {
-    int i;
-    unsigned char *entry;
-    unsigned char *base = _wcb;
-    int enabled = OSDisableInterrupts();
-    unsigned char state = base[0x6e5];
-    OSRestoreInterrupts(enabled);
-    if (state) return 3;
-    entry = base + 0xe4;
-    i = 0;
-    do {
-        if (entry[0x59] == 1) WUDiRemoveDevice(entry + 0x40);
-        ++i;
-        entry += 0x60;
-    } while (i < 10);
-    entry = base + 0x4a4;
-    i = 0;
-    do {
-        if (entry[0x59] == 1) WUDiRemoveDevice(entry + 0x40);
-        ++i;
-        entry += 0x60;
-    } while (i < 6);
-    return 5;
+int WUDiDeleteDevice(void)
+{
+  int i;
+  int enabled;
+  unsigned char *p;
+  unsigned char *base;
+  unsigned char state;
+  base = _wcb;
+  enabled = OSDisableInterrupts();
+  state = base[0x6e5];
+  OSRestoreInterrupts(enabled);
+  if (state)
+  {
+    return 3;
+  }
+
+  p = base + 0xe4;
+  for (i = 0; i < 10; i++, p += 0x60)
+  {
+    if (p[0x59] == 1)
+    {
+      WUDiRemoveDevice(p + 0x40);
+    }
+  }
+
+  p = base + 0x4a4;
+  for (i = 0; i < 6; i++, p = p + 0x60)
+  {
+    if (p[0x59] == 1)
+    {
+      WUDiRemoveDevice(p + 0x40);
+    }
+  }
+
+  return 5;
 }
 
 extern void DeleteAllHandler_80425478(void);
@@ -2911,6 +2923,37 @@ int DeleteAllHandler0(void *arg0, void *arg1) {
 extern void EnableStackHandler(void);
 int EnableStackHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, EnableStackHandler, __WUDHandlerStack + 0x1000);
+}
+
+extern long long __OSGetSystemTime(void);
+extern long long __OSStartTime;
+extern void InitCore(void);
+extern void WUDiGetRegisteredDevice(void);
+extern void WUDSecurityCallback(void);
+void InitHandler(void)
+{
+    int state;
+    unsigned char *p = _wcb;
+    switch (p[0x10]) {
+    case 1:
+        state = 1;
+        if ((int)(500 - ((unsigned)__OSGetSystemTime() - (unsigned)__OSStartTime) /
+            ((*(volatile unsigned *)0x800000f8 >> 2) / 1000)) < 0 && SCCheckStatus() != 1U) {
+            InitCore();
+            state = 2;
+        }
+        p[0x10] = state;
+        break;
+    case 2:
+        WUDiGetRegisteredDevice();
+        break;
+    case 4:
+        OSCancelAlarm(p + 0x710);
+        p[0x708] = 1;
+        BTA_EnableBluetooth((int)WUDSecurityCallback);
+        p[0x10] = 5;
+        break;
+    }
 }
 
 extern void InitHandler(void);
@@ -2924,17 +2967,15 @@ void ShutdownHandler(void)
 {
     unsigned char *base = _wcb;
     unsigned char *p = base;
-    unsigned int flags;
-    unsigned int a;
-    unsigned int b;
+    int flag;
     switch (p[0x11]) {
     case 1:
-        flags = _readNand;
+        flag = _readNand;
         if (SCCheckStatus() == 1)
             break;
-        a = SCSetBtDeviceInfoArray(base + 0x750);
-        b = SCSetBtCmpDevInfoArray(base + 0x1d60);
-        if ((flags & a & b) != 0) {
+        flag &= SCSetBtDeviceInfoArray(base + 0x750);
+        flag &= SCSetBtCmpDevInfoArray(base + 0x1d60);
+        if (flag) {
             p[0x11] = 2;
             SCFlushAsync(ShutFlushCallback);
         } else {
@@ -3082,6 +3123,43 @@ int WUDStopSyncSimple(void)
     OSRestoreInterrupts(level);
     return result;
 }
+
+extern char lbl_804D0DB8[];
+extern char lbl_804D0DD0[];
+extern unsigned char BTM_SetAfhChannels(unsigned char, unsigned char);
+int WUDSetDisableChannel(signed char channel)
+{
+    int result = 0;
+    int level;
+    unsigned int state;
+    int low, high;
+    unsigned char status;
+
+    fn_8042939C(lbl_804D0DB8);
+    if (channel < 0 || channel > 13)
+        return 0;
+    level = OSDisableInterrupts();
+    state = (signed char)_wcb[0x708];
+    OSRestoreInterrupts(level);
+    if (state == 3) {
+        if (channel == 0) {
+            low = high = 255;
+        } else {
+            int center = (channel + 1) * 5;
+            low = center - 14;
+            high = center + 14;
+            if (low < 0)
+                low = 0;
+            if (high > 78)
+                high = 78;
+        }
+        status = BTM_SetAfhChannels(low, high);
+        fn_8042939C(lbl_804D0DD0, status);
+        result = 1;
+    }
+    return result;
+}
+
 #pragma global_optimizer reset
 void *WUDSetHidRecvCallback(void *callback)
 {
@@ -3141,6 +3219,8 @@ void install_patch_cb(int a)
     int n;
 
     if (a != 0) {
+        unsigned int i;
+
         if (patch_num == install_num) {
             BTM_DeviceReset((unsigned int)reset_again_cb);
             return;
@@ -3148,7 +3228,8 @@ void install_patch_cb(int a)
         n = patch_num - install_num;
         count = n < 0x13 ? n : 0x13;
         buf[0] = count;
-        memcpy(buf + 1, patch_install + 1 + install_num * 0xd, count * 0xd);
+        i = install_num;
+        memcpy(buf + 1, patch_install + 1 + i * 0xd, count * 0xd);
         install_num += count;
         BTM_VendorSpecificCommand(0xfc4f, count * 0xd + 1, buf, install_patch_cb);
         return;
@@ -3159,10 +3240,10 @@ void install_patch_cb(int a)
 void* WUDiGetDevInfo(void* key)
 {
     unsigned char* base = _wcb;
-    unsigned char* p;
     void* result = 0;
     int level;
     int i;
+    unsigned char* p;
     level = OSDisableInterrupts();
     p = base + 0x124;
     for (i = 0; i < 10; i++) {
@@ -3199,11 +3280,13 @@ void* WUDiGetNewDevInfo(void)
         for (i = 0; i < 10; i++) {
             if (p[0x13d] == 0) {
                 fn_8042939C(lbl_804D1074, i);
-                result = _wcb + i * 0x60 + 0xe4;
+                result = (_wcb + 0xe4) + i * 0x60;
+                p = _wcb;
                 break;
             }
             p += 0x60;
         }
+        p = _wcb;
     } else {
         result = **(void***)(_wcb + 0x18);
     }
@@ -3444,15 +3527,16 @@ void fn_8042C2F8(void)
     lbl_805574C0 = value;
     kp_dist_vv1 = kp_err_dist_min = value / 0.38386398553848267f;
     OSRestoreInterrupts(enabled);
-    i = 3;
     p = lbl_80552988 + 3 * 0x538;
-    if (WPADGetStatus() == 3) {
-        do {
+    i = 3;
+    if (WPADGetStatus() == 3)
+        while (1) {
             WPADControlMotor(i, 0);
             p[0x51d] = 1;
             p -= 0x538;
-        } while (--i >= 0);
-    }
+            if (--i < 0)
+                break;
+        }
 }
 
 #pragma fp_contract reset
