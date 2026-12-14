@@ -16,7 +16,8 @@ extern void fn_8014D114(void *, int, short);
 #pragma use_lmw_stmw on
 int fn_800549B4(void *self)
 {
-    int n, key, id, bit, bit2;
+    int n, bit, bit2;
+    unsigned char key, id;
     int buf[8];
     char *entry;
     void *obj = *(void **)((char *)self + 0x10);
