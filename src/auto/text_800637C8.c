@@ -1,6 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+static inline void put(char *p, int v)
+{
+    *(int *)p = v;
+}
+
 typedef struct {
     char _0[4];
     int (*fn)(void *, int);
@@ -32,7 +37,7 @@ void fn_800637C8(char *self)
     *(int *)(self + 0x7c) = b;
     a = fn_800731B4(self + 0xa4);
     *(int *)(self + 0x88) = a;
-    b = ((Base *)(self + 0xa4))->p20->fn(self + 0xa4, a);
+    b = ((Base *)(self + 0xa4))->p2c->fn(self + 0xa4, a);
     *(int *)(self + 0x84) = b;
     OSReport(lbl_8045E9A7 + 0x111);
     e = fn_80073194(self);
