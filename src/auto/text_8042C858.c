@@ -3379,3 +3379,11 @@ typedef struct {
 } WUEntry_8042C858;
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+extern void GXInitTlutObj(void *, void *, unsigned int, unsigned short);
+extern void GXInitTexObjCI(void *, void *, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, unsigned char, unsigned int);
+typedef struct {
+    WUEntry_8042C858 *entry;
+    void *pal;
+    void *data;
+} WUTexEntry_8042C858;
+const double lbl_8055F828 = 4503599627370496.0;
