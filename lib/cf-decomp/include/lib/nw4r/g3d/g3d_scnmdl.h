@@ -170,23 +170,7 @@ private:
     DrawResMdlReplacement mReplacement; // at 0x144
     ulong mReplacementFlag;               // at 0x184
 
-    static const nw4r::g3d::G3dObj::ResNameDataT<sizeof("ScnMdl")> TYPE_NAME;
-
-public:
-    virtual const TypeObj GetTypeObj() const {
-        return nw4r::g3d::G3dObj::TypeObj(TYPE_NAME);
-    }
-
-    static const G3dObj::TypeObj GetTypeObjStatic() {
-        return nw4r::g3d::G3dObj::TypeObj(TYPE_NAME);
-    }
-
-    virtual const char* GetTypeName() const; // at 0x18
-
-    virtual bool IsDerivedFrom(nw4r::g3d::G3dObj::TypeObj other) const {
-        return other == GetTypeObjStatic() ? true
-                                           : ScnMdlSimple::IsDerivedFrom(other);
-    }
+    NW4R_G3D_RTTI_DECL_DERIVED(ScnMdl, ScnMdlSimple);
 };
 
 } // namespace g3d
