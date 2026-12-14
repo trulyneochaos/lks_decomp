@@ -8,6 +8,10 @@ struct Base544 {
 };
 extern "C" int fn_8014D0B8(void *x);
 extern "C" int fn_8014ECF0(unsigned int x);
-extern "C" char *fn_8005FE94(int a);
-extern "C" int fn_8004F824(int p);
+struct Field544 {
+    char pad[0x5e];
+    short s5e;
+};
+extern "C" Field544 *fn_8005FE94(int a);
+extern "C" int fn_8004F824(Base544 *p);
 
