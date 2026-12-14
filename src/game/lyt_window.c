@@ -60,7 +60,6 @@ extern "C" void __dl__FPv(void *);
 #pragma use_lmw_stmw on
 extern "C" char *fn_8038EC98(char *p, int flag)
 {
-    typedef void (*Dtor)(void *, int);
     if (p) {
         *(void **)p = lbl_804B20F4;
         char *frames = *(char **)(p + 0x100);
@@ -73,7 +72,7 @@ extern "C" char *fn_8038EC98(char *p, int flag)
                 if (item) {
                     m = *(void **)(item + 4);
                     if (m) {
-                        (*(Dtor **)m)[2](m, -1);
+                        ((WindowMaterial *)m)->~WindowMaterial();
                         fn_803DF160(lbl_80557CD0, m);
                     }
                 }
@@ -83,7 +82,7 @@ extern "C" char *fn_8038EC98(char *p, int flag)
         char *mat = *(char **)(p + 0x28);
         if (mat && !*(unsigned char *)(mat + 0x59)) {
             if (mat) {
-                (*(Dtor **)mat)[2](mat, -1);
+                ((WindowMaterial *)mat)->~WindowMaterial();
                 fn_803DF160(lbl_80557CD0, mat);
             }
             *(void **)(p + 0x28) = 0;
@@ -223,29 +222,64 @@ void fn_8038F064(char *self, unsigned idx, char val) {
 
 extern void fn_8039113C();
 extern long long fn_80389654(void *);
-void fn_8038F0DC(unsigned char *self) {
-    struct WindowRect { float left, right, top, bottom; } rect, tmp;
+#pragma cplusplus on
+extern "C" void fn_8038F0DC(unsigned char *self) {
+    struct WindowRect { unsigned left, right, top, bottom; } rect, tmp;
+    struct Window {
+        virtual void slot2();
+        virtual void slot3();
+        virtual void slot4();
+        virtual void slot5();
+        virtual void slot6();
+        virtual void slot7();
+        virtual void slot8();
+        virtual void slot9();
+        virtual void slot10();
+        virtual void slot11();
+        virtual void slot12();
+        virtual void slot13();
+        virtual void slot14();
+        virtual void slot15();
+        virtual void slot16();
+        virtual void slot17();
+        virtual void slot18();
+        virtual void slot19();
+        virtual void slot20();
+        virtual void slot21();
+        virtual void slot22();
+        virtual void slot23();
+        virtual void slot24();
+        virtual void slot25();
+        virtual void slot26();
+        virtual void slot27();
+        virtual void slot28();
+        virtual void slot29();
+        virtual void slot30();
+        virtual void slot31(long long *, WindowRect *, int);
+        virtual void slot32(long long *, int *, WindowRect *, int);
+        virtual void slot33(long long *, int *, WindowRect *, int);
+        virtual void slot34(long long *, int *, WindowRect *, int);
+    };
     long long pos;
     volatile long long value;
-    (*(void (***)(void *))self)[28](self);
+    ((Window *)self)->slot28();
     ((void (*)(void *, int, int, int *))fn_8039113C)(&tmp, (int)self, self[0x104], *(int **)(self + 0x100));
     rect = tmp;
     value = pos = fn_80389654(self);
-    (*(void (***)(void *, long long *, struct WindowRect *, int))self)[31](self, &pos, &rect, self[0xb9]);
+    ((Window *)self)->slot31(&pos, &rect, self[0xb9]);
     switch (self[0x104]) {
     case 1:
-        (*(void (***)(void *, long long *, int *, struct WindowRect *, int))self)[32](self, &pos, *(int **)(self + 0x100), &rect, self[0xb9]);
+        ((Window *)self)->slot32(&pos, *(int **)(self + 0x100), &rect, self[0xb9]);
         break;
     case 4:
-        (*(void (***)(void *, long long *, int *, struct WindowRect *, int))self)[33](self, &pos, *(int **)(self + 0x100), &rect, self[0xb9]);
+        ((Window *)self)->slot33(&pos, *(int **)(self + 0x100), &rect, self[0xb9]);
         break;
     case 8:
-        (*(void (***)(void *, long long *, int *, struct WindowRect *, int))self)[34](self, &pos, *(int **)(self + 0x100), &rect, self[0xb9]);
+        ((Window *)self)->slot34(&pos, *(int **)(self + 0x100), &rect, self[0xb9]);
         break;
     }
 }
-
-#pragma pop
+#pragma cplusplus off
 
 // --- auto/text_8038F0DC.c
 #pragma push
