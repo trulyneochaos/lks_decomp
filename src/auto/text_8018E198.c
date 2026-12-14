@@ -10,12 +10,11 @@ typedef struct {
     int ival;
     int itype;
     int iptr;
-    int types[2];
-    int ivals[2];
-    int ftype;
-    float fval;
+    int pad0[2];
     int utype;
     float uval;
+    int ftype;
+    float fval;
 } Arg;
 
 typedef struct Entry {
