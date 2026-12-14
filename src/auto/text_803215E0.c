@@ -33,4 +33,3 @@ void *fn_803215E0(void *self, int a, int b, int c, int d, int e, int f, int g, i
     }
     return self;
 }
-typedef struct { int unk[7]; } Unk28;
