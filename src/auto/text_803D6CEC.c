@@ -691,6 +691,11 @@ int AlarmHandler(void *p)
 #pragma optimize_for_size reset
 #pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
+typedef struct { unsigned short v[3]; } SIXYEntry;
+typedef struct { unsigned short h; unsigned char sample; unsigned char pad; } SIXYCfg;
+extern SIXYEntry XYNTSC_804C87E0[];
+extern unsigned int SISetXY(unsigned int x, unsigned int y);
+extern int VIGetTvFormat(void);
 void SISetSamplingRate(void* p);
 void SIRefreshSamplingRate(void) {
     SISetSamplingRate((void*)SamplingRate_805582A8);
