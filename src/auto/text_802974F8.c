@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned char u8;
 typedef unsigned int u32;
+#define NULL 0
 #define NW4R_DEBUG
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #define NW4R_ASSERTMSG_AT(line, exp, ...) ((void)((exp) || (Panic__Q24nw4r2dbFPCciPCce(__FILE__, line, __VA_ARGS__), 0)))
