@@ -3,6 +3,7 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma optimization_level 4
 
 extern int fn_800D62BC(void);
 extern int fn_800D61C0(short);
