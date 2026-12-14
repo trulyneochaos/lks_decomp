@@ -15,7 +15,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_80280528(void *, void *, int);
 extern int fn_802805DC(void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
+extern void *__dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 extern void fn_802977FC(void *, int);
 extern void __dl__FPv(void *);
 extern char lbl_8047E4CC[];
@@ -24,15 +24,13 @@ extern char lbl_804AA670[];
 void *dtor_80293BEC;
 void fn_80293C44(Obj *self, int deleteFlag)
 {
-    void *v;
     if (self == 0) {
         return;
     }
     *(void **)self = lbl_804AA670;
     *(void **)((char *)self + 0xd8) = lbl_804AA670 + 0x24;
     (*(void (**)(Obj *))(lbl_804AA670 + 0x10))(self);
-    v = (char *)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354;
-    OSLockMutex(v);
+    OSLockMutex((char *)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (self->unk_0x11c == 0) {
         OSUnlockMutex((char *)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     } else {
@@ -54,4 +52,5 @@ void fn_80293C44(Obj *self, int deleteFlag)
     if (deleteFlag > 0) {
         __dl__FPv(self);
     }
+    return;
 }
