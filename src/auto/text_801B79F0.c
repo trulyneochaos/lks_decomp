@@ -5,6 +5,11 @@ typedef struct {
     float v[3];
 } Arg801B79F0;
 
+typedef struct {
+    char pad[0x4];
+    char *info;
+} Info801B79F0;
+
 extern short lbl_8055AA38;
 extern unsigned long fn_8015371C(void);
 extern void *fn_80153EB4(void ***handle, int index);
