@@ -10,3 +10,4 @@ extern int fn_800B4220(int);
 extern int fn_800B06E8();
 extern void fn_800EC560(u8 *, int);
 extern int fn_80121E70(Vec *, Vec *, float, float, int);
+extern void *lbl_8055A2A4_DUMMY;
