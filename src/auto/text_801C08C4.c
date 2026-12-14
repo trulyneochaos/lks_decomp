@@ -43,6 +43,14 @@ public:
     virtual void slot08();
     virtual void slot0C();
 };
+struct C8C4Obj {
+    unsigned char type;
+    unsigned char pad[0x1f];
+};
+struct C8C4Call : C8C4Obj {
+    virtual void reserved() = 0;
+    virtual int vcall(int) = 0;
+};
 #pragma cplusplus reset
 
 
