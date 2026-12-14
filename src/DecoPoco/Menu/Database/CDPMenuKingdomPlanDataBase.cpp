@@ -4,6 +4,7 @@
 class CDPMenuKingdomPlanDataBase
 {
 public:
+	CDPMenuKingdomPlanDataBase();
 	int GetAreaNameFile();
 	char* GetListName(int index);
 	char* GetListText(int index);
@@ -62,12 +63,11 @@ int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 		pack.~CPackInfo();
 		return 0;
 	}
-	void* h = &header;
-	SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo((int)&header, (int)&pack);
-	while (true) {
-		char* name = fn_802A0000(h, 0);
-		int len = (int)fn_802A0000(h, 1);
-		int fileSize = (int)fn_802A0000(h, 2);
+	CPackInfo::SetPackHeader(&header, &pack);
+	while (header.areUnique(next)) {
+		char* name = header.GetFileName();
+		int len = header.GetFileNameLength();
+		int fileSize = header.GetFileSize();
 		if (strstr(name, lbl_80485864 + 0x85)) {
 			mListName = (char*)len;
 		} else if (strstr(name, lbl_80485864 + 0x8e)) {
@@ -84,37 +84,34 @@ int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 		} else if (strstr(name, lbl_80485864 + 0xb7)) {
 			mElemImage = (char*)len;
 		}
-		AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(h);
-		SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo((int)&header, (int)&pack);
-		if (!areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(h, next)) {
-			break;
-		}
+		header.AdvanceHeader();
+		CPackInfo::SetPackHeader(&next, &pack);
 	}
-	__dt__Q29CPackInfo16PackHeaderAccessFv(&next, -1);
-	__dt__Q29CPackInfo16PackHeaderAccessFv(&header, -1);
+	next.~PackHeaderAccess();
+	header.~PackHeaderAccess();
 	pack.~CPackInfo();
 	return 1;
 }
-
 int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
 	return fn_8029F028(mListName);
 }
-#pragma optimize_for_size on
+#pragma force_active on
 char* CDPMenuKingdomPlanDataBase::GetListName(int index)
 {
-	return fn_8029EFA4(index, *(char**)((char*)this + 4));
+	char* result = fn_8029EFA4(index, mListName);
+	return result;
 }
-#pragma optimize_for_size on
+#pragma force_active reset
 char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 {
 	return fn_8029EFA4(index, mListText);
 }
-char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
+#pragma dont_inline on
+extern "C" char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 {
 	return fn_8029EFA4(index, mListImage);
 }
-
 int CDPMenuKingdomPlanDataBase::GetElemVal()
 {
 	return (int)fn_8029EFF0(mValCount, mVal, 0x40);
