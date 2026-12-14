@@ -16,6 +16,7 @@ static inline f32x2 ps_merge10(f32x2 a, f32x2 b)
 {
     return __builtin_shufflevector(a, b, 2, 3);
 }
+static inline float ps_s0(f32x2 a) { return ((float *)&a)[0]; }
 static inline f32x2 ps_mul(f32x2 a, f32x2 b) { return a * b; }
 static inline f32x2 ps_nmsub(f32x2 a, f32x2 b, f32x2 c) { return c - a * b; }
 static inline f32x2 ps_merge00(f32x2 a, f32x2 b)
