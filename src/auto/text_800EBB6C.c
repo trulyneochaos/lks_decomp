@@ -28,7 +28,6 @@ typedef struct Obj {
 struct ObjVt {
     int (*vt[0x100])(void *);
 };
-#define ObjVt ObjVt_of_obj
 
 extern void fn_800E7670();
 extern int fn_801227F8();
