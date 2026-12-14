@@ -4,7 +4,7 @@
 typedef unsigned int u32;
 extern char lbl_804D6FBC[];
 extern char lbl_80460EC7[];
-extern u32 fn_8006EFB4(void *, int);
+extern u32 fn_8006EFB4();
 extern int fn_8008B560(int, int, int);
 extern int OSReport(const char *, ...);
 #pragma use_lmw_stmw on
