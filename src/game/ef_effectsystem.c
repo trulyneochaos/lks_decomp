@@ -39,7 +39,8 @@
 // --- auto/text_8036E374.c
 #pragma push
 extern char lbl_80490E88[];
-extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, int);
+// The Panic prototype must have no prototype (varargs): that makes the compiler clear cr1eq for the log level.
+extern void Panic__Q24nw4r2dbFPCciPCce();
 extern unsigned short fn_8037D650(void *, void *, unsigned short);
 extern int fn_8036CB80(int);
 void *__ct__Q34nw4r2ef12ActivityListFv(void *self)
@@ -79,16 +80,17 @@ extern int fn_8036CD64(int);
 extern void Panic__Q24nw4r2dbFPCciPCce();
 int fn_8036E438(void *self, int index)
 {
-    void *entries[0x200];
+    void *entries[0x100];
     int total = 0;
     unsigned short count;
     unsigned short i;
+    char *entry;
 
     if (*(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8) >= 0x100) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0xdd, lbl_80490E88 + 0x170);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0xdd, (int)(lbl_80490E88 + 0x170));
     }
-    count = fn_8037D650(*(char **)((char *)self + 0x9018) + index * 0x1c,
-                        entries, *(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8));
+    entry = *(char **)((char *)self + 0x9018) + index * 0x1c;
+    count = fn_8037D650(entry, entries, *(unsigned short *)(entry + 8));
     for (i = 0; i < count; i++) {
         total += fn_8036CD64((int)entries[i]);
     }
@@ -102,27 +104,22 @@ int fn_8036E438(void *self, int index)
 void fn_8036E4FC(void *self, int idx, void *arg)
 {
     extern char lbl_80490E88[];
-    extern unsigned int lbl_80490FF8;
-    int list[256];
+    int list[0x100];
     unsigned short n;
     unsigned short i;
-    char *base;
-    int *obj;
-    void **vt;
-    char *base2;
 
-    base = *(char **)((char *)self + 0x9000 + 0x118) + idx * 0x1c;
-    if (*(unsigned short *)(base + 8) >= 0x100) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x109, lbl_80490FF8);
+    if (*(unsigned short *)(*(char **)((char *)self + 0x9018) + idx * 0x1c + 8) >= 0x100) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x109, (int)(lbl_80490E88 + 0x170));
     }
-    base2 = *(char **)((char *)self + 0x9000 + 0x118) + idx * 0x1c;
-    n = fn_8037D650(base2, list, *(unsigned short *)(base2 + 8));
+    n = fn_8037D650(*(char **)((char *)self + 0x9018) + idx * 0x1c,
+                    list, *(unsigned short *)(*(char **)((char *)self + 0x9018) + idx * 0x1c + 8));
     for (i = 0; i < n; i++) {
-        obj = (int *)list[i];
-        vt = (void **)obj[7];
+        int *obj = (int *)list[i];
         (*(void (**)(int *, void *))(obj[7] + 0x18))(obj, arg);
     }
-    vt = *(void ***)self;
-    (*(void (**)(void))((char *)*vt + 0xc))();
+    {
+        char *o = *(char **)self;
+        (*(void (**)(char *))(*(char **)o + 0xc))(o);
+    }
 }
 #pragma pop
