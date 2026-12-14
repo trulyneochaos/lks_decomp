@@ -21,11 +21,11 @@ typedef struct {
 } S801B84A8;
 
 #pragma optimize_for_size on
-void fn_801B84A8(Vec3 *self, Vec3 *a, Vec3 *b, float t)
+void fn_801B84A8(S801B84A8 *self, S801B84A8 *a, S801B84A8 *b, float t)
 {
-    float f = b->unk4;
-    self->unk4 = f;
-    if (f != 0.0f) {
+    unsigned char flag = b->flag;
+    self->flag = flag;
+    if (flag != 0) {
         fn_801B7D4C();
         self->x = t * (a->x - b->x) + b->x;
         self->y = t * (a->y - b->y) + b->y;
