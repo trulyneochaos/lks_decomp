@@ -3381,8 +3381,8 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
     extern char lbl_805541D0[];
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
-        void *obj;
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        void *obj;
         void *type;
         int found;
         obj = entry[0];
@@ -3398,8 +3398,8 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
 checked:
         obj = found ? obj : 0;
         if (obj != 0) {
-            obj = entry[1];
-            (*(void (***)(void *, int))obj)[0x14](obj, arg);
+            void *component = entry[1];
+            (*(void (***)(void *, int))component)[0x14](component, arg);
         }
     }
 }
@@ -3786,6 +3786,34 @@ void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void)
     WPADControlSpeaker(context, 1, (void (*)(void))fn_8043387C);
 }
 
+void fn_8043387C(int chan, int result)
+{
+    extern void OSSetAlarmUserData(void *, int);
+    extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
+    char *self = spInstance__Q210homebutton9RemoteSpk;
+    char *alarm;
+    if (!self)
+        return;
+    switch (result) {
+    case 0:
+        self[chan * 0x68 + 0x5c] = 1;
+        WPADControlSpeaker((void *)chan, 4, fn_8043398C);
+        break;
+    case -1:
+        break;
+    case -3:
+        self[chan * 0x68 + 0x62] = 0;
+        break;
+    case -2:
+        alarm = self + chan * 0x68;
+        OSSetAlarmUserData(alarm, chan);
+        OSCancelAlarm(alarm);
+        OSSetAlarm(alarm, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 50,
+                   (void (*)(void *, void *))DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext);
+        break;
+    }
+}
+
 extern void fn_8043398C(void);
 void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void)
 {
@@ -4016,7 +4044,8 @@ extern void OSSetAlarmUserData(void *, int);
 extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
 extern void WPADStartFastSimpleSync(void);
 extern void WPADStopSimpleSync(void);
-#pragma frame_pointer off
+#pragma push
+#pragma optimization_level 4
 void fn_804382E0(void *alarm, void *context)
 {
     unsigned char *state = (unsigned char *)lbl_805541B0[0];
@@ -4040,6 +4069,7 @@ void fn_804382E0(void *alarm, void *context)
         OSSetAlarm(state + 0x5e8, (unsigned long)((*(unsigned long *)0x800000F8 >> 2) / 1000 * 100), fn_804382E0);
     }
 }
+#pragma pop
 void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
 int fn_804383AC(int a)
@@ -4119,6 +4149,12 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
     p[0x462] = b;
     p[0x463] = c;
 }
+
+typedef struct {
+    float frame;
+    unsigned short value;
+    unsigned short pad;
+} StepKey;
 
 void fn_8043CAD4(unsigned char* p)
 {
