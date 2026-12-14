@@ -2306,6 +2306,33 @@ void btm_sec_abort_access_req(unsigned int id)
     }
 }
 
+extern char lbl_804CAEE8[];
+extern unsigned char lbl_8055F740;
+extern unsigned char lbl_8055F741;
+extern unsigned char lbl_8055F742;
+extern unsigned char lbl_8055F743;
+extern unsigned char lbl_8055F744;
+extern unsigned char lbl_8055F745;
+void btm_sec_mkey_comp_event(unsigned short handle, unsigned char status, unsigned char flag)
+{
+    unsigned char *dev = btm_find_dev_by_handle(handle);
+    unsigned char addr[6];
+    void (*cb)(unsigned char *, unsigned char, unsigned char);
+    addr[0] = lbl_8055F740;
+    addr[1] = lbl_8055F741;
+    addr[2] = lbl_8055F742;
+    addr[3] = lbl_8055F743;
+    addr[4] = lbl_8055F744;
+    addr[5] = lbl_8055F745;
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, char *, int, int))LogMsg_2)(0xd0003, lbl_804CAEE8, status, (dev ? dev[0x7f] : 0));
+    cb = *(void (**)(unsigned char *, unsigned char, unsigned char))(btm_cb + 0x27b0);
+    if (cb) {
+        if (!dev) cb(addr, status, flag);
+        else cb(dev + 0x1c, status, flag);
+    }
+}
+
 int btm_sec_is_bonding(unsigned int id)
 {
     unsigned char* p = btm_find_dev_by_handle(id);
@@ -2364,25 +2391,33 @@ unsigned char btm_sec_collision_timeout(void)
 {
     unsigned char *g = btm_cb;
     unsigned char r;
+    unsigned char *p;
+    int st;
     if (g[0x27c0] >= 4) {
         ((void (*)(int, void *))LogMsg_0)(0xd0003, lbl_804CB29C);
     }
     *(int *)(btm_cb + 0x196c) = 0;
     r = btm_sec_execute_procedure(*(unsigned char **)(btm_cb + 0x1938));
+    st = 0;
     if (r != 1) {
-        if (*(void **)(*(unsigned char **)(btm_cb + 0x1938) + 4) != 0) {
-            unsigned char *p = *(unsigned char **)(btm_cb + 0x1938);
+        p = *(unsigned char **)(btm_cb + 0x1938);
+        if (*(void **)(p + 4) != 0) {
             if (p[0x80] != 0) {
                 unsigned char *q = *(unsigned char **)p;
                 if (q != 0 && *(unsigned int *)q == 3)
                     *(int *)(q + 4) = 0;
             }
-            {
-                unsigned char *o = *(unsigned char **)(btm_cb + 0x1938);
-                ((void (*)(unsigned char *, unsigned char *, int))*(void **)(o + 4))(o + 0x1c, *(unsigned char **)(o + 8), r);
-            }
+            goto do_call;
         }
     }
+    goto done;
+do_call:
+    {
+        unsigned char *o = *(unsigned char **)(btm_cb + 0x1938);
+        ((void (*)(unsigned char *, unsigned char *, int))*(void **)(o + 4))(o + 0x1c, *(unsigned char **)(o + 8), r);
+    }
+done:
+    *(int *)(*(unsigned char **)(btm_cb + 0x1938) + 4) = st;
     return 0;
 }
 
@@ -2398,6 +2433,7 @@ void btu_hcif_connection_comp_evt(unsigned char *p)
     unsigned char out[14];
     int id;
     unsigned char kind;
+    unsigned char link_type;
 
     kind = p[0];
     id = (p[1] + (p[2] << 8)) & 0xfff;
@@ -2407,6 +2443,7 @@ void btu_hcif_connection_comp_evt(unsigned char *p)
     buf[2] = p[6];
     buf[1] = p[7];
     buf[0] = p[8];
+    link_type = p[10];
     if (p[9] == 1) {
         btm_sec_connected(buf, id, kind);
         l2c_link_hci_conn_comp(kind, id, buf);
@@ -2453,20 +2490,54 @@ void btu_hcif_connection_request_evt(unsigned char* p)
     }
 }
 
+void btu_hcif_esco_connection_comp_evt(unsigned char *p)
+{
+    unsigned char buf[6];
+    unsigned char out[12];
+    unsigned char kind;
+    int id;
+
+    kind = p[0];
+    id = (p[1] + (p[2] << 8)) & 0xfff;
+    out[5] = p[3];
+    out[4] = p[4];
+    out[3] = p[5];
+    out[2] = p[6];
+    out[1] = p[7];
+    buf[0] = p[8];
+    out[10] = p[9];
+    out[11] = p[10];
+    out[9] = p[11];
+    *(unsigned short *)&out[0] = (p[0xd] << 8) + p[0xc];
+    *(unsigned short *)&out[2] = (p[0xf] << 8) + p[0xe];
+    out[8] = p[0x10];
+    memcpy(buf, p, 6);
+    btm_sco_connected(kind, buf, id, out);
+}
+
 void btu_hcif_link_key_notification_evt(unsigned char *p)
 {
     unsigned char a[6];
-    unsigned char b[3];
-    b[2] = p[0];
-    b[1] = p[1];
-    b[0] = p[2];
-    a[5] = p[3];
-    a[4] = p[4];
-    a[3] = p[5];
-    a[2] = p[6];
-    a[1] = p[7];
-    a[0] = p[8];
-    btm_sec_link_key_notification(a, b, *(p + 9));
+    unsigned char b[0x10];
+    unsigned char *q = p;
+
+    b[9] = *q++;
+    b[8] = *q++;
+    b[7] = *q++;
+    b[6] = *q++;
+    b[5] = *q++;
+    b[4] = *q++;
+    b[3] = *q++;
+    b[2] = *q++;
+    b[1] = *q++;
+    b[0] = *q++;
+    a[5] = *q++;
+    a[4] = *q++;
+    a[3] = *q++;
+    a[2] = *q++;
+    a[1] = *q++;
+    a[0] = *q++;
+    btm_sec_link_key_notification(b, a, *q);
 }
 
 #pragma global_optimizer reset
