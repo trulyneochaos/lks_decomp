@@ -10,25 +10,23 @@ struct V {
     VVtbl *vtbl;
     unsigned char state;
 };
-struct A : V {
-    ~A();
-    A(V*);
-};
-struct B : V {
-    ~B();
-    B(V*);
-    float unk8;
-    float unkc;
-};
-extern "C" void *fn_800733DC(int, V *);
 extern float lbl_8055B1C8;
 extern float lbl_8055B1CC;
 extern float lbl_8055B1D0;
+struct A : V {
+    ~A();
+    A(V*) { }
+};
+struct B : V {
+    ~B();
+    float unk8;
+    float unkc;
+    B(V*) { unk8 = lbl_8055B1C8; unkc = lbl_8055B1CC; }
+};
+extern "C" void *fn_800733DC(int, V *);
 extern "C" char lbl_804A4610[];
 extern "C" char lbl_804A45E0[];
 extern "C" char lbl_804A45B0[];
-
-A::A(V *p) { }
 
 extern "C" V *fn_8018AD04(V *parent, int type)
 {
