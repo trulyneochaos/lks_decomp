@@ -3,6 +3,7 @@
 
 // --- auto/text_80280390.c
 #pragma push
+extern char lbl_8047B4A8[];
 
 #pragma pop
 
@@ -37,14 +38,12 @@ void fn_80280528(unsigned int *head, unsigned int start, unsigned int size)
     level = OSDisableInterrupts();
     end = (unsigned int *)(start + size);
     prev = head;
-    cur = (unsigned int *)*head;
-    while (cur != 0) {
+    while ((cur = (unsigned int *)*prev) != 0) {
         if (start <= (unsigned int)cur && (unsigned int)cur < (unsigned int)end) {
             *prev = *cur;
         } else {
             prev = cur;
         }
-        cur = (unsigned int *)*cur;
     }
     OSRestoreInterrupts(level);
 }
