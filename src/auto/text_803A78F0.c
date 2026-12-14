@@ -1365,11 +1365,45 @@ int DVDReadAsyncPrio(int self, int a, int b, int c, int d, int e)
     return 1;
 }
 
+void cbForReadAsync(void)
+{
+    void (* func)(void) = (void (*)(void))*(unsigned int *)0x0;
+
+    if (func == 0) {
+        return;
+    }
+    func();
+}
+
 extern unsigned char __DVDThreadQueue[8];
 extern unsigned char __DVDThreadQueue[8];
 void cbForReadSync(void)
 {
     OSWakeupThread(__DVDThreadQueue);
+}
+
+void StampCommand(unsigned int command, unsigned int offset, unsigned int length)
+{
+    extern unsigned int CommandInfoCounter;
+    extern unsigned char __ErrorInfo[0x80];
+    int level;
+    unsigned char *p;
+    unsigned int i;
+
+    level = OSDisableInterrupts();
+    if (CommandInfoCounter >= 5) {
+        CommandInfoCounter = 0;
+    }
+    p = __ErrorInfo;
+    i = CommandInfoCounter;
+    *(unsigned int *)(p + i * 0x14 + 0x1c) = command;
+    i = CommandInfoCounter;
+    *(unsigned int *)(p + i * 0x14 + 0x20) = offset;
+    i = CommandInfoCounter;
+    *(unsigned int *)(p + i * 0x14 + 0x24) = length;
+    *(unsigned int *)(p + i * 0x14 + 0x2c) = OSGetTick();
+    CommandInfoCounter = CommandInfoCounter + 1;
+    OSRestoreInterrupts(level);
 }
 
 void defaultOptionalCommandChecker(void)
@@ -1486,6 +1520,9 @@ void cbForStoreErrorCode3(void)
 }
 
 extern void __DVDStoreErrorCode(unsigned int, void (*)(void));
+extern void *Callback_80557F20;
+int DVDLowPrepareStatusRegister(void (*)(void));
+void cbForPrepareStatusRegister(void);
 extern unsigned long DVDLowGetImmBufferReg(void);
 void cbForUnrecoveredErrorRetry(unsigned int intType)
 {
@@ -2178,6 +2215,26 @@ void cbForNandSeek1(unsigned int addr)
         }
     }
 }
+
+extern int NANDPrivateOpenAsync(const char*, void*, int, void*, void*);
+void cbForNandWrite0(void);
+void cbForNandOpen(void);
+extern char lbl_804C0570[];
+extern int NandInfoInt[];
+extern int ExistFlag;
+void cbForNandCreate(int result)
+{
+    if (result != 0) {
+        if (result == -6) {
+            ExistFlag = 1;
+            if (NANDPrivateOpenAsync(lbl_804C0570, NandInfo, 3, cbForNandOpen, NandCb) != 0
+                && Callback != 0) {
+                Callback(2, 0);
+            }
+        }
+    }
+}
+
 #pragma global_optimizer reset
 int strncmp(char *, char *, int);
 int DVDCompareDiskID(char *a, char *b);
