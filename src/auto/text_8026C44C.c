@@ -17,14 +17,14 @@ int fn_800AEE70(void);
 void fn_800B9E6C(unsigned short, unsigned char);
 int fn_8026C44C(int *self)
 {
-    char out[0x58];
+    char out[0x48];
     const char *list[4];
     unsigned short tag;
     int ok;
     int k;
     int n;
 
-    n = (int)fn_80122A28((char *)self, 0, 2);
+    n = (int)fn_80122A28((char *)self, 2, 2);
     if (n != 0) {
         n -= 0xc;
     }
