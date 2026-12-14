@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_800EF08C(char *p, int id);
+typedef struct { char b[0x10]; } Elem;
 int fn_800F1B28(char *p, int id)
 {
     int i;
