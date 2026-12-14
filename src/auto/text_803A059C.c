@@ -1321,6 +1321,29 @@ int __OSSyncSram(void)
     return Scb_804F10A0.sync;
 }
 
+extern void DCInvalidateRange(void *, unsigned);
+extern int EXIDma(int, void *, int, int, void *);
+int __OSReadROM(void *dst, int len, unsigned offset)
+{
+    unsigned cmd;
+    int err;
+
+    DCInvalidateRange(dst, len);
+    if (!EXILock(0, 1, 0)) return 0;
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
+        return 0;
+    }
+    cmd = offset << 6;
+    err = !EXIImm(0, &cmd, 4, 1, 0);
+    err |= !EXISync(0);
+    err |= !EXIDma(0, dst, len, 0, 0);
+    err |= !EXISync(0);
+    err |= !EXIDeselect(0);
+    EXIUnlock(0);
+    return !err;
+}
+
 unsigned short OSGetWirelessID(int chan)
 {
     unsigned short id;
