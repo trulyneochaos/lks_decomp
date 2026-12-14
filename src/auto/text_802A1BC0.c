@@ -24,36 +24,32 @@ extern "C" void dtor_8004B6C8(void *, short);
 extern "C" char lbl_804D846C[];
 #pragma cplusplus reset
 
+#pragma use_lmw_stmw on
 extern "C" void *fn_802A1BC0(int a, void *b, float f)
 {
-    B8 tmp;
+    char tmp[0x1c0];
+    char *obj;
+    void *desc;
+    void *p;
     int v;
 
-    fn_802A1A3C(&tmp);
+    fn_802A1A3C(tmp + 0x20);
     v = (int)fn_80072160(lbl_804D846C, f);
-    {
-        void *r = fn_80059AB4();
-        void *unk = (char *)r + 0x164c;
-        void *obj;
-
-        if (((unsigned char *)r)[0x1680] != 0) {
-            obj = (char *)unk + 0x10;
-            obj = fn_800733DC(0x2c, obj);
-            if (obj != 0) {
-                fn_802A1A3C(&tmp);
-            }
-            fn_8007347C(obj, (char *)unk + 0x10);
-            fn_803C7660(0, 0, 0);
-        } else {
-            obj = 0;
+    obj = (char *)fn_80059AB4() + 0x164c;
+    p = 0;
+    if (*(unsigned char *)(obj + 0x34) != 0) {
+        desc = obj + 0x10;
+        p = fn_800733DC(0x2c, desc);
+        if (p != 0) {
+            fn_802A1A3C(tmp + 0x20);
         }
-        if (obj != 0) {
-            memcpy(obj, &tmp, 0x2c);
-            v = (int)fn_8008FBA8(unk, obj);
-        } else {
-            v = 0;
-        }
+        fn_8007347C(p, desc);
+        fn_803C7660(0, 0, 0);
     }
-    dtor_8004B6C8(&tmp, 0);
+    if (p != 0) {
+        memcpy(p, tmp + 0x20, 0x2c);
+        v = (int)fn_8008FBA8(obj, p);
+    }
+    dtor_8004B6C8(tmp + 0x20, 0);
     return (void *)v;
 }
