@@ -1,6 +1,27 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct ThpFrame {
+    unsigned char* src;
+    unsigned char* dst;
+    unsigned char* next;
+    int marker;
+    int size;
+} ThpFrame;
+
+typedef struct ThpDecodeState {
+    unsigned char pad0[0x50];
+    int x50;
+    unsigned char pad54[0x18];
+    int count;
+    unsigned char pad70[0x30];
+    int consumer;
+    unsigned char padA4[0x8];
+    int status;
+    unsigned char padB0[0x28];
+    int producer;
+} ThpDecodeState;
+
 extern unsigned char lbl_804DB440[];
 extern unsigned char lbl_804DCDD0[];
 extern unsigned int lbl_8055775C;
@@ -13,22 +34,19 @@ extern int fn_800F9674(int);
 int fn_800FADD0(int* arg)
 {
     int msg;
-    int result;
-    int count;
+    unsigned int result;
+    unsigned int count;
     int ret;
     int i;
     unsigned char* p;
     int* entry;
-    unsigned char* base;
     int before;
     int after;
+    int n;
 
     result = 0;
-    base = lbl_804DB440;
-    {
-        int n = *(int*)(base + 0x6c);
-        p = (unsigned char*)arg[0] + n * 4 + 8;
-    }
+    n = *(int*)(lbl_804DB440 + 0x6c);
+    p = (unsigned char*)arg[0] + n * 4 + 8;
     OSReceiveMessage(lbl_804DCDD0 + 0x1318, &msg, 1);
     entry = (int*)msg;
     ret = 0;
@@ -51,7 +69,7 @@ int fn_800FADD0(int* arg)
         before = *(int*)(lbl_804DB440 + 0xf0);
         after = *(int*)(lbl_804DB440 + 0xd8) + 1;
         *(int*)(lbl_804DB440 + 0xd8) = after;
-        result = before < after;
+        result = (unsigned int)after > (unsigned int)before;
         p += entry[0];
         entry += 1;
         count++;
