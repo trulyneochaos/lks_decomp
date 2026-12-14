@@ -2967,6 +2967,7 @@ typedef struct {
     unsigned char trace;
     unsigned char pad4[3];
 } AH_RFC_CB;
+#define AH_MCB_SIZE 0x78
 extern void gki_init_q_(void *);
 extern void btu_stop_timer_(void *);
 extern void btu_start_timer_(void *, short, int);
