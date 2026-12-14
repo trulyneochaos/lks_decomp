@@ -4,8 +4,8 @@
 typedef struct {
     unsigned int a;
     unsigned int b;
-    unsigned char d;
     unsigned int c;
+    unsigned char d;
     unsigned char e;
     unsigned char f;
     unsigned char g;
@@ -40,10 +40,12 @@ int fn_8028AC50(int self, int a2, Out8028AC50 *out)
     unsigned int *res;
     unsigned short v;
 
-    if (!chk1(self, a2, fmt)) {
+    if (fn_8028A814() != 1) {
         return 0;
     }
-    v = *(unsigned short *)(self + 6);
+    if (fn_8028BE20(self, a2, fmt) == 0) {
+        return 0;
+    }
     if (fmt[1] != 1) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_805564D8, 0x89, lbl_804A9B88);
     }
@@ -51,6 +53,7 @@ int fn_8028AC50(int self, int a2, Out8028AC50 *out)
     if (!res) {
         return 0;
     }
+    v = *(unsigned short *)(self + 6);
     out->a = res[0];
     out->b = res[1];
     out->d = *((unsigned char *)res + 8);
