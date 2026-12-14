@@ -1553,10 +1553,10 @@ void cbForUnrecoveredErrorRetry(unsigned int intType)
     int level;
 
     level = OSDisableInterrupts();
-    if (CommandInfoCounter == 0) {
+    if ((*(volatile int *)&CommandInfoCounter) == 0) {
         *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        *(unsigned int*)((char*)__ErrorInfo + CommandInfoCounter * 0x14 + 0x14) = intType;
+        *(unsigned int*)((char*)__ErrorInfo + (*(volatile int *)&CommandInfoCounter) * 0x14 + 0x14) = intType;
     }
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
