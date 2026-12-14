@@ -28,22 +28,22 @@ int f_802E9090(char *self)
     Vec3 vec2;
 
     entry = fn_80166CB8(*(void **)(self + 0x78), lbl_8055B330);
-    if (entry != 0) {
-        fn_80164BD8(entry, 1, (void *)lbl_80556940);
-        switch (*(int *)(self + 0x7c)) {
-        case 0:
-            fn_80164BD8(entry, 1, lbl_80487007 + 0x29);
-            break;
-        case 1:
-            fn_80164BD8(entry, 1, lbl_80487007 + 0x34);
-            break;
-        case 2:
-            fn_80164BD8(entry, 1, lbl_80487007 + 0x3f);
-            break;
-        case 3:
-            fn_80164BD8(entry, 1, lbl_80487007 + 0x4a);
-            break;
-        }
+    if (entry == 0)
+        return 0;
+    fn_80164BD8(entry, 1, (void *)lbl_80556940);
+    switch (*(int *)(self + 0x7c)) {
+    case 0:
+        fn_80164BD8(entry, 1, lbl_80487007 + 0x29);
+        break;
+    case 1:
+        fn_80164BD8(entry, 1, lbl_80487007 + 0x34);
+        break;
+    case 2:
+        fn_80164BD8(entry, 1, lbl_80487007 + 0x3f);
+        break;
+    case 3:
+        fn_80164BD8(entry, 1, lbl_80487007 + 0x4a);
+        break;
     }
     fn_80169180();
     fn_80190C38();
