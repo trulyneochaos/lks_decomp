@@ -27,16 +27,16 @@ extern void fn_802B97FC(void *, int, int, int, int);
 extern void fn_802B9810(void *, int, int, void *);
 void fn_802BA630(Unk802BA630 *self, Vec4f *color)
 {
+    Vec4f c1, c2;
     char m1[0xc0];
     char m2[0xc0];
-    Vec4f c1, c2;
     float a, b;
     fn_802E87A0();
     fn_8018A8E4();
     fn_801AD38C(m1);
-    a = self->tbl[(++self->idx) & 31];
     b = self->tbl[(++self->idx) & 31];
-    fn_801AD52C(m1, b, a, 0.0f);
+    a = self->tbl[(++self->idx) & 31];
+    fn_801AD52C(m1, a, b, 0.0f);
     fn_801AD530(m1, 1.0f, 1.0f, 0.0f);
     fn_801AD418(m1, 30);
     fn_802B97FC(self->x24, 255, 255, 255, 65);
