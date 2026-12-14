@@ -1,2 +1,25 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+
+#pragma use_lmw_stmw on
+
+typedef struct CmdList
+{
+    int unk_0;
+    char *name;
+    void *func;
+    int unk_8;
+} CmdList;
+
+typedef struct Package
+{
+    char pad[0x14];
+} Package;
+
+typedef struct Template
+{
+    int unk_0;
+    int count;
+    char *entries;
+    int unk_c;
+} Template;
+
