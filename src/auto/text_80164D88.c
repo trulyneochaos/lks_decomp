@@ -9,13 +9,6 @@ extern char lbl_80468528[];
 extern char lbl_804A2545[];
 extern float lbl_8055ABB0;
 
-typedef struct {
-    char pad0[0x10];
-    void *unk10;
-    void *unk14;
-    char pad18[0x18];
-    void *items[0x18];
-} Ctx;
 int fn_80164D88(unsigned char *param_1, int param_2, void *param_3, int param_4, float f1)
 {
     void *p;
