@@ -2246,7 +2246,7 @@ typedef struct GXDataSUTex {
     unsigned int tMode0[8];
     char pad148[8];
     unsigned int tref[8];
-    char pad170[4];
+    unsigned int pad170;
     unsigned int ras1_iref;
     char pad178[0xdc];
     unsigned int genMode;
