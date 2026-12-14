@@ -646,21 +646,18 @@ int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
     volatile EXIControl *exi = &Ecb_8050D4D0[chan];
     int enabled = OSDisableInterrupts();
     volatile unsigned int *regs;
-    unsigned int addr;
     if ((exi->state & 3) || !(exi->state & 4)) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
     exi->tcCallback = callback;
     if (callback != 0) {
-        addr = 0xcd000000 + chan * 0x14;
-        regs = (volatile unsigned int *)addr;
+        regs = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
         regs[0x1a00] = (regs[0x1a00] & 0x7f5) | 8;
         __OSUnmaskInterrupts(0x200000U >> (chan * 3));
     }
     exi->state |= 1;
-    addr = 0xcd000000 + chan * 0x14;
-    regs = (volatile unsigned int *)addr;
+    regs = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
     regs[0x1a01] = (unsigned int)buffer & ~31U;
     regs[0x1a02] = length;
     regs[0x1a03] = (mode << 2) | 3;
@@ -715,7 +712,7 @@ void EXTIntrruptHandler(short interrupt, OSContext *context)
 int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
 {
     EXIControl *exi = &Ecb_8050D4D0[chan];
-    unsigned long enabled;
+    int enabled;
     int i;
 
     enabled = OSDisableInterrupts();
@@ -729,12 +726,12 @@ int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
             }
             exi->queue[exi->items].callback = unlockedCallback;
             exi->queue[exi->items].dev = dev;
-            exi->items += 1;
+            exi->items++;
         }
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    exi->state = exi->state | 16;
+    exi->state |= 16;
     exi->dev = dev;
     SetExiInterruptMask(chan, exi);
     OSRestoreInterrupts(enabled);
@@ -744,7 +741,7 @@ int EXIUnlock(int chan)
 {
     volatile EXIControl *exi = &Ecb_8050D4D0[chan];
     int enabled;
-    EXICallback unlockedCallback;
+    int items;
 
     enabled = OSDisableInterrupts();
     if (!(exi->state & 16)) {
@@ -753,10 +750,13 @@ int EXIUnlock(int chan)
     }
     exi->state &= ~16;
     SetExiInterruptMask(chan, (EXIControl *)exi);
-    if (0 < exi->items) {
-        unlockedCallback = exi->queue[0].callback;
-        if (0 < --exi->items) {
-            memmove((EXIControl *)&exi->queue[0], (EXIControl *)&exi->queue[1], sizeof(exi->queue[0]) * exi->items);
+    items = exi->items;
+    if (items > 0) {
+        EXICallback unlockedCallback = exi->queue[0].callback;
+        int n = items - 1;
+        exi->items = n;
+        if (n > 0) {
+            memmove((EXIControl *)exi->queue, (EXIControl *)&exi->queue[1], sizeof(exi->queue[0]) * exi->items);
         }
         unlockedCallback(chan, 0);
     }
