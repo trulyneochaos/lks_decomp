@@ -7,3 +7,38 @@ typedef struct {
     int b;
     int c;
 } Out;
+
+extern void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern void OSLockMutex(void *mutex);
+extern void OSUnlockMutex(void *mutex);
+extern int fn_802948D0(char *self, Out *out);
+extern int fn_80294978(char *self);
+extern float lbl_8055CAAC;
+float fn_8024763C(char *self, int playerIndex)
+{
+    char *player;
+    char *info;
+    Out out;
+    int total;
+    int cur;
+    int whole;
+    int valid;
+
+    player = self + playerIndex * 0xe0;
+    info = player + (*(unsigned int *)(self + playerIndex * 4 + 0x384) * 0x70) + 0x28;
+    if (info == 0)
+        return lbl_8055CAAC;
+    valid = 0;
+    if (*(int *)info != 0) {
+        if ((*(unsigned int (**)(void))(*(int *)info + 0x14))() != 0)
+            valid = 1;
+    }
+    if (valid == 0)
+        return lbl_8055CAAC;
+    if (fn_802948D0(*(int *)info == 0 ? 0 : *(char **)info + 0x100, &out) == 0)
+        return lbl_8055CAAC;
+    total = fn_80294978(*(int *)info == 0 ? (char *)-1 : *(char **)info + 0x100);
+    cur = out.c;
+    whole = total / cur;
+    return (float)(total - whole * cur) / (float)whole;
+}
