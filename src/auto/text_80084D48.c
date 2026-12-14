@@ -23,6 +23,6 @@ float fn_80084D48(float a, float b, float c)
     f = c - (fn_803D4D3C(lbl_80558B04, c, lbl_80555158) * lbl_80558B04);
     f += lbl_80555158;
     if (e < f)
-        return f;
-    return e;
+        e = f;
+    return (int)e;
 }
