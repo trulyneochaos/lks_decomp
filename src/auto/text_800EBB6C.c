@@ -7,7 +7,11 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct ObjVt ObjVt;
-typedef struct Obj {
+typedef struct Obj Obj;
+struct ObjVt {
+    int (*vt[0x100])(void *);
+};
+struct Obj {
     ObjVt *vt;
     u8 pad4[0x4];
     u8 unk8;
@@ -23,10 +27,6 @@ typedef struct Obj {
     u32 unk214;
     u8 pad218[0x5e];
     u16 unk276;
-} Obj;
-
-struct ObjVt {
-    int (*vt[0x100])(void *);
 };
 
 extern void fn_800E7670();
