@@ -3,6 +3,8 @@
 
 #pragma cplusplus on
 
+#pragma cplusplus on
+
 class Object800BD794 {
 public:
     virtual void slot08();
@@ -17,11 +19,9 @@ public:
     unsigned char unk18;
 };
 
-int fn_800BD794(void *object) {
-    int (**methods)(void *) = *(int (***)(void *))object;
-
-    if (methods[8](object) == 0x68) {
-        ((unsigned char *)object)[0x18] = 100;
+int fn_800BD794(Object800BD794 *object) {
+    if (object->slot20() == 0x68) {
+        object->unk18 = 100;
         return 1;
     }
     return 0;
