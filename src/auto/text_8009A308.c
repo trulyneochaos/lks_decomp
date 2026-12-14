@@ -11,4 +11,10 @@ void fn_80099DD4(char *self, float f);
 void fn_80099E10(char *self);
 void *fn_801571A4(void);
 void fn_80157ADC(void *a, void *b, void *c, const void *src, void *out);
+typedef struct {
+    int unk_00;
+    int unk_04;
+    int unk_08;
+} Vec3;
+
 void fn_8009A308(char *self, char *arg);
