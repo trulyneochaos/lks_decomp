@@ -8,11 +8,15 @@ void fn_800647B8(unsigned short *a, int *b, int *out) {
     out[3] = b[2] + a[1];
 }
 
-void fn_800647FC(unsigned short *a, int *b, int *out, int m) {
-    out[0] = b[0] - a[0] - m;
-    out[1] = a[0] + m + b[0];
-    out[2] = b[2] - a[1] - m;
-    out[3] = a[1] + m + b[2];
+void fn_800647FC(unsigned short *a, int *b, int *out, unsigned int m)
+{
+  int bv;
+  out[0] = (b[0] - a[0]) - m;
+  bv = m + b[0];
+  out[1] = bv + a[0];
+  out[2] = (b[2] - a[1]) - m;
+  bv = m + b[2];
+  out[3] = bv + a[1];
 }
 
 void fn_80064850(char *p) {
