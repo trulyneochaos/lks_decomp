@@ -35,40 +35,39 @@ extern void fn_802529F8(void *self, int);
 extern int fn_800A2AFC(void *self, char *buf);
 extern char lbl_80466058[];
 
-void fn_80113248(char *self)
+#pragma cplusplus on
+extern "C" void fn_80113248(Disp_80113248 *self)
 {
-    char *q;
+    Disp_80113248 *p;
     int v[3];
     char buf[0x40];
-    int r;
 
-    if (*(void **)(self + 0x540) != 0) {
-        q = *(char **)(self + 0x540);
-        v[0] = *(int *)(self + 0x4b4);
-        v[1] = *(int *)(self + 0x4b8);
-        v[2] = *(int *)(self + 0x4bc);
-        fn_8007E818(q, (V3 *)v);
-        v[0] = *(int *)(self + 0x4c0);
-        v[1] = *(int *)(self + 0x4c4);
-        v[2] = *(int *)(self + 0x4c8);
-        fn_8007E914(q, (V3 *)v);
-        v[0] = *(int *)(self + 0x4cc);
-        v[1] = *(int *)(self + 0x4d0);
-        v[2] = *(int *)(self + 0x4d4);
-        fn_8007EA00(q, (V3 *)v);
-        if (*(unsigned char *)(self + 0x733) != 0) {
+    if (*(Disp_80113248 **)((char *)self + 0x540) != 0) {
+        p = *(Disp_80113248 **)((char *)self + 0x540);
+        v[0] = *(int *)((char *)self + 0x4b4);
+        v[1] = *(int *)((char *)self + 0x4b8);
+        v[2] = *(int *)((char *)self + 0x4bc);
+        fn_8007E818(p, v);
+        v[0] = *(int *)((char *)self + 0x4c0);
+        v[1] = *(int *)((char *)self + 0x4c4);
+        v[2] = *(int *)((char *)self + 0x4c8);
+        fn_8007E914(p, v);
+        v[0] = *(int *)((char *)self + 0x4cc);
+        v[1] = *(int *)((char *)self + 0x4d0);
+        v[2] = *(int *)((char *)self + 0x4d4);
+        fn_8007EA00(p, v);
+        if (*(unsigned char *)((char *)self + 0x733) != 0) {
             fn_802529F8(self, 0x17);
-            *(float *)(self + 0x2d0) = ((float (*)(void *))((void **)*(void ***)self)[0x12])(self);
-            ((void (*)(void *))((void **)*(void ***)q)[5])(q);
-            if (*(unsigned char *)(self + 0x2cf) != 0) {
-                ((void (*)(void *, float))((void **)*(void ***)self)[0x11])(self, *(float *)(self + 0x2d0));
+            *(float *)((char *)self + 0x2d0) = ((float (*)(Disp_80113248 *))((void **)*(void ***)self)[0x12])(self);
+            p->v14();
+            if (*(unsigned char *)((char *)self + 0x2cf) != 0) {
+                self->v44();
             }
         }
     }
-    if (*(int *)(self + 0x32c) != 0) {
-        r = ((int (*)(void *, char *, char *))((void **)*(void ***)self)[0x2d])(self, buf, lbl_80466058 + 0x69);
-        if (r != 0) {
-            fn_800A2AFC(*(void **)(self + 0x32c), buf);
+    if (*(int *)((char *)self + 0x32c) != 0) {
+        if (self->v58(self, buf, lbl_80466058 + 0x69) != 0) {
+            fn_800A2AFC(*(void **)((char *)self + 0x32c), buf);
         }
     }
 }
