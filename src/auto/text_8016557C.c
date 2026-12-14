@@ -8,16 +8,8 @@ typedef struct S8016557C {
     int i;
 } S8016557C;
 
-#pragma no_struct_copy
+#pragma opt_propagation off
 
 void fn_8016557C(S8016557C* dst, S8016557C* src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
-    dst->e = src->e;
-    dst->f = src->f;
-    dst->g = src->g;
-    dst->h = src->h;
-    dst->i = src->i;
+    *dst = *src;
 }
