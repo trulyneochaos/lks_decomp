@@ -7,12 +7,14 @@ void __destroy_arr(void *, void *, int, int);
 void dtor_801B6E84(void *, int);
 void dtor_8004B794(void);
 
-void *dtor_8014B01C(void *p, int f)
+void *dtor_8014B01C(char *p, int f)
 {
     if (p != 0) {
-        if ((char *)p + 0x50 != 0) {
-            __destroy_arr((char *)p + 0xdc, dtor_8004B794, 4, 1);
-            dtor_801B6E84((char *)p + 0x50, 0);
+        if (p + 0x50 != 0) {
+            if (p + 0x50 != 0) {
+                __destroy_arr(p + 0xdc, dtor_8004B794, 4, 1);
+                dtor_801B6E84(p + 0x50, 0);
+            }
         }
         if (f > 0) __dl__FPv(p);
     }
