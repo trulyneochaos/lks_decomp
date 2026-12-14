@@ -16,11 +16,11 @@ public:
     virtual void slot1C();
     virtual void slot20();
     virtual void slot24();
-    virtual void slot28();
     virtual void slot2C(int, int);
 
     int unk04;
-    Node80090208 *next;
+
+    __attribute__((used)) Node80090208 *next;
 };
 
 struct List80090208 {
@@ -30,21 +30,24 @@ struct List80090208 {
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
 #pragma global_optimizer off
-void fn_80090208(void **self, void *arg1, void *arg2)
+extern "C" void fn_80090208(List80090208 *self, int arg1, int arg2)
 {
-    void **node;
-    self[1] = self[0];
+    Node80090208 *node;
+
+    self->cursor = self->head;
     for (;;) {
-        node = self[1];
+        node = self->cursor;
         if (node == 0)
             node = 0;
         else
-            self[1] = node[2];
+            self->cursor = node->next;
         if (node == 0)
             break;
-        ((void (**)(void *, void *, void *))node[0])[10](node, arg1, arg2);
+        node->slot2C(arg1, arg2);
     }
-    self[1] = 0;
+    self->cursor = 0;
 }
 #pragma global_optimizer reset
+#pragma cplusplus reset
