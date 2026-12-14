@@ -43,7 +43,6 @@ int fn_8031BC48(void *self, int a, int b)
     unsigned int idx;
     int ok;
 
-    num = 0;
     buf = *(int *)((char *)self + 0xec);
     p = fn_80336DCC((int)self, a, (int)&buf);
     if (p == 0) {
@@ -72,6 +71,7 @@ int fn_8031BC48(void *self, int a, int b)
 }
 
 void fn_8031BD98(void *self, unsigned int idx)
+
 {
     unsigned int i;
 
