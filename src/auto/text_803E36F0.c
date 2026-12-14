@@ -1321,9 +1321,14 @@ int NANDGetLength(int* file, unsigned int* length)
         return -0x80;
     }
     result = ISFS_GetFileStats(*file, status);
-    if (result == 0 && length != 0) {
-        *length = status[0];
+    if (result == 0) {
+        if (length != 0) {
+            *length = status[0];
+        }
+        result = 0;
+        goto out;
     }
+out:
     return nandConvertErrorCode(result);
 }
 #pragma optimize_for_size reset
@@ -1365,19 +1370,21 @@ void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, vol
         *other |= 2;
 }
 
-#pragma inline_depth 0
+void nandGetStatusCallback(int result, void *block);
+#pragma dont_inline on
 void nandGetStatusCallback(int result, void *block)
 {
     if (result == 0) {
         unsigned char *status = *(unsigned char **)((char *)block + 0x14);
         status[6] = *(unsigned int *)((char *)block + 0x20);
         nandComposePerm(&status[7], *(unsigned int *)((char *)block + 0x24),
-                    *(unsigned int *)((char *)block + 0x28), *(unsigned int *)((char *)block + 0x2c));
+                    *(unsigned int *)((char *)block + 0x28),
+                    *(unsigned int *)((char *)block + 0x2c));
     }
     result = nandConvertErrorCode(result);
     (*(void (**)(int, void *))((char *)block + 4))(result, block);
 }
-#pragma inline_depth reset
+#pragma dont_inline reset
 extern int nandGetStatus(void*, void*, void**, int, int);
 #pragma push
 #pragma optimize_for_size on
