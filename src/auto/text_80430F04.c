@@ -3376,6 +3376,7 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 
 #pragma push
 #pragma optimization_level 4
+#pragma peephole on
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg)
 {
     extern char lbl_805541D0[];
@@ -3386,8 +3387,10 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
         void *type;
         int found;
+        void **vtable;
         obj = entry[0];
-        type = (*(void *(***)(void *))obj)[3](obj);
+        vtable = *(void ***)obj;
+        type = ((void *(*)(void *))vtable[3])(obj);
         while (type) {
             if (type == target) {
                 found = 1;
@@ -3400,7 +3403,8 @@ checked:
         obj = found ? obj : 0;
         if (obj != 0) {
             void *component = entry[1];
-            (*(void (***)(void *, int))component)[0x14](component, arg);
+            vtable = *(void ***)component;
+            ((void (*)(void *, int))vtable[0x14])(component, arg);
         }
     }
 }
@@ -3418,12 +3422,14 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)arg0 + 0xcf) & 1)) return 0;
     p = *(void **)((char *)arg0 + 0xc);
     if (p == 0) return 1;
-    p = *(void **)((char *)p + 0xc);
-    if (p == 0) return 1;
+    if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
-    if (fn_804326FC(p) == 0) return 0;
+    p = *(void **)((char *)p + 0xc);
+    if (p == 0) return 1;
+    if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
+    if (fn_80432708(p) == 0) return 1;
     if (fn_80432708(p) == 0) return 1;
     return fn_804325FC((void *)fn_80432708(p));
 }
@@ -4331,10 +4337,6 @@ unsigned int *fn_8043D68C(char *p, unsigned int key)
 }
 
 int strcasecmp(const signed char *left, const signed char *right);
-int ARCChangeDir(unsigned char *p);
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-int ARCReadDir(int *p, int *out);
-int ARCCloseDir(void);
 extern unsigned char lbl_804D2FD0[];
 extern unsigned char lbl_804D2FD4[];
 int fn_8043D6C0(unsigned char *self, int id)
