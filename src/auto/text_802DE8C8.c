@@ -15,7 +15,7 @@ void fn_802DE8C8(char *self)
     void *r;
     int st;
 
-    r = fn_80166CB8(*(void **)(self + 4), (int)lbl_80556898);
+    r = fn_80166CB8(*(void **)(self + 4), lbl_80556898);
     if (r == 0) {
         return;
     }
