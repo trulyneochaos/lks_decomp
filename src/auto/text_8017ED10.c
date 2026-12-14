@@ -6,6 +6,7 @@ extern float fn_8016F998(void *p);
 extern int fn_800651A8(void);
 extern void *fn_800FFBE0(void *p, int id);
 extern void fn_80126864(void *p, int type, void *arg);
+#define lbl_8046D53C (lbl_8046D6FC - 0x1c0)
 extern const char lbl_8046D6FC[];
 int fn_8017ED10(char *self, int type)
 {
