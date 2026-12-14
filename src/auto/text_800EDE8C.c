@@ -22,39 +22,40 @@ typedef struct EDE8C {
 
 #pragma use_lmw_stmw on
 extern void *fn_800AEE70(void);
-extern int fn_800F0FFC(char *);
-extern int fn_800F1074(char *);
-extern int fn_800EDA64(void *);
+extern int fn_800F0FFC(EDE8CState *);
+extern int fn_800F1074(EDE8CState *);
+extern int fn_800EDA64(EDE8C *);
 extern int fn_80231964(char *);
 extern void fn_800B8D60(void *, unsigned int);
 extern void fn_800B8CC8(void *, unsigned int);
-extern void fn_800F102C(char *);
+extern void fn_800F102C(EDE8CState *);
 #pragma use_lmw_stmw on
-int fn_800EDE8C(char *self)
+int fn_800EDE8C(EDE8C *self)
 {
-    char *mgr;
+    void *mgr;
     int i;
     unsigned short m;
     unsigned short n;
 
-    if (*(unsigned char *)(self + 0x2a6) == 0) {
+    if (self->unk_2a6 == 0) {
         return 0;
     }
-    if (*(unsigned char *)(self + 0x2a2) == 0) {
+    if (self->unk_2a2 == 0) {
         return 0;
     }
     mgr = fn_800AEE70();
     for (i = 0; i < 0x40; i++) {
-        if (*(int *)(self + i * 0xdc + 0x34) != 0) {
-            fn_800F1074(self + i * 0xdc + 0xc);
-        } else if (fn_800F0FFC(self + i * 0xdc + 0xc) != 0
-                   && *(unsigned char *)(self + i * 0xdc + 0x2c) != 0) {
+        EDE8CState *e = &self->unk_30dc[i];
+        if (e->unk_034 != 0) {
+            fn_800F1074(e);
+        } else if (fn_800F0FFC(e) != 0
+                   && *(unsigned char *)((char *)e + 0x2c) != 0) {
             n = fn_800EDA64(self);
-            m = fn_80231964(self + i * 0xdc + 0x10);
+            m = fn_80231964((char *)e + 0x10);
             if ((m & n) == 0) {
-                fn_800B8D60(mgr, *(unsigned short *)(self + i * 0xdc + 0xc));
-                fn_800B8CC8(fn_800AEE70(), *(unsigned short *)(self + i * 0xdc + 0xc));
-                fn_800F102C(self + i * 0xdc + 0xc);
+                fn_800B8D60(mgr, e->unk_00c);
+                fn_800B8CC8(fn_800AEE70(), e->unk_00c);
+                fn_800F102C(e);
             }
         }
     }
