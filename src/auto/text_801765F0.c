@@ -4,14 +4,14 @@ extern int fn_8016FEB0(void*);
 extern void fn_8016FB88(void*, float);
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_801765F0(char* self, int type) {
-    int v;
-    float f;
-    if (type != 2) {
-        return 0;
-    }
-    v = fn_8016FEB0(self + 8);
-    f = (float)v;
-    fn_8016FB88(self, f);
-    return 1;
+int fn_801765F0(char *self, int type)
+{
+  int new_var;
+  if (type != 2)
+  {
+    return 0;
+  }
+  new_var = (int) fn_8016FEB0(self + 8);
+  fn_8016FB88(self, (float) new_var);
+  return 1;
 }
