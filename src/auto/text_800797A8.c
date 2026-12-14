@@ -10,3 +10,10 @@ extern void fn_800728E4(void *, void *, int, int);
 extern void WPADRegisterAllocator(void (*)(int), int (*)(void *));
 void fn_8007972C(int);
 int fn_80079768(void *);
+
+typedef int (*fn_800797A8_cb)(void *, int);
+typedef struct
+{
+    char pad[0x20];
+    fn_800797A8_cb *cb;
+} fn_800797A8_obj;
