@@ -23,7 +23,7 @@ extern float lbl_8055BF74;
 
 extern void OSReport(const char *, ...);
 extern void fn_800AEE70(void);
-extern void fn_800B0754(float, int *);extern void fn_801813B0(unsigned int *, int *);
+extern int fn_800B0754(float, int *);extern void fn_801813B0(unsigned int *, int *);
 extern int fn_8011E74C(void);
 
 int fn_801ECA60(Subst *p, int kind, int *out)
