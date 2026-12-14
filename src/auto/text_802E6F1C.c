@@ -48,12 +48,3 @@ void fn_802E6F1C(char *self, int a)
 
 #pragma use_lmw_stmw reset
 
-int fn_802E6F2C_probe;
-#pragma use_lmw_stmw on
-void fn_802E6F7C_probe(char *self, int a)
-{
-    Blk24 b;
-    *(int *)(self + 0xa4) = a;
-    *(int *)(self + 0x5bc) = b.w[5];
-}
-#pragma use_lmw_stmw reset
