@@ -493,6 +493,10 @@ extern int fn_803DF150(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void TRK_memset(void *dst, int value, unsigned long size);
 extern unsigned int g_CurrentSequence[];
+#define kNoError 0
+#define kInvalidProcessId 0x196
+#define kOsError 0x211
+#define kInvalidThreadId 0x1F0
 static inline unsigned int trk_next_id(unsigned int *p)
 {
     unsigned int id = *p;
