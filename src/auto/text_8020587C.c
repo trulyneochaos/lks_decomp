@@ -28,6 +28,7 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
     if (b == 0) {
         return 0;
     }
+    int ok;
     if (self[0] == 0) {
         v = self[1];
     } else {
