@@ -418,7 +418,9 @@ int GKI_get_taskid(void);
 extern void GKI_disable(void);
 extern void GKI_enable(void);
 extern void GKI_exception(unsigned short, const char *);
+#pragma dont_inline on
 unsigned short GKI_get_buf_size(int p);
+#pragma dont_inline reset
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
@@ -1478,44 +1480,31 @@ int SCSetWpadSpeakerVolume(int a);
 int __SCF1(void* type, char* buf, int sz)
 {
     int match = 0;
-    unsigned char* str;
-    unsigned int i;
-    unsigned int pos;
+    unsigned int i = 0;
+    unsigned int j = 0;
+    unsigned int pos = 0;
 
-    {
-        char* s = (char*)type;
-        unsigned int p = 0;
-        int m = 0;
-        unsigned int n;
-        for (n = 0; n < 128; n++) {
-            unsigned char c = *(unsigned char*)(0x80003800 + n);
-            if (c == 0)
-                break;
-            if (s[p] == '=' && c == 0x3d) {
-                m = 1;
-                break;
-            }
-            pos = (s[p] == c) ? p + 1 : 0;
-            p = pos;
+    for (j = 0; j < 128; j++) {
+        unsigned char c = *(unsigned char*)(0x80003800 + j);
+        if (c == 0)
+            break;
+        if (((char*)type)[pos] == '=' && c == 0x3d) {
+            match = 1;
+            break;
         }
-        if (m)
-            n++;
-        i = n;
-        match = m;
+        pos = (((char*)type)[pos] == c) ? pos + 1 : 0;
     }
-    str = (unsigned char*)type;
-    (void)str;
-    (void)match;
-    (void)i;
-    (void)pos;
+    if (match)
+        j++;
+
     while (sz > 0) {
-        unsigned char c = *(unsigned char*)(0x80003800 + i);
+        unsigned char c = *(unsigned char*)(0x80003800 + j);
         if (c != 0) {
-            unsigned char d = c ^ (unsigned char)i;
+            unsigned char d = c ^ (unsigned char)j;
             if (d != '\r' && d != '\n') {
                 *buf++ = d;
                 sz--;
-                i++;
+                j++;
                 continue;
             }
         }
