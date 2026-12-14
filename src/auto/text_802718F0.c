@@ -24,20 +24,34 @@ char *fn_8027191C(void *self, char *src, unsigned int n)
     return src;
 }
 
+#pragma push
+#pragma optimize_for_size on
 char *fn_80271960(void *self, char *b)
 {
-    unsigned int n = 3;
-    char *p = b;
-    for (; n > 0 && *p; n--) {
-        while (*p != '\n' && *p) {
-            p++;
-        }
-        p++;
+  unsigned int n = 3;
+  char *p = b;
+  for (; n > 0; n--)
+  {
+    if (!(*p))
+    {
+      break;
     }
-    p[-1] = 0;
-    return b;
-}
+    while (((int) (*p)) != '\n')
+    {
+      if (!(*p))
+      {
+        break;
+      }
+      p++;
+    }
 
+    p++;
+  }
+
+  p[-1] = 0;
+  return b;
+}
+#pragma pop
 int fn_802719AC(unsigned char *p)
 {
     return 7 > (unsigned char)(p[0x7D] < 8);
