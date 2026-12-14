@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
 	char pad[0x39c];
-	short flag;
-	char pad2[4];
+	int flag;
+	int pad2_i;
 	int pos[3];
 	void *one;
 	void *two;
