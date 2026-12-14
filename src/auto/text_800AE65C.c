@@ -11,6 +11,10 @@ extern char lbl_80461A84[];
 extern char lbl_80499A18[];
 typedef void (*VF0)(void *);
 typedef int (*VF3)(void *, void *, int, int);
+typedef struct VT0 { int pad0; int pad1; int pad2; int pad3; void (*f4)(void *); } VT0;
+typedef struct VT3 { int pad0; int pad1; int pad2; int pad3;
+                     int pad4; int pad5; int pad6;
+                     int (*f7)(void *, void *, int, int); } VT3;
 #pragma use_lmw_stmw on
 int fn_800AE65C(char *self, char *name, char *arg)
 {
