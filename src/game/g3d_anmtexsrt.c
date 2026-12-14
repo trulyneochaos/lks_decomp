@@ -38,10 +38,21 @@ struct AnmTexSrtTypeProvider {
 // --- auto/text_803060EC.c
 #pragma push
 extern char lbl_8048A448[];
+void *fn_803060BC(void *p)
+{
+    return (char *)(**(void *(*const *)(void *))p)(p) + 4;
+}
+
 void *fn_803060EC(void)
 {
     return lbl_8048A448;
 }
+
+void *fn_803060F8(void *p)
+{
+    return (char *)(**(void *(*const *)(void *))p)(p) + 4;
+}
+
 #pragma pop
 
 // --- auto/text_803060F8.c
@@ -170,7 +181,8 @@ extern const char lbl_80498B44[];
 extern char lbl_80556AD4;
 unsigned short fn_8030887C(int **self)
 {
-    if (!*self) {
+    int *p = *self;
+    if (p == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, &lbl_80556AD4);
     }
     return *(unsigned short *)((char *)*self + 0x22);
