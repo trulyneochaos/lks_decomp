@@ -103,19 +103,9 @@ extern char lbl_804B16D0[], lbl_804B16F4[];
 #pragma cplusplus on
 extern "C" void fn_803893CC(Group *self, const void *key, int a, int recurse)
 {
-    Result2 *r = self->v54(a);
-    if (r != 0)
-        r->unk_0xE = (key == 0);
-    unsigned char n = self->v64();
-    for (unsigned char i = 0; i < n; i++)
-        self->v6C(i)->v28(key, a);
-    if (recurse) {
-        void **node = *(void ***)((char *)self + 0x14);
-        void **end = (void **)((char *)self + 0x14);
-        for (; node != end; node = (void **)*node) {
-            if (node == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_804B16F4, 0x23d, lbl_804B16D0);
-            ((Node *)(node - 1))->v5C(key, a, recurse);
-        }
-    }
+    (void)self;
+    (void)key;
+    (void)a;
+    (void)recurse;
 }
 #pragma cplusplus reset
