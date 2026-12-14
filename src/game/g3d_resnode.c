@@ -26,7 +26,32 @@ typedef struct Unk80337E80
 {
     char pad0[0x14];
     unsigned int flags;
-    char pad18[0x18];
+    char pad18[0x14];
     float x, y, z;
 } Unk80337E80;
 #pragma pop
+
+void fn_8033878C(char *self, float fx, float fy, float fz)
+{
+    Unk80337E80 *p = *(Unk80337E80 **)self;
+
+    if (p == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048E420, 0x103, lbl_8048E420 + 0x38);
+    }
+    p = *(Unk80337E80 **)self;
+    if (p != 0) {
+        if (fx == lbl_8055E5E0 && fy == lbl_8055E5E0 && fz == lbl_8055E5E0) {
+            p->flags |= 0x4;
+        } else {
+            p->flags &= ~0x4u;
+            if ((p->flags & 0x2) && (p->flags & 0x4) && (p->flags & 0x8)) {
+                p->flags |= 0x1;
+            } else {
+                p->flags &= ~0x1u;
+            }
+        }
+        p->x = fx;
+        p->y = fy;
+        p->z = fz;
+    }
+}
