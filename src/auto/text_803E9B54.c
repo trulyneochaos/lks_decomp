@@ -1739,7 +1739,7 @@ void bta_sys_set_trace_level(unsigned char a);
 void ptim_init(void* p, int a, unsigned char b);
 #pragma dont_inline reset
 #pragma pop
-void* GKI_freebuf(void*);
+void* GKI_getbuf(int n);
 extern void* GKI_getbuf(int n);
 extern void strncpy(void*, const void*, int);
 #pragma dont_inline on
