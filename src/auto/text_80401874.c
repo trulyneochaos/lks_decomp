@@ -2649,6 +2649,39 @@ void l2c_link_role_changed(void *id, unsigned char value)
     }
 }
 
+extern unsigned char l2cb[];
+extern char lbl_804CCE58[];
+extern void GKI_enqueue_head(void *, void *);
+
+void l2c_link_segments_xmitted(void *msg)
+{
+    unsigned char *p = msg;
+    unsigned char *p_lcb;
+    unsigned short handle;
+
+    p += *(unsigned short *)(p + 4);
+    handle = p[8] + (p[9] << 8);
+    p_lcb = (unsigned char *)l2cu_find_lcb_by_handle(handle);
+
+    if (p_lcb == 0) {
+        if (l2cb[0] >= 2)
+            ((void (*)(int, const char *, int))LogMsg_1)(0x80001, lbl_804CCE58, handle);
+        GKI_freebuf(msg);
+        return;
+    }
+
+    if (*(unsigned int *)(p_lcb + 4) != 4) {
+        GKI_freebuf(msg);
+        return;
+    }
+
+    *(unsigned short *)(p + 0xa2) = 0;
+    GKI_enqueue_head(p_lcb + 0x44, msg);
+    p_lcb[0x40] = 0;
+
+    l2c_link_check_send_pkts(p_lcb, 0, 0);
+}
+
 void l2c_link_role_change_failed(void)
 {
     void l2cu_create_conn_after_switch();
