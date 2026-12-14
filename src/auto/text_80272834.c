@@ -23,6 +23,37 @@ typedef struct InitParams {
     u32 a3c;
 } InitParams;
 
+typedef struct Limb {
+    f32 f0;
+    f32 f4;
+    u32 a8;
+    u32 ac;
+    f32 f10;
+    f32 f14;
+    u32 a18;
+    u32 a1c;
+    u32 a20;
+    u32 a24;
+    f32 f28;
+    f32 f2c;
+    u32 a30;
+    u32 a34;
+    f32 f38;
+    f32 f3c;
+    u32 a40;
+    u32 a44;
+    f32 f48;
+    f32 f4c;
+    u32 a50;
+    u32 a54;
+    f32 f58;
+    f32 f5c;
+    u32 a60;
+    u32 a64;
+    u32 a68;
+    u32 a6c;
+} Limb;
+
 typedef struct AxMgrBase {
     u32 pad[3];
     u32 a0c;
