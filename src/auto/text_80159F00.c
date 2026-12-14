@@ -3,7 +3,8 @@
 #pragma use_lmw_stmw on
 
 typedef struct Info {
-    unsigned char pad[0x14];
+    void *handle;
+    unsigned char pad[0x10];
     float value;
 } Info;
 
