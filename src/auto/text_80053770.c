@@ -8,10 +8,15 @@ struct Obj53770 {
     void (*v34)(void *, int, int);
 };
 
+typedef struct Vt53770 {
+    void (*fn)(void *, int, int);
+} Vt53770;
+
 typedef struct Self53770 Self53770;
 
 struct Self53770 {
-    char pad[0x3bb0];
+    Vt53770 *vt;
+    char pad[0x3bac];
     int f3bb0;
     int f3bb4;
     int f3bb8;
@@ -19,13 +24,15 @@ struct Self53770 {
 
 void fn_80053770(Self53770 *self, Obj53770 *obj, int arg, int kind)
 {
+    typedef void (*Fn)(void *, int, int);
+
     if (obj == 0) {
         return;
     }
     if (kind == 1) {
-        obj->v34(obj, *(int *)((char *)obj + 0xe4), self->f3bb0);
-        obj->v34(obj, *(int *)((char *)obj + 0xe4), self->f3bb8);
+        ((Fn)*(void **)obj)(obj, *(int *)((char *)obj + 0xe4), self->f3bb0);
+        ((Fn)*(void **)obj)(obj, *(int *)((char *)obj + 0xe4), self->f3bb8);
     } else if (kind == 2) {
-        obj->v34(obj, *(int *)((char *)obj + 0xe4), self->f3bb4);
+        ((Fn)*(void **)obj)(obj, *(int *)((char *)obj + 0xe4), self->f3bb4);
     }
 }
