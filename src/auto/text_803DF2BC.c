@@ -1398,13 +1398,15 @@ unsigned int IPCReadReg(int reg)
     return ((volatile unsigned int*)0xCD000000)[reg];
 }
 
+#pragma peephole off
 #pragma dont_inline on
+volatile unsigned int IPC_PPC_HW_REGS[] : 0xCD000000;
 void IPCWriteReg(int index, unsigned int value)
 {
-    volatile unsigned int *base = (volatile unsigned int *)0xCD000000;
-    base[index] = value;
+    IPC_PPC_HW_REGS[index] = value;
 }
 #pragma dont_inline reset
+#pragma peephole reset
 
 #pragma peephole reset
 extern unsigned long IPCCurrentBufferHi;
