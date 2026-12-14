@@ -34,7 +34,7 @@ public:
     virtual void s60(const void *, int, int);
     virtual unsigned char s64();
     virtual unsigned char s68();
-    virtual void s6C();
+    virtual Node8038 *s6C(unsigned char);
     virtual Node8038 *s70(unsigned char);
     virtual void s74();
 };
