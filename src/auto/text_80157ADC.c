@@ -18,8 +18,13 @@ void fn_80157ADC(void *a, void *b, void *c, int *src, int *out) {
     buf[0] = src[0];
     buf[1] = src[1];
     buf[2] = src[2];
-    fn_80157AA0(a, b, c, i, buf);
+    ((void (*)(void *, void *, void *, int, void *))fn_80157AA0)(a, b, c, i, buf);
     if (out != 0) {
         *out = t;
     }
 }
+typedef struct {
+    int v0;
+    int v1;
+    int v2;
+} Vec3;
