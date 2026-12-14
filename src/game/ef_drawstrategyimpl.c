@@ -99,6 +99,24 @@ char *fn_8035F194(char *self)
     return p;
 }
 
+char *fn_8035F41C(char *self, char *current)
+{
+    unsigned addr = (unsigned)self;
+    char *p;
+    if (!(((((((addr & 0xff000000U) == 0x80000000U ||
+        (addr & 0xff800000U) == 0x81000000U ? 1 : 0) ||
+        (addr & 0xf8000000U) == 0x90000000U ? 1 : 0) ||
+        (addr & 0xff000000U) == 0xc0000000U ? 1 : 0) ||
+        (addr & 0xff800000U) == 0xc1000000U ? 1 : 0) ||
+        (addr & 0xf8000000U) == 0xd0000000U ? 1 : 0) ||
+        (addr & 0xffffc000U) == 0xe0000000U ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, 0x47e, lbl_804902C0 + 0xde, self);
+    p = *(char **)(current + *(unsigned short *)(self + 0x42) + 4);
+    while (p && *(int *)(p + 12) != 1)
+        p = *(char **)(p + *(unsigned short *)(self + 0x42) + 4);
+    return p;
+}
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 void* fn_8035F564(char* self, char* node)
 {
