@@ -22,4 +22,29 @@ void fn_8014D614(void *, int, int);
 void *fn_8014D68C(void *, int);
 void *fn_800651A8(void);
 void fn_8006759C(void *, void *);
+#pragma use_lmw_stmw on
 void fn_80145B2C(void *);
+
+extern "C" int fn_80145A2C(char *self)
+{
+    switch (*(int *)(self + 0xd4)) {
+    case 0:
+        if (fn_80151144(self + 0x1c) != 0) {
+            void *o = *(void **)(self + 0x10);
+            void *e = fn_8014E8E0(lbl_80557800, ((VObj80145A2C *)o)->v28());
+            fn_80145BC8(self, (short)fn_8014D1C8(e), 0, 0);
+            fn_8014D614(e, 0, 0);
+            fn_8006759C(fn_800651A8(), fn_8014D68C(e, 2));
+            fn_80145B2C(self);
+            return 2;
+        }
+        break;
+    case -1:
+        if (((VObj80145A2C *)*(void **)(self + 0x10))->v80() != 0) {
+            fn_80145B2C(self);
+            return 2;
+        }
+        break;
+    }
+    return 1;
+}
