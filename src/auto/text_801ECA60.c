@@ -1,9 +1,16 @@
+#include "stdio.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
     unsigned int id;
     unsigned int *ptr;
+    unsigned int unk8;
+    unsigned int unkC;
+    unsigned int unk10;
+    unsigned int unk14;
+    unsigned int unk18;
+    unsigned int unk1C;
     unsigned int sub;
     float value;
 } Subst;
@@ -19,3 +26,39 @@ extern void fn_800AEE70(void);
 extern void fn_800B0754(float, int *);
 extern void fn_801813B0(unsigned int *, int *);
 extern int fn_8011E74C(void);
+
+int fn_801ECA60(Subst *p, int kind, int *out)
+{
+    char buf[0x10];
+    char buf2[0x40];
+    float f;
+    int flag;
+    void (*cb)(char *, char *);
+
+    if (kind != 5)
+        return 0;
+
+    fn_801813B0(&p->sub, out);
+    flag = 0;
+    if (p->sub == 1) {
+        f = p->value;
+    } else {
+        sprintf(buf2, "Illegal substitution from '%s' to '%s'", lbl_80473548[0], lbl_80473548[p->sub]);
+        cb = (void (*)(char *, char *))lbl_805575D8;
+        if (cb != 0)
+            cb((char *)lbl_805575DC, buf2);
+        OSReport("tfsVMStack:%s\n", buf2);
+        OSReport((char *)lbl_80555040);
+        f = lbl_8055BF74;
+        fn_800AEE70();
+    }
+    fn_800B0754(f, out);
+    if (p->id == 3 && p->ptr != 0)
+        flag = 1;
+    if (flag)
+        return 0;
+    if (*p->ptr == 0) {
+        *p->ptr = 1;
+    }
+    return 1;
+}
