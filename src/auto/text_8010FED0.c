@@ -15,7 +15,72 @@ struct Node8010FED0 {
 };
 #pragma cplusplus reset
 
+struct Str8010FED0 { char pad[0x34]; char msg[]; };
+
 extern char lbl_80465FFC[];
-extern char lbl_805558C0[];
+extern struct Str8010FED0 lbl_805558C0;
 extern void OSReport(const char *, ...);
 extern int fn_8010FA04();
+
+#pragma cplusplus on
+extern "C" int fn_8010FED0(char *self, void *arg1, int arg2)
+{
+    Node8010FED0 *node;
+    Node8010FED0 **nodeAddr;
+    Node8010FED0 *next;
+    Node8010FED0 *prev;
+
+    if (arg1 == 0) {
+        if (arg2 == 0) {
+            goto addError;
+        } else {
+            OSReport(lbl_80465FFC, lbl_805558C0);
+            return 0;
+        }
+        goto after;
+    } else {
+        arg2 = 0;
+    }
+    if (arg2 != 0) {
+        OSReport(lbl_80465FFC, lbl_805558C0);
+    } else {
+addError:
+        OSReport(lbl_80465FFC + 0x34);
+    }
+after:
+    nodeAddr = (Node8010FED0 **) (self + 0x10);
+    node = *nodeAddr;
+    if (node != 0) {
+        next = node->next;
+        if (next != 0) {
+            next->prev = node->prev;
+        } else {
+            *nodeAddr = node->prev;
+        }
+        prev = node->prev;
+        if (prev != 0) {
+            prev->next = node->next;
+        } else {
+            *((Node8010FED0 **) (self + 0x14)) = node->next;
+        }
+    }
+    if (node == 0) {
+        return 0;
+    }
+    if (fn_8010FA04(node) != 0) {
+        if (*((int *) (self + 0xc)) == 0) {
+            *((Node8010FED0 **) (self + 0xc)) = node;
+            node->next = 0;
+            node->prev = *((Node8010FED0 **) (self + 0xc));
+            *((Node8010FED0 **) (self + 8)) = *((Node8010FED0 **) (self + 0xc));
+        } else {
+            node->next = 0;
+            node->prev = 0;
+            (*((Node8010FED0 **) (self + 0xc)))->prev = node;
+            *((Node8010FED0 **) (self + 0xc)) = node;
+        }
+        return (int) node;
+    }
+    return 0;
+}
+#pragma cplusplus reset
