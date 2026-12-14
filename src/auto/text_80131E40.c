@@ -22,3 +22,7 @@ typedef struct {
     int unk8;
     Entry **unkC;
 } Obj;
+
+void *fn_8007342C(int);
+void *fn_800733DC(int, int);
+void fn_80131F20(void *, void *, int);
