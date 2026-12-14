@@ -19,3 +19,8 @@ struct Unk80289D78 {
     int unk0;
     VObj *obj;
 };
+
+extern "C" void fn_80289D78(Unk80289D78 *self)
+{
+    self->obj->v28();
+}
