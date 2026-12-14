@@ -13,12 +13,12 @@ struct NW4R_G3DObj
     u32 mPad14;
     u32 mCount;
 };
-#pragma cplusplus reset
-
-void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self);
+inline void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self);
 extern const char *lbl_8048869B;
 
-void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self)
+#pragma cplusplus reset
+
+inline void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self)
 {
     u32 r = (u32)self;
     int ok1, ok2, ok3, ok4, ok5, ok6, ok7;
@@ -33,5 +33,14 @@ void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self)
 
     if (!ok1 && !ok2 && !ok3 && !ok4 && !ok5 && !ok6 && !ok7)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x13a, lbl_8048869B + 0x61, self);
+}
+
+#pragma cplusplus on
+extern "C"
+void fn_802F5D10(NW4R_G3DObj *self)
+{
+    CheckValid__Q34nw4r3g3d6G3dObjCFv(self);
+    for (u32 i = 0; i < self->mCount; i++)
+        ((void (*)(NW4R_G3DObj *, u32))self->vtable[0x10])(self, i);
 }
 #pragma cplusplus reset
