@@ -2,37 +2,33 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80483A98[];
-typedef struct {
-    void *a;
-    void *b;
-    void *c;
-} Tmp;
+typedef struct Pair {
+    void *first;
+    void *second;
+} Pair;
 void *fn_8012FDE8();
-void *fn_800F2DAC();
+Pair fn_800F2DAC();
 void GXInitTexObjWrapMode();
 void fn_803C21AC();
-void fn_802B9FE4(unsigned char *self)
+void fn_802B9FE4(int *self)
 {
-    void *p;
-    void *q;
-    void *r;
-    int a, b, c;
+    Pair a, b, c;
+    void *context;
 
-    *(int *)(self + 0x94) = 1;
-    *(int *)(self + 0x98) = 3;
-    p = fn_8012FDE8();
-    r = fn_800F2DAC(p, lbl_80483A98 + 0x11);
-    *(void **)(self + 4) = r;
-    GXInitTexObjWrapMode(r, 1, 1);
-    fn_803C21AC(*(void **)(self + 4), 2, 0);
-    *(int *)(self + 0x14) = b;
-    q = fn_800F2DAC(p, lbl_80483A98 + 0x2e);
-    *(void **)(self + 8) = q;
-    GXInitTexObjWrapMode(q, 1, 1);
-    *(int *)(self + 0x18) = a;
-    c = 0x1103c;
-    *(void **)(self + 0xc) = fn_800F2DAC(p, lbl_80483A98 + 0x38);
-    *(int *)(self + 0x1c) = c;
-    *(int *)(self + 0x1c) = c;
+    self[0x94 / 4] = 1;
+    self[0x98 / 4] = 3;
+    context = fn_8012FDE8();
+    a = fn_800F2DAC(context, lbl_80483A98 + 0x11);
+    *(void **)(self + 1) = a.first;
+    GXInitTexObjWrapMode(a.first, 1, 1);
+    fn_803C21AC(*(void **)(self + 1), 2, 0);
+    *(void **)(self + 5) = a.second;
+    b = fn_800F2DAC(context, lbl_80483A98 + 0x2e);
+    *(void **)(self + 2) = b.first;
+    GXInitTexObjWrapMode(b.first, 1, 1);
+    *(void **)(self + 6) = b.second;
+    c = fn_800F2DAC(context, lbl_80483A98 + 0x38);
+    *(void **)(self + 3) = c.first;
+    self[7] = 0x1103c;
 }
 
