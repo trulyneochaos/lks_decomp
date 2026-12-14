@@ -206,6 +206,7 @@ typedef struct {
 typedef struct { unsigned int image1; unsigned int image2; unsigned int pad[1]; unsigned int is32bMipmap; unsigned int isCached; } GXTexRegionS;
 typedef struct { unsigned int tlut; unsigned int loadTlut0; unsigned short numEntries; } GXTlutObjS;
 typedef struct { unsigned int loadTlut1; GXTlutObjS tlutObj; } GXTlutRegionS;
+void GXLoadTexObjPreLoaded(int, int, int);
 extern unsigned char GXTexMode0Ids[8];
 extern unsigned char GXTexMode1Ids[8];
 extern unsigned char GXTexImage0Ids[8];
