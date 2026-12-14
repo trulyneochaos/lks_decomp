@@ -10,8 +10,8 @@ extern float fn_8032AADC(unsigned int, int);
 
 /* The assertion keeps `a` live but does not change the result: the original
    keeps the raw address in a register through both checks. */
-#define ADDR_ASSERT(a, line)                                                                       \
-    ((void)(ADDR_OK(a) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, lbl_8048D120 + 0x72, a), 0)))
+#define ADDR_ASSERT(a, line)                                                                        \
+    ((void)((ADDR_OK(a) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, lbl_8048D120 + 0x72, a), 0)), (a)))
 
 float fn_8032A364(int base, int* ptr, unsigned int idx, int direct, float t)
 {
