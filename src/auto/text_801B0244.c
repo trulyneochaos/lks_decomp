@@ -16,15 +16,14 @@ int fn_801B0244(int a, int n)
     void *p;
     int r;
 
-    if (n < 0) return 0;
-    if (n > 1) return 0;
-    f = lbl_8055B850;
+    if (n < 0 || n > 1) return 0;
+    f = lbl_8055B860;
     if (n == 1) {
         f = fn_8016F998();
     }
     p = fn_8015865C();
-    v = fn_80072160(lbl_804D846C);
-    r = __cvt_fp2unsigned(v + f);
+    v = fn_80072160(lbl_804D846C, f);
+    r = __cvt_fp2unsigned(lbl_8055B850 + (float)v);
     fn_80247354(p, 0, r);
     return 1;
 }
