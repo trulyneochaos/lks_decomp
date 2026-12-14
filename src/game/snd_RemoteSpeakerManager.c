@@ -45,9 +45,77 @@ void Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* state) 
         *state = 0;
     }
 }
+
+#pragma push
+extern void fn_8045BED0(const char *, int, const char *, ...);
+extern char lbl_80557AD8[];
+extern char lbl_804DFA50[];
+extern int AXRmtGetSamplesLeft(void);
+extern int AXRmtGetSamples(int, void *, int);
+extern void AXRmtAdvancePtr(int);
+extern void __ct__Q34nw4r3snd13RemoteSpeakerFv(char *);
+extern void fn_80283348(char *, char *);
+extern void fn_8028325C(char *);
+#pragma push
+void fn_80283CC8(void *self)
+{
+    char *base;
+    int i;
+    char *spk;
+    char buf[0x28];
+
+    if (lbl_80557AD8[0] == 0) {
+        base = lbl_804DFA50;
+        base[0] = 0;
+        for (spk = base + 0x38; spk < base + 0x2d8; spk += 0xa8)
+            __ct__Q34nw4r3snd13RemoteSpeakerFv(spk);
+        *(int *)(base + 0x6c) = 0;
+        *(int *)(base + 0x114) = 1;
+        *(int *)(base + 0x1bc) = 2;
+        *(int *)(base + 0x264) = 3;
+        lbl_80557AD8[0] = 1;
+    }
+    base = lbl_804DFA50;
+    if (base + 8 != (char *)0x0) {
+    }
+    if (self != base + 8)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BEE0, 0x89, lbl_8047BEE0 + 0x66);
+    if (AXRmtGetSamplesLeft() >= 0x28) {
+        spk = base + 0x38;
+        for (i = 0; i < 4; i++) {
+            if (*(int *)(base + 0x40) == 4) {
+                if (AXRmtGetSamples(i, buf, 0x28) != 0x28)
+                    fn_8045BED0(lbl_8047BEE0, 0x99, lbl_8047BEE0 + 0xa2);
+            }
+            fn_80283348(spk, buf);
+            fn_8028325C(spk);
+            base += 0xa8;
+            spk += 0xa8;
+        }
+        AXRmtAdvancePtr(0x28);
+    }
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_80283CC8.c
 #pragma push
+extern char lbl_804DFA50[];
+typedef struct Speaker Speaker;
+struct Speaker {
+    char pad[0x38];
+    int unk38;
+    char pad3c[0x6c];
+    int unkA8;
+};
+typedef struct RemoteSpeakerManager RemoteSpeakerManager;
+struct RemoteSpeakerManager {
+    char unk00;
+    char pad01[0x7];
+    char alarm[0x30];
+    int playing[4];
+    Speaker speakers[4];
+};
 
 #pragma pop
