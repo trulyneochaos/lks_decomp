@@ -38,6 +38,7 @@ int fn_8023D554(int a, char *b)
         OSReport(lbl_804775C0 + 0x8e);
         return 0;
     }
+    fn_8023CC10(o);
     f2 = fn_80052B98(b + 0x10);
     o->unk_28 = f2;
     v = fn_80073314(p, lbl_80557A6C);
