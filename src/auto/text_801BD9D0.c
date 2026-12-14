@@ -19,7 +19,39 @@ typedef struct {
     void *p814;
 } Obj0;
 
+typedef struct {
+    char pad[0x800];
+    int state;
+    char after[0x28];
+} ObjS;
+
 extern char lbl_80471B9D[];
 extern char lbl_804A5882[];
 extern char lbl_804A5893[];
 extern void *lbl_80555E84;
+
+extern int OSReport(const char *, ...);
+void fn_801BD9D0(Obj0 *self)
+{
+    Obj *o = (Obj *)self;
+
+    if (fn_801917E0(self->p814, 0xb)) {
+        ((char *)self)[0x1] = 1;
+        fn_801BD2E8(o);
+    }
+    fn_801BF518();
+    OSReport(lbl_80471B9D + 0x264, lbl_804A5882);
+    switch (*(int *)((char *)self + 0x800)) {
+    case 0:
+        fn_801BECF0(o, lbl_80555E84, 0x1a0, 1, 1);
+        break;
+    case 1:
+        (*(Vtbl **)o)->fn3(o, lbl_80555E84, 0x1a0, 1, 1);
+        break;
+    }
+    fn_801BD27C();
+    if (fn_801A6500() == 0) {
+        if (fn_801A68C0(o))
+            OSReport(lbl_80471B9D + 0x2a8, lbl_804A5882);
+    }
+}
