@@ -1,4 +1,5 @@
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 
 class CObj80139D30
 {
@@ -28,23 +29,19 @@ extern "C" CObj80139D30 *fn_80139D30(CObj80139D30 *self, unsigned int a, unsigne
 
 extern "C" int fn_80139D90(void *arg)
 {
-    CObj80139D30 *p = 0;
+    void *p;
     int ret = 0;
-    char *e = 0;
 
     if (lbl_805577D8 == 0) {
-        p = (CObj80139D30 *)fn_800733DC(0x93c, arg);
+        p = fn_800733DC(0x93c, arg);
         if (p != 0) {
-            try {
-                fn_80139D30(p, 0, 0, 0);
-            } catch (...) {
-                fn_8007347C(p, arg);
-                fn_803C7660(0, 0, 0);
-            }
+            fn_80139D30((CObj80139D30 *)p, 0, 0, 0);
+        } else {
+            fn_8007347C(p, arg);
+            fn_803C7660(0, 0, 0);
         }
-        lbl_805577D8_obj = p;
+        lbl_805577D8_obj = (CObj80139D30 *)p;
         ret = 1;
     }
-    (void)e;
     return ret;
 }
