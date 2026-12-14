@@ -1520,25 +1520,24 @@ unsigned short GKI_get_buf_size(int p)
 
 int* GKI_read_mbox(unsigned int n)
 {
-    int t = GKI_get_taskid();
-    int* r = 0;
-    if ((unsigned char)t < 8) {
-        int* e;
-        int* slots;
+    unsigned int t = (unsigned char)GKI_get_taskid();
+    int* p = 0;
+
+    if (t < 8) {
+        int* head;
         if (n >= 4)
             return 0;
         GKI_disable();
-        slots = (int*)(gki_cb + 0x30000 - 0x7720 + ((unsigned char)t) * 16);
-        e = (int*)slots[(unsigned char)n];
-        if (e != 0) {
-            r = e + 2;
-            slots[(unsigned char)n] = *e;
-            *e = 0;
-            *(unsigned char*)((char*)e + 6) = 1;
+        head = *(int**)(gki_cb + 0x288E0 + t * 4 + (unsigned char)n * 4);
+        if (head != 0) {
+            p = head + 2;
+            *(int**)(gki_cb + 0x288E0 + t * 4 + (unsigned char)n * 4) = *(int**)head;
+            *(int**)head = 0;
+            *((unsigned char*)head + 6) = 1;
         }
         GKI_enable();
     }
-    return r;
+    return p;
 }
 
 void* GKI_dequeue(int* p)
@@ -1565,7 +1564,7 @@ void* GKI_dequeue(int* p)
 
 void* GKI_remove_from_queue(int* p, int node)
 {
-    int* prev;
+    int* pprev;
     int* cur;
     int ret;
     GKI_disable();
@@ -1573,17 +1572,17 @@ void* GKI_remove_from_queue(int* p, int node)
         GKI_enable();
         ret = (int)GKI_dequeue(p);
     } else {
-        prev = (int*)(node - 8);
+        pprev = (int*)(node - 8);
         cur = (int*)(p[0] - 8);
         for (;;) {
-            if (*(unsigned int*)cur == (unsigned int)prev) {
-                *(int*)cur = *prev;
+            if (*(unsigned int*)cur == (unsigned int)pprev) {
+                *(int*)cur = *pprev;
                 if ((unsigned int)node == (unsigned int)p[1]) {
                     p[1] = (int)cur + 8;
                 }
                 *(unsigned short*)((char*)p + 8) = *(unsigned short*)((char*)p + 8) - 1;
-                *prev = 0;
-                *(unsigned char*)((char*)prev + 6) = 1;
+                *pprev = 0;
+                *(unsigned char*)((char*)pprev + 6) = 1;
                 GKI_enable();
                 ret = node;
                 break;
@@ -1661,7 +1660,7 @@ extern char lbl_805573C8[4];
 extern char lbl_805573D0[4];
 extern unsigned char ProductAreaAndStringTbl[];
 extern unsigned char ProductGameRegionAndStringTbl[];
-void GKI_exception(void);
+void GKI_exception(unsigned short, const char *);
 
 int GKI_os_malloc(void);
 
