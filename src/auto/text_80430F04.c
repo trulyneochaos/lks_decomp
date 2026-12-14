@@ -3305,16 +3305,15 @@ void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f)
 }
 
 extern unsigned int lbl_80553FF0[];
-void fn_80431DCC(void *self, unsigned char *arg)
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80431DCC(void *self, const unsigned char *arg)
 {
     unsigned char *data;
     lbl_80553FF0[0] = 0;
     data = *(unsigned char **)(arg + 0x10);
-    (*(void (**)(void *, void *))(*(unsigned char **)self + 0x5c))(self, data + 0x10);
+    ((GuiComponent8043 *)self)->vf21(data + 0x10);
 }
-
-#pragma push
-#pragma cplusplus on
 extern "C" void fn_80431DF0(void **o, unsigned char *a) {
     ((GuiComponent8043 *)o)->vf21(*(unsigned char **)(a + 0x10) + 0x10);
 }
