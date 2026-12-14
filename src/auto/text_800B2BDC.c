@@ -11,8 +11,8 @@ class Object800B2BDC {
 public:
     V40(0) V40(1) V40(2)
     V4(30) V4(31) V4(32) V4(33) V4(34)
-    virtual void v35a();
-    virtual unsigned short slot23C();
+    V40(4) V40(5) V40(6) V40(7) V40(8)
+    virtual void vslot23c();
 };
 
 #undef V4
@@ -27,14 +27,16 @@ extern "C" void fn_800B2BDC(char *self, int mode, unsigned int mask, int flag)
     unsigned int i = 0;
 
     if (mode != 0)
-        return;
-    for (; i < 0x40; i++) {
-        Object800B2BDC *object = *entry;
-        if (object != 0) {
-            if ((mask & (1 << fn_8011360C(object))) && flag >= 0)
-                object->v23c();
-        }
+        goto out;
+    goto loop;
+    goto out;
+loop:
+    do {
+        if (*entry != 0 && (mask & (1 << fn_8011360C(*entry))) && flag >= 0)
+            (*entry)->v23c();
         entry++;
-    }
+        i++;
+    } while (i < 0x40);
+out:;
 }
 #pragma optimize_for_size reset
