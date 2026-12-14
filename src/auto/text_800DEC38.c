@@ -41,7 +41,7 @@ extern "C" int fn_800DEC38(char *self, void *src)
         try {
             fn_800DEB18();
         } catch (...) {
-            operator delete(dest, base);
+            fn_8007347C(dest, base);
             fn_803C7660(0, 0, 0);
         }
     }
