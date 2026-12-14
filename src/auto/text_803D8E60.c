@@ -864,6 +864,17 @@ void WriteFPSCR(unsigned int *value);
 extern unsigned char gTRKState[];
 void TRKTargetSetInputPendingPtr(void *p);
 
+extern unsigned int g_CurrentSequence[];
+extern void TRK_memset(void *dst, int val, unsigned long n);
+extern int TRKWriteUARTN(const void *data, unsigned long length);
+int TRKTargetStop(void);
+unsigned int trk_next_id(unsigned int *seq);
+
+#define kNoError 0
+#define kInvalidProcessId 0x196
+#define kOsError 0x211
+#define kInvalidThreadId 0x1F0
+
 int TRKTargetStop(void);
 
 int TRKTargetStopped(void);
