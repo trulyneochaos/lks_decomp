@@ -13,7 +13,7 @@ extern "C" int lbl_805575DC;
 extern "C" void *lbl_80557568;
 extern "C" char lbl_8049D6C8[];
 extern "C" char lbl_8049D6D8[];
-extern "C" char lbl_8046CF70[];
+extern "C" char *lbl_8046CF70[];
 extern "C" char lbl_80555040[];
 
 class View {
