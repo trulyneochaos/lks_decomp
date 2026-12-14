@@ -5,6 +5,7 @@ typedef struct {
     char pad[0x10];
     char a[0x68];
     char b[0x68];
+    unsigned char pad2[8];
     unsigned char e8;
 } Obj;
 
@@ -14,14 +15,14 @@ void fn_80126544();
 void dtor_80126C34();
 void fn_8012658C();
 void __construct_array();
-void *fn_801278FC(void *p)
+Obj *fn_801278FC(Obj *p)
 {
     fn_80126508(p);
     *(void **)p = lbl_8049EE6C;
-    __construct_array((char *)p + 0x10, fn_80126544, dtor_80126C34, 0x68, 2);
-    *(unsigned char *)((char *)p + 0xe8) = 0;
-    fn_8012658C((char *)p + 0x10);
-    fn_8012658C((char *)p + 0x78);
+    __construct_array(p->a, fn_80126544, dtor_80126C34, 0x68, 2);
+    p->e8 = 0;
+    fn_8012658C(p->a);
+    fn_8012658C(p->b);
     return p;
 }
 
