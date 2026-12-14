@@ -1688,6 +1688,8 @@ void bta_sys_disable(void)
 }
 #pragma pop
 extern unsigned char appl_trace_level;
+extern const char lbl_804C9048[];
+extern const char lbl_804C905C[];
 void bta_sys_set_trace_level(unsigned char a) {
     appl_trace_level = a;
 }
