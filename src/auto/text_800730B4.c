@@ -9,15 +9,13 @@ void fn_800730B4(unsigned char *p, unsigned int idx)
 
 char *fn_800730CC(unsigned char *p)
 {
-    int t;
     if (*(int *)(p + 8) == 0) {
         return 0;
     }
-    t = *p;
-    if (t == 2) {
-        return (char *)p + 0xc;
-    }
-    if (t < 2 && t >= 1) {
+    switch (*p) {
+    case 1:
+        return (char *)p + 12;
+    case 2:
         return (char *)p + 0xc;
     }
     return 0;
@@ -51,16 +49,17 @@ extern int MEMGetTotalFreeSizeForExpHeap(int);
 extern int MEMGetAllocatableSizeForFrmHeapEx(int, int);
 int fn_800731B4(unsigned char *p)
 {
-    int q = *(int *)(p + 8);
+    char *q = *(char **)(p + 8);
+    int r;
     if (q == 0) {
         return 0;
     }
     switch (*p) {
-    case 1:
-        return MEMGetTotalFreeSizeForExpHeap(q);
     case 2:
-        return MEMGetAllocatableSizeForFrmHeapEx(q, (signed char)p[1]);
+        return MEMGetAllocatableSizeForFrmHeapEx((int)q, (signed char)p[1]);
+    case 1:
+        return MEMGetTotalFreeSizeForExpHeap((int)q);
     }
-    return *(int *)(q + 0x1c) - q;
+    return *(int *)(q + 0x1c) - (int)q;
 }
 
