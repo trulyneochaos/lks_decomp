@@ -12,5 +12,3 @@ extern void OSReport(const char*, ...);
 extern int fn_800AEE70();
 extern void* fn_800B4634(int, int);
 typedef struct { int pad[0x44/4]; void (*fn)(void*); } Vtbl44;
-extern int fn_800AEE70();
-extern void* fn_800B4634(int, int);
