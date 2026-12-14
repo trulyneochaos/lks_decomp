@@ -11,6 +11,6 @@ int fn_80052AA4(void *);
 void *fn_8007CAA0(void *);
 float fn_80052B98(void *);
 void fn_80181478(float *, float *, float *, float *);
-int fn_80185C4C(void *, int, int, void *, int, int, signed char, int, int, float, float, float);
+int fn_80185C4C(void *, int, void *, int, bool, signed char, float *, float, float, float, float);
 int fn_801853A8(unsigned int, char *);
 }
