@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 typedef struct {
     float x, y, z;
