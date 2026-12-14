@@ -5,7 +5,7 @@ typedef struct Obj8026EF4C {
     char pad[0xc];
     void *unk_10;
     int key;
-} Obj8026EF4C; Obj8026EF4C;
+} Obj8026EF4C;
 
 extern void *lbl_80557568;
 extern float lbl_8055CC48;
