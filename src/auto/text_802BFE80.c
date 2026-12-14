@@ -20,7 +20,7 @@ typedef struct Request {
     SubObj *obj;
     char *unk4;
     u8 pad8[4];
-    int unkc;
+    struct Cmd *unkc;
     int result;
 } Request;
 
@@ -36,7 +36,7 @@ extern void *fn_8005631C(void *mgr, u32 id);
 extern void fn_8014D3D4(SubObj *obj);
 extern u8 fn_8014D0B8(SubObj *obj);
 extern void fn_802BFFAC(void *out);
-extern void fn_802BFFDC(void *out, Cmd *cmd, short a, int b);
+extern void fn_802BFFDC(void *out, void *obj, short a, int b);
 extern void fn_802BFFC0(void *out, const void *value);
 extern void fn_8014E44C(SubObj *obj, int val);
 extern char lbl_80483DB0;
