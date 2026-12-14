@@ -20,8 +20,17 @@ extern void OSReport(const char *, ...);
 extern void fn_802322A0(void);
 extern void fn_802345F8(int, int);
 extern void fn_80232BEC(void *, int);
-
 extern char *lbl_80478388[4];
+
+static inline char *lnk80478388(int mode)
+{
+    char *seg[4];
+    seg[0] = *(char **)&lbl_80478388[0];
+    seg[1] = *(char **)&lbl_80478388[1];
+    seg[2] = *(char **)&lbl_80478388[2];
+    seg[3] = *(char **)&lbl_80478388[3];
+    return *(char **)((char *)seg + mode * 4);
+}
 void fn_802490E4(Entry *e)
 {
     u8 a;
