@@ -6,7 +6,7 @@ extern const float lbl_8055A6C8;
 void fn_80339358(void* p, int arg, int a, int b, int c, int d);
 void fn_8012BA28(void) {
     lbl_805577A0 += lbl_8055A6C8;
-    if (lbl_805577A0 > lbl_8055A6C8)
+    if (lbl_8055A6C8 < lbl_805577A0)
         lbl_805577A0 -= lbl_8055A6C8;
 }
 
