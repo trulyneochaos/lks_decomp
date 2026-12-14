@@ -2896,8 +2896,53 @@ int WPADIsSpeakerEnabled(int index);
 
 unsigned char WPADGetSpeakerVolume(void);
 
-#pragma global_optimizer off
-extern unsigned char _speakerVolume;
+extern unsigned char label_804CDEE8[];
+extern unsigned char label_804CDEF8[];
+extern unsigned char* fn_memcpy(void*, const void*, unsigned long);
+extern unsigned char* fn_memset(void*, int, unsigned long);
+extern void LogMsg_0(int, const char*);
+extern void LogMsg_1(const char*);
+extern void fn_GKI_init_q(int*);
+extern void fn_btu_stop_timer(int);
+extern void fn_btu_start_timer(void*, short, int);
+
+int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
+{
+    int i;
+    RFC_CB* cb = (RFC_CB*)rfc_cb;
+    unsigned char* p_mcb = &cb->scn;
+
+    if (p_mcb[0x55]) {
+        if (memcmp((void*)bd_addr, p_mcb + 0x64, 6) == 0) {
+            if (cb->trace >= 4)
+                LogMsg_0(0x90003, (const char*)label_804CDEE8);
+        }
+        for (i = 0; i < cb->max_chan; i++)
+            if (p_mcb[i * 0x78] == 0)
+                break;
+    } else {
+        i = cb->max_chan;
+    }
+
+    if (i >= cb->max_chan)
+        return 0;
+
+    p_mcb += i * 0x78;
+    if (p_mcb[0] != 0)
+        return 0;
+
+    fn_memset(p_mcb, 0, 0x78);
+    fn_memcpy(p_mcb + 0x62, (void*)bd_addr, 6);
+    fn_GKI_init_q((int*)(p_mcb + 0x18));
+    p_mcb[0x6d] = is_initiator;
+    if (cb->trace >= 4)
+        LogMsg_1((const char*)label_804CDEF8);
+    *(unsigned char**)(p_mcb + 0x10) = p_mcb;
+    fn_btu_start_timer(p_mcb, 0xb, 0x3c);
+    cb->scn = i;
+    return (int)p_mcb;
+}
+
 void WPADSetSpeakerVolume(unsigned int value);
 
 int IsBusyStream(int index);
