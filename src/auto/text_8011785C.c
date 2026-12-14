@@ -4,6 +4,7 @@ extern char lbl_8049719D[];
 extern char lbl_8049717D[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 struct In8011 { int pad[3]; int v; };
+struct List8011 { unsigned char pad[5]; unsigned char m5; };
 struct Out8011 { struct In8011 *in; };
 
 static struct In8011 *lbl_8011781C(struct In8011 *p)
