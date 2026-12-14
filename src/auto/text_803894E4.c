@@ -31,7 +31,7 @@ public:
     virtual void s54();
     virtual Returned8038 *s58(const void *, int);
     virtual void s5C();
-    virtual void s60(int, int, int);
+    virtual void s60(const void *, int, int);
     virtual void s64();
     virtual unsigned char s68();
     virtual void s6C();
