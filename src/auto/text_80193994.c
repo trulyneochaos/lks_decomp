@@ -6,15 +6,15 @@ typedef struct Obj_80193994 { char pad[0x10]; int idx; } Obj_80193994;
 
 extern char lbl_8046E7A4[];
 extern void __ptmf_scall(void *, int, void *);
-void fn_80193994(Obj_80193994 *self)
+#pragma use_lmw_stmw on
+extern "C" int fn_80193994(Obj_80193994 *self)
 {
-    volatile char buf[0x38];
-    PMF_80193994 *src = (PMF_80193994 *)lbl_8046E7A4;
-    PMF_80193994 *dst = (PMF_80193994 *)buf;
-    int i;
+    typedef void (Obj_80193994::*Handler)();
+    Handler handlers[5];
+    Handler *src = (Handler *)lbl_8046E7A4;
 
-    for (i = 0; i < 5; i++)
-        dst[i] = src[i];
-    __ptmf_scall(self, 0, (char *)buf + self->idx * 0xc);
-    self->idx = self->idx;
+    for (int i = 0; i < 5; i++)
+        handlers[i] = src[i];
+    (self->*handlers[self->idx])();
+    return self->idx;
 }
