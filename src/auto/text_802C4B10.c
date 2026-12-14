@@ -39,9 +39,9 @@ typedef struct {
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int fn_802C4B10(Obj *self, VObj *other)
+extern "C" int fn_802C4B10(Obj *self, CompareObj *other)
 {
-    if (((int (*)(VObj *))other->vtable[12])(other) != 8)
+    if (other->getType() != 8)
         return 0;
     if (other->f3c != self->f3c)
         return 0;
