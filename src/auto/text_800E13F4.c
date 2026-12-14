@@ -11,7 +11,7 @@ typedef struct
   int n;
   char pad2[0x10];
   int m;
-  char pad3[0xac];
+  char pad3[0xb4];
   char *d;
 } VClip;
 
