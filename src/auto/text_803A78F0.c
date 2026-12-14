@@ -1456,12 +1456,13 @@ void cbForStoreErrorCode2(void)
 
 int CategorizeError(unsigned int msg)
 {
-    unsigned int uMsg = msg & 0xFFFFFF;
+    unsigned int uMsg;
 
     if (msg == 0x20400) {
         LastError = msg;
         return 1;
     }
+    uMsg = msg & 0xFFFFFF;
     if (uMsg == 0x62800 || uMsg == 0x23A00 || uMsg == 0x53000 || uMsg == 0xB5A01) {
         return 0;
     }
@@ -1470,7 +1471,7 @@ int CategorizeError(unsigned int msg)
             return 0;
         }
     }
-    NumInternalRetry++;
+    (*(volatile int *)&NumInternalRetry)++;
     if (*(volatile int *)&NumInternalRetry == 2) {
         if (uMsg == LastError) {
             LastError = uMsg;
@@ -1935,10 +1936,7 @@ unsigned int __DVDGetCoverStatus(void)
     }
     reg = DVDLowGetCoverRegister();
     time = __OSGetSystemTime();
-    {
-        unsigned int hi = LastResetEnd_80557EE8;
-        time -= (long long)(((unsigned long long)hi << 32) | lbl_80557EEC);
-    }
+    time -= (long long)(((long long)LastResetEnd_80557EE8 << 32) | lbl_80557EEC);
     if (time < (*(volatile unsigned int*)0x800000F8 >> 2) / 1000 * 100) {
         return 0;
     }
@@ -1969,6 +1967,8 @@ void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
 extern void cbForStateGettingError(void);
+#pragma push
+#pragma optimization_level 2
 void stateCoverClosed_803AA854(void)
 {
     unsigned int state = CurrCommand;
@@ -1994,7 +1994,7 @@ void stateCoverClosed_803AA854(void)
         return;
     case 28:
         MotorState_80557EF0 = 0;
-        *(volatile int*)(executing + 0xc) = 1;
+        *(int*)(executing + 0xc) = 1;
         stateBusy_803AB678(executing);
         return;
     default:
@@ -2005,7 +2005,7 @@ void stateCoverClosed_803AA854(void)
     DVDLowSetSpinupFlag(1);
     DVDLowReset((void (*)(void))cbForStateReset);
 }
-
+#pragma pop
 void ResetAlarmHandler(void* alarm, void* context);
 void cbForStateReset(unsigned int intType)
 {
@@ -2341,7 +2341,7 @@ void cbForNandSeek1(unsigned int addr)
     if (addr == 0x80) {
         if (NANDReadAsync(file, block + 0x80, 0x80, cbForNandRead, base + 0x8c) != 0) {
             *(int*)(block + 0x18) = 1;
-            if (NANDWriteAsync(file, block + 0x80, 0x80, cbForNandWrite, base + 0x8c) != 0
+            if (NANDWriteAsync(file, block, 0x80, cbForNandWrite, base + 0x8c) != 0
                 && NANDCloseAsync(file, cbForNandClose, base + 0x8c) != 0
                 && Callback != 0) {
                 Callback(2, 0);
