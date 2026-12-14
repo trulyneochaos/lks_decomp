@@ -3,7 +3,7 @@
 struct S800C1014 {
     void* vtbl;                 /* 0x00 */
     char pad_04[0x15];          /* 0x04 */
-    unsigned char f19;          /* 0x19 */
+    signed char f19;            /* 0x19 */
     char pad_1a[0x1e];          /* 0x1a */
     unsigned char f38;          /* 0x38 */
     float f3c;                  /* 0x3c */
