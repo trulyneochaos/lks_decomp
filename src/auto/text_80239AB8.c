@@ -1,6 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 typedef unsigned char u8;
@@ -39,7 +38,7 @@ void* fn_80239AB8(u8* self, u32 a, const s32* src, u32 b, char* name, u32 c, u32
         entry = (Entry*)(self + idx * 0x1b8 + 0x13d0);
         *(u32*)(self + 0x4ad0) = (idx + 1) & 0x1f;
         OSUnlockMutex(self + 0x4ad4);
-        *(u32*)entry = 1;
+        entry->state = 1;
         entry->unk4 = a;
         entry->count = b;
         for (i = 0; i < entry->count; i++) {
