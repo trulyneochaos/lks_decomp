@@ -9,6 +9,15 @@ extern int fn_8007C0BC(void *p);
 extern float lbl_80559CAC;
 
 #pragma cplusplus on
+class Obj800DA940 {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14();
+    virtual void slot18(Vec3f *pos);
+};
+
 class Comp800DA940 {
 public:
     virtual void slot08();
@@ -42,11 +51,11 @@ void fn_800DA940(char *self, int id, char *receiver)
     char *obj;
     char *comp;
 
-    if (*(unsigned char *)(self + 0x18) != 0 && *(unsigned char *)(self + 0x18) != 0xff) {
+    if (*(unsigned char *)(self + 0x18) != 0 && *(unsigned char *)(self + 0x18) < 0xff) {
         obj = (char *)fn_8005631C(&lbl_80557568, 1);
         if (obj != 0) {
             (*(void (**)(char *, Vec3f *))(*(int *)obj + 0x18))(obj, &pos);
-            if (fn_80056880(&pos, (Vec3f *)(self + 0x980)) >= lbl_80559CAC) {
+            if ((1.0f - fn_80056880(&pos, (Vec3f *)(self + 0x980))) > 0.0f) {
                 switch (id) {
                 case 0:
                 case 1:
