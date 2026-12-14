@@ -10,8 +10,7 @@ extern void fn_80276F64(void *, void *);
 
 typedef struct {
     char pad0[0x08];
-    u16 f8;
-    char pad0a[0x14];
+    u16 f8;    char pad0a[0x14];
     u16 f1e;
     char pad20[0x04];
     u16 f24;
@@ -30,19 +29,34 @@ int fn_80275494(Unk80275494 *self)
     u32 level;
     u16 tmp[15];
 
+    level = OSDisableInterrupts();
     if (self->f1e == 0) {
-        level = OSDisableInterrupts();
         OSRestoreInterrupts(level);
         return 1;
     }
-
     level = OSDisableInterrupts();
     if (self->f1e == 0) {
         OSRestoreInterrupts(level);
     } else {
         OSRestoreInterrupts(level);
-        tmp[0] = self->f1e;
+        tmp[0] = self->f8;
     }
-
+    (void)level;
+    tmp[0] = self->f8;
+    tmp[1] = 0;
+    tmp[2] = self->f24;
+    tmp[3] = 0;
+    tmp[4] = self->f28;
+    tmp[5] = 0;
+    tmp[6] = self->f2c;
+    tmp[7] = 0;
+    tmp[8] = self->f30;
+    tmp[9] = 0;
+    tmp[10] = self->f34;
+    tmp[11] = 0;
+    tmp[12] = 0;
+    tmp[13] = 0;
+    tmp[14] = 0;
+    fn_80276F64(self, tmp);
     return 0;
 }
