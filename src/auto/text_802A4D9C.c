@@ -73,11 +73,9 @@ extern "C" void fn_802A4D9C(char *self, char *obj, char *out)
 {
     char *data = *(char **)(out + 0x10);
     char *src;
-    char *key;
     int flag;
 
     src = fn_8014CF58(data);
-    key = *(char **)(out + 0x10);
     fn_8004ED0C(out, *(int *)(obj + 0x18), 1);
     *(short *)(src + 0x12) = *(short *)(obj + 6);
     ((void (*)(void *, int))*(void **)(*(char **)out + 0xcc))(out, *(short *)(obj + 4));
