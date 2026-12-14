@@ -599,6 +599,37 @@ extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
 extern int __OSGetInterruptHandler(int);
 #pragma scheduling off
+int EXIAttach(int chan, EXICallback extCallback)
+{
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    int enabled;
+
+    if (!__EXIProbe(chan) || exi->extCallback) {
+        return 0;
+    }
+    enabled = OSDisableInterrupts();
+    if (!EXIGetID(chan, 0, &exi->id)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    enabled = OSDisableInterrupts();
+    if (exi->state & 8) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    if (!__EXIProbe(chan)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    exi->extCallback = extCallback;
+    *(volatile unsigned int *)(0xcd000000 + chan * 0x14 + 0x6800) =
+        (*(volatile unsigned int *)(0xcd000000 + chan * 0x14 + 0x6800) & 0x7f5) | 2;
+    __OSUnmaskInterrupts(0x10U >> (chan * 3));
+    exi->state |= 8;
+    OSRestoreInterrupts(enabled);
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
 void SetExiInterruptMask(int chan, EXIControl *exi) {
     const EXIControl *blocks = Ecb_8050D4D0;
     switch (chan) {
@@ -687,8 +718,71 @@ EXICallback EXISetExiCallback(int chan, EXICallback callback)
 #pragma scheduling reset
 extern int __EXIProbe(int);
 #pragma scheduling off
-int EXISelect(int chan, unsigned int dev, unsigned int freq) { return 1; }
-int EXIDeselect(int chan) { return 1; }
+extern volatile unsigned int __EXIRegs[0x10] : 0xCD006800;
+int EXISelect(int chan, unsigned int dev, unsigned int freq)
+{
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    unsigned int t;
+    volatile unsigned int *regs;
+    int enabled;
+
+    enabled = OSDisableInterrupts();
+    if ((exi->state & 4) || (chan != 2 &&
+        ((dev == 0 && !(exi->state & 8) && !__EXIProbe(chan)) ||
+         !(exi->state & 16) || exi->dev != dev))) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    exi->state |= 4;
+    regs = (volatile unsigned int *)((volatile char *)__EXIRegs + chan * 0x14);
+    t = *regs;
+    t = (t & 0x405) | (freq << 4);
+    t |= (1U << dev) << 7;
+    *regs = t;
+    if (exi->state & 8) {
+        switch (chan) {
+        case 0:
+            __OSMaskInterrupts(0x100000);
+            break;
+        case 1:
+            __OSMaskInterrupts(0x20000);
+            break;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+int EXIDeselect(int chan)
+{
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    unsigned long t;
+    volatile unsigned long *regs;
+    int enabled;
+
+    enabled = OSDisableInterrupts();
+    if (exi->state & 4) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    exi->state &= ~4;
+    regs = (volatile unsigned long *)((volatile char *)__EXIRegs + chan * 0x14);
+    t = *regs & 0x405;
+    *regs = t;
+    if (exi->state & 8) {
+        switch (chan) {
+        case 0:
+            __OSUnmaskInterrupts(0x100000);
+            break;
+        case 1:
+            __OSUnmaskInterrupts(0x20000);
+            break;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    if (chan == 2 || !(t & 0x80) || !__EXIProbe(chan))
+        return 1;
+    return 0;
+}
 #pragma scheduling reset
 extern unsigned long lbl_805541B0[8];
 #pragma scheduling off
