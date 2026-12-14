@@ -17,20 +17,17 @@ void fn_80209438(void *self, void *arg)
     struct Pack pack;
     unsigned int info[2];
     unsigned int i;
-    int j;
 
     CPackFile_1__9CPackFileFPc(&pack);
     GetPackageType__9CPackFileFPc(&pack, (char *)arg);
     OSReport(lbl_8047416C + 0x12);
-    for (j = 0; j < 0x19; j++) {
-        if (lbl_804A6950[j] == 0) {
+    for (i = 0; i < 0x19; i++) {
+        if (lbl_804A6950[i] == 0) {
             continue;
         }
-        if (GetFileFromPack__9CPackFileFPCcPv(&pack, lbl_804A6950[j], info)) {
-            fn_80209564(self, (void *)info[0], (char *)self + 4, info[1], j);
+        if (GetFileFromPack__9CPackFileFPCcPv(&pack, lbl_804A6950[i], info)) {
+            fn_80209564(self, (void *)info[0], (char *)self + 4, info[1], i);
         }
-    }
-    for (i = 0; i < 0x19; i++) {
     }
     OSReport(lbl_8047416C + 0x48);
     OSReport(lbl_8047416C + 0x7e, fn_80073194((char *)self + 4), fn_80073208((char *)self + 4));
