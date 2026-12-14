@@ -5,6 +5,7 @@ static int lbl_80556890_ = 0x3d;
 #define lbl_80556890 (*lbl_80556890_ptr)
 static int *const lbl_80556890_ptr = &lbl_80556890_;
 static int sfp_indirect(int x) { return lbl_80556890_ptr[0]; }
+extern int ind(int);
 extern float lbl_8055DF2C;
 extern void *fn_80166CB8(void *, int);
 extern unsigned char fn_80166050(void *, int);
