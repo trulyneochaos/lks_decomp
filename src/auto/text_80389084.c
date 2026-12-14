@@ -8,9 +8,9 @@ typedef unsigned long ulong;
 typedef struct Node Node;
 struct Node {
     Node *next;
-    unsigned char pad[5];
+    int unk4;
     unsigned char flag;
-    unsigned char pad2;
+    unsigned char pad;
     unsigned short id;
 };
 typedef struct Obj Obj;
@@ -21,35 +21,30 @@ struct Obj {
 #pragma optimize_for_size on
 void fn_80389084(char *self, unsigned int arg)
 {
-    char *list;
-    char *node;
-    char *obj;
+    Node *list;
+    Node *node;
+    Obj *obj;
 
-    node = *(char **)(self + 0x20);
-    list = self + 0x20;
-    goto check;
-    while (1) {
+    list = (Node *)(self + 0x20);
+    for (node = *(Node **)(self + 0x20); node != list; node = node->next) {
         if (node == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804B126C, 0x23d, lbl_804B1248);
         }
-        if (*(unsigned char *)(node + 0xe) == 0) {
+        if (node->flag == 0) {
             if (node == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804B126C, 0x23d, lbl_804B1248);
             }
-            obj = *(char **)(node + 8);
+            obj = *(Obj **)((char *)node + 8);
             if (node == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804B126C, 0x23d, lbl_804B1248);
             }
-            ((void (*)(char *, unsigned short, char *))(*(void **)(*(int *)obj + 0x1c)))(obj, *(unsigned short *)(node + 0xc), self);
+            ((void (*)(Obj *, unsigned short, char *))obj->vtable[7])(obj, node->id, self);
         }
-        node = *(char **)node;
-    check:
-        if (node == list) break;
     }
     if ((self[0xbb] & 1) || (arg & 1) == 0) {
-        char *v = *(char **)(self + 0x28);
+        Obj *v = *(Obj **)(self + 0x28);
         if (v != 0) {
-            ((void (*)(char *))(*(void **)(*(int *)v + 0x1c)))(v);
+            ((void (*)(Obj *))v->vtable[7])(v);
         }
     }
 }
