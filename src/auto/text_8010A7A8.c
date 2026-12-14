@@ -34,6 +34,8 @@ typedef struct {
     void *f4;
 } VtObj;
 
+typedef void *(*AllocFn)(void *, int);
+
 extern void fn_800728C0(void *);
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
