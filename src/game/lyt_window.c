@@ -85,22 +85,17 @@ void fn_8038EEE8(unsigned char *dst, unsigned char *self, unsigned int idx)
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8049376C[];
-void fn_8038EF70(char *self, unsigned int idx, unsigned char *src)
+void fn_8038EF70(unsigned char *self, unsigned int idx, const unsigned char *src)
 {
-    unsigned char a, b, c, d;
-    char *p;
+    unsigned char *slot;
     if (idx >= 4) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049376C, 0x222, lbl_8049376C + 0x32d);
     }
-    p = self + idx * 4;
-    a = src[0];
-    b = src[1];
-    p[0xe8] = a;
-    c = src[2];
-    p[0xe9] = b;
-    d = src[3];
-    p[0xea] = c;
-    p[0xeb] = d;
+    slot = self + idx * 4;
+    slot[0xe8] = src[0];
+    slot[0xe9] = src[1];
+    slot[0xea] = src[2];
+    slot[0xeb] = src[3];
 }
 #pragma pop
 
@@ -178,7 +173,7 @@ void UnbindAnimationSelf__Q34nw4r3lyt6WindowFPQ34nw4r3lyt13AnimTransform(char* p
     int i = 0;
     for (; i < *(unsigned char*)(p + 0x104); i++) {
         void* obj = *(void**)(*(char**)(p + 0x100) + off + 4);
-        (*(void (**)(void*, void*))(*(char**)obj + 0x14))(obj, a);
+        (*(void (**)(void*))(*(char**)obj + 0x14))(a);
         off += 8;
     }
     UnbindAnimationSelf__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform(p, a);
