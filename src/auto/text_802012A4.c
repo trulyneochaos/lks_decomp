@@ -29,10 +29,10 @@ static unsigned int arg_int(unsigned int* s)
     if (s[0] == 0) {
         value = s[1];
     } else {
-        ArgNames names;
+        ArgNameTable names;
         char message[64];
-        names = *(const ArgNames*)lbl_80473A48;
-        sprintf(message, lbl_8049D6D8, names.n[s[0]]);
+        names.a = *(const ArgNames*)lbl_80473A48;
+        sprintf(message, lbl_8049D6D8, names.p[s[0]]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, message);
         OSReport(lbl_8049D6C8, message);
