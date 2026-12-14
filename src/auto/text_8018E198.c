@@ -8,10 +8,9 @@ typedef unsigned char u8;
 typedef struct {
     int type;
     int ival;
-    int pad0[2];
     int itype;
     int iptr;
-    int pad1;
+    int pad0[3];
     int ftype;
     float fval;
     int utype;
