@@ -1402,6 +1402,7 @@ int nandCalcUsage(int* a, int* b, int* list)
     return r;
 }
 
+extern int USER_DIR_LIST_804C8BB0[];
 extern char *nandGetHomeDir(void);
 int NANDCheck(unsigned int blocks, unsigned int inodes, unsigned int *answer)
 {
@@ -1416,7 +1417,7 @@ int NANDCheck(unsigned int blocks, unsigned int inodes, unsigned int *answer)
     result = ISFS_GetUsage(nandGetHomeDir(), &homeBlocks, &homeInodes);
     if (result)
         return nandConvertErrorCode(result);
-    result = nandCalcUsage(&userBlocks, &userInodes, (int *)USER_DIR_LIST);
+    result = nandCalcUsage(&userBlocks, &userInodes, USER_DIR_LIST_804C8BB0);
     if (result)
         return nandConvertErrorCode(result);
 
