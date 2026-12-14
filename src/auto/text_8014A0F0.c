@@ -47,9 +47,3 @@ void fn_8014A0F0(char *self, char *arg)
         OSReport(&lbl_8055A92C + 0x27);
     }
 }
-extern char lbl_8055A92C;
-extern void fn_8014D184(char *p, float *out);
-extern int fn_8014D6A0(char *p);
-extern void OSReport(char *fmt, ...);
-extern void fn_8014A0E0(void *p, float v);
-extern void fn_8014A0E8(void *p, unsigned char v);
