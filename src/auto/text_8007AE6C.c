@@ -8,6 +8,7 @@ extern char lbl_80558A44[];
 extern char lbl_8045FDD0[];
 void fn_8007EE58(char *, float);
 void OSReport(char *, ...);
+
 void fn_8007AE6C(char *self, int a, float f)
 {
     float x = f;
