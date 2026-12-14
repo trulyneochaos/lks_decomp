@@ -63,7 +63,7 @@ void fn_8014AACC(char *self)
     for (; i < *(unsigned *)(self + 0xa48); i++, off += 4) {
         obj = *(Obj1 **)(self + off + 0x534);
         vfn = *(short (**)(Obj2 *))(obj->obj);
-        if (fn_800B3FB8(q, vfn(obj->obj)) == 0) {
+        if (fn_800B3FB8(q, objCall(obj->obj)) == 0) {
             fn_80148888(*(int *)(self + off + 0x534));
         }
     }
