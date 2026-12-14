@@ -12,31 +12,40 @@ typedef struct Obj_ {
 } Obj;
 
 extern short lbl_8055AA38;
-void fn_800B9C04(int self, int id)
+typedef struct {
+    unsigned char pad[0x24];
+    short (*fn_24)(void *);
+} VTbl800B;
+
+void fn_800B9C04(char *self, int id)
 {
-    int *p;
-    int i;
+    unsigned int n;
+    unsigned int m;
+    char *obj;
+    int (*vt)(void *);
 
     if (id == lbl_8055AA38) {
-        p = 0;
+        obj = 0;
     } else {
-        i = 0;
-        do {
-            p = *(int **)(*(int *)(self + 0x77f4) + i * 4);
-            if (p != 0) {
-                short v = ((short (*)(void *))((int **)*p)[9])(p);
-                if (id == v) {
-                    p = *(int **)(*(int *)(self + 0x77f4) + i * 4);
-                    break;
+        n = 0;
+        m = 0;
+        while (n < 0x5f) {
+            obj = *(char **)(*(int *)(self + 0x77f4) + m);
+            if (obj != 0) {
+                vt = (int (*)(void *))((void **)*(void **)obj)[9];
+                if (id == ((short (*)(void *))vt)(obj)) {
+                    obj = *(char **)(*(int *)(self + 0x77f4) + n * 4);
+                    goto out;
                 }
             }
-            i++;
-        } while (i < 0x5f);
-        if (i >= 0x5f) {
-            p = 0;
+            n++;
+            m += 4;
         }
+        obj = 0;
+    out:
+        ;
     }
-    if (p != 0) {
-        ((void (*)(void *))((int **)*p)[33])(p);
+    if (obj != 0) {
+        ((void (*)(void *))((void **)*(void **)obj)[0x21])(obj);
     }
 }
