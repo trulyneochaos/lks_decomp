@@ -9,7 +9,7 @@ extern int OSReport(const char *, ...);
 extern int fflush(void *);
 
 typedef struct {
-    char pad[8];
+    char pad[0x708];
     char buf[0x700];
 } Buf80077ACC;
 
@@ -19,6 +19,7 @@ void fn_80077ACC(char *this, int *arg)
     int i;
     int stride = n << 3;
     char *p;
+    Buf80077ACC b;
 
     p = *(char **)(this + 8) - stride;
     for (i = n; i > 0; i--) {
@@ -33,13 +34,13 @@ void fn_80077ACC(char *this, int *arg)
             case 2:
             case 3: {
                 char *s = *(char **)(p + 4);
-                char *d = (char *) (void *) arg;
+                char *d = b.buf;
                 while (s[0] == 'W' && s[1] == 'x') {
                     *d++ = 0x1b;
                     s += 3;
                     *d++ = *s++;
                 }
-                OSReport(lbl_8045F69C + 0x1ee, (char *) (void *) arg);
+                OSReport(lbl_8045F69C + 0x1ee, b.buf);
                 break;
             }
             default:
