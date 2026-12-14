@@ -16,3 +16,12 @@ extern "C" void *memset(void *, int, unsigned long);
 extern "C" void fn_801CAF1C(void *, int, void *, int);
 extern "C" void fn_801C2FC8(void *, void *);
 extern "C" void fn_8019EBF0(void *);
+
+extern "C" void fn_8029FE60(char *self, int arg) {
+    char buf[0x26c];
+    memset(buf + 0x14, 0, 0x258);
+    fn_801CAF1C(buf, arg, buf + 0x14, 0x258);
+    ((V *)(self + 0x7c))->v16();
+    fn_801C2FC8(self + 0x7c, buf + 0x14);
+    fn_8019EBF0(self + 0x7c);
+}
