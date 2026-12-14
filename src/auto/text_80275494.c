@@ -9,7 +9,9 @@ extern void OSRestoreInterrupts(u32);
 extern void fn_80276F64(void *, void *);
 
 typedef struct {
-    char pad0[0x1e];
+    char pad0[0x08];
+    u16 f8;
+    char pad0a[0x14];
     u16 f1e;
     char pad20[0x04];
     u16 f24;
@@ -22,3 +24,25 @@ typedef struct {
     u16 f32;
     u16 f34;
 } Unk80275494;
+
+int fn_80275494(Unk80275494 *self)
+{
+    u32 level;
+    u16 tmp[15];
+
+    if (self->f1e == 0) {
+        level = OSDisableInterrupts();
+        OSRestoreInterrupts(level);
+        return 1;
+    }
+
+    level = OSDisableInterrupts();
+    if (self->f1e == 0) {
+        OSRestoreInterrupts(level);
+    } else {
+        OSRestoreInterrupts(level);
+        tmp[0] = self->f1e;
+    }
+
+    return 0;
+}
