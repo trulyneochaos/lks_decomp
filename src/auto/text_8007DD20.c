@@ -16,21 +16,39 @@ extern void fn_8007DE44(void *, int, int *);
 extern void fn_8007FC28(void *, void *);
 extern void fn_8007FBD8(void *, void *);
 extern void fn_8007D9F4(void *, void *, int);
-int fn_8007DD20(void *self, void *entry)
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+int fn_8007DD20(char *self, char *entry)
 {
     int a;
     int b;
     int c;
     int d;
     int e;
+    int f;
+    int g;
 
-    fn_8007C9BC(&a, *(int *)((char *)entry + 4));
-    fn_80332888(&a);
-    c = a;
-    d = fn_803327B0(&c, &b);
-    if ((unsigned int)d == 0) {
+    if (fn_8007BBAC(entry) == 0)
+        return 0;
+    fn_8007C9BC(&c, *(int *)(entry + 4));
+    fn_80332888(&c);
+    b = c;
+    d = fn_803327B0(&b, &a);
+    if (d == 0) {
         OSReport(lbl_8045FDD0 + 0xe5, lbl_80498108);
         return 0;
     }
+    if (fn_8007C0BC(self) != 0) {
+        f = fn_803307F8(&c, 0);
+        e = 0;
+        fn_8007DE44(self, e, &f);
+        if (f == 0) {
+            OSReport(lbl_8045FDD0 + 0x101, lbl_80498108);
+            return 0;
+        }
+    }
+    fn_8007FC28(self, entry);
+    fn_8007FBD8(self, entry);
+    fn_8007D9F4(self, entry, 0);
     return 1;
 }
