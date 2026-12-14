@@ -2628,15 +2628,37 @@ void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4)
     __end_80412DB8: ;
 }
 
+extern char lbl_804CE398[];
+extern char lbl_804CE3C4[];
+extern void sdpu_release_ccb(unsigned char *self);
+void sdp_disconnect_ind(int id, int a2)
+{
+    unsigned char *self = (unsigned char *)sdpu_find_ccb_by_cid(id);
+    void (*callback)(unsigned short);
+    if (self == 0) {
+        if (sdp_cb[0x4630] >= 2)
+            ((void (*)(int, char *, int))LogMsg_1)(0xa0001, lbl_804CE398, id);
+        return;
+    }
+    if (a2 != 0)
+        L2CA_DisconnectRsp((void *)id);
+    if (sdp_cb[0x4630] >= 4)
+        ((void (*)(int, char *, int))LogMsg_1)(0xa0003, lbl_804CE3C4, id);
+    callback = *(void (**)(unsigned short))(self + 0x414);
+    if (callback)
+        callback(self[0] == 3 ? 0 : 0x10000 - 15);
+    sdpu_release_ccb(self);
+}
+
 void sdp_data_ind(int id, int arg)
 {
     unsigned char *self = (unsigned char *)sdpu_find_ccb_by_cid(id);
-    if (self != 0) {
+    if (self) {
         if (self[0] == 3) {
             if (self[1] & 1)
-                ((void (*)(int))sdp_disc_server_rsp)(arg);
+                ((void (*)(int, int))sdp_disc_server_rsp)(0, arg);
             else
-                ((void (*)(int))sdp_server_handle_client_req)(arg);
+                ((void (*)(int, int))sdp_server_handle_client_req)(0, arg);
         } else if (sdp_cb[0x4630] >= 2) {
             ((void (*)(int, char *, int))LogMsg_2)(0xa0001, lbl_804CE3E8, id);
         }
