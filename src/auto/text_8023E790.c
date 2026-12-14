@@ -32,8 +32,7 @@ extern char lbl_804A7C0C[];
 extern void fn_8023E110(Mgr *, int, void *);
 extern void fn_802B480C(void *, void *, void *);
 extern void fn_802B3458(void *, void *, void *, int);
-extern void fn_802B3914(void *, void *, void *);
-extern void fn_802B5850(void *);
+extern void fn_802B3914(void *, void *, void *);extern void fn_802B5850(void *);
 extern int memset(void *, int, unsigned long);
 extern void OSReport(const char *, ...);
 
