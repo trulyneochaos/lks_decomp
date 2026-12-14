@@ -1,7 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+ 
 #pragma use_lmw_stmw on
+
+typedef struct {
+    int *data;
+} Tmp;
 extern void OSReport(const char *fmt, ...);
 extern int fn_80126428(int a, void *b);
 extern void fn_80126660(void *p, void *q);
