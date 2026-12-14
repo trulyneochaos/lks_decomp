@@ -40,6 +40,36 @@ typedef struct AxMgr {
     AxMgrBase base;
 } AxMgr;
 
+typedef struct InitParams {
+    f32 f0;
+    f32 f4;
+    u32 a8;
+    u32 ac;
+    f32 f10;
+    f32 f14;
+    u32 a18;
+    u32 a1c;
+    f32 f20;
+    f32 f24;
+    u32 a28;
+    u32 a2c;
+    f32 f30;
+    f32 f34;
+    u32 a38;
+    u32 a3c;
+} InitParams;
+
+typedef struct Limb {
+    InitParams p;
+} Limb;
+
 extern f32 lbl_8055CE70;
 extern f32 lbl_8055CE74;
 void __construct_array(void* p, void* ctor, void* dtor, u32 size, u32 n);
+void fn_80272D74(void* p);
+void fn_80272D94(void* p, int flag);
+
+void fn_80272834(AxMgr* self)
+{
+    self->a0c = 0x0C;
+}
