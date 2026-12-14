@@ -51,14 +51,14 @@ void *fn_800B4634(void *, int);
 #pragma cplusplus on
 extern "C" int fn_801F3434(void *param_1, int param_2)
 {
-    C801F3434 *obj;
+    void *mgr;
     unsigned int i;
 
     if (param_2 != 0)
         return 0;
-    void *mgr = fn_800AEE70();
+    mgr = fn_800AEE70();
     for (i = 0; i < 0x1e; i++) {
-        obj = (C801F3434 *)fn_800B4634(mgr, i);
+        C801F3434 *obj = (C801F3434 *)fn_800B4634(mgr, i);
         if (obj != 0 && *(unsigned int *)((char *)obj + 0x288) != 0 &&
             obj->v40() == 1000) {
             obj->v98(0x42);
