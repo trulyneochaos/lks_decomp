@@ -12,6 +12,8 @@ typedef struct {
 
 #pragma use_lmw_stmw on
 
+typedef void (*ObjFunc)(void *, char *);
+
 extern int fn_800AEE70(void);
 extern char *fn_800E9CC8(char *, int);
 extern int fn_8009AF9C(void *, int);
