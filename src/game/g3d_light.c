@@ -20,7 +20,15 @@ void *dtor_80315E2C(void *self, int deleting)
 
 // --- auto/text_80315E6C.c
 #pragma push
-
+extern char lbl_8048BAC0[];
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, int msg);
+extern void mtx34_rotate_vec3(void *dst, const void *mtx, const void *src);
+extern void GXGetLightDir(void *light, void *px, void *py, void *pz);
+extern void GXGetLightPos(void *light, void *px, void *py, void *pz);
+extern void GXInitLightDir(void *light, float x, float y, float z);
+extern void GXInitLightPos(void *light, float x, float y, float z);
+extern void GXInitSpecularDir(void *light, float x, float y, float z);
+extern void PSMTXMultVec(const void *mtx, const void *src, void *dst);
 #pragma pop
 
 // --- auto/text_80315FF4.c
@@ -41,7 +49,7 @@ int fn_80316114(int *self, unsigned int idx, int value)
     if (self[0] != 0 && self[1] != 0) {
         ok = 1;
     }
-    if (ok == 0) {
+    if (!ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048BAC0, 0x1dc, (int)(lbl_8048BAC0 + 0x166));
     }
     ok = 0;
@@ -49,7 +57,7 @@ int fn_80316114(int *self, unsigned int idx, int value)
     if (field != 0 && self[1] != 0) {
         ok = 1;
     }
-    if (ok != 0) {
+    if (ok) {
         if (idx < 8) {
             if (value < 0) {
                 *(signed char *)(self[1] + idx) = -1;
@@ -69,6 +77,7 @@ int fn_80316114(int *self, unsigned int idx, int value)
 #pragma push
 extern char lbl_8048BAC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, int msg);
+#pragma opt_propagation off
 int fn_80316200(int *self, int value)
 {
     int ok;
@@ -98,4 +107,3 @@ int fn_80316200(int *self, int value)
     }
     return 0;
 }
-#pragma pop
