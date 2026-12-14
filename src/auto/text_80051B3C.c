@@ -17,6 +17,10 @@ int fn_8020875C(void *, int, int, char *);
 void fn_8020D20C(void *, int, char *);
 #pragma use_lmw_stmw on
 void *memset(void *, int, unsigned int);
+void CPackFile_1(void *);
+int GetPackageType(void *, char *);
+int GetFileFromPack(void *, const char *, void *);
+void CPackFile_2(void *);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus reset
