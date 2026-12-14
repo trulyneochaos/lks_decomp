@@ -10,8 +10,8 @@ extern void fn_8029FA08(void *, int, int, void *, int, int, Vec3, float);
 static inline Vec3 mkvec(float x, float y, float z)
 {
     Vec3 v;
-    v.x = x;
     v.y = y;
+    v.x = x;
     v.z = z;
     return v;
 }
@@ -21,9 +21,6 @@ static inline Vec3 mkvec(float x, float y, float z)
 
 void fn_801A81A0(void *self)
 {
-    Vec3 v;
-    v.x = lbl_8055B72C;
-    v.y = lbl_8055B728;
-    v.z = lbl_8055B6E8;
-    fn_8029FA08(self, 0x41, 0, lbl_80555DB0, 1, 3, v, lbl_8055B714);
+    fn_8029FA08(self, 0x41, 0, lbl_80555DB0, 1, 3,
+                mkvec(lbl_8055B72C, lbl_8055B728, lbl_8055B6E8), lbl_8055B714);
 }
