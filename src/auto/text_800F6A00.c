@@ -4,7 +4,7 @@
 
 class Sub800F6A00 {
 public:
-    virtual void v00();
+    virtual int v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C();
@@ -35,3 +35,15 @@ struct Holder800F6A00 {
     Item800F6A00 *items;
 };
 
+extern "C" void fn_800F6A00(Holder800F6A00 *self, Sub800F6A00 *a)
+{
+    Item800F6A00 *item = self->items;
+
+    for (unsigned int i = 0; i < self->count; i++) {
+        if (item->unk_0x18C != 0) {
+            item->unk_0x18C->v00();
+            a->v34(a->unk_0xE4, 0);
+        }
+        item++;
+    }
+}
