@@ -24,13 +24,6 @@ void *fn_8030A718(void)
     return TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes;
 }
 
-void* fn_8030A724(char* p)
-{
-    char* q = *(char**)p;
-    int ok = (*(int (**)(void*, int))(*(char**)q + 0x14))(q, 1);
-    return ok + 4 + p;
-}
-
 #pragma pop
 
 // --- auto/text_8030A724.c
