@@ -50,7 +50,7 @@ void fn_802E6F1C(char *self, int a)
 
 int fn_802E6F2C_probe;
 #pragma use_lmw_stmw on
-void fn_802E6F54_probe(char *self, int a)
+void fn_802E6F7C_probe(char *self, int a)
 {
     Blk24 b;
     *(int *)(self + 0xa4) = a;
