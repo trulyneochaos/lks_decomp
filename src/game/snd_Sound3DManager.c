@@ -18,9 +18,11 @@ int fn_802896D8(int unused, void *self) {
     }
     v = 0;
     if (fn_80289F44(self, &s) != 0) {
-        v = s.a;
-        v += s.b;
-        v += s.c;
+        int a = s.a;
+        int b = s.b;
+        int c = s.c;
+        v = a + b;
+        v += c;
     }
     return v * 0x28;
 }
