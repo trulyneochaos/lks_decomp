@@ -15,10 +15,12 @@ void fn_80382974(int self, unsigned int index, const float *src)
     dst = (float *)(*(int *)(self + 4) + offset);
     dst[0] = src[0];
     dst[1] = src[1];
+    dst = (float *)(*(int *)(self + 4) + offset);
     dst[2] = src[2];
     dst[3] = src[3];
-    *(float *)(*(int *)(self + 4) + offset + 0x10) = src[4];
-    *(float *)(*(int *)(self + 4) + offset + 0x14) = src[5];
+    dst = (float *)(*(int *)(self + 4) + offset);
+    dst[4] = src[4];
+    dst[5] = src[5];
     dst = (float *)(*(int *)(self + 4) + offset);
     dst[6] = src[6];
     dst[7] = src[7];
