@@ -62,25 +62,32 @@ extern char lbl_804D6838[];
 extern char lbl_804D684C[];
 extern void fn_8044E958();
 void fn_8044CEA0(void (*callback)(void));
+Tbl4890 *lbl_804D4890_tbl;
 void fn_8044CC00(void *pp)
 {
     char *p = pp;
     int i = *(int *)(p + 0x10);
     int j = 0x7f - i;
-    short *t = (short *)(lbl_804D6838 + 0x990);
+    Tbl4890 *tbl = (Tbl4890 *)lbl_804D4890;
     if (*(unsigned int *)lbl_805542E8 == 2) {
-        short *u = (short *)(lbl_804D6838 + 0xa90);
-        *(int *)(p + 0x18) = t[i];
-        *(int *)(p + 0x1c) = t[j];
-        *(int *)(p + 0x20) = *(short *)(lbl_804D6838 + 0x990);
-        *(int *)(p + 0x24) = t[0x7f];
-        *(int *)(p + 0x28) = u[j];
-        *(int *)(p + 0x2c) = u[i];
+        short *s;
+        short *u;
+        int k;
+        s = &tbl->b[0];
+        k = i * 2;
+        u = &tbl->c[0];
+        *(int *)(p + 0x18) = *(short *)((char *)s + (i << 1));
+        *(int *)(p + 0x1c) = *(short *)((char *)s + (j << 1));
+        *(int *)(p + 0x20) = *(short *)((char *)s + 0);
+        *(int *)(p + 0x24) = *(short *)((char *)s + 0xfe);
+        *(int *)(p + 0x28) = *(short *)((char *)u + (j << 1));
+        *(int *)(p + 0x2c) = *(short *)((char *)u + (i << 1));
     } else {
-        int *q = (int *)(lbl_804D6838 + 0x790);
+        int *q;
+        q = &tbl->a[0];
         *(int *)(p + 0x18) = q[i];
         *(int *)(p + 0x1c) = q[j];
-        *(int *)(p + 0x20) = *(int *)(lbl_804D6838 + 0x790);
+        *(int *)(p + 0x20) = q[0];
         *(int *)(p + 0x24) = q[0x7f];
         *(int *)(p + 0x28) = 0;
         *(int *)(p + 0x2c) = 0;
@@ -197,31 +204,30 @@ extern int fn_803B5800(void);
 #pragma use_lmw_stmw on
 void fn_8044E594(void)
 {
-    char *b;
     if (fn_803B5800() != 0 && lbl_80554938[0x132] == 0) {
-        int *v;
+        int *tmp0 = (int *)lbl_80554938;
+        int *tmp1 = (int *)&tmp0[1];
         int z = 0;
-        b = (char *)&lbl_80554938[1];
+        int *b = tmp1;
         lbl_80554E00[1] = (int)b;
-        v = (int *)lbl_80554E00[1];
-        v[0] = z;
-        v[0x13] = z;
-        v[0x26] = z;
-        v[0x39] = z;
-        v[0x4c] = z;
-        v[0x5f] = z;
-        v[0x72] = z;
-        v[0x85] = z;
-        v[0x98] = z;
-        v[0xab] = z;
-        v[0xbe] = z;
-        v[0xd1] = z;
-        v[0xe4] = z;
-        v[0xf7] = z;
-        v[0x10a] = z;
-        v[0x11d] = z;
-        lbl_80554938[0] = 0;
-        lbl_80554938[0x132] = (int *)1;
+        tmp1[0x0] = z;
+        tmp1[0x13] = z;
+        tmp1[0x26] = z;
+        tmp1[0x39] = z;
+        tmp1[0x4c] = z;
+        tmp1[0x5f] = z;
+        tmp1[0x72] = z;
+        tmp1[0x85] = z;
+        tmp1[0x98] = z;
+        tmp1[0xab] = z;
+        tmp1[0xbe] = z;
+        tmp1[0xd1] = z;
+        tmp1[0xe4] = z;
+        tmp1[0xf7] = z;
+        tmp1[0x10a] = z;
+        tmp1[0x11d] = z;
+        tmp1[-1] = z;
+        tmp0[0x132] = 1;
     }
 }
 #pragma use_lmw_stmw reset
@@ -289,44 +295,83 @@ unsigned int value;
 void fn_8044E964(char *p)
 {
     int i = 0;
-    int v1 = __HBMSYNVolumeAttenuation[0];
-    int v2 = __HBMSYNVolumeAttenuation[100];
     int n;
     for (n = 2; n != 0; n--) {
         int a = (i & 0xff) * 4;
-        i += 8;
+        int c = i & 0xff;
         *(int *)(p + a + 0x28) = *(int *)(p + 8);
-        *(int *)(p + a + 0x6c) = v2;
-        *(char *)(p + a + 0xec) = 0x40;
-        *(int *)(p + a + 0xac) = v1;
+        *(int *)(p + a + 0x6c) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xec) = 0x40;
+        *(int *)(p + a + 0xac) = __HBMSYNVolumeAttenuation[0];
         *(int *)(p + a + 0x2c) = *(int *)(p + 8);
-        *(int *)(p + a + 0x70) = v2;
-        *(char *)(p + a + 0xed) = 0x40;
-        *(int *)(p + a + 0xb0) = v1;
+        *(int *)(p + a + 0x70) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xed) = 0x40;
+        *(int *)(p + a + 0xb0) = __HBMSYNVolumeAttenuation[0];
         *(int *)(p + a + 0x30) = *(int *)(p + 8);
-        *(int *)(p + a + 0x74) = v2;
-        *(char *)(p + a + 0xee) = 0x40;
-        *(int *)(p + a + 0xb4) = v1;
+        *(int *)(p + a + 0x74) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xee) = 0x40;
+        *(int *)(p + a + 0xb4) = __HBMSYNVolumeAttenuation[0];
         *(int *)(p + a + 0x34) = *(int *)(p + 8);
-        *(int *)(p + a + 0x78) = v2;
-        *(char *)(p + a + 0xef) = 0x40;
-        *(int *)(p + a + 0xb8) = v1;
+        *(int *)(p + a + 0x78) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xef) = 0x40;
+        *(int *)(p + a + 0xb8) = __HBMSYNVolumeAttenuation[0];
         *(int *)(p + a + 0x38) = *(int *)(p + 8);
-        *(int *)(p + a + 0x7c) = v2;
-        *(char *)(p + a + 0xf0) = 0x40;
-        *(int *)(p + a + 0xbc) = v1;
+        *(int *)(p + a + 0x7c) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xf0) = 0x40;
+        *(int *)(p + a + 0xbc) = __HBMSYNVolumeAttenuation[0];
         *(int *)(p + a + 0x3c) = *(int *)(p + 8);
-        *(int *)(p + a + 0x80) = v2;
-        *(char *)(p + a + 0xf1) = 0x40;
-        *(int *)(p + a + 0xc0) = v1;
+        *(int *)(p + a + 0x80) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xf1) = 0x40;
+        *(int *)(p + a + 0xc0) = __HBMSYNVolumeAttenuation[0];
         *(int *)(p + a + 0x40) = *(int *)(p + 8);
-        *(int *)(p + a + 0x84) = v2;
-        *(char *)(p + a + 0xf2) = 0x40;
-        *(int *)(p + a + 0xc4) = v1;
+        *(int *)(p + a + 0x84) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xf2) = 0x40;
+        *(int *)(p + a + 0xc4) = __HBMSYNVolumeAttenuation[0];
         *(int *)(p + a + 0x44) = *(int *)(p + 8);
-        *(int *)(p + a + 0x88) = v2;
-        *(char *)(p + a + 0xf3) = 0x40;
-        *(int *)(p + a + 0xc8) = v1;
+        *(int *)(p + a + 0x88) = __HBMSYNVolumeAttenuation[100];
+        *(char *)(p + c + 0xf3) = 0x40;
+        *(int *)(p + a + 0xc8) = __HBMSYNVolumeAttenuation[0];
+        i += 8;
+    }
+}
+
+void __HBMSYNSetVoiceToRelease(char*);
+extern void fn_8044EA40(char*, unsigned char, unsigned char, unsigned char);
+void fn_8044EC6C(char* synth, char* msg)
+{
+    unsigned char channel = msg[0] & 15;
+    unsigned char key = msg[1];
+    unsigned char value;
+    char** voice;
+
+    switch ((unsigned char)msg[0] >> 4) {
+    case 8:
+        voice = (char**)(synth + 0x408 + (channel << 9)) + key;
+        if (*voice) {
+            __HBMSYNSetVoiceToRelease(*voice);
+            *voice = 0;
+        }
+        break;
+    case 9:
+        fn_8044EA40(synth, channel, key, msg[2]);
+        break;
+    case 11:
+        value = msg[2];
+        switch (key) {
+        case 7:
+            ((int*)(synth + 0x6C))[channel] = __HBMSYNVolumeAttenuation[value];
+            break;
+        case 10:
+            *(synth + 0xEC + channel) = value;
+            break;
+        case 91:
+            ((int*)(synth + 0xAC))[channel] = __HBMSYNVolumeAttenuation[value];
+            break;
+        }
+        break;
+    case 12:
+        ((char**)(synth + 0x28))[channel] = *(char**)(synth + 8) + (key << 8);
+        break;
     }
 }
 
@@ -345,21 +390,10 @@ void fn_8044ED94(void* pp)
 extern int __HBMSYNAttackAttnTable[];
 void __HBMSYNRunVolumeEnvelope(char *self)
 {
-  int s = *(int *)(self + 0x30);
-  int v;
-  if (s == 2) return;
-  if (s > 2) {
-    if (s >= 4) return;
-    v = *(int *)(self + 0x34);
-    if (v > -0x2d00000) {
-      *(int *)(self + 0x34) = v + *(int *)(self + 0x48);
-      return;
-    }
-    *(int *)(self + 0x30) = 4;
-    return;
-  }
-  if (s == 0) {
-    v = *(int *)(self + 0x38) + *(int *)(self + 0x3c);
+  int off;
+  switch (*(int *)(self + 0x30)) {
+  case 0: {
+    int v = *(int *)(self + 0x38) + *(int *)(self + 0x3c);
     *(int *)(self + 0x38) = v;
     if (v >= 0x630000) {
       *(int *)(self + 0x34) = 0;
@@ -368,17 +402,32 @@ void __HBMSYNRunVolumeEnvelope(char *self)
     }
     if (*(int *)(self + 0x34) != 0) return;
     *(int *)(self + 0x30) = 1;
-    return;
+    break;
   }
-  v = *(int *)(self + 0x34) + *(int *)(self + 0x40);
-  *(int *)(self + 0x34) = v;
-  if (v > *(int *)(self + 0x44)) {
-    *(int *)(self + 0x34) = *(int *)(self + 0x44);
-    *(int *)(self + 0x30) = 2;
-  }
-  if (*(int *)(self + 0x34) <= -0x2d00000) {
+  case 2:
+    break;
+  case 3: {
+    int v = *(int *)(self + 0x34) + *(int *)(self + 0x40);
+    *(int *)(self + 0x34) = v;
+    if (v > *(int *)(self + 0x44)) {
+      *(int *)(self + 0x34) = *(int *)(self + 0x44);
+      *(int *)(self + 0x30) = 2;
+    }
+    if (*(int *)(self + 0x34) > -0x2d00000) return;
+    off = (unsigned char)self[0xd] * 4 + *(int *)(self + 8) + (unsigned char)self[0xc] * 0x200;
+    *(int *)(off + 0x408) = 0;
     *(int *)(self + 0x30) = 4;
-    *(int *)(*(int *)(self + 8) + (unsigned char)self[0xc] * 0x200 + (unsigned char)self[0xd] * 4 + 0x408) = 0;
+    break;
+  }
+  case 4: {
+    int v = *(int *)(self + 0x34);
+    if (v > -0x2d00000) {
+      *(int *)(self + 0x34) = v + *(int *)(self + 0x48);
+      return;
+    }
+    *(int *)(self + 0x30) = 4;
+    break;
+  }
   }
 }
 
