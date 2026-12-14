@@ -6,7 +6,8 @@ typedef struct Unk8020E6A4 {
     struct Unk8020E6A4* unkC;
     struct Unk8020E6A4* unk10;
     struct Unk8020E6A4* unk14;
-    char pad2[0x50 - 0x18];
+    char pad2[0x1c - 0x18];
+    unsigned int unk1C;
     unsigned int unk50;
 } Unk8020E6A4;
 
