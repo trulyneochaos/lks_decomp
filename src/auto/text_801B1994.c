@@ -19,12 +19,12 @@ extern void fn_802C4BBC(void *, int);
 extern void fn_801703C8(void *, void *);
 extern void dtor_8004B708(void *, int);
 int fn_801B1994(char *self, int arg, int kind) {
-    unsigned int n;
+    int n;
     float f1, f2;
     int buf[3];
     char data[0x140];
 
-    n = (unsigned int)fn_801722A4(self + 8);
+    n = (int)fn_801722A4(self + 8);
     fn_801813B0(self + 8, buf);
     fn_802C3EE0(data);
     fn_802C52B4(data, 1, (void *)n);
@@ -37,8 +37,10 @@ int fn_801B1994(char *self, int arg, int kind) {
     }
     f1 = fn_8016F998(self + 0x28);
     f2 = fn_8016F998(self + 0x30);
-    n = (unsigned int)fn_8016FEB0(self + 0x20);
-    fn_802C53B8(data, n - 1, f1);
+    {
+        int id = (int)fn_8016FEB0(self + 0x20);
+        fn_802C53B8(data, id - 1, f1);
+    }
     fn_802C53D8(data, fn_80072160((char *)&lbl_804D846C, f2));
     if (arg > 8) {
         fn_802C5540(data, fn_8016FEB0(self + 0x40));
