@@ -30,20 +30,22 @@ int fn_802D7A60();
 extern Script *s_script;
 extern CmdFuncInfoList s_cmdFuncInfo[8];
 
-extern unsigned char lbl_80557BCC;
+extern signed char lbl_80557BCC;
 extern unsigned char lbl_80557BC4;
+extern char lbl_8048628C[];
+extern char lbl_8048628C[];
 int fn_802D7B7C(int a, const char *data, int size)
 {
     CmdFuncInfo info;
-    unsigned char zero = 0;
+    char *bad = lbl_8048628C + 0x13;
 
     if (lbl_80557BCC == 0)
     {
-        s_cmdFuncInfo[0].name = "Not set CmdFuncInfo";
-        s_cmdFuncInfo[0].func = (void *)fn_800780D4;
+        s_cmdFuncInfo[0].name = lbl_8048628C + 4;
+        s_cmdFuncInfo[0].func = (void *)fn_802D7A50;
         s_cmdFuncInfo[0].unk_8 = 0;
-        s_cmdFuncInfo[1].name = "Bad CmdFuncInfo";
-        s_cmdFuncInfo[1].func = (void *)fn_800781B4;
+        s_cmdFuncInfo[1].name = bad;
+        s_cmdFuncInfo[1].func = (void *)fn_802D7A60;
         s_cmdFuncInfo[1].unk_8 = 0;
         s_cmdFuncInfo[2].name = 0;
         s_cmdFuncInfo[2].func = 0;
