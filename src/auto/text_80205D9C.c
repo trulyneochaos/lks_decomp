@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 typedef struct { char* p[4]; } Types;
+extern "C" {
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
 extern char* lbl_80555040;
@@ -12,6 +13,7 @@ extern void fn_801146C0(void*, int);
 extern void OSReport(const char*, ...);
 extern int sprintf(char*, const char*, ...);
 extern Types lbl_80473A48;
+}
 
 extern "C" int fn_80205D9C(unsigned long* self, int mode)
 {
