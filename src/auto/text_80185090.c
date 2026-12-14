@@ -16,6 +16,8 @@ struct Unk80185090_Arr {
     char pad[0x3c];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
+    Unk80185090_Arr() {}
+    ~Unk80185090_Arr() {}
 };
 
 struct Unk80185090 {
@@ -27,3 +29,23 @@ struct Unk80185090 {
     int unk_18;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80185090(struct Unk80185090 *self, void *heap);
+#pragma cplusplus on
+void fn_80185090(struct Unk80185090 *self, void *heap)
+{
+    struct Unk80185090_Arr *a;
+    struct Unk80185090_Arr *b;
+
+    OSReport(lbl_8046DC1A + 5, 0x3c);
+    a = new (heap) Unk80185090_Arr[0x40];
+    self->unk_4 = a;
+    fn_801851EC(self, 0);
+    b = new (heap) Unk80185090_Arr[0x40];
+    self->unk_8 = b;
+    fn_801851EC(self, 1);
+    self->unk_c = 0;
+    self->unk_0 = 0;
+    self->unk_18 = 0;
+}
