@@ -5,11 +5,12 @@ typedef struct Vec3 { float x, y, z; } Vec3;
 
 typedef struct {
     void *vt;
+    char pad0[0x2C];
+    int count;
+    int limit;
     Vec3 field0;
     Vec3 fieldC;
     Vec3 field18;
-    int count;
-    int limit;
 } Obj;
 
 extern float lbl_8055AA5C;
@@ -19,8 +20,9 @@ int fn_801563E4(Obj *self, void *arg1) {
     Vec3 b;
     Vec3 a;
     int ret;
+    char **vt = (char **)arg1;
 
-    (*(void (**)(void *, Vec3 *))(*(char **)arg1 + 0x48))(arg1, &b);
+    (*(void (**)(void *, Vec3 *))(vt[0] + 0x48))(arg1, &b);
 
     if (self->count == 0) {
         float f0 = (float)self->limit;
@@ -35,7 +37,7 @@ int fn_801563E4(Obj *self, void *arg1) {
         b.z = b.z + self->fieldC.z;
     }
 
-    (*(void (**)(void *))(*(char **)arg1 + 0x44))(arg1);
+    (*(void (**)(void *))(vt[0] + 0x44))(arg1);
 
     self->count++;
     ret = self->count < self->limit;
