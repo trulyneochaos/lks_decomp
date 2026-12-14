@@ -31,7 +31,10 @@ static unsigned int arg_int(unsigned int* s)
     } else {
         ArgNameTable names;
         char message[64];
-        names.a = *(const ArgNames*)lbl_80473A48;
+        names.p[0] = lbl_80473A48[0];
+        names.p[1] = lbl_80473A48[1];
+        names.p[2] = lbl_80473A48[2];
+        names.p[3] = lbl_80473A48[3];
         sprintf(message, lbl_8049D6D8, names.p[s[0]]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, message);
@@ -63,10 +66,8 @@ static float arg_float(FArg* s)
 
 int fn_802012A4(Params* self, int count)
 {
-    static const float zero = 0.0f;
     typedef struct { float x, y, z; } V3;
     V3 v;
-    V3 w;
     V3 c;
     unsigned int value;
     unsigned short r;
@@ -84,14 +85,14 @@ int fn_802012A4(Params* self, int count)
     v.y = f1;
     v.z = f2;
     if (count == 5) {
-        w = v;
+        c = v;
         fn_800ED600();
-        r = fn_800EF680(lbl_8055C00C, value, &w);
+        r = fn_800EF680(lbl_8055C00C, value, &c);
     } else {
         f3 = arg_float(&self->a[3]);
-        w = v;
+        c = v;
         fn_800ED600();
-        r = fn_800EF680(f3, value, &w);
+        r = fn_800EF680(f3, value, &c);
     }
     cond = 0;
     if (self->type == 3 && self->ptr != 0)
