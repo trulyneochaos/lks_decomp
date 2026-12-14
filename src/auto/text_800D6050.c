@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 extern int fn_800D62BC(void);
 extern int fn_800D61C0(short);
