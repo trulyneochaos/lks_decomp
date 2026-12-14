@@ -2,6 +2,16 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef float f32;
+
+typedef struct Vec3F {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3F;
+
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
 int fn_803779AC(f32 *v) {
     f32 x = v[0];
     f32 y = v[1];
@@ -21,10 +31,4 @@ int fn_803779AC(f32 *v) {
         return 1;
     return 2;
 }
-typedef float f32;
 
-typedef struct Vec3F {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3F;
