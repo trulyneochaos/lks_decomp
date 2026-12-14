@@ -2890,10 +2890,10 @@ unsigned char WPADGetSensorBarPosition(void)
 extern unsigned int _WUDGetDevAddr(unsigned int index);
 void setupCallback(int index, int channel)
 {
-    int off = index * 4;
     int ch;
     unsigned char *p;
     int level;
+    unsigned char addr[6];
     void *key;
     p = _wpdcb[index];
     if (channel == -1)
@@ -2912,16 +2912,16 @@ void setupCallback(int index, int channel)
         OSRestoreInterrupts(level);
         if (r == -1)
             return;
-        p = *(unsigned char **)((char *)_wpdcb + off);
+        p = _wpdcb[index];
         level = OSDisableInterrupts();
         ch = p[0x8c3];
         OSRestoreInterrupts(level);
         key = (void *)_WUDGetDevAddr(ch);
         if (key != 0)
-            memcpy(&level, key, 6);
+            memcpy(addr, key, 6);
         else
-            memset(&level, 0, 6);
-        btm_remove_acl(&level);
+            memset(addr, 0, 6);
+        btm_remove_acl(addr);
     }
 }
 
