@@ -4,6 +4,7 @@
 #pragma cplusplus on
 struct CLifeSimObject {
     void *vtable;
+    unsigned short mZero[10];
     unsigned short pad[10];
     virtual void dummy();
 };
@@ -21,6 +22,7 @@ extern void *lbl_805577E0;
 
 #pragma cplusplus on
 extern "C" CLifeSimObject *fn_8014A8B4(void *arg);
+#pragma cplusplus on
 CLifeSimObject *fn_8014A8B4(void *arg)
 {
     CLifeSimObject *obj;
@@ -29,18 +31,18 @@ CLifeSimObject *fn_8014A8B4(void *arg)
     obj = (CLifeSimObject *)fn_800733DC(0xa6c, arg);
     if (obj) {
         obj->vtable = &lbl_8049F968;
-        for (i = 0; i < 4; i++) {
-            obj->pad[i * 2] = 0;
-            obj->pad[i * 2 + 1] = 0;
-        }
+        for (i = 0; i < 5; i++)
+            obj->pad[i] = 0;
+        obj->pad[5] = 0;
+        obj->pad[6] = 0;
+        obj->pad[7] = 0;
         obj->pad[8] = 0;
         obj->pad[9] = 0;
         obj->vtable = &lbl_804A1158;
     }
-    lbl_805577E0 = (void *)obj;
+    lbl_805577E0 = obj;
     if (obj)
         obj->dummy();
     OSReport("sizeof(CLifeSimObject):%d\n", 0x3b0);
     return (CLifeSimObject *)lbl_805577E0;
 }
-#pragma cplusplus off
