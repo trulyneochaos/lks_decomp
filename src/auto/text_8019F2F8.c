@@ -16,6 +16,7 @@ void fn_8019E050(void);
 void fn_8019DF48(void);
 void fn_8019DF28(void);
 typedef void (*HandlerFn)(void);
+extern HandlerFn jumptable_804A4C18[];
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
