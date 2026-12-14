@@ -21,14 +21,4 @@ void *fn_800DD2E8(void *p)
     }
     return p;
 }
-typedef struct UnkEntry {
-    unsigned short unk0;
-    unsigned char unk2;
-    unsigned char pad[0x2d];
-} UnkEntry;
 
-typedef struct UnkObj {
-    char *vtable;
-    char pad[0x1c];
-    UnkEntry entries[2];
-} UnkObj;
