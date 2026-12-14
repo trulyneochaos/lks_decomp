@@ -3,7 +3,6 @@
 #pragma cplusplus on
 typedef struct Link8038 {
     Link8038 *next;
-    Link8038 *prev;
 } Link8038;
 
 class Returned8038 {
