@@ -1520,7 +1520,7 @@ void cbForStoreErrorCode3(void)
 }
 
 extern void __DVDStoreErrorCode(unsigned int, void (*)(void));
-extern void *Callback_80557F20;
+extern void (*Callback_80557F20)(void);
 int DVDLowPrepareStatusRegister(void (*)(void));
 void cbForPrepareStatusRegister(void);
 extern unsigned long DVDLowGetImmBufferReg(void);
@@ -2233,6 +2233,20 @@ void cbForNandCreate(int result)
             }
         }
     }
+}
+
+void __DVDStoreErrorCode(unsigned int error, void (*cb)(void))
+{
+    unsigned int *p;
+    unsigned int timeBase;
+
+    p = (unsigned int *)__ErrorInfo;
+    p[2] = error;
+    OSGetTime();
+    timeBase = *(unsigned int *)0x800000f8;
+    p[3] = __div2i(0, 0, 0, timeBase >> 2);
+    *(void (**)(void))Callback_80557F20 = cb;
+    DVDLowPrepareStatusRegister(cbForPrepareStatusRegister);
 }
 
 #pragma global_optimizer reset
