@@ -20,4 +20,5 @@ extern const float lbl_8055D938[];
 extern const float lbl_8055D93C[];
 extern char lbl_804AB988[];
 extern char __vt__9CVector3f[];
+extern char lbl_804AB988[];
 extern void __construct_array(void *, void *, void *, int, int);
