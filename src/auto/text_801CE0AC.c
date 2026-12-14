@@ -26,7 +26,7 @@ extern void *fn_8005EFCC(void *, int);
 int fn_801CE0AC(Arg801CE0AC *arg, int count)
 {
     Arg801CE0AC *cur;
-    char buf[4];
+    char buf[16];
     int i;
     int j;
 
@@ -50,7 +50,6 @@ int fn_801CE0AC(Arg801CE0AC *arg, int count)
             break;
         }
         cur = (Arg801CE0AC *)fn_8005EFCC(fn_80059AB4(), j);
-        j++;
         switch (arg[i].type) {
         case 0:
             cur->u.i = arg[i].u.i;
@@ -62,6 +61,7 @@ int fn_801CE0AC(Arg801CE0AC *arg, int count)
             cur->u.p = arg[i].u.p;
             break;
         }
+        j++;
     }
     return 1;
 }
