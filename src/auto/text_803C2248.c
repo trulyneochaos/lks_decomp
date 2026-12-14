@@ -2434,14 +2434,6 @@ void GXGetProjectionv(float* m);
 
 void GXLoadPosMtxImm(float* m, int n);
 
-extern unsigned char GXTexMode0Ids[8];
-extern unsigned char GXTexMode1Ids[8];
-extern unsigned char GXTexImage0Ids[8];
-extern unsigned char GXTexImage1Ids[8];
-extern unsigned char GXTexImage2Ids[8];
-extern unsigned char GXTexImage3Ids[8];
-extern unsigned char GXTexTlutIds[8];
-
 void GXLoadPosMtxIndx(unsigned int a, unsigned int b);
 
 void GXLoadNrmMtxIndx3x3(unsigned int a, int idx);
