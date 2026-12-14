@@ -11,7 +11,8 @@ typedef struct {
     int unk18;
 } Entry;
 
-void fn_80231F28(char* p, short v);
+extern char lbl_8049BD28[], lbl_8049BD1C[];
+void fn_80231F28(char* p, unsigned short v);
 int fn_80231F84(char* p, unsigned int idx);
 unsigned short fn_80231F78(char* p);
 void fn_80231FA4(char* p, short v);
