@@ -10,7 +10,7 @@ extern int fn_80337C4C(int *out, int arg);
 static inline void *AssertMtx(void *p, int ofs)
 {
     if (((unsigned int)((char *)p + ofs) & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce("g3d_resmat_ac.h", 0x28, NW4R_MSG, 0, 0);
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resmat_ac.h", 0x28, NW4R_MSG3);
     }
     return (char *)p + ofs;
 }
@@ -18,14 +18,14 @@ static inline void *AssertMtx(void *p, int ofs)
 static inline void *AssertTex(void *p, int ofs)
 {
     if (((unsigned int)((char *)p + ofs) & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce("g3d_restex_ac.h", 0x4a, NW4R_MSG, 0, 0);
+        Panic__Q24nw4r2dbFPCciPCce("g3d_restex_ac.h", 0x4a, NW4R_MSG3);
     }
     return (char *)p + ofs;
 }
 static inline void *AssertTlut(void *p, int ofs)
 {
     if (((unsigned int)((char *)p + ofs) & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce("g3d_restlut_ac.h", 0x6b, NW4R_MSG, 0, 0);
+        Panic__Q24nw4r2dbFPCciPCce("g3d_restlut_ac.h", 0x6b, NW4R_MSG3);
     }
     return (char *)p + ofs;
 }
@@ -33,7 +33,7 @@ static inline void *AssertTlut(void *p, int ofs)
 static inline void *AssertVtxPos(void *p, int ofs)
 {
     if (((unsigned int)((char *)p + ofs) & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0x1d1, NW4R_MSG, 0, 0);
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0x1d1, NW4R_MSG3);
     }
     return (char *)p + ofs;
 }
@@ -41,7 +41,7 @@ static inline void *AssertVtxPos(void *p, int ofs)
 static inline void *AssertVtxNrm(void *p, int ofs)
 {
     if (((unsigned int)((char *)p + ofs) & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0xaf, NW4R_MSG, 0, 0);
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0xaf, NW4R_MSG3);
     }
     return (char *)p + ofs;
 }
@@ -49,7 +49,7 @@ static inline void *AssertVtxNrm(void *p, int ofs)
 static inline void *AssertVtxClr(void *p, int ofs)
 {
     if (((unsigned int)((char *)p + ofs) & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0xf3, NW4R_MSG, 0, 0);
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0xf3, NW4R_MSG3);
     }
     return (char *)p + ofs;
 }
