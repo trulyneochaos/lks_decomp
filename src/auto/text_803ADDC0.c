@@ -1558,6 +1558,20 @@ void __DVDShowFatalMessage(void) {
     OSFatal(*(unsigned int*)fg, 0, message);
 }
 
+void DVDSetAutoFatalMessaging(unsigned long func)
+{
+    unsigned long old;
+    int enabled;
+
+    enabled = OSDisableInterrupts();
+    old = FatalFunc_80557F28;
+    if (func != 0) {
+        FatalFunc_80557F28 = (unsigned long)__DVDShowFatalMessage;
+        return;
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 extern unsigned long FatalFunc_80557F28;
 int __DVDGetAutoFatalMessaging(void)
 {
@@ -1581,6 +1595,77 @@ void lowCallback(int type)
 
     lowIntType_80557F30 = type;
     lowDone_80557120 = 1;
+}
+
+extern void OSReport(const char *, ...);
+extern char lbl_804C0C48[];
+extern char lbl_804C0CA8[];
+void doTransactionCallback(int result, unsigned char *pkt)
+{
+    extern int requestInProgress_80557F38;
+    extern int callbackInProgress_80557F39;
+    extern int breakRequested_80557F58;
+    extern unsigned long readLength_80557F4C;
+
+    if ((unsigned int)(*(unsigned int *)(pkt + 0xc) - 0x4100E513) != 0) {
+        OSReport(lbl_804C0C48);
+        *(unsigned int *)(pkt + 0xc) = 0xFEEBDAED;
+    } else {
+        requestInProgress_80557F38 = 0;
+        if (pkt[0] != 0) {
+            callbackInProgress_80557F39 = 1;
+            if (breakRequested_80557F58 == 1) {
+                breakRequested_80557F58 = 0;
+                if (result & 8) {
+                    readLength_80557F4C = 0;
+                }
+            }
+            ((void (*)(int)) * (void **)pkt)(result);
+            callbackInProgress_80557F39 = 0;
+        }
+    }
+    pkt[8] = 0;
+}
+
+void doPrepareCoverRegisterCallback(int result, unsigned char *pkt)
+{
+    extern unsigned long diRegValCache[8];
+    extern unsigned long registerBuf_804F6F00;
+    extern int requestInProgress_80557F38;
+    extern int callbackInProgress_80557F39;
+    extern int breakRequested_80557F58;
+
+    requestInProgress_80557F38 = 0;
+    diRegValCache[1] = registerBuf_804F6F00;
+    if ((unsigned int)(*(unsigned int *)(pkt + 0xc) - 0x4100E513) != 0) {
+        OSReport(lbl_804C0C48);
+        *(unsigned int *)(pkt + 0xc) = 0xFEEBDAED;
+    } else if (pkt[0] != 0) {
+        callbackInProgress_80557F39 = 1;
+        if (breakRequested_80557F58 == 1) {
+            breakRequested_80557F58 = 0;
+            if (result & 8) {
+                /* nothing */
+            }
+        }
+        ((void (*)(int)) * (void **)pkt)(result);
+        callbackInProgress_80557F39 = 0;
+    }
+    pkt[8] = 0;
+}
+
+int DVDLowFinalize(void)
+{
+    extern int DiFD;
+    extern unsigned char DVDLowInitCalled_80557F45;
+    extern int IOS_Close(void *);
+
+    if (IOS_Close((void *)DiFD) != 0) {
+        OSReport(lbl_804C0CA8);
+        return 0;
+    }
+    DVDLowInitCalled_80557F45 = 0;
+    return 1;
 }
 
 int DVDLowSetSpinupFlag(int a)
@@ -1641,6 +1726,21 @@ unsigned int VISetPostRetraceCallback(unsigned int value)
     return old;
 }
 
+void VIWaitForRetrace(void)
+{
+    extern unsigned long retraceCount_8055800C;
+    extern char retraceQueue_80557FE8[];
+
+    unsigned long count;
+    int enabled = OSDisableInterrupts();
+    count = retraceCount_8055800C;
+    OSSleepThread(retraceQueue_80557FE8);
+    if (count != retraceCount_8055800C) {
+        ;
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 extern unsigned int changed;
 extern unsigned int lbl_80557F9C;
 extern unsigned char regs[];
@@ -1699,28 +1799,41 @@ unsigned long VIGetRetraceCount(void)
     return retraceCount;
 }
 
+extern int CurrTiming_80557FD4;
+unsigned int VIGetCurrentLine(void)
+{
+    unsigned int enabled;
+    unsigned int line;
+    unsigned int vctr1;
+    unsigned int vctr2;
+
+    line = CurrTiming_80557FD4;
+    enabled = OSDisableInterrupts();
+    vctr1 = (*(volatile unsigned short *)0xCC00202C & 0x7FF);
+    vctr2 = (*(volatile unsigned short *)0xCC00202E & 0x7FF);
+    vctr2 = (*(volatile unsigned short *)0xCC00202C & 0x7FF);
+    if (vctr1 != vctr2) {
+        return line >> 1;
+    }
+    line = ((vctr2 - 1) * 2) +
+           ((vctr1 - 1) / *(unsigned short *)(CurrTiming_80557FD4 + 0x1A));
+    OSRestoreInterrupts(enabled);
+    if (line >= *(unsigned short *)(CurrTiming_80557FD4 + 0x18)) {
+        line -= *(unsigned short *)(CurrTiming_80557FD4 + 0x18);
+    }
+    return line >> 1;
+}
+
 extern unsigned int CurrTvMode_80557FD0;
+typedef int (*func)(void);
 int VIGetTvFormat(void)
 {
     int tvMode;
     int enabled;
 
     enabled = OSDisableInterrupts();
-    switch (CurrTvMode_80557FD0) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-        tvMode = 0;
-        break;
-    case 6:
-    case 7:
-    case 8:
-    default:
-        tvMode = 1;
-        break;
+    if (CurrTvMode_80557FD0 <= 8) {
+        return ((func *)0x804C2018)[CurrTvMode_80557FD0]();
     }
     OSRestoreInterrupts(enabled);
     return tvMode;
