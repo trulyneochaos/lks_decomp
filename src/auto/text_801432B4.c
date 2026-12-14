@@ -50,8 +50,7 @@ public:
     virtual void s68(); virtual void s6C(); virtual void s70(); virtual void s74();
     virtual void s78(); virtual void s7C(); virtual void s80(); virtual void s84();
     virtual void *s88(); virtual void s8C();
-    virtual void s90();
-};
+    virtual void s90();};
 extern "C" int fn_801336B4(void *, int *);
 extern "C" Obj801432B4 *fn_80139EE0(void *, int);
 extern "C" void fn_8014A978();
