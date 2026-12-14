@@ -54,12 +54,3 @@ int fn_800A371C(char *self, char *arg, int v)
     }
     return 1;
 }
-typedef struct {
-    char pad[4];
-    int f4;
-} Node;
-
-typedef struct {
-    char pad[0x4c];
-    char v;
-} Entry;
