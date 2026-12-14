@@ -11,6 +11,8 @@ extern float lbl_80558A5C;
 extern float __float_neg;
 extern float lbl_80558A1C;
 extern float __float_nan;
+typedef struct Vec4 { float x, y, z, w; } Vec4;
+float PSVECSquareMag(Vec4 *v);
 
 int fn_80078D88(unsigned char *self, Vec *dir)
 {
