@@ -67,6 +67,79 @@ struct LinkListNode {
 };
 
 
+typedef struct InitParams3 {
+    f32 f0;
+    f32 f4;
+    u32 a8;
+    u32 ac;
+    f32 f10;
+    f32 f14;
+    u32 a18;
+    u32 a1c;
+    f32 f20;
+    f32 f24;
+    u32 a28;
+    u32 a2c;
+    f32 f30;
+    f32 f34;
+    u32 a38;
+    u32 a3c;
+} InitParams3;
+
+typedef struct AxMgrBase3 {
+    u32 pad[3];
+    LinkList list;      /* 0xc */
+    u8 a18;
+    u8 a19;
+    u8 pad1a[2];
+    f32 f1c;
+    f32 f20;
+    u32 a24;
+    u32 a28;
+    f32 f2c;
+    f32 f30;
+    u32 a34;
+    u32 a38;
+    f32 f3c;
+    f32 f40;
+    u32 a44;
+    u32 a48;
+    u32 a4c;
+    u32 a50;
+    f32 f54;
+    f32 f58;
+    u32 a5c;
+    u32 a60;
+    u32 a64;
+    u32 a68;
+    u32 a6c;
+    u32 a70;
+    u32 a74;
+    u32 a78;
+    u32 a7c;
+    u32 a80;
+    LinkList list2;     /* 0x84 */
+    LinkList list3;     /* 0x94 */
+    u32 a9c;
+    u32 aa0;
+    u32 aa4;
+    u32 aa8;
+    u32 aac;
+    u32 ab0;
+    LinkList list4;     /* 0xb4 */
+    u32 pad1[6];
+    u32 d8;
+    u32 dc;
+    u32 e0;
+    u32 e4;
+    u32 e8;
+    u32 ec;
+    u32 f0;
+    u32 f4;
+    u32 f8;
+    u32 fc;
+} AxMgrBase3;
+
 typedef struct AxMgrBase {
     u32 pad[3];
     u32 a0c;
