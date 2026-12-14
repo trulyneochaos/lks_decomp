@@ -22,6 +22,16 @@ extern char *strstr(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern int atoi(const char *);
 extern void OSReport(const char *, ...);
+extern char lbl_80554F24[];
+extern char lbl_80555858[];
+extern void *fn_80336F78(int *, int);
+extern unsigned int fn_80337004(int *);
+extern int fn_80090B34(char *, char *, int);
+extern void fn_8007F5C0(void *, void *, void *);
+extern char *strstr(const char *, const char *);
+extern char *strcpy(char *, const char *);
+extern int atoi(const char *);
+extern void OSReport(const char *, ...);
 #pragma use_lmw_stmw on
 extern void *fn_80336F78(int *, int);
 extern unsigned int fn_80337004(int *);
@@ -33,18 +43,18 @@ extern int atoi(const char *);
 extern void OSReport(const char *, ...);
 int fn_80109544(void *self, Out80109544 *out)
 {
-    int unk;
+    int buf[2];
     int count = 0;
     int i;
     void *node;
     char *name;
     char *hit;
 
-    fn_8007C188(&unk);
-    for (i = 0; (unsigned int)i < fn_80337004(&unk); i++) {
-        node = fn_80336F78(&unk, i);
+    fn_8007C188(buf);
+    for (i = 0; (unsigned int)i < fn_80337004(buf); i++) {
+        node = fn_80336F78(buf, i);
         if (node == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_80555858);
         }
         if (*(int *)((char *)node + 8) != 0)
             name = (char *)node + *(int *)((char *)node + 8);
