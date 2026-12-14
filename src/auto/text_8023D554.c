@@ -25,6 +25,7 @@ typedef struct {
     char unk_30;
 } Obj;
 
+#pragma no_inline
 int fn_8023D554(int a, char *b)
 {
     void *p = fn_8007CAA0(b);
