@@ -3,10 +3,9 @@
 
 #pragma use_lmw_stmw on
 
+#pragma cplusplus on
 extern int fn_800AEE70(void);
 extern int fn_80231BAC(unsigned int flags);
-
-#pragma cplusplus on
 struct Unk802644B4 {
     virtual unsigned int getId();
 };
