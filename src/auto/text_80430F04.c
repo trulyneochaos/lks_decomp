@@ -3479,15 +3479,16 @@ void onDrag__Q310homebutton3gui9ComponentFff(void) {
 
 int getPane__Q310homebutton3gui13PaneComponentFv(char *p) { return *(int *)(p + 0x2c); }
 
-#pragma global_optimizer off
-void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj)
+#pragma push
+#pragma cplusplus on
+extern "C" void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj)
 {
     self[1] = obj;
     if (obj != 0) {
-        ((void (*)(void *, void *))(*(void ** volatile *)obj)[3])(obj, self);
+        ((GuiEventHandler8043 *)obj)->setManager(self);
     }
 }
-#pragma global_optimizer reset
+#pragma pop
 void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(int* p, int v) {
     p[1] = v;
 }
