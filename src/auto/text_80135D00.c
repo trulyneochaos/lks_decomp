@@ -10,16 +10,17 @@ extern "C" void *lbl_805577C0;
 
 extern "C" void *fn_80135D00(void *heap)
 {
-    void *p;
-    void *volatile sp;
-
     if (heap != 0) {
-        p = fn_800733DC(4, heap);
-        if (p != 0)
-            sp = __alloca(0);
-        lbl_805577C0 = p;
-        if (p != 0)
-            fn_80135F38(p, heap);
+        void *o = fn_800733DC(4, heap);
+        if (o != 0) {
+            try {
+            } catch (...) {
+            }
+        }
+        lbl_805577C0 = o;
+        if (o != 0) {
+            fn_80135F38(o, heap);
+        }
     }
     return lbl_805577C0;
 }
