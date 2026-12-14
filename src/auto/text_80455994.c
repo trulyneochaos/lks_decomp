@@ -355,12 +355,17 @@ void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag)
 #pragma cplusplus on
 extern "C" void SetFontSize__Q34nw4r2ut10CharWriterFff(SUnk80457CCC* p, float a, float b)
 {
-    float m = (float)p->unk48->v10();
-    float n = (float)p->unk48->v0C();
-    float x = a / m;
-    float y = b / n;
-    p->unk28 = x;
-    p->unk24 = y;
+    class Dimensions {
+    public:
+        virtual void unk_08() = 0;
+        virtual int width() = 0;
+        virtual int height() = 0;
+    };
+
+    float scaledY = b / (*(Dimensions **)((char *)p + 0x48))->height();
+    float scaledX = a / (*(Dimensions **)((char *)p + 0x48))->width();
+    *(float *)((char *)p + 0x28) = scaledY;
+    *(float *)((char *)p + 0x24) = scaledX;
 }
 
 extern "C" float GetFontWidth__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
