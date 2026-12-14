@@ -265,7 +265,11 @@ extern "C" void fn_8038F0DC(unsigned char *self) {
     ((Window *)self)->slot28();
     ((void (*)(void *, int, int, int *))fn_8039113C)(&tmp, (int)self, self[0x104], *(int **)(self + 0x100));
     rect = tmp;
-    value = pos = fn_80389654(self);
+    long long result = fn_80389654(self);
+    ((unsigned *)&pos)[0] = result >> 32;
+    ((unsigned *)&pos)[1] = result;
+    ((volatile unsigned *)&value)[0] = result >> 32;
+    ((volatile unsigned *)&value)[1] = result;
     ((Window *)self)->slot31(&pos, &rect, self[0xb9]);
     switch (self[0x104]) {
     case 1:
