@@ -805,18 +805,19 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
             base = step * (float)n;
             fn_804497A8(b, args[2] + base * (float)((int)((cur - args[2]) / base) + 1));
             out[2] = fn_804497D8(a);
-            out[1] = fn_804497E0(a);
-            out[1] = out[1] + fn_80449588(a);
+            step = fn_804497E0(a);
+            step = step + fn_80449588(a);
+            out[1] = step;
             {
-                float t0 = out[1] - out[1];
+                float t0 = step - out[1];
                 float t1 = out[2] - out[0];
                 float c0 = out[1];
                 float c1 = out[0];
                 float c2 = out[2];
                 out[0] = __fsel(t1, c1, c2);
                 out[2] = __fsel(t1, c2, c1);
-                out[1] = __fsel(t0, c0, c0);
-                out[3] = __fsel(t0, c0, c0);
+                out[1] = __fsel(t0, c0, step);
+                out[3] = __fsel(t0, step, c0);
             }
             return 1;
         }
