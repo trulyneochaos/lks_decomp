@@ -15,7 +15,8 @@ extern void fn_8018482C(void*, void*);
 extern void fn_8018483C(void*, void*);
 
 typedef struct {
-    u8 pad0[0xc];
+    void* unk0;
+    u8 pad0[0x8];
     u8* unk0c;
     u8 pad10[0x4];
     int unk14;
