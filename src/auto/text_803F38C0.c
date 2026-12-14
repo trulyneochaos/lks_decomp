@@ -2587,6 +2587,36 @@ int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond)
     return 3;
 }
 
+extern char lbl_804CA52C[];
+void btm_process_inq_complete(unsigned char status) {
+    unsigned char *p = btm_cb;
+    void (*cb)(void*) = *(void (**)(void*))(p + 0x16b0);
+    if (p[0x1848]) {
+        unsigned char code = 10;
+        ++*(unsigned int *)(p + 0x16c0);
+        if (!status) code = 0;
+        p[0x183e] = code;
+        if (!(p[0x1848] & 4)) {
+            *(int *)(p + 0x16b4) = 0;
+            p[0x1848] = 0;
+            p[0x1847] = 0;
+            *(int *)(p + 0x16b0) = 0;
+            {
+            unsigned char *q = btm_cb + 0x16dc;
+            if (*(void **)(q)) {
+                GKI_freebuf(*(void **)(q));
+                *(void **)(q) = 0;
+            }
+            *(unsigned short *)(q + 4) = 0;
+            *(unsigned short *)(q + 6) = 0;
+            }
+            if (btm_cb[0x27c0] >= 5)
+                ((void (*)(int, char *, int, int))LogMsg_2)(0xd0004, lbl_804CA52C, p[0x183e], p[0x183f]);
+            if (cb) cb(p + 0x183e);
+        }
+    }
+}
+
 #pragma dont_inline reset
 
 void btm_inq_rmt_name_failed(void) {
