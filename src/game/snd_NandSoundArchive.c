@@ -108,8 +108,8 @@ int fn_8028273C(void) { return 0x178; }
 #pragma push
 extern char lbl_8047BA5C[];
 extern void fn_8045BED0(const char *, int, const char *, ...);
-extern int NANDSeek(void *);
-extern int NANDRead(void *);
+extern int NANDSeek(void *, int, int);
+extern int NANDRead(void *, void *, int);
 #pragma pop
 
 // --- auto/text_80282960.c
