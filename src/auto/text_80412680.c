@@ -2662,9 +2662,9 @@ void sdp_config_ind(unsigned int cid, unsigned char *p_buf)
         ((void (*)(int, char *, int))LogMsg_1)(0xa0003, lbl_804CE324, cid);
 
     p[1] |= 2;
-    if ((p[1] & 2) != 0) {
+    if (p[1] & 2) {
         p[0] = 3;
-        if (p[1] & 1)
+        if ((p[1] & 1) != 0)
             sdp_disc_connected(p);
         else
             btu_start_timer(p + 8, 5, 0x1e);
@@ -2754,8 +2754,8 @@ extern void sdp_server_handle_client_req(int);
 extern char lbl_804CE498[];
 extern char lbl_804CE4C8[];
 extern char lbl_804CE4F0[];
-extern char lbl_804CE190[];
-extern char lbl_804CE138[];
+char lbl_804CE190[] = "";
+char lbl_804CE138[] = "";
 extern void sdp_disc_connected(unsigned char *p);
 extern void btu_start_timer(void *p, short a, int b);
 extern void sdpu_release_ccb(unsigned char *);
