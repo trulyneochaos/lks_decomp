@@ -1187,7 +1187,7 @@ void __OSReturnToMenu(unsigned char menuMode)
     state[6] = discState;
     state[5] = 3;
     state[7] = menuMode;
-    __OSClearRTCFlags();
+    (__OSClearRTCFlags)();
     __OSWriteStateFlags(state);
     OSDisableScheduler();
     __OSShutdownDevices(5);
