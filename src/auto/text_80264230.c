@@ -26,7 +26,7 @@ public:
     virtual int v18();
     virtual void v19();
     virtual void v20();
-    virtual void v21();
+    virtual void v21(int);
     virtual void v22();
     char pad[0x5f8];
 };
@@ -44,7 +44,7 @@ extern "C" int fn_80264230(Object80264230 *self)
         fn_802EDA24((char *)self + 0x5f8);
         if (fn_802ED91C((char *)self + 0x5f8) != 0)
             return 1;
-        self->v14();
+        self->v20();
         fn_80085084(lbl_8055CB14);
         self->v15(self->v18(), 0);
         return 0;
