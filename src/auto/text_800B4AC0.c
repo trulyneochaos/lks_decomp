@@ -3,6 +3,16 @@
 
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    int pad[0x288 / 4];
+    int f[10];
+} Blk;
+
+typedef struct {
+    char pad[0x77e4];
+    Blk *blk;
+} Self;
+
 extern char *fn_8005FE94(int);
 extern char fn_80181F7C(char *, int);
 int fn_800B4AC0(int *self)
