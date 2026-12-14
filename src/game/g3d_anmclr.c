@@ -28,7 +28,7 @@ typedef struct TypeObj {
 } TypeObj;
 
 struct G3dObj {
-    struct G3dObj *(*vt[6])(struct G3dObj *);
+    const char *(*vt[6])(struct G3dObj *);
 };
 typedef struct G3dObj G3dObj;
 
@@ -51,7 +51,7 @@ void *fn_802FA91C(void)
 
 const char *fn_802FA928(G3dObj *self)
 {
-    return (const char *)self->vt[5]((void *)self) + 4;
+    return (const char *)self->vt[5](self) + 4;
 }
 
 #pragma pop
