@@ -14,7 +14,7 @@ typedef struct
 extern WStr lbl_804837C0[];
 extern char lbl_80484138[];
 
-void fn_802B67F0(WStr *str);
+int fn_802B67F0(WStr *str);
 int fn_800AEE70(void);
 int fn_800BA088(WStr *str, u32 a);
 void *fn_80158654(void);
