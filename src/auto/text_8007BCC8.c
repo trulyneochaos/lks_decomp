@@ -4,7 +4,7 @@
 typedef struct Sub Sub;
 struct Sub {
     char pad[0xc];
-    char vtable[0x14];
+    char *vtable;
 };
 
 typedef struct Obj Obj;
