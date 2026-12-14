@@ -17,6 +17,9 @@ typedef struct {
     float f24;
     float f28;
     float f2c;
+    float f30;
+    float f34;
+    float f38;
 } Unk802B9810;
 
 extern const float lbl_8055D8C0;
