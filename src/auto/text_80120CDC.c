@@ -71,6 +71,7 @@ public:
     virtual void i18();
     virtual void i1c();
     virtual void i20();
+    virtual int i30(int);
     virtual int i60(int);
 };
 
