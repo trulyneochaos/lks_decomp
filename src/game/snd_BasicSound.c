@@ -147,7 +147,58 @@ void fn_8027A8E8(int* s) {
 
 // --- auto/text_8027ACB4.c
 #pragma push
+typedef struct VT8027ACB4 {
+    void (*f0)(void);
+    void (*f4)(void);
+    void (*f8)(void);
+    void (*fc)(void);
+    void (*f10)(void *);
+    void (*f14)(void);
+    void (*f18)(void);
+    void (*f1c)(void);
+    void (*f20)(void);
+    void (*f24)(void);
+} VT8027ACB4;
 
+typedef struct Obj8027ACB4 {
+    VT8027ACB4 *vt;
+    int i4;
+    void *h8;
+    void *hc;
+    void *p10;
+    void *p14;
+    void *p18;
+    void *p1c;
+    void *p20;
+    void *p24;
+    void *p28;
+    void *p2c;
+    char pad30[0x49];
+    unsigned char b79;
+    unsigned char b7a;
+    unsigned char b7b;
+    char pad7c[0x14];
+    int i90;
+    char pad94[0x38];
+    int iCC;
+    char padD0[0xcc];
+    int v[7];
+} Obj8027ACB4;
+
+typedef struct VTP8027ACB4 {
+    void (*f0)(void);
+    void (*f4)(void);
+    void (*f8)(void);
+    void (*fc)(void);
+    void (*f10)(void *, void *);
+} VTP8027ACB4;
+
+typedef struct Par8027ACB4 {
+    VTP8027ACB4 *vt;
+    void *p4;
+    void *p8;
+    void *pc;
+} Par8027ACB4;
 #pragma pop
 
 // --- auto/text_8027AE20.c
