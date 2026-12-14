@@ -2044,17 +2044,21 @@ void btm_sco_init(void)
 }
 
 extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
+extern unsigned short BTM_GetNumScoLinks(void);
 void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out)
 {
     unsigned char *p = btm_cb + 0x1854;
     unsigned int i = 0;
-    int flag = 0;
+    int found = 0;
     unsigned char tmp[6];
     unsigned short st;
+    unsigned int use;
+    unsigned short *q, *r;
     *(unsigned short *)(btm_cb + 0x18f6) = kind;
     do {
         st = *(unsigned short *)(p + 8);
-        if ((unsigned short)(st - 1) <= 2 && p[0xd] != 0 && (key == 0 || memcmp(p + 0x28, key, 6) == 0)) {
+        use = (unsigned int)(unsigned short)(st - 1);
+        if (use <= 2 && p[0xd] != 0 && (key == 0 || memcmp(p + 0x28, key, 6) == 0)) {
             if (kind != 0) {
                 if (st == 3) {
                     if (kind != 0x23) {
@@ -2066,25 +2070,28 @@ void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id
                 }
             } else {
                 if (st == 1)
-                    flag = 1;
+                    found = 1;
                 *(unsigned short *)(p + 8) = 4;
                 *(unsigned short *)(p + 0xa) = id;
                 if (btm_cb[0x1908] == 0) {
                     *(unsigned char *)(p + 0x2e) = 0;
-                    if (flag) {
-                        *(unsigned short *)(tmp + 0) = *(unsigned short *)(p + 0x1c);
-                        *(unsigned short *)(tmp + 2) = *(unsigned short *)(p + 0x20);
+                    if (found) {
+                        q = (unsigned short *)(p + 0x1c);
+                        *(unsigned short *)(tmp + 0) = q[0];
+                        *(unsigned short *)(tmp + 2) = q[2];
                         tmp[4] = p[0x22];
-                        BTM_ChangeEScoLinkParms(i & 0xffff, tmp, *(unsigned short *)(tmp + 0), *(unsigned short *)(tmp + 2));
+                        BTM_ChangeEScoLinkParms(i & 0xffff, tmp, *(unsigned short *)(p + 0x20), *(unsigned short *)(p + 0x1c));
                     }
                 } else if (out != 0) {
-                    *(unsigned short *)(p + 0x24) = *(unsigned short *)(out + 0);
-                    *(unsigned short *)(p + 0x26) = *(unsigned short *)(out + 2);
-                    *(unsigned short *)(p + 0x28) = *(unsigned short *)(out + 4);
-                    *(unsigned short *)(p + 0x2a) = *(unsigned short *)(out + 6);
-                    *(unsigned short *)(p + 0x2c) = *(unsigned short *)(out + 8);
-                    *(unsigned short *)(p + 0x2e) = *(unsigned short *)(out + 0xa);
-                    *(unsigned short *)(p + 0x30) = *(unsigned short *)(out + 0xc);
+                    q = (unsigned short *)(p + 0x24);
+                    r = (unsigned short *)out;
+                    q[0] = r[0];
+                    q[1] = r[1];
+                    q[2] = r[2];
+                    q[3] = r[3];
+                    q[4] = r[4];
+                    q[5] = r[5];
+                    q[6] = r[6];
                 }
                 (*(void (**)(int))(p + 0))(i & 0xffff);
             }
@@ -2157,6 +2164,36 @@ void btm_sco_acl_removed(void *key) {
 void* btm_route_sco_data(void* p)
 {
     return GKI_freebuf(p);
+}
+
+extern char lbl_804CA86C[];
+void btm_esco_proc_conn_chg(unsigned char status, unsigned short handle, unsigned char interval, unsigned char window, unsigned short rx, unsigned short tx)
+{
+    unsigned char *p = btm_cb + 0x1854;
+    unsigned short i;
+    unsigned char event[16];
+
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(unsigned int, const char *, unsigned int, unsigned int))LogMsg_2)(0xd0003, lbl_804CA86C, handle, status);
+    for (i = 0; i < 3; ++i, p += 0x34) {
+        if (*(unsigned short *)(p + 8) == 4 && handle == *(unsigned short *)(p + 10)) {
+            if (*(void (**)(int, void *))(p + 16)) {
+                memcpy(event + 6, p + 0x28, 6);
+                *(unsigned short *)(p + 0x24) = rx;
+                *(unsigned short *)(p + 0x26) = tx;
+                p[0x2f] = interval;
+                p[0x30] = window;
+                event[12] = status;
+                *(unsigned short *)event = i;
+                *(unsigned short *)(event + 2) = rx;
+                *(unsigned short *)(event + 4) = tx;
+                event[13] = interval;
+                event[14] = window;
+                (*(void (**)(int, void *))(p + 16))(1, event);
+            }
+            break;
+        }
+    }
 }
 
 int btm_is_sco_active(unsigned int a) {
@@ -2391,10 +2428,11 @@ unsigned char btm_sec_collision_timeout(void)
 {
     unsigned char r;
     unsigned char *p;
+    int zero = 0;
     if (btm_cb[0x27c0] >= 4) {
         ((void (*)(int, void *))LogMsg_0)(0xd0003, lbl_804CB29C);
     }
-    *(int *)(btm_cb + 0x196c) = 0;
+    *(int *)(btm_cb + 0x196c) = zero;
     r = btm_sec_execute_procedure(*(unsigned char **)(btm_cb + 0x1938));
     if (r != 1) {
         p = *(unsigned char **)(btm_cb + 0x1938);
@@ -2402,7 +2440,7 @@ unsigned char btm_sec_collision_timeout(void)
             if (p[0x80] != 0) {
                 unsigned char *q = *(unsigned char **)p;
                 if (q != 0 && *(unsigned int *)q == 3)
-                    *(int *)(q + 4) = 0;
+                    *(int *)(q + 4) = zero;
             }
             goto call;
         }
@@ -2412,7 +2450,7 @@ call:
     p = *(unsigned char **)(btm_cb + 0x1938);
     ((void (*)(unsigned char *, unsigned char *, int))*(void **)(p + 4))(p + 0x1c, *(unsigned char **)(p + 8), r);
 done:
-    *(int *)(*(unsigned char **)(btm_cb + 0x1938) + 4) = 0;
+    *(int *)(*(unsigned char **)(btm_cb + 0x1938) + 4) = zero;
     return 0;
 }
 
@@ -2503,7 +2541,7 @@ void btu_hcif_esco_connection_comp_evt(unsigned char *p)
     unsigned char buf[6];
     unsigned char out[12];
     unsigned char kind;
-    int id;
+    unsigned short id;
 
     kind = p[0];
     id = (p[1] + (p[2] << 8)) & 0xfff;
@@ -2550,7 +2588,7 @@ void btu_hcif_link_key_notification_evt(unsigned char *p)
     a[0x12] = p[19];
     a[0x11] = p[20];
     a[0x10] = p[21];
-    btm_sec_link_key_notification(a + 0x10, a + 0xf, *b);
+    btm_sec_link_key_notification(a + 0x10, a + 7, *b);
 }
 
 #pragma global_optimizer reset
