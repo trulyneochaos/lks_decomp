@@ -418,6 +418,7 @@ int GKI_get_taskid(void);
 extern void GKI_disable(void);
 extern void GKI_enable(void);
 extern void GKI_exception(unsigned short, const char *);
+unsigned short GKI_get_buf_size(int p);
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
@@ -1555,6 +1556,55 @@ void GKI_init_q(int* p)
     p[1] = 0;
     p[0] = 0;
     *(unsigned short*)(p + 2) = 0;
+}
+
+void* GKI_freebuf(void* buf)
+{
+    unsigned char* hdr = (unsigned char*)buf - 8;
+    unsigned char bad;
+
+    if (buf == 0)
+        return (void*)0;
+    if ((unsigned int)hdr & 1)
+        bad = 1;
+    else {
+        unsigned char i = hdr[4];
+        if (i < 9)
+            bad = *(unsigned short*)(gki_cb + 0x289E8 + i * 16) == 0;
+        else
+            bad = 0;
+    }
+    if (bad) {
+        GKI_exception(0xffff, lbl_804C8E90 + 0x30);
+        return (void*)0;
+    }
+    if (hdr[6] != 1) {
+        GKI_exception(0xfffb, lbl_804C8E90 + 0x48);
+        return (void*)0;
+    }
+    if (hdr[4] >= 9) {
+        GKI_exception(0xfffc, lbl_804C8E90 + 0x5c);
+        return (void*)0;
+    }
+    GKI_disable();
+    {
+        int* p = (int*)(gki_cb + 0x289E4 + hdr[4] * 16);
+        if (p[0])
+            *(int*)p[0] = (int)hdr;
+        else
+            *(int*)(gki_cb + 0x289E0 + hdr[4] * 16) = (int)hdr;
+        p[0] = (int)hdr;
+        *(int*)hdr = 0;
+        hdr[6] = 0;
+        hdr[5] = 0xf0;
+        {
+            unsigned short* c = (unsigned short*)(gki_cb + 0x289EC + hdr[4] * 16);
+            if (*c)
+                *c = *c - 1;
+        }
+    }
+    GKI_enable();
+    return (void*)0;
 }
 
 unsigned short GKI_get_buf_size(int p)
