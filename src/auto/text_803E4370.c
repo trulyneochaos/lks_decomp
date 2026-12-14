@@ -1420,6 +1420,7 @@ int nandIsUnderPrivatePath(const char *path)
 }
 
 extern const char lbl_804C8A9C[];
+extern char s_homeDir_8050FEC0[];
 extern int s_libState_80558338;
 int nandIsInitialized(void)
 {
