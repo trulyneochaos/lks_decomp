@@ -18,8 +18,8 @@ extern "C" void fn_803C7660(int, int, int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *fn_8008FBA8(void *, void *);
 extern "C" void dtor_8004B6C8(void *, short);
-#pragma cplusplus reset
 extern "C" int lbl_804D846C[];
+#pragma cplusplus reset
 
 extern "C" void *fn_802A1BC0(int a, void *b, float f)
 {
