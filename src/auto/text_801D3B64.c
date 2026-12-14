@@ -7,9 +7,9 @@ extern void *fn_801057B0(void *, void *);
 extern unsigned char fn_80106EB0(void *);
 extern int sprintf(char *, const char *, ...);
 extern int OSReport(const char *, ...);
-extern void *lbl_805575D8;
-extern char lbl_805575DC[];
-extern char lbl_80555040[];
+extern void (*lbl_805575D8)(int, char *);
+extern int lbl_805575DC;
+extern const char *lbl_80555040;
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
 extern char *lbl_80473058[];
@@ -25,10 +25,8 @@ int fn_801D3B64(char *self)
         str = *(char **)(self + 4);
     } else {
         str = ((char **)lbl_80473058)[*(int *)self];
-        sprintf(buf, lbl_8049D6D8, str, str);
-        if (lbl_805575D8 != 0) {
-            ((void (*)(char *, char *))lbl_805575D8)(lbl_805575DC, buf);
-        }
+        sprintf(buf, lbl_8049D6D8, str);
+        if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
         str = 0;
