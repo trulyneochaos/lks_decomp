@@ -26,6 +26,7 @@ typedef struct UnkBlob_s {
 } UnkBlob;
 
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void *fn_801BC358(void *heap)
 {
     UnkBlob *p;
