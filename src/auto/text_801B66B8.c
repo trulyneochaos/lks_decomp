@@ -13,4 +13,6 @@ public:
 };
 #pragma cplusplus reset
 
+typedef struct Cls_801B66B8 Cls_801B66B8;
+
 extern void fn_800CD3D4(void* p);
