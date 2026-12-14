@@ -1524,6 +1524,14 @@ int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
     return 1;
 }
 
+extern int __restoregpr(void);
+extern int __restoregpr3(void);
+void __mtsrr0(unsigned int);
+void __mtsrr1(unsigned int);
+extern unsigned int __mfmsr(void);
+extern void __mtmsr(unsigned int);
+extern void __mtspr(int, unsigned int);
+
 void Run(void (*addr)(void))
 {
     int __OSInIPL;
@@ -1794,7 +1802,8 @@ extern int OSRestoreInterrupts(int);
 void __OSInterruptInit(void)
 {
     int enabled;
-    unsigned int old, local, changed;
+    unsigned int old, local, mask;
+
     *(void**)&InterruptHandlerTable_80557DB0 = (void*)0x80003040;
     memset((void*)0x80003040, 0, 0x80);
     *(unsigned int*)0x800000C4 = 0;
@@ -1804,10 +1813,9 @@ void __OSInterruptInit(void)
     enabled = OSDisableInterrupts();
     old = *(unsigned int*)0x800000C4;
     local = *(unsigned int*)0x800000C8;
-    changed = (~(old | local) & 0x1D10) >> 4;
-    old = (old | 0xFFFFFFF0) | local;
-    *(unsigned int*)0x800000C4 = old;
-    if (SetInterruptMask(changed, old) == 0)
+    mask = (old | 0xFFFFFFF0) | local;
+    *(unsigned int*)0x800000C4 = mask;
+    if (SetInterruptMask((~(old | local) & 0x1D10) >> 4, mask) == 0)
         OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
