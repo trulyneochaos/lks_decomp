@@ -43,10 +43,10 @@ int fn_801B1994(char *self, int arg, int kind) {
     f2 = fn_8016F998(self + 0x30);
     fn_802C53B8(data, n - 1, f1);
     fn_802C53D8(data, fn_80072160((char *)&lbl_804D846C, f2));
-    if (arg >= 9) {
+    if (arg > 8) {
         fn_802C5540(data, fn_8016FEB0(self + 0x40));
         fn_802C4BBC(data, 11);
-        if (arg >= 8) {
+        if (arg > 7) {
             fn_801703C8(self + 0x38, (void *)kind);
         }
     }
