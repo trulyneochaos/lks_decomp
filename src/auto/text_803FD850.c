@@ -2893,7 +2893,7 @@ int btsnd_hcic_write_link_super_tout(int a, unsigned int b)
     if (!p)
         return 0;
     ((unsigned short *)p)[1] = 7;
-    ((unsigned short *)p)[2] = p == 0;
+    ((unsigned short *)p)[2] = 0;
     p[8] = 0x37;
     p[9] = 0xc;
     p[10] = 4;
