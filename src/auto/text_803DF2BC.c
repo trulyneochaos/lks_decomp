@@ -1749,6 +1749,7 @@ int IOS_ReadAsync(int fd, void *buffer, int size, void (*callback)(int, void *),
 int IOS_Read(int fd, void *buffer, int size)
 {
     unsigned int *volatile request;
+    unsigned int *packet;
     int result = 0;
     if (!(unsigned int)&request) {
         result = -4;
@@ -1766,7 +1767,7 @@ int IOS_Read(int fd, void *buffer, int size)
         }
     }
     if (!result) {
-        unsigned int *packet = request;
+        packet = request;
         result = 0;
         if (!packet) {
             result = -4;
