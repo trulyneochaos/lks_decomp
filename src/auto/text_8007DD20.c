@@ -40,7 +40,7 @@ int fn_8007DD20(char *self, char *entry)
     }
     if (fn_8007C0BC(self) != 0) {
         f = fn_803307F8(&c, 0);
-        g = fn_8007DE44(self, &f, entry);
+        g = fn_8007DE44(entry, &f, self);
         if (g == 0) {
             OSReport(lbl_8045FDD0 + 0x101, lbl_80498108);
             return 0;
