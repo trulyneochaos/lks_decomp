@@ -3,7 +3,7 @@
 
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void DCStoreRange(void *, int);
-void DCStoreRangeNoSync(void *);
+void DCStoreRangeNoSync();
 extern char lbl_80497F78[];
 extern char lbl_80497F58[];
 void fn_80333470(int *param_1, int param_2)
