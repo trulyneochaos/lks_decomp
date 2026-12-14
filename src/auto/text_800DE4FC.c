@@ -16,7 +16,6 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern int fn_800DE40C(void *self);
 extern void fn_800DE494(void *self);
 extern int dtor_800DE5E8(void *self, short flag);
-extern void fn_8027F364(void);
 extern void fn_802A2AD0(void *p);
 typedef struct UnkBuf { char pad[0x1c0]; } UnkBuf;
 
