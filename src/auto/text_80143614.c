@@ -1,5 +1,5 @@
 #pragma cplusplus on
-struct Vec { float x, y, z; };
+union Vec { struct { float x, y, z; }; unsigned int words[3]; };
 struct Unk80143614 {
     virtual void unk8();
     virtual void unkc();
@@ -52,3 +52,31 @@ extern "C" {
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+int fn_80143614(void *self, int args)
+{
+    short id = fn_801336B4(self, &args);
+    Unk80143614 *obj = fn_80056614(lbl_80557568, id);
+    if (obj) {
+        Vec pos, copy, dir;
+        char *state = obj->unk8c();
+        obj->unk18(&pos);
+        fn_800E7670(state);
+        *(float *)(state + 0x4c) = lbl_8055A8C0;
+        if (pos.y > lbl_8055A898)
+            *(float *)(state + 0x4c) = lbl_8055A8C4;
+        copy = pos;
+        fn_8004CCE0(&dir, lbl_8055A898, lbl_8055A8B8, lbl_8055A898);
+        if (fn_8006799C(fn_800651A8(), &copy, state)) {
+            state[0x84] = 1;
+            fn_8004BDB4(state + 0xa0, state + 0x24);
+            fn_8004BDB4(&pos, state + 0xa0);
+            fn_8004BDB4(&dir, state + 0xac);
+        } else {
+            pos.y = lbl_8055A898;
+        }
+        obj->unk14(&pos);
+        obj->unk90(&dir, pos.y);
+    }
+    return 0;
+}
