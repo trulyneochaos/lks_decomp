@@ -765,8 +765,6 @@ extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse
     return 0;
 }
 #pragma cplusplus on
-extern "C" int fn_8043DBB0(const void *a, const void *b);
-extern "C" int fn_8043DBDC(const void *a, const void *b);
 extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse)
 {
     unsigned char *entry = *(unsigned char **)(object + 0x28);
