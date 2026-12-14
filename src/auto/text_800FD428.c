@@ -23,7 +23,7 @@ extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, 
 extern void fn_8007351C(void *mem, void *heap);
 extern void fn_803C7660(void *, void *, void *);
 extern void fn_8010FCD0(void *, void *, int);
-extern void *fn_800730CC(void *);
+extern void *fn_800730CC(unsigned char *);
 extern void *fn_8031F828(void *, int, int);
 extern void fn_80051F18(void);
 }
@@ -47,8 +47,8 @@ extern "C" void fn_800FD428(S800FD428 *self, void *heap)
     fn_8010FCD0(p->unk2c, heap, 0x30);
     p->unk24 = 0;
     p->unk10 = fn_8007342C(p->unk0 * 4, heap);
-    p->unk6c = fn_8031F828(fn_800730CC(heap), 0, 0x140);
+    p->unk6c = fn_8031F828(fn_800730CC((unsigned char *)heap), 0, 0x140);
     fn_80051F18();
-    p->unk70 = fn_8031F828(fn_800730CC(heap), 0, 0x140);
+    p->unk70 = fn_8031F828(fn_800730CC((unsigned char *)heap), 0, 0x140);
     fn_80051F18();
 }
