@@ -2099,14 +2099,12 @@ void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id
 int BTM_RemoveSco(unsigned int i)
 {
   unsigned short *q = (unsigned short *) ((btm_cb + (i * 0x34)) + 0x185c);
-  unsigned short new_var;
   unsigned short s;
   int r;
   if ((i >= 3) || ((s = q[0]) == 0))
   {
     return 7;
   }
-  new_var = q[1];
   if ((q[1] == 0xffff) || (s == 6))
   {
     q[1] = 0xffff;
@@ -2117,7 +2115,7 @@ int BTM_RemoveSco(unsigned int i)
   else
   {
     q[0] = 5;
-    if (btsnd_hcic_disconnect(new_var, 0x13) == 0)
+    if (btsnd_hcic_disconnect(q[1], 0x13) == 0)
     {
       q[0] = s;
       r = 3;
@@ -2171,15 +2169,15 @@ int btm_is_sco_active(unsigned int a) {
 
 #pragma global_optimizer off
 int btm_num_sco_links_active(void) {
-    unsigned char *b = btm_cb;
+    unsigned char *p = btm_cb;
     int n = 0;
-    int a = *(unsigned short*)(b + 0x185c);
-    int c;
-    if (a < 7) { if (a >= 2) goto l1; goto s1; l1: n = 1; } s1:
-    c = *(unsigned short*)(b + 0x1890);
-    if (c < 7) { if (c >= 2) goto l2; goto s2; l2: n++; } s2:
-    c = *(unsigned short*)(b + 0x18c4);
-    if (c < 7) { if (c >= 2) n++; }
+    unsigned short v;
+    v = *(unsigned short*)(p + 0x185c);
+    if (v < 7) { if (v >= 2) n = 1; }
+    v = *(unsigned short*)(p + 0x1890);
+    if (v < 7) { if (v >= 2) n++; }
+    v = *(unsigned short*)(p + 0x18c4);
+    if (v < 7) { if (v >= 2) n++; }
     return n;
 }
 #pragma global_optimizer reset
@@ -2334,7 +2332,7 @@ int btm_sec_disconnect(unsigned int id, int arg)
     if (old == 5)
         return 1;
     p[0x7f] = 5;
-    if (btsnd_hcic_disconnect(id, arg))
+    if (btsnd_hcic_disconnect((unsigned short)id, arg))
         return 1;
     p[0x7f] = old;
     return 3;
