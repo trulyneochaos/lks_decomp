@@ -46,9 +46,60 @@ typedef struct ExternalSoundPlayer {
 
 static inline int CalcCurrentPlayerPriority(BasicSound *sound) {
     int v = *(u8 *)((u8 *)sound + 0x74) + *(int *)((u8 *)sound + 0x40);
-    if (v > 0x7f)
-        return 0x7f;
-    return (int)(v & ~(v >> 31));
+    int t = v & ~(v >> 31);
+    return t < 0x7f ? t : 0x7f;
 }
 
 #pragma pop
+
+BasicSound *fn_8027E934(ExternalSoundPlayer *player, int priority) {
+    SoundNode *end;
+
+    if (player->mSoundList.size > priority)
+        return 0;
+
+    end = &player->mSoundList.node;
+
+    if (player->mSoundList.size > priority)
+        return 0;
+
+    {
+        SoundNode *it = player->mSoundList.node.next;
+        BasicSound *lowest = 0;
+        int prio = 0x80;
+
+        for (; it != end; it = it->next) {
+            BasicSound *sound = (BasicSound *)((u8 *)it - 0xD0);
+            int p;
+
+            if (sound == 0) {
+                Panic__Q24nw4r2dbFPCciPCce("snd_ExternalSoundPlayer.cpp", 0x23d,
+                                          "sound");
+            }
+
+            p = CalcCurrentPlayerPriority(sound);
+            if (prio < p)
+                continue;
+
+            if (sound == 0) {
+                Panic__Q24nw4r2dbFPCciPCce("snd_ExternalSoundPlayer.cpp", 0x23d,
+                                          "sound");
+            }
+
+            lowest = (BasicSound *)((u8 *)sound - 0x180);
+            if (lowest == 0) {
+                Panic__Q24nw4r2dbFPCciPCce("snd_ExternalSoundPlayer.cpp", 0x193,
+                                          "pSound");
+            }
+            prio = p;
+        }
+
+        if (lowest == 0) {
+            Panic__Q24nw4r2dbFPCciPCce("snd_ExternalSoundPlayer.cpp", 0xa9,
+                                      "mSoundList.GetSize() > 0");
+        }
+
+        ((SoundVtbl *)lowest->vtbl)->unk10(lowest);
+        return lowest;
+    }
+}
