@@ -20,51 +20,54 @@ typedef struct
 
 extern float lbl_80559DAC;
 
-int fn_8007E818(void *, V3 *, void *);
-void fn_8007E914(void *, V3 *, void *);
-void fn_8007EFE8(void *, void *);
-void fn_8007F12C(void *, void *);
-
-void fn_800E13F4(Obj *self, char *arg, int a, int b, int c)
+typedef struct
 {
-  V6 v;
-  V3 t;
-  V3 a2;
+  int a, b, c;
+} Blob3;
+
+extern float lbl_80559DAC;
+
+void fn_8007E818(void *, Blob3 *);
+void fn_8007E914(void *, Blob3 *);
+void fn_8007EFE8(void *);
+void fn_8007F12C(void *);
+
+void fn_800E13F4(Obj *self, char *arg)
+{
+  Blob3 t;
+  Blob3 u;
   char *p;
-  void *q;
+  float f0, f1, f2, f3, f4, f5;
   int n;
 
-  (void)a;
-  (void)b;
-  (void)c;
   if (self->flag != 0 && self->arg != 0)
   {
     p = *(char **)&self->arg;
     if (((int (*)(void *))(*(void **)(p + 0x1c)))(p) != 0)
     {
-      q = *(void **)&self->arg;
+      void *q = *(void **)&self->arg;
       n = ((int (*)(void *))(*(void **)((char *)q + 0x1c)))(q);
       if (n == 0)
         return;
       if (self != *(Obj **)&self->arg)
       {
         char *f = (char *)self;
-        v.f0 = *(float *)(f + 0xc);
-        v.f1 = *(float *)(f + 0x10);
-        v.f2 = *(float *)(f + 0x14);
-        v.f3 = *(float *)(f + 0x18);
-        v.f4 = *(float *)(f + 0x1c);
-        v.f5 = *(float *)(f + 0x20);
-        t.x = v.f2;
-        t.y = v.f0 + lbl_80559DAC;
-        t.z = v.f1;
-        fn_8007E818(*(void **)&self->arg, &t, 0);
-        a2.x = v.f3;
-        a2.y = v.f4;
-        a2.z = v.f5;
-        fn_8007E914(*(void **)&self->arg, &a2, 0);
-        fn_8007EFE8(*(void **)&self->arg, 0);
-        fn_8007F12C(*(void **)&self->arg, 0);
+        f0 = *(float *)(f + 0xc);
+        f1 = *(float *)(f + 0x10);
+        f2 = *(float *)(f + 0x14);
+        f3 = *(float *)(f + 0x18);
+        f4 = *(float *)(f + 0x1c);
+        f5 = *(float *)(f + 0x20);
+        t.a = *(int *)&f2;
+        t.b = *(int *)&f0;
+        t.c = *(int *)&f1;
+        fn_8007E818(*(void **)&self->arg, &t);
+        u.a = *(int *)&f3;
+        u.b = *(int *)&f4;
+        u.c = *(int *)&f5;
+        fn_8007E914(*(void **)&self->arg, &u);
+        fn_8007EFE8(*(void **)&self->arg);
+        fn_8007F12C(*(void **)&self->arg);
       }
       ((void (*)(char *, void *, int))(*(void **)(arg + 0x34)))(arg, *(void **)(arg + 0xe4), n);
     }
