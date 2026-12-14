@@ -24,5 +24,5 @@ typedef struct {
 extern const float lbl_8055AA58;
 extern const float lbl_8055AA68;
 extern char lbl_804D846C[];
-extern int fn_80072160(void *);
+extern int fn_80072160(void *, const float);
 extern int fn_80155A88(int, int, void *);
