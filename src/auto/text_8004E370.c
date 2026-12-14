@@ -8,29 +8,25 @@ int fn_8004E318(char *self)
 }
 
 int fn_8004E370(char *self, int i);
-#pragma dont_inline on
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_8004E370(char *self, int i)
 {
     int j;
-    int ok;
-
     if (i >= 0) {
         if (i == 0) {
-            if ((unsigned int)fn_8007C0BC(*(void **)(self + 0x28c)) != 1)
-                return 0;
-        } else if (fn_8004E1A4(self + i * 0x38 + 0x264) == 0) {
-            return 0;
+            if ((unsigned int)fn_8007C0BC(*(void **)(self + 0x28c)) == 1)
+                return 1;
+        } else if (fn_8004E1A4(self + i * 0x38 + 0x264)) {
+            return 1;
         }
-        ok = 1;
     } else {
-        ok = 1;
         for (j = 0; j < 4; j++) {
-            if (!fn_8004E370(self, j)) {
-                ok = 0;
-                break;
-            }
+            if (!fn_8004E370(self, j))
+                return 0;
         }
+        return 1;
     }
-    return ok;
+    return 0;
 }
-#pragma dont_inline reset
