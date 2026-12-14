@@ -14,3 +14,9 @@ void fn_8005EAD4(void* dst, char* src)
     fn_8005EADC(dst, src + 0xc);
 }
 
+void fn_8005EADC(void* dst, char* src)
+{
+    struct Vec { int x, y, z; };
+    *(struct Vec*)dst = *(const struct Vec*)(src + 0x38);
+}
+
