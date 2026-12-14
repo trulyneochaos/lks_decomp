@@ -51,6 +51,7 @@ public:
     virtual void nB4();
     virtual void nB8();
     virtual void *nBC();
+    virtual void nC0();
 
     char pad0[0xe4];
     int fieldE4;
@@ -67,34 +68,34 @@ extern void *fn_800EC4C8(void *);
 #pragma cplusplus on
 extern "C" void fn_80227A64(void *arg0, int idx, void *arg2)
 {
-    void *o;
+    Node_80227A64 *o;
 
     if (idx < 2) {
-        o = fn_80056288(lbl_80557568);
+        o = (Node_80227A64 *)fn_80056288(lbl_80557568);
         if (o != 0) {
-            o = ((Node_80227A64 *)o)->nBC();
+            o = (Node_80227A64 *)o->nBC();
             if (o != 0) {
-                ((Node_80227A64 *)o)->n20(1, arg2);
+                o->n24(1, arg2);
             }
         }
     } else if (idx < 0x146) {
-        o = fn_80056614(lbl_80557568, (short)idx);
+        o = (Node_80227A64 *)fn_80056614(lbl_80557568, (short)idx);
         if (o != 0) {
-            o = ((Node_80227A64 *)o)->nBC();
+            o = (Node_80227A64 *)o->nBC();
             if (o != 0) {
-                ((Node_80227A64 *)o)->n20(1, arg2);
+                o->n24(1, arg2);
             }
         }
     } else if (idx < 0x206) {
     } else if (idx < 0x24E) {
         fn_800AEE70();
-        o = fn_800B3FB8(lbl_80557568, (short)idx);
+        o = (Node_80227A64 *)fn_800B3FB8(lbl_80557568, (short)idx);
         if (o != 0) {
-            o = fn_800EC4C8(o);
+            o = (Node_80227A64 *)fn_800EC4C8(o);
             if (o != 0) {
-                o = ((Node_80227A64 *)o)->nBC();
+                o = (Node_80227A64 *)o->nBC();
                 if (o != 0) {
-                    ((Node_80227A64 *)o)->n20(1, arg2);
+                    o->n24(1, arg2);
                 }
             }
         }
