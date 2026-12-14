@@ -22,10 +22,3 @@ int fn_80184F88(char *self, float *dst)
     }
     return 0;
 }
-typedef struct Vec3 {
-    float x, y, z;
-} Vec3;
-
-typedef struct Vec4 {
-    float x, y, z, w;
-} Vec4;
