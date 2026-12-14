@@ -41,16 +41,4 @@ void fn_80183B98(float *a)
     }
     OSReport(lbl_80498F60);
 }
-struct Obj_80183B98
-{
-    char pad0[0x14];
-    float x;
-    float y;
-    float z;
-    float rx;
-    float ry;
-    float rz;
-    void *m;
-    char pad30[0x3c - 0x30];
-    float w;
-};
+
