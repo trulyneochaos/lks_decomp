@@ -19,7 +19,7 @@ void *fn_8014E8E0(void *, int);
 short fn_8014D1C8(void *);
 void fn_80145BC8(void *, int, int, int);
 void fn_8014D614(void *, int, int);
-void fn_8014D68C(void *, int);
+void *fn_8014D68C(void *, int);
 void *fn_800651A8(void);
 void fn_8006759C(void *, void *);
 void fn_80145B2C(void *);
