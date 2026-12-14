@@ -3,8 +3,9 @@
 typedef struct { unsigned char b, g, r, a; } Color4u8;
 typedef struct { float x, y, z; } Vec3;
 typedef struct { unsigned char b, g, r, a; } Color4u8_2;
+typedef struct { float m[4][4]; } Mtx44;
 
-void fn_802D874C(Vec3 *self)
+void fn_802D874C(const char **self)
 {
     extern float lbl_8055DC8C;
     extern char lbl_804862B0[];
@@ -41,7 +42,6 @@ void fn_802D874C(Vec3 *self)
     float texMtx[16];
     Color4u8 fog;
     Color4u8 col;
-    float *src = (float *)&self->z;
 
     GXSetColorUpdate(1);
     GXSetAlphaUpdate(0);
@@ -52,7 +52,7 @@ void fn_802D874C(Vec3 *self)
     col = fog;
     GXSetFog(0, lbl_8055DC8C, lbl_8055DC8C, lbl_8055DC8C, lbl_8055DC8C, col);
     PSMTXIdentity(mtx);
-    PSMTXConcat(src, mtx, mtx);
+    PSMTXConcat((float *)(self[0] + 8), mtx, mtx);
     GXLoadPosMtxImm(mtx, 0);
     GXSetCurrentMtx(0);
     PSMTXIdentity(texMtx);
