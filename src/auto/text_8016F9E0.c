@@ -3,7 +3,7 @@
 typedef struct { char* p[4]; } Types;
 
 extern void OSReport(const char *, ...);
-extern char lbl_8049D6D8[16];
+extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern Types lbl_8046CF50;
 extern void (*lbl_805575D8)(void *, char *);
