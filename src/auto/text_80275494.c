@@ -8,12 +8,13 @@ extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32);
 extern void fn_80276F64(void *, void *);
 
-typedef struct {
-    char pad0[0x08];
+typedef struct Unk80275494 {
+    u32 f0;
+    char pad4[0x04];
     u16 f8;
-    char pad0a[0x14];
+    char pad0a[0x0a];
+    u32 f1c;
     u16 f1e;
-    char pad20[0x02];
     u16 f22;
     u16 f24;
     u16 f26;
@@ -24,6 +25,9 @@ typedef struct {
     u16 f30;
     u16 f32;
     u16 f34;
+    char pad36[0x5c];
+    u16 f92;
+    u16 f94;
 } Unk80275494;
 
 typedef struct {
