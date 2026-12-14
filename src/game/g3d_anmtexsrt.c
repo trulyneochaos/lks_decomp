@@ -10,10 +10,6 @@ struct AnmTexSrtTypeProvider {
 };
 #pragma cplusplus reset
 
-struct AnAnmObj {
-    void *vtable;
-};
-
 // --- auto/text_80305A68.c
 #pragma push
 
