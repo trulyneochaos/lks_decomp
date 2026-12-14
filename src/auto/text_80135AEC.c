@@ -46,21 +46,6 @@ extern void* fn_80148A88();
 extern unsigned char fn_8014D0B8();
 extern int fn_80135CAC();
 
-static void send_msg(Obj* self, int id, Pair* p, int extra)
-{
-    unsigned int m[6];
-
-    m[0] = id;
-    m[1] = 0;
-    m[2] = 0;
-    m[3] = 0;
-    ((unsigned short*)m)[2] = self->f14;
-    ((unsigned short*)m)[3] = self->f16;
-    ((unsigned short*)m)[4] = p->a;
-    ((unsigned short*)m)[5] = p->b;
-    m[5] = extra;
-}
-
 void fn_80135AEC(Obj* self)
 {
     void* r30;
@@ -99,7 +84,7 @@ void fn_80135AEC(Obj* self)
             pp = &p;
         }
         q.a = self->fA;
-        send_msg(self, 0x12, pp, 0);
+        fn_80134E88(self, 0x12, pp, 0);
     } else {
         Msg20* b = fn_8013569C(self->f28, r30);
         Pair* pp = 0;
@@ -110,7 +95,7 @@ void fn_80135AEC(Obj* self)
             pp = &p;
         }
         q.a = self->fA;
-        send_msg(self, 0x13, pp, 0);
+        fn_80134E88(self, 0x13, pp, 0);
     }
-    self->f14 = 0;
 }
+
