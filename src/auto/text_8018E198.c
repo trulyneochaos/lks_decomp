@@ -7,11 +7,28 @@ typedef unsigned char u8;
 
 typedef struct {
     int type;
-    int val;
+    int ival;
+    int itype;
+    int iptr;
+    int ftype;
+    float fval;
+    int utype;
+    float uval;
 } Arg;
+
+typedef struct Entry {
+    u16 unk0;
+    void *unk4;
+    void *unk8;
+    float unkC;
+    u32 unk10;
+} Entry;
 
 extern u16 lbl_805578AC;
 extern u8 *lbl_805578A4;
 extern u8 *lbl_805578A8;
 extern u8 *lbl_805578A0;
 extern float lbl_8055B1F0;
+
+extern void *fn_80073314(void *, u8 *);
+void *fn_8018E1C4(void);
