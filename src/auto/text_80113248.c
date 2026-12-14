@@ -23,7 +23,7 @@ public:
     virtual void v4C();
     virtual void v50();
     virtual void v54();
-    virtual int v58();
+    virtual int v58(Disp_80113248 *a, char *b, char *c);
 };
 #pragma cplusplus reset
 typedef struct { float x, y, z; } V3;
