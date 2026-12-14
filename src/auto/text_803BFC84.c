@@ -1929,7 +1929,7 @@ void GXSetMisc(int token, unsigned int val) {
     char* gx;
     switch (token) {
     case 0:
-        return;
+        break;
     case 1: {
         unsigned short v = val;
         gx = (char*)__GXData;
@@ -1953,6 +1953,7 @@ void GXSetMisc(int token, unsigned int val) {
 }
 
 void GXDrawDone(void) {
+    void* q = FinishQueue;
     int level = OSDisableInterrupts();
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = 0x45000002;
@@ -1969,7 +1970,7 @@ void GXDrawDone(void) {
     OSRestoreInterrupts(level);
     level = OSDisableInterrupts();
     while (DrawDone == 0) {
-        OSSleepThread(FinishQueue);
+        OSSleepThread(q);
     }
     OSRestoreInterrupts(level);
 }
@@ -2001,7 +2002,12 @@ void GXPokeAlphaMode(short param_1, unsigned char param_2)
 extern int __DSP_rude_task, __DSP_rude_task_pending;
 void GXPokeAlphaRead(unsigned short v)
 {
-    *(volatile unsigned short *)((char *)__peReg + 8) = (v & 3) | 4;
+    volatile unsigned short* reg = (volatile unsigned short*)__peReg;
+    PE_AR8 bits;
+
+    bits.pad0 = 0;
+    bits.mode = v;
+    *(volatile unsigned short*)(reg + 4) = *(unsigned short*)&bits | 4;
 }
 
 void GXPokeAlphaUpdate(unsigned short param_1)
