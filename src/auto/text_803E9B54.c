@@ -263,6 +263,27 @@ void GKI_remove_from_timer_list(void*, int);
 void ptim_stop_timer(void*, int);
 void WUDiInitSub(void);
 void WUDGetAllocatedMemSize(void);
+typedef struct tUSB_BUF
+{
+    unsigned char pad0[2];
+    unsigned short w2;
+    unsigned short w4;
+    void *p8;
+    void (*cb)();
+    unsigned char *p10;
+    int w14;
+    unsigned short w18;
+    unsigned short w1a;
+    unsigned char b1c[6];
+    unsigned char b22;
+    unsigned char b23;
+    unsigned char b24;
+    unsigned char b25;
+    unsigned char b26;
+    unsigned char pad1;
+    void *p28;
+} tUSB_BUF;
+
 typedef struct S80540EC0 {
     int w0;
     int pad[3];
