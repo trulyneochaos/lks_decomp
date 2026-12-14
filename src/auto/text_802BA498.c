@@ -16,3 +16,17 @@ typedef struct {
     int unk_0xA0;
     float unk_0xA4[32];
 } Unk802BA498;
+
+extern const float lbl_8055D8D4;
+extern const float lbl_8055D8E4;
+extern const double lbl_8055D8E8;
+
+extern void fn_802E87A0(void);
+extern void fn_8018A8E4(void);
+extern void fn_801AD38C(void*);
+extern void fn_801AD52C(void*, float, float, float);
+extern void fn_801AD530(void*, float, float, float);
+extern void fn_801AD418(void*, int);
+extern void fn_802B97FC(void*, int, int, int, int);
+extern void fn_802B9810(void*, int, int, Vec4*);
+
