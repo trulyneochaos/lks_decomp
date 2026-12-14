@@ -2,23 +2,32 @@
 
 Worktree `../lks-decomp-libs` (the user's `decomp` autopilot owns `lks-decomp`
 and commits on `decomp-wtf`). v1 is branch `prototype-recovery-libs`, v2 is
-`libmatch-v2`, v4 (whole TUs plus code-only units) is `libmatch-v3`. Baseline: `main.dol` SHA-1
+`libmatch-v2`, v4 (whole TUs plus code-only units) is `libmatch-v3`, v5 (more
+references, code-only fallback, canonical layout) is `libmatch-v5`. Baseline: `main.dol` SHA-1
 `07ffee3033bb1784c0da378f8034271ef43e7c28` (retail).
 
 ## Result
 
-`ninja` passes the DOL checksum. **106 library translation units are imported
+`ninja` passes the DOL checksum. **110 library translation units are imported
 as `Object(Matching)`, every one 100% code and data in objdiff**, and the linked
-`main.dol` is still byte-identical to retail. **55 more reference sources are
-imported as code-only units** (`NonMatching`, see below): 140 functions they
+`main.dol` is still byte-identical to retail. **56 more reference sources are
+imported as code-only units** (`NonMatching`, see below): 148 functions they
 cover compile to 100% that were not matched before.
 
-| Measure | Before | v1 | v2 | v4 |
-|---|---|---|---|---|
-| Matched code | 14.37% | 15.03% | 15.86% | **17.52%** |
-| Matched functions | 9,924 | 10,022 | 10,166 | **10,397** |
-| Library units linked | 0 | 59 | 106 | **106** |
-| Code-only library units | 0 | 0 | 0 | **55** |
+| Measure | Before | v1 | v2 | v4 | v5 |
+|---|---|---|---|---|---|
+| Matched code | 14.37% | 15.03% | 15.86% | 17.52% | **17.60%** |
+| Matched functions | 9,924 | 10,022 | 10,166 | 10,397 | **10,419** |
+| Library units linked | 0 | 59 | 106 | 106 | **110** |
+| Code-only library units | 0 | 0 | 0 | 55 | **56** |
+
+Layout (v5): imported sources live in one tree per library family under `src/`
+(`RVL_SDK/<module>/`, `nw4r/<lib>/`, `homebuttonLib/`, `MSL_C/`, `MetroTRK/`,
+`Runtime.PPCEABI.H/`, `THPPlayer/`) whatever layout their reference uses; a
+file placed at two spans gets an `_ADDRESS` suffix on the later one. Every
+other reference file (headers, included sources) is vendored under
+`lib/refs/<repo>/` at its reference path, and each TU gets `-i` for the
+directory its source came from.
 
 Imported by library: RVL_SDK 25, revolution 19, MSL 17, MetroTRK 15, MSL_C 13,
 nw4r 7, smg2 4, Runtime 2, homebuttonLib 2, other 2. Sources: Petari 43
@@ -106,6 +115,13 @@ layout or string differences, not code), 12 that do not compile here (mostly
 the home-button library), 7 dtk split overlaps, 4 retail name collisions,
 2 link problems. Of 316 code-only candidates, 163 brought no function to 100%
 (their exact functions were already matched, or need the whole TU's context).
+
+v5 added references: NathanReed2/battalion-wars-2 (MIT, 2007 SDK; built from
+its `objects.py`), Mario Party 8, Radiant Dawn, Sakura Wars V, Silent Hill
+Shattered Memories, Gormiti, X-Men Destiny, Mario Party 9 (all CC0). Together
+they add 51 unmatched identical functions; v5 placements 550, exact functions
+3,410. A whole TU that fails (objdiff, link, split, names) is retried as a
+code-only unit; that recovered 8 more functions.
 
 References surveyed beyond the corpus above: zeldaret/tp (Wii 2006 and Shield
 2010 SDKs; 22 new open functions, mostly tiny), every doldecomp repository

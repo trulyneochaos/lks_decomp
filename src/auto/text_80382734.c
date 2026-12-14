@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80492970[];
-extern char lbl_80557CD0;
+extern char mspAllocator__Q34nw4r3lyt6Layout;
 void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
-extern int fn_803DF160(void *);
+extern int MEMFreeToAllocator(void *);
 extern int fn_803827D4(int);
 void fn_80382734(unsigned char *self, unsigned int n)
 {
@@ -13,7 +13,7 @@ void fn_80382734(unsigned char *self, unsigned int n)
     }
     if (self[0] < n) {
         if (*(int *)(self + 4) != 0) {
-            fn_803DF160(&lbl_80557CD0);
+            MEMFreeToAllocator(&mspAllocator__Q34nw4r3lyt6Layout);
             *(int *)(self + 4) = 0;
             self[0] = 0;
             self[1] = 0;

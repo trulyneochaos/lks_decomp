@@ -3,9 +3,9 @@
 
 extern void fn_8043E884(void *, int, int);
 extern char lbl_804D32D0[];
-extern void *lbl_80554200[];
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern char fn_8043DB50[];
-extern void fn_803DF160(void *, void *);
+extern void MEMFreeToAllocator(void *, void *);
 extern void fn_8043DC78(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80442FB4(void *, int);
@@ -19,7 +19,7 @@ void *fn_80443F28(void *self, int flag)
         *(void **)self = lbl_804D32D0;
         if ((piVar1 != 0) && (*(char *)((char *)piVar1 + 0x54) == '\0')) {
             (*(void (**)(int *, int))(*(int *)piVar1 + 8))(piVar1, -1);
-            fn_803DF160(lbl_80554200, *(void **)((char *)self + 0x28));
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout, *(void **)((char *)self + 0x28));
             *(int *)((char *)self + 0x28) = 0;
         }
         fn_8043DC78((char *)self + 0xe4);

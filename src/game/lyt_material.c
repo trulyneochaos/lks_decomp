@@ -16,8 +16,8 @@ typedef struct Self803862C0 {
 } Self803862C0;
 
 extern char __vt__Q34nw4r3lyt8Material[];
-extern void *lbl_80557CD0;
-extern void fn_803DF160(void *, void *);
+extern void *mspAllocator__Q34nw4r3lyt6Layout;
+extern void MEMFreeToAllocator(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 extern void dtor_8004B298(void);
@@ -84,7 +84,7 @@ void *__dt__Q34nw4r3lyt8MaterialFv(Self803862C0 *self, int deleting)
         fn = *(void (**)(void *))(p + 0x18);
         fn(self);
         if (self->unk40 != 0) {
-            fn_803DF160(lbl_80557CD0, self->unk40);
+            MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, self->unk40);
             self->unk40 = 0;
         }
         __destroy_arr(self->buf28, (void *)dtor_8004B298, 4, 4);

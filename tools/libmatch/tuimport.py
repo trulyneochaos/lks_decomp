@@ -224,6 +224,69 @@ def prototype(item, name):
     return head + ";\n"
 
 
+# Library family of a reference path component (lower case) -> tree under src/
+HBM_DIRS = {"hbm", "homebutton", "homebuttonlib", "homebuttonminilib"}
+NW4R_DIRS = {"nw4r", "ss_nw4r", "nw4r_mp8"}
+NW4R_LIBS = ("ut", "math", "db", "g3d", "snd", "lyt", "ef", "mcs", "dw")
+TRK_DIRS = {"metrotrk", "trk_minnow_dolphin"}
+RUNTIME_DIRS = {"runtime", "runtime.ppceabi.h"}
+MSL_DIRS = {"msl", "msl_c", "msl_c.ppceabi.bare.h"}
+SDK_DIRS = {"rvl_sdk", "revolution", "rvl", "sdk", "revosdk", "tp_revolution"}
+SOURCE_ROOTS = {"src", "source", "include"}
+SDK_MODULES = {"ai", "arc", "ax", "axfx", "base", "bte", "cx", "db", "dsp", "dvd", "esp", "euart", "exi", "fs",
+               "gd", "gx", "hio2", "ipc", "kpad", "mem", "mix", "mtx", "nand", "ncd", "net", "nwc24", "os", "pad",
+               "rso", "sc", "si", "so", "thp", "tpl", "usb", "vi", "wenc", "wpad", "wud"}
+
+
+def canonical_path(source):
+    """Path under src/ for a reference TU source, by library family:
+    RVL_SDK/<module>/..., nw4r/<lib>/..., homebuttonLib/..., MetroTRK/...,
+    Runtime.PPCEABI.H/<file>, MSL_C/<file>. Paths of no known family keep
+    their reference layout (minus src/, lib/ or libs/)."""
+    parts = Path(source).parts
+    low = [p.lower() for p in parts]
+    name = parts[-1]
+
+    def after(i):
+        rest = list(parts[i + 1:])
+        while len(rest) > 1 and rest[0].lower() in SOURCE_ROOTS:
+            rest.pop(0)
+        return rest
+
+    def first(dirs):
+        return next((i for i, p in enumerate(low[:-1]) if p in dirs), None)
+
+    if (i := first(HBM_DIRS)) is not None:
+        rest = after(i)
+        while len(rest) > 1 and rest[0].lower() in HBM_DIRS | SOURCE_ROOTS:
+            rest = rest[1:]
+        return "/".join(["homebuttonLib", *rest])
+    if (i := first(NW4R_DIRS)) is not None:
+        rest = after(i)
+        lib = rest[0].lower() if len(rest) > 1 and rest[0].lower() in NW4R_LIBS else None
+        if lib is None:
+            lib = next((l for l in NW4R_LIBS if name.lower().startswith(l + "_")), "misc")
+            rest = [lib, name]
+        return "/".join(["nw4r", lib, *rest[1:]])
+    if (i := first(TRK_DIRS)) is not None:
+        return "/".join(["MetroTRK", *after(i)])
+    if first(RUNTIME_DIRS) is not None:
+        return f"Runtime.PPCEABI.H/{name}"
+    if first(MSL_DIRS) is not None:
+        return f"MSL_C/{name}"
+    if (i := first(SDK_DIRS)) is not None:
+        rest = after(i)
+        while len(rest) > 1 and rest[0].lower() in SDK_DIRS:
+            rest = rest[1:]
+        if len(rest) == 1:
+            rest = ["misc", name]
+        return "/".join(["RVL_SDK", rest[0].lower(), *rest[1:]])
+    stripped = Path(Importer.strip_root(source)).parts
+    if len(stripped) > 1 and stripped[0].lower() in SDK_MODULES:
+        return "/".join(["RVL_SDK", stripped[0].lower(), *stripped[1:]])
+    return Importer.strip_root(source)
+
+
 def carve_source(text, keep, sym_addr):
     """Source text keeping only the retail function definitions whose address
     satisfies keep(); other retail definitions become prototypes."""
@@ -385,6 +448,7 @@ class Importer:
         self.stand_ins = set(a.explode)
         self.jobs = a.jobs
         self.snapshot = {}  # path -> original bytes or None
+        self.canon_owner = {}
         self.log = defaultdict(list)
 
     # -- file helpers with restore support
@@ -592,20 +656,27 @@ class Importer:
         return Path(cur)
 
     def libpath(self, tu):
-        return self.ci_path(self.strip_root(tu["source"])).as_posix()
+        """Unit name (path under src/) of a TU: one tree per library family,
+        whatever layout its reference repository uses (see canonical_path)."""
+        if "_libpath" not in tu:
+            canon = canonical_path(tu["source"])
+            start = tu["sections"][".text"][0]
+            if self.canon_owner.get(canon, start) != start:
+                # the same reference file placed at another span too (e.g. NW4R
+                # and the home-button library's private copy): suffix the later one
+                stem, ext = canon.rsplit(".", 1)
+                canon = f"{stem}_{int(start, 16):08X}.{ext}"
+            tu["_libpath"] = self.ci_path(Path("src") / canon).relative_to("src").as_posix()
+        return tu["_libpath"]
 
     def vendor_path(self, tu, rel):
-        """Destination of a reference file (repo-relative path) in this repo.
-        Files under src/ (and, for references keeping sources under lib/,
-        files beside the TU source) follow the source into src/; everything
-        else lands in the lib/<repo>/ include tree."""
-        if rel == "src" or rel.startswith("src/"):
-            return Path(rel)
-        src_dir = str(Path(tu["source"]).parent)
-        if not tu["source"].startswith("src/") and (rel == src_dir or rel.startswith(src_dir + "/")):
-            return Path("src") / self.strip_root(rel)
+        """Destination of a reference file (repo-relative path) in this repo:
+        the TU source goes to src/<libpath>, every other file (headers,
+        sources it includes) to the lib/refs/<repo>/ tree under its reference path."""
+        if rel == tu["source"]:
+            return Path("src") / self.libpath(tu)
         rel = rel[5:] if rel.startswith("libs/") else rel
-        return Path("lib") / tu["repo"] / rel
+        return Path("lib/refs") / tu["repo"] / rel
 
     def dependencies(self, tu):
         repo = self.ref_repo(tu)
@@ -633,6 +704,12 @@ class Importer:
             if str(rel) != tu["source"]:
                 deps.append(str(rel))
         return deps
+
+    def source_dir_flag(self, tu):
+        """-i for the vendored directory the TU source came from: its quoted
+        includes of neighbouring files resolve there now that it moved."""
+        d = self.vendor_path(tu, str(Path(tu["source"]).parent))
+        return f"-i {d}"
 
     def translate_flags(self, tu, vendored_files):
         """Reference cflags rewritten for this repo: include paths point at the
@@ -686,6 +763,10 @@ class Importer:
                 out.append(f"{opt} {self.vendor_path(tu, val)}")
             else:
                 out.append(f"{opt} {val}")
+        here = self.source_dir_flag(tu)
+        if (self.root / here[3:]).is_dir() and here not in out:
+            first = next((i for i, f in enumerate(out) if f.startswith("-i ")), len(out))
+            out.insert(first, here)
         return out
 
     def stage_sources(self, tu, claimed):
@@ -722,10 +803,22 @@ class Importer:
         entries = splits.text_entries()
         rejects = {}
         accepted = []
+        data_claims = defaultdict(list)  # section -> [(start, end, libpath)] of accepted TUs
         for tu in tus:
             s, t = (int(x, 16) for x in tu["sections"][".text"])
             hit = [e for e in entries if e["secs"][".text"][0] < t and e["secs"][".text"][1] > s]
             why = None
+            for sec, (a, b) in tu["sections"].items():
+                if sec == ".text":
+                    continue
+                a, b = int(a, 16), int(b, 16)
+                other = next((c for c in data_claims[sec] if c[0] < b and c[1] > a), None)
+                if other:
+                    why = f"{sec} {a:#x}-{b:#x} overlaps {other[2]}"
+                    break
+            if why:
+                rejects[self.libpath(tu)] = why
+                continue
             for e in hit:
                 es, et, _ = e["secs"][".text"]
                 inside = s <= es and et <= t
@@ -744,6 +837,9 @@ class Importer:
             if why:
                 rejects[self.libpath(tu)] = why
                 continue
+            for sec, (a, b) in tu["sections"].items():
+                if sec != ".text":
+                    data_claims[sec].append((int(a, 16), int(b, 16), self.libpath(tu)))
             accepted.append(tu)
         return accepted, rejects
 
@@ -834,9 +930,11 @@ class Importer:
             for n in news:
                 insert_at[pos].append(f'{indent}Object(NonMatching, "{n}"),')
         imported = {Path(self.libpath(tu)).name for tu in tus}
-        splits_names = {x["name"] for x in splits.entries}
+        orig_names = {x["name"] for x in Splits(splits_text).entries}
         for name, i in index.items():
-            if name not in splits_names and Path(name).name in imported and name not in {self.libpath(t) for t in tus}:
+            # a template Object without a splits entry (e.g. the runtime's
+            # global_destructor_chain.c) gives way to the import of that file
+            if name not in orig_names and Path(name).name in imported:
                 drop.add(i)  # orphan stand-in object superseded by the import
                 self.log[name].append("removed orphan configure.py Object (no splits entry) superseded by import")
         out = []
@@ -1245,6 +1343,13 @@ class Importer:
         if BEGIN in cfg_text:
             raise SystemExit("configure.py already contains a tuimport block; restore it first")
         plan = self.ensure_plan()
+        # lowest span of every canonical source path; later spans get a suffix
+        self.canon_owner = {}
+        for e in plan["accepted"] + plan.get("partial", []):
+            for t in [e, *e.get("alternates", [])]:
+                c, start = canonical_path(t["source"]), t["sections"][".text"][0]
+                if int(start, 16) < int(self.canon_owner.get(c, "0xffffffff"), 16):
+                    self.canon_owner[c] = start
         syms = load_symbols(self.symbols_path)
         sym_addr = self.sym_addr = {s["name"]: s["addr"] for s in syms
                                     if s["sec"] == ".text" and s["type"] == "function"}
@@ -1383,7 +1488,15 @@ class Importer:
             pieces, replaced = self.apply(staged, splits_x, cfg_x, sym_addr, matching=matching)
             log(f"pass {passes}: {len(matching)} TUs, {len(units - matching)} code-only units, "
                 f"{len(pieces)} carved pieces; compile, rename, split")
-            failed = self.build(sorted(units))
+            try:
+                failed = self.build(sorted(units))
+            except SplitError as ex:
+                lp = self.blame_text(str(ex), staged)
+                if lp is None:
+                    raise SystemExit("dtk split failed:\n" + str(ex)[-3000:])
+                rejected[lp] = "dtk split: " + " | ".join(str(ex).strip().splitlines()[-3:])[-400:]
+                log(f"pass {passes}: reverting 1 TUs\n  {lp}: {rejected[lp][:200]}")
+                continue
             new_rej = {lp: (self.log[lp] or ["compile failed"])[-1] for lp in failed}
             if not new_rej:
                 new_rej = self.sync_names(staged, pairs)

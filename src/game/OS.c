@@ -435,7 +435,7 @@ extern HeapDesc* lbl_80557D6C;
 extern int lbl_80557D68;
 extern void* lbl_80557D60;
 extern void* lbl_80557D64;
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 
 typedef struct OSAlarmQueue {
     OSAlarm* head;
@@ -1067,7 +1067,7 @@ void* fn_80399E5C(void* p)
     return (lbl_80557080 = p, old);
 }
 
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 extern HeapDesc* lbl_80557D6C;
 extern int lbl_80557D68;
 extern void* lbl_80557D60;
@@ -2811,7 +2811,7 @@ unsigned short* fn_803A382C(unsigned short* src, unsigned int* dst)
     return src;
 }
 
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 extern unsigned short lbl_804B3D68[];
 extern unsigned short* lbl_804BF7A8[];
 unsigned short fn_803A3914(unsigned int c)
@@ -6366,7 +6366,7 @@ void fn_803C088C(unsigned int a, unsigned int b)
 }
 
 
-void fn_803C08C0(unsigned char* a, unsigned int* b)
+void GXGetLineWidth(unsigned char* a, unsigned int* b)
 {
     *a = *(unsigned int*)((char*)__GXData + 0x7c);
     *b = (*(unsigned int*)((char*)__GXData + 0x7c) >> 16) & 7;
@@ -7838,28 +7838,28 @@ void __destroy_global_chain(void)
 extern void (*_ctors[])(void);
 extern void (*_dtors[])(void);
 void fn_803D0C38(void);
-void fn_803C5018(void)
+void dthandler__3stdFv(void)
 {
     fn_803D0C38();
 }
 
-void fn_803C501C(void)
+void duhandler__3stdFv(void)
 {
-    fn_803C5020();
+    terminate__3stdFv();
 }
 
-extern void (*lbl_80557208)(void);
+extern void (*thandler__3std)(void);
 extern long long fn_803A338C(long long time);
 extern int fn_803AD148(OSAlarm* alarm);
 extern void fn_80399808(OSAlarm* alarm);
-void fn_803C5020(void)
+void terminate__3stdFv(void)
 {
-    lbl_80557208();
+    thandler__3std();
 }
 
-void fn_803C502C(void)
+void unexpected__3stdFv(void)
   {
-      lbl_8055720C();
+      uhandler__3std();
   }
   extern unsigned int lbl_80557F48;
 extern char lbl_804BFE48[];
