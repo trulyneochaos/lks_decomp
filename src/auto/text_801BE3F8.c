@@ -5,5 +5,8 @@ extern int fn_801BE3E4(void);
 extern int fn_801BE3EC(void);
 int fn_801BE3F8(void *self)
 {
-    return (int)((unsigned int)fn_801BE3E4() >> 14) + (int)((unsigned int)fn_801BE3EC() >> 14) + 6;
+    unsigned int a = fn_801BE3E4();
+    unsigned int b = fn_801BE3EC();
+
+    return (a >> 14) + (b >> 14) + 6;
 }
