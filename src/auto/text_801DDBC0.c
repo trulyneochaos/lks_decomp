@@ -8,6 +8,12 @@ typedef struct
 
 
 int fn_80122A28();
+typedef struct
+{
+    int unk0;
+    float unk4;
+} Obj801DDBC0;
+
 void fn_8008538C();
 int fn_801DDBC0(int *self)
 {
