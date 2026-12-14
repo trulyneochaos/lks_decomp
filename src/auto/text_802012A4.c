@@ -28,8 +28,9 @@ static unsigned int arg_int(unsigned int* s)
     if (s[0] == 0) {
         value = s[1];
     } else {
-        volatile ArgNames names = *(const ArgNames*)lbl_80473A48;
+        ArgNames names;
         char message[64];
+        names = *(const ArgNames*)lbl_80473A48;
         sprintf(message, lbl_8049D6D8, names.n[s[0]]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, message);
@@ -62,8 +63,7 @@ int fn_802012A4(Params* self, int count)
 {
     typedef struct { float x, y, z; } V3;
     V3 v;
-    V3 c1;
-    V3 c2;
+    V3 c;
     unsigned int value;
     unsigned short r;
     float f0, f1, f2, f3;
@@ -80,15 +80,13 @@ int fn_802012A4(Params* self, int count)
     v.y = f1;
     v.z = f2;
     if (count == 5) {
-        c1 = v;
-        fn_800ED600();
-        r = fn_800EF680(lbl_8055C00C, value, &c1);
+        f3 = lbl_8055C00C;
     } else {
         f3 = arg_float(&self->a[3]);
-        c2 = v;
-        fn_800ED600();
-        r = fn_800EF680(f3, value, &c2);
     }
+    c = v;
+    fn_800ED600();
+    r = fn_800EF680(f3, value, &c);
     cond = 0;
     if (self->type == 3 && self->ptr != 0)
         cond = 1;
