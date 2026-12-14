@@ -54,6 +54,18 @@ typedef struct Limb {
     u32 a6c;
 } Limb;
 
+typedef struct LinkListNode LinkListNode;
+struct LinkListNode {
+    LinkListNode* next;
+    LinkListNode* prev;
+};
+
+typedef struct LinkList LinkList;
+struct LinkList {
+    int count;
+    LinkListNode end;
+};
+
 typedef struct AxMgrBase {
     u32 pad[3];
     u32 a0c;
