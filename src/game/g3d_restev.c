@@ -87,6 +87,10 @@ void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
     ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p, m, 0xff00000f);
 }
 
+void fn_80339918(unsigned int* self, int idx, unsigned int val);
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_80339560(unsigned int* self, int idx, int a, int b, int c, int d)
 {
     unsigned char *p;
@@ -109,6 +113,8 @@ void fn_80339560(unsigned int* self, int idx, int a, int b, int c, int d)
     ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p, m, 0xff00000f);
 }
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_80339918(unsigned int* self, int idx, unsigned int val)
 {
     unsigned char *p;
@@ -122,9 +128,12 @@ void fn_80339918(unsigned int* self, int idx, unsigned int val)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048E7F0, 0x2ef, lbl_8048E7F0 + 0xf);
     if (*self == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
+    h = 9;
+    if (idx & 1)
+        h = 0x13;
     n = (idx < 0) ? (idx - 1) / 2 : (idx + 1) / 2;
-    h = (idx & 1) ? 0x13 : 9;
     mask = 0x1f << h;
     p = (unsigned char*)(*self + n * 0x30) + 0x80;
     ResWriteSSMask__Q34nw4r3g3d6detailFPUcUl(p, mask);
+    ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p + 5, ((n + 0xf6) << 24) | (val << h), mask | 0xff00);
 }
