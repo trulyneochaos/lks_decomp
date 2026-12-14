@@ -1351,6 +1351,32 @@ int ISFS_CreateFile(const char *path, unsigned attr, unsigned ownerPerm, unsigne
     return result;
 }
 
+int ISFS_CreateFileAsync(const char* path, unsigned char attr, unsigned char owner, unsigned char group, unsigned char other, void (*callback)(int, void*), void* context)
+{
+    char* request;
+    unsigned long len;
+
+    if (!path || __fsFd_80557268 < 0)
+        goto invalid;
+    len = strnlen(path, 64);
+    if (len == 64) {
+    invalid:
+        return -101;
+    }
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (!request)
+        return -118;
+    *(void (**)(int, void*))(request + 0x100) = callback;
+    *(void**)(request + 0x104) = context;
+    *(int*)(request + 0x108) = 0;
+    memcpy(request + 6, path, len + 1);
+    request[0x49] = attr;
+    request[0x46] = owner;
+    request[0x47] = group;
+    request[0x48] = other;
+    return IOS_IoctlAsync(__fsFd_80557268, 9, request, 0x4c, 0, 0, _isfsFuncCb, request);
+}
+
 #pragma pop
 
 #pragma global_optimizer off
@@ -1781,21 +1807,21 @@ extern int __ios_Ioctlv(void *, int, unsigned int, unsigned int, unsigned int *)
 extern void *iosAllocAligned(int, unsigned int, unsigned int);
 int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
 {
-    unsigned int *packet;
-    unsigned int **out = &packet;
+    unsigned int **packet;
     int result = 0;
-    if (!out) {
+
+    if (!&packet) {
         result = -4;
     } else {
-        packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        packet = (unsigned int **)iosAllocAligned(hid_8055727C, 0x40, 0x20);
         if (!packet) {
             result = -0x16;
         } else {
             packet[8] = 0;
-            out[1] = 0;
-            out[2] = 0;
-            packet[0] = 7;
-            packet[2] = fd;
+            packet[9] = 0;
+            packet[10] = 0;
+            packet[0] = (unsigned int *)7;
+            packet[2] = (unsigned int *)fd;
         }
     }
     if (!result)
@@ -1983,13 +2009,16 @@ extern int nandIsPrivatePath(const char *);
 int fn_803E3168(const char* path, int callback, int* block)
 {
     extern void nandCallback(int, void *);
-    extern void *memset(void *, int, unsigned long);
+    typedef struct { int a, b, c, d; } V;
+    V v;
+    int i;
     if (!nandIsInitialized())
         return -128;
     else {
         unsigned int absPath[16];
         block[1] = callback;
-        memset(absPath, 0, sizeof(absPath));
+        for (i = 0; i < 16; i++)
+            absPath[i] = 0;
         nandGenerateAbsPath((char *)absPath, path);
         if (nandIsPrivatePath((char *)absPath))
             return -102;
