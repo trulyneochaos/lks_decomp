@@ -4,6 +4,8 @@ void fn_800721C0(void *);
 int fn_800F9E84(void *, int, int, int, int, int, int, int, int, int, char *, int, int);
 void fn_800FA070(void);
 
+extern char lbl_804D846C[];
+
 typedef struct {
     char pad0[0xd4];
     int unk_d4;
