@@ -3581,7 +3581,7 @@ unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
 }
 
 extern void fn_8043284C(void);
-extern void fn_80432960(void);
+extern void fn_80432960(int, int);
 void fn_80432B98(int *self)
 {
     int type;
@@ -3628,7 +3628,7 @@ void fn_80432E50(void* p, float f)
 
 void fn_804341B8(void *, int, int);
 void fn_8043284C(void);
-void fn_80432960(void);
+void fn_80432960(int, int);
 extern const float lbl_804959D8;
 void Play__Q210homebutton9RemoteSpkFliSc(unsigned char *, int, int, signed char);
 long long OSGetTime(void);
