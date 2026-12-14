@@ -1235,7 +1235,6 @@ int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int
 
 #pragma push
 #pragma dont_inline on
-#pragma optimize_for_size on
 int ISFS_Delete(const char* path)
 {
     char* request;
@@ -1705,6 +1704,78 @@ int IOS_Close(void *fd)
     return result;
 }
 
+int IOS_ReadAsync(int fd, void *buffer, int size, void (*callback)(int, void *), void *context)
+{
+    unsigned int *packet;
+    unsigned int **out = &packet;
+    int result = 0;
+    if ((unsigned int)out == 0) {
+        result = -4;
+    } else {
+        *out = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        if (!*out) {
+            result = -22;
+        } else {
+            unsigned int *p = *out;
+            p[8] = (unsigned int)callback;
+            (*out)[9] = (unsigned int)context;
+            (*out)[10] = 0;
+            p[0] = 3;
+            p[2] = (unsigned int)fd;
+        }
+    }
+    if (!result) {
+        result = 0;
+        if (!packet)
+            result = -4;
+        else {
+            unsigned int *p = packet;
+            DCInvalidateRange(buffer, size);
+            p[3] = buffer ? (unsigned int)((unsigned char *)buffer + 0x80000000) : 0;
+            p[4] = (unsigned int)size;
+        }
+        if (!result)
+            result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
+    }
+    return result;
+}
+
+#pragma auto_inline off
+int IOS_WriteAsync(int fd, void *buf, int size, void (*callback)(int, void *), void *context)
+{
+    unsigned int *packet;
+    unsigned int **out = &packet;
+    int result = 0;
+    if ((unsigned int)out == 0) {
+        result = -4;
+    } else {
+        *out = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        if (!*out) {
+            result = -22;
+        } else {
+            unsigned int *p = *out;
+            p[8] = (unsigned int)callback;
+            (*out)[9] = (unsigned int)context;
+            (*out)[10] = 0;
+            p[0] = 4;
+            p[2] = (unsigned int)fd;
+        }
+    }
+    if (!result) {
+        result = 0;
+        if (!packet)
+            result = -4;
+        else {
+            unsigned int *p = packet;
+            p[3] = (unsigned int)buf;
+            p[4] = (unsigned int)size;
+        }
+        if (!result)
+            result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
+    }
+    return result;
+}
+
 #pragma auto_inline off
 int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *context)
 {
@@ -1817,11 +1888,12 @@ int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigne
         if (!packet) {
             result = -0x16;
         } else {
-            packet[8] = 0;
-            packet[9] = 0;
-            packet[10] = 0;
+            packet[8] = (unsigned int *)0;
+            packet[9] = (unsigned int *)0;
+            packet[10] = (unsigned int *)0;
             packet[0] = (unsigned int *)7;
-            packet[2] = (unsigned int *)fd;
+            *packet = (unsigned int *)fd;
+            packet = (unsigned int **)*packet;
         }
     }
     if (!result)
