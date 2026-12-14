@@ -11,6 +11,7 @@ extern char *lbl_804A6950[];
 extern int fn_80073194(char *);
 extern int fn_80073208(char *);
 extern void fn_80209564(void *, void *, void *, int, int);
+struct Pack { char data[0x1c]; };
 void fn_80209438(void *self, void *arg)
 {
     char pack[0x1c];
