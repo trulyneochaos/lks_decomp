@@ -26,14 +26,14 @@ typedef struct UnkBlob_s {
 } UnkBlob;
 
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 void *fn_801BC358(void *heap)
 {
-    UnkEntry *e;
-    UnkEntry *entry;
     UnkBlob *p;
+    UnkEntry *e;
     unsigned int i;
+    int zero;
 
+    zero = 0;
     p = (UnkBlob *)fn_800733DC(0x32c8, heap);
     if (p) {
         e = p->e;
@@ -45,8 +45,7 @@ void *fn_801BC358(void *heap)
         p->f32c2 = 0xfa;
         p->f32c3 = 0xfa;
         for (i = 0; i < 3; i++) {
-            entry = &e[i];
-            ((void (*)(UnkEntry *))entry->vt[3])(entry);
+            ((void (**)(UnkEntry *))e[i].vt)[3](&e[i]);
         }
     } else {
         fn_8007347C(p, heap);
