@@ -57,7 +57,7 @@ extern const char lbl_8049719D[];
 extern const char lbl_8049717D[];
 extern void *fn_8007C1F8(void *, void *);
 
-typedef struct {
+typedef struct CtxTag {
 	unsigned int count;
 	unsigned int ids[13];
 } Ctx;
