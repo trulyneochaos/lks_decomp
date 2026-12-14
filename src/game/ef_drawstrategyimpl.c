@@ -68,12 +68,12 @@ strategy_fn fn_8035F14C(int a, int b) {
     }
 }
 
-void fn_8035F564(void);
+void* fn_8035F564(char*, char*);
 void fn_8035F41C(void);
 strategy_fn fn_8035F170(int a, int b) {
     switch (b) {
     case 0:
-        return fn_8035F564;
+        return (strategy_fn)fn_8035F564;
     default:
         return fn_8035F41C;
     }
