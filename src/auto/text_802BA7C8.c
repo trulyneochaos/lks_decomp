@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { union { float f[4]; struct { float x, y, z, w; }; }; } Vec4;
+typedef struct { struct { float x, y, z, w; }; } V4f;
 typedef struct {
     char pad0[4];
     int a4;
@@ -40,7 +41,10 @@ void fn_802BA7C8(Obj* self, Vec4* v)
     fn_801AD530(s1, 4.0f, 4.0f, 1.0f);
     fn_801AD418(s1, 30);
     fn_802B97FC(self->c24, 255, 255, 255, 115);
-    t1.x = v->x; t1.y = v->y; t1.z = v->z; t1.w = v->w;
+    t1.x = v->x;
+    t1.y = v->y;
+    t1.z = v->z;
+    t1.w = v->w;
     fn_802B9810(self->c24, self->a4, self->a14, &t1);
     fn_802E87A0();
     fn_8018A8E4();
@@ -51,6 +55,9 @@ void fn_802BA7C8(Obj* self, Vec4* v)
     fn_801AD530(s2, 1.0f, 1.0f, 1.0f);
     fn_801AD418(s2, 30);
     fn_802B97FC(self->c40, 255, 255, 255, 255);
-    t2.x = v->x; t2.y = v->y; t2.z = v->z; t2.w = v->w;
+    t2.x = v->x;
+    t2.y = v->y;
+    t2.z = v->z;
+    t2.w = v->w;
     fn_802B9810(self->c40, self->a8, self->a18, &t2);
 }
