@@ -9,3 +9,15 @@ public:
 };
 extern "C" float fn_800850CC(int);
 extern "C" void fn_80085084(int, float);
+
+extern "C" void fn_8007F9AC(O *o, float f)
+{
+  float new_var;
+  int r = o->v10();
+  if (r)
+  {
+    new_var = fn_800850CC(r);
+    new_var = new_var * f;
+    fn_80085084(r, new_var);
+  }
+}
