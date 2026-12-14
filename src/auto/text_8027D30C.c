@@ -7,6 +7,7 @@ typedef struct Node {
 } Node;
 
 void *fn_8027CF48(void);
+void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 void OSLockMutex(void *);
 void OSUnlockMutex(void *);
 int OSDisableInterrupts(void);
@@ -22,23 +23,22 @@ template <class T> T *GetInstance(T *obj)
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
 void fn_8027D30C(void *self, unsigned char *msg, int msgSize)
 {
     Node *cur;
-    int level;
+    Node *head;
 
-    fn_8027CF48();
-    msgSize += (int)msg;
-    OSLockMutex((char *)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    for (cur = *(Node **)((char *)fn_8027CF48() + 4); cur != (Node *)((char *)fn_8027CF48() + 4); ) {
+    OSLockMutex((char *)GetInstance((char *)fn_8027CF48()) + 0x354);
+    msgSize = (int)msg + msgSize;
+    head = (Node *)((char *)fn_8027CF48() + 4);
+    for (cur = head->next; cur != head; cur = cur->next) {
         if (cur == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F84, 0x23d, lbl_804A8F60);
         }
-        (void)level;
-        cur = cur->next;
         ((void (*)(void *, unsigned char *, int))cur->prev)(self, msg, msgSize);
-        level = OSDisableInterrupts();
-        OSRestoreInterrupts(level);
+        fn_8027CF48();
     }
-    OSUnlockMutex((char *)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSUnlockMutex((char *)GetInstance((char *)fn_8027CF48()) + 0x354);
 }
+#pragma cplusplus reset
