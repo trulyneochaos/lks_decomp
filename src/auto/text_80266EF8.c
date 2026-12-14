@@ -8,7 +8,7 @@ typedef struct { char* p[4]; } Types;
 
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
-extern void *fn_80122A28(void *, void *, int);
+extern void *fn_80122A28(void *, int, int);
 extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
