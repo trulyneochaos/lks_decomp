@@ -1,13 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_804AFF18[6];
+extern int lbl_804AFF18[6];
 int fn_8033FFE8(int, int);
 int fn_8033FF90(int, int);
 void fn_80340CB0(int param_1)
 {
     int ids[6];
-    int i;
+    unsigned int i;
 
     for (i = 0; i < 6; i++) {
         ids[i] = lbl_804AFF18[i];
