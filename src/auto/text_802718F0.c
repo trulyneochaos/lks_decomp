@@ -10,31 +10,29 @@ int fn_802718F0(void *self, char *s)
     return n;
 }
 
-char *fn_8027191C(char *dst, char *src, int n)
+char *fn_8027191C(void *self, char *src, unsigned int n)
 {
-    char c;
-    for (; n > 0; n--) {
-        c = *src;
-        if (c == 0) break;
-        if (c == '\n') {
+    unsigned int i;
+    for (i = 0; i < n; i++) {
+        if (!*src) break;
+        while (*src != '\n') {
+            if (!*src) break;
             src++;
         }
-        dst = src + 1;
         src++;
-        if (*src == '\n') src++;
     }
-    return dst;
+    return src;
 }
 
-char *fn_80271960(char *a, char *b)
+char *fn_80271960(void *self, char *b)
 {
-    int i = 3;
+    unsigned int n = 3;
     char *p = b;
-    for (; i > 0; i--) {
-        if (*p == 0) break;
-        if (*p == '\n') p++;
+    for (; n > 0 && *p; n--) {
+        while (*p != '\n' && *p) {
+            p++;
+        }
         p++;
-        if (*p == '\n') p++;
     }
     p[-1] = 0;
     return b;
