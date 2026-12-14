@@ -4,7 +4,7 @@
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 extern void fn_80181410(void *, void *);
-extern int fn_801CC67C(void *, int);
+extern int fn_801CC67C(void *, char *);
 extern void *fn_801CBBC4(void);
 
 extern char lbl_804734A0[];
