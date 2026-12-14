@@ -38,6 +38,8 @@ extern char lbl_804AAB0C[];
 extern char lbl_804AAAE8[];
 extern char lbl_804813B0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern unsigned long GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
+extern void fn_80296824(void);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void **, void *);
