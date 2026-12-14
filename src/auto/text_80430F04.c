@@ -4200,11 +4200,13 @@ void fn_8043CAD4(unsigned char* p)
 
 extern float lbl_80495D78[], lbl_80495D7C[];
 #pragma push
-#pragma fp_contract on
+#pragma optimization_level 4
+#pragma optimize_for_size off
+#pragma global_optimizer on
 #pragma frame_pointer off
 unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame)
 {
-    int lo, hi;
+    int hi, lo;
     float diff;
     int close;
     if (count == 1 || frame <= keys[0].frame)
@@ -4282,18 +4284,18 @@ void fn_8043CFF0(unsigned char **self, void *manager, int arg)
         if (item[0x15] == 0) {
             obj = (*(void *(***)(void *, void *, int))manager)[15](manager, item, arg);
             if (obj) {
-                register unsigned char *entry = self[6] + i * 16;
+                unsigned char *entry = i * 16 + self[6];
                 *(void **)(entry + 8) = self;
                 *(unsigned short *)(entry + 12) = i;
-                fn_80443A7C(obj, self[6] + i * 16);
+                fn_80443A7C(obj, i * 16 + self[6]);
             }
         } else {
             obj = (*(void *(***)(void *, void *, int))manager)[16](manager, item, arg);
             if (obj) {
-                register unsigned char *entry = self[6] + i * 16;
+                unsigned char *entry = i * 16 + self[6];
                 *(void **)(entry + 8) = self;
                 *(unsigned short *)(entry + 12) = i;
-                fn_80442CF4(obj, self[6] + i * 16);
+                fn_80442CF4(obj, i * 16 + self[6]);
             }
         }
     }
