@@ -1,7 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#define GetElemVal CDPMenuKingdomPlanDataBase_GetElemVal
-#define GetKingdomPlanElementValType CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType
 
 extern int fn_8005FE94(int);
 extern unsigned long fn_802CC0A0(void);
