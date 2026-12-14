@@ -19,6 +19,10 @@ unsigned int strlen(const char *);
 int strncmp(const char *, const char *, unsigned int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+struct S80283F70 {
+    void *unk0;
+    char *data;
+};
 void *fn_80283F70(int *self)
 {
     if (self[0] == 0)
@@ -40,20 +44,21 @@ int fn_80283FC8(int *self, const char *name, unsigned int *out)
     if (out == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x75, lbl_8047BFA0 + 0x13c);
     }
-    table = (int *)(*self + *(int *)(*self + 0x18));
-    if (table == 0) {
+    q = (int *)((char *)*self + *(int *)(*self + 0x18));
+    if (q == 0) {
         return 0;
     }
     len = strlen(name);
-    q = table;
+    table = q;
     for (i = 0; i < (unsigned int)table[2]; i++) {
-        entry = (int *)((int)table + *(int *)((int)q + 0xc) + 8);
-        if (entry == 0) {
+        int *const e = (int *)((int)q + *(int *)((int)q + 0xc) + 8);
+        entry = e;
+        if (e == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x85, lbl_8047BFA0 + 0x166);
         }
-        if (len == (unsigned int)entry[1] &&
-            strncmp(name, (const char *)(entry + 2), len) == 0) {
-            *out = (unsigned int)entry[0];
+        if (len == (unsigned int)e[1] &&
+            strncmp(name, (const char *)(e + 2), len) == 0) {
+            *out = (unsigned int)e[0];
             return 1;
         }
         q++;
