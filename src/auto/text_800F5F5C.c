@@ -53,7 +53,7 @@ extern "C" int fn_800F5F5C(char *a1)
                 if (*(unsigned char *)(a1 + 0x44) == 0)
                     goto next;
                 arg = fn_800FBB5C(*(char **)(e + 4) + 0xc);
-                ((CSelf *)*(void **)(a1 + 0x40))->v17(arg);
+                ((CSelf *)*(void **)(a1 + 0x40))->v14(arg);
                 break;
             }
         }
