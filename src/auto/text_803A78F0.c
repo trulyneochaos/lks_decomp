@@ -1654,36 +1654,35 @@ unsigned int DVDSetAutoInvalidation(unsigned int value)
 DVDCommandBlock* __DVDGetNextWaitingQueue(void);
 int DVDGetCommandBlockStatus(DVDCommandBlock *arg)
 {
-    extern char DummyCommandBlock[];
-    extern unsigned int executing;
-    DVDCommandBlock *base = (DVDCommandBlock *)DummyCommandBlock;
+    extern char __DVDStopMotorCommandBlock[];
+    extern unsigned int executing_80557F10;
+    DVDCommandBlock *base = (DVDCommandBlock *)__DVDStopMotorCommandBlock;
     int result;
-    int enabled;
+    int enabled = OSDisableInterrupts();
 
-    if (*(int *)((char *)arg + 0xc) == 3) {
+    if (*(volatile int *)((char *)arg + 0xc) == 3) {
         result = 1;
-    } else if (*(int *)((char *)arg + 0xc) == 5) {
+    } else if (*(volatile int *)((char *)arg + 0xc) == 5) {
         result = 4;
     } else {
-        enabled = OSDisableInterrupts();
-        if (executing == (unsigned int)base) {
+        if (executing_80557F10 == (unsigned int)base) {
             DVDCommandBlock *cur = __DVDGetNextWaitingQueue();
             if (cur != 0) {
                 if (arg == cur) {
                     result = 1;
                 } else {
-                    result = *(int *)((char *)arg + 0xc);
+                    result = *(volatile int *)((char *)arg + 0xc);
                 }
             } else if (arg == base) {
                 result = 0;
             } else {
-                result = *(int *)((char *)arg + 0xc);
+                result = *(volatile int *)((char *)arg + 0xc);
             }
         } else {
-            result = *(int *)((char *)arg + 0xc);
+            result = *(volatile int *)((char *)arg + 0xc);
         }
-        OSRestoreInterrupts(enabled);
     }
+    OSRestoreInterrupts(enabled);
     return result;
 }
 
@@ -1936,7 +1935,7 @@ unsigned int __DVDGetCoverStatus(void)
     }
     reg = DVDLowGetCoverRegister();
     time = __OSGetSystemTime() - (long long)(((unsigned long long)LastResetEnd_80557EE8 << 32) | lbl_80557EEC);
-    if (time < (*(unsigned int*)0x800000F8 >> 2) / 1000 * 100) {
+    if (time < (*(volatile unsigned int*)0x800000F8 >> 2) / 1000 * 100) {
         return 0;
     }
     if (reg & 1) {
@@ -1961,7 +1960,7 @@ extern unsigned int CurrCommand;
 extern unsigned int jumptable_804C027C[];
 
 void __DVDClearWaitingQueue(void);
-void stateBusy_803AB678(void);
+void stateBusy_803AB678();
 void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
