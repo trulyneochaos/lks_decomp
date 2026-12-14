@@ -7,8 +7,9 @@ extern volatile const float lbl_8055A404;
 extern const float lbl_8055A500;
 void fn_8011FB9C(int param_1, unsigned short param_2)
 {
-    *(float *)(param_1 + 0x668) = lbl_8055A404;
-    *(unsigned short *)(param_1 + 0x66c) = param_2;
+    float value = *(volatile float *)&lbl_8055A404;
+    *(volatile unsigned short *)(param_1 + 0x66c) = param_2;
+    *(volatile float *)(param_1 + 0x668) = value;
 }
 
 int fn_8011FBAC(int param_1)
