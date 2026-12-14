@@ -20,7 +20,7 @@ void fn_8007347C(void *arg, Unk800DAA80 *obj);
 void fn_803C7660(unsigned long a, unsigned long b, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 void fn_8008FBA8(void *a, void *b);
-void *dtor_800DAB4C(void *p, int deleting);
+void *dtor_800DAB4C(void *p, short deleting);
 }
 
 #pragma use_lmw_stmw on
@@ -46,12 +46,13 @@ extern "C" void fn_800DAA80(void)
                 fn_800DAA34(buf);
             } catch (...) {
             }
-            fn_8007347C(p, arg);
         }
-        if (p != 0) {
-            memcpy(p, buf, 0xb0);
-            fn_8008FBA8(obj, p);
-        }
+        fn_8007347C(p, arg);
+        fn_803C7660(0, 0, 0);
+        if (p == 0) goto done;
+        memcpy(p, buf, 0xb0);
+        fn_8008FBA8(obj, p);
     }
-    dtor_800DAB4C(buf, -1);
+done:
+    dtor_800DAB4C(buf, (short)-1);
 }
