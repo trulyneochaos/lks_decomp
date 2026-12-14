@@ -47,12 +47,11 @@ public:
 
 void fn_801C66E4(void *);
 
-extern "C" void fn_801C66E4(void *);
-extern "C" void fn_802DFEE4(char *self, unsigned char arg) {
-    char *p = self + 0x140;
+void fn_802DFEE4(char *self, unsigned char arg) {
     self[0x1271] = arg;
     if (arg == 0) {
+        Unk140 *p = (Unk140 *)(self + 0x140);
         fn_801C66E4(p);
-        (*(void (**)(void *))((*(char **)p) + 0x48))(p);
+        p->slot17();
     }
 }
