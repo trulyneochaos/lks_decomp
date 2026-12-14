@@ -2669,6 +2669,40 @@ void sdp_data_ind(int id, int arg)
     ((void (*)(int))GKI_freebuf)(arg);
 }
 
+extern char lbl_804CE1C0[];
+extern void LogMsg_0(int type, const char *fmt);
+void *sdp_conn_originate(int a, int b, int c)
+{
+    char *base = lbl_804CE1C0;
+    unsigned char *p_ccb;
+    unsigned short handle;
+
+    p_ccb = (unsigned char *)sdpu_allocate_ccb();
+    if (p_ccb == 0) {
+        if (sdp_cb[0x4630] >= 2)
+            LogMsg_0(0xa0001, base + 0x28c);
+        return 0;
+    }
+
+    if (sdp_cb[0x4630] >= 4)
+        LogMsg_0(0xa0003, base + 0x2a8);
+
+    p_ccb[1] |= 1;
+    memcpy(p_ccb + 2, (void *)a, 6);
+    p_ccb[0] = 1;
+
+    handle = L2CA_ConnectReq(1, (void *)a);
+    if (handle != 0) {
+        *(unsigned short *)(p_ccb + 0x22) = handle;
+        return p_ccb;
+    }
+
+    if (sdp_cb[0x4630] >= 2)
+        LogMsg_0(0xa0001, base + 0x2c0);
+    sdpu_release_ccb(p_ccb);
+    return 0;
+}
+
 extern char lbl_804CE37C[];
 extern char lbl_804CE3E8[];
 extern char lbl_804CE420[];
