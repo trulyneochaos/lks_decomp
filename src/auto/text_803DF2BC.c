@@ -1070,9 +1070,8 @@ extern int __EUARTSendStop_805582E8;
 
 int InitializeUART(void)
 {
-    extern unsigned int OSGetConsoleType(void);
-    extern unsigned int Enabled;
-    if (!(OSGetConsoleType() & 0x10000000)) {
+    extern unsigned long OSGetConsoleType(void);
+    extern unsigned int Enabled;    if (!(OSGetConsoleType() & 0x10000000)) {
         Enabled = 0;
         return 2;
     }
