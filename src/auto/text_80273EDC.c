@@ -36,6 +36,9 @@ void fn_80273EDC(char *self, int aux)
     me = self;
     which = aux;
     list = (Node *)(me + which * 12 + 0xb4);
+    me = self;
+    which = aux;
+    list = (Node *)(me + which * 12 + 0xb4);
     saved = OSDisableInterrupts();
     if (which < 0 || which > 2) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, which, 0, 3);
