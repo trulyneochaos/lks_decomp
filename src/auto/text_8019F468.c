@@ -27,13 +27,9 @@ void fn_8019F468(char* self)
         *(int*)(self + 0xBD4) = 0;
         *(int*)(self + 0x385C) = 0;
     }
-    *(int*)(self + 0x385C) += 1;
-    if (mode == 0x270F)
-        return;
-    if (res != 0)
-        return;
-    if (*(int*)(self + 0x3860) != 0x270F)
-        return;
-    if (*(int*)(self + 0x385C) > 0x12C)
-        (*(void (***)(char*, void*))(self + 0xB80))[5](self + 0xB80, (void*)*(int*)(self + 0xBD4));
+    if (mode != 0x270F && res == 0 && *(int*)(self + 0x3860) == 0x270F) {
+        *(int*)(self + 0x385C) += 1;
+        if (*(int*)(self + 0x385C) > 0x12C)
+            (*(void (***)(char*, void*))(self + 0xB80))[5](self + 0xB80, (void*)*(int*)(self + 0xBD4));
+    }
 }
