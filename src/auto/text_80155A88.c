@@ -1,14 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 
 typedef struct Ent {
-    short x;
-    short y;
-    float z;
-    float w;
-    unsigned int unk10[10];
-    unsigned int unk38;
-    unsigned char unk3C;
-    unsigned int unk3D;
+    unsigned int unk00;
+    unsigned int unk04;
+    float unk08;
+    float unk0C;
+    char name[0x1e];
+    unsigned short unk3A;
+    unsigned short unk3C;
     struct Ent* unk40;
 } Ent;
 
