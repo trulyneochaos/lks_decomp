@@ -18,12 +18,29 @@
 
 // --- auto/text_8031BEE8.c
 #pragma push
+extern int Remove(void *self, unsigned int idx);
 
 #pragma pop
 
 // --- auto/text_8031C01C.c
 #pragma push
 #pragma optimize_for_size on
+int fn_8031BEE8(void *self, unsigned int idx)
+{
+    unsigned int *begin;
+
+    if (!Remove(self, idx))
+        return 0;
+
+    begin = *(unsigned int **)((char *)self + 0xec);
+    if (idx < *(unsigned int *)((char *)self + 0xe4)) {
+        unsigned int i;
+        for (i = idx; i < *(unsigned int *)((char *)self + 0xe4) - 1; i++)
+            begin[i] = begin[i + 1];
+    }
+    return 1;
+}
+
 int fn_8031C01C(void *self, unsigned int key)
 {
     unsigned int *it;
@@ -36,7 +53,7 @@ int fn_8031C01C(void *self, unsigned int key)
     }
     if (it == end)
         return 0;
-    method = *(unsigned int (*volatile *)(void *, int))(*(char **)self + 0x38);
+    method = *(unsigned int (**)(void *, int))(*(char **)self + 0x38);
     result = method(self, it - begin);
     return (-result | result) >> 31;
 }
