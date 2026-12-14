@@ -11,10 +11,10 @@ static inline int findEntry80119AE8(Table80119AE8 *t, int key)
     int addr = (int)t->entries + 0xdc0;
     unsigned i;
     for (i = 0; i < t->count; i++) {
-        if (*(int *)(addr + 4) == key) return i + 1;
+        if (*(int *)(addr + 4) == key) return i;
         addr += 0x2c;
     }
-    return 0;
+    return -1;
 }
 
 int fn_80119AE8(char *self)
@@ -24,7 +24,7 @@ int fn_80119AE8(char *self)
     int idx = findEntry80119AE8(t, o->inner->key);
     Entry80119AE8 *e;
 
-    if (idx == 0) return 0;
-    e = &t->entries[idx - 1];
+    if (idx < 0) return 0;
+    e = &t->entries[idx];
     return e->val;
 }
