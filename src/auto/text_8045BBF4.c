@@ -12,7 +12,7 @@ typedef __va_list_struct va_list[1];
 extern void __builtin_va_info(void *);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 extern void *sAssertionConsole__Q24nw4r2db_805585DC;
-extern void fn_8006FCF4(int, va_list);
+extern void fn_8006FCF4(int, void *);
 extern char lbl_804D6AE8[];
 extern char lbl_8055754C;
 extern void ShowStack___Q24nw4r2dbFUl(unsigned int *);
@@ -45,9 +45,9 @@ void ShowStack___Q24nw4r2dbFUl(unsigned int *p)
     Assertion_Printf___Q24nw4r2dbFPCce((int)(lbl_804D6AE8 + 0x28));
     for (;;) {
         if (p == 0) break;
-        if ((unsigned int)p + 1 > 0xfffe) break;
+        if ((unsigned int)p + 1 > 0xffff) break;
         if (((unsigned int)p & 0x80000000) == 0) break;
-        Assertion_Printf___Q24nw4r2dbFPCce((int)(lbl_804D6AE8 + 0x48), p[0], p[1]);
+        Assertion_Printf___Q24nw4r2dbFPCce((int)(lbl_804D6AE8 + 0x48), p, p[0], p[1]);
         Assertion_Printf___Q24nw4r2dbFPCce((int)&lbl_8055754C);
         i++;
         p = (unsigned int *)*p;
@@ -57,42 +57,45 @@ void ShowStack___Q24nw4r2dbFUl(unsigned int *p)
 
 extern void Console_Printf__Q24nw4r2dbFPQ44nw4r2db6detail11ConsoleHeadPCce(int a, int b, ...);
 extern int Console_GetTotalLines__Q24nw4r2dbFPQ44nw4r2db6detail11ConsoleHead(char *);
-void VPanic__Q24nw4r2dbFPCciPCcP16__va_list_structb(int a, int b, void *ap, ...)
+void VPanic__Q24nw4r2dbFPCciPCcP16__va_list_structb(int a, int b, void *ap, int halt)
 {
-    int en = OSDisableInterrupts();
-    char *p;
-    unsigned short cur;
-    int d;
+    int en;
+    char *p = (char *)sAssertionConsole__Q24nw4r2db_805585DC;
+    (void)p;
+    OSDisableInterrupts();
     OSDisableScheduler();
     VISetPreRetraceCallback(0);
     VISetPostRetraceCallback(0);
     ShowStack___Q24nw4r2dbFUl((unsigned int *)en);
-    if (sAssertionConsole__Q24nw4r2db_805585DC == 0) {
-        OSReport(lbl_804D6B48, a, b);
-        fn_8006FCF4(a, ap);
-        OSReport(&lbl_8055754C);
-    } else {
+    if (sAssertionConsole__Q24nw4r2db_805585DC != 0) {
         Console_Printf__Q24nw4r2dbFPQ44nw4r2db6detail11ConsoleHeadPCce((int)sAssertionConsole__Q24nw4r2db_805585DC, (int)lbl_804D6B48, a, b);
         Console_Printf__Q24nw4r2dbFPQ44nw4r2db6detail11ConsoleHeadPCce((int)sAssertionConsole__Q24nw4r2db_805585DC, (int)&lbl_8055754C);
         p = (char *)sAssertionConsole__Q24nw4r2db_805585DC;
-        cur = *(unsigned short *)(p + 0x20);
-        d = Console_GetTotalLines__Q24nw4r2dbFPQ44nw4r2db6detail11ConsoleHead(p) - cur;
-        if (d < 0) {
-            d = 0;
+        {
+            char *q = (char *)sAssertionConsole__Q24nw4r2db_805585DC;
+            unsigned short cur = *(unsigned short *)(q + 0x20);
+            int d = Console_GetTotalLines__Q24nw4r2dbFPQ44nw4r2db6detail11ConsoleHead(q) - cur;
+            if (d < 0) {
+                d = 0;
+            }
+            *(int *)(p + 0x18) = d;
         }
-        *(int *)(p + 0x18) = d;
-        *(unsigned char *)(p + 0x22) = 1;
+        ((char *)sAssertionConsole__Q24nw4r2db_805585DC)[0x22] = 1;
+    } else {
+        OSReport(lbl_804D6B48, a, b);
+        fn_8006FCF4((int)lbl_804D6B48, ap);
+        OSReport(&lbl_8055754C);
     }
-    if (b != 0) {
+    if (halt != 0) {
         PPCHalt();
     }
 }
 
-void Panic__Q24nw4r2dbFPCciPCce(int a, ...)
+void Panic__Q24nw4r2dbFPCciPCce(int a, int line, int msg, ...)
 {
     va_list ap;
-    va_start(ap, a);
-    VPanic__Q24nw4r2dbFPCciPCcP16__va_list_structb(a, 1, ap, 0);
+    va_start(ap, msg);
+    VPanic__Q24nw4r2dbFPCciPCcP16__va_list_structb(a, line, ap, 1);
     PPCHalt();
 }
 
