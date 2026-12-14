@@ -16,7 +16,7 @@ extern Blk80071988 lbl_8056EB50;
 extern float lbl_80558904;
 extern float lbl_80558900;
 extern void GXSetViewport(float f1, float f2, float f3, float f4, float f5, float f6);
-extern void GXSetViewportJitter(int flag, float f1, float f2, float f3, float f4, float f5, float f6);
+extern void GXSetViewportJitter(float f1, float f2, float f3, float f4, float f5, float f6, unsigned int flag);
 extern void GXInvalidateVtxCache(void);
 extern void GXInvalidateTexAll(void);
 extern void fn_803B2A50(void);
