@@ -91,6 +91,7 @@ typedef struct {
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
 extern unsigned char _dev_handle_index[];
+extern const char lbl_804CA45C[];
 extern const char lbl_804CEF28[];
 extern const char lbl_804CEF40[];
 extern int WPADiHIDParser();
