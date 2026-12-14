@@ -122,7 +122,7 @@ extern void *fn_80056288(void *);
 extern void *fn_80056614(void *, int);
 extern void fn_8017FA20(void);
 extern void *fn_80182810(void);
-extern void *fn_800AEE70(void);
+extern void fn_800AEE70(void);
 extern void *fn_800B3FB8(void *, int);
 extern void *fn_800EC4C8(void *);
 
