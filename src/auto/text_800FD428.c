@@ -3,10 +3,17 @@
 typedef unsigned int u32;
 
 typedef struct {
-    char pad0[0x24];
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkC;
+    void *unk10;
+    char pad14[0x10];
     int unk24;
     void *unk28;
     char unk2c[0x40];
+    void *unk6c;
+    void *unk70;
 } S800FD428;
 
 #pragma cplusplus on
