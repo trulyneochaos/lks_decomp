@@ -3,7 +3,7 @@
 #pragma cplusplus on
 
 struct Vec826E8 {
-    float x, y, z;
+    int x, y, z;
 };
 
 class Transform826E8 {
@@ -22,25 +22,17 @@ struct Object826E8 {
     Transform826E8 *unk2E8;
 };
 
-void fn_801826E8(char *self, int *value)
+extern "C" void fn_801826E8(Object826E8 *self, Vec826E8 *value)
 {
-    int local_1c;
-    int local_18;
-    int local_14;
-    int local_28;
-    int local_24;
-    int local_20;
+    Vec826E8 a;
+    Vec826E8 b;
 
-    if (*(int **)(self + 0x2e4) != 0) {
-        local_1c = value[0];
-        local_18 = value[1];
-        local_14 = value[2];
-        (*(void (**)(int *, int *))(**(int **)(self + 0x2e4) + 0x1c))(*(int **)(self + 0x2e4), &local_1c);
+    if (self->unk2E4 != 0) {
+        a = *value;
+        self->unk2E4->unk1C(a);
     }
-    if (*(int **)(self + 0x2e8) != 0) {
-        local_28 = value[0];
-        local_24 = value[1];
-        local_20 = value[2];
-        (*(void (**)(int *, int *))(**(int **)(self + 0x2e8) + 0x1c))(*(int **)(self + 0x2e8), &local_28);
+    if (self->unk2E8 != 0) {
+        b = *value;
+        self->unk2E8->unk1C(b);
     }
 }
