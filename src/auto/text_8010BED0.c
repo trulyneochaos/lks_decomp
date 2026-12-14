@@ -26,3 +26,4 @@ void fn_8010BED0(void **p)
     ((float *)p)[4] = lbl_8055A258;
     ((float *)p)[5] = lbl_8055A258;
 }
+
