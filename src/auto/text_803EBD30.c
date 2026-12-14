@@ -1734,22 +1734,21 @@ void bta_dm_pin_reply(unsigned char* p)
 void bta_dm_auth_reply(unsigned char* p)
 {
     unsigned char buf[8];
-    void* s = btm_read_trusted_mask(p + 8);
     unsigned int d;
+    unsigned char svc;
+    void* s = btm_read_trusted_mask(p + 8);
     if (s) memcpy(buf, s, 8);
     else memset(buf, 0, 8);
-    d = ((unsigned int*)bta_service_id_to_btm_srv_id_lkup_tbl)[p[0xe]];
-    if (p[0xf] == 2) {
-        BTM_DeviceAuthorized(p + 8, 0xb, buf);
-    } else {
-        if (p[0xf] == 0) {
-            if (d <= 0x17) {
-                int idx = (d >> 3) & 0x3fc;
-                *(unsigned int*)(buf + idx) |= 1 << (d - (d & 0x1fe0));
-            }
-        }
-        BTM_DeviceAuthorized(p + 8, 0, buf);
-    }
+    if (p[0xf] == 2) goto tail;
+    if (p[0xf] != 0) goto zero;
+    svc = p[0xe];
+    if (svc > 0x17) goto zero;
+    d = ((unsigned int*)bta_service_id_to_btm_srv_id_lkup_tbl)[svc];
+    *(unsigned int*)(buf + ((d >> 3) & 0x3fc)) |= 1 << (d - (d & 0x1fe0));
+zero:
+    BTM_DeviceAuthorized(p + 8, 0, buf);
+tail:
+    BTM_DeviceAuthorized(p + 8, 0xb, buf);
 }
 
 void bta_dm_search_start(unsigned char* p)
@@ -1988,33 +1987,33 @@ void bta_dm_cancel_rmt_name(void)
 
 extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
 extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d)
+int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, unsigned char* c, int d)
 {
     unsigned char buf[0x120 - 8];
     unsigned char i;
-    int j;
     void (*cb)(int, void*);
+    i = 1;
     bdcpy(buf, a);
     strncpy((char*)buf + 6, c, 0x20);
-    i = 1;
-    j = 0x17;
-    do {
+    for (; i < 0x18; i++) {
         if ((unsigned)d == ((unsigned*)bta_service_id_to_btm_srv_id_lkup_tbl)[i]) break;
-        i++;
-    } while (--j != 0);
+    }
     buf[0xfe] = i;
     cb = *(void (**)(int, void*))(bta_dm_cb + 0x50);
-    if (cb) cb(4, buf);
-    return 1;
+    if (cb != 0 && i <= 0x17) {
+        cb(4, buf);
+        return 1;
+    }
+    return 0xb;
 }
 
-void bta_dm_pinname_cback(unsigned short* a) {
-    unsigned char buf[0x120 - 8];
-    unsigned char* b = bta_dm_cb;
-    bdcpy(buf, b + 0xf8);
-    buf[0xfe] = b[0xfe];
-    buf[0xff] = b[0xff];
-    buf[0x100] = b[0x100];
+void bta_dm_pinname_cback(unsigned short* a)
+{
+    unsigned char buf[0x110];
+    bdcpy(buf, bta_dm_cb + 0xf8);
+    buf[0xfe] = bta_dm_cb[0xfe];
+    buf[0xff] = bta_dm_cb[0xff];
+    buf[0x100] = bta_dm_cb[0x100];
     if (a != 0 && a[0] == 0) {
         unsigned long n = 0x20;
         if (a[1] < 0x20) n = a[1];
@@ -2023,7 +2022,7 @@ void bta_dm_pinname_cback(unsigned short* a) {
     } else {
         buf[6] = 0;
     }
-    (*(void (**)(int, void*))(b + 0x50))(2, buf);
+    (*(void (**)(int, void*))(bta_dm_cb + 0x50))(2, buf);
 }
 
 int bta_dm_link_key_request_cback_803ED534(void)
@@ -2079,6 +2078,31 @@ void bta_dm_signal_strength(unsigned char* self) {
     bta_sys_stop_timer((int)(bta_dm_cb + 0x54));
 }
 
+extern int BTM_ReadRSSI(void*, void (*)(unsigned char*));
+extern int BTM_ReadLinkQuality(void*, void (*)(unsigned char*));
+extern void bta_sys_start_timer(int a, int b, int c);
+extern void bta_dm_rssi_cback(unsigned char* self);
+extern void bta_dm_link_quality_cback(unsigned char* self);
+void bta_dm_signal_strength_timer_cback(int a)
+{
+    unsigned char i;
+
+    if (bta_dm_cb[0x6c] & 1) {
+        for (i = 0; i < bta_dm_cb[0x4d]; i++) {
+            BTM_ReadRSSI(bta_dm_cb + i * 0xb, bta_dm_rssi_cback);
+        }
+    }
+    if (bta_dm_cb[0x6c] & 2) {
+        for (i = 0; i < bta_dm_cb[0x4d]; i++) {
+            BTM_ReadLinkQuality(bta_dm_cb + i * 0xb, bta_dm_link_quality_cback);
+        }
+    }
+    if (*(unsigned short*)(bta_dm_cb + 0x70) != 0) {
+        *(void (**)(int))(bta_dm_cb + 0x5c) = bta_dm_signal_strength_timer_cback;
+        bta_sys_start_timer((int)(bta_dm_cb + 0x54), 0, *(unsigned short*)(bta_dm_cb + 0x70) * 1000);
+    }
+}
+
 void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d) {
     unsigned char* p = (unsigned char*)GKI_getbuf(0x12);
     if (p != 0) {
@@ -2122,18 +2146,18 @@ extern char lbl_804C9114[];
 extern int bdcmp(unsigned char*, unsigned char*);
 extern int bta_dm_co_get_compress_memory();
 #pragma dont_inline on
-int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c)
+int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c, int d)
 {
-    unsigned char* p = bta_dm_compress_srvcs;
     unsigned char* q = bta_dm_compress_srvcs;
+    unsigned char* p = bta_dm_compress_srvcs;
     int r = 0;
     int i;
     for (i = 0; i < 5; i++) {
-        if (q[8] == 1 && bdcmp(p, a) == 0) {
+        if (*(unsigned char*)(q + 8) == 1 && bdcmp(p, a) == 0) {
             if (appl_trace_level >= 4) {
-                ((void (*)(int, char*, int))LogMsg_1)(0x503, lbl_804C9114, p[i * 9 + 6]);
+                ((void (*)(int, char*, int))LogMsg_1)(0x503, lbl_804C9114, *(unsigned char*)(p + i * 9 + 6));
             }
-            r = ((int (*)(int, int, int))bta_dm_co_get_compress_memory)(q[i * 9 + 6], b, c);
+            r = ((int (*)(int, int, int))bta_dm_co_get_compress_memory)(*(unsigned char*)(p + i * 9 + 6), b, c);
             break;
         }
         p += 9;
@@ -2142,13 +2166,14 @@ int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c)
     return r;
 }
 #pragma dont_inline reset
+extern unsigned int __l2ca_timeout_u16;
 void bta_dm_keep_acl(unsigned char* self)
 {
     unsigned short s = *(unsigned short*)(self + 6);
     bta_dm_cb[0x101] = s;
     if ((s & 0xff) != 0) {
-        L2CA_SetIdleTimeoutByBdAddr((int)&lbl_8055F748, (unsigned short)0xffff);
-        L2CA_SetIdleTimeout(0, (unsigned short)0xffff, 1);
+        L2CA_SetIdleTimeoutByBdAddr((int)&lbl_8055F748, (unsigned short)0xFFFFu);
+        L2CA_SetIdleTimeout(0, (unsigned short)0xFFFFu, 1);
     } else {
         L2CA_SetIdleTimeoutByBdAddr((int)&lbl_8055F748, 2);
         L2CA_SetIdleTimeout(0, 2, 1);
@@ -2269,6 +2294,38 @@ void BTA_DmPinReply(unsigned char* a, int b, unsigned int c, void* d)
         }
         bta_sys_sendmsg(p);
     }
+}
+
+typedef unsigned char UINT8;
+typedef unsigned int UINT32;
+typedef unsigned char BOOLEAN;
+typedef unsigned char BD_ADDR[6];
+typedef unsigned char DEV_CLASS[3];
+typedef unsigned char BD_NAME[0x20];
+typedef unsigned char BD_FEATURES[8];
+typedef unsigned char LINK_KEY[0x10];
+int BTA_DmAddDevice(BD_ADDR bd_addr, unsigned int dev_class, unsigned int link_key, unsigned int trusted_mask)
+{
+    UINT32 trusted_services_mask[8];
+    UINT8 i;
+    UINT32 service_id;
+    UINT32 srv_id;
+    BOOLEAN res;
+
+    memset(trusted_services_mask, 0, sizeof(trusted_services_mask));
+    for (i = 0; trusted_mask != 0; i++) {
+        if (trusted_mask & (1 << i)) {
+            service_id = i;
+            srv_id = ((UINT32*)((void*)bta_service_id_to_btm_srv_id_lkup_tbl))[service_id];
+            trusted_services_mask[(srv_id >> 5) & 0x1f] |= 1 << (srv_id & 0x1f);
+            trusted_mask &= ~(1 << i);
+            if (trusted_mask == 0) break;
+        }
+    }
+    GKI_sched_lock();
+    res = BTM_SecAddDevice(bd_addr, 0, 0, 0, trusted_services_mask, 0);
+    GKI_sched_unlock();
+    return res;
 }
 
 #pragma dont_inline on
