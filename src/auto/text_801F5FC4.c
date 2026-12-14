@@ -31,7 +31,6 @@ int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
     int i;
     char buf[0x40];
     void *obj;
-    unsigned char v;
     int ret;
     float f;
 
@@ -39,10 +38,10 @@ int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
         i = self->unk_4;
     } else {
         char *ptr[4];
-        ptr[0] = lbl_80473A48[0];
-        ptr[1] = lbl_80473A48[1];
-        ptr[2] = lbl_80473A48[2];
-        ptr[3] = lbl_80473A48[3];
+        ptr[0] = lbl_80473900[0];
+        ptr[1] = lbl_80473900[1];
+        ptr[2] = lbl_80473900[2];
+        ptr[3] = lbl_80473900[3];
         i = self->unk_0;
         sprintf(buf, lbl_8049D6D8, ptr[0], ptr[i]);
         if (lbl_805575D8 != 0) {
@@ -54,7 +53,7 @@ int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
     }
     obj = fn_800B3E98(fn_800AEE70(), i);
     if (obj == 0) {
-        OSReport(lbl_80473AA8 + 0x2b, i);
+        OSReport((char *)lbl_80473910 + 0x2b, i);
         return 0;
     }
     f = (*(float (***)(void))((char *)obj + 0x10))[0x37]();
@@ -66,7 +65,7 @@ int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
     }
     if (ret != 0) {
         if (*(int *)self->unk_C == 1) {
-            *(float *)((char *)self->unk_C + 4) = *(float *)&f;
+            *(float *)((char *)self->unk_C + 4) = f;
             return 1;
         }
     }
