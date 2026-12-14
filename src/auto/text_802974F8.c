@@ -16,6 +16,7 @@ namespace nw4r {
             public:
                 class Iterator {
                 public:
+                    Iterator() : mPointer(0) {}
                     explicit Iterator(LinkListNode* p) : mPointer(p) {}
                     LinkListNode* operator->() const { return mPointer; }
                     Iterator& operator++() {
