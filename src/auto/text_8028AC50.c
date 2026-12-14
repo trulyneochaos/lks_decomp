@@ -4,8 +4,8 @@
 typedef struct {
     unsigned int a;
     unsigned int b;
-    unsigned int c;
     unsigned char d;
+    unsigned int c;
     unsigned char e;
     unsigned char f;
     unsigned char g;
