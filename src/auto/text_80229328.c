@@ -5,9 +5,7 @@ extern "C" void *fn_8007342C(unsigned int, void *);
 extern "C" void fn_8007351C(void *, void *);
 extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
 extern "C" void fn_803C7660(void *, void *, void *);
-extern "C" void fn_8022914C(void *);
 extern "C" void dtor_8009EF30(void *);
-extern "C" void fn_803C7660(void *, void *, void *);
 
 struct Entry {
     char data[0x68];
@@ -17,7 +15,7 @@ struct Entry {
     ~Entry();
 };
 
-extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void fn_8022914C(Entry *);
 
 extern "C" void fn_80229328(int *self, int a, int b, void *heap)
 {
