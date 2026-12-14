@@ -2,21 +2,103 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, const char *str, const char *val);
+extern int fn_80337C4C(int *out, int arg);
 
-#define G3D_RESMDL_FILE "g3d_resmdl_ac.h"
+#define NW4R_MSG "NW4R:Failed assertion !((u32)p & 0x1f)"
 
-static inline void *NW4RCheck4(void *p, void *off)
+static inline void *AssertMtx(void *p, int ofs)
 {
-    if (((unsigned int)((char *)p + (unsigned int)off) & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(G3D_RESMDL_FILE, 0xf3, "NW4R:Failed assertion !((u32)p & 0x3)", 0, 0);
+    if (((unsigned int)((char *)p + ofs) & 3) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resmat_ac.h", 0x28, NW4R_MSG, 0, 0);
     }
-    return (char *)p + (unsigned int)off;
+    return (char *)p + ofs;
 }
-int fn_80317F38(int* self, int* src, int count)
+
+static inline void *AssertTex(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_restex_ac.h", 0x4a, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertTlut(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_restlut_ac.h", 0x6b, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxPos(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0x1d1, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxNrm(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0xaf, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxClr(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0xf3, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertVtxTex(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resvtx_ac.h", 0x154, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResMdl(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resmdl_ac.h", 0x17a, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResMat(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resmat_ac.h", 0x19d, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResTex(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_restex_ac.h", 0x201, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+static inline void *AssertResTlut(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce("g3d_restlut_ac.h", 0x25, NW4R_MSG, 0, 0);
+    }
+    return (char *)p + ofs;
+}
+
+int fn_80317F38(int *self, int *src, int count)
 {
     int tmp[2];
     int ok = 0;
-    int* p;
+    int *p;
 
     self[2] = 0;
     self[3] = 0;
@@ -31,35 +113,35 @@ int fn_80317F38(int* self, int* src, int count)
     self[12] = 0;
     if (src != 0) {
         tmp[0] = src[0x3b];
-        if (fn_80337C4C(tmp, count, 0) != 0) {
+        if (fn_80337C4C(tmp, count) != 0) {
             ok = 1;
         }
     }
     if (ok) {
         self[0] = (int)src;
         self[1] = count;
-        p = (int*)src[0x54];
-        self[2] = p ? (int)NW4RCheck(p + count * 0x41, 4) : 0;
-        p = (int*)src[0x55];
-        self[3] = p ? (int)NW4RCheck(p + count * 0x19, 4) : 0;
-        p = (int*)src[0x56];
-        self[4] = p ? (int)NW4RCheck(p + count * 0x92, 4) : 0;
-        p = (int*)src[0x57];
-        self[5] = p ? (int)NW4RCheck(p + count * 0xa, 4) : 0;
-        p = (int*)src[0x58];
-        self[6] = p ? (int)NW4RCheck(p + count * 2, 4) : 0;
-        p = (int*)src[0x59];
-        self[7] = p ? (int)NW4RCheck(p + count * 3, 4) : 0;
-        p = (int*)src[0x5a];
-        self[8] = p ? (int)NW4RCheck(p + count * 8, 0x20) : 0;
-        p = (int*)src[0x5b];
-        self[9] = p ? (int)NW4RCheck(p + count * 0x20, 0x20) : 0;
-        p = (int*)src[0x5c];
-        self[10] = p ? (int)NW4RCheck(p + count * 0x10, 0x20) : 0;
-        p = (int*)src[0x5d];
-        self[11] = p ? (int)NW4RCheck(p + count * 0x28, 0x20) : 0;
-        p = (int*)src[0x5e];
-        self[12] = p ? (int)NW4RCheck(p + count * 0x80, 0x20) : 0;
+        p = (int *)src[0x54];
+        self[2] = p ? (int)AssertMtx(p, count * 0x104) : 0;
+        p = (int *)src[0x55];
+        self[3] = p ? (int)AssertTex(p, count * 0x64) : 0;
+        p = (int *)src[0x56];
+        self[4] = p ? (int)AssertTlut(p, count * 0x248) : 0;
+        p = (int *)src[0x57];
+        self[5] = p ? (int)AssertVtxPos(p, count * 0x28) : 0;
+        p = (int *)src[0x58];
+        self[6] = p ? (int)AssertVtxNrm(p, count * 8) : 0;
+        p = (int *)src[0x59];
+        self[7] = p ? (int)AssertVtxClr(p, count * 0xc) : 0;
+        p = (int *)src[0x5a];
+        self[8] = p ? (int)AssertVtxTex(p, count * 0x20) : 0;
+        p = (int *)src[0x5b];
+        self[9] = p ? (int)AssertResMdl(p, count * 0x80) : 0;
+        p = (int *)src[0x5c];
+        self[10] = p ? (int)AssertResMat(p, count * 0x40) : 0;
+        p = (int *)src[0x5d];
+        self[11] = p ? (int)AssertResTex(p, count * 0xa0) : 0;
+        p = (int *)src[0x5e];
+        self[12] = p ? (int)AssertResTlut(p, count * 0x200) : 0;
     } else {
         self[0] = 0;
         self[1] = count;
