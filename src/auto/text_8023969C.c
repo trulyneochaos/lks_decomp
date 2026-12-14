@@ -4,13 +4,13 @@
 void *fn_800733DC(int, void *);
 extern int lbl_80557A40;
 extern int lbl_804A7988;
-int fn_8023969C(int a) {
+void fn_8023969C(char *a) {
     int i;
     int *p;
     int zero;
 
     if (lbl_80557A40 != 0) {
-        return 1;
+        return;
     }
     p = (int *)fn_800733DC(0x4c48, (void *)a);
     if (p != 0) {
