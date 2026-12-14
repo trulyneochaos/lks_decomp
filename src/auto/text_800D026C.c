@@ -15,7 +15,7 @@ public:
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(float); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(float); virtual void v47(); virtual void v48();
+    virtual void v44(); virtual void v45(); virtual void v46(float);
 };
 
 extern void *lbl_80557568;
@@ -38,7 +38,7 @@ extern "C" void fn_800D026C(float f)
     void *mgr = lbl_80557568;
 
     o = fn_80056614(mgr, 1);
-    ((VBase *)o)->v38(f);
+    ((VBase *)o)->v46(f);
     fn_800AEE70();
     fn_800B48F0();
     for (i = 0; i < 0x1e; i++) {
@@ -50,7 +50,7 @@ extern "C" void fn_800D026C(float f)
                     m = fn_8005631C(mgr, *(int *)(e + 0x288));
                     if (m != 0) {
                         if (fn_80050F40(m) != 0) {
-                            ((VBase *)m)->v38(f);
+                            ((VBase *)m)->v46(f);
                         }
                     }
                 }
