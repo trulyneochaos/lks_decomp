@@ -9,7 +9,6 @@ typedef int (*GetIdFn)();
 #pragma cplusplus on
 extern void fn_80344094(void* dst, void* src);
 #pragma cplusplus reset
-#pragma use_lmw_stmw on
 void fn_80261A14(void* arg0, char* self)
 {
     void* found = 0;
