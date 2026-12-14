@@ -11,9 +11,33 @@ extern void *fn_80056614(void *, int);
 
 typedef struct Obj8013FF40 Obj8013FF40;
 struct Obj8013FF40 {
-    char pad[0xcc];
+    void **vtable;
+    char pad[0xc8];
     void (*unk_cc)(Obj8013FF40 *, int);
     char pad2[8];
     int (*unk_d8)(Obj8013FF40 *);
 };
 
+int fn_8013FF40(void *self, int key)
+{
+    Obj8013FF40 *obj;
+    int id;
+    int iv;
+    int v;
+    int n;
+    float f;
+
+    id = (short)fn_801336B4(self, (int **)&key);
+    f = fn_8013375C(self, (int **)&key);
+    obj = fn_80056614(lbl_80557568, id);
+    n = obj->unk_d8(obj);
+    v = (int)((float)n * f);
+    if (v < 0) {
+        v = 0;
+    }
+    if (v > n) {
+        v = n;
+    }
+    obj->unk_cc(obj, v);
+    return 0;
+}
