@@ -14,9 +14,8 @@ extern void OSReport(char *fmt, ...);
 #pragma dont_inline on
 void fn_800507A4(char *self)
 {
-    void *p;
     int arg;
-    if (fn_8004E370(2) == 0)
+    if (fn_8004E370(self, 2) == 0)
         return;
     if (fn_8014ECBC(fn_8014D0B8(*(void **)(self + 0x10))) == 0)
         return;
