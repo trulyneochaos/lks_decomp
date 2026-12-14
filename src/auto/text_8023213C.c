@@ -11,18 +11,19 @@ extern void *volatile lbl_80557A38;
 #pragma optimize_for_size on
 extern "C" int fn_8023213C(void *arg)
 {
-    void *p;
+    void *p, *q;
 
     if (lbl_80557A38 != 0)
         return 1;
-    p = fn_800733DC(0x3e68, arg);
-    if (p) {
+    q = fn_800733DC(0x3e68, arg);
+    p = q;
+    if (p != 0) {
         try {
         } catch (...) {
         }
         fn_802321C8(p);
     }
-    lbl_80557A38 = p;
+    lbl_80557A38 = q;
     if (p == 0)
         return 0;
     fn_802322E0(lbl_80557A38, arg);
