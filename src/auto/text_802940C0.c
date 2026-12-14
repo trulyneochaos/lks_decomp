@@ -17,6 +17,11 @@ typedef struct Obj802940C0 {
     char pad_0x828[0x11c];
 } Obj802940C0;
 
+typedef struct Obj2_802940C0 {
+    char pad_0x0[0x10];
+    int unk_0x10;
+} Obj2_802940C0;
+
 extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern char *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void OSLockMutex(void *);
@@ -29,6 +34,7 @@ extern char lbl_8047E4CC[];
 #pragma use_lmw_stmw on
 int fn_802940C0(char *self, char *a1, int a2, int a3)
 {
+    void *p = (void *)(self + 0x10c);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (((Obj802940C0 *)self)->unk_0x11c == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0xe6, lbl_8047E4CC + 0xf9);
@@ -49,7 +55,7 @@ int fn_802940C0(char *self, char *a1, int a2, int a3)
     ((Obj802940C0 *)self)->unk_0x121 = 0;
     ((Obj802940C0 *)self)->unk_0x122 = 0;
     ((Obj802940C0 *)self)->unk_0x11d = 1;
-    if (self != 0) {
+    if (p != 0) {
         fn_80292498(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), self + 0xd0);
     }
     *(char **)(self + 0x180) = self;
