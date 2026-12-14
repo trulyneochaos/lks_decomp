@@ -11,12 +11,12 @@ extern const char *lbl_80555040;
 typedef struct { int s[4]; } NameTbl;
 extern const char **lbl_80473A48;
 extern const char *lbl_8049D6D8;
-extern const char *lbl_8049D6C8;
+extern char lbl_8049D6C8[];
 int fn_8020224C(int *arg)
 {
     char buf[0x48];
     int result;
-    void (*cb)(const char *);
+    void (*cb)(char *, char *);
     const char **tbl;
     const char *names[4];
     int i;
@@ -31,7 +31,7 @@ int fn_8020224C(int *arg)
         sprintf(buf, lbl_8049D6D8, names[*arg]);
         cb = lbl_805575D8;
         if (cb != 0) {
-            ((void (*)(char *, char *))cb)(lbl_805575DC, buf);
+            cb(lbl_805575DC, buf);
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
@@ -40,6 +40,7 @@ int fn_8020224C(int *arg)
     i = fn_800B4654(fn_800AEE70(), result);
     if (i != 0) {
         (*(void (**)(int, int))(*(int *)i + 0x9c))(i, 0xc9);
+        return 1;
     }
     return 1;
 }
