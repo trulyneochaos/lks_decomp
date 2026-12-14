@@ -37,6 +37,7 @@ void fn_8014AACC(char *self)
     unsigned i;
     void *q;
     Obj1 *obj;
+    short (*vfn)(Obj2 *);
 
     fn_8014B164();
     fn_8014B248(self, 4);
