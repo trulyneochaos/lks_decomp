@@ -20,7 +20,7 @@ typedef struct Self80055FE0 {
     char pad0[0x3bb0];
     ObjH80055FE0 *a;
     ObjH80055FE0 *b;
-    char pad1[0x48];
+    char pad1[0x4c];
     void *p3c04;
 } Self80055FE0;
 typedef int (*FnV80055FE0)(Obj80055FE0 *);
