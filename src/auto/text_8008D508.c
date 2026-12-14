@@ -6,6 +6,7 @@ typedef struct { float x, y, z, w; } Vec4 __attribute__((aligned(8)));
 typedef float vec[4];
 
 extern float PSVECMag(const float *);
+extern void PSVECSubtract(const void *, const void *, void *);
 extern float Atan2FIdx__Q24nw4r4mathFff(float, float);
 extern float fn_8007235C(float);
 extern float lbl_80558BF4;
