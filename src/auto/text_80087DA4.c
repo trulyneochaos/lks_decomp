@@ -37,6 +37,6 @@ extern "C" void fn_80087DA4(COwner* self, CItem* it, int arg)
 {
     if (it != 0) {
         CVt* vt = self->unk8;
-        vt->v14(fn_80086310(it), arg);
+        vt->v13(arg, fn_80086310(it));
     }
 }
