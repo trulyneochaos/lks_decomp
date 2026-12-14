@@ -26,3 +26,21 @@ public:
     virtual void v2();
     virtual void v3(int);
 };
+
+extern "C" void fn_8010AC54(char *self)
+{
+  unsigned int offset;
+  unsigned int i;
+  for (i = 0, offset = 0; i < (*((unsigned int *) self)); offset += 0x140, i++)
+  {
+    fn_8010DAF0((*((char **) (self + 4))) + offset);
+  }
+
+  ((V_8010A9E0 *) (self + 8))->v3(0);
+  for (i = 0, offset = 0; i < (*((unsigned int *) self)); offset += 0x140, i++)
+  {
+    fn_8010E744((*((char **) (self + 4))) + offset);
+  }
+
+  fn_8010AD04(self);
+}
