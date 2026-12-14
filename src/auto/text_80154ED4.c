@@ -20,3 +20,30 @@ public:
 void fn_80154ED4(char *self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_80154ED4(char *self) {
+    V154d4 *o;
+    if ((*(V154d4 **)(self + 0x8c))->v34() != 0) {
+        if (fn_80153694(self, 1) != 0) {
+            o = *(V154d4 **)(self + 0x8c);
+            o->v38(self + 0xc, *(int *)(self + 0x4c));
+            fn_8015366C(self, 1, 0);
+        }
+        if (fn_80153694(self, 2) != 0) {
+            o = *(V154d4 **)(self + 0x8c);
+            o->v68(0, self + 0x50);
+            o = *(V154d4 **)(self + 0x8c);
+            o->v68(1, self + 0x60);
+            fn_8015366C(self, 2, 0);
+        }
+    } else {
+        if (fn_80153694(self, 1) == 0) {
+            fn_8015366C(self, 1, 1);
+        }
+        if (fn_80153694(self, 2) == 0) {
+            fn_8015366C(self, 2, 1);
+        }
+    }
+}
+#pragma cplusplus reset
