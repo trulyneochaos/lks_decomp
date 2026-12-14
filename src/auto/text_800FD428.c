@@ -27,8 +27,11 @@ extern void *fn_800730CC(unsigned char *);
 extern void *fn_8031F828(void *, int, int);
 extern void fn_80051F18(void);
 }
+
+#pragma cplusplus off
 extern void fn_8009B300(void);
 extern void fn_80065FC8(void);
+#pragma cplusplus on
 
 struct F428Entry {
     char data[0xc];
@@ -42,13 +45,18 @@ struct F428Entry {
 extern "C" void fn_800FD428(S800FD428 *self, void *heap)
 {
     void *obj;
+    int count = 0x30;
 
+    self->unk24 = count;
     self->unk28 = 0;
-    self->unk24 = 0x30;
-    obj = new (heap) F428Entry[0x30];
-    self->unk28 = obj;
+    obj = fn_8007342C(count * 0xc + 0x10, heap);
+    if (obj != 0) {
+        obj = __construct_new_array(obj, (void *)fn_8009B300, (void *)fn_80065FC8, 0xc, count);
+    }
+    fn_8007351C(obj, heap);
     fn_803C7660(0, 0, 0);
-    fn_8010FCD0(self->unk2c, heap, 0x30);
+    self->unk28 = obj;
+    fn_8010FCD0(self->unk2c, heap, count);
     self->unk24 = 0;
     self->unk10 = fn_8007342C(self->unk8 * 4, heap);
     self->unk6c = fn_8031F828(fn_800730CC((unsigned char *)heap), 0, 0x140);
