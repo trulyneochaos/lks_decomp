@@ -463,6 +463,9 @@ typedef struct {
     DVDCommandBlock* tail;
 } DVDCommandQueue;
 extern DVDCommandQueue WaitingQueue_804F6BB0[4];
+int __DVDPushWaitingQueue(int, void*);
+void __DVDDequeueWaitingQueue(DVDCommandBlock*);
+extern void ResetAlarm_804F6B20(void);
 extern unsigned char ShutdownFunctionInfo_804B26F8[];
 void DecrementerExceptionHandler(unsigned char, void*);
 void OSRegisterShutdownFunction(void*);
@@ -2117,10 +2120,11 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void)
 
 void cbForNandClose(void)
 {
-    if (Callback != 0) {
-        Callback(2, 0);
+    if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
+        if (Callback != 0) {
+            Callback(2, 0);
+        }
     }
-    Callback(0, 0);
 }
 
 void cbForNandWrite(void)
