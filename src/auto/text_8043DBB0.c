@@ -818,13 +818,13 @@ void fn_80443138(float *dst, char *self, char *other)
     z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
     x = *(float *)&r;
     y = *((float *)&r + 1);
-    s2 = x + *(float *)(self + 0x4c);
-    s3 = y + *(float *)(self + 0x50);
     dst[0] = x;
     dst[1] = y;
+    s2 = *(float *)(self + 0x4c) + x;
+    s3 = *(float *)(self + 0x50) + y;
     dst[2] = s2;
     dst[3] = s3;
-    if (!(z >= zero)) {
+    if (z < zero) {
         dst[1] = -y;
         dst[3] = -s3;
     }
@@ -1011,6 +1011,11 @@ extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int r
 
 #pragma cplusplus on
 #pragma cplusplus reset
+static int mod3(int v)
+{
+    return v % 3;
+}
+
 extern "C" long long fn_80443CE8(void *self)
 {
     float a;
