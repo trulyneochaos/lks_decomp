@@ -59,7 +59,16 @@ void fn_8028243C(unsigned char *self)
 
 // --- auto/text_802824AC.c
 #pragma push
-
+typedef struct NandSoundArchive802824AC {
+    char **vt;
+    unsigned char pad_04[0x14];
+    int unk_18;
+    unsigned char pad_1C[0x130];
+    unsigned char unk_14c[0x8c];
+    unsigned char unk_1d8;
+    int unk_170;
+    int unk_174;
+} NandSoundArchive802824AC;
 #pragma pop
 
 // --- auto/text_802825B4.c
