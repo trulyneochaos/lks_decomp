@@ -15,19 +15,21 @@ int fn_80181F60(void *, int);
 void fn_802EDA18(void *, float);
 extern int lbl_804AD938[];
 extern unsigned char lbl_804AD958[];
+#pragma opt_common_subs off
 void fn_802ED490(void *self)
 {
+    char *p;
     int count;
     unsigned int i;
-    char *p;
+    int *entry;
 
     fn_802ED8F8((char *)self + 8);
     *(unsigned char *)((char *)self + 0x14) = 0;
     *(int *)((char *)self + 0x18) = 0;
-    p = (char *)fn_8005FE94() + 0x32030;
+    p = (char *)fn_8005FE94(0) + 0x32030;
     count = 0;
-    for (i = 0; i < 8; i++) {
-        if (fn_80181F60(p, lbl_804AD938[i]) != 0) {
+    for (i = 0, entry = lbl_804AD938; i < 8; i++, entry++) {
+        if (fn_80181F60(p, *entry) != 0) {
             count++;
         }
     }
