@@ -2179,6 +2179,21 @@ void __GXPEInit(void)
     *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
 }
 
+typedef union uPPCWGPipe {
+    unsigned char u8;
+    unsigned short u16;
+    unsigned int u32;
+    unsigned long long u64;
+    signed char s8;
+    short s16;
+    int s32;
+    long long s64;
+    float f32;
+    double f64;
+} PPCWGPipe;
+
+extern volatile PPCWGPipe gxfifo : 0xCC008000;
+
 static void __GXSendFlushPrim_(unsigned int numD)
 {
     unsigned int i;
