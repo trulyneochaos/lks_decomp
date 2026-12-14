@@ -1328,6 +1328,7 @@ extern void* BootInfo_80557E7C;
 extern void* FstStart_80557E78;
 extern unsigned int MaxEntryNum_80557E70;
 extern void* FstStringStart_80557E74;
+extern unsigned int __DVDLayoutFormat;
 void __DVDFSInit(void)
 {
     BootInfo_80557E7C = (void*)0x80000000;
