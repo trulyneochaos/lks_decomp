@@ -8,8 +8,22 @@ typedef struct {
     char pad0[0x8];
 } Str8;
 
+typedef struct {
+    char pad0[0x10];
+    int field_10;
+} Obj;
+
+typedef struct {
+    void *vtable;
+    char pad0[0x134];
+} VObj;
+
+extern const float lbl_80558624;
+extern const float lbl_80558628;
+extern const char lbl_8045C2BA[];
+
 void fn_800D7294(void *);
-void fn_800D74FC(void *, int, int, int, int);
+void fn_800D74FC(void *, int, int, int, float, float, int);
 void fn_800D718C(void *);
 short fn_8014CF6C(int);
 void fn_802C3EE0(void *);
