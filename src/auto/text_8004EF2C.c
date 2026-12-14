@@ -12,19 +12,26 @@ extern int fn_8004F76C(int);
 extern int fn_8004F68C(int);
 extern int fn_8004F6FC(int);
 extern int fn_8004EEF8(int);
+typedef struct {
+    unsigned int pad0;
+    unsigned int pad1;
+    unsigned int pad2;
+    unsigned int pad3;
+    unsigned int field_10;
+} Unk8004EF2C;
+
 #pragma use_lmw_stmw on
 
-int fn_8004EF2C(int self) {
-    int a = *(int *)(self + 0x10);
+int fn_8004EF2C(Unk8004EF2C *self) {
+    int a = self->field_10;
     int b = fn_8014D0B8(a);
-    int c = fn_8014CF58(*(int *)(self + 0x10));
+    int c = fn_8014CF58(self->field_10);
     unsigned char d = *(unsigned char *)(c + 0x2c);
     int e = fn_8014D074(a);
-    int f = d + (unsigned char)b * 1000 + 200;
+    int f = d + b * 1000 + 200;
 
     if (fn_80208850(fn_80207C74(), f) == 0) {
-        f = (unsigned char)fn_8014D074(a) * 100
-            + ((unsigned char)b * 1000 + d);
+        f = (unsigned char)fn_8014D074(a) * 100 + (b * 1000 + d);
     }
     if (fn_8004F76C((int)self) != 0) {
         f = 0x5e9c;
