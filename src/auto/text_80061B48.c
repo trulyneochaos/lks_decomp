@@ -38,8 +38,9 @@ void fn_80061B84(float value)
 }
 
 extern unsigned int lbl_804D6F38[4];
+#pragma optimization_level 4
+#pragma optimize_for_size on
 int fn_80061B9C(void)
 {
     return lbl_804D6F38[0] != 0;
 }
-
