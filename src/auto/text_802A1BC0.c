@@ -24,7 +24,6 @@ extern "C" void dtor_8004B6C8(void *, short);
 extern "C" char lbl_804D846C[];
 #pragma cplusplus reset
 
-#pragma use_lmw_stmw on
 extern "C" void *fn_802A1BC0(int a, void *b, float f)
 {
     char tmp[0x1c0];
