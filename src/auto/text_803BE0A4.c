@@ -34,6 +34,15 @@ typedef struct {
     unsigned int f6 : 4;
     unsigned int f7 : 4;
 } GXCPBits;
+typedef struct {
+    unsigned short w0;
+    unsigned short reg8;
+    unsigned short reg4;
+    unsigned short pad6;
+    unsigned short reg0;
+    unsigned short reg2;
+} GXCPShadow;
+extern GXCPShadow __GXCPShadow_s;
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
