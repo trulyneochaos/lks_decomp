@@ -9,9 +9,7 @@ class CUnk8013C4FC_Sub {
 public:
     virtual void v00();
     virtual void v04();
-    virtual void v08();
     virtual short v10();
-    virtual void v14(float* out);
 };
 
 class CUnk8013C4FC_Sub2 {
@@ -60,10 +58,10 @@ extern "C" int fn_8013C4FC(CUnk8013C4FC* self, int arg, unsigned int mode)
     int i2 = fn_80133804(self, &arg);
     short s = self->unk10->v10();
     CUnk8013C4FC_Sub2* p = fn_80139EE0(self, s);
-    float v[3];
-    p->v34(v);
-    fn_8013C20C(&self->unk8[i0], v[1]);
-    fn_8013C20C(&self->unk8[i1], v[2]);
-    fn_8013C20C(&self->unk8[i2], v[3]);
+    float v[2];
+    p->v30(v);
+    fn_8013C20C(&self->unk8[i0], v[0]);
+    fn_8013C20C(&self->unk8[i1], v[1]);
+    fn_8013C20C(&self->unk8[i2], v[1]);
     return 0;
 }
