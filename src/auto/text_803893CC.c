@@ -15,11 +15,15 @@ class Result2;
 
 class Item {
 public:
-    unsigned char pad[0x10];
-    virtual void v04(const void*, int);
-    virtual void v08(const void*, int);
-    virtual void v0C(const void*, int);
-    virtual void v10(const void*, int);
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28(const void*, int);
 };
 
 class Group {
