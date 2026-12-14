@@ -12,7 +12,7 @@ extern const char lbl_8049B8E0[], lbl_8049B8BC[];
 extern const char lbl_8049B960[], lbl_8049B938[];
 extern char lbl_80554F0C[], lbl_80556D34[];
 
-static void* GetResTexPlttInfo(u8* self, u32 idx)
+void* GetResTexPlttInfo(u8* self, u32 idx)
 {
     u8* p;
     if (idx >= (u32)fn_8012BD90()) {
