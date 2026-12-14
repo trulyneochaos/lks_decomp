@@ -2754,6 +2754,10 @@ extern void sdp_server_handle_client_req(int);
 extern char lbl_804CE498[];
 extern char lbl_804CE4C8[];
 extern char lbl_804CE4F0[];
+extern char lbl_804CE190[];
+extern char lbl_804CE138[];
+extern void sdp_disc_connected(unsigned char *p);
+extern void btu_start_timer(void *p, short a, int b);
 extern void sdpu_release_ccb(unsigned char *);
 extern char *sdpu_find_ccb_by_cid(unsigned int);
 void sdp_disconnect(unsigned char *self, unsigned short status)
