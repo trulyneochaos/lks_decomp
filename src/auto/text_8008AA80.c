@@ -14,13 +14,10 @@ typedef struct S_8008AA80_vt {
     void **vtable;
 } S_8008AA80_vt;
 #pragma cplusplus on
-class C_8008AA80Base {
+class C_8008AA80 {
 public:
     virtual void v08();
     virtual void v0C();
-};
-class C_8008AA80 : public C_8008AA80Base {
-public:
     virtual void v10();
     virtual void v14();
     virtual void v18();
