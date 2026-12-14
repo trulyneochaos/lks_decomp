@@ -794,13 +794,14 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         n = fn_8044B1FC((char *)b);
         if (n > 0) {
             float cur;
+            float base;
             if (fn_80449650((unsigned char *)b) != 0)
                 step = fn_80449658(b);
             else
                 step = fn_80449524(b);
             cur = fn_804497D8(b);
-            step = step * (float)n;
-            fn_804497A8(b, args[2] + step * (float)((int)((cur - args[2]) / step) + 1));
+            base = step * (float)n;
+            fn_804497A8(b, args[2] + base * (float)((int)((cur - args[2]) / base) + 1));
             out[2] = fn_804497D8(a);
             out[1] = fn_804497E0(a);
             out[1] = out[1] + fn_80449588(a);
@@ -808,13 +809,13 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
                 float f2 = out[1];
                 float f6 = out[0];
                 float f4 = out[2];
-                float f0 = f2 + f2;
+                float f0 = f2 + out[1];
                 float f1 = f4 - f6;
-                float f3 = f0 - f0;
+                float f3 = f0 - f2;
                 out[0] = __fsel(f1, f6, f4);
                 out[2] = __fsel(f1, f4, f6);
-                out[1] = __fsel(f3, f2, f2);
-                out[3] = __fsel(f3, f2, f2);
+                out[1] = __fsel(f3, f2, f0);
+                out[3] = __fsel(f3, f0, f2);
             }
             return 1;
         }
