@@ -9,3 +9,10 @@ int fn_800ECDAC(const char *p)
 {
     return *(const int *)(p + 0x284);
 }
+
+void fn_800ECDB4(float *p, float angle)
+{
+    p[1] = lbl_80559F84;
+    fn_804514D0(p, p + 2, lbl_80559F98 * angle);
+}
+
