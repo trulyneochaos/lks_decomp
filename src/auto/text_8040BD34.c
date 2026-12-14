@@ -2486,6 +2486,33 @@ void rfc_mx_sm_execute(void* self, int event, unsigned short* data)
     }
 }
 
+void rfc_mx_conf_cnf(unsigned char *p, unsigned short *result)
+{
+    unsigned short r;
+
+    if (rfc_cb[0x414] >= 4) {
+        r = result ? *result : 0;
+        LogMsg_2(lbl_804CDAA8, 9, p, r);
+    }
+    if (rfc_cb[0x414] >= 4 && result != 0 && *result != 0) {
+        if (p[0x6d] != 0) {
+            PORT_StartCnf(p, *result);
+            L2CA_DisconnectReq((void *)*(unsigned short *)(p + 0x68));
+            rfc_release_multiplexer_channel(p);
+        } else {
+            p[0x6e] = 1;
+            if (p[0x6c] == 2 && p[0x6f] != 0) {
+                if (p[0x6d] != 0) {
+                    p[0x6c] = 3;
+                    rfc_send_sabme(p, 0);
+                } else {
+                    p[0x6c] = 4;
+                }
+            }
+        }
+    }
+}
+
 extern int _initialized;
 extern unsigned char _wcb[];
 extern char lbl_804D108C[];
@@ -2636,7 +2663,7 @@ void rfc_send_sabme(unsigned char *entry, unsigned char channel);
 #pragma global_optimizer off
 void rfc_send_ua(unsigned char *self, unsigned char channel);
 
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
+extern void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
 
 #pragma global_optimizer reset
 void rfc_send_disc(unsigned char *self, unsigned char channel);
