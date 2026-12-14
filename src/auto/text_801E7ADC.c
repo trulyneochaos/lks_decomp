@@ -20,7 +20,7 @@ extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void *fn_801CBBC4(void);
 extern void *fn_801CC67C(void *, int);
-extern void fn_801813B0(void *, void *);
+extern float *fn_801813B0(void *, void *);
 
 int fn_801E7ADC(Arg *args)
 {
