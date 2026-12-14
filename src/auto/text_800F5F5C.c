@@ -19,6 +19,8 @@ struct CSelf {
     virtual void v13(void *, void *);
     virtual void v14(void *);
     virtual void v15(void *);
+    virtual void v16(void *);
+    virtual void v17(void *);
 };
 #pragma cplusplus reset
 char *fn_800FBB5C(char *);
@@ -28,31 +30,35 @@ int fn_802BEA88(char *);
 extern "C" int fn_800F5F5C(char *a1)
 {
     int i = 0;
-    int *e = *(int **)(a1 + 0x10);
+    char *e = *(char **)(a1 + 0x10);
     while ((unsigned)i < *(unsigned *)(a1 + 0xc)) {
-        int *arg;
-        if (e[0] == 0)
+        char *arg;
+        if (*(int *)(e + 0) == 0)
             goto next;
-        if (fn_802BEA88((char *)e[0]) == 0)
+        if (fn_802BEA88(*(char **)(e + 0)) == 0)
             goto next;
         {
-            int c = *(signed char *)(fn_802BEA88((char *)e[0]) + 0x30);
-            if (c < 0 || c >= 3)
-                goto next;
-            arg = (int *)(e[1] + 0xc);
-            if (*(unsigned char *)(a1 + 0x44) != 0) {
-                if (c == 0) {
-                    arg = (int *)fn_800FBB5C((char *)arg);
-                    ((CSelf *)*(void **)(a1 + 0x40))->v13(arg, 0);
+            int c = *(signed char *)(fn_802BEA88(*(char **)(e + 0)) + 0x0);
+            arg = *(char **)(e + 4) + 0xc;
+            switch (c) {
+            case 0:
+                if (*(unsigned char *)(a1 + 0x44) == 0)
                     goto next;
-                }
-                arg = (int *)fn_800FBB5C((char *)arg);
-                ((CSelf *)*(void **)(a1 + 0x40))->v14(arg);
+                arg = fn_800FBB5C(*(char **)(e + 4) + 0xc);
+                ((CSelf *)*(void **)(a1 + 0x40))->v13(arg, 0);
+                break;
+            case 1:
+            case 2:
+                if (*(unsigned char *)(a1 + 0x44) == 0)
+                    goto next;
+                arg = fn_800FBB5C(*(char **)(e + 4) + 0xc);
+                ((CSelf *)*(void **)(a1 + 0x40))->v15(arg);
+                break;
             }
         }
     next:
         i++;
-        e += 2;
+        e += 8;
     }
     return 0;
 }
