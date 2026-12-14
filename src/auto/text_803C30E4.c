@@ -347,6 +347,7 @@ extern float lbl_8055F128;
 extern float lbl_8055F12C;
 typedef struct { int id; int v; } E260;
 typedef struct { unsigned int op : 8; unsigned int pad : 4; unsigned int m : 8; unsigned int pad2 : 4; unsigned int lo : 8; } GX32A8;
+typedef struct { unsigned int op : 8; unsigned int m : 11; unsigned int lo : 13; } GX32F8;
 typedef struct { unsigned int pad : 28; unsigned int f : 1; unsigned int rest : 3; } GX3C64;
 typedef struct { unsigned int p0 : 8; unsigned int f8 : 2; unsigned int f10 : 2; unsigned int f12 : 1; unsigned int f13 : 1; unsigned int f14 : 2; unsigned int rest : 16; } GX31F8;
 typedef struct { unsigned int op : 8; unsigned int pad : 4; unsigned int y : 10; unsigned int x : 10; } GXScis;
@@ -2134,10 +2135,13 @@ void GXSetTevOp(int i, int idx) {
     unsigned int w;
     if (i == 0) {
         a = (unsigned int*)(t + idx * 4);
-        b = (unsigned int*)(t + 0x28 + idx * 4);
+        b = (unsigned int*)(t + 0x28);
+        b = (unsigned int*)((char*)b + idx * 4);
     } else {
-        a = (unsigned int*)(t + 0x14 + idx * 4);
-        b = (unsigned int*)(t + 0x3c + idx * 4);
+        a = (unsigned int*)(t + 0x14);
+        a = (unsigned int*)((char*)a + idx * 4);
+        b = (unsigned int*)(t + 0x3c);
+        b = (unsigned int*)((char*)b + idx * 4);
     }
     gx = (char*)__GXData + i * 4;
     w = (*a & 0xffffff) | (*(unsigned int*)(gx + 0x180) & 0xff000000);
@@ -2203,7 +2207,8 @@ void GXSetTevColorOp(int i, int b, unsigned int c, unsigned int d, unsigned int 
 void GXSetTevAlphaOp(int i, int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
 {
     char* gx = (char*)__GXData;
-    GX31F8 v = *(GX31F8*)(gx + i * 4 + 0x1c0);
+    GX31F8* r = (GX31F8*)(gx + i * 4 + 0x1c0);
+    GX31F8 v = *r;
     v.f13 = b;
     if (b <= 1) {
         v.f10 = d;
@@ -2215,42 +2220,55 @@ void GXSetTevAlphaOp(int i, int b, unsigned int c, unsigned int d, unsigned int 
     *(volatile unsigned char*)0xCC008000 = 0x61;
     v.f12 = e;
     v.f8 = f;
-    *(volatile GX31F8*)0xCC008000 = v;
-    *(GX31F8*)(gx + i * 4 + 0x1c0) = v;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&v;
+    *r = v;
     *(unsigned short*)(gx + 2) = 0;
 }
 
 void GXSetTevColor(int i, unsigned int* p)
 {
     unsigned int v = *p;
-    unsigned int w0 = ((i * 2 + 0xe0) << 24) | (v >> 24) | ((v & 0xff) << 12);
-    unsigned int w1 = ((i * 2 + 0xe1) << 24) | ((v >> 8) & 0xff) | (((v >> 16) & 0xff) << 12);
+    unsigned int w;
     char* gx;
+    i = i * 2;
+    w = (i + 0xe0) << 24;
+    w |= (v >> 24) & 0xff;
+    w |= (v << 12) & 0xff000;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w0;
+    *(volatile unsigned int*)0xCC008000 = w;
+    w = (i + 0xe1) << 24;
+    w |= (v >> 8) & 0xff;
+    w |= (v >> 16) & 0xff;
+    w <<= 12;
+    w |= (v >> 8) & 0xff;
+    w = ((i + 0xe1) << 20) | ((v >> 8) & 0xff) | (((v >> 16) & 0xff) << 12);
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned int*)0xCC008000 = w;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned int*)0xCC008000 = w;
     *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = w1;
+    *(volatile unsigned int*)0xCC008000 = w;
     gx = (char*)__GXData;
     *(unsigned short*)(gx + 2) = 0;
 }
 
 void GXSetTevColorS10(int i, unsigned int* p)
 {
-    Bf3308 w0;
-    Bf3308 w1;
     char* gx;
+    GX32A8 w0;
+    GX32A8 w1;
+    unsigned int v = *p;
+    unsigned int u = p[1];
     *(unsigned int*)&w0 = (i * 2 + 0xe0) << 24;
-    w0.a = *p >> 16;
-    w0.b = p[1] & 0x7ff;
+    w0.m = u & 0x7ff;
+    w0.lo = (v >> 16) & 0xff;
+    w0.pad = (v >> 21) & 0xf;
+    *(unsigned int*)&w1 = (i * 2 + 0xe1) << 24;
+    w1.m = v & 0x7ff;
+    w1.lo = (u >> 16) & 0xff;
+    w1.pad = (u >> 21) & 0xf;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w0;
-    *(unsigned int*)&w1 = (i * 2 + 0xe1) << 24;
-    w1.a = p[1] >> 16;
-    w1.b = *p & 0x7ff;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
     *(volatile unsigned char*)0xCC008000 = 0x61;
@@ -2268,11 +2286,11 @@ void GXSetTevKColor(int i, unsigned int* p)
     GX32A8 w1;
     char* gx;
     *(unsigned int*)&w0 = (i * 2 + 0xe0) << 24;
-    w0.m = v;
+    w0.m = v & 0xff;
     w0.lo = v >> 24;
     w0.pad = 8;
     *(unsigned int*)&w1 = (i * 2 + 0xe1) << 24;
-    w1.m = v >> 16;
+    w1.m = (v >> 16) & 0xff;
     w1.lo = v >> 24;
     w1.pad = 8;
     *(volatile unsigned char*)0xCC008000 = 0x61;
@@ -2318,19 +2336,18 @@ void GXSetTevSwapModeTable(int i, unsigned int a, unsigned int b, unsigned int c
     char *gx = (char *)__GXData;
     unsigned int *tab = (unsigned int *)(gx + 0x200);
     int j = i * 2;
-    int k = j + 1;
     Bf2190 *r0 = (Bf2190 *)&tab[j];
     r0->a = a;
     r0->b = b;
     *(volatile unsigned char *)0xCC008000 = 0x61;
     *(volatile unsigned int *)0xCC008000 = tab[j];
     {
-        Bf2190 *r1 = (Bf2190 *)&tab[k];
+        Bf2190 *r1 = (Bf2190 *)&tab[j + 1];
         r1->a = c;
         r1->b = d;
     }
     *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = tab[k];
+    *(volatile unsigned int *)0xCC008000 = tab[j + 1];
     *(unsigned short *)(gx + 2) = 0;
 }
 
@@ -2360,12 +2377,12 @@ void GXSetZTexture(unsigned int a, int b, unsigned int c) {
     case 0x16: t = 2; break;
     default: t = 2; break;
     }
-    *(volatile unsigned char*)0xCC008000 = 0x61;
-    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
     *(unsigned int*)&w2 = 0;
     w2.f = t;
     w2.g = a;
     w2.op = 0xf5;
+    *(volatile unsigned char*)0xCC008000 = 0x61;
+    *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w1;
     *(volatile unsigned char*)0xCC008000 = 0x61;
     *(volatile unsigned int*)0xCC008000 = *(unsigned int*)&w2;
     *(unsigned short*)((char*)__GXData + 2) = 0;
