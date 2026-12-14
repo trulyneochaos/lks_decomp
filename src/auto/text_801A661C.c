@@ -17,10 +17,12 @@ void fn_8019DAB4(int, int);
 int fn_80072160(void *, float);
 extern float lbl_8055B6D8;
 extern float lbl_8055B6DC;
-extern float lbl_8055B6E0;
+extern const float lbl_8055B6E0;
 extern int lbl_804D846C;
 void fn_801A661C(void *self)
 {
+    int n;
+
     fn_80169180();
     fn_801A0F14();
     if (fn_80341F48() == 0) {
@@ -33,7 +35,8 @@ void fn_801A661C(void *self)
                 fn_80059AB4();
                 fn_801A65A0();
                 fn_802C7ACC(lbl_8055B6DC);
-                fn_8019DAB4(fn_8019BAA0(), 0x13);
+                n = fn_8019BAA0();
+                fn_8019DAB4(n, 0x13);
                 *(int *)((char *)self + 0x84) = fn_80072160(&lbl_804D846C, lbl_8055B6E0);
                 *(int *)((char *)self + 0x10) = 4;
             }
