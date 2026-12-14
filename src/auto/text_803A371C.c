@@ -1245,6 +1245,8 @@ extern int lbl_80557E38;
 extern int lbl_80557E3C;
 extern unsigned char lbl_804F1E20[];
 extern unsigned char lbl_804F1E40[];
+extern unsigned char lbl_804F1DE0[];
+extern unsigned char lbl_804BFCE0[];
 extern char lbl_804BFDFC[];
 int fn_803A4C34(int, void*);
 int fn_803A4E7C(int value, void* out);
