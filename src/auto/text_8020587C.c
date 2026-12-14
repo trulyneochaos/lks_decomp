@@ -40,6 +40,6 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
         OSReport(lbl_80555040);
         v = 0;
     }
-    (p->vtable->fn_54)(p, 2, v != 0);
+    (p->vtable->fn_54)(b, 2, v != 0);
     return 1;
 }
