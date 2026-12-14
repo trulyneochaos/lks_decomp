@@ -108,7 +108,6 @@ extern char lbl_8047BA5C[];
 extern void fn_8045BED0(const char *, int, const char *, ...);
 extern int NANDSeek(void *);
 extern int NANDRead(void *);
-extern void fn_8028A790(void *, void *, unsigned int);
 #pragma pop
 
 // --- auto/text_80282960.c
