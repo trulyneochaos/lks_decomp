@@ -1,10 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
-    char pad[0x8];
     void *field_8;
-    unsigned short field_c;
-    char pad2[2];
     void *field_10;
     unsigned short field_14;
     unsigned char field_15;
@@ -23,7 +20,7 @@ void fn_803809FC(UnkStruct *a, UnkStruct *b, unsigned char c)
 
     for (; i < *(unsigned short *)((char *)a->field_10 + 0xe); i++) {
         UnkStruct *q2 = (UnkStruct *)((char *)b + *(int *)(p + (unsigned short)i * 4));
-        if (q2->field_14 != 0) {
+        if (q2->field_15 != 1) {
             continue;
         }
         if (fn_80382680((char *)b + 0x44) == 0) {
