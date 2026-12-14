@@ -13,6 +13,26 @@ typedef struct {
 } Tbl;
 extern Tbl lbl_80473058;
 
+typedef struct {
+    int* p;
+} Ctx;
+
+static inline int Pick2(Ctx c, int skip) {
+    Tbl t;
+    char buf[0x40];
+    if (c.p[0] == skip) {
+        return c.p[1];
+    }
+    t = lbl_80473058;
+    sprintf(buf, lbl_8049D6D8, t.name[c.p[0]]);
+    if (lbl_805575D8 != 0) {
+        lbl_805575D8(lbl_805575DC, buf);
+    }
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+    return 0;
+}
+
 static inline int Pick801D2E10(int* p, int skip) {
     Tbl t;
     char buf[0x40];
@@ -33,37 +53,15 @@ extern void* fn_800651A8(void);
 extern void fn_80067C48(void*, int, int);
 
 int fn_801D2E10(int* p) {
-    Tbl t2;
-    char buf2[0x40];
-    Tbl t1;
-    char buf1[0x40];
     int a;
     unsigned int b;
+    char* name0;
+    char* name1;
 
-    if (p[0] == 2) {
-        a = p[1];
-    } else {
-        t1 = lbl_80473058;
-        sprintf(buf1, lbl_8049D6D8, t1.name[p[0]]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf1);
-        }
-        OSReport(lbl_8049D6C8, buf1);
-        OSReport(lbl_80555040);
-        a = 0;
-    }
-    if (p[2] == 0) {
-        b = p[3];
-    } else {
-        t2 = lbl_80473058;
-        sprintf(buf2, lbl_8049D6D8, t2.name[p[2]]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf2);
-        }
-        OSReport(lbl_8049D6C8, buf2);
-        OSReport(lbl_80555040);
-        b = 0;
-    }
+    name0 = lbl_80473058.name[p[0]];
+    name1 = lbl_80473058.name[p[2]];
+    a = Pick801D2E10(p, 2);
+    b = Pick801D2E10(p + 2, 0);
     fn_80067C48(fn_800651A8(), a, b != 0);
     return 1;
 }
