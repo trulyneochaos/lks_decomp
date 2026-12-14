@@ -283,6 +283,7 @@ extern char lbl_80479FC0[];
 
 
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+#pragma optimize_for_size on
 void fn_8027B4C4(char *self, int idx, float value)
 {
     int ok = 0;
@@ -299,15 +300,16 @@ void fn_8027B4C4(char *self, int idx, float value)
     }
     if (value > (*(float *)&lbl_8055CEE0)) {
         goto out;
-    }
-    if (value < (*(float *)&lbl_8055CEE4)) {
-        goto out;
+    } else {
+        if (value < (*(float *)&lbl_8055CEE4)) {
+            goto out;
+        }
     }
     *(float *)(self + idx * 4 + 0xd0) = value;
 out:
     return;
 }
-#pragma pop
+#pragma optimize_for_size reset
 
 // --- auto/text_8027B5A8.c
 #pragma push
@@ -358,7 +360,7 @@ void fn_8027B674(Obj8027B674 *p, int v) {
 
 void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(int *self, int v)
 {
-    int *r = ((int *(*)(int *))(*(void **)((char *)*(void **)self + 0x24)))(self);
+    int *r = (*((int *(**)(int *))(*(char **)self + 0x24)))(self);
     r[0xb] = v;
 }
 
@@ -371,5 +373,12 @@ void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(int *self, i
 
 // --- auto/text_8027B6EC.c
 #pragma push
-
+typedef struct VT8027B6EC {
+    void *s[3];
+    int (*f1)(void *, void *, void *);
+    int (*f2)(void *, void *, void *, void *, void *);
+    void *s2[1];
+    int (*f3)(void *, void *, void *);
+} VT8027B6EC;
+typedef struct Obj8027B6EC { VT8027B6EC *vt; } Obj8027B6EC;
 #pragma pop
