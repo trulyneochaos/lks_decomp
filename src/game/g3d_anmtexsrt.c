@@ -86,7 +86,7 @@ void *fn_803060EC(void)
 #pragma cplusplus on
 extern "C" void *fn_803060F8(AnmTexSrt_G3dObj *p)
 {
-    return (void *)((char *)p->GetTypeObj().GetTypeName() + 4);
+    return (void *)((char *)p->GetTypeObj().GetTypeName());
 }
 #pragma cplusplus reset
 
