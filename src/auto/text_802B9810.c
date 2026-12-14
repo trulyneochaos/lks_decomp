@@ -12,6 +12,11 @@ typedef struct {
     int f10;
     int f14;
     unsigned char col[4];
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
 } Unk802B9810;
 
 extern const float lbl_8055D8C0;
