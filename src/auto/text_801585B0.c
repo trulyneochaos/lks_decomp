@@ -7,7 +7,7 @@ extern "C" void fn_80158208(void *);
 extern "C" void fn_8007347C(void *, void *);
 extern "C" void fn_803C7660(int, int, int);
 extern int lbl_80557828;
-extern "C" int fn_801585B0(void *arg)
+extern "C" int fn_801585B0(void *arg, int dummy)
 {
     void *p = (void *)lbl_80557828;
     if (p == 0) {
@@ -18,6 +18,7 @@ extern "C" int fn_801585B0(void *arg)
             } catch (...) {
                 fn_8007347C(p, arg);
                 fn_803C7660(0, 0, 0);
+                return 0;
             }
         }
         lbl_80557828 = (int)p;
