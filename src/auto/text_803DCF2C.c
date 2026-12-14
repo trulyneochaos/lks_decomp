@@ -915,14 +915,12 @@ int gdev_cc_peek(void)
   unsigned char buf[0x500];
   int len;
 
-  len = DBQueryData();
-  if (len <= 0)
-    return 0;
-  if (DBRead(buf, len) == 0)
+  if ((len = DBQueryData()) > 0 && DBRead(buf, len) == 0) {
     CircleBufferWriteBytes(gRecvCB, buf, len);
-  else
+  } else if (len > 0) {
     return -10009;
-  return len;
+  }
+  return 0;
 }
 
 extern void DBOpen(void*);
@@ -992,6 +990,15 @@ int gdev_cc_read(void* buf, int len) {
 int gdev_cc_close(void)
 {
     return 0x0;
+}
+
+int gdev_cc_open(void)
+{
+    if (gIsInitialized) {
+        return -10005;
+    }
+    gIsInitialized = 1;
+    return 0;
 }
 
 int gdev_cc_shutdown(void)
