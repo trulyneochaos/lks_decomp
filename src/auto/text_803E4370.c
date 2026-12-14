@@ -1431,6 +1431,47 @@ void nandReportErrorCode(int error)
 {
 }
 
+extern int NANDLoggingAddMessageAsync(void*, const char*, ...);
+extern char nandStrings[];
+extern void nandReportErrorCode(int);
+#pragma dont_inline on
+int nandConvertErrorCode(int error)
+{
+    char* strings = nandStrings;
+    int table[] = {
+        0, 0, -102, -1, -103, -4, -114, -5, -105, -6,
+        -116, -15, -101, -8, -108, -9, -109, -10, -107, -11,
+        -110, -16, -106, -12, -115, -13, -104, -64, -111, -14,
+        -117, -64, -118, -3, -119, -128, -1, -1, -2, -6,
+        -3, -64, -4, -8, -5, -64, -6, -12, -7, -64,
+        -8, -3, -9, -64, -10, -64, -11, -64, -12, -5,
+        -13, -64, -14, -64, -15, -64, -16, -64, -17, -64,
+        -18, -64, -19, -64, -20, -64, -21, -64, -22, -2,
+        -23, -64,
+    };
+    int i = 0;
+    if (error >= 0)
+        return error;
+    for (; i < 82; i += 2) {
+        if (error == table[i]) {
+            if (error == -114 || error == -116 || error == -117 || error == -9 || error == -12) {
+                char msg[128] __attribute__((aligned(64)));
+                sprintf(msg, strings + 0xC8, error);
+                NANDLoggingAddMessageAsync(0, msg);
+            }
+            nandReportErrorCode(error);
+            return table[i + 1];
+        }
+    }
+    OSReport(strings + 0xDC, error);
+    {
+        char msg[128] __attribute__((aligned(64)));
+        sprintf(msg, strings + 0x110, error);
+        NANDLoggingAddMessageAsync(0, msg);
+    }
+    nandReportErrorCode(error);
+    return -64;
+}
 extern int nandIsRelativePath(const char *);
 void nandGenerateAbsPath(char *absPath, const char *path)
 {
@@ -1449,6 +1490,53 @@ void nandGenerateAbsPath(char *absPath, const char *path)
             }
         }
     }
+}
+
+extern char lbl_804C89E0[];
+extern const char *__NANDVersion;
+extern int ISFS_OpenLib(void);
+extern int ESP_InitLib(void);
+extern int ESP_GetTitleId(unsigned long long *);
+extern int ESP_GetDataDir(unsigned long long, char *);
+extern int ESP_CloseLib(void);
+int NANDInit(void)
+{
+    unsigned long long title;
+    int rc;
+    int level = OSDisableInterrupts();
+    if (s_libState_80558338 == 1) {
+        OSRestoreInterrupts(level);
+        return -3;
+    }
+    if (s_libState_80558338 == 2) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    s_libState_80558338 = 1;
+    OSRestoreInterrupts(level);
+    rc = ISFS_OpenLib();
+    if (rc == 0) {
+        rc = ESP_InitLib();
+        if (rc == 0)
+            rc = ESP_GetTitleId(&title);
+        if (rc == 0)
+            rc = ESP_GetDataDir(title, s_homeDir_8050FEC0);
+        if (rc == 0)
+            strcpy(lbl_804C89E0 + 0x60, s_homeDir_8050FEC0);
+        ESP_CloseLib();
+        if (rc != 0)
+            OSReport(lbl_804C89E0 + 0x130);
+        OSRegisterShutdownFunction(lbl_804C89E0 + 0xa0);
+        level = OSDisableInterrupts();
+        s_libState_80558338 = 2;
+        OSRestoreInterrupts(level);
+        OSRegisterVersion(__NANDVersion);
+        return 0;
+    }
+    level = OSDisableInterrupts();
+    s_libState_80558338 = 0;
+    OSRestoreInterrupts(level);
+    return nandConvertErrorCode(rc);
 }
 
 extern long long OSGetTime(void);
