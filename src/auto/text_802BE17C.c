@@ -19,7 +19,7 @@ typedef struct Template
     int unk_0;
     int count;
     char *entries;
-    int unk_c;
+    char pad[0x40];
 } Template;
 
 extern int fn_8008B0CC(void *, char *, void **, int *);
