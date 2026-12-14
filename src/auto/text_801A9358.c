@@ -1,9 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef unsigned int u32;
-typedef int s32;
-s32 fn_801A9358(u32 type) {
+int fn_801A9358(unsigned int type) {
     if (type == 0x18) return 0;
     if (type == 0x21) return 1;
     if (type == 0x2A) return 2;
