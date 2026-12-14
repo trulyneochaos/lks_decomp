@@ -11,7 +11,8 @@ char* strcpy(char* dest, const char* src);
 
 typedef struct Entry {
     u32 state;
-    char pad0[0x100];
+    u32 unk4;
+    char pad0[0xfc];
     u32 count;
     char name[0x40];
     char pad1[0x4];
@@ -20,3 +21,38 @@ typedef struct Entry {
     u32 unk1b0;
     u32 unk1b4;
 } Entry;
+
+void* fn_80239AB8(u8* self, u32 a, const s32* src, u32 b, char* name, u32 c, u32 d, u32 e, u32 f) {
+    Entry* entry;
+    u32 idx;
+    u32 i;
+
+    self[0x4c44] = 1;
+    OSLockMutex(self + 0x4ad4);
+    idx = *(u32*)(self + 0x4ad0);
+    self[0x4c44] = 0;
+    entry = 0;
+    if (*(u32*)(self + idx * 0x1b8 + 0x13d0) == 0) {
+        entry = (Entry*)(self + idx * 0x1b8 + 0x13d0);
+        *(u32*)(self + 0x4ad0) = (idx + 1) & 0x1f;
+        OSUnlockMutex(self + 0x4ad4);
+        *(u32*)entry = 1;
+        entry->unk14c = a;
+        entry->count = b;
+        for (i = 0; i < entry->count; i++) {
+            ((u32*)entry)[i + 2] = src[i];
+        }
+        strcpy(entry->name, name);
+        *(u32*)((u8*)entry + 0x184) = c;
+        entry->unk1b0 = e;
+        entry->unk1b4 = f;
+        OSLockMutex(self + 0x4aec);
+        if (entry->unk1b0 != 0) {
+            entry->unk1b0 = 0;
+            *(u32*)(self + 0x3cc) += 1;
+        }
+        OSUnlockMutex(self + 0x4aec);
+        OSSendMessage(self + 0x32c, entry, 1);
+    }
+    return entry;
+}
