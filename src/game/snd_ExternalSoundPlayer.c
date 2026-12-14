@@ -9,4 +9,6 @@
 // --- auto/text_8027E934.c
 #pragma push
 
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+
 #pragma pop
