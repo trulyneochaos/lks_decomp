@@ -24,6 +24,8 @@ typedef struct
     float height;
 } Size;
 
+void fn_80383230(Vec2 *out, Vec2 *a, unsigned char b, Vec2 (*c)[4], Color *d, unsigned char e);
+
 typedef struct
 {
     u8 mCap;
