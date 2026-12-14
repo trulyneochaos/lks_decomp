@@ -8,4 +8,5 @@ extern void *lbl_805575DC;
 extern void **lbl_80557778;
 void sprintf(char *, const char *, ...);
 void OSReport(char *, ...);
+extern unsigned int lbl_804786E8[];
 void fn_80263FC8(int, int);
