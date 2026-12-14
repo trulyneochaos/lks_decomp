@@ -41,6 +41,7 @@ typedef struct {
 
 extern unsigned char __filter;
 extern int Vdac_Flag_Region;
+extern int Vdac_Flag_Region_80558028;
 extern unsigned int __level;
 void __VISendI2CData(int, void*, int);
 void WaitMicroTime(int);
