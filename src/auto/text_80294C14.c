@@ -1,2 +1,70 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+void fn_80279730(void *p);
+void fn_80294C14(char *self)
+{
+    fn_80279730(self);
+    *(char *)(self + 0x11e) = 0;
+    *(char *)(self + 0x11f) = 0;
+    *(char *)(self + 0x12a) = 0;
+    *(char *)(self + 0x123) = 0;
+    *(char *)(self + 0x124) = 0;
+    *(char *)(self + 0x125) = 0;
+    *(char *)(self + 0x126) = 0;
+    *(char *)(self + 0x129) = 0;
+    *(char *)(self + 0x127) = 0;
+    *(char *)(self + 0x128) = 0;
+    *(char *)(self + 0x12b) = 0;
+    *(int *)(self + 0x12c) = 0;
+    *(int *)(self + 0x830) = 1;
+    *(int *)(self + 0x164) = 0;
+    *(char *)(self + 0xb74) = 0;
+    *(float *)(self + 0xba4) = 1.0f;
+    *(float *)(self + 0xba8) = 0.0f;
+    *(int *)(self + 0xb78) = 0;
+    *(char *)(self + 0xbac) = 0;
+    *(float *)(self + 0xbdc) = 1.0f;
+    *(float *)(self + 0xbe0) = 0.0f;
+    *(int *)(self + 0xbb0) = 0;
+    *(char *)(self + 0xbe4) = 0;
+    *(float *)(self + 0xc14) = 1.0f;
+    *(float *)(self + 0xc18) = 0.0f;
+    *(int *)(self + 0xbe8) = 0;
+    *(char *)(self + 0xc1c) = 0;
+    *(float *)(self + 0xc4c) = 1.0f;
+    *(float *)(self + 0xc50) = 0.0f;
+    *(int *)(self + 0xc20) = 0;
+    *(char *)(self + 0xc54) = 0;
+    *(float *)(self + 0xc84) = 1.0f;
+    *(float *)(self + 0xc88) = 0.0f;
+    *(int *)(self + 0xc58) = 0;
+    *(char *)(self + 0xc8c) = 0;
+    *(float *)(self + 0xcbc) = 1.0f;
+    *(float *)(self + 0xcc0) = 0.0f;
+    *(int *)(self + 0xc90) = 0;
+    *(char *)(self + 0xcc4) = 0;
+    *(float *)(self + 0xcf4) = 1.0f;
+    *(float *)(self + 0xcf8) = 0.0f;
+    *(int *)(self + 0xcc8) = 0;
+    *(char *)(self + 0xcfc) = 0;
+    *(float *)(self + 0xd2c) = 1.0f;
+    *(float *)(self + 0xd30) = 0.0f;
+    *(int *)(self + 0xd00) = 0;
+    *(int *)(self + 0x834) = 0;
+    *(int *)(self + 0x868) = 0;
+    *(int *)(self + 0x89c) = 0;
+    *(int *)(self + 0x8d0) = 0;
+    *(int *)(self + 0x904) = 0;
+    *(int *)(self + 0x938) = 0;
+    *(int *)(self + 0x96c) = 0;
+    *(int *)(self + 0x9a0) = 0;
+    *(int *)(self + 0x9d4) = 0;
+    *(int *)(self + 0xa08) = 0;
+    *(int *)(self + 0xa3c) = 0;
+    *(int *)(self + 0xa70) = 0;
+    *(int *)(self + 0xaa4) = 0;
+    *(int *)(self + 0xad8) = 0;
+    *(int *)(self + 0xb0c) = 0;
+    *(int *)(self + 0xb40) = 0;
+}
