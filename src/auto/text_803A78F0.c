@@ -465,7 +465,7 @@ typedef struct {
 extern DVDCommandQueue WaitingQueue_804F6BB0[4];
 int __DVDPushWaitingQueue(int, void*);
 void __DVDDequeueWaitingQueue(DVDCommandBlock*);
-extern void ResetAlarm_804F6B20(void);
+extern int ResetAlarm_804F6B20();
 extern unsigned char ShutdownFunctionInfo_804B26F8[];
 void DecrementerExceptionHandler(unsigned char, void*);
 void OSRegisterShutdownFunction(void*);
@@ -2135,6 +2135,26 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void)
     return 0;
 }
 
+void __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock)
+{
+    int enabled;
+    DVDCommandBlock* prev;
+    DVDCommandBlock* next;
+
+    enabled = OSDisableInterrupts();
+    prev = cmdBlock->prev;
+    next = cmdBlock->next;
+    if (prev == 0) {
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+    if (next != 0) {
+        prev->next = next;
+        next->prev = prev;
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 void cbForNandClose(void)
 {
     if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
@@ -2279,10 +2299,12 @@ void cbForNandCreate(int result)
 
 void cbForNandCreateDir(int result)
 {
-    if (result == -6) {
-        if (NANDPrivateCreateAsync(lbl_804C0570, NandInfo, 0x3f, cbForNandCreate, NandCb) != 0) {
-            if (Callback != 0) {
-                Callback(2, 0);
+    if (result != 0) {
+        if (result == -6) {
+            if (NANDPrivateCreateAsync(lbl_804C0570, NandInfo, 0x3f, cbForNandCreate, NandCb_804F6C6C) != 0) {
+                if (Callback != 0) {
+                    Callback(2, 0);
+                }
             }
         }
     }
