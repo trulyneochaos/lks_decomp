@@ -256,8 +256,8 @@ void fn_8027B34C(char *self, float f, int v)
     float cur;
     float speed;
     float scale;
-    int start, end;
     float x;
+    int start, end;
 
     if (!(f >= lbl_8055CEE4)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x318, lbl_80479FC0 + 0x26d);
@@ -271,13 +271,14 @@ void fn_8027B34C(char *self, float f, int v)
     }
     start = *(int *)(self + 0x9c);
     end = *(int *)(self + 0xa0);
-    if (end >= start) {
-    } else {
-        cur = *(float *)(self + 0x98);
-        speed = *(float *)(self + 0x94);
-        scale = cur - speed;
-        *(float *)(self + 0x94) = speed + scale * (float)(end - start) / (float)(end - start);
+    if (start <= end) {
+        goto out;
     }
+    cur = *(float *)(self + 0x98);
+    speed = *(float *)(self + 0x94);
+    scale = cur - speed;
+    *(float *)(self + 0x94) = speed + scale * (float)(start - end) / (float)(start - end);
+out:
     *(float *)(self + 0x98) = x;
     *(int *)(self + 0x9c) = v;
     *(int *)(self + 0xa0) = 0;
@@ -407,12 +408,4 @@ void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(int *self, i
 
 // --- auto/text_8027B6EC.c
 #pragma push
-typedef struct VT8027B6EC {
-    void *s[3];
-    int (*f1)(void *, void *, void *);
-    int (*f2)(void *, void *, void *, void *, void *);
-    void *s2[1];
-    int (*f3)(void *, void *, void *);
-} VT8027B6EC;
-typedef struct Obj8027B6EC { VT8027B6EC *vt; } Obj8027B6EC;
 #pragma pop
