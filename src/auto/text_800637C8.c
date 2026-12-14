@@ -3,7 +3,7 @@
 
 static inline void put(char *p, int v)
 {
-    *(int *)p = v;
+    *(int *)(unsigned)p = v;
 }
 
 typedef struct {
@@ -32,7 +32,7 @@ void fn_800637C8(char *self)
     int a, b, e, f;
 
     a = fn_800731B4(self + 0x80);
-    *(int *)(self + 0x80) = a;
+    put(self + 0x80, a);
     b = ((Base *)(self + 0x20))->p20->fn(self + 0x20, a);
     *(int *)(self + 0x7c) = b;
     a = fn_800731B4(self + 0xa4);
