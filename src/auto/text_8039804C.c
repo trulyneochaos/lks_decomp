@@ -2075,7 +2075,7 @@ extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 void __OSPlayTimeRebootCallback(void);
 
-extern int ESP_GetTicketViews(unsigned int, unsigned int, int, unsigned int *);
+extern int ESP_GetTicketViews(unsigned long long, int, unsigned int *);
 extern int NANDSecretGetUsage(char *, unsigned int *, unsigned int *);
 extern char lbl_804BFEC0[];
 int __OSCheckTmdSysVersion(int param_1);
