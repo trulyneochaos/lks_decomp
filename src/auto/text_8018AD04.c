@@ -25,6 +25,9 @@ extern float lbl_8055B1C8;
 extern float lbl_8055B1CC;
 extern float lbl_8055B1D0;
 
+A::A(V *p) { }
+B::B(V *p) { unk8 = lbl_8055B1C8; unkc = lbl_8055B1CC; }
+
 extern "C" V *fn_8018AD04(V *parent, int type)
 {
     V *obj = 0;
