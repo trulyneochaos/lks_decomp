@@ -1,7 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void OSReport(const char *, ...);
+typedef char *(*VirtualFn)(void *);
+
 extern int fn_801663AC(char *, unsigned int);
 extern const char lbl_80468528[];
 extern const char lbl_804A24E1[];
