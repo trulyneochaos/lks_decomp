@@ -6,7 +6,6 @@ extern char lbl_8049717D[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 struct In8007 { int pad[3]; int v; };
 struct Out8007 { struct In8007 *in; };
-struct Probe8007 { int in; };
 #pragma optimize_for_size on
 int fn_8007E194(char **p)
 {
