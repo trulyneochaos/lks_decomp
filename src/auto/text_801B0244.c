@@ -4,7 +4,7 @@ extern char lbl_804D846C[];
 #define lbl_8055B850 0.5f
 #define lbl_8055B860 0.0f
 extern float fn_8016F998(void);
-extern unsigned fn_80072160();
+extern unsigned fn_80072160(void *, float);
 extern int __cvt_fp2unsigned(float);
 extern void *fn_8015865C(void);
 extern void fn_80247354(void *, int, int);
