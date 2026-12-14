@@ -1165,26 +1165,31 @@ int SCCheckStatus(void);
 int SCGetCounterBias(long long *bias);
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
 {
-    unsigned int c;
-    unsigned int d;
+    unsigned int val;
+    unsigned short c;
+    unsigned short d;
     c = *src;
     if (c == 0) {
         return 0;
     }
     src++;
-    if (c < 0xd800 || c > 0xdfff) {
-        *dst = c;
-        return src;
-    }
-    if (c <= 0xdbff) {
+    if (c < 0xd800) {
+        val = c;
+    } else if (c > 0xdfff) {
+        val = c;
+    } else if (c <= 0xdbff) {
         d = *src;
         src++;
         if (d >= 0xdc00 && d <= 0xdfff) {
-            *dst = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
-            return src;
+            val = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
+        } else {
+            return 0;
         }
+    } else {
+        return 0;
     }
-    return 0;
+    *dst = val;
+    return src;
 }
 
 unsigned char OSUTF32toANSI(unsigned int c)
@@ -1231,7 +1236,7 @@ void __OSInitIPCBuffer(void)
 }
 
 typedef void (*ResetCb)(void);
-extern ResetCb ResetCallback_80557E04;
+extern volatile ResetCb ResetCallback_80557E04;
 extern int StmEhRegistered_80557DF8;
 extern int StmEhDesc_80557DF4;
 extern unsigned char StmEhInBuf_804F1B00[];
@@ -1282,16 +1287,18 @@ ResetCb fn_803A397C(ResetCb callback) {
     ResetCb prev;
     int enabled;
     int enabled2;
+    int ret;
     enabled = OSDisableInterrupts();
-    prev = ResetCallback_80557E04;
     if (callback) {
         ResetCallback_80557E04 = callback;
     } else {
         ResetCallback_80557E04 = __OSDefaultResetCallback;
     }
+    prev = ResetCallback_80557E04;
     if (StmEhRegistered_80557DF8 == 0) {
         enabled2 = OSDisableInterrupts();
-        if (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void*)__OSStateEventHandler, 0) == 0) {
+        ret = IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void*)__OSStateEventHandler, 0);
+        if (ret == 0) {
             StmEhRegistered_80557DF8 = 1;
         } else {
             StmEhRegistered_80557DF8 = 0;
@@ -1442,6 +1449,56 @@ int __OSWriteStateFlags(void *flags)
     return 0;
 }
 
+void __OSInitNet(void)
+{
+    unsigned char rev[0x10];
+    char *report = (char *)lbl_804BFCE0;
+    int err;
+
+    __OSGetIOSRev((OSIOSRev *)rev);
+    if (rev[9] <= 4 || rev[9] == 9) {
+        if ((err = NWC24iPrepareShutdown()) != 0) {
+            OSReport(report, err);
+        }
+        if ((err = NWC24SuspendScheduler()) < 0) {
+            OSReport(report + 0x34, err);
+        }
+        if (__OSInIPL == 0 && (err = NWC24iSynchronizeRtcCounter(0)) != 0) {
+            OSReport(report + 0x68, err);
+        }
+    }
+}
+
+int fn_803A4CA0(int param_1, int param_2);
+int NWC24iPrepareShutdown(void)
+{
+    int *info = (int *)lbl_804F1DE0;
+    int r = 0;
+    int fd;
+
+    info[0] = (int)fn_803A4CA0;
+    info[1] = 0x6e;
+    OSRegisterShutdownFunction(info);
+    if (lbl_805570D8 < 0) {
+        if (lbl_805570D8 == -1) {
+            r = -3;
+        } else {
+            fd = IOS_Open(lbl_804BFDA0, 1);
+            lbl_805570D8 = fd;
+            if (fd < 0) {
+                if (fd == -6)
+                    r = -0x1d;
+                else
+                    r = -0x2a;
+            }
+        }
+    }
+    lbl_80557E30 = 5;
+    if (r == 0)
+        r = 1;
+    return r;
+}
+
 extern char lbl_804BFBDC[];
 extern int IOS_Ioctl(int, int, void *, int, void *, int);
 int NWC24iSynchronizeRtcCounter(int flag)
@@ -1509,27 +1566,27 @@ int fn_803A4C34(int param_1, void* param_2)
 
 int fn_803A4CA0(int param_1, int param_2)
 {
-    if (param_1 != 0) {
+    int r;
+
+    if (param_1 != 0)
         return 1;
+    r = 0;
+    if (lbl_80557E38 == 0) {
+        if (lbl_80557E34 != 0)
+            return 0;
+        if (lbl_80557E3C < 0)
+            return 1;
+        if (lbl_80557E30 > 0) {
+            lbl_80557E38 = 0;
+            lbl_80557E30 = lbl_80557E30 - 1;
+        } else {
+            OSReport(lbl_804BFDFC);
+            return 1;
+        }
+        if (fn_803A4C34(param_2, &lbl_80557E3C) >= 0)
+            lbl_80557E38 = 1;
     }
-    if (lbl_80557E38 != 0)
-        return 0;
-    if (lbl_80557E34 != 0)
-        return 0;
-    if (lbl_80557E3C < 0)
-        return 1;
-    if (lbl_80557E30 > 0) {
-        lbl_80557E38 = 0;
-        lbl_80557E30 = lbl_80557E30 - 1;
-    } else {
-        OSReport(lbl_804BFDFC);
-        return 1;
-    }
-    if (fn_803A4C34(param_2, &lbl_80557E3C) < 0) {
-        return 0;
-    }
-    lbl_80557E38 = 1;
-    return 0;
+    return r;
 }
 
 #pragma optimize_for_size reset
