@@ -3375,14 +3375,14 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg)
 {
     extern char lbl_805541D0[];
-    void *target = lbl_805541D0;
+    void *obj;
     unsigned int i;
+    void *target = lbl_805541D0;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
-        void *obj;
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
         void *type;
         int found;
@@ -3427,8 +3427,8 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
-    if (!fn_804326FC(p)) return 0;
-    if (!fn_80432708(p)) return 1;
+    if (fn_804326FC(p) == 0) return 0;
+    if (fn_80432708(p) == 0) return 1;
     fn_80432708(p);
     return fn_804325FC(p);
 }
@@ -3742,11 +3742,11 @@ extern void *__ct__Q210homebutton9RemoteSpkFPv(unsigned char *, unsigned int *);
 extern void *__dt__Q210homebutton9RemoteSpkFv(unsigned char *, int);
 extern unsigned int OS_BUS_CLOCK;
 extern char __vt__Q210homebutton9RemoteSpk[];
-extern char *spInstance__Q210homebutton9RemoteSpk;
+extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern void OSCreateAlarm(void *);
 extern void OSCancelAlarm(void *);
 extern void __dl__FPv(void *);
-extern char *spInstance__Q210homebutton9RemoteSpk;
+extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
 void fn_80433724(unsigned char *p, int arg)
 {
@@ -3779,7 +3779,7 @@ void fn_804337F8(unsigned char *p)
 extern void OSGetAlarmUserData(void);
 extern void fn_8043387C(int, int);
 extern void fn_8043398C(int, int);
-extern char *spInstance__Q210homebutton9RemoteSpk;
+extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern void WPADControlSpeaker(void *, int, void (*)(void));
 void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void)
 {
@@ -3791,7 +3791,7 @@ void fn_8043387C(int chan, int result)
 {
     extern void OSSetAlarmUserData(void *, int);
     extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
-    char *self = spInstance__Q210homebutton9RemoteSpk;
+    char *self = spInstance__Q210homebutton9RemoteSpk[0];
     char *alarm;
     if (!self)
         return;
@@ -3820,6 +3820,34 @@ void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(voi
 {
     void *context = ((void *(*)(void))OSGetAlarmUserData)();
     WPADControlSpeaker(context, 4, (void (*)(void))fn_8043398C);
+}
+
+void fn_8043398C(int chan, int result)
+{
+    extern void OSSetAlarmUserData(void *, int);
+    extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
+    char *self = spInstance__Q210homebutton9RemoteSpk[0];
+    char *alarm;
+    if (!self)
+        return;
+    switch (result) {
+    case 0:
+        self[chan * 0x68 + 0x62] = 1;
+        break;
+    case -3:
+        self[chan * 0x68 + 0x62] = 0;
+        break;
+    case -1:
+        self[chan * 0x68 + 0x62] = 0;
+        break;
+    case -2:
+        alarm = self + chan * 0x68;
+        OSSetAlarmUserData(alarm, chan);
+        OSCancelAlarm(alarm);
+        OSSetAlarm(alarm, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 50,
+                   (void (*)(void *, void *))DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext);
+        break;
+    }
 }
 
 void fn_80433A70(unsigned char *self, int index)
@@ -3881,7 +3909,7 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
 }
 
 extern char *lbl_80554198;
-extern char *spInstance__Q210homebutton9RemoteSpk;
+extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
 extern int ARCInitHandle(unsigned int *, unsigned int *);
@@ -4171,6 +4199,9 @@ void fn_8043CAD4(unsigned char* p)
 }
 
 extern float lbl_80495D78[], lbl_80495D7C[];
+#pragma push
+#pragma fp_contract on
+#pragma frame_pointer off
 unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame)
 {
     int lo, hi;
@@ -4178,10 +4209,10 @@ unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame)
     int close;
     if (count == 1 || frame <= keys[0].frame)
         return keys[0].value;
-    if (frame >= keys[count - 1].frame)
-        return keys[count - 1].value;
-    lo = 0;
+    if (frame >= (keys + count)[-1].frame)
+        return (keys + count)[-1].value;
     hi = count - 1;
+    lo = 0;
     while (lo != hi - 1 && lo != hi) {
         int mid = (lo + hi) / 2;
         int less = frame < keys[mid].frame;
@@ -4196,7 +4227,7 @@ unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame)
         return keys[hi].value;
     return keys[lo].value;
 }
-
+#pragma pop
 unsigned short fn_8043CDD8(const char *self)
 {
     const char *data = *(const char *const *)(self + 0xc);
@@ -4251,7 +4282,7 @@ void fn_8043CFF0(unsigned char **self, void *manager, int arg)
         if (item[0x15] == 0) {
             obj = (*(void *(***)(void *, void *, int))manager)[15](manager, item, arg);
             if (obj) {
-                unsigned char *entry = self[6] + i * 16;
+                register unsigned char *entry = self[6] + i * 16;
                 *(void **)(entry + 8) = self;
                 *(unsigned short *)(entry + 12) = i;
                 fn_80443A7C(obj, self[6] + i * 16);
@@ -4259,7 +4290,7 @@ void fn_8043CFF0(unsigned char **self, void *manager, int arg)
         } else {
             obj = (*(void *(***)(void *, void *, int))manager)[16](manager, item, arg);
             if (obj) {
-                unsigned char *entry = self[6] + i * 16;
+                register unsigned char *entry = self[6] + i * 16;
                 *(void **)(entry + 8) = self;
                 *(unsigned short *)(entry + 12) = i;
                 fn_80442CF4(obj, self[6] + i * 16);
