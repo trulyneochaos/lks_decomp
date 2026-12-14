@@ -29,7 +29,6 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
 {
     char header[0x20];
     char name[0x20];
-    char *p;
     int unused;
     char pack[0x14];
     int info[2];
@@ -37,9 +36,8 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
     void *obj;
     int i;
 
-    p = name;
     for (i = 0; i < 0x20; i++) {
-        p[i] = 0;
+        name[i] = 0;
     }
     obj = fn_80207C74();
     fn_8020CF34();
