@@ -102,6 +102,7 @@ extern int WPADiHIDParser();
 extern const char lbl_804D0A30[];
 extern const char lbl_804D1074[];
 extern const char lbl_804D0A58[];
+extern const char lbl_804D0A7C[];
 extern unsigned int __THPLCWork512[];
 extern unsigned int __THPLCWork672[];
 extern const char* __THPVersion;
