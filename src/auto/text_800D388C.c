@@ -3,9 +3,9 @@
 
 extern void* fn_80090740(void*);
 extern char lbl_8049A180[];
-void* fn_800D388C(void** p)
+void *fn_800D388C(void *p)
 {
     fn_80090740(p);
-    *p = lbl_8049A180;
+    *(void **)p = lbl_8049A180;
     return p;
 }
