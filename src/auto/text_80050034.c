@@ -1,9 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
-	char pad[0x3a0];
+	char pad[0x390];
 	int pos[3];
-	char pad2[8];
+	short flag;
+	char pad2[0x12];
 	void *one;
 	void *two;
 } VecThing;
@@ -33,9 +34,19 @@ void fn_80050034(VecThing *p, float *src) {
 		fn_8004BDB4(p->pos, src);
 	}
 	if (p->one != 0) {
-		((void (*)(void *, void *))*(void **)((char *)*(void **)&p->one + 0x1c))(p->one, p->pos);
+		int pos[3];
+
+		pos[0] = p->pos[0];
+		pos[1] = p->pos[1];
+		pos[2] = p->pos[2];
+		((void (*)(void *, void *))*(void **)((char *)*(void **)&p->one + 0x1c))(p->one, pos);
 	}
 	if (p->two != 0) {
-		((void (*)(void *, void *))*(void **)((char *)*(void **)&p->two + 0x1c))(p->two, p->pos);
+		int pos[3];
+
+		pos[0] = p->pos[0];
+		pos[1] = p->pos[1];
+		pos[2] = p->pos[2];
+		((void (*)(void *, void *))*(void **)((char *)*(void **)&p->two + 0x1c))(p->two, pos);
 	}
 }
