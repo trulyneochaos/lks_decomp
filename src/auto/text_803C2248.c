@@ -206,7 +206,6 @@ typedef struct {
 typedef struct { unsigned int image1; unsigned int image2; unsigned int pad[1]; unsigned int is32bMipmap; unsigned int isCached; } GXTexRegionS;
 typedef struct { unsigned int tlut; unsigned int loadTlut0; unsigned short numEntries; } GXTlutObjS;
 typedef struct { unsigned int loadTlut1; GXTlutObjS tlutObj; } GXTlutRegionS;
-void GXLoadTexObjPreLoaded(int, int, int);
 typedef struct { unsigned int hi : 22; unsigned int lo : 10; } TB10;
 typedef struct { unsigned int hi : 23; unsigned int bit : 1; unsigned int lo : 8; } GX224Bits;
 typedef struct { unsigned int op : 8; unsigned int pad : 22; unsigned int a : 1; unsigned int b : 1; } GXCmd2;
