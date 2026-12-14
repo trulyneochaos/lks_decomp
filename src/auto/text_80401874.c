@@ -2433,7 +2433,7 @@ int L2CA_SetIdleTimeout(int arg, int value, int flag)
     void *p;
     unsigned char *entry;
 
-    if (flag == 0) {
+    if (!flag) {
         *(unsigned short *)(l2cb + 0x7ba) = value;
     } else {
         p = l2cu_find_ccb_by_cid(0, (void *)arg);
@@ -2491,21 +2491,21 @@ void l2c_csm_execute(void *entry, int event, void *data)
 void l2c_link_sec_comp(void *address, int unused, unsigned int enabled)
 {
     unsigned char args[7];
-    char *entry;
-    char *next;
-    int event;
+    unsigned char *entry;
+    unsigned char *next;
+    unsigned char event;
     args[6] = enabled;
     memcpy(args, address, 6);
-    entry = l2cu_find_lcb_by_bd_addr(address);
+    entry = (unsigned char *)l2cu_find_lcb_by_bd_addr(address);
     if (!entry) {
         if (l2cb[0] >= 2)
             LogMsg_0(0x80001, lbl_804CCCC4);
         return;
     }
-    event = -(int)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
-    for (entry = *(char **)(entry + 8); entry; entry = next) {
-        next = *(char **)(entry + 8);
-        l2c_csm_execute(entry, (unsigned char)((signed char)event + 8), args);
+    event = -(unsigned char)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
+    for (entry = *(unsigned char **)(entry + 8); entry; entry = next) {
+        next = *(unsigned char **)(entry + 8);
+        l2c_csm_execute(entry, (unsigned char)(event + 8), args);
     }
 }
 int l2c_link_hci_disc_comp(unsigned short id, int reason)
@@ -2543,6 +2543,31 @@ int l2c_link_hci_qos_violation(unsigned short id)
             l2c_csm_execute(node, 6, 0);
     }
     return 1;
+}
+
+extern void l2c_link_check_send_pkts(void *, int, void *);
+void l2c_link_process_num_completed_pkts(unsigned char *p)
+{
+    unsigned char count = *p++;
+    unsigned char i;
+    for (i = 0; i < count; i++) {
+        unsigned short handle = p[0] + (p[1] << 8);
+        unsigned short completed = p[2] + (p[3] << 8);
+        unsigned short *link;
+        p += 4;
+        link = (unsigned short *)l2cu_find_lcb_by_handle(handle);
+        if (link) {
+            link[27] += completed;
+            if (link[27] > link[26])
+                link[27] = link[26];
+            if (link[28] > completed)
+                link[28] -= completed;
+            else
+                link[28] = 0;
+            *(unsigned short *)(l2cb + 4) += completed;
+            l2c_link_check_send_pkts(link, 0, 0);
+        }
+    }
 }
 
 void l2c_link_processs_num_bufs(unsigned short v)
