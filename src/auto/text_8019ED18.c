@@ -27,11 +27,13 @@ static inline int is_heap_ptr(void* p)
 }
 #pragma cplusplus reset
 
+void *fn_80497674_test;
+
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
-extern "C" char lbl_804976A7;
-extern "C" char lbl_80497674;
-#pragma cplusplus on
+static const char lbl_804976A7[] = "TextWriterBase.h";
+static const char lbl_80497674[] = "NW4R:Pointer Error\nthis(=%p) is not valid pointer.";
+
 extern "C" void fn_8019ED18(void* self, float value)
 {
     unsigned int v = (unsigned int)self;
@@ -60,7 +62,7 @@ extern "C" void fn_8019ED18(void* self, float value)
         if ((v & 0xffffc000) != 0xe0000000) b5 = 0;
     }
     if (!b5) {
-        Panic__Q24nw4r2dbFPCciPCce(&lbl_804976A7, 0x5d, &lbl_80497674, self);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804976A7, 0x5d, lbl_80497674, self);
     }
     *(float*)((char*)self + 0x54) = value;
 }
