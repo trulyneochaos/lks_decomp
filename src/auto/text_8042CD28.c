@@ -2968,36 +2968,43 @@ int ARCInitHandle(unsigned int *data, unsigned int *archive)
 {
     unsigned int *nodes;
     unsigned int count;
-    unsigned int offset;
     if (data[0] != 0x55aa382d)
-        OSPanic(lbl_80557520, 0x4a, lbl_804D1B08);
+        OSPanic((void *)lbl_80557520, 0x4a, lbl_804D1B08);
     archive[0] = (unsigned int)data;
     nodes = (unsigned int *)((unsigned char *)data + data[1]);
     archive[1] = (unsigned int)nodes;
     archive[2] = (unsigned int)((unsigned char *)data + data[3]);
     count = nodes[2];
-    offset = count * 12;
     archive[3] = count;
-    archive[4] = (unsigned int)((unsigned char *)nodes + offset);
+    archive[4] = (unsigned int)((unsigned char *)nodes + count * 12);
     archive[5] = data[2];
     archive[6] = 0;
     return 1;
 }
 
+typedef struct ARCHandle ARCHHandle;
+struct ARCHandle {
+    unsigned int *archiveStart;
+    unsigned int *dirTable;
+    unsigned int *dirStringTable;
+    unsigned int *entryNum;
+    unsigned int *fileTable;
+    unsigned int *fileStringTable;
+    unsigned int *fileLengthTable;
+};
+
 int ARCFastOpen(unsigned int *archive, int index, unsigned int *entry)
 {
     unsigned char *nodes = (unsigned char *)archive[1];
-    unsigned int offset;
-    unsigned int *node;
-    if (index < 0 || (unsigned int)index >= archive[3])
+    if (index < 0)
         return 0;
-    offset = index * 12;
-    if ((*(unsigned int *)(nodes + offset) & 0xff000000) != 0)
+    if ((unsigned int)index >= archive[3])
+        return 0;
+    if ((*(unsigned int *)(nodes + index * 12) & 0xff000000) != 0)
         return 0;
     entry[0] = (unsigned int)archive;
-    node = (unsigned int *)(nodes + offset);
-    entry[1] = node[1];
-    entry[2] = node[2];
+    entry[1] = *(unsigned int *)(nodes + index * 12 + 4);
+    entry[2] = *(unsigned int *)(nodes + index * 12 + 8);
     return 1;
 }
 
