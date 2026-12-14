@@ -309,8 +309,9 @@ typedef struct S80540EC0 {
     unsigned int w3c;
     unsigned int w40;
     unsigned short w44;
-    unsigned char pad7[2];
-    unsigned char b4a[0xe];
+    unsigned char pad4b38[2];
+    unsigned char b48;
+    unsigned char pad4b48[7];
 } S80540EC0;
 extern S80540EC0 usb;
 extern unsigned char uusb_g_usb_devid_found;
