@@ -1589,7 +1589,6 @@ int DVDReadAbsAsyncPrio(int self, int addr, int len, int a4, void* cb, int cmd)
     return result;
 }
 
-int __DVDPushWaitingQueue(int, void*);
 int DVDInquiryAsync(char* cmd, void* addr, void* cb)
 {
     extern unsigned int executing;
@@ -2253,6 +2252,20 @@ void cbForNandCreate(int result)
                 }
             }
         }
+    }
+}
+
+void cbForNandCreateDir(int result)
+{
+    if (result == -6) {
+        if (NANDPrivateCreateAsync(lbl_804C0570, NandInfo, 0x3f, cbForNandCreate, NandCb) != 0) {
+            if (Callback != 0) {
+                Callback(2, 0);
+            }
+        }
+    }
+    if (Callback != 0) {
+        Callback(2, 0);
     }
 }
 
