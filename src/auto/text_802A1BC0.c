@@ -9,6 +9,9 @@ public:
     virtual void v0c();
     virtual void v14();
 };
+extern "C" char lbl_804D846C[];
+#pragma cplusplus reset
+#pragma cplusplus on
 extern "C" void *fn_802A1A3C(void *self);
 extern "C" void *fn_80072160(void *self, float f);
 extern "C" void *fn_80059AB4(void);
