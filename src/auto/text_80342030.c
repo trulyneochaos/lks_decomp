@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 
-typedef struct { float x, y, z; } Vec3;
+typedef struct { float x, y, z, w; } Vec3;
 typedef float Mtx[3][4];
 
 class Obj80342030 {
@@ -26,13 +26,13 @@ extern "C" float PSVECMag(Vec3* v);
 
 extern "C" void fn_80342030(Self80342030* self, const Vec3* v)
 {
+    Vec3 a;
     Vec3 b;
     Vec3 c;
-    Vec3 a;
     self->obj->v20(&a, self);
     fn_802B96B8(&b, &a);
     c.x = v->x - b.x;
     c.y = v->y - b.y;
     c.z = v->z - b.z;
-    PSVECMag(&c);
+    PSVECMag((Vec3*)&c);
 }
