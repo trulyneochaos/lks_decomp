@@ -82,12 +82,13 @@ extern "C" void fn_80445F18(char *p, int a, int b, int c)
 
 extern "C" void fn_80445FAC(unsigned char *d, char *s, int n)
 {
-    B4 *v = (B4 *)(s + n * 4 + 0xe4);
-    B4 t = *v;
-    d[0] = t.a;
-    d[1] = t.b;
-    d[2] = t.c;
-    d[3] = t.d;
+    P2 *p = (P2 *)(s + n * 4 + 0xe4);
+    P2 x = p[0];
+    P2 y = p[1];
+    d[0] = x.a;
+    d[1] = x.b;
+    d[2] = y.a;
+    d[3] = y.b;
 }
 
 extern "C" void fn_80445FD8(char* p, int i, B4* s) {
@@ -154,6 +155,17 @@ void fn_80447EA4(VObj *o)
 
 struct V2 { float x, y; };
 struct V4 { float x0, y0, x1, y1; };
+class DrawObject : public VObj {
+public:
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25(long long *, V4 *, int);
+    virtual void v26(long long *, int *, V4 *, int);
+    virtual void v27(long long *, int *, V4 *, int);
+    virtual void v28(long long *, int *, V4 *, int);
+};
+extern "C" long long fn_80443CE8(void *);
 extern "C" void fn_80442D7C(V2 *out, int a, int b);
 
 extern "C" void fn_80447D7C(V4 *out, int unused, int type, int *p)
