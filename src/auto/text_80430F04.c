@@ -3832,13 +3832,13 @@ void fn_8043398C(int chan, int result)
         return;
     switch (result) {
     case 0:
-        self[chan * 0x68 + 0x62] = 1;
+        (self + chan * 0x68)[0x62] = 1;
         break;
     case -3:
-        self[chan * 0x68 + 0x62] = 0;
+        (self + chan * 0x68)[0x62] = 0;
         break;
     case -1:
-        self[chan * 0x68 + 0x62] = 0;
+        (self + chan * 0x68)[0x62] = 0;
         break;
     case -2:
         alarm = self + chan * 0x68;
