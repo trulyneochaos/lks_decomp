@@ -1905,7 +1905,7 @@ unsigned char* btm_find_dev(void* key);
 
 void btm_dev_init(void)
 {
-    memcpy(btm_cb + 0x648, &lbl_80557438, 3);
+    memcpy(btm_cb + 0x648, (void*)0x80557438, 3);
     *(unsigned short*)(btm_cb + 0x64c) = 0x1400;
     *(int*)(btm_cb + 0x584) = 1;
     *(int*)(btm_cb + 0x5a0) = 2;
@@ -1996,22 +1996,23 @@ int BTM_IsDeviceUp(void)
 #pragma global_optimizer off
 void btm_read_local_version_complete(unsigned char* p)
 {
+    unsigned char* b = btm_cb;
     if (p[0] == 0) {
-        btm_cb[0x636] = p[1];
-        *(unsigned short*)(btm_cb + 0x638) = p[2] + (p[3] << 8);
-        btm_cb[0x63a] = p[4];
-        *(unsigned short*)(btm_cb + 0x63c) = p[5] + (p[6] << 8);
-        *(unsigned short*)(btm_cb + 0x63e) = p[7] + (p[8] << 8);
-        btm_cb[0x64e] = 4;
-        btm_cb[0x64f] = 4;
+        b[0x636] = p[1];
+        *(unsigned short*)(b + 0x638) = p[2] + (p[3] << 8);
+        b[0x63a] = p[4];
+        *(unsigned short*)(b + 0x63c) = p[5] + (p[6] << 8);
+        *(unsigned short*)(b + 0x63e) = p[7] + (p[8] << 8);
+        b[0x64e] = 4;
+        b[0x64f] = 4;
     } else {
-        btm_cb[0x64f] = 4;
-        btm_cb[0x64e] = 4;
-        btu_start_timer(btm_cb + 0x574, 1, 1);
+        b[0x64f] = 4;
+        b[0x64e] = 4;
+        btu_start_timer(b + 0x574, 1, 1);
         btsnd_hcic_reset();
         return;
     }
-    btu_start_timer(btm_cb + 0x574, 1, 1);
+    btu_start_timer(b + 0x574, 1, 1);
     btsnd_hcic_read_local_features();
 }
 #pragma global_optimizer reset
@@ -2076,17 +2077,12 @@ void btm_read_local_addr_complete(unsigned char* p)
 int BTM_ReadLocalVersion(unsigned short* p)
 {
     unsigned char* b = btm_cb;
-    unsigned short x, y;
     if (b[0x64e] < 4)
         return 0xc;
-    x = *(unsigned short*)(b + 0x636);
-    y = *(unsigned short*)(b + 0x638);
-    p[0] = x;
-    p[1] = y;
-    x = *(unsigned short*)(b + 0x63a);
-    y = *(unsigned short*)(b + 0x63c);
-    p[2] = x;
-    p[3] = y;
+    p[0] = *(unsigned short*)(b + 0x636);
+    p[1] = *(unsigned short*)(b + 0x638);
+    p[2] = *(unsigned short*)(b + 0x63a);
+    p[3] = *(unsigned short*)(b + 0x63c);
     p[4] = *(unsigned short*)(b + 0x63e);
     return 0;
 }
@@ -2496,6 +2492,8 @@ void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 
 void btm_pm_reset(void);
+
+extern unsigned char btm_cb[];
 
 void btm_pm_sm_alloc(int i);
 
