@@ -3,17 +3,19 @@
 
 typedef struct Unk8020E8FC Unk8020E8FC;
 typedef struct Unk8020E8FCVtbl {
-    char pad[0x18];
-    void (*fn_18)(void *, void *, unsigned int *);
+    struct Unk8020E8FCVtblBase {
+        char pad[0x18];
+        void (*fn_18)(void *, void *, unsigned int *);
+    } *base;
 } Unk8020E8FCVtbl;
 struct Unk8020E8FC {
     char pad[0x10];
     Unk8020E8FCVtbl *vtable;
 };
 
-void fn_8020E8FC(void *self, void *arg, const unsigned int *value) {
-    if (*(void **)((char *)self + 0x10)) {
+void fn_8020E8FC(Unk8020E8FC *self, void *arg, const unsigned int *value) {
+    if (self->vtable) {
         unsigned int copy = *value;
-        (*(void (**)(void *, void *, unsigned int *))(*(char **)((char *)self + 0x10) + 0x18))(*(void **)((char *)self + 0x10), arg, &copy);
+        self->vtable->base->fn_18(self->vtable, arg, &copy);
     }
 }
