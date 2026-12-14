@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } Vec;
 
-extern void fn_801813B0(void *a, Vec *out);
+extern void fn_801813B0(void *a, void *b); /* real: (void*, Vec*) */
 extern void fn_80181410(void *a, void *b);
 extern void fn_800E7618(void *a);
 extern int fn_800E786C(void *a, void *b, void *c, int d, float f);
