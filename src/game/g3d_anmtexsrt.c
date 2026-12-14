@@ -2,9 +2,20 @@
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 #pragma cplusplus on
-struct AnmTexSrtRoot {
-    virtual void* V1();
-};
+namespace nw4r {
+namespace ut {
+template <typename T> inline T* AddOffsetToPtr(T* ptr, long offset)
+{
+    return reinterpret_cast<T*>(reinterpret_cast<unsigned long>(ptr) + offset);
+}
+
+inline bool IsPtrInRange(const void* ptr, const void* low, unsigned long range)
+{
+    return reinterpret_cast<unsigned long>(ptr) >= reinterpret_cast<unsigned long>(low) &&
+           reinterpret_cast<unsigned long>(ptr) < reinterpret_cast<unsigned long>(low) + range;
+}
+}
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
