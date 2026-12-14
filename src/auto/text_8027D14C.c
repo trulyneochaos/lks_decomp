@@ -44,16 +44,17 @@ void fn_8027D14C(char *self, int a, int len)
 {
     char *end = self + len;
     ListHead *head;
-    ListHead *cur;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    head = ListInit();
-    for (cur = head->next; cur != (ListHead *)(lbl_804DFA44 + 0x4); cur = head->next) {
-        if (cur == 0) {
+    ListInit();
+    head = (ListHead *)lbl_804DFA44;
+    for (head = (ListHead *)head->next; head != (ListHead *)(lbl_804DFA44 + 0x4); head = (ListHead *)head->next) {
+        if (head == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F84, 0x23d, lbl_804A8F60, 0);
         }
-        ((void (*)(void *, char *, char *)) *(void **)((char *)cur + 0x4))(cur, self, end);
+        ((void (*)(void *, char *, char *)) *(void **)((char *)head + 0x4))(head, self, end);
         ListInit();
+        head = (ListHead *)lbl_804DFA44;
     }
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
