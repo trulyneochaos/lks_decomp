@@ -9,7 +9,9 @@ extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __dt__9CPackFileFv(CPackFile *, int);
 #pragma cplusplus reset
 
+#pragma cplusplus on
 typedef struct CPackList CPackList;
+#pragma cplusplus reset
 
 extern void fn_8018E114(void *, void *, int, void *);
 extern void *fn_800721F4(void *, void *, void *);
