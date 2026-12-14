@@ -13,23 +13,21 @@ typedef struct Unk800E7670Sub {
     unsigned int f18;
 } Unk800E7670Sub;
 
+typedef union Unk800E7670List {
+    unsigned char bytes[0x114];
+    Unk800E7670Sub sub[2];
+} Unk800E7670List;
+
 typedef struct Unk800E7670 {
-    unsigned int unk0[0x13];
+    unsigned int unk0[0xD];
+    unsigned int unk34;
+    unsigned int unk38;
+    float unk3C;
+    float unk40;
+    float unk44;
+    unsigned int unk48;
     unsigned int unk4C;
-    unsigned char f50;
-    unsigned char f51;
-    unsigned char f52[2];
-    unsigned int f54;
-    unsigned int f58;
-    int f5C;
-    unsigned int f60;
-    unsigned int f64;
-    unsigned int f68;
-    float f6C;
-    float f70;
-    float f74;
-    unsigned int f78;
-    unsigned char f7C[0x40];
+    Unk800E7670List list;
 } Unk800E7670;
 
 void fn_800E7670(unsigned char *self)
