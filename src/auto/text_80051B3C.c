@@ -21,6 +21,7 @@ void CPackFile_1__9CPackFileFPc(void *);
 int GetPackageType__9CPackFileFPc(void *, char *);
 int GetFileFromPack__9CPackFileFPCcPv(void *, const char *, void *);
 void __dt__9CPackFileFv(void *, int);
+#pragma name_mangling off
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus reset
