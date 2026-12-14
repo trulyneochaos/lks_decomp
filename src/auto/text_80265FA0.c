@@ -11,7 +11,7 @@ typedef struct { void *p[4]; } T4;
 extern char *lbl_80557778;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
-extern char lbl_80555040[];
+extern char *lbl_80555040;
 extern void *lbl_804786E8[];
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
