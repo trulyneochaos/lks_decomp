@@ -16,6 +16,9 @@ extern char lbl_804A9190[];
 extern char lbl_804A9154[];
 extern char lbl_804A9130[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_8027EAD8(char *list, int prio)
 {
     char *n;
