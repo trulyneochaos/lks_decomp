@@ -26,7 +26,7 @@ extern int Remove__Q34nw4r3g3d8ScnGroupFUl(void *self, unsigned int idx);
 // --- auto/text_8031C01C.c
 #pragma push
 #pragma optimize_for_size on
-extern char lbl_80556BF0[];
+extern void *lbl_80556BF0;
 extern int Insert__Q34nw4r3g3d8ScnGroupFUlPQ34nw4r3g3d6ScnObj(void *self, unsigned int idx, unsigned int *obj);
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
@@ -37,22 +37,25 @@ extern int fn_80337004(void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(char*, int, char*, ...);
 int fn_8031BC48(void *self, int a, int b)
 {
+    int buf;
     int *p;
     unsigned int num;
     unsigned int idx;
     int ok;
 
-    p = fn_80336DCC((int)self, a, b);
-    num = fn_80337004((char *)self + 0xe8);
+    num = 0;
+    buf = *(int *)((char *)self + 0xec);
+    p = fn_80336DCC((int)self, a, (int)&buf);
     if (p == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
     }
     if (a & 3) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
     }
-    idx = *(unsigned int *)((char *)self + 0xe4) - 1;
     if (((int (*)(void *, int, int))(*(void ***)self)[0xd])(self, *(int *)((char *)self + 0xe4), a) == 0)
         return 0;
+    num = (unsigned int)p[1];
+    idx = *(unsigned int *)((char *)self + 0xe4) - 1;
     if (num < (unsigned int)fn_80337004((char *)self + 0xe8) && idx < *(unsigned int *)((char *)self + 0xe4)) {
         *(int *)(*(char **)((char *)self + 0xec) + idx * 4) = num;
         ok = 1;
