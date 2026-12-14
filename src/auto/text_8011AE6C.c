@@ -21,3 +21,14 @@ public:
     virtual int v13();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" int fn_8011AE6C(void *self)
+{
+    VObj *object = *(VObj **)((char *)self + 0xAF0);
+    if (object != 0) {
+        return object->v10();
+    }
+    return 0;
+}
+#pragma cplusplus reset
