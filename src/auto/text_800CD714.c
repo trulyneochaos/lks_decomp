@@ -30,31 +30,33 @@ extern float lbl_80559A14;
 extern "C" void *fn_8005631C(void *, int);
 extern "C" V *fn_80050844(void *, int);
 extern "C" int fn_800E0AA4(void *, void *);
-extern "C" void fn_8004FDF0(void *, Mtx *, float, float);
-extern "C" int fn_8004E66C(void *, Vec *);
-extern "C" void fn_8007E818(void *, Vec *);
-extern "C" void fn_800E09BC(void *, Vec *, Vec *, float);
+extern "C" void fn_8004FDF0(void *, void *, float, float);
+extern "C" int fn_8004E66C(void *, void *);
+extern "C" void fn_8007E818(void *, void *);
+extern "C" void fn_800E09BC(void *, void *, void *, float);
 extern "C" void fn_8031639C(void *);
 
 extern "C" int fn_800CD714(char *self)
 {
     Vec b;
-    Vec a;
     Mtx m;
+    Vec a;
     V *sub;
     V *obj;
+    int status = 1;
 
     obj = (V *)fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
     if (obj == 0)
-        return 1;
+        return status;
     sub = fn_80050844(obj, 3);
     if (sub == 0)
-        return 1;
+        return status;
     switch (*(unsigned char *)(self + 0x18)) {
     case 0:
-        if (fn_800E0AA4(self + 0x24, sub) == 0)
-            return 2;
-        break;
+        if (fn_800E0AA4(self + 0x24, sub) != 0)
+            break;
+        status = 2;
+        goto out;
     case 1: {
         Vec *p;
 
@@ -65,18 +67,20 @@ extern "C" int fn_800CD714(char *self)
         fn_8007E818(sub, p);
         fn_800E09BC(self + 0x24, &a, &b, lbl_80559A14);
         *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
+        status = 2;
         break;
     }
     default: {
-        void *p = sub->v0x1c();
+        void *p = sub->v0x24();
 
         if (p == 0)
-            return 1;
+            break;
         if (*(int *)((char *)p + 4) == 0)
-            return 1;
+            break;
         fn_8031639C(p);
         break;
     }
     }
-    return 1;
+out:
+    return status;
 }
