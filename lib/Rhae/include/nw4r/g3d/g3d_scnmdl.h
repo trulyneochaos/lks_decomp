@@ -164,13 +164,7 @@ private:
     u32* mpMatBufferDirtyFlag;          // at 0x140
     DrawResMdlReplacement mReplacement; // at 0x144
 
-    __NW4R_G3D_RTTI_DECL(ScnMdl);
-
-public:
-    virtual bool IsDerivedFrom(nw4r::g3d::G3dObj::TypeObj other) const {
-        return other == GetTypeObjStatic() ? true
-                                           : ScnMdlSimple::IsDerivedFrom(other);
-    }
+    NW4R_G3D_RTTI_DECL_DERIVED(ScnMdl, ScnMdlSimple);
 };
 
 } // namespace g3d
