@@ -9,7 +9,7 @@ typedef struct Ent {
     unsigned int unk30;
     unsigned int unk34;
     unsigned int unk38;
-    unsigned char unk3C;
+    unsigned int unk3C;
     struct Ent* unk40;
 } Ent;
 
@@ -33,7 +33,7 @@ int fn_80155A88(List* list, int idx, Ent* data)
     num = 0;
     for (i = 0; i < list->count; i++) {
         if (list->entries[i].unk3C == 0) {
-            e = &list->entries[num];
+            e = (Ent*)((char*)list->entries + 0x44 * num);
             break;
         }
         num++;
