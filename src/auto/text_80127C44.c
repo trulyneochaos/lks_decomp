@@ -14,9 +14,9 @@ extern float fn_80451410(float);
 extern void fn_80092BF0(float *, float *, float *, float);
 
 typedef struct {
-    char pad0[0x24];
+    char pad0[0xc];
     float x, y, z;
-    /* direction vector */
+    char pad1[0x0c];
     float ux, uy, uz;
     /* direction vector */
     char pad2[0x10];
