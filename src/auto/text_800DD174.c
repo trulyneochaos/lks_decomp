@@ -11,7 +11,7 @@ typedef struct {
     unsigned int unk_0;
     int unk_4;
     unsigned int *unk_8;
-    unsigned char unk_c[0x10];
+    unsigned int unk_c[4];
     unsigned char state;
     unsigned char unk_19[7];
     short id;
