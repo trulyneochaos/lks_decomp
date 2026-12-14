@@ -41,3 +41,16 @@ struct S80097808 {
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma use_lmw_stmw on
+extern "C" void fn_80097808(S80097808* self, void* a, unsigned* b, unsigned short* c)
+{
+    unsigned short n = c[3];
+    if (n == self->unk48.unk2C(0)) {
+        unsigned v = b[0];
+        self->unk48.unk34(a, &v, c);
+    } else if (n == self->unk90.unk2C(0)) {
+        unsigned v = b[0];
+        self->unk90.unk34(a, &v, c);
+    }
+}
