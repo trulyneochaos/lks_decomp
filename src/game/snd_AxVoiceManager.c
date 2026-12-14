@@ -67,6 +67,7 @@ void fn_802784D4(char *self, char *node)
     Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(self + 0x18, &link, node);
     OSRestoreInterrupts(inner);
     OSRestoreInterrupts(outer);
+    return;
 }
 #pragma pop
 
@@ -89,7 +90,10 @@ void fn_802784D4(char *self, char *node)
 
 // --- auto/text_80278358.c
 #pragma push
-
+typedef struct AutoInterruptLock {
+    volatile int mIntrStatus;
+} AutoInterruptLock;
+void *AXFreeVoice(void *);
 #pragma pop
 
 // --- auto/text_802784D4.c
