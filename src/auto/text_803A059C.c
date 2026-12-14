@@ -1113,6 +1113,68 @@ int __OSGetDiscState(unsigned int arg)
     return 2;
 }
 
+extern void __OSStopPlayRecord(void);
+extern int __OSUnRegisterStateEvent(void);
+extern int OSDisableScheduler(void);
+extern void __OSShutdownDevices(unsigned int);
+extern int OSEnableScheduler(void);
+extern int __OSReadStateFlags(void*);
+extern int __DVDPrepareReset(void);
+extern int __OSWriteStateFlags(void*);
+extern int __OSClearRTCFlags(void);
+extern void __OSLaunchMenu(void);
+extern void SCInit(void);
+extern unsigned int SCCheckStatus(void);
+extern int SCGetIdleMode(void*);
+extern int __OSIsReturnToIdle;
+extern void __OSShutdownToSBY(void);
+void OSShutdownSystem(void)
+{
+    unsigned char state[32];
+    OSIOSRev rev;
+    unsigned char discState;
+    unsigned int flags;
+    unsigned char idle[2];
+
+    memset(idle, 0, sizeof(idle));
+    SCInit();
+    while (SCCheckStatus() == 1) {
+    }
+    SCGetIdleMode(idle);
+    __OSStopPlayRecord();
+    __OSUnRegisterStateEvent();
+    __DVDPrepareReset();
+    __OSReadStateFlags(state);
+    discState = state[6];
+    if (__DVDGetCoverStatus() != 2) {
+        discState = 3;
+    } else if (discState == 1 && __OSGetRTCFlags(&flags) != 0 && flags == 0) {
+        discState = 1;
+    } else {
+        discState = 2;
+    }
+    state[6] = discState;
+    if (idle[0] == 1) {
+        state[5] = 5;
+    } else {
+        state[5] = 1;
+    }
+    (__OSClearRTCFlags)();
+    __OSWriteStateFlags(state);
+    __OSGetIOSRev(&rev);
+    if (idle[0] == 1) {
+        __OSIsReturnToIdle = 1;
+        OSDisableScheduler();
+        __OSShutdownDevices(5);
+        OSEnableScheduler();
+        __OSLaunchMenu();
+    } else {
+        OSDisableScheduler();
+        __OSShutdownDevices(2);
+        __OSShutdownToSBY();
+    }
+}
+
 extern unsigned char OSGetAppType(void);
 void __OSStopPlayRecord(void);
 int __OSUnRegisterStateEvent(void);
