@@ -179,6 +179,7 @@ extern const float lbl_8055F870;
 extern const float lbl_8055F878;
 extern const float lbl_8055F87C;
 typedef struct SinCosEntry { float sin; float cos; } SinCosEntry;
+typedef struct P2 { float a, b; } P2;
 extern SinCosEntry sSinCosTbl__Q24nw4r4math[];
 float FrSqrt__Q24nw4r4mathFf(float x)
 {
@@ -199,10 +200,10 @@ void fn_804516E4(float *dst, float *a, float *b, float t)
 
     d0 = b[0] - a[0];
     d1 = b[1] - a[1];
-    x0 = t * d0;
     d2 = b[2] - a[2];
-    x1 = t * d1;
     d3 = b[3] - a[3];
+    x0 = t * d0;
+    x1 = t * d1;
     x2 = t * d2;
     x3 = t * d3;
     x0 = a[0] + x0;
