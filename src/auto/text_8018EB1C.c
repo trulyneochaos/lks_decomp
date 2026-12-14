@@ -7,17 +7,8 @@ extern "C" int GetFileFromPack__9CPackFileFPCcPv(CPackFile *, const char *, void
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __ct__9CPackFileFPc(CPackFile *, char *);
 extern "C" void __dt__9CPackFileFv(CPackFile *, int);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 typedef struct CPackList CPackList;
-#pragma cplusplus reset
-
-extern void fn_8018E114(void *, void *, int, void *);
-extern void *fn_800721F4(void *, void *, void *);
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern char lbl_8046E058[];
 
 struct CPackList {
     unsigned int count;      /* 0x00 */
@@ -25,6 +16,13 @@ struct CPackList {
     char *data;              /* 0x08 */
     char *vtable;            /* 0x0c */
 };
+#pragma cplusplus reset
+
+extern void fn_8018E114(void *, void *, int, void *);
+extern void *fn_800721F4(void *, void *, void *);
+extern int sprintf(char *, const char *, ...);
+extern void OSReport(const char *, ...);
+extern char lbl_8046E058[];
 
 /* 0x20-byte pack entry: id, size, data, name */
 static void *GetPackEntry(CPackList *list, int idx)
