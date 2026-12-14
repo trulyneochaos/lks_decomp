@@ -8,5 +8,5 @@ int fn_80133804(char *self, int **p);
 int fn_80139F24(void *self, short id);
 int fn_8014D1B0(char *a);
 int fn_800651A8(void);
-int fn_80067F60(void *owner, int a, int id, float *c, int b);
+int fn_80067F60(void *owner, int a, int id, float *c, int b, int d);
 void fn_8013C20C(char *a, float f);
