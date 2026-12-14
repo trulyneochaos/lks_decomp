@@ -23,6 +23,41 @@ struct S80283F70 {
     void *unk0;
     char *data;
 };
+typedef struct {
+    unsigned int flag;
+    unsigned int offset;
+} seq_t;
+#pragma push
+void *fn_80283E10(unsigned int *self, unsigned int *seq)
+{
+    unsigned int n;
+
+    self[0] = 0;
+    self[1] = 0;
+    if (seq == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x4e, lbl_8047BFA0 + 0x98);
+    n = seq[0];
+    if (n != 0x52534551)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x2b, lbl_8047BFA0 + 0x10);
+    n = seq[0];
+    if (n != 0x52534551)
+        return 0;
+    n = *(unsigned short *)((char *)seq + 6);
+    if (n < 0x100)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x33, lbl_8047BFA0 + 0x43);
+    n = *(unsigned short *)((char *)seq + 6);
+    if (n < 0x100)
+        return 0;
+    if (n > 0x100)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x3b, lbl_8047BFA0 + 0x43);
+    self[0] = (unsigned int)seq;
+    self[1] = (unsigned int)seq + seq[4];
+    if (*(unsigned int *)self[1] != 0x44415441)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BFA0, 0x57, lbl_8047BFA0 + 0xc0);
+    return self;
+}
+#pragma pop
+
 void *fn_80283F70(int *self)
 {
     if (self[0] == 0)
