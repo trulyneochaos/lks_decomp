@@ -17,7 +17,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(void*, int, int);
 extern char lbl_8047BE08[];
 void fn_802836A0(unsigned char*, int);
 void fn_802837DC(unsigned char*, int);
-void fn_802838F4(void);
+void fn_802838F4(void*, int);
 void Panic__Q24nw4r2dbFPCciPCce(void*, int, int);
 void fn_8028325C(unsigned char* p)
 {
