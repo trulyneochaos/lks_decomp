@@ -16,26 +16,6 @@ void PSVECSubtract(Vec *a, Vec *b, Vec *out);
 void PSVECAdd(Vec *a, Vec *b, Vec *out);
 void PSVECScale(Vec *src, Vec *dst, float scale);
 
-static inline void VECSub(Vec *out, const Vec *a, const Vec *b)
-{
-    out->x = a->x - b->x;
-    out->y = a->y - b->y;
-    out->z = a->z - b->z;
-}
-
-static inline void VECScale(Vec *v, float s)
-{
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
-}
-
-static inline void VECAdd(Vec *out, const Vec *a, const Vec *b)
-{
-    out->x = a->x + b->x;
-    out->y = a->y + b->y;
-    out->z = a->z + b->z;
-}
 
 void fn_800A0F84(Obj800A0F84 *self)
 {
