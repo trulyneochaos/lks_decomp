@@ -21,6 +21,32 @@ static inline int MTX34Inv(register MTX34* pOut, register const MTX34* pM)
     m00 = (*pM)[0][0]; m01 = (*pM)[0][1]; m02 = (*pM)[0][2];
     m10 = (*pM)[1][0]; m11 = (*pM)[1][1]; m12 = (*pM)[1][2];
     m20 = (*pM)[2][0]; m21 = (*pM)[2][1]; m22 = (*pM)[2][2];
+
+    {
+        register f32 b11, b12, b13, b21, b22, b23, b31, b32, b33;
+        register f32 det;
+
+        b11 = m11 * m22 - m12 * m21;
+        b12 = m12 * m20 - m10 * m22;
+        b13 = m10 * m21 - m11 * m20;
+        b21 = m02 * m21 - m01 * m22;
+        b22 = m00 * m22 - m02 * m20;
+        b23 = m02 * m10 - m00 * m12;
+        b31 = m01 * m12 - m02 * m11;
+        b32 = m02 * m10 - m00 * m12;
+        b33 = m00 * m11 - m01 * m10;
+        (void)b13; (void)b23; (void)b31; (void)b32; (void)b32;
+        (void)b12;
+
+        det = m00 * b11 + m01 * b12 + m02 * (m10 * m21 - m11 * m20);
+        if (__fabsf(det) < dat_epsilon__Q34nw4r3g3d6detail_8055E4C8) {
+            return 0;
+        }
+        {
+            register f32 r = 1.0f / det;
+            (*pOut)[0][0] = b11 * r;
+        }
+    }
     return 1;
 }
 
@@ -119,52 +145,9 @@ int CalcViewTexMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(f
     return 0;
 }
 
-int CalcInvWorldMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(register float *out, register const float *m)
+int CalcInvWorldMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(MTX34* pOut, const MTX34* pM)
 {
-    register float a00, a01, a02, a10, a11, a12, a20, a21, a22;
-    register float r00, r01, r02, r10, r11, r12, r20, r21, r22;
-    register float s00, s01, s02, s10, s11, s12, s20, s21, s22;
-    register float det, inv;
-
-    a00 = m[0]; a01 = m[1]; a02 = m[2];
-    a10 = m[4]; a11 = m[5]; a12 = m[6];
-    a20 = m[8]; a21 = m[9]; a22 = m[10];
-
-    r00 = a11 * a22 - a12 * a21;
-    r01 = a12 * a20 - a10 * a22;
-    r02 = a10 * a21 - a11 * a20;
-    r10 = a02 * a21 - a01 * a22;
-    r11 = a00 * a22 - a02 * a20;
-    r12 = a02 * a10 - a00 * a12;
-    r20 = a01 * a12 - a02 * a11;
-    r21 = a02 * a10 - a00 * a12;
-    r22 = a00 * a11 - a01 * a10;
-    det = a00 * r00 + a01 * r01 + a02 * r02;
-
-    if (__fabsf(det) < dat_epsilon__Q34nw4r3g3d6detail_8055E4C8)
-        return 0;
-
-    inv = 1.0f / det;
-    s00 = a11 * a22 - a12 * a21;
-    s01 = a02 * a21 - a01 * a22;
-    s02 = a01 * a12 - a02 * a11;
-    s10 = a12 * a20 - a10 * a22;
-    s11 = a00 * a22 - a02 * a20;
-    s12 = a02 * a10 - a00 * a12;
-    s20 = a10 * a21 - a11 * a20;
-    s21 = a01 * a20 - a00 * a21;
-    s22 = a00 * a11 - a01 * a10;
-
-    out[0] = s00 * inv;
-    out[1] = s01 * inv;
-    out[2] = s02 * inv;
-    out[4] = s10 * inv;
-    out[5] = s11 * inv;
-    out[6] = s12 * inv;
-    out[8] = s20 * inv;
-    out[9] = s21 * inv;
-    out[10] = s22 * inv;
-    return 1;
+    return MTX34Inv(pOut, pM);
 }
 
 void fn_803270EC(int arg0) {
