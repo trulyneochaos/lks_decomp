@@ -22,6 +22,11 @@ typedef struct Obj2_802940C0 {
     int unk_0x10;
 } Obj2_802940C0;
 
+typedef struct Obj3_802940C0 {
+    char pad_0x0[0x64];
+    int unk_0x64;
+} Obj3_802940C0;
+
 extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern char *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void OSLockMutex(void *);
@@ -34,7 +39,7 @@ extern char lbl_8047E4CC[];
 #pragma use_lmw_stmw on
 int fn_802940C0(char *self, char *a1, int a2, int a3)
 {
-    void *p = (void *)(self + 0x10c);
+    Obj2_802940C0 *p = (Obj2_802940C0 *)(self + 0x10c);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (((Obj802940C0 *)self)->unk_0x11c == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0xe6, lbl_8047E4CC + 0xf9);
@@ -48,9 +53,9 @@ int fn_802940C0(char *self, char *a1, int a2, int a3)
     if (((int (*)(char *))(*(void ***)a1)[0x14])(a1) != 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0xe9, lbl_8047E4CC + 0x171);
     }
-    ((Obj802940C0 *)self)->unk_0x824 = a1;
-    ((Obj802940C0 *)self)->unk_0x168 = a2;
-    ((Obj802940C0 *)self)->unk_0x16c = a3;
+    *(char **)(self + 0x824) = a1;
+    *(int *)(self + 0x168) = a2;
+    *(int *)(self + 0x16c) = a3;
     ((Obj802940C0 *)self)->unk_0x120 = 0;
     ((Obj802940C0 *)self)->unk_0x121 = 0;
     ((Obj802940C0 *)self)->unk_0x122 = 0;
@@ -59,9 +64,9 @@ int fn_802940C0(char *self, char *a1, int a2, int a3)
         fn_80292498(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), self + 0xd0);
     }
     *(char **)(self + 0x180) = self;
-    *(char **)(self + 0x184) = ((Obj802940C0 *)self)->unk_0x824;
-    *(int *)(self + 0x188) = ((Obj802940C0 *)self)->unk_0x168;
-    *(int *)(self + 0x18c) = ((Obj802940C0 *)self)->unk_0x16c;
+    *(char **)(self + 0x184) = *(char **)(self + 0x824);
+    *(int *)(self + 0x188) = *(int *)(self + 0x168);
+    *(int *)(self + 0x18c) = *(int *)(self + 0x16c);
     fn_80297A34(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x170, 1);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     return 1;
