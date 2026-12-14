@@ -76,8 +76,12 @@ public:
     virtual void v3C();
     virtual void v40();
     virtual void v44();
-    virtual void v48(const void*, int, int);
-    virtual void v4C(const void*, int, int);
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C(const void*, int, int);
 };
 
 class Result2 {
