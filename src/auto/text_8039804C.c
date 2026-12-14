@@ -1527,7 +1527,7 @@ void callback(int arg0) {
     DVDLowIntType = arg0;
 }
 
-extern int ESP_LaunchTitle();
+extern int ESP_LaunchTitle(unsigned long long, int);
 extern int ESP_InitLib(void);
 void __OSLaunchMenu(void)
 {
