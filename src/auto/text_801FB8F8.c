@@ -19,10 +19,41 @@ void fn_801FB8F8(char *self)
     char *obj;
     char *str;
     int i;
-    int b;
     char buf[16];
     unsigned long r;
 
-    obj = self;
-    *(int *)0 = 0;
+    if (self[0] == 0) {
+        str = *(char **)(self + 4);
+    } else {
+        i = self[0];
+        *(T4_801FB8F8 *)buf = *(T4_801FB8F8 *)lbl_80473A48;
+        sprintf(buf, lbl_8049D6D8, ((char **)buf)[i], ((char **)buf)[1]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        str = 0;
+    }
+    obj = fn_800B3CE4((char *)fn_800AEE70(), str);
+    if (obj == 0) {
+        OSReport(lbl_80473AA8, str);
+    }
+    r = 0x10000;
+    r--;
+    if (obj != 0) {
+        r = ((unsigned long (*)(void *))((void **)obj)[0x23c / 4])(obj);
+    }
+    i = 0;
+    if (*(int *)(self + 8) == 3) {
+        if (*(int *)(self + 0xc) != 0) {
+            i = 1;
+        }
+    }
+    if (i != 0) {
+        char *p = *(char **)(self + 0xc);
+        if (*(int *)p == 0) {
+            *(unsigned short *)(p + 4) = r;
+        }
+    }
 }
