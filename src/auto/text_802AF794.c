@@ -33,33 +33,28 @@ struct Extra802AF794 {
     char pad[0x80];
 };
 struct Body802AF794 {
+    char base[0x20];
     void* vt;
-    int d1;
-    char pad[0x3c];
+    char pad0[0x14];
+    int field38;
+    char pad1[0x44];
+    int field80;
 };
 struct Entry802AF794 {
-    char base[32];
-    int one;
-    char pad[0x1c];
-    char flag38;
-    char flag39;
-    char flag3a;
-    char flag3b;
-    char pad2[0x44];
-    short tail;
+    char base[0x20];
+    Body802AF794 body;
     Entry802AF794() { fn_800A2108(this); }
     void init();
 };
 inline void Entry802AF794::init()
 {
-    Body802AF794* t = (Body802AF794*)((char*)this + 0x20);
-    char* p = (char*)t;
-    *(char**)t = lbl_804AB5B0;
+    char* p = (char*)&body;
+    body.field38 = 1;
+    *(char**)p = lbl_804AB5B0;
     *(char**)(p + 0x18) = lbl_804AB5B0 + 0x20;
-    t->d1 = 1;
     *(int*)(p + 0x14) = 1;
-    fn_800A21DC(t, lbl_804AB6DC, 0x40, 0x40);
-    *(int*)(p + 0x60) = 1;
+    fn_800A21DC(p, lbl_804AB6DC, 0x40, 0x40);
+    body.field80 = 1;
 }
 
 extern "C" void fn_803C7660(int, int, int);
