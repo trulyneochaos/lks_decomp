@@ -36,7 +36,7 @@ public:
     virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
     virtual void s58(); virtual void s5C(); virtual void s60(); virtual void s64();
     virtual void s68(); virtual void s6C(); virtual void s70(); virtual void s74();
-    virtual void s78(); virtual int s7C(); virtual void s80(); virtual void s84();
+    virtual void s78(); virtual void s7C(int, int); virtual void s80(); virtual void s84();
     virtual void s88(); virtual void s8C();
 };
 class Obj801432B4c {
