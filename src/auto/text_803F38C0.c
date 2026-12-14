@@ -91,7 +91,7 @@ typedef struct {
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
 extern unsigned char _dev_handle_index[];
-extern const char lbl_804CA45C[];
+extern char lbl_804CA45C[];
 extern const char lbl_804CEF28[];
 extern const char lbl_804CEF40[];
 extern int WPADiHIDParser();
@@ -2448,6 +2448,39 @@ int btm_inq_find_bdaddr(unsigned char *key)
         (*(unsigned short *)(b + 0x16e0))++;
     }
     return 0;
+}
+
+int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond)
+{
+    void* buf;
+    unsigned char cond[6];
+    unsigned char* condp;
+    unsigned char cond_len;
+
+    cond_len = 6;
+    condp = cond;
+
+    if ((buf = GKI_getpoolbuf(2)) != 0) {
+        switch (filter_cond_type) {
+        case 0:
+            memcpy(cond, p_filt_cond, 3);
+            memcpy(cond + 3, p_filt_cond + 3, 3);
+            break;
+        case 1:
+            condp = p_filt_cond;
+            break;
+        case 2:
+            cond_len = 0;
+            break;
+        default:
+            return 5;
+        }
+
+        btm_cb[0x1844] = 1;
+        btsnd_hcic_set_event_filter(buf, 1, filter_cond_type, condp, cond_len);
+        return 1;
+    }
+    return 3;
 }
 
 #pragma dont_inline reset
