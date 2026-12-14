@@ -91,20 +91,14 @@ int fn_802012A4(Params* self, int count)
     v.y = f1;
     v.z = f2;
     if (count == 5) {
-        {
-            V3 tmp = v;
-            cp = tmp;
-        }
+        c = v;
         fn_800ED600();
-        r = fn_800EF680(lbl_8055C00C, value, &cp);
+        r = fn_800EF680(lbl_8055C00C, value, &c);
     } else {
         f3 = arg_float(&self->a[3]);
-        {
-            V3 tmp = v;
-            cp = tmp;
-        }
+        c = v;
         fn_800ED600();
-        r = fn_800EF680(f3, value, &cp);
+        r = fn_800EF680(f3, value, &c);
     }
     cond = 0;
     if (self->type == 3 && self->ptr != 0)
