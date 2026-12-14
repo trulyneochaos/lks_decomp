@@ -35,3 +35,17 @@ void fn_80286768(char *self)
     *(unsigned char *)(self + 0x5) = 0;
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
+#pragma cplusplus on
+namespace {
+class Guard80286768 {
+public:
+    char *p1;
+    char *p2;
+    static void lock(Guard80286768 *g) { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    static void unlock(Guard80286768 *g) { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    Guard80286768() { lock(this); }
+    ~Guard80286768() { unlock(this); }
+    void run(char *self);
+};
+}
+#pragma cplusplus reset
