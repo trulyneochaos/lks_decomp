@@ -17,7 +17,7 @@ extern int fn_800721DC(const void *);
 extern int fn_800721E4(const void *);
 extern void fn_80068F48(void *, float, float, float, float);
 extern void fn_800F3784(char *);
-extern void fn_80458290(void *, void *);
+extern void fn_80458290(void *, void *, void *, int);
 extern void fn_80068F5C(void *, float *);
 void fn_801C5E34(char *self, char *param_2)
 {
@@ -36,7 +36,7 @@ void fn_801C5E34(char *self, char *param_2)
     v2 = fn_800721E4(&lbl_8055BBB0);
     fn_80068F48(self + 0x10, lbl_8055BB90, lbl_8055BB90, lbl_8055BBA4, lbl_8055BBA8);
     fn_800F3784((char *)&r);
-    fn_80458290(self + 0x10, &r);
+    fn_80458290(self + 0x10, &r, param_2, v1);
     fn_800F3784((char *)&r);
     c.w[1] = 0x43300000;
     c.w[0] = (unsigned short)v1;
