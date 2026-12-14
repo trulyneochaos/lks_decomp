@@ -12,6 +12,8 @@ extern void *fn_800B3E98(void *, void *);
 extern void OSReport();
 extern int sprintf();
 extern char lbl_8049D6D8[];
+extern char lbl_8049D6C8[];
+extern char lbl_8047393B[];
 extern char lbl_80473910[];
 extern const NameTbl lbl_80473900;
 extern void *lbl_805575D8;
