@@ -6,20 +6,21 @@ extern void fn_80275494(void *);
 
 typedef struct Grid8029AAB8 {
     char pad[0x8c];
-    int rows;
     int cols;
+    int rows;
     void* items[16][4];
 } Grid8029AAB8;
 
 void fn_8029AAB8(Grid8029AAB8* grid) {
-    Grid8029AAB8* row;
-    Grid8029AAB8* cell;
+    char* row;
+    char* cell;
     int i;
     int j;
-    for (i = 0, row = grid; i < grid->rows; row = (Grid8029AAB8*)((char*)row + 4), i++) {
-        for (cell = row, j = 0; j < grid->cols; cell = (Grid8029AAB8*)((char*)cell + 0x10), j++) {
-            if (cell->items[0][0] != 0) {
-                fn_80275494(cell->items[0][0]);
+    for (i = 0, row = (char*)grid; i < grid->rows; row += 4, i++) {
+        for (cell = row, j = 0; j < grid->cols; cell += 0x10, j++) {
+            void** p = (void**)(cell + 0xc);
+            if (p[0] != 0) {
+                fn_80275494(p[0]);
             }
         }
     }
