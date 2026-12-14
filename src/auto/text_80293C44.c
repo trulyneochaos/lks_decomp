@@ -21,7 +21,6 @@ extern void __dl__FPv(void *);
 extern char lbl_8047E4CC[];
 extern char lbl_804AA670[];
 
-void *dtor_80293BEC;
 void fn_80293C44(Obj *self, int deleteFlag)
 {
     if (self == 0) {
