@@ -46,20 +46,3 @@ extern int fn_800F5C8C(void *self, void *heap, unsigned int count)
     }
     return 1;
 }
-typedef unsigned char u8;
-
-typedef struct {
-    char pad0[0x40];
-    void *table;
-    u8 flag;
-} F5C8C;
-
-extern void *fn_8007342C(unsigned size, void *heap);
-extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
-extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(int, int, int);
-extern void fn_800EA170(void *);
-extern void *fn_800730CC(void *heap);
-extern void *fn_8031F828(void *heap, int, int);
-extern void fn_800EA070(void);
-extern void fn_800EB768(void);
