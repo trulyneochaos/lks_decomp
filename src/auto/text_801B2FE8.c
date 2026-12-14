@@ -35,7 +35,6 @@ typedef struct {
     float m71;   /* 0x74 */
     float m72;   /* 0x78 */
     float m73;   /* 0x7c */
-    float m74;   /* 0x80 */
 } Mtx44;
 
 typedef struct {
