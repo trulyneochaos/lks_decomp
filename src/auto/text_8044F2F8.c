@@ -25,6 +25,7 @@ typedef struct LinkNode {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float fn_8044F2F8(void *);
+extern float lbl_804D59B0[];
 extern int __cvt_fp2unsigned(float);
 extern float lbl_80495ECC[];
 extern double lbl_80495ED0[];
@@ -166,6 +167,60 @@ void __HBMSYNUpdateSrc(char *self)
     unsigned int r = __cvt_fp2unsigned(lbl_80495ED8[0] * (lbl_80495ED8[0] * (*(float *)(self + 0x24) * fn_8044F2F8(self))));
     *(int *)(*(char **)(self + 4) + 0xce) = r;
     *(unsigned int *)(*(char **)(self + 4) + 0x1c) |= 0x20000;
+}
+
+void fn_8044F77C(char *self)
+{
+    char *p = *(char **)(self + 0x10);
+    char *o = *(char **)(self + 0x4);
+    char *q;
+    int a, b, c;
+
+    if (*(int *)(p + 8) + *(int *)(p + 0xc) != 0)
+    {
+        *(int *)(self + 0x20) = 1;
+        q = *(char **)(self + 0x18);
+        a = *(int *)(*(char **)(self + 8) + 0x1c) + *(int *)(q + 4);
+        b = a + *(int *)(p + 8);
+        c = b + *(int *)(p + 0xc) - 1;
+        *(int *)(o + 0x96) = 0x1000a;
+        *(int *)(o + 0x9a) = b;
+        *(int *)(o + 0x9e) = c;
+        *(int *)(o + 0xa2) = a;
+        *(int *)(o + 0xa6) = 0;
+        *(int *)(o + 0xaa) = 0;
+        *(int *)(o + 0xae) = 0;
+        *(int *)(o + 0xb2) = 0;
+        *(int *)(o + 0xb6) = 0;
+        *(int *)(o + 0xba) = 0;
+        *(int *)(o + 0xbe) = 0;
+        *(int *)(o + 0xc2) = 0;
+        *(int *)(o + 0xc6) = 0x800;
+        *(int *)(o + 0xca) = 0;
+    }
+    else
+    {
+        char *s = *(char **)(self + 0x18);
+        *(int *)(self + 0x20) = 0;
+        a = *(int *)(*(char **)(self + 8) + 0x1c) + *(int *)(s + 4);
+        b = a + *(int *)(s + 8);
+        c = b - 1;
+        *(int *)(o + 0x96) = 10;
+        *(int *)(o + 0x9a) = a;
+        *(int *)(o + 0x9e) = c;
+        *(int *)(o + 0xa2) = a;
+        *(int *)(o + 0xa6) = 0;
+        *(int *)(o + 0xaa) = 0;
+        *(int *)(o + 0xae) = 0;
+        *(int *)(o + 0xb2) = 0;
+        *(int *)(o + 0xb6) = 0;
+        *(int *)(o + 0xba) = 0;
+        *(int *)(o + 0xbe) = 0;
+        *(int *)(o + 0xc2) = 0;
+        *(int *)(o + 0xc6) = 0x800;
+        *(int *)(o + 0xca) = 0;
+        *(unsigned int *)(o + 0x1c) = (*(unsigned int *)(o + 0x1c) & 0xFFFDFFFF) | 0x8400;
+    }
 }
 
 void __HBMSYNClearVoiceReferences(char *self);
