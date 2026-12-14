@@ -17,9 +17,11 @@ extern void AXRegisterAuxBCallback(int, int);
 extern void AXRegisterAuxCCallback(int, int);
 extern void *AXRegisterCallback(void *);
 extern void fn_8027392C(void);
+void fn_80272EC8(char *param_1);
+
 void fn_80272EC8(char *param_1)
 {
-    int saved;
+    volatile int saved;
     void *handle;
     char *base;
 
