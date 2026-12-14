@@ -33,11 +33,12 @@ public:
 #pragma cplusplus off
 
 extern int lbl_80557CF0;
-void fn_80391380(void *obj)
+#pragma cplusplus on
+extern "C" void fn_80391380(VObj *obj)
 {
-    (*(void (***)(void *))obj)[26](obj);
+    obj->v68();
 }
-
+#pragma cplusplus off
 void* fn_80391390(void) {
     return &lbl_80557CF0;
 }
