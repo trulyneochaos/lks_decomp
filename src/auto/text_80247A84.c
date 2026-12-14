@@ -163,18 +163,27 @@ void fn_80247D38(S *p)
 
 void fn_80247D90(S *p, int v)
 {
-    int r = 0;
-    int ok = 0;
-    char *o = (char *)p->obj;
-    if (p->obj != 0 && p->ref != 0) {
-        ok = 1;
-    }
-    if (ok && *p->ref == p->id) {
-        r = 1;
-    }
-    if (r) {
-        ((struct { unsigned char pad[0x44]; unsigned char f0 : 1; unsigned char f1 : 7; } *)o)->f0 = v;
-    }
+  int r = 0;
+  int ok = 0;
+  char *o;
+  if ((p->obj != 0) && (p->ref != 0))
+  {
+    o = (char *) p->obj;
+    ok = 1;
+  }
+  if (ok && ((*p->ref) == p->id))
+  {
+    r = 1;
+  }
+  if (r)
+  {
+    ((struct 
+    {
+      unsigned char pad[0x44];
+      unsigned char f : 1;
+      unsigned char a : 7;
+    } *) o)->f = v;
+  }
 }
 
 void fn_80247DEC(S *p, int v)
