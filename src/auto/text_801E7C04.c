@@ -18,7 +18,7 @@ extern void *lbl_805575DC;
 
 typedef struct {
     int type;
-    int unk4;
+    char *unk4;
 } Arg;
 
 void fn_801E7C04(char *arg0)
