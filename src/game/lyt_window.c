@@ -64,16 +64,16 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8049376C[];
 void fn_8038EEE8(unsigned char *dst, unsigned char *self, unsigned int idx)
 {
-    unsigned char *s;
+    volatile unsigned char *entry;
     unsigned char a, b, c, d;
     if (idx >= 4) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049376C, 0x217, lbl_8049376C + 0x32d);
     }
-    s = self + idx * 4;
-    a = s[0xe8];
-    b = s[0xe9];
-    c = s[0xea];
-    d = s[0xeb];
+    entry = self + idx * 4;
+    a = entry[0xe8];
+    b = entry[0xe9];
+    c = entry[0xea];
+    d = entry[0xeb];
     dst[0] = a;
     dst[1] = b;
     dst[2] = c;
