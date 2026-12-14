@@ -3,7 +3,7 @@
 
 typedef struct S80128CD0 {
     char pad00[0x10];
-    void (*unk10)(struct S80128CD0 *);
+    void (*unk10)(void *);
     void *unk14;
     void *unk18;
     int unk1c;
