@@ -1,5 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern int fn_8005631C(int *, int);
@@ -26,10 +27,10 @@ void fn_800CD12C(float f1)
     char *res;
     volatile unsigned char *vt;
     CD12CObj *o;
-    short n;
     unsigned int i;
     float f;
     char *p;
+    short n;
 
     res = (char *)fn_8005631C(&lbl_80557568, 1);
     n = fn_8014D6A0(*(void **)(res + 0x10));
