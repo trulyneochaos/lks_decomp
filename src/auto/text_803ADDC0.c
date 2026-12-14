@@ -1687,8 +1687,8 @@ extern int __VIDimmingFlag_Enable_80558000;
 int VIEnableDimming(int enable)
 {
     int enabled = __VIDimmingFlag_Enable_80558000;
-    if (enable == 1 && SCGetScreenSaverMode() != 0) {
-        enable = 1;
+    if (enable == 1 && SCGetScreenSaverMode() == 0) {
+        enable = 0;
     }
     __VIDimmingFlag_Enable_80558000 = enable;
     return enabled;
