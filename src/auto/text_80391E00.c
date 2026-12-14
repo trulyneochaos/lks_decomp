@@ -4,7 +4,7 @@
 
 class CSub {
 public:
-    virtual void v0();
+    virtual int v0(void *);
     virtual int v2(void *);
     virtual int v1(void *);
     virtual void v3();
