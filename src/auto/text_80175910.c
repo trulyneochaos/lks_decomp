@@ -16,10 +16,10 @@ extern void fn_80181410(char *self, void *v);
 #pragma cplusplus on
 extern "C" int fn_80175910(char *self, int message)
 {
-    float v1[3];
-    float v2[3];
-    float v3[3];
-    float out[17];
+    struct Vec3 { float x, y, z; };
+    struct Mtx { float m[3][4]; };
+    Vec3 v1, v2, v3;
+    Mtx out;
     int id, value;
     class Listener {
     public:
@@ -42,8 +42,6 @@ extern "C" int fn_80175910(char *self, int message)
         virtual void reserved16() = 0;
         virtual void reserved17() = 0;
         virtual void reserved18() = 0;
-        virtual void reserved19() = 0;
-        virtual void reserved20() = 0;
         virtual void update(float *, int) = 0;
     };
     Listener *object;
@@ -53,15 +51,17 @@ extern "C" int fn_80175910(char *self, int message)
     id = fn_8016FEB0(self);
     value = fn_801722A4(self + 8);
     zero = lbl_8055AF00;
-    fn_8004CCE0(v1, zero, zero, zero);
+    fn_8004CCE0((float *)&v1, zero, zero, zero);
     zero = lbl_8055AF00;
-    fn_8004CCE0(v2, zero, zero, zero);
+    fn_8004CCE0((float *)&v2, zero, zero, zero);
     zero = lbl_8055AF04;
-    fn_8004CCE0(v3, zero, zero, zero);
+    fn_8004CCE0((float *)&v3, zero, zero, zero);
     object = (Listener *)fn_801870AC(fn_80186BE4(), (short)id);
     if (object)
-        object->update(out, value);
-    fn_80090B8C(out, v1, v2, v3);
-    fn_80181410(self + 0x10, v2);
+    {
+        object->update((float *)&out, value);
+        fn_80090B8C(&out, &v1, &v2, &v3);
+    }
+    fn_80181410(self + 0x10, &v2);
     return 1;
 }
