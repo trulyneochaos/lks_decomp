@@ -31,8 +31,7 @@ extern char lbl_80477B08[];
 extern char lbl_804A7C0C[];
 extern void fn_8023E110(Mgr *, int, void *);
 extern void fn_802B480C(void *, void *, void *);
-extern void fn_802B3458(void *, void *, void *, int);
-extern void fn_802B3914(void *, void *, void *);extern void fn_802B5850(void *);
+extern void fn_802B3458(void *, void *, void *, int);extern void fn_802B5850(void *);
 extern int memset(void *, int, unsigned long);
 extern void OSReport(const char *, ...);
 
@@ -60,10 +59,10 @@ void fn_8023E790(Mgr *self)
 
                 k = id - 0x3e8;
                 memset(buf, 0, 0x7c);
-                s = (u32 *)(buf + 8);
                 off = k * 0x24;
-                fn_802B480C((Mgr *)self->unk_0x1c70, buf, self->unk_0x24 + off + 0xe30);
-                fn_802B3458(s, (Mgr *)self->unk_0x1f1c, self->unk_0x24 + off + 0xe30, (u16)k);
+                s = (u32 *)(buf + 8);
+                fn_802B480C(self->unk_0x1c70, buf, self->unk_0x24 + off + 0xe30);
+                fn_802B3458(s, self->unk_0x1f1c, self->unk_0x24 + off + 0xe30, (u16)k);
                 p = (u8 *)s;
                 e->unk_0x0 = *(u32 *)(p + 0x8);
                 e->unk_0x4 = *(u32 *)(p + 0xc);
