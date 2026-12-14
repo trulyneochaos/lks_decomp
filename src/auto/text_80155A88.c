@@ -9,7 +9,7 @@ typedef struct Ent {
     unsigned int unk30;
     unsigned int unk34;
     unsigned int unk38;
-    unsigned int unk3C;
+    unsigned char unk3C;
     struct Ent* unk40;
 } Ent;
 
