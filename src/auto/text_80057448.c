@@ -1,6 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Unk80057448 {
+    unsigned char pad_00[0x10];
+    void *unk_10;
+} Unk80057448;
+
 #pragma use_lmw_stmw on
 extern int fn_8004B4C4(int);
 extern int fn_8014D1B0(void *);
