@@ -3,8 +3,6 @@
 
 #pragma cplusplus on
 
-#pragma cplusplus on
-
 class Obj801C91EC {
 public:
     virtual void slot08();
