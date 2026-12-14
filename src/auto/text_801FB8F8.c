@@ -60,9 +60,10 @@ int fn_801FB8F8(Arg_801FB8F8 *self)
         }
     }
     if (i != 0) {
-        char *p = *(char **)((char *)self + 0xc);
-        if (*(int *)p == 0) {
-            *(unsigned short *)(p + 4) = r;
+        int *p = *(int **)((char *)self + 0xc);
+        if (*p == 0) {
+            *(unsigned int *)(p + 1) = r & 0xffff;
         }
     }
+    return 1;
 }
