@@ -15,3 +15,10 @@ typedef struct Vec {
     float y;
     float z;
 } Vec;
+
+typedef struct Vec3p {
+    float x;
+    float y;
+    float z;
+} Vec3p;
+
