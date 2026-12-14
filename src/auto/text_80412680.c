@@ -2628,6 +2628,49 @@ void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4)
     __end_80412DB8: ;
 }
 
+extern char lbl_804CE2F8[];
+extern char lbl_804CE324[];
+extern int L2CA_ConfigRsp(void *arg, unsigned short *data);
+extern void sdp_disc_connected(unsigned char *p);
+void sdp_config_ind(unsigned int cid, unsigned char *p_buf)
+{
+    unsigned char *p = (unsigned char *)sdpu_find_ccb_by_cid(cid);
+    unsigned short len;
+
+    if (p == 0) {
+        if (sdp_cb[0x4630] >= 2)
+            ((void (*)(int, char *, int))LogMsg_1)(0xa0001, lbl_804CE2F8, cid);
+        return;
+    }
+
+    if (p_buf[2] == 0) {
+        *(unsigned short *)(p + 0x20) = 0x100;
+    } else {
+        len = *(unsigned short *)(p_buf + 4);
+        if (len > 0x100)
+            *(unsigned short *)(p + 0x20) = 0x100;
+        else
+            *(unsigned short *)(p + 0x20) = len;
+    }
+
+    p_buf[0x20] = 0;
+    p_buf[2] = 0;
+    *(unsigned short *)p_buf = 0;
+    L2CA_ConfigRsp((void *)cid, (unsigned short *)p_buf);
+
+    if (sdp_cb[0x4630] >= 4)
+        ((void (*)(int, char *, int))LogMsg_1)(0xa0003, lbl_804CE324, cid);
+
+    p[1] = p[1] | 2;
+    if ((p[1] & 2) == 0)
+        return;
+    p[0] = 3;
+    if (p[1] & 1)
+        sdp_disc_connected(p);
+    else
+        btu_start_timer(p + 8, 5, 0x1e);
+}
+
 extern char lbl_804CE398[];
 extern char lbl_804CE3C4[];
 extern void sdpu_release_ccb(unsigned char *self);
@@ -2670,6 +2713,8 @@ void sdp_data_ind(int id, int arg)
 }
 
 extern char lbl_804CE1C0[];
+extern char lbl_804CE190[];
+extern char lbl_804CE138[];
 extern void LogMsg_0(int type, const char *fmt);
 void *sdp_conn_originate(int a, int b, int c)
 {
