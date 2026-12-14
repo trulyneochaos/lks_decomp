@@ -9,10 +9,9 @@ struct Blk { int f0; int f4; int f8; int fC; };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-int fn_800FB248(void *, float *);
+int fn_800FB248(void *, void *);
 int fn_800FB230(void *);
 int fn_800FBB5C(void *);
-#pragma cplusplus on
 extern "C" void fn_800F6884(char *self, Blk *b, char *store)
 {
     int i, n;
@@ -26,7 +25,7 @@ extern "C" void fn_800F6884(char *self, Blk *b, char *store)
         float pos[4];
         int ok;
 
-        if (((Entry *)e)->v44() == 0)
+        if (((CEntry *)e)->v44() == 0)
             continue;
         fn_800FB248(e + 0xc, pos);
         ok = 0;
