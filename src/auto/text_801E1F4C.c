@@ -18,7 +18,7 @@ extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern void *lbl_80555040;
-extern char lbl_80473358[];
+extern int lbl_80473358[];
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 int fn_801E1F4C(char *self, int a, int type)
