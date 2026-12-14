@@ -1,6 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 
 #pragma cplusplus on
+typedef struct Link8038 {
+    Link8038 *next;
+    Link8038 *prev;
+} Link8038;
+
 class Returned8038 {
 public:
     unsigned char pad[0xe];
