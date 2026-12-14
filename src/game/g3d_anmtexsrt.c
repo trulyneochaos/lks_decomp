@@ -71,9 +71,7 @@ void *fn_803060EC(void)
 
 void *fn_803060F8(void *p)
 {
-    #pragma cplusplus on
-    return (char *)((AnmTexSrtRoot *)p)->V1() + 4;
-    #pragma cplusplus reset
+    return (char *)(*(void *(**const *)(void *))p)[5](p) + 4;
 }
 
 #pragma pop
@@ -129,15 +127,17 @@ void* __dt__Q34nw4r3g3d6G3dObjFv(void* p, int flag);
 void* fn_803066F8(void* p);
 void* dtor_80306738(void* p)
 {
-    #pragma cplusplus on
     if (p != 0) {
         *(int **)p = (int *)lbl_804AE548;
-        if ((int)p == 0 || ((int)p & 0x800000FF) != 0x80000000) {
-            if ((int)p != 0 && ((int)p & 0x7F0000FF) == 0x7F000000) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x9f, "something", 0);
-            }
+        if (!((int)p > 0x7F000000 && (int)p < 0x7F000001) &&
+            !((int)p > 0x7F000001 && (int)p < 0x7F000002) &&
+            !((int)p > 0x7F000002 && (int)p < 0x7F000003) &&
+            !((int)p > 0x7F000003 && (int)p < 0x7F000004) &&
+            !((int)p > 0x7F000004 && (int)p < 0x7F000005) &&
+            !((int)p > 0x7F000005 && (int)p < 0x7F000006) &&
+            !((int)p > 0x7F000006 && (int)p < 0x7F000007)) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x9f, lbl_8048A4CF + 0x12, p);
         }
-        #pragma cplusplus reset
     }
     return p;
 }
