@@ -4,7 +4,7 @@ typedef struct {
 	char pad[0x3a0];
 	int pos[3];
 	short flag;
-	char pad2[0x12];
+	char pad2[4];
 	void *one;
 	void *two;
 } VecThing;
@@ -27,7 +27,7 @@ void fn_80050034(VecThing *p, float *src) {
 	if (__fpclassifyd(src[2]) == 1)
 		isNan = 1;
 	if (isNan) {
-		*(short *)((char *)p + 0x39c) = lbl_8055AA38;
+		p->flag = lbl_8055AA38;
 		fn_8004BDB4(p->pos, fn_8004CCE0(&tmp, lbl_80558624, lbl_80558690, lbl_80558690));
 	}
 	else {
