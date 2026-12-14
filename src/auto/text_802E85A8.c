@@ -3,8 +3,8 @@
 typedef unsigned long size_t;
 
 struct ArgValue {
+    int pad0;
     int type;
-    void* pad;
     union {
         int i;
         float f;
