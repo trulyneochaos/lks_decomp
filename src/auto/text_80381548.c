@@ -8,7 +8,9 @@ public:
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void s13(); virtual void s14();
-    virtual int A(void *); virtual int B(void *);
+    virtual int A(void *); 
+    virtual void s17(); virtual void s18(); virtual void s19();
+    virtual int B(void *);
 };
 
 #pragma use_lmw_stmw on
