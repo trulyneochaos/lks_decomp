@@ -3768,19 +3768,22 @@ void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(voi
 
 void fn_80433A70(unsigned char *self, int index)
 {
+    unsigned char *slot;
+    int i;
     if (self[0x1ec] != 0) {
         WPADControlSpeaker((void *)index, 1, (void (*)(void))fn_8043387C);
-        self += index * 0x68;
-        *(int *)(self + 0x30) = 0;
-        *(int *)(self + 0x34) = 0;
-        *(int *)(self + 0x38) = 0;
-        *(int *)(self + 0x3c) = 0;
-        *(int *)(self + 0x40) = 0;
-        *(int *)(self + 0x44) = 0;
-        *(int *)(self + 0x48) = 0;
-        *(int *)(self + 0x4c) = 0;
-        self[0x5c] = 1;
-        self[0x62] = 0;
+        i = index * 0x68;
+        slot = self + i;
+        *(int *)(slot + 0x30) = 0;
+        *(int *)(slot + 0x34) = 0;
+        *(int *)(slot + 0x38) = 0;
+        *(int *)(slot + 0x3c) = 0;
+        *(int *)(slot + 0x40) = 0;
+        *(int *)(slot + 0x44) = 0;
+        *(int *)(slot + 0x48) = 0;
+        *(int *)(slot + 0x4c) = 0;
+        slot[0x5c] = 1;
+        slot[0x62] = 0;
     }
 }
 
