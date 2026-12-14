@@ -619,13 +619,12 @@ signed char fn_8044A5E0(void *self)
 
 Rgb3 fn_8044A62C(void *self, unsigned short code)
 {
+    char *base = *(char **)((char *)self + 0x14);
     unsigned short *node;
     unsigned short index;
-    char *data;
     unsigned short *range;
     Rgb3 *width;
-    data = *(char **)((char *)self + 0x14);
-    for (node = *(unsigned short **)(data + 0x10); node != 0;
+    for (node = *(unsigned short **)(base + 0x10); node != 0;
          node = *(unsigned short **)((char *)node + 8)) {
         if (node[0] <= code && code <= node[1]) {
             index = fn_8044A7C8(self, node, code);
@@ -634,17 +633,16 @@ Rgb3 fn_8044A62C(void *self, unsigned short code)
     }
     index = 0xffff;
 found:
-    if (index == 0xffff)
+    if (index == (unsigned short)-1)
         index = *(unsigned short *)(*(char **)((char *)self + 0x14) + 2);
-    data = *(char **)((char *)self + 0x14);
-    for (range = *(unsigned short **)(data + 0xc); range != 0;
+    for (range = *(unsigned short **)(*(char **)((char *)self + 0x14) + 0xc); range != 0;
          range = *(unsigned short **)((char *)range + 4)) {
         if (range[0] <= index && index <= range[1]) {
             width = (Rgb3 *)((char *)range + 8) + (index - range[0]);
             goto done;
         }
     }
-    width = (Rgb3 *)(data + 4);
+    width = (Rgb3 *)(*(char **)((char *)self + 0x14) + 4);
 done:
     return *width;
 }
@@ -754,9 +752,7 @@ int fn_8044A9F0(int unused, int cmd, float *args)
 #pragma pop
 extern double __fsel(double, double, double);
 #pragma cplusplus on
-extern "C" float fn_8044B170(void *);
-extern "C" int fn_8044B1FC(char *);
-extern "C" double __fsel(double, double, double);
+extern double __fsel(double, double, double);
 #pragma dont_inline on
 #pragma fp_contract off
 extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
@@ -778,12 +774,12 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
             float f6 = out[1];
             float f7 = out[0];
             float f5 = out[2];
-            float t0 = out[1] - f6;
+            float t0 = f6 - f6;
             float t1 = f5 - f7;
-            out[1] = __fsel(t0, f6, out[1]);
+            out[1] = __fsel(t0, f6, f6);
             out[0] = __fsel(t1, f7, f5);
             out[2] = __fsel(t1, f5, f7);
-            out[3] = __fsel(t0, out[1], f6);
+            out[3] = __fsel(t0, f6, f6);
         }
         return 3;
     }
@@ -811,13 +807,13 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
                 float f2 = out[1];
                 float f6 = out[0];
                 float f4 = out[2];
-                float f0 = f2 + out[1];
+                float f0 = f2 + f2;
                 float f1 = f4 - f6;
-                float f3 = f0 - f2;
+                float f3 = f0 - f0;
                 out[0] = __fsel(f1, f6, f4);
                 out[2] = __fsel(f1, f4, f6);
-                out[1] = __fsel(f3, f2, f0);
-                out[3] = __fsel(f3, f0, f2);
+                out[1] = __fsel(f3, f2, f2);
+                out[3] = __fsel(f3, f2, f2);
             }
             return 1;
         }
