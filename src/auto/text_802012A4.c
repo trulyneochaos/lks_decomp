@@ -55,10 +55,10 @@ static float arg_float(FArg* s)
         ArgNameTable names;
         char message[64];
         const char** p = lbl_80473A48;
-        names.p[0] = p[0];
-        names.p[1] = p[1];
-        names.p[2] = p[2];
-        names.p[3] = p[3];
+        names.p[0] = *p++;
+        names.p[1] = *p++;
+        names.p[2] = *p++;
+        names.p[3] = *p;
         sprintf(message, lbl_8049D6D8, names.p[s->kind]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, message);
