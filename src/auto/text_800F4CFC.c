@@ -20,7 +20,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void v13();
+    virtual void v13(int);
 };
 
 class VHolder800F4CFC {
