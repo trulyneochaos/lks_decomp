@@ -11,7 +11,7 @@ extern "C" void* fn_80182B9C(void*);
 extern "C" void fn_80182BAC(void*, void*);
 extern "C" void* fn_80182794(void*);
 extern "C" void* fn_80182BB4(void*, void*);
-extern "C" void fn_80182BBC(void*, void*, char*, char*, char*);
+extern "C" void fn_80182BBC(void*, void*, char*, char*, void*);
 extern "C" int fn_80182884(void*, void*, short);
 extern "C" int fn_80182F84(void*, void*, char*);
 class B8 {
