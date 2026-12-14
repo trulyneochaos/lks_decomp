@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+extern "C" void fn_80145414(char *);
 class VObj80145414 {
 public:
     virtual short v08(); virtual void v0C(); virtual short v10(); virtual void v14();
@@ -25,3 +26,20 @@ extern "C" int fn_8014A978(void);
 extern "C" void fn_8014B214(int, short);
 extern "C" void fn_80148B54(void *, int);
 
+void fn_80145414(char *self)
+{
+    float pos[2];
+    short id;
+    void *obj;
+
+    id = (short)fn_8014D1C8((int)fn_8014E8E0(lbl_80557800, ((VObj80145414 *)((void **)self)[4])->v28()));
+    if (fn_801450A8(self, id, 0, pos, (float *)(self + 0xe0)) == 0) {
+        (*(VObj80145414 **)(self + 0x10))->v7C(lbl_80467527 + 0x7d, 0x11);
+        *(int *)(self + 0xd4) = -1;
+    } else {
+        fn_80152504(self + 0x1c, *(float *)(self + 0xe0), lbl_8055A8E4);
+        obj = *(void **)(self + 0x10);
+        fn_8014B214(fn_8014A978(), ((VObj80145414 *)obj)->v10());
+        fn_80148B54(obj, 0);
+    }
+}
