@@ -39,14 +39,12 @@ int fn_800A44EC(Obj *a, Obj *b)
 {
     Vec3 v1;
     Vec3 v2;
-    Obj *pa = (Obj *)a;
-    Obj *pb = (Obj *)b;
 
-    v1.x = pa->pos.x - lbl_804D9990.x;
-    v1.y = pa->pos.y - lbl_804D9990.y;
-    v1.z = pa->pos.z - lbl_804D9990.z;
-    v2.x = pb->pos.x - lbl_804D9990.x;
-    v2.y = pb->pos.y - lbl_804D9990.y;
-    v2.z = pb->pos.z - lbl_804D9990.z;
+    v1.x = a->pos.x - lbl_804D9990.x;
+    v1.y = a->pos.y - lbl_804D9990.y;
+    v1.z = a->pos.z - lbl_804D9990.z;
+    v2.x = b->pos.x - lbl_804D9990.x;
+    v2.y = b->pos.y - lbl_804D9990.y;
+    v2.z = b->pos.z - lbl_804D9990.z;
     return PSVECMag(&v2) < PSVECMag(&v1);
 }
