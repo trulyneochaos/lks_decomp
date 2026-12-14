@@ -38,7 +38,9 @@ void fn_800E13F4(Obj *self, char *arg)
   Blob3 u;
   char *p;
   float f0, f1, f2, f3, f4, f5;
+  float s;
   int n;
+  char *a = arg;
 
   if (self->flag != 0 && self->arg != 0)
   {
@@ -58,8 +60,9 @@ void fn_800E13F4(Obj *self, char *arg)
         f3 = *(float *)(f + 0x18);
         f4 = *(float *)(f + 0x1c);
         f5 = *(float *)(f + 0x20);
+        s = f0 + lbl_80559DAC;
         t.a = *(int *)&f2;
-        t.b = *(int *)&f0;
+        t.b = *(int *)&s;
         t.c = *(int *)&f1;
         fn_8007E818(*(void **)&self->arg, &t);
         u.a = *(int *)&f3;
