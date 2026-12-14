@@ -8,13 +8,13 @@ typedef struct {
     unsigned char unk_0xc[0x4c];
 } Unk800E3BD0;
 
-int fn_800E3B20(const short *obj);
+int fn_800E3B20(const Unk800E3BD0 *obj);
 void fn_8004BDB4(void *dst, int arg);
 #pragma use_lmw_stmw on
 void fn_800E3BD0(unsigned char *obj, int arg)
 {
-    if (fn_800E3B20((const short *)obj) == 0) {
-        *(short *)obj = 3;
-        fn_8004BDB4((int *)(obj + 12), arg);
+    if (fn_800E3B20((const Unk800E3BD0 *)obj) == 0) {
+        ((Unk800E3BD0 *)obj)->unk_0x0 = 3;
+        fn_8004BDB4(obj + 12, arg);
     }
 }
