@@ -151,10 +151,6 @@ extern int fn_8028B170(void *p, const char *name, FileInfo8028 **fileInfo);
 
 // --- auto/text_8028A43C.c
 #pragma push
-extern unsigned int strlen(const char *);
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void strncpy(void *, const char *, unsigned int);
-extern char lbl_8047CED8[];
 void fn_8028A43C(int self, char *name)
 {
     unsigned int len = strlen(name);
