@@ -12,7 +12,6 @@ typedef struct {
 
 extern void fn_8014C0C0(void *self, void *arg);
 
-unsigned short unk8;
 void fn_8014C078(Obj_8014C078 *self)
 {
     if (self->unk8 != 0) {
