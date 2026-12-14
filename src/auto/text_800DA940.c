@@ -50,27 +50,25 @@ public:
 #pragma global_optimizer off
 
 #pragma cplusplus on
-void fn_800DA940(char *self, int id, char *receiver)
+extern "C" void fn_800DA940(char *self, int id, Rcv800DA940 *receiver)
 {
     Vec3f pos;
-    char *obj;
-    char *comp;
+    Obj800DA940 *obj;
+    Comp800DA940 *comp;
 
     if (*(unsigned char *)(self + 0x18) != 0 && *(unsigned char *)(self + 0x18) < 0xff) {
-        obj = (char *)fn_8005631C(&lbl_80557568, 1);
+        obj = (Obj800DA940 *)fn_8005631C((void *)lbl_80557568, 1);
         if (obj != 0) {
-            (*(void (**)(char *, Vec3f *))(*(int *)obj + 0x18))(obj, &pos);
-            if ((1.0f - fn_80056880(&pos, (Vec3f *)(self + 0x980))) > 0.0f) {
+            obj->slot18(&pos);
+            if (!(lbl_80559CAC < fn_80056880(&pos, (Vec3f *)(self + 0x980)))) {
                 switch (id) {
                 case 0:
                 case 1:
                 case 4:
-                    comp = self + 0x24;
+                    comp = (Comp800DA940 *)(self + 0x24);
                     if (comp != 0) {
                         if (fn_8007C0BC(comp) != 0) {
-                            (*(void (**)(char *, int, int))(*(int *)receiver + 0x34))(receiver,
-                                *(int *)(receiver + 0xe4),
-                                (*(int (**)(char *))(*(int *)comp + 0x1c))(comp));
+                            receiver->slot34(((int *)receiver)[0x39], comp->slot1C());
                         }
                     }
                     break;
