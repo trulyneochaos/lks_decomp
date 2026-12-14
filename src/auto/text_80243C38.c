@@ -7,6 +7,9 @@ int fn_80090AD4(const char *, const char *);
 void fn_80244298(void *, void *, int, void *);
 void fn_80247A84(void *, void *);
 void *dtor_80247A44(void *, int);
+extern const float lbl_8055CA68;
+extern const float lbl_8055CA74;
+
 typedef struct {
     unsigned char a : 1, b : 1, c : 1, d : 1, e : 4;
     unsigned char pad;
