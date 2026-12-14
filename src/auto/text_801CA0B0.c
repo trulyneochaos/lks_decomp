@@ -14,24 +14,28 @@ extern void OSReport(const char *, ...);
 void fn_801CA0B0(int a, unsigned char **cursor)
 {
     const char *name = fn_801CB904(0, lbl_80555F58);
+    unsigned char *p;
     int v;
     unsigned char b8;
     unsigned char b9;
+    unsigned short val;
 
     if (name != 0) {
         v = (unsigned short)strtoul(name, 0, 10);
         if (v == 0) {
             v = 2;
         }
-        *(*cursor) = 0x1d;
-        *cursor = *cursor + 1;
-        *(*cursor) = 0xc;
-        *cursor = *cursor + 1;
+        p = *cursor;
+        *p = 0x1d;
+        *cursor = p + 1;
+        p[1] = 0xc;
+        *cursor = p + 2;
         b9 = 0;
         b8 = 0;
         fn_80099774(fn_80099334(), &b9, &b8);
-        OSReport(lbl_80472BDD + 0x5b, b8 + lbl_804A5DA9[0], b9, v);
-        *(unsigned short *)*cursor = 0;
+        val = b9 << 8 | v;
+        OSReport(lbl_80472BDD + 0x5b, lbl_804A5DA9, val);
+        *(unsigned short *)*cursor = val;
         *cursor = *cursor + 2;
     }
 }
