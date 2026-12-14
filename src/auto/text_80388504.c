@@ -10,21 +10,24 @@ extern char lbl_804A2676[];
 extern char lbl_804A2643[];
 void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 
-Vec2 *fn_80388504(Vec2 *dst, char *g, unsigned int idx)
+void fn_80388504(Vec2 *dst, char *g, unsigned int idx)
 {
-    unsigned int i, len;
+    char *e;
+    float x, y;
 
     if (idx >= (*(unsigned int *)(g + 0x3c) >> 28)) {
-        (Panic__Q24nw4r2dbFPCciPCce(lbl_804A2676, 0x3d, lbl_804A2643), i = idx);
-        len = 0;
         dst->x = 0.0f;
         dst->y = 0.0f;
-        while (i < len) { }
+        goto end;
     }
-    {
-        char *e = *(char **)(g + 0x40) + idx * 0x1c;
-        dst->x = (float)*(unsigned short *)(e + 8);
-        dst->y = (float)*(unsigned short *)(e + 0xa);
+    if (idx >= (*(unsigned int *)(g + 0x3c) >> 28)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A2676, 0x79, lbl_804A2643);
     }
-    return dst;
+    e = *(char **)(g + 0x40) + idx * 0x1c;
+    y = (float)*(unsigned short *)(e + 0xa);
+    x = (float)*(unsigned short *)(e + 8);
+    dst->y = y;
+    dst->x = x;
+end:
+    ;
 }
