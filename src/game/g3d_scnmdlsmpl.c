@@ -229,6 +229,42 @@ int fn_8031D6F0(char *self, unsigned int arg1, unsigned int arg2, unsigned int a
     }
     return 0;
 }
+
+#pragma global_optimizer on
+#pragma cplusplus on
+extern "C" int fn_8031E1B4(char *self, ScnMdlAnmObj *obj)
+{
+    if (!obj)
+        return 0;
+    ScnMdlAnmObj **anim = (ScnMdlAnmObj **)(self + 0x128);
+    if (obj == anim[0]) {
+        anim[0]->G3dProc(0x10003, 0, self);
+        anim[0] = 0;
+        return 1;
+    }
+    if (obj == anim[1]) {
+        anim[1]->G3dProc(0x10003, 0, self);
+        anim[1] = 0;
+        return 1;
+    }
+    if (obj == anim[2]) {
+        anim[2]->G3dProc(0x10003, 0, self);
+        anim[2] = 0;
+        return 1;
+    }
+    if (obj == anim[3]) {
+        anim[3]->G3dProc(0x10003, 0, self);
+        anim[3] = 0;
+        return 1;
+    }
+    if (obj == anim[4]) {
+        anim[4]->G3dProc(0x10003, 0, self);
+        anim[4] = 0;
+        return 1;
+    }
+    return 0;
+}
+
 #pragma pop
 
 #pragma pop
