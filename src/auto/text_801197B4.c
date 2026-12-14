@@ -7,6 +7,13 @@ typedef struct Entry801197B4 {
     unsigned short prm;
 } Entry801197B4;
 
+typedef struct List801197B4 {
+    char pad0[0xc];
+    unsigned char count;
+    char pad1[0x2];
+    Entry801197B4 entries[1];
+} List801197B4;
+
 /* one of the object's 0x32 registered handles */
 typedef struct Handle801197B4 {
     void *id;
@@ -33,43 +40,38 @@ extern void *fn_800EC4AC(void *);
 extern unsigned char fn_8014D0B8(void *);
 extern void *fn_801011B8(void *);
 #pragma use_lmw_stmw on
-int fn_801197B4(char *self)
+int fn_801197B4(Unk801197B4 *self)
 {
-    char *list;
-    char *entry;
+    Entry801197B4 *list;
     void *other;
-    void *unk;
-    void *obj;
+    Slot801197B4 *slot;
     int prm;
     int found;
     int i;
-    int j;
+    unsigned int j;
 
-    unk = *(void **)(self + 0xaf0);
-    if (unk != 0) {
-        if ((*(unsigned int (**)(void *))(*(int *)unk + 0x34))(unk) != 0) {
-            list = (char *)fn_801011B8(*(void **)(self + 0xaf0));
+    if (self->unk_af0 != 0) {
+        if ((*(unsigned int (**)(void *))(*(int *)self->unk_af0 + 0x34))(self->unk_af0) != 0) {
+            list = (Entry801197B4 *)fn_801011B8(self->unk_af0);
             if (list != 0) {
-                list += 0xc;
                 other = (void *)fn_800AEE70();
                 found = 0;
-                j = 0;
-                while (j < (unsigned int)*(unsigned char *)(list - 0xc + 0x14)) {
-                    prm = (signed char)(unsigned char)*(short *)(list + j * 2 + 0x16);
+                for (j = 0; j < self->count; j++) {
+                    prm = (signed char)(unsigned char)list[j].prm;
                     if (prm > 0) {
                         for (i = 0; i < 0x32; i++) {
-                            if (*(unsigned int *)(self + 0x758 + i * 4) == 0xffff0000) {
+                            if ((unsigned int)self->handles[i].id == 0xffff0000) {
                                 continue;
                             }
-                            obj = fn_800B3E98(other, *(void **)(self + 0x758 + i * 4));
-                            if (obj == 0) {
+                            slot = (Slot801197B4 *)fn_800B3E98(other, self->handles[i].id);
+                            if (slot == 0) {
                                 continue;
                             }
-                            obj = fn_800EC4AC((char *)obj + 0x10);
-                            if (obj == 0) {
+                            slot = (Slot801197B4 *)fn_800EC4AC((char *)slot + 0x10);
+                            if (slot == 0) {
                                 continue;
                             }
-                            if ((unsigned int)prm == (unsigned int)fn_8014D0B8(*(void **)((char *)obj + 0x10))) {
+                            if ((unsigned int)prm == (unsigned int)fn_8014D0B8(slot->obj)) {
                                 found = 1;
                                 break;
                             }
@@ -78,9 +80,8 @@ int fn_801197B4(char *self)
                             break;
                         }
                     }
-                    j++;
                 }
-                if (found) {
+                if (found != 0) {
                     return 0;
                 }
             }
