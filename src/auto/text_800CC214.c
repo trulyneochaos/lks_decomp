@@ -21,8 +21,8 @@ void* fn_800CC214(void* p) {
     fn_800E118C(c + 0x50);
     fn_802BB988(c + 0x31c);
     fn_800D85F4(c + 0x33c);
-    *(int*)(c + 0x334) = 0;
     *(char*)(c + 0x338) = 0;
+    *(int*)(c + 0x334) = 0;
     return p;
 }
 
