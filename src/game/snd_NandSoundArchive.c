@@ -68,7 +68,6 @@ Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
 
 }
 
-int NANDClose(void *);
 int NANDOpen(const char *, void *);
 int fn_802825B4(unsigned char *self, char *path, unsigned int len)
 {
