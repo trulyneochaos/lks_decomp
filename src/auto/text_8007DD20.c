@@ -12,7 +12,7 @@ extern char lbl_8045FDD0[];
 extern char lbl_80498108[];
 extern int fn_8007C0BC(void *);
 extern int fn_803307F8(void *, int);
-extern int fn_8007DE50(void *, int *, int *);
+extern int fn_8007DE44(void *, int *, void *);
 extern void fn_8007FC28(void *, void *);
 extern void fn_8007FBD8(void *, void *);
 extern void fn_8007D9F4(void *, void *, int);
@@ -40,9 +40,8 @@ int fn_8007DD20(char *self, char *entry)
     }
     if (fn_8007C0BC(self) != 0) {
         f = fn_803307F8(&c, 0);
-        e = 0;
-        fn_8007DE50(self, &e, &f);
-        if (f == 0) {
+        g = fn_8007DE50(self, &f, &e);
+        if (g == 0) {
             OSReport(lbl_8045FDD0 + 0x101, lbl_80498108);
             return 0;
         }
