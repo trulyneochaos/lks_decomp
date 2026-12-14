@@ -9,8 +9,7 @@ extern "C" void fn_8010F9B4(void *);
 extern "C" void fn_8010FE08(void *);
 
 struct CtorEntry {
-    int unk0;
-    char data[0x1c];
+    char data[0x54];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
     CtorEntry();
@@ -18,7 +17,8 @@ struct CtorEntry {
 };
 
 struct FCD0Node {
-    char data[0x54];
+    int unk0;
+    char data[0x50];
 };
 
 struct FCD0Mgr {
@@ -29,3 +29,40 @@ struct FCD0Mgr {
     FCD0Node *head;
     FCD0Node *tail;
 };
+
+#pragma cplusplus on
+extern "C" void fn_8010FCD0(FCD0Mgr *self, void *heap, unsigned int count)
+{
+    FCD0Node *node;
+    unsigned int i;
+
+    self->count = count;
+    if (heap != 0) {
+        CtorEntry *p = new (heap) CtorEntry[count];
+        fn_803C7660(0, 0, 0);
+        self->array = (FCD0Node *)p;
+    } else {
+        self->array = 0;
+    }
+    self->unk_c = 0;
+    self->unk_8 = 0;
+    self->tail = 0;
+    self->head = 0;
+    node = self->array;
+    for (i = 0; i < self->count; i++) {
+        if (self->tail == 0) {
+            self->tail = node;
+            node->data[0] = 0;
+            self->tail->data[0] = 0;
+            self->head = self->tail;
+        } else {
+            node->data[0] = 0;
+            node->data[0] = 0;
+            self->tail->data[0] = 0;
+            self->tail = node;
+        }
+        node++;
+    }
+    self->unk_c = 0;
+    self->unk_8 = 0;
+}
