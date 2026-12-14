@@ -12,6 +12,7 @@ extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *p, void *q);
+typedef struct { void *p[4]; } T4_801FB8F8;
 
 void fn_801FB8F8(char *self)
 {
