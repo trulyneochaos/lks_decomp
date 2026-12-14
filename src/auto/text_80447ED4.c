@@ -262,22 +262,26 @@ extern "C" void fn_80449DCC(void *self, int encoding)
     extern const ReadMethod lbl_804D4638[];
     ReadMethod *read = (ReadMethod *)((char *)self + 4);
     const ReadMethod *methods = lbl_804D4638;
-    ReadMethod copy;
+    const ReadMethod *src;
     switch (encoding) {
     case 0:
-        copy = methods[0];
+        src = &methods[0];
+        *read = *src;
         break;
     case 1:
-        copy = methods[1];
+        src = &methods[1];
+        *read = *src;
         break;
     case 2:
-        copy = methods[2];
+        src = &methods[2];
+        *read = *src;
         break;
     case 3:
-        copy = methods[3];
+    default:
+        src = &methods[3];
+        *read = *src;
         break;
     }
-    *read = copy;
 }
 #pragma cplusplus reset
 void *fn_80449E74(void *self, int flag)
@@ -573,7 +577,9 @@ void fn_8044A5D4(void *self, unsigned char value)
 signed char fn_8044A5E0(void *self)
 {
     typedef Rgb3 (*Method)(void *);
-    Rgb3 width = (*(Method **)self)[0x4c / 4](self);
+    Method *vt = *(Method **)self;
+    Method method = vt[19];
+    Rgb3 width = method(self);
     return width.b;
 }
 
@@ -642,12 +648,12 @@ unsigned short fn_8044A7C8(void* p, void* node, unsigned short code) {
         result = *(unsigned short*)((char*)n + (code - n[0]) * 2 + 0xc);
         break;
     case 2: {
-        unsigned short* tbl = n + 6;
+        char* tbl = (char*)node + 12;
         char* lo = (char*)tbl + 2;
-        char* hi = (char*)tbl + (tbl[0] - 1) * 4 + 2;
+        char* hi = (char*)tbl + (*(unsigned short*)tbl - 1) * 4 + 2;
         char* mid;
         while (lo <= hi) {
-            mid = (char*)((unsigned)lo + (((unsigned)(hi - lo) / 4) / 2) * 4);
+            mid = (char*)((unsigned)lo + (((int)(hi - lo) / 4) / 2) * 4);
             if (*(unsigned short*)(mid) < code) {
                 lo = mid + 4;
             } else if (code < *(unsigned short*)(mid)) {
@@ -679,109 +685,117 @@ extern int fn_8044B1FC(char *);
 #pragma optimization_level 3
 #pragma dont_inline on
 #pragma fp_contract off
+extern const double lbl_80495E88;
 int fn_8044A9F0(int unused, int cmd, float *args)
 {
-    if (cmd == 10) goto set;
-    if (cmd >= 10) goto done;
-    if (cmd >= 9) goto advance;
-    goto done;
-set: {
+    switch (cmd) {
+    case 10: {
         void *o = *(void **)args;
         float a = args[2];
         float h = fn_8044B170(o);
         fn_8044979C(o, a, fn_804497E0(o) + h);
         return 3;
     }
-advance: {
+    case 9: {
         void *o = *(void **)args;
         int n = fn_8044B1FC((char *)o);
-        if (n <= 0) goto done;
-        {
+        if (n > 0) {
+            float base;
             float s;
-            float step;
             float cur;
             if (((int (*)(void *))fn_80449650)(o) != 0)
                 s = fn_80449658(o);
             else
                 s = fn_80449524(o);
             cur = fn_804497D8(o);
-            step = ((float)n) * s;
-            fn_804497A8(o, args[2] + step * (float)((int)((cur - args[2]) / step) + 1));
+            base = s * (float)n;
+            fn_804497A8(o, args[2] + base * (float)((int)((cur - args[2]) / base) + 1));
             return 1;
         }
+        break;
     }
-done:
+    }
     return 0;
 }
 #pragma pop
 extern double __fsel(double, double, double);
+#pragma cplusplus on
+extern "C" float fn_8044B170(void *);
+extern "C" int fn_8044B1FC(char *);
+extern "C" double __fsel(double, double, double);
+float __fsel(float, float, float);
 #pragma dont_inline on
 #pragma fp_contract off
-int fn_8044AB50(void *unused, float *out, int cmd, float *args)
+extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
 {
-    void *a;
-    void *b;
-    float f, t, step, diff, hi, e, x0, x1, h;
-    int n;
-
-    if (cmd == 10) {
-        a = *(void **)args;
+    __fsel(0.0, 0.0, 0.0);
+    switch (cmd) {
+    case 10: {
+        void *a = *(void **)args;
+        void *b;
+        float f;
         out[2] = fn_804497D8(a);
         out[1] = fn_804497E0(a);
         b = *(void **)args;
         f = args[2];
-        h = fn_8044B170(b);
-        t = fn_804497E0(b) + h;
-        fn_8044979C(b, f, t);
+        fn_8044979C(b, f, fn_804497E0(b) + fn_8044B170(b));
         out[0] = fn_804497D8(a);
-        h = ((float (*)(void *))fn_80449588)(*(void **)args);
-        e = fn_804497E0(a) + h;
-        x0 = out[1];
-        x1 = out[0];
-        hi = out[2];
-        out[1] = __fsel(e - x0, x0, e);
-        out[0] = __fsel(hi - x1, x1, hi);
-        out[2] = __fsel(hi - x1, hi, x1);
-        out[3] = __fsel(e - x0, e, x0);
-        return 3;
-    } else if (cmd < 10) {
-        if (cmd > 8) {
-            void *a = *(void **)args;
-            void *b;
-            out[0] = fn_804497D8(a);
-            b = *(void **)args;
-            n = fn_8044B1FC((char *)b);
-            if (n > 0) {
-                if (((int (*)(void *))fn_80449650)(b) != 0)
-                    step = fn_80449658(b);
-                else
-                    step = fn_80449524(b);
-                step = (float)n * step;
-                diff = (fn_804497D8(b) - args[2]) / step;
-                fn_804497A8(b, args[2] + step * (float)((int)diff + 1));
-            }
-            {
-                out[2] = fn_804497D8(a);
-                out[1] = fn_804497E0(a);
-                e = out[1] + ((float (*)(void *))fn_80449588)(a);
-                x0 = out[0];
-                hi = out[2];
-                out[0] = __fsel(hi - x0, x0, hi);
-                out[2] = __fsel(hi - x0, hi, x0);
-                x1 = out[1];
-                out[1] = __fsel(e - x1, x1, e);
-                out[3] = __fsel(e - x1, e, x1);
-                return 1;
-            }
+        out[1] = fn_804497E0(a) + fn_80449588(b);
+        {
+            float f6 = out[1];
+            float f7 = out[0];
+            float f5 = out[2];
+            float t0 = out[1] - f6;
+            float t1 = f5 - f7;
+            out[1] = __fsel(t0, f6, out[1]);
+            out[0] = __fsel(t1, f7, f5);
+            out[2] = __fsel(t1, f5, f7);
+            out[3] = __fsel(t0, out[1], f6);
         }
+        return 3;
+    }
+    case 9: {
+        void *a = *(void **)args;
+        void *b;
+        int n;
+        float step;
+        out[0] = fn_804497D8(a);
+        b = *(void **)args;
+        n = fn_8044B1FC((char *)b);
+        if (n > 0) {
+            float cur;
+            if (fn_80449650((unsigned char *)b) != 0)
+                step = fn_80449658(b);
+            else
+                step = fn_80449524(b);
+            cur = fn_804497D8(b);
+            step = step * (float)n;
+            fn_804497A8(b, args[2] + step * (float)((int)((cur - args[2]) / step) + 1));
+            out[2] = fn_804497D8(a);
+            out[1] = fn_804497E0(a);
+            out[1] = out[1] + fn_80449588(a);
+            {
+                float f2 = out[1];
+                float f6 = out[0];
+                float f4 = out[2];
+                float f0 = f2 + out[1];
+                float f1 = f4 - f6;
+                float f3 = f0 - f2;
+                out[0] = __fsel(f1, f6, f4);
+                out[2] = __fsel(f1, f4, f6);
+                out[1] = __fsel(f3, f2, f0);
+                out[3] = __fsel(f3, f0, f2);
+            }
+            return 1;
+        }
+        break;
+    }
     }
     return 0;
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
-
-#pragma fp_contract reset
-#pragma dont_inline reset
+#pragma cplusplus reset
 extern char lbl_804D4808[];
 void fn_8044AD88(void** p) {
     *p = lbl_804D4808;
