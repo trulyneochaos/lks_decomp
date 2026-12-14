@@ -15,7 +15,7 @@ void fn_8019DE08(int, int);
 void fn_8019E050(void);
 void fn_8019DF48(void);
 void fn_8019DF28(void);
-extern void (*jumptable_804A4C18[])(void);
+typedef void (*HandlerFn)(void);
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
