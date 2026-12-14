@@ -1157,17 +1157,35 @@ unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
     unsigned int c;
     unsigned int d;
     c = *src;
-    if (c != 0) src++;
-    if (c < 0xd800 || c > 0xdfff) {
-        *dst = c;
-        return src;
+    if (c != 0) {
+        src++;
+        if (c < 0xd800 || c > 0xdfff) {
+            *dst = c;
+        } else if (c > 0xdbff) {
+            src = 0;
+        } else {
+            d = *src;
+            src++;
+            if (d < 0xdc00 || d > 0xdfff) src = 0;
+            else *dst = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
+        }
+    } else {
+        src = 0;
     }
-    if (c > 0xdbff) return 0;
-    d = *src;
-    src++;
-    if (d < 0xdc00 || d > 0xdfff) return 0;
-    *dst = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
     return src;
+}
+
+unsigned char OSUTF32toANSI(unsigned int c)
+{
+    int i;
+    if (c <= 0xff) return c;
+    if (c < 0x80 || c > 0x9f) return 0;
+    if (c >= 0x152 && c <= 0x2122) {
+        for (i = 0; i < 0x20; i++) {
+            if (UcsAnsiTable[i] == c) return i + 0x80;
+        }
+    }
+    return 0;
 }
 
 void fn_803C5020(void);
@@ -1232,27 +1250,42 @@ extern void PlayRecordCallback_803A403C(int, int);
 ResetCb fn_803A397C(ResetCb callback) {
     ResetCb prev;
     int enabled;
+    int enabled2;
     enabled = OSDisableInterrupts();
     prev = ResetCallback_80557E04;
-    if (callback != 0) {
-        *(volatile ResetCb*)&ResetCallback_80557E04 = callback;
+    if (callback) {
+        ResetCallback_80557E04 = callback;
     } else {
-        *(volatile ResetCb*)&ResetCallback_80557E04 = __OSDefaultResetCallback;
+        ResetCallback_80557E04 = __OSDefaultResetCallback;
     }
     if (StmEhRegistered_80557DF8 == 0) {
-        int e2 = OSDisableInterrupts();
+        enabled2 = OSDisableInterrupts();
         if (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void*)__OSStateEventHandler, 0) == 0) {
-            *(volatile int*)&StmEhRegistered_80557DF8 = 1;
+            StmEhRegistered_80557DF8 = 1;
         } else {
-            *(volatile int*)&StmEhRegistered_80557DF8 = 0;
+            StmEhRegistered_80557DF8 = 0;
         }
-        OSRestoreInterrupts(e2);
+        OSRestoreInterrupts(enabled2);
     }
     OSRestoreInterrupts(enabled);
     if (prev == __OSDefaultResetCallback) {
         return 0;
     }
     return prev;
+}
+
+extern char lbl_804BFBD0[];
+extern char lbl_804BFBDC[];
+extern char lbl_804BFC14[];
+void __OSHotReset(void)
+{
+    *(volatile unsigned short *)0xCC002002 = 0;
+    if (StmReady_80557DEC == 0) {
+        OSPanic(lbl_804BFBD0, 0x17c, lbl_804BFC14);
+    }
+    IOS_Ioctl(StmImDesc_80557DF0, 0x2001, StmImInBuf, 0x20, StmImOutBuf, 0x20);
+    OSDisableInterrupts();
+    ICFlashInvalidate();
 }
 
 extern unsigned char StmVdInBuf[];
@@ -1365,6 +1398,23 @@ int __OSWriteStateFlags(void *flags)
         }
         return 0;
     }
+    return 0;
+}
+
+extern char lbl_804BFBDC[];
+extern int IOS_Ioctl(int, int, void *, int, void *, int);
+int NWC24iSynchronizeRtcCounter(int flag)
+{
+    long long bias;
+    long long t;
+    if (SCCheckStatus() != 2) {
+        return -1;
+    }
+    if (SCGetCounterBias(&bias) != 0) {
+        return -1;
+    }
+    t = OSGetTime() / (*(unsigned long *)0x800000F8 >> 2) - bias;
+    fn_803A4D58(t, flag ? 0 : 1);
     return 0;
 }
 
