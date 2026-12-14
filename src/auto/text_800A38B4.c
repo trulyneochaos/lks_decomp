@@ -8,6 +8,7 @@ typedef struct { int pad0; int unk_4; int unk_8; float unk_c; } Q;
 typedef struct { float x, y, z; } Vec3;
 
 extern float lbl_80559258;
+extern float PSVECMag(const void *v);
 
 static inline float vecMag3(Vec3 *v)
 {
