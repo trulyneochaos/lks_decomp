@@ -164,6 +164,62 @@ void fn_8027C728(unsigned char *p)
         p[0x35] = 0;
     }
 }
+
+void __register_global_object(void *, void *, void *, void *);
+void __dt__Q44nw4r3snd6detail14ChannelManagerFv(void *, int);
+void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
+extern char lbl_804A8F24[];
+extern char lbl_804A8F00[];
+extern char lbl_80557AB8[];
+extern char lbl_804DFA18[];
+extern char lbl_804DFA08[];
+void fn_8027C79C(char *self)
+{
+    int (*fp)(void *, int);
+    char *node;
+
+    if (*(void **)(self + 0xec) != 0) {
+        fn_80299C8C(*(void **)(self + 0xec));
+        fn_80299908(*(void **)(self + 0xec));
+        fp = *(int (**)(void *, int))(self + 0xdc);
+        *(void **)(self + 0xec) = 0;
+        *(char *)(self + 0x35) = 0;
+        *(char *)(self + 0x36) = 0;
+        if (fp != 0) {
+            fp(self, 0);
+        }
+        if (*(void **)(self + 0xe4) != 0) {
+            char *p = *(char **)(self + 0xe4);
+            void (**vt)(void *, void *) = *(void (***)(void *, void *))p;
+            vt[3](p, *(void **)(self + 0xe8));
+        }
+        if (*(unsigned char *)(self + 0x37) != 0) {
+            *(char *)(self + 0x37) = 0;
+            if (lbl_80557AB8[0] == 0) {
+                node = (char *)lbl_804DFA18;
+                *(int *)(node + 8) = 0;
+                *(int *)(node + 0xc) = 0;
+                *(int *)(node + 0) = 0;
+                *(int *)(node + 4) = 0;
+                *(char **)(node + 8) = node + 8;
+                *(char **)(node + 0xc) = node + 8;
+                node[0x10] = 0;
+                *(int *)(node + 0x14) = 0;
+                __register_global_object(node, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, node);
+                lbl_80557AB8[0] = 1;
+            }
+            if (self == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((char *)lbl_804DFA18 + 4, self + 0xf4);
+            if (self != 0) {
+                FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, self);
+            }
+        }
+    }
+}
+
 #pragma pop
 
 // --- auto/text_8027C79C.c
