@@ -1,7 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 
 #pragma use_lmw_stmw on
-
 typedef struct CmdList
 {
     int unk_0;
