@@ -2493,8 +2493,6 @@ int BTM_ReadPowerMode(void *key, unsigned char *out);
 
 void btm_pm_reset(void);
 
-extern unsigned char btm_cb[];
-
 void btm_pm_sm_alloc(int i);
 
 void btm_pm_proc_cmd_status(int a);
