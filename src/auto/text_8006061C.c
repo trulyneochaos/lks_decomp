@@ -11,7 +11,7 @@ typedef struct
 int memcpy();
 int OSReport();
 
-extern char lbl_8055AA38[];
+extern short lbl_8055AA38;
 extern char lbl_8045CD30[];
 extern short lbl_8055AA39;
 
@@ -22,26 +22,26 @@ signed char fn_8006061C(char* self, int idx)
 {
     DoorEntry* entry;
     char tmp[0x20];
-    signed char result;
     signed char* count;
+    short result;
 
     if (idx < 0 || idx >= 8)
         return lbl_8055AA39;
 
-    count = &((signed char*)self)[idx + 0x100];
+    count = (signed char*)(self + idx + 0x100);
     if (*count <= 0)
         return lbl_8055AA39;
 
     entry = (DoorEntry*)(self + idx * 0x20);
     result = entry->x;
     memcpy(tmp, entry, 0x20);
-    memcpy(entry, tmp + 2, 0x1E);
+    memcpy((char*)entry, tmp + 2, 0x1E);
 
     --(*count);
     if (*count < 0)
     {
         *count = 0;
-        OSReport(lbl_8045CD30 + 0x2D);
+        OSReport(lbl_8045CD30 + 0x2D, 0);
     }
     return result;
 }
