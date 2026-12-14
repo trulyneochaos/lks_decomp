@@ -15,7 +15,7 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
-    virtual void v2C();
+    virtual void *v2C();
     virtual void v30();
     virtual void v34(void *, int);
 };
