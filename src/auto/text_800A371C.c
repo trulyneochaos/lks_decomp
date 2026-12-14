@@ -2,6 +2,17 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_80090AD4(char *, char *);
+
+typedef struct {
+    char pad[4];
+    int f4;
+} Node;
+
+typedef struct {
+    char pad[0x4c];
+    char v;
+} Entry;
+
 #pragma use_lmw_stmw on
 int fn_800A371C(char *self, char *arg, int v)
 {
