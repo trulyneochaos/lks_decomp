@@ -52,15 +52,15 @@ void fn_8009FE64(int* p) {
     p[1] = 0;
 }
 
-int fn_8009FE70(void** p) {
-    typedef int (*Method)(void*);
-    void* object = p[1];
+#pragma cplusplus on
+extern "C" int fn_8009FE70(void** p) {
+    Object8009FE70* object = (Object8009FE70*)p[1];
     if (object != 0) {
-        return (*(Method* volatile*)object)[4](object);
+        return object->invoke();
     }
     return 0;
 }
-
+#pragma cplusplus reset
 int fn_8009FE94(void)
 {
     return 0x0;
