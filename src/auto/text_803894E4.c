@@ -29,7 +29,7 @@ public:
     virtual void s4C();
     virtual void s50();
     virtual void s54();
-    virtual Returned8038 *s58(int, int);
+    virtual Returned8038 *s58(const void *, int);
     virtual void s5C();
     virtual void s60(int, int, int);
     virtual void s64();
