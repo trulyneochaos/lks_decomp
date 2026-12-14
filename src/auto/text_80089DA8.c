@@ -54,29 +54,34 @@ static inline f32 wrap_full(f32 x) {
 }
 
 static inline f32 clamp_val(f32 x, f32 m) {
-    f32 v = (f32)x;
-
-    if (v > lbl_80558B48) {
-        v -= lbl_80558B40;
+    x = (f32)x;
+    if (x > lbl_80558B48) {
+        x -= lbl_80558B40;
     } else {
-        if (m > v) {
-            v = m;
+        x = (f32)x;
+        if (m > x) {
+            x = m;
         } else {
             f32 n = -m;
-            if (v < n) {
-                v = n;
+            if (x < n) {
+                x = n;
             }
         }
-        v += lbl_80558B40;
+        x += lbl_80558B40;
     }
-    return v;
+    return x;
 }
 
 void fn_80089DA8(S80089DA8* self, f32* src) {
-    self->unk10 = src[0];
-    self->unk14 = src[1];
-    self->unk18 = src[2];
-    self->unk10 = clamp_val(wrap_full(self->unk10), self->unk30);
-    self->unk14 = wrap_full(self->unk14);
-    self->unk18 = wrap_full(self->unk18);
+    f32 a = src[0];
+    f32 b = src[1];
+    f32 c = src[2];
+    f32 one = lbl_80558B40;
+
+    self->unk14 = b;
+    self->unk10 = a;
+    self->unk18 = c;
+    self->unk10 = clamp_val(wrap_full(a), self->unk30);
+    self->unk14 = wrap_full(b);
+    self->unk18 = wrap_full(c);
 }
