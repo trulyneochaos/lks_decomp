@@ -6,6 +6,18 @@ extern void fn_80090740();
 extern void fn_800DD3AC();
 extern void fn_800DD36C();
 extern void __construct_array(void *mem, void *ctor, void *dtor, unsigned long size, unsigned long count);
+typedef struct UnkEntry {
+    unsigned short unk0;
+    unsigned char unk2;
+    unsigned char pad[0x2d];
+} UnkEntry;
+
+typedef struct UnkObj {
+    char *vtable;
+    char pad[0x1c];
+    UnkEntry entries[2];
+} UnkObj;
+
 void *fn_800DD2E8(void *p)
 {
     char *c;
