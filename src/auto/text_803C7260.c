@@ -31,7 +31,7 @@ void fn_803C6180(void *a, void *b);
 void fn_803C5020(void);
 int fn_803C6A58(void *a, void *b, void *c);
 void fn_803C715C(void *a, void *b, void *c);
-unsigned char fn_803C6330(Rec *r);
+int fn_803C6330(Rec *r);
 int fn_803C5038(void *a, void *b, void *c);
 
 #pragma optimization_level 4
@@ -42,7 +42,7 @@ void fn_803C7260(char *self)
     Rec r;
     UnkLoc loc;
     int offset, tmp;
-    unsigned char op;
+    unsigned int op;
     char *p, **out;
 
     fn_803C6180(*(void **)(self + 0x290), &loc);
@@ -63,7 +63,7 @@ void fn_803C7260(char *self)
                 break;
             case 0: case 2: case 3: case 4: case 5: case 6: case 7:
             case 8: case 9: case 10: case 11: case 12: case 15: case 16:
-                op = fn_803C6330(&r);
+                op = (unsigned char)fn_803C6330(&r);
                 continue;
             case 13: break;
             }
@@ -93,12 +93,12 @@ void fn_803C7260(char *self)
                 goto next;
             goto found;
         case 14: {
-            int i;
             char *list = (char *)r.f8;
             char *type = *(char **)(self + 0x294);
+            int i;
             char *entry = list;
             int matched;
-            for (i = 0; i < *(unsigned short *)(list + 2); i++, entry += 4)
+            for (i = 0; i < *(unsigned short *)(list + 2); entry += 4, i++)
                 if ((signed char)fn_803C5038(type, *(void **)(entry + 12), &tmp)) {
                     matched = 1;
                     goto checked;
@@ -125,7 +125,7 @@ checked:
             goto found;
         }
 next:
-        op = fn_803C6330(&r);
+        op = (unsigned char)fn_803C6330(&r);
     }
 found:
     if ((unsigned char)op == 16) {
