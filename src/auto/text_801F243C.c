@@ -21,9 +21,9 @@ int fn_801F243C(int *p)
     if (p[0] == 0) {
         r = p[1];
     } else {
-        char buf[64];
         NameTbl names = lbl_80473548;
-        sprintf(buf, lbl_8049D6D8, names.s[p[0]]);
+        char buf[64];
+        sprintf(buf, lbl_8049D6D8, names.s[p[0]], names.s[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
