@@ -4,13 +4,13 @@
 // --- auto/text_8034B4DC.c
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern int gEmitterFormDisc__Q24nw4r2ef_80557C78[];
-extern int gEmitterFormLine__Q24nw4r2ef_80557C7C[];
-extern int gEmitterFormCylinder__Q24nw4r2ef_80557C80[];
-extern int gEmitterFormSphere__Q24nw4r2ef_80557C84[];
-extern int gEmitterFormTorus__Q24nw4r2ef_80557C88[];
-extern int gEmitterFormCube__Q24nw4r2ef_80557C8C[];
-extern int gEmitterFormPoint__Q24nw4r2ef_80557C90[];
+extern int gEmitterFormDisc__Q24nw4r2ef_80557C78[1];
+extern int gEmitterFormLine__Q24nw4r2ef_80557C7C[1];
+extern int gEmitterFormCylinder__Q24nw4r2ef_80557C80[1];
+extern int gEmitterFormSphere__Q24nw4r2ef_80557C84[1];
+extern int gEmitterFormTorus__Q24nw4r2ef_80557C88[1];
+extern int gEmitterFormCube__Q24nw4r2ef_80557C8C[1];
+extern int gEmitterFormPoint__Q24nw4r2ef_80557C90[1];
 extern char lbl_8048F684[];
 extern int *jumptable_804B0110[];
 int *fn_8034B4DC(int unused, unsigned int idx)
