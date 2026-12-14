@@ -14,7 +14,7 @@ typedef struct Unk800E7670Sub {
 } Unk800E7670Sub;
 
 typedef union Unk800E7670List {
-    unsigned char bytes[0x114];
+    unsigned char bytes[0xA0];
     Unk800E7670Sub sub[2];
 } Unk800E7670List;
 
