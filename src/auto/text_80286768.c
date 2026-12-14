@@ -12,8 +12,7 @@ extern void fn_80286C54(void *);
 extern void fn_8027C6C0(void *);
 extern void fn_8027CDA8(void *);
 
-void fn_80286768(char *self);
-static void fn_80286768_body(char *self)
+void fn_80286768(char *self)
 {
     Node *node;
     Node *node2;
