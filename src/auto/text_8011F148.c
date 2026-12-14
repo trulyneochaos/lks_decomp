@@ -23,7 +23,7 @@ struct Entry8011F148 {
     char base[20];
     char data18[0x18];
     char data[0x24];
-    Entry8011F148() { fn_80090740((char*)this + 0x20); fn_800E09A8((char*)this + 0x24); }
+    Entry8011F148() { fn_80090740((char*)this + 0x20); }
 };
 struct List8011F148 { char pad[0x34]; bool enabled; };
 #pragma pop
@@ -34,10 +34,11 @@ struct List8011F148 { char pad[0x34]; bool enabled; };
 #pragma use_lmw_stmw on
 extern "C" void fn_8011F148(void* pself)
 {
+    Entry8011F148 entry;
     char* self = (char*)pself;
-    Entry8011F148 entry = Entry8011F148();
+    entry.vtable = lbl_8049A478;
     char* owner = (char*)fn_800EC4AC(self);
-    fn_800CD620(&entry, *(unsigned int*)(*(char**)(owner + 0x3bc)));
+    fn_800CD620((char*)&entry + 0x20, *(unsigned int*)(*(char**)(owner + 0x3bc)));
     List8011F148* list = (List8011F148*)(fn_80059AB4() + 0x164c);
     void* node;
     if (!list->enabled) {
