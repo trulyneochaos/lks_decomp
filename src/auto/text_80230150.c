@@ -3,7 +3,7 @@
 #pragma cplusplus on
 class VObj80230150 {
 public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual int v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual short v28();
 };
