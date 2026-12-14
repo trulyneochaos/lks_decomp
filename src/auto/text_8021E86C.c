@@ -12,22 +12,30 @@ int lbl_805579F8;
 float lbl_8055C678;
 float lbl_8055C67C;
 double lbl_8055C680;
-char lbl_804C2600[0x40];
+typedef struct TexCfg {
+    /* 0x00 */ int w;
+    /* 0x04 */ int h;
+} TexCfg;
+
+extern const TexCfg lbl_804C2600;
 char lbl_804DF5F8[0x40];
 void fn_8021E86C(void *obj, unsigned long mtx, int unk)
 {
-    char texobj[0x40];
     float m[3][4];
+    int i;
 
-    GXInitTexObj(texobj, obj, 0x40, 0x60, 0, 0, 0);
+    GXInitTexObj(lbl_804DF5F8, obj, 0x40, 0x60, 0, 0, 0);
     if (unk == 0) {
-        GXInitTexObjLOD(texobj, 0, 0, lbl_8055C678, lbl_8055C678, lbl_8055C678, 0, 0, 0);
+        GXInitTexObjLOD(lbl_804DF5F8, 0, 0, lbl_8055C678, lbl_8055C678, lbl_8055C678, 0, 0, 0);
         lbl_805579F8 = 0;
     } else {
         lbl_805579F8 = 1;
     }
-    GXLoadTexObj(texobj, 0);
-    PSMTXScale((float *) m, lbl_8055C67C * (1.0 / 64.0), lbl_8055C67C * (1.0 / 96.0), lbl_8055C67C);
+    GXLoadTexObj(lbl_804DF5F8, 0);
+    i = 0;
+    for (; i < 1; i++) {
+        PSMTXScale((float *) m, lbl_8055C67C / (float) (0x40 - i), lbl_8055C67C / (float) (0x60 - i), lbl_8055C67C);
+    }
     GXLoadTexMtxImm((float *) m, mtx, 1);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, mtx, 0, 0x7D);
