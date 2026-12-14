@@ -49,6 +49,3 @@ extern void fn_802C558C(void *, void *);
 extern void fn_802C5594(void *);
 extern void dtor_8004B6C8(void *, int);
 
-typedef struct {
-    void *vt;
-} Obj;
