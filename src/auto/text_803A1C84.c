@@ -1145,6 +1145,19 @@ int OSEnableScheduler(void)
     return reschedule;
 }
 
+int __OSGetEffectivePriority(char *thread)
+{
+    int priority = *(int *)(thread + 0x2d4);
+    char *mutex = *(char **)(thread + 0x2f4);
+    while (mutex != 0) {
+        char *owner = *(char **)mutex;
+        if (owner != 0 && *(int *)(owner + 0x2d0) < priority)
+            priority = *(int *)(owner + 0x2d0);
+        mutex = *(char **)(mutex + 0x10);
+    }
+    return priority;
+}
+
 void OSYieldThread(void)
 {
     int enabled = OSDisableInterrupts();
