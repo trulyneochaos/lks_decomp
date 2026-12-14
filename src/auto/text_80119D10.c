@@ -36,20 +36,27 @@ unsigned char fn_80119D78(char *p, unsigned int id)
 {
     unsigned int n = *(unsigned short *)(p + 0xc28);
     char *e = *(char **)(p + 0xcb8);
+    char *t;
     unsigned int i;
+    signed char c;
 
-    for (i = 0; i < n; i++, e += 0x160) {
-        switch (*(signed char *)(e + 0x14c)) {
+    for (i = 0; i < n; i++) {
+        c = *(signed char *)(e + 0x14c);
+        switch (c) {
         case 0:
         case 2:
         case 3:
-            if (*(unsigned short *)(e + 0x154) == id) goto found;
+            if (*(unsigned short *)(e + 0x154) == id) {
+                t = e;
+                goto found;
+            }
             break;
         }
+        e += 0x160;
     }
-    e = 0;
+    t = 0;
 found:
-    if (e != 0) return *(unsigned char *)(e + 0x156);
+    if (t != 0) return *(unsigned char *)(t + 0x156);
     return 0;
 }
 #pragma global_optimizer off
