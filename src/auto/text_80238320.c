@@ -7,6 +7,15 @@ extern char *fn_801A2268(void);
 extern int fn_801917E0(int, void *);
 extern int CDPMenuKingdomPlanDataBase_GetElemVal(void *, int);
 extern int CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(void *, int, int);
+static int isBad(int elem, int base)
+{
+    int val;
+    if (elem == 0) return 1;
+    val = *(unsigned int *)(elem + 0x28);
+    if ((val + 0x10000) == 0xffff) return 1;
+    if (fn_801917E0(base, (void *)elem) == 0) return 1;
+    return 0;
+}
 int fn_80238320(void)
 {
     char *data;
