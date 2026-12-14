@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct { float x, y, z; int w; } Vec4x;
+typedef struct { float x, y, z, w; } Vec4x;
 typedef union { float f; int i; } Fw;
 extern void *fn_80186BE4(void);
 extern void *fn_801870AC(void *, int);
