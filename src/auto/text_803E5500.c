@@ -1434,6 +1434,32 @@ int reserveFileDescriptor(void)
     return !ok;
 }
 
+extern int s_message_8050FF00[64];
+extern unsigned char lbl_804C8C18[];
+extern void asyncRoutine(int, void *);
+extern void *s_callback_80558340;
+extern int s_stage_80558344;
+extern int vsnprintf(char *, unsigned long, const char *, void *);
+extern int reserveFileDescriptor(void);
+extern int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg);
+typedef void (*NANDLoggingCallback)(int);
+int NANDLoggingAddMessageAsync(NANDLoggingCallback callback, const char *format, ...)
+{
+    if (!reserveFileDescriptor())
+        return 0;
+    {
+        va_list args;
+        va_start(args, format);
+        vsnprintf((char *)s_message_8050FF00, 0x100, format, args);
+        va_end(args);
+    }
+    s_callback_80558340 = (void *)callback;
+    s_stage_80558344 = 1;
+    if (ISFS_OpenAsync((const char *)lbl_804C8C18, 3, asyncRoutine, 0) != 0)
+        return 1;
+    return 0;
+}
+
 extern unsigned char Initialized_8055835E;
 extern unsigned char BgJobStatus_80558348;
 extern unsigned char IsDevKit_8055835C;
@@ -1460,32 +1486,32 @@ void SCInit(void)
 }
 
 extern void ReadCallbackFromReload(int);
+void CloseCallbackFromReload(int);
 #pragma push
 int NANDReadAsync(int *, void *, void *, int, int *);
 #pragma push
 void OpenCallbackFromReload(int result, void *block)
 {
-    unsigned char *ctrl = (unsigned char *)Control_80510200;
+    unsigned char *ctrl;
     if (result == 0) {
-        ctrl[0x159] = 1;
-        if (NANDReadAsync((int *)(ctrl + 8),
-                        *(void **)(ctrl + ctrl[0x15a] * 4 + 0x16c),
-                        *(void **)(ctrl + ctrl[0x15a] * 4 + 0x174),
-                        (int)ReadCallbackFromReload, (int *)(ctrl + 0x94)) == 0)
-            return;
-    }
-    if (((unsigned char *)Control_80510200)[0x15a] == 0)
-        *(int *)(Control_80510200 + 0x160) = result;
-    {
         unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
-        *(int *)(Control_80510200 + index * 4 + 0x17c) = 0;
-    }
-    if (((unsigned char *)Control_80510200)[0x159]) {
-        if (NANDCloseAsync(Control_80510200 + 8, (void (*)(int, void *))CloseCallbackFromReloadError,
-                        Control_80510200 + 0x94) == 0)
+        char *entry = Control_80510200 + index * 4;
+        ctrl = (unsigned char *)Control_80510200;
+        ctrl[0x159] = 1;
+        if (NANDReadAsync((int *)(Control_80510200 + 8), *(void **)(entry + 0x16c),
+                        *(void **)(entry + 0x174), (int)ReadCallbackFromReload,
+                        (int *)(Control_80510200 + 0x94)) == 0)
             return;
     }
-    FinishFromReload();
+    ctrl = (unsigned char *)Control_80510200;
+    if (ctrl[0x15a] == 0)
+        *(int *)(ctrl + 0x160) = result;
+    ctrl = (unsigned char *)Control_80510200;
+    *(int *)(ctrl + ctrl[0x15a] * 4 + 0x17c) = 0;
+    if (ctrl[0x159] == 0 ||
+        NANDCloseAsync(Control_80510200 + 8, (void (*)(int, void *))CloseCallbackFromReloadError,
+                    Control_80510200 + 0x94) != 0)
+        FinishFromReload();
 }
 #pragma pop
 void CloseCallbackFromReload(int p)
@@ -1614,11 +1640,15 @@ int SCFindU32Item(void* dst, unsigned int id)
 
     level = OSDisableInterrupts();
     buf = ConfBuf_805103A0;
-    if (id < ItemIDMaxPlus1 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
-        (offset = (-id)[(unsigned short*)(buf + table)]) != 0) {
-        found = UnpackItem(buf + *(unsigned short*)(buf + offset), &item);
-    } else {
-        found = 0;
+    found = 0;
+    if (id < ItemIDMaxPlus1) {
+        table = ItemIDOffsetTblOffset_80558358;
+        if (table != 0) {
+            offset = (-id)[(unsigned short*)(buf + table)];
+            if (offset != 0) {
+                found = UnpackItem(buf + *(unsigned short*)(buf + offset), &item);
+            }
+        }
     }
     if (found && item.type == 0xA0) {
         memcpy(dst, item.data, item.length);
