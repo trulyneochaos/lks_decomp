@@ -9,7 +9,7 @@ typedef struct {
 } UnkArg;
 
 void* fn_80122A28(void* a, int b, int c);
-void* fn_80230F94(void* p);
+int fn_80230F94(void* p);
 int fn_800AEE70(void);
 int fn_800B9E44(int, int);
 
