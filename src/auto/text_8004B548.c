@@ -10,7 +10,7 @@ typedef struct {
 
 typedef struct {
     char pad0[0x10];
-    int field_10;
+    unsigned char field_10;
 } Obj;
 
 typedef struct {
@@ -34,13 +34,15 @@ void dtor_8004B678(void *, int);
 
 void fn_8004B548(Obj *obj)
 {
+    int n;
     char buf13c[0x124];
     char buf8[0x134];
 
     if ((*(int (**)(void))(*(char **)obj + 0x34))() != 0) {
         fn_800D7294(buf13c);
+        n = fn_8014CF6C(obj->field_10);
         fn_800D74FC(buf13c, 0, (int)lbl_8045C2BA + 0x13, (int)lbl_8045C2BA + 0x1f,
-                    lbl_80558624, lbl_80558628, fn_8014CF6C(obj->field_10));
+                    lbl_80558624, lbl_80558628, n);
         fn_800D718C(buf13c);
         fn_802C3EE0(buf8);
         fn_802C5300(buf8, fn_8014CF6C(obj->field_10), (int)lbl_8045C2BA + 0x27);
