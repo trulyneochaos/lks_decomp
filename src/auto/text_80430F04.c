@@ -3276,17 +3276,18 @@ void draw__Q310homebutton3gui9InterfaceFv(void)
 {
 }
 
-void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg)
+#pragma push
+#pragma cplusplus on
+extern "C" void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg)
 {
     unsigned int i;
     void *obj;
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
         obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
-        (*(void (***)(void *, void *))obj)[0x14](obj, arg);
+        ((GuiComponent8043 *)obj)->vf18(arg);
     }
 }
-#pragma global_optimizer reset
-#pragma optimize_for_size reset
+#pragma pop
 void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned char v) {
     p[0x24] = v;
 }
