@@ -6,6 +6,10 @@ typedef struct {
     void* p100;
 } Unk8018D674;
 
+typedef struct {
+    int a[8];
+} Unk8018D674_Blk;
+
 extern int fn_800733DC(int, void*);
 extern void* fn_8008B3B8(void);
 extern int lbl_80557898;
