@@ -3715,6 +3715,7 @@ extern char *spInstance__Q210homebutton9RemoteSpk;
 extern void OSCreateAlarm(void *);
 extern void OSCancelAlarm(void *);
 extern void __dl__FPv(void *);
+extern char *spInstance__Q210homebutton9RemoteSpk;
 extern char __vt__Q210homebutton9RemoteSpk[];
 void fn_80433724(unsigned char *p, int arg)
 {
@@ -3763,6 +3764,43 @@ void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(voi
 {
     void *context = ((void *(*)(void))OSGetAlarmUserData)();
     WPADControlSpeaker(context, 4, fn_8043398C);
+}
+
+void fn_80433A70(unsigned char *self, int index)
+{
+    if (self[0x1ec] != 0) {
+        WPADControlSpeaker((void *)index, 1, (void (*)(void))fn_8043387C);
+        self += index * 0x68;
+        *(int *)(self + 0x30) = 0;
+        *(int *)(self + 0x34) = 0;
+        *(int *)(self + 0x38) = 0;
+        *(int *)(self + 0x3c) = 0;
+        *(int *)(self + 0x40) = 0;
+        *(int *)(self + 0x44) = 0;
+        *(int *)(self + 0x48) = 0;
+        *(int *)(self + 0x4c) = 0;
+        self[0x5c] = 1;
+        self[0x62] = 0;
+    }
+}
+
+void Play__Q210homebutton9RemoteSpkFliSc(unsigned char *self, int index, int id, signed char volume)
+{
+    unsigned int entry[4];
+    unsigned char *addr;
+    unsigned int length;
+    if (self[0x1ec] != 0) {
+        ARCFastOpen((unsigned int *)(self + 0x1d0), index, entry);
+        addr = (unsigned char *)ARCGetStartAddrInMem(entry);
+        length = ARCGetLength(entry);
+        ARCClose();
+        self += index * 0x68;
+        self[0x5e] = 0;
+        *(int *)(self + 0x58) = id;
+        *(unsigned int *)(self + 0x54) = length;
+        self[0x5d] = volume;
+        *(unsigned char **)(self + 0x50) = addr;
+    }
 }
 
 int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i)
