@@ -1262,6 +1262,34 @@ int NANDSeek(int *ctx, int offset, int whence);
 int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
 
 extern int nandCreateDir(const char* path, unsigned int perm, unsigned int attr, void* block, int isAsync, int hasPrivateAccess);
+extern void nandGenerateAbsPath(char* abs, const char* rel);
+extern int nandIsPrivatePath(const char* path);
+extern void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+extern int ISFS_CreateDirAsync(const char* path, unsigned int attr, unsigned int owner, unsigned int group, unsigned int other, void (*callback)(int, void*), void* block);
+extern int ISFS_CreateDir(const char* path, unsigned int attr, unsigned int owner, unsigned int group, unsigned int other);
+int nandCreateDir(const char* path, unsigned int perm, unsigned int attr, void* block, int isAsync, int hasPrivateAccess)
+{
+    char absPath[64] = "";
+    unsigned int owner, group, others;
+
+    nandGenerateAbsPath(absPath, path);
+    if (!hasPrivateAccess && nandIsPrivatePath(absPath)) {
+        return -0x66;
+    } else if (!(perm & 0x10)) {
+        return -0x65;
+    } else {
+        owner = 0;
+        group = 0;
+        others = 0;
+        nandSplitPerm_803E3ADC(perm, &owner, &group, &others);
+        if (isAsync) {
+            return ISFS_CreateDirAsync(absPath, attr, owner, group, others, nandCallback, block);
+        } else {
+            return ISFS_CreateDir(absPath, attr, owner, group, others);
+        }
+    }
+}
+
 int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block)
 {
     if (!nandIsInitialized()) {
