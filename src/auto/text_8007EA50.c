@@ -12,15 +12,14 @@ typedef struct {
     unsigned char flag60;
 } S30_8007EA50;
 
-void fn_8007EA50(unsigned char* a, unsigned char* b)
+void fn_8007EA50(S30_8007EA50* a, Pair30* b)
 {
     int i;
 
-    a[0x60] = 1;
+    a->flag60 = 1;
     for (i = 0; i < 6; i++) {
-        *(unsigned int*)(a + 0x2c + i * 8) = *(unsigned int*)(b - 4 + i * 8 + 4);
-        *(unsigned int*)(a + 0x30 + i * 8) = *(unsigned int*)(b - 4 + i * 8 + 8);
+        a->data[i] = b[i];
     }
-    *(unsigned int*)(a + 0x30) = (unsigned int)(a + 0x30);
-    *(unsigned int*)(a + 0x34) = (unsigned int)(a + 0x30);
+    a->x = (unsigned int)&a->x;
+    a->y = (unsigned int)&a->x;
 }
