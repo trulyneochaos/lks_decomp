@@ -28,6 +28,10 @@ struct Buf801C08C4 {
     char unk18;
     char pad19[3];
     void *unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
 };
 extern float lbl_8055BA88;
 extern unsigned int fn_800731B4(void *arg);
@@ -51,7 +55,15 @@ extern "C" void *fn_801C08C4(void *self, void *arg) {
     }
     if ((unsigned int)fn_800731B4(arg) > 0x800) {
         char buf[0x20];
+        char *s = (char *)arg;
         fn_8007BBFC(buf);
+        ((int *)buf)[1] = 2;
+        *(int *)(buf + 0x20) = 0x7000;
+        *(int *)(buf + 4) = *(int *)(s + 0);
+        *(int *)(buf + 8) = *(int *)(s + 4);
+        buf[0x18] = 0;
+        *(char **)(buf + 0xc) = s;
+        *(int *)(buf + 0x2c) = 0;
         p = (char *)fn_800733DC(0x138, arg);
         if (p != 0) {
             fn_8007BCC8(p);
