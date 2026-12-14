@@ -2413,25 +2413,6 @@ void GXGetProjectionv(float* m);
 
 void GXLoadPosMtxImm(float* m, int n);
 
-typedef struct {
-    unsigned int mode0;
-    unsigned int mode1;
-    unsigned int image0;
-    unsigned int image3;
-    unsigned int userData;
-    unsigned int format;
-    unsigned int tlutName;
-    unsigned short loadCount;
-    unsigned char loadFormat;
-    unsigned char flags;
-} GXTexObjS;
-
-typedef struct { unsigned int image1; unsigned int image2; unsigned int pad[1]; unsigned int is32bMipmap; unsigned int isCached; } GXTexRegionS;
-
-typedef struct { unsigned int tlut; unsigned int loadTlut0; unsigned short numEntries; } GXTlutObjS;
-
-typedef struct { unsigned int loadTlut1; GXTlutObjS tlutObj; } GXTlutRegionS;
-
 extern unsigned char GXTexMode0Ids[8];
 extern unsigned char GXTexMode1Ids[8];
 extern unsigned char GXTexImage0Ids[8];
