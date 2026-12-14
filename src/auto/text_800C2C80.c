@@ -4,8 +4,8 @@
 typedef struct {
     char pad0[0x18];
     unsigned char unk18;
-    char pad19[9];
-    short unk22;
+    char pad19[7];
+    int unk20;
     char pad24[0x5e];
     unsigned char unk82;
     char pad83[7];
@@ -33,11 +33,12 @@ extern char lbl_8046361D2[];
 void fn_800C2C80(Obj *self, void *player, int arg3, void *obj)
 {
     Buf buf;
-    int state = self->unk22;
+    int state;
 
+    state = *(int *)((char *)self + 0x20);
     if (state != 0) {
         fn_801C62F0(obj, state);
-        if (self->unk22 == 4) {
+        if (*(int *)((char *)self + 0x20) == 4) {
             fn_8023E494();
         }
     }
@@ -56,7 +57,7 @@ void fn_800C2C80(Obj *self, void *player, int arg3, void *obj)
 
         if (fn_8019E388(q, 7)) {
             fn_8019DAB4(q, 7);
-            switch (self->unk22) {
+            switch (*(int *)((char *)self + 0x20)) {
             case 4:
                 fn_8019C0B4(q, 9);
                 break;
