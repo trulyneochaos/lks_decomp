@@ -31,11 +31,12 @@ typedef struct Obj {
     char pad10[4];
     unsigned short f14;
     unsigned short f16;
-    char pad18[8];
-    char* f1c;
+    char pad18[0x10];
     char* f28;
     char* f2c;
 } Obj;
+
+extern int fn_80134E88();
 
 extern void fn_8014A978();
 extern void* fn_8014B214();
