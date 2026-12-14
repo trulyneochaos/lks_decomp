@@ -3,9 +3,35 @@
 typedef struct { float x, y, z; } Vec;
 
 float PSVECMag(const Vec *);
-float fn_804514D0(float);
+float fn_804514D0(float *, float *, float);
 float fn_80451478(float);
 extern float lbl_80559F84;
 extern float lbl_80559F98;
 extern float lbl_80559F94;
 extern float lbl_80559F7C;
+
+int fn_800ED230(const Vec *a, const Vec *b, float radius, float unk1, float unk2)
+{
+    Vec d;
+    float mag;
+    float s, c;
+    float cs, cd;
+
+    d.x = a->x - b->x;
+    d.y = a->y - b->y;
+    d.z = a->z - b->z;
+    mag = PSVECMag(&d);
+    if (mag <= unk1) {
+        return 0;
+    }
+    if (mag == lbl_80559F84) {
+        return 1;
+    }
+    fn_804514D0(&s, &c, lbl_80559F98 * radius);
+    cs = s * d.x + c * d.z;
+    cd = lbl_80559F7C * (lbl_80559F98 * (lbl_80559F94 * unk2));
+    if (mag * fn_80451478(cd) < cs) {
+        return 1;
+    }
+    return 0;
+}
