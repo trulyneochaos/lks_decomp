@@ -5,10 +5,18 @@ typedef struct {
     int unk0;
     short unk4;
     short unk6;
-    short unk8;
+    unsigned short unk8;
     short unkA;
     int unkC;
-    int unk10;
 } Obj_8014C078;
 
 extern void fn_8014C0C0(void *self, void *arg);
+
+unsigned short unk8;
+void fn_8014C078(Obj_8014C078 *self)
+{
+    if (self->unk8 != 0) {
+        fn_8014C0C0(self, &self->unk4);
+        self->unkC = 0;
+    }
+}
