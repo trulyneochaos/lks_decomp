@@ -1377,14 +1377,12 @@ extern char lbl_804C0198[];
 extern char lbl_80557100;
 int DVDReadAsyncPrio(int self, int a, int b, int c, int d, int e)
 {
-    int off;
     if (!(c >= 0) || !((unsigned int)c <= *(unsigned int *)(self + 0x34)))
-        OSPanic(lbl_804C0198, 0x337, &lbl_80557100);
+        OSPanic(&lbl_80557100, 0x337, lbl_804C0198);
     if (!(c + b >= 0) || !((unsigned int)(c + b) < (unsigned int)(*(int *)(self + 0x34) + 0x20)))
-        OSPanic(lbl_804C0198, 0x33d, &lbl_80557100);
-    off = *(int *)(self + 0x30);
+        OSPanic(&lbl_80557100, 0x33d, lbl_804C0198);
     *(int *)(self + 0x38) = d;
-    DVDReadAbsAsyncPrio(self, a, b, off + (c >> 2), (void*)cbForReadAsync, e);
+    DVDReadAbsAsyncPrio(self, a, b, *(int *)(self + 0x30) + (c >> 2), (void*)cbForReadAsync, e);
     return 1;
 }
 
@@ -1528,16 +1526,16 @@ extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned i
 void cbForStoreErrorCode3(void)
 {
     int level;
-    unsigned int *p;
+    DVDErrorInfo *p;
 
     level = OSDisableInterrupts();
     if (!(CommandInfoCounter < 5))
         CommandInfoCounter = 0;
-    p = (unsigned int *)__ErrorInfo;
-    *(unsigned int *)((char *)p + CommandInfoCounter * 0x14 + 0x1c) = 0x10;
-    *(unsigned int *)((char *)p + CommandInfoCounter * 0x14 + 0x20) = 0;
-    *(unsigned int *)((char *)p + CommandInfoCounter * 0x14 + 0x24) = 0;
-    *(unsigned int *)((char *)p + CommandInfoCounter * 0x14 + 0x2c) = OSGetTick();
+    p = &CancelCallback;
+    p->lastCommand[CommandInfoCounter].intType = 0x10;
+    p->lastCommand[CommandInfoCounter].offset = 0;
+    p->lastCommand[CommandInfoCounter].length = 0;
+    p->lastCommand[CommandInfoCounter].tick = OSGetTick();
     CommandInfoCounter = CommandInfoCounter + 1;
     OSRestoreInterrupts(level);
     DVDLowStopMotor(0, 0, cbForStateGoToRetry);
@@ -1551,14 +1549,12 @@ extern unsigned long DVDLowGetImmBufferReg(void);
 void cbForUnrecoveredErrorRetry(unsigned int intType)
 {
     int level;
-    unsigned int i;
 
     level = OSDisableInterrupts();
-    i = CommandInfoCounter;
-    if (i == 0) {
+    if (CommandInfoCounter == 0) {
         *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        *(unsigned int*)((char*)__ErrorInfo + (i - 1) * 0x14 + 0x1c) = intType;
+        *(unsigned int*)((char*)__ErrorInfo + CommandInfoCounter * 0x14 + 0x14) = intType;
     }
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
@@ -1977,7 +1973,8 @@ void stateCoverClosed_803AA854(void)
     case 13:
     case 15:
         __DVDClearWaitingQueue();
-        break;
+    case 0:
+    case 42:
     case 30:
     case 31:
         cb = executing;
@@ -1990,7 +1987,7 @@ void stateCoverClosed_803AA854(void)
     case 28:
         MotorState_80557EF0 = 0;
         *(int*)(executing + 0xc) = 1;
-        stateBusy_803AB678();
+        stateBusy_803AB678(executing);
         return;
     default:
         break;
@@ -2056,11 +2053,11 @@ void cbForStateCoverClosed(unsigned int intType)
     unsigned int i;
 
     level = OSDisableInterrupts();
-    i = CommandInfoCounter;
+    i = *(volatile unsigned int *)&CommandInfoCounter;
     if (i == 0) {
         *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        i = CommandInfoCounter;
+        i = *(volatile unsigned int *)&CommandInfoCounter;
         *(unsigned int*)((char*)__ErrorInfo + i * 0x14 + 0x14) = intType;
     }
     OSRestoreInterrupts(level);
