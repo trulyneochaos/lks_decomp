@@ -27,7 +27,7 @@ struct ResNameDataPT {
 struct AnmTexSrtTypeObj {
 public:
     u32 GetTypeID() const;
-    const char* GetTypeName() const;
+    const char* GetTypeName() const { return mName->str; }
 private:
     const ResNameDataPT* mName;
 };
