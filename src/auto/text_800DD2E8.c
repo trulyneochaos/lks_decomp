@@ -18,6 +18,12 @@ typedef struct UnkObj {
     UnkEntry entries[2];
 } UnkObj;
 
+static void UnkEntry_init(UnkEntry *e)
+{
+    e->unk0 = 0xffff;
+    e->unk2 = 0;
+}
+
 void *fn_800DD2E8(void *p)
 {
     char *c;
@@ -26,10 +32,9 @@ void *fn_800DD2E8(void *p)
     fn_80090740(p);
     *(char **)p = lbl_8049B0F4;
     __construct_array((char *)p + 0x20, fn_800DD3AC, fn_800DD36C, 0x30, 2);
-    c = (char *)p + 0x20;
-    for (i = 0; i < 2; i++) {
-        *(unsigned short *)(c + i * 0x30) = 0xffff;
-        *(unsigned char *)(c + i * 0x30 + 2) = 0;
+    for (c = (char *)p + 0x20, i = 2; i; i--, c += 0x30) {
+        *(unsigned short *)c = 0xffff;
+        *(unsigned char *)(c + 2) = 0;
     }
     return p;
 }
