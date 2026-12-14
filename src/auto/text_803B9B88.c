@@ -1868,6 +1868,40 @@ int fn_803B9B88(char *p)
     return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
 }
 
+extern unsigned int fn_803BA41C(int *p);
+unsigned int fn_803B9FF4(int *p)
+{
+    int e1 = OSDisableInterrupts();
+    int e2;
+
+    p[13] |= 1;
+    if (fn_803BA41C(p) == 0) {
+        e2 = OSDisableInterrupts();
+        p[13] |= 1;
+        if (p[0] != 0) {
+            ((void (*)(int))__AXFXFree)(p[0]);
+            p[0] = 0;
+        }
+        if (p[1] != 0) {
+            ((void (*)(int))__AXFXFree)(p[1]);
+            p[1] = 0;
+        }
+        if (p[2] != 0) {
+            ((void (*)(int))__AXFXFree)(p[2]);
+            p[2] = 0;
+        }
+        OSRestoreInterrupts(e1);
+        OSRestoreInterrupts(e2);
+        return 0;
+    }
+    p[13] |= 2;
+    p[13] &= ~1;
+    OSRestoreInterrupts(e2);
+    return 1;
+}
+
+extern unsigned int fn_803B9FF4(int *p);
+
 void fn_803BA0F8(int *p)
 {
     int e = OSDisableInterrupts();
@@ -2015,7 +2049,6 @@ void fn_803BC320(int);
 void fn_803BA738(int* p)
 {
     int i;
-    int* base;
     if (!fn_803B5800())
         goto end;
     if (p)
@@ -2024,8 +2057,7 @@ void fn_803BA738(int* p)
         goto end;
     lbl_805581B8 = AXGetMaxVoices();
     lbl_805581B0 = (int)p;
-    base = (int*)((char*)lbl_805581B0 + lbl_805581B8 * 0x70);
-    lbl_805581C0 = base;
+    lbl_805581C0 = (int*)((char*)p + lbl_805581B8 * 0x70);
     for (i = 0; i < (unsigned int)lbl_805581B8; i++) {
         int* q = (int*)((char*)lbl_805581B0 + i * 0x70);
         q[0] = 0;
