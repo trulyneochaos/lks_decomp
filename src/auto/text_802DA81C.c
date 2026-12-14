@@ -4,7 +4,7 @@
 struct Entry {
     char data[0x1c];
     Entry() {}
-    ~Entry() {}
+    inline void init() {}
 };
 struct Manager {
     void *vtable;
