@@ -147,31 +147,6 @@ void *fn_802826E4(void *p, int flag)
 // --- auto/text_8028273C.c
 #pragma push
 int fn_8028273C(void) { return 0x178; }
-
-void fn_8028A790(int, int *);
-int fn_80282854(char *p, void *buf, unsigned int size)
-{
-    unsigned int pos;
-    unsigned int len;
-
-    if (*(unsigned char *)(p + 0x1d8) == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x10c, lbl_8047BA5C + 0xd1);
-
-    len = *(unsigned int *)(p + 0x124);
-    pos = *(unsigned int *)(p + 0x120);
-    if (size > len) {
-        if (pos > len)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x116, lbl_8047BA5C + 0x14d);
-        size = len;
-    }
-    if (NANDSeek(p + 0x14c, pos, 0) != *(int *)(p + 0x120))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x123, lbl_8047BA5C + 0xed);
-    if (NANDRead(p + 0x14c, buf, size) != *(int *)(p + 0x124))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x12e, lbl_8047BA5C + 0x11d);
-    fn_8028A790((int)(p + 0x108), buf);
-    return 1;
-}
-
 #pragma pop
 
 // --- auto/text_80282744.c
