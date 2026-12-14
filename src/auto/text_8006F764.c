@@ -39,6 +39,4 @@ void fn_8006F764(char *self, unsigned int mtx)
     GXLoadPosMtxImm(m, mtx);
     GXSetCurrentMtx(mtx);
 }
-typedef struct {
-    unsigned char pad[0x38];
-} Buf8006F764;
+
