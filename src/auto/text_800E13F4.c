@@ -7,6 +7,16 @@ typedef struct
 
 typedef struct
 {
+  char pad[0x18];
+  int n;
+  char pad2[0x10];
+  int m;
+  char pad3[0xac];
+  char *d;
+} VClip;
+
+typedef struct
+{
   char pad[0x19c];
   void *arg;
   char pad2[0x1ac - 0x1a0];
