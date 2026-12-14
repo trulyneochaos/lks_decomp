@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned char u8;
 typedef unsigned int u32;
+#define NW4R_DEBUG
 #pragma cplusplus on
 namespace nw4r {
     namespace ut {
@@ -58,4 +59,41 @@ typedef struct {
     u32 unk98;
     u8 pad9c[0x40];
 } Entry;
+#pragma cplusplus reset
+
+extern u32 OSLockMutex(void *);
+extern u32 OSUnlockMutex(void *);
+#pragma cplusplus on
+extern "C" void fn_802974F8(Obj *self) {
+    int max;
+    int prio;
+    nw4r::ut::detail::LinkListImpl *list;
+    nw4r::ut::detail::LinkListImpl::Iterator it;
+    nw4r::ut::detail::LinkListImpl::Iterator end;
+    Entry *entry;
+    void *mutex;
+
+    prio = self->unk8c + self->unk40;
+    if (prio > 0x7f)
+        max = 0x7f;
+    else if (prio < 0)
+        max = 0;
+    else
+        max = prio;
+
+    list = (nw4r::ut::detail::LinkListImpl *)self->list;
+    mutex = (u8 *)list + 0x10;
+    OSLockMutex(mutex);
+
+    list->Erase(&self->node);
+
+    end = list->GetEndIter();
+    for (it = list->GetBeginIter(); it != end; ++it) {
+        entry = (Entry *)((u8 *)it.mPointer - 0x40);
+        if ((int)(entry->unk54 + entry->unk98) < max)
+            break;
+    }
+    list->Insert(it, &self->node);
+    OSUnlockMutex(mutex);
+}
 #pragma cplusplus reset
