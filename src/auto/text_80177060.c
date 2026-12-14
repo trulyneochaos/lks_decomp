@@ -55,12 +55,44 @@ static inline int getArgP(int* q, int ok)
     }
 }
 
+typedef struct {
+    const char *prev;
+    const char *next;
+} Arg;
+
+typedef struct {
+    NameTbl tbl;
+    char buf[0x40];
+    int type;
+} ArgState;
+
+static Arg getArgS(ArgState *st, int type, int ok, int val)
+{
+    Arg r;
+    if (type == ok) {
+        r.prev = (const char *)0;
+        r.next = (const char *)val;
+    } else {
+        st->tbl = lbl_8046D360;
+        st->type = type;
+        sprintf(st->buf, lbl_8049D6D8, st->tbl.n[st->type]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, st->buf);
+        }
+        OSReport(lbl_8049D6C8, st->buf);
+        OSReport(lbl_80555040);
+        r.prev = (const char *)0;
+        r.next = (const char *)0;
+    }
+    return r;
+}
+
 int fn_80177060(int* p, int n)
 {
     int a, b, c;
     if (n != 2) return 0;
-    a = getArgP(p, 0);
-    b = getArgP(p + 2, 2);
+    a = getArg(p[0], 0, p[1]);
+    b = getArg(p[2], 2, p[3]);
     c = fn_801C7C0C();
     if (c != 0) {
         c = fn_801C4070(c, a);
