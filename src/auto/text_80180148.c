@@ -18,7 +18,8 @@ typedef struct {
     void* unk0;
     u8 pad0[0x8];
     u8* unk0c;
-    u8 pad10[0x4];
+    u8 pad10[0x30];
+    int unk0x40[4];
     int unk14;
     int unk18;
     u8 pad1c[0x34];
@@ -29,3 +30,47 @@ typedef struct {
     u8 unk160;
 } EvtCtx;
 
+s32 fn_80180148(EvtCtx* ctx, EvtCtx* block, s32 no)
+{
+    char buf[0xa8];
+    u32 ret;
+    int i;
+    const char* kind;
+
+    switch (no) {
+    case 0:
+        kind = &lbl_8046D713[0x1d];
+        break;
+    case 1:
+        kind = &lbl_8046D713[0x22];
+        break;
+    case 2:
+        kind = &lbl_8046D713[0x2b];
+        break;
+    default:
+        kind = &lbl_8046D713[0x38];
+        break;
+    }
+
+    OSReport(&lbl_8046D713[0x3c], block, kind);
+    for (i = 0; i < 4; i++) {
+        if (ctx->unkE4[i] != 0) {
+            ret = fn_80073194(ctx->unkE4[i]);
+            sprintf(buf, &lbl_8046D713[0x64], i, fn_80073208(ctx->unkE4[i]), ret);
+        } else {
+            sprintf(buf, &lbl_8046D713[0x74], i);
+        }
+        OSReport(buf);
+    }
+    OSReport(&lbl_8046D713[0x82], block->unk50);
+
+    ctx->unk0c[0x160] = 0;
+    ctx->unk14 = -1;
+    ctx->unk18 = -1;
+    fn_8018BFF4();
+    fn_8018C494();
+    ctx->unk0 = 0;
+    fn_8018482C(ctx->unk0c, ctx->unkE4[no]);
+    fn_8018483C(ctx->unk0c, block);
+    return 1;
+}
