@@ -7,7 +7,8 @@ extern G7C lbl_8055797C;
 
 extern void fn_80181410(int, V3*);
 int fn_801CF008(int a) {
-    V3 v = *(V3*)(lbl_8055797C.p + 0x1b4);
+    Obj* p = lbl_8055797C.p;
+    V3 v = p->v;
     fn_80181410(a, &v);
     return 1;
 }
