@@ -2,8 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { unsigned char b, g, r, a; } Color4u8;
 typedef struct { float x, y, z; } Vec3;
+typedef struct { unsigned char b, g, r, a; } Color4u8_2;
 
-void fn_802D874C(void *self)
+void fn_802D874C(Vec3 *self)
 {
     extern float lbl_8055DC8C;
     extern char lbl_804862B0[];
@@ -12,7 +13,7 @@ void fn_802D874C(void *self)
     extern void GXSetCullMode(int);
     extern void GXSetZMode(int, int, int);
     extern void GXSetAlphaCompare(int, int, int, int, int);
-    extern void GXSetFog(int, float, float, float, float, unsigned char *);
+    extern void GXSetFog(int, float, float, float, float, Color4u8);
     extern void PSMTXIdentity(float *);
     extern void PSMTXConcat(float *, float *, float *);
     extern void GXLoadPosMtxImm(float *, int);
@@ -38,17 +39,20 @@ void fn_802D874C(void *self)
     extern void GXSetVtxAttrFmt(int, int, int, int, int);
     float mtx[16];
     float texMtx[16];
-    unsigned char fog[4];
+    Color4u8 fog;
+    Color4u8 col;
+    float *src = (float *)&self->z;
 
     GXSetColorUpdate(1);
     GXSetAlphaUpdate(0);
     GXSetCullMode(0);
     GXSetZMode(1, 3, 0);
     GXSetAlphaCompare(7, 0, 7, 0, 0);
-    *(int *)fog = -1;
-    GXSetFog(0, lbl_8055DC8C, lbl_8055DC8C, lbl_8055DC8C, lbl_8055DC8C, fog);
+    *(int *)&fog = -1;
+    col = fog;
+    GXSetFog(0, lbl_8055DC8C, lbl_8055DC8C, lbl_8055DC8C, lbl_8055DC8C, col);
     PSMTXIdentity(mtx);
-    PSMTXConcat(*(float **)self, mtx, mtx);
+    PSMTXConcat(src, mtx, mtx);
     GXLoadPosMtxImm(mtx, 0);
     GXSetCurrentMtx(0);
     PSMTXIdentity(texMtx);
