@@ -1501,6 +1501,7 @@ void cbForStateDownRotation(void);
 extern unsigned int OSGetTick(void);
 extern void DVDLowStopMotor(int, int, void (*)(void));
 extern void cbForStateGoToRetry(void);
+extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned int);
 void cbForStoreErrorCode3(void)
 {
     int level;
@@ -2244,8 +2245,8 @@ void __DVDStoreErrorCode(unsigned int error, void (*cb)(void))
     p[2] = error;
     OSGetTime();
     timeBase = *(unsigned int *)0x800000f8;
-    p[3] = __div2i(0, 0, 0, timeBase >> 2);
-    *(void (**)(void))Callback_80557F20 = cb;
+    p[3] = __div2i(0, 0, timeBase >> 2, 0);
+    Callback_80557F20 = cb;
     DVDLowPrepareStatusRegister(cbForPrepareStatusRegister);
 }
 
