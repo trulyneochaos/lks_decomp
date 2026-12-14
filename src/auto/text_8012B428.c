@@ -54,7 +54,7 @@ void fn_8012B428(void *self, int *a, int arg)
     void *p;
 
     if (*a != 0) {
-        if (fn_80090AD4(lbl_80466A98) == 0) {
+        if (((IObj *)*a)->DebugPrint((IObj *)*a, lbl_80466A98) == 0) {
             if (*a == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
             fn_80318598(&p, self, *a ? *(void **)((char *)*a + 0xc) : 0);
