@@ -163,14 +163,6 @@ void fn_8044423C(char *self)
 }
 
 extern char lbl_80554210[];
-struct S80443E00 {
-    char pad24[0x24];
-    void *p24;
-    char pad28[0xac];
-    int arr[4];
-    unsigned char b_e4;
-};
-
 void *fn_80444318(void)
 {
     return lbl_80554210;
