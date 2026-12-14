@@ -21,9 +21,9 @@ typedef struct Buf2D0C {
     unsigned char b1;
     unsigned char b2;
     unsigned char b3;
-    unsigned char pad[7];
-    unsigned int len;
+    unsigned char pad[4];
     unsigned char str[4];
+    unsigned int len;
 } Buf2D0C;
 
 extern "C" int fn_80142D0C(void *self, unsigned int arg)
@@ -39,7 +39,7 @@ extern "C" int fn_80142D0C(void *self, unsigned int arg)
     buf.b1 = fn_801336B4(self, &buf);
     buf.b2 = fn_801336B4(self, &buf);
     buf.b3 = fn_801336B4(self, &buf);
-    fn_80152B70(&buf);
+    fn_80152B70(&buf.str);
     obj = *(Obj142D0C **)((char *)self + 0x10);
     s = obj->v10();
     fn_8014A978();
@@ -47,7 +47,7 @@ extern "C" int fn_80142D0C(void *self, unsigned int arg)
     if (buf.len == 0) {
         fn_8014A798(f, 0);
     } else {
-        fn_8014A798(f, &buf);
+        fn_8014A798(f, &buf.str);
     }
     return 0;
 }
