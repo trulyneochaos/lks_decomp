@@ -3192,7 +3192,6 @@ void* WUDiGetNewDevInfo(void)
 {
     unsigned char* p = _wcb;
     void* result = 0;
-    void** q;
     int level;
     int i;
     level = OSDisableInterrupts();
@@ -3206,8 +3205,7 @@ void* WUDiGetNewDevInfo(void)
             p += 0x60;
         }
     } else {
-        q = *(void***)(_wcb + 0x18);
-        result = *q;
+        result = **(void***)(_wcb + 0x18);
     }
     OSRestoreInterrupts(level);
     return result;
@@ -3349,20 +3347,27 @@ void fn_804293EC(int a)
 #pragma fp_contract off
 void fn_8042957C(int index, float x, float y)
 {
-    unsigned char *p = lbl_80552988 + index * 0x538;
-    if (0.0f != y) {
-        unsigned short a = (int)(0.5f + 200.0f * x);
-        unsigned short b = (int)(0.5f + 200.0f * y);
-        *(unsigned short *)(p + 0x4d0) = a;
-        *(unsigned short *)(p + 0x4d2) = b;
-    } else {
-        *(unsigned short *)(p + 0x4d0) = 40000;
-        *(unsigned short *)(p + 0x4d2) = 0;
-    }
-    *(unsigned short *)(p + 0x4cc) = 0;
-    *(unsigned short *)(p + 0x4ce) = *(unsigned short *)(p + 0x4d0);
-    *(unsigned short *)(p + 0x4d4) = 0;
-    *(unsigned short *)(p + 0x4d6) = *(unsigned short *)(p + 0x4d0);
+  unsigned char *p = lbl_80552988 + (index * 0x538);
+  unsigned short a;
+  unsigned short b;
+  float new_var;
+  if (y)
+  {
+    a = (int) (0.5f + (200.0f * x));
+    new_var = 0.5f + (200.0f * y);
+    b = (int) new_var;
+    *((unsigned short *) (p + 0x4d0)) = a;
+    *((unsigned short *) (p + 0x4d2)) = b;
+  }
+  else
+  {
+    *((unsigned short *) (p + 0x4d0)) = 40000;
+    *((unsigned short *) (p + 0x4d2)) = 0;
+  }
+  *((unsigned short *) (p + 0x4cc)) = 0;
+  *((unsigned short *) (p + 0x4ce)) = *((unsigned short *) (p + 0x4d0));
+  *((unsigned short *) (p + 0x4d4)) = 0;
+  *((unsigned short *) (p + 0x4d6)) = *((unsigned short *) (p + 0x4d0));
 }
 #pragma fp_contract reset
 void fn_8042960C(int i, float a, float b) {
@@ -3397,7 +3402,8 @@ void fn_804299E4(unsigned char *self, float *value, float target)
 {
     float current = *value;
     float delta = target - current;
-    float limit, factor;
+    float limit;
+    float factor, extra;
     if (*(int *)(self + 0x534) == 0) {
         if (delta < 0.0f)
             factor = -delta;
@@ -3408,11 +3414,15 @@ void fn_804299E4(unsigned char *self, float *value, float target)
             factor = 1.0f;
         } else {
             factor = factor / limit;
-            factor *= factor;
-            factor *= factor;
+            factor = factor * factor;
+            factor = factor * factor;
         }
-        factor *= *(float *)(self + 0xa0);
-        *value += factor * delta;
+        limit = *(float *)(self + 0xa0);
+        factor = factor * limit;
+        extra = factor * delta;
+        current = *value;
+        target = current + extra;
+        *value = target;
     } else {
         limit = *(float *)(self + 0x9c);
         if (delta < -limit)
