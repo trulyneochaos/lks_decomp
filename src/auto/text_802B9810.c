@@ -3,6 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float v[4]; } Vec4;
+typedef struct { float x, y, u, v; } TexCoords;
 typedef struct {
     int pad0;
     int f4;
@@ -58,13 +59,13 @@ void fn_802B9810(Unk802B9810* self, void* tex, void* tlut, Vec4* rect)
     GXSetZMode(1, 7, 0);
     GXSetAlphaCompare(7, 0xff, 0, 7, 0xff);
     GXSetCullMode(0);
-    for (i = 0; i < 32; i++) {
-        mtx[i] = s_mtx[i];
+    for (i = 0; i < sizeof(s_mtx); i++) {
+        ((unsigned char*)mtx)[i] = ((const unsigned char*)s_mtx)[i];
     }
     fn_801AD540(mtx);
-    fn_801AD770(mtx, rect->v[2] - rect->v[0], rect->v[3] - rect->v[1], 1.0f);
-    fn_801AD75C(mtx, rect->v[0] + (rect->v[2] - rect->v[0]) * lbl_8055D8C4,
-                rect->v[1] + (rect->v[3] - rect->v[1]) * lbl_8055D8C4, 1.0f);
+    fn_801AD770(mtx, rect->v[2] - rect->v[0], rect->v[3] - rect->v[1], lbl_8055D8C0);
+    fn_801AD75C(mtx, (rect->v[2] - rect->v[0]) * lbl_8055D8C4 + rect->v[0],
+                (rect->v[3] - rect->v[1]) * lbl_8055D8C4 + rect->v[1], lbl_8055D8C0);
     fn_801AD6A4(mtx, 0);
     if (tlut != 0) {
         GXLoadTlut(tlut, 0);
