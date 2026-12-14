@@ -2,6 +2,16 @@
 // split_file divides it into the game's real files (file_status shows its range).
 void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 #include <stdio.h>
+static inline int ptr_check1(void *p) {
+    if (((unsigned int)p & 0xFFFFFF00) == 0x80000000) return 0;
+    if (((unsigned int)p & 0xFFFFFE00) == 0x7F000000) return 1;
+    if (((unsigned int)p & 0xFFFFFFE0) == 0x70000000) return 1;
+    if (((unsigned int)p & 0xFFFFC000) == 0x40000000) return 1;
+    if (((unsigned int)p & 0xFFFFFE00) == 0x3F000000) return 1;
+    if (((unsigned int)p & 0xFFFFFFE0) == 0x30000000) return 1;
+    if (((unsigned int)p & 0xFFFFC000) == 0x20000000) return 1;
+    return 2;
+}
 
 int fn_8029F49C(void *p) {
     char buf[0x18];
