@@ -1617,6 +1617,13 @@ void AIStopDMA(void)
     *(unsigned short*)0xCC005036 &= 0x7fff;
 }
 
+unsigned short AIGetDMABytesLeft(void)
+{
+  volatile unsigned short *new_var;
+  new_var = (volatile unsigned short *) 0xCC00503A;
+  return (((*new_var) & 0xFFFFFFFFFFFFFFFFu) & 0x7FFF) << 5;
+}
+
 unsigned int AIGetDMAStartAddr(void)
 {
     return ((*(volatile unsigned short*)0xCC005030 & 0x1fff) << 16) | (*(volatile unsigned short*)0xCC005032 & 0xffe0);
@@ -2374,7 +2381,7 @@ void fn_803B85BC(void *pa, void *pb)
     __AXMaxVoices = a;
     __AXPB = b;
     __AXITD = b + a * 0x140;
-    __AXVPB = __AXITD + a * 0x40;
+    __AXVPB = __AXITD + (a << 6);
     __AXVPBInitCommon();
 }
 
@@ -2445,11 +2452,15 @@ void AXSetVoiceAddr(char *param_1, unsigned int *param_2)
 
 void AXGetLpfCoefs(unsigned int n, short *b, short *a)
 {
-    float f = lbl_8055EFA0 - (float)cos(lbl_8055EFA4 * (float)n / lbl_8055EFA8);
-    float g = f * f;
-    int v = (int)(lbl_8055EFB0 * -((float)sqrt(g - lbl_8055EFAC) - f));
-    *a = v;
-    *b = 0x7fff - (unsigned short)v;
+    short *pv;
+    float f;
+    float g;
+    pv = a;
+    f = lbl_8055EFA0 - (float)cos(lbl_8055EFA4 * (float)n / lbl_8055EFA8);
+    g = f * f;
+    g = (float)sqrt(g - lbl_8055EFAC);
+    pv[0] = (int)(lbl_8055EFB0 * -(g - f));
+    b[0] = 0x7fff - (unsigned short)pv[0];
 }
 
 extern int __AXMaxDspCycles;
@@ -2465,13 +2476,13 @@ unsigned long AXGetMaxVoices(void)
 
 E38 *__AXGetCurrentProfile(void)
 {
-    unsigned int i;
-    unsigned int n;
+    unsigned int cur;
+    unsigned int next;
     if (__AXProfileInitialized != 0) {
-        i = __AXCurrentProfile;
-        n = __AXMaxProfiles;
-        __AXCurrentProfile = (i + 1) % n;
-        return __AXProfile + i;
+        cur = __AXCurrentProfile;
+        next = cur + 1;
+        __AXCurrentProfile = next % __AXMaxProfiles;
+        return __AXProfile + cur;
     }
     return 0;
 }
