@@ -17,3 +17,4 @@ extern char *strcpy(char *, const char *);
 extern void OSReport(const char *, ...);
 extern const char lbl_8049717D[];
 extern const char lbl_80474914[];
+extern int strcmp(const char *, const char *);
