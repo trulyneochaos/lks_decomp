@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, const char *str, const char *val);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern int fn_80337C4C(int *out, int arg);
 
 #define NW4R_MSG "NW4R:Failed assertion !((u32)p & 0x1f)"
