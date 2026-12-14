@@ -9,7 +9,7 @@ extern "C" void fn_803C7660(void *, void *, void *);
 extern "C" void dtor_8009EF30(void *);
 
 struct Entry {
-    char data[0x68];
+    char data[0x64];
     virtual void fn1();
     virtual void fn2();
     virtual void fn3();
