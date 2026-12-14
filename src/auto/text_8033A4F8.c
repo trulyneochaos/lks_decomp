@@ -8,11 +8,12 @@ extern char lbl_8049BE48[];
 extern char lbl_8049BE2C[];
 extern char lbl_80555750;
 extern char lbl_80556D70;
-int fn_8033A4F8(unsigned int** self)
+int fn_8033A4F8(unsigned int* const* self)
 {
     unsigned int state;
 
-    (void)((*self != 0) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8049BE48, 0x2a, lbl_8049BE2C, &lbl_80555750, &lbl_80556D70), 0));
+    if (*self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049BE48, 0x2a, lbl_8049BE2C, &lbl_80555750, &lbl_80556D70);
     state = (*self)[2];
     return state == 3 || state == 1;
 }
