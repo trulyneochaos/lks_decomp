@@ -691,6 +691,40 @@ int AlarmHandler(void *p)
     return 1;
 }
 
+extern unsigned int SISetXY(unsigned int x, unsigned int y);
+void SISetSamplingRate(void* p)
+{
+    {
+        unsigned long rate = (unsigned long)p;
+        extern unsigned long SamplingRate_805582A8;
+        extern int VIGetTvFormat(void);
+        int level;
+        SI_XYCfg *cfg;
+        extern unsigned long SamplingRate_805582A8;
+        if (rate > 11)
+            rate = 11;
+        level = OSDisableInterrupts();
+        SamplingRate_805582A8 = rate;
+        switch (VIGetTvFormat()) {
+        case 0:
+        case 2:
+        case 5:
+            cfg = (SI_XYCfg *)XYNTSC_804C87E0;
+            break;
+        case 1:
+            cfg = (SI_XYCfg *)((char *)XYNTSC_804C87E0 + 0x30);
+            break;
+        default:
+            OSReport("...");
+            rate = 0;
+            cfg = (SI_XYCfg *)XYNTSC_804C87E0;
+            break;
+        }
+        SISetXY(((*(volatile unsigned short *)0xCD006434 & 1) + 1) * XYNTSC_804C87E0[rate].v[0], cfg->sample);
+        OSRestoreInterrupts(level);
+    }
+}
+
 #pragma optimize_for_size reset
 #pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
