@@ -19,7 +19,7 @@ typedef struct {
 struct S80443E00 {
     char pad24[0x24];
     void *p24;
-    char pad28[0xac];
+    char pad2c[0xa8];
     int arr[4];
     unsigned char b_e4;
 };
@@ -38,7 +38,6 @@ void *fn_80443E00(char *self, char *param, char *snd)
     unsigned char n;
     int i;
     char *p;
-    char *obj;
 
     fn_80442E8C(self);
     *(void **)self = lbl_804D32D0;
@@ -46,26 +45,26 @@ void *fn_80443E00(char *self, char *param, char *snd)
     fn_8043DC64(self + 0xe4);
     n = *(unsigned char *)(param + 0x5e);
     i = 8;
-    if (n < 9) {
+    if (n <= 8) {
         i = n;
     }
     if ((unsigned char)i != 0) {
         fn_8043DCC8(self + 0xe4, i);
     }
-    *(int *)(self + 0xd4) = *(int *)(param + 0x4c);
-    *(int *)(self + 0xd8) = *(int *)(param + 0x50);
-    *(int *)(self + 0xdc) = *(int *)(param + 0x54);
-    *(int *)(self + 0xe0) = *(int *)(param + 0x58);
+    ((struct S80443E00 *)self)->arr[0] = *(int *)(param + 0x4c);
+    ((struct S80443E00 *)self)->arr[1] = *(int *)(param + 0x50);
+    ((struct S80443E00 *)self)->arr[2] = *(int *)(param + 0x54);
+    ((struct S80443E00 *)self)->arr[3] = *(int *)(param + 0x58);
     if ((unsigned char)i != 0) {
-        if (*(unsigned char *)(self + 0xe4) != 0) {
+        if (((struct S80443E00 *)self)->b_e4 != 0) {
             fn_8043DE48(self + 0xe4, param + 0x60);
         }
     }
     if (fn_803DF150(*lbl_80554200, 0x5c) != 0) {
-        obj = *(char **)(snd + 8);
-        obj = obj + *(int *)(obj + *(unsigned short *)(param + 0x5c) * 4 + 0xc);
-        if (obj != 0) {
-            *(void **)(self + 0x28) = fn_8043FD80(obj, snd, snd);
+        p = *(char **)(snd + 8);
+        p = p + *(int *)(p + *(unsigned short *)(param + 0x5c) * 4 + 0xc);
+        if (p != 0) {
+            ((struct S80443E00 *)self)->p24 = fn_8043FD80(p, snd, snd);
         }
     }
     return self;
