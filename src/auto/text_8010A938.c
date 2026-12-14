@@ -1,19 +1,21 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct V_8010A938 V_8010A938;
-struct V_8010A938 {
-    void (*v0)(void);
-    void (*v1)(void);
-    void (*v2)(void);
-    void (*v3)(void);
-    void (*v4)(void);
-    void (*v5)(int);
+#pragma cplusplus on
+struct Base_8010A938 {
+    char pad[0x20];
+};
+class V_8010A938 : public Base_8010A938 {
+public:
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5(int);
 };
 
-void fn_8010DAF0(void*);
-void fn_8010DA48(void*);
-
+extern "C" void fn_8010DAF0(void*);
+extern "C" void fn_8010DA48(void*);
+extern "C" void fn_8010A938(char*);
 void fn_8010A938(char* self)
 {
     unsigned int i;
