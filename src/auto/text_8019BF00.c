@@ -15,8 +15,6 @@ extern void *fn_8019C028(void *, int);
 extern void fn_8019C0A8(void *);
 extern void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
 extern char lbl_804D846C;
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
 void fn_8019BF00(char *self)
 {
     unsigned int x, y, w, h;
