@@ -9,12 +9,21 @@ static inline char *SoundMutex(void)
 {
     return GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354;
 }
-int fn_80286958(char *self, int arg)
+#pragma cplusplus on
+struct SoundLock {
+    SoundLock() { OSLockMutex(SoundMutex()); }
+    ~SoundLock() { OSUnlockMutex(SoundMutex()); }
+};
+struct SoundPlayer {
+    virtual void reserved0();
+    virtual void reserved1();
+    virtual void reserved2();
+    virtual int Update(int);
+};
+extern "C" int fn_80286958(char *self, int arg)
 {
     int r;
-    unsigned int i;
-    (void) r;
-    (void) i;
+    int i;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (*(unsigned char *) (self + 5) == 0) {
@@ -42,23 +51,16 @@ int fn_80286958(char *self, int arg)
             return 1;
         }
     }
-    if (*(int *) (self + 0x54) != 0) {
-        for (;;) {
-            i = (*(unsigned int (**) (char *, int)) (*(int *) self + 0xc))(self, arg);
-            if (i != 1)
-                break;
-            if (i != 0) {
-                OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-                return -1;
-            }
-        }
-        if (*(int *) (self + 0x78) == 0) {
-            if (*(unsigned char *) (self + 0x7e) != 0) {
-                OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-                return 1;
-            }
+    if (*(int *) (self + 0x54) == 0)
+        goto out;
+    while (*(int *) (self + 0x78) == 0 && !*(unsigned char *)(self + 0x7e)) {
+        i = (*(int (**) (char *, int)) (*(int *) self + 0xc))(self, arg);
+        if (i == 1) {
+            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+            return -1;
         }
     }
+out:
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    return -1;
+    return 1;
 }
