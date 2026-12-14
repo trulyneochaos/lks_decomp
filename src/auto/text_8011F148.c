@@ -25,7 +25,7 @@ struct Base8011F148 {
 };
 struct Entry8011F148 : Base8011F148 {
     char pad[0x20];
-    Entry8011F148() { fn_80090740((char*)this + 0x20); }
+    Entry8011F148() { fn_80090740(this); }
 };
 struct List8011F148 { char pad[0x34]; bool enabled; };
 #pragma pop
