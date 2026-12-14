@@ -35,18 +35,18 @@ extern int lbl_804F0CBC[];
 
 static void remove_nulls(int *tbl)
 {
-    unsigned int i;
-    unsigned int j;
+    int i;
     int *p;
 
-    for (i = 0; i < (unsigned int)tbl[2]; i++) {
+    for (i = 0; i < tbl[2]; i++) {
         p = (int *)tbl[1];
-        if (p[i] != 0) {
-            for (j = i; j < (unsigned int)tbl[2] - 1; j++) {
-                p[j] = p[j + 1];
-            }
-            tbl[2] = tbl[2] - 1;
-            i--;
+        if (*(int *)((char *)p + i * 4 + 0x288) == 0) {
+            continue;
         }
+        for (; i < tbl[2] - 1; i++) {
+            p[i] = p[i + 1];
+        }
+        tbl[2]--;
+        i--;
     }
 }
