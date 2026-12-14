@@ -1128,6 +1128,7 @@ void __OSHotReset(void);
 void OSPanic(const char*, int, const char*, ...);
 extern char lbl_804B3A80[];
 extern char lbl_804B3A8C[];
+extern char lbl_804B3AB8[];
 extern int bootThisDol;
 void OSRestart(void* self)
 {
