@@ -17,6 +17,9 @@ extern void fn_80318598(void *, void *, void *);
 extern void fn_8031841C(void *, int);
 extern void fn_8012B428(void *self, int *dst, int arg);
 
+typedef struct IObj IObj;
+struct IObj { void *v; int (*DebugPrint)(IObj *self, const char *name, ...); };
+
 static inline int *chk(int **p)
 {
     if (*p == 0)
@@ -43,4 +46,36 @@ static inline int *chk2(int **p)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8);
     }
     return (int *)p;
+}
+
+void fn_8012B428(void *self, int *a, int arg)
+{
+    int v;
+    void *p;
+
+    if (*a != 0) {
+        if (fn_80090AD4(lbl_80466A98) == 0) {
+            if (*a == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+            fn_80318598(&p, self, *a ? *(void **)((char *)*a + 0xc) : 0);
+            if (p != 0)
+                fn_8031841C(&p, arg);
+        }
+        if (*a == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049850D, 0xaf, lbl_804984ED);
+        if (*a != 0) {
+            if (arg)
+                *(unsigned *)((char *)*a + 0x14) |= 0x100;
+            else
+                *(unsigned *)((char *)*a + 0x14) &= ~0x100u;
+        }
+        v = *chk((int **)a);
+        if (v != 0) {
+            fn_8012B428(self, &v, arg);
+        }
+        v = *chk2((int **)a);
+        if (v != 0) {
+            fn_8012B428(self, &v, arg);
+        }
+    }
 }
