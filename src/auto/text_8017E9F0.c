@@ -1,5 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 #pragma push
 #pragma global_optimizer off
 
@@ -11,6 +13,7 @@ extern void *fn_8016FEB0(void *);
 
 extern float fn_8016F998(void *);
 extern void *fn_8016FEB0(void *);
+#pragma use_lmw_stmw on
 int fn_8017E9F0(char *self, int mode)
 {
     void *a;
