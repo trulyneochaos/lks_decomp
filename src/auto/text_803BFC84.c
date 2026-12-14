@@ -1953,22 +1953,16 @@ void GXSetMisc(int token, unsigned int val) {
 }
 
 extern volatile unsigned short* const __memReg;
-unsigned char __GXIsGPFifoReady(void);
-
-#pragma push
-#pragma global_optimizer off
-static unsigned int ViValue(unsigned short* hi)
-{
-    unsigned short save = __memReg[0x4e / 2];
-    unsigned int lo = __memReg[0x50 / 2];
-
-    if (__memReg[0x4e / 2] != save) {
-        return 0;
-    }
-    *hi = save;
-    return ((unsigned int)save << 16) | lo;
-}
-#pragma pop
+#define GX_ABORT_READ_VITIME(out, reg)                                        \
+    do {                                                                     \
+        unsigned short _hi = __memReg[reg];                                  \
+        unsigned int _lo = __memReg[0x50 / 2];                               \
+        if (__memReg[reg] != _hi) {                                          \
+            (out) = 0;                                                       \
+        } else {                                                             \
+            (out) = ((unsigned int)_hi << 16) | _lo;                         \
+        }                                                                    \
+    } while (0)
 
 void __GXAbort(void)
 {
