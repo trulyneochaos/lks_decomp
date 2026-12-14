@@ -1,6 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef float Vec[3];
+
+static inline void VECSubtract(const Vec *a, const Vec *b, Vec *ab)
+{
+    (*ab)[0] = (*a)[0] - (*b)[0];
+    (*ab)[1] = (*a)[1] - (*b)[1];
+    (*ab)[2] = (*a)[2] - (*b)[2];
+}
+
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *manager, int id);
 extern void fn_800EC8F4(void *obj, float *out);
