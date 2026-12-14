@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct S8004C158 { unsigned char a; unsigned char b; unsigned int w[12]; } S8004C158;
+typedef struct S8004C158 { unsigned char a; unsigned char b; unsigned char pad[2]; unsigned int w[12]; } S8004C158;
 
 #pragma use_lmw_stmw on
 void fn_8004C158(S8004C158 *dst, const S8004C158 *src)
