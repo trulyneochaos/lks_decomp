@@ -21,22 +21,24 @@ public:
 };
 extern "C" void *fn_80163E9C(int);
 extern "C" void OSReport(const char *, ...);
-extern "C" void fn_80164FF4(int, int);
+extern "C" void fn_80164FF4(int);
 extern const char lbl_80468528[];
 extern const char lbl_804A2556[];
-#pragma cplusplus reset
-int fn_80164F58(int *self, int arg2, int arg3)
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+extern "C" int fn_80164F58(char *self, char *arg1, const char *name)
 {
-    int *obj;
-    int res;
-
-    obj = (int *)fn_80163E9C(self[4]);
-    res = (*(int (**)(int *, int, int))(*(char **)obj + 0x3c))(obj, arg3, 1);
-    if (res != 0) {
-        fn_80164FF4(res, arg2);
-    } else {
-        OSReport((const char *)0x1122b, (const char *)0x11031, 0x206,
-                 (const char *)0x804A2556, arg3, self[5], self[0x2a]);
+    LayoutResourceLink *link = (LayoutResourceLink *)fn_80163E9C(*(int *)(self + 0x10));
+    void *resource = link->v3C(name, 1);
+    if (resource == 0) {
+        OSReport(lbl_80468528 + 0x227, lbl_80468528 + 0x2D, 0x206, lbl_804A2556,
+                 name, *(int *)(self + 0x14), *(const char **)(self + 0xA8));
+        return 0;
     }
-    return res != 0;
+    fn_80164FF4((int)self);
+    return 1;
 }
+#pragma optimize_for_size reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
