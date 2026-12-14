@@ -10,7 +10,7 @@ typedef struct {
 
 typedef struct {
     char pad0[0x10];
-    unsigned char field_10;
+    int field_10;
 } Obj;
 
 typedef struct {
