@@ -36,6 +36,11 @@ static void *entry_field(char *e)
     return (void *)1;
 }
 
+struct Pair802F2DAC {
+    void *first;
+    void *second;
+};
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80090AD4(char *a, char *b);
 extern const char lbl_8049BDB0[];
