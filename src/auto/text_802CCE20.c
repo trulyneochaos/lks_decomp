@@ -9,28 +9,37 @@ extern int fn_802CCC08(void *, void *, void *);
 extern void fn_802CCBDC(void *, void *);
 extern void fn_8004BDB4(void *, void *);
 extern float lbl_8055DAEC;
-void fn_802CCE20(void *dst, int *param_2)
+void fn_802CCE20(Vec3 *dst, int *param_2)
 {
-    int *src = (int *)param_2[1];
-    float vec[3];
-    int local[3];
-    int i;
-
-    if (src != 0) {
-        vec[0] = lbl_8055DAEC;
-        vec[1] = lbl_8055DAEC;
-        vec[2] = lbl_8055DAEC;
-        i = fn_802CCC08(src, vec, (void *)src[2]);
-        if (i == 0) {
-            fn_802CCBDC(local, src);
-            fn_8004BDB4(vec, local);
-        }
-        ((int *)dst)[0] = *(int *)&vec[0];
-        ((int *)dst)[1] = *(int *)&vec[1];
-        ((int *)dst)[2] = *(int *)&vec[2];
-    } else {
-        ((int *)dst)[0] = param_2[3];
-        ((int *)dst)[1] = param_2[4];
-        ((int *)dst)[2] = param_2[5];
+  int *src = (int *) param_2[1];
+  Vec3 vec;
+  Vec3 local;
+  Vec3 *new_var;
+  int arg;
+  int v;
+  if (src)
+  {
+    arg = src[2];
+    vec.x = lbl_8055DAEC;
+    vec.y = lbl_8055DAEC;
+    vec.z = lbl_8055DAEC;
+    if (fn_802CCC08(src, &vec, (void *) arg) == 0)
+    {
+      fn_802CCBDC(&local, src);
+      fn_8004BDB4(&vec, &local);
     }
+    *((Vec3 *) dst) = *(new_var = &(*((Vec3 *) (&vec))));
+  }
+  else
+  {
+    v = param_2[3];
+    arg = param_2[4];
+    if ((!v) && (!v))
+    {
+    }
+    ((int *) dst)[0] = v;
+    ((int *) dst)[1] = arg;
+    v = param_2[5];
+    ((int *) dst)[2] = v;
+  }
 }
