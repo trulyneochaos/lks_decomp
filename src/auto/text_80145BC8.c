@@ -3,7 +3,7 @@
 
 extern void *lbl_80557800;
 extern short lbl_8055AA38;
-extern int fn_80145B80(void *);
+extern void *fn_80145B80(void *);
 extern void *fn_8014E8E0(void *, int);
 extern unsigned char fn_8014D0B8(void);
 extern void *fn_800651A8(void);
@@ -15,8 +15,9 @@ void fn_80145BC8(void *self, int a, int b, int c)
 
     if (fn_80145B80(self) != 0) {
         char *obj = (char *)fn_80145B80(self);
-        int v = (short)(*(int (**)(void *))(*(int *)obj + 0x28))(obj);
-        if (fn_8014E8E0(&lbl_8055AA38, v) != 0) {
+        int (*fn)(void *) = *(int (**)(void *))(*(int *)obj + 0x28);
+        short v = (short)fn(obj);
+        if (fn_8014E8E0(&lbl_80557800, v) != 0) {
             unsigned char r = fn_8014D0B8();
             flag = 1;
             if (r == 'y')
