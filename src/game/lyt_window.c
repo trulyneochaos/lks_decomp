@@ -40,6 +40,34 @@ extern "C" unsigned char *fn_8038EBD8(unsigned count)
     }
     return result;
 }
+
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" void *fn_80382680(char *, const void *);
+extern "C" void *fn_8038EDD4(char *p, const void *key, int recurse)
+{
+    int i, off;
+    if (*(void **)(p + 0x28) != 0) {
+        if (fn_80382680((char *)*(void **)(p + 0x28) + 0x44, key) != 0)
+            return *(void **)(p + 0x28);
+    }
+    for (i = 0, off = 0; i < *(unsigned char *)(p + 0x104); i++, off += 8) {
+        void *obj = *(void **)(*(char **)(p + 0x100) + off + 4);
+        if (fn_80382680((char *)obj + 0x44, key) != 0)
+            return *(void **)(*(char **)(p + 0x100) + i * 8 + 4);
+    }
+    if (recurse != 0) {
+        char *end = p + 0x14;
+        char *node = *(char **)(p + 0x14);
+        for (; node != end; node = *(char **)node) {
+            char *obj = node - 4;
+            if (((void *(*)(char *, const void *, int))(*(void ***)obj)[0x10])(obj, key, recurse) != 0)
+                return obj;
+        }
+    }
+    return 0;
+}
+
 #pragma global_optimizer reset
 #pragma cplusplus reset
 #pragma pop
@@ -146,9 +174,8 @@ void AnimateSelf__Q34nw4r3lyt6WindowFUl(char *p, unsigned int f)
     int i;
     for (i = 0; i < (*((unsigned char *) (p + 0x104))); i++)
     {
-      int *vt = *(int **) (*(int *) (p + 0x100) + off + 4);
-      vt = *(int **) ((char *) vt + 0x1c);
-      (*(void (**)(void))((char *) vt - 0x1c))();
+      void *obj = *(void **) (*(char **) (p + 0x100) + off + 4);
+      (*(void (**)(void *))(*(char **) obj + 0x1c))(obj);
       off += 8;
     }
   }
@@ -182,7 +209,11 @@ void UnbindAnimationSelf__Q34nw4r3lyt6WindowFPQ34nw4r3lyt13AnimTransform(char* p
 
 // --- auto/text_8038F33C.c
 #pragma push
-
+typedef struct { float x, y; } Vec2;
+typedef struct { unsigned long rgba; } Col4;
+extern void SetVertexFormat__Q34nw4r3lyt6detailFbUc(unsigned char a, unsigned char b);
+extern void *IsModulateVertexColor__Q34nw4r2ut5ColorUc(void *a, unsigned char b);
+extern void fn_80383230(Vec2 *out, Vec2 *a, unsigned char b, Vec2 (*c)[4], Col4 *d, unsigned char e);
 #pragma pop
 
 // --- auto/text_8038F450.c
