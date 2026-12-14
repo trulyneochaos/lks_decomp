@@ -54,6 +54,7 @@ extern "C" void fn_8043DB50(void *, int);
 extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
 extern "C" void fn_80442FB4(void *, int);
 extern "C" void __dl__FPv(void *);
+#pragma optimization_level 3
 extern "C" char *fn_80445C34(char *p, int del)
 {
     if (p) {
@@ -81,7 +82,6 @@ extern "C" char *fn_80445C34(char *p, int del)
     }
     return p;
 }
-
 extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
 {
     int r;
@@ -162,6 +162,38 @@ extern "C" unsigned char fn_80446004(char *p, unsigned int i)
 
 extern "C" void fn_8044601C(char* p, unsigned int i, unsigned char v) {
     *(p + (i & ~3u) + (i & 3) + 0xe4) = v;
+}
+
+extern "C" void fn_80446034(DrawObject *o)
+{
+    unsigned char *p = (unsigned char *)o;
+    V4 bounds, temp;
+    long long pos;
+    volatile unsigned int value[2];
+    unsigned long long xy;
+    o->v22();
+    fn_80447D7C(&temp, (int)o, p[0x100], *(int **)(p + 0xfc));
+    *(int *)&bounds.x0 = *(int *)&temp.x0;
+    *(int *)&bounds.y0 = *(int *)&temp.y0;
+    *(int *)&bounds.x1 = *(int *)&temp.x1;
+    *(int *)&bounds.y1 = *(int *)&temp.y1;
+    xy = fn_80443CE8(o);
+    ((unsigned int *)&pos)[0] = xy >> 32;
+    ((unsigned int *)&pos)[1] = xy;
+    value[0] = xy >> 32;
+    value[1] = xy;
+    o->v25(&pos, &bounds, p[0xce]);
+    switch (p[0x100]) {
+    case 1:
+        o->v26(&pos, *(int **)(p + 0xfc), &bounds, p[0xce]);
+        break;
+    case 4:
+        o->v27(&pos, *(int **)(p + 0xfc), &bounds, p[0xce]);
+        break;
+    case 8:
+        o->v28(&pos, *(int **)(p + 0xfc), &bounds, p[0xce]);
+        break;
+    }
 }
 
 extern "C" void fn_80446174(char *p, unsigned int f)
