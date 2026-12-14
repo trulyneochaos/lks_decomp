@@ -10,6 +10,7 @@ extern void *lbl_80473A48[4];
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern float lbl_8055A558;
+extern float lbl_8055C00C;
 
 void fn_80117BC8(void *);
 void *fn_80122A28(void *, int, int);
