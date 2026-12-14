@@ -18,7 +18,7 @@ public:
     virtual void s20();
     virtual void s24();
     virtual void s28();
-    virtual void s2C();
+    virtual void s2C(const void *, int);
     virtual void s30();
     virtual void s34();
     virtual void s38();
