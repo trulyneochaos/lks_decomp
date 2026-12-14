@@ -112,20 +112,7 @@ int fn_802825B4(NandSoundArchive802824AC *self, char *name, unsigned int len, in
 
 // --- auto/text_802825B4.c
 #pragma push
-typedef struct Unk802825B4 {
-    char **vt;
-    int unk_04;
-    int unk_08;
-    int unk_0c;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    unsigned char pad_1C[0x14c - 0x1c];
-    unsigned char unk_14c[0x1d8 - 0x14c];
-    unsigned char unk_1d8;
-    int unk_170;
-    int unk_174;
-} Unk802825B4;
+
 #pragma pop
 
 // --- auto/text_802826E4.c
