@@ -1682,6 +1682,14 @@ unsigned long VIGetRetraceCount(void)
     return retraceCount;
 }
 
+unsigned char VIGetDTVStatus(void)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned char status = *(volatile unsigned short *)0xCC00206E & 3;
+    OSRestoreInterrupts(enabled);
+    return status & 1;
+}
+
 int SCGetScreenSaverMode(void);
 extern int __VIDimmingFlag_Enable_80558000;
 int VIEnableDimming(int enable)
