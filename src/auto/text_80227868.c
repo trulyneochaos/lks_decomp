@@ -105,12 +105,15 @@ public:
     virtual void vA4();
     virtual void vA8();
     virtual void vAC();
-    virtual void vB0();
-    virtual void vB4();
-    virtual void vB8();
     virtual void *vBC();
 
     char pad0[0xe4];
+    virtual void vB0();
+    virtual void vB4();
+    virtual void vB8();
+    virtual void *vB0b();
+    virtual void vB4b();
+    virtual void vB8b();
     int fieldE4;
 };
 #pragma cplusplus reset
@@ -129,32 +132,41 @@ extern void *fn_800EC4C8(void *);
 #pragma cplusplus on
 extern "C" void fn_80227868(void *arg0, int idx, void *arg2)
 {
-    void *o;
+    void *o = 0;
 
     if (idx < 2) {
         fn_8005369C(lbl_80557568);
         o = fn_80056288(lbl_80557568);
-        if (o != 0) {
-            o = (void *)((Cls_80227806 *)o)->vBC();
+        if (o == 0) {
+            return;
         }
+        o = ((Cls_80227806 *)o)->vBC();
     } else if (idx < 0x146) {
         fn_8005369C(lbl_80557568);
         o = fn_80056614(lbl_80557568, (short)idx);
-        if (o != 0) {
-            o = (void *)((Cls_80227806 *)o)->vBC();
+        if (o == 0) {
+            return;
         }
+        o = ((Cls_80227806 *)o)->vBC();
     } else if (idx < 0x206) {
         fn_8017FA20();
         fn_80182810();
+        return;
     } else if (idx < 0x24E) {
         fn_800AEE70();
         o = fn_800B3FB8(lbl_80557568, (short)idx);
-        if (o != 0 && (o = fn_800EC4C8(o)) != 0) {
-            o = (void *)((Cls_80227806 *)o)->vBC();
+        if (o == 0) {
+            return;
+        }
+        o = fn_800EC4C8(o);
+        if (o == 0) {
+            return;
+        }
+        o = ((Cls_80227806 *)o)->vBC();
+        if (o == 0) {
+            return;
         }
     }
-    if (o != 0) {
-        ((Cls_80227806 *)arg2)->v34(((Cls_80227806 *)arg0)->fieldE4, o);
-    }
+    ((Cls_80227806 *)arg2)->v34(((Cls_80227806 *)arg0)->fieldE4, o);
 }
 #pragma cplusplus reset
