@@ -8,11 +8,13 @@ static inline void GXPosition3f32_(float x, float y, float z) {
 }
 
 void fn_80356AE0(float* v) {
+    float z;
     float x = v[0];
     float y = v[1];
     *(volatile float*)0xCC008000 = x;
+    z = v[2];
     *(volatile float*)0xCC008000 = y;
-    *(volatile float*)0xCC008000 = v[2];
+    *(volatile float*)0xCC008000 = z;
 }
 
 int fn_80356B00(unsigned int flags) {
