@@ -11,7 +11,6 @@ extern float lbl_80558A5C;
 extern float __float_neg;
 extern float lbl_80558A1C;
 extern float __float_nan[];
-#define NAN_VALUE (__float_nan[0])
 #define __float_nan (__float_nan[0])
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 int fn_80078D88(unsigned char *self, Vec *dir);
