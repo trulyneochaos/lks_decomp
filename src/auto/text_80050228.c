@@ -4,7 +4,7 @@ typedef struct {
 	char pad[0x39c];
 	short flag;
 	short pad_s;
-	int pad2_i;
+	int state;
 	int pos[3];
 	void *one;
 	void *two;
@@ -32,32 +32,33 @@ struct VObj {
 
 void fn_80050228(VecThing *p)
 {
-	int pos[3];
-
-	if (p->pad2_i == 4) {
+	if (*(int *)((char *)p + 0x3ac) == 4) {
 		if (p->one != 0) {
-			void (*f)(void *, int) = *(void (**)(void *, int))((char *)*(void **)&p->one + 0x20);
-			f(p->one, 0);
+			(*(void (**)(void *, int))(*(char **)p->one + 0x20))(p->one, *(int *)((char *)p + 0x3ac));
 		}
 		if (p->flag != lbl_8055AA38) {
+			int pos[3];
+
 			pos[0] = p->pos[0];
 			pos[1] = p->pos[1];
 			pos[2] = p->pos[2];
-			((void (*)(void *, void *))*(void **)((char *)*(void **)&p->one + 0x1c))(p->one, pos);
+			(*(void (**)(void *, void *))(*(char **)p->one + 0x1c))(p->one, pos);
 		}
 	}
 	else {
 		if (p->one != 0) {
-			((void (*)(void *, int))*(void **)((char *)*(void **)&p->one + 0x20))(p->one, 0);
+			(*(void (**)(void *, int))(*(char **)p->one + 0x20))(p->one, *(int *)((char *)p + 0x3ac));
 		}
 	}
 	if (p->two != 0) {
-		((void (*)(void *, int))*(void **)((char *)*(void **)&p->two + 0x20))(p->two, p->pad2_i);
+		(*(void (**)(void *, int))(*(char **)p->two + 0x20))(p->two, *(int *)((char *)p + 0x3ac));
 		if (p->flag != lbl_8055AA38) {
+			int pos[3];
+
 			pos[0] = p->pos[0];
 			pos[1] = p->pos[1];
 			pos[2] = p->pos[2];
-			((void (*)(void *, void *))*(void **)((char *)*(void **)&p->two + 0x1c))(p->two, pos);
+			(*(void (**)(void *, void *))(*(char **)p->two + 0x1c))(p->two, pos);
 		}
 	}
 }
