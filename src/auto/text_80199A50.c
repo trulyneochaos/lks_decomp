@@ -9,3 +9,4 @@ extern char lbl_8046F9CC[];
 extern void fn_8015FEE0(void);
 extern void fn_80160164(void);
 extern void __ptmf_scall(void *, int, void *);
+#pragma use_lmw_stmw on
