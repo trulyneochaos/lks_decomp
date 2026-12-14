@@ -22,7 +22,7 @@ typedef struct Template
     char pad[0x40];
 } Template;
 
-extern int fn_8008B0CC(void *, char *, void **, int *);
+extern int fn_8008B0CC(void *, char *, void *, int *);
 extern int fn_8008B560(void *, void *, int);
 extern int fn_802BDE6C(Package *);
 
