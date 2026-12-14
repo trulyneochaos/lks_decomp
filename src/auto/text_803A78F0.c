@@ -1686,6 +1686,31 @@ int DVDGetCommandBlockStatus(DVDCommandBlock *arg)
     return result;
 }
 
+int DVDGetDriveStatus(void)
+{
+    extern volatile int FatalErrorFlag;
+    extern volatile int PausingFlag;
+    extern unsigned int executing;
+    extern char DummyCommandBlock[];
+    int enabled;
+    int status;
+
+    enabled = OSDisableInterrupts();
+    if (FatalErrorFlag != 0) {
+        status = -1;
+    } else if (PausingFlag != 0) {
+        status = 8;
+    } else if (executing == 0) {
+        status = 0;
+    } else if (executing == (unsigned int)DummyCommandBlock) {
+        status = 0;
+    } else {
+        status = DVDGetCommandBlockStatus((DVDCommandBlock *)executing);
+    }
+    OSRestoreInterrupts(enabled);
+    return status;
+}
+
 extern volatile int FatalErrorFlag;
 extern volatile int PausingFlag;
 extern unsigned int executing;
