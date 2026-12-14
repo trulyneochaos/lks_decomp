@@ -12,6 +12,39 @@ typedef struct {
     unsigned char pad8[0x90];
     int unk98;
     int unk9c;
-    unsigned char padA0[0x3c8];
+    unsigned char padA0[0x3c4];
     int unk464;
 } Ctx;
+
+unsigned int fn_802D5194(Ctx *ctx)
+{
+    if (ctx->state == 1u) {
+        fn_802EE2D8();
+        if (fn_802EE2D8()[4] == 0) {
+            ctx->state = 2;
+            ctx->unk9c = 0;
+            ctx->unk98 = 0;
+            fn_802EE2D8();
+            fn_802EE31C(fn_802EE2D8());
+            fn_802D52B8(ctx);
+            return 0;
+        }
+        ctx->state = 1;
+        return 0;
+    }
+    if (ctx->state == 0)
+        return 0;
+    if (ctx->state == 3u)
+        return 1;
+    if (ctx->unk98 == 1u)
+        return 0;
+    if (ctx->unk98 == 3u)
+        goto done;
+    if (ctx->unk9c >= ctx->unk464)
+        return 0;
+done:
+    fn_802EE2D8();
+    fn_802EE354(fn_802EE2D8());
+    ctx->state = 3;
+    return 1;
+}
