@@ -2928,9 +2928,16 @@ extern unsigned char label_804CDEF8[];
 extern unsigned char* fn_memcpy(void*, const void*, unsigned long);
 extern unsigned char* fn_memset(void*, int, unsigned long);
 typedef struct {
-    unsigned char pad[0x10];
+    void *p_next;
+    void *p_prev;
     void *p_cback;
-    unsigned char pad2[4];
+    int ticks;
+    void *param;
+    unsigned short event;
+    unsigned char in_use;
+} AH_TIMER_ENT;
+typedef struct {
+    AH_TIMER_ENT tle;
     struct { void *p_first; void *p_last; unsigned short count; } cmd_q;
     unsigned char port_inx[0x3e];
     unsigned char bd_addr[6];
@@ -2977,7 +2984,7 @@ int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
             if (p_cb->trace >= 4)
                 SHOW_LOG_0(0x90003, lbl_804CDEE8);
             p_mcb = &p_cb->rfc_mcb[0];
-            btu_stop_timer_(&p_mcb->pad[0]);
+            btu_stop_timer_(&p_mcb->tle);
             return (int)p_mcb;
         }
         i = p_cb->rfc.last_mux + 1;
@@ -2987,7 +2994,7 @@ int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
         i = 4;
     }
 
-    while (i < 4) {
+    if (i < 4) {
         p_mcb = &p_cb->rfc_mcb[i];
         if (p_mcb->port_inx[0] == 0) {
             memset(p_mcb, 0, sizeof(AH_RFC_MCB));
@@ -2998,13 +3005,12 @@ int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
 
             if (p_cb->trace >= 4)
                 SHOW_LOG_1(0x90003, lbl_804CDEF8, 60);
-            p_mcb->p_cback = p_mcb;
-            btu_start_timer_(&p_mcb->pad[0], 0xb, 60);
+            p_mcb->tle.p_cback = p_mcb;
+            btu_start_timer_(&p_mcb->tle, 0xb, 60);
 
             p_cb->rfc.last_mux = i;
             return (int)p_mcb;
         }
-        i++;
     }
     return 0;
 }
