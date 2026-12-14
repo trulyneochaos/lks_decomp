@@ -264,8 +264,7 @@ void ptim_stop_timer(void*, int);
 void WUDiInitSub(void);
 void WUDGetAllocatedMemSize(void);
 typedef struct tUSB_BUF
-{
-    unsigned char pad0[2];
+{    unsigned char pad0[2];
     unsigned short w2;
     unsigned short w4;
     void *p8;
