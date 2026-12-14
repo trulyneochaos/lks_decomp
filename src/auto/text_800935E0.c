@@ -24,23 +24,24 @@ public:
     virtual void vf3();
     virtual void vf4(float*);
 };
-#pragma cplusplus off
 #pragma optimize_for_size on
-int fn_800935E0(void *unused, void *actor, float *output)
+#pragma cplusplus on
+extern "C" int fn_800935E0(void *unused, void *actor, float *output)
 {
     float position[3];
-    struct Vec935E0 { float x, y, z; } origin;
+    struct Vec935E0 { unsigned int x, y, z; } origin;
     float direction[3];
     struct Vec935E0 copy;
     float angle, heading;
-    void **object = fn_80056288(lbl_80557568);
+    void **object;
 
-    ((void (**)(void *, float *))*object)[6](object, position);
+    object = fn_80056288(lbl_80557568);
+    ((Camera935E0*)object)->vf4(position);
     fn_80093254(&origin, direction, &angle);
     if (position[0] < lbl_80558DBC || lbl_80558DF4 < position[0] ||
         position[2] < lbl_80558E18 || lbl_80558E1C < position[2]) {
         fn_80058C0C(actor, 0);
-        PSVECSquareDistance(&origin.x, direction);
+        PSVECSquareDistance((float *)&origin, direction);
         fn_8008DF50();
         fn_8005921C(actor);
         return 1;
@@ -48,9 +49,9 @@ int fn_800935E0(void *unused, void *actor, float *output)
     heading = angle;
     fn_80092BF0(lbl_804D994C, lbl_804D994C, direction, lbl_80558E20);
     copy = origin;
-    fn_80058E08(actor, &copy.x);
+    fn_80058E08(actor, (float *)&copy);
     fn_80058F64(actor, lbl_804D994C);
     fn_8005924C(actor, heading);
-    fn_8004BDB4(output, &origin.x);
+    fn_8004BDB4(output, (float *)&origin);
     return 0;
 }
