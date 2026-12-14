@@ -82,7 +82,7 @@ int fn_802012A4(Params* self, int count)
         OSReport(lbl_80473AA8 + 0x148);
         return 0;
     }
-    value = (unsigned short)arg_int(&self->kind0);
+    value = (unsigned short)arg_int(&self->value);
     f0 = arg_float(&self->a[0]);
     f1 = arg_float(&self->a[1]);
     f2 = arg_float(&self->a[2]);
