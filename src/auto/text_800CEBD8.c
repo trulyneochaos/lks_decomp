@@ -29,7 +29,7 @@ extern "C" void fn_800CEBD8(char *self)
     *(char *)(self + 0x44) = 1;
     fn_800FFBE0((int)fn_800651A8() + 4, *(short *)(self + 0x2c));
     *(int *)(self + 0x30) = (int)fn_801009C0() + 4;
-    ((VBaseCEBD8 *)fn_80056614(lbl_80557568, 1))->v5(self + 0x34);
+    ((VBaseCEBD8 *)fn_80056614(lbl_80557568, 1))->v4(self + 0x34);
     fn_800B2F50(fn_800AEE70(), 9, 0);
     fn_800BB010(0);
 }
