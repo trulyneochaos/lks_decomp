@@ -1,9 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static inline void* booleanize(unsigned char v) {
-    return (v != 0) & (v < 1) ? (void*)1 : 0;
-}
+#define BOOLIZE(v) ((v) == 1 ? (void*)1 : (void*)((v) == 0 ? 0 : 0))
 
 #pragma use_lmw_stmw on
 extern unsigned char lbl_804A1178[];
