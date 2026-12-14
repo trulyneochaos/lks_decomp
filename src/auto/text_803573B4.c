@@ -34,24 +34,15 @@ void fn_803573C0(unsigned int* dst, const unsigned int* src)
     register unsigned int v2;
     register unsigned int v1;
     register unsigned int v0;
-    v0 = src[0];
-    v1 = src[1];
-    v2 = src[2];
-    v3 = src[3];
-    v4 = src[4];
-    v5 = src[5];
-    v6 = src[6];
-    v7 = src[7];
-    v8 = src[8];
-
-    dst[0] = v0;
-    dst[1] = v1;
-    dst[2] = v2;
-    dst[3] = v3;
-    dst[4] = v4;
-    dst[5] = v5;
-    dst[6] = v6;
-    dst[7] = v7;
-    dst[8] = v8;
+    dst[0] = v0 = src[0];
+    dst[1] = v1 = src[1];
+    dst[2] = v2 = src[2];
+    dst[3] = v3 = src[3];
+    dst[4] = v4 = src[4];
+    dst[5] = v5 = src[5];
+    dst[6] = v6 = src[6];
+    dst[7] = v7 = src[7];
+    dst[8] = v8 = src[8];
+    ((float*)dst)[9] = ((const float*)src)[9];
 }
 
