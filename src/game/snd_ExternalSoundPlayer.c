@@ -11,4 +11,8 @@
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+
 #pragma pop
