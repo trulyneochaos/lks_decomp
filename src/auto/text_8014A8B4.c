@@ -20,7 +20,7 @@ extern void *lbl_805577E0;
 #pragma cplusplus off
 
 #pragma cplusplus on
-CLifeSimObject *fn_8014A8B4(void *arg)
+extern "C" CLifeSimObject *fn_8014A8B4(void *arg)
 {
     CLifeSimObject *obj;
     int i;
@@ -36,7 +36,7 @@ CLifeSimObject *fn_8014A8B4(void *arg)
         obj->pad[9] = 0;
         obj->vtable = &lbl_804A1158;
     }
-    lbl_805577E0 = obj;
+    lbl_805577E0 = (void *)obj;
     if (obj)
         obj->dummy();
     OSReport("sizeof(CLifeSimObject):%d\n", 0x3b0);
