@@ -4,6 +4,7 @@
 extern int sprintf(char *, const char *, ...);
 extern int lbl_80475874[51];
 extern char lbl_80475950[];
+#define COPY51(dst, src) (*(Tbl51 *)(dst) = *(const Tbl51 *)(src))
 #pragma optimize_for_size on
 #pragma optimize_for_size on
 int fn_8021D69C(int unused, int idx, char *buf)
