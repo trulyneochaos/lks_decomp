@@ -1647,6 +1647,11 @@ void __VISetRGBOverDrive(void)
     }
 }
 
+void VISetRGBModeImm(void)
+{
+    Vdac_Flag_Changed |= 0x80;
+}
+
 void __VISetRGBModeImm(void)
 {
     unsigned char buf[2];
