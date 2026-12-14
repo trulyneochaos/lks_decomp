@@ -8,12 +8,11 @@ extern char* lbl_80555040;
 extern void* lbl_805575DC;
 extern int (*lbl_805575D8)(void*, char*);
 extern void* fn_80122A28(void*, int, int);
-extern void fn_80116BC8(void*, int);
+extern void fn_80116BC8(void*, char);
 extern void OSReport(const char*, ...);
 extern int sprintf(char*, const char*, ...);
 extern Types lbl_80473A48;
 
-#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" int fn_80205C08(unsigned long* self, int mode)
 {
@@ -43,4 +42,3 @@ extern "C" int fn_80205C08(unsigned long* self, int mode)
     return 1;
 }
 #pragma cplusplus reset
-#pragma global_optimizer reset
