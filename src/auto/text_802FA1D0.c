@@ -8,6 +8,10 @@ struct UnkObj {
     UnkVtable* vtable; // at 0x0
 };
 
+struct UnkVtable {
+    void* slots[8]; // virtual functions, one word each
+};
+
 int fn_802FA1D0(UnkObj* self) {
     int (*fn)(void*) = (int (*)(void*)) ((void**) ((void**) (*(void***) self)))[5];
     return fn(self) + 4;
