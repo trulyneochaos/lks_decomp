@@ -30,7 +30,37 @@ extern "C" void *fn_8014A978(void);
 extern "C" char *fn_8014B214(void *, short);
 extern "C" unsigned short fn_80133198(const void *);
 extern "C" void fn_800DC0BC(void *);
-extern "C" void fn_800DC120(void *, unsigned short, unsigned short, unsigned int);
+extern "C" void fn_800DC120(void *, unsigned short, int, int);
 extern "C" void fn_800DBE1C(void *);
 extern "C" void dtor_8004B6C8(void *, int);
 extern float lbl_8055A8B0;
+
+extern "C" int fn_8013FDF0(char *self, int *cursor)
+{
+    int key;
+    short a;
+    short b;
+    int c;
+    float pos[3];
+    char buf[0x30];
+    int id;
+
+    key = (int)cursor;
+    if (fn_80181F60((char *)fn_8005FE94(0) + 0x32030, 0x3fd) != 0) {
+        return 0;
+    }
+    a = fn_801336B4(self, &key);
+    b = fn_801336B4(self, &key);
+    c = fn_80139F24(self, a);
+    fn_8014D184((char *)c, pos);
+    if (fn_80139C20((char *)a, pos, lbl_8055A8B0) != 0) {
+        if (fn_8013A240((char *)b) != 0) {
+            id = fn_80133198(*(void **)(fn_8014B214(fn_8014A978(), a) + 0x34));
+            fn_800DC0BC(buf);
+            fn_800DC120(buf, id, b, a);
+            fn_800DBE1C(buf);
+            dtor_8004B6C8(buf, 0);
+        }
+    }
+    return 0;
+}
