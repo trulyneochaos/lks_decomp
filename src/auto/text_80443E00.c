@@ -15,6 +15,15 @@ typedef struct {
     char pad[0x28];
     void *p28;
 } Obj80443F28;
+
+struct S80443E00 {
+    char pad24[0x24];
+    void *p24;
+    char pad28[0xac];
+    int arr[4];
+    unsigned char b_e4;
+};
+
 extern void fn_80442E8C(void *);
 extern void fn_8043DC64(void *);
 extern int fn_8043DCC8(void *, unsigned char);
