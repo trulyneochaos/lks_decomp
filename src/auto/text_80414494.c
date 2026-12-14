@@ -2653,7 +2653,8 @@ char *sdpu_allocate_ccb(void)
     extern unsigned char sdp_cb[];
     unsigned char *p;
     int i;
-    for (i = 0, p = sdp_cb + 0x3c; i < 4; i++, p += 0x478) {
+    p = sdp_cb + 0x3c;
+    for (i = 4; i != 0; i--, p += 0x478) {
         if (!p[0]) {
             memset(p, 0, 0x478);
             *(unsigned char **)(p + 0x18) = p;
@@ -2719,18 +2720,24 @@ unsigned char sdpu_compare_uuid_with_attr(unsigned char *key, unsigned char *ent
 void sdpu_sort_attr_list(unsigned int count, unsigned char *data)
 {
     unsigned int i;
-    int end;
+    unsigned int end;
     if (count <= 1) return;
-    end = (int)count - 1;
-    for (i = 0; (int)(unsigned short)i < end; ++i) {
-        unsigned short *p = (unsigned short *)(data + (unsigned short)i * 2);
-        unsigned short next = p[0x28];
-        unsigned short current = p[0x27];
+    end = count - 1;
+    i = 0;
+    for (;;) {
+        unsigned char *p = data + (unsigned short)i * 2;
+        unsigned short next = *(unsigned short *)(p + 0x50);
+        unsigned short current = *(unsigned short *)(p + 0x4e);
         if (current > next) {
-            p[0x27] = next;
-            i = 0xffff;
-            p[0x28] = current;
+            *(unsigned short *)(p + 0x4e) = next;
+            *(unsigned short *)(p + 0x50) = current;
+            i = 0;
+            i = (unsigned short)i;
+        } else {
+            i++;
         }
+        if ((unsigned short)i >= end)
+            break;
     }
 }
 
@@ -2923,13 +2930,13 @@ void WPADiRecvCallback(int index)
     unsigned char v;
     int r;
     v = _dev_handle_index[index];
-    if (v <= 4) {
-        r = WPADiHIDParser(v);
-        if (r != 0)
-            DEBUGPrint(lbl_804CEF28, r);
-    } else {
+    if (v > 4) {
         DEBUGPrint(lbl_804CEF40, v);
+        return;
     }
+    r = WPADiHIDParser(v);
+    if (r != 0)
+        DEBUGPrint(lbl_804CEF28, r);
 }
 
 void WPADGetAccGravityUnit(int index, int type, unsigned short *out)
@@ -3066,8 +3073,8 @@ int fn_80419C34(int index, unsigned int value)
 {
     unsigned char *p = _wpdcb[index];
     int level = OSDisableInterrupts();
-    int ready = *(int *)(p + 0x8dc);
     int result = *(int *)(p + 0x8bc);
+    int ready = *(int *)(p + 0x8dc);
     unsigned int current = *(unsigned int *)(p + 0x8b8);
     OSRestoreInterrupts(level);
     if (result != -1) {
@@ -3175,26 +3182,26 @@ unsigned int WPADGetLatestIndexInBuf(int index)
 
 void WPADiExcludeButton(void *a)
 {
-    int param_1 = (int)a;
-    unsigned char *iVar1;
+    int chan = (int)a;
+    unsigned char *cb;
     unsigned short *p;
     unsigned short v;
     int enabled;
 
-    iVar1 = _wpdcb[param_1];
+    cb = _wpdcb[chan];
     enabled = OSDisableInterrupts();
-    p = (unsigned short *)(iVar1 + (unsigned int)(*(unsigned char *)(iVar1 + 0x8c8) == 0) * 0x60);
+    p = (unsigned short *)(cb + (unsigned char)(*(unsigned char *)(cb + 0x8c8) == 0) * 0x60);
     v = p[0x50];
     if ((v & 3) == 3) {
-        v &= 0xfffd;
+        v &= ~2;
         p[0x50] = v;
     }
     v = p[0x50];
     if ((v & 0xc) == 0xc) {
-        v &= 0xfffb;
+        v &= ~4;
         p[0x50] = v;
     }
-    if (*(unsigned int *)(iVar1 + 0x8b8) - 6 <= 2) {
+    if (*(unsigned int *)(cb + 0x8b8) - 6 <= 2) {
         v = p[0x65];
         if ((v & 0x8002) == 0x8002) {
             v &= 0x7fff;
@@ -3202,7 +3209,7 @@ void WPADiExcludeButton(void *a)
         }
         v = p[0x65];
         if ((v & 0x4001) == 0x4001) {
-            v &= 0xbfff;
+            v &= ~0x4000;
             p[0x65] = v;
         }
     }
