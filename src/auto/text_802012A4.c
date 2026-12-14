@@ -31,10 +31,11 @@ static unsigned int arg_int(unsigned int* s)
     } else {
         ArgNameTable names;
         char message[64];
-        names.p[0] = lbl_80473A48[0];
-        names.p[1] = lbl_80473A48[1];
-        names.p[2] = lbl_80473A48[2];
-        names.p[3] = lbl_80473A48[3];
+        const char** p = lbl_80473A48;
+        names.p[0] = p[0];
+        names.p[1] = p[1];
+        names.p[2] = p[2];
+        names.p[3] = p[3];
         sprintf(message, lbl_8049D6D8, names.p[s[0]]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, message);
