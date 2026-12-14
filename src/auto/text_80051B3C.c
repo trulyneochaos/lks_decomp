@@ -25,6 +25,7 @@ extern "C" void SetPackFile__9CPackInfoFPc(void *, char *, int);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+#pragma name_mangling off
 void *fn_80207C74(void);
 void fn_8020CF34(void);
 int fn_8020875C(void *, int, int, char *);
