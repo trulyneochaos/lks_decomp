@@ -19,17 +19,18 @@ extern void OSReport(const char *, ...);
 extern int sprintf(char *, const char *, ...);
 extern void fn_804514D0(float *, float *, float);
 extern float lbl_8055BD10, lbl_8055BD14;
-int fn_801CCE5C(Obj801CCE5C *obj)
+float fn_801CCE5C(Obj801CCE5C *obj)
 {
     char buf[0x10];
     char msg[0x100];
     char *tbl[4];
     float a, b;
+    float *fp;
 
     if (obj->f0 == 1) {
         return obj->f4;
     }
-    *tbl = lbl_80472DE8[0];
+    ((int *)tbl)[0] = *(int *)(lbl_80472DE8 + 0);
     tbl[1] = lbl_80472DE8[1];
     tbl[2] = lbl_80472DE8[2];
     tbl[3] = lbl_80472DE8[3];
@@ -40,11 +41,13 @@ int fn_801CCE5C(Obj801CCE5C *obj)
     OSReport(lbl_8049D6C8, msg);
     OSReport(lbl_80555040);
     fn_804514D0(&a, &b, lbl_8055BD10 * lbl_8055BD14);
-    if (obj->f8 == 3 && obj->fc != 0 && obj->fc[0] == 1) {
-        obj->fc[1] = b;
+    fp = obj->fc;
+    if (obj->f8 == 3 && fp != 0 && *(int *)fp == 1) {
+        fp[1] = b;
     }
-    if (*(int *)&obj[1] == 3 && obj->fc + 2 != 0 && obj->fc[2] == 1) {
-        obj->fc[3] = a;
+    fp = obj->f14;
+    if (obj->f10 == 3 && fp != 0 && *(int *)fp == 1) {
+        fp[1] = a;
     }
     return 1;
 }
