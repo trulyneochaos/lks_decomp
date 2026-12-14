@@ -4,6 +4,9 @@
 #pragma cplusplus on
 class Cls_80227806 {
 public:
+    char pad0[0xe4];
+    int fieldE4;
+
     virtual void v00();
     virtual void v04();
     virtual void v08();
