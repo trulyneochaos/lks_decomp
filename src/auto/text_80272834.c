@@ -68,8 +68,7 @@ struct LinkList {
 
 typedef struct AxMgrBase {
     u32 pad[3];
-    u32 a0c;
-    u32 a10;
+    LinkList list;      /* 0xc */
     u8 a18;
     u8 a19;
     u8 pad1a[2];
