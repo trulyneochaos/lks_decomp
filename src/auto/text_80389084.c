@@ -12,7 +12,7 @@ struct Node {
     unsigned char pad0[5];
     unsigned char flag;
     unsigned char pad;
-    unsigned short id;
+        unsigned short id;
 };
 struct Obj;
 typedef struct NodeList NodeList;
