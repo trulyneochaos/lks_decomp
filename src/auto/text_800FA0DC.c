@@ -22,7 +22,7 @@ void fn_800FA0DC(s32 arg)
 	u32 r0;
 	u32 tmp;
 	s32 level;
-	u32 a = arg;
+	register s32 a = arg;
 
 	if (lbl_80557748 == 0) {
 		r0 = lbl_80557738 ^ 1;
