@@ -25,7 +25,7 @@ int fn_80181F08(unsigned char *p, int a, int b)
 {
     if (a < 0 || a >= 8) return -1;
     if (b < 0 || b >= 8) return -1;
-    return p[a * 8 + b + 1];
+    return p[a * 8 + (b + 1)];
 }
 
 extern void fn_8008D7CC(int, int, char *);
@@ -61,8 +61,9 @@ void fn_80181F9C(char *p, int a)
 
 #pragma global_optimizer off
 void fn_80181FAC(char *p, int i, void *s) {
-    if (i >= 0 && i < 0x20) {
-        memcpy(p + i * 0xc + 0x89c, s, 0xc);
+    if (i < 0 || i >= 0x20) {
+        return;
     }
+    memcpy(p + i * 0xc + 0x89c, s, 0xc);
 }
 #pragma global_optimizer reset
