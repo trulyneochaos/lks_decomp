@@ -28,3 +28,4 @@ typedef struct Ifc_8014F71C {
 } Ifc_8014F71C;
 
 extern void fn_8014F594(void *a, Vec *v, Vec *m, void *c);
+void fn_8014F594f(void *a, float *v, void *m, void *c);
