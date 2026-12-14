@@ -14,6 +14,35 @@ extern void OSUnlockMutex(void *mutex);
 extern int fn_802948D0(char *self, Out *out);
 extern int fn_80294978(char *self);
 extern float lbl_8055CAAC;
+
+static int playerGet(Out *out, char *self, int index)
+{
+    int *info;
+    int valid;
+
+    if (index == -1)
+        info = 0;
+    else
+        info = (int *)(self + index * 0xe0 + (*(unsigned int *)(self + index * 4 + 0x384) * 0x70) + 0x28);
+    if (info == 0)
+        return 0;
+    valid = 0;
+    if (*info != 0) {
+        if ((*(unsigned int (**)(void))(*info + 0x14))() != 0)
+            valid = 1;
+    }
+    if (valid == 0)
+        return 0;
+    return fn_802948D0(*info == 0 ? 0 : *(char **)info + 0x100, out);
+}
+
+static int playerPlayPosition(char *self, int index)
+{
+    if (index == -1)
+        return fn_80294978((char *)-1);
+    return fn_80294978(*(char **)(self + index * 0xe0 + (*(unsigned int *)(self + index * 4 + 0x384) * 0x70) + 0x28) + 0x100);
+}
+
 float fn_8024763C(char *self, int playerIndex)
 {
     char *player;
