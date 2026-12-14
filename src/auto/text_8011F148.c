@@ -23,12 +23,7 @@ struct Entry8011F148 {
     char base[20];
     char data18[0x18];
     char data[0x24];
-    Entry8011F148() : vtable(lbl_8049A478) {}
-};
-struct EntryInit8011F148 {
-    void* dummy;
-    char data[0x5c];
-    EntryInit8011F148() { fn_80090740(this); }
+    Entry8011F148() { fn_80090740(this); }
 };
 struct List8011F148 { char pad[0x34]; bool enabled; };
 #pragma pop
