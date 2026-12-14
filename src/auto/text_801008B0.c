@@ -70,8 +70,8 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-void fn_80106368(void*);
-void fn_8010D140(void*);
+extern "C" void fn_80106368(void*);
+extern "C" void fn_8010D140(void*);
 extern "C" void fn_801008B0(unsigned char* self)
 {
     unsigned int i;
