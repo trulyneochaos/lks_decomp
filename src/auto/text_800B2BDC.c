@@ -11,7 +11,21 @@ class Object800B2BDC {
 public:
     V40(0) V40(1) V40(2)
     V4(30) V4(31) V4(32) V4(33) V4(34)
-    V40(4) V40(5) V40(6) V40(7) V40(8)
+    virtual void v350(); virtual void v351(); virtual void v352(); virtual void v353();
+    virtual void v354(); virtual void v355(); virtual void v356(); virtual void v357();
+    virtual void v358(); virtual void v359(); virtual void v35a(); virtual void v35b();
+    virtual void v35c(); virtual void v35d(); virtual void v35e(); virtual void v35f();
+    virtual void v360(); virtual void v361(); virtual void v362(); virtual void v363();
+    virtual void v364(); virtual void v365(); virtual void v366(); virtual void v367();
+    virtual void v368(); virtual void v369(); virtual void v36a(); virtual void v36b();
+    virtual void v36c(); virtual void v36d(); virtual void v36e(); virtual void v36f();
+    virtual void v370(); virtual void v371(); virtual void v372(); virtual void v373();
+    virtual void v374(); virtual void v375(); virtual void v376(); virtual void v377();
+    virtual void v378(); virtual void v379(); virtual void v37a(); virtual void v37b();
+    virtual void v37c(); virtual void v37d(); virtual void v37e(); virtual void v37f();
+    virtual void v380(); virtual void v381(); virtual void v382(); virtual void v383();
+    virtual void v384(); virtual void v385(); virtual void v386(); virtual void v387();
+    virtual void v388(); virtual void v389(); virtual void v38a(); virtual void v38b();
     virtual void vslot23c();
 };
 
@@ -33,7 +47,7 @@ extern "C" void fn_800B2BDC(char *self, int mode, unsigned int mask, int flag)
 loop:
     do {
         if (*entry != 0 && (mask & (1 << fn_8011360C(*entry))) && flag >= 0)
-            (*entry)->v23c();
+            (*entry)->vslot23c();
         entry++;
         i++;
     } while (i < 0x40);
