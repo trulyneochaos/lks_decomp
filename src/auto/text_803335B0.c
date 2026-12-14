@@ -8,7 +8,7 @@
 extern char lbl_804AF988[];
 extern char lbl_804AF96E[];
 extern char lbl_804AF935[];
-extern int lbl_80556D0C;
+extern char lbl_80556D0C;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void GXCallDisplayList(int, int);
 void fn_803335B0(int *self, int flag)
