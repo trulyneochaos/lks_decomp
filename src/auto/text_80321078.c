@@ -3,10 +3,12 @@
 #pragma cplusplus on
 class V80321078 {
 public:
-    virtual void v0(); virtual void v1(int, int);
+    virtual void v0(); virtual void v1(int, int); virtual void v1(int, int, int);
 };
 
-extern "C" void CalcWorld__Q34nw4r3g3d7ScnRootFv(V80321078* self, int a, int b)
+extern "C" void CalcAnmScn__Q34nw4r3g3d7ScnRootFv(V80321078* self);
+extern "C" void CalcWorld__Q34nw4r3g3d7ScnRootFv(V80321078* self)
 {
-    self->v1(a, b);
+    CalcAnmScn__Q34nw4r3g3d7ScnRootFv(self);
+    self->v1(1, 0);
 }
