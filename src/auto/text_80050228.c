@@ -4,7 +4,6 @@ typedef struct {
 	char pad[0x39c];
 	short flag;
 	short pad_s;
-	int unk3a0;
 	int pos[3];
 	int state;
 	void *one;
