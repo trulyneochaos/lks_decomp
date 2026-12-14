@@ -12,6 +12,9 @@ typedef struct Obj800A0F84 {
 
 void fn_80072780(Vec *out, Vec *in);
 void PSVECNormalize(Vec *dst, Vec *src);
+void PSVECSubtract(Vec *a, Vec *b, Vec *out);
+void PSVECAdd(Vec *a, Vec *b, Vec *out);
+void PSVECScale(Vec *src, Vec *dst, float scale);
 
 static inline void VECSub(Vec *out, const Vec *a, const Vec *b)
 {
@@ -37,17 +40,9 @@ static inline void VECAdd(Vec *out, const Vec *a, const Vec *b)
 void fn_800A0F84(Obj800A0F84 *self)
 {
     Vec dir;
-    float scale;
 
-    dir.x = self->unk_0x8->x - self->unk_0x4->x;
-    dir.y = self->unk_0x8->y - self->unk_0x4->y;
-    dir.z = self->unk_0x8->z - self->unk_0x4->z;
+    VECSub(&dir, self->unk_0x8, self->unk_0x4);
     fn_80072780(&dir, &dir);
-    scale = self->unk_0x10;
-    dir.x *= scale;
-    dir.y *= scale;
-    dir.z *= scale;
-    self->unk_0x8->x = self->unk_0x4->x + dir.x;
-    self->unk_0x8->y = self->unk_0x4->y + dir.y;
-    self->unk_0x8->z = self->unk_0x4->z + dir.z;
+    VECScale(&dir, self->unk_0x10);
+    VECAdd(self->unk_0x4, self->unk_0x4, &dir);
 }
