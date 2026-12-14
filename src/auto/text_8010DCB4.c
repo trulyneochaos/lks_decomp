@@ -7,6 +7,7 @@ extern const float lbl_8055A270;
 extern const float lbl_8055A274;
 extern const double lbl_8055A278;
 
+#pragma inline_depth 4
 static inline float fn_8010DCB4_dist(Vec3 *pos, float sx, float sz)
 {
     float dx = sx - pos->x;
@@ -20,20 +21,16 @@ int fn_8010DCB4(char *self, Vec3 *pos, int *out, int a3)
     char *cur;
     char *best;
     float bestd;
-    float px, pz;
     float sx, sz;
-    float dx, dz, d;
+    float d;
     int ret = 0;
 
     if (a3 == 0)
         return 0;
 
-    px = pos->x;
-    pz = pos->z;
-    *slot = *(char **)(self + 0x74);
-
     best = 0;
     bestd = lbl_8055A270;
+    *slot = *(char **)(self + 0x74);
 
     cur = *slot;
     if (cur == 0)
@@ -44,9 +41,7 @@ int fn_8010DCB4(char *self, Vec3 *pos, int *out, int a3)
     if (cur != 0) {
         sx = (float)(*(short *)(cur + 0x12) + *(short *)(cur + 0xe)) * lbl_8055A274;
         sz = (float)(*(short *)(cur + 0xc) + *(short *)(cur + 0x10)) * lbl_8055A274;
-        dx = sx - px;
-        dz = sz - pz;
-        d = dx * dx + dz * dz;
+        d = fn_8010DCB4_dist(pos, sx, sz);
         if (d < bestd) {
             bestd = d;
             best = cur;
