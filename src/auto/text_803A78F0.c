@@ -1687,7 +1687,6 @@ extern int Canceling;
 extern int Breaking;
 extern int WaitingForCoverOpen;
 extern int WaitingForCoverClose;
-void __DVDDequeueWaitingQueue(DVDCommandBlock*);
 int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
 {
     extern char DummyCommandBlock[];
