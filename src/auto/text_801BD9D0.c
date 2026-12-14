@@ -25,6 +25,13 @@ typedef struct {
     char after[0x28];
 } ObjS;
 
+typedef struct {
+    char pad[0x800];
+    char flag;
+    char pad2[0x13];
+    void *p814;
+} Obj0A;
+
 extern char lbl_80471B9D[];
 extern char lbl_804A5882[];
 extern char lbl_804A5893[];
@@ -33,8 +40,7 @@ extern void *lbl_80555E84;
 extern int OSReport(const char *, ...);
 void fn_801BD9D0(Obj *o)
 {
-    extern void *g;
-
+    (void)0;
 
     if (fn_801917E0(*((void **)((char *)o + 0x814)), 0xb)) {
         *((char *)o + 0x1) = 1;
