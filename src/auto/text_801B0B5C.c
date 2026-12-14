@@ -16,6 +16,6 @@ int fn_801B0B5C(void *self, int mode)
     p = fn_8016FEB0();
     f = fn_8016F998((char *)self + 8);
     if (f > lbl_8055B860)
-        fn_802BCC34(fn_802BC3A8(), 0, f);
+        fn_802BCC34(fn_802BC3A8(), (int)p, f);
     return 1;
 }
