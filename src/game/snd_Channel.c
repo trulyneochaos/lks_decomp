@@ -172,6 +172,7 @@ void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
 extern char lbl_804A8F24[];
 extern char lbl_804A8F00[];
 extern char lbl_80557AB8[];
+extern char lbl_80557AB8[];
 extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
 void fn_8027C79C(char *self)
@@ -197,22 +198,21 @@ void fn_8027C79C(char *self)
         if (*(unsigned char *)(self + 0x37) != 0) {
             *(char *)(self + 0x37) = 0;
             if (lbl_80557AB8[0] == 0) {
-                node = (char *)lbl_804DFA18;
-                *(int *)(node + 8) = 0;
-                *(int *)(node + 0xc) = 0;
-                *(int *)(node + 0) = 0;
-                *(int *)(node + 4) = 0;
-                *(char **)(node + 8) = node + 8;
-                *(char **)(node + 0xc) = node + 8;
-                node[0x10] = 0;
-                *(int *)(node + 0x14) = 0;
-                __register_global_object(node, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, node);
+                *(volatile int *)(lbl_804DFA18 + 8) = 0;
+                *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
+                *(volatile int *)(lbl_804DFA18 + 0) = 0;
+                *(volatile int *)(lbl_804DFA18 + 4) = 0;
+                *(volatile char **)(lbl_804DFA18 + 8) = lbl_804DFA18 + 8;
+                *(volatile char **)(lbl_804DFA18 + 0xc) = lbl_804DFA18 + 8;
+                lbl_804DFA18[0x10] = 0;
+                *(volatile int *)(lbl_804DFA18 + 0x14) = 0;
+                __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
                 lbl_80557AB8[0] = 1;
             }
             if (self == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
             }
-            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((char *)lbl_804DFA18 + 4, self + 0xf4);
+            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DFA18 + 4, self + 0xf4);
             if (self != 0) {
                 FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, self);
             }
