@@ -40,7 +40,7 @@ extern "C" int fn_801651B4(char *self, void *arg1, const char *name)
                  name, *(int *)(self + 0x14), *(const char **)(self + 0xA8));
         return 0;
     }
-    fn_80165168(self, arg1);
+    fn_80165168((char *)arg1, arg1);
     return 1;
 }
 #pragma use_lmw_stmw reset
