@@ -1663,6 +1663,9 @@ unsigned long VIGetRetraceCount(void)
     return retraceCount;
 }
 
+extern int __VIDimmingFlag_RF_IDLE_80557FF4;
+int __VIResetRFIdle(void) { __VIDimmingFlag_RF_IDLE_80557FF4 = 0; return 1; }
+
 void __VISetFilter4EURGB60(unsigned char v);
 
 void __VISetCGMS(void);
