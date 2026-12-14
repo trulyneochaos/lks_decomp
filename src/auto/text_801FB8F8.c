@@ -33,6 +33,7 @@ int fn_801FB8F8(Arg_801FB8F8 *self)
     char *names[4];
     char buf[64];
     unsigned long r;
+    Obj_801FB8F8 *o;
 
     if (self->type == 0) {
         str = *(char **)&self->value;
