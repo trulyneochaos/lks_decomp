@@ -23,10 +23,10 @@ void fn_80311080(int **self)
     char *obj;
 
     if (*(int **)self == 0)
-        Panic__Q24nw4r2dbFPCciPCce("g3d_camera.cpp", 0x2be, "NW4R:Pointer must not be NULL (rmode)");
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497333, 0x2be, lbl_8049730C);
     if (*(int **)self != 0) {
         if (*(int **)self == 0)
-            Panic__Q24nw4r2dbFPCciPCce("g3d_rescommon_ac.h", 0x8f, "NW4R:Pointer must not be NULL (mpData)");
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80497333, 0x8f, lbl_8049730C);
         p = *(int **)self;
         obj = GetRenderModeObj__Q34nw4r3g3d8G3DStateFv();
         if (*(unsigned char *)(obj + 0x18) != 0) {
