@@ -9,14 +9,13 @@ public:
     virtual void v0(); virtual void v1(int, int, void*);
 };
 
-extern "C" void CalcView__Q34nw4r3g3d7ScnRootFv(V803210FC* self)
+extern "C" void CalcView__Q34nw4r3g3d7ScnRootFv(V803210FC *self)
 {
-    int tmp;
-    int v;
-    char buf[0x40];
-
-    GXInvalidateVtxCache(self);
-    v = *(int*)fn_8030FD74(&tmp, (char*)self + *(unsigned char*)((char*)self + 0xf4) * 0x10c + 0xf8);
-    fn_80310C74(&v, buf);
-    self->v1(4, 0, buf);
+  int v;
+  int tmp;
+  char buf[0x34];
+  GXInvalidateVtxCache(self);
+  v = *((int *) fn_8030FD74(&tmp, (((char *) self) + ((*((unsigned char *) (((char *) self) + 0xf4))) * 0x10c)) + 0xf8));
+  fn_80310C74(&v, buf);
+  self->v1(4, 0, buf);
 }
