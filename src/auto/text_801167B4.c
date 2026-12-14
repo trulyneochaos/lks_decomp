@@ -16,6 +16,8 @@ extern char lbl_8049711C[];
 extern char lbl_80554F0C;
 extern char lbl_805558DC;
 extern char lbl_8049C6A0[];
+static Col_801167B4 col_801167B4;
+static char buf_801167B4[0x648];
 void fn_801167B4(char* self, int a, int b, int c)
 {
 	char* obj = 0;
