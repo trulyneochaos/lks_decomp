@@ -3,13 +3,6 @@
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8048B678[], lbl_80497333[], lbl_8049730C[];
-
-typedef struct {
-    int flags;      /* 0x00 */
-    char pad[0x80 - 4];
-    float f[0x2c];  /* 0x80 */
-} Obj;
-
 void fn_80310438(int *self, float *out)
 {
     unsigned f;
