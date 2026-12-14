@@ -12,7 +12,6 @@ typedef struct {
     int unk_04;
 } Unk_802653D0;
 
-extern void fn_802653D0_Out(Unk_802653D0 *);
 extern int fn_802311FC(void *);
 extern int fn_8023120C(void *);
 extern int fn_8023121C(void *);
