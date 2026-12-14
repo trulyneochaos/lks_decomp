@@ -42,6 +42,14 @@ extern char lbl_80490E88[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, int);
 extern unsigned short fn_8037D650(void *, void *, unsigned short);
 extern int fn_8036CB80(int);
+void *__ct__Q34nw4r2ef12ActivityListFv(void *self)
+{
+    List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(self, 0);
+    List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs((char *)self + 0xc, 0);
+    *(unsigned short *)((char *)self + 0x18) = 0;
+    return self;
+}
+
 int fn_8036E374(void *self, int index)
 {
     void *entries[0x100];
