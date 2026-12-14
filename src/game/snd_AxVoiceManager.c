@@ -9,30 +9,29 @@ extern char lbl_80479C00[];
 void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
 void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
 #pragma use_lmw_stmw on
+typedef unsigned int u32;
 void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int param_3)
 {
-    unsigned int count;
+    u32 count;
     unsigned char *p;
-    unsigned int i;
-    unsigned char *tbl;
+    u32 i;
 
     if (param_1[0x24] == 0) {
         count = param_3 / 0x48;
-        *(unsigned int *)(param_1 + 0x28) = count;
+        *(u32 *)(param_1 + 0x28) = count;
         p = param_2;
-        tbl = param_1 + 0x10;
         i = 0;
         if (count != 0) {
-            for (; i < *(unsigned int *)(param_1 + 0x28); i++) {
+            do {
                 if (p == 0) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
                 }
-                *(unsigned char **)((unsigned char *)&i + 0) = p;
                 Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(param_1 + 0xc, &p, p + 0x40);
                 p += 0x48;
-            }
+                i++;
+            } while (i < *(u32 *)(param_1 + 0x28));
         }
-        if (p > (unsigned char *)(param_2 + param_3)) {
+        if (p > param_2 + param_3) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0x41, lbl_80479C00 + 0x17);
         }
         param_1[0x24] = 1;
@@ -62,6 +61,12 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
 
 // --- auto/text_802784D4.c
 #pragma push
+#pragma use_lmw_stmw on
+typedef struct AutoInterruptLock {
+    volatile int mIntrStatus;
+} AutoInterruptLock;
+int OSDisableInterrupts(void);
+void OSRestoreInterrupts(int);
 
 #pragma pop
 
