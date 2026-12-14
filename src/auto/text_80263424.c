@@ -20,7 +20,7 @@ typedef struct {
 
 extern int fn_800AEE70(void);
 extern void *fn_800B3E78(int);
-extern int fn_80231BAC(void);
+extern int fn_80231BAC(unsigned short);
 extern unsigned short fn_8023146C(void *);
 extern void fn_80344044(void *);
 extern float lbl_8055CB14;
