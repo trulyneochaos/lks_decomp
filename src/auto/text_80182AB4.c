@@ -20,10 +20,28 @@ public:
 
 class Obj80182AB4 {
 public:
-    char pad[0x1FC];
-    void* unk_0x1FC;
+    char pad[0x200];
     Dispatch80182AB4* arr[1];
 };
 
 extern "C" void fn_80155684(void* a, void* b);
 extern "C" void fn_80051F18(void* p);
+
+extern "C" void fn_80182AB4(char* obj, void* a2)
+{
+    int i;
+    int found = 0;
+    char* p;
+
+    fn_80051F18(*(void**)(obj + 0x200));
+    for (i = 0; i < 0x80; i++) {
+        p = obj + 0x204 + i * 4;
+        if (*(void**)p != 0) {
+            (*(Dispatch80182AB4**)p)->unk_0x98(a2);
+            found = 1;
+        }
+    }
+    if (found) {
+        fn_80155684(a2, *(void**)(obj + 0x200));
+    }
+}
