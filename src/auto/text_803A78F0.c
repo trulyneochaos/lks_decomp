@@ -1457,9 +1457,8 @@ void cbForStoreErrorCode2(void)
 int CategorizeError(unsigned int msg)
 {
     unsigned int uMsg = msg & 0xFFFFFF;
-    int count;
 
-    if (!(msg != 0x20400)) {
+    if (msg == 0x20400) {
         LastError = msg;
         return 1;
     }
@@ -1471,9 +1470,8 @@ int CategorizeError(unsigned int msg)
             return 0;
         }
     }
-    count = NumInternalRetry + 1;
-    NumInternalRetry = count;
-    if (count == 2) {
+    NumInternalRetry++;
+    if (*(volatile int *)&NumInternalRetry == 2) {
         if (uMsg == LastError) {
             LastError = uMsg;
             return 1;
@@ -1528,16 +1526,21 @@ extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned i
 void cbForStoreErrorCode3(void)
 {
     int level;
-    DVDErrorInfo *p;
+    DVDCommandInfo *p;
+    unsigned int i;
 
     level = OSDisableInterrupts();
     if (!(CommandInfoCounter < 5))
         CommandInfoCounter = 0;
-    p = &CancelCallback;
-    p->lastCommand[CommandInfoCounter].intType = 0x10;
-    p->lastCommand[CommandInfoCounter].offset = 0;
-    p->lastCommand[CommandInfoCounter].length = 0;
-    p->lastCommand[CommandInfoCounter].tick = OSGetTick();
+    p = ((DVDErrorInfo *)__ErrorInfo)->lastCommand;
+    i = CommandInfoCounter;
+    p[i].intType = 0x10;
+    i = CommandInfoCounter;
+    p[i].offset = 0;
+    i = CommandInfoCounter;
+    p[i].length = 0;
+    i = CommandInfoCounter;
+    p[i].tick = OSGetTick();
     CommandInfoCounter = CommandInfoCounter + 1;
     OSRestoreInterrupts(level);
     DVDLowStopMotor(0, 0, cbForStateGoToRetry);
@@ -1931,7 +1934,11 @@ unsigned int __DVDGetCoverStatus(void)
         return 0;
     }
     reg = DVDLowGetCoverRegister();
-    time = __OSGetSystemTime() - (long long)(((unsigned long long)LastResetEnd_80557EE8 << 32) | lbl_80557EEC);
+    time = __OSGetSystemTime();
+    {
+        unsigned int hi = LastResetEnd_80557EE8;
+        time -= (long long)(((unsigned long long)hi << 32) | lbl_80557EEC);
+    }
     if (time < (*(volatile unsigned int*)0x800000F8 >> 2) / 1000 * 100) {
         return 0;
     }
@@ -1987,7 +1994,7 @@ void stateCoverClosed_803AA854(void)
         return;
     case 28:
         MotorState_80557EF0 = 0;
-        *(int*)(executing + 0xc) = 1;
+        *(volatile int*)(executing + 0xc) = 1;
         stateBusy_803AB678(executing);
         return;
     default:
@@ -2048,17 +2055,18 @@ extern void cbForStoreErrorCode2(void);
 extern void cbForStateGettingError(void);
 extern void stateCheckID(void);
 extern void cbForStoreErrorCode1(void);
+extern unsigned int NumInternalRetry_80557E98;
 void cbForStateCoverClosed(unsigned int intType)
 {
     int level;
     unsigned int i;
 
     level = OSDisableInterrupts();
-    i = *(volatile unsigned int *)&CommandInfoCounter;
+    i = CommandInfoCounter_80557E80;
     if (i == 0) {
         *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        i = *(volatile unsigned int *)&CommandInfoCounter;
+        i = CommandInfoCounter_80557E80;
         *(unsigned int*)((char*)__ErrorInfo + i * 0x14 + 0x14) = intType;
     }
     OSRestoreInterrupts(level);
@@ -2067,7 +2075,7 @@ void cbForStateCoverClosed(unsigned int intType)
     } else if (intType == 0x20) {
         __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
     } else if ((intType & 1) != 0) {
-        NumInternalRetry = 0;
+        NumInternalRetry_80557E98 = 0;
         stateCheckID();
     } else {
         StampCommand(0x27, 0, 0);
@@ -2233,9 +2241,9 @@ void cbForNandSeek(unsigned int addr)
     base = NandInfo;
     i = NextOffset;
     if (addr == (i + 1) * 0x80) {
-        DCFlushRange(base + 0x160, 0x80);
-        if (NANDWriteAsync(base, base + 0x160, 0x80, cbForNandWrite, base + 0x8c) != 0
-            && NANDCloseAsync(base, cbForNandClose, base + 0x8c) != 0) {
+        DCFlushRange(&base[0x160], 0x80);
+        if (NANDWriteAsync(&base[0], &base[0x160], 0x80, cbForNandWrite, &base[0x8c]) != 0
+            && NANDCloseAsync(&base[0], cbForNandClose, &base[0x8c]) != 0) {
             if (Callback != 0) {
                 Callback(2, 0);
             }
