@@ -20,9 +20,9 @@ extern void fn_801BF718(int);
 
 void fn_801C04EC(char *param_1)
 {
-    char *p;
-    void *q;
     void *r;
+    void *q;
+    char *p;
     int ret;
 
     if (fn_801A68C0(lbl_80557938) != 0) {
