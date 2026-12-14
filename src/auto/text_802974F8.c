@@ -47,9 +47,8 @@ namespace nw4r {
 
 typedef struct {
     u8 pad00[0x48];
-    u8 pad44[0x44 - 0x48 + 0x48 - 0x44];
     u32 unk40;
-    u8 pad41[0x8c - 0x44];
+    u8 pad41[0x8c - 0x4c];
     u8 unk8c;
     u8 pad8d[0xe0 - 0x8d];
     nw4r::ut::LinkListNode node;
