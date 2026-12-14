@@ -138,6 +138,13 @@ void fn_80289F74(void* self) {
 
 // --- auto/text_8028A30C.c
 #pragma push
+typedef struct FileInfo8028 {
+    char path[0x18];
+    int offset;
+    int size;
+} FileInfo8028;
+extern void strncat(void *, const char *, unsigned int);
+extern int fn_8028B170(void *p, const char *name, FileInfo8028 **fileInfo);
 
 #pragma pop
 
