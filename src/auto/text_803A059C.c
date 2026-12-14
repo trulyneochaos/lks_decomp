@@ -1201,6 +1201,12 @@ void __OSReturnToMenu(unsigned char menuMode)
     OSPanic(lbl_804B3A80, 0x3d3, lbl_804B3A8C);
 }
 
+void OSReturnToMenu(void)
+{
+    __OSReturnToMenu(0);
+    OSPanic(lbl_804B3A80, 0x348, lbl_804B3AB8);
+}
+
 int __OSSyncSram(void)
 {
     return Scb_804F10A0.sync;
