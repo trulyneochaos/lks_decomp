@@ -138,9 +138,8 @@ void __HBMSYNUpdateMix(char *self);
 void fn_8044F408(char *self)
 {
     unsigned short h = *(unsigned short *)(*(char **)(self + 0x18) + 2);
-    unsigned char *q;
+    unsigned char *q = *(unsigned char **)(self + 0x10);
     *(float *)(self + 0x24) = (float)h / 32000.0f;
-    q = *(unsigned char **)(self + 0x10);
     *(int *)(self + 0x28) = (int)((unsigned char)self[0xd] - q[0]) * 100;
     *(int *)(self + 0x28) = (*(int *)(self + 0x28) + *(short *)(q + 2)) << 16;
 }
@@ -200,9 +199,9 @@ int ESP_GetConsumption(int ticketId, unsigned int entries, unsigned int param_3,
 
 unsigned int CXGetUncompressedSize(unsigned int *p);
 
-extern void fn_8044F568();
-extern void fn_8044F77C();
-extern void fn_8044F88C();
+extern void fn_8044F568(char *);
+extern void fn_8044F77C(char *);
+extern void fn_8044F88C(char *);
 #pragma global_optimizer off
 extern const float lbl_8055F86C;
 extern const float lbl_8055F870;
