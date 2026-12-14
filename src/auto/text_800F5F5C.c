@@ -21,6 +21,8 @@ struct CSelf {
     virtual void v15(void *);
     virtual void v16(void *);
     virtual void v17(void *);
+    virtual void v18(void *);
+    virtual void v19(void *);
 };
 #pragma cplusplus reset
 char *fn_800FBB5C(char *);
@@ -39,7 +41,6 @@ extern "C" int fn_800F5F5C(char *a1)
             goto next;
         {
             int c = *(signed char *)(fn_802BEA88(*(char **)(e + 0)) + 0x0);
-            arg = *(char **)(e + 4) + 0xc;
             switch (c) {
             case 0:
                 if (*(unsigned char *)(a1 + 0x44) == 0)
@@ -52,7 +53,7 @@ extern "C" int fn_800F5F5C(char *a1)
                 if (*(unsigned char *)(a1 + 0x44) == 0)
                     goto next;
                 arg = fn_800FBB5C(*(char **)(e + 4) + 0xc);
-                ((CSelf *)*(void **)(a1 + 0x40))->v15(arg);
+                ((CSelf *)*(void **)(a1 + 0x40))->v17(arg);
                 break;
             }
         }
