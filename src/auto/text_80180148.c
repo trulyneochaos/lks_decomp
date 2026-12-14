@@ -18,7 +18,7 @@ typedef struct {
     void* unk0;
     u8 pad0[0x8];
     u8* unk0c;
-    u8 pad10[0x30];
+    u8 pad10[0x2c];
     int unk0x40[4];
     int unk14;
     int unk18;
