@@ -18,6 +18,9 @@
 
 // --- auto/text_80339804.c
 #pragma push
+#pragma pop
+
+#pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern void ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUl(void *, unsigned int, unsigned int);
 extern void ResWriteSSMask__Q34nw4r3g3d6detailFPUcUl(void *, unsigned int);
