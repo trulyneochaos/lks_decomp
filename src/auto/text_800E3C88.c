@@ -16,15 +16,15 @@ typedef struct {
 #pragma scheduling off
 void fn_800E3C88(unsigned int* dst, const volatile unsigned int* src)
 {
-    unsigned int v8;
+    register unsigned int v8;
     float v7;
-    unsigned int v6;
-    unsigned int v5;
-    unsigned int v4;
-    unsigned int v3;
-    unsigned int v2;
-    unsigned int v1;
-    unsigned int v0;
+    register unsigned int v6;
+    register unsigned int v5;
+    register unsigned int v4;
+    register unsigned int v3;
+    register unsigned int v2;
+    register unsigned int v1;
+    register unsigned int v0;
     v0 = src[0];
     v1 = src[1];
     v2 = src[2];
