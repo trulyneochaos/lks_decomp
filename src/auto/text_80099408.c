@@ -4,6 +4,6 @@
 extern char lbl_804D846C[];
 extern unsigned int fn_80072160(char *, float);
 float fn_80099408(void) {
-    int n = fn_80072160(lbl_804D846C, 1.0f);
+    unsigned int n = fn_80072160(lbl_804D846C, 1.0f);
     return 2.0f * (3.0f / (float)n);
 }
