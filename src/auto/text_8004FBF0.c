@@ -7,5 +7,6 @@ typedef struct {
 } Obj;
 
 typedef int (*Fn)(void *, void *);
+typedef void *(*FnP)(void *);
 
 
