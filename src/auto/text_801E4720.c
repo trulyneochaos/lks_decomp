@@ -8,6 +8,7 @@ typedef struct {
     int type;
     int pad;
     int unk8;
+    int pad2;
     float unkc;
 } SubObj;
 
@@ -34,15 +35,17 @@ int fn_801E4720(Cmd* cmd, int n)
     char out[0x48];
     int ok;
     float t;
-    float f2;
 
     if (n != 2) {
         return 0;
     }
-    if (cmd->type == 1) {
+    if (cmd->unk8 == 1) {
         t = cmd->obj->unkc;
     } else {
-        sprintf(out, lbl_8049D6D8, lbl_80473358.n[cmd->type]);
+        NameTbl names = lbl_80473358;
+        int idx = cmd->unk8;
+
+        sprintf(out, lbl_8049D6D8, names.n[idx]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, out);
         }
@@ -50,13 +53,8 @@ int fn_801E4720(Cmd* cmd, int n)
         OSReport(lbl_80555040);
         t = lbl_8055BED4;
     }
-    f2 = t * t;
-    ok = 0;
-    if (cmd->type == 3 && cmd->obj != 0) {
-        ok = 1;
-    }
-    if (ok != 0 && cmd->obj->type == 1) {
-        cmd->obj->unkc = lbl_8055BF04 * f2 + lbl_8055BF08 * f2 * t;
+    if ((cmd->type == 3 ? 1 : 0) && cmd->obj != 0 && cmd->obj->type == 1) {
+        cmd->obj->unkc = lbl_8055BF04 * (t * t) + lbl_8055BF08 * (t * t) * t;
         return 1;
     }
     return 0;
