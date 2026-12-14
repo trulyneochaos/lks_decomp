@@ -1901,6 +1901,11 @@ void __AXGetAuxBOutputDpl2R(unsigned int* out)
     *out = (unsigned int)((char*)&__AXBufferAuxB[__AXAuxDspReadPosition] + 0x180);
 }
 
+void __AXGetAuxBOutputDpl2Ls(unsigned int* out)
+{
+    *out = (unsigned int)((char*)__AXBufferAuxA + __AXAuxDspReadPosition * 0x600) + 0x300;
+}
+
 void __AXGetAuxBOutputDpl2Rs(unsigned int* out)
 {
     *out = (unsigned int)&__AXBufferAuxB[__AXAuxDspReadPosition].value;
