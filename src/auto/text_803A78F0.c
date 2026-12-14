@@ -2222,6 +2222,12 @@ void cbForNandWrite0(void);
 void cbForNandOpen(void);
 extern char lbl_804C0570[];
 extern int NandInfoInt[];
+extern char lbl_804C058C[];
+extern int NANDPrivateCreateAsync(const char*, void*, int, void*, void*);
+extern int NANDPrivateCreateDirAsync(const char*, void*, int, void*, void*);
+extern void cbForNandCreate(int);
+extern void cbForNandCreateDir(int);
+extern unsigned int __DVDLayoutFormat;
 extern int ExistFlag;
 void cbForNandCreate(int result)
 {
