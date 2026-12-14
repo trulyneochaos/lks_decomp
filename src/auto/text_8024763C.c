@@ -35,8 +35,6 @@ static int playerGet(Out *out, char *self, int index)
 
 static int playerPlayPosition(char *self, int index)
 {
-    if (index == -1)
-        return fn_80294978((char *)-1);
     return fn_80294978(*(char **)(self + index * 0xe0 + (*(unsigned int *)(self + index * 4 + 0x384) * 0x70) + 0x28) + 0x100);
 }
 
