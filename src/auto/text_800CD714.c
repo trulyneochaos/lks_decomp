@@ -22,7 +22,7 @@ public:
 typedef struct Vec { float x, y, z; } Vec;
 typedef struct Mtx { float m[3][4]; } Mtx;
 
-extern char lbl_80557568[];
+extern "C" void *lbl_80557568;
 extern float lbl_80559488;
 extern float lbl_80559AF8;
 extern float lbl_805595D4;
@@ -35,3 +35,44 @@ extern "C" int fn_8004E66C(void *, Vec *);
 extern "C" void fn_8007E818(void *, Vec *);
 extern "C" void fn_800E09BC(void *, Vec *, Vec *, float);
 extern "C" void fn_8031639C(void *);
+
+extern "C" int fn_800CD714(char *self)
+{
+    V *obj = (V *)fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
+    V *sub;
+    Mtx m;
+    Vec a;
+    Vec b;
+
+    if (obj == 0)
+        return 1;
+    sub = fn_80050844(obj, 3);
+    if (sub == 0)
+        return 1;
+    switch (*(unsigned char *)(self + 0x18)) {
+    case 0:
+        if (fn_800E0AA4(self + 0x24, sub) != 0)
+            break;
+        return 2;
+    case 1: {
+        fn_8004FDF0(obj, &m, lbl_80559488, lbl_80559AF8);
+        m.m[0][1] = lbl_805595D4;
+        fn_8004E66C(obj, &a);
+        fn_8007E818(sub, &a);
+        fn_800E09BC(self + 0x24, &a, &b, lbl_80559A14);
+        *(unsigned char *)(self + 0x18) += 1;
+        break;
+    }
+    default: {
+        void *p = sub->v0x1c();
+
+        if (p == 0)
+            return 1;
+        if (*(int *)((char *)p + 4) == 0)
+            return 1;
+        fn_8031639C(p);
+        break;
+    }
+    }
+    return 1;
+}
