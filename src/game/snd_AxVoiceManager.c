@@ -37,6 +37,39 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
         param_1[0x24] = 1;
     }
 }
+
+#pragma push
+#pragma use_lmw_stmw on
+void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+#pragma push
+#pragma use_lmw_stmw on
+void fn_802784D4(char *self, char *node)
+{
+    int outer;
+    int inner;
+    char *link;
+
+    outer = OSDisableInterrupts();
+    if (node == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0xe2, lbl_80479C00 + 0x81);
+    node[0x1d] = 1;
+    if (node == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0xa9, lbl_80479C00 + 0x81);
+    inner = OSDisableInterrupts();
+    if (node == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self + 0x40, node);
+    if (node == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+    link = self + 0x1c;
+    if (node == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(self + 0x18, &link, node);
+    OSRestoreInterrupts(inner);
+    OSRestoreInterrupts(outer);
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_802778B4.c
@@ -62,6 +95,9 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
 // --- auto/text_802784D4.c
 #pragma push
 #pragma use_lmw_stmw on
+typedef struct AutoInterruptLock {
+    volatile int mIntrStatus;
+} AutoInterruptLock;
 
 #pragma pop
 
