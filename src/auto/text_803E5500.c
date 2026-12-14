@@ -1445,12 +1445,14 @@ extern int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void
 typedef void (*NANDLoggingCallback)(int);
 int NANDLoggingAddMessageAsync(NANDLoggingCallback callback, const char *format, ...)
 {
+    int r;
+
     if (!reserveFileDescriptor())
         return 0;
     {
         va_list args;
         va_start(args, format);
-        vsnprintf((char *)s_message_8050FF00, 0x100, format, args);
+        r = vsnprintf((char *)s_message_8050FF00, 0x100, format, args);
         va_end(args);
     }
     s_callback_80558340 = (void *)callback;
@@ -1507,7 +1509,7 @@ void OpenCallbackFromReload(int result, void *block)
     if (ctrl[0x15a] == 0)
         *(int *)(ctrl + 0x160) = result;
     ctrl = (unsigned char *)Control_80510200;
-    *(int *)(ctrl + ctrl[0x15a] * 4 + 0x17c) = 0;
+    *(char **)(ctrl + ctrl[0x15a] * 4 + 0x17c) = 0;
     if (ctrl[0x159] == 0 ||
         NANDCloseAsync(Control_80510200 + 8, (void (*)(int, void *))CloseCallbackFromReloadError,
                     Control_80510200 + 0x94) != 0)
