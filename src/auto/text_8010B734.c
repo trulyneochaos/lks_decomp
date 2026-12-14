@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct Entry8010B734 { char pad0[4]; int id; char pad1[4]; float x, y, z; } Entry8010B734;
+typedef struct Vec8010B734 { float x, y, z; } Vec8010B734;
 typedef struct Table8010B734 { char pad[0x1c]; unsigned count; char *entries; } Table8010B734;
 extern Table8010B734 *fn_8020A620(void);
 extern void fn_8004CCE0(float *, float, float, float);
