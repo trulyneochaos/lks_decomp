@@ -31,18 +31,25 @@ extern void GXInitSpecularDir(void *light, float x, float y, float z);
 extern void PSMTXMultVec(const void *mtx, const void *src, void *dst);
 extern char lbl_8048BAC0[];
 
+static void rot_vec3(float *dst, const void *mtx, const float *src)
+{
+    mtx34_rotate_vec3(dst, mtx, src);
+}
+
 void ApplyViewMtx__Q34nw4r3g3d12LightSettingFRCQ34nw4r4math5MTX34Ul(char *self, const void *mtx, unsigned long count)
 {
+    unsigned short num;
     unsigned int i;
     float v[3];
     float tmp[3];
     char *light;
 
-    if (count > *(unsigned short *)self) {
+    num = *(unsigned short *)self;
+    if (count > num) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048BAC0, 0x98, (int)(lbl_8048BAC0 + 0x248));
-        count = *(unsigned short *)self;
+        num = *(unsigned short *)self;
     }
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < num; i++) {
         light = *(char **)(self + 4) + i * 0x44;
         if (*(unsigned long *)light & 0x4) {
             GXGetLightDir(light + 4, &v[0], &v[1], &v[2]);
@@ -50,8 +57,8 @@ void ApplyViewMtx__Q34nw4r3g3d12LightSettingFRCQ34nw4r4math5MTX34Ul(char *self, 
             if (*(unsigned long *)light & 0x8) {
                 GXInitSpecularDir(light + 4, tmp[0], tmp[1], tmp[2]);
             } else {
-                GXGetLightPos(light + 4, &v[0], &v[1], &v[2]);
-                PSMTXMultVec(mtx, &v[0], &tmp[0]);
+                GXGetLightPos(light + 4, &tmp[0], &tmp[1], &tmp[2]);
+                PSMTXMultVec(mtx, &tmp[0], &tmp[0]);
                 GXInitLightPos(light + 4, tmp[0], tmp[1], tmp[2]);
                 GXInitLightDir(light + 4, v[0], v[1], v[2]);
             }
