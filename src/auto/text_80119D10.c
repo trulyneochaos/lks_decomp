@@ -92,43 +92,30 @@ found:
 #pragma global_optimizer reset
 int fn_80119E50(char *self, unsigned int id)
 {
-  unsigned short n = *((unsigned short *) (self + 0xc28));
-  char *p = *((char **) (self + 0xcb8));
-  unsigned int i;
-  for (i = 0; i < n; i++, p += 0x160)
-  {
-    switch (*((signed char *) (p + 0x14c)))
-    {
-      case 0:
+    unsigned int n = *(unsigned short *)(self + 0xc28);
+    char *e = *(char **)(self + 0xcb8);
+    char *t;
+    unsigned int i;
+    signed char c;
 
-      case 2:
-
-      case 3:
-        if ((*((unsigned short *) (p + 0x154))) != id)
-      {
-        break;
-      }
-        if (self || id)
-      {
-        goto found;
-      }
-      else
-      {
-        goto found;
-      }
-
+    for (i = 0; i < n; i++) {
+        c = *(signed char *)(e + 0x14c);
+        switch (c) {
+        case 0:
+        case 2:
+        case 3:
+            if (*(unsigned short *)(e + 0x154) == id) {
+                t = e;
+                goto found;
+            }
+            break;
+        }
+        e += 0x160;
     }
-
-  }
-
-  p = 0;
-  found:
-  if (p != 0)
-  {
-    return *((int *) (p + 0x158));
-  }
-
-  return -1;
+    t = 0;
+found:
+    if (t != 0) return *(int *)(t + 0x158);
+    return -1;
 }
 #pragma optimize_for_size reset
 #pragma global_optimizer reset
