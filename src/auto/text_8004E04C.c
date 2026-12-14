@@ -3,7 +3,7 @@
 
 typedef struct { char pad[0x20]; } Base4E04C;
 typedef struct { Base4E04C b; char pad0[8]; void *f28; char pad1[8]; unsigned int f348; int f3b0; char pad2[0x114]; } Slot4E04C;
-typedef struct { char pad0[0x264]; Slot4E04C s[4]; unsigned int f348; int f3b0; char pad2[0x114]; unsigned char f4c8; } Obj4E04C;
+typedef struct { char pad0[0x264]; Slot4E04C s[4]; unsigned int f348; int f3b0; char pad2[0x110]; unsigned char f4c8; } Obj4E04C;
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
