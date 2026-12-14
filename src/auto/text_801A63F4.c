@@ -25,7 +25,7 @@ extern void *fn_8019BAA0(void);
 extern void *fn_8019B69C(void *, int);
 extern void fn_803402B8(void *, void *);
 extern void dtor_8006C7DC(void *, int);
-typedef void (*VirtFnX)(int *, int);
+typedef void (*VirtFn)(int *, int);
 typedef void (*VirtFn)(int *p, int x);
 typedef void (*VirtFn2)(int *p);
 #pragma use_lmw_stmw on
