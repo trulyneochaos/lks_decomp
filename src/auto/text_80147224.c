@@ -38,7 +38,8 @@ extern "C" void fn_80152504(void *, float);
 extern void *lbl_80557800;
 extern float lbl_8055A8E4;
 
-/* tmp */
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 extern "C" void fn_80147224(Cls80147224 *p, int arg)
 {
   void *g;
