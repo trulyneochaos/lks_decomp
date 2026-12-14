@@ -11,7 +11,7 @@ struct Unk80198BBC {
 
 extern char lbl_804D8578[];
 extern int fn_80079CF8(void *, int, int);
-extern void fn_8019DF38(void);
+extern float fn_8019DF38(void);
 extern void fn_80198F80(int, char *);
 extern void fn_80199014(int);
 extern unsigned int lbl_8055B488;
@@ -21,8 +21,6 @@ extern double lbl_8055B468;
 void fn_80198BBC(struct Unk80198BBC *self)
 {
     unsigned int i = 0;
-    double a, b, c;
-    double limit;
 
     if (fn_80079CF8(lbl_804D8578, 0, 5) != 0) {
         fn_8019DF38();
@@ -30,11 +28,7 @@ void fn_80198BBC(struct Unk80198BBC *self)
     } else if (fn_80079CF8(lbl_804D8578, 0, 4) != 0) {
         fn_80198F80((int)self, (char *)self + 0x126c);
     }
-    a = lbl_8055B488;
-    b = lbl_8055B490;
-    c = lbl_8055B498;
-    limit = lbl_8055B468;
-    while ((double)i < c * (double)self->unk1300 + limit) {
+    while ((double)i < lbl_8055B498 * (double)self->unk1300 + lbl_8055B468) {
         fn_80199014((int)self);
         i++;
     }
