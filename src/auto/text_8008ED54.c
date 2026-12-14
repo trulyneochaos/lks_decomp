@@ -6,15 +6,10 @@ typedef struct { float m[3][4]; } Mtx44_t;
 #define PSMTXMultVec_t Mtx44_t
 
 extern float lbl_80558C00;
-#define lbl_80558C00 (*(volatile float *)&lbl_80558C00)
 extern float lbl_80558C78;
-#define lbl_80558C78 (*(volatile float *)&lbl_80558C78)
 extern float lbl_80558C9C;
-#define lbl_80558C9C (*(volatile float *)&lbl_80558C9C)
 extern float lbl_80558CA0;
-#define lbl_80558CA0 (*(volatile float *)&lbl_80558CA0)
 extern float lbl_80558CA4;
-#define lbl_80558CA4 (*(volatile float *)&lbl_80558CA4)
 extern float lbl_80498F20[];
 extern Vec lbl_804D9690;
 
