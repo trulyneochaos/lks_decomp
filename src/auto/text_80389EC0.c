@@ -4,7 +4,6 @@ typedef struct
     float y;
 } Vec2;
 
-void fn_80383230(Vec2 *out, void *a, unsigned char b, int c, void *d, unsigned char e);
 void SetVertexFormat__Q34nw4r3lyt6detailFbUc(unsigned char a, unsigned char b);
 void *IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(void *a, unsigned char b);
 void fn_80389654(Vec2 *out, void *self);
