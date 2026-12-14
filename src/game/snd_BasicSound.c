@@ -355,6 +355,13 @@ void fn_8027B674(Obj8027B674 *p, int v) {
     R8027B674 *r = p->vt->f(p);
     r->v = v;
 }
+
+void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(int *self, int v)
+{
+    int *r = ((int *(*)(int *))(*(void **)((char *)*(void **)self + 0x24)))(self);
+    r[0xb] = v;
+}
+
 #pragma pop
 
 // --- auto/text_8027B6B0.c
