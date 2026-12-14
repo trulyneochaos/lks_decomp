@@ -304,9 +304,7 @@ typedef struct S80540EC0 {
     unsigned short w34;
     unsigned char pad5[2];
     unsigned char b38;
-    unsigned char pad6[1];
-    unsigned short w3a;
-    int w3c;
+    unsigned char pad6[5];
     unsigned short w44;
     unsigned char pad8[2];
     unsigned char b48;
