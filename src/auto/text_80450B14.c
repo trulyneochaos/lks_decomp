@@ -270,3 +270,124 @@ int fn_80454058(void);
 
 int fn_80454060(void);
 
+extern void Panic(const char *file, int line, const char *msg, ...);
+#pragma dont_inline on
+void fn_80450E88_fail(void);
+#pragma dont_inline reset
+extern void Panic(const char *file, int line, const char *msg, ...);
+int fn_80450E88(unsigned char *self, unsigned char *a, unsigned int b, unsigned short *out, unsigned int d)
+{
+    unsigned int n;
+    unsigned short idx;
+    short *table2;
+    short *table3;
+    unsigned char *p;
+    unsigned char *q;
+    unsigned int i;
+    unsigned short v;
+    int done;
+
+    if (b >= 3) {
+        idx = *(unsigned short *)(self + 0);
+        n = *(unsigned short *)(self + 2);
+        table2 = *(short **)(self + 4);
+        table3 = *(short **)(self + 8);
+        v = table3[a[0]];
+        for (;;) {
+            if (idx <= v) {
+                p = a + (v - idx);
+            } else {
+                p = a - (idx - v);
+            }
+            if (p[1] == a[1] && p[2] == a[2]) {
+                p += 3;
+                q = a + 3;
+                i = 3;
+                for (;;) {
+                    i++;
+                    if (i == d) {
+                        done = 1;
+                        if (i > 2) {
+                            done = 0;
+                            *out = (unsigned short)(p - a);
+                        }
+                    } else if ((unsigned int)(q - a) >= b) {
+                        done = 1;
+                        if (i > 2) {
+                            done = 0;
+                            *out = (unsigned short)(p - a);
+                        }
+                    } else if (*q == *p) {
+                        done = 0;
+                    } else {
+                        done = 1;
+                        if (i > 2) {
+                            done = 0;
+                            *out = (unsigned short)(p - a);
+                        }
+                    }
+                    if (done) {
+                        break;
+                    }
+                    q++;
+                    p++;
+                }
+            } else {
+                v = table2[v];
+                if ((short)v != -1) {
+                    continue;
+                }
+                Panic("a", 1, "b");
+                return 0;
+            }
+            break;
+        }
+    } else {
+        Panic("a", 1, "b");
+        return 0;
+    }
+    return b;
+}
+
+void *fn_80450FC0(void *self, unsigned char *arg1, unsigned short *a, unsigned short *b)
+{
+    unsigned short count;
+    unsigned short prev;
+    unsigned short v;
+    unsigned char idx;
+    unsigned short next;
+    short *r9, *r10, *r11;
+
+    count = *(unsigned short *)((char *)self + 2);
+    idx = arg1[0];
+    r9 = *(short **)((char *)self + 8);
+    r10 = *(short **)((char *)self + 4);
+    r11 = *(short **)((char *)self + 12);
+    prev = *(unsigned short *)((char *)self + 0);
+    if (count == 0x1000) {
+        idx = arg1[-0x1000];
+        v = r9[idx];
+        v = r10[v];
+        r9[idx] = v;
+        if (v == -1) {
+            r11[idx] = -1;
+        }
+        v = prev;
+    } else {
+        v = count;
+    }
+    next = r11[idx];
+    if (next == -1) {
+        r9[idx] = v;
+    } else {
+        *(short *)((char *)r10 + next * 2) = v;
+        *(short *)((char *)r11 + idx * 2) = v;
+    }
+    *(short *)((char *)r10 + v * 2) = -1;
+    if (count == 0x1000) {
+        *(unsigned short *)((char *)self + 0) = (prev + 1) % 0x1000;
+    } else {
+        *(unsigned short *)((char *)self + 2) = count + 1;
+    }
+    return self;
+}
