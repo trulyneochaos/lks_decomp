@@ -26,7 +26,7 @@ void fn_80332888(void *self)
     int tmp3;
 
     if (fn_80332980() == 0)
-        Panic__Q24nw4r2dbFPCciPCce("lbl_8048DCE8", 0xe2, fn_80338038);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DCE8, 0xe2, lbl_8048DCE8 + 0x10);
     n = fn_803308E4(self);
     for (i = 0; i < n; i++) {
         tmp1 = fn_803307F8(self, i);
