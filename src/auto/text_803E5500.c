@@ -1495,27 +1495,28 @@ int NANDReadAsync(int *, void *, void *, int, int *);
 #pragma push
 void OpenCallbackFromReload(int result, void *block)
 {
-    unsigned char *ctrl;
-    unsigned char one = 1;
-    if (result == 0) {
-        unsigned char *base = (unsigned char *)Control_80510200;
-        ctrl = base;
-        base[0x159] = one;
-        if (NANDReadAsync((int *)(base + 8),
-                        *(void **)(base + base[0x15a] * 4 + 0x16c),
-                        *(void **)(base + base[0x15a] * 4 + 0x174),
-                        (int)ReadCallbackFromReload, (int *)(base + 0x94)) == 0)
-            return;
+  unsigned char *new_var;
+  unsigned char *ctrl;
+  if (result == 0)
+  {
+    ctrl = (unsigned char *) Control_80510200;
+    ((unsigned char *) Control_80510200)[0x159] = 1;
+    if (NANDReadAsync((int *) (Control_80510200 + 8), *((void **) ((Control_80510200 + (ctrl[0x15a] * 4)) + 0x16c)), *((void **) ((Control_80510200 + (ctrl[0x15a] * 4)) + 0x174)), (int) ReadCallbackFromReload, (int *) (Control_80510200 + 0x94)) == 0)
+    {
+      return;
     }
-    ctrl = (unsigned char *)Control_80510200;
-    if (ctrl[0x15a] == 0)
-        *(int *)(ctrl + 0x160) = result;
-    ctrl = (unsigned char *)Control_80510200;
-    *(int *)(ctrl + ctrl[0x15a] * 4 + 0x17c) = 0;
-    if (ctrl[0x159] == 0 ||
-        NANDCloseAsync(Control_80510200 + 8, (void (*)(int, void *))CloseCallbackFromReloadError,
-                    Control_80510200 + 0x94) != 0)
-        FinishFromReload();
+  }
+  ctrl = (unsigned char *) Control_80510200;
+  if (ctrl[0x15a] == 0)
+  {
+    *((int *) (new_var = ctrl + 0x160)) = result;
+  }
+  ctrl = (unsigned char *) Control_80510200;
+  *((int *) ((ctrl + (ctrl[0x15a] * 4)) + 0x17c)) = 0;
+  if ((ctrl[0x159] == 0) || (NANDCloseAsync(Control_80510200 + 8, (void (*)(int, void *)) CloseCallbackFromReloadError, Control_80510200 + 0x94) != 0))
+  {
+    FinishFromReload();
+  }
 }
 #pragma pop
 void ReadCallbackFromReload(int result)
