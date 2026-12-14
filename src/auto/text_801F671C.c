@@ -47,7 +47,7 @@ int fn_801F671C(unsigned char *self)
     }
     ok = (int)fn_800B3E98(fn_800AEE70(), item);
     if (ok == 0) {
-        OSReport(lbl_8047393B, item);
+        OSReport(lbl_80473910, item);
     } else {
         obj = *(void **)(ok + 0x10);
         (*(Fn *)(*(char **)obj + 0x18))(obj, &tmp);
