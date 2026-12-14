@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_801C1CD8();
+typedef struct {
+    char pad[0xc0];
+    int m_flag;      /* 0xc0 */
+    void *m_obj;     /* 0xc8 */
+} Unit801C236C;
+
 extern int fn_801CB4C4(int);
 extern int fn_801CB4A8(int);
 extern int fn_801CB4B8(int);
