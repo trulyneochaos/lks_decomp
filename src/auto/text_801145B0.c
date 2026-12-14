@@ -3,7 +3,7 @@
 
 typedef unsigned char u8;
 typedef struct Vec { float x, y, z; } Vec;
-extern void fn_80451478();
+extern float fn_80451478(float);
 extern void fn_800AEE70();
 extern void fn_800B4220();
 extern void fn_800B06E8();
