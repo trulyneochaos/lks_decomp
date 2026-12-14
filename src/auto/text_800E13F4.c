@@ -20,6 +20,9 @@ typedef struct
   VClip *vt;
 } Base;
 
+typedef int (*GetFn)(char *);
+typedef void (*UpdFn)(char *, char *, int);
+
 typedef struct
 {
   char pad[0x19c];
