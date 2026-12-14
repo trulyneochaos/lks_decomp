@@ -2843,6 +2843,44 @@ int noFree(void) {
     return 0;
 }
 
+void WPADiRadioSensitivity(int chan) {
+    unsigned char *p = _wpdcb[chan];
+    unsigned int packet = 2;
+    unsigned short rs;
+
+    rs = (unsigned short)(p[0x983] * 0x9);
+    rs += (unsigned short)((*(unsigned short *)(p + 0x984) * 0x64) / packet);
+    rs /= 10;
+    rs = (unsigned short)((rs > 100) ? 100 : rs);
+
+    p[0x983] = (unsigned char)rs;
+    *(unsigned short *)(p + 0x984) = 0;
+
+    if (p[0x8cd]) {
+        if (rs > 0x55) {
+            p[0x8cd] = 0;
+            p[0x8ce] = 0;
+        } else if (rs > 0x50) {
+            p[0x8ce]++;
+            if (p[0x8ce] >= 0x14) {
+                p[0x8cd] = 0;
+                p[0x8ce] = 0;
+            }
+        }
+    } else {
+        if (rs < 0x4b) {
+            p[0x8cd] = 1;
+            p[0x8ce] = 0;
+        } else if (rs < 0x50) {
+            p[0x8ce]++;
+            if (p[0x8ce] >= 1) {
+                p[0x8cd] = 1;
+                p[0x8ce] = 0;
+            }
+        }
+    }
+}
+
 int WPADiManageHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, WPADiManageHandler, __WPADiManageHandlerStack + 0x1000);
 }
