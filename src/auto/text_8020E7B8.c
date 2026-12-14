@@ -15,12 +15,26 @@ typedef struct Buf8020E7B8 {
     u16 unk6;
 } Buf8020E7B8;
 
+typedef struct VT8020E7B8 {
+    char pad[0x8];
+    void (*unk8)(void *obj, void *arg1, int *depth, void *arg2);
+    char pad2[0x28 - 0xC];
+    int (*unk28)(void *obj, u16 arg);
+    char pad3[0x34 - 0x2C];
+    void (*unk34)(void *obj, void *arg1, int *depth, void *arg2);
+} VT8020E7B8;
+
+typedef struct Obj8020E7B8 {
+    VT8020E7B8 *vt;
+    void *obj;
+} Obj8020E7B8;
+
 typedef struct Self8020E7B8 {
     char pad0[4];
     u16 unk4;
     u16 unk6;
     void *unk8;
-    void *unkC;
+    Obj8020E7B8 *unkC;
     char pad10[4];
-    void *unk14;
+    Obj8020E7B8 *unk14;
 } Self8020E7B8;
