@@ -385,7 +385,39 @@ int fn_8031E678(char* p)
     }
     return 0;
 }
-#pragma pop
+
+#pragma cplusplus on
+extern "C" char lbl_804AEE58[];
+extern "C" void dtor_8031EF68(void *, int);
+#pragma global_optimizer on
+#pragma cplusplus on
+extern "C" unsigned char *fn_8031EB14(unsigned char *p)
+{
+    if (p) {
+        *(void **)p = lbl_804AEE58;
+        if (*(void **)(p + 4))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x442, lbl_8048C3AC + 0x2bb);
+        switch (p[0x125]) {
+        case 1:
+            delete *(ScnMdlCallback **)(p + 0x120);
+            break;
+        }
+        void **anim = (void **)(p + 0x128);
+        if (anim[0])
+            ((ScnMdlSimpleV *)p)->Remove(anim[0]);
+        if (anim[1])
+            ((ScnMdlSimpleV *)p)->Remove(anim[1]);
+        if (anim[2])
+            ((ScnMdlSimpleV *)p)->Remove(anim[2]);
+        if (anim[3])
+            ((ScnMdlSimpleV *)p)->Remove(anim[3]);
+        if (anim[4])
+            ((ScnMdlSimpleV *)p)->Remove(anim[4]);
+        if (p)
+            dtor_8031EF68(p, 0);
+    }
+    return p;
+}
 
 // --- auto/text_8031E6AC.c
 #pragma push
