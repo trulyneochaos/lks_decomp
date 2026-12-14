@@ -9,7 +9,7 @@ class Obj;
 class Vt {
 public:
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-    virtual void f4(); virtual void f5(); virtual void f6(); virtual void fn(char*, Obj*);
+    virtual void f4(); virtual void fn(char*, Obj*);
 };
 
 class Obj {
@@ -178,9 +178,7 @@ extern "C" void fn_8016D800(char* self) {
             if (o->s72()) {
                 if (fn_8016E620(self, ((Obj*)(*(Obj***)(self + 0x30))[i])->field_c)) fn_8016D554();
                 (*(Obj***)(self + 0x30))[i]->s77(self);
-                Obj* p = (*(Obj***)(self + 0x20))[5];
-                Obj* q = (*(Obj***)(self + 0x30))[i];
-                p->s5(self, q);
+                (*(Vt**)(self + 0x20))->fn(self, (Obj*)(*(Obj***)(self + 0x30))[i]);
                 (*(Obj***)(self + 0x30))[i] = 0;
             }
         }
