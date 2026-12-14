@@ -301,11 +301,12 @@ typedef struct S80540EC0 {
     unsigned char b28, b29;
     unsigned char pad4[2];
     tGKI_QUEUE_HDR q2c;
-    unsigned int w34;
+    unsigned short w34;
+    unsigned char pad5[2];
     unsigned char b38;
     unsigned char pad6[1];
     unsigned short w3a;
-    int pad7;
+    int w3c;
     unsigned short w44;
     unsigned char pad8[2];
     unsigned char b48;
@@ -1672,29 +1673,30 @@ void uusb_WriteCtrlDataCB(void *p)
 {
     GKI_freebuf(p);
     GKI_disable();
-    usb.b48--;
+    usb.b38--;
     GKI_enable();
-    if (usb.b48 >= 5 || usb.w44 == 0) {
+    if (usb.b38 >= 5 || usb.w34 == 0) {
         goto inc;
     }
     {
-        unsigned char *q = GKI_dequeue((int *)((char *)&usb + 0x3c));
+        unsigned char *q = GKI_dequeue((int *)((char *)&usb + 0x2c));
         if (IUSB_WriteCtrlMsgAsync(usb.w0, 0x20, 0, *(unsigned short *)(q + 2),
                                    *(unsigned short *)(q + 4) + 8, 0, (char *)(q + 8),
                                    (void *)uusb_WriteCtrlDataCB, 0) < 0) {
-            GKI_enqueue_head((int *)((char *)&usb + 0x3c), q);
+            GKI_enqueue_head((int *)((char *)&usb + 0x2c), q);
         }
         return;
     }
 inc:
     GKI_disable();
-    usb.b48++;
+    usb.b38++;
     GKI_enable();
 }
 
-void uusb_WriteBulkDataCB(int a, tUSB_BUF *b)
+void uusb_WriteBulkDataCB(int a, unsigned char *b)
 {
-    tUSB_BUF *p;
+    unsigned char *p;
+    unsigned short len;
     if (b != 0) {
         GKI_freebuf(b);
     }
@@ -1702,9 +1704,9 @@ void uusb_WriteBulkDataCB(int a, tUSB_BUF *b)
     usb.b38--;
     GKI_enable();
     if ((usb.b38 < 5) && (usb.w34 != 0)) {
-        p = (tUSB_BUF*)GKI_dequeue((int*)&usb.q2c);
-        p->cb = uusb_WriteBulkDataCB;
-        if (IUSB_WriteBlkMsgAsync(usb.w0, usb.b10, p->w2, (char*)p->p8, (void*)p->cb, p) < 0) {
+        p = GKI_dequeue((int*)&usb.q2c);
+        len = *(unsigned short*)(p + 4);
+        if (IUSB_WriteBlkMsgAsync(usb.w0, usb.b10, *(unsigned short*)(p + 2), p + len + 8, (void*)uusb_WriteBulkDataCB, p) < 0) {
             GKI_enqueue_head((int*)&usb.q2c, p);
         }
     } else {
