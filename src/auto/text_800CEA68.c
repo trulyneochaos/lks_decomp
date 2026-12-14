@@ -17,10 +17,11 @@ extern "C" void OSReport(...);
 extern "C" int fn_800D01F0(void *);
 extern "C" int fn_800D3560(void);
 extern "C" int fn_800D34DC(void);
+extern "C" int fn_800CEA68(char *arg0);
 extern char lbl_80462F18[];
 extern char lbl_8046361D[];
 typedef void (*VFn)(void);
-#pragma cplusplus on
+int fn_800CEA68(char *);
 int fn_800CEA68(char *arg0);
 int fn_800CEA68(char *arg0)
 {
