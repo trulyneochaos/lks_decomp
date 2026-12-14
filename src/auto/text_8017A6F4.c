@@ -43,6 +43,7 @@ extern "C" int fn_8017A6F4(void *, int arg)
 {
     if (arg != 1)
         return 0;
+    char *mgr;
     int state = fn_8016FEB0();
     if (state == 9) {
         int type = 0;
@@ -53,18 +54,8 @@ extern "C" int fn_8017A6F4(void *, int arg)
         char temp[0x94];
         fn_800C1014(temp);
         fn_800C1090(temp, type, 0);
-        char *mgr = fn_80059AB4() + 0x1614;
-        void *result;
-        if (!((unsigned char *)mgr)[0x34]) result = 0;
-        else {
-            
-            void *p = new (mgr + 16) Entry8017A6F4;
-            if (!p) result = 0;
-            else {
-                memcpy(p, temp, sizeof(temp));
-                result = fn_8008FBA8(mgr, p);
-            }
-        }
+        mgr = fn_80059AB4() + 0x1614;
+        void *result = AddEntry8017A6F4(mgr, temp);
         *(void **)(fn_8019BAA0() + 0xbd8) = result;
         dtor_8004B6C8(temp, 0);
     }
