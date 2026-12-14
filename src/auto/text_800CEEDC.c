@@ -31,7 +31,7 @@ extern "C" void fn_800CEEDC(char *self)
         (*(int *)(self + 0x24))++;
         break;
     case 1:
-        fn_800D026C((float)(*(int *)(self + 0x28) + 1 - lbl_805595C0) / lbl_80559668);
+        fn_800D026C((float)(*(int *)(self + 0x28) + 1) / lbl_80559668);
         if (++*(int *)(self + 0x28) >= 0x1e) {
             (*(int *)(self + 0x24))++;
         }
