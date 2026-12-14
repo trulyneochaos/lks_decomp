@@ -25,7 +25,7 @@ public:
     virtual void vf4(float*);
 };
 #pragma optimize_for_size on
-int fn_80093858(void *unused, void *actor, float *output)
+extern "C" int fn_80093858(void *unused, void *actor, float *output)
 {
     float position[3];
     struct Vec935E0 { unsigned int x, y, z; } origin;
@@ -35,7 +35,7 @@ int fn_80093858(void *unused, void *actor, float *output)
     void **object;
 
     object = fn_80056288(lbl_80557568);
-    ((void (*)(void *, float *))(*(void ***)object)[6])(object, position);
+    ((Camera935E0*)object)->vf4(position);
     fn_800933EC(&origin, direction, &angle);
     if (position[0] < lbl_80558E08 || lbl_80558E0C < position[0] ||
         position[2] < lbl_80558E2C || lbl_80558DF0 < position[2]) {
