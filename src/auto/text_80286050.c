@@ -24,13 +24,12 @@ struct List
     char pad[0x10];
 };
 
+#pragma use_lmw_stmw on
 void fn_80286050(char *self)
 {
     char *pool;
     void *lock;
     char *node;
-    char *end;
-    char *p;
     int prio;
 
     prio = *(unsigned char *)(self + 0x8c) + *(int *)(self + 0x48);
@@ -44,15 +43,14 @@ void fn_80286050(char *self)
     OSLockMutex(lock);
     if (!self) Panic__Q24nw4r2dbFPCciPCce(lbl_804A97B0, 0x233, lbl_804A978C);
     Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(pool + 4, self + 0xe0);
-    end = pool + 8;
-    for (node = *(char **)(pool + 8); node != end; node = *(char **)node) {
+    for (node = *(char **)(pool + 8); node != (pool + 8); node = *(char **)node) {
         int prio2;
         if (!node) Panic__Q24nw4r2dbFPCciPCce(lbl_804A9780, 0x23d, lbl_804A975C);
         prio2 = *(unsigned char *)(node - 0x54) + *(int *)(node - 0x98);
         if (prio2 > 0x7f) {
             prio2 = 0x7f;
-        } else if (prio2 < 0) {
-            prio2 = 0;
+        } else {
+            prio2 = prio2 < 0 ? 0 : prio2;
         }
         if (prio < prio2) break;
     }
