@@ -38,18 +38,25 @@ extern "C" V *fn_8018AD04(V *parent, int type)
     case 0:
         obj = (B *)fn_800733DC(0x18, parent);
         if (obj) {
-            ((B *)obj)->unk8 = lbl_8055B1C8;
-            ((B *)obj)->unkc = lbl_8055B1CC;
+            *(void **)&((B *)obj)->unk8 = 0;
+            *(float *)&((B *)obj)->unk8 = lbl_8055B1C8;
+            *(float *)&((B *)obj)->unkc = lbl_8055B1CC;
+            obj->vtbl = (VVtbl *)lbl_804A4610;
+            obj->state = 0;
         }
         break;
     case 1:
         obj = (A *)fn_800733DC(0x18, parent);
         if (obj) {
+            obj->vtbl = (VVtbl *)lbl_804A45E0;
+            obj->state = 0;
         }
         break;
     case 3:
         obj = (V *)fn_800733DC(0x20, parent);
         if (obj) {
+            obj->vtbl = (VVtbl *)lbl_804A45B0;
+            obj->state = 0;
             *(float *)&obj[1] = lbl_8055B1D0;
             *(float *)&obj[2] = lbl_8055B1D0;
             *(float *)&obj[3] = lbl_8055B1D0;
