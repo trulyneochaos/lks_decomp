@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma optimization_level 4
 
 class CUnk8013C4FC_Sub {
 public:
