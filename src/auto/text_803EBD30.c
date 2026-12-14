@@ -2142,6 +2142,8 @@ void bta_dm_link_quality_cback(unsigned char* self) {
 }
 
 extern unsigned char bta_dm_compress_srvcs[];
+// the linker-renamed table at 0x80544848 (gcc-style naming: symbol is bta_dm_compress_srvcs_80544848)
+extern unsigned char bta_dm_compress_srvcs_tbl[];
 extern char lbl_804C9114[];
 extern int bdcmp(unsigned char*, unsigned char*);
 extern int bta_dm_co_get_compress_memory();
