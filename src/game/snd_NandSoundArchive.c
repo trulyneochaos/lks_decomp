@@ -167,6 +167,8 @@ extern int NANDSeek(void *, int, int);
 extern int NANDRead(void *, void *, int);
 extern int lbl_80557AD0;
 extern char lbl_80557AD4;
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void fn_8028A790(int, int *);
 #pragma pop
 
 // --- auto/text_80282960.c
