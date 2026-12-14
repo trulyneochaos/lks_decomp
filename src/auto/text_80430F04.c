@@ -3375,15 +3375,15 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg)
 {
     extern char lbl_805541D0[];
     void *target = lbl_805541D0;
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
-        void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
         void *obj;
+        void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
         void *type;
         int found;
         obj = entry[0];
@@ -4057,8 +4057,8 @@ void fn_804382E0(void *alarm, void *context)
     if (mode == 0) {
         if (((int (*)(void))WPADStartFastSimpleSync)()) {
             unsigned char flag = 1;
-            done = 1;
             state[0x91] = flag;
+            done = 1;
         }
     } else {
         if (((int (*)(void))WPADStopSimpleSync)())
