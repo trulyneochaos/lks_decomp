@@ -18,7 +18,7 @@ public:
     virtual void v38();
     virtual void v3C();
     virtual void v40();
-    virtual void v44();
+    virtual void v44(float f);
     virtual float v48();
     virtual void v4C();
     virtual void v50();
