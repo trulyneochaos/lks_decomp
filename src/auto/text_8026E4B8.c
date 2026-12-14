@@ -8,3 +8,23 @@ extern int fn_8016FEB0(char *);
 extern int fn_8014E97C(int, int);
 extern void fn_8014D324(int, int, int);
 extern void OSReport(const char *, ...);
+
+int fn_8026E4B8(char *self, int mode)
+{
+    int id;
+    int x;
+    int b;
+    int r;
+    if (mode != 3)
+        return 0;
+    id = fn_8016FEB0(self);
+    x = fn_8016FEB0(self + 8);
+    b = fn_8016FEB0(self + 0x10) != 0;
+    r = fn_8014E97C(lbl_80557800, id);
+    if (r == 0) {
+        OSReport(lbl_80478708 + 0x91, id);
+        return 0;
+    }
+    fn_8014D324(r, x, b);
+    return 1;
+}
