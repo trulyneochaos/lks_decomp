@@ -21,7 +21,7 @@ extern "C" void *fn_802F0F48(char *self)
 
     fn_8029ED78();
     entry = self + 0xc8;
-    *(void **)self = &lbl_804ADB04;
+    *(char **)self = lbl_804ADB04;
     do {
         fn_802F0FDC(entry);
         entry += 0xa0;
@@ -29,6 +29,6 @@ extern "C" void *fn_802F0F48(char *self)
     fn_8004AF20(self + 0xa0d8);
     fn_8004AF20(self + 0xa0e4);
     fn_8004AF20(self + 0xa0f4);
-    (*(void (**)(void *))((char *)(*(void **)self) + 0x10))(self);
+    ((VObj802F0F48 *)self)->v10();
     return self;
 }
