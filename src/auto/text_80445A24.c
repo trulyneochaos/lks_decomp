@@ -13,6 +13,7 @@ public:
 extern "C" int fn_80443AB0(void*);
 extern "C" void fn_80443B28(void*, int, int, int);
 struct B4 { unsigned char a, b, c, d; };
+struct P2 { unsigned char a, b; };
 extern "C" void fn_80443864(void*);
 extern "C" void fn_804439DC(void*, void*);
 class SearchObject2 {
@@ -81,16 +82,16 @@ extern "C" void fn_80445F18(char *p, int a, int b, int c)
 
 extern "C" void fn_80445FAC(unsigned char *d, char *s, int n)
 {
-    s = s + n * 4;
-    unsigned char b = s[0xe5];
-    unsigned char c = s[0xe6];
-    unsigned char e = s[0xe7];
-    d[0] = s[0xe4];
-    d[1] = b; d[2] = c; d[3] = e;
+    B4 *v = (B4 *)(s + n * 4 + 0xe4);
+    B4 t = *v;
+    d[0] = t.a;
+    d[1] = t.b;
+    d[2] = t.c;
+    d[3] = t.d;
 }
 
 extern "C" void fn_80445FD8(char* p, int i, B4* s) {
-    B4* d = (B4*)(p + 0xe4) + i;
+    volatile B4 *d = (B4*)(p + 0xe4) + i;
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
