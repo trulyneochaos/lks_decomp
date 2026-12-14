@@ -50,13 +50,13 @@ void fn_801FB8F8(Arg_801FB8F8 *self)
         r = ((unsigned long (*)(void *))((void **)obj)[0x23c / 4])(obj);
     }
     i = 0;
-    if (*(int *)(self + 8) == 3) {
-        if (*(int *)(self + 0xc) != 0) {
+    if (*(int *)((char *)self + 8) == 3) {
+        if (*(int *)((char *)self + 0xc) != 0) {
             i = 1;
         }
     }
     if (i != 0) {
-        char *p = *(char **)(self + 0xc);
+        char *p = *(char **)((char *)self + 0xc);
         if (*(int *)p == 0) {
             *(unsigned short *)(p + 4) = r;
         }
