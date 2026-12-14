@@ -4,7 +4,7 @@
 struct Owner { virtual void a(); virtual void b(); virtual int getId(); };
 struct Slot { int type, value; };
 struct Context { int pad[2]; Slot *slots; int unk; Owner *owner; };
-#pragma pack(push, 4)
+#pragma options align=powerpc
 union Handle { long long bits; struct { char *ptr; int tag; } data; };
 #pragma pack(pop)
 extern "C" {
