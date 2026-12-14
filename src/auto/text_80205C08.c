@@ -1,54 +1,46 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct {
-    int unk0;
-    int unk4;
-} Obj;
+typedef struct { char* p[4]; } Types;
 
-extern void OSReport(const char *fmt, ...);
-extern int sprintf(char *str, const char *fmt, ...);
-extern void *fn_80122A28(int);
-extern void fn_80116BC8(void *obj, char value);
-extern void *lbl_805575D8;
-extern void (*lbl_805575DC)(const char *);
-extern const char *lbl_80555040;
-extern const char *lbl_80473A48[4];
+extern char lbl_8049D6C8[];
+extern char lbl_8049D6D8[];
+extern char* lbl_80555040;
+extern void* lbl_805575DC;
+extern int (*lbl_805575D8)(void*, char*);
+extern void* fn_80122A28(void*, int, int);
+extern void fn_80116BC8(void*, int);
+extern void OSReport(const char*, ...);
+extern int sprintf(char*, const char*, ...);
+extern Types lbl_80473A48;
 
-int fn_80205C08(Obj *arg)
+#pragma global_optimizer off
+#pragma cplusplus on
+extern "C" int fn_80205C08(unsigned long* self, int mode)
 {
-    char buf[0x48];
-    const char *names[4];
-    int result;
-    void (*cb)(const char *);
-    const char **tbl;
-    int i;
-    char *obj;
-    void *ret;
-
-    ret = fn_80122A28(2);
-    if (ret == 0) {
+    Types tbl;
+    char buf[0x40];
+    unsigned long v;
+    struct Prefix { int words[3]; };
+    struct Base { int word; };
+    struct Object : Prefix, Base {};
+    Object* p = static_cast<Object*>(static_cast<Base*>(fn_80122A28(self, mode, 2)));
+    if (p == 0) {
         return 0;
     }
-    obj = (char *)ret - 0xc;
-    if (obj == 0) {
-        return 0;
-    }
-    if (arg->unk0 == 0) {
-        result = arg->unk4;
+    if (self[0] == 0) {
+        v = self[1];
     } else {
-        tbl = lbl_80473A48;
-        for (i = 0; i < 4; i++) {
-            names[i] = tbl[i];
+        tbl = *(const Types *)(const void *)&lbl_80473A48;
+        sprintf(buf, lbl_8049D6D8, tbl.p[self[0]], tbl.p[0]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
         }
-        sprintf(buf, "Illegal substitution from '%s' to '%s'", names[arg->unk0]);
-        cb = lbl_805575D8;
-        if (cb != 0) {
-            cb(buf);
-        }
-        OSReport("tfsVMStack:%s\n", buf);
+        OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
-        result = 0;
+        v = 0;
     }
-    fn_80116BC8(obj, result);
+    fn_80116BC8(p, v);
     return 1;
 }
+#pragma cplusplus reset
+#pragma global_optimizer reset
