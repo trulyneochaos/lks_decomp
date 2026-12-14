@@ -16,8 +16,8 @@ typedef struct Obj59 {
 typedef struct Obj59A {
     float mVecB[3];            // 0x0
     unsigned char pad14[0x34]; // 0x14
-    float mVecA[3];            // 0x48
-    unsigned char pad54[0x24]; // 0x54
+    float mVecA[3];            // 0x50
+    unsigned char pad54[0x1c]; // 0x5c
     float mVecC[3];            // 0x78
 } Obj59A;
 
@@ -30,52 +30,58 @@ void fn_8008A0DC(char *p, float *v);
 void fn_80089698(float *out, float *a, float *b);
 void fn_8030FF94(float *v, float x, float y, float z);
 void fn_803101A0(void *m, void *b);
-void fn_800596E4(char *self)
+void fn_800596E4(Obj59 *self)
 {
     char *obj;
     float v1[3];
     float v2[3];
     float out[3];
-    int mode;
+    float *dst;
+    float tmp;
+    Obj59A *ud;
 
-    obj = *(char **)(self + 0x9c);
+    ud = (Obj59A *)self;
+    obj = self->mHandle;
     if (obj == 0) {
         return;
     }
-    if (*(int *)(self + 0xa0) == 0) {
+    if (self->mMode == 0) {
         fn_800899B0(obj);
         return;
     }
-    if (*(int *)(self + 0xa0) != 1) {
+    if (self->mMode != 1) {
         return;
     }
 
-    mode = 2;
+    tmp = 2.0f;
     fn_8008A0C0(obj, v1);
-    if (*(int *)(self + 0xa0) == 0) {
-        v2[0] = *(float *)(self + 0x48);
-        v2[1] = *(float *)(self + 0x4c);
-        v2[2] = *(float *)(self + 0x50);
-    } else if (*(int *)(self + 0xa0) == 1) {
-        if (obj != 0) {
-            fn_8008A0DC(obj, v2);
+    if (self->mMode == 0) {
+        v2[0] = ud->mVecA[0];
+        v2[1] = ud->mVecA[1];
+        v2[2] = ud->mVecA[2];
+    } else if (self->mMode == 1) {
+        if (self->mHandle != 0) {
+            fn_8008A0DC(self->mHandle, v2);
         } else {
-            v2[0] = *(float *)(self + 0x78);
-            v2[1] = *(float *)(self + 0x7c);
-            v2[2] = *(float *)(self + 0x80);
+            v2[0] = ud->mVecC[0];
+            v2[1] = ud->mVecC[1];
+            v2[2] = ud->mVecC[2];
         }
-        fn_8008A0C0(*(char **)(self + 0x9c), v2);
+        fn_8008A0C0(self->mHandle, v2);
         out[2] = 0.0f;
         fn_80089698(out, v2, v1);
         out[0] += lbl_8055874C;
     }
-    if (obj != 0) {
-        fn_8008A0DC(obj, v1);
-    } else {
-        v1[0] = *(float *)(self + 0x78);
-        v1[1] = *(float *)(self + 0x7c);
-        v1[2] = *(float *)(self + 0x80);
+    if (self->mHandle != 0) {
+        if (self->mMode == 0) {
+            fn_8008A0DC(self->mHandle, v1);
+        } else if (self->mMode == 1) {
+            v1[0] = ud->mVecC[0];
+            v1[1] = ud->mVecC[1];
+            v1[2] = ud->mVecC[2];
+        }
     }
-    fn_8030FF94(out, out[0], out[1], out[2]);
-    fn_803101A0(obj + 0x20, &mode);
+    dst = (float *)(obj + 0x20);
+    fn_8030FF94(dst, v1[0], v1[1], v1[2]);
+    fn_803101A0(obj + 0x20, &tmp);
 }
