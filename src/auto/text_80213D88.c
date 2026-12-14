@@ -13,4 +13,4 @@ extern void fn_80169180(void);
 extern int fn_80190C38(void);
 extern void fn_80212668(int, float);
 extern void fn_802124EC(int, int);
-extern void fn_80213AB4(void *, int);
+extern void fn_80213AB4(void *, int, float);
