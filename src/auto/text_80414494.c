@@ -2925,6 +2925,42 @@ void setupCallback(int index, int channel)
     }
 }
 
+void abortConnCallback(int index, int result)
+{
+    int ch;
+    unsigned char *dev;
+    int level, status;
+    unsigned char *p = _wpdcb[index];
+    unsigned char addr[6];
+    void *key;
+
+    if (result == 0)
+        return;
+    level = OSDisableInterrupts();
+    p[0x160] = 0;
+    p[0x161] = 0;
+    memset(*(void **)(p + 0x164), 0, *(int *)(p + 0x168) * 0x30);
+    OSRestoreInterrupts(level);
+    if (result == -1)
+        return;
+    p = _wpdcb[index];
+    level = OSDisableInterrupts();
+    status = *(int *)(p + 0x8bc);
+    OSRestoreInterrupts(level);
+    if (status == -1)
+        return;
+    dev = _wpdcb[index];
+    level = OSDisableInterrupts();
+    ch = dev[0x8c3];
+    OSRestoreInterrupts(level);
+    key = (void *)_WUDGetDevAddr(ch);
+    if (key)
+        memcpy(addr, key, 6);
+    else
+        memset(addr, 0, 6);
+    btm_remove_acl(addr);
+}
+
 void WPADiRecvCallback(int index)
 {
     unsigned char v;
