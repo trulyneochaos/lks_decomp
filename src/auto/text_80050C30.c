@@ -69,7 +69,7 @@ typedef struct {
     int unk8;
     int word_0C;
     int unk10[44];
-    int word_C0;
+    void (*fn_C0)(void *, int);
 } VObject80050C30;
 
 extern "C" void fn_80050034(void *self, S80050C30 values);
