@@ -34,6 +34,3 @@ int fn_8013E854(char *self, int *p, unsigned int n)
     fn_8013C20C((int *)(*(int *)(self + 8) + id * 8), val[3]);
     return 0;
 }
-typedef struct FloatVec4 {
-    float x, y, z, w;
-} FloatVec4;
