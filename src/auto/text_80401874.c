@@ -2451,6 +2451,25 @@ int L2CA_SetIdleTimeout(int arg, int value, int flag)
     return 1;
 }
 
+int L2CA_SetIdleTimeoutByBdAddr(void *address, unsigned short timeout)
+{
+    unsigned char *p;
+    int i;
+    if (memcmp(&lbl_8055F748, address, 6)) {
+        p = (unsigned char *)l2cu_find_lcb_by_bd_addr(address);
+        if (p && *p && *(int *)(p + 4) == 4)
+            *(unsigned short *)(p + 0x58) = timeout;
+        else
+            return 0;
+    } else {
+        for (i = 0, p = l2cb + 8; i < 4; i++, p += 0x5c) {
+            if (*p && *(int *)(p + 4) == 4)
+                *(unsigned short *)(p + 0x58) = timeout;
+        }
+    }
+    return 1;
+}
+
 unsigned char L2CA_SetTraceLevel(unsigned int v) {
     if (v != 0xff) {
         l2cb[0] = v;
