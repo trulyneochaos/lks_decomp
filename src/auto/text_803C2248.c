@@ -2239,6 +2239,24 @@ unsigned int GXSetTlutRegionCallback(unsigned int v)
     return old;
 }
 
+typedef struct GXDataSUTex {
+    char pad0[0x108];
+    unsigned int tImage0[8];
+    char pad128[0x18];
+    unsigned int tMode0[8];
+    char pad148[8];
+    unsigned int tref[8];
+    char pad170[4];
+    unsigned int ras1_iref;
+    char pad178[0xdc];
+    unsigned int genMode;
+    char pad258[0x34c];
+    unsigned int texmapId[8];
+    char pad5c4[0x20];
+    unsigned int tcsManEnab;
+    unsigned int tevTcEnab;
+} GXDataSUTex;
+
 void __SetSURegs(int a, int b)
 {
     char* g = (char*)__GXData;
@@ -2264,18 +2282,17 @@ void __SetSURegs(int a, int b)
 void __GXSetSUTexRegs(void)
 {
     char* g = (char*)__GXData;
-    unsigned int nIndStages, i, map, tmap, coord;
+    unsigned int nStages, nIndStages, i, map, tmap, coord;
     unsigned int* ptref;
 
     if (*(unsigned int*)(g + 0x5e4) == 0xff) {
         return;
     }
 
-    i = 0;
-    nIndStages = ((*(unsigned int*)(g + 0x254) & 0x3c00) >> 10) + 1;
-    switch (((*(unsigned int*)(g + 0x254) & 0x70000) >> 16)) {
-    }
-    for (; i < ((*(unsigned int*)(g + 0x254) & 0x70000) >> 16); i++) {
+    nStages = ((*(unsigned int*)(g + 0x254) & 0x3c00) >> 10) + 1;
+    nIndStages = (*(unsigned int*)(g + 0x254) & 0x70000) >> 16;
+
+    for (i = 0; i < nIndStages; i++) {
         switch (i) {
         case 0:
             tmap = *(unsigned int*)(g + 0x170) & 0x7;
@@ -2300,15 +2317,17 @@ void __GXSetSUTexRegs(void)
         }
     }
 
-    for (i = 0; i < nIndStages; i++) {
+    for (i = 0; i < nStages; i++) {
         ptref = (unsigned int*)(g + 0x150 + ((i >> 1) << 2));
         map = *(unsigned int*)(g + 0x5a4 + (i << 2));
         tmap = map & ~0x100;
+
         if (i & 1) {
             coord = (*ptref & 0x38000) >> 15;
         } else {
             coord = (*ptref & 0x38) >> 3;
         }
+
         if (tmap != 0xff && !(*(unsigned int*)(g + 0x5e4) & (1 << coord)) &&
             (*(unsigned int*)(g + 0x5e8) & (1 << i))) {
             __SetSURegs(tmap, coord);
