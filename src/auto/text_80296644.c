@@ -4,9 +4,9 @@
 typedef struct {
     char pad0[0x123];
     unsigned char unk123;
-    int unk124;
+    unsigned char unk124;
     unsigned char unk125;
-    char pad126[0x24e];
+    char pad126[0xa4e];
     unsigned char unkb74;
     int unkb78;
 } Ctx;
