@@ -96,7 +96,6 @@ int fn_8028273C(void) { return 0x178; }
 // --- auto/text_80282854.c
 #pragma push
 extern char lbl_8047BA5C[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8045BED0(const char *, int, const char *, ...);
 extern int NANDSeek(void *);
 extern int NANDRead(void *);
