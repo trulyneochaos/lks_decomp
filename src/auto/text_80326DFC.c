@@ -10,6 +10,22 @@ extern float dat_epsilon__Q34nw4r3g3d6detail_8055E4C8;
 
 typedef struct { float x, y, z; } Vec;
 typedef float MTX34[3][4];
+typedef float __attribute__((vector_size(8))) f32x2;
+
+static inline f32x2 ps_merge10(f32x2 a, f32x2 b)
+{
+    return __builtin_shufflevector(a, b, 2, 3);
+}
+static inline f32x2 ps_mul(f32x2 a, f32x2 b) { return a * b; }
+static inline f32x2 ps_nmsub(f32x2 a, f32x2 b, f32x2 c) { return c - a * b; }
+static inline f32x2 ps_merge00(f32x2 a, f32x2 b)
+{
+    return __builtin_shufflevector(a, b, 0, 2);
+}
+static inline f32x2 ps_merge11(f32x2 a, f32x2 b)
+{
+    return __builtin_shufflevector(a, b, 1, 3);
+}
 typedef float f32;
 
 static inline int MTX34Inv(register MTX34* pOut, register const MTX34* pM)
