@@ -1,5 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#define NULL 0
+
 typedef struct UnkStruct {
     int kind;          /* 0x0 */
     char *name;        /* 0x4 */
