@@ -22,3 +22,4 @@ typedef struct {
 extern char lbl_80471B9D[];
 extern char lbl_804A5882[];
 extern char lbl_804A5893[];
+extern void *lbl_80555E84;
