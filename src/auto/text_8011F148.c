@@ -19,14 +19,12 @@ inline void* operator new(unsigned long n, void* heap) { return fn_800733DC(n, h
 inline void operator delete(void* p, void* heap) { fn_8007347C(p, heap); }
 struct Entry8011F148 {
     void* vtable;
-    char base[28];
-    char data[36];
-    short pad;
-    bool enabled;
-    char pad2[0x2b];
+    char base[20];
+    char data18[0x18];
+    char data[0x24];
     Entry8011F148() { fn_80090740(this); fn_800E09A8((char*)this + 0x24); }
 };
-struct List8011F148 { char pad[0x10]; bool enabled; };
+struct List8011F148 { char pad[0x34]; bool enabled; };
 #pragma pop
 
 #pragma push
