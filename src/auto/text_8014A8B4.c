@@ -20,7 +20,8 @@ extern void *lbl_805577E0;
 #pragma cplusplus off
 
 #pragma cplusplus on
-extern "C" CLifeSimObject *fn_8014A8B4(void *arg)
+extern "C" CLifeSimObject *fn_8014A8B4(void *arg);
+CLifeSimObject *fn_8014A8B4(void *arg)
 {
     CLifeSimObject *obj;
     int i;
