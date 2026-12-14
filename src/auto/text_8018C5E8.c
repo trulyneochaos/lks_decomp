@@ -13,6 +13,12 @@ typedef struct {
 } EVFObj;
 
 typedef struct {
+    char pad[0x1c];
+    int m_1c;
+    int m_20;
+} EVFUnk;
+
+typedef struct {
     int unk_0;
     short unk_4;
     short idx;
@@ -31,14 +37,14 @@ int fn_8018C5E8(int idx, EVFObj *obj, int *out)
     EVFEntry *e;
     int v;
     int r;
+    int *vt;
 
-    if (idx < 0)
-        return 0;
-    if (idx >= 0x10)
+    if (idx < 0 || idx >= 0x10)
         return 0;
     e = &lbl_804DE9C8[idx];
     v = CXGetUncompressedSize(e->unk_0);
-    r = (*(int (**)(EVFObj *, int))(*(char **)obj->vtable + 0xc))(obj, v);
+    vt = *(int **)obj->vtable;
+    r = (*(int (**)(EVFObj *, int))(vt + 3))(obj, v);
     v = CXSecureUncompressLZ(e->unk_0, e->unk_4, r);
     if (out != 0)
         *out = r;
