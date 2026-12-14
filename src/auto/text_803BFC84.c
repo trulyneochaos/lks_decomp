@@ -1953,45 +1953,68 @@ void GXSetMisc(int token, unsigned int val) {
 }
 
 extern volatile unsigned short* const __memReg;
+unsigned char __GXIsGPFifoReady(void);
+
+#pragma push
+#pragma global_optimizer off
+static unsigned int ViValue(unsigned short* hi)
+{
+    unsigned short save = __memReg[0x4e / 2];
+    unsigned int lo = __memReg[0x50 / 2];
+
+    if (__memReg[0x4e / 2] != save) {
+        return 0;
+    }
+    *hi = save;
+    return ((unsigned int)save << 16) | lo;
+}
+#pragma pop
+
 void __GXAbort(void)
 {
     unsigned int time;
     unsigned int lastTime;
     unsigned int idle;
-    unsigned char gpfifo;
+
+    if (*(unsigned char*)((char*)__GXData + 0x5fa) == 0)
+        return;
+    if (__GXIsGPFifoReady() == 0)
+        return;
 
     lastTime = 0;
-    gpfifo = *(unsigned char*)((char*)__GXData + 0x5fa);
-    if (!gpfifo)
-        return;
-    if (!__GXIsGPFifoReady())
-        return;
-
+    {
+        unsigned int hi = __memReg[0x4e / 2];
+        unsigned int lo = __memReg[0x50 / 2];
+        if (hi == (hi = __memReg[0x4e / 2])) {
+            lastTime = (hi << 16) | lo;
+        }
+    }
     idle = 8;
-    lastTime = __memReg[0x4e / 2] << 16;
-    lastTime |= __memReg[0x50 / 2];
 
     for (;;) {
         time = OSGetTime();
-        if (OSGetTime() - time > idle)
+        if (OSGetTime() - time > (long long)idle)
             break;
     }
 
-    while (lastTime == (idle = (__memReg[0x4e / 2] << 16) | __memReg[0x50 / 2]))
-        ;
+    while ((lastTime = ((unsigned int)__memReg[0x4e / 2] << 16) | __memReg[0x50 / 2], lastTime != *(unsigned int*)&lastTime)) {
+        if ((lastTime = ((unsigned int)__memReg[0x4e / 2] << 16) | __memReg[0x50 / 2]))
+            if (lastTime == *(unsigned int*)&lastTime)
+                break;
+    }
 
     *(volatile unsigned int*)0xCC003018 = 1;
 
     idle = 50;
     time = OSGetTime();
-    while (OSGetTime() - time < idle)
+    while (OSGetTime() - time < (long long)idle)
         ;
 
     *(volatile unsigned int*)0xCC003018 = 0;
 
     idle = 5;
     time = OSGetTime();
-    while (OSGetTime() - time < idle)
+    while (OSGetTime() - time < (long long)idle)
         ;
 }
 
@@ -2160,6 +2183,22 @@ void __GXPEInit(void)
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
     *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
+}
+
+void __GXSendFlushPrim(void)
+{
+    unsigned int numD;
+    int i;
+
+    numD = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
+    *(volatile unsigned char*)0xCC008000 = 0x98;
+    *(volatile unsigned short*)0xCC008000 = *(unsigned short*)((char*)__GXData + 4);
+    if (numD != 0) {
+        for (i = 0; i < numD; i += 4) {
+            *(volatile unsigned int*)0xCC008000 = 0;
+        }
+    }
+    *(unsigned short*)((char*)__GXData + 2) = 1;
 }
 
 void fn_803C0F00(unsigned int);
