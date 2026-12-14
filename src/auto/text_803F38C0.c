@@ -325,7 +325,6 @@ extern void BTM_StartInquiry(void*, void*, void*);
 extern void bta_dm_inq_results_cb(unsigned char*);
 extern void bta_dm_inq_cmpl_cb(unsigned char*);
 extern void BTM_DeviceAuthorized(void*, int, void*);
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
 
 extern int __SCF1(void*, char*, int);
 extern int strcmp(const char*, const char*);
@@ -1998,15 +1997,18 @@ int BTM_IsDeviceUp(void)
 
 int BTM_SetAfhChannels(unsigned char chan, unsigned char chmask)
 {
-    unsigned char* g = btm_cb;
-    if (g[0x27c0] >= 3) {
-        ((void (*)(int, const char*, ...))LogMsg_4)(0xd0002, lbl_804CA0F8, g[0x27bd], chan, g[0x27be], chmask);
+    unsigned char* b = btm_cb;
+    unsigned char* g;
+    if (b[0x27c0] >= 3) {
+        ((void (*)(int, const char*, ...))LogMsg_4)(0xd0002, lbl_804CA0F8, b[0x27bd], chan, b[0x27be], chmask);
     }
+    g = btm_cb;
     if ((g[0x645] & 0x10) == 0 && (g[0x644] & 0x20) == 0 && (g[0x645] & 0x20) == 0) {
         return 4;
     }
     if (g[0x27bd] != chan || g[0x27be] != chmask) {
         if ((unsigned char)btsnd_hcic_set_afh_channels(chan, chmask) != 0) {
+            g = btm_cb;
             g[0x27bd] = chan;
             g[0x27be] = chmask;
         } else {
@@ -2155,6 +2157,8 @@ extern char lbl_804CA194[];
 extern char lbl_804CA1D4[];
 int BTM_VendorSpecificCommand(unsigned short opcode, unsigned char param_len, unsigned char *p_param_buf, void (*p_cb)(int))
 {
+    void *r;
+
     if (btm_cb[0x27c0] >= 4)
         ((void (*)(int, void*, int, int))LogMsg_0)(0xd0003, lbl_804CA194, opcode, param_len);
 
@@ -2164,11 +2168,12 @@ int BTM_VendorSpecificCommand(unsigned short opcode, unsigned char param_len, un
         return 2;
     }
 
-    if (GKI_getbuf(param_len + 0xb) != 0) {
+    r = GKI_getbuf(param_len + 0xb);
+    if (r != 0) {
         *(void **)(btm_cb + 0x61c) = (void *)p_cb;
         if (p_cb != 0)
             btm_cb[0x650] = 1;
-        btsnd_hcic_vendor_spec_cmd(*(void **)(btm_cb + 0x61c), opcode, param_len, (int)p_param_buf);
+        btsnd_hcic_vendor_spec_cmd(r, opcode, param_len, (int)p_param_buf);
         if (p_cb != 0)
             return 1;
         return 0;
@@ -2431,12 +2436,13 @@ int BTM_IsInquiryActive(void)
 
 int BTM_ReadRemoteDeviceName(unsigned char* p, void* cb)
 {
-    unsigned int i;
-    unsigned char* e = btm_cb + 0x16e4;
+    int i;
+    unsigned char* e;
     if (btm_cb[0x27c0] >= 3) {
         ((void (*)(int, void*, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804CA45C,
             p[0], p[1], p[2], p[3], p[4], p[5]);
     }
+    e = btm_cb + 0x16e4;
     for (i = 0; i < 12; i++, e += 0x1c) {
         if (e[0x1a] != 0 && memcmp(e + 0xa, p, 6) == 0) {
             return btm_initiate_rem_name(p, (void*)(e + 8), 1, 0x28, cb, 0);
@@ -2522,8 +2528,8 @@ int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond)
     unsigned char* condp;
     unsigned char cond_len;
 
-    cond_len = 6;
     condp = cond;
+    cond_len = 6;
 
     if ((buf = GKI_getpoolbuf(2)) != 0) {
         switch (filter_cond_type) {
