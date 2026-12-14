@@ -8,7 +8,24 @@
 
 // --- auto/text_80279CD8.c
 #pragma push
-
+typedef struct BasicSoundU {
+    char pad0[0x30];
+    float f30, f34, f38, f3c, f40, f44;
+    int i48;
+    char pad4c[0x0c];
+    float speed, volume, f60, f64, f68, f6c, f70, f74;
+    unsigned char b78, b79, b7a, b7b;
+    int i7c;
+    unsigned char b80;
+    char pad81[3];
+    int i84, i88;
+    char pad8c[8];
+    float f94, f98;
+    int i9c, ia0;
+    float fa4, fa8, fac, fb0, fb4;
+    int ib8;
+    float fbc, fc0, fc4, fc8, fcc, fd0, fd4, fd8, fdc;
+} BasicSoundU;
 #pragma pop
 
 // --- auto/text_80279E1C.c
@@ -256,8 +273,8 @@ void fn_8027B34C(char *self, float f, int v)
     float cur;
     float speed;
     float scale;
-    float x;
     int start, end;
+    float x;
 
     if (!(f >= lbl_8055CEE4)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x318, lbl_80479FC0 + 0x26d);
@@ -271,14 +288,12 @@ void fn_8027B34C(char *self, float f, int v)
     }
     start = *(int *)(self + 0x9c);
     end = *(int *)(self + 0xa0);
-    if (start <= end) {
-        goto out;
+    if (start > end) {
+        cur = *(float *)(self + 0x98);
+        speed = *(float *)(self + 0x94);
+        scale = cur - speed;
+        *(float *)(self + 0x94) = speed + (float)(end - start) * scale / (float)(end - start);
     }
-    cur = *(float *)(self + 0x98);
-    speed = *(float *)(self + 0x94);
-    scale = cur - speed;
-    *(float *)(self + 0x94) = speed + scale * (float)(start - end) / (float)(start - end);
-out:
     *(float *)(self + 0x98) = x;
     *(int *)(self + 0x9c) = v;
     *(int *)(self + 0xa0) = 0;
@@ -397,6 +412,33 @@ void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(int *self, i
 {
     int *r = (*((int *(**)(int *))(*(char **)self + 0x24)))(self);
     r[0xb] = v;
+}
+
+extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void *memcpy(void *, const void *, unsigned long);
+void fn_8027B6EC(char *self, char *arg)
+{
+    int result;
+
+    if (*(int *)(arg + 8) == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x408, lbl_80479FC0 + 0x334);
+    }
+    result = (*(int (**)(char *, void *))(*(char **)(arg + 8) + 0xc))(arg, *(void **)(arg + 0x10));
+    if (result == 0) {
+        fn_8045BED0(lbl_80479FC0, 0x40b, lbl_80479FC0 + 0x378);
+        return;
+    }
+    memcpy(*(void **)(arg + 0xc), *(void **)(arg + 0x10), result);
+    *(int *)(self + 0x1c) = *(int *)(arg + 0);
+    *(int *)(self + 0x20) = *(int *)(arg + 4);
+    *(int *)(self + 0x24) = *(int *)(arg + 8);
+    *(int *)(self + 0x28) = *(int *)(arg + 0xc);
+    *(int *)(self + 0x2c) = *(int *)(arg + 0x10);
+    *(int *)(self + 0x28) = result;
+    if (*(int *)(arg + 0) != 0) {
+        if ((*(int (**)(char *, int, void *))(*(char **)arg + 0x14))(arg, result, *(void **)(self + 0x90)) > 4)
+            self[0x8d] = 4;
+    }
 }
 
 #pragma pop
