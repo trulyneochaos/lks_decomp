@@ -37,6 +37,7 @@ typedef struct VisVtbl {
 struct VisObj {
     VisVtbl* vtbl;
 };
+typedef struct VisObj VisObj;
 typedef struct VisHolder {
     unsigned char pad[0x8c];
     VisObj* obj;
