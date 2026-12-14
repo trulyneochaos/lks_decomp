@@ -22,13 +22,17 @@ extern "C" void fn_800DEB18(void);
 #pragma exception_handling on
 #pragma cplusplus on
 extern "C" void fn_800DEB18(void);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-#pragma exception_handling on
+#pragma optimize_for_size off
+struct EntryDEC38 {
+    char data[0x41c];
+    EntryDEC38() { fn_800DEB18(); }
+    static void *operator new(unsigned long size, char *base) { return fn_800733DC(size, base); }
+    static void operator delete(void *ptr, char *base) { fn_8007347C(ptr, base); }
+};
 extern "C" int fn_800DEC38(char *self, void *src)
 {
-    char *base;
     void *dest;
+    char *base;
 
     if (src == 0)
         return 0;
@@ -39,9 +43,9 @@ extern "C" int fn_800DEC38(char *self, void *src)
     if (dest != 0) {
         try {
             fn_800DEB18();
-        } catch (...) {
+        } catch (void *) {
             fn_8007347C(dest, base);
-            fn_803C7660(0, 0, 0);
+            throw;
         }
     }
     if (dest == 0)
