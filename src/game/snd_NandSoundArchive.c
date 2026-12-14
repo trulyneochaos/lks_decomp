@@ -75,19 +75,32 @@ Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
 }
 
 int NANDOpen(const char *, void *);
-int fn_802825B4(unsigned char *self, char *path, unsigned int len)
+extern char lbl_804A95B0[];
+int fn_80454B7C(char *, int, int, int);
+int fn_803C7660(int, int, int);
+int fn_802825B4(NandSoundArchive802824AC *self, char *name, unsigned int len, int unk, int arg6, int offset, unsigned int rewind)
 {
-    if (self[0x1d8] != 0) {
-        NANDClose(self + 0x14c);
-        self[0x1d8] = 0;
-    }
-    if (path == 0)
+    if (self->unk_1d8 == 0)
         return 0;
     if (len < 0x178)
         return 0;
-    NANDOpen(path, self + 0x14c);
-    self[0x1d8] = 1;
-    return 1;
+    if (name != 0) {
+        fn_80454B7C(name, arg6, 1, 0);
+        self->vt = (char **)lbl_804A95B0;
+        self->unk_170 = offset;
+        self->unk_174 = rewind;
+        if (self->unk_1d8 != 0) {
+            if (rewind > (unsigned int)self->unk_18)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x191, lbl_8047BA5C + 0x94);
+            Seek__Q34nw4r2ut14NandFileStreamFlUl((char *)self, offset, 0);
+        }
+        return 1;
+    }
+    fn_803C7660(0, 0, 0);
+    if (self->unk_1d8 == 0) {
+        (*(void (**)(char *, int))(*(char **)self + 0xc))((char *)self, -1);
+    }
+    return 0;
 }
 
 #pragma pop
@@ -99,7 +112,20 @@ int fn_802825B4(unsigned char *self, char *path, unsigned int len)
 
 // --- auto/text_802825B4.c
 #pragma push
-
+typedef struct Unk802825B4 {
+    char **vt;
+    int unk_04;
+    int unk_08;
+    int unk_0c;
+    int unk_10;
+    int unk_14;
+    int unk_18;
+    unsigned char pad_1C[0x14c - 0x1c];
+    unsigned char unk_14c[0x1d8 - 0x14c];
+    unsigned char unk_1d8;
+    int unk_170;
+    int unk_174;
+} Unk802825B4;
 #pragma pop
 
 // --- auto/text_802826E4.c
@@ -121,6 +147,31 @@ void *fn_802826E4(void *p, int flag)
 // --- auto/text_8028273C.c
 #pragma push
 int fn_8028273C(void) { return 0x178; }
+
+void fn_8028A790(int, int *);
+int fn_80282854(char *p, void *buf, unsigned int size)
+{
+    unsigned int pos;
+    unsigned int len;
+
+    if (*(unsigned char *)(p + 0x1d8) == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x10c, lbl_8047BA5C + 0xd1);
+
+    len = *(unsigned int *)(p + 0x124);
+    pos = *(unsigned int *)(p + 0x120);
+    if (size > len) {
+        if (pos > len)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x116, lbl_8047BA5C + 0x14d);
+        size = len;
+    }
+    if (NANDSeek(p + 0x14c, pos, 0) != *(int *)(p + 0x120))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x123, lbl_8047BA5C + 0xed);
+    if (NANDRead(p + 0x14c, buf, size) != *(int *)(p + 0x124))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x12e, lbl_8047BA5C + 0x11d);
+    fn_8028A790((int)(p + 0x108), buf);
+    return 1;
+}
+
 #pragma pop
 
 // --- auto/text_80282744.c
