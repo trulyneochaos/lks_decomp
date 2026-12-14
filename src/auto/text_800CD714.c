@@ -29,7 +29,7 @@ extern float lbl_805595D4;
 extern float lbl_80559A14;
 extern "C" void *fn_8005631C(void *, int);
 extern "C" V *fn_80050844(void *, int);
-extern "C" int fn_800E0AA4(void *, V *);
+extern "C" int fn_800E0AA4(void *, void *);
 extern "C" void fn_8004FDF0(void *, Mtx *, float, float);
 extern "C" int fn_8004E66C(void *, Vec *);
 extern "C" void fn_8007E818(void *, Vec *);
@@ -38,12 +38,13 @@ extern "C" void fn_8031639C(void *);
 
 extern "C" int fn_800CD714(char *self)
 {
-    V *obj = (V *)fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
-    V *sub;
-    Mtx m;
-    Vec a;
     Vec b;
+    Vec a;
+    Mtx m;
+    V *sub;
+    V *obj;
 
+    obj = (V *)fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
     if (obj == 0)
         return 1;
     sub = fn_80050844(obj, 3);
@@ -55,12 +56,15 @@ extern "C" int fn_800CD714(char *self)
             break;
         return 2;
     case 1: {
+        Vec *p;
+
         fn_8004FDF0(obj, &m, lbl_80559488, lbl_80559AF8);
         m.m[0][1] = lbl_805595D4;
         fn_8004E66C(obj, &a);
-        fn_8007E818(sub, &a);
+        p = &a;
+        fn_8007E818(sub, p);
         fn_800E09BC(self + 0x24, &a, &b, lbl_80559A14);
-        *(unsigned char *)(self + 0x18) += 1;
+        *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
         break;
     }
     default: {
