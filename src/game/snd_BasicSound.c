@@ -219,7 +219,7 @@ void fn_8027B218(int *self, int index)
     if (self[4] != 0) {
         fn_80290A30(self[4], self);
     }
-    (*(void (**)(int *))(*self + 0x2c))(self);
+    ((void (*)(int *))((void **)*(void **)self)[0xb])(self);
 }
 #pragma global_optimizer reset
 #pragma pop
@@ -325,11 +325,23 @@ void fn_8027B5A8(char *self, int idx, float value)
     }
     *(float *)(self + idx * 4 + 0xc4) = value;
 }
+
+void fn_8027B638(int *self, int v)
+{
+    int *r = ((int *(*)(int *))(*(void **)((char *)*(void **)self + 0x24)))(self);
+    r[6] = v;
+}
+
 #pragma pop
 
 // --- auto/text_8027B638.c
 #pragma push
-
+typedef struct VTB {
+    void *s[9];
+    int *(*f)(int *);
+    void *t[3];
+    void (*g)(int *);
+} VTB;
 #pragma pop
 
 // --- auto/text_8027B674.c
@@ -338,7 +350,8 @@ typedef struct R8027B674 { char pad[0x28]; int v; } R8027B674;
 typedef struct VT8027B674 { void *s[9]; R8027B674 *(*f)(void *); } VT8027B674;
 typedef struct Obj8027B674 { VT8027B674 *vt; } Obj8027B674;
 void fn_8027B674(Obj8027B674 *p, int v) {
-    p->vt->f(p)->v = v;
+    R8027B674 *r = p->vt->f(p);
+    r->v = v;
 }
 #pragma pop
 
