@@ -1064,6 +1064,10 @@ void TRKLoadContext(OSContext *context, int id);
 
 void* MEMGetNextListObject(void* self, void* base);
 
+extern int __EUARTInitialized_805582E0;
+extern int __EUARTLastErrorCode_805582E4;
+extern int __EUARTSendStop_805582E8;
+
 int InitializeUART(void)
 {
     extern unsigned int OSGetConsoleType(void);
