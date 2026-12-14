@@ -45,11 +45,11 @@ static inline void copyMemberVec4(Vec4* dst, const Vec4* src)
 
 void fn_802BA498(Unk802BA498* self, Vec4* color)
 {
+    float a, b;
+    float f0, f1, f2, f3;
     char m1[0xc0];
     char m2[0xc0];
     Vec4 c1, c2;
-    float a, b;
-    float f0, f1, f2, f3;
 
     fn_802E87A0();
     fn_8018A8E4();
