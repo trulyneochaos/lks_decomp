@@ -20,6 +20,7 @@ void fn_803953C0(void)
     a[0x90 / sizeof(*a)].next = (N *)(lbl_804F0BA8 + 0x90);
 }
 
+extern int lbl_804F0CBC[];
 void fn_803955B4(unsigned int v)
 {
     int i;
@@ -43,6 +44,31 @@ void fn_803955B4(unsigned int v)
         }
     }
     *(unsigned int *)(lbl_804F0C2C + 2) -= 1;
+}
+
+void fn_803955B4b(unsigned int v)
+{
+    int i;
+    int idx = -1;
+    for (i = 0; i < *(unsigned int *)(lbl_804F0CBC + 2); i++) {
+        if (*(unsigned int *)(*(unsigned int *)(lbl_804F0CBC + 1) + i * 4) == v) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx < 0)
+        return;
+    if ((unsigned int)idx >= *(unsigned int *)(lbl_804F0CBC + 2))
+        return;
+    {
+        unsigned int *p = (unsigned int *)(*(unsigned int *)(lbl_804F0CBC + 1) + idx * 4);
+        while ((unsigned int)idx < *(unsigned int *)(lbl_804F0CBC + 2) - 1) {
+            *p = p[1];
+            p++;
+            idx++;
+        }
+    }
+    *(unsigned int *)(lbl_804F0CBC + 2) -= 1;
 }
 
 #pragma global_optimizer reset
