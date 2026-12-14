@@ -120,7 +120,12 @@ int fn_8028273C(void) { return 0x178; }
 
 // --- auto/text_80282744.c
 #pragma push
-
+extern char lbl_8047BA5C[];
+extern void fn_8045BED0(const char *, int, const char *, ...);
+extern int NANDSeek(void *, int, int);
+extern int NANDRead(void *, void *, int);
+extern int lbl_80557AD0;
+extern char lbl_80557AD4;
 #pragma pop
 
 // --- auto/text_80282854.c
