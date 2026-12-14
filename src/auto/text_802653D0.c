@@ -7,6 +7,12 @@ typedef struct {
     int z;
 } Vec3i;
 
+typedef struct {
+    int unk_00;
+    int unk_04;
+} Unk_802653D0;
+
+extern void fn_802653D0_Out(Unk_802653D0 *);
 extern int fn_802311FC(void *);
 extern int fn_8023120C(void *);
 extern int fn_8023121C(void *);
@@ -18,29 +24,29 @@ extern char lbl_80478494[];
 int fn_802653D0(char *self)
 {
     int one;
-    Vec3i v;
     int out[3];
+    int v[3];
 
     one = 0;
     if (fn_802311FC(self + 0x360)) {
-        v.x = *(int *)(self + 0x4b4);
-        v.y = *(int *)(self + 0x4b8);
-        v.z = *(int *)(self + 0x4bc);
-        fn_80157ADC((void *)fn_801571A4(), lbl_80478494 + 0x209, lbl_80478494 + 0x209, &v, (int *)out);
+        v[0] = *(int *)(self + 0x4b4);
+        v[1] = *(int *)(self + 0x4b8);
+        v[2] = *(int *)(self + 0x4bc);
+        fn_80157ADC(out, (void *)fn_801571A4(), lbl_80478494 + 0x209, v, 0);
         one = 1;
     }
     if (fn_8023120C(self + 0x360)) {
-        v.x = *(int *)(self + 0x4b4);
-        v.y = *(int *)(self + 0x4b8);
-        v.z = *(int *)(self + 0x4bc);
-        fn_80157ADC((void *)fn_801571A4(), lbl_80478494 + 0x217, lbl_80478494 + 0x217, &v, (int *)out);
+        v[0] = *(int *)(self + 0x4b4);
+        v[1] = *(int *)(self + 0x4b8);
+        v[2] = *(int *)(self + 0x4bc);
+        fn_80157ADC(out, (void *)fn_801571A4(), lbl_80478494 + 0x217, v, 0);
         one = 1;
     }
     if (fn_8023121C(self + 0x360)) {
-        v.x = *(int *)(self + 0x4b4);
-        v.y = *(int *)(self + 0x4b8);
-        v.z = *(int *)(self + 0x4bc);
-        fn_80157ADC((void *)fn_801571A4(), lbl_80478494 + 0x225, lbl_80478494 + 0x225, &v, (int *)out);
+        v[0] = *(int *)(self + 0x4b4);
+        v[1] = *(int *)(self + 0x4b8);
+        v[2] = *(int *)(self + 0x4bc);
+        fn_80157ADC(out, (void *)fn_801571A4(), lbl_80478494 + 0x225, v, 0);
         one = 1;
     }
     if (one) {
