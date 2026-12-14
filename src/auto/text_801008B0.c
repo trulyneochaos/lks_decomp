@@ -68,3 +68,28 @@ public:
     virtual void unk_100(int);
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_80106368(void*);
+void fn_8010D140(void*);
+extern "C" void fn_801008B0(unsigned char* self)
+{
+    unsigned int i;
+    unsigned char* child;
+    Dispatch801008B0* obj = (Dispatch801008B0*)self;
+
+    fn_80106368(self + 0xC);
+    child = self + 0xCC;
+    self[0xA2] = 0;
+    for (i = 0; i < 2; ++i) {
+        fn_8010D140(child);
+        child += 0x140;
+    }
+    obj->unk_100(0);
+    self[0x360] = 2;
+    obj->unk_c();
+    *(unsigned int*)(self + 0xA48) = 0;
+    *(unsigned int*)(self + 0xA4C) = 0;
+    self[0xA50] = 1;
+}
+#pragma cplusplus reset
