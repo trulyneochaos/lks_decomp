@@ -11,38 +11,45 @@ typedef struct Ent {
 } Ent;
 
 extern float lbl_80559260;
-void fn_800A43F8(char **out, char *cand, int n)
+
+typedef struct { float x, y, z; } VEC3;
+
+static inline float vecDot(const VEC3 *a, const VEC3 *b)
+{
+    float yz = a->y * b->y;
+    float x = a->x * b->x;
+
+    return x + yz + a->z * b->z;
+}
+void fn_800A43F8(Ent **out, Ent *cand, int n)
 {
     int count = 0;
     int i;
 
     for (i = 0; i < n; i++) {
-        char *p = cand + i * 100;
+        Ent *p = (Ent *)((char *)cand + i * 100);
         int found = 0;
         int j;
 
         for (j = 0; j < count; j++) {
-            char *q = out[j];
-            unsigned short *a = *(unsigned short **)(p + 0x54);
-            unsigned short *b = *(unsigned short **)(q + 0x54);
+            Ent *q = out[j];
+            unsigned short *a = p->shape;
+            unsigned short *b = q->shape;
 
             if (a[0] == b[0] && a[1] == b[1] && a[2] == b[2]) {
                 found = 1;
                 break;
             }
             {
-                float *fa = (float *)(p + 0x48);
-                float *fb = (float *)(q + 0x48);
-                float dot = fa[0] * fb[0] + fa[1] * fb[1] + fa[2] * fb[2];
-                if (dot > lbl_80559260 && *(unsigned int *)(p + 0x10) < *(unsigned int *)(q + 0x10)) {
+                float dot = p->x * q->x + p->y * q->y + p->z * q->z;
+                if (dot > lbl_80559260 && p->id < q->id) {
                     found = 1;
                     break;
                 }
             }
         }
         if (!found) {
-            out[count] = p;
-            count++;
+            out[count++] = p;
         }
     }
 }
