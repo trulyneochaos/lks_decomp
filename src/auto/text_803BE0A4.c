@@ -24,6 +24,16 @@ extern void OSClearContext_gx(void*);
 extern void OSSetCurrentContext_gx(void*);
 typedef struct { unsigned int pad0; unsigned int f4; unsigned int f8; unsigned int fc; unsigned int f10; }
     GXCPData_;
+typedef struct {
+    unsigned int f0 : 4;
+    unsigned int f1 : 4;
+    unsigned int f2 : 4;
+    unsigned int f3 : 4;
+    unsigned int f4 : 4;
+    unsigned int f5 : 4;
+    unsigned int f6 : 4;
+    unsigned int f7 : 4;
+} GXCPBits;
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
