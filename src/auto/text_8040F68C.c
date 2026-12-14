@@ -2954,6 +2954,7 @@ typedef struct {
     unsigned char flow;
     unsigned char l2cap_congested;
     unsigned char is_disc_initiator;
+    unsigned char pad_end[3];
 } AH_RFC_MCB;
 typedef struct {
     unsigned char pad0[0x65];
