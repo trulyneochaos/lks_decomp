@@ -7,8 +7,8 @@ public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
-    virtual void v0C();
     virtual short v10();
+    virtual void v14(float* out);
 };
 
 class CUnk8013C4FC_Sub2 {
@@ -46,3 +46,21 @@ public:
 extern "C" int fn_80133804(CUnk8013C4FC* self, int* arg);
 extern "C" CUnk8013C4FC_Sub2* fn_80139EE0(CUnk8013C4FC* self, short v);
 extern "C" void fn_8013C20C(CUnk8013C4FC_Entry*, float f);
+
+extern "C" int fn_8013C4FC(CUnk8013C4FC* self, int arg, unsigned int mode)
+{
+    if (mode != 3) {
+        return -1;
+    }
+    CUnk8013C4FC_Entry* e0 = &self->unk8[fn_80133804(self, &arg)];
+    CUnk8013C4FC_Entry* e1 = &self->unk8[fn_80133804(self, &arg)];
+    CUnk8013C4FC_Entry* e2 = &self->unk8[fn_80133804(self, &arg)];
+    short s = self->unk10->v10();
+    CUnk8013C4FC_Sub2* p = fn_80139EE0(self, s);
+    float v[3];
+    p->v34(v);
+    fn_8013C20C(e0, v[1]);
+    fn_8013C20C(e1, v[2]);
+    fn_8013C20C(e2, v[3]);
+    return 0;
+}
