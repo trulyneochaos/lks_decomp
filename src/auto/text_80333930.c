@@ -7,15 +7,22 @@ typedef struct {
 extern void Panic__Q24nw4r2dbFPCciPCce(void *file, int line, unsigned long flags);
 extern char lbl_8048DE18[];
 
-#define NW4R_ASSERT(cond, arg) ((cond) ? (void)0 : Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, arg, 0))
+static inline void nw4rAssertFailed(int line, const char *expr)
+{
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, line, (unsigned long)expr);
+}
+
+#define NW4R_ASSERT(cond, arg) ((cond) ? (void)0 : nw4rAssertFailed(arg, lbl_8048DE18 + 0xf))
 
 int fn_80333930(Obj_80333930 *self, int id)
 {
-    if (self->bits == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, 0x1a3, (unsigned long)(lbl_8048DE18 + 0xf));
+    unsigned int mask;
 
-    if (!(id >= 0 && id <= 7))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, 0x1a4, (unsigned long)(lbl_8048DE18 + 0x2f));
+    NW4R_ASSERT(self->bits, 0x1a3);
+    NW4R_ASSERT(0 <= id && id < 8, 0x1a4);
 
-    return self->bits && id >= 0 && id <= 7 && (self->bits[id >> 5] & (1u << (id & 31))) != 0;
+    if (self->bits == 0 || id < 0 || id > 7)
+        return 0;
+    mask = 1 << id;
+    return (self->bits[0] & mask) != 0;
 }
