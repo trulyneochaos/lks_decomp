@@ -11,7 +11,7 @@ typedef struct ObjH80055FE0 {
 } ObjH80055FE0;
 typedef struct Vt80055FE0 {
     void (*v3)(Obj80055FE0 *);
-    void (*vbc)(Obj80055FE0 *);
+    char *(*vbc)(Obj80055FE0 *);
     void (*v11c)(Obj80055FE0 *);
 } Vt80055FE0;
 struct Obj80055FE0 { Vt80055FE0 *vt; };
