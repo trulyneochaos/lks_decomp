@@ -129,6 +129,11 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
     return this;
 }
 
+#pragma force_active on
+void CPackFile::SetPackPadding()
+{
+    PackPadding = 0;
+}
 typedef void (*VoidFn)(void *);
 #pragma force_active on
 #pragma inline_depth 0
@@ -138,30 +143,6 @@ void SetPackPadding__9CPackFileFv(CPackFile* self)
 }
 #pragma inline_depth reset
 #pragma force_active reset
-int CPackFile::GetPackageType(char* FilePointer)
-{
-    char magicF[5];
-    char magicG[4];
-    int i;
-    for (i = 0; i < 5; ++i) {
-        magicF[i] = lbl_805588D0[i];
-    }
-    for (i = 0; i < 4; ++i) {
-        magicG[i] = lbl_805588D8[i];
-    }
-    if (FilePointer[0] == magicF[0] && FilePointer[1] == magicF[1] &&
-        FilePointer[2] == magicF[2] && FilePointer[3] == magicF[3]) {
-        PackageType = 1;
-        return fn_800A23E4(&PackPadding, FilePointer);
-    }
-    if (FilePointer[0] == magicG[0] && FilePointer[1] == magicG[1] &&
-        FilePointer[2] == magicG[2] && FilePointer[3] == magicG[3]) {
-        SetPackFile__9CPackInfoFPc(&PackInfo, FilePointer, 0);
-        PackageType = 2;
-        return 1;
-    }
-    return 0;
-}
 #pragma name_mangling off
 int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer)
 {
@@ -193,32 +174,35 @@ int GetPackageType__9CPackFileFPc(CPackFile* self, char* FilePointer);
 char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 {
     unsigned int count = 0;
-    bool fill = false;
+    bool fill;
     unsigned int nameLen;
     CPackInfo::PackHeaderAccess header;
+
     if (PackageType == 1) {
         return (char*)fn_800A2474(&PackPadding);
     }
     if (PackageType != 2) {
         return 0;
     }
+    fill = false;
     if (info != 0 && max != 0) {
         fill = true;
     }
     nameLen = strlen(name);
     SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(&header, &PackInfo);
     while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
-        char* fileName = header.GetFileName();
-        unsigned int fileNameLen = strlen(fileName);
-        if (fileNameLen > nameLen && strcmp(fileName + (fileNameLen - nameLen), name) == 0) {
-            count++;
+        unsigned int fileNameLen = strlen(header.GetFileName());
+        if (fileNameLen > nameLen &&
+            strcmp(header.GetFileName() + (fileNameLen - nameLen), name) == 0) {
             if (fill) {
                 *(int*)((char*)info + 0) = header.GetFileNameLength();
                 *(int*)((char*)info + 4) = header.GetFileSize();
                 *(int*)((char*)info + 8) = (int)header.GetFileName();
-                if (count >= max) {
-                    break;
-                }
+            }
+            if (++count >= max) {
+                break;
+            }
+            if (fill) {
                 info = (char*)info + 12;
             }
         }
@@ -227,9 +211,29 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
     return (char*)count;
 }
 
-#pragma force_active on
-#pragma inline_depth 0
-#pragma inline_depth reset
-#pragma force_active reset
+char* CPackFile::GetFileType()
+{
+    return LoadPackage((char *)this, 0, 0);
+}
+
+#pragma name_mangling off
+int CPackFile::GetFileFromPack(const char* name, void* info)
+{
+    CPackInfo::PackHeaderAccess header;
+    if (PackageType != 2) {
+        return 0;
+    }
+    SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(&header, &PackInfo);
+    while (header.areUnique(CPackInfo::PackHeaderAccess((CPackInfo::PackFileHeader**)&PackInfo))) {
+        if (strcmp(header.GetFileName(), name) == 0) {
+            *(int*)((char*)info + 0) = header.GetFileNameLength();
+            *(int*)((char*)info + 4) = header.GetFileSize();
+            *(int*)((char*)info + 8) = (int)header.GetFileName();
+            return 1;
+        }
+        header.AdvanceHeader();
+    }
+    return 0;
+}
 #if 0
 #endif
