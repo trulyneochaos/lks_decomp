@@ -16,16 +16,7 @@ extern void fn_802B9260(void *);
 extern void fn_802E3890(void *);
 extern void fn_80340C10(void *);
 extern void fn_80394C78(void *);
-void fn_801695E8(char *r31)
-{
-    if (fn_802E2AFC(r31 + 0x6a24) != 0) {
-        fn_802E1ED4(r31 + 0x6a24);
-        fn_802DEE1C(r31 + 0x57b0);
-        fn_802DED00(r31 + 0x57b0);
-        (*(void (**)(void *))((char *)r31 + 0x10000 + 0x80a4))(r31 + 0x10000 + 0x80a4);
-    }
-}
-static void vcall_801695E8(void *p)
+static void vcall18_801695E8(void *p)
 {
     (*(void (**)(void *))(*(char **)p + 0x18))(p);
 }
