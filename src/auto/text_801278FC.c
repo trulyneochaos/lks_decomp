@@ -17,9 +17,4 @@ void *fn_801278FC(void *p)
     fn_8012658C((char *)p + 0x78);
     return p;
 }
-typedef struct {
-    char pad[0x10];
-    char a[0x68];
-    char b[0x68];
-    unsigned char e8;
-} Obj;
+
