@@ -51,6 +51,9 @@ extern int fn_8008B034(void *, int);
 extern "C" void fn_8008AA80(S_8008AA80 *self)
 {
     C_8008AA80 *p = (C_8008AA80 *)self;
+    void *vtable = *(void **)((char *)self + 8);
+    void (C_8008AA80::*v10)(void *) = *(void (C_8008AA80::**)(void *))((char *)vtable + 0xc);
+    void (C_8008AA80::*v20)(void) = *(void (C_8008AA80::**)(void))((char *)vtable + 0x10);
     struct {
         void *vtable;
         S_8008AA80 *self;
@@ -59,8 +62,8 @@ extern "C" void fn_8008AA80(S_8008AA80 *self)
     fn_80156F28(&sp8);
     sp8.vtable = lbl_80498DA0;
     sp8.self = self;
-    p->v20(&sp8);
-    p->v28();
+    (p->*v10)(&sp8);
+    (p->*v20)();
     if (self->unk6C != 0 && fn_8008B034(self, 0xffff) == 0) {
         self->unk6C = 0;
     }
