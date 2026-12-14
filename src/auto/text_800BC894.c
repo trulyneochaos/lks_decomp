@@ -21,7 +21,7 @@ extern "C" char *fn_80059AB4(void);
 extern "C" void *fn_800BC840(void *);
 extern "C" int fn_800BCA74(void *);
 extern "C" int fn_800733DC(int, void *);
-extern "C" void fn_8007347C(void *, void *);
+extern "C" void *fn_8007347C(void *, void *);
 extern "C" void *memset1(void *, int, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" int fn_8008FBA8(void *, void *);
