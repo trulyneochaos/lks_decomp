@@ -334,6 +334,13 @@ void fn_8027B638(int *self, int v)
 
 #pragma pop
 
+typedef struct VTB {
+    void *s[9];
+    int *(*f)(int *);
+    void *t[3];
+    void (*g)(int *);
+} VTB;
+
 // --- auto/text_8027B638.c
 #pragma push
 
