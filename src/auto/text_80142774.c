@@ -34,6 +34,7 @@ extern "C" int fn_80142774(Obj80142774 *self, int arg, unsigned int n)
     float x, y;
     int i0, i1, i2, i3;
     int r;
+    Slot80142774 *s;
 
     if (n != 7) {
         return -1;
@@ -49,7 +50,8 @@ extern "C" int fn_80142774(Obj80142774 *self, int arg, unsigned int n)
     fn_8013C20C(self->tbl + i0, out[0]);
     fn_8013C20C(self->tbl + i1, out[1]);
     fn_8013C20C(self->tbl + i2, out[2]);
-    self->tbl[i3].kind = 2;
-    self->tbl[i3].val = r;
+    s = &self->tbl[i3];
+    s->val = r;
+    s->kind = 2;
     return 0;
 }
