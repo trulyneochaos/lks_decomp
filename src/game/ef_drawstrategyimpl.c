@@ -79,3 +79,45 @@ strategy_fn fn_8035F170(int a, int b) {
     }
 }
 
+extern char lbl_804902C0[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+char *fn_8035F194(char *self)
+{
+    unsigned addr = (unsigned)self;
+    char *p;
+    if (!(((((((addr & 0xff000000U) == 0x80000000U ||
+        (addr & 0xff800000U) == 0x81000000U ? 1 : 0) ||
+        (addr & 0xf8000000U) == 0x90000000U ? 1 : 0) ||
+        (addr & 0xff000000U) == 0xc0000000U ? 1 : 0) ||
+        (addr & 0xff800000U) == 0xc1000000U ? 1 : 0) ||
+        (addr & 0xf8000000U) == 0xd0000000U ? 1 : 0) ||
+        (addr & 0xffffc000U) == 0xe0000000U ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, 0x470, lbl_804902C0 + 0xde, self);
+    p = *(char **)(self + 0x38);
+    while (p && *(int *)(p + 12) != 1)
+        p = *(char **)(p + *(unsigned short *)(self + 0x42) + 4);
+    return p;
+}
+
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
+void* fn_8035F564(char* self, char* node)
+{
+    unsigned int addr = (unsigned int)self;
+    unsigned short offset;
+    int valid0 = (addr & 0xFF000000) == 0x80000000 || (addr & 0xFF800000) == 0x81000000;
+    int valid1 = valid0 || (addr & 0xF8000000) == 0x90000000;
+    int valid2 = valid1 || (addr & 0xFF000000) == 0xC0000000;
+    int valid3 = valid2 || (addr & 0xFF800000) == 0xC1000000;
+    int valid4 = valid3 || (addr & 0xF8000000) == 0xD0000000;
+    int valid5 = valid4 || (addr & 0xFFFFC000) == 0xE0000000; 
+    if (!valid5) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, 0x485, lbl_804902C0 + 0xDE, self);
+    }
+    offset = *(unsigned short*)(self + 0x42);
+    node = *(char**)(node + offset);
+    while (node && *(int*)(node + 0xC) != 1) {
+        node = *(char**)(node + offset);
+    }
+    return node;
+}
+
