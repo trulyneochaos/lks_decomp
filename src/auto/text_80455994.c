@@ -3,6 +3,39 @@
 
 #pragma push
 #pragma cplusplus on
+struct FontInformation {
+    unsigned char fontType;
+    signed char linefeed;
+    unsigned short alterCharIndex;
+    unsigned char defaultWidth[3];
+    unsigned char encoding;
+    unsigned char pad[3];
+    void* pGlyph;
+    void* pWidth;
+    void* pMap;
+    unsigned char height;
+    unsigned char width;
+    unsigned char ascent;
+    unsigned char padding_[1];
+};
+
+struct BinaryFileHeader {
+    unsigned long signature;
+    unsigned short byteOrder;
+    unsigned short version;
+    unsigned long fileSize;
+    unsigned short headerSize;
+    unsigned short dataBlocks;
+};
+
+struct BinaryBlockHeader {
+    unsigned long kind;
+    unsigned long size;
+};
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
 class CUnk80457CCC {
 public:
     virtual void v08();
@@ -316,17 +349,16 @@ extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 int fn_80457C18(void* p)
 {
     float f0, f1;
-    char* q = (char*)p;
-    __ct__Q34nw4r2ut10CharWriterFv(p);
+    fn_8045645C(p);
     f0 = lbl_8055F90C;
     f1 = lbl_8055F908;
-    *(float*)(q + 0x50) = f0;
-    *(float*)(q + 0x4c) = f1;
-    *(float*)(q + 0x54) = f0;
-    *(int*)(q + 0x58) = 4;
-    *(int*)(q + 0x5c) = 0;
-    *(void**)(q + 0x60) = lbl_805585C8;
-    return (int)p;
+    *(float*)((char*)p + 0x50) = f0;
+    *(float*)((char*)p + 0x4c) = f1;
+    *(float*)((char*)p + 0x54) = f0;
+    *(int*)((char*)p + 0x58) = 4;
+    *(int*)((char*)p + 0x5c) = 0;
+    *(void**)((char*)p + 0x60) = lbl_805585C8;
+    return 1;
 }
 #pragma global_optimizer reset
 extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
