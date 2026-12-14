@@ -4,6 +4,7 @@ extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char *lbl_80555040;
 extern void (*lbl_805575D8)(int, char *);
+typedef struct { char *names[4]; } NameTable;
 extern char *lbl_80475E00[];
 extern int lbl_805575DC;
 
