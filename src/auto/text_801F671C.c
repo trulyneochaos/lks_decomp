@@ -13,7 +13,7 @@ extern void OSReport();
 extern int sprintf();
 extern char lbl_8049D6D8[];
 extern char lbl_80473910[];
-extern void *lbl_80473900[];
+extern const NameTbl lbl_80473900;
 extern void *lbl_805575D8;
 extern void *lbl_805575DC;
 extern char *lbl_80555040;
@@ -23,17 +23,23 @@ int fn_801F671C(unsigned char *self)
     char buf[0x20];
     void *obj;
     void *tmp;
+    unsigned int mode;
+    const char *from;
+    const char *to;
     int ok;
 
-    if (self[0] == 0) {
+    mode = *(unsigned int *)self;
+    if (mode == 0) {
         item = *(void **)(self + 4);
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80473900[self[0]], lbl_80473900[*(unsigned int *)(self + 4)]);
+        from = lbl_80473900.n[mode];
+        to = lbl_80473900.n[*(unsigned int *)(self + 4)];
+        sprintf(buf, lbl_8049D6D8, from, to);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         }
-        OSReport(lbl_8049D6D8, lbl_80473900[self[0]], lbl_80473900[*(unsigned int *)(self + 4)]);
-        OSReport(lbl_80555040, lbl_80473900[self[0]], lbl_80473900[*(unsigned int *)(self + 4)]);
+        OSReport(lbl_8049D6D8, from, to);
+        OSReport(lbl_80555040, from, to);
         item = 0;
     }
     ok = (int)fn_800B3E98(fn_800AEE70(), item);
@@ -46,3 +52,4 @@ int fn_801F671C(unsigned char *self)
     }
     return 1;
 }
+
