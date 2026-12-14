@@ -12,13 +12,14 @@ int fn_8017ED10(char *self, int type)
     int id;
     int kind;
     float scale;
+    float tmp;
     char *obj;
     if (type < 3) {
         return 0;
     }
     id = fn_8016FEB0(self);
     kind = (signed char)fn_8016FEB0(self + 8);
-    *(const char **)(self + 0x18) = lbl_8046D6FC;
+    *(const char **)(self + 0x18) = "anm008_01";
     scale = (float)fn_8016FEB0(self + 0x10);
     if (type == 4) {
         scale = fn_8016F998(self + 0x18);
