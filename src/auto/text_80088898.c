@@ -1,5 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct A80088898_ifs A80088898_ifs;
+struct A80088898_ifs {
+    void *pad_0[16];
+    int (*release)(void *self, int serial);
+};
+
 typedef struct A80088898 {
     char pad_0[0x8];
     int fields;      /* 0x8 */
@@ -26,40 +32,57 @@ int fn_80088898(char *self){
     int idx;
     int i;
     int n;
+    char *list;
     char *e;
     int r;
+    int serial;
+    int size;
     int state;
+    void **vt;
 
+    best = lbl_80558B20;
     idx = 0;
     i = 0;
-    best = lbl_80558B20;
     n = *(int *)(self + 8);
-    for (e = self; i < n; i++, e += 4) {
-        if (*(int *)(e + 0xc) == 0) {
+    list = self;
+    goto check;
+
+    for (; i < n; i++) {
+        if (*(int *)(list + 0xc) == 0) {
             return -1;
         }
-        if (best < *(float *)(e + 0x20)) {
+        if (best < *(float *)(list + 0x20)) {
             /* keep */
         } else {
-            best = *(float *)(e + 0x20);
+            best = *(float *)(list + 0x20);
             idx = i;
         }
+        list += 4;
+check:
+        ;
     }
-    if (idx < 0 || idx >= n) {
+
+    serial = idx;
+    if (n < 0) {
         return -1;
     }
-    e = self + idx * 4;
+    size = n;
+    if (serial < 0 || size < serial) {
+        return -1;
+    }
+    e = self + serial * 4;
     if (*(int *)(e + 0xc) == 0) {
         return -1;
     }
     *(int *)(e + 0xc) = 0;
-    r = ((int (*)(char *, int))(*(void ***)self)[16])(self, idx);
+    vt = *(void ***)self;
+    r = ((int (*)(void *, int))(*(void ***)vt)[16])(self, serial);
     state = (r != 0);
     if (state != 0) {
-        if (idx < 0 || idx >= 4) {
+        if (serial < 0 || serial >= 4) {
             return -1;
         }
-        *(float *)(self + idx * 4 + 0x20) = lbl_80558B18;
+        *(float *)(self + serial * 4 + 0x20) = lbl_80558B18;
     }
-    return idx;
+    return serial;
 }
