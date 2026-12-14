@@ -20,11 +20,20 @@ public:
     ~Guard8029252C() { OSUnlockMutex(mutex); }
 };
 
+class Lock8029252C {
+public:
+    char *mutex;
+    Lock8029252C(char *m) { mutex = m; OSLockMutex(mutex); }
+    ~Lock8029252C() { OSUnlockMutex(mutex); }
+};
+
 extern "C" void fn_8029252C(char *self, void *node)
 {
-    Guard8029252C guard;
+    char *mutex = self + 0x354;
 
+    OSLockMutex(mutex);
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA51C, 0x233, lbl_804AA4F8);
     Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self + 0x30, node);
+    OSUnlockMutex(mutex);
 }
