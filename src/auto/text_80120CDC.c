@@ -86,7 +86,7 @@ public:
     virtual void i54();
     virtual void i58();
     virtual void i5c();
-    virtual void i60(int);
+    virtual int i60(int);
 };
 
 extern char *fn_800EC4AC(void);
