@@ -21,8 +21,8 @@ inline bool IsPtrInRange(const void* ptr, const void* low, unsigned long range)
 #pragma cplusplus on
 typedef unsigned long u32;
 struct ResNameDataPT {
-    u32 len;     // at 0x0
-    char str[4]; // at 0x4
+    u32 len;    // at 0x0
+    char str[]; // at 0x4
 };
 struct AnmTexSrtTypeObj {
 public:
@@ -83,12 +83,12 @@ void *fn_803060EC(void)
     return lbl_8048A448;
 }
 
-void *fn_803060F8(void *p)
+#pragma cplusplus on
+extern "C" void *fn_803060F8(AnmTexSrt_G3dObj *p)
 {
-    return (char *)(*(void *(**const *)(void *))p)[5](p) + 4;
+    return (void *)((char *)p->GetTypeObj().GetTypeName() + 4);
 }
-
-#pragma pop
+#pragma cplusplus reset
 
 // --- auto/text_803060F8.c
 #pragma push
