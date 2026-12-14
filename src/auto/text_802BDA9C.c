@@ -9,6 +9,22 @@ extern int fn_80073208(void *heap);
 extern int fn_80073208(void *);
 extern char lbl_80483B88[];
 extern void OSReport(const char *fmt, ...);
+
+typedef struct _Vec {
+    float x, y, z;
+} Vec;
+
+typedef struct {
+    float unk0;
+    float unk4[9];
+} Mtx;
+
+typedef struct {
+    Vec up;
+    Vec fwd;
+    Vec right;
+    Mtx m;
+} HBMW;
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 int fn_802BDA9C(char *self, int index, short value, float f)
@@ -25,7 +41,9 @@ int fn_802BDA9C(char *self, int index, short value, float f)
         *(float *)(entry + 4) = f;
     } else {
         node = (char *)fn_800733DC(0x10, *(void **)(self + 0xaa4));
-        fn_802BD66C(node);
+        if (node != 0) {
+            fn_802BD66C(node);
+        }
         if (node == 0) {
             OSReport(lbl_80483B88 + 0x80, fn_80073208(*(void **)(self + 0xaa4)),
                      fn_80073194(*(void **)(self + 0xaa4)));
