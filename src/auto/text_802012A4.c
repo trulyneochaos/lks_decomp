@@ -74,7 +74,6 @@ int fn_802012A4(Params* self, int count)
     typedef struct { float x, y, z; } V3;
     V3 v;
     V3 c;
-    V3 cp;
     unsigned int value;
     unsigned short r;
     float f0, f1, f2, f3;
