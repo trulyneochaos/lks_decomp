@@ -4,7 +4,8 @@
 typedef unsigned short u16;
 
 typedef struct Entry8020E7B8 {
-    char pad[0x1C];
+    int unk0;
+    char pad[0x1C - 4];
     unsigned long unk1C;
 } Entry8020E7B8;
 
