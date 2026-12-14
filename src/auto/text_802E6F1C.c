@@ -4,6 +4,13 @@ typedef struct {
     unsigned int w[6];
 } Blk24;
 
+typedef struct {
+    unsigned int word;
+    unsigned int unk4;
+    unsigned short id;
+    unsigned short unkA;
+} Entry;
+
 extern void fn_8005FE94(int);
 extern void *fn_8019BDF8(void);
 extern unsigned int fn_802393F8(void *, int);
