@@ -14,17 +14,17 @@ typedef struct {
 extern int lbl_804AFF18[6];
 int fn_8033FFE8(void *self, int a2);
 int fn_8033FF90(void *self, int id);
-void fn_80340ECC(void *self)
+void fn_80340ECC(UnkStruct80340ECC *self)
 {
-    int i;
-    int ids[6];
+    unsigned int i;
+    int *p;
+    int ids[6] = { 0x74, 0x75, 0x76, 0x77, 0x7D, 0x7E };
 
-    for (i = 0; i < 6; i++) {
-        ids[i] = lbl_804AFF18[i];
-        fn_8033FFE8(self, ids[i]);
+    for (p = ids, i = 0; i < 6; i++, p++) {
+        fn_8033FFE8(self, *p);
     }
-    *(int *)((char *)self + 0xc) = 0x77;
+    self->unk_C = 0x77;
     if (fn_8033FF90(self, 0x77) != 0) {
-        *(unsigned char *)((char *)self + 8) = 1;
+        self->unk_8 = 1;
     }
 }
