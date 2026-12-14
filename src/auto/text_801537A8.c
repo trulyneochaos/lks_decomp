@@ -15,10 +15,10 @@ extern int lbl_80555B14;
 
 struct Unk801537A8 {
     char data[0x20];
-    virtual const char *v08() = 0;
-    virtual void v0C(int) = 0;
-    virtual void v10(int) = 0;
-    virtual void v14(int) = 0;
+    virtual const char *v08() { return 0; }
+    virtual void v0C(int) { }
+    virtual void v10(int) { }
+    virtual void v14(int) { }
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
 };
