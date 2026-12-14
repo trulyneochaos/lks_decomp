@@ -27,11 +27,12 @@ int fn_8018E28C(UnkStruct *arg) {
     char *name;
     float vol;
     char *param;
+    char *zero = 0;
     void *res;
 
-    name = (arg->kind == 1) ? arg->name : 0;
+    name = (arg->kind == 1) ? arg->name : zero;
     vol = (arg->f8 == 3) ? arg->volume : lbl_8055B1F0;
-    param = (arg->f10 == 1) ? arg->param : 0;
+    param = (arg->f10 == 1) ? arg->param : zero;
 
     if (name != 0 && param == 0) {
         OSReport(lbl_8046DFC8, name);
