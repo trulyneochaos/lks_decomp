@@ -34,6 +34,7 @@ extern u32 lbl_8045C1D8;
 
 void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 extern Obj3C *fn_8005E180(void);
+extern void fn_80059AB4(void);
 extern int fn_8005FE94(int);
 extern int fn_80181F60(char *, int);
 extern int fn_8020C8D4(char *, u8, u8);
