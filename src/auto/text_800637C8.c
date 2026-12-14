@@ -9,6 +9,8 @@ typedef struct {
 typedef struct {
     char _0[0x1c];
     Sub20 *p20;
+    char _24[8];
+    Sub20 *p2c;
 } Base;
 
 #pragma push
@@ -18,24 +20,26 @@ extern int fn_80073194(void *);
 extern int fn_80073208(void *);
 extern void OSReport(const char *, ...);
 extern char lbl_8045E9A7[];
+#pragma push
+#pragma use_lmw_stmw on
 void fn_800637C8(char *self)
 {
-    int a, b, c, d, e, f;
+    int a, b, e, f;
 
     a = fn_800731B4(self + 0x80);
     *(int *)(self + 0x80) = a;
-    b = (*(int (**)(char *, int))(*(char **)(self + 0x20) + 0xc))(self + 0x20, a);
+    b = ((Base *)(self + 0x20))->p20->fn(self + 0x20, a);
     *(int *)(self + 0x7c) = b;
-    c = fn_800731B4(self + 0xa4);
-    *(int *)(self + 0x88) = c;
-    d = (*(int (**)(char *, int))(*(char **)(self + 0x44) + 0xc))(self + 0xa4, c);
-    *(int *)(self + 0x84) = d;
+    a = fn_800731B4(self + 0xa4);
+    *(int *)(self + 0x88) = a;
+    b = ((Base *)(self + 0xa4))->p20->fn(self + 0xa4, a);
+    *(int *)(self + 0x84) = b;
     OSReport(lbl_8045E9A7 + 0x111);
-    e = fn_80073194(self + 0x80);
-    f = fn_80073208(self + 0x80);
+    e = fn_80073194(self);
+    f = fn_80073208(self);
     OSReport(lbl_8045E9A7 + 0x120, f, e);
-    e = fn_80073194(self + 0xa4);
-    f = fn_80073208(self + 0xa4);
+    e = fn_80073194(self + 0x24);
+    f = fn_80073208(self + 0x24);
     OSReport(lbl_8045E9A7 + 0x12c, f, e);
     OSReport(lbl_8045E9A7 + 0x138);
     OSReport(lbl_8045E9A7 + 0x13e, *(unsigned *)(self + 0x80) >> 10);
