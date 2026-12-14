@@ -27,15 +27,17 @@ extern const f32 lbl_80558B48;
 static inline f32 wrap_full(f32 x) {
     f32 one = lbl_80558B40;
     f32 limit = lbl_80558B30;
-
-    x += one;
-    if (x < limit) {
-        return x;
-    }
-    x -= one;
-    if (one != x) {
-        one = lbl_80558B40;
-        return x;
+    for (;;) {
+        x += one;
+        if (x < limit) {
+            one = lbl_80558B40;
+            break;
+        }
+        x -= one;
+        if (one == x) {
+            return x;
+        }
+        break;
     }
     return x;
 }
