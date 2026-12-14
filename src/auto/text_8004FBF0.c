@@ -6,3 +6,6 @@ typedef struct {
     unsigned char pad[4];
 } Obj;
 
+typedef int (*Fn)(void *, void *);
+
+
