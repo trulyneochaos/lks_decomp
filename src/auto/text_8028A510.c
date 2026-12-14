@@ -7,9 +7,9 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 struct SNDADATA {
     unsigned int signature;
     unsigned int filesize;
-    unsigned int unk8;
     unsigned short fileversion;
-    unsigned short unkA;
+    unsigned short unk6;
+    unsigned int unk8;
     int *offsets;
 };
 
@@ -20,9 +20,9 @@ void *fn_8028A510(void *self, struct SNDADATA *data)
 
     if (data == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047CF68, 0x33, lbl_8047CF68 + 0x19);
-    if (data->signature != 0x52535241)
+    if (data->signature != 0x52534152)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047CF68, 0x4c, lbl_8047CF68 + 0x4a);
-    if (data->signature != 0x52535241)
+    if (data->signature != 0x52534152)
         { valid = 0; goto done; }
     if (data->fileversion < 0x100)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047CF68, 0x54, lbl_8047CF68 + 0x87);
