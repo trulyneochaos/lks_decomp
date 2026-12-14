@@ -6,8 +6,7 @@ typedef struct {
 } Res;
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
-extern char lbl_80498416[], lbl_804983FC[];
-extern const char *lbl_805550CF, *lbl_80556D38;
+extern char lbl_80498416[], lbl_804983FC[], lbl_805550CF[], lbl_80556D38[];
 extern int fn_80336D80(Res *self, int idx);
 extern int fn_8032CE5C(int *out, int id);
 extern int fn_8007C3FC(void *out, int v);
