@@ -10,7 +10,7 @@ typedef struct {
     float z;
 } Vec3;
 
-extern void fn_80145B80();
+extern char *fn_80145B80();
 extern void fn_8004BDB4();
 extern float fn_80451410();
 extern float fn_80451478();
