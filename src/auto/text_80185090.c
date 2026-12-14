@@ -11,6 +11,7 @@ extern "C" void fn_801851C0(void);
 extern "C" void fn_801851EC(void *, int);
 extern char lbl_8046DC1A[];
 
+#pragma cplusplus on
 struct Unk80185090_Arr {
     char pad[0x3c];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
