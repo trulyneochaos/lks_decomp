@@ -20,17 +20,24 @@ extern int fn_80341FC4(void*);
 extern int fn_80341F8C(void*);
 extern char fn_80342028(void*);
 #pragma use_lmw_stmw on
-unsigned int fn_80114C78(char* self, void** out, unsigned int max, int cls) {
+unsigned int fn_80114C78(Obj* self, void** out, unsigned int max, int cls) {
     void** p = out;
     unsigned int count = 0;
     unsigned int i;
-    for (i = 0; i < *(unsigned int*)(self + 0x56c); i++) {
-        char* e = *(char**)(self + 0x568) + i * 0x20;
-        if (fn_80341FC4(e) != 0 && fn_80341F8C(e) == 0 &&
-            (int)self[0x824] == (int)e[0x13] &&
-            (int)fn_80342028(e) <= cls) {
+    for (i = 0; i < self->count; i++) {
+        int off = i * 0x20;
+        if (fn_80341FC4((char*)self->entries + off) != 0) {
+            if (fn_80341F8C((char*)self->entries + off) != 0) {
+                continue;
+            }
+            if (self->cls != ((Ent*)((char*)self->entries + off))->cls) {
+                continue;
+            }
+            if ((int)fn_80342028((char*)self->entries + off) > cls) {
+                continue;
+            }
             if (out != 0) {
-                *p = e;
+                *p = (char*)self->entries + off;
             }
             count++;
             p++;
