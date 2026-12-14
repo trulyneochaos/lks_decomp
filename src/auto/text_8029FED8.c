@@ -3,7 +3,7 @@
 
 int fn_8029EF28(void);
 void* fn_8019BAA0(void);
-void fn_8019DAB4();
+void fn_8019DAB4(void*, int);
 void fn_8029FED8(void) {
     int x = fn_8029EF28();
     fn_8019DAB4(fn_8019BAA0(), x);
