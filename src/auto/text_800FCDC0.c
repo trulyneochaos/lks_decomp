@@ -9,7 +9,7 @@ typedef struct List {
 } List;
 typedef struct VT {
     void *dummy0[4];
-    void *getList; /* 0x10 */
+    void *(*getList)(void *); /* 0x10 */
 } VT;
 extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 extern int fn_800A3234();
