@@ -14,6 +14,15 @@ static inline void call_9580(unsigned long x)
 {
     fn_800A9580((char *)x + 0x1d4);
 }
+static inline int *try_new_obj(void *arg)
+{
+    try {
+        return fn_800733DC(0xb38, arg);
+    } catch (...) {
+        fn_803C7660(0, 0, 0);
+        return 0;
+    }
+}
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" unsigned long fn_801B4478(void *arg)
@@ -27,10 +36,10 @@ extern "C" unsigned long fn_801B4478(void *arg)
             fn_803C7660(0, 0, 0);
         }
     }
-    lbl_805578F8 = (unsigned long)p;
+    p = (int *)lbl_805578F8;
     if (p != 0) {
         fn_801B454C(p);
     }
-    fn_800A9580((char *)(unsigned long)lbl_805578F8 + 0x1d4);
-    return (unsigned long)p;
+    fn_800A9580((char *)lbl_805578F8 + 0x1d4);
+    return lbl_805578F8;
 }
