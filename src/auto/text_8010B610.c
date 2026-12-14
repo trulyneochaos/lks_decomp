@@ -9,11 +9,11 @@ typedef struct Pair {
     int a, b;
 } Pair;
 void fn_8009EF80(void* self, float x, float y);
-unsigned long long fn_8010B610(const short *a)
+Pair fn_8010B610(const short *a)
 {
-    float d[2];
-    float x = (float)(a[6] + a[8]) * 0.5f;
-    float y = (float)(a[7] + a[9]) * 0.5f;
-    fn_8009EF80(d, x, y);
-    return *(unsigned long long *)d;
+    float x = 0.5f * (float)(a[6] + a[8]);
+    float y = 0.5f * (float)(a[7] + a[9]);
+    Pair p;
+    fn_8009EF80(&p, x, y);
+    return p;
 }
