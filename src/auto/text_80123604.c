@@ -19,6 +19,7 @@ extern void OSReport(const char *fmt, ...);
 float * fn_80123604(float *out, Arg *args)
 {
     float v;
+    int string;
     char buf0[64];
     char buf1[64];
     char buf2[64];
