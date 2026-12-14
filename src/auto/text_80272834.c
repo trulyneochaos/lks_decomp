@@ -4,6 +4,12 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
+typedef struct {
+    int count;
+    void* next;
+    void* prev;
+} LinkList;
+
 typedef struct InitParams {
     f32 f0;
     f32 f4;
