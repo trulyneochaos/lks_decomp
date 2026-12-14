@@ -13,6 +13,12 @@ typedef struct FileInfo8028 {
     int size;
 } FileInfo8028;
 
+extern unsigned int strlen(const char *);
+extern void strncpy(void *, const char *, unsigned int);
+extern void strncat(void *, const char *, unsigned int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern char lbl_8047CED8[];
+
 #pragma push
 extern char lbl_8047CED8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
