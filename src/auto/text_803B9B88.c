@@ -1868,13 +1868,62 @@ int fn_803B9B88(char *p)
     return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
 }
 
+int fn_803B9BB0(char *p);
+int fn_803B9E74(int *p)
+{
+    int e1;
+    int e2;
+
+    e1 = OSDisableInterrupts();
+    p[13] |= 1;
+    e2 = OSDisableInterrupts();
+    p[13] |= 1;
+    if (p[0] != 0) {
+        ((void (*)(int))__AXFXFree)(p[0]);
+        p[0] = 0;
+    }
+    if (p[1] != 0) {
+        ((void (*)(int))__AXFXFree)(p[1]);
+        p[1] = 0;
+    }
+    if (p[2] != 0) {
+        ((void (*)(int))__AXFXFree)(p[2]);
+        p[2] = 0;
+    }
+    OSRestoreInterrupts(e2);
+    if (fn_803B9BB0((char *)p) == 0) {
+        e2 = OSDisableInterrupts();
+        p[13] |= 1;
+        if (p[0] != 0) {
+            ((void (*)(int))__AXFXFree)(p[0]);
+            p[0] = 0;
+        }
+        if (p[1] != 0) {
+            ((void (*)(int))__AXFXFree)(p[1]);
+            p[1] = 0;
+        }
+        if (p[2] != 0) {
+            ((void (*)(int))__AXFXFree)(p[2]);
+            p[2] = 0;
+        }
+        OSRestoreInterrupts(e2);
+        OSRestoreInterrupts(e1);
+        return 0;
+    }
+    p[13] |= 2;
+    p[13] &= ~1;
+    OSRestoreInterrupts(e1);
+    return 1;
+}
+
 extern unsigned int fn_803BA41C(int *p);
 
 unsigned int fn_803B9FF4(int *p)
 {
-    int e1 = OSDisableInterrupts();
+    int e1;
     int e2;
 
+    e1 = OSDisableInterrupts();
     p[13] |= 1;
     if (fn_803BA41C(p) == 0) {
         e2 = OSDisableInterrupts();
