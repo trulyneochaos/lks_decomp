@@ -8,7 +8,7 @@ extern int fn_8023146C(void*);
 typedef int (*GetIdFn)();
 #pragma cplusplus on
 extern void fn_80343FE4(void* dst, void* src);
-
+#pragma cplusplus reset
 void fn_802618F0(void* arg0, void* arg1)
 {
     void* r30;
