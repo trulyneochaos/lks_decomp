@@ -3379,6 +3379,7 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg)
 {
     extern char lbl_805541D0[];
+    void *target = lbl_805541D0;
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
@@ -3388,7 +3389,7 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
         obj = entry[0];
         type = (*(void *(***)(void *))obj)[3](obj);
         while (type) {
-            if (type == lbl_805541D0) {
+            if (type == target) {
                 found = 1;
                 goto checked;
             }
@@ -3777,7 +3778,7 @@ void fn_804337F8(unsigned char *p)
 
 extern void OSGetAlarmUserData(void);
 extern void fn_8043387C(int, int);
-extern void fn_8043398C(void);
+extern void fn_8043398C(int, int);
 extern char *spInstance__Q210homebutton9RemoteSpk;
 extern void WPADControlSpeaker(void *, int, void (*)(void));
 void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void)
@@ -3797,7 +3798,7 @@ void fn_8043387C(int chan, int result)
     switch (result) {
     case 0:
         self[chan * 0x68 + 0x5c] = 1;
-        WPADControlSpeaker((void *)chan, 4, fn_8043398C);
+        WPADControlSpeaker((void *)chan, 4, (void (*)(void))fn_8043398C);
         break;
     case -1:
         break;
@@ -3814,11 +3815,11 @@ void fn_8043387C(int chan, int result)
     }
 }
 
-extern void fn_8043398C(void);
+extern void fn_8043398C(int, int);
 void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void)
 {
     void *context = ((void *(*)(void))OSGetAlarmUserData)();
-    WPADControlSpeaker(context, 4, fn_8043398C);
+    WPADControlSpeaker(context, 4, (void (*)(void))fn_8043398C);
 }
 
 void fn_80433A70(unsigned char *self, int index)
@@ -4169,6 +4170,33 @@ void fn_8043CAD4(unsigned char* p)
     } while (i < 4);
 }
 
+extern float lbl_80495D78[], lbl_80495D7C[];
+unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame)
+{
+    int lo, hi;
+    float diff;
+    int close;
+    if (count == 1 || frame <= keys[0].frame)
+        return keys[0].value;
+    if (frame >= keys[count - 1].frame)
+        return keys[count - 1].value;
+    lo = 0;
+    hi = count - 1;
+    while (lo != hi - 1 && lo != hi) {
+        int mid = (lo + hi) / 2;
+        int less = frame < keys[mid].frame;
+        if (less)
+            hi = mid;
+        if (!less)
+            lo = mid;
+    }
+    diff = frame - keys[hi].frame;
+    close = lbl_80495D78[0] < diff && diff < lbl_80495D7C[0];
+    if (close)
+        return keys[hi].value;
+    return keys[lo].value;
+}
+
 unsigned short fn_8043CDD8(const char *self)
 {
     const char *data = *(const char *const *)(self + 0xc);
@@ -4208,6 +4236,36 @@ int *fn_8043CE1C(int *self, int flag) {
         }
     }
     return self;
+}
+
+extern void fn_80443A7C(void *, void *);
+void fn_8043CFF0(unsigned char **self, void *manager, int arg)
+{
+    unsigned char *base = self[3];
+    unsigned int *offsets = (unsigned int *)(base + *(unsigned int *)(base + 0x10));
+    unsigned short i;
+
+    for (i = 0; i < *(unsigned short *)(self[3] + 0xe); i++) {
+        unsigned char *item = self[3] + offsets[i];
+        void *obj;
+        if (item[0x15] == 0) {
+            obj = (*(void *(***)(void *, void *, int))manager)[15](manager, item, arg);
+            if (obj) {
+                unsigned char *entry = self[6] + i * 16;
+                *(void **)(entry + 8) = self;
+                *(unsigned short *)(entry + 12) = i;
+                fn_80443A7C(obj, self[6] + i * 16);
+            }
+        } else {
+            obj = (*(void *(***)(void *, void *, int))manager)[16](manager, item, arg);
+            if (obj) {
+                unsigned char *entry = self[6] + i * 16;
+                *(void **)(entry + 8) = self;
+                *(unsigned short *)(entry + 12) = i;
+                fn_80442CF4(obj, self[6] + i * 16);
+            }
+        }
+    }
 }
 
 void fn_8043D0F0(char *self, char *arg) {
