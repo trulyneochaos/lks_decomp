@@ -9,7 +9,7 @@ typedef struct
 } DoorEntry; /* 0x20 */
 
 int memcpy();
-int OSReport();
+int OSReport(const char* fmt, const char* msg, ...);
 
 extern short lbl_8055AA38;
 extern char lbl_8045CD30[];
@@ -18,7 +18,7 @@ extern short lbl_8055AA39;
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma global_optimizer off
-signed char fn_8006061C(char* self, int idx)
+int fn_8006061C(char* self, int idx)
 {
     DoorEntry* entry;
     char tmp[0x20];
@@ -26,11 +26,11 @@ signed char fn_8006061C(char* self, int idx)
     short result;
 
     if (idx < 0 || idx >= 8)
-        return lbl_8055AA39;
+        return lbl_8055AA38;
 
     count = (signed char*)(self + idx + 0x100);
     if (*count <= 0)
-        return lbl_8055AA39;
+        return lbl_8055AA38;
 
     entry = (DoorEntry*)(self + idx * 0x20);
     result = entry->x;
