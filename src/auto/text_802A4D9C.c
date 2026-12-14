@@ -69,17 +69,16 @@ void *memcpy(void *, const void *, unsigned long);
 }
 
 #pragma optimize_for_size on
-extern "C" void fn_802A4D9C(char *obj, char *out, char *self)
+extern "C" void fn_802A4D9C(char *self, char *obj, char *out)
 {
-    char *data = *(char **)(obj + 0x18);
-    char *src = fn_8014CF58(data);
+    char *data = *(char **)(out + 0x10);
     int flag;
-    unsigned char k;
+    char *src = fn_8014CF58(data);
 
-    fn_8004ED0C(self, *(int *)(obj + 0x3bc), 1);
-    *(short *)(src + 0x12) = *(short *)(obj + 4);
-    ((void (*)(void *, int))*(void **)(*(char **)self + 0xcc))(self, *(short *)(obj + 6));
-    ((void (*)(void *, char *))*(void **)(*(char **)self + 0x14))(self, obj + 8);
+    fn_8004ED0C(out, *(int *)(obj + 0x18), 1);
+    *(short *)(src + 0x12) = *(short *)(obj + 6);
+    ((void (*)(void *, int))*(void **)(*(char **)out + 0xcc))(out, *(short *)(obj + 4));
+    ((void (*)(void *, char *))*(void **)(*(char **)out + 0x14))(out, obj + 8);
     {
         float a = *(float *)(obj + 0x14);
         if (3.14159f < a) {
@@ -88,7 +87,7 @@ extern "C" void fn_802A4D9C(char *obj, char *out, char *self)
         if (a < -3.14159f) {
             a = -3.14159f;
         }
-        fn_8004E590(self, a);
+        fn_8004E590(out, a);
     }
     memcpy(src + 0x1b4, obj + 0x190, 2);
     flag = *(unsigned char *)(src + 0xec);
@@ -96,11 +95,10 @@ extern "C" void fn_802A4D9C(char *obj, char *out, char *self)
     memcpy(src + 0x2c, obj + 0x2c, 2);
     memcpy(src + 0x24, obj + 0x192, 4);
     if ((short)flag != *(unsigned char *)(obj + 0xd8)) {
-        ((void (*)(void *))*(void **)(*(char **)self + 0x118))(self);
+        ((void (*)(void *))*(void **)(*(char **)out + 0x118))(out);
     }
-    k = fn_80228CD8(obj + 0x1c);
-    if (k != fn_80228CD8(src + 0x1a4)) {
-        ((void (*)(void *))*(void **)(*(char **)self + 0x118))(self);
+    if (fn_80228CD8(obj + 0x1c) != fn_80228CD8(src + 0x1a4)) {
+        ((void (*)(void *))*(void **)(*(char **)out + 0x118))(out);
     }
     memcpy(src + 0x1a4, obj + 0x1c, 0x10);
     *(int *)(src + 0x1bc) = *(int *)(obj + 0x198);
