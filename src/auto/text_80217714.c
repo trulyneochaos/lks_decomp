@@ -25,26 +25,31 @@ typedef struct
     Vec3 p;
     float w;
 } Vec4;
+#pragma optimize_for_size on
 void fn_80217714(char *p)
 {
-    Vec4 v;
-    Vec3 dir;
+    Vec3 v;
+    Vec3 a, b, dir;
     void *obj;
     void *scene;
-    void *out;
 
-    fn_80271F10(p + 0x1288, 0, 2, 4, 0, 1, 1);
+    fn_80271F10(p + 0x1288, 0, 2, 1, 0, 1, 1);
     *(short *)(p + 0x127c) = (short)fn_80190C30(p + 0x1288);
     fn_8021754C(p);
     obj = fn_80166CB8(*(void **)(p + 0x78), *(unsigned int *)(p + 0x68));
-    fn_80169180();
-    scene = fn_80190C38(0);
+    scene = fn_80190C38((void *)fn_80169180());
     fn_8004AF20(&v);
     if (fn_80190C30(p + 0x1288) == 0)
-        fn_80165BF0((float *)&v, obj, 0x7e);
+    {
+        fn_80165BF0(&a.x, obj, (int)(lbl_804750B4 + 0x7e));
+        fn_8004BDB4(&v, &a);
+    }
     else
-        fn_80165BF0((float *)&v, obj, 0x8a);
-    fn_8004BDB4(&out, &v);
-    v.p.y = v.p.y - lbl_8055C2C0;
-    fn_80212614(scene, &v.p.x, lbl_8055C288);
+    {
+        fn_80165BF0(&b.x, obj, (int)(lbl_804750B4 + 0x8a));
+        fn_8004BDB4(&v, &b);
+    }
+    v.y = v.y - lbl_8055C2C0;
+    dir = v;
+    fn_80212614(scene, &dir.x, lbl_8055C288);
 }
