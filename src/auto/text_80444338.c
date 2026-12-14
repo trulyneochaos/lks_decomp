@@ -54,9 +54,10 @@ void fn_80444390(unsigned int *out, const short *in)
 
 void fn_80444888(unsigned char *out, const char *p, unsigned int i)
 {
-    unsigned int j = i >> 1;
-    const unsigned char *s;
-    s = (const unsigned char *)(p + 0xd8) + j * 4;
+    unsigned char *s;
+    i = i >> 1;
+    i = i * 4;
+    s = (unsigned char *)(p + 0xd8) + i;
     out[0] = s[0];
     out[1] = s[1];
     out[2] = s[2];
@@ -147,24 +148,25 @@ extern "C" void fn_804453F4(VObj *o, int a, int b)
 #pragma cplusplus reset
 
 void *memcpy(void *, const void *, unsigned int);
-unsigned short fn_8044545C(char *self, void *src, unsigned int start, unsigned int count)
+unsigned short fn_8044545C(char *self, void *src, unsigned short start, unsigned short count)
 {
-    unsigned short used, avail;
-    unsigned char *buf = *(unsigned char **)(self + 0xd4);
-    if (buf == 0)
+    unsigned char *buf;
+    unsigned int used, avail;
+    if (*(int *)(self + 0xd4) == 0)
         return 0;
     used = *(unsigned short *)(self + 0xf8);
-    avail = (unsigned short)((used >> 1) - (used != 0));
+    avail = (unsigned short)((used >> 1) - (used & 1));
     if (start >= avail)
         return 0;
     avail = (unsigned short)(avail - start);
     if (count > avail)
-        count = avail;
-    memcpy(buf + start * 2, src, count * 2);
+        count = (unsigned short)avail;
+    buf = *(unsigned char **)(self + 0xd4);
+    memcpy(buf + (unsigned short)(start * 2), src, (unsigned short)(count * 2));
     used = (unsigned short)(start + count);
     *(unsigned short *)(self + 0xfa) = used;
-    *(unsigned short *)(buf + used * 2) = 0;
-    return (unsigned short)count;
+    *(unsigned short *)(buf + (unsigned short)(used * 2)) = 0;
+    return count;
 }
 
 #pragma cplusplus reset
@@ -177,6 +179,9 @@ void *fn_80445524(void *self, int deleting)
     return self;
 }
 
+typedef struct UnkSub5020 { char pad[0x24]; float unk_24; float unk_28; float unk_2c; float unk_30; } UnkSub5020;
+typedef struct UnkSelf { int unk_0; int unk_4; int unk_8; int unk_c; } UnkSelf;
+typedef struct UnkV4 { int a, b, c, d; } UnkV4;
 extern char lbl_80554218[];
 void *fn_80445A04(void)
 {
