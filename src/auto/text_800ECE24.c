@@ -4,6 +4,14 @@
 typedef struct { float x, y, z, w; } Vec4 __attribute__((aligned(8)));
 typedef union { Vec4 v; float f[4]; } Vec4F;
 
+static inline void VECSubtract(const Vec4 *a, const Vec4 *b, Vec4 *out)
+{
+    out->x = b->x - a->x;
+    out->y = b->y - a->y;
+    out->z = b->z - a->z;
+    out->w = 0.0f;
+}
+
 extern float Atan2FIdx__Q24nw4r4mathFff(float, float);
 extern int __fpclassifyf(float);
 extern const float lbl_80559F9C;
