@@ -16,6 +16,7 @@ void fn_8020CF34(void);
 int fn_8020875C(void *, int, int, char *);
 void fn_8020D20C(void *, int, char *);
 #pragma use_lmw_stmw on
+void *memset(void *, int, unsigned int);
 void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
 {
     char header[0x20];
