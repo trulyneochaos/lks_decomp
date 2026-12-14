@@ -13,3 +13,9 @@ float fn_80072148(const char *self)
     return lbl_8045EFF0[*(const int *)(self + 0x58)];
 }
 
+extern const float lbl_8045F000[];
+unsigned int fn_80072160(const char *self, float value)
+{
+    return value * lbl_8045F000[*(const int *)(self + 0x58)];
+}
+
