@@ -1157,22 +1157,23 @@ unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
     unsigned int c;
     unsigned int d;
     c = *src;
-    if (c != 0) {
-        src++;
-        if (c < 0xd800 || c > 0xdfff) {
-            *dst = c;
-        } else if (c > 0xdbff) {
-            src = 0;
-        } else {
-            d = *src;
-            src++;
-            if (d < 0xdc00 || d > 0xdfff) src = 0;
-            else *dst = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
-        }
-    } else {
-        src = 0;
+    if (c == 0) {
+        return 0;
     }
-    return src;
+    src++;
+    if (c < 0xd800 || c > 0xdfff) {
+        *dst = c;
+        return src;
+    }
+    if (c <= 0xdbff) {
+        d = *src;
+        src++;
+        if (d >= 0xdc00 && d <= 0xdfff) {
+            *dst = ((c & 0x3ff) << 10 | (d & 0x3ff)) + 0x10000;
+            return src;
+        }
+    }
+    return 0;
 }
 
 unsigned char OSUTF32toANSI(unsigned int c)
@@ -1210,6 +1211,12 @@ extern unsigned long IpcBufferLo_805570C8;
 unsigned long fn_803A395C(void)
 {
     return IpcBufferLo_805570C8;
+}
+
+void __OSInitIPCBuffer(void)
+{
+    IpcBufferLo_805570C8 = *(unsigned long *)0x80003130;
+    IpcBufferHi_80557DE0 = *(unsigned long *)0x80003134;
 }
 
 typedef void (*ResetCb)(void);
