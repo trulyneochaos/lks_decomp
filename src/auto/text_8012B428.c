@@ -14,7 +14,7 @@ extern char lbl_80466A98[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80090AD4(const char *);
 extern void fn_80318598(void *, void *, void *);
-extern void fn_8031841C(void *, void *);
+extern void fn_8031841C(void *, int);
 extern void fn_8012B428(void *self, int *dst, int arg);
 
 static inline int *chk(int **p)
