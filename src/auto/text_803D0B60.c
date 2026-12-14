@@ -30,14 +30,18 @@ int __write_console(__file_handle handle, unsigned char * buffer, size_t * count
 	__TRK_write_console(handle, buffer, count, ref_con);
 	return 0;
 }
-typedef int __file_handle;
-typedef unsigned long size_t;
-typedef void (*__ref_con)(void);
-typedef int UARTError;
 
-extern UARTError InitializeUART(int baud);
-extern UARTError WriteUARTN(unsigned char * buffer, unsigned long nbytes);
-extern int __TRK_write_console(__file_handle handle, unsigned char * buffer, size_t * count, void * idle_proc);
-extern unsigned long OSGetConsoleType(void);
+inline UARTError __init_uart_console(void)
+{
+	UARTError err = 0;
 
-extern UARTError lbl_80558260; /* initialized */
+	if (lbl_80558260 == 0)
+	{
+		err = InitializeUART(0xE100);
+
+		if (err == 0)
+			lbl_80558260 = 1;
+	}
+
+	return(err);
+}
