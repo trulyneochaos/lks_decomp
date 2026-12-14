@@ -41,8 +41,7 @@ int fn_8023D554(int a, char *b)
     fn_8023CC10(o);
     f2 = fn_80052B98(b + 0x10);
     o->unk_28 = f2;
-    v = fn_80073314(p, lbl_80557A6C);
-    o->unk_0c = v;
+    o->unk_0c = (int)fn_80073314(p, (int)lbl_80557A6C);
     o->unk_10 = lbl_8055CA3C + f;
     o->unk_14 = 5;
     o->unk_20 = 0;
