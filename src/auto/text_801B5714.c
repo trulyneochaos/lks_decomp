@@ -1,6 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Object Object;
+typedef struct Vtbl Vtbl;
+struct Vtbl {
+    void *slots[0x54 / 4];
+};
+struct Object {
+    Vtbl *vtbl;
+};
+
 extern char lbl_80557568[];
 extern char lbl_804D8578[];
 extern char lbl_80471520[];
