@@ -25,22 +25,21 @@ extern "C" char *fn_80059AB4(void);
 extern "C" int fn_800DBFA8(void *, void *);
 extern "C" void fn_80090110(void *, int (*)(void *, void *), void *);
 extern "C" void fn_800DC138(void *);
-void fn_800DC030(void)
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+int fn_800DC030(void)
 {
-    unsigned int i;
-    char *list;
-    unsigned int offset = 0;
-    unsigned int result[65];
-    char *base;
+    Result800DC030 result;
+    List800DC030 *list;
+    int i;
 
-    *(unsigned short *)result = 0;
-    list = fn_80059AB4() + 0x164c;
-    fn_80090110(list, fn_800DBFA8, result);
-    base = (char *)result;
-    for (i = 0; i < *(unsigned short *)result; i++, offset += 4) {
-        char *entry = base + offset;
-        fn_800DC138(*(void **)(entry + 4));
-        (*(void (***)(void *, void *))(list + 8))[5](list, *(void **)(entry + 4));
+    result.count = 0;
+    list = (List800DC030 *)(fn_80059AB4() + 0x164c);
+    fn_80090110(list, fn_800DBFA8, &result);
+    for (i = 0; i < result.count; i++) {
+        fn_800DC138(result.items[i]);
+        list->slot14(result.items[i]);
     }
 }
 #pragma optimize_for_size reset
