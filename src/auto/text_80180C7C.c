@@ -8,9 +8,9 @@ extern char lbl_8046D713[];
 
 typedef struct Vtbl {
     void *pad[3];
-    void *(*alloc)(void *self, int size);
+    void *(*copyout)(void *self, char *src, int n);
     void *pad2[1];
-    void (*init)(void *self, int flag);
+    void (*alloc)(void *self, int size);
 } Vtbl;
 
 typedef struct Slot {
