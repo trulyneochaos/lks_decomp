@@ -15,7 +15,7 @@ extern int lbl_80476D40[];
 #pragma use_lmw_stmw on
 int fn_80233CD0(void *self, volatile int id)
 {
-    unsigned char *entry = fn_8020DBD4(fn_8020CF34(self), id);
+    unsigned char *entry = fn_8020DBD4(fn_8020CF34(), id);
     if (!entry) {
         OSReport(lbl_80476DBC + 0x1de, lbl_80476DBC + 0x125, 0x3fd, lbl_804A7763);
         return 0;
