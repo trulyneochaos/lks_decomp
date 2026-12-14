@@ -84,8 +84,6 @@ public:
     virtual void i4c();
     virtual void i50();
     virtual void i54();
-    virtual void i58();
-    virtual void i5c();
     virtual int i60(int);
 };
 
