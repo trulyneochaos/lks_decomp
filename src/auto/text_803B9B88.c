@@ -168,8 +168,8 @@ typedef struct {
     int f18;
     int f1c;
     int f20;
-    char pad24[0x1a];
-    unsigned short f3e;
+    char pad24[0x18];
+    unsigned short f3c;
     unsigned short f40;
     unsigned short f42;
     unsigned short f44;
@@ -1888,6 +1888,7 @@ void fn_803BA0F8(int *p)
 }
 
 extern float lbl_8055F00C, lbl_8055F010, lbl_8055F014, lbl_8055F018;
+extern void* memsetset(void*, int, unsigned int);
 unsigned int fn_803BA41C(int *p)
 {
     float t;
@@ -1937,9 +1938,9 @@ unsigned int fn_803BA41C(int *p)
         c = 0;
         p[9] = 0;
     }
-    p[7] = a;
-    p[8] = b;
-    p[6] = c;
+    p[6] = a;
+    p[7] = b;
+    p[8] = c;
     return 1;
 }
 
