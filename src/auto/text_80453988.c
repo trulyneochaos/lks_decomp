@@ -392,10 +392,9 @@ void *fn_80453D00(void *self, int deleting)
 extern float fn_8045A0DC(void *obj);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
-#pragma cplusplus on
 #pragma fp_contract off
 #pragma optimize_for_size on
-extern "C" int fn_80453E70(void *unused, float *out, int cmd, float *args)
+int fn_80453E70(void *unused, float *out, int cmd, float *args)
 {
     unsigned char *a;
     unsigned char *b;
