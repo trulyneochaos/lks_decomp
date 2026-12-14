@@ -240,7 +240,7 @@ public:
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual int getId();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
@@ -3379,16 +3379,18 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
         void *obj;
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
         void *type;
-        int found = 0;
+        int found;
         obj = entry[0];
         type = (*(void *(***)(void *))obj)[3](obj);
         while (type) {
             if (type == lbl_805541D0) {
                 found = 1;
-                break;
+                goto checked;
             }
             type = *(void **)type;
         }
+        found = 0;
+checked:
         obj = found ? obj : 0;
         if (obj != 0) {
             obj = entry[1];
@@ -4012,7 +4014,7 @@ extern void OSSetAlarmUserData(void *, int);
 extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
 extern void WPADStartFastSimpleSync(void);
 extern void WPADStopSimpleSync(void);
-#pragma force_frame off
+#pragma frame_pointer off
 void fn_804382E0(void *alarm, void *context)
 {
     unsigned char *state = (unsigned char *)lbl_805541B0[0];
