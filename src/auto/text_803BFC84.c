@@ -2205,6 +2205,7 @@ static void __GXSendFlushPrim_(unsigned int numD)
 }
 
 #pragma optimization_level 4
+#pragma opt_unroll_loops on
 #pragma optimize_for_size off
 void __GXSendFlushPrim(void)
 {
