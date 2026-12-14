@@ -2168,7 +2168,7 @@ int BTM_VendorSpecificCommand(unsigned short opcode, unsigned char param_len, un
         return 2;
     }
 
-    r = GKI_getbuf(param_len + 0xb);
+    r = GKI_getbuf((unsigned short)(param_len + 0xb));
     if (r != 0) {
         *(void **)(btm_cb + 0x61c) = (void *)p_cb;
         if (p_cb != 0)
