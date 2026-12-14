@@ -1,18 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static int div_by(int value, int d)
-{
-    return value / d;
-}
+typedef struct {
+    unsigned int d : 12;
+} Div;
 
 int fn_8018C080(int value, int *out1, int *out2)
 {
-    int high = div_by(value, 1000);
-    int rem = value - high * 1000;
-    int mid = div_by(rem, 100);
+    Div a;
+    Div b;
 
-    *out1 = mid;
-    *out2 = rem - mid * 100;
-    return mid;
+    a.d = 1000;
+    b.d = 100;
+    *out1 = (value - (value / a.d) * 1000) / b.d;
+    *out2 = (value - (value / a.d) * 1000) - (*out1) * 100;
+    return *out1;
 }
