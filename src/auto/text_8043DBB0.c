@@ -272,6 +272,58 @@ void fn_8043DCC8(unsigned char *self, unsigned char b) {
     }
 }
 
+extern signed char lbl_805541D8[];
+extern float lbl_805541E0[];
+extern float lbl_80495D98[], lbl_80495D9C[];
+#define lbl_805541D8 (*lbl_805541D8)
+#define lbl_80495D98 (*lbl_80495D98)
+#define lbl_80495D9C (*lbl_80495D9C)
+#pragma optimize_for_size on
+void fn_8043DD50(Vec *self, int count)
+{
+    int i;
+    float v0,v1,v2,v3,v4,v5,v6,v7;
+    if (!self->data )
+        return;
+    if ((unsigned int)count > *(unsigned char *)self)
+        return;
+    if (!lbl_805541D8) {
+        lbl_805541E0[0] = lbl_80495D98;
+        lbl_805541E0[1] = lbl_80495D98;
+        lbl_805541E0[2] = lbl_80495D9C;
+        lbl_805541E0[3] = lbl_80495D98;
+        lbl_805541E0[4] = lbl_80495D98;
+        lbl_805541E0[5] = lbl_80495D9C;
+        lbl_805541E0[6] = lbl_80495D9C;
+        lbl_805541E0[7] = lbl_80495D9C;
+        lbl_805541D8 = 1;
+    }
+    v0 = lbl_805541E0[0];
+    v1 = lbl_805541E0[1];
+    v2 = lbl_805541E0[2];
+    v3 = lbl_805541E0[3];
+    v4 = lbl_805541E0[4];
+    v5 = lbl_805541E0[5];
+    v6 = lbl_805541E0[6];
+    v7 = lbl_805541E0[7];
+    for (i = self->count; i < count; i++) {
+        float *p;
+        p = (float *)(self->data + i * 32);
+        p[0] = v0;
+        p[1] = v1;
+        p = (float *)(self->data + i * 32);
+        p[2] = v2;
+        p[3] = v3;
+        p = (float *)(self->data + i * 32);
+        p[4] = v4;
+        p[5] = v5;
+        p = (float *)(self->data + i * 32);
+        p[6] = v6;
+        p[7] = v7;
+    }
+    self->count = count;
+}
+#pragma optimize_for_size reset
 void fn_8043DE48(Vec *self, float *src, int count)
 {
     unsigned int off;
@@ -331,6 +383,38 @@ void fn_8043DF98(int normals, int texCoords)
     }
 }
 
+void fn_8043E07C(void *, void *, void *, void *, u32 *);
+#pragma push
+#pragma auto_inline off
+#pragma optimization_level 4
+#pragma optimize_for_size on
+void fn_8043E5DC(void *a, void *b, void *c, void *d, u8 *colors, u8 alpha)
+{
+    u32 out[4];
+    out[0] = -1;
+    out[1] = -1;
+    out[2] = -1;
+    out[3] = -1;
+    if (colors) {
+        int i;
+        u8 *src = colors;
+        u8 *dst = (u8 *)out;
+        for (i = 0; i < 4; i++, src += 4, dst += 4) {
+            u8 result[4], input[4];
+            input[0] = src[0];
+            input[1] = src[1];
+            input[2] = src[2];
+            input[3] = src[3];
+            fn_8043DF44(result, input, alpha);
+            dst[0] = result[0];
+            dst[1] = result[1];
+            dst[2] = result[2];
+            dst[3] = result[3];
+        }
+    }
+    fn_8043E07C(a, b, c, d, (u32 *)((u32)out & ((int)(-(u32)colors | (u32)colors) >> 31)));
+}
+#pragma pop
 float lbl_80495DA8;
 float lbl_80495DAC;
 char *fn_8043E9C4(char *self)
@@ -386,6 +470,31 @@ void *fn_8043EB8C(void *self, int deleting)
         __dl__FPv(self);
     }
 out:
+    return self;
+}
+
+void *fn_8043EC34(void *self, int deleting)
+{
+    if (self) {
+        char *node = *((char **)self + 1);
+        char *end = (char *)self + 4;
+        while (node != end) {
+            register char *cur = node;
+            void *it;
+            node = *(char **)node;
+            it = cur;
+            fn_80449EF8(self, &it);
+            if (!(unsigned char)cur[0x24]) {
+                cur -= 4;
+                (*(void (***)(void *, int))cur)[2](cur, -1);
+                fn_803DF160(lbl_80554200[0], cur);
+            }
+        }
+        if (self)
+            fn_80449E74(self, 0);
+        if (deleting > 0)
+            __dl__FPv(self);
+    }
     return self;
 }
 
@@ -446,8 +555,6 @@ extern "C" void fn_8043F56C(void *p)
     if (o != 0)
         o->f48();
 }
-
-#pragma cplusplus on
 extern "C" void fn_8043F590(DispatchObject *object)
 {
     object->slot14(0);
@@ -706,15 +813,13 @@ void fn_80443138(float *dst, char *self, char *other)
     z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
     x = *(float *)&r;
     y = *((float *)&r + 1);
-    *(float *)&r = x + *(float *)(self + 0x4c);
-    *((float *)&r + 1) = y + *(float *)(self + 0x50);
     dst[0] = x;
     dst[1] = y;
-    dst[2] = *(float *)&r;
-    dst[3] = *((float *)&r + 1);
-    if (!(z >= zero)) {
+    dst[2] = x + *(float *)(self + 0x4c);
+    dst[3] = y + *(float *)(self + 0x50);
+    if (z < zero) {
         dst[1] = -y;
-        dst[3] = -*((float *)&r + 1);
+        dst[3] = -dst[3];
     }
 }
 
@@ -903,9 +1008,12 @@ extern "C" long long fn_80443CE8(void *self)
 {
     float a;
     float b;
-    int m = ((unsigned char *)self)[0xcc] % 3;
+    int m;
+    int q;
+
     a = lbl_80495DE8;
     b = lbl_80495DE8;
+    m = ((unsigned char *)self)[0xcc] % 3;
     switch (m) {
     case 0:
         a = lbl_80495DE8;
@@ -917,7 +1025,8 @@ extern "C" long long fn_80443CE8(void *self)
         a = -*(float *)((char *)self + 0x4c);
         break;
     }
-    switch (m) {
+    q = m;
+    switch (q) {
     case 0:
         b = lbl_80495DE8;
         break;
