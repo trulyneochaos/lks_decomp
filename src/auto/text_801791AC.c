@@ -14,3 +14,57 @@ extern void* lbl_805575DC;
 extern void* fn_80156A98(void);
 extern void* fn_80156E14(void*, short);
 extern void fn_801565AC(void*, int, int);
+
+int fn_801791AC(int *p, int count)
+{
+    int r, value;
+    void *obj;
+    if (count != 3) {
+        return 0;
+    }
+    if (p[0] == 0) {
+        r = p[1];
+    } else {
+        Tbl801791AC names = lbl_8046D4C0;
+        char buf[64];
+        sprintf(buf, lbl_8049D6D8, names.name[p[0]], names.name[0]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        r = 0;
+    }
+    obj = fn_80156E14(fn_80156A98(), (short)r);
+    if (!obj) {
+        return 0;
+    }
+    if (p[2] == 2) {
+        r = p[3];
+    } else {
+        Tbl801791AC names = lbl_8046D4C0;
+        char buf[64];
+        sprintf(buf, lbl_8049D6D8, names.name[p[2]], names.name[2]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        r = 0;
+    }
+    if (p[4] == 0) {
+        value = p[5];
+    } else {
+        Tbl801791AC names = lbl_8046D4C0;
+        char buf[64];
+        sprintf(buf, lbl_8049D6D8, names.name[p[4]], names.name[0]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        value = 0;
+    }
+    fn_801565AC(obj, r, value);
+    return 1;
+}
