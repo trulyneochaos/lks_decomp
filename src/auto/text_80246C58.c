@@ -15,3 +15,47 @@ typedef struct {
 } Work6C58;
 
 void fn_8027A01C(void *, int, int);
+
+void fn_80246C58(Work6C58 *self)
+{
+    int i, other;
+    void *obj;
+
+    i = self->active[0];
+    other = 1 - i;
+    obj = self->slots[0][i].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+    obj = self->slots[0][other].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+
+    i = self->active[1];
+    other = 1 - i;
+    obj = self->slots[1][i].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+    obj = self->slots[1][other].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+
+    i = self->active[2];
+    other = 1 - i;
+    obj = self->slots[2][i].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+    obj = self->slots[2][other].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+
+    i = self->active[3];
+    other = 1 - i;
+    obj = self->slots[3][i].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+    obj = self->slots[3][other].obj;
+    if (obj)
+        fn_8027A01C(obj, 1, 0);
+
+    self->flag = 1;
+}
