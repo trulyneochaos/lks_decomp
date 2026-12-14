@@ -11,7 +11,7 @@ typedef struct Vec {
 } Vec;
 
 void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *self, void *base);
-extern int fn_800A3E8C(void *arg0, Vec *vec, int arg2, int *arg3, unsigned int arg4, unsigned int arg5);
+extern float fn_800A3E8C(void *arg0, Vec *vec, int arg2, int *arg3, unsigned int arg4, unsigned int arg5);
 int fn_80453138(float *a, float *b);
 void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
 
