@@ -2000,6 +2000,16 @@ void BTA_HhRemoveDev(unsigned short a)
     }
 }
 
+void BTA_HhGetAclQueueInfo(void)
+{
+    unsigned short* p = (unsigned short*)GKI_getbuf(8);
+    if (p != 0) {
+        memset(p, 0, 8);
+        p[0] = 0x170e;
+        bta_sys_sendmsg(p);
+    }
+}
+
 extern void* GKI_getbuf(int);
 extern void* bta_sys_sendmsg(void*);
 extern unsigned char lbl_804C9738[];
