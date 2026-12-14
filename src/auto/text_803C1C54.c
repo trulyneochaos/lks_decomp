@@ -2098,7 +2098,7 @@ void __GetImageTileCount(unsigned int fmt, int w, int h, int *ow, int *oh, int *
     *extra = ((unsigned int)(-t | t) >> 31) + 1;
 }
 
-static void TexTileShifts(unsigned int fmt, unsigned int *rowTileS, unsigned int *colTileS)
+void TexTileShifts(int fmt, unsigned int *rowTileS, unsigned int *colTileS)
 {
     switch (fmt) {
     case 0: case 8: case 14:
@@ -2123,6 +2123,7 @@ extern unsigned int lbl_804C8120;
 void GXInitTexObjLOD(void* obj, int minfilt, int magfilt, float minlod, float maxlod, float lod_bias, int biasclamp, int edgelod, int maxaniso)
 {
     unsigned int lod, bias;
+    int lodbias;
 
     if (minlod < -4.0f)
         minlod = -4.0f;
@@ -2136,13 +2137,13 @@ void GXInitTexObjLOD(void* obj, int minfilt, int magfilt, float minlod, float ma
     if (lod_bias > 1.0f)
         lod_bias = 1.0f;
 
-    bias = (unsigned int)(16.0f * lod_bias);
+    lodbias = (int)(16.0f * lod_bias);
+    bias = lodbias;
 
-    lbl_804C8120 = 0;
     *(unsigned int*)obj |= (lod & 0xFF) << 9;
     GX2HWFiltConv[magfilt] = GX2HWFiltConv[magfilt];
-    *(unsigned int*)obj &= 0xFFFF00FF;
-    *(unsigned int*)obj |= (bias & 0xFF) << 8;
+    bias = (*(unsigned int*)obj & 0xFFFF00FF) | ((bias & 0xFF) << 8);
+    *(unsigned int*)obj |= (bias << 8) & 0x80000;
 }
 
 void GXInitTexObjWrapMode(Bf2190 *p, unsigned int a, unsigned int b)
