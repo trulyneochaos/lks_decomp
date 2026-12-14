@@ -11,8 +11,6 @@ public:
 
 class CUnk8013C40C_Sub2 {
 public:
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();
@@ -44,3 +42,18 @@ struct CUnk8013C40C {
 extern "C" int fn_8013375C(CUnk8013C40C* self, int* arg);
 extern "C" CUnk8013C40C_Sub2* fn_80139EE0(CUnk8013C40C* self, short v);
 extern "C" float fn_8007235C(int);
+
+extern "C" int fn_8013C40C(CUnk8013C40C* self, int arg, unsigned int mode)
+{
+    if (mode != 1) {
+        return -1;
+    }
+    float value = fn_8007235C(fn_8013375C(self, &arg));
+    short s = self->unk10->v10();
+    CUnk8013C40C_Sub2* p = fn_80139EE0(self, s);
+    float v[3];
+    p->v3C(v);
+    v[1] = value;
+    p->v38(v);
+    return 0;
+}
