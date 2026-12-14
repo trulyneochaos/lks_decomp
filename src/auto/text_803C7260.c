@@ -27,6 +27,11 @@ static inline unsigned char GetAction(char *action)
     return !action ? 0 : *action & 0x7f;
 }
 
+static int TestAnon(char *type, char *entry, int *offset)
+{
+    return (signed char)fn_803C5038(type, *(void **)(entry + 12), offset);
+}
+
 void fn_803C6180(void *a, void *b);
 void fn_803C5020(void);
 int fn_803C6A58(void *a, void *b, void *c);
@@ -63,7 +68,7 @@ void fn_803C7260(char *self)
                 break;
             case 0: case 2: case 3: case 4: case 5: case 6: case 7:
             case 8: case 9: case 10: case 11: case 12: case 15: case 16:
-                op = (unsigned char)fn_803C6330(&r);
+                op = fn_803C6330(&r);
                 continue;
             case 13: break;
             }
@@ -93,8 +98,8 @@ void fn_803C7260(char *self)
                 goto next;
             goto found;
         case 14: {
-            char *list = (char *)r.f8;
             char *type = *(char **)(self + 0x294);
+            char *list = (char *)r.f8;
             int i;
             char *entry = list;
             int matched;
@@ -125,7 +130,7 @@ checked:
             goto found;
         }
 next:
-        op = (unsigned char)fn_803C6330(&r);
+        op = fn_803C6330(&r);
     }
 found:
     if ((unsigned char)op == 16) {
