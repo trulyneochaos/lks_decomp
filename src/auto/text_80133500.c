@@ -16,4 +16,27 @@ void fn_80133500(char* p) {
     *(int*)(p + 0xe8) = 0;
 }
 
+void fn_8013353C(char* p, int i, float f) {
+    if (i < 0)
+        return;
+    if (i < lbl_8055A808) {
+        *(float*)(p + i * 8 + 0x18) = f;
+        *(int*)(p + i * 8 + 0x14) = 3;
+    }
+}
+
+int fn_8013356C(int x) {
+    if (x == 0)
+        return 2;
+    if (x == 2)
+        return 3;
+    if (x == -1)
+        return -1;
+    if (x >= 0 && x < 0xc4)
+        return 0;
+    if (x >= 0xc4)
+        return 1;
+    return -1;
+}
+
 void fn_801335C8(void) {}
