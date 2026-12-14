@@ -39,7 +39,7 @@ void fn_802F0C10(int param_1)
 
     iVar1 = fn_80166CB8(*(int *)(param_1 + 0x78), 0x54);
     if (iVar1 != 0) {
-        fn_8004CCE0(&v, 0.0f, 0.0f, -30.0f * (float)(fn_80190C30(param_1 + 0x18) ^ 0x80000000));
+        fn_8004CCE0(&v, lbl_8055E2A8, lbl_8055E2A8, lbl_8055E2AC * (float)(fn_80190C30(param_1 + 0x18) ^ 0x80000000));
         fn_80164FFC(iVar1, &v, lbl_80487B15);
         fn_80166BFC(*(int *)(param_1 + 0x78), 0x54, 5);
         iVar2 = fn_8019BAA0();
