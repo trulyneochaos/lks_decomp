@@ -13,9 +13,9 @@ public:
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(float); virtual void v39();
+    virtual void v36(); virtual void v36b(); virtual void v36c(); virtual void v37(); virtual void v38(float); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(float);
+    virtual void v44(); virtual void v45();
 };
 
 extern void *lbl_80557568;
@@ -34,23 +34,23 @@ extern "C" void fn_800D026C(float f)
     unsigned int i;
     void *o;
     void *m;
-    char *e;
+    VBase *e;
     void *mgr = lbl_80557568;
 
     o = fn_80056614(mgr, 1);
-    ((VBase *)o)->v46(f);
+    ((VBase *)o)->v38(f);
     fn_800AEE70();
     fn_800B48F0();
     for (i = 0; i < 0x1e; i++) {
         char *base = (char *)fn_800AEE70();
-        e = (char *)fn_800B4634(base, i);
+        e = (VBase *)fn_800B4634(base, i);
         if (e != 0) {
             if (fn_80059C48() != 0) {
-                if (fn_8004DB88(e + 0x210, 0x10000) == 0) {
-                    m = fn_8005631C(mgr, *(int *)(e + 0x288));
+                if (fn_8004DB88((char *)e + 0x210, 0x10000) == 0) {
+                    m = fn_8005631C(mgr, *(int *)((char *)e + 0x288));
                     if (m != 0) {
                         if (fn_80050F40(m) != 0) {
-                            ((VBase *)m)->v46(f);
+                            ((VBase *)m)->v38(f);
                         }
                     }
                 }
