@@ -9,8 +9,10 @@ extern char lbl_8049B9D8[];
 extern char lbl_8049B9B0[];
 extern char lbl_804ADDB7[];
 extern char lbl_804ADD9D[];
-extern char lbl_80556A40[];
-extern char lbl_80556CA8[];
+extern char lbl_80556A40_s[];
+#define lbl_80556A40 (*(char **)&lbl_80556A40_s)
+extern char lbl_80556CA8_s[];
+#define lbl_80556CA8 (*(char **)&lbl_80556CA8_s)
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int fn_80330024(int **, int **);
 
