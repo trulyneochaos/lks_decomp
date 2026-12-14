@@ -11,7 +11,7 @@ extern void *fn_80122A28(void *, int);
 extern void (*lbl_805575D8)(const char *);
 extern char *lbl_805575DC;
 extern const char *lbl_80555040;
-extern const char *lbl_80473A48[4];
+extern const char *const lbl_80473A48[4];
 extern const float lbl_8055C00C;
 int fn_80204744(Obj *arg)
 {
