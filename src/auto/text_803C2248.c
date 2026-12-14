@@ -2113,15 +2113,17 @@ void GXGetTexObjLODAll(int *self, int *a, int *b, float *c, float *d, float *e,
     unsigned int lo = (unsigned int)self[1];
     unsigned int hi = (unsigned int)self[0];
     unsigned int zero = 0;
+    float tmp;
 
     *a = *(unsigned char *)(HW2GXFiltConv + ((hi >> 5) & 7));
     *b = (hi >> 4) & 1;
-    *c = (float)(lo & 0xff) * lbl_8055F0B8;
-    *d = (float)((lo >> 8) & 0xff) * lbl_8055F0B8;
-    *e = (float)(short)(signed char)((hi >> 9) & 0xff) * lbl_8055F0BC;
-    *f = (hi >> 21) & 1;
-    *g = (unsigned int)__cntlzw((hi >> 8) & 1) >> 5;
-    *h = (hi >> 19) & 3;
+    *c = (float)((lo >> 8) & 0xff) * lbl_8055F0B8;
+    tmp = (float)(signed char)(short)((hi >> 17) & 0xff);
+    *d = (float)(lo & 0xff) * lbl_8055F0B8;
+    *e = tmp * lbl_8055F0BC;
+    *f = (hi >> 10) & 1;
+    *g = (unsigned int)__cntlzw((hi >> 23) & 1) >> 5;
+    *h = (hi >> 11) & 3;
     (void)zero;
 }
 
@@ -2149,17 +2151,19 @@ void GXLoadTlut(unsigned int* a, int b)
 {
     unsigned int* r = ((unsigned int* (*)(int))*(unsigned int*)((char*)__GXData + 0x51c))(b);
     unsigned int v;
+    unsigned int a2;
     __GXFlushTextureState();
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = a[1];
     *(volatile unsigned char*)0xcc008000 = 0x61;
     *(volatile unsigned int*)0xcc008000 = r[0];
     __GXFlushTextureState();
+    a2 = a[2];
     v = a[0];
     ((TB10*)&v)->lo = ((TB10*)r)->lo;
     r[1] = v;
     r[2] = a[1];
-    r[3] = a[2];
+    r[3] = a2;
     a[0] = v;
 }
 
@@ -2257,6 +2261,61 @@ void __SetSURegs(int a, int b)
     *(unsigned short*)(g + 2) = 0;
 }
 
+void __GXSetSUTexRegs(void)
+{
+    char* g = (char*)__GXData;
+    unsigned int nIndStages, i, map, tmap, coord;
+    unsigned int* ptref;
+
+    if (*(unsigned int*)(g + 0x5e4) == 0xff) {
+        return;
+    }
+
+    i = 0;
+    nIndStages = ((*(unsigned int*)(g + 0x254) & 0x3c00) >> 10) + 1;
+    switch (((*(unsigned int*)(g + 0x254) & 0x70000) >> 16)) {
+    }
+    for (; i < ((*(unsigned int*)(g + 0x254) & 0x70000) >> 16); i++) {
+        switch (i) {
+        case 0:
+            tmap = *(unsigned int*)(g + 0x170) & 0x7;
+            coord = (*(unsigned int*)(g + 0x170) & 0x38) >> 3;
+            break;
+        case 1:
+            tmap = (*(unsigned int*)(g + 0x170) & 0x1c0) >> 6;
+            coord = (*(unsigned int*)(g + 0x170) & 0xe00) >> 9;
+            break;
+        case 2:
+            tmap = (*(unsigned int*)(g + 0x170) & 0x7000) >> 12;
+            coord = (*(unsigned int*)(g + 0x170) & 0x38000) >> 15;
+            break;
+        case 3:
+            tmap = (*(unsigned int*)(g + 0x170) & 0x1c0000) >> 18;
+            coord = (*(unsigned int*)(g + 0x170) & 0xe00000) >> 21;
+            break;
+        }
+
+        if (!(*(unsigned int*)(g + 0x5e4) & (1 << coord))) {
+            __SetSURegs(tmap, coord);
+        }
+    }
+
+    for (i = 0; i < nIndStages; i++) {
+        ptref = (unsigned int*)(g + 0x150 + ((i >> 1) << 2));
+        map = *(unsigned int*)(g + 0x5a4 + (i << 2));
+        tmap = map & ~0x100;
+        if (i & 1) {
+            coord = (*ptref & 0x38000) >> 15;
+        } else {
+            coord = (*ptref & 0x38) >> 3;
+        }
+        if (tmap != 0xff && !(*(unsigned int*)(g + 0x5e4) & (1 << coord)) &&
+            (*(unsigned int*)(g + 0x5e8) & (1 << i))) {
+            __SetSURegs(tmap, coord);
+        }
+    }
+}
+
 void GXSetTevIndirect(int a, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6, unsigned int p7, unsigned int p8, unsigned char p9, unsigned int p10);
 
 #pragma global_optimizer off
@@ -2334,6 +2393,33 @@ void GXSetProjectionv(float* m);
 void GXGetProjectionv(float* m);
 
 void GXLoadPosMtxImm(float* m, int n);
+
+typedef struct {
+    unsigned int mode0;
+    unsigned int mode1;
+    unsigned int image0;
+    unsigned int image3;
+    unsigned int userData;
+    unsigned int format;
+    unsigned int tlutName;
+    unsigned short loadCount;
+    unsigned char loadFormat;
+    unsigned char flags;
+} GXTexObjS;
+
+typedef struct { unsigned int image1; unsigned int image2; unsigned int pad[1]; unsigned int is32bMipmap; unsigned int isCached; } GXTexRegionS;
+
+typedef struct { unsigned int tlut; unsigned int loadTlut0; unsigned short numEntries; } GXTlutObjS;
+
+typedef struct { unsigned int loadTlut1; GXTlutObjS tlutObj; } GXTlutRegionS;
+
+extern unsigned char GXTexMode0Ids[8];
+extern unsigned char GXTexMode1Ids[8];
+extern unsigned char GXTexImage0Ids[8];
+extern unsigned char GXTexImage1Ids[8];
+extern unsigned char GXTexImage2Ids[8];
+extern unsigned char GXTexImage3Ids[8];
+extern unsigned char GXTexTlutIds[8];
 
 void GXLoadPosMtxIndx(unsigned int a, unsigned int b);
 
