@@ -12,9 +12,26 @@ struct NW4R_G3DObj
     u32 mPad10;
     u32 mPad14;
     u32 mCount;
-    void CheckValid() const;
 };
-typedef struct NW4R_G3DObj G3DObj;
-extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+#pragma cplusplus reset
+
+void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self);
 extern const char *lbl_8048869B;
+
+void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self)
+{
+    u32 r = (u32)self;
+    int ok1, ok2, ok3, ok4, ok5, ok6, ok7;
+
+    ok1 = ((r & 0xFFC00000) == 0x80000000);
+    ok2 = ((r & 0xFF800000) == 0x80800000);
+    ok3 = ((r & 0xF8000000) == 0x70000000);
+    ok4 = ((r & 0xC0000000) == 0xC0000000);
+    ok5 = ((r & 0xFF800000) == 0xBF800000);
+    ok6 = ((r & 0xF8000000) == 0xB0000000);
+    ok7 = ((r & 0xFFFFC000) == 0x20000000);
+
+    if (!ok1 && !ok2 && !ok3 && !ok4 && !ok5 && !ok6 && !ok7)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x13a, lbl_8048869B + 0x61, self);
+}
 #pragma cplusplus reset
