@@ -763,8 +763,8 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         void *a = *(void **)args;
         void *b;
         float f;
-        out[2] = fn_804497D8(a);
-        out[1] = fn_804497E0(a);
+        out[2] = fn_804497D8(*(void **)args);
+        out[1] = fn_804497E0(*(void **)args);
         b = *(void **)args;
         f = args[2];
         fn_8044979C(b, f, fn_804497E0(b) + fn_8044B170(b));
