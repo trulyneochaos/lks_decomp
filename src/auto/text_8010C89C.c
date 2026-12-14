@@ -10,6 +10,7 @@ typedef struct {
 #pragma optimize_for_size on
 void fn_8010C89C(void *self)
 {
+    ((C8010C89C_Bits *)self)->unk0 = 0;
     ((C8010C89C_Bits *)self)->unk4 = 1;
 }
 #pragma optimize_for_size reset
