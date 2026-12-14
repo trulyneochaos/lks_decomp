@@ -67,4 +67,3 @@ out:
     dtor_80068304(&entry[0x20], 0);
     return 1;
 }
-typedef struct Entry80068138 { int a[2]; void *item; int unk8; char pad[0xac - 0xc]; } Entry80068138;
