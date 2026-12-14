@@ -17,3 +17,15 @@ typedef struct Unk800C3758 {
     char pad_40[0x4];
     int unk44;           /* 0x44 */
 } Unk800C3758;
+
+Unk800C3758 *fn_800C3758(Unk800C3758 *p) {
+    fn_80090740(p);
+    p->vtable = lbl_8049A854;
+    p->unk24 = 0;
+    p->unk28 = -1;
+    p->unk20 = 0;
+    p->unk19 = 1;
+    p->unk3C = 0;
+    p->unk44 = -1;
+    return p;
+}
