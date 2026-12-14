@@ -10,7 +10,7 @@ extern void *fn_800FBB6C(char *p);
 extern void *fn_800FB238(char *p);
 extern void *fn_80336DCC(void *a, char *b);
 extern void fn_80318598(int *out, unsigned char *obj, int arg);
-extern int fn_8031841C(char *self, int v);
+extern int fn_8031841C(unsigned char *self, int v);
 struct F80105AF8 {
     int pad0[3];
     void *unk_0xc;
