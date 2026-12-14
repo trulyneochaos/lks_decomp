@@ -9,6 +9,7 @@ typedef struct Node Node;
 struct Node {
     Node *next;
     int unk4;
+    unsigned char pad0[5];
     unsigned char flag;
     unsigned char pad;
     unsigned short id;
