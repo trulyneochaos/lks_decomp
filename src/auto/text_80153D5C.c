@@ -47,14 +47,12 @@ short fn_80153D5C(void ***handle, int start, int offset)
     }
     if (offset == lbl_8055AA38) {
         for (i = start; i < end; i++) {
-            if (i < 0 || i >= lbl_80555B10 ? 0 :
-            (i < 0 || i >= lbl_80555B10 ? 0 : (*handle)[i]) == 0)
+            if (IsSlotFree(handle, i))
                 return i;
         }
     } else {
         i = offset + start;
-        if ((i < 0 || i >= lbl_80555B10 ? 0 :
-            (i < 0 || i >= lbl_80555B10 ? 0 : (*handle)[i]) == 0) && i >= start && i < end)
+        if ((IsSlotFree(handle, i)) && i >= start && i < end)
             return i;
     }
     return lbl_8055AA38;
