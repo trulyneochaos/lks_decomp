@@ -151,8 +151,8 @@ typedef struct {
     int active;
 } UnkTimeStruct;
 extern int GXOverflowSuspendInProgress;
-extern char CPUFifo[];
-extern char GPFifo[];
+extern unsigned int CPUFifo[];
+extern unsigned int GPFifo[];
 extern unsigned char CPUFifoReady;
 extern unsigned char GPFifoReady;
 void GXCPInterruptHandler(short, void*);
@@ -1907,7 +1907,7 @@ int CPGPLinkCheck(void)
     unsigned int write;
     unsigned int read;
 
-    if (CPUFifoReady == 0 || GPFifoReady == 0)
+    if (!CPUFifoReady || !GPFifoReady)
         return 0;
     if (*(unsigned int *)CPUFifo == *(unsigned int *)GPFifo)
         match++;
@@ -1915,9 +1915,11 @@ int CPGPLinkCheck(void)
         match++;
     if (match == 2)
         return 1;
-    write = *(unsigned int *)GPFifo - *(unsigned int *)CPUFifo;
-    read = *(unsigned int *)(GPFifo + 4) - *(unsigned int *)(CPUFifo + 4);
-    if (((int)write > 0 && (int)read > 0) || ((int)write < 0 && (int)read < 0))
+    write = *(unsigned int *)CPUFifo - *(unsigned int *)GPFifo;
+    read = *(unsigned int *)(CPUFifo + 4) - *(unsigned int *)(GPFifo + 4);
+    if ((int)write > 0 && (int)read > 0)
+        return 0;
+    if ((int)write < 0 && (int)read < 0)
         return 0;
     OSReport(lbl_804C7420, *(unsigned int *)GPFifo, *(unsigned int *)(GPFifo + 4));
     OSReport(lbl_804C7438, *(unsigned int *)GPFifo, *(unsigned int *)(GPFifo + 4));
