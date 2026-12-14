@@ -6,6 +6,7 @@ extern int fn_80166CB8(int);
 extern int fn_8019E518(char*, unsigned int);
 extern void fn_80164B68(void*, int);
 extern void fn_8019F2F8(char*, void*, unsigned int);
+#pragma use_lmw_stmw on
 void fn_8019F468(char* self)
 {
     int mode;
