@@ -10,6 +10,7 @@ typedef struct Obj801844B0 {
     Vec3 v14;
     Vec3 v20;
     Vec3 v2c;
+    float tmp;
     float f38;
     float f3c;
     char pad40[4];
@@ -19,32 +20,40 @@ typedef struct Obj801844B0 {
 extern void fn_80181554(Vec3 *, Vec3 *, float);
 
 void Dummy801844B0(Vec3 *dst, Vec3 *src, Vec3 *p1, Vec3 *p2);
-int fn_801844B0(unsigned char *self, int arg) {
+int fn_801844B0(Obj801844B0 *self, int arg) {
     Vec3 sp38;
     Vec3 sp8;
     Vec3 sp20;
 
-    if (fn_80184038(self, &sp38, self, arg, 0, 0) == 0) {
+    if (fn_80184038(self, &sp38, self, arg, 0) == 0) {
         return 0;
     }
     if (arg == 0) {
-        if (self[0x44] != 0) {
+        if (self->flag44 != 0) {
             Vec3 a = sp38;
-            Vec3 b = *(Vec3 *)(self + 0x2c);
-            fn_80181554(&a, &b, *(float *)(self + 0x3c));
-            *(Vec3 *)(self + 0x14) = a;
+            Vec3 b = self->v2c;
+            fn_80181554(&a, &b, self->f3c);
+            self->v14.x = a.x;
+            self->v14.y = a.y;
+            self->v14.z = a.z;
         } else {
-            *(Vec3 *)(self + 0x14) = *(Vec3 *)&sp38;
+            self->v14.x = sp38.x;
+            self->v14.y = sp38.y;
+            self->v14.z = sp38.z;
         }
     }
     if (arg == 1) {
-        if (self[0x44] != 0) {
+        if (self->flag44 != 0) {
             Vec3 a = sp38;
-            Vec3 b = *(Vec3 *)(self + 0x2c);
-            fn_80181554(&a, &b, *(float *)(self + 0x3c));
-            *(Vec3 *)(self + 0x20) = a;
+            Vec3 b = self->v2c;
+            fn_80181554(&a, &b, self->f3c);
+            self->v20.x = a.x;
+            self->v20.y = a.y;
+            self->v20.z = a.z;
         } else {
-            *(Vec3 *)(self + 0x20) = *(Vec3 *)&sp38;
+            self->v20.x = sp38.x;
+            self->v20.y = sp38.y;
+            self->v20.z = sp38.z;
         }
     }
     return 1;
