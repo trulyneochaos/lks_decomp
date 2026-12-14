@@ -1,35 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_800B9768(char *self, unsigned int flags)
-{
-    if (flags & 1) {
-        unsigned int i;
-        for (i = 0; i < 30; i++) {
-            char *p = *(char **)(self + 0x77e4);
-            if (p) {
-                p += i * 0x6c8;
-                if (*(int *)(p + 0x288))
-                    (*(void (**)(void *))(*(char **)p + 0x80))(p);
-            }
-        }
-    }
-    if (flags & 2) {
-        int i;
-        for (i = 0; i < 64; i++) {
-            char *p = (unsigned int)i >= 64 ? 0 : *(char **)(self + i * 4 + 0x76e4);
-            if (p) {
-                p += 0xc;
-                (*(void (**)(void *))(*(char **)p + 0x80))(p);
-            }
-        }
-    }
-    if (flags & 4) {
-        char *p = *(char **)(self + 0x77e8);
-        if (p)
-            (*(void (**)(void *))(*(char **)p + 0x80))(p);
-    }
-}
 #pragma push
 #pragma cplusplus on
 class Object800B9768 {
@@ -67,3 +38,33 @@ public:
     virtual void slot80();
 };
 #pragma pop
+
+void fn_800B9768(char *self, unsigned int flags)
+{
+    if (flags & 1) {
+        unsigned int i;
+        for (i = 0; i < 30; i++) {
+            char *p = *(char **)(self + 0x77e4);
+            if (p) {
+                p += i * 0x6c8;
+                if (*(int *)(p + 0x288))
+                    (*(void (**)(void *))(*(char **)p + 0x80))(p);
+            }
+        }
+    }
+    if (flags & 2) {
+        int i;
+        for (i = 0; i < 64; i++) {
+            char *p = (unsigned int)i >= 64 ? 0 : *(char **)(self + i * 4 + 0x76e4);
+            if (p) {
+                p += 0xc;
+                (*(void (**)(void *))(*(char **)p + 0x80))(p);
+            }
+        }
+    }
+    if (flags & 4) {
+        char *p = *(char **)(self + 0x77e8);
+        if (p)
+            (*(void (**)(void *))(*(char **)p + 0x80))(p);
+    }
+}
