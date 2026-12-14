@@ -23,8 +23,8 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
     struct Prefix { int words[3]; };
     struct Base { int word; };
     struct Object : Prefix, Base { Vtable* vtable; };
-    Base* b = static_cast<Base*>(fn_80122A28(self, mode, 2));
-    Object* p = static_cast<Object*>(b);
+    Base* const b = static_cast<Base*>(fn_80122A28(self, mode, 2));
+    Object* const p = static_cast<Object*>(b);
     if (b == 0) {
         return 0;
     }
