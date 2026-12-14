@@ -17,20 +17,19 @@ unsigned short fn_802A634C(char *self, unsigned int id)
     }
     return 0xffff;
 }
-unsigned short fn_802A63AC(char* self, unsigned int id)
+unsigned short fn_802A63AC(char *self, unsigned int id)
 {
-    int count = *(int*)(self + 4);
-    unsigned char* p = *(unsigned char**)(self + 8);
+    unsigned int count = *(unsigned int *)(self + 4);
+    unsigned short *e = *(unsigned short **)(self + 8);
+    unsigned int i;
 
-    if (count <= 0)
-        return 0xffff;
-    do {
-        if (*(unsigned short*)(p + 0xc) != 0xffff && *(unsigned short*)(p + 0xc) == id)
-            return *(unsigned short*)(p + 4);
-        if (*(unsigned short*)(p + 0xe) != 0xffff && *(unsigned short*)(p + 0xe) == id)
-            return *(unsigned short*)(p + 4);
-        p += 0x10;
-    } while (--count);
+    for (i = 0; i < count; i++) {
+        if (e[6] != 0xffff && id == e[6])
+            return e[2];
+        if (e[7] != 0xffff && id == e[7])
+            return e[2];
+        e += 8;
+    }
     return 0xffff;
 }
 
