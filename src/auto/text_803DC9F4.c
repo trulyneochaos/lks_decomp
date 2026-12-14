@@ -841,13 +841,14 @@ void TRKPollUART(void)
 #pragma optimize_for_size off
 void EnableEXI2Interrupts(void)
 {
-    if (TRK_Use_BBA == 0) {
+    if (!TRK_Use_BBA) {
         if (gDBCommTable.unk_0x4 != 0)
             gDBCommTable.unk_0x4(&gDBCommTable);
     }
 }
 #pragma pop
 #pragma optimize_for_size reset
+extern void InitMetroTRKCommTable(int);
 extern unsigned char bta_dm_search_cb[];
 extern void OSEnableScheduler(void);
 extern void TRKLoadContext(OSContext* context, int id);
