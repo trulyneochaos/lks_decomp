@@ -34,7 +34,7 @@ static inline f32 wrap_full(f32 x) {
     return x;
 }
 
-static inline f32 clamp_val(f32 x, f32 m, f32 one) {
+static inline f32 clamp_val(f32 x, f32 m, f32 one, f32 limit) {
     if (x > lbl_80558B48) {
         x -= one;
     } else {
@@ -51,9 +51,7 @@ static inline f32 clamp_val(f32 x, f32 m, f32 one) {
     return x;
 }
 
-static inline f32 wrap_angle(f32 x, f32 one) {
-    f32 limit = lbl_80558B30;
-
+static inline f32 wrap_angle(f32 x, f32 one, f32 limit) {
     x += one;
     if (x < limit) {
         return x;
@@ -67,11 +65,12 @@ static inline f32 wrap_angle(f32 x, f32 one) {
 
 void fn_80089EDC(S80089EDC* self, f32 x, f32 y, f32 z) {
     f32 one = lbl_80558B40;
+    f32 limit = lbl_80558B30;
 
     self->unk10 = x;
     self->unk14 = y;
     self->unk18 = z;
-    self->unk10 = clamp_val(wrap_full(x), self->unk30, one);
-    self->unk14 = wrap_angle(y, one);
-    self->unk18 = wrap_angle(z, one);
+    self->unk10 = clamp_val(wrap_full(x), self->unk30, one, limit);
+    self->unk14 = wrap_angle(y, one, limit);
+    self->unk18 = wrap_angle(z, one, limit);
 }
