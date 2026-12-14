@@ -5,6 +5,7 @@
 
 class Object8016F138 {
 public:
+    virtual void slot04();
     virtual void slot08();
     virtual void slot0C();
     virtual void slot10();
@@ -12,25 +13,24 @@ public:
 };
 
 extern "C" void fn_8007E818(void *, void *);
-void fn_8016F138(char *self)
+extern "C" void fn_8016F138(char *self)
 {
     if (*(void **)(self + 0x70)) {
         unsigned int x = *(unsigned int *)(self + 0x10);
         unsigned int y = *(unsigned int *)(self + 0x14);
         unsigned int z = *(unsigned int *)(self + 0x18);
         unsigned int arg[3];
-        volatile unsigned int pos[3];
-        void *object;
-        pos[1] = y;
-        *(volatile float *)&pos[1] += *(float *)(self + 0x868);
-        y = pos[1];
-        pos[0] = x;
-        pos[2] = z;
-        arg[0] = x;
+        float f;
         arg[1] = y;
+        f = *(float *)&arg[1];
+        f += *(float *)(self + 0x868);
+        arg[0] = x;
+        arg[1] = *(unsigned int *)&f;
         arg[2] = z;
         fn_8007E818(*(void **)(self + 0x70), arg);
-        object = *(void **)(self + 0x70);
-        (*(void (***)(void *))object)[5](object);
+        {
+            void *object = *(void **)(self + 0x70);
+            (*(void (***)(void *))object)[5](object);
+        }
     }
 }
