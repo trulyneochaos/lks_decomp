@@ -10,17 +10,7 @@ extern "C" void fn_8010FE08(void *);
 
 struct CtorEntry {
     char data[0x54];
-    static void *operator new[](unsigned long size, void *heap) {
-        void *p;
-        if (heap != 0) {
-            p = fn_8007342C(size, heap);
-            if (p != 0)
-                __construct_new_array(p, fn_8010F9B4, fn_8010FE08, 0x54, size / 0x54);
-        } else {
-            p = 0;
-        }
-        return p;
-    }
+    static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
     ~CtorEntry();
 };
