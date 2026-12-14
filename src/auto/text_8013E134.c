@@ -5,8 +5,11 @@ extern void OSReport(const char *, ...);
 extern const char lbl_80467335[];
 extern int fn_80133804(char *, int **);
 extern int fn_801336B4(char *, int **);
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
-int fn_8013E134(char *self, int value, unsigned int op)
+extern "C" int fn_8013E134(char *self, int value, unsigned int op)
 {
     int cursor;
     int slot;
@@ -32,3 +35,7 @@ ok:
     entry[0] = 2;
     return 0;
 }
+#pragma use_lmw_stmw off
+#pragma global_optimizer reset
+#pragma optimize_for_size reset
+#pragma cplusplus reset
