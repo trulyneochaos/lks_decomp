@@ -67,3 +67,43 @@ unsigned char fn_80228CD8(void *);
 void fn_8014E798(void *, short);
 void *memcpy(void *, const void *, unsigned long);
 }
+
+#pragma optimize_for_size on
+extern "C" void fn_802A4D9C(char *obj, char *out, char *self)
+{
+    char *data = *(char **)(obj + 0x18);
+    char *src = fn_8014CF58(data);
+    int flag;
+    unsigned char k;
+
+    fn_8004ED0C(self, *(int *)(obj + 0x3bc), 1);
+    *(short *)(src + 0x12) = *(short *)(obj + 4);
+    ((void (*)(void *, int))*(void **)(*(char **)self + 0xcc))(self, *(short *)(obj + 6));
+    ((void (*)(void *, char *))*(void **)(*(char **)self + 0x14))(self, obj + 8);
+    {
+        float a = *(float *)(obj + 0x14);
+        if (3.14159f < a) {
+            a = 3.14159f;
+        }
+        if (a < -3.14159f) {
+            a = -3.14159f;
+        }
+        fn_8004E590(self, a);
+    }
+    memcpy(src + 0x1b4, obj + 0x190, 2);
+    flag = *(unsigned char *)(src + 0xec);
+    memcpy(src + 0x44, obj + 0x30, 0x160);
+    memcpy(src + 0x2c, obj + 0x2c, 2);
+    memcpy(src + 0x24, obj + 0x192, 4);
+    if ((short)flag != *(unsigned char *)(obj + 0xd8)) {
+        ((void (*)(void *))*(void **)(*(char **)self + 0x118))(self);
+    }
+    k = fn_80228CD8(obj + 0x1c);
+    if (k != fn_80228CD8(src + 0x1a4)) {
+        ((void (*)(void *))*(void **)(*(char **)self + 0x118))(self);
+    }
+    memcpy(src + 0x1a4, obj + 0x1c, 0x10);
+    *(int *)(src + 0x1bc) = *(int *)(obj + 0x198);
+    *(float *)(src + 0x1c0) = *(float *)(obj + 0x19c);
+    fn_8014E798(data, *(short *)(obj + 0x1a4));
+}
