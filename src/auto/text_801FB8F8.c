@@ -31,6 +31,7 @@ int fn_801FB8F8(Arg_801FB8F8 *self)
     char *str;
     int i;
     char buf[64];
+    char *ll;
     char *names[4];
     unsigned long r;
     Obj_801FB8F8 *o;
