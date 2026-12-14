@@ -7,7 +7,7 @@ extern void (*lbl_805575D8)(int, char *);
 extern char *lbl_80475E00[];
 extern int lbl_805575DC;
 
-void fn_800AEE70(void);
+void *fn_800AEE70(void);
 void *fn_800B3E98(void *, int);
 void fn_802C5084(short);
 int sprintf(char *, const char *, ...);
