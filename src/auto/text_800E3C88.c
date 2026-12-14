@@ -13,7 +13,36 @@ typedef struct {
     unsigned int unk_0x20;
 } Unk_800E3C88;
 
-void fn_800E3C88(Unk_800E3C88* arg0, Unk_800E3C88* arg1)
+#pragma scheduling off
+void fn_800E3C88(unsigned int* dst, const volatile unsigned int* src)
 {
-    *arg0 = *arg1;
+    unsigned int v8;
+    float v7;
+    unsigned int v6;
+    unsigned int v5;
+    unsigned int v4;
+    unsigned int v3;
+    unsigned int v2;
+    unsigned int v1;
+    unsigned int v0;
+    v0 = src[0];
+    v1 = src[1];
+    v2 = src[2];
+    v3 = src[3];
+    v4 = src[4];
+    v5 = src[5];
+    v6 = src[6];
+    v7 = ((const volatile float*)src)[7];
+    v8 = src[8];
+
+    dst[0] = v0;
+    dst[1] = v1;
+    dst[2] = v2;
+    dst[3] = v3;
+    dst[4] = v4;
+    dst[5] = v5;
+    dst[6] = v6;
+    ((float*)dst)[7] = v7;
+    dst[8] = v8;
 }
+#pragma scheduling reset
