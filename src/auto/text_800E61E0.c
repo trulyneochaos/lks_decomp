@@ -23,6 +23,7 @@ int fn_800E61E0(short *self)
             fn_800D6050(self[0x20]);
             return 3;
         }
+        flag = 1;
         if (fn_80153EE0(self[0x20]) != 0) {
             r = fn_80056614(lbl_80557568, self[0x20]);
             if (r != 0) {
@@ -32,7 +33,7 @@ int fn_800E61E0(short *self)
             }
         }
         if (flag) {
-            char buf[0x78];
+            char buf[0x68];
             fn_800BF500(buf);
             fn_800BF6A0(buf, 1, self[0x20]);
             fn_800BF568(buf);
