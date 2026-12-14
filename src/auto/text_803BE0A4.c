@@ -1904,25 +1904,26 @@ extern const char lbl_804C7438[];
 int CPGPLinkCheck(void)
 {
     unsigned int match = 0;
-    unsigned int write;
-    unsigned int read;
+    int write;
+    int read;
 
     if (!CPUFifoReady || !GPFifoReady)
         return 0;
-    if (*(unsigned int *)CPUFifo == *(unsigned int *)GPFifo)
+    if (CPUFifo[0] == GPFifo[0])
         match++;
-    if (*(unsigned int *)(CPUFifo + 4) == *(unsigned int *)(GPFifo + 4))
+    if (CPUFifo[1] == GPFifo[1])
         match++;
     if (match == 2)
         return 1;
-    write = *(unsigned int *)CPUFifo - *(unsigned int *)GPFifo;
-    read = *(unsigned int *)(CPUFifo + 4) - *(unsigned int *)(GPFifo + 4);
-    if ((int)write > 0 && (int)read > 0)
-        return 0;
-    if ((int)write < 0 && (int)read < 0)
-        return 0;
-    OSReport(lbl_804C7420, *(unsigned int *)GPFifo, *(unsigned int *)(GPFifo + 4));
-    OSReport(lbl_804C7438, *(unsigned int *)GPFifo, *(unsigned int *)(GPFifo + 4));
+    write = GPFifo[0] - CPUFifo[0];
+    read = GPFifo[1] - CPUFifo[1];
+    if (write <= 0 || read <= 0)
+    {
+        if (write >= 0 || read >= 0)
+            return 0;
+    }
+    OSReport(lbl_804C7420, GPFifo[0], GPFifo[1]);
+    OSReport(lbl_804C7438, GPFifo[0], GPFifo[1]);
     return 0;
 }
 
@@ -1934,6 +1935,12 @@ unsigned char __GXIsGPFifoReady(void)
 }
 
 extern unsigned int BreakPointCB;
+extern int __GXCurrentThread_80558224;
+extern int GXOverflowSuspendInProgress_80558220;
+extern int __GXOverflowCount_80558214;
+extern unsigned int BreakPointCB_8055821C;
+typedef struct { char pad0[4]; int f4; int f8; int fc; int f10; } GXCPReg;
+extern GXCPReg* __cpReg_g;
 unsigned int GXSetBreakPtCallback(unsigned int value)
 {
     unsigned int old = BreakPointCB;
