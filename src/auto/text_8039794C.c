@@ -3,6 +3,7 @@
 
 extern int lbl_804F0C2C[];
 extern int lbl_804F0CBC[];
+static void remove_nulls(int *tbl);
 void fn_8039794C(void)
 {
     unsigned int i;
