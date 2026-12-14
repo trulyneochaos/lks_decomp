@@ -13,9 +13,7 @@ public:
     virtual void v18();
     virtual void v1c();
     virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
+    virtual void v2c(void *data);
     virtual void v30();
     virtual void v34();
     virtual void v38(void *data);
