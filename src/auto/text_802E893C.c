@@ -5,7 +5,9 @@
 #pragma optimize_for_size on
 class V {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
     int pad[0x23];
     void *f90;
 };
