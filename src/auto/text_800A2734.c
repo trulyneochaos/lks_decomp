@@ -17,7 +17,7 @@ typedef struct Obj {
 } Obj;
 
 extern char lbl_804617A8[];
-extern char lbl_80555340[];
+extern int lbl_80555340;
 extern void OSReport(const char *fmt, ...);
 extern UnkStruct *fn_80072CC8(void *a, int b, int c, int d);
 extern void fn_80072FA0(void *obj, void *node);
@@ -26,6 +26,7 @@ int fn_800A2734(Obj *self, unsigned int id)
 {
     UnkStruct *node;
     int ret;
+    UnkStruct *tmp;
 
     node = fn_80072CC8(self, id, 0, 0x10);
     if (node == 0) {
@@ -34,7 +35,23 @@ int fn_800A2734(Obj *self, unsigned int id)
         node->unk04 = 0;
     }
 
-    ret = self->unk24 ? 0 : 0;
-
+    ret = node->func20(self, id, 1);
+    if (ret == 0) {
+        fn_80072FA0(self, node);
+        OSReport(&lbl_804617A8[0x2A], lbl_80555340, id);
+        node->unk0C = ret;
+        if (self->unk24 == 0) {
+            self->unk24 = node;
+        } else {
+            tmp = self->unk24;
+            while (tmp->unk08 != 0)
+                tmp = (UnkStruct *)tmp->unk08;
+            tmp->unk08 = (int)node;
+            if (node == 0) {
+                return ret;
+            }
+            node->unk04 = (int)tmp;
+        }
+    }
     return ret;
 }
