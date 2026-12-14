@@ -27,17 +27,15 @@ extern const f32 lbl_80558B48;
 static inline f32 wrap_full(f32 x) {
     f32 one = lbl_80558B40;
     f32 limit = lbl_80558B30;
-    for (;;) {
-        x += one;
-        if (x < limit) {
-            one = lbl_80558B40;
-            break;
-        }
-        x -= one;
-        if (one == x) {
-            return x;
-        }
-        break;
+
+    x += one;
+    if (x < limit) {
+        return x;
+    }
+    x -= one;
+    if (one != x) {
+        one = lbl_80558B40;
+        return x;
     }
     return x;
 }
@@ -59,4 +57,13 @@ static inline f32 clamp_val(f32 x, f32 m) {
         x += lbl_80558B40;
     }
     return x;
+}
+
+void fn_80089DA8(S80089DA8* self, f32* src) {
+    self->unk10 = src[0];
+    self->unk14 = src[1];
+    self->unk18 = src[2];
+    self->unk10 = clamp_val(wrap_full(self->unk10), self->unk30);
+    self->unk14 = wrap_full(self->unk14);
+    self->unk18 = wrap_full(self->unk18);
 }
