@@ -20,4 +20,8 @@ typedef struct VObj { struct VTab *vt; } VObj;
 struct VTab { void *pad[11]; void (*fn)(VObj *, int); };
 typedef struct Outer { char pad[0x48]; VObj sub; } Outer;
 
-void fn_800977F4(Outer *p) { p->sub.vt->fn(&p->sub, 0); }
+#pragma cplusplus on
+extern "C" void fn_800977F4(char *p)
+{
+    ((Object800977F4 *)(p + 0x48))->invoke(0);
+}
