@@ -17,7 +17,8 @@ struct CtorEntry {
 
 struct FCD0Node {
     int unk0;
-    char data[0x50];
+    int unk4;
+    char data[0x4c];
 };
 
 struct FCD0Mgr {
