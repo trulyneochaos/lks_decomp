@@ -21,6 +21,33 @@ typedef struct Buf2D0C {
     unsigned char b1;
     unsigned char b2;
     unsigned char b3;
-    unsigned char pad[4];
+    unsigned char pad[7];
     unsigned int len;
+    unsigned char str[4];
 } Buf2D0C;
+
+extern "C" int fn_80142D0C(void *self, unsigned int arg)
+{
+    Buf2D0C buf;
+    Obj142D0C *obj;
+    float f;
+    int s;
+
+    *(volatile unsigned int *)&buf.f = arg;
+    f = fn_8013375C(self, &buf);
+    buf.b0 = fn_801336B4(self, &buf);
+    buf.b1 = fn_801336B4(self, &buf);
+    buf.b2 = fn_801336B4(self, &buf);
+    buf.b3 = fn_801336B4(self, &buf);
+    fn_80152B70(&buf);
+    obj = *(Obj142D0C **)((char *)self + 0x10);
+    s = obj->v10();
+    fn_8014A978();
+    fn_8014B214((short)s);
+    if (buf.len == 0) {
+        fn_8014A798(f, 0);
+    } else {
+        fn_8014A798(f, &buf);
+    }
+    return 0;
+}
