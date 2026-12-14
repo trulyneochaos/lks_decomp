@@ -18,7 +18,7 @@ extern void fn_8021EE0C(int, int, int, void *);
 void fn_8021EF9C(int a, int b, int c, const char *fmt, ...)
 {
     va_list ap;
-    char buf[0x11c];
+    char buf[0x10c];
 
     va_start(ap, fmt);
     vsprintf(buf, fmt, ap);
