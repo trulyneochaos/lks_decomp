@@ -1824,6 +1824,8 @@ void AXFreeVoice(int* p)
 
 void AXSetVoicePriority(int* p, int idx)
 {
+    extern void* __AXStackHead[];
+    extern void* __AXStackTail[];
     int enabled = OSDisableInterrupts();
 
     __AXRemoveFromStack(p);
