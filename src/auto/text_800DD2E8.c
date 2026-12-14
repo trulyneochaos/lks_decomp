@@ -18,12 +18,6 @@ typedef struct UnkObj {
     UnkEntry entries[2];
 } UnkObj;
 
-static void UnkEntry_init(UnkEntry *e)
-{
-    e->unk0 = 0xffff;
-    e->unk2 = 0;
-}
-
 void *fn_800DD2E8(void *p)
 {
     char *c;
