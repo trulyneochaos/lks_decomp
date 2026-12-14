@@ -34,7 +34,7 @@ void *fn_80059AB4();
 void fn_8005BAA4();
 void fn_800522C0();
 void fn_800651A8();
-void fn_800683D8();
+int fn_800683D8();
 void fn_800AEE70();
 void fn_800B2DEC();
 void fn_800B8224();
