@@ -21,20 +21,20 @@ extern void fn_80263D64(void *, int, int);
 extern float fn_80231528(void *);
 int fn_80265FA0(S80265FA0 *arg)
 {
-    int *p = *(int **)lbl_80557778;
+    int *self = *(int **)lbl_80557778;
     char buf[64];
     void *names[4];
     int idx;
     int r;
     void *out;
 
-    if (p == 0) {
+    if (self == 0) {
         return 0;
     }
-    if (p[2] == 0) {
-        idx = p[3];
+    if (self[2] == 0) {
+        idx = self[3];
     } else {
-        idx = p[2];
+        idx = self[2];
     }
     *(T4 *)names = *(T4 *)lbl_804786E8;
     sprintf(buf, lbl_8049D6D8, names[idx]);
@@ -43,9 +43,9 @@ int fn_80265FA0(S80265FA0 *arg)
     }
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
-    if (p != 0) {
+    if (self != 0) {
         r = idx;
-        fn_80263D64(&out, (int)p - 12, r);
+        fn_80263D64(&out, (int)self - 12, r);
         fn_80231528(&out);
     }
     r = 0;
