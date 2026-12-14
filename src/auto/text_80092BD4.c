@@ -15,4 +15,3 @@ void fn_80092BF0(float *out, const float *a, const float *b, float t)
 }
 
 typedef struct Vec3 { float x, y, z; } Vec;
-typedef struct { float x, y, z; } Vec3;
