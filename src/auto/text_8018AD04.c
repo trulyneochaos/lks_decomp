@@ -29,7 +29,6 @@ extern "C" char lbl_804A45E0[];
 extern "C" char lbl_804A45B0[];
 
 A::A(V *p) { }
-B::B(V *p) { unk8 = lbl_8055B1C8; unkc = lbl_8055B1CC; }
 
 extern "C" V *fn_8018AD04(V *parent, int type)
 {
