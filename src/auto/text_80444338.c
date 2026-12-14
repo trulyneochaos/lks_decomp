@@ -4,6 +4,9 @@
 typedef struct { int a, b, c; } V3;
 typedef struct { int tag; V3 v; } Rec;
 extern char lbl_804D3370[];
+typedef struct UnkSub5020 { char pad[0x24]; float unk_24; float unk_28; float unk_2c; float unk_30; } UnkSub5020;
+typedef struct UnkSelf { int unk_0; int unk_4; int unk_8; int unk_c; } UnkSelf;
+typedef struct UnkV4 { int a, b, c, d; } UnkV4;
 typedef struct Rgba4 { unsigned char r, g, b, a; } Rgba4;
 void fn_80444904(char *p, int i, unsigned char *c);
 extern unsigned short wcslen(int);
