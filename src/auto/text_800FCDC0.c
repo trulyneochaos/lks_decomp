@@ -7,11 +7,15 @@ typedef struct List {
     void *mTail;           /* 0x04 */
     unsigned short mCount; /* 0x08 */
 } List;
+typedef struct VT {
+    void *dummy0[4];
+    void *getList; /* 0x10 */
+} VT;
 extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 extern int fn_800A3234();
-int fn_800FCDC0(void (*fn)(int), int a, int b, u8 *entry)
+int fn_800FCDC0(const List *list, int a, int b, u8 *entry)
 {
-    int node = (int)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv((void *)((int)fn + 4), 0);
+    int node = (int)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv((void *)list, 0);
     int ret = 0;
 
     while (node != 0) {
@@ -46,7 +50,7 @@ int fn_800FCDC0(void (*fn)(int), int a, int b, u8 *entry)
             ret = 1;
             break;
         }
-        node = (int)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv((void *)((int)fn + 4), (void *)node);
+        node = (int)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv((void *)list, (void *)node);
     }
     return ret;
 }
