@@ -6,6 +6,9 @@ struct AnmTexSrtTypeProvider {
     virtual void Reserved0();
     virtual void Reserved1();
     virtual void Reserved2();
+    virtual void Reserved3();
+    virtual void Reserved4();
+    virtual void* Reserved5();
     virtual const char* GetType() const = 0;
 };
 #pragma cplusplus reset
@@ -40,7 +43,7 @@ struct AnmTexSrtTypeProvider {
 extern char lbl_8048A448[];
 void *fn_803060BC(void *p)
 {
-    return (char *)(**(void *(*const *)(void *))p)(p) + 4;
+    return (char *)(*(void *(**const *)(void *))p)[5](p) + 4;
 }
 
 void *fn_803060EC(void)
@@ -50,7 +53,7 @@ void *fn_803060EC(void)
 
 void *fn_803060F8(void *p)
 {
-    return (char *)(**(void *(*const *)(void *))p)(p) + 4;
+    return (char *)(*(void *(**const *)(void *))p)[5](p) + 4;
 }
 
 #pragma pop
