@@ -10,6 +10,8 @@ extern f32 lbl_8055E790;
 extern f32 lbl_8055E794;
 extern f32 lbl_8055E798;
 extern f32 lbl_8055E79C;
+void fn_800724AC(float* v);
+
 typedef struct {
     const u32* table;
     u32 unk_08;
