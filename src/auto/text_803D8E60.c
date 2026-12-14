@@ -695,6 +695,9 @@ void usr_put_initialize(void);
 
 int TRKInitializeDispatcher(void);
 
+extern void usr_puts_serial(const char *msg);
+extern const char lbl_804950C8[];
+
 int TRKDoSupportMask(void)
 {
     return 0x0;
