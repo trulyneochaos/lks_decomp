@@ -5,3 +5,9 @@ typedef struct {
 } WordBlock;
 
 void fn_800A2F74(unsigned char*);
+
+void fn_800A2AFC(unsigned char* self, const WordBlock* src)
+{
+    *(WordBlock*)(self + 0xc) = *src;
+    fn_800A2F74(self);
+}
