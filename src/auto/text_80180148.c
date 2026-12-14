@@ -30,33 +30,37 @@ typedef struct {
     u8 unk160;
 } EvtCtx;
 
+static EvtCtx* s_cur;
+
 s32 fn_80180148(EvtCtx* ctx, EvtCtx* block, s32 no)
 {
     char buf[0xa8];
     u32 ret;
     int i;
-    const char* kind;
+    u8* p;
+    int offset;
 
     switch (no) {
     case 0:
-        kind = &lbl_8046D713[0x1d];
+        offset = 0x1d;
         break;
     case 1:
-        kind = &lbl_8046D713[0x22];
+        offset = 0x22;
         break;
     case 2:
-        kind = &lbl_8046D713[0x2b];
+        offset = 0x2b;
         break;
     default:
-        kind = &lbl_8046D713[0x38];
+        offset = 0x38;
         break;
     }
 
-    OSReport(&lbl_8046D713[0x3c], block, kind);
+    OSReport(&lbl_8046D713[0x3c], block, &lbl_8046D713[offset]);
     for (i = 0; i < 4; i++) {
-        if (ctx->unkE4[i] != 0) {
-            ret = fn_80073194(ctx->unkE4[i]);
-            sprintf(buf, &lbl_8046D713[0x64], i, fn_80073208(ctx->unkE4[i]), ret);
+        p = (u8*)ctx + i * 4;
+        if (((EvtCtx*)p)->unk0x40[0] != 0) {
+            ret = fn_80073194(((EvtCtx*)p)->unk0x40);
+            sprintf(buf, &lbl_8046D713[0x64], i, fn_80073208(((EvtCtx*)p)->unk0x40), ret);
         } else {
             sprintf(buf, &lbl_8046D713[0x74], i);
         }
