@@ -4,7 +4,7 @@
 extern void *fn_80056614(void *, int);
 extern void *fn_8014E500(void *);
 extern void *fn_802E455C(void);
-extern int fn_802E4594(void *, short);
+extern int fn_802E4594(void *, int);
 extern void OSReport(void *, ...);
 extern char lbl_80484138[];
 extern char lbl_80557568[];
