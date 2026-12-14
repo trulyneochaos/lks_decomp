@@ -22,6 +22,12 @@ public:
     int unk_0xE4;
 };
 
+struct Outer800F6A00 {
+    virtual void v00();
+    char pad_0x4[0xc];
+    virtual int v10();
+};
+
 struct Item800F6A00 {
     char pad_0x0[0x10];
     Sub800F6A00 *unk_0x10;
@@ -41,8 +47,7 @@ extern "C" void fn_800F6A00(Holder800F6A00 *self, Sub800F6A00 *a)
 
     for (unsigned int i = 0; i < self->count; i++) {
         if (item->unk_0x18C != 0) {
-            item->unk_0x18C->v00();
-            a->v34(a->unk_0xE4, 0);
+            a->v34(a->unk_0xE4, item->unk_0x18C->v00());
         }
         item++;
     }
