@@ -17,30 +17,29 @@ void fn_80116BE4(char *self, char v)
 
 int fn_80116BEC(char *self, int i)
 {
-    if (i >= 0 && i < 0x32) {
-        return self[i + 0x82a];
-    }
-    return 0;
+    char *p;
+    if (i < 0 || i >= 0x32)
+        return 0;
+    p = self + i;
+    return p[0x82a];
 }
 
 void fn_80116C14(char *self, int i, char v)
 {
-    if (i < 0) {
+    if (i < 0)
         return;
-    }
-    if (i >= 0x32) {
-        return;
-    }
-    self[i + 0x82a] = v;
+    if (i < 0x32)
+        self[i + 0x82a] = v;
+    return;
 }
 
 int fn_80116C34(char *self)
 {
     int n = 0;
-    short i;
+    int i;
     for (i = 0; i < self[0x829]; i++) {
         if (self[i + 0x82a] == -1) {
-            break;
+            continue;
         }
         n++;
     }
