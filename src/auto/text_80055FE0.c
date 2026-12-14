@@ -2,6 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct Obj80055FE0 Obj80055FE0;
+typedef struct VtH80055FE0 {
+    int pad[16];
+    int (*f3c)(void *, void *);
+} VtH80055FE0;
+typedef struct ObjH80055FE0 {
+    VtH80055FE0 *vt;
+} ObjH80055FE0;
 typedef struct Vt80055FE0 {
     void (*v3)(Obj80055FE0 *);
     void (*vbc)(Obj80055FE0 *);
