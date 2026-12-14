@@ -17,9 +17,9 @@ int fn_80078D88(unsigned char *self, Vec *dir)
     Vec v;
     float len;
 
-    if (dir->x == lbl_80558A58 || dir->x == -__float_nan ||
-        dir->y == lbl_80558A58 || dir->y == -__float_nan ||
-        dir->z == lbl_80558A58 || dir->z == -__float_nan) {
+    if (dir->x == __float_nan || dir->x == __float_neg ||
+        dir->y == __float_nan || dir->y == __float_neg ||
+        dir->z == __float_nan || dir->z == __float_neg) {
         return 0;
     }
     len = dir->x * dir->x + dir->y * dir->y + dir->z * dir->z;
@@ -31,9 +31,9 @@ int fn_80078D88(unsigned char *self, Vec *dir)
         return 0;
     }
     fn_80072780(&v, dir);
-    *(float *)((unsigned char *)self + 0x40 + self[0x54] * 12) = v.x;
-    *(float *)((unsigned char *)self + 0x44 + self[0x54] * 12) = v.y;
-    *(float *)((unsigned char *)self + 0x48 + self[0x54] * 12) = v.z;
+    ((Vec *)(self + 0x40 + self[0x54] * 12))->x = v.x;
+    ((Vec *)(self + 0x40 + self[0x54] * 12))->y = v.y;
+    ((Vec *)(self + 0x40 + self[0x54] * 12))->z = v.z;
     self[0x54]++;
     if ((unsigned char)self[0x54] >= 4) {
         self[0x54] = 0;
