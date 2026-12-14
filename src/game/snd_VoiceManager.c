@@ -22,6 +22,9 @@
 #pragma pop
 
 #pragma use_lmw_stmw on
+typedef struct AutoInterruptLock {
+    volatile int mIntrStatus;
+} AutoInterruptLock;
 extern char lbl_804AAADC[];
 extern char lbl_804AAAB8[];
 extern char lbl_804AAA7C[];
@@ -57,7 +60,6 @@ void fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
     void *it;
     char *p;
     char *cit;
-    void *grid;
     int count;
     int irq;
     void *list;
@@ -65,9 +67,8 @@ void fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
 
     irq = OSDisableInterrupts();
     if (*(int *)((char *)self + 0x10) == 0) {
-        goto bad;
-    }
-    if (*(int *)((char *)self + 0x4) == 0) {
+        if (*(int *)((char *)self + 0x4) != 0)
+            goto second;
         if (*(int *)((char *)self + 0x8) == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804AAADC, 0x1f1, lbl_804AAAB8);
         n = *(void **)((char *)self + 0x8);
@@ -81,20 +82,20 @@ void fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
             goto restore;
         }
         count = *(int *)((char *)node + 0x8c) * *(int *)((char *)node + 0x90);
-        grid = node;
-        fn_80299C8C(grid);
-        fn_80299908(grid);
-        if (*(int *)((char *)grid + 0x94) != 0) {
-            ((void (*)(void *, int, int))(*(void **)((char *)grid + 0x94)))(grid, 2, *(int *)((char *)grid + 0x98));
+        fn_80299C8C(node);
+        fn_80299908(node);
+        if (*(int *)((char *)node + 0x94) != 0) {
+            ((void (*)(void *, int, int))(*(void **)((char *)node + 0x94)))(node, 2, *(int *)((char *)node + 0x98));
         }
-        state = count;
-        goto restore;
+        if (count != 0) {
+            state = count;
+            goto restore;
+        }
+        goto second;
     }
-    if (*(int *)((char *)self + 0x10) != 0)
-        goto ok;
-bad:
-    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAADC, 0x1f1, lbl_804AAAB8);
-ok:
+second:
+    if (*(int *)((char *)self + 0x10) == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAADC, 0x1f1, lbl_804AAAB8);
     n = *(void **)((char *)self + 0x14);
     if (n == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
@@ -159,9 +160,10 @@ ok:
     fn_8027CF48();
     fn_8027D070(node, 0);
     return;
+
 restore:
     OSRestoreInterrupts(irq);
-    if (state == 0) {
+    if (state == 0)
         return;
-    }
+    return;
 }
