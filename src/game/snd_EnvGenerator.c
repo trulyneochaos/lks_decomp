@@ -55,7 +55,6 @@ extern double lbl_8055CF30;
 void fn_8027E1FC(char *self, int x)
 {
     int ok1 = 0;
-    int ok2 = 0;
     float v;
 
     if (x >= 0 && x <= 0x7f) {
@@ -76,7 +75,7 @@ void fn_8027E1FC(char *self, int x)
     } else if (x == 0x7e) {
         v = lbl_8055CF38;
     } else if (x < 0x32) {
-        v = lbl_8055CF3C * (float)(x * 2 + 1) / lbl_8055CF40;
+        v = (float)(x * 2 + 1) * lbl_8055CF40 / 10.0f;
     } else {
         v = lbl_8055CF44 / (float)(0x7e - x) / lbl_8055CF40;
     }
@@ -89,7 +88,8 @@ void fn_8027E1FC(char *self, int x)
 // --- auto/text_8027E1FC.c
 #pragma push
 
-extern float lbl_8055CF3C;
+extern double lbl_8055CF30;
+extern float lbl_8055CF40;
 #pragma pop
 
 // --- auto/text_8027E34C.c
@@ -115,7 +115,7 @@ void fn_8027E34C(unsigned char *self, int x)
 #pragma global_optimizer off
 void fn_8027E3C8(char *self, int note)
 {
-    float db;
+    float db = 0.0f;
     int ok = 0;
 
     if (note >= 0 && note <= 0x7f) {
