@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma optimization_level 4
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80498481[], lbl_80498467[], lbl_8049845C[], lbl_80556B20;
