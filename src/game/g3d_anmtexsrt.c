@@ -19,27 +19,27 @@ inline bool IsPtrInRange(const void* ptr, const void* low, unsigned long range)
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct AnmTexSrtTypeProvider {
-    virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
-    virtual void Reserved4();
-    virtual void* Reserved5();
-    virtual const char* GetType() const = 0;
+typedef unsigned long u32;
+struct ResNameDataPT;
+struct AnmTexSrtTypeObj {
+public:
+    u32 GetTypeID() const;
+    const char* GetTypeName() const;
+private:
+    const ResNameDataPT* mName;
 };
-#pragma cplusplus reset
 
-#pragma cplusplus on
-struct AnmTexSrtProviderV5 {
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void* V5();
-    virtual const char* V6() const = 0;
+#ifndef NW4R_ANMTEXSRT_OBJ_DECLARED
+#define NW4R_ANMTEXSRT_OBJ_DECLARED
+struct AnmTexSrt_G3dObj {
+public:
+    virtual bool IsDerivedFrom(AnmTexSrtTypeObj other) const;
+    virtual void G3dProc(u32 task, u32 param, void* pInfo) = 0;
+    virtual ~AnmTexSrt_G3dObj();
+    virtual AnmTexSrtTypeObj GetTypeObj() const = 0;
+    virtual const char* GetTypeName() const;
 };
+#endif
 #pragma cplusplus reset
 
 // --- auto/text_80305A68.c
@@ -136,6 +136,7 @@ extern char lbl_804AE548[];
 extern char lbl_8048A4CF[];
 void* __dt__Q34nw4r3g3d6G3dObjFv(void* p, int flag);
 void* fn_803066F8(void* p);
+#pragma cplusplus on
 void* dtor_80306738(void* p)
 {
     if (p != 0) {
@@ -152,7 +153,7 @@ void* dtor_80306738(void* p)
     }
     return p;
 }
-#pragma pop
+#pragma cplusplus reset
 
 // --- auto/text_80306880.c
 #pragma push
