@@ -241,12 +241,9 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
     return (char*)count;
 }
 #pragma pop
-#undef SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo
-#define SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo
 char* CPackFile::GetFileType()
 {
-    unsigned int unused;
-    return LoadPackage((char*)this, &unused, 0);
+    return LoadPackage((char *)this, 0, 0);
 }
 
 #pragma name_mangling off
