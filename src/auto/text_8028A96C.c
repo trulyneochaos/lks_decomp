@@ -13,8 +13,8 @@ typedef struct {
     int val2;
 } Res8028A96C;
 
-extern char lbl_80556538[];
-extern char lbl_80556540[];
+extern char *lbl_80556538;
+extern char *lbl_80556540;
 extern const char lbl_804A9D68[];
 extern const char lbl_804A9D90[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
