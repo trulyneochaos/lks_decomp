@@ -11,24 +11,26 @@ typedef struct {
     int type;
     int flag;
 } Entry;
-int fn_8013BB20(int self, int arg, unsigned int n)
+int fn_8013BB20(char *self, int cursor, unsigned int count)
 {
-    int local;
-    int a, b, c, t;
-    Entry *e;
+    int index;
+    int lhs;
+    int rhs;
+    int different;
+    int *slot;
 
-    local = arg;
-    if (n != 3)
+    if (count != 3) {
         return -1;
-    a = fn_80133804(self, &local);
-    b = fn_801336B4(self, &local);
-    c = fn_801336B4(self, &local);
-    e = (Entry *)(*(int *)(self + 8) + a * 8);
-    if (b > c)
-        t = 0;
-    else
-        t = 1;
-    e->flag = t;
-    e->type = 2;
+    }
+    index = fn_80133804((int)self, &cursor);
+    lhs = fn_801336B4((int)self, &cursor);
+    rhs = fn_801336B4((int)self, &cursor);
+    different = 0;
+    if (lhs <= rhs) {
+        different = 1;
+    }
+    slot = *(int **)(self + 8) + index * 2;
+    slot[1] = different;
+    slot[0] = 2;
     return 0;
 }
