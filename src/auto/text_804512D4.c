@@ -276,8 +276,8 @@ extern float lbl_8055F8B4;
 #pragma sdata_threshold 0
 #pragma sdata_threshold 8
 typedef struct ExpTab { float a; float b; } ExpTab;
-extern ExpTab lbl_804D5E20[];
-extern ExpTab lbl_804D5F28[];
+extern ExpTab lbl_804D5E20[1];
+extern ExpTab lbl_804D5F28[1];
 float FExp__Q34nw4r4math6detailFf(float x);
 int fn_80453138(float *a, float *b);
 extern float fn_804528B0(void *, void *, int, int);
