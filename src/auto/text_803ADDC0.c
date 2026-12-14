@@ -1974,8 +1974,6 @@ void __DSP_insert_task(void* p);
 #pragma global_optimizer off
 void __DSP_remove_task(QNode* n);
 
-extern int lowIntType_80557F30;
-extern int lowDone_80557120;
 
 extern char saaTexRegion[];
 int GXGetTexObjFmt(void *p);
