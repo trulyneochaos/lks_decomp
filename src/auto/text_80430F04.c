@@ -253,7 +253,7 @@ public:
     virtual void vf16();
     virtual void vf17();
     virtual void vf18(void *);
-    virtual void vf19();
+    virtual void setManager(void *);
     virtual void vf20();
     virtual void vf21(void *);
     virtual void vf22(void *);
@@ -3369,7 +3369,8 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma optimization_level 4
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg)
 {
     extern char lbl_805541D0[];
@@ -3377,16 +3378,25 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
         void *obj;
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
-        if (*(void **)((char *)entry + 4) == lbl_805541D0)
-            obj = entry[1];
-        else
-            obj = 0;
+        void *type;
+        int found = 0;
+        obj = entry[0];
+        type = (*(void *(***)(void *))obj)[3](obj);
+        while (type) {
+            if (type == lbl_805541D0) {
+                found = 1;
+                break;
+            }
+            type = *(void **)type;
+        }
+        obj = found ? obj : 0;
         if (obj != 0) {
+            obj = entry[1];
             (*(void (***)(void *, int))obj)[0x14](obj, arg);
         }
     }
 }
-#pragma global_optimizer reset
+#pragma pop
 
 int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p) {
     return *(int*)(p + 0x24);
