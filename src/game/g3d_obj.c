@@ -5,6 +5,12 @@
 #pragma push
 extern char lbl_8048BC54[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+typedef struct G3dObj G3dObj;
+struct G3dObj {
+    void **vtable;
+    G3dObj *child;
+};
+#pragma push
 #pragma global_optimizer off
 void *fn_8031639C(void **self)
 {
