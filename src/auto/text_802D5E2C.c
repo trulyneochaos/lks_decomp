@@ -3,7 +3,8 @@
 
 typedef struct Draw Draw;
 struct Draw {
-    char pad[0x38];
+    void **vtbl;
+    char pad[0x30];
     int field3C;
     char pad2[0xa8];
     int fieldE8;
