@@ -1935,12 +1935,6 @@ unsigned char __GXIsGPFifoReady(void)
 }
 
 extern unsigned int BreakPointCB;
-extern int __GXCurrentThread_80558224;
-extern int GXOverflowSuspendInProgress_80558220;
-extern int __GXOverflowCount_80558214;
-extern unsigned int BreakPointCB_8055821C;
-typedef struct { char pad0[4]; int f4; int f8; int fc; int f10; } GXCPReg;
-extern GXCPReg* __cpReg_g;
 unsigned int GXSetBreakPtCallback(unsigned int value)
 {
     unsigned int old = BreakPointCB;
