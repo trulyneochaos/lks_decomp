@@ -728,7 +728,6 @@ void SISetSamplingRate(void* p)
 #pragma scheduling reset
 extern unsigned long SamplingRate_805582A8;
 extern int VIGetTvFormat(void);
-void SISetSamplingRate(void* p);
 void SIRefreshSamplingRate(void) {
     SISetSamplingRate((void*)SamplingRate_805582A8);
 }
