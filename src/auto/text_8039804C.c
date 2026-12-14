@@ -1815,7 +1815,9 @@ void __OSInterruptInit(void)
     local = *(unsigned int*)0x800000C8;
     mask = (old | 0xFFFFFFF0) | local;
     *(unsigned int*)0x800000C4 = mask;
-    if (SetInterruptMask((~(old | local) & 0x1D10) >> 4, mask) == 0)
+    mask = ~(old | local) & 0xFFFFFFFF;
+    __OSSetExceptionHandler(4, ExternalInterruptHandler);
+    if (SetInterruptMask((mask & 0x1D10) >> 4, (old | 0xFFFFFFF0) | local) == 0)
         OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
