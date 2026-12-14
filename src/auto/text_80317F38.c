@@ -3,6 +3,17 @@
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern int fn_80337C4C(int *out, int arg);
+extern char lbl_8049832E[], lbl_80498308[];
+extern char lbl_804982F8[], lbl_804982D2[];
+extern char lbl_804982C2[], lbl_8049829C[];
+extern char lbl_8049821F[], lbl_804981F9[];
+extern char lbl_8049828C[], lbl_80498266[];
+extern char lbl_80497FE8[], lbl_80497FC0[];
+extern char lbl_80497FB0[], lbl_80497F88[];
+extern char lbl_80498256[], lbl_8049822F[];
+extern char lbl_804AE768[], lbl_804AE740[];
+extern char lbl_804981E9[], lbl_804981C2[];
+extern char lbl_8049F2FF[], lbl_8049F2D8[];
 
 #define NW4R_MSG3 "NW4R:Failed assertion !((u32)p & 0x3)"
 #define NW4R_MSG "NW4R:Failed assertion !((u32)p & 0x1f)"
