@@ -207,29 +207,25 @@ float FExp__Q34nw4r4math6detailFf(float x)
 extern unsigned char ExpTab_804D5F28[];
 float FLog__Q34nw4r4math6detailFf(float x)
 {
-    int e;
-    int m;
-    int k;
-    int i;
-    float *entry;
-    volatile float y;
-    volatile float shift;
+    volatile float l, v;
+    float y, t, w;
+    int e, m;
 
-    e = (*(int *)&x >> 23) & 0xff;
-    m = (*(int *)&x & 0x007FFFFF) | 0x3F800000;
-    e = e - 127;
+    t = x;
+    l = 1.44269504f;
+    y = (*(int *)&t & 0x007FFFFF) | 0x3F800000;
+    e = t;
     y = y - 1.0f;
-    y = y * 1.44269504f;
-    shift = 1.44269504f + 0.0f;
-    y = y - shift;
-    shift = 127.0f;
-    m = *(int *)&y;
-    i = 0;
-    e = e;
-    k = (m << 23) & 0xFF800000;
-    k = k | (e & 0xff);
-    entry = (float *)(ExpTab_804D5F28 + (k * 8));
-    return 1.0f;
+    y = y * l;
+    v = y;
+    e = (e >> 23) - 127;
+    l = l + 0.0f;
+    y = y - l;
+    m = (*(int *)&y << 23) & 0xFF800000;
+    w = *(float *)&m;
+    m = m | (*(int *)&y & 0x1FE00000);
+    v = 1.44269504f;
+    return 1.44269504f;
 }
 
 float FrSqrt__Q24nw4r4mathFf(float x)
@@ -289,31 +285,29 @@ float fn_80451478(float x)
     return r;
 }
 
-void fn_804514D0(void *out, float x, void *work)
+float fn_804514D0(float *out, float x)
 {
     float f = __fabsf(x);
-    P2 *tbl;
+    float d, a, b;
     P2 *e;
-    float d, t, r;
     int i;
 
-    *(float *)work = f;
+    out[0] = f;
     if (f > lbl_8055F878) {
         do {
             f -= lbl_8055F878;
         } while (f > lbl_8055F878);
-        *(float *)work = f;
+        out[0] = f;
     }
-    i = *(volatile unsigned short *)work;
-    t = *(float *)work;
-    d = f - t;
-    tbl = (P2 *)sSinCosTbl__Q24nw4r4math;
-    e = (P2 *)((char *)tbl + ((i << 16) >> 24) * 16);
-    r = e[1].a * d + e[0].a;
+    i = *(unsigned short *)out & 0xff;
+    a = f - 0.0f;
+    e = (P2 *)((char *)sSinCosTbl__Q24nw4r4math + i * 16);
+    b = e[0].a + d * e[1].a;
+    *out = b;
     if (x < 0.0f) {
-        r = -r;
+        *out = -b;
     }
-    *(float *)out = r;
+    return b;
 }
 
 void fn_804516E4(float *dst, float *a, float *b, float t)
@@ -372,10 +366,9 @@ extern float lbl_8055F8B4;
 extern float lbl_8055F8B4;
 #pragma sdata_threshold 0
 #pragma sdata_threshold 8
-typedef struct ExpTab { float a; float b; } ExpTab;
-extern ExpTab lbl_804D5E20[1];
-extern ExpTab lbl_804D5F28[1];
 float FExp__Q34nw4r4math6detailFf(float x);
+extern float lbl_804D5E20[];
+extern float lbl_804D5F28[];
 int fn_80453138(float *a, float *b);
 extern float fn_804528B0(void *, void *, int, int);
 extern void Set__Q34nw4r4math7FRUSTUMFffffffRCQ34nw4r4math5MTX34(void *, void *, float, float, float, float, float, float);
