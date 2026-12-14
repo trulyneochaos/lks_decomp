@@ -7,6 +7,7 @@ extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *
 extern "C" void fn_803C7660(void *, void *, void *);
 extern "C" void fn_8022914C(void *);
 extern "C" void dtor_8009EF30(void *);
+extern "C" void fn_803C7660(void *, void *, void *);
 
 struct Entry {
     char data[0x68];
@@ -15,3 +16,21 @@ struct Entry {
     Entry();
     ~Entry();
 };
+
+extern "C" void fn_80229328(int *self, int a, int b, void *heap)
+{
+    int i;
+    Entry *array;
+
+    self[0] = (int)fn_8007342C((unsigned int)(a * 4), heap);
+    self[1] = a;
+    array = new (heap) Entry[b];
+    self[2] = (int)array;
+    self[3] = b;
+    for (i = 0; i < self[1]; i++) {
+        self[0 + i] = 0;
+    }
+    for (i = 0; i < self[3]; i++) {
+        (**(void (***)(Entry *))((char *)self[2] + i * 0x68))(array + i);
+    }
+}
