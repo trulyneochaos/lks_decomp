@@ -15,7 +15,19 @@ bool CPackInfo::SetPackFile(char* FilePointer)
 {
 	//Sets the Header Pointer (If the Header is Valid)
 	filePointer = NULL;
-	if(FilePointer == NULL || FilePointer[0] != 'P' || FilePointer[1] != 'C' || FilePointer[2] != 'K')
+	if(FilePointer == NULL)
+	{
+		return false;
+	}
+	if(FilePointer[0] != 'P')
+	{
+		return false;
+	}
+	if(FilePointer[1] != 'C')
+	{
+		return false;
+	}
+	if(FilePointer[2] != 'K')
 	{
 		return false;
 	}
@@ -31,11 +43,10 @@ void CPackInfo::SetPackHeader(PackHeaderAccess* File, CPackInfo* Info)
 {
 	PackFile* Pack = Info->filePointer;
 	File->Header = NULL;
-	if(Pack == NULL)
+	if(Pack != NULL)
 	{
-		return;
+		File->Header = reinterpret_cast<PackFileHeader*>(&Pack->Magic[0x20]);
 	}
-	File->Header = (PackFileHeader*)((char*)Pack + 0x20);
 }
 
 CPackInfo::PackHeaderAccess::PackHeaderAccess()
