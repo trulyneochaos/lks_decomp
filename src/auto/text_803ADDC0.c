@@ -1528,6 +1528,8 @@ extern unsigned char lbl_8055EF9A;
 extern unsigned char lbl_8055EF9B;
 extern char* lbl_80493F58[];
 extern char* lbl_80493F74[];
+extern unsigned long FatalFunc_80557F28;
+void DVDSetAutoFatalMessaging(unsigned long func);
 void __DVDShowFatalMessage(void) {
     char* message;
     char** messageList;
@@ -1695,6 +1697,33 @@ extern unsigned long retraceCount;
 unsigned long VIGetRetraceCount(void)
 {
     return retraceCount;
+}
+
+extern unsigned int CurrTvMode_80557FD0;
+int VIGetTvFormat(void)
+{
+    int tvMode;
+    int enabled;
+
+    enabled = OSDisableInterrupts();
+    switch (CurrTvMode_80557FD0) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        tvMode = 0;
+        break;
+    case 6:
+    case 7:
+    case 8:
+    default:
+        tvMode = 1;
+        break;
+    }
+    OSRestoreInterrupts(enabled);
+    return tvMode;
 }
 
 unsigned char VIGetScanMode(void)
