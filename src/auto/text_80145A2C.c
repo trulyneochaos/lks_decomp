@@ -25,13 +25,15 @@ void fn_8006759C(void *, void *);
 #pragma use_lmw_stmw on
 void fn_80145B2C(void *);
 
+#pragma optimize_for_size on
 extern "C" int fn_80145A2C(char *self)
 {
     switch (*(int *)(self + 0xd4)) {
     case 0:
         if (fn_80151144(self + 0x1c) != 0) {
+            int *t = (int *)lbl_80557800;
             void *o = *(void **)(self + 0x10);
-            void *e = fn_8014E8E0(lbl_80557800, ((VObj80145A2C *)o)->v28());
+            void *e = fn_8014E8E0(t, ((VObj80145A2C *)o)->v28());
             fn_80145BC8(self, (short)fn_8014D1C8(e), 0, 0);
             fn_8014D614(e, 0, 0);
             fn_8006759C(fn_800651A8(), fn_8014D68C(e, 2));
@@ -48,3 +50,4 @@ extern "C" int fn_80145A2C(char *self)
     }
     return 1;
 }
+#pragma optimize_for_size reset
