@@ -16,6 +16,7 @@ extern char lbl_8049711C[];
 extern char lbl_80554F0C;
 extern char lbl_805558DC;
 extern char lbl_8049C6A0[];
+extern unsigned char lbl_8055A313;
 
 void fn_801167B4(char* self, int a, int b, int c)
 {
