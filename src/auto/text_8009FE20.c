@@ -1,6 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma cplusplus on
+struct Object8009FE70 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual int invoke();
+};
+#pragma cplusplus off
+
 void fn_80224F60(void *);
 void fn_80224DA4(void *);
 void fn_8009FE20(char *p) {
