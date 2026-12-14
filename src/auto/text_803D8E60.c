@@ -698,6 +698,68 @@ int TRKInitializeDispatcher(void);
 extern void usr_puts_serial(const char *msg);
 extern const char lbl_804950C8[];
 
+extern void TRK_memset(void *dst, int val, unsigned long n);
+unsigned int trk_next_id(unsigned int *seq);
+int TRKDoStop(void)
+{
+    unsigned char msg[0x40];
+    int replyError;
+
+    switch (TRKTargetStop()) {
+    case 0x196:
+        replyError = 0x21;
+        break;
+    case 0x1F0:
+        replyError = 0x22;
+        break;
+    case 0x211:
+        replyError = 0x20;
+        break;
+    case 0:
+        replyError = 0;
+        break;
+    default:
+        replyError = 1;
+        break;
+    }
+
+    TRK_memset(msg, 0, 0x40);
+    msg[4] = 0x80;
+    *(unsigned int *)(msg + 0xc) = trk_next_id(g_CurrentSequence);
+    *(unsigned int *)msg = sizeof(msg);
+    msg[8] = (unsigned char)replyError;
+    *(unsigned int *)(msg + 0xc) = trk_next_id(g_CurrentSequence);
+    TRKWriteUARTN(msg, sizeof(msg));
+    return 0;
+}
+
+#pragma push
+#pragma scheduling off
+int TRKDoContinue(void)
+{
+    unsigned char msg[0x40];
+
+    if (TRKTargetStopped() != 0) {
+        TRK_memset(msg, 0, 0x40);
+        msg[4] = 0x80;
+        *(unsigned int *)(msg + 0xc) = trk_next_id(g_CurrentSequence);
+        *(unsigned int *)msg = 0x40;
+        msg[8] = 0;
+        *(unsigned int *)(msg + 0xc) = trk_next_id(g_CurrentSequence);
+        TRKWriteUARTN(msg, 0x40);
+    } else {
+        TRK_memset(msg, 0, 0x40);
+        msg[4] = 0x80;
+        *(unsigned int *)(msg + 0xc) = trk_next_id(g_CurrentSequence);
+        *(unsigned int *)msg = 0x40;
+        msg[8] = 0x16;
+        *(unsigned int *)(msg + 0xc) = trk_next_id(g_CurrentSequence);
+        TRKWriteUARTN(msg, 0x40);
+        TRKTargetContinue();
+    }
+    return 0;
+}
+
 int TRKDoSupportMask(void)
 {
     return 0x0;
