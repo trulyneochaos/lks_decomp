@@ -14,6 +14,7 @@ extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80473AA8[];
 extern char *lbl_80473A48[];
+extern char *lbl_80473900[];
 extern int (*lbl_805575D8)(int, int, void *, int);
 extern void *lbl_805575DC;
 extern char lbl_80555040[];
@@ -23,3 +24,50 @@ extern int sprintf(char *buf, const char *fmt, ...);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3E98(void *manager, int id);
 extern int fn_80115464(void *obj);
+
+int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
+{
+    int i;
+    char buf[0x40];
+    void *obj;
+    unsigned char v;
+    int ret;
+    float f;
+
+    if (self->unk_0 == 0) {
+        i = self->unk_4;
+    } else {
+        char *ptr[4];
+        ptr[0] = lbl_80473A48[0];
+        ptr[1] = lbl_80473A48[1];
+        ptr[2] = lbl_80473A48[2];
+        ptr[3] = lbl_80473A48[3];
+        i = self->unk_0;
+        sprintf(buf, lbl_8049D6D8, ptr[0], ptr[i]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8((int)lbl_805575DC, (int)buf, self, param_2);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        i = 0;
+    }
+    obj = fn_800B3E98(fn_800AEE70(), i);
+    if (obj == 0) {
+        OSReport(lbl_80473AA8 + 0x2b, i);
+        return 0;
+    }
+    f = (*(float (***)(void))((char *)obj + 0x10))[0x37]();
+    ret = 0;
+    if (self->unk_8 == 3) {
+        if (self->unk_C != 0) {
+            ret = 1;
+        }
+    }
+    if (ret != 0) {
+        if (*(int *)self->unk_C == 1) {
+            *(float *)((char *)self->unk_C + 4) = *(float *)&f;
+            return 1;
+        }
+    }
+    return ret;
+}
