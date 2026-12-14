@@ -377,6 +377,7 @@ extern void bte_hcisu_close(void);
 extern void GKI_shutdown(void);
 extern unsigned char ConfBuf_805103A0[];
 extern unsigned char gki_cb[];
+extern char lbl_804C8E90[];
 extern unsigned char bta_sys_cb[];
 extern void WUDRegisterAllocator();
 extern unsigned char btu_count;
@@ -1471,6 +1472,56 @@ unsigned char SCGetWpadSensorBarPosition(void);
 unsigned char SCGetWpadSpeakerVolume(void);
 
 int SCSetWpadSpeakerVolume(int a);
+
+int __SCF1(void* type, char* buf, int sz)
+{
+    int match = 0;
+    unsigned char* str;
+    unsigned int i;
+    unsigned int pos;
+
+    {
+        char* s = (char*)type;
+        unsigned int p = 0;
+        int m = 0;
+        unsigned int n;
+        for (n = 0; n < 128; n++) {
+            unsigned char c = *(unsigned char*)(0x80003800 + n);
+            if (c == 0)
+                break;
+            if (s[p] == '=' && c == 0x3d) {
+                m = 1;
+                break;
+            }
+            pos = (s[p] == c) ? p + 1 : 0;
+            p = pos;
+        }
+        if (m)
+            n++;
+        i = n;
+        match = m;
+    }
+    str = (unsigned char*)type;
+    (void)str;
+    (void)match;
+    (void)i;
+    (void)pos;
+    while (sz > 0) {
+        unsigned char c = *(unsigned char*)(0x80003800 + i);
+        if (c != 0) {
+            unsigned char d = c ^ (unsigned char)i;
+            if (d != '\r' && d != '\n') {
+                *buf++ = d;
+                sz--;
+                i++;
+                continue;
+            }
+        }
+        *buf = 0;
+        return 1;
+    }
+    return 0;
+}
 
 signed char SCGetProductArea(void)
 {
