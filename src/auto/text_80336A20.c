@@ -31,7 +31,7 @@ Unk80336A20_3 *fn_803368C4(Unk80336A20_0 *);
 int fn_803364F8(Unk80336A20_0 *);
 int fn_80336940(Unk80336A20_1 **);
 int fn_80090AD4(void *, void *);
-void fn_80336274(Unk80336A20_0 *, Unk80336A20_1 **, int *);
+void fn_80336274(Unk80336A20_0 *, int *, int *);
 int fn_80336A20(Unk80336A20_0 *a, Unk80336A20_1 **b, Unk80336A20_2 *c, Unk80336A20_1 *d)
 {
     Unk80336A20_1 *v;
