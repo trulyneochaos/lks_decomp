@@ -1,14 +1,5 @@
 extern unsigned char _speakerVolume;
 
-typedef struct RFC_CB_s {
-    unsigned char pad0[0x65];
-    unsigned char max_chan;
-    unsigned char pad66[0x398];
-    unsigned char scn;
-    unsigned char pad3ff[0xf];
-    unsigned char trace;
-} RFC_CB;
-
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
