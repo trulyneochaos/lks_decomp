@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8020A620(void);
-extern int lbl_80462DE8[][4];
+extern void *lbl_80462DE8[];
 extern void *fn_80053C18(void *self, int id);
 extern float fn_8020CBD0(unsigned char x);
 extern double cos(double x);
@@ -21,17 +21,17 @@ typedef struct {
     unsigned char kind;
 } Entry;
 
-void fn_800D05B8(Entry *self, void *arg)
+void fn_800D05B8(void *self, void *arg)
 {
     int *entry;
     unsigned char kind;
     float a, s, c;
     float out[3];
-    int *e2;
+    int i;
 
     fn_8020A620();
-    e2 = lbl_80462DE8[*(int *)((char *)arg + 0x40)];
-    entry = fn_80053C18(e2, 0);
+    i = *(int *)((char *)arg + 0x40);
+    entry = fn_80053C18(((int **)lbl_80462DE8)[i], 0);
     *(int *)((char *)self + 0) = entry[3];
     *(int *)((char *)self + 4) = entry[4];
     *(int *)((char *)self + 8) = entry[5];
