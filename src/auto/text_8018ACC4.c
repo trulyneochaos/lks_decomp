@@ -9,6 +9,15 @@ extern "C" void fn_8018ACC4(unsigned char *obj)
     obj[4] = 1;
 }
 
+extern "C" void fn_8018ACD0(V *obj, int arg)
+{
+    if (obj->state != 1)
+        return;
+    obj->state = 2;
+    if (arg != 0)
+        obj->v5();
+}
+
 extern "C" void fn_8018AD00(void)
 {
 }
