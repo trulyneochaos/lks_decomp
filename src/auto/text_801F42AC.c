@@ -4,7 +4,7 @@
 extern const char *lbl_80473548[4];
 extern const char lbl_8049D6C8[];
 extern const char lbl_8049D6D8[];
-extern void lbl_805575D8(int a, char *b);
+extern void (*lbl_805575D8)(int a, char *b);
 extern int lbl_805575DC;
 extern const char *lbl_80555040;
 extern int lbl_80557568;
