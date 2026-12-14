@@ -29,7 +29,7 @@ void fn_80128ADC(Obj80128ADC *self)
         v.x = fn_80451410(lbl_8055A628 * self->x) * self->mtx[0];
         v.y = fn_80451410(lbl_8055A628 * self->y) * self->mtx[4];
         v.z = fn_80451410(lbl_8055A628 * self->z) * self->mtx[8];
-        MTX34Trans(self->mtx, self->mtx, &v);
+        MTX34Trans(self->mtx, (const float *)self->unk_0x10, &v);
         self->x += lbl_8055A668;
         self->y += lbl_8055A66C;
         self->z += lbl_8055A670;
