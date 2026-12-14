@@ -7,8 +7,8 @@ extern "C" void *fn_8007342C(int size);
 extern "C" void fn_8007351C(void *p, void *arg);
 extern "C" void *__construct_new_array(void *p, void *ctor, void *dtor, int a, int b);
 extern "C" void fn_803C7660(int a, int b, int c);
-extern void fn_80209288();
-extern void fn_80208170();
+extern "C" void fn_80209288();
+extern "C" void fn_80208170();
 extern void *lbl_80557990;
 extern int lbl_804DF314[8];
 extern unsigned short lbl_80557998;
@@ -21,8 +21,7 @@ extern "C" void fn_803C7660(int a, int b, int c);
 extern "C" int fn_80208080(int a, int b)
 {
     int id = fn_80052AA4((const int *)b);
-    void *p;
-    void *obj;
+    void *p = 0;
     int *arr = lbl_804DF314;
     void *pool;
 
@@ -39,10 +38,9 @@ extern "C" int fn_80208080(int a, int b)
                 fn_803C7660(0, 0, 0);
             }
         }
-        arr[1] = (int)p;
+        lbl_804DF314[1] = (int)p;
     }
-    if (a > 1) {
-        obj = lbl_80557990;
+    if ((unsigned int)a > 1) {
         lbl_80557998 = (unsigned short)fn_80052AA4((const int *)(b + 8));
     }
     lbl_80557994 = 0;
