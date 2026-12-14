@@ -21,9 +21,9 @@ typedef struct Buf2D0C {
     unsigned char b1;
     unsigned char b2;
     unsigned char b3;
-    unsigned char pad[4];
-    unsigned char str[4];
+    unsigned char pad[7];
     unsigned int len;
+    unsigned char str[4];
 } Buf2D0C;
 
 extern "C" int fn_80142D0C(void *self, unsigned int arg)
