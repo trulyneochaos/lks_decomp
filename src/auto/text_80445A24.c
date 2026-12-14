@@ -10,6 +10,19 @@ public:
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21();
 };
+struct V4 { float x0, y0, x1, y1; };
+class DrawObject : public VObj {
+public:
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25(long long *, V4 *, int);
+    virtual void v26(long long *, int *, V4 *, int);
+    virtual void v27(long long *, int *, V4 *, int);
+    virtual void v28(long long *, int *, V4 *, int);
+};
+extern "C" long long fn_80443CE8(void *);
+extern "C" void fn_80447D7C(V4 *, int, int, int *);
 extern "C" int fn_80443AB0(void*);
 extern "C" void fn_80443B28(void*, int, int, int);
 struct B4 { unsigned char a, b, c, d; };
@@ -49,14 +62,14 @@ extern "C" char *fn_80445C34(char *p, int del)
             for (int i = 0; i < *(unsigned char *)(p + 0x100); ++i) {
                 char *obj = (*(char ***)(p + 0xfc))[2*i+1];
                 (*(void (***)(void *, int))obj)[2](obj, -1);
-                fn_803DF160(lbl_80554200, (*(char ***)(p + 0xfc))[2*i+1]);
+                fn_803DF160(lbl_80554200[0], (*(char ***)(p + 0xfc))[2*i+1]);
             }
-            fn_803DF160(lbl_80554200, *(char **)(p + 0xfc));
+            fn_803DF160(lbl_80554200[0], *(char **)(p + 0xfc));
         }
         char *child = *(char **)(p + 0x28);
-        if (child && !child[0x54]) {
+        if (child && !*(unsigned char *)(child + 0x54)) {
             (*(void (***)(void *, int))child)[2](child, -1);
-            fn_803DF160(lbl_80554200, *(char **)(p + 0x28));
+            fn_803DF160(lbl_80554200[0], *(char **)(p + 0x28));
             *(char **)(p + 0x28) = 0;
         }
         fn_8043DC78(p + 0xf4);
@@ -194,18 +207,7 @@ void fn_80447EA4(VObj *o)
 }
 
 struct V2 { float x, y; };
-struct V4 { float x0, y0, x1, y1; };
-class DrawObject : public VObj {
-public:
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25(long long *, V4 *, int);
-    virtual void v26(long long *, int *, V4 *, int);
-    virtual void v27(long long *, int *, V4 *, int);
-    virtual void v28(long long *, int *, V4 *, int);
-};
-extern "C" long long fn_80443CE8(void *);
+
 extern "C" void fn_80442D7C(V2 *out, int a, int b);
 
 extern "C" void fn_80447D7C(V4 *out, int unused, int type, int *p)
