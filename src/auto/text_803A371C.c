@@ -1236,7 +1236,7 @@ void __OSInitIPCBuffer(void)
 }
 
 typedef void (*ResetCb)(void);
-extern volatile ResetCb ResetCallback_80557E04;
+extern ResetCb ResetCallback_80557E04;
 extern int StmEhRegistered_80557DF8;
 extern int StmEhDesc_80557DF4;
 extern unsigned char StmEhInBuf_804F1B00[];
