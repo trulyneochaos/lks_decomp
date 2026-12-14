@@ -24,5 +24,33 @@ char *fn_802ECFBC(void *self, char *src, unsigned int n)
     return src;
 }
 
+#pragma push
+#pragma optimize_for_size on
+char *fn_802ED000(void *self, char *b)
+{
+  int n = 0;
+  char *p = b;
+  for (; n < 3; n++)
+  {
+    if (!(*p))
+    {
+      break;
+    }
+    while (((int) (*p)) != '\n')
+    {
+      if (!(*p))
+      {
+        break;
+      }
+      p++;
+    }
+
+    p++;
+  }
+
+  p[-1] = 0;
+  return b;
+}
+#pragma pop
 void fn_802ED04C(void) {
 }
