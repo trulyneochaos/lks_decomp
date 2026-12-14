@@ -16,3 +16,13 @@ public:
 };
 
 extern "C" int fn_802C52A0(V *, int);
+
+extern "C" int fn_802C3228(V *o, short *p) {
+    if (o->b19 == 0x32 && o->v10() == 2) {
+        if (fn_802C52A0(o, *p) != 0) {
+            o->b30 = 1;
+            return 1;
+        }
+    }
+    return 0;
+}
