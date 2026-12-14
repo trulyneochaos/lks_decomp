@@ -31,3 +31,12 @@ public:
     unsigned char pad_0x0[8];
     CVt* unk8;
 };
+
+extern "C" int fn_800862F4(CItem* self);
+extern "C" void fn_80088708(COwner* self, CItem* it, int arg)
+{
+    if (it != 0) {
+        CVt* vt = self->unk8;
+        vt->v13(arg, fn_800862F4(it));
+    }
+}
