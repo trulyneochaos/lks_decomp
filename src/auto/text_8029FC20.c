@@ -5,3 +5,5 @@ typedef struct {
     int b;
     int c;
 } S;
+
+typedef struct { int x, y, z; } Vec3;
