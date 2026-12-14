@@ -2670,16 +2670,15 @@ void l2c_link_segments_xmitted(void *msg)
         return;
     }
 
-    if (*(unsigned int *)(p_lcb + 4) != 4) {
+    if (*(int *)(p_lcb + 4) == 4) {
+        *(unsigned short *)(p + 0xa2) = 0;
+        GKI_enqueue_head(p_lcb + 0x44, msg);
+        p_lcb[0x40] = 0;
+
+        l2c_link_check_send_pkts(p_lcb, 0, 0);
+    } else {
         GKI_freebuf(msg);
-        return;
     }
-
-    *(unsigned short *)(p + 0xa2) = 0;
-    GKI_enqueue_head(p_lcb + 0x44, msg);
-    p_lcb[0x40] = 0;
-
-    l2c_link_check_send_pkts(p_lcb, 0, 0);
 }
 
 void l2c_link_role_change_failed(void)
