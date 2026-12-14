@@ -14,17 +14,17 @@ typedef struct {
 
 extern float lbl_80558AC8;
 extern char *strcpy(char *, const char *);
-int fn_80082210(unsigned char *p, const char *name, float value)
+int fn_80082210(List82210 *p, const char *name, float value)
 {
-    char *entry;
+    Entry82210 *entry;
     if (!name) return 0;
-    if (*p >= 64) return 0;
-    entry = (char *)p + *p * 40 + 4;
-    entry[0] = 0;
-    *(int *)(entry + 32) = -1;
-    *(float *)(entry + 36) = lbl_80558AC8;
-    strcpy(entry, name);
-    *(float *)(entry + 36) = value;
-    (*p)++;
+    if (p->count >= 64) return 0;
+    entry = &p->entries[p->count];
+    entry->name[0] = 0;
+    entry->index = -1;
+    entry->value = 0.0f;
+    strcpy(entry->name, name);
+    entry->value = value;
+    p->count++;
     return 1;
 }
