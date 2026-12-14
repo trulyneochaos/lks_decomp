@@ -30,9 +30,10 @@ typedef struct Obj {
 } Obj;
 
 typedef struct VObj {
-    u8 pad0[0x2c0];      /* 0x00 */
+    u8 pad0[0x50];       /* 0x00 */
+    Vec pos;             /* 0x50 */
+    u8 pad5c[0x264];     /* 0x5c */
     void **field2C0;     /* 0x2c0 */
-    u8 pad2c4[0xc];      /* 0x2c4 */
     u32 field2D0;        /* 0x2d0 */
     u8 pad2d4[4];        /* 0x2d4 */
     int field2D8;        /* 0x2d8 */
