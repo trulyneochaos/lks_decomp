@@ -26,7 +26,7 @@ extern "C" int fn_802672C0(unsigned long* self)
     struct Prefix { int words[3]; };
     struct Base { int word; };
     struct Object : Prefix, Base {};
-    Object* p = static_cast<Object*>(static_cast<Base*>(fn_80122A28(self, 0, 0)));
+    Object* p = static_cast<Object*>(static_cast<Base*>(*lbl_80557778));
     if (p == 0) {
         return 0;
     }
