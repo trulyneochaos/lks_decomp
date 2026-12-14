@@ -30,7 +30,7 @@ int fn_8015D464(void *self);
 
 int fn_802C34B4(WStr *str, void *arg2, int arg3)
 {
-    u16 type = 0x15;
+    int type = 0x15;
     switch (fn_802B695C(str)) {
     case 9:
         break;
