@@ -1168,6 +1168,7 @@ typedef struct OSThreadQueue {
     OSThread* head;
     OSThread* tail;
 } OSThreadQueue;
+extern volatile int RunQueueBits_80557DD8;
 extern OSThreadQueue RunQueue[32];
 extern volatile int RunQueueBits_80557DD8;
 void OSExitThread(void *thread)
