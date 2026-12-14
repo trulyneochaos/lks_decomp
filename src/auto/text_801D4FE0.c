@@ -24,6 +24,22 @@ typedef struct {
     float valB;
 } Arg801D4FE0;
 
+static void fn_801D4FE0_report(int mode) {
+    char* names[4];
+    char buf[0x40];
+
+    names[0] = lbl_80473058.name[0];
+    names[1] = lbl_80473058.name[1];
+    names[2] = lbl_80473058.name[2];
+    names[3] = lbl_80473058.name[3];
+    sprintf(buf, lbl_8049D6D8, names[mode]);
+    if (lbl_805575D8 != 0) {
+        lbl_805575D8(lbl_805575DC, buf);
+    }
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+}
+
 int fn_801D4FE0(Arg801D4FE0* p) {
     float a;
     float b;
@@ -33,9 +49,10 @@ int fn_801D4FE0(Arg801D4FE0* p) {
     if (p->modeA == 1) {
         a = p->valA;
     } else {
-        Tbl801D4FE0 t = lbl_80473058;
+        Tbl801D4FE0 t[1];
         char buf[0x40];
-        sprintf(buf, lbl_8049D6D8, t.name[p->modeA]);
+        t[0] = lbl_80473058;
+        sprintf(buf, lbl_8049D6D8, t[0].name[p->modeA]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -46,9 +63,10 @@ int fn_801D4FE0(Arg801D4FE0* p) {
     if (p->modeB == 1) {
         b = p->valB;
     } else {
-        Tbl801D4FE0 t2 = lbl_80473058;
+        Tbl801D4FE0 t2[1];
         char buf2[0x40];
-        sprintf(buf2, lbl_8049D6D8, t2.name[p->modeB]);
+        t2[0] = lbl_80473058;
+        sprintf(buf2, lbl_8049D6D8, t2[0].name[p->modeB]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
         }
