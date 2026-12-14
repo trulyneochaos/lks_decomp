@@ -1943,7 +1943,7 @@ unsigned int DSPCheckMailToDSP(void)
 
 unsigned int DSPCheckMailFromDSP(void)
 {
-    return (*(unsigned short *)((char *)0xCC000000 + 0x5004) >> 1) & 1;
+    return (*(unsigned short *)((char *)0xCC000000 + 0x5004) & 0x8000) != 0;
 }
 
 unsigned int DSPReadMailFromDSP(void)
