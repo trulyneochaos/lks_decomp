@@ -1921,6 +1921,7 @@ void __BS2DVDLowCallback(int arg0) {
 extern unsigned int LastResetEnd;
 extern unsigned int lbl_80557EEC;
 unsigned long DVDLowGetCoverRegister(void);
+extern unsigned int LastResetEnd_80557EE8;
 unsigned int __DVDGetCoverStatus(void)
 {
     unsigned long reg;
@@ -1934,7 +1935,7 @@ unsigned int __DVDGetCoverStatus(void)
         return 0;
     }
     reg = DVDLowGetCoverRegister();
-    time = __OSGetSystemTime() - *(long long*)&LastResetEnd;
+    time = __OSGetSystemTime() - (long long)(((unsigned long long)LastResetEnd_80557EE8 << 32) | lbl_80557EEC);
     if (time < (*(unsigned int*)0x800000F8 >> 2) / 1000 * 100) {
         return 0;
     }
@@ -2022,28 +2023,25 @@ void cbForStateReset(unsigned int intType)
     }
 }
 
+extern volatile unsigned int CommandInfoCounter_80557E80;
 void stateDownRotation(void)
 {
     int level;
     unsigned int *p;
-    unsigned int i;
     unsigned int tick;
 
     DVDLowClearCoverInterrupt(0);
     level = OSDisableInterrupts();
-    if (CommandInfoCounter >= 5) {
-        CommandInfoCounter = 0;
+    if (CommandInfoCounter_80557E80 >= 5) {
+        CommandInfoCounter_80557E80 = 0;
     }
     p = (unsigned int *)__ErrorInfo;
-    i = CommandInfoCounter;
-    *(unsigned int *)((char *)p + i * 0x14 + 0x1c) = 0x25;
-    *(unsigned int *)((char *)p + i * 0x14 + 0x20) = 0;
-    *(unsigned int *)((char *)p + i * 0x14 + 0x24) = 0;
+    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x1c) = 0x25;
+    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x20) = 0;
+    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x24) = 0;
     tick = OSGetTick();
-    i = CommandInfoCounter;
-    *(unsigned int *)((char *)p + i * 0x14 + 0x2c) = tick;
-    i = CommandInfoCounter;
-    CommandInfoCounter = i + 1;
+    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = tick;
+    CommandInfoCounter_80557E80++;
     OSRestoreInterrupts(level);
     DVDLowSetMaximumRotation(0x20000, cbForStateDownRotation);
 }
@@ -2255,12 +2253,11 @@ void cbForNandSeek(unsigned int addr)
 void cbForNandSeek2(unsigned int addr)
 {
     char *base = NandInfo;
+    char *block;
     unsigned int i;
-    int unused;
 
     if (addr == 0x80) {
-        char *block = base + 0x1e0;
-
+        block = base + 0x1e0;
         i = *(int*)(block + 0x18);
         i = (i + 1) % 7;
         *(int*)(block + 0x18) = i;
@@ -2391,16 +2388,14 @@ void cbForNandCreate(int result)
 int NANDPrivateCreateAsync2(const char* path, int perm, int attr, void* cb, void* arg);
 void cbForNandCreateDir(int result)
 {
-    extern char NandInfo[];
-    extern char lbl_804C0570[];
-    extern int NANDPrivateCreateAsync(const char*, void*, int, void*, void*);
-
-    if (result != 0 && result == -6) {
-        if (NANDPrivateCreateAsync(lbl_804C0570, (void*)0x3f, 0, cbForNandCreate, NandCb_804F6C6C) != 0) {
-            if (Callback != 0) {
-                Callback(2, 0);
+    if (result != 0) {
+        if (result == -6) {
+            if (NANDPrivateCreateAsync(lbl_804C0570, (void*)0x3f, 0, cbForNandCreate, NandCb) != 0) {
+                if (Callback != 0) {
+                    Callback(2, 0);
+                }
+                return;
             }
-            return;
         }
     }
     if (Callback != 0) {
