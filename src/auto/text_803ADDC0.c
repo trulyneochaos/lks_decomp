@@ -1676,10 +1676,39 @@ void setHorizontalRegs(unsigned char *p)
     *(unsigned short *)(r9 + 8) = (a >> 9) | (b << 1);
 }
 
+void __DVDShowFatalMessage(void);
+extern unsigned char HorVer_804F70F0[];
+extern unsigned int FBSet_80557FB0;
+extern void setFbbRegs(unsigned char*, unsigned char*, unsigned char*, unsigned char*, unsigned char*);
+void VISetNextFrameBuffer(unsigned char* fb)
+{
+    int enabled;
+
+    enabled = OSDisableInterrupts();
+    *(unsigned char**)(HorVer_804F70F0 + 0x30) = fb;
+    FBSet_80557FB0 = 1;
+    setFbbRegs(HorVer_804F70F0, HorVer_804F70F0 + 0x34, HorVer_804F70F0 + 0x38, HorVer_804F70F0 + 0x4c, HorVer_804F70F0 + 0x50);
+    OSRestoreInterrupts(enabled);
+}
+
 extern unsigned long retraceCount;
 unsigned long VIGetRetraceCount(void)
 {
     return retraceCount;
+}
+
+unsigned char VIGetScanMode(void)
+{
+    int enabled = OSDisableInterrupts();
+    unsigned char mode;
+
+    if ((*(volatile unsigned short *)0xCC00206C & 1) == 1) {
+        mode = 2;
+    } else {
+        mode = (*(volatile unsigned short *)0xCC002002 & 4) != 0;
+    }
+    OSRestoreInterrupts(enabled);
+    return mode;
 }
 
 unsigned char VIGetDTVStatus(void)
