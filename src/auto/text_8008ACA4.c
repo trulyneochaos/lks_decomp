@@ -13,6 +13,7 @@ extern int fn_8008FB58(int *, unsigned int);
 extern int fn_8008FBA8(int *, int *);
 extern char lbl_804D6FBC[];
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 int fn_8008ACA4(int *self, Item *item)
 {
