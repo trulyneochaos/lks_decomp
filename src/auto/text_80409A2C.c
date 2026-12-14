@@ -1578,7 +1578,7 @@ void LogMsg_2(const char* fmt);
 
 void LogMsg_3(const char* fmt);
 
-void LogMsg_4(const char* fmt);
+void LogMsg_4(unsigned int mask, const char *fmt, unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4);
 
 void LogMsg_5(const char* fmt);
 
@@ -2525,6 +2525,33 @@ void Port_TimeOutCloseMux(unsigned int id)
         i++;
         p += 0xa4;
     } while (i < 5);
+}
+
+unsigned int port_rfc_send_tx_data(unsigned char *p_port)
+{
+    char *p_buf;
+    unsigned int event = 0;
+    extern void RFCOMM_DataReq(unsigned char *, unsigned int, int);
+
+    while (*(unsigned int *)(p_port + 0x28)) {
+        p_buf = (char *)GKI_dequeue((int *)(p_port + 0x18));
+        if (p_buf == 0)
+            break;
+        if (rfc_cb[0x414] >= 4)
+            LogMsg_0(0x90003, lbl_804CD534);
+        *(unsigned int *)(p_port + 0x28) -= *(unsigned short *)(p_buf + 2);
+        RFCOMM_DataReq(*(unsigned char **)(p_port + 0x6c), p_port[0xd], (int)p_buf);
+        event |= 0x4000;
+        if (*(unsigned int *)(p_port + 0x28))
+            continue;
+        event |= 4;
+        goto done;
+    }
+    event |= 4;
+done:
+    if (!p_port[0x24] && *(void **)(p_port + 0x6c) != 0 && !*(unsigned char *)(*(char **)(p_port + 0x6c) + 0x71))
+        event |= port_flow_control_user(p_port);
+    return event & *(unsigned int *)(p_port + 0x88);
 }
 
 extern const char lbl_804CD6A8[];
