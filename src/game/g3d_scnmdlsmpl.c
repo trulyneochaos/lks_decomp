@@ -3,6 +3,10 @@
 
 #pragma push
 #pragma cplusplus on
+struct ScnMdlAnmObj {
+    virtual ~ScnMdlAnmObj();
+    virtual void G3dProc(unsigned, unsigned, void *);
+};
 struct ScnMdlCallback {
     virtual ~ScnMdlCallback();
 };
