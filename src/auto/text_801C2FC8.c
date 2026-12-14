@@ -40,18 +40,3 @@ void fn_801C2FC8(char *self, char *msg)
         }
     }
 }
-typedef struct {
-    char pad0[4];
-    char *buf;
-    unsigned short unk8;
-    unsigned short len;
-    float unkc;
-    char pad10[0x0a4];
-    float unkb4;
-    int unkb8;
-    char padbc[4];
-    int unkc0;
-    char padc4[0xc];
-    char unkd0;
-    char unkd1;
-} Buf;
