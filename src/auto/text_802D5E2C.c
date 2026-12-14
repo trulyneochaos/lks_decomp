@@ -12,7 +12,7 @@ struct Draw {
 typedef struct Scn Scn;
 struct Scn {
     char pad[0x4];
-    int (*v1C)(Scn *);
+    void *v0;
 };
 
 extern void CalcView__Q34nw4r3g3d7ScnRootFv(void *);
