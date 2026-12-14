@@ -3,8 +3,8 @@
 #pragma use_lmw_stmw on
 extern float fn_8013375C(void *self, void *key);
 int fn_80133804(void *self, void *key);
-#pragma push
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_8013BD68(void *self, int key, unsigned int type)
 {
     int idx;
@@ -28,4 +28,3 @@ int fn_8013BD68(void *self, int key, unsigned int type)
     e[0] = 2;
     return 0;
 }
-#pragma pop
