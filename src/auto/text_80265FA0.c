@@ -26,6 +26,7 @@ int fn_80265FA0(S80265FA0 *arg)
     char buf[64];
     void *names[4];
     int idx;
+    int r;
     void *out;
 
     if (p == 0) {
