@@ -2432,6 +2432,8 @@ void PORT_StartInd(void *self)
 
 unsigned int port_rfc_send_tx_data(unsigned char *p_port);
 
+extern const char lbl_804CD534[];
+
 #pragma global_optimizer off
 void PORT_ControlCnf(unsigned char *self)
 {
