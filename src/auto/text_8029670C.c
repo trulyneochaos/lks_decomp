@@ -18,4 +18,4 @@ typedef struct unk_8029670C {
     int unk_16c;
 } unk_8029670C;
 
-extern unsigned long long __div2i(unsigned long long, unsigned int, unsigned int);
+unsigned long long __div2i(unsigned long long, unsigned int, unsigned int, unsigned int);
