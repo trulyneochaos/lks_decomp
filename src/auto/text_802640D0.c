@@ -26,7 +26,7 @@ public:
     virtual void v18();
     virtual void v19();
     virtual void v20();
-    virtual void v21();
+    virtual int v21();
     virtual void v22();
     virtual void v23();
     char pad[0x5f8];
@@ -44,12 +44,12 @@ extern "C" int fn_802640D0(CObject802640D0 *self, char *src, int count, int flag
     fn_80113448(self);
     if (count > 0) {
         self->v15((int)src, flag);
-        if (self->v16() != 0.0f) {
+        if (self->v16() == 0) {
             return 0;
         }
         fn_802EDA18((float *)((char *)self + 0x5f8), (float)count);
         {
-            int t = (int)self->v16();
+            int t = self->v16();
             float a = fn_800862C8(t);
             float b = fn_8008538C(t);
             fn_802EDA18((float *)((char *)self + 0x604), b / a);
@@ -57,7 +57,7 @@ extern "C" int fn_802640D0(CObject802640D0 *self, char *src, int count, int flag
         }
     } else {
         self->v15((int)src, flag);
-        if (self->v16() == 0.0f) {
+        if (self->v16() != 0) {
             return 0;
         }
         strcpy((char *)self + 0x2b0, src);
