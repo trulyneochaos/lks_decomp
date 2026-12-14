@@ -21,8 +21,8 @@ int fn_80153EE0(int x)
 int fn_80153F00(int x)
 {
     if (x < 0x206 || x >= 0x24e) {
-        return 1;
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
