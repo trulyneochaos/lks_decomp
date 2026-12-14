@@ -10,24 +10,23 @@ int fn_8027DA94(char* self, char* pDst, unsigned long size)
 {
     unsigned long fileSize;
 
-    if (self[0x188] == 0) {
+    if (!self[0x188]) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047A544, 0x113, lbl_8047A544 + 0x2d);
     }
 
     fileSize = *(unsigned long*)(self + 0x11c);
 
-    if (size >= fileSize) {
-        if (DVDReadPrio(self + 0x14c, pDst, fileSize, fileSize, 2) != fileSize) {
-            fn_8045BED0(lbl_8047A544, 0x12c, lbl_8047A544 + 0x1d9);
-            return 0;
-        }
-    } else {
+    if (size < fileSize) {
         fn_8045BED0(lbl_8047A544, 0x11d, lbl_8047A544 + 0x19a);
         return 0;
     }
 
-    fn_8028A670(self + 0x108, pDst, fileSize);
-    return 1;
+    if (DVDReadPrio(self + 0x14c, pDst, fileSize, fileSize, 2) == fileSize) {
+        fn_8028A670(self + 0x108, pDst, fileSize);
+        return 1;
+    }
+    fn_8045BED0(lbl_8047A544, 0x12c, lbl_8047A544 + 0x1d9);
+    return 0;
 }
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8045BED0(const char *, int, const char *, ...);
@@ -37,11 +36,11 @@ extern char lbl_8047A544[];
 
 static int load(char* self, char* pDst)
 {
-    unsigned long fileSize;
+    int fileSize;
 
-    fileSize = *(unsigned long*)(self + 0x11c);
+    fileSize = *(int*)(self + 0x11c);
 
-    if (DVDReadPrio(self + 0x14c, pDst, fileSize, fileSize, 2) != fileSize) {
+    if (DVDReadPrio(self + 0x14c, pDst, fileSize, 0x118, 2) != fileSize) {
         fn_8045BED0(lbl_8047A544, 0x12c, lbl_8047A544 + 0x1d9);
         return 0;
     }
