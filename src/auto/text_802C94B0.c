@@ -6,6 +6,7 @@ extern void *fn_8005631C(int *a, int b);
 extern float PSVECMag(const float *v);
 typedef void (*GetVecFunc)(void *, float *);
 extern void PSVECSubtract(const void *a, const void *b, void *dst);
+typedef struct Vec3 { float x, y, z; } Vec3;
 float fn_802C94B0(char *self, char *pos)
 {
     char *a;
