@@ -179,9 +179,6 @@ void *fn_80445524(void *self, int deleting)
     return self;
 }
 
-typedef struct UnkSub5020 { char pad[0x24]; float unk_24; float unk_28; float unk_2c; float unk_30; } UnkSub5020;
-typedef struct UnkSelf { int unk_0; int unk_4; int unk_8; int unk_c; } UnkSelf;
-typedef struct UnkV4 { int a, b, c, d; } UnkV4;
 extern char lbl_80554218[];
 void *fn_80445A04(void)
 {
