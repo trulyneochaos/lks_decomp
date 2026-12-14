@@ -37,9 +37,9 @@ void fn_802DE8C8(char *self)
         }
     }
     if (*(unsigned char *)(self + 0xe) == 4) {
-        if (fn_802B85B0((int)lbl_80556898, 1, lbl_8055DF2C, (int)lbl_80556894) != 0) {
+        if (fn_802B85B0(lbl_80556898, 1, lbl_8055DF2C, lbl_80556894) != 0) {
             st = 0;
-            fn_801669A8(fn_80166698(), (int)lbl_80556898, st);
+            fn_801669A8(fn_80166698(), lbl_80556898, st);
             *(unsigned char *)(self + 0xe) = 0;
         }
     }
