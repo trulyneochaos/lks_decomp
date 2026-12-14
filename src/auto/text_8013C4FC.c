@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 
 class CUnk8013C4FC_Sub {
 public:
@@ -52,15 +53,15 @@ extern "C" int fn_8013C4FC(CUnk8013C4FC* self, int arg, unsigned int mode)
     if (mode != 3) {
         return -1;
     }
-    CUnk8013C4FC_Entry* e0 = &self->unk8[fn_80133804(self, &arg)];
-    CUnk8013C4FC_Entry* e1 = &self->unk8[fn_80133804(self, &arg)];
-    CUnk8013C4FC_Entry* e2 = &self->unk8[fn_80133804(self, &arg)];
+    int i0 = fn_80133804(self, &arg);
+    int i1 = fn_80133804(self, &arg);
+    int i2 = fn_80133804(self, &arg);
     short s = self->unk10->v10();
     CUnk8013C4FC_Sub2* p = fn_80139EE0(self, s);
     float v[3];
     p->v34(v);
-    fn_8013C20C(e0, v[1]);
-    fn_8013C20C(e1, v[2]);
-    fn_8013C20C(e2, v[3]);
+    fn_8013C20C(&self->unk8[i0], v[1]);
+    fn_8013C20C(&self->unk8[i1], v[2]);
+    fn_8013C20C(&self->unk8[i2], v[3]);
     return 0;
 }
