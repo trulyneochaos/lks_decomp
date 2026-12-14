@@ -309,6 +309,8 @@ extern unsigned char uusb_g_trace_state_initialized;
 extern unsigned char hcisu_h2_cb[];
 void UUSB_Register(void *);
 void UUSB_Open(void *, void (*)(void));
+void GKI_freebuf(void *);
+void GKI_enqueue_head(int *, void *);
 void hcisu_h2_usb_cback(int, signed char);
 void bta_usb_close_evt(int);
 void UUSB_Close(void);
