@@ -19,13 +19,9 @@ typedef struct {
 extern int fn_80133804(S80142B68 *, T80142B68 *);
 
 typedef struct {
-    char dummy[0x10];
-    char *unk_10;
-} S8014B318;
-
-typedef struct {
     int unk_0;
-    char dummy[0x10];
+    int unk_4;
+    int unk_8;
     char *unk_20;
     char *unk_10;
 } S80133804;
