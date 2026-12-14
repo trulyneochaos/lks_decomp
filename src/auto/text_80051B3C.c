@@ -18,6 +18,8 @@ void fn_8020D20C(void *, int, char *);
 #pragma use_lmw_stmw on
 void *memset(void *, int, unsigned int);
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma cplusplus reset
 void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
 {
     char header[0x20];
@@ -29,7 +31,9 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
     void *obj;
     int i;
 
-    memset(name, 0, 0x20);
+    for (i = 0; i < 0x20; i++) {
+        name[i] = 0;
+    }
     obj = fn_80207C74();
     fn_8020CF34();
     switch (a) {
@@ -60,34 +64,14 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
         int ok = 0;
         void *hdr;
 
-        __ct__9CPackInfoFv(pack);
-        *(int *)(pack + 4) = 0;
-        SetPackFile__9CPackInfoFPc(pack, name, 0);
-        *(int *)(pack + 8) = 2;
-        hdr = *(void **)(pack + 0xc);
-        if (hdr != 0) {
-            *(void **)(header + 0x14) = (char *)hdr + 0x20;
-        }
-        file = name;
-        hdr = *(void **)(header + 0x14);
-        while (hdr != 0) {
-            found = (char *)hdr + 0x10;
-            while (*file == *found && *file != 0) {
-                file++;
-                found++;
-            }
-            if (*file == 0) {
-                info[0] = *(int *)((char *)hdr + 8);
-                info[1] = *(int *)((char *)hdr + 4);
-                out1[0] = (int)hdr;
-                ok = 1;
-                break;
-            }
-            hdr = *(void **)((char *)hdr + 0x68);
-        }
-        if (ok != 0) {
+        CPackFile_1(pack);
+        GetPackageType(pack, name);
+        if (GetFileFromPack(pack, name, info) != 0) {
+            out1[0] = info[0];
+            out2[0] = info[1];
             return;
         }
         OSReport(lbl_8045C666 + 0x39, name);
+        CPackFile_2(pack);
     }
 }
