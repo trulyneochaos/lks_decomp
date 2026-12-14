@@ -43,7 +43,7 @@ int fn_8018E198(int a, Arg *arg)
     lbl_805578A8 = (u8 *)e;
     e->unk0 = (arg->type == 2) ? arg->ival : 0;
     e->unk4 = fn_80073314((arg->itype == 1) ? (u8 *)arg->iptr : 0, lbl_805578A0);
-    e->unk8 = fn_80073314((arg->itype == 1) ? (u8 *)arg->ival : 0, lbl_805578A0);
+    e->unk8 = fn_80073314((arg->pad0[0] == 1) ? (u8 *)arg->pad0[1] : 0, lbl_805578A0);
     e->unkC = (arg->ftype == 3) ? arg->fval : lbl_8055B1F0;
     e->unk10 = (u32)((arg->utype == 3) ? arg->uval : lbl_8055B1F0);
     return 1;
