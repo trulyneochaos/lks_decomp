@@ -88,7 +88,7 @@ void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
 }
 
 void fn_80339918(unsigned int* self, int idx, unsigned int val);
-#pragma push
+
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_80339560(unsigned int* self, int idx, int a, int b, int c, int d)
@@ -131,7 +131,7 @@ void fn_80339918(unsigned int* self, int idx, unsigned int val)
     h = 9;
     if (idx & 1)
         h = 0x13;
-    n = (idx < 0) ? (idx - 1) / 2 : (idx + 1) / 2;
+    n = (idx & 1) ? (idx + 1) / 2 : idx / 2;
     mask = 0x1f << h;
     p = (unsigned char*)(*self + n * 0x30) + 0x80;
     ResWriteSSMask__Q34nw4r3g3d6detailFPUcUl(p, mask);
