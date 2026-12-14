@@ -14,13 +14,21 @@ typedef struct {
     unsigned char unk8;
 } Unk8_;
 
+typedef struct {
+    char pad[8];
+    unsigned char flag;
+    float x, y, z;
+} S801B84A8;
+
+#pragma optimize_for_size on
 void fn_801B84A8(Vec3 *self, Vec3 *a, Vec3 *b, float t)
 {
-    self->unk4 = b->unk4;
-    if (b->unk4 != 0) {
+    float f = b->unk4;
+    self->unk4 = f;
+    if (f != 0.0f) {
         fn_801B7D4C();
-        self->x = t * (a->unk4 - b->unk4) + b->unk4;
-        self->y = t * (a->x - b->x) + b->x;
-        self->z = t * (a->y - b->y) + b->y;
+        self->x = t * (a->x - b->x) + b->x;
+        self->y = t * (a->y - b->y) + b->y;
+        self->z = t * (a->z - b->z) + b->z;
     }
 }
