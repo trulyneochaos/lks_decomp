@@ -17,6 +17,7 @@ int fn_8020875C(void *, int, int, char *);
 void fn_8020D20C(void *, int, char *);
 #pragma use_lmw_stmw on
 void *memset(void *, int, unsigned int);
+#pragma use_lmw_stmw on
 void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
 {
     char header[0x20];
@@ -28,8 +29,7 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
     void *obj;
     int i;
 
-    memset(name, 0, 0x1f);
-    name[0x1f] = 0;
+    memset(name, 0, 0x20);
     obj = fn_80207C74();
     fn_8020CF34();
     switch (a) {
