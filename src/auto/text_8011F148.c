@@ -15,6 +15,7 @@ void* fn_803C7660(void*, void*, void*);
 void* fn_8008FBA8(void*, void*);
 void* memcpy(void*, const void*, unsigned long);
 }
+extern char lbl_8049A478[];
 inline void* operator new(unsigned long n, void* heap) { return fn_800733DC(n, heap); }
 inline void operator delete(void* p, void* heap) { fn_8007347C(p, heap); }
 struct Entry8011F148 {
@@ -37,12 +38,12 @@ extern "C" void fn_8011F148(void* pself)
     char* self = (char*)pself;
     char* owner = (char*)fn_800EC4AC(self);
     fn_800CD620(&entry, *(unsigned int*)(*(char**)(owner + 0x3bc)));
-    char* list = fn_80059AB4() + 0x164c;
+    List8011F148* list = (List8011F148*)(fn_80059AB4() + 0x164c);
     void* node;
-    if (!((List8011F148*)(list))->enabled) {
+    if (!list->enabled) {
         node = 0;
     } else {
-        Entry8011F148* copy = new (list + 0x10) Entry8011F148;
+        Entry8011F148* copy = new ((char*)list + 0x10) Entry8011F148;
         if (!copy) {
             node = 0;
         } else {
