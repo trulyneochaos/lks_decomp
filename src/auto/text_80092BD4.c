@@ -7,4 +7,4 @@ void fn_80092BD4(int *out, const int *value)
     out[1] = value[1];
     out[2] = value[2];
 }
-typedef struct Vec { float x, y, z; } Vec;
+typedef struct Vec3 { float x, y, z; } Vec;
