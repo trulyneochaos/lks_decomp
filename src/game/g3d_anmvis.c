@@ -29,12 +29,17 @@ typedef struct AnmObj {
 extern char TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes[];
 void *fn_8030A6E8(AnmObj* pObj)
 {
-    return (char*)pObj->vtbl->getTypeName(pObj) + 4;
+    return (char*)(*pObj->vtbl->getTypeName)(pObj) + 4;
 }
 
 void *fn_8030A718(void)
 {
     return TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes;
+}
+
+void *fn_8030A724(AnmObj* pObj)
+{
+    return (char*)(*pObj->vtbl->getTypeName)(pObj) + 4;
 }
 
 #pragma pop
@@ -55,6 +60,15 @@ typedef struct VisHolder {
     unsigned char pad[0x8c];
     VisObj* obj;
 } VisHolder;
+
+#pragma cplusplus on
+class AnmObjC {
+public:
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5();
+    const char* getTypeName() const;
+};
+#pragma cplusplus reset
 
 #pragma pop
 
