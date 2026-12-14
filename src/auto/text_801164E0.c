@@ -17,6 +17,8 @@ extern char lbl_8049711C[];
 extern char lbl_80554F0C;
 extern char lbl_805558DC;
 extern char lbl_8049C694[];
+typedef struct { char pad[0xc]; int c; } Node_801164E0;
+typedef struct { int a, b, c; } Src_801164E0;
 extern unsigned char lbl_8055A314;
 extern unsigned char lbl_8055A315;
 extern unsigned char lbl_8055A316;
@@ -49,7 +51,7 @@ void fn_801164E0(char* self, int a)
 	pmf.a = src->a;
 	pmf.b = src->b;
 	pmf.c = src->c;
-	pmf.pmf = 0;
+	*(int*)&pmf.pmf = 0;
 	p = fn_8007E62C(*(int*)(self + 0x540));
 	if (p == 0)
 		return;
