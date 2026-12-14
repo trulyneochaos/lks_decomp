@@ -30,18 +30,13 @@ struct Entry8017A6F4 {
 
 static inline void *AddEntry8017A6F4(char *mgr, const void *temp)
 {
-    void *result;
-    if (!((unsigned char *)mgr)[0x34]) result = 0;
-    else {
-        void *heap = mgr + 16;
-        void *p = new (heap) Entry8017A6F4;
-        if (!p) result = 0;
-        else {
-            memcpy(p, temp, 0x94);
-            result = fn_8008FBA8(mgr, p);
-        }
-    }
-    return result;
+    if (!((unsigned char *)mgr)[0x34])
+        return 0;
+    void *p = new (mgr + 16) Entry8017A6F4;
+    if (!p)
+        return 0;
+    memcpy(p, temp, 0x94);
+    return fn_8008FBA8(mgr, p);
 }
 
 extern "C" int fn_8017A6F4(void *, int arg)
@@ -62,8 +57,8 @@ extern "C" int fn_8017A6F4(void *, int arg)
         void *result;
         if (!((unsigned char *)mgr)[0x34]) result = 0;
         else {
-            void *heap = mgr + 16;
-            void *p = new (heap) Entry8017A6F4;
+            
+            void *p = new (mgr + 16) Entry8017A6F4;
             if (!p) result = 0;
             else {
                 memcpy(p, temp, sizeof(temp));
