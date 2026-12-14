@@ -12,6 +12,8 @@ typedef struct {
 
 extern s32 OSCriticalSection(OSInterruptLevel* level);
 extern s32 OSCriticalSectionRestore(OSInterruptLevel* level);
+extern u32 OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(u32 level);
 
 typedef unsigned int u32;
 typedef int s32;
