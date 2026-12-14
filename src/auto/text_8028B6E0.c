@@ -44,9 +44,4 @@ unsigned int *fn_8028B6E0(int a, unsigned int idx)
     }
     return (unsigned int *)*(unsigned int *)(v + 0x20);
 }
-typedef struct {
-    unsigned char f0;
-    unsigned char f1;
-    unsigned char pad[2];
-    int f4;
-} S8028B6E0;
+
