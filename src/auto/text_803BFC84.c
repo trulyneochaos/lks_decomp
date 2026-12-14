@@ -2120,6 +2120,7 @@ void __GXPEInit(void)
 }
 
 void fn_803C0F00(unsigned int);
+void __GXSendFlushPrim(void);
 void __GXSendFlushPrim(void)
 {
     unsigned int numD;
