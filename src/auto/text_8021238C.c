@@ -3,7 +3,7 @@
 typedef struct V3 { float x, y, z; } V3;
 
 extern float lbl_8055C1A4;
-extern char lbl_805560B8[];
+extern char *lbl_805560B8;
 extern int fn_80166CB8(void *, int);
 extern int fn_80164F58(char *, char *, const char *);
 extern void *fn_80165BB0();
