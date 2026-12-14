@@ -15,10 +15,11 @@ void fn_8019DE08(int, int);
 void fn_8019E050(void);
 void fn_8019DF48(void);
 void fn_8019DF28(void);
+extern void (*jumptable_804A4C18[])(void);
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void fn_8019F2F8(char* self, void* obj, int id)
+void fn_8019F2F8(char* self, void* obj, unsigned int id)
 {
     int tag;
 
@@ -31,6 +32,8 @@ void fn_8019F2F8(char* self, void* obj, int id)
     case 33: fn_8019F3FC(obj, 2); break;
     }
     fn_8019F404(self + 0xBA4, obj);
+    if (id > 0x4e)
+        goto end;
     switch (id) {
     case 0: fn_8019DF68(); fn_8019DE08(1, 1); break;
     case 1: fn_8019DF68(); break;
@@ -38,4 +41,6 @@ void fn_8019F2F8(char* self, void* obj, int id)
     case 20: fn_8019DF48(); break;
     default: fn_8019DF28(); break;
     }
+end:
+    ;
 }
