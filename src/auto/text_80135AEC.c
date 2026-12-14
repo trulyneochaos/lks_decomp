@@ -22,7 +22,8 @@ typedef struct Msg20 {
 } Msg20;
 
 typedef struct Obj {
-    char pad0[8];
+    char pad0[4];
+    int f4;
     unsigned short f8;
     char padA[2];
     unsigned short fA;
@@ -33,6 +34,8 @@ typedef struct Obj {
     unsigned short f16;
     char pad18[8];
     char* f1c;
+    char* f28;
+    char* f2c;
 } Obj;
 
 extern void fn_8014A978();
