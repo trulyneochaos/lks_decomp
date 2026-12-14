@@ -2,6 +2,22 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned long fn_80059AB4(void);
+#pragma cplusplus on
+#include "Node8008FEC8.h"
+
+struct List8008FEC8 { Node8008FEC8 *head; };
+
+static Node8008FEC8 *search(List8008FEC8 *self, int id)
+{
+    Node8008FEC8 *node = self->head;
+
+    while (node != 0) {
+        Node8008FEC8 *next = node->next;
+        if (id == node->v6()) return node;
+        node = next;
+    }
+    return 0;
+}
 extern void* fn_8008FEC8(void* p, int id);
 extern void fn_800DE114(void* p);
 extern void fn_800DDF9C(void* p);
