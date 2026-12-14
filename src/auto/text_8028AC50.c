@@ -25,9 +25,13 @@ static inline int fn_8028AC50_result(int cond)
 
 static inline int chk1(int self, int a2, unsigned char *fmt)
 {
+    int r;
     if (fn_8028A814() != 1)
         return 0;
-    return fn_8028BE20(self, a2, fmt);
+    r = fn_8028BE20(self, a2, fmt);
+    if (r != 0)
+        r = 1;
+    return r;
 }
 
 int fn_8028AC50(int self, int a2, Out8028AC50 *out)
