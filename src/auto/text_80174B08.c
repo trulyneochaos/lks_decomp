@@ -34,6 +34,6 @@ extern "C" int fn_80174B08(char *self, int kind)
     if (!obj)
         return 0;
     fn_801813B0(self + 8, data);
-    obj->v38(data);
+    obj->v2c(data);
     return 1;
 }
