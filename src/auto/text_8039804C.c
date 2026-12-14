@@ -1009,10 +1009,11 @@ void* OSAllocFromHeap(int heap, unsigned int size)
         else
             hd->free = next;
     }
-    cell->next = hd->allocated;
+    next = hd->allocated;
+    cell->next = next;
     cell->prev = 0;
-    if (cell->next)
-        cell->next->prev = cell;
+    if (next)
+        next->prev = cell;
     hd->allocated = cell;
     return (char*)cell + 32;
 }
@@ -1644,7 +1645,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
 
 extern unsigned short* FontDataAnsi;
 extern unsigned short* FontDataSjis;
-unsigned int GetFontCode(unsigned int);
+unsigned int GetFontCode();
 unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2)
 {
     unsigned char* p = src;
