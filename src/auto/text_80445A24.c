@@ -29,6 +29,46 @@ extern "C" void fn_80447EA4(VObj *o);
 #pragma cplusplus on
 extern "C" int fn_80443DB0(void *p);
 extern "C" int fn_8043DBDC(const void *a, const void *b);
+extern "C" char lbl_804D3474[];
+class LayoutResource {
+public:
+    virtual void destroy(int);
+};
+extern "C" void *lbl_80554200[4];
+extern "C" void fn_803DF160(void *, void *);
+extern "C" void fn_8043DC78(void *);
+extern "C" void fn_8043DB50(void *, int);
+extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
+extern "C" void fn_80442FB4(void *, int);
+extern "C" void __dl__FPv(void *);
+extern "C" char *fn_80445C34(char *p, int del)
+{
+    if (p) {
+        *(void **)p = lbl_804D3474;
+        if (*(char **)(p + 0xfc)) {
+            for (int i = 0; i < *(unsigned char *)(p + 0x100); ++i) {
+                char *obj = (*(char ***)(p + 0xfc))[2*i+1];
+                (*(void (***)(void *, int))obj)[2](obj, -1);
+                fn_803DF160(lbl_80554200, (*(char ***)(p + 0xfc))[2*i+1]);
+            }
+            fn_803DF160(lbl_80554200, *(char **)(p + 0xfc));
+        }
+        char *child = *(char **)(p + 0x28);
+        if (child && !child[0x54]) {
+            (*(void (***)(void *, int))child)[2](child, -1);
+            fn_803DF160(lbl_80554200, *(char **)(p + 0x28));
+            *(char **)(p + 0x28) = 0;
+        }
+        fn_8043DC78(p + 0xf4);
+        if (p + 0xe4)
+            __destroy_arr(p + 0xe4, fn_8043DB50, 4, 4);
+        fn_80442FB4(p, 0);
+        if (del > 0)
+            __dl__FPv(p);
+    }
+    return p;
+}
+
 extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
 {
     int r;
