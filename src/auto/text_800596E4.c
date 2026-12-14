@@ -22,6 +22,11 @@ typedef struct Obj59A {
     float mVecC[3];            // 0x78
 } Obj59A;
 
+typedef struct Obj59B {
+    unsigned char pad0[0x20];  // 0x0
+    float mVec[3];             // 0x20
+} Obj59B;
+
 void fn_800596E4_keep(void);
 
 extern float lbl_8055874C;
@@ -57,9 +62,9 @@ void fn_800596E4(Obj59 *self)
     tmp = 2.0f;
     fn_8008A0C0(obj, v1);
     if (self->mMode == 0) {
-        v2[0] = ud->mVecA[0];
-        v2[1] = ud->mVecA[1];
-        v2[2] = ud->mVecA[2];
+        v1[0] = ud->mVecA[0];
+        v1[1] = ud->mVecA[1];
+        v1[2] = ud->mVecA[2];
     } else if (self->mMode == 1) {
         if (self->mHandle != 0) {
             fn_8008A0DC(self->mHandle, v2);
@@ -68,10 +73,10 @@ void fn_800596E4(Obj59 *self)
             v2[1] = ud->mVecC[1];
             v2[2] = ud->mVecC[2];
         }
-        fn_8008A0C0(self->mHandle, v2);
-        out[2] = 0.0f;
-        fn_80089698(out, v2, v1);
-        out[0] += lbl_8055874C;
+        fn_8008A0C0(self->mHandle, v1);
+        v2[2] = lbl_8055874C;
+        fn_80089698(out, v1, v2);
+        tmp = out[2];
     }
     if (self->mHandle != 0) {
         if (self->mMode == 0) {
@@ -84,5 +89,5 @@ void fn_800596E4(Obj59 *self)
     }
     dst = (float *)(obj + 0x20);
     fn_8030FF94(dst, v1[0], v1[1], v1[2]);
-    fn_803101A0(obj + 0x20, &tmp);
+    fn_803101A0(dst, &tmp);
 }
