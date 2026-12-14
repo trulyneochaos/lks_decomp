@@ -13,6 +13,8 @@ extern char lbl_8046DC1A[];
 
 struct Unk80185090_Arr {
     char pad[0x3c];
+    static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
+    static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
 };
 
 struct Unk80185090 {
