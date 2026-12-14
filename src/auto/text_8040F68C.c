@@ -2928,9 +2928,9 @@ extern unsigned char label_804CDEF8[];
 extern unsigned char* fn_memcpy(void*, const void*, unsigned long);
 extern unsigned char* fn_memset(void*, int, unsigned long);
 typedef struct {
-    unsigned char pad[0xc];
+    unsigned char pad[0x10];
     void *p_cback;
-    unsigned char pad2[0x14];
+    unsigned char pad2[4];
     struct { void *p_first; void *p_last; unsigned short count; } cmd_q;
     unsigned char port_inx[0x3e];
     unsigned char bd_addr[6];
