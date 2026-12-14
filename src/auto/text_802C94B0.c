@@ -41,10 +41,6 @@ float fn_802C94B0(char *self, char *pos)
     }
     return 1.0f;
 }
-typedef struct Vec3 {
-    float x, y, z;
-} Vec3;
-
 extern float lbl_8055DA70;
 extern float lbl_8055DAB8;
 extern float lbl_8055DA80;
