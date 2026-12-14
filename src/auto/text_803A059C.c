@@ -639,12 +639,13 @@ extern Unk_804F72A0_300 lbl_804F72A0_300[];
 typedef struct OSSramEx {
     unsigned char pad0[0x1c];
     unsigned short wirelessPadID[4];
-    unsigned char pad1[0xc];
+    unsigned char pad1[8];
 } OSSramEx;
 
 typedef struct OSSramControl {
     unsigned char pad0[0x14];
     OSSramEx sramEx;
+    unsigned offset;
     int interruptLevel;
     int locked;
     int sync;
