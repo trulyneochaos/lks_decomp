@@ -1161,7 +1161,26 @@ extern unsigned int __DVDGetCoverStatus(void);
 extern int __OSGetRTCFlags(unsigned int*);
 int __OSReadStateFlags(void*);
 int __DVDPrepareReset(void);
-extern int __OSClearRTCFlags(void);
+int __OSClearRTCFlags(void)
+{
+    unsigned cmd;
+    unsigned flags = 0;
+    int err;
+
+    if (!EXILock(0, 1, 0)) return 0;
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
+        return 0;
+    }
+    cmd = 0xa1000800;
+    err = !EXIImm(0, &cmd, 4, 1, 0);
+    err |= !EXISync(0);
+    err |= !EXIImm(0, &flags, 4, 1, 0);
+    err |= !EXISync(0);
+    err |= !EXIDeselect(0);
+    EXIUnlock(0);
+    return !err;
+}
 int __OSWriteStateFlags(void*);
 void __OSLaunchMenu(void);
 void __VISetRGBModeImm(void);
