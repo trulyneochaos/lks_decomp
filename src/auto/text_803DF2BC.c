@@ -1583,20 +1583,21 @@ int IOS_Close(void *fd)
 int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *context)
 {
     unsigned int *packet;
-    unsigned int **volatile out = &packet;
+    unsigned int **out = &packet;
     int result = 0;
-    if (!out) {
+    if ((unsigned int)out == 0) {
         result = -4;
     } else {
-        packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        if (!packet) {
+        *out = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        if (!*out) {
             result = -22;
         } else {
-            packet[8] = (unsigned int)callback;
-            packet[9] = (unsigned int)context;
-            packet[10] = 0;
-            packet[0] = 5;
-            packet[2] = (unsigned int)fd;
+            unsigned int *p = *out;
+            p[8] = (unsigned int)callback;
+            (*out)[9] = (unsigned int)context;
+            (*out)[10] = 0;
+            p[0] = 5;
+            p[2] = (unsigned int)fd;
         }
     }
     if (!result) {
@@ -1604,8 +1605,9 @@ int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *co
         if (!packet)
             result = -4;
         else {
-            packet[3] = (unsigned int)a;
-            packet[4] = (unsigned int)b;
+            unsigned int *p = packet;
+            p[3] = (unsigned int)a;
+            p[4] = (unsigned int)b;
         }
         if (!result)
             result = __ios_Ipc2(packet, callback);
@@ -1868,9 +1870,8 @@ int fn_803E3168(const char* path, int callback, int* block)
         absPath[14] = 0;
         absPath[15] = 0;
         nandGenerateAbsPath((char *)absPath, path);
-        if (nandIsPrivatePath((char *)absPath)) {
+        if (nandIsPrivatePath((char *)absPath))
             return -102;
-        }
         return nandConvertErrorCode(ISFS_DeleteAsync((char *)absPath, nandCallback, block));
     }
 }
