@@ -723,7 +723,6 @@ extern double __fsel(double, double, double);
 extern "C" float fn_8044B170(void *);
 extern "C" int fn_8044B1FC(char *);
 extern "C" double __fsel(double, double, double);
-float __fsel(float, float, float);
 #pragma dont_inline on
 #pragma fp_contract off
 extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
