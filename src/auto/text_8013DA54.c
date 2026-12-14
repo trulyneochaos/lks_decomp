@@ -19,7 +19,7 @@ typedef struct Buf {
     unsigned char pad[2];
 } Buf;
 extern "C" void *fn_80139F24(void *self, short v);
-extern void fn_8014D8F4(void *p, void *q);
+extern "C" void fn_8014D8F4(void *p, void *q);
 int fn_8013DA54(void *self, unsigned int arg, unsigned int n)
 {
     Buf buf;
