@@ -1377,6 +1377,32 @@ void nandGetHeadToken(char *head, char *rest, const char *path) {
     }
 }
 
+extern char lbl_8055728C[], lbl_80557290[], lbl_80557284[], lbl_80557294[], lbl_80557298[];
+extern char lbl_8055728C[8], lbl_80557290[8], lbl_80557284[8], lbl_80557294[8], lbl_80557298[8];
+void nandConvertPath(char *out, const char *base, const char *path)
+{
+    char head[128], rest[128], parent[128], next[128];
+    if (strlen(path) == 0) {
+        strcpy(out, base);
+        return;
+    }
+    nandGetHeadToken(head, rest, path);
+    if (!strcmp(head, lbl_8055728C)) {
+        nandConvertPath(out, base, rest);
+    } else if (!strcmp(head, lbl_80557290)) {
+        nandRemoveTailToken(parent, base);
+        nandConvertPath(out, parent, rest);
+    } else if (head[0]) {
+        if (!strcmp(base, lbl_80557284))
+            sprintf(next, lbl_80557294, head);
+        else
+            sprintf(next, lbl_80557298, base, head);
+        nandConvertPath(out, next, rest);
+    } else {
+        strcpy(out, base);
+    }
+}
+
 void nandCloseCallback(int, void*);
 extern int strncmp(const void*, const void*, unsigned int);
 extern const char lbl_804C8A90[];
