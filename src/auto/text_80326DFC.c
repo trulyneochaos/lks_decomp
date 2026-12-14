@@ -45,25 +45,44 @@ static inline int MTX34Inv(register MTX34* pOut, register const MTX34* pM)
         register f32x2 v0, v1, v2, v3, v4, v5;
         register f32x2 r0, r1, r2;
 
-        b11 = m11 * m22 - m12 * m21;
-        b12 = m12 * m20 - m10 * m22;
-        b13 = m10 * m21 - m11 * m20;
-        b21 = m02 * m21 - m01 * m22;
-        b22 = m00 * m22 - m02 * m20;
-        b23 = m02 * m10 - m00 * m12;
-        b31 = m01 * m12 - m02 * m11;
-        b32 = m02 * m10 - m00 * m12;
-        b33 = m00 * m11 - m01 * m10;
-        (void)b13; (void)b23; (void)b31; (void)b32; (void)b32;
-        (void)b12;
+        v0 = *(const f32x2 *)(&(*pM)[0][0]);
+        v1 = *(const f32x2 *)(&(*pM)[0][1]);
+        v2 = *(const f32x2 *)(&(*pM)[1][0]);
+        v3 = *(const f32x2 *)(&(*pM)[1][1]);
+        v4 = *(const f32x2 *)(&(*pM)[2][0]);
+        v5 = *(const f32x2 *)(&(*pM)[2][1]);
+        r0 = ps_merge10(v1, v0);
+        r1 = ps_merge10(v3, v2);
+        r2 = ps_merge10(v5, v4);
 
-        det = m00 * b11 + m01 * b12 + m02 * (m10 * m21 - m11 * m20);
-        if (__fabsf(det) < dat_epsilon__Q34nw4r3g3d6detail_8055E4C8) {
+        b11 = ps_mul(v3, r0);
+        b12 = ps_mul(v1, r2);
+        b21 = ps_mul(v0, r1);
+        b13 = ps_mul(v5, r1);
+        b22 = ps_mul(v3, v4);
+        b31 = ps_mul(v5, r0);
+        b23 = ps_mul(v1, r0);
+        b32 = ps_mul(v5, r1);
+        b33 = ps_mul(v5, r2);
+
+        b11 = ps_nmsub(v1, r1, b11);
+        b13 = ps_nmsub(v3, r2, b13);
+        b12 = ps_nmsub(v5, r0, b12);
+
+        b13 = ps_mul(v2, b11) + ps_mul(v0, b13);
+        b12 = ps_mul(v4, b12) + b13;
+
+        b22 = ps_nmsub(v2, v5, b22);
+        b31 = ps_nmsub(v1, v4, b31);
+
+        det = ps_s0(b11) * 0.0f;
+        det = __fabsf(det);
+        if (det < dat_epsilon__Q34nw4r3g3d6detail_8055E4C8) {
             return 0;
         }
         {
             register f32 r = 1.0f / det;
-            (*pOut)[0][0] = b11 * r;
+            (*pOut)[0][0] = ps_s0(b11) * r;
         }
     }
     return 1;
