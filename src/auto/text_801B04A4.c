@@ -3,8 +3,9 @@
 #pragma cplusplus on
 
 struct V801B04A4 {
-    void v0(); void v1(); void v2(); void v3(int);
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    void v8(); void v9(); void v10();
     virtual int v8(int);
 };
 
