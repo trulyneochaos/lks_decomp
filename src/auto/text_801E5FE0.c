@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern const char* lbl_804734A0[];
 extern const char lbl_8049D6C8[];
 extern const char lbl_804734B0[];
 extern const char* lbl_80555040;
