@@ -46,10 +46,10 @@ struct Owner {
 };
 
 #pragma use_lmw_stmw on
-extern void fn_8016D554(char *);
-extern void fn_8016D800(char *);
-extern void fn_80072A80(Owner *);
-extern void fn_800728E4(Owner *, int, int, int);
+extern "C" void fn_8016D554(char *);
+extern "C" void fn_8016D800(char *);
+extern "C" void fn_80072A80(Owner *);
+extern "C" void fn_800728E4(Owner *, int, int, int);
 extern "C" void fn_8016D738(Owner *self, int mode)
 {
     unsigned int i;
