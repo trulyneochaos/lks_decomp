@@ -1108,7 +1108,7 @@ int __OSGetDiscState(unsigned int arg)
 
     if (__DVDGetCoverStatus() != 2)
         return 3;
-    if (arg == 1 && __OSGetRTCFlags(&flags) != 0 && flags == 0)
+    if (arg == 1 && (__OSGetRTCFlags)(&flags) != 0 && flags == 0)
         return 1;
     return 2;
 }
@@ -1198,7 +1198,7 @@ void __OSReturnToMenu(unsigned char menuMode)
     discState = state[6];
     if (__DVDGetCoverStatus() != 2) {
         discState = 3;
-    } else if (discState == 1 && __OSGetRTCFlags(&flags) != 0 && flags == 0) {
+    } else if (discState == 1 && (__OSGetRTCFlags)(&flags) != 0 && flags == 0) {
         discState = 1;
     } else {
         discState = 2;
