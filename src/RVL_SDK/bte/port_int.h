@@ -201,7 +201,6 @@ typedef struct
 	tPORT		port[MAX_RFC_PORTS];			// size 0x334, offset 0x000
 	tRFC_MCB	rfc_mcb[MAX_BD_CONNECTIONS];	// size 0x078, offset 0x334
 } tPORT_CB; // size 0x3ac
-
 /*******************************************************************************
  * functions
  */
