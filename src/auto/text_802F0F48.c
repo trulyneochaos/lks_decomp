@@ -6,23 +6,22 @@ extern void fn_802F0FDC(void *);
 extern void fn_8004AF20(void *);
 extern void *lbl_804ADB04[];
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void *fn_802F0F48(char *self)
 {
-    char *end;
-    char *p;
+    char *entry;
     void **vt;
 
     fn_8029ED78();
-    end = self + 0x12a0;
+    entry = self + 0xc8;
     *(void **)self = &lbl_804ADB04;
-    p = self + 0xc8;
     do {
-        fn_802F0FDC(p);
-        p += 0xa0;
-    } while (p < end);
-    fn_8004AF20(self + 0x12a8);
-    fn_8004AF20(self + 0x12b4);
-    fn_8004AF20(self + 0x12c4);
+        fn_802F0FDC(entry);
+        entry += 0xa0;
+    } while (entry < self + 0xa0c8);
+    fn_8004AF20(self + 0xa0d8);
+    fn_8004AF20(self + 0xa0e4);
+    fn_8004AF20(self + 0xa0f4);
     vt = *(void ***)self;
     ((void (*)(void *))vt[4])(self);
     return self;
