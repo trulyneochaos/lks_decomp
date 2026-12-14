@@ -12,4 +12,3 @@ void fn_80099E10(char *self);
 void *fn_801571A4(void);
 void fn_80157ADC(void *a, void *b, void *c, const void *src, void *out);
 void fn_8009A308(char *self, char *arg);
-
