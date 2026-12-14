@@ -106,6 +106,19 @@ extern float lbl_80495E90;
 extern int lbl_8055426C[];
 void fn_804482DC(void*);
 void* fn_8044B204(char* p);
+extern void fn_8044979C(void*, float, float);
+extern void fn_804497A8(void*, float);
+extern float fn_804497D8(void*);
+extern float fn_8044B354(const void*);
+extern unsigned char fn_80449650(unsigned char*);
+extern float fn_80449658(void*);
+extern float fn_80449444(const void*);
+extern int fn_80448550(void*);
+extern unsigned int fn_8044B36C(const void*);
+extern void fn_804452F4(void*, void*);
+extern float fn_8044B2B8(void*);
+extern char lbl_804D3388[];
+extern float lbl_80495E10;
 
 unsigned short fn_8044827C(unsigned char **pp)
 {
