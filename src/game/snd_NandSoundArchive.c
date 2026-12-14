@@ -130,7 +130,7 @@ int fn_80282A6C(void *self, int param_2, int param_3)
     int result;
 
     if (param_2 == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x199, lbl_8047BA5C + 0x22f);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x199u, lbl_8047BA5C + 0x22f);
     }
     total = *(unsigned int *)(p + 0x170) + *(unsigned int *)(p + 0x174);
     if (*(int *)(p + 0x18) + param_3 < total) {
