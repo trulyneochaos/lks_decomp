@@ -16,6 +16,9 @@ typedef struct {
     Node *head;
 } List;
 
+extern const char lbl_80492304[];
+extern const char lbl_804B126C[];
+extern const char lbl_804B1248[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern Node *Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(int *count, Node **it);
 
@@ -39,7 +42,7 @@ void fn_80381D88(List *list, unsigned int id)
             if (node == 0) {
                 Panic__Q24nw4r2dbFPCciPCce((const char *)0x804B126C, 0x23d, (const char *)0x804B1248);
             }
-            if (node->id != id) goto advance;
+            if (node->id != id) continue;
         }
         removed = node;
         Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((int *)list, &removed);
@@ -49,7 +52,5 @@ void fn_80381D88(List *list, unsigned int id)
         node->id = 0;
         node->unk_0xc = 0;
         node->unk_0xe = 0;
-advance:
-        ;
     }
 }
