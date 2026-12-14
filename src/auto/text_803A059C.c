@@ -1299,6 +1299,27 @@ void OSSetWirelessID(int chan, unsigned int value)
     }
 }
 
+int __OSGetRTCFlags(unsigned *flags)
+{
+    unsigned cmd;
+    int err;
+
+    if (!EXILock(0, 1, 0)) return 0;
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
+        return 0;
+    }
+    cmd = 0x21000800;
+    err = !EXIImm(0, &cmd, 4, 1, 0);
+    err |= !EXISync(0);
+    err |= !EXIImm(0, &cmd, 4, 0, 0);
+    err |= !EXISync(0);
+    err |= !EXIDeselect(0);
+    EXIUnlock(0);
+    *flags = cmd;
+    return !err;
+}
+
 void OSInitSemaphore(int *p, int val);
 
 int OSSignalSemaphore(int *p);
