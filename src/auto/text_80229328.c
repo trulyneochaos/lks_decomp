@@ -17,6 +17,8 @@ struct Entry {
     ~Entry();
 };
 
+extern "C" void fn_803C7660(void *, void *, void *);
+
 extern "C" void fn_80229328(int *self, int a, int b, void *heap)
 {
     int i;
