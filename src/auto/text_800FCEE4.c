@@ -11,7 +11,7 @@ typedef struct Vec {
 } Vec;
 
 void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *self, void *base);
-extern float fn_800A3E8C(void *arg0, Vec *vec, int arg2, int *arg3, unsigned int arg4, unsigned int arg5);
+extern int fn_800A3E8C(void *arg0, Vec *vec, int arg2, int *arg3, unsigned int arg4, unsigned int arg5);
 int fn_80453138(float *a, float *b);
 void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
 
@@ -45,15 +45,15 @@ typedef struct VObj {
 #pragma use_lmw_stmw on
 float fn_800FCEE4(VObj *self, const Vec *vec, int arg2, int *arg3, unsigned int max)
 {
-    Vec out;
     Entry *list;
     Entry *cur;
     int n;
     int i;
     int count;
     u32 v;
+    float dist;
 
-    n = self->field2D8;
+    n = (self->field2D0 >= 0 ? (int)self->field2C4 : 0);
     list = *(Entry **)((char *)self + 4);
     count = 0;
     cur = 0;
@@ -61,19 +61,17 @@ float fn_800FCEE4(VObj *self, const Vec *vec, int arg2, int *arg3, unsigned int 
         cur = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(list, cur);
         if (cur == 0)
             break;
-        v = self->field2D0;
+        v = self->field2C4;
         if (v == 0)
             continue;
         {
             Vec *vpos = self->field2D0 >= 0
                 ? (Vec *)((char *)self + self->field2D0 * 0x94 + 0xa0)
                 : &self->pos;
-            int mode = arg2 ^ 1;
-            int r;
 
-            PSMTXMultVec((const float (*)[4])((char *)self + 0x3c), mode ? &out : vpos, mode ? vpos : &out);
-            r = fn_80453138((float *)vpos, (float *)&vec->x);
-            if (r == 0)
+            dist = ((float (*)(const Vec *, const Vec *, void *, int, unsigned int, unsigned int))fn_800A3E8C)(
+                (const Vec *)vpos, vec, (void *)((char *)cur + (vec->x < 0 ? 0 : 0)), 0, 0, 0);
+            if ((int)dist == 0)
                 continue;
             *arg3++ = (int)self;
             *arg3++ = (int)cur;
