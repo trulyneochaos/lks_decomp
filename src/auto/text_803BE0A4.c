@@ -16,6 +16,9 @@ extern int __GXCurrentThread_80558224;
 extern int GXOverflowSuspendInProgress_80558220;
 extern int __GXOverflowCount_80558214;
 extern void (*BreakPointCB_8055821C)(void);
+extern unsigned short __cpRegGX[];
+extern unsigned short __cpRegPE[];
+extern unsigned short __cpRegBP[];
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
