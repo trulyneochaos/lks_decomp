@@ -30,8 +30,4 @@ void fn_80127970(unsigned char *self, int node_short, void *s, void *l)
         self[0xe8] = 1;
     }
 }
-#pragma use_lmw_stmw on
 
-typedef struct {
-    int *data;
-} Tmp;
