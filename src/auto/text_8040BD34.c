@@ -48,6 +48,9 @@ struct s805572A0 { unsigned short a; unsigned short b; };
 void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
 void fn_80444378(void *);
+extern char lbl_804CDDE8[];
+extern void PORT_ParNegInd(unsigned char *, int, unsigned short, int, int);
+extern void PORT_ParNegCnf(unsigned char *, int, unsigned short, int, int);
 extern unsigned char lbl_804D2FD8[];
 void ControllerCallback__Q210homebutton10ControllerFll(int, int);
 int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char *, int);
@@ -2502,10 +2505,11 @@ extern void rfc_port_sm_opened_8040D024(void);
 extern void rfc_port_sm_disc_wait_ua_8040D210(void);
 void rfc_port_sm_execute(int self, int event, int data)
 {
-    int e = event;
+    unsigned int d = event;
+
     if (self == 0) {
         if (rfc_cb[0x414] >= 2) {
-            ((void (*)(int, void*, int))LogMsg_1)(0x90001, lbl_804CDAE8, e);
+            ((void (*)(int, void*, unsigned int))LogMsg_1)(0x90001, lbl_804CDAE8, d);
         }
         return;
     }
@@ -2523,23 +2527,17 @@ void rfc_process_rls(unsigned char *p, int status, unsigned char *event)
 {
     unsigned char *entry;
     unsigned char flags;
+
     if (status) {
         PORT_LineStatusInd(p, event[0], event[9]);
         rfc_send_rls(p, event[0], 0, event[9]);
     } else {
         entry = port_find_mcb_dlci_port(p, event[0]);
-        if (entry) {
-            flags = entry[0x69];
-            if (!(flags & 0x10)) {
-                goto done;
-            } else {
-                entry[0x69] = flags & ~0x10;
-                rfc_port_timer_stop(entry);
-            }
+        if (entry && (entry[0x69] & 0x10)) {
+            entry[0x69] = entry[0x69] & ~0x10;
+            rfc_port_timer_stop(entry);
         }
     }
-done:
-    return;
 }
 #pragma global_optimizer reset
 void rfc_process_nsc(void) { }
