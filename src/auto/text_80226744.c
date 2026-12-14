@@ -13,10 +13,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 extern void* fn_80059AB4(void);
-extern s32 fn_80095E38(void*, s32);
+extern void fn_80095E38(void*, int);
 extern void fn_80058ECC(f32*, f32);
 extern void fn_8022815C(void*);
-extern void fn_80064BC0(void*);
+extern void* fn_80064BC0(void*);
+extern void* fn_800651A8(void*);
 extern void fn_80066644(void*, void*, void*, void*);
 extern void* fn_80064CF8(void*);
 extern void fn_803208E4(void*, void*);
@@ -27,48 +28,49 @@ extern void ZSort__Q34nw4r3g3d7ScnRootFv(void*);
 extern void fn_803215DC(void*);
 extern void fn_803214E0(void*);
 extern void fn_80321548(void*);
-extern void fn_8006658C(void*, void*, void*, s32);
-extern void fn_80053770(void*, void*, void*, s32);
-extern void fn_80090174(void*, s32, void*);
+extern void fn_8006658C(void*, void*, void*, int);
+extern void fn_80053770(void*, void*, void*, int);
+extern void fn_80090174(void*, int, void*);
 extern void* fn_800AEE70(void);
-extern void fn_800B2768(void*, void*, s32);
+extern void fn_800B2768(void*, void*, int);
 extern char lbl_804D6C54[];
 extern void* lbl_80557568;
-void fn_80226744(void* self, void* r4)
+
+void fn_80226744(u8* self, u8* r4)
 {
     f32 sp8[2];
-    void* scn;
+    Ctx* ctx;
     void* root;
-    void* r31;
+    void* node;
 
     fn_80095E38(fn_80059AB4(), 2);
-    fn_80058ECC(sp8, *(f32*)((u8*)r4 + 0x10c));
-    scn = (u8*)fn_80059AB4() + 0x1fbc;
-    root = *(void**)scn;
+    fn_80058ECC(sp8, *(f32*)(r4 + 0x10c));
+    ctx = (Ctx*)((u8*)fn_80059AB4() + 0x1fbc);
+    root = ctx->scn;
     fn_8022815C(self);
-    fn_80066644((u8*)fn_80059AB4() + 0x1fbc, *(void**)scn, sp8, lbl_804D6C54);
+    fn_80066644((u8*)fn_80059AB4() + 0x1fbc, root, sp8, lbl_804D6C54);
 
-    r31 = fn_80064CF8((u8*)fn_80059AB4() + 0x1fbc);
-    if (*(void**)((u8*)fn_80059AB4() + 0x1fbc) != 0) {
-        fn_803208E4(r31, *(void**)scn);
+    node = fn_80064CF8((u8*)fn_80059AB4() + 0x1fbc);
+    if (((Ctx*)((u8*)fn_80059AB4() + 0x1fbc))->scn != 0) {
+        fn_803208E4(node, root);
         Invalidate__Q34nw4r3g3d8G3DStateFUl(0x7ff);
-        CalcView__Q34nw4r3g3d7ScnRootFv(*(void**)scn);
-        fn_80321174(*(void**)scn);
-        ZSort__Q34nw4r3g3d7ScnRootFv(*(void**)scn);
-        fn_803215DC(*(void**)scn);
-        fn_803214E0(*(void**)scn);
-        fn_80321548(*(void**)scn);
+        CalcView__Q34nw4r3g3d7ScnRootFv(root);
+        fn_80321174(((Ctx*)((u8*)fn_80059AB4() + 0x1fbc))->scn);
+        ZSort__Q34nw4r3g3d7ScnRootFv(ctx->scn);
+        fn_803215DC(root);
+        fn_803214E0(root);
+        fn_80321548(root);
     }
-    fn_8006658C((u8*)fn_80059AB4() + 0x1fbc, *(void**)scn, sp8, 3);
-    fn_80053770(lbl_80557568, *(void**)scn, sp8, 1);
-    fn_80090174((u8*)fn_80059AB4() + 0x1614, 4, *(void**)scn);
-    fn_80090174((u8*)fn_80059AB4() + 0x164c, 4, *(void**)scn);
-    fn_800B2768(fn_800AEE70(), *(void**)scn, 1);
+    fn_8006658C((u8*)fn_80059AB4() + 0x1fbc, root, sp8, 3);
+    fn_80053770(lbl_80557568, root, sp8, 1);
+    fn_80090174((u8*)fn_80059AB4() + 0x1614, 4, root);
+    fn_80090174((u8*)fn_80059AB4() + 0x164c, 4, root);
+    fn_800B2768(fn_800AEE70(), root, 1);
 
     Invalidate__Q34nw4r3g3d8G3DStateFUl(0x7ff);
-    CalcView__Q34nw4r3g3d7ScnRootFv(*(void**)scn);
-    fn_80321174(*(void**)scn);
-    ZSort__Q34nw4r3g3d7ScnRootFv(*(void**)scn);
-    fn_803215DC(*(void**)scn);
-    fn_803214E0(*(void**)scn);
+    CalcView__Q34nw4r3g3d7ScnRootFv(root);
+    fn_80321174(ctx->scn);
+    ZSort__Q34nw4r3g3d7ScnRootFv(ctx->scn);
+    fn_803215DC(root);
+    fn_803214E0(root);
 }
