@@ -75,7 +75,7 @@ char* fn_80454BEC(char* p, int a, int b, int c)
 extern "C" DtorV *dtor_80454C5C(DtorV *self, int flag) {
     if (self != 0) {
         *(char **)self = lbl_804D6930;
-        if (*((char *)self + 0x16b) != 0) {
+        if (*((unsigned char *)self + 0x16b) != 0) {
             self->v2();
         }
         if (flag > 0) {
