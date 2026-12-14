@@ -19,18 +19,17 @@ typedef union {
     int i;
     float f;
 } IntFloat;
-void fn_801AE014(unsigned int arg0, float f31)
+void fn_801AE014(int arg0, float f31)
 {
     char *obj = lbl_805578E0;
     char *sub = obj + 0x1c;
-    float ratio = f31 / 100.0f;
 
     fn_8008A6C4();
     fn_801B34D8(sub, fn_8008A894());
-    fn_801B38B4(sub, 8, lbl_8055B820 - ratio * (float)arg0,
-                lbl_8055B820 - ratio * (float)arg0);
+    fn_801B38B4(sub, 8, lbl_8055B824 - f31 * (float)arg0 / 100.0f,
+                lbl_8055B824 - f31 * (float)arg0 / 100.0f);
     fn_801B3838(sub, 7, 0xb4);
-    fn_801B3650(sub, (float)arg0, lbl_8055B810);
+    fn_801B3650(sub, lbl_8055B810, (float)arg0);
     fn_801B3AE0(obj, 2, sub, 1, (float)arg0);
     fn_801B40D8(obj);
     lbl_805578D8 = 7;
