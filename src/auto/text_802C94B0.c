@@ -49,3 +49,4 @@ extern float lbl_8055DAC0;
 extern float lbl_8055DAC4;
 extern float lbl_8055DAC8;
 extern float lbl_8055DACC;
+typedef struct Vec3 { float x, y, z; } Vec3;
