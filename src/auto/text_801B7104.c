@@ -1,8 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma use_lmw_stmw on
-
 extern int fn_80158654(void);
 extern void *fn_80158668(void);
 extern int fn_8015B3AC(void *ctx, int idx);
@@ -17,7 +15,7 @@ int fn_801B7104(char *self, char *name, int a3, float vol)
 {
     void *handle;
     int id;
-    int (*fn)(char *);
+    void *ctl;
 
     if (*(void **)(self + 4) == 0) {
         return 0;
@@ -33,9 +31,9 @@ int fn_801B7104(char *self, char *name, int a3, float vol)
     id = fn_8015DE8C((void *)fn_80158654(), *(unsigned char *)(self + 0x88), name);
     handle = 0;
     if (id != 0) {
-        fn = ((int (*)(char *))((void **)self)[0x20 / 4]);
-        if (fn(self) != 0) {
-            handle = (void *)fn(self);
+        ctl = (void *)((int (*)(char *))((void **)self)[0x20 / 4])(self);
+        if (ctl != 0) {
+            handle = ctl;
         }
         if (handle != 0) {
             detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandlePCcPCQ44nw4r3snd14SoundStartable9StartInfo(*(void **)(self + 4), handle, name, 0);
