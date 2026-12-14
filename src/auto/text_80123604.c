@@ -65,6 +65,6 @@ float * fn_80123604(float *out, Arg *args)
         OSReport(lbl_80555040);
         v = lbl_8055A558;
     }
-    out[2] = v;
-    return out;
+    ((float *)string)[2] = v;
+    return (float *)string;
 }
