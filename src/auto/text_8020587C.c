@@ -12,7 +12,7 @@ extern void* fn_80122A28(void*, int, int);
 extern void OSReport(const char*, ...);
 extern int sprintf(char*, const char*, ...);
 extern Types lbl_80473A48;
-struct Vtable { void* fn[0x40]; void (*fn_54)(void*, int, int); };
+struct Vtable { void* fn[0x41]; void (*fn_54)(void*, int, int); };
 }
 
 extern "C" int fn_8020587C(unsigned long* self, int mode)
