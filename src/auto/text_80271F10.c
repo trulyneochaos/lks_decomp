@@ -13,18 +13,17 @@ extern void fn_80272328(void *, int);
 extern int fn_802E3DC8(int, int);
 extern void fn_8019DEB0(void);
 extern void fn_8019DEEC(void);
-extern void OSCheckStopwatch(void *);
+extern long long OSCheckStopwatch(void *);
 extern void OSResetStopwatch(void *);
 extern void OSStopStopwatch(void *);
 extern long long __div2i(int, int, int);
 int fn_80271F10(char *self, int max, int min, int unk1, int unk2, int unk3, int unk4)
 {
-    long long start;
     long long elapsed;
     int prev;
     int up;
     int down;
-    int changed;
+    int ret;
     float t;
 
     if (fn_80079CF8(lbl_804D8578, 0, 4) != 0)
@@ -33,7 +32,7 @@ int fn_80271F10(char *self, int max, int min, int unk1, int unk2, int unk3, int 
         return 0;
 
     OSCheckStopwatch(self + 8);
-    elapsed = __div2i(0, lbl_800000F8 >> 2, 1000);
+    elapsed = __div2i(0, *(unsigned int *)0x800000F8 >> 2, 1000);
 
     if (*(unsigned char *)(self + 0x3b) != 0)
         *(unsigned char *)(self + 0x3b) = 0;
@@ -49,24 +48,24 @@ int fn_80271F10(char *self, int max, int min, int unk1, int unk2, int unk3, int 
     t = lbl_8055CE60;
     up = 0;
     down = 0;
-    changed = 0;
     fn_802721C8(self, unk2);
     fn_80272328(self, unk2);
+    ret = 0;
     if (*(unsigned char *)(self + 0x3a) != 0) {
         up = 1;
         if (unk1 != 0) {
-            *(int *)(self + 0) = *(int *)(self + 0) + 1;
+            *(int *)(self + 0) += 1;
         } else {
-            *(int *)(self + 0) = *(int *)(self + 0) - 1;
-            changed = 1;
+            ret = 1;
+            *(int *)(self + 0) -= 1;
         }
     } else if (*(unsigned char *)(self + 0x3b) != 0) {
         down = 1;
         if (unk1 != 0) {
-            *(int *)(self + 0) = *(int *)(self + 0) - 1;
+            *(int *)(self + 0) -= 1;
         } else {
-            *(int *)(self + 0) = *(int *)(self + 0) + 1;
-            changed = 1;
+            *(int *)(self + 0) += 1;
+            ret = 1;
         }
     }
     if (*(int *)(self + 0) < max) {
@@ -100,5 +99,5 @@ int fn_80271F10(char *self, int max, int min, int unk1, int unk2, int unk3, int 
         if (down != 0)
             fn_8019DEEC();
     }
-    return changed;
+    return ret;
 }
