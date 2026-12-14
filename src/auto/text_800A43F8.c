@@ -1,11 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct {
+typedef struct Ent {
     char pad0[0x10];
     unsigned int id;
     char pad1[0x34];
-    float vec[3];
+    float x, y, z;
     char pad2[0x4];
     unsigned short *shape;
 } Ent;
@@ -14,12 +14,10 @@ extern float lbl_80559260;
 void fn_800A43F8(char **out, char *cand, int n)
 {
     int count = 0;
-    int off = 0;
-    int i = 0;
-    char *c = cand;
+    int i;
 
-    while (i < n) {
-        char *p = c;
+    for (i = 0; i < n; i++) {
+        char *p = cand + i * 100;
         int found = 0;
         int j;
 
@@ -43,11 +41,8 @@ void fn_800A43F8(char **out, char *cand, int n)
             }
         }
         if (!found) {
-            *(char **)((char *)out + off) = p;
+            out[count] = p;
             count++;
-            off += 4;
         }
-        c += 100;
-        i++;
     }
 }
