@@ -26,7 +26,6 @@ float * fn_80123604(float *out, Arg *args)
     void *names0[4];
     void *names1[4];
     void *names2[4];
-    string = (int) out;
     if (args[0].type == 1) {
         v = args[0].value;
     } else {
