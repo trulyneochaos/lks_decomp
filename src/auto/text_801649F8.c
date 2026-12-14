@@ -26,3 +26,16 @@ extern "C" Obj1649F8 *fn_80163E9C(void *);
 extern "C" void OSReport(const char *, ...);
 extern "C" char lbl_80468528[];
 extern "C" char lbl_804A2508[];
+
+#pragma optimize_for_size on
+extern "C" int fn_801649F8(char *self, int id)
+{
+    Obj1649F8 *obj = fn_80163E9C(*(void **)(self + 0x10))->v3c(id, 1);
+    if (obj == 0) {
+        OSReport(lbl_80468528 + 0x227, lbl_80468528 + 0x2d, 0x182, lbl_804A2508, id,
+                 *(int *)(self + 0x14), *(int *)(self + 0xa8));
+        return 0;
+    }
+    obj->v48(0, 1);
+    return 1;
+}
