@@ -11,18 +11,25 @@ extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
-extern const void *lbl_80466690[];
+extern void *lbl_80466690[];
 extern float lbl_8055A558;
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
+extern void OSReport(const char *fmt, ...);
+extern int sprintf(char *str, const char *fmt, ...);
 void fn_80123604(float *out, Arg *args)
 {
     char buf[0x40];
+    char *names[4];
 
     if (args[0].type == 1) {
         out[0] = args[0].value;
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80466690[args[0].type], lbl_80555040);
+        names[0] = ((char **)&lbl_80466690)[0];
+        names[1] = ((char **)&lbl_80466690)[1];
+        names[2] = ((char **)&lbl_80466690)[2];
+        names[3] = ((char **)&lbl_80466690)[3];
+        sprintf(buf, lbl_8049D6D8, names[0], names[args[0].type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -33,7 +40,11 @@ void fn_80123604(float *out, Arg *args)
     if (args[1].type == 1) {
         out[1] = args[1].value;
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80466690[args[1].type], lbl_80555040);
+        names[0] = ((char **)&lbl_80466690)[0];
+        names[1] = ((char **)&lbl_80466690)[1];
+        names[2] = ((char **)&lbl_80466690)[2];
+        names[3] = ((char **)&lbl_80466690)[3];
+        sprintf(buf, lbl_8049D6D8, names[0], names[args[1].type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -44,7 +55,11 @@ void fn_80123604(float *out, Arg *args)
     if (args[2].type == 1) {
         out[2] = args[2].value;
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80466690[args[2].type], lbl_80555040);
+        names[0] = ((char **)&lbl_80466690)[0];
+        names[1] = ((char **)&lbl_80466690)[1];
+        names[2] = ((char **)&lbl_80466690)[2];
+        names[3] = ((char **)&lbl_80466690)[3];
+        sprintf(buf, lbl_8049D6D8, names[0], names[args[2].type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
