@@ -101,7 +101,6 @@ void fn_8027BD0C(char *self, int a, int b)
 
 // --- auto/text_8027BD0C.c
 #pragma push
-#define SETF(off, val) (*(float *)(self + (off)) = (val))
 
 #pragma pop
 
