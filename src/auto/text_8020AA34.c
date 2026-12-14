@@ -7,6 +7,7 @@ typedef struct {
     void *array;
 } Mgr;
 
+
 extern int fn_80052AA4(void *);
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
@@ -23,25 +24,23 @@ extern void fn_8020AB08(void);
 int fn_8020AA34(void *param_1, void *param_2)
 {
     int count;
-    void *obj;
-    Mgr *mgr;
+    void *array;
 
     count = fn_80052AA4(param_2);
-    mgr = (Mgr *)&lbl_804DF54C;
-    mgr->unk0 = 0;
-    mgr->count = count;
-    mgr->array = 0;
+    lbl_804DF54C.unk0 = 0;
+    lbl_804DF54C.count = count;
+    lbl_804DF54C.array = 0;
+    array = 0;
     if (count != 0) {
-        mgr->array = fn_8007342C(count * 0x90 + 0x10, lbl_805579B0);
-        if (mgr->array != 0) {
-            mgr->array = __construct_new_array(mgr->array, (void *)fn_8020C670, (void *)fn_8020AB08, 0x90, count);
+        array = fn_8007342C(count * 0x90 + 0x10, lbl_805579B0);
+        if (array != 0) {
+            array = __construct_new_array(array, (void *)fn_8020C670, (void *)fn_8020AB08, 0x90, count);
         }
-        fn_8007351C(mgr->array, lbl_805579B0);
+        fn_8007351C(array, lbl_805579B0);
         fn_803C7660(0, 0, 0);
     }
-    mgr = (Mgr *)&lbl_804DF54C;
-    mgr->count = 0;
-    mgr->array = 0;
+    lbl_804DF54C.count = 0;
+    lbl_804DF54C.array = array;
     lbl_805579B4 = 0;
     return 1;
 }
