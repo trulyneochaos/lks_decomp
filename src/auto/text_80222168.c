@@ -1,7 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern const char * const lbl_80475E00[4];
+struct MnString4 {
+    char *p[4];
+};
+extern char lbl_80475E00[];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char *lbl_80555040;
@@ -20,8 +23,12 @@ int fn_80222168(int *value)
     if (value[0] == 0) {
         a = value[1];
     } else {
-        const char *types[4] = {lbl_80475E00[0], lbl_80475E00[1], lbl_80475E00[2], lbl_80475E00[3]};
+        char *types[4];
         char message[64];
+        types[0] = (char *)lbl_80475E00[0];
+        types[1] = (char *)lbl_80475E00[1];
+        types[2] = (char *)lbl_80475E00[2];
+        types[3] = (char *)lbl_80475E00[3];
         sprintf(message, lbl_8049D6D8, types[value[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, message);
@@ -33,8 +40,12 @@ int fn_80222168(int *value)
     if (value[2] == 0) {
         b = value[3];
     } else {
-        const char *types[4] = {lbl_80475E00[0], lbl_80475E00[1], lbl_80475E00[2], lbl_80475E00[3]};
+        char *types[4];
         char message[64];
+        types[0] = (char *)lbl_80475E00[0];
+        types[1] = (char *)lbl_80475E00[1];
+        types[2] = (char *)lbl_80475E00[2];
+        types[3] = (char *)lbl_80475E00[3];
         sprintf(message, lbl_8049D6D8, types[value[2]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, message);
