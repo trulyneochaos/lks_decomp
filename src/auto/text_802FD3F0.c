@@ -36,12 +36,3 @@ unsigned int fn_802FD3F0(unsigned int p, int param_2)
     fn_8045BED0(lbl_804896EB, 0x126, lbl_804896EB + 0x116, v);
     return 0;
 }
-typedef struct {
-    unsigned int a2 : 1;
-    unsigned int a3 : 2;
-    unsigned int a4 : 3;
-    unsigned int a5 : 3;
-    unsigned int a6 : 3;
-    unsigned int a7 : 14;
-    unsigned int a8 : 6;
-} Bits802FD3F0;
