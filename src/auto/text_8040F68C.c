@@ -2567,7 +2567,7 @@ unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsign
     unsigned char check = 0xff;
     while (count--)
         check = rfc_crctable[check ^ *p++];
-    return __cntlzw(rfc_crctable[check ^ value] - 0xcf) >> 5;
+    return (__cntlzw(rfc_crctable[check ^ value] - 0xcf) >> 5) & 0xff;
 }
 
 void rfc_release_multiplexer_channel(void *self)
