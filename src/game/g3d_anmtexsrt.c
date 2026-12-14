@@ -72,7 +72,7 @@ void *fn_803060EC(void)
 void *fn_803060F8(void *p)
 {
     #pragma cplusplus on
-    return (char *)((AnmTexSrtProviderV5 *)p)->V5() + 4;
+    return (char *)((AnmTexSrtRoot *)p)->V1() + 4;
     #pragma cplusplus reset
 }
 
@@ -122,7 +122,25 @@ void* dtor_803066F8(void* p) {
 
 // --- auto/text_80306738.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_804AE548[];
+extern char lbl_8048A4CF[];
+void* __dt__Q34nw4r3g3d6G3dObjFv(void* p, int flag);
+void* fn_803066F8(void* p);
+void* dtor_80306738(void* p)
+{
+    #pragma cplusplus on
+    if (p != 0) {
+        *(int **)p = (int *)lbl_804AE548;
+        if ((int)p == 0 || ((int)p & 0x800000FF) != 0x80000000) {
+            if ((int)p != 0 && ((int)p & 0x7F0000FF) == 0x7F000000) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x9f, "something", 0);
+            }
+        }
+        #pragma cplusplus reset
+    }
+    return p;
+}
 #pragma pop
 
 // --- auto/text_80306880.c
