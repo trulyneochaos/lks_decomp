@@ -33,10 +33,7 @@ void fn_80079C94(void *self, unsigned int index) {
 }
 
 void fn_80079CA8(unsigned char *self, int index) {
-    if (index < 0) {
-        return;
-    }
-    if (index > 3) {
+    if (index < 0 || index > 3) {
         return;
     }
     (self + index * 0x204)[4] = 1;
