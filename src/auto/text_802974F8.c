@@ -3,6 +3,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 #define NW4R_DEBUG
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+#define NW4R_ASSERTMSG_AT(line, exp, ...) ((void)((exp) || (Panic__Q24nw4r2dbFPCciPCce(__FILE__, line, __VA_ARGS__), 0)))
+#define NW4R_NULL_ASSERT_AT(line, exp) NW4R_ASSERTMSG_AT(line, (exp) != NULL, "NW4R:Pointer must not be NULL (" #exp ")")
 #pragma cplusplus on
 namespace nw4r {
     namespace ut {
