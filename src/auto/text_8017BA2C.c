@@ -18,7 +18,7 @@ extern unsigned int jumptable_804A2C54[];
 int fn_8017BA2C(void* self, int count)
 {
     unsigned int kind;
-    void* value;
+    void* value = 0;
     unsigned int i;
     if (count != 3)
         return 0;
