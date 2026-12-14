@@ -9,6 +9,8 @@ typedef struct {
     char pad[0x18];
     Vec4 pos;
     int unk_18;
+    int unk_1c;
+    int unk_20;
 } Entry;
 
 extern Entry lbl_804D9A70[];
@@ -19,6 +21,7 @@ extern float PSVECSquareDistance(Vec4 *a, Vec4 *b);
 extern float fn_8008D2C0(Vec4 *a, Vec4 *b, Vec4 *pos);
 extern void fn_80050384(float x);
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 Entry *fn_800E3504(Vec4 *a, Vec4 *b, float f)
 {
     Entry *e;
