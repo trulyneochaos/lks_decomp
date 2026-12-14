@@ -10,15 +10,6 @@ struct Unk800BF864 {
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-unsigned char *fn_80138794(void);
-unsigned char *fn_80099334(void);
-int fn_800BA3B4(void);
-int fn_801387F8(void *, int, int, int);
-void fn_80138CA0(void *);
-int fn_80139010(void *);
-void fn_800BF77C(void *);
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
 extern "C" unsigned char *fn_80138794(void);
 extern "C" unsigned char *fn_80099334(void);
 extern "C" int fn_800BA3B4(void);
