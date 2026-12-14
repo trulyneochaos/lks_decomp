@@ -10,8 +10,8 @@ public:
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual void f4();
-    virtual void f5(V3* p);
+    virtual void f4(V3* p);
+    virtual void f5();
     virtual void f6(void* p);
 };
 
