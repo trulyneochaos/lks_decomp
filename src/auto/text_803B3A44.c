@@ -1564,6 +1564,28 @@ void setHorizontalRegs(unsigned char *p);
 extern unsigned long retraceCount;
 unsigned long VIGetRetraceCount(void);
 
+void __VISetYUVSEL(unsigned char mode)
+{
+    unsigned char buf[2];
+
+    switch (*(volatile unsigned int *)0x800000cc) {
+    case 0:
+        Vdac_Flag_Region_80558028 = 2;
+        break;
+    case 1:
+    case 5:
+        Vdac_Flag_Region_80558028 = 1;
+        break;
+    default:
+        Vdac_Flag_Region_80558028 = 0;
+        break;
+    }
+    buf[0] = 1;
+    buf[1] = (mode << 5) | Vdac_Flag_Region_80558028;
+    __VISendI2CData(0xe0, buf, 2);
+    WaitMicroTime(2);
+}
+
 void __VISetFilter4EURGB60(unsigned char v)
 {
     unsigned char buf[2];
