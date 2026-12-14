@@ -35,11 +35,34 @@ typedef struct {
     unsigned int f7 : 4;
 } GXCPBits;
 typedef struct {
-    unsigned short w0;
+    unsigned int f0 : 4;
+    unsigned int f1 : 4;
+    unsigned int f2 : 4;
+    unsigned int f3 : 4;
+    unsigned int f4 : 4;
+    unsigned int f5 : 4;
+    unsigned int f6 : 4;
+    unsigned int f7 : 4;
+    unsigned int g0 : 4;
+    unsigned int g1 : 4;
+    unsigned int g2 : 4;
+    unsigned int g3 : 4;
+    unsigned int g4 : 4;
+    unsigned int g5 : 4;
+    unsigned int g6 : 4;
+    unsigned int g7 : 4;
+    unsigned int h0 : 4;
+    unsigned int h1 : 4;
+    unsigned int h2 : 4;
+    unsigned int h3 : 4;
+    unsigned int h4 : 4;
+    unsigned int h5 : 4;
+    unsigned int h6 : 4;
+    unsigned int h7 : 4;
+} GXCPBits3;
+typedef struct {
     unsigned short reg8;
     unsigned short reg4;
-    unsigned short pad6;
-    unsigned short reg0;
     unsigned short reg2;
 } GXCPShadow;
 extern GXCPShadow __GXCPShadow_s;
