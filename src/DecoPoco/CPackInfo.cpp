@@ -39,15 +39,17 @@ bool CPackInfo::SetPackFile(char* FilePointer)
 	filePointer = (PackFile*)FilePointer;
 	return true;
 }
-void CPackInfo::SetPackHeader(PackHeaderAccess* File, CPackInfo* Info)
+#pragma push
+#pragma name_mangling off
+void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(CPackInfo* Info, CPackInfo::PackHeaderAccess* File)
 {
-	PackFile* Pack = Info->filePointer;
-	File->Header = NULL;
-	if(Pack != NULL)
-	{
-		File->Header = reinterpret_cast<PackFileHeader*>(&Pack->Magic[0x20]);
-	}
+    void* Pack = *(void**)Info;
+    File->Header = 0;
+    if (Pack != 0) {
+        File->Header = (CPackInfo::PackFileHeader*)((char*)Pack + 0x20);
+    }
 }
+#pragma pop
 
 CPackInfo::PackHeaderAccess::PackHeaderAccess()
 {
