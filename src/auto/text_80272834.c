@@ -4,6 +4,25 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
+typedef struct InitParams {
+    f32 f0;
+    f32 f4;
+    u32 a8;
+    u32 ac;
+    f32 f10;
+    f32 f14;
+    u32 a18;
+    u32 a1c;
+    f32 f20;
+    f32 f24;
+    u32 a28;
+    u32 a2c;
+    f32 f30;
+    f32 f34;
+    u32 a38;
+    u32 a3c;
+} InitParams;
+
 typedef struct AxMgrBase {
     u32 pad[3];
     u32 a0c;
@@ -29,7 +48,9 @@ typedef struct AxMgrBase {
     f32 f58;
     u32 a5c;
     u32 a60;
-    u8 data[0x100 - 0x64];
+    InitParams unk84;
+    InitParams unk94;
+    InitParams unkA4;
 } AxMgrBase;
 
 typedef struct AxMgr {
@@ -40,28 +61,6 @@ typedef struct AxMgr {
     AxMgrBase base;
 } AxMgr;
 
-typedef struct InitParams {
-    f32 f0;
-    f32 f4;
-    u32 a8;
-    u32 ac;
-    f32 f10;
-    f32 f14;
-    u32 a18;
-    u32 a1c;
-    f32 f20;
-    f32 f24;
-    u32 a28;
-    u32 a2c;
-    f32 f30;
-    f32 f34;
-    u32 a38;
-    u32 a3c;
-} InitParams;
-
-typedef struct Limb {
-    InitParams p;
-} Limb;
 
 extern f32 lbl_8055CE70;
 extern f32 lbl_8055CE74;
