@@ -36,12 +36,12 @@ extern "C" int fn_800DEC38(char *self, void *src)
     if (*(unsigned char *)(self + 0x34) == 0)
         return 0;
     base = self + 0x10;
-    dest = fn_800733DC(0x41c, base);
+    dest = (void *)fn_800733DC(0x41c, base);
     if (dest != 0) {
         try {
             fn_800DEB18();
         } catch (...) {
-            fn_8007347C(dest, base);
+            operator delete(dest, base);
             fn_803C7660(0, 0, 0);
         }
     }
@@ -50,3 +50,4 @@ extern "C" int fn_800DEC38(char *self, void *src)
     memcpy(dest, src, 0x41c);
     return fn_8008FBA8(self, dest);
 }
+void operator delete(void *p, void *desc);
