@@ -1399,6 +1399,7 @@ void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, vol
 }
 
 void nandGetStatusCallback(int, void *);
+extern int ISFS_GetAttr(const char*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*);
 int ISFS_GetAttrAsync(const char*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, void (*)(int, void*), void*);
 int nandGetStatus(const char* path, void* status, void** block, int isAsync, int hasPrivateAccess)
 {
