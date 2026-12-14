@@ -10,19 +10,11 @@ typedef struct {
 static inline void SetCol(Obj* o, Col c) { o->c = c; }
 
 void fn_80082500(Obj* o, int x, Col* c, float a, float b, float d, float e) {
-    Col t;
-    volatile Col* p = &t;
-    t.r = c->r;
-    t.g = c->g;
-    t.b = c->b;
-    t.a = c->a;
+    Col t = *c;
     o->x = x;
     o->f[0] = a;
     o->f[1] = b;
     o->f[2] = d;
     o->f[3] = e;
-    o->c.r = t.r;
-    o->c.g = t.g;
-    o->c.b = t.b;
-    o->c.a = t.a;
+    o->c = t;
 }
