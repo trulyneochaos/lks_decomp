@@ -20,7 +20,10 @@ inline bool IsPtrInRange(const void* ptr, const void* low, unsigned long range)
 
 #pragma cplusplus on
 typedef unsigned long u32;
-struct ResNameDataPT;
+struct ResNameDataPT {
+    u32 len;     // at 0x0
+    char str[4]; // at 0x4
+};
 struct AnmTexSrtTypeObj {
 public:
     u32 GetTypeID() const;
