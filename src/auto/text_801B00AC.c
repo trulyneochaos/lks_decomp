@@ -23,8 +23,8 @@ int fn_801B00AC(int self, int n)
 
     if (n != 3) return 0;
     a = fn_801722A4();
-    f = fn_8016F998();
-    b = fn_8016FEB0() != 0;
+    f = fn_8016F998(self + 8);
+    b = fn_8016FEB0(self + 0x10) != 0;
     p = fn_8015865C();
     v = fn_80072160(lbl_804D846C, f);
     r = __cvt_fp2unsigned(lbl_8055B850 + (float)v);
