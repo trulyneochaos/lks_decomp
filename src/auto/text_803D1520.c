@@ -1,5 +1,18 @@
 extern unsigned char _speakerVolume;
 
+// --- MSL Math/Double_precision/e_log10.c
+#define __HI(x) (*(int *)&(x))
+#define __LO(x) (((int *)&(x))[1])
+extern int errno;
+extern double __ieee754_log(double);
+extern const double zero_80558278;
+extern const double lbl_8055F3B8;
+extern const double lbl_8055F3C0;
+extern const double lbl_8055F3C8;
+extern const double lbl_8055F3D0;
+extern const double lbl_8055F3D8;
+extern const double lbl_8055F3E0;
+
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
