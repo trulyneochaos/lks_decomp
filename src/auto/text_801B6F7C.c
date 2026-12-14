@@ -14,31 +14,33 @@ struct Arg {
     int off;
 };
 
+struct SoundObj {
+    virtual void Stop(int);
+};
+
 extern "C" int fn_801B6F7C(int self, int a, int b)
 {
     void *obj;
     Arg arg;
 
     if (*(int *)(self + 4) != 0) {
+        void *o;
+        signed char *p;
+
         StopAllSound__Q34nw4r3snd10SoundActorFi(*(int *)(self + 4), 0);
-        {
-            void *o = *(void **)(self + 4);
-            (*(void (**)(void *, short))(*(int *)o + 8))(o, -1);
-        }
+        o = *(void **)(self + 4);
+        ((void (*)(void *, short))(*(int *)o + 8))(o, -1);
         *(int *)(self + 4) = 0;
         return 0;
     }
     arg.off = self + 8;
     arg.name = lbl_804A53D8;
     obj = fn_800735BC(0x80, &arg);
-    if (obj != 0) {
-        try {
-            __ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(obj, a, b);
-        } catch (...) {
-            fn_80073618(obj, &arg);
-            fn_803C7660(0, 0, 0);
-        }
+    if (obj == 0) {
+        goto out;
     }
+    __ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(obj, a, b);
+out:
     *(void **)(self + 4) = obj;
     return 1;
 }
