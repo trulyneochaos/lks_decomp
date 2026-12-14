@@ -4,8 +4,8 @@
 extern int sprintf(char *, const char *, ...);
 extern int lbl_80475874[51];
 extern char lbl_80475950[];
+typedef struct { int a[51]; } Tbl51;
 #define COPY51(dst, src) (*(Tbl51 *)(dst) = *(const Tbl51 *)(src))
-#pragma optimize_for_size on
 #pragma optimize_for_size on
 int fn_8021D69C(int unused, int idx, char *buf)
 {
@@ -19,4 +19,3 @@ int fn_8021D69C(int unused, int idx, char *buf)
     return v;
 }
 #pragma optimize_for_size reset
-typedef struct { int a[51]; } Tbl51;
