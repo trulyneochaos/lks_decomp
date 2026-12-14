@@ -3418,19 +3418,14 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)arg0 + 0xcf) & 1)) return 0;
     p = *(void **)((char *)arg0 + 0xc);
     if (p == 0) return 1;
-    if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
+    p = *(void **)((char *)p + 0xc);
+    if (p == 0) return 1;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
-    p = *(void **)((char *)p + 0xc);
-    if (p == 0) return 1;
-    if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
-    p = *(void **)((char *)p + 0xc);
-    if (p == 0) return 1;
     if (fn_804326FC(p) == 0) return 0;
     if (fn_80432708(p) == 0) return 1;
-    fn_80432708(p);
-    return fn_804325FC(p);
+    return fn_804325FC((void *)fn_80432708(p));
 }
 
 unsigned char fn_804326FC(void* p)
@@ -3797,13 +3792,13 @@ void fn_8043387C(int chan, int result)
         return;
     switch (result) {
     case 0:
-        self[chan * 0x68 + 0x5c] = 1;
+        (self + chan * 0x68)[0x5c] = 1;
         WPADControlSpeaker((void *)chan, 4, (void (*)(void))fn_8043398C);
         break;
     case -1:
         break;
     case -3:
-        self[chan * 0x68 + 0x62] = 0;
+        (self + chan * 0x68)[0x62] = 0;
         break;
     case -2:
         alarm = self + chan * 0x68;
