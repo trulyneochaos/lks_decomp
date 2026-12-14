@@ -1363,6 +1363,7 @@ void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other)
 {
     unsigned int bits = 0;
+    (void)group; (void)other;
     if (owner & 1)
         bits |= 0x10;
     if (owner & 2)
