@@ -7,12 +7,13 @@ typedef struct Entry801197B4 {
     unsigned char prm;
 } Entry801197B4;
 
-typedef struct List801197B4 {
+typedef struct List801197B4 List801197B4;
+struct List801197B4 {
     char pad0[0xc];
     unsigned char count;
     char pad1[0x2];
     Entry801197B4 entries[1];
-} List801197B4;
+};
 
 /* one of the object's 0x32 registered handles */
 typedef struct Handle801197B4 {
