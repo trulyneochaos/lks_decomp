@@ -11,6 +11,12 @@ extern Unk_804F72A0_600 lbl_804F72A0_600[];
 void __OSFPRInit(void);
 void OSReport(const char *, ...);
 
+/* GXCPInterruptHandler */
+extern int __GXCurrentThread_80558224;
+extern int GXOverflowSuspendInProgress_80558220;
+extern int __GXOverflowCount_80558214;
+extern void (*BreakPointCB_8055821C)(void);
+
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
