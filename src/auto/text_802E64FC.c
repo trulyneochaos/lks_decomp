@@ -7,12 +7,12 @@ extern const float lbl_8055E080;
 extern void *lbl_80556918;
 extern Vec3 *fn_8004CCE0(Vec3 *, float, float, float);
 extern int fn_8029FA08(void *, int, int, void *, int, int, Vec3 *, float);
-void fn_802E64FC(char *self)
+void fn_802E64FC(void *self)
 {
-    Vec3 v;
-    Vec3 tmp;
+    Vec3 vec;
+    Vec3 vec2;
 
-    v = *fn_8004CCE0(&tmp, lbl_8055E070, lbl_8055E070, lbl_8055E070);
-    if (fn_8029FA08(self, *(int *)(self + 0x68), 0, lbl_80556918, 0, 3, &v, lbl_8055E080) != 0)
-        *(int *)(self + 0x10) = 3;
+    vec = *fn_8004CCE0(&vec2, lbl_8055E070, lbl_8055E070, lbl_8055E070);
+    if (fn_8029FA08(self, *(int *)((char *)self + 0x68), 0, lbl_80556918, 0, 3, &vec, lbl_8055E080) != 0)
+        *(int *)((char *)self + 0x10) = 3;
 }
