@@ -11,7 +11,7 @@ extern "C" void __dt__9CPackFileFv(CPackFile *, int);
 
 typedef struct CPackList CPackList;
 
-extern void fn_8018E114(void *, void *, int);
+extern void fn_8018E114(void *, void *, int, void *);
 extern void *fn_800721F4(void *, void *, void *);
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
