@@ -18,6 +18,8 @@ public:
     virtual void f8();
     virtual void f9();
     virtual int f10();
+    virtual int f11();
+    virtual int f12();
     char pad_0x4[0x15];
     unsigned char unk_0x19;
 };
