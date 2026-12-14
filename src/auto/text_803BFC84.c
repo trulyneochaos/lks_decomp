@@ -2179,6 +2179,16 @@ void __GXPEInit(void)
     *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
 }
 
+static void __GXSendFlushPrim_(unsigned int numD)
+{
+    unsigned int i;
+    volatile unsigned int* w = (volatile unsigned int*)0xCC008000;
+
+    for (i = 0; i < numD; i += 4) {
+        *w = 0;
+    }
+}
+
 void __GXSendFlushPrim(void)
 {
     unsigned int numD;
