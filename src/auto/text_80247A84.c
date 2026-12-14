@@ -54,13 +54,27 @@ void fn_80247AD8(S *p)
     }
 }
 
-void fn_80247B40(S *p, float *v)
+void fn_80247B40(unsigned *p, float *v)
 {
-    if (S_isValid(p)) {
-        float *d = (float *)((char *)p->obj + 0x48);
-        d[0] = v[0];
-        d[1] = v[1];
-        d[2] = v[2];
+    int r = 0;
+    int ok = 0;
+    char *o = (char *)p[2];
+    float *d;
+    float a, b, c;
+    if (o != 0 && p[3] != 0) {
+        ok = 1;
+    }
+    if (ok && *(unsigned *)p[3] == p[1]) {
+        r = 1;
+    }
+    if (r) {
+        d = (float *)(o + 0x48);
+        a = v[0];
+        b = v[1];
+        d[0] = a;
+        c = v[2];
+        d[1] = b;
+        d[2] = c;
     }
 }
 
@@ -132,16 +146,17 @@ void fn_80247C78(unsigned *p, const B12 *v)
 extern void fn_802457F8(char *);
 void fn_80247D38(S *p)
 {
-    int r = 0;
     int ok = 0;
-    char *o = (char *)p->obj;
-    if (p->obj != 0 && p->ref != 0) {
+    int r = 0;
+    char *o;
+    if ((p->obj != 0) && (p->ref != 0)) {
         ok = 1;
     }
-    if (ok && *p->ref == p->id) {
+    if (ok && (*p->ref == p->id)) {
         r = 1;
     }
     if (r) {
+        o = (char *)p->obj;
         fn_802457F8(o + 8);
     }
 }
