@@ -22,7 +22,7 @@ void fn_8015994C(char* self) {
     flags[1] = 1;
     flags[2] = 2;
     fn_8023976C();
-    fn_80239AB8(self, 0, lbl_80555B60, 3, (const char*)flags, self + 0x184, self + 0x12e8, 0);
+    fn_80239AB8(self, 0, *(const char**)lbl_80555B60, 3, (const char*)flags, self + 0x184, self + 0x12e8, 0);
     if (*(void**)(self + 0x480) != 0) {
         fn_8007347C(*(void**)(self + 0x480), self + 0x1068);
         *(void**)(self + 0x480) = 0;
