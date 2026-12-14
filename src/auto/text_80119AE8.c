@@ -8,13 +8,13 @@ extern Table80119AE8 *fn_8020A620(void);
 
 static inline int findEntry80119AE8(Table80119AE8 *t, int key)
 {
-    int off = 0;
+    int addr = (int)t->entries + 0xdc0;
     unsigned i;
     for (i = 0; i < t->count; i++) {
-        if (key == *(int *)((char *)t->entries + off + 4)) return i;
-        off += 0x2c;
+        if (*(int *)(addr + 4) == key) return i + 1;
+        addr += 0x2c;
     }
-    return -1;
+    return 0;
 }
 
 int fn_80119AE8(char *self)
@@ -24,7 +24,7 @@ int fn_80119AE8(char *self)
     int idx = findEntry80119AE8(t, o->inner->key);
     Entry80119AE8 *e;
 
-    if (idx < 0) return 0;
-    e = &t->entries[idx];
+    if (idx == 0) return 0;
+    e = &t->entries[idx - 1];
     return e->val;
 }
