@@ -6,8 +6,15 @@ extern char lbl_8049717D[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 struct In8007 { int pad[3]; int v; };
 struct Out8007 { struct In8007 *in; };
-int fn_8007E194(struct Out8007 *p)
+struct Probe8007 { int in; };
+#pragma optimize_for_size on
+int fn_8007E194(char **p)
 {
-    (void)((p->in != 0) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D), 0));
-    return p->in ? p->in->v : 0;
+    char *in;
+
+    if (*p == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+    }
+    in = *p;
+    return in ? *(int *)(in + 0xc) : 0;
 }
