@@ -39,8 +39,16 @@ public:
     ~AutoLock() { mLock->Unlock(); }
 };
 
-class SoundLock8029252C : public ScopedLockInterface {
+template <typename T>
+class AutoLockT {
 public:
+    T mLock;
+
+    explicit AutoLockT(T &rLock) : mLock(rLock) { mLock.Lock(); }
+    ~AutoLockT() { mLock.Unlock(); }
+};
+
+struct MutexLock {
     void Lock() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
     void Unlock() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 };
@@ -54,11 +62,11 @@ public:
 
 extern "C" void fn_8029252C(char *self, void *node)
 {
-    int m = (int)(self + 0x354);
+    char *mutex = self + 0x354;
 
-    OSLockMutex((void *)m);
+    OSLockMutex(mutex);
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA51C, 0x233, lbl_804AA4F8);
     Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self + 0x384, node);
-    OSUnlockMutex((void *)m);
+    OSUnlockMutex(*(char **)&mutex);
 }
