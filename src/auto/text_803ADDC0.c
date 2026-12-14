@@ -1562,6 +1562,15 @@ int __DVDGetAutoFatalMessaging(void)
     return FatalFunc_80557F28 != 0;
 }
 
+void lowCallback(int type)
+{
+    extern int lowIntType_80557F30;
+    extern int lowDone_80557120;
+
+    lowIntType_80557F30 = type;
+    lowDone_80557120 = 1;
+}
+
 int DVDLowSetSpinupFlag(int a)
 {
     spinUpValue = a;
