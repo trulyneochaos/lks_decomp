@@ -21,7 +21,7 @@ public:
 };
 extern "C" void *fn_80163E9C(int);
 extern "C" void OSReport(const char *, ...);
-extern "C" void fn_80164FF4(int);
+extern "C" void fn_80164FF4(int, int);
 extern const char lbl_80468528[];
 extern const char lbl_804A2556[];
 #pragma cplusplus on
@@ -36,7 +36,7 @@ extern "C" int fn_80164F58(char *self, char *arg1, const char *name)
                  name, *(int *)(self + 0x14), *(const char **)(self + 0xA8));
         return 0;
     }
-    fn_80164FF4((int)self);
+    fn_80164FF4((int)resource, (int)arg1);
     return 1;
 }
 #pragma optimize_for_size reset
