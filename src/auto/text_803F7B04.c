@@ -1890,7 +1890,7 @@ int BTM_AclRegisterForChanges(int v);
 
 extern void btu_stop_timer(int);
 extern unsigned char lbl_804C9F5C[];
-void btm_qos_setup_complete(signed char a, short b, unsigned char *p);
+void btm_qos_setup_complete(unsigned char a, unsigned short b, unsigned char *p);
 
 int btm_remove_acl(void* key);
 
@@ -2389,16 +2389,13 @@ extern unsigned char lbl_804CB29C[];
 extern void LogMsg_0(int, const char *);
 unsigned char btm_sec_collision_timeout(void)
 {
-    unsigned char *g = btm_cb;
     unsigned char r;
     unsigned char *p;
-    int st;
-    if (g[0x27c0] >= 4) {
+    if (btm_cb[0x27c0] >= 4) {
         ((void (*)(int, void *))LogMsg_0)(0xd0003, lbl_804CB29C);
     }
     *(int *)(btm_cb + 0x196c) = 0;
     r = btm_sec_execute_procedure(*(unsigned char **)(btm_cb + 0x1938));
-    st = 0;
     if (r != 1) {
         p = *(unsigned char **)(btm_cb + 0x1938);
         if (*(void **)(p + 4) != 0) {
@@ -2407,17 +2404,15 @@ unsigned char btm_sec_collision_timeout(void)
                 if (q != 0 && *(unsigned int *)q == 3)
                     *(int *)(q + 4) = 0;
             }
-            goto do_call;
+            goto call;
         }
     }
     goto done;
-do_call:
-    {
-        unsigned char *o = *(unsigned char **)(btm_cb + 0x1938);
-        ((void (*)(unsigned char *, unsigned char *, int))*(void **)(o + 4))(o + 0x1c, *(unsigned char **)(o + 8), r);
-    }
+call:
+    p = *(unsigned char **)(btm_cb + 0x1938);
+    ((void (*)(unsigned char *, unsigned char *, int))*(void **)(p + 4))(p + 0x1c, *(unsigned char **)(p + 8), r);
 done:
-    *(int *)(*(unsigned char **)(btm_cb + 0x1938) + 4) = st;
+    *(int *)(*(unsigned char **)(btm_cb + 0x1938) + 4) = 0;
     return 0;
 }
 
@@ -2433,7 +2428,6 @@ void btu_hcif_connection_comp_evt(unsigned char *p)
     unsigned char out[14];
     int id;
     unsigned char kind;
-    unsigned char link_type;
 
     kind = p[0];
     id = (p[1] + (p[2] << 8)) & 0xfff;
@@ -2443,7 +2437,6 @@ void btu_hcif_connection_comp_evt(unsigned char *p)
     buf[2] = p[6];
     buf[1] = p[7];
     buf[0] = p[8];
-    link_type = p[10];
     if (p[9] == 1) {
         btm_sec_connected(buf, id, kind);
         l2c_link_hci_conn_comp(kind, id, buf);
@@ -2490,6 +2483,21 @@ void btu_hcif_connection_request_evt(unsigned char* p)
     }
 }
 
+void btu_hcif_qos_setup_comp_evt(unsigned char *p)
+{
+    unsigned int flow[6];
+    unsigned char status = p[0];
+    unsigned short handle = p[1] + (p[2] << 8);
+
+    ((unsigned char *)flow)[0] = p[3];
+    ((unsigned char *)flow)[1] = p[4];
+    flow[1] = p[5] + ((unsigned int)p[6] << 8) + ((unsigned int)p[7] << 16) + ((unsigned int)p[8] << 24);
+    flow[3] = p[9] + ((unsigned int)p[10] << 8) + ((unsigned int)p[11] << 16) + ((unsigned int)p[12] << 24);
+    flow[4] = p[13] + ((unsigned int)p[14] << 8) + ((unsigned int)p[15] << 16) + ((unsigned int)p[16] << 24);
+    flow[5] = p[17] + ((unsigned int)p[18] << 8) + ((unsigned int)p[19] << 16) + ((unsigned int)p[20] << 24);
+    btm_qos_setup_complete(status, handle, (unsigned char *)flow);
+}
+
 void btu_hcif_esco_connection_comp_evt(unsigned char *p)
 {
     unsigned char buf[6];
@@ -2517,27 +2525,32 @@ void btu_hcif_esco_connection_comp_evt(unsigned char *p)
 
 void btu_hcif_link_key_notification_evt(unsigned char *p)
 {
-    unsigned char a[6];
-    unsigned char b[0x10];
-    unsigned char *q = p;
+    unsigned char a[0x17];
+    unsigned char *b = p + 0x16;
 
-    b[9] = *q++;
-    b[8] = *q++;
-    b[7] = *q++;
-    b[6] = *q++;
-    b[5] = *q++;
-    b[4] = *q++;
-    b[3] = *q++;
-    b[2] = *q++;
-    b[1] = *q++;
-    b[0] = *q++;
-    a[5] = *q++;
-    a[4] = *q++;
-    a[3] = *q++;
-    a[2] = *q++;
-    a[1] = *q++;
-    a[0] = *q++;
-    btm_sec_link_key_notification(b, a, *q);
+    a[0xd] = p[0];
+    a[0xc] = p[1];
+    a[0xb] = p[2];
+    a[0xa] = p[3];
+    a[0x9] = p[4];
+    a[0x8] = p[5];
+    a[0x1f] = p[6];
+    a[0x1e] = p[7];
+    a[0x1d] = p[8];
+    a[0x1c] = p[9];
+    a[0x1b] = p[10];
+    a[0x1a] = p[11];
+    a[0x19] = p[12];
+    a[0x18] = p[13];
+    a[0x17] = p[14];
+    a[0x16] = p[15];
+    a[0x15] = p[16];
+    a[0x14] = p[17];
+    a[0x13] = p[18];
+    a[0x12] = p[19];
+    a[0x11] = p[20];
+    a[0x10] = p[21];
+    btm_sec_link_key_notification(a + 0x10, a + 0xf, *b);
 }
 
 #pragma global_optimizer reset
