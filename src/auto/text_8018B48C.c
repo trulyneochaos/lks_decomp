@@ -58,5 +58,3 @@ void fn_8018B48C(unsigned char *self, unsigned char *arg)
     *(float *)(e + 0x1c) = m[1];
     *(float *)(e + 0x2c) = m[2];
 }
-typedef struct { float x, y, z; } Vec3;
-typedef struct { float w; Vec3 v; } Vec4;
