@@ -59,12 +59,13 @@ extern char lbl_8047BA5C[];
 void fn_8028243C(unsigned char *self)
 {
     if (self[0x1d8] != 0) {
-        int err = NANDClose(self + 0x14c);
-        if (err != 0)
-            fn_8045BED0(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
-        self[0x1d8] = 0;
-    }
-    Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
+            int err = NANDClose(self + 0x14c);
+    if (err != 0)
+        fn_8045BED0(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
+    self[0x1d8] = 0;
+}
+Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
+
 }
 
 int NANDClose(void *);
