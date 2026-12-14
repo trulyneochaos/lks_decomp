@@ -733,8 +733,6 @@ int TRKDoStop(void)
     return 0;
 }
 
-#pragma push
-#pragma scheduling off
 int TRKDoContinue(void)
 {
     unsigned char msg[0x40];
