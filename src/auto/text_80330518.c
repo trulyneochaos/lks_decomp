@@ -23,6 +23,3 @@ void *fn_80330518(void *self, char *name)
     }
     return 0;
 }
-typedef struct {
-    void *data;
-} Res;
