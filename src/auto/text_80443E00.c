@@ -18,6 +18,8 @@ typedef struct {
 
 struct S80443E00 {
     char pad24[0x24];
+    int pad_mid[2]; /* 0x28 */
+    char pad28b[0xee]; /* odd size keeps later fields put */
     void *p24;
     char pad2c[0xa8];
     int arr[4];
