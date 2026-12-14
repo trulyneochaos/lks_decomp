@@ -275,7 +275,9 @@ typedef struct S80540EC0 {
     unsigned short w34;
     unsigned char pad5[2];
     unsigned char b38;
-    unsigned char pad6[7];
+    unsigned char pad6[1];
+    unsigned short w3a;
+    int pad7;
     unsigned short w44;
 } S80540EC0;
 extern S80540EC0 usb;
@@ -1632,6 +1634,20 @@ void uusb_CloseDeviceCB(char a) {
 int UUSB_WriteBuf(void)
 {
     return 0x0;
+}
+
+void UUSB_Close(void)
+{
+    GKI_disable();
+    usb.b29 = 0;
+    GKI_enable();
+    while (usb.w34 != 0) {
+        GKI_freebuf(GKI_dequeue((int *)((char *)&usb + 0x2c)));
+    }
+    while (usb.w44 != 0) {
+        GKI_freebuf(GKI_dequeue((int *)((char *)&usb + 0x3c)));
+    }
+    IUSB_CloseDeviceAsync(usb.w0, (void (*)(void))uusb_CloseDeviceCB, 0);
 }
 
 void UUSB_Unregister(void)
