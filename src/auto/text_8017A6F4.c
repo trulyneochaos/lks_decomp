@@ -21,6 +21,8 @@ extern "C" void fn_8019C0B4(void *, int);
 #pragma exceptions on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma inline_depth(8)
+#pragma force_inline on
 struct Entry8017A6F4 {
     char data[0x94];
     Entry8017A6F4() { fn_800C1014(this); }
