@@ -13,5 +13,5 @@ extern char lbl_804A533C[];
 extern void OSReport(const char *fmt, ...);
 extern int fn_8016FEB0(int);
 extern int fn_8015371C(void);
-extern void *fn_80153EB4(int, short);
+extern Obj *fn_80153EB4(int, short);
 extern void fn_802C5084(short);
