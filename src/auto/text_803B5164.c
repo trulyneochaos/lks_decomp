@@ -1824,18 +1824,20 @@ void AXFreeVoice(int* p)
 
 void AXSetVoicePriority(int* p, int idx)
 {
-    extern void* __AXStackHead[];
-    extern void* __AXStackTail[];
+    void** slot;
     int enabled = OSDisableInterrupts();
+    int* head;
 
     __AXRemoveFromStack(p);
-    p[0] = (int)__AXStackHead[idx];
+    slot = &__AXStackHead[idx];
+    head = (int*)*slot;
+    p[0] = (int)head;
     p[1] = 0;
-    if (__AXStackHead[idx] != 0) {
-        ((int*)__AXStackHead[idx])[1] = (int)p;
-        __AXStackHead[idx] = p;
+    if (head != 0) {
+        head[1] = (int)p;
+        *slot = p;
     } else {
-        __AXStackHead[idx] = p;
+        *slot = p;
         __AXStackTail[idx] = p;
     }
     p[3] = idx;
@@ -1990,11 +1992,10 @@ void* __AXGetCommandListAddress(void)
 {
     int pos = __AXCommandListPosition;
     char* cur = &__AXCommandList[pos << 7];
-    char* next;
+    int n = (pos + 1) & 1;
+    char* next = &__AXCommandList[n << 7];
 
-    pos = (pos + 1) & 1;
-    next = &__AXCommandList[pos << 7];
-    __AXCommandListPosition = pos;
+    __AXCommandListPosition = n;
     __AXClWrite = next;
     return cur;
 }
@@ -2113,6 +2114,12 @@ void __AXDSPResumeCallback(void) {
     } else {
         __AXOutDspReady = 1;
     }
+}
+
+void __AXDSPDoneCallback(void)
+{
+    __AXDSPDoneFlag = 1;
+    OSWakeupThread(__AXOutThreadQueue);
 }
 
 void __AXDSPRequestCallback(void)
