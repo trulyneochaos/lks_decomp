@@ -4,6 +4,8 @@
 extern char lbl_804B129C[];
 extern char lbl_804B1278[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+struct Node_ { struct Node_ *next; char *obj; };
+
 void fn_8038E7E4(char *self, int a, int b, int c)
 {
     char *head = self + 0x10;
