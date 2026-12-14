@@ -26,7 +26,7 @@ typedef struct Unk80275494 {
     u16 f30;
     u16 f32;
     u16 f34;
-    char pad36[0x5c];
+    char pad36[0x5e];
     u16 f92;
     short f94;
 } Unk80275494;
@@ -67,15 +67,15 @@ int fn_80275494(Unk80275494 *self)
     if (p == 0) {
         OSRestoreInterrupts(level);
     } else {
-        v = p->f94;
-        v = self->f8 + v * 0x60;
+        v = self->f8 + p->f94 * 0x60;
         self->f8 = v;
         p->f92 = v;
         p->f94 = 0;
         p->f1c = p->f1c | 0x100;
         OSRestoreInterrupts(level);
     }
-    tmp[0] = self->f1e;
+    v = self->f1e;
+    tmp[0] = v;
     tmp[1] = 0;
     tmp[2] = self->f22;
     tmp[3] = 0;
