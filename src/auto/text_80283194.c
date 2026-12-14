@@ -1,10 +1,21 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma cplusplus on
+extern "C" {
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void OSCancelAlarm(void *);
 #pragma global_optimizer off
+}
+
+struct InterruptGuard {
+    int level;
+    InterruptGuard() { level = OSDisableInterrupts(); }
+    ~InterruptGuard() { OSRestoreInterrupts(level); }
+};
+
+extern "C"
 void fn_80283194(char *self, void (*callback)(void *, int))
 {
     volatile int level;
