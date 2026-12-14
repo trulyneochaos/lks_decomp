@@ -9,7 +9,6 @@ typedef struct {
     float unk100;
     int unk8c;
     int unk90;
-    u8 pad2[0x6c];
     float unk104;
     float unk108;
 } SndMgr;
