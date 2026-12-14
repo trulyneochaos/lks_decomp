@@ -11,6 +11,8 @@ extern void fn_800550A0();
 extern void fn_800B2A38();
 extern int fn_800651A8();
 extern int fn_800AEE70();
+typedef struct { int x, y, z; } V3_8005B5B4;
+
 void fn_8005B5B4(int a, int *p)
 {
     int buf[3];
@@ -27,12 +29,17 @@ void fn_8005B5B4(int a, int *p)
         buf[2] = p[2];
         fn_800663C4(fn_800651A8(), buf);
     }
-    buf2[0] = p[0];
-    buf2[1] = p[1];
-    buf2[2] = p[2];
-    fn_800550A0(lbl_80557568, buf2);
+    {
+        int *src;
+        src = (int *)lbl_80557568;
+        buf2[0] = p[0];
+        buf2[1] = p[1];
+        buf2[2] = p[2];
+        fn_800550A0(src, buf2);
+    }
     buf3[0] = p[0];
     buf3[1] = p[1];
     buf3[2] = p[2];
     fn_800B2A38(fn_800AEE70(), buf3);
+    (void)a;
 }
