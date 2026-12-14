@@ -39,7 +39,9 @@ public:
 };
 #pragma pop
 
-void fn_800B9768(char *self, unsigned int flags)
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_800B9768(char *self, unsigned int flags)
 {
     if (flags & 1) {
         unsigned int i;
@@ -48,7 +50,7 @@ void fn_800B9768(char *self, unsigned int flags)
             if (p) {
                 p += i * 0x6c8;
                 if (*(int *)(p + 0x288))
-                    (*(void (**)(void *))(*(char **)p + 0x80))(p);
+                    ((Object800B9768 *)p)->slot80();
             }
         }
     }
@@ -58,13 +60,14 @@ void fn_800B9768(char *self, unsigned int flags)
             char *p = (unsigned int)i >= 64 ? 0 : *(char **)(self + i * 4 + 0x76e4);
             if (p) {
                 p += 0xc;
-                (*(void (**)(void *))(*(char **)p + 0x80))(p);
+                ((Object800B9768 *)p)->slot80();
             }
         }
     }
     if (flags & 4) {
         char *p = *(char **)(self + 0x77e8);
         if (p)
-            (*(void (**)(void *))(*(char **)p + 0x80))(p);
+            ((Object800B9768 *)p)->slot80();
     }
 }
+#pragma pop
