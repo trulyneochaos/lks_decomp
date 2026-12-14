@@ -1,19 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-// tweak
 
-extern void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* msg);
-extern int fn_80337C4C(int* out, int arg, int unused);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, const char *str, const char *val);
 
-static inline void *NW4RCheck(void *p, int align) {
-    if (((unsigned int)p & (align - 1)) != 0) {
-        if (align == 0x20) {
-            Panic__Q24nw4r2dbFPCciPCce("g3d_resmat_ac.h", 0xf3, "NW4R:Failed assertion !((u32)p & 0x1f)");
-        } else {
-            Panic__Q24nw4r2dbFPCciPCce("g3d_resmat_ac.h", 0xf3, "NW4R:Failed assertion !((u32)p & 0x3)");
-        }
+#define G3D_RESMDL_FILE "g3d_resmdl_ac.h"
+
+static inline void *NW4RCheck4(void *p, void *off)
+{
+    if (((unsigned int)((char *)p + (unsigned int)off) & 3) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(G3D_RESMDL_FILE, 0xf3, "NW4R:Failed assertion !((u32)p & 0x3)", 0, 0);
     }
-    return p;
+    return (char *)p + (unsigned int)off;
 }
 int fn_80317F38(int* self, int* src, int count)
 {
