@@ -20,10 +20,10 @@ typedef struct Buf {
 } Buf;
 extern "C" void *fn_80139F24(void *self, short v);
 extern "C" void fn_8014D8F4(void *p, void *q);
-int fn_8013DA54(void *self, unsigned int arg, unsigned int n)
+extern "C" int fn_8013DA54(void *self, unsigned int arg, unsigned int n)
 {
     Buf buf;
-    void *obj;
+    Obj13DA54 *obj;
     int s;
 
     buf.a = arg;
@@ -33,8 +33,8 @@ int fn_8013DA54(void *self, unsigned int arg, unsigned int n)
     buf.c = fn_801336B4(self, &buf);
     buf.d = fn_801336B4(self, &buf);
     buf.e = fn_801336B4(self, &buf);
-    obj = *(void **)((char *)self + 0x10);
-    s = ((int (*)(void *))(*(void ***)obj)[4])(obj);
+    obj = *(Obj13DA54 **)((char *)self + 0x10);
+    s = obj->v10();
     fn_8014D8F4(fn_80139F24(self, (short)s), &buf.b);
     return 0;
 }
