@@ -10,7 +10,6 @@ extern void fn_80333270(void *, int);
 int fn_800E2088(void *a, int *p, int *q)
 {
     int n;
-    float f;
 
     if (*p == 0) {
         return 0;
@@ -19,14 +18,16 @@ int fn_800E2088(void *a, int *p, int *q)
         return 0;
     }
     fn_80334500(p, 0);
-    f = 128.0f * fn_8007AF64(a);
-    if (f < 0.0f) {
-        f = 0.0f;
+    {
+        float f = 128.0f * fn_8007AF64(a);
+        if (f < 0.0f) {
+            f = 0.0f;
+        }
+        if (f > 128.0f) {
+            f = 128.0f;
+        }
+        n = (int)f;
     }
-    if (f > 128.0f) {
-        f = 128.0f;
-    }
-    n = (int)f;
     fn_803349F8(q, 1, 3, 1);
     fn_80334964(q, 4, (unsigned char)n, 0, 3, 0xff);
     fn_80334A80(q, 1, 4, 5, 0);
