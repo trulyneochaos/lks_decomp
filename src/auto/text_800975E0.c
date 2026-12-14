@@ -22,3 +22,9 @@ struct S800975E0 {
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern "C" void fn_800975E0(S800975E0* self)
+{
+    self->unk48.unk0C();
+    self->unk90.unk0C();
+}
