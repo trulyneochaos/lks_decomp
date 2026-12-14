@@ -35,6 +35,7 @@ extern char lbl_80485858[];
 extern const char lbl_804AD084[];
 extern const char lbl_804AD0A4[];
 extern const char lbl_804AD038[];
+extern const char lbl_804AD064[];
 extern "C" int SetPackFile__9CPackInfoFPc(CPackInfo*, char*, int);
 extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(int, int);
 extern "C" void AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(void*);
