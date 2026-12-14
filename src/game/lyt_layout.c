@@ -8,7 +8,58 @@
 
 // --- auto/text_803842EC.c
 #pragma push
+#pragma cplusplus on
+class AnimTransformBasic_803842EC {
+public:
+    AnimTransformBasic_803842EC();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+};
 
+struct LinkListNode_803842EC { void *prev; void *next; };
+struct LinkListImpl_803842EC {
+    void *head;
+    void HeadObject() { head = 0; }
+};
+struct Iterator_803842EC { LinkListNode_803842EC *node; };
+
+class Layout_803842EC {
+public:
+    void BindAnimation(AnimTransformBasic_803842EC *);
+};
+
+class AnimTransform_803842EC {
+public:
+    static void *s_allocator;
+    AnimTransformBasic_803842EC *CreateAnimTransform();
+};
+
+extern "C" void fn_803DF150();
+extern "C" void fn_8045BED0();
+extern "C" void fn_803C7660();
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
+extern "C" void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(LinkListImpl_803842EC *, Iterator_803842EC *, LinkListNode_803842EC *);
+extern "C" void __ct__Q34nw4r3lyt18AnimTransformBasicFv(AnimTransformBasic_803842EC *);
 #pragma pop
 
 // --- auto/text_80384414.c
@@ -46,14 +97,10 @@ public:
 
 extern "C" Obj8038446C *CreateAnimTransform__Q34nw4r3lyt6LayoutFRCQ34nw4r3lyt12AnimResourcePQ34nw4r3lyt16ResourceAccessor(Obj8038446C *self, int *arg, void *extra)
 {
-    void *key = (void *)arg[1];
-    Obj8038446C *obj;
-    if (key == 0) {
-        return 0;
-    }
-    obj = self->v4();
+    int key = arg[1];
+    Obj8038446C *obj = self->v4();
     if (obj != 0) {
-        obj->v3(key, extra);
+        obj->v3(arg, extra);
     }
     return obj;
 }
@@ -78,12 +125,13 @@ public:
     virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int);
 };
 
-extern "C" void BindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(Dispatch803844F0 *p)
+extern "C" void BindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(void *p)
 {
-    if (p == 0) {
+    Dispatch803844F0a *self = *(Dispatch803844F0a **)((char *)p + 0x10);
+    if (self == 0) {
         return;
     }
-    p->unk_0x44(1, 0);
+    self->unk_0x44(1, 0);
 }
 
 #pragma push
@@ -94,7 +142,7 @@ extern "C" void UnbindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(
     if (self == 0) {
         return;
     }
-    self->unk_0x48(0, 1);
+    self->unk_0x48(1, 0);
 }
 
 #pragma push
