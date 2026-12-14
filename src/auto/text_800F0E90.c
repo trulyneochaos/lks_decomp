@@ -11,12 +11,9 @@ typedef struct {
 } T;
 
 extern char lbl_8049BD4C[];
-void fn_800F0F2C(void *a, void *b);
-void *fn_800F0E90(void *p) {
-    char *a = (char *)p + 4;
-    char *b = (char *)p + 0x10;
-    *(char **)a = lbl_8049BD4C;
-    *(int *)(a + 8) = 0;
-    fn_800F0F2C(a, b);
+void fn_800F0F2C(void *a);
+void * fn_800F0E90(void *p) {
+    *(void **)((char *)p + 4) = lbl_8049BD4C;
+    fn_800F0F2C((char *)p + 4);
     return p;
 }
