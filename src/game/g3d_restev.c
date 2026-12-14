@@ -31,7 +31,7 @@ typedef struct ResWriteArgs {
 
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
-extern void ResWriteBPCmd2__Q34nw4r3g3d6detailFPUcUl(void *, unsigned int, unsigned int);
+extern void ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(void *, unsigned int, unsigned int);
 extern void ResWriteSSMask__Q34nw4r3g3d6detailFPUcUl(void *, unsigned int);
 extern char lbl_804AFCE8[];
 extern char lbl_804AFCC8[];
@@ -70,7 +70,9 @@ extern char lbl_8048E7F0[];
 void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
 {
     unsigned char *p;
+    unsigned int m;
     int n;
+    int s;
 
     if (*self == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
@@ -78,9 +80,13 @@ void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048E7F0, 0x17c, lbl_8048E7F0 + 0xf);
     if (*self == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
-    n = (idx >> 1) + (idx & 1);
-    p = (unsigned char*)(*self + n * 0x30) + 0x99;
-    ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p, val << 2 | (unsigned)(idx & 1) << 2, 0xff00000f);
+    s = idx >> 1;
+    n = s + (idx & 1);
+    m = -1;
+    m = (m << 2) & 2;
+    m |= (unsigned)(idx * 2 + 0xc1) << 24;
+    p = (unsigned char*)(*self + s * 0x30) + 0x99;
+    ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p, m, 0xff00000f);
 }
 
 void fn_80339918(unsigned int* self, int idx, unsigned int val)
