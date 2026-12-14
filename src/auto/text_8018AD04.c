@@ -12,9 +12,13 @@ struct V {
 };
 struct A : V {
     ~A();
+    A(V*);
 };
 struct B : V {
     ~B();
+    B(V*);
+    float unk8;
+    float unkc;
 };
 extern "C" void *fn_800733DC(int, V *);
 extern float lbl_8055B1C8;
@@ -23,39 +27,26 @@ extern float lbl_8055B1D0;
 
 extern "C" V *fn_8018AD04(V *parent, int type)
 {
-    V *obj;
+    V *obj = 0;
     switch (type) {
     case 0:
-        obj = (V *)fn_800733DC(0x18, parent);
+        obj = (B *)fn_800733DC(0x18, parent);
         if (obj) {
-            *(void **)&obj->state = 0;
-            obj->state = 0;
-            obj->vtbl->funcs[4](obj);
             *(float *)&obj[1] = lbl_8055B1C8;
-            obj->vtbl->funcs[3](obj);
             *(float *)&obj[1] = lbl_8055B1CC;
-            obj->vtbl->funcs[2](obj);
         }
         break;
     case 1:
-        obj = (V *)fn_800733DC(0x18, parent);
+        obj = (A *)fn_800733DC(0x18, parent);
         if (obj) {
-            *(void **)&obj->state = 0;
-            obj->state = 0;
-            obj->vtbl->funcs[1](obj);
-            obj->vtbl->funcs[0](obj);
         }
         break;
     case 3:
         obj = (V *)fn_800733DC(0x20, parent);
         if (obj) {
-            *(void **)&obj->state = 0;
-            obj->state = 0;
-            obj->vtbl->funcs[6](obj);
             *(float *)&obj[1] = lbl_8055B1D0;
             *(float *)&obj[2] = lbl_8055B1D0;
             *(float *)&obj[3] = lbl_8055B1D0;
-            obj->vtbl->funcs[5](obj);
             if (type == 2)
                 *(float *)&obj[3] = lbl_8055B1C8;
         }
