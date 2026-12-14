@@ -4,7 +4,7 @@ typedef struct {
     unsigned int *bits;
 } Obj_80333930;
 
-extern void Panic__Q24nw4r2dbFPCciPCce(void *file, int line, unsigned long flags);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 extern char lbl_8048DE18[];
 
 #define NW4R_ASSERT(cond, arg) ((cond) ? (void)0 : Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, arg, 0))
