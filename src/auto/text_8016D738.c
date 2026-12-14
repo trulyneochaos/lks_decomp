@@ -48,27 +48,26 @@ struct Owner {
 #pragma use_lmw_stmw on
 extern void fn_8016D554(char *);
 extern void fn_8016D800(char *);
-extern void fn_80072A80(void *);
-extern void fn_800728E4(void *, int, int, int);
-void fn_8016D738(char *self, int mode)
+extern void fn_80072A80(Owner *);
+extern void fn_800728E4(Owner *, int, int, int);
+extern "C" void fn_8016D738(Owner *self, int mode)
 {
-    int i;
-    int off = 0;
+    unsigned int i;
 
-    for (i = 0; i < 0x24; i++, off += 4) {
-        void *o = *(void **)(*(char **)(self + 0x30) + off);
+    for (i = 0; i < 0x24; i++) {
+        Obj *o = self->objs30[i];
         if (o != 0) {
-            (*(void (**)(void *))(*(char **)o + 0x120))(o);
+            o->vt->f72(o);
         }
     }
-    for (i = 0, off = 0; i < 0x30; i++, off += 0x14) {
-        fn_8016D554(self + off + 0x40);
+    for (i = 0; i < 0x30; i++) {
+        fn_8016D554(self->slots40 + i * 0x14);
     }
     if (mode != 0) {
         GXDrawDone();
     }
-    fn_8016D800(self);
-    *(int *)(self + 0x3c) = 1;
+    fn_8016D800((char *)self);
+    self->field3c = 1;
     fn_80072A80(self);
-    fn_800728E4(self, *(int *)(self + 0x24), *(int *)(self + 0x28), 2);
+    fn_800728E4(self, self->field24, self->field28, 2);
 }
