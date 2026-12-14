@@ -1,8 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static int lbl_80556890 = 0x3d;
-#define R(p) ((void *)(p))
+static int lbl_80556890_ = 0x3d;
+#define lbl_80556890 (*lbl_80556890_ptr)
+static int *const lbl_80556890_ptr = &lbl_80556890_;
 extern float lbl_8055DF2C;
 extern void *fn_80166CB8(void *, int);
 extern unsigned char fn_80166050(void *, int);
