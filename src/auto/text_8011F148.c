@@ -17,10 +17,40 @@ void* memcpy(void*, const void*, unsigned long);
 inline void* operator new(unsigned long n, void* heap) { return fn_800733DC(n, heap); }
 inline void operator delete(void* p, void* heap) { fn_8007347C(p, heap); }
 struct Entry8011F148 {
-    char base[32];
+    void* vtable;
+    char base[28];
     char data[36];
     short pad;
+    bool enabled;
+    char pad2[0x2b];
     Entry8011F148() { fn_80090740(this); fn_800E09A8((char*)this + 0x24); }
 };
 struct List8011F148 { char pad[0x10]; bool enabled; };
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" void fn_8011F148(void* pself)
+{
+    Entry8011F148 entry;
+    char* self = (char*)pself;
+    char* owner = (char*)fn_800EC4AC(self);
+    fn_800CD620(&entry, *(unsigned int*)(*(char**)(owner + 0x3bc)));
+    char* list = fn_80059AB4() + 0x164c;
+    void* node;
+    if (!((List8011F148*)(list))->enabled) {
+        node = 0;
+    } else {
+        Entry8011F148* copy = new (list + 0x10) Entry8011F148;
+        if (!copy) {
+            node = 0;
+        } else {
+            memcpy(copy, &entry, sizeof(entry));
+            node = fn_8008FBA8(list, copy);
+        }
+    }
+    *(void**)(self + 0x3ac) = node;
+}
 #pragma pop
