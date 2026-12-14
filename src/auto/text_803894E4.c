@@ -32,10 +32,31 @@ public:
     virtual Returned8038 *s58(const void *, int);
     virtual void s5C();
     virtual void s60(const void *, int, int);
-    virtual void s64();
+    virtual unsigned char s64();
     virtual unsigned char s68();
     virtual void s6C();
     virtual Node8038 *s70(unsigned char);
     virtual void s74();
 };
 #pragma cplusplus off
+
+#pragma cplusplus on
+extern "C" void fn_803894E4(unsigned char *object, const void *key, int a, int recurse)
+{
+    Node8038 *e = *(Node8038 **)(object + 0x28);
+    Returned8038 *r = (Returned8038 *)e->s58(key, a);
+    if (r != 0)
+        r->unk_0xE = (a == 0);
+    unsigned char n = e->s68();
+    for (unsigned char i = 0; i < n; i++) {
+        Node8038 *c = e->s70(i);
+        c->s2C(key, a);
+    }
+    if (recurse) {
+        void **node = *(void ***)(object + 0x14);
+        void **end = (void **)(object + 0x14);
+        for (; node != end; node = (void **)*node) {
+            ((Node8038 *)(node - 1))->s60(key, a, recurse);
+        }
+    }
+}
