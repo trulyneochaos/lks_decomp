@@ -387,7 +387,7 @@ void *fn_80453D00(void *self, int deleting)
 extern float fn_8045A0DC(void *obj);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
-extern float __fsels(float, float, float);
+extern double __fsel(double, double, double);
 #pragma fp_relax on
 #pragma optimization_level 4
 int fn_80453E70(void *unused, float *out, int cmd, float *args)
