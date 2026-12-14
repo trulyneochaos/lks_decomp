@@ -760,7 +760,7 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
     __fsel(0.0, 0.0, 0.0);
     switch (cmd) {
     case 10: {
-        void *a = *(void **)args;
+        void *a;
         void *b;
         float f;
         out[2] = fn_804497D8(*(void **)args);
@@ -768,6 +768,7 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         b = *(void **)args;
         f = args[2];
         fn_8044979C(b, f, fn_804497E0(b) + fn_8044B170(b));
+        a = *(void **)args;
         out[0] = fn_804497D8(a);
         f = fn_804497E0(a) + fn_80449588(*(void **)args);
         out[1] = f;
