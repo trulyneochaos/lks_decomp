@@ -25,9 +25,3 @@ void fn_800FD6E8(void *p)
 }
 #pragma pop
 
-static const char lbl_80465786[] = "ERROR!! CMapBuildingObject RangeOvern\0DelNum:%d\n";
-
-#pragma push
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-
