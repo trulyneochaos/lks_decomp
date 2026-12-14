@@ -227,6 +227,11 @@ extern unsigned char l2cb[];
 extern void *fn_8044A080(void *, int);
 #pragma push
 #pragma cplusplus on
+class GuiEventHandler8043 {
+public:
+    virtual void vf0();
+    virtual void setManager(void *);
+};
 class GuiComponent8043 {
 public:
     virtual void vf0();
