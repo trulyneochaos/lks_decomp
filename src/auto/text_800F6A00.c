@@ -18,6 +18,8 @@ public:
     virtual void v2C();
     virtual void v30();
     virtual void v34(int, int);
+    char pad_0x4[0xe0];
+    int unk_0xE4;
 };
 
 struct Item800F6A00 {
