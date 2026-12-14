@@ -35,6 +35,7 @@ extern char lbl_80485858[];
 extern const char lbl_804AD084[];
 extern const char lbl_804AD0A4[];
 extern const char lbl_804AD038[];
+extern const char lbl_804AD094[];
 extern const char lbl_804AD064[];
 extern "C" int SetPackFile__9CPackInfoFPc(CPackInfo*, char*, int);
 extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(int, int);
@@ -146,7 +147,8 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementValType(int index, int type
 	return 0;
 }
 
-int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
+#pragma dont_inline on
+int CDPMenuKingdomPlanDataBase::GetKingsomPlanElementNameType(int index, int type)
 {
 	int elemNum = 0;
 	int elemIndex = 0;
@@ -154,6 +156,33 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 	for (;;) {
 		int count = mValCount;
 		if (!(elemIndex < count)) break;
+		if (!(elemNum < (unsigned int)index)) {
+			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
+			elemIndex = 0;
+		}
+		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
+			if ((unsigned int)elemNum == (unsigned int)index) {
+				return (int)fn_8029EFA4(elemIndex, mElemName);
+			}
+			elemNum++;
+		}
+		elemIndex++;
+	}
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x114, lbl_804AD064, index, type);
+	return 0;
+}
+int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
+{
+#pragma optimize_for_size off
+	int elemNum = 0;
+	unsigned int elemIndex = 0;
+	unsigned int count;
+
+	for (;;) {
+		count = mValCount;
+		if (!(elemIndex < count)) {
+			break;
+		}
 		if (!(elemNum < (unsigned int)index)) {
 			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
 			elemIndex = 0;
@@ -172,12 +201,19 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementImageType(int index, int type)
 {
+#pragma optimize_for_size off
 	int elemNum = 0;
-	int elemIndex = 0;
+	unsigned int elemIndex = 0;
+	unsigned int count;
 
-	for (; (unsigned int)elemIndex < (unsigned int)mValCount; elemIndex++) {
-		if ((unsigned int)elemNum >= (unsigned int)index) {
-			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, lbl_80485858, type, elemNum);
+	for (;;) {
+		count = mValCount;
+		if (!(elemIndex < count)) {
+			break;
+		}
+		if (!(elemNum < (unsigned int)index)) {
+			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, lbl_80485858, count, elemIndex);
+			elemIndex = 0;
 		}
 		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
 			if ((unsigned int)elemNum == (unsigned int)index) {
@@ -185,6 +221,7 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementImageType(int index, int ty
 			}
 			elemNum++;
 		}
+		elemIndex++;
 	}
 	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x136, lbl_804AD084_img, index, type);
 	return 0;
