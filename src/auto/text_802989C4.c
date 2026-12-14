@@ -34,5 +34,6 @@ float fn_802989C4(int *p, float x)
     } else {
         r = t;
     }
-    return r;
+    t = r;
+    return t;
 }
