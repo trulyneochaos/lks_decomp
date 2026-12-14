@@ -2,24 +2,25 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 float fn_8007231C(void);
-int fn_8013C91C(void *self, int key, unsigned int type)
+int fn_80133804(void *, void *);
+float fn_8013375C(void *, void *);
+int fn_8013C91C(void *self, int arg, unsigned int type)
 {
     int idx;
-    float v0;
-    float v1;
-    int *e;
-    float r;
+    float f1, f2;
+    int *p;
+    int local = arg;
+    float r, d;
 
-    if (type != 3) {
+    if (type != 3)
         return -1;
-    }
-    idx = fn_80133804(self, &key);
-    v0 = fn_8013375C(self, &key);
-    v1 = fn_8013375C(self, &key);
+    idx = fn_80133804(self, &local);
+    f1 = fn_8013375C(self, &local);
+    f2 = fn_8013375C(self, &local);
     r = fn_8007231C();
-    e = (int *)(*(char **)((char *)self + 8) + idx * 8);
-    v0 = v0 + (v1 - v0) * r;
-    *(float *)&e[1] = v0;
-    e[0] = 3;
+    d = f2 - f1;
+    p = (int *)(*(int *)((char *)self + 8) + idx * 8);
+    *(float *)&p[1] = d * r + f1;
+    p[0] = 3;
     return 0;
 }
