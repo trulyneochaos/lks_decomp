@@ -38,6 +38,8 @@ int fn_8036C570(void *obj)
 
 // --- auto/text_8036CA04.c
 #pragma push
+#pragma cplusplus on
+struct BaseCA04 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); };
 
 #pragma pop
 
@@ -62,7 +64,7 @@ int fn_8036CD64(unsigned char *self)
     if (*(unsigned short *)(self + 0x2c) >= 0x200) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0xbb, lbl_80490CB0 + 0x10f);
     }
-    n = (unsigned short)fn_8037D650(self + 0x24, buf, *(unsigned short *)(self + 0x2c));
+    n = (unsigned short)fn_8037D650(self + 0x1c + 8, buf, *(unsigned short *)(self + 0x1c + 0x10));
     for (i = 0; i < n; i++) {
         total += fn_8036E890(buf[i]);
     }
@@ -140,26 +142,19 @@ int fn_8036D3E8(char *self, void (*cb)(void *, void *), void *arg, int flag, voi
     while (node != 0) {
         void *next = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0x24, node);
         if (flag != 0 || *(int *)((char *)node + 0xc) == 1) {
-            int found;
-            void *p = node;
-            found = 0;
-            for (;;) {
+            int found = 0;
+            void *p;
+            for (p = node; p != 0; p = *(void **)((char *)p + 0xf4)) {
                 if (p == target) {
                     found = 1;
                     break;
                 }
-                p = *(void **)((char *)p + 0xf4);
-                if (!p) {
-                    break;
-                }
             }
-            if (!found) {
-                goto next;
+            if (found != 0) {
+                cb(node, arg);
+                count++;
             }
-            cb(node, arg);
-            count++;
         }
-    next:
         node = next;
     }
     return count;
