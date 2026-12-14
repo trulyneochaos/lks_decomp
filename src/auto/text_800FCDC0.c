@@ -45,8 +45,3 @@ int fn_800FCDC0(void (*fn)(int), int a, int b, u8 *entry)
     }
     return ret;
 }
-typedef struct List {
-    void *mHead;           /* 0x00 */
-    void *mTail;           /* 0x04 */
-    unsigned short mCount; /* 0x08 */
-} List;
