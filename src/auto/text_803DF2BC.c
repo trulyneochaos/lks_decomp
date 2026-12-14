@@ -1134,7 +1134,7 @@ int ISFS_CreateDir(const char *path, unsigned char attr, unsigned char owner, un
 {
     unsigned char *request = 0;
     int result;
-    if (!path || __fsFd_80557268 < 0 || (result = strnlen(path, 64)) == 64) {
+    if (!path || __fsFd_80557268 < 0 || (result = strnlen(path, 64)) == 64U) {
         result = -101;
         goto done;
     }
