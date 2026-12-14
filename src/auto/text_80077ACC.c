@@ -9,7 +9,7 @@ extern int OSReport(const char *, ...);
 extern int fflush(void *);
 
 typedef struct {
-    char pad[7];
+    char pad[0x800];
     char buf[0x700];
 } Buf80077ACC;
 
