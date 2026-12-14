@@ -72,13 +72,17 @@ void *memcpy(void *, const void *, unsigned long);
 extern "C" void fn_802A4D9C(char *self, char *obj, char *out)
 {
     char *data = *(char **)(out + 0x10);
+    char *src;
+    volatile unsigned char *vtable;
     int flag;
-    char *src = fn_8014CF58(data);
 
+    src = fn_8014CF58(data);
     fn_8004ED0C(out, *(int *)(obj + 0x18), 1);
     *(short *)(src + 0x12) = *(short *)(obj + 6);
-    ((void (*)(void *, int))*(void **)(*(char **)out + 0xcc))(out, *(short *)(obj + 4));
-    ((void (*)(void *, char *))*(void **)(*(char **)out + 0x14))(out, obj + 8);
+    vtable = *(volatile unsigned char **)out;
+    ((void (*)(void *, int))*(void **)(vtable + 0xcc))(out, *(short *)(obj + 4));
+    vtable = *(volatile unsigned char **)out;
+    ((void (*)(void *, char *))*(void **)(vtable + 0x14))(out, obj + 8);
     {
         float a = *(float *)(obj + 0x14);
         if (3.14159f < a) {
