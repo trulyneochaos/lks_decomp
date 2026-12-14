@@ -40,21 +40,24 @@ void fn_8004ED0C(Obj8004ED0C *self, int a, int b)
     fn_8004F9B8((char *)self);
 
     if (fn_8004F1F4(self)) {
+        int x;
         fn_80207A9C();
         vtable = *(volatile unsigned char **)self;
-        total = fn_80207A9C() + ((int (*)(Obj8004ED0C *))*(void **)(vtable + 0xd4))(self);
+        x = fn_80207A9C();
+        total = x + ((int (*)(Obj8004ED0C *))*(void **)(vtable + 0xd4))(self);
         if (total > 0) {
-            ((void (*)(Obj8004ED0C *, int))*(void **)(vtable + 0xcc))(self, total);
+            x = total;
         } else {
-            ((void (*)(Obj8004ED0C *, int))*(void **)(vtable + 0xcc))(self, 1);
+            x = 1;
         }
+        ((void (*)(Obj8004ED0C *, int))*(void **)(vtable + 0xcc))(self, x);
 
         if (a > 0) {
             int i;
             for (i = 0x18; i < 0x144; i++) {
                 Obj8004ED0C *o = (Obj8004ED0C *)fn_80056688(lbl_80557568, i);
                 if (o != 0 && fn_8004B4C4(o)) {
-                    if (o->unk_3BC[0] != self->unk_3BC[0] && fn_8014D7F4(o->unk_10) == a) {
+                    if (self->unk_3BC[0] != o->unk_3BC[0] && fn_8014D7F4(o->unk_10) == a) {
                         fn_8004ED0C(o, 0, 0);
                         break;
                     }
@@ -64,3 +67,4 @@ void fn_8004ED0C(Obj8004ED0C *self, int a, int b)
     }
 }
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
