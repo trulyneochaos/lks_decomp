@@ -17,7 +17,7 @@ typedef struct UnkEntry_s {
 
 typedef struct UnkBlob_s {
     UnkEntry e[3];
-    char pad1[0x18];
+    char pad1[0xc];
     unsigned char f32c0;
     unsigned char f32c1;
     unsigned char f32c2;
@@ -29,28 +29,25 @@ typedef struct UnkBlob_s {
 #pragma optimize_for_size on
 void *fn_801BC358(void *heap)
 {
-    char *p;
-    char *keep = (char *)heap;
+    UnkEntry *entry;
+    UnkBlob *p;
     unsigned int i;
-    char *q;
-    void **vt;
 
-    p = (char *)fn_800733DC(0x32c8, keep);
+    p = (UnkBlob *)fn_800733DC(0x32c8, heap);
     if (p) {
         __construct_array(p, (void *)fn_8007BCC8, (void *)dtor_8007BE34, 0x138, 3);
-        __construct_array(p + 0x3b4, (void *)fn_8007BCC8, (void *)dtor_8007BE34, 0x138, 0x20);
-        p[0x32c4] = 0;
-        p[0x32c0] = 0x3c;
-        p[0x32c1] = 0xa0;
-        p[0x32c2] = 0xfa;
-        p[0x32c3] = 0xfa;
+        __construct_array(p->e + 3, (void *)fn_8007BCC8, (void *)dtor_8007BE34, 0x138, 0x20);
+        p->f32c4 = 0;
+        p->f32c0 = 0x3c;
+        p->f32c1 = 0xa0;
+        p->f32c2 = 0xfa;
+        p->f32c3 = 0xfa;
         for (i = 0; i < 3; i++) {
-            q = p + i * 0x138;
-            vt = *(void ***)q;
-            ((void (*)(char *))vt[3])(q);
+            entry = &p->e[i];
+            ((void (*)(UnkEntry *))entry->vt[3])(entry);
         }
     } else {
-        fn_8007347C(p, keep);
+        fn_8007347C(p, heap);
         fn_803C7660(0, 0, 0);
     }
     lbl_80557928 = p;
