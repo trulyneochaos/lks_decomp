@@ -24,6 +24,6 @@ extern "C" void fn_80342244(C80342244* self, int p2, int* p3, char* p4)
         && *(unsigned char*)((char*)self + 0x54) < 3) {
         int temp = *p3;
         idx = *(unsigned char*)((char*)self + 0x54);
-        (self->*(((Entry80342244*)((char*)self + 4))[idx].m))(p2, &temp, p4);
+        (self->*(((Method80342244*)((char*)self + 4))[idx]))(p2, &temp, p4);
     }
 }
