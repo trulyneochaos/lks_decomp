@@ -9,3 +9,8 @@ public:
     virtual void unk_10() = 0;
     virtual void unk_14(int) = 0;
 };
+
+extern "C" void fn_80209420(char* self)
+{
+    ((Dispatch80209420*)(self + 4))->unk_14(0);
+}
