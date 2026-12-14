@@ -4,7 +4,7 @@
 typedef struct Obj_8023318C {
     char pad[0x3828];
     struct {
-        int unk0;
+        int *unk0;
         int unk4;
     } entries[0x32];
 } Obj_8023318C;
