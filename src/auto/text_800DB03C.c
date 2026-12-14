@@ -13,7 +13,7 @@ void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-void fn_800DB03C(char *src)
+extern "C" void fn_800DB03C(char *src)
 {
     char buf[0x70];
     char name[0x50];
@@ -26,7 +26,7 @@ void fn_800DB03C(char *src)
         strcpy(name, src);
     }
     base = (char *)fn_80059AB4() + 0x164c;
-    if (*(unsigned char *)(base + 0x34) != 0) {
+    if (base[0x34] != 0) {
         arg = base + 0x10;
         obj = (char *)fn_800733DC(0x70, arg);
         if (obj != 0) {
@@ -34,7 +34,8 @@ void fn_800DB03C(char *src)
                 fn_800DAFE4(obj);
             } catch (...) {
             }
-        } else {
+        }
+        if (obj == 0) {
             fn_8007347C(obj, arg);
         }
         fn_803C7660(0, 0, 0);
