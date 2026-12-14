@@ -10,7 +10,7 @@ public:
 extern "C" void* fn_80059AB4(void);
 extern "C" void* fn_8015371C(void);
 extern "C" void* fn_8005E1B8(void*);
-extern "C" int fn_8014D6A0(void);
+extern "C" int fn_8014D6A0(void*);
 extern "C" void* fn_80153EB4(void*, short);
 extern "C" void* fn_8014E8E0(void** arr, int i);
 extern void** const lbl_80557800;
