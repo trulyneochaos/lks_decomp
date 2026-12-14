@@ -21,3 +21,21 @@ void fn_80106ED0(char *p)
         *(unsigned char *)((char *)q + 2) = 0;
     }
 }
+
+void fn_80106EE8(unsigned char *data, unsigned int index, int max)
+{
+  unsigned char v;
+  if (index >= 2)
+  {
+    OSReport(lbl_80465B40 + 0x79, lbl_8049C4D0);
+    return;
+  }
+  v = (data + index)[0x44] + 1;
+  (data + index)[0x44] = (data + index)[0x44] + 1;
+  if (max > v)
+  {
+    return;
+  }
+  (data + index)[0x44] = 0;
+}
+
