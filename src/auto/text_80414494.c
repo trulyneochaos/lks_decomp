@@ -2763,6 +2763,38 @@ void USB_ERR(const char *fmt, ...)
     }
 }
 
+extern int hId_80557478;
+extern unsigned long lo, hi;
+int IUSB_OpenLib(void)
+{
+    const char *messages = lbl_804CE658;
+    int result = 0;
+    int enabled = OSDisableInterrupts();
+    if (hId_80557478 != -1) {
+        USB_LOG(messages + 0xc, hId_80557478);
+        goto done;
+    }
+    if (!lo) {
+        lo = IPCGetBufferLo();
+        hi = IPCGetBufferHi();
+        USB_LOG(messages + 0x3c, 0x80, lo, hi);
+        if (lo + 0x4000 > hi) {
+            USB_ERR(messages + 0x5c);
+            result = -22;
+            goto done;
+        }
+        IPCSetBufferLo(lo + 0x4000);
+    }
+    hId_80557478 = iosCreateHeap((void *)lo, 0x4000);
+    if (hId_80557478 < 0) {
+        USB_ERR(messages + 0x74);
+        result = -22;
+    }
+done:
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 #pragma global_optimizer reset
 int IUSB_CloseLib(void)
 {
@@ -2959,6 +2991,29 @@ void abortConnCallback(int index, int result)
     else
         memset(addr, 0, 6);
     btm_remove_acl(addr);
+}
+
+extern unsigned char _scArray[], _scFlush;
+extern unsigned char _chan_active_state[4];
+int WPADiRetrieveChannel(unsigned int index)
+{
+    void *addr = (void *)_WUDGetDevAddr(index);
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (memcmp(_scArray + i * 0x46 + 0x2bd, addr, 6) == 0 && !_chan_active_state[i]) {
+            _chan_active_state[i] = 1;
+            return i;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (!_chan_active_state[i]) {
+            _chan_active_state[i] = 1;
+            memcpy(_scArray + (i + 10) * 0x46 + 1, addr, 6);
+            _scFlush = 1;
+            return i;
+        }
+    }
+    return -1;
 }
 
 void WPADiRecvCallback(int index)
