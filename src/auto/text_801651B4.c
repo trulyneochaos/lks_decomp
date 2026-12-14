@@ -20,7 +20,7 @@ public:
 };
 extern "C" void *fn_80163E9C(void *);
 extern "C" void OSReport(const char *, ...);
-extern "C" int fn_80165168(char *self, void *arg1);
+extern "C" int fn_80165168(void *self, void *arg1);
 extern "C" void fn_80165170(void *, int, int, void *);
 extern const char lbl_80468528[];
 extern const char lbl_804A2581[];
@@ -42,7 +42,7 @@ extern "C" int fn_801651B4(char *self, void *arg1, const char *name)
                  name, *(int *)(self + 0x14), *(const char **)(self + 0xA8));
         return 0;
     }
-    fn_80165168((char *)self, arg1);
+    fn_80165168((char *)arg1, arg1);
     return 1;
 }
 #pragma use_lmw_stmw reset
