@@ -8,7 +8,7 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual int v17();
+    virtual void v16(); virtual void d0(); virtual void d1(); virtual int v17();
 };
 
 extern "C" void OSReport(const char *, ...);
@@ -20,13 +20,13 @@ extern "C" int fn_80050F40(void);
 extern "C" int fn_800B49B4(char *self)
 {
     int count = 0;
-    int i;
+    unsigned int i;
     for (i = 0; i < 30; i++) {
         char *p = *(char **)(self + 0x77e4) + i * 0x6c8;
         if (*(int *)(p + 0x288) == 0) {
             continue;
         }
-        if (((V *)(*(char **)(self + 0x77e4) + i * 0x6c8))->v17() == 0x3ea) {
+        if ((unsigned int)((V *)(*(char **)(self + 0x77e4) + i * 0x6c8))->v17() == 0x3ea) {
             continue;
         }
         p = *(char **)(self + 0x77e4) + i * 0x6c8;
