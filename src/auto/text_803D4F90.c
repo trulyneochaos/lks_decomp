@@ -685,6 +685,11 @@ EXICallback EXISetExiCallback(int chan, EXICallback callback)
 }
 #pragma dont_inline reset
 #pragma scheduling reset
+extern int __EXIProbe(int);
+#pragma scheduling off
+int EXISelect(int chan, unsigned int dev, unsigned int freq) { return 1; }
+int EXIDeselect(int chan) { return 1; }
+#pragma scheduling reset
 extern unsigned long lbl_805541B0[8];
 #pragma scheduling off
 void EXTIntrruptHandler(short interrupt, OSContext *context)
