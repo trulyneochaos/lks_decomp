@@ -28,9 +28,9 @@ public:
 #pragma cplusplus reset
 typedef struct { float x, y, z; } V3;
 
-extern void fn_8007E818(void *self, V3 *v);
-extern void fn_8007E914(void *self, V3 *v);
-extern void fn_8007EA00(void *self, V3 *v);
+extern void fn_8007E818(void *self, void *v);
+extern void fn_8007E914(void *self, void *v);
+extern void fn_8007EA00(void *self, void *v);
 extern void fn_802529F8(void *self, int);
 extern int fn_800A2AFC(void *self, char *buf);
 extern char lbl_80466058[];
