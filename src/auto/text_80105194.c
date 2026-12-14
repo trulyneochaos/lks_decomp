@@ -11,7 +11,7 @@ extern char lbl_80555810[];
 void fn_8012A458(void *);
 void fn_8012A7F4(void *, void *);
 void fn_802C46D4(void *, void *);
-extern char lbl_80555810[0x40];
+
 void fn_80105194(int a, unsigned int idx, int b, int c)
 {
     char buf[0x18];
@@ -24,7 +24,7 @@ void fn_80105194(int a, unsigned int idx, int b, int c)
     if (*(int *)(a + 0x90) != 0) {
         fn_8012A7F4((char *)a + idx * 0xc4 + 0x364, buf);
         if (c != 0) {
-            fn_802C46D4(*(void **)((char *)lbl_80555810 + b * 4), buf);
+            fn_802C46D4(((void **)lbl_80555810)[b], buf);
         }
     }
 }
