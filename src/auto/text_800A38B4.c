@@ -15,7 +15,9 @@ static inline void PSVECSubtract(const V *a, const V *b, V *out)
 }
 
 /* used by B's list of entries */
-typedef struct { int unk_8; V v; } E;
+typedef struct { int unk_8; float v[3]; } E;
+typedef struct { int unk_8; float v[3]; } H;
+typedef struct { float f[3]; } VV;
 
 extern int fn_800A3C7C(E *e, const V *a, const V *b, V *out, V *out2, char *unkC);
 extern float lbl_80559258;
