@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float lbl_8055DA10;
-extern void fn_802C391C(void *);
+extern float fn_802C391C(void *);
 extern float fn_801581C4(void);
 extern void fn_8027B34C(void *, int, float);
 extern void fn_8027B5A8(void *, int, float);
