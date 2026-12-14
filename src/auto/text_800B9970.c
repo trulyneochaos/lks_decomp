@@ -3,8 +3,6 @@
 #pragma cplusplus on
 class Unk800B9970 {
 public:
-    virtual void vfunc_0();
-    virtual void vfunc_4();
     virtual void vfunc_8();
     virtual void vfunc_c();
     virtual void vfunc_10();
@@ -142,7 +140,9 @@ public:
 #pragma pop
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_800B9970(char* self, unsigned int flags)
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_800B9970(char* self, unsigned int flags)
 {
     unsigned int i;
     int j;
@@ -154,7 +154,7 @@ void fn_800B9970(char* self, unsigned int flags)
             if (obj) {
                 obj += i * 0x6c8;
                 if (*(int*)(obj + 0x288))
-                    (*(void (***)(char*))obj)[34](obj);
+                    ((Unk800B9970*)obj)->vfunc_88();
             }
         }
     }
@@ -162,12 +162,13 @@ void fn_800B9970(char* self, unsigned int flags)
         for (j = 0; j < 64; ++j) {
             obj = (unsigned int)j >= 64 ? 0 : *(char**)(self + j * 4 + 0x76e4);
             if (obj)
-                (*(void (***)(char*))obj)[134](obj);
+                ((Unk800B9970*)obj)->vfunc_218();
         }
     }
     if (flags & 4) {
         obj = *(char**)(self + 0x77e8);
         if (obj)
-            (*(void (***)(char*))obj)[34](obj);
+            ((Unk800B9970*)obj)->vfunc_88();
     }
 }
+#pragma pop
