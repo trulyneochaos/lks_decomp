@@ -1,6 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 
 #pragma cplusplus on
+#define __assert(expr, line, file) ::nw4r::db::Panic(file, line, expr)
+namespace nw4r { namespace db {
+void Panic(const char *file, int line, const char *expr, ...);
+} }
+#pragma cplusplus on
 typedef struct Link8038 {
     Link8038 *next;
 } Link8038;
