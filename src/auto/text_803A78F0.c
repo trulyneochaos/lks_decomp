@@ -2229,7 +2229,7 @@ extern int NANDWriteAsync(char*, char*, unsigned int, void*, char*);
 extern int NANDCloseAsync(char*, void*, char*);
 extern void cbForNandWrite(void);
 extern void cbForNandClose(void);
-extern void cbForNandSeek2(void);
+extern void cbForNandSeek2(unsigned int);
 void cbForNandSeek(unsigned int addr)
 {
     char *base;
@@ -2271,6 +2271,25 @@ void cbForNandRead(unsigned int addr)
             && NANDCloseAsync(base, cbForNandClose, base + 0x8c) != 0
             && Callback != 0) {
             Callback(2, 0);
+        }
+    }
+}
+
+void cbForNandSeek0(int addr)
+{
+    char *base = NandInfo;
+
+    if (addr == 0) {
+        NextOffset = 0;
+        *(int*)(base + 0x160 + 0x18) = 1;
+        if (NANDWriteAsync(base, base + 0x1e0, 0x80, cbForNandWrite0, base + 0x8c) != 0) {
+            if (Callback != 0) {
+                Callback(2, 0);
+            }
+        } else {
+            if (Callback != 0) {
+                Callback(2, 0);
+            }
         }
     }
 }
@@ -2347,6 +2366,9 @@ void cbForNandCreate(int result)
 
 void cbForNandCreateDir(int result)
 {
+    extern char NandInfo[];
+    extern char lbl_804C0570[];
+
     if (result != 0) {
         if (result == -6) {
             if (NANDPrivateCreateAsync(lbl_804C0570, NandInfo, 0x3f, cbForNandCreate, NandCb_804F6C6C) != 0) {
