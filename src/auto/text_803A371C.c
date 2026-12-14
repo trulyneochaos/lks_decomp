@@ -1283,8 +1283,6 @@ ResetCb fn_803A397C(ResetCb callback) {
     return prev;
 }
 
-extern char lbl_804BFBD0[];
-extern char lbl_804BFBDC[];
 extern char lbl_804BFC14[];
 void __OSHotReset(void)
 {
@@ -1474,6 +1472,32 @@ int fn_803A4C34(int param_1, void* param_2)
     lbl_80557E34 = 1;
     return 0;
 }
+
+int fn_803A4CA0(int param_1, int param_2)
+{
+    if (param_1 != 0) {
+        return 1;
+    }
+    if (lbl_80557E38 != 0)
+        return 0;
+    if (lbl_80557E34 != 0)
+        return 0;
+    if (lbl_80557E3C < 0)
+        return 0;
+    if (lbl_80557E30 > 0) {
+        lbl_80557E38 = 0;
+        lbl_80557E30 = lbl_80557E30 - 1;
+    } else {
+        OSReport(lbl_804BFDFC);
+        return 1;
+    }
+    if (fn_803A4C34(param_2, &lbl_80557E3C) < 0) {
+        return 0;
+    }
+    lbl_80557E38 = 1;
+    return 0;
+}
+
 #pragma optimize_for_size reset
 int fn_803A4E7C(int value, void* out)
 {
