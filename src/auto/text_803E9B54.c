@@ -1517,6 +1517,8 @@ void GKI_init_q(int* p);
 
 unsigned short GKI_get_buf_size(int p);
 
+extern char usb_80540EC0[];
+
 int* GKI_read_mbox(unsigned int n);
 
 void* GKI_dequeue(int* p);
@@ -1689,6 +1691,28 @@ inc:
     GKI_disable();
     usb.b48++;
     GKI_enable();
+}
+
+void uusb_WriteBulkDataCB(int a, tUSB_BUF *b)
+{
+    tUSB_BUF *p;
+    if (b != 0) {
+        GKI_freebuf(b);
+    }
+    GKI_disable();
+    usb.b38--;
+    GKI_enable();
+    if ((usb.b38 < 5) && (usb.w34 != 0)) {
+        p = (tUSB_BUF*)GKI_dequeue((int*)&usb.q2c);
+        p->cb = uusb_WriteBulkDataCB;
+        if (IUSB_WriteBlkMsgAsync(usb.w0, usb.b10, p->w2, (char*)p->p8, (void*)p->cb, p) < 0) {
+            GKI_enqueue_head((int*)&usb.q2c, p);
+        }
+    } else {
+        GKI_disable();
+        usb.b38++;
+        GKI_enable();
+    }
 }
 
 int UUSB_WriteBuf(void)
