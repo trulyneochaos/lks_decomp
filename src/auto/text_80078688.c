@@ -1,2 +1,3 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+static const char lbl_8045F9D0[] = "Bad parameter (CmdFuncInfo *p)\0Bad CmdFuncInfo\0CScript::SetCmdFuncInfo() %s\n\0Not set CmdFuncInfo\0Bad Parameter\0%d\0Failed to fetch line data at line %s\0Too many arguments at line %s\0Bad command at line %s\0Bad CmdFuncInfo::func at line %s\0Bad token at line %s\0\n%s\0Failed to exec CommandFunc [ %s ]  at line %s\0CScript::Analyze() %s\n\0CScript::FetchLine() Oversize of line length\n\0CScript::MakeToken()  missing close '\"' character\n\0Bad token (string) [%s]\n\0Bad token (float) [%s]\n\0Bad token (integer) [%s]\n\0";
