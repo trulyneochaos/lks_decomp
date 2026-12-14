@@ -54,11 +54,27 @@ static inline f32 wrap_full(f32 x) {
 }
 
 static inline f32 clamp_val(f32 x, f32 m) {
-    x = (f32)x;
     if (x > lbl_80558B48) {
         x -= lbl_80558B40;
     } else {
-        x = (f32)x;
+        if (m > x) {
+            x = m;
+        } else {
+            f32 n = -m;
+            if (x < n) {
+                x = n;
+            }
+        }
+        x += lbl_80558B40;
+    }
+    return x;
+}
+
+static inline f32 clamp_first(f32 x, f32 m) {
+    if (x > lbl_80558B48) {
+        x -= lbl_80558B40;
+    } else {
+        x = wrap_full(x);
         if (m > x) {
             x = m;
         } else {
