@@ -7,12 +7,20 @@ void *fn_800B06E8(void *handle);
 void *fn_800B4654(void *handle, void *x);
 
 typedef struct CItem {
-    /* 0x0 */ int (*unk_0)(void *, void *);
-    /* 0x4 */ char pad_4[0x8];
+    /* 0x0 */ char pad_0[0xc];
     /* 0xc */ void *mItem;
     /* 0x10 */ char pad_10[0x278];
     /* 0x288 */ int mFlags;
 } CItem;
+
+typedef struct PMF {
+    /* 0x0 */ int unk_0;
+    /* 0x4 */ int unk_4;
+    /* 0x8 */ int unk_8;
+    /* 0xc */ int unk_c;
+} PMF;
+
+int __ptmf_scall(void *, void *, PMF *);
 int fn_8025A618(void *self, int (*method)(void *, void *), void **out)
 {
     char *p;
