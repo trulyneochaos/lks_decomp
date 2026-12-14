@@ -1,2 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+typedef unsigned char u8;
+typedef struct Vec { float x, y, z; } Vec;
+extern void fn_80451478();
+extern void fn_800AEE70();
+extern void fn_800B4220();
+extern void fn_800B06E8();
+extern void fn_800EC560();
+extern int fn_80121E70(Vec *, Vec *, float, float, int);
