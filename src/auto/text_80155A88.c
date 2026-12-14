@@ -43,7 +43,7 @@ int fn_80155A88(List* list, int idx, Ent* data)
         return 0;
     }
 
-    memcpy(e, data, 0x3C);
+    memcpy(e, data, 8);
     strcpy((char*)e + 0x10, (char*)data + 0x10);
     e->unk30 = data->unk30;
     e->unk34 = data->unk34;
