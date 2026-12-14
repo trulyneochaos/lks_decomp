@@ -26,7 +26,11 @@ extern "C" void fn_80229328(int *self, int a, int b, void *heap)
 
     self[0] = (int)fn_8007342C((unsigned int)(a * 4), heap);
     self[1] = a;
-    array = new (heap) Entry[b];
+    array = (Entry *)fn_8007342C((unsigned int)(b * 0x68 + 0x10), heap);
+    if (array != 0) {
+        array = (Entry *)__construct_new_array(array, (void (*)(void *))fn_8022914C, dtor_8009EF30, 0x68, b);
+    }
+    fn_803C7660(0, 0, 0);
     self[2] = (int)array;
     self[3] = b;
     for (i = 0, offset = 0; i < self[1]; i++, offset += 4) {
