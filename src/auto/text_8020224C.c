@@ -31,7 +31,7 @@ int fn_8020224C(int *arg)
         sprintf(buf, lbl_8049D6D8, names[*arg]);
         cb = lbl_805575D8;
         if (cb != 0) {
-            cb(buf);
+            ((void (*)(char *, char *))cb)(lbl_805575DC, buf);
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
