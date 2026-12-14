@@ -3,10 +3,10 @@
 
 void fn_800DAFE4(void *);
 void *fn_80059AB4(void);
-void *fn_800733DC(int, void *);
-void fn_8007347C(void *, void *);
-void fn_8008FBA8(void *, void *);
-void dtor_800DB118(void *, int);
+char *fn_800733DC(int, void *);
+void fn_8007347C(char *, char *);
+void fn_8008FBA8(char *, char *);
+void dtor_800DB118(char *, int);
 void fn_803C7660(void *, void *, void *);
 char *strcpy(char *, const char *);
 void *memcpy(void *, const void *, unsigned long);
@@ -21,29 +21,25 @@ extern "C" void fn_800DB03C(char *src)
     char *obj;
     char *arg;
 
-    fn_800DAFE4(buf);
+    fn_800DAFE4(name);
     if (src != 0) {
-        strcpy(name, src);
+        strcpy(buf, src);
     }
     base = (char *)fn_80059AB4() + 0x164c;
     if (base[0x34] != 0) {
         arg = base + 0x10;
         obj = (char *)fn_800733DC(0x70, arg);
-        if (obj != 0) {
-            try {
-                fn_800DAFE4(obj);
-            } catch (...) {
-            }
+        if (obj != 0) try {
+            fn_800DAFE4(obj);
+        } catch (...) {
         }
-        if (obj == 0) {
-            fn_8007347C(obj, arg);
-        }
+        fn_8007347C(obj, arg);
         fn_803C7660(0, 0, 0);
         if (obj != 0) {
             memcpy(obj, buf, 0x70);
             fn_8008FBA8(base, obj);
         }
     }
-    dtor_800DB118(buf, -1);
+    dtor_800DB118(name, -1);
 }
 #pragma cplusplus reset
