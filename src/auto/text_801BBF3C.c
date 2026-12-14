@@ -26,9 +26,13 @@ float fn_801BBF3C(Unk801BBB08 *self)
 
 void fn_801BBF60(unsigned char *self, float *v, float w)
 {
-    float x = v[0];
-    float y = v[1];
-    float z = v[2];
+    float z;
+    float y;
+    float x;
+
+    x = v[0];
+    y = v[1];
+    z = v[2];
 
     *(float *)(self + 0x41C) = x;
     *(float *)(self + 0x420) = y;
