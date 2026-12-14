@@ -32,6 +32,7 @@ import json
 import os
 import re
 import shlex
+import struct
 import subprocess
 import sys
 from collections import defaultdict
@@ -533,6 +534,60 @@ class Importer:
                     if s.name in target and s["sh_type"] in ("SHT_PROGBITS", "SHT_NOBITS")
                     and s["sh_addralign"] > target[s.name]]
 
+    def align_data_symbols(self, lp):
+        """Give compiled-object data symbols the retail split object's extents.
+
+        The retail link merges a run of adjacent compiler objects (string
+        literals, constants) into one input object and the split names only its
+        start. A reference relocation that objdiff derives from a base register
+        plus displacement then resolves to the whole merged symbol on the retail
+        side but to an interior compiler local on ours, which objdiff reports as
+        a relocation argument difference although the address is identical.
+        Copying the target extents onto the compiled symbols (and making a
+        symbol interior to a merged target symbol zero-sized) reproduces the
+        retail symbolisation without changing a byte of code or data."""
+        data_sections = (".data", ".rodata", ".sdata", ".sdata2", ".bss", ".sbss", ".sbss2")
+        kinds = ("STT_OBJECT", "STT_NOTYPE")
+        stem = Path(lp).with_suffix(".o")
+        ours, theirs = self.root / "build/RO3EXJ/src" / stem, self.root / "build/RO3EXJ/obj" / stem
+        if not (ours.exists() and theirs.exists()):
+            return 0
+        with theirs.open("rb") as f:
+            elf = ELFFile(f)
+            tgt = []
+            for s in elf.get_section_by_name(".symtab").iter_symbols():
+                if isinstance(s["st_shndx"], int) and s["st_size"] > 0 and s["st_info"]["type"] in kinds:
+                    tgt.append((elf.get_section(s["st_shndx"]).name, s["st_value"], s["st_size"]))
+        starts, ranges = {}, {}
+        for sec, value, size in tgt:
+            if sec in data_sections:
+                starts.setdefault((sec, value), []).append(size)
+                ranges.setdefault(sec, []).append((value, size))
+        with ours.open("rb") as f:
+            elf = ELFFile(f)
+            symtab = elf.get_section_by_name(".symtab")
+            off, ent = symtab["sh_offset"], symtab["sh_entsize"]
+            edits = []
+            for i, s in enumerate(symtab.iter_symbols()):
+                if not (isinstance(s["st_shndx"], int) and s["st_size"] > 0
+                        and s["st_info"]["type"] in kinds):
+                    continue
+                sec = elf.get_section(s["st_shndx"]).name
+                if sec not in data_sections:
+                    continue
+                sizes = starts.get((sec, s["st_value"]))
+                if sizes:
+                    edits.append((i, max(sizes)))
+                    continue
+                if any(a < s["st_value"] < a + n for a, n in ranges.get(sec, ())):
+                    edits.append((i, 0))
+        if edits:
+            with ours.open("r+b") as f:
+                for i, size in edits:
+                    f.seek(off + i * ent + 8)  # Elf32_Sym: st_name, st_value, st_size
+                    f.write(struct.pack(">I", size))
+        return len(edits)
+
     def blame_pieces(self, problems, staged):
         """Problems inside an auto object that a cut created: blame the cut(s)
         beside it, code-only units first."""
@@ -705,6 +760,28 @@ class Importer:
                 deps.append(str(rel))
         return deps
 
+    def include_file(self, tu, toks, name):
+        """Reference path of a -prefix/-include file. MWCC looks it up like a
+        #include at the top of the source: the source's directory first, then
+        the -i/-I directories in order (-ir ones recursively). cf-decomp's
+        home-button flags pass "-include hbm_compat.h", which lives in
+        lib/RVL_SDK/hbm/support."""
+        repo = self.ref_repo(tu)
+        dirs = [(repo / Path(tu["source"]).parent, False), (repo, False)]
+        for i, t in enumerate(toks):
+            if t in ("-i", "-I", "-ir") and i + 1 < len(toks) and toks[i + 1] != "-":
+                dirs.append((repo / toks[i + 1], t == "-ir"))
+            elif re.match(r"^-I[^-]", t):
+                dirs.append((repo / t[2:], False))
+        for d, recursive in dirs:
+            for sub in [d, *(p for p in sorted(d.rglob("*")) if p.is_dir())] if recursive else [d]:
+                if (sub / name).is_file():
+                    try:
+                        return (sub / name).resolve().relative_to(repo.resolve()).as_posix()
+                    except ValueError:
+                        pass
+        return name
+
     def source_dir_flag(self, tu):
         """-i for the vendored directory the TU source came from: its quoted
         includes of neighbouring files resolve there now that it moved."""
@@ -760,7 +837,7 @@ class Importer:
                 # 4-mod-8 address and shifts the whole section.
                 out.append("-func_align 4")
             elif opt in ("-prefix", "-include"):
-                out.append(f"{opt} {self.vendor_path(tu, val)}")
+                out.append(f"{opt} {self.vendor_path(tu, self.include_file(tu, toks, val))}")
             else:
                 out.append(f"{opt} {val}")
         here = self.source_dir_flag(tu)
@@ -788,7 +865,12 @@ class Importer:
                     raise ValueError(f"{dest} already vendored with different content by {owner[0]}")
                 continue
             if path.exists() and path not in self.snapshot:
-                raise ValueError(f"{dest} already exists in the repository")
+                # a header an earlier import already vendored: reuse it when
+                # the reference still holds the same text, else the trees differ
+                if path.read_text(encoding="utf-8", errors="surrogateescape") != text:
+                    raise ValueError(f"{dest} already exists in the repository with different content")
+                claimed[dest] = (self.libpath(tu), text)
+                continue
         for dest, text in files.items():
             if dest not in claimed:
                 claimed[dest] = (self.libpath(tu), text)
@@ -944,6 +1026,7 @@ class Importer:
                 out.append(ln)
         lines = out
         # generated flag lists and library blocks
+        used = set(re.findall(r"^(cflags_ref_\w+) =", "\n".join(lines), re.M))
         flag_names = {}
         flag_defs = []
         libs = defaultdict(list)
@@ -951,33 +1034,86 @@ class Importer:
             key = tuple(tu["_cflags"])
             if key not in flag_names:
                 base = re.sub(r"\W", "_", tu["repo"].lower())
-                n = sum(1 for k in flag_names.values() if k.startswith(f"cflags_ref_{base}_"))
+                n = 0
+                while f"cflags_ref_{base}_{n}" in used:
+                    n += 1
                 flag_names[key] = f"cflags_ref_{base}_{n}"
+                used.add(flag_names[key])
                 body = "".join(f"\n    {json.dumps(f)}," for f in key)
                 flag_defs.append(f"{flag_names[key]} = [{body}\n]")
             lp = self.libpath(tu)
+            extra = ", align_symbols=True" if lp in matching else ""
             libs[lp.split("/")[0]].append(
                 f'            Object({"Matching" if lp in matching else "NonMatching"}, "{lp}", '
-                f'mw_version="{tu["mw_version"]}", cflags={flag_names[key]}),'
+                f'mw_version="{tu["mw_version"]}", cflags={flag_names[key]}{extra}),'
             )
-        start = next(i for i, ln in enumerate(lines) if ln.startswith("config.libs = ["))
-        end = next(i for i in range(start, len(lines)) if lines[i] == "]")
-        block = [f"    {BEGIN}: reference translation units (tools/libmatch/tuimport.py)"]
-        for lib in sorted(libs):
-            block += ["    {", f'        "lib": "{lib}",', '        "mw_version": config.linker_version,',
-                      '        "cflags": cflags_base,', '        "progress_category": "sdk",',
-                      '        "objects": [', *libs[lib], "        ],", "    },"]
-        block.append(f"    {END}")
-        if lines[end - 1].rstrip().endswith("}"):
-            lines[end - 1] = lines[end - 1].rstrip() + ","
-        lines[end:end] = block
-        defs = [f"{BEGIN}: compiler flags of imported reference objects (tools/libmatch/tuimport.py)"]
-        for d in flag_defs:
-            defs += d.split("\n")
-        defs += [END, ""]
-        lines[start:start] = defs
+        if flag_defs or libs:
+            lines = self.merge_config_blocks(lines, flag_defs, libs)
         self.write(self.configure_path, "\n".join(lines))
         return [n for _, news in replaced for n in news], replaced
+
+    def merge_config_blocks(self, lines, flag_defs, libs):
+        """Add flag lists and library objects to the generated blocks, or
+        create them where the tree has none (first import)."""
+        flags_begin = f"{BEGIN}: compiler flags of imported reference objects (tools/libmatch/tuimport.py)"
+        flags_end = f"{END}"
+        libs_begin = f"{BEGIN}: reference translation units (tools/libmatch/tuimport.py)"
+        try:
+            fb = next(i for i, ln in enumerate(lines) if ln.strip() == flags_begin)
+            fe = next(i for i in range(fb + 1, len(lines)) if lines[i].strip() == flags_end)
+        except StopIteration:
+            fb = fe = None
+        try:
+            lb = next(i for i, ln in enumerate(lines) if ln.strip() == libs_begin)
+            le = next(i for i in range(lb + 1, len(lines)) if lines[i].strip() == flags_end)
+        except StopIteration:
+            lb = le = None
+        marks = defaultdict(list)
+        if flag_defs:
+            if fb is not None:
+                for d in flag_defs:
+                    marks[fe].extend(d.split("\n"))
+            else:
+                start = next(i for i, ln in enumerate(lines) if ln.startswith("config.libs = ["))
+                defs = [f"{BEGIN}: compiler flags of imported reference objects (tools/libmatch/tuimport.py)"]
+                for d in flag_defs:
+                    defs += d.split("\n")
+                defs += [END, ""]
+                marks[start].extend(defs)
+        if libs:
+            if lb is not None:
+                lib_line = {}
+                for i in range(lb, le):
+                    m = re.match(r'\s*"lib":\s*"([^"]+)",', lines[i])
+                    if m:
+                        lib_line[m.group(1)] = i
+                for lib in sorted(libs):
+                    if lib in lib_line:
+                        j = next(i for i in range(lib_line[lib] + 1, le) if lines[i].strip() == "],")
+                        marks[j].extend(libs[lib])
+                    else:
+                        marks[le].extend(["    {", f'        "lib": "{lib}",',
+                                          '        "mw_version": config.linker_version,',
+                                          '        "cflags": cflags_base,', '        "progress_category": "sdk",',
+                                          '        "objects": [', *libs[lib], "        ],", "    },"])
+            else:
+                end = next(i for i in range(next(i for i, ln in enumerate(lines)
+                                                 if ln.startswith("config.libs = ["))
+                                       , len(lines)) if lines[i] == "]")
+                block = [f"    {BEGIN}: reference translation units (tools/libmatch/tuimport.py)"]
+                for lib in sorted(libs):
+                    block += ["    {", f'        "lib": "{lib}",', '        "mw_version": config.linker_version,',
+                              '        "cflags": cflags_base,', '        "progress_category": "sdk",',
+                              '        "objects": [', *libs[lib], "        ],", "    },"]
+                block.append(f"    {END}")
+                if lines[end - 1].rstrip().endswith("}"):
+                    lines[end - 1] = lines[end - 1].rstrip() + ","
+                marks[end].extend(block)
+        out = []
+        for i, ln in enumerate(lines):
+            out.extend(marks.get(i, []))
+            out.append(ln)
+        return out
 
     def pad_end(self, sec, end):
         """dtk needs aligned split starts: a data range ending inside the
@@ -1340,8 +1476,8 @@ class Importer:
     def main(self, report_path):
         os.chdir(self.root)
         cfg_text = self.configure_path.read_text()
-        if BEGIN in cfg_text:
-            raise SystemExit("configure.py already contains a tuimport block; restore it first")
+        # A tree that already carries imported TUs is imported into further:
+        # the generated blocks are merged instead of recreated (see apply()).
         plan = self.ensure_plan()
         # lowest span of every canonical source path; later spans get a suffix
         self.canon_owner = {}
@@ -1527,6 +1663,7 @@ class Importer:
                         if not ok:
                             new_rej[lp] = f"code-only: {why}"
                         continue
+                    self.align_data_symbols(lp)
                     d = self.objdiff("main/" + str(Path(lp).with_suffix("")))
                     ok, why = self.tu_verdict(d)
                     excess = self.alignment_excess(lp) if ok else []

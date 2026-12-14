@@ -5,13 +5,13 @@ extern void* mspAllocator__Q34nw4r3lyt6Layout;
 extern char lbl_804A263A[];
 extern char lbl_804A2626[];
 extern void* MEMAllocFromAllocator(void*, int);
-extern void fn_8045BED0(const char*, int, const char*, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern void* __alloca(unsigned int);
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" void* mspAllocator__Q34nw4r3lyt6Layout;
 extern "C" void* MEMAllocFromAllocator(void*, int);
-extern "C" void fn_8045BED0(const char*, int, const char*, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" int* fn_80380754(unsigned int count)
@@ -22,7 +22,7 @@ extern "C" int* fn_80380754(unsigned int count)
 
     result = (int*)MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, count << 2);
     if (!result)
-        fn_8045BED0(lbl_804A263A, 0x49, lbl_804A2626);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
     if (!result)
         return 0;
     item = result;

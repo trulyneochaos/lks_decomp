@@ -64,7 +64,7 @@ extern void __dl__FPv(void *);
 extern void WPADiExcludeButton(void *);
 extern void WPADiCopyOut(void *);
 extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void fn_8042939C(const char *, ...);
+extern void WUD_DEBUGPrint(const char *, ...);
 extern const char lbl_804D09C4[];
 extern void WPADiInitSub(void);
 extern unsigned char _regShutdown_805583A8;
@@ -2441,100 +2441,16 @@ void Port_TimeOutCloseMux(unsigned int id)
 
 extern const char lbl_804CD6A8[];
 extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self)
-{
-    int *p;
-    while (GKI_dequeue((int *)(self + 0x30)))
-        GKI_freebuf((int *)(self + 0x30));
-    *(int *)(self + 0x40) = 0;
-    while (GKI_dequeue((int *)(self + 0x18)))
-        GKI_freebuf((int *)(self + 0x18));
-    *(int *)(self + 0x28) = 0;
-    self[2] = 0;
-    if (!self[0x68]) {
-        if (rfc_cb[0x414] >= 5)
-            ((void (*)(int, const char *))LogMsg_0)(0x90004, lbl_804CD6A8);
-        p = (int *)*(int *)(self + 0x6c);
-        if (p) {
-            *(unsigned char *)((unsigned char *)p + self[0xd] + 0x24) = 0;
-            rfc_check_mcb_active((unsigned char *)*(int *)(self + 0x6c));
-        }
-        rfc_port_timer_stop(self);
-        memset(self, 0, 0xa4);
-    }
-}
+void port_release_port(unsigned char *self);
 
 #pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index)
-{
-    extern unsigned char rfc_cb[];
-    unsigned char slot;
-    if (!p)
-        return 0;
-    if (index > 0x3d)
-        return 0;
-    slot = (p + index)[0x24];
-    if (!slot)
-        return 0;
-    return rfc_cb + (slot - 1) * 0xa4 + 0x68;
-}
+unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
 #pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id)
-{
-    extern unsigned char rfc_cb[];
-    unsigned int odd = id & 1;
-    int previous = id - 1;
-    unsigned short i;
-    for (i = 0; i < 5; i++) {
-        unsigned char *p = rfc_cb + i * 0xa4 + 0x68;
-        if (p[1] && *(unsigned int *)(p + 0x6c) == 0) {
-            unsigned char slot = p[0xd];
-            if (slot == id)
-                return p;
-            if (odd && (int)slot == previous) {
-                p[0xd] = slot + 1;
-                return p;
-            }
-        }
-    }
-    return 0;
-}
+unsigned char *port_find_dlci_port(unsigned int id);
 #pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry)
-{
-    unsigned char *other;
-    unsigned int state = 0;
-    if (entry[0x24] != 0 || (other = *(unsigned char **)(entry + 0x6c)) == 0 ||
-        other[0x71] == 0 || *(unsigned int *)(entry + 0x28) > 8000 ||
-        *(unsigned short *)(entry + 0x20) > 0x10)
-        state = 1;
-    if (entry[0x25] == state)
-        return 0;
-    entry[0x25] = state;
-    if (state != 0)
-        return 0x10000;
-    return 0x30000;
-}
+int port_flow_control_user(unsigned char *entry);
 
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value)
-{
-    unsigned int changed = value ^ old;
-    unsigned int flags = 0;
-    if (changed & 1) {
-        flags |= 0x10;
-        if (value & 1) flags |= 0x800;
-    }
-    if (changed & 2) {
-        flags |= 8;
-        if (value & 2) flags |= 0x400;
-    }
-    if (changed & 4) flags |= 0x100;
-    if (changed & 8) {
-        flags |= 0x20;
-        if (value & 8) flags |= 0x1000;
-    }
-    return *(unsigned int *)(entry + 0x88) & flags;
-}
+unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
 extern void L2CA_Register(int);
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
@@ -3008,7 +2924,7 @@ void bta_hh_co_data(int event, void *data, int length, int a, int b, int status)
 #pragma global_optimizer reset
 int bta_dm_co_get_compress_memory(void);
 
-void fn_8042939C(const char *fmt, ...);
+void WUD_DEBUGPrint(const char *fmt, ...);
 
 extern unsigned char lbl_805526E8[];
 extern void fn_804293FC(int, void*, int);
@@ -3227,7 +3143,7 @@ long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value);
 
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int fn_8043DBDC(void *);
+extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg);
 
@@ -3404,7 +3320,7 @@ extern void __dl__FPv(void *p);
 void *fn_8043DA88(void *p, int flag);
 
 extern long long fn_80443CE8(void *);
-extern void fn_8043E6D4(long long *, void *, int *);
+extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 void fn_8043DAE0(void ***self, char *other);
 
 void *fn_8043DB50(void *self, int deleting);

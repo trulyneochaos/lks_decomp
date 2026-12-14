@@ -13,7 +13,7 @@ int AXFXReverbHiExpGetMemSize(char* p);
 int AXFXReverbHiExpInit(char* p);
 void HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(void* p, int* a, int* b);
 int fn_802726B0(void* p, int a, int b);
-void fn_8045BED0(const char* file, int line, const char* msg, ...);
+void Warning__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* msg, ...);
 int fn_8027FBF4(Obj* self)
 {
     int a;
@@ -36,7 +36,7 @@ int fn_8027FBF4(Obj* self)
     size = AXFXReverbHiExpInit(self->field44);
     got = fn_802726B0(&self->field10, a, b);
     if (((AXFXReverbHiExpGetMemSize(self->field44) + 0x87) & ~31) != ((got + 0x87) & ~31)) {
-        fn_8045BED0("snd_FxReverbHi.cpp", 0x8f, "differ between allocated buffer size(%d) and ", size);
+        Warning__Q24nw4r2dbFPCciPCce("snd_FxReverbHi.cpp", 0x8f, "differ between allocated buffer size(%d) and ", size);
     }
     self->flag = 1;
     return (unsigned int)(-size | size) >> 31;

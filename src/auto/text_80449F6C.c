@@ -1,0 +1,641 @@
+typedef struct TRKNode {
+    void *unk_0x0;
+    void *unk_0x4;
+} TRKNode;
+typedef struct TRKNodeList {
+    void *unk_0x0;
+    void *unk_0x4;
+    unsigned short unk_0x8;
+    unsigned short unk_0xA;
+} TRKNodeList;
+
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern char lbl_804D4850[];
+
+typedef struct LinkNode {
+    struct LinkNode *next;
+    struct LinkNode *prev;
+} LinkNode;
+extern void *fn_8044A414(void *p, int flag);
+extern void __dl__FPv(void *p);
+extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+typedef struct { unsigned char r, g, b; } Rgb3;
+typedef struct { unsigned char r, g, b, a; } Rgba4;
+typedef struct { Rgba4 c0; Rgba4 c1; } Rgba4Pair;
+int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs(void* p, unsigned long sig, unsigned short version, unsigned short count);
+
+unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+
+unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+
+unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+
+unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(unsigned char **pp);
+
+void *fn_80448508(void *p, int flag);
+
+void fn_80448548(void* p, unsigned long v);
+
+int fn_80448550(void* self);
+
+void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b);
+
+float fn_80449444(const void *self);
+
+float fn_8044944C(const void *self);
+
+#pragma cplusplus on
+#pragma sdata2_threshold 0
+extern "C" void fn_80449454(void *self, float x, float y);
+#pragma sdata2_threshold 8
+
+extern "C" float fn_80449524(void *self);
+#pragma cplusplus reset
+double fn_80449588(void *self);
+
+#pragma cplusplus on
+extern "C" float fn_804495EC(void *self);
+#pragma cplusplus reset
+unsigned char fn_80449650(unsigned char *p);
+
+float fn_80449658(void* self);
+
+void fn_8044979C(void* p, float a, float b);
+
+void fn_804497A8(void* p, float a);
+
+void fn_804497B0(void* p, float a);
+
+void fn_804497B8(void* p, float v);
+
+void fn_804497C8(void* p, float v);
+
+float fn_804497D8(void* p);
+
+float fn_804497E0(const void *self);
+
+#pragma cplusplus on
+extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(void *self, int encoding);
+#pragma cplusplus reset
+void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *self, int flag);
+
+LinkNode *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(int *count, LinkNode **it);
+
+LinkNode *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(int *count, LinkNode **it, LinkNode *node);
+
+void fn_80449F6C(void *self, unsigned short value)
+{
+    *(unsigned short *)((char *)self + 0xa) = value;
+    *(unsigned int *)((char *)self + 0x0) = 0;
+    *(unsigned int *)((char *)self + 0x4) = 0;
+    *(unsigned short *)((char *)self + 0x8) = 0;
+}
+
+void fn_80449F84(TRKNodeList *list, void *data)
+{
+    if (list->unk_0x0 == 0) {
+        TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+        node->unk_0x4 = 0;
+        node->unk_0x0 = 0;
+        list->unk_0x0 = data;
+        list->unk_0x4 = data;
+        list->unk_0x8++;
+    } else {
+        TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+        node->unk_0x0 = list->unk_0x4;
+        node->unk_0x4 = 0;
+        ((TRKNode *)((char *)list->unk_0x4 + list->unk_0xA))->unk_0x4 = data;
+        list->unk_0x4 = data;
+        list->unk_0x8++;
+    }
+}
+
+void fn_80449FF4(TRKNodeList *list, void *data)
+{
+    TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
+    TRKNode *prev = (TRKNode *)((char *)node->unk_0x0 + list->unk_0xA);
+
+    if (node->unk_0x0 == 0) {
+        list->unk_0x0 = node->unk_0x4;
+    } else {
+        prev->unk_0x4 = node->unk_0x4;
+    }
+    prev = (TRKNode *)((char *)node->unk_0x4 + list->unk_0xA);
+    if (node->unk_0x4 == 0) {
+        list->unk_0x4 = node->unk_0x0;
+    } else {
+        prev->unk_0x0 = node->unk_0x0;
+    }
+    node->unk_0x0 = 0;
+    node->unk_0x4 = 0;
+    list->unk_0x8--;
+}
+
+void* fn_8044A060(void* self, void* base)
+{
+    if (base == 0)
+        return *(void**)((char*)self + 0x0);
+    return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
+}
+
+void *fn_8044A080(void *self, int index)
+{
+    int i = 0;
+    void *obj = 0;
+    while ((obj = fn_8044A060(self, obj)) != 0) {
+        if (index == i)
+            return obj;
+        i++;
+    }
+    return 0;
+}
+
+extern void* fn_8044A3D0(void*);
+extern char lbl_804D4668[];
+void* fn_8044A0CC(void** p)
+{
+    fn_8044A3D0(p);
+    *p = lbl_804D4668;
+    return p;
+}
+
+void *fn_8044A108(void *p, int flag)
+{
+    if (p != 0) {
+        fn_8044A414(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+
+int *fn_8044A2A4(int *p)
+{
+    int *blk;
+    int *info;
+    int i;
+    info = 0;
+    blk = (int *)((char *)p + *(unsigned short *)(p + 3));
+    for (i = 0; i < *(unsigned short *)((char *)p + 0xe); i++) {
+        int magic = blk[0];
+        if (magic == 0x46494e46) {
+            info = blk + 2;
+            blk[4] = (int)((char *)p + blk[4]);
+            if (info[3] != 0) info[3] = (int)((char *)p + info[3]);
+            if (info[4] != 0) info[4] = (int)((char *)p + info[4]);
+        } else if (magic > 0x46494e46) {
+            if (magic == 0x54474c50) {
+                blk[7] = (int)((char *)p + blk[7]);
+            } else if (magic < 0x54474c50 && magic == 0x474c4752) {
+            } else {
+                return 0;
+            }
+        } else if (magic == 0x43574448) {
+            if (blk[3] != 0) blk[3] = (int)((char *)p + blk[3]);
+        } else if (magic < 0x43574448 && magic == 0x434d4150) {
+            if (blk[4] != 0) blk[4] = (int)((char *)p + blk[4]);
+        } else {
+            return 0;
+        }
+        blk = (int *)((char *)blk + blk[1]);
+    }
+    p[0] = 0x52464e55;
+    return info;
+}
+
+extern char lbl_804D47B0[];
+extern char lbl_804D4758[];
+typedef struct { unsigned int words[3]; } FontDefaults;
+extern FontDefaults lbl_804D4748;
+void *fn_8044A3D0(void *p)
+{
+    *(void **)p = lbl_804D47B0;
+    *(FontDefaults *)((char *)p + 4) = lbl_804D4748;
+    *(void **)p = lbl_804D4758;
+    *(void **)((char *)p + 16) = 0;
+    *(void **)((char *)p + 20) = 0;
+    return p;
+}
+
+void *fn_8044A414(void *p, int flag)
+{
+    if (p != 0 && flag > 0)
+        __dl__FPv(p);
+    return p;
+}
+
+void fn_8044A454(void* p, void* a, void* b) {
+    *(void**)((char*)p + 0x10) = a;
+    *(void**)((char*)p + 0x14) = b;
+}
+
+unsigned char fn_8044A460(void* p)
+{
+    return *(unsigned char*)(*(char**)((char*)p + 0x14) + 0x15);
+}
+
+unsigned char fn_8044A46C(void *p)
+{
+    return (*(unsigned char **)((char *)p + 0x14))[0x14];
+}
+
+unsigned char fn_8044A478(void *p)
+{
+    return *((unsigned char *)*(void **)((char *)p + 0x14) + 0x16);
+}
+
+int fn_8044A484(void *p)
+{
+    const unsigned char *data = *(unsigned char **)((char *)p + 0x14);
+    return data[0x14] - data[0x16];
+}
+
+int fn_8044A498(void* p) {
+    return *((signed char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 2);
+}
+
+unsigned char fn_8044A4AC(void* p) {
+    return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
+}
+
+unsigned char fn_8044A4BC(void* p)
+{
+    return **(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
+}
+
+unsigned char fn_8044A4CC(void *self)
+{
+    return (*(unsigned char **)(*(char **)((char *)self + 0x14) + 0x8))[3];
+}
+
+int fn_8044A4DC(void)
+{
+    return 2;
+}
+
+unsigned short fn_8044A4E4(void *p)
+{
+    return *(unsigned short *)((char *)*(void **)((char *)*(void **)((char *)p + 0x14) + 0x8) + 0xa);
+}
+
+int fn_8044A4F4(void *p)
+{
+    return (*(signed char **)((char *)p + 0x14))[1];
+}
+
+unsigned int fn_8044A504(void* p) {
+    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
+    return (q[6] << 8) | (*(unsigned short*)(q + 4) << 16);
+}
+
+void fn_8044A51C(void* p, unsigned char* c) {
+    unsigned char* q = *(unsigned char**)((char*)p + 0x14);
+    int i;
+    for (i = 0; i < 3; i++) {
+        q[4 + i] = c[i];
+    }
+}
+
+unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+int fn_8044A53C(void* p, unsigned short code) {
+    unsigned short* node;
+    unsigned short result;
+    for (node = *(unsigned short**)(*(char**)((char*)p + 0x14) + 0x10); node != 0;
+         node = *(unsigned short**)((char*)node + 8)) {
+        if (node[0] <= code && code <= node[1]) {
+            result = fn_8044A7C8(p, node, code);
+            goto found;
+        }
+    }
+    result = 0xFFFF;
+found:
+    if (result != 0xFFFF) {
+        *(unsigned short*)(*(char**)((char*)p + 0x14) + 2) = result;
+        return 1;
+    }
+    return 0;
+}
+
+void fn_8044A5D4(void *self, unsigned char value)
+{
+    (*(unsigned char **)((char *)self + 0x14))[1] = value;
+}
+
+int fn_8044A5E0(void *self)
+{
+    typedef Rgb3 (*Method)(void *);
+    Rgb3 width = (*(Method **)self)[0x4c / 4](self);
+    return (signed char)width.b;
+}
+
+Rgb3 fn_8044A62C(void *self, unsigned short code)
+{
+    unsigned short *node;
+    unsigned short index;
+    char *data;
+    unsigned short *range;
+    Rgb3 *width;
+    data = *(char **)((char *)self + 0x14);
+    for (node = *(unsigned short **)(data + 0x10); node != 0;
+         node = *(unsigned short **)((char *)node + 8)) {
+        if (node[0] <= code && code <= node[1]) {
+            index = fn_8044A7C8(self, node, code);
+            goto found;
+        }
+    }
+    index = 0xffff;
+found:
+    if (index == 0xffff)
+        index = *(unsigned short *)(*(char **)((char *)self + 0x14) + 2);
+    data = *(char **)((char *)self + 0x14);
+    for (range = *(unsigned short **)(data + 0xc); range != 0;
+         range = *(unsigned short **)((char *)range + 4)) {
+        if (range[0] <= index && index <= range[1]) {
+            width = (Rgb3 *)((char *)range + 8) + (index - range[0]);
+            goto done;
+        }
+    }
+    width = (Rgb3 *)(data + 4);
+done:
+    return *width;
+}
+
+unsigned char fn_8044A7BC(void *self)
+{
+    return (*(unsigned char **)((char *)self + 0x14))[7];
+}
+
+unsigned short fn_8044A7C8(void* p, void* node, unsigned short code) {
+    unsigned short* n = (unsigned short*)node;
+    unsigned short result = 0xFFFF;
+    int t = n[2];
+    switch (t) {
+    case 0:
+        result = n[6] + (code - n[0]);
+        break;
+    case 1:
+        result = *(unsigned short*)((char*)n + (code - n[0]) * 2 + 0xc);
+        break;
+    case 2: {
+        unsigned short* tbl = n + 6;
+        char* lo = (char*)tbl + 2;
+        char* last = (char*)tbl + (tbl[0] - 1) * 4;
+        char* hi = last + 2;
+        char* mid;
+        while (lo <= hi) {
+            mid = lo + (((hi - lo) / 4) / 2) * 4;
+            if (*(unsigned short*)(mid) < code) {
+                lo = mid + 4;
+            } else if (code < *(unsigned short*)(mid)) {
+                hi = mid - 4;
+            } else {
+                return *(unsigned short*)(mid + 2);
+            }
+        }
+        break;
+    }
+    }
+    return result;
+}
+
+void fn_8044A9A0(void** p) {
+    *p = lbl_804D4850;
+}
+
+void *fn_8044A9B0(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
+extern float fn_8044B170(void *);
+extern int fn_8044B1FC(char *);
+#pragma push
+#pragma optimization_level 3
+#pragma dont_inline on
+#pragma fp_contract off
+int fn_8044A9F0(int unused, int cmd, float *args)
+{
+    if (cmd == 10) goto set;
+    if (cmd >= 10) goto done;
+    if (cmd >= 9) goto advance;
+    goto done;
+set: {
+        void *o = *(void **)args;
+        float a = args[2];
+        float h = fn_8044B170(o);
+        fn_8044979C(o, a, fn_804497E0(o) + h);
+        return 3;
+    }
+advance: {
+        void *o = *(void **)args;
+        int n = fn_8044B1FC((char *)o);
+        if (n <= 0) goto done;
+        {
+            float s;
+            float step;
+            float cur;
+            if (((int (*)(void *))fn_80449650)(o) != 0)
+                s = fn_80449658(o);
+            else
+                s = fn_80449524(o);
+            cur = fn_804497D8(o);
+            step = ((float)n) * s;
+            fn_804497A8(o, args[2] + step * (float)((int)((cur - args[2]) / step) + 1));
+            return 1;
+        }
+    }
+done:
+    return 0;
+}
+#pragma pop
+extern double __fsel(double, double, double);
+#pragma dont_inline on
+#pragma fp_contract off
+int fn_8044AB50(void *unused, float *out, int cmd, float *args)
+{
+    void *a;
+    void *b;
+    float f, t, step, diff, hi, e, x0, x1, h;
+    int n;
+
+    if (cmd == 10) {
+        a = *(void **)args;
+        out[2] = fn_804497D8(a);
+        out[1] = fn_804497E0(a);
+        b = *(void **)args;
+        f = args[2];
+        h = fn_8044B170(b);
+        t = fn_804497E0(b) + h;
+        fn_8044979C(b, f, t);
+        out[0] = fn_804497D8(a);
+        h = ((float (*)(void *))fn_80449588)(*(void **)args);
+        e = fn_804497E0(a) + h;
+        x0 = out[1];
+        x1 = out[0];
+        hi = out[2];
+        out[1] = __fsel(e - x0, x0, e);
+        out[0] = __fsel(hi - x1, x1, hi);
+        out[2] = __fsel(hi - x1, hi, x1);
+        out[3] = __fsel(e - x0, e, x0);
+        return 3;
+    } else if (cmd < 10) {
+        if (cmd > 8) {
+            void *a = *(void **)args;
+            void *b;
+            out[0] = fn_804497D8(a);
+            b = *(void **)args;
+            n = fn_8044B1FC((char *)b);
+            if (n > 0) {
+                if (((int (*)(void *))fn_80449650)(b) != 0)
+                    step = fn_80449658(b);
+                else
+                    step = fn_80449524(b);
+                step = (float)n * step;
+                diff = (fn_804497D8(b) - args[2]) / step;
+                fn_804497A8(b, args[2] + step * (float)((int)diff + 1));
+            }
+            {
+                out[2] = fn_804497D8(a);
+                out[1] = fn_804497E0(a);
+                e = out[1] + ((float (*)(void *))fn_80449588)(a);
+                x0 = out[0];
+                hi = out[2];
+                out[0] = __fsel(hi - x0, x0, hi);
+                out[2] = __fsel(hi - x0, hi, x0);
+                x1 = out[1];
+                out[1] = __fsel(e - x1, x1, e);
+                out[3] = __fsel(e - x1, e, x1);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#pragma fp_contract reset
+#pragma dont_inline reset
+
+#pragma fp_contract reset
+#pragma dont_inline reset
+extern char lbl_804D4808[];
+void fn_8044AD88(void** p) {
+    *p = lbl_804D4808;
+}
+
+void *fn_8044AD98(void *self, int deleting)
+{
+    if (self != 0 && deleting > 0) {
+        __dl__FPv(self);
+    }
+    return self;
+}
+
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma fp_contract off
+extern "C" float fn_8044B170(void *self)
+{
+    class Dimensions {
+    public:
+        virtual void unk_8() = 0;
+        virtual void unk_c() = 0;
+        virtual void unk_10() = 0;
+        virtual void unk_14() = 0;
+        virtual void unk_18() = 0;
+        virtual void unk_1c() = 0;
+        virtual void unk_20() = 0;
+        virtual void unk_24() = 0;
+        virtual void unk_28() = 0;
+        virtual void unk_2c() = 0;
+        virtual void unk_30() = 0;
+        virtual int height() = 0;
+    };
+    Dimensions *object = (Dimensions *)fn_80448550(self);
+    int height = object ? object->height() : 0;
+    float scale = fn_8044944C(self);
+    return *(float *)((char *)self + 0x50) + (float)height * scale;
+}
+#pragma fp_contract reset
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma fp_contract off
+extern "C" float fn_8044B2B8(void *self)
+{
+    class Dimensions {
+    public:
+        virtual void unk_8() = 0;
+        virtual void unk_c() = 0;
+        virtual void unk_10() = 0;
+        virtual void unk_14() = 0;
+        virtual void unk_18() = 0;
+        virtual void unk_1c() = 0;
+        virtual void unk_20() = 0;
+        virtual void unk_24() = 0;
+        virtual void unk_28() = 0;
+        virtual void unk_2c() = 0;
+        virtual void unk_30() = 0;
+        virtual int height() = 0;
+    };
+    Dimensions *object = (Dimensions *)fn_80448550(self);
+    int height = object ? object->height() : 0;
+    float scale = fn_8044944C(self);
+    return *(float *)((char *)self + 0x50) + height * scale;
+}
+#pragma fp_contract reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+int fn_8044B1FC(char* p) {
+    return *(int*)(p + 0x54);
+}
+
+extern void *fn_80448508(void *p, int flag);
+extern void __dl__FPv(void *p);
+#pragma dont_inline on
+void *fn_8044B260(void *p, int flag)
+{
+    if (p != 0) {
+        fn_80448508(p, 0);
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+
+void fn_8044B344(void *self, float value)
+{
+    *(float *)((char *)self + 0x50) = value;
+}
+
+#pragma dont_inline reset
+
+void fn_8044B34C(void* p, float v)
+{
+    *(float*)((char*)p + 0x4c) = v;
+}
+
+float fn_8044B354(const void *p)
+{
+    return *(const float *)((const char *)p + 0x4c);
+}
+
+int fn_8044B35C(char* p) {
+    return *(int*)(p + 0x54);
+}
+
+void fn_8044B364(void *self, unsigned int value)
+{
+    *(unsigned int *)((char *)self + 0x5c) = value;
+}
+
+unsigned int fn_8044B36C(const void *self)
+{
+    return *(const unsigned int *)((const char *)self + 0x5c);
+}
+

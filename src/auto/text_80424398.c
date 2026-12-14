@@ -64,7 +64,7 @@ extern void __dl__FPv(void *);
 extern void WPADiExcludeButton(void *);
 extern void WPADiCopyOut(void *);
 extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void fn_8042939C(const char *, ...);
+extern void WUD_DEBUGPrint(const char *, ...);
 extern const char lbl_804D09C4[];
 extern void WPADiInitSub(void);
 extern unsigned char _regShutdown_805583A8;
@@ -2711,21 +2711,21 @@ void DEBUGPrint(const char *fmt, ...)
 
 int App_MEMalloc(void *p)
 {
-    fn_8042939C(lbl_804D09C4);
+    WUD_DEBUGPrint(lbl_804D09C4);
     return (*(int (**)(void *))(_wcb + 0x6f4))(p);
 }
 
 void App_MEMfree(int a)
 {
     extern char lbl_804D09D4[];
-    fn_8042939C(lbl_804D09D4);
+    WUD_DEBUGPrint(lbl_804D09D4);
     (*(void (**)(int))(_wcb + 0x6f8))(a);
 }
 
 void SyncFlushCallback(int a)
 {
     extern char lbl_804D09E4[];
-    fn_8042939C(lbl_804D09E4, a, _wcb[0xc]);
+    WUD_DEBUGPrint(lbl_804D09E4, a, _wcb[0xc]);
     if (_wcb[0xc] != 0) {
         if (a == 0)
             _wcb[0xc] = 0x17;
@@ -2737,20 +2737,20 @@ void SyncFlushCallback(int a)
 void DeleteFlushCallback(int a)
 {
     extern char lbl_804D0A08[];
-    fn_8042939C(lbl_804D0A08, a, _wcb[0xd]);
+    WUD_DEBUGPrint(lbl_804D0A08, a, _wcb[0xd]);
     if (_wcb[0xd] != 0)
         _wcb[0xd] = 8;
 }
 
 void ShutFlushCallback(int a)
 {
-    fn_8042939C(lbl_804D0A30, a, _wcb[0x11]);
+    WUD_DEBUGPrint(lbl_804D0A30, a, _wcb[0x11]);
     _wcb[0x11] = 3;
 }
 
 void InitFlushCallback(int a)
 {
-    fn_8042939C(lbl_804D0A58, a, _wcb[0x10]);
+    WUD_DEBUGPrint(lbl_804D0A58, a, _wcb[0x10]);
     _wcb[0x10] = 4;
 }
 
@@ -2923,7 +2923,7 @@ int WUDSetSyncSimpleCallback(int value)
     extern const char lbl_804D0CEC[];
     int enabled;
     int previous;
-    fn_8042939C(lbl_804D0CEC);
+    WUD_DEBUGPrint(lbl_804D0CEC);
     enabled = OSDisableInterrupts();
     previous = *(int *)(_wcb + 4);
     *(int *)(_wcb + 4) = value;
@@ -2938,7 +2938,7 @@ extern char lbl_804D0A08[];
 extern void StartSyncDevice(int, int, int, int);
 void WUDStartFastSyncSimple(void)
 {
-    fn_8042939C(lbl_804D0D3C);
+    WUD_DEBUGPrint(lbl_804D0D3C);
     StartSyncDevice(1, -1, 0, 1);
 }
 
@@ -2951,7 +2951,7 @@ int WUDCancelSyncDevice(void)
     int enabled;
     int result;
     unsigned char *base;
-    fn_8042939C(lbl_804D0D70);
+    WUD_DEBUGPrint(lbl_804D0D70);
     _abortSync_8055840C = 1;
     base = _wcb;
     result = 0;
@@ -2973,11 +2973,11 @@ int WUDStopSyncSimple(void)
 {
     extern unsigned char _wcb[];
     extern const char lbl_804D0D88[];
-    extern void fn_8042939C(const char *, ...);
+    extern void WUD_DEBUGPrint(const char *, ...);
     int level;
     int result;
     unsigned char *p;
-    fn_8042939C(lbl_804D0D88);
+    WUD_DEBUGPrint(lbl_804D0D88);
     p = _wcb;
     result = 0;
     level = OSDisableInterrupts();
@@ -2997,10 +2997,10 @@ void *WUDSetHidRecvCallback(void *callback)
 {
     extern unsigned char _wcb[];
     extern const char lbl_804D0DEC[];
-    extern void fn_8042939C(const char *, ...);
+    extern void WUD_DEBUGPrint(const char *, ...);
     void *previous;
     int level;
-    fn_8042939C(lbl_804D0DEC);
+    WUD_DEBUGPrint(lbl_804D0DEC);
     level = OSDisableInterrupts();
     previous = *(void **)(_wcb + 0x6ec);
     *(void **)(_wcb + 0x6ec) = callback;
@@ -3012,10 +3012,10 @@ void *WUDSetHidConnCallback(void *callback)
 {
     extern unsigned char _wcb[];
     extern const char lbl_804D0E08[];
-    extern void fn_8042939C(const char *, ...);
+    extern void WUD_DEBUGPrint(const char *, ...);
     void *previous;
     int level;
-    fn_8042939C(lbl_804D0E08);
+    WUD_DEBUGPrint(lbl_804D0E08);
     level = OSDisableInterrupts();
     previous = *(void **)(_wcb + 0x6f0);
     *(void **)(_wcb + 0x6f0) = callback;
@@ -3109,7 +3109,7 @@ void* WUDiGetNewDevInfo(void)
     if (_wcb[0x6e9] == 0) {
         for (i = 0; i < 10; i++) {
             if (p[0x13d] == 0) {
-                fn_8042939C(lbl_804D1074, i);
+                WUD_DEBUGPrint(lbl_804D1074, i);
                 result = _wcb + i * 0x60 + 0xe4;
                 break;
             }
@@ -3142,7 +3142,7 @@ void CleanupCallback(int a)
         _initialized_80558400 = 0;
         base[0x708] = 0;
     } else {
-        fn_8042939C(lbl_804D108C);
+        WUD_DEBUGPrint(lbl_804D108C);
     }
 }
 
@@ -3151,7 +3151,7 @@ extern char lbl_804D14C4[];
 extern unsigned int _dev_handle_to_bda[];
 void WUDDeviceStatusCallback(unsigned int status)
 {
-    fn_8042939C(lbl_804D14A8);
+    WUD_DEBUGPrint(lbl_804D14A8);
     if (status == 2)
         OSReport(lbl_804D14C4);
 }
@@ -3209,165 +3209,45 @@ unsigned char _WUDGetLinkNumber(void)
 }
 
 #pragma global_optimizer off
-void bta_hh_co_data(int event, void *data, int length, int a, int b, int status)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D1A40[];
-    extern void fn_8042939C(const char *, ...);
-    void (*callback)(int, void *, int);
-    unsigned char *base = _wcb;
-    if ((unsigned int)status == 3) {
-        callback = *(void (**)(int, void *, int))(base + 0x6ec);
-        if (callback)
-            callback(event, data, length);
-    } else {
-        fn_8042939C(lbl_804D1A40, status);
-    }
-}
+void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
 #pragma global_optimizer reset
-int bta_dm_co_get_compress_memory(void)
-{
-    return 0x0;
-}
+int bta_dm_co_get_compress_memory(void);
 
-void fn_8042939C(const char *fmt, ...)
-{
-}
+void WUD_DEBUGPrint(const char *fmt, ...);
 
 extern unsigned char lbl_805526E8[];
 extern void fn_804293FC(int, void*, int);
-void fn_804293EC(int a)
-{
-    fn_804293FC(a, lbl_805526E8, 0);
-}
+void fn_804293EC(int a);
 
 #pragma fp_contract off
-void fn_8042957C(int index, float x, float y)
-{
-    unsigned char *p = lbl_80552988 + index * 0x538;
-    if (0.0f != y) {
-        unsigned short a = (int)(0.5f + 200.0f * x);
-        unsigned short b = (int)(0.5f + 200.0f * y);
-        *(unsigned short *)(p + 0x4d0) = a;
-        *(unsigned short *)(p + 0x4d2) = b;
-    } else {
-        *(unsigned short *)(p + 0x4d0) = 40000;
-        *(unsigned short *)(p + 0x4d2) = 0;
-    }
-    *(unsigned short *)(p + 0x4cc) = 0;
-    *(unsigned short *)(p + 0x4ce) = *(unsigned short *)(p + 0x4d0);
-    *(unsigned short *)(p + 0x4d4) = 0;
-    *(unsigned short *)(p + 0x4d6) = *(unsigned short *)(p + 0x4d0);
-}
+void fn_8042957C(int index, float x, float y);
 #pragma fp_contract reset
-void fn_8042960C(int i, float a, float b) {
-    unsigned char *p = lbl_80552988 + i * 0x538;
-    *(float *)(p + 0x84) = a;
-    *(float *)(p + 0x88) = b;
-}
+void fn_8042960C(int i, float a, float b);
 
 extern unsigned char lbl_80552988[];
-void fn_80429628(int i, float a, float b)
-{
-    unsigned char* p = lbl_80552988 + i * 0x538;
-    *(float*)(p + 0x8c) = a;
-    *(float*)(p + 0x90) = b;
-}
+void fn_80429628(int i, float a, float b);
 
-void fn_80429644(int i, float a, float b) {
-    unsigned char* p = lbl_80552988 + i * 0x538;
-    *(float*)(p + 0x94) = a;
-    *(float*)(p + 0x98) = b;
-}
+void fn_80429644(int i, float a, float b);
 
-void fn_80429660(int idx, float a, float b)
-{
-    unsigned char* p = lbl_80552988 + idx * 0x538;
-    *(float*)(p + 0x9c) = a;
-    *(float*)(p + 0xa0) = b;
-}
+void fn_80429660(int idx, float a, float b);
 
 #pragma fp_contract off
-void fn_804299E4(unsigned char *self, float *value, float target)
-{
-    float current = *value;
-    float delta = target - current;
-    float limit, factor;
-    if (*(int *)(self + 0x534) == 0) {
-        if (delta < 0.0f)
-            factor = -delta;
-        else
-            factor = delta;
-        limit = *(float *)(self + 0x9c);
-        if (factor >= limit) {
-            factor = 1.0f;
-        } else {
-            factor = factor / limit;
-            factor *= factor;
-            factor *= factor;
-        }
-        factor *= *(float *)(self + 0xa0);
-        *value += factor * delta;
-    } else {
-        limit = *(float *)(self + 0x9c);
-        if (delta < -limit)
-            *value = current + *(float *)(self + 0xa0) * (delta + limit);
-        else if (delta > limit)
-            *value = current + *(float *)(self + 0xa0) * (delta - limit);
-    }
-}
+void fn_804299E4(unsigned char *self, float *value, float target);
 #pragma fp_contract reset
 extern float lbl_805574C0;
 extern float kp_err_dist_min;
 extern float kp_dist_vv1_80558440;
-void fn_8042C2F8(void)
-{
-    float value = lbl_805574C0;
-    int enabled = OSDisableInterrupts();
-    int i;
-    unsigned char *p;
-    lbl_805574C0 = value;
-    kp_dist_vv1_80558440 = kp_err_dist_min = value / 0.38386398553848267f;
-    OSRestoreInterrupts(enabled);
-    i = 3;
-    p = lbl_80552988 + 3 * 0x538;
-    if (WPADGetStatus() == 3) {
-        do {
-            WPADControlMotor(i, 0);
-            p[0x51d] = 1;
-            p -= 0x538;
-        } while (--i >= 0);
-    }
-}
+void fn_8042C2F8(void);
 
 #pragma fp_contract reset
 
-void fn_8042C398(int param_1)
-{
-    *((unsigned char *)lbl_80552988 + param_1 * 0x538 + 0x520) = 0;
-}
+void fn_8042C398(int param_1);
 
-void fn_8042C3B4(int i) {
-    unsigned char *p = lbl_80552988 + i * 0x538;
-    p[0x520] = 1;
-}
+void fn_8042C3B4(int i);
 
-void fn_8042C6A8(int index, int result)
-{
-    unsigned char *p = lbl_80552988 + index * 0x538;
-    if (result == 0 && *(void (**)(int, int))(p + 0x4d8) && p[0x523] == 0) {
-        int status = 1;
-        p[0x523] = 1;
-        (*(void (**)(int, int))(p + 0x4d8))(index, status);
-        p[0x522] = 0;
-    }
-    p[0x51f] = 0;
-}
+void fn_8042C6A8(int index, int result);
 
-int TPLGet(unsigned char* p, unsigned int idx)
-{
-    return *(int*)(p + 8) + (idx % *(unsigned int*)(p + 4)) * 8;
-}
+int TPLGet(unsigned char* p, unsigned int idx);
 
 extern float lbl_805574C0, kp_err_dist_min, kp_dist_vv1_80558440;
 extern const float lbl_8055F7CC;
@@ -3552,7 +3432,7 @@ long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value);
 
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int fn_8043DBDC(void *);
+extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg);
 
@@ -3729,7 +3609,7 @@ extern void __dl__FPv(void *p);
 void *fn_8043DA88(void *p, int flag);
 
 extern long long fn_80443CE8(void *);
-extern void fn_8043E6D4(long long *, void *, int *);
+extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 void fn_8043DAE0(void ***self, char *other);
 
 void *fn_8043DB50(void *self, int deleting);

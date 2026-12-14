@@ -27,19 +27,19 @@ extern "C" void fn_80447EA4(VObj *o);
 
 #pragma cplusplus on
 extern "C" int fn_80443DB0(void *p);
-extern "C" int fn_8043DBDC(const void *a, const void *b);
+extern "C" int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void *a, const void *b);
 extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
 {
     int r;
     int i, off;
     if (*(int *)(p + 0x28) != 0) {
-        r = fn_8043DBDC((char *)*(int *)(p + 0x28) + 4, key);
+        r = EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc((char *)*(int *)(p + 0x28) + 4, key);
         if (r != 0)
             return *(void **)(p + 0x28);
     }
     for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
         VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
-        r = fn_8043DBDC((char *)o + 4, key);
+        r = EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc((char *)o + 4, key);
         if (r != 0)
             return *(void **)(*(char **)(p + 0xfc) + i * 8 + 4);
     }
