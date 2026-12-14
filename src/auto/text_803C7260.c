@@ -40,7 +40,6 @@ int fn_803C6330(Rec *r);
 int fn_803C5038(void *a, void *b, void *c);
 
 #pragma optimization_level 4
-#pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma use_lmw_stmw on
 void fn_803C7260(char *self)
