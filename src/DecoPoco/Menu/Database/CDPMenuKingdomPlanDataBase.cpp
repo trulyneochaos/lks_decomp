@@ -12,6 +12,7 @@ public:
 	int GetKingdomPlanElementTextType(int index, int type);
 	int SetDBFile(char* file, int size);
 	int GetKingdomPlanElementImageType(int index, int type);
+	int GetKingdomPlanElementValType(int index, int type);
 	int GetElemVal();
 	void* mPackFile;
 	char* mListName;
@@ -50,6 +51,12 @@ extern "C" int strstr(char* a, const char* b);
 static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
 #pragma optimize_for_size on
+extern "C" void* memset(void*, int, unsigned long);
+CDPMenuKingdomPlanDataBase::CDPMenuKingdomPlanDataBase()
+{
+	memset(this, 0, 0x24);
+}
+
 int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 {
 	if (file == 0) {
