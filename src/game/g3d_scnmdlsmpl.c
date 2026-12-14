@@ -1,6 +1,28 @@
 // g3d_scnmdlsmpl.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 16 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+#pragma push
+#pragma cplusplus on
+struct ScnMdlCallback {
+    virtual ~ScnMdlCallback();
+};
+struct ScnMdlSimpleV {
+    virtual void unk_8();
+    virtual void unk_c();
+    virtual void unk_10();
+    virtual void unk_14();
+    virtual void unk_18();
+    virtual void unk_1c();
+    virtual void unk_20();
+    virtual void unk_24();
+    virtual void unk_28();
+    virtual void unk_2c();
+    virtual void unk_30();
+    virtual void unk_34();
+    virtual void Remove(void *);
+};
+#pragma pop
+
 // --- auto/text_8031C55C.c
 #pragma push
 
@@ -108,35 +130,38 @@ extern char lbl_80498416[], lbl_804983FC[], lbl_8049844C[], lbl_80498426[];
 extern char lbl_80498481[], lbl_80498467[], lbl_8049845C[];
 extern char lbl_8048C3AC[], lbl_804984DC[], lbl_804984BC[];
 extern int lbl_805550CF, lbl_80556C08, lbl_80556C00;
+#pragma push
+#pragma use_lmw_stmw on
 int fn_8031D6F0(char *self, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     int local;
     char *res;
-    int idx;
     char *node;
+    int idx;
+    char *dst;
+    char *node2;
 
     if (arg1 == 0) {
         return 0;
     }
-    {
-        local = *(int *)(self + 0xec);
-        res = (char *)fn_80336F78(&local, arg3);
-        if (res == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
-        }
+    local = *(int *)(self + 0xec);
+    res = (char *)fn_80336F78(&local, arg3);
+    if (res == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
     }
-    if (res != 0) {
+    if (res) {
         idx = *(int *)(res + 0x10);
     } else {
         idx = 0;
     }
     switch (arg2) {
     case 1:
-        if (*(char **)(self + 0xec) == 0) {
+        node = *(char **)(self + 0xec);
+        if (node == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556C08);
         }
-        node = *(char **)(self + 0xec) + 0x4c;
-        if (((int)node & 0x3) != 0) {
+        node = (char *)((unsigned int)*(char **)(self + 0xec) + 0x4c);
+        if (((unsigned int)node & 0x3) != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
         }
         if (node == 0) {
@@ -145,51 +170,57 @@ int fn_8031D6F0(char *self, unsigned int arg1, unsigned int arg2, unsigned int a
         if (node == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
         }
-        if ((unsigned int)idx < *(unsigned int *)(node + *(int *)(node + 0x24))) {
-            PSMTXCopy((void *)arg1, *(char **)(self + 0xf0) + idx * 0x30);
-        } else {
-            if (*(char **)(self + 0xec) == 0) {
+        if ((unsigned int)idx >= *(unsigned int *)(node + *(int *)(node + 0x24))) {
+            node2 = *(char **)(self + 0xec);
+            if (node2 == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556C08);
             }
-            node = *(char **)(self + 0xec) + 0x4c;
-            if (((int)node & 0x3) != 0) {
+            node2 = (char *)((unsigned int)*(char **)(self + 0xec) + 0x4c);
+            if (((unsigned int)node2 & 0x3) != 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
             }
-            if (node == 0) {
+            if (node2 == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
             }
-            if (node == 0) {
+            if (node2 == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
             }
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x1e0, lbl_8048C3AC + 0x74, idx, *(int *)(node + *(int *)(node + 0x24)));
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x1e0, lbl_8048C3AC + 0x74, idx, *(int *)(node2 + *(int *)(node2 + 0x24)));
         }
+        dst = *(char **)(self + 0xf0) + idx * 0x30;
+        PSMTXCopy((void *)arg1, dst);
         return 1;
     case 2:
-        if (*(char **)(self + 0xec) == 0) {
+        node = *(char **)(self + 0xec);
+        if (node == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556C08);
         }
-        node = *(char **)(self + 0xec) + 0x4c;
-        if (((int)node & 0x3) != 0) {
+        node = (char *)((unsigned int)*(char **)(self + 0xec) + 0x4c);
+        if (((unsigned int)node & 0x3) != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
         }
         if (node == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
         }
-        if ((unsigned int)idx < *(unsigned int *)(node + 0x1c)) {
-            PSMTXCopy((void *)arg1, *(char **)(self + 0xf8) + (*(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f)) + idx * 0x30);
-        } else {
-            if (*(char **)(self + 0xec) == 0) {
+        if (node == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
+        }
+        if ((unsigned int)idx >= *(unsigned int *)(node + 0x1c)) {
+            node2 = *(char **)(self + 0xec);
+            if (node2 == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556C08);
             }
-            node = *(char **)(self + 0xec) + 0x4c;
-            if (((int)node & 0x3) != 0) {
+            node2 = (char *)((unsigned int)*(char **)(self + 0xec) + 0x4c);
+            if (((unsigned int)node2 & 0x3) != 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
             }
-            if (node == 0) {
+            if (node2 == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
             }
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x1e4, lbl_8048C3AC + 0x74, idx, *(int *)(node + 0x1c));
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x1e4, lbl_8048C3AC + 0x74, idx, *(int *)(node2 + 0x1c));
         }
+        dst = *(char **)(self + 0xf8) + (*(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f)) + idx * 0x30;
+        PSMTXCopy((void *)arg1, dst);
         return 1;
     }
     return 0;
@@ -226,27 +257,27 @@ int fn_8031E32C(int *self, int idx)
     int value = 0;
     int *vtable;
     switch (idx) {
-    case 0:
+    case 1:
         value = self[0x4a];
         vtable = (int *)self[0];
         (*(void (**)(int *, int))(vtable + 0xe))(self, value);
         break;
-    case 1:
+    case 2:
         value = self[0x4b];
         vtable = (int *)self[0];
         (*(void (**)(int *, int))(vtable + 0xe))(self, value);
         break;
-    case 2:
+    case 3:
         value = self[0x4c];
         vtable = (int *)self[0];
         (*(void (**)(int *, int))(vtable + 0xe))(self, value);
         break;
-    case 3:
+    case 4:
         value = self[0x4d];
         vtable = (int *)self[0];
         (*(void (**)(int *, int))(vtable + 0xe))(self, value);
         break;
-    case 4:
+    case 5: case 6: case 7:
         value = self[0x4e];
         vtable = (int *)self[0];
         (*(void (**)(int *, int))(vtable + 0xe))(self, value);
