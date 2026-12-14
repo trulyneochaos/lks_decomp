@@ -12,7 +12,7 @@ extern "C" void fn_80391594(void *);
 extern "C" void fn_80391638(void *);
 extern "C" void fn_801C3FFC(void *, void *, int);
 extern "C" void fn_803C7660(int, int, int);
-extern "C" void *lbl_804A5CD8;
+extern "C" char lbl_804A5CD8;
 extern "C" void *lbl_80557968;
 #pragma cplusplus on
 extern "C" void fn_803C7660(int, int, int);
@@ -21,16 +21,23 @@ extern "C" void fn_801C7B28(void *heap)
 {
     char *p = (char *)fn_800733DC(0x904, heap);
     if (p != 0) {
-        try {
-            fn_801C3FA4(p);
-            *(void **)p = lbl_804A5CD8;
-            __construct_array(p + 0x28, (void *)fn_8018F410, (void *)dtor_80137ED8, 0x14, 0xa);
-            fn_80391594(p + 0x8b4);
-            *(int *)(p + 0x24) = 0;
-            fn_80391638(p + 0x8b4);
-        } catch (...) {
-            fn_8007347C(p, heap);
-            fn_803C7660(0, 0, 0);
+        fn_801C3FA4(p);
+        *(void **)p = *(void **)lbl_804A5CD8;
+        __construct_array(p + 0x28, (void *)fn_8018F410, (void *)dtor_80137ED8, 0x14, 0xa);
+        fn_80391594(p + 0x8b4);
+        *(int *)(p + 0x24) = 0;
+        fn_80391638(p + 0x8b4);
+        {
+            void *e = (void *)0;
+            {
+                try {
+                    throw;
+                } catch (...) {
+                    fn_8007347C(p, heap);
+                    fn_803C7660(0, 0, 0);
+                }
+            }
+            (void)e;
         }
     }
     lbl_80557968 = p;
