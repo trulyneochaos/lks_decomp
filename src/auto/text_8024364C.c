@@ -9,4 +9,3 @@ extern void PSMTXIdentity(void *);
 extern void PSMTXTransApply(void *, void *, float, float, float);
 extern void PSMTXConcat(void *, void *, void *);
 extern float lbl_8055CA68;
-extern float lbl_8055CA6C;
