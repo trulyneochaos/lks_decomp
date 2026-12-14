@@ -2,6 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+#pragma cplusplus on
+class B8 {
+public:
+    virtual void v08();
+    virtual void v0c();
+    virtual void v14();
+};
 extern "C" void *fn_802A1A3C(void *self);
 extern "C" void fn_80072160(void *self, float f);
 extern "C" void *fn_80059AB4(void);
