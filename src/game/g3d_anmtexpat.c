@@ -24,11 +24,7 @@
 // --- auto/text_803017F8.c
 #pragma push
 typedef struct G3dObjVt {
-    void* p1;
-    void* p2;
-    void* p3;
-    void* p4;
-    void* p5;
+    char pad[0x14];
     const char* (*GetTypeName)(void* pThis);
 } G3dObjVt;
 
@@ -41,10 +37,21 @@ typedef struct G3dObj {
 // --- auto/text_80301828.c
 #pragma push
 extern char lbl_80489D78[];
+const char* fn_803017F8(G3dObj* pObj) {
+    const char* (*fn)(G3dObj*) = *(const char* (**)(G3dObj*))((char*)pObj->mpVt + 0x14);
+    return fn(pObj) + 4;
+}
+
 void *fn_80301828(void)
 {
     return lbl_80489D78;
 }
+
+const char* fn_80301834(G3dObj* pObj) {
+    const char* (*fn)(G3dObj*) = *(const char* (**)(G3dObj*))((char*)pObj->mpVt + 0x14);
+    return fn(pObj) + 4;
+}
+
 #pragma pop
 
 // --- auto/text_80301834.c
