@@ -16,21 +16,25 @@ typedef struct {
     int a;
     int b;
 } S;
-void fn_80291124(int param_1, int param_2)
+typedef struct {
+    char *builder;
+} LockProxy;
+void fn_80291124(void *param_1, char *param_2)
 {
-    int *p = (int *)&param_1;
+    char *base = param_1;
+    char *other = param_2;
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (param_2 == 0) {
+    if (other == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA3CC, 0x233, lbl_804AA3A8);
     }
-    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((char *)param_1 + 0xc, param_2 + 0xf0);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(base + 0xc, (int)(other + 0xf0));
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (param_2 == 0) {
+    if (other == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA3FC, 0x233, lbl_804AA3D8);
     }
-    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((void *)param_1, param_2 + 0xe8);
-    fn_8027AF98(param_2, param_1);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(base, (int)(other + 0xe8));
+    fn_8027AF98((int)other, (int)base);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 typedef struct {
