@@ -5,7 +5,10 @@ typedef struct unk_8029670C {
     char pad_0x0[0xdc];
     int unk_dc;
     unsigned char unk_e0;
-    char pad_0xe1[0x13];
+    char pad_0xe1[0x7];
+    unsigned int unk_e8;
+    char pad_0xec[0x4];
+    unsigned int unk_f0;
     unsigned int unk_f4;
     unsigned int unk_f8;
     char pad_0xfc[0x8];
