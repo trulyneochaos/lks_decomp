@@ -95,9 +95,6 @@ void fn_802784D4(char *self, char *node)
 // --- auto/text_802784D4.c
 #pragma push
 #pragma use_lmw_stmw on
-typedef struct AutoInterruptLock {
-    volatile int mIntrStatus;
-} AutoInterruptLock;
 
 #pragma pop
 
