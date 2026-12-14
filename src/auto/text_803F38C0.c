@@ -2003,9 +2003,10 @@ int BTM_SetAfhChannels(unsigned char chan, unsigned char chmask)
         ((void (*)(int, const char*, ...))LogMsg_4)(0xd0002, lbl_804CA0F8, b[0x27bd], chan, b[0x27be], chmask);
     }
     g = btm_cb;
-    if ((g[0x645] & 0x10) == 0 && (g[0x644] & 0x20) == 0 && (g[0x645] & 0x20) == 0) {
+    if ((*(unsigned char*)(btm_cb + 0x645) & 0x10) == 0 && (*(unsigned char*)(btm_cb + 0x644) & 0x20) == 0 && (g[0x645] & 0x20) == 0) {
         return 4;
     }
+    g = btm_cb;
     if (g[0x27bd] != chan || g[0x27be] != chmask) {
         if ((unsigned char)btsnd_hcic_set_afh_channels(chan, chmask) != 0) {
             g = btm_cb;
