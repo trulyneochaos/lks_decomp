@@ -2962,8 +2962,7 @@ typedef struct {
 typedef struct {
     AH_RFCOMM_CB rfc;
     unsigned char pad2[0x2cc];
-    AH_RFC_MCB rfc_mcb[1];
-    unsigned char pad3[0x14];
+    AH_RFC_MCB rfc_mcb[4];
     unsigned char trace;
     unsigned char pad4[3];
 } AH_RFC_CB;
@@ -2998,7 +2997,7 @@ int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
     if (i < 4) {
         p_mcb = &p_cb->rfc_mcb[i];
         if (p_mcb->port_inx[0] == 0) {
-            memset(p_mcb, 0, sizeof(AH_RFC_MCB));
+            memset(p_mcb, 0, AH_MCB_SIZE);
             memcpy(p_mcb->bd_addr, (void *)bd_addr, 6);
             gki_init_q_(&p_mcb->cmd_q);
 
