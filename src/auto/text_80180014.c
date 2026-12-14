@@ -57,7 +57,7 @@ void fn_80180014(Unk80180014 *arg) {
     fn_80182948();
     fn_801804E8(arg, 0);
     fn_8018096C(arg, 0);
-    p = fn_80169180();
+    p = (void *)fn_80169180();
     fn_801698DC(arg->unk38);
     obj = (int)p + 0x56a8;
     if (obj != 0) {
