@@ -299,6 +299,8 @@ typedef struct S80544C58Entry {
 } S80544C58Entry;
 extern unsigned char btm_cb[];
 extern void OSCreateAlarm(void *);
+typedef void (*fn_80558380_t)(int);
+extern fn_80558380_t _bte_app_info_80558384;
 extern long long OSGetTime(void);
 extern unsigned int OS_BUS_CLOCK_SPEED;
 extern unsigned int OS_BUS_CLOCK;
