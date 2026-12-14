@@ -811,6 +811,9 @@ void __OSPSInit(void)
     ICFlashInvalidate();
     __sync();
     zero = 0;
+    for (; zero < 8; zero++) {
+        __mtspr(912 + zero, 0);
+    }
 }
 
 unsigned char __OSGetDIConfig(void)
@@ -1096,6 +1099,31 @@ void* OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align)
     arenaLo = (arenaLo + align - 1) & ~(align - 1);
     __OSArenaLo_80557088 = arenaLo;
     return ptr;
+}
+
+extern unsigned int OSGetTick( void );
+void __OSStopAudioSystem(void)
+{
+    volatile unsigned short *dsp = (volatile unsigned short *)0xCC005000;
+    unsigned int start;
+    unsigned short status;
+    dsp[5] = 0x804;
+    dsp[27] &= 0x7fff;
+    status = dsp[5];
+    while (status & 0x400)
+        status = dsp[5];
+    status = dsp[5];
+    while (status & 0x200)
+        status = dsp[5];
+    dsp[5] = 0x8ac;
+    dsp[0] = 0;
+    while (((unsigned int)dsp[2] << 16 | dsp[3]) & 0x80000000) {}
+    start = OSGetTick();
+    while ((int)(OSGetTick() - start) < 44) {}
+    dsp[5] |= 1;
+    status = dsp[5];
+    while (status & 1)
+        status = dsp[5];
 }
 
 void __sync(void);
@@ -1398,12 +1426,13 @@ int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
     unsigned int* q;
     char* p;
     unsigned int j;
-    int n;
+    long n;
+    long g;
     memset(buf, 0, 0x2000);
     if (argc == 0) {
         *(unsigned int*)(buf + 8) = 0;
     } else {
-        n = argc;
+        n = (long)argc;
         p = buf + 0x2000;
         while (--argc >= 0) {
             char* s = (char*)argv[argc];
@@ -1411,7 +1440,8 @@ int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
             strcpy(p, s);
             argv[argc] = p - buf;
         }
-        q = (unsigned int*)(buf + ((p - buf) & ~3));
+        g = (long)(p - buf) & ~3;
+        q = (unsigned int*)(buf + g);
         q -= n + 1;
         for (j = 0; j < n + 1; j++) {
             q[j] = argv[j];
@@ -1450,6 +1480,29 @@ void __OSGetExecParams(void* params)
 extern int DVDLowIntType;
 void callback(int arg0) {
     DVDLowIntType = arg0;
+}
+
+extern int ESP_LaunchTitle(unsigned int, unsigned int, int);
+extern int ESP_InitLib(void);
+void __OSLaunchMenu(void)
+{
+    unsigned int count = 1;
+    int result;
+    int views;
+
+    OSSetArenaLo(0x81280000);
+    OSSetArenaHi(0x812f0000);
+    if (ESP_InitLib() != 0)
+        return;
+    result = ESP_GetTicketViews(1, 2, 0, &count);
+    if (count != 1 || result != 0)
+        return;
+    views = (int)OSAllocFromMEM1ArenaLo((count * 0xd8 + 31) & ~31, 32);
+    if (ESP_GetTicketViews(1, 2, views, &count) != 0)
+        return;
+    if (ESP_LaunchTitle(1, 2, views) != 0)
+        return;
+    for (;;) {}
 }
 
 #pragma global_optimizer off
@@ -1688,20 +1741,20 @@ void __OSInterruptInit(void)
     unsigned int old, local, changed, mask;
     *(void**)&InterruptHandlerTable_80557DB0 = (void*)0x80003040;
     memset((void*)0x80003040, 0, 0x80);
+    mask = 0xF0;
     *(unsigned int*)0x800000C4 = 0;
     *(unsigned int*)0x800000C8 = 0;
-    *(unsigned int*)0xCC003004 = 0xF0;
+    *(unsigned int*)0xCC003004 = mask;
     *(unsigned int*)0xCD000034 = 0x40000000;
     enabled = OSDisableInterrupts();
     old = *(unsigned int*)0x800000C4;
     local = *(unsigned int*)0x800000C8;
-    changed = ~(old | local) & 0x1D10;
+    changed = ~(old | local) >> 28 << 4;
     old |= 0xFFFFFFF0;
     *(unsigned int*)0x800000C4 = old;
     mask = old | local;
-    while (changed)
-        changed = SetInterruptMask(changed, mask);
-    OSRestoreInterrupts(enabled);
+    if (SetInterruptMask(changed, mask) == 0)
+        OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
 
@@ -1734,8 +1787,7 @@ unsigned int __OSUnmaskInterrupts(unsigned int requested)
     local = *(unsigned int*)0x800000C8;
     combined = old | local;
     changed = mask & combined;
-    mask = old & ~mask;
-    *(unsigned int*)0x800000C4 = mask;
+    mask = *(unsigned int*)0x800000C4 = old & ~mask;
     mask |= local;
     while (changed)
         changed = SetInterruptMask(changed, mask);
