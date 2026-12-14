@@ -443,37 +443,48 @@ void *fn_8044A108(void *p, int flag)
     return p;
 }
 
-int *fn_8044A2A4(int *p)
+void *fn_8044A2A4(void *p)
 {
-    int *blk;
+    char *blk;
     int *info;
     int i;
+    unsigned long magic;
     info = 0;
-    blk = (int *)((char *)p + *(unsigned short *)(p + 3));
+    blk = (char *)p + *(unsigned short *)((char *)p + 0xc);
     for (i = 0; i < *(unsigned short *)((char *)p + 0xe); i++) {
-        int magic = blk[0];
-        if (magic == 0x46494e46) {
-            info = blk + 2;
-            blk[4] = (int)((char *)p + blk[4]);
-            if (info[3] != 0) info[3] = (int)((char *)p + info[3]);
-            if (info[4] != 0) info[4] = (int)((char *)p + info[4]);
-        } else if (magic > 0x46494e46) {
-            if (magic == 0x54474c50) {
-                blk[7] = (int)((char *)p + blk[7]);
-            } else if (magic < 0x54474c50 && magic == 0x474c4752) {
-            } else {
-                return 0;
+        magic = *(unsigned long *)blk;
+        switch (magic) {
+        case 0x46494E46:
+            info = (int *)(blk + 8);
+            info[2] = (int)((char *)p + info[2]);
+            if (info[3] != 0) {
+                info[3] = (int)((char *)p + info[3]);
             }
-        } else if (magic == 0x43574448) {
-            if (blk[3] != 0) blk[3] = (int)((char *)p + blk[3]);
-        } else if (magic < 0x43574448 && magic == 0x434d4150) {
-            if (blk[4] != 0) blk[4] = (int)((char *)p + blk[4]);
-        } else {
+            if (info[4] != 0) {
+                info[4] = (int)((char *)p + info[4]);
+            }
+            break;
+        case 0x54474C50:
+            *(int *)(blk + 0x1c) = (int)((char *)p + *(int *)(blk + 0x1c));
+            break;
+        case 0x474C4752:
+            break;
+        case 0x43574448:
+            if (*(int *)(blk + 0xc) != 0) {
+                *(int *)(blk + 0xc) = (int)((char *)p + *(int *)(blk + 0xc));
+            }
+            break;
+        case 0x434D4150:
+            if (*(int *)(blk + 0x10) != 0) {
+                *(int *)(blk + 0x10) = (int)((char *)p + *(int *)(blk + 0x10));
+            }
+            break;
+        default:
             return 0;
         }
-        blk = (int *)((char *)blk + blk[1]);
+        blk += *(int *)(blk + 4);
     }
-    p[0] = 0x52464e55;
+    *(unsigned long *)p = 0x52464E55;
     return info;
 }
 
