@@ -417,7 +417,7 @@ struct OSAlarm {
 };
 
 extern long long __OSTimeToSystemTime(long long time);
-extern int __DVDTestAlarm(OSAlarm* alarm);
+extern int __DVDTestAlarm();
 extern void OSCancelAlarm(OSAlarm* alarm);
 
 typedef struct Cell {
