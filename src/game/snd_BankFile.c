@@ -8,6 +8,17 @@
 
 // --- auto/text_80278C90.c
 #pragma push
+extern char lbl_80479CA0[];
+extern char lbl_804A8E00[];
+extern char lbl_804A8E28[];
+extern char lbl_804A8E50[];
+extern char lbl_804A8E78[];
+extern char lbl_80556360[];
+extern char lbl_80556368[];
+extern char lbl_80556370[];
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void *fn_80298B38(int, int, void *);
+int fn_8027900C(int, int, int);
 
 #pragma pop
 
