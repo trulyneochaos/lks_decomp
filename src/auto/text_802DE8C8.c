@@ -26,7 +26,7 @@ void fn_802DE8C8(char *self)
         fn_80164BD8(r, 0, lbl_80486570 + 0x53);
         fn_80164BD8(r, 1, lbl_80486570 + 0x5b);
     }
-    if (fn_802B85B0((int)lbl_80556898, 0, lbl_8055DF2C, (int)lbl_80556894) != 0) {
+    if (fn_802B85B0(lbl_80556898, 0, lbl_8055DF2C, lbl_80556894) != 0) {
         *(unsigned char *)(self + 0xe) = 3;
     }
     if (*(unsigned char *)(self + 0xe) == 3) {
