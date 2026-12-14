@@ -6,7 +6,7 @@ extern int fn_8014D0B8(void *);
 extern int fn_8014D074(void *);
 extern int fn_80208B08(void *, int, int, int *, unsigned int);
 extern int fn_80208CB4(void *, int, int, int *, unsigned int);
-extern unsigned int fn_8012EDDC(void);
+extern int fn_8012EDDC();
 extern int fn_80208938(void *, int);
 extern int fn_80208DFC();
 extern int fn_8004EB20(int);
