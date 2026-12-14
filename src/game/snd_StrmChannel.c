@@ -24,10 +24,8 @@ typedef struct {
 
 void fn_802927BC(Ctx *ctx, u32 a, u32 b, u32 c)
 {
-    volatile u32 irq;
-    u32 pad[1];
     if (c == 0) return;
-    irq = OSDisableInterrupts();
+    OSDisableInterrupts();
     ctx->unk0 = a;
     ctx->unk4 = b;
     ctx->unk8 = b / c;
@@ -37,7 +35,7 @@ void fn_802927BC(Ctx *ctx, u32 a, u32 b, u32 c)
     if (ctx->unkC > 0x20) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047E048, 0x2a, (int)&lbl_8047E048[0x14]);
     }
-    OSRestoreInterrupts(irq);
+    OSRestoreInterrupts(0);
 }
 #pragma pop
 
@@ -51,10 +49,23 @@ void *dtor_8029285C(void *self, int deleting)
     }
     return self;
 }
+
+void fn_8029289C(Ctx *ctx)
+{
+    int level;
+    level = OSDisableInterrupts();
+    ctx->unk0 = 0;
+    ctx->unk4 = 0;
+    ctx->unk8 = 0;
+    ctx->unkC = 0;
+    OSRestoreInterrupts(level);
+}
+
 #pragma pop
 
 // --- auto/text_8029289C.c
 #pragma push
+void fn_8029289C(Ctx *ctx);
 
 #pragma pop
 
