@@ -4,16 +4,6 @@
 #pragma use_lmw_stmw on
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-
-static inline void LockInterrupts(int *state)
-{
-    *state = OSDisableInterrupts();
-}
-
-static inline void UnlockInterrupts(int *state)
-{
-    OSRestoreInterrupts(*state);
-}
 extern void fn_80295DC8(char *, int, int);
 extern void fn_8029625C(char *, int);
 extern int fn_80299D74(void *);
@@ -22,11 +12,12 @@ extern void SetAdpcmLoop__Q44nw4r3snd6detail5VoiceFiPCQ44nw4r3snd6detail14AdpcmL
 #pragma use_lmw_stmw on
 void fn_80296104(char *p, int index)
 {
-    if ((unsigned char)p[0xe0]) {
-        int next = index + 1;
+    if (*(unsigned char *)(p + 0xe0)) {
+        
         volatile int state;
-        int i, j;
+        int j, i, next;
         char *track;
+        next = index + 1;
         if (next >= *(int *)(p + 0x150))
             next -= *(int *)(p + 0x150);
         state = OSDisableInterrupts();
@@ -34,7 +25,7 @@ void fn_80296104(char *p, int index)
         if (*(int *)(p + 0xdc) == 3) {
             for (i = 0, track = p + 0xb74; i < *(int *)(p + 0x828); i++, track += 0x38) {
                 void *voice;
-                if (!(unsigned char)track[0])
+                if (!*(unsigned char *)track)
                     continue;
                 voice = *(void **)(track + 4);
                 if (!voice || fn_80299D74(voice) != 3)
