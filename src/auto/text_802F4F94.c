@@ -11,7 +11,7 @@ struct Unk802F4F94 {
 };
 extern "C" float fn_802F4F94(void *, int);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void fn_8045BED0(const char *, int, const char *, ...);
 extern char lbl_8048869B[];
 extern float lbl_8055E360;
 float fn_802F4F94(void *self, int arg)
