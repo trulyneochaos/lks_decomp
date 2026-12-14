@@ -41,7 +41,7 @@ void* fn_80350E5C(void* object)
 
 // --- auto/text_803518FC.c
 #pragma push
-typedef struct { float x, y, z; } Vec3;
+typedef struct { float x, y, z, w; } Vec3;
 
 extern float lbl_8055EA70;
 float FrSqrt__Q24nw4r4mathFf(float x);
