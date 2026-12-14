@@ -137,12 +137,12 @@ void __HBMSYNUpdateMix(char *self);
 
 void fn_8044F408(char *self)
 {
-    unsigned char *q = *(unsigned char **)(self + 0x10);
-    int v;
-    *(float *)(self + 0x24) = (float)*(unsigned short *)(*(char **)(self + 0x18) + 2) / 100.0f;
-    v = ((unsigned char)self[0xd] - q[0]) * 100;
-    *(int *)(self + 0x28) = v;
-    *(int *)(self + 0x28) = (v + *(short *)(q + 2)) << 16;
+    unsigned short h = *(unsigned short *)(*(char **)(self + 0x18) + 2);
+    unsigned char *q;
+    *(float *)(self + 0x24) = (float)h / 32000.0f;
+    q = *(unsigned char **)(self + 0x10);
+    *(int *)(self + 0x28) = (int)((unsigned char)self[0xd] - q[0]) * 100;
+    *(int *)(self + 0x28) = (*(int *)(self + 0x28) + *(short *)(q + 2)) << 16;
 }
 
 void fn_8044F470(char *self)
@@ -160,6 +160,13 @@ void fn_8044F470(char *self)
   *((short *) (o + 0xda)) = 0;
   *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) &= 0xfffdffff;
   *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) |= 0x10001;
+}
+
+void __HBMSYNUpdateSrc(char *self)
+{
+    unsigned int r = __cvt_fp2unsigned(lbl_80495ED8[0] * (lbl_80495ED8[0] * (*(float *)(self + 0x24) * fn_8044F2F8(self))));
+    *(int *)(*(char **)(self + 4) + 0xce) = r;
+    *(unsigned int *)(*(char **)(self + 4) + 0x1c) |= 0x20000;
 }
 
 void __HBMSYNClearVoiceReferences(char *self);
@@ -193,9 +200,9 @@ int ESP_GetConsumption(int ticketId, unsigned int entries, unsigned int param_3,
 
 unsigned int CXGetUncompressedSize(unsigned int *p);
 
-extern void fn_8044F568(char *);
-extern void fn_8044F77C(char *);
-extern void fn_8044F88C(char *);
+extern void fn_8044F568();
+extern void fn_8044F77C();
+extern void fn_8044F88C();
 #pragma global_optimizer off
 extern const float lbl_8055F86C;
 extern const float lbl_8055F870;
