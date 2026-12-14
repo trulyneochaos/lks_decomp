@@ -1998,16 +1998,15 @@ unsigned long __AXGetCommandListCycles(void)
     return __AXCommandListCycles;
 }
 
-char* __AXGetCommandListAddress(void)
+void *__AXGetCommandListAddress(void)
 {
-    char* base = __AXCommandList;
-    int pos = __AXCommandListPosition;
-    char* cur = base + (pos << 7);
-
-    pos = (pos + 1) & 1;
-    __AXCommandListPosition = pos;
-    __AXClWrite = base + (pos << 7);
-    return cur;
+  int pos = __AXCommandListPosition;
+  char *cur = &__AXCommandList[pos << 7];
+  char *next;
+  pos = (__AXCommandListPosition = (pos + 1) & 1);
+  next = &__AXCommandList[pos << 7];
+  __AXClWrite = next;
+  return cur;
 }
 
 void __AXClInit(void)
@@ -2152,20 +2151,24 @@ void* DSPAddTask(void*);
 #define lbl_804FB280_a ((Ctx *)__AXDSPTask)
 void __AXOutInitDSP(void)
 {
-    __AXAiDmaFrame = 0;
-    __AXDSPInitFlag = (int)lbl_804C42E0;
-    __AXExceedCallback = (void (*)(void))lbl_8055718C;
-    __AXOutThreadQueue[0] = 0;
-    __AXDebugSteppingMode = __AXDSPInitCallback;
-    __AXDramImage[0] = 0x40;
-    lbl_8055718C = 0xcd2;
-    lbl_80557188 = lbl_8055718A;
-    lbl_8055718A = lbl_8055718C;
-    lbl_804FA560_p = __AXDSPResumeCallback;
-    lbl_804FB320_p = __AXDSPDoneCallback;
-    lbl_804C7010_p = __AXDSPRequestCallback;
+    Ctx *ctx = (Ctx *)__AXDSPTask;
+
+    ctx->f4 = 0;
+    __AXDSPInitFlag = 0;
+    ctx->fc = (int)lbl_804C42E0;
+    ctx->f10 = lbl_8055718C;
+    ctx->f14 = 0;
+    ctx->f18 = (char *)__AXDramImage;
+    ctx->f1c = 0x40;
+    ctx->f20 = 0xcd2;
+    ctx->f24 = lbl_80557188;
+    ctx->f26 = lbl_8055718A;
+    ctx->f28 = __AXDSPInitCallback;
+    ctx->f2c = __AXDSPResumeCallback;
+    ctx->f30 = __AXDSPDoneCallback;
+    ctx->f34 = __AXDSPRequestCallback;
     __AXDSPDoneFlag = 0;
-    OSInitThreadQueue((unsigned int*)__AXOutThreadQueue);
+    OSInitThreadQueue((unsigned int *)__AXOutThreadQueue);
     if (DSPCheckInit() == 0) {
         DSPInit();
     }
