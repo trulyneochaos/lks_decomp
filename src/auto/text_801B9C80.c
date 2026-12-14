@@ -5,6 +5,8 @@ typedef struct { char pad[0x1b4]; int a[9]; } SndTable;
 
 extern int fn_80052AA4(const int *);
 extern char lbl_80557910[];
+#define lbl_80557910 (lbl_80557910)
+SndTable sndTable;
 int fn_801B9C80(void *a, char *b)
 {
     int *g = (int *)lbl_80557910;
