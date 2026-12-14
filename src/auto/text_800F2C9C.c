@@ -4,8 +4,8 @@
 typedef int BOOL;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80090AD4(char *a, char *b);
-extern char lbl_8049BDB0[];
-extern char lbl_8049BD90[];
+extern const char lbl_8049BDB0[];
+extern const char lbl_8049BD90[];
 extern char lbl_80555744[], lbl_80555740[];
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
