@@ -1770,6 +1770,12 @@ void __AXPushFreeStack(int* node)
     node[3] = 0;
 }
 
+void __AXPushCallbackStack(int* node)
+{
+    node[2] = __AXCallbackStack;
+    __AXCallbackStack = (int)node;
+}
+
 void __AXRemoveFromStack(int* p)
 {
     int idx = p[3];
@@ -1970,12 +1976,13 @@ unsigned long __AXGetCommandListCycles(void)
 
 void* __AXGetCommandListAddress(void)
 {
-    int i = __AXCommandListPosition;
-    int n = (i + 1) & 1;
-    char* cur = &__AXCommandList[i << 7];
-    char* next = &__AXCommandList[n << 7];
+    int pos = __AXCommandListPosition;
+    char* cur = &__AXCommandList[pos << 7];
+    char* next;
 
-    __AXCommandListPosition = n;
+    pos = (pos + 1) & 1;
+    next = &__AXCommandList[pos << 7];
+    __AXCommandListPosition = pos;
     __AXClWrite = next;
     return cur;
 }
