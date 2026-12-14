@@ -1247,6 +1247,17 @@ extern unsigned char lbl_804F1E20[];
 extern unsigned char lbl_804F1E40[];
 extern unsigned char lbl_804F1DE0[];
 extern unsigned char lbl_804BFCE0[];
+typedef struct {
+    unsigned char field_0x0;
+    unsigned char field_0x1;
+    unsigned char field_0x2;
+    unsigned char field_0x3;
+    unsigned char field_0x4;
+    unsigned char field_0x5;
+    unsigned short field_0x6;
+    unsigned char field_0x8;
+    unsigned char field_0x9;
+} OSIOSRev_803A371C;
 extern char lbl_804BFDFC[];
 int fn_803A4C34(int, void*);
 int fn_803A4E7C(int value, void* out);
