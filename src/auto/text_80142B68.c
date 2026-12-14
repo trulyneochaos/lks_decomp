@@ -16,3 +16,5 @@ typedef struct {
     int a;
 } T80142B68;
 
+extern int fn_80133804(S80142B68 *, T80142B68 *);
+
