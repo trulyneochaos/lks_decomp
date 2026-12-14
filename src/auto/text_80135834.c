@@ -1,20 +1,54 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct Vtbl {
+#pragma cplusplus on
+struct Vtbl {
     int unk0;
     int unk4;
-    void (*dtor)(void *);
-} Vtbl;
-
-typedef struct Obj {
+    virtual void dtor();
+};
+struct Obj {
     Vtbl *vt;
     unsigned short pad[6];
     unsigned short a;
     unsigned short b;
-} Obj;
-
+};
+extern "C" {
+#pragma cplusplus off
 extern void *fn_800733DC(unsigned long size, void *arg);
-extern Vtbl lbl_8049F968;
-extern Vtbl lbl_8049F9B4;
-extern Obj *lbl_805577B8;
+extern void *lbl_8049F968;
+extern void *lbl_8049F9B4;
+void *lbl_805577B8;
+#pragma cplusplus on
+}
+#pragma cplusplus off
+
+#pragma cplusplus on
+void *fn_80135834(Obj *arg)
+{
+    Obj *obj;
+    unsigned short *p;
+    unsigned short *end;
+
+    if (arg) {
+        obj = (Obj *)fn_800733DC(0x30, arg);
+        if (obj) {
+            obj->vt = (Vtbl *)lbl_8049F968;
+            p = obj->pad;
+            end = obj->pad + 8;
+            do {
+                *p = 0;
+                p++;
+            } while (p < end);
+            obj->a = 0;
+            obj->b = 0;
+            obj->vt = (Vtbl *)lbl_8049F9B4;
+        }
+        lbl_805577B8 = obj;
+        if (obj)
+            obj->vt->dtor();
+    }
+    return lbl_805577B8;
+}
+#pragma cplusplus off
+
