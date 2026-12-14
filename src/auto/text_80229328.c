@@ -40,6 +40,6 @@ extern "C" void fn_80229328(int *self, int a, int b, void *heap)
         *(int *)(self[0] + offset) = 0;
     }
     for (i = 0, offset = 0; i < self[3]; i++, offset += 0x68) {
-        ((EntryVt *)((char *)self[2] + offset))->~EntryVt();
+        ((EntryVt *)((char *)self[2] + offset))->fn3();
     }
 }
