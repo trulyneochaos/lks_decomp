@@ -16,12 +16,15 @@ extern const char *const lbl_80555040;
 extern const float lbl_8055BD10;
 extern char *lbl_80472DE8[4];
 
+#pragma cplusplus on
+#pragma optimize_for_size on
+
+typedef struct { float x, y, z; } V3C_801CCC2C;
+
 int fn_801CCC2C(char *self, int type)
 {
     V4A_801CCC2C v;
-    V4A_801CCC2C f;
-    char *name;
-    void *saved;
+    char *src;
     char buf[0x18];
 
     fn_801813B0(self + 0x18, &v);
@@ -30,18 +33,17 @@ int fn_801CCC2C(char *self, int type)
         if (*(int *)(self + 0x30) == 1) {
             v.x = *(float *)(self + 0x34);
         } else {
-            name = lbl_80472DE8[*(int *)(self + 0x30)];
-            saved = name;
-            sprintf(buf, "Illegal substitution from '%s' to '%s'", (const char *)saved);
+            src = lbl_80472DE8[*(int *)(self + 0x30)];
+            sprintf(buf, "Illegal substitution from '%s' to '%s'", src);
             if (lbl_805575D8 != 0) {
                 ((void (*)(void *, void *))lbl_805575D8)(lbl_805575DC, buf);
             }
-            OSReport("Illegal substitution from '%s' to '%s'", (const char *)saved);
+            OSReport("Illegal substitution from '%s' to '%s'", src);
             OSReport(lbl_80555040);
         }
-        v.x *= lbl_8055BD10;
-        v.y *= lbl_8055BD10;
-        v.z *= lbl_8055BD10;
+        v.x = v.x * lbl_8055BD10;
+        v.y = v.y * lbl_8055BD10;
+        v.z = v.z * lbl_8055BD10;
     }
     fn_80181410(self, &v);
     return 1;
