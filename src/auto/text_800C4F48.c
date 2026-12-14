@@ -40,7 +40,7 @@ extern "C" int fn_800C4F48(unsigned char *self)
         fn_802D89BC();
         fn_802D89C8();
         OSReport(lbl_8046361D + 0x659);
-        ((void (*)(void *, char *, int))(*(char **)obj)[0x3c])(obj, lbl_8046361D + 0x667, 0);
+        obj->f3C(lbl_8046361D + 0x667, 0);
         if (fn_8007F794(fn_80050844(obj, 0)) != 0) {
             *(float *)(self + 0x28) = lbl_80559670 * fn_8008538C();
         } else {
