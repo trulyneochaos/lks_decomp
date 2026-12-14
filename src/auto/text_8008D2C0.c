@@ -3,15 +3,15 @@
 
 typedef struct {
     float x, y, z, w;
-} Vector4 __attribute__((aligned(16)));
+} Vec4;
 
-void fn_80072554(Vector4 *, float);
-void fn_80072780(Vector4 *, Vector4 *);
+void fn_80072554(Vec4 *, float);
+void fn_80072780(Vec4 *, Vec4 *);
 
-float fn_8008D2C0(Vector4 *a, Vector4 *b, Vector4 *pos)
+float fn_8008D2C0(Vec4 *a, Vec4 *b, Vec4 *pos)
 {
-    Vector4 n;
-    Vector4 d;
+    Vec4 n;
+    Vec4 d;
 
     fn_80072554(pos, 1.0f);
     d.x = b->x - a->x;
