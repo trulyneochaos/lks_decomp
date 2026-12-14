@@ -16,9 +16,11 @@ float *fn_8004CCE0(float *p, float a, float b, float c);
 void fn_8004BDB4(float *dst, const float *src);
 void fn_80092BD4(int *out, const int *value);
 
+#pragma use_lmw_stmw on
 float *fn_80165CE0(float *self, float *dst, char *p)
 {
     float v[3];
+    float out[3];
     char *q;
     float x, y, z, t;
 
@@ -27,12 +29,12 @@ float *fn_80165CE0(float *self, float *dst, char *p)
         return self;
     }
     fn_8004AF20(v);
-    q = fn_80165EE8(0, p);
-    fn_80164260(dst, (const WordBlock *) q);
+    q = fn_80165EE8((char *) self, p);
+    fn_80164260(out, (const void *) q);
     x = v[0];
     y = v[1];
     z = v[2];
-    if (fn_80164300(q) != 0) {
+    if (fn_80164300(lbl_804D846C) & 0xff) {
         t = 433.0f + x;
     } else {
         t = 326.0f + x;
