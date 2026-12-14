@@ -3,23 +3,29 @@
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
 extern int fn_800AEE70(void);
 extern int fn_80231BAC(unsigned int flags);
+struct Unk802644B4;
+typedef struct Unk802644B4Vtbl {
+    unsigned int (*unk23C)(struct Unk802644B4 *self);
+} Unk802644B4Vtbl;
 struct Unk802644B4 {
-    virtual unsigned int getId();
+    Unk802644B4Vtbl *vtbl;
 };
-extern Unk802644B4 *fn_800B3E78(void *self, int idx);
+extern struct Unk802644B4 *fn_800B3E78(void *self, int idx);
 
-Unk802644B4 *fn_802644B4(Unk802644B4 *self)
+struct Unk802644B4 *fn_802644B4(struct Unk802644B4 *self)
 {
-    Unk802644B4 *found = 0;
+    struct Unk802644B4 *found = 0;
     unsigned int i;
+    unsigned int a, b;
 
     for (i = 0; i < 0x40; i++) {
-        Unk802644B4 *p = fn_800B3E78((void *)fn_800AEE70(), i);
+        struct Unk802644B4 *p = fn_800B3E78((void *)fn_800AEE70(), i);
         if (p != 0) {
-            if (p->getId() == self->getId() && fn_80231BAC(*(unsigned short *)((char *)p + 0x658))) {
+            a = (*(Unk802644B4Vtbl **)p)->unk23C(p);
+            b = (*(Unk802644B4Vtbl **)self)->unk23C(self);
+            if ((unsigned short)a == (unsigned short)b && fn_80231BAC(*(unsigned short *)((char *)p + 0x658))) {
                 found = p;
                 break;
             }
@@ -27,4 +33,3 @@ Unk802644B4 *fn_802644B4(Unk802644B4 *self)
     }
     return found;
 }
-#pragma cplusplus reset
