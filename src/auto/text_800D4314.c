@@ -11,10 +11,12 @@ extern void dtor_8004B6C8(void *, int);
 extern void fn_800D42A4(void *);
 extern void fn_800D4464(void *, short, int, int, short);
 typedef struct {
-    char pad[0x10];
+    char head[0x20];
+    int handle;
+    char mid[0x10];
     unsigned char flag;
-    char sub[0x24];
 } L800D4314;
+typedef char LTMP_34[0x38];
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -28,8 +30,8 @@ void fn_800D4314(short a, int b, int c, short d)
     if (fn_8008FEC8((int)self, 0x86) == 0) {
         fn_800D42A4(obj);
         fn_800D4464(obj, a, b, c, d);
-        if (self->sub[0x10] != 0) {
-            dest = (void *)fn_800733DC(0x38, self->sub);
+        if (*((unsigned char *)self + 0x34) != 0) {
+            dest = (void *)fn_800733DC(0x38, (char *)self + 0x10);
             if (dest != 0) {
                 fn_800D42A4(obj);
             } else {
@@ -43,6 +45,8 @@ void fn_800D4314(short a, int b, int c, short d)
         }
         dtor_8004B6C8(obj, 0);
     }
+    __any_hack_unused:
+    ;
 }
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
