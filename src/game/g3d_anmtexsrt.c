@@ -2,6 +2,12 @@
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 #pragma cplusplus on
+struct AnmTexSrtRoot {
+    virtual void* V1();
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
 struct AnmTexSrtTypeProvider {
     virtual void Reserved0();
     virtual void Reserved1();
@@ -66,7 +72,7 @@ void *fn_803060EC(void)
 void *fn_803060F8(void *p)
 {
     #pragma cplusplus on
-    return (char *)((AnmTexSrtTypeProvider *)p)->Reserved5() + 4;
+    return (char *)((AnmTexSrtProviderV5 *)p)->V5() + 4;
     #pragma cplusplus reset
 }
 
