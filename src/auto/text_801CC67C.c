@@ -17,10 +17,3 @@ void *fn_801CC67C(char *self, int id)
     } while (--n);
     return 0;
 }
-typedef struct Item801CC67C Item801CC67C;
-struct Item801CC67C
-{
-    char pad_0[0x16C];
-    void *unk_16C;
-    char pad_170[0x74];
-};
