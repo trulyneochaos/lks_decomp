@@ -27,10 +27,16 @@ void fn_8006103C(int a, int b)
 {
     if (a != 0)
         return;
-    if (b != 0) {
-        if (b < 0 && b >= -3)
-            *((unsigned char*)lbl_804D6F38 + 8) = 0;
+    if (b == 0)
+        goto zero;
+    if (b >= 0)
         return;
-    }
+    if (b >= -3)
+        goto minus;
+    return;
+zero:
     *((unsigned char*)lbl_804D6F38 + 8) = 2;
+    return;
+minus:
+    *((unsigned char*)lbl_804D6F38 + 8) = 0;
 }
