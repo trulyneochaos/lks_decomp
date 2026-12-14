@@ -22,26 +22,28 @@ extern "C" void fn_800DEB18(void);
 #pragma exception_handling on
 #pragma cplusplus on
 extern "C" void fn_800DEB18(void);
+void operator delete(void *p, void *desc);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma exception_handling on
-#pragma cplusplus on
 extern "C" int fn_800DEC38(char *self, void *src)
 {
+    char *base;
     void *dest;
 
     if (src == 0)
         return 0;
     if (*(unsigned char *)(self + 0x34) == 0)
         return 0;
-    dest = fn_800733DC(0x41c, self + 0x10);
+    base = self + 0x10;
+    dest = fn_800733DC(0x41c, base);
     if (dest != 0) {
         try {
             fn_800DEB18();
         } catch (...) {
+            fn_8007347C(dest, base);
+            fn_803C7660(0, 0, 0);
         }
-        fn_8007347C(dest, self + 0x10);
-        fn_803C7660(0, 0, 0);
     }
     if (dest == 0)
         return 0;
