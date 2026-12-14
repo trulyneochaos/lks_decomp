@@ -29,6 +29,12 @@ typedef struct {
     Entry801D7284* entries;
 } Mgr801D7284;
 
+typedef struct {
+    char unk_0x0[0x1c];
+    unsigned int count;
+    int entries;
+} Mgr801D7284i;
+
 extern void OSReport(const char* format, ...);
 extern int sprintf(char* str, const char* format, ...);
 extern const char lbl_8049D6D8[];
