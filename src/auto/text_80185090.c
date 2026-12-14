@@ -13,15 +13,11 @@ extern char lbl_8046DC1A[];
 
 #pragma cplusplus on
 struct Unk80185090_Arr {
-    char pad[0x3c];
+    char pad[0x30];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
     Unk80185090_Arr() {}
-};
-
-struct Unk80185090_Dtor {
-    static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
-    ~Unk80185090_Dtor() {}
+    ~Unk80185090_Arr();
 };
 
 struct Unk80185090 {
