@@ -36,7 +36,7 @@ int fn_80265FA0(S80265FA0 *arg)
     } else {
         idx = p[2];
     }
-    *(T4 *)names = *(T4 *)lbl_80466690;
+    *(T4 *)names = *(T4 *)lbl_804786E8;
     sprintf(buf, lbl_8049D6D8, names[idx]);
     if (lbl_805575D8 != 0) {
         lbl_805575D8(lbl_805575DC, buf);
