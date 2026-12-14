@@ -38,12 +38,3 @@ void fn_801183DC(void *self)
         }
     }
 }
-typedef struct {
-    void *obj;
-    void *unk4;
-} Entry;
-
-typedef struct {
-    unsigned char unk0[0x14];
-    unsigned char state;
-} Item;
