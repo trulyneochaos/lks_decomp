@@ -3,6 +3,7 @@
 #pragma cplusplus on
 #include <string.h>
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 extern "C" int fn_800733DC(int, char*);
 extern "C" void fn_8007347C(void*, char*);
 extern "C" void fn_803C7660(void*, void*, void*);
@@ -24,16 +25,13 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 extern "C" void* fn_8018CC00(char* self, char* a, char* b, char* c)
 {
     int* obj = (int*)fn_80182810();
-    int ok;
     char* tmp;
     char* work;
 
-    ok = fn_800733DC(0x338, b);
-    if (ok) {
+    if (fn_800733DC(0x338, b)) {
         fn_80182098(obj);
     } else {
         fn_8007347C(obj, b);
