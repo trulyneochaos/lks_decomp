@@ -24,22 +24,23 @@ int fn_801F671C(unsigned char *self)
     void *obj;
     void *tmp;
     unsigned int mode;
-    const char *from;
-    const char *to;
+    const char *tbl[4];
     int ok;
 
     mode = *(unsigned int *)self;
     if (mode == 0) {
         item = *(void **)(self + 4);
     } else {
-        from = lbl_80473900.n[mode];
-        to = lbl_80473900.n[*(unsigned int *)(self + 4)];
-        sprintf(buf, lbl_8049D6D8, from, to);
+        tbl[0] = lbl_80473900.n[0];
+        tbl[1] = lbl_80473900.n[1];
+        tbl[2] = lbl_80473900.n[2];
+        tbl[3] = lbl_80473900.n[3];
+        sprintf(buf, lbl_8049D6D8, tbl[0], tbl[mode]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         }
-        OSReport(lbl_8049D6D8, from, to);
-        OSReport(lbl_80555040, from, to);
+        OSReport(lbl_8049D6D8, buf);
+        OSReport(lbl_80555040);
         item = 0;
     }
     ok = (int)fn_800B3E98(fn_800AEE70(), item);
