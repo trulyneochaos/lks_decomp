@@ -42,7 +42,7 @@ void fn_8038BC48(u32 fmt, u8 *src, u8 *extra)
     }
 
     if (!k1)
-        Panic__Q24nw4r2dbFPCciPCce((const char *)lbl_804B1E04, 0x58, (const char *)lbl_804B1DD0, fmt);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B1E04, 0x58, lbl_804B1DD0, fmt);
 
     *(u8 *)(fmt + 0) = src[0];
     *(u8 *)(fmt + 1) = src[1];
