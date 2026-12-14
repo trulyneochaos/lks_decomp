@@ -7,7 +7,7 @@ extern int lbl_80557A6C;
 void *fn_8007CAA0(void *);
 float fn_80052B98(void *);
 int fn_800733DC(int, int);
-int fn_80073314(void *, int);
+void *fn_80073314(void *, int);
 void fn_8023CC10(void *);
 void fn_8023CF28(void *, void *);
 void OSReport(const char *, ...);
