@@ -53,10 +53,10 @@ extern "C" inline unsigned int* GetSourceColor(void* p, unsigned int* temp, int 
 #pragma use_lmw_stmw on
 void fn_802FEEE0(unsigned int* out, void* p, int index)
 {
-    typedef unsigned int* (*GetColor)(void*, unsigned int*, int);
+    typedef unsigned char BOOL;
     unsigned int temp[2], *result, flags, color;
     unsigned int addr = (unsigned int)p;
-    if (!((unsigned char)(((unsigned char)(((unsigned char)(((unsigned char)(((unsigned char)(((unsigned char)((addr & 0xff000000) == 0x80000000 ||
+    if (!((BOOL)(((BOOL)(((BOOL)(((BOOL)(((BOOL)(((BOOL)((addr & 0xff000000) == 0x80000000 ||
         (addr & 0xff800000) == 0x81000000)) ||
         (addr & 0xf8000000) == 0x90000000)) ||
         (addr & 0xff000000) == 0xC0000000)) ||
@@ -65,11 +65,7 @@ void fn_802FEEE0(unsigned int* out, void* p, int index)
         (addr & 0xffffc000) == 0xE0000000))) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x567, lbl_804896EB + 15, p);
     }
-    {
-        register GetColor* table = *(GetColor**)p;
-        register GetColor get = table[32];
-        result = get(p, temp, index);
-    }
+    result = GetSourceColor(p, temp, index);
     flags = result[0];
     color = result[1];
     if (!(flags & 1)) color |= 0xffffff00;
