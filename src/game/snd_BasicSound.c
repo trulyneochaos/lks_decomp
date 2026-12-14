@@ -201,6 +201,17 @@ typedef struct Par8027ACB4 {
     void *p8;
     void *pc;
 } Par8027ACB4;
+
+typedef struct R8027ACB4 {
+    char pad[0x4];
+    float x4;
+    char pad8[0xc];
+} R8027ACB4;
+
+extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
+extern void fn_8029170C(void *, void *);
+extern void fn_80291124(void *, void *);
+extern void fn_8027EA68(void *, void *);
 #pragma pop
 
 // --- auto/text_8027AE20.c
