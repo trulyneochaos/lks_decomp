@@ -108,9 +108,9 @@ extern "C" void fn_80120CDC(char *self, int flag)
 
     *(unsigned char *)(self + 0x684) = 1;
     obj = fn_800EC4AC();
-    n = ((Base80120CDC *)self)->vd0(0);
+    n = ((Base80120CDC_inner *)obj)->i60(0);
     if (n > 0) {
-        ((Base80120CDC *)obj)->vd0(-n);
+        ((Base80120CDC_inner *)obj)->i60(-n);
     }
     fn_80051024(obj, 0);
     p = *(void **)(self + 0x14);
