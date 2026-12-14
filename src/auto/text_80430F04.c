@@ -3380,8 +3380,8 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
 {
     extern char lbl_805541D0[];
     void *obj;
-    unsigned int i;
     void *target = lbl_805541D0;
+    unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
         void *type;
@@ -4216,8 +4216,9 @@ unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame)
     hi = count - 1;
     lo = 0;
     while (lo != hi - 1 && lo != hi) {
+        int less;
         int mid = (lo + hi) / 2;
-        int less = frame < keys[mid].frame;
+        less = frame < keys[mid].frame;
         if (less)
             hi = mid;
         if (!less)
@@ -4284,18 +4285,18 @@ void fn_8043CFF0(unsigned char **self, void *manager, int arg)
         if (item[0x15] == 0) {
             obj = (*(void *(***)(void *, void *, int))manager)[15](manager, item, arg);
             if (obj) {
-                unsigned char *entry = i * 16 + self[6];
-                *(void **)(entry + 8) = self;
-                *(unsigned short *)(entry + 12) = i;
-                fn_80443A7C(obj, i * 16 + self[6]);
+                void **entry = (void **)self[6] + i * 4;
+                entry[2] = self;
+                *(unsigned short *)(entry + 3) = i;
+                fn_80443A7C(obj, self[6] + i * 16);
             }
         } else {
             obj = (*(void *(***)(void *, void *, int))manager)[16](manager, item, arg);
             if (obj) {
-                unsigned char *entry = i * 16 + self[6];
-                *(void **)(entry + 8) = self;
-                *(unsigned short *)(entry + 12) = i;
-                fn_80442CF4(obj, i * 16 + self[6]);
+                void **entry = (void **)self[6] + i * 4;
+                entry[2] = self;
+                *(unsigned short *)(entry + 3) = i;
+                fn_80442CF4(obj, self[6] + i * 16);
             }
         }
     }
