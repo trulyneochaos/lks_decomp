@@ -14,4 +14,16 @@ void fn_80064668(int *dst, float *src)
     dst[1] = (int)fy;
     dst[2] = (int)fz;
 }
+typedef struct
+{
+    float x;
+    float y;
+    float z;
+} Vec3f;
 
+typedef struct
+{
+    int x;
+    int y;
+    int z;
+} Vec3i;
