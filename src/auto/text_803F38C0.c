@@ -1579,6 +1579,8 @@ void LogMsg_2(const char* fmt);
 void LogMsg_3(const char* fmt);
 
 void LogMsg_4(const char* fmt);
+extern const char lbl_804CA0F8[];
+int btsnd_hcic_set_afh_channels(unsigned char a, unsigned char b);
 
 void LogMsg_5(const char* fmt);
 
