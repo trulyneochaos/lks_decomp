@@ -16,6 +16,7 @@ typedef struct EDD74 {
     EDD74Ent unk_30dc[0x40];
 } EDD74;
 
+
 void *fn_800AEE70(void);
 int fn_800F0FFC(void *);
 int fn_800ED160(float *, float *, float);
