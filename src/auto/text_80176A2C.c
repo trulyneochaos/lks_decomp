@@ -10,5 +10,4 @@ int fn_80176A2C(void *self)
     float b = fn_8016F998((char *)self + 8);
     float r = fn_803D4D3C(b, a);
     fn_8016FB88(self, r);
-    return 1;
 }
