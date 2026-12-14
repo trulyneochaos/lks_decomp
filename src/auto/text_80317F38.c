@@ -21,7 +21,6 @@ static inline void *AssertTex(void *p, int ofs)
     }
     return (char *)p + ofs;
 }
-
 static inline void *AssertTlut(void *p, int ofs)
 {
     if (((unsigned int)((char *)p + ofs) & 3) != 0) {
