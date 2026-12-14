@@ -10,10 +10,10 @@ extern void fn_80072390(float *);
 extern float *MTX34Trans(float *, const float *, const void *);
 
 typedef struct {
-    char pad0[0xc];
-    float x, y, z;
+    char pad0[0x10];
     void *unk_0x10;
     float mtx[12];
+    float x, y, z;
 } Obj80128ADC;
 
 typedef struct {
