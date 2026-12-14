@@ -20,6 +20,7 @@ typedef struct UnkEntry {
     f32 unk164;
     u8 pad2[0x1b0 - 0x168];
     u32 unk1b0;
+    u32 unk1b4;
 } UnkEntry;
 
 void fn_80239D00(u8* self, u32 a, u32 b, u32 c, u32 d, const f32* e) {
