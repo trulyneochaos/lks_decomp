@@ -22,59 +22,62 @@ extern char lbl_80462F18[];
 extern char lbl_8046361D[];
 typedef void (*VFn)(void);
 int fn_800CEA68(char *);
-int fn_800CEA68(char *arg0);
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
 int fn_800CEA68(char *arg0)
 {
+    register unsigned int state;
+    register int prev;
     int result = 2;
-    int state = *(int *)(arg0 + 0x20);
-    VFn vfn;
-    int prev = *(int *)(arg0 + 0x24);
-    char *names[3];
+    char *ptr;
+    int names[3];
+    int i;
 
+    state = *(unsigned int *)(arg0 + 0x20);
+    prev = *(int *)(arg0 + 0x24);
     switch (state) {
     case 0:
-        vfn = (VFn)fn_800CEBD8;
+        fn_800CEBD8();
         break;
     case 1:
-        vfn = (VFn)fn_800CEC64;
+        fn_800CEC64();
         break;
     case 2:
-        vfn = (VFn)fn_800CEE08;
+        fn_800CEE08();
         break;
     case 3:
-        vfn = (VFn)fn_800CEEDC;
+        fn_800CEEDC();
         break;
     case 4:
-        vfn = (VFn)fn_800CEFC4;
+        fn_800CEFC4();
         break;
     case 5:
-        vfn = (VFn)fn_800CFA14;
+        fn_800CFA14();
         break;
     case 6:
-        vfn = (VFn)fn_800CFD9C;
+        fn_800CFD9C();
         break;
     }
-    vfn();
 
     if (*(int *)(arg0 + 0x30) != 0) {
-        fn_8007E62C(*(void **)(arg0 + 0x30));
-        fn_8031E4E8(*(void **)(arg0 + 0x30));
-        fn_8007EFE8(*(void **)(arg0 + 0x30));
-        fn_8007F12C(*(void **)(arg0 + 0x30));
+        ptr = *(char **)(arg0 + 0x30);
+        fn_8007E62C(ptr);
+        fn_8031E4E8(ptr);
+        fn_8007EFE8(ptr);
+        fn_8007F12C(ptr);
     }
 
-    if (*(int *)(arg0 + 0x20) != state) {
+    if (*(unsigned int *)(arg0 + 0x20) != state) {
         *(int *)(arg0 + 0x24) = 0;
     }
-    if (*(int *)(arg0 + 0x20) != state || *(int *)(arg0 + 0x24) != prev) {
-        int i;
+    if (*(unsigned int *)(arg0 + 0x20) != state || *(int *)(arg0 + 0x24) != prev) {
         for (i = 0; i < 3; i++) {
-            names[i] = *(char **)(lbl_80462F18 + i * 8);
+            names[i] = *(int *)(lbl_80462F18 + i * 8);
         }
         OSReport(lbl_8046361D + 0xb46, names[state]);
-        OSReport(lbl_8046361D + 0xb66, names[*(int *)(arg0 + 0x20)], prev, *(int *)(arg0 + 0x24));
+        OSReport(lbl_8046361D + 0xb66, names[*(unsigned int *)(arg0 + 0x20)], prev, *(int *)(arg0 + 0x24));
     }
-    if (*(int *)(arg0 + 0x20) == 7) {
+    if (*(unsigned int *)(arg0 + 0x20) == 7) {
         fn_800D01F0(arg0);
         if (fn_800D3560() != 0) {
             fn_800D34DC();
@@ -83,4 +86,5 @@ int fn_800CEA68(char *arg0)
     }
     return result;
 }
-#pragma cplusplus reset
+#pragma use_lmw_stmw off
+#pragma cplusplus on
