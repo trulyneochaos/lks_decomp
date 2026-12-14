@@ -281,8 +281,8 @@ extern float lbl_80495D98[], lbl_80495D9C[];
 #pragma optimize_for_size on
 void fn_8043DD50(Vec *self, int count)
 {
-    int i;
-    float v0,v1,v2,v3,v4,v5,v6,v7;
+    int i, off;
+    float v7, v6, v5, v4, v3, v2, v1, v0;
     if (!self->data )
         return;
     if ((unsigned int)count > *(unsigned char *)self)
@@ -306,18 +306,18 @@ void fn_8043DD50(Vec *self, int count)
     v5 = lbl_805541E0[5];
     v6 = lbl_805541E0[6];
     v7 = lbl_805541E0[7];
-    for (i = self->count; i < count; i++) {
+    for (i = self->count, off = i * 32; i < count; i++, off += 32) {
         float *p;
-        p = (float *)(self->data + i * 32);
+        p = (float *)(self->data + off);
         p[0] = v0;
         p[1] = v1;
-        p = (float *)(self->data + i * 32);
+        p = (float *)(self->data + off);
         p[2] = v2;
         p[3] = v3;
-        p = (float *)(self->data + i * 32);
+        p = (float *)(self->data + off);
         p[4] = v4;
         p[5] = v5;
-        p = (float *)(self->data + i * 32);
+        p = (float *)(self->data + off);
         p[6] = v6;
         p[7] = v7;
     }
@@ -412,7 +412,10 @@ void fn_8043E5DC(void *a, void *b, void *c, void *d, u8 *colors, u8 alpha)
             dst[3] = result[3];
         }
     }
-    fn_8043E07C(a, b, c, d, (u32 *)((u32)out & ((int)(-(u32)colors | (u32)colors) >> 31)));
+    {
+    u32 mask = (int)(-(u32)colors | (u32)colors) >> 31;
+    fn_8043E07C(a, b, c, d, (u32 *)((u32)out & mask));
+    }
 }
 #pragma pop
 float lbl_80495DA8;
@@ -802,6 +805,8 @@ void fn_80443138(float *dst, char *self, char *other)
     float x;
     float y;
     float z;
+    float s2;
+    float s3;
     float zero;
 
     zero = lbl_80495DE8;
@@ -813,13 +818,15 @@ void fn_80443138(float *dst, char *self, char *other)
     z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
     x = *(float *)&r;
     y = *((float *)&r + 1);
+    s2 = x + *(float *)(self + 0x4c);
+    s3 = y + *(float *)(self + 0x50);
     dst[0] = x;
     dst[1] = y;
-    dst[2] = x + *(float *)(self + 0x4c);
-    dst[3] = y + *(float *)(self + 0x50);
-    if (z < zero) {
+    dst[2] = s2;
+    dst[3] = s3;
+    if (!(z >= zero)) {
         dst[1] = -y;
-        dst[3] = -dst[3];
+        dst[3] = -s3;
     }
 }
 
@@ -1008,8 +1015,8 @@ extern "C" long long fn_80443CE8(void *self)
 {
     float a;
     float b;
+    long long r;
     int m;
-    int q;
 
     a = lbl_80495DE8;
     b = lbl_80495DE8;
@@ -1025,8 +1032,7 @@ extern "C" long long fn_80443CE8(void *self)
         a = -*(float *)((char *)self + 0x4c);
         break;
     }
-    q = m;
-    switch (q) {
+    switch (m) {
     case 0:
         b = lbl_80495DE8;
         break;
@@ -1037,7 +1043,9 @@ extern "C" long long fn_80443CE8(void *self)
         b = -*(float *)((char *)self + 0x50);
         break;
     }
-    return *(long long *)&a;
+    r = *(long long *)&a;
+    *(long long *)&a = r;
+    return r;
 }
 
 #pragma cplusplus on
