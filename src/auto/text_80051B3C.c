@@ -28,13 +28,13 @@ void __dt__9CPackFileFv(void *, int);
 void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
 {
     char header[0x20];
+    char *next;
+    char *p;
     char name[0x20];
     int unused;
     char pack[0x14];
     int info[2];
     char *result;
-    char *next;
-    char *p;
     void *obj;
     int i;
 
