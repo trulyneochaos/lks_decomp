@@ -71,7 +71,6 @@ void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
 {
     unsigned char *p;
     unsigned int m;
-    int n;
     int s;
 
     if (*self == 0)
@@ -81,11 +80,32 @@ void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
     if (*self == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
     s = idx >> 1;
-    n = s + (idx & 1);
-    m = -1;
-    m = (m << 2) & 2;
-    m |= (unsigned)(idx * 2 + 0xc1) << 24;
+    m = (unsigned)(idx << 1) & 2;
+    m |= (unsigned)x << 2;
+    m |= (unsigned)(idx << 1) + 0xc1 << 24;
     p = (unsigned char*)(*self + s * 0x30) + 0x99;
+    ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p, m, 0xff00000f);
+}
+
+void fn_80339560(unsigned int* self, int idx, int a, int b, int c, int d)
+{
+    unsigned char *p;
+    unsigned int m;
+    int s;
+    int t;
+    unsigned det;
+
+    if (*self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
+    if (idx >= *(unsigned char*)(*self + 0xc))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048E7F0, 0x22e, lbl_8048E7F0 + 0xf);
+    if (*self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
+    det = idx ^ (idx >> 1);
+    s = (idx + (idx & 1)) / 2;
+    m = (unsigned)(a << 13) | (unsigned)(b << 10) | (unsigned)(c << 7) | (unsigned)(d << 4);
+    m |= (det * 2 + 0xc1) << 24;
+    p = (unsigned char*)(*self + s * 0x30) + (det + (det & 1)) * 4 + 0x99;
     ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p, m, 0xff00000f);
 }
 
