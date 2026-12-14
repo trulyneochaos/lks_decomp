@@ -12,6 +12,7 @@ void* fn_802B7CBC(void);
 void* fn_802B7D94(void);
 void* fn_802B7ED4(void);
 void* fn_802B8078(void);
+extern void* jumptable_804A2C54[];
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 int fn_8017BA2C(void* self, int count)
