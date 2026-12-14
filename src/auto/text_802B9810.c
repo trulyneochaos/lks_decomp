@@ -13,6 +13,7 @@ typedef struct {
     unsigned char col[4];
 } Unk802B9810;
 
+extern const float lbl_8055D8C0;
 extern const float lbl_8055D8C4;
 extern const float lbl_8055D8C8;
 extern const float lbl_8055D8B8;
@@ -43,3 +44,71 @@ static const float s_mtx[32] = {
     0.0f, 0.0f, 1.0f, 1.0f,
     1.0f, 0.0f, 0.0f, 1.0f,
 };
+
+void fn_802B9810(Unk802B9810* self, void* tex, void* tlut, Vec4* rect)
+{
+    volatile float* fifo = (volatile float*)0xcc008000;
+    volatile unsigned char* fifoCol = (volatile unsigned char*)0xcc008000;
+    float mtx[0xc0 / 4];
+    float coords[8];
+    int i;
+
+    GXSetColorUpdate(1);
+    GXSetAlphaUpdate(0);
+    GXSetZMode(1, 7, 0);
+    GXSetAlphaCompare(7, 0xff, 0, 7, 0xff);
+    GXSetCullMode(0);
+    for (i = 0; i < 32; i++) {
+        mtx[i] = s_mtx[i];
+    }
+    fn_801AD540(mtx);
+    fn_801AD770(mtx, rect->v[2] - rect->v[0], rect->v[3] - rect->v[1], 1.0f);
+    fn_801AD75C(mtx, rect->v[0] + (rect->v[2] - rect->v[0]) * lbl_8055D8C4,
+                rect->v[1] + (rect->v[3] - rect->v[1]) * lbl_8055D8C4, 1.0f);
+    fn_801AD6A4(mtx, 0);
+    if (tlut != 0) {
+        GXLoadTlut(tlut, 0);
+        GXLoadTexObj(tex, 0);
+        GXSetTexCoordGen2((void*)0, (void*)0, (void*)4, (void*)30, 0, 0x7d);
+        fn_801876C4();
+        GXBegin(0x98, 7, 4);
+
+        *fifo = lbl_8055D8C8;
+        *fifo = lbl_8055D8C8;
+        *fifo = lbl_8055D8B8;
+        *fifoCol = self->col[0];
+        *fifoCol = self->col[1];
+        *fifoCol = self->col[2];
+        *fifoCol = self->col[3];
+        *fifo = coords[self->fC * 2];
+        *fifo = coords[self->fC * 2 + 1];
+        *fifo = lbl_8055D8C4;
+        *fifo = lbl_8055D8C8;
+        *fifo = lbl_8055D8B8;
+        *fifoCol = self->col[0];
+        *fifoCol = self->col[1];
+        *fifoCol = self->col[2];
+        *fifoCol = self->col[3];
+        *fifo = coords[self->fC * 2 + 2];
+        *fifo = coords[self->fC * 2 + 3];
+        *fifo = lbl_8055D8C8;
+        *fifo = lbl_8055D8C4;
+        *fifo = lbl_8055D8B8;
+        *fifoCol = self->col[0];
+        *fifoCol = self->col[1];
+        *fifoCol = self->col[2];
+        *fifoCol = self->col[3];
+        *fifo = coords[self->fC * 2 + 4];
+        *fifo = coords[self->fC * 2 + 5];
+        *fifo = lbl_8055D8C4;
+        *fifo = lbl_8055D8C4;
+        *fifo = lbl_8055D8B8;
+        *fifoCol = self->col[0];
+        *fifoCol = self->col[1];
+        *fifoCol = self->col[2];
+        *fifoCol = self->col[3];
+        *fifo = coords[self->fC * 2 + 6];
+        *fifo = coords[self->fC * 2 + 7];
+        fn_801875D0();
+    }
+}
