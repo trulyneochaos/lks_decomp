@@ -15,7 +15,7 @@ typedef struct UnkE45F8 UnkE45F8;
 
 struct UnkE45F8 {
     int state;
-    char pad[4];
+    int field4;
     int field8;
     float value;
     void *obj;
@@ -28,8 +28,7 @@ typedef struct {
 int fn_801E45F8(UnkE45F8 *self, int type)
 {
     float val;
-    int ok;
-    void *obj;
+    int ret;
     char buf[0x18];
     void *names[4];
 
@@ -49,14 +48,15 @@ int fn_801E45F8(UnkE45F8 *self, int type)
         val = lbl_8055BED4;
     }
     val = val * lbl_8055BED4 + lbl_8055BF00 * lbl_8055BED4 * lbl_8055BED4;
-    ok = 0;
-    if (self->state == 3 && self->value != 0.0f) {
-        ok = 1;
+    ret = 0;
+    if (self->state == 3) {
+        if (self->field8 != 0) {
+            ret = 1;
+        }
     }
-    if (ok) {
-        obj = fn_80122A28(self, 2);
-        if (*(int *)obj == 1) {
-            *(float *)((char *)obj + 4) = val;
+    if (ret != 0) {
+        if (*(int *)self->obj == 1) {
+            *(float *)((char *)self->obj + 4) = val;
             return 1;
         }
     }
