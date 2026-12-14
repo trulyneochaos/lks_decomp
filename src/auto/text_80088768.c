@@ -16,8 +16,11 @@ struct V80088768 {
 };
 #pragma pop
 
-void fn_80088768(void* p)
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80088768(void* p)
 {
-    void* obj = *(void**)((char*)p + 8);
-    (*(void (***)(void*))obj)[10](obj);
+    V80088768* obj = *(V80088768**)((char*)p + 8);
+    obj->v8();
 }
+#pragma pop
