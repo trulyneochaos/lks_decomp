@@ -27,10 +27,7 @@ extern void fn_8004CCE0(float *, float, float, float);
 extern int fn_8014F60C(int, float *, float, float, float);
 extern float fn_8007235C(float);
 
-typedef struct S8014F884 S8014F884;
 struct S8014F884 {
     unsigned char pad0[4];
     void **vt;
-    void (*fn3C)(S8014F884 *, float *);
-    void (*fn38)(S8014F884 *, float *);
 };
