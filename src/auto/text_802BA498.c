@@ -30,3 +30,44 @@ extern void fn_801AD418(void*, int);
 extern void fn_802B97FC(void*, int, int, int, int);
 extern void fn_802B9810(void*, int, int, Vec4*);
 
+static inline Vec4 copyVec4(Vec4 v)
+{
+    return v;
+}
+
+void fn_802BA498(Unk802BA498* self, Vec4* color)
+{
+    char m1[0xc0];
+    char m2[0xc0];
+    Vec4 c1, c2;
+    float a, b;
+
+    fn_802E87A0();
+    fn_8018A8E4();
+    fn_801AD38C(m1);
+    a = self->unk_0xA4[(++self->unk_0xA0) & 31];
+    b = self->unk_0xA4[(++self->unk_0xA0) & 31];
+    fn_801AD52C(m1, b, a, lbl_8055D8D4);
+    fn_801AD530(m1, lbl_8055D8E4, lbl_8055D8E4, lbl_8055D8D4);
+    fn_801AD418(m1, 30);
+    fn_802B97FC(self->unk_0x24, 255, 255, 255, 26);
+    ((float*)&c1)[0] = ((float*)color)[0];
+    ((float*)&c1)[1] = ((float*)color)[1];
+    ((float*)&c1)[2] = ((float*)color)[2];
+    ((float*)&c1)[3] = ((float*)color)[3];
+    fn_802B9810(self->unk_0x24, self->unk_0x4, self->unk_0x14, &c1);
+    fn_802E87A0();
+    fn_8018A8E4();
+    fn_801AD38C(m2);
+    a = (float)(lbl_8055D8E8 * self->unk_0x9C);
+    b = self->unk_0xA4[(++self->unk_0xA0) & 31];
+    fn_801AD52C(m2, b, a, lbl_8055D8D4);
+    fn_801AD530(m2, lbl_8055D8D4, lbl_8055D8D4, lbl_8055D8D4);
+    fn_801AD418(m2, 30);
+    fn_802B97FC(self->unk_0x40, 255, 255, 255, 255);
+    ((float*)&c2)[0] = ((float*)color)[0];
+    ((float*)&c2)[1] = ((float*)color)[1];
+    ((float*)&c2)[2] = ((float*)color)[2];
+    ((float*)&c2)[3] = ((float*)color)[3];
+    fn_802B9810(self->unk_0x40, self->unk_0x8, self->unk_0x18, &c2);
+}
