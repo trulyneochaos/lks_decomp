@@ -11,6 +11,7 @@ extern int fn_80056E50(void *, short);
 extern void *fn_80050844(void *, int);
 
 extern float lbl_80559488;
+extern void *lbl_80557568;
 
 typedef struct CD12CObj CD12CObj;
 struct CD12CObj {
