@@ -32,10 +32,12 @@ typedef struct SeqTask {
     void (*callback)(int, void *, void *);
     void *arg;
 } SeqTask;
+extern "C" {
 extern char lbl_8047C3A8[];
 void fn_8045BED0(char *, int, char *, ...);
 void *fn_80283E10(unsigned int *, unsigned int *);
 void *fn_80283F70(int *);
+}
 
 void fn_802861A8(SeqTask *self)
 {
