@@ -1627,6 +1627,17 @@ void BTA_CleanUp(int a)
     GKI_shutdown();
 }
 
+void bta_usb_close_evt(int status)
+{
+    if (_bte_app_info_80558384 != 0) {
+        if ((signed char)status >= 0) {
+            _bte_app_info_80558384(0);
+            return;
+        }
+        _bte_app_info_80558384(1);
+    }
+}
+
 void btu_task_init(void) {
     btu_count = 1;
     execute_btu = 1;
