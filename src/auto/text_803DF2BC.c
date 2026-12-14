@@ -1259,19 +1259,22 @@ int ISFS_Open(const char *path, int mode)
     int result = 0;
     char *request = 0;
     unsigned long length;
-    int fd;
 
-    if (!path || (length = strnlen(path, 64)) == 64) {
-        result = -101;
-    } else {
-        request = iosAllocAligned(hId_80558304, 0x140, 32);
-        if (request == 0) {
-            result = -118;
+    if (path != 0) {
+        length = strnlen(path, 64);
+        if (length != 64) {
+            request = iosAllocAligned(hId_80558304, 0x140, 32);
+            if (request == 0) {
+                result = -118;
+            } else {
+                memcpy(request, path, length + 1);
+                result = IOS_Open(request, mode);
+            }
         } else {
-            memcpy(request, path, length + 1);
-            fd = IOS_Open(request, mode);
-            result = fd;
+            result = -101;
         }
+    } else {
+        result = -101;
     }
     if (request != 0)
         iosFree(hId_80558304, request);
@@ -1309,7 +1312,7 @@ int ISFS_GetFileStats(int fd, void *buf)
     else {
         request = iosAllocAligned(hId_80558304, 0x140, 32);
         if (request == 0)
-            result = -118;
+            result = -22;
         else {
             result = IOS_Ioctl(fd, 0xb, 0, 0, request, 8);
             if (result == 0)
@@ -1317,7 +1320,8 @@ int ISFS_GetFileStats(int fd, void *buf)
         }
     }
     if (request != 0)
-        iosFree(hId_80558304, request);
+        if (request != 0)
+            iosFree(hId_80558304, request);
     return result;
 }
 #pragma global_optimizer reset
