@@ -2585,6 +2585,35 @@ int l2c_link_hci_qos_violation(unsigned short id)
     return 1;
 }
 
+int l2c_link_send_to_lower(unsigned char *p_lcb, unsigned short *p_buf)
+{
+    unsigned short q;
+
+    if (p_buf[1] <= *(unsigned short *)(btu_cb + 0x7e)) {
+        *(unsigned short *)(p_lcb + 0x36) -= 1;
+        *(unsigned short *)(p_lcb + 0x38) += 1;
+        *(unsigned short *)(l2cb + 4) -= 1;
+        bte_hcisu_send((void *)p_buf, 0x2100);
+    } else {
+        q = (unsigned short)((p_buf[1] + *(unsigned short *)(btu_cb + 0x7c) - 5) / *(unsigned short *)(btu_cb + 0x7c));
+        if (q > *(unsigned short *)(l2cb + 4)) {
+            q = *(unsigned short *)(l2cb + 4);
+            p_buf[3] = q;
+            p_lcb[0x40] = 1;
+        }
+        if (q > *(unsigned short *)(p_lcb + 0x36)) {
+            q = *(unsigned short *)(p_lcb + 0x36);
+            p_buf[3] = q;
+            p_lcb[0x40] = 1;
+        }
+        *(unsigned short *)(l2cb + 4) -= q;
+        *(unsigned short *)(p_lcb + 0x36) -= q;
+        *(unsigned short *)(p_lcb + 0x38) += q;
+        bte_hcisu_send((void *)p_buf, 0x2100);
+    }
+    return 1;
+}
+
 extern void l2c_link_check_send_pkts(void *, int, void *);
 void l2c_link_process_num_completed_pkts(unsigned char *p)
 {
@@ -2659,11 +2688,8 @@ void l2c_link_segments_xmitted(void *msg)
     unsigned char *p_lcb;
     unsigned char *p_data;
     unsigned short handle;
-    unsigned short offset;
 
-    offset = *(unsigned short *)(p + 4);
-    p += offset;
-    p_data = p;
+    p_data = p += *(unsigned short *)(p + 4);
     handle = (p_data[8] + (p_data[9] << 8)) & 0xfff;
     p_lcb = (unsigned char *)l2cu_find_lcb_by_handle(handle);
 
