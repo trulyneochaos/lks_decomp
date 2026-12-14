@@ -32,9 +32,9 @@ struct VObj {
 
 void fn_80050228(VecThing *p)
 {
-	if (*(int *)((char *)p + 0x3ac) == 4) {
+	if (p->state == 4) {
 		if (p->one != 0) {
-			(*(void (**)(void *, int))(*(char **)p->one + 0x20))(p->one, *(int *)((char *)p + 0x3ac));
+			(*(void (**)(void *, int))(*(char **)p->one + 0x20))(p->one, p->state);
 		}
 		if (p->flag != lbl_8055AA38) {
 			int pos[3];
@@ -47,11 +47,11 @@ void fn_80050228(VecThing *p)
 	}
 	else {
 		if (p->one != 0) {
-			(*(void (**)(void *, int))(*(char **)p->one + 0x20))(p->one, *(int *)((char *)p + 0x3ac));
+			(*(void (**)(void *, int))(*(char **)p->one + 0x20))(p->one, p->state);
 		}
 	}
 	if (p->two != 0) {
-		(*(void (**)(void *, int))(*(char **)p->two + 0x20))(p->two, *(int *)((char *)p + 0x3ac));
+		(*(void (**)(void *, int))(*(char **)p->two + 0x20))(p->two, p->state);
 		if (p->flag != lbl_8055AA38) {
 			int pos[3];
 
