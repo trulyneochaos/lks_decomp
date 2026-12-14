@@ -19,7 +19,7 @@ public:
     virtual void v3C();
     virtual void v40();
     virtual void v44();
-    virtual void v48();
+    virtual float v48();
     virtual void v4C();
     virtual void v50();
     virtual void v54();
@@ -40,7 +40,8 @@ extern "C" void fn_80113248(Disp_80113248 *self)
 {
     Disp_80113248 *p;
     int v[3];
-    char buf[0x40];
+    char buf[0x50];
+    int n;
 
     if (*(Disp_80113248 **)((char *)self + 0x540) != 0) {
         p = *(Disp_80113248 **)((char *)self + 0x540);
@@ -61,7 +62,9 @@ extern "C" void fn_80113248(Disp_80113248 *self)
             *(float *)((char *)self + 0x2d0) = ((float (*)(Disp_80113248 *))((void **)*(void ***)self)[0x12])(self);
             p->v14();
             if (*(unsigned char *)((char *)self + 0x2cf) != 0) {
-                self->v44();
+                n = 0;
+                char *b = buf;
+                ((void (*)(Disp_80113248 *, float))((void **)*(void ***)self)[0x11])(self, *(float *)((char *)self + 0x2d0));
             }
         }
     }
