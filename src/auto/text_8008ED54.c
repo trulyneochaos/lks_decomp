@@ -2,8 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } Vec;
 typedef struct { float m[3][4]; } Mtx;
-typedef struct { float m[3][4]; } Mtx44_t;
-#define PSMTXMultVec_t Mtx44_t
+typedef struct { float m[4][4]; } Mtx44v;
 
 extern float lbl_80558C00;
 extern float lbl_80558C78;
