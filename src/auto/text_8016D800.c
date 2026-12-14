@@ -13,6 +13,11 @@ public:
     virtual void f6();
     virtual void f7(char*, Obj*);
 };
+class Vt5 {
+public:
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void fn(char*, Obj*);
+};
 
 class Obj {
 public:
@@ -180,7 +185,7 @@ extern "C" void fn_8016D800(char* self) {
             if (o->s72()) {
                 if (fn_8016E620(self, ((Obj*)(*(Obj***)(self + 0x30))[i])->field_c)) fn_8016D554();
                 (*(Obj***)(self + 0x30))[i]->s77(self);
-                (*(Vt**)(self + 0x20))->fn(self, (Obj*)(*(Obj***)(self + 0x30))[i]);
+                (*(Vt**)(self + 0x20))->f7(self, (Obj*)(*(Obj***)(self + 0x30))[i]);
                 (*(Obj***)(self + 0x30))[i] = 0;
             }
         }
