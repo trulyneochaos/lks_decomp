@@ -143,11 +143,8 @@ int *fn_8031B43C(int *self)
         }
         o = (int *)self[0x4f];
         if (o != 0) {
-            int *vt = (int *)*self;
-
-            if (o[0] != 0) {
-                (*(void (**)(int *))(vt[0xe]))(self);
-            }
+            o = *(int **)(*self + 0x38);
+            ((void (*)(int *))o)(self);
         }
         fn_8031EB14(self, 0);
     }
