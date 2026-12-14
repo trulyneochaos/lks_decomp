@@ -14,3 +14,30 @@ extern char lbl_8045CD30[];
 extern short lbl_8055AA38;
 
 int fn_8006061C(char* self, int idx);
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma global_optimizer off
+int fn_80060550(char* self, int idx, short value)
+{
+    char* count;
+
+    if (idx < 0 || idx >= 8)
+        return 0;
+
+    count = self + idx + 0x100;
+    if (*(signed char*)count >= 0x10)
+    {
+        fn_8006061C(self, idx);
+        OSReport(lbl_8045CD30, (const char*)idx);
+    }
+
+    ((short*)(self + idx * 0x20))[*(signed char*)count] = value;
+    *(signed char*)count += 1;
+    if (*(signed char*)count > 0x10)
+    {
+        *(signed char*)count = 0x10;
+        OSReport(lbl_8045CD30 + 0x1C, (const char*)0x10);
+    }
+    return 1;
+}
