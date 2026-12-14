@@ -14,7 +14,7 @@ public:
 };
 extern "C" char lbl_8048869B[];
 extern float lbl_8055E360;
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" float fn_802F614C(char *self)
 {
     unsigned int v = (unsigned int)self;
