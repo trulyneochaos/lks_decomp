@@ -10,6 +10,17 @@ extern "C" void fn_803C7660(int, int, int);
 extern "C" void fn_8015FF6C(void *);
 extern "C" void fn_801600B0(int);
 extern unsigned long lbl_80557830;
+static void fn_8015FEE8_inner(void *p, void *arg)
+{
+    try {
+        fn_8015FF6C(p);
+    } catch (...) {
+        fn_8007347C(p, arg);
+        fn_803C7660(0, 0, 0);
+        throw;
+    }
+}
+
 extern "C" int fn_8015FEE8(void *arg)
 {
     int p = fn_800733DC(0x5384, arg);
