@@ -74,7 +74,7 @@ int fn_8036E374(void *self, int index)
 // --- auto/text_8036E438.c
 #pragma push
 extern char lbl_80490E88[];
-extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce();
 extern unsigned short fn_8037D650(void *, void *, unsigned short);
 extern int fn_8036CD64(int);
 extern void Panic__Q24nw4r2dbFPCciPCce();
@@ -114,8 +114,8 @@ void fn_8036E4FC(void *self, int idx, void *arg)
     n = fn_8037D650(*(char **)((char *)self + 0x9018) + idx * 0x1c,
                     list, *(unsigned short *)(*(char **)((char *)self + 0x9018) + idx * 0x1c + 8));
     for (i = 0; i < n; i++) {
-        int *obj = (int *)list[i];
-        (*(void (**)(int *, void *))(obj[7] + 0x18))(obj, arg);
+        char *obj = (char *)list[i];
+        (*(void (**)(char *, void *))(*(char **)(obj + 0x1c) + 0x18))(obj, arg);
     }
     {
         char *o = *(char **)self;
