@@ -9,6 +9,7 @@ extern unsigned long lbl_80557C50;
 extern float dat_epsilon__Q34nw4r3g3d6detail_8055E4C8;
 
 typedef struct { float x, y, z; } Vec;
+typedef float v4f __attribute__((ext_vector_type(4)));
 int CalcViewNrmMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(float *out, float *m)
 {
     float m00 = m[0], m01 = m[1], m02 = m[2];
