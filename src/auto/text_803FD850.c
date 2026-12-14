@@ -2133,6 +2133,11 @@ void gap_btm_cback0(int a)
     btm_cback_803FD850(0, a);
 }
 
+void gap_btm_cback1(void)
+{
+    btm_cback_803FD850(1, 0);
+}
+
 int gap_convert_btm_status(unsigned int param_1)
 {
     switch (param_1) {
@@ -2144,15 +2149,14 @@ int gap_convert_btm_status(unsigned int param_1)
         return 0x103;
     case 3:
         return 0x109;
+    default:
+        break;
     case 4:
         return 0x10c;
     case 5:
         return 0x10d;
     case 6:
         return 0x115;
-    case 7:
-    case 8:
-        return 0x114;
     }
     return 0x114;
 }
@@ -2199,7 +2203,6 @@ int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, uns
     unsigned char *p = GKI_getpoolbuf(2);
     unsigned char c2, c1, c0;
     if (p == 0) return 0;
-    c2 = c[2]; c1 = c[1]; c0 = c[0];
     *(unsigned short *)(p + 2) = 12;
     *(unsigned short *)(p + 4) = 0;
     p[8] = 3;
@@ -2209,11 +2212,14 @@ int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, uns
     p[12] = a >> 8;
     p[13] = b;
     p[14] = b >> 8;
-    p[15] = c2; p[16] = c1; p[17] = c0; p[18] = d; p[19] = e;
+    p[15] = c[2];
+    p[16] = c[1];
+    p[17] = c[0];
+    p[18] = d;
+    p[19] = e;
     btu_hcif_send_cmd();
     return 1;
 }
-
 unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e) {
     unsigned char *p = GKI_getpoolbuf(2);
     int t;
