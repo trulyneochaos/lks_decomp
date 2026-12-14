@@ -1,6 +1,12 @@
 // g3d_restev.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 9 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+typedef struct ResWriteArgs {
+	void *p;
+	unsigned int a;
+	unsigned int b;
+} ResWriteArgs;
+
 // --- auto/text_80339434.c
 #pragma push
 
@@ -61,6 +67,22 @@ extern char lbl_8048E7F0[];
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+void fn_80339434(unsigned int* self, int idx, unsigned int val, int x)
+{
+    unsigned char *p;
+    int n;
+
+    if (*self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
+    if (idx >= *(unsigned char*)(*self + 0xc))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048E7F0, 0x17c, lbl_8048E7F0 + 0xf);
+    if (*self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AFCE8, 0x25, lbl_804AFCC8, &lbl_80555274, &lbl_80556D64);
+    n = (idx >> 1) + (idx & 1);
+    p = (unsigned char*)(*self + n * 0x30) + 0x99;
+    ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUlUl(p, val << 2 | (unsigned)(idx & 1) << 2, 0xff00000f);
+}
+
 void fn_80339918(unsigned int* self, int idx, unsigned int val)
 {
     unsigned char *p;
