@@ -1,5 +1,26 @@
 extern unsigned char _speakerVolume;
 
+// --- TPL
+typedef struct {
+    unsigned short numEntries;
+    unsigned short unk02;
+    unsigned int unk04;
+    unsigned int unk08;
+} TPLPalette;
+
+typedef struct {
+    unsigned int off04;
+    void *data;
+    unsigned int off0C;
+    unsigned int off10;
+    unsigned int off14;
+    unsigned int off18;
+    float lodBias;
+    unsigned char unk20;
+    unsigned char minLod;
+    unsigned char maxLod;
+} TPLDesc;
+
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
