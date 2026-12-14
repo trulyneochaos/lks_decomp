@@ -2060,6 +2060,23 @@ void __DVDClearWaitingQueue(void)
     }
 }
 
+extern int __DVDLowTestAlarm(void);
+int __DVDPushWaitingQueue(int prio, void* cmd)
+{
+    int enabled;
+    DVDCommandBlock* cmdBlock = cmd;
+    DVDCommandQueue* q;
+
+    enabled = OSDisableInterrupts();
+    q = &WaitingQueue_804F6BB0[prio];
+    q->tail->next = cmdBlock;
+    cmdBlock->prev = q->tail;
+    cmdBlock->next = (DVDCommandBlock*)q;
+    q->tail = cmdBlock;
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 DVDCommandBlock* __DVDPopWaitingQueue(void)
 {
     int enabled;
@@ -2244,9 +2261,9 @@ void cbForNandCreate(int result)
 {
     if (result != 0) {
         if (result == -6) {
-        }
-        if (result == -6) {
-            ExistFlag = 1;
+            if (result == -6) {
+                ExistFlag = 1;
+            }
             if (NANDPrivateOpenAsync(lbl_804C0570, NandInfo, 3, cbForNandOpen, NandCb) != 0) {
                 if (Callback != 0) {
                     Callback(2, 0);
