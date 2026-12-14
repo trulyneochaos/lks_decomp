@@ -1377,12 +1377,14 @@ extern char lbl_804C0198[];
 extern char lbl_80557100;
 int DVDReadAsyncPrio(int self, int a, int b, int c, int d, int e)
 {
+    int off;
     if (!(c >= 0) || !((unsigned int)c <= *(unsigned int *)(self + 0x34)))
         OSPanic(&lbl_80557100, 0x337, lbl_804C0198);
     if (!(c + b >= 0) || !((unsigned int)(c + b) < (unsigned int)(*(int *)(self + 0x34) + 0x20)))
         OSPanic(&lbl_80557100, 0x33d, lbl_804C0198);
+    off = *(int *)(self + 0x30);
     *(int *)(self + 0x38) = d;
-    DVDReadAbsAsyncPrio(self, a, b, *(int *)(self + 0x30) + (c >> 2), (void*)cbForReadAsync, e);
+    DVDReadAbsAsyncPrio(self, a, b, off + (c >> 2), (void*)cbForReadAsync, e);
     return 1;
 }
 
@@ -1956,7 +1958,7 @@ extern unsigned int CurrCommand;
 extern unsigned int jumptable_804C027C[];
 
 void __DVDClearWaitingQueue(void);
-void stateBusy_803AB678();
+void stateBusy_803AB678(unsigned int);
 void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
