@@ -9,6 +9,22 @@ extern void fn_8007BCC8(void);
 extern void dtor_8007BE34(void);
 extern void *lbl_80557928;
 extern void fn_803C7660(int a, int b, int c);
+
+typedef struct UnkEntry_s {
+    void **vt;
+    char pad[0x134];
+} UnkEntry;
+
+typedef struct UnkBlob_s {
+    UnkEntry e[3];
+    char pad1[0x18];
+    unsigned char f32c0;
+    unsigned char f32c1;
+    unsigned char f32c2;
+    unsigned char f32c3;
+    unsigned char f32c4;
+} UnkBlob;
+
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void *fn_801BC358(void *heap)
@@ -16,6 +32,8 @@ void *fn_801BC358(void *heap)
     char *p;
     char *keep = (char *)heap;
     unsigned int i;
+    char *q;
+    void **vt;
 
     p = (char *)fn_800733DC(0x32c8, keep);
     if (p) {
@@ -26,13 +44,11 @@ void *fn_801BC358(void *heap)
         p[0x32c1] = 0xa0;
         p[0x32c2] = 0xfa;
         p[0x32c3] = 0xfa;
-        i = 0;
-        do {
-            char *q = p + i * 0x138;
-            void **vt = *(void ***)q;
-            ((void (*)(void *))vt[3])(q);
-            i++;
-        } while (i < 3);
+        for (i = 0; i < 3; i++) {
+            q = p + i * 0x138;
+            vt = *(void ***)q;
+            ((void (*)(char *))vt[3])(q);
+        }
     } else {
         fn_8007347C(p, keep);
         fn_803C7660(0, 0, 0);
