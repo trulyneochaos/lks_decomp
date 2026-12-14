@@ -5,6 +5,8 @@
 #pragma use_lmw_stmw on
 extern int fn_8009AC98(int *out, int num, const char *ext);
 extern const char lbl_804615C3[];
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_8009AFAC(int *out, int num)
 {
     if (num != 0) {
@@ -19,5 +21,4 @@ int fn_8009AFAC(int *out, int num)
         fn_8009AC98(out + 17, num, lbl_804615C3 + 0x43);
         fn_8009AC98(out + 19, num, lbl_804615C3 + 0x48);
     }
-    return 0;
 }
