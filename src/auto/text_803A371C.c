@@ -1283,33 +1283,53 @@ extern int PlayRecordRetry_80557E20;
 extern int PlayRecordTerminated_80557E1C;
 extern int PlayRecordLastError_80557E24;
 extern void PlayRecordCallback_803A403C(int, int);
-ResetCb fn_803A397C(ResetCb callback) {
-    ResetCb prev;
-    int enabled;
-    int enabled2;
-    int ret;
-    enabled = OSDisableInterrupts();
-    if (callback) {
-        ResetCallback_80557E04 = callback;
-    } else {
-        ResetCallback_80557E04 = __OSDefaultResetCallback;
-    }
+ResetCb fn_803A397C(ResetCb callback)
+{
+  ResetCb prev;
+  int new_var3[2];
+  int *new_var2;
+  int enabled2;
+  int ret;
+  if (StmEhOutBuf_804F1B20)
+  {
+    new_var3[0] = OSDisableInterrupts();
     prev = ResetCallback_80557E04;
-    if (StmEhRegistered_80557DF8 == 0) {
-        enabled2 = OSDisableInterrupts();
-        ret = IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void*)__OSStateEventHandler, 0);
-        if (ret == 0) {
-            StmEhRegistered_80557DF8 = 1;
-        } else {
-            StmEhRegistered_80557DF8 = 0;
-        }
-        OSRestoreInterrupts(enabled2);
+  }
+  else
+  {
+    new_var3[0] = OSDisableInterrupts();
+    prev = ResetCallback_80557E04;
+  }
+  if (callback != 0)
+  {
+    *((volatile ResetCb *) (&ResetCallback_80557E04)) = callback;
+  }
+  else
+  {
+    *((volatile ResetCb *) (&ResetCallback_80557E04)) = __OSDefaultResetCallback;
+  }
+  new_var2 = &enabled2;
+  if (StmEhRegistered_80557DF8 == 0)
+  {
+    enabled2 = OSDisableInterrupts();
+    ret = IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void *) __OSStateEventHandler, 0);
+    new_var3[1] = 1;
+    if (ret == 0)
+    {
+      *((volatile int *) (&StmEhRegistered_80557DF8)) = new_var3[1];
     }
-    OSRestoreInterrupts(enabled);
-    if (prev == __OSDefaultResetCallback) {
-        return 0;
+    else
+    {
+      *((volatile int *) (&StmEhRegistered_80557DF8)) = 0;
     }
-    return prev;
+    OSRestoreInterrupts(*new_var2);
+  }
+  OSRestoreInterrupts(new_var3[0]);
+  if (prev == __OSDefaultResetCallback)
+  {
+    return 0;
+  }
+  return prev;
 }
 
 void __OSShutdownToSBY(void)
