@@ -1724,6 +1724,8 @@ void* bta_sys_sendmsg(void* a);
 
 void bta_sys_start_timer(int a, int b, int c);
 
+void *GKI_dequeue(int *p);
+
 #pragma dont_inline on
 void bta_sys_stop_timer(int value);
 #pragma dont_inline reset
