@@ -6,9 +6,9 @@
 extern char __vt__9CPackInfo[];
 extern char lbl_8045C666[];
 extern void OSReport(const char *, ...);
-extern "C" void __ct__9CPackInfoFv(void *);
-extern "C" void __dt__9CPackInfoFv(void *, int);
-extern "C" void SetPackFile__9CPackInfoFPc(void *, char *, int);
+extern void __ct__9CPackInfoFv(void *);
+extern void __dt__9CPackInfoFv(void *, int);
+extern void SetPackFile__9CPackInfoFPc(void *, char *, int);
 
 #pragma cplusplus reset
 void *fn_80207C74(void);
@@ -16,8 +16,6 @@ void fn_8020CF34(void);
 int fn_8020875C(void *, int, int, char *);
 void fn_8020D20C(void *, int, char *);
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-#pragma name_mangling off
 void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
 {
     char header[0x20];
