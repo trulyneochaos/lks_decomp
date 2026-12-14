@@ -119,6 +119,11 @@ int GetMatColAry__Q34nw4r3lyt8MaterialCFv(void* arg0) {
 
 #pragma opt_propagation off
 #pragma scheduling off
+#pragma cplusplus on
+extern "C" char lbl_80492BFC[];
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" float lbl_8055ED78;
+#pragma cplusplus off
 int GetIndTexSRTAry__Q34nw4r3lyt8MaterialFv(void* arg0)
 {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
