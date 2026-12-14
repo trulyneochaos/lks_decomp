@@ -146,6 +146,7 @@ void fn_80289F74(void* self) {
 // fn_8028A30C: file-info lookup helper; declaration moved to the top of the file
 #pragma push
 extern void strncat(void *, const char *, unsigned int);
+extern int fn_8028B170(void *p, const char *name, FileInfo8028 **fileInfo);
 
 #pragma pop
 
