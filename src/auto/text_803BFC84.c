@@ -1952,6 +1952,49 @@ void GXSetMisc(int token, unsigned int val) {
     }
 }
 
+extern volatile unsigned short* const __memReg;
+void __GXAbort(void)
+{
+    unsigned int time;
+    unsigned int lastTime;
+    unsigned int idle;
+    unsigned char gpfifo;
+
+    lastTime = 0;
+    gpfifo = *(unsigned char*)((char*)__GXData + 0x5fa);
+    if (!gpfifo)
+        return;
+    if (!__GXIsGPFifoReady())
+        return;
+
+    idle = 8;
+    lastTime = __memReg[0x4e / 2] << 16;
+    lastTime |= __memReg[0x50 / 2];
+
+    for (;;) {
+        time = OSGetTime();
+        if (OSGetTime() - time > idle)
+            break;
+    }
+
+    while (lastTime == (idle = (__memReg[0x4e / 2] << 16) | __memReg[0x50 / 2]))
+        ;
+
+    *(volatile unsigned int*)0xCC003018 = 1;
+
+    idle = 50;
+    time = OSGetTime();
+    while (OSGetTime() - time < idle)
+        ;
+
+    *(volatile unsigned int*)0xCC003018 = 0;
+
+    idle = 5;
+    time = OSGetTime();
+    while (OSGetTime() - time < idle)
+        ;
+}
+
 void GXDrawDone(void) {
     int level = OSDisableInterrupts();
     *(volatile unsigned char*)0xCC008000 = 0x61;
@@ -2120,23 +2163,6 @@ void __GXPEInit(void)
 }
 
 void fn_803C0F00(unsigned int);
-void __GXSendFlushPrim(void);
-void __GXSendFlushPrim(void)
-{
-    unsigned int numD;
-    int i;
-
-    numD = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
-    *(volatile unsigned char*)0xCC008000 = 0x98;
-    *(volatile unsigned short*)0xCC008000 = *(unsigned short*)((char*)__GXData + 4);
-    if (numD != 0) {
-        for (i = 0; i < numD; i += 4) {
-            *(volatile unsigned int*)0xCC008000 = 0;
-        }
-    }
-    *(unsigned short*)((char*)__GXData + 2) = 1;
-}
-
 void GXSetLineWidth(unsigned int a, unsigned int b)
 {
     GX7CBits* r = (GX7CBits*)((char*)__GXData + 0x7c);
