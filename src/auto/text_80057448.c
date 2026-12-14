@@ -33,7 +33,4 @@ unsigned short fn_80057448(char *self, int mode, short id)
     }
     return count;
 }
-typedef struct Unk80057448 {
-    unsigned char pad_00[0x10];
-    void *unk_10;
-} Unk80057448;
+
