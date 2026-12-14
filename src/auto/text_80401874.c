@@ -2652,6 +2652,7 @@ void l2c_link_role_changed(void *id, unsigned char value)
 void l2c_link_role_change_failed(void)
 {
     void l2cu_create_conn_after_switch();
+    void l2cu_create_conn_after_switch();
     unsigned char *p = l2cb + 8;
     int i = 0;
     do {
