@@ -25,7 +25,6 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
-    virtual void v2C();
     virtual void v30(float* out);
     virtual void v34(float* out);
 };
