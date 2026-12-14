@@ -41,18 +41,3 @@ extern int __TRK_write_console(__file_handle handle, unsigned char * buffer, siz
 extern unsigned long OSGetConsoleType(void);
 
 extern UARTError lbl_80558260; /* initialized */
-
-static UARTError __init_uart_console(void)
-{
-	UARTError err = 0;
-
-	if (lbl_80558260 == 0)
-	{
-		err = InitializeUART(0xE100);
-
-		if (err == 0)
-			lbl_80558260 = 1;
-	}
-
-	return(err);
-}
