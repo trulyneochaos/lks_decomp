@@ -158,6 +158,42 @@ extern unsigned char GPFifoReady;
 void GXCPInterruptHandler(short, void*);
 extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
+typedef struct {
+    int f00;
+    int f04;
+    int f08;
+    int f0c;
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+    int f20;
+    char pad24[0x1a];
+    unsigned short f3e;
+    unsigned short f40;
+    unsigned short f42;
+    unsigned short f44;
+    unsigned short f46;
+    unsigned short f48;
+    unsigned short f4a;
+    unsigned short f4c;
+    unsigned short f4e;
+    unsigned short f50;
+    unsigned short f52;
+    unsigned short f54;
+    unsigned short f56;
+    unsigned short f58;
+    unsigned short f5a;
+    unsigned short f5c;
+    unsigned short f5e;
+    unsigned short f60;
+    unsigned short f62;
+    unsigned short f64;
+    unsigned short f66;
+    unsigned short f68;
+    unsigned short f6a;
+    unsigned short f6c;
+} VPB;
 extern char lbl_804C6480[];
 extern int* lbl_805581C0;
 extern char lbl_804C7010[];
@@ -1851,6 +1887,62 @@ void fn_803BA0F8(int *p)
     OSRestoreInterrupts(e);
 }
 
+extern float lbl_8055F00C, lbl_8055F010, lbl_8055F014, lbl_8055F018;
+unsigned int fn_803BA41C(int *p)
+{
+    float t;
+    int a, b, c;
+
+    if (*(float *)((char *)p + 0x3c) > *(float *)((char *)p + 0x38))
+        return 0;
+    if (*(float *)((char *)p + 0x40) < lbl_8055F00C)
+        return 0;
+    if (*(float *)((char *)p + 0x40) >= lbl_8055F010)
+        return 0;
+    if (*(float *)((char *)p + 0x44) < lbl_8055F00C)
+        return 0;
+    if (*(float *)((char *)p + 0x44) > lbl_8055F010)
+        return 0;
+    if (*(float *)((char *)p + 0x50) < lbl_8055F00C)
+        return 0;
+    if (*(float *)((char *)p + 0x50) > lbl_8055F010)
+        return 0;
+    if (*(float *)((char *)p + 0x54) < lbl_8055F00C)
+        return 0;
+    if (*(float *)((char *)p + 0x54) > lbl_8055F010)
+        return 0;
+    if (p[0] == 0)
+        return 0;
+    if (p[1] == 0)
+        return 0;
+    if (p[2] == 0)
+        return 0;
+
+    memset((void *)p[0], 0, p[5] * 4);
+    memset((void *)p[1], 0, p[5] * 4);
+    memset((void *)p[2], 0, p[5] * 4);
+
+    p[4] = __cvt_fp2unsigned((float)(lbl_8055F008 * *(float *)((char *)p + 0x3c)));
+    if (p[4] == 0)
+        p[4] = 1;
+    p[3] = 0;
+    a = (int)(lbl_8055F014 * *(float *)((char *)p + 0x40));
+    t = lbl_8055F010 - *(float *)((char *)p + 0x44);
+    if (t > lbl_8055F018) {
+        b = (int)(lbl_8055F014 * t);
+        c = (int)(lbl_8055F014 * *(float *)((char *)p + 0x50));
+        p[9] = (int)(lbl_8055F014 * *(float *)((char *)p + 0x54));
+    } else {
+        b = 0;
+        c = 0;
+        p[9] = 0;
+    }
+    p[7] = a;
+    p[8] = b;
+    p[6] = c;
+    return 1;
+}
+
 void* fn_803BA610(void* p)
 {
     return (void*)OSAllocFromHeap(__OSCurrHeap, p);
@@ -1881,9 +1973,9 @@ void fn_803BA634(unsigned int* a, unsigned int* b) {
 
 void fn_803BA648(int *p)
 {
+    int a = p[6];
+    int b = p[7];
     char *base = lbl_804C6480;
-    unsigned int a = p[6];
-    unsigned int b = p[7];
     unsigned int a2 = 127 - a;
     unsigned int b2 = 127 - b;
     if ((unsigned int)lbl_805581BC == 3) {
@@ -1897,12 +1989,13 @@ void fn_803BA648(int *p)
         p[14] = u[a];
     } else {
         int *t = (int *)(base + 0x790);
+        int *u = (int *)(base + 0x790);
         p[9] = t[a];
         p[10] = t[a2];
         p[11] = t[b2];
         p[12] = t[b];
-        p[13] = 0;
-        p[14] = 0;
+        p[13] = u[a2] & 0;
+        p[14] = u[a] & 0;
     }
 }
 
@@ -1911,6 +2004,58 @@ unsigned short fn_803BA6FC(int x)
     if (x <= -0x388) return 0;
     if (x >= 0x3c) return 0xFF64;
     return ((unsigned short*)lbl_804C6480)[x + 0x388];
+}
+
+extern int lbl_805581B0;
+extern int lbl_805581B4;
+extern int lbl_805581B8;
+void fn_803BA648(int*);
+void fn_803BC320(int);
+void fn_803BA738(int* p)
+{
+    int i;
+    int* base;
+    if (!fn_803B5800())
+        goto end;
+    if (p)
+        goto end;
+    if (lbl_805581B4)
+        goto end;
+    lbl_805581B8 = AXGetMaxVoices();
+    lbl_805581B0 = (int)p;
+    base = (int*)((char*)lbl_805581B0 + lbl_805581B8 * 0x70);
+    lbl_805581C0 = base;
+    for (i = 0; i < (unsigned int)lbl_805581B8; i++) {
+        int* q = (int*)((char*)lbl_805581B0 + i * 0x70);
+        q[0] = 0;
+        q[1] = 0x5000;
+        q[2] = 0;
+        q[3] = -0x3c0;
+        q[4] = -0x3c0;
+        q[5] = -0x3c0;
+        q[8] = 0;
+        q[6] = 0x40;
+        q[7] = 0x7f;
+        ((unsigned short*)q)[0x36] = 0;
+        ((unsigned short*)q)[0x34] = 0;
+        ((unsigned short*)q)[0x32] = 0;
+        ((unsigned short*)q)[0x30] = 0;
+        ((unsigned short*)q)[0x2e] = 0;
+        ((unsigned short*)q)[0x2c] = 0;
+        ((unsigned short*)q)[0x2a] = 0;
+        ((unsigned short*)q)[0x28] = 0;
+        ((unsigned short*)q)[0x26] = 0;
+        ((unsigned short*)q)[0x24] = 0;
+        ((unsigned short*)q)[0x22] = 0;
+        ((unsigned short*)q)[0x20] = 0;
+        ((unsigned short*)q)[0x1e] = 0;
+        fn_803BA648(q);
+        fn_803BC320(i);
+    }
+    lbl_805581BC = 1;
+    lbl_805581B4 = 1;
+end:
+    return;
 }
 
 void fn_803BC320(int i)
