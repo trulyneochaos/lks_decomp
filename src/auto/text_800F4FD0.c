@@ -27,11 +27,3 @@ int fn_800F4FD0(void *self, void *loader)
     }
     return 1;
 }
-extern void OSReport(const char *, ...);
-extern char lbl_80465228[];
-extern char lbl_8049C0AA[];
-
-typedef struct {
-    char pad[0x10];
-    void *(*alloc)(void *, unsigned int, int);
-} Iface;
