@@ -51,7 +51,7 @@ int fn_801FB8F8(Arg_801FB8F8 *self)
     r = 0x10000;
     r--;
     if (obj != 0) {
-        r = ((unsigned long (*)(void *))((void **)obj)[0x23c / 4])(obj);
+        r = ((unsigned long (*)(void *))*(void ***)(obj + 0))(obj);
     }
     i = 0;
     if (*(int *)((char *)self + 8) == 3) {
