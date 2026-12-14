@@ -71,3 +71,30 @@ int fn_8011DC90(void *);
 int fn_8011FCA4(void *);
 int fn_8014E804(void *);
 }
+
+#pragma optimize_for_size on
+extern "C" void fn_802A4C48(void *self, char *out, ObjA4C48 *obj)
+{
+    void *data = obj->data;
+    char *src = fn_8014CF58(data);
+    *(short *)(out + 2) = *obj->key;
+    *(short *)(out + 4) = obj->getId();
+    *(short *)(out + 6) = *(short *)(fn_8014CF58(data) + 0x12);
+    obj->getPosition(out + 8);
+    *(float *)(out + 0x14) = fn_8004E634(obj);
+    *(int *)(out + 0x18) = fn_8014D7F4(data);
+    memcpy(out + 0x190, src + 0x1b4, 2);
+    memcpy(out + 0x30, src + 0x44, 0x160);
+    memcpy(out + 0x2c, src + 0x2c, 2);
+    memcpy(out + 0x192, src + 0x24, 4);
+    memcpy(out + 0x1c, src + 0x1a4, 0x10);
+    fn_8014D84C(obj->data, out + 0x198, out + 0x19c);
+    void *other = fn_800B449C(fn_800AEE70(), *obj->key);
+    if (other) {
+        *(short *)(out + 0x1a0) = fn_8011DC90(other);
+        *(short *)(out + 0x1a2) = fn_8011FCA4(other);
+    }
+    *(int *)(out + 0x198) = *(int *)(src + 0x1bc);
+    *(float *)(out + 0x19c) = *(float *)(src + 0x1c0);
+    *(short *)(out + 0x1a4) = fn_8014E804(data);
+}
