@@ -16,14 +16,16 @@ void fn_80153584(void* p, void* q);
 void fn_801550E4(unsigned char* self, int* src)
 {
     int local[3];
-    const int* s = src;
+    char* obj;
     if (self[0x88]) {
-        local[0] = s[0];
-        local[1] = s[1];
-        local[2] = s[2];
+        local[0] = src[0];
+        local[1] = src[1];
+        local[2] = src[2];
         fn_80153584(self, local);
-        (*(void (**)(void*, void*))(**(int**)(self + 0x8c) + 0x14))(*(void**)(self + 0x8c), local);
+        obj = *(char**)(self + 0x8c);
+        (*(void (**)(void*, void*))(**(int**)(obj) + 0x14))(obj, local);
     } else {
-        (*(void (**)(void*))(**(int**)(self + 0x8c) + 0x14))(*(void**)(self + 0x8c));
+        obj = *(char**)(self + 0x8c);
+        (*(void (**)(void*))(**(int**)(obj) + 0x14))(obj);
     }
 }
