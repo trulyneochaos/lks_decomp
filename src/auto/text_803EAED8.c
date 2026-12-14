@@ -365,7 +365,8 @@ extern char lbl_804CE658[];
 extern void vprintf(const char *, va_list);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 extern char lbl_80542F20[];
-extern char lbl_80557418[];
+extern char lbl_80557418[8];
+extern char lbl_80557420[8];
 extern void vsprintf(char *, const char *, va_list);
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
@@ -1575,7 +1576,7 @@ void LogMsg(const char *a, ...)
     va_list ap;
     va_start(ap, a);
     vsprintf(lbl_80542F20, a, ap);
-    sprintf(lbl_80542F20, lbl_80557418, lbl_80542F20);
+    sprintf(lbl_80542F20, "Nintendo", lbl_80542F20);
     OSReport(lbl_80542F20);
 }
 
