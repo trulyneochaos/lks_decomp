@@ -38,25 +38,23 @@ int fn_80139C20(void *self, Vec_80139C20 *other, float d)
 {
     V3_80139C20 v;
     float dx, dy;
-    void *o;
     float sq;
 
-    fn_80059AB4();
-    fn_80095E60(self);
+    fn_80095E60(fn_80059AB4());
     fn_80058E8C(self, &v);
     dx = other->x - v.x;
     dy = other->y - v.y;
     sq = dy * dy + dx * dx;
-    if (sq >= d)
-        return 0;
-    o = fn_80056614(&lbl_80557568, ((char *)self)[0x1614]);
-    if (o == 0)
-        return 0;
-    if ((*(int (**)(void *))(*(char **)o + 0x34))(o) == 0)
-        return 0;
-    if ((*(float (**)(void *))(*(char **)o + 0x9c))(o) <= lbl_8055A898)
-        return 0;
-    if ((*(int (**)(void *))(*(char **)o + 0x134))(o) == 0)
-        return 0;
-    return 1;
+    if (sq < d) {
+        char *o = fn_80056614(&lbl_80557568, *((signed char *)&lbl_80557568 + 0) + *(int *)&lbl_80557568 * 0);
+        if (o != 0) {
+            if (call34(o) != 0) {
+                if (call9c(o) > lbl_8055A898) {
+                    if (call134(o) != 0)
+                        return 1;
+                }
+            }
+        }
+    }
+    return 0;
 }
