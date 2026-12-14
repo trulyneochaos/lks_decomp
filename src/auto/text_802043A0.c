@@ -18,5 +18,5 @@ typedef struct {
     char* ptr;
 } Arg802043A0;
 
-extern Vt802043A0* fn_80122A28(int, int);
-extern void fn_800862C8(void);
+extern char* fn_80122A28(Arg802043A0*, int, int);
+extern float fn_800862C8(int);
