@@ -16,8 +16,8 @@ public:
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(unsigned char); virtual void v38(float); virtual void v39();
-    virtual void v40();     virtual void v41(); virtual void v42(float); virtual void v43(); virtual void v44(); virtual void v45(float);
-    virtual void v46(char *, int); virtual void v47(); virtual void v48();
+    virtual void v40();     virtual void v41(); virtual void v42(float); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(float);
+    virtual void v47(char *, int); virtual void v48(); virtual void v49();
 };
 
 extern void *lbl_80557568;
