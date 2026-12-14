@@ -155,7 +155,7 @@ struct V2 { float x, y; };
 struct V4 { float x0, y0, x1, y1; };
 extern "C" void fn_80442D7C(V2 *out, int a, int b);
 
-void fn_80447D7C(V4 *out, int unused, int type, int *p)
+extern "C" void fn_80447D7C(V4 *out, int unused, int type, int *p)
 {
     V4 l = { 0, 0, 0, 0 };
     V2 first;
