@@ -13,6 +13,13 @@ extern float fn_8032AADC(unsigned int, int);
 #define ADDR_ASSERT(a, line)                                                                        \
     ((void)((ADDR_OK(a) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, lbl_8048D120 + 0x72, a), 0)), (a)))
 
+static inline unsigned int db_check_addr(unsigned int a, int line)
+{
+    if (!ADDR_OK(a))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, lbl_8048D120 + 0x72, a);
+    return a;
+}
+
 float fn_8032A364(int base, int* ptr, unsigned int idx, int direct, float t)
 {
     unsigned int a;
