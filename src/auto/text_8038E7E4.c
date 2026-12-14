@@ -20,4 +20,3 @@ void fn_8038E7E4(char *self, int a, int b, int c)
         node = *(char **)node;
     }
 }
-struct Node_ { struct Node_ *next; char *obj; };
