@@ -9,7 +9,7 @@ extern void *lbl_805575D8;
 extern char *lbl_805575DC;
 extern const char *lbl_80555040;
 typedef struct { int s[4]; } NameTbl;
-extern const char *lbl_80473A48;  // t
+extern const char **lbl_80473A48;  // t
 extern const char *lbl_8049D6D8;
 extern char lbl_8049D6C8[];
 int fn_8020224C(int *arg)
