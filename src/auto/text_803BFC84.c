@@ -342,6 +342,7 @@ void __AXRemoveFromStack(int* p);
 extern float lbl_8055EF44;
 void GXGetVtxDesc(int, void*);
 typedef struct { unsigned short pad : 11; unsigned short c : 1; unsigned short b : 3; unsigned short a : 1; } PE1E4;
+typedef struct { unsigned short pad0 : 10; unsigned short mode : 2; unsigned short filler : 4; } PE_AR8;
 typedef struct { unsigned int rest : 9; unsigned int x : 11; unsigned int pad : 1; unsigned int y : 11; } GXViewport;
 extern float lbl_8055F128;
 extern float lbl_8055F12C;
