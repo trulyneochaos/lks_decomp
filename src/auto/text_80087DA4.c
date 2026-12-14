@@ -21,7 +21,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void v13();
+    virtual void v13(int arg, int result);
     virtual void v13(CItem* it, int arg);
     virtual void v14(int x, int arg);
     virtual void v15(CItem* it, int arg);
@@ -35,8 +35,8 @@ extern "C" int fn_80086310(CItem* self);
 
 extern "C" void fn_80087DA4(COwner* self, CItem* it, int arg)
 {
-    if (it == 0) {
-        return;
+    if (it != 0) {
+        CVt* vt = self->unk8;
+        vt->v14(fn_80086310(it), arg);
     }
-    self->unk8->v15(it, fn_80086310(it));
 }
