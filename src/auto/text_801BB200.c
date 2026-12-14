@@ -10,3 +10,4 @@ typedef struct {
 
 extern float lbl_8055B9D0;
 extern float lbl_8055B99C;
+extern char lbl_80471958[];
