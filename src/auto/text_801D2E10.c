@@ -68,7 +68,10 @@ int fn_801D2E10(int *p)
   }
   else
   {
-    t1 = lbl_80473058;
+    t1.name[0] = lbl_80473058.name[0];
+    t1.name[1] = lbl_80473058.name[1];
+    t1.name[2] = lbl_80473058.name[2];
+    t1.name[3] = lbl_80473058.name[3];
     sprintf(buf1, lbl_8049D6D8, (&t1)->name[p[0]]);
     if (lbl_805575D8 != 0)
     {
@@ -85,7 +88,10 @@ int fn_801D2E10(int *p)
   }
   else
   {
-    t2 = lbl_80473058;
+    t2.name[0] = lbl_80473058.name[0];
+    t2.name[1] = lbl_80473058.name[1];
+    t2.name[2] = lbl_80473058.name[2];
+    t2.name[3] = lbl_80473058.name[3];
     new_var = &p[2];
     sprintf(buf2, lbl_8049D6D8, t2.name[*new_var]);
     if (lbl_805575D8 != 0)
