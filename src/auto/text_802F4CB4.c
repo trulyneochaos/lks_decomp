@@ -12,6 +12,12 @@ struct G3dObj {
     void *vtable;
 };
 
+struct G3dObjVtbl {
+    void *slots[7];
+    TypeObj (*GetTypeObj)(G3dObj *);
+    const char *(*GetTypeName)(G3dObj *);
+};
+
 extern int GetTypeObj__Q34nw4r3g3d6ScnMdlCFv(void *);
 int fn_802F4CB4(void *self)
 {
