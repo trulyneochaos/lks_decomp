@@ -28,6 +28,22 @@ struct Entry8017A6F4 {
     static void operator delete(void *p, void *heap) { fn_8007347C(p, heap); }
 };
 
+static inline void *AddEntry8017A6F4(char *mgr, const void *temp)
+{
+    void *result;
+    if (!((unsigned char *)mgr)[0x34]) result = 0;
+    else {
+        void *heap = mgr + 16;
+        void *p = new (heap) Entry8017A6F4;
+        if (!p) result = 0;
+        else {
+            memcpy(p, temp, 0x94);
+            result = fn_8008FBA8(mgr, p);
+        }
+    }
+    return result;
+}
+
 extern "C" int fn_8017A6F4(void *, int arg)
 {
     if (arg != 1)
@@ -44,18 +60,10 @@ extern "C" int fn_8017A6F4(void *, int arg)
         fn_800C1090(temp, type, 0);
         char *mgr = fn_80059AB4() + 0x1614;
         void *result;
-        if (!(unsigned char)mgr[0x34]) result = 0;
+        if (!((unsigned char *)mgr)[0x34]) result = 0;
         else {
             void *heap = mgr + 16;
-            void *p = fn_800733DC(sizeof(temp), heap);
-            if (p) {
-                try {
-                    fn_800C1014(p);
-                } catch (...) {
-                    fn_8007347C(p, heap);
-                    throw;
-                }
-            }
+            void *p = new (heap) Entry8017A6F4;
             if (!p) result = 0;
             else {
                 memcpy(p, temp, sizeof(temp));
