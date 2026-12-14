@@ -5,4 +5,46 @@ typedef struct {
     float f4;
     int f8;
     float *fc;
+    int f10;
+    float *f14;
 } Obj801CCE5C;
+
+extern char *lbl_80472DE8[];
+extern char lbl_8049D6D8[];
+extern char lbl_8049D6C8[];
+extern const char *lbl_80555040;
+extern int lbl_805575D8;
+extern void *lbl_805575DC;
+extern void OSReport(const char *, ...);
+extern int sprintf(char *, const char *, ...);
+extern void fn_804514D0(float *, float *, float);
+extern float lbl_8055BD10, lbl_8055BD14;
+int fn_801CCE5C(Obj801CCE5C *obj)
+{
+    char buf[0x10];
+    char msg[0x100];
+    char *tbl[4];
+    float a, b;
+
+    if (obj->f0 == 1) {
+        return obj->f4;
+    }
+    *tbl = lbl_80472DE8[0];
+    tbl[1] = lbl_80472DE8[1];
+    tbl[2] = lbl_80472DE8[2];
+    tbl[3] = lbl_80472DE8[3];
+    sprintf(msg, lbl_8049D6D8, tbl[obj->f0 - 1]);
+    if (lbl_805575D8 != 0) {
+        ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, msg);
+    }
+    OSReport(lbl_8049D6C8, msg);
+    OSReport(lbl_80555040);
+    fn_804514D0(&a, &b, lbl_8055BD10 * lbl_8055BD14);
+    if (obj->f8 == 3 && obj->fc != 0 && obj->fc[0] == 1) {
+        obj->fc[1] = b;
+    }
+    if (*(int *)&obj[1] == 3 && obj->fc + 2 != 0 && obj->fc[2] == 1) {
+        obj->fc[3] = a;
+    }
+    return 1;
+}
