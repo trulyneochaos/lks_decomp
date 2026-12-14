@@ -11,6 +11,12 @@
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 
+extern char lbl_804A91B4[];
+extern char lbl_804A9190[];
+extern char lbl_804A9154[];
+extern char lbl_804A9130[];
+extern char lbl_8047AC88[];
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
