@@ -1,8 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static const int s_base1000 = 1000;
-static const int s_base100 = 100;
+static volatile int s_base1000 = 1000;
+static volatile int s_base100 = 100;
 
 int fn_8018C080(int value, int *out1, int *out2)
 {
