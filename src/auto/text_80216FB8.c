@@ -12,3 +12,16 @@ typedef struct {
 
 extern void *fn_8005FE94(int);
 extern Data80216FB8 *fn_801BE098(void *);
+
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+void fn_80216FB8(void *self, Output80216FB8 *out)
+{
+    Data80216FB8 data = *fn_801BE098(fn_8005FE94(0));
+    out->y = data.f;
+    out->z = data.g;
+    out->x = data.h;
+    out->flags[0] = data.c != 0;
+    out->flags[1] = data.a != 0;
+    out->flags[2] = data.b != 0;
+}
