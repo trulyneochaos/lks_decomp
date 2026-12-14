@@ -23,42 +23,43 @@ extern float lbl_8055BF74;
 
 extern void OSReport(const char *, ...);
 extern void fn_800AEE70(void);
-extern void fn_800B0754(float, int *);
-extern void fn_801813B0(unsigned int *, int *);
+extern void fn_800B0754(float, int *);extern void fn_801813B0(unsigned int *, int *);
 extern int fn_8011E74C(void);
 
 int fn_801ECA60(Subst *p, int kind, int *out)
 {
-    char buf[0x10];
-    char buf2[0x40];
+    char buf[0x40];
     float f;
-    int flag;
+    unsigned int sub;
+    unsigned int dst;
+    unsigned int *ptr;
     void (*cb)(char *, char *);
 
     if (kind != 5)
         return 0;
 
     fn_801813B0(&p->sub, out);
-    flag = 0;
-    if (p->sub == 1) {
+    sub = p->sub;
+    if (sub == 1) {
         f = p->value;
     } else {
-        sprintf(buf2, "Illegal substitution from '%s' to '%s'", lbl_80473548[0], lbl_80473548[p->sub]);
+        sprintf(buf, "Illegal substitution from '%s' to '%s'", (char *)lbl_80473548[0], (char *)lbl_80473548[sub]);
         cb = (void (*)(char *, char *))lbl_805575D8;
         if (cb != 0)
-            cb((char *)lbl_805575DC, buf2);
-        OSReport("tfsVMStack:%s\n", buf2);
+            cb((char *)lbl_805575DC, buf);
+        OSReport("tfsVMStack:%s\n", buf);
         OSReport((char *)lbl_80555040);
         f = lbl_8055BF74;
         fn_800AEE70();
     }
     fn_800B0754(f, out);
-    if (p->id == 3 && p->ptr != 0)
-        flag = 1;
-    if (flag)
+    ptr = p->ptr;
+    dst = 0;
+    if (p->id == 3 && ptr != 0)
+        dst = 1;
+    if (dst)
         return 0;
-    if (*p->ptr == 0) {
-        *p->ptr = 1;
-    }
+    if (*ptr == 0)
+        *ptr = 1;
     return 1;
 }
