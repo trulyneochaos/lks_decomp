@@ -2228,9 +2228,16 @@ void cbForNandCreate(int result)
     if (result != 0) {
         if (result == -6) {
             ExistFlag = 1;
-            if (NANDPrivateOpenAsync(lbl_804C0570, NandInfo, 3, cbForNandOpen, NandCb) != 0
-                && Callback != 0) {
-                Callback(2, 0);
+        }
+        if (result == -6) {
+            if (NANDPrivateOpenAsync(lbl_804C0570, NandInfo, 3, cbForNandOpen, NandCb) != 0) {
+                if (Callback != 0) {
+                    Callback(2, 0);
+                }
+            } else {
+                if (Callback != 0) {
+                    Callback(2, 0);
+                }
             }
         }
     }
@@ -2239,13 +2246,14 @@ void cbForNandCreate(int result)
 void __DVDStoreErrorCode(unsigned int error, void (*cb)(void))
 {
     unsigned int *p;
-    unsigned int timeBase;
+    unsigned long long start;
+    unsigned long long timeBase;
 
     p = (unsigned int *)__ErrorInfo;
     p[2] = error;
-    OSGetTime();
+    start = OSGetTime();
     timeBase = *(unsigned int *)0x800000f8;
-    p[3] = __div2i(0, 0, timeBase >> 2, 0);
+    p[3] = (unsigned int)(start / (timeBase >> 2));
     Callback_80557F20 = cb;
     DVDLowPrepareStatusRegister(cbForPrepareStatusRegister);
 }
