@@ -3,9 +3,9 @@
 
 #pragma optimize_for_size on
 void __dl__FPv(void *);
-void *dtor_8007BDF4(void *, short);
-void *dtor_8007BDB4(void *, short);
-void *dtor_8007FDF4(void *, short);
+void *dtor_8007BDF4(void *, int);
+void *dtor_8007BDB4(void *, int);
+void *dtor_8007FDF4(void *, int);
 void *dtor_8007BD74(void *);
 void __destroy_arr(void *, void *, int, int);
 #pragma optimize_for_size on
