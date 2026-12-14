@@ -820,7 +820,7 @@ int TRKReadUARTN(void *arg0, int arg1);
 
 extern unsigned long strnlen(const char *, unsigned long);
 extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
-extern int IOS_Seek(int);
+extern int IOS_Seek();
 extern int IOS_SeekAsync(int, void *, int, int (*)(int, void *), void *);
 #pragma push
 #pragma optimize_for_size off
@@ -1182,6 +1182,30 @@ int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int
     }
     return IOS_IoctlvAsync(__fsFd_80557268, 4, numIn, numOut, request, _isfsFuncCb, request);
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma optimize_for_size on
+int ISFS_Delete(const char* path)
+{
+    char* request;
+    unsigned long len;
+    int result;
+    if (!path || __fsFd_80557268 < 0)
+        return -101;
+    len = strnlen(path, 64);
+    if (len == 64)
+        return -101;
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (!request)
+        return -118;
+    memcpy(request, path, len + 1);
+    result = IOS_Ioctl(__fsFd_80557268, 7, request, 64, 0, 0);
+    if (request)
+        iosFree(hId_80558304, request);
+    return result;
+}
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
@@ -1617,27 +1641,28 @@ int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *co
 
 int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context)
 {
-    unsigned int *packet;
-    unsigned int **volatile out = &packet;
+    unsigned int *request;
+    unsigned int *volatile *out = &request;
     int result = 0;
     if (!out) {
         result = -4;
     } else {
-        packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        *out = packet;
         if (!packet) {
             result = -0x16;
         } else {
             packet[8] = (unsigned int)callback;
-            packet[9] = (unsigned int)context;
-            packet[10] = 0;
+            (*out)[9] = (unsigned int)context;
+            (*out)[10] = 0;
             packet[0] = 7;
             packet[2] = fd;
         }
     }
     if (!result) {
-        result = __ios_Ioctlv(packet, cmd, numIn, numOut, vector);
+        result = __ios_Ioctlv(request, cmd, numIn, numOut, vector);
         if (!result)
-            result = __ios_Ipc2(packet, callback);
+            result = __ios_Ipc2(request, callback);
     }
     return result;
 }
