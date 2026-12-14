@@ -15,6 +15,11 @@ extern unsigned short lbl_80557998;
 extern int lbl_80557994;
 #pragma cplusplus on
 extern "C" void fn_803C7660(int a, int b, int c);
+struct Unit80208080 {
+    int pad[4];
+    int ids[4];
+};
+
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
