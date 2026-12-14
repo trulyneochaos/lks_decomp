@@ -24,8 +24,28 @@ struct CompareObj {
 typedef struct {
     char pad[0x19];
     unsigned char f19;
-    char str[0x20];
+    char str[8];
     int f3c;
     int f40;
     int f44;
 } Obj;
+
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" int fn_802C4600(Obj *self, CompareObj *other)
+{
+    if (self->f19 != 0x32)
+        return 0;
+    if (other->getType() != 8)
+        return 0;
+    if (self->f3c != other->f3c)
+        return 0;
+    if (self->f40 != other->f40)
+        return 0;
+    if (self->f44 != other->f44)
+        return 0;
+    if (strcmp(self->str, other->str) != 0)
+        return 0;
+    other->f0 = 1;
+    return 1;
+}
