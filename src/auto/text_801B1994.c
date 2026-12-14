@@ -8,7 +8,7 @@ extern void fn_802C52B4(void *, int, void *);
 extern void fn_802C5318(void *, void *);
 extern void *fn_8016FEB0(void *);
 extern float fn_8016F998(void *);
-extern void fn_802C53B8(void *, int, float);
+extern void fn_802C53B8(void *, int);
 extern unsigned int lbl_804D846C[];
 #define NAN (*(float *)lbl_804D846C)
 typedef struct Data801B1994 { int id; float f; int a, b, c; } Data801B1994;
@@ -35,10 +35,10 @@ int fn_801B1994(char *self, int arg, int kind) {
         t[2] = buf[2];
         fn_802C5318(data, t);
     }
+    n = (int)fn_8016FEB0(self + 0x20);
     f1 = fn_8016F998(self + 0x28);
     f2 = fn_8016F998(self + 0x30);
-    n = (int)fn_8016FEB0(self + 0x20);
-    fn_802C53B8(data, n - 1, f1);
+    fn_802C53B8(data, n - 1);
     fn_802C53D8(data, fn_80072160((char *)&lbl_804D846C, f2));
     if (arg > 8) {
         fn_802C5540(data, fn_8016FEB0(self + 0x40));
