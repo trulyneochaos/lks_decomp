@@ -5,7 +5,7 @@ int fn_8016FEB0(void *);
 void fn_8016F998(float *);
 void *fn_80186BE4(void);
 void *fn_801870AC(void *, int);
-void fn_801868EC(void *, double, int);
+void fn_801868EC(void *, float, int);
 extern float D_81808100;
 int fn_80174F4C(void *self, int mode)
 {
@@ -24,6 +24,6 @@ int fn_80174F4C(void *self, int mode)
         b = fn_8016FEB0((char *)self + 0x10);
     }
     p = fn_801870AC(fn_80186BE4(), a);
-    fn_801868EC(p, *(float *)&D_81808100, b);
+    fn_801868EC(p, D_81808100, b);
     return 1;
 }
