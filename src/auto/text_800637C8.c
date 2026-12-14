@@ -7,7 +7,7 @@ static inline void put(char *p, int v)
 }
 
 typedef struct {
-    char _0[4];
+    char _0[0xc];
     int (*fn)(void *, int);
 } Sub20;
 
