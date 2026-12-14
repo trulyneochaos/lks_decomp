@@ -13,6 +13,7 @@ public:
 	int SetDBFile(char* file, int size);
 	int GetKingdomPlanElementImageType(int index, int type);
 	int GetKingdomPlanElementValType(int index, int type);
+	int GetKingsomPlanElementNameType(int index, int type);
 	int GetElemVal();
 	void* mPackFile;
 	char* mListName;
@@ -122,6 +123,31 @@ extern "C" char* CDPMenuKingdomPlanDataBase::GetListImage(int index)
 int CDPMenuKingdomPlanDataBase::GetElemVal()
 {
 	return (int)fn_8029EFF0(mValCount, mVal, 0x40);
+}
+
+int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementValType(int index, int type)
+{
+	int elemNum = 0;
+	unsigned int elemIndex = 0;
+	unsigned int count;
+
+	for (;;) {
+		count = mValCount;
+		if (!(elemIndex < count)) break;
+		if (!(elemNum < (unsigned int)index)) {
+			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, lbl_80485858, count, elemIndex);
+			elemIndex = 0;
+		}
+		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
+			if ((unsigned int)elemNum == (unsigned int)index) {
+				return (int)fn_8029EFA4(elemIndex, mElemText);
+			}
+			elemNum++;
+		}
+		elemIndex++;
+	}
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x103, lbl_804AD084, index, type);
+	return 0;
 }
 
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
