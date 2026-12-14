@@ -3,7 +3,7 @@
 
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
-extern char lbl_80555040[];
+extern const char *lbl_80555040;
 typedef struct { int n[4]; } NameTbl;
 extern const NameTbl lbl_80466690;
 extern int lbl_805575D8;
@@ -21,10 +21,11 @@ void OSReport(const char *fmt, ...);
 int fn_80122A28(char *self, int a, int type)
 {
     char out[0x48];
+    int ret = 0;
 
     if (a == type) {
-        if (*(int *)(self + ((a - 1) << 3)) == 0) {
-            return 1;
+        if (*(int *)(self + ((type - 1) << 3)) == 0) {
+            ret = *(int *)(self + ((type - 1) << 3) + 4);
         }
     } else {
         NameTbl t = lbl_80466690;
@@ -34,7 +35,8 @@ int fn_80122A28(char *self, int a, int type)
         }
         OSReport(lbl_8049D6C8, out);
         OSReport(lbl_80555040);
+        ret = fn_800B3E98(*(int *)(*(int *)lbl_80557778 + 0xc));
     }
-    return 0;
+    return ret;
 }
 #pragma global_optimizer reset
