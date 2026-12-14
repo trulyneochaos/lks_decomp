@@ -10,6 +10,11 @@ extern int fn_800651A8(void);
 extern int fn_80067F60(int owner, int a, int id, int b, int c);
 extern void fn_8013C20C(int *obj, float value);
 extern short lbl_8055AA38;
+
+typedef struct FloatVec4 {
+    float x, y, z, w;
+} FloatVec4;
+
 int fn_8013E854(char *self, int *p, unsigned int n)
 {
     int *cursor = p;
