@@ -23,8 +23,3 @@ void fn_80157ADC(void *a, void *b, void *c, int *src, int *out) {
         *out = t;
     }
 }
-typedef struct {
-    int v0;
-    int v1;
-    int v2;
-} Vec3;
