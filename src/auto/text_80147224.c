@@ -34,7 +34,7 @@ extern "C" void fn_80148B54(void *, int);
 extern "C" int fn_801336B4(void *, void *);
 extern "C" float fn_801479EC(void *);
 extern "C" float fn_8007235C(float);
-extern "C" void fn_80152504(void *, float);
+extern "C" void fn_80152504(float *, float, float);
 extern void *lbl_80557800;
 extern float lbl_8055A8E4;
 
@@ -61,5 +61,5 @@ extern "C" void fn_80147224(Cls80147224 *p, int arg)
   p->field_e4 = v + 1;
   p->field_e8 = fn_801479EC(p);
   p->field_e8 = fn_8007235C(p->field_e8);
-  fn_80152504(&p->field_1c, lbl_8055A8E4);
+  fn_80152504((float *)((char *)p + 0x1c), lbl_8055A8E4, lbl_8055A8E4);
 }
