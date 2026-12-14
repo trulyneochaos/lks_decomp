@@ -20,15 +20,18 @@ typedef struct {
 typedef struct {
     double v[6];
 } D6;
+typedef struct Obj {
+    void** vt;
+} Obj;
 #pragma use_lmw_stmw on
 void fn_802D1A88(char* self, void* other)
 {
-    V3 a;
-    V3 b;
-    V9 list;
+    V3 a = a;
+    V3 b = b;
+    V9 list = list;
+    V3 c;
     void* p;
     char buf[0x48];
-    int i;
 
     fn_800BD5B0(buf);
     p = (void*)fn_80056288((int)fn_80198F30());
@@ -38,9 +41,12 @@ void fn_802D1A88(char* self, void* other)
         (*(void (**)(void*, V3*))((char*)*(void**)p + 0x18))(p, &a);
         (*(void (**)(void*, V3*))((char*)*(void**)p + 0x20))(p, &b);
     }
-    list.v[0] = b;
-    list.v[1] = a;
-    list.v[2] = b;
+    c = b;
+    list.v[0] = c;
+    c = a;
+    list.v[1] = c;
+    c = b;
+    list.v[2] = c;
     fn_800BD678(buf, &list.v[0], &list.v[1], &list.v[2], (int)other);
     fn_8019E5D0((char*)fn_80059AB4());
     fn_802D1B94(self, buf);
