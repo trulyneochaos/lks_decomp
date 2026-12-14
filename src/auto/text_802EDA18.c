@@ -10,14 +10,10 @@ void fn_802EDA18(float *p, float v)
 
 void fn_802EDA24(float *p)
 {
-    float v = p[1];
-    float k = lbl_8055E1D4;
-
-    if (v > k) {
-        v = v - p[2];
-        p[1] = v;
-        if (v < k)
-            p[1] = k;
+    if (p[1] > lbl_8055E1D4) {
+        p[1] = p[1] - p[2];
+        if (p[1] < lbl_8055E1D4)
+            p[1] = lbl_8055E1D4;
     }
 }
 
