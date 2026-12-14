@@ -30,6 +30,7 @@ void fn_802D1A88(char* self, void* other)
     V3 a;
     V3 b;
     V9 list;
+    V9 list2;
     Obj* p;
     char buf[0x48];
 
