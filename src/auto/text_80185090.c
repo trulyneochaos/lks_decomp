@@ -20,6 +20,9 @@ struct Unk80185090_Arr {
     ~Unk80185090_Arr();
 };
 
+inline Unk80185090_Arr::Unk80185090_Arr() { ::fn_801851C0(); }
+inline Unk80185090_Arr::~Unk80185090_Arr() { ::fn_801851C0(); }
+
 struct Unk80185090 {
     void *unk_0;
     void *unk_4;
