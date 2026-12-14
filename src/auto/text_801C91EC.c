@@ -11,9 +11,7 @@ public:
 
 typedef struct { unsigned short a; unsigned short b; } Msg801C91EC;
 
-extern "C" void fn_801C91EC(Obj801C91EC *self, Msg801C91EC *msg);
-
-void fn_801C91EC(Obj801C91EC *self, Msg801C91EC *msg) {
+extern "C" void fn_801C91EC(Obj801C91EC *self, Msg801C91EC *msg) {
     if (msg->a >> 8 == 0x1c) {
         Msg801C91EC copy;
         copy = *msg;
