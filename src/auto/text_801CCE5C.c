@@ -30,10 +30,10 @@ float fn_801CCE5C(Obj801CCE5C *obj)
     if (obj->f0 == 1) {
         return obj->f4;
     }
-    ((int *)tbl)[0] = *(int *)(lbl_80472DE8 + 0);
-    ((int *)tbl)[1] = *(int *)(lbl_80472DE8 + 4);
-    ((int *)tbl)[2] = *(int *)(lbl_80472DE8 + 8);
-    ((int *)tbl)[3] = *(int *)(lbl_80472DE8 + 12);
+    ((char **)tbl)[0] = (char *)(*(int *)(lbl_80472DE8 + 0));
+    ((char **)tbl)[1] = (char *)(*(int *)(lbl_80472DE8 + 4));
+    ((char **)tbl)[2] = (char *)(*(int *)(lbl_80472DE8 + 8));
+    ((char **)tbl)[3] = (char *)(*(int *)(lbl_80472DE8 + 12));
     sprintf(msg, lbl_8049D6D8, tbl[obj->f0 - 1]);
     if (lbl_805575D8 != 0) {
         ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, msg);
