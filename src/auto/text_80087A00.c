@@ -29,10 +29,10 @@ void fn_80087A00(void* p, float amount) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (i == *(unsigned char*)((char*)p + 0x14)) {
-            q[0] += delta;
-        } else {
+        if (i != *(unsigned char*)((char*)p + 0x14)) {
             q[0] -= delta;
+        } else {
+            q[0] += delta;
         }
         v = q[0];
         if (v > lbl_80558B20) {
@@ -53,7 +53,7 @@ void fn_80087ACC(void* p, unsigned char index, int flag) {
         return;
     }
     if (idx >= 0 && idx < 4) {
-        *(float*)((char*)p + idx*4) = lbl_80558B20;
+        ((float*)p)[idx] = lbl_80558B20;
     }
     for (i = 0; i < 4; i++) {
         if (i != *(unsigned char*)((char*)p + 0x14) && i >= 0 && i < 4) {
