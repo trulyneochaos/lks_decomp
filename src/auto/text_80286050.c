@@ -28,9 +28,11 @@ struct List
 void fn_80286050(char *self)
 {
     char *pool;
-    void *lock;
     char *node;
     int prio;
+    void *iter[2];
+    char *arg;
+    int prio2;
 
     prio = *(unsigned char *)(self + 0x8c) + *(int *)(self + 0x48);
     if (prio > 0x7f) {
@@ -39,22 +41,21 @@ void fn_80286050(char *self)
         prio = prio < 0 ? 0 : prio;
     }
     pool = *(char **)(self + 0x284);
-    lock = pool + 0x10;
-    OSLockMutex(lock);
+    iter[0] = pool + 0x10;
+    OSLockMutex(iter[0]);
     if (!self) Panic__Q24nw4r2dbFPCciPCce(lbl_804A97B0, 0x233, lbl_804A978C);
-    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(pool + 4, self + 0xe0);
-    for (node = *(char **)(pool + 8); node != (pool + 8); node = *(char **)node) {
-        int prio2;
+    arg = self + 0xe0;
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(pool + 4, arg);
+    node = *(char **)(pool + 8);
+    while (node != (pool + 8)) {
         if (!node) Panic__Q24nw4r2dbFPCciPCce(lbl_804A9780, 0x23d, lbl_804A975C);
         prio2 = *(unsigned char *)(node - 0x54) + *(int *)(node - 0x98);
-        if (prio2 > 0x7f) {
-            prio2 = 0x7f;
-        } else {
-            prio2 = prio2 < 0 ? 0 : prio2;
-        }
+        prio2 = prio2 > 0x7f ? 0x7f : (prio2 < 0 ? 0 : prio2);
         if (prio < prio2) break;
+        node = *(char **)node;
     }
     if (!self) Panic__Q24nw4r2dbFPCciPCce(lbl_804A97B0, 0x233, lbl_804A978C);
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(pool + 4, (void *)0, (void *)0);
-    OSUnlockMutex(lock);
+    iter[1] = node;
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(pool + 4, iter, arg);
+    OSUnlockMutex(iter[0]);
 }
