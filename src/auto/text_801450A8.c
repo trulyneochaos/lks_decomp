@@ -20,21 +20,14 @@ static inline char *findEntry(char *table, int id)
 int fn_801450A8(void *self, int id, int arg, float *out, float *angle)
 {
     float pos[4];
-    char *table, *entry;
-    unsigned int i;
+    char *entry;
     if (!out) return 0;
     if (fn_80067F0C(fn_800651A8(), pos, id, arg)) {
         fn_8004BDB4(out, pos);
         if (angle) *angle = pos[3];
         return 1;
     }
-    table = fn_8020A620();
-    for (i = 0; i < *(unsigned int *)(table + 0x1c); i++) {
-        entry = *(char **)(table + 0x20) + i * 0x2c;
-        if (id == *(int *)(entry + 4)) goto found;
-    }
-    entry = 0;
-found:
+    entry = findEntry(fn_8020A620(), id);
     if (entry) {
         out[0] = *(float *)(entry + 12);
         out[1] = *(float *)(entry + 16);
