@@ -3,7 +3,7 @@
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-template <class T> T *dcast(void *p)
+template <class T> T *dcast(int p)
 {
     return (T *)p;
 }
