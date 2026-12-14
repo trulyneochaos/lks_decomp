@@ -2119,26 +2119,18 @@ void __GXPEInit(void)
     *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
 }
 
+void fn_803C0F00(unsigned int);
 void __GXSendFlushPrim(void)
 {
-    unsigned int v;
-    unsigned int n;
-    unsigned int i;
-    unsigned int j;
-    volatile unsigned int* p;
+    unsigned int numD;
+    int i;
 
-    n = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
+    numD = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
     *(volatile unsigned char*)0xCC008000 = 0x98;
     *(volatile unsigned short*)0xCC008000 = *(unsigned short*)((char*)__GXData + 4);
-    if (n != 0) {
-        p = (volatile unsigned int*)0xCC008000;
-        for (j = 0; j < (n & ~31); j += 32) {
-            for (i = 0; i < 8; i++) {
-                *p = 0;
-            }
-        }
-        for (i = 0; i < ((n - j) >> 2); i++) {
-            *p = 0;
+    if (numD != 0) {
+        for (i = 0; i < numD; i += 4) {
+            *(volatile unsigned int*)0xCC008000 = 0;
         }
     }
     *(unsigned short*)((char*)__GXData + 2) = 1;
