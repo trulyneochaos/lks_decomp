@@ -14,10 +14,13 @@ typedef struct S_8008AA80_vt {
     void **vtable;
 } S_8008AA80_vt;
 #pragma cplusplus on
-class C_8008AA80 {
+class C_8008AA80Base {
 public:
     virtual void v08();
     virtual void v0C();
+};
+class C_8008AA80 : public C_8008AA80Base {
+public:
     virtual void v10();
     virtual void v14();
     virtual void v18();
@@ -44,22 +47,22 @@ public:
 #pragma cplusplus reset
 extern void fn_80156F28(void *);
 extern int fn_8008B034(void *, int);
-void fn_8008AA80(S_8008AA80 *self)
+#pragma cplusplus on
+extern "C" void fn_8008AA80(S_8008AA80 *self)
 {
+    C_8008AA80 *p = (C_8008AA80 *)self;
     struct {
         void *vtable;
         S_8008AA80 *self;
     } sp8;
-    void **vtable;
 
     fn_80156F28(&sp8);
     sp8.vtable = lbl_80498DA0;
     sp8.self = self;
-    vtable = self->vtable;
-    (*(void (**)(S_8008AA80 *, void *))(vtable[3]))(self, &sp8);
-    vtable = self->vtable;
-    (*(void (**)(S_8008AA80 *))(vtable[4]))(self);
+    p->v20(&sp8);
+    p->v28();
     if (self->unk6C != 0 && fn_8008B034(self, 0xffff) == 0) {
         self->unk6C = 0;
     }
 }
+#pragma cplusplus reset
