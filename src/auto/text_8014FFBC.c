@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
-class V8014FFBC { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual short v10(); };
+class V8014FFBC { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual short v9(); virtual short v10(); };
 struct S8014FFBC { char pad[4]; V8014FFBC *o; char pad2[0x6c]; unsigned int flags; };
 extern "C" void fn_80150294(S8014FFBC *);
 extern "C" int fn_8014FA54(S8014FFBC *);
@@ -19,7 +19,6 @@ extern "C" int fn_8014FFBC(S8014FFBC *self, int a)
 {
     int r;
     int *o;
-    int g;
 
     fn_80150294(self);
     r = 0;
@@ -27,8 +26,7 @@ extern "C" int fn_8014FFBC(S8014FFBC *self, int a)
         r = fn_8014FA54(self);
     if (r != 0)
         return r;
-    g = (int)lbl_80557800;
-    o = (int *)fn_8014E8E0((void *)g, self->o->v10());
+    o = (int *)fn_8014E8E0(lbl_80557800, self->o->v10());
     if (o != 0)
         o = (int *)fn_8014D68C(o, 0);
     if (fn_802302B8(o) != 0)
