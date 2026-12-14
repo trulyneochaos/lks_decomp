@@ -4077,12 +4077,12 @@ int fn_8043C6CC(void* self)
 void fn_80439890(void *, int, unsigned int *);
 void fn_8043A6C0(void *, int);
 void fn_8043B180(void *, int);
-void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
 {
-    void *object = self[1];
-    void **table = *(void ***)object;
-    void *result = ((void *(*)(void *))table[10])(object);
-    int value = ((int (*)(void *))(*(void ***)result)[25])(result);
+    GuiManager8043 *manager = (GuiManager8043 *)self[1];
+    int value = manager->getComponent()->getValue();
     void *context = self[2];
 
     switch (event) {
@@ -4098,7 +4098,7 @@ void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
         break;
     }
 }
-
+#pragma pop
 void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
 {
     p[0x461] = a;
