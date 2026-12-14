@@ -5,14 +5,12 @@ extern void OSInitMutex(void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void __construct_array(void *obj, void *ctor, void *dtor, int size, int count);
 extern void fn_8027943C(void *);
-extern int fn_80280390();
 extern int __ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(void);
-extern void dtor_80293BEC();
 extern void dtor_80293BEC(void *);
 extern unsigned char lbl_80557B04;
 extern char lbl_804E0A50[], lbl_8047E4CC[];
 extern char lbl_804AA670[], lbl_804AA6F8[];
-extern int fn_80280390(void *, void *, int, int);
+extern unsigned fn_80280390(void *, void *, int, int);
 int fn_802939E4(char *self)
 {
     int zero = 0;
@@ -34,11 +32,11 @@ int fn_802939E4(char *self)
     __construct_array(self + 0x1a0, __ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, dtor_80293BEC, 0x34, 0x20);
     *(int *)(self + 0x824) = zero;
     if (lbl_80557B04 == 0) {
-        OSInitMutex((void *)0x804E0A50);
+        OSInitMutex(lbl_804E0A50);
         lbl_80557B04 = 1;
     }
     if (fn_80280390(self + 0x19c, self + 0x1a0, 0x680, 0x34) != 0x20) {
-        Panic__Q24nw4r2dbFPCciPCce((char *)0x8047E4CC, 0x52, (char *)0x8047E4CC + 0x13);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0x52, lbl_8047E4CC + 0x13);
     }
     return (int)self + 0;
 }
