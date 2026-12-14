@@ -1,6 +1,6 @@
 typedef struct Obj {
     int x;
-    int pad[6];
+    int pad[9];
     int *y;
 } Obj;
 
@@ -9,12 +9,12 @@ typedef struct Obj {
 
 extern void fn_800F0F2C(void *self);
 void fn_800F0F2C();
-void fn_800F102C(void *self)
+void fn_800F102C(Obj *self)
 {
-    void *p = *(void **)((char *)self + 0x28);
+    int *p;
 
-    if (p != 0) {
+    if ((p = self->y) != 0) {
         *(signed char *)((char *)p + 0x20) = 0;
+        fn_800F0F2C(self);
     }
-    fn_800F0F2C(self);
 }
