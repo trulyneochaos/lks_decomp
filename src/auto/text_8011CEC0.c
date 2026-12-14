@@ -43,5 +43,4 @@ extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *, int);
 extern int fn_800EC75C(void *, int);
 extern void fn_800EC728(void *, int, int);
-extern int lbl_80557770;
-extern int lbl_80557774;
+
