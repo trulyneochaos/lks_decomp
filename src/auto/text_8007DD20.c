@@ -46,7 +46,7 @@ int fn_8007DD20(char *self, char *entry)
             return 0;
         }
     }
-    fn_8007FC28(self, entry);
+    fn_8007FC28(*(void **)entry, entry + 4);
     fn_8007FBD8(self, entry);
     fn_8007D9F4(self, entry, 0);
     return 1;
