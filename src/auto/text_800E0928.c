@@ -9,6 +9,7 @@ typedef struct Vec3_800E0928 {
 
 typedef struct Unk_800E0928 {
     Vec3_800E0928 offset;
+    int unk_0xC;
     int timer;
 } Unk_800E0928;
 
