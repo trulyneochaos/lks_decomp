@@ -4,8 +4,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 
 typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
+    u16 unk0;
+    u16 unk2;
     void *unk4;
 } S8020E134;
 
