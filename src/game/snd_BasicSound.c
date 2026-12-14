@@ -3,7 +3,9 @@
 
 // --- auto/text_80279B7C.c
 #pragma push
-
+extern char lbl_804A8EC8[];
+extern char lbl_80479FC0[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma pop
 
 // --- auto/text_80279CD8.c
