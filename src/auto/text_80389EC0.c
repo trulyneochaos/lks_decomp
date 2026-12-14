@@ -56,9 +56,9 @@ typedef struct
 {
     u8 pad[0x4c];
     Vec2 mPos;
-    u8 pad1[0x78];
+    u8 pad1[0x88];
     void *mpMaterial;
-    u8 pad2[0x78];
+    u8 pad2[0xb8];
     Color mVtxColors[4];
     TexCoordAry mTexCoordAry;
     u8 pad3[4];
@@ -79,12 +79,13 @@ void DrawSelf__Q34nw4r3lyt7PictureFRCQ34nw4r3lyt8DrawInfo(PictureData *self, voi
 {
     Pane *pane = (Pane *)self;
     Vec2 base;
-    Color colors[4];
     Color *pColors;
     Vec2 (*coords)[4];
     int bModulate;
 
-    ((void (*)(PictureData *, void *))(*(void ***)self)[7])(self, rInfo);
+    if (pane->mpMaterial != 0) {
+        ((void (*)(PictureData *, void *))(*(void ***)self)[7])(self, rInfo);
+    }
 
     bModulate = (int)IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(self->mVtxColors, pane->mGlbAlpha);
     ((void (*)(void *, Color *, int))(*(void ***)pane->mpMaterial)[3])(pane->mpMaterial, self->mVtxColors, bModulate);
@@ -92,5 +93,5 @@ void DrawSelf__Q34nw4r3lyt7PictureFRCQ34nw4r3lyt8DrawInfo(PictureData *self, voi
     fn_80389654(&base, self);
     pColors = bModulate ? self->mVtxColors : 0;
     coords = (Vec2 (*)[4])self->mTexCoordAry.mpData;
-    fn_80383230(&base, &base, self->mTexCoordNum, coords, pColors, pane->mGlbAlpha);
+    fn_80383230(&base, &self->mPos, self->mTexCoordNum, coords, pColors, pane->mGlbAlpha);
 }
