@@ -16,10 +16,10 @@ struct NodeStorage8008FEC8 {
 class Node8008FA1C : public NodeStorage8008FEC8 {
 public:
     int unk08;
-    int unk0C;
     unsigned int flags;
     virtual void v0();
     virtual void v1();
+    virtual void v1b();
     virtual void v2();
     virtual void v3();
     virtual void v4();
