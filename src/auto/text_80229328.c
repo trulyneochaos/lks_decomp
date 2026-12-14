@@ -18,6 +18,10 @@ struct Entry {
 
 extern "C" void fn_8022914C(Entry *);
 
+struct EntryVt {
+    virtual ~EntryVt();
+};
+
 extern "C" void fn_80229328(int *self, int a, int b, void *heap)
 {
     int i;
