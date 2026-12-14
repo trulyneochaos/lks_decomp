@@ -1125,6 +1125,15 @@ int OSDisableScheduler(void)
     return reschedule;
 }
 
+int OSEnableScheduler(void)
+{
+    int enabled = OSDisableInterrupts();
+    int reschedule = Reschedule_80557DD0;
+    Reschedule_80557DD0 = reschedule - 1;
+    OSRestoreInterrupts(enabled);
+    return reschedule;
+}
+
 extern volatile int RunQueueHint_80557DD4;
 extern int SelectThread(int);
 void __OSUnlockAllMutex(char *);
