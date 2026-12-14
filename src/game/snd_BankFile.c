@@ -16,6 +16,7 @@ extern char lbl_804A8E78[];
 extern char lbl_80556360[];
 extern char lbl_80556368[];
 extern char lbl_80556370[];
+extern char lbl_80556378[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void *fn_80298B38(int, int, void *);
 int fn_8027900C(int, int, int);
