@@ -29,7 +29,7 @@ void fn_802D5E2C(Scn *self, Draw *draw)
             fn(draw, draw->field3C - 1);
         }
         if (draw->fieldE8 == 0) {
-            int v = self->v1C(self);
+            int v = ((int (*)(char *))*(void **)((char *)self + 0x4))((char *)self + 0x4);
             draw->fieldE8 = v;
         }
         {
