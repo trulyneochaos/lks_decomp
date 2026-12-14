@@ -1,5 +1,14 @@
 extern unsigned char _speakerVolume;
 
+typedef struct RFC_CB_s {
+    unsigned char pad0[0x65];
+    unsigned char max_chan;
+    unsigned char pad66[0x398];
+    unsigned char scn;
+    unsigned char pad3ff[0xf];
+    unsigned char trace;
+} RFC_CB;
+
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
@@ -2658,8 +2667,10 @@ void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v)
 {
     unsigned char local[8];
     local[0] = v;
-    if (self[1] != 0 && (self[0x68] == 2 || self[0x68] == 3)) {
-        rfc_port_sm_execute((int)self, 0xf, (int)local);
+    if (self[1] != 0) {
+        if ((self[0x68] == 2) || (self[0x68] == 3)) {
+            rfc_port_sm_execute((int)self, 0xf, (int)local);
+        }
     }
 }
 #pragma global_optimizer reset
