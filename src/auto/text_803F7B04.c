@@ -2171,7 +2171,7 @@ int btm_is_sco_active(unsigned int a) {
 int btm_num_sco_links_active(void) {
     unsigned char *p = btm_cb;
     int n = 0;
-    unsigned short v;
+    int v;
     v = *(unsigned short*)(p + 0x185c);
     if (v < 7) { if (v >= 2) n = 1; }
     v = *(unsigned short*)(p + 0x1890);
@@ -2195,17 +2195,13 @@ int btm_is_sco_active_by_bdaddr(void* mac)
 #pragma optimize_for_size on
 int BTM_SecRegister(unsigned int* s)
 {
-    unsigned int a, b;
     unsigned int* d = (unsigned int*)(btm_cb + 0x190c);
-    a = s[0]; b = s[1];
-    d[0] = a;
-    d[1] = b;
-    a = s[2]; b = s[3];
-    d[2] = a;
-    d[3] = b;
-    a = s[4]; b = s[5];
-    d[4] = a;
-    d[5] = b;
+    d[0] = s[1];
+    d[1] = s[0];
+    d[2] = s[2];
+    d[3] = s[3];
+    d[4] = s[4];
+    d[5] = s[5];
     if (btm_cb[0x27c0] >= 4)
         ((void (*)(int, void*))LogMsg_0)(0xd0003, lbl_804CA8A8);
     return 1;
@@ -2318,7 +2314,7 @@ int btm_sec_is_bonding(unsigned int id)
     return 0;
 }
 
-int btm_sec_disconnect(unsigned int id, int arg)
+int btm_sec_disconnect(unsigned short id, int arg)
 {
     unsigned char* p = btm_find_dev_by_handle(id);
     unsigned char old;
@@ -2332,7 +2328,7 @@ int btm_sec_disconnect(unsigned int id, int arg)
     if (old == 5)
         return 1;
     p[0x7f] = 5;
-    if (btsnd_hcic_disconnect((unsigned short)id, arg))
+    if (btsnd_hcic_disconnect(id, arg))
         return 1;
     p[0x7f] = old;
     return 3;
@@ -2430,19 +2426,31 @@ void btu_hcif_connection_request_evt(unsigned char* p)
 {
     unsigned char a[6];
     unsigned char b[3];
-    a[5] = p[0];
-    a[4] = p[1];
-    a[3] = p[2];
-    a[2] = p[3];
-    a[1] = p[4];
-    a[0] = p[5];
-    b[2] = p[6];
-    b[1] = p[7];
-    b[0] = p[8];
-    if (p[9] == 1)
-        btm_sec_conn_req(a, b);
-    else
+    unsigned char t;
+    t = p[9];
+    if (t != 1) {
+        a[5] = p[0];
+        a[4] = p[1];
+        a[3] = p[2];
+        a[2] = p[3];
+        a[1] = p[4];
+        a[0] = p[5];
+        b[2] = p[6];
+        b[1] = p[7];
+        b[0] = p[8];
         btm_sco_conn_req(a, b);
+    } else {
+        a[5] = p[0];
+        a[4] = p[1];
+        a[3] = p[2];
+        a[2] = p[3];
+        a[1] = p[4];
+        a[0] = p[5];
+        b[2] = p[6];
+        b[1] = p[7];
+        b[0] = p[8];
+        btm_sec_conn_req(a, b);
+    }
 }
 
 void btu_hcif_link_key_notification_evt(unsigned char *p)
