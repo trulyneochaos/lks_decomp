@@ -9,3 +9,11 @@ extern int fn_801336B4(char *, int **);
 extern float fn_8013375C(const char *, int **);
 extern void *fn_80056614(void *, int);
 
+typedef struct Obj8013FF40 Obj8013FF40;
+struct Obj8013FF40 {
+    char pad[0xcc];
+    void (*unk_cc)(Obj8013FF40 *, int);
+    char pad2[8];
+    int (*unk_d8)(Obj8013FF40 *);
+};
+
