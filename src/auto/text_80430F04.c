@@ -517,7 +517,7 @@ typedef struct TRKEventQueue {
 } TRKEventQueue;
 
 extern TRKEventQueue gTRKEventQueue;
-extern void fn_80433A70(void *self, int index);
+extern void fn_80433A70(unsigned char *self, int index);
 extern void TRKReleaseBuffer(int bufferId);
 extern int TRKReleaseMutex(int *mutex);
 extern int TRKAcquireMutex(int *mutex);
