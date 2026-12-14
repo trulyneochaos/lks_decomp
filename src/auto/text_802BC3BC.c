@@ -12,7 +12,6 @@ typedef struct {
 typedef struct {
     void *vtable;
     Vec field[0x14];
-    unsigned char pad[0x5c];
     FVec unk0x554;
     FVec unk0x56c;
 } UnkStruct;
