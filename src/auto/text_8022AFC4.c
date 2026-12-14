@@ -43,7 +43,3 @@ void fn_8022AFC4(char *self)
         fn_8018877C(0, 0, 0, 0x80);
     }
 }
-typedef struct
-{
-    unsigned char pad[0x158];
-} Unk8022AFC4;
