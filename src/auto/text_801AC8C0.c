@@ -11,3 +11,17 @@ typedef struct {
     Bytes37 unk18;
     Bytes9 unk3D;
 } Unk801AC8C0;
+
+#pragma optimize_for_size on
+Unk801AC8C0 *fn_801AC8C0(Unk801AC8C0 *dst, const Unk801AC8C0 *src)
+{
+    dst->unk0 = src->unk0;
+    dst->unk4 = src->unk4;
+    dst->unk8 = src->unk8;
+    dst->unkC = src->unkC;
+    dst->unk10 = src->unk10;
+    dst->unk14 = src->unk14;
+    dst->unk18 = src->unk18;
+    dst->unk3D = src->unk3D;
+    return dst;
+}
