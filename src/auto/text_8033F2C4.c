@@ -1,9 +1,3 @@
-void fn_8033F2C4(char *a, unsigned char **b, int c, int d);
-// struct Unk8033F2C4 { char pad[0x20]; unsigned char field_20; };
-typedef struct Unk8033F2C4 {
-    char pad[0x20];
-    unsigned char field_20;
-} Unk8033F2C4;
 #pragma use_lmw_stmw on
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
