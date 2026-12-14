@@ -7,12 +7,9 @@ typedef struct Elem {
 } Elem;
 
 typedef struct Unk {
-    char pad0[0x528];
-    Elem *elems;   /* 0x528 */
-    int unk_52C;
-    char pad3[0x20];
-    int unk_550;
-    int unk_550b;
+    char pad0[0xa50];
+    int unk_a50;   /* counter */
+    int unk_a54;   /* count */
 } Unk;
 
 extern int fn_80148B60(void *, int);
