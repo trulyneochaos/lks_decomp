@@ -10,12 +10,23 @@ extern "C" void __dt__9CPackFileFv(CPackFile *, int);
 
 typedef struct CPackList CPackList;
 
+/* 0x20-byte pack entry: id, size, data, name */
+struct CPackEntry {
+    int id;                  /* 0x00 */
+    unsigned int size;       /* 0x04 */
+    void *data;              /* 0x08 */
+    const char *name;        /* 0x0c */
+    char nameBuf[0x10];      /* 0x10 */
+};
+
 struct CPackList {
     unsigned int count;      /* 0x00 */
     unsigned int max;        /* 0x04 */
     char *data;              /* 0x08 */
     char *vtable;            /* 0x0c */
 };
+
+typedef struct CPackList CPackList_t;
 #pragma cplusplus reset
 
 extern void fn_8018E114(void *, void *, int, void *);
