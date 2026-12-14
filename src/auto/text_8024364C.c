@@ -10,6 +10,7 @@ extern void PSMTXTransApply(void *, void *, float, float, float);
 extern void PSMTXConcat(void *, void *, void *);
 extern float lbl_8055CA68;
 extern float lbl_8055CA6C;
+extern float lbl_8055CA6C;
 void fn_8024364C_helper(void);
 
 void fn_8024364C(unsigned char *self, void *mtx, const float *pos, float a, float b)
