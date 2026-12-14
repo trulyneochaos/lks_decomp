@@ -2660,7 +2660,7 @@ void l2c_link_segments_xmitted(void *msg)
     unsigned short handle;
 
     p += *(unsigned short *)(p + 4);
-    handle = p[8] + (p[9] << 8);
+    handle = (p[8] + (p[9] << 8)) & 0xfff;
     p_lcb = (unsigned char *)l2cu_find_lcb_by_handle(handle);
 
     if (p_lcb == 0) {
