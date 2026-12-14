@@ -52,3 +52,10 @@ extern "C" void fn_803892AC(DispatchObject2 *object, int arg)
     object->slot48(0, arg);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void UnbindAllAnimation__Q34nw4r3lyt4PaneFb(DispatchObject2 *object, int arg)
+{
+    object->slot48(0, arg);
+}
+#pragma cplusplus reset
