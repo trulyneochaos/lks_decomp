@@ -5,6 +5,8 @@
 class Unk801D0AF0;
 class Obj801D0AF0 {
 public:
+    int type;
+    Obj801D0AF0 *obj;
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
