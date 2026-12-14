@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" void *fn_8007342C(unsigned int, void *);
 extern "C" void fn_8007351C(void *, void *);
 extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
