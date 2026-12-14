@@ -11,6 +11,7 @@ extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
+typedef struct { void *p[4]; } T4;
 extern void *lbl_80466690[4];
 extern float lbl_8055A558;
 extern int sprintf(char *str, const char *fmt, ...);
