@@ -23,12 +23,15 @@ extern char lbl_80556D30[];
 extern char lbl_8049B9D8[];
 extern char lbl_8049B9B0[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_803368C4(Unk80336A20_0 *);
-void fn_803364F8(Unk80336A20_0 *);
-void fn_80336940(Unk80336A20_1 **);
+typedef struct Unk80336A20_3 {
+    int unk0;
+} Unk80336A20_3;
+
+Unk80336A20_3 *fn_803368C4(Unk80336A20_0 *);
+int fn_803364F8(Unk80336A20_0 *);
+int fn_80336940(Unk80336A20_1 **);
 int fn_80090AD4(void *, void *);
 void fn_80336274(Unk80336A20_0 *, Unk80336A20_1 **, int *);
-extern char lbl_805588A0[];
 int fn_80336A20(Unk80336A20_0 *a, Unk80336A20_1 **b, Unk80336A20_2 *c, Unk80336A20_1 *d)
 {
     Unk80336A20_1 *v;
