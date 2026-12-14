@@ -31,5 +31,4 @@ struct Entry802AF794 {
     short tail;
     Entry802AF794() { fn_800A2108(this); }
 };
-#pragma pop
 
