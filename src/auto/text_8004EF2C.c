@@ -26,13 +26,13 @@ int fn_8004EF2C(int self) {
         f = (unsigned char)fn_8014D074(a) * 100
             + ((unsigned char)b * 1000 + d);
     }
-    if (fn_8004F76C(self) != 0) {
+    if (fn_8004F76C((int)self) != 0) {
         f = 0x5e9c;
     } else if (fn_8014E760(a) != 0) {
         f = 0x5e97;
-    } else if (fn_8004F68C(self) != 0 && fn_8004EEF8(b) == 1) {
+    } else if (fn_8004F68C((int)self) != 0 && fn_8004EEF8(b) == 1) {
         f = (unsigned char)e * 100 + 0x5dca;
-    } else if (fn_8004F6FC(self) != 0 && fn_8004EEF8(b) == 1) {
+    } else if (fn_8004F6FC((int)self) != 0 && fn_8004EEF8(b) == 1) {
         f = (unsigned char)e * 100 + 0x5dcb;
     } else if (fn_8014E74C(a) != 0) {
         f = 0x7210;
