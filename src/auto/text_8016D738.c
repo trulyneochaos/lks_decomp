@@ -41,7 +41,6 @@ struct Owner {
     Obj **objs30;
     char pad3[8];
     int field3c;
-    char pad4[4];
     char slots40[0x30 * 0x14];
 };
 
