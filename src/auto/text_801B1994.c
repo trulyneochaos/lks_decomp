@@ -17,7 +17,7 @@ extern void fn_802C53D8(void *, float);
 extern void fn_802C5540(void *, void *);
 extern void fn_802C4BBC(void *, int);
 extern void fn_801703C8(void *, void *);
-extern void dtor_8004B708(void *);
+extern void dtor_8004B708(void *, int);
 int fn_801B1994(char *self, int arg, int kind) {
     int n;
     float f1, f2;
@@ -47,6 +47,6 @@ int fn_801B1994(char *self, int arg, int kind) {
             fn_801703C8(self + 0x38, (void *)kind);
         }
     }
-    dtor_8004B708(data);
+    dtor_8004B708(data, -1);
     return 1;
 }
