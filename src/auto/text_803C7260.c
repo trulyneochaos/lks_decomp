@@ -27,11 +27,6 @@ static inline unsigned char GetAction(char *action)
     return !action ? 0 : *action & 0x7f;
 }
 
-static int TestAnon(char *type, char *entry, int *offset)
-{
-    return (signed char)fn_803C5038(type, *(void **)(entry + 12), offset);
-}
-
 void fn_803C6180(void *a, void *b);
 void fn_803C5020(void);
 int fn_803C6A58(void *a, void *b, void *c);
