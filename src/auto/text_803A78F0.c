@@ -2010,6 +2010,18 @@ void __DVDRestartMotor(void)
 {
 }
 
+void __DVDClearWaitingQueue(void)
+{
+    int i;
+    DVDCommandBlock* q;
+
+    for (i = 0; i < 4; i++) {
+        q = (DVDCommandBlock*)&WaitingQueue_804F6BB0[i];
+        q->next = q;
+        q->prev = q;
+    }
+}
+
 DVDCommandBlock* __DVDPopWaitingQueue(void)
 {
     int enabled;
