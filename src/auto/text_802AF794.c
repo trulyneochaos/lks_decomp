@@ -24,6 +24,14 @@ struct List802AF794 {
     char unk10[0x24];
     char flag;
 };
+struct Extra802AF794 {
+    char base[0x20];
+    char* vt;
+    char* vt2;
+    int d1;
+    int d2;
+    char pad[0x80];
+};
 struct Entry802AF794 {
     char base[32];
     int one;
@@ -35,21 +43,21 @@ struct Entry802AF794 {
     char pad2[0x44];
     short tail;
     Entry802AF794() { fn_800A2108(this); }
+    void init();
 };
 
 extern "C" void fn_803C7660(int, int, int);
 extern "C" void fn_802AF794(int arg0, int arg1)
 {
-    char* list = (char*)fn_8008B3B8();
     Entry802AF794 entry;
+    List802AF794* list = (List802AF794*)fn_8008B3B8();
     void* node;
-    int one = 1;
 
     if (!fn_8008AED8(list, &entry) && fn_8008B0C0(list, &entry)) {
-        if (!*(bool*)(list + 0x34)) {
+        if (!list->flag) {
             node = 0;
         } else {
-            Entry802AF794* copy = new (list + 0x10) Entry802AF794;
+            Entry802AF794* copy = new (list + 1) Entry802AF794;
             if (!copy) {
                 node = 0;
             } else {
