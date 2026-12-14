@@ -4,46 +4,47 @@
 typedef struct {
     char pad[0xD8];
     unsigned short *buf;
-    char pad2[0xFE - 0xDC];
+    char pad2[0xFC - 0xDC];
     unsigned short len;
+    unsigned short unkFE;
 } Str;
 
 void *memcpy(void *, const void *, unsigned long);
 extern char lbl_80493414[];
 extern void fn_8045BED0(char *, int, char *, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
-int fn_8038D580(unsigned char *self, void *src, unsigned int idx, unsigned int count)
+int fn_8038D580(Str *self, void *src, unsigned int idx, unsigned int count)
 {
-    unsigned int len;
+    unsigned short len;
     unsigned int size;
+    unsigned int n;
 
-    if (self[0xD8] == 0) {
+    if (self->buf == 0) {
         fn_8045BED0(lbl_80493414, 0x2E1, lbl_80493414 + 0x2FE);
         return 0;
     }
-    if (*(unsigned short *)(self + 0xFC) == 0) {
+    if (self->len == 0) {
         len = 0;
     } else {
-        len = *(unsigned short *)(self + 0xFC);
-        if (len >= 2) {
+        if (self->len >= 2) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x268, lbl_80493414 + 0x2AC);
         }
-        len = ((*(unsigned short *)(self + 0xFC)) >> 1) - 1;
+        len = (self->len >> 1) - 1;
     }
     if (idx >= len) {
         fn_8045BED0(lbl_80493414, 0x2E9, lbl_80493414 + 0x311);
         return 0;
     }
     size = len - idx;
-    len = count;
+    n = count;
     if (count > size) {
-        len = size;
+        n = size;
     }
-    if (len < count) {
-        fn_8045BED0(lbl_80493414, 0x2F1, lbl_80493414 + 0x32A, count - len);
+    if (n < count) {
+        fn_8045BED0(lbl_80493414, 0x2F1, lbl_80493414 + 0x32A, count - n);
     }
-    memcpy(self + idx * 2 + self[0xD8], src, len * 2);
-    *(unsigned short *)(self + 0xFE) = idx + len;
-    ((unsigned short *)(self + self[0xD8]))[idx + len] = 0;
+    memcpy(self->buf + idx, src, n * 2);
+    self->len = idx + n;
+    self->buf[idx + n] = 0;
     return 1;
 }
