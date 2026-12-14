@@ -3304,11 +3304,11 @@ void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f)
     return p;
 }
 
-extern unsigned int lbl_80553FF0;
+extern unsigned int lbl_80553FF0[];
 void fn_80431DCC(void *self, unsigned char *arg)
 {
     unsigned char *data;
-    lbl_80553FF0 = 0;
+    lbl_80553FF0[0] = 0;
     data = *(unsigned char **)(arg + 0x10);
     (*(void (**)(void *, void *))(*(unsigned char **)self + 0x5c))(self, data + 0x10);
 }
