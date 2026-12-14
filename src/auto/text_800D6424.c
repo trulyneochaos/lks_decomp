@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    void *vt;
+} Obj;
+
 extern char lbl_8046361D[];
 extern void *lbl_80557568;
 extern void *fn_8005631C(void *, int);
@@ -12,7 +16,7 @@ extern void dtor_8004B6C8(void *, int);
 int fn_800D6424(unsigned char *self)
 {
     char buf[0x30];
-    void *p;
+    Obj *p;
 
     if (self[0x28] != 0)
         return 1;
