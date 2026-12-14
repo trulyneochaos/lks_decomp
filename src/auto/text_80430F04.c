@@ -3540,6 +3540,25 @@ unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
     }
     return self;
 }
+
+extern void fn_8043284C(void);
+extern void fn_80432960(void);
+void fn_80432B98(int *self)
+{
+    int type;
+    self[9] = WPADSetConnectCallback(self[0], (int)fn_8043284C);
+    self[10] = WPADSetExtensionCallback(self[0], (int)fn_80432960);
+    ((unsigned char *)self)[0x44] = 1;
+    switch (WPADProbe(self[0], &type)) {
+    case 0:
+        ((unsigned char *)self)[0x40] = 1;
+        break;
+    case -1:
+        ((unsigned char *)self)[0x40] = 0;
+        break;
+    }
+}
+
 #pragma global_optimizer reset
 void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p)
 {
