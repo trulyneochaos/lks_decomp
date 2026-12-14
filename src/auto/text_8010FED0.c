@@ -18,7 +18,7 @@ struct Node8010FED0 {
 struct Str8010FED0 { char pad[0x34]; char msg[]; };
 
 extern char lbl_80465FFC[];
-extern char lbl_805558C0[];
+extern char lbl_805558C0[1];
 extern void OSReport(const char *, ...);
 extern int fn_8010FA04();
 
@@ -48,14 +48,13 @@ addError:
         OSReport(lbl_80465FFC + 0x34);
     }
 after:
-    nodeAddr = (Node8010FED0 **) (self + 0x10);
-    node = *nodeAddr;
+    node = *((Node8010FED0 **) (self + 0x10));
     if (node != 0) {
         next = node->next;
         if (next != 0) {
             next->prev = node->prev;
         } else {
-            *nodeAddr = node->prev;
+            *((Node8010FED0 **) (self + 0x10)) = node->prev;
         }
         prev = node->prev;
         if (prev != 0) {
