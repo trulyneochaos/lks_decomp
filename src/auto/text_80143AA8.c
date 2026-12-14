@@ -12,9 +12,8 @@ typedef struct Ret802BF6F4 {
     int n;
 } Ret802BF6F4;
 
-#pragma push
-#pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_80143AA8(void* self, int key)
 {
     short a;
@@ -26,21 +25,18 @@ int fn_80143AA8(void* self, int key)
     args.key = key;
     a = fn_801336B4(self, &args.key);
     b = fn_80133804(self, &args.key);
+    id = -1;
+    {
+        void* obj = fn_80139F24(self, a);
+        if (obj)
+            id = fn_8014E470(obj);
+    }
+    *(long long*)&args.result = fn_802BF6F4(fn_802BE78C(), id);
     val = -1;
-    if (fn_80139F24(self, a) != 0) {
-        void* mgr;
-        mgr = (void*)fn_8014E470((void*)0);
-        id = (int)fn_802BF6F4(fn_802BE78C(), (int)mgr);
-    }
-    if (fn_802BE78C() != 0) {
-        *(long long*)&args.result = fn_802BF6F4(fn_802BE78C(), id);
-        if (args.result.p != 0) {
-            val = *(short*)(args.result.p + 0x3e);
-        }
-    }
+    if (args.result.p)
+        val = *(short*)(args.result.p + 0x3e);
     e = (int*)(*(char**)((char*)self + 8) + b * 8);
     e[1] = val;
     e[0] = 2;
     return 0;
 }
-#pragma pop
