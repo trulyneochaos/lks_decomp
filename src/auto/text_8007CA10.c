@@ -15,11 +15,4 @@ int fn_8007CA10(char *self, char *src, unsigned int a, char *b)
         *(float *)(self + 0x10) = fn_80052B98(b + 0x10);
     return 2;
 }
-typedef struct S8007CA10 S8007CA10;
-struct S8007CA10 {
-    unsigned int unk0;
-    int unk4;
-    int unk8;
-    unsigned char padc[4];
-    float unk10;
-};
+
