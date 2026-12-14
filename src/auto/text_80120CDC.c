@@ -71,19 +71,6 @@ public:
     virtual void i18();
     virtual void i1c();
     virtual void i20();
-    virtual void i24();
-    virtual void i28();
-    virtual void i2c();
-    virtual void i30();
-    virtual void i34();
-    virtual void i38();
-    virtual void i3c();
-    virtual void i40();
-    virtual void i44();
-    virtual void i48();
-    virtual void i4c();
-    virtual void i50();
-    virtual void i54();
     virtual int i60(int);
 };
 
