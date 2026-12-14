@@ -15,6 +15,7 @@ struct NW4R_G3DObj
 };
 inline void CheckValid__Q34nw4r3g3d6G3dObjCFv(const struct NW4R_G3DObj *self);
 extern const char *lbl_8048869B;
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 
 #pragma cplusplus reset
 
