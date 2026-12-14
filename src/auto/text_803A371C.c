@@ -1154,6 +1154,14 @@ long long __OSTimeToSystemTime(long long time);
 
 extern char lbl_804BFBD0[];
 extern char lbl_804BFBDC[];
+extern unsigned char StmImInBuf[];
+extern unsigned char StmImOutBuf[];
+extern int StmImDesc_80557DF0;
+extern int IOS_Ioctl(int, int, void *, int, void *, int);
+extern unsigned long IpcBufferLo_805570C8;
+extern unsigned long IpcBufferHi_80557DE0;
+void __OSInitIPCBuffer(void);
+void NFInit(void);
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
 {
     unsigned int c;
@@ -1281,6 +1289,17 @@ ResetCb fn_803A397C(ResetCb callback) {
         return 0;
     }
     return prev;
+}
+
+void __OSShutdownToSBY(void)
+{
+    *(volatile unsigned short *)0xCC002002 = 0;
+    if (StmReady_80557DEC == 0) {
+        OSPanic(lbl_804BFBD0, 0x13c, lbl_804BFBDC);
+    }
+    IOS_Ioctl(StmImDesc_80557DF0, 0x2003, StmImInBuf, 0x20, StmImOutBuf, 0x20);
+    OSDisableInterrupts();
+    ICFlashInvalidate();
 }
 
 extern char lbl_804BFC14[];
