@@ -57,7 +57,7 @@ extern "C" void fn_8016D738(Owner *self, int mode)
     for (i = 0; i < 0x24; i++) {
         Obj *o = self->objs30[i];
         if (o != 0) {
-            o->vt->f72(o);
+            ((ObjVt *)o->vt)->f72(o);
         }
     }
     for (i = 0; i < 0x30; i++) {
