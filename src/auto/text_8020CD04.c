@@ -21,11 +21,10 @@ int fn_8020CD04(void *self, char *arg)
 {
     char *p;
     char *e;
-    char *v;
+    int v;
     int flag;
-    int i;
+    unsigned int i;
 
-    fn_80052AA4(arg);
     fn_8020DB94(&self, lbl_804DF5AC, fn_80052AA4(arg));
     if (fn_8020CE78(&self) == 0) {
         OSReport(lbl_804747E7 + 0x31, fn_80207B7C(&self));
@@ -38,11 +37,12 @@ int fn_8020CD04(void *self, char *arg)
         flag = 1;
     }
     e = (char *)fn_80207BF8(&self);
+    fn_8020CE78(&self);
     for (i = 0; i < 4; i++) {
         *(int *)(e + i * 4 + 4) = 0;
-        v = (char *)fn_8007CAA0(arg + (i + 1) * 8);
-        if (v != 0 && strlen(v) > 1) {
-            *(int *)(e + i * 4 + 4) = fn_80073314(v, lbl_805579D8);
+        v = fn_8007CAA0(arg + (i + 1) * 8);
+        if (v != 0 && strlen((char *)v) > 1) {
+            *(int *)(e + i * 4 + 4) = fn_80073314((char *)v, lbl_805579D8);
         }
         if (flag) {
             e[i] = fn_80052AA4(arg + (i + 5) * 8);
