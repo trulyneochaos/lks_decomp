@@ -5,15 +5,15 @@ typedef struct Obj Obj;
 typedef void (*DestroyFn)(Obj *, void *);
 struct Obj {
     char pad0[0x80];
-    char inner[0x578];
+    void *vt;
+    char inner[0x574];
     void *unk5f8;
     char pad5fc[0x64];
     void *unk660;
     void *unk664;
     void *unk668;
     void *unk670;
-    char pad674[0x2c];
-    char *vt;
+    char pad674[0x8];
 };
 
 extern void fn_800A1F10(void *);
