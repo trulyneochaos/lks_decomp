@@ -151,6 +151,34 @@ void fn_80447EA4(VObj *o)
     o->v21();
 }
 
+struct V2 { float x, y; };
+struct V4 { float x0, y0, x1, y1; };
+extern "C" void fn_80442D7C(V2 *out, int a, int b);
+
+void fn_80447D7C(V4 *out, int unused, int type, int *p)
+{
+    V4 l = { 0, 0, 0, 0 };
+    V2 first;
+    V2 a;
+    V2 b;
+    switch (type) {
+    case 1:
+        fn_80442D7C(&first, p[1], 0);
+        l.x0 = first.x; l.y0 = first.y;
+        l.x1 = first.x; l.y1 = first.y;
+        break;
+    case 4:
+    case 8:
+        fn_80442D7C(&a, p[1], 0);
+        l.x0 = a.x; l.y0 = a.y;
+        fn_80442D7C(&b, p[7], 0);
+        a.x = b.x; a.y = b.y;
+        l.x1 = a.x; l.y1 = a.y;
+        break;
+    }
+    *out = l;
+}
+
 extern "C" char lbl_80554220[];
 extern "C" void *fn_80447EB4(void)
 {
