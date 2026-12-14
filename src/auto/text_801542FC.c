@@ -17,7 +17,7 @@ extern "C" float fn_8007235C(float);
 #pragma cplusplus on
 extern "C" void fn_801542FC(Dispatch801542FC *self, char *arg2)
 {
-    self->unk_0x3C();
+    self->unk_0x38();
     if (*(unsigned char *)((char *)self + 0x88) == 0)
         return;
     *(float *)(arg2 + 4) = fn_8007235C(*(float *)(arg2 + 4) - *(float *)((char *)self + 0x80));
