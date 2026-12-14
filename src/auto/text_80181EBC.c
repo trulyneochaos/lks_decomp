@@ -12,20 +12,18 @@ unsigned char fn_80181EC4(const unsigned char* data)
 
 void fn_80181ECC(char *p, int a, int b, char v)
 {
-    if (a < 0) return;
-    if (a < 8) {
-        if (b < 0) return;
-        if (b < 8) {
-            p[a * 8 + b + 1] = v;
-        }
-    }
+    char *q;
+    if (a < 0 || a >= 8) return;
+    if (b < 0 || b >= 8) return;
+    q = p + a * 8;
+    q[b + 1] = v;
 }
 
 int fn_80181F08(unsigned char *p, int a, int b)
 {
     if (a < 0 || a >= 8) return -1;
     if (b < 0 || b >= 8) return -1;
-    return p[a * 8 + (b + 1)];
+    return p[b + 1 + a * 8];
 }
 
 extern void fn_8008D7CC(int, int, char *);
