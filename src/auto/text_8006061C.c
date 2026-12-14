@@ -3,7 +3,8 @@
 
 typedef struct
 {
-    /* 0x00 */ int x;
+    /* 0x00 */ short x;
+    /* 0x02 */ short y;
     /* 0x04 */ unsigned char pad_04[0x1C];
 } DoorEntry; /* 0x20 */
 
@@ -13,3 +14,34 @@ int OSReport();
 extern char lbl_8055AA38[];
 extern char lbl_8045CD30[];
 extern short lbl_8055AA39;
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma global_optimizer off
+signed char fn_8006061C(char* self, int idx)
+{
+    DoorEntry* entry;
+    char tmp[0x20];
+    signed char result;
+    signed char* count;
+
+    if (idx < 0 || idx >= 8)
+        return lbl_8055AA39;
+
+    count = &((signed char*)self)[idx + 0x100];
+    if (*count <= 0)
+        return lbl_8055AA39;
+
+    entry = (DoorEntry*)(self + idx * 0x20);
+    result = entry->x;
+    memcpy(tmp, entry, 0x20);
+    memcpy(entry, tmp + 2, 0x1E);
+
+    --(*count);
+    if (*count < 0)
+    {
+        *count = 0;
+        OSReport(lbl_8045CD30 + 0x2D);
+    }
+    return result;
+}
