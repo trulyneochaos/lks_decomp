@@ -972,6 +972,51 @@ Cell* DLInsert(Cell* head, Cell* cell)
     return cell;
 }
 
+void* OSAllocFromHeap(int heap, unsigned int size)
+{
+    HeapDesc* hd = &HeapArray[heap];
+    Cell* cell;
+    Cell* next;
+    unsigned int left;
+
+    size = (size + 63) & ~31;
+    for (cell = hd->free; cell; cell = cell->next) {
+        if ((int)size <= cell->size)
+            break;
+    }
+    if (!cell)
+        return 0;
+    left = cell->size - size;
+    if (left < 64) {
+        Cell* head = hd->free;
+        if (cell->next)
+            cell->next->prev = cell->prev;
+        if (!cell->prev)
+            head = cell->next;
+        else
+            cell->prev->next = cell->next;
+        hd->free = head;
+    } else {
+        cell->size = size;
+        next = (Cell*)((char*)cell + size);
+        next->size = left;
+        next->prev = cell->prev;
+        next->next = cell->next;
+        if (next->next)
+            next->next->prev = next;
+        if (next->prev)
+            next->prev->next = next;
+        else
+            hd->free = next;
+    }
+    cell->next = hd->allocated;
+    cell->prev = 0;
+    if (cell->next)
+        cell->next->prev = cell;
+    hd->allocated = cell;
+    return (char*)cell + 32;
+}
+
 void* OSSetCurrentHeap(void* p)
 {
     void* old = __OSCurrHeap;
@@ -1482,7 +1527,7 @@ void callback(int arg0) {
     DVDLowIntType = arg0;
 }
 
-extern int ESP_LaunchTitle(unsigned int, unsigned int, int);
+extern int ESP_LaunchTitle();
 extern int ESP_InitLib(void);
 void __OSLaunchMenu(void)
 {
@@ -1738,22 +1783,20 @@ extern int OSRestoreInterrupts(int);
 void __OSInterruptInit(void)
 {
     int enabled;
-    unsigned int old, local, changed, mask;
+    unsigned int old, local, changed;
     *(void**)&InterruptHandlerTable_80557DB0 = (void*)0x80003040;
     memset((void*)0x80003040, 0, 0x80);
-    mask = 0xF0;
     *(unsigned int*)0x800000C4 = 0;
     *(unsigned int*)0x800000C8 = 0;
-    *(unsigned int*)0xCC003004 = mask;
+    *(unsigned int*)0xCC003004 = 0xF0;
     *(unsigned int*)0xCD000034 = 0x40000000;
     enabled = OSDisableInterrupts();
     old = *(unsigned int*)0x800000C4;
     local = *(unsigned int*)0x800000C8;
-    changed = ~(old | local) >> 28 << 4;
-    old |= 0xFFFFFFF0;
+    changed = (~(old | local) & 0x1D10) >> 4;
+    old = (old | 0xFFFFFFF0) | local;
     *(unsigned int*)0x800000C4 = old;
-    mask = old | local;
-    if (SetInterruptMask(changed, mask) == 0)
+    if (SetInterruptMask(changed, old) == 0)
         OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
