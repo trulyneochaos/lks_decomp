@@ -18,19 +18,20 @@ int fn_80266B5C(char* self)
 {
     char buf[0x40];
     NameTbl t;
-    int* obj;
-    int r;
+    int type = 3;
+    void* hit;
+    int obj;
     int ok;
 
-    obj = (int*)fn_80122A28(self, 3, 0);
+    obj = fn_80122A28(self, 0, type);
     if (obj != 0) {
-        obj = (int*)((char*)obj - 0xc);
+        obj = obj - 0xc;
     }
     if (obj == 0) {
         return 0;
     }
     if (*(int*)(self + 8) == 0) {
-        r = *(int*)(self + 0xc);
+        obj = *(int*)(self + 0xc);
     } else {
         t = lbl_804786E8;
         sprintf(buf, lbl_8049D6D8, t.n[*(int*)(self + 8)]);
@@ -39,10 +40,11 @@ int fn_80266B5C(char* self)
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
+        obj = 0;
     }
-    r = fn_802643BC((void*)r, 0);
+    hit = (void*)fn_802643BC((void*)obj, type & 0);
     ok = 0;
-    if (*(int*)(self + 0) == 3 && *(int*)(self + 4) != 0) {
+    if (*(int*)(self + 0) == type && *(int*)(self + 4) != 0) {
         ok = 1;
     }
     if (ok == 0) {
@@ -51,7 +53,7 @@ int fn_80266B5C(char* self)
     if (**(int**)(self + 4) != 0) {
         goto done;
     }
-    ((int*)*(int*)(self + 4))[1] = r;
+    ((int*)*(int*)(self + 4))[1] = (int)hit;
 done:
     return 1;
 }
