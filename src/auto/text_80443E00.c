@@ -17,11 +17,9 @@ typedef struct {
 } Obj80443F28;
 
 struct S80443E00 {
-    char pad24[0x24];
-    int pad_mid[2]; /* 0x28 */
-    char pad28b[0xee]; /* odd size keeps later fields put */
+    char pad0[0x24];
     void *p24;
-    char pad2c[0xa8];
+    char pad28[0xac];
     int arr[4];
     unsigned char b_e4;
 };
