@@ -4,6 +4,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
+typedef float f32;
 
 void OSLockMutex(void* mutex);
 void OSUnlockMutex(void* mutex);
