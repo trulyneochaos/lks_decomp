@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_8029EF28(void);
-void fn_8019BAA0(void);
-void fn_8019DAB4(int);
+void* fn_8019BAA0(void);
+void fn_8019DAB4();
 void fn_8029FED8(void) {
     int x = fn_8029EF28();
     fn_8019BAA0();
