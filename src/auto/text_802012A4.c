@@ -13,6 +13,7 @@ void OSReport(const char*, ...);
 int fn_800ED600(void);
 unsigned short fn_800EF680(float, unsigned int, void*);
 typedef struct { const char* n[4]; } ArgNames;
+typedef struct { const char* n0, *n1, *n2, *n3; } ArgNamesS;
 typedef union { ArgNames a; const char* p[4]; } ArgNameTable;
 typedef struct { int kind; float val; } FArg;
 typedef struct {
