@@ -17,6 +17,7 @@ typedef struct Unk802825B4 {
 } Unk802825B4;
 
 extern char lbl_8047BA5C[];
+extern char lbl_804A95B0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Seek__Q34nw4r2ut14NandFileStreamFlUl(char *, int, int);
 extern int NANDOpen(const char *, void *);
