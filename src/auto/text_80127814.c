@@ -17,6 +17,7 @@ typedef struct {
     char pad0[0x10];
     int unk_10;
     char pad1[8];
+    float pad2;
     float unk_20;
     char *unk_24;
 } Obj80127814;
