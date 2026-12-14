@@ -18,5 +18,16 @@ extern "C" O94 *fn_80139EE0(void *p, int a);
 #pragma cplusplus reset
 int fn_8013D49C(void *self, int key, unsigned int mode)
 {
+    short id;
+    short iv;
+    float f;
+
+    if (mode != 2) {
+        return -1;
+    }
+    id = (short)fn_801336B4(self, &key);
+    iv = (short)fn_8013375C(self, &key);
+    f = (float)iv;
+    fn_80139EE0(self, id)->s(f);
     return 0;
 }
