@@ -1540,6 +1540,38 @@ int* GKI_read_mbox(unsigned int n)
     return p;
 }
 
+extern void GKI_exception(unsigned short, const char *);
+extern char lbl_804C8F40[], lbl_804C8F5C[];
+void GKI_enqueue(void *queue, void *buf)
+{
+    unsigned char **q = (unsigned char **)queue;
+    unsigned char *hdr = (unsigned char *)buf - 8;
+    unsigned char *end = (unsigned char *)buf + GKI_get_buf_size((int)buf);
+    unsigned char bad;
+    if ((unsigned int)end & 1)
+        bad = 1;
+    else
+        bad = *(unsigned int *)end != 0xddbaddba;
+    if (bad) {
+        GKI_exception(0xffff, lbl_804C8F40);
+        return;
+    }
+    if (hdr[6] != 1) {
+        GKI_exception(0xfff9, lbl_804C8F5C);
+        return;
+    }
+    GKI_disable();
+    if (q[0])
+        *(unsigned char **)(q[1] - 8) = hdr;
+    else
+        q[0] = (unsigned char *)buf;
+    q[1] = (unsigned char *)buf;
+    ++*(unsigned short *)(q + 2);
+    *(void **)hdr = 0;
+    hdr[6] = 2;
+    GKI_enable();
+}
+
 void* GKI_dequeue(int* p)
 {
     int block;
@@ -1780,6 +1812,7 @@ void bta_sys_set_trace_level(unsigned char a);
 void ptim_init(void* p, int a, unsigned char b);
 #pragma dont_inline reset
 #pragma pop
+extern char lbl_804C8E90[];
 void* GKI_freebuf(void*);
 extern void* GKI_getbuf(int n);
 extern void strncpy(void*, const void*, int);
