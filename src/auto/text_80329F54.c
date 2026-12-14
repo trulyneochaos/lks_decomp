@@ -10,15 +10,5 @@ float fn_80329F60(float **p)
 {
     return **p;
 }
-typedef struct Vec {
-    float x;
-    float y;
-    float z;
-} Vec;
 
-typedef struct Vec3p {
-    float x;
-    float y;
-    float z;
-} Vec3p;
 
