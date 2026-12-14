@@ -5,7 +5,6 @@ extern int fn_801336B4(void *, void *);
 extern int fn_80133804(void *, void *);
 extern void *fn_80139EE0(void *, int);
 extern void fn_8013C20C(void *, float);
-#pragma use_lmw_stmw on
 int fn_8013D220(void *self, void *input, unsigned int count)
 {
     int ids[3];
@@ -13,17 +12,22 @@ int fn_8013D220(void *self, void *input, unsigned int count)
     short id;
     char *obj;
     float tmp[3];
+    int *entry;
 
     if (count != 4)
         return -1;
     id = fn_801336B4(self, &input);
-    for (i = 0; i < 3; i++)
+    i = 0;
+    do {
         ids[i] = fn_80133804(self, &input);
+        i++;
+    } while (i < 3);
     obj = (char *)fn_80139EE0(self, id);
     (*(void (**)(char *, void *))(*(char **)obj + 0x30))(obj, tmp);
-    for (i = 0; i < 3; i++) {
-        fn_8013C20C((char *)(((int *)self)[2] + ids[i] * 8), tmp[i]);
-    }
+    entry = ((int **)self)[2];
+    fn_8013C20C((char *)(entry + ids[0] * 2), tmp[0]);
+    fn_8013C20C((char *)(entry + ids[1] * 2), tmp[1]);
+    fn_8013C20C((char *)(entry + ids[2] * 2), tmp[2]);
     return 0;
 }
 #pragma use_lmw_stmw on
