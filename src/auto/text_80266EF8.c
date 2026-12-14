@@ -4,6 +4,8 @@ typedef struct {
     const char *names[4];
 } ErrorNames;
 
+typedef struct { char* p[4]; } Types;
+
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 extern void *fn_80122A28(void *, void *, int);
