@@ -23,7 +23,7 @@ void fn_80311080(int **self)
     char *obj;
 
     if (*(int **)self == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497333, 0x2be, lbl_8049730C);
+        Panic__Q24nw4r2dbFPCciPCce((const char *)&lbl_80497333 + 0x35, 0x2be, lbl_8049730C);
     if (*(int **)self != 0) {
         if (*(int **)self == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80497333, 0x8f, lbl_8049730C);
