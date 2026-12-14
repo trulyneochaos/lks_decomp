@@ -36,11 +36,3 @@ int fn_8011F658(char *self, int id)
     }
     return 0;
 }
-typedef float Vec[3];
-
-static inline void VECSubtract(const Vec *a, const Vec *b, Vec *ab)
-{
-    (*ab)[0] = (*a)[0] - (*b)[0];
-    (*ab)[1] = (*a)[1] - (*b)[1];
-    (*ab)[2] = (*a)[2] - (*b)[2];
-}
