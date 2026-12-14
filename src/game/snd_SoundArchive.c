@@ -7,6 +7,12 @@ struct Len008 {
     char str[1];
 };
 
+typedef struct FileInfo8028 {
+    char path[0x18];
+    int offset;
+    int size;
+} FileInfo8028;
+
 #pragma push
 extern char lbl_8047CED8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
