@@ -29,6 +29,13 @@ int fn_80135328(int a, int b)
 
 int fn_80135348(int a, int b)
 {
-    return a == 3 && b == 0x282a;
+    if (a != 3 || b != 0x282a)
+        return 0;
+    return 1;
+}
+
+int fn_80135368(int a, int b)
+{
+    return a == 3 && b == 0x282b;
 }
 
