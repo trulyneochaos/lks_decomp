@@ -905,6 +905,11 @@ int TRKTargetStop(void);
 
 int TRKTargetStopped(void);
 
+#define kNoError 0
+#define kInvalidProcessId 0x196
+#define kOsError 0x211
+#define kInvalidThreadId 0x1F0
+
 int TRKTargetGetPC(void);
 
 int TRKTargetStepOutOfRange(int arg0, int arg1, int arg2);
