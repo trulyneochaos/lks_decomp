@@ -10,4 +10,7 @@ struct V {
     VVtbl *vtbl;
     unsigned char state;
 };
-#pragma cplusplus off
+extern "C" void *fn_800733DC(int, V *);
+extern float lbl_8055B1C8;
+extern float lbl_8055B1CC;
+extern float lbl_8055B1D0;
