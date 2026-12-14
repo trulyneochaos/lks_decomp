@@ -1378,13 +1378,15 @@ extern char lbl_80557100;
 int DVDReadAsyncPrio(int self, int a, int b, int c, int d, int e)
 {
     int off;
+    void *cb;
     if (!(c >= 0) || !((unsigned int)c <= *(unsigned int *)(self + 0x34)))
         OSPanic(&lbl_80557100, 0x337, lbl_804C0198);
     if (!(c + b >= 0) || !((unsigned int)(c + b) < (unsigned int)(*(int *)(self + 0x34) + 0x20)))
         OSPanic(&lbl_80557100, 0x33d, lbl_804C0198);
     off = *(int *)(self + 0x30);
+    cb = (void*)cbForReadAsync;
     *(int *)(self + 0x38) = d;
-    DVDReadAbsAsyncPrio(self, a, b, off + (c >> 2), (void*)cbForReadAsync, e);
+    DVDReadAbsAsyncPrio(self, a, b, off + (c >> 2), cb, e);
     return 1;
 }
 
@@ -1526,23 +1528,18 @@ extern void cbForStateGoToRetry(void);
 extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned int);
 void cbForStoreErrorCode3(void)
 {
-    int level;
     DVDCommandInfo *p;
-    unsigned int i;
+    int level;
 
     level = OSDisableInterrupts();
     if (!(CommandInfoCounter < 5))
         CommandInfoCounter = 0;
     p = ((DVDErrorInfo *)__ErrorInfo)->lastCommand;
-    i = CommandInfoCounter;
-    p[i].intType = 0x10;
-    i = CommandInfoCounter;
-    p[i].offset = 0;
-    i = CommandInfoCounter;
-    p[i].length = 0;
-    i = CommandInfoCounter;
-    p[i].tick = OSGetTick();
-    CommandInfoCounter = CommandInfoCounter + 1;
+    p[CommandInfoCounter].intType = 0x10;
+    p[CommandInfoCounter].offset = 0;
+    p[CommandInfoCounter].length = 0;
+    p[CommandInfoCounter].tick = OSGetTick();
+    CommandInfoCounter += 1;
     OSRestoreInterrupts(level);
     DVDLowStopMotor(0, 0, cbForStateGoToRetry);
 }
@@ -1584,34 +1581,34 @@ void CoverAlarmHandler(void)
 int DVDReadAbsAsyncPrio(int self, int addr, int len, int a4, void* cb, int cmd)
 {
     extern unsigned int autoInvalidation;
-    extern unsigned int executing;
+    extern unsigned int executing_80557F10;
     extern volatile int PauseFlag;
     void stateReady(void);
     void DCInvalidateRange(void*, unsigned int);
+    unsigned int type;
     int enabled;
     int result;
-    unsigned int type;
 
-    *(unsigned int*)(self + 8) = 1;
+    *(int*)(self + 8) = 1;
     *(int*)(self + 0x18) = addr;
     *(int*)(self + 0x14) = len;
     *(int*)(self + 0x10) = a4;
     *(int*)(self + 0x20) = 0;
     *(void**)(self + 0x28) = cb;
+    type = *(unsigned int*)(self + 8);
     if (autoInvalidation != 0) {
-        type = *(unsigned int*)(self + 8);
         if (type == 1 || type == 4 || type == 5 || type == 0x21 || type == 0xe) {
             DCInvalidateRange(*(void**)(self + 0x18), *(unsigned int*)(self + 0x14));
         }
     }
-    enabled = OSDisableInterrupts();
+    result = OSDisableInterrupts();
     *(int*)(self + 0xc) = 2;
-    result = __DVDPushWaitingQueue(cmd, (void*)self);
-    if (executing == 0 && PauseFlag == 0) {
+    enabled = __DVDPushWaitingQueue(cmd, (void*)self);
+    if (executing_80557F10 == 0 && PauseFlag == 0) {
         stateReady();
     }
-    OSRestoreInterrupts(enabled);
-    return result;
+    OSRestoreInterrupts(result);
+    return enabled;
 }
 
 int DVDInquiryAsync(char* cmd, void* addr, void* cb)
@@ -1879,23 +1876,15 @@ int DVDCancel(DVDCommandBlock* cmd)
             break;
         }
         if (cmd->state == 3) {
-            switch (cmd->command) {
-            case 4:
-            case 5:
-            case 0xd:
-            case 0x21:
-            case 0x22:
-            case 0x29:
-            case 0x2a:
-            case 0xf:
-            case 0x25:
-                goto done;
+            if (cmd->command == 4 || cmd->command == 5 || cmd->command == 0xd ||
+                cmd->command == 0x21 || cmd->command == 0x22 || cmd->command == 0x29 ||
+                cmd->command == 0x2a || cmd->command == 0xf || cmd->command == 0x25) {
+                break;
             }
         }
         OSSleepThread(__DVDThreadQueue);
         OSRestoreInterrupts(enabled);
     }
-done:
     OSRestoreInterrupts(enabled);
     return 0;
 }
@@ -1968,7 +1957,7 @@ void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
 extern void cbForStateGettingError(void);
 #pragma push
-#pragma optimization_level 2
+#pragma optimize_for_size on
 void stateCoverClosed_803AA854(void)
 {
     unsigned int state = CurrCommand;
@@ -2236,22 +2225,24 @@ extern void cbForNandSeek2(unsigned int);
 void cbForNandSeek(unsigned int addr)
 {
     char *base;
+    char *p;
     unsigned int i;
 
     base = NandInfo;
     i = NextOffset;
     if (addr == (i + 1) * 0x80) {
-        DCFlushRange(&base[0x160], 0x80);
-        if (NANDWriteAsync(&base[0], &base[0x160], 0x80, cbForNandWrite, &base[0x8c]) != 0
-            && NANDCloseAsync(&base[0], cbForNandClose, &base[0x8c]) != 0) {
-            if (Callback != 0) {
-                Callback(2, 0);
+        DCFlushRange(base + 0x160, 0x80);
+        p = base;
+        if (NANDWriteAsync(p, base + 0x160, 0x80, cbForNandWrite, base + 0x8c) != 0
+            && NANDCloseAsync(p, cbForNandClose, base + 0x8c) != 0) {
+            if ((int (*)(int, int))Callback_80557F20 != 0) {
+                ((void (*)(int, int))Callback_80557F20)(2, 0);
             }
             return;
         }
     }
-    if (Callback != 0) {
-        Callback(2, 0);
+    if ((int (*)(int, int))Callback_80557F20 != 0) {
+        ((void (*)(int, int))Callback_80557F20)(2, 0);
     }
 }
 
@@ -2278,29 +2269,33 @@ void cbForNandSeek2(unsigned int addr)
     }
 }
 
+#pragma opt_common_subs off
 void cbForNandRead(unsigned int addr)
 {
+    extern char NandInfo_804F6BE0[];
+    extern int NextOffset_80557F1C;
     char *base;
     int i;
 
-    base = NandInfo;
+    base = NandInfo_804F6BE0;
     if (addr == 0x80) {
-        i = *(int*)(base + 0x1e0 + 0x18);
-        NextOffset = i;
-        if (NANDSeekAsync(base, (char*)0x80, 0, cbForNandSeek2, base + 0x8c) != 0
-            && Callback != 0) {
-            Callback(2, 0);
+        char *block = base + 0x1e0;
+        i = *(int*)(block + 0x18);
+        NextOffset_80557F1C = i;
+        if (NANDSeekAsync(&base[0], (char*)0x80, 0, cbForNandSeek2, base + 0x8c) != 0
+            && Callback_80557F20 != 0) {
+            ((void (*)(int, int))Callback_80557F20)(2, 0);
         }
     } else {
-        base[0x160 + 0x18] = 1;
-        if (NANDWriteAsync(base, base + 0x160, 0x80, cbForNandWrite, base + 0x8c) != 0
-            && NANDCloseAsync(base, cbForNandClose, base + 0x8c) != 0
-            && Callback != 0) {
-            Callback(2, 0);
+        char *block = base + 0x160;
+        *(int *)(block + 0x18) = 1;
+        if (NANDWriteAsync(&base[0], block, 0x80, cbForNandWrite, base + 0x8c) != 0
+            && NANDCloseAsync(&base[0], cbForNandClose, base + 0x8c) != 0
+            && Callback_80557F20 != 0) {
+            ((void (*)(int, int))Callback_80557F20)(2, 0);
         }
     }
 }
-
 void cbForNandSeek0(int addr)
 {
     char *base = NandInfo;
@@ -2328,7 +2323,8 @@ int NANDReadAsync(char*, char*, unsigned int, void*, char*);
 int NANDWriteAsync(char*, char*, unsigned int, void*, char*);
 int NANDCloseAsync(char*, void*, char*);
 int NANDSeekAsync(char*, char*, int, void*, char*);
-#pragma global_optimizer off
+#pragma push
+#pragma optimization_level 2
 void cbForNandSeek1(unsigned int addr)
 {
     char *base;
@@ -2337,9 +2333,9 @@ void cbForNandSeek1(unsigned int addr)
 
     file = NandInfo;
     base = file;
-    block = base + 0x160;
     if (addr == 0x80) {
-        if (NANDReadAsync(file, block + 0x80, 0x80, cbForNandRead, base + 0x8c) != 0) {
+        if (NANDReadAsync(file, base + 0x1e0, 0x80, cbForNandRead, base + 0x8c) != 0) {
+            block = base + 0x160;
             *(int*)(block + 0x18) = 1;
             if (NANDWriteAsync(file, block, 0x80, cbForNandWrite, base + 0x8c) != 0
                 && NANDCloseAsync(file, cbForNandClose, base + 0x8c) != 0
@@ -2354,7 +2350,7 @@ void cbForNandSeek1(unsigned int addr)
         }
     }
 }
-
+#pragma pop
 extern int NANDPrivateOpenAsync(const char*, void*, int, void*, void*);
 void cbForNandWrite0(void);
 void cbForNandOpen(void);
