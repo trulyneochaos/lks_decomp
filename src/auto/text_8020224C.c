@@ -6,7 +6,7 @@ extern int sprintf(char *str, const char *fmt, ...);
 extern int fn_800AEE70(void);
 extern int fn_800B4654(int, int);
 extern void *lbl_805575D8;
-extern void (*lbl_805575DC)(const char *);
+extern char *lbl_805575DC;
 extern const char *lbl_80555040;
 typedef struct { int s[4]; } NameTbl;
 extern const char **lbl_80473A48;
