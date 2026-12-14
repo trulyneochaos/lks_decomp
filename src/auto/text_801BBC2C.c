@@ -26,9 +26,9 @@ void fn_801BBC2C(unsigned char *self, int id, int value)
         i = -1;
     if (id != i) {
         if (id == 0x3 || id == 0x12 || id == 0x14 || id == 0x15 || id == 0x22 || id == 0x24 || id == 0x33)
-            fn_80181F4C((char *)0x302030 + (int)fn_8005FE94(0), 0xc7, 1);
+            fn_80181F4C((char *)((int)fn_8005FE94(0) + 0x302030), 0xc7, 1);
         else
-            fn_80181F4C((char *)0x302030 + (int)fn_8005FE94(0), 0xc7, 0);
+            fn_80181F4C((char *)((int)fn_8005FE94(0) + 0x302030), 0xc7, 0);
         done = 1;
         q = self + self[0] * 0x20c;
         if (q + 4)
