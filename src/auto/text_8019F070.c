@@ -13,6 +13,9 @@ typedef struct {
 
 extern int OSReport(const char *msg, ...);
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+
 int fn_8019F070(char *self, int i)
 {
     if (i >= 3) {
@@ -22,14 +25,18 @@ int fn_8019F070(char *self, int i)
         return 1;
     }
     {
-        int handle = fn_8019EE48(i);
-        UnkObj8019F070 *o = (UnkObj8019F070 *)fn_8008B3B8();
+        int handle;
+        int result;
+        UnkObj8019F070 *o;
         self += i * 4;
-        *(int *)(self + 0x3850) = o->vt->fn1c(o, handle, -1, 0x40);
-    }
-    if (*(int *)(self + 0x3850) == 0) {
-        OSReport("lbl_8046FD57", 0x5a6, 0x5a, "lbl_804A4C07", fn_8019EE48(i), i);
-        return 0;
+        handle = fn_8019EE48(i);
+        o = (UnkObj8019F070 *)fn_8008B3B8();
+        result = o->vt->fn1c(o, handle, -1, 0x40);
+        *(int *)(self + 0x3850) = result;
+        if (result == 0) {
+            OSReport("lbl_8046FD57", 0x5a6, 0x5a, "lbl_804A4C07", handle, i);
+            return 0;
+        }
     }
     fn_800A225C(1);
     return 1;
