@@ -38,7 +38,7 @@ typedef struct {
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8047C948[];
-extern float PSVEC2(const Vec *);
+extern float PSVEC2(Vec *);
 extern double fn_803D4D38(float, float);
 #pragma pop
 
@@ -52,29 +52,75 @@ extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 void fn_8028818C(void *a, void *mtx, void *p3, void *src, void *dst1, void *dst2, void *p7)
 {
     float vec[3];
-    float f0, f1, f2;
+    float f4, f5, f6;
     float mag;
     float d, b;
+    int mode;
+    float zero;
 
+    (void)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
     PSMTXMultVec(mtx, src, vec);
     mag = PSVECMag(vec);
 
     d = *((float *)((char *)a + 0x20));
     b = *((float *)((char *)mtx + 0x48));
-    f2 = ((float *)p3)[3];
-    f1 = ((float *)p3)[2];
-    f0 = ((float *)p3)[1];
+    f6 = ((float *)p3)[3];
+    f5 = ((float *)p3)[2];
+    f4 = ((float *)p3)[1];
+    zero = lbl_8055D050;
+    mode = GetOutputMode__Q44nw4r3snd6detail9AxManagerFv();
 
-    switch (*(int *)GetInstance__Q44nw4r3snd6detail9AxManagerFv()) {
+    switch (mode) {
     case 0:
-        fn_802888D8(vec, b, mag, d, f0, dst1, dst2);
+        fn_802888D8(vec, b, mag, d, f4, dst1, dst2);
         break;
     case 1:
-        fn_802884C0(vec, b, mag, d, f0, f1, f2, dst1, dst2);
+        fn_802884C0(vec, b, mag, d, f4, f5, f6, dst1, dst2);
         break;
     default:
-        *((float *)dst1) = lbl_8055D050;
-        *((float *)dst2) = lbl_8055D050;
+        *((float *)dst1) = zero;
+        *((float *)dst2) = zero;
         break;
     }
 }
+
+void fn_80288B14(const V *src, float radius, float *angle, float *dist)
+{
+    Vec dir;
+    const float *p = &src->x;
+    float y;
+    float len;
+
+    if (src == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0x1b3, lbl_8047C948 + 0x1fb);
+    }
+    if (dist == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0x1b4, lbl_8047C948 + 0x224);
+    }
+
+    if (lbl_8055D050 == radius) {
+        dir.x = lbl_8055D050;
+        dir.y = lbl_8055D050;
+        dir.z = lbl_8055D050;
+    } else {
+        y = lbl_8055D050;
+        dir.x = p[0];
+        dir.z = p[2];
+        dir.y = y;
+        len = PSVEC2(&dir);
+        if (len > radius) {
+            float t;
+            t = radius / len;
+            dir.x = dir.x * t;
+            dir.z = dir.z * t;
+            len = PSVEC2(&dir);
+        }
+        dir.y = y;
+        dir.x = p[0] * len / radius;
+        dir.z = p[2] * len / radius;
+    }
+
+    *angle = (float)fn_803D4D38(dir.z, dir.x);
+    *dist = PSVEC2(&dir) / radius;
+}
+
