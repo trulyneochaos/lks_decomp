@@ -8,6 +8,9 @@
 
 // --- auto/text_80279CD8.c
 #pragma push
+extern const float lbl_8055CEE0;
+extern const float lbl_8055CEE4;
+extern const double lbl_8055CEE8;
 typedef struct BasicSoundU {
     char pad0[0x30];
     float f30, f34, f38, f3c, f40, f44;
