@@ -27,6 +27,7 @@ public:
     virtual void v58();
     virtual void v5C();
     virtual int v60();
+    unsigned int field_210;
     unsigned int field_214;
 };
 class Child_800EC0BC {
@@ -36,4 +37,20 @@ public:
     virtual void v10();
     virtual void v14();
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800EC0BC(Obj_800EC0BC *self)
+{
+    Child_800EC0BC *child;
+    if (self->field_214 & 0x10000)
+        return;
+    if (self->v60() > 0)
+        return;
+    self->field_214 |= 0x10000;
+    self->v30();
+    child = *(Child_800EC0BC **)((char *)self + 0x10);
+    if (child)
+        child->v10();
+}
 #pragma cplusplus reset
