@@ -2155,7 +2155,7 @@ int GXGetTexObjTlut(char* p) {
 void GXLoadTexObj(int a, int b)
 {
     int r = ((int (*)(void))*(unsigned int*)((char*)__GXData + 0x518))();
-    GXLoadTexObjPreLoaded((int)a, (int)r, b);
+    GXLoadTexObjPreLoaded(a, r, b);
 }
 
 void GXInitTlutObj(GX254C* p, unsigned int a, unsigned int c, unsigned short h)
