@@ -4,7 +4,6 @@
 extern unsigned char lbl_804E1840[];
 extern unsigned char lbl_804E1960[];
 extern unsigned char lbl_80557C30;
-extern unsigned short *const lbl_804E1960_mask;
 extern void GXLoadTlut(void *, int);
 extern int fn_80333DD0(int *, int);
 extern int fn_80333C60(int *, int);
