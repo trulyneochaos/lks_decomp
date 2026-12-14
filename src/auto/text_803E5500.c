@@ -1487,17 +1487,17 @@ void OpenCallbackFromReload(int result, void *block)
 #pragma pop
 void CloseCallbackFromReload(int p)
 {
+    unsigned char *base;
     if (p == 0) {
         FinishFromReload();
     } else {
-        if (((unsigned char *)Control_80510200)[0x15a] == 0)
-            *(int *)(Control_80510200 + 0x160) = p;
-        {
-            int *slot = (int *)(Control_80510200 + 0x17c);
-            slot[((unsigned char *)Control_80510200)[0x15a]] = 0;
-        }
-        if (((unsigned char *)Control_80510200)[0x159] == 0 ||
-            NANDCloseAsync(Control_80510200 + 8, (void (*)(int, void *))CloseCallbackFromReloadError, Control_80510200 + 0x94) != 0)
+        base = (unsigned char *)Control_80510200;
+        if (base[0x15a] == 0)
+            *(int *)(base + 0x160) = p;
+        base = (unsigned char *)Control_80510200;
+        *(int *)(base + base[0x15a] * 4 + 0x17c) = 0;
+        if (base[0x159] == 0 ||
+            NANDCloseAsync(base + 8, (void (*)(int, void *))CloseCallbackFromReloadError, base + 0x94) != 0)
             FinishFromReload();
     }
 }
@@ -1522,9 +1522,9 @@ extern unsigned int ItemIDMaxPlus1, ItemIDOffsetTblOffset_80558358;
 int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id)
 {
     struct {
-        unsigned char pad[8];
+        unsigned char pad[9];
         unsigned char type;
-        unsigned char reserved[7];
+        unsigned char reserved[6];
         unsigned long length;
         unsigned char reserved2[4];
         void* data;
@@ -1537,7 +1537,7 @@ int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id)
     int found;
 
     level = OSDisableInterrupts();
-    if (dst) {
+    if ((unsigned int)dst != 0) {
         buf = ConfBuf_805103A0;
         if (id < ItemIDMaxPlus1 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
             (offset = (-id)[(unsigned short*)(buf + table)]) != 0) {
@@ -1556,6 +1556,9 @@ int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id)
 
 extern int UnpackItem(void*, void*);
 extern void* memcpy(void*, const void*, unsigned long);
+#pragma push
+#pragma peephole off
+#pragma auto_inline off
 int SCFindU8Item(void* dst, unsigned int id)
 {
     struct {
@@ -1588,8 +1591,7 @@ int SCFindU8Item(void* dst, unsigned int id)
     OSRestoreInterrupts(level);
     return copied;
 }
-
-#pragma optimize_for_size on
+#pragma pop
 int SCFindU32Item(void* dst, unsigned int id)
 {
     struct {
