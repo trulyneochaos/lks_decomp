@@ -74,6 +74,7 @@ extern "C" void fn_802A4D9C(char *self, char *obj, char *out)
     char *data = *(char **)(out + 0x10);
     char *src;
     int flag;
+    unsigned char k;
 
     src = fn_8014CF58(data);
     fn_8004ED0C(out, *(int *)(obj + 0x18), 1);
@@ -98,7 +99,7 @@ extern "C" void fn_802A4D9C(char *self, char *obj, char *out)
     if ((short)flag != *(unsigned char *)(obj + 0xd8)) {
         ((void (*)(void *))*(void **)(*(char **)out + 0x118))(out);
     }
-    if (fn_80228CD8(obj + 0x1c) != fn_80228CD8(src + 0x1a4)) {
+    if ((k = fn_80228CD8(src + 0x1a4)) != fn_80228CD8(obj + 0x1c)) {
         ((void (*)(void *))*(void **)(*(char **)out + 0x118))(out);
     }
     memcpy(src + 0x1a4, obj + 0x1c, 0x10);
