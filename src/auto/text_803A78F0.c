@@ -2984,7 +2984,7 @@ void fn_803C501C(void);
 
 extern void (*lbl_80557208)(void);
 extern long long __OSTimeToSystemTime(long long time);
-extern int __DVDTestAlarm(OSAlarm* alarm);
+extern int __DVDTestAlarm();
 extern void OSCancelAlarm(OSAlarm* alarm);
 void fn_803C5020(void);
 
