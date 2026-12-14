@@ -1936,6 +1936,16 @@ void fn_803BC320(int i)
     ((short*)p)[0x24 / 2] = 0;
 }
 
+unsigned int DSPCheckMailToDSP(void)
+{
+    return (*(unsigned short *)((char *)0xCC000000 + 0x5000) & 0x8000) != 0;
+}
+
+unsigned int DSPCheckMailFromDSP(void)
+{
+    return (*(unsigned short *)((char *)0xCC000000 + 0x5004) >> 1) & 1;
+}
+
 unsigned int DSPReadMailFromDSP(void)
 {
     return (*(volatile unsigned short*)0xCC005004 << 16) | *(volatile unsigned short*)0xCC005006;
