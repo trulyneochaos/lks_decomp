@@ -12,8 +12,8 @@ extern void fn_802C53B8(void *, int);
 extern unsigned int lbl_804D846C[];
 #define NAN (*(float *)lbl_804D846C)
 typedef struct Data801B1994 { int id; float f; int a, b, c; } Data801B1994;
-extern void *fn_80072160(float);
-extern void fn_802C53D8(void *, void *);
+extern float fn_80072160();
+extern void fn_802C53D8(void *, float);
 extern void fn_802C5540(void *, void *);
 extern void fn_802C4BBC(void *, int);
 extern void fn_801703C8(void *, void *);
