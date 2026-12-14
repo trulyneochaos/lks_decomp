@@ -4,10 +4,8 @@
 typedef struct { int a; int b; int c; } S3;
 typedef struct { float x; float y; float z; } F3;
 
-void fn_802651E4(int *dst, char *src) {
-    dst[0] = *(int *)(src + 0x638);
-    dst[1] = *(int *)(src + 0x63c);
-    dst[2] = *(int *)(src + 0x640);
+void fn_802651E4(S3 *dst, char *src) {
+    *dst = *(const S3 *)(src + 0x638);
 }
 
 void fn_80265200(char *dst, float *src) {
