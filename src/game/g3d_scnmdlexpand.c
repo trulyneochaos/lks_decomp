@@ -35,43 +35,7 @@ extern char lbl_804983FC[];
 extern int* fn_80336DCC(int, int, int);
 extern int fn_80337004(void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(char*, int, char*, ...);
-int fn_8031BC48(void *self, int a, int b)
-{
-    int buf;
-    int *p;
-    unsigned int num;
-    unsigned int idx;
-    int ok;
-
-    buf = *(int *)((char *)self + 0xec);
-    p = fn_80336DCC((int)self, a, (int)&buf);
-    if (p == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
-    }
-    if (a & 3) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
-    }
-    if (((int (*)(void *, int, int))(*(void ***)self)[0xd])(self, *(int *)((char *)self + 0xe4), a) == 0)
-        return 0;
-    num = (unsigned int)p[1];
-    idx = *(unsigned int *)((char *)self + 0xe4) - 1;
-    if (num < (unsigned int)fn_80337004((char *)self + 0xe8) && idx < *(unsigned int *)((char *)self + 0xe4)) {
-        *(int *)(*(char **)((char *)self + 0xec) + idx * 4) = num;
-        ok = 1;
-    } else {
-        ok = 0;
-    }
-    if (!ok) {
-        if (*(int *)((char *)self + 0xe4) != 0) {
-            ((void (*)(void *, int))(*(void ***)self)[0xe])(self, *(int *)((char *)self + 0xe4) - 1);
-        }
-        return 0;
-    }
-    return 1;
-}
-
 void fn_8031BD98(void *self, unsigned int idx)
-
 {
     unsigned int i;
 
