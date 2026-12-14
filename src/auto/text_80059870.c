@@ -30,4 +30,3 @@ void fn_80059870(char *p, float *out, float *v, float s) {
     }
     fn_80059980(out, r, v, s);
 }
-typedef struct { float x, y, z; } Vec3f;
