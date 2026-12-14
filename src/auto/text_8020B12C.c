@@ -3,8 +3,7 @@
 typedef unsigned int u32;
 
 typedef struct {
-    int unk0;
-    int unk4;
+    int pad[10];
     int count;
     void *unk8;
 } S8020B12C;
@@ -25,11 +24,12 @@ int fn_8020B12C(int *entry)
     int count = fn_80052AA4(entry);
     void *heap = lbl_805579B0;
     void *mem;
+    int size;
 
     lbl_804DF54C.count = count;
     lbl_804DF54C.unk8 = 0;
     if (count != 0) {
-        int size = count * 0x18;
+        size = count * 0x18;
         mem = fn_8007342C(size + 0x10, heap);
         if (mem != 0) {
             mem = __construct_new_array(mem, fn_8020B200, fn_8020B218, 0x18, count);
