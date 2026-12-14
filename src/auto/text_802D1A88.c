@@ -23,13 +23,6 @@ typedef struct {
 typedef struct Obj {
     void** vt;
 } Obj;
-typedef struct Obj2 {
-    void* base;
-    void* unk04;
-    void* pad[4];
-    void* unk18;
-    void* unk20;
-} Obj2;
 #pragma use_lmw_stmw on
 void fn_802D1A88(char* self, void* other)
 {
