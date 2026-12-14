@@ -9,13 +9,10 @@ struct Out8011 { struct In8011 *in; };
 
 static struct In8011 *lbl_8011781C(struct In8011 *p)
 {
-    if (p == 0) {
-        return (struct In8011 *)-1;
-    }
-    if (p->pad[0] == 0) {
+    if (p != 0 && p->pad[0] == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
     }
-    return p;
+    return p ? p : 0;
 }
 
 int fn_8011785C(struct Out8011 *a, struct Out8011 *b)
