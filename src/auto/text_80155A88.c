@@ -26,15 +26,18 @@ extern char lbl_80467C28[];
 char* strcpy(char*, const char*);
 int fn_80155A88(List* list, int idx, Ent* data)
 {
+    List* p;
     Ent* e;
     int i;
     int num;
     int** entry;
 
     num = 0;
-    for (i = 0; i < list->count; i++) {
-        if ((list->entries[i].unk3C & 0xff) == 0) {
-            e = (Ent*)((char*)list->entries + 0x44 * num);
+    e = 0;
+    p = list;
+    for (i = 0; i < p->count; i++) {
+        if (((Ent*)((char*)p->entries + i * 0x44))->unk3C == 0) {
+            e = (Ent*)((char*)p->entries + num * 0x44);
             break;
         }
         num++;
@@ -46,13 +49,10 @@ int fn_80155A88(List* list, int idx, Ent* data)
 
     memcpy(e, data, 8);
     strcpy((char*)e + 0x10, (char*)data + 0x10);
-    e->unk30 = data->unk30;
-    e->unk34 = data->unk34;
-    e->unk38 = data->unk38;
     e->unk3C = 1;
     e->unk40 = 0;
 
-    entry = (int**)&list->unk8[idx];
+    entry = (int**)&p->unk8[idx];
     if (entry == 0) {
         OSReport(lbl_80467C28 + 0xd);
         return 0;
@@ -61,11 +61,11 @@ int fn_80155A88(List* list, int idx, Ent* data)
     if (*entry == 0) {
         *entry = (int*)e;
     } else {
-        Ent* p = (Ent*)*entry;
-        while (p->unk40 != 0) {
-            p = p->unk40;
+        Ent* q = (Ent*)*entry;
+        while (q->unk40 != 0) {
+            q = q->unk40;
         }
-        p->unk40 = e;
+        q->unk40 = e;
     }
     return 1;
 }
