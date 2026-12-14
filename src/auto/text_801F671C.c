@@ -2,6 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef void (*Fn)(void *, void **);
+typedef struct {
+    const char *n[4];
+} NameTbl;
+
 extern void fn_80181410(void *, void *);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3E98(void *, void *);
