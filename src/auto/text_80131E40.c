@@ -8,7 +8,16 @@ typedef struct {
 } Entry;
 
 typedef struct {
-    void *unk0;
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkC;
+    int unk10;
+    int unk14;
+} Obj0;
+
+typedef struct {
+    Obj0 *unk0;
     int unk4;
     int unk8;
     Entry **unkC;
