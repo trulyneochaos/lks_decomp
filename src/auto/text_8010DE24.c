@@ -8,6 +8,7 @@ typedef struct UnkDE00 {
     short unk_10;
     short unk_12;
     unsigned char* unk_14;
+    unsigned char pad_18[0x4];
     int unk_1c;
 } UnkDE00;
 
@@ -37,22 +38,21 @@ void fn_8010DE24(UnkDE00* p, int a, int b, unsigned char c, unsigned char d) {
 }
 
 int fn_8010DEB8(UnkDE00* p, int a, int b) {
-    short tmp;
-    if (p->unk_14 == 0) {
-        return 0;
+    int t;
+    if (p->unk_14 != 0) {
+        if (p->unk_c > a) {
+            return 0;
+        }
+        if (p->unk_e > b) {
+            return 0;
+        }
+        if (p->unk_10 <= a) {
+            return 0;
+        }
+        t = p->unk_12;
+        if (((t ^ b) & ~t) < 0) {
+            return (a - p->unk_c) * p->unk_1c + ((int)p->unk_14 - p->unk_e + b);
+        }
     }
-    if (p->unk_c > a) {
-        return 0;
-    }
-    if (p->unk_e > b) {
-        return 0;
-    }
-    if (p->unk_10 <= a) {
-        return 0;
-    }
-    tmp = p->unk_12;
-    if (!((tmp ^ b) & ~tmp & 0x80000000)) {
-        return 0;
-    }
-    return (a - p->unk_c) * p->unk_1c + ((int)p->unk_14 - p->unk_e + b);
+    return 0;
 }
