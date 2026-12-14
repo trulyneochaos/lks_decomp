@@ -20,7 +20,7 @@ public:
 };
 extern "C" void *fn_80163E9C(void *);
 extern "C" void OSReport(const char *, ...);
-extern "C" int fn_80165168(char *, void *);
+extern "C" int fn_80165168(char *self, void *arg1);
 extern "C" void fn_80165170(void *, int, int, void *);
 extern const char lbl_80468528[];
 extern const char lbl_804A2581[];
