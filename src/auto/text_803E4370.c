@@ -1426,7 +1426,7 @@ int nandIsInitialized(void)
     return s_libState_80558338 == 2;
 }
 
-void nandReportErrorCode(void)
+void nandReportErrorCode(int error)
 {
 }
 
