@@ -1105,7 +1105,11 @@ int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int
     int numIn;
     int numOut;
 
-    if (path == 0 || flag == 0 || __fsFd_80557268 < 0)
+    if (path == 0)
+        goto invalid;
+    if (out == 0)
+        goto invalid;
+    if (__fsFd_80557268 < 0)
         goto invalid;
     if ((unsigned int)flag & 0x1f)
         goto invalid;
