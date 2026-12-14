@@ -10,7 +10,7 @@ typedef struct {
 } Obj;
 
 void fn_802ED8F8(void *);
-int fn_8005FE94();
+int fn_8005FE94(int);
 int fn_80181F60(void *, int);
 void fn_802EDA18(void *, float);
 extern int lbl_804AD938[];
