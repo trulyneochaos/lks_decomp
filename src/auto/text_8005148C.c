@@ -74,6 +74,14 @@ int fn_80051510(Unk8004B4C4 *self)
     return fn_8014E804(self->unk_10);
 }
 
+void fn_80051518(char *a, unsigned char value)
+{
+    unsigned char *p = *(unsigned char **)(a + 0x4C4);
+    if (p == 0) return;
+    p[1] = value;
+    **(unsigned char **)(a + 0x4C4) = value;
+}
+
 void fn_80051534(char* self)
 {
     self[0x404] = 1;
