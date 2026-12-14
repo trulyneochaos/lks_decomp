@@ -2218,28 +2218,22 @@ int AXRmtGetSamples(int idx, short *dst, int max)
     int pos;
     int count;
     int i;
-    int ofs;
 
     count = __AXRmtDspPtr - 0x24;
     if (count < 0) count += __AXRmtBuffLen;
     count -= __AXRmtCpuPtr;
     if (count < 0) count += __AXRmtBuffLen;
-    if (max <= count) {
-        goto have;
-    }
-    count = max;
-have:
-    ofs = idx * 0x168;
-    src = (short *)((char *)__AXRmtOutBuffer + ofs);
+    max = max > count ? max : count;
+    src = __AXRmtOutBuffer + idx * 0x168;
     pos = __AXRmtCpuPtr;
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < max; i++) {
         *dst = src[pos];
         dst++;
         pos++;
         if (pos >= __AXRmtBuffLen) pos = 0;
     }
-    DCInvalidateRange((char *)__AXRmtOutBuffer + ofs, __AXRmtBuffLen * 2);
-    return count;
+    DCInvalidateRange(__AXRmtOutBuffer + idx * 0x168, __AXRmtBuffLen * 2);
+    return max;
 }
 
 void AXRmtAdvancePtr(int n) {
@@ -2418,6 +2412,9 @@ void AXSetVoiceAddr(char *param_1, unsigned int *param_2)
   uVar1 = *((unsigned short *) (((char *) param_2) + 2));
   switch (uVar1)
   {
+    case 0:
+      break;
+
     case 10:
       *((unsigned int *) (param_1 + 0xa6)) = 0;
       *((unsigned int *) (param_1 + 0xaa)) = 0;
@@ -2438,9 +2435,9 @@ void AXSetVoiceAddr(char *param_1, unsigned int *param_2)
       *((unsigned int *) (param_1 + 0xb2)) = 0;
       *((unsigned int *) (param_1 + 0xb6)) = 0;
       *((unsigned int *) (param_1 + 0xba)) = 0;
-      *((unsigned int *) (param_1 + 0xc6)) = 0x1000000;
       *((unsigned int *) (param_1 + 0xbe)) = 0;
       *((unsigned int *) (param_1 + 0xc2)) = 0;
+      *((unsigned int *) (param_1 + 0xc6)) = 0x1000000;
       *((unsigned int *) (param_1 + 0xca)) = 0;
       break;
 
