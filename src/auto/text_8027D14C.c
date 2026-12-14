@@ -14,32 +14,46 @@ extern void fn_8027D014(void);
 extern void __register_global_object(void *, void *, void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
-typedef struct LinkNode {
-    struct LinkNode *next;
-    void *data;
-} LinkNode;
+typedef struct ListHead {
+    struct ListHead *prev;
+    struct ListHead *next;
+    struct ListHead *end;
+} ListHead;
 
-typedef struct LinkList {
-    LinkNode *first;
-    LinkNode *end;
-} LinkList;
-
-static inline LinkList *ListInit(void)
+static inline ListHead *ListInit(void)
 {
-    LinkList *list;
+    ListHead *list;
     int level;
 
     level = OSDisableInterrupts();
-    list = (LinkList *)lbl_804DFA44;
+    list = (ListHead *)lbl_804DFA44;
     if (lbl_80557AC0 == 0) {
-        list->first = 0;
-        list->end = 0;
+        *(void **)(lbl_804DFA44 + 0x4) = 0;
+        *(void **)(lbl_804DFA44 + 0x8) = 0;
         *(void **)lbl_804DFA44 = 0;
-        list->first = (LinkNode *)&list->first;
-        list->end = (LinkNode *)&list->first;
+        list->next = (ListHead *)(lbl_804DFA44 + 0x4);
+        list->end = (ListHead *)(lbl_804DFA44 + 0x4);
         __register_global_object(lbl_804DFA44, fn_8027D014, lbl_804DFA38);
         lbl_80557AC0 = 1;
     }
     OSRestoreInterrupts(level);
     return list;
+}
+
+void fn_8027D14C(char *self, int a, int len)
+{
+    char *end = self + len;
+    ListHead *head;
+    ListHead *cur;
+
+    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    head = ListInit();
+    for (cur = head->next; cur != (ListHead *)(lbl_804DFA44 + 0x4); cur = head->next) {
+        if (cur == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F84, 0x23d, lbl_804A8F60, 0);
+        }
+        ((void (*)(void *, char *, char *)) *(void **)((char *)cur + 0x4))(cur, self, end);
+        ListInit();
+    }
+    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
