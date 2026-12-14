@@ -1160,8 +1160,9 @@ extern int StmImDesc_80557DF0;
 extern int IOS_Ioctl(int, int, void *, int, void *, int);
 extern unsigned long IpcBufferLo_805570C8;
 extern unsigned long IpcBufferHi_80557DE0;
-void __OSInitIPCBuffer(void);
-void NFInit(void);
+int fn_803A4D58(long long, int);
+int SCCheckStatus(void);
+int SCGetCounterBias(long long *bias);
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
 {
     unsigned int c;
@@ -1297,6 +1298,7 @@ void __OSShutdownToSBY(void)
     if (StmReady_80557DEC == 0) {
         OSPanic(lbl_804BFBD0, 0x13c, lbl_804BFBDC);
     }
+    *(unsigned int *)StmImInBuf = 0;
     IOS_Ioctl(StmImDesc_80557DF0, 0x2003, StmImInBuf, 0x20, StmImOutBuf, 0x20);
     OSDisableInterrupts();
     ICFlashInvalidate();
@@ -1436,7 +1438,7 @@ int NWC24iSynchronizeRtcCounter(int flag)
     if (SCCheckStatus() != 2) {
         return -1;
     }
-    if (SCGetCounterBias(&bias) != 0) {
+    if (SCGetCounterBias((long long *)&bias) != 0) {
         return -1;
     }
     t = OSGetTime() / (*(unsigned long *)0x800000F8 >> 2) - bias;
@@ -1502,7 +1504,7 @@ int fn_803A4CA0(int param_1, int param_2)
     if (lbl_80557E34 != 0)
         return 0;
     if (lbl_80557E3C < 0)
-        return 0;
+        return 1;
     if (lbl_80557E30 > 0) {
         lbl_80557E38 = 0;
         lbl_80557E30 = lbl_80557E30 - 1;
