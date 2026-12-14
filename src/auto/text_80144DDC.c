@@ -10,6 +10,8 @@ extern int fn_801336B4(char *, int **);
 extern float fn_8013375C(const char *, int **);
 extern void fn_8014F71C(void *, void *);
 extern void fn_80152504(void *, float, float);
+typedef struct P80144DDC { float v[3]; } P80144DDC;
+typedef void (*VtFn)(void *, void *);
 void fn_80144DDC(char *self, int *a)
 {
     int *cursor = a;
@@ -23,9 +25,10 @@ void fn_80144DDC(char *self, int *a)
     v[1] = lbl_8055A8D0;
     v[2] = lbl_8055A8D0;
     if (o != 0) {
-        (*(void (**)(void *, void *))(*(int *)o + 0x30))(o, &v[0]);
+        VtFn *vt = *(VtFn **)o;
+        vt[0xc](o, &v[0]);
     } else {
-        OSReport(lbl_80467527 + 0x57, 0);
+        OSReport(lbl_80467527 + 0x57);
     }
     fn_8014F71C(self + 0x1c, &v[0]);
     fn_80152504(self + 0x1c, f, f);
