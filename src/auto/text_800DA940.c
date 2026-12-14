@@ -45,6 +45,11 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma global_optimizer off
+
+#pragma cplusplus on
 void fn_800DA940(char *self, int id, char *receiver)
 {
     Vec3f pos;
