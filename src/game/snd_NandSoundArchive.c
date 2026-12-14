@@ -105,9 +105,9 @@ int fn_802825B4(Unk802825B4 *self, char *name, unsigned int len, char *name2, ch
         self->unk_170 = offset;
         self->unk_174 = rewind;
         if (self->unk_1d8 != 0) {
-            if (rewind > (unsigned int)self->unk_14)
+            if (rewind > *(unsigned int *)&self->unk_14)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x191, lbl_8047BA5C + 0x94);
-            Seek__Q34nw4r2ut14NandFileStreamFlUl((char *)self, offset, 0);
+            Seek__Q34nw4r2ut14NandFileStreamFlUl((char *)self, self->unk_170, 0);
         }
         return 1;
     }
