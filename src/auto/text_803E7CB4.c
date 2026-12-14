@@ -417,6 +417,7 @@ extern void BTM_CancelInquiry(void);
 int GKI_get_taskid(void);
 extern void GKI_disable(void);
 extern void GKI_enable(void);
+extern void GKI_exception(unsigned short, const char *);
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
