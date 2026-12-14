@@ -8,5 +8,13 @@ typedef struct {
     float mWeight;
 } Big;
 
+typedef struct {
+    char pad[0x1a5c];
+    float a;
+    float b;
+    float c;
+    float d;
+} Anim;
+
 extern float lbl_8055AA80;
 extern float lbl_8055AA98;
