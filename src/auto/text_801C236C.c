@@ -60,8 +60,3 @@ char *fn_801C236C(char *self, char *p, int mode, char *out_flag)
     return r;
 }
 #pragma pop
-typedef struct {
-    char pad[0xc0];
-    int m_flag;      /* 0xc0 */
-    void *m_obj;     /* 0xc8 */
-} Unit801C236C;
