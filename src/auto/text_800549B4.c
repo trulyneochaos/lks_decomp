@@ -9,7 +9,7 @@ extern int fn_80208CB4(void *, int, int, int *, unsigned int);
 extern int fn_8012EDDC();
 extern int fn_80208938(void *, int);
 extern int fn_80208DFC();
-extern int fn_8004EB20(int);
+extern int fn_8004EB20(unsigned char);
 extern char *fn_8014CF58(void *);
 extern char *fn_80208F20(void *, int);
 extern void fn_8014D114(void *, int, short);
