@@ -19,6 +19,7 @@ extern void fn_802C4BBC(void *, int);
 extern void fn_801703C8(void *, void *);
 extern void dtor_8004B708(void *, int);
 typedef int ID;
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 int fn_801B1994(char *self, int arg, int kind) {
     ID n;
