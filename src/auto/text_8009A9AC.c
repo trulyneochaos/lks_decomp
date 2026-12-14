@@ -5,14 +5,13 @@ extern void* List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 typedef struct {
     char pad[0x10];
-    void *(*get)();
+    void *(*get)(void *);
 } VT_8009A9AC;
 int fn_8009A9AC(void *self, int unused, void *target)
 {
-    void *r;
+    void *r = (*(VT_8009A9AC **)self)->get(self);
     void *e;
 
-    r = (*(VT_8009A9AC **)self)->get(self);
     if (r == 0)
         return 0;
     e = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(r, 0);
