@@ -18,7 +18,7 @@ struct Node8010FED0 {
 struct Str8010FED0 { char pad[0x34]; char msg[]; };
 
 extern char lbl_80465FFC[];
-extern struct Str8010FED0 lbl_805558C0;
+extern char lbl_805558C0[];
 extern void OSReport(const char *, ...);
 extern int fn_8010FA04();
 
