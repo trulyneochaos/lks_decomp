@@ -10,3 +10,5 @@ struct V2 { virtual void v0(); virtual void v1(); virtual void v5(int); virtual 
 struct V3 { virtual void v0(); virtual void v1(); virtual void v5(int); virtual void v3(int); virtual void v4(); virtual void v2(); };
 struct Big { V1 v1; int pad1[39]; V2 v2; int pad2[15]; V3 v3; int pad3[1475]; V3 v4; };
 #pragma cplusplus reset
+
+
