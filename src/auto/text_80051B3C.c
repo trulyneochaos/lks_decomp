@@ -27,9 +27,8 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
     void *obj;
     int i;
 
-    for (i = 0; i < 0x20; i++) {
-        header[i] = 0;
-    }
+    memset(name, 0, 0x1f);
+    name[0x1f] = 0;
     obj = fn_80207C74();
     fn_8020CF34();
     switch (a) {
@@ -91,4 +90,3 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
         OSReport(lbl_8045C666 + 0x39, name);
     }
 }
-#pragma cplusplus reset
