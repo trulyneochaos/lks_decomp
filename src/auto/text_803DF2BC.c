@@ -1349,13 +1349,14 @@ void IPCReInit(void)
 extern int fn_803E1900(int, void *, unsigned long);
 unsigned int IPCReadReg(int reg)
 {
-    return *(volatile unsigned int *)(0xCD000000 + reg * 4);
+    return ((volatile unsigned int*)0xCD000000)[reg];
 }
 
 #pragma dont_inline on
 void IPCWriteReg(int index, unsigned int value)
 {
-    *(volatile unsigned int *)(0xCD000000 + index * 4) = value;
+    volatile unsigned int *base = (volatile unsigned int *)0xCD000000;
+    base[index] = value;
 }
 #pragma dont_inline reset
 
@@ -1467,7 +1468,7 @@ int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context)
 int IOS_Close(void *fd)
 {
     unsigned int *request;
-    unsigned int **volatile out = &request;
+    unsigned int *volatile *out = &request;
     int result = 0;
     if (!out) {
         result = -4;
@@ -1477,15 +1478,16 @@ int IOS_Close(void *fd)
         if (!packet) {
             result = -22;
         } else {
-            packet[8] = 0;
-            (*out)[9] = 0;
-            (*out)[10] = 0;
+            int zero = 0;
+            packet[8] = zero;
+            *(*out + 9) = zero;
+            *(*out + 10) = zero;
             packet[0] = 2;
             packet[2] = (unsigned int)fd;
         }
     }
     if (!result)
-        result = __ios_Ipc2(request, 0);
+        result = __ios_Ipc2(*out, 0);
     return result;
 }
 
@@ -1904,7 +1906,7 @@ int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block)
     case 2: mode = 2; break;
     case 3: break;
     }
-    return nandConvertErrorCode(ISFS_SeekAsync(fd, offset, mode, nandCallback, block));
+    return nandConvertErrorCode(((int (*)(int, void *, int, void (*)(int, void *), void *))ISFS_SeekAsync)(fd, offset, mode, nandCallback, block));
 }
 
 extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
