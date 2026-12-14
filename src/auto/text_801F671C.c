@@ -42,7 +42,3 @@ int fn_801F671C(unsigned char *self)
     }
     return 1;
 }
-typedef void (*Fn)(void *, void **);
-typedef struct {
-    const char *n[4];
-} NameTbl;
