@@ -44,7 +44,6 @@ void *fn_80330280(Unk80330280_0 *arg0, Unk80330280_1 *arg1)
     u32 idx;
     u32 sh;
     void *key;
-    void *tmp;
 
     if (arg1 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
@@ -54,8 +53,8 @@ void *fn_80330280(Unk80330280_0 *arg0, Unk80330280_1 *arg1)
     }
     n = arg1->unk0;
     base = (u8 *)arg1 + 4;
-    if (((Unk80330280_3 *)arg0->table)->table == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, (const char *)&lbl_80556A40, (const char *)&lbl_80556CA8);
+    if (*((u32 *)arg0->table) == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556CA8);
     }
     v = (Unk80330280_2 *)((u8 *)arg0->table + 8);
     key = (void *)((u8 *)arg0->table + v->unk6 * 16 + 8);
@@ -78,5 +77,11 @@ void *fn_80330280(Unk80330280_0 *arg0, Unk80330280_1 *arg1)
         }
         break;
     }
-    return v;
+    if (v == t) {
+        return t;
+    }
+    if (fn_80330024((int **)&arg1, (int **)&key) != 0) {
+        return v;
+    }
+    return 0;
 }
