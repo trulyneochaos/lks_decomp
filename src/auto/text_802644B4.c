@@ -20,7 +20,7 @@ struct Unk802644B4 {
 };
 extern "C" struct Unk802644B4 *fn_800B3E78(void *self, int idx);
 
-struct Unk802644B4 *fn_802644B4(struct Unk802644B4 *self)
+extern "C" struct Unk802644B4 *fn_802644B4(struct Unk802644B4 *self)
 {
     struct Unk802644B4 *found = 0;
     unsigned int i;
@@ -28,7 +28,7 @@ struct Unk802644B4 *fn_802644B4(struct Unk802644B4 *self)
     for (i = 0; i < 0x40; i++) {
         struct Unk802644B4 *p = fn_800B3E78((void *)fn_800AEE70(), i);
         if (p != 0) {
-            if ((unsigned short)p->vtbl->unk23C(p) == (unsigned short)self->vtbl->unk23C(self) && fn_80231BAC(*(unsigned short *)((char *)p + 0x658))) {
+            if ((unsigned short)((FDObj *)p)->getId() == (unsigned short)((FDObj *)self)->getId() && fn_80231BAC(*(unsigned short *)((char *)p + 0x658))) {
                 found = p;
                 break;
             }
