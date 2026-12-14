@@ -12,7 +12,6 @@ int sprintf(char*, const char*, ...);
 void OSReport(const char*, ...);
 int fn_800ED600(void);
 unsigned short fn_800EF680(float, unsigned int, void*);
-typedef struct { const char* n[2]; } ArgNames2;
 typedef struct { const char* n[4]; } ArgNames;
 typedef union { ArgNames a; const char* p[4]; } ArgNameTable;
 typedef struct { int kind; float val; } FArg;
