@@ -11,6 +11,8 @@ int fn_8019BAA0(void);
 int fn_8019B69C(int, int);
 void fn_802D0D64(int, int, int);
 int lbl_8055DB18;
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_80218FE0(int param_1)
 {
     int iVar1;
@@ -35,15 +37,12 @@ void fn_80218FE0(int param_1)
     if (fn_8029EF90(param_1) == 0) {
         return;
     }
-    fn_8019BAA0();
-    auStack[0] = fn_8019B69C(0x79, fn_8019BAA0());
-    auStack[1] = fn_8019B69C(0x75, fn_8019BAA0());
-    auStack[2] = fn_8019B69C(0x7c, fn_8019BAA0());
-    auStack[3] = fn_8019B69C(0x7b, fn_8019BAA0());
-    iVar1 = 0;
-    do {
+    auStack[0] = fn_8019B69C(fn_8019BAA0(), 0x79);
+    auStack[1] = fn_8019B69C(fn_8019BAA0(), 0x75);
+    auStack[2] = fn_8019B69C(fn_8019BAA0(), 0x7c);
+    auStack[3] = fn_8019B69C(fn_8019BAA0(), 0x7b);
+    for (iVar1 = 0; iVar1 < 4; iVar1++) {
         *(int *)(param_1 + 0x180 + iVar1 * 4) = auStack[iVar1];
-        iVar1++;
-    } while (iVar1 < 4);
+    }
     fn_802D0D64(param_1, iVar2, 0);
 }
