@@ -42,7 +42,7 @@ extern "C" {
     int fn_801336B4(void *, int *);
     Unk80143614 *fn_80056614(void *, short);
     extern void *lbl_80557568;
-    extern float lbl_8055A8C0, lbl_8055A898, lbl_8055A8C4, lbl_8055A8B8;
+    extern const float lbl_8055A8C0, lbl_8055A898, lbl_8055A8C4, lbl_8055A8B8;
     void fn_800E7670(void *);
     void fn_8004CCE0(Vec *, float, float, float);
     void *fn_800651A8();
