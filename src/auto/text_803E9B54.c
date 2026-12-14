@@ -263,6 +263,14 @@ void GKI_remove_from_timer_list(void*, int);
 void ptim_stop_timer(void*, int);
 void WUDiInitSub(void);
 void WUDGetAllocatedMemSize(void);
+typedef struct tGKI_QUEUE_HDR
+{
+    void *p_first;
+    void *p_last;
+    unsigned short w8;
+    unsigned short count;
+} tGKI_QUEUE_HDR;
+
 typedef struct tUSB_BUF
 {    unsigned char pad0[2];
     unsigned short w2;
