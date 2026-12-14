@@ -17,4 +17,6 @@ typedef struct {
     int unk_08;
 } Vec3;
 
+extern char lbl_804985F4[];
+
 void fn_8009A308(char *self, char *arg);
