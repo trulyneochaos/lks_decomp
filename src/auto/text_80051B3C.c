@@ -63,14 +63,14 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
         break;
     }
     if (name[0] != 0) {
-        CPackFile_1(pack);
-        GetPackageType(pack, name);
-        if (GetFileFromPack(pack, name, info) != 0) {
+        CPackFile_1__9CPackFileFPc(pack);
+        GetPackageType__9CPackFileFPc(pack, name);
+        if (GetFileFromPack__9CPackFileFPCcPv(pack, name, info) != 0) {
             out1[0] = info[0];
             out2[0] = info[1];
             return;
         }
         OSReport(lbl_8045C666 + 0x39, name);
-        CPackFile_2(pack);
+        __dt__9CPackFileFv(pack, -1);
     }
 }
