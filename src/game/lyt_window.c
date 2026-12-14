@@ -79,6 +79,16 @@ extern "C" void *fn_8038EDD4(char *p, const void *key, int recurse)
 
 // --- auto/text_8038EDD4.c
 #pragma push
+#pragma cplusplus on
+struct LytWinVObj {
+    void *vtable;
+    char pad[0x3c];
+    void *s40;
+};
+extern "C" void *fn_80382680(char *, const void *);
+extern "C" char lbl_804B16F4[];
+extern "C" char lbl_804B16D0[];
+#pragma cplusplus reset
 
 #pragma pop
 
