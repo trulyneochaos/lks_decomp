@@ -16,7 +16,7 @@ public:
 extern "C" char lbl_8045C2BA[];
 extern "C" void OSReport(const char* fmt, ...);
 
-extern "C" void* fn_80050700(VObj* self, void* a, void* b, void* c)
+extern "C" void* fn_80050700(void* self, VObj* a, void* b, void* c)
 {
     if (a == 0) {
         OSReport(lbl_8045C2BA + 0x1e8);
@@ -30,5 +30,5 @@ extern "C" void* fn_80050700(VObj* self, void* a, void* b, void* c)
         OSReport(lbl_8045C2BA + 0x20b);
         return 0;
     }
-    return ((void* (*)(void*, void*, void*))(*(void***)a)[0x1a])(a, b, c);
+    return a->v68(b, c);
 }
