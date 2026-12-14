@@ -97,7 +97,6 @@ int fn_80317F38(int *self, int *src, int count)
     int ok;
     int i;
 
-    self[1] = 0;
     self[2] = 0;
     self[3] = 0;
     self[4] = 0;
@@ -113,24 +112,68 @@ int fn_80317F38(int *self, int *src, int count)
     if (src != 0) {
         tmp[0] = src[0x3b];
         i = fn_80337C4C(tmp, count);
-        if (i) {
+        if (i != 0) {
             ok = 1;
         }
     }
     if (ok) {
         self[0] = (int)src;
         self[1] = count;
-        self[2] = src[0x54] ? (int)AssertMtx((void *)src[0x54], count * 0x104) : 0;
-        self[3] = src[0x55] ? (int)AssertTex((void *)src[0x55], count * 0x64) : 0;
-        self[4] = src[0x56] ? (int)AssertTlut((void *)src[0x56], count * 0x248) : 0;
-        self[5] = src[0x57] ? (int)AssertVtxPos((void *)src[0x57], count * 0x28) : 0;
-        self[6] = src[0x58] ? (int)AssertVtxNrm((void *)src[0x58], count * 8) : 0;
-        self[7] = src[0x59] ? (int)AssertVtxClr((void *)src[0x59], count * 0xc) : 0;
-        self[8] = src[0x5a] ? (int)AssertVtxTex((void *)src[0x5a], count * 0x20) : 0;
-        self[9] = src[0x5b] ? (int)AssertResMdl((void *)src[0x5b], count * 0x80) : 0;
-        self[10] = src[0x5c] ? (int)AssertResMat((void *)src[0x5c], count * 0x40) : 0;
-        self[11] = src[0x5d] ? (int)AssertResTex((void *)src[0x5d], count * 0xa0) : 0;
-        self[12] = src[0x5e] ? (int)AssertResTlut((void *)src[0x5e], count * 0x200) : 0;
+        if (src[0x54]) {
+            self[2] = (int)AssertMtx((void *)src[0x54], count * 0x104);
+        } else {
+            self[2] = 0;
+        }
+        if (src[0x55]) {
+            self[3] = (int)AssertTex((void *)src[0x55], count * 0x64);
+        } else {
+            self[3] = 0;
+        }
+        if (src[0x56]) {
+            self[4] = (int)AssertTlut((void *)src[0x56], count * 0x248);
+        } else {
+            self[4] = 0;
+        }
+        if (src[0x57]) {
+            self[5] = (int)AssertVtxPos((void *)src[0x57], count * 0x28);
+        } else {
+            self[5] = 0;
+        }
+        if (src[0x58]) {
+            self[6] = (int)AssertVtxNrm((void *)src[0x58], count * 8);
+        } else {
+            self[6] = 0;
+        }
+        if (src[0x59]) {
+            self[7] = (int)AssertVtxClr((void *)src[0x59], count * 0xc);
+        } else {
+            self[7] = 0;
+        }
+        if (src[0x5a]) {
+            self[8] = (int)AssertVtxTex((void *)src[0x5a], count * 0x20);
+        } else {
+            self[8] = 0;
+        }
+        if (src[0x5b]) {
+            self[9] = (int)AssertResMdl((void *)src[0x5b], count * 0x80);
+        } else {
+            self[9] = 0;
+        }
+        if (src[0x5c]) {
+            self[10] = (int)AssertResMat((void *)src[0x5c], count * 0x40);
+        } else {
+            self[10] = 0;
+        }
+        if (src[0x5d]) {
+            self[11] = (int)AssertResTex((void *)src[0x5d], count * 0xa0);
+        } else {
+            self[11] = 0;
+        }
+        if (src[0x5e]) {
+            self[12] = (int)AssertResTlut((void *)src[0x5e], count * 0x200);
+        } else {
+            self[12] = 0;
+        }
     } else {
         self[0] = 0;
         self[1] = count;
