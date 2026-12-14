@@ -11,3 +11,19 @@ static inline int *find_tail(int *cur) {
     }
     return cur;
 }
+
+int fn_8023CF28(int *p, int *x) {
+    int *tail;
+    int r;
+    if (p[0] == 0) {
+        p[0] = (int)x;
+    } else {
+        tail = find_tail((int *)p[0]);
+        tail[2] = (int)x;
+        if (x != 0) {
+            x[1] = (int)tail;
+        }
+    }
+    r = 1;
+    return r;
+}
