@@ -22,46 +22,34 @@ extern void fn_80263D64(void *, int, int);
 extern float fn_80231528(void *);
 int fn_80265FA0(S80265FA0 *arg)
 {
-    char *p = *(char **)lbl_80557778;
-    char buf[0x10];
+    int *p = *(int **)lbl_80557778;
+    char buf[64];
+    void *names[4];
     int idx;
-    int r;
     void *out;
 
     if (p == 0) {
         return 0;
     }
-    if (*(int *)(p + 8) == 0) {
-        idx = *(int *)(p + 0xc);
+    if (p[2] == 0) {
+        idx = p[3];
     } else {
-        idx = *(int *)(p + 8);
+        idx = p[2];
     }
-    ((int *)buf)[0] = *(int *)(lbl_804786E8 + 0);
-    ((int *)buf)[1] = *(int *)(lbl_804786E8 + 4);
-    ((int *)buf)[2] = *(int *)(lbl_804786E8 + 8);
-    ((int *)buf)[3] = *(int *)(lbl_804786E8 + 12);
-    sprintf(buf + 0x10, lbl_8049D6D8, ((int *)buf)[idx]);
+    *(T4 *)names = *(T4 *)lbl_80466690;
+    sprintf(buf, lbl_8049D6D8, names[idx]);
     if (lbl_805575D8 != 0) {
-        ((void (*)(char *, char *))lbl_805575D8)(lbl_80555040, buf + 0x10);
+        lbl_805575D8(lbl_805575DC, buf);
     }
-    OSReport(lbl_8049D6C8, buf + 0x10);
+    OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
     if (p != 0) {
         fn_80263D64(&out, (int)p - 0xc, idx);
         fn_80231528(&out);
     }
-    r = 0;
-    if (arg->unk_0 == 3) {
-        if (arg->unk_4 != 0) {
-            r = 1;
-        }
-    }
-    if (r != 0) {
-        char *q = arg->unk_4;
-        if (*(int *)q == 1) {
-            *(float *)(q + 4) = fn_80231528(&out);
-            return 1;
-        }
+    if (arg->unk_0 == 3 && *(int *)arg->unk_4 == 1) {
+        *(float *)(arg->unk_4 + 4) = fn_80231528(&out);
+        return 1;
     }
     return 0;
 }
