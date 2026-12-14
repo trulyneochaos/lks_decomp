@@ -295,6 +295,53 @@ void* RemoveResource__Q34nw4r2ut7ResFontFv(void* p)
     return fn_80455ADC(p);
 }
 
+void *Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p)
+{
+    char *blk;
+    int *info;
+    int i;
+    unsigned long magic;
+    magic = 0;
+    info = (int *)magic;
+    i = magic;
+    blk = (char *)p + *(unsigned short *)((char *)p + 0xc);
+    for (; i < *(unsigned short *)((char *)p + 0xe); i++) {
+        magic = *(unsigned long *)blk;
+        switch (magic) {
+        case 0x46494E46:
+            info = (int *)(blk + 8);
+            info[2] = (int)((char *)p + info[2]);
+            if (info[3] != 0) {
+                info[3] = (int)((char *)p + info[3]);
+            }
+            if (info[4] != 0) {
+                info[4] = (int)((char *)p + info[4]);
+            }
+            break;
+        case 0x54474C50:
+            *(int *)(blk + 0x1c) = (int)((char *)p + *(int *)(blk + 0x1c));
+            break;
+        case 0x474C4752:
+            break;
+        case 0x43574448:
+            if (*(int *)(blk + 0xc) != 0) {
+                *(int *)(blk + 0xc) = (int)((char *)p + *(int *)(blk + 0xc));
+            }
+            break;
+        case 0x434D4150:
+            if (*(int *)(blk + 0x10) != 0) {
+                *(int *)(blk + 0x10) = (int)((char *)p + *(int *)(blk + 0x10));
+            }
+            break;
+        default:
+            return 0;
+        }
+        blk += *(int *)(blk + 4);
+    }
+    *(unsigned long *)p = 0x52464E55;
+    return info;
+}
+
 #pragma auto_inline off
 void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag)
 {
