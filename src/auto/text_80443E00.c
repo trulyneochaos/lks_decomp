@@ -10,17 +10,24 @@ extern void fn_8043DC78(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80442FB4(void *, int);
 extern void __dl__FPv(void *);
+
+typedef struct {
+    char pad[0x28];
+    void *p28;
+} Obj80443F28;
 void *fn_80443F28(void *self, int flag)
 {
-    int *piVar1;
+    void **pp;
 
     if (self != 0) {
-        piVar1 = *(int **)((char *)self + 0x28);
+        pp = (void **)((char *)self + 0x28);
         *(void **)self = lbl_804D32D0;
-        if ((piVar1 != 0) && (*(char *)((char *)piVar1 + 0x54) == '\0')) {
-            (*(void (**)(int *, int))(*(int *)piVar1 + 8))(piVar1, -1);
-            fn_803DF160(lbl_80554200, *(void **)((char *)self + 0x28));
-            *(int *)((char *)self + 0x28) = 0;
+        if (*pp != 0) {
+            if (*((unsigned char *)*pp + 0x54) == 0) {
+                (*(void (**)(void *, int))(*(int *)*pp + 8))(*pp, -1);
+                fn_803DF160(*lbl_80554200, *pp);
+                *pp = 0;
+            }
         }
         fn_8043DC78((char *)self + 0xe4);
         __destroy_arr((char *)self + 0xd4, fn_8043DB50, 4, 4);
@@ -32,22 +39,22 @@ void *fn_80443F28(void *self, int flag)
     return self;
 }
 
-void fn_80443FF8(int **p)
+void fn_80443FF8(void *p)
 {
     char buf[0x20];
     int u;
     fn_8043E884(buf, u, 0);
-    ((void (*)(void *, void *))((int *)*p)[0x68 / 4])(p, buf);
+    (*(void (**)(void *, void *))(*(int *)p + 0x68))(p, buf);
 }
 
 void fn_804441B4(unsigned char *dst, int p, int i)
 {
     unsigned char a, b, c, d;
     p = p + i * 4;
-    a = *(unsigned char *)(p + 0xd4);
-    b = *(unsigned char *)(p + 0xd5);
-    c = *(unsigned char *)(p + 0xd6);
     d = *(unsigned char *)(p + 0xd7);
+    c = *(unsigned char *)(p + 0xd6);
+    b = *(unsigned char *)(p + 0xd5);
+    a = *(unsigned char *)(p + 0xd4);
     dst[0] = a;
     dst[1] = b;
     dst[2] = c;
@@ -56,15 +63,11 @@ void fn_804441B4(unsigned char *dst, int p, int i)
 
 void fn_804441E0(int p, int i, unsigned char *src)
 {
-    unsigned char a, b;
     p = p + i * 4;
-    a = src[1];
     *(unsigned char *)(p + 0xd4) = src[0];
-    b = src[2];
-    *(unsigned char *)(p + 0xd5) = a;
-    a = src[3];
-    *(unsigned char *)(p + 0xd6) = b;
-    *(unsigned char *)(p + 0xd7) = a;
+    *(unsigned char *)(p + 0xd5) = src[1];
+    *(unsigned char *)(p + 0xd6) = src[2];
+    *(unsigned char *)(p + 0xd7) = src[3];
 }
 
 unsigned char fn_8044420C(char *p, unsigned int i)
@@ -87,17 +90,16 @@ void fn_8044423C(char *self)
 {
     unsigned char c;
     unsigned char b;
-    int i;
     int a;
     void *p;
+    int ret;
 
     if (*(int *)(self + 0x28) != 0) {
         (*(void (**)(char *))(*(int *)self + 0x60))(self);
         c = *(unsigned char *)(self + 0xce);
-        i = fn_8043DEDC(self + 0xd4, c);
-        i = (*(int (**)(int, int, unsigned char))(**(int **)(self + 0x28) + 0xc))(*(int *)(self + 0x28), i, c);
+        ret = (*(int (**)(void *, int, unsigned char))(**(int **)(self + 0x28) + 0xc))(*(void **)(self + 0x28), fn_8043DEDC(self + 0xd4, c), c);
         fn_8043DF98(*(unsigned char *)(self + 0xe5));
-        if (i != 0) {
+        if (ret != 0) {
             p = self + 0xd4;
         } else {
             p = 0;
@@ -107,8 +109,8 @@ void fn_8044423C(char *self)
         {
             int s[2];
 
-            s[0] = fn_80443CE8(self);
-            s[1] = b;
+            s[0] = 0;
+            s[1] = fn_80443CE8(self);
             fn_8043E5DC(s, self + 0x4c, b, a, p, *(unsigned char *)(self + 0xce));
         }
     }
