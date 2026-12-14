@@ -2181,7 +2181,7 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void)
 }
 
 void __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock)
-/* stage: 1 */
+/* stage: 2 */
 
 {
     int enabled;
@@ -2255,14 +2255,16 @@ void cbForNandSeek(unsigned int addr)
 void cbForNandSeek2(unsigned int addr)
 {
     char *base = NandInfo;
-    char *block = base + 0x1e0;
     unsigned int i;
+    int unused;
 
     if (addr == 0x80) {
+        char *block = base + 0x1e0;
+
         i = *(int*)(block + 0x18);
         i = (i + 1) % 7;
         *(int*)(block + 0x18) = i;
-        if (NANDWriteAsync(base, base + 0x1e0, 0x80, cbForNandWrite0, base + 0x8c) != 0) {
+        if (NANDWriteAsync(base, block, 0x80, cbForNandWrite0, base + 0x8c) != 0) {
             if (Callback != 0) {
                 Callback(2, 0);
             }
@@ -2393,13 +2395,12 @@ void cbForNandCreateDir(int result)
     extern char lbl_804C0570[];
     extern int NANDPrivateCreateAsync(const char*, void*, int, void*, void*);
 
-    if (result != 0) {
-        if (result == -6) {
-            if (NANDPrivateCreateAsync(lbl_804C0570, (void*)0x3f, 0, cbForNandCreate, NandCb_804F6C6C) != 0) {
-                if (Callback != 0) {
-                    Callback(2, 0);
-                }
+    if (result != 0 && result == -6) {
+        if (NANDPrivateCreateAsync(lbl_804C0570, (void*)0x3f, 0, cbForNandCreate, NandCb_804F6C6C) != 0) {
+            if (Callback != 0) {
+                Callback(2, 0);
             }
+            return;
         }
     }
     if (Callback != 0) {
