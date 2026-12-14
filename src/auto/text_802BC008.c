@@ -9,6 +9,10 @@ typedef struct {
     Buf b;
 } Holder;
 
+typedef struct {
+    Buf cur;
+} Cur;
+
 extern char lbl_80483B68[];
 int fn_800A5774(const void *p);
 void fn_800A5E18(int a, const void *b, void *c);
@@ -35,8 +39,13 @@ int fn_802BC008(int a, int b, void *c, int d)
     while (1) {
         fn_802BC140(a, b, &tmp, d);
         fn_800A6064(&next, &tmp);
-        for (i = 0; i < 7; i++)
-            tmp.w[i] = next.w[i];
+        tmp.w[0] = next.w[0];
+        tmp.w[1] = next.w[1];
+        tmp.w[2] = next.w[2];
+        tmp.w[3] = next.w[3];
+        tmp.w[4] = next.w[4];
+        tmp.w[5] = next.w[5];
+        tmp.w[6] = next.w[6];
         if (!fn_800A60CC(&tmp))
             break;
     }
