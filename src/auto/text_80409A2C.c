@@ -2430,6 +2430,8 @@ void PORT_StartInd(void *self)
     RFCOMM_StartRsp(self, 1);
 }
 
+unsigned int port_rfc_send_tx_data(unsigned char *p_port);
+
 #pragma global_optimizer off
 void PORT_ControlCnf(unsigned char *self)
 {
@@ -2453,11 +2455,12 @@ void PORT_ControlCnf(unsigned char *self)
     }
 }
 
-void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3)
+void PORT_LineStatusInd(unsigned char *self, unsigned int dlci, unsigned int param_3)
 {
-    unsigned char *p = port_find_mcb_dlci_port(self, 0);
+    unsigned char *p = port_find_mcb_dlci_port(self, dlci);
     unsigned int state = 0;
     void (*cb)(unsigned int, unsigned char);
+    unsigned int ev;
     if (rfc_cb[0x414] >= 4)
         ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD468);
     if (p) {
@@ -2470,14 +2473,13 @@ void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int 
             state |= 0x80;
         cb = *(void (**)(unsigned int, unsigned char))(p + 0x8c);
         if (cb) {
-            state &= *(unsigned int *)(p + 0x88);
-            if (state)
-                cb(state, p[0]);
+            ev = *(unsigned int *)(p + 0x88);
+            if (state & ev)
+                cb(state & ev, p[0]);
         }
     }
 }
-
-#pragma global_optimizer reset
+#pragma
 void PORT_DlcReleaseInd(unsigned char *self, unsigned int index)
 {
     unsigned char *entry = port_find_mcb_dlci_port(self, index);
