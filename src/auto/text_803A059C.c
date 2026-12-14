@@ -1161,7 +1161,7 @@ extern unsigned int __DVDGetCoverStatus(void);
 extern int __OSGetRTCFlags(unsigned int*);
 int __OSReadStateFlags(void*);
 int __DVDPrepareReset(void);
-void __OSClearRTCFlags(void);
+extern int __OSClearRTCFlags(void);
 int __OSWriteStateFlags(void*);
 void __OSLaunchMenu(void);
 void __VISetRGBModeImm(void);
@@ -1206,6 +1206,28 @@ void OSReturnToMenu(void)
 {
     __OSReturnToMenu(0);
     OSPanic(lbl_804B3A80, 0x348, lbl_804B3AB8);
+}
+
+typedef void (*FnPtr)(void);
+extern FnPtr jumptable_804B3C38[8];
+extern char lbl_805570B8[];
+void __OSReturnToMenul(unsigned int, const char*, ...);
+void OSReturnToSetting(int setting)
+{
+    const char* msg = lbl_804B3A80;
+
+    switch (setting) {
+    case 0: msg += 0xa0; break;
+    case 1: msg += 0xc0; break;
+    case 2: msg += 0xdc; break;
+    case 3: msg += 0xf4; break;
+    case 4: msg += 0x124; break;
+    case 5: msg += 0x144; break;
+    case 6: msg += 0x16c; break;
+    case 7: OSReport(lbl_804B3A80 + 0x188, setting); return;
+    }
+    OSPanic(lbl_804B3A80, 0x394, lbl_805570B8);
+    __OSReturnToMenul(1, msg, 0);
 }
 
 void OSResetSystem(int arg)
