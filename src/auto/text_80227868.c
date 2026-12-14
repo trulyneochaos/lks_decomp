@@ -27,6 +27,7 @@ public:
 #pragma cplusplus reset
 
 extern char lbl_80557568[];
+extern char lbl_80557568_raw[];
 extern void fn_8005369C(void *);
 extern void *fn_80056288(void *);
 extern void *fn_80056614(void *, int);
@@ -37,7 +38,7 @@ extern void *fn_800B3FB8(void *, int);
 extern void *fn_800EC4C8(void *);
 
 #pragma cplusplus on
-extern "C" void fn_80227868(void *arg0, int idx, void *arg2)
+extern "C" void fn_80227868(void *arg0, int idx, Cls_80227806 *arg2)
 {
     void *o = 0;
 
@@ -70,7 +71,7 @@ extern "C" void fn_80227868(void *arg0, int idx, void *arg2)
     }
 done:
     if (o != 0) {
-        ((Cls_80227806 *)arg2)->v34(arg0, (int)o);
+        arg2->v3C(arg0, o);
     }
 }
 #pragma cplusplus reset
