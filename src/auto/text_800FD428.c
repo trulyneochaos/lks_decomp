@@ -6,7 +6,7 @@ typedef struct {
     char pad0[0x24];
     int unk24;
     void *unk28;
-    char pad2c[0x40];
+    char unk2c[0x40];
 } S800FD428;
 
 #pragma cplusplus on
@@ -28,3 +28,15 @@ struct F428Entry {
     F428Entry();
     ~F428Entry();
 };
+
+#pragma use_lmw_stmw on
+extern "C" void fn_800FD428(S800FD428 *self, void *heap)
+{
+    self->unk24 = 0x30;
+    self->unk28 = new (heap) F428Entry[0x30];
+    fn_803C7660(0, 0, 0);
+    fn_8010FCD0(self->unk28, heap, 0x30);
+    self->unk24 = 0;
+    self->unk28 = fn_8007342C(0, heap);
+    fn_8010FCD0(self->unk28, heap, 0x140);
+}
