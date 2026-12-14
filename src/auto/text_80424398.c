@@ -3249,27 +3249,29 @@ extern unsigned char install_num;
 extern unsigned char patch_num;
 void install_patch_cb(int a)
 {
-    unsigned char buf[0x100];
-    unsigned char count;
-    int n;
-
-    if (a != 0) {
-        unsigned int i;
-
-        if (patch_num == install_num) {
-            BTM_DeviceReset((unsigned int)reset_again_cb);
-            return;
-        }
-        n = patch_num - install_num;
-        count = n < 0x13 ? n : 0x13;
-        buf[0] = count;
-        i = install_num;
-        memcpy(buf + 1, patch_install + 1 + i * 0xd, count * 0xd);
-        install_num += count;
-        BTM_VendorSpecificCommand(0xfc4f, count * 0xd + 1, buf, install_patch_cb);
-        return;
+  unsigned char buf[0x100];
+  unsigned char count;
+  int new_var;
+  int n;
+  if (a != 0)
+  {
+    unsigned int i;
+    if (patch_num == install_num)
+    {
+      BTM_DeviceReset((unsigned int) reset_again_cb);
+      return;
     }
-    BTM_DeviceReset((unsigned int)reset_again_cb);
+    n = patch_num - install_num;
+    count = (n < 0x13) ? (n) : (0x13);
+    buf[0] = count;
+    i = install_num;
+    new_var = count * 0xd;
+    memcpy(buf + 1, (patch_install + 1) + (i * 0xd), new_var);
+    install_num += count;
+    BTM_VendorSpecificCommand(0xfc4f, new_var + 1, buf, install_patch_cb);
+    return;
+  }
+  BTM_DeviceReset((unsigned int) reset_again_cb);
 }
 
 void* WUDiGetDevInfo(void* key)
