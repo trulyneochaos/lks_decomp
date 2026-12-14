@@ -10,3 +10,12 @@ typedef struct Obj {
     int i20;
     int i24;
 } Obj;
+
+Obj *fn_800D655C(Obj *self)
+{
+    fn_80090740(self);
+    self->vtbl = lbl_8049A004;
+    self->i20 = 0;
+    self->i24 = 0xFFFF;
+    return self;
+}
