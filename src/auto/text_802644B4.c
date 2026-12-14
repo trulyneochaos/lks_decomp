@@ -7,6 +7,7 @@ extern int fn_800AEE70(void);
 extern int fn_80231BAC(unsigned int flags);
 struct Unk802644B4;
 typedef struct Unk802644B4Vtbl {
+    void *pad[0x23C / 4];
     unsigned int (*unk23C)(struct Unk802644B4 *self);
 } Unk802644B4Vtbl;
 struct Unk802644B4 {
