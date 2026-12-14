@@ -1672,6 +1672,8 @@ unsigned long VIGetRetraceCount(void)
     return retraceCount;
 }
 
+int VIResetDimmingCount(void) { *(volatile int *)0x804F7148 = 0; return 1; }
+
 extern int __VIDimmingFlag_RF_IDLE_80557FF4;
 int __VIResetRFIdle(void) { __VIDimmingFlag_RF_IDLE_80557FF4 = 0; return 1; }
 
