@@ -3197,12 +3197,17 @@ void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 
 extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
-void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, char *obj)
+#pragma push
+#pragma cplusplus on
+extern "C" int fn_803DF150(void *, int);
+extern "C" void *fn_800733C4(int);
+extern "C" void fn_80449F84(void *, void *);
+extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, GuiComponent8043 *obj)
 {
-    int id = (*(int (**)(char *))(*(int *)obj + 0x20))(obj);
+    int id = obj->getId();
     void **node;
 
-    (*(void (**)(char *, char *))(*(int *)obj + 0x54))(obj, self);
+    obj->setManager(self);
     if (*(int *)(self + 0x14) != 0) {
         node = (void **)fn_803DF150(*(void **)(self + 0x14), 0x10);
         if (node != 0) {
@@ -3219,7 +3224,7 @@ void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char
         fn_80449F84(self + 8, node);
     }
 }
-
+#pragma pop
 void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v)
 {
     *(unsigned int*)((char*)self + 0x28) = v;
