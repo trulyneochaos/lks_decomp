@@ -18,7 +18,8 @@ typedef struct Obj59A {
     float mVecB[3];            // 0x4
     unsigned char pad14[0x38]; // 0x10
     float mVecA[3];            // 0x48
-    unsigned char pad58[0x24]; // 0x54
+    float mTmp;                // 0x54
+    unsigned char pad54[0x20]; // 0x58
     float mVecC[3];            // 0x78
 } Obj59A;
 
