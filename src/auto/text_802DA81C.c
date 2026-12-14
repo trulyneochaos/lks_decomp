@@ -4,6 +4,7 @@
 struct Entry {
     char data[0x1c];
     Entry() {}
+    ~Entry() {}
 };
 struct Manager {
     void *vtable;
@@ -16,4 +17,15 @@ extern "C" void *lbl_804AD3A8[];
 extern "C" void *fn_800733DC(unsigned long, void *);
 inline void *operator new(unsigned long size, void *heap) {
     return fn_800733DC(size, heap);
+}
+
+extern "C" int fn_802DA81C(void *heap)
+{
+    if (!lbl_80557BE0) {
+        Manager *p = new (heap) Manager;
+        if (p)
+            p->vtable = lbl_804AD3A8;
+        lbl_80557BE0 = p;
+    }
+    return lbl_80557BE0 != 0;
 }
