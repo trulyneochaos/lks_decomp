@@ -8,3 +8,19 @@ public:
     virtual int v10();
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" float fn_800850CC(int);
+extern "C" float fn_800850A8(int);
+extern const float lbl_80558A78;
+#pragma cplusplus on
+extern "C" float fn_8007FA10(O7FA10 *o)
+{
+  int r = o->v10();
+  if (r)
+  {
+    float denom = fn_800850CC(r);
+    return fn_800850A8(r) / denom;
+  }
+  return lbl_80558A78;
+}
