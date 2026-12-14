@@ -22,13 +22,11 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
     unsigned long v;
     struct Prefix { int words[3]; };
     struct Base { int word; };
-    struct Object : Base { Vtable* vtable; };
-    Object* p = static_cast<Object*>(static_cast<Base*>(fn_80122A28(self, mode, 2)));
+    struct Object { char pad[0xfc]; Vtable* vtable; };
+    Object* p = static_cast<Object*>(static_cast<void*>(fn_80122A28(self, mode, 2)));
     if (p == 0) {
         return 0;
     }
-    Vtable* vt = p->vtable;
-    int ok = 0;
     if (self[0] == 0) {
         v = self[1];
     } else {
@@ -41,7 +39,6 @@ extern "C" int fn_8020587C(unsigned long* self, int mode)
         OSReport(lbl_80555040);
         v = 0;
     }
-    ok = v != 0;
-    vt->fn_54(p, 2, ok);
+    p->vtable->fn_54(p, 2, v != 0);
     return 1;
 }
