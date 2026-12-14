@@ -16,12 +16,12 @@ struct G3dChild {
 };
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void fn_802F5E50(char *self)
+extern "C" void fn_802F5E50(char *self)
 {
     int i;
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
     unsigned int r = (unsigned int)self;
-    unsigned long region = r & 0xff000000;
+    unsigned int region = r & 0xff000000;
     if (region != 0x80000000 && (r & 0xff800000) != 0x81000000)
         ok1 = 0;
     if (!ok1 && (r & 0xf8000000) != 0x90000000)
@@ -37,8 +37,8 @@ void fn_802F5E50(char *self)
     if (!ok6)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x145, lbl_8048869B + 0x61, self);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        void *obj = (*(void ***)(self + 0x1c))[i];
+        G3dChild *obj = (*(G3dChild ***)(self + 0x1c))[i];
         if (obj)
-            (*(void (***)(void *))obj)[9](obj);
+            obj->unk24();
     }
 }
