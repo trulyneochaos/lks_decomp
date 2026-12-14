@@ -33,7 +33,7 @@ int fn_80155A88(List* list, int idx, Ent* data)
     e = 0;
     p = list;
     for (i = 0; i < p->count; i++) {
-        if (((Ent*)((char*)p->entries + i * 0x44))->unk3C == 0) {
+        if (((Ent*)((char*)p->entries + i * 0x44))->unk3A == 0) {
             e = (Ent*)((char*)p->entries + num * 0x44);
             break;
         }
@@ -46,7 +46,7 @@ int fn_80155A88(List* list, int idx, Ent* data)
 
     memcpy(e, data, 8);
     strcpy((char*)e + 0x10, (char*)data + 0x10);
-    e->unk3C = 1;
+    e->unk3A = 1;
     e->unk40 = 0;
 
     entry = (int**)&p->unk8[idx];
