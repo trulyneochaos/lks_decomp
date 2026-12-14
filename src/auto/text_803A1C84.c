@@ -1115,6 +1115,17 @@ int OSGetCurrentThread(void)
     return *(int *)0x800000E4;
 }
 
+int OSIsThreadSuspended(char *thread)
+{
+    return *(int *)(thread + 0x2cc) > 0;
+}
+
+int OSIsThreadTerminated(char *thread)
+{
+    unsigned short state = *(unsigned short *)(thread + 0x2c8);
+    return state == 8 || state == 0;
+}
+
 extern int Reschedule_80557DD0;
 int OSDisableScheduler(void)
 {
