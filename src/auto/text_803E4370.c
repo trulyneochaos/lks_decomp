@@ -1355,24 +1355,20 @@ void nandRemoveTailToken(char *dst, const char *src)
 }
 
 void nandGetHeadToken(char *head, char *rest, const char *path) {
-    int i;
-    const char *p;
-    const char *q;
+    unsigned int i;
 
-    p = path;
-    for (i = 0; i <= strlen(path); i++, p++) {
-        if (*p == '/') {
+    for (i = 0; i <= strlen(path); i++) {
+        if (path[i] == '/') {
             strncpy(head, path, i);
-            q = p + 1;
             head[i] = 0;
-            if (*q == 0) {
+            if (path[i + 1] == 0) {
                 rest[0] = 0;
                 return;
             }
-            strcpy(rest, q);
+            strcpy(rest, path + i + 1);
             return;
         }
-        if (*p == 0) {
+        if (path[i] == 0) {
             strncpy(head, path, i);
             head[i] = 0;
             rest[0] = 0;
@@ -1436,7 +1432,7 @@ int nandOnShutdown_803E4A4C(int chan, unsigned int flags)
 {
     volatile int done;
     long long start;
-    long long elapsed;
+    long long now;
     unsigned int busyClock;
     unsigned int ms;
 
@@ -1444,11 +1440,13 @@ int nandOnShutdown_803E4A4C(int chan, unsigned int flags)
         done = 0;
         start = OSGetTime();
         ISFS_ShutdownAsync((void (*)(int, void *))nandShutdownCallback, (void *)&done);
-        busyClock = *(unsigned int *)0x800000F8;
-        while (done == 0) {
-            elapsed = OSGetTime() - start;
-            ms = busyClock / 4000;
-            if ((unsigned int)(elapsed / ms) >= 500)
+        busyClock = *(unsigned int *)0x800000F8 >> 2;
+        while (1) {
+            now = OSGetTime();
+            ms = (now - start) / ((busyClock * 0x10624DD3) >> 38);
+            if (ms >= 500)
+                break;
+            if (done != 0)
                 break;
         }
     }
