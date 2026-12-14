@@ -6,6 +6,7 @@ extern const float lbl_80558C00;
 extern int fn_800E7A4C(void *v, float f, void *a, void *b, int c);
 struct V3i { int a, b, c; };
 #pragma optimize_for_size on
+extern int fn_8008D8A4(float *out, float *pos, float *dir, int flag, void *p4, int p5);
 int fn_8008D9C8(void *self, const struct V3i *v, void *dst, char *arg)
 {
     struct V3i tmp;
