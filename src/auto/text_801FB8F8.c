@@ -19,7 +19,7 @@ typedef struct {
     float value;
 } Arg_801FB8F8;
 
-void fn_801FB8F8(Arg_801FB8F8 *self)
+int fn_801FB8F8(Arg_801FB8F8 *self)
 {
     char *obj;
     char *str;
