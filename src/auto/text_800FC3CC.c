@@ -16,7 +16,8 @@ typedef struct {
     Vec d;        /* 0x24 */
     Vec e;        /* 0x30 */
     Vec f;        /* 0x3c */
-    Vec g;        /* 0x48 */
+    u8  pad48[0x1c];
+    Vec g;        /* 0x58 */
 } Inner;
 
 typedef struct {
@@ -25,3 +26,20 @@ typedef struct {
     u8 pad2[0x54];
     Inner in;     /* 0x328 */
 } Outer;
+
+int fn_800A3234();
+int fn_800FC3CC(Outer *self, int a, int b, Inner *p)
+{
+    if (self->id == -1) {
+        return 0;
+    }
+    if (!fn_800A3234(self->id, a, b, &p->a, &p->b, &p->g)) {
+        return 0;
+    }
+    p->c = p->a;
+    p->d = p->a;
+    p->e = p->a;
+    p->f = p->b;
+    p->g = p->b;
+    return 1;
+}
