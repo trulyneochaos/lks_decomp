@@ -9,7 +9,7 @@ extern char lbl_80487007[];
 extern void *lbl_8055B330;
 extern int lbl_80556940;
 extern void *fn_80166CB8(void *, void *);
-extern int fn_80164BD8(void *, int, int);
+extern int fn_80164BD8(void *, int, void *);
 extern void fn_80169180(void);
 extern void fn_80190C38(void);
 extern void fn_802124EC(void *, int);
