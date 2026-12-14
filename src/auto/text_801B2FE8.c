@@ -35,6 +35,7 @@ typedef struct {
     float m71;   /* 0x74 */
     float m72;   /* 0x78 */
     float m73;   /* 0x7c */
+    float m74;   /* 0x80 */
 } Mtx44;
 
 typedef struct {
@@ -58,46 +59,39 @@ extern const float lbl_8055B890;
 extern const double lbl_8055B898;
 extern const float lbl_8055B8A8;
 short lbl_800721DC_get(void *);
-void fn_801B2FE8(void *self)
+void fn_801B2FE8(transf *self)
 {
-    float f0 = lbl_8055B888;
-    float f2 = lbl_8055B88C;
-    float f1 = lbl_8055B8A8;
-    int a;
-    int b;
+    self->m.m00 = lbl_8055B88C;
+    self->m.m01 = lbl_8055B8A8;
+    *(unsigned int *)&self->m.m03 = 0;
+    *(unsigned int *)&self->m.m10 = 0;
+    self->m.m11 = lbl_8055B888;
+    self->m.m12 = lbl_8055B888;
+    self->m.m13 = (float)(fn_800721DC(lbl_804D846C) & 0x7fff);
 
-    *(float *)((char *)self + 0x0) = f2;
-    *(float *)((char *)self + 0x4) = f1;
-    *(unsigned int *)((char *)self + 0xc) = 0;
-    *(unsigned int *)((char *)self + 0x10) = 0;
-    *(float *)((char *)self + 0x14) = f0;
-    *(float *)((char *)self + 0x18) = f0;
-    a = lbl_800721DC_get(lbl_804D846C);
-    *(float *)((char *)self + 0x1c) = (float)a;
-    *(float *)((char *)self + 0x24) = f2;
-    b = lbl_800721DC_get(lbl_804D846C);
-    *(float *)((char *)self + 0x20) = (float)b;
-    *(float *)((char *)self + 0x28) = f2;
-    *(float *)((char *)self + 0x2c) = f2;
-    *(float *)((char *)self + 0x30) = f1;
-    *(float *)((char *)self + 0x34) = f1;
-    *(float *)((char *)self + 0x38) = lbl_8055B890;
-    *(float *)((char *)self + 0x3c) = lbl_8055B890;
-    *(float *)((char *)self + 0x40) = lbl_8055B890;
-    *(float *)((char *)self + 0x44) = lbl_8055B890;
-    *(float *)((char *)self + 0x48) = f1;
-    *(float *)((char *)self + 0x4c) = f1;
-    a = lbl_800721DC_get(lbl_804D846C);
-    *(float *)((char *)self + 0x50) = (float)a;
-    *(float *)((char *)self + 0x58) = f2;
-    b = lbl_800721DC_get(lbl_804D846C);
-    *(float *)((char *)self + 0x54) = (float)b;
-    *(float *)((char *)self + 0x5c) = f2;
-    *(float *)((char *)self + 0x60) = f2;
-    *(float *)((char *)self + 0x64) = f1;
-    *(float *)((char *)self + 0x68) = f1;
-    *(float *)((char *)self + 0x6c) = lbl_8055B890;
-    *(float *)((char *)self + 0x70) = lbl_8055B890;
-    *(float *)((char *)self + 0x74) = lbl_8055B890;
-    *(float *)((char *)self + 0x78) = lbl_8055B890;
+    self->m.m20 = (float)(fn_800721E4(lbl_804D846C) & 0x7fff);
+    self->m.m21 = lbl_8055B88C;
+    self->m.m22 = lbl_8055B88C;
+    self->m.m23 = lbl_8055B88C;
+    self->m.m30 = lbl_8055B8A8;
+    self->m.m31 = lbl_8055B8A8;
+    self->m.m32 = lbl_8055B890;
+    self->m.m33 = lbl_8055B890;
+    self->m.m40 = lbl_8055B890;
+    self->m.m41 = lbl_8055B890;
+    self->m.m42 = lbl_8055B8A8;
+    self->m.m43 = lbl_8055B8A8;
+
+    self->m.m53 = (float)(fn_800721DC(lbl_804D846C) & 0x7fff);
+    self->m.m50 = (float)(fn_800721E4(lbl_804D846C) & 0x7fff);
+    self->m.m51 = lbl_8055B88C;
+    self->m.m52 = lbl_8055B88C;
+    self->m.m60 = lbl_8055B88C;
+    self->m.m61 = lbl_8055B8A8;
+    self->m.m62 = lbl_8055B8A8;
+    self->m.m63 = lbl_8055B890;
+    self->m.m70 = lbl_8055B890;
+    self->m.m71 = lbl_8055B890;
+    self->m.m72 = lbl_8055B890;
+    self->m.m73 = lbl_8055B890;
 }
