@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 #pragma cplusplus on
-void operator delete(void *, void *);
+inline void operator delete(void *, void *) {}
 #pragma cplusplus on
 extern "C" void *fn_800733DC(unsigned, void *);
 extern "C" void fn_8023CC10(void *);
@@ -20,6 +20,7 @@ extern "C" void *fn_80073314(void *, void *);
 extern "C" int fn_80052AA4(void *);
 extern "C" float fn_80052B98(void *);
 extern "C" void fn_8023CF28(void *, void *);
+#pragma optimize_for_size on
 extern "C" int fn_8023D3FC(void *, int *args) {
     char *p = (char *)new(lbl_80557A6C) Unk8023D3FC;
     if (!p) {
