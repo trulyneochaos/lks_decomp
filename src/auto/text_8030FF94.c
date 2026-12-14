@@ -7,17 +7,16 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *m
 
 void fn_8030FF94(int *self, float x, float y, float z)
 {
-    if (self[0] == 0) {
+    float *p;
+    if (!self[0])
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048B678, 0x80, lbl_8048B678 + 0x35);
-    }
-    if (self[0] == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80498D7C, 0x8c, lbl_80498D54);
-    }
-    {
-        int *p = (int *)self[0];
-        *(float *)(p + 0x1d) = x;
-        *(float *)(p + 0x1e) = y;
-        *(float *)(p + 0x1f) = z;
-        p[0x1c] &= ~0x8;
+    if (self[0]) {
+        if (!self[0])
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498D7C, 0x8c, lbl_80498D54);
+        p = (float *)self[0];
+        p[0x1d] = x;
+        p[0x1e] = y;
+        p[0x1f] = z;
+        ((unsigned int *)p)[0x1c] &= ~8;
     }
 }
