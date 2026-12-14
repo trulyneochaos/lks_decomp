@@ -48,5 +48,5 @@ void fn_80060154(char *self)
     for (i = 0x430; i <= 0x461; i++)
         fn_80181F4C(self + 0x30000 + 0x2030, i, 1);
     fn_80181F4C(self + 0x30000 + 0x2030, 0x12, 1);
-    fn_8016C398(lbl_805575A0);
+    fn_8016C398((char *)lbl_805575A0);
 }
