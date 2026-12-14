@@ -39,8 +39,10 @@ static inline int MTX34Inv(register MTX34* pOut, register const MTX34* pM)
     m20 = (*pM)[2][0]; m21 = (*pM)[2][1]; m22 = (*pM)[2][2];
 
     {
-        register f32 b11, b12, b13, b21, b22, b23, b31, b32, b33;
+        register f32x2 b11, b12, b13, b21, b22, b23, b31, b32, b33;
         register f32 det;
+        register f32x2 v0, v1, v2, v3, v4, v5;
+        register f32x2 r0, r1, r2;
 
         b11 = m11 * m22 - m12 * m21;
         b12 = m12 * m20 - m10 * m22;
