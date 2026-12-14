@@ -2660,7 +2660,8 @@ void l2c_link_segments_xmitted(void *msg)
     unsigned short handle;
 
     p += *(unsigned short *)(p + 4);
-    handle = (p[8] + (p[9] << 8)) & 0xfff;
+    p += 8;
+    handle = (p[0] + (p[1] << 8)) & 0xfff;
     p_lcb = (unsigned char *)l2cu_find_lcb_by_handle(handle);
 
     if (p_lcb == 0) {
@@ -2671,7 +2672,7 @@ void l2c_link_segments_xmitted(void *msg)
     }
 
     if (*(int *)(p_lcb + 4) == 4) {
-        *(unsigned short *)(p + 0xa2) = 0;
+        *(unsigned short *)(p + 0x9a) = 0;
         GKI_enqueue_head(p_lcb + 0x44, msg);
         p_lcb[0x40] = 0;
 
