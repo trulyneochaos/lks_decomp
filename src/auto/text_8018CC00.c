@@ -38,7 +38,7 @@ extern "C" void* fn_8018CC00(char* self, char* a, char* b, char* c)
     fn_80182B9C(&tmp);
     fn_80182BAC(&tmp, c);
     fn_80182BB4(&tmp, fn_80182794(obj));
-    fn_80182BBC(&tmp, obj, b, self, a);
+    fn_80182BBC(&tmp, obj, b, self, NULL);
     fn_80182F84(&tmp, obj, b);
     return (void*)fn_80182884((void*)self, obj, -1);
 }
