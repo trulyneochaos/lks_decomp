@@ -24,41 +24,52 @@ extern const f32 lbl_80558B30;
 extern const f32 lbl_80558B40;
 extern const f32 lbl_80558B48;
 
-static inline f32 wrap_full(f32 x) {
+static inline f32 rot_full(f32 x) {
     f32 one = lbl_80558B40;
     f32 limit = lbl_80558B30;
-    for (;;) {
-        x += one;
-        if (x < limit) {
-            one = lbl_80558B40;
-            break;
-        }
-        x -= one;
-        if (one == x) {
-            return x;
-        }
-        break;
+
+    x += one;
+    if (x < limit) {
+        return x;
+    }
+    x -= one;
+    if (one == x) {
+        return x;
     }
     return x;
 }
 
+static inline f32 wrap_full(f32 x) {
+    f32 one = lbl_80558B40;
+    f32 limit = lbl_80558B30;
+
+    do {
+        x += one;
+        if (x < limit) {
+            break;
+        }
+        x -= one;
+    } while (one != x);
+    return x;
+}
+
 static inline f32 clamp_val(f32 x, f32 m) {
-    x = (f32)x;
-    if (x > lbl_80558B48) {
-        x -= lbl_80558B40;
+    f32 v = (f32)x;
+
+    if (v > lbl_80558B48) {
+        v -= lbl_80558B40;
     } else {
-        x = (f32)x;
-        if (m > x) {
-            x = m;
+        if (m > v) {
+            v = m;
         } else {
             f32 n = -m;
-            if (x < n) {
-                x = n;
+            if (v < n) {
+                v = n;
             }
         }
-        x += lbl_80558B40;
+        v += lbl_80558B40;
     }
-    return x;
+    return v;
 }
 
 void fn_80089DA8(S80089DA8* self, f32* src) {
