@@ -2462,14 +2462,17 @@ void PORT_ParNegCnf(unsigned char *p_port, unsigned int dlci, unsigned int mtu, 
 extern const char lbl_804CD278[];
 void PORT_PortNegCnf(unsigned char *self, unsigned int index, unsigned int param_3, unsigned int param_4)
 {
+    extern const char lbl_804CD3C8[];
+    extern const char lbl_804CD3D8[];
+    extern const char lbl_804CD3F0[];
     extern void RFCOMM_ControlReq(unsigned char *, unsigned int, int);
     extern void RFCOMM_DlcReleaseReq(unsigned char *, unsigned int);
     unsigned char *p = port_find_mcb_dlci_port(self, index);
     if (rfc_cb[0x414] >= 4)
-        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD278 + 0x150);
+        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD3C8);
     if (p == 0) {
         if (rfc_cb[0x414] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x90001, lbl_804CD278 + 0x160);
+            ((void (*)(int, const char *))LogMsg_0)(0x90001, lbl_804CD3D8);
     } else if (param_4) {
         p[0xe] = 0xe;
         RFCOMM_DlcReleaseReq(self, p[0xd]);
@@ -2478,13 +2481,14 @@ void PORT_PortNegCnf(unsigned char *self, unsigned int index, unsigned int param
         if (!(p[0x64] & 1))
             RFCOMM_ControlReq(*(unsigned char **)(p + 0x6c), p[0xd], (int)(p + 0x5a));
         else if (rfc_cb[0x414] >= 2)
-            ((void (*)(int, const char *))LogMsg_0)(0x90001, lbl_804CD278 + 0x178);
+            ((void (*)(int, const char *))LogMsg_0)(0x90001, lbl_804CD3F0);
     }
 }
 
 unsigned int port_rfc_send_tx_data(unsigned char *p_port);
 
 extern const char lbl_804CD534[];
+extern const char lbl_804CD3B8[];
 
 #pragma global_optimizer off
 void PORT_ControlCnf(unsigned char *self)
