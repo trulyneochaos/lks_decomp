@@ -3,6 +3,11 @@
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+template <class T> T *dcast(void *p)
+{
+    return (T *)p;
+}
+
 extern "C" int fn_800733DC(unsigned long, void *);
 extern "C" int fn_80147B28(void *, int, int, int, int);
 extern "C" void fn_8007347C(void *, void *);
