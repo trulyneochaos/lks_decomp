@@ -19,7 +19,7 @@ extern void *fn_803C7660(void);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void *fn_8008FBA8(void *, void *);
 extern void *fn_8008FB58(void *, unsigned int);
-extern void dtor_80068304(void *, int);
+typedef struct Entry80068138 { int a[2]; void *item; int unk8; char pad[0xac - 0xc]; } Entry80068138;
 #pragma use_lmw_stmw on
 int fn_80068138(char *self, char *arg)
 {
