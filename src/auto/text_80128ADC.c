@@ -10,12 +10,28 @@ extern void fn_80072390(float *);
 extern float *MTX34Trans(float *, const float *, const void *);
 
 typedef struct {
-    char pad0[0x10];
+    char pad0[0xc];
+    float x, y, z;
     void *unk_0x10;
     float mtx[12];
-    float x, y, z;
 } Obj80128ADC;
 
 typedef struct {
     float x, y, z;
 } Vec80128ADC;
+
+void fn_80128ADC(Obj80128ADC *self)
+{
+    Vec80128ADC v;
+
+    if (self->unk_0x10 != 0) {
+        v.x = fn_80451410(lbl_8055A628 * self->x) * self->mtx[0];
+        v.y = fn_80451410(lbl_8055A628 * self->y) * self->mtx[4];
+        v.z = fn_80451410(lbl_8055A628 * self->z) * self->mtx[8];
+        MTX34Trans(self->mtx, self->mtx, &v);
+        self->x += lbl_8055A668;
+        self->y += lbl_8055A66C;
+        self->z += lbl_8055A670;
+        fn_80072390(&self->x);
+    }
+}
