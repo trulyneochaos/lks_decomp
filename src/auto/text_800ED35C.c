@@ -6,5 +6,6 @@ typedef struct Vec2 {
     float y;
 } Vec2;
 
+extern const float lbl_80559F84;
 extern const float lbl_80559F98;
 extern const float lbl_80559FA4;
