@@ -14,12 +14,12 @@ typedef struct Obj59 {
 } Obj59;
 
 typedef struct Obj59A {
-    unsigned char pad0[0x8];   // 0x0
-    float mVecB[3];            // 0x8
-    unsigned char pad14[0x38]; // 0x14
-    float mVecA[3];            // 0x4c
-    unsigned char pad58[0x1c]; // 0x58
-    float mVecC[3];            // 0x74
+    unsigned char pad0[0x4];   // 0x0
+    float mVecB[3];            // 0x4
+    unsigned char pad14[0x38]; // 0x10
+    float mVecA[3];            // 0x48
+    unsigned char pad58[0x24]; // 0x54
+    float mVecC[3];            // 0x78
 } Obj59A;
 
 void fn_800596E4_keep(void);
