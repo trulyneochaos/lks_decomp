@@ -24,3 +24,28 @@ typedef struct {
     char pad3[4];
     char unk_30;
 } Obj;
+
+int fn_8023D554(int a, char *b)
+{
+    void *p = fn_8007CAA0(b);
+    float f = fn_80052B98(b + 8);
+    Obj *o = (Obj *)fn_800733DC(0x3c, (int)lbl_80557A6C);
+    int v;
+    float f2;
+
+    if (o == 0) {
+        OSReport(lbl_804775C0 + 0x8e);
+        return 0;
+    }
+    f2 = fn_80052B98(b + 0x10);
+    o->unk_28 = f2;
+    v = fn_80073314(p, lbl_80557A6C);
+    o->unk_0c = v;
+    o->unk_10 = lbl_8055CA3C + f;
+    o->unk_14 = 5;
+    o->unk_20 = 0;
+    o->unk_24 = 0;
+    o->unk_30 = 0;
+    fn_8023CF28(lbl_80557A70, o);
+    return 1;
+}
