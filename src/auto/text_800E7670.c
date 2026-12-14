@@ -32,23 +32,25 @@ typedef struct Unk800E7670 {
 
 void fn_800E7670(unsigned char *self)
 {
-    unsigned int i;
+    Unk800E7670 *work = (Unk800E7670 *)self;
+    Unk800E7670Sub *sub[2];
+    int i;
 
+    sub[0] = (Unk800E7670Sub *)(self + 0x50);
+    sub[1] = (Unk800E7670Sub *)(self + 0x84);
     for (i = 0; i < 2; i++) {
-        unsigned char *p = &self[0x50 + i * 0x34];
-
-        p[0] = 0;
-        p[1] = 0;
-        *(unsigned int *)(p + 0x4) = 0;
-        *(unsigned int *)(p + 0x18) = 0;
-        *(int *)(p + 0xC) = -1;
-        *(unsigned int *)(p + 0x8) = 0;
-        *(unsigned int *)(p + 0x10) = 0;
-        *(unsigned int *)(p + 0x14) = 0;
+        sub[i]->f0 = 0;
+        sub[i]->f1 = 0;
+        sub[i]->f4 = 0;
+        sub[i]->f18 = 0;
+        sub[i]->fC = -1;
+        sub[i]->f8 = 0;
+        sub[i]->f10 = 0;
+        sub[i]->f14 = 0;
     }
-    *(float *)(self + 0x3C) = 0.0f;
-    *(float *)(self + 0x40) = 0.0f;
-    *(float *)(self + 0x44) = 0.0f;
-    *(unsigned int *)(self + 0x34) = 1;
+    work->unk3C = 0.0f;
+    work->unk40 = 0.0f;
+    work->unk44 = 0.0f;
+    work->unk34 = 1;
     self[0xB8] = 0xFF;
 }
