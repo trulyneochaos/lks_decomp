@@ -6,6 +6,11 @@ typedef struct {
     char c[0x1a0];
 } Obj;
 
+typedef struct {
+    char pad[0x814];
+    void *p814;
+} Obj0;
+
 typedef void (*VtFn)(Obj *, void *, int, int, void *);
 
 typedef struct {
@@ -18,20 +23,20 @@ typedef struct {
 extern char lbl_80471B9D[];
 extern char lbl_804A5893[];
 extern void *lbl_80555E84;
-void fn_801BDAE4(char *self)
+extern int OSReport(const char *, ...);
+void fn_801BDAE4(Obj *self)
 {
-    void *p = self + 0x660;
-    char buf[0x198];
+    char buf[0x1a0];
 
     fn_801BF518();
     OSReport(lbl_80471B9D + 0x2f0, lbl_804A5893);
-    fn_801BD94C(p, fn_801BD1A4(buf));
-    switch (*(int *)(self + 0x800)) {
+    fn_801BD94C(self->c, fn_801BD1A4(buf));
+    switch (*(int *)(buf + 0x800)) {
     case 0:
         fn_801BF138(self, lbl_80555E84, 0x1a0, 0, 0);
         break;
     case 1:
-        (*(void (**)(char *, void *, int, int, void *))(*(char **)self + 0x10))(self, lbl_80555E84, 0x1a0, 0, p);
+        (*(Vtbl **)self)->fn3(self, lbl_80555E84, 0x1a0, 0, buf);
         break;
     }
 }
