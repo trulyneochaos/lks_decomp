@@ -41,7 +41,7 @@ int fn_801F671C(unsigned char *self)
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         }
-        OSReport(lbl_8049D6D8, buf);
+        OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
         item = 0;
     }
