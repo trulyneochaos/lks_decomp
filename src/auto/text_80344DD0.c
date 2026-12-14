@@ -9,6 +9,18 @@ extern int fn_80264564(void *arg);
 extern void *fn_802644B4(void *arg);
 extern void fn_800ED42C(Vec3 *dst, Vec3 *src, float f);
 extern float fn_80343E24(Vec3 *dst, Vec3 *a, Vec3 *b);
+static inline void fx_scale(Vec3 *v, float s)
+{
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+static inline void fx_add(Vec3 *dst, Vec3 *a, Vec3 *b)
+{
+    dst->x = a->x + b->x;
+    dst->y = a->y + b->y;
+    dst->z = a->z + b->z;
+}
 
 extern float lbl_8055E808;
 extern float lbl_8055E80C;
