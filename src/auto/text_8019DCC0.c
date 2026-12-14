@@ -45,7 +45,7 @@ extern "C" void fn_8019DCC0(char *self)
         v = *(int *)(self + 0xbd4);
         *(int *)(self + 0xbcc) = 9999;
         if (v != 0) {
-            (*(void (***)(char *, int))(self + 0xba0))[5](self + 0xb80, v);
+            ((Base8019DCC0 *)(self + 0xb80))->b3(v);
             *(int *)(self + 0xbd4) = 0;
         }
         if (fn_80166698() != 0) {
