@@ -28,6 +28,7 @@ void fn_803364F8(Unk80336A20_0 *);
 void fn_80336940(Unk80336A20_1 **);
 int fn_80090AD4(void *, void *);
 void fn_80336274(Unk80336A20_0 *, Unk80336A20_1 **, int *);
+extern char lbl_805588A0[];
 int fn_80336A20(Unk80336A20_0 *a, Unk80336A20_1 **b, Unk80336A20_2 *c, Unk80336A20_1 *d)
 {
     Unk80336A20_1 *v;
