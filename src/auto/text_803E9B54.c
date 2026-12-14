@@ -1670,6 +1670,40 @@ void uusb_CloseDeviceCB(char a)
     }
 }
 
+extern char __uusb_ppc_stack1[];
+extern void bta_ci_hci_msg_handler(int);
+extern void GKI_freebuf(void *);
+extern void GKI_delete_pool(int);
+extern void uusb_issue_intr_read(void);
+#pragma optimize_for_size off
+void uusb_ReadIntrDataCB(int result, unsigned short *buf)
+{
+    unsigned char *state = (unsigned char *)&usb;
+    state[0x2b] = 0;
+    if (state[0x29] != 2) {
+        GKI_freebuf(buf);
+        GKI_delete_pool(state[0x1c]);
+        state[0x1c] = 0xff;
+        return;
+    }
+    if (buf != (unsigned short *)state[0x2b]) {
+        if (result <= 0) {
+            GKI_freebuf(buf);
+        } else {
+            void *msg = GKI_getpoolbuf(2);
+            if (!msg) {
+                GKI_freebuf(buf);
+            } else {
+                buf[1] = result;
+                buf[0] = 0x1000;
+                memcpy(msg, buf, ((buf[1] + buf[2] + 8) & ~3) + 4);
+                OSSwitchFiberEx(msg, 0, 0, 0, (void (*)(void))bta_ci_hci_msg_handler, __uusb_ppc_stack1 + 0x1000);
+                GKI_freebuf(buf);
+            }
+        }
+    }
+    uusb_issue_intr_read();
+}
 void uusb_WriteCtrlDataCB(void *p)
 {
     GKI_freebuf(p);
@@ -2859,7 +2893,7 @@ void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, i
 
 #pragma push
 #pragma optimize_for_size on
-void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
+int IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
 
 extern void DCFlushRange(void *addr, unsigned long len);
 int IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, void *cb, void *arg);
