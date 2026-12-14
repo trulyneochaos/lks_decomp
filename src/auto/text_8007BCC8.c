@@ -28,6 +28,7 @@ void fn_8007BCC8(Obj *p)
     p->vtable = lbl_80498114;
     p->subs[0].vtable = lbl_80498114;
     p->subs[1].vtable = lbl_80498114;
+    p->subs[2].vtable = lbl_80498114;
     fn_8007FDC0(&p->field);
     __construct_array((char *)p + 0x98, (void *)fn_80086368, (void *)dtor_8007BD74, 0x10, 6);
     fn_80087B8C((char *)p + 0xf8);
