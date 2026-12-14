@@ -8,6 +8,7 @@
 
 // --- auto/text_80279CD8.c
 #pragma push
+#pragma optimize_for_size on
 extern const float lbl_8055CEE0;
 extern const float lbl_8055CEE4;
 extern const double lbl_8055CEE8;
@@ -33,6 +34,65 @@ typedef struct BasicSoundU {
 
 // --- auto/text_80279E1C.c
 #pragma push
+void fn_80279CD8(BasicSoundU *self, int flag)
+{
+    float speed;
+    self->i7c = 0;
+    self->b80 = 0;
+    self->b78 = 0;
+    self->b79 = 0;
+    self->b7a = 0;
+    self->b7b = 0;
+    self->i84 = 0;
+    self->i88 = 0;
+    self->speed = 0.0f;
+    self->volume = 0.0f;
+    *(int *)((char *)self + 0x60) = 0;
+    *(int *)((char *)self + 0x64) = 0;
+    self->f68 = lbl_8055CEE0;
+    self->f6c = lbl_8055CEE0;
+    *(int *)((char *)self + 0x70) = 0;
+    *(int *)((char *)self + 0x74) = 0;
+    if (flag > 0) {
+        speed = ((float)flag - (float)lbl_8055CEE8) / (float)lbl_8055CEE8;
+        speed = speed + 0.0f;
+    } else {
+        speed = 0.0f + 0.0f;
+    }
+    self->speed = speed;
+    self->volume = lbl_8055CEE0;
+    *(int *)((char *)self + 0x60) = 1;
+    *(int *)((char *)self + 0x64) = 0;
+    self->fa4 = lbl_8055CEE0;
+    self->fb0 = lbl_8055CEE0;
+    self->fa8 = lbl_8055CEE4;
+    self->fac = lbl_8055CEE4;
+    self->f94 = lbl_8055CEE0;
+    self->f98 = lbl_8055CEE0;
+    self->i9c = 0;
+    self->ia0 = 0;
+    self->fb4 = lbl_8055CEE4;
+    if (*(int *)((char *)self + 0x10) != 0) {
+        self->ib8 = *(int *)(*(int *)((char *)self + 0x10) + 0x34);
+    }
+    self->fbc = lbl_8055CEE0;
+    self->fc0 = lbl_8055CEE4;
+    self->fc4 = lbl_8055CEE4;
+    self->fc8 = lbl_8055CEE4;
+    self->fcc = lbl_8055CEE4;
+    self->fd0 = lbl_8055CEE0;
+    self->fd4 = lbl_8055CEE0;
+    self->fd8 = lbl_8055CEE0;
+    self->fdc = lbl_8055CEE0;
+    self->f30 = lbl_8055CEE0;
+    self->f34 = lbl_8055CEE0;
+    self->f38 = lbl_8055CEE4;
+    self->f3c = lbl_8055CEE4;
+    self->f40 = lbl_8055CEE4;
+    self->f44 = lbl_8055CEE4;
+    self->i48 = 0;
+}
+
 void StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(unsigned char *state)
 {
     if (state[0x79] == 0) {
