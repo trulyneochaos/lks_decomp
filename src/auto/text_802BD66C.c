@@ -4,9 +4,11 @@
 extern const float lbl_8055D940;
 void fn_802BD66C(void *self)
 {
-    *(int *)((char *)self + 0x8) = 0;
+    float value = lbl_8055D940;
+
     *(short *)self = -1;
-    *(float *)((char *)self + 0x4) = lbl_8055D940;
+    *(float *)((char *)self + 0x4) = value;
+    *(int *)((char *)self + 0x8) = 0;
     *(int *)((char *)self + 0xc) = 0;
 }
 
