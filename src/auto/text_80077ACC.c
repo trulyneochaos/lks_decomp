@@ -8,6 +8,11 @@ extern char __files[];
 extern int OSReport(const char *, ...);
 extern int fflush(void *);
 
+typedef struct {
+    char pad[8];
+    char buf[0x700];
+} Buf80077ACC;
+
 void fn_80077ACC(char *this, int *arg)
 {
     int n = arg[1];
