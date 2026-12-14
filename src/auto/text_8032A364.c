@@ -5,7 +5,13 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *m
 extern int fn_80329EB8(float);
 extern float fn_8032AADC(unsigned int, int);
 #pragma optimize_for_size on
-#define ADDR_OK(a) ((((a) & 0xFF000000) == 0x80000000) || (((a) & 0xFF800000) == 0x81000000) || (((a) & 0xF8000000) == 0x90000000) || (((a) & 0xFF000000) == 0xC0000000) || (((a) & 0xFF800000) == 0xC1000000) || (((a) & 0xF8000000) == 0xD0000000) || (((a) & 0xFFFFC000) == 0xE0000000))
+#define ADDR_MASK(a) (((unsigned int)(a) & 0xFF000000) == 0x80000000)
+#define ADDR_OK(a) (ADDR_MASK(a) || (((a) & 0xFF800000) == 0x81000000) || (((a) & 0xF8000000) == 0x90000000) || (((a) & 0xFF000000) == 0xC0000000) || (((a) & 0xFF800000) == 0xC1000000) || (((a) & 0xF8000000) == 0xD0000000) || (((a) & 0xFFFFC000) == 0xE0000000))
+
+/* The assertion keeps `a` live but does not change the result: the original
+   keeps the raw address in a register through both checks. */
+#define ADDR_ASSERT(a, line)                                                                       \
+    ((void)(ADDR_OK(a) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, lbl_8048D120 + 0x72, a), 0)))
 
 float fn_8032A364(int base, int* ptr, unsigned int idx, int direct, float t)
 {
@@ -18,10 +24,10 @@ float fn_8032A364(int base, int* ptr, unsigned int idx, int direct, float t)
     a = *ptr + base;
 
 #pragma push
-#pragma optimize_for_size on
+#pragma optimize_for_size off
     (void)(ADDR_OK(a) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, 0x1d1, lbl_8048D120 + 0x72, a), 0));
-    (void)(ADDR_OK(a) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, 0x16e, lbl_8048D120 + 0x72, a), 0));
 #pragma pop
+    (void)(ADDR_OK(a) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, 0x16e, lbl_8048D120 + 0x72, a), 0));
 
     n = fn_80329EB8(t);
 
