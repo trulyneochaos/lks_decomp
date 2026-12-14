@@ -1130,6 +1130,31 @@ int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg)
     return IOS_IoctlAsync(__fsFd_80557268, 2, 0, 0, request, 0x1c, _isfsFuncCb, request);
 }
 
+int ISFS_CreateDir(const char *path, unsigned char attr, unsigned char owner, unsigned char group, unsigned char other)
+{
+    unsigned char *request = 0;
+    int result;
+    if (!path || __fsFd_80557268 < 0 || (result = strnlen(path, 64)) == 64) {
+        result = -101;
+        goto done;
+    }
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (!request) {
+        result = -22;
+        goto done;
+    }
+    memcpy(request + 6, path, result + 1);
+    request[0x49] = attr;
+    request[0x46] = owner;
+    request[0x47] = group;
+    request[0x48] = other;
+    result = IOS_Ioctl(__fsFd_80557268, 3, request, 0x4c, 0, 0);
+done:
+    if (request)
+        if (request) iosFree(hId_80558304, request);
+    return result;
+}
+
 extern void* memcpy(void *, const void *, unsigned long);
 extern int IOS_IoctlvAsync(int, int, unsigned int, unsigned int, void *, void (*)(int, void *), void *);
 int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int, void*), void* context)
@@ -1272,6 +1297,32 @@ int ISFS_GetUsage(char* path, void* usedBlocks, void* freeBlocks)
 out:
     if (alloc)
         iosFree(hId_80558304, alloc);
+    return result;
+}
+
+int ISFS_CreateFile(const char *path, unsigned attr, unsigned ownerPerm, unsigned groupPerm, unsigned otherPerm)
+{
+    int result;
+    char *request = 0;
+
+    if (!path || __fsFd_80557268 < 0 || (result = strnlen(path, 64)) == 64U)
+        result = -101;
+    else {
+        request = iosAllocAligned(hId_80558304, 0x140, 32);
+        if (!request)
+            result = -22;
+        else {
+            memcpy(request + 6, path, result + 1);
+            request[0x49] = attr;
+            request[0x46] = ownerPerm;
+            request[0x47] = groupPerm;
+            request[0x48] = otherPerm;
+            result = IOS_Ioctl(__fsFd_80557268, 9, request, 0x4c, 0, 0);
+        }
+    }
+    if (request)
+        if (request)
+            iosFree(hId_80558304, request);
     return result;
 }
 
@@ -1639,6 +1690,41 @@ int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *co
     return result;
 }
 
+int IOS_Seek(int fd, int offset, int whence)
+{
+    unsigned int *request;
+    unsigned int *volatile *out = &request;
+    int result = 0;
+    if (!out) {
+        result = -4;
+    } else {
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        *out = packet;
+        if (!packet) {
+            result = -22;
+        } else {
+            packet[8] = 0;
+            (*out)[9] = 0;
+            (*out)[10] = 0;
+            packet[0] = 5;
+            packet[2] = fd;
+        }
+    }
+    if (!result) {
+        unsigned int *packet = request;
+        result = 0;
+        if (!packet) {
+            result = -4;
+        } else {
+            packet[3] = offset;
+            packet[4] = whence;
+        }
+        if (!result)
+            result = __ios_Ipc2(request, 0);
+    }
+    return result;
+}
+
 int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context)
 {
     unsigned int *request;
@@ -1873,32 +1959,30 @@ extern int nandIsPrivatePath(const char *);
 int fn_803E3168(const char* path, int callback, int* block)
 {
     extern void nandCallback(int, void *);
+    unsigned int absPath[16];
     if (!nandIsInitialized())
         return -128;
-    else {
-        unsigned int absPath[16];
-        block[1] = callback;
-        absPath[0] = 0;
-        absPath[1] = 0;
-        absPath[2] = 0;
-        absPath[3] = 0;
-        absPath[4] = 0;
-        absPath[5] = 0;
-        absPath[6] = 0;
-        absPath[7] = 0;
-        absPath[8] = 0;
-        absPath[9] = 0;
-        absPath[10] = 0;
-        absPath[11] = 0;
-        absPath[12] = 0;
-        absPath[13] = 0;
-        absPath[14] = 0;
-        absPath[15] = 0;
-        nandGenerateAbsPath((char *)absPath, path);
-        if (nandIsPrivatePath((char *)absPath))
-            return -102;
-        return nandConvertErrorCode(ISFS_DeleteAsync((char *)absPath, nandCallback, block));
-    }
+    block[1] = callback;
+    absPath[0] = 0;
+    absPath[1] = 0;
+    absPath[2] = 0;
+    absPath[3] = 0;
+    absPath[4] = 0;
+    absPath[5] = 0;
+    absPath[6] = 0;
+    absPath[7] = 0;
+    absPath[8] = 0;
+    absPath[9] = 0;
+    absPath[10] = 0;
+    absPath[11] = 0;
+    absPath[12] = 0;
+    absPath[13] = 0;
+    absPath[14] = 0;
+    absPath[15] = 0;
+    nandGenerateAbsPath((char *)absPath, path);
+    if (nandIsPrivatePath((char *)absPath))
+        return -102;
+    return nandConvertErrorCode(ISFS_DeleteAsync((char *)absPath, nandCallback, block));
 }
 extern void nandCallback(int, void *);
 #pragma optimize_for_size off
