@@ -109,6 +109,25 @@ extern GlobalDtorChain *__global_destructor_chain;
 int __cntlzw(unsigned int);
 extern int __GXCurrentThread;
 extern unsigned char HW2GXFiltConv[];
+extern float lbl_8055F090;
+extern float lbl_8055F0A0;
+extern float lbl_8055F0A4;
+extern float lbl_8055F0A8;
+extern float lbl_8055F0AC;
+extern float lbl_8055F0B0;
+extern float lbl_8055F0B4;
+typedef struct {
+    unsigned int pad0 : 9;
+    unsigned int size : 3;
+    unsigned int mag : 3;
+    unsigned int min : 3;
+    unsigned int mipmap : 1;
+    unsigned int biasclamp : 1;
+    unsigned int edgelod : 1;
+    unsigned int shift : 5;
+    unsigned int maxaniso : 3;
+    unsigned int rest : 3;
+} GXTexMode2;
 extern float lbl_8055F0B8;
 extern float lbl_8055F0BC;
 extern float lbl_8055F0BC;
@@ -2058,6 +2077,7 @@ void GXSetChanCtrl(int id, unsigned int a, unsigned int b, unsigned int c, unsig
 void __GetImageTileCount(unsigned int fmt, int w, int h, int *ow, int *oh, int *extra)
 {
     int sw, sh, t;
+    t = 0;
     switch (fmt) {
     case 0: case 8: case 14:
         sw = 3; sh = 3; break;
@@ -2072,7 +2092,6 @@ void __GetImageTileCount(unsigned int fmt, int w, int h, int *ow, int *oh, int *
     }
     if (w == 0) w = 1;
     if (h == 0) h = 1;
-    t = 0;
     *ow = (w + (1 << sw) - 1) >> sw;
     *oh = (h + (1 << sh) - 1) >> sh;
     if ((int)fmt == 6 || (int)fmt == 22) t = 1;
