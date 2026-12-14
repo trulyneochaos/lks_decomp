@@ -41,26 +41,4 @@ void fn_801B5714(void *p)
         }
     }
 }
-typedef struct Vtbl Vtbl;
-struct Vtbl {
-    void *slots[0x54 / 4];
-};
 
-typedef struct Object Object;
-struct Object {
-    Vtbl *vtbl;
-};
-
-extern char lbl_80557568[];
-extern char lbl_804D8578[];
-extern char lbl_80471520[];
-
-void *fn_80056288(void *);
-int fn_801B4320(void *);
-int fn_801B42AC(void *, void *);
-int fn_801B6684(void);
-void fn_80059AB4(void);
-unsigned char fn_800E5810(void);
-int fn_80079CF8(void *, int, int);
-void fn_801B57F8(void);
-void fn_801B65A4(void *, int);
