@@ -22,21 +22,31 @@ struct Node5516 {
     Fn5516 slot[12];
 };
 
+typedef struct {
+    float x;
+    float y;
+    float z;
+    float w;
+} V3_5516;
+
 extern "C" int fn_80155F78(char *self, Node5516 *obj)
 {
-    Vec3_80156 v;
-    obj->slot[11](obj, &v);
+    V3_5516 v;
+    float t;
+    obj->slot[11](obj, (Vec3_80156 *)&v);
     if (*(int *)(self + 0x30) == 0) {
-        float f = *(unsigned int *)(self + 0x34);
-        float t = 1.0f / f;
-        *(float *)(self + 4) = (*(float *)(self + 4) - v.x) * t;
-        *(float *)(self + 8) = (*(float *)(self + 8) - v.y) * t;
-        *(float *)(self + 0xc) = (*(float *)(self + 0xc) - v.z) * t;
+        t = 1.0f / (float)*(unsigned int *)(self + 0x34);
+        v.x = (*(float *)(self + 4) - v.x) * t;
+        v.y = (*(float *)(self + 8) - v.y) * t;
+        v.z = (*(float *)(self + 0xc) - v.z) * t;
+        *(float *)(self + 4) = v.x;
+        *(float *)(self + 8) = v.y;
+        *(float *)(self + 0xc) = v.z;
         v.x += *(float *)(self + 4);
         v.y += *(float *)(self + 8);
         v.z += *(float *)(self + 0xc);
     }
-    obj->slot[10](obj, &v);
+    obj->slot[10](obj, (Vec3_80156 *)&v);
     if (++*(int *)(self + 0x30) < *(int *)(self + 0x34)) {
         return 1;
     }
