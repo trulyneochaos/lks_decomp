@@ -7,7 +7,7 @@ typedef struct
 
 typedef struct
 {
-  char pad[0x18];
+  char pad[0x1c];
   int n;
   char pad2[0x10];
   int m;
@@ -53,13 +53,11 @@ void fn_800E13F4(Obj *self, char *arg)
   float f0, f1, f2, f3, f4, f5;
   float s;
   int n;
-  VClip *c;
 
   if (self->flag != 0 && self->arg != 0)
   {
     p = *(char **)&self->arg;
-    c = *(VClip **)p;
-    n = ((int (*)(char *))c->n)(p);
+    n = ((GetFn)((Base *)p)->vt->n)(p);
     if (n != 0)
     {
       if (self != *(Obj **)&self->arg)
@@ -83,8 +81,7 @@ void fn_800E13F4(Obj *self, char *arg)
         fn_8007EFE8(*(void **)&self->arg);
         fn_8007F12C(*(void **)&self->arg);
       }
-      c = *(VClip **)arg;
-      ((void (*)(char *, char *, int))c->m)(arg, *(char **)(arg + 0xe4), n);
+      ((UpdFn)((Base *)arg)->vt->m)(arg, *(char **)(arg + 0xe4), n);
     }
   }
 }
