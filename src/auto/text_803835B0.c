@@ -12,32 +12,38 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *);
 void fn_803DF160(void *, void *);
 void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 void __dl__FPv(void *);
+#pragma use_lmw_stmw on
 void *fn_803835B0(void *self, int param_2)
 {
-    if (self != 0) {
-        *(void **)self = lbl_804B1500;
-        {
-            char *node = *(char **)((char *)self + 0x10);
-            char *head = (char *)self + 0x10;
-            while (node != head) {
-                char *next = *(char **)node;
-                void *tmp = node;
-                Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((char *)self + 0xc, &tmp);
-                if (node == 0) {
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804B129C, 0x23d, lbl_804B1278);
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804B15F0, 0x193, lbl_804B15CC);
-                } else {
-                    fn_803DF160(lbl_80557CD0, node);
-                }
-                node = next;
-            }
-            if ((char *)self + 0xc != 0) {
-                __dt__Q44nw4r2ut6detail12LinkListImplFv((char *)self + 0xc, 0);
-            }
+    void **node;
+    void **head;
+
+    if (self == 0) {
+        return self;
+    }
+    *(void **)self = lbl_804B1500;
+    head = (void **)((char *)self + 0x10);
+    node = head[0];
+    while (node != head) {
+        void *next = *node;
+        void *it = node;
+        Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((char *)self + 0xc, &it);
+        if (node == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804B129C, 0x23d, lbl_804B1278);
         }
-        if (param_2 > 0) {
-            __dl__FPv(self);
+        if (node == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804B15F0, 0x193, lbl_804B15CC);
         }
+        if (node != 0) {
+            fn_803DF160(lbl_80557CD0, node);
+        }
+        node = next;
+    }
+    if ((char *)self + 0xc != 0) {
+        __dt__Q44nw4r2ut6detail12LinkListImplFv((char *)self + 0xc, 0);
+    }
+    if (param_2 > 0) {
+        __dl__FPv(self);
     }
     return self;
 }
