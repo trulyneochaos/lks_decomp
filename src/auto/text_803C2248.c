@@ -2101,6 +2101,12 @@ unsigned int GXGetTexObjWrapT(unsigned int *p)
     return (*p >> 2) & 3;
 }
 
+unsigned char GXGetTexObjMipMap(int a)
+{
+    unsigned char *p = (unsigned char *)a;
+    return p[31] & 1;
+}
+
 void GXGetTexObjLODAll(int *self, int *a, int *b, float *c, float *d, float *e,
                  unsigned char *f, unsigned char *g, int *h)
 {
