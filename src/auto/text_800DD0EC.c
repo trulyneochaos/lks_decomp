@@ -14,7 +14,8 @@ void fn_800DD0EC(unsigned char *self) {
     if (self[0x4d] != 0) {
         void *o = fn_80056614(lbl_80557568, *(short *)(self + 0x28));
         if (o != 0) {
-            (*(void (***)(void *, int, char *))o)[0x68 / 4](o, 0, lbl_80464944 + 0xf7);
+            void *v = *(void **)o;
+            ((void (*)(void *, int, char *))(*(void **)((char *)v + 0x68)))(o, 0, lbl_80464944 + 0xf7);
         }
     }
     if (fn_80247AA0(self + 0x2c) != 0) {
@@ -22,3 +23,6 @@ void fn_800DD0EC(unsigned char *self) {
     }
     fn_80156FA4(self);
 }
+typedef struct {
+    void **vt;
+} Unk800DD0EC;
