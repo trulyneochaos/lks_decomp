@@ -176,11 +176,12 @@ extern void fn_8044F88C(char *);
 #pragma global_optimizer off
 extern const float lbl_8055F86C;
 extern const float lbl_8055F870;
-extern const float lbl_8055F878;
-extern const float lbl_8055F87C;
 typedef struct SinCosEntry { float sin; float cos; } SinCosEntry;
 typedef struct P2 { float a, b; } P2;
 extern SinCosEntry sSinCosTbl__Q24nw4r4math[];
+#pragma sdata_threshold 8
+extern const float lbl_8055F878;
+extern const float lbl_8055F87C;
 float FrSqrt__Q24nw4r4mathFf(float x)
 {
     float y;
