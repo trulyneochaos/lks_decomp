@@ -10,7 +10,7 @@ extern void MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ3
 extern void PSMTXTransApply(float *src, float *dst, float x, float y, float z);
 typedef unsigned int u32;
 typedef float f32;
-typedef struct { f32 x, y, z; } VEC3;
+typedef struct { f32 x, y, z, w; } VEC3;
 typedef struct { f32 m[3][4]; } MTX34;
 
 MTX34 *MTX34Scale(MTX34 *pOut, const MTX34 *pIn, const VEC3 *pScale)
@@ -27,6 +27,7 @@ MTX34 *MTX34Trans(MTX34 *pOut, const MTX34 *pIn, const VEC3 *pTrans)
 int fn_80327488(MTX34 *self, u32 *dst, MTX34 *a, VEC3 *scale, char *node, u32 mask, char *out)
 {
     u32 flags = *(u32 *)node;
+    VEC3 trans;
 
     if (!(flags & 2)) {
         if (flags & 4) {
@@ -37,7 +38,10 @@ int fn_80327488(MTX34 *self, u32 *dst, MTX34 *a, VEC3 *scale, char *node, u32 ma
             }
         } else if (flags & 0x20) {
             if (mask & 1) {
-                PSMTXTransApply((float *)a, (float *)self, *(float *)(node + 0x28), *(float *)(node + 0x38), *(float *)(node + 0x48));
+                trans.y = ((VEC3 *)(node + 0x28))->y;
+                trans.x = ((VEC3 *)(node + 0x28))->x;
+                trans.z = ((VEC3 *)(node + 0x28))->z;
+                MTX34Trans(self, a, &trans);
             } else {
                 PSMTXScaleApply(scale->x, scale->y, scale->z, (float *)(node + 0x1c), (float *)dst);
                 PSMTXConcat((float *)dst, (float *)a, (float *)self);
@@ -52,14 +56,14 @@ int fn_80327488(MTX34 *self, u32 *dst, MTX34 *a, VEC3 *scale, char *node, u32 ma
         }
     }
     if (flags & 8) {
-        *(float *)(out + 8) = lbl_8055E4D8;
-        *(float *)(out + 4) = lbl_8055E4D8;
-        *(float *)(out + 0) = lbl_8055E4D8;
+        ((VEC3 *)out)->z = lbl_8055E4D8;
+        ((VEC3 *)out)->y = lbl_8055E4D8;
+        ((VEC3 *)out)->x = lbl_8055E4D8;
         mask |= 0x40000000u;
     } else {
-        *(float *)(out + 0) = *(float *)(node + 4);
-        *(float *)(out + 4) = *(float *)(node + 8);
-        *(float *)(out + 8) = *(float *)(node + 0xc);
+        ((VEC3 *)out)->x = ((VEC3 *)(node + 4))->x;
+        ((VEC3 *)out)->y = ((VEC3 *)(node + 4))->y;
+        ((VEC3 *)out)->z = ((VEC3 *)(node + 4))->z;
         mask &= ~2u;
     }
     mask <<= 2;
