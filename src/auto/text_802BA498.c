@@ -49,6 +49,7 @@ void fn_802BA498(Unk802BA498* self, Vec4* color)
     char m2[0xc0];
     Vec4 c1, c2;
     float a, b;
+    float f0, f1, f2, f3;
 
     fn_802E87A0();
     fn_8018A8E4();
@@ -59,10 +60,14 @@ void fn_802BA498(Unk802BA498* self, Vec4* color)
     fn_801AD530(m1, lbl_8055D8E4, lbl_8055D8E4, lbl_8055D8D4);
     fn_801AD418(m1, 30);
     fn_802B97FC(self->unk_0x24, 255, 255, 255, 26);
-    c1.v[0] = color->v[0];
-    c1.v[1] = color->v[1];
-    c1.v[2] = color->v[2];
-    c1.v[3] = color->v[3];
+    f3 = color->v[0];
+    f2 = color->v[1];
+    f1 = color->v[2];
+    f0 = color->v[3];
+    c1.v[0] = f3;
+    c1.v[1] = f2;
+    c1.v[2] = f1;
+    c1.v[3] = f0;
     fn_802B9810(self->unk_0x24, self->unk_0x4, self->unk_0x14, &c1);
     fn_802E87A0();
     fn_8018A8E4();
@@ -73,9 +78,13 @@ void fn_802BA498(Unk802BA498* self, Vec4* color)
     fn_801AD530(m2, lbl_8055D8D4, lbl_8055D8D4, lbl_8055D8D4);
     fn_801AD418(m2, 30);
     fn_802B97FC(self->unk_0x40, 255, 255, 255, 255);
-    c2.v[0] = color->v[0];
-    c2.v[1] = color->v[1];
-    c2.v[2] = color->v[2];
-    c2.v[3] = color->v[3];
+    f3 = color->v[0];
+    f2 = color->v[1];
+    f1 = color->v[2];
+    f0 = color->v[3];
+    c2.v[0] = f3;
+    c2.v[1] = f2;
+    c2.v[2] = f1;
+    c2.v[3] = f0;
     fn_802B9810(self->unk_0x40, self->unk_0x8, self->unk_0x18, &c2);
 }
