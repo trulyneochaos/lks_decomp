@@ -178,10 +178,60 @@ extern const float lbl_8055F86C;
 extern const float lbl_8055F870;
 typedef struct SinCosEntry { float sin; float cos; } SinCosEntry;
 typedef struct P2 { float a, b; } P2;
+typedef union FU { float f; unsigned short h[2]; } FU;
 extern SinCosEntry sSinCosTbl__Q24nw4r4math[];
 #pragma sdata_threshold 8
 extern const float lbl_8055F878;
 extern const float lbl_8055F87C;
+extern unsigned char ExpTab_804D5E20[];
+float FExp__Q34nw4r4math6detailFf(float x)
+{
+    float y;
+    int n;
+    int k;
+    float *entry;
+
+    y = 1.44269504f * x;
+    n = *(int *)&y;
+    y = (float)(short)n;
+    x = x - 0.69314718f * y;
+    x = 0.99999988f * (0.69314718f + x);
+    y = 128.0f;
+    k = 128;
+    x = x - y;
+    k = k + (n << 23);
+    entry = (float *)(ExpTab_804D5E20 + (k * 8));
+    return entry[0] * (entry[1] * (x - 128.0f) + 1.0f);
+}
+
+extern unsigned char ExpTab_804D5F28[];
+float FLog__Q34nw4r4math6detailFf(float x)
+{
+    int e;
+    int m;
+    int k;
+    int i;
+    float *entry;
+    volatile float y;
+    volatile float shift;
+
+    e = (*(int *)&x >> 23) & 0xff;
+    m = (*(int *)&x & 0x007FFFFF) | 0x3F800000;
+    e = e - 127;
+    y = y - 1.0f;
+    y = y * 1.44269504f;
+    shift = 1.44269504f + 0.0f;
+    y = y - shift;
+    shift = 127.0f;
+    m = *(int *)&y;
+    i = 0;
+    e = e;
+    k = (m << 23) & 0xFF800000;
+    k = k | (e & 0xff);
+    entry = (float *)(ExpTab_804D5F28 + (k * 8));
+    return 1.0f;
+}
+
 float FrSqrt__Q24nw4r4mathFf(float x)
 {
     float y;
@@ -199,7 +249,7 @@ float fn_80451410(float x)
     float f = __fabsf(x);
     P2 *tbl;
     P2 *e;
-    float d, t;
+    float d, t, r;
     int i;
 
     if (f > lbl_8055F878) {
@@ -207,16 +257,63 @@ float fn_80451410(float x)
             f -= lbl_8055F878;
         } while (f > lbl_8055F878);
     }
-    i = *(unsigned short *)&f & 0xff;
+    i = *(volatile unsigned short *)&f;
     t = f;
     d = f - t;
     tbl = (P2 *)sSinCosTbl__Q24nw4r4math;
-    e = (P2 *)((char *)tbl + i * 16);
-    t = e[0].a + e[1].a * d;
-    if (x < lbl_8055F87C) {
-        t = -t;
+    r = 0.0f;
+    e = (P2 *)((char *)tbl + ((i << 16) >> 24) * 16);
+    r = e[1].a * d + e[0].a;
+    return x < r * 0.0f ? -r : r;
+}
+
+float fn_80451478(float x)
+{
+    float f = __fabsf(x);
+    P2 *tbl;
+    P2 *e;
+    float d, t, r;
+    int i;
+
+    if (f > lbl_8055F878) {
+        do {
+            f -= lbl_8055F878;
+        } while (f > lbl_8055F878);
     }
-    return t;
+    i = *(volatile unsigned short *)&f;
+    t = f;
+    d = f - t;
+    tbl = (P2 *)sSinCosTbl__Q24nw4r4math;
+    e = (P2 *)((char *)tbl + ((i << 16) >> 24) * 16);
+    r = e[1].a * d + e[0].a;
+    return r;
+}
+
+void fn_804514D0(void *out, float x, void *work)
+{
+    float f = __fabsf(x);
+    P2 *tbl;
+    P2 *e;
+    float d, t, r;
+    int i;
+
+    *(float *)work = f;
+    if (f > lbl_8055F878) {
+        do {
+            f -= lbl_8055F878;
+        } while (f > lbl_8055F878);
+        *(float *)work = f;
+    }
+    i = *(volatile unsigned short *)work;
+    t = *(float *)work;
+    d = f - t;
+    tbl = (P2 *)sSinCosTbl__Q24nw4r4math;
+    e = (P2 *)((char *)tbl + ((i << 16) >> 24) * 16);
+    r = e[1].a * d + e[0].a;
+    if (x < 0.0f) {
+        r = -r;
+    }
+    *(float *)out = r;
 }
 
 void fn_804516E4(float *dst, float *a, float *b, float t)
