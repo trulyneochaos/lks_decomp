@@ -18,8 +18,8 @@ typedef struct {
     float unk_2c;
 } Obj;
 
-#pragma use_lmw_stmw on
 
+#pragma use_lmw_stmw on
 void fn_8023CC60(Obj *src, Obj *dst, int a, int mode)
 {
     if (mode == 1) {
