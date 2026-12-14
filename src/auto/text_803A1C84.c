@@ -1158,6 +1158,18 @@ int __OSGetEffectivePriority(char *thread)
     return priority;
 }
 
+int __OSPromoteThread(char *thread, int priority)
+{
+    while (1) {
+        if (*(int *)(thread + 0x2cc) > 0)
+            return;
+        if (*(int *)(thread + 0x2d0) <= priority)
+            return;
+        if (!SetEffectivePriority(thread, priority))
+            return 1;
+    }
+}
+
 void OSYieldThread(void)
 {
     int enabled = OSDisableInterrupts();
