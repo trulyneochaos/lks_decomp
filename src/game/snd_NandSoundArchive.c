@@ -3,12 +3,12 @@
 
 typedef struct Unk802825B4 {
     char **vt;
-    int unk_04;
-    int unk_08;
-    int unk_0c;
-    int unk_10;
-    int unk_14;
-    int unk_18;
+    void *unk_04;
+    void *unk_08;
+    void *unk_0c;
+    void *unk_10;
+    void *unk_14;
+    void *unk_18;
     unsigned char pad_1C[0x14c - 0x1c];
     unsigned char unk_14c[0x1d8 - 0x14c];
     unsigned char unk_1d8;
@@ -93,19 +93,19 @@ int NANDOpen(const char *, void *);
 extern char lbl_804A95B0[];
 int fn_80454B7C(char *, int, int, int);
 int fn_803C7660(int, int, int);
-int fn_802825B4(NandSoundArchive802824AC *self, char *name, unsigned int len, int unk, int arg6, int offset, unsigned int rewind)
+int fn_802825B4(Unk802825B4 *self, char *name, unsigned int len, char *name2, char *name3, int offset, unsigned int rewind)
 {
     if (self->unk_1d8 == 0)
         return 0;
     if (len < 0x178)
         return 0;
     if (name != 0) {
-        fn_80454B7C(name, arg6, 1, 0);
+        fn_80454B7C(name, (int)name2, 1, 0);
         self->vt = (char **)lbl_804A95B0;
         self->unk_170 = offset;
         self->unk_174 = rewind;
         if (self->unk_1d8 != 0) {
-            if (rewind > (unsigned int)self->unk_18)
+            if (rewind > (unsigned int)self->unk_14)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x191, lbl_8047BA5C + 0x94);
             Seek__Q34nw4r2ut14NandFileStreamFlUl((char *)self, offset, 0);
         }
