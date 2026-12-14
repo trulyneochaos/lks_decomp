@@ -1524,14 +1524,6 @@ int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
     return 1;
 }
 
-extern int __restoregpr(void);
-extern int __restoregpr3(void);
-void __mtsrr0(unsigned int);
-void __mtsrr1(unsigned int);
-extern unsigned int __mfmsr(void);
-extern void __mtmsr(unsigned int);
-extern void __mtspr(int, unsigned int);
-
 void Run(void (*addr)(void))
 {
     int __OSInIPL;
@@ -1815,9 +1807,7 @@ void __OSInterruptInit(void)
     local = *(unsigned int*)0x800000C8;
     mask = (old | 0xFFFFFFF0) | local;
     *(unsigned int*)0x800000C4 = mask;
-    mask = ~(old | local) & 0xFFFFFFFF;
-    __OSSetExceptionHandler(4, ExternalInterruptHandler);
-    if (SetInterruptMask((mask & 0x1D10) >> 4, (old | 0xFFFFFFF0) | local) == 0)
+    if (SetInterruptMask((~(old | local) & 0x1D10) >> 4, mask) == 0)
         OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
