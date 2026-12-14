@@ -45,6 +45,16 @@ struct Entry802AF794 {
     Entry802AF794() { fn_800A2108(this); }
     void init();
 };
+inline void Entry802AF794::init()
+{
+    Extra802AF794* t = (Extra802AF794*)((char*)this + 0x20);
+    t->vt = lbl_804AB5B0;
+    t->vt2 = lbl_804AB5B0 + 0x20;
+    t->d1 = 1;
+    t->d2 = 1;
+    fn_800A21DC(t, lbl_804AB6DC, 0x40, 0x40);
+    *(int*)((char*)t + 0x60) = 1;
+}
 
 extern "C" void fn_803C7660(int, int, int);
 extern "C" void fn_802AF794(int arg0, int arg1)
