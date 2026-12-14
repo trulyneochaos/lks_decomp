@@ -1667,6 +1667,30 @@ void uusb_CloseDeviceCB(char a)
     }
 }
 
+void uusb_WriteCtrlDataCB(void *p)
+{
+    GKI_freebuf(p);
+    GKI_disable();
+    usb.b48--;
+    GKI_enable();
+    if (usb.b48 >= 5 || usb.w44 == 0) {
+        goto inc;
+    }
+    {
+        unsigned char *q = GKI_dequeue((int *)((char *)&usb + 0x3c));
+        if (IUSB_WriteCtrlMsgAsync(usb.w0, 0x20, 0, *(unsigned short *)(q + 2),
+                                   *(unsigned short *)(q + 4) + 8, 0, (char *)(q + 8),
+                                   (void *)uusb_WriteCtrlDataCB, 0) < 0) {
+            GKI_enqueue_head((int *)((char *)&usb + 0x3c), q);
+        }
+        return;
+    }
+inc:
+    GKI_disable();
+    usb.b48++;
+    GKI_enable();
+}
+
 int UUSB_WriteBuf(void)
 {
     return 0x0;
@@ -2812,7 +2836,7 @@ void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, i
 void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
 
 extern void DCFlushRange(void *addr, unsigned long len);
-void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
+void* IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
 
 int IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, void *h, int i);
 
