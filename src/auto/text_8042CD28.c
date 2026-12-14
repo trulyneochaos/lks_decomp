@@ -3061,30 +3061,32 @@ int ARCOpenDir(unsigned char *p, int a2, int *out)
   return r;
 }
 
-int ARCReadDir(int* p, int* out)
+int ARCReadDir(int* dir, int* entry)
 {
-    unsigned int idx = (unsigned int)p[2];
-    int* base = (int*)p[0];
+    unsigned int idx = (unsigned int)dir[2];
+    int* base = (int*)dir[0];
     int* tbl = (int*)base[1];
-    unsigned int* entry = (unsigned int*)((char*)tbl + idx * 0xc);
+    int next;
+    unsigned int* node;
     char* s;
-    while (1) {
-        if (idx <= (unsigned int)p[1] || (unsigned int)p[3] <= idx) return 0;
-        out[0] = (int)base;
-        out[1] = (int)idx;
-        out[2] = (*entry & 0xff000000) != 0;
-        s = (char*)(base[4] + (*entry & 0xffffff));
-        out[3] = (int)s;
+    for (;;) {
+        if (idx <= (unsigned int)dir[1] || (unsigned int)dir[3] <= idx) return 0;
+        entry[0] = (int)base;
+        entry[1] = (int)idx;
+        node = (unsigned int*)((char*)tbl + idx * 0xc);
+        entry[2] = (*node & 0xff000000) != 0;
+        s = (char*)(base[4] + (*node & 0xffffff));
+        entry[3] = (int)s;
         if (*s != '.') break;
         if (s[1] != 0) break;
-        entry += 3;
         idx++;
     }
-    if ((*(unsigned int*)((char*)tbl + idx * 0xc) & 0xff000000) != 0)
-        idx = *(int*)((char*)tbl + idx * 0xc + 8);
-    else
-        idx = idx + 1;
-    p[2] = idx;
+    if ((*(unsigned int*)((char*)tbl + idx * 0xc) & 0xff000000) != 0) {
+        next = *(int*)((char*)tbl + idx * 0xc + 8);
+    } else {
+        next = idx + 1;
+    }
+    dir[2] = next;
     return 1;
 }
 
@@ -3102,7 +3104,6 @@ int THPInit(void)
     __THPLCWork672[0] = 0xE0000000;
     __THPLCWork672[1] = 0xE0002A00;
     __THPLCWork672[2] = 0xE0003480;
-    asm_mtspr_stub();
     __THPInitFlag = 1;
     return 1;
 }
@@ -3481,3 +3482,55 @@ typedef struct {
 } WUEntry_8042C858;
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+
+// --- auto/text_8042CD28.c (THP decompress)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned long u32;
+typedef long s32;
+typedef float f32;
+
+typedef float THPQuantTab[64];
+typedef struct _THPHuffmanTab {
+    u8 quick[32];
+    u8 increment[32];
+    u8* Vij;
+    s32 maxCode[18];
+    s32 valPtr[18];
+    u8 Vij1;
+    u8 pad[11];
+} THPHuffmanTab;
+typedef struct _THPComponent {
+    u8 quantizationTableSelector;
+    u8 DCTableSelector;
+    u8 ACTableSelector;
+    s16 predDC;
+} THPComponent;
+typedef struct _THPFileInfo {
+    THPQuantTab quantTabs[3];
+    THPHuffmanTab huffmanTabs[4];
+    THPComponent components[3];
+    u16 xPixelSize;
+    u16 yPixelSize;
+    u16 MCUsPerRow;
+    u16 decompressedY;
+    u8* c;
+    u32 currByte;
+    u32 cnt;
+    u8 validHuffmanTabs;
+    u8 RST;
+    u16 nMCU;
+    u16 currMCU;
+    u8* dLC[3];
+} THPFileInfo;
+
+extern THPFileInfo* __THPInfo;
+extern u32 __THPOldGQR5;
+extern u32 __THPOldGQR6;
+#define GQR5 917
+#define GQR6 918
+void __THPPrepBitStream(void);
+void __THPDecompressiMCURow512x448(void);
+void __THPDecompressiMCURow640x480(void);
+void __THPDecompressiMCURowNxN(void);
