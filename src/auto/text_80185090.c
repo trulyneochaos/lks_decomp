@@ -19,10 +19,11 @@ struct Unk80185090_ArrDtor {
 inline Unk80185090_ArrDtor::~Unk80185090_ArrDtor() { ::fn_801851C0(); }
 
 struct Unk80185090_Arr {
-    char pad[0x3c];
+    char pad[0x20];
+    void *delfn;
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
-    Unk80185090_Arr() {}
+    Unk80185090_Arr() { delfn = &fn_801851C0; }
     ~Unk80185090_Arr() {}
 };
 
