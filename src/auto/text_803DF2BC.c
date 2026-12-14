@@ -1068,6 +1068,39 @@ extern int __EUARTInitialized_805582E0;
 extern int __EUARTLastErrorCode_805582E4;
 extern int __EUARTSendStop_805582E8;
 
+unsigned long OSGetConsoleType(void);
+extern int EXIWriteReg(int, unsigned long, unsigned long, void*, int);
+int EUARTInit(void)
+{
+    int level;
+    unsigned char val;
+
+    if (__EUARTInitialized_805582E0)
+        return 1;
+    if (!(OSGetConsoleType() & 0x10000000)) {
+        __EUARTLastErrorCode_805582E4 = 2;
+        return 0;
+    }
+    level = OSDisableInterrupts();
+    val = 0xf2;
+    if (!EXIWriteReg(0, 1, 0xb0000000, &val, 1)) {
+        __EUARTLastErrorCode_805582E4 = 5;
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    val = 0xf3;
+    if (!EXIWriteReg(0, 1, 0xb0000000, &val, 1)) {
+        __EUARTLastErrorCode_805582E4 = 5;
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    OSRestoreInterrupts(level);
+    __EUARTInitialized_805582E0 = 1;
+    __EUARTLastErrorCode_805582E4 = 0;
+    __EUARTSendStop_805582E8 = 0;
+    return 1;
+}
+
 int InitializeUART(void)
 {
     extern unsigned long OSGetConsoleType(void);
