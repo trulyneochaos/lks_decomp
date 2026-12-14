@@ -33,6 +33,11 @@ const char* __GXVersion = "<< RVL_SDK - GX \trelease build: Dec 11 2007 01:34:15
 
 static BOOL __GXShutdown(BOOL, u32);
 
+static u32 lbl_805581F8;
+static OSTime lbl_80558200;
+static u32 lbl_80558204;
+static u32 lbl_80558208;
+
 #define GX_TMEM_LO 0x00000
 #define GX_TMEM_HI 0x80000
 #define GX_32k 0x08000
@@ -106,6 +111,20 @@ static GXTlutRegion* __GXDefaultTlutRegionCallback(u32 idx) {
     }
 
     return &gx->TlutRegions[idx];
+}
+
+static BOOL __GXShutdown(BOOL final, u32 event);
+BOOL __GXShutdown_803BCFF0(BOOL final) {
+    static u32 peCount;
+    static OSTime time;
+    static u32 calledOnce = 0;
+    u32 reg, peCountNew;
+    OSTime timeNew;
+
+    if (__GXShutdown(final, 0)) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 static BOOL __GXShutdown(BOOL final, u32 event) {
