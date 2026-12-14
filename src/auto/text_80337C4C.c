@@ -5,23 +5,21 @@ typedef struct {
     void *data;
 } Res;
 
-static const char str_objname[] = "ResMdl";
-static const char str_ref[] = "ref";
-
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, const char *s1, const char *s2);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
+extern char lbl_805550CF[], lbl_80556D38[], lbl_80498416[], lbl_804983FC[];
 extern int fn_80336D80(Res *self, int idx);
 extern int fn_8032CE5C(int *out, int id);
 extern int fn_8007C3FC(void *out, int v);
+#pragma use_lmw_stmw on
 int fn_80337C4C(Res *self, int id)
 {
     int l;
     int t;
 
     if (self->data == 0) {
-        Panic__Q24nw4r2dbFPCciPCce("g3d_resmdl_ac.h", 0x72, "%s::%s: Object not valid",
-                                   "g3d::ResMdl", "ResMdl::ResMdl");
+        Panic__Q24nw4r2dbFPCciPCce("g3d_resmdl_ac.h", 0x72, "%s::%s: Object not valid.", "ResMdl", "ref");
     }
-    l = fn_80336D80(self, *(int *)((char *)self->data + 0x30));
-    t = fn_8032CE5C(&l, id);
-    return *(int *)fn_8007C3FC(&t, t);
+    t = fn_80336D80(self, *(int *)((char *)self->data + 0x30));
+    l = fn_8032CE5C(&t, id);
+    return *(int *)fn_8007C3FC(&l, l);
 }
