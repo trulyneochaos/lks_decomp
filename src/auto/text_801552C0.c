@@ -101,6 +101,11 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+extern "C" void fn_801552C0(void* self) {
+    Dispatch* child = *(Dispatch**)((char*)self + 0x8C);
+    child->unk_0x20();
+}
+
 extern "C" void fn_801552D4(void* self)
 {
     Dispatch* child = *(Dispatch**)((char*)self + 0x8C);
