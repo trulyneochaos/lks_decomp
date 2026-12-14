@@ -11,8 +11,7 @@ int fn_8021D69C(int unused, int idx, char *buf)
 {
     int tbl[51];
     int v;
-    int i;
-    for (i = 0; i < 51; i++) tbl[i] = lbl_80475874[i];
+    COPY51(tbl, lbl_80475874);
     if (idx > 0x32) idx = 0;
     v = tbl[idx];
     sprintf(buf, lbl_80475950 + 0x166, v);
