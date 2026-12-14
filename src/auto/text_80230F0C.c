@@ -13,8 +13,9 @@ unsigned short fn_80230F14(void) {
     return *(unsigned short *)(lbl_80557A30 + 0x11e);
 }
 
-void fn_80230F20(unsigned short *p) {
-    *(int *)(p + 2) = 0;
-    *p = 0xffff;
+void fn_80230F20(char *p)
+{
+    *(unsigned short *)p = 0xffff;
+    *(int *)(p + 4) = 0;
 }
 
