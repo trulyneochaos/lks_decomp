@@ -13,7 +13,6 @@ typedef struct {
     Vec b;        /* 0x0c */
     Vec c;        /* 0x18 */
     Vec d;        /* 0x24 */
-    Vec assoc;    /* 0x30 */
     Vec e;        /* 0x3c */
     u8  pad48[8]; /* 0x48 */
     u8  flag;     /* 0x50 */
