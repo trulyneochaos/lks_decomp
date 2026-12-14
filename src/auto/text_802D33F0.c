@@ -10,7 +10,7 @@ typedef struct {
     int unk14;
     int unk18;
     int unk1C;
-    int unk20[32];
+    int unk20[30];
 } Obj_802D33F0;
 
 char *fn_802CC0A0(void);
