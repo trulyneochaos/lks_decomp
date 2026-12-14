@@ -1,2 +1,26 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma cplusplus on
+extern "C" int OSReport(const char *, ...);
+extern "C" void *fn_8007342C(unsigned int, void *);
+extern "C" void fn_8007351C(void *, void *) throw();
+extern "C" void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
+extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void fn_801851C0(void);
+extern "C" void fn_801851EC(void *, int);
+extern char lbl_8046DC1A[];
+
+struct Unk80185090_Arr {
+    char pad[0x3c];
+};
+
+struct Unk80185090 {
+    void *unk_0;
+    void *unk_4;
+    void *unk_8;
+    int unk_c;
+    char pad_0x10[8];
+    int unk_18;
+};
+#pragma cplusplus reset
