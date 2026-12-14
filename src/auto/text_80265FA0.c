@@ -11,7 +11,6 @@ typedef struct { void *p[4]; } T4;
 extern char *lbl_80557778;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
-extern void *lbl_80466690[4];
 extern char lbl_80555040[];
 extern void *lbl_804786E8[];
 extern char lbl_8049D6C8[];
@@ -45,12 +44,21 @@ int fn_80265FA0(S80265FA0 *arg)
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
     if (p != 0) {
-        fn_80263D64(&out, (int)p - 0xc, idx);
+        r = idx;
+        fn_80263D64(&out, (int)p - 12, r);
         fn_80231528(&out);
     }
-    if (arg->unk_0 == 3 && *(int *)arg->unk_4 == 1) {
-        *(float *)(arg->unk_4 + 4) = fn_80231528(&out);
-        return 1;
+    r = 0;
+    if (arg->unk_0 == 3) {
+        if (arg->unk_4 != 0) {
+            r = 1;
+        }
+    }
+    if (r != 0) {
+        if (*(int *)arg->unk_4 == 1) {
+            *(float *)(arg->unk_4 + 4) = fn_80231528(&out);
+            return 1;
+        }
     }
     return 0;
 }
