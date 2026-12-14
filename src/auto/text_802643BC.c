@@ -10,7 +10,7 @@
 struct FDObj { V64(p) V64(q) V8(a) V8(b) V8(c) V8(d) V8(e) V8(f) V8(g) V8(h) virtual unsigned int getId(); };
 struct Tag { unsigned short id; unsigned short pad; int val; };
 extern "C" void* fn_800AEE70(void);
-extern "C" FDObj* fn_800B3E78(void*, int);
+extern "C" FDObj* fn_800B3E78(void*, unsigned int);
 extern "C" unsigned short fn_80230F94(Tag*);
 
 extern "C" int fn_802643BC(FDObj* self, unsigned int tag)
