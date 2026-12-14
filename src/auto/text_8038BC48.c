@@ -4,8 +4,8 @@
 typedef unsigned char u8;
 typedef unsigned long u32;
 void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-extern const char lbl_804B1E04;
-extern const char lbl_804B1DD0;
+extern const char lbl_804B1E04[];
+extern const char lbl_804B1DD0[];
 void fn_8038BC48(u32 fmt, u8 *src, u8 *extra)
 {
     u32 k1 = 1, k2 = 1, k3 = 1, k4 = 1, k5 = 1, k6 = 1, k7 = 1;
