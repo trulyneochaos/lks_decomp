@@ -7,6 +7,7 @@ extern unsigned char _speakerVolume;
 #pragma push
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
 typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
+typedef struct SExiItems { int f0; int items; } SExiItems;
 extern char *sdpu_find_ccb_by_cid(unsigned int);
 extern char lbl_804CE3E8[];
 extern char lbl_804CE420[];
@@ -644,20 +645,22 @@ int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
 {
     volatile EXIControl *exi = &Ecb_8050D4D0[chan];
     int enabled = OSDisableInterrupts();
-    unsigned int ioBase = 0xcd000000;
     volatile unsigned int *regs;
+    unsigned int addr;
     if ((exi->state & 3) || !(exi->state & 4)) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
     exi->tcCallback = callback;
     if (callback != 0) {
-        regs = (volatile unsigned int *)(ioBase + chan * 0x14);
+        addr = 0xcd000000 + chan * 0x14;
+        regs = (volatile unsigned int *)addr;
         regs[0x1a00] = (regs[0x1a00] & 0x7f5) | 8;
         __OSUnmaskInterrupts(0x200000U >> (chan * 3));
     }
     exi->state |= 1;
-    regs = (volatile unsigned int *)(ioBase + chan * 0x14);
+    addr = 0xcd000000 + chan * 0x14;
+    regs = (volatile unsigned int *)addr;
     regs[0x1a01] = (unsigned int)buffer & ~31U;
     regs[0x1a02] = length;
     regs[0x1a03] = (mode << 2) | 3;
@@ -712,7 +715,7 @@ void EXTIntrruptHandler(short interrupt, OSContext *context)
 int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
 {
     EXIControl *exi = &Ecb_8050D4D0[chan];
-    int enabled;
+    unsigned long enabled;
     int i;
 
     enabled = OSDisableInterrupts();
@@ -726,12 +729,12 @@ int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
             }
             exi->queue[exi->items].callback = unlockedCallback;
             exi->queue[exi->items].dev = dev;
-            exi->items++;
+            exi->items += 1;
         }
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    exi->state |= 16;
+    exi->state = exi->state | 16;
     exi->dev = dev;
     SetExiInterruptMask(chan, exi);
     OSRestoreInterrupts(enabled);
@@ -739,7 +742,7 @@ int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
 }
 int EXIUnlock(int chan)
 {
-    EXIControl *exi = &Ecb_8050D4D0[chan];
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
     int enabled;
     EXICallback unlockedCallback;
 
@@ -749,11 +752,11 @@ int EXIUnlock(int chan)
         return 0;
     }
     exi->state &= ~16;
-    SetExiInterruptMask(chan, exi);
+    SetExiInterruptMask(chan, (EXIControl *)exi);
     if (0 < exi->items) {
         unlockedCallback = exi->queue[0].callback;
         if (0 < --exi->items) {
-            memmove(&exi->queue[0], &exi->queue[1], sizeof(exi->queue[0]) * exi->items);
+            memmove((EXIControl *)&exi->queue[0], (EXIControl *)&exi->queue[1], sizeof(exi->queue[0]) * exi->items);
         }
         unlockedCallback(chan, 0);
     }
