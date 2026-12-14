@@ -20,7 +20,7 @@ extern char *lbl_80473900[4];
 extern char *lbl_80473910[];
 extern int (*lbl_805575D8)(int, int, void *, int);
 extern void *lbl_805575DC;
-extern char lbl_80555040[];
+extern void *lbl_80555040;
 extern float lbl_8055BFC8;
 extern int OSReport(const char *fmt, ...);
 extern int sprintf(char *buf, const char *fmt, ...);
@@ -39,13 +39,10 @@ int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
     if (self->unk_0 == 0) {
         i = self->unk_4;
     } else {
-        char *ptr[4];
-        ptr[0] = lbl_80473900[0];
-        ptr[1] = lbl_80473900[1];
-        ptr[2] = lbl_80473900[2];
-        ptr[3] = lbl_80473900[3];
+        Tab801F5FC4 t;
+        t = *(Tab801F5FC4 *)lbl_80473900;
         i = self->unk_0;
-        sprintf(buf, lbl_8049D6D8, ptr[0], ptr[i]);
+        sprintf(buf, lbl_8049D6D8, t.p[0], t.p[i]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8((int)lbl_805575DC, (int)buf, self, param_2);
         }
