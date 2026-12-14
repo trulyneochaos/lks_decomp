@@ -82,12 +82,11 @@ extern "C" int fn_8004E370(void *p, int i);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-int fn_8004E414(Obj414 *self)
+extern "C" int fn_8004E414(Obj414 *self)
 {
     int i;
     int ok;
 
-    ok = 0;
     for (i = 0; i < 4; i++) {
         if (fn_8004E370(self, i) == 0) {
             ok = 0;
@@ -96,10 +95,10 @@ int fn_8004E414(Obj414 *self)
     }
     ok = 1;
 done:
-    if (ok && self->v110(self) != 0) {
+    if (ok && ((Interface414 *)self)->v110() != 0) {
         Obj414 *p = self->p28c;
         if (p != 0) {
-            return p->v1c(p);
+            return ((Interface414 *)p)->v1c();
         }
         return 0;
     }
