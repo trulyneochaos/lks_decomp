@@ -63,6 +63,15 @@ typedef struct {
     int c;
 } S80050C30;
 
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    int word_0C;
+    int unk10[44];
+    int word_C0;
+} VObject80050C30;
+
 extern "C" void fn_80050034(void *self, S80050C30 values);
 
 #pragma cplusplus reset
