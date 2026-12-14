@@ -4,19 +4,19 @@
 
 extern int sprintf(char *, const char *, ...);
 extern int OSReport(const char *, ...);
-extern void *lbl_80473548;
+extern const char *lbl_80473548[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80473558[];
-extern char lbl_80555040[];
+extern char *lbl_80555040;
 extern void *lbl_805575D8;
 extern void *lbl_805575DC;
 extern void *fn_800AEE70();
-extern int fn_800B4654();
+extern void *fn_800B4654(void *, unsigned);
 extern int fn_800EC4AC();
 extern int fn_80051510();
 extern int fn_8011FB3C();
-extern void fn_800B8370();
+extern int fn_800B8370(char *, unsigned);
 int fn_801EE438(char *self, int a2)
 {
     int i;
