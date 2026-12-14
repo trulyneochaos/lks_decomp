@@ -17,10 +17,10 @@ int fn_8020875C(void *, int, int, char *);
 void fn_8020D20C(void *, int, char *);
 #pragma use_lmw_stmw on
 void *memset(void *, int, unsigned int);
-void CPackFile_1(void *);
-int GetPackageType(void *, char *);
-int GetFileFromPack(void *, const char *, void *);
-void CPackFile_2(void *);
+void CPackFile_1__9CPackFileFPc(void *);
+int GetPackageType__9CPackFileFPc(void *, char *);
+int GetFileFromPack__9CPackFileFPCcPv(void *, const char *, void *);
+void __dt__9CPackFileFv(void *, int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus reset
@@ -63,11 +63,6 @@ void fn_80051B3C(char *self, int a, int b, int *out1, int *out2)
         break;
     }
     if (name[0] != 0) {
-        char *file;
-        char *found;
-        int ok = 0;
-        void *hdr;
-
         CPackFile_1(pack);
         GetPackageType(pack, name);
         if (GetFileFromPack(pack, name, info) != 0) {
