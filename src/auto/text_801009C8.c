@@ -8,24 +8,21 @@ typedef struct
 
 void fn_8007E818(void *self, void *arg);
 void fn_800FC174(void *self, void *arg);
-void fn_801009C8(char *self, int *arg)
+void fn_801009C8(char *self, Blob3 *arg)
 {
-    int a[3];
-    char *p;
-
-    p = self;
-    if (*(int *)(p + 0x90) != 0) {
-        a[0] = arg[0];
-        a[1] = arg[1];
-        a[2] = arg[2];
-        fn_8007E818((char *)*(int *)(p + 0x90) + 4, a);
-    }
-    if (*(int *)(p + 0x9b0) != 0) {
-        int b[3];
-
-        b[0] = arg[0];
-        b[1] = arg[1];
-        b[2] = arg[2];
-        fn_800FC174((void *)*(int *)(p + 0x9b0), b);
-    }
+  Blob3 b;
+  int f;
+  Blob3 a;
+  f = *((int *) (self + 0x90));
+  if (f != 0)
+  {
+    a = *arg;
+    fn_8007E818(((char *) f) + 4, &a);
+  }
+  f = *((int *) (self + 0x9b0));
+  if (f != 0)
+  {
+    b = *arg;
+    fn_800FC174((void *) (*((int *) (self + 0x9b0))), &b);
+  }
 }
