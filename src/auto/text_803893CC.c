@@ -58,8 +58,8 @@ public:
 
 class Result2 {
 public:
-    unsigned char pad[0x0c];
-    virtual void f0C(int);
+    unsigned char pad[0xe];
+    bool unk_0xE;
 };
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
