@@ -5,7 +5,6 @@ extern int lbl_8048751C[];
 extern char *fn_80166CB8(void *, int);
 extern int fn_801669A8(void *, int, int);
 extern void fn_80168024(void *, int);
-extern int lbl_8048751C[7];
 void *memcpy(void *, const void *, unsigned long);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
