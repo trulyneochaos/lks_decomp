@@ -3432,7 +3432,7 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
-    if (!fn_804326FC(p)) return 0;
+    if ((int)fn_804326FC(p) == 0) return 0;
     if (fn_80432708(p) == 0) return 1;
     return fn_804325FC((void *)fn_80432708(p));
 }
@@ -4005,6 +4005,49 @@ void fn_8043CAD4();
 void fn_804349C0(void) {
     fn_80434D60();
     fn_8043CAD4();
+}
+
+extern char lbl_805541B8[];
+extern void OSInitMutex(void *);
+extern void fn_8043E9C4(void *);
+int fn_80434B9C(void *obj, void *arg)
+{
+    int offset, i;
+    unsigned char *self = obj;
+    *(void **)(self + 4) = arg;
+    *(int *)(self + 0x8) = 0;
+    *(int *)(self + 0x238) = 0;
+    *(int *)(self + 0x250) = 0;
+    fn_8043E9C4(self + 0x258);
+    *(int *)(self + 0x454) = 0;
+    *(int *)(self + 0x458) = 30;
+    *(int *)(self + 0x45c) = 0;
+    self[0x461] = 0;
+    self[0x462] = 0;
+    self[0x463] = 0;
+    self[0x460] = 1;
+    *(int *)(self + 0x618) = 1;
+    *(int *)(self + 0x14) = 2;
+    *(int *)(self + 0xb8) = -1;
+    *(int *)(self + 0x18) = -1;
+    *(int *)(self + 0x1c) = 0;
+    *(int *)(self + 0x0) = 0;
+    *(int *)(self + 0x68) = 0;
+    self[0x8e] = 0;
+    *(int *)(self + 0x6c) = 0;
+    *(int *)(self + 0x70) = 0;
+    *(int *)(self + 0x74) = 0;
+    *(int *)(self + 0x78) = 0;
+    self[0x8f] = 0;
+    self[0x90] = 0;
+    self[0x97] = 0;
+    for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
+        OSCreateAlarm(self + offset + 0x468);
+        OSCreateAlarm(self + offset + 0x528);
+    }
+    OSCreateAlarm(self + 0x5e8);
+    OSInitMutex(lbl_805541B8);
+    return (int)self;
 }
 
 void *fn_80434CA8(char *self, int flag)
