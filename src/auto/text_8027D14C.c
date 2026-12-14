@@ -20,6 +20,10 @@ typedef struct ListHead {
     struct ListHead *end;
 } ListHead;
 
+extern char lbl_8027D14C_0;
+extern char lbl_8027D14C_4;
+extern char lbl_8027D14C_8;
+
 static inline void ListInit(void)
 {
     ListHead *list;
@@ -28,12 +32,12 @@ static inline void ListInit(void)
     level = OSDisableInterrupts();
     if (lbl_80557AC0 == 0) {
         list = (ListHead *)lbl_804DFA44;
-        *(void **)(lbl_804DFA44 + 0x4) = 0;
-        *(void **)(lbl_804DFA44 + 0x8) = 0;
-        *(void **)lbl_804DFA44 = 0;
-        list->next = (ListHead *)(lbl_804DFA44 + 0x4);
-        list->end = (ListHead *)(lbl_804DFA44 + 0x4);
-        __register_global_object(lbl_804DFA44, fn_8027D014, lbl_804DFA38);
+        list->next = (ListHead *)&lbl_8027D14C_4;
+        list->end = (ListHead *)&lbl_8027D14C_4;
+        list->prev = (ListHead *)&lbl_8027D14C_0;
+        *(ListHead **)&lbl_8027D14C_4 = (ListHead *)&lbl_8027D14C_4;
+        *(ListHead **)&lbl_8027D14C_8 = (ListHead *)&lbl_8027D14C_4;
+        __register_global_object(&lbl_8027D14C_0, fn_8027D014, lbl_804DFA38);
         lbl_80557AC0 = 1;
     }
     OSRestoreInterrupts(level);
@@ -41,20 +45,21 @@ static inline void ListInit(void)
 
 void fn_8027D14C(char *self, int a, int len)
 {
-    ListHead *head = (ListHead *)lbl_804DFA44;
+    ListHead *head;
     char *end = self + len;
     ListHead *cur;
-    ListHead *first;
+    ListHead *next;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     ListInit();
-    first = (ListHead *)head->next;
-    while (first != (ListHead *)(lbl_804DFA44 + 0x4)) {
-        cur = first;
+    head = (ListHead *)lbl_804DFA44;
+    next = (ListHead *)head->next;
+    while (next != (ListHead *)(lbl_804DFA44 + 0x4)) {
+        cur = next;
+        next = (ListHead *)cur->next;
         if (cur == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F84, 0x23d, lbl_804A8F60, 0);
         }
-        first = (ListHead *)cur->next;
         ((void (*)(void *, char *, char *)) cur->end)(cur, self, end);
         ListInit();
     }
