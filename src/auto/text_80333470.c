@@ -6,17 +6,26 @@ void DCStoreRange(void *, int);
 void DCStoreRangeNoSync();
 extern char lbl_80497F78[];
 extern char lbl_80497F58[];
-void fn_80333470(int *param_1, int param_2)
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern char lbl_80554F0C[4];
+extern char lbl_80556D34[4];
+void fn_80333470(int **self, int sync)
 {
-    if (*param_1 == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, 0, 0);
+    int *data;
+    int size;
+    if (!*self) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556D34);
     }
-    if (*param_1 == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, 0, 0);
+    data = *self;
+    if (!data) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556D34);
     }
-    if (param_2 == 0) {
-        DCStoreRangeNoSync(param_1);
+    size = **self;
+    if (sync) {
+        DCStoreRange(data, size);
     } else {
-        DCStoreRange(param_1, *(int *)*param_1);
+        DCStoreRangeNoSync(data, size);
     }
 }
