@@ -4,6 +4,7 @@
 typedef struct Unk8055AFC {
     int pad[4];
     float v[3];
+    float *f;
 } Unk8055AFC;
 
 extern int fn_80166CB8(void *a, void *b);
