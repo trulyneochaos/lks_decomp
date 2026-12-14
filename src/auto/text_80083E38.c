@@ -6,6 +6,7 @@ typedef struct Fn80083E38_Vt Fn80083E38_Vt;
 struct Fn80083E38_Vt {
     char pad[8];
     void (*fn)(void *, void *);
+    void *(*get)(const void *, const void *);
 };
 
 typedef struct Fn80083E38_S {
@@ -29,12 +30,12 @@ void *fn_80083E38(char *self)
     if (p == 0) {
         return 0;
     }
-    res = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(p + 1, 0);
+    res = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(&p->field_4, 0);
     if (res == 0) {
         return 0;
     }
     p->vt->fn(p, res);
-    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(p + 1, res);
-    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv((char *)p + 0x10, res);
+    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(&p->field_4, res);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(&p->field_10, res);
     return res;
 }
