@@ -19,7 +19,7 @@ extern void fn_800B7E40(void *, int, int);
 #define V8(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V32(n) V8(n##0) V8(n##1) V8(n##2) V8(n##3)
 struct Obj2C6C {
-    V32(z) V32(y) V8(x) V8(w) V8(v) V8(u) V8(t) V8(s) V8(r) V8(q)
+    V32(z) V32(y) V32(x) V32(w) V32(v) V8(u) V8(t) V8(s) V8(r) V8(q)
     virtual void sp(char *, int, char *);
 };
 struct Mgr2C6C {
