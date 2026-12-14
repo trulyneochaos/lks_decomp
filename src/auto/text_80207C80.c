@@ -15,8 +15,8 @@ extern char lbl_804A68B8[];
 extern void fn_80207DB0(void **p);
 extern void fn_80207DCC(void *p);
 void *fn_80207C80(void *p) {
-    *(void **)((char *)p + 4) = 0;
     *(void **)p = lbl_804A68D0;
+    *(void **)((char *)p + 4) = 0;
     *(void **)((char *)p + 8) = 0;
     *(void **)((char *)p + 0xc) = lbl_804A68B8;
     *(void **)((char *)p + 0x10) = 0;
