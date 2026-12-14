@@ -16,7 +16,7 @@ extern char lbl_804AAC70[];
 extern char lbl_80556610[];
 extern char lbl_80556618[];
 extern float lbl_8055D1B8;
-extern void Panic__Q24nw4r2dbFPCciPCce(const char [], int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char *fn_80298B38(int mode, char *base, int offset);
 int fn_8029D640(char *self, DataValue *out, int i)
 {
