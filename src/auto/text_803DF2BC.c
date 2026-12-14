@@ -1719,7 +1719,7 @@ int IOS_Seek(int fd, int offset, int whence)
 {
     unsigned int *volatile request;
     int result = 0;
-    if (!&request) {
+    if (!(unsigned int)&request) {
         result = -4;
     } else {
         unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
