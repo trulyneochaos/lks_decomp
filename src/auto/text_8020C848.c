@@ -14,3 +14,17 @@ int fn_8020C880(char* p) {
 
 int fn_8020C888(char *p) { return *(unsigned short *)(p + 0x88) * *(unsigned short *)(p + 0x8a); }
 
+void fn_8020C898(char *p)
+{
+    *(int *)(p + 0x4) = -1;
+    *(char *)(p + 0x10) = 0;
+    *(void **)(p + 0x0) = lbl_804A6B20;
+    *(int *)(p + 0x8) = -1;
+    *(int *)(p + 0xc) = -1;
+    *(char *)(p + 0x11) = 0;
+    *(char *)(p + 0x12) = 0;
+    *(char *)(p + 0x13) = 0;
+    *(char *)(p + 0x14) = 0;
+    *(int *)(p + 0x18) = 0;
+}
+
