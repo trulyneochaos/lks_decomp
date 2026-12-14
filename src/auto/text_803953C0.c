@@ -12,14 +12,68 @@ static inline void N_init(N *n, void *next)
 #pragma global_optimizer off
 void fn_803953C0(void)
 {
-    N *a = (N *)(lbl_804F0BA8 + 0x84);
-    N *b = (N *)(lbl_804F0BA8 + 0x114);
-    a->v = 0x1e;
+    struct { int v; N *next; } *a = (void *)(lbl_804F0BA8 + 0x84);
+    register int z = 0x1e;
+    a->v = z;
     a->next = (N *)lbl_804F0BA8;
-    b->v = 0x1e;
-    b->next = (N *)(lbl_804F0BA8 + 0x90);
+    a[0x90 / sizeof(*a)].v = z;
+    a[0x90 / sizeof(*a)].next = (N *)(lbl_804F0BA8 + 0x90);
 }
+
+void fn_803955B4(unsigned int v)
+{
+    int i;
+    int idx = -1;
+    for (i = 0; i < *(unsigned int *)(lbl_804F0C2C + 2); i++) {
+        if (*(unsigned int *)(*(unsigned int *)(lbl_804F0C2C + 1) + i * 4) == v) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx < 0)
+        return;
+    if ((unsigned int)idx >= *(unsigned int *)(lbl_804F0C2C + 2))
+        return;
+    {
+        unsigned int *p = (unsigned int *)(*(unsigned int *)(lbl_804F0C2C + 1) + idx * 4);
+        while ((unsigned int)idx < *(unsigned int *)(lbl_804F0C2C + 2) - 1) {
+            *p = p[1];
+            p++;
+            idx++;
+        }
+    }
+    *(unsigned int *)(lbl_804F0C2C + 2) -= 1;
+}
+
 #pragma global_optimizer reset
+typedef struct Vec {
+    unsigned int count;
+    unsigned int *data;
+    unsigned int cap;
+} Vec;
+static inline void vec_remove(Vec *v, unsigned int val)
+{
+    int idx = -1;
+    unsigned int i;
+    for (i = 0; i < v->count; i++) {
+        if (v->data[i] == val) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx < 0)
+        return;
+    if ((unsigned int)idx >= v->count)
+        return;
+    {
+        unsigned int *p = v->data + idx;
+        for (i = idx; i < v->count - 1; i++) {
+            *p = p[1];
+            p++;
+        }
+    }
+    v->count = v->count - 1;
+}
 int fn_80395A6C(void)
 {
     if (lbl_804F0C2C[2] != 0) {
