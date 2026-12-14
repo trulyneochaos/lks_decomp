@@ -18,6 +18,11 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *);
 extern char lbl_804A9B88[];
 extern const char lbl_805564D8[];
 
+static inline int fn_8028AC50_result(int cond)
+{
+    return cond;
+}
+
 int fn_8028AC50(int self, int a2, Out8028AC50 *out)
 {
     unsigned char fmt[8];
