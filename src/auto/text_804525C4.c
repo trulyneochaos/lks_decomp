@@ -201,12 +201,14 @@ void Set__Q34nw4r4math4AABBFPCQ34nw4r4math4VEC3Ui(float *dst, float *src, unsign
 
 void Set__Q34nw4r4math7FRUSTUMFffffRCQ34nw4r4math5MTX34(void *a, void *b, float x, float p, float q, float w);
 
+extern float lbl_8055F8D0;
+extern float lbl_8055F8D4;
+extern float lbl_8055F8D8;
+
 typedef float v4sf __attribute__((vector_size(16)));
 typedef float v2sf __attribute__((vector_size(8)));
 float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 {
-#pragma paired on
-#pragma paired_single on
     v2sf ax = *(v2sf *)&a->x;
     v2sf ay = *(v2sf *)&a->y;
     v2sf bx = *(v2sf *)&b->x;
@@ -220,8 +222,6 @@ float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 
 extern float lbl_80557540;
 #pragma fp_contract off
-#pragma push
-#pragma peephole on
 int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
 {
     const Vec4f *va = (const Vec4f *)a;
@@ -230,21 +230,19 @@ int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
     float den;
     if (!(fabsf(num) > lbl_80557540))
         return 2;
-    den = va->x * vb->w + va->z * vb->y;
-    if (!(fabsf(a->p.y + den) > lbl_80557540))
+    den = a->p.y + (va->x * vb->w + va->z * vb->y);
+    if (!(fabsf(den) > lbl_80557540))
         return 0;
-    if (t != 0) {
-        float s = -(a->p.y + den) / num;
-        if (out != 0) {
-            out->x = a->p.x + a->n.x * s;
-            out->y = a->p.y + a->n.y * s;
-            out->z = a->p.z + a->n.z * s;
-        }
-        *t = s;
+    if (out != 0) {
+        float s = -den / num;
+        out->x = a->p.x + a->n.x * s;
+        out->y = a->p.y + a->n.y * s;
+        out->z = a->p.z + a->n.z * s;
+        if (t != 0)
+            *t = s;
     }
     return 1;
 }
-#pragma pop
 extern float lbl_8055F8B4;
 #pragma sdata_threshold 0
 extern float lbl_8055F8B4;
