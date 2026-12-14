@@ -15,9 +15,45 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x828];
-    u32 count;
+    int count;
 } Hdr8029625C;
 
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32);
 extern void fn_8029A7F8(void*, int, void*, void*);
+
+void fn_8029625C(Hdr8029625C* hdr, int arg1) {
+    Entry8029625C* e;
+    u32 i;
+    u32 v;
+    void* unused;
+
+    unused = (void*)OSDisableInterrupts();
+    e = (Entry8029625C*)((char*)hdr + 0xb74);
+    for (i = 0; i < hdr->count; i++, e = (Entry8029625C*)((char*)e + 0x38)) {
+        if (e->flags != 0) {
+            void* obj = e->obj;
+            if (obj != 0) {
+                int j;
+                for (j = 0; j < (int)e->count; j++) {
+                    void* p;
+
+                    if (j >= 2) {
+                        p = 0;
+                    } else {
+                        u8 idx = *((u8*)e + j + 0x10);
+                        if (idx >= 0x10) {
+                            p = 0;
+                        } else {
+                            p = (char*)hdr + idx * 0x34 + 0x834;
+                        }
+                    }
+                    v = *(u32*)p;
+                    fn_8029A7F8(obj, j, (void*)v, (char*)hdr + arg1 * *(u32*)((char*)hdr + 0x104) + *(u32*)((char*)hdr + 0x10c));
+                }
+            }
+        }
+    }
+    OSRestoreInterrupts((u32)unused);
+    *(u8*)((char*)hdr + 0x129) = 1;
+}
