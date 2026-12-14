@@ -6,9 +6,8 @@ typedef struct { float x, y, z, w; } Vec4;
 extern void fn_8004BDB4(float*, const float*);
 extern const float lbl_80559BA8;
 extern void fn_8004BDB4(float*, const float*);
-int fn_800D8E28(char* self, float a, float b, float c, float d) {
-    Vec4 v;
-    fn_8004BDB4((float*)(self + 0x38), (const float*)&v);
+int fn_800D8E28(char* self, const float* v, float a, float b, float c, float d) {
+    fn_8004BDB4((float*)(self + 0x38), v);
     *(float*)(self + 0x24) = a;
     *(float*)(self + 0x28) = b;
     *(float*)(self + 0x2c) = c;
