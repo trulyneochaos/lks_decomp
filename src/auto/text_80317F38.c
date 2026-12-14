@@ -29,46 +29,6 @@ extern char lbl_8049F2FF[], lbl_8049F2D8[];
             Panic__Q24nw4r2dbFPCciPCce(file, line, msg);    \
     }
 
-static inline void *AssertVtxTex(void *p, int ofs)
-{
-    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497FB0, 0x154, lbl_80497F88);
-    }
-    return (char *)p + ofs;
-}
-
-static inline void *AssertResMdl(void *p, int ofs)
-{
-    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80498256, 0x17a, lbl_8049822F);
-    }
-    return (char *)p + ofs;
-}
-
-static inline void *AssertResMat(void *p, int ofs)
-{
-    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AE768, 0x19d, lbl_804AE740);
-    }
-    return (char *)p + ofs;
-}
-
-static inline void *AssertResTex(void *p, int ofs)
-{
-    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804981E9, 0x201, lbl_804981C2);
-    }
-    return (char *)p + ofs;
-}
-
-static inline void *AssertResTlut(void *p, int ofs)
-{
-    if (((unsigned int)((char *)p + ofs) & 0x1f) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049F2FF, 0x25, lbl_8049F2D8);
-    }
-    return (char *)p + ofs;
-}
-
 int fn_80317F38(int *self, int *src, int count)
 {
     int tmp[2];
