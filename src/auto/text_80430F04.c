@@ -3068,9 +3068,10 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self)
     char* end;
     void*** obj;
     if (*(int*)(self + 0x14) == 1) {
-        ((void (*)(char*))(*(void***)self)[3])(self);
-        flag = 1;
+        void (*fn)(char*) = (void (*)(char*))(*(void***)self)[3];
+        fn(self);
         *(float*)(*(int*)(self + 0x24) + 0x10) = *(float*)(self + 0xc);
+        flag = 1;
     } else {
         flag = 0;
     }
@@ -3102,7 +3103,8 @@ void onMove__Q310homebutton3gui9ComponentFff(void)
 
 #pragma global_optimizer off
 void onEvent__Q310homebutton3gui7ManagerFUlUlPv(void *self) {
-    void ***obj = *(void ****)((char *)self + 4);
+    void **volatile *p = (void ***)((char *)self + 4);
+    void **obj = *p;
     if (obj == 0) return;
     ((void (*)(void *))(*(void ** volatile *)obj)[2])(obj);
 }
@@ -3163,7 +3165,7 @@ void init__Q310homebutton3gui7ManagerFv(unsigned char *p)
     void *obj;
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
         obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
-        (*(void (***)(void *))obj)[3](obj);
+        ((void (*)(void *))(*(void ***)obj)[3])(obj);
     }
 }
 #pragma optimize_for_size reset
@@ -3251,9 +3253,10 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
+    void*** obj;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
-        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
-        ((void (*)(void))(*(void***)obj)[4])();
+        obj = *(void****)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
+        ((void (*)(void***))(*obj)[4])(obj);
     }
 }
 #pragma frame_pointer reset
@@ -3263,18 +3266,18 @@ void calc__Q310homebutton3gui9InterfaceFv(void)
 {
 }
 
-void draw__Q310homebutton3gui7ManagerFv(unsigned char *p)
+#pragma push
+#pragma cplusplus on
+extern "C" void draw__Q310homebutton3gui7ManagerFv(unsigned char *p)
 {
     unsigned int i;
     void *obj;
-    void (**vt)(void *);
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
         obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
-        vt = *(void (***)(void *))obj;
-        vt[6](obj);
+        ((GuiComponent8043 *)obj)->vf4();
     }
 }
-
+#pragma pop
 extern void bta_dm_discover_next_device(void);
 extern unsigned char lbl_804C90A0[];
 void draw__Q310homebutton3gui9InterfaceFv(void)
@@ -3521,7 +3524,7 @@ unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
 {
     extern const float lbl_804959D0[];
     extern void OSCreateAlarm(void *);
-    unsigned char *base = sBatteryFlag__Q210homebutton10Controller;
+    
     int offset;
     *(int *)self = index;
     self[0x1c] = 0;
@@ -3534,10 +3537,10 @@ unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
     self[0x44] = 1;
     if (index < 4) {
         offset = index * 0x30;
-        base[index] = 0;
-        OSCreateAlarm((base + 8) + offset);
-        OSCreateAlarm((base + 0xc8) + offset);
-        ((unsigned char **)(base + 0x188))[index] = self;
+        sBatteryFlag__Q210homebutton10Controller[index] = 0;
+        OSCreateAlarm((sBatteryFlag__Q210homebutton10Controller + 8) + offset);
+        OSCreateAlarm((sBatteryFlag__Q210homebutton10Controller + 0xc8) + offset);
+        ((unsigned char **)(sBatteryFlag__Q210homebutton10Controller + 0x188))[index] = self;
     }
     return self;
 }
@@ -3778,12 +3781,14 @@ extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
 extern int ARCInitHandle(unsigned int *, unsigned int *);
 void fn_80433DB8(void) {
-    if (lbl_80554198 != 0) {
-        void (*callback)(void);
-        OSSendMessage(lbl_80554198 + 0x14680, 1, 0);
-        callback = *(void (**)(void))(lbl_80554198 + 0x14348);
-        if (callback != 0) callback();
+    char *p = (char*)lbl_80554198;
+    if (p != 0) {
+        OSSendMessage(p + 0x14680, 1, 0);
+        if (*(void (**)(void))(p + 0x14348) != 0) {
+            (*(void (**)(void))(p + 0x14348))();
+        }
     }
+    (void)p;
 }
 
 extern int BTM_IsDeviceUp(void);
@@ -3880,9 +3885,7 @@ void *fn_80434CA8(char *self, int flag)
 void fn_80434D14(void* a)
 {
     void* p = (void*)fn_804346A0(0x7a0);
-    if (p == 0)
-        return;
-    if (p != 0)
+    if (p != 0 && p != 0)
         lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
 }
 
@@ -3901,7 +3904,7 @@ void fn_80435724(unsigned char *p)
     unsigned short *cur = text;
     while (*cur) {
         if (*cur == 0x22) {
-            if (!quoted) {
+            if (quoted == 0) {
                 *(unsigned short **)(p + column + row * 0x18 + 0xbc) = text + (index + 1);
                 row++;
                 quoted = 1;
@@ -3955,42 +3958,41 @@ void fn_804382E0(void *alarm, void *context)
 #pragma opt_common_subs reset
 void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
-void fn_804383AC(int a)
+int fn_804383AC(int a)
 {
-    void (*fn)(void);
+    unsigned char *p = *(unsigned char **)lbl_805541B0;
+
     if (a == 1) {
-        *(unsigned char *)((unsigned char *)*(void **)lbl_805541B0 + 0x92) = 1;
+        unsigned char *q = *(unsigned char **)lbl_805541B0;
+        q[0x92] = 1;
     }
-    fn = *(void (**)(void))((unsigned char *)*(void **)lbl_805541B0 + 0x20c);
-    if (fn != 0)
-        fn();
+    if (*(void **)(p + 0x20c) != 0) {
+        void *t = *(void **)(p + 0x20c);
+        ((void (*)(void))t)();
+    }
 }
 
 int fn_8043C61C(unsigned char *p, const char *record)
 {
     int count = *(int *)(p + 0xc);
-    const char *key = record + 0xb4;
+    const char *name = record + 0xb4;
     int result = -1;
-    const char **name = lbl_804D2308;
-    int i = 0;
-    while (i < count) {
-        if (strcmp(key, *name) == 0) {
+    int i;
+    const char **list = lbl_804D2308;
+
+    for (i = 0; i < count; i++, list++) {
+        if (strcmp(name, *list) == 0) {
             result = i;
             break;
         }
-        name++;
-        i++;
     }
-    name = lbl_804D2C08;
-    i = 0;
-    do {
-        if (strcmp(key, *name) == 0) {
-            result = i + count;
+    list = lbl_804D2C08;
+    for (i = 0; i < 10; i++, list++) {
+        if (strcmp(name, *list) == 0) {
+            result = count + i;
             break;
         }
-        i++;
-        name++;
-    } while (i < 10);
+    }
     return result;
 }
 
@@ -4059,12 +4061,11 @@ extern unsigned char lbl_804D2F50[];
 void fn_8043CDE4(unsigned char* p)
 {
     float f = lbl_80495D90[0];
-    void* vt = lbl_804D2F50;
     *(int*)(p + 4) = 0;
     *(int*)(p + 8) = 0;
     *(int*)(p + 0xc) = 0;
     *(float*)(p + 0x10) = f;
-    *(void**)(p + 0) = vt;
+    *(void**)(p + 0) = lbl_804D2F50;
     *(int*)(p + 0x14) = 0;
     *(int*)(p + 0x18) = 0;
     *(unsigned short*)(p + 0x1c) = 0;
@@ -4090,29 +4091,34 @@ int *fn_8043CE1C(int *self, int flag) {
 }
 
 void fn_8043D0F0(char *self, char *arg) {
+    char *tbl;
+    char *idx;
+    char *obj;
+    char *e;
     unsigned short i;
-    char *tbl = *(char **)(self + 0xc);
-    int *idx = (int *)(tbl + *(int *)(tbl + 0x10));
-    for (i = 0; i < *(unsigned short *)(*(char **)(self + 0xc) + 0xe); i++) {
-        char *obj = arg + idx[i];
-        if (*(unsigned char *)(obj + 0x15) == 1 && fn_8043DBDC(arg + 4) != 0) {
-            char *e = *(char **)(self + 0x18) + i * 16;
-            *(char **)(e + 8) = self;
-            *(unsigned short *)(e + 0xc) = i;
-            fn_80442CF4(arg, *(char **)(self + 0x18) + i * 16);
-        }
+    tbl = *(char **)(self + 0xc);
+    idx = tbl + *(int *)(tbl + 0x10);
+    for (i = 0; i < *(unsigned short *)(tbl + 0xe); i++) {
+        obj = arg + *(int *)(idx + i * 4);
+        if (*(unsigned char *)(obj + 0x15) != 1)
+            continue;
+        if (fn_8043DBDC(arg + 4) == 0)
+            continue;
+        e = *(char **)(self + 0x18) + i * 16;
+        *(char **)(e + 8) = self;
+        *(unsigned short *)(e + 0xc) = i;
+        fn_80442CF4(arg, *(char **)(self + 0x18) + i * 16);
     }
 }
 
 #pragma global_optimizer reset
-void *fn_8043D68C(unsigned char *p, unsigned int key)
+unsigned int *fn_8043D68C(char *p, unsigned int key)
 {
-    unsigned char *node = *(unsigned char *volatile *)(p + 4);
-    unsigned int end = (unsigned int)p + 4;
-    while ((unsigned int)node != end) {
-        if (key == *(unsigned int *)(node + 8))
+    unsigned int *node = *(unsigned int **)(p + 4);
+    unsigned int *end = (unsigned int *)(p + 4);
+    for (; node != end; node = (unsigned int *)*node) {
+        if (*(unsigned int *)((char *)node + 8) == key)
             return node;
-        node = *(unsigned char **)node;
     }
     return 0;
 }
@@ -4220,15 +4226,17 @@ void *fn_8043DA88(void *p, int flag)
 
 extern long long fn_80443CE8(void *);
 extern void fn_8043E6D4(long long *, void *, int *);
-void fn_8043DAE0(void ***self, char *other)
+void fn_8043DAE0(char *self, char *other)
 {
+    void (*fn)(char *);
     long long r;
     int color;
     if ((other[0x50] >> 3) & 1) {
-        ((void (*)(void *))(*self)[0x18])(self);
+        fn = ((void (**)(char *))(*(void ***)self))[0x18];
+        fn(self);
         color = 0xff00ff;
         r = fn_80443CE8(self);
-        fn_8043E6D4(&r, (char *)self + 0x4c, &color);
+        fn_8043E6D4(&r, self + 0x4c, &color);
     }
 }
 
