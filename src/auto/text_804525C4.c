@@ -206,6 +206,7 @@ typedef float v2sf __attribute__((vector_size(8)));
 float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 {
 #pragma paired on
+#pragma paired_single on
     v2sf ax = *(v2sf *)&a->x;
     v2sf ay = *(v2sf *)&a->y;
     v2sf bx = *(v2sf *)&b->x;
@@ -219,6 +220,8 @@ float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 
 extern float lbl_80557540;
 #pragma fp_contract off
+#pragma push
+#pragma peephole on
 int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
 {
     const Vec4f *va = (const Vec4f *)a;
@@ -233,17 +236,15 @@ int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
     if (t != 0) {
         float s = -(a->p.y + den) / num;
         if (out != 0) {
-            float x = a->n.x * s;
-            float y = a->n.y * s;
-            float z = a->n.z * s;
-            out->x = a->p.x + x;
-            out->y = a->p.y + y;
-            out->z = a->p.z + z;
+            out->x = a->p.x + a->n.x * s;
+            out->y = a->p.y + a->n.y * s;
+            out->z = a->p.z + a->n.z * s;
         }
         *t = s;
     }
     return 1;
 }
+#pragma pop
 extern float lbl_8055F8B4;
 #pragma sdata_threshold 0
 extern float lbl_8055F8B4;
