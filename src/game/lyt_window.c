@@ -42,6 +42,61 @@ extern "C" unsigned char *fn_8038EBD8(unsigned count)
 }
 
 #pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" char lbl_804B20F4[];
+struct WindowMaterial {
+    virtual ~WindowMaterial();
+};
+extern "C" void fn_803DF160(void *, void *);
+extern "C" void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void *);
+extern "C" void dtor_8004B298(void *, int);
+extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
+extern "C" void dtor_80388700(void *, int);
+extern "C" void __dl__FPv(void *);
+#pragma cplusplus on
+#pragma global_optimizer on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" char *fn_8038EC98(char *p, int flag)
+{
+    typedef void (*Dtor)(void *, int);
+    if (p) {
+        *(void **)p = lbl_804B20F4;
+        char *frames = *(char **)(p + 0x100);
+        unsigned count = *(unsigned char *)(p + 0x104);
+        if (frames) {
+            void *m;
+            unsigned i;
+            char *item = frames;
+            for (i = 0; i < count; item += 8, i++) {
+                if (item) {
+                    m = *(void **)(item + 4);
+                    if (m) {
+                        (*(Dtor **)m)[2](m, -1);
+                        fn_803DF160(lbl_80557CD0, m);
+                    }
+                }
+            }
+            fn_803DF160(lbl_80557CD0, frames);
+        }
+        char *mat = *(char **)(p + 0x28);
+        if (mat && !*(unsigned char *)(mat + 0x59)) {
+            if (mat) {
+                (*(Dtor **)mat)[2](mat, -1);
+                fn_803DF160(lbl_80557CD0, mat);
+            }
+            *(void **)(p + 0x28) = 0;
+        }
+        Free__Q44nw4r3lyt6detail11TexCoordAryFv(p + 0xf8);
+        if (p + 0xe8)
+            __destroy_arr(p + 0xe8, dtor_8004B298, 4, 4);
+        dtor_80388700(p, 0);
+        if (flag > 0)
+            __dl__FPv(p);
+    }
+    return p;
+}
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void *fn_80382680(char *, const void *);
 extern "C" void *fn_8038EDD4(char *p, const void *key, int recurse)
@@ -165,6 +220,31 @@ void fn_8038F064(char *self, unsigned idx, char val) {
     }
     *(char *)(self + (idx >> 2) * 4 + 0xe8 + (idx & 3)) = val;
 }
+
+extern void fn_8039113C();
+extern long long fn_80389654(void *);
+void fn_8038F0DC(unsigned char *self) {
+    struct WindowRect { float left, right, top, bottom; } rect, tmp;
+    long long pos;
+    volatile long long value;
+    (*(void (***)(void *))self)[28](self);
+    ((void (*)(void *, int, int, int *))fn_8039113C)(&tmp, (int)self, self[0x104], *(int **)(self + 0x100));
+    rect = tmp;
+    value = pos = fn_80389654(self);
+    (*(void (***)(void *, long long *, struct WindowRect *, int))self)[31](self, &pos, &rect, self[0xb9]);
+    switch (self[0x104]) {
+    case 1:
+        (*(void (***)(void *, long long *, int *, struct WindowRect *, int))self)[32](self, &pos, *(int **)(self + 0x100), &rect, self[0xb9]);
+        break;
+    case 4:
+        (*(void (***)(void *, long long *, int *, struct WindowRect *, int))self)[33](self, &pos, *(int **)(self + 0x100), &rect, self[0xb9]);
+        break;
+    case 8:
+        (*(void (***)(void *, long long *, int *, struct WindowRect *, int))self)[34](self, &pos, *(int **)(self + 0x100), &rect, self[0xb9]);
+        break;
+    }
+}
+
 #pragma pop
 
 // --- auto/text_8038F0DC.c
