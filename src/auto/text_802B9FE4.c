@@ -29,6 +29,6 @@ void fn_802B9FE4(int *self)
     *(void **)(self + 6) = b.second;
     c = fn_800F2DAC(context, lbl_80483A98 + 0x38);
     *(void **)(self + 3) = c.first;
-    self[7] = 0x1103c;
+    self[7] = (int)c.second;
 }
 
