@@ -8,12 +8,10 @@ typedef unsigned char u8;
 typedef struct {
     int type;
     int ival;
-    int types[2];
-    int ivals[2];
-    int pad0;
     int itype;
     int iptr;
-    int pad1;
+    int types[2];
+    int ivals[2];
     int ftype;
     float fval;
     int utype;
@@ -45,8 +43,8 @@ int fn_8018E198(int a, Arg *arg)
     lbl_805578AC++;
     lbl_805578A8 = (u8 *)e;
     e->unk0 = (arg->type == 2) ? arg->ival : 0;
-    e->unk4 = fn_80073314((arg->itype == 1) ? (u8 *)arg->iptr : 0, lbl_805578A0);
-    e->unk8 = fn_80073314((arg->itype == 1) ? (u8 *)arg->ival : 0, lbl_805578A0);
+    e->unk4 = fn_80073314((arg->types[0] == 1) ? (u8 *)arg->ivals[0] : 0, lbl_805578A0);
+    e->unk8 = fn_80073314((arg->types[1] == 1) ? (u8 *)arg->ivals[1] : 0, lbl_805578A0);
     e->unkC = (arg->ftype == 3) ? arg->fval : lbl_8055B1F0;
     e->unk10 = (u32)((arg->utype == 3) ? arg->uval : lbl_8055B1F0);
     return 1;
