@@ -3,3 +3,60 @@
 
 typedef unsigned char u8;
 typedef float f32;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    u8 pad1C[0x14];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    f32 unk40;
+} S80089DA8;
+
+extern const f32 lbl_80558B30;
+extern const f32 lbl_80558B40;
+extern const f32 lbl_80558B48;
+
+static inline f32 wrap_full(f32 x) {
+    f32 one = lbl_80558B40;
+    f32 limit = lbl_80558B30;
+    for (;;) {
+        x += one;
+        if (x < limit) {
+            one = lbl_80558B40;
+            break;
+        }
+        x -= one;
+        if (one == x) {
+            return x;
+        }
+        break;
+    }
+    return x;
+}
+
+static inline f32 clamp_val(f32 x, f32 m) {
+    x = (f32)x;
+    if (x > lbl_80558B48) {
+        x -= lbl_80558B40;
+    } else {
+        x = (f32)x;
+        if (m > x) {
+            x = m;
+        } else {
+            f32 n = -m;
+            if (x < n) {
+                x = n;
+            }
+        }
+        x += lbl_80558B40;
+    }
+    return x;
+}
