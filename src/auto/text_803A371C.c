@@ -1,3 +1,5 @@
+void __OSDefaultPowerCallback(void);
+
 extern void __mtspr(int, unsigned int);
 extern void wrHID4_5E20(unsigned int);
 extern void __mtspr_hid4(int, unsigned int);
@@ -1326,6 +1328,56 @@ ResetCb fn_803A397C(ResetCb callback)
   }
   OSRestoreInterrupts(new_var3[0]);
   if (prev == __OSDefaultResetCallback)
+  {
+    return 0;
+  }
+  return prev;
+}
+
+extern ResetCb PowerCallback_80557E00;
+ResetCb OSSetPowerCallback(ResetCb callback)
+{
+  ResetCb prev;
+  int new_var3[2];
+  int *new_var2;
+  int enabled2;
+  int ret;
+  if (StmEhOutBuf_804F1B20)
+  {
+    new_var3[0] = OSDisableInterrupts();
+    prev = PowerCallback_80557E00;
+  }
+  else
+  {
+    new_var3[0] = OSDisableInterrupts();
+    prev = PowerCallback_80557E00;
+  }
+  if (callback != 0)
+  {
+    *((volatile ResetCb *) (&PowerCallback_80557E00)) = callback;
+  }
+  else
+  {
+    *((volatile ResetCb *) (&PowerCallback_80557E00)) = __OSDefaultPowerCallback;
+  }
+  new_var2 = &enabled2;
+  if (StmEhRegistered_80557DF8 == 0)
+  {
+    enabled2 = OSDisableInterrupts();
+    ret = IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20, StmEhOutBuf_804F1B20, 0x20, (void *) __OSStateEventHandler, 0);
+    new_var3[1] = 1;
+    if (ret == 0)
+    {
+      *((volatile int *) (&StmEhRegistered_80557DF8)) = new_var3[1];
+    }
+    else
+    {
+      *((volatile int *) (&StmEhRegistered_80557DF8)) = 0;
+    }
+    OSRestoreInterrupts(*new_var2);
+  }
+  OSRestoreInterrupts(new_var3[0]);
+  if (prev == __OSDefaultPowerCallback)
   {
     return 0;
   }
