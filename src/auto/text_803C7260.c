@@ -24,9 +24,7 @@ typedef struct Rec {
 
 static inline unsigned char GetAction(char *action)
 {
-    if (!action)
-        return 0;
-    return *action & 0x7f;
+    return !action ? 0 : *action & 0x7f;
 }
 
 void fn_803C6180(void *a, void *b);
