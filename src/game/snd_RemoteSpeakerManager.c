@@ -25,13 +25,12 @@ extern void OSCreateAlarm(void*);
 extern long long OSGetTime(void);
 extern void OSSetPeriodicAlarm(void* alarm, long long start, long long period, void* handler);
 extern void fn_80283CC8(void*);
-extern unsigned int OS_BUS_CLOCK_SPEED;
+#define OS_BUS_CLOCK_SPEED (*(volatile unsigned int *)0x800000F8)
 void Setup__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* self, unsigned int arg)
 {
     if (self[0] == 0) {
         OSCreateAlarm(self + 8);
-        OSSetPeriodicAlarm(self + 8, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000,
-                    (void*)fn_80283CC8);
+        OSSetPeriodicAlarm(self + 8, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000, fn_80283CC8);
         self[0] = 1;
     }
 }
