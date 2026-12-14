@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 extern void* fn_80059AB4(void);
-extern void fn_80095E38(void*, int);
+extern void fn_80095E38();
 extern void fn_80058ECC(f32*, f32);
 extern void fn_8022815C(void*);
 extern void* fn_80064BC0(void*);
