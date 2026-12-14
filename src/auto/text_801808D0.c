@@ -8,8 +8,9 @@ extern void OSReport(const char *fmt, ...);
 extern char lbl_8046D713[];
 extern int lbl_80555C20;
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_801808D0(char *self) {
-    char buf[0x118];
+    char buf[0x100];
     int n;
     char *base;
     char *p;
