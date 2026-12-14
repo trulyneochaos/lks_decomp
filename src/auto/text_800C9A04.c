@@ -32,28 +32,26 @@ public:
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
 #pragma global_optimizer off
-void fn_800C9A04(unsigned char *self, int mode, char *dest)
+extern "C" void fn_800C9A04(unsigned char *self, int mode, char *dest)
 {
-    unsigned char *obj;
+    Obj800C9A04 *obj;
     int value;
-    int (**get)(void *);
-    void (**set)(void *, int, int);
 
     if (self[0x18]) {
         switch (mode) {
         case 0:
         case 1:
         case 4:
-            obj = self + 0x464;
+            obj = (Obj800C9A04 *)(self + 0x464);
             if (obj) {
-                get = *(int (***)(void *))obj;
-                value = get[7](obj);
-                set = *(void (***)(void *, int, int))dest;
-                set[13](dest, *(int *)(dest + 0xE4), value);
+                value = obj->v1C();
+                ((Dest800C9A04 *)dest)->v34(((Dest800C9A04 *)dest)->unk_E4, value);
             }
             break;
         }
     }
 }
 #pragma global_optimizer reset
+#pragma cplusplus reset
