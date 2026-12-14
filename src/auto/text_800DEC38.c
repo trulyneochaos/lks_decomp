@@ -51,3 +51,4 @@ extern "C" int fn_800DEC38(char *self, void *src)
     return fn_8008FBA8(self, dest);
 }
 void operator delete(void *p, void *desc);
+void operator delete(void *p, void *desc);
