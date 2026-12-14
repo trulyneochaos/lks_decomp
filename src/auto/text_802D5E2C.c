@@ -4,9 +4,9 @@
 typedef struct Draw Draw;
 struct Draw {
     void **vtbl;
-    char pad[0x30];
+    char pad[0x34];
     int field3C;
-    char pad2[0xa8];
+    char pad2[0xa4];
     int fieldE8;
 };
 
@@ -26,7 +26,7 @@ void fn_802D5E2C(Scn *self, Draw *draw)
 {
     if (*(unsigned char *)self != 0) {
         if (draw->field3C != 0) {
-            int (*fn)(Draw *, int) = (int (*)(Draw *, int))draw->field3C;
+            int (*fn)(Draw *, int) = (int (*)(Draw *, int))draw->vtbl[0x38 / 4];
             fn(draw, draw->field3C - 1);
         }
         if (draw->fieldE8 == 0) {
@@ -34,7 +34,7 @@ void fn_802D5E2C(Scn *self, Draw *draw)
             draw->fieldE8 = v;
         }
         {
-            void (*fn3)(Draw *, int, int) = (void (*)(Draw *, int, int))draw->field3C;
+            void (*fn3)(Draw *, int, int) = (void (*)(Draw *, int, int))draw->vtbl[0x34 / 4];
             fn3(draw, draw->fieldE8, 0);
         }
         CalcView__Q34nw4r3g3d7ScnRootFv(draw);
@@ -45,10 +45,11 @@ void fn_802D5E2C(Scn *self, Draw *draw)
         fn_80321548(draw);
     } else {
         if (draw->field3C != 0) {
-            int (*fn)(Draw *, int) = (int (*)(Draw *, int))draw->field3C;
+            int (*fn)(Draw *, int) = (int (*)(Draw *, int))draw->vtbl[0x38 / 4];
             fn(draw, draw->field3C - 1);
         }
-        if (draw->fieldE8 != 0) {
+        if (draw->fieldE8 == 0) {
+            return;
         }
     }
 }
