@@ -20,6 +20,9 @@ public:
     virtual void v34(void *, int);
     virtual void v38();
     virtual void v3C(void *, void *);
+
+    char pad0[0xe4];
+    int fieldE4;
 };
 #pragma cplusplus reset
 
