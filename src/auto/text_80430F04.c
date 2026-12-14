@@ -3312,12 +3312,12 @@ void fn_80431DCC(void *self, unsigned char *arg)
     (*(void (**)(void *, void *))(*(unsigned char **)self + 0x5c))(self, data + 0x10);
 }
 
-void fn_80431DF0(void **o, unsigned char *a) {
-    void (*f)(void*, void*) = *(void (**)(void*, void*))(*(unsigned char**)o + 0x5c);
-    unsigned char *q = *(unsigned char**)(a + 0x10);
-    f(o, q + 0x10);
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80431DF0(void **o, unsigned char *a) {
+    ((GuiComponent8043 *)o)->vf21(*(unsigned char **)(a + 0x10) + 0x10);
 }
-
+#pragma pop
 void fn_80432098(int a, int b) {
     *(int*)(a + 0x2c) = b;
 }
