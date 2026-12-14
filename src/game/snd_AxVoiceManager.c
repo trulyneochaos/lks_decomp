@@ -94,40 +94,6 @@ typedef struct AutoInterruptLock {
     volatile int mIntrStatus;
 } AutoInterruptLock;
 void *AXFreeVoice(void *);
-
-void fn_80278358(char *param_1, char *param_2)
-{
-    AutoInterruptLock outer;
-    AutoInterruptLock inner;
-    char *link;
-    void *voice;
-
-    outer.mIntrStatus = OSDisableInterrupts();
-    if (param_2 == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0xd4, lbl_80479C00 + 0x5b);
-    voice = *(void **)param_2;
-    if (voice != 0)
-        AXFreeVoice(voice);
-    if (param_2 == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0x9a, lbl_80479C00 + 0x81);
-    fn_802747F4(param_2, -1);
-    inner.mIntrStatus = OSDisableInterrupts();
-    if (param_2[0x1d] == 0) {
-        if (param_2 == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
-        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(param_1 + 0x18, param_2 + 0x40);
-    } else {
-        if (param_2 == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
-        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(param_1, param_2 + 0x40);
-    }
-    if (param_2 == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
-    link = param_1 + 0x10;
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(param_1 + 0xc, &link, param_2 + 0x40);
-    OSRestoreInterrupts(inner.mIntrStatus);
-    OSRestoreInterrupts(outer.mIntrStatus);
-}
 #pragma pop
 
 // --- auto/text_802784D4.c
