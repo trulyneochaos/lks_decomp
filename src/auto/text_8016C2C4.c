@@ -44,9 +44,8 @@ void fn_8016C31C(unsigned int *value, unsigned int delta)
 {
     unsigned int v = *value + delta;
 
-    if (v <= 9999999)
-        *value = v;
-    else
+    *value = v;
+    if (v > 9999999)
         *value = 9999999;
 }
 
