@@ -29,7 +29,7 @@ int fn_801CF5B0(void* arg)
 
     fn_801813B0(arg, &t);
     s.vt = lbl_804985F4;
-    src = (const WordPair *)(lbl_8055797C[1] + 0x160);
+    src = (const WordPair *)(*(unsigned int *)(lbl_8055797C + 4) + 0x160);
     __ct__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(&s.pair, src);
     if (fn_80084044(&s)) {
         u = t;
