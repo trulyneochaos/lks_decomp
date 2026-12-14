@@ -1237,21 +1237,27 @@ int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int
 #pragma dont_inline on
 int ISFS_Delete(const char* path)
 {
-    char* request;
+    char* request = 0;
     unsigned long len;
-    int result;
-    if (!path || __fsFd_80557268 < 0)
-        return -101;
+    int result = -101;
+    if (path == 0 || __fsFd_80557268 < 0)
+        goto out;
     len = strnlen(path, 64);
-    if (len == 64)
-        return -101;
+    if (len == 64) {
+        request = 0;
+        goto invalid;
+    }
     request = iosAllocAligned(hId_80558304, 0x140, 32);
-    if (!request)
-        return -118;
+    if (request == 0) {
+        result = -118;
+        goto out;
+    }
     memcpy(request, path, len + 1);
     result = IOS_Ioctl(__fsFd_80557268, 7, request, 64, 0, 0);
+invalid:
     if (request)
         iosFree(hId_80558304, request);
+out:
     return result;
 }
 #pragma pop
@@ -1740,6 +1746,41 @@ int IOS_ReadAsync(int fd, void *buffer, int size, void (*callback)(int, void *),
     return result;
 }
 
+int IOS_Read(int fd, void *buffer, int size)
+{
+    unsigned int *volatile request;
+    int result = 0;
+    if (!(unsigned int)&request) {
+        result = -4;
+    } else {
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        request = packet;
+        if (!packet) {
+            result = -22;
+        } else {
+            packet[8] = 0;
+            (request)[9] = 0;
+            (request)[10] = 0;
+            packet[0] = 3;
+            packet[2] = fd;
+        }
+    }
+    if (!result) {
+        unsigned int *packet = request;
+        result = 0;
+        if (!packet) {
+            result = -4;
+        } else {
+            DCInvalidateRange(buffer, size);
+            packet[3] = buffer ? (unsigned int)((unsigned char *)buffer + 0x80000000) : 0;
+            packet[4] = size;
+        }
+        if (!result)
+            result = __ios_Ipc2(request, 0);
+    }
+    return result;
+}
+
 #pragma auto_inline off
 int IOS_WriteAsync(int fd, void *buf, int size, void (*callback)(int, void *), void *context)
 {
@@ -1772,6 +1813,41 @@ int IOS_WriteAsync(int fd, void *buf, int size, void (*callback)(int, void *), v
         }
         if (!result)
             result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
+    }
+    return result;
+}
+
+int IOS_Write(int fd, void *buf, unsigned int len)
+{
+    unsigned int *volatile request;
+    int result = 0;
+    if (!(unsigned int)&request) {
+        result = -4;
+    } else {
+        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        request = packet;
+        if (!packet) {
+            result = -22;
+        } else {
+            packet[8] = 0;
+            (request)[9] = 0;
+            (request)[10] = 0;
+            packet[0] = 4;
+            packet[2] = fd;
+        }
+    }
+    if (!result) {
+        unsigned int *packet = request;
+        result = 0;
+        if (!packet) {
+            result = -4;
+        } else {
+            packet[3] = buf ? (unsigned int)buf - 0x80000000 : 0;
+            packet[4] = len;
+            DCFlushRange(buf, len);
+        }
+        if (!result)
+            result = __ios_Ipc2(request, 0);
     }
     return result;
 }
@@ -1878,22 +1954,21 @@ extern int __ios_Ioctlv(void *, int, unsigned int, unsigned int, unsigned int *)
 extern void *iosAllocAligned(int, unsigned int, unsigned int);
 int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
 {
-    unsigned int **packet;
+    unsigned int *packet;
     int result = 0;
 
-    if (!&packet) {
+    if (*&packet != 0) {
         result = -4;
     } else {
-        packet = (unsigned int **)iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
         if (!packet) {
             result = -0x16;
         } else {
-            packet[8] = (unsigned int *)0;
-            packet[9] = (unsigned int *)0;
-            packet[10] = (unsigned int *)0;
-            packet[0] = (unsigned int *)7;
-            *packet = (unsigned int *)fd;
-            packet = (unsigned int **)*packet;
+            packet[8] = 0;
+            packet[9] = 0;
+            packet[10] = 0;
+            packet[0] = 7;
+            *(&packet + 1) = (unsigned int *)fd;
         }
     }
     if (!result)
