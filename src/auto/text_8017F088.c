@@ -31,3 +31,18 @@ public:
 extern "C" int fn_8016FEB0(void *);
 extern "C" unsigned long fn_800651A8(void);
 extern "C" VObj* fn_800FFBE0(void *a, int b);
+
+extern "C" int fn_8017F088(char *self)
+{
+    int s = fn_8016FEB0(self);
+    int f = fn_8016FEB0(self + 8);
+    VObj *o = fn_800FFBE0((char *)fn_800651A8() + 4, s);
+    if (o != 0) {
+        if (f != 0) {
+            o->v12C();
+        } else {
+            o->v130();
+        }
+    }
+    return 1;
+}
