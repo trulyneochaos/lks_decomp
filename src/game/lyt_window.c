@@ -212,19 +212,24 @@ typedef struct { float x0, x1, y0, y1; } V4;
 extern void fn_80388504(V2 *out, int a, int b);
 
 void fn_8039113C(V4 *out, int unused, int type, int *p) {
-    V4 l;
-    V2 a, b;
-    *(int *)&l.x0 = 0; *(int *)&l.x1 = 0; *(int *)&l.y0 = 0; *(int *)&l.y1 = 0;
-    if (type == 4 || type == 8) {
+    V4 l = { 0, 0, 0, 0 };
+    V2 first;
+    V2 a;
+    V2 b;
+    switch (type) {
+    case 1:
+        fn_80388504(&first, p[1], 0);
+        l.x0 = first.x; l.y0 = first.y;
+        l.x1 = first.x; l.y1 = first.y;
+        break;
+    case 4:
+    case 8:
         fn_80388504(&a, p[1], 0);
         l.x0 = a.x; l.y0 = a.y;
         fn_80388504(&b, p[7], 0);
-        a = b;
+        a.x = b.x; a.y = b.y;
         l.x1 = a.x; l.y1 = a.y;
-    } else if (type == 1) {
-        fn_80388504(&a, p[1], 0);
-        l.x0 = a.x; l.y0 = a.y;
-        l.x1 = a.x; l.y1 = a.y;
+        break;
     }
     *out = l;
 }
