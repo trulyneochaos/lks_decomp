@@ -14,7 +14,12 @@ extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *p, void *q);
 typedef struct { void *p[4]; } T4_801FB8F8;
 
-void fn_801FB8F8(char *self)
+typedef struct {
+    int type;
+    float value;
+} Arg_801FB8F8;
+
+void fn_801FB8F8(Arg_801FB8F8 *self)
 {
     char *obj;
     char *str;
@@ -22,10 +27,10 @@ void fn_801FB8F8(char *self)
     char buf[16];
     unsigned long r;
 
-    if (*(int *)self == 0) {
-        str = *(char **)(self + 4);
+    if (self->type == 0) {
+        str = *(char **)&self->value;
     } else {
-        i = *(int *)self;
+        i = self->type;
         *(T4_801FB8F8 *)buf = *(T4_801FB8F8 *)lbl_80473A48;
         sprintf(buf, lbl_8049D6D8, ((char **)buf)[i], ((char **)buf)[1]);
         if (lbl_805575D8 != 0) {
