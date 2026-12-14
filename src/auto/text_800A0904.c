@@ -35,7 +35,7 @@ typedef struct {
 void **fn_800AEE70(void);
 int fn_8009FE70(void **p);
 void *fn_8009FEA4(char *h);
-void *fn_800B4290(void *a, void *b);
+int fn_800B4290(void **a, void *b);
 int fn_80056DBC(void *a, void *b);
 int fn_80056CB4(void *a, void *b);
 int fn_800BB1AC(void *a);
