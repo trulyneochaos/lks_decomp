@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef unsigned char u8;
+typedef struct List {
+    void *mHead;           /* 0x00 */
+    void *mTail;           /* 0x04 */
+    unsigned short mCount; /* 0x08 */
+} List;
 extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 extern int fn_800A3234();
 int fn_800FCDC0(void (*fn)(int), int a, int b, u8 *entry)
