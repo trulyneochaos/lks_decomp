@@ -51,6 +51,17 @@ typedef struct
     TexCoordAry mTexCoordAry;
 } Picture;
 
+typedef struct
+{
+    u8 pad[0xd4];
+    Color mVtxColors[4];
+    TexCoordAry mTexCoordAry;
+    u8 pad2[4];
+    u8 mTexCoordNum;
+} PictureData;
+
+void DrawSelf__Q34nw4r3lyt7PictureFRCQ34nw4r3lyt8DrawInfo(PictureData *self, void *rInfo);
+
 void BindAnimation__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransformb(void *, void *, unsigned char);
 void SetupGX__Q34nw4r3lyt8MaterialFbUc(void *, unsigned char, unsigned char);
 void DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPCQ34nw4r3lyt8TexCoordPCQ34nw4r2ut5ColorUc(Vec2 *base, Size *size, unsigned char num, Vec2 (*pCoords)[4], Color *pColors,
