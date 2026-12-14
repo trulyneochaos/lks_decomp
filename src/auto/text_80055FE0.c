@@ -10,13 +10,14 @@ typedef struct ObjH80055FE0 {
     VtH80055FE0 *vt;
 } ObjH80055FE0;
 typedef struct Vt80055FE0 {
-    void (*v0)(Obj80055FE0 *);
-    void (*v3)(Obj80055FE0 *);
+    int pad0[0xbc / 4];
     char *(*vbc)(Obj80055FE0 *);
-    int pad[0x3c / 4 - 3];
+    int pad1[0x60 / 4];
     void (*v11c)(Obj80055FE0 *);
 } Vt80055FE0;
 struct Obj80055FE0 { Vt80055FE0 *vt; };
+typedef int (*FnV80055FE0)(Obj80055FE0 *);
+#define OBJ_V3(obj) ((FnV80055FE0)((void **)(obj)->vt)[3])(obj)
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -40,8 +41,10 @@ void fn_80055FE0(char *self, Obj80055FE0 *obj)
     if (p != 0 && *(int *)(p + 4) != 0)
         OSReport(lbl_8045C666 + 0x274, *(int *)*(char **)((char *)obj + 0x3bc));
 skip:
-    for (i = 3; i >= 0; i--)
-        fn_8004E04C(obj, self + 0x3c04, i);
+    fn_8004E04C(obj, self + 0x3c04, 3);
+    fn_8004E04C(obj, self + 0x3c04, 2);
+    fn_8004E04C(obj, self + 0x3c04, 1);
+    fn_8004E04C(obj, self + 0x3c04, 0);
     obj->vt->v11c(obj);
-    obj->vt->v3(obj);
+    OBJ_V3(obj);
 }
