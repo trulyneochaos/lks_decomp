@@ -19,11 +19,6 @@ typedef struct
     int flags;
 } Ent;
 
-char fn_8012E158_uc(char *p)
-{
-    return *p;
-}
-
 void fn_8012E158(char *self, char *other)
 {
     int *obj;
