@@ -249,6 +249,40 @@ void fn_8027B2C0(void *p, float x)
         value = x;
     *(float *)((char *)p + 0xa4) = value;
 }
+
+extern const double lbl_8055CEE8;
+void fn_8027B34C(char *self, float f, int v)
+{
+    float cur;
+    float speed;
+    float scale;
+    int start, end;
+    float x;
+
+    if (!(f >= lbl_8055CEE4)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x318, lbl_80479FC0 + 0x26d);
+    }
+    if (f > lbl_8055CEE0) {
+        x = lbl_8055CEE0;
+    } else if (f < lbl_8055CEE4) {
+        x = lbl_8055CEE4;
+    } else {
+        x = f;
+    }
+    start = *(int *)(self + 0x9c);
+    end = *(int *)(self + 0xa0);
+    if (end >= start) {
+    } else {
+        cur = *(float *)(self + 0x98);
+        speed = *(float *)(self + 0x94);
+        scale = cur - speed;
+        *(float *)(self + 0x94) = speed + scale * (float)(end - start) / (float)(end - start);
+    }
+    *(float *)(self + 0x98) = x;
+    *(int *)(self + 0x9c) = v;
+    *(int *)(self + 0xa0) = 0;
+}
+
 #pragma optimize_for_size reset
 #pragma pop
 
