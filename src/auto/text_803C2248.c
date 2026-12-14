@@ -2255,7 +2255,7 @@ typedef struct GXDataSUTex {
     char pad5c4[0x20];
     unsigned int tcsManEnab;
     unsigned int tevTcEnab;
-} GXDataSUTex;
+} UnkGXSUTex;
 
 void __SetSURegs(int a, int b)
 {
