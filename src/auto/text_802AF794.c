@@ -19,6 +19,11 @@ inline void* operator new(unsigned long n, void* heap) { return fn_800733DC(n, h
 inline void operator delete(void* p, void* heap) { fn_8007347C(p, heap); }
 extern char lbl_804AB5B0[];
 extern char lbl_804AB6DC[];
+struct List802AF794 {
+    char base[0x10];
+    char unk10[0x24];
+    char flag;
+};
 struct Entry802AF794 {
     char base[32];
     int one;
