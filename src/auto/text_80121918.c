@@ -4,7 +4,7 @@
 typedef struct {
     char pad[0x10];
     void* obj;
-    char pad2[0x66d];
+    char pad2[0x672];
     char flag;
     char pad3[0x2];
     unsigned short count;
