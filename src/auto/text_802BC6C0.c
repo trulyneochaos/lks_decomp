@@ -3,6 +3,7 @@
 
 extern int lbl_80557B40;
 extern void fn_8027A01C(void *, int, int);
+void fn_8027A01C(void *p, int a, int b);
 void fn_802BC6C0(char *self, int delta)
 {
     char *p;
