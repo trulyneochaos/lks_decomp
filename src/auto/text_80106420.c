@@ -29,7 +29,7 @@ typedef struct {
 } Obj;
 
 extern unsigned char lbl_80465B40[];
-extern void fn_8020A620(void);
+extern int fn_8020A620(void);
 extern int fn_8020C058(int a, short b);
 extern void fn_80106D0C(void *a, int b, int c, int d);
 extern void OSReport(char *fmt, ...);
