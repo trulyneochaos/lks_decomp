@@ -13,9 +13,6 @@ extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern void *lbl_80466690[4];
 extern float lbl_8055A558;
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void OSReport(const char *fmt, ...);
 extern int sprintf(char *str, const char *fmt, ...);
 void fn_80123604(float *out, Arg *args)
 {
