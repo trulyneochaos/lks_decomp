@@ -17,7 +17,7 @@ public:
 class Dispatch8007A1F4b {
 public:
     virtual void unk_0x08(); virtual void unk_0x0C(); virtual void unk_0x10();
-    virtual void unk_0x14(); virtual void unk_0x18(); virtual void unk_0x1C();
+    virtual void unk_0x14(void*); virtual void unk_0x18(); virtual void unk_0x1C();
     virtual void unk_0x20();
 };
 
