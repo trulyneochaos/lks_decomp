@@ -12,8 +12,8 @@ int fn_802D146C(char *self)
     unsigned int i;
 
     fn_802D0CFC(self);
-    i = 0;
     off = 0;
+    i = 0;
     *(int *)(self + 0x288) = 0;
     do {
         fn_800724AC((float *)(self + off + 0x28c));
