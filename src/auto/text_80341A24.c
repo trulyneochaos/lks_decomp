@@ -17,6 +17,8 @@ extern int fn_80164EB8(void *, int);
 extern void *fn_8004CCE0(void *, float, float, float);
 extern char lbl_8048EF34[];
 extern char lbl_80556DD0[];
+extern float lbl_8055E780;
+extern float lbl_8055E784;
 #pragma use_lmw_stmw on
 
 void fn_80341A24(Obj80341A24 *self)
