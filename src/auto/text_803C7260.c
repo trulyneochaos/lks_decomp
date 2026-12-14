@@ -22,6 +22,13 @@ typedef struct Rec {
     char *p24;
 } Rec;
 
+static inline unsigned char GetAction(char *action)
+{
+    if (!action)
+        return 0;
+    return *action & 0x7f;
+}
+
 void fn_803C6180(void *a, void *b);
 void fn_803C5020(void);
 int fn_803C6A58(void *a, void *b, void *c);
@@ -52,14 +59,15 @@ void fn_803C7260(char *self)
         r.p20 = *(char **)(self + 0x27c);
         op = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
         for (;;) {
-            switch (op) {
-            case 0: case 2: case 3: case 4: case 5: case 6: case 7:
-            case 8: case 9: case 10: case 11: case 12: case 15: case 16:
-                op = (unsigned char)fn_803C6330(&r);
-                continue;
-            case 13: break;
+            switch ((unsigned char)op) {
             default:
                 fn_803C5020();
+                break;
+            case 0: case 2: case 3: case 4: case 5: case 6: case 7:
+            case 8: case 9: case 10: case 11: case 12: case 15: case 16:
+                op = fn_803C6330(&r);
+                continue;
+            case 13: break;
             }
             break;
         }
@@ -77,25 +85,28 @@ void fn_803C7260(char *self)
     r.p20 = *(char **)(self + 0x27c);
     op = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
     for (;;) {
-        switch (op) {
+        switch ((unsigned char)op) {
         case 15:
-            if ((signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
-                goto found;
-            break;
+            if (!(signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+                goto next;
+            goto found;
         case 16:
-            if ((signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
-                goto found;
-            break;
+            if (!(signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+                goto next;
+            goto found;
         case 14: {
             int i;
             char *list = (char *)r.f8;
             char *type = *(char **)(self + 0x294);
-            int matched = 0;
-            for (i = 0; i < *(unsigned short *)(list + 2); i++)
-                if ((signed char)fn_803C5038(type, ((void **)(list + 12))[i], &tmp)) {
+            char *entry = list;
+            int matched;
+            for (i = 0; i < *(unsigned short *)(list + 2); i++, entry += 4)
+                if ((signed char)fn_803C5038(type, *(void **)(entry + 12), &tmp)) {
                     matched = 1;
-                    break;
+                    goto checked;
                 }
+            matched = 0;
+checked:
             if (!matched) {
                 p = (char *)r.f8;
                 fn_803C6A58(self, &loc, p);
@@ -109,16 +120,17 @@ void fn_803C7260(char *self)
             break;
         }
         case 0: case 2: case 3: case 4: case 5: case 6: case 7:
-        case 8: case 9: case 10: case 11: case 12: case 13:
+        case 8: case 9: case 10: case 11: case 12:
             break;
         default:
             fn_803C5020();
             goto found;
         }
-        op = (unsigned char)fn_803C6330(&r);
+next:
+        op = fn_803C6330(&r);
     }
 found:
-    if (op == 16) {
+    if ((unsigned char)op == 16) {
         p = (char *)r.f8;
         fn_803C6A58(self, &loc, p);
         out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
