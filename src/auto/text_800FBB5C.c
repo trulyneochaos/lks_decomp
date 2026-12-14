@@ -17,7 +17,7 @@ struct VHolder {
 #pragma cplusplus reset
 void *fn_8007C188(void *);
 #pragma cplusplus on
-extern "C" void fn_800FBB5C(VHolder *p)
+extern "C" int fn_800FBB5C(VHolder *p)
 {
     p->sub.v5();
 }
