@@ -3747,17 +3747,14 @@ void fn_80433724(unsigned char *p, int arg)
     int i;
     if (p[0x1ec] != 0) {
         OSCreateAlarm(p + 0x1a0);
-        OSSetPeriodicAlarm(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000, fn_80433330);
-        i = 0;
-        do {
+        OSSetPeriodicAlarm(p + 0x1a0, OSGetTime(), 6666667U * ((*(volatile unsigned int *)0x800000F8 / 4) / 125000) / 8000, fn_80433330);
+        for (i = 0; i < 4; i++, p += 0x68) {
             OSCreateAlarm(p);
             *(int *)(p + 0x50) = 0;
-            i++;
             *(int *)(p + 0x58) = -1;
             p[0x5c] = 1;
             p[0x62] = 1;
-            p += 0x68;
-        } while (i < 4);
+        }
     }
 }
 
