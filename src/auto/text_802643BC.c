@@ -7,7 +7,7 @@
 #define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
 #define V64(n) V8(n##a) V8(n##b) V8(n##c) V8(n##d) V8(n##e) V8(n##f) V8(n##g) V8(n##h)
 #define V4(n) V8(n##a) V8(n##b) V8(n##c) V8(n##d)
-struct FDObj { V64(p) V64(q) V4(c) virtual void getId(); };
+struct FDObj { V64(p) V64(q) V4(c) virtual unsigned int getId(); };
 struct Tag { unsigned short id; unsigned short pad; int val; };
 extern "C" void* fn_800AEE70(void);
 extern "C" FDObj* fn_800B3E78(void*, int);
