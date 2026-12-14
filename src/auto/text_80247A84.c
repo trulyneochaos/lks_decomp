@@ -258,15 +258,18 @@ void fn_80247EA4(unsigned *p, char v)
 void *fn_802467D0(void *);
 void *fn_80247EF8(unsigned int *p)
 {
-    int a, b;
-    a = 0;
-    b = 0;
-    if (p[2] != 0 && p[3] != 0)
-        b = 1;
-    if (b && *(unsigned int *)p[3] == p[1])
-        a = 1;
-    if (a == 0)
+    int r = 0;
+    int ok = 0;
+    char *o = (char *)p[2];
+    if (o != 0 && p[3] != 0) {
+        ok = 1;
+    }
+    if (ok && *(unsigned int *)p[3] == p[1]) {
+        r = 1;
+    }
+    if (r == 0) {
         return 0;
-    return fn_802467D0((char *)p[2] + 8);
+    }
+    return fn_802467D0(o + 8);
 }
 
