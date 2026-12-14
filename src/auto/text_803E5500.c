@@ -1382,20 +1382,22 @@ int NANDSecretGetUsage(const char* path, void* a, void* b);
 int nandCalcUsage(int* a, int* b, int* list)
 {
     int r = -0x75;
-    int x, y;
+    int x;
+    int y;
     *a = 0;
     *b = 0;
-    for (; *list != 0; list++) {
+    while (*list != 0) {
         x = 0;
         y = 0;
         r = ISFS_GetUsage((char*)*list, &x, &y);
         if (r == 0) {
-            *a += x;
-            *b += y;
+            *a = *a + x;
+            *b = *b + y;
         } else if (r != -0x6a) {
-            return r;
+            break;
         }
         r = 0;
+        list++;
     }
     return r;
 }
@@ -1457,18 +1459,19 @@ void SCInit(void)
         BgJobStatus_80558348 = 2;
 }
 
-extern void ReadCallbackFromReload(void);
+extern void ReadCallbackFromReload(int);
 #pragma push
 int NANDReadAsync(int *, void *, void *, int, int *);
+#pragma push
 void OpenCallbackFromReload(int result, void *block)
 {
+    unsigned char *ctrl = (unsigned char *)Control_80510200;
     if (result == 0) {
-        unsigned int index = ((unsigned char *)Control_80510200)[0x15a];
-        char *entry = Control_80510200 + index * 4;
-        ((unsigned char *)Control_80510200)[0x159] = 1;
-        if (NANDReadAsync((int *)(Control_80510200 + 8), *(void **)(entry + 0x16c),
-                        *(void **)(entry + 0x174), (int)ReadCallbackFromReload,
-                        (int *)(Control_80510200 + 0x94)) == 0)
+        ctrl[0x159] = 1;
+        if (NANDReadAsync((int *)(ctrl + 8),
+                        *(void **)(ctrl + ctrl[0x15a] * 4 + 0x16c),
+                        *(void **)(ctrl + ctrl[0x15a] * 4 + 0x174),
+                        (int)ReadCallbackFromReload, (int *)(ctrl + 0x94)) == 0)
             return;
     }
     if (((unsigned char *)Control_80510200)[0x15a] == 0)
