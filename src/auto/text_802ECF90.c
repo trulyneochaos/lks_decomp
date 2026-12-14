@@ -10,5 +10,19 @@ int fn_802ECF90(void *self, char *s)
     return n;
 }
 
+char *fn_802ECFBC(void *self, char *src, unsigned int n)
+{
+    unsigned int i;
+    for (i = 0; i < n; i++) {
+        if (!*src) break;
+        while (*src != '\n') {
+            if (!*src) break;
+            src++;
+        }
+        src++;
+    }
+    return src;
+}
+
 void fn_802ED04C(void) {
 }
