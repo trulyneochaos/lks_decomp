@@ -11,7 +11,7 @@ struct Unk80198BBC {
 
 extern char lbl_804D8578[];
 extern int fn_80079CF8(void *, int, int);
-extern float fn_8019DF38(void);
+extern void fn_8019DF38(void);
 extern void fn_80198F80(int, char *);
 extern void fn_80199014(int);
 extern unsigned int lbl_8055B488;
