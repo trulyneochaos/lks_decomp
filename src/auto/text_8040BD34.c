@@ -82,6 +82,8 @@ extern const char lbl_804CD48C[];
 extern void port_rfc_closed(void *, int);
 extern const char lbl_804CD4A0[];
 extern void rfc_release_multiplexer_channel(void *);
+extern void PORT_StartCnf(void *, unsigned short);
+extern void rfc_send_sabme(unsigned char *, unsigned char);
 extern void RFCOMM_StartRsp(void *, unsigned short);
 extern const float lbl_804959D4[];
 extern unsigned char lbl_804CA4BC[];
