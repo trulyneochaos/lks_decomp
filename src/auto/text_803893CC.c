@@ -66,3 +66,13 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern char lbl_804B16D0[], lbl_804B16F4[];
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803893CC(Group *self, const void *key, int a, int recurse)
+{
+    (void)self;
+    (void)key;
+    (void)a;
+    (void)recurse;
+}
+#pragma cplusplus reset
