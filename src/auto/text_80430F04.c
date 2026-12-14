@@ -3580,7 +3580,7 @@ void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p)
 
 void fn_80432E3C(void *self)
 {
-    fn_80433A70(*(void **)((char *)self + 0x20), *(int *)self);
+    fn_80433A70(*(unsigned char **)((char *)self + 0x20), *(int *)self);
 }
 
 
