@@ -142,9 +142,9 @@ int *fn_8031B43C(int *self)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048BF6C, 0x680, lbl_8048BF6C + 0x232);
         }
         o = (int *)self[0x4f];
-        if (o != 0) {
-            o = *(int **)(*self + 0x38);
-            ((void (*)(int *))o)(self);
+        if (self[0x4f] != 0) {
+            o = (int *)*self;
+            ((void (*)(int *))o[0xe])(self);
         }
         fn_8031EB14(self, 0);
     }
