@@ -3,6 +3,7 @@
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 class Obj801759F0 {
 public:
@@ -29,14 +30,17 @@ extern "C" void *fn_80186BE4(void);
 extern "C" Obj801759F0 *fn_801870AC(void *, int);
 extern "C" void fn_801813B0(void *, void *);
 
-extern "C" int fn_801759F0(char *self, int msg) {
-    char buf[16];
-    if (msg != 4) return 0;
+extern "C" int fn_801759F0(char *self, int kind)
+{
+    unsigned int data[4];
+    if (kind != 4)
+        return 0;
     short id = fn_8016FEB0();
-    Obj801759F0 *p = fn_801870AC(fn_80186BE4(), id);
-    if (p == 0) return 0;
-    fn_801813B0(self + 8, buf);
-    p->v44(buf);
+    Obj801759F0 *obj = fn_801870AC(fn_80186BE4(), id);
+    if (!obj)
+        return 0;
+    fn_801813B0(self + 8, data);
+    obj->v44(data);
     return 1;
 }
 #pragma use_lmw_stmw on
