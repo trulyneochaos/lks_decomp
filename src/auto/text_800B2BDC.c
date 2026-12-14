@@ -21,21 +21,20 @@ public:
 extern "C" signed char fn_8011360C(void *);
 #pragma optimize_for_size on
 #pragma opt_dead_code off
-void fn_800B2BDC(char *self, int mode, unsigned int mask, int flag)
+extern "C" void fn_800B2BDC(char *self, int mode, unsigned int mask, int flag)
 {
-    void **entry = (void **)(self + 0x76e4);
+    Object800B2BDC **entry = (Object800B2BDC **)(self + 0x76e4);
     unsigned int i = 0;
-    unsigned int bit = 1;
+
     if (mode != 0)
-        goto scan;
-scan:
-    do {
-        if (*entry && (mask & (bit << fn_8011360C(*entry))) && flag >= 0) {
-            void *object = *entry;
-            (*(unsigned int (**)(void *))(*(char **)object + 0x23c))(object);
+        return;
+    for (; i < 0x40; i++) {
+        Object800B2BDC *object = *entry;
+        if (object != 0) {
+            if ((mask & (1 << fn_8011360C(object))) && flag >= 0)
+                object->v23c();
         }
         entry++;
-        i++;
-    } while (i < 0x40);
+    }
 }
 #pragma optimize_for_size reset
