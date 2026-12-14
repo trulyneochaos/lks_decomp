@@ -52,9 +52,7 @@ typedef struct ExternalSoundPlayer {
 
 static inline BasicSound *GetLowestPrioritySound(ExternalSoundPlayer *player,
                                                  unsigned long size) {
-    (void)player;
-    *(int *)&lbl_8047AC88[0x40] = (int)size;
-    return (BasicSound *)0x180;
+    return player->mSoundList.node.next == 0 ? 0 : (BasicSound *)0x180;
 }
 
 static inline int CalcCurrentPlayerPriority(BasicSound *sound) {
