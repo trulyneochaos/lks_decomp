@@ -20,33 +20,34 @@ typedef struct {
 
 
 #pragma use_lmw_stmw on
-void fn_8023CC60(Obj *src, Obj *dst, int a, int mode)
+#pragma optimize_for_size on
+void fn_8023CC60(void *a, void *b, int c, unsigned long d)
 {
-    if (mode == 1) {
-        dst->unk_0c = src->unk_0c;
-        dst->unk_18 = src->unk_18;
-        dst->unk_1c = src->unk_1c;
-        dst->unk_20 = src->unk_20;
-        dst->unk_24 = src->unk_24;
+    if (d == 1) {
+        *(int *)((char *)b + 0xc) = *(int *)((char *)a + 0xc);
+        *(int *)((char *)b + 0x18) = *(int *)((char *)a + 0x18);
+        *(int *)((char *)b + 0x1c) = *(int *)((char *)a + 0x1c);
+        *(int *)((char *)b + 0x20) = *(int *)((char *)a + 0x20);
+        *(int *)((char *)b + 0x24) = *(int *)((char *)a + 0x24);
     } else {
-        dst->unk_0c = (void *)fn_80073314((int)src->unk_0c, a);
-        dst->unk_18 = (void *)fn_80073314((int)src->unk_18, a);
-        if (src->unk_1c != 0) {
-            dst->unk_1c = (void *)fn_80073314((int)src->unk_1c, a);
+        *(int *)((char *)b + 0xc) = fn_80073314(*(int *)((char *)a + 0xc), c);
+        *(int *)((char *)b + 0x18) = fn_80073314(*(int *)((char *)a + 0x18), c);
+        if (*(int *)((char *)a + 0x1c) != 0) {
+            *(int *)((char *)b + 0x1c) = fn_80073314(*(int *)((char *)a + 0x1c), c);
         }
-        if (src->unk_20 != 0) {
-            dst->unk_20 = (void *)fn_80073314((int)src->unk_20, a);
+        if (*(int *)((char *)a + 0x20) != 0) {
+            *(int *)((char *)b + 0x20) = fn_80073314(*(int *)((char *)a + 0x20), c);
         }
-        if (src->unk_24 != 0) {
-            dst->unk_24 = (void *)fn_80073314((int)src->unk_24, a);
+        if (*(int *)((char *)a + 0x24) != 0) {
+            *(int *)((char *)b + 0x24) = fn_80073314(*(int *)((char *)a + 0x24), c);
         }
-        if (dst->unk_0c == 0) {
+        if (*(int *)((char *)b + 0xc) == 0) {
             OSReport(lbl_804775C0 + 0x22);
-            OSReport(lbl_804775C0 + 0x43, src->unk_0c);
+            OSReport(lbl_804775C0 + 0x43, *(int *)((char *)a + 0xc));
         }
     }
-    dst->unk_14 = src->unk_14;
-    dst->unk_10 = src->unk_10;
-    dst->unk_28 = src->unk_28;
-    dst->unk_2c = src->unk_2c;
+    *(char *)((char *)b + 0x14) = *(char *)((char *)a + 0x14);
+    *(float *)((char *)b + 0x10) = *(float *)((char *)a + 0x10);
+    *(float *)((char *)b + 0x28) = *(float *)((char *)a + 0x28);
+    *(float *)((char *)b + 0x2c) = *(float *)((char *)a + 0x2c);
 }
