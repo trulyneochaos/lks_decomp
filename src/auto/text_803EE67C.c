@@ -1831,9 +1831,63 @@ void bta_dm_pm_btm_cback(unsigned char* a, unsigned char b, unsigned short c, un
     }
 }
 
+#pragma global_optimizer off
+void bta_dm_pm_timer_cback(unsigned char* p)
+{
+    unsigned char idx;
+    unsigned short* q;
+
+    if (bta_dm_cb[0xb6] != 0 && bta_dm_cb + 0x98 == p) {
+        idx = 0;
+        bta_dm_cb[0xb6] = 0;
+    } else if (bta_dm_cb[0xd6] != 0 && bta_dm_cb + 0xb8 == p) {
+        idx = 1;
+        bta_dm_cb[0xd6] = 0;
+    } else if (bta_dm_cb[0xf6] != 0 && bta_dm_cb + 0xd8 == p) {
+        idx = 2;
+        bta_dm_cb[0xf6] = 0;
+    } else {
+        idx = 3;
+    }
+
+    if (idx != 3) {
+        q = (unsigned short*)GKI_getbuf(0xe);
+        if (q != 0) {
+            *q = 0x10a;
+            bdcpy((unsigned char*)q + 8, bta_dm_cb + 0xb0 + idx * 0x20);
+            bta_sys_sendmsg(q);
+        }
+    }
+}
+#pragma global_optimizer reset
 void bta_dm_pm_timer(unsigned char* p)
 {
     bta_dm_pm_set_mode(p + 8, 1);
+}
+
+void bta_hh_api_disable(void) {
+    unsigned char j;
+    if (!*(void**)(bta_hh_cb + 0x224)) return;
+    if (!bta_hh_cb[0x22d]) {
+        unsigned char buf[8];
+        unsigned char i;
+        buf[0] = 0;
+        if (HID_HostDeregister() != 0) {
+            buf[0] = 6;
+        }
+        for (i = 0; i < 0x10; i++) {
+            fn_803EBD30((void**)(bta_hh_cb + i * 0x20 + 0x14));
+        }
+        fn_803EBD30((void**)(bta_hh_cb + 0x228));
+        (*(void (**)(int, void*))(bta_hh_cb + 0x224))(1, buf);
+        memset(bta_hh_cb, 0, 0x230);
+    } else {
+        bta_hh_cb[0x22e] = 1;
+        for (j = 0; j < 16; j++) {
+            if (bta_hh_cb[j * 32 + 0x2c] == 3)
+                bta_hh_sm_execute(bta_hh_cb + j * 32 + 0x10, 0x1701, 0);
+        }
+    }
 }
 
 void bta_hh_disc_cmpl(void) {
@@ -2010,6 +2064,31 @@ void BTA_HhGetAclQueueInfo(void)
     }
 }
 
+unsigned char* bta_hh_evt_code_803F1050(int evt)
+{
+    unsigned char* s;
+    switch (evt) {
+    case 0x1701: s = lbl_804C9738 + 0x108; break;
+    case 0x1702: s = lbl_804C9738 + 0x120; break;
+    case 0x1703: s = lbl_804C9738 + 0x138; break;
+    case 0x1704: s = lbl_804C9738 + 0x14c; break;
+    case 0x1705: s = lbl_804C9738 + 0x164; break;
+    case 0x1706: s = lbl_804C9738 + 0x178; break;
+    case 0x1707: s = lbl_804C9738 + 0x190; break;
+    case 0x1708: s = lbl_804C9738 + 0x1a8; break;
+    case 0x1709: s = lbl_804C9738 + 0x1bc; break;
+    case 0x170a: s = lbl_804C9738 + 0x1d4; break;
+    case 0x170b: s = lbl_804C9738 + 0x1f0; break;
+    case 0x170c: s = lbl_804C9738 + 0x204; break;
+    case 0x170d: s = lbl_804C9738 + 0x21c; break;
+    case 0x170e: s = lbl_804C9738 + 0x238; break;
+    case 0x170f: s = lbl_804C9738 + 0x250; break;
+    default:     s = lbl_804C9738 + 0x268; break;
+    case 0x1711: s = lbl_804C9738 + 0x284; break;
+    }
+    return s;
+}
+
 extern void* GKI_getbuf(int);
 extern void* bta_sys_sendmsg(void*);
 extern unsigned char lbl_804C9738[];
@@ -2072,15 +2151,15 @@ int bta_hh_tod_spt(unsigned char* obj, unsigned int id)
 extern char lbl_804C9A18[];
 void bta_hh_trace_dev_db(void)
 {
-    unsigned int i;
+    unsigned char i;
     char *s = lbl_804C9A18;
     if (appl_trace_level >= 5)
         ((void (*)(int, const char *))LogMsg_0)(0x504, s + 0x1e4);
     for (i = 0; i < 0x10; i++) {
         if (appl_trace_level >= 5)
-            ((void (*)(int, const char *, unsigned int, unsigned int, unsigned int))LogMsg_3)(0x504, s + 0x220, i, bta_hh_cb[i * 0x20 + 0x28], bta_hh_cb[i * 0x20 + 0x26]);
+            ((void (*)(int, const char *, unsigned int, unsigned char, unsigned char))LogMsg_3)(0x504, s + 0x220, i, bta_hh_cb[i * 0x20 + 0x28], bta_hh_cb[i * 0x20 + 0x26]);
         if (appl_trace_level >= 5)
-            ((void (*)(int, const char *, unsigned int, unsigned int, unsigned int, unsigned int))LogMsg_4)(0x504, s + 0x244, *(unsigned short *)(bta_hh_cb + i * 0x20 + 0x1e), bta_hh_cb[i * 0x20 + 0x2c], bta_hh_cb[i * 0x20 + 0x23], bta_hh_cb[i * 0x20 + 0x22]);
+            ((void (*)(int, const char *, unsigned int, unsigned char, unsigned char, unsigned char))LogMsg_4)(0x504, s + 0x244, *(unsigned short *)(bta_hh_cb + i * 0x20 + 0x1e), bta_hh_cb[i * 0x20 + 0x2c], bta_hh_cb[i * 0x20 + 0x23], bta_hh_cb[i * 0x20 + 0x22]);
     }
     if (appl_trace_level >= 5)
         ((void (*)(int, const char *))LogMsg_0)(0x504, s + 0x280);
@@ -2196,14 +2275,16 @@ int BTM_IsAclConnectionUp(unsigned char* p)
         ((void (*)(int, void*, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804C9EB8,
             p[0], p[1], p[2], p[3], p[4], p[5]);
     }
+    i = 0;
     e = btm_cb + 0x34;
-    for (i = 0; i < 4; i++) {
+    do {
         if (e[0x119] != 0 && memcmp(e + 8, p, 6) == 0) {
             f = e;
             break;
         }
+        i++;
         e += 0x11c;
-    }
+    } while (i < 4);
     if (f != 0) {
         return 1;
     }
