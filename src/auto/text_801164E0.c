@@ -4,7 +4,7 @@ typedef struct { void** vtbl; char pad[0x53c]; void* unk; } VObj_801164E0;
 typedef struct { char pad[0xc]; void* pmf; } Buf_801164E0;
 typedef struct { unsigned char r, g, b, a; } Col_801164E0;
 
-extern void* fn_8007E62C(void*);
+extern void* fn_8007E62C(int);
 extern unsigned int fn_80337CD8(void*);
 extern char* fn_80337C4C(void*, unsigned int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
