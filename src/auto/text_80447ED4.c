@@ -769,17 +769,18 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         f = args[2];
         fn_8044979C(b, f, fn_804497E0(b) + fn_8044B170(b));
         out[0] = fn_804497D8(a);
-        out[1] = fn_804497E0(a) + fn_80449588(b);
+        out[1] = fn_804497E0(a) + fn_80449588(a);
         {
+            float f0 = out[1];
             float f6 = out[1];
             float f7 = out[0];
             float f5 = out[2];
-            float t0 = f6 - f6;
+            float t0 = f0 - f6;
             float t1 = f5 - f7;
-            out[1] = __fsel(t0, f6, f6);
+            out[1] = __fsel(t0, f6, f0);
             out[0] = __fsel(t1, f7, f5);
             out[2] = __fsel(t1, f5, f7);
-            out[3] = __fsel(t0, f6, f6);
+            out[3] = __fsel(t0, f0, f6);
         }
         return 3;
     }
