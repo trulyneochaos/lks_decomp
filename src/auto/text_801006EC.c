@@ -71,9 +71,9 @@ public:
     virtual void unk_100(int);
 };
 #pragma cplusplus reset
-void fn_80106368(void*);
-void fn_8010D140(void*);
 #pragma cplusplus on
+extern "C" void fn_80106368(void*);
+extern "C" void fn_8010D140(void*);
 extern "C" void fn_801006EC(unsigned char* self)
 {
     unsigned int i;
