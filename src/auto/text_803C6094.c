@@ -24,13 +24,18 @@ typedef struct ProcessInfo2 {
 } ProcessInfo2;
 
 static ProcessInfo fragmentinfo[1];
+static ProcessInfo2 fragmentinfo2[1];
 
 int __register_fragment(void *exception, char *TOC) {
     ProcessInfo *f = fragmentinfo;
+
     if (f->active == 0) {
+        int active;
+
         f->exception = exception;
+        active = 1;
         f->TOC = TOC;
-        f->active = 1;
+        f->active = active;
         return 0;
     }
     return -1;
