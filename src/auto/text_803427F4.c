@@ -32,6 +32,7 @@ typedef struct {
     int unk_88;
 } Obj_803427F4;
 void *memset(void *, int, unsigned int);
+typedef struct { char pad[0xC4]; void **vt; } Q_803427F4;
 
 extern void *fn_800651A8(void);
 extern void fn_80342980(void *, void *);
@@ -42,44 +43,43 @@ extern float lbl_8055E7B0;
 extern float lbl_8055E7B4;
 extern float lbl_8055E7B8;
 extern int lbl_804B0060;
-void fn_803427F4(int self_no, int arg, char *self) {
+void fn_803427F4(Obj_803427F4 *self, int arg) {
     char *q;
     char *entry;
     unsigned int i;
-    unsigned int n;
 
-    *(int *)(self + 8) = arg;
+    self->unk_08 = arg;
     q = fn_800651A8();
-    (*(void (**)(void *, int))(q + 0xC4))(q + 0xA4, *(int *)(self + 8) * 0x50);
-    n = *(int *)(self + 8);
-    *(char **)(self + 4) = 0;
-    memset(0, 0, n * 0x50);
-    entry = *(char **)(self + 4);
+    (*(void (**)(void *, int))(q + 0xC4))(q + 0xA4, self->unk_08 * 0x50);
+    *(void **)&self->unk_04 = 0;
+    *(void **)&self->unk_04 = (void *)(*(unsigned int *)&self->unk_04 | 0);
+    memset(0, 0, self->unk_08 * 0x50);
+    entry = self->unk_04;
     i = 0;
-    while (i < *(unsigned int *)(self + 8)) {
+    while (i < (unsigned int)self->unk_08) {
         fn_80342980(self, entry);
         i++;
         entry += 0x50;
     }
-    *(float *)(self + 0x18) = lbl_8055E7AC;
-    *(float *)(self + 0x1C) = lbl_8055E7AC;
-    *(float *)(self + 0x20) = lbl_8055E7AC;
-    fn_8004BFD8((float *)(self + 0xC), (float *)(self + 0x18), lbl_8055E7AC);
-    *(float *)(self + 0x24) = lbl_8055E7AC;
-    *(float *)(self + 0x28) = lbl_8055E7B0;
-    *(float *)(self + 0x2C) = lbl_8055E7B0;
-    *(float *)(self + 0x30) = lbl_8055E7B0;
-    *(float *)(self + 0x34) = lbl_8055E7AC;
-    *(float *)(self + 0x38) = lbl_8055E7AC;
-    *(float *)(self + 0x3C) = lbl_8055E7AC;
-    *(int *)(self + 0x40) = 0x40;
-    GXInitTexObj(self + 0x48, &lbl_804B0060, 4, 4, 4, 0, 0, 0);
-    *(float *)(self + 0x68) = lbl_8055E7B4;
-    *(float *)(self + 0x70) = lbl_8055E7B8;
-    *(float *)(self + 0x74) = lbl_8055E7B8;
-    *(float *)(self + 0x78) = lbl_8055E7B8;
-    *(unsigned char *)(self + 0x7C) = 0xFF;
-    *(unsigned char *)(self + 0x7D) = 0xFF;
-    *(unsigned char *)(self + 0x7E) = 0xFF;
-    *(int *)(self + 0x88) = 0;
+    self->unk_18 = lbl_8055E7AC;
+    self->unk_1C = lbl_8055E7AC;
+    self->unk_20 = lbl_8055E7AC;
+    fn_8004BFD8(&self->unk_0C, &self->unk_18, lbl_8055E7AC);
+    self->unk_24 = lbl_8055E7AC;
+    self->unk_28 = lbl_8055E7B0;
+    self->unk_2C = lbl_8055E7B0;
+    self->unk_30 = lbl_8055E7B0;
+    self->unk_34 = lbl_8055E7AC;
+    self->unk_38 = lbl_8055E7AC;
+    self->unk_3C = lbl_8055E7AC;
+    self->unk_40 = 0x40;
+    GXInitTexObj(self->unk_48, &lbl_804B0060, 4, 4, 4, 0, 0, 0);
+    self->unk_68 = lbl_8055E7B4;
+    self->unk_70 = lbl_8055E7B8;
+    self->unk_74 = lbl_8055E7B8;
+    self->unk_78 = lbl_8055E7B8;
+    self->unk_7C = 0xFF;
+    self->unk_7D = 0xFF;
+    self->unk_7E = 0xFF;
+    self->unk_88 = 0;
 }
