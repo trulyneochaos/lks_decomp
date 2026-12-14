@@ -2476,15 +2476,19 @@ unsigned long AXGetMaxVoices(void)
 
 E38 *__AXGetCurrentProfile(void)
 {
-    unsigned int cur;
-    unsigned int next;
-    if (__AXProfileInitialized != 0) {
-        cur = __AXCurrentProfile;
-        next = cur + 1;
-        __AXCurrentProfile = next % __AXMaxProfiles;
-        return __AXProfile + cur;
-    }
-    return 0;
+  E38 *new_var;
+  unsigned int cur;
+  unsigned int next;
+  if (__AXProfileInitialized != 0)
+  {
+    cur = __AXCurrentProfile;
+    new_var = __AXProfile;
+    new_var = new_var + cur;
+    next = cur + 1;
+    __AXCurrentProfile = next % __AXMaxProfiles;
+    return new_var;
+  }
+  return 0;
 }
 
 void AXFXReverbHiInit(char *s);
