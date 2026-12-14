@@ -1563,7 +1563,6 @@ int DVDReadAbsAsyncPrio(int self, int addr, int len, int a4, void* cb, int cmd)
     extern volatile int PauseFlag;
     void stateReady(void);
     void DCInvalidateRange(void*, unsigned int);
-    int __DVDPushWaitingQueue(int, void*);
     int enabled;
     int result;
     unsigned int type;
@@ -2116,6 +2115,14 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void)
     }
     OSRestoreInterrupts(enabled);
     return 0;
+}
+
+void cbForNandClose(void)
+{
+    if (Callback != 0) {
+        Callback(2, 0);
+    }
+    Callback(0, 0);
 }
 
 void cbForNandWrite(void)
