@@ -11,21 +11,20 @@ static inline int findEntry80119AE8(Table80119AE8 *t, int key)
     int off = 0;
     unsigned i;
     for (i = 0; i < t->count; i++) {
-        if (key == *(int *)((char *)t->entries + off + 4)) return off + 1;
+        if (key == *(int *)((char *)t->entries + off + 4)) return i;
         off += 0x2c;
     }
-    return 0;
+    return -1;
 }
 
 int fn_80119AE8(char *self)
 {
     Owner80119AE8 *o = (Owner80119AE8 *) self;
     Table80119AE8 *t = fn_8020A620();
-    int offset;
+    int idx = findEntry80119AE8(t, o->inner->key);
+    Entry80119AE8 *e;
 
-    offset = findEntry80119AE8(t, o->inner->key);
-    if (offset != 0) {
-        return *(short *)((char *)t->entries + offset + 0x21);
-    }
-    return 0;
+    if (idx < 0) return 0;
+    e = &t->entries[idx];
+    return e->val;
 }
