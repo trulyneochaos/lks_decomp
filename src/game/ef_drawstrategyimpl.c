@@ -60,9 +60,12 @@ void fn_8035F194(void);
 void fn_8035F2CC(void);
 typedef void (*strategy_fn)(void);
 strategy_fn fn_8035F14C(int a, int b) {
-    if (b == 0)
+    switch (b) {
+    case 0:
+        return fn_8035F2CC;
+    default:
         return fn_8035F194;
-    return fn_8035F2CC;
+    }
 }
 
 void fn_8035F564(void);
