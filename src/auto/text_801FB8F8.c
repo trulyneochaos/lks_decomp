@@ -22,10 +22,10 @@ void fn_801FB8F8(char *self)
     char buf[16];
     unsigned long r;
 
-    if (self[0] == 0) {
+    if (*(int *)self == 0) {
         str = *(char **)(self + 4);
     } else {
-        i = self[0];
+        i = *(int *)self;
         *(T4_801FB8F8 *)buf = *(T4_801FB8F8 *)lbl_80473A48;
         sprintf(buf, lbl_8049D6D8, ((char **)buf)[i], ((char **)buf)[1]);
         if (lbl_805575D8 != 0) {
