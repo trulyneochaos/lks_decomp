@@ -12,8 +12,7 @@ int fn_80052740(u8 *self) {
         id = fn_8014D0B8(*(void **)(self + 0x10));
         if (id < 0x17) return 1;
         if (id == 0x74) return 1;
-        fn_800AEE70();
-        if (fn_800B4290(self, *(void **)*(void **)(self + 0x3bc)) != 0) return 1;
+        if (fn_800B4290(fn_800AEE70(), *(void **)*(void **)(self + 0x3bc)) != 0) return 1;
         if (fn_800BD888(*(void **)*(void **)(self + 0x3bc)) != 0) return 1;
     }
     return 0;
