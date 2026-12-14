@@ -176,6 +176,8 @@ extern void fn_8044F88C(char *);
 #pragma global_optimizer off
 extern const float lbl_8055F86C;
 extern const float lbl_8055F870;
+extern const float lbl_8055F878;
+extern const float lbl_8055F87C;
 typedef struct SinCosEntry { float sin; float cos; } SinCosEntry;
 extern SinCosEntry sSinCosTbl__Q24nw4r4math[];
 float FrSqrt__Q24nw4r4mathFf(float x)
@@ -192,10 +194,25 @@ float FrSqrt__Q24nw4r4mathFf(float x)
 
 void fn_804516E4(float *dst, float *a, float *b, float t)
 {
-    dst[0] = a[0] + t * (b[0] - a[0]);
-    dst[1] = a[1] + t * (b[1] - a[1]);
-    dst[2] = a[2] + t * (b[2] - a[2]);
-    dst[3] = a[3] + t * (b[3] - a[3]);
+    float x0, x1, x2, x3;
+    float d0, d1, d2, d3;
+
+    d0 = b[0] - a[0];
+    d1 = b[1] - a[1];
+    x0 = t * d0;
+    d2 = b[2] - a[2];
+    x1 = t * d1;
+    d3 = b[3] - a[3];
+    x2 = t * d2;
+    x3 = t * d3;
+    x0 = a[0] + x0;
+    x1 = a[1] + x1;
+    x2 = a[2] + x2;
+    x3 = a[3] + x3;
+    dst[0] = x0;
+    dst[1] = x1;
+    dst[2] = x2;
+    dst[3] = x3;
 }
 
 #pragma global_optimizer reset
