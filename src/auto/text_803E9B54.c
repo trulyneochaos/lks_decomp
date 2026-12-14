@@ -279,6 +279,8 @@ typedef struct S80540EC0 {
     unsigned short w3a;
     int pad7;
     unsigned short w44;
+    unsigned char pad8[2];
+    unsigned char b48;
 } S80540EC0;
 extern S80540EC0 usb;
 extern unsigned char uusb_g_usb_devid_found;
@@ -1614,7 +1616,8 @@ int hcisu_h2_handle_event(int a) {
 
 int __ntd_get_allocated_mem_size(void) { return 0x14a78; }
 
-void uusb_CloseDeviceCB(char a) {
+void uusb_CloseDeviceCB(char a)
+{
     usb.w0 = 0;
     usb.b10 = 0;
     usb.b11 = 0;
@@ -1627,8 +1630,10 @@ void uusb_CloseDeviceCB(char a) {
     usb.b29 = 5;
     uusb_g_trace_state_initialized = 0;
     GKI_enable();
-    if (usb.cb != 0)
-        usb.cb(4, a);
+    if (usb.cb != 0) {
+        int v = a;
+        usb.cb(4, v);
+    }
 }
 
 int UUSB_WriteBuf(void)
@@ -1641,11 +1646,15 @@ void UUSB_Close(void)
     GKI_disable();
     usb.b29 = 0;
     GKI_enable();
-    while (usb.w34 != 0) {
-        GKI_freebuf(GKI_dequeue((int *)((char *)&usb + 0x2c)));
+    if (usb.w34 != 0) {
+        do {
+            GKI_freebuf(GKI_dequeue((int *)((char *)&usb + 0x2c)));
+        } while (usb.w34 != 0);
     }
-    while (usb.w44 != 0) {
-        GKI_freebuf(GKI_dequeue((int *)((char *)&usb + 0x3c)));
+    if (usb.w44 != 0) {
+        do {
+            GKI_freebuf(GKI_dequeue((int *)((char *)&usb + 0x3c)));
+        } while (usb.w44 != 0);
     }
     IUSB_CloseDeviceAsync(usb.w0, (void (*)(void))uusb_CloseDeviceCB, 0);
 }
