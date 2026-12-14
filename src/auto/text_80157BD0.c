@@ -11,4 +11,4 @@ typedef struct {
 int fn_8009A018(void *p, unsigned int mask);
 void fn_8008247C(WordBlock *dst, const WordBlock *src);
 void *fn_800826D4(void);
-void fn_80082FC0(void *a, Vec3 *b, Vec3 *c, int d, float f1, float f2);
+void fn_80082FC0(void *a, void *b, void *c, int d, float f1, float f2);
