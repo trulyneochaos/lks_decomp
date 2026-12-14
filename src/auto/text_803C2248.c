@@ -191,6 +191,22 @@ typedef struct {
     unsigned int addr : 24;
     unsigned short h;
 } GX254C;
+typedef struct {
+    unsigned int mode0;
+    unsigned int mode1;
+    unsigned int image0;
+    unsigned int image3;
+    unsigned int userData;
+    unsigned int format;
+    unsigned int tlutName;
+    unsigned short loadCount;
+    unsigned char loadFormat;
+    unsigned char flags;
+} GXTexObjS;
+typedef struct { unsigned int image1; unsigned int image2; unsigned int pad[1]; unsigned int is32bMipmap; unsigned int isCached; } GXTexRegionS;
+typedef struct { unsigned int tlut; unsigned int loadTlut0; unsigned short numEntries; } GXTlutObjS;
+typedef struct { unsigned int loadTlut1; GXTlutObjS tlutObj; } GXTlutRegionS;
+void GXLoadTexObjPreLoadedObj(GXTexObjS* obj, GXTexRegionS* region, unsigned int id);
 void GXLoadTexObjPreLoaded(int, int, int);
 typedef struct { unsigned int hi : 22; unsigned int lo : 10; } TB10;
 typedef struct { unsigned int hi : 23; unsigned int bit : 1; unsigned int lo : 8; } GX224Bits;
