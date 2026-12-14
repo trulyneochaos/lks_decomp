@@ -18,7 +18,14 @@
 
 // --- auto/text_80339804.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
+extern void ResWriteBPCmd__Q34nw4r3g3d6detailFPUcUl(void *, unsigned int, unsigned int);
+extern void ResWriteSSMask__Q34nw4r3g3d6detailFPUcUl(void *, unsigned int);
+extern char lbl_804AFCE8[];
+extern char lbl_804AFCC8[];
+extern char lbl_80555274;
+extern char lbl_80556D64;
+extern char lbl_8048E7F0[];
 #pragma pop
 
 // --- auto/text_80339918.c
