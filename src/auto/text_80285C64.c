@@ -4,11 +4,20 @@
 extern void *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_80297A34(void *self, void *data, int count);
 extern void fn_80285D58(void);
+typedef struct snd_ObjAllocator {
+    void (*v0)();
+    void *field_4;
+    void (*v8)();
+    int (*vC)(void *, int);
+} snd_ObjAllocator;
+
 void fn_80285C64(char *self, int *a2, int a3, int a4, int a5)
 {
-    int *q;
     int r;
     int ok;
+    int *q;
+    int (*fp)(void *, int);
+    void *v;
 
     q = *(int **)(self + 4);
     *(int *)(self + 0x298) = (int)a2;
@@ -20,8 +29,10 @@ void fn_80285C64(char *self, int *a2, int a3, int a4, int a5)
         ok = 0;
     }
     else {
-        r = (*(int (**)(int *))(*(int *)a2 + 0x40))(a2);
-        if ((*(int (**)(int *, int))(*(int *)q + 0xc))(q, r) == 0) {
+        v = a2;
+        r = (*(int (**)(int *))(*(int *)v + 0x40))(v);
+        fp = *(int (**)(void *, int))(*(int *)q + 0xc);
+        if (fp(q, r) == 0) {
             ok = 0;
         }
         else {
@@ -30,8 +41,7 @@ void fn_80285C64(char *self, int *a2, int a3, int a4, int a5)
             *(int *)(self + 0x4b4) = (int)q;
             *(void **)(self + 0x4b8) = (void *)fn_80285D58;
             *(void **)(self + 0x4bc) = self;
-            GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
-            fn_80297A34(self, self + 0x49c, 1);
+            fn_80297A34(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x49c, 1);
             ok = 1;
         }
     }
