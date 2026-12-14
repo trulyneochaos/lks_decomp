@@ -14,13 +14,14 @@ extern "C" CObj *fn_80139EE0(void *, short);
 #pragma cplusplus on
 extern "C" int fn_8013C774(Self *self, int a, unsigned n)
 {
-    int v = 1;
     if (n > 2) return -1;
+    int v = 1;
     int r = fn_8013360C(self, &a);
     if (n == 2) {
         v = fn_801336B4(self, &a);
     }
-    CObj *p = fn_80139EE0(self, self->o->v2());
-    ((VObj *)p)->v31(r, v);
+    int id = self->o->v2();
+    CObj *p = fn_80139EE0(self, id);
+    ((VObj *)p)->v29(r, v);
     return 0;
 }
