@@ -3416,6 +3416,7 @@ int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p) {
 
 unsigned char fn_804326FC(void *);
 int fn_80432708(int *);
+extern unsigned char fn_804326FC(void *);
 int fn_804325FC(void *arg0)
 {
     void *p;
@@ -3429,7 +3430,9 @@ int fn_804325FC(void *arg0)
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
-    if (fn_80432708(p) == 0) return 1;
+    p = *(void **)((char *)p + 0xc);
+    if (p == 0) return 1;
+    if (!fn_804326FC(p)) return 0;
     if (fn_80432708(p) == 0) return 1;
     return fn_804325FC((void *)fn_80432708(p));
 }
@@ -4064,6 +4067,25 @@ void fn_80435724(unsigned char *p)
     }
 }
 
+void OSSetAlarmUserData(void *, int);
+void OSSetAlarm(void *, long long, void (*)(void *, void *));
+void fn_804381D8(void)
+{
+    unsigned int user = ((unsigned int (*)(void))OSGetAlarmUserData)();
+    unsigned int chan = user >> 16;
+    unsigned int mode = user;
+    unsigned char *state = *(unsigned char **)lbl_805541B0;
+    unsigned char *slot;
+    if (WPADIsSpeakerEnabled(chan) == 0 || ((int (*)(void *))fn_8043319C)(*(void **)(state + chan * 4 + 0x2ac)) == 0) {
+        slot = *(unsigned char **)(state + chan * 0x68 + 0x528);
+        OSSetAlarmUserData(slot, (chan << 16) | (chan + 2));
+        OSCancelAlarm(slot);
+        OSSetAlarm(slot, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 50, (void (*)(void *, void *))fn_804381D8);
+    } else {
+        fn_80432E58(*(unsigned char **)(state + chan * 4 + 0x2ac), mode);
+    }
+}
+
 void OSGetAlarmUserData(void);
 void stopMotor__Q210homebutton10ControllerFv(unsigned char *);
 void fn_804382BC(void) {
@@ -4338,6 +4360,7 @@ unsigned int *fn_8043D68C(char *p, unsigned int key)
 
 int strcasecmp(const signed char *left, const signed char *right);
 extern unsigned char lbl_804D2FD0[];
+#define WUD_ARCHIVE_ROOT ((const char *)lbl_804D2FD0)
 extern unsigned char lbl_804D2FD4[];
 int fn_8043D6C0(unsigned char *self, int id)
 {
