@@ -11,22 +11,20 @@ extern char* lbl_80555040;
 extern int sprintf(char*, const char*, ...);
 extern void OSReport(const char*, ...);
 
-int fn_80122A28(char* self, int type, int a);
+int fn_80122A28(char* self, int a, int type);
 int fn_802643BC(void* o, unsigned int tag);
 
 int fn_80266B5C(char* self)
 {
     char buf[0x40];
     NameTbl t;
-    void* obj;
+    int* obj;
     int r;
     int ok;
 
-    r = fn_80122A28(self, 3, 0);
-    if (r != 0) {
-        obj = (char*)r - 0xc;
-    } else {
-        obj = 0;
+    obj = (int*)fn_80122A28(self, 3, 0);
+    if (obj != 0) {
+        obj = (int*)((char*)obj - 0xc);
     }
     if (obj == 0) {
         return 0;
@@ -42,13 +40,18 @@ int fn_80266B5C(char* self)
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
     }
-    obj = (void*)fn_802643BC((void*)r, 0);
+    r = fn_802643BC((void*)r, 0);
     ok = 0;
     if (*(int*)(self + 0) == 3 && *(int*)(self + 4) != 0) {
         ok = 1;
     }
-    if (ok && **(int**)(self + 4) == 0) {
-        ((int*)*(int*)(self + 4))[1] = (int)obj;
+    if (ok == 0) {
+        goto done;
     }
+    if (**(int**)(self + 4) != 0) {
+        goto done;
+    }
+    ((int*)*(int*)(self + 4))[1] = r;
+done:
     return 1;
 }
