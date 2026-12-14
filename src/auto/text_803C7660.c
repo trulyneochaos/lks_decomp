@@ -11,10 +11,10 @@ extern void OSSetArenaLo(void *);
 extern int OSCreateHeap(void *, void *);
 extern void *OSSetCurrentHeap(void *);
 extern void OSFreeToHeap(int, void *);
-extern void fn_803C7260(void *a, int b, int c, int d);
+extern void fn_803C7260(void *a, void *b, void *c);
 void fn_803C7660(int a, int b, int c)
 {
-    fn_803C7260(&a, b, c, 0);
+    fn_803C7260(&a, (void *)b, (void *)c);
 }
 
 void fn_803C77A4(int *p)
