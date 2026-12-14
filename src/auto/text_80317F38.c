@@ -4,6 +4,7 @@
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern int fn_80337C4C(int *out, int arg);
 
+#define NW4R_MSG3 "NW4R:Failed assertion !((u32)p & 0x3)"
 #define NW4R_MSG "NW4R:Failed assertion !((u32)p & 0x1f)"
 
 static inline void *AssertMtx(void *p, int ofs)
