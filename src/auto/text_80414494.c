@@ -3000,7 +3000,7 @@ int WPADiRetrieveChannel(unsigned int index)
     void *addr = (void *)_WUDGetDevAddr(index);
     int i;
     for (i = 0; i < 4; i++) {
-        if (memcmp(_scArray + i * 0x46 + 0x2bd, addr, 6) == 0 && !_chan_active_state[i]) {
+        if (memcmp(&_scArray[(10 + i) * 0x46] + 1, addr, 6) == 0 && !_chan_active_state[i]) {
             _chan_active_state[i] = 1;
             return i;
         }
