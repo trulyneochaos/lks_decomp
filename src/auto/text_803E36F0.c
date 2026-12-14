@@ -1359,6 +1359,7 @@ int NANDGetLength(int* file, unsigned int* length)
     return nandConvertErrorCode(result);
 }
 #pragma optimize_for_size reset
+void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other)
 {
     unsigned int bits = 0;
@@ -1395,6 +1396,30 @@ void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, vol
         *other |= 1;
     if (perm & 2)
         *other |= 2;
+}
+
+void nandGetStatusCallback(int, void *);
+int ISFS_GetAttr(const char*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*);
+int ISFS_GetAttrAsync(const char*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, void*, void**);
+int nandGetStatus(const char* path, void* status, void** block, int isAsync, int hasPrivateAccess)
+{
+    char absPath[0x40] = "";
+    nandGenerateAbsPath(absPath, path);
+    if (!hasPrivateAccess && nandIsUnderPrivatePath(absPath)) {
+        return -0x66;
+    } else if (isAsync) {
+        return ISFS_GetAttrAsync(absPath, (unsigned int *)status + 0, (unsigned int *)status + 1, (unsigned int *)block + 8, (unsigned int *)block + 9, (unsigned int *)block + 10, (unsigned int *)block + 11, nandGetStatusCallback, block);
+    } else {
+        unsigned int attr = 0;
+        unsigned int owner = 0, group = 0, others = 0;
+        int result;
+        result = ISFS_GetAttr(absPath, (unsigned int *)status + 0, (unsigned int *)status + 1, &attr, &owner, &group, &others);
+        if (result == 0) {
+            nandComposePerm((unsigned char *)status + 7, owner, group, others);
+            *((unsigned char *)status + 6) = attr;
+        }
+        return result;
+    }
 }
 
 void nandGetStatusCallback(int result, void *block);
