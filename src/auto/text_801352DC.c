@@ -22,7 +22,9 @@ int fn_80135308(int a, int b)
 
 int fn_80135328(int a, int b)
 {
-    return a == 1 && b == 0x2732;
+    if (a != 1 || b != 0x2732)
+        return 0;
+    return 1;
 }
 
 int fn_80135348(int a, int b)
