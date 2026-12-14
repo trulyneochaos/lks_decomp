@@ -26,7 +26,7 @@ void fn_80182810();
 void fn_80182948();
 void fn_801804E8();
 void fn_8018096C();
-void fn_80169180();
+void *fn_80169180();
 void fn_801698DC();
 void fn_802C162C();
 void fn_802C16A4();
