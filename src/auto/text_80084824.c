@@ -25,7 +25,8 @@ void *fn_80084824(void *p, int f)
         *(float *)((char *)p + 0x10) = lbl_80558AE4;
         *(int *)((char *)p + 0x14) = 0;
         *(char *)((char *)p + 0x18) = 1;
+        if (f > 0)
+            __dl__FPv(p);
     }
-    if (f > 0) __dl__FPv(p);
     return p;
 }
