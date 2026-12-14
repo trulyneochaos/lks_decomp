@@ -16,6 +16,13 @@ typedef struct Vt80055FE0 {
     void (*v11c)(Obj80055FE0 *);
 } Vt80055FE0;
 struct Obj80055FE0 { Vt80055FE0 *vt; };
+typedef struct Self80055FE0 {
+    char pad0[0x3bb0];
+    ObjH80055FE0 *a;
+    ObjH80055FE0 *b;
+    char pad1[4];
+    void *p3c04;
+} Self80055FE0;
 typedef int (*FnV80055FE0)(Obj80055FE0 *);
 #define OBJ_V3(obj) ((FnV80055FE0)((void **)(obj)->vt)[3])(obj)
 
@@ -27,7 +34,6 @@ extern int fn_8004E04C(void *, void *, int);
 void fn_80055FE0(char *self, Obj80055FE0 *obj)
 {
     char *p;
-    int i;
 
     if (obj == 0)
         return;
@@ -38,12 +44,22 @@ void fn_80055FE0(char *self, Obj80055FE0 *obj)
         if (((ObjH80055FE0 *)*(char **)(self + 0x3bb4))->vt->f3c(*(char **)(self + 0x3bb4), p))
             goto skip;
     }
-    if (p != 0 && *(int *)(p + 4) != 0)
-        OSReport(lbl_8045C666 + 0x274, *(int *)*(char **)((char *)obj + 0x3bc));
+    if (p != 0) {
+        if (*(int *)(p + 4) != 0)
+            OSReport(lbl_8045C666 + 0x274, *(int *)*(char **)((char *)obj + 0x3bc));
+    }
 skip:
+    if (obj == 0)
+        return;
     fn_8004E04C(obj, self + 0x3c04, 3);
+    if (obj == 0)
+        return;
     fn_8004E04C(obj, self + 0x3c04, 2);
+    if (obj == 0)
+        return;
     fn_8004E04C(obj, self + 0x3c04, 1);
+    if (obj == 0)
+        return;
     fn_8004E04C(obj, self + 0x3c04, 0);
     obj->vt->v11c(obj);
     OBJ_V3(obj);
