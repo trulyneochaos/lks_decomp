@@ -23,6 +23,8 @@ extern void rfcomm_l2cap_if_init(void);
 extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
 extern void rfc_port_sm_execute(int, int, int);
 extern int _initialized_80558400;
+extern const char lbl_804D0CB0[];
+extern const char lbl_804D0CC8[];
 extern unsigned char __bte_trace_level_80558404;
 extern void BTA_Init(void);
 extern int _initialized;
@@ -2996,6 +2998,33 @@ void ShutdownHandler(void)
 extern void ShutdownHandler(void);
 int ShutdownHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, ShutdownHandler, __WUDHandlerStack + 0x1000);
+}
+
+int WUDInit(void)
+{
+    unsigned char *base;
+
+    if (_initialized_80558400) {
+        return 0;
+    }
+    fn_8042939C("BTA_Init() is started\n");
+    BTA_Init();
+    bta_sys_set_trace_level(__bte_trace_level_80558404);
+    L2CA_SetTraceLevel(__bte_trace_level_80558404);
+    SDP_SetTraceLevel(__bte_trace_level_80558404);
+    fn_8042939C("BTA_Init() is done\n");
+    base = _wcb;
+    *(unsigned int *)(base + 0x0) = 0;
+    *(unsigned int *)(base + 0x4) = 0;
+    *(unsigned int *)(base + 0x8) = 0;
+    *(unsigned int *)(base + 0x6f0) = 0;
+    *(unsigned int *)(base + 0x6ec) = 0;
+    base[0x10] = 1;
+    SCInit();
+    OSCreateAlarm(base + 0x710);
+    OSSetPeriodicAlarm(base + 0x710, OSGetTime(), (*(volatile unsigned int *)0x800000f8 >> 2) / 1000 * 10, InitHandler0);
+    _initialized_80558400 = 1;
+    return 1;
 }
 
 void WUDRegisterAllocator(int a, int b) {
