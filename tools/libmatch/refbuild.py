@@ -74,12 +74,29 @@ def lang_flags(src: Path, flags):
     return []
 
 
+def legacy_resolve(obj, lib):
+    """Object.resolve() of dtk-template versions that predate it: object
+    options override the library's, the source defaults to the object name."""
+    class R:
+        pass
+    r = R()
+    o = dict(obj.options)
+    o["source"] = o.get("source") if o.get("source") is not None else obj.name
+    for key in ("mw_version", "cflags", "src_dir"):
+        if o.get(key) is None:
+            o[key] = lib.get(key)
+    o.setdefault("extra_cflags", None)
+    o.setdefault("shift_jis", lib.get("shift_jis", False))
+    r.options, r.completed = o, obj.completed
+    return r
+
+
 def dtk_jobs(repo: Path, version: str, module: str, inc, outdir: Path):
     project, config = capture_config(repo, version, module)
     jobs = []
     for lib in config.libs:
         for obj in lib["objects"]:
-            r = obj.resolve(config, lib)
+            r = obj.resolve(config, lib) if hasattr(obj, "resolve") else legacy_resolve(obj, lib)
             if not isinstance(r.options["source"], str):
                 continue  # source=False: asm-only / no source object
             src_dir = Path(r.options["src_dir"] or "src")

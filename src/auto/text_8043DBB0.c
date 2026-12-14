@@ -98,10 +98,10 @@ extern float lbl_80495DE8;
 extern float lbl_80495E00;
 #endif
 
-extern void fn_80449EF8(void *list, void *iterator);
+extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *list, void *iterator);
 extern int strncmp(const void* a, const void* b, unsigned long n);
 
-int fn_8043DBB0(const void* a, const void* b)
+int EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b)
 {
     return strncmp(a, b, 0x10) == 0;
 }
@@ -176,354 +176,83 @@ void fn_8043DF98(int normals, int texCoords)
 }
 
 extern void __dl__FPv(void *);
-void *fn_8043EA40(void *self, int deleting)
-{
-    if (self != 0 && deleting > 0) {
-        __dl__FPv(self);
-    }
-    return self;
-}
+void *__dt__Q36nw4hbm2ut12LinkListNodeFv(void *self, int deleting);
 
-void fn_8043FD74(int *p)
-{
-    p[0] = -1;
-}
+void fn_8043FD74(int *p);
 
-int fn_804417F4(void *p)
-{
-    unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return *(int *)((char *)p + 0x58) + ((w >> 28) & 0xF) * 0x20;
-}
+int fn_804417F4(void *p);
 
-int fn_80441808(void *p)
-{
-    unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return ((w >> 28) & 0xF) * 0x20 + *(int *)((char *)p + 0x58) + ((w >> 24) & 0xF) * 0x14;
-}
+int fn_80441808(void *p);
 
-int fn_80441828(void *p)
-{
-    unsigned int w = *(unsigned int *)((char *)p + 0x4c);
-    return *(int *)((char *)p + 0x58)
-         + ((w >> 24) & 0xF) * 0x14
-         + ((w >> 28) & 0xF) * 0x20
-         + ((w >> 20) & 0xF) * 4
-         + ((w >> 15) & 0x7) * 4
-         + ((w >> 14) & 1) * 4
-         + ((w >> 8) & 1) * 4
-         + ((w >> 7) & 1) * 4
-         + ((w >> 6) & 1) * 4
-         + ((w >> 5) & 1) * 4;
-}
+int fn_80441828(void *p);
 
 #pragma cplusplus on
-extern "C" void fn_80442BCC(int arg, DispatchObject *object)
-{
-    object->slot14(arg);
-}
+extern "C" void fn_80442BCC(int arg, DispatchObject *object);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80442BE8(char *self, DispatchObject *object)
-{
-  DispatchNode *new_var;
-  DispatchNode *next = *((DispatchNode **) (self + 0x1c));
-  DispatchNode *end = (DispatchNode *) (self + 0x1c);
-  new_var = end;
-  while (next != new_var)
-  {
-    DispatchNode *node = next;
-    next = node->next;
-    if ((object == 0) || (node->object == object))
-    {
-      DispatchNode *it = node;
-      fn_80449EF8(self + 0x18, &it);
-      node->object = 0;
-      node->id = 0;
-    }
-  }
-
-}
+extern "C" void fn_80442BE8(char *self, DispatchObject *object);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80442C68(DispatchObject *object)
-{
-    object->slot14(0);
-}
+extern "C" void fn_80442C68(DispatchObject *object);
 
 #pragma cplusplus on
-extern "C" void fn_80442C7C(char *self)
-{
-    DispatchNode *node = *(DispatchNode **)(self + 0x1c);
-    DispatchNode *end = (DispatchNode *)(self + 0x1c);
-    for (; node != end; node = node->next) {
-        if (!node->disabled)
-            node->object->slot1C(node->id, self);
-    }
-}
+extern "C" void fn_80442C7C(char *self);
 
-extern "C" void *fn_80449F40(void *list, void *iterator, void *node);
-extern "C" void fn_80442CF4(char *self, void *node)
-{
-    void *it = self + 0x1c;
-    fn_80449F40(self + 0x18, &it, node);
-}
+extern "C" void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
+extern "C" void fn_80442CF4(char *self, void *node);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-void* fn_80442D28(char* p) {
-    return fn_8043D68C(p + 0x18);
-}
+void* fn_80442D28(char* p);
 
-void fn_804430E8(char *self, char *entry)
-{
-    void *it = self + 0x14;
-    fn_80449F40(self + 0x10, &it, entry + 4);
-    *(char **)(entry + 0xc) = self;
-}
+void fn_804430E8(char *self, char *entry);
 
 extern float lbl_80495DE8;
 extern long long fn_80443CE8(void *);
-void fn_80443138(float *dst, char *self, char *other)
-{
-    long long r;
-    float x;
-    float y;
-    float z;
-    float zero;
+void fn_80443138(float *dst, char *self, char *other);
 
-    zero = lbl_80495DE8;
-    dst[0] = zero;
-    dst[1] = zero;
-    dst[2] = zero;
-    dst[3] = zero;
-    r = fn_80443CE8(self);
-    z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
-    x = *(float *)&r;
-    y = *((float *)&r + 1);
-    *(float *)&r = x + *(float *)(self + 0x4c);
-    *((float *)&r + 1) = y + *(float *)(self + 0x50);
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = *(float *)&r;
-    dst[3] = *((float *)&r + 1);
-    if (!(z >= zero)) {
-        dst[1] = -y;
-        dst[3] = -*((float *)&r + 1);
-    }
-}
+void fn_80443208(int *p);
 
-void fn_80443208(int *p)
-{
-    p[0] = -1;
-}
+void fn_80443214(void);
 
-void fn_80443214(void)
-{
-}
+unsigned int fn_80443218(void *self, int id);
 
-unsigned int fn_80443218(void *self, int id)
-{
-    switch (id) {
-    case 0x10:
-        return *((unsigned char *)self + 0xcd);
-    }
-    return ((unsigned int (**)(void *, int))(*(void **)self))[13](self, id);
-}
+void fn_8044323C(void);
 
-void fn_8044323C(void)
-{
-}
+void fn_80443240(void *self, int id, unsigned char value);
 
-void fn_80443240(void *self, int id, unsigned char value)
-{
-    switch (id) {
-    case 0x10:
-        *((unsigned char *)self + 0xcd) = value;
-        return;
-    }
-    ((void (**)(void *, int, unsigned char))(*(void **)self))[14](self, id, value);
-}
+void fn_80443264(void);
 
-void fn_80443264(void)
-{
-}
+int fn_80443268(void);
 
-int fn_80443268(void)
-{
-    return 0xFF;
-}
-
-void fn_80443270(void)
-{
-}
+void fn_80443270(void);
 
 #pragma cplusplus on
-extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse)
-{
-    if (fn_8043DBB0(object + 0xb4, key))
-        return object;
-    if (recurse) {
-        void **node = *(void ***)(object + 0x14);
-        void **end = (void **)(object + 0x14);
-        for (; node != end; node = (void **)*node) {
-            void **child = node - 1;
-            void *result = ((SearchObject *)child)->slot3C(key, 1);
-            if (result != 0)
-                return result;
-        }
-    }
-    return 0;
-}
+extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse);
 #pragma cplusplus on
-extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse)
-{
-    unsigned char *entry = *(unsigned char **)(object + 0x28);
-    if (entry != 0 && fn_8043DBDC(entry + 4, key))
-        return *(void **)(object + 0x28);
-    if (recurse) {
-        void **node = *(void ***)(object + 0x14);
-        void **end = (void **)(object + 0x14);
-        for (; node != end; node = (void **)*node) {
-            void **child = node - 1;
-            void *result = ((SearchObject *)child)->slot40(key, 1);
-            if (result != 0)
-                return result;
-        }
-    }
-    return 0;
-}
+extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse);
 
-extern "C" void fn_80443864(char *self, int flag)
-{
-    DispatchNode *node = *(DispatchNode **)(self + 0x20);
-    DispatchNode *end = (DispatchNode *)(self + 0x20);
-    for (; node != end; node = node->next) {
-        if (!node->disabled)
-            node->object->slot18(node->id, self);
-    }
-    if ((*(unsigned char *)(self + 0xcf) & 1) || !(flag & 1)) {
-        SearchObject *o = *(SearchObject **)(self + 0x28);
-        if (o != 0)
-            o->slot1C();
-    }
-}
+extern "C" void fn_80443864(char *self, int flag);
 
 #pragma cplusplus on
-extern "C" void fn_80443934(SearchObject *self, void *a, int b)
-{
-  char *new_var;
-  self->slot50();
-  new_var = (char *) self;
-  if (b != 0)
-  {
-    void **node = *((void ***) (new_var + 0x14));
-    void **end = (void **) (((char *) self) + 0x14);
-    for (; node != end; node = (void **) (*node))
-    {
-      ((SearchObject *) (node - 1))->slot48(a, b);
-    }
-
-  }
-}
-extern "C" void fn_804439DC(char *self, DispatchObject *object)
-{
-    SearchObject *o = *(SearchObject **)(self + 0x28);
-    DispatchNode *new_var;
-    DispatchNode *next;
-    DispatchNode *end;
-    if (o != 0)
-        o->slot14();
-    next = *(DispatchNode **)(self + 0x20);
-    end = (DispatchNode *)(self + 0x20);
-    new_var = end;
-    while (next != new_var) {
-        DispatchNode *node = next;
-        next = node->next;
-        if ((object == 0) || (node->object == object)) {
-            DispatchNode *it = node;
-            fn_80449EF8(self + 0x1c, &it);
-            node->object = 0;
-            node->id = 0;
-        }
-    }
-}
+extern "C" void fn_80443934(SearchObject *self, void *a, int b);
+extern "C" void fn_804439DC(char *self, DispatchObject *object);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80443A7C(char *self, void *node)
-{
-    void *it = self + 0x20;
-    fn_80449F40(self + 0x1c, &it, node);
-}
+extern "C" void fn_80443A7C(char *self, void *node);
 
 #pragma cplusplus on
-extern "C" void *fn_80443AB0(unsigned char *object, const void *key)
-{
-    void *r = fn_8043D68C((char *)object + 0x1c);
-    if (r != 0)
-        return r;
-    VObj *e = *(VObj **)(object + 0x28);
-    if (e != 0) {
-        r = e->s20(key);
-        if (r != 0)
-            return r;
-    }
-    return 0;
-}
+extern "C" void *fn_80443AB0(unsigned char *object, const void *key);
 
 #pragma cplusplus on
-extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int recurse)
-{
-    Returned *r = (Returned *)fn_8043D68C((char *)object + 0x1c);
-    if (r != 0)
-        r->unk_0xE = (a == 0);
-    VObj *e = *(VObj **)(object + 0x28);
-    if (e != 0)
-        e->s24(key, a);
-    if (recurse) {
-        void **node = *(void ***)(object + 0x14);
-        void **end = (void **)(object + 0x14);
-        for (; node != end; node = (void **)*node) {
-            ((VObj *)(node - 1))->s58(key, a, recurse);
-        }
-    }
-}
+extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int recurse);
 
 #pragma cplusplus on
 #pragma cplusplus reset
-extern "C" long long fn_80443CE8(void *self)
-{
-    float a;
-    float b;
-    int m = ((unsigned char *)self)[0xcc] % 3;
-    a = lbl_80495DE8;
-    b = lbl_80495DE8;
-    switch (m) {
-    case 0:
-        a = lbl_80495DE8;
-        break;
-    case 1:
-        a = -*(float *)((char *)self + 0x4c) * lbl_80495E00;
-        break;
-    case 2:
-        a = -*(float *)((char *)self + 0x4c);
-        break;
-    }
-    switch (m) {
-    case 0:
-        b = lbl_80495DE8;
-        break;
-    case 1:
-        b = -*(float *)((char *)self + 0x50) * lbl_80495E00;
-        break;
-    case 2:
-        b = -*(float *)((char *)self + 0x50);
-        break;
-    }
-    return *(long long *)&a;
-}
+extern "C" long long fn_80443CE8(void *self);
 
 #pragma cplusplus on
 class VChild {
@@ -538,10 +267,7 @@ public:
     virtual void s58(const void *, int, int);
 };
 #pragma cplusplus off
-unsigned int fn_80443DE8(void* self)
-{
-    return *(unsigned int*)((char*)self + 0x28);
-}
+unsigned int fn_80443DE8(void* self);
 #pragma cplusplus on
 class ChildA {
 public:
@@ -606,43 +332,10 @@ public:
 extern "C" void fn_8043E6D4(long long *, void *, int *);
 
 #pragma cplusplus on
-extern "C" void fn_80443918(int arg, ChildA *object)
-{
-    object->s10(arg);
-}
+extern "C" void fn_80443918(int arg, ChildA *object);
 #pragma cplusplus on
-extern "C" void fn_804436D8(char *self, int arg)
-{
-    if (self[0xcf] & 1) {
-        ((ParentA *)self)->s18();
-        void **node = *(void ***)(self + 0x14);
-        void **end = (void **)(self + 0x14);
-        for (; node != end; node = (void **)*node) {
-            ((ChildA *)(node - 1))->s14(arg);
-        }
-    }
-}
-extern "C" void fn_8044375C(char *self, char *other)
-{
-    if (*(int *)(self + 0xc) != 0 && ((other[0x50] >> 3) & 1)) {
-        long long r;
-        int color;
-        ((ParentC *)self)->s60();
-        color = 0xff00ff;
-        r = fn_80443CE8(self);
-        fn_8043E6D4(&r, self + 0x4c, &color);
-    }
-}
+extern "C" void fn_804436D8(char *self, int arg);
+extern "C" void fn_8044375C(char *self, char *other);
 
-extern "C" void fn_804437D8(char *self, unsigned int flags)
-{
-    ((ParentB *)self)->s20();
-    if ((self[0xcf] & 1) || !(flags & 1)) {
-        void **node = *(void ***)(self + 0x14);
-        void **end = (void **)(self + 0x14);
-        for (; node != end; node = (void **)*node) {
-            ((ChildB *)(node - 1))->s1C(flags);
-        }
-    }
-}
+extern "C" void fn_804437D8(char *self, unsigned int flags);
 #pragma cplusplus reset

@@ -264,7 +264,7 @@ extern "C" void fn_80449DCC(void *self, int encoding)
     }
 }
 #pragma cplusplus reset
-void *fn_80449E74(void *self, int flag)
+void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *self, int flag)
 {
     if (self != 0) {
         void *node = *(void **)((char *)self + 4);
@@ -286,7 +286,7 @@ void *fn_80449E74(void *self, int flag)
     return self;
 }
 
-LinkNode *fn_80449EF8(int *count, LinkNode **it)
+LinkNode *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(int *count, LinkNode **it)
 {
     LinkNode *end = (*it)->next;
     LinkNode *node = *it;
@@ -303,7 +303,7 @@ LinkNode *fn_80449EF8(int *count, LinkNode **it)
     return end;
 }
 
-LinkNode *fn_80449F40(int *count, LinkNode **it, LinkNode *node)
+LinkNode *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(int *count, LinkNode **it, LinkNode *node)
 {
     LinkNode *next = *it;
     LinkNode *prev = next->prev;

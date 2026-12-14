@@ -1,38 +1,41 @@
-#include <revolution/gx.h>
-#include <revolution/mtx.h>
+#include <revolution/GX.h>
 
-void GXProject(f32 x, f32 y, f32 z, const f32 mtx[3][4], const f32* pm,
+// MP8 (Sep 2006 SDK) still links this
+void GXProject(f32 x, f32 y, f32 z, const Mtx mtx, const f32* pm,
                const f32* vp, f32* sx, f32* sy, f32* sz) {
     Vec peye;
-    f32 xc, yc, zc, wc;
+    f32 xc;
+    f32 yc;
+    f32 zc;
+    f32 wc;
 
-    peye.x = mtx[0][0] * x + mtx[0][1] * y + mtx[0][2] * z + mtx[0][3];
-    peye.y = mtx[1][0] * x + mtx[1][1] * y + mtx[1][2] * z + mtx[1][3];
-    peye.z = mtx[2][0] * x + mtx[2][1] * y + mtx[2][2] * z + mtx[2][3];
+    peye.x = mtx[0][3] + ((mtx[0][2] * z) + ((mtx[0][0] * x) + (mtx[0][1] * y)));
+    peye.y = mtx[1][3] + ((mtx[1][2] * z) + ((mtx[1][0] * x) + (mtx[1][1] * y)));
+    peye.z = mtx[2][3] + ((mtx[2][2] * z) + ((mtx[2][0] * x) + (mtx[2][1] * y)));
 
-    if (pm[0] == (f32)GX_PERSPECTIVE) {
-        xc = peye.x * pm[1] + peye.z * pm[2];
-        yc = peye.y * pm[3] + peye.z * pm[4];
-        zc = peye.z * pm[5] + pm[6];
+    if (pm[0] == 0.0f) {
+        xc = (peye.x * pm[1]) + (peye.z * pm[2]);
+        yc = (peye.y * pm[3]) + (peye.z * pm[4]);
+        zc = pm[6] + (peye.z * pm[5]);
         wc = 1.0f / -peye.z;
     } else {
-        xc = peye.x * pm[1] + pm[2];
-        yc = peye.y * pm[3] + pm[4];
-        zc = peye.z * pm[5] + pm[6];
+        xc = pm[2] + (peye.x * pm[1]);
+        yc = pm[4] + (peye.y * pm[3]);
+        zc = pm[6] + (peye.z * pm[5]);
         wc = 1.0f;
     }
 
-    *sx = xc * vp[2] / 2 * wc + vp[0] + vp[2] / 2;
-    *sy = -yc * vp[3] / 2 * wc + vp[1] + vp[3] / 2;
-    *sz = zc * (vp[5] - vp[4]) * wc + vp[5];
+    *sx = (vp[2] / 2.0f) + (vp[0] + (wc * (xc * vp[2] / 2.0f)));
+    *sy = (vp[3] / 2.0f) + (vp[1] + (wc * (-yc * vp[3] / 2.0f)));
+    *sz = vp[5] + (wc * (zc * (vp[5] - vp[4])));
 }
 
-// clang-format off
+// TODO(kiwi) Fake inline
 inline void LoadProjPS(register f32* dst) {
     register f32 ps_0, ps_1, ps_2;
     register GXData* src;
 
-    asm volatile {
+    ASM_VOLATILE (
         lwz src, gxdt
         psq_l  ps_0,  0  + GXData.proj(src), 0, 0
         psq_l  ps_1,  8  + GXData.proj(src), 0, 0
@@ -40,44 +43,37 @@ inline void LoadProjPS(register f32* dst) {
         psq_st ps_0,  0(dst),                0, 0
         psq_st ps_1,  8(dst),                0, 0
         psq_st ps_2, 16(dst),                0, 0
-    }
+    )
 }
-// clang-format on
 
-// clang-format off
 inline void WriteProjPS(register volatile void* dst, register const f32* src) {
     register f32 ps_0, ps_1, ps_2;
 
-    asm volatile {
+    ASM_VOLATILE (
         psq_l  ps_0,  0(src), 0, 0
         psq_l  ps_1,  8(src), 0, 0
         psq_l  ps_2, 16(src), 0, 0
         psq_st ps_0,  0(dst), 0, 0
         psq_st ps_1,  0(dst), 0, 0
         psq_st ps_2,  0(dst), 0, 0
-    }
+    )
 }
-// clang-format on
 
-// clang-format off
 inline void Copy6Floats(register f32* dst, register const f32* src) {
     register f32 ps_0, ps_1, ps_2;
 
-    asm volatile {
+    ASM_VOLATILE (
         psq_l  ps_0,  0(src), 0, 0
         psq_l  ps_1,  8(src), 0, 0
         psq_l  ps_2, 16(src), 0, 0
         psq_st ps_0,  0(dst), 0, 0
         psq_st ps_1,  8(dst), 0, 0
         psq_st ps_2, 16(dst), 0, 0
-    }
+    )
 }
-// clang-format on
 
 void __GXSetProjection(void) {
-    // The write-gather pipe is memory mapped at 0xCC008000; holding its
-    // address once keeps the projection store and the type store on the
-    // same pointer.
+    // Temp required to match
     volatile void* wgpipe = &WGPIPE;
 
     GX_XF_LOAD_REGS(ARRAY_SIZE(gxdt->proj), GX_XF_REG_PROJECTIONA);
@@ -115,11 +111,10 @@ void GXGetProjectionv(f32 proj[GX_PROJECTION_SZ]) {
     LoadProjPS(proj + 1);
 }
 
-// clang-format off
 inline void WriteMTXPS4x3(register volatile void* dst, register const Mtx src) {
     register f32 ps_0, ps_1, ps_2, ps_3, ps_4, ps_5;
 
-    asm volatile {
+    ASM_VOLATILE (
         psq_l  ps_0,  0(src), 0, 0
         psq_l  ps_1,  8(src), 0, 0
         psq_l  ps_2, 16(src), 0, 0
@@ -133,15 +128,13 @@ inline void WriteMTXPS4x3(register volatile void* dst, register const Mtx src) {
         psq_st ps_3, 0(dst),  0, 0
         psq_st ps_4, 0(dst),  0, 0
         psq_st ps_5, 0(dst),  0, 0
-    }
+    )
 }
-// clang-format on
 
-// clang-format off
 inline void WriteMTXPS3x3(register volatile void* dst, register const Mtx src) {
     register f32 ps_0, ps_1, ps_2, ps_3, ps_4, ps_5;
 
-    asm volatile {
+    ASM_VOLATILE (
         psq_l  ps_0,  0(src), 0, 0
         lfs    ps_1,  8(src)
         psq_l  ps_2, 16(src), 0, 0
@@ -155,15 +148,13 @@ inline void WriteMTXPS3x3(register volatile void* dst, register const Mtx src) {
         stfs   ps_3, 0(dst)
         psq_st ps_4, 0(dst),  0, 0
         stfs   ps_5, 0(dst)
-    }
+    )
 }
-// clang-format on
 
-// clang-format off
 inline void WriteMTXPS4x2(register volatile void* dst, register const Mtx src) {
     register f32 ps_0, ps_1, ps_2, ps_3;
 
-    asm volatile {
+    ASM_VOLATILE (
         psq_l  ps_0,  0(src), 0, 0
         psq_l  ps_1,  8(src), 0, 0
         psq_l  ps_2, 16(src), 0, 0
@@ -173,9 +164,8 @@ inline void WriteMTXPS4x2(register volatile void* dst, register const Mtx src) {
         psq_st ps_1, 0(dst),  0, 0
         psq_st ps_2, 0(dst),  0, 0
         psq_st ps_3, 0(dst),  0, 0
-    }
+    )
 }
-// clang-format on
 
 void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     // Position matrices are 4x3
@@ -204,24 +194,23 @@ void GXSetCurrentMtx(u32 id) {
     gxdt->gxDirtyFlags |= GX_DIRTY_MTX_IDX;
 }
 
-void GXLoadTexMtxImm(const Mtx mtx, u32 id, GXTexMtxType type) {
+// MP8 (Sep 2006 SDK): the command word is built before the header byte is written
+// MP8 (Sep 2006 SDK): the command word is built before the header byte is written
+void GXLoadTexMtxImm(const Mtx mtx, u32 id, GXMtxType type) {
+    u32 reg;
     u32 addr;
-    u32 num;
-    u32 cmd;
+    u32 count;
 
-    // Base row address in XF memory
     addr = id >= GX_PTTEXMTX0
                ? (id - GX_PTTEXMTX0) * sizeof(f32) + GX_XF_MEM_DUALTEXMTX
                : id * 4 + (u64)GX_XF_MEM_POSMTX;
 
-    // Number of elements in matrix, as an XF load-register size field
-    num = type == GX_MTX2x4 ? (u64)(2 * 4) : 3 * 4;
-    num = (num - 1) << 16;
+    count = type == GX_MTX_2x4 ? (u64)(2 * 4) : 3 * 4;
+    reg = count - 1;
+    reg = addr | reg << 16;
+    GX_XF_LOAD_REG_HDR(reg);
 
-    cmd = addr | num;
-    GX_XF_LOAD_REG_HDR(cmd);
-
-    if (type == GX_MTX3x4) {
+    if (type == GX_MTX_3x4) {
         WriteMTXPS4x3(&WGPIPE, mtx);
     } else {
         WriteMTXPS4x2(&WGPIPE, mtx);

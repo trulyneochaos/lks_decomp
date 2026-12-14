@@ -224,7 +224,7 @@ extern void *fn_8044A080(void *, int);
 extern void *fn_8044A060(void *, void *);
 extern void fn_80449FF4(void *, void *);
 extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void fn_80449E74(void *, int);
+extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void fn_80444338(void *, int);
 extern int ARCFastOpen(unsigned int *, int, unsigned int *);
 extern int ARCGetStartAddrInMem(unsigned int *);
@@ -484,7 +484,7 @@ extern int TRKReleaseMutex(int *mutex);
 extern int TRKAcquireMutex(int *mutex);
 extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
 extern void *lbl_804D226C;
-extern int fn_803DF150(void *object, int value);
+extern int MEMAllocFromAllocator(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void TRK_memset(void *dst, int value, unsigned long size);
 extern unsigned int g_CurrentSequence_8050F1A8[];
@@ -877,9 +877,9 @@ int fn_803DF13C(void **args, int alignment);
 
 void fn_803DF14C(void);
 
-int fn_803DF150(void *object, int value);
+int MEMAllocFromAllocator(void *object, int value);
 
-void fn_803DF160(void* self, void* arg);
+void MEMFreeToAllocator(void* self, void* arg);
 
 void MEMInitList(void *self, unsigned short value);
 
@@ -3543,7 +3543,7 @@ void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
 long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value);
 
-extern void *lbl_80554200[];
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern int fn_8043DBDC(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg);

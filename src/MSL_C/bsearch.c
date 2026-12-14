@@ -1,44 +1,39 @@
 #include <stddef.h>
-#include <cstdlib>
 
-// Binary search over count sorted elements of the given width. Checks the first element on its
-// own, then searches the rest (indices 1 to count - 1)
-void* bsearch(const void* key, const void* base, size_t count, size_t width, int (*compare)(const void*, const void*)) {
-    const char* elem;
-    size_t low;
-    size_t high;
+#pragma exceptions on
+
+void* bsearch(const void* key, const void* base, size_t num, size_t size, int (*compare)(const void*, const void*)) {
+    char* p;
+    size_t lo;
+    size_t hi;
     size_t mid;
-    int order;
+    int cmp;
 
-    if (key == NULL || base == NULL || count == 0 || width == 0 || compare == NULL) {
+    if (key == NULL || base == NULL || num == 0 || size == 0 || compare == NULL) {
         return NULL;
     }
 
-    order = compare(key, base);
-    if (order == 0) {
+    cmp = compare(key, base);
+    if (cmp == 0) {
         return (void*)base;
     }
-    if (order < 0) {
+    if (cmp < 0) {
         return NULL;
     }
 
-    low = 1;
-    high = count - 1;
-
-    while (low <= high) {
-        mid = (low + high) >> 1;
-        elem = (const char*)base + width * mid;
-
-        order = compare(key, elem);
-        if (order == 0) {
-            return (void*)elem;
+    lo = 1;
+    hi = num - 1;
+    while (lo <= hi) {
+        mid = (lo + hi) >> 1;
+        p = (char*)base + size * mid;
+        cmp = compare(key, p);
+        if (cmp == 0) {
+            return p;
         }
-
-        if (order < 0) {
-            high = mid - 1;
-        }
-        else {
-            low = mid + 1;
+        if (cmp < 0) {
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
         }
     }
 

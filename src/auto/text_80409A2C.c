@@ -224,7 +224,7 @@ extern void *fn_8044A080(void *, int);
 extern void *fn_8044A060(void *, void *);
 extern void fn_80449FF4(void *, void *);
 extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void fn_80449E74(void *, int);
+extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void fn_80444338(void *, int);
 extern int ARCFastOpen(unsigned int *, int, unsigned int *);
 extern int ARCGetStartAddrInMem(unsigned int *);
@@ -484,7 +484,7 @@ extern int TRKReleaseMutex(int *mutex);
 extern int TRKAcquireMutex(int *mutex);
 extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
 extern void *lbl_804D226C;
-extern int fn_803DF150(void *object, int value);
+extern int MEMAllocFromAllocator(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void TRK_memset(void *dst, int value, unsigned long size);
 extern unsigned int g_CurrentSequence_8050F1A8[];
@@ -877,9 +877,9 @@ int fn_803DF13C(void **args, int alignment);
 
 void fn_803DF14C(void);
 
-int fn_803DF150(void *object, int value);
+int MEMAllocFromAllocator(void *object, int value);
 
-void fn_803DF160(void* self, void* arg);
+void MEMFreeToAllocator(void* self, void* arg);
 
 void MEMInitList(void *self, unsigned short value);
 
@@ -2441,16 +2441,100 @@ void Port_TimeOutCloseMux(unsigned int id)
 
 extern const char lbl_804CD6A8[];
 extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self);
+void port_release_port(unsigned char *self)
+{
+    int *p;
+    while (GKI_dequeue((int *)(self + 0x30)))
+        GKI_freebuf((int *)(self + 0x30));
+    *(int *)(self + 0x40) = 0;
+    while (GKI_dequeue((int *)(self + 0x18)))
+        GKI_freebuf((int *)(self + 0x18));
+    *(int *)(self + 0x28) = 0;
+    self[2] = 0;
+    if (!self[0x68]) {
+        if (rfc_cb[0x414] >= 5)
+            ((void (*)(int, const char *))LogMsg_0)(0x90004, lbl_804CD6A8);
+        p = (int *)*(int *)(self + 0x6c);
+        if (p) {
+            *(unsigned char *)((unsigned char *)p + self[0xd] + 0x24) = 0;
+            rfc_check_mcb_active((unsigned char *)*(int *)(self + 0x6c));
+        }
+        rfc_port_timer_stop(self);
+        memset(self, 0, 0xa4);
+    }
+}
 
 #pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
+unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index)
+{
+    extern unsigned char rfc_cb[];
+    unsigned char slot;
+    if (!p)
+        return 0;
+    if (index > 0x3d)
+        return 0;
+    slot = (p + index)[0x24];
+    if (!slot)
+        return 0;
+    return rfc_cb + (slot - 1) * 0xa4 + 0x68;
+}
 #pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id);
+unsigned char *port_find_dlci_port(unsigned int id)
+{
+    extern unsigned char rfc_cb[];
+    unsigned int odd = id & 1;
+    int previous = id - 1;
+    unsigned short i;
+    for (i = 0; i < 5; i++) {
+        unsigned char *p = rfc_cb + i * 0xa4 + 0x68;
+        if (p[1] && *(unsigned int *)(p + 0x6c) == 0) {
+            unsigned char slot = p[0xd];
+            if (slot == id)
+                return p;
+            if (odd && (int)slot == previous) {
+                p[0xd] = slot + 1;
+                return p;
+            }
+        }
+    }
+    return 0;
+}
 #pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry);
+int port_flow_control_user(unsigned char *entry)
+{
+    unsigned char *other;
+    unsigned int state = 0;
+    if (entry[0x24] != 0 || (other = *(unsigned char **)(entry + 0x6c)) == 0 ||
+        other[0x71] == 0 || *(unsigned int *)(entry + 0x28) > 8000 ||
+        *(unsigned short *)(entry + 0x20) > 0x10)
+        state = 1;
+    if (entry[0x25] == state)
+        return 0;
+    entry[0x25] = state;
+    if (state != 0)
+        return 0x10000;
+    return 0x30000;
+}
 
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
+unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value)
+{
+    unsigned int changed = value ^ old;
+    unsigned int flags = 0;
+    if (changed & 1) {
+        flags |= 0x10;
+        if (value & 1) flags |= 0x800;
+    }
+    if (changed & 2) {
+        flags |= 8;
+        if (value & 2) flags |= 0x400;
+    }
+    if (changed & 4) flags |= 0x100;
+    if (changed & 8) {
+        flags |= 0x20;
+        if (value & 8) flags |= 0x1000;
+    }
+    return *(unsigned int *)(entry + 0x88) & flags;
+}
 
 extern void L2CA_Register(int);
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
@@ -3142,7 +3226,7 @@ void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
 long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value);
 
-extern void *lbl_80554200[];
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern int fn_8043DBDC(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg);

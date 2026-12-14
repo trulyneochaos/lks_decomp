@@ -1,25 +1,15 @@
-#include "key/hbm/sound/synvoice.h"
+#include <hbm_sound_compat.h>
+#include "synprivate.h"
 
-/*******************************************************************************
- * headers
- */
 
-#include <key/types.h> // nullptr
+#include <revolution/types.h>
 
-#include "key/hbm/sound/mix.h"
-#include "key/hbm/sound/syn.h"
-#include "key/hbm/sound/synenv.h"
-#include "key/hbm/sound/synmix.h" // __HBMSYNUpdateMix
-#include "key/hbm/sound/synpitch.h" // __HBMSYNUpdateSrc
+#include "mix.h"
 
-#if 0
-#include <revolution/OS/OSAssert.h>
-#include <key/revolution/AX.h>
-#endif
+#include <revolution/ax.h>
+#include <revolution/os.h>
 
-/*******************************************************************************
- * functions
- */
+
 
 void __HBMSYNClearVoiceReferences(void *p)
 {
@@ -28,7 +18,7 @@ void __HBMSYNClearVoiceReferences(void *p)
 	HBMSYNVOICE *voice;
 	int index;
 
-	OSAssert_Line(27, p);
+	ASSERTLINE(27, p);
 
 	axvpb = (AXVPB *)p;
 	synth = (HBMSYNSYNTH *)axvpb->userContext;
@@ -40,17 +30,17 @@ void __HBMSYNClearVoiceReferences(void *p)
 	HBMMIXReleaseChannel(axvpb);
 
 	if (synth->voice[voice->midiChannel][voice->keyNum] == voice)
-		synth->voice[voice->midiChannel][voice->keyNum] = nullptr;
+		synth->voice[voice->midiChannel][voice->keyNum] = NULL;
 
-	voice->synth = nullptr;
-	synth->notes--;
+	voice->synth = NULL;
+	--synth->notes;
 }
 
 void __HBMSYNSetVoiceToRelease(HBMSYNVOICE *voice)
 {
-	OSAssert_Line(53, voice);
+	ASSERTLINE(53, voice);
 
-	voice->veState = VolEnvState_Release;
+	voice->veState = EnvStateRelease;
 }
 
 void __HBMSYNServiceVoice(int i)
@@ -61,25 +51,25 @@ void __HBMSYNServiceVoice(int i)
 	if (!synth)
 		return;
 
-	if (voice->type == 0 && voice->axvpb->pb.state == 0)
+	if (voice->type == VoiceTypeNormal && voice->axvpb->pb.state == 0)
 	{
 		if (synth->voice[voice->midiChannel][voice->keyNum] == voice)
-			synth->voice[voice->midiChannel][voice->keyNum] = nullptr;
+			synth->voice[voice->midiChannel][voice->keyNum] = NULL;
 
-		voice->veState = VolEnvState_End;
+		voice->veState = EnvStateEnd;
 	}
 
 	__HBMSYNRunVolumeEnvelope(voice);
 
-	if (voice->veState == VolEnvState_End)
+	if (voice->veState == EnvStateEnd)
 	{
-		voice->synth = nullptr;
+		voice->synth = NULL;
 
 		HBMMIXReleaseChannel(voice->axvpb);
 		HBMFreeIndexByKey(voice->axvpb->index);
 		AXFreeVoice(voice->axvpb);
 
-		synth->notes--;
+		--synth->notes;
 	}
 	else
 	{

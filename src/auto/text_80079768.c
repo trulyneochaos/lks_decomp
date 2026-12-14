@@ -3,8 +3,8 @@
 
 extern char lbl_804D8544[];
 void *fn_800730CC(void *);
-void fn_803DF160(void *, void *);
+void MEMFreeToAllocator(void *, void *);
 int fn_80079768(void *value) {
-    fn_803DF160(fn_800730CC(lbl_804D8544), value);
+    MEMFreeToAllocator(fn_800730CC(lbl_804D8544), value);
     return 1;
 }
