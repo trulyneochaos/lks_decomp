@@ -38,4 +38,5 @@ extern "C" void CPackFile_1__9CPackFileFPc(void *);
 extern "C" int GetPackageType__9CPackFileFPc(void *, char *);
 extern "C" int GetFileFromPack__9CPackFileFPCcPv(void *, const char *, void *);
 extern "C" void __dt__9CPackFileFv(void *, int);
+typedef struct Pack { char data[0x1c]; } Pack;
 #pragma cplusplus reset
