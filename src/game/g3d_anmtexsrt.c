@@ -13,6 +13,18 @@ struct AnmTexSrtTypeProvider {
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+struct AnmTexSrtProviderV5 {
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void* V5();
+    virtual const char* V6() const = 0;
+};
+#pragma cplusplus reset
+
 // --- auto/text_80305A68.c
 #pragma push
 
@@ -53,7 +65,9 @@ void *fn_803060EC(void)
 
 void *fn_803060F8(void *p)
 {
-    return (char *)(*(void *(**const *)(void *))p)[5](p) + 4;
+    #pragma cplusplus on
+    return (char *)((AnmTexSrtTypeProvider *)p)->Reserved5() + 4;
+    #pragma cplusplus reset
 }
 
 #pragma pop
