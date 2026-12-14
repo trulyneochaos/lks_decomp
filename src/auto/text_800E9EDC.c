@@ -23,7 +23,4 @@ void fn_800E9EDC(void *self, void *arg)
         break;
     }
 }
-typedef struct {
-    float pos[3];
-    float w;
-} PosW;
+
