@@ -2634,7 +2634,7 @@ void rfc_set_port_state(unsigned char *out, unsigned char *in);
 
 void RFCOMM_StartRsp(void *self, unsigned short value);
 
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
+void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned char dlci, unsigned short mtu);
 
 void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
 
