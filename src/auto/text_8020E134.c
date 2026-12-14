@@ -13,10 +13,20 @@ extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
 extern void fn_803C7660(void *, void *, void *);
+#pragma cplusplus on
+struct E134Entry {
+    char data[0x20];
+    static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
+    static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
+    E134Entry();
+    ~E134Entry();
+};
+#pragma cplusplus off
+
 extern void *fn_8020E0F8(void *);
 
 #pragma use_lmw_stmw on
-void fn_8020E134(S8020E134 *self, void *heap, int count)
+void fn_8020E134(S8020E134 *self, void *heap, u16 count)
 {
     int i;
     void *mem;
