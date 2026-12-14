@@ -52,4 +52,3 @@ int fn_801DE814(void *self, int arg)
     }
     return 1;
 }
-typedef struct { float x, y, z; } Vec;
