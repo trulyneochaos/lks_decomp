@@ -70,5 +70,53 @@ void fn_80272D94(void* p, int flag);
 
 void fn_80272834(AxMgr* self)
 {
-    self->a0c = 0x0C;
+    InitParams p;
+    int i;
+
+    p.f0 = lbl_8055CE70;
+    p.f4 = lbl_8055CE70;
+    p.a8 = 0;
+    p.ac = 0;
+    p.f10 = lbl_8055CE70;
+    p.f14 = lbl_8055CE70;
+    p.a18 = 0;
+    p.a1c = 0;
+    p.f20 = lbl_8055CE70;
+    p.f24 = lbl_8055CE70;
+    p.a28 = 0;
+    p.a2c = 0;
+    p.f30 = lbl_8055CE70;
+    p.f34 = lbl_8055CE70;
+    p.a38 = 0;
+    p.a3c = 0;
+
+    for (i = 0; i < 2; i++) {
+        self->a0c = 0;
+        self->a10 = 0;
+        self->a0c = (u32)&self->a0c;
+        self->a10 = (u32)&self->a0c;
+        self->base.a18 = 0;
+        self->base.a19 = 1;
+        self->base.f1c = p.f0;
+        self->base.f20 = p.f4;
+        self->base.a24 = p.a8;
+        self->base.a28 = p.ac;
+        self->base.f2c = p.f10;
+        self->base.f30 = p.f14;
+        self->base.a34 = p.a18;
+        self->base.a38 = p.a1c;
+        self->base.f3c = p.f20;
+        self->base.f40 = p.f24;
+        self->base.a44 = p.a28;
+        self->base.a48 = p.a2c;
+        self->base.a4c = self->base.a48;
+        self->base.a50 = 0xffffffff;
+        self->base.f54 = p.f30;
+        self->base.f58 = p.f34;
+        self->base.a5c = p.a38;
+        self->base.a60 = p.a3c;
+        self->base.unk84 = p;
+        self->base.unk94 = p;
+    }
+    __construct_array(&self->base, (void*)fn_80272D74, (void*)fn_80272D94, 0xc, 3);
 }
