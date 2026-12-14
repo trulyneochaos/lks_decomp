@@ -15,13 +15,17 @@ extern char lbl_8049EEB0[];
 extern void fn_80127B18(void*);
 extern void fn_8007C260(void*, int);
 extern void fn_80127B88(void*);
-void* fn_8012824C(void* self)
+void* fn_8012824C(void* p)
 {
-    fn_80126508(self);
-    *(char**)self = lbl_8049EEB0;
-    fn_80127B18((char*)self + 0x10);
-    fn_8007C260((char*)self + 0x44, 0);
-    ((char*)self)[0xc] = 0x65;
-    fn_80127B88((char*)self + 0x10);
-    return self;
+    char* q;
+
+    fn_80126508(p);
+    q = p;
+    q = (char*)p;
+    *(char**)q = lbl_8049EEB0;
+    fn_80127B18(q + 0x10);
+    fn_8007C260(q + 0x44, 0);
+    q[0xc] = 0x65;
+    fn_80127B88(q + 0x10);
+    return q;
 }
