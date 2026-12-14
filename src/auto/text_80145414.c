@@ -26,7 +26,7 @@ extern "C" int fn_8014A978(void);
 extern "C" void fn_8014B214(int, short);
 extern "C" void fn_80148B54(void *, int);
 
-void fn_80145414(char *self)
+extern "C" void fn_80145414(char *self)
 {
     float pos[2];
     short id;
