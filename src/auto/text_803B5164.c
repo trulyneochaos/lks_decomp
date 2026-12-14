@@ -1870,6 +1870,11 @@ void __AXGetAuxAOutputDpl2R(unsigned int* out)
     *out = (unsigned int)((char*)&__AXBufferAuxA[__AXAuxDspReadPosition] + 0x180);
 }
 
+void __AXGetAuxAOutputDpl2Ls(unsigned int* out)
+{
+    *out = (unsigned int)((char*)__AXBufferAuxA + __AXAuxDspReadPosition * 0x600) + 0x300;
+}
+
 extern unsigned int __AXAuxDspReadPosition;
 extern Unk_804F72A0 __AXBufferAuxB[3];
 void __AXGetAuxAOutputDpl2Rs(unsigned int* out)
