@@ -22,6 +22,7 @@ extern int fn_800B3FB8(void *, short);
 extern int lbl_80557568;
 typedef struct Obj2 Obj2;
 struct Obj2 {
+    void *pad[4];
     short (*fn)(Obj2 *);
 };
 typedef struct Obj1 Obj1;
@@ -35,7 +36,7 @@ void fn_8014AACC(char *self)
     int off;
     unsigned i;
     void *q;
-    char *obj;
+    Obj1 *obj;
 
     fn_8014B164();
     fn_8014B248(self, 4);
@@ -54,8 +55,8 @@ void fn_8014AACC(char *self)
     i = 0;
     off = 0;
     for (; i < *(unsigned *)(self + 0xa48); i++, off += 4) {
-        obj = *(char **)(self + off + 0x534);
-        if (fn_800B3FB8(q, ((short (*)(void *))(*(void **)(*(char **)(obj + 0x28))))(*(char **)(obj + 0x28))) == 0) {
+        obj = *(Obj1 **)(self + off + 0x534);
+        if (fn_800B3FB8(q, obj->obj->fn(obj->obj)) == 0) {
             fn_80148888(*(int *)(self + off + 0x534));
         }
     }
