@@ -34,3 +34,16 @@ extern "C" int fn_800FBB5C(void *p);
 extern "C" void fn_801264D0(void *p);
 extern "C" void fn_80101088(void *a, void *b, void *c);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800F4CFC(char *self, VHolder800F4CFC *other)
+{
+    char buf[0x78];
+    if (fn_801009C0(self + 0x5d8) != 0 && *(unsigned int *)(self + 0x5a8) == 3) {
+        int v = fn_800FBB5C(self + 0x5d8);
+        other->sub.v13(v);
+        fn_801264D0(buf);
+        fn_80101088(self + 0x5d8, buf, other);
+    }
+}
+#pragma cplusplus reset
