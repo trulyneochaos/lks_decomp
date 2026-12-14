@@ -1040,6 +1040,9 @@ void ConfigMEM2_56MB(void)
     __returnFromInterrupt(rdMSR(), rdMSR() | 0x30);
 }
 extern void MEMIntrruptHandler(short, void *);
+typedef void (*OSErrorHandler)(unsigned short, void *, unsigned int);
+extern OSErrorHandler __OSErrorTable[17];
+extern void __OSUnhandledException(unsigned short, void *, unsigned int);
 extern void BATConfig(void);
 extern unsigned char ShutdownFunctionInfo_804B3A70[];
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
