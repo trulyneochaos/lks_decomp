@@ -1,6 +1,12 @@
 // snd_NandSoundArchive.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 12 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+extern char lbl_8047BA5C[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Seek__Q34nw4r2ut14NandFileStreamFlUl(char *, int, int);
+extern int NANDOpen(const char *, void *);
+extern int NANDClose(void *);
+
 typedef struct NandSoundArchive802824AC {
     char **vt;
     unsigned char pad_04[0x14];
