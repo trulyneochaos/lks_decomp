@@ -22,7 +22,7 @@ int fn_801B1994(char *self, int arg, int kind) {
     int n;
     float f1, f2;
     int buf[3];
-    char data[0x18];
+    char data[0x120];
 
     n = (int)fn_801722A4(self + 8);
     fn_801813B0(self + 8, buf);
@@ -35,10 +35,11 @@ int fn_801B1994(char *self, int arg, int kind) {
         t[2] = buf[2];
         fn_802C5318(data, t);
     }
+    n = (int)fn_8016FEB0(self + 0x20);
     f1 = fn_8016F998(self + 0x28);
     f2 = fn_8016F998(self + 0x30);
-    fn_802C53B8(data, (int)fn_8016FEB0(self + 0x20) - 1);
-    fn_802C53D8(data, fn_80072160(f2));
+    fn_802C53B8(data, n - 1);
+    fn_802C53D8(data, fn_80072160((char *)&lbl_804D846C, f2));
     if (arg > 8) {
         fn_802C5540(data, fn_8016FEB0(self + 0x40));
         fn_802C4BBC(data, 11);
