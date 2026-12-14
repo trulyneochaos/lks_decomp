@@ -3330,13 +3330,13 @@ void *fn_804320A0(void)
 }
 
 extern unsigned int btm_esco_defaults[];
-void fn_804320AC(int **o, unsigned char *a)
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_804320AC(int **o, unsigned char *a)
 {
-    void (**vt)(int **, void *) = *(void (***)(int **, void *))o;
-    vt[0x18](o, *(unsigned char **)(a + 0x10) + 0x10);
+    ((GuiComponent8043 *)o)->vf22(*(unsigned char **)(a + 0x10) + 0x10);
 }
-
-#pragma frame_pointer off
+#pragma pop
 unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 {
     unsigned int i;
