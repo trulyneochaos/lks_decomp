@@ -197,6 +197,10 @@ extern char lbl_804D3138[];
 extern char lbl_804D3168[];
 extern int PSMTXIdentity(void *);
 
+#pragma cplusplus on
+extern "C" int fn_8043DBB0(const void* a, const void* b);
+extern "C" int fn_8043DBDC(const void* a, const void* b);
+#pragma cplusplus reset
 int fn_8043DBB0(const void* a, const void* b)
 {
     return strncmp(a, b, 0x10) == 0;
@@ -575,7 +579,7 @@ void fn_80441A64(void *self, unsigned char index, void *arg)
 }
 
 extern int GXInitTexObjUserData(unsigned int *object, unsigned int value);
-void fn_80441AE8(char *self, unsigned int index, unsigned int *src)
+void fn_80441AE8(char *self, unsigned char index, unsigned int *src)
 {
     unsigned int *dst;
 
@@ -588,7 +592,7 @@ void fn_80441AE8(char *self, unsigned int index, unsigned int *src)
     dst[5] = src[5];
     dst[6] = src[6];
     dst[7] = src[7];
-    GXInitTexObjUserData(dst, 0);
+    ((void (*)(unsigned int *, unsigned int))GXInitTexObjUserData)(dst, 0);
 }
 
 #pragma cplusplus on
@@ -706,14 +710,12 @@ void fn_80443214(void)
 {
 }
 
-void fn_80443218(void *self, int id)
+unsigned char fn_80443218(void *self, int id)
 {
-    switch (id) {
-    case 0x10:
-        ((unsigned char *)self)[0xcd];
-    default:
-        ((void (**)(void *, int))(*(void **)self))[13](self, id);
+    if (id == 0x10) {
+        return ((unsigned char *)self)[0xcd];
     }
+    ((void (**)(void *, int))(*(void **)self))[13](self, id);
 }
 
 void fn_8044323C(void)
@@ -728,6 +730,7 @@ void fn_80443240(void *self, int id, unsigned char value)
         return;
     default:
         ((void (**)(void *, int, unsigned char))(*(void **)self))[14](self, id, value);
+        return;
     }
 }
 
@@ -762,6 +765,8 @@ extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse
     return 0;
 }
 #pragma cplusplus on
+extern "C" int fn_8043DBB0(const void *a, const void *b);
+extern "C" int fn_8043DBDC(const void *a, const void *b);
 extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse)
 {
     unsigned char *entry = *(unsigned char **)(object + 0x28);
@@ -779,7 +784,6 @@ extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse
     }
     return 0;
 }
-
 extern "C" void fn_80443864(char *self, int flag)
 {
     DispatchNode *node = *(DispatchNode **)(self + 0x20);
