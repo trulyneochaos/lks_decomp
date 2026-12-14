@@ -5,3 +5,8 @@ class V80321078 {
 public:
     virtual void v0(); virtual void v1(int, int);
 };
+
+extern "C" void CalcWorld__Q34nw4r3g3d7ScnRootFv(V80321078* self, int a, int b)
+{
+    self->v1(a, b);
+}
