@@ -5,7 +5,7 @@ extern void *fn_80166CB8(void *, int);
 extern void fn_80164BD8(void *, int, void *);
 extern void fn_80164D88(void *, int, void *, int, float);
 extern int fn_80164EB8(void *, int);
-extern float lbl_80556DD0; /* sda21 data symbol, not a literal */
+extern float lbl_80556DD0;
 extern float lbl_8055E778;
 void fn_80341840(unsigned char *param_1)
 {
@@ -19,8 +19,8 @@ void fn_80341840(unsigned char *param_1)
         return;
     switch (param_1[0x11f8]) {
     case 0:
-        break;
-    case 2:
+        return;
+    case 4:
         fn_80164BD8(p, 1, &lbl_80556DD0);
         param_1[0x11f8] = 2;
         fn_80164D88(p, 0, &lbl_80556DD0, 1, lbl_8055E778);
@@ -30,7 +30,7 @@ void fn_80341840(unsigned char *param_1)
             param_1[0x11f8] = 3;
         }
         break;
-    case 4:
+    case 2:
         if (fn_80164EB8(p, 1) != 0) {
             param_1[0x11f8] = 0;
         }
