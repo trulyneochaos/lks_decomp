@@ -38,14 +38,12 @@ extern "C" void fn_80152504(void *, float);
 extern void *lbl_80557800;
 extern float lbl_8055A8E4;
 
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
+/* tmp */
 extern "C" void fn_80147224(Cls80147224 *p, int arg)
 {
   void *g;
   int v;
   void *h;
-  float f;
   fn_800651A8();
   fn_8020A620();
   g = lbl_80557800;
@@ -60,9 +58,7 @@ extern "C" void fn_80147224(Cls80147224 *p, int arg)
   v = fn_801336B4(p, &arg);
   p->field_e0 = v;
   p->field_e4 = v + 1;
-  f = fn_801479EC(p);
-  p->field_e8 = f;
-  f = fn_8007235C(f);
-  p->field_e8 = f;
+  p->field_e8 = fn_801479EC(p);
+  p->field_e8 = fn_8007235C(p->field_e8);
   fn_80152504(&p->field_1c, lbl_8055A8E4);
 }
