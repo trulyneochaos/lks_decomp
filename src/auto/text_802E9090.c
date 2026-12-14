@@ -17,7 +17,9 @@ extern void fn_801972B4(void *, int);
 extern Vec3 *fn_8004CCE0(Vec3 *, float, float, float);
 extern int fn_8029FA08(void *, int, int, void *, int, int, Vec3 *, float);
 
-#pragma optimize_for_size on
+#pragma schedule on
+#pragma peephole on
+#pragma global_optimizer on
 
 int f_802E9090(char *self)
 {
@@ -80,6 +82,7 @@ void fn_802E9090(char *self)
         }
     }
     fn_80169180();
+    fn_80190C38();
     fn_802124EC((void *)0, 0);
     fn_801972B4(self + 0x80, 0);
     vec = *fn_8004CCE0(&vec2, lbl_8055E0D4, lbl_8055E0D4, lbl_8055E0D4);
