@@ -2814,7 +2814,7 @@ void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int
 extern void DCFlushRange(void *addr, unsigned long len);
 void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
 
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i);
+int IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, void *h, int i);
 
 #pragma pop
 
