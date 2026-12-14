@@ -2239,6 +2239,32 @@ void BTM_SetDefaultLinkPolicy(unsigned short v) {
     G80544C58->slots[4].unk54 = v;
 }
 
+void btm_read_link_policy_complete(unsigned char *p) {
+    unsigned char result[10];
+    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x5c4);
+    unsigned char *acl = btm_cb + 0x34;
+    unsigned short handle;
+    unsigned char i;
+    btu_stop_timer((int)(btm_cb + 0x5ac));
+    *(void **)(btm_cb + 0x5c4) = 0;
+    if (cb) {
+        if ((result[1] = p[0]) == 0) {
+            result[0] = 0;
+            handle = p[1] + (p[2] << 8);
+            *(unsigned short *)(result + 8) = p[3] + (p[4] << 8);
+            for (i = 0; i < 4; i++, acl += 0x11c) {
+                if (acl[0x119] && handle == *(unsigned short *)acl) {
+                    memcpy(result + 2, acl + 8, 6);
+                    break;
+                }
+            }
+        } else {
+            result[0] = 10;
+        }
+        cb(result);
+    }
+}
+
 #pragma optimize_for_size on
 void btm_read_remote_version_complete(unsigned char *p)
 {
