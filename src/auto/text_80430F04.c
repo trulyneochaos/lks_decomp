@@ -3708,6 +3708,11 @@ void fn_80433598(int *p)
 
 extern void fn_80433330(void);
 extern unsigned int OS_BUS_CLOCK;
+extern char __vt__Q210homebutton9RemoteSpk[];
+extern char *spInstance__Q210homebutton9RemoteSpk;
+extern void OSCreateAlarm(void *);
+extern void OSCancelAlarm(void *);
+extern void __dl__FPv(void *);
 void fn_80433724(unsigned char *p, int arg)
 {
     int i;
