@@ -36,11 +36,12 @@ int fn_801FF9C8(Unk801FF9C8 *self, int param_2)
     if (self->unk_0 == 0) {
         i = self->unk_4;
     } else {
-        for (i = 0; i < 4; i++) {
-            *(char **)(buf + i * 4) = lbl_80473A48[i];
-        }
+        *(char **)(buf + 0 * 4) = lbl_80473A48[0];
+        *(char **)(buf + 1 * 4) = lbl_80473A48[1];
+        *(char **)(buf + 2 * 4) = lbl_80473A48[2];
+        *(char **)(buf + 3 * 4) = lbl_80473A48[3];
         i = self->unk_0;
-        sprintf(buf, lbl_8049D6D8, *(char **)(buf + 0 * 4), *(char **)(buf + i * 4));
+        sprintf(buf, (const char *)lbl_8049D6D8, *(char **)(buf + 0 * 4), *(char **)(buf + i * 4));
         if (lbl_805575D8 != 0) {
             lbl_805575D8((int)lbl_805575DC, (int)buf, (int)self, param_2);
         }
