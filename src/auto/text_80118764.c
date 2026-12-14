@@ -16,7 +16,7 @@ struct VObj_80118764 {
     virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95();
     virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103();
     virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111();
-    virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+    virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
 };
 
 extern char lbl_8049CF18[];
@@ -25,32 +25,33 @@ extern "C" void fn_80392DD4(void *);
 #pragma optimization_level 4
 
 
+#pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma opt_strength_reduction off
 extern "C" char *fn_80118764(char *self) {
-    int *p;
-    int *e;
-    int *p2;
-    int *e2;
+    char *p;
+    char *e;
+    char *p2;
+    char *e2;
     fn_80110534(self);
     *(void **)self = lbl_8049CF18;
     *(void **)(self + 0xc) = lbl_8049CF18 + 0x134;
-    p = (int *)(self + 0xcc4);
-    e = (int *)(self + 0xec4);
-    while (p < e) {
-        *p = 0;
-        p = (int *)((char *)p + 0x10);
-    }
-    p2 = (int *)(self + 0xeec);
-    e2 = (int *)(self + 0x106c);
-    while (p2 < e2) {
-        p2[2] = 0;
-        p2 = (int *)((char *)p2 + 0x10);
-    }
-    ((VObj_80118764 *)self)->v117();
+    p = self + 0xcc4;
+    e = self + 0xec4;
+    do {
+        *(int *)p = 0;
+        p += 0x10;
+    } while (p < e);
+    p2 = self + 0xeec;
+    e2 = self + 0x106c;
+    do {
+        *(int *)(p2 + 8) = 0;
+        p2 += 0x10;
+    } while (p2 < e2);
+    ((VObj_80118764 *)self)->v116();
     *(int *)(self + 0xaf0) = 0;
-    *(char *)(self + 0x732) = 3;
     *(char *)(self + 0xafc) = 0;
+    *(char *)(self + 0x732) = 3;
     *(short *)(self + 0xaf4) = 0;
     *(short *)(self + 0xc28) = 0;
     *(int *)(self + 0xcb8) = 0;
