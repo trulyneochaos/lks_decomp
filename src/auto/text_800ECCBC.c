@@ -19,6 +19,7 @@ typedef struct Unk_800ECCBC {
 } Unk_800ECCBC;
 #pragma cplusplus reset
 
+typedef struct V3 { float x, y, z; } V3;
 extern float lbl_80559F84;
 extern void* fn_80391814(int, char*, int, int, int);
 extern void fn_80391A90(void*, void*);
