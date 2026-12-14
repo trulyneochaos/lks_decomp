@@ -105,6 +105,7 @@ typedef struct AxMgr {
 } AxMgr;
 
 
+
 extern f32 lbl_8055CE70;
 extern f32 lbl_8055CE74;
 void __construct_array(void* p, void* ctor, void* dtor, u32 size, u32 n);
