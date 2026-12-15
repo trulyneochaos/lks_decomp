@@ -5517,6 +5517,11 @@ extern unsigned char lbl_805572A0[];
 void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
 
 #pragma global_optimizer off
+static inline int isPatchedSeqId(int id)
+{
+    return id == 0x17 || id == 4 || id == 0x19;
+}
+
 void *fn_80433BFC(int id)
 {
     char *base;
