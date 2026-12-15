@@ -1600,7 +1600,6 @@ void cbForUnrecoveredErrorRetry(unsigned int intType)
 }
 
 extern void cbForStateGettingError_alias();
-extern volatile unsigned int CommandInfoCounter_80557E80;
 void cbForStateOpenPartition(unsigned int intType)
 {
     int level;
