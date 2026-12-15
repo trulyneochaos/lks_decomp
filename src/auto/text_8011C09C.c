@@ -1,7 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern char *strcpy(char *, const char *);
-extern int fn_8011BDCC(char *);
+extern int fn_8011BDCC();
+extern char lbl_80557568[];
+
 extern char lbl_80557568[];
 extern char lbl_804663A4[];
 extern float lbl_8055A410;
@@ -91,6 +93,6 @@ void fn_8011C09C(Obj8011C09C *self, int a2, int a3, int a4)
         fn_801229B0((int *)((char *)self + 0x2c), 0);
     }
     self->b680 = 1;
-    self->i684 = 0;
-    *(char *)((char *)self + 0x280) = -1;
+    self->i684 = 2;
+    *(char *)((char *)self + 0x384) = -1;
 }
