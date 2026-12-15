@@ -593,22 +593,8 @@ void fn_80307930(unsigned char *self)
 extern int __fpclassifyf(float);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
-struct AnmObjTexSrtNode {
-    virtual void unk0();
-    virtual void unk1();
-    virtual void unk2();
-    virtual void unk3();
-    virtual void unk4();
-    virtual void unk5();
-    virtual void unk6();
-    virtual void unk7();
-    virtual void unk8();
-    virtual void unk9();
-    virtual void unk10();
-    virtual void unk11();
-    virtual void unk12();
-    virtual void unk13();
-};
+typedef void (*vtFnT)(void *);
+typedef struct { vtFnT f[13]; } vtblTexSrtNode;
 #pragma cplusplus reset
 
 #pragma pop
@@ -887,18 +873,22 @@ extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsign
     if (!b5) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x313, lbl_8048A4CF + 0x12, self);
     }
-    if (task == 0x10002 || task == 0x10004) {
-        self->v9();
-    } else if (task == 8) {
+    switch (task) {
+    case 0x10002:
+    case 0x10004:
+        self->v8();
+        break;
+    case 8:
         if (*(void **)((char *)self + 4) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x31f, lbl_8048A4CF + 0x386, self);
-            *(void **)((char *)self + 4) = 0;
+            *(void **)((char *)pInfo + 4) = 0;
         }
-    } else if (task != 0x1000a) {
-    } else {
+        break;
+    case 0x1000a:
         if (*(void **)((char *)self + 4) != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x326, lbl_8048A4CF + 0x3a8, self);
         }
+        break;
     }
 }
 #pragma cplusplus reset
