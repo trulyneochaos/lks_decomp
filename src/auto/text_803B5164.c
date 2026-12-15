@@ -1665,6 +1665,44 @@ unsigned int AIGetDSPSampleRate(void)
     return ((*(volatile unsigned int*)0xCD006C00 >> 6) & 1) ^ 1;
 }
 
+void AIInit(unsigned int *stack)
+{
+    unsigned int t;
+    int enabled;
+
+    if ((int)__AI_init_flag == 1) {
+        return;
+    }
+    OSRegisterVersion(__AIVersion);
+    t = (*(unsigned int *)0x800000F8 / 4) / 125000;
+    bound_32KHz = 0;
+    bound_48KHz = 0;
+    min_wait = 0;
+    max_wait = 0;
+    buffer = 0;
+    lbl_80558064 = (t * 31524) / 8000;
+    lbl_8055805C = (t * 42024) / 8000;
+    lbl_80558054 = (t * 42000) / 8000;
+    lbl_8055804C = (t * 63000) / 8000;
+    lbl_80558044 = (t * 3000) / 8000;
+    *(volatile unsigned int *)0xCD006C00 &= ~0x15;
+    *(volatile unsigned int *)0xCD006C04 = 0;
+    *(volatile unsigned int *)0xCD006C0C = 0;
+    *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~0x20) | 0x20;
+    if ((((*(volatile unsigned int *)0xCD006C00 >> 6) & 1) ^ 1) != 0) {
+        *(volatile unsigned int *)0xCD006C00 &= ~0x40;
+        enabled = OSDisableInterrupts();
+        __AI_SRC_INIT();
+        *(volatile unsigned int *)0xCD006C00 |= 0x40;
+        OSRestoreInterrupts(enabled);
+    }
+    __AID_Callback = 0;
+    __CallbackStack = (unsigned int)stack;
+    __OSSetInterruptHandler(5, (void (*)(short, void *))__AIDHandler);
+    __OSUnmaskInterrupts(0x4000000);
+    __AI_init_flag = 1;
+}
+
 void __AIDHandler(unsigned int unused, void* ctx)
 {
     long long context[89];
@@ -2354,6 +2392,26 @@ void __AXDepopFadeRmt(int* a, int* b, short* c) {
 }
 
 extern unsigned int __AXSpbAux3, __AXSpbAux2, __AXSpbAux1, __AXSpbAux0, __AXSpbMain3, __AXSpbMain2, __AXSpbMain1, __AXSpbMain0, __AXSpbACS, __AXSpbACR, __AXSpbACL, __AXSpbABS, __AXSpbABR, __AXSpbABL, __AXSpbAAS, __AXSpbAAR, __AXSpbAAL, __AXSpbAS, __AXSpbAR, __AXSpbAL;
+#define __AXSpbAL_8055817C __AXSpbAL
+#define __AXSpbAAL_80558170 __AXSpbAAL
+#define __AXSpbABL_80558164 __AXSpbABL
+#define __AXSpbACL_80558158 __AXSpbACL
+#define __AXSpbAR_80558178 __AXSpbAR
+#define __AXSpbAAR_8055816C __AXSpbAAR
+#define __AXSpbABR_80558160 __AXSpbABR
+#define __AXSpbACR_80558154 __AXSpbACR
+#define __AXSpbAS_80558174 __AXSpbAS
+#define __AXSpbAAS_80558168 __AXSpbAAS
+#define __AXSpbABS_8055815C __AXSpbABS
+#define __AXSpbACS_80558150 __AXSpbACS
+#define __AXSpbMain0_8055814C __AXSpbMain0
+#define __AXSpbMain1_80558148 __AXSpbMain1
+#define __AXSpbMain2_80558144 __AXSpbMain2
+#define __AXSpbMain3_80558140 __AXSpbMain3
+#define __AXSpbAux0_8055813C __AXSpbAux0
+#define __AXSpbAux1_80558138 __AXSpbAux1
+#define __AXSpbAux2_80558134 __AXSpbAux2
+#define __AXSpbAux3_80558130 __AXSpbAux3
 extern char __s_AXPB[], __s_AXITD[], __s_AXVPB[];
 void __AXSPBInit(void)
 {
