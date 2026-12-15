@@ -878,7 +878,6 @@ struct AnmTexSrt_G3dProcArgs {
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual void v10();
 };
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
