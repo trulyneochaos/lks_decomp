@@ -8,23 +8,27 @@ extern void OSReport(const char *, ...);
 extern char lbl_804A5A34[];
 extern char lbl_80472260[];
 
+static void fn_801BF734b(int *p, int v)
+{
+    p[2] = v;
+}
+
 int fn_801BF73C(int *p, int x)
 {
     int changed = 0;
 
-    p[3] = x;
     switch (x) {
-    case -0x80: fn_801BF734(p, 0x8); break;
-    case -0x40: fn_801BF734(p, 0x9); changed = 1; break;
-    case -0x10: fn_801BF734(p, 0x0); break;
-    case -0xe: fn_801BF734(p, 0x1); break;
-    case -0xd: fn_801BF734(p, 0x2); changed = 1; break;
-    case -0xb: fn_801BF734(p, 0x3); break;
-    case -0xa: fn_801BF734(p, 0x4); changed = 1; break;
-    case -0x8: fn_801BF734(p, 0x5); changed = 1; break;
-    case -0x7: fn_801BF734(p, 0x6); break;
-    case -0x5: fn_801BF734(p, 0x7); break;
-    case -0x4: fn_801BF734(p, 0x8); break;
+    case -0x80: fn_801BF734(p, 8); break;
+    case -0x40: fn_801BF734(p, 9); changed = 1; break;
+    case -0x10: fn_801BF734(p, 0); break;
+    case -0xe: fn_801BF734(p, 1); break;
+    case -0xd: fn_801BF734(p, 2); changed = 1; break;
+    case -0xb: fn_801BF734(p, 3); break;
+    case -0xa: fn_801BF734(p, 4); changed = 1; break;
+    case -0x8: fn_801BF734(p, 5); changed = 1; break;
+    case -0x7: fn_801BF734(p, 6); break;
+    case -0x5: fn_801BF734(p, 7); break;
+    case -0x4: fn_801BF734(p, 8); break;
     case -0x2: fn_801BF734(p, 0xa); break;
     case -0x1: fn_801BF734(p, 0xb); break;
     case 0: fn_801BF734(p, 0xc); changed = 1; break;
@@ -34,6 +38,7 @@ int fn_801BF73C(int *p, int x)
     case 4: fn_801BF734(p, 0x10); changed = 1; break;
     case 5: fn_801BF734(p, 0x11); break;
     }
+    p[3] = x;
     OSReport(lbl_80472260 + 0x13d, lbl_804A5A34, p[2]);
     if (changed) {
         fn_803A397C(0);
