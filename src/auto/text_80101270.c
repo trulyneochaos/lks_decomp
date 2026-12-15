@@ -19,7 +19,9 @@ extern int fn_8007F5C0(void *p, float *out, char *s);
 extern float lbl_8055A1A0;
 extern float lbl_8055A1A4;
 extern const double lbl_8055A1A8;
+extern float lbl_8055A19C;
 extern char lbl_804658E4[];
+extern float lbl_8055A1A0;
 int fn_80101270(char *self, Vec *out)
 {
     Vec pos;
