@@ -21,5 +21,5 @@ void fn_80084CA8(void);
 void fn_80084D48(void);
 void fn_80084E4C(void);
 void fn_800859D4(void*, void*, void*);
-void fn_80090AD4(void*, void*);
+int fn_80090AD4(void*, void*);
 void* List_GetNext(void*, void*);
