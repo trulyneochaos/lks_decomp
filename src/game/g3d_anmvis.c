@@ -103,7 +103,8 @@ int fn_8030A760(unsigned char *self, int arg)
                 (addr & 0xffffc000) == 0xe0000000;
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x6b, lbl_8048AC40 + 0xf, self);
-    fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg, ((AnmObj*)self)->vtbl->getTypeName(self));
+    fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg,
+                ((const char* (*)(unsigned char*))(*(void***)self)[6])(self));
     return 0;
 }
 
@@ -169,6 +170,21 @@ float fn_8030B414(unsigned char *self)
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x263, lbl_8048AC40 + 0xf, self);
     return ((float *)(self + 0x18))[0];
+}
+
+extern int __fpclassifyf(float);
+void fn_8030B528(unsigned char *self, float f)
+{
+    float tmp;
+    int ok;
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x26b, lbl_8048AC40 + 0xf, self);
+    ok = 0;
+    if (__fpclassifyf(f) > 2 && __fpclassifyf(f) != 1)
+        ok = 1;
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x26c, lbl_8048AC40 + 0x225, f);
+    ((float *)(self + 0x1c))[0] = f;
 }
 
 #pragma pop
