@@ -2064,6 +2064,7 @@ unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2
 
 #pragma push
 #pragma optimize_for_size on
+#pragma use_lmw_stmw off
 const char* OSGetFontTexture(const char* string, void** image, int* x, int* y, int* width)
 {
     const char* next;
@@ -2608,6 +2609,7 @@ int DVDClose(void *self);
 
 extern void OSPanic(const char*, int, const char*, ...);
 extern char lbl_804B2BA0[];
+extern void __OSVReport(const char *, char *);
 typedef struct {
     char gpr;
     char fpr;
