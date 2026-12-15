@@ -14,6 +14,7 @@ extern void OSReport(const char *fmt, ...);
 extern void sprintf(char *buf, const char *fmt, ...);
 extern char *strcpy(char *dst, const char *src);
 extern unsigned long strlen(const char *s);
+extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern char *fn_80059AB4(void);
 extern void fn_802C7C88(char *self);
 
