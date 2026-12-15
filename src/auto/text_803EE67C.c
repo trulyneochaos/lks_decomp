@@ -1862,6 +1862,7 @@ void bta_dm_pm_timer_cback(unsigned char* p)
 }
 
 #pragma push
+#pragma global_optimizer reset
 #pragma optimize_for_size on
 void bta_dm_pm_btm_status(unsigned char *p)
 {
