@@ -11,6 +11,7 @@ extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern float lbl_8055BED4;
 extern void fn_800E7618(void *);
+extern void PSMTXIdentity(float *);
 extern void fn_80123604(void *, void *);
 extern void fn_800ED08C(float *, float *, float *, void *, int);
 extern void fn_8012381C(float *, void *);
