@@ -11,7 +11,6 @@ struct G3dChild {
     virtual void unk10() = 0;
     virtual void unk14() = 0;
     virtual void unk18() = 0;
-    virtual void unk1C() = 0;
     virtual void unk20() = 0;
     virtual void unk24() = 0;
     virtual void unk28(float) = 0;
@@ -46,6 +45,6 @@ extern "C" void fn_802F5FA0(char *self, float f)
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
         G3dChild *obj = (*(G3dChild ***)(self + 0x1c))[i];
         if (obj)
-            (*(void (**)(G3dChild *, float))(*(void ***)obj + 7))(obj, f);
+            obj->unk28(f);
     }
 }
