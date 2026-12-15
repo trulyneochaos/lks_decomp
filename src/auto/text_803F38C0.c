@@ -2334,12 +2334,12 @@ void btm_delete_stored_link_key_complete(unsigned char* p) {
 void btm_return_link_keys_evt(unsigned char *p)
 {
     volatile unsigned char tmp[16];
-    volatile unsigned char *q = p + 2;
     unsigned char i;
     unsigned char a0, a1, a2, a3, a4, a5;
     void (*cb)(void) = *(void (**)(void))(btm_cb + 0x570);
 
     if (cb != 0) {
+        volatile unsigned char *q = p + 2;
         for (i = 0; i < p[1]; i++) {
             a0 = q[0];
             a1 = q[1];
@@ -2460,6 +2460,46 @@ int BTM_SetInquiryMode(int n)
     } else {
         return 3;
     }
+    return 0;
+}
+
+extern char lbl_804CA3B4[];
+int BTM_SetConnectability(unsigned short page_mode, unsigned short window, unsigned short interval)
+{
+    unsigned char *p = btm_cb;
+    unsigned char scan_mode = 0;
+    void *r;
+
+    if (page_mode != 0 && page_mode != 1)
+        return 5;
+    if (btm_cb[0x64e] < 3)
+        return 12;
+    if (window == 0)
+        window = 0x12;
+    if (interval == 0)
+        interval = 0x800;
+    if (btm_cb[0x27c0] >= 3)
+        ((void (*)(int, char *, int, int, int))LogMsg_3)(0xd0002, lbl_804CA3B4, page_mode, window, interval);
+    if (page_mode == 1) {
+        if (window < 0x12 || window > 0x1000 || interval < 0x12 || interval > 0x1000 || window > interval)
+            return 5;
+        scan_mode |= 2;
+        if (window != *(unsigned short *)(p + 0x169c) || interval != *(unsigned short *)(p + 0x169e)) {
+            r = GKI_getpoolbuf(2);
+            if (r == 0)
+                return 3;
+            *(unsigned short *)(p + 0x169c) = window;
+            *(unsigned short *)(p + 0x169e) = interval;
+            btsnd_hcic_write_pagescan_cfg(r, interval, window);
+        }
+    }
+    r = GKI_getpoolbuf(2);
+    if (r == 0)
+        return 3;
+    if (*(unsigned short *)(p + 0x1698) != 0)
+        scan_mode = (unsigned char)(scan_mode | 1);
+    *(unsigned short *)(p + 0x169a) = page_mode;
+    btsnd_hcic_write_scan_enable(r, scan_mode);
     return 0;
 }
 
