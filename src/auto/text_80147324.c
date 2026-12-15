@@ -37,18 +37,15 @@ int fn_80147324(char *self)
         float f0 = lbl_8055A914;
         void *o;
         void **vt;
-        static char cvt;
+        struct { float x, y, z; } t;
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
         ((void (*)(void *, float *))vt[0xc])(o, v);
-        {
-            struct { float x, y, z; } t;
-            t.x = v[0] + f0 * fn_80451410(lbl_8055A8E8 * spd);
-            t.y = v[1];
-            t.z = v[2] + f0 * fn_80451478(lbl_8055A8E8 * spd);
-            v[0] = t.x; v[1] = t.y; v[2] = t.z;
-        }
-        fn_80147A8C(self, (const char *)v, 0);
+        t.x = v[0] + f0 * fn_80451410(lbl_8055A8E8 * spd);
+        t.y = v[1];
+        t.z = v[2] + f0 * fn_80451478(lbl_8055A8E8 * spd);
+        fn_80147A8C(self, (const char *)&t, 0);
+        v[0] = t.x; v[1] = t.y; v[2] = t.z;
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
         ((void (*)(void *, float, float))vt[0x2a])(o, lbl_8055A8D0, lbl_8055A918);
