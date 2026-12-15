@@ -3,7 +3,7 @@
 typedef struct { char *p[4]; } NameTbl4;
 typedef struct { int w0, w1, w2, w3; } W4;
 
-extern const NameTbl4 lbl_80473A48;
+extern NameTbl4 lbl_80473A48;
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
 extern void (*lbl_805575D8)(void *, const char *);
