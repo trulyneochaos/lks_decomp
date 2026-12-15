@@ -5,21 +5,27 @@ extern "C" void fn_80154A48(void *, int, int);
 extern "C" unsigned int fn_8007A584(void *);
 extern "C" void fn_800E2FF8(char *self, int arg);
 #pragma use_lmw_stmw on
-#pragma inline_depth(3)
+#pragma inline_depth(4)
 
 extern "C" void fn_800E2FF8(char *self, int arg)
 {
     unsigned int i;
     unsigned int j;
+    char *a = self + 0x1bc;
+    char *b = self;
     for (i = 0; i < 2; i++) {
-        fn_80154A48(self + 0x1bc + i * 0x24, *(int *)(self + 0x204 + i * 4), arg);
+        fn_80154A48(a, *(int *)(b + 0x204), arg);
+        a += 0x24;
+        b += 4;
     }
     if (*(char **)(self + 0x17c) != 0) {
+        unsigned int off = 0;
         for (j = 0; j < fn_8007A584(self); j++) {
-            char *child = *(char **)(*(char **)(self + 0x17c) + j * 0x14);
+            char *child = *(char **)(*(char **)(self + 0x17c) + off);
             if (child != 0) {
                 fn_800E2FF8(child, arg);
             }
+            off += 0x14;
         }
     }
 }
