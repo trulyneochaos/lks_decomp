@@ -1,6 +1,22 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+struct S8023F89C {
+    int a;
+    int b;
+    int c;
+    int d;
+    int e;
+    unsigned char *ptr;
+};
+
+struct H8023F89C {
+    unsigned char pad[0x64];
+    unsigned short list[18];
+    unsigned char pad2[0x96 - 0x88];
+    unsigned char flag;
+};
+
 extern void memset(void *p, int c, unsigned int n);
 extern void fn_8023E110(void *self, int idx, void *out);
 extern int fn_80231C54(void *p);
