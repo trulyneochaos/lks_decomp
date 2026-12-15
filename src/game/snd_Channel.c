@@ -12,7 +12,7 @@ extern char lbl_804A8F24[];
 extern char lbl_804A8F00[];
 extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
-extern char lbl_80557AB8[]; /* scalar */
+extern char lbl_80557AB8;
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
