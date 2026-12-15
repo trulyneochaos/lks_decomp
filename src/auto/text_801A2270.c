@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
-struct CDPMenuKingdomPlanDataBase;
+class CDPMenuKingdomPlanDataBase;
 extern "C" int GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv(CDPMenuKingdomPlanDataBase *self);
 extern "C" char *GetListName__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase *self, int index);
 extern "C" char *GetListText__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase *self, int index);
@@ -37,9 +37,7 @@ int fn_801A2270(char *self)
     memset(self + 0x10c, 0, 0x6078);
     fn_802CC0A0();
     db = fn_801A2268();
-    for (j = 0; j < 6; j++) {
-        ids[j] = lbl_80470208[j];
-    }
+    memcpy(ids, lbl_80470208, sizeof(ids));
     selected = 0;
     found = 0;
     i = 0;
