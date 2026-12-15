@@ -24,3 +24,4 @@ extern void MEMDestroyFrmHeap(void *);
 #pragma push
 
 #pragma pop
+extern void fn_8027F10C(int *self);
