@@ -1945,6 +1945,7 @@ void bta_hh_disc_cmpl(void) {
 }
 
 extern char lbl_804C9210[];
+extern char lbl_804C9568[];
 void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
 unsigned char HID_HostAddDev(unsigned char* addr, unsigned short attr, unsigned char* out);
 void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
