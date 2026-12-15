@@ -1578,7 +1578,7 @@ void LogMsg_0(int type, const char *fmt);
 
 void LogMsg_1(const char* fmt);
 
-void LogMsg_2(const char* fmt);
+void LogMsg_2(int a, const char* fmt, int b, int c);
 
 void LogMsg_3(const char* fmt);
 
