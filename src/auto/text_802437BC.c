@@ -22,7 +22,7 @@ typedef struct Obj802437BC {
     unsigned char pad[0x7d0];
     Node802437BC *nodes;
     unsigned char pad7d4[4];
-    Mtx34 rotOverride;
+    Mtx34S rotOverride;
 } Obj802437BC;
 extern float lbl_8055CA70;
 extern void PSMTXIdentity(Mtx34);
