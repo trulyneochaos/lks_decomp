@@ -473,8 +473,10 @@ extern "C" void fn_80307438(unsigned char *self, float v)
 {
     int ok = 0;
     int i;
+    typedef void (*Vfn)(void *);
     if (!IsValidPtrIfY(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x130, lbl_8048A4CF + 0x12, self);
+    ok = 0;
     if (__fpclassifyf(v) > 2) {
         if (__fpclassifyf(v) != 1)
             ok = 1;
@@ -485,7 +487,7 @@ extern "C" void fn_80307438(unsigned char *self, float v)
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
         unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
         if (obj)
-            (*(void (**)(unsigned char *))((char *)*(void **)obj + 0x28))(obj);
+            ((void (*)(unsigned char *, float))(*(Vfn ***)obj)[10])(obj, v);
     }
 }
 #pragma cplusplus reset
@@ -876,6 +878,7 @@ struct AnmTexSrt_G3dProcArgs {
     virtual void v7();
     virtual void v8();
     virtual void v9();
+    virtual void v10();
 };
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
@@ -896,7 +899,7 @@ extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsign
     if (!b9 && hi != 0xC0000000) b8 = false;
     if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = false;
     if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = false;
-    if (!b6 && (q & 0xFFFFC000) != 0x20000000) b5 = false;
+    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = false;
     if (!b5) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x313, lbl_8048A4CF + 0x12, self);
     }
