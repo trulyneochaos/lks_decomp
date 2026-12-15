@@ -13,7 +13,7 @@ extern void fn_800EC4A0(char *p, void *a, int b);
 extern void *fn_8007342C(int size, void *heap);
 extern void *fn_8007351C(void *p, void *a);
 extern void fn_803C7660(int a, int b, int c);
-extern void Panic__Q24nw4r2dbFPCciPCce(char *a, int b, char *c, int d, char *e);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *a, int b, char *c, char *d, char *e);
 extern char lbl_8049723F[];
 extern char lbl_80497225[];
 extern char lbl_80554F24[];
