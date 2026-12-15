@@ -1,6 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma cplusplus on
 typedef struct { void *p[4]; } T4_801EEDE4;
 
 extern char lbl_8049D6D8[];
@@ -21,13 +20,17 @@ int fn_801EEDE4(void *self)
     unsigned int a;
     void *b;
     T4_801EEDE4 t4;
-    char buf[64];
+    char buf[128];
     void *names[4];
 
+    (void)t4;
     if (*(int *)self == 0) {
         a = *(unsigned int *)((char *)self + 0x4);
     } else {
-        *(T4_801EEDE4 *)names = *(T4_801EEDE4 *)lbl_80473548;
+        names[0] = ((void **)&lbl_80473548)[0];
+        names[1] = ((void **)&lbl_80473548)[1];
+        names[2] = ((void **)&lbl_80473548)[2];
+        names[3] = ((void **)&lbl_80473548)[3];
         sprintf(buf, lbl_8049D6D8, names[*(int *)self], names[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
@@ -39,7 +42,10 @@ int fn_801EEDE4(void *self)
     if (*(int *)((char *)self + 0x8) == 0) {
         b = *(void **)((char *)self + 0xc);
     } else {
-        *(T4_801EEDE4 *)names = *(T4_801EEDE4 *)lbl_80473548;
+        names[0] = ((void **)&lbl_80473548)[0];
+        names[1] = ((void **)&lbl_80473548)[1];
+        names[2] = ((void **)&lbl_80473548)[2];
+        names[3] = ((void **)&lbl_80473548)[3];
         sprintf(buf + 64, lbl_8049D6D8, names[*(int *)((char *)self + 0x8)], names[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf + 64);
