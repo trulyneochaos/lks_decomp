@@ -3257,10 +3257,13 @@ extern void fn_80449F84(void *, void *);
 static int find80437E80(unsigned int *table, int key, int val)
 {
     int i;
+    unsigned char *p;
     for (i = 0; i < 0x25; i++, table += 4) {
-        if (table[0] == key && table[1] == val)
+        p = (unsigned char *)table;
+        if (table[0] == (unsigned int)key && table[1] == (unsigned int)val)
             return i;
     }
+    (void)p;
     return -1;
 }
 #pragma push
@@ -4741,19 +4744,30 @@ void fn_80435C18(unsigned char *self)
 {
     register unsigned char *base = (unsigned char *)(lbl_804959C0 + 16);
     int i, j;
-    unsigned char vol;
+    int vol;
     unsigned int *ctl;
+    unsigned int *tbl;
+    int idx;
 
     vol = WPADGetSpeakerVolume();
-    *(int *)(self + 0x84) = (int)(*(float *)(base + 0x304) + *(float *)(base + 0x308) * ((float)vol - *(double *)(base + 0x2e8)));
+    {
+        float a = *(double *)(base + 0x2e8);
+        float b = *(float *)(base + 0x308);
+        float c = *(float *)(base + 0x304);
+        *(int *)(self + 0x84) = (int)(c + b * ((float)(int)vol - a));
+    }
     WPADSetSpeakerVolume(0x7f);
-    for (i = 0, ctl = (unsigned int *)(self + 0x2ac); i < 4; i++, ctl++) {
-        fn_80432E50((void *)*ctl, ((float)*(int *)(self + 0x84) - *(double *)(base + 0x310)) / *(float *)(base + 0x30c));
-        fn_80432E3C((void *)*ctl);
+    {
+        float d = *(double *)(base + 0x310);
+        float e = *(float *)(base + 0x30c);
+        for (i = 0, ctl = (unsigned int *)(self + 0x2ac); i < 4; i++, ctl++) {
+            fn_80432E50((void *)*ctl, ((float)*(int *)(self + 0x84) - d) / e);
+            fn_80432E3C((void *)*ctl);
+        }
     }
     for (i = 0; i < 10; i++) {
-        unsigned int *tbl = (unsigned int *)(base + 0x68);
-        int idx = -1;
+        tbl = (unsigned int *)(base + 0x68);
+        idx = -1;
         for (j = 0; j < 37; j++, tbl += 4) {
             if (tbl[0] == i + 0x15 && tbl[1] == 10) {
                 idx = j;
@@ -4861,12 +4875,26 @@ void fn_80437E80(unsigned char *self, int arg)
         }
     }
     if (s[0x1c0] < 2) {
-        idx = find80437E80(lbl_80495A80, arg + 0x1f, 0x15);
+        idx = 0;
+        do {
+            if (lbl_80495A80[idx * 4] == arg + 0x1f && lbl_80495A80[idx * 4 + 1] == 0x15)
+                break;
+            idx++;
+        } while (idx < 0x25);
+        if (idx >= 0x25)
+            idx = -1;
         f = *(unsigned char **)(self + 0x2f0 + idx * 4);
         initFrame__Q210homebutton15FrameControllerFv(f);
         *(int *)(f + 0x14) = 1;
     } else {
-        idx = find80437E80(lbl_80495A80, arg + 0x1f, 0x11);
+        idx = 0;
+        do {
+            if (lbl_80495A80[idx * 4] == arg + 0x1f && lbl_80495A80[idx * 4 + 1] == 0x11)
+                break;
+            idx++;
+        } while (idx < 0x25);
+        if (idx >= 0x25)
+            idx = -1;
         f = *(unsigned char **)(self + 0x2f0 + idx * 4);
         initFrame__Q210homebutton15FrameControllerFv(f);
         *(int *)(f + 0x14) = 1;
