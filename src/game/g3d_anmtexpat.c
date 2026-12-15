@@ -103,7 +103,8 @@ void fn_80301450(unsigned char *self)
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x4d, lbl_80489DFF + 0x12, (const char *)self);
     for (i = 0; i < ((int *)self)[4]; i++) {
-        ((unsigned short *)((char *)(((unsigned int *)self)[5]) + i * 2))[0] = 0x8000;
+        char *p = (char *)((unsigned int *)self)[5];
+        *(unsigned short *)(p + i * 2) = 0x8000;
     }
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
@@ -397,7 +398,10 @@ public:
 
 // --- auto/text_80302874.c
 #pragma push
-typedef int (*fpclassify_t)(float);
+#pragma cplusplus reset
+extern int __fpclassifyf(float);
+typedef unsigned char u8x;
+#pragma cplusplus on
 #pragma pop
 
 // --- auto/text_80302A20.c
@@ -543,7 +547,7 @@ float fn_803047B0(unsigned char *self)
     return ((float *)(self + 0x1c))[0];
 }
 
-int fn_8030528C(unsigned char *self, int r30, int r31, int r32)
+void fn_8030528C(unsigned char *self, int r30, int r31, int r32)
 {
     int x = 1;
     unsigned int v = (unsigned int)self;
@@ -569,7 +573,6 @@ int fn_8030528C(unsigned char *self, int r30, int r31, int r32)
             *(void **)(self + 4) = (void *)r32;
         }
     }
-    return 0;
 }
 
 #pragma pop
