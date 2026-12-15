@@ -37,7 +37,6 @@ extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern float lbl_8055C6B8;
-extern void *lbl_80475E00[4];
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern int fn_80391B50(void *, int, float);
