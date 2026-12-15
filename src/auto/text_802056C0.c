@@ -15,7 +15,7 @@ extern float lbl_8055C00C;
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(char *, ...);
 
-static void report(int idx, char *buf)
+static int report(int idx, char *buf)
 {
     W4 names;
     names = *(const W4 *)&lbl_80473A48;
@@ -25,13 +25,20 @@ static void report(int idx, char *buf)
     }
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
+    return 0;
+}
+
+static float to_byte(int v)
+{
+    struct { int i; float f; } c;
+    c.f = (float)v;
+    return (char)c.i;
 }
 
 int fn_802056C0(int *self)
 {
     int res;
     char buf[64];
-    W4 names;
     int *p;
     int v;
 
@@ -44,28 +51,15 @@ int fn_802056C0(int *self)
         return 0;
     }
     if (self[0] == 0) {
-        res = self[1];
+        res = *(int *)((char *)self + 4);
     } else {
-        names = *(const W4 *)&lbl_80473A48;
-        sprintf(buf, lbl_8049D6D8, ((char **)&names)[self[0]]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf);
-        }
-        OSReport(lbl_8049D6C8, buf);
-        OSReport(lbl_80555040);
-        res = 0;
+        res = report(self[0], buf);
     }
     fn_801164E0(p, res);
     if (self[0] == 1) {
         v = (int)*(float *)((char *)self + 4);
     } else {
-        names = *(const W4 *)&lbl_80473A48;
-        sprintf(buf, lbl_8049D6D8, ((char **)&names)[self[0]]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf);
-        }
-        OSReport(lbl_8049D6C8, buf);
-        OSReport(lbl_80555040);
+        report(self[0], buf);
         v = (int)lbl_8055C00C;
     }
     fn_801164E0(p, v);
