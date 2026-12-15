@@ -81,6 +81,58 @@ void* fn_80350E5C(void* object)
 {
     return (char*)object + 0x9C;
 }
+
+extern char lbl_804B03E4[], lbl_804B03BC[];
+extern float lbl_8055EA80;
+extern void GXGetProjectionv(float *);
+extern void PSMTXMultVec(void *, void *, void *);
+extern int fn_8037F898(void *);
+extern void fn_80352164(float *, float, float, float, float, float, float, float, float, float, float, float, float);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void *fn_8035172C(char *self, char *out)
+{
+    float proj[4];
+    float v[3];
+    float s;
+
+    if (out == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B03E4, 0x7b, lbl_804B03BC, 0);
+    }
+    fn_80352164((float *)out, *(float *)self, *(float *)(self + 4), *(float *)(self + 8),
+                *(float *)(self + 0xc), *(float *)(self + 0x10), *(float *)(self + 0x14),
+                *(float *)(self + 0x18), *(float *)(self + 0x1c), *(float *)(self + 0x20),
+                *(float *)(self + 0x24), *(float *)(self + 0x28), *(float *)(self + 0x2c));
+    if (lbl_8055EA80 == *(float *)(self + 0x88)) {
+        *(float *)(out + 0x2c) = *(float *)(out + 0x2c) + *(float *)(self + 0x88);
+        return out;
+    }
+    GXGetProjectionv(proj);
+    switch ((int)proj[0]) {
+    case 1:
+        *(float *)(out + 0x2c) += *(float *)(self + 0x88);
+        break;
+    case 0:
+        PSMTXMultVec(self, self + 0x8c, v);
+        if (fn_8037F898(v) != 0) {
+            s = *(float *)(self + 0x88);
+            if (v[2] >= lbl_8055EA80) {
+                *(float *)(out + 0xc) = v[0] * s + *(float *)(out + 0xc);
+                *(float *)(out + 0x1c) = v[1] * s + *(float *)(out + 0x1c);
+                *(float *)(out + 0x2c) = v[2] * s + *(float *)(out + 0x2c);
+            } else {
+                *(float *)(out + 0xc) = *(float *)(out + 0xc) - v[0] * s;
+                *(float *)(out + 0x1c) = *(float *)(out + 0x1c) - v[1] * s;
+                *(float *)(out + 0x2c) = *(float *)(out + 0x2c) - v[2] * s;
+            }
+        }
+        break;
+    default:
+        *(float *)(out + 0x2c) += *(float *)(self + 0x88);
+        break;
+    }
+    return out;
+}
+
 #pragma pop
 
 // --- auto/text_80350E64.c
@@ -231,15 +283,15 @@ extern void fn_8035CBD4(float *, void *, float *, void *);
 void fn_80352C94(float *self, void *a, unsigned int flags)
 {
     unsigned int addr = (unsigned int)a;
-    int ok, f1, f2, f3, f4, f5, f6;
+    int f1, f2, f3, f4, f5, f6, ok;
 
-    ok = 1;
     f1 = 1;
     f2 = 1;
     f3 = 1;
     f4 = 1;
     f5 = 1;
     f6 = 1;
+    ok = 1;
     if ((addr & 0xff000000) != 0x80000000) {
         ok = 0;
     }
@@ -294,6 +346,21 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
 
 // --- auto/text_803521A8.c
 #pragma push
+extern float lbl_8055EA68;
+
+static inline void fn_803521A8_col(float *out, float cos, float sin, float mtx[3][4], float tx, float ty)
+{
+    float v, one;
+    int i, j;
+
+    for (i = 0; i < 3; i++) {
+        one = lbl_8055EA68 - cos;
+        v = mtx[i][0] * sin;
+        v = mtx[i][1] * sin;
+        v = mtx[i][3] * sin;
+        out[0] = v;
+    }
+}
 
 #pragma pop
 
