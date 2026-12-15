@@ -16,33 +16,55 @@ typedef struct {
     float f34;
 } AnmSys;
 
+static void release_anm(void* obj)
+{
+    ((void (**)(void*))(*(void***)obj))[0x34 / 4](obj);
+}
+
+static void update_list(void** arr, int n)
+{
+    int i;
+
+    for (i = 0; i < n; i++) {
+        if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(arr[i], 4)) {
+            release_anm(arr[i]);
+        }
+    }
+}
+
 extern int TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(void* obj, int flag);
 extern const float lbl_8055CA88;
+typedef void (*ReleaseFn)(void*);
 void fn_80246440(AnmSys* p)
 {
     int i;
+    int n;
     void** arr;
 
-    for (i = 0; i < p->count; i++) {
+    n = p->count;
+    for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->anms[i], 4)) {
-            ((void (**)(void*))*(void***)p->anms[i])[0x34 / 4]((void*)p->anms[i]);
+            ((ReleaseFn*)(*(void***)p->anms[i]))[0x34 / 4]((void*)p->anms[i]);
         }
     }
-    for (i = 0; i < p->count1c; i++) {
+    n = p->count1c;
+    for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->unk1c[i], 4)) {
-            ((void (**)(void*))*(void***)p->unk1c[i])[0x34 / 4]((void*)p->unk1c[i]);
+            ((ReleaseFn*)(*(void***)p->unk1c[i]))[0x34 / 4]((void*)p->unk1c[i]);
         }
     }
-    for (i = 0; i < p->count24; i++) {
+    n = p->count24;
+    for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->unk24[i], 4)) {
-            ((void (**)(void*))*(void***)p->unk24[i])[0x34 / 4]((void*)p->unk24[i]);
+            ((ReleaseFn*)(*(void***)p->unk24[i]))[0x34 / 4]((void*)p->unk24[i]);
         }
     }
-    for (i = 0; i < p->count2c; i++) {
+    n = p->count2c;
+    for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->unk2c[i], 4)) {
-            ((void (**)(void*))*(void***)p->unk2c[i])[0x34 / 4]((void*)p->unk2c[i]);
+            ((ReleaseFn*)(*(void***)p->unk2c[i]))[0x34 / 4]((void*)p->unk2c[i]);
         }
     }
     p->f34 = lbl_8055CA88;
-    p->h10w = 0x10000 - 1;
+    p->h10w = 0xFFFF;
 }
