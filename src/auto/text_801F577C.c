@@ -12,7 +12,7 @@ extern char lbl_8049D6C8[];
 extern char lbl_80473910[];
 extern char *lbl_80555040;
 typedef struct { char *p[4]; } Tab801F577C;
-extern int (*lbl_805575D8)(char *, char *);
+extern void (*lbl_805575D8)(void *, char *);
 extern int lbl_805575DC;
 extern void **lbl_80557778;
 int fn_801F577C(char *arg, int flag)
