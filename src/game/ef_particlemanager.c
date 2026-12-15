@@ -196,19 +196,19 @@ static inline int fn_803770D4_check(unsigned int a)
         r9 = 0;
     if (r9 != 0)
         goto chk3;
-    if ((a & 0x40000000) == 0)
+    if ((a & 0xFF000000) != 0x40000000)
         r8 = 0;
     if (r8 != 0)
         goto chk4;
-    if ((a & 0x3f000000) != 0x01000000)
+    if ((a & 0xFF800000) != 0x3F000000)
         r7 = 0;
     if (r7 != 0)
         goto chk5;
-    if ((a & 0x30000000) != 0x10000000)
+    if ((a & 0xF8000000) != 0x30000000)
         r6 = 0;
     if (r6 != 0)
         goto chk6;
-    if ((a & 0x20000000) == 0)
+    if ((a & 0xFFFFC000) != 0x20000000)
         r5 = 0;
 chk2:
 chk3:
