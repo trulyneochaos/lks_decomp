@@ -40,33 +40,39 @@ int fn_80203704(void *self)
     base = fn_800AEE70();
     for (i = 0; i < 0x1e; i++) {
         obj = fn_800B4634(base, i);
-        if (obj != 0 && *(int *)((char *)obj + 0x288) != 0 && fn_800EBD64() != 0x3ee) {
-            k = (*(int (**)(void *))(*(unsigned char **)obj + 0x44))(obj);
-            if (k != 0x3ec && k != 0x3e9) {
-                fn_800EC8F4(obj, &cur);
-                dist = PSVECSquareDistance(&pos, &cur);
-                if (lbl_8055C00C == dist) {
-                } else if (dist < lbl_8055C00C) {
-                    OSReport(lbl_80498F76);
-                    dist = lbl_8055C00C;
-                } else if (__fpclassifyf(dist) == 1) {
-                    OSReport(lbl_80498F60);
-                    dist = lbl_8055C00C;
-                } else {
-                    if (!(lbl_8055C00C < dist)) {
-                        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
-                    }
-                    if (lbl_8055C00C < dist) {
-                        dist = dist * FrSqrt__Q24nw4r4mathFf(dist);
-                    } else {
-                        dist = lbl_8055C00C;
-                    }
-                }
-                if (best < dist) {
-                    pos = cur;
-                    best = dist;
-                }
+        if (obj == 0)
+            continue;
+        if (*(int *)((char *)obj + 0x288) == 0)
+            continue;
+        if (fn_800EBD64() == 0x3ee)
+            continue;
+        k = (*(int (**)(void *))(*(unsigned char **)obj + 0x44))(obj);
+        if ((unsigned int)k == 0x3ec)
+            continue;
+        if ((unsigned int)k == 0x3e9)
+            continue;
+        fn_800EC8F4(obj, &cur);
+        dist = PSVECSquareDistance(&pos, &cur);
+        if (lbl_8055C00C == dist) {
+        } else if (dist < lbl_8055C00C) {
+            OSReport(lbl_80498F76);
+            dist = lbl_8055C00C;
+        } else if (__fpclassifyf(dist) == 1) {
+            OSReport(lbl_80498F60);
+            dist = lbl_8055C00C;
+        } else {
+            if (!(lbl_8055C00C < dist)) {
+                Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
             }
+            if (lbl_8055C00C < dist) {
+                dist = dist * FrSqrt__Q24nw4r4mathFf(dist);
+            } else {
+                dist = lbl_8055C00C;
+            }
+        }
+        if (best < dist) {
+            pos = cur;
+            best = dist;
         }
     }
     fn_80181410(self, &pos);
