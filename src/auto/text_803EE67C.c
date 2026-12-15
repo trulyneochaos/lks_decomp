@@ -135,6 +135,9 @@ extern unsigned char* lbl_80557410;
 extern unsigned char appl_trace_level;
 extern unsigned char bta_dm_cb[];
 extern unsigned char bta_hh_cb[];
+extern unsigned int HID_HostWriteDev(unsigned char handle, unsigned char type, unsigned char param, unsigned short data, unsigned char report_id, unsigned int buf);
+extern char lbl_804C9578[];
+extern char lbl_804C9594[];
 extern char lbl_804C9268[];
 extern char lbl_804C9298[];
 extern unsigned char* lbl_80557408;
@@ -2759,6 +2762,55 @@ void btm_acl_timeout(P80544C58* p) {
         m.w8 = 0;
         G80544C58->cb = 0;
         if (cb != 0) cb(&m);
+    }
+}
+
+typedef unsigned short UINT16;
+typedef unsigned int UINT32;
+typedef unsigned char UINT8;
+typedef UINT8 *BD_ADDR;
+UINT16 btm_get_max_packet_size(BD_ADDR addr)
+{
+    UINT8 *p = btm_cb + 0x34;
+    UINT8 *p_dev = 0;
+    UINT32 i;
+
+    for (i = 0; i < 4; i++, p += 0x11c) {
+        if (p[0x119] != 0 && memcmp(p + 8, addr, 6) == 0) {
+            p_dev = p;
+            break;
+        }
+    }
+
+    {
+        UINT16 pkt_types = 0;
+        UINT16 pkt_size = 0;
+
+        if (p_dev != 0) {
+            pkt_types = *(UINT16*)(p_dev + 2);
+        } else if (memcmp(btm_cb + 0x630, addr, 6) == 0) {
+            pkt_types = *(UINT16*)(btm_cb + 0x654);
+        }
+
+        if (pkt_types != 0) {
+            if (!(pkt_types & (1 << 13))) pkt_size = 0x3fd;
+            else if (!(pkt_types & (1 << 12))) pkt_size = 0x2a7;
+            else if (!(pkt_types & (1 << 9))) pkt_size = 0x228;
+            else if (pkt_types & (1 << 15)) pkt_size = 0x153;
+            else if (!(pkt_types & (1 << 8))) pkt_size = 0x16f;
+            else if (pkt_types & (1 << 14)) pkt_size = 0xe0;
+            else if (pkt_types & (1 << 11)) pkt_size = 0xb7;
+            else if (pkt_types & (1 << 10)) pkt_size = 0x79;
+            else if (!(pkt_types & (1 << 2))) pkt_size = 0x53;
+            else if (!(pkt_types & (1 << 1))) pkt_size = 0x36;
+            else if (pkt_types & (1 << 4)) pkt_size = 0x1b;
+            else if (pkt_types & (1 << 3)) pkt_size = 0x11;
+        }
+
+        if (pkt_size == 0x3fd && *(UINT16*)(btu_cb + 0x7c) == 0x3f9)
+            pkt_size = 0x3f9;
+
+        return pkt_size;
     }
 }
 
