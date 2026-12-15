@@ -2685,42 +2685,49 @@ void sdpu_release_ccb(unsigned char *self)
     self[0] = 0;
 }
 
-unsigned char *sdpu_build_attrib_entry(unsigned char *p_out, unsigned char *p_attr)
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+unsigned char *sdpu_build_attrib_entry(unsigned char *p, unsigned char *a)
 {
-    unsigned int len;
-    unsigned char *val;
-    unsigned int i;
+    U32 len;
+    U32 i;
+    U8 type;
 
-    p_out[0] = 9;
-    p_out[1] = (unsigned char)(*(unsigned short *)(p_attr + 8) >> 8);
-    p_out[2] = *(unsigned char *)(p_attr + 8);
-    p_out += 3;
-
-    switch (p_attr[10]) {
+    *p++ = 9;
+    *p++ = (U8)(*(U16 *)(a + 8) >> 8);
+    *p++ = (U8)(*(U16 *)(a + 8));
+    type = *(U8 *)(a + 10);
+    switch (type) {
     case 4:
-        p_out[0] = (unsigned char)(((p_attr[10] << 3) | 5));
-        p_out += 1;
-        p_out[0] = (unsigned char)*(unsigned int *)p_attr;
-        p_out += 1;
-        val = *(unsigned char **)(p_attr + 4);
-        len = *(unsigned int *)p_attr;
-        for (i = 0; i < len; i++) {
-            *p_out++ = val[i];
-        }
-        break;
+    case 6:
+    case 7:
+    case 8:
+        *p++ = (U8)((type << 3) | 5);
+        *p = (U8)*(U32 *)a;
+        goto copy;
     default:
-        p_out[0] = (unsigned char)(((p_attr[10] << 3) | 5));
-        p_out += 1;
-        p_out[0] = (unsigned char)*(unsigned int *)p_attr;
-        p_out += 1;
-        val = *(unsigned char **)(p_attr + 4);
-        len = *(unsigned int *)p_attr;
-        for (i = 0; i < len; i++) {
-            *p_out++ = val[i];
+        switch (*(U32 *)a) {
+        case 1: *p++ = (U8)(type << 3); goto done;
+        case 2: *p++ = (U8)((type << 3) | 1); goto done;
+        case 4: *p++ = (U8)((type << 3) | 2); goto done;
+        case 8: *p++ = (U8)((type << 3) | 3); goto done;
+        case 16: *p++ = (U8)((type << 3) | 4); goto done;
+        default:
+            *p++ = (U8)((type << 3) | 5);
+            goto copy;
         }
-        break;
     }
-    return p_out;
+copy:
+    {
+        U8 *vp = *(U8 **)(a + 4);
+        len = *(U32 *)a;
+        for (i = 0; i < len; i++) {
+            *p++ = vp[i];
+        }
+    }
+done:
+    return p;
 }
 
 #pragma global_optimizer off
@@ -3392,6 +3399,42 @@ int WPADSaveConfig(void (*callback)(int))
         callback(2);
     return mode;
 }
+
+extern char lbl_804CEFC0[];
+void WPADSetAutoSamplingBuf(int chan, void *buf, unsigned int len)
+{
+    unsigned char *p;
+    int err;
+    int size;
+    int i;
+
+    DEBUGPrint(lbl_804CEFC0);
+    err = OSDisableInterrupts();
+    p = _wpdcb[chan];
+    size = 0x2a;
+    i = -4;
+    if (*(int *)(p + 0x8bc) == -1) {
+        i = -1;
+        switch (*(int *)(p + 0x8b8)) {
+        case 0: case 1: case 2: size = 0x2a; break;
+        case 3: case 4: case 5: size = 0x32; break;
+        case 6: case 7: case 8: size = 0x36; break;
+        default: size = 0x5a; break;
+        }
+    }
+    if (buf != 0) {
+        unsigned int j;
+        memset(buf, 0, size * len);
+        for (j = 0; j < len; j++) {
+            *((unsigned char *)buf + j * size + 0x29) = (unsigned char)i;
+        }
+    }
+    *(int *)(p + 0x8b0) = -1;
+    *(int *)(p + 0x8b4) = (int)len;
+    *(int *)(p + 0x8ac) = (int)buf;
+    OSRestoreInterrupts(err);
+}
+
 #pragma global_optimizer reset
 unsigned int WPADGetLatestIndexInBuf(int index)
 {
@@ -3434,6 +3477,39 @@ void WPADiExcludeButton(void *a)
             p[0x65] = v;
         }
     }
+    OSRestoreInterrupts(enabled);
+}
+
+void WPADiCopyOut(void *chanp)
+{
+    unsigned char *cb = _wpdcb[(int)chanp];
+    int enabled;
+    unsigned char *p;
+
+    enabled = OSDisableInterrupts();
+    p = cb + 0xa0 + (cb[0x8c8] ? 0 : 0x60);
+    if (cb[0x8ac] == 0) {
+        goto out;
+    }
+    if (*(int *)(cb + 0x8b0) + 1 < *(int *)(cb + 0x8b4)) {
+        *(int *)(cb + 0x8b0) = *(int *)(cb + 0x8b0) + 1;
+    } else {
+        *(int *)(cb + 0x8b0) = 0;
+    }
+    if (*(int *)(cb + 0x8b8) < 3) {
+        memcpy(cb + 0x8ac + *(int *)(cb + 0x8b0) * 0x2a, cb + 0x8ac, 0x2a);
+    } else if (*(int *)(cb + 0x8b8) < 6) {
+        memcpy(cb + 0x8ac + *(int *)(cb + 0x8b0) * 0x32, cb + 0x8ac, (signed char)p[0x29] ? 0x2a : 0x32);
+    } else if (*(int *)(cb + 0x8b8) < 9) {
+        memcpy(cb + 0x8ac + *(int *)(cb + 0x8b0) * 0x36, cb + 0x8ac, (signed char)p[0x29] ? 0x2a : 0x36);
+    } else {
+        memcpy(cb + 0x8ac + *(int *)(cb + 0x8b0) * 0x5a, cb + 0x8ac, (signed char)p[0x29] ? 0x2a : 0x5a);
+    }
+    if (*(void **)(cb + 0x8a8) != 0) {
+        ((void (*)(void *)) * (void **)(cb + 0x8a8))(chanp);
+    }
+out:
+    *(unsigned short *)(cb + 0x984) = *(unsigned short *)(cb + 0x984) + 1;
     OSRestoreInterrupts(enabled);
 }
 
@@ -3577,7 +3653,7 @@ extern unsigned char wpdcb_base[];
 void abortInitExtension(int chan, int result)
 {
     unsigned char *p;
-    int level = -1;
+    int level;
 
     p = _wpdcb[chan];
     if (result != 0) {
