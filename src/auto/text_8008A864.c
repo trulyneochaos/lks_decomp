@@ -3,12 +3,12 @@
 
 void fn_8008A5F0(void *p);
 void fn_8008A4D4(void *p, int v);
-void fn_8008A864(char *p, char v) {
-    p[0] = v;
-    p[1] = v;
+void fn_8008A864(void *p, unsigned char v) {
+    ((char*)p)[0] = v;
+    ((char*)p)[1] = v;
 }
 
-void fn_8008A870(char *p, char v) { p[1] = v; }
+void fn_8008A870(void *p, unsigned char v) { ((char*)p)[1] = v; }
 
 void fn_8008A878(unsigned char *p) {
     if (p[1] == 0) return;
