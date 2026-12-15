@@ -1692,12 +1692,12 @@ void cbForStateCheckID1(unsigned int intType)
         } else {
             valid = 0;
         }
-        if (!valid) {
-            *(unsigned int *)(executing_80557F10 + 0xc) = 6;
-            MotorState_80557EF0 = 1;
-            if (WaitingForCoverOpen_80557EA4 == 0 && WaitingForCoverClose_80557EA8 == 0) {
-                return;
-            }
+        if (valid) {
+            return;
+        }
+        *(unsigned int *)(executing_80557F10 + 0xc) = 6;
+        MotorState_80557EF0 = 1;
+        if (WaitingForCoverOpen_80557EA4 != 0 || WaitingForCoverClose_80557EA8 != 0) {
             WaitingForCoverOpen_80557EA4 = 1;
             OSCreateAlarm((int*)CoverAlarm_804F6A80);
             OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
@@ -1908,6 +1908,9 @@ extern int WaitingForCoverOpen;
 extern unsigned int WaitingForCoverClose_80557EA8;
 extern unsigned int WaitingForCoverOpen_80557EA4;
 extern char CoverAlarm_804F6A80[];
+extern int MotorState_80557EF0;
+extern unsigned int executing_80557F10;
+extern unsigned int CurrCommand_80557F04;
 int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
 {
     extern unsigned int executing_80557F10;
