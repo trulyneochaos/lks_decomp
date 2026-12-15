@@ -140,20 +140,6 @@ char *fn_8028DFE0(S8028DFE0 *self, unsigned int i)
 
 // --- auto/text_8028E1A4.c
 #pragma push
-typedef struct S8028E1A4_vt { char pad[0xc]; int (*f0c)(void *, int); int (*f10)(void *); } S8028E1A4_vt;
-typedef struct S8028E1A4_o { S8028E1A4_vt *vt; } S8028E1A4_o;
-typedef struct S8028E1A4_tbl { unsigned int count; struct { int a; int b; } e[1]; } S8028E1A4_tbl;
-typedef struct S8028E1A4 {
-    char pad[0x10];
-    S8028E1A4_o *a10;
-    S8028E1A4_tbl *a14;
-    S8028E1A4_o *a18;
-} S8028E1A4;
-extern char lbl_8047D2B8[];
-extern int fn_80289F6C(void *, int, void *);
-extern int fn_80289F74(void *, int, int, void *);
-extern int fn_80289F64(void *, int, int, void *);
-extern void fn_8045BED0(const char *, int, const char *, ...);
 
 #pragma pop
 
