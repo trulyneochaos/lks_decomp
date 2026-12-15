@@ -296,6 +296,7 @@ struct DtorObj {
     virtual float v33(); virtual float v34();
 };
 extern "C" void fn_8043DB50(void);
+struct Tmp { unsigned char pad[0xfd]; unsigned char flags; unsigned char pad2[2]; };
 extern "C" void fn_804446F8(DtorObj *self, int deleting)
 {
     if (self == 0)
@@ -312,7 +313,6 @@ extern "C" void fn_804446F8(DtorObj *self, int deleting)
         float f2 = (float)(MEMGetArena() - 0x80000000u);
         unsigned int g = (unsigned int)MEMGetArena();
         double d = *(double *)((char *)(*(char **)((char *)self + 0xe0)) + 0x5e18);
-        /* v1 again */
         (*(DtorObj **)((char *)self + 0xe0))->v1();
         *(float *)((char *)self + 0xe8) = f2;
         *(float *)((char *)self + 0xe4) = (float)((double)((float)(g - 0x80000000u)) - d);
