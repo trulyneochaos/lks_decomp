@@ -8,7 +8,7 @@ extern const char lbl_8045C666[];
 extern int fn_80052AA4(const int *entry);
 extern void *fn_8005631C(void *manager, int id);
 extern int fn_80056290(void *manager, int id);
-extern char *fn_8014CF58();
+extern short *fn_8014CF58();
 extern void fn_8014CF78();
 extern void fn_8014CF90();
 extern void fn_8014CFA8();
@@ -28,6 +28,8 @@ extern int fn_80056290();
 extern void *fn_80207C74();
 extern short fn_80208F94();
 extern signed char fn_80060340();
+#pragma use_lmw_stmw on
+extern void OSReport();
 int fn_80052884(char *self, int idx)
 {
     void *obj;
