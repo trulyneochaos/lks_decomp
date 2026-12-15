@@ -43,9 +43,11 @@ extern char lbl_804A8F54[];
 extern char lbl_804A8F30[];
 void fn_8027BAC0(char *self)
 {
-    int level = OSDisableInterrupts();
+    volatile int level = OSDisableInterrupts();
     char *node;
     char *cur;
+    char *p;
+    char *q;
 
     if (*(unsigned char *)(self + 0x10) == 0) {
         OSRestoreInterrupts(level);
@@ -57,41 +59,42 @@ void fn_8027BAC0(char *self)
         if (cur == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F54, 0x23d, lbl_804A8F30);
         }
-        {
-            char *p = cur - 0xf4;
-            if (*(void **)(p + 0xec) != 0) {
-                fn_80299C8C(*(void **)(p + 0xec));
-                fn_80299908(*(void **)(p + 0xec));
-                *(void **)(p + 0xec) = 0;
-                *(unsigned char *)(p + 0x36) = 0;
-                *(unsigned char *)(p + 0x35) = 0;
-                if (*(void **)(p + 0xdc) != 0) {
-                    (*(void (**)(void *, int))(p + 0xdc))(p, 0);
-                }
-                if (*(void **)(p + 0xe4) != 0) {
-                    char *q = *(char **)(p + 0xe4);
-                    (*(void (***)(void *, void *))q)[3](q, *(void **)(p + 0xe8));
-                }
-                if (*(unsigned char *)(p + 0x37) != 0) {
-                    *(unsigned char *)(p + 0x37) = 0;
-                    if (lbl_80557AB8[0] == 0) {
-                        *(int *)(lbl_804DFA18 + 8) = 0;
-                        *(int *)(lbl_804DFA18 + 0xc) = 0;
-                        *(int *)(lbl_804DFA18 + 0) = 0;
-                        *(int *)(lbl_804DFA18 + 4) = 0;
-                        *(char **)(lbl_804DFA18 + 8) = lbl_804DFA18 + 8;
-                        *(char **)(lbl_804DFA18 + 0xc) = lbl_804DFA18 + 8;
-                        lbl_804DFA18[0x10] = 0;
-                        *(int *)(lbl_804DFA18 + 0x14) = 0;
-                        __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
-                        lbl_80557AB8[0] = 0;
-                    }
-                    lbl_80557AB8[0] = 0;
+        p = cur - 0xf4;
+        if (*(void **)(p + 0xec) != 0) {
+            fn_80299C8C(*(void **)(p + 0xec));
+            fn_80299908(*(void **)(p + 0xec));
+            *(void **)(p + 0xec) = 0;
+            *(char *)(p + 0x35) = 0;
+            *(char *)(p + 0x36) = 0;
+            if (*(void (**)(void *, int, void *))(p + 0xdc) != 0) {
+                (*(void (**)(void *, int, void *))(p + 0xdc))(p, 0, *(void **)(p + 0xe0));
+            }
+            q = *(char **)(p + 0xe4);
+            if (q != 0) {
+                void (**vt)(void *, void *) = *(void (***)(void *, void *))q;
+                vt[3](q, *(void **)(p + 0xe8));
+            }
+            if (*(char *)(p + 0x37) != 0) {
+                *(char *)(p + 0x37) = 0;
+                if (lbl_80557AB8[0] == 0) {
+                    *(volatile int *)(lbl_804DFA18 + 8) = 0;
+                    *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
+                    *(volatile int *)(lbl_804DFA18 + 0) = 0;
+                    *(volatile int *)(lbl_804DFA18 + 4) = 0;
+                    *(volatile char **)(lbl_804DFA18 + 8) = lbl_804DFA18 + 8;
+                    *(volatile char **)(lbl_804DFA18 + 0xc) = lbl_804DFA18 + 8;
+                    lbl_804DFA18[0x10] = 0;
+                    *(volatile int *)(lbl_804DFA18 + 0x14) = 0;
+                    __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
+                    lbl_80557AB8[0] = 1;
                 }
                 if (p == 0) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
                 }
                 Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DFA18 + 4, p + 0xf4);
+                if (p != 0) {
+                    FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, p);
+                }
             }
         }
     }
@@ -259,8 +262,6 @@ void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, vo
 void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
 extern char lbl_804A8F24[];
 extern char lbl_804A8F00[];
-extern char lbl_80557AB8[];
-extern char lbl_80557AB8[];
 extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
 void fn_8027C79C(char *self)
@@ -360,12 +361,12 @@ void fn_8027C924(char *self, int kind, char *unit)
     }
     switch (kind) {
     case 2:
+        flag = 2;
         fn_80299908(self);
-        flag = 3;
         break;
     case 3:
+        flag = 3;
         fn_80299908(self);
-        flag = 2;
         break;
     case 0:
     case 1:
