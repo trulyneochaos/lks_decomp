@@ -3,6 +3,7 @@
 
 // --- auto/text_803739C8.c
 #pragma push
+#pragma use_lmw_stmw on
 static inline int fn_803739C8_check(unsigned int a)
 {
     int r5 = 1;
@@ -41,6 +42,7 @@ chk5:
 chk6:
     return r5;
 }
+#pragma use_lmw_stmw off
 #pragma pop
 
 // --- auto/text_80373B98.c
@@ -82,6 +84,35 @@ static inline int fn_80373B98_check(void *p, int line)
     Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, lbl_80491764 + 0x17, p);
 ok:
     return r4 + r5 + r6 + r7 + r8 + r9;
+}
+
+extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+extern char lbl_804B0D44[];
+extern char lbl_804B0D20[];
+extern char lbl_804B0DF4[];
+extern char lbl_804B0DB8[];
+int fn_803739C8(char *self, void *p)
+{
+    char *node;
+
+    if (fn_803739C8_check((unsigned int)p) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x39, lbl_80491764 + 0x17, p);
+    }
+    node = *(char **)((char *)p + 0xc8);
+    if (*(int *)(node + 0x10) == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
+    }
+    if (--*(int *)(node + 0x10) == 0 && *(int *)(node + 0xc) == 2) {
+        (*(void (**)(void *))(*(char **)(node + 0x1c) + 8))(node);
+    }
+    if (*(unsigned short *)(self + 0x40) < *(unsigned short *)(self + 0x50)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0DF4, 0x86, lbl_804B0DB8);
+    }
+    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x38, p);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x44, p);
+    *(int *)((char *)p + 0xc) = 3;
+    return 1;
 }
 
 unsigned int fn_80373B98(char *self)
@@ -344,6 +375,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
     unsigned char *mb = (unsigned char *)b;
     unsigned char *mc = (unsigned char *)c;
     float v[3];
+    float mag;
 
     fn_803770D4_check(a, 0x333, (const char *)0x80491764 + 0x475, a);
     fn_803770D4_check(b, 0x334, (const char *)0x80491764 + 0x4a6, b);
@@ -358,7 +390,8 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
         v[0] -= *(float *)(self + 0x7c);
         v[1] -= *(float *)(self + 0x80);
         v[2] -= *(float *)(self + 0x84);
-        if (PSVECMag(v) > *(float *)(self + 0x78)) {
+        mag = PSVECMag(v);
+        if (mag > *(float *)(self + 0x78)) {
             fn_803770D4_scale(mb, self);
             fn_803770D4_scale(mc, self);
         } else {
