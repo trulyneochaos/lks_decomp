@@ -2426,6 +2426,7 @@ void PORT_StartInd(void *self);
 void PORT_ControlCnf();
 extern void btm_sec_mx_access_request(unsigned char *, int, int, int, unsigned int, void *, void *);
 extern void rfc_sec_check_complete(void *, unsigned char *, unsigned char);
+extern void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
 extern const char lbl_804CDAFC[];
 extern const char lbl_804CDB1C[];
 extern void PORT_ControlInd(unsigned char *, int, unsigned char *);
