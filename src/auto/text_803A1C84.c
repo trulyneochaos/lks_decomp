@@ -1201,6 +1201,7 @@ extern volatile int RunQueueHint_80557DD4;
 extern int SelectThread(int);
 extern void UnsetRun(char *thread);
 extern char RunQueue_804F1410[];
+extern volatile int RunQueueBits_80557DD8;
 void __OSUnlockAllMutex(char *);
 typedef struct OSThread {
     struct OSThread* next;
