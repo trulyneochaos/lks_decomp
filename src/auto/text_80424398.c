@@ -30,6 +30,9 @@ extern void BTA_Init(void);
 extern int _initialized;
 extern unsigned char _sensorBarPos;
 extern unsigned char _wcb[];
+typedef struct WUDMoveDevList { unsigned char *devInfo; struct WUDMoveDevList *prev; struct WUDMoveDevList *next; } WUDMoveDevList;
+typedef struct WUDMoveCB { unsigned char pad0[0x64]; WUDMoveDevList *stdListHead; WUDMoveDevList *stdListTail; WUDMoveDevList stdList[10]; } WUDMoveCB;
+extern WUDMoveCB _wcbType;
 static inline unsigned char *WUDiGetDevByIdx(int idx)
 {
     unsigned char *base = _wcb;
@@ -2973,20 +2976,20 @@ extern void WUDStoredLinkKeyCallback(void);
 extern void *WUDiGetDevInfo(void *key);
 int WUDiClearUnregisteredDevice(void)
 {
-    unsigned char *wcb = _wcb;
-    int i;
-    unsigned char *dev;
     void *info;
+    unsigned char *dev;
     int level;
-    int ret = 2;
+    unsigned char *wcb;
+    int i;
 
+    wcb = _wcb;
     if (wcb[0xe] == 0) {
         for (i = 0; i < 16; i++) {
             level = OSDisableInterrupts();
             if (i >= 0 && i < 10)
                 dev = wcb + i * 0x60 + 0xe4;
             else
-                dev = _wcb + 0x4a4 + (i - 10) * 0x60;
+                dev = ((unsigned char (*)[0x60])(wcb + 0x4a4))[i - 10];
             OSRestoreInterrupts(level);
             if (dev[0x59] != 0) {
                 if (dev[0x5c] == 1) {
@@ -3005,9 +3008,9 @@ int WUDiClearUnregisteredDevice(void)
                 }
             }
         }
-        ret = 3;
+        return 3;
     }
-    return ret;
+    return 2;
 }
 
 extern void EnableStackHandler(void);
@@ -3414,6 +3417,73 @@ void* WUDiGetNewDevInfo(void)
     }
     OSRestoreInterrupts(level);
     return result;
+}
+
+void WUDiMoveTopSmpDevInfoPtr(unsigned char* pInfo)
+{
+    int level;
+    unsigned char *node;
+    unsigned char *base;
+    int i;
+
+    base = _wcb;
+    level = OSDisableInterrupts();
+    node = base;
+    for (i = 0; i < 6; i++, node += 0xc) {
+        if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, pInfo + 0x40, 6) == 0) {
+            node = base + i * 0xc;
+            if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, **(unsigned char***)(base + 0x14), 6) == 0) {
+                *(unsigned char**)(*(unsigned char**)(node + 0x20) + 8) = *(unsigned char**)(node + 0x24);
+            } else {
+                *(unsigned char**)(*(unsigned char**)(node + 0x24) + 4) = *(unsigned char**)(node + 0x20);
+            }
+            if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, **(unsigned char***)(base + 0x18), 6) == 0) {
+                *(unsigned char**)(base + 0x18) = *(unsigned char**)(node + 0x20);
+            } else {
+                *(unsigned char**)(*(unsigned char**)(node + 0x20) + 4) = *(unsigned char**)(node + 0x24);
+            }
+            *(unsigned char**)(node + 0x24) = *(unsigned char**)(base + 0x14);
+            *(unsigned char**)(*(unsigned char**)(base + 0x14) + 4) = *(unsigned char**)(node + 0x1c);
+            *(unsigned char**)(base + 0x14) = *(unsigned char**)(node + 0x1c);
+            *(unsigned char**)(node + 0x20) = 0;
+            break;
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
+void WUDiMoveBottomSmpDevInfoPtr(unsigned char* pInfo)
+{
+    int level;
+    unsigned char *node;
+    unsigned char *base;
+    int i;
+
+    base = _wcb;
+    level = OSDisableInterrupts();
+    node = base;
+    for (i = 0; i < 6; i++, node += 0xc) {
+        if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, pInfo + 0x40, 6) == 0) {
+            node = base + i * 0xc;
+            if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, **(unsigned char***)(base + 0x18), 6) == 0) {
+                *(unsigned char**)(*(unsigned char**)(node + 0x24) + 4) = *(unsigned char**)(node + 0x20);
+            } else {
+                *(unsigned char**)(*(unsigned char**)(node + 0x20) + 8) = *(unsigned char**)(node + 0x24);
+            }
+            if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, **(unsigned char***)(base + 0x14), 6) == 0) {
+                *(unsigned char**)(base + 0x14) = *(unsigned char**)(node + 0x24);
+            } else {
+                *(unsigned char**)(*(unsigned char**)(node + 0x24) + 8) = *(unsigned char**)(node + 0x20);
+            }
+            *(unsigned char**)(base + 0x18) = *(unsigned char**)(node + 0x1c);
+            *(unsigned char**)(*(unsigned char**)(base + 0x18) + 4) = *(unsigned char**)(node + 0x20);
+            *(unsigned char**)(node + 0x20) = *(unsigned char**)(base + 0x18);
+            *(unsigned char**)(node + 0x24) = 0;
+            *(unsigned char**)(node + 0x20) = 0;
+            break;
+        }
+    }
+    OSRestoreInterrupts(level);
 }
 
 int WUDIsBusy(void)
