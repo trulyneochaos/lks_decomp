@@ -2424,6 +2424,9 @@ void PORT_StartInd(void *self);
 
 #pragma global_optimizer off
 void PORT_ControlCnf();
+extern void btm_sec_mx_access_request(unsigned char *, int, int, int, unsigned int, void *, void *);
+extern const char lbl_804CDAFC[];
+extern const char lbl_804CDB1C[];
 extern void PORT_ControlInd(unsigned char *, int, unsigned char *);
 extern void rfc_send_msc(unsigned char *, int, int, unsigned char *);
 
