@@ -12,6 +12,7 @@ public:
     virtual void slot14();
 };
 
+typedef struct Blob3 { int a, b, c; } Blob3;
 extern "C" void fn_8007E818(void *, void *);
 extern "C" void fn_8016F138(char *self)
 {
@@ -20,14 +21,19 @@ extern "C" void fn_8016F138(char *self)
         unsigned int y = *(unsigned int *)(self + 0x14);
         unsigned int z = *(unsigned int *)(self + 0x18);
         unsigned int arg[3];
+        unsigned int arg2[3];
         float f;
+        unsigned int fy = 0;
         arg[1] = y;
-        f = *(float *)&arg[1];
+        f = *(volatile float *)&arg[1];
         f += *(float *)(self + 0x868);
+        fy = *(unsigned int *)&f;
         arg[0] = x;
-        arg[1] = *(unsigned int *)&f;
-        arg[2] = z;
-        fn_8007E818(*(void **)(self + 0x70), arg);
+        arg[1] = fy;
+        arg2[0] = x;
+        arg2[1] = fy;
+        arg2[2] = z;
+        fn_8007E818(*(void **)(self + 0x70), arg2);
         {
             void *object = *(void **)(self + 0x70);
             (*(void (***)(void *))object)[5](object);
