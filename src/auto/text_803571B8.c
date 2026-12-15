@@ -8,7 +8,7 @@ typedef float f32x2 __attribute__((vector_size(8)));
 #pragma pop
 
 #pragma push
-#pragma ppc_ps on
+#pragma paired on
 void fn_803571B8(Vec3 *out, Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, Vec3 *e, Vec3 *f, float *s)
 {
     float ss[2];
