@@ -3,7 +3,7 @@
 typedef struct Vec3 { float x, y, z; } Vec3;
 
 #pragma push
-#pragma paired on
+#pragma ppc_ps on
 typedef float f32x2 __attribute__((vector_size(8)));
 #pragma pop
 
