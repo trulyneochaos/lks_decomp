@@ -13,7 +13,7 @@ void fn_803508E0(void) {}
 
 // --- auto/text_803508E4.c
 #pragma push
-typedef struct VecT { float x, y, z; } VecT;
+typedef struct Vec3F { float x, y, z; } VecT;
 
 static inline void PSVECSubtract(const VecT *a, const VecT *b, VecT *out)
 {
@@ -191,6 +191,55 @@ void fn_80352164(float* p, float a, float b, float c, float d, float e, float f,
     p[10] = k;
     p[11] = l;
 }
+
+extern char lbl_8048FB4C[];
+extern char lbl_80556EA0[];
+extern void fn_8035CBD4();
+extern void GXEnableTexOffsets(int, int, int);
+extern void GXSetArray(int, const void *, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetCurrentMtx(int);
+void fn_80352C94(char *self, void *a, unsigned int flags)
+{
+    unsigned int addr = (unsigned int)a;
+    int b4, b3, b1, b2, b5, b6, z;
+    char *obj = *(char **)(self + 0x24);
+
+    if (!(((addr & 0xff000000) == 0x80000000 != 0) ||
+          ((addr & 0xff800000) == 0x81000000))) {
+        b3 = 1;
+    }
+
+    b4 = 1; b3 = 1; b1 = 1; b2 = 1; b5 = 1; b6 = 1; z = 1;
+    if ((addr & 0xff000000) == 0x80000000 || (addr & 0xff800000) == 0x81000000) {
+        b4 = 0;
+    }
+    if (b4 == 0) {
+        if ((addr & 0xf8000000) == 0x90000000) {
+            b3 = 0;
+        }
+        if (b3 == 0) {
+    if ((addr & 0xff000000) == 0xc0000000 || (addr & 0xff800000) == 0xc1000000) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x27f, lbl_8048FB4C + 0x4f, a);
+    }
+        }
+    }
+
+    fn_8035CBD4(self, a, obj + 0x9c, a);
+    GXEnableTexOffsets(1, 1, 1);
+    GXSetArray(0xd, lbl_80556EA0, 2);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    if (*(unsigned char *)(self + 0xc0) != 0) {
+        GXSetVtxDesc(0xd, 2);
+    }
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xd, 1, 0, 0);
+    GXSetCurrentMtx(0);
+}
+
 #pragma pop
 
 // --- auto/text_803521A8.c
