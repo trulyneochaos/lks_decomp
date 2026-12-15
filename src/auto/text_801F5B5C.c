@@ -27,7 +27,7 @@ struct V801 {
     virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
     virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
     virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(int); virtual void s26(); virtual void s27(int);
+    virtual void s24(); virtual void s26(); virtual void s27(int); virtual void s25(int);
 };
 extern "C" V801* fn_800B3E98(void*, int);
 extern "C" int fn_801F5B5C(int* p)
