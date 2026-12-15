@@ -4215,16 +4215,15 @@ void fn_8043439C(void)
     char **slot;
     int i;
 
-    base = (char **)lbl_80554198;
-    if (*(int *)base == 0) {
+    if (lbl_80554198 == 0) {
         return;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i += 1) {
+        base = (char **)lbl_80554198;
         p = (char *)base + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
-            int id = *(int *)(p + 0x2e28);
-            if (id == 0x17 || id == 4 || id == 0x19) {
+            if (*(int *)(p + 0x2e28) == 0x17 || *(int *)(p + 0x2e28) == 4 || *(int *)(p + 0x2e28) == 0x19) {
                 slot = (char **)((char *)base + 0x1433c);
             } else {
                 slot = (char **)((char *)base + 0x14334);
@@ -4247,11 +4246,11 @@ void fn_8043439C(void)
         }
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i += 1) {
+        base = (char **)lbl_80554198;
         p = (char *)base + 0x14750 + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
-            int id = *(int *)(p + 0x2e28);
-            if (id == 0x17 || id == 4 || id == 0x19) {
+            if (*(int *)(p + 0x2e28) == 0x17 || *(int *)(p + 0x2e28) == 4 || *(int *)(p + 0x2e28) == 0x19) {
                 slot = (char **)((char *)base + 0x1433c);
             } else {
                 slot = (char **)((char *)base + 0x14334);
@@ -4285,10 +4284,10 @@ extern void HBMSEQSetVolume(char *obj, int vol);
 extern double fn_803D4D40(void);
 void fn_8043457C(float arg0)
 {
-    int i, j;
+    int i;
+    int vol;
     int r29;
     unsigned char *p;
-    char *base;
 
     if (*(int *)lbl_80554198 == 0) {
         return;
@@ -4296,9 +4295,10 @@ void fn_8043457C(float arg0)
     if (arg0 == *(float *)(lbl_804959E0 + 0x28)) {
         r29 = -0x388;
     } else {
-        r29 = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
-        if (r29 > 0x3c) r29 = 0x3c;
-        if (r29 < -0x388) r29 = -0x388;
+        vol = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
+        if (vol > 0x3c) vol = 0x3c;
+        if (vol < -0x388) vol = -0x388;
+        r29 = vol;
     }
     for (i = 0; i < 4; i++) {
         p = (unsigned char *)lbl_80554198 + i * 0x2e2c;
@@ -4306,13 +4306,12 @@ void fn_8043457C(float arg0)
             HBMSEQSetVolume((char *)p, r29);
         }
     }
-    for (j = 0; j < 3; j++) {
-        p = (unsigned char *)lbl_80554198 + 0x14750 + j * 0x2e2c;
+    for (i = 0; i < 3; i++) {
+        p = (unsigned char *)lbl_80554198 + 0x14750 + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
             HBMSEQSetVolume((char *)p, r29);
         }
     }
-    base = 0;
 }
 
 extern int ARCOpen(void *, const char *, void *);
@@ -5027,9 +5026,7 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
     int hi, lo;
     float diff;
     int close;
-    float w5;
-    float r1;
-    float a, b, c, e, r;
+    float f1, f2, f3, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14;
     if (count == 1 || frame <= keys[0].frame)
         return keys[0].value;
     if (frame >= (keys + count)[-1].frame)
@@ -5051,39 +5048,24 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
         if (hi < count - 1 && keys[hi].frame == keys[hi + 1].frame)
             return keys[hi + 1].value;
         return keys[hi].value;
-    } else {
-        float y0 = keys[lo].frame;
-        float x1 = frame - y0;
-        float y1 = keys[lo].value;
-        float m0 = keys[lo].pad;
-        float y2 = keys[hi].value;
-        float m1 = keys[hi].pad;
-        float s = y1 / (keys[hi].frame - y0);
-        float w1 = x1 * x1;
-        float w2 = s * w1;
-        float w12 = w2 * s;
-        float w3 = m0 * w12;
-        float w13 = x1 * w2;
-        float w13s = w13 * s;
-        float w14 = y2 * w2;
-        float r0;
-        w3 = w13 - w3;
-        w5 = w13 - w12;
-        r1 = m0 * w13s;
-        r0 = m1 * w13s;
-        w3 = x1 + w3;
-        r1 = r1 - w14;
-        r0 = r0 + w14;
-        a = y2 * w3;
-        b = m1 * r0;
-        r1 = y1 + r1;
-        c = m1 * w5;
-        e = m0 * r1;
-        r = e + b;
-        r = a + r;
-        r = c + r;
-        return (unsigned short)r;
     }
+    f7 = frame - keys[lo].frame;
+    f6 = keys[lo].value;
+    f5 = f6 / (keys[hi].frame - keys[lo].frame);
+    f2 = f5 * (f7 * f7);
+    f12 = f2 * f5;
+    f3 = (float)keys[lo].pad * f12;
+    f13 = f7 * f2;
+    f14 = (float)keys[lo].value * f2;
+    f3 = f13 - f3;
+    f5 = f13 - f12;
+    f1 = f13 * (float)keys[lo].value;
+    f1 = (float)keys[lo].pad * f1 - f14;
+    f3 = f7 + f3;
+    f8 = (float)keys[hi].value * f3;
+    f10 = (float)keys[hi].pad * (f13 * f5);
+    f9 = (float)keys[lo].value + f1;
+    return (unsigned short)(f8 + f10 + (float)keys[hi].pad * f5 + (float)keys[lo].pad * f9);
 }
 
 #pragma pop
