@@ -34,4 +34,4 @@ void fn_80240E74(char *self)
         }
     }
 }
-typedef struct { unsigned short v[18]; } Ids80240E74;
+
