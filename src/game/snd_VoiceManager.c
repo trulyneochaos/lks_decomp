@@ -45,9 +45,9 @@ typedef struct Node {
     char pad_a4[0x70];
     char link[0x114];
 } Node;
-typedef struct Iterator {
+typedef struct It {
     Node *node;
-} Iterator;
+} It;
 typedef struct Vm {
     char pad_0[4];
     void *list0[2];
