@@ -134,10 +134,11 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
     union Conv { double d; struct { unsigned int hi, lo; } u; };
     register Context ctx = {w, start, 0, 0, 0};
     Reader reader;
+    int space = 0;
+    register unsigned short *prev;
     float x = lbl_80495E10[0];
     fn_804452F4((Rec *)&reader, (Rec *)fn_80448550(w));
-    int space = 0;
-    register unsigned short *prev = reader.p;
+    prev = reader.p;
     Rect *r = (Rect *)out;
     r->right = r->left = x;
     register float h = fn_8044B2B8(w);
