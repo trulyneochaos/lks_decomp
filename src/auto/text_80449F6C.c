@@ -524,6 +524,53 @@ unsigned short fn_8044A7C8(void* p, void* node, unsigned short code) {
     return result;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8044A89C(void* p, void* a, unsigned short idx)
+{
+    unsigned char* fi = *(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
+    unsigned char* out = (unsigned char*)a;
+    unsigned int cols = *(unsigned short*)(fi + 0xc);
+    unsigned int rows = *(unsigned short*)(fi + 0xe);
+    unsigned int perSheet = cols * rows;
+    unsigned int cw = fi[0] + 1;
+    unsigned int ch = fi[1] + 1;
+    unsigned int sheetSize = *(unsigned int*)(fi + 4);
+    unsigned char* base = *(unsigned char**)(fi + 0x14);
+    unsigned int sheet = idx / perSheet;
+    unsigned int inSheet = idx - sheet * perSheet;
+    unsigned int row = inSheet / cols;
+    unsigned int col = inSheet - row * cols;
+    unsigned char* w;
+    char* font;
+    unsigned int x, y;
+    *(unsigned char**)out = base + sheet * sheetSize;
+    font = *(char**)((char*)p + 0x14);
+    x = col * cw;
+    y = row * ch;
+    {
+        unsigned char* n;
+        for (n = *(unsigned char**)(font + 0xc); n != 0; n = *(unsigned char**)(n + 4)) {
+            if (*(unsigned short*)n <= idx && idx <= *(unsigned short*)(n + 2)) {
+                unsigned int d = idx - *(unsigned short*)n;
+                w = n + (d * 4 - d) + 8;
+                goto found;
+            }
+        }
+        w = (unsigned char*)font + 4;
+    }
+found:
+    out[4] = w[0];
+    out[5] = w[1];
+    out[6] = w[2];
+    out[7] = fi[1];
+    *(unsigned int*)(out + 8) = *(unsigned short*)(fi + 0xa);
+    *(unsigned short*)(out + 0xc) = *(unsigned short*)(fi + 0x10);
+    *(unsigned short*)(out + 0xe) = *(unsigned short*)(fi + 0x12);
+    *(unsigned short*)(out + 0x10) = x + 1;
+    *(unsigned short*)(out + 0x12) = y + 1;
+}
+#pragma cplusplus reset
+
 void fn_8044A9A0(void** p) {
     *p = lbl_804D4850;
 }
@@ -667,6 +714,8 @@ void *fn_8044AD98(void *self, int deleting)
     return self;
 }
 
+extern const double lbl_80495E88;
+extern unsigned char fn_80449650(unsigned char *);
 #pragma sdata2_threshold 0
 #pragma push
 #pragma optimization_level 3
