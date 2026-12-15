@@ -154,7 +154,6 @@ extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
 extern void *fn_80069024(void *);
 extern void fn_80096664(float *, float *);
 extern void fn_80068F5C(void *, float *);
-extern void fn_801C5E34(void);
 extern void fn_801C5F4C(void);
 extern int fn_80079CF8(void *, int, int);
 extern void OSReport(const char *, ...);
