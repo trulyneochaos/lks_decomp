@@ -3199,7 +3199,7 @@ int IsControllerDataChanged();
 extern unsigned char _sleepTime;
 long long __OSGetSystemTime(void);
 int OSTicksToSeconds(long long);
-void WPADControlLed(int, int, void (*)(int, int));
+int WPADControlLed(int, int, void (*)(int, int));
 void WPADiCheckContInputs(int chan)
 {
     unsigned char *p_wpd;
