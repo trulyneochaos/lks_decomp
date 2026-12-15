@@ -3,6 +3,20 @@ extern unsigned char _speakerVolume;
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+typedef struct { unsigned short event; unsigned short len; unsigned short offset; unsigned short layer_specific; } BT_HDR_8041;
+typedef struct { unsigned char pad[0x20]; unsigned short rem_mtu_size; unsigned short connection_id; } CCB_HEAD_8041;
+typedef struct {
+  struct { unsigned short x; unsigned char pad[0x24]; } a;
+  unsigned short b; unsigned int c; unsigned short d;
+  unsigned short e; unsigned short f; unsigned int g;
+  unsigned int h; unsigned short i; unsigned short j; unsigned short k; unsigned short l;
+  unsigned int m; unsigned int n; unsigned int o;
+  unsigned short p; unsigned short q; unsigned short r; unsigned short s; unsigned short t; unsigned short u;
+  unsigned int v[22];
+} SDP_CB_8041;
+
+extern SDP_CB_8041 sdp_cb_8041;
+void *GKI_getpoolbuf_8041(int);
 // --- auto/text_803D0CAC.c
 #pragma push
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
@@ -2671,6 +2685,44 @@ void sdpu_release_ccb(unsigned char *self)
     self[0] = 0;
 }
 
+unsigned char *sdpu_build_attrib_entry(unsigned char *p_out, unsigned char *p_attr)
+{
+    unsigned int len;
+    unsigned char *val;
+    unsigned int i;
+
+    p_out[0] = 9;
+    p_out[1] = (unsigned char)(*(unsigned short *)(p_attr + 8) >> 8);
+    p_out[2] = *(unsigned char *)(p_attr + 8);
+    p_out += 3;
+
+    switch (p_attr[10]) {
+    case 4:
+        p_out[0] = (unsigned char)(((p_attr[10] << 3) | 5));
+        p_out += 1;
+        p_out[0] = (unsigned char)*(unsigned int *)p_attr;
+        p_out += 1;
+        val = *(unsigned char **)(p_attr + 4);
+        len = *(unsigned int *)p_attr;
+        for (i = 0; i < len; i++) {
+            *p_out++ = val[i];
+        }
+        break;
+    default:
+        p_out[0] = (unsigned char)(((p_attr[10] << 3) | 5));
+        p_out += 1;
+        p_out[0] = (unsigned char)*(unsigned int *)p_attr;
+        p_out += 1;
+        val = *(unsigned char **)(p_attr + 4);
+        len = *(unsigned int *)p_attr;
+        for (i = 0; i < len; i++) {
+            *p_out++ = val[i];
+        }
+        break;
+    }
+    return p_out;
+}
+
 #pragma global_optimizer off
 unsigned char find_uuid_in_seq(unsigned char *p, int size, int a, int b, int depth);
 unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen);
@@ -2880,6 +2932,46 @@ void WPADiRadioSensitivity(int chan) {
         }
     }
 }
+
+#pragma global_optimizer off
+int CheckButtonCombination(int index)
+{
+    unsigned char *p;
+    unsigned short *info;
+    int enabled;
+    int level;
+    int mode;
+    int result = -1;
+    p = _wpdcb[index];
+    enabled = OSDisableInterrupts();
+    info = (unsigned short *)(p + (unsigned char)(*(unsigned char *)(p + 0x8c8) == 0) * 0x60);
+    mode = *(int *)(p + 0x8b8);
+    if ((unsigned int)(mode - 3) <= 2) {
+        if (info[0x50] == 0x1c10)
+            result = 1;
+    }
+    if ((unsigned int)(mode - 6) <= 2) {
+        if (info[0x50] == 0x1c10)
+            result = 1;
+        if (*(signed char *)((unsigned char *)info + 0xc9) != 0)
+            result = 0;
+        else if (info[0x65] == 0x1450)
+            result = 1;
+    }
+    if (result < 0)
+        *(unsigned short *)(p + 0x912) = 0;
+    else
+        *(unsigned short *)(p + 0x912) += result;
+    OSRestoreInterrupts(enabled);
+    if (*(unsigned short *)(p + 0x912) > 0x258) {
+        p = _wpdcb[index];
+        level = OSDisableInterrupts();
+        p[0x911] = 0;
+        OSRestoreInterrupts(level);
+    }
+    return 0;
+}
+#pragma global_optimizer reset
 
 int WPADiManageHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, WPADiManageHandler, __WPADiManageHandlerStack + 0x1000);
@@ -3374,6 +3466,62 @@ void WPADSetSpeakerVolume(unsigned int value)
     OSRestoreInterrupts(enabled);
 }
 
+extern unsigned char WUDGetBufferStatus(void);
+extern int _WUDGetQueuedSize(signed char chan);
+extern int _WUDGetNotAckedSize(signed char chan);
+extern unsigned char _WUDGetLinkNumber(void);
+int IsBusyStream(int index)
+{
+    unsigned char *p;
+    int enabled;
+    int level;
+    unsigned char flag;
+    unsigned char dev;
+    unsigned char bufstat;
+    int conn;
+    int queued;
+    unsigned char handle;
+    signed char a;
+    int notacked;
+    int link;
+
+    p = _wpdcb[index];
+    enabled = OSDisableInterrupts();
+    flag = p[0x8cd];
+    dev = p[0x8c1];
+    bufstat = WUDGetBufferStatus();
+    level = OSDisableInterrupts();
+    a = (signed char)(p[0x161] - p[0x160]);
+    if (a < 0)
+        a = (signed char)(a + *(int *)(p + 0x168));
+    OSRestoreInterrupts(level);
+    p = _wpdcb[index];
+    level = OSDisableInterrupts();
+    conn = *(int *)(p + 0x8bc);
+    handle = p[0x8c3];
+    OSRestoreInterrupts(level);
+    if (conn == -1)
+        queued = 0;
+    else
+        queued = _WUDGetQueuedSize(handle);
+    p = _wpdcb[index];
+    level = OSDisableInterrupts();
+    conn = *(int *)(p + 0x8bc);
+    handle = p[0x8c3];
+    OSRestoreInterrupts(level);
+    if (conn == -1)
+        notacked = 0;
+    else
+        notacked = _WUDGetNotAckedSize(handle);
+    dev = p[0x8cf];
+    link = _WUDGetLinkNumber();
+    OSRestoreInterrupts(enabled);
+    if (!flag && (unsigned short)notacked <= 3 && bufstat != 10 &&
+        bufstat < link * 2 + 2 && dev != 0xff && a >= 0x15)
+        return 1;
+    return 0;
+}
+
 int IsBusyStream(int index);
 int WPADCanSendStreamData(int index)
 {
@@ -3420,6 +3568,44 @@ void WPADiClearQueue(unsigned char *p)
     p[1] = 0;
     memset(*(void **)(p + 4), 0, *(unsigned int *)(p + 8) * 0x30);
     OSRestoreInterrupts(enabled);
+}
+
+extern unsigned char retryCnt_805583E8[];
+extern char lbl_804CF0B8[];
+extern unsigned char _retryCnt_805583E8[];
+extern unsigned char wpdcb_base[];
+void abortInitExtension(int chan, int result)
+{
+    unsigned char *p;
+    int level = -1;
+
+    p = _wpdcb[chan];
+    if (result != 0) {
+        WPADiClearQueue(p + 0x5ec);
+        p[0x98d] = 0;
+        if (result == -1) {
+            level = 0xfd;
+        } else if (*(int *)(p + 0x840) != 0) {
+            if (_retryCnt_805583E8[chan]++ < 0x20) {
+                p = _wpdcb[chan];
+                WPADiClearQueue(p + 0x5ec);
+                fn_8041D6B8(p + 0x5ec, *(int *)(p + 0x8b8), p[0x98e], (int)abortInitExtension);
+                p[0x98d] = 1;
+                WPADiSendWriteDataCmd(p + 0x5ec, 0x55, 0x4a4f0, (int)abortInitExtension);
+                WPADiSendWriteDataCmd(p + 0x5ec, 0x00, 0x4a4fb, (int)abortInitExtension);
+                WPADiSendReadData(p + 0x5ec, p + 0x934, 6, 0x4a4fa, (int)abortInitExtension);
+                return;
+            }
+            DEBUGPrint(lbl_804CF0B8);
+            fn_8041D6B8(p + 0x5ec, *(int *)(p + 0x8b8), p[0x98e], 0);
+            return;
+        } else {
+            level = 0xfc;
+        }
+        p[0x8c1] = level;
+        if (*(int *)(p + 0x8a0) != 0)
+            (*(void (**)(int))(p + 0x8a0))(chan);
+    }
 }
 
 #pragma global_optimizer off
