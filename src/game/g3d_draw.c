@@ -190,7 +190,7 @@ void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int
         int n;
         int cur;
 
-        mtx = fn_80337DA0(self, unk[5]);
+        mtx = fn_80337DA0(self, *(unsigned short *)(unk + 10));
         if (mtx == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B5C);
         if (*(unsigned int *)((char *)mtx + 0x34) & 0x2) {
