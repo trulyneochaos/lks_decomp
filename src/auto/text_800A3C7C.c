@@ -19,15 +19,16 @@ typedef struct {
     Vec2 c;   /* 0x10 */
 } Tri2;
 
+typedef struct { float x, y, z; } Vec3x;
+
 typedef struct {
-    Rect2 f0;       /* 0x0 */
-    Vec2 f8;        /* 0x8 */
-    int f10;        /* 0x10 */
-    int f14;        /* 0x14 */
-    int count;      /* 0x18 */
-    Face3 *faces;   /* 0x1c */
+    Vec3x *v;       /* 0x8 */
+    Face3 *faces;   /* 0xc */
+    void *sub;      /* 0x10 */
+    int pad14;      /* 0x14 */
+    int pad18;      /* 0x18 */
     int num;        /* 0x20 */
-} Unk;
+} UnkB;
 
 typedef struct {
     int pad[2];     /* 0x0 */
@@ -61,7 +62,7 @@ extern int fn_800A7830(void *, void *, void *, void *);
 #pragma push
 #pragma ppc_ps
 
-int fn_800A3C7C(Unk *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *out3)
+int fn_800A3C7C(UnkA *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *out3)
 {
     int i;
     int found;
@@ -73,38 +74,41 @@ int fn_800A3C7C(Unk *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *ou
     Vec3 tmp;
     Vec3 d;
     Face3 *f;
-    float *p;
 
-    if (self->f8.x == 0.0f) {
+    if (self->v == 0) {
         return 0;
     }
-    local.a.x = self->f8.x;
-    local.a.y = self->f8.y;
+    local.a.x = self->v->x;
+    local.a.y = self->v->y;
     local.b.x = rc->a.x;
     local.b.y = rc->a.y;
     local.c.x = rc->b.x;
     local.c.y = rc->b.y;
-    if (!fn_800A7B60(&local, &triC, &triD, &triB)) {
+    if (!fn_800A7B60(&triB, &triC, &triD, &local)) {
         return 0;
     }
     found = 0;
     f = self->faces;
     if (f != 0) {
-        p = &self->f8.x;
         best = 0;
-        for (i = 0; i < (int)(unsigned int)p; i++, f++) {
+        for (i = 0; i < self->num; i++, f++) {
             if (out2 != 0 && fn_800A7830(pos, &local, rc, &tmp)) {
                 d.x = tmp.x - pos->x;
                 d.y = tmp.y - pos->y;
                 d.z = tmp.z - pos->z;
                 if (PSVECMag(&d) < lbl_80559258) {
-                    return found;
+                    out->x = tmp.x;
+                    out->y = tmp.y;
+                    out->z = tmp.z;
+                    if (out2 != 0) {
+                        out2->x = tmp.x;
+                        out2->y = tmp.y;
+                        out2->z = tmp.z;
+                    }
+                    found = 1;
                 }
             }
         }
-    }
-    if (self->f10 != 0) {
-        found |= fn_800A3C7C(self + self->f10, pos, rc, out, out2, out3);
     }
     return found;
 }
