@@ -127,9 +127,10 @@ public:
 };
 #pragma cplusplus reset
 
+#endif
+
 extern float lbl_80495DE8;
 extern float lbl_80495E00;
-#endif
 
 typedef struct {
     unsigned char f0;
