@@ -22,6 +22,6 @@ typedef struct {
 extern void fn_802765F4(void *p, u32 flag, float f);
 extern void fn_80276A58(void *p, int filter);
 extern void fn_8029A8E4(Player *self);
-extern int fn_8029A9D4(Player *self);
+extern int fn_8029A9D4(void *self);
 extern u16 CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(float x);
 extern void fn_802768B0(void *h, u32 freq);
