@@ -47,13 +47,66 @@ chk6:
 #pragma push
 #pragma optimize_for_size on
 
-static inline int fn_80373B98_chk1(unsigned int a)
-{
-    int r4 = 1;
-    int r5 = 1;
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_80491764[];
 
-    (void)a;
-    return r4 + r5;
+static inline int fn_80373B98_check(void *p)
+{
+    unsigned int a = (unsigned int)p;
+    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1;
+
+    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
+        goto ok;
+    r9 = 0;
+    if (r9 != 0) goto chk2;
+    if ((a & 0xF8000000) == 0x90000000) goto ok;
+    r8 = 0;
+    if (r8 != 0) goto chk2;
+    if ((a & 0xFF000000) == 0x40000000) goto ok;
+    r7 = 0;
+    if (r7 != 0) goto chk2;
+    if ((a & 0xFF800000) == 0x3F000000) goto ok;
+    r6 = 0;
+    if (r6 != 0) goto chk2;
+    if ((a & 0xF8000000) == 0x30000000) goto ok;
+    r5 = 0;
+    if (r5 != 0) goto chk2;
+    if ((a & 0xFFFFC000) == 0x20000000) goto ok;
+    r4 = 0;
+    if (r4 != 0) goto chk2;
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x44, lbl_80491764 + 0x17, p);
+    return 0;
+ok:
+chk2:
+    return r4 + r5 + r6 + r7 + r8 + r9;
+}
+
+unsigned int fn_80373B98(char *self)
+{
+    char *node;
+    int count = 0;
+
+    for (node = *(char **)(self + 0x38); node != 0; node = *(char **)(node + *(unsigned short *)(self + 0x42) + 4)) {
+        if (*(int *)(node + 0xc) == 1) {
+            if (!fn_80373B98_check(node))
+                continue;
+            if (*(int *)(node + 0xc) == 1) {
+                void (*dtor)(void *);
+                void (*nullfn)(void *);
+
+                *(unsigned short *)(self + 0x50) = *(unsigned short *)(self + 0x50) - 1;
+                dtor = *(void (**)(void *))(*(char **)(node + 0x1c) + 0xc);
+                dtor(node);
+                *(int *)(node + 0xc) = 2;
+                if (*(int *)(node + 0x10) == 0) {
+                    nullfn = *(void (**)(void *))(*(char **)(node + 0x1c) + 8);
+                    nullfn(node);
+                }
+                count++;
+            }
+        }
+    }
+    return count;
 }
 
 #pragma pop
