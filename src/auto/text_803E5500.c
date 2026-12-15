@@ -1513,6 +1513,7 @@ extern const char *__SCVersion;
 extern void OSInitThreadQueue(void *);
 extern int NANDInit(void);
 extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
+void OpenCallbackFromReload(int result, void *block);
 extern char ConfFileName_804953E8[];
 extern char ProductInfoFileName_80495400[];
 extern unsigned int ItemIDOffsetTblOffset_80558358;
