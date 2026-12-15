@@ -4,11 +4,10 @@
 extern char lbl_8049D6D8[], lbl_8049D6C8[], *lbl_80555040;
 extern void (*lbl_805575D8)(char *, char *);
 extern char *lbl_805575DC;
-struct Names {
-    const char **n;
-    int pad;
-};
-extern struct Names lbl_80475E00;
+typedef struct {
+    const char *n[4];
+} Names;
+extern const Names lbl_80475E00;
 int sprintf(char *, const char *, ...);
 void OSReport(const char *, ...);
 void dtor_8004B794(void);
