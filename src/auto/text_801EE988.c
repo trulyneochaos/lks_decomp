@@ -49,11 +49,11 @@ int fn_801EE988(char *self)
     if (obj == 0) {
         return 0;
     }
-    if (*(int *)(self + 8) == 1) {
-        f = *(float *)(self + 0xc);
+    if (*(int *)(base + 8) == 1) {
+        f = *(float *)(base + 0xc);
     } else {
         t = lbl_80473548;
-        sprintf(out, lbl_8049D6D8, t.n[*(int *)(self + 8)]);
+        sprintf(out, lbl_8049D6D8, t.n[*(int *)(base + 8)]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out);
         }
