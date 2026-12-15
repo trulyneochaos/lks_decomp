@@ -67,7 +67,7 @@ extern void __dl__FPv(void *);
 extern void WPADiExcludeButton(void *);
 extern void WPADiCopyOut(void *);
 extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void fn_8042939C(const char *, ...);
+extern void WUD_DEBUGPrint(const char *, ...);
 extern const char lbl_804D09C4[];
 extern void WPADiInitSub(void);
 extern unsigned char _regShutdown;
@@ -3003,7 +3003,7 @@ void bta_hh_co_close(void);
 #pragma global_optimizer reset
 int bta_dm_co_get_compress_memory(void);
 
-void fn_8042939C(const char *fmt, ...);
+void WUD_DEBUGPrint(const char *fmt, ...);
 
 extern unsigned char lbl_805526E8[];
 extern void fn_804293FC(int, void*, int);
@@ -3222,7 +3222,7 @@ long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value);
 
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int fn_8043DBDC(void *);
+extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg);
 
@@ -3403,7 +3403,7 @@ extern void __dl__FPv(void *p);
 void *fn_8043DA88(void *p, int flag);
 
 extern long long fn_80443CE8(void *);
-extern void fn_8043E6D4(long long *, void *, int *);
+extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 void fn_8043DAE0(void ***self, char *other);
 
 void *fn_8043DB50(void *self, int deleting);

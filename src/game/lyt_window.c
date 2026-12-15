@@ -14,7 +14,7 @@ extern "C" void *mspAllocator__Q34nw4r3lyt6Layout;
 extern "C" char lbl_804A263A[];
 extern "C" char lbl_804A2626[];
 extern "C" void *MEMAllocFromAllocator(void *, unsigned);
-extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" unsigned char *fn_8038EBD8(unsigned count)
@@ -24,7 +24,7 @@ extern "C" unsigned char *fn_8038EBD8(unsigned count)
     unsigned i;
     result = (unsigned char *)MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, count << 3);
     if (!result)
-        fn_8045BED0(lbl_804A263A, 0x49, lbl_804A2626);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
     if (!result)
         return 0;
     item = result;
@@ -279,7 +279,7 @@ public:
     virtual void *other(unsigned int index) = 0;
 };
 extern "C" char lbl_8049376C[];
-extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -287,7 +287,7 @@ extern "C" void *fn_8039124C(LayoutParts *self, unsigned int index)
 {
     if (index >= self->count()) {
         unsigned int count = self->count();
-        fn_8045BED0(lbl_8049376C, 0x363, lbl_8049376C + 0x38d, index, count);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8049376C, 0x363, lbl_8049376C + 0x38d, index, count);
     }
     if (index == 0) {
         return self->first();

@@ -199,13 +199,11 @@ extern int PSMTXIdentity(void *);
 
 int EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
 
-int fn_8043DBDC(const void* a, const void* b);
+int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
 
-int fn_8043DC08(unsigned short* p);
+int TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeader(unsigned short* p);
 
-int fn_8043DC30(unsigned int* p, unsigned int v);
-
-void fn_8043DC64(unsigned char* p);
+void __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(unsigned char* p);
 
 void fn_8043DC78(unsigned char *self);
 
@@ -215,14 +213,14 @@ void fn_8043DE48(Vec *self, float *src, int count);
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-int fn_8043DEDC(u32* p, u8 v);
+int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(u32* p, u8 v);
 
-void fn_8043DF44(volatile unsigned char *dst, volatile unsigned char *src, unsigned char alpha);
+void MultipleAlpha__Q36nw4hbm3lyt6detailFQ36nw4hbm2ut5ColorUc(volatile unsigned char *dst, volatile unsigned char *src, unsigned char alpha);
 
 void GXClearVtxDesc(void);
 void GXSetVtxDesc(int attr, int type);
 void GXSetVtxAttrFmt(int format, int attr, int count, int type, int frac);
-void fn_8043DF98(int normals, int texCoords);
+void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(int normals, int texCoords);
 
 float lbl_80495DA8;
 float lbl_80495DAC;
@@ -614,7 +612,7 @@ extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse
 extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse)
 {
     unsigned char *entry = *(unsigned char **)(object + 0x28);
-    if (entry != 0 && fn_8043DBDC(entry + 4, key))
+    if (entry != 0 && EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(entry + 4, key))
         return *(void **)(object + 0x28);
     if (recurse) {
         void **node = *(void ***)(object + 0x14);
@@ -843,7 +841,7 @@ public:
     virtual void s5C();
     virtual void s60();
 };
-extern "C" void fn_8043E6D4(long long *, void *, int *);
+extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 
 #pragma cplusplus on
 extern "C" void fn_80443918(int arg, ChildA *object)
@@ -870,7 +868,7 @@ extern "C" void fn_8044375C(char *self, char *other)
         ((ParentC *)self)->s60();
         color = 0xff00ff;
         r = fn_80443CE8(self);
-        fn_8043E6D4(&r, self + 0x4c, &color);
+        DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(&r, self + 0x4c, &color);
     }
 }
 

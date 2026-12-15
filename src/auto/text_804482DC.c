@@ -1,0 +1,331 @@
+typedef struct TRKNode {
+    void *unk_0x0;
+    void *unk_0x4;
+} TRKNode;
+typedef struct TRKNodeList {
+    void *unk_0x0;
+    void *unk_0x4;
+    unsigned short unk_0x8;
+    unsigned short unk_0xA;
+} TRKNodeList;
+
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern char lbl_804D4850[];
+
+typedef struct LinkNode {
+    struct LinkNode *next;
+    struct LinkNode *prev;
+} LinkNode;
+extern void *fn_8044A414(void *p, int flag);
+extern void __dl__FPv(void *p);
+extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+extern void fn_8044A89C(void* p, void* a, unsigned short index);
+typedef struct { unsigned char r, g, b; } Rgb3;
+typedef struct { unsigned char r, g, b, a; } Rgba4;
+typedef struct { Rgba4 c0; Rgba4 c1; } Rgba4Pair;
+int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs(void* p, unsigned long sig, unsigned short version, unsigned short count);
+
+typedef struct { float angle, value; } TrigEntry;
+extern TrigEntry lbl_804D3520[];
+extern float lbl_80495E40[];
+extern float lbl_80495E44[];
+
+unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+
+unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+
+unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+
+extern float lbl_80495E90;
+extern int lbl_8055426C[];
+void fn_804482DC(void*);
+void* fn_8044B204(char* p);
+
+unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(unsigned char **pp);
+
+void *fn_80448508(void *p, int flag)
+{
+    if (p != 0) {
+        if (flag > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+
+void fn_80448548(void* p, unsigned long v)
+{
+    *(unsigned long*)((char*)p + 0x48) = v;
+}
+
+int fn_80448550(void* self)
+{
+    return *(int*)((char*)self + 0x48);
+}
+
+void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
+{
+    unsigned char a0 = a[0], a1 = a[1], a2 = a[2], a3 = a[3];
+    unsigned char b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
+    dst[0] = a0;
+    dst[1] = a1;
+    dst[2] = a2;
+    dst[3] = a3;
+    dst[4] = b0;
+    dst[5] = b1;
+    dst[6] = b2;
+    dst[7] = b3;
+}
+
+float fn_80449444(const void *self)
+{
+    return *(const float *)((const char *)self + 0x24);
+}
+
+float fn_8044944C(const void *self)
+{
+    return *(const float *)((const char *)self + 0x28);
+}
+
+#pragma cplusplus on
+#pragma sdata2_threshold 0
+extern "C" void fn_80449454(void *self, float x, float y)
+{
+    class Dimensions {
+    public:
+        virtual void unk_08() = 0;
+        virtual int width() = 0;
+        virtual int height() = 0;
+    };
+
+    char *bytes = (char *)self;
+    float scaledY = y / (*(Dimensions **)(bytes + 0x48))->height();
+    float scaledX = x / (*(Dimensions **)(bytes + 0x48))->width();
+    *(float *)(bytes + 0x28) = scaledY;
+    *(float *)(bytes + 0x24) = scaledX;
+}
+#pragma sdata2_threshold 8
+
+extern "C" float fn_80449524(void *self)
+{
+    class Dispatch {
+    public:
+        virtual void unk_0x08() = 0;
+        virtual int unk_0x0C() = 0;
+    };
+    Dispatch *object = *(Dispatch **)((char *)self + 0x48);
+    float value = object->unk_0x0C();
+    return *(float *)((char *)self + 0x24) * value;
+}
+#pragma cplusplus on
+extern "C" float fn_80449588(void *self)
+{
+    class Dispatch {
+    public:
+        virtual void unk_0x08() = 0;
+        virtual void unk_0x0C() = 0;
+        virtual int unk_0x10() = 0;
+    };
+    Dispatch *object = *(Dispatch **)((char *)self + 0x48);
+    int value = object->unk_0x10();
+    return *(float *)((char *)self + 0x28) * (float)value;
+}
+#pragma cplusplus reset
+extern "C" float fn_804495EC(void *self)
+{
+    class Dispatch {
+    public:
+        virtual void unk_0x08() = 0;
+        virtual void unk_0x0C() = 0;
+        virtual void unk_0x10() = 0;
+        virtual int unk_0x14() = 0;
+    };
+    Dispatch *object = *(Dispatch **)((char *)self + 0x48);
+    float value = object->unk_0x14();
+    return *(float *)((char *)self + 0x28) * value;
+}
+#pragma cplusplus reset
+unsigned char fn_80449650(unsigned char *p) {
+    return p[0x43];
+}
+
+float fn_80449658(void* self)
+{
+    return *(float*)((unsigned char*)self + 0x44);
+}
+
+void fn_8044979C(void* p, float a, float b) {
+    *(float*)((char*)p + 0x2c) = a;
+    *(float*)((char*)p + 0x30) = b;
+}
+
+void fn_804497A8(void* p, float a) {
+    *(float*)((char*)p + 0x2c) = a;
+}
+
+void fn_804497B0(void* p, float a) {
+    *(float*)((char*)p + 0x30) = a;
+}
+
+void fn_804497B8(void* p, float v)
+{
+    *(float*)((char*)p + 0x2c) += v;
+}
+
+void fn_804497C8(void* p, float v)
+{
+    *(float*)((char*)p + 0x30) += v;
+}
+
+float fn_804497D8(void* p)
+{
+    return *(float*)((char*)p + 0x2c);
+}
+
+float fn_804497E0(const void *self)
+{
+    return *(const float *)((const char *)self + 0x30);
+}
+
+#pragma cplusplus on
+extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(void *self, int encoding);
+#pragma cplusplus reset
+void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *self, int flag);
+
+LinkNode *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(int *count, LinkNode **it);
+
+LinkNode *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(int *count, LinkNode **it, LinkNode *node);
+
+void fn_80449F6C(void *self, unsigned short value);
+
+void fn_80449F84(TRKNodeList *list, void *data);
+
+void fn_80449FF4(TRKNodeList *list, void *data);
+
+void* fn_8044A060(void* self, void* base);
+
+void *fn_8044A080(void *self, int index);
+
+extern void* fn_8044A3D0(void*);
+extern char lbl_804D4668[];
+void* fn_8044A0CC(void** p);
+
+void *fn_8044A108(void *p, int flag);
+
+int *fn_8044A2A4(int *p);
+
+extern char lbl_804D47B0[];
+extern char lbl_804D4758[];
+typedef struct { unsigned int words[3]; } FontDefaults;
+extern FontDefaults lbl_804D4748;
+void *fn_8044A3D0(void *p);
+
+void *fn_8044A414(void *p, int flag);
+
+void fn_8044A454(void* p, void* a, void* b);
+
+unsigned char fn_8044A460(void* p);
+
+unsigned char fn_8044A46C(void *p);
+
+unsigned char fn_8044A478(void *p);
+
+int fn_8044A484(void *p);
+
+int fn_8044A498(void* p);
+
+unsigned char fn_8044A4AC(void* p);
+
+unsigned char fn_8044A4BC(void* p);
+
+unsigned char fn_8044A4CC(void *self);
+
+int fn_8044A4DC(void);
+
+unsigned short fn_8044A4E4(void *p);
+
+int fn_8044A4F4(void *p);
+
+unsigned int fn_8044A504(void* p);
+
+unsigned char fn_8044A51C(char* p, volatile unsigned char* c);
+
+unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+int fn_8044A53C(void* p, unsigned short code);
+
+void fn_8044A5D4(void *self, unsigned char value);
+
+signed char fn_8044A5E0(void *self);
+
+Rgb3 fn_8044A62C(void *self, unsigned short code);
+
+void fn_8044A718(void *self, void *a, unsigned short code);
+
+unsigned char fn_8044A7BC(void *self);
+
+unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+
+void fn_8044A9A0(void** p);
+
+void *fn_8044A9B0(void *self, int deleting);
+
+extern float fn_8044B170(void *);
+extern int fn_8044B1FC(char *);
+#pragma push
+#pragma optimization_level 3
+#pragma dont_inline on
+#pragma fp_contract off
+int fn_8044A9F0(int unused, int cmd, float *args);
+#pragma pop
+extern double __fsel(double, double, double);
+#pragma dont_inline on
+#pragma fp_contract off
+int fn_8044AB50(void *unused, float *out, int cmd, float *args);
+#pragma fp_contract reset
+#pragma dont_inline reset
+
+#pragma fp_contract reset
+#pragma dont_inline reset
+extern char lbl_804D4808[];
+void fn_8044AD88(void** p);
+
+void *fn_8044AD98(void *self, int deleting);
+
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma fp_contract off
+extern "C" float fn_8044B170(void *self);
+#pragma fp_contract reset
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma fp_contract off
+extern "C" float fn_8044B2B8(void *self);
+#pragma fp_contract reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+int fn_8044B1FC(char* p);
+
+void* fn_8044B204(char* p);
+
+extern void *fn_80448508(void *p, int flag);
+extern void __dl__FPv(void *p);
+#pragma dont_inline on
+void *fn_8044B260(void *p, int flag);
+
+void fn_8044B344(void *self, float value);
+
+#pragma dont_inline reset
+
+void fn_8044B34C(void* p, float v);
+
+float fn_8044B354(const void *p);
+
+int fn_8044B35C(char* p);
+
+void fn_8044B364(void *self, unsigned int value);
+
+unsigned int fn_8044B36C(const void *self);
+

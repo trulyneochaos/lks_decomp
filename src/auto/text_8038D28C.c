@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus on
 struct Self {
     virtual void v0();
@@ -47,7 +47,7 @@ void fn_8038D28C(Self *self, int n)
     if (n != 0) {
         size = (n + 1) * 2;
         if (size >= 0x10000) {
-            fn_8045BED0(lbl_80493414, 0x286, lbl_80493414 + 0x2e3, n);
+            Warning__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x286, lbl_80493414 + 0x2e3, n);
         }
         if (size > *(unsigned short *)((char *)self + 0xfc)) {
             self->v28();

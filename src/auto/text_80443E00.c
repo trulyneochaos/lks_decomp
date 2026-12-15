@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8043E884(void *, int, int);
+extern void InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl(void *, int, int);
 extern char lbl_804D32D0[];
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern char fn_8043DB50[];
 extern void MEMFreeToAllocator(void *, void *);
-extern void fn_8043DC78(void *);
+extern void Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80442FB4(void *, int);
 extern void __dl__FPv(void *);
@@ -22,7 +22,7 @@ void *fn_80443F28(void *self, int flag)
             MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout, *(void **)((char *)self + 0x28));
             *(int *)((char *)self + 0x28) = 0;
         }
-        fn_8043DC78((char *)self + 0xe4);
+        Free__Q46nw4hbm3lyt6detail11TexCoordAryFv((char *)self + 0xe4);
         __destroy_arr((char *)self + 0xd4, fn_8043DB50, 4, 4);
         fn_80442FB4(self, 0);
         if (0 < flag) {
@@ -36,7 +36,7 @@ void fn_80443FF8(int **p)
 {
     char buf[0x20];
     int u;
-    fn_8043E884(buf, u, 0);
+    InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl(buf, u, 0);
     ((void (*)(void *, void *))((int *)*p)[0x68 / 4])(p, buf);
 }
 
@@ -79,10 +79,10 @@ void fn_80444224(char *p, unsigned int i, char v)
   *(((p + (new_var & (~3))) + (i & 3)) + 0xd4) = v;
 }
 
-extern int fn_8043DEDC(void *, unsigned char);
-extern void fn_8043DF98(unsigned char);
+extern int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(void *, unsigned char);
+extern void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(unsigned char);
 extern int fn_80443CE8(void *);
-extern void fn_8043E5DC(void *, void *, unsigned char, int, void *, unsigned char);
+extern void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(void *, void *, unsigned char, int, void *, unsigned char);
 void fn_8044423C(char *self)
 {
     unsigned char c;
@@ -94,9 +94,9 @@ void fn_8044423C(char *self)
     if (*(int *)(self + 0x28) != 0) {
         (*(void (**)(char *))(*(int *)self + 0x60))(self);
         c = *(unsigned char *)(self + 0xce);
-        i = fn_8043DEDC(self + 0xd4, c);
+        i = IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(self + 0xd4, c);
         i = (*(int (**)(int, int, unsigned char))(**(int **)(self + 0x28) + 0xc))(*(int *)(self + 0x28), i, c);
-        fn_8043DF98(*(unsigned char *)(self + 0xe5));
+        SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(*(unsigned char *)(self + 0xe5));
         if (i != 0) {
             p = self + 0xd4;
         } else {
@@ -109,7 +109,7 @@ void fn_8044423C(char *self)
 
             s[0] = fn_80443CE8(self);
             s[1] = b;
-            fn_8043E5DC(s, self + 0x4c, b, a, p, *(unsigned char *)(self + 0xce));
+            DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(s, self + 0x4c, b, a, p, *(unsigned char *)(self + 0xce));
         }
     }
 }
