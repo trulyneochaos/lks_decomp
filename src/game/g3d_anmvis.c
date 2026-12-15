@@ -14,6 +14,7 @@ static inline int IsValidPtr2(const void *p)
            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
            ((v & 0xFFFFC000) == 0xE0000000);
 }
+typedef void (*SetVisFn)(void *self, int a, int b);
 #pragma pop
 
 // --- auto/text_8030A480.c
@@ -37,6 +38,20 @@ typedef struct AnmObj {
 // --- auto/text_8030A718.c
 #pragma push
 extern char TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes[];
+#pragma push
+void fn_8030A330(unsigned char *self)
+{
+    int i;
+    unsigned short *p;
+    if (!IsValidPtr2(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x4a, lbl_8048AC40 + 0xf, self);
+    p = *(unsigned short **)(self + 0x14);
+    for (i = 0; i < *(int *)(self + 0x10); i++)
+        p[i] = 0x8000u;
+    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+}
+#pragma pop
+
 void *fn_8030A6E8(AnmObj* pObj)
 {
     register unsigned char* tmp;
@@ -113,10 +128,27 @@ int fn_8030A760(unsigned char *self, int arg)
                 (addr & 0xffffc000) == 0xe0000000;
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x6b, lbl_8048AC40 + 0xf, self);
-    fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg,
-                ((const char* (*)(unsigned char*))(*(void***)self)[6])(self));
+    {
+        void **v = *(void***)self;
+        char *(*fn)(void*) = (char *(*)(void*))v[6];
+        fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg, fn(self));
+    }
     return 0;
 }
+
+#pragma push
+void fn_8030A8B4(unsigned char *self)
+{
+    int i;
+    unsigned short *p;
+    if (!IsValidPtr2(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x4a, lbl_8048AC40 + 0xf, self);
+    p = *(unsigned short **)(self + 0x14);
+    for (i = 0; i < *(int *)(self + 0x10); i++)
+        p[i] = 0x8000;
+    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+}
+#pragma pop
 
 #pragma pop
 
@@ -168,13 +200,15 @@ void fn_8030B7B0(u8 *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x27c, lbl_8048AC40 + 0xf, self);
     if (((float *)(self + 0x1c))[0] != lbl_8055E3E0) {
         fn = *(float (**)(float, float, float))(self + 0x28);
-        tmp = fn(((float *)(self + 0x18))[0],
-                 ((float *)(self + 0x1c))[0] * lbl_80556A68[0] +
-                     ((float *)(self + 0x20))[0],
+        tmp = fn(((float *)(self + 0x18))[0], ((float *)(self + 0x1c))[0] * lbl_80556A68[0] + ((float *)(self + 0x20))[0],
                  ((float *)(self + 0x24))[0]);
         ((float *)(self + 0x18))[0] = tmp;
     }
-    (*(ObjFn *)(*(u8 **)(*(u8 **)self + 0xc)))(self, 8, 0);
+    {
+        u8 *v = *(u8 **)self;
+        typedef void (*Fn)(void *, int, void *);
+        (*(Fn *)(*(u8 **)(v + 0xc)))(self, 8, 0);
+    }
 }
 
 float fn_8030B414(unsigned char *self)
@@ -261,23 +295,27 @@ extern char lbl_8048AC40[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern unsigned long fn_80337004(void *);
 #pragma optimize_for_size on
+#pragma use_lmw_stmw on
 void fn_8030C050(unsigned char *out, Res_8030C050 *res, void *obj)
 {
     u32 i;
     u32 a;
     unsigned char *p;
-    if (!IsValidPtr(obj))
+    if (obj == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2e9, lbl_8048AC40 + 0x527);
-    a = (u32)fn_80337004(out);
+    a = (u32)fn_80337004(res);
     if (!IsValidPtr(res))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
     p = out;
-    for (i = 0; i < a; i++, p++) {
-        if (!IsValidPtr(res))
+    i = 0;
+    while (i < a) {
+        if (!IsValidPtr(obj))
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
         if (i >= res->numFrames - 1)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
         if (!(res->constFlags[i] & 0xc000))
-            *p = ((u8 (*)(void *, u32))(*(void ***)res)[14])(res, i);
+            *p = (*(u8 (**)(void *, u32))((u8 *)*(void **)res + 0x38))(res, i);
+        i++;
+        p++;
     }
 }
