@@ -118,6 +118,28 @@ void *fn_80306128(void)
 {
     return lbl_8048A400;
 }
+
+#pragma cplusplus on
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+#pragma cplusplus on
+extern "C" bool fn_80306280(void *p)
+{
+    if (!((unsigned long)p >= 0x7F000000UL && (unsigned long)p < 0x7F000001UL) &&
+        !((unsigned long)p >= 0x7E000000UL && (unsigned long)p < 0x7E000001UL) &&
+        !((unsigned long)p >= 0x70000000UL && (unsigned long)p < 0x70000001UL) &&
+        !((unsigned long)p >= 0x40000000UL && (unsigned long)p < 0x40000001UL) &&
+        !((unsigned long)p >= 0x3F000000UL && (unsigned long)p < 0x3F000001UL) &&
+        !((unsigned long)p >= 0x30000000UL && (unsigned long)p < 0x30000001UL) &&
+        !((unsigned long)p >= 0x20000000UL && (unsigned long)p < 0x20000001UL)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x79, lbl_8048A4CF + 0x12, p);
+    }
+    if (!(*(bool (*)(void *))((char *)*(void **)p + 0x18))(p)) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x7f, lbl_8048A4CF + 0x13e, p);
+    }
+    return true;
+}
+#pragma cplusplus reset
+
 #pragma pop
 
 // --- auto/text_80306134.c
@@ -272,14 +294,14 @@ unsigned short fn_8030887C(int **self)
     return *(unsigned short *)((char *)*self + 0x22);
 }
 
+#pragma inline_depth off
+#pragma optimize_for_size on
 float fn_80308DB4(unsigned char *self)
 {
-    if (!IsValidPtr(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x278, lbl_8048A4CF +0x12, self);
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x278, lbl_8048A4CF + 0x12, self);
     return ((float *)(self + 0x18))[0];
 }
-
-#pragma inline_depth off
 typedef unsigned char u8;
 float fn_80309064(unsigned char *self)
 {
