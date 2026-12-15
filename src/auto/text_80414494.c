@@ -2688,46 +2688,89 @@ void sdpu_release_ccb(unsigned char *self)
 typedef unsigned char U8;
 typedef unsigned short U16;
 typedef unsigned int U32;
+typedef signed int S32;
 unsigned char *sdpu_build_attrib_entry(unsigned char *p, unsigned char *a)
 {
-    U32 len;
-    U32 i;
+    S32 i;
     U8 type;
 
     *p++ = 9;
     *p++ = (U8)(*(U16 *)(a + 8) >> 8);
-    *p++ = (U8)(*(U16 *)(a + 8));
+    *p++ = (U8)*(U16 *)(a + 8);
     type = *(U8 *)(a + 10);
     switch (type) {
     case 4:
-    case 6:
-    case 7:
-    case 8:
+    case 5:
         *p++ = (U8)((type << 3) | 5);
-        *p = (U8)*(U32 *)a;
-        goto copy;
+        *p++ = (U8)*(U32 *)a;
+        for (i = 0; i < *(S32 *)a; i++) {
+            *p++ = *(unsigned char *)(*(unsigned int *)(a + 4) + i);
+        }
+        break;
     default:
-        switch (*(U32 *)a) {
-        case 1: *p++ = (U8)(type << 3); goto done;
-        case 2: *p++ = (U8)((type << 3) | 1); goto done;
-        case 4: *p++ = (U8)((type << 3) | 2); goto done;
-        case 8: *p++ = (U8)((type << 3) | 3); goto done;
-        case 16: *p++ = (U8)((type << 3) | 4); goto done;
+        switch (*(S32 *)a) {
+        case 1: *p++ = (U8)(type << 3); break;
+        case 2: *p++ = (U8)((type << 3) | 1); break;
+        case 4: *p++ = (U8)((type << 3) | 2); break;
+        case 8: *p++ = (U8)((type << 3) | 3); break;
+        case 16: *p++ = (U8)((type << 3) | 4); break;
         default:
             *p++ = (U8)((type << 3) | 5);
-            goto copy;
+            *p++ = (U8)*(U32 *)a;
+            for (i = 0; i < *(S32 *)a; i++) {
+                *p++ = *(unsigned char *)(*(unsigned int *)(a + 4) + i);
+            }
+            break;
         }
+        break;
     }
-copy:
-    {
-        U8 *vp = *(U8 **)(a + 4);
-        len = *(U32 *)a;
-        for (i = 0; i < len; i++) {
-            *p++ = vp[i];
-        }
-    }
-done:
     return p;
+}
+
+extern char lbl_804CE5A4[];
+extern char lbl_804CE5DC[];
+void sdpu_build_n_send_error(unsigned char *p_ccb, unsigned short trans_num, unsigned short error_code, char *p_error_text)
+{
+    unsigned char *p_buf;
+    unsigned char *p;
+    unsigned char *p_len;
+    int len;
+    int i;
+
+    if (sdp_cb[0x4630] >= 2)
+        ((void (*)(int, char *, unsigned int, unsigned int))LogMsg_2)(0xa0001, lbl_804CE5A4, error_code, *(unsigned short *)(p_ccb + 0x22));
+
+    p_buf = GKI_getpoolbuf(2);
+    if (p_buf == 0) {
+        if (sdp_cb[0x4630] >= 2)
+            ((void (*)(int, char *))LogMsg_0)(0xa0001, lbl_804CE5DC);
+        return;
+    }
+
+    *(unsigned short *)(p_buf + 4) = 9;
+    p_len = p_buf + 0x11;
+    p_len[0] = 1;
+    p_len[1] = (unsigned char)(error_code >> 8);
+    p_len[2] = (unsigned char)error_code;
+    p = p_len + 3;
+    p[3] = (unsigned char)(trans_num >> 8);
+    p[4] = (unsigned char)trans_num;
+    p = p + 4;
+
+    if (p_error_text != 0) {
+        len = strlen(p_error_text);
+        for (i = 0; i < len; i++) {
+            *p = p_error_text[i];
+            p++;
+        }
+    }
+
+    len = (int)(p - p_len) - 2;
+    p_len[0] = (unsigned char)(len >> 8);
+    p_len[1] = (unsigned char)len;
+    *(unsigned short *)(p_buf + 2) = (unsigned short)(p - p_len);
+
+    L2CA_DataWrite(*(unsigned short *)(p_ccb + 0x22), p_buf);
 }
 
 #pragma global_optimizer off
@@ -2860,6 +2903,48 @@ int IUSB_CloseLib(void)
     return 0x0;
 }
 
+extern int iosFree(int, void *);
+extern int IOS_Open(const char *, unsigned int);
+extern void USB_ERR(const char *, ...);
+extern void USB_LOG(const char *, ...);
+extern int snprintf(char *, unsigned long, const char *, ...);
+int IUSB_OpenDeviceIds(const char *path, unsigned short vid, unsigned short pid, int *fd)
+{
+    char *id = 0;
+    unsigned int len;
+    int result;
+    const char *messages;
+
+    messages = lbl_804CE658;
+    len = 0x80;
+    if (fd == 0) {
+        result = -4;
+        goto done;
+    }
+    id = (char *)iosAllocAligned(hId_80557478, len, 0x20);
+    if (id == 0) {
+        USB_ERR((const char *)(messages + 0x154), hId_80557478, id, len);
+    }
+    if (id == 0) {
+        USB_ERR((const char *)(messages + 0x178));
+        result = -22;
+        goto done;
+    }
+    memset(id, 0, len);
+    snprintf(id + 0x40, 0x40, (const char *)(messages + 0x19c), path, vid, pid);
+    USB_LOG((const char *)(messages + 0x1b0), id + 0x40);
+    result = IOS_Open(id + 0x40, 0);
+    USB_LOG((const char *)(messages + 0x1c4), result);
+    *fd = result;
+    if (id != 0) {
+        int err = iosFree(hId_80557478, id);
+        if (err < 0)
+            USB_ERR((const char *)(messages + 0x108), hId_80557478, id, err);
+    }
+done:
+    return result;
+}
+
 void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f)
 {
     DCInvalidateRange(buf, len);
@@ -2978,6 +3063,53 @@ int CheckButtonCombination(int index)
     }
     return 0;
 }
+
+void WPADiDisconnect(int index, int);
+int IsControllerDataChanged();
+extern unsigned char _sleepTime;
+void WPADiCheckContInputs(int chan)
+{
+    unsigned char *p_wpd = _wpdcb[chan];
+    int diff = 0;
+    int enable;
+    int screen = 0;
+    unsigned char *p_data;
+    int index;
+
+    if (*(int *)(p_wpd + 0x8bc) == -1)
+        return;
+
+    enable = OSDisableInterrupts();
+    index = (unsigned char)((p_wpd[0x8c8]) ? 0 : 1);
+    p_data = p_wpd + 0xa0 + index * 0x60;
+    diff = IsControllerDataChanged(p_wpd, p_data, p_wpd + 0x40);
+
+    if (diff) {
+        memcpy(p_wpd + 0x40, p_data, 0x60);
+    }
+    if ((signed char)p_wpd[0x69] != 0) {
+        memset(p_wpd + 0x40, 0, 0x60);
+    }
+
+    OSRestoreInterrupts(enable);
+    CheckButtonCombination(chan);
+
+    if (diff) {
+        screen = 1;
+        *(int *)(p_wpd + 0x8f0) = __OSGetSystemTime();
+    } else if (_sleepTime > 0) {
+        int t = __OSGetSystemTime();
+        int sec = OSTicksToSeconds(t - *(int *)(p_wpd + 0x8f0));
+        if (sec > 60 * _sleepTime) {
+            WPADiDisconnect(chan, 1);
+        }
+    }
+
+    if (screen) {
+        __VIResetRFIdle();
+    }
+}
+
 #pragma global_optimizer reset
 
 int WPADiManageHandler0(void *arg0, void *arg1) {
@@ -3405,32 +3537,37 @@ void WPADSetAutoSamplingBuf(int chan, void *buf, unsigned int len)
 {
     unsigned char *p;
     int err;
-    int size;
-    int i;
+    int size, i;
+    unsigned int j;
+    int mode;
 
     DEBUGPrint(lbl_804CEFC0);
     err = OSDisableInterrupts();
     p = _wpdcb[chan];
-    size = 0x2a;
     i = -4;
-    if (*(int *)(p + 0x8bc) == -1) {
+    if (*(int *)(p + 0x8bc) != -1) {
+        size = 0x2a;
+    } else {
         i = -1;
-        switch (*(int *)(p + 0x8b8)) {
-        case 0: case 1: case 2: size = 0x2a; break;
-        case 3: case 4: case 5: size = 0x32; break;
-        case 6: case 7: case 8: size = 0x36; break;
-        default: size = 0x5a; break;
+        mode = *(int *)(p + 0x8b8);
+        if ((unsigned int)mode <= 2) {
+            size = 0x2a;
+        } else if (mode - 3 <= 2) {
+            size = 0x32;
+        } else if (mode - 6 <= 2) {
+            size = 0x36;
+        } else {
+            size = 0x5a;
         }
     }
     if (buf != 0) {
-        unsigned int j;
-        memset(buf, 0, size * len);
-        for (j = 0; j < len; j++) {
-            *((unsigned char *)buf + j * size + 0x29) = (unsigned char)i;
+        memset(buf, 0, (unsigned int)size * len);
+        for (j = 0; (int)j < (int)len; j++) {
+            *((unsigned char *)buf + j * size + 0x29) = i;
         }
     }
     *(int *)(p + 0x8b0) = -1;
-    *(int *)(p + 0x8b4) = (int)len;
+    *(int *)(p + 0x8b4) = len;
     *(int *)(p + 0x8ac) = (int)buf;
     OSRestoreInterrupts(err);
 }
@@ -3555,7 +3692,6 @@ int IsBusyStream(int index)
     unsigned char dev;
     unsigned char bufstat;
     int conn;
-    int queued;
     unsigned char handle;
     signed char a;
     int notacked;
@@ -3576,10 +3712,8 @@ int IsBusyStream(int index)
     conn = *(int *)(p + 0x8bc);
     handle = p[0x8c3];
     OSRestoreInterrupts(level);
-    if (conn == -1)
-        queued = 0;
-    else
-        queued = _WUDGetQueuedSize(handle);
+    if (conn != -1)
+        _WUDGetQueuedSize(handle);
     p = _wpdcb[index];
     level = OSDisableInterrupts();
     conn = *(int *)(p + 0x8bc);
@@ -3593,7 +3727,7 @@ int IsBusyStream(int index)
     link = _WUDGetLinkNumber();
     OSRestoreInterrupts(enabled);
     if (!flag && (unsigned short)notacked <= 3 && bufstat != 10 &&
-        bufstat < link * 2 + 2 && dev != 0xff && a >= 0x15)
+        bufstat < link * 2 + 2 && dev != 0xff && a >= 0x15 && dev < 0xfe)
         return 1;
     return 0;
 }
@@ -3650,6 +3784,7 @@ extern unsigned char retryCnt_805583E8[];
 extern char lbl_804CF0B8[];
 extern unsigned char _retryCnt_805583E8[];
 extern unsigned char wpdcb_base[];
+unsigned char _retryCnt_805583E8[4];
 void abortInitExtension(int chan, int result)
 {
     unsigned char *p;
@@ -3681,6 +3816,8 @@ void abortInitExtension(int chan, int result)
         p[0x8c1] = level;
         if (*(int *)(p + 0x8a0) != 0)
             (*(void (**)(int))(p + 0x8a0))(chan);
+        else
+            chan = chan;
     }
 }
 
@@ -4272,3 +4409,7 @@ typedef struct {
 } WUEntry_8042C858;
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+
+#pragma global_optimizer off
+int getGameInfo(int chan, void *a2, int index);
+#pragma global_optimizer reset
