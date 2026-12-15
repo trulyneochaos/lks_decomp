@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern int OSReport(const char *, ...);
@@ -24,7 +25,7 @@ int fn_80185604(char *self, char *arg2, void *arg3)
 {
     char *g;
     char entry[0xac];
-    void *o;
+    char *o;
     void *node;
     void *p;
 
@@ -37,26 +38,22 @@ int fn_80185604(char *self, char *arg2, void *arg3)
     fn_800A21A0(&entry[0x20]);
     fn_800A21DC(&entry[0x20], arg2, -1, 0x40);
     *(int *)(entry + 0xa0) = 1;
-    if (fn_8008AED8(g, &entry[0x3c]) != 0) {
-        if (fn_8008B0C0(g, &entry[0x3c]) != 0) {
-            if (*(unsigned char *)(g + 0x34) != 0) {
-                o = fn_800733DC(0xa0, g + 0x10);
-                if (o != 0) {
-                    fn_801857B0(self + 0x1c);
-                }
-                fn_8007347C(o, g + 0x10);
-                fn_803C7660(0, 0, 0);
-                if (o != 0) {
-                    memcpy(o, &entry[0x20], 0xa0);
-                }
-            } else {
-                o = 0;
-            }
-        } else {
-            return 0;
-        }
-    } else {
+    if (!fn_8008AED8(g, &entry[0x3c])) {
         o = 0;
+    } else if (!fn_8008B0C0(g, &entry[0x3c])) {
+        return 0;
+    } else if (!*(unsigned char *)(g + 0x34)) {
+        o = 0;
+    } else {
+        o = fn_800733DC(0xa0, g + 0x10);
+        if (o) {
+            fn_801857B0(*(char **)(self + 0x1c));
+        }
+        fn_8007347C(o, g + 0x10);
+        fn_803C7660(0, 0, 0);
+        if (o) {
+            memcpy(o, &entry[0x20], 0xa0);
+        }
     }
     node = fn_8008FBA8(g, o);
     p = fn_8008FB58(g, (unsigned int)node);
