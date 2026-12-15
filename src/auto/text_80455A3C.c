@@ -62,6 +62,35 @@ struct SUnk80457CCC {
     float unk54;
 };
 
+struct GlyphUnk804559CC {
+    void* pTexture;
+    unsigned char pad4[4];
+    signed char width;
+    signed char height;
+    unsigned char padA[2];
+    unsigned short texLeft;
+    unsigned short texTop;
+    unsigned short texWidth;
+    unsigned short texHeight;
+    unsigned short xOffset;
+    unsigned short yOffset;
+};
+
+struct SUnk804559CC {
+    char pad0[0x24];
+    float scaleX;
+    float scaleY;
+    float cursorX;
+    float cursorY;
+    float cursorZ;
+    char pad38[0x43 - 0x38];
+    unsigned char isFixed;
+    float fixedWidth;
+    float fontSize;
+    char pad4C[0x54 - 0x4C];
+    float lineHeight;
+};
+
 #pragma pop
 
 extern void* fn_80455A90(void *p, int flag);
