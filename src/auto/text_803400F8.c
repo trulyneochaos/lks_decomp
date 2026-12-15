@@ -4,15 +4,27 @@
 #pragma cplusplus on
 static inline int is_heap_ptr(unsigned int v)
 {
-    if ((v & 0xff000000) != 0x80000000) {
-        if ((v & 0xff800000) != 0x81000000) return 0;
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
+    if (((v & 0xffffff00) + 0x80000000u) == 0) b10 = 0;
+    if (b10) {
+        if (((v & 0xfffffe00) + 0x7f000000u) == 0) b10 = 0;
+        if (!b10) {
+            if (((v & 0xffffffe0) + 0x70000000u) == 0) b9 = 0;
+            if (b9) {
+                if (((v & 0xffffff00) + 0x40000000u) == 0) b8 = 0;
+                if (b8) {
+                    if (((v & 0xfffffe00) + 0x3f000000u) == 0) b7 = 0;
+                    if (b7) {
+                        if (((v & 0xffffffe0) + 0x30000000u) == 0) b6 = 0;
+                        if (b6) {
+                            if (((v & 0xffffc000) + 0x20000000u) == 0) b5 = 0;
+                        }
+                    }
+                }
+            }
+        }
     }
-    if ((v & 0xf8000000) != 0x90000000) return 0;
-    if ((v & 0xff000000) != 0xc0000000) return 0;
-    if ((v & 0xff800000) != 0xc1000000) return 0;
-    if ((v & 0xf8000000) != 0xd0000000) return 0;
-    if ((v & 0xffffc000) != 0xe0000000) return 0;
-    return 1;
+    return b5;
 }
 #pragma cplusplus reset
 
@@ -27,6 +39,9 @@ extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" char lbl_804976A7[];
 extern "C" char lbl_80497674[];
 extern "C" const float lbl_8055E6E0;
+#pragma cplusplus on
+extern "C" const float lbl_8055E5C0;
+#pragma cplusplus on
 extern "C" void fn_803400F8(char* self, int arg)
 {
     class Component {
@@ -37,7 +52,6 @@ extern "C" void fn_803400F8(char* self, int arg)
     };
     unsigned int state[4];
     unsigned int state2[4];
-    int b4 = 1, b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1;
     char* object;
     *(int*)(self + 4) = arg;
     ((Component*)(self + 8))->Reset();
@@ -48,35 +62,9 @@ extern "C" void fn_803400F8(char* self, int arg)
     fn_8006901C(object, 2);
     fn_8019F194(state, 2, 0xff);
     fn_80068FB0(object, state);
-    if ((unsigned int)object + 0x80000000u == 0)
-        b9 = 0;
-    if (b9) {
-        if ((unsigned int)object + 0x7f000000u == 0)
-            b9 = 0;
-        if (!b9) {
-            if ((((unsigned int)object & 0xffffffe0) + 0x70000000u) == 0)
-                b8 = 0;
-            if (b8) {
-                if ((unsigned int)object + 0x40000000u == 0)
-                    b7 = 0;
-                if (b7) {
-                    if ((((unsigned int)object & 0xfffffe00) + 0x3f000000u) == 0)
-                        b6 = 0;
-                    if (b6) {
-                        if ((((unsigned int)object & 0xffffffe0) + 0x30000000u) == 0)
-                            b5 = 0;
-                        if (b5) {
-                            if ((((unsigned int)object & 0xffffc000) + 0x20000000u) == 0)
-                                b4 = 0;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    if (!b4)
+    if (!is_heap_ptr((unsigned int)object))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804976A7, 0x5d, lbl_80497674, object);
-    *(float*)(object + 0x54) = lbl_8055E6E0;
+    *(float*)(object + 0x54) = lbl_8055E5C0;
     fn_8019F194(state2, 1, 0xff);
     fn_80069040(object, state2);
     *(unsigned char*)(self + 0x11f8) = 0;
