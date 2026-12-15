@@ -18,9 +18,6 @@ extern int fn_8009BDE8(void *, unsigned int);
 extern void fn_8022E748(void *, unsigned int);
 extern char lbl_80476839[];
 extern char lbl_804A76B8[];
-typedef struct {
-    void *vt;
-} VDummy;
 int fn_8022E54C(unsigned char *self)
 {
     int zero = 0;
