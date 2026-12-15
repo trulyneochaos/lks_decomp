@@ -2269,19 +2269,21 @@ unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 {
     int i;
     for (i = 0; i < 0x10; i++) {
-        if (bdcmp(p_bda, bta_hh_cb + i * 0x20 + 0x18) != 0 && bdcmp(p_bda, lbl_8055F930) == 0) {
+        unsigned char *p = bta_hh_cb + i * 0x20;
+        if (bdcmp(p_bda, p + 0x18) != 0 && bdcmp(p_bda, lbl_8055F930) == 0) {
             if (appl_trace_level >= 5) {
-                ((void (*)(int, const char*, unsigned int, unsigned char))LogMsg_2)(0x504, lbl_804C9A20 + 0x1f8, i, bta_hh_cb[i * 0x20 + 0x26]);
+                ((void (*)(int, const char*, unsigned int, unsigned char))LogMsg_2)(0x504, lbl_804C9A20 + 0x1f8, i, p[0x26]);
             }
-            return bta_hh_cb + i * 0x20 + 0x10;
+            return p + 0x10;
         }
         if (appl_trace_level >= 5) {
-            ((void (*)(int, const char*, unsigned int, unsigned char, unsigned char, unsigned char))LogMsg_4)(0x504, lbl_804C9A20 + 0x21c, bta_hh_cb[i * 0x20 + 0x28], i, bta_hh_cb[i * 0x20 + 0x26], bta_hh_cb[i * 0x20 + 0x2c]);
+            ((void (*)(int, const char*, unsigned int, unsigned char, unsigned char, unsigned char))LogMsg_4)(0x504, lbl_804C9A20 + 0x21c, p[0x28], i, p[0x26], p[0x2c]);
         }
     }
     for (i = 0; i < 0x10; i++) {
-        if (bta_hh_cb[i * 0x20 + 0x28] == 0) {
-            bdcpy(bta_hh_cb + i * 0x20 + 0x18, p_bda);
+        unsigned char *p = bta_hh_cb + i * 0x20 + 0x10;
+        if (p[0x18] == 0) {
+            bdcpy(p + 8, p_bda);
             break;
         }
     }
@@ -2292,7 +2294,7 @@ unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 }
 extern char lbl_804C9814[];
 #pragma push
-#pragma optimization_level 1
+#pragma peephole off
 unsigned char bta_hh_hdl_event_dummy(void) { return 0; }
 #pragma pop
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
