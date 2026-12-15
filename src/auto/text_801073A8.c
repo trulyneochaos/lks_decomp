@@ -8,6 +8,10 @@ extern void *fn_80107460(void *);
 extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_803C7660(void *, void *, void *);
 extern void fn_80109454(void *);
+static void *constructArray(void *array)
+{
+    return __construct_new_array(array, (void *)fn_8010936C, (void *)fn_80107460, 0x320, 9);
+}
 
 #pragma cplusplus on
 #pragma optimize_for_size on
