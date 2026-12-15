@@ -22,16 +22,16 @@ extern "C" int fn_8021FEF0(unsigned char *self)
     int obj2;
     int i = *(int *)self;
     char *p;
-    char *t0, *t1, *t2, *t3;
+    char *tbl[4];
 
     if (i == 0) {
         obj1 = *(void **)(self + 4);
     } else {
-        t0 = lbl_80475E00[0];
-        t1 = lbl_80475E00[1];
-        t2 = lbl_80475E00[2];
-        t3 = lbl_80475E00[3];
-        sprintf(buf1, lbl_8049D6D8, (&t0)[i]);
+        tbl[0] = lbl_80475E00[0];
+        tbl[1] = lbl_80475E00[1];
+        tbl[2] = lbl_80475E00[2];
+        tbl[3] = lbl_80475E00[3];
+        sprintf(buf1, lbl_8049D6D8, tbl[i]);
         if (lbl_805575D8 != 0) {
             ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf1);
         }
