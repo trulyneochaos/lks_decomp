@@ -1695,6 +1695,28 @@ void __OSContextInit(void)
     DBPrintf("Starting debugger\n");
 }
 
+extern void vprintf(const char *, char *);
+extern unsigned int OSGetStackPointer(void);
+void OSPanic(const char* file, int line, const char* msg, ...)
+{
+    char *arg = (char *)&msg + 4;
+    int depth;
+
+    OSDisableInterrupts();
+    vprintf(msg, arg);
+    OSReport("%s:%d: ", file, line);
+    OSReport("\n");
+    OSReport("stack:\n");
+    {
+        unsigned int *sp = (unsigned int *)OSGetStackPointer();
+        for (depth = 0; sp != 0 && sp != (unsigned int *)0xFFFF && depth < 0x10; depth++) {
+            OSReport("  %x: %x\n", sp, sp[1]);
+            sp = (unsigned int *)sp[0];
+        }
+    }
+    PPCHalt();
+}
+
 extern void* memset(void*, int, unsigned long);
 extern unsigned long strlen(const char*);
 extern char* strcpy(char*, const char*);
@@ -1968,7 +1990,6 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
         }
         ParseString = (void (*)(void))ParseStringS;
     }
-load:
     switch ((unsigned short)enc) {
     case 0:
         FontDataAnsi_80557D9C = (unsigned short*)font;
