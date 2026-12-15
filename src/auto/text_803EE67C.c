@@ -2263,7 +2263,7 @@ void bta_hh_api_enable(void);
 void bta_hh_api_disable(void);
 void bta_hh_disc_cmpl(void);
 void bta_hh_get_acl_q_info(void);
-static unsigned char *bta_hh_find_cb(unsigned char *p_bda)
+unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 {
     int i;
     unsigned char *p = bta_hh_cb;
