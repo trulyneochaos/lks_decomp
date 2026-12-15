@@ -1521,8 +1521,6 @@ int fn_803A4C34(int param_1, void* param_2);
 #pragma optimize_for_size reset
 int fn_803A4E7C(int value, void* out);
 typedef unsigned int u32;
-#pragma push
-#pragma
 
 
 
