@@ -38,19 +38,19 @@ extern OSExecParams __OSRebootParams;
 extern unsigned int OSGetResetCode(void);
 extern void DCFlushRange(void*, unsigned int);
 extern void DCZeroRange(void*, unsigned int);
-static __inline__ void ClearMEM2Area(unsigned long phyRegion, unsigned long size)
-{
-    char* start = (char*)phyRegion;
-    char* end;
-
-    if ((unsigned long)size > 4) {
-        end = start + ((unsigned long)size - 4);
-    } else {
-        end = start;
-    }
-    DCZeroRange(start, size);
-    DCFlushRange(end, 4);
-}
+#define ClearMEM2Area(p, s) \
+    do { \
+        char* start = (char*)(p); \
+        char* end; \
+        unsigned int sz = (unsigned int)(s); \
+        if (sz > 4) { \
+            end = start + (sz - 4); \
+        } else { \
+            end = start; \
+        } \
+        DCZeroRange(start, sz); \
+        DCFlushRange(end, 4); \
+    } while (0)
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -838,22 +838,20 @@ void ClearArena(void)
         } else {
             DCFlushRange((char*)lo, 4);
         }
-        DCZeroRange((char*)lo, size);
         return;
     }
     if (__OSRebootParams.p3 == 0 || (__OSRebootParams.p3 & 0x30000000) == 0) {
         size = OSGetArenaHi() - OSGetArenaLo();
-        lo = OSGetArenaLo();
+        DCZeroRange((char*)OSGetArenaLo(), size);
         if (size > 4) {
-            DCFlushRange((char*)lo + size - 4, 4);
+            DCFlushRange((char*)OSGetArenaLo() + size - 4, 4);
         } else {
-            DCFlushRange((char*)lo, 4);
+            DCFlushRange((char*)OSGetArenaLo(), 4);
         }
-        DCZeroRange((char*)lo, size);
         return;
     }
-    if (__OSRebootParams.p3 > OSGetArenaLo()) {
-        if (__OSRebootParams.p3 >= OSGetArenaHi()) {
+    if (OSGetArenaLo() >= __OSRebootParams.p3) {
+        if (OSGetArenaHi() <= __OSRebootParams.p3) {
             size = OSGetArenaHi() - OSGetArenaLo();
             lo = OSGetArenaLo();
             if (size > 4) {
@@ -2463,10 +2461,10 @@ unsigned char* ParseStringW(int type, unsigned char* src, void* out1, void* out2
 }
 
 void ExpandFontSheet(unsigned char*, unsigned char*, unsigned char*);
-int OSInitFont(void* font)
+int OSInitFont(void* buf)
 {
     unsigned short enc = FontEncode;
-    char* base;
+    char* font;
     unsigned int size;
     unsigned char* p;
 
@@ -2488,47 +2486,45 @@ int OSInitFont(void* font)
     }
     switch (enc) {
     case 0:
-        FontDataAnsi_80557D9C = (unsigned short*)font;
-        base = (char*)font - 0x2ee0;
-        if (ReadFont(base, 0) == 0)
+        FontDataAnsi_80557D9C = (unsigned short*)buf;
+        if (ReadFont((char*)buf - 0x2ee0, 0) == 0)
             return 0;
         p = (unsigned char*)FontDataAnsi_80557D9C;
         size = *(unsigned int*)(p + 0x24);
         size = (size + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
+        ExpandFontSheet(p, p + size, (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
         break;
     case 1:
-        FontDataSjis_80557D98 = (unsigned short*)font;
-        base = (char*)font + 0x3f00;
-        if (ReadFont(base, 1) == 0)
+        FontDataSjis_80557D98 = (unsigned short*)buf;
+        if (ReadFont((char*)buf + 0x3f00, 1) == 0)
             return 0;
         p = (unsigned char*)FontDataSjis_80557D98;
         size = *(unsigned int*)(p + 0x24);
         size = (size + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
+        ExpandFontSheet(p, p + size, (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
         break;
     case 3:
     case 4:
     case 5:
-        FontDataAnsi_80557D9C = (unsigned short*)font;
-        base = (char*)font + 0x4020;
-        if (ReadFont(base, 0) == 0)
+        FontDataAnsi_80557D9C = (unsigned short*)buf;
+        font = (char*)buf + 0x4020;
+        if (ReadFont(font, 0) == 0)
             return 0;
         p = (unsigned char*)FontDataAnsi_80557D9C;
         size = *(unsigned int*)(p + 0x24);
         size = (size + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
-        FontDataSjis_80557D98 = (unsigned short*)(p + 0x120);
-        if (ReadFont(base, 1) == 0)
+        ExpandFontSheet(p, p + size, (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
+        FontDataSjis_80557D98 = (unsigned short*)((char*)FontDataAnsi_80557D9C + 0x120);
+        if (ReadFont(font, 1) == 0)
             return 0;
         p = (unsigned char*)FontDataSjis_80557D98;
         size = *(unsigned int*)(p + 0x24);
         size = (size + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
+        ExpandFontSheet(p, p + size, (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
         break;
     }
     return 1;
