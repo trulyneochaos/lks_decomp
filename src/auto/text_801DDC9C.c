@@ -3,8 +3,6 @@
 
 typedef struct { void *p[4]; } Names;
 
-int fn_801DDC9C(char *self, int a);
-
 extern Names lbl_80473358;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
