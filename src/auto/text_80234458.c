@@ -15,8 +15,8 @@ typedef struct Element {
     char pad[0x28];
     int field28;
     char pad2[0xc];
-    int field38;
-    int field3c;
+    unsigned int field38;
+    unsigned int field3c;
 } Element;
 
 extern unsigned long fn_802CC0A0(void);
@@ -30,20 +30,20 @@ extern int fn_80181F4C(void *, int, int);
 extern void *CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(void *, int, int);
 int fn_80234458(Arg *a0, int a1)
 {
-    int base;
+    void *base;
     Element *elem;
-    unsigned char b1;
-    unsigned char b2;
+    unsigned int b1;
+    unsigned int b2;
     char *obj;
 
     fn_802CC0A0();
-    base = (int)fn_801A2268();
+    base = fn_801A2268();
     fn_8005FE94(0);
     obj = fn_801A2F08(fn_8005FE94(0));
     if (base == 0) {
         return -1;
     }
-    elem = (Element *)CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType((void *)base, a1, a0->type);
+    elem = (Element *)CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(base, a1, a0->type);
     if (elem == 0) {
         return -1;
     }
