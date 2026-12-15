@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { int a; int b; int pad1; char pad2[0x2c]; } S80270630;
+#pragma use_lmw_stmw on
 extern void fn_800CD058(void *, float, float);
 #define lbl_80557568 lbl_80557568_dummy
 extern char lbl_80557568_dummy[];
