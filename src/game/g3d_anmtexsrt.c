@@ -343,17 +343,21 @@ struct G3dChild {
 #pragma cplusplus reset
 typedef void (*vtFn)(void *, int);
 typedef struct { vtFn f[17]; } vtblA;
+#pragma cplusplus on
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void fn_80306EA8(unsigned char *self)
+extern "C" void fn_80306EA8(unsigned char *self)
 {
     int i;
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xf8, lbl_8048A4CF + 0x12, self);
-    for (i = 0; i < *(int *)(self + 0x18); i++)
-        ((void (*)(void *, int))((vtblA *)*(void ***)self)->f[0x10])(self, i);
+    for (i = 0; i < *(int *)(self + 0x18); i++) {
+        G3dChild *obj = (*(G3dChild ***)(self + 0x1c))[i];
+        if (obj)
+            obj->unk1C();
+    }
 }
 #pragma pop
 
