@@ -32,19 +32,14 @@ int fn_8022BE34(char *self)
     }
     entry = (char *)fn_80166CB8(fn_80166698(), 0x78);
     if (entry == 0) {
-        goto out;
+        return -1;
     }
     st = *(unsigned char *)(self + 0x1819);
     *(unsigned char *)(self + 0x1818) = 1;
     switch (st) {
     case 1:
-        {
-            int f;
-            *(unsigned char *)(self + 0x1819) = 1;
-            f = *(unsigned char *)(self + 0x1819);
-            (void)f;
-            fn_80164D88(entry, 0, lbl_8055C854, lbl_804762CC + 0x26, 1);
-        }
+        *(unsigned char *)(self + 0x1819) = *(unsigned char *)(self + 0x1819);
+        fn_80164D88(entry, 0, lbl_8055C854, lbl_804762CC + 0x26, 1);
         break;
     case 2:
         if (fn_80164EB8(entry, 0) != 0) {
