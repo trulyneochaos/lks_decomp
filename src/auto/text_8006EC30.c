@@ -13,6 +13,7 @@ extern void fn_8006DFE0(char *p, int v);
 extern void OSReport(const char *fmt, ...);
 extern char lbl_8045EEF8[];
 extern char lbl_80497C90[];
+typedef int (*FnA)(void *, int);
 int fn_8006EC30(char *self, const char *name, void *obj, int *handleOut,
                 void *a5, int a6, void *a7, int a8, int a9)
 {
@@ -31,18 +32,18 @@ int fn_8006EC30(char *self, const char *name, void *obj, int *handleOut,
     if (handleOut != 0) {
         *handleOut = 0;
     }
-    if (self == 0) {
-        work = 0;
-    } else {
+    if (self != 0) {
         work = *(char **)(self + 0x4);
-        i = 0;
-        do {
-            if (fn_8006E014(work) != 0 && fn_8006E078(work, name) != 0) {
+        for (i = 0; i < 0x20; i++, work += 0xec) {
+            if (!fn_8006E014(work)) {
+                continue;
+            }
+            if (fn_8006E078(work, name)) {
                 break;
             }
-            i++;
-            work += 0xec;
-        } while (i < 0x20);
+        }
+    } else {
+        work = 0;
     }
     if (work == 0) {
         return 0;
@@ -50,7 +51,7 @@ int fn_8006EC30(char *self, const char *name, void *obj, int *handleOut,
     work = *(char **)(self + 0x4);
     i = 0;
     do {
-        if (fn_8006E014(work) == 0) {
+        if (!fn_8006E014(work)) {
             break;
         }
         i++;
@@ -64,11 +65,11 @@ int fn_8006EC30(char *self, const char *name, void *obj, int *handleOut,
         return 0;
     }
     fn_8006D938(k);
-    if (fn_8006D96C(k, name, *(int *)(self + 0x8)) != 0) {
+    if (fn_8006D96C(k, name, *(int *)(self + 0x8))) {
         ret = 0;
         if (a9 == 0) {
             a9 = *(int *)(k + 0x94);
-            ret = ((int (*)(void *, int))(*(void ***)a5)[3])(a5, a9);
+            ret = ((FnA)(*(void ***)a5)[3])(a5, a9);
         } else {
             ret = a9;
         }
