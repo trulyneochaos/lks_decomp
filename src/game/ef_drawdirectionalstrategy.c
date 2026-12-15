@@ -29,6 +29,19 @@ static inline void PSVECAdd(const VecT *a, const VecT *b, VecT *out)
     out->z = a->z + b->z;
 }
 
+static inline void GXPosition3f32(float x, float y, float z)
+{
+    *(volatile float *)0xCC008000 = x;
+    *(volatile float *)0xCC008000 = y;
+    *(volatile float *)0xCC008000 = z;
+}
+
+static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
+{
+    *(volatile unsigned char *)0xCC008000 = s;
+    *(volatile unsigned char *)0xCC008000 = t;
+}
+
 #pragma pop
 
 // --- auto/text_80350A70.c
