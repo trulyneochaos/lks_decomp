@@ -3254,7 +3254,7 @@ void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 
 extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
-static inline int find80437E80(unsigned int *table, int key, int val)
+static int find80437E80(unsigned int *table, int key, int val)
 {
     int i;
     for (i = 0; i < 0x25; i++, table += 4) {
