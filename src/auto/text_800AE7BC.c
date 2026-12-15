@@ -15,7 +15,7 @@ typedef struct {
 } Obj800AE7BC;
 
 typedef struct {
-    char pad0[0x10];
+    char pad0[0x14];
     void (*fn)(void *, void *);
 } Vtbl800AE7BC;
 
@@ -40,14 +40,12 @@ int fn_800AE7BC(char *self)
 
 done:
     {
-        char *g = (char *)fn_8008B3B8();
-        VFn *vt = *(VFn **)(g + 8);
-        vt[4](g);
+        Obj800AE7BC *o = (Obj800AE7BC *)fn_8008B3B8();
+        ((Vtbl800AE7BC *)o->vt)->fn(o, 0);
     }
     if (*(int *)(self + 0x50) != 0) {
-        char *r = (char *)fn_80166698();
-        VFn *vt = *(VFn **)(r + 0x980);
-        vt[5](r + 0x960, *(void **)(self + 0x50));
+        Obj80166698 *o = (Obj80166698 *)fn_80166698();
+        o->vt->fn(o, *(void **)(self + 0x50));
         self[0x58] = 0;
         *(int *)(self + 0x50) = 0;
     }
