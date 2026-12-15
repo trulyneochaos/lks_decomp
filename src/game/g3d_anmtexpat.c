@@ -227,6 +227,7 @@ float fn_803047B0(unsigned char *self)
 
 // --- auto/text_80304500.c
 #pragma push
+#pragma inline_depth off
 extern char lbl_80489DFF[];
 typedef unsigned long u32;
 static inline int IsValidPtr(const void *p)
