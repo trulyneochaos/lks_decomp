@@ -1,15 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
-    char pad[0xb8];
-    int integ;
-    float flt;
-    void *mgr;
     int unk0;
     void *unk4;
     int unk8;
     float unkC;
+    char pad[0xa4];
 } Obja;
+typedef struct {
+    char pad[0xb0];
+    int integ;
+    float flt;
+} ObjB;
 
 typedef struct { void *p[4]; } T4;
 
@@ -35,37 +37,37 @@ int fn_801EDDA4(Obja *self)
     float f1;
     if (self->unk0 == 0) {
         p = self->unk4;
+        return 1;
+    }
+    *(T4 *)names = *(T4 *)lbl_80473548;
+    sprintf(buf0, lbl_8049D6D8, names[self->unk0]);
+    if (lbl_805575D8 != 0) {
+        lbl_805575D8(lbl_805575DC, buf0);
+    }
+    OSReport(lbl_8049D6C8, buf0);
+    OSReport(lbl_80555040);
+    p = 0;
+    if (fn_800B4654(fn_800AEE70(), (int)p) == 0) {
+        OSReport(lbl_80473558 + 0x65);
+        return 0;
+    }
+    p = fn_800EC4AC(p);
+    if (p == 0) {
+        OSReport(lbl_80473558 + 0x76);
+        return 0;
+    }
+    if (self->unk8 == 1) {
+        f1 = self->unkC;
     } else {
         *(T4 *)names = *(T4 *)lbl_80473548;
-        sprintf(buf0, lbl_8049D6D8, names[self->unk0]);
+        sprintf(buf1, lbl_8049D6D8, names[self->unk8]);
         if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf0);
+            lbl_805575D8(lbl_805575DC, buf1);
         }
-        OSReport(lbl_8049D6C8, buf0);
+        OSReport(lbl_8049D6C8, buf1);
         OSReport(lbl_80555040);
-        p = 0;
-        if (fn_800B4654(fn_800AEE70(), (int)p) == 0) {
-            OSReport(lbl_80473558 + 0x65);
-            return 0;
-        }
-        p = fn_800EC4AC(p);
-        if (p == 0) {
-            OSReport(lbl_80473558 + 0x76);
-            return 0;
-        }
-        if (self->unk8 == 1) {
-            f1 = self->unkC;
-        } else {
-            *(T4 *)names = *(T4 *)lbl_80473548;
-            sprintf(buf1, lbl_8049D6D8, names[self->unk8]);
-            if (lbl_805575D8 != 0) {
-                lbl_805575D8(lbl_805575DC, buf1);
-            }
-            OSReport(lbl_8049D6C8, buf1);
-            OSReport(lbl_80555040);
-            f1 = lbl_8055BF74;
-        }
-        ((void (*)(void *, float))((*(void ***)p)[0x58 / 4]))(p, f1);
+        f1 = lbl_8055BF74;
     }
+    ((void (*)(void *, float))((*(void ***)p)[0x58 / 4]))(p, f1);
     return 1;
 }
