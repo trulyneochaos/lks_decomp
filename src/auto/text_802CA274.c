@@ -19,12 +19,17 @@ extern void AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(void *, int);
 extern int areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(void *, void *);
 extern void __dt__Q29CPackInfo16PackHeaderAccessFv(void *, int);
 extern char *strstr(const char *, const char *);
-extern void OSReport(char *, char *, int, char *);
+extern void OSReport(char *, ...);
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_802CA274(int *self, char *file, int size)
 {
     int pack[4];
-    int cur[4];
-    int end[4];
+    int cur;
+    int end;
+    unsigned int len, fsize;
+    char *name;
     if (file == 0)
         return 0;
     self[0] = (int)file;
@@ -34,14 +39,16 @@ int fn_802CA274(int *self, char *file, int size)
         __dt__9CPackInfoFv(pack, -1);
         return 0;
     }
-    SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(cur, pack);
-    __ct__Q29CPackInfo16PackHeaderAccessFv(end);
+    SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(&cur, pack);
+    __ct__Q29CPackInfo16PackHeaderAccessFv(&end);
+    name = 0;
+    if (name == 0)
+        goto loop;
     while (1) {
-        char *name;
-        int len, fsize;
-        name = GetFileName__Q29CPackInfo16PackHeaderAccessFv(cur);
-        len = GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(cur);
-        fsize = GetFileSize__Q29CPackInfo16PackHeaderAccessFv(cur);
+    loop:
+        name = GetFileName__Q29CPackInfo16PackHeaderAccessFv(&cur);
+        len = GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(&cur);
+        fsize = GetFileSize__Q29CPackInfo16PackHeaderAccessFv(&cur);
         if (strstr(name, lbl_80484D50 + 0x85))
             self[1] = len;
         else if (strstr(name, lbl_80484D50 + 0x8a))
@@ -60,12 +67,13 @@ int fn_802CA274(int *self, char *file, int size)
             self[6] = len;
         else if (strstr(name, lbl_80484D50 + 0xab))
             self[7] = len;
-        AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(cur, 0);
-        if (!areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(cur, end))
+        AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(&cur, 0);
+        if (!areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(&cur, &end))
             break;
     }
-    __dt__Q29CPackInfo16PackHeaderAccessFv(end, -1);
-    __dt__Q29CPackInfo16PackHeaderAccessFv(cur, -1);
+    __dt__Q29CPackInfo16PackHeaderAccessFv(&end, -1);
+    __dt__Q29CPackInfo16PackHeaderAccessFv(&cur, -1);
     __dt__9CPackInfoFv(pack, -1);
     return 1;
 }
+#pragma pop
