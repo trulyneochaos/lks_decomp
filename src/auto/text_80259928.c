@@ -4,7 +4,7 @@
 typedef struct { float x; float y; } Vec2;
 typedef struct { float x; float y; float z; } Vec3;
 
-static inline float u16_to_float(unsigned short v, const double *base)
+static inline float u16_to_float(unsigned int v, const double *base)
 {
     union {
         unsigned int w[2];
@@ -12,7 +12,7 @@ static inline float u16_to_float(unsigned short v, const double *base)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - (float)*base;
+    return (float)(c.d - *base);
 }
 
 extern float lbl_8055CB10;
