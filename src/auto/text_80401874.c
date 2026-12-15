@@ -1,5 +1,19 @@
 extern unsigned char _speakerVolume;
 
+typedef struct L2cInitCcb { unsigned char x0[8]; struct L2cInitCcb *p_next_ccb; unsigned char x1[0x70]; } L2cInitCcb;
+typedef struct L2cInitCb {
+    unsigned char trace_level;
+    unsigned char desire_role;
+    unsigned char x2[0x176];
+    L2cInitCcb ccb_pool[10];
+    unsigned char x3[0x7b0 - 0x178 - 10 * 0x7c];
+    L2cInitCcb *p_free_ccb_first;
+    L2cInitCcb *p_free_ccb_last;
+    unsigned short num_links_active;
+    unsigned short idle_timeout;
+    unsigned char x4[0x7e8 - 0x7bc];
+} L2cInitCb;
+
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
@@ -2729,6 +2743,20 @@ void l2c_pin_code_request(void *key)
     char *p = l2cu_find_lcb_by_bd_addr(key);
     if (p && *(int *)(p + 8) == 0)
         btu_start_timer(p + 0x10, 2, 0x78);
+}
+
+void l2c_init(void)
+{
+    int i;
+    memset(l2cb, 0, 0x7e8);
+    for (i = 1; i < 10; i++) {
+        *(unsigned char **)(l2cb + 0x178 + (i - 1) * 0x7c + 8) = l2cb + 0x178 + i * 0x7c;
+    }
+    *(unsigned char **)(l2cb + 0x7b0) = l2cb + 0x178;
+    *(unsigned char **)(l2cb + 0x7b4) = l2cb + 0x178 + 9 * 0x7c;
+    l2cb[0] = 0;
+    l2cb[1] = 0;
+    *(unsigned short *)(l2cb + 0x7ba) = 2;
 }
 
 extern void l2c_link_timeout(void *);
