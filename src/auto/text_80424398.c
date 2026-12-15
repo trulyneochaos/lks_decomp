@@ -3347,19 +3347,6 @@ void install_patch_cb(int a)
   BTM_DeviceReset((unsigned int) reset_again_cb);
 }
 
-static inline unsigned char *WUDiGetDevByIdx(int idx)
-{
-    unsigned char *base = _wcb;
-    unsigned char *r;
-    int level = OSDisableInterrupts();
-    if (idx >= 0 && idx < 10)
-        r = base + idx * 0x60 + 0xe4;
-    else
-        r = base + (idx - 10) * 0x60 + 0x4a4;
-    OSRestoreInterrupts(level);
-    return r;
-}
-
 void* WUDiGetDevInfo(void* key)
 {
     unsigned char* base = _wcb;
