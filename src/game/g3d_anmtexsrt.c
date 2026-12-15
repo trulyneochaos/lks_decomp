@@ -653,7 +653,7 @@ unsigned short fn_8030887C(int **self)
 void fn_80308C2C(unsigned char *self, float f)
 {
     int isvalid;
-    if (!IsValidPtrIfZ(self))
+    if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x26a, lbl_8048A4CF + 0x12, self);
     isvalid = 0;
     if (__fpclassifyf(f) > 2 && __fpclassifyf(f) != 1)
@@ -720,42 +720,6 @@ float fn_80309178(unsigned char *self)
             fn_803098DC(self);
     }
 }
-
-#pragma cplusplus on
-void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo)
-{
-    unsigned long q = (unsigned long)self;
-    bool b5 = true;
-    bool b6 = true;
-    bool b7 = true;
-    bool b8 = true;
-    bool b9 = true;
-    bool b10 = true;
-    unsigned long hi = q & 0xFF000000;
-    if (hi != 0x80000000 && (q & 0xFF800000) != 0x81000000) b10 = false;
-    if (!b10 && (q & 0xF8000000) != 0x90000000) b9 = false;
-    if (!b9 && hi != 0xC0000000) b8 = false;
-    if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = false;
-    if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = false;
-    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = false;
-    if (!b5) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x313, lbl_8048A4CF + 0x12, self);
-    }
-    if (task == 0x10002 || task == 0x10004) {
-        (*(void (**)(struct AnmTexSrt_G3dProcArgs *))(*(void ***)self + 0x24))(self);
-    } else if (task == 8) {
-        if (*(void **)((char *)self + 4) == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x31f, lbl_8048A4CF + 0x386, self);
-            *(void **)((char *)self + 4) = 0;
-        }
-    } else if (task != 0x1000a) {
-    } else {
-        if (*(void **)((char *)self + 4) != 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x326, lbl_8048A4CF + 0x3a8, self);
-        }
-    }
-}
-#pragma cplusplus reset
 
 extern char lbl_804AE62C[];
 extern char lbl_804AE612[];
