@@ -58,6 +58,81 @@ typedef struct S8028D114 {
     int value;
 } S8028D114;
 
+#pragma push
+#pragma use_lmw_stmw off
+#pragma optimize_for_size off
+extern void fn_80290720(void *, int);
+extern void fn_8029289C(void *);
+extern void fn_80280528(void *, void *, int);
+extern void fn_80282048(void *, void *, int);
+extern void OSLockMutex(void *);
+extern void OSUnlockMutex(void *);
+extern char lbl_804AA280[];
+extern char lbl_804AA258[];
+extern char lbl_804AA240[];
+extern char lbl_804AA218[];
+extern char lbl_804AA200[];
+extern char lbl_804AA1D8[];
+void fn_8028CE08(char *self)
+{
+    int i;
+    void *p;
+    void *buf;
+    char *mtx;
+
+    *(int *)(self + 0x10) = 0;
+    *(int *)(self + 0x14) = 0;
+    *(int *)(self + 0x18) = 0;
+    *(int *)(self + 0x2c) = 0;
+    for (i = 0; i < *(int *)(self + 0x38); i++) {
+        fn_80290720(*(char **)(self + 0x3c) + i * 0x5c, -1);
+    }
+    *(int *)(self + 0x38) = 0;
+    *(int *)(self + 0x3c) = 0;
+    fn_8029289C(self + 0xc4);
+
+    if (*(char **)(self + 0xe0) != 0) {
+        p = *(char **)(self + 0xe0);
+        buf = *(void **)(self + 0xe4);
+        if (p == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA280, 0x56, lbl_804AA258);
+        }
+        mtx = self + 0x50;
+        OSLockMutex(mtx);
+        fn_80280528(self + 0x40, p, (int)buf);
+        OSUnlockMutex(mtx);
+    }
+
+    if (*(char **)(self + 0xe0) != 0) {
+        p = *(char **)(self + 0xe0);
+        buf = *(void **)(self + 0xe4);
+        if (p == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA240, 0x56, lbl_804AA218);
+        }
+        mtx = self + 0x78;
+        OSLockMutex(mtx);
+        fn_80280528(self + 0x68, p, (int)buf);
+        OSUnlockMutex(mtx);
+    }
+
+    if (*(char **)(self + 0xe0) != 0) {
+        p = *(char **)(self + 0xe0);
+        buf = *(void **)(self + 0xe4);
+        if (p == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA200, 0x56, lbl_804AA1D8);
+        }
+        mtx = self + 0xa0;
+        OSLockMutex(mtx);
+        fn_80280528(self + 0x90, p, (int)buf);
+        OSUnlockMutex(mtx);
+    }
+
+    fn_80282048(self + 0xb8, *(void **)(self + 0xe0), *(int *)(self + 0xe4));
+    *(int *)(self + 0xe0) = 0;
+    *(int *)(self + 0xe4) = 0;
+}
+#pragma pop
+
 int fn_8028CFBC(int unused, void *p)
 {
     S8028CFBCa a;
@@ -392,6 +467,66 @@ void fn_8028E2F8(int a, int b, int c, int d, int e)
 
 // --- auto/text_8028FB44.c
 #pragma push
+extern char lbl_8047D2B8[];
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+int fn_8028E04C(S8028E04C *, int);
+int fn_8029D048(char *, int, int, char *, int, int, int, char *);
+void fn_8027B2C0(void *, float);
+void fn_8027B638(void *, int);
+void fn_8027B674(void *, int);
+void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void *, int);
+void fn_8029D24C(void *, int);
+void fn_8029D2D0(char *, unsigned char);
+
+int fn_8028FB44(char *self, char *sound, int *fileId, int *a, char **fileStream, int startOffsetType, int startOffset)
+{
+    int r;
+    int offType;
+    int offset;
+    int data;
+
+    if (fileStream == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x63f, lbl_8047D2B8 + 0x688);
+    }
+    r = fn_8028E04C((S8028E04C *)*(void **)(self + 0x24), *fileId);
+    if (r == 0) {
+        return 4;
+    }
+    data = r;
+    switch (startOffsetType) {
+    case 0:
+        offType = 1;
+        break;
+    case 1:
+        offType = 0;
+        break;
+    case 2:
+        offType = 0;
+        offset = 0;
+        break;
+    default:
+        offType = 0;
+        offset = 0;
+        startOffset = 0;
+        break;
+    }
+    if (fn_8029D048(sound, *a, *fileId, *fileStream, data, startOffset, offType, self + 0x24) == 0) {
+        return 0xff;
+    }
+    if (sound == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x67e, lbl_8047D2B8 + 0x759);
+    }
+    if (a == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x67f, lbl_8047D2B8 + 0x77f);
+    }
+    fn_8027B2C0(sound, (float)fileId[4] / 127.0f);
+    fn_8027B638(sound, fileId[5]);
+    fn_8027B674(sound, fileId[6]);
+    SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(sound, fileId[7]);
+    fn_8029D24C(sound, *a);
+    fn_8029D2D0(sound, *(unsigned char *)fileStream);
+    return 0;
+}
 
 #pragma pop
 
@@ -515,14 +650,15 @@ extern void fn_8029D494(void *, int);
 extern int fn_8029D640(void *, int, int);
 extern int fn_8029D7C0(void *, int, int, int);
 extern int ReadWaveInfo__Q44nw4r3snd6detail13WsdFileReaderCFiPQ44nw4r3snd6detail8WaveInfoPCv(void *, int, int, int);
-int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int a9)
 {
     int r31;
-    char buf[8];
+    char buf[24];
     int x;
     int y;
     int z;
-    int w;
 
     x = 0;
     if (*(int *)(*(int *)(self + 4) + 0x10) == 0) {
@@ -538,7 +674,7 @@ int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int 
     if (y == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x28f, lbl_8047D2B8 + 0x2cb);
     }
-    z = fn_8028E1A4((void *)*(int *)(self + 4), a8);
+    z = fn_8028E1A4((void *)*(int *)(self + 4), a9);
     r31 = z;
     if (z == 0)
         return 0;
@@ -549,9 +685,6 @@ int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int 
         return 0;
     return ReadWaveInfo__Q44nw4r3snd6detail13WsdFileReaderCFiPQ44nw4r3snd6detail8WaveInfoPCv(buf, *(int *)a3, a4, r31);
 }
-
-#pragma pop
-
 // --- auto/text_8028FFFC.c
 #pragma push
 
