@@ -76,7 +76,8 @@ static inline void PSVECSubtract(const void *pa, const void *pb, void *po)
 
 // --- auto/text_80288B14.c
 #pragma push
-
+#define INFI_DOUBLE(x) ((double)x)
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
 extern int GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void PSMTXMultVec(void *, void *, void *);
 extern float PSVECMag(void *);
@@ -208,7 +209,7 @@ void fn_8028818C(void *a, void *mtx, void *p3, void *src, void *dst1, void *dst2
     }
 }
 
-void fn_802882F0(Obj *self, Obj *a, Obj *p3, int p4, float *out)
+void fn_802882F0(void *manager, ObjA *a, ObjA *p3, int p4, float *out)
 {
     Vec v;
     float mag;
@@ -216,9 +217,9 @@ void fn_802882F0(Obj *self, Obj *a, Obj *p3, int p4, float *out)
     float d1, d2;
 
     if (p4 == 0) {
-        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x94, lbl_8047C948 + 0x70, 0);
+        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x94, lbl_8047C948 + 0x70);
     }
-    if (self->radius == lbl_8055D050) {
+    if (*(float *)((char *)manager + 0x24) == lbl_8055D050) {
         *out = lbl_8055D04C;
         return;
     }
@@ -232,23 +233,27 @@ void fn_802882F0(Obj *self, Obj *a, Obj *p3, int p4, float *out)
     }
     ang = (float)p3->unk1e * lbl_8055D068;
     if (mag > lbl_8055D050) {
-        d1 = -(p3->x * a->x + p3->y * a->y + p3->z * a->z);
-        d2 = -(v.x * a->x + v.y * a->y + v.z * a->z);
+        d1 = a->pos.x * p3->pos.x;
+        d1 += a->pos.y * p3->pos.y;
+        d1 += a->pos.z * p3->pos.z;
+        d2 = a->pos.x * v.x;
+        d2 += a->pos.y * v.y;
+        d2 += a->pos.z * v.z;
     } else {
-        d1 = -PSVECMag(&p3->x);
-        d2 = -PSVECMag(&a->x);
+        d1 = PSVECMag(&p3->pos);
+        d2 = PSVECMag(&a->unk0c);
     }
-    d1 *= ang;
-    d2 *= ang;
-    if (d2 > self->radius) {
+    d1 = -d1 * ang;
+    d2 = -d2 * ang;
+    if (d2 > *(float *)((char *)manager + 0x24)) {
         *out = lbl_8055D050;
         return;
     }
-    if (d1 <= self->radius) {
+    if (d1 <= *(float *)((char *)manager + 0x24)) {
         *out = lbl_8055D06C;
         return;
     }
-    *out = (self->radius - d2) / (self->radius - d1);
+    *out = (*(float *)((char *)manager + 0x24) - d2) / (*(float *)((char *)manager + 0x24) - d1);
 }
 
 void fn_80288B14(const V *src, float radius, float *angle, float *dist)
