@@ -42,7 +42,6 @@ chk5:
 chk6:
     return r5;
 }
-#pragma optimize_for_size off
 #pragma pop
 
 // --- auto/text_80373B98.c
