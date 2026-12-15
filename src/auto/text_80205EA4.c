@@ -12,7 +12,7 @@ extern char lbl_8049D6D8[];
 extern Tbl80205EA4 lbl_80473A48;
 extern void *lbl_80555040;
 extern void (*lbl_805575D8)(void *, const char *);
-extern char lbl_805575DC[];
+extern void *lbl_805575DC;
 extern int fn_80122A28(void *, int, int);
 extern void *fn_801135FC(void *);
 extern int sprintf(char *, const char *, ...);
