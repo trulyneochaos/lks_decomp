@@ -11,7 +11,7 @@ extern int lbl_805575DC;
 extern int lbl_80557778;
 
 int fn_800AEE70(void);
-int fn_800B3E98(int);
+int fn_800B3E98();
 
 int fn_80122A28(char *self, int a, int type);
 void sprintf(char *buf, const char *fmt, ...);
@@ -21,22 +21,24 @@ void OSReport(const char *fmt, ...);
 int fn_80122A28(char *self, int a, int type)
 {
     char out[0x48];
-    int ret = 0;
+    NameTbl t;
+    int result;
 
     if (a == type) {
         if (*(int *)(self + ((type - 1) << 3)) == 0) {
-            ret = *(int *)(self + ((type - 1) << 3) + 4);
+            result = *(int *)(self + ((type - 1) << 3) + 4);
         }
     } else {
-        NameTbl t = lbl_80466690;
-        sprintf(out, lbl_8049D6D8, t.n[a - 1]);
+        t = lbl_80466690;
+        sprintf(out, lbl_8049D6D8, t.n[type - 1]);
         if (lbl_805575D8 != 0) {
             ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, out);
         }
         OSReport(lbl_8049D6C8, out);
         OSReport(lbl_80555040);
-        ret = fn_800B3E98(*(int *)(*(int *)lbl_80557778 + 0xc));
+        result = *(int *)(*(int *)lbl_80557778 + 0xc);
     }
-    return ret;
+    fn_800AEE70();
+    return fn_800B3E98(result);
 }
 #pragma global_optimizer reset
