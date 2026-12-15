@@ -2,11 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 struct S8007D290 {
-    int pad0[6];
-    int localc;
-    int pad1[5];
+    int pad0[2];
     int f8;
-    int pad2[6];
+    int localc;
+    int r27;
+    int r28;
+    int r26;
 };
 extern char lbl_804D8EE0[];
 extern char lbl_8045FDD0[];
