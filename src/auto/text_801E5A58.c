@@ -8,7 +8,7 @@ extern void *__memcpy(void *, const void *, unsigned long);
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern void *lbl_80555040;
-extern void OSReport(const char *fmt, ...);
+extern int OSReport(const char *fmt, ...);
 extern void fn_801CBBC4(void);
 extern void fn_801CC128(int, int, int);
 
