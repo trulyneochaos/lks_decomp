@@ -173,6 +173,7 @@ void* dtor_80301E34(void* p) {
 
 // --- auto/text_80303FC8.c
 #pragma push
+extern char lbl_80489DFF[];
 extern char lbl_80498BB4[];
 extern char lbl_80498B98[];
 extern char lbl_80498B88[];
