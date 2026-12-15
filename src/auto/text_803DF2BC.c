@@ -2500,6 +2500,8 @@ int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigne
     return result;
 }
 
+#pragma push
+#pragma optimize_for_size on
 typedef struct HeapNode { unsigned int magic; unsigned int size; struct HeapNode *prev; struct HeapNode *next; } HeapNode;
 typedef struct HeapInfo { HeapNode *first; unsigned int unknown; unsigned int size; HeapNode *last; } HeapInfo;
 extern HeapInfo __heaps_8050FD40[8];
@@ -2568,7 +2570,7 @@ int iosFree(int heap, void *ptr)
         goto out;
     if (heap < 0 || heap >= 8)
         goto out;
-    info = &__heaps_8050FD40_h[heap];
+    info = &__heaps_8050FD40[heap];
     if (info->first == 0) {
         result = -4;
         goto out;
@@ -2578,9 +2580,9 @@ int iosFree(int heap, void *ptr)
     if ((unsigned int)ptr > (unsigned int)info->first + info->size)
         goto out;
     node = (HeapNode *)ptr - 1;
-    if (node->magic == 0x4542 || node->magic == 0x4543) {
+    if (node->magic == 0x45420000 + 2) {
         node = (HeapNode *)node->prev;
-        if (node->magic != 0x4543)
+        if (node->magic != 0x45420000 + 1)
             goto out;
         node->magic = 0xbabe;
     }
@@ -2605,7 +2607,7 @@ int iosFree(int heap, void *ptr)
         if (node->next != 0)
             node->next->prev = node;
     }
-    if (node != 0) {
+    if (node != 0 && node->next != 0) {
         HeapNode *next = node->next;
         if ((unsigned int)next == (unsigned int)node + node->size + 0x10) {
             node->size += next->size + 0x10;
@@ -2614,9 +2616,9 @@ int iosFree(int heap, void *ptr)
                 node->next->prev = node;
         }
     }
-    if (node != 0) {
+    if (node != 0 && node->prev != 0) {
         HeapNode *prev = node->prev;
-        if (prev != 0 && (unsigned int)node == (unsigned int)prev + prev->size + 0x10) {
+        if ((unsigned int)node == (unsigned int)prev + prev->size + 0x10) {
             prev->size += node->size + 0x10;
             prev->next = node->next;
             if (prev->next != 0)
