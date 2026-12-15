@@ -12,12 +12,12 @@ static inline void CheckValidLight(void *p)
     unsigned int r = (unsigned int)p;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1, ok7 = 1;
     if ((r & 0xFF000000) == 0x80000000) ok1 = 0;
-    if (ok1 && (r & 0xFF800000) == 0x80800000) ok7 = 0;
+    if ((r & 0xFF800000) == 0x80800000) ok7 = 0;
     if (ok1 && ok7) {
         if ((r & 0xF8000000) != 0x70000000) ok2 = 0;
     }
     if (ok2 && ok7) {
-        if ((r & 0xC0000000) != 0xC0000000) ok3 = 0;
+        if ((r & 0xF0000000) != 0xC0000000) ok3 = 0;
     }
     if (ok3 && ok7) {
         if ((r & 0xFF800000) != 0xBF800000) ok4 = 0;
@@ -29,7 +29,7 @@ static inline void CheckValidLight(void *p)
         if ((r & 0xFFFFC000) != 0x20000000) ok6 = 0;
     }
     if (!ok1 || !ok7) {
-        if (ok7 && 0) ok6 = 1;
+        if (ok7) ok6 = 1;
     }
     if (!ok6)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
