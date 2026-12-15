@@ -10,7 +10,7 @@ extern void fn_800B2EA8(void);
 extern void* lbl_80557568;
 extern void fn_800522CC(void*);
 extern float lbl_8055B0B0;
-extern void fn_80181100(void*, void*);
+extern void     fn_80181100(void*, void*);
 extern void fn_801804E8(void*, int);
 extern void fn_801808D0(void*);
 extern void fn_800728C0(void*);
