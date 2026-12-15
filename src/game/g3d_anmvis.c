@@ -41,13 +41,20 @@ extern char TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes[];
 #pragma push
 void fn_8030A330(unsigned char *self)
 {
-    int i;
-    unsigned short *p;
-    if (!IsValidPtr2(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x4a, lbl_8048AC40 + 0xf, self);
-    for (i = 0, p = (unsigned short *)(self + 0x14); i < *(int *)(self + 0x10); i++)
-        p[i] = 0x8000;
-    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+  int i;
+  unsigned short *p;
+  int new_var;
+  if (!IsValidPtr2(self))
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x4a, lbl_8048AC40 + 0xf, self);
+  }
+  new_var = 0x14;
+  for (i = 0, p = (unsigned short *) (self + new_var); i < (*((int *) (self + 0x10))); i++)
+  {
+    p[i] = 0x8000;
+  }
+
+  SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
 #pragma pop
 
@@ -296,6 +303,14 @@ typedef struct Res_8030C050 {
 extern char lbl_8048AC40[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern unsigned long fn_80337004(void *);
+static inline int IsValidPtr3(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
@@ -303,16 +318,17 @@ void fn_8030C050(unsigned char *out, Res_8030C050 *res, void *obj)
 {
     int i;
     int a;
-    if (!(obj != 0))
+    if (obj == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2e9, lbl_8048AC40 + 0x527);
     a = (int)fn_80337004(res);
-    if (IsValidPtr(obj) || 1)
+    if (IsValidPtr(res) || 1) {
         for (i = 0; i < a; i++) {
             if (!IsValidPtr(obj))
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
             if (i > (int)(res->numFrames - 1))
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
             if (!(res->constFlags[i] & 0xc000))
-                *out++ = (*(u8 (**)(void *, int))((u8 *)*(void **)res + 0x38))(res, i);
+                out[i] = (*(u8 (**)(void *, int))((u8 *)*(void **)res + 0x38))(res, i);
         }
+    }
 }
