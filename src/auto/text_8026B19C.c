@@ -14,7 +14,7 @@ extern void *fn_800B3E78(int, int);
 extern unsigned short fn_80230F94(char *);
 extern unsigned short fn_8034616C(char *);
 extern int fn_8026B3BC(void *q, void *r);
-extern void fn_801703C8(char *self, int v);
+extern int fn_801703C8(char *self, int v);
 void fn_8026B19C(char *self)
 {
     struct Quad q;
@@ -24,7 +24,7 @@ void fn_8026B19C(char *self)
     int i;
     int found;
 
-    o = (char *)fn_80122A28(self, 2, 2);
+    o = fn_80122A28(self, 2, 2);
     if (o != 0)
         o -= 0xc;
     if (o == 0) {
@@ -55,7 +55,7 @@ void fn_8026B19C(char *self)
     for (i = 0; i < 0x40; i++) {
         o = (char *)fn_800B3E78(fn_800AEE70(), i);
         if (o != 0 && o != p) {
-            if (((int (*)(char *))(*(char **)o + 0x34))(o) != 0) {
+            if (((*(int (**)(char *))(*(char **)o + 0x34)))(o) != 0) {
                 if ((unsigned short)(fn_80230F94(o + 0x360) + 1 - 0x1de4) > 3)
                     continue;
                 if (fn_8034616C(o + 0x370) != 0xa)
