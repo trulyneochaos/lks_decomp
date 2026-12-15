@@ -3894,6 +3894,23 @@ int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int 
     return result;
 }
 
+int WPADiSendWriteData(unsigned char *queue, void *p_buf, unsigned short len,
+                       unsigned int addr, int callback)
+{
+    WPADCommand_8041 c;
+    int result;
+    unsigned char length = (unsigned char)(len & 0x1f);
+
+    c.command = 0x16;
+    c.len = 0x15;
+    c.callback = (void (*)(int, int))callback;
+    memcpy(c.data, &addr, sizeof(addr));
+    memcpy(c.data + 4, &length, sizeof(length));
+    memcpy(c.data + 5, p_buf, len);
+    result = WPADiPushCommand(queue, c);
+    return result;
+}
+
 void WPADiClearQueue(unsigned char *p)
 {
     int enabled = OSDisableInterrupts();
