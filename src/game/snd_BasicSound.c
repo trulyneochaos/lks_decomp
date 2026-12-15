@@ -187,6 +187,7 @@ typedef struct BasicSoundE {
     unsigned char b8c;
 } BasicSoundE;
 extern void fn_80290A30(int, int *);
+void fn_80279E34(BasicSoundE *self, int arg);
 #pragma pop
 
 // --- auto/text_8027A01C.c
