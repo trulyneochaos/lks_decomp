@@ -19,3 +19,59 @@ typedef struct {
     u16 a1;
     u16 a2;
 } RmtIIR;
+
+typedef struct AutoInterruptLock {
+    volatile int mIntrStatus;
+} AutoInterruptLock;
+
+static inline void LockCtor(AutoInterruptLock *l) {
+    l->mIntrStatus = OSDisableInterrupts();
+}
+
+static inline void LockDtor(AutoInterruptLock *l) {
+    OSRestoreInterrupts(l->mIntrStatus);
+}
+
+extern void GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(int, u16*, u16*, u16*, u16*, u16*);
+extern void fn_802774E4(int*, unsigned int, u16, ...);
+void fn_80276A58(int *p, int filter)
+{
+    BOOL saved = OSDisableInterrupts();
+    if (p[0] == 0) {
+        OSRestoreInterrupts(saved);
+        return;
+    }
+    if (filter == 0) {
+        RmtIIR iir;
+        iir.on = 0;
+        saved = OSDisableInterrupts();
+        if (p[0] == 0) {
+            OSRestoreInterrupts(saved);
+            return;
+        }
+        memcpy((char *)p[0] + 0x13c, &iir, 0x14);
+        p[1] |= 0x10000000;
+        OSRestoreInterrupts(saved);
+    } else if (p[0] != 0 && *(u16 *)((char *)p[0] + 0x13c) == 2) {
+        u16 b0, b1, b2, a1, a2;
+        GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(filter, &b0, &b1, &b2, &a1, &a2);
+        fn_802774E4(p, 2, b0, b1, b2, a1, a2);
+    } else {
+        RmtIIR iir;
+        iir.on = 2;
+        iir.xn1 = 0;
+        iir.xn2 = 0;
+        iir.yn1 = 0;
+        iir.yn2 = 0;
+        GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(filter, &iir.b0, &iir.b1, &iir.b2, &iir.a1, &iir.a2);
+        saved = OSDisableInterrupts();
+        if (p[0] == 0) {
+            OSRestoreInterrupts(saved);
+        } else {
+            memcpy((char *)p[0] + 0x13c, &iir, 0x14);
+            p[1] |= 0x10000000;
+            OSRestoreInterrupts(saved);
+        }
+    }
+    OSRestoreInterrupts(saved);
+}
