@@ -119,6 +119,22 @@ void *fn_80306128(void)
     return lbl_8048A400;
 }
 
+#pragma push
+#pragma inline_depth off
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name)
+{
+    if (!IsValidPtrIf(self)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x6b, lbl_8048A4CF + 0x12, self);
+    }
+    Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x71, lbl_8048A4CF + 0xff, name, self->GetTypeName());
+    return 0;
+}
+#pragma cplusplus reset
+#pragma pop
+
 #pragma cplusplus on
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 #pragma cplusplus on
@@ -211,9 +227,8 @@ void* dtor_80306738(void* p)
 
 // --- auto/text_80306EA8.c
 #pragma push
-#pragma inline_depth off
-// helpers defined later in this file
-#pragma inline_depth off
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
 #pragma pop
 
 // --- auto/text_80306FE8.c
@@ -301,6 +316,24 @@ float fn_80309064(unsigned char *self)
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x290, lbl_8048A4CF + 0x12, self);
     return ((float *)(self + 0x1c))[0];
+}
+
+#pragma inline_depth off
+extern float lbl_8055E3C0, lbl_80556A68;
+void fn_802F89E0(float *p, float x);
+void fn_803098DC(unsigned char *self);
+float fn_80309178(unsigned char *self)
+{
+    float v;
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x298, lbl_8048A4CF + 0x12, self);
+    v = ((float *)(self + 0x1c))[0];
+    if (lbl_8055E3C0 != v) {
+        fn_802F89E0((float *)(self + 0x18),
+                    ((float *)(self + 0x1c))[0] * lbl_80556A68 + ((float *)(self + 0x18))[0]);
+        if (*(int *)(self + 0x30) != 0)
+            fn_803098DC(self);
+    }
 }
 
 extern char lbl_804AE62C[];
