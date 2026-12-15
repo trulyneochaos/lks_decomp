@@ -30,7 +30,7 @@ static inline void Walk(void **list, int sel)
     void *node;
     int slot;
 
-    slot = sel == 0 ? 0x14 : sel == 1 ? 0x10 : sel == 2 ? 0xc : 0x10;
+    slot = sel == 0 ? 0x14 : sel == 2 ? 0xc : 0x10;
     cur = (void **)list[0];
     it = list;
     do {
