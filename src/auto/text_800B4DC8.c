@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct Vtbl { void (*fn[0x30])(); } Vtbl;
 
+typedef struct Flags { char pad[0x348]; unsigned int flags; } Flags;
+
 extern void *lbl_80557568;
 extern int fn_80056F20();
 extern void *fn_8014A978();
@@ -21,25 +23,27 @@ extern void fn_800DBF04();
 extern void fn_800D30C0();
 extern void fn_80050988();
 extern int fn_8014D96C();
+extern float lbl_805593EC;
+extern void *fn_80056B08();
 void fn_800B4DC8(char *self, int arg, int val)
 {
-    short v = fn_80056F20(lbl_80557568, val);
-    int cond = fn_8014B214(fn_8014A978(), v);
+    int v = fn_80056F20(lbl_80557568, val);
+    int cond = fn_8014B214(fn_8014A978(), (short)v);
 
     if (cond != 0) {
         char *o;
         int p;
         int n;
-        void *r;
+        char *r;
         fn_8014A7B0();
         fn_8014A688(cond);
         fn_801529C4(cond);
         fn_8005631C(lbl_80557568, val);
         o = (char *)fn_80056B08(lbl_80557568, val);
         if (o != 0) {
-            *(unsigned int *)(o + 0x348) &= ~0x2000u;
-            (*(void (**)(void *, float))(*(void ***)o)[19])(o, 0.0f);
-            (*(void (**)(void *, int, float))(*(void ***)o)[20])(o, 0, 0.0f);
+            *(unsigned int *)(o + 0x348) &= ~0x100000u;
+            (*(void (**)(void *, float))(*(int *)o + 0x98))(o, lbl_805593EC);
+            (*(void (**)(void *, int, float))(*(int *)o + 0xa4))(o, 0, lbl_805593EC);
             p = *(int *)(o + 0x10);
             n = 0;
             if (fn_8014E5A0(p) != 0) {
@@ -61,9 +65,9 @@ void fn_800B4DC8(char *self, int arg, int val)
                 fn_800D30C0(val);
                 fn_80050988(o, 3, 1, 1);
             }
-            r = (void *)fn_8014D96C(*(int *)(o + 0x10), 0x1c, 1);
+            r = (char *)fn_8014D96C(*(int *)(o + 0x10), 0x1c, 1);
             if (r != 0) {
-                *(unsigned char *)((char *)r + 2) = 0;
+                r[2] = 0;
             }
         }
     }
