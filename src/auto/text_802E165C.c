@@ -7,6 +7,7 @@ extern void *lbl_805575D8;
 extern void *lbl_805575DC;
 extern const char *const lbl_80555040;
 extern void *lbl_80486740[4];
+typedef struct { void *p[4]; } T4;
 extern unsigned int fn_800AEE70(void);
 extern void *fn_800B3FB8(void *, short);
 extern void *fn_800EC75C(char *, unsigned int);
