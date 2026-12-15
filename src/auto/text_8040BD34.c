@@ -2423,7 +2423,9 @@ void RFCOMM_Init(void);
 void PORT_StartInd(void *self);
 
 #pragma global_optimizer off
-void PORT_ControlCnf(unsigned char *self);
+void PORT_ControlCnf();
+extern void PORT_ControlInd(unsigned char *, int, unsigned char *);
+extern void rfc_send_msc(unsigned char *, int, int, unsigned char *);
 
 void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3);
 
