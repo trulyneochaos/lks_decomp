@@ -4,12 +4,69 @@ typedef struct {
     void (*unk0)(void);
     void (*unk4)(void);
     void (*dtor)(void *, int);
-    float (*unkC)(void);
-    float (*unk10)(void);
-    int (*unk14)(void);
-    void (*unk18)(int, void *, float *);
-    void (*unk1C)(void *);
+    float (*unkC)(void *, void *);
+    float (*unk10)(void *, void *);
+    int (*unk14)(void *, void *);
+    void (*unk18)(void *, int, void *, float *);
+    void (*unk1C)(void *, void *);
 } Vtbl4;
 
 extern Vtbl4 lbl_80498E68;
 extern float lbl_80558B80, lbl_80558B84, lbl_80558B88;
+
+int fn_8008B7E0(char *self, char *arg)
+{
+    Vtbl4 *vt;
+    int i;
+    char *p;
+
+    vt = &lbl_80498E68;
+    if (arg != 0)
+        p = arg;
+    else
+        p = (char *)&vt;
+    switch (*(int *)(self + 4)) {
+    case 0:
+        if (*(unsigned char *)(self + 8) != 0)
+            *(int *)(self + 4) = 1;
+        break;
+    case 1:
+        *(int *)(self + 4) = 2;
+        break;
+    case 2:
+        *(float *)(self + 0x14) = vt->unkC(p, p);
+        *(float *)(self + 0x10) = lbl_80558B80;
+        break;
+    case 3:
+        *(float *)(self + 0x10) = *(float *)(self + 0x10) + vt->unkC(p, p);
+        if (*(float *)(self + 0x10) > vt->unkC(p, p)) {
+            *(int *)(self + 4) = 3;
+        }
+        break;
+    case 4:
+        *(float *)(self + 0x10) = lbl_80558B80;
+        *(float *)(self + 0x14) = vt->unk10(p, p);
+        *(float *)(self + 0x18) = lbl_80558B84 * *(float *)(self + 0x14);
+        *(int *)(self + 0xc) = vt->unk14(p, p);
+        for (i = 0; i < *(int *)(self + 0xc); i++) {
+            *(float *)(self + 0x1c + i * 0xc) = lbl_80558B80;
+            *(float *)(self + 0x20 + i * 0xc) = lbl_80558B88 * *(float *)(self + 0x14);
+            *(float *)(self + 0x24 + i * 0xc) = *(float *)(self + 0x14);
+            vt->unk18(p, i, *(void **)(self + 0x4c + i * 0x24), (float *)(self + 0x4c + i * 0x24));
+        }
+        vt->unk1C(p, self + 0xdc);
+        *(int *)(self + 4) = 4;
+        break;
+    case 5:
+        *(int *)(self + 4) = 5;
+        *(float *)(self + 0x10) = *(float *)(self + 0x10) + vt->unkC(p, p);
+        if (*(float *)(self + 0x10) > *(float *)(self + 0x14)) {
+            if (*(unsigned char *)(self + 8) != 0)
+                *(int *)(self + 4) = 1;
+            else
+                *(int *)(self + 4) = 0;
+        }
+        break;
+    }
+    return *(int *)(self + 4);
+}
