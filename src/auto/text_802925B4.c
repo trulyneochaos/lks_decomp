@@ -20,7 +20,7 @@ extern void *GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
-extern char CalcRandom__Q44nw4r3snd6detail4UtilFv[];
+extern void CalcRandom__Q44nw4r3snd6detail4UtilFv(void);
 
 static void Walk(void **list, int sel)
 {
