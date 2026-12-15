@@ -33,8 +33,8 @@ static inline void Walk1(char *self, int arg)
 {
     unsigned int i;
     unsigned int j;
-    char *a = self + 0x1bc;
     char *b = self;
+    char *a = self + 0x1bc;
     for (i = 0; i < 2; i++) {
         fn_80154A48(a, *(int *)(b + 0x204), arg);
         a += 0x24;
