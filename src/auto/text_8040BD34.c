@@ -2487,6 +2487,7 @@ extern unsigned char rfc_cb[];
 extern char lbl_804CA8A8[];
 void rfc_save_lcid_mcb(unsigned int v, int i);
 
+void rfc_mx_conf_ind(void *p, unsigned short *data);
 void rfc_mx_sm_execute(void* self, int event, unsigned short* data)
 {
     switch ((unsigned int)*(unsigned char*)((char*)self + 0x6c)) {
@@ -2497,6 +2498,59 @@ void rfc_mx_sm_execute(void* self, int event, unsigned short* data)
     case 4: rfc_mx_sm_state_wait_sabme(self, event, data); return;
     case 5: rfc_mx_sm_state_connected_8040C504(self, event, data); return;
     case 6: rfc_mx_sm_state_disc_wait_ua_8040C61C(self, event, data); return;
+    }
+}
+
+void rfc_mx_sm_state_disc_wait_ua_8040C61C(void* self, int event, unsigned short* data)
+{
+    unsigned char *p = (unsigned char *)self;
+
+    if (rfc_cb[0x414] >= 4) {
+        ((void (*)(int, const char *, int))LogMsg_1)(0x90003, lbl_804CDA44, event);
+    }
+    switch (event) {
+    case 11:
+    case 12:
+        L2CA_DisconnectReq((void *)*(unsigned short *)(p + 0x68));
+        if (p[0x70] != 0) {
+            unsigned short r = L2CA_ConnectReq(3, p + 0x62);
+            *(unsigned short *)(p + 0x68) = r;
+            if (r == 0) {
+                PORT_StartCnf(p, 1);
+            } else {
+                ((void (*)(unsigned int))rfc_save_lcid_mcb)((unsigned int)p);
+                p[0x70] = 0;
+                p[0x6e] = 0;
+                p[0x6f] = 0;
+                p[0x6c] = 1;
+            }
+        } else {
+            rfc_release_multiplexer_channel(p);
+        }
+        break;
+    case 13:
+        rfc_send_ua(p, 0);
+        break;
+    case 10:
+    case 14:
+        GKI_freebuf(data);
+        rfc_send_dm(p, 0, 0);
+        break;
+    case 0:
+        p[0x70] = 1;
+        break;
+    case 8:
+    case 9:
+        p[0x6c] = 0;
+        PORT_CloseInd((unsigned int)p);
+        break;
+    case 2:
+        break;
+    default:
+        if (rfc_cb[0x414] >= 4) {
+            ((void (*)(int, const char *, int, int))LogMsg_2)(0x90003, lbl_804CD8A0, event, p[0x6c]);
+        }
+        break;
     }
 }
 
@@ -2576,16 +2630,16 @@ void rfc_port_sm_state_closed_8040CA08(unsigned char *p, unsigned int event, uns
     switch (event) {
     case 9:
         p[0x68] = 2;
-        btm_sec_mx_access_request(*(unsigned char **)(p + 0x6c) + 0x62, 3, 1, 3, p[0xd] >> 1, rfc_sec_check_complete, p);
+        btm_sec_mx_access_request(*(unsigned char **)(p + 0x6c) + 0x62, 3, 1, 3, (unsigned int)p[0xd] >> 1, rfc_sec_check_complete, p);
         break;
     case 13:
         break;
     case 14:
         GKI_freebuf(data);
-        break;
+        goto dflt;
     case 0:
         p[0x68] = 3;
-        btm_sec_mx_access_request(*(unsigned char **)(p + 0x6c) + 0x62, 3, 0, 3, p[0xd] >> 1, rfc_sec_check_complete, p);
+        btm_sec_mx_access_request(*(unsigned char **)(p + 0x6c) + 0x62, 3, 0, 3, (unsigned int)p[0xd] >> 1, rfc_sec_check_complete, p);
         break;
     case 1:
         break;
@@ -2606,6 +2660,7 @@ void rfc_port_sm_state_closed_8040CA08(unsigned char *p, unsigned int event, uns
         }
         break;
     default:
+    dflt:
         if (rfc_cb[0x414] >= 2) {
             ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x90001, lbl_804CDB1C, event);
         }
