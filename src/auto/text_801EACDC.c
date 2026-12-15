@@ -14,6 +14,18 @@ extern void *fn_8011C78C(void *);
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 
+static int storeSlot(int *self, int idx, int val)
+{
+    if (self[idx] == 3 && self[idx + 1] != 0) {
+        int *p = (int *)self[idx + 1];
+        if (p[0] == 0) {
+            p[1] = val;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 int fn_801EACDC(int *self, int a)
 {
     char out[0x40];
@@ -39,7 +51,7 @@ int fn_801EACDC(int *self, int a)
     c = 0;
     if (obj != 0) {
         c = fn_8011C878(obj);
-        obj = (void *)fn_8011C78C(obj);
+        obj = fn_8011C78C(obj);
     }
     flag = 0;
     if (self[2] == 3 && self[3] != 0) {
