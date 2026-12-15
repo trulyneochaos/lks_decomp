@@ -22,10 +22,11 @@ int fn_801EBDC8(int *p, int a)
 {
     int r;
     unsigned char v;
-    char buf[0x10];
+    int tmp;
+    NameTbl names;
     char out[0x50];
     char *entry;
-    int kind;
+    signed char kind;
     int ok;
 
     if (a != 2) {
@@ -34,8 +35,8 @@ int fn_801EBDC8(int *p, int a)
     if (p[0] == 0) {
         r = p[1];
     } else {
-        memcpy(buf, lbl_80473548, sizeof(buf));
-        sprintf(out, lbl_8049D6D8, ((const char *const *)buf)[p[0]], lbl_80473548[0]);
+        names = *(NameTbl *)lbl_80473548;
+        sprintf(out, lbl_8049D6D8, names.n[p[0]], names.n[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, out);
         }
@@ -44,13 +45,13 @@ int fn_801EBDC8(int *p, int a)
         r = 0;
     }
     entry = fn_800FFBE0((char *)fn_800651A8() + 4, r);
-    kind = *(signed char *)(fn_801011B8(entry) + 0xd);
+    kind = ((char *)fn_801011B8(entry))[0xd];
     v = 0;
     if (lbl_80557778 != 0) {
-        int id = fn_8011FB3C(lbl_80557778);
-        char *e = fn_80208F20(fn_80207C74(), id);
-        if (e != 0 && kind >= 0) {
-            v = e[0x52];
+        tmp = fn_8011FB3C(*(void **)lbl_80557778);
+        entry = fn_80208F20(fn_80207C74(), (unsigned char)tmp);
+        if (entry != 0 && kind >= 0) {
+            v = entry[0x52];
         }
     }
     ok = 0;
