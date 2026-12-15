@@ -30,6 +30,7 @@ extern void BTA_Init(void);
 extern int _initialized;
 extern unsigned char _sensorBarPos;
 extern unsigned char _wcb[];
+extern int _abortSync;
 typedef struct WUDDevInfoList2 {
     unsigned char *devInfo;
     struct WUDDevInfoList2 *prev;
