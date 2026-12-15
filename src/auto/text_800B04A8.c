@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+extern "C" {
+}
 typedef struct Vec { float x, y, z; } Vec;
 class IVObj {
 public:
