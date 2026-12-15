@@ -30,6 +30,13 @@ typedef struct Node {
     unsigned int field3c;
 } Node;
 
+typedef struct Entry {
+    char base[0x98];
+    int state;
+    int pad2;
+    unsigned int pad3;
+} Entry;
+
 void fn_8010F13C(char *self, void *arg)
 {
     char *base;
