@@ -7,10 +7,13 @@ typedef unsigned int u32;
 
 typedef struct {
     u8 pad[0x1c];
-    u8 slots[300 * 0x18];
-    u8 pad2[0x1c4c - 0x1c - 300 * 0x18];
-    u8 qdb[0x24 * 300];
+    struct { u32 unk_0x0; void *unk_0x4; } subs[0x12c];
 } Mgr;
+
+typedef struct {
+    u8 pad[0x1c4c];
+    u8 qdb[0x24 * 300];
+} Root;
 
 typedef struct {
     u8 pad[0x20];
