@@ -2051,6 +2051,7 @@ void __GXFifoInit(void)
 
 extern unsigned char GPFifoReady_80558211;
 extern unsigned char CPGPLinked_80558228;
+extern unsigned char CPUFifoReady_80558210;
 extern char GPFifo_8050D120[];
 extern char CPUFifo_8050D144[];
 #pragma use_lmw_stmw on
@@ -2063,34 +2064,46 @@ void __GXCleanGPFifo(void)
     {
         int enabled = OSDisableInterrupts();
         unsigned int* g = __GXData;
-        char* gpfifo = GPFifo_8050D120;
-        __GXData[2] = __GXData[2] & ~1;
-        *(volatile unsigned short*)((char*)__cpReg + 2) = __GXData[2];
-        __GXData[2] = __GXData[2] & ~2;
-        *(volatile unsigned short*)((char*)__cpReg + 2) = __GXData[2];
-        *(unsigned int*)(gpfifo + 0x14) = *(unsigned int*)(gpfifo + 0x18);
-        *(unsigned int*)(gpfifo + 0x1c) = 0;
+        unsigned int* fifo = (unsigned int*)GPFifo_8050D120;
+        unsigned int v;
+        g[2] &= ~1;
+        *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
+        g[2] &= ~2;
+        *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
+        fifo[5] = fifo[6];
+        fifo[7] = 0;
         *(volatile unsigned short*)((char*)__cpReg + 0x30) = 0;
-        *(volatile unsigned short*)((char*)__cpReg + 0x34) = *(unsigned int*)(gpfifo + 0x18);
-        *(volatile unsigned short*)((char*)__cpReg + 0x38) = *(unsigned int*)(gpfifo + 0x14);
-        *(volatile unsigned short*)((char*)__cpReg + 0x32) = *(unsigned int*)(gpfifo + 0x1c) >> 16;
-        *(volatile unsigned short*)((char*)__cpReg + 0x36) = (*(unsigned int*)(gpfifo + 0x18) >> 2) & 0x3fff;
-        *(volatile unsigned short*)((char*)__cpReg + 0x3a) = (*(unsigned int*)(gpfifo + 0x14) >> 2) & 0x3fff;
+        *(volatile unsigned short*)((char*)__cpReg + 0x34) = (unsigned short)fifo[6];
+        *(volatile unsigned short*)((char*)__cpReg + 0x38) = (unsigned short)fifo[5];
+        *(volatile unsigned short*)((char*)__cpReg + 0x32) = (unsigned short)((int)fifo[7] >> 16);
+        *(volatile unsigned short*)((char*)__cpReg + 0x36) = (unsigned short)((fifo[6] >> 2) & 0x3fff);
+        *(volatile unsigned short*)((char*)__cpReg + 0x3a) = (unsigned short)((fifo[5] >> 2) & 0x3fff);
         PPCSync();
         if (CPGPLinked_80558228 != 0)
         {
-            char* cpufifo = CPUFifo_8050D144;
-            *(unsigned int*)(cpufifo + 0x14) = *(unsigned int*)(gpfifo + 0x14);
-            *(unsigned int*)(cpufifo + 0x18) = *(unsigned int*)(gpfifo + 0x18);
-            *(unsigned int*)(cpufifo + 0x1c) = *(unsigned int*)(gpfifo + 0x1c);
-            *(volatile unsigned int*)((char*)__piReg + 0x14) = *(unsigned int*)(gpfifo + 0x18);
-            *(volatile unsigned short*)((char*)__cpReg + 2) = g[2] = (g[2] | 4) & ~9;
-            *(volatile unsigned short*)((char*)__cpReg + 2) = g[2] = g[2] | 0x10;
-            *(volatile unsigned short*)((char*)__cpReg + 2) = g[2] = g[2] & ~6;
+            unsigned int* cpufifo = (unsigned int*)CPUFifo_8050D144;
+            unsigned int b = fifo[6];
+            cpufifo[5] = fifo[5];
+            cpufifo[6] = b;
+            cpufifo[7] = fifo[7];
+            *(volatile unsigned int*)((char*)__piReg + 0x14) = b;
+            v = g[2] | 4;
+            g[2] = v & ~9;
+            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)(v & ~9);
+            v = g[2] | 0x10;
+            g[2] = v;
+            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)v;
+            v = g[2] & ~6;
+            g[2] = v;
+            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)v;
         }
         __GXCurrentBP = 0;
-        *(volatile unsigned short*)((char*)__cpReg + 4) = g[4] = g[4] | 3;
-        *(volatile unsigned short*)((char*)__cpReg + 2) = g[2] = g[2] | 1;
+        v = __GXData[4] | 3;
+        __GXData[4] = v;
+        *(volatile unsigned short*)((char*)__cpReg + 4) = (unsigned short)v;
+        v = g[2] | 1;
+        g[2] = v;
+        *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)v;
         OSRestoreInterrupts(enabled);
     }
 }
