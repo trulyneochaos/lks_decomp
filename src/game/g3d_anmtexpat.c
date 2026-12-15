@@ -324,14 +324,13 @@ static inline int IsValidPtr2(const void *p)
 #pragma use_lmw_stmw on
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-extern void fn_80301450(void *p);
-struct G3dObjVtDes {
+typedef struct G3dObjVtDes {
     char pad[0x34];
     void (*dtor)(void *pThis, int flag);
-};
-struct G3dObjDes {
-    struct G3dObjVtDes *mpVt;
-};
+} G3dObjVtDes;
+typedef struct G3dObjDes {
+    G3dObjVtDes *mpVt;
+} G3dObjDes;
 #pragma pop
 
 // --- auto/text_803031C4.c
