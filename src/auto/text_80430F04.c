@@ -4179,6 +4179,11 @@ int fn_804346A0(int value)
     return MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], value);
 }
 
+void fn_804346B0(int value)
+{
+    MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], (void *)value);
+}
+
 extern char lbl_805541A0[];
 extern int fn_804346A0(int value);
 extern void *MEMCreateExpHeapEx(void *, int, int);
