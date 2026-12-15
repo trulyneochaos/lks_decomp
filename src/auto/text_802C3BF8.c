@@ -16,7 +16,16 @@ public:
     virtual void p8();
     virtual void p9();
     virtual void p10();
-    virtual void p11();
-    virtual int v12();
+        virtual int v12();
 };
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+extern "C" int fn_802C3BF8(Obj802C3BF8 *self, char *arg)
+{
+    if (*((unsigned char *)self + 0x19) != 0x32) return 0;
+    if (self->v12() != 1) return 0;
+    if (*(short *)arg != *(short *)((char *)self + 0x40)) return 0;
+    *((unsigned char *)self + 0x30) = 1;
+    return 1;
+}
