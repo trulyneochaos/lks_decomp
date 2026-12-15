@@ -33,10 +33,10 @@ static inline int ok_v9(unsigned int v)
         return 0;
     }
     if ((v & 0xffffc000) != 0xe0000000) a5 = 0;
-    if (a5 == 0) {
-        return 0;
+    if (a5 != 0) {
+        return 1;
     }
-    return 1;
+    return 0;
 }
 #pragma cplusplus reset
 
