@@ -32,6 +32,8 @@ extern void OSReport(const char *, ...);
 extern char lbl_8045FCF0[];
 extern char lbl_80497E48[];
 extern void *fn_8031BC48(void *, void *, void *);
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_8007A708(struct Obj7A708 *self, struct P7A708 *p, char *name)
 {
     int i;
