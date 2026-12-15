@@ -4,6 +4,8 @@
 extern char lbl_804A9800[];
 extern void Init__Q44nw4r3snd6detail8LfoParamFv(char *);
 extern void fn_80286590(char *);
+extern const float lbl_8055D010;
+extern const float lbl_8055D014;
 void *fn_802863F0(char *self)
 {
     self[5] = 0;
