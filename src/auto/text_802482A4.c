@@ -18,8 +18,10 @@ static inline int getArg(int* q, int ok)
     if (type == ok) {
         return q[1];
     } else {
-        NameTbl t = lbl_80478388;
+        NameTbl t;
         char buf[0x40];
+        const NameTbl* src = &lbl_80478388;
+        t = *src;
         sprintf(buf, lbl_8049D6D8, t.n[type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
@@ -32,9 +34,12 @@ static inline int getArg(int* q, int ok)
 
 int fn_802482A4(int *p)
 {
-    int a = getArg(p, 0);
-    int b = getArg(p + 2, 0);
-    char *o = fn_800FFBE0(fn_800651A8() + 4, a);
+    int a;
+    int b;
+    char *o;
+    a = getArg(p, 0);
+    b = getArg(p + 2, 0);
+    o = fn_800FFBE0(fn_800651A8() + 4, a);
     if (o != 0) {
         o[0xa2] = (b == 0);
     }
