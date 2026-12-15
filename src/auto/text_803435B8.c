@@ -21,3 +21,48 @@ typedef struct {
 
 extern float lbl_8055E7AC;
 extern float lbl_8055E7BC;
+
+#pragma usenosplit on
+#pragma use_lmw_stmw on
+
+extern void fn_8004BFD8(float* dst, const float* src, float scale);
+extern void fn_8004BFF4(void *dst, const void *a, const void *b);
+extern void fn_80059BA8(float* dst, const float* a, const float* b);
+extern float PSVECMag(const float *v);
+extern void PSVECNormalize(const float *src, float *dst);
+void fn_803435B8(Obj *obj, float *arg, float f29, float f28)
+{
+    float v[3];
+    float d[3];
+    float dir[3];
+    float len;
+    float t;
+    Child *child;
+    unsigned int i;
+
+    if (obj->children != 0) {
+        fn_8004BFD8(&v[1], &obj->unk28, lbl_8055E7BC);
+        fn_80059BA8(v, arg, &obj->unk18);
+        fn_8004BFF4(v, v, v);
+        v[0] = v[0] / obj->unk28;
+        v[1] = v[1] / obj->unk2C;
+        v[2] = v[2] / obj->unk30;
+        t = f29 / obj->unk28;
+        child = obj->children;
+        for (i = 0; i < obj->count; i++, child++) {
+            if (child->flag0) {
+                fn_80059BA8(d, &child->v34, v);
+                d[2] = lbl_8055E7AC;
+                len = PSVECMag(d);
+                t = (t - len) / f29;
+                if (t > lbl_8055E7AC) {
+                    fn_80059BA8(dir, &child->v34, v);
+                    dir[2] = lbl_8055E7AC;
+                    PSVECNormalize(dir, dir);
+                    fn_8004BFD8(dir, dir, f28 * (t * t));
+                    fn_8004BFF4(&child->v34, &child->v34, dir);
+                }
+            }
+        }
+    }
+}
