@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma force_frame_pointer on
+#pragma frame_pointer on
 
 typedef struct Sampler {
     void *vt[0x9c / 4];
