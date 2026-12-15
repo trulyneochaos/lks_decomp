@@ -4,36 +4,37 @@
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" char lbl_80497110[];
-extern char lbl_80497300[];
-extern char lbl_804972DC[];
-void fn_8010F7B8(void *);
-void fn_8005A4FC(void *);
-void dtor_8005A0FC(void *);
-void __construct_array(void *, void *, void *, unsigned, unsigned);
-void fn_8008FCF0(void *);
-void dtor_8005A15C(void *);
-void fn_8009FE58(void *);
-void dtor_800566D4(void *);
-void fn_80073D6C(void *);
-void dtor_800740A0(void *);
-void fn_8018461C(void *);
-void fn_801848B0(void *);
-void fn_80184678(void *);
-void fn_800736CC(void *);
-void dtor_8005A348(void *);
-void fn_800648F8(void *);
-void fn_800A256C(void *);
-void fn_800E3480(void *);
-void fn_802D2DFC(void *);
-void fn_802ED490(void *);
-void fn_802243C4(void *);
-void fn_802C72AC(void *);
-void fn_800E34AC(void *);
-void fn_800E3B08(void *);
-void fn_80155680(void *);
-void fn_801556A4(void *);
-void fn_8009D3F0(void *);
-void fn_80059E5C(char *self)
+extern "C" char lbl_80497300[];
+extern "C" char lbl_80497241[];
+extern "C" char lbl_804972DC[];
+extern "C" void fn_8010F7B8(void *);
+extern "C" void fn_8005A4FC(void *);
+extern "C" void dtor_8005A0FC(void *);
+extern "C" void __construct_array(void *, void *, void *, unsigned, unsigned);
+extern "C" void fn_8008FCF0(void *);
+extern "C" void dtor_8005A15C(void *);
+extern "C" void fn_8009FE58(void *);
+extern "C" void dtor_800566D4(void *);
+extern "C" void fn_80073D6C(void *);
+extern "C" void dtor_800740A0(void *);
+extern "C" void fn_8018461C(void *);
+extern "C" void fn_801848B0(void *);
+extern "C" void fn_80184678(void *);
+extern "C" void fn_800736CC(void *);
+extern "C" void dtor_8005A348(void *);
+extern "C" void fn_800648F8(void *);
+extern "C" void fn_800A256C(void *);
+extern "C" void fn_800E3480(void *);
+extern "C" void fn_802D2DFC(void *);
+extern "C" void fn_802ED490(void *);
+extern "C" void fn_802243C4(void *);
+extern "C" void fn_802C72AC(void *);
+extern "C" void fn_800E34AC(void *);
+extern "C" void fn_800E3B08(void *);
+extern "C" void fn_80155680(void *);
+extern "C" void fn_801556A4(void *);
+extern "C" void fn_8009D3F0(void *);
+extern "C" void fn_80059E5C(char *self)
 {
     int i;
     char *p;
