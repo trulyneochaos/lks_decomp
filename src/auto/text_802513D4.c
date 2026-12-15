@@ -69,15 +69,24 @@ int fn_802513D4(char *p)
             *(int *)(p + 0x674) = 0xa;
         break;
     case 13:
+        *(int *)(p + 0x674) = 9;
+        break;
     case 14:
+        *(int *)(p + 0x674) = 9;
+        break;
     case 15:
         *(int *)(p + 0x674) = 9;
         break;
     case 16:
+        *(int *)(p + 0x674) = 9;
+        break;
     case 17:
     case 18:
     case 19:
-        *(int *)(p + 0x674) = 9;
+        *(int *)(p + 0x674) = 0xa;
+        break;
+    case 20:
+        *(int *)(p + 0x674) = 0xa;
         break;
     default:
         *(int *)(p + 0x674) = 0xa;
