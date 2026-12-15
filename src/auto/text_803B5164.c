@@ -1604,6 +1604,8 @@ extern unsigned int lbl_8055804C;
 extern unsigned int lbl_80558044;
 extern unsigned long __AI_init_flag;
 extern void __AI_SRC_INIT(void);
+void __AIDHandler(unsigned int unused, void* ctx);
+unsigned int AIGetDSPSampleRate(void);
 unsigned int AIRegisterDMACallback(unsigned int value)
 {
     unsigned int old = __AID_Callback;
@@ -1870,12 +1872,14 @@ void AXSetVoicePriority(int* p, int idx)
     OSRestoreInterrupts(enabled);
 }
 
+#pragma push
+#pragma optimize_for_size on
 void __AXAuxInit(void)
 {
     int i;
-    unsigned int *a = (unsigned int *)__AXBufferAuxA;
-    unsigned int *b = (unsigned int *)((char *)__AXBufferAuxA + 0x1200);
     unsigned int *c = (unsigned int *)((char *)__AXBufferAuxA + 0x2400);
+    unsigned int *b = (unsigned int *)((char *)__AXBufferAuxA + 0x1200);
+    unsigned int *a = (unsigned int *)((char *)__AXBufferAuxA + 0);
 
     __AXCallbackAuxA = 0;
     __AXCallbackAuxB = 0;
@@ -1886,16 +1890,23 @@ void __AXAuxInit(void)
     __AXAuxDspWritePosition = 0;
     __AXAuxDspReadPosition = 1;
     __AXAuxCpuReadWritePosition = 2;
-    for (i = 0; i < 0x120; i++) {
-        a[i] = 0;
-        b[i] = 0;
-        c[i] = 0;
+    for (i = 0; i < 32; i++) {
+        a[0] = 0; b[0] = 0; c[0] = 0;
+        a[1] = 0; b[1] = 0; c[1] = 0;
+        a[2] = 0; b[2] = 0; c[2] = 0;
+        a[3] = 0; b[3] = 0; c[3] = 0;
+        a[4] = 0; b[4] = 0; c[4] = 0;
+        a[5] = 0; b[5] = 0; c[5] = 0;
+        a[6] = 0; b[6] = 0; c[6] = 0;
+        a[7] = 0; b[7] = 0; c[7] = 0;
+        a[8] = 0; b[8] = 0; c[8] = 0;
+        a += 9; b += 9; c += 9;
     }
     memset(&__clearAuxA, 0, 3);
     memset(&__clearAuxB, 0, 3);
     memset(&__clearAuxC, 0, 3);
 }
-
+#pragma pop
 void fn_803B5E84(void) {
     __AXCallbackAuxA = 0;
     __AXCallbackAuxB = 0;
