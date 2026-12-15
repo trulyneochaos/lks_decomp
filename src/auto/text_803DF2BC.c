@@ -2551,6 +2551,30 @@ bad_base:
 #pragma auto_inline reset
 
 #pragma pop
+static HeapNode *searchBest(HeapNode *list, unsigned int size, unsigned int alignment)
+{
+    HeapNode *cur;
+    HeapNode *best = 0;
+    unsigned int mask = alignment - 1;
+
+    for (cur = list; cur != 0; cur = cur->next) {
+        unsigned int offset = ((unsigned int)cur + 0x10) & mask;
+        if (cur->size == size ||
+            (((alignment - offset) & mask) == 0 && cur->size == size + offset)) {
+            best = cur;
+            break;
+        }
+        if (cur->size >= size + offset) {
+            unsigned int extra = (alignment - offset) & mask;
+            if (cur->size >= size + offset + extra) {
+                if (best != 0 && cur->size >= best->size)
+                    break;
+                best = cur;
+            }
+        }
+    }
+    return best;
+}
 void *iosAllocAligned(int heap, unsigned size, unsigned alignment)
 {
     return __iosAlloc(heap, size, alignment);
@@ -2562,6 +2586,7 @@ int iosFree(int heap, void *ptr)
     HeapInfo *info;
     HeapNode *node;
     HeapNode *cur;
+    unsigned int child;
     int enabled;
     int result = -4;
 
@@ -2598,33 +2623,41 @@ int iosFree(int heap, void *ptr)
         node->prev = cur;
         node->next = cur->next;
         cur->next = node;
-        if (cur->next->next != 0)
+        child = (unsigned int)cur->next->next;
+        if (child != 0)
             cur->next->next->prev = node;
     } else {
         node->next = info->last;
         info->last = node;
         node->prev = 0;
-        if (node->next != 0)
+        child = (unsigned int)node->next;
+        if (child != 0)
             node->next->prev = node;
     }
-    if (node != 0 && node->next != 0) {
-        HeapNode *next = node->next;
-        if ((unsigned int)next == (unsigned int)node + node->size + 0x10) {
-            node->size += next->size + 0x10;
-            node->next = next->next;
-            if (node->next != 0)
-                node->next->prev = node;
-        }
+    if ((unsigned int)node == 0)
+        goto done;
+    child = (unsigned int)node->next;
+    if (child == 0)
+        goto merge_prev;
+    if (child == (unsigned int)node + node->size + 0x10) {
+        node->size += node->next->size + 0x10;
+        node->next = node->next->next;
+        child = (unsigned int)node->next;
+        if (child != 0)
+            node->next->prev = node;
     }
-    if (node != 0 && node->prev != 0) {
-        HeapNode *prev = node->prev;
-        if ((unsigned int)node == (unsigned int)prev + prev->size + 0x10) {
-            prev->size += node->size + 0x10;
-            prev->next = node->next;
-            if (prev->next != 0)
-                prev->next->prev = prev;
-        }
+merge_prev:
+    child = (unsigned int)node->prev;
+    if (child == 0)
+        goto done;
+    if (child == (unsigned int)node - node->prev->size - 0x10) {
+        node->prev->size += node->size + 0x10;
+        node->prev->next = node->next;
+        child = (unsigned int)node->prev->next;
+        if (child != 0)
+            node->prev->next->prev = node->prev;
     }
+done:
     result = 0;
 out:
     OSRestoreInterrupts(enabled);
