@@ -14,14 +14,17 @@ extern int fn_80090AD4(int, char *);
 extern int fn_8004FD90(int *);
 extern void fn_80317F38(int *, int, int);
 extern int fn_80317ED0(int *);
-extern void fn_8012BA4C(int *, int, int);
+typedef struct { int v; } Tok8012CEAC;
+extern void fn_8012BA4C();
 extern int fn_803361E8(int *);
 int fn_8012CEAC(char *self)
 {
-    int a8, ac, a10, a14, a18;
+    int a14, a10, ac, a8;
+    int a18[14];
     int n;
     unsigned int i;
     int obj;
+    int v;
     if (self == 0) {
         OSReport(lbl_80466AD7 + 0xbd);
         return 0;
@@ -30,8 +33,9 @@ int fn_8012CEAC(char *self)
     if (obj == 0) {
         return 0;
     }
-    *(int *)(self + 0x38) = *(int *)(obj + 0xec);
-    if (*(int *)(obj + 0xec) == 0) {
+    v = *(int *)(obj + 0xec);
+    *(int *)(self + 0x38) = v;
+    if (v == 0) {
         OSReport(lbl_80466AD7 + 0xcc);
         return 0;
     }
@@ -50,11 +54,11 @@ int fn_8012CEAC(char *self)
                 a10 = fn_80337C4C(self + 0x38, i);
                 if (a10 != 0) {
                     int o = *(int *)(self + 0x24);
-                    int r = ((int (*)(int))(*(int **)(*(int *)o))[6])(o);
+                    int r = ((int (*)(int))(*(int **)o)[6])(o);
                     if (fn_80090AD4(r, lbl_80466AD7 + 0xb6) == 0) {
-                        fn_80317F38(&a18, *(int *)(self + 0x24), fn_8004FD90(&a10));
-                        if (a18 != 0) {
-                            a14 = fn_80317ED0(&a18);
+                        fn_80317F38(a18, *(int *)(self + 0x24), fn_8004FD90(&a10));
+                        if (a18[0] != 0) {
+                            a14 = fn_80317ED0(a18);
                             ac = a14;
                             fn_8012BA4C(&ac, 0, *(int *)(self + 0x64));
                         }
