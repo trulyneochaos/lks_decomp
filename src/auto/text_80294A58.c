@@ -16,6 +16,17 @@ static inline float u32_to_float(unsigned int v, const double *base)
     return (float)(c.d - *base);
 }
 
+static inline float u32_to_float_p(unsigned int v, const double *base)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v;
+    return (float)(c.d - *base);
+}
+
 extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
