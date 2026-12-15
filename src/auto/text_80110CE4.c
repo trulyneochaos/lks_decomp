@@ -36,7 +36,7 @@ extern char lbl_80466058[];
 extern char fn_8012D490[];
 extern char dtor_8012D5A8[];
 extern void OSReport(char *fmt, ...);
-extern void *__construct_new_array(void *p, char *ctor, char *dtor, int size, int count);
+extern void *__construct_new_array(void *p, void *ctor, void *dtor, unsigned int size, unsigned int count);
 
 void fn_80110CE4_placeholder(void) {}
 
