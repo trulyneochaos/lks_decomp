@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern void *fn_8016FEB0(void *);
@@ -35,6 +36,7 @@ int fn_8016FEF8(char *self)
     float s;
     void *h;
     void *obj;
+    void *g;
 
     a = (short)(int)fn_8016FEB0(self + 0x38);
     b = fn_8016FEB0(self + 0x40);
@@ -42,19 +44,20 @@ int fn_8016FEF8(char *self)
     fn_8016F7A0(b, &m[0], &m[1], &m[2], &m[3]);
     ctx = fn_80059AB4();
     y = fn_80093A7C(ctx, c) * lbl_8055AEA0;
+    g = lbl_804DE6B8;
     h = fn_80186BE4();
     fn_8004CCE0(pos, lbl_8055AEA4, lbl_8055AEA4, lbl_8055AEA4);
     obj = fn_801870AC(h, a);
     if (obj != 0) {
         (*(void (**)(void *, float *))(*(char **)obj + 0x30))(obj, pos);
         pos[1] += m[2];
-        fn_8018371C(lbl_804DE6B8, &out[0]);
-        fn_80183658(lbl_804DE6B8, &t);
-        fn_80183674(lbl_804DE6B8, pos);
-        fn_801839F0(lbl_804DE6B8, m[0]);
-        fn_80184038(lbl_804DE6B8, &s, m[1], y, lbl_8055AEAC, 0, 0);
-        fn_80183674(lbl_804DE6B8, &out[0]);
-        fn_8018354C(lbl_804DE6B8, &t);
+        fn_8018371C(g, &out[0]);
+        fn_80183658(g, &t);
+        fn_80183674(g, pos);
+        fn_801839F0(g, m[0]);
+        fn_80184038(g, &s, m[1], y, lbl_8055AEAC, 0, 0);
+        fn_80183674(g, &out[0]);
+        fn_8018354C(g, &t);
     }
     fn_8016FB88(self, s);
     fn_8016FB88(self + 0x8, out[0]);
