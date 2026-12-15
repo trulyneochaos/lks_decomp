@@ -14,8 +14,7 @@ typedef struct {
     unsigned short width;
     unsigned short height;
     unsigned int fmt;
-    unsigned int mipmap_level:1;
-    unsigned int mipmap_level2:31;
+    unsigned int mipmap_level;
     float min_lod;
     float max_lod;
 } ResTexData;
