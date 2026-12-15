@@ -13,7 +13,7 @@ extern void fn_802C4BBC(char *, int);
 extern void dtor_8004B794(void *, int);
 extern void dtor_801B6E84(void *, int);
 extern void __destroy_arr(void *, void (*)(), int, int);
-extern char lbl_80475E00[];
+char *lbl_80475E00[];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80555040[];
