@@ -1519,6 +1519,7 @@ void GKI_init_q(int* p);
 unsigned short GKI_get_buf_size(int p);
 
 extern char usb_80540EC0[];
+extern char __uusb_ppc_stack2[];
 
 int* GKI_read_mbox(unsigned int n);
 
@@ -1686,7 +1687,7 @@ void uusb_ReadIntrDataCB(int result, unsigned short *buf)
         state[0x1c] = 0xff;
         return;
     }
-    if (buf != (unsigned short *)state[0x2b]) {
+    if ((unsigned)buf != state[0x2b]) {
         if (result <= 0) {
             GKI_freebuf(buf);
         } else {
@@ -1749,6 +1750,32 @@ void uusb_WriteBulkDataCB(int a, unsigned char *b)
         usb.b38++;
         GKI_enable();
     }
+}
+
+extern int wait4hci;
+extern void uusb_ReadBulkDataCB(void);
+extern int IUSB_ReadBlkMsgAsync(int, int, unsigned long, void *, int, int);
+void UUSB_Open(void *unused, void (*cb)(void))
+{
+    S80540EC0 *u = (S80540EC0 *)&usb_80540EC0;
+    unsigned char *pool = (unsigned char *)u + 0x1c;
+    unsigned short *buf;
+    unsigned char *data;
+    if (u->b29 != 4 || pool[0] == 255 || pool[1] == 255)
+        return;
+    GKI_disable();
+    u->cb = (void (*)(int, int))cb;
+    u->b29 = 2;
+    GKI_enable();
+    uusb_issue_intr_read();
+    while (!(buf = (unsigned short *)GKI_getpoolbuf(pool[1]))) {}
+    buf[0] = 0x1100;
+    buf[1] = 0;
+    data = (unsigned char *)(((unsigned int)(buf + 4) + 31) & ~31);
+    buf[2] = data - (unsigned char *)(buf + 4);
+    if (IUSB_ReadBlkMsgAsync(u->w0, u->b11, (unsigned short)GKI_get_buf_size((int)buf) - 40 - buf[2], data, (int)uusb_ReadBulkDataCB, (int)buf))
+        GKI_freebuf(buf);
+    wait4hci = 0;
 }
 
 int UUSB_WriteBuf(void)
