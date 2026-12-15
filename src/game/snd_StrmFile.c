@@ -24,6 +24,61 @@ extern char lbl_805565B0;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 
+extern char lbl_804AA648[];
+extern char lbl_805565B8;
+extern void Panic__Q24nw4r2dbFPCciPCce();
+void fn_80292AE8(void *self, void *out)
+{
+    unsigned char *hdr;
+    unsigned char *info;
+    unsigned char *q;
+    int i;
+    unsigned int t;
+
+    if (*(int *)self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xb8, lbl_8047E110 + 0x149);
+
+    q = *(unsigned char **)((char *)self + 4) + 8;
+    t = q[9];
+    if (t != 0)
+        Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B8, 0x88, lbl_804AA648);
+
+    info = fn_80298B38(q[0], *(unsigned int *)(q + 4), q);
+    t = *(unsigned short *)(info + 6) & 0x1f;
+    if (t != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc0, lbl_8047E110 + 0x171);
+    t = *(unsigned int *)(info + 0x18) & 0x1f;
+    if (t != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc1, lbl_8047E110 + 0x1ca);
+    t = *(unsigned int *)(info + 0x28) & 0x1f;
+    if (t != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc2, lbl_8047E110 + 0x21b);
+
+    switch (info[0]) {
+    case 0:
+        *(int *)out = 1;
+        break;
+    case 1:
+        *(int *)out = 2;
+        break;
+    case 2:
+        *(int *)out = 3;
+        break;
+    default:
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x14d, lbl_8047E110 + 0x276);
+        *(int *)out = 3;
+        break;
+    }
+    ((unsigned char *)out)[4] = info[1] != 0;
+    *(int *)((char *)out + 8) = info[2];
+    t = info[3];
+    *(unsigned int *)((char *)out + 0xc) = (t << 16) + *(unsigned short *)(info + 4);
+    *(unsigned short *)((char *)out + 0x10) = *(unsigned short *)(info + 6);
+    for (i = 0; i < 0xb; i++) {
+        *(int *)((char *)out + 0x14 + i * 4) = *(int *)(info + 8 + i * 4);
+    }
+}
+
 unsigned char fn_802933C8(unsigned char *self)
 {
     unsigned char *data;
@@ -73,7 +128,6 @@ unsigned char fn_80293468(unsigned char *self)
 
 // --- auto/text_80293508.c
 #pragma push
-extern void fn_80292AE8(void* p, void* out);
 #pragma opt_common_subs off
 int fn_80293508(void* p, void* out)
 {
