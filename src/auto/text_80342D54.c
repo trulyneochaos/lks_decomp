@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { float x, y, z; } Vec_80342D54;
+typedef struct { float x, y, z, w; } Vec4_80342D54;
 typedef struct {
     unsigned char flag;
     unsigned char pad[3];
