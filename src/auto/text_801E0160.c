@@ -37,7 +37,7 @@ int fn_801E0160(char *self) {
         r30 = 0;
     }
     fn_800AEE70();
-    r29 = fn_800B3E98(r30);
+    r29 = fn_800B3E98(fn_800AEE70(), r30);
     if (*(int *)(self + 8) == 2) {
         r30 = *(int *)(self + 0xc);
     } else {
