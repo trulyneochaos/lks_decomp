@@ -5,9 +5,7 @@
 static inline int is_heap_ptr(unsigned int v)
 {
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
-    if ((v & 0xfe000000) + 0x80000000u == 0)
-        b10 = 0;
-    if (b10 && ((v & 0xfffffe00) + 0x7f000000u) == 0)
+    if (!(((v & 0xffffff00) == 0x80000000u) || ((v & 0xfffffe00) == 0x7f000000u)))
         b10 = 0;
     if (b10) {
         if (((v & 0xffffffe0) + 0x70000000u) == 0)
