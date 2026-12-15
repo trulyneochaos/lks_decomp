@@ -62,6 +62,32 @@ struct SUnk80457CCC {
     float unk54;
 };
 
+struct VtblResFontUnk {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual int v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void GetGlyph(void* glyph, unsigned short ch);
+};
+
+struct VtblPtrResFontUnk {
+    VtblResFontUnk* vtable;
+};
+
 struct GlyphUnk804559CC {
     void* pTexture;
     unsigned char pad4[4];
@@ -387,26 +413,24 @@ extern void InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding(void *self,
 extern "C" int SetResource__Q34nw4r2ut7ResFontFPv(void* self, void* resource)
 {
     char *blk;
-    void *info;
+    int *info;
     int i;
     unsigned long magic;
-    unsigned short n;
 
     if (*(void **)((char *)self + 0x10) != 0) {
         return 0;
     }
 
     magic = 0;
-    info = (void *)magic;
+    info = (int *)magic;
     i = magic;
     if (*(unsigned long *)resource == 0x52464E55) {
         blk = (char *)resource + *(unsigned short *)((char *)resource + 0xc);
-        n = *(unsigned short *)((char *)resource + 0xe);
-        for (; i < n; i++) {
+        for (; i < *(unsigned short *)((char *)resource + 0xe); i++) {
             magic = *(unsigned long *)blk;
             switch (magic) {
             case 0x46494E46:
-                info = blk + 8;
+                info = (int *)(blk + 8);
                 break;
             }
             blk += *(unsigned long *)(blk + 4);
@@ -423,13 +447,13 @@ extern "C" int SetResource__Q34nw4r2ut7ResFontFPv(void* self, void* resource)
         }
     }
 
-    {
-        void *p = Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(resource);
-        if (p == 0) {
-            return 0;
-        }
-        fn_80455AD0(self, resource, p);
+    info = (int *)Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(resource);
+    if (info == 0) {
+        return 0;
     }
+
+    *(void **)((char *)self + 0x10) = resource;
+    *(void **)((char *)self + 0x14) = info;
     InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding(self, GetEncoding__Q34nw4r2ut7ResFontCFv(self));
     return 1;
 }
@@ -539,7 +563,33 @@ extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
     return (float)p->unk48->v18() * p->unk28;
 }
 
-void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
+#pragma push
+#pragma cplusplus on
+extern "C" void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void* p, void* a, unsigned int arg);
+extern "C" void PrintGlyph__Q34nw4r2ut10CharWriterFfffRCQ34nw4r2ut5Glyph(void* p, float x, float y, float z, void* glyph);
+extern "C" float Print__Q34nw4r2ut10CharWriterFUs(SUnk804559CC* p, unsigned short ch)
+{
+    GlyphUnk804559CC glyph;
+    float x;
+    float y;
+
+    GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(*(void**)((char*)p + 0x48), &glyph, ch);
+
+    if (p->isFixed) {
+        x = p->fixedWidth - (float)glyph.width * p->scaleX;
+        y = p->lineHeight * ((float)(int)glyph.height - 0.0f) + x * 0.5f;
+        PrintGlyph__Q34nw4r2ut10CharWriterFfffRCQ34nw4r2ut5Glyph(p, x, y, p->cursorZ, &glyph);
+        x = p->cursorX + x;
+    } else {
+        x = (float)glyph.width * p->scaleX;
+        y = p->cursorY + (float)(int)glyph.height * p->scaleY;
+        PrintGlyph__Q34nw4r2ut10CharWriterFfffRCQ34nw4r2ut5Glyph(p, p->cursorX + y, y, p->cursorZ, &glyph);
+    }
+    p->cursorX += x;
+}
+#pragma pop
+
+extern "C" void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
 {
     unsigned char *p;
 
@@ -566,10 +616,10 @@ void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
     self[0x16] = p[2];
     self[0x17] = p[3];
 
-    self[0xb] = self[0xb] * self[0x42] / 255;
-    self[0xf] = self[0xf] * self[0x42] / 255;
-    self[0x13] = self[0x13] * self[0x42] / 255;
-    self[0x17] = self[0x17] * self[0x42] / 255;
+    self[0xb] = self[0xb] * self[0x42] / 255U;
+    self[0xf] = self[0xf] * self[0x42] / 255U;
+    self[0x13] = self[0x13] * self[0x42] / 255U;
+    self[0x17] = self[0x17] * self[0x42] / 255U;
 }
 
 #pragma pop
