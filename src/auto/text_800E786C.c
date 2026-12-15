@@ -3,8 +3,8 @@
 
 float PSVECMag(const void *);
 void fn_800E7A4C();
-void fn_800651A8();
-void fn_800AEE70();
+void *fn_800651A8();
+void *fn_800AEE70();
 int fn_80067A50();
 int fn_800B2EA0();
 extern float lbl_804DA0A8;
