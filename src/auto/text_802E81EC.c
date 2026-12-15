@@ -6,4 +6,41 @@ extern "C" {
     extern int sprintf(char *buf, const char *fmt, ...);
     extern void *fn_8029EFF0(int self, void *fn, int size);
     extern char *fn_802E85A8(int a, int b);
+    extern int fn_802E81EC(int a, int b, char *c);
+}
+
+#pragma cplusplus on
+int fn_802E81EC(int arg1, int arg2, char *buf) {
+    int vals[12];
+    int *p;
+    int i;
+    int t;
+
+    p = (int *)fn_8029EFF0(*(int *)(arg1 + 8), (void *)arg2, 0x18);
+    for (i = 0; i < 6; i++) {
+        vals[i] = p[i];
+    }
+    for (i = 0; i < 6; i++) {
+        vals[6 + i] = p[i];
+    }
+    t = vals[1];
+    switch (t) {
+    case 0:
+        sprintf(buf, lbl_80486E90 + 0x93, lbl_80486E90 + 0x96);
+        break;
+    case 2:
+        sprintf(buf, lbl_80486E90 + 0x93, lbl_80486E90 + 0xb6);
+        break;
+    case 3:
+        sprintf(buf, lbl_80486E90 + 0x93, lbl_80486E90 + 0xce);
+        break;
+    case 4:
+        sprintf(buf, lbl_80486E90 + 0x93, lbl_80486E90 + 0xe7);
+        break;
+    case 5:
+        sprintf(buf, lbl_80486E90 + 0x93, lbl_80486E90 + 0x101);
+        break;
+    }
+    sprintf(buf, lbl_80486E90 + 0x11d, buf, fn_802E85A8(arg1, arg2));
+    return 0;
 }
