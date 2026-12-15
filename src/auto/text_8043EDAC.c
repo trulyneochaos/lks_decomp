@@ -43,6 +43,19 @@ typedef struct {
 } CopyBuf;
 
 #pragma cplusplus on
+class Nw4rPaneType {
+public:
+    virtual void s0();
+    static Nw4rPaneType *type();
+};
+inline Nw4rPaneType *dyncast(Nw4rPaneType *p)
+{
+    return p->s0(), p->type() == p->type() ? p : 0;
+}
+class LayoutObj {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+};
 class Returned {
 public:
     unsigned char pad[0xe];
@@ -322,6 +335,29 @@ extern "C" void AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group(
 extern "C" void *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(char *self, void *key);
 
 #pragma cplusplus on
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_8043EDAC(char *self, int a);
+extern "C" void fn_8043EDAC(char *self, int a)
+{
+    char *p = (a != 0) ? self : 0;
+    if (p != 0)
+        *(int *)(p + 0xf4) = a;
+    for (void **node = *(void ***)(self + 0x14); node != (void **)(self + 0x14); node = (void **)*node) {
+        char *c = (a != 0) ? (char *)(node - 1) : 0;
+        if (c != 0)
+            *(int *)(c + 0xf4) = a;
+        for (void **n2 = *(void ***)(c + 0x14); n2 != (void **)(c + 0x14); n2 = (void **)*n2) {
+            char *c2 = (a != 0) ? (char *)(n2 - 1) : 0;
+            if (c2 != 0)
+                *(int *)(c2 + 0xf4) = a;
+            for (void **n3 = *(void ***)(c2 + 0x14); n3 != (void **)(c2 + 0x14); n3 = (void **)*n3)
+                fn_8043EDAC((char *)(n3 - 1), a);
+        }
+    }
+}
+#pragma pop
+
 extern "C" void *fn_8043EF4C(char *self)
 {
     float zero = lbl_80495DB0;
@@ -382,6 +418,53 @@ extern "C" void fn_8043EF94(void *self, int flag)
         }
     }
 }
+
+void *fn_8043F3C0(char *self, Bfh *hdr, int a3)
+{
+    AnmObj *obj;
+    void *ret = 0;
+    unsigned int sig;
+    int i;
+    Block *blk;
+    void **v;
+    struct { char pad[4]; void *p; } it;
+
+    if (TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeader((unsigned short *)hdr) != 0) {
+        return 0;
+    }
+    blk = (Block *)((char *)hdr + hdr->headerSize);
+    for (i = 0; i < hdr->dataBlocks; i++) {
+        if (blk->type == 0x70616931) {
+            sig = hdr->sig;
+            switch (sig) {
+            case 0x524c414e:
+            case 0x524c4341:
+            case 0x524c5450:
+            case 0x524c5453:
+            case 0x524c5643:
+            case 0x524c5649:
+                if ((obj = (AnmObj *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0x20)) != 0) {
+                    obj = (AnmObj *)fn_8043CDE4();
+                } else {
+                    obj = 0;
+                }
+                if (obj != 0) {
+                    v = *(void ***)obj;
+                    ((void (*)(void *, Block *, int))v[3])(obj, blk, a3);
+                    ret = obj;
+                }
+                break;
+            }
+            if (ret != 0) {
+                it.p = (char *)self + 8;
+                Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((char *)self + 4, &it, (char *)ret + 4);
+            }
+        }
+        blk = (Block *)((char *)blk + blk->off);
+    }
+    return ret;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -632,36 +715,52 @@ void fn_80441AE8(char *self, unsigned char index, unsigned int *src)
 void fn_80441B3C(void *self, int a, int b)
 {
     unsigned char *p = (unsigned char *)self;
-    unsigned int v;
+    unsigned char *q;
+    unsigned int w;
+    long c;
     int i;
 
     if (a < 0x10) {
         if (a < 4) {
             if (a < 0) return;
-            if ((*(unsigned int *)(p + 0x50) >> 7) & 1) {
-                return;
-            }
-            v = b < 0 ? 0xff : (b & 0xff);
-            switch (a) {
-            case 0: p[0x5c] = v; break;
-            case 1: p[0x5d] = v; break;
-            case 2: p[0x5e] = v; break;
-            case 3: p[0x5f] = v; break;
+            if (((*(unsigned int *)(p + 0x50) >> 8) & 1) == 0) return;
+            w = *(unsigned int *)(p + 0x4c);
+            q = (unsigned char *)((w >> 4 & 0xf) * 0x14
+                + ((w << 14) >> 26) + ((w << 9) >> 23)
+                + ((w << 26) >> 29) + *(unsigned int *)(p + 0x58)
+                + (w >> 28) * 0x1c);
+            c = (short)b;
+            if (c < 0) c = 0;
+            if (c > 0xff) c = 0xff;
+            switch (a & 3) {
+            case 0: q[0] = c; break;
+            case 1: q[1] = c; break;
+            case 2: q[2] = c; break;
+            case 3: q[3] = c; break;
             }
         } else {
             i = (a - 4) >> 2;
-            v = b < 0 ? 0xff : (b & 0xff);
-            ((short *)(p + 0x58))[i * 4 + ((a - 4) & 3)] = v;
+            c = (short)b;
+            if (c < 0) c = 0;
+            if (c > 0xff) c = 0xff;
+            switch (a & 3) {
+            case 0: ((short *)(p + 0x58))[i * 4] = c; break;
+            case 1: ((short *)(p + 0x58))[i * 4 + 1] = c; break;
+            case 2: ((short *)(p + 0x58))[i * 4 + 2] = c; break;
+            case 3: ((short *)(p + 0x58))[i * 4 + 3] = c; break;
+            }
         }
     } else {
         if (a >= 0x20) return;
         i = (a - 0x10) >> 2;
-        v = b < 0 ? 0xff : (b & 0xff);
+        c = (short)b;
+        if (c < 0) c = 0;
+        if (c > 0xff) c = 0xff;
         switch (a & 3) {
-        case 0: p[0x40 + i * 4] = v; break;
-        case 1: p[0x40 + i * 4 + 1] = v; break;
-        case 2: p[0x40 + i * 4 + 2] = v; break;
-        case 3: p[0x40 + i * 4 + 3] = v; break;
+        case 0: p[0x40 + i * 4] = c; break;
+        case 1: p[0x40 + i * 4 + 1] = c; break;
+        case 2: p[0x40 + i * 4 + 2] = c; break;
+        case 3: p[0x40 + i * 4 + 3] = c; break;
         }
     }
 }
