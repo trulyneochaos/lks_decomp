@@ -1345,9 +1345,24 @@ int DVDFastOpen(int entrynum, void* fileinfo);
 extern unsigned int LastError;
 extern unsigned int executing;
 extern unsigned int LastState;
+typedef struct { unsigned int field_0; unsigned int field_4; unsigned int field_8; unsigned int pad_0xc[11]; unsigned int field_38; } BootInfo;
+typedef struct DVDCommandBlock2 {
+    void* next;
+    void* prev;
+    unsigned int offset;
+    unsigned int length;
+    void* addr;
+    unsigned int currTransferSize;
+    unsigned int transferredSize;
+    void* id;
+    void* callback;
+    void* userData;
+    unsigned int state;
+    unsigned int command;
+} DVDCommandBlock2;
 extern DVDCommandBlock lbl_804F6A00[];
-typedef struct { unsigned int field_0; unsigned int field_4; unsigned int field_8; unsigned int field_0x38; } BootInfo;
 extern BootInfo *bootInfo_80557F08;
+extern DVDCommandBlock2 BB2_804F6A00;
 void cbForStateReadingFST(void);
 extern char lbl_804C0248[];
 extern char lbl_80557114[];
@@ -1397,6 +1412,57 @@ void StampCommand(unsigned int command, unsigned int offset, unsigned int length
 
 void defaultOptionalCommandChecker(void)
 {
+}
+
+void stateReadingFST(void)
+{
+    extern unsigned char __ErrorInfo[0x80];
+    extern volatile unsigned int CommandInfoCounter_80557E80;
+    unsigned char *cb;
+    int level;
+    unsigned int offset;
+    unsigned int length;
+
+    LastState = (unsigned int)stateReadingFST;
+    cb = (unsigned char *)lbl_804F6A00;
+    if (*(unsigned int *)(cb + 0x3c) < ((unsigned int *)bootInfo_80557F08)[2]) {
+        OSPanic(lbl_80557114, 0x43b, lbl_804C0248);
+    }
+    DVDLowClearCoverInterrupt(0);
+    offset = *(unsigned int *)(cb + 0x10) >> __DVDLayoutFormat;
+    length = (*(unsigned int *)(cb + 0x14) << (1 - (__DVDLayoutFormat & 1))) + 0x1f;
+    length &= ~0x1f;
+    level = OSDisableInterrupts();
+    if (CommandInfoCounter_80557E80 >= 5) {
+        CommandInfoCounter_80557E80 = 0;
+    }
+    {
+        unsigned int i = CommandInfoCounter_80557E80;
+        unsigned int *p = (unsigned int *)__ErrorInfo;
+        p[i * 5 + 7] = 0x25;
+    }
+    {
+        unsigned int i = CommandInfoCounter_80557E80;
+        unsigned int *p = (unsigned int *)__ErrorInfo;
+        p[i * 5 + 8] = offset;
+    }
+    {
+        unsigned int i = CommandInfoCounter_80557E80;
+        unsigned int *p = (unsigned int *)__ErrorInfo;
+        p[i * 5 + 9] = length;
+    }
+    {
+        unsigned int i = CommandInfoCounter_80557E80;
+        unsigned int *p = (unsigned int *)__ErrorInfo;
+        p[i * 5 + 11] = OSGetTick();
+    }
+    CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
+    OSRestoreInterrupts(level);
+    cb = (unsigned char *)lbl_804F6A00;
+    offset = *(unsigned int *)(cb + 0x10) >> __DVDLayoutFormat;
+    length = (*(unsigned int *)(cb + 0x14) << (1 - (__DVDLayoutFormat & 1))) + 0x1f;
+    length &= ~0x1f;
+    DVDLowRead((void *)((unsigned int *)bootInfo_80557F08)[0xe], length, offset, cbForStateReadingFST);
 }
 
 extern void OSSleepThread(void *);
@@ -2060,6 +2126,62 @@ void stateDownRotation(void)
     CommandInfoCounter_80557E80++;
     OSRestoreInterrupts(level);
     DVDLowSetMaximumRotation(0x20000, cbForStateDownRotation);
+}
+
+void stateCoverClosed_CMD(void)
+{
+    extern unsigned int CurrCommand_80557F04;
+    extern unsigned int Canceling_80557E90;
+    extern char DummyCommandBlock_804F6A20[];
+    extern unsigned int executing_80557F10;
+    extern unsigned int ResumeFromHere_80557E94;
+    extern void *CancelCallback_80557F00;
+    extern char CurrDiskID_804F6AC0[];
+    extern void cbForStateCoverClosed(unsigned int);
+
+    if (CurrCommand_80557F04 == 0x28) {
+        int valid;
+
+        NumInternalRetry = 0;
+        if (Canceling_80557E90 != 0) {
+            unsigned int cb = executing_80557F10;
+            ResumeFromHere_80557E94 = 0;
+            Canceling_80557E90 = 0;
+            executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
+            *(unsigned int *)(cb + 0xc) = 0xa;
+            if (*(void **)(cb + 0x28) != 0) {
+                ((void (*)(int, unsigned int))*(void **)(cb + 0x28))(-3, cb);
+            }
+            if (CancelCallback_80557F00 != 0) {
+                ((void (*)(int, unsigned int))CancelCallback_80557F00)(0, cb);
+            }
+            stateReady();
+            valid = 1;
+        } else {
+            valid = 0;
+        }
+        if (!valid) {
+            *(unsigned int *)(executing_80557F10 + 0xc) = 1;
+            stateBusy_803AB678(executing_80557F10);
+        }
+    } else {
+        int level;
+        unsigned char *p;
+
+        DVDLowClearCoverInterrupt(0);
+        level = OSDisableInterrupts();
+        if (CommandInfoCounter_80557E80 >= 5) {
+            CommandInfoCounter_80557E80 = 0;
+        }
+        p = __ErrorInfo;
+        *(unsigned int *)(p + CommandInfoCounter_80557E80 * 0x14 + 0x1c) = 0x25;
+        *(unsigned int *)(p + CommandInfoCounter_80557E80 * 0x14 + 0x20) = 0;
+        *(unsigned int *)(p + CommandInfoCounter_80557E80 * 0x14 + 0x24) = 0;
+        *(unsigned int *)(p + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
+        CommandInfoCounter_80557E80++;
+        OSRestoreInterrupts(level);
+        DVDLowReadDiskID(CurrDiskID_804F6AC0, cbForStateCoverClosed);
+    }
 }
 
 extern unsigned int NumInternalRetry;
