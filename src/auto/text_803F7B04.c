@@ -110,6 +110,9 @@ extern void gap_btm_cback0(int);
 extern void gap_btm_cback1(void);
 extern void gap_conn_init(void);
 extern void btm_chg_all_acl_pkt_types(int);
+extern void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c);
+extern void btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, unsigned int b, unsigned int c, unsigned short d, unsigned short e, unsigned char f);
+void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
 int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
 extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
@@ -2598,6 +2601,41 @@ void btm_sec_disconnected(unsigned short handle, unsigned short reason)
         p[0x76] = (unsigned char)(p[0x76] & 0xf0);
         p[0x81] = (unsigned char)(p[0x81] >> 7) << 7;
         *(int *)(p + 4) = 0;
+    }
+}
+
+void btm_sec_link_key_notification(unsigned char *bda, unsigned char *key, int key_type) {
+    unsigned char *p = btm_find_dev(bda);
+    unsigned char *q;
+    int i;
+    if (p == 0) {
+        p = btm_sec_alloc_dev(bda);
+        if (p == 0) return;
+    }
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, char *, int, int, int, int, int, int))LogMsg_6)(0xd0003, lbl_804CAF90, bda[0], bda[1], bda[2], bda[3], bda[4], bda[5]);
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, char *, int))LogMsg_1)(0xd0003, lbl_804CAFD4, key_type);
+    if (btm_cb[0x636] < 1) {
+        p[0x83] = 0xff;
+    } else {
+        p[0x83] = key_type;
+    }
+    p[0x76] |= 0x10;
+    memcpy(p + 0x25, key, 0x10);
+    if ((p[0x76] & 8) && (p[0x81] & 0x40) && p[0x85] == 0) {
+        p[0x82] = 1;
+        return;
+    }
+    {
+        void (*cb)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int) = *(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1914);
+        if (cb) cb(bda, p + 0x22, p + 0x35, key, p[0x83]);
+    }
+    q = btm_cb;
+    for (i = 0; i < 2; i++) {
+        void (*cb)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int) = *(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(q + 0x1924);
+        if (cb) cb(bda, p + 0x22, p + 0x35, key, p[0x83]);
+        q += 4;
     }
 }
 
