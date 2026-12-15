@@ -21,11 +21,11 @@ static void fmt_err(int dummy, int type)
     char *out = buf;
 
     table = lbl_80473900;
-    sprintf(out, lbl_8049D6D8, table.n[type]);
+    sprintf(buf, lbl_8049D6D8, table.n[type]);
     if (lbl_805575D8 != 0) {
-        lbl_805575D8(lbl_805575DC, out);
+        lbl_805575D8(lbl_805575DC, buf);
     }
-    OSReport(lbl_8049D6C8, out);
+    OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
 }
 
