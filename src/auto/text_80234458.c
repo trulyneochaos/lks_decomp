@@ -13,7 +13,7 @@ typedef struct {
 
 typedef struct Element {
     char pad[0x28];
-    int field28;
+    unsigned int field28;
     char pad2[0xc];
     unsigned int field38;
     unsigned int field3c;
@@ -30,7 +30,7 @@ extern int fn_80181F4C(void *, int, int);
 extern void *CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(void *, int, int);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int fn_80234458(Arg *a0, int a1)
+int fn_80234458(Arg a0, int a1, int a2)
 {
     void *base;
     Element *elem;
@@ -41,11 +41,11 @@ int fn_80234458(Arg *a0, int a1)
     fn_802CC0A0();
     base = fn_801A2268();
     fn_8005FE94(0);
-    obj =     fn_801A2F08(0);
+    obj = fn_801A2F08(0);
     if (base == 0) {
         return -1;
     }
-    elem = (Element *)CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(base, a1, a0->type);
+    elem = (Element *)CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(base, a1, a0.type);
     if (elem == 0) {
         return -1;
     }
