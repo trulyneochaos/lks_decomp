@@ -16,6 +16,9 @@ extern void fn_80096AFC(void *, float);
 extern void fn_8020E7A0(void *, void *);
 extern char lbl_8046DAA0[];
 extern float lbl_8055B0E8, lbl_8055B0EC, lbl_8055B0F0;
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_8018243C(char *self, int a, int b, int c)
 {
     void *obj;
