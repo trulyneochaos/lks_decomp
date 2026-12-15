@@ -628,6 +628,7 @@ extern "C" void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
 #pragma auto_inline reset
 
 #pragma global_optimizer off
+extern void fn_8045645C(void* p);
 int fn_80457C18(void* p)
 {
     float f0, f1;
