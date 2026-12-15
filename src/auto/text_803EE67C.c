@@ -3849,7 +3849,7 @@ void bta_hh_co_data(int event, void *data, int length, int a, int b, int status)
 
 void bta_hh_co_open(unsigned char handle, unsigned char subClass, unsigned short attrMask, unsigned char appId);
 #pragma global_optimizer reset
-unsigned char HID_HostWriteDev(unsigned char handle, unsigned char type, unsigned char param, unsigned short data, unsigned char report_id, unsigned int buf);
+unsigned int HID_HostWriteDev(unsigned char handle, unsigned char type, unsigned char param, unsigned short data, unsigned char report_id, unsigned int buf);
 
 void bta_hh_co_close(void);
 
