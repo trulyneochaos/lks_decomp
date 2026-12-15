@@ -12,7 +12,7 @@ extern void fn_803C7660(int, int, int);
 extern void fn_80077EB8(void *, void *);
 extern void exit(int);
 
-typedef struct {
+typedef struct Unk80073E74 {
     void **arr;
     char *end;
     char *unk08;
