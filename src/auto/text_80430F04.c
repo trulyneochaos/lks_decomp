@@ -3257,13 +3257,10 @@ extern void fn_80449F84(void *, void *);
 static int find80437E80(unsigned int *table, int key, int val)
 {
     int i;
-    unsigned char *p;
     for (i = 0; i < 0x25; i++, table += 4) {
-        p = (unsigned char *)table;
-        if (table[0] == (unsigned int)key && table[1] == (unsigned int)val)
+        if (table[0] == key && table[1] == val)
             return i;
     }
-    (void)p;
     return -1;
 }
 #pragma push
@@ -4332,7 +4329,8 @@ extern void HBMSEQSetVolume(char *obj, int vol);
 extern double fn_803D4D40(void);
 void fn_8043457C(float arg0)
 {
-    int i, j;
+    int i;
+    int vol;
     int r29;
     unsigned char *p;
 
@@ -4342,9 +4340,10 @@ void fn_8043457C(float arg0)
     if (arg0 == *(float *)(lbl_804959E0 + 0x28)) {
         r29 = -0x388;
     } else {
-        r29 = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
-        if (r29 > 0x3c) r29 = 0x3c;
-        if (r29 < -0x388) r29 = -0x388;
+        vol = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
+        if (vol > 0x3c) vol = 0x3c;
+        if (vol < -0x388) vol = -0x388;
+        r29 = vol;
     }
     for (i = 0; i < 4; i++) {
         p = (unsigned char *)lbl_80554198 + i * 0x2e2c;
@@ -4352,8 +4351,8 @@ void fn_8043457C(float arg0)
             HBMSEQSetVolume((char *)p, r29);
         }
     }
-    for (j = 0; j < 3; j++) {
-        p = (unsigned char *)lbl_80554198 + 0x14750 + j * 0x2e2c;
+    for (i = 0; i < 3; i++) {
+        p = (unsigned char *)lbl_80554198 + 0x14750 + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
             HBMSEQSetVolume((char *)p, r29);
         }
