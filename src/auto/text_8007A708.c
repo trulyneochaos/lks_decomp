@@ -6,6 +6,11 @@ struct P7A708 {
     struct P7A708 *unk_178;
 };
 
+struct W7A708 {
+    int unk_e0;
+    int unk_e4;
+};
+
 struct Elem7A708 {
     struct P7A708 *p;
     char name[0x10];
