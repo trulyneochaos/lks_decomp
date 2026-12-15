@@ -1611,7 +1611,6 @@ typedef struct {
 typedef struct {
     unsigned char pad[0x80];
     unsigned char alarm[0x30];
-    unsigned char pad2[0x2c];
     unsigned char fileName[0x80];
 } PlayRecordWork;
 extern PlayRecordWork PlayRecordWork_804F1BC0;
@@ -1637,6 +1636,7 @@ void __OSStartPlayRecord(void)
 extern unsigned char lbl_804F1BC0[];
 void __OSStopPlayRecord(void)
 {
+    PlayRecord *pr = (PlayRecord *)&PlayRecordWork_804F1BC0;
     int enabled;
     int i;
     unsigned int *p;
@@ -1656,21 +1656,21 @@ void __OSStopPlayRecord(void)
         return;
     }
     if (PlayRecordState_805570D0 == 4) {
-        OSCancelAlarm((OSAlarm *)(lbl_804F1BC0 + 0x80));
+        OSCancelAlarm((OSAlarm *)(PlayRecordWork_804F1BC0.alarm));
         OSRestoreInterrupts(enabled);
-        *(long long *)(lbl_804F1BC0 + 0x60) = OSGetTime();
+        pr->playTime = OSGetTime();
         sum = 0;
-        p = (unsigned int *)(lbl_804F1BC0 + 4);
+        p = (unsigned int *)&pr->titleName[0][0];
         for (i = 0; i < 0x1f; i++) {
             sum += *p++;
         }
-        *(unsigned int *)lbl_804F1BC0 = sum;
-        NANDWrite(lbl_804F1BC0 + 0xb0, lbl_804F1BC0, 0x80);
-        NANDClose(lbl_804F1BC0 + 0xb0);
+        pr->checkSum = sum;
+        NANDWrite(PlayRecordWork_804F1BC0.fileName, pr, 0x80);
+        NANDClose(PlayRecordWork_804F1BC0.fileName);
         return;
     }
     if (PlayRecordRetry_80557E20) {
-        OSCancelAlarm((OSAlarm *)(lbl_804F1BC0 + 0x80));
+        OSCancelAlarm((OSAlarm *)(PlayRecordWork_804F1BC0.alarm));
         OSRestoreInterrupts(enabled);
         goto done;
     }
@@ -1679,7 +1679,7 @@ void __OSStopPlayRecord(void)
     if (!PlayRecordTerminated_80557E1C) {
         ticks = OSGetTime();
         limit = __OSGetSystemTime() - startTime;
-        diff = (long long)(((unsigned int)__OSGetSystemTime() >> 2) / 75U) * 500 - (unsigned int)ticks;
+        diff = (long long)(((unsigned int)__OSGetSystemTime() >> 2) / 300U) * 500 - (unsigned int)ticks;
         if (diff > 0) {
             PlayRecordState_805570D0 = 8;
             return;
@@ -1691,12 +1691,12 @@ done:
         break;
     case 1:
         if (!PlayRecordLastError_80557E24 && !PlayRecordRetry_80557E20) {
-            NANDClose(lbl_804F1BC0 + 0xb0);
+            NANDClose(PlayRecordWork_804F1BC0.fileName);
         }
         break;
     case 6:
         if (PlayRecordRetry_80557E20) {
-            NANDClose(lbl_804F1BC0 + 0xb0);
+            NANDClose(PlayRecordWork_804F1BC0.fileName);
             PlayRecordState_805570D0 = 9;
         }
         break;
