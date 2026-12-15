@@ -1969,7 +1969,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
 typedef struct OSFontHeader OSFontHeader;
 extern unsigned short* FontDataAnsi_80557D9C;
 extern unsigned short* FontDataSjis_80557D98;
-unsigned int ReadFont(OSFontHeader* font, int sjis);
+unsigned int ReadFont(void* font, int sjis);
 unsigned int OSLoadFont(OSFontHeader* font, void* dst)
 {
     unsigned short enc = FontEncode;
