@@ -619,10 +619,10 @@ extern "C" void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
     self[0x16] = p[2];
     self[0x17] = p[3];
 
-    self[0xb] = self[0xb] * self[0x42] / 255 * self[0x42] / 255;
-    self[0xf] = self[0xf] * self[0x42] / 255 * self[0x42] / 255;
-    self[0x13] = self[0x13] * self[0x42] / 255 * self[0x42] / 255;
-    self[0x17] = self[0x17] * self[0x42] / 255 * self[0x42] / 255;
+    self[0xb] = (int)self[0xb] * (self[0x42] / 255.0f);
+    self[0xf] = (int)self[0xf] * (self[0x42] / 255.0f);
+    self[0x13] = (int)self[0x13] * (self[0x42] / 255.0f);
+    self[0x17] = (int)self[0x17] * (self[0x42] / 255.0f);
 }
 
 #pragma pop
