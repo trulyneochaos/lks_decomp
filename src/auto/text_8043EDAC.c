@@ -764,6 +764,39 @@ extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int r
     }
 }
 
+void PSMTXConcat(const void *, const void *, void *);
+void PSMTXCopy(const void *, void *);
+void GXLoadPosMtxImm(const void *, unsigned int);
+void GXSetCurrentMtx(unsigned int);
+extern "C" void fn_80443BE0(char *root, char *self)
+{
+    float mtx[3][4];
+    float d;
+
+    if (self[0x50] & 1) {
+        PSMTXConcat(self + 0x4, root + 0x84, mtx);
+        d = *(float *)(self + 0x40) - *(float *)(self + 0x38);
+        if (!(d <= lbl_80495DE8)) {
+            mtx[0][3] = -mtx[0][3];
+            mtx[1][3] = -mtx[1][3];
+            mtx[2][3] = -mtx[2][3];
+        }
+        GXLoadPosMtxImm(mtx, 0);
+    } else {
+        d = *(float *)(self + 0x40) - *(float *)(self + 0x38);
+        if (!(d <= lbl_80495DE8)) {
+            PSMTXCopy(root + 0x84, mtx);
+            mtx[0][3] = -mtx[0][3];
+            mtx[1][3] = -mtx[1][3];
+            mtx[2][3] = -mtx[2][3];
+        } else {
+            PSMTXCopy(root + 0x84, mtx);
+        }
+        GXLoadPosMtxImm(mtx, 0);
+    }
+    GXSetCurrentMtx(0);
+}
+
 #pragma cplusplus on
 #pragma cplusplus reset
 static int mod3(int v)
@@ -775,12 +808,11 @@ extern "C" long long fn_80443CE8(void *self)
 {
     float a;
     float b;
-    long long r;
     int m;
 
     a = lbl_80495DE8;
     b = lbl_80495DE8;
-    m = ((unsigned char *)self)[0xcc] % 3;
+    m = mod3(((unsigned char *)self)[0xcc]);
     switch (m) {
     case 0:
         a = lbl_80495DE8;
@@ -792,7 +824,7 @@ extern "C" long long fn_80443CE8(void *self)
         a = -*(float *)((char *)self + 0x4c);
         break;
     }
-    switch (m) {
+    switch (mod3(((unsigned char *)self)[0xcc])) {
     case 0:
         b = lbl_80495DE8;
         break;
@@ -803,9 +835,7 @@ extern "C" long long fn_80443CE8(void *self)
         b = -*(float *)((char *)self + 0x50);
         break;
     }
-    r = *(long long *)&a;
-    *(long long *)&a = r;
-    return r;
+    return *(long long *)&a;
 }
 
 #pragma cplusplus on
@@ -888,6 +918,10 @@ public:
 };
 extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 
+extern void PSMTXConcat(const void *, const void *, void *);
+extern void PSMTXCopy(const void *, void *);
+extern void GXLoadPosMtxImm(const void *, unsigned int);
+extern void GXSetCurrentMtx(unsigned int);
 #pragma cplusplus on
 extern "C" void fn_80443918(int arg, ChildA *object)
 {
