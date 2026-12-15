@@ -22,7 +22,7 @@ typedef struct Unk_800ECCBC {
 #pragma cplusplus reset
 extern float lbl_80559F84;
 extern void* fn_80391814(int, char*, int, int, int);
-extern void fn_80391A90(void*, void*);
+extern void fn_80391A90(void*, V3*);
 
 #pragma cplusplus on
 extern "C" void fn_800ECCBC(Unk_800ECCBC *self, void *name)
