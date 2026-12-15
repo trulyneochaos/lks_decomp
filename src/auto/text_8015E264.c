@@ -38,7 +38,7 @@ void fn_8015E264(char *self) {
     t.e[10].dst = (int *)(self + 0x6870);
     for (i = 0; i < 11; i++) {
         fn_8015E138(&cur, pack, t.e[i].key);
-        __ct__Q29CPackInfo16PackHeaderAccessFv(&nxt);
+        __ct__Q29CPackInfo16PackHeaderAccessFv_2(&nxt, pack);
         if (equals__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(&cur, &nxt)) {
             __dt__Q29CPackInfo16PackHeaderAccessFv(&nxt, -1);
         } else {
