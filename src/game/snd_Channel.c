@@ -13,7 +13,7 @@ extern char lbl_804A8F00[];
 extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
 extern char lbl_80557AB8[];
-static char lbl_80557AB8_scalar_or_char;
+
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
