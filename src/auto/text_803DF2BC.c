@@ -1302,11 +1302,11 @@ int ISFS_ReadDir(const char* path, int flag, int* num, char* out)
         goto out;
     {
         char* request2 = iosAllocAligned(hId_80558304, 0x140, 32);
-        if (!request2) {
+        request = request2;
+        if (!request) {
             result = -118;
             goto out;
         }
-        request = request2;
     }
     vec = (void*)(((unsigned int)request + 0x3f) & ~31);
     memcpy(vec, path, len + 1);
@@ -1400,11 +1400,11 @@ int ISFS_GetAttr(char* path, unsigned int* ownerId, unsigned short* groupId, uns
         goto invalid;
     if (othersAcc == 0) {
     invalid:
-        return -0x65;
+        return -101;
     }
     request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (request == 0)
-        return -0x16;
+        return -22;
     memcpy(request, path, len + 1);
     result = IOS_Ioctl(__fsFd_80557268, 6, request, 0x40, (void*)(((unsigned int)request + 0x5f) & ~31), 0x4c);
     if (result == 0) {
@@ -2149,8 +2149,9 @@ int IOS_WriteAsync(int fd, void *buf, int size, void (*callback)(int, void *), v
             result = -4;
         else {
             unsigned int *p = packet;
-            p[3] = (unsigned int)buf;
+            p[3] = buf ? (unsigned int)((unsigned char *)buf + 0x80000000) : 0;
             p[4] = (unsigned int)size;
+            DCFlushRange(buf, size);
         }
         if (!result)
             result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
@@ -2295,8 +2296,8 @@ int IOS_IoctlAsync(int fd, int type, void *in, int inSize, void *out, int outSiz
             p[7] = (unsigned int)outSize;
             p[4] = out ? (unsigned int)((unsigned char *)out + 0x80000000) : 0;
             p[5] = (unsigned int)inSize;
-            DCFlushRange(out, outSize);
             DCFlushRange(in, inSize);
+            DCFlushRange((char *)out, outSize);
         }
         if (!result)
             result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
@@ -2351,40 +2352,36 @@ typedef struct IoctlvReq { unsigned int f[3]; unsigned int cmd; unsigned int num
 #pragma optimize_for_size on
 int __ios_Ioctlv(void *request, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
 {
-    unsigned int *p;
-    IoctlvVec *v;
+    IoctlvReq *req = request;
     int result = 0;
     unsigned int i;
 
-    if (!request) {
+    if (!req) {
         result = -4;
     } else {
-        p = request;
-        p[3] = cmd;
-        p[4] = numIn;
-        p[5] = numOut;
-        p[6] = (unsigned int)vector;
-        v = (IoctlvVec *)vector;
-        for (i = 0; i < numOut; i++, v++) {
-            DCFlushRange((void *)v->addr, v->len);
-            if (v->addr)
-                v->addr = (unsigned int *)((unsigned char *)v->addr + 0x80000000);
+        req->cmd = cmd;
+        req->numIn = numIn;
+        req->numOut = numOut;
+        req->vector = (IoctlvVec *)vector;
+        for (i = 0; i < req->numOut; i++) {
+            DCFlushRange((void *)req->vector[i].addr, req->vector[i].len);
+            if (req->vector[i].addr)
+                req->vector[i].addr = (unsigned int *)((unsigned char *)req->vector[i].addr + 0x80000000);
             else
-                v->addr = 0;
+                req->vector[i].addr = 0;
         }
-        v = (IoctlvVec *)vector;
-        for (i = 0; i < numIn; i++, v++) {
-            DCFlushRange((void *)v->addr, v->len);
-            if (v->addr)
-                v->addr = (unsigned int *)((unsigned char *)v->addr + 0x80000000);
+        for (i = 0; i < req->numIn; i++) {
+            DCFlushRange((void *)req->vector[i].addr, req->vector[i].len);
+            if (req->vector[i].addr)
+                req->vector[i].addr = (unsigned int *)((unsigned char *)req->vector[i].addr + 0x80000000);
             else
-                v->addr = 0;
+                req->vector[i].addr = 0;
         }
-        DCFlushRange((void *)p[6], (numIn + numOut) * 8);
+        DCFlushRange((void *)req->vector, (req->numIn + req->numOut) * 8);
         if (vector)
-            p[6] = (unsigned int)((unsigned char *)vector + 0x80000000);
+            req->vector = (IoctlvVec *)((unsigned char *)vector + 0x80000000);
         else
-            p[6] = 0;
+            req->vector = 0;
     }
     return result;
 }
