@@ -711,10 +711,13 @@ void fn_80308EC8(unsigned char *self, float v)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x281, lbl_8048A4CF + 0x2d5, v);
     }
     *(float *)(self + 0x1c) = v;
-    if (lbl_8055E3C0 == v)
-        return;
+    if (lbl_8055E3C0 != v)
+        goto changed;
+    goto done;
+changed:
     if (*(int *)(self + 0x30) != 0)
         fn_803098DC(self);
+done:;
 }
 typedef unsigned char u8;
 float fn_80309064(unsigned char *self)
@@ -789,6 +792,7 @@ void fn_80309CF4(void **srcp, void *dst)
 
 // --- auto/text_80308C2C.c
 #pragma push
+#pragma use_lmw_stmw on
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 typedef unsigned long u32;
