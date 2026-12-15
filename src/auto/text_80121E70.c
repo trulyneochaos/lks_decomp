@@ -3,7 +3,7 @@
 
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { float w; int id; } Entry;
-typedef struct { unsigned short count; unsigned char pad[2]; Entry e[0x100]; } Holder;
+typedef struct { unsigned short count; unsigned char pad[2]; Entry e[0xc4]; } Holder;
 
 void fn_8009FE58(void);
 void dtor_800566D4(void);
