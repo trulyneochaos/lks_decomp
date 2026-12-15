@@ -6,6 +6,7 @@ extern const float lbl_8055B190;
 extern const float lbl_8055B19C;
 extern const float lbl_8055B1A0;
 extern const double lbl_8055B1A8;
+extern const double lbl_8055B1B0;
 extern const double lbl_8055B1C0;
 extern void fn_804514D0(float *, float *, float);
 
@@ -18,4 +19,62 @@ static inline float u16_to_float(unsigned short v)
     c.w[1] = 0x43300000;
     c.w[0] = v;
     return (float)(c.d - *(const volatile double *)&lbl_8055B1A8);
+}
+
+void GXGetVtxDescv(void *);
+void GXGetVtxAttrFmtv(int, void *);
+void GXClearVtxDesc(void);
+void GXSetVtxDesc(int, int);
+void GXSetVtxAttrFmt(int, int, int, int, int);
+void GXBegin(int, int, int);
+void GXSetVtxDescv(void *);
+void GXSetVtxAttrFmtv(int, void *);
+void fn_8018A2D0(int count, unsigned char r, unsigned char g,
+                unsigned char b, unsigned char a, float f)
+{
+    volatile float *position = (volatile float *)0xcc008000;
+    volatile unsigned char *color = (volatile unsigned char *)0xcc008000;
+    int i;
+    float step;
+    float half;
+    float x, y;
+    unsigned short n = count + 2;
+
+    GXGetVtxDescv(lbl_804DE700);
+    GXGetVtxAttrFmtv(7, lbl_804DE7D8);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(11, 1);
+    GXSetVtxAttrFmt(7, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(7, 11, 1, 5, 0);
+    half = lbl_8055B1A0 * f - lbl_8055B1C0;
+    step = f / (float)(n - lbl_8055B1A8);
+    GXBegin(0xb0, 7, count + 3);
+    *position = lbl_8055B190;
+    *position = lbl_8055B190;
+    *position = lbl_8055B190;
+    *color = r;
+    *color = g;
+    *color = b;
+    *color = a;
+    for (i = 0; i < (int)n - 1; i++) {
+        x = u16_to_float((unsigned short)i);
+        fn_804514D0(&x, &y, lbl_8055B19C * (half - step * x));
+        *position = y;
+        *position = lbl_8055B190;
+        *position = x;
+        *color = r;
+        *color = g;
+        *color = b;
+        *color = a;
+    }
+    *position = lbl_8055B190;
+    *position = lbl_8055B190;
+    *position = lbl_8055B190;
+    *color = r;
+    *color = g;
+    *color = b;
+    *color = a;
+    GXSetVtxDescv(lbl_804DE700);
+    GXSetVtxAttrFmtv(7, lbl_804DE7D8);
 }
