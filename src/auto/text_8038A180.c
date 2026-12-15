@@ -4,8 +4,8 @@
 #pragma global_optimizer off
 typedef struct {
     unsigned int image;
-    unsigned short width;
     unsigned short height;
+    unsigned short width;
     float minLOD;
     float maxLOD;
     unsigned short lodBias;
