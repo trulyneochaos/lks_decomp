@@ -85,6 +85,19 @@ unsigned long fn_802FA3EC(const void *self, int idx)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x37, lbl_80488FE7 + 0x42, idx);
     return (unsigned short)((*(unsigned short **)((char *)self + 0x14))[idx]) == 0;
 }
+
+typedef unsigned short u16;
+void fn_802FA544(u8 *self)
+{
+    u32 i;
+    if (!IsValidPtrA(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x48, lbl_80488FE7 + 0xf, self);
+    for (i = 0; i < (u32)((int *)self)[4]; i++) {
+        ((u16 *)((u8 *)(((u32 *)self)[5])))[i] = 0x8000;
+    }
+    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+}
+
 const char *fn_802FA8EC(G3dObj *self)
 {
     return (*(const char *(*)(G3dObj *))(*(void ***)self + 5))(self) + 4;
@@ -120,17 +133,6 @@ void *fn_802FA958(void)
 // --- auto/text_802FA964.c
 #pragma push
 extern void fn_8045BED0(const char *file, int line, const char *msg, ...);
-#pragma inline_depth off
-typedef unsigned char u8;
-typedef unsigned long u32;
-static inline int IsValidPtr3(const void *p)
-{
-    u32 v = (u32)p;
-    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-           ((v & 0xFFFFC000) == 0xE0000000);
-}
 #pragma pop
 
 // --- auto/text_802FAAB0.c
