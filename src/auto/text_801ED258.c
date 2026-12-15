@@ -16,7 +16,7 @@ extern void OSReport(const char *, ...);
 extern void *fn_800AEE70(void);
 extern void *fn_800B4654(void *, int);
 extern void *fn_800B3CE4(void *, int);
-extern unsigned int fn_80115464(void *);
+extern int fn_80115464(void *);
 extern int fn_8011FB3C(void);
 extern void *fn_802D6990(void);
 extern int fn_802D6E3C(void *, unsigned int, unsigned int);
@@ -30,6 +30,7 @@ int fn_801ED258(int *self, int arg)
     void *p;
     char buf[64];
     int flag;
+    int k;
 
     if (arg != 3)
         return 0;
@@ -73,7 +74,8 @@ int fn_801ED258(int *self, int arg)
         return 0;
     }
 
-    id = fn_802D6E3C(fn_802D6990(), (unsigned char)result, fn_80115464(obj));
+    k = fn_80115464(obj);
+    id = fn_802D6E3C(fn_802D6990(), (unsigned char)result, k);
 
     flag = 0;
     if (self[4] == 3 && self[5] != 0)
