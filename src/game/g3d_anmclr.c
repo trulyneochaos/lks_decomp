@@ -156,6 +156,12 @@ static inline int IsValidPtr(const void *p)
            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
            ((v & 0xFFFFC000) == 0xE0000000);
 }
+float fn_802FB874(unsigned char *self)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x28d, lbl_80488FE7 + 0xf, self);
+    return ((float *)(self + 0x1c))[0];
+}
 #pragma pop
 
 // --- auto/text_802FB988.c
