@@ -4150,37 +4150,75 @@ void HBMSEQSetVolume(char *obj, int vol);
 extern char *lbl_804D21B0[];
 void *fn_80433BFC(int id);
 void fn_80434074_code(void);
+extern void HBMSEQSetVolume(char *obj, int vol);
+extern double fn_803D4D40(void);
 void fn_8043457C(float arg0)
 {
     int i;
     int vol;
-    char *base;
-    char *p;
+    int r29;
+    unsigned char *p;
 
     if (*(int *)lbl_80554198 == 0) {
         return;
     }
     if (arg0 == *(float *)(lbl_804959E0 + 0x28)) {
-        vol = -0x388;
+        r29 = -0x388;
     } else {
-        fn_803D4D40();
-        vol = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * 1.0f));
+        vol = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
         if (vol > 0x3c) vol = 0x3c;
         if (vol < -0x388) vol = -0x388;
+        r29 = vol;
     }
-    base = lbl_80554198;
     for (i = 0; i < 4; i++) {
-        p = base + i * 0x2e2c;
+        p = (unsigned char *)lbl_80554198 + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
-            HBMSEQSetVolume(p, vol);
+            HBMSEQSetVolume((char *)p, r29);
         }
     }
     for (i = 0; i < 3; i++) {
-        p = base + 0x14750 + i * 0x2e2c;
+        p = (unsigned char *)lbl_80554198 + 0x14750 + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
-            HBMSEQSetVolume(p, vol);
+            HBMSEQSetVolume((char *)p, r29);
         }
     }
+}
+
+char *fn_80434074(int id)
+{
+    unsigned int entry[4];
+    char *mem;
+    char *seq;
+    char *base = lbl_80554198;
+    SeqSlot_t *slot;
+
+    mem = 0;
+    if (ARCOpen(base + 0x1434c, lbl_804D21B0[id], entry)) {
+        mem = (char *)ARCGetStartAddrInMem(entry);
+    }
+    if (mem != 0) {
+        seq = fn_80433BFC(id);
+        HBMSEQAddSequence(seq, mem, *(void **)(base + 0x146b4), *(void **)(base + 0x146b8), 0);
+        HBMSEQSetState(seq, 1);
+        *(int *)(seq + 0x2e28) = id;
+        if (id == 4 || id == 0x17 || id == 0x19) {
+            slot = (SeqSlot_t *)(lbl_80554198 + 0x1433c);
+        } else {
+            slot = (SeqSlot_t *)(lbl_80554198 + 0x14334);
+        }
+        if (slot->next == 0) {
+            slot->seq = seq;
+            slot->next = seq;
+            *(int *)(seq + 0x2e20) = 0;
+            *(int *)(seq + 0x2e24) = 0;
+        } else {
+            *(char **)(slot->next + 0x2e20) = seq;
+            *(char **)(seq + 0x2e24) = slot->next;
+            *(int *)(seq + 0x2e20) = 0;
+            slot->next = seq;
+        }
+    }
+    return mem;
 }
 
 extern void fn_8044CEA0(void (*callback)(void));
@@ -4376,6 +4414,46 @@ void fn_80434D14(void* a)
 unsigned char *fn_80434D60(void)
 {
     return (unsigned char *)lbl_805541B0[0];
+}
+
+void fn_804355CC(char *self)
+{
+    char *in = *(char **)(self + 4);
+    char *p = *(char **)(in + 0xc);
+    int len = *(int *)(in + 0x28);
+    char *end = p + len;
+    int i = 0;
+
+    while (p[i] != 0 && p[i] != ',')
+        i++;
+    *(char **)(self + 0xb0) = (char *)fn_804346A0(i + 1);
+    strncpy(*(char **)(self + 0xb0), p, i);
+    *(*(char **)(self + 0xb0) + i) = 0;
+    p = &p[i + 1];
+
+    i = 0;
+    while (p[i] != 0 && p[i] != ',')
+        i++;
+    *(char **)(self + 0xb4) = (char *)fn_804346A0(i + 1);
+    strncpy(*(char **)(self + 0xb4), p, i);
+    *(*(char **)(self + 0xb4) + i) = 0;
+    p += i;
+
+    {
+        char *q = self + 0xa0;
+        int count = 0;
+        while (p < end && *p != 0) {
+            if (*p == ',' && p[1] == '1')
+                *(int *)q = 1;
+            else
+                *(int *)q = 0;
+            q += 4;
+            count++;
+            p++;
+        }
+        *(int *)(self + 0xc) = count;
+        *(int *)(self + 0x10) = count * 4 - count;
+    }
 }
 
 typedef struct RemoteSpkSlot {
