@@ -14,7 +14,7 @@ typedef struct Node802437BC {
     float rot[3];
     float scale[3];
     float off[3];
-    unsigned char flags78;
+    union { unsigned char flags78; struct { unsigned char f : 1; unsigned char r : 7; } b78; };
     unsigned char pad79[3];
     Mtx34 fixed;
 } Node802437BC;
