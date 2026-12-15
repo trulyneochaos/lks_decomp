@@ -67,6 +67,65 @@ extern int fn_80337DA0(unsigned int *self, unsigned int a);
 extern int fn_80337BC0(unsigned int *self, unsigned int a);
 extern int fn_80336EEC(void *self, unsigned int a);
 #pragma use_lmw_stmw on
+extern char lbl_8049723F[];
+extern char lbl_80497225[];
+extern char lbl_80497270[];
+extern char lbl_80497250[];
+extern char lbl_8048B7D0[];
+extern char lbl_80554F24;
+extern char lbl_80556B54;
+void fn_803127EC(unsigned int *self, unsigned char *unk, int count, int flags)
+{
+    unsigned int buf[5];
+    unsigned int prev = 0;
+    int step = 1;
+    int i;
+
+    if (flags & 0x8)
+        step |= 8;
+    if (flags & 0x4)
+        step |= 0x10;
+
+    for (i = 0; i < count; i++) {
+        int mtx;
+        int attr;
+        int model;
+        unsigned int n;
+        int cur;
+
+        if (!((*self >> 3) & 1))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x124, lbl_8048B7D0 + 0xc8);
+        model = fn_80336EEC(self, (unk[5] << 8) | unk[6]);
+        attr = fn_80337DA0(self, (unk[3] << 8) | unk[4]);
+        if (model == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80497270, 0xa5, lbl_80497250);
+        if (model == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, &lbl_80554F24, &lbl_80556B54);
+        if (!((*(unsigned int *)((char *)model + 0x14) >> 8) & 1))
+            goto next;
+        if (attr == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B5C);
+        if (*(unsigned int *)((char *)attr + 0x34) & 0x2)
+            goto next;
+
+        mtx = fn_80337BC0(self, (unk[1] << 8) | unk[2]);
+        buf[2] = attr;
+        buf[1] = model;
+        buf[0] = mtx;
+        cur = step;
+        if (mtx == prev)
+            cur = step | 0x10;
+        prev = mtx;
+        buf[3] = mtx;
+        n = fn_80311B34(&buf[0], &buf[1], &buf[2]);
+        fn_80314BE0(&buf[3], &buf[2], 0, 0, 0, cur, n);
+    next:
+        unk += 8;
+        if (unk[0] != 1)
+            break;
+    }
+}
+
 void fn_80312D50(unsigned int *self, unsigned int *unk, unsigned int count, int flags, int unused)
 {
     unsigned int f = 0;
@@ -110,20 +169,16 @@ void fn_80312D50(unsigned int *self, unsigned int *unk, unsigned int count, int 
     }
 }
 
-void fn_80312E84(unsigned int *self, unsigned int *unk, unsigned int count, int flags)
+void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int flags, int unused)
 {
-    unsigned int buf[4];
-    unsigned char scratch[48];
+    unsigned int buf[16];
     int i;
     unsigned int last = 0;
     int step = 1;
 
-    memset(buf, 0, 0x40);
-    (void)scratch;
+    for (i = 0; i < 16; i++)
+        buf[i] = 0;
     if (flags & 0x8)
-        step |= 8;
-    if (flags & 0x4)
-        step |= 0x10;
         step |= 8;
     if (flags & 0x4)
         step |= 0x10;
@@ -135,30 +190,30 @@ void fn_80312E84(unsigned int *self, unsigned int *unk, unsigned int count, int 
         int n;
         int cur;
 
-        mtx = fn_80337DA0(self, unk[2]);
+        mtx = fn_80337DA0(self, unk[5]);
         if (mtx == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B5C);
         if (*(unsigned int *)((char *)mtx + 0x34) & 0x2) {
-            unk += 3;
+            unk += 6;
             continue;
         }
-        attr = fn_80337BC0(self, unk[1]);
-        model = fn_80336EEC(self, unk[0]);
+        attr = fn_80337BC0(self, unk[4]);
+        model = fn_80336EEC(self, unk[3]);
         if (attr == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, &lbl_80554F0C, &lbl_80556B40);
         fn_80312284((char *)buf + 0x20, unk[0], *(unsigned int *)((char *)attr + 0xc));
-        buf[0] = mtx;
-        buf[1] = model;
-        buf[2] = attr;
+        buf[2] = mtx;
+        buf[3] = model;
+        buf[4] = attr;
         cur = step;
         if (last != 0)
             cur = step | 0x10;
-        buf[3] = mtx;
-        buf[4] = attr;
-        n = fn_80311B34(&buf[2], &buf[1], &buf[0]);
-        fn_80314BE0(&buf[3], &buf[2], 0, 0, 0, cur, n);
+        buf[5] = attr;
+        buf[6] = mtx;
+        n = fn_80311B34(&buf[4], &buf[3], &buf[2]);
+        fn_80314BE0(&buf[6], &buf[5], 0, 0, 0, cur, n);
         last = attr;
-        unk += 3;
+        unk += 6;
     }
 }
 
