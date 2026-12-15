@@ -9,6 +9,27 @@ typedef struct Vec {
     unsigned int *data;
     unsigned int cap;
 } Vec;
+static inline void vec_remove_hi(Vec *v, unsigned int val)
+{
+    int idx = -1;
+    unsigned int i;
+    for (i = 0; i < v->count; i++) {
+        if (v->data[i] == val) {
+            break;
+        }
+    }
+    if (i >= v->count)
+        return;
+    {
+        unsigned int *p = v->data + i;
+        unsigned int k;
+        for (k = i; k < v->count - 1; k++) {
+            *p = p[1];
+            p++;
+        }
+    }
+    v->count = v->count - 1;
+}
 static inline void vec_remove(Vec *v, unsigned int val)
 {
     int idx = -1;
