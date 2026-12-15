@@ -25,4 +25,3 @@ void fn_8008BB44(void *arg0, int arg1, float *arg2, int arg3, int arg4)
     arg2[8] = lbl_80558B80;
     arg2[7] = lbl_80558BA8 * (float)sin(roll) + arg2[4];
 }
-static const float s_lbl_80558BA4 = 1.0f;
