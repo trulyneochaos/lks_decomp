@@ -195,10 +195,16 @@ void fn_80272D94(void* p, int flag);
 
 typedef struct ParamT { f32 f0, f4; u32 a8, ac; } ParamT;
 typedef ParamT* ParamP;
-static inline void fillP(ParamT* p, ParamT* e)
+static inline void fillP(ParamT* first, ParamT* last)
 {
-    for (; p < e; p++) {
-        *p = (ParamT){ 0.0f, 0.0f, 0, 0 };
+    if (first < last) {
+        do {
+            first->f0 = 0.0f;
+            first->f4 = 0.0f;
+            first->a8 = 0;
+            first->ac = 0;
+            ++first;
+        } while (first < last);
     }
 }
 
