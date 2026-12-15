@@ -7,7 +7,6 @@ typedef struct {
 } Curve;
 extern int fn_8008B6A8();
 
-int fn_802DCDB8(Curve *c, int a, void *b, float t);
 
 extern void fn_80099198(Curve *, int, float, int, void *);
 extern void fn_8004BFD8(void *, void *, float);
