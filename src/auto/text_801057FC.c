@@ -59,5 +59,3 @@ void fn_801057FC(void **self, int **ref, int flag)
             child = 0;
     }
 }
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
