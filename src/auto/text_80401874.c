@@ -2491,9 +2491,10 @@ void L2CA_ConnectRsp(int bd_addr, int id, int cid, int result, int status)
     }
     if (p_ccb[0x36] != id) {
         if (l2cb[0] >= 2)
-            ((void (*)(int, char *, int))LogMsg_2)(0x80001, lbl_804CBC58 + 0x37c, id);
+            ((void (*)(int, char *, int))LogMsg_2)(0x80001, lbl_804CBC58 + 0x3a0, id);
         return;
     }
+    result = 0;
     if (status == 0) {
         l2c_csm_execute(p_ccb, 0x15, 0);
     } else if (status == 1) {
@@ -2501,6 +2502,7 @@ void L2CA_ConnectRsp(int bd_addr, int id, int cid, int result, int status)
     } else {
         l2c_csm_execute(p_ccb, 0x16, &l2c_status);
     }
+    result = 1;
 }
 
 #pragma global_optimizer off
@@ -2768,9 +2770,10 @@ int port_flow_control_user(unsigned char *entry);
 unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
 extern int L2CA_Register(unsigned short, unsigned char *);
-#define L2CAP_TRACE_API1(m,p1) {if (l2cb[0] >= 3) ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80002, m, p1);}
-#define L2CAP_TRACE_EVENT1(m,p1) {if (l2cb[0] >= 2) ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, m, p1);}
-#define L2CAP_TRACE_WARNING1(m,p1) {if (l2cb[0] >= 1) ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, m, p1);}
+#define L2CAP_TRACE_API1(m,p1) {if (l2cb[0] >= 3) ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80002, (const char *)(m), p1);}
+#define L2CAP_TRACE_EVENT1(m,p1) {if (l2cb[0] >= 2) ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, (const char *)(m), p1);}
+#define L2CAP_TRACE_WARNING1(m,p1) {if (l2cb[0] >= 1) ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, (const char *)(m), p1);}
+#define L2CAP_TRACE_ERROR1(m,p1) {if (l2cb[0] >= 1) ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, (const char *)(m), p1);}
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
 extern void RFCOMM_ConnectCnf(void);
 extern void RFCOMM_ConfigInd(void);
