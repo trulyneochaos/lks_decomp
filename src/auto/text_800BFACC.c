@@ -5,7 +5,7 @@
 
 extern char *fn_80059AB4(void);
 extern char *fn_8008FEC8(void *, int);
-extern void *fn_800BFE90(char *);
+extern char *fn_800BFE90(char *);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
 extern void fn_803C7660(int, int, int);
