@@ -13,16 +13,6 @@ extern void fn_80109454(void *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
-typedef unsigned int u32;
-extern int OSReport(const char *, ...);
-extern void *fn_8007342C(int size, int a2);
-extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
-extern void fn_8007351C(void *mem, int a2);
-extern void fn_803C7660(int, int, int);
-extern void *fn_800728E4(void *p, void *base, int size, int mode);
-extern void fn_8010D474(void);
-extern void fn_8010D4A4(void);
-extern char lbl_80465EEC[];
 extern "C" void fn_801073A8(void **self, void *heap)
 {
     void *array = fn_8007342C(0x1c30, heap);
