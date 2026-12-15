@@ -3015,6 +3015,7 @@ void btsnd_hcic_read_buffer_size(unsigned char *p);
 int btsnd_hcic_read_bd_addr(void);
 #pragma optimize_for_size reset
 int btsnd_hcic_read_rssi(unsigned short a);
+int BTM_ReadRSSI(unsigned char *bd_addr, void *p_cb);
 
 void btsnd_hcic_write_inqscan_type(void *buffer, int value);
 
