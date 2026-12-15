@@ -41,13 +41,13 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027BE34(void *, int);
 extern char lbl_804A8F54[];
 extern char lbl_804A8F30[];
+#pragma optimize_for_size off
 void fn_8027BAC0(char *self)
 {
     volatile int level = OSDisableInterrupts();
     char *node;
     char *cur;
     char *p;
-    void *fp;
 
     if (*(unsigned char *)(self + 0x10) == 0) {
         OSRestoreInterrupts(level);
@@ -61,9 +61,10 @@ void fn_8027BAC0(char *self)
         }
         p = cur - 0xf4;
         if (*(void **)(p + 0xec) != 0) {
-            fn_80299C8C(*(void **)(p + 0xec));
-            fn_80299908(*(void **)(p + 0xec));
-            *(void **)(p + 0xec) = 0;
+            void **ctx = (void **)(p + 0xec);
+            fn_80299C8C(*ctx);
+            fn_80299908(*ctx);
+            *ctx = 0;
             *(unsigned char *)(p + 0x35) = 0;
             *(unsigned char *)(p + 0x36) = 0;
             if (*(void **)(p + 0xdc) != 0) {
@@ -104,7 +105,7 @@ void fn_8027BAC0(char *self)
     *(unsigned char *)(self + 0x10) = 0;
     OSRestoreInterrupts(level);
 }
-
+#pragma optimize_for_size on
 void fn_8027BCA0(char *self)
 {
     char *node;
