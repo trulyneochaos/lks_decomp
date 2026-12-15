@@ -2659,16 +2659,6 @@ void btm_acl_device_down(void)
     }
 }
 
-static inline unsigned char *btm_bda_to_acl_SwitchRole(unsigned char *bda)
-{
-    unsigned char *p = btm_cb + 0x34;
-    unsigned int xx;
-    for (xx = 0; xx < 4; xx++, p += 0x11c) {
-        if (p[0x119] != 0 && memcmp(p + 8, bda, 6) == 0)
-            return p;
-    }
-    return 0;
-}
 extern unsigned char BTM_SetPowerMode(int, void *, void *);
 extern char lbl_804C9D38[];
 extern unsigned char *btm_find_dev(void *key);
