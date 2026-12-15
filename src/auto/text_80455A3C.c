@@ -409,6 +409,7 @@ extern int IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs(vo
 extern void* Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p);
 extern void fn_80455AD0(void* p, void* a, void* b);
 extern void InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding(void *self, int encoding);
+extern int GetEncoding__Q34nw4r2ut7ResFontCFv(void *self);
 #pragma push
 #pragma cplusplus on
 extern "C" int GetEncoding__Q34nw4r2ut7ResFontCFv(void *self)
