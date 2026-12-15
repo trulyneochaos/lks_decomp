@@ -10,7 +10,7 @@ extern void *fn_80317994(void *, void *);
 extern void *fn_8031779C(void *, void *);
 extern void *fn_803177E4(void *, void *);
 extern void *fn_803179DC(void *, void *);
-extern int fn_800917BC(void *, int, void **, void **, void **, void **, void **, void **, int);
+extern int fn_800917BC(void *, int, void **, void **, void **, void **, void *, void *, int);
 typedef struct {
     int *p0;
     int p1;
