@@ -9,11 +9,11 @@ extern int lbl_805575DC;
 int sprintf(char *, const char *, ...);
 int OSReport(const char *, ...);
 void *fn_800AEE70(void);
-void fn_800B3E98(void *, int);
+void *fn_800B3E98(void *, int);
 void fn_80114504(int *);
 void fn_80114510(int *);
-void fn_8015FEE0(void);
-void fn_80160948(void);
-void fn_8012EDDC(void);
+unsigned long fn_8015FEE0(void);
+int fn_80160948(unsigned char *);
+unsigned int fn_8012EDDC(void);
 void fn_80161BFC(void *, int);
 
