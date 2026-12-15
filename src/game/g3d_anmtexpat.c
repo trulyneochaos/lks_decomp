@@ -3,6 +3,8 @@
 
 // --- auto/text_803011A4.c
 #pragma push
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 typedef unsigned long u32;
 #pragma inline_depth off
 static inline int IsValidPtrAT(const void *p)
