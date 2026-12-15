@@ -1682,8 +1682,14 @@ extern int WaitingForCoverOpen;
 extern int WaitingForCoverClose;
 int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
 {
-    extern char DummyCommandBlock[];
-    extern char CoverAlarm[];
+    extern unsigned int executing_80557F10;
+    extern unsigned int Canceling_80557E90;
+    extern unsigned int Breaking_80557EA0;
+    extern unsigned int WaitingForCoverOpen_80557EA4;
+    extern unsigned int WaitingForCoverClose_80557EA8;
+    extern void* CancelCallback_80557F00;
+    extern char DummyCommandBlock_804F6A20[];
+    extern char CoverAlarm_804F6A80[];
     int enabled;
     unsigned int command;
     void (*callback)(int, DVDCommandBlock*);
@@ -1692,21 +1698,18 @@ int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
     switch (cmd->state) {
     case -1:
     case 0:
-        if (Canceling != 0) {
+        if (Canceling_80557E90 != 0) {
             OSRestoreInterrupts(enabled);
             return 0;
         }
-        CancelCallback = *(DVDErrorInfo*)cb;
-        Canceling = 1;
+        CancelCallback_80557F00 = cb;
+        Canceling_80557E90 = 1;
         command = cmd->command;
         if (command == 4 || command == 0x21 || command == 0x22 || command == 0x29 || command == 0x2a) {
             break;
         }
         if (command == 1) {
-            Breaking = 1;
-        }
-        if (cb != 0) {
-            cb(0, cmd);
+            Breaking_80557EA0 = 1;
         }
         break;
     case 3:
@@ -1716,18 +1719,18 @@ int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
         if (callback != 0) {
             callback(-3, cmd);
         }
-        if (cb != 0) {
-            cb(0, cmd);
-        }
         break;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 0xb:
+        goto cover;
     case 0xa:
         switch (cmd->command) {
         case 1:
         case 2:
         case 0xc:
-            if (cb != 0) {
-                cb(0, cmd);
-            }
             break;
         case 4:
         case 5:
@@ -1739,71 +1742,70 @@ int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
         case 0xf:
         case 0x25:
             if (__OSInIPL != 0) {
-                executing = (unsigned int)DummyCommandBlock;
+                executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
                 cmd->state = 0xa;
                 callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
                 if (callback != 0) {
                     callback(-3, cmd);
                 }
-                if (cb != 0) {
-                    cb(0, cmd);
-                }
                 stateReady();
             }
             break;
         case 0:
-            if (Canceling != 0) {
+            if (Canceling_80557E90 != 0) {
                 OSRestoreInterrupts(enabled);
                 return 0;
             }
-            CancelCallback = *(DVDErrorInfo*)cb;
-            Canceling = 1;
+            CancelCallback_80557F00 = cb;
+            Canceling_80557E90 = 1;
             break;
         case 3:
-            if (WaitingForCoverClose == 0 && WaitingForCoverOpen == 0) {
+        cover:
+            if (WaitingForCoverClose_80557EA8 == 0 && WaitingForCoverOpen_80557EA4 == 0) {
                 OSRestoreInterrupts(enabled);
                 return 0;
             }
-            if (WaitingForCoverOpen != 0) {
-                OSCancelAlarm((OSAlarm*)CoverAlarm);
-                WaitingForCoverOpen = 0;
+            if (WaitingForCoverOpen_80557EA4 != 0) {
+                OSCancelAlarm((OSAlarm*)CoverAlarm_804F6A80);
+                WaitingForCoverOpen_80557EA4 = 0;
             }
             if (cmd->state == 4) {
                 ResumeFromHere = 3;
-            } else if (cmd->state == 5) {
+            }
+            if (cmd->state == 5) {
                 ResumeFromHere = 4;
-            } else if (cmd->state == 6) {
+            }
+            if (cmd->state == 6) {
                 ResumeFromHere = 1;
-            } else if (cmd->state == 0xb) {
+            }
+            if (cmd->state == 0xb) {
                 ResumeFromHere = 2;
-            } else if (cmd->state == 7) {
+            }
+            if (cmd->state == 7) {
                 ResumeFromHere = 7;
             }
-            executing = (unsigned int)DummyCommandBlock;
+            executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
             cmd->state = 0xa;
             callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
             if (callback != 0) {
                 callback(-3, cmd);
-            }
-            if (cb != 0) {
-                cb(0, cmd);
             }
             stateReady();
             break;
         default:
-            executing = (unsigned int)DummyCommandBlock;
+            executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
             cmd->state = 0xa;
             callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
             if (callback != 0) {
                 callback(-3, cmd);
-            }
-            if (cb != 0) {
-                cb(0, cmd);
             }
             stateReady();
             break;
         }
         break;
+    }
+    if (cb != 0) {
+        cb(0, cmd);
     }
     OSRestoreInterrupts(enabled);
     return 1;
@@ -2301,7 +2303,7 @@ void cbForNandSeek1(unsigned int addr)
 #pragma pop
 extern int NANDPrivateOpenAsync(const char*, void*, int, void*, void*);
 void cbForNandWrite0(void);
-void cbForNandOpen(void);
+void cbForNandOpen(int);
 void cbForNandSeek0(int);
 extern char lbl_804C0570[];
 extern int NandInfoInt[];
