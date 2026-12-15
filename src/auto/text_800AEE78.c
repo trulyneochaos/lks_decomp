@@ -72,7 +72,7 @@ void fn_800AEE78(struct MgrAEE78 *self, char *arg)
     self->u77f4 = 0;
     self->u7824 = 0;
     self->u7828 = 0;
-    fn_8009A864(self->list);
+    fn_8009A864((char *)self + 0x77fc);
     self->u785c = 0;
     fn_801848B0(lbl_80557780);
     fn_801239C4(lbl_80557780, arg);
