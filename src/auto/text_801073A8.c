@@ -13,6 +13,7 @@ extern void fn_80109454(void *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
+#pragma dont_inline on
 extern "C" void fn_801073A8(void **self, void *heap)
 {
     void *array = fn_8007342C(0x1c30, heap);
