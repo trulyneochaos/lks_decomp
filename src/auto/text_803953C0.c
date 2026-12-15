@@ -3,6 +3,7 @@
 
 extern int lbl_804F0C2C[];
 extern int lbl_804F0CBC[];
+typedef struct { unsigned int field0; unsigned int *data; unsigned int count; } Tbl;
 extern char lbl_804F0BA8[];
 typedef struct Vec {
     unsigned int count;
