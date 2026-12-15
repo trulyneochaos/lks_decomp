@@ -28,18 +28,20 @@ extern char *fn_801A2A7C(char *);
 extern int fn_80181F60(void *, int);
 extern int fn_80181F4C(void *, int, int);
 extern void *CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(void *, int, int);
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_80234458(Arg *a0, int a1)
 {
     void *base;
     Element *elem;
-    unsigned int b1;
-    unsigned int b2;
+    unsigned char b1;
+    unsigned char b2;
     char *obj;
 
     fn_802CC0A0();
     base = fn_801A2268();
     fn_8005FE94(0);
-    obj = fn_801A2F08(fn_8005FE94(0));
+    obj =     fn_801A2F08(0);
     if (base == 0) {
         return -1;
     }
@@ -47,7 +49,7 @@ int fn_80234458(Arg *a0, int a1)
     if (elem == 0) {
         return -1;
     }
-    if (elem->field38 != -1 && elem->field3c != -1 && elem->field28 != -1) {
+    if (elem->field38 != -1u && elem->field3c != -1u && elem->field28 != -1u) {
         b1 = fn_80181F60(obj, elem->field28);
         b2 = fn_80181F60(obj, elem->field3c);
         if (elem->field3c >= 0x2ab && elem->field3c <= 0x2af) {
