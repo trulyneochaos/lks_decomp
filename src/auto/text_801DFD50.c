@@ -66,12 +66,3 @@ int fn_801DFD50(int *self, int arg)
     }
     return 0;
 }
-typedef struct UnkDFD50 UnkDFD50;
-struct UnkDFD50 {
-    int state;
-    int field4;
-    int field8;
-    float value;
-    int field10;
-    int field14;
-};
