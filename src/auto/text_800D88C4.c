@@ -25,7 +25,7 @@ typedef struct {
 
 extern void *fn_8015371C(void);
 extern int fn_80153EB4(void *, short);
-extern void (*lbl_8055784C)(void *, void *);
+extern void *lbl_8055784C;
 extern void *fn_801BB5A8(void);
 extern int fn_801BC2A8(void);
 extern void *fn_801BC238(void *, int);
