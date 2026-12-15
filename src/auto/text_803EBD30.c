@@ -135,7 +135,9 @@ extern unsigned char* lbl_80557410;
 extern unsigned char appl_trace_level;
 extern unsigned char bta_dm_cb[];
 typedef struct { unsigned char dev_class[3]; unsigned char pad; unsigned short link_policy; unsigned short page_timeout; unsigned short link_timeout; } BtaDmCfg;
-typedef struct { unsigned char padding[0x72]; unsigned char disabling; unsigned char pad73; void (*timer_cback)(void); void (*sec_cback)(int, void*); int timer[4]; int timer_fn; } BtaDmCbHdr;
+typedef struct { unsigned char peer_dev[11]; unsigned char conn_state; unsigned char pref_role; unsigned char in_use; } BtaDmPeerDev;
+typedef struct { BtaDmPeerDev peer[7]; unsigned char count; } BtaDmActiveLink;
+typedef struct { BtaDmActiveLink device_list; void (*sec_cback)(int, void*); } BtaDmCbHdr;
 extern unsigned char bta_security[];
 extern unsigned char bta_dm_compress_cback[];
 extern unsigned char bta_dm_compress_srvcs_tbl[];
@@ -2104,6 +2106,35 @@ void bta_dm_pinname_cback(unsigned short* a)
         buf[6] = 0;
     }
     (*(void (**)(int, void*))(bta_dm_cb + 0x50))(2, buf);
+}
+
+extern const char lbl_804C90C0[];
+int bta_dm_pin_cback_803ED404(unsigned char* a, unsigned char* b, unsigned char* c)
+{
+    unsigned char buf[0x30];
+
+    if (*(void (**)(int, void*))(bta_dm_cb + 0x50) == 0) {
+        return 0xb;
+    }
+    if (c[0] == 0) {
+        bdcpy(bta_dm_cb + 0xf8, a);
+        bta_dm_cb[0xfe] = b[0];
+        bta_dm_cb[0xff] = b[1];
+        bta_dm_cb[0x100] = b[2];
+        if ((unsigned char)BTM_ReadRemoteDeviceName(a, bta_dm_pinname_cback) == 1) {
+            return 1;
+        }
+    } else if (appl_trace_level >= 2) {
+        LogMsg_0(0x501, lbl_804C90C0);
+    }
+    bdcpy(buf, a);
+    buf[0xfe] = b[0];
+    buf[0xff] = b[1];
+    buf[0x100] = b[2];
+    strncpy(buf + 6, c, 0x20);
+    buf[0x26] = 0;
+    (*(void (**)(int, void*))(bta_dm_cb + 0x50))(2, buf);
+    return 1;
 }
 
 int bta_dm_link_key_request_cback_803ED534(void)
