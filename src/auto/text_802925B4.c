@@ -29,7 +29,7 @@ static inline void Walk(void **list, int sel)
     void *node;
     int slot;
 
-    slot = sel == 0 ? 0xc : sel == 1 ? 0x10 : sel == 2 ? 0x14 : 0x10;
+    slot = sel == 0 ? 0x14 : sel == 1 ? 0x10 : sel == 2 ? 0xc : 0x10;
     cur = (void **)list[0];
     it = list;
     do {
@@ -51,11 +51,13 @@ void fn_802925B4(char *self)
     OSMessage msg;
     u32 a;
     u32 b;
+    void *lock;
 
     OSReceiveMessage(self + 0x320, &msg, 1);
     if (msg == 1) {
-        OSLockMutex(self + 0x354);
-        Walk((void **)(self + 0x37c), 0);
+        lock = self + 0x354;
+        OSLockMutex(lock);
+        Walk((void **)(self + 0x37c), 2);
         a = OSGetTick();
         GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv();
         fn_802785F8();
@@ -69,8 +71,8 @@ void fn_802925B4(char *self)
         fn_8029C43C();
         b = OSGetTick();
         *(u32 *)(self + 0x390) = b - a;
-        Walk((void **)(self + 0x37c), 2);
-        OSUnlockMutex(self + 0x354);
+        Walk((void **)(self + 0x37c), 0);
+        OSUnlockMutex(lock);
         return;
     }
     if (msg != 2) {
@@ -79,6 +81,6 @@ void fn_802925B4(char *self)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8047DF48, 0x139, lbl_8047DF48 + 0xbf);
         }
     } else {
-        Walk((void **)(self + 0x388), 3);
+        Walk((void **)(self + 0x388), 1);
     }
 }
