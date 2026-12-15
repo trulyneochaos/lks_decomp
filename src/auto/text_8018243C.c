@@ -12,7 +12,7 @@ extern int fn_8007E62C(void *);
 extern void fn_800970C8(void *, unsigned long);
 extern void fn_80096AFC(void *, float);
 extern void fn_8020E7A0(void *, void *);
-extern void *lbl_8046DAA0;
+extern char lbl_8046DAA0[];
 extern float lbl_8055B0E8, lbl_8055B0EC, lbl_8055B0F0;
 void fn_8018243C(void *self, int a, int b, int c)
 {
