@@ -4179,7 +4179,7 @@ char *fn_80434074(int id)
     SeqSlot_t *slot;
 
     mem = 0;
-    if (ARCOpen(base + 0x1434c, (const char *)(lbl_804D21B0 + id * 4)[0], entry)) {
+    if (ARCOpen(base + 0x1434c, *((char **)lbl_804D21B0 + id), entry)) {
         mem = (char *)ARCGetStartAddrInMem(entry);
     }
     if (mem != 0) {
@@ -4404,14 +4404,15 @@ unsigned char *fn_80434D60(void)
 
 void fn_804355CC(char *self)
 {
-    char *in = *(char **)(self + 4);
-    char *buf = *(char **)(in + 0xc);
-    char *end = buf + *(int *)(in + 0x28);
+    typedef struct { char *s; int len; } In;
+    In *in = *(In **)(self + 4);
+    char *buf = in->s;
+    char *end = buf + in->len;
     char *p;
     int i = 0;
 
-    for (p = buf; *p != 0; p++) {
-        if (*p == ',' || *p == 0)
+    for (p = buf; *p; p++) {
+        if (*p == ',')
             break;
         i++;
     }
@@ -4421,8 +4422,8 @@ void fn_804355CC(char *self)
     p = buf + i + 1;
 
     i = 0;
-    for (; *p != 0; p++) {
-        if (*p == ',' || *p == 0)
+    for (; *p; p++) {
+        if (*p == ',')
             break;
         i++;
     }
@@ -4434,16 +4435,20 @@ void fn_804355CC(char *self)
     {
         char *q = self + 0xa0;
         int count = 0;
-        while (p < end && *p != 0) {
-            if (*p == ',' && p[1] == '1')
-                *(int *)q = 1;
-            else
-                *(int *)q = 0;
-            q += 4;
-            count++;
+        while (p < end) {
+            if (*p == ',') {
+                if (p[1] == '1')
+                    *(int *)q = 1;
+                else
+                    *(int *)q = 0;
+                q += 4;
+                count++;
+            } else {
+                break;
+            }
             p++;
         }
-        *(int *)(self + 0xc) = count;
+        in->len = count;
         *(int *)(self + 0x10) = count * 4 - count;
     }
 }
