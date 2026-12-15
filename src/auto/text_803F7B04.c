@@ -2161,7 +2161,6 @@ void btm_remove_sco_links(void *k)
     } while (i < 3);
 }
 
-extern void btm_chg_all_acl_pkt_types(int);
 void btm_sco_removed(unsigned short hci_handle, unsigned char reason)
 {
     unsigned char *p;
