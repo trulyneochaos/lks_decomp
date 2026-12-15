@@ -21,6 +21,3 @@ void fn_800908EC(int value, unsigned char *buf, int count) {
         i--;
     }
 }
-static inline int isPositive(int x) {
-    return x > 0;
-}
