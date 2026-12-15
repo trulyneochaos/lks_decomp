@@ -46,7 +46,7 @@ class CPackFile : public CPackFileBase
 		// The unit builds with #pragma name_mangling off, so this member definition
 		// emits the ROM's unmangled GetPackageType__9CPackFileFPc symbol.
 		int GetPackageType(char* FilePointer);
-		char* LoadPackage(char* name, void* info, unsigned int max);
+		char* LoadPackage(char* name = 0, void* info = 0, unsigned int max = 0);
 		int GetFileFromPack(const char* name, void* info);
 };
 
