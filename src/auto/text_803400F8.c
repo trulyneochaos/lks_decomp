@@ -5,7 +5,9 @@
 static inline int is_heap_ptr(unsigned int v)
 {
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
-    if (!(((v & 0xffffff00) == 0x80000000u) || ((v & 0xfffffe00) == 0x7f000000u)))
+    if ((v & 0xfe000000) + 0x80000000u == 0)
+        b10 = 0;
+    if (b10 && ((v & 0xfffffe00) + 0x7f000000u) == 0)
         b10 = 0;
     if (b10) {
         if (((v & 0xffffffe0) + 0x70000000u) == 0)
@@ -54,7 +56,7 @@ extern "C" void fn_803400F8(char* self, int arg)
         virtual void Reset() = 0;
         virtual void SetMode(int) = 0;
     };
-    unsigned int state2[4];
+    unsigned int state2[2];
     unsigned int state[4];
     char* object;
     *(int*)(self + 4) = arg;
