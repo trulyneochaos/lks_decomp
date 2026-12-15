@@ -3289,57 +3289,79 @@ extern float kp_err_first_inpr;
 extern float kp_err_dist_max;
 int select_2obj_first(char *self)
 {
+    float best, nx, ny, len, r, vwx, vwy, vw2x, vw2y, rx, ry, d;
     char *a, *b, *end;
-    float best, bx, by, nx, ny, rx, ry, r, w1x, w1y, w2x, w2y, t1, t2, len, d, sx, sy;
-    char *best1 = 0, *best2 = 0;
+    char *p1 = 0, *p2 = 0;
 
     best = kp_err_first_inpr;
     a = self + 0xc4;
     end = self + 0xe8;
-    do {
+    for (; a < end; a += 0xc) {
         if (*(signed char *)(a + 8) != 0)
-            goto next;
-        b = a + 0xc;
-        do {
+            continue;
+        for (b = a + 0xc; b <= end; b += 0xc) {
             if (*(signed char *)(b + 8) != 0)
-                goto nextb;
+                continue;
             nx = *(float *)(b + 0) - *(float *)(a + 0);
             ny = *(float *)(b + 4) - *(float *)(a + 4);
-            len = (float)sqrt((double)(nx * nx + ny * ny));
+            len = sqrt(nx * nx + ny * ny);
+            vwx = *(float *)(self + 0xb0);
+            vwy = *(float *)(self + 0xb4);
+            vw2x = *(float *)(self + 0x510);
+            vw2y = *(float *)(self + 0x514);
             r = lbl_8055F7D4 / len;
             nx = nx * r;
             ny = ny * r;
-            w1x = *(float *)(self + 0xb0);
-            w1y = *(float *)(self + 0xb4);
-            d = 1.0f; /* placeholder */
-            (void)w1x; (void)w1y;
-        nextb:
-            b += 0xc;
-        } while (b <= end);
-    next:
-        a += 0xc;
-    } while (a < self + 0xe8);
-    (void)best; (void)best1; (void)best2; (void)rx; (void)ry; (void)t1; (void)t2; (void)sx; (void)sy; (void)bx; (void)by;
-    return 0;
+            vw2x = vw2x * r;
+            rx = vwx * nx + vwy * ny;
+            ry = vwy * nx - vwx * ny;
+            if (vw2x == vw2y)
+                continue;
+            if (vw2x == kp_err_dist_max)
+                continue;
+            d = *(float *)(self + 0x4b8) * rx + *(float *)(self + 0x4bc) * ry;
+            if (d < lbl_8055F7C0) {
+                d = -d;
+                if (d > best)
+                    continue;
+            } else {
+                if (d > best)
+                    continue;
+            }
+            best = d;
+            p1 = b;
+            p2 = a;
+        }
+    }
+    if (best == kp_err_first_inpr)
+        return 0;
+    *(float *)(self + 0xf4) = *(float *)(p1 + 0);
+    *(float *)(self + 0xf8) = *(float *)(p1 + 4);
+    *(float *)(self + 0xfc) = *(float *)(p1 + 8);
+    *(float *)(self + 0x100) = *(float *)(p2 + 0);
+    *(float *)(self + 0x104) = *(float *)(p2 + 4);
+    *(float *)(self + 0x108) = *(float *)(p2 + 8);
+    return 2;
 }
 
 int select_1obj_first(char *self)
 {
-    char *b, *end;
+    char *b;
     float f5, f3, f0, f1, k, f4, f2, dx, dy;
     f5 = *(float *)(self + 0xb0);
     f3 = *(float *)(self + 0xb4);
     f0 = *(float *)(self + 0x4b8);
     f1 = *(float *)(self + 0x4bc);
-    k = *(float *)(self + 0x4a0);
     f4 = f5 * f0;
     f2 = f3 * f0;
+    k = *(float *)(self + 0x4a0);
     f3 = f3 * f1;
     f1 = f5 * f1;
     dx = (f4 + f3) * k;
     dy = (f2 - f1) * k;
-    end = self + 0xf4;
-    for (b = self + 0xc4; b < end; b += 0xc) {
+    b = self + 0xc4;
+    if (b >= (char *)0 && 0) { }
+    for (b = self + 0xc4; b < (char *)0; b += 0xc) {
         float bx, by, x0, y0, x1, y1;
         if (b[8] != 0)
             continue;
@@ -3473,7 +3495,6 @@ void clamp_stick_circle(float *out, int x, int y, int deadzone, int max)
 }
 
 #pragma fp_contract reset
-#pragma fp_contract off
 extern float lbl_805574C0;
 extern float kp_err_dist_min;
 extern float kp_dist_vv1;
