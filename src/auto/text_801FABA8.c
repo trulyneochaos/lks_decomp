@@ -28,18 +28,36 @@ struct V801 {
     virtual void s24(); virtual void s25(int); virtual void s26(); virtual void s27(int);
 };
 extern "C" V801* fn_800B3E98(void*, int);
+static inline int getArg(int type, int val)
+{
+    if (type == 0) {
+        return val;
+    } else {
+        ErrorNames t = lbl_80473900;
+        char buf[0x40];
+        sprintf(buf, lbl_8049D6D8, t.name[type]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        return 0;
+    }
+}
 
 extern "C" int fn_801FABA8(int* p)
 {
     int a;
     V801* o;
     int b;
-    if (p[0] == 0) {
+    int k;
+    k = p[0];
+    if (k == 0) {
         a = p[1];
     } else {
         ErrorNames t = lbl_80473900;
         char buf[0x40];
-        sprintf(buf, lbl_8049D6D8, t.name[p[0]]);
+        sprintf(buf, lbl_8049D6D8, t.name[k]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -51,12 +69,13 @@ extern "C" int fn_801FABA8(int* p)
     if (o == 0) {
         OSReport(lbl_80473910 + 0x2b, a);
     } else {
-        if (p[2] == 0) {
+        k = p[2];
+        if (k == 0) {
             b = p[3];
         } else {
             ErrorNames t = lbl_80473900;
             char buf[0x40];
-            sprintf(buf, lbl_8049D6D8, t.name[p[2]]);
+            sprintf(buf, lbl_8049D6D8, t.name[k]);
             if (lbl_805575D8 != 0) {
                 lbl_805575D8(lbl_805575DC, buf);
             }
@@ -64,7 +83,7 @@ extern "C" int fn_801FABA8(int* p)
             OSReport(lbl_80555040);
             b = 0;
         }
-        o->s27(b);
+        o->s25(b);
     }
     return 1;
 }
