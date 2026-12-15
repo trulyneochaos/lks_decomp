@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    char *name[4];
+    void *name[4];
 } Tbl80205EA4;
 
 extern char lbl_8049717D[];
@@ -33,46 +33,48 @@ int fn_80205EA4(char *self)
     char msg2[0x40];
     void (*cb)(void *, const char *);
 
-    if (fn_80122A28(self, 3, 3) == 0) {
-        obj = fn_801135FC(self);
-        if (obj == 0)
-            return 0;
-        if (*(int *)self == 2) {
-            id = *(int *)(self + 4);
-        } else {
-            tbl = lbl_80473A48;
-            sprintf(msg1, lbl_8049D6D8, tbl.name[0], tbl.name[*(int *)self]);
-            cb = lbl_805575D8;
-            if (cb != 0)
-                cb(lbl_805575DC, msg1);
-            OSReport(lbl_8049D6C8, msg1);
-            OSReport(lbl_80555040);
-            id = 0;
-        }
-        entry = fn_8007A5D0(obj, id);
-        if (entry == 0)
-            return 0;
-        if (entry != 0)
-            p = *(int *)((char *)entry + 0xc);
-        else
-            p = 0;
-        fn_80318598(out, fn_8007E62C(obj), p);
-        if (out[0] == 0)
-            return 0;
-        if (*(int *)(self + 8) == 0) {
-            id = *(int *)(self + 0xc);
-        } else {
-            tbl = lbl_80473A48;
-            sprintf(msg2, lbl_8049D6D8, tbl.name[0], tbl.name[*(int *)(self + 8)]);
-            cb = lbl_805575D8;
-            if (cb != 0)
-                cb(lbl_805575DC, msg2);
-            OSReport(lbl_8049D6C8, msg2);
-            OSReport(lbl_80555040);
-            id = 0;
-        }
-        fn_8031841C(out, id);
-        return 1;
+    id = fn_80122A28(self, 3, 3);
+    if (id != 0) {
+        if (id != 0xc)
+            return 1;
+        return 0;
     }
-    return fn_80122A28(self, 3, 3) != 0xc;
+    obj = fn_801135FC(self);
+    if (obj == 0)
+        return 0;
+    if (*(int *)self == 2) {
+        id = *(int *)(self + 4);
+    } else {
+        tbl = lbl_80473A48;
+        sprintf(msg1, lbl_8049D6D8, tbl.name[0], tbl.name[*(int *)self]);
+        cb = lbl_805575D8;
+        if (cb != 0)
+            cb(lbl_805575DC, msg1);
+        OSReport(lbl_8049D6C8, msg1);
+        OSReport(lbl_80555040);
+        id = 0;
+    }
+    entry = fn_8007A5D0(obj, id);
+    if (entry == 0)
+        return 0;
+    if (entry == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+    p = entry != 0 ? *(int *)((char *)entry + 0xc) : 0;
+    fn_80318598(out, fn_8007E62C(obj), p);
+    if (out[0] == 0)
+        return 0;
+    if (*(int *)(self + 8) == 0) {
+        id = *(int *)(self + 0xc);
+    } else {
+        tbl = lbl_80473A48;
+        sprintf(msg2, lbl_8049D6D8, tbl.name[0], tbl.name[*(int *)(self + 8)]);
+        cb = lbl_805575D8;
+        if (cb != 0)
+            cb(lbl_805575DC, msg2);
+        OSReport(lbl_8049D6C8, msg2);
+        OSReport(lbl_80555040);
+        id = 0;
+    }
+    fn_8031841C(out, id);
+    return 1;
 }
