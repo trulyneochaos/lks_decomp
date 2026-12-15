@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct Blob3 { int a, b, c; } Blob3;
+
 extern void OSReport(char *fmt, ...);
 extern int fn_80108098(void *self, int id);
 extern void *fn_80108830(void *self);
