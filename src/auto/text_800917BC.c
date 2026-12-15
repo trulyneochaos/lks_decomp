@@ -52,9 +52,9 @@ typedef struct {
 } Obj5;
 
 typedef struct {
-    unsigned char f[0x40];
+    unsigned char f[0x38];
     unsigned char st[4];
-    unsigned char pad[0x54];
+    unsigned char pad[0x60];
     unsigned char mode;
 } U0;
 
