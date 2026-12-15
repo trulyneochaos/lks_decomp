@@ -17,10 +17,13 @@ static inline int getArgC(int *q, int ok)
 
     if (q[0] == ok)
         return q[1];
-    *(void **)&t = *(void **)lbl_804734A0;
-    *(void **)((char *)&t + 4) = *(void **)(lbl_804734A0 + 1);
-    *(void **)((char *)&t + 8) = *(void **)(lbl_804734A0 + 2);
-    *(void **)((char *)&t + 12) = *(void **)(lbl_804734A0 + 3);
+    {
+        void *p = (void *)lbl_804734A0;
+        *(void **)&t = *(void **)p;
+        *(void **)((char *)&t + 4) = *(void **)((char *)p + 4);
+        *(void **)((char *)&t + 8) = *(void **)((char *)p + 8);
+        *(void **)((char *)&t + 12) = *(void **)((char *)p + 12);
+    }
     sprintf(buf, lbl_8049D6D8, t[q[0]]);
     if (lbl_805575D8 != 0)
         ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf);
@@ -36,9 +39,9 @@ int fn_801E81DC(int *self)
     int s2;
     void *obj;
 
-    s0 = getArgB(self, 0);
-    s1 = getArgB(self + 2, 0);
-    s2 = getArgB(self + 4, 0);
+    s0 = getArgC(self, 0);
+    s1 = getArgC(self + 2, 0);
+    s2 = getArgC(self + 4, 0);
     obj = fn_800D725C(s0);
     if (obj != 0) {
         ((int *)obj)[13] = s1;
