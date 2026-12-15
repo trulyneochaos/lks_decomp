@@ -75,7 +75,7 @@ int fn_801ED258(int *self, int arg)
     }
 
     k = fn_80115464(obj);
-    id = fn_802D6E3C(fn_802D6990(), (unsigned char)result, k);
+    id = fn_802D6E3C(fn_802D6990(), (unsigned char)result, (unsigned char)k);
 
     flag = 0;
     if (self[4] == 3 && self[5] != 0)
