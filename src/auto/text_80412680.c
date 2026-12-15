@@ -2440,7 +2440,7 @@ int port_flow_control_user(unsigned char *entry);
 
 unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
-extern void L2CA_Register(int);
+extern int L2CA_Register(int, void *);
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
 extern void RFCOMM_ConnectCnf(void);
 extern void RFCOMM_ConfigInd(void);
@@ -2661,14 +2661,14 @@ void sdp_config_ind(unsigned int cid, unsigned char *p_buf)
     if (sdp_cb[0x4630] >= 4)
         ((void (*)(int, char *, int))LogMsg_1)(0xa0003, lbl_804CE324, cid);
 
-    p[1] |= 2;
-    if (p[1] & 2) {
-        p[0] = 3;
-        if ((p[1] & 1) != 0)
-            sdp_disc_connected(p);
-        else
-            btu_start_timer(p + 8, 5, 0x1e);
-    }
+    p[1] = p[1] | 2;
+    if ((p[1] & 2) == 0)
+        return;
+    p[0] = 3;
+    if (p[1] & 1)
+        sdp_disc_connected(p);
+    else
+        btu_start_timer(p + 8, 5, 0x1e);
 }
 
 extern char lbl_804CE398[];
