@@ -14,9 +14,10 @@ extern void fn_8029E638(char *);
 extern void fn_8027C6C0();
 extern void fn_8027CDA8();
 extern void fn_8029DAF0(char *, int, int, int);
-static void noop_lock(void *p)
+struct SoundThreadMutex { char pad[0x354]; };
+static struct SoundThreadMutex *getMutex(void)
 {
-    p = 0;
+    return (struct SoundThreadMutex *)((char *)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 int fn_8029DB98(char *self, int a, int b, int c, int d, int e, int f, int g)
 {
