@@ -43,7 +43,9 @@ extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b
     off = 0;
     found = 0;
     for (; i < 0x5f; i++, off += 4) {
-        p = i < 0x40 ? *(IVObj **)(*(char **)((char *)self + 0x76e4) + off) : 0;
+        p = 0;
+        if (i < 0x40)
+            p = *(IVObj **)(*(char **)((char *)self + 0x76e4) + off);
         if (p == 0)
             continue;
         if (fn_802312B4((char *)p + 0x360) != 0)
