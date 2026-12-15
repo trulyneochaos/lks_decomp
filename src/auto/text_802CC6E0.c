@@ -22,6 +22,18 @@ typedef struct {
     unsigned int count;
 } AllocPool;
 
+static signed int fn_802CC724_span(AllocPool *p, int addr) {
+    return p->count - ((unsigned int)(addr - 1 - p->base) / (unsigned int)p->stride + 1) + 1;
+}
+
+static inline void fn_802CC724_mark(AllocPool *p, unsigned int i, int n) {
+    int j;
+    for (j = 0; j < n; j++) {
+        p->flags[i + j] |= 1;
+        if (j) p->flags[i + j] |= 2;
+    }
+}
+
 static inline int fn_802CC724_raw(AllocPool *p, int addr) {
     unsigned int idx, i;
     int j;
