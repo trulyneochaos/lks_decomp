@@ -36,13 +36,7 @@ extern char lbl_80489DFF[];
     ((((unsigned int)(p)) & 0xF8000000u) == 0x90000000u) || ((((unsigned int)(p)) & 0xFF000000u) == 0xC0000000u) || \
     ((((unsigned int)(p)) & 0xFF800000u) == 0xC1000000u) || ((((unsigned int)(p)) & 0xF8000000u) == 0xD0000000u) || \
     ((((unsigned int)(p)) & 0xFFFFC000u) == 0xE0000000u))
-#define ISVALID3B(p) (((((unsigned int)(p)) & 0xFF000000u) == 0xC0000000u) ? 1 : \
-    (((((unsigned int)(p)) & 0xFF800000u) == 0xC1000000u) ? 1 : \
-    (((((unsigned int)(p)) & 0xF8000000u) == 0xD0000000u) ? 1 : \
-    (((((unsigned int)(p)) & 0xFFFFC000u) == 0xE0000000u) ? 1 : \
-    ((((unsigned int)(p)) & 0xFF000000u) == 0x80000000u) ? 1 : \
-    ((((unsigned int)(p)) & 0xFF800000u) == 0x81000000u) ? 1 : \
-    ((((unsigned int)(p)) & 0xF8000000u) == 0x90000000u) ? 1 : 0)))))
+
 
 // --- auto/text_803015A0.c
 #pragma push
