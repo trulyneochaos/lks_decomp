@@ -1,6 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma optimize_for_size on
 
 typedef struct {
     char pad[0x5f8];
@@ -57,5 +56,5 @@ void fn_80265244(Obj80265244 *self, float a, float b, float c)
             return;
         }
     }
-    fn_80085084(v, lbl_805576B0 * (lo * (lbl_8055CB18 - self->f6c0 / *(float *)((char *)self + 0x6bc)) + t));
+    fn_80085084(v, lbl_805576B0 * (lo * (lbl_8055CB18 - *(float *)((char *)self + 0x6c0) / *(float *)((char *)self + 0x6bc)) + t));
 }
