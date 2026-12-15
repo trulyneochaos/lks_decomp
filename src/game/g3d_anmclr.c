@@ -212,7 +212,6 @@ extern int __fpclassifyf(float);
 #define IsValidPtr IsValidPtr2
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma pop
 
 // --- auto/text_802FB5C4.c
 #pragma push
