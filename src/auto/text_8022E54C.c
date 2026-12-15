@@ -38,9 +38,8 @@ int fn_8022E54C(unsigned char *self)
     obj = fn_8005DFDC(lbl_80476839);
     fn_800728C0(self + 0x7c);
     vp = *(void ***)(obj + 0x20);
-    vp2 = (void **)vp[4];
     t = fn_800728E4(self + 0x7c,
-                    ((void *(*)(void *, int, int))vp2[0])(obj, 0x38, 0),
+                    ((void *(*)(void *, int, int))vp[4])(obj, 0x38, 0),
                     0x38, 2);
     if (t == 0) {
         OSReport(lbl_80476839 + 0xa, 0x3e, lbl_80476839 + 0x4a, lbl_804A76B8, 0x38);
