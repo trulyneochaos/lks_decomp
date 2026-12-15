@@ -23,7 +23,6 @@ int fn_801EBDC8(int *p, int a)
     int r;
     unsigned char v;
     int tmp;
-    int a2;
     NameTbl names;
     char out[0x50];
     char *entry;
@@ -38,9 +37,7 @@ int fn_801EBDC8(int *p, int a)
     } else {
         names = *(NameTbl *)lbl_80473548;
         sprintf(out, lbl_8049D6D8, names.n[p[0]], names.n[0]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, out);
-        }
+        if (lbl_805575D8 != 0) lbl_805575D8(lbl_805575DC, out);
         OSReport(lbl_8049D6C8, out);
         OSReport(lbl_80555040);
         r = 0;
@@ -66,5 +63,4 @@ int fn_801EBDC8(int *p, int a)
         return 1;
     }
     return 0;
-
 }
