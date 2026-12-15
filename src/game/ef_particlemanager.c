@@ -172,6 +172,10 @@ static void fn_8036B9EC(char *self)
 #pragma push
 void fn_803770D0(void) {}
 
+extern void PSMTXMultVec(const void *mtx, const float *src, float *dst);
+extern float PSVECMag(const float *v);
+extern char lbl_804F0B38[];
+
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     int t;
