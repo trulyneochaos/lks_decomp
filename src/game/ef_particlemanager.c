@@ -53,35 +53,36 @@ extern char lbl_80491764[];
 static inline int fn_80373B98_check(void *p, int line)
 {
     unsigned int a = (unsigned int)p;
-    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1;
+    int r4 = 1;
+    int r5 = 1;
+    int r6 = 1;
+    int r7 = 1;
+    int r8 = 1;
+    int r9 = 1;
     int t;
 
-    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
-        return 1;
-    if ((a & 0xF8000000) != 0x90000000)
-        goto chk3;
-    r9 = 0;
-    if (r9 != 0)
-        return 1;
-chk3:
-    if ((a & 0xFF000000) == 0x40000000)
+    if ((a & 0xFF000000) == 0x80000000)
         goto ok;
-    r8 = 0;
+    if ((a & 0xFF800000) == 0x81000000)
+        goto ok;
+    if ((a & 0xF8000000) != 0x90000000)
+        r9 = 0;
+    if (r9 != 0)
+        goto ok;
+    if ((a & 0xFF000000) != 0x40000000)
+        r8 = 0;
     if (r8 != 0)
         goto ok;
-    if ((a & 0xFF800000) == 0x3F000000)
-        goto ok;
-    r7 = 0;
+    if ((a & 0xFF800000) != 0x3F000000)
+        r7 = 0;
     if (r7 != 0)
         goto ok;
-    if ((a & 0xF8000000) == 0x30000000)
-        goto ok;
-    r6 = 0;
+    if ((a & 0xF8000000) != 0x30000000)
+        r6 = 0;
     if (r6 != 0)
         goto ok;
-    if ((a & 0xFFFFC000) == 0x20000000)
-        goto ok;
-    r5 = 0;
+    if ((a & 0xFFFFC000) != 0x20000000)
+        r5 = 0;
     if (r5 != 0)
         goto ok;
     r4 = 0;
@@ -97,14 +98,14 @@ extern char lbl_804B0D44[];
 extern char lbl_804B0D20[];
 extern char lbl_804B0DF4[];
 extern char lbl_804B0DB8[];
-int fn_803739C8(char *self, unsigned int *p)
+int fn_803739C8(char *self, unsigned int p)
 {
     char *node;
 
     if (fn_803739C8_check((unsigned int)p) != 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x39, lbl_80491764 + 0x17, p);
     }
-    node = *(char **)((char *)p + 0xc8);
+    node = *(char **)(p + 0xc8);
     if (*(int *)(node + 0x10) == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
     }
@@ -114,9 +115,9 @@ int fn_803739C8(char *self, unsigned int *p)
     if (*(unsigned short *)(self + 0x40) < *(unsigned short *)(self + 0x50)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B0DF4, 0x86, lbl_804B0DB8);
     }
-    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x38, p);
-    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x44, p);
-    *(int *)((char *)p + 0xc) = 3;
+    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x38, (void *)p);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x44, (void *)p);
+    *(int *)(p + 0xc) = 3;
     return 1;
 }
 
