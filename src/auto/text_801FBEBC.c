@@ -61,13 +61,10 @@ int fn_801FBEBC(Node *node, int *arg)
     if (node->kind == 0) {
         id = *(int *)((char *)node + 4);
     } else {
-        {
-            char **base = (char **)&lbl_80473A48;
-            names[0] = base[0];
-            names[1] = base[1];
-            names[2] = base[2];
-            names[3] = base[3];
-        }
+        names[0] = lbl_80473A48.p[0];
+        names[1] = lbl_80473A48.p[1];
+        names[2] = lbl_80473A48.p[2];
+        names[3] = lbl_80473A48.p[3];
         sprintf(buf, lbl_8049D6D8, names[node->kind]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
