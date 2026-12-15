@@ -20,11 +20,12 @@ extern void fn_80239AB8(void *ctx, u32 id, const int *flags, int a, const char *
 extern int sprintf(char *, const char *, ...);
 
 typedef struct { int v[2]; } Pair;
+typedef struct { int v[8]; } Blk8;
 
 void fn_8015B7DC(char *self)
 {
-    char buf[256];
     int flags[32];
+    char buf[256];
     char *ctx;
     char *q;
     u32 i;
@@ -34,6 +35,9 @@ void fn_8015B7DC(char *self)
     fn_800809D8(lbl_804D9398, 7, 0);
     sprintf(buf, lbl_80555B68);
     q = lbl_80557828;
+    for (i = 0; i < 0x20; i++) {
+        flags[i] = ((int *)lbl_80467E58)[i];
+    }
     n = *(u32 *)(q + 0x6f4c);
     for (i = 0; i < n; i++) {
         flags[i] = 0;
