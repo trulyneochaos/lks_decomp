@@ -3,7 +3,7 @@
 
 typedef struct {
     char pad0[0xc];
-    float m0[12];
+    float m0[12]; /* 0xc */
     float m1[12];
     float m2[12];
     float v[12];
