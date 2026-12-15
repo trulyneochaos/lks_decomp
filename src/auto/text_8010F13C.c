@@ -23,6 +23,7 @@ typedef struct Node {
     struct Node *pad4;
     unsigned int pad4b;
     unsigned int field38;
+    int pad8;
     int pad6;
     int state;
     int pad7;
