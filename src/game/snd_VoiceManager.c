@@ -25,6 +25,12 @@
 typedef struct AutoInterruptLock {
     volatile int mIntrStatus;
 } AutoInterruptLock;
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+static inline AutoInterruptLock *AutoInterruptLock_ctor(AutoInterruptLock *l) {
+    l->mIntrStatus = OSDisableInterrupts();
+    return l;
+}
 extern char lbl_804AAADC[];
 extern char lbl_804AAAB8[];
 extern char lbl_804AAA7C[];
@@ -53,117 +59,240 @@ extern int fn_802995B4(void *, int, int, int, int, int);
 extern void *fn_8027CF48(void);
 extern void fn_8029A584(char *);
 extern void fn_8027D070(void *, void *);
-void fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
+extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+void fn_8029BC3C(void *self, char *nodes, int count)
 {
-    void *node;
-    void *n;
-    void *it;
-    char *p;
-    char *cit;
-    int count;
-    int irq;
-    void *list;
-    int state;
+    char *cell;
+    char *istack;
+    void *itp;
+    unsigned int num;
+    unsigned int i;
 
-    irq = OSDisableInterrupts();
-    if (*(int *)((char *)self + 0x10) == 0) {
-        if (*(int *)((char *)self + 0x4) != 0)
-            goto second;
-        if (*(int *)((char *)self + 0x8) == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AAADC, 0x1f1, lbl_804AAAB8);
-        n = *(void **)((char *)self + 0x8);
-        if (n == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
-        node = (char *)n - 0x114;
-        if (node == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, lbl_804AAA88);
-        if (*(int *)((char *)node + 0xa4) > prio) {
-            state = 0;
-            goto restore;
-        }
-        count = *(int *)((char *)node + 0x8c) * *(int *)((char *)node + 0x90);
-        fn_80299C8C(node);
-        fn_80299908(node);
-        if (*(int *)((char *)node + 0x94) != 0) {
-            ((void (*)(void *, int, int))(*(void **)((char *)node + 0x94)))(node, 2, *(int *)((char *)node + 0x98));
-        }
-        if (count != 0) {
-            state = count;
-            goto restore;
-        }
-        goto second;
-    }
-second:
-    if (*(int *)((char *)self + 0x10) == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAADC, 0x1f1, lbl_804AAAB8);
-    n = *(void **)((char *)self + 0x14);
-    if (n == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
-    node = (char *)n - 0x114;
-    if (node == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, lbl_804AAA88);
-    if (fn_802995B4(node, a, b, prio, d, e) == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x80, lbl_804813B0 + 0x59);
-        state = 0;
-        goto restore;
-    }
-    *(int *)((char *)node + 0xa4) = prio & 0xff;
-    it = self;
-    irq = OSDisableInterrupts();
-    if (node == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
-    Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((char *)self + 0x10, &it);
-    list = (char *)self + 0x8;
-    do {
-        n = *(void **)((char *)list + 0x4);
-        if (n == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
-        p = (char *)n - 0x114;
-        if (p == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, lbl_804AAA88);
-        if (*(int *)(p + 0xa4) <= *(int *)((char *)node + 0xa4))
-            break;
-        list = (char *)list + 4;
-    } while (list != *(void **)((char *)self + 0x8));
-    if (node == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
-    it = n;
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((char *)self + 0x4, &it, (char *)node + 0x114);
-    OSRestoreInterrupts(irq);
-    if (node == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA4C, 0x228, lbl_804AAA28);
-    if (node == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
-    p = (char *)node + 0x114;
-    if (p == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA1C, 0x21e, lbl_804AA9F8);
-    if (p == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB3C, 0x148, lbl_804AAB18);
-    cit = *(char **)p;
-    while (cit != (char *)node + 0x8) {
-        if (p == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
-        if (*(int *)(cit - 0x70) > 1) {
-            if (p == 0)
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
-            if (*(int *)(cit - 0x70) != 0xff) {
-                if (p == 0)
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
-                fn_8029A584(cit - 0x114);
-            }
-        }
-        cit = *(char **)cit;
-    }
-    *(void **)((char *)p - 0x10c) = (char *)node + 0x8;
-    *(void **)((char *)p - 0x108) = (char *)node + 0x8;
-    *(void **)((char *)p - 0x110) = (char *)node + 0x4;
-    fn_8027CF48();
-    fn_8027D070(node, 0);
-    return;
-
-restore:
-    OSRestoreInterrupts(irq);
-    if (state == 0)
+    if (*(unsigned char *)self != 0)
         return;
-    return;
+    cell = nodes;
+    num = (unsigned int)(0xE6C34B49u / (unsigned int)count);
+    i = 0U;
+    if (num != 0) {
+        istack = (char *)self + 0x14;
+        do {
+            if (cell == 0)
+                goto skip;
+            fn_80298B90(cell);
+skip:
+            if (istack == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
+            itp = istack;
+            Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((char *)self + 0x10, &itp, cell + 0x114);
+            cell += 0x11c;
+            i++;
+        } while (i < num);
+    }
+    if (nodes + count < cell)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x40, lbl_804813B0 + 0x15);
+    *(char *)self = 1;
 }
+
+void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
+{
+  void *node;
+  void *victim;
+  char *new_var3;
+  void *n;
+  char *p;
+  int count;
+  void *list;
+  char *new_var2;
+  char *freeList;
+  void *new_var;
+  AutoInterruptLock outer;
+  void *it;
+  AutoInterruptLock nested;
+  new_var3 = (char *) self;
+  outer.mIntrStatus = OSDisableInterrupts();
+  if (((volatile int *) self)[4] == 0)
+  {
+    count = 0;
+    if (((int *) self)[4] != 0)
+    {
+      goto check;
+    }
+    if ((*((int *) (((char *) self) + 0x4))) == 0)
+    {
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAADC, 0x1f1, lbl_804AAAB8);
+    }
+    n = *((void **) (((char *) self) + 0x8));
+    if (n == 0)
+    {
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+    }
+    victim = ((char *) n) - 0x114;
+    if (victim == 0)
+    {
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, (0, lbl_804AAA88));
+    }
+    if ((*((int *) (((char *) victim) + 0xa4))) > prio)
+    {
+      count = 0;
+      goto check;
+    }
+    count = (*((int *) (((char *) victim) + 0x8c))) * (*((int *) (((char *) victim) + 0x90)));
+    fn_80299C8C(victim);
+    fn_80299908(victim);
+    if ((*((int *) (((char *) victim) + 0x94))) != 0)
+    {
+      ((void (*)(void *, int, int)) (*((void **) (((char *) victim) + 0x94))))(victim, 2, *((int *) (((char *) victim) + 0x98)));
+    }
+    check:
+    if (count == 0)
+    {
+      OSRestoreInterrupts(outer.mIntrStatus);
+      return 0;
+    }
+
+    if (((!self) && (!self)) && (!self))
+    {
+    }
+  }
+  if (((volatile int *) self)[4] == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAADC, 0x1f1, lbl_804AAAB8);
+  }
+  n = *((void **) (((char *) self) + (0x14 & 0xFFFFFFFFu)));
+  if (n == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+  }
+  node = ((char *) n) - 0x114;
+  if (node == 0)
+  {
+    new_var2 = lbl_804AAA88;
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, new_var2);
+  }
+  if (fn_802995B4(node, a, b, prio, d, e) == 0)
+  {
+    fn_8045BED0(lbl_804813B0, 0x80, lbl_804813B0 + 0x59);
+    OSRestoreInterrupts(outer.mIntrStatus);
+    return 0;
+  }
+  new_var = node;
+  *((int *) (((char *) new_var) + 0xa4)) = prio & 0xff;
+  nested.mIntrStatus = OSDisableInterrupts();
+  if (new_var == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
+  }
+  freeList = ((char *) self) + 0x10;
+  Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(freeList, ((char *) new_var) + 0x114);
+  ;
+  while ((((char *) self) + 0x8) != (*((void **) (new_var3 + 0x8))))
+  {
+    n = *((void **) (((char *) list) + 0x4));
+    if (n == 0)
+    {
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+    }
+    p = ((char *) n) - 0x114;
+    if (p == 0)
+    {
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, lbl_804AAA88);
+    }
+    if ((*((int *) (p + 0xa4))) <= (*((int *) (((char *) node) + 0xa4))))
+    {
+      break;
+    }
+    list = *((void **) (((char *) list) + 4));
+  }
+
+  if (node == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
+  }
+  it = list;
+  Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(((char *) self) + 0x4, &it, ((char *) node) + 0x114);
+  OSRestoreInterrupts(nested.mIntrStatus);
+  if (new_var == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA4C, 0x228, lbl_804AAA28);
+  }
+  if (node == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
+  }
+  p = ((char *) node) + 0x114;
+  if (p == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA1C, 0x21e, lbl_804AA9F8);
+  }
+  if (p == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB3C, 0x148, lbl_804AAB18);
+  }
+  p = p;
+  while (p != (((char *) self) + 8))
+  {
+    if (p == 0)
+    {
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+    }
+    if ((*((int *) (p - 0x70))) <= 1)
+    {
+      break;
+    }
+    {
+      if (p == 0)
+      {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+      }
+      if ((*((int *) (p - 0x70))) != 0xff)
+      {
+        if (p == 0)
+        {
+          Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
+        }
+        fn_8029A584(p - 0x114);
+      }
+    }
+    p = *((char **) p);
+  }
+
+  fn_8027D070(fn_8027CF48(), node);
+  OSRestoreInterrupts(outer.mIntrStatus);
+  return node;
+}
+
+#pragma push
+#pragma optimize_for_size off
+#pragma use_lmw_stmw off
+extern void fn_8027D0E8(int *, int *);
+#pragma push
+#pragma optimize_for_size off
+#pragma use_lmw_stmw off
+void fn_8029C334(int *self, int *node)
+{
+    AutoInterruptLock outer;
+    AutoInterruptLock inner;
+    int *n;
+    int *link;
+
+    if (node == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x94, lbl_804813B0 + 0x74);
+    n = node;
+    outer.mIntrStatus = OSDisableInterrupts();
+    fn_8027D0E8(fn_8027CF48(), n);
+    inner.mIntrStatus = OSDisableInterrupts();
+    if (n == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
+    link = (int *)((char *)n + 0x114);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self + 1, link);
+    if (n == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(self + 4, (void **)(self + 5), link);
+    OSRestoreInterrupts(inner.mIntrStatus);
+    OSRestoreInterrupts(outer.mIntrStatus);
+}
+#pragma pop
