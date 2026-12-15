@@ -27,10 +27,9 @@ extern void fn_80165BF0(Vec3 *, void *, char *);
 extern int fn_80191284(void *);
 extern void fn_802125AC(void *, Vec3 *);
 extern void fn_800611C0(void);
-extern void fn_8006333C(int);
-
-#pragma use_lmw_stmw on
-void fn_801A5884(char *self)
+#pragma cplusplus on
+extern void fn_8006333C(void *, int);
+extern "C" void fn_801A5884(char *self)
 {
     char buf[0x40];
     Vec3 out;
@@ -63,7 +62,8 @@ void fn_801A5884(char *self)
             dst = out;
             fn_802125AC(scene, &dst);
             fn_800611C0();
-            fn_8006333C(1);
+            fn_8006333C(scene, 1);
         }
     }
 }
+#pragma cplusplus reset
