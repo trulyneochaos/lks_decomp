@@ -4108,6 +4108,7 @@ void fn_80434398(void)
 }
 
 extern unsigned char lbl_804959E0[];
+typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot;
 void HBMSEQSetVolume(char *obj, int vol);
 void fn_8043457C(float arg0)
 {
