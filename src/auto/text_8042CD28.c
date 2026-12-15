@@ -3528,8 +3528,6 @@ typedef struct _THPFileInfo {
 } THPFileInfo;
 
 extern THPFileInfo* __THPInfo;
-extern char __THPInfo_80558464[];
-#define __THPInfo_80558464 (*(THPFileInfo**)__THPInfo_80558464)
 extern u32 __THPOldGQR5;
 extern u32 __THPOldGQR6;
 #define GQR5 917
