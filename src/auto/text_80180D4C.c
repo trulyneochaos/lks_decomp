@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern int CXGetUncompressedSize(int);
 extern int CXSecureUncompressLZ(int, int, void *);
-extern void OSReport();
+extern void OSReport(const char *, ...);
 extern char *strcpy(char *, const char *);
 extern char *strrchr(const char *, int);
 extern char *strcat(char *, const char *);
