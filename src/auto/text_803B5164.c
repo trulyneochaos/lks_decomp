@@ -1591,6 +1591,19 @@ extern unsigned int __AID_Active;
 extern unsigned int __CallbackStack;
 void OSSetCurrentContext(void*);
 void __AICallbackStackSwitch();
+extern const char *__AIVersion;
+extern unsigned int bound_32KHz;
+extern unsigned int bound_48KHz;
+extern unsigned int min_wait;
+extern unsigned int max_wait;
+extern unsigned int buffer;
+extern unsigned int lbl_80558064;
+extern unsigned int lbl_8055805C;
+extern unsigned int lbl_80558054;
+extern unsigned int lbl_8055804C;
+extern unsigned int lbl_80558044;
+extern unsigned long __AI_init_flag;
+extern void __AI_SRC_INIT(void);
 unsigned int AIRegisterDMACallback(unsigned int value)
 {
     unsigned int old = __AID_Callback;
@@ -1855,6 +1868,32 @@ void AXSetVoicePriority(int* p, int idx)
     }
     p[3] = idx;
     OSRestoreInterrupts(enabled);
+}
+
+void __AXAuxInit(void)
+{
+    int i;
+    unsigned int *a = (unsigned int *)__AXBufferAuxA;
+    unsigned int *b = (unsigned int *)((char *)__AXBufferAuxA + 0x1200);
+    unsigned int *c = (unsigned int *)((char *)__AXBufferAuxA + 0x2400);
+
+    __AXCallbackAuxA = 0;
+    __AXCallbackAuxB = 0;
+    __AXCallbackAuxC = 0;
+    __AXContextAuxA = 0;
+    __AXContextAuxB = 0;
+    __AXContextAuxC = 0;
+    __AXAuxDspWritePosition = 0;
+    __AXAuxDspReadPosition = 1;
+    __AXAuxCpuReadWritePosition = 2;
+    for (i = 0; i < 0x120; i++) {
+        a[i] = 0;
+        b[i] = 0;
+        c[i] = 0;
+    }
+    memset(&__clearAuxA, 0, 3);
+    memset(&__clearAuxB, 0, 3);
+    memset(&__clearAuxC, 0, 3);
 }
 
 void fn_803B5E84(void) {
