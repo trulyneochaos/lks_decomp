@@ -18,6 +18,16 @@ extern void fn_800E7670(void *);
 extern void fn_800E8FB0(void *, void *, float);
 extern int fn_800E7780(void *);
 extern void OSReport(const char *fmt, ...);
+typedef struct { int a; float b; int c; } Pos;
+static Pos makePos(char *s)
+{
+    Pos p;
+
+    p.a = (int)s;
+    p.b = ((float *)&s)[1];
+    p.c = ((int *)&s)[2];
+    return p;
+}
 int fn_801CF8C8(char *self, int mode)
 {
     char buf[0x40];
