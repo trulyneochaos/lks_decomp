@@ -24,7 +24,7 @@ static inline float i32_to_float(int v, const double *base)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v ^ 0x80000000;
-    return (float)(c.d - *base);
+    return (float)c.d - *base;
 }
 
 extern int fn_802ED91C(char *);
