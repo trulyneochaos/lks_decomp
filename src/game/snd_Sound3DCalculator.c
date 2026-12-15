@@ -83,6 +83,22 @@ extern double lbl_8055D060;
 
 typedef struct {
     float x, y, z;
+    float pad;
+} VEC4x;
+
+static inline void PS_SUB_VEC4(VEC4x *dst, const VEC4x *a, const VEC4x *b)
+{
+    dst->x = a->x - b->x;
+    dst->y = a->y - b->y;
+}
+
+static inline void PS_SUB_VEC4_Z(VEC4x *dst, const VEC4x *a)
+{
+    dst->z = a->z;
+}
+
+typedef struct {
+    float x, y, z;
 } VEC3x;
 
 static inline void VEC3Sub(VEC3x *dst, const VEC3x *a, const VEC3x *b)
@@ -197,9 +213,7 @@ void fn_802882F0(Obj *self, Obj *a, Obj *p3, int p4, float *out)
         *out = lbl_8055D04C;
         return;
     }
-    v.x = p3->x - a->x;
-    v.y = p3->y - a->y;
-    v.z = p3->z - a->z;
+    PSVECSubtract(p3, a, &v);
     mag = PSVECMag(&v);
     if (mag > lbl_8055D050) {
         float t = lbl_8055D04C / mag;
