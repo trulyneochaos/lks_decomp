@@ -11,7 +11,7 @@ extern void __ct__9CPackInfoFv(void *);
 extern void __dt__9CPackInfoFv(void *, int);
 extern int SetPackFile__9CPackInfoFPc(void *, char *, int);
 extern void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(void *, void *);
-extern void __ct__Q29CPackInfo16PackHeaderAccessFv(void *, ...);
+extern void __ct__Q29CPackInfo16PackHeaderAccessFv(void *, void *);
 extern void __dt__Q29CPackInfo16PackHeaderAccessFv(void *, int);
 extern char *GetFileName__Q29CPackInfo16PackHeaderAccessFv(void *);
 extern int GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(void *);
