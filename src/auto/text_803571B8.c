@@ -1,7 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct Vec3 { float x, y, z; } Vec3;
-typedef float v2sf __attribute__((mode(V2SF)));
 
 #pragma push
 #pragma paired on
