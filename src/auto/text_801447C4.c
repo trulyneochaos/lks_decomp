@@ -69,12 +69,4 @@ void fn_801447C4(char *self, void *arg) {
     case 0xe2: fn_801475A0(self); break;
     }
 }
-typedef struct {
-    char pad[4];
-    int unk_4;
-} Arg801447C4;
 
-typedef struct {
-    char pad[4];
-    int *unk_4;
-} Obj801447C4;
