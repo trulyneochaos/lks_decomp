@@ -29,11 +29,11 @@ int fn_801EE988(char *self)
 
     base = self;
 
-    if (*(int *)(self + 0) == 0) {
-        obj = *(char **)(self + 4);
+    if (*(int *)(base + 0) == 0) {
+        obj = *(char **)(base + 4);
     } else {
         t = lbl_80473548;
-        sprintf(out, lbl_8049D6D8, t.n[*(int *)(self + 0)]);
+        sprintf(out, lbl_8049D6D8, t.n[*(int *)(base + 0)]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out);
         }
