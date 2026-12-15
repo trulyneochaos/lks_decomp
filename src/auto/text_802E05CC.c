@@ -18,11 +18,9 @@ extern char *fn_800608D4(char *, int);
 
 static inline int getArgP(int *p, int ok)
 {
-	int type = p[0];
-	if (type == *p + 0) {
-	}
+	int type = p[1];
 	if (type == ok) {
-		return p[1];
+		return p[0];
 	} else {
 		NameTbl t = lbl_80486740;
 		char buf[0x40];
