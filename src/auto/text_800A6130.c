@@ -5,8 +5,8 @@ typedef struct {
     char pad0[0x34];
     int unk34;
     void *unk38;
-    int unk3c;
-    int unk40;
+    struct Entry *unk3c;
+    struct Entry *unk40;
     int unk44;
 } Entry;
 
