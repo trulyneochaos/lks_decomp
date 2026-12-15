@@ -13,6 +13,7 @@ typedef struct QuestMgr {
     char pad[0x20];
     QuestEntry *entries;
     int unk28;
+    char quests[0x12c][0x18];
 } QuestMgr;
 
 extern char lbl_80477B08[];
