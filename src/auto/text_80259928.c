@@ -15,6 +15,17 @@ static inline float u16_to_float(unsigned int v, const double *base)
     return (float)(c.d - *base);
 }
 
+static inline float int_to_float(int v, const double *base)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = (unsigned int)v;
+    return (float)(c.d - *base);
+}
+
 extern float lbl_8055CB10;
 extern float lbl_8055CB14;
 extern float lbl_8055CB7C;
@@ -50,8 +61,8 @@ void fn_80259928(char *self)
     *(float *)(self + 0x3cc) = *(float *)(self + 0x63c);
     *(float *)(self + 0x3d0) = *(float *)(self + 0x640);
 
-    k = *(float *)(self + 0x6ac) * (*(float *)(self + 0x2ac) * (float)flag);
-    if (k <= lbl_8055CB7C) {
+    k = *(float *)(self + 0x6ac) * (*(float *)(self + 0x2ac) * (float)(unsigned int)__cntlzw(flag));
+    if (k >= lbl_8055CB7C) {
         *(unsigned char *)(self + 0x3c4) = 1;
         *(float *)(self + 0x4c4) = fn_800ECE24((Vec3 *)(self + 0x4b4), (Vec3 *)(self + 0x638), 0.0f, 1.0f);
     }
