@@ -2847,7 +2847,6 @@ int btsnd_hcic_auth_request(unsigned short a);
 #pragma optimize_for_size on
 int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b);
 
-int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c);
 
 #pragma optimize_for_size on
 unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr);
