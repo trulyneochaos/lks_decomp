@@ -61,4 +61,3 @@ void fn_80107CF4(char *self, void *vec)
         e += 0x148;
     }
 }
-typedef struct Blob3 { int a, b, c; } Blob3;
