@@ -7,8 +7,8 @@
 
 extern unsigned char lbl_804E17C0[];
 extern unsigned char lbl_80557C30;
-extern char lbl_805550C8[];
-extern char lbl_80556C30[];
+extern char lbl_805550C8;
+extern char lbl_80556C30;
 extern char lbl_804983C2[];
 extern char lbl_804983A8[];
 extern void fn_803390D4(int *, int, int);
