@@ -38,6 +38,67 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
     }
 }
 
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
+extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
+extern int fn_80277DAC(char *self);
+extern char fn_80275274[];
+extern void fn_802747F4(void *self, int deleting);
+extern void fn_80276EE8(void *self, int v);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+extern void *AXAcquireVoice(unsigned int prio, void *callback, void *userContext);
+typedef unsigned short u16;
+void *fn_802781B4(char *self, unsigned int prio, void *userContext, void *callback)
+{
+    int outer;
+    int inner;
+    void *node;
+    int r;
+
+    outer = OSDisableInterrupts();
+    node = (void *)fn_80277DAC(self);
+    r = (int)node;
+    if (node == 0) {
+        OSRestoreInterrupts(outer);
+        return 0;
+    }
+    node = AXAcquireVoice(prio, fn_80275274, userContext);
+    if (node == 0) {
+        if (r == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0x9a, lbl_80479C00 + 0x81);
+        }
+        fn_802747F4((void *)r, -1);
+        inner = OSDisableInterrupts();
+        if (*(unsigned char *)((char *)r + 0x1d) != 0) {
+            if (r == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self + 0x18, (char *)r + 0x40);
+        } else {
+            if (r == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self, (char *)r + 0x40);
+        }
+        if (r == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+        }
+        {
+            char *link = self + 0x10;
+            Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(self + 0xc, &link, (char *)r + 0x40);
+        }
+        OSRestoreInterrupts(inner);
+        OSRestoreInterrupts(outer);
+        return 0;
+    }
+    fn_80276EE8(node, (int)self);
+    *(char **)((char *)node + 0x38) = (char *)userContext;
+    *(void **)((char *)node + 0x3c) = callback;
+    OSRestoreInterrupts(outer);
+    return node;
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
@@ -85,7 +146,20 @@ void fn_802784D4(char *self, char *node)
 
 // --- auto/text_802781B4.c
 #pragma push
-
+#pragma use_lmw_stmw on
+typedef struct Node {
+    char pad_0[0x1d];
+    unsigned char flag;
+} Node;
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+extern void Warning__Q24nw4r2dbFPCciPCce(char *, int, char *);
+extern char lbl_80479C00[];
+extern char fn_80275274[];
+extern int fn_80277DAC(char *self);
+extern void fn_802747F4(void *self, int deleting);
+extern void fn_80276EE8(void *self, int v);
+extern void *AXAcquireVoice(unsigned int prio, void *callback, void *userContext);
 #pragma pop
 
 // --- auto/text_80278358.c
