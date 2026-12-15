@@ -54,7 +54,7 @@ typedef struct { float angle, value; } TrigEntry;
 extern TrigEntry lbl_804D3520[];
 extern float lbl_80495E40[];
 extern float lbl_80495E44[];
-typedef struct { float *base; } ColorWheel;
+typedef struct { float x, y, theta, z; } ColorWheelHdr;
 typedef struct { float key, scale; } ColorWheelEntry;
 extern ColorWheelEntry lbl_804D4530[];
 
@@ -266,3 +266,83 @@ void fn_8044B364(void *self, unsigned int value);
 
 unsigned int fn_8044B36C(const void *self);
 
+float fn_80447FA8(float x, float y)
+{
+    float f0;
+    float f3;
+    float f4;
+    int r0;
+
+    f0 = lbl_80495E40[1];
+    if (f0 == y && f0 == x) {
+        x = f0;
+        goto out;
+    }
+
+    f4 = lbl_80495E40[1];
+    if (y > f4) {
+        if (x > f4) {
+            if (y > x) {
+                f3 = y;
+                r0 = 0;
+            } else {
+                f3 = x;
+                f4 = lbl_80495E40[3];
+                x = y;
+                r0 = 1;
+            }
+        } else {
+            x = -x;
+            if (y > x) {
+                f3 = y;
+                r0 = 1;
+            } else {
+                f3 = x;
+                f4 = lbl_80495E40[5];
+                x = y;
+                r0 = 0;
+            }
+        }
+    } else {
+        if (x > f4) {
+            f0 = -y;
+            if (f0 > x) {
+                f3 = f0;
+                f4 = lbl_80495E40[6];
+                r0 = 1;
+            } else {
+                f3 = x;
+                f4 = lbl_80495E40[3];
+                x = f0;
+                r0 = 0;
+            }
+        } else {
+            f0 = -y;
+            x = -x;
+            if (f0 > x) {
+                f3 = f0;
+                f4 = lbl_80495E40[7];
+                r0 = 0;
+            } else {
+                f3 = x;
+                f4 = lbl_80495E40[5];
+                x = f0;
+                r0 = 1;
+            }
+        }
+    }
+
+    if (r0) {
+        float t = (x / f3) * lbl_80495E40[2];
+        int idx = (int)t & 0xffff;
+        float frac = t - (float)idx;
+        x = f4 - (lbl_804D4530[idx].key + frac * lbl_804D4530[idx].scale);
+    } else {
+        float t = (x / f3) * lbl_80495E40[2];
+        int idx = (int)t & 0xffff;
+        float frac = t - (float)idx;
+        x = f4 + (lbl_804D4530[idx].key + frac * lbl_804D4530[idx].scale);
+    }
+out:
+    return x;
+}
