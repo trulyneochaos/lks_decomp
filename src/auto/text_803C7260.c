@@ -34,18 +34,19 @@ void fn_803C715C(void *a, void *b, void *c);
 int fn_803C6330(Rec *r);
 int __throw_catch_compare(void *a, void *b, void *c);
 
-static inline void SetOut(char *self, int rel, int delta)
+static inline char **SetOut(char *self, char *p, int *delta)
 {
-    char **out = (char **)(*(char **)(self + 0x288) + rel);
+    char **out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
     out[0] = *(char **)(self + 0x298);
     out[1] = *(char **)(self + 0x294);
     out[2] = *(char **)(self + 0x29c);
     if (**(char **)(self + 0x294) == '*') {
         out[3] = (char *)&out[4];
-        out[4] = **(char ***)(self + 0x298) + delta;
+        out[4] = **(char ***)(self + 0x298) + *delta;
     } else {
-        out[3] = *(char **)(self + 0x298) + delta;
+        out[3] = *(char **)(self + 0x298) + *delta;
     }
+    return out;
 }
 
 #pragma optimization_level 4
