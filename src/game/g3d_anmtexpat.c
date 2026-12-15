@@ -213,6 +213,7 @@ static inline int IsValidPtr(const void *p)
            ((v & 0xFFFFC000) == 0xE0000000);
 }
 #pragma pop
+extern char lbl_80489DFF[];
 
 // --- auto/text_80304614.c
 #pragma push
