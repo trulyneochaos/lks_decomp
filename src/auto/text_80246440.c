@@ -16,9 +16,11 @@ typedef struct {
     float f34;
 } AnmSys;
 
-static void release_anm(void* obj)
+typedef void (*releaseFn)(void*);
+
+void release_anm(void* obj)
 {
-    ((void (**)(void*))(*(void***)obj))[0x34 / 4](obj);
+    ((releaseFn*)(*(void***)obj))[0x34 / 4](obj);
 }
 
 static void update_list(void** arr, int n)
@@ -39,30 +41,29 @@ void fn_80246440(AnmSys* p)
 {
     int i;
     int n;
-    void** arr;
 
     n = p->count;
     for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->anms[i], 4)) {
-            ((ReleaseFn*)(*(void***)p->anms[i]))[0x34 / 4]((void*)p->anms[i]);
+            release_anm(p->anms[i]);
         }
     }
     n = p->count1c;
     for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->unk1c[i], 4)) {
-            ((ReleaseFn*)(*(void***)p->unk1c[i]))[0x34 / 4]((void*)p->unk1c[i]);
+            release_anm(p->unk1c[i]);
         }
     }
     n = p->count24;
     for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->unk24[i], 4)) {
-            ((ReleaseFn*)(*(void***)p->unk24[i]))[0x34 / 4]((void*)p->unk24[i]);
+            release_anm(p->unk24[i]);
         }
     }
     n = p->count2c;
     for (i = 0; i < n; i++) {
         if (TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(p->unk2c[i], 4)) {
-            ((ReleaseFn*)(*(void***)p->unk2c[i]))[0x34 / 4]((void*)p->unk2c[i]);
+            release_anm(p->unk2c[i]);
         }
     }
     p->f34 = lbl_8055CA88;
