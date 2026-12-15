@@ -12,7 +12,7 @@ typedef struct {
     unsigned short unk6;
 } Src802A1750;
 
-static inline int i2f_802A1750(int v, const double* base)
+static inline float i2f_802A1750(int v, const double* base)
 {
     union {
         unsigned int w[2];
