@@ -1277,8 +1277,13 @@ int PSMTXInverse(const float (*a)[4], float (*b)[4]);
 #pragma pop
 
 #pragma pop
-extern float lbl_8055EF84;
-extern double sin(double x);
+  extern float lbl_8055EF84;
+  typedef struct { float x, y, z, w; } Quaternion;
+  extern float one_8055EF88;
+  extern float lbl_8055EF8C;
+  extern float lbl_8055EF94;
+  extern double acos(double x);
+  extern double sin(double x);
 extern double cos(double x);
 void __PSMTXRotAxisRadInternal(float (*m)[4], const float* axis, float s, float c);
 void PSMTXRotTrig(float (*m)[4], int axis, float sinA, float cosA);
