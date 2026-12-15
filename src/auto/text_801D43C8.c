@@ -10,7 +10,7 @@ extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern const float lbl_8055BDB8;
 extern void fn_8029FFC8(void);
-extern void fn_802A0044(float f, int b, ...);
+extern void fn_802A0044(float f, int b, int c);
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 int fn_801D43C8(char *self, int a)
