@@ -1,4 +1,7 @@
 extern void __mtspr(int, unsigned int);
+#pragma intrinsic __mfspr
+#pragma intrinsic __mtfsf
+#pragma intrinsic __cvt_fp2unsigned
 extern void wrHID4_5E20(unsigned int);
 extern void __mtspr_hid4(int, unsigned int);
 extern unsigned int __AXAuxDspReadPosition;
