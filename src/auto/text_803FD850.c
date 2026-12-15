@@ -7,7 +7,7 @@ extern unsigned char _speakerVolume;
 #pragma push
 extern const char lbl_804CB650[];
 extern const char lbl_804CB660[];
-extern void BTM_ReadRemoteDeviceName(unsigned char *, void (*)(unsigned char *));
+extern int BTM_ReadRemoteDeviceName(unsigned char *, void (*)(unsigned char *));
 extern void gap_find_addr_name_cb(unsigned char *);
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
 typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
@@ -2140,6 +2140,37 @@ void gap_btm_cback0(int a)
 void gap_btm_cback1(void)
 {
     btm_cback_803FD850(1, 0);
+}
+
+int gap_find_addr_inq_cb(unsigned char *p)
+{
+    unsigned short status;
+    void *inq;
+    if (!gap_cb[0x7e])
+        return 0;
+    if (gap_cb[0x28] >= 4)
+        LogMsg_2(0xe0003, lbl_804CB650, p[0], p[1]);
+    if (p[0] == 0) {
+        *(unsigned short *)(gap_cb + 0x34) = 0x111;
+        inq = BTM_InqDbFirst();
+        *(void **)(gap_cb + 0x30) = inq;
+        if (inq != 0) {
+            BTM_ReadRemoteDeviceName((unsigned char *)inq + 2, gap_find_addr_name_cb);
+            if ((unsigned char)inq != 1)
+                *(unsigned short *)(gap_cb + 0x34) = gap_convert_btm_status(p[0]);
+            else
+                return 0;
+        } else {
+            *(unsigned short *)(gap_cb + 0x34) = 0x102;
+        }
+    } else {
+        *(unsigned short *)(gap_cb + 0x34) = gap_convert_btm_status(p[0]);
+    }
+    if (*(void (**)(int, void *))(gap_cb + 0x2c) != 0)
+        (*(void (**)(int, void *))(gap_cb + 0x2c))(5, gap_cb + 0x34);
+    gap_cb[0x7e] = 0;
+    *(void **)(gap_cb + 0x2c) = 0;
+    return 0;
 }
 
 int gap_convert_btm_status(unsigned int param_1)
