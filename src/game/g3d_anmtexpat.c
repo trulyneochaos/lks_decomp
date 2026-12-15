@@ -112,7 +112,7 @@ static inline int IsValidPtrA(const void *p)
 // --- auto/text_803019BC.c
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern char lbl_80489DFF[];
 typedef struct G3dObjVt2 { char pad[0x18]; const char* (*GetRefNum)(void* pThis); } G3dObjVt2;
 #pragma pop
