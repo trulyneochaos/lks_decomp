@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern char lbl_80557828[];
+extern char *lbl_80557828;
 extern char lbl_804D9398[];
 extern const char lbl_804985B0[], lbl_8049858C[];
 extern const char *lbl_80555B70[];
@@ -22,8 +22,8 @@ extern void fn_80239D00(void *, u32, void *, const float *, void *);
 
 void fn_8015B3C0(char *self, int idx)
 {
-    int flags[4];
     char buf[256];
+    int flags[4];
     float vec[3];
     int id;
     char *ctx;
@@ -42,7 +42,7 @@ void fn_8015B3C0(char *self, int idx)
     *(int *)(*(char **)(self + 0x10)) = 0;
     fn_800728C0(*(void **)(self + 0x1c));
     fn_800728E4(*(void **)(self + 0x1c), *(int *)(self + 0x14), *(int *)(self + 0x18), 1);
-    fn_80239AB8(ctx, id, flags, 1, buf, 0, 0, *(int *)(self + 0x1c), 0);
+    fn_80239AB8(ctx, id, flags, 1, buf, 0, 0, (int)*(void **)(self + 0x1c), 0);
     base = lbl_80557828;
     entry = base + id * 0x78;
     if (*(void **)(entry + 0x480)) {
@@ -61,8 +61,8 @@ void fn_8015B3C0(char *self, int idx)
         fn_8007347C(*(void **)(entry + 0x47c), base + 0x1068);
         *(void **)(entry + 0x47c) = 0;
     }
-    vec[1] = lbl_8055AA98;
     vec[0] = lbl_8055AA9C;
+    vec[1] = lbl_8055AA98;
     vec[2] = lbl_8055AA98;
     fn_80239D00(ctx, id, entry + 0x478, vec, *(void **)(self + 0x10));
 }
