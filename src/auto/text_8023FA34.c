@@ -16,3 +16,51 @@ typedef struct {
     Entry *unk24;
     char pad2[0x1c50 - 0x28];
 } UnkStruct;
+
+extern void OSReport(const char *fmt, ...);
+extern void *fn_80059AB4(void);
+extern void *fn_8005E180(void);
+extern void fn_800994B4(void *p);
+extern void fn_8023E110(void *a, unsigned short id, void *b);
+extern char lbl_80477B08[];
+extern char lbl_805562E0[];
+extern void *memset(void *p, int c, unsigned int n);
+void fn_8023FA34(UnkStruct *self, unsigned int id)
+{
+    Entry *e;
+    int i;
+    int found = 0;
+    void *r;
+
+    e = self->unk24;
+    for (i = 0; i < 0x32; i++) {
+        if (e->unk22 != 0) {
+            if (*(unsigned short *)((char *)e + 8) == id) {
+                found = 1;
+            }
+        }
+        e++;
+    }
+    if (found == 0) {
+        fn_80059AB4();
+        r = fn_8005E180();
+        e = self->unk24;
+        for (i = 0; i < 0x12c; i++) {
+            if (e->unk22 == 0) {
+                e->unk18 = (unsigned short)id;
+                e->unk22 = 1;
+                memset((char *)e + 0x28, 0, 4);
+                fn_800994B4(r);
+                self->unk24[i].unk28 = (unsigned int)r;
+                fn_8023E110((char *)self + 0x1c4c, self->unk24[i].unk18, (char *)self + i * 0x18 + 0x28);
+                (void)0;
+                self->unk24->unk00++;
+                return;
+            }
+            e++;
+        }
+        if (r == 0) {
+            OSReport(lbl_80477B08 + 0x17f, lbl_80477B08 + 0x7a, 0x327, lbl_805562E0, id, self->unk24->unk00);
+        }
+    }
+}
