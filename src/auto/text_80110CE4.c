@@ -23,7 +23,7 @@ extern char *fn_8007C1F8(void *a, char *b);
 extern void fn_8012D714(char *p, Vec3 *v, float w);
 extern void fn_8012E29C(char *p, void *v);
 extern void fn_8012E014(char *p);
-extern void fn_800EC4A0(char *p, void *a, int b);
+extern void *fn_800EC4A0(char *p, void *a, int b);
 extern void *fn_8007342C(int size, void *heap);
 extern void *fn_8007351C(void *p, void *a);
 extern void fn_803C7660(int a, int b, int c);
