@@ -279,8 +279,9 @@ unsigned short fn_8044545C(char *self, void *src, unsigned short start, unsigned
 extern char lbl_804D338C[];
 extern float lbl_80495E10[];
 extern double lbl_80495E18[];
-extern "C" double fn_80442FB8();
+extern "C" int fn_80442FB8();
 extern "C" void fn_80442FB4(void *, int);
+extern "C" int MEMGetArena();
 extern "C" void __destroy_arr(void *, void *, int, int);
 struct DtorObj {
     virtual void v0(); virtual void v1(); virtual void v2();
