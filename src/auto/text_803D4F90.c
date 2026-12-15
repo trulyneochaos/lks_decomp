@@ -595,6 +595,14 @@ extern void (*IsTRKConnected[])(void);
 extern unsigned char gTRKCPUState[];
 extern unsigned char gTRKStepStatus[];
 extern EXIControl Ecb_8050D4D0[];
+extern void OSRegisterVersion(const char *);
+extern void EXIIntrruptHandler(int, void *);
+extern void TCIntrruptHandler(int, void *);
+extern unsigned int IDSerialPort1_80558280;
+extern int __OSInIPL;
+extern const char *__EXIVersion;
+extern int __OSEnableBarnacle(int, unsigned int);
+extern void __OSSetInterruptHandler(int, void (*)(int, void *));
 extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
 extern int __OSGetInterruptHandler(int);
@@ -722,8 +730,12 @@ int __EXIProbe(int chan)
 {
     int enabled;
     volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    unsigned int t;
     volatile unsigned int *regs;
     int retval;
+    long long time;
+    unsigned int idTime;
+    unsigned int diskCheck;
 
     if (chan == 2) {
         return 1;
@@ -732,24 +744,35 @@ int __EXIProbe(int chan)
     retval = 1;
     enabled = OSDisableInterrupts();
     regs = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
+    t = regs[0x1a00];
     if (!(exi->state & 8)) {
-        if (regs[0x1a00] & 0x1000) {
-            regs[0x1a00] = (regs[0x1a00] & 0x7f5) | 0x800;
+        if (t & 0x1000) {
+            regs[0x1a00] = (t & 0x7f5) | 0x800;
             exi->idTime = 0;
             *(volatile unsigned int *)(0x800030c0 + chan * 4) = 0;
-            if (!(regs[0x1a00] & 0x2000)) {
+            if (t & 0x2000) {
+                time = OSGetTime();
+                idTime = (unsigned int)(time / (*(volatile unsigned int *)0x800000f8 / 4)) / 100 + 1;
+                if (*(volatile int *)(0x800030c0 + chan * 4) == 0) {
+                    *(volatile unsigned int *)(0x800030c0 + chan * 4) = idTime;
+                }
+                if (idTime - *(volatile unsigned int *)(0x800030c0 + chan * 4) < 3) {
+                    retval = 0;
+                }
+            } else {
                 retval = 0;
             }
         }
-    }
-    if (retval) {
-        if (*(volatile unsigned int *)(0x800030c0 + chan * 4) != 0) {
-            long long time = OSGetTime();
-            unsigned int idTime = (unsigned int)(time / 15000) + 1;
-            if (*(volatile unsigned int *)(0x800030c0 + chan * 4) == 0) {
-                *(volatile unsigned int *)(0x800030c0 + chan * 4) = idTime;
-            }
-            if (idTime - *(volatile unsigned int *)(0x800030c0 + chan * 4) < 3) {
+    } else {
+        diskCheck = t;
+        if (!(diskCheck & 0x1000)) {
+            retval = 0;
+        } else if (diskCheck & 0x2000) {
+            if (!(diskCheck & 0x1000)) {
+                retval = 0;
+            } else {
+                exi->idTime = 0;
+                *(volatile unsigned int *)(0x800030c0 + chan * 4) = 0;
                 retval = 0;
             }
         }
@@ -775,7 +798,7 @@ int EXISelect(int chan, unsigned int dev, unsigned int freq)
     regs = (volatile unsigned int *)((volatile char *)__EXIRegs + chan * 0x14);
     t = *regs;
     t = (t & 0x405) | (freq << 4);
-    t |= (1U << dev) << 7;
+    t |= (1 << dev) << 7;
     *regs = t;
     if (exi->state & 8) {
         switch (chan) {
