@@ -29,6 +29,11 @@ typedef struct {
     int num;        /* 0x20 */
 } Unk;
 
+extern float lbl_80559258;
+extern float PSVECMag(const Vec3 *);
+extern int fn_800A7B60(void *, void *, void *, void *);
+extern int fn_800A7830(void *, void *, void *, void *);
+
 typedef struct {
     int f0;         /* 0x0 */
     int f4;         /* 0x4 */
@@ -57,34 +62,33 @@ int fn_800A3C7C(Unk *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *ou
     Vec3 tmp;
     Vec3 d;
     Face3 *f;
-    Vec2 *p;
+    float *p;
 
     if (self->f8.x == 0.0f) {
         return 0;
     }
-    local.a.x = rc->a.x;
-    local.a.y = rc->a.y;
-    local.b.x = rc->b.x;
-    local.b.y = rc->b.y;
-    local.c.x = self->f8.x;
-    local.c.y = self->f8.y;
-    if (!fn_800A7B60(&triB, &triC, &triD, &local)) {
-        return 0;
-    }
-    if (self->faces == 0) {
+    local.a.x = self->f8.x;
+    local.a.y = self->f8.y;
+    local.b.x = rc->a.x;
+    local.b.y = rc->a.y;
+    local.c.x = rc->b.x;
+    local.c.y = rc->b.y;
+    if (!fn_800A7B60(&local, &triC, &triD, &triB)) {
         return 0;
     }
     found = 0;
     f = self->faces;
-    best = 0;
-    p = &self->f8;
-    for (i = 0; i < self->num; i++, f++) {
-        if (out2 != 0 && fn_800A7830(pos, &local, rc, &tmp)) {
-            d.x = tmp.x - pos->x;
-            d.y = tmp.y - pos->y;
-            d.z = tmp.z - pos->z;
-            if (PSVECMag(&d) < lbl_80559258) {
-                return found;
+    if (f != 0) {
+        p = &self->f8.x;
+        best = 0;
+        for (i = 0; i < (int)(unsigned int)p; i++, f++) {
+            if (out2 != 0 && fn_800A7830(pos, &local, rc, &tmp)) {
+                d.x = tmp.x - pos->x;
+                d.y = tmp.y - pos->y;
+                d.z = tmp.z - pos->z;
+                if (PSVECMag(&d) < lbl_80559258) {
+                    return found;
+                }
             }
         }
     }
