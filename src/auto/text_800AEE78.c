@@ -9,7 +9,6 @@ typedef signed short s16;
 struct MgrAEE78 {
     u8 pad0[0x76e4];
     char *obj[64];
-    u8 pad1[0x60];
     u32 u77e4;
     u32 u77e8;
     u32 u77ec;
@@ -18,8 +17,9 @@ struct MgrAEE78 {
     u8 pad2[0x2c];
     u32 u7824;
     u32 u7828;
+    u8 list0[4];
     u8 list[0x40];
-    u8 pad4[0x20];
+    u8 pad4[0x1c];
     u32 u785c;
     u8 pad5[0x30];
     s16 s788c;
@@ -57,48 +57,45 @@ extern float fn_80072130(const char *);
 extern u32 fn_8005FE94(void);
 extern void *fn_80182090(void *);
 extern void fn_803953C0(void);
-void fn_800AEE78(char *self, char *arg)
+void fn_800AEE78(struct MgrAEE78 *self, char *arg)
 {
     int i;
-    int j;
     void *ctx;
     float f;
 
     for (i = 0; i < 64; i++) {
-        *(int *)(self + 0x76e4 + i * 4) = 0;
+        self->obj[i] = 0;
     }
-    *(int *)(self + 0x77e4) = 0;
-    *(int *)(self + 0x77e8) = 0;
-    *(int *)(self + 0x77ec) = 0;
-    *(int *)(self + 0x77f4) = 0;
-    *(int *)(self + 0x7824) = 0;
-    *(int *)(self + 0x7828) = 0;
-    fn_8009A864(self + 0x77fc);
-    *(int *)(self + 0x785c) = 0;
+    self->u77e4 = 0;
+    self->u77e8 = 0;
+    self->u77ec = 0;
+    self->u77f4 = 0;
+    self->u7824 = 0;
+    self->u7828 = 0;
+    fn_8009A864(self->list);
+    self->u785c = 0;
     fn_801848B0(lbl_80557780);
     fn_801239C4(lbl_80557780, arg);
     fn_800ED564(arg);
-    *(s16 *)(self + 0x789c) = 0;
-    *(s16 *)(self + 0x788c) = 1;
-    *(s16 *)(self + 0x789e) = 0;
-    *(int *)(self + 0x78b0) = 0;
-    *(s16 *)(self + 0x78a0) = 0;
-    *(s16 *)(self + 0x78a2) = 0;
-    *(u8 *)(self + 0x78a4) = 0;
-    *(s16 *)(self + 0x7898) = 0;
-    *(u8 *)(self + 0x7891) = 0;
+    self->s789c = 0;
+    self->s788c = 1;
+    self->s789e = 0;
+    self->u78b0 = 0;
+    self->s78a0 = 0;
+    self->s78a2 = 0;
+    self->b78a4 = 0;
+    self->s7898 = 0;
+    self->b7891 = 0;
     ctx = fn_8012FDE8();
     *(char **)(lbl_805576B8 + 4) = fn_800F2C9C(ctx, lbl_80461E90);
     *(char **)(lbl_805576B8) = fn_800F2C9C(ctx, lbl_80461E90 + 8);
-    *(u8 *)(self + 0x79b0) = 0;
-    if (*(u8 *)(self + 0x78ae) != 0) {
-        *(u8 *)(self + 0x78ad) = 1;
-        f = fn_80072130(lbl_804D846C);
-        j = 0;
-        f = f * 0.5f;
+    self->b79b0 = 0;
+    if (self->b78ae != 0) {
+        self->b78ad = 1;
+        f = 0.5f * fn_80072130(lbl_804D846C);
         lbl_805576B0 = f;
         lbl_805576B4 = 1.0f / f;
-        *(void **)(self + 0x79ac) = fn_80182090((char *)fn_8005FE94() + 0x32030);
+        self->p79ac = fn_80182090((char *)fn_8005FE94() + 0x32030);
     }
     fn_803953C0();
 }
