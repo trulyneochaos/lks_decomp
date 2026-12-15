@@ -15,4 +15,3 @@ extern void *fn_8017FA20(void);
 extern void *fn_801811E4(void *);
 extern int fn_80229710(void *, void *);
 extern void fn_800F408C(void *, float);
-extern void fn_800F408C(void *, float);
