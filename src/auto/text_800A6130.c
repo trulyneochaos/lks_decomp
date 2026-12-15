@@ -13,8 +13,9 @@ typedef struct {
 typedef struct {
     char pad0[0x4];
     Entry *entries;
-    char pad8[0x38];
-    void *unk40;
+    char pad8[0x34];
+    char *unk3c;
+    char *unk40;
 } Mgr;
 
 typedef struct {
