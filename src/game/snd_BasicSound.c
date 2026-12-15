@@ -416,7 +416,7 @@ unsigned char fn_8027B210(unsigned char *p)
 #pragma push
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_80290A30(int, int *);
+void fn_80290A30(int, void *);
 void fn_80279E34(BasicSoundU *self, int arg);
 typedef struct VT8027B218 { char pad[0x2c]; void (*f)(int *); } VT8027B218;
 #pragma global_optimizer off
