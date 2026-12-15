@@ -1860,6 +1860,41 @@ void bta_dm_pm_timer_cback(unsigned char* p)
         }
     }
 }
+
+#pragma global_optimizer reset
+void bta_dm_pm_btm_status(unsigned char *p)
+{
+    unsigned char i;
+    unsigned char j;
+    unsigned char *e;
+
+    for (i = 0; i < 3; i++) {
+        e = bta_dm_cb + i * 0x20;
+        if (e[0xb6] != 0 && bdcmp(e + 0xb0, p + 8) == 0) {
+            bta_sys_stop_timer((int)(e + 0x98));
+            e[0xb6] = 0;
+            break;
+        }
+    }
+    if (p[0xe] == 0) {
+        if (p[0x12] != 0) {
+            for (j = 0; j < bta_dm_cb[0x4d]; j++) {
+                unsigned char *q = bta_dm_cb + j * 11;
+                if (bdcmp(q, p + 8) == 0) {
+                    unsigned char m = q[9] & 3;
+                    if (m != 0) {
+                        q[0xa] |= m;
+                        bta_dm_pm_set_mode(p + 8, 0);
+                    }
+                    break;
+                }
+            }
+        } else {
+            bta_dm_pm_set_mode(p + 8, 0);
+        }
+    }
+}
+
 #pragma global_optimizer reset
 void bta_dm_pm_timer(unsigned char* p)
 {
@@ -1951,6 +1986,32 @@ void bta_hh_data_act(unsigned char* a, unsigned char* b) {
 
 void bta_hh_get_dscp_act(int a) {
     (*(void (**)(int, int))(bta_hh_cb + 0x224))(10, a);
+}
+
+void bta_hh_get_acl_q_info(void) {
+    unsigned short buf[15];
+    unsigned int n = 0;
+    unsigned int i;
+    memset(buf, 0, 0x1e);
+    for (i = 0; i < 16; i++) {
+        unsigned char *e = bta_hh_cb + (unsigned char)i * 0x20;
+        if (e[0x28] && e[0x2c] == 3) {
+            unsigned char *q = (unsigned char *)buf + (unsigned char)n * 6;
+            unsigned char *ccb;
+            unsigned char *p;
+            q[6] = e[0x26];
+            ccb = l2cu_find_ccb_by_cid(0, (void *)*(unsigned short *)(hh_cb + e[0x26] * 0x34 + 0x16));
+            if (ccb && (p = *(unsigned char **)(ccb + 0x10)) && p[0]) {
+                *(unsigned short *)(q + 8) = *(unsigned short *)(p + 0x4c);
+                *(unsigned short *)(q + 10) = *(unsigned short *)(p + 0x38);
+                n++;
+            }
+        }
+    }
+    buf[0] = *(unsigned short *)(l2cb + 4);
+    buf[1] = *(unsigned short *)(l2cb + 2);
+    buf[2] = (unsigned char)n;
+    (*(void (**)(int, void *))(bta_hh_cb + 0x224))(0xf, buf);
 }
 
 void BTA_HhEnable(unsigned char a, int b) {
@@ -2427,6 +2488,40 @@ void btm_qos_setup_complete(signed char a, short b, unsigned char *p)
             ((void (*)(int, unsigned char*, int))LogMsg_1)(0xd0004, lbl_804C9F5C, *(int *)(p + 0x14));
         }
         cb(buf);
+    }
+}
+
+extern const char lbl_804C9FF4[];
+void btm_read_rssi_complete(unsigned char *p) {
+    unsigned char result[10];
+    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x5e0);
+    unsigned char *acl = btm_cb + 0x34;
+    unsigned short handle;
+    unsigned char i;
+    unsigned char status;
+    unsigned char q;
+    btu_stop_timer((int)(btm_cb + 0x5c8));
+    *(void **)(btm_cb + 0x5e0) = 0;
+    if (cb) {
+        status = p[0];
+        result[1] = status;
+        if (status == 0) {
+            result[0] = 0;
+            handle = p[1] + (p[2] << 8);
+            q = p[3];
+            result[2] = q;
+            if (btm_cb[0x27c0] >= 4)
+                ((void (*)(int, const char*, int))LogMsg_2)(0xd0003, lbl_804C9FF4, (signed char)q);
+            for (i = 0; i < 4; i++, acl += 0x11c) {
+                if (acl[0x119] && handle == *(unsigned short *)acl) {
+                    memcpy(result + 3, acl + 8, 6);
+                    break;
+                }
+            }
+        } else {
+            result[0] = 10;
+        }
+        cb(result);
     }
 }
 
