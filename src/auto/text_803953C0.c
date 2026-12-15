@@ -14,9 +14,9 @@ static inline void vec_remove_hi(Vec *v, unsigned int val)
 {
     unsigned int n = v->count;
     int idx = -1;
-    unsigned int i;
+    int i;
     unsigned int *q;
-    for (i = 0, q = v->data; i < n; i++, q++) {
+    for (i = 0, q = v->data; i < (int)n; i++, q++) {
         if (*q == val) {
             idx = i;
             break;
@@ -28,11 +28,10 @@ static inline void vec_remove_hi(Vec *v, unsigned int val)
         return;
     {
         unsigned int *p = v->data + idx;
-        unsigned int k;
-        int j = idx;
-        for (k = idx; k < n - 1; k++) {
-            *(v->data + j) = *(v->data + j + 1);
-            j++;
+        int k;
+        for (k = idx; k < (int)(n - 1); k++) {
+            *p = p[1];
+            p++;
         }
     }
     v->count = n - 1;
@@ -125,25 +124,26 @@ void fn_803958A0(unsigned int v)
 {
     int i;
     int idx = -1;
-    for (i = 0; i < *(unsigned int *)(lbl_804F0CBC + 2); i++) {
-        if (*(unsigned int *)(*(unsigned int *)(lbl_804F0CBC + 1) + i * 4) == v) {
+    Vec *vv = (Vec *)lbl_804F0CBC;
+    for (i = 0; i < vv->count; i++) {
+        if (vv->data[i] == v) {
             idx = i;
             break;
         }
     }
     if (idx < 0)
         return;
-    if ((unsigned int)idx >= *(unsigned int *)(lbl_804F0CBC + 2))
+    if ((unsigned int)idx >= vv->count)
         return;
     {
-        unsigned int *p = (unsigned int *)(*(unsigned int *)(lbl_804F0CBC + 1) + idx * 4);
-        while ((unsigned int)idx < *(unsigned int *)(lbl_804F0CBC + 2) - 1) {
+        unsigned int *p = vv->data + idx;
+        while ((unsigned int)idx < vv->count - 1) {
             *p = p[1];
             p++;
             idx++;
         }
     }
-    *(unsigned int *)(lbl_804F0CBC + 2) -= 1;
+    vv->count = vv->count - 1;
 }
 
 void fn_803955B4b(unsigned int v)
