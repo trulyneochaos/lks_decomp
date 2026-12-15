@@ -20,7 +20,8 @@ static inline int getArgR(int* q, int ok, int* out, int fallback)
         *out = q[1];
         return 1;
     } else {
-        NameTbl t = lbl_8046D360;
+        const NameTbl* tp = &lbl_8046D360;
+        NameTbl t = *tp;
         char buf[0x40];
         sprintf(buf, lbl_8049D6D8, t.n[type]);
         if (lbl_805575D8 != 0) {
@@ -94,10 +95,10 @@ static inline int getArgP(int* q, int ok)
 
 int fn_80177060(int* p, int n)
 {
-    int a, b, c;
+    int a = 0, b = 0, c;
     if (n != 2) return 0;
-    a = getArgS(p[0], 0, p[1]);
-    b = getArgS(p[2], 2, p[3]);
+    getArgR(p, 0, &a, 0);
+    getArgR(p + 2, 2, &b, 0);
     c = fn_801C7C0C();
     if (c != 0) {
         c = fn_801C4070(c, a);
