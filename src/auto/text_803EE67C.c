@@ -2130,6 +2130,64 @@ void bta_hh_data_act(unsigned char* a, unsigned char* b) {
     fn_803EBD30((void**)&d);
 }
 
+void bta_hh_ctrl_dat_act(unsigned char* self, unsigned char* o)
+{
+    unsigned char *a = *(unsigned char**)(o + 0xc);
+    unsigned char *p = a + *(unsigned short*)(a + 4);
+    unsigned char buf[8];
+    char *s;
+    char *t;
+
+    if (appl_trace_level >= 5) {
+        s = lbl_804C9210 + 0x200;
+        switch (*(unsigned short*)(self + 0x10)) {
+        case 0: s = lbl_804C9210 + 0x16c; break;
+        case 1: s = lbl_804C9210 + 0x180; break;
+        case 2: s = lbl_804C9210 + 0x194; break;
+        case 3: s = lbl_804C9210 + 0x1ac; break;
+        case 4: s = lbl_804C9210 + 0x1c4; break;
+        case 5: s = lbl_804C9210 + 0x1d8; break;
+        case 6: s = lbl_804C9210 + 0x1f0; break;
+        case 7: break;
+        case 8: break;
+        case 9: break;
+        }
+        ((void (*)(int, char*, char*))LogMsg_1)(0x504, lbl_804C9210 + 0x2a8, s);
+    }
+    buf[0] = 0;
+    buf[1] = self[0x16];
+    switch (*(unsigned short*)(self + 0x10)) {
+    case 3:
+    case 12:
+        memcpy(buf + 2, a + 8, 8);
+        break;
+    case 4: case 5: case 6: case 7: case 8: case 9:
+        buf[2] = p[8];
+        break;
+    }
+    if (appl_trace_level >= 5) {
+        t = lbl_804C9210 + 0x200;
+        switch (*(unsigned short*)(self + 0x10)) {
+        case 0: t = lbl_804C9210 + 0x16c; break;
+        case 1: t = lbl_804C9210 + 0x180; break;
+        case 2: t = lbl_804C9210 + 0x194; break;
+        case 3: t = lbl_804C9210 + 0x1ac; break;
+        case 4: t = lbl_804C9210 + 0x1c4; break;
+        case 5: t = lbl_804C9210 + 0x1d8; break;
+        case 6: t = lbl_804C9210 + 0x1f0; break;
+        case 7: break;
+        case 8: break;
+        case 9: break;
+        }
+        ((void (*)(int, char*, char*))LogMsg_1)(0x504, lbl_804C9210 + 0x2cc, t);
+    }
+    bta_sys_busy(0x17, self[0x15], (int)(self + 8));
+    bta_sys_idle(0x17, self[0x15], (int)(self + 8));
+    (*(void (**)(int, unsigned char*))(bta_hh_cb + 0x224))(*(unsigned short*)(self + 0x10), buf);
+    *(unsigned short*)(self + 0x10) = 0;
+    fn_803EBD30((void**)&a);
+}
+
 void bta_hh_get_dscp_act(int a) {
     (*(void (**)(int, int))(bta_hh_cb + 0x224))(10, a);
 }
@@ -2204,6 +2262,52 @@ void bta_hh_get_acl_q_info(void) {
     buf[1] = *(unsigned short *)(l2cb + 2);
     buf[2] = (unsigned char)n;
     (*(void (**)(int, void *))(bta_hh_cb + 0x224))(0xf, buf);
+}
+
+void bta_hh_write_dev_act(unsigned char *p_cb, unsigned char *p_data)
+{
+    struct { unsigned char status; unsigned char handle; } cbdata = {0, 0};
+    unsigned char ev;
+    unsigned char r;
+
+    ev = p_data[8];
+    cbdata.handle = p_cb[0x16];
+    r = HID_HostWriteDev(p_cb[0x16], p_data[8], p_data[9], *(unsigned short *)(p_data + 0xc), p_data[0xa], *(unsigned int *)(p_data + 0x10));
+    if (r != 0) {
+        if (appl_trace_level >= 1)
+            ((void (*)(int, char *, unsigned int))LogMsg_1)(0x500, lbl_804C9578, r);
+        cbdata.status = 6;
+        if (p_data[8] != 1 && p_data[8] != 10) {
+            (*(void (**)(int, void *))(bta_hh_cb + 0x224))(ev, &cbdata);
+        } else if (p_data[9] == 5) {
+            (*(void (**)(int, void *))(bta_hh_cb + 0x224))(0xd, &cbdata);
+        }
+    } else {
+        switch (p_data[8]) {
+        case 4: case 5: case 6: case 7: case 8: case 9:
+            *(unsigned short *)(p_cb + 0x10) = ev;
+            break;
+        case 1:
+        case 10:
+            if (p_data[9] == 5)
+                p_cb[0x17] = 1;
+            break;
+        case 2:
+        case 3:
+        default:
+            if (appl_trace_level >= 5)
+                ((void (*)(int, char *, unsigned int))LogMsg_1)(0x504, lbl_804C9594, p_data[8]);
+            break;
+        }
+        if (p_data[8] != 1) {
+            bta_sys_busy(0x17, p_cb[0x15], (int)(p_cb + 8));
+            bta_sys_idle(0x17, p_cb[0x15], (int)(p_cb + 8));
+        } else if (p_data[9] == 3) {
+            bta_sys_sco_close(0x17, p_cb[0x15], (int)(p_cb + 8));
+        } else if (p_data[9] == 4) {
+            bta_sys_busy(0x17, p_cb[0x15], (int)(p_cb + 8));
+        }
+    }
 }
 
 void BTA_HhEnable(unsigned char a, int b) {
@@ -2752,6 +2856,67 @@ void btm_process_clk_off_comp_evt(unsigned int id, unsigned short v)
 found:
     if (i >= 4) return;
     G80544C58->slots[i].unk3a = v;
+}
+
+extern char lbl_804C9EF4[];
+void btm_acl_role_changed(unsigned char hci_status, unsigned char *bd_addr, unsigned char new_role)
+{
+    unsigned char *p_acl = 0;
+    unsigned char *p_conn;
+    unsigned char *p_t;
+    unsigned char *p_client;
+    unsigned int xx;
+    unsigned short hci_handle;
+
+    if (hci_status != 0) {
+        p_conn = btm_cb + 0x27b4;
+    } else {
+        p_conn = bd_addr;
+        for (xx = 0, p_acl = btm_cb + 0x34; xx < 4; xx++, p_acl += 0x11c) {
+            if (p_acl[0x119] != 0) {
+                if (memcmp(p_acl + 8, bd_addr, 6) == 0)
+                    break;
+            }
+        }
+        if (xx >= 4)
+            p_acl = 0;
+    }
+
+    p_client = btm_cb + 0x624;
+    if (p_acl != 0) {
+        p_client[0] = new_role;
+        if (hci_status == 0) {
+            p_client[1] = new_role;
+            memcpy(p_client + 2, bd_addr, 6);
+            p_acl[0x11a] = new_role;
+            if (bd_addr != 0) {
+                hci_handle = *(unsigned short *)p_acl;
+                for (xx = 0, p_conn = btm_cb + 0x34, p_t = 0; xx < 4; xx++, p_conn += 0x11c) {
+                    if (p_conn[0x119] != 0 && memcmp(p_conn + 8, p_acl + 8, 6) == 0) {
+                        p_t = p_conn;
+                        break;
+                    }
+                }
+                if (p_t != 0) {
+                    *(unsigned short *)(p_t + 0x10e) = hci_handle;
+                    if (p_t[0x11a] == 0)
+                        btsnd_hcic_write_link_super_tout(*(unsigned short *)p_t, hci_handle);
+                }
+                if (p_acl[0x11b] == 3) {
+                    if ((unsigned char)btsnd_hcic_set_conn_encrypt2(*(unsigned short *)p_acl, 1))
+                        p_acl[0x11b] = 4;
+                }
+            }
+        }
+    }
+    if (p_acl != 0 && p_acl[0x11b] == 5)
+        p_acl[0x11b] = 0;
+    if (*(void **)(btm_cb + 0x62c) != 0) {
+        (*(void (**)(void *))(btm_cb + 0x62c))(p_client);
+        *(void **)(btm_cb + 0x62c) = 0;
+    }
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, char *, unsigned int, unsigned int))LogMsg_2)(0xd0003, lbl_804C9EF4, p_client[1], p_client[0]);
 }
 
 void btm_acl_timeout(P80544C58* p) {
@@ -4015,7 +4180,7 @@ void bta_hh_co_open(unsigned char handle, unsigned char subClass, unsigned short
 #pragma global_optimizer reset
 unsigned int HID_HostWriteDev(unsigned char handle, unsigned char type, unsigned char param, unsigned short data, unsigned char report_id, unsigned int buf);
 
-void bta_hh_co_close(void);
+void bta_hh_co_close(unsigned char handle, unsigned char appId);
 
 #pragma global_optimizer reset
 int bta_dm_co_get_compress_memory(void);
