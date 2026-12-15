@@ -59,5 +59,5 @@ void fn_8023E8BC(char *self)
         }
     }
     if (fn_80241024(self) != 0) return;
-    fn_802417E4(self);
+    if (fn_802417E4(self) != 0) return;
 }
