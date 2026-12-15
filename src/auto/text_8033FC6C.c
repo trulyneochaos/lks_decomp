@@ -36,13 +36,11 @@ void fn_8033FC6C(char *self, void *arg, int unused)
     if (fn_80191284(self + 0x18) == 0) {
         fn_80164BD8(arg, 0, lbl_8048ED30 + 0x42);
     } else {
-        count = fn_80191284(self + 0x18) - 1 - *(int *)(self + 0x127c);
         max = *(int *)(self + 0x1270);
-        if (count > max)
-            count = max;
-        f = (float)count;
+        count = fn_80191284(self + 0x18) - 1 - *(int *)(self + 0x127c);
+        max = count > max ? max : count;
         fn_80165BF0(&v, arg, *(int *)(lbl_8048ED30 + 0x4d));
-        v.y = v.y - lbl_8055E6D0 * f - lbl_8055E6D8;
+        v.y = v.y - lbl_8055E6D0 * (float)max - lbl_8055E6D8;
         fn_80164BD8(arg, 1, lbl_8048ED30 + 0x42);
         if (*(float *)(self + 0x1294) > *(float *)(self + 0x1288))
             v.y += (float)(__cvt_fp2unsigned(*(float *)(self + 0x1294)) % 31) - lbl_8055E6D0;
