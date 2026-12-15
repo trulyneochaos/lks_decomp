@@ -10,24 +10,43 @@ extern "C" void *lbl_805575D8;
 extern "C" int lbl_805575DC;
 extern "C" char lbl_8049D6C8[];
 extern "C" char lbl_8049D6D8[];
-extern "C" char *lbl_8046CF70[];
+extern "C" char *lbl_80475E00[];
 extern "C" char lbl_80555040[];
 
-class View {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-};
+int fn_8021FEF0(unsigned char *self)
+{
+    char buf1[0x40];
+    char buf2[0x40];
+    void *obj1;
+    int obj2;
+    int i = *(int *)self;
+    char *p;
 
-class Base {
-public:
-    int flag;
-    int id;
-    int v;
-    int pad;
-    char pad2[4];
-    void *stack;
-    void *vm;
-};
+    if (i == 0) {
+        obj1 = *(void **)(self + 4);
+    } else {
+        sprintf(buf1, lbl_8049D6D8, lbl_80475E00[i]);
+        if (lbl_805575D8 != 0) {
+            ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf1);
+        }
+        OSReport(lbl_8049D6C8, buf1);
+        OSReport(lbl_80555040);
+        obj1 = 0;
+    }
+    i = *(int *)(self + 8);
+    if (i == 0) {
+        obj2 = *(int *)(self + 0xc);
+    } else {
+        sprintf(buf2, lbl_8049D6D8, lbl_80475E00[i]);
+        if (lbl_805575D8 != 0) {
+            ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf2);
+        }
+        OSReport(lbl_8049D6C8, buf2);
+        OSReport(lbl_80555040);
+        obj2 = 0;
+    }
+    p = (char *)fn_800B4654(fn_800AEE70(), obj2);
+    i = ((int (*)(char *))*(void **)(*(char **)p + 0x24))(p);
+    return fn_802C4FA4(i, (int)obj1);
+}
 #pragma cplusplus reset
