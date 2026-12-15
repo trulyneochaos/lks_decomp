@@ -145,6 +145,7 @@ typedef struct {
 } Quad;
 
 typedef struct LinkNode { struct LinkNode *next; struct LinkNode *prev; } LinkNode;
+extern LinkNode *EraseImpl__Q46nw4hbm2ut6detail12LinkListImpl8Iterator(int *count, LinkNode **it);
 extern void *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *list, void *iterator);
 extern LinkNode *EraseLinkNode(int *count, LinkNode **it);
 extern void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
@@ -689,8 +690,9 @@ extern "C" void *fn_80442E8C(char *self, char *config)
     char *node1;
     char *node2;
     float zero;
+    unsigned char v;
 
-    zero = lbl_80495DE0;
+    zero = lbl_80495DE8;
     node1 = self + 0x14;
     node2 = self + 0x20;
     *(int *)(self + 0x14) = 0;
@@ -722,11 +724,12 @@ extern "C" void *fn_80442E8C(char *self, char *config)
     *(float *)(self + 0x40) = *(float *)(config + 0x38);
     *(float *)(self + 0x44) = *(float *)(config + 0x3c);
     *(float *)(self + 0x48) = *(float *)(config + 0x40);
+    v = *(unsigned char *)(config + 0x8);
     *(float *)(self + 0x4c) = *(float *)(config + 0x44);
     *(float *)(self + 0x50) = *(float *)(config + 0x48);
     *(unsigned char *)(self + 0xcd) = *(unsigned char *)(config + 0xa);
     *(unsigned char *)(self + 0xce) = *(unsigned char *)(config + 0xa);
-    *(unsigned char *)(self + 0xcf) = *(unsigned char *)(config + 0x8);
+    *(unsigned char *)(self + 0xcf) = v;
     return self;
 }
 
@@ -734,27 +737,28 @@ extern "C" void *fn_80442E8C(char *self, char *config)
 extern "C" void *fn_80442FB4(void *self, int flag)
 {
     if (self != 0) {
-        void **node;
+        void *node;
+        void *curr;
         void *it;
         char *g;
 
         *(char **)self = lbl_804D3268;
-        node = *(void ***)((char *)self + 0x14);
-        while (node != (void **)((char *)self + 0x14)) {
-            void *p = node;
-            node = (void **)*node;
-            it = p;
+        node = *(void **)((char *)self + 0x14);
+        while (node != (char *)self + 0x14) {
+            curr = node;
+            node = *(void **)node;
+            it = curr;
             Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char *)self + 0x10, &it);
-            if (!*((unsigned char *)p + 0xcc)) {
-                p = (char *)p - 4;
-                (*(void (**)(void *, int))(*(void ***)p + 2))(p, -1);
-                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], p);
+            if (!*(unsigned char *)((char *)curr + 0xcc)) {
+                curr = (char *)curr - 4;
+                (*(void (**)(void *, int))(*(void ***)curr + 2))(curr, -1);
+                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], curr);
             }
         }
         (*(void (**)(void *, int))(*(void ***)self + 20))(self, 0);
         g = *(char **)((char *)self + 0x28);
         if (g != 0) {
-            if (!*((unsigned char *)g + 0x54)) {
+            if (!*(unsigned char *)(g + 0x54)) {
                 (*(void (**)(char *, int))(*(void ***)g + 2))(g, -1);
             }
             MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x28));
