@@ -120,8 +120,8 @@ extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
 extern unsigned char lbl_804CA4F0[];
-extern unsigned char general_inq_lap_8055F730[];
-extern unsigned char limited_inq_lap_8055F734[];
+extern unsigned char general_inq_lap_8055F730[4];
+extern unsigned char limited_inq_lap_8055F734[4];
 void btm_process_inq_complete(unsigned char status);
 int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond);
 int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3);
@@ -2863,6 +2863,84 @@ int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond)
         return 1;
     }
     return 3;
+}
+
+void btm_event_filter_complete(unsigned char *p)
+{
+    unsigned char *g = btm_cb;
+    void (*cb)(unsigned char *) = *(void (**)(unsigned char *))(g + 0x16b8);
+    unsigned char st;
+    if (g[0x1845] != 0) {
+        g[0x1845] = g[0x1845] - 1;
+        return;
+    }
+    if (g[0x1844] != 1)
+        return;
+    if (p[0] != 0) {
+        if (g[0x27c0] >= 2)
+            ((void (*)(int, void *))LogMsg_1)(0xd0001, lbl_804CA4F0);
+        st = 10;
+    } else {
+        st = 0;
+    }
+    if (g[0x1847] == 0) {
+        g[0x1844] = 0;
+        if (cb != 0)
+            cb(&st);
+        return;
+    }
+    if (p[0] != 0) {
+        btm_process_inq_complete(10);
+        g[0x1844] = 0;
+        g[0x1848] = 0;
+        g[0x1847] = 0;
+        return;
+    }
+    if (g[0x1847] == 1) {
+        unsigned char r = btm_set_inq_event_filter(g[0x1837], g + 0x1838);
+        st = r;
+        if (r == 1) {
+            g[0x1847] = 2;
+        } else {
+            g[0x1844] = 0;
+            btm_process_inq_complete(10);
+        }
+    } else {
+        unsigned char *lap;
+        unsigned char *g2;
+        unsigned char flags;
+        unsigned int mn = g[0x1836];
+        g[0x1847] = 3;
+        g[0x1844] = 0;
+        if (mn > 0xc)
+            mn = 0xc;
+        g[0x1836] = mn;
+        flags = g[0x1848];
+        lap = general_inq_lap_8055F730;
+        if (flags & 1)
+            lap = limited_inq_lap_8055F734;
+        if (flags & 4) {
+            if ((unsigned char)btsnd_hcic_per_inq_mode(*(unsigned short *)(g + 0x1842), *(unsigned short *)(g + 0x1840), lap, g[0x1835], g[0x1836]) == 0)
+                btm_process_inq_complete(3);
+        } else {
+            g2 = btm_cb;
+            if (*(void **)(g2 + 0x16dc) != 0) {
+                GKI_freebuf(*(void **)(g2 + 0x16dc));
+                *(void **)(g2 + 0x16dc) = 0;
+            }
+            *(unsigned short *)(g2 + 0x16e0) = 0;
+            *(unsigned short *)(g2 + 0x16e2) = 0;
+            *(void **)(g + 0x16dc) = GKI_getbuf(0x708);
+            if (*(void **)(g + 0x16dc) != 0) {
+                *(unsigned short *)(g + 0x16e2) = 0x96;
+                memset(*(void **)(g + 0x16dc), 0, 0x708);
+                if ((unsigned char)btsnd_hcic_inquiry(lap, g[0x1835], 0) == 0)
+                    btm_process_inq_complete(3);
+            } else {
+                btm_process_inq_complete(3);
+            }
+        }
+    }
 }
 
 extern char lbl_804CA52C[];
