@@ -142,7 +142,6 @@ int fn_80293508(void* p, void* out)
 // --- auto/text_80293544.c
 #pragma push
 #pragma optimize_for_size on
-extern void fn_80292AE8(void* p, void* out);
 extern void fn_80292CDC(void* p, void* out);
 #pragma opt_common_subs off
 int fn_80293544(void* p, void* out)
