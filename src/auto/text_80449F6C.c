@@ -625,6 +625,7 @@ int fn_8044A9F0(int unused, int cmd, float *args)
     return 0;
 }
 #pragma pop
+extern double __fsel(double, double, double);
 #pragma cplusplus on
 extern "C" double __fsel(double, double, double);
 #pragma dont_inline on
