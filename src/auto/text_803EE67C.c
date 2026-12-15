@@ -1979,6 +1979,8 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
     bta_hh_sm_execute(obj, 0x1707, buf);
 }
 
+extern char lbl_804C9268[];
+extern char lbl_804C9298[];
 extern char lbl_804C92E8[];
 extern char lbl_804C9308[];
 extern unsigned char lbl_80557430[];
@@ -2536,7 +2538,7 @@ found:
             p[0x11b] = 0;
         else
             p[0x11b] = 3;
-        if (!btsnd_hcic_switch_role(p + 8, (unsigned char)(p[0x11a] ^ 1))) {
+        if (!(unsigned char)btsnd_hcic_switch_role((unsigned char *)(p + 8), (unsigned char)(p[0x11a] == 0))) {
             p[0x11b] = 0;
             if (*(void **)(btm_cb + 0x62c)) {
                 (*(void (**)(void *))(btm_cb + 0x62c))(btm_cb + 0x624);
