@@ -1389,7 +1389,7 @@ typedef struct DVDErrorInfo {
 
 extern DVDErrorInfo CancelCallback;
 extern DVDErrorInfo CancelCallback;
-extern void DVDLowClearCoverInterrupt(int);
+extern int DVDLowClearCoverInterrupt(int);
 extern void DVDLowSetMaximumRotation(int, void (*)(void));
 void cbForStateDownRotation(void);
 extern unsigned int OSGetTick(void);
@@ -1675,9 +1675,106 @@ int DVDLowFinalize(void)
     return 1;
 }
 
+extern int DVDLowRequestError(void)
+{
+    extern unsigned char dvdContexts_804F6E60[];
+    extern unsigned int freeDvdContext_80557F40;
+    extern int requestInProgress_80557F38;
+    extern unsigned int freeCommandBuf_80557F3C;
+    extern unsigned char diCommand_80557F54[];
+    extern unsigned long diRegValCache[8];
+    extern int DiFD;
+    extern char lbl_804C0C48[];
+    unsigned char *ctx;
+    unsigned int i;
+
+    requestInProgress_80557F38 = 1;
+    i = freeDvdContext_80557F40;
+    ctx = dvdContexts_804F6E60 + i * 0x20;
+    if (ctx[8] != 0) {
+        OSReport(lbl_804C0C48 + 0x240);
+        OSReport(lbl_804C0C48 + 0x278);
+    } else {
+        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+            OSReport(lbl_804C0C48 + 0x2a8);
+        }
+        *(void **)ctx = (void *)DVDLowRequestError;
+        *(unsigned int *)(ctx + 4) = 1;
+        ctx[8] = 1;
+        i++;
+        freeDvdContext_80557F40 = i;
+        if (i >= 4) {
+            freeDvdContext_80557F40 = 0;
+        }
+    }
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if (i + 1 >= 4) {
+        freeCommandBuf_80557F3C = 0;
+    }
+    diCommand_80557F54[i * 0x20] = 0xe0;
+    if (IOS_IoctlAsync(DiFD, 0xe0, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
+                       (void *)diRegValCache, 0x20, doTransactionCallback, ctx) != 0) {
+        OSReport(lbl_804C0C48 + 0x7a0);
+        ctx[8] = 0;
+        return 0;
+    }
+    return 1;
+}
+
 int DVDLowSetSpinupFlag(int a)
 {
     spinUpValue = a;
+    return 1;
+}
+
+extern int DVDLowSeek(int, int)
+{
+    extern unsigned char dvdContexts_804F6E60[];
+    extern unsigned int freeDvdContext_80557F40;
+    extern int requestInProgress_80557F38;
+    extern unsigned int freeCommandBuf_80557F3C;
+    extern unsigned char diCommand_80557F54[];
+    extern unsigned long diRegValCache[8];
+    extern int DiFD;
+    extern char lbl_804C0C48[];
+    unsigned char *ctx;
+    unsigned int i;
+    int buf;
+
+    requestInProgress_80557F38 = 1;
+    i = freeDvdContext_80557F40;
+    ctx = dvdContexts_804F6E60 + i * 0x20;
+    if (ctx[8] != 0) {
+        OSReport(lbl_804C0C48 + 0x240, i);
+        OSReport(lbl_804C0C48 + 0x278);
+    } else {
+        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+            OSReport(lbl_804C0C48 + 0x2a8);
+        }
+        *(void **)ctx = (void *)DVDLowSeek;
+        *(unsigned int *)(ctx + 4) = 1;
+        ctx[8] = 1;
+        i++;
+        freeDvdContext_80557F40 = i;
+        if (i >= 4) {
+            freeDvdContext_80557F40 = 0;
+        }
+    }
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if (i + 1 >= 4) {
+        freeCommandBuf_80557F3C = 0;
+    }
+    diCommand_80557F54[i * 0x20] = 0xab;
+    buf = freeCommandBuf_80557F3C;
+    *(unsigned int *)(diCommand_80557F54 + buf * 0x20 + 4) = 0;
+    if (IOS_IoctlAsync(DiFD, 0xab, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
+                       (void *)diRegValCache, 0x20, doTransactionCallback, ctx) != 0) {
+        OSReport(lbl_804C0C48 + 0xd00);
+        ctx[8] = 0;
+        return 0;
+    }
     return 1;
 }
 
@@ -1701,6 +1798,55 @@ extern unsigned long statusRegister[8];
 unsigned long DVDLowGetStatusRegister(void)
 {
     return statusRegister[0];
+}
+
+extern int DVDLowPrepareStatusRegister(void)
+{
+    extern unsigned char dvdContexts_804F6E60[];
+    extern unsigned int freeDvdContext_80557F40;
+    extern int requestInProgress_80557F38;
+    extern unsigned int freeCommandBuf_80557F3C;
+    extern unsigned char diCommand_80557F54[];
+    extern unsigned long statusRegister_804F6FE0[8];
+    extern int DiFD;
+    extern char lbl_804C0C48[];
+    unsigned char *ctx;
+    unsigned int i;
+    int result;
+
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if (freeCommandBuf_80557F3C >= 4) {
+        freeCommandBuf_80557F3C = 0;
+    }
+    diCommand_80557F54[freeCommandBuf_80557F3C * 0x20] = 0x95;
+    requestInProgress_80557F38 = 1;
+    i = freeDvdContext_80557F40;
+    ctx = dvdContexts_804F6E60 + i * 0x20;
+    if (ctx[8] != 0) {
+        OSReport(lbl_804C0C48 + 0x240);
+        OSReport(lbl_804C0C48 + 0x278);
+    } else {
+        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+            OSReport(lbl_804C0C48 + 0x2a8);
+        }
+        *(void **)ctx = (void *)DVDLowPrepareStatusRegister;
+        *(unsigned int *)(ctx + 4) = 1;
+        ctx[8] = 1;
+        i++;
+        freeDvdContext_80557F40 = i;
+        if (i >= 4) {
+            freeDvdContext_80557F40 = 0;
+        }
+    }
+    result = IOS_IoctlAsync(DiFD, 0x95, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
+                            (void *)statusRegister_804F6FE0, 0x20, doTransactionCallback, ctx);
+    if (result != 0) {
+        OSReport(lbl_804C0C48 + 0xdf4, result);
+        ctx[8] = 0;
+        return 0;
+    }
+    return 1;
 }
 
 extern unsigned long diRegValCache[8];
@@ -2031,9 +2177,10 @@ int VISetTimeToDimming(unsigned int time)
 
     g_current_time_to_dim_80557FF8 = time;
     enabled = OSDisableInterrupts();
-    mode = 1;
     if (CurrTvMode_80557FD0 <= 8) {
         mode = jumptable_804C203C[CurrTvMode_80557FD0]();
+    } else {
+        mode = 1;
     }
     OSRestoreInterrupts(enabled);
     if (mode != 1) {
@@ -2042,12 +2189,12 @@ int VISetTimeToDimming(unsigned int time)
         case 2: NEW_TIME_TO_DIMMING_80557F74 = 45000; break;
         default: NEW_TIME_TO_DIMMING_80557F74 = 60000; break;
         }
-    } else if (prev == 2) {
-        NEW_TIME_TO_DIMMING_80557F74 = 60000;
-    } else if (prev >= 1) {
-        NEW_TIME_TO_DIMMING_80557F74 = 30000;
     } else {
-        NEW_TIME_TO_DIMMING_80557F74 = 45000;
+        switch (g_current_time_to_dim_80557FF8) {
+        case 1: NEW_TIME_TO_DIMMING_80557F74 = 60000; break;
+        case 2: NEW_TIME_TO_DIMMING_80557F74 = 45000; break;
+        default: NEW_TIME_TO_DIMMING_80557F74 = 30000; break;
+        }
     }
     return prev;
 }
