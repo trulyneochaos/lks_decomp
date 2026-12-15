@@ -21,6 +21,7 @@ typedef struct Node {
     void *list;
     unsigned int key;
     struct Node *pad4;
+    unsigned int pad4b;
     unsigned int field38;
     int pad6;
     int state;
