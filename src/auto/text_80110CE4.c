@@ -22,4 +22,4 @@ extern char lbl_80466058[];
 extern char fn_8012D490[];
 extern char dtor_8012D5A8[];
 extern void OSReport(char *fmt, ...);
-extern void __construct_new_array(void *p, char *ctor, char *dtor, int size, int count, int a);
+extern void *__construct_new_array(void *p, char *ctor, char *dtor, int size, int count, int a);
