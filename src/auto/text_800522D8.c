@@ -22,7 +22,7 @@ int fn_80153EB4(int a, int b);
 void fn_80050034(void *self, void *pos);
 void fn_8004B924(void *p);
 extern short lbl_8055756C;
-extern char lbl_80557800[];
+extern void *lbl_80557800;
 
 void fn_800522D8(void *arg0, char *arg1)
 {
