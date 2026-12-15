@@ -330,7 +330,7 @@ static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, 
 chk2:
     if (r10 != 0)
         goto chk3;
-    if ((a & 0xF8000000) == 0x90000000)
+    if ((a & 0xF8000000) == (unsigned)-0x70000000)
         goto chk3;
     r9 = 0;
 chk3:
@@ -394,18 +394,26 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
         fn_803770D4_scale(mc, self);
         break;
     case 1:
-        PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(self + 0xac), v);
-        v[0] -= *(float *)(self + 0x7c);
-        v[1] -= *(float *)(self + 0x80);
-        v[2] -= *(float *)(self + 0x84);
-        if (PSVECMag(v) > *(float *)(self + 0x78)) {
+        if (*(float *)(self + 0x78) < lbl_8055ECB0) {
             fn_803770D4_scale(mb, self);
             fn_803770D4_scale(mc, self);
         } else {
-            float t = lbl_8055ECB4 * PSVECMag(v) / *(float *)(self + 0x78);
+            float mag;
 
-            fn_803770D4_lerp(mb, self, (int)t);
-            fn_803770D4_lerp(mc, self, (int)t);
+            PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(self + 0xac), v);
+            v[0] -= *(float *)(self + 0x7c);
+            v[1] -= *(float *)(self + 0x80);
+            v[2] -= *(float *)(self + 0x84);
+            mag = PSVECMag(v);
+            if (mag > *(float *)(self + 0x78)) {
+                fn_803770D4_scale(mb, self);
+                fn_803770D4_scale(mc, self);
+            } else {
+                int it = (int)(lbl_8055ECB4 * mag / *(float *)(self + 0x78));
+
+                fn_803770D4_lerp(mb, self, it);
+                fn_803770D4_lerp(mc, self, it);
+            }
         }
         break;
     default:
