@@ -342,9 +342,18 @@ public:
 
 // --- auto/text_80302874.c
 #pragma push
-extern char lbl_80489DFF[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-extern int __fpclassifyf(float);
+#pragma cplusplus on
+struct G3dAnm {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7(float f);
+};
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80302A20.c
