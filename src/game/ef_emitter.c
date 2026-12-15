@@ -73,6 +73,51 @@ void fn_8036E948(char *self)
     }
 }
 
+#pragma push
+extern char lbl_804972A4[];
+extern char lbl_80497281[];
+extern const float lbl_8055EBC4;
+extern const float lbl_8055EBDC;
+extern float PSVECSquareDistance(const void *, const void *);
+extern float FrSqrt__Q24nw4r4mathFf(float);
+extern void fn_8045BED0(const char *, int, const char *, ...);
+#pragma push
+float fn_80370708(void *self, const void *p, float f1, float f2, float f3)
+{
+    float sq;
+    float diff;
+    float c;
+    float a;
+    float b;
+    float lim;
+
+    diff = f1 - f2;
+    sq = PSVECSquareDistance(p, self);
+    if (!(sq >= lbl_8055EBC4)) {
+        fn_8045BED0(lbl_804972A4, 0x273, lbl_80497281);
+    }
+    if (sq <= lbl_8055EBC4) {
+        c = f1;
+    } else {
+        lim = sq * FrSqrt__Q24nw4r4mathFf(sq);
+        c = lim - f1;
+    }
+    a = diff * f3;
+    b = diff * f2;
+    if (a > c) {
+        return lbl_8055EBDC;
+    }
+    if (b < c) {
+        return lbl_8055EBC4;
+    }
+    lim = f1 - b;
+    if (lim == lbl_8055EBC4) {
+        return lbl_8055EBC4;
+    }
+    return lbl_8055EBDC - (c - a) / lim;
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_8036E948.c
@@ -196,30 +241,31 @@ void fn_80371924(char *self)
 {
     char *p;
     char *q;
+    char *r;
 
     *(unsigned char *)(self + 0x120) = 1;
-    p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, 0);
-    while (p != 0) {
+    for (p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, 0); p != 0;
+         p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, p)) {
         *(unsigned char *)(p + 0x8a) = 1;
         if (lbl_80557CB8 == (unsigned short)*(unsigned int *)(p + 8)) {
             lbl_80557CB8 = -1;
         }
-        p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, p);
     }
-    if (*(void **)(self + 0xbc) != 0) {
-        q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, 0);
-        while (q != 0) {
-            if (*(unsigned char *)(q + 0x120) == 0) {
-                char *r = *(char **)(q + 0xf4);
-                while (r != 0) {
-                    if (r == self) {
-                        *(unsigned char *)(q + 0x120) = 1;
-                    }
-                    r = *(char **)(r + 0xf4);
-                }
-            }
-            q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, q);
+    if (*(void **)(self + 0xbc) == 0) {
+        return;
+    }
+    for (q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, 0); q != 0;
+         q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, q)) {
+        if (*(unsigned char *)(q + 0x120) != 0) {
+            continue;
         }
+        r = *(char **)(q + 0xf4);
+        do {
+            if (r == self) {
+                *(unsigned char *)(q + 0x120) = 1;
+            }
+            r = *(char **)(r + 0xf4);
+        } while (r != 0);
     }
 }
 #pragma pop
@@ -274,5 +320,10 @@ void fn_80371A34(struct S_80371A34 *s, unsigned idx) {
 
 // --- auto/text_80371A98.c
 #pragma push
-
+typedef struct Ar80371A98 {
+    int field0;
+    int pad0;
+    void *arg;
+    unsigned char flag;
+} Ar80371A98;
 #pragma pop
