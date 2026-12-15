@@ -61,14 +61,17 @@ int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n) {
     unsigned int a;
     unsigned int b;
     unsigned int c;
+    unsigned int x;
     if ((int)(((old + 0x23) & 0xfffffffc) - limit) > 0) {
         return 0;
     }
     c = (old + 0x23) & 0xfffffffc;
     *size = c;
     if (old != 0) {
+        x = (unsigned int)&a;
         fn_80282C28(old);
     } else {
+        x = 0;
         fn_803C7660(0, 0, 0);
     }
     a = (*size + 0x1f) & 0xffffffe0;
@@ -82,6 +85,14 @@ int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n) {
     }
     return 0;
 }
+int fn_8028DF90(char **p)
+{
+    if (p[4] == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x28f, lbl_8047D2B8 + 0x2cb);
+    }
+    return (int)p[4];
+}
+
 #pragma pop
 
 // --- auto/text_8028D6BC.c
@@ -113,7 +124,9 @@ typedef struct S8028DFE0 {
 
 char *fn_8028DFE0(S8028DFE0 *self, unsigned int i)
 {
-    if (i >= self->count) {
+    unsigned int count = self->count;
+
+    if (i >= count) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x295, lbl_8047D2B8 + 0x28a, i, 0);
     }
     return self->items + i * 0x5c;
@@ -127,6 +140,20 @@ char *fn_8028DFE0(S8028DFE0 *self, unsigned int i)
 
 // --- auto/text_8028E1A4.c
 #pragma push
+typedef struct S8028E1A4_vt { char pad[0xc]; int (*f0c)(void *, int); int (*f10)(void *); } S8028E1A4_vt;
+typedef struct S8028E1A4_o { S8028E1A4_vt *vt; } S8028E1A4_o;
+typedef struct S8028E1A4_tbl { unsigned int count; struct { int a; int b; } e[1]; } S8028E1A4_tbl;
+typedef struct S8028E1A4 {
+    char pad[0x10];
+    S8028E1A4_o *a10;
+    S8028E1A4_tbl *a14;
+    S8028E1A4_o *a18;
+} S8028E1A4;
+extern char lbl_8047D2B8[];
+extern int fn_80289F6C(void *, int, void *);
+extern int fn_80289F74(void *, int, int, void *);
+extern int fn_80289F64(void *, int, int, void *);
+extern void fn_8045BED0(const char *, int, const char *, ...);
 
 #pragma pop
 
@@ -188,17 +215,29 @@ typedef struct Unk8028FF54 {
 
 void InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(char *p, unsigned int lo, unsigned int hi)
 {
-    unsigned int **list = (unsigned int **)(p + 0x14);
+    Unk8028FF54_Hdr *hdr = *(Unk8028FF54_Hdr **)(p + 0x14);
     unsigned int i;
+    Unk8028FF54_El *e;
 
-    if (*list == 0)
+    if (hdr == 0)
         return;
 
-    for (i = 0; i < (*list)[0]; i++) {
-        unsigned int *e = (unsigned int *)((char *)*list + i * 8);
-
-        if (lo <= e[1] && e[1] <= hi)
-            e[1] = 0;
+    i = 0;
+    e = hdr->arr;
+    while (i < hdr->count) {
+        if (lo > e->unk0) {
+            e++;
+            i++;
+            continue;
+        }
+        if (e->unk0 > hi) {
+            e++;
+            i++;
+            continue;
+        }
+        e->unk0 = 0;
+        e++;
+        i++;
     }
 }
 
@@ -209,13 +248,40 @@ void InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(Unk8028FF54 *p, 
     if (p->hdr == 0)
         return;
     for (i = 0; i < p->hdr->count; i++) {
-        if (a > p->hdr->arr[i].unk0)
-            continue;
-        if (p->hdr->arr[i].unk0 > b)
-            continue;
-        p->hdr->arr[i].unk0 = 0;
+        if (a <= p->hdr->arr[i].unk0 && p->hdr->arr[i].unk0 <= b)
+            p->hdr->arr[i].unk0 = 0;
     }
 }
+
+char lbl_8047D2B8[];
+extern int IsAvailable__Q34nw4r3snd12SoundArchiveCFv(void *);
+extern int fn_8028E1A4(void *, int);
+extern void fn_8029D494(void *, int);
+extern int fn_8029D640(void *, int, int);
+extern int fn_8029D7C0(void *, int, int, int);
+extern int ReadWaveInfo__Q44nw4r3snd6detail13WsdFileReaderCFiPQ44nw4r3snd6detail8WaveInfoPCv(void *, int, int, int);
+int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+{
+    int r31;
+    char buf[8];
+    if (*(int *)(*(int *)self + 0x10) == 0) {
+    } else if (!IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)*(int *)(*(int *)self + 0x10))) {
+        return 0;
+    }
+    if (*(int *)(*(int *)self + 0x10) == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x28f, lbl_8047D2B8 + 0x2cb);
+    }
+    r31 = fn_8028E1A4((void *)*(int *)(*(int *)self + 0x10), a8);
+    if (r31 == 0)
+        return 0;
+    fn_8029D494(buf, a5);
+    if (fn_8029D640(buf, a2, a6) == 0)
+        return 0;
+    if (fn_8029D7C0(buf, a3, a6, a7) == 0)
+        return 0;
+    return ReadWaveInfo__Q44nw4r3snd6detail13WsdFileReaderCFiPQ44nw4r3snd6detail8WaveInfoPCv(buf, *(int *)a3, a4, r31);
+}
+
 #pragma pop
 
 // --- auto/text_8028FFFC.c
