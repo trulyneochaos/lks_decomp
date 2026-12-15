@@ -3,7 +3,7 @@
 
 // --- auto/text_803506B8.c
 #pragma push
-
+typedef struct Vec3S { float x, y, z; } VecS;
 #pragma pop
 
 // --- auto/text_803508E0.c
@@ -273,46 +273,48 @@ extern float lbl_8055EA68;
 void fn_803521A8(float *out, int dir, float sin, float cos, float *m, float ty, float tx)
 {
     float h, q, f0, p, w;
-    float s0, c0, s1, c1, s2, c2, s3, s4, c4, s5, c5;
+    float a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11;
+    float b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11;
 
     if (dir == 0) {
         h = ty + tx;
         f0 = cos * sin;
         q = h - lbl_8055EA68;
-        q = tx * q;
         w = ty * tx;
-        h = cos * cos;
-        s0 = m[0] * sin;
-        c0 = m[1] * q;
-        c1 = m[2] * sin;
-        c2 = m[3] * q;
-        s1 = m[4] * sin;
-        s2 = m[5] * w;
-        c4 = m[5] * q;
-        c5 = m[6] * q;
-        s3 = m[8] * sin;
-        s4 = m[9] * sin;
-        s5 = m[10] * q;
-        out[0] = s0;
-        out[2] = s1;
-        out[4] = s3;
-        out[5] = tx * s2;
-        out[3] = m[3] * q;
-        out[8] = c1;
-        out[9] = s4;
-        out[10] = m[10] * sin;
-        out[11] = m[11] * q - m[10] * f0;
-        p = m[4] * sin - m[5] * f0;
-        out[4] = s3;
+        q = tx * q;
+        p = cos * cos;
+        a0 = m[0] * sin;
+        a1 = m[1] * q - m[0] * f0;
+        a2 = m[2] * sin;
+        a3 = m[3] * q - m[2] * f0;
+        a4 = m[4] * sin;
+        a5 = m[5] * w;
+        a6 = m[6] * q - m[4] * f0;
+        a7 = m[8] * sin;
+        a8 = m[9] * sin;
+        a9 = m[10] * q - m[8] * f0;
+        a10 = m[10] * sin;
+        a11 = m[11] * w;
+        out[0] = a0;
+        out[1] = a1;
+        out[2] = a2;
+        out[3] = a3;
+        out[4] = a4;
+        out[8] = a7;
+        out[9] = a8;
+        out[10] = a10;
+        out[0] = a4;
+        out[4] = a7;
+        out[5] = a6;
+        out[6] = a8;
+        out[7] = a9;
+        out[8] = a10;
+        out[9] = a11;
+        out[10] = a6;
     }
-    out[7] = tx + p;
-    out[0] = s0;
-    out[2] = s3;
-    out[5] = c5;
-    out[8] = c1;
-    out[10] = s5;
-    out[1] = c2;
-    out[6] = c4;
+    out[11] = m[11] * q - m[10] * w + m[10] * cos;
+    out[1] = m[6] * q + m[4] * w;
+    out[3] = m[2] * cos + m[4] * w;
 }
 extern char lbl_8048FB4C[];
 extern char lbl_80556EA0[];
