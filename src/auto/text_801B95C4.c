@@ -12,7 +12,7 @@ typedef struct {
     unsigned char m5[0x30];
     unsigned char m6[0x30];
     unsigned char idx;
-    unsigned char pad[3];
+    unsigned char pad[0xa7];
     float f144;
     float f148;
     unsigned int u14c;
