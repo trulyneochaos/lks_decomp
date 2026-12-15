@@ -11,7 +11,7 @@ public:
     virtual void r8() = 0; virtual void r9() = 0; virtual void r10() = 0; virtual void r11() = 0;
     virtual void r12() = 0; virtual void r13() = 0; virtual void r14() = 0; virtual int r15() = 0;
     virtual void r16() = 0; virtual void r17() = 0; virtual float getF() = 0;
-    virtual void r19() = 0; virtual int r20() = 0; virtual void r15x() = 0; virtual int r21() = 0;
+    virtual void r19() = 0; virtual int r20() = 0; virtual void r15x() = 0; virtual void r21y() = 0; virtual int r21() = 0;
 };
 extern int fn_vt0(void *); extern void fn_vt1(void *); extern void fn_vt2(void *); extern void fn_vt3(void *); extern void fn_vt4(void *);
 extern "C" unsigned short fn_80231534(void *);
