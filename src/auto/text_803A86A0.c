@@ -1351,7 +1351,6 @@ extern BootInfo *bootInfo_80557F08;
 void cbForStateReadingFST(void);
 extern char lbl_804C0248[];
 extern char lbl_80557114[];
-void cbForStateReadingFST(void);
 extern unsigned int NumInternalRetry;
 void stateDownRotation(void);
 
