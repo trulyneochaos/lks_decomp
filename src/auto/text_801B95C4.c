@@ -12,7 +12,7 @@ typedef struct {
     unsigned char m5[0x30];
     unsigned char m6[0x30];
     unsigned char idx;
-    unsigned char pad[0xa7];
+    unsigned char pad[3];
     float f144;
     float f148;
     unsigned int u14c;
@@ -20,6 +20,15 @@ typedef struct {
     unsigned char b[4];
     unsigned char c[4];
     unsigned char d[8];
+    unsigned char mid[0x30];
+    unsigned char f0[4];
+    unsigned char f1[4];
+    float ff4;
+    float ff8;
+    unsigned char g[4];
+    unsigned char h[4];
+    unsigned char i[4];
+    unsigned char j[4];
 } S801B97A4;
 
 typedef struct {
