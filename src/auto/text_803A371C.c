@@ -1288,7 +1288,7 @@ extern ResetCb ResetCallback_80557E04;
 extern int StmEhRegistered_80557DF8;
 extern int StmEhDesc_80557DF4;
 extern unsigned char StmEhInBuf_804F1B00[];
-extern unsigned char StmEhOutBuf_804F1B20[];
+extern int StmEhOutBuf_804F1B20[];
 extern void __OSDefaultResetCallback(void);
 extern int __OSStateEventHandler(int, void*);
 extern int lbl_805570D8;
@@ -1437,7 +1437,7 @@ extern int ResetDown_80557DE8;
 int __OSInitSTM(void)
 {
     int enabled;
-    int r;
+    int ret;
 
     PowerCallback_80557E00 = __OSDefaultPowerCallback;
     ResetCallback_80557E04 = __OSDefaultResetCallback;
@@ -1457,8 +1457,9 @@ int __OSInitSTM(void)
         return 0;
     }
     enabled = OSDisableInterrupts();
-    if (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20,
-                       StmEhOutBuf_804F1B20, 0x20, __OSStateEventHandler, 0) == 0) {
+    ret = IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20,
+                         StmEhOutBuf_804F1B20, 0x20, __OSStateEventHandler, 0);
+    if (ret == 0) {
         StmEhRegistered_80557DF8 = 1;
     } else {
         StmEhRegistered_80557DF8 = 0;
