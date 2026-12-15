@@ -25,7 +25,7 @@ static char *showNames(int idx, int *v, int out)
     names[0] = a;
     names[1] = b;
     names[2] = c;
-    sprintf(buf, lbl_8049D6D8, names[idx], names[0], names[0]);
+    sprintf(buf, lbl_8049D6D8, names[src ? idx : 0], names[0], names[0]);
     if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
