@@ -120,6 +120,92 @@ void fn_80444948(char *p, unsigned int i, char v) {
     *(char *)(p + 0xd8) = v;
 }
 
+#pragma cplusplus on
+extern float lbl_80495E10[];
+extern double lbl_80495E18[];
+extern "C" void fn_804497A8(void *, float);
+extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, int len, unsigned char *overflow, float limit)
+{
+    struct Reader { unsigned short *p; unsigned short (Reader::*next)(); };
+    struct Context { void *writer; unsigned short *p; float x, y; int flags; };
+    struct Rect { float left, top, right, bottom; };
+    struct Processor { virtual void a(); virtual void b(); virtual int process(Rect *, unsigned short, Context *); };
+    struct Font { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual int width(unsigned short); };
+    Context ctx = {w, start, 0, 0, 0};
+    Reader reader;
+    fn_804452F4((Rec *)&reader, (Rec *)fn_80448550(w));
+    float x = lbl_80495E10[0];
+    int space = 0;
+    unsigned short *prev = reader.p;
+    Rect *r = (Rect *)out;
+    r->right = r->left = x;
+    float h = fn_8044B2B8(w);
+    r->top = x > h ? h : x;
+    h = fn_8044B2B8(w);
+    r->bottom = lbl_80495E10[0] < h ? h : lbl_80495E10[0];
+    *overflow = 0;
+    reader.p = start;
+    Rect saved;
+    saved.left = r->left;
+    saved.top = r->top;
+    saved.right = r->right;
+    saved.bottom = r->bottom;
+    unsigned short ch = (reader.*reader.next)();
+    float zero = lbl_80495E10[0];
+    while (reader.p - start <= len) {
+        if (ch < 32) {
+            Rect box = {x, zero, zero, zero};
+            ctx.p = reader.p;
+            ctx.flags = !space;
+            fn_804497A8(w, x);
+            int op = ((Processor *)fn_8044B36C(w))->process(&box, ch, &ctx);
+            reader.p = ctx.p;
+            r->left = r->left > box.left ? box.left : r->left;
+            r->top = r->top > box.top ? box.top : r->top;
+            r->right = r->right < box.right ? box.right : r->right;
+            r->bottom = r->bottom < box.bottom ? box.bottom : r->bottom;
+            x = fn_804497D8(w);
+            if (r->right - r->left > limit) {
+                *overflow = 1;
+                break;
+            }
+            if (op == 4) return len;
+            if (op == 1) space = 0;
+            else if (op == 2) space = 1;
+            else if (op == 3) break;
+        } else {
+            if (space) x += fn_8044B354(w);
+            space = 1;
+            if (fn_80449650(w)) x += fn_80449658(w);
+            else {
+                float scale = fn_80449444(w);
+                x += ((Font *)fn_80448550(w))->width(ch) * scale;
+            }
+            r->left = r->left > x ? x : r->left;
+            r->right = r->right < x ? x : r->right;
+            if (r->right - r->left > limit) {
+                *overflow = 1;
+                break;
+            }
+        }
+        prev = reader.p;
+        ch = (reader.*reader.next)();
+        saved.left = r->left;
+        saved.top = r->top;
+        saved.right = r->right;
+        saved.bottom = r->bottom;
+    }
+    if (*overflow && prev) {
+        r->left = saved.left;
+        r->top = saved.top;
+        r->right = saved.right;
+        r->bottom = saved.bottom;
+        return prev - start;
+    }
+    return reader.p - start;
+}
+#pragma cplusplus reset
+
 void fn_804452F4(Rec *out, Rec *in) {
     V3 tmp = in->v;
     out->tag = 0;
