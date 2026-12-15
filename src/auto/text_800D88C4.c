@@ -9,6 +9,7 @@ typedef struct {
     u8 state;
     u8 pad1[0x7];
     u8 unk20;
+    u8 pad20;
     short unk22;
     u8 unk24;
     u8 unk25;
@@ -37,3 +38,76 @@ extern void fn_801B91C0(void *, float);
 extern float fn_8007235C(float);
 extern float lbl_80555584;
 extern float lbl_80559BC8;
+
+int fn_800D88C4(Self800D88C4 *self)
+{
+    void *obj;
+    short id;
+    u32 *p;
+    u8 d[4];
+
+    fn_8015371C();
+    if (fn_80153EB4((void *)self, self->unk22) != 0) {
+        if (self->unk24 != 0) {
+            u32 *a = self->unk28;
+            fn_801B9078(&a, 0);
+            self->unk25 = 0;
+            return 1;
+        }
+    }
+    switch (self->state) {
+    case 0:
+        obj = fn_801BB5A8();
+        id = fn_801BC2A8();
+        self->unk22 = id;
+        if (id == -1) {
+            return 1;
+        }
+        obj = fn_801BB5A8();
+        p = fn_801BC238(obj, id);
+        self->unk28 = p;
+        p[0x1c / 4] &= ~3;
+        {
+            u32 *a = self->unk28;
+            fn_801B9078(&a, 1);
+        }
+        self->state = self->state + 1;
+        fn_800D7EE8(self->unk3c, &self->unk2c);
+        {
+            u32 buf[3];
+            u32 *a = self->unk28;
+            buf[0] = self->unk2c;
+            buf[1] = self->unk34;
+            buf[2] = self->unk38;
+            fn_801B90D4(&a, buf, 1);
+        }
+        {
+            u32 *a = self->unk28;
+            d[0] = self->unk3c[0];
+            d[1] = self->unk3c[1];
+            d[2] = self->unk3c[2];
+            d[3] = self->unk3c[3];
+            fn_801B9188(&a, d, 1);
+        }
+        {
+            u32 *a = self->unk28;
+            fn_801B91D4(&a, self->unk34);
+        }
+        {
+            u32 *a = self->unk28;
+            fn_801B9078(&a, 1);
+        }
+        {
+            u32 *a = self->unk28;
+            fn_801B91C0(&a, self->unk38);
+        }
+        self->unk30 = fn_8007235C(lbl_80559BC8 + self->unk30);
+        if (self->unk22 <= -1) {
+            return 1;
+        }
+        break;
+    case 1:
+        break;
+    }
+    return 2;
+}
