@@ -2212,14 +2212,15 @@ extern unsigned int* const __GXData;
 extern void* memset(void*, int, unsigned long);
 extern double lbl_8055F098;
 extern unsigned int lbl_8055F094;
-typedef struct GXTexObjImpl {
+typedef struct {
     unsigned int mode0;
     unsigned int mode1;
     unsigned int image0;
     unsigned int image3;
-    void* userData;
-    unsigned int fmt;
+    unsigned int pad10;
+    void* data;
     unsigned int tlutName;
+    int pad1c;
     unsigned short loadCnt;
     unsigned char loadFmt;
     unsigned char flags;
