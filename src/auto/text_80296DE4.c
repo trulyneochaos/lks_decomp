@@ -9,25 +9,34 @@ typedef struct {
 
 extern char lbl_804AA7E0[];
 extern float lbl_8055D128;
+
+static Lerp4 *S80296DE4_setup(Lerp4 *p)
+{
+    p->a = lbl_8055D128;
+    p->b = lbl_8055D128;
+    p->c = 0;
+    p->d = 0;
+    return p + 1;
+}
 void fn_80279B7C(void *self, void *a, void *b);
 void *fn_802939E4(void *self);
 void *fn_80296DE4(char *self, void *a, void *b)
 {
+    Lerp4 *p;
+    float f;
+
     fn_80279B7C(self, a, b);
     *(void **)self = lbl_804AA7E0;
     fn_802939E4(self + 0x100);
     *(int *)(self + 0xe34) = 0;
     *(void **)(self + 0xe38) = a;
-    {
-        Lerp4 *l = (Lerp4 *)(self + 0xe3c);
-        int i;
-        for (i = 0; i < 8; i++) {
-            l->a = lbl_8055D128;
-            l->b = lbl_8055D128;
-            l->c = 0;
-            l->d = 0;
-            l++;
-        }
+    f = lbl_8055D128;
+    p = (Lerp4 *)(self + 0xe3c);
+    for (; p < (Lerp4 *)(self + 0xebc); p++) {
+        p->a = f;
+        p->b = f;
+        p->c = 0;
+        p->d = 0;
     }
     return self;
 }
