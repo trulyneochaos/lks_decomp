@@ -56,8 +56,7 @@ void fn_8022D158(char *self)
         if (*s != 0) {
             *(int *)(e + 0xcc) = fn_802CA488(p, i);
             *(int *)(e + 0xd0) = fn_802CA498(p, i);
-            sprintf(e + 0xe0, lbl_80476415 + 0x74, lbl_80476415 + 0x7b,
-                    fn_802CA4A8(p, i), lbl_80476415 + 0x93);
+            sprintf(e + 0xe0, lbl_80476415 + 0x74, lbl_80476415 + 0x7b, fn_802CA4A8(p, i), lbl_80476415 + 0x93);
             *(int *)(e + 0xd8) = fn_802CA4A8(p, i);
         } else {
             *(int *)(e + 0xcc) = fn_8019B69C(fn_8019BAA0(), 0x109);
