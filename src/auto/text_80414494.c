@@ -2963,6 +2963,7 @@ void _intrBlkCtrlIsoCb(void *arg, unsigned char *cb)
 {
     const char *messages = lbl_804CE658;
     unsigned int i;
+    void **p = (void **)cb;
 
     USB_LOG(messages + 0x88, arg);
     USB_LOG(messages + 0xa8, *(unsigned int *)(cb + 0x34));
@@ -2973,6 +2974,7 @@ void _intrBlkCtrlIsoCb(void *arg, unsigned char *cb)
     } else {
         for (i = 0; i < *(unsigned int *)(cb + 0x34); i++) {
             void *buf = *(void **)(cb + 0x14 + i * 4);
+            p = (void **)(cb + 0x14 + i * 4);
             USB_LOG(messages + 0xf0, i, buf);
             if (buf != 0) {
                 int err = iosFree(hId_80557478, buf);
@@ -3001,6 +3003,15 @@ extern int IOS_Open(const char *, unsigned int);
 extern void USB_ERR(const char *, ...);
 extern void USB_LOG(const char *, ...);
 extern int snprintf(char *, unsigned long, const char *, ...);
+typedef struct {
+    void (*closing)(void *, void *);
+    void (*closeCb)(void *, void *, void *);
+    void *arg;
+    int fieldC;
+    void *buf;
+    unsigned char pad[0x34 - 0x18];
+    unsigned int count;
+} ISO_CB_80414;
 int IUSB_OpenDeviceIds(const char *path, unsigned short vid, unsigned short pid, int *fd)
 {
     char *id = 0;
@@ -3199,9 +3210,10 @@ void WPADiCheckContInputs(int chan)
     } else if (_sleepTime > 0) {
         long long now = __OSGetSystemTime();
         long long diffTicks = now - *(long long *)(p_wpd + 0x8f0);
-        unsigned int tbu = *(unsigned int *)0x800000f8;
-        int sec = (int)(diffTicks / (long long)(tbu >> 2));
+        unsigned int ticksPerSec = *(unsigned int *)0x800000f8;
+        int sec = (int)(diffTicks / (long long)(ticksPerSec >> 2));
         if (sec > 60 * _sleepTime) {
+            index = chan;
             p_wpd = _wpdcb[chan];
             enable = OSDisableInterrupts();
             ch = *(int *)(p_wpd + 0x8bc);
