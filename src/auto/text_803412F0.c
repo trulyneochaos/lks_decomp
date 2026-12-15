@@ -63,4 +63,4 @@ void fn_803412F0(char *self, void *arg)
         }
     }
 }
-struct Vec3 { float x, y, z; };
+
