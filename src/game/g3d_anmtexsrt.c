@@ -723,7 +723,27 @@ static inline int IsValidPtr(const void *p)
 
 // --- auto/text_80309B3C.c
 #pragma push
-
+#pragma inline_depth off
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+struct AnmTexSrt_G3dProcArgs {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+};
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80309CF4.c
