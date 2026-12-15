@@ -5,7 +5,7 @@ typedef struct { float x, y, z; } V3;
 struct Obj800929C4 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(float *); };
 #pragma cplusplus reset
 
-extern char lbl_80557568[];
+extern void *lbl_80557568;
 extern const float lbl_80558D30, lbl_80558D34, lbl_80558D38, lbl_80558D3C, lbl_80558D40, lbl_80558D44, lbl_80558D48, lbl_80558D4C, lbl_80558D50, lbl_80558D54, lbl_80558D58, lbl_80558D5C, lbl_80558D60;
 extern void *fn_80056288(void *);
 extern void fn_8004CCE0(float *, float, float, float);
