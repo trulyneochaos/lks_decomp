@@ -1179,6 +1179,8 @@ void OSYieldThread(void)
 
 extern volatile int RunQueueHint_80557DD4;
 extern int SelectThread(int);
+extern void UnsetRun(char *thread);
+extern char RunQueue_804F1410[];
 void __OSUnlockAllMutex(char *);
 typedef struct OSThread {
     struct OSThread* next;
