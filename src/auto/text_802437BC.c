@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef float Mtx34[3][4];
+typedef struct { Mtx34 m; } Mtx34S;
 typedef struct Node802437BC {
     unsigned char pad0[4];
     unsigned short id;
