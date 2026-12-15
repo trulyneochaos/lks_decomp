@@ -41,17 +41,17 @@ int fn_80147324(char *self)
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
         ((void (*)(void *, float *))vt[0xc])(o, v);
-        f1 = fn_80451410(lbl_8055A8E8 * spd);
-        v[0] = v[0] + f0 * f1;
-        f1 = fn_80451478(lbl_8055A8E8 * spd);
-        v[2] = f0 * f1 + v[2];
+        {
+            struct { float x, y, z; } t;
+            t.x = v[0] + f0 * fn_80451410(lbl_8055A8E8 * spd);
+            t.y = v[1];
+            t.z = v[2] + f0 * fn_80451478(lbl_8055A8E8 * spd);
+            v[0] = t.x; v[1] = t.y; v[2] = t.z;
+        }
         fn_80147A8C(self, (const char *)v, 0);
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
         ((void (*)(void *, float, float))vt[0x2a])(o, lbl_8055A8D0, lbl_8055A918);
-        o = *(void **)(self + 0x10);
-        vt = *(void ***)o;
-        ((void (*)(void *, int))vt[7])(o, 0);
         *(int *)(self + 0xd4) = *(int *)(self + 0xd4) + 1;
         break;
     }
