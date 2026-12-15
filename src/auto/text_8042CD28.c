@@ -3635,16 +3635,5 @@ void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
 void __THPDecompressiMCURowNxN(void);
 
-typedef struct ARCNodeARCNode { unsigned int flags; unsigned int offset; unsigned int size; } ARCNodeARCNode;
-typedef struct ARCHandleARC ARCHandleARC;
-struct ARCHandleARC { unsigned int *archiveStart; ARCNodeARCNode *nodes; unsigned int *dirStringTable; unsigned int *entryNum; unsigned int *fileTable; unsigned int *fileStringTable; unsigned int *fileLengthTable; };
-extern ARCHandleARC *lbl_804D1B00[];
-extern ARCHandleARC *lbl_804D1B04[];
-static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
-{
-    unsigned int i;
-    for (i = maxlen; i != 0 && *src != '\0'; --i) {
-        *dst++ = *src++;
-    }
-    return maxlen - i;
-}
+extern unsigned char *lbl_804D1B00[];
+extern char *lbl_804D1B04[];
