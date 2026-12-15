@@ -373,6 +373,13 @@ void CalcEmission__Q34nw4r2ef7EmitterFv(char *self)
 }
 
 #pragma push
+extern const float lbl_8055EBE8;
+extern float fn_80380150(char *, int);
+extern void fn_803800A8(void *, void *, void *);
+extern void fn_80380020(void *, const void *, const void *);
+extern void fn_8037E3A0(void *, void *);
+extern void fn_80371924(void *);
+typedef struct M34 { float m[12]; } M34;
 void fn_803711D4(char *self)
 {
     *(char *)(self + 0x120) = 1;
