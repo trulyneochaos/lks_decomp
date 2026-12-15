@@ -8,7 +8,7 @@ extern char lbl_80468040[];
 extern void __ct__9CPackInfoFv(void *);
 extern void SetPackFile__9CPackInfoFPc(void *, int, int);
 extern void __dt__9CPackInfoFv(void *, int);
-extern void fn_8015E138(void *, void *);
+extern void fn_8015E138(void *, void *, int);
 extern void __ct__Q29CPackInfo16PackHeaderAccessFv(void *);
 extern int equals__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(void *, void *);
 extern void __dt__Q29CPackInfo16PackHeaderAccessFv(void *, int);
