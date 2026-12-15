@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { int n[4]; } NameTbl801F;
-#pragma global_optimizer off
 typedef struct { int type; int id; int kind; int *slot; } Arg801F;
 
 extern char lbl_8049D6D8[];
