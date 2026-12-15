@@ -297,33 +297,31 @@ struct DtorObj {
 };
 extern "C" void fn_8043DB50(void);
 struct Tmp { unsigned char pad[0xfd]; unsigned char flags; unsigned char pad2[2]; };
-extern "C" void fn_804446F8(DtorObj *self, int deleting)
+extern "C" void fn_804446F8(char *self, int deleting)
 {
     if (self == 0)
         return;
     *(void **)self = lbl_804D338C;
-    if ((*(unsigned char *)((char *)self + 0x100) & 2) != 0) {
-        (*(DtorObj **)((char *)self + 0xe0))->v2();
-        MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0xe0));
-        *(unsigned char *)((char *)self + 0x100) &= ~0xc0;
-        *(void **)((char *)self + 0xe0) = 0;
+    Tmp *t = (Tmp *)self;
+    if (((t->flags << 24) & 0x40000000) != 0) {
+        (*(DtorObj **)(self + 0xe0))->v2();
+        MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)(self + 0xe0));
+        t->flags &= ~0xc0;
+        *(void **)(self + 0xe0) = 0;
     } else {
-        (*(DtorObj **)((char *)self + 0xe0))->v0();
-        (*(DtorObj **)((char *)self + 0xe0))->v1();
+        (*(DtorObj **)(self + 0xe0))->v0();
+        (*(DtorObj **)(self + 0xe0))->v1();
         float f2 = (float)(MEMGetArena() - 0x80000000u);
-        unsigned int g = (unsigned int)MEMGetArena();
-        double d = *(double *)((char *)(*(char **)((char *)self + 0xe0)) + 0x5e18);
-        (*(DtorObj **)((char *)self + 0xe0))->v1();
-        *(float *)((char *)self + 0xe8) = f2;
-        *(float *)((char *)self + 0xe4) = (float)((double)((float)(g - 0x80000000u)) - d);
+        *(float *)(self + 0xe8) = f2;
+        *(float *)(self + 0xe4) = (float)((double)((float)(MEMGetArena() - 0x80000000u)) - *(double *)(*(char **)(self + 0xe0) + 0x5e18));
     }
-    if (*(void **)((char *)self + 0x28) != 0 && *(unsigned char *)(*(char **)((char *)self + 0x28) + 0x54) == 0) {
-        (*(DtorObj **)((char *)self + 0x28))->v2();
-        MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x28));
-        *(void **)((char *)self + 0x28) = 0;
+    if (*(void **)(self + 0x28) != 0 && *(unsigned char *)(*(char **)(self + 0x28) + 0x54) == 0) {
+        (*(DtorObj **)(self + 0x28))->v2();
+        MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)(self + 0x28));
+        *(void **)(self + 0x28) = 0;
     }
-    self->v13();
-    __destroy_arr((char *)self + 0xd8, fn_8043DB50, 4, 2);
+    ((DtorObj *)self)->v13();
+    __destroy_arr(self + 0xd8, fn_8043DB50, 4, 2);
     fn_80442FB4(self, 0);
     if (deleting > 0)
         __dl__FPv(self);
