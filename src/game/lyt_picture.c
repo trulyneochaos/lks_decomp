@@ -24,6 +24,45 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+extern "C" {
+extern void fn_803885C8(void *);
+extern void __construct_array(void *p, void *ctor, void *dtor, int a, int b);
+extern void fn_80166378(void);
+extern void __ct__Q44nw4r3lyt6detail11TexCoordAryFv(void *);
+extern void fn_80382734(void *, int);
+extern void fn_80382A3C(void *, void *);
+extern void *MEMAllocFromAllocator(void *, int);
+extern void fn_803852AC(void *, void *, void *);
+}
+extern "C" void *fn_80389808(char *self, char *res, int *blk)
+{
+    unsigned char n;
+    char *p;
+    char *obj;
+
+    fn_803885C8(self);
+    *(int **)self = lbl_804B1970;
+    __construct_array(self + 0xd8, (void *)fn_80166378, (void *)dtor_8004B298, 4, 4);
+    __ct__Q44nw4r3lyt6detail11TexCoordAryFv(self + 0xe8);
+    n = res[0x5e];
+    if (n > 8)
+        n = 8;
+    if (n != 0)
+        fn_80382734(self + 0xe8, n);
+    *(int *)(self + 0xd8) = *(int *)(res + 0x4c);
+    *(int *)(self + 0xdc) = *(int *)(res + 0x50);
+    *(int *)(self + 0xe0) = *(int *)(res + 0x54);
+    *(int *)(self + 0xe4) = *(int *)(res + 0x58);
+    if (n != 0 && self[0xe8] != 0)
+        fn_80382A3C(self + 0xe8, res + 0x60);
+    p = (char *)blk[2] + blk[3 + *(unsigned short *)(res + 0x5c)];
+    obj = (char *)MEMAllocFromAllocator(*(void **)&mspAllocator__Q34nw4r3lyt6Layout, 0x5c);
+    if (obj != 0)
+        fn_803852AC(obj, p, blk);
+    *(char **)(self + 0x28) = obj;
+    return self;
+}
+
 extern "C" void *fn_803899B0(void *self, int flag)
 {
     if (self != 0) {
@@ -31,8 +70,10 @@ extern "C" void *fn_803899B0(void *self, int flag)
         *(int **)self = lbl_804B1970;
         if (p != 0) {
             if (*(unsigned char *)((char *)p + 0x59) == 0) {
-                ((Base803899B0 *)p)->s08(-1);
-                MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, p);
+                if (p != 0) {
+                    ((Base803899B0 *)p)->s08(-1);
+                }
+                MEMFreeToAllocator(*(void **)&mspAllocator__Q34nw4r3lyt6Layout, p);
                 *(int **)((char *)self + 0x28) = 0;
             }
         }
