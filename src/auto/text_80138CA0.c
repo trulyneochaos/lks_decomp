@@ -5,12 +5,13 @@
 
 typedef struct Entry Entry;
 struct Entry {
-    char pad[0x10];
-    unsigned char pad10;
-    char pad11[3];
+    char pad[0x11];
+    unsigned char flag11;
+    char pad12[2];
     short id14;
-    unsigned char flag16;
 };
+
+#define flag16 flag11
 
 extern char *lbl_80557800;
 extern unsigned char lbl_805577D0;
@@ -34,33 +35,44 @@ extern int fn_80138E64(void);
 void fn_80138CA0(char *self)
 {
     Entry *entry;
+    Entry *ent;
+    Entry *src;
+    int v;
     char *slot;
+    short id;
     short ids[2];
     int i;
     int n;
 
     if (fn_8014E8EC(lbl_80557800, *(short *)(self + 0x6)) != 0) {
         lbl_805577D0 = fn_8014D0B8();
-        lbl_805577D4 = *(short *)(self + 0x6);
-        ids[0] = *(short *)(self + 0xa);
+        v = *(short *)(self + 0x6);
+        lbl_805577D4 = v;
+        id = *(short *)(self + 0xa);
+        ids[0] = id;
         ids[1] = lbl_8055AA38;
         fn_8014A978();
-        entry = fn_8014B214(fn_8014A978(), ids[0]);
-        if (entry != 0) {
-            if (fn_8014994C(entry) == 1 || fn_8014994C(entry) == 2) {
+        ent = fn_8014B214(fn_8014A978(), id);
+        if (ent != 0) {
+            if (fn_8014994C(ent) == 1 || fn_8014994C(ent) == 2) {
                 ids[0] = *(short *)(self + 0xa);
-                ids[1] = fn_80149978(entry, 0);
-                fn_80149978(entry, 1);
+                ids[1] = fn_80149978(ent, 0);
             }
             n = (int)fn_8014A978();
             for (i = 0; i < 2; i++) {
-                Entry *e = fn_8014B214((void *)n, ids[i]);
-                if (e != 0) {
-                    entry = *(Entry **)(self + 0x23c + i * 4);
-                    fn_8014A394(e, entry == 0 || entry->flag16 != 0,
-                                entry == 0 ? 1 : entry->id14);
+                entry = fn_8014B214((void *)n, ids[i]);
+                if (entry != 0) {
+                    src = *(Entry **)(self + 0x23c + i * 4);
+                    v = 1;
+                    if (src != 0) {
+                        id = src->id14;
+                        v = 0;
+                        if (src->flag16 != 0)
+                            v = 1;
+                    }
+                    fn_8014A394(entry, v, id);
                     if (*(unsigned char *)(self + 0x429) != 0) {
-                        fn_80148974(e);
+                        fn_80148974(entry);
                         *(unsigned char *)(self + 0x429) = 0;
                     }
                 }
