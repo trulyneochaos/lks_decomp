@@ -23,7 +23,7 @@ extern char lbl_804972A4[];
 extern char lbl_80497281[];
 extern float Atan2FIdx__Q24nw4r4mathFff(float, float);
 extern float PSVECMag(const Vec *);
-extern float PSVECSquareDistance(float *, float *);
+extern float PSVECSquareDistance(Vec *, Vec *);
 extern float FrSqrt__Q24nw4r4mathFf(float);
 extern int __fpclassifyf(float);
 extern void OSReport(const char *, ...);
