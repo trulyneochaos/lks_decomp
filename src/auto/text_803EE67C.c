@@ -2169,7 +2169,7 @@ extern void bta_hh_api_enable(void);
 extern void bta_hh_api_disable(void);
 extern void bta_hh_disc_cmpl(void);
 extern void bta_hh_get_acl_q_info(void);
-extern void *bta_hh_find_cb(void *);
+extern void *bta_hh_find_cb(unsigned char *);
 extern char lbl_804C9814[];
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
 {
