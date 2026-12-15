@@ -119,7 +119,7 @@ public:
     virtual void v113();
     virtual void v114();
     virtual void v115();
-    virtual void v116();
+    
     virtual void v117();
     virtual void v118();
     virtual void v119();
@@ -251,7 +251,7 @@ extern "C" Obj *fn_8011BBC8(Obj *o) {
     fn_80110534(o);
     *(char **)o = lbl_8049D1C8;
     ((char **)o)[3] = lbl_8049D1C8 + 0x134;
-    o->v117();
+    (*(void (**)(Obj *))(*(int *)o + 0x1d8))(o);
     ((char *)o)[0x732] = 1;
     ((int *)o)[0xaec / 4] = 0;
     return o;
