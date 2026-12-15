@@ -341,7 +341,9 @@ public:
 
 // --- auto/text_80302874.c
 #pragma push
-
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern int __fpclassifyf(float);
 #pragma pop
 
 // --- auto/text_80302A20.c
