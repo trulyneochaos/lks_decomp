@@ -1686,6 +1686,31 @@ void fn_803EBD30(void** p) {
         *p = 0;
     }
 }
+
+void bta_dm_enable(unsigned char* p_data)
+{
+    unsigned char dc[3];
+
+    memset(bta_dm_search_cb, 0, 0x7c);
+    memset(bta_dm_conn_srvcs, 0, 0x2e);
+    memcpy(dc, &lbl_80495448, 3);
+    BTM_SetDeviceClass(dc);
+    ((BtaDmCbHdr*)bta_dm_cb)->sec_cback = *(void (**)(int, void*))(p_data + 8);
+    BTM_SecRegister((unsigned int*)bta_security);
+    BTM_SetDefaultLinkSuperTout(lbl_80495448.link_timeout);
+    BTM_WritePageTimeout(lbl_80495448.page_timeout);
+    BTM_SetDefaultLinkPolicy(lbl_80495448.link_policy);
+    BTM_AclRegisterForChanges((int)bta_dm_acl_change_cback);
+    BTM_ReadLocalDeviceAddr(bta_dm_local_addr_cback);
+    bta_sys_rm_register((unsigned int)bta_dm_rm_cback);
+    bta_sys_compress_register((unsigned int)bta_dm_compress_cback);
+    bta_dm_init_pm();
+    memset(bta_dm_compress_srvcs_tbl, 0, 0x2d);
+    bta_sys_compress_register((unsigned int)bta_dm_compress_cback);
+    L2CA_RegisterCompression();
+    WBT_ExtCreateRecord();
+}
+
 #pragma dont_inline reset
 
 void bta_dm_disable(void)
@@ -1972,6 +1997,41 @@ void bta_dm_inq_cmpl_cb(unsigned char* self) {
 void bta_dm_service_search_remname_cback(int a, int b, void* c) {
     strncpy(bta_dm_search_cb + 0x20, c, 0x1f);
     BTM_SecDeleteRmtNameNotifyCallback(bta_dm_service_search_remname_cback);
+}
+
+extern int BTM_ReadRemoteDeviceName(unsigned char*, void*);
+void bta_dm_disc_remname_cback(unsigned char* a);
+void bta_dm_discover(unsigned char* p)
+{
+    unsigned short* msg;
+    int x;
+    *(int*)bta_dm_search_cb = *(int*)(p + 0x14);
+    *(int*)(bta_dm_search_cb + 8) = *(int*)(p + 0x10);
+    *(int*)(bta_dm_search_cb + 0xc) = *(int*)(p + 0x10);
+    bta_dm_search_cb[0x70] = 0;
+    *(int*)(bta_dm_search_cb + 0x10) = 0;
+    bta_dm_search_cb[0x20] = 0;
+    BTM_SecAddRmtNameNotifyCallback((unsigned int)bta_dm_service_search_remname_cback);
+    bdcpy(bta_dm_search_cb + 0x1a, p + 8);
+    if (*(int*)(bta_dm_search_cb + 8) != 0) {
+        bta_dm_find_services(bta_dm_search_cb + 0x1a);
+    } else {
+        x = *(unsigned short*)(btm_cb + 0x64c);
+        if (x < 0x7530) {
+            bta_sys_start_timer((int)(bta_dm_search_cb + 0x58), 0x205, x + 0x64);
+        }
+        if ((unsigned char)BTM_ReadRemoteDeviceName(bta_dm_search_cb + 0x1a, bta_dm_disc_remname_cback) == 1) {
+            return;
+        }
+        bta_sys_stop_timer((int)(bta_dm_search_cb + 0x58));
+        msg = GKI_getbuf(0x110);
+        if (msg != 0) {
+            bdcpy((unsigned char*)(msg + 4), bta_dm_search_cb + 0x1a);
+            ((unsigned char*)msg)[0xe] = 0;
+            *msg = 0x204;
+            bta_sys_sendmsg(msg);
+        }
+    }
 }
 
 #pragma push
