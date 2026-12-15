@@ -5,6 +5,14 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
+struct CFile {
+    char pad[0x10];
+    int (*unk10)(struct CFile *, unsigned int, int);
+};
+struct CObj {
+    char pad[0x10];
+    int (*unk10)(struct CObj *, unsigned int, int);
+};
 extern void fn_8029EE30(void);
 extern void *fn_80059AB4(void);
 extern void *fn_8005DFDC(void *);
