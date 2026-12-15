@@ -2454,6 +2454,45 @@ void btm_sec_update_clock_offset(unsigned int id, unsigned short v) {
     }
 }
 
+extern unsigned char btm_initiate_rem_name(unsigned char *bda, int a, int b, int c, int d);
+unsigned char btm_sec_start_authorization(unsigned char *p)
+{
+    unsigned char *name = 0;
+    unsigned char cls;
+    unsigned char saved;
+
+    if ((p[0x76] & 8) || *(unsigned short *)(p + 0x18) == 0xffff) {
+        unsigned char *rec;
+        if (*(void **)(btm_cb + 0x190c) == 0)
+            return 4;
+        rec = *(unsigned char **)p;
+        if (rec != 0) {
+            if (p[0x80] != 0)
+                name = rec + 0x10;
+            else
+                name = rec + 0x26;
+            cls = rec[0xf];
+        } else {
+            cls = 0;
+        }
+        p[0x7f] = 4;
+        {
+            unsigned char r = (*(unsigned char (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, unsigned char, unsigned char))(btm_cb + 0x190c))(p + 0x1c, p + 0x22, p + 0x35, name, cls, p[0x80]);
+            if (r == 0) {
+                unsigned char f = p[0x76];
+                p[0x7f] = 0;
+                p[0x76] = f | 1;
+            }
+            return r;
+        }
+    }
+    saved = p[0x7f];
+    p[0x7f] = 3;
+    if (btm_initiate_rem_name(p + 0x1c, 0, 2, 0x1e, 0) != 1)
+        p[0x7f] = saved;
+    return 1;
+}
+
 extern unsigned char btm_sec_execute_procedure(unsigned char *);
 extern unsigned char lbl_804CB29C[];
 extern void LogMsg_0(int, const char *);
