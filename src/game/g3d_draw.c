@@ -52,8 +52,12 @@ typedef struct {
 
 extern char lbl_804983C2[];
 extern char lbl_804983A8[];
+extern char lbl_80497136[];
+extern char lbl_8049711C[];
 extern char lbl_805550C8;
 extern char lbl_80556B5C;
+extern char lbl_80554F0C;
+extern char lbl_80556B40;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_80314BE0(unsigned int *a, unsigned int *b, int c, int d, int e, unsigned int f, int g);
 extern int fn_80337DA0(unsigned int *self, unsigned int a);
