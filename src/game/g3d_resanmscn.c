@@ -173,7 +173,7 @@ void *fn_8032E224(void *self, unsigned int idx)
     }
     flags = *(unsigned int *)tbl;
     ok = 1;
-    if ((flags & 0xff000000) != 0x80000000) ok = 0;
+    if ((flags & 0xff000000) == 0x80000000) ok = 0;
     r4 = 1; r5 = 1; r7 = 1; r8 = 1; r9 = 1; r10 = 1;
     if ((flags & 0xff800000) == 0x7f000000) r10 = 0;
     if ((flags & 0xf8000000) == 0x70000000) r9 = 0;
