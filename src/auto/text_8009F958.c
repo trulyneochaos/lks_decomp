@@ -35,4 +35,4 @@ void fn_8009F958(void* self, const char* str)
     }
     fn_80457D48(self, str, strlen(str));
 }
-#pragma use_lmw_stmw on
+
