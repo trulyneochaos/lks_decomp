@@ -43,7 +43,7 @@ int fn_802B3220(char *self, char *file, int size)
     if (file == 0) {
         return 0;
     }
-    *(int *)pack = (int)file;
+    *(char **)self = file;
     __ct__9CPackInfoFv(pack);
     if (SetPackFile__9CPackInfoFPc(pack, file, size) == 0) {
         OSReport(lbl_804826D8, lbl_804826D8 + 0x66, 0x22, lbl_804AB6F0);
