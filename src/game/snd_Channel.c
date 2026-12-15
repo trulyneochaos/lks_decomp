@@ -24,8 +24,10 @@ extern void fn_80299C8C(void *);
 extern void fn_80299908(void *);
 extern void fn_80280528(void *, int, int);
 extern void fn_8027BE34(void *, int);
-#define fn_8027BE34 fn_8027BE34_BCA0
 #pragma pop
+#define fn_8027BE34 fn_8027BE34_BCA0
+#define lbl_804A8F54 lbl_804A8F54_BCA0
+#define lbl_804A8F30 lbl_804A8F30_BCA0
 
 // --- auto/text_8027BCA0.c
 #pragma push
