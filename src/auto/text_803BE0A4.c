@@ -211,6 +211,7 @@ extern unsigned int CPUFifo[];
 extern unsigned int GPFifo[];
 extern unsigned char CPUFifoReady;
 extern unsigned char GPFifoReady;
+extern unsigned char CPUFifoReady_80558210;
 void GXCPInterruptHandler(short, void*);
 extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
@@ -2076,8 +2077,8 @@ void __GXCleanGPFifo(void)
         *(volatile unsigned short*)((char*)__cpReg + 0x34) = (unsigned short)fifo[6];
         *(volatile unsigned short*)((char*)__cpReg + 0x38) = (unsigned short)fifo[5];
         *(volatile unsigned short*)((char*)__cpReg + 0x32) = (unsigned short)((int)fifo[7] >> 16);
-        *(volatile unsigned short*)((char*)__cpReg + 0x36) = (unsigned short)((fifo[6] >> 2) & 0x3fff);
-        *(volatile unsigned short*)((char*)__cpReg + 0x3a) = (unsigned short)((fifo[5] >> 2) & 0x3fff);
+        *(volatile unsigned short*)((char*)__cpReg + 0x36) = (unsigned short)(fifo[6] >> 16 & 0x3fff);
+        *(volatile unsigned short*)((char*)__cpReg + 0x3a) = (unsigned short)(fifo[5] >> 16 & 0x3fff);
         PPCSync();
         if (CPGPLinked_80558228 != 0)
         {
@@ -2087,23 +2088,18 @@ void __GXCleanGPFifo(void)
             cpufifo[6] = b;
             cpufifo[7] = fifo[7];
             *(volatile unsigned int*)((char*)__piReg + 0x14) = b;
-            v = g[2] | 4;
-            g[2] = v & ~9;
-            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)(v & ~9);
-            v = g[2] | 0x10;
-            g[2] = v;
-            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)v;
-            v = g[2] & ~6;
-            g[2] = v;
-            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)v;
+            g[2] = (g[2] | 4) & ~(4 | 1);
+            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
+            g[2] = g[2] | 0x10;
+            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
+            g[2] = g[2] & ~(2 | 4);
+            *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
         }
         __GXCurrentBP = 0;
-        v = __GXData[4] | 3;
-        __GXData[4] = v;
-        *(volatile unsigned short*)((char*)__cpReg + 4) = (unsigned short)v;
-        v = g[2] | 1;
-        g[2] = v;
-        *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)v;
+        g[4] = g[4] | 3;
+        *(volatile unsigned short*)((char*)__cpReg + 4) = (unsigned short)g[4];
+        g[2] = g[2] | 1;
+        *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
         OSRestoreInterrupts(enabled);
     }
 }
