@@ -3553,7 +3553,7 @@ int fn_80432328(unsigned char *self, float f1, float f2)
     obj = *(unsigned char **)(self + 0x28);
     if (obj == 0)
         return 0;
-    r = (*(int (***)(unsigned char *))obj)[0x14](obj);
+    r = (*(int (**)(unsigned char *))(*(unsigned char **)obj + 0x50))(obj);
     if (r == 0)
         return 0;
     PSMTXInverse((void *)(*(unsigned char **)(self + 0x2c) + 0x84), m);
@@ -4126,7 +4126,7 @@ void fn_80434398(void)
 }
 
 extern unsigned char lbl_804959E0[];
-typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot;
+typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
 void HBMSEQSetVolume(char *obj, int vol);
 void fn_8043457C(float arg0)
 {
@@ -4484,6 +4484,45 @@ int fn_8043C6CC(void* self)
         return -1;
     }
     return *(int*)((char*)self + 0xb8);
+}
+
+extern float lbl_80495CFC;
+void *fn_8043C6E8(void *self, void *unused)
+{
+    unsigned char *p = (unsigned char *)self;
+    int mode = (int)unused;
+    int active;
+    float f0, f1;
+    int i;
+
+    active = ((unsigned int)((-mode) | mode)) >> 31;
+    p[0x2a8] = (p[0x2a8] & 0xDF) | ((mode != 0) ? 0x20 : 0);
+    p[0x8f] = active;
+    if (mode == 0)
+        return self;
+
+    f0 = *(float *)(*(unsigned char **)(p + 4) + 0x34);
+    f1 = *(float *)(*(unsigned char **)(p + 4) + 0x38);
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x44) = f0;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x48) = f1;
+    if (*(int *)(*(unsigned char **)(p + 4) + 0x20) == 0) {
+        for (i = 1; i < 5; i++) {
+            unsigned char *q = *(unsigned char **)(p + 0x238 + i * 4);
+            *(float *)(*(unsigned char **)(q + 0x10) + 0x44) = f0;
+            *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238 + i * 4) + 0x10) + 0x48) = f1;
+        }
+    }
+    f0 = lbl_80495CFC;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x44) = f0;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x48) = f0;
+    if (*(int *)(*(unsigned char **)(p + 4) + 0x20) == 0) {
+        for (i = 1; i < 5; i++) {
+            unsigned char *q = *(unsigned char **)(p + 0x238 + i * 4);
+            *(float *)(*(unsigned char **)(q + 0x10) + 0x44) = f0;
+            *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238 + i * 4) + 0x10) + 0x48) = f0;
+        }
+    }
+    return self;
 }
 
 void fn_80439890(void *, int, unsigned int *);
