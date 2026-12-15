@@ -44,19 +44,15 @@ int fn_802056C0(int *self)
     if (p == 0) {
         return 0;
     }
-    switch (self[0]) {
-    case 0:
+    if (self[0] == 0) {
         res = *(int *)((char *)self + 4);
-        break;
-    case 1:
-        v = (int)*(float *)((char *)self + 4);
-        break;
-    default:
+    } else {
         res = report(self[0], buf1);
-        break;
     }
-    fn_80115B28(p, res);
-    if (self[0] != 1) {
+    fn_801164E0(p, res);
+    if (self[0] == 1) {
+        v = (int)*(float *)((char *)self + 4);
+    } else {
         report(self[0], buf2);
         v = (int)lbl_8055C00C;
     }
