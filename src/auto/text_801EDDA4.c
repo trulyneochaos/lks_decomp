@@ -20,7 +20,7 @@ extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
-extern void *lbl_80473548[4];
+extern void *lbl_80473548[];
 extern char lbl_80473558[];
 extern float lbl_8055BF74;
 extern int sprintf(char *str, const char *fmt, ...);
@@ -31,23 +31,24 @@ extern void *fn_800EC4AC(void *);
 int fn_801EDDA4(ObjB *b)
 {
     Obja *self = (Obja *)b;
-    char buf0[80];
+    char buf0[64];
     char buf1[64];
     void *names[4];
+    void *names2[4];
     void *p;
     float f1;
     if (self->unk0 == 0) {
         p = self->unk4;
-        return 1;
+    } else {
+        *(T4 *)names = *(T4 *)lbl_80473548;
+        sprintf(buf0, lbl_8049D6D8, names[self->unk0]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf0);
+        }
+        OSReport(lbl_8049D6C8, buf0);
+        OSReport(lbl_80555040);
+        p = 0;
     }
-    *(T4 *)names = *(T4 *)lbl_80473548;
-    sprintf(buf0, lbl_8049D6D8, names[self->unk0]);
-    if (lbl_805575D8 != 0) {
-        lbl_805575D8(lbl_805575DC, buf0);
-    }
-    OSReport(lbl_8049D6C8, buf0);
-    OSReport(lbl_80555040);
-    p = 0;
     if (fn_800B4654(fn_800AEE70(), (int)p) == 0) {
         OSReport(lbl_80473558 + 0x65);
         return 0;
@@ -60,8 +61,8 @@ int fn_801EDDA4(ObjB *b)
     if (self->unk8 == 1) {
         f1 = self->unkC;
     } else {
-        *(T4 *)names = *(T4 *)lbl_80473548;
-        sprintf(buf1, lbl_8049D6D8, names[self->unk8]);
+        *(T4 *)names2 = *(T4 *)lbl_80473548;
+        sprintf(buf1, lbl_8049D6D8, names2[self->unk8]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf1);
         }
