@@ -68,7 +68,7 @@ void fn_8005F220(Ctx *self, Cfg *cfg)
     lbl_8055758C = (char *)self + 0x18;
     fn_80059DC0();
     fn_8005A564(lbl_8055758C, cfg, 0);
-    *(volatile unsigned char *)&lbl_80554F60 = 1;
+    lbl_80554F60 = 1;
     g = fn_800651A8();
     obj = g + 0xa4;
     t = fn_800731B4(obj);
