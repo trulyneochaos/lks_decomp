@@ -3677,7 +3677,6 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self);
 #pragma frame_pointer reset
 extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
 void calc__Q310homebutton3gui9InterfaceFv(void);
 
 void draw__Q310homebutton3gui7ManagerFv(unsigned char *p);
