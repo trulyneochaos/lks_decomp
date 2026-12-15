@@ -2,7 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
-#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+# pragma use_lmw_stmw on
 extern "C" char lbl_80497110[];
 extern "C" char lbl_80497300[];
 extern "C" char lbl_80497241[];
