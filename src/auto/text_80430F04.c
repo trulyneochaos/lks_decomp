@@ -3254,7 +3254,15 @@ void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 
 extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
-#define find80437E80(t, k, v) find80437E80_tail(t, k, v)
+static int find80437E80(unsigned int *table, int key, int val)
+{
+    int i;
+    for (i = 0; i < 0x25; i++, table += 4) {
+        if (table[0] == key && table[1] == val)
+            return i;
+    }
+    return -1;
+}
 #pragma push
 #pragma cplusplus on
 extern "C" int MEMAllocFromAllocator(void *, int);
