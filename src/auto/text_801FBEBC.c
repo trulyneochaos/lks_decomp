@@ -21,6 +21,8 @@ typedef struct {
 
 static Sub *set_slot(Sub *s, int v)
 {
+    if (s->kind == 3 && s->value != 0 && *(int *)s->value == 0)
+        *(int *)((char *)s->value + 4) = v;
     return s;
 }
 
