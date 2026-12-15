@@ -1053,6 +1053,24 @@ int OSDisableScheduler(void);
 void __OSShutdownDevices(unsigned int);
 int OSEnableScheduler(void);
 void __OSRelaunchTitle(void*);
+typedef struct {
+    unsigned int CheckSum;
+    unsigned int ArgOffset;
+    unsigned char reserved[2];
+    unsigned char LastAppType;
+    unsigned char ReturnType;
+    unsigned int ArgValue;
+    unsigned char padding[8];
+    unsigned long long LastTitleId;
+} OSNandbootInfoHeader;
+typedef struct {
+    unsigned int checkSum;
+    unsigned char lastBootApp;
+    unsigned char lastShutdown;
+    unsigned char lastDiscState;
+    unsigned char menuMode;
+    unsigned char reserved[24];
+} OSStateFlags;
 void __OSReboot(unsigned int, int);
 extern int __OSInNandBoot;
 extern int __OSInReboot;
@@ -1322,6 +1340,148 @@ int __OSCheckTmdSysVersion(void *param_1)
         return 1;
     }
     return 0;
+}
+
+int __OSGetValidTicketIndex(void *views, unsigned int numTickets)
+{
+    unsigned char *p;
+    unsigned int i;
+    unsigned int j;
+    unsigned int cnt;
+    int found = 0;
+    int index = 0;
+    unsigned int maxOther;
+    unsigned int maxLimited;
+    int type;
+    int time;
+
+    if (views == 0) {
+        OSReport("NULL pointer detected: line %d in %s\n", 0x183, "OSLaunch.c");
+        return -1017;
+    }
+
+    maxOther = 0;
+    maxLimited = 0;
+    p = (unsigned char *)views;
+    for (i = 0; i < numTickets; i++) {
+        if (__OSGetPlayTime(p, (int *)&time, (unsigned int *)&type) > 0) {
+            continue;
+        }
+        switch (time) {
+        case 1:
+            if (!found) {
+                index = i;
+                found = 1;
+            }
+            break;
+        case 0:
+            cnt = 0;
+            for (j = 0; j < 16; j++) {
+                if (*(unsigned short *)(p + 0x18) & (1 << j)) {
+                    cnt++;
+                }
+            }
+            if (cnt > maxLimited) {
+                index = i;
+                maxLimited = cnt;
+            }
+            if (!found && type > maxOther) {
+                index = i;
+                maxOther = type;
+            }
+            break;
+        case 9:
+        default:
+            break;
+        }
+        p += 0xd8;
+    }
+    if (!found && maxOther == 0) {
+        return -1;
+    }
+    return index;
+}
+
+extern void OSSetArenaLo();
+extern void OSSetArenaHi();
+extern void __OSReturnToMenuForError(void);
+extern int ESP_GetTitleId(void *);
+extern int ESP_DiGetTicketView(const void*, void*);
+extern int OSPlayTimeIsLimited(void);
+extern int __OSWriteExpiredFlag(void);
+extern int __OSCreateNandbootInfo(void);
+extern int __OSWriteNandbootInfo(void*);
+extern int ESP_LaunchTitle();
+void __OSRelaunchTitle(void *p)
+{
+    typedef struct { unsigned int hi; unsigned int lo; } TId;
+    TId tid;
+    unsigned int count;
+    unsigned char *buf;
+    unsigned char *views;
+    unsigned char *boot;
+    unsigned char flags[0x40];
+    int type;
+    unsigned int playTime;
+    int rv;
+    unsigned int arg = (unsigned int)p;
+
+    count = 1;
+    OSSetArenaLo(0x81280000);
+    OSSetArenaHi(0x812f0000);
+    if (ESP_InitLib() != 0) {
+        __OSReturnToMenuForError();
+    }
+    if (ESP_GetTitleId(&tid) != 0) {
+        __OSReturnToMenuForError();
+    }
+    buf = OSAllocFromMEM1ArenaLo(0xe0, 0x20);
+    if (buf == 0) {
+        __OSReturnToMenuForError();
+    }
+    memset(buf, 0, 0xe0);
+    rv = ESP_DiGetTicketView(0, buf);
+    if (rv == -0x3f9) {
+        if (ESP_GetTicketViews(tid.hi, tid.lo, 0, (unsigned int *)&count) != 0) {
+            __OSReturnToMenuForError();
+        }
+        views = OSAllocFromMEM1ArenaLo((count * 0xd8 + 31) & ~31, 0x20);
+        if (views == 0) {
+            __OSReturnToMenuForError();
+        }
+        if (ESP_GetTicketViews(tid.hi, tid.lo, (int)views, (unsigned int *)&count) != 0) {
+            __OSReturnToMenuForError();
+        }
+        memcpy(buf, views, 0xd8);
+    }
+    else if (rv != 0) {
+        __OSReturnToMenuForError();
+    }
+    if (OSPlayTimeIsLimited()) {
+        playTime = 0xFFFFFFFF;
+        type = 0;
+        __OSGetPlayTime(buf, &type, &playTime);
+        if (playTime == 0) {
+            __OSWriteExpiredFlag();
+            __OSReturnToMenuForError();
+        }
+    }
+    boot = OSAllocFromMEM1ArenaLo(0x2000, 0x40);
+    boot = boot + 0xfe0;
+    memset(boot, 0, 0x2000);
+    *(unsigned int *)(boot + 0x18) = tid.hi;
+    *(unsigned int *)(boot + 0x1c) = tid.lo;
+    boot[0xa] = OSGetAppType();
+    boot[0xb] = 1;
+    *(unsigned int *)(boot + 0xc) = arg | 0x80000000;
+    __OSCreateNandbootInfo();
+    __OSWriteNandbootInfo(boot);
+    __OSReadStateFlags(flags);
+    flags[5] = 3;
+    __OSWriteStateFlags(flags);
+    if (ESP_LaunchTitle(tid.hi, tid.lo, buf) != 0) {
+        __OSReturnToMenuForError();
+    }
 }
 
 extern int ESP_InitLib(void);
