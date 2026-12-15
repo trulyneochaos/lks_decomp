@@ -36,6 +36,68 @@ typedef struct BasicSoundU {
 
 // --- auto/text_80279E1C.c
 #pragma push
+#pragma optimize_for_size on
+void fn_80279B7C(char *self, int priority, unsigned char *arg)
+{
+    int ok = 0;
+
+    *(char **)(self + 0x0) = lbl_804A8EC8;
+    *(int *)(self + 4) = 0;
+    *(int *)(self + 8) = 0;
+    *(int *)(self + 0xc) = 0;
+    *(int *)(self + 0x10) = 0;
+    *(int *)(self + 0x14) = 0;
+    *(int *)(self + 0x18) = 0;
+    *(int *)(self + 0x1c) = 0;
+    *(int *)(self + 0x20) = 0;
+    *(int *)(self + 0x24) = 0;
+    *(int *)(self + 0x28) = 0;
+    *(int *)(self + 0x2c) = 0;
+    *(float *)(self + 0x30) = lbl_8055CEE0;
+    *(float *)(self + 0x34) = lbl_8055CEE0;
+    *(float *)(self + 0x38) = lbl_8055CEE4;
+    *(float *)(self + 0x3c) = lbl_8055CEE4;
+    *(float *)(self + 0x40) = lbl_8055CEE4;
+    *(float *)(self + 0x44) = lbl_8055CEE4;
+    *(int *)(self + 0x48) = 0;
+    *(float *)(self + 0x4c) = lbl_8055CEE0;
+    *(float *)(self + 0x50) = lbl_8055CEE0;
+    *(float *)(self + 0x54) = lbl_8055CEE4;
+    *(float *)(self + 0x58) = lbl_8055CEE4;
+    *(float *)(self + 0x5c) = lbl_8055CEE4;
+    *(int *)(self + 0x60) = 0;
+    *(int *)(self + 0x64) = 0;
+    *(float *)(self + 0x68) = lbl_8055CEE4;
+    *(float *)(self + 0x6c) = lbl_8055CEE4;
+    *(int *)(self + 0x70) = 0;
+    *(int *)(self + 0x74) = 0;
+    *(int *)(self + 0x90) = -1;
+    *(float *)(self + 0x94) = lbl_8055CEE4;
+    *(float *)(self + 0x98) = lbl_8055CEE4;
+    *(int *)(self + 0x9c) = 0;
+    *(int *)(self + 0xa0) = 0;
+    *(int *)(self + 0xe0) = 0;
+    *(int *)(self + 0xe4) = 0;
+    *(int *)(self + 0xe8) = 0;
+    *(int *)(self + 0xec) = 0;
+    *(int *)(self + 0xf0) = 0;
+    *(int *)(self + 0xf4) = 0;
+    *(int *)(self + 0xf8) = 0;
+    *(int *)(self + 0xfc) = 0;
+    if (priority >= 0 && priority <= 0x7f)
+        ok = 1;
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x32, lbl_80479FC0 + 0x13, priority, 0, 0x7f);
+    *(int *)(self + 0x1c) = 0;
+    *(int *)(self + 0x20) = 0;
+    *(int *)(self + 0x24) = 0;
+    *(int *)(self + 0x28) = 0;
+    *(int *)(self + 0x2c) = 0;
+    *(unsigned char *)(self + 0x8d) = 1;
+    *(unsigned char *)(self + 0x8c) = priority;
+    *(unsigned char **)(self + 0x48) = arg;
+}
+
 void fn_80279CD8(BasicSoundU *self, int flag)
 {
     float speed;
@@ -149,6 +211,7 @@ void fn_8027A8E8(int* s) {
 
 // --- auto/text_8027ACB4.c
 #pragma push
+#pragma cplusplus on
 typedef struct VT8027ACB4 {
     void (*f0)(void);
     void (*f4)(void);
