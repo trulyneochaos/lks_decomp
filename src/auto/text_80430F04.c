@@ -4,20 +4,11 @@ extern unsigned char _speakerVolume;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 typedef struct {
-    unsigned char pad0[0xc];
+    unsigned int pad0[3];
     unsigned short count;
-    unsigned short pad1e;
-    unsigned char pad20[8];
-    unsigned char pad28[8];
+    unsigned short texCount;
+    unsigned char pad20[0x10];
 } LaytMaterialInfo_8043CEA8;
-
-typedef struct {
-    unsigned char pad0[0xc];
-    unsigned short fieldCount;
-    unsigned short pad1e;
-    unsigned char pad20[8];
-    unsigned char pad28[8];
-} LaytMaterial_8043CEA8;
 
 // --- auto/text_803D0CAC.c
 #pragma push
