@@ -1734,6 +1734,44 @@ void __AICallbackStackSwitch(void (*handler)(void))
     OSDisableInterrupts();
 }
 
+void __AI_SRC_INIT(void)
+{
+    long long time;
+    long long time2;
+    long long diff;
+    unsigned int count = 0;
+    unsigned int timecount = 0;
+    unsigned int tmp;
+
+    *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~0x20) | 0x20;
+    *(volatile unsigned int *)0xCD006C00 &= ~0x40;
+    *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~1) | 0x20;
+
+    while ((((*(volatile unsigned int *)0xCD006C00 >> 6) & 1) ^ 1) != 0) {
+        time = OSGetTime();
+        *(volatile unsigned int *)0xCD006C00 &= ~0x40;
+        *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~1) | 0x20;
+        while ((((*(volatile unsigned int *)0xCD006C00 >> 6) & 1) ^ 1) != 0) {
+            time2 = OSGetTime();
+            diff = time2 - time;
+            *(volatile unsigned int *)0xCD006C00 &= ~0x40;
+            *(volatile unsigned int *)0xCD006C00 &= ~1;
+            if (diff > (long long)(lbl_80558064 - lbl_80558044)) {
+                count = max_wait;
+                timecount = lbl_8055804C;
+            } else if (diff < (long long)(lbl_80558064 + lbl_80558044)) {
+                count = min_wait;
+                timecount = lbl_80558054;
+            }
+            count = 1;
+        }
+        if (count != 0) {
+            tmp = timecount;
+            time = OSGetTime() - (tmp + time);
+        }
+    }
+}
+
 void AXInit(void)
 {
     if (__init == 0) {
@@ -1927,14 +1965,10 @@ int* AXAcquireVoice(int prio, void* callback, int userContext)
         }
     }
     if (voice != 0) {
-        int* head;
-        int* tail;
-        head = (int*)__AXStackHead[prio];
-        tail = (int*)__AXStackTail[prio];
-        voice[0] = (int)head;
+        voice[0] = (int)__AXStackHead[prio];
         voice[1] = 0;
-        if (head != 0)
-            head[1] = (int)voice;
+        if (__AXStackHead[prio] != 0)
+            ((int*)__AXStackHead[prio])[1] = (int)voice;
         else
             __AXStackTail[prio] = voice;
         __AXStackHead[prio] = voice;
@@ -2206,6 +2240,11 @@ void fn_803B6FF4(unsigned int value)
     }
     __AXMasterVolume = value;
 }
+
+typedef struct {
+    int *LR;
+    char *rmt[3];
+} AXOutPtr;
 
 void fn_803B700C(unsigned short value)
 {
