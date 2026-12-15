@@ -7,7 +7,7 @@
 
 struct CFile {
     char pad[0x10];
-    int (*unk10)(struct CFile *, unsigned int, int);
+    void *(*unk10)(struct CFile *, unsigned int, int);
 };
 struct CObj {
     char pad[0x10];
