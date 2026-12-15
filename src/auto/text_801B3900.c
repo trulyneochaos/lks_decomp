@@ -8,8 +8,8 @@ void fn_801B3900(char *self)
     float inv;
     float v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12;
 
-    inv = *(float *)(self + 4);
-    if (lbl_8055B88C == inv) {
+    if (lbl_8055B88C == *(float *)(self + 4)) {
+        inv = *(float *)(self + 4);
         v0 = *(float *)(self + 0x48);
         v1 = *(float *)(self + 0x4c);
         v2 = *(float *)(self + 0x50);
