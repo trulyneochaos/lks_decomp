@@ -11,6 +11,10 @@ void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Ite
 typedef struct AutoInterruptLock {
     volatile int mIntrStatus;
 } AutoInterruptLock;
+typedef struct Node {
+    char pad_0[0x1d];
+    unsigned char flag;
+} Node;
 #pragma use_lmw_stmw on
 typedef unsigned int u32;
 void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int param_3)
