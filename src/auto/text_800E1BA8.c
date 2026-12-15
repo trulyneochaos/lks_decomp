@@ -3,6 +3,7 @@
 typedef struct { void **vtbl; } VObj;
 typedef struct { char pad[0x14]; unsigned int flags; } ResNode;
 typedef struct { void *p; } Event;
+typedef struct { void *p; int pad[2]; } Node2;
 
 extern void *fn_8007E62C(void *);
 extern void *fn_8007C188(void *);
@@ -38,9 +39,8 @@ void fn_800E1BA8(void *self, int color)
         }
         obj = ok ? obj : 0;
     }
-    n = fn_80337004(&list);
     if (obj != 0) {
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < fn_80337004(&list); i++) {
             node = fn_80336F78(&list, i);
             if (node != 0) {
                 if (node == 0)
@@ -55,7 +55,7 @@ void fn_800E1BA8(void *self, int color)
             }
         }
     } else {
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < fn_80337004(&list); i++) {
             node = fn_80336F78(&list, i);
             if (node != 0) {
                 if (node == 0)
