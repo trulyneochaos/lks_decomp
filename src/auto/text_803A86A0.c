@@ -3594,4 +3594,10 @@ extern void OSSuspendThread(void*);
 extern void __OSPlayTimeRebootThread(void);
 extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
+
+extern unsigned int __DVDGameTocBuffer_804F6AE0[0x180];
+extern unsigned char __DVDPartInfoBuffer_804F6B00[0x20];
+extern unsigned int GameToc_80557ED0;
+extern void cbForStateReadingPartitionInfo(unsigned int);
+extern int DVDLowUnencryptedRead(void *, unsigned int, unsigned int, void (*)(unsigned int));
 #pragma pop
