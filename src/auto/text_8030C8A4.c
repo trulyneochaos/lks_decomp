@@ -11,7 +11,7 @@ extern void fn_8030CA78(Mtx34 m, const Vec *v);
 extern void fn_8030CAAC(Mtx34 m, const Vec *v, float, float, float);
 extern void MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(Mtx34 m);
 extern char lbl_8048B1EC[];
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern float lbl_8055E3F0;
 extern float lbl_8055E3F4;
 
@@ -23,7 +23,7 @@ void fn_8030C8A4(Mtx34 m, void *cur, int flag, int pad, int idx)
     fn_8004CCE0(&v, *(float *)((char *)cur + 0x4) - lbl_8055E3F0,
                 *(float *)((char *)cur + 0x14) - lbl_8055E3F0, lbl_8055E3F0);
     if (fn_800A8D58(v.x) < lbl_8055E3F4 && fn_800A8D58(v.y) < lbl_8055E3F4) {
-        fn_8045BED0(lbl_8048B1EC, 0x24f, lbl_8048B1EC + 0x11);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8048B1EC, 0x24f, lbl_8048B1EC + 0x11);
         MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(m);
         return;
     }

@@ -110,8 +110,8 @@ unsigned char fn_80444930(char *p, unsigned int i)
     return *(unsigned char *)(p + 0xd8);
 }
 
-extern void *lbl_80554200[];
-extern void fn_803DF160(void *, void *);
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
+extern void MEMFreeToAllocator(void *, void *);
 void fn_80444948(char *p, unsigned int i, char v) {
     unsigned int a = i >> 1 & 0x7ffffffc;
     unsigned int b = i & 3;
@@ -126,7 +126,7 @@ void fn_804452F4(Rec *out, Rec *in) {
     out->v = tmp;
 }
 
-extern int fn_803DF150(void *, int);
+extern int MEMAllocFromAllocator(void *, int);
 #pragma cplusplus on
 extern "C" void fn_8044532C(VObj *o, int n)
 {
@@ -135,7 +135,7 @@ extern "C" void fn_8044532C(VObj *o, int n)
         size = (unsigned short)((n + 1) << 1);
         if (size > *(unsigned short *)((char *)o + 0xf8)) {
             o->v24();
-            *(int *)((char *)o + 0xd4) = fn_803DF150(lbl_80554200[0], size);
+            *(int *)((char *)o + 0xd4) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], size);
             if (*(int *)((char *)o + 0xd4) != 0)
                 *(unsigned short *)((char *)o + 0xf8) = size;
         }
@@ -146,7 +146,7 @@ extern "C" void fn_8044532C(VObj *o, int n)
 void fn_804453A8(char *self) {
     void *p = *(void **)(self + 0xd4);
     if (p != 0) {
-        fn_803DF160(lbl_80554200[0], p);
+        MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], p);
         *(void **)(self + 0xd4) = 0;
         *(unsigned short *)(self + 0xf8) = 0;
     }

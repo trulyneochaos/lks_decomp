@@ -54,8 +54,8 @@ public:
     AnimTransformBasic_803842EC *CreateAnimTransform();
 };
 
-extern "C" void fn_803DF150();
-extern "C" void fn_8045BED0();
+extern "C" void MEMAllocFromAllocator();
+extern "C" void Warning__Q24nw4r2dbFPCciPCce();
 extern "C" void fn_803C7660();
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern "C" void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(LinkListImpl_803842EC *, Iterator_803842EC *, LinkListNode_803842EC *);

@@ -28,11 +28,11 @@ static inline unsigned char GetAction(char *action)
 }
 
 void fn_803C6180(void *a, void *b);
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 int fn_803C6A58(void *a, void *b, void *c);
 void fn_803C715C(void *a, void *b, void *c);
 int fn_803C6330(Rec *r);
-int fn_803C5038(void *a, void *b, void *c);
+int __throw_catch_compare(void *a, void *b, void *c);
 
 #pragma optimization_level 4
 #pragma optimize_for_size off
@@ -47,7 +47,7 @@ void fn_803C7260(char *self)
 
     fn_803C6180(*(void **)(self + 0x290), &loc);
     if (!loc.unk_00)
-        fn_803C5020();
+        terminate__3stdFv();
     *(char **)(self + 0x288) = (*(unsigned short *)loc.unk_00 >> 4 & 1) ?
         *(char **)(self + 0x27c) : *(char **)(self + 0x284);
     if (!*(char **)(self + 0x294)) {
@@ -59,7 +59,7 @@ void fn_803C7260(char *self)
         for (;;) {
             switch ((unsigned char)op) {
             default:
-                fn_803C5020();
+                terminate__3stdFv();
                 break;
             case 0: case 2: case 3: case 4: case 5: case 6: case 7:
             case 8: case 9: case 10: case 11: case 12: case 15: case 16:
@@ -85,11 +85,11 @@ void fn_803C7260(char *self)
     for (;;) {
         switch ((unsigned char)op) {
         case 15:
-            if (!(signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+            if (!(signed char)__throw_catch_compare(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
                 goto next;
             goto found;
         case 16:
-            if (!(signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+            if (!(signed char)__throw_catch_compare(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
                 goto next;
             goto found;
         case 14: {
@@ -121,7 +121,7 @@ checked:
         case 8: case 9: case 10: case 11: case 12:
             break;
         default:
-            fn_803C5020();
+            terminate__3stdFv();
             goto found;
         }
 next:

@@ -114,7 +114,7 @@ void *fn_8030A754(void)
 // --- auto/text_8030A760.c
 #pragma push
 extern char lbl_8048AC40[];
-extern void fn_8045BED0(const char*, int, const char*, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int fn_8030A760(unsigned char *self, int arg)
 {
@@ -127,7 +127,7 @@ int fn_8030A760(unsigned char *self, int arg)
                 (addr & 0xffffc000) == 0xe0000000;
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x6b, lbl_8048AC40 + 0xf, self);
-    fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg,
+    Warning__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg,
                 ((const char* (*)(unsigned char*))(*(void***)self)[6])(self));
     return 0;
 }

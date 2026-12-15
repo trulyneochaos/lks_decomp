@@ -5,12 +5,12 @@ extern const float lbl_8055E360;
 extern const float lbl_8055E368;
 extern char lbl_804ADEB5[];
 extern char lbl_804ADE93[];
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern float FLog__Q34nw4r4math6detailFf(float x);
 float fn_802F7CA4(float x)
 {
     if (!(x > lbl_8055E360)) {
-        fn_8045BED0(lbl_804ADEB5, 0x127, lbl_804ADE93);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804ADEB5, 0x127, lbl_804ADE93);
     }
     if (x > lbl_8055E360) {
         return FLog__Q34nw4r4math6detailFf(x);

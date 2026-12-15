@@ -22,7 +22,7 @@ extern char lbl_8047D2B8[];
 extern int fn_80289F6C(void *, int, void *);
 extern int fn_80289F74(void *, int, int, void *);
 extern int fn_80289F64(void *, int, int, void *);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 // --- auto/text_8028CBF8.c
 #pragma push
@@ -186,7 +186,7 @@ int fn_8028D6BC(char *self, void *arc, unsigned int *size, unsigned int limit)
                 for (j = 0; j < info[0]; j++) {
                     r = fn_8028D5E8((int)self, size, limit, info[1]);
                     if (r == 0) {
-                        fn_8045BED0(lbl_8047D2B8, 0x1b0, lbl_8047D2B8 + 0x259, i);
+                        Warning__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x1b0, lbl_8047D2B8 + 0x259, i);
                     }
                     if (r == 0) {
                         return 0;
@@ -216,7 +216,7 @@ extern int fn_80289EE4(void *);
 extern int fn_80289F3C(void *, int, void *);
 extern void fn_803C7660();
 extern int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
@@ -291,7 +291,7 @@ int fn_8028E04C(S8028E04C *self, int id)
             int *t = (int *)self->a14;
             unsigned int k = b8[0];
             if (t == 0) {
-                fn_8045BED0(lbl_8047D2B8, 0x316, lbl_8047D2B8 + 0x311);
+                Warning__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x316, lbl_8047D2B8 + 0x311);
                 p = 0;
             } else if (k >= (unsigned int)t[0]) {
                 p = 0;
@@ -335,7 +335,7 @@ int fn_8028E1A4(void *obj, int id)
             S8028E1A4_tbl *t = self->a14;
             unsigned int idx = b8[0];
             if (t == 0) {
-                fn_8045BED0(lbl_8047D2B8, 0x349, lbl_8047D2B8 + 0x366);
+                Warning__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x349, lbl_8047D2B8 + 0x366);
                 p = 0;
             } else if (idx >= t->count) {
                 p = 0;

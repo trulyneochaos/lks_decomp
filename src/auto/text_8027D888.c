@@ -3,7 +3,7 @@
 
 extern int DVDConvertPathToEntrynum(const char *path);
 extern void fn_804547B0(void *stream, int entrynum);
-extern void fn_8045BED0(const char *file, int line, const char *msg);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
 extern void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *stream, int offset, unsigned long origin);
 extern void fn_803C7660(int, int, int);

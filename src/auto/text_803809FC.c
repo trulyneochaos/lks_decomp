@@ -17,7 +17,7 @@ typedef struct {
 extern char lbl_80492304[];
 extern int fn_80382680(void *);
 extern void fn_803883E4(void *, void *);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 void fn_803809FC(UnkStruct *a, UnkStruct *b, unsigned char c)
 {
@@ -49,7 +49,7 @@ void fn_803809FC(UnkStruct *a, UnkStruct *b, unsigned char c)
                 }
             }
             if (node == 0) {
-                fn_8045BED0(lbl_80492304, 0x251, lbl_80492304 + 0xc9);
+                Warning__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x251, lbl_80492304 + 0xc9);
                 return;
             }
         }

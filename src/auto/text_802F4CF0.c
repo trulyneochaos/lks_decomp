@@ -3,7 +3,7 @@
 
 extern const char lbl_8048869B[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 static int Chk(unsigned fmt, unsigned mask, unsigned val)
 {
@@ -47,7 +47,7 @@ int fn_802F4CF0(unsigned fmt, unsigned arg)
     }
     {
         unsigned r = ((unsigned (*)(unsigned))*(unsigned *)(*(unsigned *)fmt + 0x18))(fmt);
-        fn_8045BED0(lbl_8048869B, 0x99, lbl_8048869B + 0x14d, r, arg);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x99, lbl_8048869B + 0x14d, r, arg);
     }
     return 0;
 }

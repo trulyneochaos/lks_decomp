@@ -6,10 +6,10 @@ extern char lbl_804B129C[];
 extern char lbl_804B1278[];
 extern char lbl_804B15F0[];
 extern char lbl_804B15CC[];
-extern char lbl_80557CD0[];
+extern char mspAllocator__Q34nw4r3lyt6Layout[];
 void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *, void *);
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_803DF160(void *, void *);
+void MEMFreeToAllocator(void *, void *);
 void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 void __dl__FPv(void *);
 #pragma use_lmw_stmw on
@@ -35,7 +35,7 @@ void *fn_803835B0(void *self, int param_2)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804B15F0, 0x193, lbl_804B15CC);
         }
         if (node != 0) {
-            fn_803DF160(lbl_80557CD0, node);
+            MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, node);
         }
         node = next;
     }

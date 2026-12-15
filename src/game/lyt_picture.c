@@ -8,13 +8,13 @@
 
 // --- auto/text_803899B0.c
 #pragma push
-extern void fn_803DF160(void *a, void *b);
+extern void MEMFreeToAllocator(void *a, void *b);
 extern void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void *p);
 extern void __destroy_arr(void *p, void *dtor, int a, int b);
 extern void dtor_80388700(void *p, int flag);
 extern void __dl__FPv(void *p);
 extern int lbl_804B1970[];
-extern int lbl_80557CD0[];
+extern int mspAllocator__Q34nw4r3lyt6Layout[];
 extern void dtor_8004B298(void);
 #pragma cplusplus on
 class Base803899B0 {
@@ -32,7 +32,7 @@ extern "C" void *fn_803899B0(void *self, int flag)
         if (p != 0) {
             if (*(unsigned char *)((char *)p + 0x59) == 0) {
                 ((Base803899B0 *)p)->s08(-1);
-                fn_803DF160(lbl_80557CD0, p);
+                MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, p);
                 *(int **)((char *)self + 0x28) = 0;
             }
         }

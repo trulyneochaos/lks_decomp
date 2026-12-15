@@ -10,6 +10,6 @@ void fn_8006F408(char *self, int index)
         entry = &((char (*)[0x290])(self + 0x14))[index][0];
         GXGetVtxDesc(entry);
         GXGetVtxAttrFmt(index, entry + 0xd8);
-        fn_803C08C0(entry + 0x288, entry + 0x28c);
+        GXGetLineWidth(entry + 0x288, entry + 0x28c);
     }
 }

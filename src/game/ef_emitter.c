@@ -89,7 +89,7 @@ extern const float lbl_8055EBC4;
 extern const float lbl_8055EBDC;
 extern float PSVECSquareDistance(const void *, const void *);
 extern float FrSqrt__Q24nw4r4mathFf(float);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma push
 float fn_80370708(void *self, const void *p, float f1, float f2, float f3)
 {
@@ -103,7 +103,7 @@ float fn_80370708(void *self, const void *p, float f1, float f2, float f3)
     diff = f1 - f2;
     sq = PSVECSquareDistance(p, self);
     if (!(sq >= lbl_8055EBC4)) {
-        fn_8045BED0(lbl_804972A4, 0x273, lbl_80497281);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
     }
     if (sq <= lbl_8055EBC4) {
         c = f1;

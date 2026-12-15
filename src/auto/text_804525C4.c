@@ -46,9 +46,9 @@ extern char *lbl_805542EC[];
 #pragma sdata_threshold 8
 extern void fn_8044CC00(void *p);
 extern int *lbl_80554E08[];
-extern void fn_8044FE5C(char *a, char *b, int c);
-extern void fn_8044E6D8(char *a, int b, int c, int d);
-extern void fn_8044FF78(char *a, char *b);
+extern void __HBMSEQInitTracks__FP15_HBMSEQSEQUENCEPUci(char *a, char *b, int c);
+extern void HBMSYNInitSynth(char *a, int b, int c, int d);
+extern void __HBMSEQReadHeader__FP15_HBMSEQSEQUENCEPUc(char *a, char *b);
 extern float lbl_80557540;
 extern float fabsf(float);
 extern int __HBMSYNVolumeAttenuation[];
@@ -61,7 +61,7 @@ typedef struct Tbl4890 {
 } Tbl4890;
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
-extern void fn_8044E958();
+extern void HBMSYNSetMasterVolume();
 void fn_8044CEA0(void (*callback)(void));
 void fn_8044CC00(void *pp);
 
@@ -80,7 +80,7 @@ void HBMMIXSetFader(char *self, int v);
 
 #pragma optimize_for_size on
 #pragma dont_inline reset
-int fn_8044E44C(int x);
+int HBMAllocIndex(int x);
 #pragma optimize_for_size reset
 int HBMGetIndex(int i);
 
@@ -94,7 +94,7 @@ extern int *lbl_80554938[];
 extern int lbl_80554E00[];
 extern char *__HBMSYNVoice[];
 extern void __HBMSYNServiceVoice(int);
-extern void fn_8044ED94(void *);
+extern void __HBMSYNRunInputBufferEvents(void *);
 extern void AXFreeVoice(void *);
 #pragma optimize_for_size on
 void fn_8044E508(int *node);
@@ -109,18 +109,18 @@ void fn_8044E594(void);
 #pragma sdata_threshold 8
 void fn_8044E66C(void);
 
-void fn_8044E860(char *self);
+void HBMSYNQuitSynth(char *self);
 
 #pragma optimize_for_size reset
-void fn_8044E908(char* p, unsigned char* s);
+void HBMSYNMidiInput(char* p, unsigned char* s);
 
 #pragma dont_inline on
-void fn_8044E958();
+void HBMSYNSetMasterVolume();
 #pragma dont_inline reset
 
-void fn_8044E964(char *p);
+void __HBMSYNResetAllControllers(char *p);
 
-void fn_8044ED94(void* pp);
+void __HBMSYNRunInputBufferEvents(void* pp);
 
 extern int __HBMSYNAttackAttnTable[];
 void __HBMSYNRunVolumeEnvelope(char *self);
@@ -136,9 +136,9 @@ int __HBMSYNGetVoiceFader(void* self);
 
 void __HBMSYNUpdateMix(char *self);
 
-void fn_8044F408(char *self);
+void __HBMSYNSetupPitch(char *self);
 
-void fn_8044F470(char *self);
+void __HBMSYNSetupSrc(char *self);
 
 void __HBMSYNClearVoiceReferences(char *self);
 
@@ -147,17 +147,17 @@ void __HBMSYNSetVoiceToRelease(char *self);
 #pragma dont_inline on
 void __HBMSYNServiceVoice(int param_1);
 #pragma dont_inline reset
-void fn_8044FF78(char *a, char *b);
+void __HBMSEQReadHeader__FP15_HBMSEQSEQUENCEPUc(char *a, char *b);
 
-void fn_80450004(void);
+void HBMSEQInit(void);
 
-void fn_804501B0(int *a, char *b, int c, int d, int e);
+void HBMSEQAddSequence(int *a, char *b, int c, int d, int e);
 
-void fn_80450240(int *self);
+void HBMSEQRemoveSequence(int *self);
 #pragma dont_inline reset
-int fn_80450410(int* p);
+int HBMSEQGetState(int* p);
 
-void fn_80450418(char *obj);
+void HBMSEQSetVolume(char *obj);
 
 int ESP_InitLib(void);
 
@@ -171,9 +171,9 @@ int ESP_GetConsumption(int ticketId, unsigned int entries, unsigned int param_3,
 
 unsigned int CXGetUncompressedSize(unsigned int *p);
 
-extern void fn_8044F568(char *);
-extern void fn_8044F77C(char *);
-extern void fn_8044F88C(char *);
+extern void __HBMSYNSetupAdpcm__FP11HBMSYNVOICE(char *);
+extern void __HBMSYNSetupPcm16__FP11HBMSYNVOICE(char *);
+extern void __HBMSYNSetupPcm8__FP11HBMSYNVOICE(char *);
 #pragma global_optimizer off
 extern const float lbl_8055F86C;
 extern const float lbl_8055F870;

@@ -32,6 +32,7 @@ import json
 import os
 import re
 import shlex
+import struct
 import subprocess
 import sys
 from collections import defaultdict
@@ -224,6 +225,69 @@ def prototype(item, name):
     return head + ";\n"
 
 
+# Library family of a reference path component (lower case) -> tree under src/
+HBM_DIRS = {"hbm", "homebutton", "homebuttonlib", "homebuttonminilib"}
+NW4R_DIRS = {"nw4r", "ss_nw4r", "nw4r_mp8"}
+NW4R_LIBS = ("ut", "math", "db", "g3d", "snd", "lyt", "ef", "mcs", "dw")
+TRK_DIRS = {"metrotrk", "trk_minnow_dolphin"}
+RUNTIME_DIRS = {"runtime", "runtime.ppceabi.h"}
+MSL_DIRS = {"msl", "msl_c", "msl_c.ppceabi.bare.h"}
+SDK_DIRS = {"rvl_sdk", "revolution", "rvl", "sdk", "revosdk", "tp_revolution"}
+SOURCE_ROOTS = {"src", "source", "include"}
+SDK_MODULES = {"ai", "arc", "ax", "axfx", "base", "bte", "cx", "db", "dsp", "dvd", "esp", "euart", "exi", "fs",
+               "gd", "gx", "hio2", "ipc", "kpad", "mem", "mix", "mtx", "nand", "ncd", "net", "nwc24", "os", "pad",
+               "rso", "sc", "si", "so", "thp", "tpl", "usb", "vi", "wenc", "wpad", "wud"}
+
+
+def canonical_path(source):
+    """Path under src/ for a reference TU source, by library family:
+    RVL_SDK/<module>/..., nw4r/<lib>/..., homebuttonLib/..., MetroTRK/...,
+    Runtime.PPCEABI.H/<file>, MSL_C/<file>. Paths of no known family keep
+    their reference layout (minus src/, lib/ or libs/)."""
+    parts = Path(source).parts
+    low = [p.lower() for p in parts]
+    name = parts[-1]
+
+    def after(i):
+        rest = list(parts[i + 1:])
+        while len(rest) > 1 and rest[0].lower() in SOURCE_ROOTS:
+            rest.pop(0)
+        return rest
+
+    def first(dirs):
+        return next((i for i, p in enumerate(low[:-1]) if p in dirs), None)
+
+    if (i := first(HBM_DIRS)) is not None:
+        rest = after(i)
+        while len(rest) > 1 and rest[0].lower() in HBM_DIRS | SOURCE_ROOTS:
+            rest = rest[1:]
+        return "/".join(["homebuttonLib", *rest])
+    if (i := first(NW4R_DIRS)) is not None:
+        rest = after(i)
+        lib = rest[0].lower() if len(rest) > 1 and rest[0].lower() in NW4R_LIBS else None
+        if lib is None:
+            lib = next((l for l in NW4R_LIBS if name.lower().startswith(l + "_")), "misc")
+            rest = [lib, name]
+        return "/".join(["nw4r", lib, *rest[1:]])
+    if (i := first(TRK_DIRS)) is not None:
+        return "/".join(["MetroTRK", *after(i)])
+    if first(RUNTIME_DIRS) is not None:
+        return f"Runtime.PPCEABI.H/{name}"
+    if first(MSL_DIRS) is not None:
+        return f"MSL_C/{name}"
+    if (i := first(SDK_DIRS)) is not None:
+        rest = after(i)
+        while len(rest) > 1 and rest[0].lower() in SDK_DIRS:
+            rest = rest[1:]
+        if len(rest) == 1:
+            rest = ["misc", name]
+        return "/".join(["RVL_SDK", rest[0].lower(), *rest[1:]])
+    stripped = Path(Importer.strip_root(source)).parts
+    if len(stripped) > 1 and stripped[0].lower() in SDK_MODULES:
+        return "/".join(["RVL_SDK", stripped[0].lower(), *stripped[1:]])
+    return Importer.strip_root(source)
+
+
 def carve_source(text, keep, sym_addr):
     """Source text keeping only the retail function definitions whose address
     satisfies keep(); other retail definitions become prototypes."""
@@ -385,6 +449,7 @@ class Importer:
         self.stand_ins = set(a.explode)
         self.jobs = a.jobs
         self.snapshot = {}  # path -> original bytes or None
+        self.canon_owner = {}
         self.log = defaultdict(list)
 
     # -- file helpers with restore support
@@ -468,6 +533,60 @@ class Importer:
                     for s in ELFFile(f).iter_sections()
                     if s.name in target and s["sh_type"] in ("SHT_PROGBITS", "SHT_NOBITS")
                     and s["sh_addralign"] > target[s.name]]
+
+    def align_data_symbols(self, lp):
+        """Give compiled-object data symbols the retail split object's extents.
+
+        The retail link merges a run of adjacent compiler objects (string
+        literals, constants) into one input object and the split names only its
+        start. A reference relocation that objdiff derives from a base register
+        plus displacement then resolves to the whole merged symbol on the retail
+        side but to an interior compiler local on ours, which objdiff reports as
+        a relocation argument difference although the address is identical.
+        Copying the target extents onto the compiled symbols (and making a
+        symbol interior to a merged target symbol zero-sized) reproduces the
+        retail symbolisation without changing a byte of code or data."""
+        data_sections = (".data", ".rodata", ".sdata", ".sdata2", ".bss", ".sbss", ".sbss2")
+        kinds = ("STT_OBJECT", "STT_NOTYPE")
+        stem = Path(lp).with_suffix(".o")
+        ours, theirs = self.root / "build/RO3EXJ/src" / stem, self.root / "build/RO3EXJ/obj" / stem
+        if not (ours.exists() and theirs.exists()):
+            return 0
+        with theirs.open("rb") as f:
+            elf = ELFFile(f)
+            tgt = []
+            for s in elf.get_section_by_name(".symtab").iter_symbols():
+                if isinstance(s["st_shndx"], int) and s["st_size"] > 0 and s["st_info"]["type"] in kinds:
+                    tgt.append((elf.get_section(s["st_shndx"]).name, s["st_value"], s["st_size"]))
+        starts, ranges = {}, {}
+        for sec, value, size in tgt:
+            if sec in data_sections:
+                starts.setdefault((sec, value), []).append(size)
+                ranges.setdefault(sec, []).append((value, size))
+        with ours.open("rb") as f:
+            elf = ELFFile(f)
+            symtab = elf.get_section_by_name(".symtab")
+            off, ent = symtab["sh_offset"], symtab["sh_entsize"]
+            edits = []
+            for i, s in enumerate(symtab.iter_symbols()):
+                if not (isinstance(s["st_shndx"], int) and s["st_size"] > 0
+                        and s["st_info"]["type"] in kinds):
+                    continue
+                sec = elf.get_section(s["st_shndx"]).name
+                if sec not in data_sections:
+                    continue
+                sizes = starts.get((sec, s["st_value"]))
+                if sizes:
+                    edits.append((i, max(sizes)))
+                    continue
+                if any(a < s["st_value"] < a + n for a, n in ranges.get(sec, ())):
+                    edits.append((i, 0))
+        if edits:
+            with ours.open("r+b") as f:
+                for i, size in edits:
+                    f.seek(off + i * ent + 8)  # Elf32_Sym: st_name, st_value, st_size
+                    f.write(struct.pack(">I", size))
+        return len(edits)
 
     def blame_pieces(self, problems, staged):
         """Problems inside an auto object that a cut created: blame the cut(s)
@@ -592,20 +711,27 @@ class Importer:
         return Path(cur)
 
     def libpath(self, tu):
-        return self.ci_path(self.strip_root(tu["source"])).as_posix()
+        """Unit name (path under src/) of a TU: one tree per library family,
+        whatever layout its reference repository uses (see canonical_path)."""
+        if "_libpath" not in tu:
+            canon = canonical_path(tu["source"])
+            start = tu["sections"][".text"][0]
+            if self.canon_owner.get(canon, start) != start:
+                # the same reference file placed at another span too (e.g. NW4R
+                # and the home-button library's private copy): suffix the later one
+                stem, ext = canon.rsplit(".", 1)
+                canon = f"{stem}_{int(start, 16):08X}.{ext}"
+            tu["_libpath"] = self.ci_path(Path("src") / canon).relative_to("src").as_posix()
+        return tu["_libpath"]
 
     def vendor_path(self, tu, rel):
-        """Destination of a reference file (repo-relative path) in this repo.
-        Files under src/ (and, for references keeping sources under lib/,
-        files beside the TU source) follow the source into src/; everything
-        else lands in the lib/<repo>/ include tree."""
-        if rel == "src" or rel.startswith("src/"):
-            return Path(rel)
-        src_dir = str(Path(tu["source"]).parent)
-        if not tu["source"].startswith("src/") and (rel == src_dir or rel.startswith(src_dir + "/")):
-            return Path("src") / self.strip_root(rel)
+        """Destination of a reference file (repo-relative path) in this repo:
+        the TU source goes to src/<libpath>, every other file (headers,
+        sources it includes) to the lib/refs/<repo>/ tree under its reference path."""
+        if rel == tu["source"]:
+            return Path("src") / self.libpath(tu)
         rel = rel[5:] if rel.startswith("libs/") else rel
-        return Path("lib") / tu["repo"] / rel
+        return Path("lib/refs") / tu["repo"] / rel
 
     def dependencies(self, tu):
         repo = self.ref_repo(tu)
@@ -633,6 +759,34 @@ class Importer:
             if str(rel) != tu["source"]:
                 deps.append(str(rel))
         return deps
+
+    def include_file(self, tu, toks, name):
+        """Reference path of a -prefix/-include file. MWCC looks it up like a
+        #include at the top of the source: the source's directory first, then
+        the -i/-I directories in order (-ir ones recursively). cf-decomp's
+        home-button flags pass "-include hbm_compat.h", which lives in
+        lib/RVL_SDK/hbm/support."""
+        repo = self.ref_repo(tu)
+        dirs = [(repo / Path(tu["source"]).parent, False), (repo, False)]
+        for i, t in enumerate(toks):
+            if t in ("-i", "-I", "-ir") and i + 1 < len(toks) and toks[i + 1] != "-":
+                dirs.append((repo / toks[i + 1], t == "-ir"))
+            elif re.match(r"^-I[^-]", t):
+                dirs.append((repo / t[2:], False))
+        for d, recursive in dirs:
+            for sub in [d, *(p for p in sorted(d.rglob("*")) if p.is_dir())] if recursive else [d]:
+                if (sub / name).is_file():
+                    try:
+                        return (sub / name).resolve().relative_to(repo.resolve()).as_posix()
+                    except ValueError:
+                        pass
+        return name
+
+    def source_dir_flag(self, tu):
+        """-i for the vendored directory the TU source came from: its quoted
+        includes of neighbouring files resolve there now that it moved."""
+        d = self.vendor_path(tu, str(Path(tu["source"]).parent))
+        return f"-i {d}"
 
     def translate_flags(self, tu, vendored_files):
         """Reference cflags rewritten for this repo: include paths point at the
@@ -683,9 +837,13 @@ class Importer:
                 # 4-mod-8 address and shifts the whole section.
                 out.append("-func_align 4")
             elif opt in ("-prefix", "-include"):
-                out.append(f"{opt} {self.vendor_path(tu, val)}")
+                out.append(f"{opt} {self.vendor_path(tu, self.include_file(tu, toks, val))}")
             else:
                 out.append(f"{opt} {val}")
+        here = self.source_dir_flag(tu)
+        if (self.root / here[3:]).is_dir() and here not in out:
+            first = next((i for i, f in enumerate(out) if f.startswith("-i ")), len(out))
+            out.insert(first, here)
         return out
 
     def stage_sources(self, tu, claimed):
@@ -707,7 +865,12 @@ class Importer:
                     raise ValueError(f"{dest} already vendored with different content by {owner[0]}")
                 continue
             if path.exists() and path not in self.snapshot:
-                raise ValueError(f"{dest} already exists in the repository")
+                # a header an earlier import already vendored: reuse it when
+                # the reference still holds the same text, else the trees differ
+                if path.read_text(encoding="utf-8", errors="surrogateescape") != text:
+                    raise ValueError(f"{dest} already exists in the repository with different content")
+                claimed[dest] = (self.libpath(tu), text)
+                continue
         for dest, text in files.items():
             if dest not in claimed:
                 claimed[dest] = (self.libpath(tu), text)
@@ -722,10 +885,22 @@ class Importer:
         entries = splits.text_entries()
         rejects = {}
         accepted = []
+        data_claims = defaultdict(list)  # section -> [(start, end, libpath)] of accepted TUs
         for tu in tus:
             s, t = (int(x, 16) for x in tu["sections"][".text"])
             hit = [e for e in entries if e["secs"][".text"][0] < t and e["secs"][".text"][1] > s]
             why = None
+            for sec, (a, b) in tu["sections"].items():
+                if sec == ".text":
+                    continue
+                a, b = int(a, 16), int(b, 16)
+                other = next((c for c in data_claims[sec] if c[0] < b and c[1] > a), None)
+                if other:
+                    why = f"{sec} {a:#x}-{b:#x} overlaps {other[2]}"
+                    break
+            if why:
+                rejects[self.libpath(tu)] = why
+                continue
             for e in hit:
                 es, et, _ = e["secs"][".text"]
                 inside = s <= es and et <= t
@@ -744,6 +919,9 @@ class Importer:
             if why:
                 rejects[self.libpath(tu)] = why
                 continue
+            for sec, (a, b) in tu["sections"].items():
+                if sec != ".text":
+                    data_claims[sec].append((int(a, 16), int(b, 16), self.libpath(tu)))
             accepted.append(tu)
         return accepted, rejects
 
@@ -834,9 +1012,11 @@ class Importer:
             for n in news:
                 insert_at[pos].append(f'{indent}Object(NonMatching, "{n}"),')
         imported = {Path(self.libpath(tu)).name for tu in tus}
-        splits_names = {x["name"] for x in splits.entries}
+        orig_names = {x["name"] for x in Splits(splits_text).entries}
         for name, i in index.items():
-            if name not in splits_names and Path(name).name in imported and name not in {self.libpath(t) for t in tus}:
+            # a template Object without a splits entry (e.g. the runtime's
+            # global_destructor_chain.c) gives way to the import of that file
+            if name not in orig_names and Path(name).name in imported:
                 drop.add(i)  # orphan stand-in object superseded by the import
                 self.log[name].append("removed orphan configure.py Object (no splits entry) superseded by import")
         out = []
@@ -846,6 +1026,7 @@ class Importer:
                 out.append(ln)
         lines = out
         # generated flag lists and library blocks
+        used = set(re.findall(r"^(cflags_ref_\w+) =", "\n".join(lines), re.M))
         flag_names = {}
         flag_defs = []
         libs = defaultdict(list)
@@ -853,33 +1034,86 @@ class Importer:
             key = tuple(tu["_cflags"])
             if key not in flag_names:
                 base = re.sub(r"\W", "_", tu["repo"].lower())
-                n = sum(1 for k in flag_names.values() if k.startswith(f"cflags_ref_{base}_"))
+                n = 0
+                while f"cflags_ref_{base}_{n}" in used:
+                    n += 1
                 flag_names[key] = f"cflags_ref_{base}_{n}"
+                used.add(flag_names[key])
                 body = "".join(f"\n    {json.dumps(f)}," for f in key)
                 flag_defs.append(f"{flag_names[key]} = [{body}\n]")
             lp = self.libpath(tu)
+            extra = ", align_symbols=True" if lp in matching else ""
             libs[lp.split("/")[0]].append(
                 f'            Object({"Matching" if lp in matching else "NonMatching"}, "{lp}", '
-                f'mw_version="{tu["mw_version"]}", cflags={flag_names[key]}),'
+                f'mw_version="{tu["mw_version"]}", cflags={flag_names[key]}{extra}),'
             )
-        start = next(i for i, ln in enumerate(lines) if ln.startswith("config.libs = ["))
-        end = next(i for i in range(start, len(lines)) if lines[i] == "]")
-        block = [f"    {BEGIN}: reference translation units (tools/libmatch/tuimport.py)"]
-        for lib in sorted(libs):
-            block += ["    {", f'        "lib": "{lib}",', '        "mw_version": config.linker_version,',
-                      '        "cflags": cflags_base,', '        "progress_category": "sdk",',
-                      '        "objects": [', *libs[lib], "        ],", "    },"]
-        block.append(f"    {END}")
-        if lines[end - 1].rstrip().endswith("}"):
-            lines[end - 1] = lines[end - 1].rstrip() + ","
-        lines[end:end] = block
-        defs = [f"{BEGIN}: compiler flags of imported reference objects (tools/libmatch/tuimport.py)"]
-        for d in flag_defs:
-            defs += d.split("\n")
-        defs += [END, ""]
-        lines[start:start] = defs
+        if flag_defs or libs:
+            lines = self.merge_config_blocks(lines, flag_defs, libs)
         self.write(self.configure_path, "\n".join(lines))
         return [n for _, news in replaced for n in news], replaced
+
+    def merge_config_blocks(self, lines, flag_defs, libs):
+        """Add flag lists and library objects to the generated blocks, or
+        create them where the tree has none (first import)."""
+        flags_begin = f"{BEGIN}: compiler flags of imported reference objects (tools/libmatch/tuimport.py)"
+        flags_end = f"{END}"
+        libs_begin = f"{BEGIN}: reference translation units (tools/libmatch/tuimport.py)"
+        try:
+            fb = next(i for i, ln in enumerate(lines) if ln.strip() == flags_begin)
+            fe = next(i for i in range(fb + 1, len(lines)) if lines[i].strip() == flags_end)
+        except StopIteration:
+            fb = fe = None
+        try:
+            lb = next(i for i, ln in enumerate(lines) if ln.strip() == libs_begin)
+            le = next(i for i in range(lb + 1, len(lines)) if lines[i].strip() == flags_end)
+        except StopIteration:
+            lb = le = None
+        marks = defaultdict(list)
+        if flag_defs:
+            if fb is not None:
+                for d in flag_defs:
+                    marks[fe].extend(d.split("\n"))
+            else:
+                start = next(i for i, ln in enumerate(lines) if ln.startswith("config.libs = ["))
+                defs = [f"{BEGIN}: compiler flags of imported reference objects (tools/libmatch/tuimport.py)"]
+                for d in flag_defs:
+                    defs += d.split("\n")
+                defs += [END, ""]
+                marks[start].extend(defs)
+        if libs:
+            if lb is not None:
+                lib_line = {}
+                for i in range(lb, le):
+                    m = re.match(r'\s*"lib":\s*"([^"]+)",', lines[i])
+                    if m:
+                        lib_line[m.group(1)] = i
+                for lib in sorted(libs):
+                    if lib in lib_line:
+                        j = next(i for i in range(lib_line[lib] + 1, le) if lines[i].strip() == "],")
+                        marks[j].extend(libs[lib])
+                    else:
+                        marks[le].extend(["    {", f'        "lib": "{lib}",',
+                                          '        "mw_version": config.linker_version,',
+                                          '        "cflags": cflags_base,', '        "progress_category": "sdk",',
+                                          '        "objects": [', *libs[lib], "        ],", "    },"])
+            else:
+                end = next(i for i in range(next(i for i, ln in enumerate(lines)
+                                                 if ln.startswith("config.libs = ["))
+                                       , len(lines)) if lines[i] == "]")
+                block = [f"    {BEGIN}: reference translation units (tools/libmatch/tuimport.py)"]
+                for lib in sorted(libs):
+                    block += ["    {", f'        "lib": "{lib}",', '        "mw_version": config.linker_version,',
+                              '        "cflags": cflags_base,', '        "progress_category": "sdk",',
+                              '        "objects": [', *libs[lib], "        ],", "    },"]
+                block.append(f"    {END}")
+                if lines[end - 1].rstrip().endswith("}"):
+                    lines[end - 1] = lines[end - 1].rstrip() + ","
+                marks[end].extend(block)
+        out = []
+        for i, ln in enumerate(lines):
+            out.extend(marks.get(i, []))
+            out.append(ln)
+        return out
 
     def pad_end(self, sec, end):
         """dtk needs aligned split starts: a data range ending inside the
@@ -1181,9 +1415,10 @@ class Importer:
         toks = " ".join(stmt).split()[3:]
         toks = toks[: toks.index("|")] if "|" in toks else toks
         objs = [t for t in toks if t.endswith(".o")]
-        src_objs = [t for t in objs if t.startswith(f"build/{VERSION}/src/")]
-        if src_objs:
-            self.run([NINJA, "-k", "0", *src_objs], check=False)
+        # Compiled and merged (pre-linked split) objects are ninja outputs.
+        built_objs = [t for t in objs if t.startswith((f"build/{VERSION}/src/", f"build/{VERSION}/merged/"))]
+        if built_objs:
+            self.run([NINJA, "-k", "0", *built_objs], check=False)
         defs, undefs, problems = defaultdict(list), [], []
         for o in objs:
             path = self.root / o
@@ -1242,9 +1477,16 @@ class Importer:
     def main(self, report_path):
         os.chdir(self.root)
         cfg_text = self.configure_path.read_text()
-        if BEGIN in cfg_text:
-            raise SystemExit("configure.py already contains a tuimport block; restore it first")
+        # A tree that already carries imported TUs is imported into further:
+        # the generated blocks are merged instead of recreated (see apply()).
         plan = self.ensure_plan()
+        # lowest span of every canonical source path; later spans get a suffix
+        self.canon_owner = {}
+        for e in plan["accepted"] + plan.get("partial", []):
+            for t in [e, *e.get("alternates", [])]:
+                c, start = canonical_path(t["source"]), t["sections"][".text"][0]
+                if int(start, 16) < int(self.canon_owner.get(c, "0xffffffff"), 16):
+                    self.canon_owner[c] = start
         syms = load_symbols(self.symbols_path)
         sym_addr = self.sym_addr = {s["name"]: s["addr"] for s in syms
                                     if s["sec"] == ".text" and s["type"] == "function"}
@@ -1383,7 +1625,15 @@ class Importer:
             pieces, replaced = self.apply(staged, splits_x, cfg_x, sym_addr, matching=matching)
             log(f"pass {passes}: {len(matching)} TUs, {len(units - matching)} code-only units, "
                 f"{len(pieces)} carved pieces; compile, rename, split")
-            failed = self.build(sorted(units))
+            try:
+                failed = self.build(sorted(units))
+            except SplitError as ex:
+                lp = self.blame_text(str(ex), staged)
+                if lp is None:
+                    raise SystemExit("dtk split failed:\n" + str(ex)[-3000:])
+                rejected[lp] = "dtk split: " + " | ".join(str(ex).strip().splitlines()[-3:])[-400:]
+                log(f"pass {passes}: reverting 1 TUs\n  {lp}: {rejected[lp][:200]}")
+                continue
             new_rej = {lp: (self.log[lp] or ["compile failed"])[-1] for lp in failed}
             if not new_rej:
                 new_rej = self.sync_names(staged, pairs)
@@ -1414,6 +1664,7 @@ class Importer:
                         if not ok:
                             new_rej[lp] = f"code-only: {why}"
                         continue
+                    self.align_data_symbols(lp)
                     d = self.objdiff("main/" + str(Path(lp).with_suffix("")))
                     ok, why = self.tu_verdict(d)
                     excess = self.alignment_excess(lp) if ok else []

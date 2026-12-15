@@ -59,7 +59,7 @@ extern int fn_802995B4(void *, int, int, int, int, int);
 extern void *fn_8027CF48(void);
 extern void fn_8029A584(char *);
 extern void fn_8027D070(void *, void *);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
 #pragma optimization_level 4
 #pragma optimize_for_size on
@@ -175,7 +175,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
   }
   if (fn_802995B4(node, a, b, prio, d, e) == 0)
   {
-    fn_8045BED0(lbl_804813B0, 0x80, lbl_804813B0 + 0x59);
+    Warning__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x80, lbl_804813B0 + 0x59);
     OSRestoreInterrupts(outer.mIntrStatus);
     return 0;
   }

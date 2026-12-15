@@ -5,7 +5,7 @@ extern char __vt__Q34nw4r3g3d6G3dObj[];
 void *__dt__Q34nw4r3g3d6G3dObjFv(void *p) {
     if (p != 0) {
         *(void **)p = __vt__Q34nw4r3g3d6G3dObj;
-        fn_803DF160(*(void **)((char *)p + 8), p);
+        MEMFreeToAllocator(*(void **)((char *)p + 8), p);
     }
     return p;
 }

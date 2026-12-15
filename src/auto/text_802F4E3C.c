@@ -10,7 +10,7 @@ struct Unk802F4E3C {
     virtual float unk18();
 };
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8048869B[];
 extern "C" float fn_802F4E3C(void *self, int arg, float f)
 {
@@ -23,6 +23,6 @@ extern "C" float fn_802F4E3C(void *self, int arg, float f)
                 (addr & 0xffffc000) == 0xe0000000;
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xa3, lbl_8048869B + 0x61);
-    fn_8045BED0(lbl_8048869B, 0xa9, lbl_8048869B + 0x189, ((Unk802F4E3C *)self)->unk18(), arg, f);
+    Warning__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xa9, lbl_8048869B + 0x189, ((Unk802F4E3C *)self)->unk18(), arg, f);
     return f;
 }

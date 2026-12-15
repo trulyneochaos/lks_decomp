@@ -436,7 +436,7 @@ extern HeapDesc* HeapArray;
 extern int NumHeaps;
 extern void* ArenaEnd;
 extern void* ArenaStart;
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 
 typedef struct OSAlarmQueue {
     OSAlarm* head;
@@ -809,7 +809,7 @@ Cell* DLInsert(Cell* head, Cell* cell);
 
 void* OSSetCurrentHeap(void* p);
 
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 extern HeapDesc* HeapArray;
 extern int NumHeaps;
 extern void* ArenaEnd;
@@ -1158,7 +1158,7 @@ long long __OSTimeToSystemTime(long long time);
 
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst);
 
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 extern unsigned short UcsAnsiTable[];
 extern unsigned short* UcsSjisTable[];
 unsigned short OSUTF32toSJIS(unsigned int c);
@@ -1330,33 +1330,9 @@ extern void* FstStart_80557E78;
 extern unsigned int MaxEntryNum_80557E70;
 extern void* FstStringStart_80557E74;
 extern unsigned int __DVDLayoutFormat;
-void __DVDFSInit(void)
-{
-    BootInfo_80557E7C = (void*)0x80000000;
-    FstStart_80557E78 = *(void**)0x80000038;
-    if (FstStart_80557E78 == 0)
-        return;
-    MaxEntryNum_80557E70 = *(unsigned int*)((char*)FstStart_80557E78 + 8);
-    FstStringStart_80557E74 = (char*)FstStart_80557E78 + MaxEntryNum_80557E70 * 0xc;
-}
+void __DVDFSInit(void);
 
-int DVDFastOpen(int entrynum, void* fileinfo)
-{
-    void* fst;
-
-    if (entrynum < 0 || (unsigned int)entrynum >= MaxEntryNum_80557E70) {
-        return 0;
-    }
-    fst = (char*)FstStart_80557E78 + entrynum * 0xc;
-    if ((*(unsigned int*)fst & 0xFF000000) == 0) {
-        return 0;
-    }
-    *(unsigned int*)((char*)fileinfo + 0x30) = *(unsigned int*)((char*)fst + 4) >> __DVDLayoutFormat;
-    *(unsigned int*)((char*)fileinfo + 0x34) = *(unsigned int*)((char*)FstStart_80557E78 + entrynum * 0xc + 8);
-    *(unsigned int*)((char*)fileinfo + 0x38) = 0;
-    *(unsigned int*)((char*)fileinfo + 0xc) = 0;
-    return 1;
-}
+int DVDFastOpen(int entrynum, void* fileinfo);
 
 extern unsigned int LastError;
 extern unsigned int executing;
@@ -1364,130 +1340,35 @@ extern unsigned int LastState;
 extern unsigned int NumInternalRetry;
 void stateDownRotation(void);
 
-int DVDClose(void *self)
-{
-    DVDCancel();
-    return 1;
-}
+int DVDClose(void *self);
 
 extern void OSPanic(const char*, int, const char*, ...);
 extern int DVDReadAbsAsyncPrio(int, int, int, int, void*, int);
 extern void cbForReadAsync(void);
 extern char lbl_804C0198[];
 extern char lbl_80557100;
-int DVDReadAsyncPrio(int self, int a, int b, int c, int d, int e)
-{
-    int off;
-    void *cb;
-    if (!(c >= 0) || !((unsigned int)c <= *(unsigned int *)(self + 0x34)))
-        OSPanic(&lbl_80557100, 0x337, lbl_804C0198);
-    if (!(c + b >= 0) || !((unsigned int)(c + b) < (unsigned int)(*(int *)(self + 0x34) + 0x20)))
-        OSPanic(&lbl_80557100, 0x33d, lbl_804C0198);
-    off = *(int *)(self + 0x30);
-    cb = (void*)cbForReadAsync;
-    *(int *)(self + 0x38) = d;
-    DVDReadAbsAsyncPrio(self, a, b, off + (c >> 2), cb, e);
-    return 1;
-}
+int DVDReadAsyncPrio(int self, int a, int b, int c, int d, int e);
 
-void cbForReadAsync(void)
-{
-    void (* func)(void) = (void (*)(void))*(unsigned int *)0x0;
-
-    if (func == 0) {
-        return;
-    }
-    func();
-}
+void cbForReadAsync(void);
 
 extern unsigned char __DVDThreadQueue[8];
 extern unsigned char __DVDThreadQueue[8];
-void cbForReadSync(void)
-{
-    OSWakeupThread(__DVDThreadQueue);
-}
+void cbForReadSync(void);
 
-void StampCommand(unsigned int command, unsigned int offset, unsigned int length)
-{
-    extern unsigned int CommandInfoCounter;
-    extern unsigned char __ErrorInfo[0x80];
-    int level;
-    unsigned char *p;
-    unsigned int i;
+void StampCommand(unsigned int command, unsigned int offset, unsigned int length);
 
-    level = OSDisableInterrupts();
-    if (CommandInfoCounter >= 5) {
-        CommandInfoCounter = 0;
-    }
-    p = __ErrorInfo;
-    i = CommandInfoCounter;
-    *(unsigned int *)(p + i * 0x14 + 0x1c) = command;
-    i = CommandInfoCounter;
-    *(unsigned int *)(p + i * 0x14 + 0x20) = offset;
-    i = CommandInfoCounter;
-    *(unsigned int *)(p + i * 0x14 + 0x24) = length;
-    *(unsigned int *)(p + i * 0x14 + 0x2c) = OSGetTick();
-    CommandInfoCounter = CommandInfoCounter + 1;
-    OSRestoreInterrupts(level);
-}
-
-void defaultOptionalCommandChecker(void)
-{
-}
+void defaultOptionalCommandChecker(void);
 
 extern void OSSleepThread(void *);
 extern void __DVDPrintFatalMessage(void);
 extern void OSWakeupThread(void *);
-void FatalAlarmHandler(void)
-{
-    __DVDPrintFatalMessage();
-}
+void FatalAlarmHandler(void);
 
-void cbForStoreErrorCode1(void)
-{
-    DVDLowStopMotor(0, 0, cbForStateError);
-}
+void cbForStoreErrorCode1(void);
 
-void cbForStoreErrorCode2(void)
-{
-    DVDLowSetSpinupFlag(0);
-    DVDLowReset(cbForStateError);
-    ResetRequired = 0;
-    ResumeFromHere = 0;
-}
+void cbForStoreErrorCode2(void);
 
-int CategorizeError(unsigned int msg)
-{
-    unsigned int uMsg;
-
-    if (msg == 0x20400) {
-        LastError = msg;
-        return 1;
-    }
-    uMsg = msg & 0xFFFFFF;
-    if (uMsg == 0x62800 || uMsg == 0x23A00 || uMsg == 0x53000 || uMsg == 0xB5A01) {
-        return 0;
-    }
-    if (uMsg == 0x52000) {
-        if (*(unsigned int *)(executing + 8) == 0x25 || LastState == (unsigned int)stateDownRotation) {
-            return 0;
-        }
-    }
-    (*(volatile int *)&NumInternalRetry)++;
-    if (*(volatile int *)&NumInternalRetry == 2) {
-        if (uMsg == LastError) {
-            LastError = uMsg;
-            return 1;
-        }
-        LastError = uMsg;
-        return 2;
-    }
-    LastError = uMsg;
-    if (uMsg == 0x31100 || *(unsigned int *)(executing + 8) == 5) {
-        return 2;
-    }
-    return 3;
-}
+int CategorizeError(unsigned int msg);
 
 extern unsigned int CommandInfoCounter;
 extern unsigned char __ErrorInfo[0x80];
@@ -1526,188 +1407,27 @@ extern unsigned int OSGetTick(void);
 extern void DVDLowStopMotor(int, int, void (*)(void));
 extern void cbForStateGoToRetry(void);
 extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned int);
-void cbForStoreErrorCode3(void)
-{
-    DVDCommandInfo *p;
-    int level;
-
-    level = OSDisableInterrupts();
-    if (!(CommandInfoCounter < 5))
-        CommandInfoCounter = 0;
-    p = ((DVDErrorInfo *)__ErrorInfo)->lastCommand;
-    p[CommandInfoCounter].intType = 0x10;
-    p[CommandInfoCounter].offset = 0;
-    p[CommandInfoCounter].length = 0;
-    p[CommandInfoCounter].tick = OSGetTick();
-    CommandInfoCounter += 1;
-    OSRestoreInterrupts(level);
-    DVDLowStopMotor(0, 0, cbForStateGoToRetry);
-}
+void cbForStoreErrorCode3(void);
 
 extern void __DVDStoreErrorCode(unsigned int, void (*)(void));
 extern void (*Callback_80557F20)(void);
 int DVDLowPrepareStatusRegister(void (*)(void));
 void cbForPrepareStatusRegister(void);
 extern unsigned long DVDLowGetImmBufferReg(void);
-void cbForUnrecoveredErrorRetry(unsigned int intType)
-{
-    int level;
+void cbForUnrecoveredErrorRetry(unsigned int intType);
 
-    level = OSDisableInterrupts();
-    if ((*(volatile int *)&CommandInfoCounter) == 0) {
-        *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
-    } else {
-        *(unsigned int*)((char*)__ErrorInfo + (*(volatile int *)&CommandInfoCounter) * 0x14 + 0x14) = intType;
-    }
-    OSRestoreInterrupts(level);
-    if (intType == 0x10) {
-        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
-    } else if (intType == 0x20) {
-        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
-    } else if ((intType & 2) != 0) {
-        __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
-    } else {
-        __DVDStoreErrorCode((unsigned int)DVDLowGetImmBufferReg(), cbForStoreErrorCode1);
-    }
-}
+void CoverAlarmHandler(void);
 
-void CoverAlarmHandler(void)
-{
-    if (PreparingCover != 0) return;
-    PreparingCover = 1;
-    DVDLowPrepareCoverRegister(cbForPrepareCoverRegister);
-}
+int DVDReadAbsAsyncPrio(int self, int addr, int len, int a4, void* cb, int cmd);
 
-int DVDReadAbsAsyncPrio(int self, int addr, int len, int a4, void* cb, int cmd)
-{
-    extern unsigned int autoInvalidation;
-    extern unsigned int executing_80557F10;
-    extern volatile int PauseFlag;
-    void stateReady(void);
-    void DCInvalidateRange(void*, unsigned int);
-    unsigned int type;
-    int enabled;
-    int result;
+int DVDInquiryAsync(char* cmd, void* addr, void* cb);
 
-    *(int*)(self + 8) = 1;
-    *(int*)(self + 0x18) = addr;
-    *(int*)(self + 0x14) = len;
-    *(int*)(self + 0x10) = a4;
-    *(int*)(self + 0x20) = 0;
-    *(void**)(self + 0x28) = cb;
-    type = *(unsigned int*)(self + 8);
-    if (autoInvalidation != 0) {
-        if (type == 1 || type == 4 || type == 5 || type == 0x21 || type == 0xe) {
-            DCInvalidateRange(*(void**)(self + 0x18), *(unsigned int*)(self + 0x14));
-        }
-    }
-    result = OSDisableInterrupts();
-    *(int*)(self + 0xc) = 2;
-    enabled = __DVDPushWaitingQueue(cmd, (void*)self);
-    if (executing_80557F10 == 0 && PauseFlag == 0) {
-        stateReady();
-    }
-    OSRestoreInterrupts(result);
-    return enabled;
-}
-
-int DVDInquiryAsync(char* cmd, void* addr, void* cb)
-{
-    extern unsigned int executing;
-    extern volatile int PauseFlag;
-    void stateReady();
-    void DCInvalidateRange();
-    unsigned int type;
-    int result;
-    int enabled;
-    volatile char* c = cmd;
-
-    *(int*)(c + 8) = 0xe;
-    *(void**)(c + 0x18) = addr;
-    *(int*)(c + 0x14) = 0x20;
-    *(int*)(c + 0x20) = 0;
-    *(void**)(c + 0x28) = cb;
-    type = *(unsigned int*)(c + 8);
-    if (autoInvalidation != 0) {
-        if (type == 1 || type == 4 || type == 5 || type == 0x21 || type == 0xe) {
-            DCInvalidateRange(*(void**)(c + 0x18), *(unsigned int*)(c + 0x14));
-        }
-    }
-    enabled = OSDisableInterrupts();
-    *(volatile int*)(c + 0xc) = 2;
-    result = __DVDPushWaitingQueue(2, cmd);
-    if (executing == 0 && PauseFlag == 0) {
-        stateReady();
-    }
-    OSRestoreInterrupts(enabled);
-    return result;
-}
-
-unsigned int DVDSetAutoInvalidation(unsigned int value)
-{
-    unsigned int old = autoInvalidation;
-    autoInvalidation = value;
-    return old;
-}
+unsigned int DVDSetAutoInvalidation(unsigned int value);
 
 DVDCommandBlock* __DVDGetNextWaitingQueue(void);
-int DVDGetCommandBlockStatus(DVDCommandBlock *arg)
-{
-    extern char __DVDStopMotorCommandBlock[];
-    extern unsigned int executing_80557F10;
-    int result;
-    int enabled = OSDisableInterrupts();
+int DVDGetCommandBlockStatus(DVDCommandBlock *arg);
 
-    if (*(volatile int *)((char *)arg + 0xc) == 3) {
-        result = 1;
-    } else if (*(volatile int *)((char *)arg + 0xc) == 5) {
-        result = 4;
-    } else {
-        if (executing_80557F10 == (unsigned int)(DVDCommandBlock *)__DVDStopMotorCommandBlock) {
-            DVDCommandBlock *cur = __DVDGetNextWaitingQueue();
-            if (cur != 0) {
-                if (arg == cur) {
-                    result = 1;
-                } else {
-                    result = *(volatile int *)((char *)arg + 0xc);
-                }
-            } else if (arg == (DVDCommandBlock *)__DVDStopMotorCommandBlock) {
-                result = 0;
-            } else {
-                result = *(volatile int *)((char *)arg + 0xc);
-            }
-        } else {
-            result = *(volatile int *)((char *)arg + 0xc);
-        }
-    }
-    OSRestoreInterrupts(enabled);
-    return result;
-}
-
-int DVDGetDriveStatus(void)
-{
-    extern volatile int FatalErrorFlag;
-    extern volatile int PausingFlag;
-    extern unsigned int executing;
-    extern char DummyCommandBlock[];
-    int enabled;
-    int status;
-
-    enabled = OSDisableInterrupts();
-    if (FatalErrorFlag != 0) {
-        status = -1;
-    } else if (PausingFlag != 0) {
-        status = 8;
-    } else if (executing == 0) {
-        status = 0;
-    } else if (executing == (unsigned int)DummyCommandBlock) {
-        status = 0;
-    } else {
-        status = DVDGetCommandBlockStatus((DVDCommandBlock *)executing);
-    }
-    OSRestoreInterrupts(enabled);
-    return status;
-}
+int DVDGetDriveStatus(void);
 
 extern volatile int FatalErrorFlag;
 extern volatile int PausingFlag;
@@ -1716,233 +1436,35 @@ extern char DummyCommandBlock[];
 int DVDGetCommandBlockStatus(DVDCommandBlock*);
 extern volatile int PauseFlag;
 void stateReady(void);
-void DVDResume(void)
-{
-    int enabled = OSDisableInterrupts();
-
-    PauseFlag = 0;
-    if (PausingFlag != 0) {
-        PausingFlag = 0;
-        stateReady();
-    }
-    OSRestoreInterrupts(enabled);
-}
+void DVDResume(void);
 
 extern int Canceling;
 extern int Breaking;
 extern int WaitingForCoverOpen;
 extern int WaitingForCoverClose;
-int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
-{
-    extern char DummyCommandBlock[];
-    extern char CoverAlarm[];
-    int enabled;
-    unsigned int command;
-    void (*callback)(int, DVDCommandBlock*);
-
-    enabled = OSDisableInterrupts();
-    switch (cmd->state) {
-    case -1:
-    case 0:
-        if (Canceling != 0) {
-            OSRestoreInterrupts(enabled);
-            return 0;
-        }
-        CancelCallback = *(DVDErrorInfo*)cb;
-        Canceling = 1;
-        command = cmd->command;
-        if (command == 4 || command == 0x21 || command == 0x22 || command == 0x29 || command == 0x2a) {
-            break;
-        }
-        if (command == 1) {
-            Breaking = 1;
-        }
-        if (cb != 0) {
-            cb(0, cmd);
-        }
-        break;
-    case 3:
-        __DVDDequeueWaitingQueue(cmd);
-        cmd->state = 0xa;
-        callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
-        if (callback != 0) {
-            callback(-3, cmd);
-        }
-        if (cb != 0) {
-            cb(0, cmd);
-        }
-        break;
-    case 0xa:
-        switch (cmd->command) {
-        case 1:
-        case 2:
-        case 0xc:
-            if (cb != 0) {
-                cb(0, cmd);
-            }
-            break;
-        case 4:
-        case 5:
-        case 0xd:
-        case 0x21:
-        case 0x22:
-        case 0x29:
-        case 0x2a:
-        case 0xf:
-        case 0x25:
-            if (__OSInIPL != 0) {
-                executing = (unsigned int)DummyCommandBlock;
-                cmd->state = 0xa;
-                callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
-                if (callback != 0) {
-                    callback(-3, cmd);
-                }
-                if (cb != 0) {
-                    cb(0, cmd);
-                }
-                stateReady();
-            }
-            break;
-        case 0:
-            if (Canceling != 0) {
-                OSRestoreInterrupts(enabled);
-                return 0;
-            }
-            CancelCallback = *(DVDErrorInfo*)cb;
-            Canceling = 1;
-            break;
-        case 3:
-            if (WaitingForCoverClose == 0 && WaitingForCoverOpen == 0) {
-                OSRestoreInterrupts(enabled);
-                return 0;
-            }
-            if (WaitingForCoverOpen != 0) {
-                OSCancelAlarm((OSAlarm*)CoverAlarm);
-                WaitingForCoverOpen = 0;
-            }
-            if (cmd->state == 4) {
-                ResumeFromHere = 3;
-            } else if (cmd->state == 5) {
-                ResumeFromHere = 4;
-            } else if (cmd->state == 6) {
-                ResumeFromHere = 1;
-            } else if (cmd->state == 0xb) {
-                ResumeFromHere = 2;
-            } else if (cmd->state == 7) {
-                ResumeFromHere = 7;
-            }
-            executing = (unsigned int)DummyCommandBlock;
-            cmd->state = 0xa;
-            callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
-            if (callback != 0) {
-                callback(-3, cmd);
-            }
-            if (cb != 0) {
-                cb(0, cmd);
-            }
-            stateReady();
-            break;
-        default:
-            executing = (unsigned int)DummyCommandBlock;
-            cmd->state = 0xa;
-            callback = (void (*)(int, DVDCommandBlock*))cmd->callback;
-            if (callback != 0) {
-                callback(-3, cmd);
-            }
-            if (cb != 0) {
-                cb(0, cmd);
-            }
-            stateReady();
-            break;
-        }
-        break;
-    }
-    OSRestoreInterrupts(enabled);
-    return 1;
-}
+int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*));
 
 int DVDCancelAsync(DVDCommandBlock*, void (*)(int, DVDCommandBlock*));
 void cbForCancelSync(void);
-int DVDCancel(DVDCommandBlock* cmd)
-{
-    int enabled;
-
-    if (!DVDCancelAsync(cmd, (void (*)(int, DVDCommandBlock*))cbForCancelSync)) {
-        return -1;
-    }
-    while (1) {
-        enabled = OSDisableInterrupts();
-        if (cmd->state == 0 || cmd->state == -1 || cmd->state == 0xa) {
-            break;
-        }
-        if (cmd->state == 3) {
-            if (cmd->command == 4 || cmd->command == 5 || cmd->command == 0xd ||
-                cmd->command == 0x21 || cmd->command == 0x22 || cmd->command == 0x29 ||
-                cmd->command == 0x2a || cmd->command == 0xf || cmd->command == 0x25) {
-                break;
-            }
-        }
-        OSSleepThread(__DVDThreadQueue);
-        OSRestoreInterrupts(enabled);
-    }
-    OSRestoreInterrupts(enabled);
-    return 0;
-}
+int DVDCancel(DVDCommandBlock* cmd);
 
 typedef void (*__OSExceptionHandler)(unsigned char, void*);
 extern __OSExceptionHandler* OSExceptionTable_80557D20;
-void cbForCancelSync(void)
-{
-    OSWakeupThread(__DVDThreadQueue);
-}
+void cbForCancelSync(void);
 
 long long OSGetTime(void);
-unsigned int DVDGetCurrentDiskID(void)
-{
-    return 0x80000000;
-}
+unsigned int DVDGetCurrentDiskID(void);
 
 extern volatile int __BS2DVDLowIntType;
-void __BS2DVDLowCallback(int arg0) {
-    __BS2DVDLowIntType = arg0;
-}
+void __BS2DVDLowCallback(int arg0);
 
 extern unsigned int LastResetEnd;
 extern unsigned int lbl_80557EEC;
 unsigned long DVDLowGetCoverRegister(void);
 extern unsigned int LastResetEnd_80557EE8;
-unsigned int __DVDGetCoverStatus(void)
-{
-    unsigned long reg;
-    long long time;
+unsigned int __DVDGetCoverStatus(void);
 
-    __BS2DVDLowIntType = 0;
-    DVDLowPrepareCoverRegister((void (*)(void))__BS2DVDLowCallback);
-    while (__BS2DVDLowIntType == 0) {
-    }
-    if (!(__BS2DVDLowIntType & 1)) {
-        return 0;
-    }
-    reg = DVDLowGetCoverRegister();
-    time = __OSGetSystemTime();
-    time -= (long long)(((long long)LastResetEnd_80557EE8 << 32) | lbl_80557EEC);
-    if (time < (*(volatile unsigned int*)0x800000F8 >> 2) / 1000 * 100) {
-        return 0;
-    }
-    if (reg & 1) {
-        return 1;
-    }
-    return 2;
-}
-
-void __DVDResetWithNoSpinup(void)
-{
-    __BS2DVDLowIntType = 0;
-    DVDLowSetSpinupFlag(0);
-    DVDLowReset((void (*)(void))__BS2DVDLowCallback);
-    while (__BS2DVDLowIntType == 0) {
-    }
-}
+void __DVDResetWithNoSpinup(void);
 
 extern int Prepared;
 
@@ -1996,48 +1518,10 @@ void stateCoverClosed_803AA854(void)
 }
 #pragma pop
 void ResetAlarmHandler(void* alarm, void* context);
-void cbForStateReset(unsigned int intType)
-{
-    if (intType == 0x10) {
-        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
-    } else if (intType == 0x20) {
-        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
-    } else if ((intType & 1) != 0) {
-        long long time = __OSGetSystemTime();
-        lbl_80557EEC = (unsigned int)time;
-        LastResetEnd = (unsigned int)(time >> 32);
-        ResetRequired = 0;
-        ResumeFromHere = 0;
-        OSCreateAlarm((int*)ResetAlarm);
-        OSSetAlarm((OSAlarm*)ResetAlarm, (*(unsigned int*)0x800000F8 / 4 / 1000) * 100, (OSAlarmHandler)ResetAlarmHandler);
-    } else {
-        StampCommand(0x27, 0, 0);
-        DVDLowRequestError(cbForStateGettingError);
-    }
-}
+void cbForStateReset(unsigned int intType);
 
 extern volatile unsigned int CommandInfoCounter_80557E80;
-void stateDownRotation(void)
-{
-    int level;
-    unsigned int *p;
-    unsigned int tick;
-
-    DVDLowClearCoverInterrupt(0);
-    level = OSDisableInterrupts();
-    if (CommandInfoCounter_80557E80 >= 5) {
-        CommandInfoCounter_80557E80 = 0;
-    }
-    p = (unsigned int *)__ErrorInfo;
-    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x1c) = 0x25;
-    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x20) = 0;
-    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x24) = 0;
-    tick = OSGetTick();
-    *(unsigned int *)((char *)p + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = tick;
-    CommandInfoCounter_80557E80++;
-    OSRestoreInterrupts(level);
-    DVDLowSetMaximumRotation(0x20000, cbForStateDownRotation);
-}
+void stateDownRotation(void);
 
 extern unsigned int NumInternalRetry;
 extern void cbForStoreErrorCode2(void);
@@ -2045,172 +1529,30 @@ extern void cbForStateGettingError(void);
 extern void stateCheckID(void);
 extern void cbForStoreErrorCode1(void);
 extern unsigned int NumInternalRetry_80557E98;
-void cbForStateCoverClosed(unsigned int intType)
-{
-    int level;
-    unsigned int i;
+void cbForStateCoverClosed(unsigned int intType);
 
-    level = OSDisableInterrupts();
-    i = CommandInfoCounter_80557E80;
-    if (i == 0) {
-        *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
-    } else {
-        i = CommandInfoCounter_80557E80;
-        *(unsigned int*)((char*)__ErrorInfo + i * 0x14 + 0x14) = intType;
-    }
-    OSRestoreInterrupts(level);
-    if (intType == 0x10) {
-        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
-    } else if (intType == 0x20) {
-        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
-    } else if ((intType & 1) != 0) {
-        NumInternalRetry_80557E98 = 0;
-        stateCheckID();
-    } else {
-        StampCommand(0x27, 0, 0);
-        DVDLowRequestError(cbForStateGettingError);
-    }
-}
+void fn_803AD008(void);
 
-void fn_803AD008(void) {
-    Prepared = 1;
-}
+int __DVDStopMotorAsync(void);
 
-int __DVDStopMotorAsync(void)
-{
-    return 0x1;
-}
+void __DVDRestartMotor(void);
 
-void __DVDRestartMotor(void)
-{
-}
-
-void __DVDClearWaitingQueue(void)
-{
-    int i;
-    DVDCommandBlock* q;
-
-    for (i = 0; i < 4; i++) {
-        q = (DVDCommandBlock*)&WaitingQueue_804F6BB0[i];
-        q->next = q;
-        q->prev = q;
-    }
-}
+void __DVDClearWaitingQueue(void);
 
 extern int __DVDLowTestAlarm(void);
-int __DVDPushWaitingQueue(int prio, void* cmd)
-{
-    int enabled;
-    DVDCommandBlock* cmdBlock = cmd;
-    DVDCommandQueue* q;
+int __DVDPushWaitingQueue(int prio, void* cmd);
 
-    enabled = OSDisableInterrupts();
-    q = &WaitingQueue_804F6BB0[prio];
-    q->tail->next = cmdBlock;
-    cmdBlock->prev = q->tail;
-    cmdBlock->next = (DVDCommandBlock*)q;
-    q->tail = cmdBlock;
-    OSRestoreInterrupts(enabled);
-    return 1;
-}
+DVDCommandBlock* __DVDPopWaitingQueue(void);
 
-DVDCommandBlock* __DVDPopWaitingQueue(void)
-{
-    int enabled;
-    int i;
-    DVDCommandBlock* cmdBlock;
+int __DVDCheckWaitingQueue(void);
 
-    enabled = OSDisableInterrupts();
-    for (i = 0; i < 4; i++) {
-        if (WaitingQueue_804F6BB0[i].head != (DVDCommandBlock*)&WaitingQueue_804F6BB0[i]) {
-            OSRestoreInterrupts(enabled);
-            enabled = OSDisableInterrupts();
-            cmdBlock = WaitingQueue_804F6BB0[i].head;
-            WaitingQueue_804F6BB0[i].head = cmdBlock->next;
-            cmdBlock->next->prev = (DVDCommandBlock*)&WaitingQueue_804F6BB0[i];
-            OSRestoreInterrupts(enabled);
-            cmdBlock->next = 0;
-            cmdBlock->prev = 0;
-            return cmdBlock;
-        }
-    }
-    OSRestoreInterrupts(enabled);
-    return 0;
-}
+DVDCommandBlock* __DVDGetNextWaitingQueue(void);
 
-int __DVDCheckWaitingQueue(void)
-{
-    int enabled;
-    int i;
+void __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock);
 
-    enabled = OSDisableInterrupts();
-    for (i = 0; i < 4; i++) {
-        if (WaitingQueue_804F6BB0[i].head != (DVDCommandBlock*)&WaitingQueue_804F6BB0[i]) {
-            OSRestoreInterrupts(enabled);
-            return 1;
-        }
-    }
-    OSRestoreInterrupts(enabled);
-    return 0;
-}
+void cbForNandClose(void);
 
-DVDCommandBlock* __DVDGetNextWaitingQueue(void)
-{
-    int enabled;
-    int i;
-    DVDCommandBlock* cmdBlock;
-
-    enabled = OSDisableInterrupts();
-    for (i = 0; i < 4; i++) {
-        cmdBlock = WaitingQueue_804F6BB0[i].head;
-        if (cmdBlock != (DVDCommandBlock*)&WaitingQueue_804F6BB0[i]) {
-            OSRestoreInterrupts(enabled);
-            return cmdBlock;
-        }
-    }
-    OSRestoreInterrupts(enabled);
-    return 0;
-}
-
-void __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock)
-/* stage: 2 */
-
-{
-    int enabled;
-    DVDCommandBlock* prev;
-    DVDCommandBlock* next;
-
-    enabled = OSDisableInterrupts();
-    prev = cmdBlock->prev;
-    next = cmdBlock->next;
-    if (prev == 0) {
-        OSRestoreInterrupts(enabled);
-        return;
-    }
-    if (next != 0) {
-        prev->next = next;
-        next->prev = prev;
-    }
-    OSRestoreInterrupts(enabled);
-}
-
-void cbForNandClose(void)
-{
-    if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
-        if (Callback != 0) {
-            Callback(2, 0);
-        }
-    }
-}
-
-void cbForNandWrite(void)
-{
-    if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
-        if (Callback != 0) {
-            Callback(2, 0);
-        }
-    }
-}
+void cbForNandWrite(void);
 
 extern char NandInfo[];
 extern char NandCb[];
@@ -2222,98 +1564,13 @@ extern int NANDCloseAsync(char*, void*, char*);
 extern void cbForNandWrite(void);
 extern void cbForNandClose(void);
 extern void cbForNandSeek2(unsigned int);
-void cbForNandSeek(unsigned int addr)
-{
-    char *base;
-    char *p;
-    unsigned int i;
+void cbForNandSeek(unsigned int addr);
 
-    base = NandInfo;
-    i = NextOffset;
-    if (addr == (i + 1) * 0x80) {
-        DCFlushRange(base + 0x160, 0x80);
-        p = base;
-        if (NANDWriteAsync(p, base + 0x160, 0x80, cbForNandWrite, base + 0x8c) != 0
-            && NANDCloseAsync(p, cbForNandClose, base + 0x8c) != 0) {
-            if ((int (*)(int, int))Callback_80557F20 != 0) {
-                ((void (*)(int, int))Callback_80557F20)(2, 0);
-            }
-            return;
-        }
-    }
-    if ((int (*)(int, int))Callback_80557F20 != 0) {
-        ((void (*)(int, int))Callback_80557F20)(2, 0);
-    }
-}
-
-void cbForNandSeek2(unsigned int addr)
-{
-    char *base = NandInfo;
-    char *block;
-    unsigned int i;
-
-    if (addr == 0x80) {
-        block = base + 0x1e0;
-        i = *(int*)(block + 0x18);
-        i = (i + 1) % 7;
-        *(int*)(block + 0x18) = i;
-        if (NANDWriteAsync(base, block, 0x80, cbForNandWrite0, base + 0x8c) != 0) {
-            if (Callback != 0) {
-                Callback(2, 0);
-            }
-        } else {
-            if (Callback != 0) {
-                Callback(2, 0);
-            }
-        }
-    }
-}
+void cbForNandSeek2(unsigned int addr);
 
 #pragma opt_common_subs off
-void cbForNandRead(unsigned int addr)
-{
-    extern char NandInfo_804F6BE0[];
-    extern int NextOffset_80557F1C;
-    char *base;
-    int i;
-
-    base = NandInfo_804F6BE0;
-    if (addr == 0x80) {
-        char *block = base + 0x1e0;
-        i = *(int*)(block + 0x18);
-        NextOffset_80557F1C = i;
-        if (NANDSeekAsync(&base[0], (char*)0x80, 0, cbForNandSeek2, base + 0x8c) != 0
-            && Callback_80557F20 != 0) {
-            ((void (*)(int, int))Callback_80557F20)(2, 0);
-        }
-    } else {
-        char *block = base + 0x160;
-        *(int *)(block + 0x18) = 1;
-        if (NANDWriteAsync(&base[0], block, 0x80, cbForNandWrite, base + 0x8c) != 0
-            && NANDCloseAsync(&base[0], cbForNandClose, base + 0x8c) != 0
-            && Callback_80557F20 != 0) {
-            ((void (*)(int, int))Callback_80557F20)(2, 0);
-        }
-    }
-}
-void cbForNandSeek0(int addr)
-{
-    char *base = NandInfo;
-
-    if (addr == 0) {
-        NextOffset = 0;
-        *(int*)(base + 0x160 + 0x18) = 1;
-        if (NANDWriteAsync(base, base + 0x1e0, 0x80, cbForNandWrite0, base + 0x8c) != 0) {
-            if (Callback != 0) {
-                Callback(2, 0);
-            }
-        } else {
-            if (Callback != 0) {
-                Callback(2, 0);
-            }
-        }
-    }
-}
+void cbForNandRead(unsigned int addr);
+void cbForNandSeek0(int addr);
 
 void cbForNandRead(unsigned int);
 void cbForNandWrite(void);
@@ -2325,31 +1582,7 @@ int NANDCloseAsync(char*, void*, char*);
 int NANDSeekAsync(char*, char*, int, void*, char*);
 #pragma push
 #pragma optimization_level 2
-void cbForNandSeek1(unsigned int addr)
-{
-    char *base;
-    char *file;
-    char *block;
-
-    file = NandInfo;
-    base = file;
-    if (addr == 0x80) {
-        if (NANDReadAsync(file, base + 0x1e0, 0x80, cbForNandRead, base + 0x8c) != 0) {
-            block = base + 0x160;
-            *(int*)(block + 0x18) = 1;
-            if (NANDWriteAsync(file, block, 0x80, cbForNandWrite, base + 0x8c) != 0
-                && NANDCloseAsync(file, cbForNandClose, base + 0x8c) != 0
-                && Callback != 0) {
-                Callback(2, 0);
-            }
-        }
-    } else {
-        if (NANDSeekAsync(file, 0, 0, cbForNandSeek0, base + 0x8c) != 0
-            && Callback != 0) {
-            Callback(2, 0);
-        }
-    }
-}
+void cbForNandSeek1(unsigned int addr);
 #pragma pop
 extern int NANDPrivateOpenAsync(const char*, void*, int, void*, void*);
 void cbForNandWrite0(void);
@@ -2366,58 +1599,12 @@ extern void cbForNandCreate(int);
 extern void cbForNandCreateDir(int);
 extern unsigned int __DVDLayoutFormat;
 extern int ExistFlag;
-void cbForNandCreate(int result)
-{
-    if (result != 0) {
-        if (result == -6) {
-            if (result == -6) {
-                ExistFlag = 1;
-            }
-            if (NANDPrivateOpenAsync(lbl_804C0570, NandInfo, 3, cbForNandOpen, NandCb) != 0) {
-                if (Callback != 0) {
-                    Callback(2, 0);
-                }
-            } else {
-                if (Callback != 0) {
-                    Callback(2, 0);
-                }
-            }
-        }
-    }
-}
+void cbForNandCreate(int result);
 
 int NANDPrivateCreateAsync2(const char* path, int perm, int attr, void* cb, void* arg);
-void cbForNandCreateDir(int result)
-{
-    if (result != 0) {
-        if (result == -6) {
-            if (NANDPrivateCreateAsync(lbl_804C0570, (void*)0x3f, 0, cbForNandCreate, NandCb) != 0) {
-                if (Callback != 0) {
-                    Callback(2, 0);
-                }
-                return;
-            }
-        }
-    }
-    if (Callback != 0) {
-        Callback(2, 0);
-    }
-}
+void cbForNandCreateDir(int result);
 
-void __DVDStoreErrorCode(unsigned int error, void (*cb)(void))
-{
-    unsigned int *p;
-    unsigned long long start;
-    unsigned long long timeBase;
-
-    p = (unsigned int *)__ErrorInfo;
-    p[2] = error;
-    start = OSGetTime();
-    timeBase = *(unsigned int *)0x800000f8;
-    p[3] = (unsigned int)(start / (timeBase >> 2));
-    Callback_80557F20 = cb;
-    DVDLowPrepareStatusRegister(cbForPrepareStatusRegister);
-}
+void __DVDStoreErrorCode(unsigned int error, void (*cb)(void));
 
 #pragma global_optimizer reset
 int strncmp(char *, char *, int);
@@ -2882,7 +2069,7 @@ void __GXSendFlushPrim(void);
 void GXSetLineWidth(unsigned int a, unsigned int b);
 
 
-void fn_803C08C0(unsigned char* a, unsigned int* b);
+void GXGetLineWidth(unsigned char* a, unsigned int* b);
 
 void GXSetPointSize(unsigned int a, unsigned int b);
 
@@ -3133,17 +2320,17 @@ void __destroy_global_chain(void);
 extern void (*__init_cpp_exceptions_reference[])(void);
 extern void (*__destroy_global_chain_reference[])(void);
 void abort(void);
-void fn_803C5018(void);
+void dthandler__3stdFv(void);
 
-void fn_803C501C(void);
+void duhandler__3stdFv(void);
 
-extern void (*lbl_80557208)(void);
+extern void (*thandler__3std)(void);
 extern long long __OSTimeToSystemTime(long long time);
 extern int __DVDTestAlarm();
 extern void OSCancelAlarm(OSAlarm* alarm);
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 
-void fn_803C502C(void);
+void unexpected__3stdFv(void);
   extern unsigned int spinUpValue;
 extern char lbl_804BFE48[];
 extern int NANDPrivateGetStatus(void*, void*);

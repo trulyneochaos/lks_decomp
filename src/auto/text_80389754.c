@@ -29,13 +29,13 @@ struct Unk80389754 {
     virtual void *first();
 };
 extern "C" char lbl_80493080[];
-extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 extern "C" void *fn_80389754(Unk80389754 *self, unsigned int index)
 {
     if (index >= self->count()) {
         unsigned int count = self->count();
-        fn_8045BED0(lbl_80493080, 0x30e, lbl_80493080 + 0x17e, index, count);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80493080, 0x30e, lbl_80493080 + 0x17e, index, count);
     }
     if (index == 0) {
         return self->first();

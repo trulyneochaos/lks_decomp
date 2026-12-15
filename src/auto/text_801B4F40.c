@@ -5,13 +5,13 @@ extern const float lbl_8055B8B0;
 extern char lbl_804972A4[];
 extern char lbl_80497281[];
 extern float FrSqrt__Q24nw4r4mathFf(float);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 float fn_801B4F40(float* v)
 {
     float len = v[0] * v[0] + v[1] * v[1];
 
     if (len == lbl_8055B8B0) {
-        fn_8045BED0(lbl_804972A4, 0x273, lbl_80497281);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
     }
     if (len > lbl_8055B8B0) {
         return len;

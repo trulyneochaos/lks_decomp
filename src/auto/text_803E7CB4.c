@@ -67,7 +67,7 @@ extern void __dl__FPv(void *);
 extern void WPADiExcludeButton(void *);
 extern void WPADiCopyOut(void *);
 extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void fn_8042939C(const char *, ...);
+extern void WUD_DEBUGPrint(const char *, ...);
 extern const char lbl_804D09C4[];
 extern void WPADiInitSub(void);
 extern unsigned char _regShutdown;
@@ -228,7 +228,7 @@ extern void *fn_8044A080(void *, int);
 extern void *fn_8044A060(void *, void *);
 extern void fn_80449FF4(void *, void *);
 extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void fn_80449E74(void *, int);
+extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void fn_80444338(void *, int);
 extern int ARCFastOpen(unsigned int *, int, unsigned int *);
 extern int ARCGetStartAddrInMem(unsigned int *);
@@ -494,7 +494,7 @@ extern int TRKReleaseMutex(int *mutex);
 extern int TRKAcquireMutex(int *mutex);
 extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
 extern void *lbl_804D226C;
-extern int fn_803DF150(void *object, int value);
+extern int MEMAllocFromAllocator(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void TRK_memset(void *dst, int value, unsigned long size);
 extern unsigned int g_CurrentSequence[];
@@ -1020,9 +1020,9 @@ int fn_803DF13C(void **args, int alignment);
 
 void fn_803DF14C(void);
 
-int fn_803DF150(void *object, int value);
+int MEMAllocFromAllocator(void *object, int value);
 
-void fn_803DF160(void* self, void* arg);
+void MEMFreeToAllocator(void* self, void* arg);
 
 extern char lbl_8055F6E8[];
 void fn_803DF170(int *p, int a, int b);
@@ -1540,205 +1540,27 @@ signed char SCGetProductGameRegion(void)
     return -1;
 }
 
-void GKI_init_q(int* p)
-{
-    p[1] = 0;
-    p[0] = 0;
-    *(unsigned short*)(p + 2) = 0;
-}
+void GKI_init_q(int* p);
 
-void* GKI_freebuf(void* buf)
-{
-    unsigned char* hdr = (unsigned char*)buf - 8;
-    unsigned char bad;
+void* GKI_freebuf(void* buf);
 
-    if (buf == 0)
-        return (void*)0;
-    if ((unsigned int)hdr & 1)
-        bad = 1;
-    else {
-        unsigned char i = hdr[4];
-        if (i < 9)
-            bad = *(unsigned short*)(gki_cb + 0x289E8 + i * 16) == 0;
-        else
-            bad = 0;
-    }
-    if (bad) {
-        GKI_exception(0xffff, lbl_804C8E90 + 0x30);
-        return (void*)0;
-    }
-    if (hdr[6] != 1) {
-        GKI_exception(0xfffb, lbl_804C8E90 + 0x48);
-        return (void*)0;
-    }
-    if (hdr[4] >= 9) {
-        GKI_exception(0xfffc, lbl_804C8E90 + 0x5c);
-        return (void*)0;
-    }
-    GKI_disable();
-    {
-        int* p = (int*)(gki_cb + 0x289E4 + hdr[4] * 16);
-        if (p[0])
-            *(int*)p[0] = (int)hdr;
-        else
-            *(int*)(gki_cb + 0x289E0 + hdr[4] * 16) = (int)hdr;
-        p[0] = (int)hdr;
-        *(int*)hdr = 0;
-        hdr[6] = 0;
-        hdr[5] = 0xf0;
-        {
-            unsigned short* c = (unsigned short*)(gki_cb + 0x289EC + hdr[4] * 16);
-            if (*c)
-                *c = *c - 1;
-        }
-    }
-    GKI_enable();
-    return (void*)0;
-}
+unsigned short GKI_get_buf_size(int p);
 
-unsigned short GKI_get_buf_size(int p)
-{
-    unsigned char* q = (unsigned char*)p - 8;
-    if (((unsigned int)q & 1) != 0)
-        return 0;
-    {
-        unsigned char i = q[4];
-        if (i < 9)
-            return *(unsigned short*)(gki_cb + 0x289E8 + i * 16);
-    }
-    return 0;
-}
-
-int* GKI_read_mbox(unsigned int n)
-{
-    unsigned int t = (unsigned char)GKI_get_taskid();
-    int* p = 0;
-
-    if (t < 8) {
-        int* head;
-        if (n >= 4)
-            return 0;
-        GKI_disable();
-        head = *(int**)(gki_cb + 0x288E0 + t * 4 + (unsigned char)n * 4);
-        if (head != 0) {
-            p = head + 2;
-            *(int**)(gki_cb + 0x288E0 + t * 4 + (unsigned char)n * 4) = *(int**)head;
-            *(int**)head = 0;
-            *((unsigned char*)head + 6) = 1;
-        }
-        GKI_enable();
-    }
-    return p;
-}
+int* GKI_read_mbox(unsigned int n);
 
 extern void GKI_exception(unsigned short, const char *);
 extern char lbl_804C8F40[], lbl_804C8F5C[];
-void GKI_enqueue(void *queue, void *buf)
-{
-    unsigned char **q = (unsigned char **)queue;
-    unsigned char *hdr = (unsigned char *)buf - 8;
-    unsigned char *end = (unsigned char *)buf + GKI_get_buf_size((int)buf);
-    unsigned char bad;
-    if ((unsigned int)end & 1)
-        bad = 1;
-    else
-        bad = *(unsigned int *)end != 0xddbaddba;
-    if (bad) {
-        GKI_exception(0xffff, lbl_804C8F40);
-        return;
-    }
-    if (hdr[6] != 1) {
-        GKI_exception(0xfff9, lbl_804C8F5C);
-        return;
-    }
-    GKI_disable();
-    if (q[0])
-        *(unsigned char **)(q[1] - 8) = hdr;
-    else
-        q[0] = (unsigned char *)buf;
-    q[1] = (unsigned char *)buf;
-    ++*(unsigned short *)(q + 2);
-    *(void **)hdr = 0;
-    hdr[6] = 2;
-    GKI_enable();
-}
+void GKI_enqueue(void *queue, void *buf);
 
-void* GKI_dequeue(int* p)
-{
-    int block;
-    GKI_disable();
-    if (p == 0 || *(unsigned short*)((char*)p + 8) == 0) {
-        GKI_enable();
-        return 0;
-    }
-    block = p[0];
-    if (*(int*)(block - 8) != 0) {
-        p[0] = *(int*)(block - 8) + 8;
-    } else {
-        p[0] = 0;
-        p[1] = 0;
-    }
-    *(unsigned short*)((char*)p + 8) = *(unsigned short*)((char*)p + 8) - 1;
-    *(int*)(block - 8) = 0;
-    *(unsigned char*)(block - 2) = 1;
-    GKI_enable();
-    return (void*)block;
-}
+void* GKI_dequeue(int* p);
 
-void* GKI_remove_from_queue(int* p, int node)
-{
-    int* pprev;
-    int* cur;
-    int ret;
-    GKI_disable();
-    if ((unsigned int)node == (unsigned int)p[0]) {
-        GKI_enable();
-        ret = (int)GKI_dequeue(p);
-    } else {
-        pprev = (int*)(node - 8);
-        cur = (int*)(p[0] - 8);
-        for (;;) {
-            if (*(unsigned int*)cur == (unsigned int)pprev) {
-                *(int*)cur = *pprev;
-                if ((unsigned int)node == (unsigned int)p[1]) {
-                    p[1] = (int)cur + 8;
-                }
-                *(unsigned short*)((char*)p + 8) = *(unsigned short*)((char*)p + 8) - 1;
-                *pprev = 0;
-                *(unsigned char*)((char*)pprev + 6) = 1;
-                GKI_enable();
-                ret = node;
-                break;
-            }
-            cur = (int*)*(unsigned int*)cur;
-            if (cur == 0) {
-                GKI_enable();
-                ret = 0;
-                break;
-            }
-        }
-    }
-    return (void*)ret;
-}
+void* GKI_remove_from_queue(int* p, int node);
 
-void* GKI_getfirst(void* p)
-{
-    return *(void**)((char*)p + 0x0);
-}
+void* GKI_getfirst(void* p);
 
-int* GKI_getnext(int* p)
-{
-    int* n = *(int**)((char*)p - 8);
-    if (n != 0) {
-        return (int*)((char*)n + 8);
-    }
-    return 0;
-}
+int* GKI_getnext(int* p);
 
-unsigned char GKI_queue_is_empty(int p)
-{
-    return *(unsigned short*)(p + 8) == 0;
-}
+unsigned char GKI_queue_is_empty(int p);
 
 void gki_timers_init(void);
 
@@ -3172,7 +2994,7 @@ void bta_hh_co_close(void);
 #pragma global_optimizer reset
 int bta_dm_co_get_compress_memory(void);
 
-void fn_8042939C(const char *fmt, ...);
+void WUD_DEBUGPrint(const char *fmt, ...);
 
 extern unsigned char lbl_805526E8[];
 extern void fn_804293FC(int, void*, int);
@@ -3390,8 +3212,8 @@ void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
 long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value);
 
-extern void *lbl_80554200[];
-extern int fn_8043DBDC(void *);
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
+extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg);
 
@@ -3462,8 +3284,8 @@ void fn_80434398(void);
 extern void fn_8044CEA0(void (*callback)(void));
 void fn_8043469C(void (*cb)(void));
 
-int fn_803DF150(void *, int);
-int fn_803DF150(void *p, int value);
+int MEMAllocFromAllocator(void *, int);
+int MEMAllocFromAllocator(void *p, int value);
 int fn_804346A0(int value);
 
 void fn_804347E8(void);
@@ -3572,7 +3394,7 @@ extern void __dl__FPv(void *p);
 void *fn_8043DA88(void *p, int flag);
 
 extern long long fn_80443CE8(void *);
-extern void fn_8043E6D4(long long *, void *, int *);
+extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 void fn_8043DAE0(void ***self, char *other);
 
 void *fn_8043DB50(void *self, int deleting);

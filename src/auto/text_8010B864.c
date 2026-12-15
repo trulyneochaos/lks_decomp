@@ -8,6 +8,6 @@ extern Region lbl_8049C578;
 extern char lbl_804972A4[], lbl_80497281[];
 extern const float lbl_8055A258;
 double fn_80056880(Vec *, Vec *);
-void fn_8045BED0(const char *, int, const char *, ...);
+void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 float FrSqrt__Q24nw4r4mathFf(float);
 int fn_80452F18(Segment *, Sphere *, void *, void *);

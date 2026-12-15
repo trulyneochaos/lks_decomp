@@ -37,7 +37,7 @@ typedef struct NandSoundArchive802824AC {
 // --- auto/text_802820E4.c
 #pragma push
 extern int NANDClose(void *);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
 extern void __dt__Q34nw4r3snd12SoundArchiveFv();
 extern void __dl__FPv();
@@ -55,7 +55,7 @@ void *fn_802820E4(char *p, int flag)
         if (on != 0) {
             int err = NANDClose(p + 0x14c);
             if (err != 0)
-                fn_8045BED0(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
+                Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
             *(unsigned char *)(p + 0x1d8) = 0;
         }
         Shutdown__Q34nw4r3snd12SoundArchiveFv(p);
@@ -76,14 +76,14 @@ void *fn_802820E4(char *p, int flag)
 #pragma push
 extern int NANDClose(void *);
 extern void Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047BA5C[];
 void fn_8028243C(unsigned char *self)
 {
     if (self[0x1d8] != 0) {
             int err = NANDClose(self + 0x14c);
     if (err != 0)
-        fn_8045BED0(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, err);
     self[0x1d8] = 0;
 }
 Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
@@ -180,7 +180,7 @@ int fn_80282854(char *p, void *buf, unsigned int size)
 // --- auto/text_80282744.c
 #pragma push
 extern char lbl_8047BA5C[];
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int NANDSeek(void *, int, int);
 extern int NANDRead(void *, void *, int);
 extern int lbl_80557AD0;
@@ -190,7 +190,7 @@ extern char lbl_80557AD4;
 // --- auto/text_80282854.c
 #pragma push
 extern char lbl_8047BA5C[];
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int NANDSeek(void *, int, int);
 extern int NANDRead(void *, void *, int);
 extern int lbl_80557AD0;

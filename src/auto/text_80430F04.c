@@ -67,7 +67,7 @@ extern void __dl__FPv(void *);
 extern void WPADiExcludeButton(void *);
 extern void WPADiCopyOut(void *);
 extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void fn_8042939C(const char *, ...);
+extern void WUD_DEBUGPrint(const char *, ...);
 extern const char lbl_804D09C4[];
 extern void WPADiInitSub(void);
 extern unsigned char _regShutdown;
@@ -275,7 +275,7 @@ public:
 extern void *fn_8044A060(void *, void *);
 extern void fn_80449FF4(void *, void *);
 extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void fn_80449E74(void *, int);
+extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void fn_80444338(void *, int);
 extern int ARCFastOpen(unsigned int *, int, unsigned int *);
 extern int ARCGetStartAddrInMem(unsigned int *);
@@ -536,7 +536,7 @@ extern int TRKReleaseMutex(int *mutex);
 extern int TRKAcquireMutex(int *mutex);
 extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
 extern void *lbl_804D226C;
-extern int fn_803DF150(void *object, int value);
+extern int MEMAllocFromAllocator(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void TRK_memset(void *dst, int value, unsigned long size);
 extern unsigned int g_CurrentSequence[];
@@ -1062,9 +1062,9 @@ int fn_803DF13C(void **args, int alignment);
 
 void fn_803DF14C(void);
 
-int fn_803DF150(void *object, int value);
+int MEMAllocFromAllocator(void *object, int value);
 
-void fn_803DF160(void* self, void* arg);
+void MEMFreeToAllocator(void* self, void* arg);
 
 extern char lbl_8055F6E8[];
 void fn_803DF170(int *p, int a, int b);
@@ -2970,7 +2970,7 @@ void bta_hh_co_close(void);
 #pragma global_optimizer reset
 int bta_dm_co_get_compress_memory(void);
 
-void fn_8042939C(const char *fmt, ...);
+void WUD_DEBUGPrint(const char *fmt, ...);
 
 extern unsigned char lbl_805526E8[];
 extern void fn_804293FC(int, void*, int);
@@ -3160,7 +3160,7 @@ void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag)
             fn_80449FF4(p + 8, node);
             heap = *(void **)(p + 0x14);
             if (heap)
-                fn_803DF160(heap, node);
+                MEMFreeToAllocator(heap, node);
             else
                 __dl__FPv(node);
             node = fn_8044A060(p + 8, 0);
@@ -3199,7 +3199,7 @@ extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_803DF150(void *, int);
+extern "C" int MEMAllocFromAllocator(void *, int);
 extern "C" void *fn_800733C4(int);
 extern "C" void fn_80449F84(void *, void *);
 extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, GuiComponent8043 *obj)
@@ -3209,7 +3209,7 @@ extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Com
 
     obj->setManager(self);
     if (*(int *)(self + 0x14) != 0) {
-        node = (void **)fn_803DF150(*(void **)(self + 0x14), 0x10);
+        node = (void **)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x10);
         if (node != 0) {
             node[0] = (void *)id;
             node[1] = obj;
@@ -3241,7 +3241,7 @@ void fn_804317F8(unsigned char *p, void *obj)
     fn_80449FF4(p + 8, node);
     heap = *(void **)(p + 0x14);
     if (heap)
-        fn_803DF160(heap, node);
+        MEMFreeToAllocator(heap, node);
     else
         __dl__FPv(node);
 }
@@ -3646,8 +3646,8 @@ void fn_80432E58(unsigned char *self, int value)
     }
 }
 
-extern void *lbl_80554200[];
-extern int fn_8043DBDC(void *);
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
+extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg) {
     if (isPlaying__Q210homebutton9RemoteSpkCFl((unsigned char *)self[8], self[0]) == 0) {
@@ -3941,11 +3941,11 @@ void fn_8043469C(void (*cb)(void))
     fn_8044CEA0(cb);
 }
 
-int fn_803DF150(void *, int);
-int fn_803DF150(void *p, int value);
+int MEMAllocFromAllocator(void *, int);
+int MEMAllocFromAllocator(void *p, int value);
 int fn_804346A0(int value)
 {
-    return fn_803DF150((void *)lbl_804D226C, value);
+    return MEMAllocFromAllocator((void *)lbl_804D226C, value);
 }
 
 void fn_804347E8(void)
@@ -4054,7 +4054,7 @@ void *fn_80434CA8(char *self, int flag)
 {
     if (self != 0) {
         if (self + 0x24 != 0)
-            fn_80449E74(self + 0x24, 0);
+            __dt__Q46nw4hbm2ut6detail12LinkListImplFv(self + 0x24, 0);
         fn_80444338(self, 0);
         if (flag > 0)
             __dl__FPv(self);
@@ -4326,10 +4326,10 @@ int *fn_8043CE1C(int *self, int flag) {
         int a = self[6];
         self[0] = (int)lbl_804D2F50;
         if (a != 0) {
-            fn_803DF160(lbl_80554200[0], (void *)a);
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], (void *)a);
         }
         if (self[5] != 0) {
-            fn_803DF160(lbl_80554200[0], (void *)self[5]);
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], (void *)self[5]);
         }
         if (flag > 0) {
             __dl__FPv(self);
@@ -4380,7 +4380,7 @@ void fn_8043D0F0(char *self, char *arg) {
         obj = arg + *(int *)(idx + i * 4);
         if (*(unsigned char *)(obj + 0x15) != 1)
             continue;
-        if (fn_8043DBDC(arg + 4) == 0)
+        if (EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(arg + 4) == 0)
             continue;
         e = *(char **)(self + 0x18) + i * 16;
         *(char **)(e + 8) = self;
@@ -4500,7 +4500,7 @@ void *fn_8043DA88(void *p, int flag)
 }
 
 extern long long fn_80443CE8(void *);
-extern void fn_8043E6D4(long long *, void *, int *);
+extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 void fn_8043DAE0(char *self, char *other)
 {
     void (*fn)(char *);
@@ -4511,7 +4511,7 @@ void fn_8043DAE0(char *self, char *other)
         fn(self);
         color = 0xff00ff;
         r = fn_80443CE8(self);
-        fn_8043E6D4(&r, self + 0x4c, &color);
+        DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(&r, self + 0x4c, &color);
     }
 }
 

@@ -11,7 +11,7 @@ struct Unk802F4F94 {
 };
 extern "C" float fn_802F4F94(void *, int);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8048869B[];
 extern float lbl_8055E360;
 float fn_802F4F94(void *self, int arg)
@@ -25,6 +25,6 @@ float fn_802F4F94(void *self, int arg)
                 (addr & 0xffffc000) == 0xe0000000;
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xb0, lbl_8048869B + 0x61, self);
-    fn_8045BED0(lbl_8048869B, 0xb6, lbl_8048869B + 0x1c9, arg, ((Unk802F4F94 *)self)->unk18());
+    Warning__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xb6, lbl_8048869B + 0x1c9, arg, ((Unk802F4F94 *)self)->unk18());
     return lbl_8055E360;
 }

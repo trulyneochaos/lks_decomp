@@ -47,7 +47,7 @@ void Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* state) 
 }
 
 #pragma push
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80557AD8[];
 extern char lbl_804DFA50[];
 extern int AXRmtGetSamplesLeft(void);
@@ -85,7 +85,7 @@ void fn_80283CC8(void *self)
         for (i = 0; i < 4; i++) {
             if (*(int *)(base + 0x40) == 4) {
                 if (AXRmtGetSamples(i, buf, 0x28) != 0x28)
-                    fn_8045BED0(lbl_8047BEE0, 0x99, lbl_8047BEE0 + 0xa2);
+                    Warning__Q24nw4r2dbFPCciPCce(lbl_8047BEE0, 0x99, lbl_8047BEE0 + 0xa2);
             }
             fn_80283348(spk, buf);
             fn_8028325C(spk);

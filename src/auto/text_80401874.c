@@ -81,7 +81,7 @@ extern void __dl__FPv(void *);
 extern void WPADiExcludeButton(void *);
 extern void WPADiCopyOut(void *);
 extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void fn_8042939C(const char *, ...);
+extern void WUD_DEBUGPrint(const char *, ...);
 extern const char lbl_804D09C4[];
 extern void WPADiInitSub(void);
 extern unsigned char _regShutdown;
@@ -242,7 +242,7 @@ extern void *fn_8044A080(void *, int);
 extern void *fn_8044A060(void *, void *);
 extern void fn_80449FF4(void *, void *);
 extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void fn_80449E74(void *, int);
+extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void fn_80444338(void *, int);
 extern int ARCFastOpen(unsigned int *, int, unsigned int *);
 extern int ARCGetStartAddrInMem(unsigned int *);
@@ -503,7 +503,7 @@ extern int TRKReleaseMutex(int *mutex);
 extern int TRKAcquireMutex(int *mutex);
 extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
 extern void *lbl_804D226C;
-extern int fn_803DF150(void *object, int value);
+extern int MEMAllocFromAllocator(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void TRK_memset(void *dst, int value, unsigned long size);
 extern unsigned int g_CurrentSequence[];
@@ -1029,9 +1029,9 @@ int fn_803DF13C(void **args, int alignment);
 
 void fn_803DF14C(void);
 
-int fn_803DF150(void *object, int value);
+int MEMAllocFromAllocator(void *object, int value);
 
-void fn_803DF160(void* self, void* arg);
+void MEMFreeToAllocator(void* self, void* arg);
 
 extern char lbl_8055F6E8[];
 void fn_803DF170(int *p, int a, int b);
@@ -2526,259 +2526,42 @@ extern void l2c_csm_config_80404E54(void *, int, void *);
 extern void l2c_csm_open_8040521C(void *, int, void *);
 extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
 extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
-void l2c_csm_execute(void *entry, int event, void *data)
-{
-    switch (((unsigned int *)entry)[1]) {
-    case 0: l2c_csm_closed_804044CC(entry, event, data); return;
-    case 1: l2c_csm_orig_w4_sec_comp_80404760(entry, event, data); return;
-    case 2: l2c_csm_term_w4_sec_comp_804048D0(entry, event, data); return;
-    case 3: l2c_csm_w4_l2cap_connect_rsp_80404A38(entry, event, data); return;
-    case 4: l2c_csm_w4_l2ca_connect_rsp_80404C7C(entry, event, data); return;
-    case 5: l2c_csm_config_80404E54(entry, event, data); return;
-    case 6: l2c_csm_open_8040521C(entry, event, data); return;
-    case 7: l2c_csm_w4_l2cap_disconnect_rsp_80405478(entry, event, data); return;
-    case 8: l2c_csm_w4_l2ca_disconnect_rsp_8040565C(entry, event, data); return;
-    }
-}
+void l2c_csm_execute(void *entry, int event, void *data);
 
 #pragma opt_loop_invariants off
-void l2c_link_sec_comp(void *address, int unused, unsigned int enabled)
-{
-    unsigned char args[7];
-    unsigned char *entry;
-    unsigned char *next;
-    unsigned char event;
-    args[6] = enabled;
-    memcpy(args, address, 6);
-    entry = (unsigned char *)l2cu_find_lcb_by_bd_addr(address);
-    if (!entry) {
-        if (l2cb[0] >= 2)
-            LogMsg_0(0x80001, lbl_804CCCC4);
-        return;
-    }
-    event = -(unsigned char)(((unsigned int)__cntlzw(enabled) >> 5) & 1);
-    for (entry = *(unsigned char **)(entry + 8); entry; entry = next) {
-        next = *(unsigned char **)(entry + 8);
-        l2c_csm_execute(entry, (unsigned char)(event + 8), args);
-    }
-}
-int l2c_link_hci_disc_comp(unsigned short id, int reason)
-{
-    char *entry;
-    int result = 1;
-    unsigned char arg = reason;
-    entry = l2cu_find_lcb_by_handle(id);
-    if (!entry) {
-        result = 0;
-    } else {
-        char *node;
-        char *next;
-        if (btm_cb[0x27bf] != 0xe)
-            btm_cb[0x27bf] = arg;
-        for (node = *(char **)(entry + 8); node; node = next) {
-            next = *(char **)(node + 8);
-            l2c_csm_execute(node, 3, &arg);
-        }
-        btm_sco_acl_removed(entry + 0x2a);
-        l2cu_release_lcb(entry);
-    }
-    if (l2cu_find_lcb_by_state(1))
-        l2cu_create_conn();
-    return result;
-}
+void l2c_link_sec_comp(void *address, int unused, unsigned int enabled);
+int l2c_link_hci_disc_comp(unsigned short id, int reason);
 
-int l2c_link_hci_qos_violation(unsigned short id)
-{
-    char *node = l2cu_find_lcb_by_handle(id);
-    if (!node)
-        return 0;
-    for (node = *(char **)(node + 8); node; node = *(char **)(node + 8)) {
-        if (*(int *)(*(char **)(node + 0x30) + 0x20))
-            l2c_csm_execute(node, 6, 0);
-    }
-    return 1;
-}
+int l2c_link_hci_qos_violation(unsigned short id);
 
-int l2c_link_send_to_lower(unsigned char *p_lcb, unsigned short *p_buf)
-{
-    unsigned short q;
-
-    if (p_buf[1] <= *(unsigned short *)(btu_cb + 0x7e)) {
-        *(unsigned short *)(p_lcb + 0x36) -= 1;
-        *(unsigned short *)(p_lcb + 0x38) += 1;
-        *(unsigned short *)(l2cb + 4) -= 1;
-        bte_hcisu_send((void *)p_buf, 0x2100);
-    } else {
-        q = (unsigned short)((p_buf[1] + *(unsigned short *)(btu_cb + 0x7c) - 5) / *(unsigned short *)(btu_cb + 0x7c));
-        if (q > *(unsigned short *)(l2cb + 4)) {
-            q = *(unsigned short *)(l2cb + 4);
-            p_buf[3] = q;
-            p_lcb[0x40] = 1;
-        }
-        if (q > *(unsigned short *)(p_lcb + 0x36)) {
-            q = *(unsigned short *)(p_lcb + 0x36);
-            p_buf[3] = q;
-            p_lcb[0x40] = 1;
-        }
-        *(unsigned short *)(l2cb + 4) -= q;
-        *(unsigned short *)(p_lcb + 0x36) -= q;
-        *(unsigned short *)(p_lcb + 0x38) += q;
-        bte_hcisu_send((void *)p_buf, 0x2100);
-    }
-    return 1;
-}
+int l2c_link_send_to_lower(unsigned char *p_lcb, unsigned short *p_buf);
 
 extern void l2c_link_check_send_pkts(void *, int, void *);
-void l2c_link_process_num_completed_pkts(unsigned char *p)
-{
-    unsigned char count = *p++;
-    unsigned char i;
-    for (i = 0; i < count; i++) {
-        unsigned short handle = p[0] + (p[1] << 8);
-        unsigned short completed = p[2] + (p[3] << 8);
-        unsigned short *link;
-        p += 4;
-        link = (unsigned short *)l2cu_find_lcb_by_handle(handle);
-        if (link) {
-            link[27] += completed;
-            if (link[27] > link[26])
-                link[27] = link[26];
-            if (link[28] > completed)
-                link[28] -= completed;
-            else
-                link[28] = 0;
-            *(unsigned short *)(l2cb + 4) += completed;
-            l2c_link_check_send_pkts(link, 0, 0);
-        }
-    }
-}
+void l2c_link_process_num_completed_pkts(unsigned char *p);
 
-void l2c_link_processs_num_bufs(unsigned short v)
-{
-    *(unsigned short*)(l2cb + 2) = v;
-    *(unsigned short*)(l2cb + 4) = v;
-}
+void l2c_link_processs_num_bufs(unsigned short v);
 
 #pragma global_optimizer off
-int l2cap_link_chk_pkt_end(void)
-{
-    unsigned char *entry = *(unsigned char **)(l2cb + 0x7bc);
-    unsigned char *p, *data;
-    if (entry == 0 || (p = *(unsigned char **)(entry + 0x50)) == 0)
-        return 1;
-    data = p + *(unsigned short *)(p + 4);
-    if ((unsigned short)(data[12] + (data[13] << 8)) > *(unsigned short *)(p + 2) - 8)
-        return 0;
-    *(void **)(entry + 0x50) = 0;
-    return 1;
-}
+int l2cap_link_chk_pkt_end(void);
 #pragma global_optimizer reset
-void l2c_link_role_changed(void *id, unsigned char value)
-{
-    extern char *l2cu_find_lcb_by_bd_addr(void *);
-    void l2cu_create_conn_after_switch();
-    char *entry = l2cu_find_lcb_by_bd_addr(id);
-    if (entry)
-        entry[0x30] = value;
-    {
-    unsigned char *p = l2cb + 8;
-    int i = 0;
-    do {
-        if (p[0] && *(int *)(p + 4) == 2)
-            l2cu_create_conn_after_switch(p);
-        i++;
-        p += 0x5c;
-    } while (i < 4);
-    }
-}
+void l2c_link_role_changed(void *id, unsigned char value);
 
 extern unsigned char l2cb[];
 extern char lbl_804CCE58[];
 extern void GKI_enqueue_head(void *, void *);
 
-void l2c_link_segments_xmitted(void *msg)
-{
-    unsigned char *p = msg;
-    unsigned char *p_lcb;
-    unsigned char *p_data;
-    unsigned short handle;
+void l2c_link_segments_xmitted(void *msg);
 
-    p_data = p += *(unsigned short *)(p + 4);
-    handle = (p_data[8] + (p_data[9] << 8)) & 0xfff;
-    p_lcb = (unsigned char *)l2cu_find_lcb_by_handle(handle);
+void l2c_link_role_change_failed(void);
 
-    if (p_lcb == 0) {
-        if (l2cb[0] >= 2)
-            ((void (*)(int, const char *, int))LogMsg_1)(0x80001, lbl_804CCE58, handle);
-        GKI_freebuf(msg);
-        return;
-    }
+void l2c_pin_code_request(void *key);
 
-    if (*(int *)(p_lcb + 4) == 4) {
-        *(unsigned short *)(p_data + 0x9a) = 0;
-        GKI_enqueue_head(p_lcb + 0x44, msg);
-        p_lcb[0x40] = 0;
-
-        l2c_link_check_send_pkts(p_lcb, 0, 0);
-    } else {
-        GKI_freebuf(msg);
-    }
-}
-
-void l2c_link_role_change_failed(void)
-{
-    void l2cu_create_conn_after_switch();
-    unsigned char *p = l2cb + 8;
-    int i = 0;
-    do {
-        if (p[0] && *(int *)(p + 4) == 2)
-            l2cu_create_conn_after_switch(p);
-        i++;
-        p += 0x5c;
-    } while (i < 4);
-}
-
-void l2c_pin_code_request(void *key)
-{
-    char *p = l2cu_find_lcb_by_bd_addr(key);
-    if (p && *(int *)(p + 8) == 0)
-        btu_start_timer(p + 0x10, 2, 0x78);
-}
-
-void l2c_init(void)
-{
-    int i;
-    memset(l2cb, 0, 0x7e8);
-    for (i = 1; i < 10; i++) {
-        *(unsigned char **)(l2cb + 0x178 + (i - 1) * 0x7c + 8) = l2cb + 0x178 + i * 0x7c;
-    }
-    *(unsigned char **)(l2cb + 0x7b0) = l2cb + 0x178;
-    *(unsigned char **)(l2cb + 0x7b4) = l2cb + 0x178 + 9 * 0x7c;
-    l2cb[0] = 0;
-    l2cb[1] = 0;
-    *(unsigned short *)(l2cb + 0x7ba) = 2;
-}
+void l2c_init(void);
 
 extern void l2c_link_timeout(void *);
 extern void l2c_process_held_packets(int);
 #pragma global_optimizer off
-void l2c_process_timeout(void *message)
-{
-    char *p = message;
-    switch (*(unsigned short *)(p + 0x14)) {
-    case 2:
-        l2c_link_timeout(*(void **)(p + 0x10));
-        break;
-    case 3:
-        l2c_csm_execute(*(void **)(p + 0x10), 0x1e, 0);
-        break;
-    case 4:
-        l2c_process_held_packets(1);
-        break;
-    case 0x49:
-        break;
-    }
-}
+void l2c_process_timeout(void *message);
 
 extern void l2c_link_adjust_allocation(int, void *);
 void *l2cu_allocate_lcb(void *id);
@@ -3355,7 +3138,7 @@ void bta_hh_co_close(void);
 #pragma global_optimizer reset
 int bta_dm_co_get_compress_memory(void);
 
-void fn_8042939C(const char *fmt, ...);
+void WUD_DEBUGPrint(const char *fmt, ...);
 
 extern unsigned char lbl_805526E8[];
 extern void fn_804293FC(int, void*, int);
@@ -3573,8 +3356,8 @@ void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
 long long OSGetTime(void);
 void fn_80432E58(unsigned char *self, int value);
 
-extern void *lbl_80554200[];
-extern int fn_8043DBDC(void *);
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
+extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
 extern void fn_80442CF4(void *, void *);
 int fn_80432EF4(int *self, int arg);
 
@@ -3645,8 +3428,8 @@ void fn_80434398(void);
 extern void fn_8044CEA0(void (*callback)(void));
 void fn_8043469C(void (*cb)(void));
 
-int fn_803DF150(void *, int);
-int fn_803DF150(void *p, int value);
+int MEMAllocFromAllocator(void *, int);
+int MEMAllocFromAllocator(void *p, int value);
 int fn_804346A0(int value);
 
 void fn_804347E8(void);
@@ -3755,7 +3538,7 @@ extern void __dl__FPv(void *p);
 void *fn_8043DA88(void *p, int flag);
 
 extern long long fn_80443CE8(void *);
-extern void fn_8043E6D4(long long *, void *, int *);
+extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 void fn_8043DAE0(void ***self, char *other);
 
 void *fn_8043DB50(void *self, int deleting);

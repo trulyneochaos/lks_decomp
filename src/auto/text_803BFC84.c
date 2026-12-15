@@ -436,7 +436,7 @@ extern HeapDesc* HeapArray;
 extern int NumHeaps;
 extern void* ArenaEnd;
 extern void* ArenaStart;
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 
 typedef struct OSAlarmQueue {
     OSAlarm* head;
@@ -806,7 +806,7 @@ Cell* DLInsert(Cell* head, Cell* cell);
 
 void* OSSetCurrentHeap(void* p);
 
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 extern HeapDesc* HeapArray;
 extern int NumHeaps;
 extern void* ArenaEnd;
@@ -1155,7 +1155,7 @@ long long __OSTimeToSystemTime(long long time);
 
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst);
 
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 extern unsigned short UcsAnsiTable[];
 extern unsigned short* UcsSjisTable[];
 unsigned short OSUTF32toSJIS(unsigned int c);
@@ -2207,36 +2207,12 @@ static void __GXSendFlushPrim_(unsigned int numD)
 #pragma optimization_level 4
 #pragma opt_unroll_loops on
 #pragma optimize_for_size off
-void __GXSendFlushPrim(void)
-{
-    unsigned int i;
-    unsigned int numD;
-
-    numD = *(unsigned short*)((char*)__GXData + 4) * *(unsigned short*)((char*)__GXData + 6);
-    *(volatile unsigned char*)0xCC008000 = 0x98;
-    *(volatile unsigned short*)0xCC008000 = *(unsigned short*)((char*)__GXData + 4);
-    for (i = 0; i < numD; i += 4) {
-        *(volatile unsigned int*)0xCC008000 = 0;
-    }
-    *(unsigned short*)((char*)__GXData + 2) = 1;
-}
+void __GXSendFlushPrim(void);
 void fn_803C0F00(unsigned int);
-void GXSetLineWidth(unsigned int a, unsigned int b)
-{
-    GX7CBits* r = (GX7CBits*)((char*)__GXData + 0x7c);
-    r->a1 = a;
-    r->b1 = b;
-    *(volatile unsigned char*)0xcc008000 = 0x61;
-    *(volatile unsigned int*)0xcc008000 = *(unsigned int*)r;
-    *(unsigned short*)((char*)__GXData + 2) = 0;
-}
+void GXSetLineWidth(unsigned int a, unsigned int b);
 
 
-void fn_803C08C0(unsigned char* a, unsigned int* b)
-{
-    *a = *(unsigned int*)((char*)__GXData + 0x7c);
-    *b = (*(unsigned int*)((char*)__GXData + 0x7c) >> 16) & 7;
-}
+void GXGetLineWidth(unsigned char* a, unsigned int* b);
 
 void GXSetPointSize(unsigned int a, unsigned int b);
 
@@ -2487,17 +2463,17 @@ void __destroy_global_chain(void);
 extern void (*__init_cpp_exceptions_reference[])(void);
 extern void (*__destroy_global_chain_reference[])(void);
 void abort(void);
-void fn_803C5018(void);
+void dthandler__3stdFv(void);
 
-void fn_803C501C(void);
+void duhandler__3stdFv(void);
 
-extern void (*lbl_80557208)(void);
+extern void (*thandler__3std)(void);
 extern long long __OSTimeToSystemTime(long long time);
 extern int __DVDTestAlarm(OSAlarm* alarm);
 extern void OSCancelAlarm(OSAlarm* alarm);
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 
-void fn_803C502C(void);
+void unexpected__3stdFv(void);
   extern unsigned int spinUpValue;
 extern char lbl_804BFE48[];
 extern int NANDPrivateGetStatus(void*, void*);

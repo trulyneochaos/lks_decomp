@@ -50,7 +50,7 @@ void fn_80183B98(float *a)
         return;
     }
     if (__fpclassifyf() == 1) {
-        fn_8045BED0(lbl_804972A4, 0x273, lbl_80497281);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
         return;
     }
     OSReport(lbl_80498F60);

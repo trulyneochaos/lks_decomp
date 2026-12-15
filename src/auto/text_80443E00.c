@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8043E884(void *, int, int);
+extern void InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl(void *, int, int);
 extern char lbl_804D32D0[];
-extern void *lbl_80554200[];
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern char fn_8043DB50[];
-extern void fn_803DF160(void *, void *);
-extern void fn_8043DC78(void *);
+extern void MEMFreeToAllocator(void *, void *);
+extern void Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80442FB4(void *, int);
 extern void __dl__FPv(void *);
@@ -25,10 +25,10 @@ struct S80443E00 {
 };
 
 extern void fn_80442E8C(void *);
-extern void fn_8043DC64(void *);
-extern int fn_8043DCC8(void *, unsigned char);
-extern void fn_8043DE48(void *, void *);
-extern int fn_803DF150(void *, int);
+extern void __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
+extern int Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void *, unsigned char);
+extern void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *, void *);
+extern int MEMAllocFromAllocator(void *, int);
 extern void *fn_8043FD80(void *, void *, void *);
 extern char lbl_8043FD74[];
 extern char lbl_8043DB50[];
@@ -42,14 +42,14 @@ void *fn_80443E00(char *self, char *param, char *snd)
     fn_80442E8C(self);
     *(void **)self = lbl_804D32D0;
     __construct_array(self + 0xd4, lbl_8043FD74, lbl_8043DB50, 4, 4);
-    fn_8043DC64(self + 0xe4);
+    __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(self + 0xe4);
     n = *(unsigned char *)(param + 0x5e);
     i = 8;
     if (n <= 8) {
         i = n;
     }
     if ((unsigned char)i != 0) {
-        fn_8043DCC8(self + 0xe4, i);
+        Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(self + 0xe4, i);
     }
     ((struct S80443E00 *)self)->arr[0] = *(int *)(param + 0x4c);
     ((struct S80443E00 *)self)->arr[1] = *(int *)(param + 0x50);
@@ -57,10 +57,10 @@ void *fn_80443E00(char *self, char *param, char *snd)
     ((struct S80443E00 *)self)->arr[3] = *(int *)(param + 0x58);
     if ((unsigned char)i != 0) {
         if (((struct S80443E00 *)self)->b_e4 != 0) {
-            fn_8043DE48(self + 0xe4, param + 0x60);
+            Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(self + 0xe4, param + 0x60);
         }
     }
-    if (fn_803DF150(*lbl_80554200, 0x5c) != 0) {
+    if (MEMAllocFromAllocator(*mspAllocator__Q36nw4hbm3lyt6Layout, 0x5c) != 0) {
         p = *(char **)(snd + 8);
         p = p + *(int *)(p + *(unsigned short *)(param + 0x5c) * 4 + 0xc);
         if (p != 0) {
@@ -82,11 +82,11 @@ void *fn_80443F28(void *self, int flag)
             c = *(unsigned char *)((char *)piVar1 + 0x54);
             if (c == 0) {
                 (*(void (**)(int *, int))(*(int *)piVar1 + 8))(piVar1, -1);
-                fn_803DF160(*lbl_80554200, *(void **)((char *)self + 0x28));
+                MEMFreeToAllocator(*mspAllocator__Q36nw4hbm3lyt6Layout, *(void **)((char *)self + 0x28));
                 *(int *)((char *)self + 0x28) = 0;
             }
         }
-        fn_8043DC78((char *)self + 0xe4);
+        Free__Q46nw4hbm3lyt6detail11TexCoordAryFv((char *)self + 0xe4);
         __destroy_arr((char *)self + 0xd4, fn_8043DB50, 4, 4);
         fn_80442FB4(self, 0);
         if (0 < flag) {
@@ -100,7 +100,7 @@ void fn_80443FF8(void *p)
 {
     char buf[0x20];
     int u;
-    fn_8043E884(buf, u, 0);
+    InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl(buf, u, 0);
     (*(void (**)(void *, void *))(*(int *)p + 0x68))(p, buf);
 }
 
@@ -139,10 +139,10 @@ void fn_80444224(char *p, unsigned int i, char v)
   *(((p + (new_var & (~3))) + (i & 3)) + 0xd4) = v;
 }
 
-extern int fn_8043DEDC(void *, unsigned char);
-extern void fn_8043DF98(unsigned char);
+extern int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(void *, unsigned char);
+extern void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(unsigned char);
 extern int fn_80443CE8(void *);
-extern void fn_8043E5DC(void *, void *, unsigned char, int, void *, unsigned char);
+extern void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(void *, void *, unsigned char, int, void *, unsigned char);
 void fn_8044423C(char *self)
 {
     unsigned char c;
@@ -155,8 +155,8 @@ void fn_8044423C(char *self)
     if (*(int *)(self + 0x28) != 0) {
         (*(void (**)(char *))(*(int *)self + 0x60))(self);
         c = *(unsigned char *)(self + 0xce);
-        ret = (*(int (**)(int, int, unsigned char))(*(int *)(self + 0x28) + 0))(*(int *)(self + 0x28), fn_8043DEDC(self + 0xd4, c), c);
-        fn_8043DF98(*(unsigned char *)(self + 0xe5));
+        ret = (*(int (**)(int, int, unsigned char))(*(int *)(self + 0x28) + 0))(*(int *)(self + 0x28), IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(self + 0xd4, c), c);
+        SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(*(unsigned char *)(self + 0xe5));
         if (ret != 0) {
             p = self + 0xd4;
         } else {
@@ -166,7 +166,7 @@ void fn_8044423C(char *self)
         b = *(unsigned char *)(self + 0xe5);
         s[1] = fn_80443CE8(self);
         s[0] = 0;
-        fn_8043E5DC(s, self + 0x4c, b, a, p, *(unsigned char *)(self + 0xce));
+        DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(s, self + 0x4c, b, a, p, *(unsigned char *)(self + 0xce));
     }
 }
 

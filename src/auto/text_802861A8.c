@@ -34,7 +34,7 @@ typedef struct SeqTask {
 } SeqTask;
 extern "C" {
 extern char lbl_8047C3A8[];
-void fn_8045BED0(char *, int, char *, ...);
+void Warning__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 void *fn_80283E10(unsigned int *, unsigned int *);
 void *fn_80283F70(int *);
 }
@@ -55,7 +55,7 @@ void fn_802861A8(SeqTask *self)
     }
     if (result != self->size) {
         if (!result)
-            fn_8045BED0(lbl_8047C3A8, 0x2fc, lbl_8047C3A8 + 0x1da);
+            Warning__Q24nw4r2dbFPCciPCce(lbl_8047C3A8, 0x2fc, lbl_8047C3A8 + 0x1da);
         if (self->callback)
             self->callback(0, 0, self->arg);
         return;

@@ -457,7 +457,7 @@ extern HeapDesc* HeapArray;
 extern int NumHeaps;
 extern void* ArenaEnd;
 extern void* ArenaStart;
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 
 typedef struct OSAlarmQueue {
     OSAlarm* head;
@@ -827,7 +827,7 @@ Cell* DLInsert(Cell* head, Cell* cell);
 
 void* OSSetCurrentHeap(void* p);
 
-extern void (*lbl_8055720C)(void);
+extern void (*uhandler__3std)(void);
 extern HeapDesc* HeapArray;
 extern int NumHeaps;
 extern void* ArenaEnd;
@@ -1176,7 +1176,7 @@ long long __OSTimeToSystemTime(long long time);
 
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst);
 
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 extern unsigned short UcsAnsiTable[];
 extern unsigned short* UcsSjisTable[];
 unsigned short OSUTF32toSJIS(unsigned int c);
@@ -1999,7 +1999,7 @@ void __GXSendFlushPrim(void);
 void GXSetLineWidth(unsigned int a, unsigned int b);
 
 
-void fn_803C08C0(unsigned char* a, unsigned int* b);
+void GXGetLineWidth(unsigned char* a, unsigned int* b);
 
 void GXSetPointSize(unsigned int a, unsigned int b);
 
@@ -2475,17 +2475,17 @@ void __destroy_global_chain(void);
 extern void (*__init_cpp_exceptions_reference[])(void);
 extern void (*__destroy_global_chain_reference[])(void);
 void abort(void);
-void fn_803C5018(void);
+void dthandler__3stdFv(void);
 
-void fn_803C501C(void);
+void duhandler__3stdFv(void);
 
-extern void (*lbl_80557208)(void);
+extern void (*thandler__3std)(void);
 extern long long __OSTimeToSystemTime(long long time);
 extern int __DVDTestAlarm(OSAlarm* alarm);
 extern void OSCancelAlarm(OSAlarm* alarm);
-void fn_803C5020(void);
+void terminate__3stdFv(void);
 
-void fn_803C502C(void);
+void unexpected__3stdFv(void);
   extern unsigned int spinUpValue;
 extern char lbl_804BFE48[];
 extern int NANDPrivateGetStatus(void*, void*);

@@ -10,11 +10,11 @@
 #pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
-extern "C" void *lbl_80557CD0;
+extern "C" void *mspAllocator__Q34nw4r3lyt6Layout;
 extern "C" char lbl_804A263A[];
 extern "C" char lbl_804A2626[];
-extern "C" void *fn_803DF150(void *, unsigned);
-extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void *MEMAllocFromAllocator(void *, unsigned);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" unsigned char *fn_8038EBD8(unsigned count)
@@ -22,9 +22,9 @@ extern "C" unsigned char *fn_8038EBD8(unsigned count)
     unsigned char *result;
     unsigned char *item;
     unsigned i;
-    result = (unsigned char *)fn_803DF150(lbl_80557CD0, count << 3);
+    result = (unsigned char *)MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, count << 3);
     if (!result)
-        fn_8045BED0(lbl_804A263A, 0x49, lbl_804A2626);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
     if (!result)
         return 0;
     item = result;
@@ -48,7 +48,7 @@ extern "C" char lbl_804B20F4[];
 struct WindowMaterial {
     virtual ~WindowMaterial();
 };
-extern "C" void fn_803DF160(void *, void *);
+extern "C" void MEMFreeToAllocator(void *, void *);
 extern "C" void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void *);
 extern "C" void dtor_8004B298(void *, int);
 extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
@@ -73,17 +73,17 @@ extern "C" char *fn_8038EC98(char *p, int flag)
                     m = *(void **)(item + 4);
                     if (m) {
                         ((WindowMaterial *)m)->~WindowMaterial();
-                        fn_803DF160(lbl_80557CD0, m);
+                        MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, m);
                     }
                 }
             }
-            fn_803DF160(lbl_80557CD0, frames);
+            MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, frames);
         }
         char *mat = *(char **)(p + 0x28);
         if (mat && !*(unsigned char *)(mat + 0x59)) {
             if (mat) {
                 ((WindowMaterial *)mat)->~WindowMaterial();
-                fn_803DF160(lbl_80557CD0, mat);
+                MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, mat);
             }
             *(void **)(p + 0x28) = 0;
         }
@@ -433,7 +433,7 @@ public:
     virtual void *other(unsigned int index) = 0;
 };
 extern "C" char lbl_8049376C[];
-extern "C" void fn_8045BED0(const char *, int, const char *, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -441,7 +441,7 @@ extern "C" void *fn_8039124C(LayoutParts *self, unsigned int index)
 {
     if (index >= self->count()) {
         unsigned int count = self->count();
-        fn_8045BED0(lbl_8049376C, 0x363, lbl_8049376C + 0x38d, index, count);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8049376C, 0x363, lbl_8049376C + 0x38d, index, count);
     }
     if (index == 0) {
         return self->first();

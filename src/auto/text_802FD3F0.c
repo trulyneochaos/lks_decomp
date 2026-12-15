@@ -17,7 +17,7 @@ typedef union {
 } Ptr802FD3F0;
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_804896EB[];
 #pragma use_lmw_stmw on
 unsigned int fn_802FD3F0(unsigned int p, int param_2)
@@ -48,6 +48,6 @@ unsigned int fn_802FD3F0(unsigned int p, int param_2)
     }
     if (!ok7) Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x120, lbl_804896EB + 0xf, p);
     v = (*(unsigned int (**)(int))((char *)p + 0x18))(param_2);
-    fn_8045BED0(lbl_804896EB, 0x126, lbl_804896EB + 0x116, v);
+    Warning__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x126, lbl_804896EB + 0x116, v);
     return 0;
 }

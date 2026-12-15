@@ -53,7 +53,7 @@ void *__ct__Q34nw4r2ef12ActivityListFv(void *self)
 
 #pragma push
 #pragma use_lmw_stmw on
-extern void fn_8045BED0(char *file, int line, char *msg, int val);
+extern void Warning__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg, int val);
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *entry);
 int fn_8036DE30(char *self, int *idx, unsigned int val, void *arg)
 {
@@ -67,7 +67,7 @@ int fn_8036DE30(char *self, int *idx, unsigned int val, void *arg)
         return 0;
     }
     if ((idx[2] & 1) == 0) {
-        fn_8045BED0(lbl_80490E88, 0x83, lbl_80490E88 + 0x11c, idx[0]);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x83, lbl_80490E88 + 0x11c, idx[0]);
         return 0;
     }
     obj = (void **)(*(int (**)(void))(*idx + 0x10))();

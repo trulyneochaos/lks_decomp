@@ -41,15 +41,15 @@ extern "C" void fn_80447EA4(VObj *o);
 
 #pragma cplusplus on
 extern "C" int fn_80443DB0(void *p);
-extern "C" int fn_8043DBDC(const void *a, const void *b);
+extern "C" int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void *a, const void *b);
 extern "C" char lbl_804D3474[];
 class LayoutResource {
 public:
     virtual void destroy(int);
 };
-extern "C" void *lbl_80554200[4];
-extern "C" void fn_803DF160(void *, void *);
-extern "C" void fn_8043DC78(void *);
+extern "C" void *mspAllocator__Q36nw4hbm3lyt6Layout[4];
+extern "C" void MEMFreeToAllocator(void *, void *);
+extern "C" void Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
 extern "C" void fn_8043DB50(void *, int);
 extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
 extern "C" void fn_80442FB4(void *, int);
@@ -63,17 +63,17 @@ extern "C" char *fn_80445C34(char *p, int del)
             for (int i = 0; i < *(unsigned char *)(p + 0x100); ++i) {
                 char *obj = (*(char ***)(p + 0xfc))[2*i+1];
                 (*(void (***)(void *, int))obj)[2](obj, -1);
-                fn_803DF160(lbl_80554200[0], (*(char ***)(p + 0xfc))[2*i+1]);
+                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], (*(char ***)(p + 0xfc))[2*i+1]);
             }
-            fn_803DF160(lbl_80554200[0], *(char **)(p + 0xfc));
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(char **)(p + 0xfc));
         }
         char *child = *(char **)(p + 0x28);
         if (child && !*(unsigned char *)(child + 0x54)) {
             (*(void (***)(void *, int))child)[2](child, -1);
-            fn_803DF160(lbl_80554200[0], *(char **)(p + 0x28));
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(char **)(p + 0x28));
             *(char **)(p + 0x28) = 0;
         }
-        fn_8043DC78(p + 0xf4);
+        Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(p + 0xf4);
         if (p + 0xe4)
             __destroy_arr(p + 0xe4, fn_8043DB50, 4, 4);
         fn_80442FB4(p, 0);
@@ -87,13 +87,13 @@ extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
     int r;
     int i, off;
     if (*(int *)(p + 0x28) != 0) {
-        r = fn_8043DBDC((char *)*(int *)(p + 0x28) + 4, key);
+        r = EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc((char *)*(int *)(p + 0x28) + 4, key);
         if (r != 0)
             return *(void **)(p + 0x28);
     }
     for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
         VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
-        r = fn_8043DBDC((char *)o + 4, key);
+        r = EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc((char *)o + 4, key);
         if (r != 0)
             return *(void **)(*(char **)(p + 0xfc) + i * 8 + 4);
     }

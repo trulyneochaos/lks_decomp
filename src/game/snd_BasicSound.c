@@ -608,7 +608,7 @@ void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(int *self, i
     r[0xb] = v;
 }
 
-extern void fn_8045BED0(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void *memcpy(void *, const void *, unsigned long);
 void fn_8027B6EC(char *self, char *arg)
 {
@@ -619,7 +619,7 @@ void fn_8027B6EC(char *self, char *arg)
     }
     result = (*(int (**)(char *, void *))(*(char **)(arg + 8) + 0xc))(arg, *(void **)(arg + 0x10));
     if (result == 0) {
-        fn_8045BED0(lbl_80479FC0, 0x40b, lbl_80479FC0 + 0x378);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x40b, lbl_80479FC0 + 0x378);
         return;
     }
     memcpy(*(void **)(arg + 0xc), *(void **)(arg + 0x10), result);

@@ -128,12 +128,12 @@ void *fn_802FA958(void)
     return lbl_80488F88;
 }
 
-extern void fn_8045BED0(const char *file, int line, const char *msg, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int fn_802FA964(unsigned char *self, int arg)
 {
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x6a, lbl_80488FE7 + 0xf, self);
-    fn_8045BED0(lbl_80488FE7, 0x70, lbl_80488FE7 + 0xfc, arg,
+    Warning__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x70, lbl_80488FE7 + 0xfc, arg,
                 ((const char *(*)(unsigned char *))(*(void ***)self)[6])(self));
     return 0;
 }

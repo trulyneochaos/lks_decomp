@@ -1,6 +1,7 @@
-#include "revolution/gx/GXEnum.h"
-#include "revolution/gx.h"
-#include "revolution/gx/GXRegs.h"
+#line 1
+#include <revolution/GX/GXTypes.h>
+#include <revolution/GX.h>
+#include <revolution/GX/GXRegs.h>
 
 inline void __GXSetAmbMat(u32 amState) {
     if (amState & 0x100) {
@@ -58,11 +59,11 @@ inline void __GXSetTexGen(u32 tgState) {
             GX_WRITE_XF_REG(tgIndx, gx->texGenCtrl[i], 0);
             GX_WRITE_XF_REG(dtgIndx, gx->dualTexGenCtrl[i], 0);
         }
-    
+
         dtgIndx++;
         tgIndx++;
         i++;
-        d >>= 1;    
+        d >>= 1;
     }
 }
 
@@ -88,7 +89,7 @@ void __GXSetDirtyState() {
     if (dState & 0x00000010) {
         __GXSetVAT();
     }
-        
+
     if (dState & (0x00000008|0x00000010)) {
         __GXCalculateVLim();
     }
@@ -103,7 +104,7 @@ void __GXSetDirtyState() {
         if (dStateLocal) {
             __GXSetAmbMat(dStateLocal);
         }
-        
+
         dStateLocal = dState & (0x01000000|0x0000F000);
 
         if (dStateLocal) {
@@ -130,7 +131,7 @@ void __GXSetDirtyState() {
         dStateLocal = dState & 0x8000000;
         if (dStateLocal) {
             __GXSetProjection();
-        } 
+        }
 
         gx->bpSentNot = GX_TRUE;
     }
@@ -166,14 +167,19 @@ void __GXSendFlushPrim(void) {
     gx->bpSentNot = GX_TRUE;
 }
 
-void GXSetLineWidth(u8 width, GXTexOffset texOffsets) {
+void GXSetLineWidth(u8 width, u32 texOffsets) {
     SC_SU_LPSIZE_SET_LSIZE(gx->lpSize, width);
     SC_SU_LPSIZE_SET_LTOFF(gx->lpSize, texOffsets);
     GX_WRITE_RA_REG(gx->lpSize);
     gx->bpSentNot = GX_FALSE;
 }
 
-void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets) {
+void GXGetLineWidth(u8* width, GXTexOffset* texOffsets) {
+    *width      = SU_LPSIZE_GET_LSIZE(gx->lpSize);
+    *texOffsets = SU_LPSIZE_GET_LTOFF(gx->lpSize);
+}
+
+void GXSetPointSize(u8 pointSize, u32 texOffsets) {
     SC_SU_LPSIZE_SET_PSIZE(gx->lpSize, pointSize);
     SC_SU_LPSIZE_SET_PTOFF(gx->lpSize, texOffsets);
     GX_WRITE_RA_REG(gx->lpSize);
