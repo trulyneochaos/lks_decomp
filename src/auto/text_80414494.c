@@ -4575,8 +4575,7 @@ extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned 
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
 
 #pragma global_optimizer off
-int fn_8043E028(int chan, int a2, int index);
-#pragma global_optimizer reset
 #pragma optimize_for_size on
 int fn_8043E028(int chan, int a2, int index);
 #pragma optimize_for_size reset
+#pragma global_optimizer reset
