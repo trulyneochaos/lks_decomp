@@ -24,6 +24,12 @@ static void repE5A58(char *buf)
     }
 }
 
+static void callFinE5A58(int a, int b, int c)
+{
+    fn_801CBBC4();
+    fn_801CC128(a, b, c);
+}
+
 struct unkDataE5A58 {
     int x0;
     int x4;
