@@ -2674,6 +2674,47 @@ void btm_process_inq_complete(unsigned char status) {
     }
 }
 
+int btm_initiate_rem_name(unsigned char *bd, unsigned char *p, unsigned int mask, int timeout, int cb)
+{
+    unsigned char *b = btm_cb;
+    int need_new = 1;
+    int ok = 1;
+    int status = 1;
+
+    if ((unsigned char)BTM_IsDeviceUp() == 0) return 6;
+    if ((b[0x16ae] & mask) == 0) {
+        if (mask == 1) {
+            if (b[0x16ae] != 0) {
+                if (memcmp(bd, b + 0x16a8, 6) == 0) {
+                    need_new = 0;
+                } else {
+                    return 2;
+                }
+            }
+            *(int *)(b + 0x167c) = cb;
+        } else if (b[0x16ae] != 0) {
+            return 2;
+        }
+        if (need_new) {
+            memcpy(b + 0x16a8, bd, 6);
+            btu_start_timer(b + 0x1680, 0xa, timeout);
+            if (p != 0) {
+                ok = btsnd_hcic_rmt_name_req(bd, p[0xb], p[0xd], *(unsigned short *)p | 0x8000);
+            } else {
+                ok = btsnd_hcic_rmt_name_req(bd, 1, 0, 0);
+            }
+        }
+        if ((unsigned char)ok != 0) {
+            b[0x16ae] |= mask;
+        } else {
+            status = 3;
+        }
+    } else {
+        status = 2;
+    }
+    return status;
+}
+
 #pragma dont_inline reset
 
 void btm_inq_rmt_name_failed(void) {
