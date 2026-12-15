@@ -37,9 +37,7 @@ void fn_801C5F4C(char *self, char *param_2)
     fn_800F3784((char *)&r);
     fn_80458290(self + 0x10, &r, param_2, len);
     p = self + 0x10;
-    if (h != 0 && w != 0 && NW4R_POINTER_ASSERT(p)) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497663, 0x67, lbl_80497630, p);
-    }
+    NW4R_POINTER_ASSERT(0x67, p);
     fn_800F3784((char *)&r2);
     f2 = r.y;
     f3 = r.w - f2;
