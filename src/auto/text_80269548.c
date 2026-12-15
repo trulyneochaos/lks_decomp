@@ -81,7 +81,8 @@ int fn_80269548(char *self, int arg, int y)
     *color = 0xc8;
     *color = 0;
     for (i = 0; i < 0x21; i++) {
-        fn_804514D0(&x, &yv, lbl_8055CC34 * (lbl_8055CC30 * u16_to_float(i)));
+        x = lbl_8055CC30 * u16_to_float(i);
+        fn_804514D0(&x, &yv, lbl_8055CC34 * x);
         *position = lbl_8055CC38 * x;
         *position = lbl_8055CC20;
         *position = lbl_8055CC38 * yv;
