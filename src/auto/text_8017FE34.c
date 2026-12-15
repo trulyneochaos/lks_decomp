@@ -19,10 +19,8 @@ extern int fn_800728E4(void*, void*, int, int);
 struct Vtbl {
     char pad[0xc];
     void* (*cb)(void*);
-    char pad2[0x10];
 };
 struct Obj52 {
-    char pad[0x20];
     struct Vtbl* vt;
 };
 extern void* fn_80059AB4(void);
@@ -67,7 +65,7 @@ void fn_8017FE34(char* self, char* arg2)
     fn_801808D0(self);
     fn_800728C0(self + 0x9c);
     r = fn_80180A94(self);
-    fn_800728E4(self + 0x9c, ((void*(*)(void*))*(void**)((char*)*(void**)((char*)r + 0x20) + 0xc))(r), 0x2ffff, 1);
+    fn_800728E4(self + 0x9c, ((struct Obj52*)r)->vt->cb(r), 0x2ffff, 1);
     v31 = fn_80059AB4();
     fn_8005BAA4(v31, 1);
     *(unsigned*)((char*)v31 + 0x84) |= 0x20000;
