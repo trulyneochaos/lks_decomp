@@ -21,7 +21,7 @@ static char *showNames(int idx, int *v, int out)
     names[1] = src[1];
     names[2] = src[2];
     names[3] = src[3];
-    sprintf(buf, lbl_8049D6D8, names[idx], names[0], names[0]);
+    sprintf(buf, lbl_8049D6D8, names[idx], src[0], src[0]);
     if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
@@ -52,34 +52,12 @@ int fn_801D9308(int *args, int count)
     if (args[0] == 0) {
         v1 = args[1];
     } else {
-        char buf1[80];
-        const char *names[4];
-        const char *const *src = (const char *const *)&lbl_80473058;
-        names[0] = src[0];
-        names[1] = src[1];
-        names[2] = src[2];
-        names[3] = src[3];
-        sprintf(buf1, lbl_8049D6D8, names[args[0]], names[0], names[0]);
-        if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf1);
-        OSReport(lbl_8049D6C8, buf1);
-        OSReport(lbl_80555040);
-        v1 = 0;
+        showNames(args[0], &v1, 0);
     }
     if (args[2] == 0) {
         v2 = args[3];
     } else {
-        char buf2[64];
-        const char *names2[4];
-        const char *const *src2 = (const char *const *)&lbl_80473058;
-        names2[0] = src2[0];
-        names2[1] = src2[1];
-        names2[2] = src2[2];
-        names2[3] = src2[3];
-        sprintf(buf2, lbl_8049D6D8, names2[args[2]], names2[0], names2[0]);
-        if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf2);
-        OSReport(lbl_8049D6C8, buf2);
-        OSReport(lbl_80555040);
-        v2 = 0;
+        showNames(args[2], &v2, 0);
     }
     if (v1 == 0) {
         ctx[0xe8] = 0;
