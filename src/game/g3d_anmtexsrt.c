@@ -418,6 +418,7 @@ extern "C" void fn_80307138(char *self, float x)
         if (obj)
             (*(void (**)(unsigned char *, float))((char *)*(void **)obj + 0x1c))(obj, x);
     }
+    (void)0;
 }
 
 #pragma cplusplus reset
@@ -585,6 +586,11 @@ void fn_80307930(unsigned char *self)
 
 // --- auto/text_80307438.c
 #pragma push
+#pragma cplusplus on
+extern int __fpclassifyf(float);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+#pragma cplusplus reset
 
 #pragma pop
 
@@ -642,6 +648,21 @@ unsigned short fn_8030887C(int **self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, &lbl_80556AD4);
     }
     return *(unsigned short *)((char *)*self + 0x22);
+}
+
+void fn_80308C2C(unsigned char *self, float f)
+{
+    int isvalid;
+    if (!IsValidPtrIfZ(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x26a, lbl_8048A4CF + 0x12, self);
+    isvalid = 0;
+    if (__fpclassifyf(f) > 2 && __fpclassifyf(f) != 1)
+        isvalid = 1;
+    if (!isvalid)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x26b, lbl_8048A4CF + 0x297, f);
+    fn_802F89E0((float *)(self + 0x18), f);
+    if (*(int *)(self + 0x30) != 0)
+        fn_803098DC(self);
 }
 
 #pragma inline_depth off
