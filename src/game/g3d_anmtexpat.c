@@ -557,21 +557,17 @@ float fn_803047B0(unsigned char *self)
 
 int fn_8030528C(unsigned char *self, int r30, int r31, int r32)
 {
-    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1, b11 = 1;
-    (void)b5; (void)b6; (void)b8; (void)b11;
+    int x = 1;
     unsigned int v = (unsigned int)self;
-    int p5 = 1;
-    if (((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000)) {
-        if (((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-            ((v & 0xFFFFC000) == 0xE0000000)) {
-            p5 = 0;
-        } else {
-            p5 = 0;
-        }
-        p5 = 0;
+    if (((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+        ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+        ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+        ((v & 0xFFFFC000) == 0xE0000000)) {
+        x = 0;
     }
-    (void)p5;
+    if (x == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x30d, lbl_80489DFF + 0x12, (const char *)self);
+    }
     if (r30 == 8) {
         fn_803012FC(self, 8);
     } else if (r30 == 9 || r30 == 10) {
@@ -678,5 +674,6 @@ static inline int IsValidPtr3(const void *p)
 
 // --- auto/text_8030528C.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 #pragma pop
