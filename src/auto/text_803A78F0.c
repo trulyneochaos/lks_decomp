@@ -1278,6 +1278,7 @@ int PSMTXInverse(const float (*a)[4], float (*b)[4]);
 
 #pragma pop
   extern float lbl_8055EF84;
+  #pragma fp_contract off
   typedef struct { float x, y, z, w; } Quaternion;
   extern float one_8055EF88;
   extern float lbl_8055EF8C;
@@ -2347,3 +2348,32 @@ extern void __OSPlayTimeRebootThread(void);
 extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 #pragma pop
+
+void C_QUATSlerp(const Quaternion* p, const Quaternion* q, Quaternion* r, float t) {
+    float scale = one_8055EF88;
+    float sinT, sinT2, cosT;
+    float dot = p->x * q->x + p->y * q->y + p->z * q->z + p->w * q->w;
+
+    if (dot < lbl_8055EF8C) {
+        dot = -dot;
+        scale = -scale;
+        if (dot > lbl_8055EF94) {
+            float theta = (float)acos(dot);
+            sinT = (float)sin(theta);
+            cosT = (float)sin((one_8055EF88 - t) * theta) / sinT;
+            scale = scale * ((float)sin(t * theta) / sinT);
+            t = theta;
+        } else {
+            scale = scale * t;
+            t = one_8055EF88 - t;
+        }
+    } else {
+        scale = scale * t;
+        t = one_8055EF88 - t;
+    }
+
+    r->x = t * p->x + scale * q->x;
+    r->y = t * p->y + scale * q->y;
+    r->z = t * p->z + scale * q->z;
+    r->w = t * p->w + scale * q->w;
+}
