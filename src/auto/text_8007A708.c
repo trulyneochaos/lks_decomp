@@ -15,7 +15,6 @@ struct Mgr7A708 {
     char pad[0xe0];
     int unk_e0;
     int unk_e4;
-    struct W7A708 *unk; /* unused */
 };
 
 struct Obj7A708 {
