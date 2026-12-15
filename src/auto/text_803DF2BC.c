@@ -1697,6 +1697,46 @@ int IOS_OpenAsync(const char *path, int mode, int (*callback)(int, void *), void
     return result;
 }
 
+int IOS_Open(const char *path, int mode)
+{
+    unsigned int *packet;
+    unsigned int **out = &packet;
+    int result = 0;
+    if ((unsigned int)out == 0) {
+        result = -4;
+    } else {
+        *out = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        if (!*out) {
+            result = -22;
+        } else {
+            unsigned int *p = *out;
+            p[8] = 0;
+            (*out)[9] = 0;
+            (*out)[10] = 0;
+            p[0] = 1;
+            p[2] = 0;
+        }
+    }
+    if (!result) {
+        unsigned int *p = packet;
+        result = 0;
+        if (!p)
+            result = -4;
+        else {
+            const unsigned char *s = (const unsigned char *)path;
+            int n = 0x40;
+            while (*s != 0 && n-- != 0)
+                s++;
+            DCFlushRange((void *)path, (unsigned long)(s - (const unsigned char *)path) + 1);
+            p[3] = (unsigned int)path + 0x80000000;
+            p[4] = (unsigned int)mode;
+        }
+        if (!result)
+            result = __ios_Ipc2(packet, 0);
+    }
+    return result;
+}
+
 #pragma auto_inline off
 int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context)
 {
