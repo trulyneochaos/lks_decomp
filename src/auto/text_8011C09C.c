@@ -4,7 +4,7 @@ extern char *strcpy(char *, const char *);
 extern int fn_8011BDCC(char *);
 extern char lbl_80557568[];
 extern char lbl_804663A4[];
-extern void fn_8005631C(void *, int);
+extern void *fn_8005631C(void *, int);
 extern void *fn_80050D1C(void);
 extern void fn_8004F9B8(void *);
 extern void fn_800EC560(char *, int);
