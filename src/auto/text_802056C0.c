@@ -8,7 +8,7 @@ extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
 extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
-extern char lbl_80555040[];
+extern char *lbl_80555040;
 extern int fn_80122A28(char *, int, int);
 extern int fn_801164E0();
 extern float lbl_8055C00C;
