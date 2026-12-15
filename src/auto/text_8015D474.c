@@ -4,9 +4,10 @@
 typedef struct { float x, y, z; } Vec;
 typedef struct { float x, y, z, w; } Vec4;
 extern float lbl_8055AA80, lbl_8055AA98, lbl_8055AAE0, lbl_8055AAE4, lbl_8055AAE8;
-extern float PSVECMag(void *);
-extern void PSVECNormalize(void *, void *);
-extern void PSVECCrossProduct(void *, void *, void *);
+extern float PSVECMag(const void *);
+extern void PSVECNormalize(const void *, void *);
+extern void PSVECCrossProduct(const void *, const void *, void *);
+extern void PSVECSubtract(const void *, const void *, void *);
 extern double fn_803D4D30(double);
 extern void PSMTXIdentity(void *);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(void *, float, float, float);
