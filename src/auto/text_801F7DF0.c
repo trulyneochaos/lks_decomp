@@ -18,9 +18,10 @@ static void fmt_err(int dummy, int type)
 {
     NameTbl table;
     char buf[0x40];
+    char *out = buf;
 
     table = lbl_80473900;
-    sprintf(buf, lbl_8049D6D8, table.n[type]);
+    sprintf(out, lbl_8049D6D8, table.n[type]);
     if (lbl_805575D8 != 0) {
         lbl_805575D8(lbl_805575DC, buf);
     }
