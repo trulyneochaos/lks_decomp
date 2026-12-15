@@ -20,7 +20,14 @@ extern void *fn_80207C74(void);
 extern short fn_80208F94(void *a, int b);
 extern signed char fn_80060340(void);
 extern void OSReport();
+extern void OSReportI(int, const char *, ...);
 #pragma use_lmw_stmw on
+extern int fn_80052AA4();
+extern void *fn_8005631C();
+extern int fn_80056290();
+extern void *fn_80207C74();
+extern short fn_80208F94();
+extern signed char fn_80060340();
 int fn_80052884(char *self, int idx)
 {
     void *obj;
