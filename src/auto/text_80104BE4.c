@@ -24,8 +24,6 @@ extern void fn_800F6068(void *, void *, void *, void *, void *);
 extern void fn_800F63DC(void *, void *, int);
 extern void fn_800F5F5C(void *);
 extern void dtor_800A60F0(void *, int);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
 extern void fn_800F6868(void *, void *, void *, void *, void *);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
