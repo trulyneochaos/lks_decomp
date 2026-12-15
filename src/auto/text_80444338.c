@@ -307,18 +307,15 @@ extern "C" void fn_804446F8(DtorObj *self, int deleting)
         *(unsigned char *)((char *)self + 0x100) &= ~0x40;
         *(void **)((char *)self + 0xe0) = 0;
     } else {
-        (*(DtorObj **)((char *)self + 0xe0))->v0();
-        (*(DtorObj **)((char *)self + 0xe0))->v1();
-        float f2 = (*(DtorObj **)((char *)self + 0xe0))->v34();
-        self->v0();
-        if (self->v34() != 0.0f) {
-            *(float *)((char *)self + 0xe8) = f2;
-            *(float *)((char *)self + 0xe4) = (float)(fn_80442FB8() - lbl_80495E18[0]);
-        } else {
-            float f0 = lbl_80495E10[0];
-            *(float *)((char *)self + 0xe4) = f0;
-            *(float *)((char *)self + 0xe8) = f0;
-        }
+        DtorObj *p = *(DtorObj **)((char *)self + 0xe0);
+        p->v0();
+        p = *(DtorObj **)((char *)self + 0xe0);
+        p->v1();
+        float f2 = (float)(MEMGetArena() - 0x80000000u);
+        double d = *(double *)((char *)p + 0x5e18);
+        p->v1();
+        *(float *)((char *)self + 0xe8) = f2;
+        *(float *)((char *)self + 0xe4) = (float)((double)((float)(MEMGetArena() - 0x80000000u)) - d);
     }
     if (*(void **)((char *)self + 0x28) != 0 && *(unsigned char *)(*(char **)((char *)self + 0x28) + 0x54) == 0) {
         (*(DtorObj **)((char *)self + 0x28))->v2();
