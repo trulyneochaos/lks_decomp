@@ -3,6 +3,9 @@
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma frame_pointer on
+#pragma optimization_level 0
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 
 typedef struct Sampler {
     void *vt[0x9c / 4];
@@ -27,6 +30,7 @@ extern int fn_8004DB88(void *p, unsigned int mask);
 extern int fn_80052F60(float a, float b);
 extern void fn_8004BDD0(void *p);
 extern void fn_802D80F4(char *p, void *a, int *b, float scale, int c);
+#pragma force_active on
 void fn_802D8494(void *a, int *b, float scale)
 {
     char *g = lbl_80557568;
@@ -46,7 +50,7 @@ void fn_802D8494(void *a, int *b, float scale)
         unsigned char c;
         if (fn_8004B4C4((e = (char *)fn_800566B0(g, i))) == 0)
             continue;
-        if (((Sampler *)e)->s0(e) <= lbl_8055DC8C)
+        if ((*(float (**)(char *))(*(int *)e + 0x9c))(e) <= lbl_8055DC8C)
             continue;
         if (fn_8014D68C((void *)*(int *)(e + 0x10), 0) != id)
             continue;
@@ -54,7 +58,7 @@ void fn_802D8494(void *a, int *b, float scale)
             continue;
         if (!fn_8004B4DC(e))
             continue;
-        if (!((Sampler *)e)->s1(e))
+        if (!(*(int (**)(char *))(*(int *)e + 0x94))(e))
             continue;
         c = fn_8004DB88(e + 0x344, 0xc);
         if (c != 0)
@@ -62,12 +66,12 @@ void fn_802D8494(void *a, int *b, float scale)
         c = fn_8004DB88(e + 0x344, 1);
         if (c != 0)
             continue;
-        if (!((Sampler *)e)->s3(e))
+        if (!(*(int (**)(char *))(*(int *)e + 0x134))(e))
             continue;
-        if (fn_80052F60(*(float *)((char *)b + 8), *(float *)((char *)((Sampler *)e)->s1(e) + 8)) == 0)
+        if (fn_80052F60(*(float *)((char *)b + 8), *(float *)((char *)(*(int (**)(char *))(*(int *)e + 0x94))(e) + 8)) == 0)
             continue;
         fn_8004BDD0(e);
-        c = (int)(lbl_8055DC98 * ((Sampler *)e)->s0(e));
+        c = (int)(lbl_8055DC98 * (*(float (**)(char *))(*(int *)e + 0x9c))(e));
         fn_802D80F4(e + 0x388, a, b, scale, c);
     }
 }
