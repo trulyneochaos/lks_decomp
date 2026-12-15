@@ -30,8 +30,10 @@ void fn_80289368(Target *s, M12 *m) {
     s->x = a;
     s->y = b;
     s->z = c;
-    s->w = -(m->f[8] * m->f[11] + m->f[9] * m->f[11] + m->f[10] * m->f[11]) + m->f[0];
-    s->w = s->x - m->f[0];
+    s->w = m->f[0] - m->f[8] * m->f[11];
+    s->dx = s->x - m->f[0];
+    s->dy = s->y - m->f[1];
+    s->dz = s->z - m->f[2];
     if (s->flag != 0) {
         *(M12 *)s->pad0 = *m;
     } else {
