@@ -14,24 +14,14 @@ extern void *fn_8011C78C(void *);
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 
-static int storeSlot(int *self, int idx, int val)
-{
-    if (self[idx] == 3 && self[idx + 1] != 0) {
-        int *p = (int *)self[idx + 1];
-        if (p[0] == 0) {
-            p[1] = val;
-            return 1;
-        }
-    }
-    return 0;
-}
-
 int fn_801EACDC(int *self, int a)
 {
     char out[0x40];
     int result;
     void *obj;
+    int i;
     int c;
+    void *p;
     int flag;
     NameTbl t;
 
@@ -54,13 +44,16 @@ int fn_801EACDC(int *self, int a)
         obj = fn_8011C78C(obj);
     }
     flag = 0;
-    if (self[2] == 3 && self[3] != 0) {
-        flag = 1;
+    for (i = 2; i < 4; i += 2) {
+        if (self[i] == 3 && self[i + 1] != 0) {
+            flag = 1;
+            break;
+        }
     }
     if (flag) {
-        int *p = (int *)self[3];
-        if (p[0] == 0) {
-            p[1] = c;
+        p = (void *)self[3];
+        if (*(int *)p == 0) {
+            *(int *)((char *)p + 4) = c;
         }
     }
     if (a >= 3) {
@@ -69,9 +62,9 @@ int fn_801EACDC(int *self, int a)
             flag = 1;
         }
         if (flag) {
-            int *p = (int *)self[5];
-            if (p[0] == 0) {
-                p[1] = (unsigned short)(int)obj;
+            p = (void *)self[5];
+            if (*(int *)p == 0) {
+                *(int *)((char *)p + 4) = (int)(unsigned short)(int)obj;
             }
         }
     }
