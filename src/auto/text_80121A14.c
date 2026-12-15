@@ -11,7 +11,7 @@ public:
     virtual void r8() = 0; virtual void r9() = 0; virtual void r10() = 0; virtual void r11() = 0;
     virtual void r12() = 0; virtual void r13() = 0; virtual void r14() = 0; virtual int r15() = 0;
     virtual void r16() = 0; virtual void r17() = 0; virtual float getF() = 0;
-    virtual void r19() = 0; virtual void r20() = 0; virtual int r21() = 0;
+    virtual void r19() = 0; virtual int r20() = 0; virtual void r15x() = 0; virtual int r21() = 0;
 };
 extern "C" unsigned short fn_80231534(void *);
 extern "C" void fn_80231540(int *, void *, unsigned int);
@@ -39,7 +39,7 @@ extern "C" void fn_80121A14(void *a, void *b, void *c, void *d)
     unsigned int id;
     void *r;
 
-    if (obj->r15() == 0)
+    if (obj->r21() == 0)
         return;
     f29 = fn_800862C8(obj);
     f30 = obj->getF();
