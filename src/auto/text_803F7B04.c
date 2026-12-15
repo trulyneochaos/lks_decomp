@@ -114,6 +114,7 @@ extern void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsi
 extern void btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, unsigned int b, unsigned int c, unsigned short d, unsigned short e, unsigned char f);
 extern char lbl_804CA5A8[];
 extern void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
+extern void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
 int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
 extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
