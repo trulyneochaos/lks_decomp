@@ -26,21 +26,25 @@ static void fn_8010079C_a(char *p, char *q)
     ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
 }
 
+typedef struct Elem Elem;
+struct Elem {
+    struct { char pad[0x30]; void (*f30)(Elem *); } *vt;
+    char pad[0xc0];
+};
 typedef struct Obj Obj;
 struct Obj {
-    int (*vtable[105])(Obj *, int, int);
+    struct { char pad[0x104]; void (*f104)(Obj *, u16, int); } *vt;
+    char pad1[0x364 - 4];
+    Elem elems[8];
 };
 void fn_8010079C(char *p)
 {
-    unsigned int i;
-    char *q;
-    unsigned short id = 0xc083;
     fn_800728C0(p + 0x6c);
     *(int *)(p + 0x90) = 0;
     fn_8018B8DC(p + 0x94);
     *(int *)(p + 0x9b4) = 0;
     *(unsigned char *)(p + 0xa0) = 0;
-    ((void (*)(char *, int, int))(*(int **)p)[0x104 / 4])(p, id, 0);
+    ((void (*)(char *, int, int))(*(int **)p)[0x104 / 4])(p, 0xc083, 0);
     *(unsigned char *)(p + 0xa1) = 0;
     *(unsigned char *)(p + 0xa2) = 0;
     fn_80126708(p + 0xa8);
@@ -50,9 +54,11 @@ void fn_8010079C(char *p)
     fn_800FBBA4(p + 0x34c);
     *(unsigned char *)(p + 0xbc) = 0;
     *(float *)(p + 0x984) = lbl_8055A190;
-    for (i = 0, q = p + 0x364; i < 8; i++, q += 0xc4) {
-        fn_8012A2FC(q);
-        ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
+    {
+        unsigned int i;
+        char *q = p + 0x364;
+        for (i = 0; i < 8; i++, q += 0xc4)
+            fn_8010079C_a(p, q);
     }
     fn_800F59EC(p + 0x9b8);
     fn_800A570C(p + 0xa04);
