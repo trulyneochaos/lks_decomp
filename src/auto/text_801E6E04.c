@@ -14,18 +14,21 @@ extern "C" int lbl_805575DC;
 extern "C" char lbl_8049D6C8[];
 extern "C" char lbl_8049D6D8[];
 extern "C" char *lbl_804734A0[];
-extern "C" char lbl_80555040[];
+extern "C" char *lbl_80555040;
 #pragma cplusplus on
 extern "C" int fn_801E6E04(char *self, int type)
 {
-    char strbuf[0x58];
-    int timebuf[3];
+    int out[4];
+    int in[3];
+    char strbuf[0x64];
+    int head[4];
     char *p;
 
     if (*(int *)self == 0) {
         return *(int *)(self + 4);
     }
-    sprintf(strbuf, lbl_8049D6D8, lbl_804734A0[*(int *)self]);
+    __memcpy(head, lbl_804734A0, 16);
+    sprintf(strbuf, lbl_8049D6D8, head[*(int *)self]);
     if (lbl_805575D8 != 0)
         ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, strbuf);
     OSReport(lbl_8049D6C8, strbuf);
@@ -33,15 +36,18 @@ extern "C" int fn_801E6E04(char *self, int type)
     p = (char *)fn_800D725C(0);
     if (p == 0)
         return 1;
-    fn_801813B0(self + 8, timebuf);
-    fn_800D770C(p, timebuf);
+    fn_801813B0(self + 8, in);
+    __memcpy(out, in, 12);
+    fn_800D770C(p, out);
     if (type > 4) {
-        fn_801813B0(self + 0x20, timebuf);
-        fn_800D7744(p, timebuf);
+        fn_801813B0(self + 0x20, in);
+        __memcpy(out, in, 12);
+        fn_800D7744(p, out);
     }
     if (type > 7) {
-        fn_801813B0(self + 0x38, timebuf);
-        fn_800D777C(p, timebuf);
+        fn_801813B0(self + 0x38, in);
+        __memcpy(out, in, 12);
+        fn_800D777C(p, out);
     }
     return 1;
 }
