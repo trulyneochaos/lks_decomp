@@ -492,7 +492,8 @@ int fn_8028FB44(char *self, char *sound, int *fileId, int *a, char **fileStream,
     if (fileStream == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x63f, lbl_8047D2B8 + 0x688);
     }
-    if (fn_8028E04C((S8028E04C *)*(void **)(self + 0x24), *fileId) == 0) {
+    data = fn_8028E04C((S8028E04C *)*(void **)(self + 0x24), *fileId);
+    if (data == 0) {
         return 4;
     }
     offType = 0;
