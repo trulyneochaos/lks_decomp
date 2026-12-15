@@ -3258,7 +3258,7 @@ static int find80437E80(unsigned int *table, int key, int val)
 {
     int i;
     for (i = 0; i < 0x25; i++, table += 4) {
-        if (table[0] == key && table[1] == val)
+        if (table[0] == (unsigned int)key && (int)table[1] == val)
             return i;
     }
     return -1;
@@ -4744,7 +4744,7 @@ void fn_80435C18(unsigned char *self)
     register unsigned char *base = (unsigned char *)(lbl_804959C0 + 16);
     int i, j;
     int vol;
-    unsigned int *ctl;
+    unsigned int *p;
     unsigned int *tbl;
     int idx;
 
@@ -4753,15 +4753,15 @@ void fn_80435C18(unsigned char *self)
         float a = *(double *)(base + 0x2e8);
         float b = *(float *)(base + 0x308);
         float c = *(float *)(base + 0x304);
-        *(int *)(self + 0x84) = (int)(c + b * ((float)(int)vol - a));
+        *(int *)(self + 0x84) = (int)(c + b * ((float)vol - a));
     }
     WPADSetSpeakerVolume(0x7f);
     {
         float d = *(double *)(base + 0x310);
         float e = *(float *)(base + 0x30c);
-        for (i = 0, ctl = (unsigned int *)(self + 0x2ac); i < 4; i++, ctl++) {
-            fn_80432E50((void *)*ctl, ((float)*(int *)(self + 0x84) - d) / e);
-            fn_80432E3C((void *)*ctl);
+        for (i = 0, p = (unsigned int *)(self + 0x2ac); i < 4; i++, p++) {
+            fn_80432E50((void *)*p, ((float)*(int *)(self + 0x84) - d) / e);
+            fn_80432E3C((void *)*p);
         }
     }
     for (i = 0; i < 10; i++) {
@@ -4855,6 +4855,7 @@ void fn_80437E80(unsigned char *self, int arg)
     unsigned int *tbl = &lbl_804D2D60[arg * 4];
     int i;
     int idx;
+    unsigned int *p;
     unsigned char *c;
     unsigned char *f;
 
@@ -4874,25 +4875,21 @@ void fn_80437E80(unsigned char *self, int arg)
         }
     }
     if (s[0x1c0] < 2) {
-        idx = 0;
-        do {
-            if (lbl_80495A80[idx * 4] == arg + 0x1f && lbl_80495A80[idx * 4 + 1] == 0x15)
+        for (idx = 0, p = lbl_80495A80; idx < 0x25; idx++, p += 4) {
+            if (p[0] == arg + 0x1f && p[1] == 0x15)
                 break;
-            idx++;
-        } while (idx < 0x25);
-        if (idx >= 0x25)
+        }
+        if (idx == 0x25)
             idx = -1;
         f = *(unsigned char **)(self + 0x2f0 + idx * 4);
         initFrame__Q210homebutton15FrameControllerFv(f);
         *(int *)(f + 0x14) = 1;
     } else {
-        idx = 0;
-        do {
-            if (lbl_80495A80[idx * 4] == arg + 0x1f && lbl_80495A80[idx * 4 + 1] == 0x11)
+        for (idx = 0, p = lbl_80495A80; idx < 0x25; idx++, p += 4) {
+            if (p[0] == arg + 0x1f && p[1] == 0x11)
                 break;
-            idx++;
-        } while (idx < 0x25);
-        if (idx >= 0x25)
+        }
+        if (idx == 0x25)
             idx = -1;
         f = *(unsigned char **)(self + 0x2f0 + idx * 4);
         initFrame__Q210homebutton15FrameControllerFv(f);
