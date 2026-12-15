@@ -29,6 +29,17 @@ typedef struct {
     int num;        /* 0x20 */
 } Unk;
 
+typedef struct {
+    int pad[2];     /* 0x0 */
+    Vec3 *v;        /* 0x8 */
+    void *faces;    /* 0xc */
+    void *sub;      /* 0x10 */
+    int pad14;      /* 0x14 */
+    int pad18;      /* 0x18 */
+    int pad1c;      /* 0x1c */
+    int num;        /* 0x20 */
+} UnkA;
+
 extern float lbl_80559258;
 extern float PSVECMag(const Vec3 *);
 extern int fn_800A7B60(void *, void *, void *, void *);
