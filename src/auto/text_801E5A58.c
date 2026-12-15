@@ -19,9 +19,8 @@ static void repE5A58(char *buf)
     if (lbl_805575D8) {
         lbl_805575D8(lbl_805575DC, buf);
     }
-    if (OSReport(lbl_8049D6C8, buf) == 0) {
-        OSReport(lbl_80555040);
-    }
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
 }
 
 static void callFinE5A58(int a, int b, int c)
