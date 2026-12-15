@@ -4751,7 +4751,7 @@ extern void fn_803B700C(unsigned short);
 extern void fn_803B7014(int);
 extern void fn_803B701C(int);
 extern unsigned char SCGetSoundMode(void);
-  extern float lbl_80495A18[];
+extern unsigned char lbl_80495A18[];
 extern unsigned char SCGetSoundMode();
 extern void fn_8043469C(void (*)(void));
 void fn_80435E18(unsigned char *self)
@@ -5367,9 +5367,10 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
 
     for (i = 0, p = (unsigned char *)(entry + 0x18); i < *(unsigned char *)(entry + 0x14); i++, p += 4) {
         int rel = *(int *)p;
-        int type = *(int *)(entry + rel);
+        unsigned int type = *(unsigned int *)(entry + rel);
         char *m = entry + rel;
         unsigned int *m8 = (unsigned int *)(m + 8);
+        float frame = *(float *)(self + 0x10);
 
         switch (type) {
         case 'AP':
@@ -5377,7 +5378,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
+                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
                     *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
                 }
             }
@@ -5387,7 +5388,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
+                    unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
                     unsigned char b = out[0xcf];
                     b = (b & ~2u) | (((-r) | r) & 1) << 1;
                     out[0xcf] = b;
@@ -5399,7 +5400,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
+                    unsigned short v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
                     v = v + lbl_80495D94[0];
                     (*(void (**)(unsigned char *, int, int))(*(char **)out + 0x30))(out, *(unsigned char *)(k + 1), (int)v);
                 }
