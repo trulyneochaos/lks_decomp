@@ -35,6 +35,10 @@ static inline void *LockPtr(AutoInterruptLock *l) {
     l->mIntrStatus = OSDisableInterrupts();
     return l;
 }
+static inline AutoInterruptLock *LockInit(AutoInterruptLock *l) {
+    OSDisableInterrupts();
+    return l;
+}
 static inline void LockCtor(AutoInterruptLock *l) {
     l->mIntrStatus = OSDisableInterrupts();
 }
@@ -145,7 +149,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
   outer.mIntrStatus = OSDisableInterrupts();
   if (((volatile int *) self)[4] == 0)
   {
-    if (((volatile int *) self)[4] != 0)
+    if (((int *) self)[4] != 0)
     {
       goto check;
     }
