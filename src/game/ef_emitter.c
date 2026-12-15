@@ -45,44 +45,47 @@ void fn_8036E93C(void** arg0) {
 
 extern void fn_8036ECD8(void *);
 extern unsigned short fn_8036CA04(void *, void *);
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_8036E948(char *self)
 {
     void *entries[0x200];
     unsigned short count;
     unsigned short i;
-    char *next;
+    char *e;
 
-    if (*(int *)(self + 0xf0) == 0) {
-        return;
-    }
-    *(int *)(self + 0xf0) = 0;
-    if (*(unsigned int *)(self + 0x20) & 1) {
-        fn_8036E890(self);
-    }
-    fn_8036ECD8(self);
-    if (!(*(unsigned int *)(self + 0x20) & 1)) {
-        return;
-    }
-    if (*(unsigned short *)(*(char **)(self + 0xbc) + 0x2c) >= 0x200) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x55, lbl_8049123C + 0x6a);
-    }
-    count = fn_8037D650(*(char **)(self + 0xbc) + 0x24, entries,
-                        *(unsigned short *)(*(char **)(self + 0xbc) + 0x2c));
-    for (i = 0; i < count; i++) {
-        next = entries[i];
-        while (next != 0) {
-            if (*(char **)(next + 0xf4) == self) {
-                fn_8036E890(next);
+    if (*(int *)(self + 0xf0) != 0) {
+        *(int *)(self + 0xf0) = 0;
+        if (*(unsigned int *)(self + 0x20) & 1) {
+            fn_8036E890(self);
+        }
+        fn_8036ECD8(self);
+        if (*(unsigned int *)(self + 0x20) & 1) {
+            if (*(unsigned short *)(*(char **)(self + 0xbc) + 0x2c) >= 0x200) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x55, lbl_8049123C + 0x6a);
             }
-            if (*(int *)(next + 0xc) == 1) {
-                fn_8036CA04(*(char **)(self + 0xbc), next);
+            count = fn_8037D650(*(char **)(self + 0xbc) + 0x24, entries,
+                                *(unsigned short *)(*(char **)(self + 0xbc) + 0x2c));
+            for (i = 0; i < count; i++) {
+                e = entries[i];
+                for (;;) {
+                    if (*(char **)(e + 0xf4) == self) {
+                        fn_8036E890(e);
+                    }
+                    if (*(int *)(e + 0xc) == 1) {
+                        fn_8036CA04(*(char **)(self + 0xbc), e);
+                    }
+                    e = *(char **)(e + 0xf4);
+                    if (e == 0) {
+                        break;
+                    }
+                }
             }
-            next = *(char **)(next + 0xf4);
         }
     }
 }
-
-#pragma push
+#pragma pop
 extern char lbl_804972A4[];
 extern char lbl_80497281[];
 extern const float lbl_8055EBC4;
@@ -251,11 +254,13 @@ extern void MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ3
 extern void fn_8037FE34(float, float, float, void *);
 extern void PSMTXConcat(const void *, const void *, void *);
 extern void fn_8037FFA0(void *, const void *, const void *);
+#pragma optimize_for_size on
 
 void fn_803717D4(char *self, void *out)
 {
-    int debug_803717D4;
     unsigned char m[0x30];
+    unsigned int *d, *s;
+    int i;
 
     if (*(unsigned char *)(self + 0x120) == 0) {
         return;
@@ -274,6 +279,15 @@ void fn_803717D4(char *self, void *out)
     PSMTXConcat(self + 0x124, m, self + 0x124);
     fn_8037FFA0(self + 0x124, self + 0x124, self + 0x9c);
     *(unsigned char *)(self + 0x120) = 0;
+    if (out != 0) {
+        d = (unsigned int *)out;
+        s = (unsigned int *)(self + 0x124);
+        for (i = 0; i < 0xc; i++) {
+            d[i] = s[i];
+        }
+    } else {
+        out = self + 0x124;
+    }
 }
 #pragma pop
 
@@ -358,6 +372,18 @@ void CalcEmission__Q34nw4r2ef7EmitterFv(char *self)
         *(int *)(self + 0xe4) += 1;
     }
 }
+
+#pragma push
+void fn_803711D4(char *self)
+{
+    *(char *)(self + 0x120) = 1;
+    *(int *)(self + 0x8a) = 0;
+    lbl_8049123C[0] = 0;
+    List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, 0);
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0, lbl_8049123C);
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_803713AC.c
@@ -418,47 +444,80 @@ void fn_80371A34(struct S_80371A34 *s, unsigned idx) {
 }
 
 extern int fn_80371BD8(void *, void *, int, int, int);
-u32 fn_80371A98(u32 id, Ar80371A98 *info)
+int fn_80371A98(u32 id, Ar80371A98 *info)
 {
-    int r5 = 1;
-    int r6 = 1;
-    int r7 = 1;
-    int r8 = 1;
-    int r9 = 1;
-    int r10 = 1;
+  char *new_var2;
+  int *new_var3;
+  int r5 = 1;
+  int r6 = 1;
+  int r7 = 1;
+  void *new_var;
+  int r9 = 1;
+  int r8 = 1;
+  int r10 = 1;
+  if (((id & 0xFF000000) != 0x80000000) && ((id & 0xFFFF8000) != 0x7F000000))
+  {
+    r10 = 0;
+  }
+  if (r10 != 0)
+  {
+    goto chk2;
+  }
+  new_var2 = lbl_8049123C + 0x302;
+  new_var3 = &info->pad0;
+  if ((id & 0xF8000000) != 0x70000000)
+  {
+    r9 = 0;
+  }
+  chk2:
+  if (r9 != 0)
+  {
+    goto chk3;
+  }
 
-    if (!(((id >> 24) << 24) == 0x80000000u || ((id >> 9) << 9) == 0x7F000000u))
-        r10 = 0;
-    if (r10 != 0)
-        goto chk2;
-    if (((id >> 27) << 27) != 0x70000000u)
-        r9 = 0;
-chk2:
-    if (r9 != 0)
-        goto chk3;
-    if (((id >> 24) << 24) != 0x40000000u)
-        r8 = 0;
-chk3:
-    if (r8 != 0)
-        goto chk4;
-    if (((id >> 9) << 9) != 0x3F000000u)
-        r7 = 0;
-chk4:
-    if (r7 != 0)
-        goto chk5;
-    if (((id >> 27) << 27) != 0x30000000u)
-        r6 = 0;
-chk5:
-    if (r6 != 0)
-        goto chk6;
-    if (((id >> 14) << 14) != 0x20000000u)
-        r5 = 0;
-chk6:
-    if (r5 != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x509, lbl_8049123C + 0x302, id);
-    }
-    info->field0 = info->field0 + fn_80371BD8((void *)id, info->arg, info->pad0, 0, 0);
-    return info->field0;
+  new_var = info->arg;
+  if ((id & 0xFF000000) != 0x40000000)
+  {
+    r8 = 0;
+  }
+  chk3:
+  if (r8 != 0)
+  {
+    goto chk4;
+  }
+
+  if ((id & 0xFFFF8000) != 0x3F000000)
+  {
+    r7 = 0;
+  }
+  chk4:
+  if (r7 != 0)
+  {
+    goto chk5;
+  }
+
+  if ((id & 0xF8000000) != 0x30000000)
+  {
+    r6 = 0;
+  }
+  chk5:
+  if (((int) r6) != 0)
+  {
+    goto chk6;
+  }
+
+  if ((id & 0xFFFFC000) != 0x20000000)
+  {
+    ;
+  }
+  chk6:
+  if (0 != 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x509, new_var2, id);
+  }
+
+  info->field0 += fn_80371BD8((void *) id, new_var, (int) (*new_var3), 0, 0);
+  return info->field0;
 }
 
 #pragma pop
