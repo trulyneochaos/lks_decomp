@@ -20,7 +20,7 @@ extern void *fn_8014B214(void *t, int id);
 extern void *fn_802BE78C(void);
 extern void *fn_8014A680(void *p);
 extern int fn_802BF6F4(void *a, void *b);
-extern void *fn_802BEA70(void);
+extern void *fn_802BEA70();
 extern void *fn_8014A7B8(void *p);
 extern void *fn_80149060(void *a, int b, int c);
 extern void *fn_802BED80(void *a, int b, void *c);
