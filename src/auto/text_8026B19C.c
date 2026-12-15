@@ -4,18 +4,16 @@
 #pragma optimize_for_size on
 
 struct Quad { float v[8]; };
-
-struct Quad;
-struct Obj;
+struct Obj { char pad[1]; };
 extern int fn_80122A28(char *self, int a, int type);
-extern void fn_80166494(struct Quad *q);
-extern struct Quad *fn_800EC870(char *obj, unsigned int idx);
+extern void fn_80166494(void *q);
+extern void *fn_800EC870(char *obj, unsigned int idx);
 extern float fn_8016F998(void *v);
 extern int fn_800AEE70(void);
-extern struct Obj *fn_800B3E78(int, int);
+extern void *fn_800B3E78(int, int);
 extern unsigned short fn_80230F94(char *);
 extern short fn_8034616C(char *);
-extern int fn_8026B3BC(struct Quad *q, struct Quad *r);
+extern int fn_8026B3BC(void *q, void *r);
 extern void fn_801703C8(char *self, int v);
 void fn_8026B19C(char *self)
 {
