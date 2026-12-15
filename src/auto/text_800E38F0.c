@@ -3,6 +3,8 @@
 
 typedef struct { float x, y, z; } Vec38F0;
 
+#pragma use_lmw_stmw on
+
 extern int fn_8005FE94(int);
 extern int fn_80060470(void);
 extern int fn_800E359C(Vec38F0 pos, Vec38F0 b);
