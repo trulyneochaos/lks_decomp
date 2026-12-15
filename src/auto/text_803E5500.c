@@ -1,6 +1,6 @@
 extern unsigned char _speakerVolume;
-extern unsigned char lbl_805573B8[];
-extern unsigned char lbl_805573C0[];
+extern char lbl_805573B8[4];
+extern char lbl_805573C0[4];
 extern int ParseConfBuf(void*, void*);
 extern unsigned char DirtyFlag_8055835D[];
 
