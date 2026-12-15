@@ -3,7 +3,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern char lbl_80557828[];
+extern char *lbl_80557828;
 extern char lbl_804D9398[];
 extern const char lbl_804985B0[], lbl_8049858C[];
 extern const char *lbl_80555B74[], *lbl_80555B6C[];
