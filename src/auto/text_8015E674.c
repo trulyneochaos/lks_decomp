@@ -7,7 +7,18 @@
 extern int atoi(const char *);
 static char *advance(char *p, char *zero);
 extern unsigned int strlen(const char *);
-signed char *fn_8015E674_next(signed char *p, char *zero);
+static char *advance(char *p, char *zero)
+{
+    if (*p == '\r') {
+        *p = 0;
+        if (*p != 0) {
+            return p + 2;
+        }
+    }
+    return p + 1;
+}
+
+
 void fn_8015E674(char *self, char *arg)
 {
     char *p;
