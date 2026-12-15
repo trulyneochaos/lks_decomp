@@ -6,7 +6,6 @@ typedef struct {
     int c;
     int d;
 } Lerp4;
-void *fn_80296DE4_impl(char *self, void *a, void *b);
 
 extern char lbl_804AA7E0[];
 extern float lbl_8055D128;
