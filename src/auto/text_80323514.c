@@ -56,7 +56,11 @@ void fn_80323514(char *self, char *setting)
     ApplyViewMtx__Q34nw4r3g3d12LightSettingFRCQ34nw4r4math5MTX34Ul(self, light, *(unsigned short *)setting);
 
     *(int *)(self + 0x10) = -1;
+    num = *(unsigned short *)self;
+    sel = 0;
     *(int *)(self + 0x14) = 0;
+    one = 1;
+    j = 0;
     *(int *)(self + 0x18) = 0;
     *(int *)(self + 0x1c) = 0;
     *(int *)(self + 0x20) = 0;
@@ -69,10 +73,6 @@ void fn_80323514(char *self, char *setting)
     *(signed char *)(self + 0x25) = -1;
     *(signed char *)(self + 0x24) = -1;
 
-    sel = 0;
-    num = 0;
-    j = 0;
-    one = 1;
     while (sel < 8 && num < *(unsigned short *)self) {
         unsigned char *l = *(unsigned char **)(self + 4) + j;
         if (*(unsigned int *)l & 4) {
