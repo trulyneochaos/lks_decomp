@@ -188,13 +188,11 @@ static inline int fn_803770D4_check(unsigned int a)
     int r10 = 1;
     int b = 0;
 
-    if ((a & 0x80000000) == 0)
-        r10 = 0;
-    if ((a & 0x7f000000) != 0x01000000)
+    if ((a & 0xFF000000) != 0x80000000 && (a & 0xFF800000) != 0x81000000)
         r10 = 0;
     if (r10 != 0)
         goto chk2;
-    if ((a & 0x70000000) != 0x10000000 || ((a & 0x80000000) == 0))
+    if ((a & 0xF8000000) != 0x90000000)
         r9 = 0;
     if (r9 != 0)
         goto chk3;
