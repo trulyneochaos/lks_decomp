@@ -16,11 +16,11 @@ typedef struct {
     float f34;
 } AnmSys;
 
-typedef void (*releaseFn)(void*);
+typedef void (*ReleaseFn)(void*);
 
 void release_anm(void* obj)
 {
-    ((releaseFn*)(*(void***)obj))[0x34 / 4](obj);
+    ((void (**)(void*, int))(*(void***)obj))[0x34 / 4](obj, 0);
 }
 
 static void update_list(void** arr, int n)
@@ -37,6 +37,7 @@ static void update_list(void** arr, int n)
 extern int TestAnmFlag__Q34nw4r3g3d6AnmObjCFQ44nw4r3g3d6AnmObj7AnmFlag(void* obj, int flag);
 extern const float lbl_8055CA88;
 typedef void (*ReleaseFn)(void*);
+extern void release_anm(void* obj);
 void fn_80246440(AnmSys* p)
 {
     int i;
