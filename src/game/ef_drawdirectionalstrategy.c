@@ -14,7 +14,7 @@ void fn_803508E0(void) {}
 
 // --- auto/text_803508E4.c
 #pragma push
-typedef struct Vec3F { float x, y, z; } VecT __attribute__((aligned(8)));
+typedef struct Vec3F { float x, y, z; } VecT;
 
 static inline void PSVECSubtract(const VecT *a, const VecT *b, VecT *out)
 {
@@ -268,10 +268,13 @@ void fn_80352164(float* p, float a, float b, float c, float d, float e, float f,
 extern float lbl_8055EA68;
 void fn_803521A8(float *out, int dir, float cos, float sin, float *mtx, float tx, float ty)
 {
-    float one = lbl_8055EA68;
-
     if (dir == 0) {
-        out[0] = mtx[0] * cos;
+        float a, b;
+        out[0] = mtx[0] * cos + -mtx[2] * sin;
+        out[1] = mtx[1] * cos + mtx[0] * sin;
+        a = cos * -mtx[2] / 1;
+        b = sin * mtx[0];
+        out[2] = 0.0f;
     } else if (dir == 1) {
         out[0] = mtx[0] * cos;
     }
