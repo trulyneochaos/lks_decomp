@@ -287,7 +287,7 @@ void fn_8027C79C(char *self)
         }
         if (*(unsigned char *)(self + 0x37) != 0) {
             *(char *)(self + 0x37) = 0;
-            if (lbl_80557AB8[0] == 0) {
+            if (lbl_80557AB8 == 0) {
                 *(volatile int *)(lbl_804DFA18 + 8) = 0;
                 *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
                 *(volatile int *)(lbl_804DFA18 + 0) = 0;
