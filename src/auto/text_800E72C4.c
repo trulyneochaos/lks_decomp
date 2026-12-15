@@ -13,3 +13,78 @@ typedef struct {
     s16 unk8;
     s16 unkA;
 } Tri;
+
+extern float lbl_80559E1C;
+extern void *lbl_80557800;
+extern void *lbl_80557568;
+extern void *fn_800AEE70(void);
+extern void fn_8004BDB4(void *, void *);
+extern int fn_800651A8(void);
+extern int fn_800FF79C(void *, void *, void *, int *, float);
+extern int fn_80105278(void *);
+extern s16 fn_80105020(void *);
+extern int fn_8014EE98(void *, int, void *, int);
+extern void *fn_80056614(void *, int);
+extern int fn_8014D5C0(void *, int);
+extern int fn_8014D0B8(void *);
+extern int fn_80056EB8(void *, int);
+extern int fn_800E7288(const void *, const void *);
+extern void qsort(void *, int, int, void *);
+extern void *memset(void *, int, unsigned int);
+void fn_800E72C4(char *self, void *arg)
+{
+    Tri tmp;
+    char buf[0x288];
+    int i, count, j;
+    int saved;
+    int n, t, k;
+    char *o;
+    char *p;
+
+    *(u16 *)(self + 0x88) = 0;
+    *(int *)(self + 0x8c) = 0;
+    *(int *)(self + 0x90) = 0;
+    *(u16 *)(self + 0x94) = 0;
+    *(float *)(self + 0x98) = lbl_80559E1C;
+    fn_8004BDB4(&tmp, (char *)fn_800AEE70() + 0x7864);
+    n = fn_800FF79C((char *)fn_800651A8() + 4, &tmp, arg, (int *)(self + 0x8c), *(float *)(self + 0x98));
+    if (n == 0)
+        return;
+    if (fn_80105278(*(void **)(self + 0x8c)) == 0)
+        return;
+    *(u16 *)(self + 0x88) = fn_80105020((void *)n);
+    memset(buf, 0, 0x288);
+    count = fn_8014EE98(lbl_80557800, fn_80105020((void *)n), buf, 0x144);
+    if (count <= 0)
+        return;
+    saved = 0;
+    for (i = 0; i < count; i++) {
+        o = (char *)fn_80056614(lbl_80557568, *(s16 *)(buf + i * 2));
+        if (*(int *)(o + 0x10) == 0)
+            continue;
+        if (fn_8014D5C0(*(void **)(o + 0x10), 0x65) != 0)
+            continue;
+        k = fn_8014D0B8(*(void **)(o + 0x10));
+        t = k - 0x17;
+        k = (u8)t;
+        if ((u32)k >= 0x14)
+            continue;
+        p = self + 0x9c + k * 6;
+        *(u8 *)p = (u8)k;
+        *(s16 *)(p + 2) = *(s16 *)(buf + i * 2);
+        *(u8 *)(p + 4) += 1;
+        *(u16 *)(self + 0x94) += 1;
+    }
+    for (j = 0; j < 0x14; j++) {
+        if (*(u8 *)(self + 0x9c + j * 6 + 4) != 0)
+            saved++;
+    }
+    qsort(self + 0x9c, 0x14, 6, (void *)fn_800E7288);
+    for (j = 0; j < 0x14; j++) {
+        if (*(u8 *)(self + 0x9c + j * 6 + 4) != 0) {
+            *(int *)(self + 0x90) = fn_80056EB8(lbl_80557568, *(s16 *)(self + 0x9c + j * 6 + 2));
+            break;
+        }
+    }
+    *(u8 *)(self + 0x96) = saved;
+}
