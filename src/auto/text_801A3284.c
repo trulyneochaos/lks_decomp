@@ -15,6 +15,7 @@ extern void fn_8033B6F4(void *);
 extern unsigned long fn_8005FE94(void);
 extern void *fn_801917E0(void *, int);
 extern void fn_8033C2B0(void *, char *, int);
+extern int fn_8029F028(void *);
 extern unsigned long fn_8019BAA0(void);
 extern void *fn_8019B69C(void *, int);
 extern int lbl_80470950[];
