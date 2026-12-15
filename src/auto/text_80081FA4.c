@@ -30,10 +30,10 @@ struct CBase {
 };
 struct Obj {
     CBase *vtable;
-    char pad[0x28];
-    NodeOver over;
+    char pad[4];
     unsigned char f4;
-    char pad3[0x27];
+    char pad2[0x1f];
+    NodeOver over;
     NodeBig big[8];
     CBase *vtable2;
 };
