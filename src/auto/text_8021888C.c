@@ -39,7 +39,7 @@ void fn_8021888C(char *self)
     int r;
 
     fn_802EE2D8();
-    if (fn_801ABD14() == 0) {
+    if (fn_801ABD14() != 0) {
         fn_802EE2D8();
         fn_802EE31C();
         a = fn_801A0F14(fn_80169180());
@@ -47,7 +47,7 @@ void fn_8021888C(char *self)
         c = fn_801BD27C();
         if (fn_801BD5DC(c, 0) != 0) {
             unsigned int x = fn_801AC804(c);
-            if (fn_801BE4C4(c) < x) {
+            if (fn_801BE4C4(c) >= x) {
                 r = 1;
             } else {
                 r = fn_801BF630(c, fn_801BE3EC(c), 1);
