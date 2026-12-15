@@ -2059,6 +2059,49 @@ void btm_sco_init(void)
     btm_cb[0x1909] = 2;
 }
 
+extern char lbl_804CA684[];
+extern char lbl_804CA634[];
+extern unsigned char btsnd_hcic_setup_esco_conn(unsigned short handle, unsigned int tx_bw, unsigned int rx_bw, unsigned short max_latency, unsigned short voice, unsigned char retx, unsigned short pkt);
+void btm_sco_chk_pend_unpark(unsigned char status, unsigned short handle, unsigned char mode)
+{
+    unsigned short xx;
+    unsigned char *p = btm_cb + 0x1854;
+    unsigned short pkt;
+    unsigned short hci;
+    unsigned int ok;
+    for (xx = 0; xx < 3; xx++, p += 0x34) {
+        if (*(unsigned short *)(p + 8) == 6 && mode == 0 && status == 0 &&
+            handle == (hci = BTM_GetHCIConnHandle(p + 0x28))) {
+            if (btm_cb[0x27c0] >= 3)
+                ((void (*)(int, char *, int, int))LogMsg_2)(0xd0002, lbl_804CA684, hci, btm_cb[0x1909]);
+            btm_chg_all_acl_pkt_types(1);
+            if (btm_cb[0x1908] == 0) {
+                if ((unsigned char)btsnd_hcic_add_SCO_conn(hci, (unsigned short)((*(unsigned short *)(p + 0x20) & 7) << 5)) == 0)
+                    ok = 3;
+                else
+                    goto done;
+            } else {
+                unsigned short b = *(unsigned short *)(btm_cb + 0x656);
+                unsigned short a = *(unsigned short *)(p + 0x20);
+                pkt = a & b & 0x3f;
+                if (btm_cb[0x636] >= 3)
+                    pkt = pkt | ((a | b) & 0x3c0);
+                if (btm_cb[0x27c0] >= 3)
+                    ((void (*)(int, char *, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804CA634, *(int *)(p + 0x14), *(int *)(p + 0x18), *(unsigned short *)(p + 0x1c), *(unsigned short *)(p + 0x1e), p[0x22], pkt);
+                if (btsnd_hcic_setup_esco_conn(hci, *(unsigned int *)(p + 0x14), *(unsigned int *)(p + 0x18), *(unsigned short *)(p + 0x1c), *(unsigned short *)(p + 0x1e), p[0x22], pkt) == 0)
+                    ok = 3;
+                else {
+                    *(unsigned short *)(p + 0x20) = pkt;
+                    done:
+                    ok = 1;
+                }
+            }
+            if (ok == 1)
+                *(unsigned short *)(p + 8) = 3;
+        }
+    }
+}
+
 extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
 extern unsigned short BTM_GetNumScoLinks(void);
 void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out)
@@ -2651,9 +2694,9 @@ void* btm_read_trusted_mask(void* key) {
 
 void btu_hcif_send_cmd(unsigned char *p)
 {
-    unsigned char *buf;
-    unsigned short opcode;
     unsigned char *cb;
+    unsigned short opcode;
+    unsigned char *buf;
 
     if (p != 0 && *(unsigned short *)(btu_cb + 0x6c) != 0) {
         GKI_enqueue(btu_cb + 0x64, p);
