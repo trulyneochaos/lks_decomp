@@ -60,15 +60,13 @@ typedef struct G3dObj {
 extern char lbl_80489D78[];
 int fn_803011A4(unsigned char *self, int matId)
 {
-    unsigned short entry;
     if (!IsValidPtrAT(self)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3b, lbl_80489DFF + 0x12, (const char *)self);
     }
-    if (matId > *(int *)(self + 0x10) - 1) {
+    if (matId >= *(int *)(self + 0x10)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3c, lbl_80489DFF + 0x45, (const char *)matId);
     }
-    entry = *(unsigned short *)(*(char **)(self + 0x14) + matId * 2);
-    return (entry & 0x4000) != 0;
+    return !(*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) & 0x4000);
 }
 
 int fn_803012FC(unsigned char *self, int matId)
@@ -78,13 +76,26 @@ int fn_803012FC(unsigned char *self, int matId)
         ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
         ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
         ((v & 0xFFFFC000) == 0xE0000000);
+    int max;
     if (!valid) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x44, lbl_80489DFF + 0x12, (const char *)self);
     }
-    if (matId >= *(int *)(self + 0x10)) {
+    max = *(int *)(self + 0x10) - 1;
+    if (matId > max) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x45, lbl_80489DFF + 0x45, (const char *)matId);
     }
     return ((*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) >> 15) & 1) == 0;
+}
+
+void fn_80301450(unsigned char *self)
+{
+    int i;
+    if (!ISVALID3(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x4d, lbl_80489DFF + 0x12, (const char *)self);
+    for (i = 0; i < ((int *)self)[4]; i++) {
+        ((unsigned short *)(((unsigned int *)self)[5]))[i] = 0x8000;
+    }
+    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
 
 const char* fn_803017F8(G3dObj* pObj) {
@@ -294,6 +305,20 @@ static inline int IsValidPtr2(const void *p)
 #pragma push
 
 #pragma pop
+
+#pragma cplusplus on
+class G3dChild {
+public:
+    virtual void unk08();
+    virtual void unk0C();
+    virtual void unk10();
+    virtual void unk14();
+    virtual void unk18();
+    virtual void unk1C();
+    virtual void unk20();
+    virtual void unk24();
+};
+#pragma cplusplus reset
 
 // --- auto/text_80302874.c
 #pragma push
