@@ -1576,6 +1576,14 @@ int SCReloadConfFileAsync(unsigned char *buf, unsigned int size, void *callback)
 extern void ReadCallbackFromReload(int);
 void CloseCallbackFromReload(int);
 #pragma push
+#pragma sdata_threshold 0
+#pragma push
+#pragma sdata_threshold 8
+void FinishFromReload(void);
+#pragma push
+#pragma sdata_threshold 0
+#pragma push
+#pragma sdata_threshold 8
 int NANDReadAsync(int *, void *, void *, int, int *);
 #pragma push
 void OpenCallbackFromReload(int result, void *block)
