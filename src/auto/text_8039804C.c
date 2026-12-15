@@ -754,7 +754,13 @@ void __OSFPRInit(void)
     msr = PPCMfmsr();
     PPCMtmsr(msr | 0x2000);
     hid2 = PPCMfhid2();
-    if ((hid2 >> 29) & 1) {
+    if ((hid2 & 0x20000000) != 0) {
+        double zero = 0.0;
+        double one = 1.0;
+        double f1 = zero, f2 = zero;
+        (void)one; (void)f1; (void)f2;
+    }
+    if (0) {
         double zero[2] = { 0.0, 0.0 };
         double one = 1.0;
         double f0 = zero[0];
@@ -1480,22 +1486,22 @@ void __OSCacheInit(void)
     }
     if ((PPCMfl2cr() & 0x80000000) == 0) {
         msr = PPCMfmsr();
+        __sync();
         PPCMtl2cr(0x30);
         __sync();
-        l2cr = PPCMfl2cr();
-        PPCMtl2cr(l2cr & ~1u);
-        __sync();
         __sync();
         l2cr = PPCMfl2cr();
-        PPCMtl2cr(l2cr & ~1u);
+        PPCMtl2cr(l2cr & 0xFFFFFFFE);
         __sync();
+        __sync();
+        l2cr = PPCMfl2cr();
+        PPCMtl2cr(l2cr & 0xFFFFFFFE);
         __sync();
         l2cr = PPCMfl2cr();
         PPCMtl2cr(l2cr | 0x200000);
-        __sync();
         if ((PPCMfl2cr() & 0x1) == 0) {
             l2cr = PPCMfl2cr();
-            PPCMtl2cr(l2cr & ~0x40000);
+            PPCMtl2cr(l2cr & 0xFFFFFBFF);
         } else {
             DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache not enabled\n");
         }
@@ -1503,7 +1509,7 @@ void __OSCacheInit(void)
             PPCMtmsr(msr);
         }
         l2cr = PPCMfl2cr() | 0x80000000;
-        PPCMtl2cr(l2cr & ~0x40000);
+        PPCMtl2cr(l2cr & 0xFFFFFBFF);
         DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache enabled\n");
     }
     OSSetErrorHandler(0x1, DMAErrorHandler);
@@ -1515,7 +1521,10 @@ void __OSLoadFPUContext(unsigned char *ctx)
     int i;
 
     if (*(unsigned short *)(ctx + 0x1A2) & 1) {
-        __mtfsf(0xFF);
+        {
+            double fpscr = *(double *)(ctx + 0x190);
+            __mtfsf(0xFF);
+        }
         if (PPCMfhid2() & 0x20000000) {
             for (i = 0; i < 32; i++) {
                 ((double *)ctx)[0x1C8 / 8 + i] = ((double *)ctx)[0x1C8 / 8 + i];
@@ -1700,19 +1709,19 @@ extern unsigned int OSGetStackPointer(void);
 void OSPanic(const char* file, int line, const char* msg, ...)
 {
     char *arg = (char *)&msg + 4;
-    int depth;
+    char *str = (char *)0x804B2BA0;
+    int depth = 0;
+    unsigned int *sp;
 
     OSDisableInterrupts();
     vprintf(msg, arg);
-    OSReport("%s:%d: ", file, line);
-    OSReport("\n");
-    OSReport("stack:\n");
-    {
-        unsigned int *sp = (unsigned int *)OSGetStackPointer();
-        for (depth = 0; sp != 0 && sp != (unsigned int *)0xFFFF && depth < 0x10; depth++) {
-            OSReport("  %x: %x\n", sp, sp[1]);
-            sp = (unsigned int *)sp[0];
-        }
+    OSReport(str, file, line);
+    OSReport(str + 0x18);
+    sp = (unsigned int *)OSGetStackPointer();
+    while (sp != 0 && sp != (unsigned int *)0xFFFF && depth < 0x10) {
+        OSReport(str + 0x40, sp, sp[0], sp[1]);
+        sp = (unsigned int *)sp[0];
+        depth++;
     }
     PPCHalt();
 }
@@ -1974,6 +1983,8 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
 {
     unsigned short enc = FontEncode;
     unsigned int size;
+    void* tmp;
+    void* f = font;
 
     if (enc == 0xffff) {
         switch (*(int*)0x800000CC) {
@@ -1981,35 +1992,44 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
             enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
             FontEncode = enc;
             break;
+        case 1:
+        case 2:
         default:
             enc = 0;
             FontEncode = enc;
             break;
         }
+        enc = (unsigned short)enc;
         ParseString = (void (*)(void))ParseStringS;
     }
     switch ((unsigned short)enc) {
     case 0:
-        FontDataAnsi_80557D9C = (unsigned short*)font;
-        return ReadFont(font, 0);
+        FontDataAnsi_80557D9C = (unsigned short*)f;
+        size = ReadFont(f, 0);
+        break;
     case 1:
-        FontDataSjis_80557D98 = (unsigned short*)font;
-        return ReadFont(font, 1);
+        FontDataSjis_80557D98 = (unsigned short*)f;
+        size = ReadFont(f, 1);
+        break;
     case 2:
-        return 0;
+        size = 0;
+        break;
     case 3:
     case 4:
     case 5:
-        FontDataAnsi_80557D9C = (unsigned short*)font;
-        size = ReadFont(font, 0);
+        FontDataAnsi_80557D9C = (unsigned short*)f;
+        size = ReadFont(f, 0);
         if (size != 0) {
-            FontDataSjis_80557D98 = (unsigned short*)FontDataAnsi_80557D9C + size / 2;
-            size += ReadFont((char*)FontDataAnsi_80557D9C + size, 1);
+            tmp = (char*)FontDataAnsi_80557D9C + size;
+            FontDataSjis_80557D98 = (unsigned short*)tmp;
+            size += ReadFont(tmp, 1);
         }
-        return size;
+        break;
     default:
-        return 0;
+        size = 0;
+        break;
     }
+    return size;
 }
 
 extern unsigned short* FontDataAnsi_80557D9C;
