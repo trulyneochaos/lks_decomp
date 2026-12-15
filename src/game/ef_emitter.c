@@ -33,11 +33,51 @@ extern void fn_8036C574(void*, void*);
 void fn_8036E93C(void** arg0) {
     fn_8036C574(arg0[0xBC / sizeof(void*)], arg0);
 }
+
+extern void fn_8036ECD8(void *);
+extern unsigned short fn_8036CA04(void *, void *);
+void fn_8036E948(char *self)
+{
+    void *entries[0x200];
+    unsigned short count;
+    unsigned short i;
+    char *e;
+
+    if (*(int *)(self + 0xf0) == 0) {
+        return;
+    }
+    *(int *)(self + 0xf0) = 0;
+    if (*(unsigned int *)(self + 0x20) & 1) {
+        fn_8036E890(self);
+    }
+    fn_8036ECD8(self);
+    if (!(*(unsigned int *)(self + 0x20) & 1)) {
+        return;
+    }
+    if (*(unsigned short *)(*(char **)(self + 0xbc) + 0x2c) >= 0x200) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x55, lbl_8049123C + 0x6a);
+    }
+    count = fn_8037D650(*(char **)(self + 0xbc) + 0x24, entries,
+                        *(unsigned short *)(*(char **)(self + 0xbc) + 0x2c));
+    for (i = 0; i < count; i++) {
+        e = entries[i];
+        while (e != 0) {
+            if (*(char **)(e + 0xf4) == self) {
+                fn_8036E890(e);
+            }
+            if (*(int *)(e + 0xc) == 1) {
+                fn_8036CA04(*(char **)(self + 0xbc), e);
+            }
+            e = *(char **)(e + 0xf4);
+        }
+    }
+}
+
 #pragma pop
 
 // --- auto/text_8036E948.c
 #pragma push
-
+#pragma use_lmw_stmw on
 #pragma pop
 
 // --- auto/text_8036EA50.c
@@ -149,6 +189,42 @@ extern "C" void fn_80371010(void *self)
         o->v04();
     }
 }
+
+#pragma push
+extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
+extern int lbl_80557CB8;
+void fn_80371924(char *self)
+{
+    char *p;
+    char *q;
+
+    *(unsigned char *)(self + 0x120) = 1;
+    p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, 0);
+    while (p != 0) {
+        *(unsigned char *)(p + 0x8a) = 1;
+        if (lbl_80557CB8 == (unsigned short)*(unsigned int *)(p + 8)) {
+            lbl_80557CB8 = -1;
+        }
+        p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, p);
+    }
+    if (*(void **)(self + 0xbc) != 0) {
+        q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, 0);
+        while (q != 0) {
+            if (*(unsigned char *)(q + 0x120) == 0) {
+                char *r = *(char **)(q + 0xf4);
+                while (r != 0) {
+                    if (r == self) {
+                        *(unsigned char *)(q + 0x120) = 1;
+                    }
+                    r = *(char **)(r + 0xf4);
+                }
+            }
+            q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, q);
+        }
+    }
+}
+#pragma pop
+
 #pragma cplusplus reset
 #pragma pop
 
