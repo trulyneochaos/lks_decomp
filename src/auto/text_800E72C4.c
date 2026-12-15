@@ -63,8 +63,7 @@ void fn_800E72C4(char *self, void *arg)
         goto out;
     *(s16 *)(self + 0x88) = fn_80105020((void *)n);
     memset(buf, 0, 0x288);
-    v = fn_80105020((void *)n);
-    cnt16 = (u16)fn_8014EE98((char *)lbl_80557800, (int)v, buf, 0x144);
+    cnt16 = (u16)fn_8014EE98(lbl_80557800, fn_80105020((void *)n), buf, 0x144);
     if ((s16)cnt16 <= 0)
         goto out;
     for (i = 0; i < cnt16; i++) {
