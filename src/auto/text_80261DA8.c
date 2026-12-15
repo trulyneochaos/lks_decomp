@@ -28,7 +28,7 @@ static inline int has_valid(char *o)
         for (i = 0; i < 0x40; i++) {
             char *p = fn_800B3E78(fn_800AEE70(), i);
             if (p != 0) {
-                volatile unsigned short a = vc(o);
+                unsigned short a = vc(o);
                 if (a == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
                     found = p;
                     break;
