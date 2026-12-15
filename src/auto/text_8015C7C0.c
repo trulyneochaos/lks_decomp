@@ -4,3 +4,68 @@
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+extern char *lbl_80557828;
+extern char lbl_804D9398[];
+extern const char lbl_804985B0[], lbl_8049858C[];
+extern unsigned int lbl_800000F8;
+extern void OSSleepTicks(int);
+extern void fn_8007347C(void *, void *);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+extern void fn_800809D8(char *, int, int);
+extern void fn_80080820(char *, int);
+extern void fn_80072A80(void *);
+extern void fn_802A56AC(void *, int);
+void fn_8015C7C0(char *self)
+{
+    int i;
+
+    for (i = 0; i < 7; i++) {
+        int k = i + 8;
+        int active = 0;
+
+        while (1) {
+            int st = *(int *)(self + k * 0x24 + 0x184);
+            if (st == 1) {
+                if (*(void **)(self + k * 4 + 0x12e8) == 0)
+                    active = 1;
+            } else if (st == 3) {
+                void *p = *(void **)(self + k * 0x24 + 0x18c);
+                if (*(int *)p == 0)
+                    active = 1;
+            }
+            if (active)
+                break;
+            OSSleepTicks(0x4189);
+        }
+
+        {
+            char *entry = self + k * 0x78;
+            if (*(void **)(entry + 0x480)) {
+                fn_8007347C(*(void **)(entry + 0x480), self + 0x1068);
+                *(void **)(entry + 0x480) = 0;
+            }
+            if (*(void **)(entry + 0x4ec)) {
+                fn_8007347C(*(void **)(entry + 0x4ec), self + 0x1068);
+                *(void **)(entry + 0x4ec) = 0;
+            }
+            if (*(char **)(entry + 0x47c)) {
+                if (!(entry + 0x484))
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804985B0, 0x233, lbl_8049858C);
+                Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(entry + 0x47c) + 12, entry + 0x4e0);
+                fn_8007347C(*(void **)(entry + 0x47c), self + 0x1068);
+                *(void **)(entry + 0x47c) = 0;
+            }
+        }
+        if (*(void **)(self + k * 4 + 0x12e8)) {
+            fn_800809D8(lbl_804D9398, (u8)k, 0);
+            fn_80080820(lbl_804D9398, (u8)k);
+            fn_80072A80(self + k * 0x24 + 0x184);
+            *(void **)(self + k * 4 + 0x12e8) = 0;
+        }
+        fn_802A56AC(self + 0x173c, k - 8);
+    }
+}
