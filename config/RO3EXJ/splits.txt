@@ -49505,60 +49505,9 @@ nw4r/g3d/text_803153F4.c:
 	.text       start:0x803153F4 end:0x803153FC
 
 nw4r/g3d/g3d_light.c:
-	.text       start:0x803153FC end:0x80315410
-
-nw4r/g3d/g3d_light_80315410.c:
-	extab       start:0x80029B60 end:0x80029B68
-	extabindex  start:0x80047820 end:0x8004782C
-	.text       start:0x80315410 end:0x80315458
-
-nw4r/g3d/g3d_light_80315458.c:
-	extab       start:0x80029B68 end:0x80029B70
-	extabindex  start:0x8004782C end:0x80047838
-	.text       start:0x80315458 end:0x80315494
-
-nw4r/g3d/g3d_light_80315494.c:
-	extab       start:0x80029B70 end:0x80029B78
-	extabindex  start:0x80047838 end:0x80047844
-	.text       start:0x80315494 end:0x803154D4
-
-nw4r/g3d/g3d_light_803154D4.c:
-	extab       start:0x80029B78 end:0x80029B80
-	extabindex  start:0x80047844 end:0x80047850
-	.text       start:0x803154D4 end:0x80315514
-
-nw4r/g3d/g3d_light_80315514.c:
-	extab       start:0x80029B80 end:0x80029B88
-	extabindex  start:0x80047850 end:0x8004785C
-	.text       start:0x80315514 end:0x80315554
-
-nw4r/g3d/g3d_light_80315554.c:
-	extab       start:0x80029B88 end:0x80029B90
-	extabindex  start:0x8004785C end:0x80047868
-	.text       start:0x80315554 end:0x80315594
-
-nw4r/g3d/g3d_light_80315594.c:
-	extab       start:0x80029B90 end:0x80029B98
-	extabindex  start:0x80047868 end:0x80047874
-	.text       start:0x80315594 end:0x803155D4
-
-nw4r/g3d/g3d_light_803155D4.c:
-	extab       start:0x80029B98 end:0x80029BA0
-	extabindex  start:0x80047874 end:0x80047880
-	.text       start:0x803155D4 end:0x80315614
-
-nw4r/g3d/g3d_light_80315614.c:
-	extab       start:0x80029BA0 end:0x80029BA8
-	extabindex  start:0x80047880 end:0x8004788C
-	.text       start:0x80315614 end:0x80315674
-
-nw4r/g3d/g3d_light_80315674.c:
-	.text       start:0x80315674 end:0x803156AC
-
-nw4r/g3d/g3d_light_803156AC.c:
-	extab       start:0x80029BA8 end:0x80029C00
-	extabindex  start:0x8004788C end:0x800478D4
-	.text       start:0x803156AC end:0x803162D8
+	extab       start:0x80029B60 end:0x80029C00
+	extabindex  start:0x80047820 end:0x800478D4
+	.text       start:0x803153FC end:0x803162D8
 
 nw4r/g3d/g3d_obj.c:
 	extab       start:0x80029C00 end:0x80029C10
@@ -49815,64 +49764,9 @@ nw4r/g3d/text_8031EF68.c:
 	.text       start:0x8031EF68 end:0x8031F00C
 
 nw4r/g3d/g3d_scnobj_8031F00C.c:
-	.text       start:0x8031F00C end:0x8031F274
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F274.c:
-	extab       start:0x80029F50 end:0x80029F58
-	extabindex  start:0x80047BF8 end:0x80047C04
-	.text       start:0x8031F274 end:0x8031F300
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F300.c:
-	extab       start:0x80029F58 end:0x80029F60
-	extabindex  start:0x80047C04 end:0x80047C10
-	.text       start:0x8031F300 end:0x8031F34C
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F34C.c:
-	.text       start:0x8031F34C end:0x8031F468
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F468.c:
-	extab       start:0x80029F60 end:0x80029F68
-	extabindex  start:0x80047C10 end:0x80047C1C
-	.text       start:0x8031F468 end:0x8031F4A0
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F4A0.c:
-	.text       start:0x8031F4A0 end:0x8031F534
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F534.c:
-	extab       start:0x80029F68 end:0x80029F70
-	extabindex  start:0x80047C1C end:0x80047C28
-	.text       start:0x8031F534 end:0x8031F628
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F628.c:
-	.text       start:0x8031F628 end:0x8031F668
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F668.c:
-	extab       start:0x80029F70 end:0x80029F78
-	extabindex  start:0x80047C28 end:0x80047C34
-	.text       start:0x8031F668 end:0x8031F828
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031F828.c:
-	extab       start:0x80029F78 end:0x80029FB8
-	extabindex  start:0x80047C34 end:0x80047C40
-	.text       start:0x8031F828 end:0x8031FA28
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031FA28.c:
-	extab       start:0x80029FB8 end:0x80029FC0
-	extabindex  start:0x80047C40 end:0x80047C4C
-	.text       start:0x8031FA28 end:0x8031FB58
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031FB58.c:
-	extab       start:0x80029FC0 end:0x80029FC8
-	extabindex  start:0x80047C4C end:0x80047C58
-	.text       start:0x8031FB58 end:0x8031FC68
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031FC68.c:
-	.text       start:0x8031FC68 end:0x8031FCA4
-
-nw4r/g3d/g3d_scnobj_8031F00C_8031FCA4.c:
-	extab       start:0x80029FC8 end:0x80029FD0
-	extabindex  start:0x80047C58 end:0x80047C64
-	.text       start:0x8031FCA4 end:0x8031FFB8
+	extab       start:0x80029F50 end:0x80029FD0
+	extabindex  start:0x80047BF8 end:0x80047C64
+	.text       start:0x8031F00C end:0x8031FFB8
 
 nw4r/g3d/g3d_scnobj_8031FFB8.cpp:
 	extab       start:0x80029FD0 end:0x80029FE8
@@ -49924,108 +49818,9 @@ nw4r/g3d/g3d_scnroot.cpp:
 	.text       start:0x80320EF0 end:0x80321174
 
 nw4r/g3d/g3d_scnroot_80321174.c:
-	extab       start:0x8002A0C8 end:0x8002A0D0
-	extabindex  start:0x80047D3C end:0x80047D48
-	.text       start:0x80321174 end:0x80321420
-
-nw4r/g3d/g3d_scnroot_80321174_80321420.c:
-	extab       start:0x8002A0D0 end:0x8002A0D8
-	extabindex  start:0x80047D48 end:0x80047D54
-	.text       start:0x80321420 end:0x80321480
-
-nw4r/g3d/g3d_scnroot_80321174_80321480.c:
-	extab       start:0x8002A0D8 end:0x8002A0E0
-	extabindex  start:0x80047D54 end:0x80047D60
-	.text       start:0x80321480 end:0x803214E0
-
-nw4r/g3d/g3d_scnroot_80321174_803214E0.c:
-	extab       start:0x8002A0E0 end:0x8002A0E8
-	extabindex  start:0x80047D60 end:0x80047D6C
-	.text       start:0x803214E0 end:0x80321548
-
-nw4r/g3d/g3d_scnroot_80321174_80321548.c:
-	extab       start:0x8002A0E8 end:0x8002A0F0
-	extabindex  start:0x80047D6C end:0x80047D78
-	.text       start:0x80321548 end:0x803215B0
-
-nw4r/g3d/g3d_scnroot_80321174_803215B0.c:
-	.text       start:0x803215B0 end:0x803215E0
-
-nw4r/g3d/g3d_scnroot_80321174_803215E0.c:
-	extab       start:0x8002A0F0 end:0x8002A120
-	extabindex  start:0x80047D78 end:0x80047D84
-	.text       start:0x803215E0 end:0x803216D4
-
-nw4r/g3d/g3d_scnroot_80321174_803216D4.c:
-	extab       start:0x8002A120 end:0x8002A128
-	extabindex  start:0x80047D84 end:0x80047D90
-	.text       start:0x803216D4 end:0x80321714
-
-nw4r/g3d/g3d_scnroot_80321174_80321714.c:
-	extab       start:0x8002A128 end:0x8002A130
-	extabindex  start:0x80047D90 end:0x80047D9C
-	.text       start:0x80321714 end:0x80321790
-
-nw4r/g3d/g3d_scnroot_80321174_80321790.c:
-	extab       start:0x8002A130 end:0x8002A138
-	extabindex  start:0x80047D9C end:0x80047DA8
-	.text       start:0x80321790 end:0x803218D8
-
-nw4r/g3d/g3d_scnroot_80321174_803218D8.c:
-	extab       start:0x8002A138 end:0x8002A140
-	extabindex  start:0x80047DA8 end:0x80047DB4
-	.text       start:0x803218D8 end:0x80321938
-
-nw4r/g3d/g3d_scnroot_80321174_80321938.c:
-	.text       start:0x80321938 end:0x803219B8
-
-nw4r/g3d/g3d_scnroot_80321174_803219B8.c:
-	extab       start:0x8002A140 end:0x8002A148
-	extabindex  start:0x80047DB4 end:0x80047DC0
-	.text       start:0x803219B8 end:0x80321D30
-
-nw4r/g3d/g3d_scnroot_80321174_80321D30.c:
-	extab       start:0x8002A148 end:0x8002A150
-	extabindex  start:0x80047DC0 end:0x80047DCC
-	.text       start:0x80321D30 end:0x803220A8
-
-nw4r/g3d/g3d_scnroot_80321174_803220A8.c:
-	extab       start:0x8002A150 end:0x8002A158
-	extabindex  start:0x80047DCC end:0x80047DD8
-	.text       start:0x803220A8 end:0x803221A0
-
-nw4r/g3d/g3d_scnroot_80321174_803221A0.c:
-	extab       start:0x8002A158 end:0x8002A160
-	extabindex  start:0x80047DD8 end:0x80047DE4
-	.text       start:0x803221A0 end:0x80322200
-
-nw4r/g3d/g3d_scnroot_80321174_80322200.c:
-	extab       start:0x8002A160 end:0x8002A168
-	extabindex  start:0x80047DE4 end:0x80047DF0
-	.text       start:0x80322200 end:0x80322290
-
-nw4r/g3d/g3d_scnroot_80321174_80322290.c:
-	extab       start:0x8002A168 end:0x8002A170
-	extabindex  start:0x80047DF0 end:0x80047DFC
-	.text       start:0x80322290 end:0x80322320
-
-nw4r/g3d/g3d_scnroot_80321174_80322320.c:
-	extab       start:0x8002A170 end:0x8002A178
-	extabindex  start:0x80047DFC end:0x80047E08
-	.text       start:0x80322320 end:0x80322384
-
-nw4r/g3d/g3d_scnroot_80321174_80322384.c:
-	extab       start:0x8002A178 end:0x8002A180
-	extabindex  start:0x80047E08 end:0x80047E14
-	.text       start:0x80322384 end:0x8032240C
-
-nw4r/g3d/g3d_scnroot_80321174_8032240C.c:
-	extab       start:0x8002A180 end:0x8002A188
-	extabindex  start:0x80047E14 end:0x80047E20
-	.text       start:0x8032240C end:0x80322494
-
-nw4r/g3d/g3d_scnroot_80321174_80322494.c:
-	.text       start:0x80322494 end:0x8032249C
+	extab       start:0x8002A0C8 end:0x8002A188
+	extabindex  start:0x80047D3C end:0x80047E20
+	.text       start:0x80321174 end:0x8032249C
 
 nw4r/g3d/text_8032249C.c:
 	extab       start:0x8002A188 end:0x8002A1A4
@@ -50064,170 +49859,9 @@ nw4r/g3d/text_80323378.c:
 	.text       start:0x80323378 end:0x80323498
 
 nw4r/g3d/g3d_state.c:
-	extab       start:0x8002A1CC end:0x8002A1D4
-	extabindex  start:0x80047E68 end:0x80047E74
-	.text       start:0x80323498 end:0x80323508
-
-nw4r/g3d/g3d_state_80323508.c:
-	.text       start:0x80323508 end:0x80323514
-
-nw4r/g3d/g3d_state_80323514.c:
-	extab       start:0x8002A1D4 end:0x8002A1DC
-	extabindex  start:0x80047E74 end:0x80047E80
-	.text       start:0x80323514 end:0x8032370C
-
-nw4r/g3d/g3d_state_8032370C.c:
-	extab       start:0x8002A1DC end:0x8002A1E4
-	extabindex  start:0x80047E80 end:0x80047E8C
-	.text       start:0x8032370C end:0x80323B3C
-
-nw4r/g3d/g3d_state_80323B3C.c:
-	extab       start:0x8002A1E4 end:0x8002A1EC
-	extabindex  start:0x80047E8C end:0x80047E98
-	.text       start:0x80323B3C end:0x80323BCC
-
-nw4r/g3d/g3d_state_80323BCC.c:
-	extab       start:0x8002A1EC end:0x8002A1F4
-	extabindex  start:0x80047E98 end:0x80047EA4
-	.text       start:0x80323BCC end:0x80323C3C
-
-nw4r/g3d/g3d_state_80323C3C.c:
-	extab       start:0x8002A1F4 end:0x8002A1FC
-	extabindex  start:0x80047EA4 end:0x80047EB0
-	.text       start:0x80323C3C end:0x80323E9C
-
-nw4r/g3d/g3d_state_80323E9C.c:
-	extab       start:0x8002A1FC end:0x8002A204
-	extabindex  start:0x80047EB0 end:0x80047EBC
-	.text       start:0x80323E9C end:0x80323FE0
-
-nw4r/g3d/g3d_state_80323FE0.c:
-	extab       start:0x8002A204 end:0x8002A20C
-	extabindex  start:0x80047EBC end:0x80047EC8
-	.text       start:0x80323FE0 end:0x80324334
-
-nw4r/g3d/g3d_state_80324334.c:
-	extab       start:0x8002A20C end:0x8002A214
-	extabindex  start:0x80047EC8 end:0x80047ED4
-	.text       start:0x80324334 end:0x803245B0
-
-nw4r/g3d/g3d_state_803245B0.c:
-	.text       start:0x803245B0 end:0x803247C0
-
-nw4r/g3d/g3d_state_803247C0.c:
-	extab       start:0x8002A214 end:0x8002A21C
-	extabindex  start:0x80047ED4 end:0x80047EE0
-	.text       start:0x803247C0 end:0x80324990
-
-nw4r/g3d/g3d_state_80324990.c:
-	extab       start:0x8002A21C end:0x8002A224
-	extabindex  start:0x80047EE0 end:0x80047EEC
-	.text       start:0x80324990 end:0x8032512C
-
-nw4r/g3d/g3d_state_8032512C.c:
-	extab       start:0x8002A224 end:0x8002A22C
-	extabindex  start:0x80047EEC end:0x80047EF8
-	.text       start:0x8032512C end:0x803251BC
-
-nw4r/g3d/g3d_state_803251BC.c:
-	extab       start:0x8002A22C end:0x8002A234
-	extabindex  start:0x80047EF8 end:0x80047F04
-	.text       start:0x803251BC end:0x803257AC
-
-nw4r/g3d/g3d_state_803257AC.c:
-	extab       start:0x8002A234 end:0x8002A23C
-	extabindex  start:0x80047F04 end:0x80047F10
-	.text       start:0x803257AC end:0x80325978
-
-nw4r/g3d/g3d_state_80325978.c:
-	extab       start:0x8002A23C end:0x8002A244
-	extabindex  start:0x80047F10 end:0x80047F1C
-	.text       start:0x80325978 end:0x80325D5C
-
-nw4r/g3d/g3d_state_80325D5C.c:
-	extab       start:0x8002A244 end:0x8002A24C
-	extabindex  start:0x80047F1C end:0x80047F28
-	.text       start:0x80325D5C end:0x80325DE4
-
-nw4r/g3d/g3d_state_80325DE4.c:
-	extab       start:0x8002A24C end:0x8002A254
-	extabindex  start:0x80047F28 end:0x80047F34
-	.text       start:0x80325DE4 end:0x80325E9C
-
-nw4r/g3d/g3d_state_80325E9C.c:
-	extab       start:0x8002A254 end:0x8002A25C
-	extabindex  start:0x80047F34 end:0x80047F40
-	.text       start:0x80325E9C end:0x80325FA4
-
-nw4r/g3d/g3d_state_80325FA4.c:
-	.text       start:0x80325FA4 end:0x80325FAC
-
-nw4r/g3d/g3d_state_80325FAC.c:
-	extab       start:0x8002A25C end:0x8002A264
-	extabindex  start:0x80047F40 end:0x80047F4C
-	.text       start:0x80325FAC end:0x8032607C
-
-nw4r/g3d/g3d_state_8032607C.c:
-	extab       start:0x8002A264 end:0x8002A26C
-	extabindex  start:0x80047F4C end:0x80047F58
-	.text       start:0x8032607C end:0x8032613C
-
-nw4r/g3d/g3d_state_8032613C.c:
-	.text       start:0x8032613C end:0x8032617C
-
-nw4r/g3d/g3d_state_8032617C.c:
-	extab       start:0x8002A26C end:0x8002A274
-	extabindex  start:0x80047F58 end:0x80047F64
-	.text       start:0x8032617C end:0x803261D8
-
-nw4r/g3d/g3d_state_803261D8.c:
-	extab       start:0x8002A274 end:0x8002A27C
-	extabindex  start:0x80047F64 end:0x80047F70
-	.text       start:0x803261D8 end:0x803262B8
-
-nw4r/g3d/g3d_state_803262B8.c:
-	.text       start:0x803262B8 end:0x803262D4
-
-nw4r/g3d/g3d_state_803262D4.c:
-	extab       start:0x8002A27C end:0x8002A284
-	extabindex  start:0x80047F70 end:0x80047F7C
-	.text       start:0x803262D4 end:0x80326358
-
-nw4r/g3d/g3d_state_80326358.c:
-	extab       start:0x8002A284 end:0x8002A28C
-	extabindex  start:0x80047F7C end:0x80047F88
-	.text       start:0x80326358 end:0x803263E4
-
-nw4r/g3d/g3d_state_803263E4.c:
-	extab       start:0x8002A28C end:0x8002A294
-	extabindex  start:0x80047F88 end:0x80047F94
-	.text       start:0x803263E4 end:0x803265CC
-
-nw4r/g3d/g3d_state_803265CC.c:
-	.text       start:0x803265CC end:0x80326720
-
-nw4r/g3d/g3d_state_80326720.c:
-	extab       start:0x8002A294 end:0x8002A29C
-	extabindex  start:0x80047F94 end:0x80047FA0
-	.text       start:0x80326720 end:0x80326760
-
-nw4r/g3d/g3d_state_80326760.c:
-	extab       start:0x8002A29C end:0x8002A2A4
-	extabindex  start:0x80047FA0 end:0x80047FAC
-	.text       start:0x80326760 end:0x80326904
-
-nw4r/g3d/g3d_state_80326904.c:
-	extab       start:0x8002A2A4 end:0x8002A2AC
-	extabindex  start:0x80047FAC end:0x80047FB8
-	.text       start:0x80326904 end:0x80326954
-
-nw4r/g3d/g3d_state_80326954.c:
-	.text       start:0x80326954 end:0x80326AC0
-
-nw4r/g3d/g3d_state_80326AC0.c:
-	extab       start:0x8002A2AC end:0x8002A2B4
-	extabindex  start:0x80047FB8 end:0x80047FC4
-	.text       start:0x80326AC0 end:0x80326B00
+	extab       start:0x8002A1CC end:0x8002A2B4
+	extabindex  start:0x80047E68 end:0x80047FC4
+	.text       start:0x80323498 end:0x80326B00
 
 nw4r/g3d/g3d_state_80326B00.c:
 	extab       start:0x8002A2B4 end:0x8002A2E4
@@ -52884,27 +52518,9 @@ nw4r/ef/text_80350020.c:
 	.text       start:0x80350020 end:0x803501EC
 
 nw4r/ef/drawstrategy/ef_drawbillboardstrategy.c:
-	extab       start:0x8002B424 end:0x8002B42C
-	extabindex  start:0x80049788 end:0x80049794
-	.text       start:0x803501EC end:0x803502A8
-
-nw4r/ef/drawstrategy/ef_drawbillboardstrategy_803502A8.c:
-	.text       start:0x803502A8 end:0x803502C4
-
-nw4r/ef/drawstrategy/ef_drawbillboardstrategy_803502C4.c:
-	extab       start:0x8002B42C end:0x8002B434
-	extabindex  start:0x80049794 end:0x800497A0
-	.text       start:0x803502C4 end:0x803503D4
-
-nw4r/ef/drawstrategy/ef_drawbillboardstrategy_803503D4.c:
-	extab       start:0x8002B434 end:0x8002B43C
-	extabindex  start:0x800497A0 end:0x800497AC
-	.text       start:0x803503D4 end:0x8035063C
-
-nw4r/ef/drawstrategy/ef_drawbillboardstrategy_8035063C.c:
-	extab       start:0x8002B43C end:0x8002B444
-	extabindex  start:0x800497AC end:0x800497B8
-	.text       start:0x8035063C end:0x8035067C
+	extab       start:0x8002B424 end:0x8002B444
+	extabindex  start:0x80049788 end:0x800497B8
+	.text       start:0x803501EC end:0x8035067C
 
 nw4r/ef/text_8035067C.c:
 	extab       start:0x8002B444 end:0x8002B44C
@@ -53137,19 +52753,9 @@ game/ef_draworder.c:
 	.text       start:0x8036B9EC end:0x8036C16C
 
 nw4r/ef/ef_effect.c:
-	extab       start:0x8002B764 end:0x8002B76C
-	extabindex  start:0x80049C68 end:0x80049C74
-	.text       start:0x8036C16C end:0x8036C1D0
-
-nw4r/ef/ef_effect_8036C1D0.c:
-	extab       start:0x8002B76C end:0x8002B774
-	extabindex  start:0x80049C74 end:0x80049C80
-	.text       start:0x8036C1D0 end:0x8036C230
-
-nw4r/ef/ef_effect_8036C230.c:
-	extab       start:0x8002B774 end:0x8002B7D4
-	extabindex  start:0x80049C80 end:0x80049D10
-	.text       start:0x8036C230 end:0x8036D80C
+	extab       start:0x8002B764 end:0x8002B7D4
+	extabindex  start:0x80049C68 end:0x80049D10
+	.text       start:0x8036C16C end:0x8036D80C
 
 nw4r/ef/text_8036D80C.c:
 	extab       start:0x8002B7D4 end:0x8002B7DC
