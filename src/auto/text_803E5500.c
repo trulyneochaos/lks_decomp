@@ -1808,7 +1808,7 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
         if (item.type == len) {
             if (memcmp(data, item.item_data, item.length) != 0) {
                 memcpy(item.item_data, data, item.length);
-                DirtyFlag_8055835D[0] = 1;
+                DirtyFlag_8055835D_1[0] = 1;
                 result = 1;
             }
         } else {
