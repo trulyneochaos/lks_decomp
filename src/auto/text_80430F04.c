@@ -13,17 +13,11 @@ typedef struct {
 
 typedef struct {
     unsigned char pad0[0xc];
-    unsigned char padC[0x12];
-    unsigned short count;
-    unsigned char pad20[8];
-} LaytMaterialInfo_8043CEA8_C;
-
-typedef struct {
-    unsigned char pad0[0xc];
-    float pad1[4];
-    unsigned short count;
+    unsigned short fieldCount;
     unsigned short pad1e;
-} LaytMaterialInfoEx;
+    unsigned char pad20[8];
+    unsigned char pad28[8];
+} LaytMaterial_8043CEA8;
 
 // --- auto/text_803D0CAC.c
 #pragma push
@@ -3402,7 +3396,7 @@ void *__dt__Q310homebutton3gui11PaneManagerFv(unsigned char *p, int flag)
                 __dl__FPv(node);
             }
         }
-        if (p && flag > 0) {
+        if (p) {
             *(void **)p = __vt__Q310homebutton3gui7Manager;
             for (node = fn_8044A060(p + 8, 0); node; node = fn_8044A060(p + 8, 0)) {
                 fn_80449FF4(p + 8, node);
