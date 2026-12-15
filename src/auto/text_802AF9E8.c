@@ -25,8 +25,8 @@ void fn_802AF9E8(char *self)
     v2 = fn_801870AC(mgr, *(short *)(self + 0x10));
     v3 = fn_801870AC(mgr, *(short *)(self + 0x12));
     obj = fn_801870AC(mgr, *(short *)(self + 0xa));
-    fl[0] = lbl_8055D5AC[0];
-    fl[1] = lbl_8055D5AD[0];
+    fl[0] = *lbl_8055D5AC;
+    fl[1] = *lbl_8055D5AD;
     fl[1] = *(unsigned char *)(self + 0x181);
     if (obj != 0) {
         (*(void (**)(void *))(*(char **)obj + 0xcc))(obj);
