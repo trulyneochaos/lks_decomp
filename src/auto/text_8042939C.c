@@ -1,4 +1,7 @@
 extern unsigned char _speakerVolume;
+extern float kp_acc_horizon_pw;
+extern float lbl_8055F7C0;
+extern double sqrt(double x);
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -3061,6 +3064,82 @@ void fn_804299E4(unsigned char *self, float *value, float target)
             *value = current + *(float *)(self + 0xa0) * (delta - limit);
     }
 }
+
+extern char kp_err_near_pos[];
+int select_1obj_continue(char *self)
+{
+    char *a, *b, *pa, *pb, *ba, *bb;
+    float best = *(float *)kp_err_near_pos * *(float *)kp_err_near_pos;
+    for (a = self + 0xf4; a < self + 0x10c; a += 0xc) {
+        if (a[8] != 0)
+            continue;
+        if (a[9] != 0)
+            continue;
+        for (b = self + 0xc4; b < self + 0xf4; b += 0xc) {
+            float dx, dy, d;
+            if (b[8] != 0)
+                continue;
+            dx = *(float *)(a + 0) - *(float *)(b + 0);
+            dy = *(float *)(a + 4) - *(float *)(b + 4);
+            d = dx * dx + dy * dy;
+            if (d < best) {
+                best = d;
+                ba = a;
+                bb = b;
+            }
+        }
+    }
+    if (best == *(float *)kp_err_near_pos * *(float *)kp_err_near_pos)
+        return 0;
+    *(float *)(ba + 0) = *(float *)(bb + 0);
+    *(float *)(ba + 4) = *(float *)(bb + 4);
+    *(int *)(ba + 8) = *(int *)(bb + 8);
+    {
+        float s, c, sx, cx, sy, cy;
+        s = *(float *)(self + 0xb0);
+        c = *(float *)(self + 0x4b8);
+        sy = *(float *)(self + 0xb4);
+        cx = *(float *)(self + 0x4bc);
+        sx = s * c + sy * cx;
+        cy = sy * c - s * cx;
+        *(float *)(self + 0x494) = sx;
+        *(float *)(self + 0x498) = cy;
+        if (ba != self + 0xf4) {
+            *(float *)(self + 0x100) = *(float *)(ba + 0) + sx * *(float *)(self + 0x490);
+            *(float *)(self + 0x104) = *(float *)(ba + 4) + cy * *(float *)(self + 0x490);
+            *(char *)(self + 0x108) = 0;
+            *(char *)(self + 0x109) = -1;
+        } else {
+            *(float *)(self + 0xf4) = *(float *)(ba + 0) - sx * *(float *)(self + 0x490);
+            *(float *)(self + 0xf8) = *(float *)(ba + 4) - cy * *(float *)(self + 0x490);
+            *(char *)(self + 0xfc) = 0;
+            *(char *)(self + 0xfd) = -1;
+        }
+    }
+    if (*(signed char *)(self + 0x5e) < 0)
+        return -1;
+    return 1;
+}
+
+void clamp_stick_circle(float *out, int x, int y, int deadzone, int max)
+{
+    float fx = (float)(unsigned int)(x ^ 0x80000000);
+    float fy = (float)(unsigned int)(y ^ 0x80000000);
+    float fmin = (float)(unsigned int)(deadzone ^ 0x80000000);
+    float fmax = (float)(unsigned int)(max ^ 0x80000000);
+    float len = (float)sqrt((double)(fx * fx + fy * fy));
+    if (len < fmin) {
+        out[0] = 0.0f;
+        out[1] = 0.0f;
+    } else if (len >= fmax) {
+        out[0] = fx / len;
+        out[1] = fy / len;
+    } else {
+        out[0] = fx * ((len - fmin) / (fmax - fmin) / len);
+        out[1] = fy * ((len - fmin) / (fmax - fmin) / len);
+    }
+}
+
 #pragma fp_contract reset
 extern float lbl_805574C0;
 extern float kp_err_dist_min;
