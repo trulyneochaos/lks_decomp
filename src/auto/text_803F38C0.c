@@ -211,7 +211,7 @@ void bta_dm_reset_complete(void);
 void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
 void btsnd_hcic_write_inqscan_type(void*, int);
 void BTM_SetDiscoverability(int, int, int);
-void BTM_SetConnectability(int, int, int);
+int BTM_SetConnectability(unsigned short, unsigned short, unsigned short);
 void bta_dm_disable_pm(void);
 unsigned short BTM_GetNumAclLinks(void);
 void bta_dm_disable_conn_down_timer_cback(void);
@@ -2330,6 +2330,37 @@ void btm_delete_stored_link_key_complete(unsigned char* p) {
     }
 }
 
+void btm_return_link_keys_evt(unsigned char *p)
+{
+    volatile unsigned char tmp[16];
+    unsigned char *q = p + 2;
+    unsigned char i;
+    unsigned char a0, a1, a2, a3, a4, a5;
+    void (*cb)(void) = *(void (**)(void))(btm_cb + 0x570);
+
+    if (cb != 0) {
+        for (i = 0; i < p[1]; i++) {
+            a0 = q[0];
+            a1 = q[1];
+            a2 = q[2];
+            a3 = q[3];
+            a4 = q[4];
+            a5 = q[5];
+            tmp[15] = q[6]; tmp[14] = q[7]; tmp[13] = q[8]; tmp[12] = q[9];
+            tmp[11] = q[10]; tmp[10] = q[11]; tmp[9] = q[12]; tmp[8] = q[13];
+            tmp[7] = q[14]; tmp[6] = q[15]; tmp[5] = q[16]; tmp[4] = q[17];
+            tmp[3] = q[18]; tmp[2] = q[19]; tmp[1] = q[20]; tmp[0] = q[21];
+            q[0] = a5; q[1] = a4; q[2] = a3; q[3] = a2; q[4] = a1; q[5] = a0;
+            q[6] = tmp[0]; q[7] = tmp[1]; q[8] = tmp[2]; q[9] = tmp[3];
+            q[10] = tmp[4]; q[11] = tmp[5]; q[12] = tmp[6]; q[13] = tmp[7];
+            q[14] = tmp[8]; q[15] = tmp[9]; q[16] = tmp[10]; q[17] = tmp[11];
+            q[18] = tmp[12]; q[19] = tmp[13]; q[20] = tmp[14]; q[21] = tmp[15];
+            q += 22;
+        }
+        cb();
+    }
+}
+
 void btm_report_device_status(void* a) {
     void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x568);
     if (cb != 0) {
@@ -2713,6 +2744,33 @@ int btm_initiate_rem_name(unsigned char *bd, unsigned char *p, unsigned int mask
         status = 2;
     }
     return status;
+}
+
+void btm_process_remote_name(unsigned char *bda, unsigned char *bdn, unsigned short evt_len, unsigned char hci_status) {
+    unsigned char *g = btm_cb;
+    void (*cb)(void *) = *(void (**)(void *))(g + 0x167c);
+    unsigned char flags = g[0x16ae];
+    unsigned char buf[0x120];
+
+    btu_stop_timer((int)(g + 0x1680));
+    g[0x16ae] = 0;
+
+    if (!hci_status) {
+        if (evt_len < 0xf8) {
+            memcpy(g + 0x16a8, bda, evt_len);
+            memset(g + 0x16a8 + evt_len, 0, 0x120 - evt_len);
+        } else {
+            memset(g + 0x16a8, 0, 0x120);
+            g[0x16a8] = (unsigned char)evt_len;
+        }
+    } else {
+        memset(g + 0x16a8, 0, 0x120);
+    }
+
+    if (flags & 1) {
+        *(int *)(g + 0x167c) = 0;
+        if (cb) cb(g + 0x16a8);
+    }
 }
 
 #pragma dont_inline reset
