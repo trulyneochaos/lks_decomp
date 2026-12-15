@@ -1,7 +1,4 @@
 extern void __mtspr(int, unsigned int);
-#pragma intrinsic __mfspr
-#pragma intrinsic __mtfsf
-#pragma intrinsic __cvt_fp2unsigned
 extern void wrHID4_5E20(unsigned int);
 extern void __mtspr_hid4(int, unsigned int);
 extern unsigned int __AXAuxDspReadPosition;
@@ -1446,15 +1443,57 @@ int LCQueueWait(unsigned int n)
     return ((PPCMfhid2() >> 4) & 0xF) > n;
 }
 
+void DMAErrorHandler(unsigned char error, void *ctx, ...)
+{
+    unsigned int hid2 = PPCMfhid2();
+
+    OSReport("DMA Error!!\n");
+    OSReport("DMA Register = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
+    __DMAErrHandler(ctx);
+}
+
+void __OSCacheInit(void)
+{
+    unsigned int hid0;
+    unsigned int l2cr;
+    unsigned int msr;
+
+    if (!(PPCMfhid0() & 0x8000)) {
+        ICEnable();
+        DBPrintf("%s(): %s", "__OSCacheInit", "L1 i-cache enabled\n");
+    }
+    if (!(PPCMfhid0() & 0x4000)) {
+        DCEnable();
+        DBPrintf("%s(): %s", "__OSCacheInit", "L1 d-cache enabled\n");
+    }
+    if ((PPCMfl2cr() & 0x80000000) == 0) {
+        msr = PPCMfmsr();
+        PPCMtmsr(msr | 0x30);
+        PPCMfl2cr();
+        PPCMtl2cr(PPCMfl2cr() & 0xFFFFFFFE);
+        PPCMtl2cr(PPCMfl2cr() & 0xFFFFFFFE);
+        PPCMtl2cr(PPCMfl2cr() | 0x200000);
+        if ((PPCMfl2cr() & 0x1) == 0) {
+            PPCMtl2cr(PPCMfl2cr() & ~0x40000);
+        } else {
+            DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache not enabled\n");
+        }
+        if ((PPCMfl2cr() & 0x1) == 0) {
+            PPCMtmsr(msr);
+        }
+        PPCMtl2cr((PPCMfl2cr() | 0x80000000) & ~0x40000);
+        DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache enabled\n");
+    }
+    OSSetErrorHandler(0x1, DMAErrorHandler);
+    DBPrintf("%s(): %s", "__OSCacheInit", "OSCacheInit(): Finished\n");
+}
+
 void __OSLoadFPUContext(unsigned char *ctx)
 {
     int i;
 
     if (*(unsigned short *)(ctx + 0x1A2) & 1) {
-        {
-            double fpscr = *(double *)(ctx + 0x190);
-            __mtfsf(0xFF);
-        }
+        __mtfsf(0xFF);
         if (PPCMfhid2() & 0x20000000) {
             for (i = 0; i < 32; i++) {
                 ((double *)ctx)[0x1C8 / 8 + i] = ((double *)ctx)[0x1C8 / 8 + i];
@@ -1787,7 +1826,7 @@ unsigned int GetFontCode(int font, unsigned short c)
     int ok;
     unsigned int hi, lo, index;
 
-    if (font == 1) {
+    if ((unsigned int)font == 1) {
         if (c >= 0x20 && c <= 0xdf)
             return HankakuToCode_804B2F30[c - 0x20];
     }
@@ -1800,7 +1839,7 @@ unsigned int GetFontCode(int font, unsigned short c)
             if (lo <= 0xfc && lo != 0x7f)
                 ok = 1;
         }
-        if (!ok)
+        if (ok == 0)
             return 0;
         lo -= 0x40;
         if (lo >= 0x40)
@@ -1816,7 +1855,7 @@ unsigned int GetFontCode(int font, unsigned short c)
             if (lo <= 0xfc && lo != 0x7f)
                 ok = 1;
         }
-        if (!ok)
+        if (ok == 0)
             return 0;
         lo -= 0x40;
         if (lo >= 0x40)
