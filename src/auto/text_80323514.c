@@ -7,7 +7,7 @@ extern void GXLoadLightObjImm(const void *light, unsigned int id);
 extern char lbl_8048C9C8[];
 extern unsigned char lbl_804E5240[];
 
-static void CheckValidLight(const void *p)
+static void CheckValidLight(unsigned char *p)
 {
     unsigned int r = (unsigned int)p;
     int ok1, ok2, ok3, ok4, ok5, ok6, ok7;
