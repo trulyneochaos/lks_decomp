@@ -326,7 +326,6 @@ static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, 
     int r8 = 1;
     int r9 = 1;
     int r10 = 1;
-    int b = 0;
 
     if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
         goto chk2;
@@ -362,12 +361,8 @@ chk6:
         goto chk7;
     r5 = 0;
 chk7:
-    if (r5 != 0) {
-        b = 1;
-    } else {
+    if (r5 != 0)
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, line, msg, val);
-    }
-    (void)b;
 }
 
 static void fn_803770D4_scale(unsigned char *c, char *self)
@@ -391,7 +386,6 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
     unsigned char *mb = (unsigned char *)b;
     unsigned char *mc = (unsigned char *)c;
     float v[3];
-    float mag;
 
     fn_803770D4_check(a, 0x333, (const char *)0x80491764 + 0x475, a);
     fn_803770D4_check(b, 0x334, (const char *)0x80491764 + 0x4a6, b);
@@ -406,8 +400,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
         v[0] -= *(float *)(self + 0x7c);
         v[1] -= *(float *)(self + 0x80);
         v[2] -= *(float *)(self + 0x84);
-        mag = PSVECMag(v);
-        if (mag > *(float *)(self + 0x78)) {
+        if (PSVECMag(v) > *(float *)(self + 0x78)) {
             fn_803770D4_scale(mb, self);
             fn_803770D4_scale(mc, self);
         } else {
