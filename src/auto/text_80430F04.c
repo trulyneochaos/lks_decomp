@@ -4208,6 +4208,7 @@ void fn_80434398(void)
 
 extern void HBMSEQSetState(void *seq, int state);
 extern void HBMSEQRemoveSequence(void *seq);
+extern void HBMSEQSndVolume(void);
 void fn_8043439C(void)
 {
     char **base;
@@ -4215,18 +4216,24 @@ void fn_8043439C(void)
     char **slot;
     int i;
 
+    base = (char **)lbl_80554198;
     if (lbl_80554198 == 0) {
         return;
     }
 
     for (i = 0; i < 4; i += 1) {
-        base = (char **)lbl_80554198;
+        base = *(char ***)&lbl_80554198;
         p = (char *)base + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
-            if (*(int *)(p + 0x2e28) == 0x17 || *(int *)(p + 0x2e28) == 4 || *(int *)(p + 0x2e28) == 0x19) {
+            switch (*(int *)(p + 0x2e28)) {
+            case 0x17:
+            case 4:
+            case 0x19:
                 slot = (char **)((char *)base + 0x1433c);
-            } else {
+                break;
+            default:
                 slot = (char **)((char *)base + 0x14334);
+                break;
             }
             HBMSEQSetState(p, 0);
             HBMSEQRemoveSequence(p);
@@ -4247,13 +4254,18 @@ void fn_8043439C(void)
     }
 
     for (i = 0; i < 3; i += 1) {
-        base = (char **)lbl_80554198;
+        base = *(char ***)&lbl_80554198;
         p = (char *)base + 0x14750 + i * 0x2e2c;
         if (p[0x2e1c] != 0) {
-            if (*(int *)(p + 0x2e28) == 0x17 || *(int *)(p + 0x2e28) == 4 || *(int *)(p + 0x2e28) == 0x19) {
+            switch (*(int *)(p + 0x2e28)) {
+            case 0x17:
+            case 4:
+            case 0x19:
                 slot = (char **)((char *)base + 0x1433c);
-            } else {
+                break;
+            default:
                 slot = (char **)((char *)base + 0x14334);
+                break;
             }
             HBMSEQSetState(p, 0);
             HBMSEQRemoveSequence(p);
@@ -4276,6 +4288,30 @@ void fn_8043439C(void)
 
 extern unsigned char lbl_804959E0[];
 typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
+static char **seqSlotList(char *base, int id)
+{
+    if (id == 0x17 || id == 4 || id == 0x19)
+        return (char **)(base + 0x1433c);
+    return (char **)(base + 0x14334);
+}
+static void seqUnlink(char *p, char **slot)
+{
+    HBMSEQSetState(p, 0);
+    HBMSEQRemoveSequence(p);
+    p[0x2e1c] = 0;
+    if (*(char **)(p + 0x2e24) == 0) {
+        slot[0] = *(char **)(p + 0x2e20);
+    } else {
+        *(char **)(*(char **)(p + 0x2e24) + 0x2e20) = *(char **)(p + 0x2e20);
+    }
+    if (*(char **)(p + 0x2e20) == 0) {
+        slot[1] = *(char **)(p + 0x2e24);
+    } else {
+        *(char **)(*(char **)(p + 0x2e20) + 0x2e24) = *(char **)(p + 0x2e24);
+    }
+    *(char **)(p + 0x2e20) = 0;
+    *(char **)(p + 0x2e24) = 0;
+}
 void HBMSEQSetVolume(char *obj, int vol);
 extern char lbl_804D21B0[];
 void *fn_80433BFC(int id);
