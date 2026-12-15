@@ -5,6 +5,10 @@ void fn_804514D0(float *s, float *c, float t);
 extern const float lbl_8055E4E8;
 extern const float lbl_8055E4EC;
 extern const float lbl_8055E4E0;
+static inline void fn_803277A8_sc(float *s, float *c, float a)
+{
+    fn_804514D0(s, c, lbl_8055E4E8 * a);
+}
 void fn_803277A8(float *out, float *m)
 {
     float s, c;
