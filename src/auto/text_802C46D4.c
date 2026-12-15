@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+struct Pair {
+    float *pos;
+    int s[3];
+    char flag;
+};
+
 typedef struct {
     char unk0[8];
     char *self;
