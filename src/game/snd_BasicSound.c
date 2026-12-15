@@ -14,6 +14,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern const float lbl_8055CEE0;
 extern const float lbl_8055CEE4;
 extern const double lbl_8055CEE8;
+#pragma optimize_for_size reset
 typedef struct BasicSoundU {
     char pad0[0x30];
     float f30, f34, f38, f3c, f40, f44;
