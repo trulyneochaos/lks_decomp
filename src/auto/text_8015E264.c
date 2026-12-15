@@ -3,7 +3,8 @@
 typedef struct PHA8015E264 { int v[1]; } PHA8015E264;
 typedef struct Ent8015E264 { int key; int *dst; } Ent8015E264;
 typedef struct Tbl8015E264 { Ent8015E264 e[11]; } Tbl8015E264;
-extern Tbl8015E264 lbl_80468040_t;
+extern Tbl8015E264 lbl_80468040;
+#define lbl_80468040_t lbl_80468040
 extern char lbl_80468040_unused[];
 extern void __ct__9CPackInfoFv(void *);
 extern void SetPackFile__9CPackInfoFPc(void *, int, int);
