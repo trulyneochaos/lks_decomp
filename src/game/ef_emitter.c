@@ -251,6 +251,8 @@ extern void MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ3
 extern void fn_8037FE34(float, float, float, void *);
 extern void PSMTXConcat(const void *, const void *, void *);
 extern void fn_8037FFA0(void *, const void *, const void *);
+
+#define DEBUG_FN_803717D4 1
 void fn_803717D4(char *self, void *out)
 {
     unsigned char m[0x30];
