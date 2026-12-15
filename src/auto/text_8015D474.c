@@ -56,4 +56,4 @@ void fn_8015D474(char *self, int idx, void *a, void *b)
     fn_802894FC(entry);
     fn_80289368(entry, inv);
 }
-typedef struct { float x, y, z; } Vec;
+
