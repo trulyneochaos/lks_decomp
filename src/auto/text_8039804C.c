@@ -1455,12 +1455,12 @@ void DMAErrorHandler(unsigned char error, void *ctx, ...)
             PPCHalt();
         }
     }
-    OSReport("DMA control = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
-    OSReport("DMA status register = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
-    if (hid2 & 0x800000) OSReport("DMA FIFO reset\n");
-    if (hid2 & 0x400000) OSReport("DMA read error\n");
-    if (hid2 & 0x200000) OSReport("DMA write error\n");
-    if (hid2 & 0x100000) OSReport("DMA invalid address\n");
+    OSReport("HID2 = %x\n", hid2);
+    OSReport("DMA control register = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
+    if (hid2 & 0x800000) OSReport("DMA read error\n");
+    if (hid2 & 0x400000) OSReport("DMA write error\n");
+    if (hid2 & 0x200000) OSReport("DMA invalid address error\n");
+    if (hid2 & 0x100000) OSReport("DMA invalid length error\n");
     PPCMthid2(hid2);
 }
 
@@ -1521,7 +1521,7 @@ extern void __OSSaveFPUContext(int a, int b, void *c);
 #pragma global_optimizer off
 void OSSaveFPUContext(int a, int b)
 {
-    __OSSaveFPUContext(a, b, (void *)a);
+    __OSSaveFPUContext(a, b, (void *)(a + 0));
 }
 
 void OSSetCurrentContext(void*);
@@ -1847,14 +1847,14 @@ unsigned int GetFontCode(int font, unsigned short c)
         lo = c & 0xff;
         index = (hi - 0x88) * 0xbc;
         ok = 0;
-        if (lo >= 0x40) {
+        if ((int)lo >= 0x40) {
             if (lo <= 0xfc && lo != 0x7f)
                 ok = 1;
         }
         if (ok == 0)
             return 0;
         lo -= 0x40;
-        if (lo >= 0x40)
+        if ((int)lo >= 0x40)
             lo--;
         return index + lo + 0x2be;
     }
@@ -1863,14 +1863,14 @@ unsigned int GetFontCode(int font, unsigned short c)
         lo = c & 0xff;
         index = (hi - 0x81) * 0xbc;
         ok = 0;
-        if (lo >= 0x40) {
+        if ((int)lo >= 0x40) {
             if (lo <= 0xfc && lo != 0x7f)
                 ok = 1;
         }
         if (ok == 0)
             return 0;
         lo -= 0x40;
-        if (lo >= 0x40)
+        if ((int)lo >= 0x40)
             lo--;
         return Zenkaku2Code_804B30B0[index + lo];
     }
@@ -1935,30 +1935,53 @@ unsigned short OSSetFontEncode(unsigned short encode)
 }
 
 typedef struct OSFontHeader OSFontHeader;
-extern char FontEncode_805570B0[];
-extern char ParseString_80557D90[];
-extern char FontDataSjjsisjPlaceholder[];
+extern unsigned short* FontDataAnsi_80557D9C;
+extern unsigned short* FontDataSjis_80557D98;
 unsigned int ReadFont(OSFontHeader* font, int sjis);
 unsigned int OSLoadFont(OSFontHeader* font, void* dst)
 {
-    unsigned short enc = *(unsigned short*)FontEncode_805570B0;
+    unsigned short enc = FontEncode;
     unsigned int size;
 
     if (enc == 0xffff) {
         switch (*(int*)0x800000CC) {
         case 0:
             enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
-            *(unsigned short*)FontEncode_805570B0 = enc;
+            FontEncode = enc;
             break;
         case 1:
         case 2:
         default:
             enc = 0;
-            *(unsigned short*)FontEncode_805570B0 = enc;
+            FontEncode = enc;
             break;
         }
+        ParseString = (void (*)(void))ParseStringS;
     }
-    return 0;
+    switch ((unsigned short)enc) {
+    case 0:
+        FontDataAnsi_80557D9C = (unsigned short*)font;
+        size = ReadFont(font, 0);
+        break;
+    case 1:
+        FontDataSjis_80557D98 = (unsigned short*)font;
+        size = ReadFont(font, 1);
+        break;
+    case 3:
+    case 4:
+    case 5:
+        FontDataAnsi_80557D9C = (unsigned short*)font;
+        size = ReadFont(font, 0);
+        if (size != 0) {
+            FontDataSjis_80557D98 = (unsigned short*)((unsigned char*)font + size);
+            size += ReadFont((void*)((unsigned char*)font + size), 1);
+        }
+        break;
+    default:
+        size = 0;
+        break;
+    }
+    return size;
 }
 
 extern unsigned short* FontDataAnsi_80557D9C;
