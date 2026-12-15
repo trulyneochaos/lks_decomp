@@ -33,5 +33,5 @@ extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, 
 extern void fn_80157EA4(void);
 extern void fn_80157F9C(void);
 extern void fn_8021F1B4(void *p, void *heap, unsigned long size);
-extern void fn_8007342C(void);
-extern void fn_8007351C(void);
+extern void *fn_8007342C(unsigned long size, void *heap);
+extern void fn_8007351C(void *p, void *heap);
