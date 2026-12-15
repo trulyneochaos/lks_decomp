@@ -187,7 +187,18 @@ void* dtor_80306738(void* p)
 
 // --- auto/text_80306EA8.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+#pragma inline_depth off
+typedef unsigned long u32;
+static inline int IsValidPtrIfA(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80306FE8.c
