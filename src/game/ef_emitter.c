@@ -41,7 +41,7 @@ void fn_8036E948(char *self)
     void *entries[0x200];
     unsigned short count;
     unsigned short i;
-    char *e;
+    char *next;
 
     if (*(int *)(self + 0xf0) == 0) {
         return;
@@ -60,15 +60,15 @@ void fn_8036E948(char *self)
     count = fn_8037D650(*(char **)(self + 0xbc) + 0x24, entries,
                         *(unsigned short *)(*(char **)(self + 0xbc) + 0x2c));
     for (i = 0; i < count; i++) {
-        e = entries[i];
-        while (e != 0) {
-            if (*(char **)(e + 0xf4) == self) {
-                fn_8036E890(e);
+        next = entries[i];
+        while (next != 0) {
+            if (*(char **)(next + 0xf4) == self) {
+                fn_8036E890(next);
             }
-            if (*(int *)(e + 0xc) == 1) {
-                fn_8036CA04(*(char **)(self + 0xbc), e);
+            if (*(int *)(next + 0xc) == 1) {
+                fn_8036CA04(*(char **)(self + 0xbc), next);
             }
-            e = *(char **)(e + 0xf4);
+            next = *(char **)(next + 0xf4);
         }
     }
 }
@@ -77,13 +77,6 @@ void fn_8036E948(char *self)
 
 // --- auto/text_8036E948.c
 #pragma push
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-#pragma optimization_level 4
-#pragma push
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-#pragma pop
 #pragma pop
 
 // --- auto/text_8036EA50.c
