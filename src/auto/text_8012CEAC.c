@@ -15,11 +15,14 @@ extern int fn_8004FD90(int *);
 extern void fn_80317F38(int *, int, int);
 extern int fn_80317ED0(int *);
 typedef struct { int v; } Tok8012CEAC;
+struct VObj8012CEAC;
+typedef struct { int pad[6]; int (*f18)(struct VObj8012CEAC *); } VTbl8012CEAC;
+typedef struct VObj8012CEAC { VTbl8012CEAC *vt; } VObj8012CEAC;
 extern void fn_8012BA4C();
 extern int fn_803361E8(int *);
 int fn_8012CEAC(char *self)
 {
-    int a14, a10, ac, a8;
+    Tok8012CEAC a14, a10;
     int a18[14];
     int n;
     unsigned int i;
@@ -49,23 +52,21 @@ int fn_8012CEAC(char *self)
     if (*(unsigned char *)(self + 0x60) != 0) {
         n = fn_80337CD8(self + 0x38);
         if (*(int *)(self + 0x24) != 0) {
-            fn_8012C574(&a14, 0);
+            fn_8012C574(&a14.v, 0);
             for (i = 0; i < (unsigned int)n; i++) {
-                a10 = fn_80337C4C(self + 0x38, i);
-                if (a10 != 0) {
+                a10.v = fn_80337C4C(self + 0x38, i);
+                if (a10.v != 0) {
                     int o = *(int *)(self + 0x24);
                     int r = ((int (*)(int))(*(int **)o)[6])(o);
                     if (fn_80090AD4(r, lbl_80466AD7 + 0xb6) == 0) {
-                        fn_80317F38(a18, *(int *)(self + 0x24), fn_8004FD90(&a10));
+                        fn_80317F38(a18, *(int *)(self + 0x24), fn_8004FD90(&a10.v));
                         if (a18[0] != 0) {
-                            a14 = fn_80317ED0(a18);
-                            ac = a14;
-                            fn_8012BA4C(&ac, 0, *(int *)(self + 0x64));
+                            a14.v = fn_80317ED0(a18);
+                            fn_8012BA4C(a14, 0, *(int *)(self + 0x64));
                         }
                     } else {
-                        a14 = fn_803361E8(&a10);
-                        a8 = a14;
-                        fn_8012BA4C(&a8, 0, *(int *)(self + 0x64));
+                        a14.v = fn_803361E8(&a10.v);
+                        fn_8012BA4C(a14, 0, *(int *)(self + 0x64));
                     }
                 }
             }
