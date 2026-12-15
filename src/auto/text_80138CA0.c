@@ -12,11 +12,11 @@ struct Entry {
     unsigned char flag16;
 };
 
-extern char lbl_80557800[];
+extern char *lbl_80557800;
 extern unsigned char lbl_805577D0;
 extern int lbl_805577D4;
 extern short lbl_8055AA38;
-extern char lbl_80557568[];
+extern char *lbl_80557568;
 
 extern void *fn_8014E8EC(void *table, int id);
 extern unsigned char fn_8014D0B8(void);
