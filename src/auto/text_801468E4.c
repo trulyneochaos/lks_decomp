@@ -30,7 +30,7 @@ extern float fn_8007235C();
 extern void fn_8015141C();
 extern void fn_80144A68();
 extern void fn_80105D64();
-extern float lbl_8055A8F8[];
+extern char lbl_8055A8F8[];
 extern float lbl_8055A8D0[];
 void fn_801468E4(u8 *self, void *arg1, void *arg2, void *arg3)
 {
