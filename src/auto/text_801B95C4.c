@@ -31,7 +31,7 @@ typedef struct {
 
 typedef struct {
     float m0;
-    A34 m4[3];
+    A34 m4[2];
     S801B97A4 s;
     char pad170[8];
     S801B9858 t[2];
@@ -53,34 +53,26 @@ void fn_801B95C4(S801B95C4 *dst, S801B95C4 *src)
     fn_801B97A4((A34 *)&dst->s, (A34 *)&src->s);
     fn_801B97A4((A34 *)&dst->s.b[0], (A34 *)&src->s.b[0]);
     fn_801B97A4((A34 *)&dst->s.b[8], (A34 *)&src->s.b[8]);
-    dst->s.a[0] = src->s.a[0];
-    dst->s.a[1] = src->s.a[1];
-    dst->s.a[2] = src->s.a[2];
-    dst->s.a[3] = src->s.a[3];
-    dst->s.b[0] = src->s.b[0];
-    dst->s.b[1] = src->s.b[1];
-    dst->s.b[2] = src->s.b[2];
-    dst->s.b[3] = src->s.b[3];
-    dst->s.c[0] = src->s.c[0];
-    dst->s.c[1] = src->s.c[1];
-    dst->s.c[2] = src->s.c[2];
-    dst->s.c[3] = src->s.c[3];
+    {
+        int i;
+        for (i = 0; i < 4; i++) {
+            dst->s.a[i] = src->s.a[i];
+            dst->s.b[i] = src->s.b[i];
+            dst->s.c[i] = src->s.c[i];
+        }
+    }
     dst->s.f144 = src->s.f144;
     dst->s.f148 = src->s.f148;
     dst->s.u14c = src->s.u14c;
-    dst->s.d[0] = src->s.d[0];
-    dst->s.d[1] = src->s.d[1];
-    dst->s.d[2] = src->s.d[2];
-    dst->s.d[3] = src->s.d[3];
-    dst->s.d[4] = src->s.d[4];
-    dst->s.d[5] = src->s.d[5];
-    dst->s.d[6] = src->s.d[6];
-    dst->s.d[7] = src->s.d[7];
     {
         int i;
-        for (i = 0; i < 2; i++)
-            fn_801B9858(&dst->t[i], &src->t[i]);
+        for (i = 0; i < 4; i++) {
+            dst->s.d[i] = src->s.d[i];
+            dst->s.d[i + 4] = src->s.d[i + 4];
+        }
     }
+    fn_801B9858(&dst->t[0], &src->t[0]);
+    fn_801B9858(&dst->t[1], &src->t[1]);
     dst->x190 = src->x190;
     dst->x194 = src->x194;
     dst->x198 = src->x198;
