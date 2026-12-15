@@ -24,9 +24,9 @@ typedef struct {
 void fn_80289368(Target *s, M12 *m) {
     float a, b, c;
 
-    a = m->f[0] * m->f[3] + m->f[4] * m->f[7] - m->f[8] * m->f[11];
-    b = m->f[1] * m->f[3] + m->f[5] * m->f[7] - m->f[9] * m->f[11];
-    c = m->f[2] * m->f[3] + m->f[6] * m->f[7] - m->f[10] * m->f[11];
+    a = m->f[4] * m->f[7] + m->f[0] * m->f[3] - m->f[8] * m->f[11];
+    b = m->f[5] * m->f[7] + m->f[1] * m->f[3] - m->f[9] * m->f[11];
+    c = m->f[6] * m->f[7] + m->f[2] * m->f[3] - m->f[10] * m->f[11];
     s->x = a;
     s->y = b;
     s->z = c;
