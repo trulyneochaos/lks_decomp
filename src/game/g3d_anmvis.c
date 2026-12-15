@@ -124,20 +124,8 @@ static inline int IsValidPtr(const void *p)
 }
 float fn_8030B69C(unsigned char *self)
 {
-    const char *file = lbl_8048AC40;
-    unsigned long p = (unsigned long)self;
-    switch (0)
-    {
-    case 0:
-        if ((p & 0xff000000) == 0x80000000) break;
-        if ((p & 0xff800000) == 0x7f800000) break;
-        if ((p & 0xffe00000) == 0x7fe00000) break;
-        if ((p & 0xc0000000) == 0x40000000) break;
-        if ((p & 0xff800000) == 0x3f800000) break;
-        if ((p & 0xffe00000) == 0x3fe00000) break;
-        if ((p & 0xc0000000) == 0x20000000) break;
-        Panic__Q24nw4r2dbFPCciPCce(file, 0x274, file + 0xf, self);
-    }
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x274, lbl_8048AC40 + 0xf, self);
     return ((float *)(self + 0x1c))[0];
 }
 
