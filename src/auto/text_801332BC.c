@@ -38,7 +38,40 @@ typedef struct Unk801332BC {
     void *unk128;
 } Unk801332BC;
 
+typedef struct Unk801332BC_Base {
+    int (*run)(Unk801332BC *self);
+    void (*stop)(Unk801332BC *self, int arg);
+    void (*unk8)(Unk801332BC *self);
+    void (*unkc)(Unk801332BC *self);
+    void (*unk10)(Unk801332BC *self, int arg);
+} Unk801332BC_Base;
+
 extern int sprintf(char *, const char *, ...);
 extern char lbl_80466E70[];
 unsigned short fn_80132240(void *p, unsigned short idx);
 
+int fn_801332BC(Unk801332BC *self)
+{
+    Unk801332BC_Node *cur;
+    unsigned short id;
+    int r;
+
+    cur = self->unkf4;
+    if (cur == 0) {
+        return 0;
+    }
+    id = cur->a;
+    if (id == 0xffff) {
+        OSReport("%s", lbl_80466E70 + 0x43);
+        OSReport("%s", lbl_80466E70 + 0x6f);
+        r = ((int (*)(void))**(void ***)self->ctx)();
+        OSReport("%s", lbl_80466E70 + 0x80);
+    } else {
+        self->id = id;
+        self->unk11c = 0;
+        self->unk124 = 1;
+        self->unk128 = cur->arg;
+    }
+    (void)r;
+    return 0;
+}
