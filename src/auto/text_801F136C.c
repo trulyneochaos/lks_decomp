@@ -13,6 +13,12 @@ extern void *fn_8005631C(void *, int);
 extern void sprintf(char *buf, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 
+static void getname(char *out, int i)
+{
+    NameTbl t = lbl_80473548;
+    sprintf(out, lbl_8049D6D8, t.n[0], t.n[i]);
+}
+
 int fn_801F136C(char *self, int a)
 {
     char out0[0x40];
@@ -32,7 +38,7 @@ int fn_801F136C(char *self, int a)
         t = lbl_80473548;
         sprintf(out0, lbl_8049D6D8, t.n[0], t.n[r0]);
         if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out0);
+            lbl_805575D8(lbl_805575DC, out0);
         }
         OSReport(lbl_8049D6C8, out0);
         OSReport(lbl_80555040);
@@ -45,7 +51,7 @@ int fn_801F136C(char *self, int a)
         t = lbl_80473548;
         sprintf(out1, lbl_8049D6D8, t.n[0], t.n[r0]);
         if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out1);
+            lbl_805575D8(lbl_805575DC, out1);
         }
         OSReport(lbl_8049D6C8, out1);
         OSReport(lbl_80555040);
