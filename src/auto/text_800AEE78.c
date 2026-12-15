@@ -21,11 +21,12 @@ struct MgrAEE78 {
     u32 u785c;
     u8 pad5[0x30];
     s16 s788c;
-    u8 pad6[0x4];
     u8 b7891;
     u8 pad7[0x6];
     s16 s7898;
     s16 s789c;
+    u32 u78b0;
+    u8 pad9[0x1];
     s16 s789e;
     s16 s78a0;
     s16 s78a2;
@@ -33,8 +34,6 @@ struct MgrAEE78 {
     u8 pad8[0x9];
     u8 b78ad;
     u8 b78ae;
-    u8 pad9[0x1];
-    u32 u78b0;
     u8 pad10[0xf8];
     void *p79ac;
     u8 b79b0;
