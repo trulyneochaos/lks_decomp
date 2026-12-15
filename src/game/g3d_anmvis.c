@@ -142,6 +142,7 @@ int fn_8030A760(unsigned char *self, int arg)
 #pragma push
 void fn_8030A8B4(unsigned char *self, int a, void *b)
 {
+    void *old;
     if (!IsValidPtr2(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x85, lbl_8048AC40 + 0xf, self);
     switch (a) {
@@ -149,14 +150,16 @@ void fn_8030A8B4(unsigned char *self, int a, void *b)
         SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 2, 1);
         break;
     case 10:
-        if (*(void **)(self + 4) != 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x91, lbl_8048AC40 + 0x137, *(void **)(self + 4));
+        old = *(void **)(self + 4);
+        if (old != 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x91, lbl_8048AC40 + 0x137, old);
         *(void **)(self + 4) = 0;
         break;
     case 11:
-        if (*(void **)(self + 4) != 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x98, lbl_8048AC40 + 0x159, *(void **)(self + 4));
-        *(int *)(self + 4) = (int)b;
+        old = *(void **)(self + 4);
+        if (old != 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x98, lbl_8048AC40 + 0x159, old);
+        *(void **)(self + 4) = b;
         break;
     }
 }
@@ -219,6 +222,27 @@ void fn_8030B7B0(u8 *self)
         ((float *)(self + 0x18))[0] = tmp;
     }
     (*(ObjFn *)(*(u8 **)(*(u8 **)self + 0xc)))(self, 8, 0);
+}
+
+extern unsigned long fn_8032FA2C(unsigned char *self, unsigned long flags, float f);
+unsigned long fn_8030BCC8(unsigned char *self, unsigned long flags)
+{
+    unsigned long old;
+    unsigned short *pFlags;
+    unsigned short f;
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2c0, lbl_8048AC40 + 0xf, self);
+    if ((int)flags > (*(int *)(self + 0x10)) - 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2c1, lbl_8048AC40 + 0x42, flags);
+    pFlags = *(unsigned short **)(self + 0x14);
+    f = pFlags[flags];
+    if (f & 0x4000)
+        return 1;
+    if (f & 0x8000)
+        return 1;
+    if (flags != (f & 0x3fff))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2ca, lbl_8048AC40 + 0x4c1);
+    return fn_8032FA2C(self + 0x2c, f, *(float *)(self + 0x18));
 }
 
 float fn_8030B414(unsigned char *self)
@@ -287,7 +311,19 @@ void fn_8030B528(unsigned char *self, float f)
 
 // --- auto/text_8030BE68.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+typedef struct AnmVisNode {
+    void **vtbl;
+    unsigned char pad[0x0c];
+    unsigned int flags;
+} AnmVisNode;
+extern char lbl_8049717D[];
+extern char lbl_8049719D[];
+extern char lbl_804984ED[];
+extern char lbl_8049850D[];
+extern unsigned long fn_80337004(void *);
+extern void fn_80336F78(void *obj, unsigned int i);
 #pragma pop
 
 // --- auto/text_8030C050.c
@@ -321,12 +357,14 @@ void fn_8030C050(unsigned char *out, Res_8030C050 *res, void *obj)
     if (obj == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2e9, lbl_8048AC40 + 0x527);
     count = (u32)fn_80337004(res);
-    for (i = 0; i < count; i++) {
-        if (!IsValidPtr(obj))
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
-        if (i > (int)(res->numFrames - 1))
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
-        if (!(res->constFlags[i] & 0xc000))
-            out[i] = (*(u8 (**)(void *, int))((u8 *)*(void **)res + 0x38))(res, i);
+    if (res->constFlags) {
+        for (i = 0; i < count; i++) {
+            if (!IsValidObjPtr(obj))
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
+            if (i > (int)(res->numFrames - 1))
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
+            if (!(res->constFlags[i] & 0xc000))
+                out[i] = (*(u8 (**)(void *, int))((u8 *)*(void **)res + 0x38))(res, i);
+        }
     }
 }
