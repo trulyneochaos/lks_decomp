@@ -14,7 +14,6 @@ extern void fn_801CC128(int, int, int);
 static void test_crclr1(int x) {}
 static void test_crclr2(int x) {}
 
-extern void iui2s_0(void *);
 static void repE5A58(char *buf)
 {
     if (lbl_805575D8) {
