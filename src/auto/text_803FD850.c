@@ -2205,6 +2205,65 @@ void gap_btm_cback1(void)
     btm_cback_803FD850(1, 0);
 }
 
+void gap_find_addr_name_cb(unsigned char *p)
+{
+    unsigned char *cb = gap_cb;
+    unsigned short *status = (unsigned short *)(gap_cb + 0x34);
+    unsigned short code;
+    if (!cb[0x7e])
+        return;
+    if (*(unsigned short *)p == 0) {
+        if (cb[0x28] >= 4)
+            LogMsg_2(0xe0003, lbl_804CB590, *(unsigned short *)p, (int)(p + 4));
+        if (strncmp((char *)status + 8, p + 4, strlen((char *)status + 8)) == 0) {
+            memcpy((char *)status + 2, *(char **)(cb + 0x30) + 2, 6);
+            *status = 0;
+        } else {
+            int cur = BTM_InqDbNext(*(int *)(cb + 0x30));
+            *(int *)(cb + 0x30) = cur;
+            if (cur != 0) {
+                if ((unsigned char)BTM_ReadRemoteDeviceName((unsigned char *)cur + 2, gap_find_addr_name_cb) == 1)
+                    return;
+                switch (*(unsigned short *)p & 0xff) {
+                case 0: code = 0; break;
+                case 1: code = 0x10b; break;
+                case 2: code = 0x103; break;
+                case 3: code = 0x109; break;
+                case 4: code = 0x10c; break;
+                case 5: code = 0x10d; break;
+                case 6: code = 0x115; break;
+                case 7:
+                case 8:
+                default: code = 0x114; break;
+                }
+                *status = code;
+            } else {
+                *status = 0x102;
+            }
+        }
+    } else {
+        if (cb[0x28] >= 4)
+            ((void (*)(int, const char *))LogMsg_1)(0xe0003, lbl_804CB5D4);
+        switch (*(unsigned short *)p & 0xff) {
+        case 0: code = 0; break;
+        case 1: code = 0x10b; break;
+        case 2: code = 0x103; break;
+        case 3: code = 0x109; break;
+        case 4: code = 0x10c; break;
+        case 5: code = 0x10d; break;
+        case 6: code = 0x115; break;
+        case 7:
+        case 8:
+        default: code = 0x114; break;
+        }
+        *status = code;
+    }
+    if (*(void (**)(int, void *))(cb + 0x2c) != 0)
+        (*(void (**)(int, void *))(cb + 0x2c))(5, status);
+    cb[0x7e] = 0;
+    *(void **)(cb + 0x2c) = 0;
+}
+
 int gap_find_addr_inq_cb(unsigned char *p)
 {
     unsigned char *cb = gap_cb;
