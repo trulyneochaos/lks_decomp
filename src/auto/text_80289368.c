@@ -30,13 +30,13 @@ void fn_80289368(Target *s, M12 *m) {
     s->x = a;
     s->y = b;
     s->z = c;
+    if (s->flag == 0) {
+        s->dx = a - m->f[0];
+        s->dy = b - m->f[1];
+        s->dz = c - m->f[2];
+    }
+    *(M12 *)s->pad0 = *m;
     if (s->flag != 0) {
-        *(M12 *)s->pad0 = *m;
-        s->flag = 0;
-    } else {
-        s->dx = s->x - m->f[0];
-        s->dy = s->y - m->f[1];
-        s->dz = s->z - m->f[2];
         *(M12 *)s->pad0 = *m;
     }
 }
