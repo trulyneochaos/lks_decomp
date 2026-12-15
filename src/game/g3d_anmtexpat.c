@@ -397,18 +397,7 @@ public:
 
 // --- auto/text_80302874.c
 #pragma push
-#pragma cplusplus on
-struct G3dAnm {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7(float f);
-};
-#pragma cplusplus reset
+extern "C" int __fpclassifyf(float);
 #pragma pop
 
 // --- auto/text_80302A20.c
