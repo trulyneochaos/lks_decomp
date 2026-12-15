@@ -4990,6 +4990,72 @@ extern "C" void fn_8043C80C(void **self, int unused, int event, unsigned int *fl
         break;
     }
 }
+
+extern double *lbl_80495D28;
+void fn_8043C8CC(unsigned char *self)
+{
+    unsigned char *slot;
+    int i;
+    int mode;
+
+    if (self[0x9a] != 0)
+        return;
+    self[0x9a] = 1;
+    slot = self + 0x2ac;
+    for (i = 0; i < 4; i++, slot += 4) {
+        stopMotor__Q210homebutton10ControllerFv(slot);
+    }
+    mode = *(int *)(self + 0x14);
+    self[0x95] = 0;
+    self[0x96] = 0;
+    self[0x98] = 0;
+    self[0x99] = 0;
+    switch (mode) {
+    case 0:
+        self[0x95] = 1;
+        /* fallthrough */
+    case 1:
+        self[0x96] = 1;
+        break;
+    case 3:
+    case 5:
+        break;
+    }
+    if (mode == 3) {
+        if (*(int *)(self + 0x18) == 5)
+            goto cancel;
+    } else if (mode == 5 && self[0x91] != 0) {
+        goto cancel;
+    } else {
+        if (self[0x92] != 0)
+            goto plain;
+        if (mode > 3) {
+            self[0x98] = 1;
+            if (((int (*)(void))WPADStopSimpleSync)() == 0)
+                goto cancel;
+            goto plain;
+        }
+        goto plain;
+    }
+    {
+        self[0x99] = 1;
+        self[0x14] = 0x13;
+        *(int *)(self + 0x45c) = 1;
+        *(int *)(self + 0xb8) = 2;
+        *(float *)(self + 0x79c) = (float)(double)*(int *)(self + 0x458) - *lbl_80495D28;
+        *(int *)(self + 0x14) = 0x13;
+    }
+    plain:
+    WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
+    return;
+cancel:
+    OSCancelAlarm(self + 0x5e8);
+    OSSetAlarmUserData(self + 0x5e8, 1);
+    OSSetAlarm(self + 0x5e8, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 100, fn_804382E0);
+plain2:
+    WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
+}
+
 #pragma pop
 void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
 {
@@ -5078,7 +5144,8 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
         if (!less)
             lo = mid;
     }
-    close = lbl_80495D78[0] < (frame - keys[hi].frame) && (frame - keys[hi].frame) < lbl_80495D78[1];
+    diff = frame - keys[hi].frame;
+    close = lbl_80495D78[0] < diff && diff < lbl_80495D78[1];
     if (close) {
         if (keys[hi].frame == keys[hi + 1].frame)
             return keys[hi + 1].value;
