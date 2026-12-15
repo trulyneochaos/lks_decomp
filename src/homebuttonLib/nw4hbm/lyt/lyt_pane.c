@@ -1,0 +1,747 @@
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern void* fn_8043D68C(char* p);
+
+typedef struct {
+    unsigned int w[8];
+} CopyBuf;
+
+#pragma cplusplus on
+class Returned {
+public:
+    unsigned char pad[0xe];
+    bool unk_0xE;
+};
+
+class DispatchObject {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14(int);
+    virtual void slot18(unsigned short, void *);
+    virtual void slot1C(unsigned short, void *);
+    virtual Returned* slot20(int);
+};
+
+class DispatchObject2 {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14(int);
+    virtual void slot18(unsigned short, void *);
+    virtual void slot1C(unsigned short, void *);
+    virtual void *slot20(int);
+    virtual void slot24();
+    virtual void slot28();
+    virtual void slot2C();
+    virtual void slot30();
+    virtual void slot34();
+    virtual void slot38();
+    virtual void slot3C();
+    virtual void slot40();
+    virtual void slot44();
+    virtual void slot48(int, int);
+};
+
+class Dispatch0 {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+};
+
+struct DispatchNode {
+    DispatchNode *next;
+    DispatchNode *prev;
+    DispatchObject *object;
+    unsigned short id;
+    bool disabled;
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
+class SearchObject {
+public:
+    virtual void slot08();
+    virtual void slot0C();
+    virtual void slot10();
+    virtual void slot14();
+    virtual void slot18();
+    virtual void slot1C();
+    virtual void slot20();
+    virtual void slot24();
+    virtual void slot28();
+    virtual void slot2C();
+    virtual void slot30();
+    virtual void slot34();
+    virtual void slot38();
+    virtual void *slot3C(const void *, int);
+    virtual void *slot40(const void *, int);
+    virtual void slot44();
+    virtual void slot48(void *, int);
+    virtual void slot4C();
+    virtual void slot50();
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
+class VObj {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C();
+    virtual void *s20(const void *);
+    virtual void s24(const void *, int);
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(const void *, int, int);
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#ifndef LKS_ROTOBJECT_DEFINED
+#define LKS_ROTOBJECT_DEFINED
+class RotObject {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(); virtual void s5C(); virtual void s60(); virtual void s64();
+    virtual void s68(); virtual void s6C(); virtual void s70(); virtual void s74();
+    virtual void s78(); virtual void s7C(); virtual void s80(); virtual void s84();
+    virtual void s88(); virtual void s8C(); virtual void s90(); virtual void s94();
+    virtual void s98(); virtual void s9C(); virtual void sA0(); virtual void sA4();
+    virtual void sA8(); virtual void sAC(); virtual void sB0(); virtual void sB4();
+    virtual void sB8(); virtual void sBC(); virtual void sC0(); virtual void sC4();
+    virtual void sC8();
+    unsigned char unk_0xCC;
+    char pad[3];
+    float angle;
+    float angle2;
+};
+#pragma cplusplus reset
+
+extern float lbl_80495DE8;
+extern float lbl_80495E00;
+#endif
+
+typedef struct {
+    unsigned char f0;
+    unsigned char count;
+    unsigned char pad[2];
+    char *data;
+} Vec;
+
+typedef struct {
+    float x, y, z, w;
+} Quad;
+
+extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *list, void *iterator);
+extern void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
+extern float lbl_80495DB0;
+extern float lbl_80495DB4;
+extern void *lbl_804D3190;
+extern char lbl_804D3220[];
+extern void __destroy_arr(void *, void *, int, int);
+extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(int *, int);
+extern void fn_8043DB50(void *);
+
+#pragma cplusplus on
+class FObj {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(int, int, int);
+};
+
+class FObj45 {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44(int);
+};
+
+class FPtr2 {
+public:
+    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
+    virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
+    virtual void f28(); virtual void f2C(); virtual void f30(); virtual void f34();
+    virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44();
+    virtual void f48(void *, int);
+};
+
+class NodeHead {
+public:
+    NodeHead *next;
+    NodeHead *prev;
+};
+
+class FPtr {
+public:
+    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
+    virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
+    virtual void f28(); virtual void f2C(); virtual void f30(); virtual void f34();
+    virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44();
+    virtual void f48(); virtual void f4C(); virtual void f50(); virtual void f54();
+    virtual void f58(int, int, int);
+};
+#pragma cplusplus reset
+extern int strncmp(const void* a, const void* b, unsigned long n);
+extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
+extern void MEMFreeToAllocator(void *, void *);
+extern void *MEMAllocFromAllocator(void *, int);
+extern float lbl_80495DA8;
+extern float lbl_80495DAC;
+extern char lbl_804D3138[];
+extern char __vt__Q36nw4hbm3lyt5Group[];
+extern int PSMTXIdentity(void *);
+
+#pragma cplusplus on
+extern "C" int EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
+extern "C" int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
+#pragma cplusplus reset
+int EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
+
+int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
+
+int TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeader(unsigned short* p);
+
+int TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeaderUl(unsigned int* p, unsigned int v);
+
+void __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(unsigned char* p);
+
+void Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(unsigned char *self);
+
+void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(unsigned char *self, unsigned char b);
+
+extern signed char lbl_805541D8[];
+extern float lbl_805541E0[];
+extern float lbl_80495D98[], lbl_80495D9C[];
+#define lbl_805541D8 (*lbl_805541D8)
+#define lbl_80495D98 (*lbl_80495D98)
+#define lbl_80495D9C (*lbl_80495D9C)
+#pragma optimize_for_size on
+void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(Vec *self, int count);
+#pragma optimize_for_size reset
+void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(Vec *self, float *src, int count);
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(u32* p, u8 v);
+
+void MultipleAlpha__Q36nw4hbm3lyt6detailFQ36nw4hbm2ut5ColorUc(volatile unsigned char *dst, volatile unsigned char *src, unsigned char alpha);
+
+void GXClearVtxDesc(void);
+void GXSetVtxDesc(int attr, int type);
+void GXSetVtxAttrFmt(int format, int attr, int count, int type, int frac);
+void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(int normals, int texCoords);
+
+void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5Color(void *, void *, void *, void *, u32 *);
+#pragma push
+#pragma auto_inline off
+#pragma optimization_level 4
+#pragma optimize_for_size on
+void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(void *a, void *b, void *c, void *d, u8 *colors, u8 alpha);
+#pragma pop
+float lbl_80495DA8;
+float lbl_80495DAC;
+char *fn_8043E9C4(char *self);
+
+extern void __dl__FPv(void *);
+void *__dt__Q36nw4hbm2ut12LinkListNodeFv(void *self, int deleting);
+
+extern float lbl_80495DA8;
+extern float lbl_80495DAC;
+extern char lbl_804D3138[];
+extern int PSMTXIdentity(void *);
+extern char __vt__Q36nw4hbm3lyt5Group[];
+void *__dt__Q36nw4hbm3lyt5GroupFv(void *self, int deleting);
+
+void *__dt__Q36nw4hbm3lyt14GroupContainerFv(void *self, int deleting);
+
+#pragma cplusplus on
+extern "C" void AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group(char *self, char *node);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(char *self, void *key);
+
+#pragma cplusplus on
+extern "C" void *fn_8043EF4C(char *self);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8043F548(void *p, int a);
+
+#pragma cplusplus on
+extern "C" void fn_8043F56C(void *p);
+extern "C" void fn_8043F590(DispatchObject *object);
+
+#pragma cplusplus on
+extern "C" void fn_8043F5A4(void *p, int a, int b);
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8043F5C8(void* p);
+
+#pragma cplusplus on
+extern "C" void fn_8043F5E8(char *self);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8043F608(void *p);
+#pragma cplusplus reset
+
+void fn_8043F628(float *out, unsigned char *src);
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+void fn_8043FD74(int *p);
+
+extern int __cntlzw(unsigned int);
+#pragma cplusplus on
+extern "C" void *fn_80440FCC(void *self, int flag);
+#pragma cplusplus reset
+int fn_804417F4(void *p);
+
+int fn_80441808(void *p);
+
+int fn_80441828(void *p);
+
+void fn_80441880(void *self, unsigned int count);
+
+void fn_80441A64(void *self, unsigned char index, void *arg);
+
+extern int GXInitTexObjUserData(unsigned int *object, unsigned int value);
+void fn_80441AE8(char *self, unsigned char index, unsigned int *src);
+
+#pragma cplusplus on
+extern "C" void fn_80442BCC(int arg, DispatchObject *object);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80442BE8(char *self, DispatchObject *object);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80442C68(DispatchObject *object);
+
+#pragma cplusplus on
+extern "C" void fn_80442C7C(char *self);
+
+extern "C" void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
+extern "C" void fn_80442CF4(char *self, void *node);
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+void* fn_80442D28(char* p);
+
+#pragma cplusplus on
+extern "C" void* fn_8043D68C(char* p);
+extern "C" void fn_80442D30(DispatchObject* self, int a, int b);
+#pragma cplusplus reset
+
+void fn_804430E8(char *self, char *entry)
+{
+    void *it = self + 0x14;
+    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(self + 0x10, &it, entry + 4);
+    *(char **)(entry + 0xc) = self;
+}
+
+extern float lbl_80495DE8;
+extern long long fn_80443CE8(void *);
+void fn_80443138(float *dst, char *self, char *other)
+{
+    long long r;
+    float x;
+    float y;
+    float z;
+    float s2;
+    float s3;
+    float zero;
+
+    zero = lbl_80495DE8;
+    dst[0] = zero;
+    dst[1] = zero;
+    dst[2] = zero;
+    dst[3] = zero;
+    r = fn_80443CE8(self);
+    z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
+    x = *(float *)&r;
+    y = *((float *)&r + 1);
+    dst[0] = x;
+    dst[1] = y;
+    s2 = *(float *)(self + 0x4c) + x;
+    s3 = *(float *)(self + 0x50) + y;
+    dst[2] = s2;
+    dst[3] = s3;
+    if (z < zero) {
+        dst[1] = -y;
+        dst[3] = -s3;
+    }
+}
+
+void fn_80443208(int *p)
+{
+    p[0] = -1;
+}
+
+void fn_80443214(void)
+{
+}
+
+unsigned char fn_80443218(void *self, int id)
+{
+    if (id == 0x10) {
+        return ((unsigned char *)self)[0xcd];
+    }
+    ((void (**)(void *, int))(*(void **)self))[13](self, id);
+}
+
+void fn_8044323C(void)
+{
+}
+
+void fn_80443240(void *self, int id, unsigned char value)
+{
+    switch (id) {
+    case 0x10:
+        *((unsigned char *)self + 0xcd) = value;
+        return;
+    default:
+        ((void (**)(void *, int, unsigned char))(*(void **)self))[14](self, id, value);
+        return;
+    }
+}
+
+void fn_80443264(void)
+{
+}
+
+int fn_80443268(void)
+{
+    return 0xFF;
+}
+
+void fn_80443270(void)
+{
+}
+
+#pragma cplusplus on
+extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse)
+{
+    if (EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(object + 0xb4, key))
+        return object;
+    if (recurse) {
+        void **node = *(void ***)(object + 0x14);
+        void **end = (void **)(object + 0x14);
+        for (; node != end; node = (void **)*node) {
+            void **child = node - 1;
+            void *result = ((SearchObject *)child)->slot3C(key, 1);
+            if (result != 0)
+                return result;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus on
+extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse)
+{
+    unsigned char *entry = *(unsigned char **)(object + 0x28);
+    if (entry != 0 && EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(entry + 4, key))
+        return *(void **)(object + 0x28);
+    if (recurse) {
+        void **node = *(void ***)(object + 0x14);
+        void **end = (void **)(object + 0x14);
+        for (; node != end; node = (void **)*node) {
+            void **child = node - 1;
+            void *result = ((SearchObject *)child)->slot40(key, 1);
+            if (result != 0)
+                return result;
+        }
+    }
+    return 0;
+}
+extern "C" void fn_80443864(char *self, int flag)
+{
+    DispatchNode *node = *(DispatchNode **)(self + 0x20);
+    DispatchNode *end = (DispatchNode *)(self + 0x20);
+    for (; node != end; node = node->next) {
+        if (!node->disabled)
+            node->object->slot18(node->id, self);
+    }
+    if ((*(unsigned char *)(self + 0xcf) & 1) || !(flag & 1)) {
+        SearchObject *o = *(SearchObject **)(self + 0x28);
+        if (o != 0)
+            o->slot1C();
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_80443934(SearchObject *self, void *a, int b)
+{
+  char *new_var;
+  self->slot50();
+  new_var = (char *) self;
+  if (b != 0)
+  {
+    void **node = *((void ***) (new_var + 0x14));
+    void **end = (void **) (((char *) self) + 0x14);
+    for (; node != end; node = (void **) (*node))
+    {
+      ((SearchObject *) (node - 1))->slot48(a, b);
+    }
+
+  }
+}
+
+extern "C" void fn_804439C4(DispatchObject2 *object, int arg)
+{
+    object->slot48(0, arg);
+}
+
+#pragma cplusplus on
+extern "C" void fn_804439DC(char *self, DispatchObject *object)
+{
+    DispatchNode *next;
+    DispatchNode *end;
+    SearchObject *o = *(SearchObject **)(self + 0x28);
+    if (o != 0)
+        o->slot14();
+    next = *(DispatchNode **)(self + 0x20);
+    end = (DispatchNode *)(self + 0x20);
+    while (next != end) {
+        DispatchNode *node = next;
+        next = node->next;
+        if (object == 0 || node->object == object) {
+            DispatchNode *it = node;
+            Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(self + 0x1c, &it);
+            node->object = 0;
+            node->id = 0;
+        }
+    }
+}
+extern "C" void fn_80443A7C(char *self, void *node)
+{
+    void *it = self + 0x20;
+    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(self + 0x1c, &it, node);
+}
+
+#pragma cplusplus on
+extern "C" void *fn_80443AB0(unsigned char *object, const void *key)
+{
+    void *r = fn_8043D68C((char *)object + 0x1c);
+    if (r != 0)
+        return r;
+    VObj *e = *(VObj **)(object + 0x28);
+    if (e != 0) {
+        r = e->s20(key);
+        if (r != 0)
+            return r;
+    }
+    return 0;
+}
+
+#pragma cplusplus on
+extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int recurse)
+{
+    Returned *r = (Returned *)fn_8043D68C((char *)object + 0x1c);
+    if (r != 0)
+        r->unk_0xE = (a == 0);
+    VObj *e = *(VObj **)(object + 0x28);
+    if (e != 0)
+        e->s24(key, a);
+    if (recurse) {
+        void **node = *(void ***)(object + 0x14);
+        void **end = (void **)(object + 0x14);
+        for (; node != end; node = (void **)*node) {
+            ((VObj *)(node - 1))->s58(key, a, recurse);
+        }
+    }
+}
+
+#pragma cplusplus on
+#pragma cplusplus reset
+static int mod3(int v)
+{
+    return v % 3;
+}
+
+extern "C" long long fn_80443CE8(void *self)
+{
+    float a;
+    float b;
+    long long r;
+    int m;
+
+    a = lbl_80495DE8;
+    b = lbl_80495DE8;
+    m = ((unsigned char *)self)[0xcc] % 3;
+    switch (m) {
+    case 0:
+        a = lbl_80495DE8;
+        break;
+    case 1:
+        a = -*(float *)((char *)self + 0x4c) * lbl_80495E00;
+        break;
+    case 2:
+        a = -*(float *)((char *)self + 0x4c);
+        break;
+    }
+    switch (m) {
+    case 0:
+        b = lbl_80495DE8;
+        break;
+    case 1:
+        b = -*(float *)((char *)self + 0x50) * lbl_80495E00;
+        break;
+    case 2:
+        b = -*(float *)((char *)self + 0x50);
+        break;
+    }
+    r = *(long long *)&a;
+    *(long long *)&a = r;
+    return r;
+}
+
+#pragma cplusplus on
+class VChild {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C();
+    virtual void *s20(const void *);
+    virtual void s24(const void *, int);
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(const void *, int, int);
+};
+#pragma cplusplus off
+unsigned int fn_80443DE8(void* self)
+{
+    return *(unsigned int*)((char*)self + 0x28);
+}
+#pragma cplusplus on
+class ChildA {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10(int);
+    virtual void s14(int);
+};
+class ChildB {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1C(int);
+};
+class ParentA {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+};
+class ParentB {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1C();
+    virtual void s20();
+};
+class ParentC {
+public:
+    virtual void s08();
+    virtual void s0C();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1C();
+    virtual void s20();
+    virtual void s24();
+    virtual void s28();
+    virtual void s2C();
+    virtual void s30();
+    virtual void s34();
+    virtual void s38();
+    virtual void s3C();
+    virtual void s40();
+    virtual void s44();
+    virtual void s48();
+    virtual void s4C();
+    virtual void s50();
+    virtual void s54();
+    virtual void s58();
+    virtual void s5C();
+    virtual void s60();
+};
+extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
+
+#pragma cplusplus on
+extern "C" void fn_80443918(int arg, ChildA *object)
+{
+    object->s10(arg);
+}
+#pragma cplusplus on
+extern "C" void fn_804436D8(char *self, int arg)
+{
+    if (self[0xcf] & 1) {
+        ((ParentA *)self)->s18();
+        void **node = *(void ***)(self + 0x14);
+        void **end = (void **)(self + 0x14);
+        for (; node != end; node = (void **)*node) {
+            ((ChildA *)(node - 1))->s14(arg);
+        }
+    }
+}
+extern "C" void fn_8044375C(char *self, char *other)
+{
+    if (*(int *)(self + 0xc) != 0 && ((other[0x50] >> 3) & 1)) {
+        long long r;
+        int color;
+        ((ParentC *)self)->s60();
+        color = 0xff00ff;
+        r = fn_80443CE8(self);
+        DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(&r, self + 0x4c, &color);
+    }
+}
+
+extern "C" void fn_804437D8(char *self, unsigned int flags)
+{
+    ((ParentB *)self)->s20();
+    if ((self[0xcf] & 1) || !(flags & 1)) {
+        void **node = *(void ***)(self + 0x14);
+        void **end = (void **)(self + 0x14);
+        for (; node != end; node = (void **)*node) {
+            ((ChildB *)(node - 1))->s1C(flags);
+        }
+    }
+}
+#pragma cplusplus reset

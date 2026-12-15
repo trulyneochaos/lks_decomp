@@ -1,0 +1,159 @@
+// snd_SoundArchive.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 6 stand-in files into it;
+// each keeps its own pragmas between #pragma push and #pragma pop.
+
+// --- auto/text_80289E6C.c
+struct Len008 {
+    char pad[8];
+    char str[1];
+};
+
+typedef struct FileInfo8028 {
+    char path[0x18];
+    int offset;
+    int size;
+} FileInfo8028;
+
+extern unsigned int strlen(const char *);
+extern void strncpy(void *, const char *, unsigned int);
+extern void strncat(void *, const char *, unsigned int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern char lbl_8047CED8[];
+
+#pragma push
+extern char lbl_8047CED8[];
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+
+void fn_80289E6C(int *p, int v);
+#pragma pop
+
+// --- auto/text_80289EC4.c
+#pragma push
+void fn_8028B58C(void* p);
+void Shutdown__Q34nw4r3snd12SoundArchiveFv(char* p);
+
+void fn_80289EDC(void* self);
+
+void fn_8028B5FC(void* p);
+void fn_80289EE4(void* self);
+
+void fn_8028B66C(void* p);
+void fn_80289EEC(void* self);
+
+void fn_8028B800(void* p);
+void fn_80289EF4(void* self);
+
+void fn_8028BCB0(void* p, void* q, void* r);
+void fn_80289EFC(void* self, void* arg) {
+    fn_8028BCB0(*(char**)((char*)self + 4), *(void**)(*(char**)((char*)self + 4) + 0x34), arg);
+}
+
+void fn_8028B6E0(void* p);
+void fn_80289F0C(void* self) {
+    fn_8028B6E0(*(char**)((char*)self + 4));
+}
+
+void fn_8028A814(void* p);
+void fn_80289F14(void* self) {
+    fn_8028A814(*(char**)((char*)self + 4));
+}
+
+void fn_8028A96C(void* p);
+void fn_80289F1C(void* self) {
+    fn_8028A96C(*(char**)((char*)self + 4));
+}
+
+void fn_8028AC50(void* p);
+void fn_80289F24(void* self) {
+    fn_8028AC50(*(char**)((char*)self + 4));
+}
+
+void fn_8028AD5C(void* p);
+void fn_80289F2C(void* self) {
+    fn_8028AD5C(*(char**)((char*)self + 4));
+}
+
+void fn_8028AE88(void* p);
+void fn_80289F34(void* self) {
+    fn_8028AE88(*(char**)((char*)self + 4));
+}
+
+void fn_8028B074(void* p);
+void fn_80289F3C(void* self) {
+    fn_8028B074(*(char**)((char*)self + 4));
+}
+
+void fn_8028B4D8(void* p);
+void fn_80289F44(void* self) {
+    fn_8028B4D8(*(char**)((char*)self + 4));
+}
+
+void fn_8028AAD8(void* p);
+void fn_80289F4C(void* self) {
+    fn_8028AAD8(*(char**)((char*)self + 4));
+}
+
+void fn_8028AF84(void* p);
+void fn_80289F54(void* self) {
+    fn_8028AF84(*(char**)((char*)self + 4));
+}
+
+typedef void (*Fn8028A1DC)(void *, int, int, char *, int, int);
+typedef int (*Fn8028B170)(void *, void *, void *);
+
+void fn_80289F5C(void* self) {
+    fn_8028B170(*(char**)((char*)self + 4));
+}
+
+void fn_8028B30C(void* p);
+void fn_80289F64(void* self) {
+    fn_8028B30C(*(char**)((char*)self + 4));
+}
+
+void fn_8028B970(void* p);
+void fn_80289F6C(void* self) {
+    fn_8028B970(*(char**)((char*)self + 4));
+}
+
+void fn_8028BAFC(void* p);
+void fn_80289F74(void* self) {
+    fn_8028BAFC(*(char**)((char*)self + 4));
+}
+#pragma pop
+
+// --- auto/text_80289F7C.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8028A1DC.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_8028A30C.c
+// fn_8028A30C: file-info lookup helper; declaration moved to the top of the file
+#pragma push
+extern int fn_8028B170(void *p, const char *name, FileInfo8028 **fileInfo);
+
+#pragma pop
+
+// --- auto/text_8028A43C.c
+#pragma push
+void fn_8028A43C(int self, char *name)
+{
+    unsigned int len = strlen(name);
+    char *end;
+    unsigned int n = len;
+
+    end = name + len;
+    if (end[-1] != '/') {
+        *(char *)(self + 8 + len) = '/';
+        n = len + 1;
+    }
+    if (n >= 0x100) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x173, lbl_8047CED8 + 0x5b);
+    }
+    *(char *)(self + 8 + n) = 0;
+    strncpy((char *)(self + 8), name, len);
+}
+#pragma pop
