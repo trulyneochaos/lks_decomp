@@ -305,5 +305,9 @@ void fn_802FB988(unsigned char *self)
 
 // --- auto/text_802FC34C.c
 #pragma push
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_80488FE7[];
+#pragma inline_depth off
+#define IsValidPtr IsValidPtr2
 
 #pragma pop
