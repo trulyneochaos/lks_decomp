@@ -1777,7 +1777,7 @@ int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id)
 
 extern int CreateItemByID(unsigned int, unsigned int, void *, unsigned int);
 extern void DeleteItemByID(unsigned int);
-extern unsigned char DirtyFlag_8055835D[];
+extern unsigned char DirtyFlag_8055835D_1[];
 #pragma sdata_threshold 8
 int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
 {
