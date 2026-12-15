@@ -3,6 +3,7 @@ extern char lbl_805573B8[4];
 extern char lbl_805573C0[4];
 extern int ParseConfBuf(void*, void*);
 extern unsigned char DirtyFlag_8055835D;
+extern unsigned int ItemIDMaxPlus1;
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -1555,9 +1556,8 @@ unsigned int SCCheckStatus(void)
             if (ConfBuf_805103A0 != *(unsigned char **)(Control_80510200 + 0x16c)) {
                 memcpy(ConfBuf_805103A0, *(void **)(Control_80510200 + 0x16c), 0x4000);
             }
-            *(unsigned char *)&DirtyFlag_8055835D = 0;
+            DirtyFlag_8055835D = 0;
             OSRestoreInterrupts(l2);
-            return 0;
         } else {
             int l2 = OSDisableInterrupts();
             unsigned char *buf = *(unsigned char **)(Control_80510200 + 0x16c);
@@ -1567,11 +1567,11 @@ unsigned int SCCheckStatus(void)
                 memcpy(buf + 0x3ffc, lbl_805573C0, 4);
             }
             *(unsigned short *)(buf + 6) = 8;
-            *(unsigned char *)&DirtyFlag_8055835D = 0;
+            DirtyFlag_8055835D = 0;
             OSRestoreInterrupts(l2);
             BgJobStatus_80558348 = 0;
-            return 0;
         }
+        return 0;
     }
     OSRestoreInterrupts(level);
     return status;
