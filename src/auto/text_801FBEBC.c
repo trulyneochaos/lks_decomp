@@ -35,7 +35,7 @@ static Sub *set_slot(Sub *s, int v)
 }
 
 typedef struct {
-    unsigned short unk[0x3a];
+    unsigned short unk[0x3c];
     unsigned short v;
 } ObjHdr;
 
