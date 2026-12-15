@@ -17,7 +17,14 @@ extern void fn_8005924C(void *, float);
 extern void fn_80095B10(int, void *, int);
 extern void fn_80058B80(void *);
 
+typedef struct { float x, y, z; } Vec3;
+
 static inline void copyv(float *d, const float *s)
+{
+    *(Vec3 *)d = *(const Vec3 *)s;
+}
+
+static inline void copyv_old(float *d, const float *s)
 {
     *(unsigned short *)d = *(const unsigned short *)s;
     *(unsigned short *)((char *)d + 2) = *(const unsigned short *)((const char *)s + 2);
