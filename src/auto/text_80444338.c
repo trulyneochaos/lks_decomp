@@ -313,9 +313,8 @@ extern "C" void fn_804446F8(char *self, int deleting)
         (*(DtorObj **)(self + 0xe0))->v0();
         (*(DtorObj **)(self + 0xe0))->v1();
         float f2 = (float)(MEMGetArena() - 0x80000000u);
-        double d = *(double *)(*(char **)(self + 0xe0) + 0x5e18);
-        *(float *)(self + 0xe4) = (float)((double)((float)(MEMGetArena() - 0x80000000u)) - d);
         *(float *)(self + 0xe8) = f2;
+        *(float *)(self + 0xe4) = (float)((double)f2 - *(double *)(*(char **)(self + 0xe0) + 0x5e18));
     }
     if (*(void **)(self + 0x28) != 0 && *(unsigned char *)(*(char **)(self + 0x28) + 0x54) == 0) {
         (*(DtorObj **)(self + 0x28))->v2();
