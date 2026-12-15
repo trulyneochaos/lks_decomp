@@ -35,7 +35,13 @@ int fn_80220D7C(char *self)
     if (idx == 2) {
         name = (char *)p[1];
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80475E00.n[idx]);
+        const char *names[4];
+        const char *q = (const char *)&lbl_80475E00;
+        names[0] = ((const char *const *)q)[0];
+        names[1] = ((const char *const *)q)[1];
+        names[2] = ((const char *const *)q)[2];
+        names[3] = ((const char *const *)q)[3];
+        sprintf(buf, lbl_8049D6D8, names[idx]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
