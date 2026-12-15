@@ -2850,6 +2850,37 @@ void InitFlushCallback(int a)
     _wcb[0x10] = 4;
 }
 
+int WUDiSaveDeviceToNand(void)
+{
+    unsigned char *node;
+    unsigned char count;
+    int status;
+    int r;
+
+    r = SCCheckStatus();
+    if (-(unsigned int)(r ^ 1) >> 31)
+        return 0x16;
+
+    memset(_scArray + 1, 0, 0x2bc);
+    count = _wcb[0x12];
+    _scArray[0] = count;
+
+    count = 0;
+    node = *(unsigned char **)(_wcb + 0x64);
+    while (node != 0) {
+        memcpy(_scArray + 1 + count * 0x46, *(unsigned char **)node + 0x40, 6);
+        memcpy(_scArray + 1 + count * 0x46 + 6, *(unsigned char **)node, 0x40);
+        node = *(unsigned char **)(node + 8);
+        count++;
+    }
+
+    fn_8042939C(lbl_804D0A7C, count);
+    status = SCSetBtDeviceInfoArray(_scArray);
+    if (status != 0)
+        return 0x19;
+    return 0x16;
+}
+
 extern unsigned char __WUDHandlerStack[];
 extern void SyncHandler(void);
 int SyncHandler0(void *arg0, void *arg1) {
@@ -2924,6 +2955,45 @@ int WUDiDeleteDevice(void)
 extern void DeleteAllHandler_80425478(void);
 int DeleteAllHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, DeleteAllHandler_80425478, __WUDHandlerStack + 0x1000);
+}
+
+extern void WUDStoredLinkKeyCallback(void);
+extern void *WUDiGetDevInfo(void *key);
+int WUDiClearUnregisteredDevice(void)
+{
+    unsigned char *wcb = _wcb;
+    int i;
+    unsigned char *dev;
+    void *info;
+    int level;
+
+    if (wcb[0xe] != 0)
+        return 2;
+    for (i = 0; i < 16; i++) {
+        level = OSDisableInterrupts();
+        if (i >= 0 && i < 10)
+            dev = wcb + i * 0x60 + 0xe4;
+        else
+            dev = wcb + (i - 10) * 0x60 + 0x4a4;
+        OSRestoreInterrupts(level);
+        if (dev[0x59] != 0) {
+            if (dev[0x5c] == 1) {
+                wcb[0xe] = 3;
+                BTM_DeleteStoredLinkKey(dev + 0x40, (int)WUDStoredLinkKeyCallback);
+                dev[0x5c] = 0;
+                return 2;
+            }
+            if (dev[0x5c] != 3) {
+                info = WUDiGetDevInfo(dev + 0x40);
+                if (info != 0) {
+                    level = OSDisableInterrupts();
+                    memset(info, 0, 0x60);
+                    OSRestoreInterrupts(level);
+                }
+            }
+        }
+    }
+    return 3;
 }
 
 extern void EnableStackHandler(void);
@@ -3599,6 +3669,43 @@ void fn_8042C6A8(int index, int result)
         p[0x522] = 0;
     }
     p[0x51f] = 0;
+}
+
+extern char lbl_80557518[];
+extern char lbl_804D1AD8[];
+extern void OSPanic(char*, int, char*, ...);
+extern char lbl_80557518[8];
+void TPLBind(unsigned int* d)
+{
+    unsigned short i;
+    if (d[0] != 0x20AF30) {
+        OSPanic(lbl_80557518, 0x19, lbl_804D1AD8);
+    }
+    d[2] = d[2] + (unsigned int)d;
+    for (i = 0; i < d[1]; i++) {
+        unsigned char* e = (unsigned char*)d[2] + i * 8;
+        if (*(unsigned int*)e != 0) {
+            unsigned char* h;
+            *(unsigned char**)e = (unsigned char*)d + *(unsigned int*)e;
+            h = (unsigned char*)*(unsigned int*)((unsigned char*)d[2] + i * 8);
+            if (h[0x23] == 0) {
+                *(unsigned char**)(h + 8) = (unsigned char*)d + *(unsigned int*)(h + 8);
+                h = (unsigned char*)*(unsigned int*)((unsigned char*)d[2] + i * 8);
+                h[0x23] = 1;
+            }
+        }
+        e = (unsigned char*)d[2] + i * 8;
+        if (*(unsigned int*)(e + 4) != 0) {
+            unsigned char* c;
+            *(unsigned char**)(e + 4) = (unsigned char*)d + *(unsigned int*)(e + 4);
+            c = (unsigned char*)*(unsigned int*)(((unsigned char*)d[2] + i * 8) + 4);
+            if (c[2] == 0) {
+                *(unsigned char**)(c + 8) = (unsigned char*)d + *(unsigned int*)(c + 8);
+                c = (unsigned char*)*(unsigned int*)(((unsigned char*)d[2] + i * 8) + 4);
+                c[2] = 1;
+            }
+        }
+    }
 }
 
 int TPLGet(unsigned char* p, unsigned int idx)
