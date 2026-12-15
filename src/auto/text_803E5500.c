@@ -1541,6 +1541,40 @@ void SCInit(void)
         BgJobStatus_80558348 = 2;
 }
 
+unsigned int SCCheckStatus(void)
+{
+    int level = OSDisableInterrupts();
+    unsigned char status = BgJobStatus_80558348;
+    if (status == 3) {
+        int r;
+        BgJobStatus_80558348 = 1;
+        OSRestoreInterrupts(level);
+        r = ParseConfBuf(*(void **)(Control_80510200 + 0x16c), *(void **)(Control_80510200 + 0x17c));
+        if (r == 0) {
+            int l2 = OSDisableInterrupts();
+            if (ConfBuf_805103A0 != *(unsigned char **)(Control_80510200 + 0x16c)) {
+                memcpy(ConfBuf_805103A0, *(void **)(Control_80510200 + 0x16c), 0x4000);
+            }
+            DirtyFlag_8055835D[0] = 0;
+            OSRestoreInterrupts(l2);
+            return status;
+        } else {
+            int l2 = OSDisableInterrupts();
+            unsigned char *buf = *(unsigned char **)(Control_80510200 + 0x16c);
+            memset(buf, 0, 0x4000);
+            memcpy(buf, lbl_805573B8, 4);
+            memcpy(buf + 0x3ffc, lbl_805573C0, 4);
+            *(unsigned short *)(buf + 6) = 8;
+            DirtyFlag_8055835D[0] = 0;
+            OSRestoreInterrupts(l2);
+            BgJobStatus_80558348 = 0;
+            return status;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return status;
+}
+
 int SCReloadConfFileAsync(unsigned char *buf, unsigned int size, void *callback)
 {
     if (size < 0x4000)
@@ -1576,14 +1610,6 @@ int SCReloadConfFileAsync(unsigned char *buf, unsigned int size, void *callback)
 extern void ReadCallbackFromReload(int);
 void CloseCallbackFromReload(int);
 #pragma push
-#pragma sdata_threshold 0
-#pragma push
-#pragma sdata_threshold 8
-void FinishFromReload(void);
-#pragma push
-#pragma sdata_threshold 0
-#pragma push
-#pragma sdata_threshold 8
 int NANDReadAsync(int *, void *, void *, int, int *);
 #pragma push
 void OpenCallbackFromReload(int result, void *block)
@@ -1658,8 +1684,6 @@ void FinishFromReload(void)
     unsigned char *ctrl;
     int result;
 
-    extern unsigned char lbl_805573B8[];
-    extern unsigned char lbl_805573C0[];
     ctrl = (unsigned char *) Control_80510200;
     ctrl[0x15a] = ctrl[0x15a] + 1;
     if (ctrl[0x15a] < 2)
@@ -1677,8 +1701,8 @@ void FinishFromReload(void)
         else
         {
             memset(*(void **)(ctrl + 0x16c), 0, 0x4000);
-            memcpy(*(void **)(ctrl + 0x16c), lbl_805573B8, 4);
-            memcpy(*(unsigned char **)(ctrl + 0x16c) + 0x3ffc, lbl_805573C0, 4);
+            memcpy(*(void **)(ctrl + 0x16c), "@2159", 4);
+            memcpy(*(unsigned char **)(ctrl + 0x16c) + 0x3ffc, "@2160", 4);
             *(unsigned short *)(*(unsigned char **)(ctrl + 0x16c) + 6) = 8;
             *(int *)(ctrl + 0x17c) = *(int *)(ctrl + 0x174);
         }
