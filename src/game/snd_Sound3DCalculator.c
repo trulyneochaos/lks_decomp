@@ -75,6 +75,20 @@ extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern double pow(double, double);
 extern float lbl_8055D048;
 extern float lbl_8055D04C;
+extern double lbl_8055D058;
+extern double lbl_8055D060;
+
+typedef struct {
+    float x, y, z;
+} VEC3x;
+
+static inline void VEC3Sub(VEC3x *dst, const VEC3x *a, const VEC3x *b)
+{
+    dst->x = a->x - b->x;
+    dst->y = a->y - b->y;
+    dst->z = a->z - b->z;
+}
+#define NPANIC_MSG(p) nullptr
 void fn_80287FCC(void *mgr, void *listener, void *param, float *volume, int *priority)
 {
     float vec[3];
