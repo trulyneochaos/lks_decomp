@@ -26,23 +26,24 @@ static inline float getVal(AnimCtrl *ctrl, float *p)
 
     if (n != 0 && n->type == 0) {
         OSReport(lbl_80466F10);
-    }
-    if (n->type != 4) {
         goto node;
     }
-    {
+    if (n->type == 4) {
         int idx = ctrl != 0 ? n->idx : -1;
+        AnimNode *b = ctrl->nodes + idx;
 
-        a = (AnimNode *)((char *)ctrl->nodes + idx * 8);
-        goto check;
-    }
-node:
-    a = n;
-check:
-    if (a->type == 3) {
-        v = a->f;
+        if (b->type == 3) {
+            v = b->f;
+        } else {
+            v = lbl_8055A80C;
+        }
     } else {
-        v = lbl_8055A80C;
+    node:
+        if (n->type == 3) {
+            v = n->f;
+        } else {
+            v = lbl_8055A80C;
+        }
     }
     return v;
 }
