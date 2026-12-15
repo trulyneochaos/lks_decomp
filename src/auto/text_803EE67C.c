@@ -2196,6 +2196,7 @@ extern void* GKI_getbuf(int);
 extern void* bta_sys_sendmsg(void*);
 extern unsigned char lbl_804C9738[];
 extern void fn_803EBD30(void**);
+extern char lbl_804C9A18[];
 void bta_hh_clean_up_kdev(unsigned char* p) {
     unsigned char v;
     if (p[0x16] != 0xff)
