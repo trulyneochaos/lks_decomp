@@ -76,7 +76,8 @@ int fn_8028CFBC(int unused, void *p)
         if (fn_80289F3C(p, i, &a)) {
             for (k = 0; k < a.count; k++) {
                 if (a.size != 0) {
-                    size = ((size + 0x3f) & ~0x1f) + ((a.size + 3) & ~3);
+                    size = (size + 0x3f) & ~0x1f;
+                    size += (a.size + 3) & ~3;
                 }
             }
         }
@@ -212,7 +213,7 @@ int fn_8028E1A4(void *obj, int id)
     S8028E1A4 *self = (S8028E1A4 *)obj;
     int b10[4];
     int b8[2];
-    int b20[16];
+    int b20[4];
     unsigned int i;
     int r;
     char *p;
@@ -233,13 +234,14 @@ int fn_8028E1A4(void *obj, int id)
     for (i = 0; i < (unsigned int)b10[3]; i++) {
         if (fn_80289F74(self->a10, id, i, b8) != 0) {
             S8028E1A4_tbl *t = self->a14;
+            unsigned int idx = b8[0];
             if (t == 0) {
                 fn_8045BED0(lbl_8047D2B8, 0x349, lbl_8047D2B8 + 0x366);
                 p = 0;
-            } else if ((unsigned int)b8[0] >= t->count) {
+            } else if (idx >= t->count) {
                 p = 0;
             } else {
-                p = (char *)t->e[b8[0]].b;
+                p = (char *)t->e[idx].b;
             }
             if (p != 0) {
                 if (fn_80289F64(self->a10, b8[0], b8[1], b20) != 0) {
