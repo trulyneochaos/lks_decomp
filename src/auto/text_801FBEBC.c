@@ -19,9 +19,17 @@ typedef struct {
     char pad[0x8];
 } ObjPre;
 
+static int is_slot(Sub *s)
+{
+    int ok = 0;
+    if (s->kind == 3 && s->value != 0)
+        ok = 1;
+    return ok;
+}
+
 static Sub *set_slot(Sub *s, int v)
 {
-    if (s->kind == 3 && s->value != 0 && *(int *)s->value == 0)
+    if (*(int *)s->value == 0)
         *(int *)((char *)s->value + 4) = v;
     return s;
 }
@@ -45,13 +53,13 @@ int fn_801FBEBC(Node *node, int *arg)
 {
     int id;
     char buf[0x40];
-    const char *names[4];
     int obj;
     int v;
 
     if (node->kind == 0) {
         id = *(int *)((char *)node + 4);
     } else {
+        const char *names[4];
         names[0] = ((const char **)lbl_80473A48)[0];
         names[1] = ((const char **)lbl_80473A48)[1];
         names[2] = ((const char **)lbl_80473A48)[2];
@@ -75,7 +83,7 @@ int fn_801FBEBC(Node *node, int *arg)
     if (set_slot(node->a, 0)->kind == 3) {
         if (*arg > 2) {
             if (set_slot(node->b, obj)->kind == 3) {
-                set_slot(node->c, v)->kind = 3;
+                set_slot(node->c, v);
             }
         }
     }
