@@ -56,16 +56,3 @@ void *fn_8031ED80(void *p, unsigned int id)
     }
     return p;
 }
-typedef struct {
-    char pad0[0xc];
-    float m0[12];
-    float m1[12];
-    float m2[12];
-    float v[12];
-    unsigned char pad_cc[4];
-    unsigned int flags;
-    unsigned char c_d0, c_d1, c_d2, c_d3;
-    unsigned int w_d4;
-    unsigned char c_d8, c_d9;
-    unsigned short h_da;
-} ScnObj;
