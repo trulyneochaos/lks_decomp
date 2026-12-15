@@ -4105,7 +4105,7 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
     return *(unsigned char*)((char*)self + index * 0x68 + 0x62) != 0;
 }
 
-extern char lbl_80554198[];
+extern char *lbl_80554198;
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
@@ -4856,21 +4856,24 @@ void fn_8043CEA8(unsigned char *self, LaytMaterialInfo_8043CEA8 *info, void *mat
     unsigned short i;
     unsigned short count;
     unsigned char *base;
+    unsigned int *offsets;
+    unsigned int *offsetsEnd;
 
     *(void **)(self + 0xc) = info;
     *(int *)(self + 0x14) = 0;
     count = info->count;
-    if (count * 4 == 0)
+    if (count == 0)
         return;
-    *(int *)(self + 0x14) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count * 4);
+    *(int *)(self + 0x14) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 2);
     if (*(int *)(self + 0x14) == 0)
         return;
     base = (unsigned char *)info + 0x14;
-    for (i = 0; i < info->count; i++) {
+    offsets = (unsigned int *)info;
+    offsetsEnd = offsets + info->count;
+    for (i = 0; offsets < offsetsEnd; ++offsets, ++i) {
         void *(*fn)(void *, const char *, unsigned short, int);
         fn = (void *(*)(void *, const char *, unsigned short, int))(*((void ***)material))[3];
-        *(void **)(*(int *)(self + 0x14) + i * 4) =
-            fn(material, (const char *)(base + *(int *)((unsigned char *)info + i * 4)), 0x6d67, 0);
+        *(void **)(*(int *)(self + 0x14) + i * 4) = fn(material, (const char *)(base + *offsets), 0x6d67, 0);
     }
     count = info->texCount;
     *(void **)(self + 0x18) = (void *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 4);
