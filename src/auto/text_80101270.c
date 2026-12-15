@@ -7,7 +7,7 @@ typedef struct {
     void *field_90;
 } Self;
 
-extern void *fn_80106DE8(char *p);
+extern char *fn_80106DE8(char *p);
 extern void fn_80106E2C(float *out, char *p);
 extern float *fn_8020C628(void *q, int idx);
 extern float fn_8007235C(float x);
