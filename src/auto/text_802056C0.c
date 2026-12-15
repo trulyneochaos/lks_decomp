@@ -28,14 +28,6 @@ static int report(int idx, char *buf)
     return 0;
 }
 
-/* (int) conversion via the float->int truncation path, kept as a byte. */
-static int to_byte(int v)
-{
-    char c[8];
-    *(float *)c = (float)v;
-    return (unsigned char)c[4];
-}
-
 int fn_802056C0(int *self)
 {
     int res;
@@ -58,10 +50,10 @@ int fn_802056C0(int *self)
     }
     fn_801164E0(p, res);
     if (self[0] == 1) {
-        v = to_byte((int)*(float *)((char *)self + 4));
+        v = (int)*(float *)((char *)self + 4);
     } else {
         report(self[0], buf);
-        v = to_byte((int)lbl_8055C00C);
+        v = (int)lbl_8055C00C;
     }
     fn_801164E0(p, v);
     return 1;
