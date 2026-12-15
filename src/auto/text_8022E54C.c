@@ -18,13 +18,14 @@ extern int fn_8009BDE8(void *, unsigned int);
 extern void fn_8022E748(void *, unsigned int);
 extern char lbl_80476839[];
 extern char lbl_804A76B8[];
+typedef struct {
+    void *vt;
+} VDummy;
 int fn_8022E54C(unsigned char *self)
 {
     int zero = 0;
     unsigned char *obj;
     void **vp;
-    void **vp2;
-    int v0, v1, v2;
     int t;
 
     fn_8029EE30();
@@ -46,16 +47,15 @@ int fn_8022E54C(unsigned char *self)
         return 0;
     }
     vp = *(void ***)(self + 0x9c);
-    vp2 = (void **)vp[4];
-    v0 = ((int (*)(unsigned char *, int, int))vp2[0])(self + 0x7c, 0x18, 0);
-    *(int *)(self + 0xa0) = v0;
-    v1 = ((int (*)(unsigned char *, int, int))vp2[0])(self + 0x7c, 0x14, 0);
-    *(int *)(self + 0xa4) = v1;
-    v2 = ((int (*)(unsigned char *, int, int))vp2[0])(self + 0x7c, 0x4, 0);
-    *(int *)(self + 0xa8) = v2;
-    t = ((int (*)(unsigned char *, int, int))vp2[0])(self + 0x7c, 0x4, 0);
+    *(int *)(self + 0xa0) = ((int (*)(unsigned char *, int, int))vp[4])(self + 0x7c, 0x18, 0);
+    vp = *(void ***)(self + 0x9c);
+    *(int *)(self + 0xa4) = ((int (*)(unsigned char *, int, int))vp[4])(self + 0x7c, 0x14, 0);
+    vp = *(void ***)(self + 0x9c);
+    *(int *)(self + 0xa8) = ((int (*)(unsigned char *, int, int))vp[4])(self + 0x7c, 0x4, 0);
+    vp = *(void ***)(self + 0x9c);
+    t = ((int (*)(unsigned char *, int, int))vp[4])(self + 0x7c, 0x4, 0);
     *(int *)(self + 0xac) = t;
-    if (v0 == 0 || v1 == 0 || v2 == 0 || t == 0) {
+    if (*(int *)(self + 0xa0) == 0 || *(int *)(self + 0xa4) == 0 || *(int *)(self + 0xa8) == 0 || t == 0) {
         OSReport(lbl_80476839 + 0x5b, 0x47, lbl_80476839 + 0x4a, lbl_804A76B8,
                  *(int *)(self + 0xa0), *(int *)(self + 0xa4), *(int *)(self + 0xa8), *(int *)(self + 0xac));
         return 0;
