@@ -12,6 +12,7 @@ extern float kp_err_dist_min;
 extern float kp_dist_vv1_80558440;
 extern unsigned short kp_ah_circle_ct;
 typedef struct { float x; float y; } KVec2;
+typedef struct { unsigned char pad[8]; signed char flag; } KPADSlot;
 extern KVec2 Vec2_0_80558438;
 extern float lbl_8055843C;
 extern float lbl_8055F7D0;
@@ -3100,77 +3101,95 @@ void reset_kpad(unsigned char *self)
 {
     float *p = (float *)self;
     unsigned char *b;
-    unsigned char *end;
     int i;
     unsigned short mask;
-    KVec2 v0, v1;
+    unsigned short ct;
+    float f5, f6, f2, f0, f1;
+    unsigned int u0, u1, u2, u3;
 
     self[0x51d] = 0;
     mask = *(unsigned short *)(self + 0x4d0);
-    p[0x4f4 / 4] = lbl_8055F7D0 + kp_err_outside_frame;
-    p[0x4fc / 4] = lbl_8055F7D4 - kp_err_outside_frame;
+    f6 = lbl_8055F7D0;
+    f5 = lbl_8055F7D4;
+    p[0x4f4 / 4] = f6 + kp_err_outside_frame;
+    p[0x4fc / 4] = f5 - kp_err_outside_frame;
     p[0x4f8 / 4] = lbl_8055F7D8 + kp_err_outside_frame;
     p[0x500 / 4] = lbl_8055F7DC - kp_err_outside_frame;
-    p[0x504 / 4] = lbl_8055F7D4 / kp_err_dist_speed;
-    p[0x508 / 4] = lbl_8055F7D0 / kp_err_dist_speed;
+    p[0x504 / 4] = f5 / kp_err_dist_speed;
+    p[0x508 / 4] = f6 / kp_err_dist_speed;
     p[0x50c / 4] = kp_ah_circle_radius * kp_ah_circle_radius;
     p[0x514 / 4] = kp_err_dist_min;
-    p[0x510 / 4] = kp_dist_vv1_80558440;
-    *(float *)(self + 0x490) = kp_dist_vv1_80558440 / p[0xa4 / 4];
-    self[0x8] = 0;
-    self[0x4] = 0;
-    self[0x0] = 0;
+    f2 = lbl_8055F7C0;
+    f0 = kp_dist_vv1_80558440;
+    u0 = *(unsigned int *)(self + 0xb0);
+    u1 = *(unsigned int *)(self + 0xb4);
+    f1 = f0 / p[0xa4 / 4];
+    p[0x510 / 4] = f0;
+    *(unsigned int *)(self + 0x8) = 0;
+    *(unsigned int *)(self + 0x4) = 0;
+    *(unsigned int *)(self + 0x0) = 0;
     *(unsigned short *)(self + 0x4cc) = 0;
     *(unsigned short *)(self + 0x4ce) = mask;
     self[0x5e] = 0;
     self[0x4ca] = 0;
 
-    v0.x = lbl_8055F7D4;
-    v0.y = lbl_8055F7C0;
-    v1.x = lbl_8055F7C0;
-    v1.y = lbl_8055F7D4;
-    *(KVec2 *)(self + 0x4b8) = v0;
-    *(KVec2 *)(self + 0x28) = v0;
-    *(KVec2 *)(self + 0x20) = v0;
-    *(KVec2 *)(self + 0x30) = v1;
-    *(KVec2 *)(self + 0x4b0) = v0;
-    *(KVec2 *)(self + 0x34) = v0;
-    *(KVec2 *)(self + 0x38) = v1;
-    *(KVec2 *)(self + 0x14) = v1;
-    *(KVec2 *)(self + 0xc) = v1;
-    *(float *)(self + 0x10) = lbl_8055F7D0;
-    *(KVec2 *)(self + 0x3c) = v1;
-    p[0x44 / 4] = lbl_8055F7C0;
-    p[0x54 / 4] = lbl_8055F7D4;
-    p[0x58 / 4] = lbl_8055F7C0;
-    p[0x48 / 4] = p[0xa4 / 4];
-    p[0x50 / 4] = lbl_8055F7C0;
-    p[0x4c / 4] = lbl_8055F7C0;
-    p[0x49c / 4] = p[0xa4 / 4];
-    p[0x4a0 / 4] = kp_dist_vv1_80558440 / p[0xa4 / 4];
-    p[0x490 / 4] = kp_dist_vv1_80558440 / p[0xa4 / 4];
-    p[0x494 / 4] = p[0xb0 / 4];
-    p[0x498 / 4] = p[0xb4 / 4];
-    p[0x18 / 4] = lbl_8055F7D4;
-    p[0x1c / 4] = lbl_8055F7C0;
-    *(KVec2 *)(self + 0x4a4) = v1;
-    *(KVec2 *)(self + 0x4c0) = v0;
-    *(unsigned short *)(self + 0x4c8) = kp_ah_circle_ct;
+    u2 = *(unsigned int *)&Vec2_0_80558438;
+    u3 = *(unsigned int *)&lbl_8055843C;
+    p[0x4b8 / 4] = f5;
+    p[0x4bc / 4] = f2;
+    u0 = *(unsigned int *)(self + 0x4b8);
+    u1 = *(unsigned int *)(self + 0x4bc);
+    *(unsigned int *)(self + 0x28) = u2;
+    *(unsigned int *)(self + 0x2c) = u3;
+    *(unsigned int *)(self + 0x20) = u2;
+    *(unsigned int *)(self + 0x24) = u3;
+    p[0x30 / 4] = f2;
+    p[0x4b0 / 4] = f5;
+    p[0x34 / 4] = f5;
+    p[0x4b4 / 4] = f2;
+    p[0x38 / 4] = f2;
+    u2 = *(unsigned int *)&Vec2_0_80558438;
+    u3 = *(unsigned int *)&lbl_8055843C;
+    p[0x14 / 4] = f2;
+    p[0xc / 4] = f2;
+    p[0x10 / 4] = f6;
+    *(unsigned int *)(self + 0x3c) = u2;
+    *(unsigned int *)(self + 0x40) = u3;
+    u2 = *(unsigned int *)(self + 0x14);
+    u3 = *(unsigned int *)(self + 0x10);
+    p[0x44 / 4] = f2;
+    p[0x54 / 4] = f5;
+    p[0x58 / 4] = f2;
+    p[0x48 / 4] = f1;
+    p[0x50 / 4] = f2;
+    p[0x4c / 4] = f2;
+    p[0x49c / 4] = f1;
+    p[0x4a0 / 4] = f1;
+    p[0x490 / 4] = f1;
+    *(unsigned int *)(self + 0x494) = u0;
+    *(unsigned int *)(self + 0x498) = u1;
+    p[0x18 / 4] = f5;
+    p[0x1c / 4] = f2;
+    u1 = *(unsigned int *)(self + 0xc);
+    *(unsigned int *)(self + 0x4a4) = u1;
+    *(unsigned int *)(self + 0x4a8) = u3;
+    *(unsigned int *)(self + 0x4ac) = u2;
+    u1 = *(unsigned int *)(self + 0x4b8);
+    u0 = *(unsigned int *)(self + 0x4bc);
+    *(unsigned int *)(self + 0x4c0) = u1;
+    *(unsigned int *)(self + 0x4c4) = u0;
+    ct = kp_ah_circle_ct;
+    *(unsigned short *)(self + 0x4c8) = ct;
     *(unsigned short *)(self + 0x10c) = 0;
 
     b = self + 0xe8;
-    end = self + 0xc4;
-    i = 10;
-    do {
-        b[8] = (unsigned char)-1;
+    for (i = 0; i < 10; i++) {
+        *(signed char *)(b + 8) = -1;
         b -= 0xc;
-        i--;
-    } while (i > 0);
-
+    }
     b = self + 0x100;
-    end = self + 0xf4;
     for (i = 0; i < 3; i++) {
-        b[8] = (unsigned char)-1;
+        *(signed char *)(b + 8) = -1;
         b -= 0xc;
     }
 
@@ -3318,48 +3337,48 @@ void calc_acc_horizon(char *self)
     len = (float)sqrt((double)(p[0x4a4/4] * p[0x4a4/4] + p[0x4a8/4] * p[0x4a8/4]));
     if (len == lbl_8055F7C0)
         goto done;
-    if (len <= lbl_8055F7E0) {
-        u = p[0x4a4/4] / len;
-        v = p[0x4a8/4] / len;
-        if (len > lbl_8055F7D4)
-            k = lbl_8055F7E0 - len;
-        else
-            k = len;
-        a = p[0xac/4] * v;
-        b = p[0xa8/4] * u;
-        c = p[0xac/4] * u;
-        d = p[0xa8/4] * v;
-        k = k * kp_acc_horizon_pw;
-        a = b + a;
-        c = c - d;
-        k = k * k;
-        d = k * (a - p[0x4b8/4]);
-        d = d + p[0x4b8/4];
-        c = c - p[0x4bc/4];
-        c = k * c;
-        c = c + p[0x4bc/4];
-        u = (float)sqrt((double)(d * d + c * c));
-        if (u != lbl_8055F7C0) {
-            m = d / u;
-            u = c / u;
-            p[0x4b8/4] = m;
-            p[0x4bc/4] = u;
-            a = m - p[0x4c0/4];
-            b = u - p[0x4c4/4];
-            c = p[0x4c0/4] + kp_ah_circle_pw * a;
-            p[0x4c0/4] = c;
-            a = c - m;
-            d = p[0x4c4/4] + kp_ah_circle_pw * b;
-            p[0x4c4/4] = d;
-            b = d - u;
-            if (a * a + b * b <= p[0x50c/4]) {
-                if (*ct != 0) {
-                    (*ct)--;
-                    return;
-                }
+    if (!(len <= lbl_8055F7E0))
+        goto done;
+    u = p[0x4a4/4] / len;
+    v = p[0x4a8/4] / len;
+    if (len > lbl_8055F7D4)
+        k = lbl_8055F7E0 - len;
+    else
+        k = len;
+    a = p[0xac/4] * v;
+    b = p[0xa8/4] * u;
+    c = p[0xac/4] * u;
+    d = p[0xa8/4] * v;
+    k = k * kp_acc_horizon_pw;
+    a = b + a;
+    c = c - d;
+    k = k * k;
+    d = k * (a - p[0x4b8/4]);
+    d = d + p[0x4b8/4];
+    c = c - p[0x4bc/4];
+    c = k * c;
+    c = c + p[0x4bc/4];
+    u = (float)sqrt((double)(d * d + c * c));
+    if (u != lbl_8055F7C0) {
+        m = d / u;
+        u = c / u;
+        p[0x4b8/4] = m;
+        p[0x4bc/4] = u;
+        a = m - p[0x4c0/4];
+        b = u - p[0x4c4/4];
+        c = p[0x4c0/4] + kp_ah_circle_pw * a;
+        p[0x4c0/4] = c;
+        a = c - m;
+        d = p[0x4c4/4] + kp_ah_circle_pw * b;
+        p[0x4c4/4] = d;
+        b = d - u;
+        if (a * a + b * b <= p[0x50c/4]) {
+            if (*ct != 0) {
+                (*ct)--;
+                return;
             }
-            *ct = kp_ah_circle_ct;
         }
+        *ct = kp_ah_circle_ct;
     }
 done: ;
 }
@@ -3454,56 +3473,57 @@ int select_2obj_first(char *self)
 
 int select_1obj_first(char *self)
 {
+    float f5 = *(float *)(self + 0xb0);
+    float f3 = *(float *)(self + 0xb4);
+    float f0 = *(float *)(self + 0x4b8);
+    float f1 = *(float *)(self + 0x4bc);
+    float f4 = f5 * f0;
+    float f2 = f3 * f0;
+    float k = *(float *)(self + 0x4a0);
+    float dx, dy;
     char *b;
-    float f5, f3, f0, f1, k, f4, f2, dx, dy;
-    f5 = *(float *)(self + 0xb0);
-    f3 = *(float *)(self + 0xb4);
-    f0 = *(float *)(self + 0x4b8);
-    f1 = *(float *)(self + 0x4bc);
-    f4 = f5 * f0;
-    f2 = f3 * f0;
-    k = *(float *)(self + 0x4a0);
     f3 = f3 * f1;
     f1 = f5 * f1;
     dx = (f4 + f3) * k;
     dy = (f2 - f1) * k;
     b = self + 0xc4;
-    if (b >= (char *)0 && 0) { }
-    for (b = self + 0xc4; b < (char *)0; b += 0xc) {
-        float bx, by, x0, y0, x1, y1;
-        if (b[8] != 0)
-            continue;
-        bx = *(float *)(b + 0);
-        by = *(float *)(b + 4);
-        x0 = bx - dx;
-        y0 = by - dy;
-        x1 = bx + dx;
-        y1 = by + dy;
-        if (!(y0 >= *(float *)(self + 0x4f4) && y0 <= *(float *)(self + 0x4fc) &&
-              x0 >= *(float *)(self + 0x4f8) && x0 <= *(float *)(self + 0x500)) &&
-            y1 >= *(float *)(self + 0x4f4) && y1 <= *(float *)(self + 0x4fc) &&
-            x1 >= *(float *)(self + 0x4f8) && x1 <= *(float *)(self + 0x500)) {
-            *(float *)(self + 0x100) = bx;
-            *(float *)(self + 0x104) = by;
-            *(int *)(self + 0x108) = *(int *)(b + 8);
-            *(float *)(self + 0xf4) = x0;
-            *(float *)(self + 0xf8) = y0;
-            *(char *)(self + 0xfc) = 0;
-            *(char *)(self + 0xfd) = -1;
-            return -1;
+    do {
+        if (b[8] == 0) {
+            float bx = *(float *)(b + 0);
+            float by = *(float *)(b + 4);
+            float x0 = bx - dx;
+            float y0 = by - dy;
+            float x1 = bx + dx;
+            float y1 = by + dy;
+            if (y0 >= *(float *)(self + 0x4f4) && y0 <= *(float *)(self + 0x4fc) &&
+                x0 >= *(float *)(self + 0x4f8) && x0 <= *(float *)(self + 0x500)) {
+                if (y1 >= *(float *)(self + 0x4f4) && y1 <= *(float *)(self + 0x4fc) &&
+                    x1 >= *(float *)(self + 0x4f8) && x1 <= *(float *)(self + 0x500))
+                    goto next;
+                *(float *)(self + 0x100) = bx;
+                *(float *)(self + 0x104) = by;
+                *(int *)(self + 0x108) = *(int *)(b + 8);
+                *(float *)(self + 0xf4) = x0;
+                *(float *)(self + 0xf8) = y0;
+                *(char *)(self + 0xfc) = 0;
+                *(char *)(self + 0xfd) = -1;
+                return -1;
+            }
+            if (y1 >= *(float *)(self + 0x4f4) && y1 <= *(float *)(self + 0x4fc) &&
+                x1 >= *(float *)(self + 0x4f8) && x1 <= *(float *)(self + 0x500)) {
+                *(float *)(self + 0xf4) = bx;
+                *(float *)(self + 0xf8) = by;
+                *(int *)(self + 0xfc) = *(int *)(b + 8);
+                *(float *)(self + 0x100) = x1;
+                *(float *)(self + 0x104) = y1;
+                *(char *)(self + 0x108) = 0;
+                *(char *)(self + 0x109) = -1;
+                return -1;
+            }
         }
-        if (y1 >= *(float *)(self + 0x4f4) && y1 <= *(float *)(self + 0x4fc) &&
-            x1 >= *(float *)(self + 0x4f8) && x1 <= *(float *)(self + 0x500)) {
-            *(float *)(self + 0xf4) = bx;
-            *(float *)(self + 0xf8) = by;
-            *(int *)(self + 0xfc) = *(int *)(b + 8);
-            *(float *)(self + 0x100) = x1;
-            *(float *)(self + 0x104) = y1;
-            *(char *)(self + 0x108) = 0;
-            *(char *)(self + 0x109) = -1;
-            return -1;
-        }
-    }
+    next:
+        b += 0xc;
+    } while (b < self + 0xf4);
     return 0;
 }
 
