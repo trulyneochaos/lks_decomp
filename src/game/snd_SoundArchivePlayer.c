@@ -462,16 +462,21 @@ void InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(Unk8028FF54 *p, 
     }
 }
 
+#pragma use_lmw_stmw off
+#pragma optimize_for_size off
+#pragma inline_depth(0)
 int fn_8028FFFC(int *self, char *p, int unused, int arg)
 {
-    int bank[4];
     int ids[2];
-    int info[4];
+    int info[8];
+    int bank[4];
     int *arc;
     int r;
     int b;
 
-    if (IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)self[1]) == 0) {
+    arc = (int *)self[1];
+    r = arc[4] == 0 ? 0 : IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)arc[4]);
+    if (r == 0) {
         return 0;
     }
     arc = (int *)self[1];
@@ -503,7 +508,6 @@ int fn_8028FFFC(int *self, char *p, int unused, int arg)
     __dt__Q44nw4r3snd6detail4BankFv(bank, -1);
     return r;
 }
-
 char lbl_8047D2B8[];
 extern int IsAvailable__Q34nw4r3snd12SoundArchiveCFv(void *);
 extern int fn_8028E1A4(void *, int);
