@@ -1692,17 +1692,18 @@ void cbForStateCheckID1(unsigned int intType)
         } else {
             valid = 0;
         }
-        if (valid) {
-            return;
-        }
-        *(unsigned int *)(executing_80557F10 + 0xc) = 6;
-        MotorState_80557EF0 = 1;
-        if (WaitingForCoverOpen_80557EA4 != 0 || WaitingForCoverClose_80557EA8 != 0) {
-            WaitingForCoverOpen_80557EA4 = 1;
-            OSCreateAlarm((int*)CoverAlarm_804F6A80);
-            OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
-                               (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
-                               (OSAlarmHandler)CoverAlarmHandler);
+        if (!valid) {
+            unsigned int one = 1;
+            *(unsigned int *)(executing_80557F10 + 0xc) = 6;
+            MotorState_80557EF0 = one;
+            if (WaitingForCoverOpen_80557EA4 == 0 && WaitingForCoverClose_80557EA8 == 0) {
+            } else {
+                WaitingForCoverOpen_80557EA4 = one;
+                OSCreateAlarm((int*)CoverAlarm_804F6A80);
+                OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
+                                   (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
+                                   (OSAlarmHandler)CoverAlarmHandler);
+            }
         }
     }
 }
@@ -1711,13 +1712,16 @@ void cbForStateCheckID2(unsigned int intType)
 {
     extern volatile unsigned int CommandInfoCounter_80557E80;
     extern unsigned int NumInternalRetry_80557E98;
+    extern unsigned int Data_80557E94;
     int level;
+    unsigned int offset;
+    unsigned int length;
 
     level = OSDisableInterrupts();
     if (CommandInfoCounter_80557E80 == 0) {
         *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
     } else {
-        *(unsigned int*)((char*)__ErrorInfo + (CommandInfoCounter_80557E80 - 1) * 0x14 + 0x28) = intType;
+        *(unsigned int*)((char*)__ErrorInfo + (*(volatile unsigned int *)&CommandInfoCounter_80557E80 - 1) * 0x14 + 0x28) = intType;
     }
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
@@ -1727,16 +1731,16 @@ void cbForStateCheckID2(unsigned int intType)
     } else if ((intType & 1) != 0) {
         NumInternalRetry_80557E98 = 0;
         LastState = (unsigned int)stateReadingFST;
-        if (bootInfo_80557F08->field_8 > BB2_804F6A00.completed) {
+        if (bootInfo_80557F08->field_8 > *(unsigned int *)((char *)&BB2_804F6A00 + 8)) {
             OSPanic(lbl_80557114, 0x43b, lbl_804C0248);
         }
         DVDLowClearCoverInterrupt(0);
-        StampCommand(1,
-                     BB2_804F6A00.offset >> __DVDLayoutFormat,
-                     ((BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f) & ~0x1f);
+        offset = *(unsigned int *)((char *)&BB2_804F6A00 + 4) >> __DVDLayoutFormat;
+        length = ((*(unsigned int *)((char *)&BB2_804F6A00 + 8) << ~(__DVDLayoutFormat & 1) << 0) + 0x1f) & ~0x1f;
+        StampCommand(1, offset, length);
         DVDLowRead((void *)bootInfo_80557F08->field_38,
-                   ((BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f) & ~0x1f,
-                   BB2_804F6A00.offset >> __DVDLayoutFormat,
+                   ((*(unsigned int *)((char *)&BB2_804F6A00 + 8) << (1 - (__DVDLayoutFormat & 1))) + 0x1f) & ~0x1f,
+                   *(unsigned int *)((char *)&BB2_804F6A00 + 4) >> __DVDLayoutFormat,
                    cbForStateReadingFST);
     } else {
         extern void cbForStateGettingError(void);
@@ -3598,9 +3602,4 @@ extern void __OSPlayTimeRebootThread(void);
 extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 
-extern unsigned int __DVDGameTocBuffer_804F6AE0[0x180];
-extern unsigned char __DVDPartInfoBuffer_804F6B00[0x20];
-extern unsigned int GameToc_80557ED0;
-extern void cbForStateReadingPartitionInfo(unsigned int);
-extern int DVDLowUnencryptedRead(void *, unsigned int, unsigned int, void (*)(unsigned int));
 #pragma pop
