@@ -2080,6 +2080,8 @@ void bta_hh_get_dscp_act(int a) {
     (*(void (**)(int, int))(bta_hh_cb + 0x224))(10, a);
 }
 
+typedef struct bta_hh_maint_msg { unsigned char pad0[6]; unsigned short handle; unsigned short attr; unsigned char pad[4]; unsigned short evt; } bta_hh_maint_msg;
+
 void bta_hh_maint_dev_act(unsigned char* self, unsigned char* o)
 {
     unsigned char buf[16];
