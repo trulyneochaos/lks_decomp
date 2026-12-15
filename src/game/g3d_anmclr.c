@@ -81,9 +81,9 @@ unsigned long fn_802FA3EC(const void *self, int idx)
 {
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x36, lbl_80488FE7 + 0xf, self);
-    if (idx >= *(int *)((char *)self + 0x10))
+    if (idx > *(int *)((char *)self + 0x10) - 1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x37, lbl_80488FE7 + 0x42, idx);
-    return (*(unsigned short **)((char *)self + 0x14))[idx] == 0;
+    return (unsigned short)((*(unsigned short **)((char *)self + 0x14))[idx]) == 0;
 }
 const char *fn_802FA8EC(G3dObj *self)
 {
@@ -150,11 +150,11 @@ void* dtor_802FABF0(void* p) {
     return p;
 }
 
-float fn_802FB5C4(G3dAnmClr *self)
+float fn_802FB5C4(unsigned char *self)
 {
-    if (!IsValidPtr2(self))
+    if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x275, lbl_80488FE7 + 0xf, self);
-    return self->mFrame;
+    return ((float *)(self + 0x18))[0];
 }
 
 #pragma pop
