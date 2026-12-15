@@ -7,7 +7,11 @@ struct Unk80156FC8 {
     unsigned short unkc;
     unsigned short unke;
     unsigned short unk10;
-    char pad12[0xa];
+    unsigned short unk12;
+    unsigned short unk14;
+    unsigned short unk16;
+    unsigned short unk18;
+    unsigned short unk1a;
     unsigned short unk1c;
     unsigned short unk1e;
     unsigned short unk20;
