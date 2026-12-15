@@ -13,7 +13,7 @@ extern "C" char *fn_80100974(void *);
 extern "C" int fn_800FBB5C(void *);
 extern "C" int fn_800F6A9C(void *);
 extern "C" int fn_80104E4C(void *);
-extern "C" int fn_801009C0(void *);
+extern "C" char *fn_801009C0(void *);
 extern "C" int fn_80104E18(void *);
 extern "C" void fn_800FECD8(char *self, char *a2, void *a3, int mode)
 {
