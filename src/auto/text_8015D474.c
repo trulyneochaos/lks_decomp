@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { float x, y, z; } Vec;
+typedef struct { float x, y, z, w; } Vec4;
 extern float lbl_8055AA80, lbl_8055AA98, lbl_8055AAE0, lbl_8055AAE4, lbl_8055AAE8;
 extern float PSVECMag(void *);
 extern void PSVECNormalize(void *, void *);
