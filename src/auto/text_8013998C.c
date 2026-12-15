@@ -15,11 +15,13 @@ extern float lbl_8055A890;
 extern float lbl_8055A894;
 extern char *lbl_80557800;
 extern char *lbl_80557568;
+#pragma use_lmw_stmw on
 void fn_8013998C(char *self)
 {
     char *tbl = (char *)fn_8005FE94(0) + 0x32030;
     void *obj;
     void *slot;
+    float f;
 
     fn_80181F4C(tbl, 0xdc, 0);
     fn_80181F4C(tbl, 0xdd, 0);
@@ -31,9 +33,10 @@ void fn_8013998C(char *self)
         slot = fn_80056614(lbl_80557568, *(short *)(self + 6));
         fn_8014D564(obj, 0x3b, 0);
         fn_8014D564(obj, 0x3c, 0);
-        if (lbl_8055A890 >= fn_8014D8D0(obj))
+        f = fn_8014D8D0(obj);
+        if (f <= lbl_8055A890)
             fn_8014D564(obj, 0x3b, 1);
-        else if (fn_8014D8D0(obj) >= lbl_8055A894)
+        else if (f >= lbl_8055A894)
             fn_8014D564(obj, 0x3c, 1);
         fn_8014D564(obj, 0x43, 0);
         if (slot != 0 && fn_8004F544(slot) == 2)
