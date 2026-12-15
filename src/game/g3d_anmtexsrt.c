@@ -509,7 +509,9 @@ void fn_80307930(unsigned char *self)
 
 // --- auto/text_80307738.c
 #pragma push
-
+#pragma cplusplus on
+typedef void (*FnT)(void *);
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80307930.c
@@ -564,6 +566,27 @@ float fn_80308DB4(unsigned char *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x278, lbl_8048A4CF + 0x12, self);
     return ((float *)(self + 0x18))[0];
 }
+
+#pragma inline_depth off
+#pragma optimize_for_size on
+extern int __fpclassifyf(float);
+void fn_80308EC8(unsigned char *self, float v)
+{
+    int ok = 0;
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x280, lbl_8048A4CF + 0x12, self);
+    if (__fpclassifyf(v) > 2) {
+        if (__fpclassifyf(v) != 1)
+            ok = 1;
+    }
+    if (!ok) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x281, lbl_8048A4CF + 0x2d5, v);
+    }
+    *(float *)(self + 0x1c) = v;
+    if (lbl_8055E3C0 != v && *(int *)(self + 0x30) != 0)
+        ((void (*)(unsigned char *))0x803098DC)(self);
+}
+
 typedef unsigned char u8;
 float fn_80309064(unsigned char *self)
 {
