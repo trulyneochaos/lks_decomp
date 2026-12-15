@@ -8,12 +8,11 @@ typedef struct {
 
 int fn_8018C080(int value, int *out1, int *out2)
 {
-    Div a;
-    Div b;
+    int high = value / 1000;
+    int rem = value - high * 1000;
+    int mid = rem / 100;
 
-    a.d = 1000;
-    b.d = 100;
-    *out1 = (value - (value / a.d) * 1000) / b.d;
-    *out2 = (value - (value / a.d) * 1000) - (*out1) * 100;
-    return *out1;
+    *out1 = mid;
+    *out2 = rem - mid * 100;
+    return mid;
 }
