@@ -4295,7 +4295,7 @@ static char **seqSlotList(char *base, int id)
     return (char **)(base + 0x14334);
 }
 #define seqUnlink(p, s) \
-    { \
+    do { \
         HBMSEQSetState(p, 0); \
         HBMSEQRemoveSequence(p); \
         (p)[0x2e1c] = 0; \
