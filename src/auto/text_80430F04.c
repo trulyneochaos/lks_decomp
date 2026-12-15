@@ -3,6 +3,8 @@ extern unsigned char _speakerVolume;
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+typedef struct { unsigned char data[8]; } LaytMaterialInfo_8043CEA8;
+
 // --- auto/text_803D0CAC.c
 #pragma push
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
@@ -3438,35 +3440,34 @@ extern "C" void fn_804320AC(int **o, unsigned char *a)
 extern void MEMFreeToAllocator(void *, void *);
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_804320C4(void *self, void *arg)
+extern "C" void fn_804320C4(char *self, char *arg)
 {
-    char *end = (char *)arg + 4;
-    void *node = *(void **)((char *)arg + 4);
+    char *end = arg + 4;
+    char *node = *(char **)(arg + 4);
 
     while (node != end) {
-        void *cur = fn_8044A060((char *)self + 0x18, 0);
-        void *match = 0;
+        char *cur = (char *)fn_8044A060(self + 0x18, 0);
         while (cur != 0) {
-            if (*(void **)cur == (char *)node - 4)
+            if (*(char **)cur == node - 4)
                 break;
-            cur = fn_8044A060((char *)self + 0x18, cur);
+            cur = (char *)fn_8044A060(self + 0x18, cur);
         }
         if (cur != 0) {
-            ((void (*)(void *, void *))((void **)*(void **)self)[9])(self, *(void **)((char *)cur + 4));
-            fn_80449FF4((char *)self + 0x18, cur);
+            ((void (*)(char *, char *))((void **)*(void **)self)[9])(self, *(char **)(cur + 4));
+            fn_80449FF4(self + 0x18, cur);
             lbl_80553FF0[0] = lbl_80553FF0[0] - 1;
-            if (*(void **)((char *)self + 0x14) != 0) {
-                MEMFreeToAllocator(*(void **)((char *)self + 0x14), *(void **)((char *)cur + 4));
-                MEMFreeToAllocator(*(void **)((char *)self + 0x14), cur);
+            if (*(char **)(self + 0x14) != 0) {
+                MEMFreeToAllocator(*(void **)(self + 0x14), *(void **)(cur + 4));
+                MEMFreeToAllocator(*(void **)(self + 0x14), cur);
             } else {
-                void *o = *(void **)((char *)cur + 4);
+                char *o = *(char **)(cur + 4);
                 if (o != 0)
-                    ((void (*)(void *, int))((void **)*(void **)o)[7])(o, 1);
+                    ((void (*)(char *, int))((void **)*(void **)o)[7])(o, 1);
                 __dl__FPv(cur);
             }
-            ((void (*)(void *, char *))((void **)*(void **)self)[0x18])(self, (char *)node + 8);
+            ((void (*)(char *, char *))((void **)*(void **)self)[0x18])(self, node + 8);
         }
-        node = *(void **)node;
+        node = *(char **)node;
     }
 }
 #pragma pop
