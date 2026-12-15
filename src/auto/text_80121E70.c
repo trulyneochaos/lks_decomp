@@ -26,6 +26,7 @@ int fn_80121E70(Vec4 *a, Vec4 *b, float f1, float f2, int mode)
     int ok;
     int r;
 
+    ok = 0;
     holder.count = 0;
     __construct_array(&holder.e[0], fn_8009FE58, dtor_800566D4, 8, 0xc4);
     fn_800A04B0((void *)&holder, a, b, f1, mode);
