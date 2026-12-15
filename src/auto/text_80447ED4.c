@@ -54,7 +54,7 @@ typedef struct { float angle, value; } TrigEntry;
 extern TrigEntry lbl_804D3520[];
 extern float lbl_80495E40[];
 extern float lbl_80495E44[];
-typedef struct { float x, y, theta, z; } ColorWheelHdr;
+typedef struct { float x, y, z, a, b, c, d; } ColorWheelHdr;
 typedef struct { float key, scale; } ColorWheelEntry;
 extern ColorWheelEntry lbl_804D4530[];
 
