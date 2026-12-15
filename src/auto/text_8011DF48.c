@@ -2,6 +2,19 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct VT { void (*f[64])(void *, int); } VT;
+#pragma cplusplus on
+struct Obj {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual short v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(int);
+};
 extern void fn_80231580(void *, unsigned short);
 extern void fn_803953F0(void *);
 extern void fn_800503F8(void *);
@@ -16,15 +29,15 @@ extern void fn_802C5084(int);
 extern int lbl_804F0C2C[];
 void fn_8011DF48(char *self)
 {
-    unsigned int i;
     char *p = self + 0x688;
+    unsigned int i;
     char *obj;
     void *r;
     int k;
     int m = 0x10000;
     m -= 1;
     for (i = 0; i < 16; i++, p += 4) {
-        fn_80231580(p, (unsigned short)m);
+        fn_80231580(p, m);
     }
     *(short *)(self + 0x686) = 0;
     if (*(unsigned int *)(self + 0x37c) != 0x3eb) {
@@ -56,8 +69,7 @@ void fn_8011DF48(char *self)
                 }
             }
         }
-        ((void (*)(void *))(*(VT **)self)->f[0x24 / 4])(self);
-        fn_802C5084((short)0);
+        fn_802C5084(((short (*)(void *))(*(VT **)self)->f[0x24 / 4])(self));
         *(signed char *)(self + 0x384) = -1;
     }
 }
