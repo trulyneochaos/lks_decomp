@@ -2341,7 +2341,7 @@ void __AXDSPRequestCallback(void);
 void DSPInit(void);
 unsigned long DSPCheckInit(void);
 void* DSPAddTask(void*);
-#pragma inline_max_size 200
+#pragma inline_max_size 200 noinline
 static inline void __AXOutZeroWords(unsigned int* p, int n, int count)
 {
     int i;
@@ -2410,38 +2410,37 @@ void __AXNextFrame(void*, void*, void*);
 void AIStartDMA(void);
 void __AXOutInit(int mode)
 {
-    __AXOutputBufferMode = mode;
-    __AXDebugSteppingMode = 0;
+    void* rmt[4];
+
     __AXOutFrame = 0;
     __AXAiDmaFrame = 0;
+    __AXOutputBufferMode = mode;
+    __AXDebugSteppingMode = 0;
 
-    memset1(lbl_804FA520 + 0x8e0, 0, 0x480);
+    __AXOutZeroWords((unsigned int*)(lbl_804FA520 + 0x8e0), 9, 0x20);
     DCFlushRange(lbl_804FA520 + 0x8e0, 0x480);
 
-    memset1(lbl_804FA520 + 0x5e0, 0, 0x300);
+    __AXOutZeroWords((unsigned int*)(lbl_804FA520 + 0x5e0), 8, 0x18);
     DCFlushRange(lbl_804FA520 + 0x5e0, 0x300);
 
-    memset1(lbl_804FA520 + 0x40, 0, 0x5a0);
+    __AXOutZeroWords((unsigned int*)(lbl_804FA520 + 0x40), 10, 0x24);
     DCFlushRange(lbl_804FA520 + 0x40, 0x5a0);
 
     __AXOutInitDSP();
     AIRegisterDMACallback((unsigned int)fn_803B7284);
 
+    rmt[0] = lbl_804FA520 + 0x40;
+    rmt[1] = lbl_804FA520 + 0x40 + 0x168;
+    rmt[2] = lbl_804FA520 + 0x40 + 0x2d0;
+    rmt[3] = lbl_804FA520 + 0x40 + 0x438;
     __AXRmtCpuPtr = 0x12;
     __AXRmtDspPtr = 0x12;
     __AXRmtBuffLen = 0xb4;
 
-    {
-        void* rmt[4];
-        rmt[0] = lbl_804FA520 + 0x40;
-        rmt[1] = lbl_804FA520 + 0x40 + 0x168;
-        rmt[2] = lbl_804FA520 + 0x40 + 0x2d0;
-        rmt[3] = lbl_804FA520 + 0x40 + 0x438;
-        if (__AXOutputBufferMode == 1) {
-            __AXNextFrame(lbl_804FA520 + 0x5e0, lbl_804FA520 + 0x8e0 + 0x300, rmt);
-        } else {
-            __AXNextFrame(lbl_804FA520 + 0x5e0, lbl_804FA520 + 0x8e0 + 0x180, rmt);
-        }
+    if (__AXOutputBufferMode == 1) {
+        __AXNextFrame(lbl_804FA520 + 0x5e0, lbl_804FA520 + 0x8e0 + 0x300, rmt);
+    } else {
+        __AXNextFrame(lbl_804FA520 + 0x5e0, lbl_804FA520 + 0x8e0 + 0x180, rmt);
     }
 
     __AXOutDspReady = 1;
