@@ -4757,7 +4757,7 @@ extern void fn_803B700C(unsigned short);
 extern void fn_803B7014(int);
 extern void fn_803B701C(int);
 extern unsigned char SCGetSoundMode(void);
-extern unsigned char lbl_80495A18[];
+  extern float lbl_80495A18[];
 extern unsigned char SCGetSoundMode();
 extern void fn_8043469C(void (*)(void));
 void fn_80435E18(unsigned char *self)
