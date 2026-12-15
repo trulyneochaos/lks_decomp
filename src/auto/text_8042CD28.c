@@ -3634,3 +3634,14 @@ void __THPPrepBitStream(void);
 void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
 void __THPDecompressiMCURowNxN(void);
+
+extern unsigned char *lbl_804D1B00[];
+extern char *lbl_804D1B04[];
+static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
+{
+    unsigned int i;
+    for (i = maxlen; i != 0 && *src != '\0'; --i) {
+        *dst++ = *src++;
+    }
+    return maxlen - i;
+}
