@@ -8,7 +8,7 @@ typedef struct {
     struct Entry *unk3c;
     struct Entry *unk40;
     int unk44;
-} Entry;
+} Entry, *EntryPtr;
 
 typedef struct {
     char pad0[0x4];
