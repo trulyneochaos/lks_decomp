@@ -13416,40 +13416,9 @@ auto/text_800F7E28.c:
 	.text       start:0x800F7E28 end:0x800F7E78
 
 THPPlayer/THPAudioDecode.c:
-	extab       start:0x8000F400 end:0x8000F408
-	extabindex  start:0x80033810 end:0x8003381C
-	.text       start:0x800F7E78 end:0x800F7F48
-
-THPPlayer/THPAudioDecode_800F7F48.c:
-	.text       start:0x800F7F48 end:0x800F7F64
-
-THPPlayer/THPAudioDecode_800F7F64.c:
-	extab       start:0x8000F408 end:0x8000F410
-	extabindex  start:0x8003381C end:0x80033828
-	.text       start:0x800F7F64 end:0x800F7FA0
-
-THPPlayer/THPAudioDecode_800F7FA0.c:
-	extab       start:0x8000F410 end:0x8000F418
-	extabindex  start:0x80033828 end:0x80033834
-	.text       start:0x800F7FA0 end:0x800F7FC8
-
-THPPlayer/THPAudioDecode_800F7FC8.c:
-	extab       start:0x8000F418 end:0x8000F420
-	extabindex  start:0x80033834 end:0x80033840
-	.text       start:0x800F7FC8 end:0x800F8074
-
-THPPlayer/THPAudioDecode_800F8074.c:
-	extab       start:0x8000F420 end:0x8000F428
-	extabindex  start:0x80033840 end:0x8003384C
-	.text       start:0x800F8074 end:0x800F8164
-
-THPPlayer/THPAudioDecode_800F8164.c:
-	.text       start:0x800F8164 end:0x800F8178
-
-THPPlayer/THPAudioDecode_800F8178.c:
-	extab       start:0x8000F428 end:0x8000F430
-	extabindex  start:0x8003384C end:0x80033858
-	.text       start:0x800F8178 end:0x800F81BC
+	extab       start:0x8000F400 end:0x8000F430
+	extabindex  start:0x80033810 end:0x80033858
+	.text       start:0x800F7E78 end:0x800F81BC
 
 THPPlayer/THPDraw.cpp:
 	extab       start:0x8000F430 end:0x8000F438
@@ -55097,48 +55066,9 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.sdata      start:0x80557218 end:0x80557220
 
 Runtime.PPCEABI.H/Gecko_ExceptionPPC.c:
-	.text       start:0x803C6094 end:0x803C6180
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C6180.c:
-	extab       start:0x8002C7C4 end:0x8002C7CC
-	extabindex  start:0x8004ABE0 end:0x8004ABEC
-	.text       start:0x803C6180 end:0x803C6330
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C6330.c:
-	extab       start:0x8002C7CC end:0x8002C7D4
-	extabindex  start:0x8004ABEC end:0x8004ABF8
-	.text       start:0x803C6330 end:0x803C64E0
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C64E0.c:
-	extab       start:0x8002C7D4 end:0x8002C7DC
-	extabindex  start:0x8004ABF8 end:0x8004AC04
-	.text       start:0x803C64E0 end:0x803C6A58
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C6A58.c:
-	extab       start:0x8002C7DC end:0x8002C7F0
-	extabindex  start:0x8004AC04 end:0x8004AC10
-	.text       start:0x803C6A58 end:0x803C6F64
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C6F64.c:
-	extab       start:0x8002C7F0 end:0x8002C81C
-	extabindex  start:0x8004AC10 end:0x8004AC1C
-	.text       start:0x803C6F64 end:0x803C711C
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C711C.c:
-	extab       start:0x8002C81C end:0x8002C824
-	extabindex  start:0x8004AC1C end:0x8004AC28
-	.text       start:0x803C711C end:0x803C715C
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C715C.c:
-	.text       start:0x803C715C end:0x803C7260
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C7260.c:
-	extab       start:0x8002C824 end:0x8002C838
-	extabindex  start:0x8004AC28 end:0x8004AC34
-	.text       start:0x803C7260 end:0x803C7660
-
-Runtime.PPCEABI.H/Gecko_ExceptionPPC_803C7660.c:
-	.text       start:0x803C7660 end:0x803C77DC
+	extab       start:0x8002C7C4 end:0x8002C838
+	extabindex  start:0x8004ABE0 end:0x8004AC34
+	.text       start:0x803C6094 end:0x803C77DC
 
 Runtime.PPCEABI.H/GCN_mem_alloc.c:
 	.text       start:0x803C77DC end:0x803C7894
@@ -55214,70 +55144,9 @@ MSL_C/text_803CA7F4.c:
 	.text       start:0x803CA7F4 end:0x803CADF0
 
 MSL_C/printf.c:
-	.text       start:0x803CADF0 end:0x803CB018
-
-MSL_C/printf_803CB018.c:
-	extab       start:0x8002C8F8 end:0x8002C900
-	extabindex  start:0x8004AD54 end:0x8004AD60
-	.text       start:0x803CB018 end:0x803CB2B8
-
-MSL_C/printf_803CB2B8.c:
-	extab       start:0x8002C900 end:0x8002C908
-	extabindex  start:0x8004AD60 end:0x8004AD6C
-	.text       start:0x803CB2B8 end:0x803CB680
-
-MSL_C/printf_803CB680.c:
-	.text       start:0x803CB680 end:0x803CB7A8
-
-MSL_C/printf_803CB7A8.c:
-	extab       start:0x8002C908 end:0x8002C910
-	extabindex  start:0x8004AD6C end:0x8004AD78
-	.text       start:0x803CB7A8 end:0x803CBF78
-
-MSL_C/printf_803CBF78.c:
-	extab       start:0x8002C910 end:0x8002C918
-	extabindex  start:0x8004AD78 end:0x8004AD84
-	.text       start:0x803CBF78 end:0x803CC7D4
-
-MSL_C/printf_803CC7D4.c:
-	extab       start:0x8002C918 end:0x8002C920
-	extabindex  start:0x8004AD84 end:0x8004AD90
-	.text       start:0x803CC7D4 end:0x803CC82C
-
-MSL_C/printf_803CC82C.c:
-	extab       start:0x8002C920 end:0x8002C928
-	extabindex  start:0x8004AD90 end:0x8004AD9C
-	.text       start:0x803CC82C end:0x803CC898
-
-MSL_C/printf_803CC898.c:
-	extab       start:0x8002C928 end:0x8002C930
-	extabindex  start:0x8004AD9C end:0x8004ADA8
-	.text       start:0x803CC898 end:0x803CC960
-
-MSL_C/printf_803CC960.c:
-	extab       start:0x8002C930 end:0x8002C938
-	extabindex  start:0x8004ADA8 end:0x8004ADB4
-	.text       start:0x803CC960 end:0x803CC9D8
-
-MSL_C/printf_803CC9D8.c:
-	extab       start:0x8002C938 end:0x8002C940
-	extabindex  start:0x8004ADB4 end:0x8004ADC0
-	.text       start:0x803CC9D8 end:0x803CCA5C
-
-MSL_C/printf_803CCA5C.c:
-	extab       start:0x8002C940 end:0x8002C948
-	extabindex  start:0x8004ADC0 end:0x8004ADCC
-	.text       start:0x803CCA5C end:0x803CCADC
-
-MSL_C/printf_803CCADC.c:
-	extab       start:0x8002C948 end:0x8002C950
-	extabindex  start:0x8004ADCC end:0x8004ADD8
-	.text       start:0x803CCADC end:0x803CCBB4
-
-MSL_C/printf_803CCBB4.c:
-	extab       start:0x8002C950 end:0x8002C958
-	extabindex  start:0x8004ADD8 end:0x8004ADE4
-	.text       start:0x803CCBB4 end:0x803CCC84
+	extab       start:0x8002C8F8 end:0x8002C958
+	extabindex  start:0x8004AD54 end:0x8004ADE4
+	.text       start:0x803CADF0 end:0x803CCC84
 
 MSL_C/qsort.c:
 	extab       start:0x8002C958 end:0x8002C960
@@ -55897,10 +55766,7 @@ RVL_SDK/kpad/KPAD.c:
 	.text       start:0x8042957C end:0x8042C724
 
 RVL_SDK/tpl/TPL.c:
-	.text       start:0x8042C724 end:0x8042C858
-
-RVL_SDK/tpl/TPL_8042C858.c:
-	.text       start:0x8042C858 end:0x8042C938
+	.text       start:0x8042C724 end:0x8042C938
 
 auto/text_8042C938.c:
 	.text       start:0x8042C938 end:0x8042CA50
