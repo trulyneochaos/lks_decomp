@@ -19,7 +19,7 @@ unsigned char *fn_8006E654(char *self, const char *path, void *obj,
 {
     char work[0xf8];
     int handle;
-    int size = 0;
+    int size;
 
     if (flag != 0) {
         *flag = 0;
@@ -38,7 +38,8 @@ unsigned char *fn_8006E654(char *self, const char *path, void *obj,
             size = *(int *)(work + 0x9c);
             handle = ((int (*)(void *, int))(*((void ***)obj + 4))[2])(obj, size);
         } else {
-            handle = loadSize;
+            size = loadSize;
+            handle = size;
         }
         fn_8006E0C8(work, (int)out);
         fn_8006E0D0(work, handle);
@@ -57,11 +58,10 @@ unsigned char *fn_8006E654(char *self, const char *path, void *obj,
             OSReport(lbl_8045EEF8 + 0x58, lbl_80497C70, path, *(unsigned int *)(work + 0xa0));
             dtor_8006D89C(work, -1);
             return (unsigned char *)self;
-        } else {
-            ((void (*)(void *, int))(*((void ***)obj + 4))[4])(obj, handle);
-            dtor_8006D89C(work, -1);
-            return 0;
         }
+        ((void (*)(void *, int))(*((void ***)obj + 4))[4])(obj, handle);
+        dtor_8006D89C(work, -1);
+        return 0;
     }
     OSReport(lbl_8045EEF8 + 0x66, lbl_80497C70, path);
     dtor_8006D89C(work, -1);
