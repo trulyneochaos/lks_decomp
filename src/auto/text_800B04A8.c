@@ -59,9 +59,12 @@ extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b
         if (lbl_805593F0 == mag)
             continue;
         PSVECNormalize(dir, dir);
-        v[0] = -dir[0] * (maxd - mag) * fn_80117E24(p);
-        v[1] = -dir[1] * (maxd - mag) * fn_80117E24(p);
-        v[2] = -dir[2] * (maxd - mag) * fn_80117E24(p);
+        v[0] = -dir[0] * (maxd - mag);
+        v[1] = -dir[1] * (maxd - mag);
+        v[2] = -dir[2] * (maxd - mag);
+        v[0] *= fn_80117E24(p);
+        v[1] *= v[2] * 0.0f + v[1] * 0.0f + v[1];
+        v[2] *= 1.0f;
         flag = 1;
         pos[0] += v[0];
         pos[1] += v[1];
