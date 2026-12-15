@@ -178,11 +178,11 @@ typedef struct {
 } P80544C58;
 #define G80544C58 ((Global80544C58*)btm_cb)
 typedef struct {
-    unsigned char pad0[0x197a];
-    unsigned char sec_req_enable;
-    unsigned char pad197b[0xb9];
+    unsigned char pad0[0x1934];
     unsigned char (*conn_req_cb)(void *, void *);
-    unsigned char pad1938[0xe7c];
+    unsigned char pad1938[0x42];
+    unsigned char sec_req_enable;
+    unsigned char pad197b[0xe45];
     unsigned char req_bda[6];
     unsigned char req_dc[3];
     unsigned char pad27bd[3];
@@ -2363,22 +2363,21 @@ void btm_sec_conn_req(void *bda, void *dc)
     unsigned char *p;
     unsigned char r;
 
-    if (btm_cb[0x197a] != 0) {
+    if (BTM_CB->sec_req_enable != 0) {
         p = btm_find_dev(bda);
         if (p != 0 && (p[0x76] & 0x10) == 0) {
-            if (btm_cb[0x27c0] >= 4)
+            if (BTM_CB->trace_level >= 4)
                 LogMsg_0(0xd0003, lbl_804CAE40);
             p = GKI_getpoolbuf(2);
-            if (p != 0) {
-                btsnd_hcic_reject_conn(p, bda, 0xf);
+            if (p == 0)
                 return;
-            }
+            btsnd_hcic_reject_conn(p, bda, 0xf);
             return;
         }
     }
     r = 0;
-    if (*(void **)(btm_cb + 0x1934) != 0)
-        r = ((unsigned char (*)(void *, void *))*(void **)(btm_cb + 0x1934))(bda, dc);
+    if (BTM_CB->conn_req_cb != 0)
+        r = BTM_CB->conn_req_cb(bda, dc);
     if (r == 0) {
         p = GKI_getpoolbuf(2);
         if (p == 0)
@@ -2386,8 +2385,8 @@ void btm_sec_conn_req(void *bda, void *dc)
         btsnd_hcic_reject_conn(p, bda, 0xf);
         return;
     }
-    memcpy(btm_cb + 0x27b4, bda, 6);
-    memcpy(btm_cb + 0x27ba, dc, 3);
+    memcpy(BTM_CB->req_bda, bda, 6);
+    memcpy(BTM_CB->req_dc, dc, 3);
     l2c_link_hci_conn_req(bda);
 }
 
@@ -2883,7 +2882,7 @@ extern char lbl_804CB318[];
 void btu_hcif_cmd_timeout(void)
 {
     unsigned char *q;
-    unsigned short opcode;
+    short opcode;
     unsigned char *e;
     unsigned char status[1];
 
@@ -2897,8 +2896,8 @@ void btu_hcif_cmd_timeout(void)
         e = q + *(unsigned short *)(q + 4);
         opcode = e[8] + (e[9] << 8);
         ((void (*)(int, char *, int))LogMsg_1)(0x70001, lbl_804CB318, opcode);
-        if (opcode == 0xd || opcode == 0x401 || opcode == 0x405 || opcode == 0x419 ||
-            opcode == 0x801 || opcode == 0x802) {
+        if (opcode == 0xd || (opcode >= 0x401 && opcode <= 0x405) ||
+            (opcode >= 0x801 && opcode <= 0x802) || opcode == 0x419) {
             status[0] = 31;
             ((void (*)(int, unsigned char *, int))btu_hcif_hdl_command_complete)(opcode, status, 1);
         } else {
