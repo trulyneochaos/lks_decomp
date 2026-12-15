@@ -124,6 +124,9 @@ void fn_80312E84(unsigned int *self, unsigned int *unk, unsigned int count, int 
         step |= 8;
     if (flags & 0x4)
         step |= 0x10;
+        step |= 8;
+    if (flags & 0x4)
+        step |= 0x10;
 
     for (i = 0; i < count; i++) {
         int mtx;
