@@ -67,24 +67,31 @@ int fn_800A3C7C(UnkA *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *o
     int i;
     int found;
     int best;
-    Tri2 local;
+    Tri2 triA;
     Tri2 triB;
     Tri2 triC;
     Tri2 triD;
     Vec3 tmp;
     Vec3 d;
     Face3 *f;
+    float x, y, z;
 
     if (self->v == 0) {
         return 0;
     }
-    local.a.x = self->v->x;
-    local.a.y = self->v->y;
-    local.b.x = rc->a.x;
-    local.b.y = rc->a.y;
-    local.c.x = rc->b.x;
-    local.c.y = rc->b.y;
-    if (!fn_800A7B60(&triB, &triC, &triD, &local)) {
+    triA.a.x = self->v->x;
+    triA.a.y = self->v->y;
+    triA.b.x = rc->a.x;
+    triA.b.y = rc->a.y;
+    triA.c.x = rc->b.x;
+    triA.c.y = rc->b.y;
+    triB.a.x = rc->a.x;
+    triB.a.y = rc->a.y;
+    triC.a.x = rc->a.x;
+    triC.a.y = rc->a.y;
+    triD.a.x = rc->a.x;
+    triD.a.y = rc->a.y;
+    if (!fn_800A7B60(&triA, &triB, &triC, &triD)) {
         return 0;
     }
     found = 0;
@@ -92,10 +99,13 @@ int fn_800A3C7C(UnkA *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *o
     if (f != 0) {
         best = 0;
         for (i = 0; i < self->num; i++, f++) {
-            if (out2 != 0 && fn_800A7830(pos, &local, rc, &tmp)) {
-                d.x = tmp.x - pos->x;
-                d.y = tmp.y - pos->y;
-                d.z = tmp.z - pos->z;
+            if (out2 != 0 && fn_800A7830(pos, &triD, &triC, &tmp)) {
+                x = tmp.x - pos->x;
+                y = tmp.y - pos->y;
+                z = tmp.z - pos->z;
+                d.x = x;
+                d.y = y;
+                d.z = z;
                 if (PSVECMag(&d) < lbl_80559258) {
                     out->x = tmp.x;
                     out->y = tmp.y;
