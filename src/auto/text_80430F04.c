@@ -3833,42 +3833,37 @@ void fn_80432B98(int *self)
 
 void setKpad__Q210homebutton10ControllerFPC11HBMKPadDatab(unsigned char *self, unsigned char *data, int unused)
 {
-    unsigned char *pad = *(unsigned char **)data;
-    if (pad == 0)
-        return;
-    if (unused == 0) {
-        if (pad[0x5c] != 2 || *(unsigned int *)(data + 0xc) != 2) {
-            /* fallthrough */
+    if (*(unsigned char **)data != 0) {
+        unsigned char *pad = *(unsigned char **)data;
+        if (unused == 0) {
+            if (pad[0x5c] == 2 && *(unsigned int *)(data + 0xc) == 2) {
+                *(float *)(self + 8) = *(float *)(data + 4);
+                *(float *)(self + 0xc) = *(float *)(data + 8);
+            }
         } else {
-            *(float *)(self + 8) = *(float *)(data + 4);
-            *(float *)(self + 0xc) = *(float *)(data + 8);
-            return;
+            *(float *)(self + 8) = *(float *)(pad + 0x20);
+            *(float *)(self + 0xc) = *(float *)(pad + 0x24);
+            *(unsigned int *)(self + 0x10) = *(unsigned int *)(pad + 4);
+            *(unsigned int *)(self + 0x14) = *(unsigned int *)(pad + 0);
+            *(unsigned int *)(self + 0x18) = *(unsigned int *)(pad + 8);
+            if (pad[0x5c] == 2 && *(unsigned int *)(data + 0xc) == 2) {
+                unsigned int u0 = *(unsigned int *)(pad + 0x60);
+                unsigned int u1 = *(unsigned int *)(pad + 0x64);
+                unsigned int u2 = *(unsigned int *)(pad + 0x68);
+                if (u0 & 0x800) *(unsigned int *)(self + 0x14) |= 0x800;
+                if (u1 & 0x800) *(unsigned int *)(self + 0x10) |= 0x800;
+                if (u2 & 0x800) *(unsigned int *)(self + 0x18) |= 0x800;
+                if (u0 & 0x10) *(unsigned int *)(self + 0x14) |= 0x10;
+                if (u1 & 0x10) *(unsigned int *)(self + 0x10) |= 0x10;
+                if (u2 & 0x10) *(unsigned int *)(self + 0x18) |= 0x10;
+                if (u0 & 0x1000) *(unsigned int *)(self + 0x14) |= 0x1000;
+                if (u1 & 0x1000) *(unsigned int *)(self + 0x10) |= 0x1000;
+                if (u2 & 0x1000) *(unsigned int *)(self + 0x18) |= 0x1000;
+                if (u0 & 0x8000) *(unsigned int *)(self + 0x14) |= 0x8000;
+                if (u1 & 0x8000) *(unsigned int *)(self + 0x10) |= 0x8000;
+                if (u2 & 0x8000) *(unsigned int *)(self + 0x18) |= 0x8000;
+            }
         }
-        return;
-    }
-    *(float *)(self + 8) = *(float *)(pad + 0x20);
-    *(float *)(self + 0xc) = *(float *)(pad + 0x24);
-    *(unsigned int *)(self + 0x10) = *(unsigned int *)(pad + 4);
-    *(unsigned int *)(self + 0x14) = *(unsigned int *)(pad + 0);
-    *(unsigned int *)(self + 0x18) = *(unsigned int *)(pad + 8);
-    if (pad[0x5c] != 2 || *(unsigned int *)(data + 0xc) != 2)
-        return;
-    {
-        unsigned int u0 = *(unsigned int *)(pad + 0x60);
-        unsigned int u1 = *(unsigned int *)(pad + 0x64);
-        unsigned int u2 = *(unsigned int *)(pad + 0x68);
-        if (u0 & 0x800) *(unsigned int *)(self + 0x14) |= 0x800;
-        if (u1 & 0x800) *(unsigned int *)(self + 0x10) |= 0x800;
-        if (u2 & 0x800) *(unsigned int *)(self + 0x18) |= 0x800;
-        if (u0 & 0x10) *(unsigned int *)(self + 0x14) |= 0x10;
-        if (u1 & 0x10) *(unsigned int *)(self + 0x10) |= 0x10;
-        if (u2 & 0x10) *(unsigned int *)(self + 0x18) |= 0x10;
-        if (u0 & 0x1000) *(unsigned int *)(self + 0x14) |= 0x1000;
-        if (u1 & 0x1000) *(unsigned int *)(self + 0x10) |= 0x1000;
-        if (u2 & 0x1000) *(unsigned int *)(self + 0x18) |= 0x1000;
-        if (u0 & 0x8000) *(unsigned int *)(self + 0x14) |= 0x8000;
-        if (u1 & 0x8000) *(unsigned int *)(self + 0x10) |= 0x8000;
-        if (u2 & 0x8000) *(unsigned int *)(self + 0x18) |= 0x8000;
     }
 }
 
@@ -5239,7 +5234,6 @@ void *fn_8043DB90(void)
 }
 
 char* nandGetHomeDir(void);
-extern float lbl_804959C0[];
 
 extern void wcsncpy(unsigned short *, const unsigned short *, int);
 extern int wcscmp(const unsigned short *, const unsigned short *);
