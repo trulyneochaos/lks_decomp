@@ -3579,7 +3579,6 @@ int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p) {
     return *(int*)(p + 0x24);
 }
 
-void drawLine___Q210homebutton3guiFfffffUcR8_GXColor(float, float, float, float, float, unsigned char *);
 void fn_8043245C(unsigned char *self)
 {
     unsigned char *obj;
