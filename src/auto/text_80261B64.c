@@ -21,6 +21,8 @@ struct Obj80261B64 {
     VT80261B64 *vt;
 };
 
+#define vcall_getId(p) (((VT80261B64 *)(p)->vt)->getId((Obj80261B64 *)(p)))
+
 static inline int has_valid(Obj80261B64 *self)
 {
     Obj80261B64 *found = 0;
