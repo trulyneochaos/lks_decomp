@@ -1827,7 +1827,7 @@ void BTA_DmSearchCancel(void);
 void BTA_DmPinReply(unsigned char* a, int b, unsigned int c, void* d);
 
 #pragma dont_inline on
-unsigned char BTA_DmRemoveDevice(void* a);
+int BTA_DmRemoveDevice(void* a);
 #pragma dont_inline reset
 void BTA_DmSendHciReset(void);
 
@@ -2879,6 +2879,50 @@ void InitFlushCallback(int a)
     _wcb[0x10] = 4;
 }
 
+int WUDiIsSyncDisabled(void)
+{
+    unsigned char *base = _wcb;
+    int level;
+    int i;
+    unsigned char *p;
+
+    level = OSDisableInterrupts();
+    base[0x6eb] = 0;
+    base[0x6ea] = 0;
+    OSRestoreInterrupts(level);
+    BTA_DmSetVisibility(0, 0);
+    if ((signed char)base[0x6e8] == 0)
+        return 0xe;
+    level = OSDisableInterrupts();
+    if (base[0x6e5] == 4) {
+        int tmp;
+        level = OSDisableInterrupts();
+        tmp = base[0x6e4];
+        OSRestoreInterrupts(level);
+        if (tmp == 4)
+            return 0xe;
+    }
+    if (base[0x6e7] != 0) {
+        for (i = 0; i < 0x10; i++) {
+            p = WUDiGetDevByIdx(i);
+            if (p[0x59] == 9) {
+                unsigned char mode[0x10];
+                *(unsigned short *)(mode + 0) = 0;
+                *(unsigned short *)(mode + 2) = 0;
+                *(unsigned short *)(mode + 4) = 1;
+                *(unsigned short *)(mode + 6) = 0;
+                mode[8] = 0;
+                BTM_SetPowerMode(base[0x70a], p + 0x40, (void *)mode);
+                return 1;
+            }
+        }
+    }
+    if ((signed char)base[0x6e8] > 0)
+        base[0x6e8] = (unsigned char)((signed char)base[0x6e8] - 1);
+    *(unsigned short *)(base + 0x748) = 0x32;
+    return 0x1d;
+}
+
 int WUDiSaveDeviceToNand(void)
 {
     unsigned char *node;
@@ -2984,23 +3028,24 @@ int WUDiDeleteDevice(void)
 #pragma global_optimizer off
 void DeleteAllHandler_80425478(void)
 {
+  unsigned char *p = _wcb;
+  unsigned char *q = p;
   int level;
   unsigned char vis;
   int ret;
-  unsigned char *p = _wcb;
-  p[0xc] = 0;
-  switch (p[0xd]) {
+  q[0xc] = 0;
+  switch (q[0xd]) {
   case 0:
     BTA_DmSetVisibility(0, 0);
-    p[0xd] = 2;
+    q[0xd] = 2;
     break;
   case 2:
     break;
   case 1:
-    p[0xd] = WUDiTerminateDevice();
+    q[0xd] = WUDiTerminateDevice();
     break;
   case 3:
-    p[0xd] = WUDiDeleteDevice();
+    q[0xd] = WUDiDeleteDevice();
     break;
   case 4:
     if (SCCheckStatus() != 1u) {
@@ -3009,27 +3054,27 @@ void DeleteAllHandler_80425478(void)
       ret = SCSetBtDeviceInfoArray(p + 0x750);
       ret |= SCSetBtCmpDevInfoArray(p + 0x1d60);
       if (ret != 0) {
-        p[0xd] = 6;
+        q[0xd] = 6;
         SCFlushAsync(DeleteFlushCallback);
       } else {
-        p[0xd] = 8;
+        q[0xd] = 8;
       }
     }
     break;
   case 5:
     level = OSDisableInterrupts();
-    vis = p[0x6ea];
+    vis = q[0x6ea];
     OSRestoreInterrupts(level);
     level = OSDisableInterrupts();
-    p[0x6eb] = 0;
-    p[0x6ea] = vis;
+    q[0x6eb] = 0;
+    q[0x6ea] = vis;
     OSRestoreInterrupts(level);
     BTA_DmSetVisibility(0, vis);
-    OSCancelAlarm(p + 0x710);
-    p[0xd] = 0;
-    if (*(void (**)(int))(p + 8) != 0)
-      (*(void (**)(int))(p + 8))(1);
-    p[0xd] = 0;
+    OSCancelAlarm(q + 0x710);
+    q[0xd] = 0;
+    if (((void (*)(int)) * (void **)(q + 8)) != 0)
+      ((void (*)(int)) * (void **)(q + 8))(1);
+    q[0xd] = 0;
     break;
   case 8:
     break;
@@ -3501,6 +3546,35 @@ void WUDiRegisterDevice(void *addr)
     OSRestoreInterrupts(level);
 }
 
+void WUDiRemoveDevice(void *addr)
+{
+    char *dbg = lbl_804D08E8;
+    unsigned char *base = _wcb;
+    unsigned char *info;
+    int level = OSDisableInterrupts();
+    int result;
+    WUD_DEBUGPrint(dbg + 0x6d8);
+    info = WUDiGetDevInfo(addr);
+    if (info != 0) {
+        WUD_DEBUGPrint(dbg + 0x6f0, info[0x56], info[0x40], info[0x41], info[0x42], info[0x43], info[0x44], info[0x45]);
+        WUD_DEBUGPrint(dbg + 0x728);
+        if (!memcmp(info, dbg + 0x1c4, 0x10)) {
+            WUD_DEBUGPrint(dbg + 0x74c);
+            WUD_DEBUGPrint(dbg + 0x760, info[0x56]);
+            BTA_HhRemoveDev(info[0x56]);
+            WUD_DEBUGPrint(dbg + 0x770, (unsigned char)BTA_DmRemoveDevice(info + 0x40));
+            if (info[0x5b] != 0 && info[0x5b] != 2) {
+                if (info[0x5b] == 4 || info[0x5b] == 5)
+                    base[0x12]--;
+                else
+                    base[0x13]--;
+            }
+            memset(info, 0, 0x60);
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
 void* WUDiGetDevInfo(void* key)
 {
     unsigned char* base = _wcb;
@@ -3838,22 +3912,24 @@ void WUDPowerManagerCallback(unsigned char *pInfo, int pmResult, int pmMode, int
     WUD_DEBUGPrint(dbg + 0xdf8, pmMode);
     info = WUDiGetDevInfo(pInfo);
     if (info == 0) {
-        if (memcmp(_work + 0x40, pInfo, 6) != 0) {
+        if (memcmp(_work + 0x40, pInfo, 6) == 0) {
+            info = _work;
+        } else {
             WUD_DEBUGPrint(dbg + 0xe0c);
             WUD_DEBUGPrint(dbg + 0xe50, pInfo[0], pInfo[1], pInfo[2], pInfo[3], pInfo[4], pInfo[5], pmResult);
             return;
         }
-        info = _work;
     }
     switch (pmResult) {
+    case 0:
+        info[0x59] = 8;
+        break;
     case 2:
     case 3:
         info[0x59] = 9;
         break;
-    case 0:
-        info[0x59] = 8;
-        break;
     }
+    (void)a4;
     WUD_DEBUGPrint(dbg + 0xe50, info[0x40], info[0x41], info[0x42], info[0x43], info[0x44], info[0x45], info[0x59]);
 }
 
