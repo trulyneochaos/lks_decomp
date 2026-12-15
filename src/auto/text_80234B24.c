@@ -11,14 +11,6 @@ typedef struct {
     int f1c;
 } Ctx;
 
-typedef struct {
-    char pad0[0x10];
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-} Ctx2;
-
 extern unsigned long fn_802CC0A0(void);
 extern char *fn_801A2268(void);
 extern int rand(void);
