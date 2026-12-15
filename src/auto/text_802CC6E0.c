@@ -40,6 +40,13 @@ void fn_802CC8D0(char *p, int addr) {
         j++;
     }
 }
+static inline int fn_chk2(char *p, unsigned int idx) {
+    unsigned char f;
+    if ((int)idx < 0 || idx >= *(unsigned int *)(p + 0x10)) return 0;
+    f = *(unsigned char *)(*(int *)(p + 8) + idx);
+    if ((f & 1) && !(f & 2)) return 1;
+    return 0;
+}
 #pragma optimize_for_size reset
 int fn_802CC95C(int a, int b) { return (a + 1) * b; }
 
