@@ -12,6 +12,12 @@ extern float kp_err_dist_min;
 extern float kp_dist_vv1_80558440;
 extern unsigned short kp_ah_circle_ct;
 typedef struct { float x; float y; } KVec2;
+extern KVec2 Vec2_0_80558438;
+extern float lbl_8055843C;
+extern float lbl_8055F7D0;
+extern float lbl_8055F7D4;
+extern float lbl_8055F7D8;
+extern float lbl_8055F7DC;
 extern double sqrt(double x);
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
@@ -3087,6 +3093,91 @@ void fn_80429660(int idx, float a, float b)
     *(float*)(p + 0x9c) = a;
     *(float*)(p + 0xa0) = b;
 }
+
+#pragma push
+#pragma fp_contract off
+void reset_kpad(unsigned char *self)
+{
+    float *p = (float *)self;
+    unsigned char *b;
+    unsigned char *end;
+    int i;
+    unsigned short mask;
+    KVec2 v0, v1;
+
+    self[0x51d] = 0;
+    mask = *(unsigned short *)(self + 0x4d0);
+    p[0x4f4 / 4] = lbl_8055F7D0 + kp_err_outside_frame;
+    p[0x4fc / 4] = lbl_8055F7D4 - kp_err_outside_frame;
+    p[0x4f8 / 4] = lbl_8055F7D8 + kp_err_outside_frame;
+    p[0x500 / 4] = lbl_8055F7DC - kp_err_outside_frame;
+    p[0x504 / 4] = lbl_8055F7D4 / kp_err_dist_speed;
+    p[0x508 / 4] = lbl_8055F7D0 / kp_err_dist_speed;
+    p[0x50c / 4] = kp_ah_circle_radius * kp_ah_circle_radius;
+    p[0x514 / 4] = kp_err_dist_min;
+    p[0x510 / 4] = kp_dist_vv1_80558440;
+    *(float *)(self + 0x490) = kp_dist_vv1_80558440 / p[0xa4 / 4];
+    self[0x8] = 0;
+    self[0x4] = 0;
+    self[0x0] = 0;
+    *(unsigned short *)(self + 0x4cc) = 0;
+    *(unsigned short *)(self + 0x4ce) = mask;
+    self[0x5e] = 0;
+    self[0x4ca] = 0;
+
+    v0.x = lbl_8055F7D4;
+    v0.y = lbl_8055F7C0;
+    v1.x = lbl_8055F7C0;
+    v1.y = lbl_8055F7D4;
+    *(KVec2 *)(self + 0x4b8) = v0;
+    *(KVec2 *)(self + 0x28) = v0;
+    *(KVec2 *)(self + 0x20) = v0;
+    *(KVec2 *)(self + 0x30) = v1;
+    *(KVec2 *)(self + 0x4b0) = v0;
+    *(KVec2 *)(self + 0x34) = v0;
+    *(KVec2 *)(self + 0x38) = v1;
+    *(KVec2 *)(self + 0x14) = v1;
+    *(KVec2 *)(self + 0xc) = v1;
+    *(float *)(self + 0x10) = lbl_8055F7D0;
+    *(KVec2 *)(self + 0x3c) = v1;
+    p[0x44 / 4] = lbl_8055F7C0;
+    p[0x54 / 4] = lbl_8055F7D4;
+    p[0x58 / 4] = lbl_8055F7C0;
+    p[0x48 / 4] = p[0xa4 / 4];
+    p[0x50 / 4] = lbl_8055F7C0;
+    p[0x4c / 4] = lbl_8055F7C0;
+    p[0x49c / 4] = p[0xa4 / 4];
+    p[0x4a0 / 4] = kp_dist_vv1_80558440 / p[0xa4 / 4];
+    p[0x490 / 4] = kp_dist_vv1_80558440 / p[0xa4 / 4];
+    p[0x494 / 4] = p[0xb0 / 4];
+    p[0x498 / 4] = p[0xb4 / 4];
+    p[0x18 / 4] = lbl_8055F7D4;
+    p[0x1c / 4] = lbl_8055F7C0;
+    *(KVec2 *)(self + 0x4a4) = v1;
+    *(KVec2 *)(self + 0x4c0) = v0;
+    *(unsigned short *)(self + 0x4c8) = kp_ah_circle_ct;
+    *(unsigned short *)(self + 0x10c) = 0;
+
+    b = self + 0xe8;
+    end = self + 0xc4;
+    i = 10;
+    do {
+        b[8] = (unsigned char)-1;
+        b -= 0xc;
+        i--;
+    } while (i > 0);
+
+    b = self + 0x100;
+    end = self + 0xf4;
+    for (i = 0; i < 3; i++) {
+        b[8] = (unsigned char)-1;
+        b -= 0xc;
+    }
+
+    self[0x10f] = 0;
+    self[0x51e] = 1;
+}
+#pragma pop
 
 void calc_button_repeat(unsigned char *p, unsigned int port, int dv)
 {
