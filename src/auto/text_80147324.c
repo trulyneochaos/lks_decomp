@@ -40,8 +40,12 @@ int fn_80147324(char *self)
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
         ((void (*)(void *, float *))vt[0xc])(o, v);
-        v[0] = v[0] + f0 * fn_80451410(lbl_8055A8E8 * spd);
-        v[2] = v[2] + f0 * fn_80451478(lbl_8055A8E8 * spd);
+        {
+            float a = v[0] + f0 * fn_80451410(lbl_8055A8E8 * spd);
+            float b = v[2] + f0 * fn_80451478(lbl_8055A8E8 * spd);
+            v[0] = a;
+            v[2] = b;
+        }
         fn_80147A8C(self, (const char *)v, 0);
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
