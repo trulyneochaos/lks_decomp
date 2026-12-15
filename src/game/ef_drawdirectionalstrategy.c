@@ -8,6 +8,8 @@
 
 // --- auto/text_803508E0.c
 #pragma push
+void fn_803506B8(void) {}
+
 void fn_803508E0(void) {}
 #pragma pop
 
@@ -201,38 +203,62 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXSetCurrentMtx(int);
-void fn_80352C94(char *self, void *a, unsigned int flags)
+extern void fn_8035CBD4(float *, void *, float *, void *);
+void fn_80352C94(float *self, void *a, unsigned int flags)
 {
     unsigned int addr = (unsigned int)a;
-    int b4, b3, b1, b2, b5, b6, z;
-    char *obj = *(char **)(self + 0x24);
+    int ok, f1, f2, f3, f4, f5, f6;
 
-    if (!(((addr & 0xff000000) == 0x80000000 != 0) ||
-          ((addr & 0xff800000) == 0x81000000))) {
-        b3 = 1;
+    ok = 1;
+    f1 = 1;
+    f2 = 1;
+    f3 = 1;
+    f4 = 1;
+    f5 = 1;
+    f6 = 1;
+    if ((addr & 0xff000000) == 0x80000000) {
+        f1 = 0;
     }
-
-    b4 = 1; b3 = 1; b1 = 1; b2 = 1; b5 = 1; b6 = 1; z = 1;
-    if ((addr & 0xff000000) == 0x80000000 || (addr & 0xff800000) == 0x81000000) {
-        b4 = 0;
-    }
-    if (b4 == 0) {
-        if ((addr & 0xf8000000) == 0x90000000) {
-            b3 = 0;
+    if (f1) {
+        if ((addr & 0xff800000) != 0x81000000) {
+            f2 = 0;
         }
-        if (b3 == 0) {
-    if ((addr & 0xff000000) == 0xc0000000 || (addr & 0xff800000) == 0xc1000000) {
+    }
+    if (f2) {
+        if ((addr & 0xf8000000) != 0x90000000) {
+            f3 = 0;
+        }
+    }
+    if (f3) {
+        if ((addr & 0xff000000) != 0xc0000000) {
+            f4 = 0;
+        }
+    }
+    if (f4) {
+        if ((addr & 0xff800000) != 0xc1000000) {
+            f5 = 0;
+        }
+    }
+    if (f5) {
+        if ((addr & 0xf8000000) != 0xd0000000) {
+            f6 = 0;
+        }
+    }
+    if (f6) {
+        if ((addr & 0xffffc000) != 0xe0000000) {
+            ok = 0;
+        }
+    }
+    if (ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x27f, lbl_8048FB4C + 0x4f, a);
     }
-        }
-    }
 
-    fn_8035CBD4(self, a, obj + 0x9c, a);
-    GXEnableTexOffsets(1, 1, 1);
+    fn_8035CBD4(self, a, *(float **)((char *)self + 0x24) + 0x27, a);
+    GXEnableTexOffsets(0, 1, 1);
     GXSetArray(0xd, lbl_80556EA0, 2);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
-    if (*(unsigned char *)(self + 0xc0) != 0) {
+    if (*(unsigned char *)((char *)self + 0xc0) != 0) {
         GXSetVtxDesc(0xd, 2);
     }
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
