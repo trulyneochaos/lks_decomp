@@ -1642,6 +1642,7 @@ void cbForStateOpenPartition(unsigned int intType)
 }
 
 void CoverAlarmHandler(void);
+void cbForStoreErrorCode1(void);
 void cbForStateCheckID1(unsigned int intType)
 {
     int level;
@@ -1674,7 +1675,6 @@ void cbForStateCheckID1(unsigned int intType)
         __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
     } else {
         NumInternalRetry_80557E98 = 0;
-        valid = 0;
         if (Canceling_80557E90 != 0) {
             unsigned int cb = executing_80557F10;
             ResumeFromHere_80557E94 = 1;
@@ -1689,6 +1689,8 @@ void cbForStateCheckID1(unsigned int intType)
             }
             stateReady();
             valid = 1;
+        } else {
+            valid = 0;
         }
         if (!valid) {
             *(unsigned int *)(executing_80557F10 + 0xc) = 6;
@@ -1698,8 +1700,9 @@ void cbForStateCheckID1(unsigned int intType)
             }
             WaitingForCoverOpen_80557EA4 = 1;
             OSCreateAlarm((int*)CoverAlarm_804F6A80);
-            OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, OSGetTick(),
-                               ((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100, (OSAlarmHandler)CoverAlarmHandler);
+            OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
+                               (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
+                               (OSAlarmHandler)CoverAlarmHandler);
         }
     }
 }
@@ -1904,6 +1907,7 @@ extern int Breaking;
 extern int WaitingForCoverOpen;
 extern unsigned int WaitingForCoverClose_80557EA8;
 extern unsigned int WaitingForCoverOpen_80557EA4;
+extern char CoverAlarm_804F6A80[];
 int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
 {
     extern unsigned int executing_80557F10;
