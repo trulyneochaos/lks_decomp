@@ -23,9 +23,9 @@ extern char lbl_804D6FBC[];
 #pragma use_lmw_stmw on
 int fn_800F0688(char *self, int *arg)
 {
-    char *mgr = (char *)fn_800AEE70();
-    int result = fn_800B3740(*arg);
-    char *obj = fn_800B3CE4(mgr, result);
+    char *mgr;
+    int result;
+    char *obj;
     char *slot;
     char *detail;
     char *it;
@@ -35,7 +35,13 @@ int fn_800F0688(char *self, int *arg)
     unsigned short pending;
     char buf[0x40];
     int r;
+    int *pa = arg;
+    char *pa_r;
+    va_start_dummy:;
 
+    mgr = (char *)fn_800AEE70();
+    result = fn_800B3740(pa[0]);
+    obj = fn_800B3CE4(mgr, result);
     if (obj == 0) {
         return -1;
     }
@@ -43,7 +49,7 @@ int fn_800F0688(char *self, int *arg)
         fn_800B3B5C(mgr, *(int *)(obj + 0x18));
         return -1;
     }
-    pending = *(unsigned short *)(obj + 0x4ac);
+    pending = (unsigned short)*(int *)(obj + 0x4ac);
     slot = fn_800B01D4((int)mgr, pending);
     if (slot != 0) {
         *(unsigned char *)(slot + 0x60) = *(unsigned char *)(slot + 0x60) + 1;
@@ -70,7 +76,7 @@ int fn_800F0688(char *self, int *arg)
     fn_8011555C(obj);
     fn_800F0440(buf);
     fn_800AE934(buf, pending);
-    r = fn_800F0494((char *)fn_8008B3B8(), buf);
+    r = fn_800F0494((void *)fn_8008B3B8(), buf);
     dtor_80068304(buf, 0);
     return r;
 }
