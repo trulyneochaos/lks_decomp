@@ -19,7 +19,7 @@ extern void *fn_800B3CE4(void *, int);
 extern unsigned int fn_80115464(void *);
 extern int fn_8011FB3C(void);
 extern void *fn_802D6990(void);
-extern unsigned char fn_802D6E3C(void *, unsigned int, unsigned int);
+extern int fn_802D6E3C(void *, unsigned int, unsigned int);
 
 int fn_8011FB3C(void);
 int fn_801ED258(int *self, int arg)
