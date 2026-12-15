@@ -13,8 +13,9 @@ struct Obj {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(int);
+    virtual void v36(); virtual void v37(int); virtual void v38(); virtual void v39(int);
 };
+extern "C" {
 extern void fn_80231580(void *, unsigned short);
 extern void fn_803953F0(void *);
 extern void fn_800503F8(void *);
@@ -27,6 +28,7 @@ extern int fn_800EC75C(void *, int);
 extern void *fn_8008FB58(void *, int);
 extern void fn_802C5084(int);
 extern int lbl_804F0C2C[];
+}
 extern "C" void fn_8011DF48(char *self)
 {
     char *p = self + 0x688;
