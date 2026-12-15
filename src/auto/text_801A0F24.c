@@ -40,22 +40,17 @@ void fn_801A0F24(char *self)
         obj = fn_8008FB58(fn_8019E5D0(p), (int)obj);
     }
     r = 0;
-    if (*(int *)(self + 0x6184) == (int)fn_801917E0(fn_8005FE94(0), 0x384)) {
+    if (*(int *)(self + 0x6184) == (int)fn_801917E0(fn_8005FE94(0), 0x384))
         goto skip;
-    } else {
-        if (*(int *)(self + 0x6188) == (int)fn_801917E0(fn_8005FE94(0), 0x385)) {
-            if ((int)fn_801917E0(fn_8005FE94(0), 0x384) != 0) {
-                if ((int)fn_801917E0(fn_8005FE94(0), 0x385) != 0) {
-                    goto skip;
-                }
-            }
-        }
-        fn_8017FE34((void *)fn_8017FA20(), 0x842);
-        r = 1;
-    }
+    if (*(int *)(self + 0x6188) == (int)fn_801917E0(fn_8005FE94(0), 0x385) &&
+        (int)fn_801917E0(fn_8005FE94(0), 0x384) != 0 &&
+        (int)fn_801917E0(fn_8005FE94(0), 0x385) != 0)
+        goto skip;
+    fn_8017FE34((void *)fn_8017FA20(), 0x842);
+    r = 1;
 skip:
-    if (r == 0 && *(int *)(self + 0x618c) != (int)fn_801917E0(fn_8005FE94(0), 0x386) &&
-        !((int)fn_801917E0(fn_8005FE94(0), 0x386) != 0)) {
+    if (*(int *)(self + 0x618c) != (int)fn_801917E0(fn_8005FE94(0), 0x386) &&
+        (int)fn_801917E0(fn_8005FE94(0), 0x386) != 0) {
         fn_8017FE34((void *)fn_8017FA20(), 0x843);
         r = 1;
     }
