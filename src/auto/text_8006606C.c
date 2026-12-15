@@ -6,5 +6,5 @@ typedef unsigned int u32;
 
 typedef struct {
     char pad[0x10];
-    int (*fn10)(void *, int, int, int, ...);
+    int (*fn10)(void *, int, int);
 } Vt;
