@@ -14,6 +14,10 @@ extern void DCStoreRange(void *p, unsigned int size);
 extern void OSReport(const char *fmt, ...);
 extern char lbl_8045EEF8[];
 extern char lbl_80497C70[];
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+
 unsigned char *fn_8006E654(char *self, const char *path, void *obj,
                            unsigned char **out, int loadSize, int *flag)
 {
