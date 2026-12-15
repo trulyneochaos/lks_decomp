@@ -18,12 +18,6 @@ extern char *fn_801011B8(void *a);
 extern char *fn_801C8120(void *a, int b, int c);
 extern void fn_801C2FC8(void *a, void *b);
 extern int fn_80079CF8(char *a, int b, int c);
-static int set13c(void)
-{
-    *(unsigned char *)(fn_80169180() + 0x13c) = 2;
-    return 0;
-}
-
 int fn_800C3E3C(char *self)
 {
     char *obj;
