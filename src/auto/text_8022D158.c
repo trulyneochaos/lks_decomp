@@ -1,5 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 
 extern int fn_8019BAA0(void);
 extern int fn_8019B69C(int, int);
@@ -35,7 +38,7 @@ void fn_8022D158(char *self)
     *(int *)(self + 0x10000 - 0x5f38) = fn_8019B69C(fn_8019BAA0(), 0xc);
     *(int *)(self + 0x10000 - 0x5f34) = fn_8019B69C(fn_8019BAA0(), 0xf3);
     fn_802CC0A0();
-    p = (char *)fn_8022D348(self - 0x4c);
+    p = fn_8022D348((char *)self);
     *(int *)(self + 0x10000 - 0x5f30) = fn_802CA564(p);
     if (*(unsigned int *)(self + 0x10000 - 0x5f30) != fn_802B7C70()) {
         OSReport(lbl_80476415 + 0x63, 0x1a, lbl_805561D0,
@@ -56,7 +59,8 @@ void fn_8022D158(char *self)
         if (*s != 0) {
             *(int *)(e + 0xcc) = fn_802CA488(p, i);
             *(int *)(e + 0xd0) = fn_802CA498(p, i);
-            sprintf(e + 0xe0, lbl_80476415 + 0x74, lbl_80476415 + 0x7b, fn_802CA4A8(p, i), lbl_80476415 + 0x93);
+            sprintf(e + 0xe0, lbl_80476415 + 0x74, lbl_80476415 + 0x7b,
+                    fn_802CA4A8(p, i), lbl_80476415 + 0x93);
             *(int *)(e + 0xd8) = fn_802CA4A8(p, i);
         } else {
             *(int *)(e + 0xcc) = fn_8019B69C(fn_8019BAA0(), 0x109);
