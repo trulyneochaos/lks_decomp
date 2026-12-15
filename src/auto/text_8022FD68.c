@@ -46,9 +46,7 @@ extern char *fn_802158C0(char *);
 extern void fn_80065010(void *, int, int);
 extern int fn_801904BC(char *);
 extern int fn_801904D0(char *);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-int fn_8022FD68(char *self)
+void fn_8022FD68(char *self)
 {
     int flag;
     char *obj;
