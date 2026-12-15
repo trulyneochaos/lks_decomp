@@ -1975,21 +1975,22 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
     unsigned short enc = FontEncode;
     unsigned int size;
 
-    if (enc == 0xffff) {
-        switch (*(int*)0x800000CC) {
-        case 0:
-            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
-            FontEncode = enc;
-            break;
-        case 1:
-        case 2:
-        default:
-            enc = 0;
-            FontEncode = enc;
-            break;
-        }
-        ParseString = (void (*)(void))ParseStringS;
+    if (enc != 0xffff)
+        goto load;
+    switch (*(int*)0x800000CC) {
+    case 0:
+        enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+        FontEncode = enc;
+        break;
+    case 1:
+    case 2:
+    default:
+        enc = 0;
+        FontEncode = enc;
+        break;
     }
+    ParseString = (void (*)(void))ParseStringS;
+load:
     switch ((unsigned short)enc) {
     case 0:
         FontDataAnsi_80557D9C = (unsigned short*)font;
