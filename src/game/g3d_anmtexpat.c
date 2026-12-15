@@ -103,8 +103,7 @@ void fn_80301450(unsigned char *self)
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x4d, lbl_80489DFF + 0x12, (const char *)self);
     for (i = 0; i < ((int *)self)[4]; i++) {
-        char *p = (char *)((unsigned int *)self)[5];
-        *(unsigned short *)(p + i * 2) = 0x8000;
+        ((unsigned short *)((unsigned char *)(((unsigned int *)self)[5])))[i] = 0x8000;
     }
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
@@ -112,7 +111,6 @@ void fn_80301450(unsigned char *self)
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void fn_803015A0(void *self);
 #pragma pop
 void fn_803015A0(void *self)
 {
