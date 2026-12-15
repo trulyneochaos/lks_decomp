@@ -10,18 +10,14 @@ int fn_801BC2A8(char *self)
     int r;
 
     for (; i < 4; i++) {
-        char *p;
-
         if (i >= 2) {
-            p = self + *(unsigned char *)self * 0x20c + 4;
-            if (p == 0)
-                continue;
-            r = fn_801BA0C4(p, lbl_804A5868[i]);
-        } else {
-            r = 0;
+            char *p = self + *(unsigned char *)self * 0x20c + 4;
+            if (p != 0) {
+                r = fn_801BA0C4(p, lbl_804A5868[i]);
+                if (fn_801B90AC(&r))
+                    return i;
+            }
         }
-        if (fn_801B90AC(&r))
-            return i;
     }
     return -1;
 }
