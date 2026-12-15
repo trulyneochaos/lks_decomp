@@ -624,7 +624,7 @@ void fn_803D4D38(void);
 
 void fn_803D4D3C(void);
 
-void fn_803D4D40(void);
+double fn_803D4D40(void);
 
 void pow(void);
 
@@ -3059,6 +3059,50 @@ void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self)
     *(float *)(self + 0xc) = f;
 }
 
+extern const float lbl_804959B8[];
+void calc__Q210homebutton15FrameControllerFv(char *self)
+{
+    if (*(int *)(self + 0x14) == 1) {
+        switch (*(int *)(self + 0x18)) {
+        case 0:
+            *(float *)(self + 0xc) += *(float *)(self + 0x10);
+            if (!(*(float *)(self + 0xc) <= *(float *)(self + 4))) {
+                *(float *)(self + 0xc) = *(float *)(self + 4);
+                *(int *)(self + 0x14) = 0;
+            }
+            return;
+        case 1:
+            *(float *)(self + 0xc) -= *(float *)(self + 0x10);
+            if (!(*(float *)(self + 0xc) >= *(float *)(self + 8))) {
+                *(float *)(self + 0xc) = *(float *)(self + 8);
+                *(int *)(self + 0x14) = 0;
+            }
+            return;
+        case 2:
+            *(float *)(self + 0xc) += *(float *)(self + 0x10);
+            if (!(*(float *)(self + 0xc) <= *(float *)(self + 4))) {
+                *(float *)(self + 0xc) = *(float *)(self + 0xc) - (*(float *)(self + 4) - *(float *)(self + 8));
+            }
+            return;
+        case 3:
+            if (*(unsigned char *)(self + 0x1c) == 0) {
+                *(float *)(self + 0xc) += *(float *)(self + 0x10);
+                if (!(*(float *)(self + 0xc) > *(float *)(self + 4) - lbl_804959B8[0])) {
+                    *(float *)(self + 0xc) = *(float *)(self + 4) - lbl_804959B8[0];
+                    *(unsigned char *)(self + 0x1c) = 1;
+                }
+                return;
+            }
+            *(float *)(self + 0xc) -= *(float *)(self + 0x10);
+            if (!(*(float *)(self + 0xc) >= *(float *)(self + 8))) {
+                *(float *)(self + 0xc) = *(float *)(self + 8);
+                *(unsigned char *)(self + 0x1c) = 0;
+            }
+            return;
+        }
+    }
+}
+
 extern char __vt__Q210homebutton18GroupAnmController[];
 void __ct__Q210homebutton18GroupAnmControllerFv(void **o) {
     o[8] = 0;
@@ -3318,6 +3362,35 @@ void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned
     p[0x24] = v;
 }
 
+extern unsigned char __vt__Q310homebutton3gui11PaneManager[];
+void *__dt__Q310homebutton3gui11PaneManagerFv(unsigned char *p, int flag)
+{
+    void *node;
+    void *heap;
+    if (p) {
+        *(void **)p = __vt__Q310homebutton3gui11PaneManager;
+        node = fn_8044A060(p + 0x18, 0);
+        while (node) {
+            fn_80449FF4(p + 0x18, node);
+            heap = *(void **)(p + 0x14);
+            if (heap)
+                MEMFreeToAllocator(heap, *(void **)((char *)node + 4));
+            else if (*(void **)((char *)node + 4)) {
+                void *o = *(void **)((char *)node + 4);
+                ((void (*)(void *, int))(*(void ***)o)[7])(o, 1);
+            }
+            if (heap)
+                MEMFreeToAllocator(heap, node);
+            else
+                __dl__FPv(node);
+            node = fn_8044A060(p + 0x18, 0);
+        }
+        if (flag > 0)
+            __dl__FPv(p);
+    }
+    return p;
+}
+
 void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f) {
     if (p != 0 && f > 0) __dl__FPv(p);
     return p;
@@ -3361,6 +3434,43 @@ extern "C" void fn_804320AC(int **o, unsigned char *a)
 {
     ((GuiComponent8043 *)o)->vf22(*(unsigned char **)(a + 0x10) + 0x10);
 }
+
+extern void MEMFreeToAllocator(void *, void *);
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_804320C4(void *self, void *arg)
+{
+    char *end = (char *)arg + 4;
+    void *node = *(void **)((char *)arg + 4);
+
+    while (node != end) {
+        void *cur = fn_8044A060((char *)self + 0x18, 0);
+        void *match = 0;
+        while (cur != 0) {
+            if (*(void **)cur == (char *)node - 4)
+                break;
+            cur = fn_8044A060((char *)self + 0x18, cur);
+        }
+        if (cur != 0) {
+            ((void (*)(void *, void *))((void **)*(void **)self)[9])(self, *(void **)((char *)cur + 4));
+            fn_80449FF4((char *)self + 0x18, cur);
+            lbl_80553FF0[0] = lbl_80553FF0[0] - 1;
+            if (*(void **)((char *)self + 0x14) != 0) {
+                MEMFreeToAllocator(*(void **)((char *)self + 0x14), *(void **)((char *)cur + 4));
+                MEMFreeToAllocator(*(void **)((char *)self + 0x14), cur);
+            } else {
+                void *o = *(void **)((char *)cur + 4);
+                if (o != 0)
+                    ((void (*)(void *, int))((void **)*(void **)o)[7])(o, 1);
+                __dl__FPv(cur);
+            }
+            ((void (*)(void *, char *))((void **)*(void **)self)[0x18])(self, (char *)node + 8);
+        }
+        node = *(void **)node;
+    }
+}
+#pragma pop
+
 #pragma pop
 unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 {
@@ -3408,6 +3518,38 @@ checked:
         }
     }
 }
+
+extern float lbl_804959C0[];
+void PSMTXInverse(void *, void *);
+void PSMTXMultVec(void *, void *, void *);
+void fn_80443138(void *, void *, void *);
+int fn_80432328(unsigned char *self, float f1, float f2)
+{
+    unsigned char *obj;
+    int r;
+    float pos[4];
+    float m[16];
+    float v1[4];
+    float v2[4];
+
+    obj = *(unsigned char **)(self + 0x28);
+    if (obj == 0)
+        return 0;
+    r = (*(int (***)(unsigned char *))obj)[0x14](obj);
+    if (r == 0)
+        return 0;
+    PSMTXInverse((void *)(*(unsigned char **)(self + 0x2c) + 0x84), m);
+    pos[0] = f1;
+    pos[1] = f2;
+    pos[2] = lbl_804959C0[0];
+    pos[3] = lbl_804959C0[0];
+    PSMTXMultVec(m, pos, pos + 4);
+    fn_80443138(v1, *(void **)(self + 0x2c), (void *)r);
+    if (v1[0] <= pos[4] && pos[4] <= v1[1] && v1[2] <= pos[5] && pos[5] <= v1[3])
+        return 1;
+    return 0;
+}
+
 #pragma pop
 
 int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p) {
@@ -3538,6 +3680,36 @@ int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void)
 
 void fn_80432844(void *self, void *arg) {
     *(void **)((char *)self + 0x24) = arg;
+}
+
+void fn_80432960(int chan, int type)
+{
+    extern unsigned char *sThis__Q210homebutton10Controller[];
+    extern unsigned char lbl_805540C0[];
+    extern void WPADControlSpeaker(void *, int, void (*)(void));
+    extern void OSSetAlarmUserData(void *, int);
+    extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
+    extern void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void);
+    void (*cb)(int, int);
+    switch (type) {
+    case 0xff: {
+        unsigned char *state = sThis__Q210homebutton10Controller[chan];
+        int index = *(int *)state;
+        if (WPADIsSpeakerEnabled(index)) {
+            void *alarm;
+            WPADControlSpeaker((void *)index, 2, 0);
+            alarm = lbl_805540C0 + index * 0x30;
+            OSSetAlarmUserData(alarm, index);
+            OSCancelAlarm(alarm);
+            OSSetAlarm(alarm, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 1000,
+                       (void (*)(void *, void *))soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext);
+            state[0x41] = 1;
+        }
+        break;
+    }
+    }
+    cb = *(void (**)(int, int))(sThis__Q210homebutton10Controller[chan] + 0x28);
+    if (cb) cb(chan, type);
 }
 
 void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void)
@@ -3935,6 +4107,41 @@ void fn_80434398(void)
 {
 }
 
+extern unsigned char lbl_804959E0[];
+void HBMSEQSetVolume(char *obj, int vol);
+void fn_8043457C(float arg0)
+{
+    int i;
+    int vol;
+    char *base;
+    char *p;
+
+    if (*(int *)lbl_80554198 == 0) {
+        return;
+    }
+    if (arg0 == *(float *)(lbl_804959E0 + 0x28)) {
+        vol = -0x388;
+    } else {
+        fn_803D4D40();
+        vol = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * 1.0f));
+        if (vol > 0x3c) vol = 0x3c;
+        if (vol < -0x388) vol = -0x388;
+    }
+    base = lbl_80554198;
+    for (i = 0; i < 4; i++) {
+        p = base + i * 0x2e2c;
+        if (p[0x2e1c] != 0) {
+            HBMSEQSetVolume(p, vol);
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        p = base + 0x14750 + i * 0x2e2c;
+        if (p[0x2e1c] != 0) {
+            HBMSEQSetVolume(p, vol);
+        }
+    }
+}
+
 extern void fn_8044CEA0(void (*callback)(void));
 void fn_8043469C(void (*cb)(void))
 {
@@ -3946,6 +4153,53 @@ int MEMAllocFromAllocator(void *p, int value);
 int fn_804346A0(int value)
 {
     return MEMAllocFromAllocator((void *)lbl_804D226C, value);
+}
+
+extern char lbl_805541A0[];
+extern int fn_804346A0(int value);
+extern void *MEMCreateExpHeapEx(void *, int, int);
+void fn_80434D14(void*);
+void fn_80434D6C(void);
+int fn_804346C0(char *self)
+{
+    int mode;
+    void *heap;
+
+    if (*(int *)(self + 0x3c) != 0)
+        mode = 0;
+    else if (*(int *)(self + 0x10) != 0)
+        mode = 2;
+    else
+        mode = 1;
+
+    if (mode == 1) {
+        heap = MEMCreateExpHeapEx(*(void **)(self + 0x10), *(int *)(self + 0x2c), 0);
+        fn_803DF170((int *)lbl_805541A0, (int)heap, 0x20);
+        lbl_804D226C = lbl_805541A0;
+    }
+
+    if (*(int *)(self + 0x3c) != 0)
+        mode = 0;
+    else if (*(int *)(self + 0x10) != 0)
+        mode = 2;
+    else
+        mode = 1;
+
+    switch (mode) {
+    case 1:
+    case 2:
+        lbl_804D226C = (void *)*(int *)(self + 0x3c);
+        mspAllocator__Q36nw4hbm3lyt6Layout[0] = lbl_804D226C;
+        break;
+    case 0:
+        lbl_804D226C = mspAllocator__Q36nw4hbm3lyt6Layout[0];
+        break;
+    }
+
+    fn_80434D14(self);
+    fn_80434D60();
+    fn_80434D6C();
+    return 0;
 }
 
 void fn_804347E8(void)
