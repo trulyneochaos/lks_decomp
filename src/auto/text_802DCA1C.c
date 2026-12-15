@@ -3,12 +3,10 @@
 
 extern unsigned int fn_8012EDDC(void);
 
-#pragma optimize_for_size on
 static unsigned int roll(unsigned int n)
 {
     return fn_8012EDDC() % n;
 }
-#pragma optimize_for_size reset
 
 void fn_802DCA1C(unsigned char *self, unsigned char *p)
 {
