@@ -27,6 +27,10 @@ extern const char lbl_80491CA8[];
 // --- auto/text_8037B7E8.c
 #pragma push
 
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+extern int strcmp(const char *, const char *);
+
 #pragma pop
 
 // --- auto/text_8037BA6C.c
@@ -138,24 +142,26 @@ c7:
 int fn_8037B650(char *self)
 {
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
-    unsigned int a = (unsigned int)self;
+    unsigned int v = (unsigned int)self;
+    unsigned int t;
 
-    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x7F000000) {
+    t = v & 0xff000000;
+    if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
         ok6 = 0;
     }
-    if (!ok6 && (a & 0xF8000000) == 0x70000000) {
+    if (!ok6 && (t = v & 0xf8000000) == 0x70000000u) {
         ok5 = 0;
     }
-    if (!ok5 && (a & 0xC0000000) == 0x40000000) {
+    if (!ok5 && (t = v & 0xff000000) == 0x40000000u) {
         ok4 = 0;
     }
-    if (!ok4 && (a & 0xFF800000) == 0x3F000000) {
+    if (!ok4 && (t = v & 0xff800000) == 0x3f000000u) {
         ok3 = 0;
     }
-    if (!ok3 && (a & 0xF8000000) == 0x30000000) {
+    if (!ok3 && (t = v & 0xf8000000) == 0x30000000u) {
         ok2 = 0;
     }
-    if (!ok2 && (a & 0xFFFFC000) == 0x20000000) {
+    if (!ok2 && (t = v & 0xffffc000) == 0x20000000u) {
         ok1 = 0;
     }
     if (!ok1)
