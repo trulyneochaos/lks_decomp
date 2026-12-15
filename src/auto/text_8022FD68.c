@@ -46,7 +46,7 @@ extern char *fn_802158C0(char *);
 extern void fn_80065010(void *, int, int);
 extern int fn_801904BC(char *);
 extern int fn_801904D0(char *);
-void fn_8022FD68(char *self)
+int fn_8022FD68(char *self)
 {
     int flag;
     char *obj;
