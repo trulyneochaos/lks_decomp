@@ -5,8 +5,8 @@
 class VObj {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(void *); virtual void v18(); virtual void v1C(void *);
-    virtual void v20(); virtual void f24(void *); virtual void v28(); virtual void v2C();
+    virtual void v10(); virtual void v14(void *); virtual void v18(int); virtual void v1C(void *);
+    virtual void v20(); virtual void f24(int); virtual void v28(); virtual void v2C();
     virtual void v30(); virtual void v34(); virtual void v38(char *, int); virtual int f3C();
 };
 
