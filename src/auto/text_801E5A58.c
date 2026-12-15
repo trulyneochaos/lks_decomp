@@ -14,6 +14,16 @@ extern void fn_801CC128(int, int, int);
 static void test_crclr1(int x) {}
 static void test_crclr2(int x) {}
 
+static void repE5A58(char *buf)
+{
+    if (lbl_805575D8) {
+        lbl_805575D8(lbl_805575DC, buf);
+    }
+    if (OSReport(lbl_8049D6C8, buf) == 0) {
+        OSReport(lbl_80555040);
+    }
+}
+
 struct unkDataE5A58 {
     int x0;
     int x4;
