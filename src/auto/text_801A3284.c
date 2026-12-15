@@ -48,7 +48,7 @@ void fn_801A3284(char *self)
     n = (int)fn_802DA748(self);
     *(int *)(self + 0x94) = 0;
     *(int *)(self + 0x98) = 0x8;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < fn_8029F028(self + *(int *)(self + 4)); i++) {
         o = (char *)fn_802DA770(p, i);
         if (*(unsigned int *)(o + 0x10) == 1U) {
             if (fn_8033C150(self, o) != 0) {
