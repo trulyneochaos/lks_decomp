@@ -114,6 +114,7 @@ extern void cbForNandClose(void);
 
 extern unsigned char __wd0;
 extern void DCFlushRange(void*, unsigned int);
+extern void DCZeroRange(void*, unsigned int);
 extern unsigned long OSGetMEM2ArenaHi(void);
 extern unsigned long OSGetMEM2ArenaLo(void);
 extern unsigned char __wd1;
@@ -822,9 +823,11 @@ void __OSGetIOSRev(OSIOSRev *rev)
 
 extern unsigned long OSGetArenaHi(void);
 extern unsigned long OSGetArenaLo(void);
+#pragma dont_inline on
 void ClearArena(void)
 {
     unsigned long size;
+    unsigned long lo;
 
     if (OSGetResetCode() >> 31) {
         size = OSGetArenaHi() - OSGetArenaLo();
@@ -848,7 +851,6 @@ void ClearArena(void)
     }
     ClearMEM2Area((unsigned long)__OSRebootParams.p4, OSGetArenaHi() - (unsigned long)__OSRebootParams.p4);
 }
-
 int InquiryCallback(int result, unsigned int *params)
 {
     if (params[3] != 0) {
