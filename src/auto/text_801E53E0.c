@@ -27,6 +27,7 @@ typedef struct { float v[3]; } Vec3;
 typedef struct { float m[12]; } Mtx;
 typedef struct { float f[3]; float pad; } F4;
 typedef struct { void *p[33]; unsigned char b[4]; } Big;
+typedef struct { Vec3 v; float w; } Pos;
 
 int fn_801E53E0(char *self)
 {
