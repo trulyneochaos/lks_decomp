@@ -156,21 +156,16 @@ float fn_80302A20(unsigned char *self)
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1, b11 = 1;
     if ((v & 0xFF000000) != 0x80000000) b5 = 0;
     if ((v & 0xFF800000) != 0x81000000) b10 = 0;
-    if (b10 != 0) {
+    if (b10 != 0)
         if ((v & 0xF8000000) != 0x90000000) b9 = 0;
-    }
-    if (b9 != 0) {
+    if (b9 != 0)
         if ((v & 0xFF000000) != 0xC0000000) b8 = 0;
-    }
-    if (b8 != 0) {
+    if (b8 != 0)
         if ((v & 0xFF800000) != 0xC1000000) b7 = 0;
-    }
-    if (b7 != 0) {
+    if (b7 != 0)
         if ((v & 0xF8000000) != 0xD0000000) b6 = 0;
-    }
-    if (b6 != 0) {
+    if (b6 != 0)
         if ((v & 0xFFFFC000) != 0xE0000000) b5 = 0;
-    }
     if (b5 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x11e, lbl_80489DFF + 0x12, (const char *)self);
     }
@@ -353,16 +348,19 @@ float fn_80304500(unsigned char *self)
 
 float fn_803047B0(unsigned char *self)
 {
-    unsigned int v = (unsigned int)self;
-    if (!((v & 0xFF000000u) == 0x80000000u))
-        if (!((v & 0xFF800000u) == 0x81000000u))
-            if (!((v & 0xF8000000u) == 0x90000000u))
-                if (!((v & 0xFF000000u) == 0xC0000000u))
-                    if (!((v & 0xFF800000u) == 0xC1000000u))
-                        if (!((v & 0xF8000000u) == 0xD0000000u))
-                            if (!((v & 0xFFFFC000u) == 0xE0000000u))
-                                Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x28b, lbl_80489DFF + 0x12, (const char *)self);
-    return *(float *)(self + 0x1c);
+    unsigned long v = (unsigned long)self;
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1, b11 = 1;
+    if ((v & 0xFF000000) != 0x80000000) b5 = 0;
+    if (b5 != 0 && (v & 0xFF800000) != 0x81000000) b10 = 0;
+    if (b10 != 0 && (v & 0xF8000000) != 0x90000000) b9 = 0;
+    if (b9 != 0 && (v & 0xFF000000) != 0xC0000000) b8 = 0;
+    if (b8 != 0 && (v & 0xFF800000) != 0xC1000000) b7 = 0;
+    if (b7 != 0 && (v & 0xF8000000) != 0xD0000000) b6 = 0;
+    if (b6 != 0 && (v & 0xFFFFC000) != 0xE0000000) b5 = 0;
+    if (b5 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x28b, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    return ((float *)(self + 0x1c))[0];
 }
 
 #pragma pop
