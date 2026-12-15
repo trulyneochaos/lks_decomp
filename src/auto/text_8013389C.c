@@ -26,7 +26,12 @@ static inline float getVal(AnimCtrl *ctrl, float *p)
 
     if (n != 0 && n->type == 0) {
         OSReport(lbl_80466F10);
-        goto node;
+        if (n->type == 3) {
+            v = n->f;
+        } else {
+            v = lbl_8055A80C;
+        }
+        return v;
     }
     if (n->type == 4) {
         int idx = ctrl != 0 ? n->idx : -1;
@@ -38,7 +43,6 @@ static inline float getVal(AnimCtrl *ctrl, float *p)
             v = lbl_8055A80C;
         }
     } else {
-    node:
         if (n->type == 3) {
             v = n->f;
         } else {
