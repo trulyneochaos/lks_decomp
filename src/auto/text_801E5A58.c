@@ -25,9 +25,13 @@ struct unkDataE5A58 {
 
 static void fmtE5A58(char *buf, int idx)
 {
-    void *lbl_804734A0_copy[4];
-    __memcpy(lbl_804734A0_copy, lbl_804734A0, 16);
-    sprintf(buf, lbl_8049D6D8, lbl_804734A0_copy[idx]);
+    void *tbl[4];
+    tbl[0] = lbl_804734A0[0];
+    tbl[1] = lbl_804734A8[0];
+    tbl[2] = lbl_804734AC[0];
+    tbl[3] = lbl_804734A0[3];
+    __memcpy(tbl, lbl_804734A0, 16);
+    sprintf(buf, lbl_8049D6D8, tbl[idx]);
     if (lbl_805575D8) {
         lbl_805575D8(lbl_805575DC, buf);
     }
