@@ -58,7 +58,7 @@ void fn_80328920(unsigned char *self, unsigned int res)
 
     pResult = (unsigned int *)self;
     if (pResult[0] == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804A72E8, 0x25, lbl_804A72CC, lbl_804A56DB, lbl_80556C50);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A72E8, 0x25, lbl_804A72CC, lbl_804A56DB, &lbl_80556C50);
 
     resBase = (unsigned char *)pResult[0];
     off = *(unsigned int *)(resBase + 4);
