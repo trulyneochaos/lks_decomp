@@ -22,7 +22,7 @@ extern void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void CalcRandom__Q44nw4r3snd6detail4UtilFv(void);
 
-static void Walk(void **list, int sel)
+static inline void Walk(void **list, int sel)
 {
     void **cur;
     void **it;
@@ -49,3 +49,39 @@ static void Walk(void **list, int sel)
     }
 }
 
+void fn_802925B4(char *self)
+{
+    OSMessage msg;
+    u32 a;
+    u32 b;
+
+    OSReceiveMessage(self + 0x320, &msg, 1);
+    if (msg == 1) {
+        OSLockMutex(self + 0x354);
+        Walk((void **)(self + 0x37c), 0);
+        a = OSGetTick();
+        GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv();
+        fn_802785F8();
+        GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        fn_802730D8();
+        Walk((void **)(self + 0x388), 1);
+        GetInstance__Q44nw4r3snd6detail14ChannelManagerFv();
+        fn_8027BCA0();
+        CalcRandom__Q44nw4r3snd6detail4UtilFv();
+        GetInstance__Q44nw4r3snd6detail12VoiceManagerFv();
+        fn_8029C43C();
+        b = OSGetTick();
+        *(u32 *)(self + 0x390) = b - a;
+        Walk((void **)(self + 0x37c), 2);
+        OSUnlockMutex(self + 0x354);
+        return;
+    }
+    if (msg != 2) {
+        u32 v = **(u32 **)(self + 0x350);
+        if (v - 0x21530000 != 0xbabe) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8047DF48, 0x139, lbl_8047DF48 + 0xbf);
+        }
+    } else {
+        Walk((void **)(self + 0x388), 3);
+    }
+}
