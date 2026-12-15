@@ -230,16 +230,7 @@ static inline int IsValidPtr2(const void *p)
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_80488FE7[];
 #pragma inline_depth off
-typedef unsigned char u8;
-typedef unsigned long u32;
-static inline int IsValidPtr3(const void *p)
-{
-    u32 v = (u32)p;
-    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-           ((v & 0xFFFFC000) == 0xE0000000);
-}
+#define IsValidPtr3 IsValidPtr2
 extern int __fpclassifyf(float);
 extern float lbl_8055E380;
 void fn_802FC0EC(unsigned char *self);
@@ -265,12 +256,14 @@ void fn_802F89E0(float *p, float x);
 void fn_802FC0EC(unsigned char *self);
 void fn_802FB988(unsigned char *self)
 {
-    float v;
+    float v, new_var, new_var2;
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x295, lbl_80488FE7 + 0xf, self);
     v = ((float *)(self + 0x1c))[0];
     if (lbl_8055E380 != v) {
-        fn_802F89E0((float *)(self + 0x18), ((float *)(self + 0x1c))[0] * lbl_80556A68 + ((float *)(self + 0x18))[0]);
+        new_var = ((float *)(self + 0x1c))[0];
+        new_var2 = ((float *)(self + 0x18))[0];
+        fn_802F89E0((float *)(self + 0x18), new_var * lbl_80556A68 + new_var2);
         if (*(int *)(self + 0x30) != 0)
             fn_802FC0EC(self);
     }
