@@ -1119,6 +1119,43 @@ int InitializeUART(void)
     return 0;
 }
 
+int ISFS_OpenLib(void)
+{
+    static unsigned long lo;
+    static unsigned long hi;
+    int result = 0;
+    if (!__fsInitialized_805582F0) {
+        lo = IPCGetBufferLo();
+        hi = IPCGetBufferHi();
+    }
+    __devfs_805582F4 = (char *)((lo + 0x1f) & ~0x1f);
+    if (!__fsInitialized_805582F0 && (unsigned long)__devfs_805582F4 + 0x40 > hi) {
+        OSReport(lbl_804C89B8);
+        result = -22;
+    } else {
+        strcpy(__devfs_805582F4, "/dev/fs");
+        __fsFd_80557268 = IOS_Open(__devfs_805582F4, 0);
+        if (__fsFd_80557268 < 0) {
+            result = __fsFd_80557268;
+        } else {
+            char *base = __devfs_805582F4;
+            if (!__fsInitialized_805582F0 && (unsigned long)base + 0x1540 > hi) {
+                OSReport(lbl_804C89B8);
+                result = -22;
+            } else {
+                if (!__fsInitialized_805582F0) {
+                    IPCSetBufferLo((int)base + 0x1540);
+                    __fsInitialized_805582F0 = 1;
+                }
+                hId_80558304 = iosCreateHeap(base, 0x1540);
+                if (hId_80558304 < 0)
+                    result = -22;
+            }
+        }
+    }
+    return result;
+}
+
 extern unsigned int Enabled;
 extern int __fsFd_80557268;
 extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
