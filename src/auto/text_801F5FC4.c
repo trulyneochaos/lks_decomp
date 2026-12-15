@@ -44,7 +44,7 @@ int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
         i = self->unk_0;
         sprintf(buf, lbl_8049D6D8, t.p[0], t.p[i]);
         if (lbl_805575D8 != 0) {
-            lbl_805575D8((int)lbl_805575DC, (int)buf, self, param_2);
+            ((void (*)(int, int))lbl_805575D8)((int)lbl_805575DC, (int)buf);
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
@@ -53,9 +53,11 @@ int fn_801F5FC4(Unk801F5FC4 *self, int param_2)
     obj = fn_800B3E98(fn_800AEE70(), i);
     if (obj == 0) {
         OSReport((char *)lbl_80473910 + 0x2b, i);
-        return 0;
     }
-    f = (*(float (***)(void))((char *)obj + 0x10))[0x37]();
+    f = lbl_8055BFC8;
+    if (obj != 0) {
+        f = (*(float (***)(void))((char *)obj + 0x10))[0x37]();
+    }
     ret = 0;
     if (self->unk_8 == 3) {
         if (self->unk_C != 0) {
