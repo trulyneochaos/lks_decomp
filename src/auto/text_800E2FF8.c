@@ -31,7 +31,6 @@ static inline void Walk2(char *self, int arg)
 
 static inline void Walk1(char *self, int arg)
 {
-    unsigned int off = 0;
     unsigned int i;
     unsigned int j;
     char *b = self;
@@ -42,6 +41,7 @@ static inline void Walk1(char *self, int arg)
         b += 4;
     }
     if (*(char **)(self + 0x17c) != 0) {
+        unsigned int off = 0;
         for (j = 0; j < fn_8007A584(self); j++) {
             char *child = *(char **)(*(char **)(self + 0x17c) + off);
             if (child != 0) {
