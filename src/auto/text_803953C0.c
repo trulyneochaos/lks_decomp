@@ -11,24 +11,29 @@ typedef struct Vec {
 } Vec;
 static inline void vec_remove_hi(Vec *v, unsigned int val)
 {
+    unsigned int n = v->count;
     int idx = -1;
     unsigned int i;
-    for (i = 0; i < v->count; i++) {
-        if (v->data[i] == val) {
+    unsigned int *q;
+    for (i = 0, q = v->data; i < n; i++, q++) {
+        if (*q == val) {
+            idx = i;
             break;
         }
     }
-    if (i >= v->count)
+    if (idx < 0)
+        return;
+    if ((unsigned int)idx >= n)
         return;
     {
-        unsigned int *p = v->data + i;
+        unsigned int *p = v->data + idx;
         unsigned int k;
-        for (k = i; k < v->count - 1; k++) {
+        for (k = idx; k < n - 1; k++) {
             *p = p[1];
             p++;
         }
     }
-    v->count = v->count - 1;
+    v->count = n - 1;
 }
 static inline void vec_remove(Vec *v, unsigned int val)
 {
@@ -110,27 +115,8 @@ found2:
 extern int lbl_804F0CBC[];
 void fn_803955B4(unsigned int v)
 {
-    int i;
-    int idx = -1;
-    for (i = 0; i < *(unsigned int *)(lbl_804F0C2C + 2); i++) {
-        if (*(unsigned int *)(*(unsigned int *)(lbl_804F0C2C + 1) + i * 4) == v) {
-            idx = i;
-            break;
-        }
-    }
-    if (idx < 0)
-        return;
-    if ((unsigned int)idx >= *(unsigned int *)(lbl_804F0C2C + 2))
-        return;
-    {
-        unsigned int *p = (unsigned int *)(*(unsigned int *)(lbl_804F0C2C + 1) + idx * 4);
-        while ((unsigned int)idx < *(unsigned int *)(lbl_804F0C2C + 2) - 1) {
-            *p = p[1];
-            p++;
-            idx++;
-        }
-    }
-    *(unsigned int *)(lbl_804F0C2C + 2) -= 1;
+    vec_remove_hi((Vec *)lbl_804F0C2C, v);
+    vec_remove_hi((Vec *)lbl_804F0CBC, v);
 }
 
 void fn_803958A0(unsigned int v)
