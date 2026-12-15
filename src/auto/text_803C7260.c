@@ -146,7 +146,12 @@ found:
     if ((unsigned char)b == 16) {
         p = (char *)r.f8;
         fn_803C6A58(self, &loc, p);
-        out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
+        SetOut(self, p, &offset);
+        fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(int *)(p + 8));
+    } else {
+        p = (char *)r.f8;
+        fn_803C6A58(self, &loc, p);
+        out = (char **)(*(char **)(self + 0x288) + *(short *)(p + 10));
         out[0] = *(char **)(self + 0x298);
         out[1] = *(char **)(self + 0x294);
         out[2] = *(char **)(self + 0x29c);
@@ -156,9 +161,6 @@ found:
         } else {
             out[3] = *(char **)(self + 0x298) + offset;
         }
-        fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(int *)(p + 8));
-    } else {
-        p = (char *)r.f8;
-        FinishTok(self, &loc, p, &offset);
+        fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(unsigned short *)(p + 8));
     }
 }
