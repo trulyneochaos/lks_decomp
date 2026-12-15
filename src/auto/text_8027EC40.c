@@ -1,8 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma use_lmw_stmw on
+#pragma optimization_level 4
 #pragma optimize_for_size on
+#pragma use_lmw_stmw on
 
 extern char lbl_804A91C0[];
 extern char lbl_804A91E4[];
@@ -23,15 +24,13 @@ extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(voi
 void *dtor_8027EC40(char *self, int flag)
 {
     char *node;
-    char *p;
     char *it;
-    char **head;
+    char *p;
 
     if (self != 0) {
-        head = (char **)(self + 8);
         if (*(char **)self != 0) {
-            while (*(char **)head != 0) {
-                node = *(char **)head;
+            while (*(char **)(self + 4) != 0) {
+                node = *(char **)(self + 8);
                 if (node == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A92A4, 0x1fb, lbl_804A9280);
                 p = *(char **)(node + 4);
@@ -40,9 +39,13 @@ void *dtor_8027EC40(char *self, int flag)
                 if (p == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A9274, 0x193, lbl_804A9250);
                 if (p != 0) {
-                    for (it = p + 0xc; it != 0; it = *(char **)(it + 4)) {
+                    it = p + 0xc;
+                    for (;;) {
+                        if (it == 0)
+                            Panic__Q24nw4r2dbFPCciPCce(lbl_804A91E4, 0x23d, lbl_804A91C0);
                         if (*(void **)(it + 0x10) != 0)
                             (*(void (**)(void *, void *, void *))(it + 0x10))(*(void **)(it + 8), *(void **)(it + 0xc), *(void **)(it + 0x14));
+                        it = *(char **)(it + 4);
                         if (it == *(char **)(p + 0xc))
                             break;
                     }
@@ -54,11 +57,9 @@ void *dtor_8027EC40(char *self, int flag)
                 Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self + 4, p);
             }
         }
-        if (*(char **)self != 0) {
-            MEMFreeToFrmHeap(*(void **)self, 3);
-            MEMDestroyFrmHeap(*(void **)self);
-            *(char **)self = 0;
-        }
+        MEMFreeToFrmHeap(*(void **)self, 3);
+        MEMDestroyFrmHeap(*(void **)self);
+        *(char **)self = 0;
         if (self + 4 != 0)
             __dt__Q44nw4r2ut6detail12LinkListImplFv(self + 4, 0);
     }
