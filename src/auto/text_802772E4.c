@@ -9,6 +9,7 @@ typedef struct {
     u8 pad[0x100];
     u16 flags;
     u16 field_102;
+    u16 field_104[16];
 } Unk802772E4;
 
 typedef struct {
