@@ -28,34 +28,30 @@ extern char lbl_805562E0[];
 extern void *memset(void *p, int c, unsigned int n);
 void fn_8023FA34(UnkStruct *self, unsigned int id)
 {
-    Entry *e;
-    int i;
     int found = 0;
+    int i;
     void *r;
-    int idx = 0;
+    int idx;
 
-    e = self->unk24;
+    idx = 0;
     for (i = 0; i < 0x32; i++) {
-        if (e->unk22 != 0) {
-            if (*(unsigned short *)((char *)e + 8) == id) {
-                found = 1;
-            }
-        }
-        e++;
+        Entry *e = &self->unk24[idx];
+        if (e->unk22 != 0 && e->unk08 == id) found = 1;
+        idx++;
     }
     if (found == 0) {
         fn_80059AB4();
         r = fn_8005E180();
+        idx = 0;
         for (i = 0; i < 0x12c; i++) {
-            Entry *f = (Entry *)((char *)self->unk24 + idx * 0xc);
-            if (f->unk22 == 0) {
-                *(unsigned short *)((char *)f + 0x20) = (unsigned short)id;
-                *(unsigned short *)((char *)f + 0x22) = 1;
-                memset((char *)f + 0x28, 0, 4);
+            Entry *e = &self->unk24[idx];
+            if (e->unk22 == 0) {
+                e->unk20 = (unsigned short)id;
+                e->unk22 = 1;
+                memset((char *)e + 0x28, 0, 4);
                 fn_800994B4(r);
-                e = &self->unk24[idx];
-                e->unk28 = (unsigned int)r;
-                fn_8023E110((char *)self + 0x1c4c, *(unsigned short *)((char *)&self->unk24[idx] + 0x20), (char *)self + idx * 0x18 + 0x28);
+                self->unk24[idx].unk24 = (unsigned int)r;
+                fn_8023E110((char *)self + 0x1c4c, e->unk20, (char *)self + idx * 0x18 + 0x28);
                 self->unk24->unk00++;
                 return;
             }
