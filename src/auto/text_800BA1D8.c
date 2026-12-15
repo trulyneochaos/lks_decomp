@@ -14,7 +14,7 @@ typedef struct {
 #pragma use_lmw_stmw on
 extern void fn_80059AB4(void);
 extern char lbl_80557568[];
-extern void *fn_80056614(void *, int);
+extern void *fn_80056614(char *, int);
 extern void fn_800651A8(void);
 extern int fn_80067D84(int, char *, int *, int *, int, float);
 extern void fn_800721F4(void *, void *, unsigned long);
