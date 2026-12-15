@@ -17,13 +17,19 @@ extern void fn_8007BA14(float);
 int fn_801E5248(unsigned char* p)
 {
     char buf[32];
+    char buf2[32];
     int h;
     float f;
 
     if (*(int*)p == 0) {
         h = *(int*)(p + 4);
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80473358[*(int*)p]);
+        char* args[4];
+        int i;
+        for (i = 0; i < 4; i++) {
+            args[i] = ((char**)lbl_80473358)[i];
+        }
+        sprintf(buf, lbl_8049D6D8, args[*(int*)p]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC);
         }
@@ -34,11 +40,16 @@ int fn_801E5248(unsigned char* p)
     if (*(int*)(p + 8) == 1) {
         f = *(float*)(p + 0xc);
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80473358[*(int*)(p + 8)]);
+        char* args[4];
+        int i;
+        for (i = 0; i < 4; i++) {
+            args[i] = ((char**)lbl_80473358)[i];
+        }
+        sprintf(buf2, lbl_8049D6D8, args[*(int*)(p + 8)]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC);
         }
-        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_8049D6C8, buf2);
         OSReport(lbl_80555040);
         f = lbl_8055BED4;
     }
