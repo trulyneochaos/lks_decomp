@@ -135,6 +135,7 @@ extern unsigned char* lbl_80557410;
 extern unsigned char appl_trace_level;
 extern unsigned char bta_dm_cb[];
 extern unsigned char bta_hh_cb[];
+extern unsigned char hh_cb[];
 extern unsigned char btm_cb[];
 extern unsigned char lbl_804C9354[];
 extern unsigned char HID_HostDeregister(void);
@@ -2426,6 +2427,40 @@ void btm_qos_setup_complete(signed char a, short b, unsigned char *p)
             ((void (*)(int, unsigned char*, int))LogMsg_1)(0xd0004, lbl_804C9F5C, *(int *)(p + 0x14));
         }
         cb(buf);
+    }
+}
+
+extern const char lbl_804CA024[];
+void btm_read_link_quality_complete(unsigned char *p) {
+    unsigned char result[10];
+    void (*cb)(void*) = *(void (**)(void*))(btm_cb + 0x5fc);
+    unsigned char *acl = btm_cb + 0x34;
+    unsigned short handle;
+    unsigned char i;
+    unsigned char status;
+    unsigned char q;
+    btu_stop_timer((int)(btm_cb + 0x5c8));
+    *(void **)(btm_cb + 0x5fc) = 0;
+    if (cb) {
+        status = p[0];
+        q = p[3];
+        result[1] = status;
+        if (status == 0) {
+            result[0] = 0;
+            handle = p[1] + (p[2] << 8);
+            result[2] = q;
+            if (btm_cb[0x27c0] >= 4)
+                ((void (*)(int, const char*))LogMsg_2)(0xd0003, lbl_804CA024);
+            for (i = 0; i < 4; i++, acl += 0x11c) {
+                if (acl[0x119] && handle == *(unsigned short *)acl) {
+                    memcpy(result + 3, acl + 8, 6);
+                    break;
+                }
+            }
+        } else {
+            result[0] = 10;
+        }
+        cb(result);
     }
 }
 
