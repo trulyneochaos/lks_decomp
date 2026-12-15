@@ -57,4 +57,5 @@ void fn_800C9DE4(u32 *self, u32 *param_2, int param_3, int param_4, void *param_
     }
 }
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
