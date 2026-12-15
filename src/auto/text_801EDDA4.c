@@ -20,7 +20,7 @@ extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
-extern void *lbl_80473548[];
+extern void *lbl_80473548[4];
 extern char lbl_80473558[];
 extern float lbl_8055BF74;
 extern int sprintf(char *str, const char *fmt, ...);
@@ -28,8 +28,9 @@ extern void OSReport(const char *fmt, ...);
 extern void *fn_800AEE70(void);
 extern char *fn_800B4654(void *, int);
 extern void *fn_800EC4AC(void *);
-int fn_801EDDA4(Obja *self)
+int fn_801EDDA4(ObjB *b)
 {
+    Obja *self = (Obja *)b;
     char buf0[80];
     char buf1[64];
     void *names[4];
