@@ -20,16 +20,16 @@ extern void MEMDestroyFrmHeap(void *);
 
 void fn_8027F10C(int *self)
 {
-    char *list = (char *)self + 8;
     int *node;
     int *it;
 
     if (self[0] != 0) {
         if (self[1] != 0) {
+            int **list = (int **)(self + 2);
             while (self[1] != 0) {
                 if (self[1] == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A92A4, 0x1fb, lbl_804A9280);
-                node = *(int **)(list + 4);
+                node = list[1];
                 if (node == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A9244, 0x23d, lbl_804A9220);
                 if (node == 0)
@@ -63,9 +63,6 @@ void fn_8027F10C(int *self)
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern char lbl_8047ACF8[], lbl_804A92D4[], lbl_804A92B0[];
-extern void *MEMAllocFromFrmHeapEx(void *, int, int);
-extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, int *, void *);
 
 #pragma pop
 extern void fn_8027F10C(int *self);
