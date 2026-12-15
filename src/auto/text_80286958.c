@@ -19,42 +19,61 @@ struct SoundPlayer {
     virtual int Update(int);
 };
 #pragma optimization_level 3
+#pragma opt_dead_assignments off
 extern "C" int fn_80286958(char *self, int arg)
 {
-    int r;
-    int i;
+  int r;
+  int new_var;
+  int i;
+  SoundLock lock;
+  if ((*((unsigned char *) (self + 5))) == 0)
+  {
+    return 0;
+  }
+  if ((*((short *) (self + 0xa8))) < (*((short *) (self + 0xa6))))
+  {
+    *((short *) (self + 0xa8)) = (*((short *) (self + 0xa8))) + 1;
+  }
+  if ((*((short *) (self + 0xae))) < (*((short *) (self + 0xac))))
+  {
+    *((short *) (self + 0xae)) = (*((short *) (self + 0xae))) + 1;
+  }
+  if ((*((short *) (self + 0xb4))) < (*((short *) (self + 0xb2))))
+  {
+    *((short *) (self + 0xb4)) = (*((short *) (self + 0xb4))) + 1;
+  }
+  if ((*((unsigned char *) (self + 0x7e))) != 0)
+  {
+    if ((*((int *) (self + 0xf0))) != 0)
+    {
+      return 1;
+    }
+    *((unsigned char *) (self + 0x7e)) = 0;
+  }
+  if ((*((int *) (self + 0x78))) > 0)
+  {
+    r = (*((int *) (self + 0x78))) - 1;
+    *((int *) (self + 0x78)) = r;
+    if (r > 0)
+    {
+      return 1;
+    }
+  }
+  if ((*((int *) (self + 0x54))) == 0)
+  {
+    goto out;
+  }
+  new_var = *((int *) (self + 0x78));
+  while ((new_var == 0) && (!(*((unsigned char *) (self + 0x7e)))))
+  {
+    i = ((SoundPlayer *) self)->Update(arg);
+    if (i == 1)
+    {
+      return -1;
+    }
+  }
 
-    SoundLock lock;
-    if (*(unsigned char *) (self + 5) == 0) {
-        return 0;
-    }
-    if (*(short *) (self + 0xa8) < *(short *) (self + 0xa6))
-        *(short *) (self + 0xa8) = *(short *) (self + 0xa8) + 1;
-    if (*(short *) (self + 0xae) < *(short *) (self + 0xac))
-        *(short *) (self + 0xae) = *(short *) (self + 0xae) + 1;
-    if (*(short *) (self + 0xb4) < *(short *) (self + 0xb2))
-        *(short *) (self + 0xb4) = *(short *) (self + 0xb4) + 1;
-    if (*(unsigned char *) (self + 0x7e) != 0) {
-        if (*(int *) (self + 0xf0) != 0) {
-            return 1;
-        }
-        *(unsigned char *) (self + 0x7e) = 0;
-    }
-    if (*(int *) (self + 0x78) > 0) {
-        r = *(int *) (self + 0x78) - 1;
-        *(int *) (self + 0x78) = r;
-        if (r > 0) {
-            return 1;
-        }
-    }
-    if (*(int *) (self + 0x54) == 0)
-        goto out;
-    while (*(int *) (self + 0x78) == 0 && !*(unsigned char *)(self + 0x7e)) {
-        i = ((SoundPlayer *)self)->Update(arg);
-        if (i == 1) {
-            return -1;
-        }
-    }
-out:
-    return 1;
+  out:
+  return 1;
+
 }
