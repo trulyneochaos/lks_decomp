@@ -12,14 +12,15 @@ void *fn_800B3CE4(char *p, unsigned int id) {
     return 0;
 }
 
+typedef struct E E;
+typedef struct S S;
 struct E {
     char pad[0x18];
     unsigned int id;
 };
-
 struct S {
     char pad[0x76e4];
-    struct E *tab[8];
+    E *tab[2];
 };
 
 int fn_800B3E78(char *p, unsigned int i) {
