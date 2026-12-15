@@ -24,22 +24,19 @@ typedef struct {
 void fn_80289368(Target *s, M12 *m) {
     float a, b, c;
 
-    a = m->f[0] * m->f[3] + m->f[4] * m->f[7];
-    b = m->f[1] * m->f[3] + m->f[5] * m->f[7];
-    c = m->f[2] * m->f[3] + m->f[6] * m->f[7];
+    a = m->f[4] * m->f[7] + m->f[0] * m->f[3];
+    b = m->f[5] * m->f[7] + m->f[1] * m->f[3];
+    c = m->f[6] * m->f[7] + m->f[2] * m->f[3];
     s->x = a;
     s->y = b;
     s->z = c;
-    s->w = m->f[0] - m->f[8] * m->f[11];
+    s->w = 0;
     s->dx = s->x - m->f[0];
     s->dy = s->y - m->f[1];
     s->dz = s->z - m->f[2];
     if (s->flag != 0) {
         *(M12 *)s->pad0 = *m;
     } else {
-        s->dx = s->x - m->f[0];
-        s->dy = s->y - m->f[1];
-        s->dz = s->z - m->f[2];
         *(M12 *)s->pad0 = *m;
     }
 }
