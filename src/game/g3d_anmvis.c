@@ -45,8 +45,7 @@ void fn_8030A330(unsigned char *self)
     unsigned short *p;
     if (!IsValidPtr2(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x4a, lbl_8048AC40 + 0xf, self);
-    p = *(unsigned short **)(self + 0x14);
-    for (i = 0; i < *(int *)(self + 0x10); i++)
+    for (i = 0, p = (unsigned short *)(self + 0x14); i < *(int *)(self + 0x10); i++)
         p[i] = 0x8000;
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
@@ -197,16 +196,13 @@ void fn_8030B7B0(u8 *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x27c, lbl_8048AC40 + 0xf, self);
     if (((float *)(self + 0x1c))[0] != lbl_8055E3E0) {
         fn = *(float (**)(float, float, float))(self + 0x28);
-        tmp = fn(((float *)(self + 0x18))[0], ((float *)(self + 0x1c))[0] * lbl_80556A68[0] + ((float *)(self + 0x20))[0],
+        tmp = fn(((float *)(self + 0x18))[0],
+                 ((float *)(self + 0x1c))[0] * lbl_80556A68[0] +
+                     ((float *)(self + 0x20))[0],
                  ((float *)(self + 0x24))[0]);
         ((float *)(self + 0x18))[0] = tmp;
     }
-    {
-        int dummy;
-        typedef void (*Fn)(void *, int, void *);
-        (*(Fn *)(*(u8 **)(*(u8 **)self + 0xc)))(self, 8, 0);
-        (void)dummy;
-    }
+    (*(ObjFn *)(*(u8 **)(*(u8 **)self + 0xc)))(self, 8, 0);
 }
 
 float fn_8030B414(unsigned char *self)
@@ -283,6 +279,7 @@ void fn_8030B528(unsigned char *self, float f)
 typedef struct Res_8030C050 {
     void **vtbl;
     u8 pad[0x0c];
+    u32 pad2;
     u32 numFrames;
     unsigned short *constFlags;
 } Res_8030C050;
