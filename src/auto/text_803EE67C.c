@@ -1982,6 +1982,52 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
     bta_hh_sm_execute(obj, 0x1707, buf);
 }
 
+extern unsigned char HID_HostGetSDPRecord(unsigned char*, void*, unsigned int, void*);
+void bta_hh_start_sdp(void* a, void* b)
+{
+    unsigned char* self = (unsigned char*)a;
+    unsigned char* o = (unsigned char*)b;
+    unsigned char buf[2];
+    unsigned char* cb;
+    void* p;
+
+    buf[1] = 0x10;
+    self[0x14] = o[0xe];
+    self[0x1b] = o[0xf];
+    if (self[0x15] != 0) {
+        buf[1] = 0;
+        if (appl_trace_level >= 5) {
+            ((void (*)(int, char*))LogMsg_0)(0x504, lbl_804C9268);
+        }
+        if (self[0x16] == 0xff) {
+            buf[1] = HID_HostAddDev(self + 8, *(unsigned short*)(self + 0xe), buf);
+            if (buf[1] == 0) {
+                bta_hh_add_device_to_list(self, buf[0], *(unsigned short*)(self + 0xe), 0, self[0x13], self[0x15]);
+                (bta_hh_cb + buf[0])[0x214] = self[0x12];
+            }
+        }
+        bta_hh_sm_execute(self, 0x1707, buf + 1);
+    } else {
+        cb = bta_hh_cb;
+        if (*(void**)(cb + 0x228) == 0) {
+            p = GKI_getbuf(*(unsigned short*)(lbl_80557408 + 8));
+            *(void**)(cb + 0x228) = p;
+            *(void**)(cb + 0x210) = self;
+            buf[1] = HID_HostGetSDPRecord(o + 8, p, *(unsigned short*)(lbl_80557408 + 8), bta_hh_sdp_cback);
+            if (buf[1] != 0) {
+                if (appl_trace_level >= 5) {
+                    ((void (*)(int, char*, unsigned char))LogMsg_1)(0x504, lbl_804C9298, buf[1]);
+                }
+                buf[1] = 7;
+                fn_803EBD30((void**)(bta_hh_cb + 0x228));
+            }
+        }
+        if (buf[1] != 0) {
+            bta_hh_sm_execute(self, 0x1707, buf + 1);
+        }
+    }
+}
+
 extern char lbl_804C9268[];
 extern char lbl_804C9298[];
 extern char lbl_804C92E8[];
