@@ -1814,29 +1814,35 @@ int PackInstallerArgs(unsigned char *buf, int argc, char **argv) {
     memset(buf, 0, 0x2000);
     if (argc == 0) {
         *(int*)(buf + 8) = 0;
-        return 1;
-    }
-    n = argc;
-    p = buf + 0x2000;
-    for (i = n - 1; i >= 0; i--) {
-        if (i % 2 != 0) {
-            char *s = (char*)argv[i];
-            p -= strlen(s) + 1;
-            strcpy((char*)p, s);
-            argv[i] = (char*)(p - buf);
-        } else {
-            unsigned short *s = (unsigned short*)argv[i];
-            p -= wcslen(s) * 4 + 1;
-            Utf16ToArg(p, (const unsigned char*)s);
-            argv[i] = (char*)(p - buf);
+    } else {
+        n = argc;
+        p = buf + 0x2000;
+        while (n - 1 >= 0) {
+            int idx = n - 1;
+            if (idx % 2 != 0) {
+                char *s = (char*)argv[idx];
+                p -= strlen(s) + 1;
+                strcpy((char*)p, s);
+                argv[idx] = (char*)(p - buf);
+            } else {
+                unsigned short *s = (unsigned short*)argv[idx];
+                p -= wcslen(s) * 4 + 1;
+                Utf16ToArg(p, (const unsigned char*)s);
+                argv[idx] = (char*)(p - buf);
+            }
+            n--;
         }
-    }
-    g = (p - buf) & ~3;
-    memcpy(buf + g - (n + 1) * 4, argv, (n + 1) * 4);
-    {
-        int *q = (int*)(buf + g - (n + 1) * 28);
-        q[-1] = n;
-        *(int*)(buf + 8) = (int)((char*)(q - 1) - (char*)buf);
+        g = (p - buf) & ~3;
+        {
+            unsigned int *q = (unsigned int*)(buf + g);
+            int j;
+            q -= argc + 1;
+            for (j = 0; j < argc + 1; j++) {
+                q[j] = ((unsigned int*)argv)[j];
+            }
+            q[-1] = argc;
+            *(int*)(buf + 8) = (int)((char*)(q - 1) - (char*)buf);
+        }
     }
     return 1;
 }
@@ -1892,6 +1898,39 @@ void __OSLaunchMenu(void)
     if (ESP_LaunchTitle(0x100000002ULL, views) != 0)
         return;
     for (;;) {}
+}
+
+extern int sprintf(char *buf, const char *fmt, ...);
+extern char lbl_805570A0[];
+extern void OSGetSaveRegion(unsigned int *a, unsigned int *b);
+extern void *OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align);
+extern void __OSBootDolSimple(int, unsigned int, unsigned int, const char **, int, int);
+int __OSBootDol(int arg1, unsigned int arg2, char **argv)
+{
+    unsigned int start;
+    unsigned int end;
+    char buf[0x20];
+    char **p;
+    char **nargv;
+    int argc;
+    int i;
+
+    OSGetSaveRegion(&start, &end);
+    sprintf(buf, lbl_805570A0, arg1);
+    argc = 0;
+    if (argv != 0) {
+        for (p = argv; *p != 0; p++) {
+            argc++;
+        }
+    }
+    nargv = (char **)OSAllocFromMEM1ArenaLo((argc + 2) * 4, 1);
+    nargv[0] = buf;
+    for (i = 0; i < argc; i++) {
+        nargv[i + 1] = argv[i];
+    }
+    nargv[argc + 1] = 0;
+    __OSBootDolSimple(-1, arg2, start, (const char **)nargv, argc + 1, end);
+    return 0;
 }
 
 #pragma global_optimizer off
@@ -3611,3 +3650,11 @@ extern void __OSPlayTimeRebootThread(void);
 extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 #pragma pop
+
+typedef struct DecodeSrc {
+    unsigned int dummy0;
+    unsigned int off;
+    unsigned int off2;
+    unsigned char *srcBase;
+    unsigned char *srcPtr;
+} DecodeSrc;
