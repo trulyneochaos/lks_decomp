@@ -70,7 +70,21 @@ void *fn_80301864(void)
 
 // --- auto/text_80301870.c
 #pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+typedef struct G3dObjVt3 { char pad[0x18]; const char* (*GetName)(void* pThis); } G3dObjVt3;
+typedef struct G3dObj3 { G3dObjVt3* mpVt; } G3dObj3;
 
+static inline int IsValidPtrA(const void *p)
+{
+    unsigned int v = (unsigned int)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_803019BC.c
