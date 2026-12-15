@@ -76,6 +76,8 @@ static inline void PSVECSubtract(const void *pa, const void *pb, void *po)
 
 // --- auto/text_80288B14.c
 #pragma push
+#pragma ppc_ps on
+typedef float v2sf __attribute__((mode(V2SF)));
 #define INFI_DOUBLE(x) ((double)x)
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
 extern int GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(void);
@@ -122,29 +124,23 @@ void fn_80287FCC(void *mgr, void *listener, void *param, float *volume, int *pri
 {
     float vec[3];
     float mag;
-    double b;
-    float distance;
     float volumeDiff;
-    float priorityRate;
+    float distance;
+    float priorityRange;
+    unsigned char mode;
+    float vol;
     int count;
-    unsigned char flags;
-    unsigned char useType;
-    float temp;
-    float mp;
 
     vec[0] = *(float *)param - *(float *)((char *)listener + 0x30);
     vec[1] = *((float *)param + 1) - *(float *)((char *)listener + 0x34);
     vec[2] = *((float *)param + 2) - *(float *)((char *)listener + 0x38);
 
     mag = PSVECMag(vec);
-    flags = *((volatile unsigned char *)param + 0x1d);
-    b = (double)flags;
+    volumeDiff = (float)*((unsigned char *)param + 0x1d) * lbl_8055D048;
     distance = *(float *)((char *)listener + 0x50);
-    priorityRate = *(float *)((char *)listener + 0x4c);
-    volumeDiff = (float)flags * lbl_8055D048;
+    priorityRange = *(float *)((char *)listener + 0x4c);
     count = *(int *)((char *)mgr + 0x1c);
-    useType = *((unsigned char *)param + 0x1c);
-    mp = mag;
+    mode = *((unsigned char *)param + 0x1c);
 
     if (volume == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0xcf, lbl_8047C948 + 0x1a);
@@ -153,25 +149,25 @@ void fn_80287FCC(void *mgr, void *listener, void *param, float *volume, int *pri
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0xd0, lbl_8047C948 + 0x44);
     }
 
-    temp = 1.0f;
-    if (mp > priorityRate) {
-        switch (useType) {
+    vol = lbl_8055D04C;
+    if (mag > priorityRange) {
+        switch (mode) {
         case 1:
-            temp = 1.0f - (1.0f - volumeDiff) * ((mp - priorityRate) / distance);
-            if (temp < lbl_8055D050) {
-                temp = lbl_8055D050;
+            vol = 1.0f - (1.0f - volumeDiff) * ((mag - priorityRange) / distance);
+            if (vol < lbl_8055D050) {
+                vol = lbl_8055D050;
             }
             break;
         case 2:
-            temp = 1.0f / (float)pow((double)mp, (double)(volumeDiff + distance));
+            vol = (float)pow((double)volumeDiff, (double)((mag - priorityRange) / distance));
+            break;
+        default:
             break;
         }
     }
 
-    *volume = temp;
-    *priority = -(int)((1.0f - temp) * (float)count);
-    (void)b;
-    (void)lbl_8055D04C;
+    *volume = vol;
+    *priority = -(int)((lbl_8055D04C - vol) * (float)count);
 }
 
 void fn_8028818C(void *a, void *mtx, void *p3, void *src, void *dst1, void *dst2, void *p7)
