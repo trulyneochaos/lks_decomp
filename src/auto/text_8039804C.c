@@ -42,8 +42,8 @@ extern void DCZeroRange(void*, unsigned int);
     do { \
         char* end; \
         unsigned int sz = (unsigned int)(s); \
-        if (sz > 4) { \
-            end = (char*)(p) + (sz - 4); \
+        if ((unsigned long)(s) > 4) { \
+            end = (char*)(p) + ((unsigned long)(s) - 4); \
         } else { \
             end = (char*)(p); \
         } \
@@ -1367,7 +1367,6 @@ void __OSInitAudioSystem(void)
             status = __DSPRegs[5];
             if (!(status & 0x20))
                 break;
-            __DSPRegs[5] = status;
         }
         for (;;) {
             start = OSGetTick();
@@ -1378,22 +1377,20 @@ void __OSInitAudioSystem(void)
             status = __DSPRegs[5];
             if (!(status & 0x20))
                 break;
-            __DSPRegs[5] = status;
         }
-        __DSPRegs[5] &= ~0x10;
-        if (!(__DSPRegs[5] & 0x10)) {
-            __DSPRegs[5] &= ~0x2;
-        } else {
-            __DSPRegs[5] &= ~0x4;
-        }
-        if (!(__DSPRegs[2] & 0x100)) {
-            __DSPRegs[1];
-        }
-        __DSPRegs[1];
-        __DSPRegs[5] |= 4;
-        __DSPRegs[5] = 0x8ac;
-        __DSPRegs[5] |= 1;
-        while (__DSPRegs[5] & 1) {}
+        __DSPRegs[9] = __DSPRegs[9] & ~0x10 | 0x10;
+        if (__DSPRegs[9] & 0x10)
+            __DSPRegs[9] &= ~0x2;
+        else
+            __DSPRegs[9] &= ~0x4;
+        if (!(__DSPRegs[2] & 0x100))
+            __DSPRegs[2];
+        else
+            __DSPRegs[2];
+        __DSPRegs[9] |= 4;
+        __DSPRegs[9] = 0x8ac;
+        __DSPRegs[9] |= 1;
+        while (__DSPRegs[9] & 1) {}
         memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
     }
 }
