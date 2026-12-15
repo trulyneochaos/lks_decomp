@@ -2705,6 +2705,41 @@ void sdpu_release_ccb(unsigned char *self)
     self[0] = 0;
 }
 
+unsigned char *sdpu_build_attrib_seq(unsigned char *p_out, unsigned short *p_attr, unsigned short num_attrs)
+{
+    unsigned char *p = p_out;
+    unsigned short yy;
+    unsigned short len;
+    unsigned short *p_attr_cur = p_attr;
+
+    len = (num_attrs != 0) ? (unsigned short)(num_attrs * 3) : 5;
+
+    if (len > 0xff) {
+        *(p)++ = (unsigned char)(0x36);
+        *(p)++ = (unsigned char)(len >> 8);
+        *(p)++ = (unsigned char)(len);
+    } else {
+        *(p)++ = (unsigned char)(0x35);
+        *(p)++ = (unsigned char)(len);
+    }
+
+    if (p_attr == 0) {
+        *(p)++ = (unsigned char)(0x0a);
+        *(p)++ = (unsigned char)(0);
+        *(p)++ = (unsigned char)(0);
+        *(p)++ = (unsigned char)(0xff);
+        *(p)++ = (unsigned char)(0xff);
+    } else if (num_attrs != 0) {
+        for (yy = 0; yy < num_attrs; yy++) {
+            *(p)++ = (unsigned char)(0x09);
+            *(p)++ = (unsigned char)(*p_attr_cur >> 8);
+            *(p)++ = (unsigned char)(*p_attr_cur++);
+        }
+    }
+
+    return p;
+}
+
 typedef unsigned char U8;
 typedef unsigned short U16;
 typedef unsigned int U32;
@@ -3134,8 +3169,9 @@ void WPADiCheckContInputs(int chan)
     int diff = 0;
     int enable;
     int screen = 0;
-    unsigned char *p_data;
     int index;
+    int ch;
+    unsigned char *p_data;
 
     p_wpd = _wpdcb[chan];
     if (*(int *)(p_wpd + 0x8bc) == -1)
@@ -3161,19 +3197,17 @@ void WPADiCheckContInputs(int chan)
         *(long long *)(p_wpd + 0x8f0) = __OSGetSystemTime();
     } else if (_sleepTime > 0) {
         long long t = __OSGetSystemTime();
-        int sec = OSTicksToSeconds(t - *(long long *)(p_wpd + 0x8f0));
-        if (sec > 60 * _sleepTime) {
-            if (*(int *)(p_wpd + 0x8bc) != -1) {
+        if (OSTicksToSeconds(t - *(long long *)(p_wpd + 0x8f0)) > 60 * _sleepTime) {
+            p_wpd = _wpdcb[chan];
+            enable = OSDisableInterrupts();
+            ch = *(int *)(p_wpd + 0x8bc);
+            OSRestoreInterrupts(enable);
+            if (ch != -1) {
                 enable = OSDisableInterrupts();
-                if (*(int *)(p_wpd + 0x8bc) != -1) {
-                    enable = OSDisableInterrupts();
-                    if (p_wpd[0x986] == 0) {
-                        p_wpd[0x986] = 1;
-                        OSRestoreInterrupts(enable);
-                        WPADControlLed(chan, 0, DisconnectCallback);
-                    } else {
-                        OSRestoreInterrupts(enable);
-                    }
+                if (p_wpd[0x986] == 0) {
+                    p_wpd[0x986] = 1;
+                    OSRestoreInterrupts(enable);
+                    WPADControlLed(chan, 0, DisconnectCallback);
                 } else {
                     OSRestoreInterrupts(enable);
                 }
@@ -3909,8 +3943,7 @@ int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int 
     memcpy(c.data, &addr, sizeof(addr));
     memcpy(c.data + 4, &length, sizeof(length));
     memcpy(c.data + 5, &cmd, 1);
-    result = WPADiPushCommand(queue, c);
-    return result;
+    return WPADiPushCommand(queue, c);
 }
 
 int WPADiSendWriteData(unsigned char *queue, void *p_buf, unsigned short len,
@@ -4072,6 +4105,33 @@ int WPADiHIDParser(void *p, unsigned char *event)
     }
     return result;
 }
+
+extern int OSDisableInterrupts();
+void __a1_30_data_type(int a, unsigned char *data)
+{
+    int enabled;
+    unsigned char *cb;
+    unsigned char *p;
+    int i;
+
+    enabled = OSDisableInterrupts();
+    cb = _wpdcb[a];
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    for (i = 0; i < 0x30; i++) {
+        p[i] = 0;
+    }
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    if (*(unsigned int *)(cb + 0x8b8) == 0) {
+        p[0x29] = 0;
+    } else {
+        p[0x29] = 0xfc;
+    }
+    p[0x28] = cb[0x8c1];
+    *(unsigned int *)(cb + 0x848) = (data[1] >> 7) & 1;
+    cb[0x8c8] = ~cb[0x8c8] & 1;
+    OSRestoreInterrupts(enabled);
+}
+
 #pragma global_optimizer reset
 void __a1_3d_data_type(void)
 {
@@ -4645,6 +4705,7 @@ typedef struct {
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
 
+extern void* _memcpy_call(void *, const void *, unsigned long);
 #pragma global_optimizer off
 #pragma optimize_for_size on
 #pragma opt_lifetimes off
