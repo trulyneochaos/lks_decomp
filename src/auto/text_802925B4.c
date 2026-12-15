@@ -50,7 +50,7 @@ void fn_802925B4(char *self)
     u32 a;
     u32 b;
 
-    OSReceiveMessage(self + 0x320, &msg, 1);
+    OSReceiveMessage(self + 0x320, &msg, 1u);
     if (msg == 1) {
         OSLockMutex(self + 0x354);
         Walk((void **)(self + 0x37c), 0x14, lbl_804AA4EC, lbl_804AA4C8);
