@@ -146,6 +146,7 @@ typedef struct {
 
 typedef struct LinkNode { struct LinkNode *next; struct LinkNode *prev; } LinkNode;
 extern void *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *list, void *iterator);
+extern LinkNode *EraseLinkNode(int *count, LinkNode **it);
 extern void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
 extern float lbl_80495DB4;
