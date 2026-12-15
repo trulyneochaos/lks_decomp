@@ -16,7 +16,7 @@ struct Node8010E744 {
     char pad21[0x24 - 0x21];
     void *arr;
     void *field_20;
-    char list[0x50];
+    char pad24[0x74 - 0x24];
     Node8010E744 *head;
     Node8010E744 *cur;
     unsigned short n;
@@ -39,7 +39,7 @@ void fn_8010E744(Node8010E744 *self)
     int total;
     int ok;
 
-    fn_80073208(self->list);
+    fn_80073208(&self->head + 1);
     total = 0;
     for (node = self->head; node != 0; node = node->next) {
         other = self->head;
@@ -58,7 +58,7 @@ void fn_8010E744(Node8010E744 *self)
             other = other->next;
         }
         if (count != 0) {
-            if (fn_8007342C(count * 4, self->list) == 0) {
+            if (fn_8007342C(count * 4, &self->head + 1) == 0) {
                 OSReport(lbl_80465EEC + 0x79);
                 OSReport(lbl_80465EEC + 0x8d, self->field_20);
                 OSReport(lbl_80465EEC + 0x9e, count);
