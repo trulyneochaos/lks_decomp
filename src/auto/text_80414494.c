@@ -3067,6 +3067,8 @@ int CheckButtonCombination(int index)
 void WPADiDisconnect(int index, int);
 int IsControllerDataChanged();
 extern unsigned char _sleepTime;
+long long __OSGetSystemTime(void);
+int OSTicksToSeconds(long long);
 void WPADiCheckContInputs(int chan)
 {
     unsigned char *p_wpd = _wpdcb[chan];
@@ -3096,10 +3098,10 @@ void WPADiCheckContInputs(int chan)
 
     if (diff) {
         screen = 1;
-        *(int *)(p_wpd + 0x8f0) = __OSGetSystemTime();
+        *(long long *)(p_wpd + 0x8f0) = __OSGetSystemTime();
     } else if (_sleepTime > 0) {
-        int t = __OSGetSystemTime();
-        int sec = OSTicksToSeconds(t - *(int *)(p_wpd + 0x8f0));
+        long long t = __OSGetSystemTime();
+        int sec = OSTicksToSeconds(t - *(long long *)(p_wpd + 0x8f0));
         if (sec > 60 * _sleepTime) {
             WPADiDisconnect(chan, 1);
         }
@@ -3532,6 +3534,55 @@ int WPADSaveConfig(void (*callback)(int))
     return mode;
 }
 
+void WPADRead(int chan, void *status)
+{
+    unsigned char *self;
+    unsigned char *p_data;
+    unsigned char *p;
+    int enable;
+    int index;
+    unsigned int fmt;
+    char err;
+
+    enable = OSDisableInterrupts();
+    p = _wpdcb[chan];
+    index = (*(unsigned char *)(p + 0x8c8)) ? 0 : 1;
+    p_data = p + index * 0x60 + 0xa0;
+    err = *(signed char *)(p_data + 0x29);
+    switch (err) {
+    case 0:
+        fmt = *(unsigned int *)(p + 0x8b8);
+        if (fmt <= 2) {
+            memcpy(status, p_data, 0x2a);
+        } else if (fmt - 3 <= 2) {
+            memcpy(status, p_data, 0x32);
+        } else if (fmt - 6 <= 2) {
+            memcpy(status, p_data, 0x36);
+        } else {
+            memcpy(status, p_data, 0x5a);
+        }
+        break;
+    case -2:
+    case -7:
+        memcpy(status, p_data, 0x2a);
+        break;
+    default:
+        fmt = *(unsigned int *)(p + 0x8b8);
+        if (fmt <= 2) {
+            memset(status, 0, 0x2a);
+        } else if (fmt - 3 <= 2) {
+            memset(status, 0, 0x32);
+        } else if (fmt - 6 <= 2) {
+            memset(status, 0, 0x36);
+        } else {
+            memset(status, 0, 0x5a);
+        }
+        *(unsigned char *)((unsigned char *)status + 0x29) = *(unsigned char *)(p_data + 0x29);
+        break;
+    }
+    OSRestoreInterrupts(enable);
+}
+
 extern char lbl_804CEFC0[];
 void WPADSetAutoSamplingBuf(int chan, void *buf, unsigned int len)
 {
@@ -3819,6 +3870,37 @@ void abortInitExtension(int chan, int result)
         else
             chan = chan;
     }
+}
+
+int getGameInfo(int chan, void *a2, int index)
+{
+    unsigned char *p = _wpdcb[chan];
+    unsigned char *data;
+    int i;
+    unsigned int sum;
+    unsigned int sum2;
+
+    data = *(unsigned char **)(p + 0x974);
+    if (a2 == 0) {
+        sum = 0;
+        for (i = 0; i < 0x15; i++) {
+            sum += data[i];
+        }
+        if (data[0x2f] == (unsigned char)(sum + 0x55)) {
+            memcpy(p, data, 0x38);
+            *(int *)(p + index * 4 + 0x38) = 0;
+        }
+    } else {
+        unsigned int sum2 = 0;
+        for (i = 0; i < 0x15; i++) {
+            sum2 += data[i];
+        }
+        if (data[0x2f] == (unsigned char)(sum2 + 0x55)) {
+            memcpy(p, data, 0x38);
+            *(int *)(p + index * 4 + 0x38) = 0;
+        }
+    }
+    return sum2;
 }
 
 #pragma global_optimizer off
@@ -4411,5 +4493,5 @@ extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned 
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
 
 #pragma global_optimizer off
-int getGameInfo(int chan, void *a2, int index);
+int fn_8043E028(int chan, int a2, int index);
 #pragma global_optimizer reset
