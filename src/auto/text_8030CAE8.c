@@ -11,7 +11,6 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char 
 extern void MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(char *m);
 extern float lbl_8055E3F4;
 extern char lbl_8048B1EC[];
-extern char lbl_8048B1EC_46[];
 void fn_8030CAE8(char *self, char *player, int flag, void *u4, void *u5, void *u6, void *u7, int idx)
 {
     float a[3];
