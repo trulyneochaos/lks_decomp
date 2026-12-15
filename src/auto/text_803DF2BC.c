@@ -2551,6 +2551,7 @@ bad_base:
 #pragma auto_inline reset
 
 #pragma pop
+static HeapNode *searchBest(HeapNode *, unsigned int, unsigned int);
 static HeapNode *searchBest(HeapNode *list, unsigned int size, unsigned int alignment)
 {
     HeapNode *cur;
