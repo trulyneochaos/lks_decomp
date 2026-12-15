@@ -24,7 +24,7 @@ int fn_801EBDC8(int *p, int a)
     unsigned char v;
     int tmp;
     NameTbl names;
-    char out[0x50];
+    char out[0x40];
     char *entry;
     signed char kind;
     int ok;
