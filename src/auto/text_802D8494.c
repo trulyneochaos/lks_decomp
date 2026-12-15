@@ -33,45 +33,43 @@ extern void fn_802D80F4(char *p, void *a, int *b, float scale, int c);
 #pragma force_active on
 void fn_802D8494(void *a, int *b, float scale)
 {
-    char *g = lbl_80557568;
     char *o;
-    unsigned int cnt;
+    unsigned int n;
     int id;
-    unsigned int i;
 
-    cnt = fn_800566A8(g);
-    o = fn_80056288(g);
+    n = fn_800566A8(lbl_80557568);
     id = 0;
+    o = fn_80056288(lbl_80557568);
     if (o != 0) {
         id = fn_8014D68C((void *)*(int *)(o + 0x10), 0);
     }
-    for (i = 0; i < cnt; i++) {
-        char *e;
-        unsigned char c;
-        if (fn_8004B4C4((e = (char *)fn_800566B0(g, i))) == 0)
-            continue;
-        if ((*(float (**)(char *))(*(int *)e + 0x9c))(e) <= lbl_8055DC8C)
-            continue;
-        if (fn_8014D68C((void *)*(int *)(e + 0x10), 0) != id)
-            continue;
-        if (fn_8014D818((void *)*(int *)(e + 0x10)) != 0)
-            continue;
-        if (!fn_8004B4DC(e))
-            continue;
-        if (!(*(int (**)(char *))(*(int *)e + 0x94))(e))
-            continue;
-        c = fn_8004DB88(e + 0x344, 0xc);
-        if (c != 0)
-            continue;
-        c = fn_8004DB88(e + 0x344, 1);
-        if (c != 0)
-            continue;
-        if (!(*(int (**)(char *))(*(int *)e + 0x134))(e))
-            continue;
-        if (fn_80052F60(*(float *)((char *)b + 8), *(float *)((char *)(*(int (**)(char *))(*(int *)e + 0x94))(e) + 8)) == 0)
-            continue;
-        fn_8004BDD0(e);
-        c = (int)(lbl_8055DC98 * (*(float (**)(char *))(*(int *)e + 0x9c))(e));
-        fn_802D80F4(e + 0x388, a, b, scale, c);
+    {
+        unsigned int i = 0;
+        while (i < n) {
+            char *e = (char *)fn_800566B0(lbl_80557568, i);
+            i++;
+            if (fn_8004B4C4(e) == 0)
+                continue;
+            if ((*(float (**)(char *))(*(int *)e + 0x9c))(e) <= lbl_8055DC8C)
+                continue;
+            if (fn_8014D68C((void *)*(int *)(e + 0x10), 0) != id)
+                continue;
+            if (fn_8014D818((void *)*(int *)(e + 0x10)) != 0)
+                continue;
+            if (!fn_8004B4DC(e))
+                continue;
+            if (!(*(int (**)(char *))(*(int *)e + 0x94))(e))
+                continue;
+            if (fn_8004DB88(e + 0x344, 0xc) != 0)
+                continue;
+            if (fn_8004DB88(e + 0x344, 1) != 0)
+                continue;
+            if (!(*(int (**)(char *))(*(int *)e + 0x134))(e))
+                continue;
+            if (fn_80052F60(*(float *)((char *)b + 8), *(float *)((char *)(*(int (**)(char *))(*(int *)e + 0x94))(e) + 8)) == 0)
+                continue;
+            fn_8004BDD0(e);
+            fn_802D80F4(e + 0x388, a, b, scale, (int)(lbl_8055DC98 * (*(float (**)(char *))(*(int *)e + 0x9c))(e)));
+        }
     }
 }
