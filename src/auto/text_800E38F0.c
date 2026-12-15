@@ -3,6 +3,7 @@
 
 typedef struct { float x, y, z; } Vec38F0;
 
+#pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
