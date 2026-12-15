@@ -251,19 +251,19 @@ float fn_802FB874(unsigned char *self)
     return ((float *)(self + 0x1c))[0];
 }
 
-extern float lbl_80556A68;
+extern float lbl_8055E380, lbl_80556A68;
 void fn_802F89E0(float *p, float x);
 void fn_802FC0EC(unsigned char *self);
 void fn_802FB988(unsigned char *self)
 {
-    float v, new_var, new_var2;
+    float v, a, b;
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x295, lbl_80488FE7 + 0xf, self);
     v = ((float *)(self + 0x1c))[0];
     if (lbl_8055E380 != v) {
-        new_var = ((float *)(self + 0x1c))[0];
-        new_var2 = ((float *)(self + 0x18))[0];
-        fn_802F89E0((float *)(self + 0x18), new_var * lbl_80556A68 + new_var2);
+        b = ((float *)(self + 0x18))[0];
+        a = ((float *)(self + 0x1c))[0];
+        fn_802F89E0((float *)(self + 0x18), a * lbl_80556A68 + b);
         if (*(int *)(self + 0x30) != 0)
             fn_802FC0EC(self);
     }
