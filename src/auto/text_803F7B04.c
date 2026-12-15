@@ -178,15 +178,17 @@ typedef struct {
 } P80544C58;
 #define G80544C58 ((Global80544C58*)btm_cb)
 typedef struct {
-    unsigned char pad0[0x1934];
+    unsigned char pad0[0x197a];
+    unsigned char sec_req_enable;
+    unsigned char pad197b[0xb9];
     unsigned char (*conn_req_cb)(void *, void *);
-    unsigned char pad1938[0x27b4 - 0x1938];
+    unsigned char pad1938[0xe7c];
     unsigned char req_bda[6];
     unsigned char req_dc[3];
-    unsigned char pad27bd[0x27c0 - 0x27bd];
+    unsigned char pad27bd[3];
     unsigned char trace_level;
-    unsigned char pad27c1[0x197a - 0x27c1 + 0x10000];
 } BtmCb80544C58;
+#define BTM_CB ((BtmCb80544C58*)btm_cb)
 void btm_inq_db_reset(void);
 void btm_discovery_db_reset(void);
 void btm_acl_device_down(void);
@@ -2873,6 +2875,38 @@ void btu_hcif_command_status_evt(unsigned char *p)
     btu_hcif_hdl_command_status(opcode, status, msg);
     if (q != 0)
         GKI_freebuf(q);
+    btu_hcif_send_cmd();
+}
+
+extern char lbl_804CB2F8[];
+extern char lbl_804CB318[];
+void btu_hcif_cmd_timeout(void)
+{
+    unsigned char *q;
+    unsigned short opcode;
+    unsigned char *e;
+    unsigned char status[1];
+
+    *(unsigned short *)(btu_cb + 0x80) = 1;
+    q = GKI_dequeue((int *)(btu_cb + 0x70));
+    if (q == 0) {
+        LogMsg_0(0x70001, lbl_804CB2F8);
+    } else {
+        if (GKI_queue_is_empty((int)(btu_cb + 0x70)) == 0)
+            btu_start_timer(btu_cb + 0x4c, 0x3c, 8);
+        e = q + *(unsigned short *)(q + 4);
+        opcode = e[8] + (e[9] << 8);
+        ((void (*)(int, char *, int))LogMsg_1)(0x70001, lbl_804CB318, opcode);
+        if (opcode == 0xd || opcode == 0x401 || opcode == 0x405 || opcode == 0x419 ||
+            opcode == 0x801 || opcode == 0x802) {
+            status[0] = 31;
+            ((void (*)(int, unsigned char *, int))btu_hcif_hdl_command_complete)(opcode, status, 1);
+        } else {
+            btu_hcif_hdl_command_status((unsigned int)opcode, 0x1f, e + 0xa);
+        }
+        GKI_freebuf(q);
+    }
+    btm_report_device_status((void *)2);
     btu_hcif_send_cmd();
 }
 
