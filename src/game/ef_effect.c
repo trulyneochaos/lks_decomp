@@ -24,6 +24,34 @@ int fn_8036C570(void *obj)
 {
     return fn_8036CB80(obj);
 }
+
+#pragma cplusplus on
+extern "C" int fn_8036CA04(void *self_, unsigned int mask)
+{
+    char *self = (char *)self_;
+    if ((mask & 0x80ff0000) == 0
+        && (mask & 0xfeff0000) != 0 && (mask & 0xf8ff0000) != 0
+        && (mask & 0x80ff0000) != 0x80000000 && (mask & 0xfeff0000) != 0xfe000000
+        && (mask & 0xf8ff0000) != 0xf8000000 && (mask & 0xfffc0000) != 0x20000000) {
+        extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+        extern char lbl_80490CB0[];
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x97, lbl_80490CB0 + 0xb7);
+    }
+    if (*(int *)(self + 0xc) != 1) {
+        return 0;
+    }
+    {
+        unsigned short *p = (unsigned short *)(self + 0x3c);
+        *p = *p - 1;
+    }
+    (*(void (**)(void *))((char *)(*(void **)(self + 0x1c)) + 0xc))(self);
+    *(int *)(self + 0xc) = 2;
+    if (*(int *)(self + 0x10) == 0) {
+        (*(void (**)(void *))((char *)(*(void **)(self + 0x1c)) + 8))(self);
+    }
+    return 1;
+}
+
 #pragma pop
 
 // --- auto/text_8036C574.c
@@ -44,7 +72,7 @@ extern "C" int fn_8036CA04(void *self, unsigned int mask);
 
 // --- auto/text_8036CB80.c
 #pragma push
-
+extern char lbl_80490CB0[];
 #pragma pop
 
 // --- auto/text_8036CD64.c
