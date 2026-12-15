@@ -14,6 +14,8 @@ void OSReport(const char *, ...);
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+#define __DSPRegs ((volatile unsigned short*)0xCC005000)
+
 // --- auto/text_80397E00.c
 typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
 #pragma push
@@ -887,17 +889,19 @@ void ClearMEM2Arena(void)
     unsigned long phyRegion;
     unsigned long size;
 
-    if (__OSRebootParams.p4 & 0x80000000) {
-        if ((__OSRebootParams.p4 & 0xC0000000) != 0x10000000) {
-            size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
-            phyRegion = OSGetMEM2ArenaLo();
-            ClearMEM2Area(phyRegion, size);
-        } else {
-            if ((unsigned long)OSGetMEM2ArenaLo() < (unsigned long)__OSRebootParams.p3) {
-                if (OSGetMEM2ArenaHi() > (unsigned long)__OSRebootParams.p3) {
-                    size = __OSRebootParams.p3 - (unsigned long)OSGetMEM2ArenaLo();
-                    phyRegion = OSGetMEM2ArenaLo();
-                    ClearMEM2Area(phyRegion, size);
+    if (OSGetResetCode() & 0x80000000) {
+        if (__OSRebootParams.p4 & 0x80000000) {
+            if ((__OSRebootParams.p4 & 0xC0000000) != 0x10000000) {
+                size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
+                phyRegion = OSGetMEM2ArenaLo();
+                ClearMEM2Area(phyRegion, size);
+            } else {
+                if ((unsigned long)OSGetMEM2ArenaLo() < (unsigned long)__OSRebootParams.p3) {
+                    if (OSGetMEM2ArenaHi() > (unsigned long)__OSRebootParams.p3) {
+                        size = (unsigned long)__OSRebootParams.p3 - (unsigned long)OSGetMEM2ArenaLo();
+                        phyRegion = OSGetMEM2ArenaLo();
+                        ClearMEM2Area(phyRegion, size);
+                    }
                 }
             }
         }
@@ -907,7 +911,7 @@ void ClearMEM2Arena(void)
         ClearMEM2Area(phyRegion, size);
     }
     size = OSGetMEM2ArenaHi() - (unsigned long)__OSRebootParams.p4;
-    if ((long)size > 0) {
+    if ((unsigned long)size) {
         ClearMEM2Area((unsigned long)__OSRebootParams.p4, size);
     }
 }
@@ -1341,6 +1345,8 @@ void* OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align)
 extern void* memcpy(void*, const void*, unsigned long);
 extern void __AIClockInit(int);
 extern unsigned char DSPInitCode_804B2708[];
+typedef unsigned int OSTick;
+extern OSTick OSGetTick(void);
 void __OSInitAudioSystem(void)
 {
     volatile unsigned short* dsp = (volatile unsigned short*)0xCC005000;
@@ -1358,21 +1364,39 @@ void __OSInitAudioSystem(void)
         while (dsp[5] & 1) {}
         dsp[0] = 0;
         while ((((unsigned int)dsp[2] << 16) | dsp[3]) & 0x80000000) {}
-        dsp[0x10] = 0;
-        dsp[0x12] = 0x100;
-        dsp[0x14] = 0x20;
-        dsp[0x10] = 0;
-        dsp[0] = 0;
-        while (dsp[2] & 0x400) {}
-        dsp[5] |= 1;
-        while (dsp[5] & 1) {}
-        while (dsp[2] & 0x100) {}
-        dsp[5] &= ~0x20;
+        for (;;) {
+            *(volatile unsigned long*)&dsp[16] = 0x100;
+            *(volatile unsigned long*)&dsp[18] = 0;
+            *(volatile unsigned long*)&dsp[20] = 0x20;
+            status = dsp[5];
+            if (!(status & 0x20))
+                break;
+            dsp[5] = status;
+        }
+        for (;;) {
+            start = OSGetTick();
+            while ((int)(OSGetTick() - start) < 0x892) {}
+            *(volatile unsigned long*)&dsp[16] = 0x100;
+            *(volatile unsigned long*)&dsp[18] = 0;
+            *(volatile unsigned long*)&dsp[20] = 0x20;
+            status = dsp[5];
+            if (!(status & 0x20))
+                break;
+            dsp[5] = status;
+        }
         dsp[5] &= ~0x10;
-        dsp[5] &= ~0x8;
-        dsp[5] &= ~0x4;
-        dsp[5] &= ~0x2;
-        dsp[5] &= ~0x1;
+        if (!(dsp[5] & 0x10)) {
+            dsp[5] &= ~0x2;
+        } else {
+            dsp[5] &= ~0x4;
+        }
+        if (!(dsp[2] & 0x100)) {
+            dsp[1];
+        }
+        dsp[1];
+        dsp[5] |= 4;
+        dsp[5] = 0x8ac;
+        dsp[5] |= 1;
         while (dsp[5] & 1) {}
         memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
     }
@@ -2047,8 +2071,8 @@ int __OSBootDol(int arg1, unsigned int arg2, char **argv)
     char buf[0x20];
     char **p;
     char **nargv;
-    int i;
     int argc;
+    int i;
 
     OSGetSaveRegion(&start, &end);
     sprintf(buf, lbl_805570A0, arg1);
@@ -2158,53 +2182,50 @@ unsigned int GetFontCode(int font, unsigned short c)
 
 void Decode(unsigned char *p, unsigned char *dst, int size)
 {
-    unsigned int word = 0;
-    int bits = 0;
+    unsigned int word;
+    int bits;
     int i;
     int o;
     unsigned char *src;
     unsigned int h;
+    unsigned int n;
     unsigned int len;
-    int off;
-    int n;
-    int j;
+    int j;    /* off */
+    unsigned int off;
 
     src = p + *(unsigned int *)(p + 0xc);
     off = *(unsigned int *)(p + 8);
     o = 0;
+    bits = 0;
     for (i = 0; i < size; i++) {
         if (bits == 0) {
             word = *(unsigned int *)(p + 0x10);
             *(unsigned int *)(p + 0x10) += 4;
             bits = 32;
-            if ((int)word < 0)
-                goto literals;
-            goto copy;
+            if ((word & 0x80000000) != 0) {
+                dst[o] = *src++;
+                o++;
+                goto next;
+            }
         }
-    literals:
-        if ((int)word < 0) {
-            dst[o] = *src++;
-            o++;
+        h = *(unsigned char *)(p + off) << 8;
+        h |= *(unsigned char *)(p + off + 1);
+        off += 2;
+        len = (int)h >> 12;
+        n = h & 0xFFF;
+        n = o - n;
+        if (len == 0) {
+            len = *src++ + 0x12;
         } else {
-        copy:
-            h = *(unsigned char *)(p + off) << 8;
-            h |= *(unsigned char *)(p + off + 1);
-            off += 2;
-            len = (int)h >> 12;
-            n = h & 0xFFF;
-            n = o - n;
-            if (len == 0) {
-                len = *src++ + 0x12;
-            } else {
-                len += 2;
-            }
-            if ((int)len > 0) {
-                for (j = 0; j < (int)len; j++) {
-                    dst[o] = dst[n + j];
-                    o++;
-                }
+            len += 2;
+        }
+        if (len > 0x80000000) {
+            for (j = 0; j < (int)len; j++) {
+                dst[o] = dst[n + j];
+                o++;
             }
         }
+    next:
         word <<= 1;
         bits--;
     }
@@ -2439,6 +2460,78 @@ unsigned char* ParseStringW(int type, unsigned char* src, void* out1, void* out2
     *(unsigned short**)out1 = conv;
     *(unsigned int*)out2 = GetFontCode(type, c);
     return src;
+}
+
+void ExpandFontSheet(unsigned char*, unsigned char*, unsigned char*);
+int OSInitFont(void* font)
+{
+    unsigned short enc = FontEncode;
+    char* base;
+    unsigned int size;
+    unsigned char* p;
+
+    if (enc == 0xffff) {
+        switch (*(int*)0x800000CC) {
+        case 0:
+            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            FontEncode = enc;
+            break;
+        case 1:
+        case 2:
+        default:
+            enc = 0;
+            FontEncode = enc;
+            break;
+        }
+        ParseString = (void (*)(void))ParseStringS;
+        enc = (unsigned short)enc;
+    }
+    switch (enc) {
+    case 0:
+        FontDataAnsi_80557D9C = (unsigned short*)font;
+        base = (char*)font - 0x2ee0;
+        if (ReadFont(base, 0) == 0)
+            return 0;
+        p = (unsigned char*)FontDataAnsi_80557D9C;
+        size = *(unsigned int*)(p + 0x24);
+        size = (size + 0x1f) & ~0x1f;
+        *(unsigned int*)(p + 0x24) = size;
+        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
+        break;
+    case 1:
+        FontDataSjis_80557D98 = (unsigned short*)font;
+        base = (char*)font + 0x3f00;
+        if (ReadFont(base, 1) == 0)
+            return 0;
+        p = (unsigned char*)FontDataSjis_80557D98;
+        size = *(unsigned int*)(p + 0x24);
+        size = (size + 0x1f) & ~0x1f;
+        *(unsigned int*)(p + 0x24) = size;
+        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
+        break;
+    case 3:
+    case 4:
+    case 5:
+        FontDataAnsi_80557D9C = (unsigned short*)font;
+        base = (char*)font + 0x4020;
+        if (ReadFont(base, 0) == 0)
+            return 0;
+        p = (unsigned char*)FontDataAnsi_80557D9C;
+        size = *(unsigned int*)(p + 0x24);
+        size = (size + 0x1f) & ~0x1f;
+        *(unsigned int*)(p + 0x24) = size;
+        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
+        FontDataSjis_80557D98 = (unsigned short*)(p + 0x120);
+        if (ReadFont(base, 1) == 0)
+            return 0;
+        p = (unsigned char*)FontDataSjis_80557D98;
+        size = *(unsigned int*)(p + 0x24);
+        size = (size + 0x1f) & ~0x1f;
+        *(unsigned int*)(p + 0x24) = size;
+        ExpandFontSheet(p, p + size, p + *(unsigned int*)(p + 0x24));
+        break;
+    }
+    return 1;
 }
 
 #pragma push
