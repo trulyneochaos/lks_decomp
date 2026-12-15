@@ -4105,7 +4105,7 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
     return *(unsigned char*)((char*)self + index * 0x68 + 0x62) != 0;
 }
 
-extern char *lbl_80554198;
+extern char lbl_80554198[];
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
@@ -4522,13 +4522,13 @@ void fn_80435E18(unsigned char *self)
     fn_803BA634(self + 0x62c, self + 0x630);
     AXGetAuxACallback(self + 0x794, self + 0x798);
     fn_803BA628(fn_804346A0, fn_804346B0);
-    c = (float *)self;
-    c[0x1e3] = lbl_80495A18[0xb8];
-    c[0x1e1] = lbl_80495A18[0xc6];
-    c[0x1df] = lbl_80495A18[0xc7];
-    c[0x1e2] = lbl_80495A18[0xb8];
-    c[0x1e4] = lbl_80495A18[0xb8];
-    c[0x1e0] = lbl_80495A18[0xb9];
+    c = (float *)(self + 0x77c);
+    c[4] = lbl_80495A18[0xb8];
+    c[2] = lbl_80495A18[0xc6];
+    c[0] = lbl_80495A18[0xc7];
+    c[3] = lbl_80495A18[0xb8];
+    c[5] = lbl_80495A18[0xb8];
+    c[1] = lbl_80495A18[0xb9];
     AXFXReverbHiInit(self + 0x634);
     AXRegisterAuxACallback(AXFXReverbHiCallback, self + 0x634);
     fn_803B700C(0x8000);
@@ -4700,9 +4700,10 @@ void *fn_8043C6E8(void *self, void *unused)
 {
     unsigned char *p = (unsigned char *)self;
     int mode = (int)unused;
-    int active = p[0x2a8] | (mode == 0);
+    int active;
     float f0, f1;
 
+    active = p[0x2a8] | (mode == 0);
     p[0x2a8] = active;
     p[0x8f] = (mode == 0);
     if (mode == 0)
