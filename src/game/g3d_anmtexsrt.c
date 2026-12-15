@@ -154,16 +154,18 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char 
 #pragma cplusplus on
 extern "C" bool fn_80306280(void *p)
 {
-    if ((((u32)p & 0xFF000000) != 0x7F000000) &&
-        (((u32)p & 0xFF000000) != 0x7E000000) &&
-        (((u32)p & 0xF8000000) != 0x70000000) &&
-        (((u32)p & 0xFF000000) != 0x40000000) &&
-        (((u32)p & 0xFF000000) != 0x3F000000) &&
-        (((u32)p & 0xF8000000) != 0x30000000) &&
-        (((u32)p & 0xFFC00000) != 0x20000000)) {
+    bool b = true;
+    u32 q = (u32)p;
+    if (!((q & 0xFF000000) == 0x7F000000)) b = false;
+    if (b != true && ((q & 0xFF000000) == 0x7E000000)) return false;
+    if (((q & 0xF8000000) != 0x70000000) &&
+        ((q & 0xFF000000) != 0x40000000) &&
+        ((q & 0xFF000000) != 0x3F000000) &&
+        ((q & 0xF8000000) != 0x30000000) &&
+        ((q & 0xFFC00000) != 0x20000000)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x79, lbl_8048A4CF + 0x12, p);
     }
-    if (!(*(bool (*)(void *))((char *)*(void **)p + 0x18))(p)) {
+    if (!(*(bool (*)(void *))((char *)*(void **)q + 0x18))(p)) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x7f, lbl_8048A4CF + 0x13e, p);
     }
     return true;
@@ -255,7 +257,8 @@ void* dtor_80306738(void* p)
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
-#pragma pop
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 void fn_80306EA8(unsigned char *self)
 {
     int i;
@@ -263,6 +266,19 @@ void fn_80306EA8(unsigned char *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xf8, lbl_8048A4CF + 0x12, self);
     for (i = 0; i < *(int *)(self + 0x18); i++)
         ((void (*)(unsigned char *, int))((void **)*(void ***)self)[0x10])(self, i);
+}
+#pragma pop
+
+void fn_80306FE8(char *self)
+{
+    int i;
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x103, lbl_8048A4CF + 0x12, self);
+    for (i = 0; i < *(int *)(self + 0x18); ++i) {
+        void *obj = (*(void ***)(self + 0x1c))[i];
+        if (obj)
+            (*(void (**)(void *))(*(char **)obj + 0x24))(obj);
+    }
 }
 
 // --- auto/text_80306FE8.c
@@ -400,15 +416,13 @@ void fn_80309CF4(void **srcp, void *dst)
             if (f2 & 1) {
                 unsigned int *pp = (unsigned int *)((char *)p + off);
                 unsigned int *dd = (unsigned int *)((char *)d + off);
-                unsigned int t;
                 *(unsigned int *)((char *)dd + 4) = *(unsigned int *)((char *)p + 8);
                 *(float *)((char *)dd + 8) = *(float *)((char *)pp + 0xc);
                 *(float *)((char *)dd + 0xc) = *(float *)((char *)pp + 0x10);
                 *(float *)((char *)dd + 0x10) = *(float *)((char *)pp + 0x14);
                 *(float *)((char *)dd + 0x14) = *(float *)((char *)pp + 0x18);
                 *(float *)((char *)dd + 0x18) = *(float *)((char *)pp + 0x1c);
-                t = (*(unsigned int *)((char *)dd + 0) & ~mask) | (*p & mask);
-                *(unsigned int *)((char *)d + off) = t;
+                *(unsigned int *)dd = (*(unsigned int *)pp & ~mask) | (*p & mask);
             }
         }
     }
