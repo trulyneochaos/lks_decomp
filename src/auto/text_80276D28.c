@@ -19,8 +19,10 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x92];
-    u16 cur;
-    u16 delta;
+    s16 cur;
+    s16 delta;
+    u8 pad96[0x6];
+    u32 field1c;
 } S80276D28Dev;
 
 extern BOOL OSDisableInterrupts(void);
