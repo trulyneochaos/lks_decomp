@@ -1278,6 +1278,7 @@ int PSMTXInverse(const float (*a)[4], float (*b)[4]);
 
 #pragma pop
   extern float lbl_8055EF84;
+  #pragma push
   #pragma fp_contract off
   #pragma push
   #pragma fp_contract off
@@ -2353,6 +2354,38 @@ extern void __OSHotResetForError(void);
 extern float lbl_8055EF90;
 extern double sqrt(double x);
 
+void C_QUATMtx(Quaternion* r, const float (*m)[4])
+{
+    float *pm = (float*)m;
+    float *rp = (float*)r;
+    float trace = pm[0] + pm[5] + pm[10];
+    float s;
+    int i, j, k;
+    int t[3];
+
+    if (trace > lbl_8055EF8C) {
+        s = sqrt(one_8055EF88 + trace);
+        rp[3] = lbl_8055EF90 * s;
+        s = lbl_8055EF90 / s;
+        rp[0] = (pm[9] - pm[6]) * s;
+        rp[1] = (pm[2] - pm[8]) * s;
+        rp[2] = (pm[4] - pm[1]) * s;
+    } else {
+        i = 0;
+        if (pm[5] > pm[0]) i = 1;
+        if (pm[10] > pm[i * 4 + i]) i = 2;
+        j = t[i] = (i + 1) % 3;
+        k = t[j] = (i + 2) % 3;
+        s = sqrt(one_8055EF88 + (pm[i * 4 + i] - (pm[j * 4 + j] + pm[k * 4 + k])));
+        s = lbl_8055EF90 / s;
+        rp[i] = lbl_8055EF90 * s;
+        rp[j] = (pm[i * 4 + j] + pm[j * 4 + i]) * s;
+        rp[k] = (pm[k * 4 + i] + pm[i * 4 + k]) * s;
+        rp[3] = (pm[k * 4 + j] - pm[j * 4 + k]) * s;
+    }
+}
+
+#pragma fp_contract off
 void C_QUATSlerp(const Quaternion* p, const Quaternion* q, Quaternion* r, float t) {
     float scale = one_8055EF88;
     float sinT, sinT2, cosT;
