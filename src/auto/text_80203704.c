@@ -4,7 +4,7 @@ typedef struct { float x, y, z; } Vec;
 
 extern const float lbl_8055C04C;
 extern const float lbl_8055C00C;
-extern char lbl_80557568[];
+extern void *lbl_80557568;
 extern char lbl_80498F76[];
 extern char lbl_80498F60[];
 extern char lbl_804972A4[];
@@ -25,12 +25,12 @@ int fn_80203704(void *self)
     Vec pos;
     Vec cur;
     void *mgr;
-    float dist = lbl_8055C00C;
-    float best = lbl_8055C00C;
     void *base;
     int i;
     void *obj;
     int k;
+    float dist;
+    float minDist = lbl_8055C00C;
 
     pos.x = lbl_8055C04C;
     pos.y = lbl_8055C04C;
@@ -53,26 +53,29 @@ int fn_80203704(void *self)
             continue;
         fn_800EC8F4(obj, &cur);
         dist = PSVECSquareDistance(&pos, &cur);
-        if (lbl_8055C00C == dist) {
-        } else if (dist < lbl_8055C00C) {
+        if (dist == 0.0f)
+            ;
+        else if (dist < 0.0f) {
             OSReport(lbl_80498F76);
-            dist = lbl_8055C00C;
+            dist = 0.0f;
         } else if (__fpclassifyf(dist) == 1) {
             OSReport(lbl_80498F60);
-            dist = lbl_8055C00C;
+            dist = 0.0f;
         } else {
-            if (!(lbl_8055C00C < dist)) {
+            if (dist <= 0.0f) {
                 Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
             }
-            if (lbl_8055C00C < dist) {
+            if (dist > 0.0f) {
                 dist = dist * FrSqrt__Q24nw4r4mathFf(dist);
             } else {
-                dist = lbl_8055C00C;
+                dist = 0.0f;
             }
         }
-        if (best < dist) {
-            pos = cur;
-            best = dist;
+        if (minDist < dist) {
+            pos.x = cur.x;
+            pos.y = cur.y;
+            pos.z = cur.z;
+            minDist = dist;
         }
     }
     fn_80181410(self, &pos);
