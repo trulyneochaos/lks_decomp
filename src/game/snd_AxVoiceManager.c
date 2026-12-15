@@ -164,9 +164,6 @@ extern void *AXAcquireVoice(unsigned int prio, void *callback, void *userContext
 
 // --- auto/text_80278358.c
 #pragma push
-typedef struct AutoInterruptLock {
-    volatile int mIntrStatus;
-} AutoInterruptLock;
 void *AXFreeVoice(void *);
 #pragma pop
 
