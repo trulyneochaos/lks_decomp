@@ -410,7 +410,6 @@ extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern float lbl_8055E3B0, lbl_80556A68;
 void fn_802F89E0(float *p, float x);
-void fn_8030502C(unsigned char *self);
 #pragma inline_depth off
 typedef unsigned char u8;
 typedef unsigned long u32;
