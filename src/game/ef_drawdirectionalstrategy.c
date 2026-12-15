@@ -13,6 +13,21 @@ void fn_803508E0(void) {}
 
 // --- auto/text_803508E4.c
 #pragma push
+typedef struct VecT { float x, y, z; } VecT;
+
+static inline void PSVECSubtract(const VecT *a, const VecT *b, VecT *out)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void PSVECAdd(const VecT *a, const VecT *b, VecT *out)
+{
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
 
 #pragma pop
 
@@ -48,17 +63,20 @@ float FrSqrt__Q24nw4r4mathFf(float x);
 
 extern float lbl_8055EA70;
 float FrSqrt__Q24nw4r4mathFf(float x);
-int fn_803518FC(Vec3 *v)
+int fn_803518FC(register Vec3 *v)
 {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
-    float s;
+    double s1, s2, s3;
 
     if (len < lbl_8055EA70)
         return 0;
-    s = FrSqrt__Q24nw4r4mathFf(len);
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
+    len = FrSqrt__Q24nw4r4mathFf(len);
+    s1 = v->x * len;
+    s2 = v->y * len;
+    s3 = v->z * len;
+    v->x = s1;
+    v->y = s2;
+    v->z = s3;
     return 1;
 }
 #pragma pop
@@ -105,6 +123,31 @@ float fn_8035199C(void *self)
     }
     return v * *(float *)(p + 0x5c);
 }
+
+extern char lbl_804B0368[], lbl_804B0330[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+float *fn_80351A18(float *self, float *out)
+{
+    unsigned int addr = (unsigned int)out;
+    float z, y, x;
+    if (!(((((((addr & 0xff000000) == 0x80000000 ||
+          (addr & 0xff800000) == 0x81000000) != 0 ||
+          (addr & 0xf8000000) == 0x90000000) != 0 ||
+          (addr & 0xff000000) == 0xc0000000) != 0 ||
+          (addr & 0xff800000) == 0xc1000000) != 0 ||
+          (addr & 0xf8000000) == 0xd0000000) != 0 ||
+          (addr & 0xffffc000) == 0xe0000000) != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0368, 0x128, lbl_804B0330, out);
+    }
+    x = self[43] - self[46];
+    y = self[44] - self[47];
+    z = self[45] - self[48];
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+    return out;
+}
+
 #pragma pop
 
 // --- auto/text_80351A18.c
