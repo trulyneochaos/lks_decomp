@@ -19,7 +19,7 @@ extern void fn_8014E774(void *, int, int);
 extern void fn_8015141C(void *, int, int);
 extern void *fn_80145B80(void *);
 extern void *fn_800651A8(void);
-extern int fn_800FFBE0(void *, int);
+extern void *fn_800FFBE0(void *, int);
 extern void OSReport(const char *, ...);
 extern int fn_801063D8(void *);
 extern void fn_80104EE0(float *, void *);
