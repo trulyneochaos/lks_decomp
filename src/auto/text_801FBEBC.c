@@ -19,6 +19,12 @@ typedef struct {
     char pad[0x8];
 } ObjPre;
 
+static void set_slot(Sub *s, int v)
+{
+    if (s->kind == 3 && s->value != 0 && *(int *)s->value == 0)
+        *(int *)((char *)s->value + 4) = v;
+}
+
 typedef struct {
     unsigned short unk[0x3a];
     unsigned short v;
@@ -38,8 +44,8 @@ int fn_801FBEBC(Node *node, int *arg)
 {
     int id;
     char buf[0x40];
-    void *obj;
-    unsigned short v;
+    int obj;
+    int v;
 
     if (node->kind == 0) {
         id = *(int *)((char *)node + 4);
@@ -52,12 +58,12 @@ int fn_801FBEBC(Node *node, int *arg)
         OSReport(lbl_80555040);
         id = 0;
     }
-    obj = fn_800B3E98(fn_800AEE70(), id);
+    obj = (int)fn_800B3E98(fn_800AEE70(), id);
     if (obj == 0) {
-        OSReport(lbl_80473AA8);
+        OSReport(lbl_80473AA8, id);
     }
     if (obj != 0) {
-        v = *(unsigned short *)((char *)obj + 0x738);
+        v = ((ObjHdr *)(obj - 0xc))->v;
     }
     fn_800B4BD4(fn_800AEE70(), (void *)id);
     if (node->a->kind == 3 && node->a->value != 0) {
@@ -67,7 +73,7 @@ int fn_801FBEBC(Node *node, int *arg)
     if (*arg > 2) {
         if (node->b->kind == 3 && node->b->value != 0) {
             if (*(int *)node->b->value == 0)
-                *(int *)((char *)node->b->value + 4) = (int)obj;
+                *(int *)((char *)node->b->value + 4) = obj;
         }
         if (node->c->kind == 3 && node->c->value != 0) {
             if (*(int *)node->c->value == 0)
