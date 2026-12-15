@@ -37,6 +37,58 @@ typedef struct Nw4rTextPos {
 
 extern char lbl_804D4850[];
 
+/* Reader interface passed around through TextWriter+0x14. */
+#pragma cplusplus on
+class Reader;
+struct ReaderVtable {
+    int (*unk_0)(Reader *);
+    int (*unk_4)(Reader *);
+    int (*unk_8)(Reader *);
+    int (*unk_c)(Reader *);
+    int (*unk_10)(Reader *);
+    unsigned char (*code)(Reader *, int);
+    int (*unk_14)(Reader *);
+    int (*width)(Reader *, int);
+    int (*unk_1c)(Reader *);
+    int (*unk_20)(Reader *);
+    int (*unk_24)(Reader *);
+    int (*unk_28)(Reader *);
+    int (*unk_2c)(Reader *);
+    int (*unk_30)(Reader *);
+    int (*unk_34)(Reader *);
+    int (*unk_38)(Reader *);
+    int (*unk_3c)(Reader *);
+    int (*unk_40)(Reader *);
+    int (*unk_44)(Reader *);
+    int (*unk_48)(Reader *);
+    int (*unk_4c)(Reader *);
+    int (*unk_50)(Reader *);
+    int (*unk_54)(Reader *);
+    int (*unk_58)(Reader *);
+    int (*unk_5c)(Reader *);
+    int (*unk_60)(Reader *);
+    int (*unk_64)(Reader *);
+    int (*unk_68)(Reader *);
+    int (*unk_6c)(Reader *);
+    int (*unk_70)(Reader *);
+    int (*unk_74)(Reader *);
+    int (*unk_78)(Reader *);
+    int (*unk_7c)(Reader *);
+    int (*unk_80)(Reader *);
+    int (*unk_84)(Reader *);
+    int (*unk_88)(Reader *);
+    int (*unk_8c)(Reader *);
+    int (*unk_90)(Reader *);
+    int (*unk_94)(Reader *);
+    int (*unk_98)(Reader *);
+    int (*unk_9c)(Reader *);
+};
+class Reader {
+public:
+    ReaderVtable *vt;
+};
+#pragma cplusplus reset
+
 typedef struct LinkNode {
     struct LinkNode *next;
     struct LinkNode *prev;
@@ -537,27 +589,26 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
     __fsel(0.0, 0.0, 0.0);
     switch (cmd) {
     case 10: {
-        void *a;
+        void *a = *(void **)args;
         void *b;
         float f;
-        out[2] = (a = *(void **)args, fn_804497D8(a));
+        out[2] = fn_804497D8(a);
         out[1] = fn_804497E0(a);
         b = *(void **)args;
         f = args[2];
         fn_8044979C(b, f, fn_804497E0(b) + fn_8044B170(b));
         out[0] = fn_804497D8(a);
-        f = fn_804497E0(a) + fn_80449588(b);
-        out[1] = f;
+        out[1] = fn_804497E0(a) + fn_80449588(b);
         {
-            float t0 = f - out[1];
-            float t1 = out[2] - out[0];
-            float c0 = out[1];
-            float c1 = out[0];
-            float c2 = out[2];
-            out[1] = __fsel(t0, c0, f);
-            out[0] = __fsel(t1, c1, c2);
-            out[2] = __fsel(t1, c2, c1);
-            out[3] = __fsel(t0, f, c0);
+            float f6 = out[1];
+            float f7 = out[0];
+            float f5 = out[2];
+            float t0 = out[1] - f6;
+            float t1 = f5 - f7;
+            out[1] = __fsel(t0, f6, out[1]);
+            out[0] = __fsel(t1, f7, f5);
+            out[2] = __fsel(t1, f5, f7);
+            out[3] = __fsel(t0, out[1], f6);
         }
         return 3;
     }
@@ -571,30 +622,27 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         n = fn_8044B1FC((char *)b);
         if (n > 0) {
             float cur;
-            float base;
-            int ok;
-            ok = fn_80449650((unsigned char *)b);
-            if (ok != 0)
+            if (fn_80449650((unsigned char *)b) != 0)
                 step = fn_80449658(b);
             else
                 step = fn_80449524(b);
             cur = fn_804497D8(b);
-            base = step * (float)n;
-            fn_804497A8(b, args[2] + base * (float)((int)((cur - args[2]) / base) + 1));
+            step = step * (float)n;
+            fn_804497A8(b, args[2] + step * (float)((int)((cur - args[2]) / step) + 1));
             out[2] = fn_804497D8(a);
-            step = fn_804497E0(a);
-            step = step + fn_80449588(a);
-            out[1] = step;
+            out[1] = fn_804497E0(a);
+            out[1] = out[1] + fn_80449588(a);
             {
-                float t0 = step - out[1];
-                float t1 = out[2] - out[0];
-                float c0 = out[1];
-                float c1 = out[0];
-                float c2 = out[2];
-                out[0] = __fsel(t1, c1, c2);
-                out[2] = __fsel(t1, c2, c1);
-                out[1] = __fsel(t0, c0, step);
-                out[3] = __fsel(t0, step, c0);
+                float f2 = out[1];
+                float f6 = out[0];
+                float f4 = out[2];
+                float f0 = f2 + out[1];
+                float f1 = f4 - f6;
+                float f3 = f0 - f2;
+                out[0] = __fsel(f1, f6, f4);
+                out[2] = __fsel(f1, f4, f6);
+                out[1] = __fsel(f3, f2, f0);
+                out[3] = __fsel(f3, f0, f2);
             }
             return 1;
         }
@@ -618,6 +666,44 @@ void *fn_8044AD98(void *self, int deleting)
     }
     return self;
 }
+
+#pragma sdata2_threshold 0
+#pragma push
+#pragma optimization_level 3
+#pragma dont_inline on
+#pragma fp_contract off
+int fn_8044ADD8(int unused, int cmd, float *args)
+{
+    switch (cmd) {
+    case 10: {
+        void *o = *(void **)args;
+        float a = args[2];
+        float h = fn_8044B2B8(o);
+        fn_8044979C(o, a, fn_804497E0(o) + h);
+        return 3;
+    }
+    case 9: {
+        void *o = *(void **)args;
+        int n = fn_8044B35C((char *)o);
+        if (n > 0) {
+            float base;
+            float s;
+            float cur;
+            if (fn_80449650((unsigned char *)o) != 0)
+                s = fn_80449658(o);
+            else
+                s = fn_80449524(o);
+            cur = fn_804497D8(o);
+            base = s * (float)n;
+            fn_804497A8(o, args[2] + base * (float)((int)((cur - args[2]) / base) + 1));
+            return 1;
+        }
+        break;
+    }
+    }
+    return 0;
+}
+#pragma pop
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -733,5 +819,55 @@ void fn_8044B364(void *self, unsigned int value)
 unsigned int fn_8044B36C(const void *self)
 {
     return *(const unsigned int *)((const char *)self + 0x5c);
+}
+
+extern int fn_8044B7C8(void*, void*, int, int);
+int fn_8044BBA4(void *a, float *b, int c, int d)
+{
+        int r;
+        float m, v;
+        float t[4];
+
+        fn_8044979C(b, lbl_80495E90, lbl_80495E90);
+        b[0] = lbl_80495E90;
+        b[1] = lbl_80495E90;
+        b[2] = lbl_80495E90;
+        b[3] = lbl_80495E90;
+        t[0] = lbl_80495E90;
+        t[1] = lbl_80495E90;
+        t[2] = lbl_80495E90;
+        t[3] = lbl_80495E90;
+        r = fn_8044B7C8(a, t, c, d);
+        c += r * 2;
+        d -= r;
+        if (b[0] < t[0])
+            m = t[0];
+        else
+            m = b[0];
+        b[0] = m;
+        if (b[1] < t[1])
+            m = t[1];
+        else
+            m = b[1];
+        b[1] = m;
+        if (b[2] > t[2])
+            m = t[2];
+        else
+            m = b[2];
+        b[2] = m;
+        if (b[3] > t[3])
+            m = t[3];
+        else
+            m = b[3];
+        b[3] = m;
+        if (d > 0)
+            goto loop;
+        return c;
+loop:
+        v = v;
+        goto loop_back;
+
+loop_back:
+        return 0;
 }
 
