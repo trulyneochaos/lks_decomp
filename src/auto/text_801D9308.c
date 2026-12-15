@@ -12,8 +12,9 @@ extern char *fn_80224698(char *);
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 
-static void showNames(int idx, char *buf)
+static char *showNames(int idx, int *v, int out)
 {
+    char buf[64];
     const char *names[4];
     const char *const *src = (const char *const *)lbl_80473058;
     names[0] = src[0];
@@ -24,6 +25,8 @@ static void showNames(int idx, char *buf)
     if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
+    *v = out;
+    return v ? (char *)0 : (char *)0;
 }
 
 extern char lbl_8047329C[];
