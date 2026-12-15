@@ -28,6 +28,7 @@ extern float fn_8044F2F8(char *);
 extern float lbl_804D59B0[];
 extern int __cvt_fp2unsigned(float);
 extern float lbl_80495ECC[];
+extern char lbl_80495EC8[];
 extern double lbl_80495ED0[];
 extern float lbl_80495ED8[];
 extern char lbl_80554288[];
