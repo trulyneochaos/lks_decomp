@@ -13,7 +13,6 @@ extern char lbl_80472460[];
 extern char lbl_804A5A68[];
 extern char *lbl_80555EDC;
 extern char *lbl_80555EE0;
-typedef void *(*AllocFunc)(void *, int);
 #pragma use_lmw_stmw on
 void fn_801C1AC8(char *self, char *a2)
 {
@@ -37,8 +36,8 @@ void fn_801C1AC8(char *self, char *a2)
     }
     *(void **)(self + 0x68) = *(void **)(self + 0x60);
     if (*(unsigned char *)(self + 0xa0) == 0) {
-        AllocFunc fn = *(AllocFunc *)(*(char **)(self + 0x3c) + 0xc);
-        *(char **)(self + 0x7c) = (char *)fn(self + 0x1c, 0x5000);
+        AllocFunc alloc = *(AllocFunc *)(*(char **)(self + 0x3c) + 0xc);
+        *(char **)(self + 0x7c) = (char *)alloc(self + 0x1c, 0x5000);
         if (*(char **)(self + 0x7c) == 0) {
             OSReport(lbl_80472460 + 0xe1, lbl_804A5A68);
         }
