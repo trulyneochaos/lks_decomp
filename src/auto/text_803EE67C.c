@@ -2265,25 +2265,26 @@ void bta_hh_disc_cmpl(void);
 void bta_hh_get_acl_q_info(void);
 extern unsigned char lbl_8055F930[];
 extern char lbl_804C9A20[];
+#pragma push
+#pragma func_align 4
+#pragma optimization_level 4
 unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 {
-    int i;
+    unsigned char i;
     for (i = 0; i < 0x10; i++) {
-        unsigned char *p = bta_hh_cb + i * 0x20;
-        if (bdcmp(p_bda, p + 0x18) != 0 && bdcmp(p_bda, lbl_8055F930) == 0) {
+        if (bdcmp(p_bda, lbl_8055F930) == 0 && bdcmp(p_bda, bta_hh_cb + i * 0x20 + 0x18) != 0) {
             if (appl_trace_level >= 5) {
-                ((void (*)(int, const char*, unsigned int, unsigned char))LogMsg_2)(0x504, lbl_804C9A20 + 0x1f8, i, p[0x26]);
+                ((void (*)(int, const char*, unsigned int, unsigned char))LogMsg_2)(0x504, lbl_804C9A20 + 0x1f8, i, bta_hh_cb[i * 0x20 + 0x26]);
             }
-            return p + 0x10;
+            return bta_hh_cb + i * 0x20 + 0x10;
         }
         if (appl_trace_level >= 5) {
-            ((void (*)(int, const char*, unsigned int, unsigned char, unsigned char, unsigned char))LogMsg_4)(0x504, lbl_804C9A20 + 0x21c, p[0x28], i, p[0x26], p[0x2c]);
+            ((void (*)(int, const char*, unsigned int, unsigned char, unsigned char, unsigned char))LogMsg_4)(0x504, lbl_804C9A20 + 0x21c, bta_hh_cb[i * 0x20 + 0x28], i, bta_hh_cb[i * 0x20 + 0x26], bta_hh_cb[i * 0x20 + 0x2c]);
         }
     }
     for (i = 0; i < 0x10; i++) {
-        unsigned char *p = bta_hh_cb + i * 0x20 + 0x10;
-        if (p[0x18] == 0) {
-            bdcpy(p + 8, p_bda);
+        if (bta_hh_cb[i * 0x20 + 0x28] == 0) {
+            bdcpy(bta_hh_cb + i * 0x20 + 0x18, p_bda);
             break;
         }
     }
@@ -3125,7 +3126,6 @@ int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value);
 
 int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value);
 #pragma global_optimizer off
-int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode);
 #pragma global_optimizer reset
 int btsnd_hcic_write_policy_set(int first, unsigned short second);
 
