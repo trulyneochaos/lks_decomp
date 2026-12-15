@@ -54,4 +54,4 @@ void fn_802C8540(char *self)
         OSReport(lbl_80484A78 + 0x63, tbl[*(int *)(self + 0x2c)]);
     }
 }
-typedef struct { int v[5]; } T5_802C8540;
+
