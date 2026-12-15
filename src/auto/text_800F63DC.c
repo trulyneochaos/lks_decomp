@@ -6,7 +6,7 @@ extern void *fn_802BE78C(void);
 extern void *fn_800651A8(void);
 extern int fn_802BF9B4(void *a, int b, void *c, void *d, int e);
 extern int fn_8020C2C8(void *self, unsigned int id);
-extern void fn_8020A620(void);
+extern void *fn_8020A620(void);
 extern void fn_800EA410(void *dst, void *src);
 extern int fn_800FBB5C(void *p);
 extern void fn_800F63DC_CALL(void);
