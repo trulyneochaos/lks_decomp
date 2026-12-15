@@ -10,11 +10,10 @@ extern int TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeade
 
 typedef struct
 {
-    unsigned char pad0[0x20];
-    void *mpFileHeader;  /* 0x20 */
-    void *mpResBlock;    /* 0x24 */
-    void *mpTagBlock;    /* 0x28 */
-    void *mpResAccessor; /* 0x2c */
+    void *mpFileHeader;  /* 0x00 */
+    void *mpResBlock;    /* 0x04 */
+    void *mpTagBlock;    /* 0x08 */
+    void *mpResAccessor; /* 0x0c */
 } AnimResourceRes;
 
 typedef struct
@@ -36,3 +35,60 @@ typedef struct
 #define FILESIGNATURE_RLAN 0x524c414e
 #define DATABLOCKKIND_PANEANIMTAG 0x70617431
 #define DATABLOCKKIND_PANEANIMINFO 0x70616931
+
+void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
+{
+    const BinaryFileHeader *pFileHeader;
+    const DataBlockHeader *pBlock;
+    unsigned int sig;
+    int ok;
+    int blocks;
+    int i;
+
+    if (pResAccessor == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x2a8, lbl_80492304 + 0x354);
+    }
+
+    p->mpFileHeader = 0;
+    p->mpResBlock = 0;
+    p->mpTagBlock = 0;
+    p->mpResAccessor = 0;
+
+    pFileHeader = (const BinaryFileHeader *)pResAccessor;
+    sig = FILESIGNATURE_RLAN;
+    if (!TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeaderUl((unsigned int *)pFileHeader, sig)) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x2b0, lbl_80492304 + 0x37e);
+        return;
+    }
+
+    ok = 0;
+    if (pFileHeader->version == 0 && pFileHeader->byteOrder >= 8 && pFileHeader->byteOrder <= 10) {
+        ok = 1;
+    }
+    if (!ok) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804B1318, 0x56, lbl_804B12D8, 0, 8);
+    }
+    if (!ok) {
+        return;
+    }
+
+    p->mpFileHeader = (void *)pFileHeader;
+    pBlock = (const DataBlockHeader *)((const char *)pFileHeader + pFileHeader->headerSize);
+    blocks = pFileHeader->dataBlocks;
+    for (i = 0; i < blocks; i++) {
+        unsigned int kind = *(const unsigned int *)pBlock->kind;
+        switch (kind) {
+        case DATABLOCKKIND_PANEANIMINFO:
+            p->mpResBlock = (void *)pBlock;
+            break;
+        case DATABLOCKKIND_PANEANIMTAG:
+            p->mpTagBlock = (void *)pBlock;
+            break;
+        }
+        pBlock = (const DataBlockHeader *)((const char *)pBlock + pBlock->size);
+    }
+
+    if (p->mpResBlock == 0) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x2d0, lbl_80492304 + 0x399);
+    }
+}
