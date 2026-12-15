@@ -42,6 +42,7 @@ static void fmtE5A58(char *buf, int idx)
 {
     void *tbl[4];
     __memcpy(tbl, lbl_804734A0, 16);
+    iui2s_0(tbl);
     sprintf(buf, lbl_8049D6D8, tbl[idx]);
     repE5A58(buf);
 }
