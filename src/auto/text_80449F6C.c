@@ -70,7 +70,7 @@ struct ReaderVtable {
     int (*unk_64)(Reader *);
     int (*unk_68)(Reader *);
     int (*unk_6c)(Reader *);
-    int (*unk_70)(Reader *);
+    void *(*unk_70)(Reader *);
     int (*unk_74)(Reader *);
     int (*unk_78)(Reader *);
     int (*unk_7c)(Reader *);
