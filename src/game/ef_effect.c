@@ -72,6 +72,10 @@ typedef struct EfEffectC814 {
 typedef struct EfVtbl {
     void (*fn[11])(void);
 } EfVtbl;
+typedef void (*EfFn0)(void);
+typedef void *(*EfFn24)(void);
+typedef int (*EfFn10)(EfEffectC814 *, unsigned int, void *);
+typedef void (*EfFn28)(void *);
 #pragma pop
 
 // --- auto/text_8036CA04.c
