@@ -27,7 +27,7 @@ typedef struct {
 // --- auto/text_80315E6C.c
 #pragma push
 extern char lbl_8048BAC0[];
-extern void fn_802F35B4(void *dst, const void *src, unsigned long size);
+extern void memcpy(void *dst, const void *src, unsigned long size);
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, int msg);
 extern void mtx34_rotate_vec3(void *dst, const void *mtx, const void *src);
 extern void GXGetLightDir(void *light, void *px, void *py, void *pz);
