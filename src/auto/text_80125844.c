@@ -21,7 +21,7 @@ extern unsigned int fn_80337004(void *);
 extern void *fn_80336F78(void *, unsigned int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80090B34(char *, char *, int);
-extern void fn_800D3CCC(float, void *, int, char *);
+extern void fn_800D3CCC(float, void *, char *, char *);
 extern int atoi(const char *);
 int fn_80125844(void *self, void *arg)
 {
