@@ -25,16 +25,17 @@ extern int lbl_80556D48;
 void fn_80338ED0(void *self)
 {
     int buf1[4];
-    int buf2[4];
     unsigned char flag;
     int v, i;
-    int *p;
     int t;
+    int *p;
+    int count;
 
-    v = fn_80338BFC(self);
-    fn_8033AA64(&v, buf1, &flag);
+    t = fn_80338BFC(self);
+    fn_8033AA64(&t, buf1, &flag);
     fn_80338B00(self, 9, buf1[0], flag);
     v = fn_80338CC8(self);
+    /* test */
     if (v != 0) {
         fn_8033AC64(&v, buf1, &flag);
         fn_80338B00(self, 10, buf1[0], flag);
@@ -58,7 +59,7 @@ void fn_80338ED0(void *self)
     p = (int *)fn_80339068(self);
     if (p == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AFC9F, 0x151, lbl_804AFC85, lbl_804AFC4F, &lbl_80556D48);
+    count = *p;
     t = fn_80339068(self);
-    DCStoreRangeNoSync(fn_80338A88(&t), *p);
+    DCStoreRangeNoSync(fn_80338A88(&t), count);
 }
-
