@@ -5,7 +5,7 @@ typedef struct { int n[4]; } NameTbl;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void *lbl_80555040;
-extern int lbl_80473058;
+extern char lbl_80473058[];
 extern int lbl_805575D8;
 extern int lbl_805575DC;
 extern float lbl_8055BDB8;
@@ -18,37 +18,43 @@ extern void OSReport(const char *, ...);
 int fn_801D8758(char *self, int a)
 {
 	char buf[0x50];
+	NameTbl t;
 	float pos[4];
 	float ang;
-	int *src;
-	void *obj;
 	int i;
+	char *p;
+	char *obj;
 
 	if (a == 5)
 		return 0;
-	if (*(int *)self != 0) {
-		int *t = &lbl_80473058;
-		sprintf(buf, lbl_8049D6D8, t[*(int *)self]);
+	i = *(int *)self;
+	if (i == 0) {
+		p = *(char **)(self + 4);
+	} else {
+		t = *(NameTbl *)&lbl_80473058;
+		sprintf(buf, lbl_8049D6D8, t.n[i]);
 		if (lbl_805575D8 != 0)
 			((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf);
 		OSReport(lbl_8049D6C8, buf);
 		OSReport(lbl_80555040);
-		return 0;
+		p = 0;
 	}
 	fn_801813B0(self + 8, pos);
-	if (*(int *)(self + 0x18) != 1) {
-		int *t = &lbl_80473058;
-		sprintf(buf, lbl_8049D6D8, t[*(int *)(self + 0x18)]);
+	i = *(int *)(self + 0x20);
+	if (i == 1) {
+		ang = *(float *)(self + 0x24);
+	} else {
+		t = *(NameTbl *)&lbl_80473058;
+		sprintf(buf, lbl_8049D6D8, t.n[i]);
 		if (lbl_805575D8 != 0)
 			((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf);
 		OSReport(lbl_8049D6C8, buf);
 		OSReport(lbl_80555040);
 		ang = lbl_8055BDB8;
-	} else
-		ang = *(float *)(self + 0x1c);
-	obj = fn_800FFBE0((char *)fn_800651A8() + 4, *(int *)(self + 4));
+	}
+	obj = fn_800FFBE0((char *)fn_800651A8() + 4, (int)p);
 	pos[3] = ang;
 	if (obj != 0)
-		fn_80126864((char *)obj + 0xa8, 0, pos);
+		fn_80126864(obj + 0xa8, 0, pos);
 	return 1;
 }
