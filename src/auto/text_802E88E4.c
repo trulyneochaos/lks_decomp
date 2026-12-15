@@ -20,6 +20,6 @@ extern "C" void *fn_802E88E4(Object802E88E4 *self)
     fn_80193564(self);
     *(char **)self = lbl_804AD7C8;
     *(char **)((char *)self + 0x90) = lbl_804AD7C8 + 0x24;
-    self->Slot1();
+    self->Initialize();
     return self;
 }
