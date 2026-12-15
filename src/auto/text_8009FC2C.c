@@ -5,8 +5,6 @@ extern void fn_80095E60(void);
 extern void fn_80058E8C(void *, void *);
 extern void *fn_80056288(void *);
 extern void fn_8004BDB4(void *, void *);
-extern void fn_8009FC2C(void *);
-int gone_placeholder;
 extern void __construct_array(void *p, void *ctor, void *dtor, int size, int n);
 extern void *fn_800651A8(void);
 extern unsigned short fn_800FE49C(char *, void *, void *, int);
