@@ -18,3 +18,17 @@ static inline int IsValidPtr(const void *p)
            ((v & 0xFFFFC000) == 0xE0000000);
 }
 #pragma pop
+
+void fn_802F3DC8(u32 *self)
+{
+    u32 a, b;
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80487E00, 0xff, lbl_80487E00 + 0xc, self);
+    a = (self[0] << 6) | (self[1] << 12) | (self[2] << 18) | (self[3] << 24);
+    b = self[4] | (self[5] << 6) | (self[6] << 12) | (self[7] << 18);
+    *(volatile u8 *)0xCC008000 = 0x10;
+    *(volatile u16 *)0xCC008000 = 1;
+    *(volatile u16 *)0xCC008000 = 0x1018;
+    *(volatile u32 *)0xCC008000 = a;
+    *(volatile u32 *)0xCC008000 = b;
+}
