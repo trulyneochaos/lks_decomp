@@ -519,15 +519,28 @@ int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int 
 {
     int r31;
     char buf[8];
-    if (*(int *)(*(int *)self + 0x10) == 0) {
-    } else if (!IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)*(int *)(*(int *)self + 0x10))) {
+    int x;
+    int y;
+    int z;
+    int w;
+
+    x = 0;
+    if (*(int *)(*(int *)(self + 4) + 0x10) == 0) {
+        x = 0;
+    } else {
+        x = IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)*(int *)(*(int *)(self + 4) + 0x10));
+    }
+    if (!x) {
         return 0;
     }
-    if (*(int *)(*(int *)self + 0x10) == 0) {
+    y = x;
+    y = *(int *)(*(int *)(self + 4) + 0x10);
+    if (y == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x28f, lbl_8047D2B8 + 0x2cb);
     }
-    r31 = fn_8028E1A4((void *)*(int *)(*(int *)self + 0x10), a8);
-    if (r31 == 0)
+    z = fn_8028E1A4((void *)*(int *)(self + 4), a8);
+    r31 = z;
+    if (z == 0)
         return 0;
     fn_8029D494(buf, a5);
     if (fn_8029D640(buf, a2, a6) == 0)
