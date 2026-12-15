@@ -1985,6 +1985,16 @@ int VIResetDimmingCount(void) { *(volatile int *)0x804F7148 = 0; return 1; }
 extern int __VIDimmingFlag_RF_IDLE_80557FF4;
 int __VIResetRFIdle(void) { __VIDimmingFlag_RF_IDLE_80557FF4 = 0; return 1; }
 
+extern int fn_804C203C_table[];
+typedef int (*fn_804C203C_sig)(void);
+static inline int GetTvModeForDimming(void) {
+    int prev = 1;
+    if (CurrTvMode_80557FD0 <= 8) {
+        prev = ((fn_804C203C_sig *)fn_804C203C_table)[CurrTvMode_80557FD0]();
+    }
+    return prev;
+}
+
 void __VISetFilter4EURGB60(unsigned char v);
 
 void __VISetCGMS(void);
