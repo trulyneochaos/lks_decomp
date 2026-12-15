@@ -968,6 +968,7 @@ extern int __relnchFl_80558320;
 extern IpcRelnch_t *__relnchRpc_80558324;
 extern void IpcReplyHandler(int, int);
 void IPCiProfAck(void);
+void OSWakeupThread(void *p);
 extern int IpcNumPendingReqs_80558330;
 extern int IpcNumUnIssuedReqs_80558334;
 extern void *IpcReqPtrArray_8050FE40[32];
