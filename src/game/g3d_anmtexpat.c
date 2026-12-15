@@ -30,12 +30,10 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, int, int);
 extern char lbl_80489DFF[];
 #pragma pop
-#define ISVALID3(v) (((((unsigned int)(v)) & 0xFF000000u) == 0x80000000u) || (((v) & 0xFF800000u) == 0x81000000u) || \
-    (((v) & 0xF8000000u) == 0x90000000u) || (((v) & 0xFF000000u) == 0xC0000000u) || \
-    (((v) & 0xFF800000u) == 0xC1000000u) || (((v) & 0xF8000000u) == 0xD0000000u) || \
-    (((v) & 0xFFFFC000u) == 0xE0000000u))
-#pragma push
-#pragma pop
+#define ISVALID3(p) (((((unsigned int)(p)) & 0xFF000000u) == 0x80000000u) || ((((unsigned int)(p)) & 0xFF800000u) == 0x81000000u) || \
+    ((((unsigned int)(p)) & 0xF8000000u) == 0x90000000u) || ((((unsigned int)(p)) & 0xFF000000u) == 0xC0000000u) || \
+    ((((unsigned int)(p)) & 0xFF800000u) == 0xC1000000u) || ((((unsigned int)(p)) & 0xF8000000u) == 0xD0000000u) || \
+    ((((unsigned int)(p)) & 0xFFFFC000u) == 0xE0000000u))
 
 // --- auto/text_803015A0.c
 #pragma push
@@ -60,13 +58,31 @@ typedef struct G3dObj {
 extern char lbl_80489D78[];
 int fn_803011A4(unsigned char *self, int matId)
 {
+    unsigned short entry;
     if (!IsValidPtrAT(self)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3b, lbl_80489DFF + 0x12, (const char *)self);
     }
-    if (matId >= *(int *)(self + 0x10)) {
+    if (matId > *(int *)(self + 0x10) - 1) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3c, lbl_80489DFF + 0x45, (const char *)matId);
     }
-    return ((*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) >> 14) & 1) != 0;
+    entry = *(unsigned short *)(*(char **)(self + 0x14) + matId * 2);
+    return (entry & 0x4000) != 0;
+}
+
+int fn_803012FC(unsigned char *self, int matId)
+{
+    unsigned int v = (unsigned int)self;
+    int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+        ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+        ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+        ((v & 0xFFFFC000) == 0xE0000000);
+    if (!valid) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x44, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    if (matId >= *(int *)(self + 0x10)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x45, lbl_80489DFF + 0x45, (const char *)matId);
+    }
+    return ((*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) >> 15) & 1) == 0;
 }
 
 const char* fn_803017F8(G3dObj* pObj) {
