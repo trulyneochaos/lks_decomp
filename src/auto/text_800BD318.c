@@ -30,6 +30,7 @@ extern void fn_8004C018(void);
 extern void fn_800AEE70(void);
 extern void fn_800B6C44(void);
 extern char *fn_8004CCE0(char *, float, float, float);
+extern char *fn_8004CCE0(char *, float, float, float);
 extern void fn_80050034(void *, void *);
 extern void fn_8004BDB4(void *, void *);
 extern void fn_80092BF0(float *, float *, float *, float);
