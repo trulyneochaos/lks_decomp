@@ -11,7 +11,7 @@ extern void *fn_80166CB8(void *, int);
 extern void fn_80165820(void *, void *, void *, int);
 extern char lbl_8046F5FC[];
 extern char lbl_804A4840[];
-extern char lbl_8046E810[];
+extern double lbl_8046E810[];
 extern void *lbl_80555D0C;
 extern void *lbl_80555D08;
 #pragma use_lmw_stmw on
