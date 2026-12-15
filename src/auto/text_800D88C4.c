@@ -7,9 +7,8 @@ typedef float f32;
 typedef struct {
     u8 pad0[0x18];
     u8 state;
-    u8 pad1[0x7];
-    u8 unk20;
-    u8 pad20;
+    u8 pad1[0x6];
+    short unk20;
     short unk22;
     u8 unk24;
     u8 unk25;
