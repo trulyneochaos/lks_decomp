@@ -17,6 +17,7 @@ public:
     virtual float getScale() = 0;
 };
 extern "C" int fn_801151F8(void *);
+extern "C" unsigned short fn_802312B4(char *);
 extern "C" float fn_80117E24(void *);
 extern "C" float PSVECMag(const void *);
 extern "C" void PSVECNormalize(const void *, void *);
