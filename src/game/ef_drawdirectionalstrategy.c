@@ -6,7 +6,6 @@
 typedef struct Vec3S { float x, y, z; } VecS;
 extern char lbl_8048FB4C[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void GXBegin(int, int, int);
 #pragma pop
 
 // --- auto/text_803508E0.c
