@@ -173,21 +173,8 @@ void StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(unsigned char *state)
 
 // --- auto/text_80279E34.c
 #pragma push
-extern const float lbl_8055CEE0;
+#pragma optimize_for_size on
 extern const float lbl_8055CEE4;
-extern const double lbl_8055CEE8;
-typedef struct BasicSoundE {
-    void **vt;
-    char pad4[0x0c];
-    int *p10;
-    char pad14[0x44];
-    float f58, f5c;
-    int i60, i64;
-    char pad68[0x24];
-    unsigned char b8c;
-} BasicSoundE;
-extern void fn_80290A30(int, int *);
-void fn_80279E34(BasicSoundE *self, int arg);
 #pragma pop
 
 // --- auto/text_8027A01C.c
