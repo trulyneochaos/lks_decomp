@@ -388,7 +388,7 @@ void fn_8027C924(char *self, int kind, char *unit)
     *(char *)(unit + 0x35) = 0;
     *(char *)(unit + 0x36) = 0;
     *(char *)(unit + 0x37) = 0;
-    if (lbl_80557AB8[0] == 0) {
+    if (lbl_80557AB8 == 0) {
         *(volatile int *)(lbl_804DFA18 + 8) = 0;
         *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
         *(volatile int *)(lbl_804DFA18 + 0) = 0;
