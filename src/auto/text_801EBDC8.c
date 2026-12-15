@@ -23,6 +23,7 @@ int fn_801EBDC8(int *p, int a)
     int r;
     unsigned char v;
     int tmp;
+    int a2;
     NameTbl names;
     char out[0x50];
     char *entry;
