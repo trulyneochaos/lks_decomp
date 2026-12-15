@@ -2341,6 +2341,7 @@ void __AXDSPRequestCallback(void);
 void DSPInit(void);
 unsigned long DSPCheckInit(void);
 void* DSPAddTask(void*);
+#pragma inline_max_size 200
 static inline void __AXOutZeroWords(unsigned int* p, int n, int count)
 {
     int i;
