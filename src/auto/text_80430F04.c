@@ -4133,7 +4133,7 @@ typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
 void HBMSEQSetVolume(char *obj, int vol);
 extern char *lbl_804D21B0[];
 void *fn_80433BFC(int id);
-void fn_80434074_code(void);
+
 extern void HBMSEQSetVolume(char *obj, int vol);
 extern double fn_803D4D40(void);
 void fn_8043457C(float arg0)
