@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct { int n[4]; } NameTbl801F;
+typedef struct { const char *n[4]; } NameTbl801F;
 typedef struct { int type; int id; int kind; int *slot; } Arg801F;
 
 extern char lbl_8049D6D8[];
@@ -18,7 +18,6 @@ void sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 int fn_801FBAEC(Arg801F *self)
 {
-    NameTbl801F t;
     char out[0x40];
     int id;
     int obj;
@@ -26,7 +25,7 @@ int fn_801FBAEC(Arg801F *self)
     if (self->type == 0) {
         id = self->id;
     } else {
-        t = lbl_80473A48;
+        NameTbl801F t = lbl_80473A48;
         sprintf(out, lbl_8049D6D8, t.n[self->type]);
         if (lbl_805575D8 != 0) {
             ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, out);
