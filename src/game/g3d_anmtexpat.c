@@ -490,12 +490,8 @@ float fn_803047B0(unsigned char *self)
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-extern char lbl_80489DFF[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-void fn_802F89E0(float *p, float x);
-void fn_8030502C(void *self);
+
 #pragma pop
-void fn_80304378(unsigned char *self, float f);
 
 // --- auto/text_80304500.c
 #pragma push
