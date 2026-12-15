@@ -32,7 +32,7 @@ extern "C" void fn_800ECCBC(Unk_800ECCBC *self, void *name)
     Cls_800ECCBC *obj = self->unk_0x10;
     void *r;
     if (obj != 0) {
-        obj->f6(&v);
+        obj->f4(&v);
     } else {
         v.x = lbl_80559F84;
         v.y = lbl_80559F84;
