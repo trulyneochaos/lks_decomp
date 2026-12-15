@@ -164,10 +164,10 @@ int fn_8028DF90(char **p)
 #pragma push
 extern int fn_80289EE4(void *);
 extern int fn_80289F3C(void *, int, void *);
-extern void fn_802905CC(void *);
-extern void fn_80291204(void *, int);
-extern void fn_80291518(void *, int);
-extern void fn_80291368(void *);
+extern void fn_802905CC(char *);
+extern void fn_80291204(char *, int);
+extern void fn_80291518(char *, char *);
+extern void fn_80291368(char *, int);
 extern void fn_803C7660();
 extern int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n);
 extern void fn_8045BED0(const char *, int, const char *, ...);
