@@ -3635,8 +3635,11 @@ void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
 void __THPDecompressiMCURowNxN(void);
 
-static unsigned char *_fst = 0;
-static unsigned char *_fstStrings = 0;
+typedef struct ARCNodeARCNode { unsigned int flags; unsigned int offset; unsigned int size; } ARCNodeARCNode;
+typedef struct ARCHandleARC ARCHandleARC;
+struct ARCHandleARC { ARCNodeARCNode *nodes; unsigned int pad[2]; unsigned int *dirStringTable; };
+extern ARCHandleARC *lbl_804D1B00[];
+extern ARCHandleARC *lbl_804D1B04[];
 static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
 {
     unsigned int i;
