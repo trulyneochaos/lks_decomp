@@ -3453,14 +3453,17 @@ extern "C" void fn_804320C4(char *self, char *arg)
 {
     char *end = arg + 4;
     char *node = *(char **)(arg + 4);
+    char *cur;
 
-    while (node != end) {
-        char *cur = (char *)fn_8044A060(self + 0x18, 0);
-        while (cur != 0) {
+    for (; node != end; node = *(char **)node) {
+        cur = 0;
+        goto check;
+        do {
+            cur = (char *)fn_8044A060(self + 0x18, cur);
+        check:
             if (*(char **)cur == node - 4)
                 break;
-            cur = (char *)fn_8044A060(self + 0x18, cur);
-        }
+        } while (cur == 0);
         if (cur != 0) {
             ((void (*)(char *, char *))((void **)*(void **)self)[9])(self, *(char **)(cur + 4));
             fn_80449FF4(self + 0x18, cur);
@@ -3476,7 +3479,6 @@ extern "C" void fn_804320C4(char *self, char *arg)
             }
             ((void (*)(char *, char *))((void **)*(void **)self)[0x18])(self, node + 8);
         }
-        node = *(char **)node;
     }
 }
 #pragma pop
@@ -4164,7 +4166,7 @@ int MEMAllocFromAllocator(void *, int);
 int MEMAllocFromAllocator(void *p, int value);
 int fn_804346A0(int value)
 {
-    return MEMAllocFromAllocator((void *)lbl_804D226C, value);
+    return MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], value);
 }
 
 extern char lbl_805541A0[];
