@@ -8,3 +8,4 @@ extern float lbl_805556C4;
 extern float lbl_80559EB0;
 extern float lbl_80559EB8;
 int fn_800A4064(int, int, int, int, int, char *, int);
+typedef struct Vec { float x, y, z; } Vec;
