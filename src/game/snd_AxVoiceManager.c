@@ -8,6 +8,9 @@ extern char lbl_804A8DD0[];
 extern char lbl_80479C00[];
 void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
 void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
+typedef struct AutoInterruptLock {
+    volatile int mIntrStatus;
+} AutoInterruptLock;
 #pragma use_lmw_stmw on
 typedef unsigned int u32;
 void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int param_3)
