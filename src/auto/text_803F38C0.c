@@ -1709,7 +1709,7 @@ void bta_dm_search_cancel_transac_cmpl(void);
 
 void bta_dm_search_cancel_notify(void);
 
-extern int BTM_InqDbNext(int);
+unsigned char* BTM_InqDbNext(unsigned char*);
 int BTM_IsAclConnectionUp(unsigned char*);
 int BTM_SecAddRmtNameNotifyCallback(unsigned int);
 void bdcpy(unsigned char*, const unsigned char*);
