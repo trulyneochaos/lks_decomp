@@ -16,15 +16,16 @@ extern void *fn_800B4654(void *, int);
 extern void fn_800B6494(void *, void *);
 void OSReport(const char *, ...);
 void sprintf(char *, const char *, ...);
+typedef struct {
+    const char *name[4];
+} Tbl801FA63C;
+
 static void fmt801FA63C(char *buf, int idx)
 {
-    int t[4];
+    Tbl801FA63C t;
 
-    t[0] = ((int *)lbl_80473900)[0];
-    t[1] = ((int *)lbl_80473900)[1];
-    t[2] = ((int *)lbl_80473900)[2];
-    t[3] = ((int *)lbl_80473900)[3];
-    sprintf(buf, lbl_8049D6D8, t[idx]);
+    t = *(const Tbl801FA63C *)lbl_80473900;
+    sprintf(buf, lbl_8049D6D8, t.name[idx]);
     if (lbl_805575D8 != 0)
         ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
