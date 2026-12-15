@@ -50,6 +50,39 @@ typedef struct S8028D114 {
     int value;
 } S8028D114;
 
+int fn_8028CFBC(int unused, void *p)
+{
+    S8028CFBCa a;
+    S8028CFBCb b;
+    unsigned int size;
+    unsigned int n;
+    unsigned int i;
+    int k;
+
+    if (p == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0xd0, lbl_8047D2B8 + 0x59);
+    }
+    n = fn_80289EE4(p);
+    size = (n * 0x5c + 3) & ~3;
+    for (i = 0; i < n; i++) {
+        if (fn_80289F3C(p, i, &a)) {
+            for (k = 0; k < a.count; k++) {
+                if (a.size != 0) {
+                    size = ((size + 0x3f) & ~0x1f) + ((a.size + 3) & ~3);
+                }
+            }
+        }
+    }
+    size += (fn_80289EEC(p) * 8 + 7) & ~3;
+    if (fn_80289F44(p, &b)) {
+        size += (b.f0 * 0x4c0 + 3) & ~3;
+        size += (b.f8 * 0x10c0 + 3) & ~3;
+        size += (b.f14 * 0x240 + 3) & ~3;
+        size += (b.f4 * 0xf8 + 3) & ~3;
+    }
+    return size;
+}
+
 int fn_8028D114(int unused, void *self)
 {
     S8028D114 s;
@@ -154,6 +187,51 @@ char *fn_8028DFE0(S8028DFE0 *self, unsigned int i)
     }
     return self->items + i * 0x5c;
 }
+
+int fn_8028E1A4(void *obj, int id)
+{
+    S8028E1A4 *self = (S8028E1A4 *)obj;
+    int b10[4];
+    int b8[2];
+    int b20[16];
+    unsigned int i;
+    int r;
+    char *p;
+
+    r = self->a10->vt->f10(self->a10);
+    if (r != 0) {
+        return r;
+    }
+    if (self->a18 != 0) {
+        r = self->a18->vt->f0c(self->a18, id);
+        if (r != 0) {
+            return r;
+        }
+    }
+    if (fn_80289F6C(self->a10, id, b10) == 0) {
+        return 0;
+    }
+    for (i = 0; i < (unsigned int)b10[3]; i++) {
+        if (fn_80289F74(self->a10, id, i, b8) != 0) {
+            S8028E1A4_tbl *t = self->a14;
+            if (t == 0) {
+                fn_8045BED0(lbl_8047D2B8, 0x349, lbl_8047D2B8 + 0x366);
+                p = 0;
+            } else if ((unsigned int)b8[0] >= t->count) {
+                p = 0;
+            } else {
+                p = (char *)t->e[b8[0]].b;
+            }
+            if (p != 0) {
+                if (fn_80289F64(self->a10, b8[0], b8[1], b20) != 0) {
+                    return (int)(p + b20[3]);
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 #pragma pop
 
 // --- auto/text_8028E04C.c
@@ -171,6 +249,8 @@ typedef struct S8028E04C {
 
 // --- auto/text_8028E1A4.c
 #pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 #pragma pop
 
