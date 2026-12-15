@@ -39,12 +39,14 @@ int fn_80131FDC(char *mgr, char *ctl, void *buf)
 {
     int i;
     int n;
+    Mgr *m;
     Item *items;
     int task;
+    char *p;
     char *s;
     int len;
     char *base;
-    char *p;
+    char *d;
 
     n = *(unsigned short *)(ctl + 4);
     mgr[8] = n;
@@ -60,46 +62,36 @@ int fn_80131FDC(char *mgr, char *ctl, void *buf)
         p = *(char **)(ctl + 8);
         switch (*(unsigned char *)(base + i)) {
         case 2:
-        {
-            char *d = (char *)(*(Item **)(mgr + 4)) + task;
+            d = (char *)(*(Item **)(mgr + 4)) + task;
             *(int *)(d + 4) = *(int *)p;
             *(int *)d = 2;
             *(char **)(ctl + 8) = p + 4;
             break;
-        }
         case 3:
-        {
-            char *d = (char *)(*(Item **)(mgr + 4)) + task;
-            *(float *)(d + 4) = (float)*(int *)p / lbl_8055A7F8;
+            d = (char *)(*(Item **)(mgr + 4)) + task;
+            *(int *)(d + 4) = (float)*(int *)p;
             *(int *)d = 3;
             *(char **)(ctl + 8) = p + 4;
             break;
-        }
         case 4:
-        {
-            char *d = (char *)(*(Item **)(mgr + 4)) + task;
+            d = (char *)(*(Item **)(mgr + 4)) + task;
             *(int *)(d + 4) = *(int *)p;
             *(int *)d = 4;
             *(char **)(ctl + 8) = p + 4;
             break;
-        }
         case 1:
-        {
-            char *d;
             s = p;
             len = 0;
-            while (*s) {
-                s++;
+            while (s[len]) {
                 len++;
             }
             d = (char *)fn_8007342C(len + 1, buf);
             strcpy(d, p);
-            d = (char *)(*(Item **)(mgr + 4)) + task;
-            *(char **)(d + 4) = s = d;
-            *(int *)d = 1;
+            s = (char *)(*(Item **)(mgr + 4)) + task;
+            *(char **)(s + 4) = d;
+            *(int *)s = 1;
             *(char **)(ctl + 8) = p + ((len + 4) & ~3);
             break;
-        }
         }
         task += 8;
     }
