@@ -13,30 +13,46 @@ extern int fn_800FBB5C(void *);
 extern int fn_800F6A9C(void *);
 extern int fn_80104E18(void *);
 extern int fn_80104E4C(void *);
-void fn_800FECD8(char *self, void *a2, void *a3, int mode)
+extern "C" void fn_800FECD8(char *self, char *a2, void *a3, int mode)
 {
-    char *p;
-    int i, n;
-    char *v;
-    char *v2;
+    char buf[0x20];
+    char **list;
+    int i;
+    int r, s;
 
     if (a2 == 0)
         return;
-    fn_800647B8(self, a3, (char *)&p - 0x30 + 0x38);
-    n = *(int *)(self + 4);
+    fn_800647B8(self + 0xbd8, a3, buf);
+    list = *(char ***)(self + 0x10);
     if (mode == 2) {
-        v = *(char **)(self + 0x10);
-        i = 0;
-        while ((unsigned int)i < *(unsigned int *)(self + 0xc)) {
-            char *o = *(char **)v;
-            if (o[0xbc] != 0) {
-                char *r = fn_801009C0(o);
-                if (fn_80100974(o) != 0) {
-                    if (0) {}
+        FaceObj *f = (FaceObj *)a2;
+        for (i = 0; (unsigned int)i < *(unsigned int *)(self + 0xc); i++) {
+            if (list[i][0xbc] != 0) {
+                r = (int)fn_801009C0(list[i]);
+                if (fn_80100974(list[i]) != 0) {
+                    if (((Vtbl110 *)list[i])->v110() != 0) {
+                        s = fn_800FBB5C((void *)r);
+                        ((VtblFECD8 *)a2)->v13(f->f, s);
+                    }
+                    s = fn_800F6A9C(list[i] + 0x9b8);
+                    ((VtblFECD8 *)a2)->v13(f->f, s);
                 }
             }
-            i++;
-            v += 4;
         }
+    } else if (mode == 1) {
+        for (i = 0; (unsigned int)i < *(unsigned int *)(self + 0xc); i++) {
+            char *o = list[i];
+            if (o[0xa2] == 0 && o[0xa50] != 0) {
+                if (((Vtbl110 *)o)->v110() != 0) {
+                    fn_80104E18(o);
+                    s = fn_80104E4C(o);
+                    ((VtblFECD8 *)a2)->v13(((FaceObj *)a2)->f, s);
+                }
+            }
+        }
+    } else if (mode == 3) {
+        ((VtblFECD8 *)a2)->v13(((FaceObj *)a2)->f, *(int *)(self + 0x6c));
+    } else if (mode == 4) {
+        ((VtblFECD8 *)a2)->v13(((FaceObj *)a2)->f, *(int *)(self + 0x70));
     }
 }
