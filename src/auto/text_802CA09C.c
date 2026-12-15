@@ -34,7 +34,7 @@ int fn_802CA09C(int *self, char *file, int size)
         return 0;
     }
     SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(header, pack);
-    __ct__Q29CPackInfo16PackHeaderAccessFv(next);
+    __ct__Q29CPackInfo16PackHeaderAccessFv(next, pack);
     while (areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(header, next) != 0) {
         char *name = GetFileName__Q29CPackInfo16PackHeaderAccessFv(header);
         int len = GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(header);
