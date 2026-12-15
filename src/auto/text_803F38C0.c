@@ -212,6 +212,7 @@ void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
 void btsnd_hcic_write_inqscan_type(void*, int);
 void BTM_SetDiscoverability(int, int, int);
 int BTM_SetConnectability(unsigned short, unsigned short, unsigned short);
+void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
 void bta_dm_disable_pm(void);
 unsigned short BTM_GetNumAclLinks(void);
 void bta_dm_disable_conn_down_timer_cback(void);
@@ -2333,7 +2334,7 @@ void btm_delete_stored_link_key_complete(unsigned char* p) {
 void btm_return_link_keys_evt(unsigned char *p)
 {
     volatile unsigned char tmp[16];
-    unsigned char *q = p + 2;
+    volatile unsigned char *q = p + 2;
     unsigned char i;
     unsigned char a0, a1, a2, a3, a4, a5;
     void (*cb)(void) = *(void (**)(void))(btm_cb + 0x570);
