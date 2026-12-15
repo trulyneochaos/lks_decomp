@@ -1337,11 +1337,10 @@ out:
     return result;
 }
 
-int fn_803E0370(int pathArg, int* out1, int* out2, void (*callback)(void), int* context)
+int fn_803E0370(int path, int* out1, int* out2, void (*callback)(void), int* context)
 {
-    const char* path = (const char*)pathArg;
-    unsigned long len;
     char* request;
+    unsigned long len;
     void* vec;
     int* args;
 
@@ -1353,7 +1352,7 @@ int fn_803E0370(int pathArg, int* out1, int* out2, void (*callback)(void), int* 
         goto invalid;
     if (out2 == 0)
         goto invalid;
-    len = strnlen(path, 64);
+    len = strnlen((const char*)path, 64);
     if (len == 64) {
     invalid:
         return -101;
@@ -1367,7 +1366,7 @@ int fn_803E0370(int pathArg, int* out1, int* out2, void (*callback)(void), int* 
     *(int**)(request + 0x10c) = out1;
     *(int**)(request + 0x110) = out2;
     vec = (void*)(((unsigned int)request + 0x37) & ~31);
-    memcpy(vec, path, len + 1);
+    memcpy(vec, (const char*)path, len + 1);
     *(void**)request = vec;
     *(int*)(request + 4) = 0x40;
     args = (int*)(((unsigned int)vec + 0x5f) & ~31);
