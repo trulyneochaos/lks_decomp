@@ -283,7 +283,15 @@ extern unsigned int autoInvalidation;
 extern unsigned int ResetRequired;
 extern unsigned int ResumeFromHere;
 extern int PreparingCover;
-void cbForStateError(void);
+void FatalAlarmHandler(void);
+extern void* FatalAlarm_804F6A50;
+extern void* CancelCallback_80557F00;
+extern unsigned int Canceling80557E90;
+extern char DummyCommandBlock804F6A20[];
+int __DVDGetAutoFatalMessaging(void);
+void cbForStoreErrorCode2(void);
+void stateReady(void);
+void cbForStateError();
 void cbForPrepareCoverRegister(void);
 void DVDLowStopMotor(int, int, void (*)(void));
 int DVDLowSetSpinupFlag(int);
@@ -2300,6 +2308,38 @@ void cbForNandSeek1(unsigned int addr)
         }
     }
 }
+
+void cbForNandOpen(int result)
+{
+    extern char NandInfo_804F6BE0[];
+    extern int NextOffset_80557F1C;
+    extern unsigned int ExistFlag_80557F18;
+    char *base = NandInfo_804F6BE0;
+    char *block;
+
+    if (result != 0) {
+        if (ExistFlag_80557F18 != 0) {
+            if (NANDSeekAsync(base, (char*)0x80, 0, cbForNandSeek1, base + 0x8c) != 0
+                && NANDSeekAsync(base, (char*)0, 0, cbForNandSeek0, base + 0x8c) != 0
+                && Callback_80557F20 != 0) {
+                ((void (*)(int, int))Callback_80557F20)(2, 0);
+            }
+        } else {
+            NextOffset_80557F1C = 0;
+            block = base + 0x160;
+            *(int *)(block + 0x18) = 1;
+            if (NANDWriteAsync(base, base + 0x1e0, 0x80, cbForNandWrite0, base + 0x8c) != 0
+                && Callback_80557F20 != 0) {
+                ((void (*)(int, int))Callback_80557F20)(2, 0);
+            }
+        }
+    } else {
+        if (Callback_80557F20 != 0) {
+            ((void (*)(int, int))Callback_80557F20)(2, 0);
+        }
+    }
+}
+
 #pragma pop
 extern int NANDPrivateOpenAsync(const char*, void*, int, void*, void*);
 void cbForNandWrite0(void);
