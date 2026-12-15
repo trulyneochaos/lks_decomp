@@ -3,6 +3,8 @@
 
 typedef struct { void *p[4]; } Names;
 
+int fn_801DDC9C(char *self, int a);
+
 extern Names lbl_80473358;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
@@ -18,7 +20,7 @@ int fn_801DDC9C(char *self, int a)
     void *p;
     int n = 0x11;
     Names names;
-    char buf[64];
+    char buf[128];
     if (*(int *)self == 2) {
         p = *(void **)(self + 4);
     } else {
