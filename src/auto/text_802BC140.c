@@ -37,3 +37,47 @@ extern "C" void fn_802BBD6C(void *self, int a);
 extern "C" void fn_802BBC8C(void *self, void *str);
 extern "C" void fn_802BBD70(void *p, float *src);
 
+extern "C" int fn_802BC140(int a, int b, void *c, void *d)
+{
+    Blob cur;
+    Blob next;
+    void *obj;
+    Base802BC140 *base;
+    float v[3];
+    Node802BC140 *n;
+
+    if (*(void **)((char *)c + 4) == 0)
+        return 0;
+    fn_800A5FFC(&cur, c);
+    while (fn_800A60CC(&cur)) {
+        base = (Base802BC140 *)cur.p;
+        v[0] = base->f28;
+        v[1] = base->f2c;
+        v[2] = base->f30;
+        obj = fn_800733DC(0xd4, (void *)b, v);
+        if (obj != 0)
+            *(void **)((char *)obj + 0x10) = fn_802BBBE8((char *)obj + 0x10);
+        fn_8007347C(obj, (void *)b);
+        fn_803C7660(0, 0, 0);
+        if (obj == 0)
+            return 0;
+        (*(void (**)(void))(*(char **)obj + 0xc))();
+        fn_802BBD6C(obj, -1);
+        fn_802BBC8C(obj, *(void **)((char *)c + 4));
+        fn_802BBD70(obj, v);
+        (*(void (**)(void))(*(char **)obj + 0x10))();
+        if (*(void **)d == 0) {
+            *(void **)d = obj;
+        } else {
+            n = (Node802BC140 *)fn_802BBBE8((char *)obj + 0x10);
+            while (n->p14 != 0)
+                n = (Node802BC140 *)n->p14;
+            n->p14 = obj;
+            if (obj != 0)
+                *(void **)((char *)obj + 4) = n;
+        }
+        fn_800A6064(&next, &cur);
+        cur = next;
+    }
+    return 1;
+}
