@@ -23,27 +23,30 @@ int fn_80121E70(Vec4 *a, Vec4 *b, float f1, float f2, int mode)
     int i;
     Vec4 v;
     Entry *e;
+    int ok;
+    int r;
 
     holder.count = 0;
     __construct_array(&holder.e[0], fn_8009FE58, dtor_800566D4, 8, 0xc4);
-    f1 = f1;
     fn_800A04B0((void *)&holder, a, b, f1, mode);
-    for (i = 0; i < holder.count; i++) {
-        if ((unsigned int)i < (unsigned int)holder.count)
+    for (i = 0; (unsigned short)i < holder.count; i++) {
+        if ((unsigned int)i < holder.count)
             e = &holder.e[i];
         else
             e = 0;
         fn_800A0060(&v, e);
+        r = 0;
         if (fn_8008D2C0(a, b, &v) < f2) {
-            if (PSVECSquareDistance(a, &v) <= f1 * f1) {
-                char *p = fn_8009FEA4((char *)e);
-                if (p != 0) {
-                    int *q = *(int **)(p + 0x3bc);
-                    if (fn_80056CB4(lbl_80557568, (void *)*q) == 0) {
-                        int objId = e->id;
-                        __destroy_arr(&holder.e[0], dtor_800566D4, 8, 0xc4);
-                        return objId;
-                    }
+            r = (PSVECSquareDistance(a, &v) <= f1 * f1);
+        }
+        if (r != 0) {
+            char *p = fn_8009FEA4((char *)e);
+            if (p != 0) {
+                int *q = *(int **)(p + 0x3bc);
+                if (fn_80056CB4(lbl_80557568, (void *)*q) == 0) {
+                    int objId = e->id;
+                    __destroy_arr(&holder.e[0], dtor_800566D4, 8, 0xc4);
+                    return objId;
                 }
             }
         }
