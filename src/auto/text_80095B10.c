@@ -19,6 +19,7 @@ extern void fn_80059268(char *p, float value);
 extern void fn_80059070(char *self, float *src);
 extern int fn_8029EFF0(int, void *, int);
 extern void memset(void *p, int c, unsigned int n);
+typedef struct { short a; short b; short c; short d; } Pack4;
 void fn_80095B10(char *self, char *arg, int flag)
 {
     char *p;
