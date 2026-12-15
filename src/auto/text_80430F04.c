@@ -4178,7 +4178,7 @@ char *fn_80434074(int id)
     char *base;
     SeqSlot_t *slot;
 
-    base = *lbl_80554198;
+    base = (char *)lbl_80554198;
     mem = 0;
     if (ARCOpen(base + 0x1434c, *((char **)lbl_804D21B0 + id), entry)) {
         mem = (char *)ARCGetStartAddrInMem(entry);
@@ -4559,6 +4559,8 @@ void fn_80438080(unsigned char *self)
     unsigned char r;
     void *p;
     GXColor80438080 col;
+    unsigned long c;
+    GXColor80438080 col2;
 
     fn_804349E4();
     p = *(void **)(self + 0x238);
@@ -4580,18 +4582,21 @@ void fn_80438080(unsigned char *self)
         r = (unsigned char)((n * 256 - n) / d);
     }
     fn_804349E4();
+    c = 0;
     if (self[0x460] != 0) {
         col.r = self[0x461];
         col.g = self[0x462];
         col.b = self[0x463];
         col.a = r;
+        c = *(unsigned long *)&col;
     } else {
-        col.r = 0;
-        col.g = 0;
-        col.b = 0;
-        col.a = r;
+        col2.r = 0;
+        col2.g = 0;
+        col2.b = 0;
+        col2.a = r;
+        c = *(unsigned long *)&col2;
     }
-    GXSetTevColor(1, *(unsigned long *)&col);
+    GXSetTevColor(1, c);
     GXBegin(0x80, 0, 4);
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
