@@ -38,7 +38,7 @@ static inline void FinishTok(char *self, UnkLoc *loc, char *p, int *delta)
 {
     char **out;
     fn_803C6A58(self, loc, p);
-    out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
+    out = (char **)(*(char **)(self + 0x288) + *(short *)(p + 10));
     out[0] = *(char **)(self + 0x298);
     out[1] = *(char **)(self + 0x294);
     out[2] = *(char **)(self + 0x29c);
@@ -48,7 +48,7 @@ static inline void FinishTok(char *self, UnkLoc *loc, char *p, int *delta)
     } else {
         out[3] = *(char **)(self + 0x298) + *delta;
     }
-    fn_803C715C(self, (void *)loc->unk_14, loc->unk_04 + *(int *)(p + 8));
+    fn_803C715C(self, (void *)loc->unk_14, loc->unk_04 + *(unsigned short *)(p + 8));
 }
 
 #pragma optimization_level 4
@@ -56,10 +56,10 @@ static inline void FinishTok(char *self, UnkLoc *loc, char *p, int *delta)
 #pragma use_lmw_stmw on
 void fn_803C7260(char *self)
 {
-    UnkLoc loc;
     Rec r;
+    UnkLoc loc;
     int offset, tmp;
-    unsigned int op;
+    unsigned int a, b;
     char *p, **out;
 
     fn_803C6180(*(void **)(self + 0x290), &loc);
@@ -72,15 +72,15 @@ void fn_803C7260(char *self)
         r.p18 = *(char **)(self + 0x284);
         r.p1C = *(char **)(self + 0x288);
         r.p20 = *(char **)(self + 0x27c);
-        op = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
+        a = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
         for (;;) {
-            switch ((unsigned char)op) {
+            switch ((unsigned char)a) {
             default:
                 fn_803C5020();
                 break;
             case 0: case 2: case 3: case 4: case 5: case 6: case 7:
             case 8: case 9: case 10: case 11: case 12: case 15: case 16:
-                op = fn_803C6330(&r);
+                a = fn_803C6330(&r);
                 continue;
             case 13: break;
             }
@@ -98,9 +98,9 @@ void fn_803C7260(char *self)
     r.p18 = *(char **)(self + 0x284);
     r.p1C = *(char **)(self + 0x288);
     r.p20 = *(char **)(self + 0x27c);
-    op = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
+    b = !loc.unk_08 ? 0 : *loc.unk_08 & 127;
     for (;;) {
-        switch ((unsigned char)op) {
+        switch ((unsigned char)b) {
         case 15:
             if (!(signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
                 goto next;
@@ -142,23 +142,12 @@ checked:
             goto found;
         }
 next:
-        op = fn_803C6330(&r);
+        b = fn_803C6330(&r);
     }
 found:
-    if ((unsigned char)op == 16) {
+    if ((unsigned char)b == 16) {
         p = (char *)r.f8;
-        fn_803C6A58(self, &loc, p);
-        out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
-        out[0] = *(char **)(self + 0x298);
-        out[1] = *(char **)(self + 0x294);
-        out[2] = *(char **)(self + 0x29c);
-        if (**(char **)(self + 0x294) == '*') {
-            out[3] = (char *)&out[4];
-            out[4] = **(char ***)(self + 0x298) + offset;
-        } else {
-            out[3] = *(char **)(self + 0x298) + offset;
-        }
-        fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(int *)(p + 8));
+        FinishTok(self, &loc, p, &offset);
     } else {
         p = (char *)r.f8;
         fn_803C6A58(self, &loc, p);
