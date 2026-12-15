@@ -272,7 +272,7 @@ float fn_80308DB4(unsigned char *self)
 typedef unsigned char u8;
 float fn_80309064(unsigned char *self)
 {
-    if (!IsValidPtr(self))
+    if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x290, lbl_8048A4CF + 0x12, self);
     return ((float *)(self + 0x1c))[0];
 }
