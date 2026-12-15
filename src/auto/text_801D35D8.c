@@ -82,7 +82,7 @@ int fn_801D35D8(Node *a, int b)
                 }
             }
         } else {
-            int ok = a->kind == 3 && a->padC != 0;
+            ok = a->kind == 3 && a->padC != 0;
             if (ok) {
                 if (*(int *)a->padC == 1) {
                     *(float *)(a->padC + 4) = lbl_8055BDC8;
