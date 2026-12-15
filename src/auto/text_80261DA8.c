@@ -10,18 +10,18 @@ extern void fn_800ED35C(char *, void *, float, float);
 extern float lbl_8055CB14;
 extern float lbl_8055CB54;
 
-typedef struct VObj VObj;
-typedef struct VTbl {
-    char pad[0x23c];
-    unsigned short (*f23c)(VObj *);
-} VTbl;
+#pragma cplusplus on
+#define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct VObj {
-    VTbl *vt;
+    V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) V10(h) V10(i) V10(j)
+    V10(k) V10(l) V10(m) V10(n)
+    virtual void o0();
+    virtual unsigned short slot();
 };
 
 static inline unsigned short vc(char *o)
 {
-    return ((VObj *)o)->vt->f23c((VObj *)o);
+    return ((VObj *)o)->slot();
 }
 
 static inline int has_valid(char *o)
