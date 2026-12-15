@@ -11,6 +11,6 @@ void fn_80231D18(int *self, char *a) {
     char *p = *(char **)(a + 4);
     self[0] = (int)lbl_8049BD4C;
     self[2] = 0;
-    buf.s = *(unsigned short *)(p + 0x60 - 0x44);
+    buf.s = *(unsigned short *)(p + 0x1c);
     self[2] = bsearch(&buf, *(int *)(lbl_80557A30 + 0xf0), *(unsigned short *)(lbl_80557A30 + 0x112), 0x14, (void *)fn_8020A2D4);
 }
