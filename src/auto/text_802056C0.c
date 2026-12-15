@@ -14,3 +14,44 @@ extern void fn_801164E0();
 extern float lbl_8055C00C;
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
+
+static void report(int idx, char *buf)
+{
+    W4 names;
+    names = *(const W4 *)&lbl_80473A48;
+    sprintf(buf, lbl_8049D6D8, ((char **)&names)[idx]);
+    if (lbl_805575D8 != 0) {
+        lbl_805575D8(lbl_805575DC, buf);
+    }
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+}
+
+int fn_802056C0(int *self)
+{
+    int res;
+    char buf[64];
+    int *p;
+
+    p = (int *)fn_80122A28((char *)self, (int)self, 2);
+    if (p == 0) {
+        return 0;
+    }
+    p = (int *)((char *)p - 0xc);
+    if (p == 0) {
+        return 0;
+    }
+    if (p[0] == 0) {
+        res = p[1];
+    } else {
+        report(self[0], buf);
+        res = 0;
+    }
+    if (p[0] == 1) {
+        fn_801164E0(res);
+    } else {
+        report(self[0], buf);
+        fn_801164E0((int)lbl_8055C00C);
+    }
+    return 1;
+}
