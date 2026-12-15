@@ -41,6 +41,14 @@ static void fmtE5A58(char *buf, int idx)
     repE5A58(buf);
 }
 
+static int numE5A58(int *p)
+{
+    if (*p == 0) {
+        return p[1];
+    }
+    return 0;
+}
+
 
 int fn_801E5A58(struct unkDataE5A58 *d)
 {
