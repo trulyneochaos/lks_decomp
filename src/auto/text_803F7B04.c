@@ -2065,56 +2065,60 @@ void btm_sco_init(void)
     btm_cb[0x1909] = 2;
 }
 
-unsigned char btm_esco_conn_rsp(unsigned char *hci_status, unsigned char *bd_addr, unsigned short hci_handle, unsigned char *tx_bandwidth, unsigned char *rx_bandwidth, unsigned short max_latency, unsigned short voice_setting, unsigned char retrans_effort, unsigned short packet_types)
+extern void btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, unsigned int b, unsigned int c, unsigned short d, unsigned short e, unsigned char f, unsigned short g);
+int btm_esco_conn_rsp(unsigned short hci_status, unsigned char *bd_addr, unsigned short hci_handle, unsigned int tx_bandwidth, unsigned int rx_bandwidth, unsigned short max_latency, unsigned short voice_setting, unsigned char retrans_effort, unsigned short packet_types)
 {
     unsigned char *p = 0;
     unsigned char *out = GKI_getpoolbuf(2);
-    int dummy;
-    unsigned short a, b, pkt;
-    signed char st;
+    unsigned int *in;
+    unsigned short st, b, pkt;
+    unsigned short a;
 
     if (out == 0) {
-        if (btm_cb[0x27c0] >= 1)
-            LogMsg_0(0xd0003, lbl_804CA5A8);
-        return 0;
+        if (btm_cb[0x27c0] >= 1) {
+            ((void (*)(int, char *))LogMsg_0)(0xd0003, lbl_804CA5A8);
+        }
+        goto done;
     }
 
     if (hci_handle < 3) {
         p = btm_cb + 0x1854 + hci_handle * 0x34;
         if (hci_status != 0) {
             if (p != 0) {
-                st = (signed char)*(unsigned short *)(p + 8) - 2;
-                *(unsigned short *)(p + 8) = (unsigned short)(st == 0);
+                st = *(unsigned short *)(p + 8);
+                *(unsigned short *)(p + 8) = (st == 2);
             }
             if (btm_cb[0x1908] == 0)
-                btsnd_hcic_reject_conn(out, bd_addr, (unsigned char)hci_status);
+                ((void (*)(unsigned char *, unsigned char *, int))btsnd_hcic_reject_conn)(out, bd_addr, hci_status);
             else
-                btsnd_hcic_reject_esco_conn(out, bd_addr, (unsigned char)hci_status);
-            return 0;
+                ((void (*)(unsigned char *, unsigned char *, int))btsnd_hcic_reject_esco_conn)(out, bd_addr, hci_status);
+            goto done;
         }
         btm_chg_all_acl_pkt_types(1);
         *(unsigned short *)(p + 8) = 3;
     }
     if (btm_cb[0x1908] != 0 && p[0x2e] == 2) {
         if (tx_bandwidth != 0) {
-            *(unsigned int *)(p + 0x14) = *(unsigned int *)(tx_bandwidth + 0);
-            *(unsigned int *)(p + 0x18) = *(unsigned int *)(tx_bandwidth + 4);
-            *(unsigned int *)(p + 0x1c) = *(unsigned int *)(tx_bandwidth + 8);
-            *(unsigned int *)(p + 0x20) = *(unsigned int *)(tx_bandwidth + 0xc);
+            in = (unsigned int *)tx_bandwidth;
+            *(unsigned int *)(p + 0x14) = in[0];
+            *(unsigned int *)(p + 0x18) = in[1];
+            *(unsigned int *)(p + 0x1c) = in[2];
+            *(unsigned int *)(p + 0x20) = in[3];
         }
         a = *(unsigned short *)(btm_cb + 0x1904);
         *(unsigned short *)(p + 0x20) = a;
         b = *(unsigned short *)(btm_cb + 0x656);
-        pkt = a & b & 0x3f;
+        pkt = (unsigned short)(a & b & 0x3f);
         if (pkt == 0)
-            pkt = (pkt | 8) & 0xffff;
+            pkt = (unsigned short)(pkt | 8);
         if (btm_cb[0x636] >= 3)
-            pkt = pkt | ((a | b) & 0x3c0);
-        btsnd_hcic_accept_esco_conn(out, bd_addr, *(unsigned int *)(p + 0x14), *(unsigned int *)(p + 0x18), *(unsigned short *)(p + 0x1c), *(unsigned short *)(p + 0x1e), p[0x22]);
+            pkt = (unsigned short)(pkt | ((a | b) & 0x3c0));
+        ((void (*)(unsigned char *, unsigned char *, unsigned int, unsigned int, unsigned short, unsigned short, unsigned char, unsigned short))btsnd_hcic_accept_esco_conn)(out, bd_addr, *(unsigned int *)(p + 0x14), *(unsigned int *)(p + 0x18), *(unsigned short *)(p + 0x1c), *(unsigned short *)(p + 0x1e), p[0x22], pkt);
         *(unsigned short *)(p + 0x20) = pkt;
-    } else {
-        btsnd_hcic_accept_conn(out, bd_addr, 0);
+        goto done;
     }
+    ((void (*)(unsigned char *, unsigned char *, int))btsnd_hcic_accept_conn)(out, bd_addr, 0);
+done:
     return 0;
 }
 
@@ -2677,7 +2681,7 @@ void btm_sec_link_key_notification(unsigned char *bda, unsigned char *key, int k
     }
     p[0x76] |= 0x10;
     memcpy(p + 0x25, key, 0x10);
-    if ((p[0x76] & 8) && (p[0x81] & 0x40) && p[0x85] == 0) {
+    if (!(p[0x76] & 8) || ((p[0x81] & 0x40) && p[0x85] == 0)) {
         p[0x82] = 1;
         return;
     }
@@ -3074,6 +3078,68 @@ void btu_hcif_command_complete_evt(unsigned char *p, unsigned short evt_len)
     }
     btu_hcif_hdl_command_complete(opcode, p + 3, evt_len - 3);
     ((void (*)(int))btu_hcif_send_cmd)(0);
+}
+
+extern void btm_process_remote_name(unsigned char *, unsigned char *, unsigned short, unsigned char);
+extern void btm_sec_rmt_name_request_complete(unsigned char *, unsigned char *, unsigned char);
+extern void btm_acl_role_changed(unsigned char, unsigned char *, unsigned char);
+extern void btu_hcif_send_cmd(unsigned char *);
+extern void l2c_link_role_change_failed(void);
+void btu_hcif_hdl_command_status(unsigned short opcode, unsigned char status, unsigned char *p)
+{
+    switch (opcode) {
+    case 0x802:
+    case 0x801:
+    case 0x803:
+    case 0x804:
+    case 0x805:
+    case 0x806:
+        btm_pm_proc_cmd_status(status);
+        return;
+    }
+    if (p == 0)
+        return;
+    switch (opcode) {
+    case 0x401:
+        btm_process_inq_complete(status);
+        break;
+    case 0x419:
+        btm_process_remote_name(0, 0, 0, status);
+        btm_sec_rmt_name_request_complete(0, 0, status);
+        break;
+    case 0xd:
+        btm_qos_setup_complete(status, 0, 0);
+        break;
+    case 0x405:
+        btm_acl_role_changed(status, 0, 0xff);
+        l2c_link_role_change_failed();
+        break;
+    case 0x80b: {
+        unsigned char b[6];
+        b[5] = p[1];
+        b[4] = p[2];
+        b[3] = p[3];
+        b[2] = p[4];
+        b[1] = p[5];
+        b[0] = p[6];
+        btm_sec_connected(b, 0xffff, status, 0);
+        l2c_link_hci_conn_comp(status, 0xffff, b);
+        break;
+    }
+    case 0x428: {
+        unsigned short h;
+        h = (unsigned short)(p[1] + (p[2] << 8));
+        if (btm_is_sco_active(h))
+            btm_esco_proc_conn_chg(status, h, 0, 0, 0, 0);
+        else
+            btm_sco_connected(status, 0, h, 0);
+        break;
+    }
+    default:
+        if ((opcode & 0xfc00) == 0xfc00)
+            btm_vsc_complete(p, opcode, 1);
+        break;
+    }
 }
 
 extern const char lbl_804CB2D0[];
