@@ -43,7 +43,8 @@ int fn_801EBDC8(int *p, int a)
         r = 0;
     }
     entry = fn_800FFBE0((char *)fn_800651A8() + 4, r);
-    kind = ((char *)fn_801011B8(entry))[0xd];
+    entry = fn_801011B8(entry);
+    kind = entry[0xd];
     v = 0;
     if (*(void **)lbl_80557778 != 0) {
         tmp = fn_8011FB3C(*(void **)lbl_80557778);
