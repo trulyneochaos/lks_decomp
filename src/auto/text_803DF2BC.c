@@ -959,6 +959,14 @@ extern char lbl_80557270[];
 extern char* strcpy(char *, const char *);
 extern int IOS_Open(const char *, int);
 extern void *__iosAlloc(int, unsigned, unsigned);
+typedef struct IpcReq_t { int pad[10]; int ack; } IpcReq_t;
+typedef struct IpcRespQ_t { unsigned a; unsigned b; unsigned idx; unsigned pad; IpcReq_t *arr[16]; } IpcRespQ_t;
+typedef struct IpcRelnch_t { int pad[1]; int f4; int pad2[10]; char thr[1]; } IpcRelnch_t;
+extern IpcRespQ_t __responses_8050FCA0;
+extern int __mailboxAck_80557278;
+extern int __relnchFl_80558320;
+extern IpcRelnch_t *__relnchRpc_80558324;
+extern void IpcReplyHandler(int, int);
 extern int IpcNumPendingReqs_80558330;
 extern int IpcNumUnIssuedReqs_80558334;
 extern void *IpcReqPtrArray_8050FE40[32];
@@ -2297,7 +2305,7 @@ int IOS_IoctlAsync(int fd, int type, void *in, int inSize, void *out, int outSiz
             p[4] = out ? (unsigned int)((unsigned char *)out + 0x80000000) : 0;
             p[5] = (unsigned int)inSize;
             DCFlushRange(in, inSize);
-            DCFlushRange((char *)out, outSize);
+            DCFlushRange(out, outSize);
         }
         if (!result)
             result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
