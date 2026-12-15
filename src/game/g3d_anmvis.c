@@ -91,6 +91,14 @@ void *fn_8030A754(void)
 #pragma push
 extern char lbl_8048AC40[];
 extern void fn_8045BED0(const char*, int, const char*, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+int fn_8030A760(unsigned char *self, int arg)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x6b, lbl_8048AC40 + 0xf, self);
+    fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg, ((AnmObj*)self)->vtbl->getTypeName(self));
+    return 0;
+}
 
 #pragma pop
 
