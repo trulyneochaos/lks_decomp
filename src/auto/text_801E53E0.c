@@ -26,26 +26,26 @@ typedef struct { void *p[4]; } NameTable;
 typedef struct { float v[3]; } Vec3;
 typedef struct { float m[12]; } Mtx;
 typedef struct { float f[3]; float pad; } F4;
-typedef struct { void *p[200]; } Big;
+typedef struct { void *p[33]; unsigned char b[4]; } Big;
 
 int fn_801E53E0(char *self)
 {
-    float matrix[12];
-    float out1[12];
-    float axis1[3];
-    float axis2[3];
+    Mtx matrix;
+    Mtx out1;
+    Vec3 axis1;
+    Vec3 axis2;
+    Big unused;
     NameTable names;
     char buf[64];
-    float tmp1[3];
-    float tmp2[3];
-    float tmp3[3];
-    float val = lbl_8055BED4;
-    void *sub;
-    void *p;
+    Vec3 v1;
+    Vec3 v2;
+    Vec3 v3;
+    float val;
+    unsigned char byte;
 
-    fn_800E7618(matrix);
-    fn_80123604(axis1, self + 0x50);
-    fn_80123604(axis2, self + 0x68);
+    fn_800E7618(&matrix);
+    fn_80123604(&axis1, self + 0x50);
+    fn_80123604(&axis2, self + 0x68);
     if (*(int *)(self + 0x80) == 1) {
         val = *(float *)(self + 0x84);
     } else {
@@ -56,22 +56,25 @@ int fn_801E53E0(char *self)
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
+        val = lbl_8055BED4;
     }
-    ((float *)((char *)out1 + 0x10))[0] = 0.0f;
-    fn_800ED08C(out1, axis1, axis2, matrix, 1);
-    *(float *)((char *)out1 + 0x14) = val;
-    fn_8012381C(tmp1, out1);
-    fn_8012381C(tmp2, out1 + 3);
-    p = (char *)out1 + 0x2c;
-    fn_8012381C(tmp3, out1 + 6);
-    if (*(int *)(self + 0x68) == 3 && *(void **)self != 0) {
-        p = *(void **)self;
-        if (*(void **)p == 0) {
-            *(int *)p = *((unsigned char *)out1 + 0x2c);
+    unused = *(Big *)out1.m;
+    out1.m[4] = val;
+    fn_800ED08C(v1.v, axis1.v, axis2.v, &matrix, 1);
+    v2 = *(Vec3 *)v1.v;
+    v3 = *(Vec3 *)out1.m;
+    out1.m[6] = *(float *)((char *)&matrix + 0x0c);
+    out1.m[7] = *(float *)((char *)&matrix + 0x10);
+    out1.m[8] = *(float *)((char *)&matrix + 0x18);
+    out1.m[9] = *(float *)((char *)&matrix + 0x1c);
+    byte = *((unsigned char *)&unused + 0x100);
+    if (*(int *)self == 3 && *(void **)(self + 4) != 0) {
+        if (*(int *)(*(void **)(self + 4)) == 0) {
+            *(int *)((char *)*(void **)(self + 4) + 4) = byte;
         }
     }
-    fn_8012381C(tmp1, self + 8);
-    fn_8012381C(tmp2, self + 0x20);
-    fn_8012381C(tmp3, self + 0x38);
+    fn_8012381C(v1.v, self + 8);
+    fn_8012381C(v2.v, self + 0x20);
+    fn_8012381C(v3.v, self + 0x38);
     return 1;
 }
