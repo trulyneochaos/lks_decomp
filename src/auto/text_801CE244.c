@@ -51,5 +51,3 @@ char *fn_801CE244(void ***self, void *list, char *str)
     List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(list, e);
     return cur;
 }
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
