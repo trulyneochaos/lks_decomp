@@ -448,6 +448,20 @@ float fn_80304500(unsigned char *self)
     return ((float *)(self + 0x18))[0];
 }
 
+extern int __fpclassifyf(float);
+void fn_80304614(unsigned char *self, float f)
+{
+    unsigned long v = (unsigned long)self;
+    int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r5 = 1;
+    int ok;
+    if ((v & 0xFF000000) != 0x81000000) r10 = 0;
+    if (r10 == 0) goto CHK2;
+    if ((v & 0xFF800000) != 0x81000000) r9 = 0;
+    return;
+CHK2:
+    ;
+}
+
 float fn_803047B0(unsigned char *self)
 {
     unsigned long v = (unsigned long)self;
@@ -480,8 +494,8 @@ extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 void fn_802F89E0(float *p, float x);
 void fn_8030502C(void *self);
-void fn_80304378(unsigned char *self, float f);
 #pragma pop
+void fn_80304378(unsigned char *self, float f);
 
 // --- auto/text_80304500.c
 #pragma push
