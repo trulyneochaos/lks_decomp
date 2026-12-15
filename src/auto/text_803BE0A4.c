@@ -2053,7 +2053,6 @@ extern unsigned char GPFifoReady_80558211;
 extern unsigned char CPGPLinked_80558228;
 extern char GPFifo_8050D120[];
 extern char CPUFifo_8050D144[];
-int __GXCleanGPFifo_x(void);
 #pragma use_lmw_stmw on
 extern unsigned int __GXCurrentBP;
 extern volatile void* __piReg;
