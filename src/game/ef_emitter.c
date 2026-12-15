@@ -86,8 +86,6 @@ void fn_8036E948(char *self)
     }
 }
 
-struct Slot8036ECD8 { unsigned char pad[0xc]; int kind; unsigned char pad2[0xc]; };
-
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
