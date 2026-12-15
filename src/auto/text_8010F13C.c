@@ -9,7 +9,7 @@ extern void fn_8010BF00(void *);
 extern int fn_8010BF58(void *);
 extern void fn_8010B6F8(void *);
 extern void fn_8010B818(void *, void *);
-extern int fn_8010BB38(void *, void *, void *, void *);
+extern int fn_8010BB38(void *, void *, void *, unsigned int);
 extern void fn_8010F398(void **, void *);
 extern void *dtor_8010F358(void *, int);
 
