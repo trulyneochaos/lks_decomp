@@ -326,13 +326,12 @@ extern "C" void fn_8043EF94(void *self, int flag)
             char *end = (char *)self + 8;
             char *node = *(char **)((char *)self + 8);
             while (node != end) {
-                char *p;
-                void *it;
-                register char *node2;
-                p = node;
+                char *p = node;
                 node = *(char **)p;
-                it = p;
-                Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char *)self + 4, &it);
+                {
+                    void *it = p;
+                    Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char *)self + 4, &it);
+                }
                 {
                     char *obj = p - 4;
                     (*(void (**)(char *, int))(*(char **)obj + 8))(obj, -1);
@@ -1150,10 +1149,6 @@ public:
 };
 extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 
-extern "C" void PSMTXConcat(void *, void *, void *);
-extern "C" void PSMTXCopy(void *, void *);
-extern "C" void GXLoadPosMtxImm(void *, int);
-extern "C" void GXSetCurrentMtx(int);
 #pragma cplusplus on
 extern "C" void fn_80443918(int arg, ChildA *object)
 {
