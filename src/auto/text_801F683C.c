@@ -68,7 +68,9 @@ extern "C" int fn_801F683C(int *self)
         v = self[1];
     } else {
         NameTbl tbl;
+        int dummy;
 
+        dummy = 0;
         tbl = lbl_80473900;
         sprintf(buf, lbl_8049D6D8, tbl.s[self[0]]);
         if (lbl_805575D8 != 0) {
