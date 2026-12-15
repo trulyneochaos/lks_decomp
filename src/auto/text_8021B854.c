@@ -26,14 +26,15 @@ extern void fn_802125AC(void *, Vec3 *);
 
 void fn_8021B854(char *self)
 {
+    char buf[0x40];
+    Vec3 out;
     Vec3 v;
     Vec3 tmp;
-    Vec3 out;
     Vec3 dst;
-    char buf[0x14];
     int g;
     void *id;
     void *scene;
+    float t;
 
     g = lbl_8055DB18;
     id = fn_80166CB8(*(void **)(self + 0x78), g);
@@ -41,12 +42,13 @@ void fn_8021B854(char *self)
     if (fn_8029FA08(self, g, 0, lbl_80556828, 1, 3, &v, lbl_8055C3A8) != 0) {
         fn_80169180();
         scene = fn_80190C38();
-        sprintf(buf, lbl_80475639 + 7, 2);
+        sprintf(buf, lbl_80475639, lbl_80475639 + 7, 2);
         fn_80165BF0(&out, id, buf);
-        if (*(int *)(self + 0x17c) != 0) {
-            out.y = lbl_8055C3AC * (float)(*(int *)(self + 0x17c) - 1) + out.y;
+        if (*(unsigned int *)(self + 0x17c) != 0) {
+            out.y = lbl_8055C3AC * (float)(*(unsigned int *)(self + 0x17c) - 1) + out.y;
         }
-        out.y = lbl_8055C3B0 * (float)fn_80191284(self + 0x18) + out.y + lbl_8055C3B4;
+        t = lbl_8055C3B0 * (float)fn_80191284(self + 0x18) + out.y;
+        out.y = t + lbl_8055C3B4;
         dst = out;
         fn_802125AC(scene, &dst);
     }
