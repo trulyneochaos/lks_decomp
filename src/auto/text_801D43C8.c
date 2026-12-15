@@ -8,7 +8,7 @@ extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern const float lbl_8055BDB8;
-extern int fn_8029FFC8(void);
+extern void fn_8029FFC8(void);
 extern void fn_802A0044(int a, int b, int c);
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
