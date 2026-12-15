@@ -4751,7 +4751,7 @@ extern void fn_803B700C(unsigned short);
 extern void fn_803B7014(int);
 extern void fn_803B701C(int);
 extern unsigned char SCGetSoundMode(void);
-extern float lbl_80495A18[];
+extern unsigned char lbl_80495A18[];
 extern unsigned char SCGetSoundMode();
 extern void fn_8043469C(void (*)(void));
 void fn_80435E18(unsigned char *self)
@@ -4790,6 +4790,45 @@ void fn_80435E18(unsigned char *self)
     }
     ((void (*)(int))fn_8043469C)(SCGetSoundMode());
     self[0x97] = 1;
+}
+
+extern unsigned int lbl_80495A80[];
+extern unsigned int lbl_804D2D60[];
+static int find80437E80(unsigned int *table, int key, int val);
+void fn_80437E80(unsigned char *self, int arg)
+{
+    unsigned char *s = self + arg * 0x18;
+    unsigned int *tbl = &lbl_804D2D60[arg * 4];
+    int i;
+    int idx;
+    unsigned char *c;
+    unsigned char *f;
+
+    for (i = 0; i < 4; i++, tbl++) {
+        c = *(unsigned char **)(self + 0x238);
+        c = *(unsigned char **)(c + 0x10);
+        c = *(unsigned char **)c;
+        ((void (*)(void *, unsigned int, int))(*(void **)(c + 0x3c)))(c, *tbl, 1);
+        if (i < s[0x1c0]) {
+            c[0xcf] |= 1;
+        } else {
+            c[0xcf] &= ~1;
+        }
+    }
+    if (s[0x1c0] < 2) {
+        idx = find80437E80(lbl_80495A80, arg + 0x1f, 0x15);
+        f = *(unsigned char **)(self + 0x2f0 + idx * 4);
+        initFrame__Q210homebutton15FrameControllerFv(f);
+        *(int *)(f + 0x14) = 1;
+    } else {
+        idx = find80437E80(lbl_80495A80, arg + 0x1f, 0x11);
+        f = *(unsigned char **)(self + 0x2f0 + idx * 4);
+        initFrame__Q210homebutton15FrameControllerFv(f);
+        *(int *)(f + 0x14) = 1;
+    }
+    if (*(int *)(self + 0x7c) < 0x64)
+        *(int *)(self + 0x7c) = 0;
+    clrBatteryFlag__Q210homebutton10ControllerFv(*(int **)(self + 0x2ac + arg * 4));
 }
 
 extern void fn_804349E4(void);
@@ -5331,10 +5370,9 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
     int i;
 
     for (i = 0, p = (unsigned char *)(entry + 0x18); i < *(unsigned char *)(entry + 0x14); i++, p += 4) {
-        unsigned int *relp = (unsigned int *)(entry + *(int *)p);
-        int type = *relp;
-        unsigned char *m = (unsigned char *)relp;
-        unsigned char *m8 = m + 8;
+        char *m = entry + *(int *)p;
+        int type = *(int *)m;
+        char *m8 = m + 8;
 
         switch (type) {
         case 'AP':
@@ -5342,7 +5380,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     int off = *(int *)(m8 + j * 4);
-                    unsigned char *k = m + off;
+                    char *k = m + off;
                     float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
                 }
@@ -5353,7 +5391,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     int off = *(int *)(m8 + j * 4);
-                    unsigned char *k = m + off;
+                    char *k = m + off;
                     unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     unsigned char b = out[0xcf];
                     b = (b & ~2u) | (((-r) | r) & 1) << 1;
@@ -5366,7 +5404,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     int off = *(int *)(m8 + j * 4);
-                    unsigned char *k = m + off;
+                    char *k = m + off;
                     float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     v = v + lbl_80495D94[0];
                     (*(void (**)(unsigned char *, int, int))(*(char **)out + 0x30))(out, *(unsigned char *)(k + 1), (int)v);
