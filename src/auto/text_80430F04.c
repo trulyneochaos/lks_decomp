@@ -3082,38 +3082,43 @@ void calc__Q210homebutton15FrameControllerFv(char *self)
         switch (*(int *)(self + 0x18)) {
         case 0:
             *(float *)(self + 0xc) += *(float *)(self + 0x10);
-            if (!(*(float *)(self + 0xc) <= *(float *)(self + 4))) {
-                *(float *)(self + 0xc) = *(float *)(self + 4);
-                *(int *)(self + 0x14) = 0;
+            if (*(float *)(self + 0xc) <= *(float *)(self + 4)) {
+                return;
             }
+            *(float *)(self + 0xc) = *(float *)(self + 4);
+            *(int *)(self + 0x14) = 0;
             return;
         case 1:
             *(float *)(self + 0xc) -= *(float *)(self + 0x10);
-            if (!(*(float *)(self + 0xc) >= *(float *)(self + 8))) {
-                *(float *)(self + 0xc) = *(float *)(self + 8);
-                *(int *)(self + 0x14) = 0;
+            if (*(float *)(self + 0xc) >= *(float *)(self + 8)) {
+                return;
             }
+            *(float *)(self + 0xc) = *(float *)(self + 8);
+            *(int *)(self + 0x14) = 0;
             return;
         case 2:
             *(float *)(self + 0xc) += *(float *)(self + 0x10);
-            if (!(*(float *)(self + 0xc) <= *(float *)(self + 4))) {
-                *(float *)(self + 0xc) = *(float *)(self + 0xc) - (*(float *)(self + 4) - *(float *)(self + 8));
+            if (*(float *)(self + 0xc) <= *(float *)(self + 4)) {
+                return;
             }
+            *(float *)(self + 0xc) = *(float *)(self + 0xc) - (*(float *)(self + 4) - *(float *)(self + 8));
             return;
         case 3:
             if (*(unsigned char *)(self + 0x1c) == 0) {
                 *(float *)(self + 0xc) += *(float *)(self + 0x10);
-                if (!(*(float *)(self + 0xc) > *(float *)(self + 4) - lbl_804959B8[0])) {
-                    *(float *)(self + 0xc) = *(float *)(self + 4) - lbl_804959B8[0];
-                    *(unsigned char *)(self + 0x1c) = 1;
+                if (*(float *)(self + 0xc) > *(float *)(self + 4) - lbl_804959B8[0]) {
+                    return;
                 }
+                *(float *)(self + 0xc) = *(float *)(self + 4) - lbl_804959B8[0];
+                *(unsigned char *)(self + 0x1c) = 1;
                 return;
             }
             *(float *)(self + 0xc) -= *(float *)(self + 0x10);
-            if (!(*(float *)(self + 0xc) >= *(float *)(self + 8))) {
-                *(float *)(self + 0xc) = *(float *)(self + 8);
-                *(unsigned char *)(self + 0x1c) = 0;
+            if (*(float *)(self + 0xc) >= *(float *)(self + 8)) {
+                return;
             }
+            *(float *)(self + 0xc) = *(float *)(self + 8);
+            *(unsigned char *)(self + 0x1c) = 0;
             return;
         }
     }
@@ -3461,35 +3466,44 @@ extern void MEMFreeToAllocator(void *, void *);
 #pragma cplusplus on
 extern "C" void fn_804320C4(char *self, char *arg)
 {
-    char *end = arg + 4;
-    char *node = *(char **)(arg + 4);
     char *cur;
+    char *target;
+    char *node = *(char **)(arg + 4);
+    char *end = arg + 4;
+    char *o;
 
-    for (; node != end; node = *(char **)node) {
-        cur = 0;
-        goto check;
-        do {
+    if (node == end)
+        return;
+    goto body;
+    do {
+        cur = (char *)fn_8044A060(self + 0x18, 0);
+        goto loop;
+        for (;;) {
+            if (cur == 0)
+                goto next;
             cur = (char *)fn_8044A060(self + 0x18, cur);
-        check:
-            if (*(char **)cur == node - 4)
+        loop:
+            if (*(char **)cur == target)
                 break;
-        } while (cur == 0);
-        if (cur != 0) {
-            ((void (*)(char *, char *))((void **)*(void **)self)[9])(self, *(char **)(cur + 4));
-            fn_80449FF4(self + 0x18, cur);
-            lbl_80553FF0[0] = lbl_80553FF0[0] - 1;
-            if (*(char **)(self + 0x14) != 0) {
-                MEMFreeToAllocator(*(void **)(self + 0x14), *(void **)(cur + 4));
-                MEMFreeToAllocator(*(void **)(self + 0x14), cur);
-            } else {
-                char *o = *(char **)(cur + 4);
-                if (o != 0)
-                    ((void (*)(char *, int))((void **)*(void **)o)[7])(o, 1);
-                __dl__FPv(cur);
-            }
-            ((void (*)(char *, char *))((void **)*(void **)self)[0x18])(self, node + 8);
         }
-    }
+        ((void (*)(char *, char *))((void **)*(void **)self)[9])(self, *(char **)(cur + 4));
+        fn_80449FF4(self + 0x18, cur);
+        lbl_80553FF0[0] = lbl_80553FF0[0] - 1;
+        if (*(char **)(self + 0x14) != 0) {
+            MEMFreeToAllocator(*(void **)(self + 0x14), *(void **)(cur + 4));
+            MEMFreeToAllocator(*(void **)(self + 0x14), cur);
+        } else {
+            o = *(char **)(cur + 4);
+            if (o != 0)
+                ((void (*)(char *, int))((void **)*(void **)o)[7])(o, 1);
+            __dl__FPv(cur);
+        }
+        ((void (*)(char *, char *))((void **)*(void **)self)[0x18])(self, node + 8);
+    next:
+        node = *(char **)node;
+    body:
+        target = node - 4;
+    } while (node != end);
 }
 #pragma pop
 
@@ -4133,6 +4147,9 @@ void fn_80434398(void)
 extern unsigned char lbl_804959E0[];
 typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
 void HBMSEQSetVolume(char *obj, int vol);
+extern char *lbl_804D21B0[];
+void *fn_80433BFC(int id);
+void fn_80434074_code(void);
 void fn_8043457C(float arg0)
 {
     int i;
@@ -4193,6 +4210,7 @@ int fn_804346C0(char *self)
 {
     int mode;
     void *heap;
+    int size;
 
     if (*(int *)(self + 0x3c) != 0)
         mode = 0;
@@ -4207,21 +4225,24 @@ int fn_804346C0(char *self)
         lbl_804D226C = lbl_805541A0;
     }
 
-    if (*(int *)(self + 0x3c) != 0)
+    size = *(int *)(self + 0x3c);
+    if (size != 0)
         mode = 0;
     else if (*(int *)(self + 0x10) != 0)
         mode = 2;
     else
-        mode = 1;
+        mode = 5;
 
     switch (mode) {
     case 1:
     case 2:
-        lbl_804D226C = (void *)*(int *)(self + 0x3c);
-        mspAllocator__Q36nw4hbm3lyt6Layout[0] = lbl_804D226C;
+        *(int *)lbl_804D226C = size;
+        mspAllocator__Q36nw4hbm3lyt6Layout[0] = *(void **)lbl_804D226C;
         break;
     case 0:
-        lbl_804D226C = mspAllocator__Q36nw4hbm3lyt6Layout[0];
+        *(void **)lbl_804D226C = mspAllocator__Q36nw4hbm3lyt6Layout[0];
+        break;
+    case 5:
         break;
     }
 
@@ -4501,36 +4522,26 @@ void *fn_8043C6E8(void *self, void *unused)
 {
     unsigned char *p = (unsigned char *)self;
     int mode = (int)unused;
-    int active;
     float f0, f1;
-    int i;
 
-    active = ((unsigned int)((-mode) | mode)) >> 31;
     p[0x2a8] = (p[0x2a8] & 0xDF) | ((mode != 0) ? 0x20 : 0);
-    p[0x8f] = active;
-    if (mode == 0)
-        return self;
-
-    f0 = *(float *)(*(unsigned char **)(p + 4) + 0x34);
-    f1 = *(float *)(*(unsigned char **)(p + 4) + 0x38);
+    p[0x8f] = (mode == 0);
+    f0 = lbl_80495CFC;
+    if (mode != 0) {
+        f0 = *(float *)(*(unsigned char **)(p + 4) + 0x34);
+        f1 = *(float *)(*(unsigned char **)(p + 4) + 0x38);
+    }
     *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x44) = f0;
     *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x48) = f1;
     if (*(int *)(*(unsigned char **)(p + 4) + 0x20) == 0) {
-        for (i = 1; i < 5; i++) {
-            unsigned char *q = *(unsigned char **)(p + 0x238 + i * 4);
-            *(float *)(*(unsigned char **)(q + 0x10) + 0x44) = f0;
-            *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238 + i * 4) + 0x10) + 0x48) = f1;
-        }
-    }
-    f0 = lbl_80495CFC;
-    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x44) = f0;
-    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x48) = f0;
-    if (*(int *)(*(unsigned char **)(p + 4) + 0x20) == 0) {
-        for (i = 1; i < 5; i++) {
-            unsigned char *q = *(unsigned char **)(p + 0x238 + i * 4);
-            *(float *)(*(unsigned char **)(q + 0x10) + 0x44) = f0;
-            *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238 + i * 4) + 0x10) + 0x48) = f0;
-        }
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x23c) + 0x10) + 0x44) = f0;
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x23c) + 0x10) + 0x48) = f1;
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x240) + 0x10) + 0x44) = f0;
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x240) + 0x10) + 0x48) = f1;
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x244) + 0x10) + 0x44) = f0;
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x244) + 0x10) + 0x48) = f1;
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x248) + 0x10) + 0x44) = f0;
+        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x248) + 0x10) + 0x48) = f1;
     }
     return self;
 }
@@ -4658,6 +4669,28 @@ int *fn_8043CE1C(int *self, int flag) {
         }
     }
     return self;
+}
+
+extern int MEMAllocFromAllocator(void *, int);
+void fn_8043CEA8(unsigned char *self, LaytMaterialInfo_8043CEA8 *info, void *material)
+{
+    unsigned short i;
+    unsigned short count;
+    unsigned char *data;
+
+    *(void **)(self + 0xc) = info;
+    *(int *)(self + 0x14) = 0;
+    count = info->count;
+    if (count != 0) {
+        *(int *)(self + 0x14) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 2);
+        if (*(int *)(self + 0x14) != 0) {
+            data = self + 0x1c;
+            for (i = 0; i < count; i++) {
+                *(void **)(*(int *)(self + 0x14) + i * 4) =
+                    ((void *(*)(void *, const char *, int, int))(*((void ***)material))[3])(material, (const char *)(data + *(int *)(info->pad0 + i * 4)), 0, 0);
+            }
+        }
+    }
 }
 
 extern void fn_80443A7C(void *, void *);
