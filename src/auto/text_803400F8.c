@@ -5,24 +5,30 @@
 static inline int is_heap_ptr(unsigned int v)
 {
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
-    if (((v & 0xffffff00) + 0x80000000u) == 0) b10 = 0;
+    if (((v & 0xffffff00) + 0x80000000u) == 0) {
+        b10 = 0;
+    } else if (((v & 0xfffffe00) + 0x7f000000u) == 0) {
+        b10 = 0;
+    }
     if (b10) {
-        if (((v & 0xfffffe00) + 0x7f000000u) == 0) b10 = 0;
-        if (!b10) {
-            if (((v & 0xffffffe0) + 0x70000000u) == 0) b9 = 0;
-            if (b9) {
-                if (((v & 0xffffff00) + 0x40000000u) == 0) b8 = 0;
-                if (b8) {
-                    if (((v & 0xfffffe00) + 0x3f000000u) == 0) b7 = 0;
-                    if (b7) {
-                        if (((v & 0xffffffe0) + 0x30000000u) == 0) b6 = 0;
-                        if (b6) {
-                            if (((v & 0xffffc000) + 0x20000000u) == 0) b5 = 0;
-                        }
-                    }
-                }
-            }
-        }
+        if (((v & 0xffffffe0) + 0x70000000u) == 0)
+            b9 = 0;
+    }
+    if (b9) {
+        if (((v & 0xffffff00) + 0x40000000u) == 0)
+            b8 = 0;
+    }
+    if (b8) {
+        if (((v & 0xfffffe00) + 0x3f000000u) == 0)
+            b7 = 0;
+    }
+    if (b6) {
+        if (((v & 0xffffffe0) + 0x30000000u) == 0)
+            b6 = 0;
+    }
+    if (b6) {
+        if (((v & 0xffffc000) + 0x20000000u) == 0)
+            b5 = 0;
     }
     return b5;
 }
@@ -42,6 +48,7 @@ extern "C" const float lbl_8055E6E0;
 #pragma cplusplus on
 extern "C" const float lbl_8055E5C0;
 #pragma cplusplus on
+#pragma cplusplus on
 extern "C" void fn_803400F8(char* self, int arg)
 {
     class Component {
@@ -50,8 +57,8 @@ extern "C" void fn_803400F8(char* self, int arg)
         virtual void Reset() = 0;
         virtual void SetMode(int) = 0;
     };
-    unsigned int state[4];
     unsigned int state2[4];
+    unsigned int state[4];
     char* object;
     *(int*)(self + 4) = arg;
     ((Component*)(self + 8))->Reset();
