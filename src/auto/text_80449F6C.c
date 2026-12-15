@@ -532,21 +532,20 @@ extern "C" void fn_8044A89C(void* p, void* a, unsigned short idx)
     unsigned int cols = *(unsigned short*)(fi + 0xc);
     unsigned int rows = *(unsigned short*)(fi + 0xe);
     unsigned int perSheet = cols * rows;
-    unsigned int cw = fi[0] + 1;
-    unsigned int ch = fi[1] + 1;
-    unsigned int sheetSize = *(unsigned int*)(fi + 4);
-    unsigned char* base = *(unsigned char**)(fi + 0x14);
     unsigned int sheet = idx / perSheet;
     unsigned int inSheet = idx - sheet * perSheet;
     unsigned int row = inSheet / cols;
     unsigned int col = inSheet - row * cols;
+    unsigned int cw = fi[0] + 1;
+    unsigned int ch = fi[1] + 1;
+    unsigned int sheetSize = *(unsigned int*)(fi + 4);
+    char* font = *(char**)((char*)p + 0x14);
+    unsigned char* base = *(unsigned char**)(font + 0x14);
     unsigned char* w;
-    char* font;
     unsigned int x, y;
-    *(unsigned char**)out = base + sheet * sheetSize;
-    font = *(char**)((char*)p + 0x14);
     x = col * cw;
     y = row * ch;
+    *(unsigned char**)out = base + sheet * sheetSize;
     {
         unsigned char* n;
         for (n = *(unsigned char**)(font + 0xc); n != 0; n = *(unsigned char**)(n + 4)) {
@@ -735,16 +734,18 @@ int fn_8044ADD8(int unused, int cmd, float *args)
         void *o = *(void **)args;
         int n = fn_8044B35C((char *)o);
         if (n > 0) {
-            float base;
             float s;
             float cur;
-            if (fn_80449650((unsigned char *)o) != 0)
+            float diff;
+            float base;
+            if (((int (*)(void *))fn_80449650)(o) != 0)
                 s = fn_80449658(o);
             else
                 s = fn_80449524(o);
             cur = fn_804497D8(o);
-            base = s * (float)n;
-            fn_804497A8(o, args[2] + base * (float)((int)((cur - args[2]) / base) + 1));
+            diff = cur - args[2];
+            base = (float)n * s;
+            fn_804497A8(o, args[2] + base * (float)((int)(diff / base) + 1));
             return 1;
         }
         break;
