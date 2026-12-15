@@ -1158,6 +1158,59 @@ int ISFS_OpenLib(void)
     return result;
 }
 
+extern int _asynCnt_805582F8;
+void _isfsFuncCb(int result, void* p)
+{
+    char* req = (char*)p;
+    char* aligned;
+    if (result < 0)
+        goto out;
+    switch (*(int*)(req + 0x108)) {
+    case 1:
+        if (result == 0)
+            memcpy(*(void**)(req + 0x10c), req, 0x1c);
+        break;
+    case 2:
+        if (result == 0) {
+            unsigned int addr = ((unsigned int)req + 0x3f) & ~31;
+            addr = (addr + 0x5f) & ~31;
+            *(int*)*(int**)(req + 0x10c) = *(int*)addr;
+        }
+        break;
+    case 3:
+        if (result == 0) {
+            aligned = (char*)(((unsigned int)req + 0x5f) & ~31);
+            *(int*)*(int**)(req + 0x10c) = *(int*)aligned;
+            **(unsigned short**)(req + 0x110) = *(unsigned short*)(aligned + 4);
+            **(int**)(req + 0x114) = (unsigned char)aligned[0x49];
+            **(int**)(req + 0x118) = (unsigned char)aligned[0x46];
+            **(int**)(req + 0x11c) = (unsigned char)aligned[0x47];
+            **(int**)(req + 0x120) = (unsigned char)aligned[0x48];
+        }
+        break;
+    case 4:
+        if (result == 0) {
+            unsigned int a = ((unsigned int)req + 0x3f) & ~31;
+            char* q = (char*)((a + 0x5f) & ~31);
+            *(int*)*(int**)(req + 0x10c) = *(int*)q;
+            q = (char*)(((unsigned int)q + 0x23) & ~31);
+            *(int*)*(int**)(req + 0x110) = *(int*)q;
+        }
+        break;
+    case 5:
+        if (result == 0)
+            memcpy(*(void**)(req + 0x10c), aligned = req, 8);
+        break;
+    }
+out:
+    _asynCnt_805582F8 = 0;
+    if (*(void (**)(int, void*))(req + 0x100))
+        (*(void (**)(int, void*))(req + 0x100))(result, *(void**)(req + 0x104));
+    if (req)
+        iosFree(hId_80558304, req);
+    __dcbz_stub();
+}
+
 extern unsigned int Enabled;
 extern int __fsFd_80557268;
 extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
@@ -1234,24 +1287,27 @@ int ISFS_ReadDir(const char* path, int flag, int* num, char* out)
     int* args;
     int numIn;
     int numOut;
-    int result;
+    int result = -101;
 
     if (path == 0)
-        goto invalid;
+        goto out;
     if (out == 0)
-        goto invalid;
+        goto out;
     if (__fsFd_80557268 < 0)
-        goto invalid;
+        goto out;
     if ((unsigned int)flag & 0x1f)
-        goto invalid;
+        goto out;
     len = strnlen(path, 64);
-    if (len == 64) {
-    invalid:
-        return -101;
+    if (len == 64)
+        goto out;
+    {
+        char* request2 = iosAllocAligned(hId_80558304, 0x140, 32);
+        if (!request2) {
+            result = -118;
+            goto out;
+        }
+        request = request2;
     }
-    request = iosAllocAligned(hId_80558304, 0x140, 32);
-    if (!request)
-        return -118;
     vec = (void*)(((unsigned int)request + 0x3f) & ~31);
     memcpy(vec, path, len + 1);
     *(void**)request = vec;
@@ -1276,6 +1332,7 @@ int ISFS_ReadDir(const char* path, int flag, int* num, char* out)
         *num = *(int*)args;
     if (request)
         iosFree(hId_80558304, request);
+out:
     return result;
 }
 
@@ -1330,6 +1387,40 @@ int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int
         numOut = 1;
     }
     return IOS_IoctlvAsync(__fsFd_80557268, 4, numIn, numOut, request, _isfsFuncCb, request);
+}
+
+int ISFS_GetAttr(char* path, unsigned int* ownerId, unsigned short* groupId, unsigned int* attr, unsigned int* ownerAcc, unsigned int* groupAcc, unsigned int* othersAcc)
+{
+    char* request = 0;
+    int result;
+    unsigned long len;
+    void* dummy = 0;
+    if (path == 0 || __fsFd_80557268 < 0 || (len = strnlen(path, 64)) == 64)
+        goto invalid;
+    if (ownerId == 0 || groupId == 0 || attr == 0 || ownerAcc == 0 || groupAcc == 0)
+        goto invalid;
+    if (othersAcc == 0) {
+    invalid:
+        return -101;
+    }
+    request = iosAllocAligned(hId_80558304, 0x140, 32);
+    if (request == 0)
+        return -22;
+    memcpy(request, path, len + 1);
+    dummy = (void*)(((unsigned int)request + 0x5f) & ~31);
+    result = IOS_Ioctl(__fsFd_80557268, 6, request, 0x40, dummy, 0x4c);
+    if (result == 0) {
+        *ownerId = *(unsigned int*)request;
+        *groupId = *(unsigned short*)(request + 4);
+        *attr = *(unsigned char*)(request + 0x49);
+        *ownerAcc = *(unsigned char*)(request + 0x46);
+        *groupAcc = *(unsigned char*)(request + 0x47);
+        *othersAcc = *(unsigned char*)(request + 0x48);
+    }
+    if (request)
+        if (request)
+            iosFree(hId_80558304, request);
+    return result;
 }
 
 int ISFS_GetAttrAsync(const char* path, unsigned int* ownerId, unsigned int* groupId, unsigned int* attr, unsigned int* ownerAcc, unsigned int* groupAcc, unsigned int* othersAcc, void (*callback)(int, void*), void* arg)
@@ -2184,23 +2275,23 @@ int IOS_IoctlAsync(int fd, int type, void *in, int inSize, void *out, int outSiz
         result = -4;
     } else {
         *outp = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        if (*outp == 0) {
+        if (!*outp) {
             result = -22;
         } else {
             unsigned int *p = *outp;
             p[8] = (unsigned int)callback;
-            p[9] = (unsigned int)context;
-            p[10] = 0;
+            (*outp)[9] = (unsigned int)context;
+            (*outp)[10] = 0;
             p[0] = 6;
-            p[2] = (unsigned int)fd;
+            (*outp)[2] = (unsigned int)fd;
         }
     }
     if (!result) {
-        unsigned int *p = packet;
         result = 0;
-        if (p == 0) {
+        if (!packet)
             result = -4;
-        } else {
+        else {
+            unsigned int *p = packet;
             p[3] = (unsigned int)type;
             p[6] = in ? (unsigned int)((unsigned char *)in + 0x80000000) : 0;
             p[7] = (unsigned int)outSize;
@@ -2209,9 +2300,9 @@ int IOS_IoctlAsync(int fd, int type, void *in, int inSize, void *out, int outSiz
             DCFlushRange(out, outSize);
             DCFlushRange(in, inSize);
         }
+        if (!result)
+            result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
     }
-    if (!result)
-        result = __ios_Ipc2(packet, (int (*)(int, void *))callback);
     return result;
 }
 
@@ -2253,6 +2344,45 @@ int IOS_Ioctl(int fd, int type, void *in, int inSize, void *out, int outSize)
     }
     if (!result)
         result = __ios_Ipc2(packet, 0);
+    return result;
+}
+
+typedef struct IoctlvVec { unsigned int *addr; unsigned int len; } IoctlvVec;
+int __ios_Ioctlv(void *request, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
+{
+    int result = 0;
+    unsigned char *p;
+    unsigned int i;
+    unsigned int *v;
+
+    if (!request)
+        return -4;
+    *(unsigned int *)((unsigned char *)request + 0xc) = cmd;
+    *(unsigned int *)((unsigned char *)request + 0x10) = numIn;
+    *(unsigned int *)((unsigned char *)request + 0x14) = numOut;
+    *(unsigned int *)((unsigned char *)request + 0x18) = (unsigned int)vector;
+    p = (unsigned char *)request;
+    v = vector;
+    for (i = 0; i < numOut; i++, v += 2) {
+        DCFlushRange((void *)*v, v[1]);
+        if (*v)
+            *v = (unsigned int)((unsigned char *)*v + 0x80000000);
+        else
+            *v = 0;
+    }
+    v = vector;
+    for (i = 0; i < numIn; i++, v += 2) {
+        DCFlushRange((void *)*v, v[1]);
+        if (*v)
+            *v = (unsigned int)((unsigned char *)*v + 0x80000000);
+        else
+            *v = 0;
+    }
+    DCFlushRange(*(void **)(p + 0x18), (numIn + numOut) * 8);
+    if (vector)
+        *(unsigned int *)(p + 0x18) = (unsigned int)((unsigned char *)vector + 0x80000000);
+    else
+        *(unsigned int *)(p + 0x18) = 0;
     return result;
 }
 
@@ -2310,6 +2440,46 @@ int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigne
     if (!result)
         result = __ios_Ipc2(packet, 0);
     return result;
+}
+
+extern unsigned int __heaps_8050FD40[32];
+int iosCreateHeap(void *base, unsigned int size)
+{
+    int id;
+    int enabled;
+    unsigned int *cell;
+
+    enabled = OSDisableInterrupts();
+    if ((unsigned int)base % 32 != 0) {
+        goto bad_base;
+    }
+    for (id = 0; id < 8; id++) {
+        if (__heaps_8050FD40[id * 4] == 0) {
+            goto found;
+        }
+    }
+    id = -5;
+    goto out;
+found: {
+    unsigned int *heap = &__heaps_8050FD40[id * 4];
+
+    heap[0] = (unsigned int)base;
+    heap[2] = size;
+    heap[3] = (unsigned int)base;
+    *(unsigned int *)base = 0xbabe;
+    cell = (unsigned int *)heap[3];
+    cell[1] = (unsigned int)base + (size - 0x10);
+    cell = (unsigned int *)heap[3];
+    cell[2] = 0;
+    cell = (unsigned int *)heap[3];
+    cell[3] = 0;
+}
+out:
+    OSRestoreInterrupts(enabled);
+    return id;
+bad_base:
+    id = -4;
+    goto out;
 }
 
 #pragma auto_inline reset
