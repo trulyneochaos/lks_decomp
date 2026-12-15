@@ -47,7 +47,7 @@ void fn_8030A330(unsigned char *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x4a, lbl_8048AC40 + 0xf, self);
     p = *(unsigned short **)(self + 0x14);
     for (i = 0; i < *(int *)(self + 0x10); i++)
-        p[i] = 0x8000u;
+        p[i] = 0x8000;
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
 #pragma pop
@@ -128,11 +128,8 @@ int fn_8030A760(unsigned char *self, int arg)
                 (addr & 0xffffc000) == 0xe0000000;
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x6b, lbl_8048AC40 + 0xf, self);
-    {
-        void **v = *(void***)self;
-        char *(*fn)(void*) = (char *(*)(void*))v[6];
-        fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg, fn(self));
-    }
+    fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg,
+                ((const char* (*)(unsigned char*))(*(void***)self)[6])(self));
     return 0;
 }
 
@@ -205,9 +202,10 @@ void fn_8030B7B0(u8 *self)
         ((float *)(self + 0x18))[0] = tmp;
     }
     {
-        u8 *v = *(u8 **)self;
+        int dummy;
         typedef void (*Fn)(void *, int, void *);
-        (*(Fn *)(*(u8 **)(v + 0xc)))(self, 8, 0);
+        (*(Fn *)(*(u8 **)(*(u8 **)self + 0xc)))(self, 8, 0);
+        (void)dummy;
     }
 }
 
@@ -283,9 +281,8 @@ void fn_8030B528(unsigned char *self, float f)
 // --- auto/text_8030C050.c
 #pragma push
 typedef struct Res_8030C050 {
-    u32 front;
+    void **vtbl;
     u8 pad[0x0c];
-    u32 flags;
     u32 numFrames;
     unsigned short *constFlags;
 } Res_8030C050;
@@ -300,22 +297,17 @@ void fn_8030C050(unsigned char *out, Res_8030C050 *res, void *obj)
 {
     u32 i;
     u32 a;
-    unsigned char *p;
     if (obj == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2e9, lbl_8048AC40 + 0x527);
-    a = (u32)fn_80337004(res);
-    if (!IsValidPtr(res))
+    a = fn_80337004(res);
+    if (!IsValidPtr2(res))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
-    p = out;
-    i = 0;
-    while (i < a) {
-        if (!IsValidPtr(obj))
+    for (i = 0; i < a; i++) {
+        if (!IsValidPtr2(obj))
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
         if (i >= res->numFrames - 1)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
         if (!(res->constFlags[i] & 0xc000))
-            *p = (*(u8 (**)(void *, u32))((u8 *)*(void **)res + 0x38))(res, i);
-        i++;
-        p++;
+            *out++ = (*(u8 (**)(void *, u32))((u8 *)*(void **)res + 0x38))(res, i);
     }
 }
