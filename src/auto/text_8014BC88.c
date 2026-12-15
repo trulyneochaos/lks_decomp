@@ -87,5 +87,4 @@ void fn_8014BC88(void *a, void *b)
         }
     }
 }
-typedef void (*Fn0)(void);
-typedef struct { Fn0 *vt; } Obj;
+
