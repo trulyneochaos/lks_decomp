@@ -66,24 +66,33 @@ static inline int fn_80373B98_check(void *p, int line)
     if (r9 != 0)
         return 1;
     r8 = 1;
-    if ((a & 0xFF000000) == 0x40000000)
-        goto ok;
-    r7 = 1;
-    if ((a & 0xFF800000) == 0x3F000000)
-        goto ok;
-    r6 = 1;
-    if ((a & 0xF8000000) == 0x30000000)
-        goto ok;
-    r5 = 1;
-    if ((a & 0xFFFFC000) == 0x20000000)
-        goto ok;
-    r4 = 1;
-    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, lbl_80491764 + 0x17, p);
-ok:
-    (void)0;
-    if (r4 + r5 + r6 + r7 + r8 == 0)
-        return 0;
+    if ((a & 0xFF000000) != 0x40000000)
+        goto chk4;
+    r8 = 0;
     return 1;
+chk4:
+    r7 = 1;
+    if ((a & 0xFF800000) != 0x3F000000)
+        goto chk5;
+    r7 = 0;
+    return 1;
+chk5:
+    r6 = 1;
+    if ((a & 0xF8000000) != 0x30000000)
+        goto chk6;
+    r6 = 0;
+    return 1;
+chk6:
+    r5 = 1;
+    if ((a & 0xFFFFC000) != 0x20000000)
+        goto chk7;
+    r5 = 0;
+    return 1;
+chk7:
+    r4 = 1;
+    r4 = 0;
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, lbl_80491764 + 0x17, p);
+    return r4 + r5 + r6 + r7 + r8 + r9;
 }
 
 extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
