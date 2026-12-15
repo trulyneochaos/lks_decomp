@@ -20,3 +20,8 @@ struct F2478TlutObj {
 struct F2478Sprites {
     unsigned char unk_0[0x10];
 };
+
+typedef struct F2478Obj F2478Obj;
+typedef struct F2478Entry F2478Entry;
+typedef struct F2478TlutObj F2478TlutObj;
+typedef struct F2478Sprites F2478Sprites;
