@@ -570,6 +570,7 @@ float fn_80308DB4(unsigned char *self)
 #pragma inline_depth off
 #pragma optimize_for_size on
 extern int __fpclassifyf(float);
+#pragma inline_depth off
 void fn_80308EC8(unsigned char *self, float v)
 {
     int ok = 0;
@@ -583,10 +584,11 @@ void fn_80308EC8(unsigned char *self, float v)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x281, lbl_8048A4CF + 0x2d5, v);
     }
     *(float *)(self + 0x1c) = v;
-    if (lbl_8055E3C0 != v && *(int *)(self + 0x30) != 0)
-        ((void (*)(unsigned char *))0x803098DC)(self);
+    if (lbl_8055E3C0 != v) {
+        if (*(int *)(self + 0x30) != 0)
+            fn_803098E0(self);
+    }
 }
-
 typedef unsigned char u8;
 float fn_80309064(unsigned char *self)
 {
@@ -673,8 +675,6 @@ static inline int IsValidPtrIfZ(const void *p)
            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
            ((v & 0xFFFFC000) == 0xE0000000);
 }
-void fn_802F89E0(float *, float);
-void fn_803098DC(unsigned char *self);
 #pragma pop
 
 // --- auto/text_80308DB4.c
