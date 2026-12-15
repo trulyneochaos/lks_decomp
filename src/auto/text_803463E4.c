@@ -11,12 +11,16 @@ extern char lbl_8048F3E8[];
 
 static inline int HasObj(int *self)
 {
-    return self[1] != 0 && fn_80166CB8((void *)self[1], 0x7f) != 0;
+    if (self[1] == 0)
+        return 0;
+    return fn_80166CB8((void *)self[1], 0x7f) != 0;
 }
 
 static inline int Active(int *self)
 {
-    return self[2] != 0 && self[2] != 1;
+    if (self[2] == 0)
+        return 0;
+    return self[2] != 1;
 }
 void fn_803463E4(int *self, float f, int kind)
 {
