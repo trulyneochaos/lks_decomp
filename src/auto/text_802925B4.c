@@ -82,6 +82,6 @@ void fn_802925B4(char *self)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8047DF48, 0x139, lbl_8047DF48 + 0xbf);
         }
     } else {
-        Walk((void **)(self + 0x388), 1);
+        Walk((void **)(self + 0x388), 4);
     }
 }
