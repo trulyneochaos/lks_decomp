@@ -1,21 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-struct Obj;
-typedef void *(*ObjGetFn)(struct Obj *, int, int);
-typedef void *(*ObjGet2Fn)(void *, char *, int, int);
-struct ObjVt {
-    void *pad[4];
-    ObjGetFn get;
-    void *pad2[7];
-    ObjGet2Fn get2;
-};
-struct Obj {
-    char pad0[0xa0];
-    struct ObjVt *vt;
-    char pad2[0x5c0];
-};
-
 
 void fn_8029EE30(void *);
 extern void *fn_80059AB4(void);
