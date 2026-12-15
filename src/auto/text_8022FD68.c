@@ -72,7 +72,7 @@ int fn_8022FD68(char *self)
                 fn_80065010(fn_802158C0(fn_80059AB4()), 0xf, -1);
                 *(int *)(self + 0x16c4) = 6;
                 fn_801903A4(obj, 0xf);
-                return;
+                return 1;
             }
             if (mgr != 0)
                 fn_8021E300(mgr);
