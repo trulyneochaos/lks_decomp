@@ -46,12 +46,9 @@ static void fmtE5A58(char *buf, int idx)
     repE5A58(buf);
 }
 
-static int numE5A58(int *p)
+static void fmtOkE5A58(char *buf, int idx)
 {
-    if (*p == 0) {
-        return p[1];
-    }
-    return 0;
+    fmtE5A58(buf, idx);
 }
 
 
