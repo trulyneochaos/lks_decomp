@@ -24,8 +24,10 @@ int fn_801EE988(char *self)
 {
     char out[0x40];
     NameTbl t;
-    char *obj;
+    char *obj, *base;
     float f;
+
+    base = self;
 
     if (*(int *)(self + 0) == 0) {
         obj = *(char **)(self + 4);
