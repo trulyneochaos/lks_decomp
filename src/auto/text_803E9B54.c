@@ -1596,6 +1596,58 @@ void hcisu_h2_usb_cback(int a, signed char b)
     }
 }
 
+void hcisu_h2_send_msg_now(void *cb, int msg)
+{
+    typedef struct { unsigned short event, len, offset, layer; } H;
+    int type;
+    H *p = (H *)msg;
+    unsigned char *q = (unsigned char *)p + p->offset + 8;
+    unsigned short event = p->event;
+    unsigned char hi;
+    unsigned short handle;
+
+    if (event == 0x2100)
+        type = 2;
+    else if (event == 0x2200)
+        type = 3;
+    else if (event == 0x2000)
+        type = 0;
+
+    if (event == 0x2100 && p->len > *(unsigned short *)(btu_cb + 0x7e)) {
+        handle = ((unsigned short)(*q) + (((unsigned short)(*(q + 1))) << 8));
+        q += 2;
+        handle = (handle & 0xcfff) | 0x1000;
+        hi = handle >> 8;
+        while (p->len > *(unsigned short *)(btu_cb + 0x7e)) {
+            unsigned short len;
+            UUSB_Write(type, q, *(unsigned short *)(btu_cb + 0x7e), p);
+            len = p->len;
+            p->offset += *(unsigned short *)(btu_cb + 0x7c);
+            p->len = len - *(unsigned short *)(btu_cb + 0x7c);
+            q = (unsigned char *)p + p->offset + 8;
+            *q++ = (unsigned char)handle;
+            *q++ = hi;
+            if (p->len > *(unsigned short *)(btu_cb + 0x7e)) {
+                *q++ = *(unsigned short *)(btu_cb + 0x7c);
+                *q++ = *(unsigned short *)(btu_cb + 0x7c) >> 8;
+            } else {
+                *q++ = p->len - 4;
+                *q++ = (p->len - 4) >> 8;
+            }
+            if (p->layer != 0) {
+                p->layer--;
+                if (p->layer == 0) {
+                    p->event = 0x1900;
+                    GKI_send_msg(hcisu_h2_cb[0x1f], 0, (int)p);
+                    return;
+                }
+            }
+        }
+    }
+    UUSB_Write(type, q, p->len, p);
+    GKI_freebuf(p);
+}
+
 void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c)
 {
     hcisu_h2_cb[0x1e] = 0;
@@ -1705,6 +1757,52 @@ void uusb_ReadIntrDataCB(int result, unsigned short *buf)
     }
     uusb_issue_intr_read();
 }
+
+extern void *l2cap_link_chk_pkt_start(void *);
+extern int l2cap_link_chk_pkt_end(void);
+void uusb_ReadBulkDataCB(int result, unsigned short *buf)
+{
+    unsigned char *state = (unsigned char *)&usb_80540EC0;
+    unsigned short *nb;
+    unsigned char *data;
+    void *msg;
+    unsigned int pkt;
+    unsigned int zero = 0;
+    if (state[0x29] != 2) {
+        GKI_freebuf(buf);
+        GKI_delete_pool(state[0x1d]);
+        state[0x1d] = 0xff;
+        return;
+    }
+    if (result <= 0) {
+        GKI_freebuf(buf);
+    } else {
+        buf[1] = result;
+        msg = GKI_getpoolbuf(3);
+        if (!msg) {
+            GKI_freebuf(buf);
+        } else {
+            memcpy(msg, buf, ((buf[1] + buf[2] + 8) & ~3) + 4);
+            pkt = (unsigned int)l2cap_link_chk_pkt_start(msg);
+            if (pkt != zero && (unsigned char)l2cap_link_chk_pkt_end()) {
+                OSSwitchFiberEx((void *)pkt, 0, 0, 0, (void (*)(void))bta_ci_hci_msg_handler, __uusb_ppc_stack2 + 0x1000);
+            }
+            GKI_freebuf(buf);
+        }
+    }
+    nb = (unsigned short *)GKI_getpoolbuf(((unsigned char *)&usb_80540EC0)[0x1d]);
+    if (nb != 0) {
+        nb[0] = 0x1100;
+        nb[1] = 0;
+        data = (unsigned char *)(((unsigned int)(nb + 4) + 31) & ~31);
+        nb[2] = data - (unsigned char *)(nb + 4);
+        if (IUSB_ReadBlkMsgAsync(*(int *)&usb_80540EC0, ((unsigned char *)&usb_80540EC0)[0x11],
+                                 (unsigned short)GKI_get_buf_size((int)nb) - 40 - nb[2], data,
+                                 (int)uusb_ReadBulkDataCB, (int)nb))
+            GKI_freebuf(nb);
+    }
+}
+
 void uusb_WriteCtrlDataCB(void *p)
 {
     GKI_freebuf(p);
@@ -1752,7 +1850,7 @@ void uusb_WriteBulkDataCB(int a, unsigned char *b)
     }
 }
 
-extern int wait4hci;
+int wait4hci;
 extern void uusb_ReadBulkDataCB(int, unsigned short *);
 extern int IUSB_ReadBlkMsgAsync(int, int, unsigned long, void *, int, int);
 void UUSB_Open(void *unused, void (*cb)(void))
