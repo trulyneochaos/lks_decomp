@@ -1944,6 +1944,41 @@ void bta_hh_disc_cmpl(void) {
     memset(bta_hh_cb, 0, 0x230);
 }
 
+extern char lbl_804C9210[];
+void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
+unsigned char HID_HostAddDev(unsigned char* addr, unsigned short attr, unsigned char* out);
+void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
+{
+    unsigned char* obj = *(unsigned char**)(bta_hh_cb + 0x210);
+    unsigned char buf[16];
+    unsigned short handle = (unsigned short)(int)bd;
+    buf[0] = 0x10;
+    if (status != 0) {
+        buf[0] = 0xff;
+        fn_803EBD30((void**)(bta_hh_cb + 0x228));
+    } else {
+        if (obj[0x14] != 0) {
+            handle |= 0x8000;
+            if (appl_trace_level >= 4) {
+                ((void (*)(int, const char*, void*, int))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
+            }
+            if (bta_hh_tod_spt(obj, p[0x64]) != 0) {
+                if (obj[0x16] == 0xff) {
+                    buf[0] = HID_HostAddDev(obj + 8, handle, buf + 9);
+                    if (buf[0] == 0) {
+                        unsigned char idx = buf[9];
+                        bta_hh_cb[idx + 0x214] = obj[0x12];
+                        bta_hh_add_device_to_list(obj, idx, handle, (unsigned char*)(p + 0x68), p[0x64], obj[0x15]);
+                    }
+                } else {
+                    obj[0x15] = 0;
+                }
+            }
+        }
+    }
+    bta_hh_sm_execute(obj, 0x1707, buf);
+}
+
 void bta_hh_api_disc_act(unsigned char* self, unsigned short* o) {
     unsigned char buf[8];
     unsigned char v;
@@ -1957,6 +1992,9 @@ void bta_hh_api_disc_act(unsigned char* self, unsigned short* o) {
     if (HID_HostCloseDev((unsigned int)v) != 0) {
         (*(void (**)(int, void*))(bta_hh_cb + 0x224))(3, buf);
     }
+}
+
+void bta_hh_open_cmpl_act(void) {
 }
 
 #pragma global_optimizer off
@@ -2927,7 +2965,9 @@ void btsnd_hcic_read_buffer_size(unsigned char *p);
 #pragma optimize_for_size on
 int btsnd_hcic_read_bd_addr(void);
 #pragma optimize_for_size reset
+#pragma dont_inline on
 int btsnd_hcic_get_link_quality(unsigned short a);
+#pragma dont_inline reset
 int btsnd_hcic_read_rssi(unsigned short a);
 
 void btsnd_hcic_write_inqscan_type(void *buffer, int value);
