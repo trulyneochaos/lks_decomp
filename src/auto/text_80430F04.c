@@ -5050,9 +5050,8 @@ void fn_8043C8CC(unsigned char *self)
         return;
     self[0x9a] = 1;
     slot = self + 0x2ac;
-    for (i = 0; i < 4; i++, slot += 4) {
+    for (i = 0; i < 4; i++, slot += 4)
         stopMotor__Q210homebutton10ControllerFv(slot);
-    }
     mode = *(int *)(self + 0x14);
     self[0x95] = 0;
     self[0x96] = 0;
@@ -5061,7 +5060,6 @@ void fn_8043C8CC(unsigned char *self)
     switch (mode) {
     case 0:
         self[0x95] = 1;
-        /* fallthrough */
     case 1:
         self[0x96] = 1;
         break;
@@ -5070,37 +5068,37 @@ void fn_8043C8CC(unsigned char *self)
         break;
     }
     if (mode == 3) {
-        if (*(int *)(self + 0x18) == 5)
-            goto cancel;
-    } else if (mode == 5 && self[0x91] != 0) {
-        goto cancel;
-    } else {
-        if (self[0x92] != 0)
-            goto plain;
-        if (mode > 3) {
-            self[0x98] = 1;
-            if (((int (*)(void))WPADStopSimpleSync)() == 0)
-                goto cancel;
-            goto plain;
+        if (*(int *)(self + 0x18) == 5) {
+            OSCancelAlarm(self + 0x5e8);
+            OSSetAlarmUserData(self + 0x5e8, 1);
+            OSSetAlarm(self + 0x5e8, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 100, fn_804382E0);
+            WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
+            return;
         }
-        goto plain;
+    } else if (mode == 5 && self[0x91] != 0) {
+        OSCancelAlarm(self + 0x5e8);
+        OSSetAlarmUserData(self + 0x5e8, 1);
+        OSSetAlarm(self + 0x5e8, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 100, fn_804382E0);
+        WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
+        return;
     }
-    {
+    if (self[0x92] != 0 || mode <= 3) {
         self[0x99] = 1;
         self[0x14] = 0x13;
         *(int *)(self + 0x45c) = 1;
         *(int *)(self + 0xb8) = 2;
         *(float *)(self + 0x79c) = (float)(double)*(int *)(self + 0x458) - *(double *)lbl_80495D28;
-        *(int *)(self + 0x14) = 0x13;
+        self[0x14] = 0x13;
+    } else {
+        self[0x98] = 1;
+        if (((int (*)(void))WPADStopSimpleSync)() == 0) {
+            OSCancelAlarm(self + 0x5e8);
+            OSSetAlarmUserData(self + 0x5e8, 1);
+            OSSetAlarm(self + 0x5e8, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 100, fn_804382E0);
+        }
+        WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
+        return;
     }
-    plain:
-    WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
-    return;
-cancel:
-    OSCancelAlarm(self + 0x5e8);
-    OSSetAlarmUserData(self + 0x5e8, 1);
-    OSSetAlarm(self + 0x5e8, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 100, fn_804382E0);
-plain2:
     WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
 }
 
