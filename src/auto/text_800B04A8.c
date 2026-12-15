@@ -25,22 +25,22 @@ extern "C" float PSVECMag(const void *);
 extern "C" void PSVECNormalize(const void *, void *);
 extern "C" const float lbl_805593F0;
 
-extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b, float dt)
+extern "C" int fn_800B04A8(void *self, Vec *out, const Vec *a, const Vec *b, float dt)
 {
     void *found;
     unsigned int i;
     unsigned int off;
     int flag;
     IVObj *p;
-    float v[3];
-    float pos[3];
-    float dir[3];
+    Vec v;
+    Vec pos;
+    Vec dir;
     float mag;
     float maxd;
 
-    pos[0] = a[0] + b[0];
-    pos[1] = a[1] + b[1];
-    pos[2] = a[2] + b[2];
+    pos.x = a->x + b->x;
+    pos.y = a->y + b->y;
+    pos.z = a->z + b->z;
     flag = 0;
     i = 0;
     off = 0;
@@ -53,33 +53,33 @@ extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b
             continue;
         if (fn_802312B4((char *)p + 0x360) != 0)
             continue;
-        p->getPos(v);
-        dir[0] = pos[0] - v[0];
-        dir[1] = pos[1] - v[1];
-        dir[2] = pos[2] - v[2];
-        mag = PSVECMag(dir);
+        p->getPos(&v.x);
+        dir.x = pos.x - v.x;
+        dir.y = pos.y - v.y;
+        dir.z = pos.z - v.z;
+        mag = PSVECMag(&dir);
         maxd = dt + p->getScale();
         if (mag > maxd)
             continue;
         if (mag == lbl_805593F0)
             continue;
-        PSVECNormalize(dir, dir);
-        v[0] = -dir[0] * (maxd - mag);
-        v[1] = -dir[1] * (maxd - mag);
-        v[2] = -dir[2] * (maxd - mag);
+        PSVECNormalize(&dir, &dir);
+        v.x = -dir.x * (maxd - mag);
+        v.y = -dir.y * (maxd - mag);
+        v.z = -dir.z * (maxd - mag);
         {
             float k = fn_80117E24(p);
-            v[0] *= k;
-            v[1] *= k;
-            v[2] *= k;
+            v.x *= k;
+            v.y *= k;
+            v.z *= k;
         }
         flag = 1;
-        pos[0] += v[0];
-        pos[1] += v[1];
-        pos[2] += v[2];
+        pos.x += v.x;
+        pos.y += v.y;
+        pos.z += v.z;
     }
-    ((float *)out)[0] = pos[0] - a[0];
-    ((float *)out)[1] = pos[1] - a[1];
-    ((float *)out)[2] = pos[2] - a[2];
+    out->x = pos.x - a->x;
+    out->y = pos.y - a->y;
+    out->z = pos.z - a->z;
     return flag;
 }
