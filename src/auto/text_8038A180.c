@@ -34,30 +34,23 @@ void fn_8038A180(unsigned char *self, void *tex)
     *(unsigned short *)(self + 0xa) = height;
     if (fmt > 0xf)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B1B04, 0x77, lbl_804B1AE0);
-    v = (*(unsigned int *)(self + 0x18) & ~0xf0000000u) | (fmt << 28);
-    *(unsigned int *)(self + 0x18) = v;
+    *(unsigned int *)(self + 0x18) = (*(unsigned int *)(self + 0x18) & ~0xf0000000u) | (fmt << 28);
     if (wrap_s >= 3)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B1844, 0x82, lbl_804B1810);
     if (wrap_t >= 3)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B1804, 0x83, lbl_804B17D0);
-    v = (v & ~0x66000000u) | (wrap_s << 25) | (wrap_t << 23);
-    *(unsigned int *)(self + 0x18) = v;
+    *(unsigned int *)(self + 0x18) = (*(unsigned int *)(self + 0x18) & ~0x66000000u) | (wrap_s << 25) | (wrap_t << 23);
     GXGetTexObjLODAll(tex, &min_filt, &mag_filt, &min_lod, &max_lod, &lod_bias, &bias_clamp, &do_edge_lod, &aniso);
-    v = (*(unsigned int *)(self + 0x18) & ~0x00000100u) | (((-mipmap) | mipmap) << 28);
-    *(unsigned int *)(self + 0x18) = v;
+    *(unsigned int *)(self + 0x18) = (*(unsigned int *)(self + 0x18) & ~0x00000100u) | (((-mipmap) | mipmap) << 28);
     if (min_filt > 5)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B18B8, 0x8b, lbl_804B1888);
     if (mag_filt > 1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B187C, 0x8c, lbl_804B1850);
-    v = (*(unsigned int *)(self + 0x18) & ~0x00180000u) | (min_filt << 20) | (mag_filt << 19);
-    *(unsigned int *)(self + 0x18) = v;
-    *(float *)(self + 0xc) = max_lod;
-    *(float *)(self + 0x10) = min_lod;
+    *(unsigned int *)(self + 0x18) = (*(unsigned int *)(self + 0x18) & ~0x00180000u) | (min_filt << 20) | (mag_filt << 19);
+    *(float *)(self + 0xc) = min_lod;
+    *(float *)(self + 0x10) = max_lod;
     *(unsigned short *)(self + 0x14) = (int)(lod_bias * lbl_8055EDC8);
-    v = (v & ~0x00004000u) | (((-bias_clamp) | bias_clamp) << 19) & 0x4000;
-    *(unsigned int *)(self + 0x18) = v;
-    v = (v & ~0x00002000u) | ((((-do_edge_lod) | do_edge_lod) << 19) & 0x2000);
-    *(unsigned int *)(self + 0x18) = v;
-    v = (*(unsigned int *)(self + 0x18) & ~0x00018000u) | ((aniso & 3) << 15);
-    *(unsigned int *)(self + 0x18) = v;
+    *(unsigned int *)(self + 0x18) = (*(unsigned int *)(self + 0x18) & ~0x00004000u) | ((unsigned int)(((-bias_clamp) | bias_clamp) << 19) & 0x4000);
+    *(unsigned int *)(self + 0x18) = (*(unsigned int *)(self + 0x18) & ~0x00002000u) | ((unsigned int)(((-do_edge_lod) | do_edge_lod) << 19) & 0x2000);
+    *(unsigned int *)(self + 0x18) = (*(unsigned int *)(self + 0x18) & ~0x00018000u) | ((aniso & 3) << 15);
 }
