@@ -44,11 +44,7 @@ int fn_80204A60(Thing80204A60 *arg)
     if (obj->unk8 == 0) {
         n = obj->unkc;
     } else {
-        names[0] = lbl_80473A48[0];
-        names[1] = lbl_80473A48[1];
-        names[2] = lbl_80473A48[2];
-        names[3] = lbl_80473A48[3];
-        sprintf(buf1, lbl_8049D6D8, names[obj->unk8]);
+        sprintf(buf1, lbl_8049D6D8, lbl_80473A48[obj->unk8]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf1);
         }
@@ -59,11 +55,7 @@ int fn_80204A60(Thing80204A60 *arg)
     if (arg->unk0 == 0) {
         v = arg->unk4;
     } else {
-        names[0] = lbl_80473A48[0];
-        names[1] = lbl_80473A48[1];
-        names[2] = lbl_80473A48[2];
-        names[3] = lbl_80473A48[3];
-        sprintf(buf2, lbl_8049D6D8, names[arg->unk0]);
+        sprintf(buf2, lbl_8049D6D8, lbl_80473A48[arg->unk0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
         }
