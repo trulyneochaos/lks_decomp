@@ -27,9 +27,7 @@ extern void fn_80165BF0(Vec3 *, void *, char *);
 extern int fn_80191284(void *);
 extern void fn_802125AC(void *, Vec3 *);
 extern void fn_800611C0(void);
-#pragma cplusplus on
-extern void fn_8006333C(void *, int);
-extern "C" void fn_801A5884(char *self)
+void fn_801A5884(char *self)
 {
     char buf[0x40];
     Vec3 out;
