@@ -22,8 +22,8 @@ static inline int getArgP(int *p, int ok)
 	if (type == ok) {
 		return p[1];
 	} else {
-		NameTbl t = lbl_80486740;
 		char buf[0x40];
+		NameTbl t = lbl_80486740;
 		sprintf(buf, lbl_8049D6D8, t.n[type]);
 		if (lbl_805575D8 != 0) {
 			lbl_805575D8(lbl_805575DC, buf);
@@ -36,12 +36,14 @@ static inline int getArgP(int *p, int ok)
 
 int fn_802E05CC(int *p, int n)
 {
-	int id, kind, r, idx;
+	int id, kind;
 	void *mgr;
+	char *base;
 	char *node;
 	char *found;
 	char *obj;
-	int i;
+	char *q;
+	int r, i;
 
 	if (n != 2)
 		return 0;
@@ -50,20 +52,20 @@ int fn_802E05CC(int *p, int n)
 	mgr = fn_8020A620();
 	node = 0;
 	for (i = 0, r = 0; r < *(int *)((char *)mgr + 0x1c); i += 0x2c, r++) {
-		char *e = *(char **)((char *)mgr + 0x20) + i;
-		if (*(int *)(e + 4) == id) {
-			node = *(char **)((char *)mgr + 0x20) + r * 0x2c;
+		base = *(char **)((char *)mgr + 0x20);
+		if (*(int *)(base + i + 4) == id) {
+			node = base + r * 0x2c;
 			break;
 		}
 	}
-	if (node == 0)
-		return 0;
-	if (fn_8020CB48(node) < 0)
-		return 0;
-	obj = (char *)fn_8005FE94(0);
-	found = fn_800608D4(obj + 0x60, fn_8020CB48(node));
-	if (found != 0) {
-		found[0] = kind;
+	if (node != 0 && fn_8020CB48(node) >= 0) {
+		q = (char *)fn_8005FE94(0);
+		found = fn_800608D4(q + 0x60, fn_8020CB48(node));
+		if (found != 0) {
+			found[0] = kind;
+		}
+	} else {
+		OSReport(lbl_80486750 + 0x19, lbl_804AD430);
 	}
 	return 1;
 }
