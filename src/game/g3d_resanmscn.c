@@ -149,7 +149,7 @@ void *fn_8032D984(void *, unsigned int);
 #pragma use_lmw_stmw on
 void *fn_8032E224(void *self, unsigned int idx)
 {
-    char *res;
+    char *res = *(char **)self;
     char *tbl;
     int ok;
     unsigned int flags;
@@ -158,10 +158,9 @@ void *fn_8032E224(void *self, unsigned int idx)
     void *ret;
     int r4, r5, r7, r8, r9, r10;
 
-    if (*(void **)self == 0) {
+    if (res == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x11c, lbl_8048D698 + 0x12);
     }
-    res = *(char **)self;
     if (*(unsigned short *)(res + 0x44) <= idx) {
         return *(void **)fn_8032D984((char *)&ret - 4, 0);
     }
@@ -172,33 +171,15 @@ void *fn_8032E224(void *self, unsigned int idx)
         tbl = 0;
     }
     flags = *(unsigned int *)tbl;
-    ok = 1;
+    ok = 1; r4 = 1; r5 = 1; r7 = 1; r8 = 1; r9 = 1; r10 = 1;
     if ((flags & 0xff000000) == 0x80000000) ok = 0;
-    r4 = 1; r5 = 1; r7 = 1; r8 = 1; r9 = 1; r10 = 1;
     if ((flags & 0xff800000) == 0x7f000000) r10 = 0;
     if ((flags & 0xf8000000) == 0x70000000) r9 = 0;
     if ((flags & 0xc0000000) == 0x40000000) r8 = 0;
     if ((flags & 0xff800000) == 0x3f000000) r7 = 0;
     if ((flags & 0xf8000000) == 0x30000000) r5 = 0;
     if ((flags & 0xc000) == 0x2000) r4 = 0;
-    if (ok != 0) {
-        ok = r10;
-        if (ok != 0) {
-            ok = r9;
-            if (ok != 0) {
-                ok = r8;
-                if (ok != 0) {
-                    ok = r7;
-                    if (ok != 0) {
-                        ok = r5;
-                        if (ok != 0) {
-                            ok = r4;
-                        }
-                    }
-                }
-            }
-        }
-    }
+    ok = ok != 0 && r10 != 0 && r9 != 0 && r8 != 0 && r7 != 0 && r5 != 0 && r4 != 0;
     if (ok == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x126, lbl_8048D698 + 0x32);
     }
