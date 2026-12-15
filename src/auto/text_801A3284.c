@@ -45,7 +45,7 @@ void fn_801A3284(char *self)
     }
     fn_802CC0A0();
     p = fn_801A3454(self);
-    n = (int)fn_802DA748(self);
+    fn_802DA748(self);
     *(int *)(self + 0x94) = 0;
     *(int *)(self + 0x98) = 0x8;
     for (i = 0; i < fn_8029F028(self + *(int *)(self + 4)); i++) {
