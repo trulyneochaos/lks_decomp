@@ -31,6 +31,10 @@ static inline AutoInterruptLock *AutoInterruptLock_ctor(AutoInterruptLock *l) {
     OSDisableInterrupts();
     return l;
 }
+static inline void *LockPtr(AutoInterruptLock *l) {
+    l->mIntrStatus = OSDisableInterrupts();
+    return l;
+}
 extern char lbl_804AAADC[];
 extern char lbl_804AAAB8[];
 extern char lbl_804AAA7C[];
@@ -133,7 +137,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
     victim = ((char *) n) - 0x114;
     if (victim == 0)
     {
-      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, (0, lbl_804AAA88));
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, lbl_804AAA88);
     }
     if ((*((int *) (((char *) victim) + 0xa4))) > prio)
     {
