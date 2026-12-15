@@ -20,9 +20,8 @@ int fn_8008B7E0(char *self, char *arg)
     Vtbl4 **p;
 
     vt = &lbl_80498E68;
-    if (arg != 0)
-        p = (Vtbl4 **)arg;
-    else
+    p = (Vtbl4 **)arg;
+    if (arg == 0)
         p = &vt;
     switch (*(int *)(self + 4)) {
     case 0:
