@@ -83,7 +83,7 @@ void fn_802925B4(char *self)
     }
     if (msg != 2) {
         u32 v = **(u32 **)(self + 0x350);
-        if (v - 0x21530000 != 0xbabe) {
+        if ((v + 0x21530000) - 0x2153babe != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8047DF48, 0x139, lbl_8047DF48 + 0xbf);
         }
     } else {
