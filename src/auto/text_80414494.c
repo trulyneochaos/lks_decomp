@@ -3194,7 +3194,7 @@ int CheckButtonCombination(int index)
     return 0;
 }
 
-void WPADiDisconnect(int index, int);
+int WPADiDisconnect(int index, int);
 int IsControllerDataChanged();
 extern unsigned char _sleepTime;
 long long __OSGetSystemTime(void);
