@@ -55515,6 +55515,7 @@ MSL_C/ansi_fp.c:
 	extab       start:0x8002C860 end:0x8002C898
 	extabindex  start:0x8004AC70 end:0x8004ACC4
 	.text       start:0x803C7EB8 end:0x803C9828
+	.data       start:0x804C7FD0 end:0x804C80F8
 
 auto/text_803C9828.c:
 	.text       start:0x803C9828 end:0x803C9838
@@ -55812,6 +55813,8 @@ MetroTRK/debugger/Portable/nubevent.c:
 
 MetroTRK/debugger/embedded/MetroTRK/Portable/nubinit.c:
 	.text       start:0x803D80F4 end:0x803D8278
+	.rodata     start:0x80495088 end:0x804950A8
+	.bss        start:0x8050D7D8 end:0x8050D7E0
 
 MetroTRK/debugger/Portable/msg.c:
 	.text       start:0x803D8278 end:0x803D82A4
@@ -55832,13 +55835,16 @@ MetroTRK/debugger/Portable/dispatch.c:
 	.text       start:0x803D8D18 end:0x803D8E60
 	.data       start:0x804C8878 end:0x804C88E8
 
-auto/text_803D8E60.c:
+MetroTRK/debugger/embedded/MetroTRK/Portable/msghndlr.c:
 	.text       start:0x803D8E60 end:0x803D9F3C
+	.rodata     start:0x804950C8 end:0x80495100
+	.data       start:0x804C88E8 end:0x804C8920
+	.bss        start:0x8050F1A8 end:0x8050F1B0
 
 MetroTRK/debugger/embedded/MetroTRK/Portable/support.c:
 	.text       start:0x803D9F3C end:0x803DA5F0
 
-auto/text_803DA5F0.c:
+MetroTRK/debugger/embedded/MetroTRK/Portable/mutex_TRK.c:
 	.text       start:0x803DA5F0 end:0x803DA608
 
 MetroTRK/debugger/embedded/MetroTRK/Portable/notify.c:
@@ -55848,16 +55854,20 @@ MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/flush_cache.c:
 	.text       start:0x803DA6A0 end:0x803DA6D8
 
 MetroTRK/debugger/embedded/MetroTRK/Portable/mem_TRK.c:
+	.init       start:0x8000446C end:0x800044C0
 	.text       start:0x803DA6D8 end:0x803DA790
 
-auto/text_803DA790.c:
+MetroTRK/debugger/embedded/MetroTRK/Portable/string_TRK.c:
 	.text       start:0x803DA790 end:0x803DA7AC
 
 MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/targimpl.c:
 	.text       start:0x803DA7AC end:0x803DC1C4
+	.rodata     start:0x80495100 end:0x80495188
+	.data       start:0x804C8920 end:0x804C8950
+	.bss        start:0x8050F1B0 end:0x8050F730
 
-auto/text_803DC1C4.c:
-	.text       start:0x803DC1C4 end:0x803DC1F0
+MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Export/targsupp.c:
+	.text       start:0x803DC1D0 end:0x803DC1F0
 
 MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/mpc_7xx_603e.c:
 	.text       start:0x803DC1F0 end:0x803DC560
@@ -55865,17 +55875,15 @@ MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/mpc_7xx_603e.c:
 MetroTRK/debugger/embedded/MetroTRK/Export/mslsupp.c:
 	.text       start:0x803DC560 end:0x803DC6D8
 
-MetroTRK/dolphin_trk.c:
-	.text       start:0x803DC6D8 end:0x803DC76C
-
-auto/text_803DC76C.c:
-	.text       start:0x803DC76C end:0x803DC770
-
 MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c:
-	.text       start:0x803DC770 end:0x803DC9F4
+	.init       start:0x800063F4 end:0x80006420
+	.text       start:0x803DC6D8 end:0x803DC9F4
+	.data       start:0x804C8950 end:0x804C8990
+	.bss        start:0x8050F730 end:0x8050F738
 
-auto/text_803DC9F4.c:
+MetroTRK/debugger/embedded/MetroTRK/Portable/main_TRK.c:
 	.text       start:0x803DC9F4 end:0x803DCA38
+	.bss        start:0x8050F738 end:0x8050F740
 
 MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk_glue.c:
 	.text       start:0x803DCA38 end:0x803DCEF8
@@ -55886,8 +55894,17 @@ MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk_glue.c:
 MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/targcont.c:
 	.text       start:0x803DCEF8 end:0x803DCF2C
 
-auto/text_803DCF2C.c:
-	.text       start:0x803DCF2C end:0x803DD250
+MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/target_options.c:
+	.text       start:0x803DCF2C end:0x803DCF48
+	.bss        start:0x8050F748 end:0x8050F750
+
+MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/UDP_Stubs.c:
+	.text       start:0x803DCF48 end:0x803DCF90
+
+MetroTRK/gamedev/cust_connection/cc/exi2/GCN/EXI2_GDEV_GCN/main.c:
+	.text       start:0x803DCF90 end:0x803DD250
+	.bss        start:0x8050F750 end:0x8050FC70
+	.sbss       start:0x805582B8 end:0x805582C0
 
 MetroTRK/gamedev/cust_connection/utils/common/CircleBuffer.c:
 	.text       start:0x803DD250 end:0x803DD4B8

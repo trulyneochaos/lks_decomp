@@ -1033,8 +1033,8 @@
     "lib/refs/Petari/RVL_SDK/include/revolution/vi/vitypes.h",
     "src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "2 functions newly 100%, 2 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk_glue.c",
@@ -1188,8 +1188,8 @@
     "lib/refs/Petari/RVL_SDK/include/revolution/types.h",
     "src/MetroTRK/debugger/embedded/MetroTRK/Portable/mem_TRK.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "1 functions newly 100%, 1 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "MetroTRK/debugger/embedded/MetroTRK/Portable/notify.c",
@@ -1227,8 +1227,8 @@
     "lib/refs/Petari/RVL_SDK/include/revolution/types.h",
     "src/MetroTRK/debugger/embedded/MetroTRK/Portable/nubinit.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "1 functions newly 100%, 2 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "MetroTRK/debugger/embedded/MetroTRK/Portable/support.c",
@@ -1315,36 +1315,8 @@
     "lib/refs/Petari/RVL_SDK/include/revolution/types.h",
     "src/MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/targimpl.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "16 functions newly 100%, 16 at 100% in span"
-  },
-  {
-   "unit": "MetroTRK/dolphin_trk.c",
-   "repo_url": "https://github.com/Alice-2010/Decomp",
-   "commit": "768231d6d37f2065a12825deb6bb968cfa660004",
-   "ref_source": "src/PowerPC_EABI_Support/MetroTRK/dolphin_trk.c",
-   "ref_version": "SALP4Q",
-   "ref_build": "alice-2010-SALP4Q",
-   "license": "CC0-1.0",
-   "mw_version": "Wii/1.0RC1",
-   "retail_banner": null,
-   "files": [
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/intptr_def.h",
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/null_def.h",
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/size_def.h",
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MSL/MSL_C/stddef.h",
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MetroTRK/ppc_reg.h",
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MetroTRK/trk.h",
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MetroTRK/trkenum.h",
-    "lib/refs/alice-2010/src/PowerPC_EABI_Support/MetroTRK/trktypes.h",
-    "lib/refs/alice-2010/src/Revolution/OS/OSInterrupt.h",
-    "lib/refs/alice-2010/src/compiler_macros.h",
-    "lib/refs/alice-2010/src/macros.h",
-    "lib/refs/alice-2010/src/types.h",
-    "src/MetroTRK/dolphin_trk.c"
-   ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "1 functions newly 100%, 1 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "MetroTRK/gamedev/cust_connection/utils/common/CircleBuffer.c",

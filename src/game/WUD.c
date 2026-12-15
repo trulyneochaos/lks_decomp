@@ -430,7 +430,7 @@ extern void IPCSetBufferLo(int);
 extern int iosCreateHeap(void *base, unsigned int size);
 extern int hid_8055727C;
 extern int __ios_Ipc2(void *request, int (*callback)(int, void *));
-extern unsigned char lbl_8050F748[];
+extern unsigned char bUseSerialIO[];
 extern unsigned char lbl_8050FC50[];
 extern int fn_803DD608(void);
 extern int fn_803DD6AC(unsigned char *buf, int len);
@@ -1776,12 +1776,12 @@ int TRKTargetContinue(void) {
 #pragma opt_propagation off
 unsigned char fn_803DCF2C(void)
 {
-    unsigned char *p = lbl_8050F748;
+    unsigned char *p = bUseSerialIO;
     return *p;
 }
 #pragma opt_propagation reset
-void fn_803DCF3C(unsigned char value) {
-    lbl_8050F748[0] = value;
+void SetUseSerialIO(unsigned char value) {
+    bUseSerialIO[0] = value;
 }
 
 int udp_cc_post_stop(void)
