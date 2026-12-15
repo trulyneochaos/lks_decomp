@@ -61,7 +61,9 @@ static inline int fn_80373B98_check(void *p, int line)
     int r9 = 1;
     int t;
 
-    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
+    if ((a & 0xFF000000) == 0x80000000)
+        goto ok;
+    if ((a & 0xFF800000) == 0x81000000)
         goto ok;
     if ((a & 0xF8000000) != 0x90000000)
         r9 = 0;
@@ -131,9 +133,7 @@ unsigned int fn_80373B98(char *self)
     while (node != 0) {
         char *next = *(char **)(node + *(unsigned short *)(self + 0x42) + 4);
         if (*(int *)(node + 0xc) == 1) {
-            if ((int)fn_80373B98_check(node, 0x40) != 1) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x44, lbl_80491764 + 0x17, node);
-            }
+            fn_80373B98_check(node, 0x40);
             if (*(char **)(node + 0xc8) != self) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x45, lbl_80491764 + 0x4c);
             }
