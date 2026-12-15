@@ -45,10 +45,9 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
 
 extern void GXBegin(int, int, int);
 
-void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, const VecT *p4, int tex)
+void fn_803508E4(const VecT *p1, const VecT *p2, VecT *p3, int tex)
 {
     VecT tmp;
-    int i;
 
     GXBegin(0x80, 0, 4);
     PSVECSubtract(p1, p2, &tmp);
@@ -241,40 +240,40 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
     f4 = 1;
     f5 = 1;
     f6 = 1;
-    if ((addr & 0xff000000) == 0x80000000) {
-        f1 = 0;
+    if ((addr & 0xff000000) != 0x80000000) {
+        ok = 0;
+    }
+    if (ok) {
+        if ((addr & 0xff800000) != 0x81000000) {
+            f1 = 0;
+        }
     }
     if (f1) {
-        if ((addr & 0xff800000) != 0x81000000) {
+        if ((addr & 0xf8000000) != 0x90000000) {
             f2 = 0;
         }
     }
     if (f2) {
-        if ((addr & 0xf8000000) != 0x90000000) {
+        if ((addr & 0xff000000) != 0xc0000000) {
             f3 = 0;
         }
     }
     if (f3) {
-        if ((addr & 0xff000000) != 0xc0000000) {
+        if ((addr & 0xff800000) != 0xc1000000) {
             f4 = 0;
         }
     }
     if (f4) {
-        if ((addr & 0xff800000) != 0xc1000000) {
+        if ((addr & 0xf8000000) != 0xd0000000) {
             f5 = 0;
         }
     }
     if (f5) {
-        if ((addr & 0xf8000000) != 0xd0000000) {
+        if ((addr & 0xffffc000) != 0xe0000000) {
             f6 = 0;
         }
     }
     if (f6) {
-        if ((addr & 0xffffc000) != 0xe0000000) {
-            ok = 0;
-        }
-    }
-    if (ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x27f, lbl_8048FB4C + 0x4f, a);
     }
 
