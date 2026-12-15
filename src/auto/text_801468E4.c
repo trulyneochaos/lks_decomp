@@ -10,7 +10,7 @@ extern void *lbl_80557800;
 extern void *fn_8014E8E0();
 extern void *fn_8014A978(void);
 extern void *fn_8014B214();
-extern float lbl_804D846C[];
+extern char lbl_804D846C[];
 extern char lbl_80467527[];
 extern short fn_80072160();
 extern void *fn_8014D6A0();
