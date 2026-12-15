@@ -3254,18 +3254,12 @@ void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 
 extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
-static int find80437E80(unsigned int *p, int key, int val)
+static int find80437E80(unsigned int *table, int key, int val)
 {
-    int n = 0x25;
-    int idx = 0;
-    while (n != 0) {
-        if (p[0] == key && p[1] == val)
-            return idx;
-        if (p[2] == key && p[3] == val)
-            return idx + 1;
-        p += 4;
-        idx += 2;
-        n--;
+    int i;
+    for (i = 0; i < 0x25; i++) {
+        if (table[i * 4] == key && table[i * 4 + 1] == val)
+            return i;
     }
     return -1;
 }
@@ -5372,17 +5366,17 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
     int i;
 
     for (i = 0, p = (unsigned char *)(entry + 0x18); i < *(unsigned char *)(entry + 0x14); i++, p += 4) {
-        char *m = entry + *(int *)p;
-        int type = *(int *)m;
-        char *m8 = m + 8;
+        int rel = *(int *)p;
+        int type = *(int *)(entry + rel);
+        char *m = entry + rel;
+        unsigned int *m8 = (unsigned int *)(m + 8);
 
         switch (type) {
         case 'AP':
             {
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
-                    int off = *(int *)(m8 + j * 4);
-                    char *k = m + off;
+                    char *k = m + m8[j];
                     float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
                 }
@@ -5392,8 +5386,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
             {
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
-                    int off = *(int *)(m8 + j * 4);
-                    char *k = m + off;
+                    char *k = m + m8[j];
                     unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     unsigned char b = out[0xcf];
                     b = (b & ~2u) | (((-r) | r) & 1) << 1;
@@ -5405,8 +5398,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
             {
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
-                    int off = *(int *)(m8 + j * 4);
-                    char *k = m + off;
+                    char *k = m + m8[j];
                     float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     v = v + lbl_80495D94[0];
                     (*(void (**)(unsigned char *, int, int))(*(char **)out + 0x30))(out, *(unsigned char *)(k + 1), (int)v);
