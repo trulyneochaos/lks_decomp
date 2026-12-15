@@ -3918,6 +3918,8 @@ int WPADiSendWriteData(unsigned char *queue, void *p_buf, unsigned short len,
     WPADCommand_8041 c;
     int result;
     unsigned char length = (unsigned char)(len & 0x1f);
+    int enabled;
+    int curr;
 
     c.command = 0x16;
     c.len = 0x15;
@@ -3925,7 +3927,39 @@ int WPADiSendWriteData(unsigned char *queue, void *p_buf, unsigned short len,
     memcpy(c.data, &addr, sizeof(addr));
     memcpy(c.data + 4, &length, sizeof(length));
     memcpy(c.data + 5, p_buf, len);
-    result = WPADiPushCommand(queue, c);
+    WPADiPushCommand(queue, c);
+
+    enabled = OSDisableInterrupts();
+    enabled = OSDisableInterrupts();
+    curr = queue[1] - queue[0];
+    if (curr < 0) {
+        curr += *(int *)(queue + 8);
+    }
+    if ((unsigned int)(*(int *)(queue + 8) - 1) == (unsigned int)curr) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    memset((unsigned char *)(*(void **)(queue + 4)) + queue[1] * 0x30, 0, 0x30);
+    memcpy((unsigned char *)(*(void **)(queue + 4)) + queue[1] * 0x30, &c, 0x30);
+    queue[1] = (signed char)((queue[1] == *(int *)(queue + 8) - 1) ? 0 : queue[1] + 1);
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
+int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, unsigned int addr, int callback)
+{
+    WPADCommand_8041 cmd;
+    int result;
+
+    cmd.command = 0x17;
+    cmd.len = 6;
+    cmd.callback = (void (*)(int, int))callback;
+    memcpy(cmd.data, &addr, sizeof(addr));
+    memcpy(cmd.data + 4, &len, sizeof(len));
+    cmd.readBuf = p_buf;
+    cmd.readLen = len;
+    cmd.readAddr = addr;
+    result = WPADiPushCommand(queue, cmd);
     return result;
 }
 
@@ -4612,6 +4646,8 @@ extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, u
 
 #pragma global_optimizer off
 #pragma optimize_for_size on
+#pragma opt_lifetimes off
 int fn_8043E028(int chan, int a2, int index);
+#pragma opt_lifetimes reset
 #pragma optimize_for_size reset
 #pragma global_optimizer reset
