@@ -5,11 +5,11 @@ class VObj { public: virtual void v0(); virtual void v1(); virtual short v2(); v
 struct Self {
     char pad0[4];
     VObj *o;
-    char pad1[0x78];
+    char pad1[0x74];
     int a7c;
     int a80;
     int a84;
-    char pad2[0x60];
+    char pad2[0x68];
     unsigned char f0;
     char pad3[3];
     char f4[0x14];
