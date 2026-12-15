@@ -6,7 +6,13 @@
 #pragma use_lmw_stmw on
 extern unsigned long fn_8005FE94(void);
 extern int fn_801917E0(unsigned long, int);
-#pragma use_lmw_stmw on
+static int check(int *cnt, unsigned long a, int id)
+{
+    if (fn_801917E0(a, id) != 0) {
+        (*cnt)++;
+    }
+}
+
 int fn_802383D4(void)
 {
     unsigned long a;
