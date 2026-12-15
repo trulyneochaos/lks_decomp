@@ -15,7 +15,7 @@ extern void *memset(void *, int, unsigned long);
 extern unsigned long fn_800651A8(void);
 extern int fn_8004B4C4(void *);
 extern void fn_8014E320(void *, int);
-extern int fn_8014D1B0(void *);
+extern short fn_8014D1B0(void *);
 extern int fn_80068010(char *, int, int);
 int fn_80057AF8(char *self)
 {
@@ -28,6 +28,7 @@ int fn_80057AF8(char *self)
     int found;
     int cnt;
     void *q;
+    void *p;
 
     fn_800651A8();
     memset(recs, 0, 0x6400);
@@ -35,32 +36,28 @@ int fn_80057AF8(char *self)
     i = 0;
     off = 0;
     while (i < 0x144) {
-        void *p = *(void **)(self + 0x770 + i * 4);
+        p = *(void **)(self + 0x770 + i * 4);
         if (fn_8004B4C4(p)) {
             fn_8014E320(*(void **)((char *)p + 0x10), 0);
             q = *(void **)((char *)p + 0x10);
             j = fn_8014D1B0(q);
             if (j >= 0) {
                 found = 0;
-                k = 0;
-                while (k < 0x100) {
+                for (k = 0; k < 0x100; k += 0x64) {
                     if (*(int *)(recs + k) == j) {
                         found = 1;
                         break;
                     }
-                    k += 0x64;
                 }
                 if (!found) {
                     *(int *)(recs + off) = j;
                     off += 0x64;
                     total++;
-                    k = 0;
-                    while (k < 0x18) {
-                        if (*(void **)(recs + (found = k) * 4 + 4) == 0) {
+                    for (k = 0; k < 0x18; k++) {
+                        if (*(void **)(recs + k * 4 + 4) == 0) {
                             *(void **)(recs + k * 4 + 4) = q;
                             break;
                         }
-                        k++;
                     }
                 }
             }
@@ -68,22 +65,17 @@ int fn_80057AF8(char *self)
         i++;
     }
     OSReport(lbl_8045C666 + 0x320);
-    i = 0;
-    while (i < total) {
+    for (i = 0, off = 0; i < total; i++, off += 0x64) {
         fn_800651A8();
-        cnt = fn_80068010(recs + i * 0x64, *(int *)(recs + i * 0x64), 0);
-        OSReport(lbl_8045C666 + 0x338, *(int *)(recs + i * 0x64), cnt);
-        k = 0;
-        while (k < cnt) {
-            void *o = *(void **)(recs + i * 0x64 + 4 + k * 4);
+        cnt = fn_80068010(recs + off, *(int *)(recs + off), 0);
+        OSReport(lbl_8045C666 + 0x338, *(int *)(recs + off), cnt);
+        for (k = 0; k < cnt; k++) {
+            void *o = *(void **)(recs + off + 4 + k * 4);
             if (o != 0) {
                 fn_8014E320(o, k);
                 OSReport(lbl_8045C666 + 0x34d, k);
             }
-            k++;
         }
         OSReport(lbl_8045C666 + 0x351);
-        i++;
     }
-    return 0;
 }
