@@ -10,8 +10,14 @@
 #pragma push
 #pragma optimize_for_size on
 
-static int fn_80373B98_chk1(unsigned int a) { (void)a; return 0; }
-static int fn_80373B98_chk2(unsigned int a) { (void)a; return 0; }
+static inline int fn_80373B98_chk1(unsigned int a)
+{
+    int r4 = 1;
+    int r5 = 1;
+
+    (void)a;
+    return r4 + r5;
+}
 
 #pragma pop
 
