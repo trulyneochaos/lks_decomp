@@ -3,7 +3,7 @@
 typedef struct {
     int kind;
     void *value;
-} Sub;extern int lbl_80473A48[];
+} Sub;
 
 typedef struct {
     int kind;
@@ -53,13 +53,13 @@ int fn_801FBEBC(Node *node, int *arg)
 {
     int id;
     char buf[0x40];
+    const char *names[4];
     int obj;
     int v;
 
     if (node->kind == 0) {
         id = *(int *)((char *)node + 4);
     } else {
-        const char *names[4];
         names[0] = ((const char **)lbl_80473A48)[0];
         names[1] = ((const char **)lbl_80473A48)[1];
         names[2] = ((const char **)lbl_80473A48)[2];
@@ -80,11 +80,15 @@ int fn_801FBEBC(Node *node, int *arg)
         v = ((ObjHdr *)(obj - 0xc))->v;
     }
     fn_800B4BD4(fn_800AEE70(), (void *)id);
-    if (set_slot(node->a, 0)->kind == 3) {
-        if (*arg > 2) {
-            if (set_slot(node->b, obj)->kind == 3) {
-                set_slot(node->c, v);
-            }
+    if (is_slot(node->a)) {
+        set_slot(node->a, 0);
+    }
+    if (*arg > 2) {
+        if (is_slot(node->b)) {
+            set_slot(node->b, obj);
+        }
+        if (is_slot(node->c)) {
+            set_slot(node->c, v);
         }
     }
     return 1;
