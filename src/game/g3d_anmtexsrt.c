@@ -195,7 +195,7 @@ void *fn_80306128(void)
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name)
+extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name)
 {
     unsigned long q = (unsigned long)self;
     bool b5 = true;
