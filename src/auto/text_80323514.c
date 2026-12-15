@@ -9,8 +9,10 @@ extern unsigned char lbl_804E5240[];
 
 static inline void CheckValidLight(void *p)
 {
-    unsigned int r = (unsigned int)p;
+    unsigned int r;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
+    if (p == 0) return;
+    r = (unsigned int)p;
     if (((r & 0xFF000000) == 0x80000000) || ((r & 0xFF800000) == 0x7F000000)) {
         ok1 = 0;
     }
