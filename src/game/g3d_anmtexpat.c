@@ -36,6 +36,13 @@ extern char lbl_80489DFF[];
     ((((unsigned int)(p)) & 0xF8000000u) == 0x90000000u) || ((((unsigned int)(p)) & 0xFF000000u) == 0xC0000000u) || \
     ((((unsigned int)(p)) & 0xFF800000u) == 0xC1000000u) || ((((unsigned int)(p)) & 0xF8000000u) == 0xD0000000u) || \
     ((((unsigned int)(p)) & 0xFFFFC000u) == 0xE0000000u))
+#define ISVALID3B(p) (((((unsigned int)(p)) & 0xFF000000u) == 0xC0000000u) ? 1 : \
+    (((((unsigned int)(p)) & 0xFF800000u) == 0xC1000000u) ? 1 : \
+    (((((unsigned int)(p)) & 0xF8000000u) == 0xD0000000u) ? 1 : \
+    (((((unsigned int)(p)) & 0xFFFFC000u) == 0xE0000000u) ? 1 : \
+    ((((unsigned int)(p)) & 0xFF000000u) == 0x80000000u) ? 1 : \
+    ((((unsigned int)(p)) & 0xFF800000u) == 0x81000000u) ? 1 : \
+    ((((unsigned int)(p)) & 0xF8000000u) == 0x90000000u) ? 1 : 0)))))
 
 // --- auto/text_803015A0.c
 #pragma push
@@ -226,9 +233,9 @@ float fn_80302A20(unsigned char *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x11e, lbl_80489DFF + 0x12, (const char *)self);
     }
     for (i = 0; i < *(int *)(self + 0x18); i++) {
-        void *obj = *(void **)(*(char **)(self + 0x1c) + i * 4);
+        char *obj = *(char **)(*(char **)(self + 0x1c) + i * 4);
         if (obj != 0) {
-            (*(void (**)(void *))(*(char **)obj + 0x20))(obj);
+            (*(void (**)(char *))(*(char **)obj + 0x20))(obj);
         }
     }
     return lbl_8055E3B0;
