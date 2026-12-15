@@ -42,13 +42,13 @@ extern void DCZeroRange(void*, unsigned int);
     do { \
         char* end; \
         unsigned long sz = (unsigned long)(s); \
-        if (sz > 4) { \
-            end = (char*)(p) + (sz - 4); \
+        if (sz > 4UL) { \
+            end = (char*)(p) + (sz - 4UL); \
         } else { \
             end = (char*)(p); \
         } \
         DCZeroRange((char*)(p), (unsigned int)sz); \
-        DCFlushRange(end, 4); \
+        DCFlushRange(end, 4UL); \
     } while (0)
 
 extern unsigned int lbl_80003140;
@@ -1360,37 +1360,32 @@ void __OSInitAudioSystem(void)
         while (__DSPRegs[5] & 1) {}
         __DSPRegs[0] = 0;
         while ((((unsigned int)__DSPRegs[2] << 16) | __DSPRegs[3]) & 0x80000000) {}
-        for (;;) {
+        do {
             *(volatile unsigned long*)&__DSPRegs[16] = 0x100;
             *(volatile unsigned long*)&__DSPRegs[18] = 0;
             *(volatile unsigned long*)&__DSPRegs[20] = 0x20;
-            status = __DSPRegs[5];
-            if (!(status & 0x20))
-                break;
+        } while (0);
+        {
+            unsigned int t = OSGetTick();
+            while (OSGetTick() - t < 0x892) {}
         }
-        for (;;) {
-            start = OSGetTick();
-            while ((int)(OSGetTick() - start) < 0x892) {}
-            *(volatile unsigned long*)&__DSPRegs[16] = 0x100;
-            *(volatile unsigned long*)&__DSPRegs[18] = 0;
-            *(volatile unsigned long*)&__DSPRegs[20] = 0x20;
-            status = __DSPRegs[5];
-            if (!(status & 0x20))
-                break;
-        }
-        __DSPRegs[9] = __DSPRegs[9] & ~0x10 | 0x10;
-        if (__DSPRegs[9] & 0x10)
-            __DSPRegs[9] &= ~0x2;
+        *(volatile unsigned long*)&__DSPRegs[16] = 0x100;
+        *(volatile unsigned long*)&__DSPRegs[18] = 0;
+        *(volatile unsigned long*)&__DSPRegs[20] = 0x20;
+        __DSPRegs[5] &= ~0x10;
+        __DSPRegs[5] |= 0x10;
+        if (__DSPRegs[5] & 0x10)
+            __DSPRegs[5] &= ~0x2;
         else
-            __DSPRegs[9] &= ~0x4;
-        if (!(__DSPRegs[2] & 0x100))
+            __DSPRegs[5] &= ~0x4;
+        if (__DSPRegs[2] & 0x100)
             __DSPRegs[2];
         else
             __DSPRegs[2];
-        __DSPRegs[9] |= 4;
-        __DSPRegs[9] = 0x8ac;
-        __DSPRegs[9] |= 1;
-        while (__DSPRegs[9] & 1) {}
+        __DSPRegs[5] |= 4;
+        __DSPRegs[5] = 0x8ac;
+        __DSPRegs[5] |= 1;
+        while (__DSPRegs[5] & 1) {}
         memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
     }
 }
@@ -2461,7 +2456,6 @@ int OSInitFont(void* buf)
     unsigned short enc = FontEncode;
     char* font;
     unsigned int size;
-    unsigned char* p;
 
     if (enc == 0xffff) {
         switch (*(int*)0x800000CC) {
@@ -2484,19 +2478,21 @@ int OSInitFont(void* buf)
         FontDataAnsi_80557D9C = (unsigned short*)buf;
         if (ReadFont((char*)buf - 0x2ee0, 0) == 0)
             return 0;
-        p = (unsigned char*)FontDataAnsi_80557D9C;
-        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
-        *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
+        size = (*(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24) + 0x1f) & ~0x1f;
+        *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24) = size;
+        ExpandFontSheet((unsigned char*)FontDataAnsi_80557D9C,
+                        (unsigned char*)FontDataAnsi_80557D9C + size,
+                        (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
         break;
     case 1:
         FontDataSjis_80557D98 = (unsigned short*)buf;
         if (ReadFont((char*)buf + 0x3f00, 1) == 0)
             return 0;
-        p = (unsigned char*)FontDataSjis_80557D98;
-        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
-        *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
+        size = (*(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24) + 0x1f) & ~0x1f;
+        *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24) = size;
+        ExpandFontSheet((unsigned char*)FontDataSjis_80557D98,
+                        (unsigned char*)FontDataSjis_80557D98 + size,
+                        (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
         break;
     case 3:
     case 4:
@@ -2505,17 +2501,19 @@ int OSInitFont(void* buf)
         font = (char*)buf + 0x4020;
         if (ReadFont(font, 0) == 0)
             return 0;
-        p = (unsigned char*)FontDataAnsi_80557D9C;
-        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
-        *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
+        size = (*(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24) + 0x1f) & ~0x1f;
+        *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24) = size;
+        ExpandFontSheet((unsigned char*)FontDataAnsi_80557D9C,
+                        (unsigned char*)FontDataAnsi_80557D9C + size,
+                        (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
         FontDataSjis_80557D98 = (unsigned short*)((char*)FontDataAnsi_80557D9C + 0x120);
         if (ReadFont(font, 1) == 0)
             return 0;
-        p = (unsigned char*)FontDataSjis_80557D98;
-        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
-        *(unsigned int*)(p + 0x24) = size;
-        ExpandFontSheet(p, p + size, (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
+        size = (*(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24) + 0x1f) & ~0x1f;
+        *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24) = size;
+        ExpandFontSheet((unsigned char*)FontDataSjis_80557D98,
+                        (unsigned char*)FontDataSjis_80557D98 + size,
+                        (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
         break;
     }
     return 1;
