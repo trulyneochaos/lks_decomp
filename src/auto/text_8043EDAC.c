@@ -2,6 +2,41 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* fn_8043D68C(char* p);
+extern void *fn_8043CDE4(void);
+
+typedef struct {
+    unsigned int sig;
+    unsigned short byteOrder;
+    unsigned short version;
+    unsigned int fileSize;
+    unsigned short headerSize;
+    unsigned short dataBlocks;
+} Bfh;
+
+typedef struct {
+    int off;
+    unsigned short type;
+    unsigned short i1;
+    unsigned short i2;
+    unsigned short i3;
+    unsigned short i4;
+    unsigned short i5;
+    unsigned short i6;
+    unsigned short i7;
+} Block;
+
+typedef struct {
+    void *v;
+    unsigned short id;
+    unsigned short i0;
+    unsigned short i1;
+    unsigned char i2;
+    unsigned char i3;
+    unsigned char i4;
+    unsigned char i5;
+    unsigned char i6;
+    unsigned char i7;
+} AnmObj;
 
 typedef struct {
     unsigned int w[8];
@@ -592,6 +627,43 @@ void fn_80441AE8(char *self, unsigned char index, unsigned int *src)
     dst[6] = src[6];
     dst[7] = src[7];
     ((void (*)(unsigned int *, unsigned int))GXInitTexObjUserData)(dst, 0);
+}
+
+void fn_80441B3C(void *self, int a, int b)
+{
+    unsigned char *p = (unsigned char *)self;
+    unsigned int v;
+    int i;
+
+    if (a < 0x10) {
+        if (a < 4) {
+            if (a < 0) return;
+            if ((*(unsigned int *)(p + 0x50) >> 7) & 1) {
+                return;
+            }
+            v = b < 0 ? 0xff : (b & 0xff);
+            switch (a) {
+            case 0: p[0x5c] = v; break;
+            case 1: p[0x5d] = v; break;
+            case 2: p[0x5e] = v; break;
+            case 3: p[0x5f] = v; break;
+            }
+        } else {
+            i = (a - 4) >> 2;
+            v = b < 0 ? 0xff : (b & 0xff);
+            ((short *)(p + 0x58))[i * 4 + ((a - 4) & 3)] = v;
+        }
+    } else {
+        if (a >= 0x20) return;
+        i = (a - 0x10) >> 2;
+        v = b < 0 ? 0xff : (b & 0xff);
+        switch (a & 3) {
+        case 0: p[0x40 + i * 4] = v; break;
+        case 1: p[0x40 + i * 4 + 1] = v; break;
+        case 2: p[0x40 + i * 4 + 2] = v; break;
+        case 3: p[0x40 + i * 4 + 3] = v; break;
+        }
+    }
 }
 
 #pragma cplusplus on
