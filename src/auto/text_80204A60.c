@@ -12,7 +12,7 @@ typedef struct {
     int unk4;
 } Thing80204A60;
 
-extern const char *const lbl_80473A48[4];
+extern const char *lbl_80473A48[];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern const char *lbl_80555040;
@@ -34,9 +34,9 @@ int fn_80204A60(Thing80204A60 *arg)
     Sub80204A60 *obj;
     int n;
 
-    obj = (Sub80204A60 *)fn_80122A28(arg, 0, 3);
+    obj = fn_80122A28(arg, 0, 3);
     if (obj != 0) {
-        obj -= 1;
+        obj = (Sub80204A60 *)((char *)obj - 0xc);
     }
     if (obj == 0) {
         return 0;
