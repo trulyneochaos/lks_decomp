@@ -23,7 +23,7 @@ void fn_800714E8(unsigned char *self)
 {
     void *fifo;
 
-    ((void (*)(unsigned char *, unsigned long))((unsigned char *)(*(unsigned char **)(self + 0x84)) + 0xc))(self + 0x64, 4);
+    ((void (*)(unsigned char *, unsigned long))(*(void **)((unsigned char *)(*(void **)(self + 0x84)) + 0xc)))(self + 0x64, 4);
     *(void **)(self + 0x50) = (void *)4;
     fifo = GXInit(0, 4);
     *(void **)(self + 0x54) = fifo;
