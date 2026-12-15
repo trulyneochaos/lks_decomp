@@ -60,7 +60,7 @@ void fn_802E67C8(char *self)
     arg = fn_800731B4(mgr);
     res = get(mgr, arg, 0);
     if (fn_800728E4(self + 0x80, res, arg, 2) == 0) {
-        OSReport(lbl_80486B71 + 0xe, lbl_80486B71 + 0x4e, 0x3a, lbl_804AD738, arg);
+        fail_check(0x3a, lbl_80486B71 + 0xe, (char *)arg, 0);
         return;
     }
 
