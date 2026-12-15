@@ -134,6 +134,7 @@ void *fn_8035172C(char *self, char *out)
 
 // --- auto/text_8035172C.c
 #pragma push
+typedef struct { unsigned int w[12]; } Copy30;
 
 #pragma pop
 
