@@ -14,7 +14,12 @@ extern void OSReport(const char *, ...);
 
 static void showNames(int idx, char *buf)
 {
-    const char *const *names = (const char *const *)lbl_80473058;
+    const char *names[4];
+    const char *const *src = (const char *const *)lbl_80473058;
+    names[0] = src[0];
+    names[1] = src[1];
+    names[2] = src[2];
+    names[3] = src[3];
     sprintf(buf, lbl_8049D6D8, names[idx], names[0], names[0]);
     if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
