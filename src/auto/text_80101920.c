@@ -13,8 +13,8 @@ extern float *fn_8020C628(void *q, int idx);
 extern float fn_8007235C(float x);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(Mtx *m, float a, float b, float c);
 extern void PSMTXMultVec(Mtx m, Vec *src, Vec *dst);
-extern float lbl_8055A1A0;
-extern float lbl_8055A1A4;
+extern const float lbl_8055A1A0;
+extern const float lbl_8055A1A4;
 extern const double lbl_8055A1A8;
 int fn_80101920(char *self, Vec *out, unsigned int idx)
 {
