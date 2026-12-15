@@ -15,7 +15,8 @@ typedef struct {
     unsigned char unk00[4];
     Child_80342D54 *children;
     unsigned int count;
-    Vec4_80342D54 vec0;
+    unsigned int pad0;
+    Vec_80342D54 vec0;
     Vec_80342D54 vec1;
     Vec_80342D54 sca;
     Vec_80342D54 pos;
@@ -39,25 +40,25 @@ void fn_80342D54(Obj_80342D54 *obj)
 {
     float tmp[3];
     float z[3];
-    float dir[3];
-    float zero;
+    float dir[4];
     float (*mtx)[4];
     Child_80342D54 *child;
     int i;
 
-    zero = 0.0f;
+    dir[0] = 0.0f;
+    dir[1] = 0.0f;
+    dir[2] = 0.0f;
+    dir[3] = 0.0f;
     fn_80059BA8(tmp, (float *)&obj->vec0, (float *)&obj->vec1);
-    fn_8004BDB4(tmp, (float *)&obj->sca);
     tmp[0] = tmp[0] * (2.5f / obj->sca.x);
     tmp[1] = tmp[1] * (2.5f / obj->sca.y);
     tmp[2] = tmp[2] * (2.5f / obj->sca.z);
-
-    fn_8004BDB4(z, (float *)&obj->pos);
+    fn_8004BDB4(tmp, (float *)&obj->vec1);
     z[0] = obj->pos.x / obj->sca.x;
     z[1] = obj->pos.y / obj->sca.y;
     z[2] = obj->pos.z / obj->sca.z;
     fn_8004BFF4(tmp, tmp, z);
-    fn_8004BFF4(tmp, tmp, &zero);
+    fn_8004BFF4(tmp, tmp, dir);
     PSMTXRotRad(&mtx, 0x78, 0.1f);
     for (i = 0, child = obj->children; i < (unsigned int)obj->count; i++, child++) {
         if (child->flag) {
