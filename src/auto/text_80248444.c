@@ -14,8 +14,8 @@ extern float lbl_8055CAE8;
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 extern char *fn_802AF3BC(void);
-extern void fn_802B2254(float);
-extern void fn_802B224C(float);
+extern void fn_802B2254(char *p, float f);
+extern void fn_802B224C(char *p, float v);
 int fn_80248444(int *self, int a)
 {
     float f;
@@ -28,12 +28,11 @@ int fn_80248444(int *self, int a)
     if (a != 2) {
         return 0;
     }
-    idx0 = self[0];
-    if (idx0 == 1) {
+    if (self[0] == 1) {
         f = *(float *)(self + 1);
     } else {
-        char **tbl = lbl_80478388;
-        sprintf(buf1, lbl_8049D6D8, tbl[idx0]);
+        NameTbl tbl = *(const NameTbl *)lbl_80478388;
+        sprintf(buf1, lbl_8049D6D8, tbl.name[self[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf1);
         }
@@ -41,12 +40,11 @@ int fn_80248444(int *self, int a)
         OSReport(lbl_80555040);
         f = lbl_8055CAE8;
     }
-    idx1 = self[2];
-    if (idx1 == 1) {
+    if (self[2] == 1) {
         g = *(float *)(self + 3);
     } else {
-        char **tbl = lbl_80478388;
-        sprintf(buf2, lbl_8049D6D8, tbl[idx1]);
+        NameTbl tbl = *(const NameTbl *)lbl_80478388;
+        sprintf(buf2, lbl_8049D6D8, tbl.name[self[2]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
         }
@@ -55,8 +53,8 @@ int fn_80248444(int *self, int a)
         g = lbl_8055CAE8;
     }
     if (fn_802AF3BC() != 0) {
-        fn_802B2254(f);
-        fn_802B224C(g);
+        fn_802B2254(fn_802AF3BC(), f);
+        fn_802B224C(fn_802AF3BC(), g);
     }
     return 1;
 }
