@@ -15,8 +15,7 @@ typedef struct {
     unsigned char unk00[4];
     Child_80342D54 *children;
     unsigned int count;
-    unsigned int pad0;
-    Vec_80342D54 vec0;
+    Vec4_80342D54 vec0;
     Vec_80342D54 vec1;
     Vec_80342D54 sca;
     Vec_80342D54 pos;
