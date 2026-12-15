@@ -29,10 +29,8 @@ extern void fn_800A225C(void);
 extern void fn_800724AC(void *v);
 extern char lbl_80486B71[];
 extern char lbl_804AD738[];
-static void fail_check(int line, const char *msg, char *a, char *b)
-{
-    OSReport(msg, lbl_80486B71 + 0x4e, line, lbl_804AD738, a, b);
-}
+extern void OSReport(const char *, ...);
+
 
 void fn_802E67C8(char *self)
 {
@@ -60,7 +58,7 @@ void fn_802E67C8(char *self)
     arg = fn_800731B4(mgr);
     res = get(mgr, arg, 0);
     if (fn_800728E4(self + 0x80, res, arg, 2) == 0) {
-        fail_check(0x3a, lbl_80486B71 + 0xe, (char *)arg, 0);
+        OSReport(lbl_80486B71 + 0xe, lbl_80486B71 + 0x4e, 0x3a, lbl_804AD738, arg);
         return;
     }
 
@@ -70,7 +68,7 @@ void fn_802E67C8(char *self)
     if (res != 0) {
         fn_800A225C();
     } else {
-        fail_check(0x44, lbl_80486B71 + 0x8c, lbl_80486B71 + 0x67, 0);
+        OSReport(lbl_80486B71 + 0x8c, lbl_80486B71 + 0x4e, 0x44, lbl_804AD738, lbl_80486B71 + 0x67);
         return;
     }
 
@@ -79,7 +77,7 @@ void fn_802E67C8(char *self)
     *(void **)(self + 0x668) = res;
     fn_800728C0(self + 0x620);
     if (fn_800728E4(self + 0x620, *(void **)(self + 0x668), 0x100, 2) == 0) {
-        fail_check(0x4e, lbl_80486B71 + 0xce, 0, 0);
+        OSReport(lbl_80486B71 + 0xce, lbl_80486B71 + 0x4e, 0x4e, lbl_804AD738);
     }
 
     vt = *(void **)(self + 0xa0);
