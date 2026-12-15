@@ -379,43 +379,6 @@ void CalcEmission__Q34nw4r2ef7EmitterFv(char *self)
 
 #pragma pop
 
-// --- auto/text_803713AC_old_marker.c
-#pragma push
-extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
-extern int lbl_80557CB8;
-void fn_80371924_oldunused(char *self)
-{
-    char *p;
-    char *q;
-    char *r;
-
-    *(unsigned char *)(self + 0x120) = 1;
-    for (p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, 0); p != 0;
-         p = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, p)) {
-        *(unsigned char *)(p + 0x8a) = 1;
-        if (lbl_80557CB8 == (unsigned short)*(unsigned int *)(p + 8)) {
-            lbl_80557CB8 = -1;
-        }
-    }
-    if (*(void **)(self + 0xbc) == 0) {
-        return;
-    }
-    for (q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, 0); q != 0;
-         q = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(*(char **)(self + 0xbc) + 0x24, q)) {
-        if (*(unsigned char *)(q + 0x120) != 0) {
-            continue;
-        }
-        r = *(char **)(q + 0xf4);
-        do {
-            if (r == self) {
-                *(unsigned char *)(q + 0x120) = 1;
-            }
-            r = *(char **)(r + 0xf4);
-        } while (r != 0);
-    }
-}
-#pragma pop
-
 #pragma cplusplus reset
 #pragma pop
 
