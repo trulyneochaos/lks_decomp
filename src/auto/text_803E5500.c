@@ -1667,20 +1667,13 @@ extern unsigned char DirtyFlag_8055835D[];
 int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
 {
     struct {
-        unsigned char pad[0xf];
-        unsigned char type;
-        unsigned char reserved[3];
-        unsigned short a;
-        unsigned short b;
-        unsigned char x3[0x1c];
-    } item;
-    struct {
+        unsigned char pad[8];
         unsigned char type;
         unsigned char reserved[7];
         unsigned long length;
         unsigned char reserved2[4];
         void *item_data;
-    } *it = (void *)&item;
+    } item;
     int level;
     int result = 0;
     unsigned char *buf;
@@ -1697,10 +1690,10 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
         found = 0;
     }
     if (found != 0) {
-        if (it->type == len) {
-            if (memcmp(data, it->item_data, it->length) != 0) {
-                memcpy(it->item_data, data, it->length);
-                DirtyFlag_8055835D[0] = 1;
+        if (item.type == len) {
+            if (memcmp(data, item.item_data, item.length) != 0) {
+                memcpy(item.item_data, data, item.length);
+                *DirtyFlag_8055835D = 1;
                 result = 1;
             }
         } else {
@@ -1712,6 +1705,7 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
     return result;
 }
 
+extern unsigned char DirtyFlag_8055835D[];
 extern int UnpackItem(void*, void*);
 extern void* memcpy(void*, const void*, unsigned long);
 #pragma push
