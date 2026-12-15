@@ -3,6 +3,7 @@
 
 // --- auto/text_80279B7C.c
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 extern const float lbl_8055CEE0;
 extern const float lbl_8055CEE4;
