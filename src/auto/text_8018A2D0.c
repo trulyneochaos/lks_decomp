@@ -18,7 +18,18 @@ static inline float u16_to_float(unsigned short v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - (float)(*(const volatile double *)&lbl_8055B1B0);
+    return (float)(c.d - *(const volatile double *)&lbl_8055B1B0);
+}
+
+static inline float s32_to_float(int v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v;
+    return (float)(c.d - *(const volatile double *)&lbl_8055B1A8);
 }
 
 void GXGetVtxDescv(void *);
