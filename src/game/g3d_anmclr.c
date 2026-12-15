@@ -142,6 +142,7 @@ int fn_802FA964(unsigned char *self, int arg)
 
 // --- auto/text_802FA964.c
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma pop
 
