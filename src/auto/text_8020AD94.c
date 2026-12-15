@@ -20,6 +20,10 @@ extern char *fn_80073314(char *, void *);
 extern short fn_80052AA4(void *);
 extern float fn_80052B98(void);
 extern void fn_80074090(void *);
+typedef struct {
+    unsigned int unk0;
+    void (*(unk4[1]))(void);
+} Unk8020AD94_Arr;
 #pragma use_lmw_stmw on
 void fn_8020AD94(int arg0, char *arg1)
 {
