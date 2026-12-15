@@ -23,6 +23,14 @@ typedef struct {
     unsigned char pad0[0x20];
     void **vt;
 } T6D5B0Self;
+typedef struct {
+    void *pad[3];
+    int (*f)(void *, int);
+} T6D5B0Vt;
+typedef struct {
+    unsigned char pad0[0x20];
+    T6D5B0Vt *vt2;
+} T6D5B0Obj;
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -49,8 +57,7 @@ extern "C" void *fn_8016D5B0(void *self)
         goto end;
     }
     ((T6D5B0 *)lbl_80557850)->unk28 = 0xc000;
-    void **vt = ((T6D5B0Self *)self)->vt;
-    ((T6D5B0 *)lbl_80557850)->unk24 = ((int (*)(void *, int))vt[3])(self, ((T6D5B0 *)lbl_80557850)->unk28);
+    ((T6D5B0 *)lbl_80557850)->unk24 = ((int (*)(void *, int))((T6D5B0Self *)self)->vt[3])(self, ((T6D5B0 *)lbl_80557850)->unk28);
     ((void (*)(void *, int, int, int))fn_800728E4)(lbl_80557850, ((T6D5B0 *)lbl_80557850)->unk24, ((T6D5B0 *)lbl_80557850)->unk28, 2);
     q = fn_8007342C(0x90, self);
     ((T6D5B0 *)lbl_80557850)->unk30 = (int *)q;
