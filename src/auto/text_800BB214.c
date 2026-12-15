@@ -22,8 +22,9 @@ void fn_800BB214(char *self)
     void *h1;
     void *h2;
     int v1;
-    int v2;
+    short v2;
     char *r;
+    int a, b, c;
 
     o1 = (char *)fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
     if (o1 != 0) {
@@ -33,16 +34,16 @@ void fn_800BB214(char *self)
             if (v1 != 0) {
                 v2 = fn_8014E488(h1);
                 r = (char *)fn_800BB1F8((int)self, v1);
-                OSReport(lbl_8046361D + 0x6c, r, v1);
-                o2 = (char *)fn_80056614(lbl_80557568, (short)v2);
+                OSReport(lbl_8046361D + 0x6c, (short)v2, r, v1);
+                o2 = fn_80056614(lbl_80557568, v2);
                 if (o2 != 0) {
                     h2 = *(void **)(o2 + 0x10);
                     if (h2 != 0) {
                         r = (char *)fn_800BB1F8((int)self, v1);
                         if (r != 0) {
-                            int a = fn_8014D5C0(h1, v1);
-                            int b = fn_8014D5C0(h1, 0x45);
-                            int c = fn_8014D5C0(h1, 0x46);
+                            a = fn_8014D5C0(h1, v1);
+                            b = fn_8014D5C0(h1, 0x45);
+                            c = fn_8014D5C0(h1, 0x46);
                             if (a != 0 && b != 0 && c == 0) {
                                 fn_8014D324(h1, (int)r, 1);
                                 fn_8014D564(h1, v1, 0);
