@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
     char pad[0x14];
-    unsigned char flags;
+    unsigned int flags;
 } ResNode;
 
 #pragma use_lmw_stmw on
