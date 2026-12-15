@@ -46,6 +46,7 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
 typedef struct { float x, y, z; } VecT8 __attribute__((aligned(8)));
 typedef struct { unsigned int w[12]; } Copy30_t;
 
+#pragma paired on
 extern void GXBegin(int, int, int);
 
 void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, int tex)
@@ -279,29 +280,29 @@ void fn_803521A8(float *out, int dir, float sin, float cos, float *m, float ty, 
         f0 = cos * sin;
         q = h - lbl_8055EA68;
         q = tx * q;
-        w = tx * ty;
-        h = tx;
-        s0 = m[0] * cos;
+        w = ty * tx;
+        h = cos * cos;
+        s0 = m[0] * sin;
         c0 = m[1] * q;
-        c1 = m[2] * cos;
+        c1 = m[2] * sin;
         c2 = m[3] * q;
-        s1 = m[4] * cos;
+        s1 = m[4] * sin;
         s2 = m[5] * w;
         c4 = m[5] * q;
         c5 = m[6] * q;
-        s3 = m[8] * cos;
-        s4 = m[9] * cos;
+        s3 = m[8] * sin;
+        s4 = m[9] * sin;
         s5 = m[10] * q;
         out[0] = s0;
         out[2] = s1;
         out[4] = s3;
-        out[5] = h * s2;
+        out[5] = tx * s2;
         out[3] = m[3] * q;
         out[8] = c1;
         out[9] = s4;
-        out[10] = m[10] * cos;
+        out[10] = m[10] * sin;
         out[11] = m[11] * q - m[10] * f0;
-        p = m[4] * cos - m[5] * f0;
+        p = m[4] * sin - m[5] * f0;
         out[4] = s3;
     }
     out[7] = tx + p;
@@ -310,6 +311,8 @@ void fn_803521A8(float *out, int dir, float sin, float cos, float *m, float ty, 
     out[5] = c5;
     out[8] = c1;
     out[10] = s5;
+    out[1] = c2;
+    out[6] = c4;
 }
 extern char lbl_8048FB4C[];
 extern char lbl_80556EA0[];
@@ -370,7 +373,7 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x27f, lbl_8048FB4C + 0x4f, a);
     }
 
-    fn_8035CBD4(self, a, (float *)(*(int *)((char *)a + 0x24) + 0x9c), a);
+    fn_8035CBD4(self, a, (float *)(*(int *)((char *)a + 0x24) + 0x9c), (void *)flags);
     GXEnableTexOffsets(0, 1, 1);
     GXSetArray(0xd, lbl_80556EA0, 2);
     GXClearVtxDesc();
