@@ -3,7 +3,7 @@
 
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
-extern void *lbl_805575D8;
+extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *const lbl_80555040;
 extern void *lbl_80486740[4];
@@ -18,7 +18,7 @@ int fn_802E165C(char *self, int type)
     short flag;
     int id;
     void *r;
-    char *names[4];
+    void *names[4];
 
     if (type != 3)
         return 0;
@@ -27,14 +27,7 @@ int fn_802E165C(char *self, int type)
     if (*(int *)(self + 0) == 0) {
         id = *(int *)(self + 4);
     } else {
-        char *n0 = lbl_80486740[0];
-        char *n1 = lbl_80486740[1];
-        char *n2 = lbl_80486740[2];
-        char *n3 = lbl_80486740[3];
-        names[0] = n0;
-        names[1] = n1;
-        names[2] = n2;
-        names[3] = n3;
+        *(T4 *)names = *(T4 *)lbl_80486740;
         sprintf(buf, "Illegal substitution from '%s' to '%s'", names[*(int *)(self + 0)]);
         if (lbl_805575D8 != 0)
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
@@ -42,33 +35,23 @@ int fn_802E165C(char *self, int type)
         OSReport(lbl_80555040);
     }
     id = (short)id;
-    {
-        int idx = *(int *)(self + 8);
-        if (idx == 0) {
-            r = *(void **)(self + 0xc);
-        } else {
-            char *n0 = lbl_80486740[0];
-            char *n1 = lbl_80486740[1];
-            char *n2 = lbl_80486740[2];
-            char *n3 = lbl_80486740[3];
-            names[0] = n0;
-            names[1] = n1;
-            names[2] = n2;
-            names[3] = n3;
-            sprintf(buf2, "Illegal substitution from '%s' to '%s'", names[idx]);
-            if (lbl_805575D8 != 0)
-                ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf2);
-            OSReport("tfsVMStack:%s\n", buf2);
-            OSReport(lbl_80555040);
-            r = 0;
-        }
+    if (*(int *)(self + 8) == 0) {
+        r = *(void **)(self + 0xc);
+    } else {
+        *(T4 *)names = *(T4 *)lbl_80486740;
+        sprintf(buf2, "Illegal substitution from '%s' to '%s'", names[*(int *)(self + 8)]);
+        if (lbl_805575D8 != 0)
+            ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf2);
+        OSReport("tfsVMStack:%s\n", buf2);
+        OSReport(lbl_80555040);
+        r = 0;
     }
+    flag = -1;
     {
         void *p = fn_800B3FB8((void *)fn_800AEE70(), id);
         if (p != 0) {
-            char *q = (char *)p - 0xc;
-            if (q != 0) {
-                id = (int)fn_800EC75C(q + 0xc, (unsigned int)r);
+            if ((char *)p - 0xc != 0) {
+                id = (int)fn_800EC75C((char *)p, (unsigned int)r);
             }
         }
     }
