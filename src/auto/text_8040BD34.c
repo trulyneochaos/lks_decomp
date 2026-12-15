@@ -37,7 +37,7 @@ extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
 extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
+extern void rfc_port_sm_state_closed_8040CA08();
 extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
 extern void rfc_port_sm_orig_wait_sec_check_8040CED4();
 extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
