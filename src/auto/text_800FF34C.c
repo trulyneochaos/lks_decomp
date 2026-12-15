@@ -4,7 +4,7 @@
 typedef struct { float x, y, z; } Vec3;
 typedef struct { float f; Vec3 v; } G;
 typedef struct { Vec3 v; float f; int i; } E;
-typedef struct { int a; int b; int c; int d; int e[8]; } S44;
+typedef struct { int a; int b; int c; int d; int e[7]; } S44;
 
 extern char *fn_80100974(void *);
 extern int *fn_8008CFA8(void *, void *);
@@ -35,17 +35,17 @@ extern char lbl_804D6C54[];
 typedef int (*VF)(void *);
 int fn_800FF34C(char *self, char *obj)
 {
-    int *ent;
+    unsigned int *ent;
     int *cfg;
     char *r31;
-    Vec3 a, b;
     G g;
+    Vec3 b, a;
     E e;
     S44 s;
 
     if (obj == 0)
         return 0;
-    ent = fn_8008CFA8(self + 0x20, fn_80100974(obj));
+    ent = (unsigned int *)fn_8008CFA8(self + 0x20, fn_80100974(obj));
     if (ent == 0)
         return 0;
     cfg = (int *)ent[1];
