@@ -5,7 +5,7 @@ typedef struct {
     char pad0[0x4b4];
     Vec base;
     char pad1[0x4];
-    char pad2[0x10];
+    char pad2[0x1c];
     unsigned char count;
     Vec pts[8];
 } Buf;
@@ -13,34 +13,30 @@ typedef struct {
 extern float PSVECMag(const Vec *v);
 extern void PSVECNormalize(const Vec *src, Vec *dst);
 extern float lbl_8055A2A0;
-void fn_80116DB4(Vec *out, char *cb)
+void fn_80116DB4(Vec *out, Buf *b)
 {
-    Vec base;
     Vec cur;
     Vec diff;
     Vec dir;
     float total;
-    float best;
     float last;
+    float best;
     float len;
     int i;
+    Vec base = b->base;
 
-    base.x = *(float *)(cb + 0x4b4);
-    base.y = *(float *)(cb + 0x4b8);
-    base.z = *(float *)(cb + 0x4bc);
     cur = base;
     total = lbl_8055A2A0;
     last = lbl_8055A2A0;
     best = lbl_8055A2A0;
     for (i = 0; i < 8; i++) {
-        int idx = (int)(*(unsigned char *)(cb + 0xacc)) - i + 8;
-        unsigned int off = (idx / 12) * 12;
-        char *p = cb + off;
-        diff.x = *(float *)(p + 0xa6c) - base.x;
-        diff.y = *(float *)(p + 0xa70) - base.y;
-        diff.z = *(float *)(p + 0xa74) - base.z;
+        int idx = b->count - i + 8;
+        Vec tmp = b->pts[idx];
+        diff.x = tmp.x - base.x;
+        diff.y = tmp.y - base.y;
+        diff.z = tmp.z - base.z;
         len = PSVECMag(&diff);
-        total += len;
+        total = total + len;
         if (best == total)
             break;
         if (total > last)
