@@ -14,9 +14,9 @@ struct MemBlock {
 
 typedef struct {
     char pad[0x2c];
+    MemBlock *unk2c;
     MemBlock *head;
     MemBlock *tail;
-    MemBlock *unk2c;
 } MemManager;
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
