@@ -31,6 +31,7 @@ void fn_8023FA34(UnkStruct *self, unsigned int id)
     int i;
     int found = 0;
     void *r;
+    int idx = 0;
 
     e = self->unk24;
     for (i = 0; i < 0x32; i++) {
@@ -44,20 +45,20 @@ void fn_8023FA34(UnkStruct *self, unsigned int id)
     if (found == 0) {
         fn_80059AB4();
         r = fn_8005E180();
-        e = self->unk24;
         for (i = 0; i < 0x12c; i++) {
-            if (e->unk22 == 0) {
-                e->unk18 = (unsigned short)id;
-                e->unk22 = 1;
-                memset((char *)e + 0x28, 0, 4);
+            Entry *f = (Entry *)((char *)self->unk24 + idx * 0xc);
+            if (f->unk22 == 0) {
+                *(unsigned short *)((char *)f + 0x20) = (unsigned short)id;
+                *(unsigned short *)((char *)f + 0x22) = 1;
+                memset((char *)f + 0x28, 0, 4);
                 fn_800994B4(r);
-                self->unk24[i].unk28 = (unsigned int)r;
-                fn_8023E110((char *)self + 0x1c4c, self->unk24[i].unk18, (char *)self + i * 0x18 + 0x28);
-                (void)0;
+                e = &self->unk24[idx];
+                e->unk28 = (unsigned int)r;
+                fn_8023E110((char *)self + 0x1c4c, *(unsigned short *)((char *)&self->unk24[idx] + 0x20), (char *)self + idx * 0x18 + 0x28);
                 self->unk24->unk00++;
                 return;
             }
-            e++;
+            idx++;
         }
         if (r == 0) {
             OSReport(lbl_80477B08 + 0x17f, lbl_80477B08 + 0x7a, 0x327, lbl_805562E0, id, self->unk24->unk00);
