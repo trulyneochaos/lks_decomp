@@ -365,6 +365,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *m
 extern char lbl_8048A4CF[];
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma cplusplus on
 extern "C" void fn_80306EA8(unsigned char *self)
 {
     int i;
@@ -373,11 +374,6 @@ extern "C" void fn_80306EA8(unsigned char *self)
     for (i = 0; i < *(int *)(self + 0x18); i++)
         ((RnObj *)self)->DoOp(i);
 }
-#pragma pop
-
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-typedef void (*Fn)(void *);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_80306FE8(char *self)
@@ -386,11 +382,13 @@ void fn_80306FE8(char *self)
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x103, lbl_8048A4CF + 0x12, self);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        char *obj = (*(char ***)(self + 0x1c))[i];
+        G3dChild *obj = (*(G3dChild ***)(self + 0x1c))[i];
         if (obj)
-            ((Fn)(*(Fn **)obj)[9])(obj);
+            obj->unk24();
     }
 }
+#pragma cplusplus reset
+#pragma pop
 extern float lbl_8055E3C0;
 #pragma optimize_for_size on
 #pragma inline_depth off
