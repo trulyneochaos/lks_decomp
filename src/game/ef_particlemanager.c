@@ -26,6 +26,28 @@ void *fn_80374448(void *self, int deleting)
     }
     return self;
 }
+
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+int fn_80374488(char *p, int a, unsigned int *b, int *c, float fl, int g, int h, int i, int j)
+{
+    char *r;
+    int u[3];
+
+    u[0] = b[0];
+    u[1] = b[1];
+    u[2] = b[2];
+    r = (char *)(*(int (**)(void))(*(int *)(*(int *)(*(char **)(*(char **)(p + 0x20) + 0xbc) + 0x20)) + 0x4c))();
+    if (r == 0)
+        return 0;
+    if ((*(int (**)(unsigned int *, unsigned int *, int *, int *, float, int, int, char *))(*(int *)(r + 0x1c) + 0x10))(b, b, (int *)c, u, fl, h, i, p + 0x38) == 0)
+        return 0;
+    *(unsigned short *)(r + 0xe2) = *(unsigned short *)(r + 0xe2) + j;
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(p + 0x38, r);
+    *(unsigned short *)(p + 0x50) = *(unsigned short *)(p + 0x50) + 1;
+    *(int *)(r + 0xc) = 1;
+    return (int)r;
+}
+
 #pragma pop
 
 // --- auto/text_80374488.c
@@ -79,7 +101,71 @@ void EndCalc__Q34nw4r2ef15ParticleManagerFv(char *p)
 
 // --- auto/text_80376EDC.c
 #pragma push
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void fn_803717D4(void *self, void *out);
+extern void fn_803713AC(void *out, void *m, int a, int b, int c, int d);
+extern void PSMTXInverse(const void *src, void *dst);
+extern void PSMTXConcat(const void *a, const void *b, void *out);
 
+struct M34 {
+    float m[12];
+};
+
+struct PS_STATE {
+    char pad[0x88];
+    signed char f88;
+    char pad2;
+    unsigned char f8a;
+    char pad3[3];
+    unsigned char f8c[4];
+    float f90;
+    float f94;
+    float f98;
+    float f9c;
+    float fa0;
+    float fa4;
+    float fa8;
+    float fac;
+    float fb0;
+    float fb4;
+    float fb8;
+};
+
+struct PS_OBJ {
+    char pad[0x20];
+    void *unk20;
+    char pad2[4];
+    unsigned int unk28;
+};
+
+static void fn_8036B9EC(char *self)
+{
+    struct PS_OBJ *obj = (struct PS_OBJ *)self;
+    struct PS_STATE *st = (struct PS_STATE *)(self + 0x88);
+    struct M34 m38, m68;
+    unsigned int flags;
+    unsigned char mc[12];
+
+    fn_803717D4(obj->unk20, &m68);
+    if ((((unsigned int)&m68) & 0xff000000) != 0x80000000 &&
+        (((unsigned int)&m68) & 0xff800000) != 0x81000000 &&
+        (((unsigned int)&m68) & 0xf8000000) != 0x90000000 &&
+        (((unsigned int)&m68) & 0xff000000) != 0xc0000000 &&
+        (((unsigned int)&m68) & 0xff800000) != 0xc1000000 &&
+        (((unsigned int)&m68) & 0xf8000000) != 0xd0000000 &&
+        (((unsigned int)&m68) & 0xffffc000) != 0xe0000000) {
+        Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x2b8, (const char *)0x80491764 + 0x19, &m68);
+    }
+    if (st->f8a != 0) {
+        fn_803717D4(obj->unk20, mc);
+        flags = obj->unk28;
+        fn_803713AC(st->f8c, mc, flags & 1, (flags >> 1) & 1, st->f88, (flags >> 2) & 1);
+        st->f8a = 0;
+    }
+    PSMTXInverse(&m68, &m68);
+    m38 = *(struct M34 *)st->f8c;
+    PSMTXConcat(&m68, &m38, &m38);
+}
 #pragma pop
 
 // --- auto/text_803770D0.c
