@@ -1530,16 +1530,18 @@ extern char* lbl_80493F58[];
 extern char* lbl_80493F74[];
 extern unsigned long FatalFunc_80557F28;
 void DVDSetAutoFatalMessaging(unsigned long func);
+#pragma push
+#pragma optimization_level 4
 void __DVDShowFatalMessage(void) {
     char* message;
     char** messageList;
-    unsigned char bg[4];
-    unsigned char fg[4];
+    struct Color { unsigned char rgba[4]; } bg = {0};
+    struct Color fg;
 
-    fg[0] = lbl_8055EF98;
-    fg[1] = lbl_8055EF99;
-    fg[2] = lbl_8055EF9A;
-    fg[3] = lbl_8055EF9B;
+    fg.rgba[0] = lbl_8055EF98;
+    fg.rgba[1] = lbl_8055EF99;
+    fg.rgba[2] = lbl_8055EF9A;
+    fg.rgba[3] = lbl_8055EF9B;
 
     if (SCGetLanguage() == 0) {
         OSSetFontEncode(1);
@@ -1547,7 +1549,10 @@ void __DVDShowFatalMessage(void) {
         OSSetFontEncode(0);
     }
 
-    messageList = (SCGetProductGameRegion() == 2) ? lbl_80493F58 : lbl_80493F74;
+    if (SCGetProductGameRegion() != 2)
+        messageList = lbl_80493F58;
+    else
+        messageList = lbl_80493F74;
 
     if (SCGetLanguage() > 6) {
         message = messageList[1];
@@ -1555,9 +1560,9 @@ void __DVDShowFatalMessage(void) {
         message = messageList[SCGetLanguage()];
     }
 
-    OSFatal(*(unsigned int*)fg, 0, message);
+    ((void (*)(struct Color, struct Color, const char *))OSFatal)(fg, bg, message);
 }
-
+#pragma pop
 void DVDSetAutoFatalMessaging(unsigned long func)
 {
     unsigned long old;
@@ -1607,20 +1612,20 @@ void doTransactionCallback(int result, unsigned char *pkt)
     extern int breakRequested_80557F58;
     extern unsigned long readLength_80557F4C;
 
-    if ((unsigned int)(*(unsigned int *)(pkt + 0xc) - 0x4100E513) != 0) {
+    if (*(unsigned int *)(pkt + 0xc) != 0x4100E513) {
         OSReport(lbl_804C0C48);
         *(unsigned int *)(pkt + 0xc) = 0xFEEBDAED;
     } else {
         requestInProgress_80557F38 = 0;
-        if (pkt[0] != 0) {
+        if (*(unsigned int *)pkt != 0) {
             callbackInProgress_80557F39 = 1;
             if (breakRequested_80557F58 == 1) {
                 breakRequested_80557F58 = 0;
-                if (result & 8) {
+                if ((result & 8) != 0) {
                     readLength_80557F4C = 0;
                 }
             }
-            ((void (*)(int)) * (void **)pkt)(result);
+            ((void (*)(int))(*(void **)pkt))(result);
             callbackInProgress_80557F39 = 0;
         }
     }
@@ -1637,18 +1642,20 @@ void doPrepareCoverRegisterCallback(int result, unsigned char *pkt)
 
     requestInProgress_80557F38 = 0;
     diRegValCache[1] = registerBuf_804F6F00;
-    if ((unsigned int)(*(unsigned int *)(pkt + 0xc) - 0x4100E513) != 0) {
+    if (*(unsigned int *)(pkt + 0xc) != 0x4100E513) {
         OSReport(lbl_804C0C48);
         *(unsigned int *)(pkt + 0xc) = 0xFEEBDAED;
-    } else if (pkt[0] != 0) {
+    } else if (*(unsigned int *)pkt != 0) {
         callbackInProgress_80557F39 = 1;
         if (breakRequested_80557F58 == 1) {
+            unsigned long keep = 0;
             breakRequested_80557F58 = 0;
-            if (result & 8) {
-                /* nothing */
+            if ((result & 8) != 0) {
+                keep = 1;
+                keep = 0;
             }
         }
-        ((void (*)(int)) * (void **)pkt)(result);
+        ((void (*)(int))(*(void **)pkt))(result);
         callbackInProgress_80557F39 = 0;
     }
     pkt[8] = 0;
@@ -1726,17 +1733,39 @@ unsigned int VISetPostRetraceCallback(unsigned int value)
     return old;
 }
 
+extern char timing_804C1B50[];
+extern char *timingExtra_80557FB4;
+char *getTiming_803B1028(unsigned int id) {
+    switch (id) {
+    case 0: return timing_804C1B50 + 0x0;
+    case 1: return timing_804C1B50 + 0x26;
+    case 2: return timing_804C1B50 + 0x4c;
+    case 3: return timing_804C1B50 + 0x72;
+    case 4: return timing_804C1B50 + 0x0;
+    case 5: return timing_804C1B50 + 0x26;
+    case 6: return timing_804C1B50 + 0x98;
+    case 7: return timing_804C1B50 + 0xbe;
+    case 8: return timing_804C1B50 + 0xe4;
+    case 9: return timing_804C1B50 + 0x10a;
+    case 10: return timing_804C1B50 + 0x4c;
+    case 11: return timing_804C1B50 + 0x72;
+    case 12: return timing_804C1B50 + 0x130;
+    case 13: return timing_804C1B50 + 0x156;
+    case 14: return timing_804C1B50 + 0x17c;
+    case 15: return timingExtra_80557FB4;
+    default: return 0;
+    }
+}
+
 void VIWaitForRetrace(void)
 {
     extern unsigned long retraceCount_8055800C;
-    extern char retraceQueue_80557FE8[];
+    extern int retraceQueue_80557FE8;
 
-    unsigned long count;
     int enabled = OSDisableInterrupts();
-    count = retraceCount_8055800C;
-    OSSleepThread(retraceQueue_80557FE8);
-    if (count != retraceCount_8055800C) {
-        ;
+    unsigned long count = retraceCount_8055800C;
+    OSSleepThread(&retraceQueue_80557FE8);
+    while (count == retraceCount_8055800C) {
     }
     OSRestoreInterrupts(enabled);
 }
@@ -1747,35 +1776,30 @@ extern unsigned char regs[];
 extern unsigned char HorVer[];
 void setHorizontalRegs(unsigned char *p)
 {
-    unsigned int x;
-    unsigned int v;
-    unsigned char *r9;
-    unsigned char *r6;
-    unsigned int a;
-    unsigned int b;
+    extern unsigned char HorVer_804F70F0[];
+    int a;
+    int b;
+    int c;
 
-    r9 = regs;
-    r6 = HorVer;
-    x = changed;
-    v = lbl_80557F9C;
-    lbl_80557F9C = v;
-    *(unsigned short *)(r9 + 6) = *(unsigned short *)(p + 0x1a);
-    if (*(unsigned int *)(r6 + 0x28) == 8) {
-        changed = x | 0x10000000;
-        changed = x | 0x30000000;
-        *(unsigned short *)(r9 + 4) = *(unsigned char *)(p + 0x1c) | (*(unsigned char *)(p + 0x1d) << 8);
+    GXFLUSHW();
+    *(unsigned short *)(regs + 6) = *(unsigned short *)(p + 0x1a);
+    c = (*(unsigned int *)(HorVer_804F70F0 + 0x28) == 8);
+    GXSETW(0x10000000);
+    GXSETW(0x20000000);
+    *(unsigned short *)(regs + 4) = *(unsigned char *)(p + 0x1c) | (*(unsigned char *)(p + 0x1d) << 8);
+    GXSETW(0x20000000);
+    GXFLUSHW();
+    GXSETW(0x40000000);
+    if (c) {
         a = *(unsigned char *)(p + 0x1f) + 0xac;
-        b = *(unsigned short *)(p + 0x20);
+        b = *(unsigned short *)(p + 0x20) + (0x28 - 0x2d0);
     } else {
-        changed = x | 0x10000000;
-        changed = x | 0x30000000;
-        *(unsigned short *)(r9 + 4) = *(unsigned char *)(p + 0x1c) | (*(unsigned char *)(p + 0x1d) << 8);
         a = 0;
         b = 0;
     }
-    changed = x | 0x70000000;
-    *(unsigned short *)(r9 + 0xa) = *(unsigned char *)(p + 0x1c) | (a << 7);
-    *(unsigned short *)(r9 + 8) = (a >> 9) | (b << 1);
+    *(unsigned short *)(regs + 0xa) = *(unsigned char *)(p + 0x1c) | (a << 7);
+    *(unsigned short *)(regs + 8) = (a >> 9) | (b << 1);
+    GXSETW(0x80000000);
 }
 
 void __DVDShowFatalMessage(void);
@@ -1793,10 +1817,54 @@ void VISetNextFrameBuffer(unsigned char* fb)
     OSRestoreInterrupts(enabled);
 }
 
+void setVerticalRegs(unsigned short, unsigned short, unsigned char, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short);
+void VISetBlack(int black)
+{
+    int enabled;
+    unsigned char *regs;
+
+    enabled = OSDisableInterrupts();
+    *(int *)(HorVer_804F70F0 + 0x40) = black;
+    regs = *(unsigned char **)(HorVer_804F70F0 + 0x54);
+    setVerticalRegs(*(unsigned short *)(HorVer_804F70F0 + 0xA),
+                    *(unsigned short *)(HorVer_804F70F0 + 0x6),
+                    regs[0], *(unsigned short *)(regs + 2), *(unsigned short *)(regs + 4),
+                    *(unsigned short *)(regs + 6), *(unsigned short *)(regs + 8),
+                    *(unsigned short *)(regs + 0xA));
+    OSRestoreInterrupts(enabled);
+}
+
 extern unsigned long retraceCount;
 unsigned long VIGetRetraceCount(void)
 {
     return retraceCount;
+}
+
+int fn_803B2A50(void)
+{
+    unsigned int enabled;
+    unsigned int p;
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    unsigned int pS;
+    unsigned int y;
+    extern int CurrTiming_80557FD4;
+    extern unsigned char HorVer_804F70F0[];
+
+    enabled = OSDisableInterrupts();
+    a = (*(volatile unsigned short *)0xCC00202C & 0x7FF);
+    b = (*(volatile unsigned short *)0xCC00202E & 0x7FF);
+    c = (*(volatile unsigned short *)0xCC00202C & 0x7FF);
+    if (a == c) {
+        p = ((c - 1) * 2) + ((b - 1) / *(unsigned short *)(CurrTiming_80557FD4 + 0x1A));
+    } else {
+        p = 0;
+    }
+    y = *(unsigned short *)(CurrTiming_80557FD4 + 0x18);
+    pS = (p & 0x80000000) >> 31;
+    OSRestoreInterrupts(enabled);
+    return ((~pS) ^ (*(unsigned short *)(HorVer_804F70F0 + 0xA) & 1));
 }
 
 extern int CurrTiming_80557FD4;
@@ -1806,22 +1874,28 @@ unsigned int VIGetCurrentLine(void)
     unsigned int line;
     unsigned int vctr1;
     unsigned int vctr2;
+    unsigned int y;
+    int timing;
 
-    line = CurrTiming_80557FD4;
+    timing = CurrTiming_80557FD4;
+    line = timing;
     enabled = OSDisableInterrupts();
     vctr1 = (*(volatile unsigned short *)0xCC00202C & 0x7FF);
     vctr2 = (*(volatile unsigned short *)0xCC00202E & 0x7FF);
     vctr2 = (*(volatile unsigned short *)0xCC00202C & 0x7FF);
     if (vctr1 != vctr2) {
-        return line >> 1;
+        OSRestoreInterrupts(enabled);
+        y = line;
+    } else {
+        line = ((vctr2 - 1) * 2) +
+               ((vctr1 - 1) / *(unsigned short *)(CurrTiming_80557FD4 + 0x1A));
+        OSRestoreInterrupts(enabled);
+        if (line >= *(unsigned short *)(timing + 0x18)) {
+            line -= *(unsigned short *)(timing + 0x18);
+        }
+        y = line;
     }
-    line = ((vctr2 - 1) * 2) +
-           ((vctr1 - 1) / *(unsigned short *)(CurrTiming_80557FD4 + 0x1A));
-    OSRestoreInterrupts(enabled);
-    if (line >= *(unsigned short *)(CurrTiming_80557FD4 + 0x18)) {
-        line -= *(unsigned short *)(CurrTiming_80557FD4 + 0x18);
-    }
-    return line >> 1;
+    return y >> 1;
 }
 
 extern unsigned int CurrTvMode_80557FD0;
@@ -1871,6 +1945,39 @@ int VIEnableDimming(int enable)
     }
     __VIDimmingFlag_Enable_80558000 = enable;
     return enabled;
+}
+
+extern unsigned int g_current_time_to_dim_80557FF8;
+extern unsigned int NEW_TIME_TO_DIMMING_80557F74;
+extern func jumptable_804C203C[];
+int VISetTimeToDimming(unsigned int time);
+int VISetTimeToDimming(unsigned int time)
+{
+    int enabled;
+    unsigned int prev = g_current_time_to_dim_80557FF8;
+    int mode;
+
+    g_current_time_to_dim_80557FF8 = time;
+    enabled = OSDisableInterrupts();
+    mode = 1;
+    if (CurrTvMode_80557FD0 <= 8) {
+        mode = jumptable_804C203C[CurrTvMode_80557FD0]();
+    }
+    OSRestoreInterrupts(enabled);
+    if (mode != 1) {
+        switch (g_current_time_to_dim_80557FF8) {
+        case 1: NEW_TIME_TO_DIMMING_80557F74 = 30000; break;
+        case 2: NEW_TIME_TO_DIMMING_80557F74 = 45000; break;
+        default: NEW_TIME_TO_DIMMING_80557F74 = 60000; break;
+        }
+    } else if (prev == 2) {
+        NEW_TIME_TO_DIMMING_80557F74 = 60000;
+    } else if (prev >= 1) {
+        NEW_TIME_TO_DIMMING_80557F74 = 30000;
+    } else {
+        NEW_TIME_TO_DIMMING_80557F74 = 45000;
+    }
+    return prev;
 }
 
 int VIResetDimmingCount(void) { *(volatile int *)0x804F7148 = 0; return 1; }
