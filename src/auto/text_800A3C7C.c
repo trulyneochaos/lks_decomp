@@ -22,11 +22,20 @@ typedef struct {
 typedef struct {
     Rect2 f0;       /* 0x0 */
     Vec2 f8;        /* 0x8 */
-    Rect2 f10;      /* 0x10 */
+    int f10;        /* 0x10 */
+    int f14;        /* 0x14 */
     int count;      /* 0x18 */
     Face3 *faces;   /* 0x1c */
     int num;        /* 0x20 */
 } Unk;
+
+typedef struct {
+    int f0;         /* 0x0 */
+    int f4;         /* 0x4 */
+    int f8;         /* 0x8 */
+    int fc;         /* 0xc */
+    int off;        /* 0x10 */
+} Unk2;
 
 extern float lbl_80559258;
 extern float PSVECMag(const Vec3 *);
@@ -40,7 +49,10 @@ int fn_800A3C7C(Unk *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *ou
 {
     int i;
     int found;
-    Vec2 v0, v1, v2, v3;
+    Tri2 local;
+    Tri2 triB;
+    Tri2 triC;
+    Tri2 triD;
     Vec3 tmp;
     Vec3 d;
     Face3 *f;
@@ -49,6 +61,6 @@ int fn_800A3C7C(Unk *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *ou
     if (self->faces == 0) {
         return 0;
     }
-    v0.x = self->faces->idx[0] * 0.0f; /* placeholder */
+    local.a.x = self->faces->idx[0] * 0.0f;
     return 0;
 }
