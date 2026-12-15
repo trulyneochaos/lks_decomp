@@ -409,6 +409,8 @@ unsigned short fn_80303FC8(Outer *o)
     return o->p->v;
 }
 
+extern void fn_802F89E0(float *p, float x);
+extern void fn_8030502C(void *self);
 void fn_80304378(unsigned char *self, float f)
 {
     unsigned long v = (unsigned long)self;
@@ -423,13 +425,9 @@ void fn_80304378(unsigned char *self, float f)
     if (!(fv - fv == 0.0f)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x266, lbl_80489DFF + 0x297, 0);
     }
-    {
-        extern void fn_802F89E0(float *p, float x);
-        extern void fn_8030502C(void *self);
-        fn_802F89E0((float *)(self + 0x18), fv);
-        if (*(int *)(self + 0x30) != 0) {
-            fn_8030502C(self);
-        }
+    fn_802F89E0((float *)(self + 0x18), fv);
+    if (*(int *)(self + 0x30) != 0) {
+        fn_8030502C(self);
     }
 }
 
