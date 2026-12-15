@@ -2889,6 +2889,7 @@ int WUDiIsSyncDisabled(void)
     int level;
     unsigned char state;
     int i;
+    int ofs;
     unsigned char *p;
 
     level = OSDisableInterrupts();
@@ -2909,26 +2910,23 @@ int WUDiIsSyncDisabled(void)
             return 0xe;
     }
     if (base[0x6e7] != 0) {
-        unsigned char *b = _wcb;
-        i = 0;
-        while (i < 0x10) {
-            int idx;
+        for (i = 0, ofs = 0; i < 0x10; i++, ofs += 0x60) {
             level = OSDisableInterrupts();
-            idx = i;
-            if (idx >= 0 && idx < 10)
-                p = b + idx * 0x60 + 0xe4;
+            if (i >= 0 && i < 10)
+                p = base + i * 0x60 + 0xe4;
             else
-                p = b + (idx - 10) * 0x60 + 0x4a4;
+                p = base + (i - 10) * 0x60 + 0x4a4;
             OSRestoreInterrupts(level);
             if (p[0x59] == 9) {
-                unsigned int params[3];
-                params[0] = 0x00010000;
+                unsigned short params[5];
+                params[0] = 0;
                 params[1] = 0;
-                params[2] = 0;
-                BTM_SetPowerMode(b[0x70a], p + 0x40, (void *)params);
+                params[2] = 1;
+                params[3] = 0;
+                params[4] = 0;
+                BTM_SetPowerMode(base[0x70a], p + 0x40, params);
                 return 1;
             }
-            i++;
         }
     }
     if ((signed char)base[0x6e8] > 0)
@@ -3196,6 +3194,20 @@ int WUDiClearUnregisteredDevice(void)
     return 2;
 }
 
+extern unsigned char _wcb[];
+extern char lbl_804D08E8[];
+extern void WUD_DEBUGPrint(const char *, ...);
+extern void OSCancelAlarm(void *);
+extern int BTM_ReadLocalVersion(unsigned short *);
+extern void WUDiInitSub(void);
+extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
+extern void BTM_ReadStoredLinkKey(void *, void *);
+extern void WUDStoredLinkKeyCallback(void);
+extern int WUDiClearUnregisteredDevice(void);
+extern void remove_patch_cb(void);
+extern unsigned char patch_binary[];
+extern void *addr_80558414;
+extern int size_8055841C;
 extern void EnableStackHandler(void);
 int EnableStackHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, EnableStackHandler, __WUDHandlerStack + 0x1000);
