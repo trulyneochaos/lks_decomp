@@ -1445,18 +1445,19 @@ int LCQueueWait(unsigned int n)
 void DMAErrorHandler(unsigned char error, void *ctx, ...)
 {
     unsigned int hid2 = PPCMfhid2();
+    unsigned int *reg = (unsigned int *)((char *)ctx + 0x19c);
 
     OSReport("DMA Error!!\n");
-    OSReport("DMA Register = %x\n", hid2, *(unsigned int *)((char *)ctx + 0x19c));
+    OSReport("DMA Register = %x\n", hid2, *reg);
     if ((hid2 & 0x00F00000) != 0) {
-        if ((*(unsigned int *)((char *)ctx + 0x19c) & 0x200000) == 0) {
+        if ((*reg & 0x200000) == 0) {
             OSReport("DMA write to unknown address\n");
             OSDumpContext(ctx);
             PPCHalt();
         }
     }
     OSReport("HID2 = %x\n", hid2);
-    OSReport("DMA control register = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
+    OSReport("DMA control register = %x\n", *reg);
     if (hid2 & 0x800000) OSReport("DMA read error\n");
     if (hid2 & 0x400000) OSReport("DMA write error\n");
     if (hid2 & 0x200000) OSReport("DMA invalid address error\n");
@@ -1466,9 +1467,8 @@ void DMAErrorHandler(unsigned char error, void *ctx, ...)
 
 void __OSCacheInit(void)
 {
-    unsigned int hid0;
-    unsigned int l2cr;
     unsigned int msr;
+    unsigned int l2cr;
 
     if (!(PPCMfhid0() & 0x8000)) {
         ICEnable();
@@ -1480,20 +1480,30 @@ void __OSCacheInit(void)
     }
     if ((PPCMfl2cr() & 0x80000000) == 0) {
         msr = PPCMfmsr();
-        PPCMtmsr(msr | 0x30);
-        PPCMfl2cr();
-        PPCMtl2cr(PPCMfl2cr() & 0xFFFFFFFE);
-        PPCMtl2cr(PPCMfl2cr() & 0xFFFFFFFE);
-        PPCMtl2cr(PPCMfl2cr() | 0x200000);
+        PPCMtl2cr(0x30);
+        __sync();
+        l2cr = PPCMfl2cr();
+        PPCMtl2cr(l2cr & 0xFFFFFFFE);
+        __sync();
+        __sync();
+        l2cr = PPCMfl2cr();
+        PPCMtl2cr(l2cr & 0xFFFFFFFE);
+        __sync();
+        __sync();
+        l2cr = PPCMfl2cr();
+        PPCMtl2cr(l2cr | 0x200000);
+        __sync();
         if ((PPCMfl2cr() & 0x1) == 0) {
-            PPCMtl2cr(PPCMfl2cr() & ~0x40000);
+            l2cr = PPCMfl2cr();
+            PPCMtl2cr(l2cr & 0x40000);
         } else {
             DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache not enabled\n");
         }
         if ((PPCMfl2cr() & 0x1) == 0) {
             PPCMtmsr(msr);
         }
-        PPCMtl2cr((PPCMfl2cr() | 0x80000000) & ~0x40000);
+        l2cr = PPCMfl2cr() | 0x80000000;
+        PPCMtl2cr(l2cr & 0x40000);
         DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache enabled\n");
     }
     OSSetErrorHandler(0x1, DMAErrorHandler);
@@ -2030,12 +2040,13 @@ unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2
 
 #pragma push
 #pragma optimize_for_size on
-const char* OSGetFontTexture(const char* string, void** image, int* x, int* y, int* width)
+const char* OSGetFontTexture(const char* string, void** image, unsigned short* x, unsigned short* y, unsigned short* width)
 {
     const char* next;
     unsigned short enc = FontEncode;
     unsigned char* font;
-    unsigned int index;
+    unsigned short index;
+    int cell, row;
 
     if (enc == 0xffff) {
         switch (*(int*)0x800000CC) {
@@ -2053,10 +2064,12 @@ const char* OSGetFontTexture(const char* string, void** image, int* x, int* y, i
         enc = (unsigned short)enc;
         ParseString = (void (*)(void))ParseStringS;
     }
-    next = ((const char* (*)(unsigned short, const char*, unsigned char**, unsigned int*))ParseString)(enc, string, &font, &index);
-    *image = font + *(unsigned int*)(font + 0x24) + *(unsigned int*)(font + 0x14) * (index / (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c)));
-    *x = (index / *(unsigned short*)(font + 0x1a) % *(unsigned short*)(font + 0x1a)) * *(unsigned short*)(font + 0x10);
-    *y = (index / *(unsigned short*)(font + 0x1a) / *(unsigned short*)(font + 0x1c)) * *(unsigned short*)(font + 0x12);
+    next = ((const char* (*)(unsigned short, const char*, unsigned char**, unsigned short*))ParseString)(enc, string, &font, &index);
+    cell = index / (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c));
+    *image = font + *(int*)(font + 0x24) + *(int*)(font + 0x14) * cell;
+    row = (index - cell * (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c))) / *(unsigned short*)(font + 0x1a);
+    *x = (unsigned short)(row % *(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x10));
+    *y = (unsigned short)(cell * *(unsigned short*)(font + 0x12));
     if (width)
         *width = font[*(unsigned short*)(font + 0x22) + index];
     return next;
