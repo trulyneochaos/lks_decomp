@@ -6,6 +6,10 @@ extern int lbl_80557694;
 extern float lbl_80559284;
 extern float lbl_805592A8;
 extern char lbl_804D846C[];
+typedef struct {
+    float ratio;
+    float q;
+} Frame800A6D58;
 extern float fn_80072148(void *);
 extern void fn_800A6F24(unsigned char);
 extern unsigned int __cvt_fp2unsigned(float);
