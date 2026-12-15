@@ -112,7 +112,7 @@ void fn_80312D50(unsigned int *self, unsigned int *unk, unsigned int count, int 
 
 void fn_80312E84(unsigned int *self, unsigned int *unk, unsigned int count, int flags)
 {
-    unsigned int buf[4];
+    unsigned int buf[14];
     int i;
     unsigned int last = 0;
     int step = 1;
