@@ -34,7 +34,7 @@ extern char lbl_80555148[];
 extern char lbl_8055514C[];
 extern char lbl_80555150[];
 extern char lbl_80555154[];
-extern char lbl_80555140[] __attribute__((aligned(4)));
+
 void *fn_80086068(AnmObj *self)
 {
     void *p;
