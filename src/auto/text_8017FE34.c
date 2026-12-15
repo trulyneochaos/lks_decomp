@@ -58,8 +58,6 @@ void fn_8017FE34(char* self, char* arg2)
     fn_801808D0(self);
     fn_800728C0(self + 0x9c);
     r = fn_80180A94(self);
-    v31 = *(void**)((char*)r + 0x20);
-    v31 = *(void**)((char*)v31 + 0xc);
     fn_800728E4(self + 0x9c, ((void*(*)(void*))v31)(r), 0x2ffff, 1);
     v31 = fn_80059AB4();
     fn_8005BAA4(v31, 1);
