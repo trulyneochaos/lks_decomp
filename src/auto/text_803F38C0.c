@@ -119,6 +119,13 @@ extern void gap_conn_init(void);
 extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
+extern unsigned char lbl_804CA4F0[];
+extern unsigned char general_inq_lap_8055F730[];
+extern unsigned char limited_inq_lap_8055F734[];
+void btm_process_inq_complete(unsigned char status);
+int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond);
+int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3);
+int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e);
 extern unsigned char lbl_80557438[];
 extern int memcmp(void*, void*, int);
 extern unsigned char lbl_804CA2C8[];
@@ -2026,7 +2033,72 @@ int BTM_SetAfhChannels(unsigned char chan, unsigned char chmask)
     return 0;
 }
 
-#pragma dont_inline reset
+#pragma global_optimizer off
+void btm_reset_complete(void)
+{
+    unsigned char *b = btm_cb;
+    void (*cb)(int);
+    void *r;
+    unsigned char *q;
+    void *n;
+
+    if (b[0x27c0] >= 4) {
+        LogMsg_0(0xd0003, lbl_804CA128);
+    }
+    b = btm_cb;
+    cb = *(void (**)(int))(b + 0x620);
+    if (cb != 0) {
+        *(int *)(b + 0x620) = 0;
+        cb(0);
+        return;
+    }
+    if (b[0x64e] != 0) {
+        return;
+    }
+    l2cu_device_reset();
+    *(unsigned short *)(b + 0x16a0) = 0x12;
+    *(unsigned short *)(b + 0x16a2) = 0x800;
+    *(unsigned short *)(b + 0x16a4) = 0;
+    *(unsigned short *)(b + 0x169c) = 0x12;
+    *(unsigned short *)(b + 0x169e) = 0x800;
+    *(unsigned short *)(b + 0x16a6) = 0;
+    b[0x64e] = 2;
+    b[0x64f] = 4;
+    goto next;
+    b[0x64e] = 0;
+    b[0x64f] = 4;
+    btu_start_timer(b + 0x574, 1, 1);
+    btsnd_hcic_reset();
+    return;
+next:
+    btu_start_timer(b + 0x574, 1, 1);
+    r = GKI_getpoolbuf(2);
+    if (r != 0) {
+        btsnd_hcic_read_buffer_size(r);
+    }
+    b = btm_cb;
+    memcpy(b + 0x648, b + 0x648, 3);
+    if (b[0x64e] != 0 && b[0x64e] != 1) {
+        r = GKI_getpoolbuf(2);
+        if (r != 0) {
+            btsnd_hcic_write_dev_class(r, b + 0x648);
+        }
+    }
+    q = btm_cb;
+    if (q != 0 && q[0x64e] != 0 && q[0x64e] != 1) {
+        n = GKI_getpoolbuf(2);
+        if (n != 0) {
+            if ((void *)q != (void *)q) {
+                memset(q, 0, 0x20);
+                strncpy(q, q, 0x1f);
+            }
+            btsnd_hcic_change_name(n, q);
+        }
+    }
+    q = btm_cb;
+    BTM_SetPinType(q[0x20], q + 0x22, q[0x21]);
+}
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 void btm_read_local_version_complete(unsigned char* p)
