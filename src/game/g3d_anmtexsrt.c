@@ -593,6 +593,8 @@ void fn_80307930(unsigned char *self)
 extern int __fpclassifyf(float);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
+#pragma push
+#pragma cplusplus on
 struct AnmObjTexSrtNode {
     virtual void unk0();
     virtual void unk1();
@@ -609,6 +611,8 @@ struct AnmObjTexSrtNode {
     virtual void unk12();
     virtual void unk13();
 };
+#pragma cplusplus reset
+#pragma pop
 #pragma cplusplus reset
 
 #pragma pop
@@ -707,10 +711,10 @@ void fn_80308EC8(unsigned char *self, float v)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x281, lbl_8048A4CF + 0x2d5, v);
     }
     *(float *)(self + 0x1c) = v;
-    if (lbl_8055E3C0 != v) {
-        if (*(int *)(self + 0x30) != 0)
-            fn_803098DC(self);
-    }
+    if (lbl_8055E3C0 == v)
+        return;
+    if (*(int *)(self + 0x30) != 0)
+        fn_803098DC(self);
 }
 typedef unsigned char u8;
 float fn_80309064(unsigned char *self)
