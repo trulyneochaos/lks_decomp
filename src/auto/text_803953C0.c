@@ -17,19 +17,18 @@ static inline void vec_remove_hi(Vec *v, unsigned int val)
     unsigned int *q = v->data;
     for (i = 0; i < (int)v->count; i++, q++) {
         if (*q == val) {
-            idx = i;
-            goto out;
+            if ((unsigned int)i >= v->count)
+                return;
+            q = &v->data[i];
+            for (; i < (int)v->count - 1; i++) {
+                *q = *(q + 1);
+                q++;
+            }
+            v->count = v->count - 1;
+            return;
         }
     }
-out:
-    if (idx < 0)
-        return;
-    if ((unsigned int)idx >= v->count)
-        return;
-    for (i = idx; i < (int)v->count - 1; i++) {
-        v->data[i] = v->data[i + 1];
-    }
-    v->count = v->count - 1;
+    (void)idx;
 }
 static inline void vec_remove(Vec *v, unsigned int val)
 {
