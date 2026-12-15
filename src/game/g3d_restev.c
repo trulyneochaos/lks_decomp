@@ -47,12 +47,6 @@ extern char lbl_8048E7F0[];
 
 // --- auto/text_80339A2C.c
 #pragma push
-extern char lbl_804990E2[];
-extern char lbl_804990C8[];
-extern char lbl_80555274;
-extern char lbl_80556D60;
-extern int lbl_8048E790[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma pop
 
 // --- auto/text_80339BB4.c
