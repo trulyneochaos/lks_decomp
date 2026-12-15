@@ -79,7 +79,7 @@ void fn_802E67C8(char *self)
     *(void **)(self + 0x668) = res;
     fn_800728C0(self + 0x620);
     if (fn_800728E4(self + 0x620, *(void **)(self + 0x668), 0x100, 2) == 0) {
-        OSReport(lbl_80486B71 + 0xce, lbl_80486B71 + 0x4e, 0x4e, lbl_804AD738);
+        fail_check(0x4e, lbl_80486B71 + 0xce, 0, 0);
     }
 
     vt = *(void **)(self + 0xa0);
