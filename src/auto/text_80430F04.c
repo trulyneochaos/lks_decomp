@@ -4288,7 +4288,7 @@ void fn_80434818(void *p)
 }
 
 unsigned char *fn_80434D60(void);
-void fn_80438080(void);
+void fn_80438080();
 void fn_80434854(void) {
     fn_80434D60();
     fn_80438080();
@@ -4483,6 +4483,55 @@ void fn_80435724(unsigned char *p)
         cur++;
         index++;
     }
+}
+
+extern unsigned short fn_803B6FDC(void);
+extern unsigned short fn_803B6FE4(void);
+extern unsigned short fn_803B6FEC(void);
+extern void fn_803BA634(void *, void *);
+extern void AXGetAuxACallback(void *, void *);
+extern int fn_804346A0(int);
+extern void fn_804346B0(int);
+extern void fn_803BA628(void *, void *);
+extern int AXFXReverbHiInit(void *);
+extern void AXFXReverbHiCallback(void);
+extern void AXRegisterAuxACallback(void *, void *);
+extern void fn_803B700C(unsigned short);
+extern void fn_803B7014(int);
+extern void fn_803B701C(int);
+extern unsigned char SCGetSoundMode(void);
+extern float lbl_80495A18[];
+void fn_80435E18(unsigned char *self)
+{
+    void (*cb)(int, int);
+
+    cb = *(void (**)(int, int))(*(unsigned char **)(self + 4) + 0x14);
+    if (cb != 0) {
+        cb(0, 0);
+    }
+    *(unsigned short *)(self + 0x624) = fn_803B6FDC();
+    *(unsigned short *)(self + 0x626) = fn_803B6FE4();
+    *(unsigned short *)(self + 0x628) = fn_803B6FEC();
+    fn_803BA634(self + 0x62c, self + 0x630);
+    AXGetAuxACallback(self + 0x794, self + 0x798);
+    fn_803BA628(fn_804346A0, fn_804346B0);
+    *(float *)(self + 0x78c) = lbl_80495A18[0xb8];
+    *(float *)(self + 0x784) = lbl_80495A18[0xc6];
+    *(float *)(self + 0x77c) = lbl_80495A18[0xc7];
+    *(float *)(self + 0x788) = lbl_80495A18[0xb8];
+    *(float *)(self + 0x790) = lbl_80495A18[0xb8];
+    *(float *)(self + 0x780) = lbl_80495A18[0xb9];
+    AXFXReverbHiInit(self + 0x634);
+    AXRegisterAuxACallback(AXFXReverbHiCallback, self + 0x634);
+    fn_803B700C(0x8000);
+    fn_803B7014(0);
+    fn_803B701C(0);
+    cb = *(void (**)(int, int))(*(unsigned char **)(self + 4) + 0x14);
+    if (cb != 0) {
+        cb(1, 0);
+    }
+    fn_8043469C((void *)SCGetSoundMode);
+    self[0x97] = 1;
 }
 
 void OSSetAlarmUserData(void *, int);
@@ -4752,14 +4801,32 @@ void fn_8043CEA8(unsigned char *self, LaytMaterialInfo_8043CEA8 *info, void *mat
     *(void **)(self + 0xc) = info;
     *(int *)(self + 0x14) = 0;
     count = info->count;
-    if (count != 0) {
-        *(int *)(self + 0x14) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 2);
-        if (*(int *)(self + 0x14) != 0) {
-            data = self + 0x1c;
-            for (i = 0; i < count; i++) {
-                *(void **)(*(int *)(self + 0x14) + i * 4) =
-                    ((void *(*)(void *, const char *, int, int))(*((void ***)material))[3])(material, (const char *)(data + *(int *)(info->pad0 + i * 4)), 0, 0);
-            }
+    if (count == 0)
+        return;
+    *(int *)(self + 0x14) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 2);
+    if (*(int *)(self + 0x14) == 0)
+        return;
+    data = self + 0x1c;
+    for (i = 0; i < count; i++) {
+        int off = *(int *)((unsigned char *)info + i * 4);
+        void *(*fn)(void *, const char *, unsigned short, int);
+        fn = (void *(*)(void *, const char *, unsigned short, int))(*((void ***)material))[3];
+        *(void **)(*(int *)(self + 0x14) + i * 4) = fn(material, (const char *)(data + off), 0x6d67, 0);
+    }
+    count = info->texCount;
+    *(void **)(self + 0x18) = (void *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 4);
+    if (*(int *)(self + 0x18) == 0)
+        return;
+    *(unsigned short *)(self + 0x1c) = count;
+    memset(*(void **)(self + 0x18), 0, count << 4);
+    for (i = 0; i < count; i++) {
+        unsigned char *p = (unsigned char *)*(int *)(self + 0x18) + (i << 4);
+        if (p != 0) {
+            *(int *)(p + 0) = 0;
+            *(int *)(p + 4) = 0;
+            *(unsigned char *)(p + 0xe) = 0;
+            *(int *)(p + 8) = 0;
+            *(unsigned short *)(p + 0xc) = 0;
         }
     }
 }
