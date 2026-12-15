@@ -121,6 +121,7 @@ int fn_803739C8(char *self, unsigned int p)
     return 1;
 }
 
+#pragma optimize_for_size on
 unsigned int fn_80373B98(char *self)
 {
     char *node;
@@ -128,28 +129,26 @@ unsigned int fn_80373B98(char *self)
 
     for (node = *(char **)(self + 0x38); node != 0; node = *(char **)(node + *(unsigned short *)(self + 0x42) + 4)) {
         if (*(int *)(node + 0xc) == 1) {
-            if (!fn_80373B98_check(node, 0x44))
-                continue;
             if (*(int *)(node + 0xc) == 1) {
-                void (*dtor)(void *);
-                void (*nullfn)(void *);
-
-                *(unsigned short *)(self + 0x50) = *(unsigned short *)(self + 0x50) - 1;
-                dtor = *(void (**)(void *))(*(char **)(node + 0x1c) + 0xc);
-                dtor(node);
-                *(int *)(node + 0xc) = 2;
-                if (*(int *)(node + 0x10) == 0) {
-                    nullfn = *(void (**)(void *))(*(char **)(node + 0x1c) + 8);
-                    nullfn(node);
+                if (fn_80373B98_check(node, 0x40) != 0) {
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x44, lbl_80491764 + 0x17, node);
                 }
+                if (*(char **)(node + 0xc8) != self) {
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x45, lbl_80491764 + 0x4c);
+                }
+                if (*(int *)(node + 0xc) != 1)
+                    continue;
+                *(unsigned short *)(self + 0x50) = *(unsigned short *)(self + 0x50) - 1;
+                (*(void (**)(void *))(*(char **)(node + 0x1c) + 0xc))(node);
+                *(int *)(node + 0xc) = 2;
+                if (*(int *)(node + 0x10) == 0)
+                    (*(void (**)(void *))(*(char **)(node + 0x1c) + 8))(node);
                 count++;
             }
         }
     }
     return count;
 }
-
-#pragma pop
 
 // --- auto/text_80373D60.c
 #pragma push
