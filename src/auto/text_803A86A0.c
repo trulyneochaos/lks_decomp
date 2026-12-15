@@ -1352,6 +1352,8 @@ void cbForStateReadingFST(void);
 extern char lbl_804C0248[];
 extern char lbl_80557114[];
 extern unsigned int NumInternalRetry;
+void DVDLowClearCoverInterrupt(int);
+int DVDLowRead(void *, unsigned int, unsigned int, void (*)(void));
 void stateDownRotation(void);
 
 int DVDClose(void *self);
