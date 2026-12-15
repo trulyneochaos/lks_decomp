@@ -82,11 +82,10 @@ int fn_8022FD68(char *self)
             fn_80190444(obj);
             if (mgr != 0)
                 fn_8021E6E0(mgr);
-            fn_801C4070(fn_801C7C0C(), 4);
+            ((Object8022FD68 *)fn_801C4070(fn_801C7C0C(), 4))->unk3C();
             *(int *)(self + 0x16c4) = 5;
             fn_801903A4(obj, 0xf);
-            return 1;
+            return;
         }
     }
-    return 0;
 }
