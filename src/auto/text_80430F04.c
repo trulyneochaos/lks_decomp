@@ -5042,7 +5042,7 @@ void fn_8043C8CC(unsigned char *self)
         self[0x14] = 0x13;
         *(int *)(self + 0x45c) = 1;
         *(int *)(self + 0xb8) = 2;
-        *(float *)(self + 0x79c) = (float)(double)*(int *)(self + 0x458) - *lbl_80495D28;
+        *(float *)(self + 0x79c) = (float)(double)*(int *)(self + 0x458) - *(double *)lbl_80495D28;
         *(int *)(self + 0x14) = 0x13;
     }
     plain:
@@ -5544,6 +5544,13 @@ void *fn_80433BFC(int id)
     if (seq == 0)
         return 0;
     base = lbl_80554198;
+    if (*(int *)((char *)seq + 0x2e28) == 0x17 || *(int *)((char *)seq + 0x2e28) == 4 || *(int *)((char *)seq + 0x2e28) == 0x19)
+        list = (char **)(base + 0x1433c);
+    else
+        list = (char **)(base + 0x14334);
+    seq = *list;
+    if (seq == 0)
+        return 0;
     if (*(int *)((char *)seq + 0x2e28) == 0x17 || *(int *)((char *)seq + 0x2e28) == 4 || *(int *)((char *)seq + 0x2e28) == 0x19)
         list = (char **)(base + 0x1433c);
     else
