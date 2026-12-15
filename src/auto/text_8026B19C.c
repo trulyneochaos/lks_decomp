@@ -5,7 +5,7 @@
 
 struct Quad { float v[8]; };
 struct Obj { char pad[1]; };
-extern void *fn_80122A28(char *self, int type, int a);
+extern void *fn_80122A28(char *self, int a, int type);
 extern void fn_80166494(void *q);
 extern void *fn_800EC870(char *obj, unsigned int idx);
 extern float fn_8016F998(void *v);
