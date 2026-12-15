@@ -55,35 +55,52 @@ extern char lbl_80491764[];
 static inline int fn_80373B98_check(void *p, int line)
 {
     unsigned int a = (unsigned int)p;
-    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1;
+    int r4, r5, r6, r7, r8, r9;
+    int ok;
 
-    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
-        goto ok;
-    if ((a & 0xF8000000) == 0x90000000)
-        goto ok;
+    r9 = 1;
+    if ((a & 0xFF000000) != 0x80000000 && (a & 0xFF800000) != 0x81000000)
+        goto mid;
+    goto done;
+
+mid:
+    r8 = 1;
+    if ((a & 0xF8000000) != 0x90000000)
+        goto mid2;
     r9 = 0;
-    if (r9 != 0) goto ok;
-    if ((a & 0xFF000000) == 0x40000000)
-        goto ok;
+    goto done;
+mid2:
+    r7 = 1;
+    if ((a & 0xFF000000) != 0x40000000)
+        goto mid3;
     r8 = 0;
-    if (r8 != 0) goto ok;
-    if ((a & 0xFF800000) == 0x3F000000)
-        goto ok;
+    goto done;
+mid3:
+    r6 = 1;
+    if ((a & 0xFF800000) != 0x3F000000)
+        goto mid4;
     r7 = 0;
-    if (r7 != 0) goto ok;
-    if ((a & 0xF8000000) == 0x30000000)
-        goto ok;
+    goto done;
+mid4:
+    r5 = 1;
+    if ((a & 0xF8000000) != 0x30000000)
+        goto mid5;
     r6 = 0;
-    if (r6 != 0) goto ok;
-    if ((a & 0xFFFFC000) == 0x20000000)
-        goto ok;
+    goto done;
+mid5:
+    r4 = 1;
+    if ((a & 0xFFFFC000) != 0x20000000)
+        goto mid6;
     r5 = 0;
-    if (r5 != 0) goto ok;
+    goto done;
+mid6:
     r4 = 0;
-    if (r4 != 0) goto ok;
+done:
+    ok = r4 + r5 + r6 + r7 + r8 + r9;
+    if (ok)
+        return 1;
     Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, lbl_80491764 + 0x17, p);
-ok:
-    return r4 + r5 + r6 + r7 + r8 + r9;
+    return 0;
 }
 
 extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
