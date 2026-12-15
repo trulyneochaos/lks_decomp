@@ -20,6 +20,7 @@ extern char lbl_804762CC[];
 extern char lbl_804D8578[];
 extern float lbl_8055C850;
 extern float lbl_8055C854;
+#pragma optimize_for_size on
 int fn_8022BE34(char *self)
 {
     char *entry;
@@ -32,7 +33,7 @@ int fn_8022BE34(char *self)
     }
     entry = (char *)fn_80166CB8(fn_80166698(), 0x78);
     if (entry == 0) {
-        return -1;
+        goto out;
     }
     st = *(unsigned char *)(self + 0x1819);
     *(unsigned char *)(self + 0x1818) = 1;
