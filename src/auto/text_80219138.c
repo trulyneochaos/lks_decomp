@@ -7,7 +7,7 @@ extern void fn_80169180();
 extern void *fn_80190C38();
 extern char *sprintf(char *, char *, char *, int);
 extern void fn_80165BF0(float *, void *, char *);
-extern int fn_80191284(char *);
+extern unsigned int fn_80191284(char *);
 extern void fn_802125AC(void *, void *);
 extern float lbl_8055C2E8, lbl_8055C2F0, lbl_8055C2F4, lbl_8055C2F8;
 extern float lbl_8055C2FC, lbl_8055C300, lbl_8055C304, lbl_8055C308;
