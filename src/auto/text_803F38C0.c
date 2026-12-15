@@ -2435,6 +2435,38 @@ int BTM_IsInquiryActive(void)
     return btm_cb[0x1848];
 }
 
+extern const char lbl_804CA408[];
+int BTM_CancelInquiry(void)
+{
+    unsigned char* g;
+    unsigned char* b = btm_cb;
+    int status = 0;
+    if (btm_cb[0x27c0] >= 3)
+        LogMsg_0(0xd0002, lbl_804CA408);
+    if ((unsigned char)BTM_IsDeviceUp() == 0) return 6;
+    if (b[0x1848] != 0 && (b[0x1848] & 4) == 0) {
+        b[0x1848] = 0;
+        b[0x1847] = 0;
+        *(int*)(b + 0x16b4) = 0;
+        *(int*)(b + 0x16b0) = 0;
+        if (b[0x1844] != 0) {
+            b[0x1844] = 0;
+            b[0x1845] = b[0x1845] + 1;
+        } else if ((unsigned char)btsnd_hcic_inq_cancel() == 0) {
+            status = 3;
+        }
+        g = btm_cb;
+        *(int*)(b + 0x16c0) = *(int*)(b + 0x16c0) + 1;
+        if (*(void**)(g + 0x16dc) != 0) {
+            GKI_freebuf(*(void**)(g + 0x16dc));
+            *(void**)(g + 0x16dc) = 0;
+        }
+        *(unsigned short*)(g + 0x16e0) = 0;
+        *(unsigned short*)(g + 0x16e2) = 0;
+    }
+    return status;
+}
+
 #pragma use_lmw_stmw on
 int BTM_ReadRemoteDeviceName(unsigned char* p, void* cb)
 {
