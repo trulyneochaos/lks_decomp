@@ -1184,6 +1184,8 @@ extern char lbl_804BFDFC[];
 int fn_803A4C34(int, void*);
 int fn_803A4E7C(int value, void* out);
 extern int IOS_IoctlAsync(int, int, void*, unsigned, void*, unsigned, void*, void*);
+extern void doTransactionCallback(int, unsigned char *);
+extern char lbl_804C0C48[];
 extern int StmReady_80557DEC;
 extern int StmImDesc_80557DF0;
 extern unsigned char StmImInBuf[];
@@ -1875,6 +1877,7 @@ int DVDLowSetMaximumRotation(int flags)
 
 int DVDLowSeek(unsigned int offset, void *callback)
 {
+    extern unsigned char dvdContexttrs_placeholder[];
     extern unsigned char dvdContexts_804F6E60[];
     extern unsigned int freeDvdContext_80557F40;
     extern int requestInProgress_80557F38;
@@ -1889,7 +1892,7 @@ int DVDLowSeek(unsigned int offset, void *callback)
     *(unsigned char *)&requestInProgress_80557F38 = 1;
     i = freeDvdContext_80557F40;
     ctx = dvdContexts_804F6E60 + i * 0x20;
-    if ((unsigned char)(-ctx[8] | ctx[8]) >> 31) {
+    if (ctx[8] >= 1) {
         OSReport(lbl_804C0C48 + 0x240, i);
         OSReport(lbl_804C0C48 + 0x278);
     } else {
@@ -1901,21 +1904,21 @@ int DVDLowSeek(unsigned int offset, void *callback)
         ctx[8] = 1;
         i++;
         freeDvdContext_80557F40 = i;
-        if (i >= 4) {
+        if ((int)i >= 4) {
             freeDvdContext_80557F40 = 0;
         }
     }
     i = freeCommandBuf_80557F3C;
     freeCommandBuf_80557F3C = i + 1;
-    ctx = dvdContexts_804F6E60 + (i ? freeDvdContext_80557F40 : freeDvdContext_80557F40) * 0x20;
-    if (freeCommandBuf_80557F3C >= 4) {
+    if ((int)freeCommandBuf_80557F3C >= 4) {
         freeCommandBuf_80557F3C = 0;
     }
+    ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
     diCommand_80557F54[i * 0x20] = 0xab;
     *(unsigned int *)(diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20 + 4) = offset;
     if (IOS_IoctlAsync(DiFD, 0xab, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
-                       (void *)diRegValCache, 0x20, doTransactionCallback, ctx) != 0) {
-        OSReport(lbl_804C0C48 + 0xd00, 0x0);
+                       (void *)diRegValCache, 0x20, (void (*)())0, ctx) != 0) {
+        OSReport(lbl_804C0C48 + 0xd00, 0);
         ctx[8] = 0;
         return 0;
     }
