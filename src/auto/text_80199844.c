@@ -8,6 +8,7 @@ extern void *fn_8005FE94();
 extern int fn_80181F60();
 extern int fn_80166CB8();
 extern int fn_80164D88();
+extern float lbl_8055B4C8;
 extern float lbl_8055B4CC;
 extern float lbl_8055B4D0;
 extern float lbl_8055B4D4;
@@ -20,7 +21,7 @@ int fn_80199844(char *self, int a, int b) {
     fn_80272500(self + 0x18, 0x1f5, 0);
     fn_80272558(self + 0x18, 0x1f5, 0);
     *(float *)(self + 0x88) = lbl_8055B4CC;
-    *(float *)(self + 0x8c) = lbl_8055B4CC;
+    *(float *)(self + 0x8c) = lbl_8055B4D0;
     memset(self + 0x94, 0, 0x14);
     *(int *)(self + 0xa8) = 0;
     self[0xac] = 0;
@@ -48,7 +49,7 @@ int fn_80199844(char *self, int a, int b) {
     }
     fn_8019AB9C(self, 1.0f);
     if (fn_80166CB8(*(void **)(self + 0x78), 3)) {
-        fn_80164D88(0, 0, 1.0f, lbl_80555D30, 1);
+        fn_80164D88(0, 0, lbl_8055B4D4, lbl_80555D30, 1);
     }
     return 1;
 }
