@@ -2165,11 +2165,21 @@ void BTA_HhGetAclQueueInfo(void)
     }
 }
 
-extern void bta_hh_api_enable(void);
-extern void bta_hh_api_disable(void);
-extern void bta_hh_disc_cmpl(void);
-extern void bta_hh_get_acl_q_info(void);
-extern void *bta_hh_find_cb(unsigned char *);
+void bta_hh_api_enable(void);
+void bta_hh_api_disable(void);
+void bta_hh_disc_cmpl(void);
+void bta_hh_get_acl_q_info(void);
+static unsigned char *bta_hh_find_cb(unsigned char *p_bda)
+{
+    int i;
+    unsigned char *p = bta_hh_cb;
+
+    for (i = 0; i < 0x10; i++, p += 0x20) {
+        if (memcmp(p + 0x10, p_bda, 6) == 0)
+            return p + 0x10;
+    }
+    return 0;
+}
 extern char lbl_804C9814[];
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
 {
@@ -2596,9 +2606,10 @@ int BTM_ReadLinkQuality(unsigned char *p, int v)
     acl = btm_cb + 0x34;
     for (i = 0; i < 4; i++, acl += 0x11c) {
         if (acl[0x119]) {
-            if (memcmp(acl + 8, p, 6) == 0) {
-                goto found;
+            if (memcmp(acl + 8, p, 6) != 0) {
+                continue;
             }
+            goto found;
         }
     }
     acl = 0;
