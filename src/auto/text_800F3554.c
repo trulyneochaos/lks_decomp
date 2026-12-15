@@ -6,8 +6,8 @@ extern void OSReport(const char *, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_80332888(void *);
 int fn_80330D88(void *, int);
-void fn_8033A570(void *, void *, unsigned short *, unsigned short *, int *, int *, int *, void *);
-void fn_8033A734(void *, void *, unsigned short *, unsigned short *, int *, int *, int *, void *);
+void fn_8033A570(void *, void *, unsigned short *, unsigned short *, int *, int *, int *, int *);
+void fn_8033A734(void *, void *, unsigned short *, unsigned short *, int *, int *, int *, int *);
 void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
 void GXInitTexObjCI(void *, void *, unsigned short, unsigned short, int, int, int, int, unsigned int);
 int fn_800F3554(void *obj, int idx, int param) {
