@@ -380,7 +380,6 @@ extern void fn_803800A8(void *, void *, void *);
 extern void fn_80380020(void *, const void *, const void *);
 extern void fn_8037E3A0(void *, void *);
 extern void fn_80371924(void *);
-extern float *fn_8037FE34_r(void *, float, float, float) __attribute__((alias("fn_8037FE34")));
 }
 typedef struct M34 { float m[12]; } M34;
 void fn_803711D4(char *self)
