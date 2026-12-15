@@ -13,29 +13,28 @@ static inline void fn_802748A0_lock(IntrLock *l) { l->level = OSDisableInterrupt
 extern char lbl_80479B70[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern int OSDisableInterrupts(void);
+extern char *voice_time(int *o, unsigned int v);
 extern void OSRestoreInterrupts(int);
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void *fn_802734AC(void **p);
 int fn_802748A0(char *self)
 {
-    int *pe;
-    int level;
-    char *sound;
+    int lock[1];
+    char *p;
     char *voice;
     unsigned int start;
     unsigned int end;
     int v;
 
-    pe = &level;
-    *pe = OSDisableInterrupts();
+    *lock = OSDisableInterrupts();
     if (*(int *)(self + 0x10) == 0) {
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(lock[0]);
         return 0;
     }
     start = 0;
-    sound = *(char **)self;
-    if (sound != 0)
-        start = (*(unsigned short *)(sound + 0xa2) << 16) + *(unsigned short *)(sound + 0xa4);
+    p = *(char **)self;
+    if (p != 0)
+        start = (*(unsigned short *)(p + 0xa2) << 16) + *(unsigned short *)(p + 0xa4);
     voice = (char *)fn_802734AC((void **)GetInstance__Q44nw4r3snd6detail9AxManagerFv());
     v = 0;
     if (voice != 0)
@@ -69,9 +68,9 @@ int fn_802748A0(char *self)
         break;
     }
     if (start <= (unsigned int)v && (unsigned int)v < end) {
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(lock[0]);
         return 1;
     }
-    OSRestoreInterrupts(level);
+    OSRestoreInterrupts(lock[0]);
     return 0;
 }
