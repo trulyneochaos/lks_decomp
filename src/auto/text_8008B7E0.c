@@ -32,8 +32,8 @@ int fn_8008B7E0(char *self, char *arg)
         *(int *)(self + 4) = 2;
         break;
     case 2:
-        *(float *)(self + 0x14) = ((float (*)(void *))(*p)->unkC)(*p);
         *(float *)(self + 0x10) = lbl_80558B80;
+        *(float *)(self + 0x14) = ((float (*)(void *))(*p)->unkC)(*p);
         break;
     case 3:
         *(float *)(self + 0x10) = *(float *)(self + 0x10) + ((float (*)(void *))(*p)->unkC)(*p);
