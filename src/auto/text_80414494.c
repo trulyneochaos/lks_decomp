@@ -3483,7 +3483,6 @@ void DisconnectCallback(int index, int channel)
 
 extern unsigned char _scArray[];
 extern unsigned char _scFlush;
-extern void WPADControlLed(int, int, void (*)(int, int));
 void DisconnectCallback(int, int);
 void WPADDisconnect(int index)
 {
