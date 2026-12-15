@@ -1445,8 +1445,21 @@ int LCQueueWait(unsigned int n)
 
 void __OSLoadFPUContext(unsigned char *ctx)
 {
+    int i;
+
     if (*(unsigned short *)(ctx + 0x1A2) & 1) {
-        *(volatile double *)0xCC000000; /* placeholder removed below */
+        {
+            double fpscr = *(double *)(ctx + 0x190);
+            __mtfsf(0xFF);
+        }
+        if (PPCMfhid2() & 0x20000000) {
+            for (i = 0; i < 32; i++) {
+                ((double *)ctx)[0x1C8 / 8 + i] = ((double *)ctx)[0x1C8 / 8 + i];
+            }
+            for (i = 0; i < 32; i++) {
+                ((double *)ctx)[i] = ((double *)ctx)[i];
+            }
+        }
     }
 }
 
@@ -1648,6 +1661,27 @@ int fn_8039B9EC(char* buf, int argc, unsigned int* argv) {
         q[-1] = n;
         *(unsigned int*)(buf + 8) = (char*)q - 4 - buf;
     }
+    return 1;
+}
+
+int Utf16ToArg(unsigned char *dst, const unsigned char *src) {
+    int i;
+    int hex;
+    if (src == 0) return 0;
+    for (i = 0; i < 2; i++) {
+        hex = (i & 1) ? (src[0] & 0x0F) : ((int)(signed char)src[0] & (0x0F << 4));
+        hex = (int)(signed char)hex >> ((i & 1) ? 0 : 4);
+        if (hex >= 0 && hex < 10) {
+            dst[i] = hex + '0';
+        } else if (hex >= 10 && hex < 16) {
+            dst[i] = hex + 'W';
+        } else {
+            return 0;
+        }
+        if ((src[0] & 0x80) == 0) src++;
+    }
+    if (src[1] == 0 && src[0] == 0) return 0;
+    dst[2] = 0;
     return 1;
 }
 
@@ -2423,6 +2457,18 @@ int DVDClose(void *self);
 
 extern void OSPanic(const char*, int, const char*, ...);
 extern char lbl_804B2BA0[];
+typedef struct {
+    char gpr;
+    char fpr;
+    char reserved[2];
+    char *input_arg_area;
+    char *reg_save_area;
+} __va_list_struct;
+typedef __va_list_struct va_list[1];
+extern void __builtin_va_info(void *);
+extern void vprintf(const char *, va_list);
+#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
+#define va_end(ap) ((void)0)
 extern int DVDReadAbsAsyncPrio(int, int, int, int, void*, int);
 extern void cbForReadAsync(void);
 extern char lbl_804C0198[];
