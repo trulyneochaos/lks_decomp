@@ -26,7 +26,7 @@ typedef struct { void *p[4]; } NameTable;
 typedef struct { float v[3]; } Vec3;
 typedef struct { float m[12]; } Mtx;
 typedef struct { float f[3]; float pad; } F4;
-typedef struct { void *p[33]; unsigned char b[4]; } Big;
+typedef struct { void *p[1]; unsigned char b[4]; } Big;
 typedef struct { Vec3 v; float w; } Pos;
 
 int fn_801E53E0(char *self)
@@ -38,9 +38,10 @@ int fn_801E53E0(char *self)
     Big unused;
     NameTable names;
     char buf[64];
+    Pos p1;
+    Pos p2;
+    Pos p3;
     Vec3 v1;
-    Vec3 v2;
-    Vec3 v3;
     float val;
     unsigned char byte;
 
@@ -59,23 +60,24 @@ int fn_801E53E0(char *self)
         OSReport(lbl_80555040);
         val = lbl_8055BED4;
     }
-    unused = *(Big *)out1.m;
+    unused = *(Big *)axis1.v;
     out1.m[4] = val;
     fn_800ED08C(v1.v, axis1.v, axis2.v, &matrix, 1);
-    v2 = *(Vec3 *)v1.v;
-    v3 = *(Vec3 *)out1.m;
-    out1.m[6] = *(float *)((char *)&matrix + 0x0c);
-    out1.m[7] = *(float *)((char *)&matrix + 0x10);
-    out1.m[8] = *(float *)((char *)&matrix + 0x18);
-    out1.m[9] = *(float *)((char *)&matrix + 0x1c);
-    byte = *((unsigned char *)&unused + 0x100);
+    p1.v = *(Vec3 *)v1.v;
+    p2.v = *(Vec3 *)out1.m;
+    p3.v = *(Vec3 *)(out1.m + 3);
+    out1.m[6] = out1.m[0];
+    out1.m[7] = out1.m[1];
+    out1.m[8] = out1.m[3];
+    out1.m[9] = out1.m[3];
+    byte = unused.b[0];
     if (*(int *)self == 3 && *(void **)(self + 4) != 0) {
         if (*(int *)(*(void **)(self + 4)) == 0) {
             *(int *)((char *)*(void **)(self + 4) + 4) = byte;
         }
     }
-    fn_8012381C(v1.v, self + 8);
-    fn_8012381C(v2.v, self + 0x20);
-    fn_8012381C(v3.v, self + 0x38);
+    fn_8012381C(p1.v.v, self + 8);
+    fn_8012381C(p2.v.v, self + 0x20);
+    fn_8012381C(p3.v.v, self + 0x38);
     return 1;
 }
