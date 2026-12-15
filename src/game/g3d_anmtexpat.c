@@ -425,11 +425,12 @@ extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 #pragma pop
 
+extern float lbl_8055E3B0, lbl_80556A68;
+
 // --- auto/text_803048C4.c
 #pragma push
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-extern float lbl_8055E3B0, lbl_80556A68;
 void fn_802F89E0(float *p, float x);
 #pragma inline_depth off
 typedef unsigned char u8;
