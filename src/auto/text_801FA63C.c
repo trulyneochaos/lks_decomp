@@ -18,12 +18,12 @@ void OSReport(const char *, ...);
 void sprintf(char *, const char *, ...);
 static void fmt801FA63C(char *buf, int idx)
 {
-    const char *b[4];
+    int b[4];
 
-    b[0] = lbl_80473900[0];
-    b[1] = lbl_80473900[1];
-    b[2] = lbl_80473900[2];
-    b[3] = lbl_80473900[3];
+    b[0] = ((int *)lbl_80473900)[0];
+    b[1] = ((int *)lbl_80473900)[1];
+    b[2] = ((int *)lbl_80473900)[2];
+    b[3] = ((int *)lbl_80473900)[3];
     sprintf(buf, lbl_8049D6D8, b[idx]);
     if (lbl_805575D8 != 0)
         ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
