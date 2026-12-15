@@ -21,11 +21,14 @@ extern "C" VObj *fn_80050844(void *, int);
 extern "C" void *fn_8007F794(void *, char *);
 extern "C" float fn_8008538C(void *);
 
-#pragma optimization_level 3
+static inline void Clr(VObj *o)
+{
+    o->f68(0, lbl_8046361D + 0xd1b);
+}
 static inline void ClearBoth(VObj *a, VObj *b)
 {
-    a->f68(0, lbl_8046361D + 0xd1b);
-    b->f68(0, lbl_8046361D + 0xd1b);
+    Clr(a);
+    Clr(b);
 }
 
 extern "C" void fn_800D4970(char *self, VObj *a, VObj *b)
