@@ -3,7 +3,23 @@ extern unsigned char _speakerVolume;
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
-typedef struct { unsigned char data[8]; } LaytMaterialInfo_8043CEA8;
+typedef struct {
+    unsigned char pad0[0xc];
+    float padF[4];
+    unsigned short fieldCount;
+    unsigned short pad1e;
+    unsigned char pad20[8];
+} LaytMaterialInfo_8043CEA8;
+
+typedef struct {
+    unsigned short pad0;
+    unsigned short pad2;
+    unsigned int pad4;
+    unsigned char pad8[4];
+    unsigned short count;
+    unsigned short pad12;
+    unsigned int pad14;
+} LaytMaterialInfo_8043CEA8_B;
 
 // --- auto/text_803D0CAC.c
 #pragma push
