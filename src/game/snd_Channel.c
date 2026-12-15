@@ -55,13 +55,14 @@ void fn_8027BAC0(char *self)
         cur = node;
         node = *(char **)node;
         if (cur == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F54_BCA0, 0x23d, lbl_804A8F30_BCA0);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F54, 0x23d, lbl_804A8F30);
         }
-        fn_8027BE34_BCA0(cur - 0xf4, 1);
+        fn_8027BE34(cur - 0xf4, 1);
     }
     if (*(int *)(self + 4) != 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047A358, 0x4d, lbl_8047A358 + 0x10);
     }
+    /* */
     fn_80280528(self, *(int *)(self + 0x18), *(int *)(self + 0x1c));
     *(unsigned char *)(self + 0x10) = 0;
     OSRestoreInterrupts(level);
@@ -317,21 +318,20 @@ extern void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
 void fn_8027C924(char *self, int kind, char *unit)
 {
     int flag;
-    char *p;
-    void (**vt)(void *, void *);
 
     if (unit == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047A358, 0x219, lbl_8047A358 + 0x65);
     }
     switch (kind) {
     case 0:
-        fn_80299908(self);
-        flag = 3;
-        break;
     case 1:
         flag = 1;
         break;
     case 2:
+        fn_80299908(self);
+        flag = 3;
+        break;
+    case 3:
         fn_80299908(self);
         flag = 2;
         break;
@@ -339,12 +339,12 @@ void fn_8027C924(char *self, int kind, char *unit)
         flag = 1;
         break;
     }
-    if (*(void (**)(void *, int))(unit + 0xdc) != 0) {
-        (*(void (**)(void *, int))(unit + 0xdc))(unit, flag);
+    if (*(void (**)(void *, int, void *))(unit + 0xdc) != 0) {
+        (*(void (**)(void *, int, void *))(unit + 0xdc))(unit, flag, *(void **)(unit + 0xe0));
     }
     if (*(void **)(unit + 0xe4) != 0) {
-        p = *(char **)(unit + 0xe4);
-        vt = *(void (***)(void *, void *))p;
+        char *p = *(char **)(unit + 0xe4);
+        void (**vt)(void *, void *) = *(void (***)(void *, void *))p;
         vt[3](p, *(void **)(unit + 0xe8));
     }
     *(int *)(unit + 0xec) = 0;
@@ -367,7 +367,9 @@ void fn_8027C924(char *self, int kind, char *unit)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
     }
     Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DFA18 + 4, unit + 0xf4);
-    FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, unit);
+    if (unit != 0) {
+        FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, unit);
+    }
 }
 
 #pragma pop
