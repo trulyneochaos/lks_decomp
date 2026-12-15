@@ -20,16 +20,12 @@ typedef struct {
     float max_lod;
 } ResTexData;
 
+#define TEXOBJ_ASSERT(x, file, line) \
+    ((x) ? 0 : Panic__Q24nw4r2dbFPCciPCce(file, line, lbl_8049BD90, &lbl_80555744, &lbl_80556D68))
+
 typedef struct {
     ResTexData *pData;
 } Obj;
-
-static int chk(Obj *self)
-{
-    if (self->pData == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049BDB0, 0x26, lbl_8049BD90, &lbl_80555744, &lbl_80556D68);
-    return 1;
-}
 
 int fn_8033A570(Obj *self, void **ppTexData, unsigned short *pWidth, unsigned short *pHeight,
                 unsigned int *pFormat, float *pMinLod, float *pMaxLod, unsigned char *pMipMap)
@@ -64,6 +60,6 @@ int fn_8033A570(Obj *self, void **ppTexData, unsigned short *pWidth, unsigned sh
     if (pMaxLod)
         *pMaxLod = p->max_lod;
     if (pMipMap)
-        *pMipMap = (p->mipmap_level & 0x80000000u) != 0;
+        *pMipMap = (p->mipmap_level & 1) != 0;
     return 1;
 }
