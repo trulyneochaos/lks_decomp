@@ -14,4 +14,4 @@ extern int fn_80122A28(char*, int, int);
 extern void* fn_800AEE70(void);
 extern void* fn_800B4634(void*, int);
 extern void fn_800EC8F4(void*, void*);
-extern int fn_800ED160(float*, float*, float);
+extern int fn_800ED160(float*, char*, float);
