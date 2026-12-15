@@ -8,7 +8,7 @@ extern char lbl_80470E6C[];
 extern char lbl_80470EAA[];
 extern float lbl_8055B748;
 extern float lbl_8055B74C;
-extern void __ptmf_scall(void *, int, void *);
+extern "C" void __ptmf_scall(void *, int, void *);
 extern int rand(void);
 extern void fn_8004AF20(void *);
 extern int fn_8029EF30(void *, int);
