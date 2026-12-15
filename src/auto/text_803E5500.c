@@ -1561,9 +1561,12 @@ int SCReloadConfFileAsync(unsigned char *buf, unsigned int size, void *callback)
     ItemIDOffsetTblOffset_80558358 = 0;
     ItemNumTotal_80558350 = 0;
     ItemRestSize_8055834C = 0;
-    return NANDPrivateOpenAsync(*(void **)(Control_80510200 + 0x164 + ((unsigned char *)Control_80510200)[0x15a] * 4),
-                                Control_80510200 + 8, 1,
-                                (void *)OpenCallbackFromReload, (void **)(Control_80510200 + 0x94));
+    {
+        unsigned char *base = (unsigned char *)Control_80510200;
+        return NANDPrivateOpenAsync(*(void **)(base + 0x164 + base[0x15a] * 4),
+                                    base + 8, 1,
+                                    (void *)OpenCallbackFromReload, (void **)(base + 0x94));
+    }
 }
 
 extern void ReadCallbackFromReload(int);
@@ -1768,7 +1771,7 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
         if (item.type == len) {
             if (memcmp(data, item.item_data, item.length) != 0) {
                 memcpy(item.item_data, data, item.length);
-                *DirtyFlag_8055835D = 1;
+                DirtyFlag_8055835D[0] = 1;
                 result = 1;
             }
         } else {
@@ -1780,6 +1783,9 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
     return result;
 }
 extern unsigned char DirtyFlag_8055835D[];
+extern unsigned char lbl_805573B8[];
+extern unsigned char lbl_805573C0[];
+extern int ParseConfBuf(void*, void*);
 extern int UnpackItem(void*, void*);
 extern void* memcpy(void*, const void*, unsigned long);
 #pragma push
