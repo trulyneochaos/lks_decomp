@@ -44,8 +44,11 @@ typedef struct {
 extern float lbl_8055D04C;
 extern float lbl_8055D068;
 extern float lbl_8055D06C;
-static inline void PSVECSubtract(const Vec *a, const Vec *b, Vec *out)
+static inline void PSVECSubtract(const void *pa, const void *pb, void *po)
 {
+    const Vec *a = (const Vec *)pa;
+    const Vec *b = (const Vec *)pb;
+    Vec *out = (Vec *)po;
     out->x = a->x - b->x;
     out->y = a->y - b->y;
     out->z = a->z - b->z;
