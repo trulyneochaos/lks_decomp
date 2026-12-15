@@ -11,9 +11,9 @@ struct ObjVt {
     ObjGet2Fn get2;
 };
 struct Obj {
-    void *vtable; /* 0x0 */
-    char pad4[0x7c];
-    char inner[0x3c0]; /* 0x80 */
+    char pad0[0xa0];
+    struct ObjVt *vt;
+    char pad2[0x5c0];
 };
 
 
