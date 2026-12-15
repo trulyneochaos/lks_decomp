@@ -1668,6 +1668,7 @@ unsigned int AIGetDSPSampleRate(void)
 void AIInit(unsigned int *stack)
 {
     unsigned int t;
+    unsigned int z = 0;
     int enabled;
 
     if ((int)__AI_init_flag == 1) {
@@ -1675,19 +1676,19 @@ void AIInit(unsigned int *stack)
     }
     OSRegisterVersion(__AIVersion);
     t = (*(unsigned int *)0x800000F8 / 4) / 125000;
-    bound_32KHz = 0;
-    bound_48KHz = 0;
-    min_wait = 0;
-    max_wait = 0;
-    buffer = 0;
+    bound_32KHz = z;
+    bound_48KHz = z;
+    min_wait = z;
+    max_wait = z;
+    buffer = z;
     lbl_80558064 = (t * 31524) / 8000;
     lbl_8055805C = (t * 42024) / 8000;
     lbl_80558054 = (t * 42000) / 8000;
     lbl_8055804C = (t * 63000) / 8000;
     lbl_80558044 = (t * 3000) / 8000;
     *(volatile unsigned int *)0xCD006C00 &= ~0x15;
-    *(volatile unsigned int *)0xCD006C04 = 0;
-    *(volatile unsigned int *)0xCD006C0C = 0;
+    *(volatile unsigned int *)0xCD006C04 = z;
+    *(volatile unsigned int *)0xCD006C0C = z;
     *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~0x20) | 0x20;
     if ((((*(volatile unsigned int *)0xCD006C00 >> 6) & 1) ^ 1) != 0) {
         *(volatile unsigned int *)0xCD006C00 &= ~0x40;
@@ -1916,8 +1917,8 @@ void __AXAuxInit(void)
 {
     int i;
     unsigned int *c = (unsigned int *)((char *)__AXBufferAuxA + 0x2400);
-    unsigned int *b = (unsigned int *)((char *)__AXBufferAuxA + 0x1200);
     unsigned int *a = (unsigned int *)((char *)__AXBufferAuxA + 0);
+    unsigned int *b = (unsigned int *)((char *)__AXBufferAuxA + 0x1200);
 
     __AXCallbackAuxA = 0;
     __AXCallbackAuxB = 0;
@@ -2413,6 +2414,7 @@ extern unsigned int __AXSpbAux3, __AXSpbAux2, __AXSpbAux1, __AXSpbAux0, __AXSpbM
 #define __AXSpbAux2_80558134 __AXSpbAux2
 #define __AXSpbAux3_80558130 __AXSpbAux3
 extern char __s_AXPB[], __s_AXITD[], __s_AXVPB[];
+typedef struct { char pad[0x52]; short al; short aal; short abl; short acl; short ar; short aar; short abr; short acr; short as; short aas; short abs; short acs; char pad2[0x90]; short main0; short main1; short main2; short main3; short aux0; short aux1; short aux2; short aux3; } AXDepopVoicePB;
 void __AXSPBInit(void)
 {
     __AXSpbAux3 = 0;
