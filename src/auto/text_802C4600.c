@@ -16,15 +16,18 @@ struct CompareObj {
     virtual void v9();
     virtual int getType();
     int f0;
-    char pad[0x18];
-    char str[0x1c];
-    int f3c, f40, f44;
+    char *str;
+    struct {
+        int a, b, c;
+    } *p;
+    unsigned char f8;
 };
 
 typedef struct {
     char pad[0x19];
     unsigned char f19;
-    char str[8];
+    char pad2[6];
+    char str[0x1c];
     int f3c;
     int f40;
     int f44;
@@ -38,14 +41,14 @@ extern "C" int fn_802C4600(Obj *self, CompareObj *other)
         return 0;
     if (other->getType() != 8)
         return 0;
-    if (self->f3c != other->f3c)
+    if (self->f3c != other->p->a)
         return 0;
-    if (self->f40 != other->f40)
+    if (self->f40 != other->p->b)
         return 0;
-    if (self->f44 != other->f44)
+    if (self->f44 != other->p->c)
         return 0;
     if (strcmp(self->str, other->str) != 0)
         return 0;
-    other->f0 = 1;
+    other->f8 = 1;
     return 1;
 }
