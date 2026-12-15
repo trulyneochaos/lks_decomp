@@ -42,6 +42,7 @@ extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" char lbl_804976A7[];
 extern "C" char lbl_80497674[];
 extern "C" const float lbl_8055E6E0;
+extern "C" const float lbl_8055E5C0;
 #pragma cplusplus on
 extern "C" const float lbl_8055E5C0;
 #pragma cplusplus on
