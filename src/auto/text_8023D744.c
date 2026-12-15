@@ -8,7 +8,9 @@ void fn_8023CC60(void *, void *, void *, int);
 int fn_8023CF28(void *, void *);
 void *fn_8023D820(void *);
 void *fn_800733DC(int, void *);
+void fn_803C7660(int, int, int) __attribute__((noreturn));
 extern char lbl_804775C0[];
+#pragma cplusplus on
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
