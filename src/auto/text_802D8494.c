@@ -31,6 +31,8 @@ extern int fn_80052F60(float a, float b);
 extern void fn_8004BDD0(void *p);
 extern void fn_802D80F4(char *p, void *a, int *b, float scale, int c);
 #pragma force_active on
+#pragma sdata2_threshold 0
+#pragma sdata2_threshold 8
 void fn_802D8494(void *a, int *b, float scale)
 {
     char *o;
