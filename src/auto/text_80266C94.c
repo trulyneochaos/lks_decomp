@@ -7,7 +7,7 @@ extern int lbl_805575D8;
 extern int lbl_805575DC;
 typedef struct { int n[4]; } NameTbl;
 extern NameTbl lbl_804786E8;
-extern char fn_80122A28(char *, int, int);
+extern int fn_80122A28(char *, int, int);
 extern void fn_800EC8F4(int *, int *);
 extern void *fn_800B4634(void *, int);
 extern void *fn_800AEE70(void);
