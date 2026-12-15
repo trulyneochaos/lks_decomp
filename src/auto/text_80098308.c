@@ -63,20 +63,3 @@ void fn_80098308(char *self, char *other)
         *flag = 0;
     }
 }
-typedef struct Vec { float x, y, z; } Vec;
-
-typedef struct Self {
-    char pad0[4];
-    unsigned char flag;
-    char pad1[7];
-    float f_c;
-    float f_10;
-    char pad2[0x10];
-    Vec dir;
-    char pad3[4];
-    char pad4[0x10];
-    unsigned char grow;
-    float f_38;
-    float f_3c;
-    unsigned char flag2;
-} Self;
