@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } V3;
 typedef float f32x2 __attribute__((vector_size(8)));
+static inline f32x2 vec2sub(f32x2 a, f32x2 b) { return a - b; }
 typedef struct { V3 v; float w; } V4;
 
 extern void *fn_802CC0A0(void);
