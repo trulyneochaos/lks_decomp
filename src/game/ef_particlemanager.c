@@ -365,6 +365,7 @@ chk7:
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, line, msg, val);
 }
 
+
 static void fn_803770D4_scale(unsigned char *c, char *self)
 {
     c[0] = (unsigned char)((c[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
