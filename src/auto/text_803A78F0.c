@@ -2356,57 +2356,57 @@ extern double sqrt(double x);
 
 void C_QUATMtx(Quaternion* r, const float (*m)[4])
 {
-    float *pm = (float*)m;
+    const float* pm = (const float*)m;
     float *rp = (float*)r;
-    float trace = pm[0] + pm[5] + pm[10];
+    float trace = m[0][0] + m[1][1] + m[2][2];
     float s;
-    int i, j, k;
+    int i, j, k, x, y, z;
     int t[3];
 
     if (trace > lbl_8055EF8C) {
         s = sqrt(one_8055EF88 + trace);
-        rp[3] = lbl_8055EF90 * s;
+        r->w = lbl_8055EF90 * s;
         s = lbl_8055EF90 / s;
-        rp[0] = (pm[9] - pm[6]) * s;
-        rp[1] = (pm[2] - pm[8]) * s;
-        rp[2] = (pm[4] - pm[1]) * s;
+        r->x = (m[2][1] - m[1][2]) * s;
+        r->y = (m[0][2] - m[2][0]) * s;
+        r->z = (m[1][0] - m[0][1]) * s;
     } else {
         i = 0;
-        if (pm[5] > pm[0]) i = 1;
-        if (pm[10] > pm[i * 4 + i]) i = 2;
+        if (m[1][1] > m[0][0]) i = 1;
+        if (m[2][2] > i0(m, i)) i = 2;
         j = t[i] = (i + 1) % 3;
         k = t[j] = (i + 2) % 3;
-        s = sqrt(one_8055EF88 + (pm[i * 4 + i] - (pm[j * 4 + j] + pm[k * 4 + k])));
+        x = t[k]; y = t[i]; z = t[j];
+        s = sqrt(one_8055EF88 + (pm[x * 5] - (pm[y * 5] + pm[z * 5])));
         s = lbl_8055EF90 / s;
-        rp[i] = lbl_8055EF90 * s;
-        rp[j] = (pm[i * 4 + j] + pm[j * 4 + i]) * s;
-        rp[k] = (pm[k * 4 + i] + pm[i * 4 + k]) * s;
-        rp[3] = (pm[k * 4 + j] - pm[j * 4 + k]) * s;
+        rp[x] = lbl_8055EF90 * s;
+        rp[y] = (pm[x * 4 + y] + pm[y * 4 + x]) * s;
+        rp[z] = (pm[z * 4 + x] + pm[x * 4 + z]) * s;
+        r->w = (pm[z * 4 + y] - pm[y * 4 + z]) * s;
     }
 }
 
 #pragma fp_contract off
 void C_QUATSlerp(const Quaternion* p, const Quaternion* q, Quaternion* r, float t) {
-    float scale = one_8055EF88;
+    float scale = 1.0f;
     float sinT, sinT2, cosT;
-    float dot = p->x * q->x + p->y * q->y + p->z * q->z + p->w * q->w;
+    float dot = ((p->x * q->x + p->y * q->y) + p->z * q->z) + p->w * q->w;
 
-    if (dot < lbl_8055EF8C) {
+    if (dot < 0.0f) {
         dot = -dot;
         scale = -scale;
-        if (dot > lbl_8055EF94) {
+        if (dot <= 0.99999f) {
             float theta = (float)acos(dot);
             sinT = (float)sin(theta);
-            cosT = (float)sin((one_8055EF88 - t) * theta) / sinT;
+            cosT = (float)sin((1.0f - t) * theta) / sinT;
             scale = scale * ((float)sin(t * theta) / sinT);
-            t = theta;
         } else {
             scale = scale * t;
-            t = one_8055EF88 - t;
+            t = 1.0f - t;
         }
     } else {
         scale = scale * t;
-        t = one_8055EF88 - t;
+        t = 1.0f - t;
     }
 
     r->x = t * p->x + scale * q->x;
