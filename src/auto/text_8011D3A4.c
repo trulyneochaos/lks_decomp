@@ -3,7 +3,8 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern unsigned char fn_800EC75C(void *, int);
+typedef struct Vec { float x, y, z; } Vec;
+extern int fn_800EC75C(void *, int);
 extern float fn_800EC8F4(void *, float *);
 extern char *fn_800AEE70(void);
 extern int fn_800B8370(void *, int);
@@ -16,17 +17,19 @@ void fn_8011D3A4(void *self)
 {
     float dist;
     float best;
-    float d[3];
     float p[3];
+    float d[3];
     void *entry;
     int i;
     char *base;
 
     if (fn_800EC75C(self, 1) != 4)
         return;
-    base = fn_800AEE70();
-    if ((int)(*(unsigned short *)(base + 0x78a0) + fn_800B8370(fn_800AEE70(), 0x1c)) <= 0)
-        return;
+    {
+        int a = *(unsigned short *)(fn_800AEE70() + 0x78a0);
+        if ((int)(a + fn_800B8370(fn_800AEE70(), 0x1c)) <= 0)
+            return;
+    }
     best = 999.0f;
     base = fn_800AEE70();
     for (i = 0; i < 0x40; i++) {
@@ -34,11 +37,11 @@ void fn_8011D3A4(void *self)
         if (entry == 0)
             continue;
         fn_800EC8F4(self, p);
-        ((void (*)(void *, float *))(*(void ***)entry)[6])(entry, d);
-        d[0] -= p[0];
-        d[1] -= p[1];
-        d[2] -= p[2];
-        dist = PSVECMag(d);
+        ((void (*)(void *, float *))(*(void ***)entry)[6])(entry, p);
+        p[0] -= d[0];
+        p[1] -= d[1];
+        p[2] -= d[2];
+        dist = PSVECMag(p);
         if (!(dist < 2.5625))
             continue;
         if (!(dist < best))
