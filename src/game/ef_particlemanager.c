@@ -178,7 +178,7 @@ extern char lbl_804F0B38[];
 extern const float lbl_8055ECB0;
 extern const float lbl_8055ECB4;
 
-static int fn_803770D4_check(unsigned int a)
+static inline int fn_803770D4_check(unsigned int a)
 {
     int r5 = 1;
     int r6 = 1;
@@ -186,30 +186,40 @@ static int fn_803770D4_check(unsigned int a)
     int r8 = 1;
     int r9 = 1;
     int r10 = 1;
+    int b = 0;
 
-    if ((a & 0xFF000000) != 0x80000000 && (a & 0xFF800000) != 0x81000000)
+    if ((a & 0x80000000) == 0)
         r10 = 0;
-    if (r10 != 0) goto chk2;
-    if ((a & 0xF8000000) != 0x90000000)
+    if ((a & 0x7f000000) != 0x01000000)
+        r10 = 0;
+    if (r10 != 0)
+        goto chk2;
+    if ((a & 0x70000000) != 0x10000000 || ((a & 0x80000000) == 0))
         r9 = 0;
-chk2:
-    if (r9 != 0) goto chk3;
-    if ((a & 0xFF000000) != 0x40000000)
+    if (r9 != 0)
+        goto chk3;
+    if ((a & 0x40000000) == 0)
         r8 = 0;
-chk3:
-    if (r8 != 0) goto chk4;
-    if ((a & 0xFF800000) != 0x3F000000)
+    if (r8 != 0)
+        goto chk4;
+    if ((a & 0x3f000000) != 0x01000000)
         r7 = 0;
-chk4:
-    if (r7 != 0) goto chk5;
-    if ((a & 0xF8000000) != 0x30000000)
+    if (r7 != 0)
+        goto chk5;
+    if ((a & 0x30000000) != 0x10000000)
         r6 = 0;
-chk5:
-    if (r6 != 0) goto chk6;
-    if ((a & 0xFFFFC000) != 0x20000000)
+    if (r6 != 0)
+        goto chk6;
+    if ((a & 0x20000000) == 0)
         r5 = 0;
+chk2:
+chk3:
+chk4:
+chk5:
 chk6:
-    return r5;
+    if (r5 != 0)
+        b = 1;
+    return b;
 }
 
 static void fn_803770D4_scale(unsigned char *c, char *self)
