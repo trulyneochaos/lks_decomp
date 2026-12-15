@@ -1832,10 +1832,13 @@ extern unsigned int flushFlag3in1_80558004;
 extern unsigned int NextBufAddr_80557FCC;
 extern unsigned char lbl_804F7000[];
 extern unsigned int lbl_80557FAC;
+extern unsigned int NextBufAddr_80557F77D0;
 void VIFlush(void)
 {
     int enabled;
     unsigned int zero;
+    unsigned long long mask;
+    unsigned int ch;
     unsigned int hi;
     unsigned int lo;
     int idx;
@@ -1844,29 +1847,29 @@ void VIFlush(void)
     zero = 0;
     shdwChangeMode_80557FA0 = shdwChangeMode_80557FA0 | changeMode_80557F90;
     changeMode_80557F90 = zero;
-    hi = shdwChanged_80557FA8;
+    ch = shdwChanged_80557FA8;
     lo = lbl_80557FAC;
-    shdwChanged_80557FA8 = hi | changed;
+    shdwChanged_80557FA8 = ch | changed;
     lbl_80557FAC = lo | lbl_80557F9C;
-    while (shdwChanged_80557FA8 | lbl_80557FAC) {
-        hi = shdwChanged_80557FA8;
-        lo = lbl_80557FAC;
-        lo = lo & -1;
+    while (changed | lbl_80557F9C) {
+        hi = changed;
+        lo = lbl_80557F9C;
         if ((int)__cntlzw(hi) < 32) {
             idx = __cntlzw(hi);
         } else {
+            lo = lo & -1;
             idx = __cntlzw(lo) + 32;
         }
         *(unsigned short *)(lbl_804F7000 + idx * 2) = *(unsigned short *)(lbl_804F7000 + 0x78 + idx * 2);
-        hi = 1;
-        lo = 0;
-        __shl2i(hi, lo, 63 - idx);
+        mask = 1ULL << (63 - idx);
+        changed = (mask >> 32) & (changed ^ 0xffffffff);
+        lbl_80557F9C = (unsigned int)mask & (lbl_80557F9C ^ 0xffffffff);
     }
     changed = changed | zero;
     lbl_80557F9C = lbl_80557F9C | zero;
     flushFlag_80558008 = 1;
     flushFlag3in1_80558004 = 1;
-    NextBufAddr_80557FCC = *(unsigned int *)(lbl_804F7000 + 0xf0 + 0x30);
+    NextBufAddr_80557F77D0 = *(unsigned int *)(lbl_804F7000 + 0xf0 + 0x30);
     OSRestoreInterrupts(enabled);
 }
 
@@ -2019,7 +2022,6 @@ extern unsigned int g_current_time_to_dim_80557FF8;
 extern unsigned int NEW_TIME_TO_DIMMING_80557F74;
 extern unsigned int CurrTvMode_80557FD0;
 extern func jumptable_804C203C[];
-static int VITvModeFromTable(void) { return CurrTvMode_80557FD0 <= 8 ? jumptable_804C203C[CurrTvMode_80557FD0]() : 1; }
 int VISetTimeToDimming(unsigned int time);
 int VISetTimeToDimming(unsigned int time)
 {
