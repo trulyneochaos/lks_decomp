@@ -3,7 +3,8 @@
 
 typedef struct { int a; int b; int pad1; char pad2[0x2c]; } S80270630;
 extern void fn_800CD058(void *, float, float);
-extern char lbl_80557568[];
+#define lbl_80557568 lbl_80557568_dummy
+extern char lbl_80557568_dummy[];
 extern const float lbl_8055CC48;
 extern const float lbl_8055CC50;
 extern const float lbl_8055CC54;
