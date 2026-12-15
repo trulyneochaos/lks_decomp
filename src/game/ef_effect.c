@@ -62,20 +62,6 @@ extern "C" int fn_8036CA04(void *self_, unsigned int mask)
 // --- auto/text_8036C814.c
 #pragma push
 #pragma cplusplus on
-typedef struct EfVtbl {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-} EfVtbl;
-
 typedef struct EfEffectC814 {
     char unk_0x0[0x20];
     void *unk_0x20;
@@ -83,6 +69,9 @@ typedef struct EfEffectC814 {
     unsigned short num;
     char unk_0x3e[2];
 } EfEffectC814;
+typedef struct EfVtbl {
+    void (*fn[11])(void);
+} EfVtbl;
 #pragma pop
 
 // --- auto/text_8036CA04.c
