@@ -21,8 +21,6 @@ typedef struct {
 
 static Sub *set_slot(Sub *s, int v)
 {
-    if (s->kind == 3 && s->value != 0 && *(int *)s->value == 0)
-        *(int *)((char *)s->value + 4) = v;
     return s;
 }
 
@@ -72,10 +70,12 @@ int fn_801FBEBC(Node *node, int *arg)
         v = ((ObjHdr *)(obj - 0xc))->v;
     }
     fn_800B4BD4(fn_800AEE70(), (void *)id);
-    set_slot(node->a, 0);
-    if (*arg > 2) {
-        set_slot(node->b, obj);
-        set_slot(node->c, v);
+    if (set_slot(node->a, 0)->kind == 3) {
+        if (*arg > 2) {
+            if (set_slot(node->b, obj)->kind == 3) {
+                set_slot(node->c, v)->kind = 3;
+            }
+        }
     }
     return 1;
 }
