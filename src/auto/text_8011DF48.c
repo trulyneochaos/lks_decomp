@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct VT { void (*f[64])(void *, int); } VT;
 extern void fn_80231580(void *, int);
 extern void fn_803953F0(void *);
 extern void fn_800503F8(void *);
