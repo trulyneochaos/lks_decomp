@@ -70,6 +70,7 @@ const char *fn_802FA928(G3dObj *self)
 // --- auto/text_802FA958.c
 #pragma push
 extern char lbl_80488F88[];
+extern char lbl_80488FE7[];
 void *fn_802FA958(void)
 {
     return lbl_80488F88;
