@@ -260,7 +260,7 @@ float fn_802FB874(unsigned char *self)
     return ((float *)(self + 0x1c))[0];
 }
 
-extern float lbl_8055E380, lbl_80556A68;
+extern float lbl_80556A68;
 void fn_802F89E0(float *p, float x);
 void fn_802FC0EC(unsigned char *self);
 void fn_802FB988(unsigned char *self)
