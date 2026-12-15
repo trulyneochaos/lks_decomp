@@ -164,10 +164,6 @@ int fn_8028DF90(char **p)
 #pragma push
 extern int fn_80289EE4(void *);
 extern int fn_80289F3C(void *, int, void *);
-extern void fn_802905CC(char *);
-extern void fn_80291204(char *, int);
-extern void fn_80291518(char *, char *);
-extern void fn_80291368(char *, int);
 extern void fn_803C7660();
 extern int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n);
 extern void fn_8045BED0(const char *, int, const char *, ...);
@@ -414,6 +410,48 @@ void InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(Unk8028FF54 *p, 
         if (a <= p->hdr->arr[i].unk0 && p->hdr->arr[i].unk0 <= b)
             p->hdr->arr[i].unk0 = 0;
     }
+}
+
+int fn_8028FFFC(int *self, char *p, int unused, int arg)
+{
+    int bank[4];
+    int ids[2];
+    int info[4];
+    int *arc;
+    int r;
+    int b;
+
+    if (IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)self[1]) == 0) {
+        return 0;
+    }
+    arc = (int *)self[1];
+    if (arc[4] == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x28f, lbl_8047D2B8 + 0x2cb);
+    }
+    arc = (int *)arc[4];
+    if (fn_80289F24(arc, *(int *)(p + 0xcc), info) == 0) {
+        return 0;
+    }
+    if (fn_80289F54(arc, info[1], ids) == 0) {
+        return 0;
+    }
+    r = fn_8028E04C((void *)self[1], ids[0]);
+    if (r == 0) {
+        return 0;
+    }
+    __ct__Q44nw4r3snd6detail4BankFPCv(bank, (void *)r);
+    b = (int)fn_8028E1A4((void *)self[1], ids[0]);
+    if (b == 0) {
+        __dt__Q44nw4r3snd6detail4BankFv(bank, -1);
+        return 0;
+    }
+    if (b == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80556570, 0x32, lbl_804AA298);
+    }
+    bank[3] = b;
+    r = fn_802788EC(bank, arg);
+    __dt__Q44nw4r3snd6detail4BankFv(bank, -1);
+    return r;
 }
 
 char lbl_8047D2B8[];
