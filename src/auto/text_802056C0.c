@@ -31,7 +31,8 @@ static int report(int idx, char *buf)
 int fn_802056C0(int *self)
 {
     int res;
-    char buf[64];
+    char buf1[64];
+    char buf2[64];
     int *p;
     int v;
 
@@ -46,13 +47,13 @@ int fn_802056C0(int *self)
     if (self[0] == 0) {
         res = *(int *)((char *)self + 4);
     } else {
-        res = report(self[0], buf);
+        res = report(self[0], buf1);
     }
     fn_801164E0(p, res);
     if (self[0] == 1) {
         v = (int)*(float *)((char *)self + 4);
     } else {
-        report(self[0], buf);
+        report(self[0], buf2);
         v = (int)lbl_8055C00C;
     }
     fn_801164E0(p, v);
