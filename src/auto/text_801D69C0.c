@@ -28,12 +28,16 @@ static void report(char *buf, void *name)
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
 }
+typedef struct { char *name[4]; } Names;
+static inline Names getNames(void)
+{
+    return *(Names *)lbl_80473058;
+}
 int fn_801D69C0(int *self)
 {
-    char buf0[0x40];
+    char buf[0x40];
     char buf1[0x40];
-    Arr4 names0;
-    Arr4 names1;
+    Arr4 names;
     int a;
     int b;
     int h;
@@ -41,20 +45,20 @@ int fn_801D69C0(int *self)
     if (self[0] == 0) {
         a = self[1];
     } else {
-        names0 = *(Arr4 *)lbl_80473058;
-        sprintf(buf0, lbl_8049D6D8, names0.p[self[0]]);
+        names = *(Arr4 *)lbl_80473058;
+        sprintf(buf, lbl_8049D6D8, names.p[self[0]]);
         if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf0);
+            lbl_805575D8(lbl_805575DC, buf);
         }
-        OSReport(lbl_8049D6C8, buf0);
+        OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
         a = 0;
     }
     if (self[2] == 2) {
         b = self[3];
     } else {
-        names1 = *(Arr4 *)lbl_80473058;
-        sprintf(buf1, lbl_8049D6D8, names1.p[self[2]]);
+        names = *(Arr4 *)lbl_80473058;
+        sprintf(buf1, lbl_8049D6D8, names.p[self[2]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf1);
         }
