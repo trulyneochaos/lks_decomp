@@ -58,4 +58,3 @@ void fn_8011DF48(char *self)
         *(signed char *)(self + 0x384) = -1;
     }
 }
-typedef struct VT { void (*f[64])(void *, int); } VT;
