@@ -28,12 +28,13 @@ void fn_8021DB0C(char *self)
 {
     int id = lbl_8055DB18;
     void *p = fn_80166CB8(*(void **)(self + 0x78), id);
-    Vec8021 tmp;
-    Vec8021 pos;
+    char buf[0x40];
     Vec8021 v2;
+    Vec8021 pos;
+    Vec8021 tmp;
     Vec8021 out;
-    char buf[0x38];
     int y;
+    float t;
 
     pos = *fn_8004CCE0(&tmp, lbl_8055C4B0, lbl_8055C4B4, lbl_8055C4A8);
     if (fn_8029FA08(self, id, 0, lbl_80556828, 1, 3, &pos, lbl_8055C4B8) != 0) {
@@ -44,7 +45,8 @@ void fn_8021DB0C(char *self)
         if (*(unsigned int *)(self + 0x17c) != 0) {
             v2.y = lbl_8055C4BC * (float)(*(unsigned int *)(self + 0x17c) - 1) + v2.y;
         }
-        v2.y = v2.y - lbl_8055C4C0 * (float)fn_80191284(self + 0x18) + lbl_8055C4C4;
+        t = v2.y - lbl_8055C4C0 * (float)fn_80191284(self + 0x18);
+        v2.y = t + lbl_8055C4C4;
         out = v2;
         fn_802125AC(y, &out);
     }
