@@ -20,7 +20,7 @@ extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
-extern char lbl_80473548[];
+extern void *lbl_80473548[];
 extern char lbl_80473558[];
 extern float lbl_8055BF74;
 extern int sprintf(char *str, const char *fmt, ...);
