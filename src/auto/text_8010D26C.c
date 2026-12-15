@@ -12,7 +12,7 @@ extern void fn_8010D474(void);
 extern void fn_8010D4A4(void);
 extern char lbl_80465EEC[];
 #pragma cplusplus on
-void fn_8010D26C(char *self, void *heap)
+extern "C" void fn_8010D26C(char *self, void *heap)
 {
     void *mem;
     void *p;
