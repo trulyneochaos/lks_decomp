@@ -37,6 +37,6 @@ extern const float lbl_8055BED4;
 extern void OSReport(const char* format, ...);
 extern int sprintf(char* str, const char* format, ...);
 extern void* fn_80122A28(void*, void*, int);
-extern int fn_800EC8F4(void*, Vec3*);
-extern int fn_800EC924(void*, Vec3*);
+extern void fn_800EC8F4(void*, Vec3*);
+extern void fn_800EC924(void*, Vec3*);
 extern void fn_800ECF50(Vec3*, Vec3*, void*, float, int);
