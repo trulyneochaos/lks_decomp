@@ -10,7 +10,7 @@ extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
 extern char *lbl_80555040;
 extern int fn_80122A28(char *, int, int);
-extern int fn_801164E0();
+extern void fn_801164E0();
 extern float lbl_8055C00C;
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(char *, ...);
@@ -51,7 +51,7 @@ int fn_802056C0(int *self)
     }
     fn_801164E0(p, res);
     if (self[0] == 1) {
-        v = (int)*(float *)((char *)self + 4);
+        v = *(int *)((char *)self + 4);
     } else {
         report(self[0], buf2);
         v = (int)lbl_8055C00C;
