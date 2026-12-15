@@ -9,6 +9,7 @@ typedef float f32x2 __attribute__((vector_size(8)));
 
 #pragma push
 #pragma ps on
+typedef struct { f32x2 xy; float z; } V3x;
 void fn_803571B8(Vec3 *out, Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, Vec3 *e, Vec3 *f, float *s)
 {
     f32x2 va = *(f32x2 *)a;
