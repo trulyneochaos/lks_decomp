@@ -120,14 +120,7 @@ typedef struct WPADCommand_8041 {
     void (*callback)(int, int);
 } WPADCommand_8041;
 int WPADiPushCommand(void *queue, WPADCommand_8041 cmd);
-static inline int __GetCmdNumber(WPADCmdQueue_8041 *queue)
-{
-    int curr = (signed char)(queue->tail - queue->head);
-    if (curr < 0) {
-        curr += queue->cmdlen;
-    }
-    return (signed char)curr;
-}
+int WPADiPushCmd(void *queue, WPADCommand_8041 *cmd);
 int WPADiPushCmd(void *queue, WPADCommand_8041 *cmd);
 int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, unsigned int addr, int callback);
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
@@ -3204,7 +3197,10 @@ void WPADiCheckContInputs(int chan)
         screen = 1;
         *(long long *)(p_wpd + 0x8f0) = __OSGetSystemTime();
     } else if (_sleepTime > 0) {
-        int sec = (int)((long long)(__OSGetSystemTime() - *(long long *)(p_wpd + 0x8f0)) / *(long long *)0x800000f8);
+        long long now = __OSGetSystemTime();
+        long long diffTicks = now - *(long long *)(p_wpd + 0x8f0);
+        unsigned int tbu = *(unsigned int *)0x800000f8;
+        int sec = (int)(diffTicks / (long long)(tbu >> 2));
         if (sec > 60 * _sleepTime) {
             p_wpd = _wpdcb[chan];
             enable = OSDisableInterrupts();
@@ -3945,6 +3941,8 @@ int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int 
     unsigned char length = 1;
     WPADCommand_8041 c;
     int result;
+    int enabled;
+    signed char curr;
     c.command = 0x16;
     c.len = 0x15;
     c.callback = (void (*)(int, int))callback;
@@ -3952,7 +3950,20 @@ int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int 
     memcpy(c.data + 4, &length, sizeof(length));
     memcpy(c.data + 5, &cmd, 1);
     result = WPADiPushCommand(queue, c);
-    return result;
+    enabled = OSDisableInterrupts();
+    curr = (signed char)(queue[1] - queue[0]);
+    if (curr < 0) {
+        curr += *(int *)(queue + 8);
+    }
+    if (*(int *)(queue + 8) - 1 == curr) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    memset(*(unsigned char **)(queue + 4) + queue[1] * 0x30, 0, 0x30);
+    memcpy(*(unsigned char **)(queue + 4) + queue[1] * 0x30, &c, 0x30);
+    queue[1] = (signed char)((queue[1] == *(int *)(queue + 8) - 1) ? 0 : queue[1] + 1);
+    OSRestoreInterrupts(enabled);
+    return 1;
 }
 
 int WPADiSendWriteData(unsigned char *queue, void *p_buf, unsigned short len,
@@ -3993,6 +4004,8 @@ int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, uns
 {
     WPADCommand_8041 cmd;
     int result;
+    int level;
+    signed char head;
 
     cmd.command = 0x17;
     cmd.len = 6;
@@ -4002,8 +4015,23 @@ int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, uns
     cmd.readBuf = p_buf;
     cmd.readLen = len;
     cmd.readAddr = addr;
-    result = WPADiPushCommand(queue, cmd);
-    return result;
+
+    result = OSDisableInterrupts();
+    level = OSDisableInterrupts();
+
+    head = (signed char)(queue[1] - queue[0]);
+    if (head < 0)
+        head = (signed char)(head + *(unsigned int *)(queue + 8));
+    OSRestoreInterrupts(level);
+    if (*(unsigned int *)(queue + 8) - 1 == head) {
+        OSRestoreInterrupts(result);
+        return 0;
+    }
+    memset((char *)*(void **)(queue + 4) + (signed char)queue[1] * 0x30, 0, 0x30);
+    memcpy((char *)*(void **)(queue + 4) + (signed char)queue[1] * 0x30, &cmd, 0x30);
+    queue[1] = (signed char)queue[1] == *(unsigned int *)(queue + 8) - 1 ? 0 : queue[1] + 1;
+    OSRestoreInterrupts(result);
+    return 1;
 }
 
 void WPADiClearQueue(unsigned char *p)
@@ -4126,18 +4154,25 @@ void __a1_30_data_type(int a, unsigned char *data)
     enabled = OSDisableInterrupts();
     cb = _wpdcb[(unsigned char)a];
     p = cb + 0xa0 + cb[0x8c8] * 0x60;
-    for (i = 0; i < 0x30; i++) {
+    for (i = 0; i < 0x30; i += 8) {
         p[i] = 0;
+        p[i+1] = 0;
+        p[i+2] = 0;
+        p[i+3] = 0;
+        p[i+4] = 0;
+        p[i+5] = 0;
+        p[i+6] = 0;
+        p[i+7] = 0;
     }
-    *(__attribute__((aligned(1))) unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    *p = ((unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f));
     if (*(unsigned int *)(cb + 0x8b8) == 0) {
         p[0x29] = 0;
     } else {
         p[0x29] = 0xfc;
     }
     p[0x28] = cb[0x8c1];
-    *(unsigned int *)(cb + 0x848) = (data[1] >> 7) & 1;
-    cb[0x8c8] = ~cb[0x8c8] & 1;
+    *(unsigned int *)(cb + 0x848) = data[1] >> 7 & 1;
+    cb[0x8c8] = (cb[0x8c8] & 1) ^ 1;
     OSRestoreInterrupts(enabled);
 }
 
