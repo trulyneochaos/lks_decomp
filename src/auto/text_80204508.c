@@ -34,7 +34,6 @@ static inline void StoreFloat(int *self, float v)
     }
 }
 
-#pragma global_optimizer off
 int fn_80204508(int *self, int a)
 {
     char out[0x40];
@@ -48,7 +47,7 @@ int fn_80204508(int *self, int a)
         p = p - 0xc;
     if (p == 0)
         return 0;
-    pr.s = *(short *)(p + 0x360);
+    pr.s = *(unsigned short *)(p + 0x360);
     pr.f = *(int *)(p + 0x364);
     if (self[2] == 0) {
         sel = self[3];
