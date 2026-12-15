@@ -14,7 +14,7 @@ void fn_803508E0(void) {}
 
 // --- auto/text_803508E4.c
 #pragma push
-typedef struct Vec3F { float x, y, z; } VecT;
+typedef struct Vec3F { float x, y, z; } VecT __attribute__((aligned(8)));
 
 static inline void PSVECSubtract(const VecT *a, const VecT *b, VecT *out)
 {
@@ -47,23 +47,17 @@ extern void GXBegin(int, int, int);
 
 void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, int tex)
 {
-    VecT tmp;
-
     GXBegin(0x80, 0, 4);
-    PSVECSubtract(p1, p2, &tmp);
-    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    GXPosition3f32(p1->x - p2->x, p1->y - p2->y, p1->z - p2->z);
     if (tex != 0)
         GXTexCoord2u8(0, tex);
-    PSVECSubtract(p1, p3, &tmp);
-    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    GXPosition3f32(p1->x - p3->x, p1->y - p3->y, p1->z - p3->z);
     if (tex != 0)
         GXTexCoord2u8(1, tex);
-    PSVECAdd(p1, p2, &tmp);
-    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    GXPosition3f32(p1->x + p2->x, p1->y + p2->y, p1->z + p2->z);
     if (tex != 0)
         GXTexCoord2u8(2, tex);
-    PSVECAdd(p1, p3, &tmp);
-    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    GXPosition3f32(p1->x + p3->x, p1->y + p3->y, p1->z + p3->z);
     if (tex != 0)
         GXTexCoord2u8(3, tex);
 }
@@ -269,6 +263,18 @@ void fn_80352164(float* p, float a, float b, float c, float d, float e, float f,
     p[9] = j;
     p[10] = k;
     p[11] = l;
+}
+
+extern float lbl_8055EA68;
+void fn_803521A8(float *out, int dir, float cos, float sin, float *mtx, float tx, float ty)
+{
+    float one = lbl_8055EA68;
+
+    if (dir == 0) {
+        out[0] = mtx[0] * cos;
+    } else if (dir == 1) {
+        out[0] = mtx[0] * cos;
+    }
 }
 
 extern char lbl_8048FB4C[];
