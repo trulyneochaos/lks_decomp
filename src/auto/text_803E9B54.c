@@ -317,12 +317,11 @@ extern unsigned char uusb_g_usb_devid_found;
 extern unsigned char uusb_g_trace_state_initialized;
 typedef struct UUSBCfg {
     int w0;
-    int pad[4];
+    unsigned char pad[12];
     unsigned char b10, b11, b12, b13;
     int b14, b18;
     unsigned char b1c, b1d;
-    unsigned char pad2[2];
-    unsigned char pad3[2];
+    unsigned char pad2[6];
     void *cb24;
     unsigned char b28, b29;
     unsigned char pad4[2];
@@ -1616,6 +1615,7 @@ void hcisu_h2_usb_cback(int a, signed char b)
     }
 }
 
+unsigned short UUSB_Write(int, unsigned char *, unsigned short, void *);
 void hcisu_h2_send_msg_now(void *cb, int msg)
 {
     typedef struct { unsigned short event, len, offset, layer; } H;
@@ -1887,63 +1887,69 @@ extern unsigned char GKI_create_pool(unsigned short size, unsigned short count, 
 extern int wait4hci;
 void UUSB_Register(void *cb)
 {
-    unsigned char *u = (unsigned char *)usb_80540EC0;
+    UUSBCfg *u = &usb_cfg;
     int fd;
 
-    memset(u, 0, 0x4c);
+    memset((char *)&usb_80540EC0, 0, 0x4c);
     GKI_disable();
-    u[0x29] = 5;
+    u->b29 = 5;
     GKI_enable();
     if (!uusb_g_trace_state_initialized_80558361) {
-        u[0x28] = 0;
+        u->b28 = 0;
         uusb_g_trace_state_initialized_80558361 = 1;
     }
     if (IPCCltInit() != 0)
         return;
     if (IUSB_OpenLib() != 0)
         return;
-    *(void **)(u + 0x24) = cb;
-    if (__ntd_pid_vid_specified_8055836C == 1) {
-        *(int *)(u + 0x14) = __ntd_vid_80558370;
-        *(int *)(u + 0x18) = __ntd_pid_80558374;
-    } else {
-        *(int *)(u + 0x14) = 0x57e;
-        *(int *)(u + 0x18) = 0x305;
+    {
+        UUSBCfg *p = (UUSBCfg *)usb_80540EC0;
+        p->cb24 = cb;
     }
-    u[0x10] = 0;
-    u[0x11] = 0;
-    u[0x12] = 0;
-    u[0x13] = 0;
+    if (__ntd_pid_vid_specified_8055836C == 1) {
+        *(int *)(usb_80540EC0 + 0x14) = __ntd_vid_80558370;
+        *(int *)(usb_80540EC0 + 0x18) = __ntd_pid_80558374;
+    } else {
+        *(int *)(usb_80540EC0 + 0x14) = 0x57e;
+        *(int *)(usb_80540EC0 + 0x18) = 0x305;
+    }
+    {
+        UUSBCfg *p = (UUSBCfg *)usb_80540EC0;
+        p->b10 = 0;
+        p->b11 = 0;
+        p->b12 = 0;
+        p->b13 = 0;
+    }
     if (__ntd_ohci_init_flag == 1) {
         if (__ntd_ohci == 0)
-            fd = IUSB_OpenDeviceIds(lbl_805573E0, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+            fd = IUSB_OpenDeviceIds(lbl_805573E0, *(unsigned short *)(usb_80540EC0 + 0x14), *(unsigned short *)(usb_80540EC0 + 0x18), 0);
         else if (__ntd_ohci == 1)
-            fd = IUSB_OpenDeviceIds(lbl_805573E4, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+            fd = IUSB_OpenDeviceIds(lbl_805573E4, *(unsigned short *)(usb_80540EC0 + 0x14), *(unsigned short *)(usb_80540EC0 + 0x18), 0);
         else
-            fd = IUSB_OpenDeviceIds(lbl_805573E4, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+            fd = IUSB_OpenDeviceIds(lbl_805573E4, *(unsigned short *)(usb_80540EC0 + 0x14), *(unsigned short *)(usb_80540EC0 + 0x18), 0);
     } else {
-        fd = IUSB_OpenDeviceIds(lbl_805573E4, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+        fd = IUSB_OpenDeviceIds(lbl_805573E4, *(unsigned short *)(usb_80540EC0 + 0x14), *(unsigned short *)(usb_80540EC0 + 0x18), 0);
     }
     if (fd >= 0)
         *(int *)&__ntd_ios_file_descriptor_805573DC = fd;
     if (fd < 0)
         return;
-    u[0x10] = 2;
-    u[0x11] = 0x82;
-    u[0x12] = 0x81;
-    u[0x13] = 0;
-    GKI_init_q((int *)(u + 0x2c));
-    u[0x38] = 0;
-    GKI_init_q((int *)(u + 0x3c));
-    u[0x48] = 0;
-    u[0x1c] = GKI_create_pool(0x294, 0x2d, 1, 0);
-    u[0x1d] = GKI_create_pool(0x708, 0x1e, 1, 0);
-    if (u[0x1c] == 0xff)
+    u->b10 = 2;
+    u->b11 = 0x82;
+    u->b12 = 0x81;
+    u->b13 = 0;
+    GKI_init_q(u->q2c);
+    u->q38 = 0;
+    GKI_init_q(u->q3c);
+    u->b48 = 0;
+    u->b1c = GKI_create_pool(0x294, 0x2d, 1, 0);
+    u->b1d = GKI_create_pool(0x708, 0x1e, 1, 0);
+    if (u->b1c == 0xff)
         return;
-    if (u[0x1d] == 0xff)
+    if (u->b1d == 0xff)
         return;
     GKI_disable();
-    u[0x29] = 4;
+    u->b29 = 4;
     GKI_enable();
     wait4hci = 1;
 }
