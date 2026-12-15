@@ -2132,6 +2132,67 @@ void gap_conn_init(void);
 #pragma pop
 
 extern void btm_cback_803FD850(int, int);
+extern char lbl_804CB418[];
+void btm_cback_803FD850(int idx, int arg)
+{
+    unsigned char *p = (unsigned char *)arg;
+    unsigned char *e;
+    unsigned short status;
+    unsigned char b;
+    struct { unsigned short s; unsigned char b; } loc;
+    void *cbp = p;
+    char *s = lbl_804CB418;
+
+    if ((unsigned int)idx < 2) {
+        e = gap_cb + ((unsigned short)idx << 4);
+        if (e[0xf] != 0) {
+            switch (*(unsigned short *)(e + 0xc)) {
+            case 2:
+                b = p[1];
+                loc.b = b;
+                loc.s = (p[0] == 0) ? 0 : 0x114;
+                cbp = &loc;
+                if (gap_cb[0x28] >= 4)
+                    LogMsg_2(0xe0003, lbl_804CB418, loc.s, b);
+                break;
+            case 3:
+                status = *(unsigned short *)p;
+                if (status != 0) {
+                    if (gap_cb[0x28] >= 4)
+                        ((void (*)(int, char *, int))LogMsg_1)(0xe0003, s + 0x3c, status);
+                } else {
+                    if (gap_cb[0x28] >= 4)
+                        LogMsg_0(0xe0003, s + 0x70);
+                }
+                break;
+            case 4:
+                switch (*(unsigned short *)p & 0xff) {
+                case 0: status = 0; break;
+                case 1: status = 0x10b; break;
+                case 2: status = 0x103; break;
+                case 3: status = 0x109; break;
+                case 4: status = 0x10c; break;
+                case 5: status = 0x10d; break;
+                case 6: status = 0x115; break;
+                case 7:
+                case 8:
+                default: status = 0x114; break;
+                }
+                *(unsigned short *)p = status;
+                if (gap_cb[0x28] >= 4)
+                    ((void (*)(int, char *, int))LogMsg_1)(0xe0003, s + 0x98, status);
+                break;
+            }
+            if (*(void **)(e + 4) != 0)
+                (*(void (**)(unsigned short, void *))(e + 4))(*(unsigned short *)(e + 0xc), cbp);
+            if (e != 0) {
+                *(void **)(e + 4) = 0;
+                e[0xf] = 0;
+            }
+        }
+    }
+}
+
 void gap_btm_cback0(int a)
 {
     btm_cback_803FD850(0, a);
@@ -2188,6 +2249,7 @@ done:
     *(void **)(cb + 0x2c) = 0;
 }
 
+static int gap_btm_status_unk7(void);
 int gap_convert_btm_status(unsigned int param_1)
 {
     switch (param_1) {
@@ -2199,16 +2261,17 @@ int gap_convert_btm_status(unsigned int param_1)
         return 0x103;
     case 3:
         return 0x109;
-    default:
-        break;
     case 4:
         return 0x10c;
     case 5:
         return 0x10d;
     case 6:
         return 0x115;
+    case 7:
+    case 8:
+    default:
+        return 0x114;
     }
-    return 0x114;
 }
 
 int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
@@ -2406,6 +2469,35 @@ int btsnd_hcic_link_key_neg_reply(unsigned char *k) {
     *(p + 14) = *(k + 2);
     *(p + 15) = *(k + 1);
     *(p + 16) = *k;
+    btu_hcif_send_cmd();
+    return 1;
+}
+
+int btsnd_hcic_pin_code_req_reply(unsigned char* k, int pin_len, unsigned char* pin)
+{
+    unsigned char *p = (unsigned char *)GKI_getpoolbuf(2);
+    int i;
+    if (p == 0) return 0;
+    *(unsigned short *)(p + 2) = 0x1a;
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 0xd;
+    p[9] = 4;
+    p[10] = 0x17;
+    p[0xb] = k[5];
+    p[0xc] = k[4];
+    p[0xd] = k[3];
+    p[0xe] = k[2];
+    p[0xf] = k[1];
+    p[0x10] = k[0];
+    p[0x11] = pin_len;
+    if (pin_len > 0) {
+        if (pin_len > 8)
+            pin_len = 8;
+        for (i = 0; i < pin_len; i++)
+            p[0x12 + i] = pin[i];
+        if (pin_len < 16)
+            memset(p + 0x12 + pin_len, 0, 16 - pin_len);
+    }
     btu_hcif_send_cmd();
     return 1;
 }
