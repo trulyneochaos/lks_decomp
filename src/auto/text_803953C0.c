@@ -16,11 +16,12 @@ static inline void vec_remove_hi(Vec *v, unsigned int val)
     int i;
     unsigned int *q = v->data;
     for (i = 0; i < (int)v->count; i++, q++) {
-        if (*q == val)
-            goto found;
+        if (*q == val) {
+            idx = i;
+            goto out;
+        }
     }
-    idx = -1;
-found:
+out:
     if (idx < 0)
         return;
     if ((unsigned int)idx >= v->count)
