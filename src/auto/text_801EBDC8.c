@@ -50,8 +50,10 @@ int fn_801EBDC8(int *p, int a)
     if (*(void **)lbl_80557778 != 0) {
         tmp = fn_8011FB3C(*(void **)lbl_80557778);
         entry = fn_80208F20(fn_80207C74(), (unsigned char)tmp);
-        if (entry != 0 && kind >= 0) {
-            v = entry[0x52 + kind];
+        if (entry != 0) {
+            if (kind >= 0) {
+                v = entry[0x52 + kind];
+            }
         }
     }
     ok = 0;
