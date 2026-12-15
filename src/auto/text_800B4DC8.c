@@ -67,4 +67,3 @@ void fn_800B4DC8(char *self, int arg, int val)
         }
     }
 }
-typedef struct Vtbl { void (*fn[0x30])(); } Vtbl;
