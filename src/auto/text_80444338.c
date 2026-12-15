@@ -302,20 +302,20 @@ extern "C" void fn_804446F8(DtorObj *self, int deleting)
         return;
     *(void **)self = lbl_804D338C;
     if ((*(unsigned char *)((char *)self + 0x100) & 2) != 0) {
-        self->v2();
+        (*(DtorObj **)((char *)self + 0xe0))->v2();
         MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0xe0));
-        *(unsigned char *)((char *)self + 0x100) &= ~0x40;
+        *(unsigned char *)((char *)self + 0x100) &= ~0xc0;
         *(void **)((char *)self + 0xe0) = 0;
     } else {
-        DtorObj *p = *(DtorObj **)((char *)self + 0xe0);
-        p->v0();
-        p = *(DtorObj **)((char *)self + 0xe0);
-        p->v1();
+        (*(DtorObj **)((char *)self + 0xe0))->v0();
+        (*(DtorObj **)((char *)self + 0xe0))->v1();
         float f2 = (float)(MEMGetArena() - 0x80000000u);
-        double d = *(double *)((char *)p + 0x5e18);
-        p->v1();
+        unsigned int g = (unsigned int)MEMGetArena();
+        double d = *(double *)((char *)(*(char **)((char *)self + 0xe0)) + 0x5e18);
+        /* v1 again */
+        (*(DtorObj **)((char *)self + 0xe0))->v1();
         *(float *)((char *)self + 0xe8) = f2;
-        *(float *)((char *)self + 0xe4) = (float)((double)((float)(MEMGetArena() - 0x80000000u)) - d);
+        *(float *)((char *)self + 0xe4) = (float)((double)((float)(g - 0x80000000u)) - d);
     }
     if (*(void **)((char *)self + 0x28) != 0 && *(unsigned char *)(*(char **)((char *)self + 0x28) + 0x54) == 0) {
         (*(DtorObj **)((char *)self + 0x28))->v2();
