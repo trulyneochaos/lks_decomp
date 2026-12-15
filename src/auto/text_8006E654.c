@@ -24,6 +24,7 @@ unsigned char *fn_8006E654(char *self, const char *path, void *obj,
     if (flag != 0) {
         *flag = 0;
     }
+    size = 0;
     if (path == 0) {
         return 0;
     }
