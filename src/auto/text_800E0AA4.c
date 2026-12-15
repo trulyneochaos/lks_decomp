@@ -19,4 +19,4 @@ typedef struct Obj {
     float unk1c;
     float unk20;
     float unk24;
-};
+} Obj;
