@@ -6,6 +6,8 @@ extern unsigned char _speakerVolume;
 // --- auto/text_803D0CAC.c
 #pragma push
 extern const char lbl_804CB650[];
+extern const char lbl_804CB590[];
+extern const char lbl_804CB5D4[];
 extern const char lbl_804CB660[];
 extern int BTM_ReadRemoteDeviceName(unsigned char *, void (*)(unsigned char *));
 extern void gap_find_addr_name_cb(unsigned char *);
