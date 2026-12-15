@@ -17,9 +17,7 @@ struct MgrAEE78 {
     u8 pad2[0x2c];
     u32 u7824;
     u32 u7828;
-    u8 list0[4];
-    u8 list[0x40];
-    u8 pad4[0x1c];
+    u8 pad4[0x20];
     u32 u785c;
     u8 pad5[0x30];
     s16 s788c;
