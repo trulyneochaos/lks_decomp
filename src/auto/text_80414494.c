@@ -118,7 +118,7 @@ typedef struct WPADCommand_8041 {
     void *info;
     void (*callback)(int, int);
 } WPADCommand_8041;
-int WPADiPushCommand(WPADCmdQueue_8041 *queue, WPADCommand_8041 cmd);
+int WPADiPushCommand(void *queue, WPADCommand_8041 cmd);
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
 extern unsigned char _dev_handle_index[];
@@ -3594,13 +3594,13 @@ void WPADRead(int chan, void *status)
     unsigned char *p_data;
     unsigned char *p;
     int enable;
-    unsigned int index;
+    unsigned char index;
     unsigned int fmt;
     char err;
 
     enable = OSDisableInterrupts();
     p = _wpdcb[chan];
-    index = (unsigned int)__cntlzw(*(unsigned char *)(p + 0x8c8)) >> 5;
+    index = (unsigned char)((unsigned int)__cntlzw(*(unsigned char *)(p + 0x8c8)) >> 5);
     p_data = p + index * 0x60 + 0xa0;
     err = *(signed char *)(p_data + 0x29);
     switch (err) {
