@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include <string.h>
+#pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 extern int fn_8016FEB0(void *);
