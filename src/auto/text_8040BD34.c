@@ -2557,6 +2557,49 @@ void rfc_port_sm_execute(int self, int event, int data)
     case 5: rfc_port_sm_disc_wait_ua_8040D210(); break;
     }
 }
+
+void rfc_port_sm_orig_wait_sec_check_8040CED4(unsigned char *p, unsigned int event, unsigned char *data)
+{
+    unsigned char *s = lbl_804CDAE8;
+
+    switch (event) {
+    case 15:
+        if (data[0] != 0) {
+            PORT_DlcEstablishCnf(*(unsigned char **)(p + 0x6c), p[0xd], 0, 0x70);
+            rfc_port_closed(p);
+        } else {
+            rfc_send_sabme(*(unsigned char **)(p + 0x6c), p[0xd]);
+            rfc_port_timer_start(p, 0x3c);
+            p[0x68] = 1;
+        }
+        break;
+    case 0:
+    case 9:
+        if (rfc_cb[0x414] >= 1) {
+            ((void (*)(int, unsigned char *, int, unsigned int))LogMsg_2)(0x90000, s + 0x14, p[0x68], event);
+        }
+        break;
+    case 12:
+        btm_sec_abort_access_req(*(unsigned int *)(p + 0x6c) + 0x62);
+        rfc_port_closed(p);
+        break;
+    case 14:
+        if (rfc_cb[0x414] >= 1) {
+            ((void (*)(int, unsigned char *))LogMsg_0)(0x90000, s + 0x198);
+        }
+        GKI_freebuf(data);
+        break;
+    case 4:
+        GKI_freebuf(data);
+        break;
+    default:
+        if (rfc_cb[0x414] >= 2) {
+            ((void (*)(int, unsigned char *, unsigned int))LogMsg_1)(0x90001, s + 0x1c8, event);
+        }
+        break;
+    }
+}
+
 #pragma global_optimizer reset
 void rfc_process_rls(unsigned char *p, int status, unsigned char *event)
 {
