@@ -15,10 +15,8 @@ struct Obj801A0524 {
     struct Vt801A0524 *vt;
 };
 
-struct CharObj {
-    void (*fn0c)(void *, float, float);
-    void (*fn10)(void *);
-    void (*fn14)(void *);
+struct CharMsg {
+    char pad[0xc];
 };
 
 void fn_8019F194(void *, int, int);
