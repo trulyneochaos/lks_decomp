@@ -1954,12 +1954,11 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
     unsigned short handle;
     buf[0] = 0x10;
     if (status == 0 && obj[0x14] != 0) {
-        handle = (unsigned short)(int)bd;
-        handle |= 0x8000;
+        handle = (unsigned short)(int)bd | 0x8000;
         if (appl_trace_level >= 4) {
             ((void (*)(int, char*, void*, unsigned short))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
         }
-        if (bta_hh_tod_spt(obj, p[0x64])) {
+        if ((unsigned char)bta_hh_tod_spt(obj, p[0x64])) {
             if (obj[0x16] == 0xff) {
                 buf[0] = HID_HostAddDev(obj + 8, handle, buf + 9);
                 if (buf[0] == 0) {
@@ -3049,7 +3048,7 @@ void btsnd_hcic_read_buffer_size(unsigned char *p);
 #pragma optimize_for_size on
 int btsnd_hcic_read_bd_addr(void);
 #pragma optimize_for_size reset
-int btsnd_hcic_read_rssi(unsigned short a);
+unsigned char btsnd_hcic_read_rssi(unsigned short a);
 int BTM_ReadRSSI(unsigned char *bd_addr, void *p_cb);
 
 void btsnd_hcic_write_inqscan_type(void *buffer, int value);
