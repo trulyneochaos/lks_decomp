@@ -13,7 +13,7 @@ static inline float u32_to_float(unsigned int v, const double *base)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - (float)*base;
+    return (float)(c.d - *base);
 }
 
 extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
