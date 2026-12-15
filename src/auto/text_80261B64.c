@@ -39,6 +39,7 @@ static inline int has_valid(Obj80261B64 *self)
             if (p != 0) {
                 unsigned short a = vcall_getId(self);
                 unsigned short b = vcall_getId(p);
+
                 if (a == b && fn_80231BAC(*(unsigned short *)((char *)p + 0x658)) != 0) {
                     found = p;
                     break;
