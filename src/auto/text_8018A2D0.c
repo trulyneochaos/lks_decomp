@@ -18,7 +18,7 @@ static inline float u16_to_float(unsigned short v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)(c.d - *(const volatile double *)&lbl_8055B1B0);
+    return (float)c.d - (float)(*(const volatile double *)&lbl_8055B1B0);
 }
 
 void GXGetVtxDescv(void *);
@@ -48,7 +48,7 @@ void fn_8018A2D0(int count, unsigned char r, unsigned char g,
     GXSetVtxAttrFmt(7, 9, 1, 4, 0);
     GXSetVtxAttrFmt(7, 11, 1, 5, 0);
     half = lbl_8055B1A0 * f - lbl_8055B1C0;
-    step = f / (float)(n - lbl_8055B1A8);
+    step = f / (float)(n - (double)lbl_8055B1A8);
     GXBegin(0xb0, 7, count + 3);
     *position = lbl_8055B190;
     *position = lbl_8055B190;
