@@ -11,7 +11,7 @@ extern int lbl_805575DC;
 extern int lbl_80557778;
 
 int fn_800AEE70(void);
-int fn_800B3E98();
+int fn_800B3E98(int, int);
 
 int fn_80122A28(char *self, int a, int type);
 void sprintf(char *buf, const char *fmt, ...);
