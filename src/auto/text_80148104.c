@@ -66,8 +66,3 @@ int fn_80148104(char *self, int arg)
 }
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-#pragma cplusplus on
-class VObj80148104 {
-public:
-    virtual void v08(); virtual void v0c(); virtual void v10(); virtual int v14();
-};
