@@ -2319,6 +2319,29 @@ void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c)
     btu_hcif_send_cmd();
 }
 
+int btsnd_hcic_link_key_req_reply(unsigned char *a, unsigned char *k)
+{
+    unsigned char *p = GKI_getpoolbuf(2);
+    int i;
+    if (p == 0)
+        return 0;
+    *(unsigned short*)(p + 2) = 25;
+    *(unsigned short*)(p + 4) = 0;
+    p[8] = 0xb;
+    p[9] = 4;
+    p[10] = 22;
+    p[0xb] = a[5];
+    p[0xc] = a[4];
+    p[0xd] = a[3];
+    p[0xe] = a[2];
+    p[0xf] = a[1];
+    p[0x10] = a[0];
+    for (i = 0; i < 16; i++)
+        p[0x11 + i] = k[15 - i];
+    btu_hcif_send_cmd();
+    return 1;
+}
+
 int btsnd_hcic_link_key_neg_reply(unsigned char *k) {
     unsigned char *p = GKI_getpoolbuf(2);
     if (p == 0) return 0;
@@ -2527,6 +2550,15 @@ unsigned char btsnd_hcic_setup_esco_conn(unsigned short handle, unsigned int tx_
 
 int btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, int b, int c, int d, int e, int f) {
     int t, b1, b2, b3, c1, c2, c3, e1, f1;
+    t = (d >> 8) & 0xff;
+    b1 = (b >> 8) & 0xff;
+    b2 = (b >> 16) & 0xff;
+    b3 = (b >> 24) & 0xff;
+    c1 = (c >> 8) & 0xff;
+    c2 = (c >> 16) & 0xff;
+    c3 = (c >> 24) & 0xff;
+    e1 = (e >> 8) & 0xff;
+    f1 = (f >> 8) & 0xff;
     *(unsigned short *)(p + 2) = 0x18;
     *(unsigned short *)(p + 4) = 0;
     p[8] = 0x29;
@@ -2539,27 +2571,18 @@ int btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, int b, int c
     p[15] = k[1];
     p[16] = k[0];
     p[17] = b;
-    b1 = (b >> 8) & 0xff;
-    b2 = (b >> 16) & 0xff;
-    b3 = (b >> 24) & 0xff;
     p[18] = b1;
     p[19] = b2;
     p[20] = b3;
     p[21] = c;
-    c1 = (c >> 8) & 0xff;
-    c2 = (c >> 16) & 0xff;
-    c3 = (c >> 24) & 0xff;
     p[22] = c1;
     p[23] = c2;
     p[24] = c3;
     p[25] = d;
-    t = (d >> 8) & 0xff;
     p[26] = t;
     p[27] = e;
-    e1 = (e >> 8) & 0xff;
     p[28] = e1;
     p[29] = f;
-    f1 = (f >> 8) & 0xff;
     p[30] = f1;
     btu_hcif_send_cmd();
     return;
@@ -2815,6 +2838,35 @@ int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c)
     btu_hcif_send_cmd();
     return 1;
 }
+
+void btsnd_hcic_change_name(void *p_, void *name__)
+{
+    unsigned int name_len;
+    unsigned int x;
+    unsigned char *pp;
+    unsigned char *p = (unsigned char *)p_;
+    unsigned char *name = (unsigned char *)name__;
+    int n;
+
+    n = strlen((char *)name) + 1;
+    name_len = (unsigned short)n;
+    *(unsigned short *)(p + 2) = 0xfb;
+    *(unsigned short *)(p + 4) = 0;
+    *(unsigned char *)(p + 8) = 0x13;
+    *(unsigned char *)(p + 9) = 0xc;
+    *(unsigned char *)(p + 10) = 0xf8;
+    if ((short)name_len > 0) {
+        if (name_len > 248) {
+            name_len = 248;
+        }
+        pp = p + 0xb;
+        for (x = 0; x < name_len; x++) {
+            pp[x] = name[x];
+        }
+    }
+    btu_hcif_send_cmd();
+}
+
 #pragma global_optimizer reset
 void btsnd_hcic_write_page_tout(void *buffer, int value)
 {
@@ -3123,7 +3175,7 @@ void btsnd_hcic_write_pagescan_type(void *buffer, int value)
     btu_hcif_send_cmd();
 }
 
-int btsnd_hcic_vendor_spec_cmd(unsigned char *p, int cmd_len, unsigned char *buf)
+int btsnd_hcic_vendor_spec_cmd(unsigned char *p, unsigned char cmd_len, unsigned char *buf)
 {
     unsigned char *q;
     int i;
