@@ -278,8 +278,6 @@ struct G3dChild {
 // --- auto/text_80302D20.c
 #pragma push
 
-#pragma pop
-
 // --- auto/text_80302E74.c
 #pragma push
 
