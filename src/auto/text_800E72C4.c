@@ -15,7 +15,7 @@ typedef struct {
 } Tri;
 
 extern float lbl_80559E1C;
-extern char lbl_80557800[];
+extern void *lbl_80557800;
 extern void *lbl_80557568;
 extern void *fn_800AEE70(void);
 extern void fn_8004BDB4(void *, void *);
