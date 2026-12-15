@@ -132,11 +132,12 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
     struct Processor { virtual void a(); virtual void b(); virtual int process(Rect *, unsigned short, Context *); };
     struct Font { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual int width(unsigned short); };
     union Conv { double d; struct { unsigned int hi, lo; } u; };
+    Conv c;
     register Context ctx = {w, start, 0, 0, 0};
     Reader reader;
-    float x;
+    fn_80448550(w);
+    float x = lbl_80495E10[0];
     fn_804452F4((Rec *)&reader, (Rec *)fn_80448550(w));
-    x = lbl_80495E10[0];
     int space = 0;
     register unsigned short *prev = reader.p;
     Rect *r = (Rect *)out;
@@ -182,10 +183,9 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
             if (fn_80449650(w)) x += fn_80449658(w);
             else {
                 float scale = fn_80449444(w);
-                Conv c;
                 c.u.lo = ((Font *)fn_80448550(w))->width(ch) ^ 0x80000000;
                 c.u.hi = 0x43300000;
-                x += (float)((float)(c.d - bias) * scale);
+                x += (float)(c.d - bias) * scale;
             }
             r->left = r->left > x ? x : r->left;
             r->right = r->right < x ? x : r->right;
@@ -275,7 +275,6 @@ unsigned short fn_8044545C(char *self, void *src, unsigned short start, unsigned
 }
 
 #pragma cplusplus reset
-
 void *fn_80445524(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
