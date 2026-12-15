@@ -36,6 +36,7 @@ extern void fn_80339690(void *, int, int, int, int, int, int);
 extern void fn_8033A378(void *, int);
 extern void PSMTXIdentity(void *);
 extern float lbl_80558CE8;
+extern void fn_80334F98(void *, int, unsigned char *);
 
 typedef struct {
     int filed;
