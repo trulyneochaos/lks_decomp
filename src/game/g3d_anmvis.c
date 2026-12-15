@@ -318,6 +318,12 @@ typedef struct AnmVisNode {
     unsigned char pad[0x0c];
     unsigned int flags;
 } AnmVisNode;
+typedef struct AnmVisRes {
+    void **vtbl;
+    unsigned char pad[0x0c];
+    unsigned int numFrames;
+    unsigned short *flags;
+} AnmVisRes;
 extern char lbl_8049717D[];
 extern char lbl_8049719D[];
 extern char lbl_804984ED[];
