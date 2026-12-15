@@ -14,7 +14,7 @@ typedef struct {
 
 extern void OSReport(const char *fmt, ...);
 extern int sprintf(char *str, const char *fmt, ...);
-extern int fn_8011DC90(void *p);
+extern int fn_8011DC90(char *p);
 extern void *fn_800AEE70(void);
 extern char *fn_800B4634(void *p, unsigned int i);
 extern char *fn_800B4654(void *p, unsigned int id);
