@@ -134,6 +134,11 @@ typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
 extern unsigned char* lbl_80557410;
 extern unsigned char appl_trace_level;
 extern unsigned char bta_dm_cb[];
+typedef struct { unsigned char dev_class[3]; unsigned char pad; unsigned short link_policy; unsigned short page_timeout; unsigned short link_timeout; } BtaDmCfg;
+typedef struct { unsigned char padding[0x72]; unsigned char disabling; unsigned char pad73; void (*timer_cback)(void); void (*sec_cback)(int, void*); int timer[4]; int timer_fn; } BtaDmCbHdr;
+extern unsigned char bta_security[];
+extern unsigned char bta_dm_compress_cback[];
+extern BtaDmCfg const lbl_80495448;
 extern unsigned char bta_hh_cb[];
 extern unsigned char btm_cb[];
 extern unsigned char lbl_804C9354[];
@@ -2172,27 +2177,21 @@ int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c, int d, un
 extern unsigned char *lbl_805573E8;
 void bta_dm_rm_cback(int a, unsigned int b, unsigned char c, int d)
 {
-    int i;
+    unsigned char i;
     unsigned char j;
+    unsigned char *p;
     unsigned char *t;
 
-    if (a == 0) {
-        for (i = 0; i < bta_dm_cb[0x4d]; i++) {
-            unsigned char* p = bta_dm_cb + i * 0xb;
-            t = lbl_805573E8;
-            if (bdcmp(p, t) == 0) {
-                continue;
-            }
+    if (a != 0) return;
+    for (i = 0; i < bta_dm_cb[0x4d]; i++) {
+        p = bta_dm_cb + i * 0xb;
+        if (bdcmp(p, (unsigned char*)&lbl_805573E8[c * 3]) != 0) {
             p[6] = 1;
-            for (j = 1; j <= t[1]; j++) {
-                unsigned char* e = &t[j * 3 - 2];
-                if ((unsigned int)e[1] == b) {
-                    break;
-                }
-                if (e[1] == 0xff && (unsigned int)e[0] == 3) {
-                    if (e[2] > p[7]) {
-                        p[7] = e[2];
-                    }
+            for (j = 1; j <= lbl_805573E8[c * 3 + 1]; j++) {
+                t = &lbl_805573E8[c * 3 + 1 + j * 3];
+                if ((unsigned int)t[1] == b) break;
+                if (t[1] == 0xff && (unsigned int)t[0] == 3) {
+                    if (t[2] > p[7]) p[7] = t[2];
                     break;
                 }
             }
