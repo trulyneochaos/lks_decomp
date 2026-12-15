@@ -336,7 +336,7 @@ typedef struct { unsigned int a : 22; unsigned int f : 1; unsigned int b : 9; } 
 typedef struct { unsigned int op : 8; unsigned int c : 13; unsigned int m : 2; unsigned int d : 9; } GXBF224;
 extern unsigned int lbl_804C7C58[];
 typedef struct { unsigned char a : 6; unsigned char f : 1; unsigned char b : 1; } Byte1F;
-void GXInitTexObj(void);
+void GXInitTexObj();
 void GXGetVtxAttrFmt(int, int, int*, int*, int*);
 typedef struct { unsigned int a : 28; unsigned int f : 4; } GXBF4;
 typedef struct { unsigned int a : 23; unsigned int f : 2; unsigned int b : 7; } GXBF;
