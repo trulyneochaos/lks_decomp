@@ -49,7 +49,8 @@ int fn_80131FDC(char *mgr, char *ctl, void *buf)
     char *d;
 
     n = *(unsigned short *)(ctl + 4);
-    mgr[8] = n;
+    m = (Mgr *)mgr;
+    m->count = n;
     items = (Item *)fn_8007342C(n * 8 + 0x10, buf);
     if (items != 0)
         items = (Item *)__construct_new_array(items, (void *)fn_801321DC, 0, 8, n);
