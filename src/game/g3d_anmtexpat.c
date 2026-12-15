@@ -75,6 +75,7 @@ int fn_803011A4(unsigned char *self, int matId)
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+int fn_803011A4(unsigned char *self, int matId);
 int fn_803012FC(unsigned char *self, int matId)
 {
     unsigned int v = (unsigned int)self;
@@ -454,14 +455,21 @@ extern int __fpclassifyf(float);
 void fn_80304614(unsigned char *self, float f)
 {
     unsigned long v = (unsigned long)self;
-    int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r5 = 1;
     int ok;
-    if ((v & 0xFF000000) != 0x81000000) r10 = 0;
-    if (r10 == 0) goto CHK2;
-    if ((v & 0xFF800000) != 0x81000000) r9 = 0;
-    return;
-CHK2:
-    ;
+    int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+        ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+        ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+        ((v & 0xFFFFC000) == 0xE0000000);
+    if (!valid) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x27b, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    ok = (__fpclassifyf(f) > 2) && (__fpclassifyf(f) != 1);
+    if (!ok) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x27c, lbl_80489DFF + 0x2d5, 0);
+    }
+    *(float *)(self + 0x1c) = f;
+    if (lbl_8055E3B0 == f && *(int *)(self + 0x30) != 0)
+        fn_8030502C(self);
 }
 
 float fn_803047B0(unsigned char *self)
