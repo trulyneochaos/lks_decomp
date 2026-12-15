@@ -31,15 +31,6 @@ extern char lbl_8055AA98[];
 extern char lbl_8055AA9C[];
 extern char lbl_804985B0[];
 extern char lbl_8049858C[];
-int fn_8023976C(void);
-void fn_800809D8(void *, int, int);
-void fn_800728C0(void *);
-void fn_800728E4(void *, void *, void *, int);
-void fn_80239AB8(void *, int, void *, int, void *, int, int);
-void fn_8007347C(void *, void *);
-void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
-void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
-void fn_80239D00(void *, int, void *, void *, void *);
 void fn_8015BF28(int *arg0, int arg1)
 {
     int r26;
@@ -50,24 +41,29 @@ void fn_8015BF28(int *arg0, int arg1)
     int i;
     char *base;
     char *p;
+    int save;
+    char *s;
+    int n;
 
     r26 = fn_8023976C();
-    r31 = (arg1 + 8) & 0xff;
+    r31 = arg1 + 8;
     fn_800809D8(lbl_804D9398, r31, 0);
-    if (arg0[0] < *(int *)(lbl_80557828 + 0x2730)) {
-        sprintf(buf, lbl_80555B74, *(int *)(lbl_80557828 + 0x2734 + arg0[0] * 4));
+    n = arg0[0];
+    if ((unsigned)n < *(unsigned *)(lbl_80557828 + 0x2730)) {
+        save = *(int *)(lbl_80557828 + 0x2734 + n * 4);
+        sprintf(buf, lbl_80555B74, save);
     } else {
-        sprintf(buf, lbl_804680E8 + 0x29, "");
+        s = lbl_804680E8 + 0x29;
+        sprintf(buf, s, s + 0x12);
     }
-    for (i = 0; i < 0x20; i++)
-        zero[i] = 0;
+    memset(zero, 0, sizeof(zero));
     tmp = arg0[1];
     *(int *)arg0[4] = 0;
     fn_800728C0((void *)arg0[7]);
     fn_800728E4((void *)arg0[7], (void *)arg0[5], (void *)arg0[6], 1);
     fn_80239AB8((void *)r26, r31, &tmp, 1, buf, 0, 0);
     base = lbl_80557828;
-    p = base + r31 * 0x78;
+    p = base + (unsigned char)r31 * 0x78;
     if (*(int *)(p + 0x480)) {
         fn_8007347C((void *)*(int *)(p + 0x480), base + 0x1068);
         *(int *)(p + 0x480) = 0;
@@ -81,9 +77,9 @@ void fn_8015BF28(int *arg0, int arg1)
         fn_8007347C((void *)*(int *)(p + 0x47c), base + 0x1068);
         *(int *)(p + 0x47c) = 0;
     }
-    *(float *)((char *)zero + 0) = *(float *)lbl_8055AA9C;
-    *(float *)((char *)zero + 4) = *(float *)lbl_8055AA98;
-    *(float *)((char *)zero + 8) = *(float *)lbl_8055AA98;
+    *(float *)zero = *(float *)lbl_8055AA9C;
+    *(float *)(zero + 1) = *(float *)lbl_8055AA98;
+    *(float *)(zero + 2) = *(float *)lbl_8055AA98;
     fn_8023976C();
-    fn_80239D00(base + r31 * 0x78 + 0x478, r31, zero, buf, (void *)arg0[4]);
+    fn_80239D00(base + (unsigned char)r31 * 0x78 + 0x478, r31, zero, buf, (void *)arg0[4]);
 }
