@@ -90,8 +90,4 @@ extern "C" void fn_80286768(void *);
 extern "C" void __dl__FPv(void *);
 extern "C" char lbl_8047C130[];
 extern "C" char lbl_804A9688[];
-struct SoundThreadLock80284310 {
-    SoundThreadLock80284310() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
-    ~SoundThreadLock80284310() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
-};
 #pragma cplusplus reset
