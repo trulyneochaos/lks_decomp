@@ -14,5 +14,5 @@ typedef struct ErrObjVTable {
 } ErrObjVTable;
 struct ErrObj {
     ErrObjVTable *vtable;
-    void *obj;
+    unsigned int obj;
 };
