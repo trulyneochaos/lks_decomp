@@ -10,6 +10,7 @@ typedef struct {
         float f;
         char *s;
     } u;
+    struct Item *ptr;
 } Item;
 
 typedef struct {
