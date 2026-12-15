@@ -51,18 +51,3 @@ int fn_8023F89C(unsigned char *self, unsigned int idx)
     }
     return 1;
 }
-struct S8023F89C {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
-    unsigned char *ptr;
-};
-
-struct H8023F89C {
-    unsigned char pad[0x64];
-    unsigned short list[18];
-    unsigned char pad2[0x96 - 0x88];
-    unsigned char flag;
-};
