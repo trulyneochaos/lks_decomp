@@ -34,7 +34,7 @@ struct Obj {
     unsigned char f4;
     char pad2[0x1f];
     NodeOver over;
-    NodeBig big[9];
+    NodeBig big[8];
     CBase *vtable2;
 };
 extern float lbl_80558AC8;
