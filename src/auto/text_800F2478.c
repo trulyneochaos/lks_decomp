@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 struct F2478Obj {
@@ -50,8 +51,8 @@ extern void fn_8007351C(void *, void *);
 int fn_800F2478(F2478Obj *self, void *heap)
 {
     F2478Entry **arr;
-    int i, count;
-    int off;
+    int i, count, off;
+    F2478Entry *tmp;
     F2478Entry *e;
     F2478Sprites *sp;
     F2478TlutObj *sp2;
@@ -69,8 +70,8 @@ int fn_800F2478(F2478Obj *self, void *heap)
     fn_803C7660(0, 0, 0);
     self->unk_18 = arr;
     for (i = 0, off = 0; i < (unsigned)self->count; i++, off += 0x10) {
-        e = (F2478Entry *)fn_80330CC0(&self->unk_8, i);
-        *(F2478Entry **)((char *)self->unk_18 + off) = e;
+        tmp = (F2478Entry *)fn_80330CC0(&self->unk_8, i);
+        *(F2478Entry **)((char *)self->unk_18 + off) = tmp;
         if (*(F2478Entry **)((char *)self->unk_18 + off) == 0) {
             Panic(lbl_8049BE18, 0x2a, lbl_8049BDFC, lbl_80555750, lbl_8055573C);
         }
@@ -87,8 +88,8 @@ int fn_800F2478(F2478Obj *self, void *heap)
         if (*(F2478Entry **)((char *)self->unk_18 + off) == 0) {
             Panic(lbl_8049BE48, 0x2a, lbl_8049BE2C, lbl_80555750, lbl_80555738);
         }
-        GXInitTlutObj((unsigned char *)self->unk_18 + off + 4, sp, *(int *)((char *)sp2 + 0x18),
-                      *(unsigned short *)((char *)sp2 + 0x1c));
+        GXInitTlutObj((unsigned char *)self->unk_18 + off + 4, sp, sp2->unk_18,
+                      sp2->unk_1c);
     }
     return 1;
 }
