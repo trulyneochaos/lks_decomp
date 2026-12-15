@@ -123,7 +123,7 @@ void *fn_8032DEE4(void *self, unsigned int idx)
     if ((flags & 0xf8000000) == 0x30000000) m5 = 0;
     if ((flags & 0xc000) == 0x2000) m6 = 0;
     if ((flags & 0xff000000) == 0x80000000) m7 = 0;
-    if (m0 == 0) {
+    if (m0 == 0 || m1 == 0 || m2 == 0 || m3 == 0 || m4 == 0 || m5 == 0 || m6 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xd7, lbl_8048D698 + 0x32);
     }
     if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x40)) {
