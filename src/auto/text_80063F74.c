@@ -55,5 +55,3 @@ void fn_80063F74(void)
     }
     OSGetTick();
 }
-extern void __mtspr(int, unsigned int);
-#pragma intrinsic __mtspr
