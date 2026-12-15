@@ -1474,7 +1474,15 @@ typedef struct DVDErrorInfo {
 } DVDErrorInfo;
 
 extern DVDErrorInfo CancelCallback;
-extern DVDErrorInfo CancelCallback;
+extern unsigned int Canceling_80557E90;
+extern unsigned int executing_80557F10;
+extern void* CancelCallback_80557F00;
+extern volatile int PauseFlag;
+extern volatile int PausingFlag;
+void __DVDClearWaitingQueue(void);
+int DVDCancelAsync(DVDCommandBlock*, void (*)(int, DVDCommandBlock*));
+DVDCommandBlock* __DVDPopWaitingQueue(void);
+void stateReady(void);
 extern void DVDLowClearCoverInterrupt(int);
 extern void DVDLowSetMaximumRotation(int, void (*)(void));
 void cbForStateDownRotation(void);
@@ -2311,10 +2319,10 @@ void cbForNandSeek1(unsigned int addr)
 
 void cbForNandOpen(int result)
 {
-    extern char NandInfo_804F6BE0[];
+    extern char NandInfo[];
     extern int NextOffset_80557F1C;
     extern unsigned int ExistFlag_80557F18;
-    char *base = NandInfo_804F6BE0;
+    char *base = NandInfo;
     char *block;
 
     if (result != 0) {
