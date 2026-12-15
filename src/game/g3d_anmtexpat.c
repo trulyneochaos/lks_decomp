@@ -356,6 +356,7 @@ typedef struct G3dObjVtDes {
 typedef struct G3dObjDes {
     G3dObjVtDes *mpVt;
 } G3dObjDes;
+#define G3dObjDes G3dObjDes
 #pragma pop
 
 // --- auto/text_803031C4.c
