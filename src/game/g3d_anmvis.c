@@ -94,7 +94,13 @@ extern void fn_8045BED0(const char*, int, const char*, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int fn_8030A760(unsigned char *self, int arg)
 {
-    if (!IsValidPtr(self))
+    if (!(((unsigned long)self & 0xFF000000) == 0x80000000 ||
+          ((unsigned long)self & 0xFF800000) == 0x81000000 ||
+          ((unsigned long)self & 0xF8000000) == 0x90000000 ||
+          ((unsigned long)self & 0xFF000000) == 0xC0000000 ||
+          ((unsigned long)self & 0xFF800000) == 0xC1000000 ||
+          ((unsigned long)self & 0xF8000000) == 0xD0000000 ||
+          ((unsigned long)self & 0xFFFFC000) == 0xE0000000))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x6b, lbl_8048AC40 + 0xf, self);
     fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg, ((AnmObj*)self)->vtbl->getTypeName(self));
     return 0;
@@ -202,4 +208,27 @@ typedef struct Res_8030C050 {
     u32 numFrames;
     unsigned short *constFlags;
 } Res_8030C050;
+extern char lbl_8048AC40[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern unsigned long fn_80337004(void *);
+void fn_8030C050(unsigned char *out, Res_8030C050 *res, void *obj)
+{
+    u32 i;
+    u32 a;
+    unsigned char *p;
+    if (!IsValidPtr(obj))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2e9, lbl_8048AC40 + 0x527);
+    a = (u32)fn_80337004(out);
+    if (!IsValidPtr(res))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
+    p = out;
+    for (i = 0; i < a; i++, p++) {
+        if (!IsValidPtr(res))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
+        if (i >= res->numFrames - 1)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
+        if (!(res->constFlags[i] & 0xc000))
+            *p = ((u8 (*)(void *, u32))(*(void ***)res)[14])(res, i);
+    }
+}
 #pragma pop
