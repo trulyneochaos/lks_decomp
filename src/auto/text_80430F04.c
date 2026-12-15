@@ -4288,7 +4288,7 @@ void fn_8043439C(void)
 
 extern unsigned char lbl_804959E0[];
 typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
-static inline char **seqSlotList(char *base, int id)
+static char **seqSlotList(char *base, int id)
 {
     if (id == 0x17 || id == 4 || id == 0x19)
         return (char **)(base + 0x1433c);
