@@ -14,23 +14,19 @@ extern const char *lbl_80555040;
 extern void *lbl_80557568;
 extern const char lbl_8049D6C8[];
 extern const char lbl_8049D6D8[];
-extern const char *lbl_80473548[4];
+extern const NameTbl_EB8B4 lbl_80473548;
 int fn_801EB8B4(int *self)
 {
     int id;
     int flag;
     char buf[0x40];
-    const char *args[4];
+    NameTbl_EB8B4 args;
 
     if (self[0] == 0) {
         id = self[1];
     } else {
-        int i;
-
-        for (i = 3; i >= 0; i--) {
-            args[i] = lbl_80473548[i];
-        }
-        sprintf(buf, lbl_8049D6D8, args[self[0]], args[1]);
+        args = lbl_80473548;
+        sprintf(buf, lbl_8049D6D8, args.n[self[0]], args.n[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -41,12 +37,8 @@ int fn_801EB8B4(int *self)
     if (self[2] == 0) {
         id = self[3];
     } else {
-        int i;
-
-        for (i = 3; i >= 0; i--) {
-            args[i] = lbl_80473548[i];
-        }
-        sprintf(buf, lbl_8049D6D8, args[self[2]], args[3]);
+        args = lbl_80473548;
+        sprintf(buf, lbl_8049D6D8, args.n[self[2]], args.n[3]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
