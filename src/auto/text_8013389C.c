@@ -16,9 +16,9 @@ typedef struct {
     AnimNode *nodes;
 } AnimCtrl;
 
-static inline float getVal(AnimCtrl *ctrl, AnimNode **p)
+static inline float getVal(AnimCtrl *ctrl, float *p)
 {
-    AnimNode *n = *p;
+    AnimNode *n = *(AnimNode **)p;
     AnimNode *a;
 
     if (n != 0 && n->type == 0) {
@@ -37,4 +37,19 @@ static inline float getVal(AnimCtrl *ctrl, AnimNode **p)
         return a->f;
     }
     return lbl_8055A80C;
+}
+
+void fn_8013389C(AnimCtrl *ctrl, float *out, float *p)
+{
+    float v;
+
+    v = getVal(ctrl, p);
+    *(float **)p = (float *)((char *)*(float **)p + 8);
+    out[0] = v;
+    v = getVal(ctrl, p);
+    *(float **)p = (float *)((char *)*(float **)p + 8);
+    out[1] = v;
+    v = getVal(ctrl, p);
+    *(float **)p = (float *)((char *)*(float **)p + 8);
+    out[2] = v;
 }
