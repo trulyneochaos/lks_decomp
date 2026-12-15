@@ -1,6 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern char lbl_80484C78[];
@@ -41,7 +40,7 @@ int fn_802CA09C(int *self, char *file, int size)
         unsigned int fsize = GetFileSize__Q29CPackInfo16PackHeaderAccessFv(header);
         if (strstr(name, lbl_80484C78 + 0x85)) {
             self[1] = len;
-            self[5] = fsize / 6;
+            self[5] = fsize / 3 / 2;
         } else if (strstr(name, lbl_80484C78 + 0x89)) {
             self[2] = len;
             self[6] = fsize >> 1;
