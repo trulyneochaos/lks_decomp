@@ -22,36 +22,44 @@ extern char lbl_80557568[];
 extern char lbl_80464944[];
 extern float lbl_80559BA8;
 extern float lbl_80559D34;
+typedef struct Vec { float x, y, z; } Vec;
+
+static inline void VecScale(Vec *src, Vec *dst, float scale)
+{
+    dst->x = src->x * scale;
+    dst->y = src->y * scale;
+    dst->z = src->z * scale;
+}
+
 int fn_800DD458(char *self)
 {
-    float dir[3];
     float pos[3];
+    float dir[3];
     float tmp[3];
     int v[3];
     int i;
     int count;
     char *p;
     char *res;
-    void *obj;
-    float f;
+    char *obj;
+    unsigned int k;
 
     fn_80059AB4();
-    res = (char *)fn_80095E60();
+    res = fn_80095E60();
     obj = fn_8005631C(lbl_80557568, 1);
     fn_80058F20(res, pos);
-    ((void (*)(void *, float *))(*(void **)((char *)obj + 0x18)))(obj, dir);
+    (*(void (**)(char *, float *))(*(char **)obj + 0x18))(obj, dir);
     fn_80059BA8(tmp, dir, pos);
     PSVECNormalize(tmp, tmp);
     tmp[1] = lbl_80559BA8;
-    f = lbl_80559D34;
-    tmp[0] *= f;
-    tmp[1] *= f;
-    tmp[2] *= f;
+    for (k = 0; k < 2; k++) {
+        tmp[k] *= lbl_80559D34;
+    }
     fn_8004BFF4(tmp, tmp, dir);
     count = 0;
-    for (i = 0; i < 2; i++) {
-        char *e = self + i * 0x30;
-        switch (*(unsigned char *)(e + 0x4c)) {
+    p = self + 0x20;
+    for (i = 0; i < 2; i++, p += 0x30) {
+        switch (*(unsigned char *)(p + 0x2c)) {
         case 0:
             count++;
             break;
@@ -59,35 +67,38 @@ int fn_800DD458(char *self)
             v[0] = ((int *)tmp)[0];
             v[1] = ((int *)tmp)[1];
             v[2] = ((int *)tmp)[2];
-            fn_80084174(e + 0x40, v);
+            fn_80084174(p + 0x20, v);
             break;
         case 2:
             v[0] = ((int *)tmp)[0];
             v[1] = ((int *)tmp)[1];
             v[2] = ((int *)tmp)[2];
-            p = fn_801571A4();
-            fn_80157AA0(e + 0x28, p, e + 0x22, 1, v);
-            __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(e + 0x44, e + 0x2c);
-            if (fn_80084044(e + 0x40) != 0) {
-                *(unsigned char *)(e + 0x4c) = 3;
+            res = fn_801571A4();
+            fn_80157AA0(p + 8, res, p + 2, 1, v);
+            __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(p + 0x24, p + 0xc);
+            if (fn_80084044(p + 0x20) != 0) {
+                *(unsigned char *)(p + 0x2c) = 3;
             }
             break;
-        case 3:
-            p = fn_80083FF0(e + 0x40);
-            if (p != 0) {
-                ((void (*)(void *, int))(*(void **)(p + 0x18)))(p, 0);
-                ((void (*)(void *, int))(*(void **)(p + 0x18)))(p, 0);
+        case 3: {
+            char *q = p + 0x20;
+            OSReport(lbl_80464944 + 0xfc, p + 2);
+            *(short *)(p + 0x2e) = *(short *)(p + 0x2e) - 1;
+            res = fn_80083FF0(q);
+            if (res != 0) {
+                (*(void (**)(char *, int))(*(char **)res + 0x18))(res, 0);
+                (*(void (**)(char *, int))(*(char **)res + 0x18))(res, 0);
             }
-            *(short *)(e + 0x4e) = *(short *)(e + 0x4e) - 1;
-            if (*(short *)(e + 0x4e) < 1) {
-                fn_8008404C(e + 0x40);
-                fn_80084128(e + 0x40);
-                *(unsigned char *)(e + 0x4c) = 0;
-                *(short *)(e + 0x20) = -1;
-                *(unsigned char *)(e + 0x22) = 0;
+            if (*(short *)(p + 0x2e) < 1) {
+                fn_8008404C(q);
+                fn_80084128(q);
+                *(unsigned char *)(p + 0x2c) = 0;
+                *(short *)(p + 0x0) = -1;
+                *(unsigned char *)(p + 0x2) = 0;
             }
             break;
         }
+        }
     }
-    return 2 - (count - 1) * 2;
+    return (count >= 2) ? 2 : 1;
 }
