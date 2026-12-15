@@ -197,6 +197,7 @@ public:
 };
 #pragma cplusplus reset
 extern int strncmp(const void* a, const void* b, unsigned long n);
+extern void *memset(void *, int, unsigned long);
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern void MEMFreeToAllocator(void *, void *);
 extern void *MEMAllocFromAllocator(void *, int);
@@ -620,6 +621,27 @@ extern "C" void fn_80442D30(DispatchObject* self, int a, int b)
         o->unk_0xE = (b == 0);
     }
 }
+
+unsigned short GXGetTexObjHeight(int *p);
+unsigned short GXGetTexObjWidth(unsigned int *p);
+void fn_80442D7C(void *dst, unsigned char *self, unsigned int index);
+void fn_80442D7C(void *dst, unsigned char *self, unsigned int index)
+{
+    float w, h;
+
+    if (index < (*(unsigned int *)(self + 0x50) >> 28)) {
+        char *entry = *(char **)(self + 0x58) + (index << 5);
+        GXInitTexObjUserData((unsigned int *)entry, 0);
+        h = (float)GXGetTexObjHeight((int *)entry);
+        w = (float)GXGetTexObjWidth((unsigned int *)entry);
+        ((float *)dst)[1] = h - 1.0f;
+        ((float *)dst)[0] = w - 1.0f;
+    } else {
+        *(float *)dst = 0.0f;
+        *(float *)((char *)dst + 4) = 0.0f;
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_804430E8(char *self, char *entry)
