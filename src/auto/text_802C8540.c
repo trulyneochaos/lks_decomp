@@ -10,12 +10,11 @@ extern int lbl_80557B98;
 extern char lbl_80484A78[];
 typedef struct { int v[5]; } T5_802C8540;
 extern int lbl_8048441C[5];
-void fn_802C8540(char *self)
+void fn_802C8540(unsigned char *self)
 {
     int ok = 1;
     int r;
-    int tbl[5] = {0};
-    int i;
+    T5_802C8540 tbl;
 
     fn_801B4544();
     r = fn_801B6320();
@@ -39,7 +38,11 @@ void fn_802C8540(char *self)
         }
         break;
     case 1:
+        *(int *)(self + 0x2c) = 4;
+        break;
     case 2:
+        *(int *)(self + 0x2c) = 4;
+        break;
     case 3:
         *(int *)(self + 0x2c) = 4;
         break;
@@ -50,9 +53,9 @@ void fn_802C8540(char *self)
         *(int *)(self + 0x2c) = 0;
         break;
     }
-    for (i = 0; i < 5; i++) tbl[i] = lbl_8048441C[i];
+    tbl = *(T5_802C8540 *)lbl_8048441C;
     if (lbl_80557B98 == 0) {
-        OSReport(lbl_80484A78 + 0x63, tbl[*(int *)(self + 0x2c)]);
+        OSReport(lbl_80484A78 + 0x63, tbl.v[*(int *)(self + 0x2c)]);
     }
 }
 
