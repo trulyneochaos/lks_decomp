@@ -12,7 +12,7 @@ extern float lbl_8055B4CC;
 extern float lbl_8055B4D4;
 extern char lbl_80555D30[];
 extern void fn_8019AB9C();
-void fn_80199844(char *self, int a, int b) {
+int fn_80199844(char *self, int a, int b) {
     float f1 = 1.0f;
     float f0 = 1.0f;
     fn_8029EE30();
