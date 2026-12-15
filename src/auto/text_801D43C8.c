@@ -59,4 +59,3 @@ int fn_801D43C8(char *self, int a)
     fn_802A0044(f, idx, 1);
     return 1;
 }
-typedef struct { void *p[4]; } T4;
