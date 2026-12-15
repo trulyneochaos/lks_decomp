@@ -15,10 +15,13 @@ static inline void *mk(void *d, int sx, int sy)
 }
 #pragma optimize_for_size off
 extern double lbl_8055A250;
+extern float lbl_8055A248;
 unsigned long long fn_8010B610(const short *a)
 {
     float d[2];
-    return *(unsigned long long *)mid(d, a);
+    float x = (float)(a[6] + a[8]) * 0.5f;
+    float y = (float)(a[9] + a[7]) * 0.5f;
+    return *(unsigned long long *)fn_8009EF80(d, x, y);
 }
 #if 0
 #endif
