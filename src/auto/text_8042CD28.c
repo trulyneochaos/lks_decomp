@@ -3637,7 +3637,7 @@ void __THPDecompressiMCURowNxN(void);
 
 typedef struct ARCNodeARCNode { unsigned int flags; unsigned int offset; unsigned int size; } ARCNodeARCNode;
 typedef struct ARCHandleARC ARCHandleARC;
-struct ARCHandleARC { ARCNodeARCNode *nodes; unsigned int pad[2]; unsigned int *dirStringTable; };
+struct ARCHandleARC { unsigned int *archiveStart; ARCNodeARCNode *nodes; unsigned int *dirStringTable; unsigned int *entryNum; unsigned int *fileTable; unsigned int *fileStringTable; unsigned int *fileLengthTable; };
 extern ARCHandleARC *lbl_804D1B00[];
 extern ARCHandleARC *lbl_804D1B04[];
 static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
