@@ -100,7 +100,7 @@ c2:
     ok5 = 0;
 c3:
     if (ok5) goto c4;
-    if ((addr & 0xFF000000U) == 0x40000000U) goto c4;
+    if ((addr & 0xFFFF0000U) == 0x40000000U) goto c4;
     ok4 = 0;
 c4:
     if (ok4) goto c5;
@@ -139,19 +139,17 @@ int fn_8037B650(char *self)
 {
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
     unsigned int a = (unsigned int)self;
-    unsigned int hi = a & 0xFF000000;
-    unsigned int m7f = a & 0xFF800000;
 
-    if (hi == 0x80000000 || m7f == 0x7F000000) {
+    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x7F000000) {
         ok6 = 0;
     }
     if (!ok6 && (a & 0xF8000000) == 0x70000000) {
         ok5 = 0;
     }
-    if (!ok5 && hi == 0x40000000) {
+    if (!ok5 && (a & 0xC0000000) == 0x40000000) {
         ok4 = 0;
     }
-    if (!ok4 && m7f == 0x3F000000) {
+    if (!ok4 && (a & 0xFF800000) == 0x3F000000) {
         ok3 = 0;
     }
     if (!ok3 && (a & 0xF8000000) == 0x30000000) {
