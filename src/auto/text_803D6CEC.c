@@ -677,7 +677,7 @@ unsigned int SISetXY(unsigned int x, unsigned int y)
 }
 
 extern unsigned char Alarm[];
-extern int __SITransfer(int, int, int, int, int);
+extern int __SITransfer();
 int AlarmHandler(void *p)
 {
     unsigned char *base = Alarm;
@@ -691,6 +691,48 @@ int AlarmHandler(void *p)
     return 1;
 }
 
+extern long long __OSGetSystemTime(void);
+#pragma scheduling on
+int SITransfer(int chan, void *out, unsigned outLen, void *in, unsigned inLen, void *callback, long long delay)
+{
+    extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
+    struct Packet {
+        int channel;
+        void *output;
+        unsigned outputSize;
+        void *input;
+        unsigned inputSize;
+        void *callback;
+        long long fire;
+    };
+    struct Packet *packet = (struct Packet *)Packet_8050D590 + chan;
+    int level = OSDisableInterrupts();
+    long long now;
+    if (packet->channel != -1 || Si_804C87B8[0] == chan) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    now = __OSGetSystemTime();
+    if (delay == 0)
+        delay = now;
+    else
+        delay += *(long long *)&Packet_8050D590[4][chan * 2];
+    if (now < delay) {
+        OSSetAlarm((char *)Packet_8050D590 + 0xc0 + chan * 0x30, delay - now, (void (*)(void *, void *))AlarmHandler);
+    } else if (((int (*)(int, void *, unsigned, void *, unsigned, void *))__SITransfer)(chan, out, outLen, in, inLen, callback)) {
+        OSRestoreInterrupts(level);
+        return 1;
+    }
+    packet->channel = chan;
+    packet->output = out;
+    packet->outputSize = outLen;
+    packet->input = in;
+    packet->inputSize = inLen;
+    packet->callback = callback;
+    packet->fire = delay;
+    OSRestoreInterrupts(level);
+    return 1;
+}
 extern unsigned int SISetXY(unsigned int x, unsigned int y);
 void SISetSamplingRate(void* p)
 {
