@@ -25,7 +25,7 @@ extern "C" int fn_801E6E04(char *self, int type)
     if (*(int *)self == 0) {
         return *(int *)(self + 4);
     }
-    sprintf(strbuf, lbl_8049D6D8, ((char **)lbl_804734A0)[*(int *)self]);
+    sprintf(strbuf, lbl_8049D6D8, lbl_804734A0[*(int *)self]);
     if (lbl_805575D8 != 0)
         ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, strbuf);
     OSReport(lbl_8049D6C8, strbuf);
