@@ -29,11 +29,11 @@ int fn_802DCDB8(Curve *c, int a, char *b, float t)
     n = c->n;
     if (n <= 0)
         return 0;
-    if (t == c->pts[0]) {
+    if (t <= c->pts[0]) {
         fn_8004BDB4(b, b);
         return 1;
     }
-    if (t == c->pts[n - 1]) {
+    if (t >= c->pts[n - 1]) {
         fn_8004BDB4(b, (char *)a + (n - 1) * 0xc);
         return 1;
     }
