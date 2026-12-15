@@ -2112,17 +2112,6 @@ void GXNewTexTileShifts(int fmt, int *rowTileS, int *colTileS)
     }
 }
 
-typedef struct {
-    unsigned int mode0;
-    unsigned int mode1;
-    unsigned int mode2;
-    unsigned int mode3;
-    void* image;
-    unsigned char flag1e;
-    unsigned char flag1f;
-    unsigned short size;
-} GXTexObj;
-
 void GXInitTexObjCI(char* p, int a, int b, int c, int d, int e, int f, int g, int v)
 {
     GXInitTexObj();
