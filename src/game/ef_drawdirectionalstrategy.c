@@ -45,27 +45,19 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
 
 extern void GXBegin(int, int, int);
 
-void fn_803508E4(const VecT *p1, const VecT *p2, VecT *p3, int tex)
+void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, int tex)
 {
     VecT tmp;
 
     GXBegin(0x80, 0, 4);
     PSVECSubtract(p1, p2, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
-    if (tex != 0)
-        GXTexCoord2u8(0, tex);
     PSVECSubtract(p1, p3, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
-    if (tex != 0)
-        GXTexCoord2u8(1, tex);
     PSVECAdd(p1, p2, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
-    if (tex != 0)
-        GXTexCoord2u8(2, tex);
     PSVECAdd(p1, p3, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
-    if (tex != 0)
-        GXTexCoord2u8(3, tex);
 }
 
 #pragma pop
@@ -347,6 +339,16 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
 // --- auto/text_803521A8.c
 #pragma push
 extern float lbl_8055EA68;
+
+static inline void fn_803521A8_col(float *out, float one, float cos, float sin, float *m, float tx, float ty)
+{
+    out[0] = m[0] * cos - m[1] * sin;
+    out[1] = m[0] * sin + m[1] * cos;
+    out[2] = m[2] * sin;
+    out[3] = m[2] * cos;
+    out[4] = m[3] * cos - m[3] * sin;
+    out[5] = ty * sin + (m[3] * sin) * one;
+}
 
 #pragma pop
 
