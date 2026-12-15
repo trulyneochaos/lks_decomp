@@ -59,3 +59,17 @@ typedef struct
 {
     float a, b, c;
 } V3;
+
+typedef struct
+{
+    char pad0[0xe];
+    unsigned char flag;
+    char pad1;
+    void *p10;
+    void *p14;
+    char pad2[4];
+    float pos[3];
+    float scl[3];
+    float t;
+    float life;
+} Obj801284D8;
