@@ -8,7 +8,6 @@ extern void fn_8008B3C0(void);
 extern int fn_8008B3F0(int, int);
 extern void fn_8008B458(void);
 extern void OSSleepTicks(long long);
-extern unsigned long long OSGetTick(void);
 extern unsigned char fn_802D7718(void);
 extern unsigned char fn_802D7728(void);
 extern void fn_800A62C4(char *, unsigned char);
