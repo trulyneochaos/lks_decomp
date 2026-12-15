@@ -19,4 +19,4 @@ extern "C" float lbl_80559488;
 extern "C" float lbl_80559B90;
 extern "C" VObj *fn_80050844(void *, int);
 extern "C" void *fn_8007F794(void *, char *);
-extern "C" float fn_8008538C();
+extern "C" float fn_8008538C(void *);
