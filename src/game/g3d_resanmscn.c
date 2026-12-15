@@ -130,7 +130,8 @@ typedef struct S_8032DEE4 S_8032DEE4;
 // --- auto/text_8032E084.c
 #pragma push
 extern char lbl_8048D698[];
-extern unsigned int *fn_8032D768(unsigned int *, unsigned int);
+unsigned int *fn_8032D768(unsigned int *, unsigned int);
+void *fn_801BA658(void *, unsigned int);
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
 int fn_8032E084(int, int);
 
