@@ -355,7 +355,6 @@ struct RnObj {
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual void v14();
     virtual void DoOp(int i);
 };
 #pragma cplusplus reset
