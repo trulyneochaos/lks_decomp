@@ -1916,6 +1916,8 @@ int BTM_SecReadDevName(void *key);
 
 #pragma dont_inline on
 unsigned char* btm_find_dev_by_handle(unsigned int id);
+extern unsigned char* btm_sec_alloc_dev(void* key);
+extern char lbl_804CAF90[], lbl_804CAFD4[];
 
 unsigned char* btm_find_dev(void* key);
 
@@ -2257,6 +2259,52 @@ void btm_sco_acl_removed(void *key) {
 void* btm_route_sco_data(void* p)
 {
     return GKI_freebuf(p);
+}
+
+int BTM_ChangeEScoLinkParms(unsigned int xx, unsigned char *pp, unsigned short u1, unsigned short u2)
+{
+    char *s = lbl_804CA5A8;
+    unsigned short *parms = (unsigned short *)pp;
+    unsigned char *p;
+    unsigned char *q;
+    unsigned short pkt;
+    int ret;
+    if (xx >= 3) {
+        ret = 6;
+    } else {
+        p = btm_cb + xx * 0x34;
+        if (*(unsigned short *)(p + 0x185c) != 4) {
+            ret = 6;
+        } else {
+            q = p + 0x1868;
+            if (p[0x1882] == 0 || btm_cb[0x1908] == 0) {
+                *(unsigned short *)(q + 0xc) = parms[1] & (*(unsigned short *)(btm_cb + 0x656) & 7);
+                if (btm_cb[0x27c0] >= 3)
+                    ((void (*)(int, char *, int, int))LogMsg_2)(0xd0002, s + 0x248, *(unsigned short *)(p + 0x185e), *(unsigned short *)(q + 0xc));
+                if ((unsigned char)btsnd_hcic_change_conn_type(*(unsigned short *)(p + 0x185e), (unsigned short)((*(unsigned short *)(q + 0xc) & 7) << 5)) == 0)
+                    ret = 3;
+                else
+                    ret = 1;
+            } else {
+                unsigned short b = *(unsigned short *)(btm_cb + 0x656);
+                unsigned short a = parms[1];
+                pkt = a & b & 0x3f;
+                if (btm_cb[0x636] >= 3)
+                    pkt = pkt | ((a | b) & 0x3c0);
+                if (btm_cb[0x27c0] >= 3)
+                    ((void (*)(int, char *, int))LogMsg_1)(0xd0002, s + 0x28c, *(unsigned short *)(p + 0x185e));
+                if (btm_cb[0x27c0] >= 3)
+                    ((void (*)(int, char *, int, int, int, int, int, int))LogMsg_6)(0xd0002, s + 0x8c, *(int *)q, *(int *)(q + 4), parms[0], *(unsigned short *)(q + 0xa), pp[4], pkt);
+                if ((unsigned char)btsnd_hcic_setup_esco_conn(*(unsigned short *)(p + 0x185e), *(unsigned int *)q, *(unsigned int *)(q + 4), parms[0], *(unsigned short *)(q + 0xa), pp[4], pkt) == 0) {
+                    ret = 3;
+                } else {
+                    parms[1] = pkt;
+                    ret = 1;
+                }
+            }
+        }
+    }
+    return ret;
 }
 
 extern char lbl_804CA86C[];
