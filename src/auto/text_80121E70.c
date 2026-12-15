@@ -9,7 +9,7 @@ void fn_8009FE58(void);
 void dtor_800566D4(void);
 void __construct_array(void *, void *, void *, int, int);
 void __destroy_arr(void *, void *, int, int);
-void fn_800A04B0(Holder *, Vec4 *, Vec4 *, float, int);
+unsigned short fn_800A04B0(unsigned short *, Vec4 *, int, float);
 void fn_800A0060(void *out, void *h);
 float fn_8008D2C0(Vec4 *a, Vec4 *b, Vec4 *pos);
 void *fn_8009FEA4(char *h);
@@ -20,26 +20,18 @@ extern void *lbl_80557568;
 int fn_80121E70(Vec4 *a, Vec4 *b, float f1, float f2, int mode)
 {
     Holder holder;
-    int i;
     Vec4 v;
     Entry *e;
+    unsigned short i;
     int ok;
-    int cnt;
 
-    ok = 0;
     holder.count = 0;
     __construct_array(&holder.e[0], fn_8009FE58, dtor_800566D4, 8, 0xc4);
-    fn_800A04B0((void *)&holder, a, b, f1, mode);
-    cnt = holder.count;
-    for (i = 0; (unsigned int)i < holder.count; i++) {
-        if ((unsigned int)i < holder.count)
-            e = &holder.e[i];
-        else
-            e = 0;
+    fn_800A04B0(&holder.count, a, mode, f1);
+    for (i = 0; i < holder.count; i++) {
+        e = (i < holder.count) ? &holder.e[i] : 0;
         fn_800A0060(&v, e);
-        ok = (fn_8008D2C0(a, b, &v) < f2);
-        if (ok)
-            ok = (PSVECSquareDistance(a, &v) <= f1 * f1);
+        ok = fn_8008D2C0(a, b, &v) < f2 ? (PSVECSquareDistance(a, &v) <= f1 * f1) : 0;
         if (ok) {
             char *p = fn_8009FEA4((char *)e);
             if (p != 0) {
