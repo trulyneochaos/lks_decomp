@@ -57,7 +57,7 @@ void fn_802925B4(char *self)
     if (msg == 1) {
         lock = self + 0x354;
         OSLockMutex(lock);
-        Walk((void **)(self + 0x37c), 2);
+        Walk((void **)(self + 0x37c), 0);
         a = OSGetTick();
         GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv();
         fn_802785F8();
