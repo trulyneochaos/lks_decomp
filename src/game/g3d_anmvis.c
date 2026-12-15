@@ -219,6 +219,7 @@ float fn_8030B414(unsigned char *self)
 
 // --- auto/text_8030C050.c
 #pragma push
+#pragma optimize_for_size on
 typedef struct Res_8030C050 {
     u32 front;
     u8 pad[0x0c];
