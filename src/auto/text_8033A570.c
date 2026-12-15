@@ -21,7 +21,7 @@ typedef struct {
 } ResTexData;
 
 #define TEXOBJ_ASSERT(x, file, line) \
-    ((x) ? 0 : Panic__Q24nw4r2dbFPCciPCce(file, line, lbl_8049BD90, &lbl_80555744, &lbl_80556D68))
+    ((x) ? 0 : (Panic__Q24nw4r2dbFPCciPCce(file, line, lbl_8049BD90, &lbl_80555744, &lbl_80556D68), 0))
 
 typedef struct {
     ResTexData *pData;
