@@ -41,6 +41,15 @@ typedef struct {
     unsigned char unk1f;
     float radius;
 } Obj;
+typedef struct {
+    Vec pos;
+    Vec unk0c;
+    unsigned char pad18[6];
+    unsigned char unk1e;
+    unsigned char pad1f;
+    float unk20;
+    float unk24;
+} ObjA;
 extern float lbl_8055D04C;
 extern float lbl_8055D068;
 extern float lbl_8055D06C;
