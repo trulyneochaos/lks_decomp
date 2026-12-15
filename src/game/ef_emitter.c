@@ -1,5 +1,14 @@
 // ef_emitter.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 21 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+typedef struct Ar80371A98 {
+    int field0;
+    int pad0;
+    void *arg;
+    u8 flag;
+} Ar80371A98;
 
 // --- auto/text_8036E890.c
 #pragma push
