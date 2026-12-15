@@ -55,7 +55,9 @@ extern "C" int fn_800B04A8(void *self, Vec *out, const Vec *a, const Vec *b, flo
         if (fn_802312B4((char *)p + 0x360) != 0)
             continue;
         p->getPos((float *)&v);
-        PSVECSubtract(&pos, &v, &dir);
+        dir.x = pos.x - v.x;
+        dir.y = pos.y - v.y;
+        dir.z = pos.z - v.z;
         mag = PSVECMag(&dir);
         maxd = dt + p->getScale();
         if (mag > maxd)
