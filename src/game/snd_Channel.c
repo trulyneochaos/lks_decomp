@@ -82,6 +82,9 @@ void fn_8027BCA0(char *self)
     }
 }
 
+#undef fn_8027BE34
+#undef lbl_804A8F54
+#undef lbl_804A8F30
 #pragma push
 extern float lbl_8055CEF0;
 extern float lbl_8055CEF4;
