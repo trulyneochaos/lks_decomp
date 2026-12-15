@@ -42,7 +42,6 @@ extern char lbl_80489DFF[];
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma inline_depth off
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
@@ -123,8 +122,6 @@ int fn_803015A0(unsigned char *self, unsigned char *a, unsigned char *b)
 {
     unsigned int v = (unsigned int)self;
     unsigned int v2;
-    int (*f1)(void *);
-    int (*f2)(void *);
     int r1;
     int r2;
     int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
@@ -142,10 +139,8 @@ int fn_803015A0(unsigned char *self, unsigned char *a, unsigned char *b)
     if (!valid) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x5f, lbl_80489DFF + 0x85, (const char *)b);
     }
-    f1 = *(int (**)(void *))(*(unsigned char **)self + 0x18);
-    r1 = f1(self);
-    f2 = *(int (**)(void *))(*(unsigned char **)b + 0x18);
-    r2 = f2(b);
+    r1 = (*(int (**)(void *))(*(unsigned char **)self + 0x18))(self);
+    r2 = (*(int (**)(void *))(*(unsigned char **)b + 0x18))(b);
     Warning__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x65, lbl_80489DFF + 0xb8,
                                   (const char *)a, (const char *)b, (const char *)r1, (const char *)r2);
     return 0;
