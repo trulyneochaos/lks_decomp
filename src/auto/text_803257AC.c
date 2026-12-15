@@ -52,3 +52,56 @@ typedef struct
     unsigned int field_28;
 } GenTexModeBlock;
 
+typedef struct
+{
+    unsigned short scaleS;
+    unsigned short scaleT;
+} TexCoordScale;
+
+void fn_803257AC(int *object)
+{
+    TexCoordGenConfig *config;
+    GenTexCoordEntry *entry;
+    GenTexModeBlock *genBlock;
+    int i;
+    unsigned char count;
+    unsigned int *flags;
+    int texMtx[3];
+
+    if (!(*object))
+        return;
+    config = (TexCoordGenConfig *)lbl_804E17C0;
+    count = config->numTexGens;
+    flags = &config->flags;
+    if ((*flags & 2) && ((*flags & 1) == 0) && count != 0) {
+        for (i = 0; i < count; i++) {
+            entry = (GenTexCoordEntry *)(lbl_804E17C0 + 0xc) + i;
+            if (entry->texMtxIdx != 0xff) {
+                genBlock = (GenTexModeBlock *)(lbl_804E17C0 + 0xc + i * 8);
+                genBlock->field_24 = ((unsigned short *)(lbl_804E17C0 + 0xc))[entry->texMtxIdx * 2 + 2];
+                genBlock->field_26 = ((unsigned short *)(lbl_804E17C0 + 0xc))[entry->texMtxIdx * 2 + 3];
+                GDSetTexCoordScale2__Q34nw4r3g3d4fifoF13_GXTexCoordIDUsUcUcUsUcUc(i, genBlock->field_24, 0, 0, genBlock->field_26, 0, 0);
+            }
+        }
+        *flags |= 1;
+    }
+    flags = (unsigned int *)(lbl_804E17C0 + 8);
+    if ((*flags & 4) && ((*flags & 3) != 3)) {
+        GDSetGenMode2__Q34nw4r3g3d4fifoFUcUcUcUc11_GXCullMode(lbl_804E17C0[0], lbl_804E17C0[1], lbl_804E17C0[2], lbl_804E17C0[3], *(unsigned int *)(lbl_804E17C0 + 4));
+        *flags |= 3;
+    }
+    if (*(int **)object == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, lbl_805550C8, lbl_80556C30);
+    texMtx[0] = ((int *)(*object))[3];
+    texMtx[1] = ((int *)(*object))[4];
+    texMtx[2] = ((int *)(*object))[5];
+    if (((int *)(lbl_804E17C0 + 0x204))[0] == texMtx[0] && ((int *)(lbl_804E17C0 + 0x204))[1] == texMtx[1] && ((int *)(lbl_804E17C0 + 0x204))[2] == texMtx[2]) {
+        fn_803390D4(object, 1, 1);
+    } else {
+        *(int *)(lbl_804E17C0 + 0x204) = texMtx[0];
+        *(int *)(lbl_804E17C0 + 0x208) = texMtx[1];
+        *(int *)(lbl_804E17C0 + 0x20c) = texMtx[2];
+        fn_803390D4(object, 0, 1);
+    }
+    lbl_80557C30 = 0;
+}
