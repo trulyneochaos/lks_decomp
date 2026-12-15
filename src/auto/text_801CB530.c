@@ -57,7 +57,7 @@ extern void OSReport(const char *, ...);
 int fn_801CB1CC(unsigned char *str);
 
 #pragma inline_depth 1
-void copy(unsigned char *dst, const unsigned char *src, int n) {
+void copyn(unsigned char *dst, const unsigned char *src, int n) {
     int i = 0;
     if (n > 8) {
         do {
