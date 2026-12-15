@@ -292,46 +292,42 @@ extern char lbl_804AE62C[];
 extern char lbl_804AE612[];
 extern char lbl_804AE608[];
 extern char lbl_80556AD8;
-void fn_80309CF4(char *r3, char *r4)
+#pragma optimization_level 4
+#pragma opt_strength_reduction off
+void fn_80309CF4(void **srcp, void *dst)
 {
+    void *p;
+    void *dst_unk;
+    void *p_unk;
+    unsigned int f1, f2;
     int i;
-    char *src;
-    char *dst;
-    int f1, f2;
-    int r9;
-    int r3off;
-    if (r4 == 0) {
+    float *fs;
+    float *fd;
+    if (dst == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x339, lbl_8048A4CF + 0x676);
     }
-    if (*(int *)r3 == 0) {
+    if (*srcp == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AE62C, 0x6b, lbl_804AE612, lbl_804AE608, &lbl_80556AD8);
     }
-    dst = *(char **)r3;
-    f1 = *(int *)r4;
-    f2 = *(int *)dst;
-    r3off = 0;
-    r9 = 0xf;
-    while ((f1 & 1) != 0 && (f2 & 1) != 0) {
-        src = r4 + r3off;
-        dst = *(char **)r3;
-        dst = dst + r3off;
-        *(int *)(dst + 4) = *(int *)(r4 + 8);
-        *(float *)(dst + 8) = *(float *)(src + 0xc);
-        *(float *)(dst + 0xc) = *(float *)(src + 0x10);
-        *(float *)(dst + 0x10) = *(float *)(src + 0x14);
-        *(float *)(dst + 0x14) = *(float *)(src + 0x18);
-        *(float *)(dst + 0x18) = *(float *)(src + 0x1c);
-        *(int *)dst = (*(int *)dst & ~r9) | (*(int *)r4 & r9);
-        f1 >>= 4;
-        f2 >>= 4;
-        r9 <<= 4;
-        r3off += 0x14;
-        if (f1 == 0) break;
-        if (f2 == 0) break;
+    p = *srcp;
+    f1 = *(unsigned int *)p;
+    f2 = *(unsigned int *)dst;
+    for (i = 0; f1 != 0 && f2 != 0; i++, f1 >>= 4, f2 >>= 4) {
+        if (f1 & 1) {
+            if (f2 & 1) {
+                fs = (float *)((char *)p + i * 20);
+                fd = (float *)((char *)dst + i * 20);
+                *(unsigned int *)((char *)dst + i * 20 + 4) = *(unsigned int *)((char *)p + 8);
+                fd[2 + 0] = fs[3];
+                fd[3] = fs[4];
+                fd[4] = fs[5];
+                fd[5] = fs[6];
+                fd[6] = fs[7];
+                *(unsigned int *)fd = (*(unsigned int *)fd & ~(0xf << (i * 4))) | (*(unsigned int *)p & (0xf << (i * 4)));
+            }
+        }
     }
 }
-
-#pragma pop
 
 // --- auto/text_803088E0.c
 #pragma push
@@ -346,6 +342,8 @@ void fn_80309CF4(char *r3, char *r4)
 // --- auto/text_80308DB4.c
 #pragma push
 #pragma inline_depth off
+#pragma optimize_for_size on
+typedef unsigned long u2;
 typedef unsigned long u32;
 static inline int IsValidPtr(const void *p)
 {
