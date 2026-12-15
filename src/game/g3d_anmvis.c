@@ -94,13 +94,14 @@ extern void fn_8045BED0(const char*, int, const char*, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int fn_8030A760(unsigned char *self, int arg)
 {
-    if (!(((unsigned long)self & 0xFF000000) == 0x80000000 ||
-          ((unsigned long)self & 0xFF800000) == 0x81000000 ||
-          ((unsigned long)self & 0xF8000000) == 0x90000000 ||
-          ((unsigned long)self & 0xFF000000) == 0xC0000000 ||
-          ((unsigned long)self & 0xFF800000) == 0xC1000000 ||
-          ((unsigned long)self & 0xF8000000) == 0xD0000000 ||
-          ((unsigned long)self & 0xFFFFC000) == 0xE0000000))
+    unsigned int addr = (unsigned int)self;
+    int valid = ((((((addr & 0xff000000) == 0x80000000 || (addr & 0xff800000) == 0x81000000 ? 1 : 0) ||
+                (addr & 0xf8000000) == 0x90000000 ? 1 : 0) ||
+                (addr & 0xff000000) == 0xc0000000 ? 1 : 0) ||
+                (addr & 0xff800000) == 0xc1000000 ? 1 : 0) ||
+                (addr & 0xf8000000) == 0xd0000000 ? 1 : 0) ||
+                (addr & 0xffffc000) == 0xe0000000;
+    if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x6b, lbl_8048AC40 + 0xf, self);
     fn_8045BED0(lbl_8048AC40, 0x71, lbl_8048AC40 + 0xfb, arg, ((AnmObj*)self)->vtbl->getTypeName(self));
     return 0;
@@ -219,7 +220,6 @@ float fn_8030B414(unsigned char *self)
 
 // --- auto/text_8030C050.c
 #pragma push
-#pragma optimize_for_size on
 typedef struct Res_8030C050 {
     u32 front;
     u8 pad[0x0c];
