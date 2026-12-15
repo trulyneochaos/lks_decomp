@@ -90,8 +90,7 @@ int GetFileFromPack__9CPackFileFPCcPv(CPackFile* self, const char* name, void* i
 #pragma inline_depth 0
 char* GetFileType__9CPackFileFv(CPackFile* self)
 {
-    int unused;
-    return LoadPackage__9CPackFileFPcPvUi(self, (char*)self, &unused, 0);
+    return LoadPackage__9CPackFileFPcPvUi(self, 0, 0, 0);
 }
 #pragma inline_depth reset
 #pragma force_active reset
@@ -132,7 +131,7 @@ CPackFile* CPackFile::CPackFile_2(char* FilePointer)
 #pragma force_active on
 void CPackFile::SetPackPadding()
 {
-    PackPadding = 0;
+    *(int*)((char*)this + 8) = 0;
 }
 
 int CPackFile::GetPackageType(char* FilePointer)
@@ -243,7 +242,7 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 #pragma pop
 char* CPackFile::GetFileType()
 {
-    return LoadPackage((char *)this, 0, 0);
+    return LoadPackage();
 }
 
 #pragma name_mangling off
