@@ -3524,6 +3524,7 @@ extern void OSCancelAlarm(OSAlarm* alarm);
 void terminate__3stdFv(void);
 
 void unexpected__3stdFv(void);
+extern char lbl_804B2BA0[];
   extern unsigned int spinUpValue;
 extern char lbl_804BFE48[];
 extern int NANDPrivateGetStatus(void*, void*);
