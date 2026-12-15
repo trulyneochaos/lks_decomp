@@ -5147,7 +5147,7 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
     diff = frame - keys[hi].frame;
     close = lbl_80495D78[0] < diff && diff < lbl_80495D78[1];
     if (close) {
-        if (keys[hi].frame == keys[hi + 1].frame)
+        if (hi < count - 1 && keys[hi].frame == keys[hi + 1].frame)
             return keys[hi + 1].value;
         return keys[hi].value;
     }
