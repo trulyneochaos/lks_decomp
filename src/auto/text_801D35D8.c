@@ -32,3 +32,64 @@ extern void *fn_800651A8(void);
 extern void *fn_800FFBE0(char *, int);
 extern int fn_8010153C(char *, void *, int);
 extern void fn_80181410(void *, void *);
+
+int fn_80115A0C_placeholder();
+int fn_801D35D8(Node *a, int b)
+{
+    int d;
+    int e;
+    char buf1[64];
+    char buf2[64];
+    T4 names;
+    void *p;
+    char result[32];
+    int ok;
+
+    if (b != 6) {
+        return 0;
+    }
+    if (a->type == 0) {
+        d = a->data;
+    } else {
+        names = *(T4 *)lbl_80473058;
+        sprintf(buf1, lbl_8049D6D8, names.p[a->type]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf1);
+        }
+        OSReport(lbl_8049D6C8, buf1);
+        OSReport(lbl_80555040);
+        d = 0;
+    }
+    if (a->kind == 0) {
+        e = a->padC;
+    } else {
+        names = *(T4 *)lbl_80473058;
+        sprintf(buf2, lbl_8049D6D8, names.p[a->kind]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf2);
+        }
+        OSReport(lbl_8049D6C8, buf2);
+        OSReport(lbl_80555040);
+        e = 0;
+    }
+    p = fn_800FFBE0((char *)fn_800651A8() + 4, d);
+    if (p != 0) {
+        if (fn_8010153C(p, result, e) != 0) {
+            fn_80181410(a + 0x10, result);
+            if (a->pad28 == 3 && a->pad2c != 0) {
+                if (*(int *)a->pad2c == 1) {
+                    *(float *)(a->pad2c + 4) = *(float *)(result + 0xc);
+                }
+            }
+        } else {
+            int ok = a->kind == 3 && a->padC != 0;
+            if (ok) {
+                if (*(int *)a->padC == 1) {
+                    *(float *)(a->padC + 4) = lbl_8055BDC8;
+                }
+            }
+        }
+        OSReport(lbl_8047329C + 0x30, d, e);
+    }
+    return 1;
+}
