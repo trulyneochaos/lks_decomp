@@ -8,6 +8,7 @@ typedef struct {
     int f14;
     int f18;
     char pad1[0x1c];
+    char pad2[0xc];
     float f30;
     float f34;
     float f38;
