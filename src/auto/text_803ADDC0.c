@@ -1802,6 +1802,51 @@ void setHorizontalRegs(unsigned char *p)
     GXSETW(0x80000000);
 }
 
+extern unsigned int __shl2i(unsigned int hi, unsigned int lo, int n);
+extern unsigned int changeMode_80557F90;
+extern unsigned int shdwChangeMode_80557FA0;
+extern unsigned int shdwChanged_80557FA8;
+extern unsigned int lbl_80557F7A0;
+extern unsigned int flushFlag_80558008;
+extern unsigned int flushFlag3in1_80558004;
+extern unsigned int NextBufAddr_80557FCC;
+void VIFlush(void)
+{
+    int enabled;
+    unsigned int zero;
+    unsigned int hi;
+    unsigned int lo;
+    int idx;
+
+    enabled = OSDisableInterrupts();
+    zero = 0;
+    shdwChangeMode_80557FA0 = shdwChangeMode_80557FA0 | changeMode_80557F90;
+    changeMode_80557F90 = zero;
+    hi = shdwChanged_80557FA8;
+    lo = lbl_80557F7A0;
+    shdwChanged_80557FA8 = hi | changed;
+    lbl_80557F7A0 = lo | lbl_80557F9C;
+    while (shdwChanged_80557FA8 | lbl_80557F7A0) {
+        hi = shdwChanged_80557FA8;
+        lo = lbl_80557F7A0;
+        if ((int)__cntlzw(hi) < 32) {
+            idx = __cntlzw(hi);
+        } else {
+            idx = __cntlzw(lo) + 32;
+        }
+        hi = 1;
+        lo = 0;
+        __shl2i(hi, lo, 63 - idx);
+        *(unsigned short *)(regs + idx * 2) = *(unsigned short *)(HorVer + 0x78 + idx * 2);
+    }
+    changed = changed | zero;
+    lbl_80557F9C = lbl_80557F9C | zero;
+    flushFlag_80558008 = 1;
+    flushFlag3in1_80558004 = 1;
+    NextBufAddr_80557FCC = *(unsigned int *)(HorVer + 0xf0 + 0x30);
+    OSRestoreInterrupts(enabled);
+}
+
 void __DVDShowFatalMessage(void);
 extern unsigned char HorVer_804F70F0[];
 extern unsigned int FBSet_80557FB0;
@@ -1984,6 +2029,14 @@ int VIResetDimmingCount(void) { *(volatile int *)0x804F7148 = 0; return 1; }
 
 extern int __VIDimmingFlag_RF_IDLE_80557FF4;
 int __VIResetRFIdle(void) { __VIDimmingFlag_RF_IDLE_80557FF4 = 0; return 1; }
+
+extern int jumptable_804C203C_alt[];
+static inline int VIGetTvModeFromTable(void) {
+    if (CurrTvMode_80557FD0 <= 8) {
+        return ((int (*)(void))jumptable_804C203C_alt[CurrTvMode_80557FD0])();
+    }
+    return 1;
+}
 
 extern int fn_804C203C_table[];
 typedef int (*fn_804C203C_sig)(void);
