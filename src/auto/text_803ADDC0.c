@@ -1726,7 +1726,7 @@ int DVDLowInquiry(void *out, void *callback)
     return 1;
 }
 
-int DVDLowRequestError(void)
+extern int DVDLowRequestError(void)
 {
     extern unsigned char dvdContexts_804F6E60[];
     extern unsigned int freeDvdContext_80557F40;
