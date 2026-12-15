@@ -2876,7 +2876,7 @@ void btu_hcif_command_status_evt(unsigned char *p)
     btu_hcif_hdl_command_status(opcode, status, msg);
     if (q != 0)
         GKI_freebuf(q);
-    btu_hcif_send_cmd();
+    ((void (*)(void))btu_hcif_send_cmd)();
 }
 
 extern char lbl_804CB2F8[];
