@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int jumptable_804AB7E8[];
+int jumptable_804AB7E8[11];
 extern const float lbl_8055D8D0;
 extern const float lbl_8055D8D4;
 extern const float lbl_8055D8D8;
@@ -34,17 +35,18 @@ extern void fn_8018A6D4(int, int, int, int);
 
 void fn_802B9BFC(char *self, const float *v)
 {
+    unsigned char mtx0[0xc0];
     unsigned char mtx[0xc0];
-    unsigned char mtx2[0xc0];
     float pos[4];
+    float x0, y0, x1, y1;
 
     if (*(int *)(self + 0x94) != 1)
         return;
     *(int *)(self + 0xa0) = 0;
     switch (*(int *)(self + 0x98)) {
     case 0:
-        fn_801AD38C(mtx);
-        fn_801AD418(mtx, 0x1e);
+        fn_801AD38C(mtx0);
+        fn_801AD418(mtx0, 0x1e);
         fn_802E8814();
         fn_8018A8E4();
         pos[0] = v[0];
@@ -81,14 +83,18 @@ void fn_802B9BFC(char *self, const float *v)
         fn_802BAC90();
         break;
     case 10:
-        fn_801AD540(mtx2);
-        fn_801AD770(mtx2, v[3] - v[1], v[2] - v[0], lbl_8055D8D4);
-        fn_801AD75C(mtx2, (v[2] - v[0]) * lbl_8055D8D8 + v[0], (v[3] - v[1]) * lbl_8055D8D8 + v[1], lbl_8055D8D4);
-        fn_801AD6A4(mtx2, 0);
-        fn_801AD38C(mtx2);
-        fn_801AD52C(mtx2, lbl_8055D8DC, lbl_8055D8DC, lbl_8055D8D0);
-        fn_801AD530(mtx2, lbl_8055D8E0, lbl_8055D8E0, lbl_8055D8D4);
-        fn_801AD418(mtx2, 0x1e);
+        fn_801AD540(mtx);
+        fn_801AD770(mtx, v[3] - v[1], v[2] - v[0], lbl_8055D8D4);
+        x0 = v[0];
+        y0 = v[1];
+        x1 = v[2];
+        y1 = v[3];
+        fn_801AD75C(mtx, (x1 - x0) * lbl_8055D8D8 + x0, (y1 - y0) * lbl_8055D8D8 + y0, lbl_8055D8D4);
+        fn_801AD6A4(mtx, 0);
+        fn_801AD38C(mtx);
+        fn_801AD52C(mtx, lbl_8055D8DC, lbl_8055D8DC, lbl_8055D8D0);
+        fn_801AD530(mtx, lbl_8055D8E0, lbl_8055D8E0, lbl_8055D8D4);
+        fn_801AD418(mtx, 0x1e);
         if (*(void **)(self + 0x1c) != 0) {
             GXLoadTlut(*(void **)(self + 0x1c), 0);
             GXLoadTexObj(*(void **)(self + 0xc), 0);
