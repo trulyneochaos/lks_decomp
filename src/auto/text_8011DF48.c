@@ -15,6 +15,10 @@ struct Obj {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(int); virtual void v38(); virtual void v39(int);
 };
+struct Obj2 {
+    virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3();
+    virtual void w4(); virtual void w5(); virtual void w6(int);
+};
 extern "C" {
 extern void fn_80231580(void *, unsigned short);
 extern void fn_803953F0(void *);
@@ -61,15 +65,14 @@ extern "C" void fn_8011DF48(char *self)
         k = *(int *)(self + 0x10);
         r = fn_800B3CE4(fn_800AEE70(), *(int *)(self + 0x208));
         if (r != 0 && k != 0) {
-            signed char c = *(signed char *)(self + 0x384);
-            if (c >= 0) {
-                fn_80116C14(r, c, -1);
+            if (*(signed char *)(self + 0x384) >= 0) {
+                fn_80116C14(r, *(signed char *)(self + 0x384), -1);
                 fn_801143C8(r, *(int *)(self + 0xc));
-                r = (void *)fn_800EC75C(self, 7);
-                r = fn_8008FB58(fn_80059AB4() + 0x164c, (int)r);
-                if (r != 0) {
-                    *(int *)((char *)r + 0x10) = 1;
-                }
+            }
+            k = fn_800EC75C(self, 7);
+            obj = (char *)fn_8008FB58(fn_80059AB4() + 0x164c, k);
+            if (obj != 0) {
+                *(int *)(obj + 0x10) = 1;
             }
         }
         fn_802C5084(((Obj *)self)->v7());
