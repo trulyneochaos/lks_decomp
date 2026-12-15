@@ -22,7 +22,8 @@ typedef struct {
 extern float lbl_8055E7AC;
 extern float lbl_8055E7BC;
 
-#pragma usenosplit on
+#pragma optimization_level 4
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern void fn_8004BFD8(float* dst, const float* src, float scale);
