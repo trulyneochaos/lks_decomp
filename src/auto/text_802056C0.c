@@ -13,7 +13,7 @@ extern int fn_80122A28(char *, int, int);
 extern int fn_801164E0();
 extern float lbl_8055C00C;
 extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
+extern void OSReport(char *, ...);
 
 static void report(int idx, char *buf)
 {
