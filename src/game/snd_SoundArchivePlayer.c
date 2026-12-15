@@ -478,8 +478,6 @@ void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void *, int)
 void fn_8029D24C(void *, int);
 void fn_8029D2D0(char *, unsigned char);
 
-#pragma pop
-
 int fn_8028FB44(char *self, char *sound, int *fileId, int *a, char **fileStream, int startOffsetType, int startOffset)
 {
     int r;
