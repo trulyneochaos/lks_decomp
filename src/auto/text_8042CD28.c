@@ -3635,5 +3635,4 @@ void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
 void __THPDecompressiMCURowNxN(void);
 
-extern unsigned char *lbl_804D1B00[];
-extern char *lbl_804D1B04[];
+
