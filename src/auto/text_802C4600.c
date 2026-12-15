@@ -18,8 +18,8 @@ struct CompareObj {
     struct {
         int a, b, c;
     } *p;
-    char *str;
     unsigned char f8;
+    char *str;
 };
 
 typedef struct {
