@@ -13,14 +13,19 @@ static inline void *mk(void *d, int sx, int sy)
 {
     return fn_8009EF80(d, (float)sx * 0.5f, (float)sy * 0.5f);
 }
+struct Pt { float x, y; };
+static inline void *mk2(struct Pt *d, int sx, int sy)
+{
+    return fn_8009EF80(d, (float)sx * 0.5f, (float)sy * 0.5f);
+}
 #pragma optimize_for_size off
 extern double lbl_8055A250;
 extern float lbl_8055A248;
 unsigned long long fn_8010B610(const short *a)
 {
     float d[2];
-    float x = (float)(a[6] + a[8]) * 0.5f;
-    float y = (float)(a[9] + a[7]) * 0.5f;
+    float x = 0.5f * (float)(a[6] + a[8]);
+    float y = 0.5f * (float)(a[9] + a[7]);
     return *(unsigned long long *)fn_8009EF80(d, x, y);
 }
 #if 0
