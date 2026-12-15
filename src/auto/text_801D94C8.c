@@ -41,7 +41,7 @@ int fn_801D94C8(Arg *args)
         if (args->type == 0) {
             v = args->value;
         } else {
-            T4 names1 = *(T4 *)lbl_80473058;
+            T4 names1 = *(T4 *)&lbl_80473058;
             char buf1[64];
             sprintf(buf1, lbl_8049D6D8, names1.p[args->type]);
             if (lbl_805575D8 != 0) {
