@@ -9,6 +9,7 @@ extern void OSReport(const char *, ...);
 extern char lbl_80476DBC[];
 extern char lbl_804A7756[];
 #pragma use_lmw_stmw on
+typedef struct { int v[20]; } Tbl80233A90;
 extern int lbl_80476CC0[20];
 int fn_80233A90(void *self, int id)
 {
