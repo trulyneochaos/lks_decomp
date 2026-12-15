@@ -1521,7 +1521,7 @@ extern void __OSSaveFPUContext(int a, int b, void *c);
 #pragma global_optimizer off
 void OSSaveFPUContext(int a, int b)
 {
-    __OSSaveFPUContext(a, b, &((OSCtxFPU *)a)->gpr[0]);
+    __OSSaveFPUContext(a, b, (void *)a);
 }
 
 void OSSetCurrentContext(void*);
@@ -2556,7 +2556,6 @@ typedef struct {
 } __va_list_struct;
 typedef __va_list_struct _va_list[1];
 extern void __builtin_va_info(void *);
-extern void vprintf(const char *, _va_list);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 #define va_end(ap) ((void)0)
 extern int DVDReadAbsAsyncPrio(int, int, int, int, void*, int);
