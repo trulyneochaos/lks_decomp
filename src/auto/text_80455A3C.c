@@ -406,8 +406,14 @@ void *__dt__Q34nw4r2ut7ResFontFv(void *p, int flag)
 extern int IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs(void* p, unsigned long sig, unsigned short version, unsigned short count);
 extern void* Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p);
 extern void fn_80455AD0(void* p, void* a, void* b);
-extern int GetEncoding__Q34nw4r2ut7ResFontCFv(void *self);
 extern void InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding(void *self, int encoding);
+#pragma push
+#pragma cplusplus on
+extern "C" int GetEncoding__Q34nw4r2ut7ResFontCFv(void *self)
+{
+    return (*(int (**)(void *))(*(char **)self + 0x58))(self);
+}
+#pragma pop
 #pragma push
 #pragma cplusplus on
 extern "C" int SetResource__Q34nw4r2ut7ResFontFPv(void* self, void* resource)
