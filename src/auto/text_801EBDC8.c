@@ -62,4 +62,3 @@ int fn_801EBDC8(int *p, int a)
     }
     return 0;
 }
-typedef struct { const char *n[4]; } NameTbl;
