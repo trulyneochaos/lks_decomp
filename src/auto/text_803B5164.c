@@ -2353,6 +2353,29 @@ void fn_803B7884(int enable)
     OSRestoreInterrupts(level);
 }
 
+typedef struct _AXSTUDIO {
+    int L; short dL;
+    int R; short dR;
+    int S; short dS;
+    int AuxAL; short dAuxAL;
+    int AuxAR; short dAuxAR;
+    int AuxAS; short dAuxAS;
+    int AuxBL; short dAuxBL;
+    int AuxBR; short dAuxBR;
+    int AuxBS; short dAuxBS;
+    int AuxCL; short dAuxCL;
+    int AuxCR; short dAuxCR;
+    int AuxCS; short dAuxCS;
+    int Main0; short dMain0;
+    int Aux0; short dAux0;
+    int Main1; short dMain1;
+    int Aux1; short dAux1;
+    int Main2; short dMain2;
+    int Aux2; short dAux2;
+    int Main3; short dMain3;
+    int Aux3; short dAux3;
+} AXSTUDIO;
+
 extern char __AXStudio[];
 void *__AXGetStudio(void)
 {
