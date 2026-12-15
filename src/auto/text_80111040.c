@@ -9,7 +9,7 @@ extern int fn_80119A10(char *);
 extern void fn_800728C0(void *);
 extern void fn_8018B8DC(void *);
 extern int fn_800728E4(void *, int, int, int);
-extern int fn_802647E8(char *, unsigned short, Vec *, float);
+extern int fn_802647E8(char *, unsigned short, void *, float);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *, int);
 extern void fn_803461B0(void *, int);
