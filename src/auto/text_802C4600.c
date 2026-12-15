@@ -15,7 +15,6 @@ struct CompareObj {
     virtual void v8();
     virtual void v9();
     virtual int getType();
-    int f0;
     char *str;
     struct {
         int a, b, c;
