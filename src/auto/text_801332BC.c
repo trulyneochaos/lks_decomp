@@ -46,7 +46,7 @@ typedef struct Unk801332BC_Ctl {
 typedef struct Unk801332BC {
     unsigned char pad[4];
     void *ctx;
-    unsigned char pad1[8];
+    unsigned char pad1[4];
     void *unk10;
     unsigned char buf[0xe0];
     Unk801332BC_Node *unkf4;
