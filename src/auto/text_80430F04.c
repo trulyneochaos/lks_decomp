@@ -3254,15 +3254,7 @@ void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 
 extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
-static int find80437E80(unsigned int *table, int key, int val)
-{
-    int i;
-    for (i = 0; i < 0x25; i++, table += 4) {
-        if (table[0] == key && table[1] == val)
-            return i;
-    }
-    return -1;
-}
+#define find80437E80(t, k, v) find80437E80_tail(t, k, v)
 #pragma push
 #pragma cplusplus on
 extern "C" int MEMAllocFromAllocator(void *, int);
@@ -4329,7 +4321,7 @@ extern void HBMSEQSetVolume(char *obj, int vol);
 extern double fn_803D4D40(void);
 void fn_8043457C(float arg0)
 {
-    int i;
+    int i, j;
     int r29;
     unsigned char *p;
 
@@ -4349,8 +4341,8 @@ void fn_8043457C(float arg0)
             HBMSEQSetVolume((char *)p, r29);
         }
     }
-    for (i = 0; i < 3; i++) {
-        p = (unsigned char *)lbl_80554198 + 0x14750 + i * 0x2e2c;
+    for (j = 0; j < 3; j++) {
+        p = (unsigned char *)lbl_80554198 + 0x14750 + j * 0x2e2c;
         if (p[0x2e1c] != 0) {
             HBMSEQSetVolume((char *)p, r29);
         }
@@ -4835,6 +4827,7 @@ void fn_80435E18(unsigned char *self)
 extern unsigned int lbl_80495A80[];
 extern unsigned int lbl_804D2D60[];
 static inline int find80437E80(unsigned int *table, int key, int val);
+static int find80437E80(unsigned int *table, int key, int val);
 void fn_80437E80(unsigned char *self, int arg)
 {
     unsigned char *s = self + arg * 0x18;
