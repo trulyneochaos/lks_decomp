@@ -2312,6 +2312,11 @@ unsigned char hidh_conn_disconnect(unsigned int index)
     return 0;
 }
 
+int hidh_sec_check_complete_term(unsigned char bdaddr, unsigned char *p_cb)
+{
+    return 0;
+}
+
 extern const char lbl_804CBBB8[], lbl_804CBBF0[];
 void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on)
 {
@@ -2350,10 +2355,10 @@ void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on)
 
 extern const char lbl_804CB9D4[];
 #pragma optimize_for_size reset
-int hidh_proc_repage_timeout(unsigned int index)
+int hidh_proc_repage_timeout(int *p_tle)
 {
+    unsigned int index = ((int *)((char *)p_tle + 0x10))[0];
     S402F60_ *dev = (S402F60_ *)hh_cb + (index & 0xff);
-    unsigned char idx;
     if (!dev->st) {
         dev->a = 0;
         dev->b = 0;
@@ -2367,10 +2372,11 @@ int hidh_proc_repage_timeout(unsigned int index)
         } else {
             dev->st = 1;
         }
-    } else
-        dev->x1[1]++;
-    idx = index & 0xff;
-    (*(void (**)(int, int, int, int))(hh_cb + 0x340))(idx, 2, 0, 0);
+    }
+    ((unsigned char *)hh_cb + 0xc)[((int *)((char *)p_tle + 0x10))[0] & 0xff];
+    ((S402F60_ *)hh_cb)[((int *)((char *)p_tle + 0x10))[0] & 0xff].x1[1]++;
+    (*(void (**)(int, int, int, int))(hh_cb + 0x340))(
+        (unsigned char)(((S402F60_ *)hh_cb)[((int *)((char *)p_tle + 0x10))[0] & 0xff].x1[1]), 2, 0, 0);
     return 0;
 }
 #pragma optimize_for_size reset
@@ -2680,7 +2686,7 @@ int port_flow_control_user(unsigned char *entry);
 
 unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
-extern void L2CA_Register(int);
+extern int L2CA_Register(int, void *);
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
 extern void RFCOMM_ConnectCnf(void);
 extern void RFCOMM_ConfigInd(void);
