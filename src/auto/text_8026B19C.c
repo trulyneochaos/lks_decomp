@@ -5,7 +5,7 @@
 
 struct Quad { float v[8]; };
 struct Obj { char pad[1]; };
-extern int fn_80122A28(char *self, int a, int type);
+extern void *fn_80122A28(char *self, int a, int type);
 extern void fn_80166494(void *q);
 extern void *fn_800EC870(char *obj, unsigned int idx);
 extern float fn_8016F998(void *v);
@@ -19,33 +19,28 @@ void fn_8026B19C(char *self)
 {
     struct Quad q;
     struct Quad r;
-    char *p;
     char *o;
+    char *p;
     int i;
     int found;
 
-    found = 0;
     o = (char *)fn_80122A28(self, 2, 2);
-    if (o != 0) {
-        o = o - 0xc;
-    } else {
-        o = 0;
-    }
+    if (o != 0)
+        o -= 0xc;
     if (o == 0) {
         fn_801703C8(self, 0);
         return;
     }
-    p = o;
-    fn_80166494(&q);
-    fn_80166494(&q);
-    fn_80166494(&q);
-    fn_80166494(&q);
-    fn_80166494(&r);
-    fn_80166494(&r);
-    fn_80166494(&r);
-    fn_80166494(&r);
-
-    p = (char *)fn_800EC870(p + 0xc, 0);
+    fn_80166494(&q.v[0]);
+    fn_80166494(&q.v[2]);
+    fn_80166494(&q.v[4]);
+    fn_80166494(&q.v[6]);
+    fn_80166494(&r.v[0]);
+    fn_80166494(&r.v[2]);
+    fn_80166494(&r.v[4]);
+    fn_80166494(&r.v[6]);
+    p = (char *)fn_800EC870(o + 0xc, 0);
+    found = 0;
     if (p != 0) {
         q.v[0] = fn_8016F998(p);
         q.v[1] = fn_8016F998(p + 8);
@@ -61,7 +56,7 @@ void fn_8026B19C(char *self)
         o = (char *)fn_800B3E78(fn_800AEE70(), i);
         if (o != 0 && o != p) {
             if (((int (*)(char *))(*(char **)o + 0x34))(o) != 0) {
-                if (!(fn_80230F94(o + 0x360) - 0x1dd8 < 4))
+                if ((unsigned short)(fn_80230F94(o + 0x360) + 1 - 0x1de4) > 3)
                     continue;
                 if (fn_8034616C(o + 0x370) != 0xa)
                     continue;
