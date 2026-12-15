@@ -42,6 +42,7 @@ extern char lbl_80489DFF[];
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma inline_depth off
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
