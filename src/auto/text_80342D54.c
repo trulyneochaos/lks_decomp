@@ -25,6 +25,10 @@ typedef struct {
     int version;
 } Obj_80342D54;
 
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+
 extern void fn_80059BA8(float *, const float *, const float *);
 extern void fn_8004BDB4(float *, const float *);
 extern void fn_8004BFF4(void *, const void *, const void *);
