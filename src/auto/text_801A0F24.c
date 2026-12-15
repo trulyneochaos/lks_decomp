@@ -13,7 +13,7 @@ extern void *fn_8019E5D0(void *);
 extern void *fn_8008FB58(void *, int);
 extern void *fn_8005FE94(int);
 extern void *fn_801917E0(void *, int);
-extern void fn_8017FA20(void);
+extern int fn_8017FA20(void);
 extern void fn_8017FE34(void *, int);
 extern void fn_800C15D4(void *, int);
 extern void fn_801A113C(void *, int);
