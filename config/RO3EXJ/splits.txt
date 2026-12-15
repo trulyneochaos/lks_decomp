@@ -41758,58 +41758,9 @@ auto/text_8027D548.c:
 	.text       start:0x8027D548 end:0x8027D744
 
 nw4r/misc/DvdSoundArchive.c:
-	extab       start:0x80021ADC end:0x80021AE4
-	extabindex  start:0x800427EC end:0x800427F8
-	.text       start:0x8027D744 end:0x8027D790
-
-nw4r/misc/DvdSoundArchive_8027D790.c:
-	extab       start:0x80021AE4 end:0x80021B24
-	extabindex  start:0x800427F8 end:0x80042804
-	.text       start:0x8027D790 end:0x8027D888
-
-nw4r/misc/DvdSoundArchive_8027D888.c:
-	extab       start:0x80021B24 end:0x80021B64
-	extabindex  start:0x80042804 end:0x80042810
-	.text       start:0x8027D888 end:0x8027D99C
-
-nw4r/misc/DvdSoundArchive_8027D99C.c:
-	.text       start:0x8027D99C end:0x8027D9A4
-
-nw4r/misc/DvdSoundArchive_8027D9A4.c:
-	extab       start:0x80021B64 end:0x80021B6C
-	extabindex  start:0x80042810 end:0x8004281C
-	.text       start:0x8027D9A4 end:0x8027DA94
-
-nw4r/misc/DvdSoundArchive_8027DA94.c:
-	extab       start:0x80021B6C end:0x80021B74
-	extabindex  start:0x8004281C end:0x80042828
-	.text       start:0x8027DA94 end:0x8027DB84
-
-nw4r/misc/DvdSoundArchive_8027DB84.c:
-	extab       start:0x80021B74 end:0x80021B7C
-	extabindex  start:0x80042828 end:0x80042834
-	.text       start:0x8027DB84 end:0x8027DC44
-
-nw4r/misc/DvdSoundArchive_8027DC44.c:
-	.text       start:0x8027DC44 end:0x8027DD24
-
-nw4r/misc/DvdSoundArchive_8027DD24.c:
-	extab       start:0x80021B7C end:0x80021B84
-	extabindex  start:0x80042834 end:0x80042840
-	.text       start:0x8027DD24 end:0x8027DD78
-
-nw4r/misc/DvdSoundArchive_8027DD78.c:
-	extab       start:0x80021B84 end:0x80021B8C
-	extabindex  start:0x80042840 end:0x8004284C
-	.text       start:0x8027DD78 end:0x8027DDCC
-
-nw4r/misc/DvdSoundArchive_8027DDCC.c:
-	.text       start:0x8027DDCC end:0x8027DDFC
-
-nw4r/misc/DvdSoundArchive_8027DDFC.c:
-	extab       start:0x80021B8C end:0x80021B94
-	extabindex  start:0x8004284C end:0x80042858
-	.text       start:0x8027DDFC end:0x8027DE54
+	extab       start:0x80021ADC end:0x80021B94
+	extabindex  start:0x800427EC end:0x80042858
+	.text       start:0x8027D744 end:0x8027DE54
 
 nw4r/snd/snd_EnvGenerator.c:
 	.text       start:0x8027DE54 end:0x8027DF1C
@@ -42078,14 +42029,9 @@ nw4r/snd/text_80283A58.c:
 	.text       start:0x80283A58 end:0x80283ACC
 
 nw4r/snd/snd_RemoteSpeakerManager.c:
-	extab       start:0x800220A8 end:0x800220B0
-	extabindex  start:0x80042BF4 end:0x80042C00
-	.text       start:0x80283ACC end:0x80283B64
-
-nw4r/snd/snd_RemoteSpeakerManager_80283B64.c:
-	extab       start:0x800220B0 end:0x800220D0
-	extabindex  start:0x80042C00 end:0x80042C30
-	.text       start:0x80283B64 end:0x80283E10
+	extab       start:0x800220A8 end:0x800220D0
+	extabindex  start:0x80042BF4 end:0x80042C30
+	.text       start:0x80283ACC end:0x80283E10
 
 nw4r/snd/text_80283E10.c:
 	extab       start:0x800220D0 end:0x800220E8
@@ -42629,32 +42575,9 @@ nw4r/snd/snd_SoundHandle.c:
 	.text       start:0x80290394 end:0x802903E4
 
 nw4r/snd/snd_SoundHeap.c:
-	extab       start:0x80023454 end:0x80023484
-	extabindex  start:0x80043338 end:0x80043344
-	.text       start:0x802903E4 end:0x8029042C
-
-nw4r/snd/snd_SoundHeap_8029042C.c:
-	extab       start:0x80023484 end:0x8002348C
-	extabindex  start:0x80043344 end:0x80043350
-	.text       start:0x8029042C end:0x8029049C
-
-nw4r/snd/snd_SoundHeap_8029049C.c:
-	.text       start:0x8029049C end:0x802904AC
-
-nw4r/snd/snd_SoundHeap_802904AC.c:
-	extab       start:0x8002348C end:0x800234B8
-	extabindex  start:0x80043350 end:0x8004335C
-	.text       start:0x802904AC end:0x80290524
-
-nw4r/snd/snd_SoundHeap_80290524.c:
-	extab       start:0x800234B8 end:0x800234C0
-	extabindex  start:0x8004335C end:0x80043368
-	.text       start:0x80290524 end:0x80290564
-
-nw4r/snd/snd_SoundHeap_80290564.c:
-	extab       start:0x800234C0 end:0x800234C8
-	extabindex  start:0x80043368 end:0x80043374
-	.text       start:0x80290564 end:0x802905CC
+	extab       start:0x80023454 end:0x800234C8
+	extabindex  start:0x80043338 end:0x80043374
+	.text       start:0x802903E4 end:0x802905CC
 
 nw4r/snd/text_802905CC.c:
 	.text       start:0x802905CC end:0x80290668
@@ -42782,54 +42705,9 @@ nw4r/snd/text_80291D90.c:
 	.ctors      start:0x8045C14C end:0x8045C150
 
 nw4r/snd/snd_SoundThread.c:
-	extab       start:0x800237B4 end:0x800237BC
-	extabindex  start:0x80043488 end:0x80043494
-	.text       start:0x80291DD8 end:0x80291E18
-
-nw4r/snd/snd_SoundThread_80291E18.c:
-	extab       start:0x800237BC end:0x800237C4
-	extabindex  start:0x80043494 end:0x800434A0
-	.text       start:0x80291E18 end:0x80291E58
-
-nw4r/snd/snd_SoundThread_80291E58.c:
-	extab       start:0x800237C4 end:0x800237CC
-	extabindex  start:0x800434A0 end:0x800434AC
-	.text       start:0x80291E58 end:0x80291EB0
-
-nw4r/snd/snd_SoundThread_80291EB0.c:
-	extab       start:0x800237CC end:0x800237D4
-	extabindex  start:0x800434AC end:0x800434B8
-	.text       start:0x80291EB0 end:0x80291F08
-
-nw4r/snd/snd_SoundThread_80291F08.c:
-	extab       start:0x800237D4 end:0x80023808
-	extabindex  start:0x800434B8 end:0x800434C4
-	.text       start:0x80291F08 end:0x80291FCC
-
-nw4r/snd/snd_SoundThread_80291FCC.c:
-	extab       start:0x80023808 end:0x80023810
-	extabindex  start:0x800434C4 end:0x800434D0
-	.text       start:0x80291FCC end:0x8029203C
-
-nw4r/snd/snd_SoundThread_8029203C.c:
-	extab       start:0x80023810 end:0x80023844
-	extabindex  start:0x800434D0 end:0x800434DC
-	.text       start:0x8029203C end:0x802921D8
-
-nw4r/snd/snd_SoundThread_802921D8.c:
-	extab       start:0x80023844 end:0x80023878
-	extabindex  start:0x800434DC end:0x800434E8
-	.text       start:0x802921D8 end:0x80292318
-
-nw4r/snd/snd_SoundThread_80292318.c:
-	extab       start:0x80023878 end:0x800238AC
-	extabindex  start:0x800434E8 end:0x800434F4
-	.text       start:0x80292318 end:0x80292444
-
-nw4r/snd/snd_SoundThread_80292444.c:
-	extab       start:0x800238AC end:0x800238B4
-	extabindex  start:0x800434F4 end:0x80043500
-	.text       start:0x80292444 end:0x80292498
+	extab       start:0x800237B4 end:0x800238B4
+	extabindex  start:0x80043488 end:0x80043500
+	.text       start:0x80291DD8 end:0x80292498
 
 auto/text_80292498.c:
 	extab       start:0x800238B4 end:0x800238E0
@@ -43129,47 +43007,9 @@ nw4r/snd/text_802977FC.c:
 	.text       start:0x802977FC end:0x8029787C
 
 nw4r/snd/snd_TaskManager.c:
-	extab       start:0x80024138 end:0x8002415C
-	extabindex  start:0x80043824 end:0x80043830
-	.text       start:0x8029787C end:0x80297918
-
-nw4r/snd/snd_TaskManager_80297918.c:
-	extab       start:0x8002415C end:0x80024164
-	extabindex  start:0x80043830 end:0x8004383C
-	.text       start:0x80297918 end:0x8029797C
-
-nw4r/snd/snd_TaskManager_8029797C.c:
-	extab       start:0x80024164 end:0x8002416C
-	extabindex  start:0x8004383C end:0x80043848
-	.text       start:0x8029797C end:0x802979D4
-
-nw4r/snd/snd_TaskManager_802979D4.c:
-	.text       start:0x802979D4 end:0x802979F4
-
-nw4r/snd/snd_TaskManager_802979F4.c:
-	extab       start:0x8002416C end:0x80024174
-	extabindex  start:0x80043848 end:0x80043854
-	.text       start:0x802979F4 end:0x80297A34
-
-nw4r/snd/snd_TaskManager_80297A34.c:
-	extab       start:0x80024174 end:0x800241A0
-	extabindex  start:0x80043854 end:0x80043860
-	.text       start:0x80297A34 end:0x80297B28
-
-nw4r/snd/snd_TaskManager_80297B28.c:
-	extab       start:0x800241A0 end:0x80024288
-	extabindex  start:0x80043860 end:0x8004386C
-	.text       start:0x80297B28 end:0x80297DBC
-
-nw4r/snd/snd_TaskManager_80297DBC.c:
-	extab       start:0x80024288 end:0x80024370
-	extabindex  start:0x8004386C end:0x80043878
-	.text       start:0x80297DBC end:0x80298014
-
-nw4r/snd/snd_TaskManager_80298014.c:
-	extab       start:0x80024370 end:0x80024378
-	extabindex  start:0x80043878 end:0x80043884
-	.text       start:0x80298014 end:0x80298090
+	extab       start:0x80024138 end:0x80024378
+	extabindex  start:0x80043824 end:0x80043884
+	.text       start:0x8029787C end:0x80298090
 
 nw4r/snd/text_80298090.c:
 	extab       start:0x80024378 end:0x800243A4
@@ -43210,144 +43050,9 @@ nw4r/snd/text_80298B38.c:
 	.text       start:0x80298B38 end:0x80298B90
 
 nw4r/snd/snd_Voice.c:
-	.text       start:0x80298B90 end:0x80298DF4
-
-nw4r/snd/snd_Voice_80298DF4.c:
-	extab       start:0x80024470 end:0x80024478
-	extabindex  start:0x80043920 end:0x8004392C
-	.text       start:0x80298DF4 end:0x80298E34
-
-nw4r/snd/snd_Voice_80298E34.c:
-	extab       start:0x80024478 end:0x80024480
-	extabindex  start:0x8004392C end:0x80043938
-	.text       start:0x80298E34 end:0x80298ED0
-
-nw4r/snd/snd_Voice_80298ED0.c:
-	extab       start:0x80024480 end:0x80024488
-	extabindex  start:0x80043938 end:0x80043944
-	.text       start:0x80298ED0 end:0x8029903C
-
-nw4r/snd/snd_Voice_8029903C.c:
-	extab       start:0x80024488 end:0x80024490
-	extabindex  start:0x80043944 end:0x80043950
-	.text       start:0x8029903C end:0x802990D8
-
-nw4r/snd/snd_Voice_802990D8.c:
-	extab       start:0x80024490 end:0x80024498
-	extabindex  start:0x80043950 end:0x8004395C
-	.text       start:0x802990D8 end:0x802992F0
-
-nw4r/snd/snd_Voice_802992F0.c:
-	extab       start:0x80024498 end:0x800244C4
-	extabindex  start:0x8004395C end:0x80043968
-	.text       start:0x802992F0 end:0x802995B4
-
-nw4r/snd/snd_Voice_802995B4.c:
-	extab       start:0x800244C4 end:0x80024500
-	extabindex  start:0x80043968 end:0x80043974
-	.text       start:0x802995B4 end:0x80299908
-
-nw4r/snd/snd_Voice_80299908.c:
-	extab       start:0x80024500 end:0x8002452C
-	extabindex  start:0x80043974 end:0x80043980
-	.text       start:0x80299908 end:0x802999D0
-
-nw4r/snd/snd_Voice_802999D0.c:
-	extab       start:0x8002452C end:0x80024534
-	extabindex  start:0x80043980 end:0x8004398C
-	.text       start:0x802999D0 end:0x80299C6C
-
-nw4r/snd/snd_Voice_80299C6C.c:
-	.text       start:0x80299C6C end:0x80299C8C
-
-nw4r/snd/snd_Voice_80299C8C.c:
-	extab       start:0x80024534 end:0x8002453C
-	extabindex  start:0x8004398C end:0x80043998
-	.text       start:0x80299C8C end:0x80299D54
-
-nw4r/snd/snd_Voice_80299D54.c:
-	.text       start:0x80299D54 end:0x80299D74
-
-nw4r/snd/snd_Voice_80299D74.c:
-	extab       start:0x8002453C end:0x80024544
-	extabindex  start:0x80043998 end:0x800439A4
-	.text       start:0x80299D74 end:0x80299DD8
-
-nw4r/snd/snd_Voice_80299DD8.c:
-	.text       start:0x80299DD8 end:0x8029A088
-
-nw4r/snd/snd_Voice_8029A088.c:
-	extab       start:0x80024544 end:0x8002454C
-	extabindex  start:0x800439A4 end:0x800439B0
-	.text       start:0x8029A088 end:0x8029A15C
-
-nw4r/snd/snd_Voice_8029A15C.c:
-	extab       start:0x8002454C end:0x80024554
-	extabindex  start:0x800439B0 end:0x800439BC
-	.text       start:0x8029A15C end:0x8029A230
-
-nw4r/snd/snd_Voice_8029A230.c:
-	extab       start:0x80024554 end:0x8002455C
-	extabindex  start:0x800439BC end:0x800439C8
-	.text       start:0x8029A230 end:0x8029A308
-
-nw4r/snd/snd_Voice_8029A308.c:
-	extab       start:0x8002455C end:0x80024564
-	extabindex  start:0x800439C8 end:0x800439D4
-	.text       start:0x8029A308 end:0x8029A3DC
-
-nw4r/snd/snd_Voice_8029A3DC.c:
-	extab       start:0x80024564 end:0x8002456C
-	extabindex  start:0x800439D4 end:0x800439E0
-	.text       start:0x8029A3DC end:0x8029A4A4
-
-nw4r/snd/snd_Voice_8029A4A4.c:
-	extab       start:0x8002456C end:0x80024574
-	extabindex  start:0x800439E0 end:0x800439EC
-	.text       start:0x8029A4A4 end:0x8029A584
-
-nw4r/snd/snd_Voice_8029A584.c:
-	extab       start:0x80024574 end:0x8002457C
-	extabindex  start:0x800439EC end:0x800439F8
-	.text       start:0x8029A584 end:0x8029A60C
-
-nw4r/snd/snd_Voice_8029A60C.c:
-	extab       start:0x8002457C end:0x80024584
-	extabindex  start:0x800439F8 end:0x80043A04
-	.text       start:0x8029A60C end:0x8029A688
-
-nw4r/snd/snd_Voice_8029A688.c:
-	.text       start:0x8029A688 end:0x8029A6A0
-
-nw4r/snd/snd_Voice_8029A6A0.c:
-	extab       start:0x80024584 end:0x8002458C
-	extabindex  start:0x80043A04 end:0x80043A10
-	.text       start:0x8029A6A0 end:0x8029A70C
-
-nw4r/snd/snd_Voice_8029A70C.c:
-	extab       start:0x8002458C end:0x80024594
-	extabindex  start:0x80043A10 end:0x80043A1C
-	.text       start:0x8029A70C end:0x8029A778
-
-nw4r/snd/snd_Voice_8029A778.c:
-	extab       start:0x80024594 end:0x8002459C
-	extabindex  start:0x80043A1C end:0x80043A28
-	.text       start:0x8029A778 end:0x8029A7F8
-
-nw4r/snd/snd_Voice_8029A7F8.c:
-	extab       start:0x8002459C end:0x800245A4
-	extabindex  start:0x80043A28 end:0x80043A34
-	.text       start:0x8029A7F8 end:0x8029A864
-
-nw4r/snd/snd_Voice_8029A864.c:
-	extab       start:0x800245A4 end:0x800245AC
-	extabindex  start:0x80043A34 end:0x80043A40
-	.text       start:0x8029A864 end:0x8029A8E4
-
-nw4r/snd/snd_Voice_8029A8E4.c:
-	extab       start:0x800245AC end:0x800245B4
-	extabindex  start:0x80043A40 end:0x80043A4C
-	.text       start:0x8029A8E4 end:0x8029A9D4
+	extab       start:0x80024470 end:0x800245B4
+	extabindex  start:0x80043920 end:0x80043A4C
+	.text       start:0x80298B90 end:0x8029A9D4
 
 nw4r/snd/text_8029A9D4.c:
 	extab       start:0x800245B4 end:0x800245BC
