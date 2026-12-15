@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct { const char* n[4]; } NameTbl;
+typedef struct { int n[4]; } NameTbl;
 
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
@@ -27,13 +27,13 @@ int fn_801D98B0(int* self, int mode)
     char str[0x40];
     short buf[0x144];
     int id;
+    int n;
     int c1;
     int c2;
-    int n;
+    short* bp;
     int i;
     int k;
     int ok;
-    short* bp;
     char* o;
     int* p;
     unsigned char r;
@@ -88,7 +88,11 @@ int fn_801D98B0(int* self, int mode)
     }
     if (mode == 3) {
         int f;
+        int both = 0;
         if (c1 != 0 && c2 != 0) {
+            both = 1;
+        }
+        if (both) {
             f = 2;
         } else if (c1 != 0) {
             f = 0;
