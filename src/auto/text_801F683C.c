@@ -94,3 +94,4 @@ int fn_801F683C(int *self)
     return 1;
 }
 #pragma pop
+#pragma cplusplus reset
