@@ -27,7 +27,6 @@ extern void Panic__Q24nw4r2dbFPCciPCce();
 unsigned char fn_802933C8(unsigned char *self)
 {
     unsigned char *data;
-    unsigned char *p;
     unsigned char *q;
 
     if (*(int *)(self + 4) == 0)
@@ -41,8 +40,7 @@ unsigned char fn_802933C8(unsigned char *self)
     if (data[0x11] != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B0, 0x88, lbl_804AA620);
 
-    p = q;
-    return *fn_80298B38(data[0x10], *(unsigned int *)(data + 0x14), p);
+    return *fn_80298B38(data[0x10], *(unsigned int *)(data + 0x14), q);
 }
 #pragma pop
 
@@ -56,20 +54,20 @@ extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 unsigned char fn_80293468(unsigned char *self)
 {
     unsigned char *data;
-    unsigned char *p;
+    unsigned char *q;
 
     if (*(int *)(self + 4) == 0)
         return 0;
 
     data = *(unsigned char **)(self + 8);
+    q = data + 8;
     if (data[0x19] != 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xa3, lbl_8047E110 + 0x149);
 
     if (data[0x19] != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_805565A8, 0x88, lbl_804AA5F8);
 
-    p = data + 8;
-    return *fn_80298B38(data[0x18], *(unsigned int *)(data + 0x1c), p);
+    return *fn_80298B38(data[0x18], *(unsigned int *)(data + 0x1c), q);
 }
 #pragma pop
 
@@ -90,7 +88,6 @@ int fn_80293508(void* p, void* out)
 // --- auto/text_80293544.c
 #pragma push
 #pragma optimize_for_size on
-extern void fn_80292AE8(void* p, void* out);
 extern void fn_80292CDC(void* p, void* out);
 #pragma opt_common_subs off
 int fn_80293544(void* p, void* out)
@@ -100,6 +97,42 @@ int fn_80293544(void* p, void* out)
     fn_80292CDC((char*)p + 4, out);
     return 1;
 }
+
+int fn_802937FC(void *self, unsigned short *out1, unsigned short *out2, int a, int b, int c)
+{
+    void *v;
+    int i;
+    unsigned char buf[0x20];
+    void *p;
+    void **vt;
+    void (*f)(void *, void *, int, int, int);
+    int (*g)(void *, void *, int);
+
+    v = *(void **)((char *)self + 4);
+    if ((((int)v) | -((int)v)) >= 0)
+        return 0;
+
+    p = ((void **)self)[0];
+    vt = *(void ***)p;
+    f = vt[0x44 / 4];
+    f(p, a ? *(void **)((char *)v + 0x18) : 0, b * c * 4 + 8, 0, 0);
+
+    if ((unsigned int)(c * 4) > 0x20)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x1f3, lbl_8047E110 + 0x308);
+
+    p = ((void **)self)[0];
+    vt = *(void ***)p;
+    g = vt[0x14 / 4];
+    if ((unsigned int)g(p, buf, 0x20) != 0x20)
+        return 0;
+
+    for (i = 0; i < c; i++) {
+        out1[i] = ((unsigned short *)buf)[2 * i];
+        out2[i] = ((unsigned short *)buf)[2 * i + 1];
+    }
+    return 1;
+}
+
 #pragma pop
 
 // --- auto/text_80293580.c
