@@ -20,7 +20,11 @@ extern void fn_8012A2FC(void *);
 extern void fn_800F59EC(void *);
 extern void fn_800A570C(void *);
 extern void fn_8009A864(void *);
-static void fn_8010079C_a(char *p, char *q);
+static void fn_8010079C_a(char *p, char *q)
+{
+    fn_8012A2FC(q);
+    ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
+}
 
 typedef struct Obj Obj;
 struct Obj {
