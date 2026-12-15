@@ -19,8 +19,9 @@ struct CompareObj {
         int a, b, c;
     } *p;
     unsigned char f8;
-    char *str;
 };
+
+#define getStr(o) (*(char **)((char *)(o) + 8))
 
 typedef struct {
     char pad[0x19];
@@ -46,7 +47,7 @@ extern "C" int fn_802C4600(Obj *self, CompareObj *other)
         return 0;
     if (self->f44 != other->p->c)
         return 0;
-    if (strcmp(self->str, other->str) != 0)
+    if (strcmp(self->str, *(char **)((char *)other + 0x8)) != 0)
         return 0;
     other->f8 = 1;
     return 1;
