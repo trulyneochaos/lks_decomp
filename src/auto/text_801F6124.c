@@ -2,9 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { void *p[4]; } T4;
-typedef struct { void *p[4]; } NameCopy;
 typedef struct { void *vtable; } Obj801F6124;
-typedef struct { void *slot[0x36]; } Vtable801F6124;
 
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
