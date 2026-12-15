@@ -394,7 +394,6 @@ extern "C" void fn_80307138(char *self, float x)
     int i;
     int ok7 = 1, ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1;
     int okf;
-    unsigned char *obj;
     unsigned int r = (unsigned int)self;
     unsigned int region = r & 0xff000000;
     if (region != 0x80000000 && (r & 0xff800000) != 0x81000000)
@@ -415,10 +414,11 @@ extern "C" void fn_80307138(char *self, float x)
     if (!okf)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x112, lbl_8048A4CF + 0x297, x);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        obj = (*(unsigned char ***)(self + 0x1c))[i];
+        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
         if (obj)
-            (*(void (**)(unsigned char *, float))((char *)*(void **)obj + 0x1c))(obj, x);
+            (*(void (**)(unsigned char *, float))(*(char **)obj + 0x1c))(obj, x);
     }
+    x = x;
 }
 
 #pragma cplusplus reset
@@ -593,8 +593,6 @@ void fn_80307930(unsigned char *self)
 extern int __fpclassifyf(float);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
-#pragma push
-#pragma cplusplus on
 struct AnmObjTexSrtNode {
     virtual void unk0();
     virtual void unk1();
@@ -611,8 +609,6 @@ struct AnmObjTexSrtNode {
     virtual void unk12();
     virtual void unk13();
 };
-#pragma cplusplus reset
-#pragma pop
 #pragma cplusplus reset
 
 #pragma pop
@@ -673,6 +669,7 @@ unsigned short fn_8030887C(int **self)
     return *(unsigned short *)((char *)*self + 0x22);
 }
 
+#pragma optimize_for_size on
 void fn_80308C2C(unsigned char *self, float f)
 {
     int isvalid;
@@ -687,9 +684,6 @@ void fn_80308C2C(unsigned char *self, float f)
     if (*(int *)(self + 0x30) != 0)
         fn_803098DC(self);
 }
-
-#pragma inline_depth off
-#pragma optimize_for_size on
 float fn_80308DB4(unsigned char *self)
 {
     if (!IsValidPtrIf(self))
@@ -711,13 +705,8 @@ void fn_80308EC8(unsigned char *self, float v)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x281, lbl_8048A4CF + 0x2d5, v);
     }
     *(float *)(self + 0x1c) = v;
-    if (lbl_8055E3C0 != v)
-        goto changed;
-    goto done;
-changed:
-    if (*(int *)(self + 0x30) != 0)
+    if (lbl_8055E3C0 != v && *(int *)(self + 0x30) != 0)
         fn_803098DC(self);
-done:;
 }
 typedef unsigned char u8;
 float fn_80309064(unsigned char *self)
@@ -876,6 +865,7 @@ struct AnmTexSrt_G3dProcArgs {
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo);
+#pragma cplusplus on
 extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo)
 {
     unsigned long q = (unsigned long)self;
@@ -910,7 +900,6 @@ extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsign
     }
 }
 #pragma cplusplus reset
-#pragma pop
 
 // --- auto/text_80309CF4.c
 #pragma push
