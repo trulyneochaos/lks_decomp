@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_800A6710(void *);
-extern void fn_80166BD4(void *, unsigned int, int); /* probe */
+extern void fn_80166BD4(void *, unsigned int, int);
 extern int fn_80166CB8(void *, unsigned int);
 extern int fn_80166BC4(const void *);
 extern void fn_80167498(void *);
