@@ -30,6 +30,7 @@ extern void BTA_Init(void);
 extern int _initialized;
 extern unsigned char _sensorBarPos;
 extern unsigned char _wcb[];
+extern unsigned char _wcb[];
 typedef struct WUDMoveDevList { unsigned char *devInfo; struct WUDMoveDevList *prev; struct WUDMoveDevList *next; } WUDMoveDevList;
 typedef struct WUDMoveCB { unsigned char pad0[0x64]; WUDMoveDevList *stdListHead; WUDMoveDevList *stdListTail; WUDMoveDevList stdList[10]; } WUDMoveCB;
 extern WUDMoveCB _wcbType;
@@ -3480,6 +3481,37 @@ void WUDiMoveBottomSmpDevInfoPtr(unsigned char* pInfo)
             *(unsigned char**)(node + 0x20) = *(unsigned char**)(base + 0x18);
             *(unsigned char**)(node + 0x24) = 0;
             *(unsigned char**)(node + 0x20) = 0;
+            break;
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
+extern int OSDisableInterrupts();
+void WUDiMoveTopStdDevInfoPtr(unsigned char *devInfo)
+{
+    int level = OSDisableInterrupts();
+    unsigned char *base = (unsigned char *)&_wcbType;
+    unsigned char *p = base;
+    int i;
+
+    for (i = 0; i < 10; i++, p += 0xc) {
+        if (memcmp(*(unsigned char **)(p + 0x6c) + 0x40, devInfo + 0x40, 6) == 0)
+            continue;
+        if (memcmp(_wcbType.stdListHead->devInfo + 0x40, (*(unsigned char **)(p + 0x6c)) + 0x40, 6) == 0)
+            continue;
+        {
+            WUDMoveDevList *node = (WUDMoveDevList *)(p + 0x6c);
+            unsigned char *info = node->devInfo;
+
+            node->next->prev = node->prev;
+            if (memcmp(_wcbType.stdListTail->devInfo + 0x40, info + 0x40, 6) == 0)
+                _wcbType.stdListTail = node->prev;
+            else
+                node->prev->next = node->next;
+            node->next = 0;
+            _wcbType.stdListHead->prev = node;
+            _wcbType.stdListHead = node;
             break;
         }
     }
