@@ -7,8 +7,8 @@ extern const char *lbl_80555040;
 extern int lbl_805575D8;
 extern int lbl_805575DC;
 typedef struct { void *p[4]; } NameTbl;
+extern NameTbl lbl_804734A0;
 extern NameTbl lbl_80466690;
-extern char lbl_804734A0[];
 extern char lbl_804734B0[];
 extern char lbl_804A6590[];
 extern int fn_801CBBC4(void);
@@ -52,6 +52,6 @@ int fn_801E7D28(int *self)
         *(short *)(result + 0x1c0) = 0;
         return 1;
     }
-    OSReport(lbl_804734A0 + 0x62, lbl_804A6590);
+    OSReport(lbl_804734B0 + 0x62, lbl_804A6590);
     return 1;
 }
