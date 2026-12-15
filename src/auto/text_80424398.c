@@ -2880,6 +2880,8 @@ void InitFlushCallback(int a)
     _wcb[0x10] = 4;
 }
 
+#pragma inline off
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 int WUDiIsSyncDisabled(void)
 {
