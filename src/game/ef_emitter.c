@@ -244,6 +244,49 @@ extern "C" void fn_80371010(void *self)
 }
 
 #pragma push
+extern void PSMTXCopy(void *, void *);
+extern void fn_803717D4(void *, void *);
+extern void fn_803713AC(void *, void *, int, int, int, int);
+extern void MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(void *, const void *, const void *);
+extern void fn_8037FE34(float, float, float, void *);
+extern void PSMTXConcat(const void *, const void *, void *);
+extern void fn_8037FFA0(void *, const void *, const void *);
+void fn_803717D4(char *self, void *out)
+{
+    unsigned char m[0x30];
+    unsigned int *d, *s;
+    int i;
+
+    if (*(unsigned char *)(self + 0x120) == 0) {
+        return;
+    }
+    if (*(int *)(self + 0xf4) == 0) {
+        PSMTXCopy(*(char **)(self + 0xbc) + 0x54, self + 0x124);
+    } else {
+        fn_803717D4(*(char **)(self + 0xf4), m);
+        fn_803713AC(self + 0x124, m, *(unsigned char *)(self + 0x64) & 1,
+                    (*(unsigned char *)(self + 0x64) >> 1) & 1,
+                    (signed char)*(unsigned char *)(self + 0x65),
+                    (*(unsigned char *)(self + 0x64) >> 2) & 1);
+    }
+    MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(self + 0x124, self + 0x124, self + 0x90);
+    fn_8037FE34(*(float *)(self + 0xa8), *(float *)(self + 0xac), *(float *)(self + 0xb0), m);
+    PSMTXConcat(self + 0x124, m, self + 0x124);
+    fn_8037FFA0(self + 0x124, self + 0x124, self + 0x9c);
+    *(unsigned char *)(self + 0x120) = 0;
+    if (out != 0) {
+        d = (unsigned int *)out;
+        s = (unsigned int *)(self + 0x124);
+        for (i = 0; i < 0xc; i++) {
+            d[i] = s[i];
+        }
+    } else {
+        out = self + 0x124;
+    }
+}
+#pragma pop
+
+#pragma push
 extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 extern int lbl_80557CB8;
 void fn_80371924(char *self)
@@ -325,6 +368,51 @@ void fn_80371A34(struct S_80371A34 *s, unsigned idx) {
     }
     List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs((char *)s + 0xc0, idx);
 }
+
+extern int fn_80371BD8(void *, void *, int, int, int);
+u32 fn_80371A98(u32 id, Ar80371A98 *info)
+{
+    int r5 = 1;
+    int r6 = 1;
+    int r7 = 1;
+    int r8 = 1;
+    int r9 = 1;
+    int r10 = 1;
+
+    if (!(((id >> 24) << 24) == 0x80000000u || ((id >> 9) << 9) == 0x7F000000u))
+        r10 = 0;
+    if (r10 != 0)
+        goto chk2;
+    if (((id >> 27) << 27) != 0x70000000u)
+        r9 = 0;
+chk2:
+    if (r9 != 0)
+        goto chk3;
+    if (((id >> 24) << 24) != 0x40000000u)
+        r8 = 0;
+chk3:
+    if (r8 != 0)
+        goto chk4;
+    if (((id >> 9) << 9) != 0x3F000000u)
+        r7 = 0;
+chk4:
+    if (r7 != 0)
+        goto chk5;
+    if (((id >> 27) << 27) != 0x30000000u)
+        r6 = 0;
+chk5:
+    if (r6 != 0)
+        goto chk6;
+    if (((id >> 14) << 14) != 0x20000000u)
+        r5 = 0;
+chk6:
+    if (r5 != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x509, lbl_8049123C + 0x302, id);
+    }
+    info->field0 = info->field0 + fn_80371BD8((void *)id, info->arg, info->pad0, 0, 0);
+    return info->field0;
+}
+
 #pragma pop
 
 // --- auto/text_80371A98.c
