@@ -213,7 +213,7 @@ void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int
         n = fn_80311B34(&buf[4], &buf[3], &buf[2]);
         fn_80314BE0(&buf[6], &buf[5], 0, 0, 0, cur, n);
         last = attr;
-        unk += 6;
+        unk += 12;
     }
 }
 
