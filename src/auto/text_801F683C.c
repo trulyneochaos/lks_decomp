@@ -30,6 +30,7 @@ extern const NameTbl lbl_80473900;
 extern const char lbl_80473910[];
 
 #pragma push
+#pragma cplusplus on
 #pragma force_active on
 int fn_801F683C(int *self)
 {
@@ -37,14 +38,11 @@ int fn_801F683C(int *self)
     char buf[0x40];
     Vec3_801F683C vec;
     void *obj;
-    void *o;
-    void (*fn)(void *, Vec3_801F683C *);
 
     if (self[0] == 0) {
         v = self[1];
     } else {
         const NameTbl tbl = lbl_80473900;
-
 
         sprintf(buf, lbl_8049D6D8, tbl.s[self[0]]);
         if (lbl_805575D8 != 0) {
@@ -59,9 +57,7 @@ int fn_801F683C(int *self)
         OSReport(lbl_80473910 + 0x2b, v);
     } else {
         fn_801813B0((char *)self + 8, &vec);
-        o = *(void **)((char *)obj + 0x10);
-        fn = *(void (**)(void *, Vec3_801F683C *))(*(int *)o + 0x1c);
-        ((void (*)(void *, Vec3_801F683C *))fn)(o, &vec);
+        (*(VObj_801F683C **)((char *)obj + 0x10))->vt->f(*(VObj_801F683C **)((char *)obj + 0x10), &vec);
     }
     return 1;
 }
