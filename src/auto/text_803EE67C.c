@@ -2136,7 +2136,6 @@ void bta_hh_ctrl_dat_act(unsigned char* self, unsigned char* o)
     unsigned char *p = a + *(unsigned short*)(a + 4);
     unsigned char buf[8];
     char *s;
-    char *t;
 
     if (appl_trace_level >= 5) {
         s = lbl_804C9210 + 0x200;
@@ -2166,20 +2165,20 @@ void bta_hh_ctrl_dat_act(unsigned char* self, unsigned char* o)
         break;
     }
     if (appl_trace_level >= 5) {
-        t = lbl_804C9210 + 0x200;
+        s = lbl_804C9210 + 0x200;
         switch (*(unsigned short*)(self + 0x10)) {
-        case 0: t = lbl_804C9210 + 0x16c; break;
-        case 1: t = lbl_804C9210 + 0x180; break;
-        case 2: t = lbl_804C9210 + 0x194; break;
-        case 3: t = lbl_804C9210 + 0x1ac; break;
-        case 4: t = lbl_804C9210 + 0x1c4; break;
-        case 5: t = lbl_804C9210 + 0x1d8; break;
-        case 6: t = lbl_804C9210 + 0x1f0; break;
+        case 0: s = lbl_804C9210 + 0x16c; break;
+        case 1: s = lbl_804C9210 + 0x180; break;
+        case 2: s = lbl_804C9210 + 0x194; break;
+        case 3: s = lbl_804C9210 + 0x1ac; break;
+        case 4: s = lbl_804C9210 + 0x1c4; break;
+        case 5: s = lbl_804C9210 + 0x1d8; break;
+        case 6: s = lbl_804C9210 + 0x1f0; break;
         case 7: break;
         case 8: break;
         case 9: break;
         }
-        ((void (*)(int, char*, char*))LogMsg_1)(0x504, lbl_804C9210 + 0x2cc, t);
+        ((void (*)(int, char*, char*))LogMsg_1)(0x504, lbl_804C9210 + 0x2cc, s);
     }
     bta_sys_busy(0x17, self[0x15], (int)(self + 8));
     bta_sys_idle(0x17, self[0x15], (int)(self + 8));
@@ -2660,7 +2659,81 @@ void btm_acl_device_down(void)
     }
 }
 
+extern unsigned char BTM_SetPowerMode(int, void *, void *);
+extern char lbl_804C9D38[];
+extern unsigned char *btm_find_dev(void *key);
+extern int btm_is_sco_active_by_bdaddr(void *mac);
+extern int BTM_ReadPowerMode(void *key, unsigned char *out);
+extern int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b);
+unsigned char BTM_SwitchRole(unsigned char *remote_bd_addr, unsigned char new_role, void *p_cb)
+{
+    unsigned char *p;
+    unsigned char *dev;
+    unsigned char mode;
+    unsigned char pm[12];
+    int status;
+    unsigned int xx;
+
+    if (!(btm_cb[0x640] & 0x20))
+        return 4;
+    p = btm_cb + 0x34;
+    for (xx = 0; xx < 4; xx++, p += 0x11c) {
+        if (p[0x119] != 0) {
+            if (memcmp(p + 8, remote_bd_addr, 6) == 0)
+                goto found;
+        }
+    }
+    p = 0;
+found:
+    if (p == 0)
+        return 7;
+    if (p[0x11a] == new_role)
+        return 0;
+    if ((unsigned char)btm_is_sco_active_by_bdaddr(remote_bd_addr) == 1)
+        return 3;
+    if (p[0x11b] != 0) {
+        if (btm_cb[0x27c0] >= 5)
+            LogMsg_0(0xd0004, lbl_804C9D38);
+        return 2;
+    }
+    memset(btm_cb + 0x624, 0, 8);
+    status = BTM_ReadPowerMode(p + 8, &mode);
+    if ((unsigned char)status)
+        return status;
+    if ((unsigned char)(mode + 0xfe) <= 1) {
+        pm[8] = 0;
+        if (BTM_SetPowerMode(0x80, p + 8, pm) != 1)
+            return 6;
+        p[0x11b] = 1;
+    } else {
+        dev = btm_find_dev(remote_bd_addr);
+        if (dev != 0 && (dev[0x76] & 4)) {
+            if (!(unsigned char)btsnd_hcic_set_conn_encrypt(*(unsigned short *)p, 0))
+                return 3;
+            p[0x11b] = 2;
+        } else {
+            if (!(unsigned char)btsnd_hcic_switch_role(remote_bd_addr, new_role))
+                return 3;
+            p[0x11b] = 5;
+        }
+    }
+    memcpy(btm_cb + 0x626, remote_bd_addr, 6);
+    btm_cb[0x625] = new_role;
+    *(void **)(btm_cb + 0x62c) = p_cb;
+    return 1;
+}
+
 int btsnd_hcic_switch_role();
+static inline unsigned char *btm_bda_to_acl_SwitchRole(unsigned char *bda)
+{
+    unsigned char *p = btm_cb + 0x34;
+    unsigned int xx;
+    for (xx = 0; xx < 4; xx++, p += 0x11c) {
+        if (p[0x119] != 0 && memcmp(p + 8, bda, 6) == 0)
+            return p;
+    }
+    return 0;
+}
 void btm_acl_encrypt_change(unsigned short handle, unsigned char status, unsigned char encr_enable)
 {
     unsigned short xx = 0;
@@ -2868,6 +2941,7 @@ void btm_acl_role_changed(unsigned char hci_status, unsigned char *bd_addr, unsi
     unsigned int xx;
     unsigned short hci_handle;
 
+    p_conn = 0;
     if (hci_status != 0) {
         p_conn = btm_cb + 0x27b4;
     } else {
@@ -2875,13 +2949,12 @@ void btm_acl_role_changed(unsigned char hci_status, unsigned char *bd_addr, unsi
         for (xx = 0, p_acl = btm_cb + 0x34; xx < 4; xx++, p_acl += 0x11c) {
             if (p_acl[0x119] != 0) {
                 if (memcmp(p_acl + 8, bd_addr, 6) == 0)
-                    break;
+                    goto found;
             }
         }
-        if (xx >= 4)
-            p_acl = 0;
+        p_acl = 0;
     }
-
+found:
     p_client = btm_cb + 0x624;
     if (p_acl != 0) {
         p_client[0] = new_role;
@@ -2889,14 +2962,17 @@ void btm_acl_role_changed(unsigned char hci_status, unsigned char *bd_addr, unsi
             p_client[1] = new_role;
             memcpy(p_client + 2, bd_addr, 6);
             p_acl[0x11a] = new_role;
-            if (bd_addr != 0) {
+            if (p_conn != 0) {
                 hci_handle = *(unsigned short *)p_acl;
-                for (xx = 0, p_conn = btm_cb + 0x34, p_t = 0; xx < 4; xx++, p_conn += 0x11c) {
-                    if (p_conn[0x119] != 0 && memcmp(p_conn + 8, p_acl + 8, 6) == 0) {
-                        p_t = p_conn;
-                        break;
+                p_t = btm_cb + 0x34;
+                for (xx = 0; xx < 4; xx++, p_t += 0x11c) {
+                    if (p_t[0x119] != 0) {
+                        if (memcmp(p_t + 8, p_acl + 8, 6) == 0)
+                            goto found2;
                     }
                 }
+                p_t = 0;
+found2:
                 if (p_t != 0) {
                     *(unsigned short *)(p_t + 0x10e) = hci_handle;
                     if (p_t[0x11a] == 0)
