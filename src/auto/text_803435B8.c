@@ -19,7 +19,7 @@ typedef struct {
     float unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30;
 } Obj;
 
-#define lbl_8055E7AC 0.0f
+extern float lbl_8055E7AC;
 extern float lbl_8055E7BC;
 
 #pragma optimization_level 4
