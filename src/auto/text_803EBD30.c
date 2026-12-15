@@ -2148,18 +2148,18 @@ extern char lbl_804C9114[];
 extern int bdcmp(unsigned char*, unsigned char*);
 extern int bta_dm_co_get_compress_memory();
 #pragma dont_inline on
-int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c, int d)
+int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c, int d, unsigned int e, unsigned int f, unsigned int g, unsigned int h)
 {
-    unsigned char* q = bta_dm_compress_srvcs;
     unsigned char* p = bta_dm_compress_srvcs;
+    unsigned char* q = bta_dm_compress_srvcs;
     int r = 0;
     int i;
     for (i = 0; i < 5; i++) {
-        if (*(unsigned char*)(q + 8) == 1 && bdcmp(p, a) == 0) {
+        if (q[8] == 1 && bdcmp(p, a) == 0) {
             if (appl_trace_level >= 4) {
-                ((void (*)(int, char*, int))LogMsg_1)(0x503, lbl_804C9114, *(unsigned char*)(p + i * 9 + 6));
+                ((void (*)(int, char*, int))LogMsg_1)(0x503, lbl_804C9114, q[i * 9 + 6]);
             }
-            r = ((int (*)(int, int, int))bta_dm_co_get_compress_memory)(*(unsigned char*)(p + i * 9 + 6), b, c);
+            r = ((int (*)(int, int, int))bta_dm_co_get_compress_memory)(q[i * 9 + 6], b, c);
             break;
         }
         p += 9;
@@ -2167,6 +2167,36 @@ int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c, int d)
     }
     return r;
 }
+
+// lbl_805573E8 declared as a pointer below (it holds a pointer to the rm table)
+extern unsigned char *lbl_805573E8;
+void bta_dm_rm_cback(int a, unsigned int b, unsigned char c, int d)
+{
+    int i;
+    unsigned char j;
+
+    if (a == 0) {
+        for (i = 0; i < bta_dm_cb[0x4d]; i++) {
+            unsigned char* p = bta_dm_cb + i * 0xb;
+            if (bdcmp(p, (unsigned char*)&lbl_805573E8[c * 3]) != 0) {
+                p[6] = 1;
+                for (j = 1; j <= lbl_805573E8[c * 3 + 1]; j++) {
+                    unsigned char* e = &lbl_805573E8[c * 3 + 1 + j * 3];
+                    if ((unsigned int)e[1] == b) {
+                        break;
+                    }
+                    if (e[1] == 0xff && (unsigned int)e[0] == 3) {
+                        if (e[2] > p[7]) {
+                            p[7] = e[2];
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
 #pragma dont_inline reset
 extern unsigned int __l2ca_timeout_u16;
 void bta_dm_keep_acl(unsigned char* self)
