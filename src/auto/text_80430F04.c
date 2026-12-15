@@ -4288,7 +4288,7 @@ void fn_8043439C(void)
 
 extern unsigned char lbl_804959E0[];
 typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
-static char **seqSlotList(char *base, int id)
+static inline char **seqSlotList(char *base, int id)
 {
     if (id == 0x17 || id == 4 || id == 0x19)
         return (char **)(base + 0x1433c);
@@ -5571,7 +5571,7 @@ void *fn_80433BFC(int id)
     *(void **)((char *)seq + 0x2e20) = 0;
     *(void **)((char *)seq + 0x2e24) = 0;
     ((unsigned char *)seq)[0x2e1c] = 1;
-    return seq;
+    return *(void **)list;
 }
 #pragma global_optimizer reset
 #pragma pop
