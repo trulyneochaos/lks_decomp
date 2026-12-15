@@ -4,19 +4,12 @@
 
 typedef struct {
     int id;
-    char pad[4];
     const char *name;
     float lo;
     float hi;
 } AcRange;
 
-typedef struct {
-    int id;
-    int pad;
-    const char *name;
-    float lo;
-    float hi;
-} AcGroup;
+typedef AcRange AcGroup;
 
 int fn_8007C0BC(void *);
 int fn_8007A5D0(void *, char *);
