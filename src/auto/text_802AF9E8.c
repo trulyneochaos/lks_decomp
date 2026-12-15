@@ -3,7 +3,7 @@
 
 extern void *fn_80186BE4(void);
 extern char *fn_801870AC(void *, int);
-extern void fn_8007EFE8(void *);
+extern void fn_8007EFE8();
 extern void fn_8007F12C(void *);
 extern void fn_80090B8C(int, void *, void *, void *);
 extern char lbl_8055D5AC[];
@@ -17,34 +17,35 @@ void fn_802AF9E8(char *self)
 {
     char *mgr;
     char *obj;
-    void *v2;
-    void *v3;
+    void *v[2];
     unsigned char fl[2];
     int i;
+    float m[12];
+    float a[3], b[3], c[3];
 
     mgr = fn_80186BE4();
-    v2 = fn_801870AC(mgr, *(short *)(self + 0x10));
-    v3 = fn_801870AC(mgr, *(short *)(self + 0x12));
+    v[0] = fn_801870AC(mgr, *(short *)(self + 0x10));
+    v[1] = fn_801870AC(mgr, *(short *)(self + 0x12));
     obj = fn_801870AC(mgr, *(short *)(self + 0xa));
-    fl[0] = *lbl_8055D5AC;
-    fl[1] = *lbl_8055D5AD;
+    fl[0] = lbl_8055D5AC[0];
+    fl[1] = lbl_8055D5AD[0];
     fl[1] = *(unsigned char *)(self + 0x181);
     if (obj != 0) {
         (*(void (**)(void *))(*(char **)obj + 0xcc))(obj);
         fn_8007EFE8(0);
-        (*(void (**)(void *))(*(char **)obj + 0x36))(obj);
+        (*(void (**)(void *))(*(char **)obj + 0xee))(obj);
         fn_8007F12C(0);
         for (i = 0; i < 2; i++) {
-            if (*(unsigned char *)(fl + i) != 0) {
-                if ((&(&v2)[i]) != 0) {
-                    if ((*(int (**)(void *, void *, void *))(*(char **)obj + 0x54))(obj, *(void **)(lbl_805566B8 + i * 4), 0) != 0) {
-                        fn_80090B8C(*(int *)obj, 0, 0, 0);
-                        (*(void (**)(void *, int *))(*(char **)(&((void **)&v2)[i]) + 0x2c))((&((void **)&v2)[i]), 0);
-                        (*(void (**)(void *, int *))(*(char **)(&((void **)&v2)[i]) + 0x38))((&((void **)&v2)[i]), 0);
-                        if ((*(int (**)(void *))(*(char **)(&((void **)&v2)[i]) + 0xcc))((&((void **)&v2)[i])) != 0) {
-                            (*(void (**)(void *))(*(char **)(&((void **)&v2)[i]) + 0xcc))((&((void **)&v2)[i]));
+            if (fl[i] != 0) {
+                if (v[i] != 0) {
+                    if ((*(int (**)(void *, void *, void *))(*(char **)obj + 0x54))(obj, m, *(void **)(lbl_805566B8 + i * 4)) != 0) {
+                        fn_80090B8C(*(int *)m, a, b, c);
+                        (*(void (**)(void *, void *))(*(char **)v[i] + 0x2c))(v[i], a);
+                        (*(void (**)(void *, void *))(*(char **)v[i] + 0x38))(v[i], b);
+                        if ((*(int (**)(void *))(*(char **)v[i] + 0xcc))(v[i]) != 0) {
+                            (*(void (**)(void *))(*(char **)v[i] + 0xcc))(v[i]);
                             fn_8007EFE8(0);
-                            (*(void (**)(void *))(*(char **)(&((void **)&v2)[i]) + 0x36))((&((void **)&v2)[i]));
+                            (*(void (**)(void *))(*(char **)v[i] + 0xee))(v[i]);
                             fn_8007F12C(0);
                         }
                     }
