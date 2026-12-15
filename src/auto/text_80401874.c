@@ -2373,6 +2373,7 @@ int hidh_proc_repage_timeout(unsigned int index)
     (*(void (**)(int, int, int, int))(hh_cb + 0x340))(idx, 2, 0, 0);
     return 0;
 }
+#pragma optimize_for_size reset
 int hidh_conn_initiate(unsigned int handle)
 {
     S402F60 *dev = (S402F60 *)hh_cb + handle;
