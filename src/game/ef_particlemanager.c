@@ -30,29 +30,6 @@ static inline int fn_80373B98_chk1(unsigned int a)
 #pragma push
 extern void __dl__FPv(void *);
 extern char lbl_80491764[];
-unsigned int fn_80373B98(char *self)
-{
-    char *node;
-    int count = 0;
-
-    for (node = *(char **)(self + 0x38); node != 0; node = *(char **)(node + *(unsigned short *)(self + 0x42) + 4)) {
-        void (*dtor)(void *);
-        void (*nullfn)(void *);
-
-        if (*(int *)(node + 0xc) == 1) {
-            dtor = *(void (**)(void *))(*(char **)(node + 0x1c) + 0xc);
-            dtor(node);
-            *(int *)(node + 0xc) = 2;
-            if (*(int *)(node + 0x10) == 0) {
-                nullfn = *(void (**)(void *))(*(char **)(node + 0x1c) + 8);
-                nullfn(node);
-            }
-            count++;
-        }
-    }
-    return count;
-}
-
 void *fn_80374448(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
