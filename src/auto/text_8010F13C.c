@@ -20,14 +20,12 @@ typedef struct Node {
     char data[0x10];
     void *list;
     unsigned int key;
-
     struct Node *pad4;
     int pad5;
     unsigned int field38;
     int pad6;
-    int pad7;
     int state;
-    int pad8;
+    int pad7;
     unsigned int field3c;
 } Node;
 
