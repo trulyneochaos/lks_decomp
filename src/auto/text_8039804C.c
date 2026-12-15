@@ -1819,14 +1819,14 @@ int PackInstallerArgs(unsigned char *buf, int argc, char **argv) {
     n = argc;
     p = buf + 0x2000;
     for (i = n - 1; i >= 0; i--) {
-        if ((i & 1) != 0) {
+        if (i % 2 != 0) {
             char *s = (char*)argv[i];
             p -= strlen(s) + 1;
             strcpy((char*)p, s);
             argv[i] = (char*)(p - buf);
         } else {
             unsigned short *s = (unsigned short*)argv[i];
-            p -= wcslen(s) * 2 + 1;
+            p -= wcslen(s) * 4 + 1;
             Utf16ToArg(p, (const unsigned char*)s);
             argv[i] = (char*)(p - buf);
         }
@@ -2031,7 +2031,7 @@ unsigned short OSSetFontEncode(unsigned short encode)
     if (encode <= 5) {
         FontEncode = encode;
         if (encode >= 3)
-            ParseString = ParseStringW;
+            ParseString = (void (*)(void))ParseStringW;
     }
     return old;
 }
