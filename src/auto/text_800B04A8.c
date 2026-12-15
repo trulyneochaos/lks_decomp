@@ -23,6 +23,7 @@ extern "C" int fn_802312B4(char *);
 extern "C" float fn_80117E24(void *);
 extern "C" float PSVECMag(const void *);
 extern "C" void PSVECNormalize(const void *, void *);
+extern "C" void PSVECSubtract(const void *, const void *, void *);
 extern "C" const float lbl_805593F0;
 
 extern "C" int fn_800B04A8(void *self, Vec *out, const Vec *a, const Vec *b, float dt)
