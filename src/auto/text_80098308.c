@@ -70,7 +70,7 @@ void fn_80098308(char *self, char *other)
     PSVECNormalize((Vec *)w, (Vec *)w);
     d = v[0] * w[0] + v[1] * w[1] + v[2] * w[2];
     if (d > lbl_8055906C) {
-        PSVECCrossProduct(v, w, c);
+        PSVECCrossProduct((Vec *)v, (Vec *)w, (Vec *)c);
         if (c[1] > lbl_80559000)
             *flag = 1;
         else
