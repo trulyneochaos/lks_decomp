@@ -41,32 +41,6 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027BE34(void *, int);
 extern char lbl_804A8F54[];
 extern char lbl_804A8F30[];
-void fn_8027BAC0(char *self)
-{
-    register int level = OSDisableInterrupts();
-    char *node;
-    char *cur;
-
-    if (*(unsigned char *)(self + 0x10) == 0) {
-        OSRestoreInterrupts(level);
-        return;
-    }
-    for (node = *(char **)(self + 8); node != self + 8; ) {
-        cur = node;
-        node = *(char **)node;
-        if (cur == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F54, 0x23d, lbl_804A8F30);
-        }
-        fn_8027BE34(cur - 0xf4, 1);
-    }
-    if (*(int *)(self + 4) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047A358, 0x4d, lbl_8047A358 + 0x10);
-    }
-    fn_80280528(self, *(int *)(self + 0x18), *(int *)(self + 0x1c));
-    *(unsigned char *)(self + 0x10) = 0;
-    OSRestoreInterrupts(level);
-}
-
 void fn_8027BCA0(char *self)
 {
     char *node;
