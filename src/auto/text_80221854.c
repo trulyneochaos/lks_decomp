@@ -3,6 +3,33 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 typedef struct { void *p[4]; } T4;
+extern char lbl_8049D6D8[];
+extern char lbl_8049D6C8[];
+extern void (*lbl_805575D8)(void *, char *);
+extern void *lbl_805575DC;
+extern const char *lbl_80555040;
+extern float lbl_8055C6B8;
+extern void *lbl_80475E00[4];
+extern int sprintf(char *str, const char *fmt, ...);
+extern void OSReport(const char *fmt, ...);
+
+static inline float getArg(char *self, int off)
+{
+    if (*(int *)(self + off) == 1) {
+        return *(float *)(self + off + 4);
+    } else {
+        void *names[4];
+        char buf[64];
+        *(T4 *)names = *(T4 *)lbl_80475E00;
+        sprintf(buf, lbl_8049D6D8, names[*(int *)(self + off)], names[1]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        return lbl_8055C6B8;
+    }
+}
 
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
