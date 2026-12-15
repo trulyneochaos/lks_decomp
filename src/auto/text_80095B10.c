@@ -5,7 +5,7 @@ extern char *fn_802CC0A0(void);
 extern void fn_800590E0(char *p, float *out);
 extern void fn_800651A8(void);
 extern int fn_800683D8(void);
-extern void fn_801B4544(void);
+extern char *fn_801B4544(void);
 extern int fn_801B6320(char *p);
 extern void fn_802D4D88(void *out, char *p, int id);
 extern void fn_80095CEC(void *dst, void *src);
