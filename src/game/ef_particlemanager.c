@@ -3,7 +3,7 @@
 
 // --- auto/text_803739C8.c
 #pragma push
-#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 static inline int fn_803739C8_check(unsigned int a)
 {
     int r5 = 1;
@@ -109,7 +109,7 @@ extern char lbl_804B0D44[];
 extern char lbl_804B0D20[];
 extern char lbl_804B0DF4[];
 extern char lbl_804B0DB8[];
-int fn_803739C8(char *self, void *p)
+int fn_803739C8(char *self, unsigned int *p)
 {
     char *node;
 
