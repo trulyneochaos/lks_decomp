@@ -14,7 +14,7 @@ extern void fn_8033878C();
 extern void *lbl_80473358[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
-extern char lbl_80555040[];
+extern const char *lbl_80555040;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 int fn_801E0160(char *self) {
