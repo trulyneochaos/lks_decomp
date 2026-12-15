@@ -3,7 +3,7 @@
 
 extern unsigned char *fn_800611C0(void);
 extern void fn_800642F8(unsigned char *, int);
-extern unsigned long fn_80059E4C(void); /* probe */
+extern unsigned long fn_80059E4C(void);
 extern void fn_8005CCA8(unsigned long, int);
 extern unsigned long fn_80166698(void);
 void fn_8005F11C(void)
