@@ -103,16 +103,20 @@ void* dtor_80301E34(void* p) {
 #pragma use_lmw_stmw on
 void fn_803025E4(void *self)
 {
+    unsigned int addr = (unsigned int)self;
     int i;
-    unsigned long v = (unsigned long)self;
-    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-          ((v & 0xFFFFC000) == 0xE0000000))) {
+    int valid = (((((((addr & 0xff000000) == 0x80000000 ||
+        (addr & 0xff800000) == 0x81000000) ||
+        (addr & 0xf8000000) == 0x90000000) ||
+        (addr & 0xff000000) == 0xc0000000) ||
+        (addr & 0xff800000) == 0xc1000000) ||
+        (addr & 0xf8000000) == 0xd0000000) ||
+        (addr & 0xffffc000) == 0xe0000000);
+    if (!valid) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xf7, lbl_80489DFF + 0x12, self);
     }
     for (i = 0; i < *(int *)((char *)self + 0x18); i++) {
-        (*(void (**)(void *, int))(**(char ***)self + 0x40))(self, i);
+        (*(void (**)(void *, int))(**(char ***)self + 0x10))(self, i);
     }
 }
 #pragma pop
@@ -302,7 +306,22 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 
 // --- auto/text_803048C4.c
 #pragma push
-
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern float lbl_8055E3B0, lbl_80556A68;
+void fn_802F89E0(float *p, float x);
+void fn_8030502C(unsigned char *self);
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned long u32;
+static inline int IsValidPtr3(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80304A10.c
