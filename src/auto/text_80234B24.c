@@ -11,6 +11,8 @@ typedef struct {
     int f1c;
 } Ctx;
 
+extern int rand();
+
 extern unsigned long fn_802CC0A0(void);
 extern char *fn_801A2268(void);
 extern int rand(void);
