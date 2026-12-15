@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma use_lmw_stmw on
 typedef struct { char *n[4]; } NameTbl_EB8B4;
 
 extern int sprintf(char *dst, const char *fmt, ...);
@@ -19,12 +20,13 @@ int fn_801EB8B4(int *self)
 {
     int id;
     int flag;
-    char buf[0x40];
     NameTbl_EB8B4 args;
 
     if (self[0] == 0) {
         id = self[1];
     } else {
+        char buf[0x40];
+
         args = lbl_80473548;
         sprintf(buf, lbl_8049D6D8, args.n[self[0]], args.n[1]);
         if (lbl_805575D8 != 0) {
@@ -37,6 +39,8 @@ int fn_801EB8B4(int *self)
     if (self[2] == 0) {
         id = self[3];
     } else {
+        char buf[0x40];
+
         args = lbl_80473548;
         sprintf(buf, lbl_8049D6D8, args.n[self[2]], args.n[3]);
         if (lbl_805575D8 != 0) {
