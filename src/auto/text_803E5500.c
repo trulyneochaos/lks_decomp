@@ -2045,6 +2045,47 @@ void __SCFlushSyncCallback(void)
     OSWakeupThread(Control_80510200);
 }
 
+#pragma push
+#pragma optimize_for_size on
+int SCFlushAsync(void (*callback)(int))
+{
+    unsigned char *ctrl = (unsigned char *)Control_80510200;
+    int en = OSDisableInterrupts();
+    unsigned char st = BgJobStatus_80558348;
+    if (st == 0) {
+        BgJobStatus_80558348 = 1;
+        if (callback == 0)
+            callback = (void (*)(int))__SCFlushSyncCallback;
+        *(void **)(ctrl + 0x184) = (void *)callback;
+        *(int *)(ctrl + 0x188) = 0;
+        ctrl[0x159] = 0;
+        *(int *)(ctrl + 0x18c) = 0x4000;
+        if (DirtyFlag_8055835D == 0) {
+            OSRestoreInterrupts(en);
+            FinishFromFlush();
+        } else {
+            DirtyFlag_8055835D = 0;
+            memcpy(ctrl + 0x41a0, ctrl + 0x1a0, 0x4000);
+            OSRestoreInterrupts(en);
+            ctrl[0x158] = 0;
+            if (NANDPrivateGetTypeAsync(ConfFileName_804953E8, ctrl + 0x150, (int)MyNandCallback_803E75A0, (int *)(ctrl + 0x94)) != 0) {
+                *(int *)(ctrl + 0x188) = 2;
+                if (ctrl[0x159] != 0) {
+                    ctrl[0x158] = 9;
+                    if (NANDCloseAsync(ctrl + 8, MyNandCallback_803E75A0, ctrl + 0x94) == 0)
+                        return 0;
+                }
+                FinishFromFlush();
+            }
+        }
+        return 0;
+    }
+    if (callback != 0)
+        callback(st == 1 ? 1 : 2);
+    OSRestoreInterrupts(en);
+    return 0;
+}
+
 unsigned char SCGetAspectRatio(void);
 
 int SCFindS8Item(void* dst, unsigned int id);
