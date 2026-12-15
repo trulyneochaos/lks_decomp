@@ -20,7 +20,7 @@ extern int fn_802CBF04(char *p, int i);
 extern int fn_802CC024(char *p, int i);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern char lbl_80476669[];
-extern char *lbl_80556230;
+extern char lbl_80556230[];
 
 void fn_8022DEBC(char *self)
 {
