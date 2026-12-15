@@ -394,6 +394,7 @@ extern "C" void fn_80307138(char *self, float x)
     int i;
     int ok7 = 1, ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1;
     int okf;
+    unsigned char *obj;
     unsigned int r = (unsigned int)self;
     unsigned int region = r & 0xff000000;
     if (region != 0x80000000 && (r & 0xff800000) != 0x81000000)
@@ -414,11 +415,10 @@ extern "C" void fn_80307138(char *self, float x)
     if (!okf)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x112, lbl_8048A4CF + 0x297, x);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        obj = (*(unsigned char ***)(self + 0x1c))[i];
         if (obj)
             (*(void (**)(unsigned char *, float))((char *)*(void **)obj + 0x1c))(obj, x);
     }
-    (void)0;
 }
 
 #pragma cplusplus reset
@@ -497,7 +497,7 @@ int fn_80307738(unsigned char *self, int *res)
     unsigned int r = (unsigned int)self;
     unsigned int region = r & 0xff000000;
     int i;
-    int ret = 0;
+    int ret;
     if (region != 0x80000000 && (r & 0xff800000) != 0x81000000)
         ok1 = 0;
     if (!ok1 && (r & 0xf8000000) != 0x90000000)
@@ -514,17 +514,20 @@ int fn_80307738(unsigned char *self, int *res)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x14f, lbl_8048A4CF + 0x12, self);
     if (*res == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x150, lbl_8048A4CF + 0x312);
-    for (i = 0; i < *(int *)(self + 0x18); ++i) {
+    ret = 0;
+    i = 0;
+    for (; i < *(int *)(self + 0x18); ++i) {
         unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
         if (obj) {
             int found = ((int (*)(unsigned char *, int *))(*(void ***)obj)[0xc])(obj, res);
-            if (!ret) {
-                if (found)
+            if (ret == 0) {
+                ret = 0;
+                if (found != 0)
                     ret = 1;
                 else {
                     unsigned int j;
                     for (j = 0; j < (unsigned int)*(int *)(self + 0x10); ++j) {
-                        if (fn_80305BC0((int *)obj, j))
+                        if (fn_80305BC0((int *)obj, j) != 0)
                             ((unsigned short *)(*(void **)(self + 0x14)))[j] = i;
                     }
                 }
@@ -590,6 +593,22 @@ void fn_80307930(unsigned char *self)
 extern int __fpclassifyf(float);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
+struct AnmObjTexSrtNode {
+    virtual void unk0();
+    virtual void unk1();
+    virtual void unk2();
+    virtual void unk3();
+    virtual void unk4();
+    virtual void unk5();
+    virtual void unk6();
+    virtual void unk7();
+    virtual void unk8();
+    virtual void unk9();
+    virtual void unk10();
+    virtual void unk11();
+    virtual void unk12();
+    virtual void unk13();
+};
 #pragma cplusplus reset
 
 #pragma pop
@@ -680,20 +699,17 @@ extern int __fpclassifyf(float);
 #pragma inline_depth off
 void fn_80308EC8(unsigned char *self, float v)
 {
-    int ok = 0;
+    int ok;
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x280, lbl_8048A4CF + 0x12, self);
-    if (__fpclassifyf(v) > 2) {
-        if (__fpclassifyf(v) != 1)
-            ok = 1;
-    }
+    ok = (__fpclassifyf(v) > 2 && __fpclassifyf(v) != 1);
     if (!ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x281, lbl_8048A4CF + 0x2d5, v);
     }
     *(float *)(self + 0x1c) = v;
     if (lbl_8055E3C0 != v) {
         if (*(int *)(self + 0x30) != 0)
-            fn_803098E0(self);
+            fn_803098DC(self);
     }
 }
 typedef unsigned char u8;
