@@ -320,10 +320,13 @@ void fn_80371A34(struct S_80371A34 *s, unsigned idx) {
 
 // --- auto/text_80371A98.c
 #pragma push
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
 typedef struct Ar80371A98 {
     int field0;
     int pad0;
     void *arg;
-    unsigned char flag;
+    u8 flag;
 } Ar80371A98;
 #pragma pop
