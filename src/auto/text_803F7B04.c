@@ -109,6 +109,7 @@ extern void btm_sco_conn_req(void*, void*);
 extern void gap_btm_cback0(int);
 extern void gap_btm_cback1(void);
 extern void gap_conn_init(void);
+extern void btm_chg_all_acl_pkt_types(int);
 extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
