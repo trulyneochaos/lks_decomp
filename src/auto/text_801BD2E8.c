@@ -16,6 +16,10 @@ extern char lbl_804A5878[];
 extern char lbl_80471B58[];
 extern void memcpy(void *, const void *, int);
 extern char *lbl_80555E94;
+extern void *lbl_80555E98;
+extern void *lbl_80555E9C;
+extern void *lbl_80555EA0;
+extern void *lbl_80555EA4;
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 static void copy_paths(int *dst, const int *src)
@@ -43,12 +47,19 @@ void fn_801BD2E8(char *self)
         OSReport(lbl_80471B9D + 0x5b, lbl_80471B9D, 0x7b, lbl_804A5878, buf);
     str = fn_801BD484();
     copy_paths(paths, (const int *)lbl_80471B58);
-    for (i = 0; i < 7; i++) {
-        int r = fn_800F2C9C(self + 0x804, (char *)paths[i]);
-        files[i] = fn_801BD484();
-        if (r == 0)
-            OSReport(lbl_80471B9D + 0x91, lbl_80471B9D, 0x91, lbl_804A5878, paths[i]);
-        types[i] = 2;
+    {
+        volatile int type = 0;
+        types[3] = type;
+        types[4] = 2;
+        types[5] = 2;
+        types[6] = 2;
+        for (i = 0; i < 7; i++) {
+            int r = fn_800F2C9C(self + 0x804, (char *)paths[i]);
+            files[i] = fn_801BD484();
+            if (r == 0)
+                OSReport(lbl_80471B9D + 0x91, lbl_80471B9D, 0x91, lbl_804A5878, paths[i]);
+            types[i] = 2;
+        }
     }
     fn_802CC0A0();
     a = fn_803427E4(fn_801BD540(self));
