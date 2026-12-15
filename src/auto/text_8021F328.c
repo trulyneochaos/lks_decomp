@@ -41,13 +41,12 @@ static inline int getArgQ(int* q, int ok)
 
 static inline int getArgP(int* q, int ok)
 {
-    int type = q[0];
-    if (type == ok) {
+    if (q[0] == ok) {
         return q[1];
     } else {
         char buf[0x40];
         NameTbl t = lbl_80475E00;
-        sprintf(buf, lbl_8049D6D8, t.n[type]);
+        sprintf(buf, lbl_8049D6D8, t.n[q[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
