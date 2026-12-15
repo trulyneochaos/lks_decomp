@@ -52,35 +52,40 @@ void fn_8005F220(Ctx *self, Cfg *cfg)
     void *vbuf;
     char *vt;
     char *sp;
-    int i;
     int t;
+    int i;
 
     self->unk_08 = 0;
-    lbl_804D6CF0 = *cfg;
-    fn_800728E4(self + 6, (void *)cfg->unk_1c, cfg->unk_1c, 1);
+    lbl_804D6CF0.unk_00 = cfg->unk_00;
+    lbl_804D6CF0.unk_04 = cfg->unk_04;
+    lbl_804D6CF0.unk_08 = cfg->unk_08;
+    lbl_804D6CF0.unk_0c = cfg->unk_0c;
+    lbl_804D6CF0.unk_10 = cfg->unk_10;
+    lbl_804D6CF0.unk_14 = cfg->unk_14;
+    lbl_804D6CF0.unk_18 = cfg->unk_18;
+    lbl_804D6CF0.unk_1c = cfg->unk_1c;
+    fn_800728E4((char *)self + 0x18, (void *)cfg->unk_18, cfg->unk_1c, 1);
     lbl_8055758C = (char *)self + 0x18;
     fn_80059DC0();
     fn_8005A564(lbl_8055758C, cfg, 0);
-    lbl_80554F60[0] = 1;
-
+    *(volatile unsigned char *)&lbl_80554F60 = 1;
     g = fn_800651A8();
     obj = g + 0xa4;
     t = fn_800731B4(obj);
     vt = *(char **)(obj + 0x20);
-    t -= 0x800;
-    lbl_80557590 = ((int (*)(void *, int))*(void **)(vt + 0xc))(obj, t);
+    lbl_80557590 = ((int (*)(char *, int))*(void **)(vt + 0xc))(obj, t - 0x800);
     fn_800728C0(lbl_804D6CCC);
-    fn_800728E4(lbl_804D6CCC, (void *)lbl_80557590, t, 1);
+    fn_800728E4(lbl_804D6CCC, (void *)lbl_80557590, t - 0x800, 1);
     p = (char *)fn_800733DC(0x3c9c0 - 0x3c60, lbl_804D6CCC);
     if (p == 0) {
+        fn_802237CC();
         fn_8007347C(p, lbl_804D6CCC);
         fn_803C7660(0, 0, 0);
     }
-    fn_802237CC();
     lbl_80557588 = p;
+    *(void **)(p + 0x368) = fn_8005F07C;
     {
         char *q = (char *)lbl_80557588;
-        *(void **)(q + 0x368) = fn_8005F07C;
         *(void **)(q + 0x36c) = fn_8005F0A4;
         *(void **)(q + 0x370) = fn_8005F0CC;
         *(void **)(q + 0x374) = fn_8005F0F4;
@@ -91,7 +96,7 @@ void fn_8005F220(Ctx *self, Cfg *cfg)
         char *a = *(char **)(lbl_804D6CCC + 0x20);
         vt = *(char **)(a + 0x10);
     }
-    ((void (*)(void *, void *))vt)(lbl_804D6CCC, vbuf);
+    ((void (*)(char *, void *, int))vt)(lbl_804D6CCC, vbuf, 1);
     lbl_8055758C = (char *)self + 0x18;
     sp = (char *)&vbuf;
     for (i = 0; i < 4; i++) {
