@@ -5088,6 +5088,7 @@ void fn_8043A6C0(void *, int);
 void fn_8043B180(void *, int);
 #pragma push
 #pragma cplusplus on
+static void fn_8043C8CC_tmp(unsigned char *self);
 extern "C" void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
 {
     GuiManager8043 *manager = (GuiManager8043 *)self[1];
