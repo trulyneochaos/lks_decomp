@@ -14,6 +14,12 @@ typedef struct {
 } Face3;
 
 typedef struct {
+    Vec2 a;   /* 0x0 */
+    Vec2 b;   /* 0x8 */
+    Vec2 c;   /* 0x10 */
+} Tri2;
+
+typedef struct {
     Rect2 f0;       /* 0x0 */
     Vec2 f8;        /* 0x8 */
     Rect2 f10;      /* 0x10 */
@@ -29,3 +35,20 @@ extern int fn_800A7830(Vec3 *, void *, void *, Vec3 *);
 
 #pragma push
 #pragma ppc_ps
+
+int fn_800A3C7C(Unk *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *out3)
+{
+    int i;
+    int found;
+    Vec2 v0, v1, v2, v3;
+    Vec3 tmp;
+    Vec3 d;
+    Face3 *f;
+    int best;
+
+    if (self->faces == 0) {
+        return 0;
+    }
+    v0.x = self->faces->idx[0] * 0.0f; /* placeholder */
+    return 0;
+}
