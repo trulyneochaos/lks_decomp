@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_804F0C2C[];
+extern int lbl_804F0CBC[];
 extern char lbl_804F0BA8[];
 typedef struct N { int v; struct N *next; } N;
 static inline void N_init(N *n, void *next)
