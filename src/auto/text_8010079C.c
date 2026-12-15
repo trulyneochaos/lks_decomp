@@ -10,6 +10,22 @@ extern void fn_800F59EC(void *);
 extern void fn_800A570C(void *);
 extern void fn_8009A864(void *);
 extern float lbl_8055A190;
+typedef unsigned short u16;
+void fn_8010079C(char *p);
+extern void fn_800728C0(void *);
+extern void fn_8018B8DC(void *);
+extern void fn_80126708(void *);
+extern void fn_800FBBA4(void *);
+extern void fn_8012A2FC(void *);
+extern void fn_800F59EC(void *);
+extern void fn_800A570C(void *);
+extern void fn_8009A864(void *);
+typedef struct Vtbl { int (*slot[0x42])(void *, u16, int); } Vtbl;
+static int (*vt_call(void *o, unsigned int n, u16 a, int b))(void *, u16, int)
+{
+    return (*(Vtbl **)o)->slot[n / 4];
+}
+
 typedef struct Obj Obj;
 struct Obj {
     int (*vtable[105])(Obj *, int, int);
@@ -34,8 +50,7 @@ void fn_8010079C(char *p)
     fn_800FBBA4(p + 0x34c);
     *(unsigned char *)(p + 0xbc) = 0;
     *(float *)(p + 0x984) = lbl_8055A190;
-    q = p + 0x364;
-    for (i = 0; i < 8; i++, q += 0xc4) {
+    for (i = 0, q = p + 0x364; i < 8; i++, q += 0xc4) {
         fn_8012A2FC(q);
         ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
     }
@@ -44,5 +59,5 @@ void fn_8010079C(char *p)
     fn_8009A864(p + 0x988);
     *(int *)(p + 0x9b0) = 0;
     *(unsigned char *)(p + 0xa3) = 1;
-    (*(int *)(p + 0xa4c)) &= ~1;
+    *(int *)(p + 0xa4c) &= ~1;
 }
