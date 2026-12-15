@@ -3,6 +3,8 @@
 
 // --- auto/text_803011A4.c
 #pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 typedef unsigned long u32;
