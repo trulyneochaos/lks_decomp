@@ -140,15 +140,13 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char 
 #pragma cplusplus on
 extern "C" bool fn_80306280(void *p)
 {
-    if (p > (void *)0x7F000000 && p < (void *)0x7F000001 &&
-        false) {}
-    if (!((unsigned long)p > 0x7F000000 && (unsigned long)p < 0x7F000001) &&
-        !((unsigned long)p > 0x7E000000 && (unsigned long)p < 0x7E000001) &&
-        !((unsigned long)p > 0x70000000 && (unsigned long)p < 0x70000001) &&
-        !((unsigned long)p > 0x40000000 && (unsigned long)p < 0x40000001) &&
-        !((unsigned long)p > 0x3F000000 && (unsigned long)p < 0x3F000001) &&
-        !((unsigned long)p > 0x30000000 && (unsigned long)p < 0x30000001) &&
-        !((unsigned long)p > 0x20000000 && (unsigned long)p < 0x20000001)) {
+    if (p == 0 || ((unsigned long)p & 0xFF000000u) != 0x7F000000u ||
+        ((unsigned long)p & 0xFF000000u) != 0x7E000000u ||
+        ((unsigned long)p & 0xFF000000u) != 0x70000000u ||
+        ((unsigned long)p & 0xFF000000u) != 0x40000000u ||
+        ((unsigned long)p & 0xFF000000u) != 0x3F000000u ||
+        ((unsigned long)p & 0xFF000000u) != 0x30000000u ||
+        ((unsigned long)p & 0xFF000000u) != 0x20000000u) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x79, lbl_8048A4CF + 0x12, p);
     }
     if (!(*(bool (*)(void *))((char *)*(void **)p + 0x18))(p)) {
@@ -167,7 +165,6 @@ extern "C" bool fn_80306280(void *p)
 
 // --- auto/text_80306280.c
 #pragma push
-extern void Warn__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 
 #pragma pop
 
@@ -213,6 +210,16 @@ void* dtor_80306738(void* p)
     }
     return p;
 }
+
+void fn_80306EA8(unsigned char *self)
+{
+    int i;
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xf8, lbl_8048A4CF + 0x12, self);
+    for (i = 0; i < *(int *)(self + 0x18); i++)
+        ((void (*)(unsigned char *, int))((void **)*(void ***)self)[0x10])(self, i);
+}
+
 #pragma cplusplus reset
 
 // --- auto/text_80306880.c
@@ -347,8 +354,6 @@ void fn_80309CF4(void **srcp, void *dst)
     unsigned int *p;
     unsigned int *d;
     unsigned int f1, f2;
-    unsigned int *pp;
-    unsigned int *dd;
     unsigned int mask;
     int off;
     if (dst == 0) {
@@ -366,15 +371,17 @@ void fn_80309CF4(void **srcp, void *dst)
     for (; f1 != 0 && f2 != 0; f1 >>= 4, f2 >>= 4, mask <<= 4, off += 0x14) {
         if (f1 & 1) {
             if (f2 & 1) {
-                pp = (unsigned int *)((char *)p + off);
-                dd = (unsigned int *)((char *)d + off);
+                unsigned int *pp = (unsigned int *)((char *)p + off);
+                unsigned int *dd = (unsigned int *)((char *)d + off);
+                unsigned int t;
                 *(unsigned int *)((char *)dd + 4) = *(unsigned int *)((char *)p + 8);
-                *(float *)(dd + 2) = *(float *)(pp + 3);
-                *(float *)(dd + 3) = *(float *)(pp + 4);
-                *(float *)(dd + 4) = *(float *)(pp + 5);
-                *(float *)(dd + 5) = *(float *)(pp + 6);
-                *(float *)(dd + 6) = *(float *)(pp + 7);
-                *dd = (*dd & ~mask) | (*(unsigned int *)p & mask);
+                *(float *)((char *)dd + 8) = *(float *)((char *)pp + 0xc);
+                *(float *)((char *)dd + 0xc) = *(float *)((char *)pp + 0x10);
+                *(float *)((char *)dd + 0x10) = *(float *)((char *)pp + 0x14);
+                *(float *)((char *)dd + 0x14) = *(float *)((char *)pp + 0x18);
+                *(float *)((char *)dd + 0x18) = *(float *)((char *)pp + 0x1c);
+                t = (*dd & ~mask) | (*p & mask);
+                *(unsigned int *)((char *)d + off) = t;
             }
         }
     }
