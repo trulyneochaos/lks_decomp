@@ -18,7 +18,7 @@ extern void *fn_80056614(void *, int);
 extern void fn_800651A8(void);
 extern int fn_80067D84(int, char *, int *, int *, int, float);
 extern void fn_800721F4(void *, void *, unsigned long);
-extern void *dtor_8005A028(void *, int);
+extern void dtor_8005A028(void *, int);
 extern char lbl_8046361D[];
 void fn_800BA1D8(char *self, char *arg2, float f1)
 {
