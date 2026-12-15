@@ -30,8 +30,8 @@ typedef struct {
 
 extern float lbl_80559258;
 extern float PSVECMag(const Vec3 *);
-extern int fn_800A7B60(Rect2 *, Vec2 *, Vec2 *, Vec2 *);
-extern int fn_800A7830(Vec3 *, void *, void *, Vec3 *);
+extern int fn_800A7B60(Tri2 *, Tri2 *, Tri2 *, Tri2 *);
+extern int fn_800A7830(Vec3 *, Tri2 *, Rect2 *, Vec3 *);
 
 #pragma push
 #pragma ppc_ps
