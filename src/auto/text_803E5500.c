@@ -1555,20 +1555,22 @@ unsigned int SCCheckStatus(void)
             if (ConfBuf_805103A0 != *(unsigned char **)(Control_80510200 + 0x16c)) {
                 memcpy(ConfBuf_805103A0, *(void **)(Control_80510200 + 0x16c), 0x4000);
             }
-            DirtyFlag_8055835D[0] = 0;
+            *(unsigned char *)&DirtyFlag_8055835D = 0;
             OSRestoreInterrupts(l2);
-            return status;
+            return 0;
         } else {
             int l2 = OSDisableInterrupts();
             unsigned char *buf = *(unsigned char **)(Control_80510200 + 0x16c);
             memset(buf, 0, 0x4000);
-            memcpy(buf, lbl_805573B8, 4);
-            memcpy(buf + 0x3ffc, lbl_805573C0, 4);
+            if (0x4000 > 0xc) {
+                memcpy(buf, lbl_805573B8, 4);
+                memcpy(buf + 0x3ffc, lbl_805573C0, 4);
+            }
             *(unsigned short *)(buf + 6) = 8;
-            DirtyFlag_8055835D[0] = 0;
+            *(unsigned char *)&DirtyFlag_8055835D = 0;
             OSRestoreInterrupts(l2);
             BgJobStatus_80558348 = 0;
-            return status;
+            return 0;
         }
     }
     OSRestoreInterrupts(level);
@@ -1693,23 +1695,22 @@ void FinishFromReload(void)
                                  (void *) OpenCallbackFromReload, (void **)(ctrl + 0x94)) == 0)
             return;
     }
-    if (ctrl[0x15a] == 0)
+    if (ctrl[0x15a] != 0)
+        goto fail;
+    result = *(int *)(ctrl + 0x160);
+    if (result != 0 && result != -12)
     {
-        result = *(int *)(ctrl + 0x160);
-        if (result != 0 && result != -12)
-            result = 3;
-        else
-        {
-            memset(*(void **)(ctrl + 0x16c), 0, 0x4000);
-            memcpy(*(void **)(ctrl + 0x16c), "@2159", 4);
-            memcpy(*(unsigned char **)(ctrl + 0x16c) + 0x3ffc, "@2160", 4);
-            *(unsigned short *)(*(unsigned char **)(ctrl + 0x16c) + 6) = 8;
-            *(int *)(ctrl + 0x17c) = *(int *)(ctrl + 0x174);
-        }
+    fail:
+        result = 3;
     }
     else
     {
-        result = 3;
+        unsigned char *buf = *(unsigned char **)(ctrl + 0x16c);
+        memset(buf, 0, 0x4000);
+        memcpy(buf, lbl_805573B8, 4);
+        memcpy(buf + 0x3ffc, lbl_805573C0, 4);
+        *(unsigned short *)(buf + 6) = 8;
+        *(int *)(ctrl + 0x17c) = *(int *)(ctrl + 0x174);
     }
     *(unsigned char *)(0x80000000 + 0x38ff) = 0;
     if (*(void **)(ctrl + 0x15c) != 0)
@@ -1818,7 +1819,7 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
     OSRestoreInterrupts(level);
     return result;
 }
-extern unsigned char DirtyFlag_8055835D[];
+extern unsigned char DirtyFlag_8055835D_1[];
 extern int UnpackItem(void*, void*);
 extern void* memcpy(void*, const void*, unsigned long);
 #pragma push
