@@ -303,25 +303,30 @@ typedef struct Res_8030C050 {
 extern char lbl_8048AC40[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern unsigned long fn_80337004(void *);
+static inline int IsValidObjPtr(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 void fn_8030C050(unsigned char *out, Res_8030C050 *res, void *obj)
 {
-    int i, n;
+    int i;
     u32 count;
     if (obj == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x2e9, lbl_8048AC40 + 0x527);
     count = (u32)fn_80337004(res);
-    if (IsValidPtr3(res) || 1) {
-        for (i = 0; (u32)i < count; i++) {
-            if (!IsValidPtr(obj))
-                Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
-            if (i > (int)(res->numFrames - 1))
-                Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
-            if (!(res->constFlags[i] & 0xc000))
-                out[i] = (*(u8 (**)(void *, int))((u8 *)*(void **)res + 0x38))(res, i);
-        }
+    for (i = 0; i < count; i++) {
+        if (!IsValidPtr(obj))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x38, lbl_8048AC40 + 0x0f, obj);
+        if (i > (int)(res->numFrames - 1))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x39, lbl_8048AC40 + 0x42, i);
+        if (!(res->constFlags[i] & 0xc000))
+            out[i] = (*(u8 (**)(void *, int))((u8 *)*(void **)res + 0x38))(res, i);
     }
-    n = 0;
 }
