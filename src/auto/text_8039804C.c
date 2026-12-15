@@ -40,15 +40,14 @@ extern void DCFlushRange(void*, unsigned int);
 extern void DCZeroRange(void*, unsigned int);
 #define ClearMEM2Area(p, s) \
     do { \
-        char* end; \
         unsigned long sz = (unsigned long)(s); \
-        if (sz > 4) { \
-            end = (char*)(p) + (sz - 4); \
+        if (sz > 4UL) { \
+            DCZeroRange((char*)(p), (unsigned int)sz); \
+            DCFlushRange((char*)(p) + (sz - 4), 4UL); \
         } else { \
-            end = (char*)(p); \
+            DCZeroRange((char*)(p), (unsigned int)sz); \
+            DCFlushRange((char*)(p), 4UL); \
         } \
-        DCZeroRange((char*)(p), (unsigned int)sz); \
-        DCFlushRange(end, 4); \
     } while (0)
 
 extern unsigned int lbl_80003140;
@@ -1366,26 +1365,26 @@ void __OSInitAudioSystem(void)
             *(volatile unsigned long*)&__DSPRegs[20] = 0x20;
         } while (0);
         {
-            unsigned int t = OSGetTick();
-            while (OSGetTick() - t < 0x892) {}
+            int t = OSGetTick();
+            while ((int)(OSGetTick() - t) < 0x892) {}
         }
         *(volatile unsigned long*)&__DSPRegs[16] = 0x100;
         *(volatile unsigned long*)&__DSPRegs[18] = 0;
         *(volatile unsigned long*)&__DSPRegs[20] = 0x20;
-        __DSPRegs[5] &= ~0x10;
-        __DSPRegs[5] |= 0x10;
-        if (__DSPRegs[5] & 0x10)
-            __DSPRegs[5] &= ~0x2;
+        __DSPRegs[4] &= ~0x10;
+        __DSPRegs[4] |= 0x10;
+        if (__DSPRegs[4] & 0x10)
+            __DSPRegs[4] &= ~0x2;
         else
-            __DSPRegs[5] &= ~0x4;
+            __DSPRegs[4] &= ~0x4;
         if (__DSPRegs[2] & 0x100)
             __DSPRegs[2];
         else
             __DSPRegs[2];
-        __DSPRegs[5] |= 4;
-        __DSPRegs[5] = 0x8ac;
-        __DSPRegs[5] |= 1;
-        while (__DSPRegs[5] & 1) {}
+        __DSPRegs[4] |= 4;
+        __DSPRegs[4] = 0x8ac;
+        __DSPRegs[4] |= 1;
+        while (__DSPRegs[4] & 1) {}
         memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
     }
 }
