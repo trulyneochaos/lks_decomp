@@ -56,7 +56,7 @@ void fn_80098308(char *self, char *other)
         *(float *)(self + 0x3c) = *(float *)(self + 0x38) - lbl_80559030 * *(float *)(self + 0xc);
     else
         self[0x40] = 0;
-    if (fn_8008F64C(self + 0x2c) <= lbl_8055904C || fn_8008F64C(other) <= lbl_8055904C)
+    if (fn_8008F64C((Vec *)(self + 0x2c)) <= lbl_8055904C || fn_8008F64C((Vec *)other) <= lbl_8055904C)
         return;
     v[0] = *(float *)(self + 0x2c);
     v[1] = *(float *)(self + 0x30);
