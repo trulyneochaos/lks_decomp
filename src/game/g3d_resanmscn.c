@@ -134,10 +134,54 @@ void *fn_8032DEE4(void *self, unsigned int idx)
 // --- auto/text_8032E084.c
 #pragma push
 extern char lbl_8048D698[];
-void *fn_8032D768();
+void *fn_8032D768(void *, void *);
 void *fn_801BA658();
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
-void *fn_8032E084(int, int);
+#pragma use_lmw_stmw on
+void *fn_8032E084(void *self, unsigned int idx)
+{
+    char *res;
+    char *tbl;
+    int ok2 = 1;
+    int ok3 = 1;
+    int ok4 = 1;
+    int ok5 = 1;
+    int ok6 = 1;
+    int ok7 = 1;
+    int ok1 = 1;
+    unsigned int v;
+    char *entry;
+    void *ret;
+
+    if (*(void **)self == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xf4, lbl_8048D698 + 0x12);
+    }
+    res = *(char **)self;
+    if (*(unsigned short *)(res + 0x42) <= idx) {
+        return *(void **)fn_8032D768(&ret, 0);
+    }
+    v = *(unsigned int *)(res + 0x20);
+    if (v != 0) {
+        tbl = res + v;
+    } else {
+        tbl = 0;
+    }
+    v = *(unsigned int *)tbl;
+    if (!(((v & 0xffffff00) == 0x80000000) || ((v & 0xfffffe00) == 0x7f000000))) ok2 = 0;
+    if (!((v & 0xffffffe0) == 0x70000000)) ok3 = 0;
+    if (!((v & 0xc000) == 0x4000)) ok4 = 0;
+    if (!((v & 0xfffffe00) == 0x3f000000)) ok5 = 0;
+    if (!((v & 0xffffffe0) == 0x30000000)) ok6 = 0;
+    if (!((v & 0xffffc000) == 0x2000)) ok7 = 0;
+    if (ok7 == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xfe, lbl_8048D698 + 0x32);
+    entry = tbl + idx * 0x28;
+    if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x42)) {
+        fn_8032D768(&ret, entry);
+    } else {
+        fn_8032D768(&ret, 0);
+    }
+    return *(void **)fn_8032D768(&ret, 0);
+}
 
 #pragma pop
 
