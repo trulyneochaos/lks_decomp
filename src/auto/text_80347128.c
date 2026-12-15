@@ -3,6 +3,9 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
+#pragma local github_placeholder_a_does_nothing 0
+
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern unsigned int strlen(const char *);
 extern void fn_80457D48(void *, const char *, unsigned int);
