@@ -4,17 +4,21 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 void fn_8012BA98(void *);
-typedef void (*Method800FB108)(u8 *);
-struct Obj800FB108;
-typedef struct VT800FB108 {
-    char pad[0xc];
-    Method800FB108 m3;
-} VT800FB108;
-typedef struct Obj800FB108 {
-    VT800FB108 *vt;
-} Obj800FB108;
-void fn_800FB108(u8 *arg0) {
-    Obj800FB108 *self = (Obj800FB108 *)(arg0 + 4);
-    self->vt->m3((u8 *)self);
-    fn_8012BA98(arg0 + 0x13c);
+#pragma cplusplus on
+struct VSub {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+};
+struct VHolder {
+    int pad;
+    VSub sub;
+};
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void fn_800FB108(VHolder *p)
+{
+    p->sub.v2();
+    fn_8012BA98((char *)p + 0x13c);
 }
+#pragma cplusplus reset
