@@ -3635,4 +3635,13 @@ void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
 void __THPDecompressiMCURowNxN(void);
 
+static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
+{
+    unsigned int i;
+    for (i = maxlen; i != 0 && *src != '\0'; --i) {
+        *dst++ = *src++;
+    }
+    return maxlen - i;
+}
+
 
