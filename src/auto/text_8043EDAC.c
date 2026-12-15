@@ -375,6 +375,38 @@ void fn_8043F628(float *out, unsigned char *src)
     }
 }
 
+#pragma cplusplus on
+extern "C" float fn_80447F48(float x);
+extern "C" float fn_80447ED4(float x);
+extern "C" void fn_8043FA58(float *out, float *in)
+{
+    float a = fn_80447F48(0.5f);
+    float s = a * 0.5f;
+    float c = fn_80447ED4(0.0f);
+    float in0 = in[0];
+    float in1 = in[1];
+    float in2 = in[2];
+    float in3 = in[3];
+    float in4 = in[4];
+    float w11 = s * in3;
+    float w12 = -c * in4;
+    float w22 = s * in4;
+    float w21 = c * in3;
+    out[0] = w11;
+    out[4] = w12;
+    out[8] = 0.0f;
+    out[0x10] = w21;
+    out[0x14] = w22;
+    out[0x18] = 0.0f;
+    out[3] = w12 * -in2 + (in0 + in1);
+    out[7] = w21 * -in2 + (in1 + in4 * 0.0f);
+    out[0x20] = 0.0f;
+    out[0x24] = 0.0f;
+    out[0x28] = 1.0f;
+    out[0x2c] = 0.0f;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -771,20 +803,17 @@ void GXSetCurrentMtx(unsigned int);
 extern "C" void fn_80443BE0(char *root, char *self)
 {
     float mtx[3][4];
-    float d;
 
     if (self[0x50] & 1) {
         PSMTXConcat(self + 0x4, root + 0x84, mtx);
-        d = *(float *)(self + 0x40) - *(float *)(self + 0x38);
-        if (!(d <= lbl_80495DE8)) {
+        if (!(*(float *)(self + 0x40) - *(float *)(self + 0x38) <= lbl_80495DE8)) {
             mtx[0][3] = -mtx[0][3];
             mtx[1][3] = -mtx[1][3];
             mtx[2][3] = -mtx[2][3];
         }
         GXLoadPosMtxImm(mtx, 0);
     } else {
-        d = *(float *)(self + 0x40) - *(float *)(self + 0x38);
-        if (!(d <= lbl_80495DE8)) {
+        if (!(*(float *)(self + 0x40) - *(float *)(self + 0x38) <= lbl_80495DE8)) {
             PSMTXCopy(root + 0x84, mtx);
             mtx[0][3] = -mtx[0][3];
             mtx[1][3] = -mtx[1][3];
@@ -918,10 +947,10 @@ public:
 };
 extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 
-extern void PSMTXConcat(const void *, const void *, void *);
-extern void PSMTXCopy(const void *, void *);
-extern void GXLoadPosMtxImm(const void *, unsigned int);
-extern void GXSetCurrentMtx(unsigned int);
+extern void PSMTXConcat(void *, void *, void *);
+extern void PSMTXCopy(void *, void *);
+extern void GXLoadPosMtxImm(void *, int);
+extern void GXSetCurrentMtx(int);
 #pragma cplusplus on
 extern "C" void fn_80443918(int arg, ChildA *object)
 {
