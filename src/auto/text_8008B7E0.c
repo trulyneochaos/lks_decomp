@@ -32,20 +32,20 @@ int fn_8008B7E0(char *self, char *arg)
         *(int *)(self + 4) = 2;
         break;
     case 2:
-        *(float *)(self + 0x14) = (*p)->unkC(*p, 0);
+        *(float *)(self + 0x14) = ((float (*)(void *))(*p)->unkC)(*p);
         *(float *)(self + 0x10) = lbl_80558B80;
         break;
     case 3:
-        *(float *)(self + 0x10) = *(float *)(self + 0x10) + (*p)->unkC(*p, 0);
-        if (*(float *)(self + 0x10) > (*p)->unkC(*p, 0)) {
+        *(float *)(self + 0x10) = *(float *)(self + 0x10) + ((float (*)(void *))(*p)->unkC)(*p);
+        if (*(float *)(self + 0x10) > ((float (*)(void *))(*p)->unkC)(*p)) {
             *(int *)(self + 4) = 3;
         }
         break;
     case 4:
         *(float *)(self + 0x10) = lbl_80558B80;
-        *(float *)(self + 0x14) = (*p)->unk10(*p, 0);
+        *(float *)(self + 0x14) = ((float (*)(void *))(*p)->unk10)(*p);
         *(float *)(self + 0x18) = lbl_80558B84 * *(float *)(self + 0x14);
-        *(int *)(self + 0xc) = (*p)->unk14(*p, 0);
+        *(int *)(self + 0xc) = ((int (*)(void *))(*p)->unk14)(*p);
         for (i = 0; i < *(int *)(self + 0xc); i++) {
             *(float *)(self + 0x1c + i * 0xc) = lbl_80558B80;
             *(float *)(self + 0x20 + i * 0xc) = lbl_80558B88 * *(float *)(self + 0x14);
@@ -57,7 +57,7 @@ int fn_8008B7E0(char *self, char *arg)
         break;
     case 5:
         *(int *)(self + 4) = 5;
-        *(float *)(self + 0x10) = *(float *)(self + 0x10) + (*p)->unkC(*p, 0);
+        *(float *)(self + 0x10) = *(float *)(self + 0x10) + ((float (*)(void *))(*p)->unkC)(*p);
         if (*(float *)(self + 0x10) > *(float *)(self + 0x14)) {
             if (*(unsigned char *)(self + 8) != 0)
                 *(int *)(self + 4) = 1;
