@@ -2966,9 +2966,7 @@ void btsnd_hcic_read_buffer_size(unsigned char *p);
 #pragma optimize_for_size on
 int btsnd_hcic_read_bd_addr(void);
 #pragma optimize_for_size reset
-#pragma dont_inline on
 int btsnd_hcic_get_link_quality(unsigned short a);
-#pragma dont_inline reset
 int btsnd_hcic_read_rssi(unsigned short a);
 
 void btsnd_hcic_write_inqscan_type(void *buffer, int value);
