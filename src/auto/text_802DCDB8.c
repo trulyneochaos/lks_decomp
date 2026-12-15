@@ -9,10 +9,7 @@ extern int fn_8008B6A8();
 
 
 extern void fn_80099198(Curve *, int, float, int, void *);
-extern void fn_8004BFD8(float *, float *, float);
-extern void fn_8004BFE4(float *, float *, float);
-extern void fn_8004BFC0(float *, float *, float);
-extern void fn_8004BFEC(float *, float *, float *);
+extern void fn_8004BFD8(void *, void *, float);
 extern void fn_8004BFF4(void *, void *, void *);
 extern void fn_8004BDB4(void *, void *);
 extern float lbl_8055DED4;
