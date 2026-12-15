@@ -1,9 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern const char lbl_8049719D[], lbl_8049717D[], lbl_804984ED[], lbl_8049850D[];
-extern const char lbl_804984AB[], lbl_80498491[], lbl_80498020[], lbl_80497FF8[];
-extern char lbl_804658E4[], lbl_80554F24[], lbl_805557F8[];
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+extern char lbl_8049719D[], lbl_8049717D[], lbl_804984ED[], lbl_8049850D[];
+extern char lbl_804984AB[], lbl_80498491[], lbl_80498020[], lbl_80497FF8[];
+extern char lbl_804658E4[], lbl_80554F24[4], lbl_805557F8[4];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80090AD4(void *, void *);
 extern void fn_80318598(int *, void *, int);
