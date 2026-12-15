@@ -138,7 +138,6 @@ void *fn_8035172C(char *self, char *out)
 
 // --- auto/text_8035172C.c
 #pragma push
-typedef struct { unsigned int w[12]; } Copy30;
 
 #pragma pop
 
@@ -268,38 +267,49 @@ void fn_80352164(float* p, float a, float b, float c, float d, float e, float f,
 }
 
 extern float lbl_8055EA68;
-void fn_803521A8(float *out, int dir, float sin, float cos, float *m, float tx, float ty)
+#pragma fp_contract off
+void fn_803521A8(float *out, int dir, float sin, float cos, float *m, float ty, float tx)
 {
-    float x, y, z, h, p, q;
+    float h, q, f0, p, w;
+    float s0, c0, s1, c1, s2, c2, s3, s4, c4, s5, c5;
 
     if (dir == 0) {
-        h = tx + ty;
-        p = cos * 1.0f;
-        q = h - 1.0f;
-        q = sin * q;
-
-        x = m[4] * cos - m[5] * p;
-        y = m[0] * cos + m[1] * q;
-        z = m[8] * cos - m[9] * p;
-
-        out[0] = m[0] * cos;
-        out[2] = m[5] * q;
-        out[4] = m[8] * cos;
+        h = ty + tx;
+        f0 = cos * sin;
+        q = h - lbl_8055EA68;
+        q = tx * q;
+        w = tx * ty;
+        h = tx;
+        s0 = m[0] * cos;
+        c0 = m[1] * q;
+        c1 = m[2] * cos;
+        c2 = m[3] * q;
+        s1 = m[4] * cos;
+        s2 = m[5] * w;
+        c4 = m[5] * q;
+        c5 = m[6] * q;
+        s3 = m[8] * cos;
+        s4 = m[9] * cos;
+        s5 = m[10] * q;
+        out[0] = s0;
+        out[2] = s1;
+        out[4] = s3;
+        out[5] = h * s2;
+        out[3] = m[3] * q;
+        out[8] = c1;
+        out[9] = s4;
         out[10] = m[10] * cos;
-        out[5] = m[5] * q + sin;
-        out[3] = m[1] * q + cos;
-        out[7] = tx + x;
-        out[6] = m[6] * q;
-        out[8] = m[2] * cos;
-        out[1] = m[1] * q;
-        out[11] = m[11] * cos - m[10] * p;
-        out[9] = m[9] * cos;
-    } else if (dir == 1) {
-        q = sin * cos;
-        x = m[8] * cos - m[10] * p;
+        out[11] = m[11] * q - m[10] * f0;
+        p = m[4] * cos - m[5] * f0;
+        out[4] = s3;
     }
+    out[7] = tx + p;
+    out[0] = s0;
+    out[2] = s3;
+    out[5] = c5;
+    out[8] = c1;
+    out[10] = s5;
 }
-
 extern char lbl_8048FB4C[];
 extern char lbl_80556EA0[];
 extern void fn_8035CBD4();
