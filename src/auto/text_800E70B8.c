@@ -77,3 +77,6 @@ void fn_800E70B8(char *self)
     if (*(short *)(self + 0x94) > 0)
         fn_800BC038(*(char **)(self + 0x90), *(short *)(self + 0x88), (short)*(unsigned short *)(self + 0x8c), 2);
 }
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
