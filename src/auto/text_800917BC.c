@@ -58,3 +58,7 @@ typedef struct {
     unsigned char mode;
 } U0;
 
+typedef struct {
+    unsigned char m[0x30];
+} Mat;
+
