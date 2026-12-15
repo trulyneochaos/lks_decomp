@@ -3484,14 +3484,12 @@ extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned 
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
 
 // --- auto/text_8042CD28.c (THP decompress)
-#ifndef u8
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned long u32;
 typedef long s32;
 typedef float f32;
-#endif
 
 typedef float THPQuantTab[64];
 typedef struct _THPHuffmanTab {
