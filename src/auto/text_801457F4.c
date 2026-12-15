@@ -1,2 +1,65 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void *lbl_80557800;
+extern char lbl_80467527[];
+extern float lbl_8055A8E4;
+extern float lbl_8055A8E8;
+extern float lbl_8055A8F0;
+extern float lbl_8055A8F4;
+extern void *fn_8014E8E0(void *, short);
+extern int fn_8014D1C8(void *);
+extern int fn_801450A8(void *, int, int, float *, float *);
+extern float fn_80451410(float);
+extern float fn_80451478(float);
+extern float fn_8007235C(float);
+extern void fn_8015141C(void *, int, int);
+extern void fn_80151B38();
+extern void fn_80145BC8(void *, int, int, int);
+extern unsigned long fn_8014A978(void);
+extern void fn_8014B214(void *, int);
+extern int fn_80148B54(void *, int);
+int fn_801457F4(char *self)
+{
+    char *obj;
+    void *e;
+    float pos[3];
+    float ang[4];
+    float ang2[3];
+
+    obj = *(char **)(self + 0x10);
+    e = fn_8014E8E0(&lbl_80557800, ((short (*)(void *))(*(void ***)obj)[0x28 / 4])(obj));
+    fn_8014D1C8(e);
+    if (fn_801450A8(self, (short)fn_8014D1C8(e), 0, pos, &ang[3]) == 0) {
+        obj = *(char **)(self + 0x10);
+        ((void (*)(void *, char *, int))(*(void ***)obj)[0x7c / 4])(obj, lbl_80467527 + 0x90, 0x10);
+        *(int *)(self + 0xd4) = -1;
+    } else {
+        ((void (*)(void *, float *))(*(void ***)obj)[0x30 / 4])(obj, &ang[2]);
+        ang[0] += fn_80451410(lbl_8055A8E8 * ang[3]);
+        ang[1] = ang[2];
+        ang[2] += fn_80451478(lbl_8055A8E8 * ang[3]);
+        obj = *(char **)(self + 0x10);
+        ((void (*)(void *, float *))(*(void ***)obj)[0x2c / 4])(obj, ang);
+        obj = *(char **)(self + 0x10);
+        ((void (*)(void *, float *))(*(void ***)obj)[0x3c / 4])(obj, &ang2[1]);
+        ang2[0] = fn_8007235C(lbl_8055A8F0 + ang[3]);
+        obj = *(char **)(self + 0x10);
+        ((void (*)(void *, float *))(*(void ***)obj)[0x38 / 4])(obj, &ang2[1]);
+        ang[0] += fn_80451410(lbl_8055A8E8 * ang2[0]);
+        ang[2] += fn_80451478(lbl_8055A8E8 * ang2[0]);
+        fn_8015141C(self + 0x1c, 1, 0);
+        fn_8015141C(self + 0x1c, 4, 0);
+        fn_80151B38(self + 0x1c, ang, lbl_8055A8F4, lbl_80467527 + 0x8b);
+        obj = *(char **)(self + 0x10);
+        ((void (*)(void *, float, float))(*(void ***)obj)[0xa8 / 4])(obj, lbl_8055A8E4, lbl_8055A8E4);
+        fn_8014D1C8(e);
+        fn_80145BC8(self, (short)fn_8014D1C8(e), 0, 1);
+        obj = *(char **)(self + 0x10);
+        fn_8014B214((void *)fn_8014A978(), ((int (*)(void *))(*(void ***)obj)[0x10 / 4])(obj));
+        if (fn_80148B54(e, 0) != 0) {
+            fn_80148B54(e, 0);
+        }
+    }
+    return 0;
+}
