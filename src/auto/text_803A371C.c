@@ -1559,33 +1559,37 @@ extern int VIResetDimmingCount(void);
 int __OSStateEventHandler(int event, void *arg)
 {
     int enabled;
+    ResetCb cb;
 
     if (event == 0) {
         OSPanic(lbl_804BFBD0, 0x314, lbl_804BFC4C);
     }
     StmEhRegistered_80557DF8 = 0;
-    if ((StmEhOutBuf_804F1B20[0] - 2) == 0) {
-        if ((*(volatile unsigned int *)0xCC003000 & 0x10000) != 0) {
+    if (StmEhOutBuf_804F1B20[0] - 2 == 0) {
+        if (*(volatile unsigned int *)0xCC003000 & 0x10000) {
             enabled = OSDisableInterrupts();
             ResetDown_80557DE8 = 1;
-            {
-                ResetCb cb = ResetCallback_80557E04;
-                ResetCallback_80557E04 = __OSDefaultResetCallback;
-                cb();
-            }
+            cb = ResetCallback_80557E04;
+            ResetCallback_80557E04 = __OSDefaultResetCallback;
+            cb();
             OSRestoreInterrupts(enabled);
             VIResetDimmingCount();
         }
         enabled = OSDisableInterrupts();
-        StmEhRegistered_80557DF8 = (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00,
-                                                   0x20, StmEhOutBuf_804F1B20, 0x20,
-                                                   (void *)__OSStateEventHandler, 0) == 0) ? 1 : 0;
+        if (IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00,
+                           0x20, StmEhOutBuf_804F1B20, 0x20,
+                           (void *)__OSStateEventHandler, 0) == 0) {
+            StmEhRegistered_80557DF8 = 1;
+        } else {
+            StmEhRegistered_80557DF8 = 0;
+        }
         OSRestoreInterrupts(enabled);
     }
     if (StmEhOutBuf_804F1B20[0] == 0x800) {
         enabled = OSDisableInterrupts();
+        cb = PowerCallback_80557E00;
         PowerCallback_80557E00 = __OSDefaultPowerCallback;
-        ResetCallback_80557E04();
+        cb();
         OSRestoreInterrupts(enabled);
     }
     return 0;
@@ -1654,7 +1658,6 @@ int __OSReadStateFlags(void *flags)
 {
     unsigned char fileInfo[0x80];
     unsigned int sum;
-    unsigned int sum2;
     int result;
 
     if (NANDOpen(lbl_804BFCB8, fileInfo, 1) == 0) {
@@ -1665,16 +1668,14 @@ int __OSReadStateFlags(void *flags)
             memset(flags, 0, 0x20);
             return 0;
         }
-        sum = 0;
-        sum += *(unsigned int *)(StateFlags + 0x4);
+        sum = *(unsigned int *)(StateFlags + 0x4);
         sum += *(unsigned int *)(StateFlags + 0x8);
         sum += *(unsigned int *)(StateFlags + 0xc);
         sum += *(unsigned int *)(StateFlags + 0x10);
         sum += *(unsigned int *)(StateFlags + 0x14);
         sum += *(unsigned int *)(StateFlags + 0x18);
         sum += *(unsigned int *)(StateFlags + 0x1c);
-        sum2 = *(unsigned int *)StateFlags;
-        if (sum2 != sum) {
+        if (*(unsigned int *)StateFlags != sum) {
             memset(flags, 0, 0x20);
             return 0;
         }
@@ -1828,52 +1829,46 @@ extern int lbl_804F1E80[];
 int fn_803A4D58(long long time, int flag)
 {
     int fd;
-    int r;
+    int err;
     int result;
+    int closeErr;
 
-    if (OSGetCurrentThread() == 0) {
+    if (OSGetCurrentThread() == 0)
         return -1;
-    }
-    r = 0;
-    if (r < 0) {
-        goto end;
-    }
+    if (0 < 0)
+        goto out;
     fd = IOS_Open(lbl_804BFE30, 0);
     if (fd < 0) {
         if (fd == -6)
-            r = -0x1d;
+            err = -0x1d;
         else
-            r = -0x2a;
+            err = -0x2a;
     } else {
-        r = 0;
+        err = 0;
     }
-    if (r < 0) {
-        goto end;
-    }
+    if (err < 0)
+        goto out;
     lbl_804F1E60[0] = (int)(time >> 32);
     lbl_804F1E60[1] = (int)time;
-    r = IOS_Ioctl(fd, 0x17, lbl_804F1E60, 0x20, lbl_804F1E80, 0x20);
-    if (r < 0) {
-        r = -0x2a;
-        goto end;
+    err = IOS_Ioctl(fd, 0x17, lbl_804F1E60, 0x20, lbl_804F1E80, 0x20);
+    if (err < 0) {
+        err = -0x2a;
+        goto out;
     }
-    r = 0;
-    if (r < 0) {
-        goto end;
-    }
+    err = 0;
+    if (err < 0)
+        goto out;
     result = lbl_804F1E80[0];
-    r = IOS_Close((void*)fd);
-    if (r < 0) {
-        r = -0x2a;
-    } else {
-        r = 0;
-    }
-    if (result < 0) {
-        goto end;
-    }
-    r = r;
-end:
-    return r;
+    closeErr = IOS_Close((void*)fd);
+    if (closeErr < 0)
+        err = -0x2a;
+    else
+        err = 0;
+    if (result < 0)
+        goto out;
+    err = err;
+out:
+    return err;
 }
 
 #pragma optimize_for_size reset
