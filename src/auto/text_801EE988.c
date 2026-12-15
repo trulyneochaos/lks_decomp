@@ -18,3 +18,56 @@ void *fn_800EC4AC(void *);
 void fn_8014D868(char *, float);
 void sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
+
+#pragma global_optimizer off
+int fn_801EE988(char *self)
+{
+    char out[0x40];
+    NameTbl t;
+    char *obj;
+    float f;
+
+    if (*(int *)(self + 0) == 0) {
+        obj = *(char **)(self + 4);
+    } else {
+        t = lbl_80473548;
+        sprintf(out, lbl_8049D6D8, t.n[*(int *)(self + 0)]);
+        if (lbl_805575D8 != 0) {
+            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out);
+        }
+        OSReport(lbl_8049D6C8, out);
+        OSReport(lbl_80555040);
+        obj = 0;
+    }
+    if (fn_800B4654(fn_800AEE70(), (int)obj) == 0) {
+        OSReport(lbl_80473558 + 0x65);
+        return 0;
+    }
+    obj = fn_800EC4AC(self);
+    if (obj == 0) {
+        return 0;
+    }
+    if (*(int *)(self + 8) == 1) {
+        f = *(float *)(self + 0xc);
+    } else {
+        t = lbl_80473548;
+        sprintf(out, lbl_8049D6D8, t.n[*(int *)(self + 8)]);
+        if (lbl_805575D8 != 0) {
+            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out);
+        }
+        OSReport(lbl_8049D6C8, out);
+        OSReport(lbl_80555040);
+        f = lbl_8055BF74;
+    }
+    if (*(int *)(self + 0x10) == 0) {
+        return 0;
+    }
+    if (f > 1.0f) {
+        f = 1.0f;
+    } else if (f < 0.0f) {
+        f = 0.0f;
+    }
+    fn_8014D868(obj, f);
+    return 1;
+}
+#pragma global_optimizer reset
