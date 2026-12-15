@@ -21,6 +21,16 @@ void *dtor_80315E2C(void *self, int deleting)
 // --- auto/text_80315E6C.c
 #pragma push
 extern char lbl_8048BAC0[];
+extern void fn_802F35B4(void *dst, const void *src, unsigned long size);
+
+typedef struct {
+    unsigned short count;
+    unsigned short pad;
+    unsigned int *flags;
+    unsigned char *bytes;
+    unsigned char *colors;
+} EntryData;
+
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, int msg);
 extern void mtx34_rotate_vec3(void *dst, const void *mtx, const void *src);
 extern void GXGetLightDir(void *light, void *px, void *py, void *pz);
@@ -44,7 +54,7 @@ void ApplyViewMtx__Q34nw4r3g3d12LightSettingFRCQ34nw4r4math5MTX34Ul(char *self, 
     float tmp[3];
     char *light;
 
-    num = *(unsigned short *)self;
+    num = count < *(unsigned short *)self ? count : *(unsigned short *)self;
     if (count > num) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048BAC0, 0x98, (int)(lbl_8048BAC0 + 0x248));
         num = *(unsigned short *)self;
