@@ -32,7 +32,6 @@ void fn_802EBFDC(char *self)
     player = fn_8019BAA0();
     b = fn_8023E494();
     idx = fn_8024291C(b);
-    b = (char *)fn_8024291C;
     fn_80271B5C(self + 0x18, 0, idx - 7, 0, 0, 1, 1);
     if (fn_80191284(self + 0x18) < 0)
         fn_80272558(self + 0x18, 0, 0);
