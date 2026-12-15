@@ -10,7 +10,7 @@ extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern const float lbl_8055BDB8;
 extern void fn_8029FFC8(void);
-extern void fn_802A0044(float f, int b, int c);
+extern void fn_802A0044(float f, ...);
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 int fn_801D43C8(char *self, int a)
@@ -51,6 +51,6 @@ int fn_801D43C8(char *self, int a)
         f = lbl_8055BDB8;
     }
     fn_8029FFC8();
-    fn_802A0044(f, idx, 1);
+    fn_802A0044(f, 1, idx);
     return 1;
 }
