@@ -14,6 +14,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void OSReport(const char *, ...);
 extern int fn_80333930(void *, int);
 extern int fn_80333878(void *, int);
+
 extern void fn_803339F4(void *, int);
 extern void fn_803343CC(void *, int);
 extern void fn_8033436C(void *, int);
