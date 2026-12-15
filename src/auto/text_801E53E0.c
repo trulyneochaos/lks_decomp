@@ -34,7 +34,7 @@ int fn_801E53E0(char *self)
     float out1[3];
     float out2[3];
     float out3[3];
-    float val;
+    float val = lbl_8055BED4;
     void *sub;
 
     PSMTXIdentity(matrix);
@@ -50,7 +50,6 @@ int fn_801E53E0(char *self)
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
-        val = lbl_8055BED4;
     }
     fn_800ED08C(out1, axis1, axis2, matrix, 1);
     sub = (char *)matrix + 0xe8;
