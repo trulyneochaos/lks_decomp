@@ -194,8 +194,8 @@ void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int
         if (mtx == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B5C);
         if (*(unsigned int *)((char *)mtx + 0x34) & 0x2) {
-            unk += 6;
-            continue;
+                    unk += 12;
+        continue;
         }
         attr = fn_80337BC0(self, unk[4]);
         model = fn_80336EEC(self, unk[3]);
