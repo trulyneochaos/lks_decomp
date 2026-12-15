@@ -10,7 +10,7 @@ typedef struct UnkV4 { int a, b, c, d; } UnkV4;
 extern int fn_80448550(void *);
 extern float fn_8044B2B8(void *);
 extern float fn_8044B354(const void *);
-extern unsigned char fn_80449650(unsigned char *);
+extern int fn_80449650(unsigned char *);
 extern float fn_80449658(void *);
 extern float fn_80449444(const void *);
 extern float fn_804497D8(void *);
@@ -131,29 +131,32 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
     struct Rect { float left, top, right, bottom; };
     struct Processor { virtual void a(); virtual void b(); virtual int process(Rect *, unsigned short, Context *); };
     struct Font { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual int width(unsigned short); };
-    Context ctx = {w, start, 0, 0, 0};
+    union Conv { double d; struct { unsigned int hi, lo; } u; };
+    register Context ctx = {w, start, 0, 0, 0};
     Reader reader;
-    fn_804452F4((Rec *)&reader, (Rec *)fn_80448550(w));
+    fn_80448550(w);
     float x = lbl_80495E10[0];
+    fn_804452F4((Rec *)&reader, (Rec *)fn_80448550(w));
     int space = 0;
-    unsigned short *prev = reader.p;
+    register unsigned short *prev = reader.p;
     Rect *r = (Rect *)out;
     r->right = r->left = x;
-    float h = fn_8044B2B8(w);
+    register float h = fn_8044B2B8(w);
     r->top = x > h ? h : x;
     h = fn_8044B2B8(w);
     r->bottom = lbl_80495E10[0] < h ? h : lbl_80495E10[0];
     *overflow = 0;
     reader.p = start;
-    Rect saved;
+    register Rect saved;
     saved.left = r->left;
     saved.top = r->top;
     saved.right = r->right;
     saved.bottom = r->bottom;
     unsigned short ch = (reader.*reader.next)();
     float zero = lbl_80495E10[0];
+    double bias = lbl_80495E18[0];
     while (reader.p - start <= len) {
-        if (ch < 32) {
+        if ((int)ch < 32) {
             Rect box = {x, zero, zero, zero};
             ctx.p = reader.p;
             ctx.flags = !space;
@@ -179,7 +182,10 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
             if (fn_80449650(w)) x += fn_80449658(w);
             else {
                 float scale = fn_80449444(w);
-                x += ((Font *)fn_80448550(w))->width(ch) * scale;
+                Conv c;
+                c.u.lo = ((Font *)fn_80448550(w))->width(ch) ^ 0x80000000;
+                c.u.hi = 0x43300000;
+                x += (float)(c.d - bias) * scale;
             }
             r->left = r->left > x ? x : r->left;
             r->right = r->right < x ? x : r->right;
