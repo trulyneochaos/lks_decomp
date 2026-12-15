@@ -13,6 +13,7 @@ extern void *fn_800D725C(int);
 int fn_801E81DC(int *self)
 {
     char buf[0x40];
+    void *t[4];
     int s0;
     int s1;
     int s2;
