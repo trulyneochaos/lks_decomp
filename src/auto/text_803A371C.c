@@ -1559,19 +1559,20 @@ extern int VIResetDimmingCount(void);
 int __OSStateEventHandler(int event, void *arg)
 {
     int enabled;
-    ResetCb cb;
 
     if (event == 0) {
         OSPanic(lbl_804BFBD0, 0x314, lbl_804BFC4C);
     }
     StmEhRegistered_80557DF8 = 0;
-    if (StmEhOutBuf_804F1B20[0] - 2 == 0) {
-        if (*(volatile unsigned int *)0xCC003000 & 0x10000) {
+    if ((StmEhOutBuf_804F1B20[0] - 2) == 0) {
+        if ((*(volatile unsigned int *)0xCC003000 & 0x10000) != 0) {
             enabled = OSDisableInterrupts();
             ResetDown_80557DE8 = 1;
-            cb = ResetCallback_80557E04;
-            ResetCallback_80557E04 = __OSDefaultResetCallback;
-            cb();
+            {
+                ResetCb cb = ResetCallback_80557E04;
+                ResetCallback_80557E04 = __OSDefaultResetCallback;
+                cb();
+            }
             OSRestoreInterrupts(enabled);
             VIResetDimmingCount();
         }
@@ -1587,15 +1588,33 @@ int __OSStateEventHandler(int event, void *arg)
     }
     if (StmEhOutBuf_804F1B20[0] == 0x800) {
         enabled = OSDisableInterrupts();
-        cb = PowerCallback_80557E00;
-        PowerCallback_80557E00 = __OSDefaultPowerCallback;
-        cb();
+        {
+            ResetCb cb = PowerCallback_80557E00;
+            PowerCallback_80557E00 = __OSDefaultPowerCallback;
+            cb();
+        }
         OSRestoreInterrupts(enabled);
     }
     return 0;
 }
 
 void PlayRecordCallback_803A403C(int, int);
+typedef struct {
+    unsigned int checkSum;
+    unsigned short titleName[2][21];
+    long long playStartTime;
+    long long playTime;
+    char gameCode[4];
+    char companyCode[2];
+    char res[18];
+} PlayRecord;
+typedef struct {
+    unsigned char pad[0x80];
+    unsigned char alarm[0x30];
+    unsigned char pad2[0x2c];
+    unsigned char fileName[0x80];
+} PlayRecordWork;
+extern PlayRecordWork PlayRecordWork_804F1BC0;
 void PlayRecordAlarmCallback(void)
 {
     PlayRecordCallback_803A403C(0, 0);
@@ -1612,6 +1631,75 @@ void __OSStartPlayRecord(void)
         PlayRecordTerminated_80557E1C = 0;
         PlayRecordLastError_80557E24 = 0;
         PlayRecordCallback_803A403C(0, 0);
+    }
+}
+
+extern unsigned char lbl_804F1BC0[];
+void __OSStopPlayRecord(void)
+{
+    int enabled;
+    int i;
+    unsigned int *p;
+    unsigned int sum;
+    long long startTime;
+    long long ticks;
+    long long limit;
+    int diff;
+
+    enabled = OSDisableInterrupts();
+    PlayRecordTerminate_80557E18 = 1;
+    if (PlayRecordState_805570D0 == 7 || PlayRecordState_805570D0 == 0 || PlayRecordState_805570D0 == 9) {
+        goto done;
+    }
+    if (PlayRecordState_805570D0 == 8) {
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+    if (PlayRecordState_805570D0 == 4) {
+        OSCancelAlarm((OSAlarm *)(lbl_804F1BC0 + 0x80));
+        OSRestoreInterrupts(enabled);
+        *(long long *)(lbl_804F1BC0 + 0x60) = OSGetTime();
+        sum = 0;
+        p = (unsigned int *)(lbl_804F1BC0 + 4);
+        for (i = 0; i < 0x1f; i++) {
+            sum += *p++;
+        }
+        *(unsigned int *)lbl_804F1BC0 = sum;
+        NANDWrite(lbl_804F1BC0 + 0xb0, lbl_804F1BC0, 0x80);
+        NANDClose(lbl_804F1BC0 + 0xb0);
+        return;
+    }
+    if (PlayRecordRetry_80557E20) {
+        OSCancelAlarm((OSAlarm *)(lbl_804F1BC0 + 0x80));
+        OSRestoreInterrupts(enabled);
+        goto done;
+    }
+    OSRestoreInterrupts(enabled);
+    startTime = OSGetTime();
+    if (!PlayRecordTerminated_80557E1C) {
+        ticks = OSGetTime();
+        limit = __OSGetSystemTime() - startTime;
+        diff = (long long)(((unsigned int)__OSGetSystemTime() >> 2) / 75U) * 500 - (unsigned int)ticks;
+        if (diff > 0) {
+            PlayRecordState_805570D0 = 8;
+            return;
+        }
+    }
+done:
+    switch (PlayRecordState_805570D0) {
+    case 4:
+        break;
+    case 1:
+        if (!PlayRecordLastError_80557E24 && !PlayRecordRetry_80557E20) {
+            NANDClose(lbl_804F1BC0 + 0xb0);
+        }
+        break;
+    case 6:
+        if (PlayRecordRetry_80557E20) {
+            NANDClose(lbl_804F1BC0 + 0xb0);
+            PlayRecordState_805570D0 = 9;
+        }
+        break;
     }
 }
 
