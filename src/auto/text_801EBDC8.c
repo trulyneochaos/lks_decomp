@@ -60,8 +60,9 @@ int fn_801EBDC8(int *p, int a)
     }
     if (ok && *(int *)p[3] == 0) {
         ((int *)p[3])[1] = v;
-        return 1;
+        ok = 1;
     } else {
-        return 0;
+        ok = 0;
     }
+    return ok;
 }
