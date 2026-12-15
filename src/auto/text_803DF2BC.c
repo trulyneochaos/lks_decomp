@@ -1834,10 +1834,12 @@ void IPCReInit(void)
 
 #pragma peephole off
 extern int fn_803E1900(int, void *, unsigned long);
+#pragma dont_inline on
 unsigned int IPCReadReg(int reg)
 {
     return ((volatile unsigned int*)0xCD000000)[reg];
 }
+#pragma dont_inline reset
 
 #pragma peephole off
 #pragma dont_inline on
@@ -1875,6 +1877,43 @@ unsigned long strnlen(const char *str, unsigned long maxlen)
         ++end;
     }
     return end - str;
+}
+
+void IPCInterruptHandler(int intr, void *ctx)
+{
+    int ack;
+    if ((IPCReadReg(1) & 0x14) == 0x14)
+        IpcReplyHandler(intr, (int)ctx);
+    if ((IPCReadReg(1) & 0x22) == 0x22) {
+        IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 2);
+        *(volatile unsigned *)0xCD000030 = 0x40000000;
+        ack = __mailboxAck_80557278;
+        if (ack < 1) {
+            ack++;
+            __mailboxAck_80557278 = ack;
+            IPCiProfAck();
+            if (ack > 0) {
+                if (__relnchFl_80558320) {
+                    __relnchRpc_80558324->f4 = 0;
+                    __relnchFl_80558320 = 0;
+                    OSWakeupThread(__relnchRpc_80558324->thr);
+                    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 8);
+                }
+                if (!(__responses_8050FCA0.a == __responses_8050FCA0.b)) {
+                    IpcReq_t *req = __responses_8050FCA0.arr[__responses_8050FCA0.idx];
+                    if (req) {
+                        if (req->ack)
+                            __mailboxAck_80557278--;
+                        IPCWriteReg(0, (unsigned)req + 0x80000000);
+                        __mailboxAck_80557278--;
+                        __responses_8050FCA0.a++;
+                        __responses_8050FCA0.idx = (__responses_8050FCA0.idx + 1) & 0xf;
+                        IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
+                    }
+                }
+            }
+        }
+    }
 }
 
 extern void IPCInit(void);
