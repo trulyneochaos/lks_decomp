@@ -1572,6 +1572,48 @@ void cbForStoreErrorCode3(void)
     DVDLowStopMotor(0, 0, cbForStateGoToRetry);
 }
 
+void cbForUnrecoveredError(unsigned int intType)
+{
+    int level;
+
+    level = OSDisableInterrupts();
+    if (CommandInfoCounter_80557E80 == 0) {
+        *(unsigned int *)(__ErrorInfo + 0x78) = intType;
+    } else {
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x14) = intType;
+    }
+    OSRestoreInterrupts(level);
+    if (intType == 0x10) {
+        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
+    } else if (intType == 0x20) {
+        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
+    } else if ((intType & 1) != 0) {
+        level = OSDisableInterrupts();
+        if (CommandInfoCounter_80557E80 >= 5) {
+            CommandInfoCounter_80557E80 = 0;
+        }
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x1c) = 0x10;
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x20) = 0;
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x24) = 0;
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
+        CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
+        OSRestoreInterrupts(level);
+        DVDLowStopMotor(0, 0, cbForStateGoToRetry);
+    } else {
+        level = OSDisableInterrupts();
+        if (CommandInfoCounter_80557E80 >= 5) {
+            CommandInfoCounter_80557E80 = 0;
+        }
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x1c) = 0x27;
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x20) = 0;
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x24) = 0;
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
+        CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
+        OSRestoreInterrupts(level);
+        DVDLowRequestError((void (*)(void))cbForUnrecoveredErrorRetry);
+    }
+}
+
 extern void __DVDStoreErrorCode(unsigned int, void (*)(void));
 extern void (*Callback_80557F20)(void);
 int DVDLowPrepareStatusRegister(void (*)(void));
@@ -1671,42 +1713,45 @@ void cbForStateCheckID1(unsigned int intType)
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
         __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
-    } else if (intType == 0x20) {
+        return;
+    }
+    if (intType == 0x20) {
         __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
-    } else if ((intType & 2) != 0) {
+        return;
+    }
+    if ((intType & 2) != 0) {
         __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
+        return;
+    }
+    NumInternalRetry_80557E98 = 0;
+    if (Canceling_80557E90 != 0) {
+        unsigned int cb = executing_80557F10;
+        ResumeFromHere_80557E94 = 1;
+        Canceling_80557E90 = 0;
+        executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
+        *(unsigned int *)(cb + 0xc) = 0xa;
+        if (*(void **)(cb + 0x28) != 0) {
+            ((void (*)(int, unsigned int))*(void **)(cb + 0x28))(-3, cb);
+        }
+        if (CancelCallback_80557F00 != 0) {
+            ((void (*)(int, unsigned int))CancelCallback_80557F00)(0, cb);
+        }
+        stateReady();
+        valid = 1;
     } else {
-        NumInternalRetry_80557E98 = 0;
-        if (Canceling_80557E90 != 0) {
-            unsigned int cb = executing_80557F10;
-            ResumeFromHere_80557E94 = 1;
-            Canceling_80557E90 = 0;
-            executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
-            *(unsigned int *)(cb + 0xc) = 0xa;
-            if (*(void **)(cb + 0x28) != 0) {
-                ((void (*)(int, unsigned int))*(void **)(cb + 0x28))(-3, cb);
-            }
-            if (CancelCallback_80557F00 != 0) {
-                ((void (*)(int, unsigned int))CancelCallback_80557F00)(0, cb);
-            }
-            stateReady();
-            valid = 1;
-        } else {
-            valid = 0;
-        }
-        if (!valid) {
-            unsigned int one = 1;
-            *(unsigned int *)(executing_80557F10 + 0xc) = 6;
-            MotorState_80557EF0 = one;
-            if (WaitingForCoverOpen_80557EA4 == 0 && WaitingForCoverClose_80557EA8 == 0) {
-            } else {
-                WaitingForCoverOpen_80557EA4 = one;
-                OSCreateAlarm((int*)CoverAlarm_804F6A80);
-                OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
-                                   (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
-                                   (OSAlarmHandler)CoverAlarmHandler);
-            }
-        }
+        valid = 0;
+    }
+    if (valid) {
+        return;
+    }
+    *(unsigned int *)(executing_80557F10 + 0xc) = 6;
+    MotorState_80557EF0 = 1;
+    if (WaitingForCoverOpen_80557EA4 != 0 || WaitingForCoverClose_80557EA8 != 0) {
+        WaitingForCoverOpen_80557EA4 = 1;
+        OSCreateAlarm((int*)CoverAlarm_804F6A80);
+        OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
+                           (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
+                           (OSAlarmHandler)CoverAlarmHandler);
     }
 }
 
