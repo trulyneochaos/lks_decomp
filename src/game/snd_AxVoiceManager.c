@@ -147,6 +147,9 @@ void fn_802784D4(char *self, char *node)
 // --- auto/text_802781B4.c
 #pragma push
 #pragma use_lmw_stmw on
+typedef struct AutoInterruptLock {
+    volatile int mIntrStatus;
+} AutoInterruptLock;
 typedef struct Node {
     char pad_0[0x1d];
     unsigned char flag;
