@@ -85,6 +85,39 @@ void fn_8036E948(char *self)
         }
     }
 }
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+unsigned long fn_8036ECD8(char *self)
+{
+    void *entries[0x200];
+    unsigned long total = 0;
+    unsigned short count;
+    unsigned short i;
+    char *e;
+    void *vt;
+
+    if (*(unsigned short *)(self + 0xc8) >= 0x200) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x90, lbl_8049123C + 0xf);
+    }
+    count = fn_8037D650(self + 0xc0, entries, *(unsigned short *)(self + 0xc8));
+    for (i = 0; i < count; i++) {
+        e = entries[i];
+        if (*(int *)(e + 0xc) == 1) {
+            vt = *(void **)(e + 0x1c);
+            (*(void (**)(char *))((char *)vt + 0xc))(e);
+            *(int *)(e + 0xc) = 2;
+            if (*(int *)(e + 0x10) == 0) {
+                (*(void (**)(char *))((char *)vt + 0x8))(e);
+            }
+            total += 1;
+        }
+    }
+    return total;
+}
+#pragma pop
+
 #pragma pop
 extern char lbl_804972A4[];
 extern char lbl_80497281[];
@@ -376,7 +409,7 @@ extern float fn_80380150(char *, int);
 extern void fn_803800A8(void *, void *, void *);
 extern void fn_80380020(void *, const void *, const void *);
 extern void fn_8037E3A0(void *, void *);
-extern void fn_80371924(void *);
+extern void fn_80371924(char *);
 extern void PSMTXConcat(const float *, const float *, float *);
 extern float *fn_8037FE34(float *, float, float, float);
 }
