@@ -3,6 +3,7 @@
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+#pragma name_mangling off
 extern void CPackFile_1__9CPackFileFPc(void *);
 extern int GetPackageType__9CPackFileFPc(void *, char *);
 extern int LoadPackage__9CPackFileFPcPvUi(void *, char *, void *, unsigned int);
@@ -48,6 +49,7 @@ extern "C" void dtor_801C79C8(void *, int);
 extern "C" void fn_80137EA8(void);
 extern "C" void fn_80137F18(void);
 #pragma cplusplus on
+#pragma name_mangling off
 int fn_80137C8C(int *self, char *a1, char *a2)
 {
     char pack[0x20];
@@ -63,11 +65,12 @@ int fn_80137C8C(int *self, char *a1, char *a2)
     n = LoadPackage__9CPackFileFPcPvUi(pack, buf, entries, 0x20);
     self[1] = n;
     k = (int)fn_8007342C(n * 0x14 + 0x10, a2);
-    if (k != 0) {
-        __construct_new_array((void *)k, (void *)fn_80137EA8, (void *)fn_80137F18, 0x14, n);
-        k = 0;
+    if (k == 0) {
+        goto out;
     }
-    fn_8007351C((void *)k, a2);
+    __construct_new_array((void *)k, (void *)fn_80137EA8, (void *)fn_80137F18, 0x14, n);
+out:
+    fn_8007351C((void *)0, a2);
     fn_803C7660(0, 0, 0);
     self[0] = k;
     if (k == 0) {
@@ -94,8 +97,9 @@ int fn_80137C8C(int *self, char *a1, char *a2)
         }
     }
     fn_80073114(a2, (signed char)m);
+    n -= fn_80073208(a2);
     fn_80073208(a2);
-    OSReport(lbl_804671BE + 0x2a, n - fn_80073208(a2));
+    OSReport(lbl_804671BE + 0x2a, n);
     __dt__9CPackFileFv(pack, -1);
     return -1;
 }
