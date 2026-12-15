@@ -4742,14 +4742,14 @@ void fn_80435C18(unsigned char *self)
     register unsigned char *base = (unsigned char *)(lbl_804959C0 + 16);
     int i, j;
     unsigned char vol;
+    unsigned int *ctl;
 
     vol = WPADGetSpeakerVolume();
     *(int *)(self + 0x84) = (int)(*(float *)(base + 0x304) + *(float *)(base + 0x308) * ((float)vol - *(double *)(base + 0x2e8)));
     WPADSetSpeakerVolume(0x7f);
-    for (i = 0; i < 4; i++) {
-        unsigned char *ctl = *(unsigned char **)(self + 0x2ac + i * 4);
-        fn_80432E50(ctl, ((float)*(int *)(self + 0x84) - *(double *)(base + 0x310)) / *(float *)(base + 0x30c));
-        fn_80432E3C(ctl);
+    for (i = 0, ctl = (unsigned int *)(self + 0x2ac); i < 4; i++, ctl++) {
+        fn_80432E50((void *)*ctl, ((float)*(int *)(self + 0x84) - *(double *)(base + 0x310)) / *(float *)(base + 0x30c));
+        fn_80432E3C((void *)*ctl);
     }
     for (i = 0; i < 10; i++) {
         unsigned int *tbl = (unsigned int *)(base + 0x68);
@@ -4834,6 +4834,7 @@ void fn_80435E18(unsigned char *self)
 
 extern unsigned int lbl_80495A80[];
 extern unsigned int lbl_804D2D60[];
+static inline int find80437E80(unsigned int *table, int key, int val);
 void fn_80437E80(unsigned char *self, int arg)
 {
     unsigned char *s = self + arg * 0x18;
@@ -5145,7 +5146,7 @@ void fn_8043C8CC(unsigned char *self)
     WPADSetSimpleSyncCallback(*(int *)(self + 0x20c));
 }
 
-#pragma pop
+#pragma cplusplus off
 void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
 {
     p[0x461] = a;
