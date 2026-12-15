@@ -48,6 +48,7 @@ class LayoutObj {
 public:
     virtual void s08(); virtual void s0C(); virtual void s14();
     virtual void *type();
+    void *check();
 };
 class Returned {
 public:
