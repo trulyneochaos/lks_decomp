@@ -11,8 +11,9 @@ static inline char *SoundMutex(void)
 }
 #pragma cplusplus on
 struct SoundLock {
-    SoundLock() { OSLockMutex(SoundMutex()); }
-    ~SoundLock() { OSUnlockMutex(SoundMutex()); }
+    int pad[2];
+    SoundLock() { OSLockMutex(SoundMutex()); pad[0] = 0; }
+    ~SoundLock() { if (pad[0] == 0) OSUnlockMutex(SoundMutex()); }
 };
 struct SoundPlayer {
     virtual void reserved0();
