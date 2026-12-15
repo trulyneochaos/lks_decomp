@@ -372,11 +372,8 @@ extern "C" void fn_80306EA8(unsigned char *self)
     int i;
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xf8, lbl_8048A4CF + 0x12, self);
-    for (i = 0; i < *(int *)(self + 0x18); i++) {
-        G3dChild *obj = (*(G3dChild ***)(self + 0x1c))[i];
-        if (obj)
-            obj->unk1C();
-    }
+    for (i = 0; i < *(int *)(self + 0x18); i++)
+        ((RnObj *)self)->DoOp(i);
 }
 #pragma pop
 
