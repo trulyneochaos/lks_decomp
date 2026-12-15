@@ -20,18 +20,23 @@ extern void *lbl_80557568;
 int fn_80121E70(Vec4 *a, Vec4 *b, float f1, float f2, int mode)
 {
     Holder holder;
-    Vec4 v;
+    float v[3];
     Entry *e;
+    unsigned short n;
     unsigned short i;
     int ok;
 
     holder.count = 0;
     __construct_array(&holder.e[0], fn_8009FE58, dtor_800566D4, 8, 0xc4);
     fn_800A04B0(&holder.count, a, mode, f1);
-    for (i = 0; i < holder.count; i++) {
-        e = (i < holder.count) ? &holder.e[i] : 0;
-        fn_800A0060(&v, e);
-        ok = fn_8008D2C0(a, b, &v) < f2 ? (PSVECSquareDistance(a, &v) <= f1 * f1) : 0;
+    n = holder.count;
+    for (i = 0; i < n; i++) {
+        if (holder.count <= i)
+            e = 0;
+        else
+            e = &holder.e[i];
+        fn_800A0060(v, e);
+        ok = (fn_8008D2C0(a, b, (Vec4 *)v) < f2) ? (PSVECSquareDistance(a, v) <= f1 * f1) : 0;
         if (ok) {
             char *p = fn_8009FEA4((char *)e);
             if (p != 0) {
