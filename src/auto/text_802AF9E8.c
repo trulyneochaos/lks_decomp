@@ -6,8 +6,8 @@ extern char *fn_801870AC(void *, int);
 extern void fn_8007EFE8(void *);
 extern void fn_8007F12C(void *);
 extern void fn_80090B8C(int, void *, void *, void *);
-extern char lbl_8055D5AC[1];
-extern char lbl_8055D5AD[1];
+extern char lbl_8055D5AC[];
+extern char lbl_8055D5AD[];
 extern char lbl_805566B8[];
 extern void *lbl_80557B38;
 #pragma push
