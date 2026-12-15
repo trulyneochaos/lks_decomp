@@ -15,13 +15,14 @@ void fn_802CC6E0(char *p, int base, int n, unsigned int count) {
 #pragma optimize_for_size reset
 void fn_802CC720(void) {}
 
-typedef struct {
-    int base;
-    char *flags;
-    int stride;
-    unsigned int count;
-} AllocPool;
-
+static inline int fn_802CC724_mark(char *p, unsigned int i, int n) {
+    unsigned int k;
+    for (k = 0; k < (unsigned int)n; k++) {
+        *(unsigned char *)(*(int *)(p + 8) + i + k) |= 1;
+        if (k) *(unsigned char *)(*(int *)(p + 8) + i + k) |= 2;
+    }
+    return *(int *)(p + 4) + i * *(int *)(p + 0xc);
+}
 #pragma optimize_for_size on
 void *fn_802CC724(char *p, int addr) {
     unsigned int idx, i;
@@ -57,7 +58,6 @@ void *fn_802CC724(char *p, int addr) {
 done:
     return (void *)ret;
 }
-#pragma optimize_for_size reset
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size on
