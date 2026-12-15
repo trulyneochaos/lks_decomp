@@ -18,22 +18,50 @@ static inline unsigned short vc(char *o)
 static inline int has_valid(char *o)
 {
     char *found;
-    int i;
-    unsigned int r;
-    if (*(int *)(o + 0x5ec) == 0) {
-        return 0;
-    }
-    found = 0;
-    for (i = 0; i < 0x40; i++) {
-        char *p = fn_800B3E78(fn_800AEE70(), i);
-        if (p != 0 && vc(o) == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
-            found = p;
-            break;
+    unsigned int i;
+    unsigned short r;
+    int ret = 0;
+    if (*(int *)(o + 0x5ec) != 0) {
+        found = 0;
+        for (i = 0; i < 0x40; i++) {
+            char *p = fn_800B3E78(fn_800AEE70(), i);
+            if (p != 0) {
+                unsigned short a = vc(o);
+                if (a == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
+                    found = p;
+                    break;
+                }
+            }
+        }
+        if (found != 0) {
+            r = fn_8023146C(o + 0x5ec);
+            ret = r != (unsigned short)0xffff;
         }
     }
-    if (found == 0) {
-        return 0;
+    return ret;
+}
+
+void fn_80261DA8(char *self, char *arg)
+{
+    int tmp[3];
+    int *p;
+    float f;
+    if (has_valid(arg)) {
+        fn_80343FE4(tmp, arg);
+        p = tmp;
+    } else {
+        tmp[0] = *(int *)(arg + 0x644);
+        tmp[1] = *(int *)(arg + 0x648);
+        tmp[2] = *(int *)(arg + 0x64c);
+        p = tmp;
     }
-    r = fn_8023146C(o + 0x5ec) & 0xffff;
-    return r != 0xffff;
+    if (has_valid(arg)) {
+        f = fn_80344044(arg);
+    } else {
+        f = *(float *)(arg + 0x650);
+        if (lbl_8055CB14 == f) {
+            f = lbl_8055CB54;
+        }
+    }
+    fn_800ED35C(self, p, f, lbl_8055CB14);
 }
