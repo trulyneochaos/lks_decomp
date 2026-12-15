@@ -11,7 +11,7 @@ extern int fn_8014DD08(void *, short, int);
 extern void fn_8014CBC0(void *, int);
 extern void *fn_8014DCDC(void *, int);
 extern int fn_8014CBF0(void *);
-extern void fn_8014CBFC(void *, int);
+extern void fn_8014CBFC(void *, short);
 extern void OSReport(const char *, ...);
 extern char lbl_80478708[];
 
