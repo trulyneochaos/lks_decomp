@@ -403,7 +403,6 @@ public:
 // --- auto/text_80302874.c
 #pragma push
 #pragma cplusplus reset
-extern int __fpclassifyf(float);
 typedef unsigned char u8x;
 #pragma cplusplus on
 #pragma pop
