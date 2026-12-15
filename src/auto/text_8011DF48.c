@@ -15,10 +15,6 @@ struct Obj {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(int); virtual void v38(); virtual void v39(int);
 };
-struct Obj2 {
-    virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3();
-    virtual void w4(); virtual void w5(); virtual void w6(int);
-};
 extern "C" {
 extern void fn_80231580(void *, unsigned short);
 extern void fn_803953F0(void *);
