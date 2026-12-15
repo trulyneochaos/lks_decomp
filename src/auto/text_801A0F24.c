@@ -36,7 +36,7 @@ void fn_801A0F24(char *self)
     fn_8019DAB4((void *)h, 0xb);
     obj = (void *)fn_801A1134((void *)fn_8019BAA0());
     {
-        char *p = (char *)fn_80059AB4();
+        void *p = fn_80059AB4();
         obj = fn_8008FB58(fn_8019E5D0(p), (int)obj);
     }
     r = 0;
