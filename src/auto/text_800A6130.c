@@ -1,14 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
-typedef struct {
+struct Entry {
     char pad0[0x34];
     int unk34;
     void *unk38;
     struct Entry *unk3c;
     struct Entry *unk40;
     int unk44;
-} Entry, *EntryPtr;
+};
+typedef struct Entry Entry;
 
 typedef struct {
     char pad0[0x4];
