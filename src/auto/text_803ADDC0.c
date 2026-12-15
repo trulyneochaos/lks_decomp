@@ -1846,21 +1846,23 @@ int DVDLowSetMaximumRotation(int flags)
     extern unsigned int freeCommandBuf_80557F3C;
     extern unsigned char diCommand_80557F54[];
     extern int DiFD;
-    extern char lbl_804C0C48[];
+    char *lbl_804C0C48;
     unsigned char *ctx;
     unsigned int i;
+    int dvd;
 
     requestInProgress_80557F38 = 1;
     i = freeDvdContext_80557F40;
     ctx = dvdContexts_804F6E60 + i * 0x20;
-    if (ctx[8] != 0) {
-        OSReport(lbl_804C0C48 + 0x240, i);
-        OSReport(lbl_804C0C48 + 0x278);
+    dvd = ctx[8];
+    if (!(dvd == 0)) {
+        OSReport(lbl_804C0C48 + 0x6c8, i);
+        OSReport(lbl_804C0C48 + 0x700);
     } else {
         if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
-            OSReport(lbl_804C0C48 + 0x2a8);
+            OSReport(lbl_804C0C48 + 0x730);
         }
-        *(void **)ctx = (void *)DVDLowSetMaximumRotation;
+        *(void **)ctx = (void *)&lbl_804C0C48[0x2f4];
         *(unsigned int *)(ctx + 4) = 1;
         ctx[8] = 1;
         i++;
@@ -1876,9 +1878,10 @@ int DVDLowSetMaximumRotation(int flags)
     }
     diCommand_80557F54[i * 0x20] = 0xdd;
     *(unsigned int *)(diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20 + 4) = (flags >> 8) & 3;
-    if (IOS_IoctlAsync(DiFD, 0xdd, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
-                       0, 0, doTransactionCallback, ctx) != 0) {
-        OSReport(lbl_804C0C48 + 0xc4c);
+    dvd = IOS_IoctlAsync(DiFD, 0xdd, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
+                         0, 0, doTransactionCallback, ctx);
+    if (dvd != 0) {
+        OSReport(lbl_804C0C48 + 0xc4c, dvd);
         ctx[8] = 0;
         return 0;
     }
