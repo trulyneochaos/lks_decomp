@@ -712,7 +712,6 @@ unsigned int SISetXY(unsigned int x, unsigned int y)
 
 extern unsigned char Alarm[];
 extern int __SITransfer();
-volatile unsigned int __SIRegs_[64] : 0xCD006400;
 int AlarmHandler(void *p)
 {
     unsigned char *base = Alarm;
