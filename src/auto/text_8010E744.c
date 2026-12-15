@@ -27,7 +27,7 @@ extern void fn_80073208(void *);
 extern int fn_8010C8F4(void *, void *, int);
 extern void *fn_8007342C(unsigned int, void *);
 extern void OSReport(const char *, ...);
-void *memcpy(void *, const void *, unsigned long);
+#include <string.h>
 
 void fn_8010E744(Node8010E744 *self)
 {
@@ -40,8 +40,7 @@ void fn_8010E744(Node8010E744 *self)
 
     fn_80073208((char *)self + 0x50);
     total = 0;
-    node = self->head;
-    while (node != 0) {
+    for (node = self->head; node != 0; node = node->next) {
         other = self->head;
         count = 0;
         while (other != 0) {
@@ -51,8 +50,7 @@ void fn_8010E744(Node8010E744 *self)
             if (node->kind == 2 && other->kind == 2)
                 ok = 0;
             if (ok != 0) {
-                list[count] = other;
-                count++;
+                list[count++] = other;
                 if ((unsigned int)count >= 0x40)
                     break;
             }
@@ -73,6 +71,5 @@ void fn_8010E744(Node8010E744 *self)
             OSReport(lbl_80465EEC + 0xb3);
             OSReport(lbl_80465EEC + 0xc2, node->a, node->b, node->c, node->d);
         }
-        node = node->next;
     }
 }
