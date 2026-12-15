@@ -62,7 +62,14 @@ extern "C" int fn_8036CA04(void *self_, unsigned int mask)
 // --- auto/text_8036C814.c
 #pragma push
 #pragma cplusplus on
-class EfEffectC814;
+class EfEffectC814 {
+public:
+    char unk_0x0[0x20];
+    void *unk_0x20;
+    char unk_0x28[0x14];
+    unsigned short num;
+    char unk_0x3e[2];
+};
 class EfObjC814 {
 public:
     char unk_0x0[0x1c];
@@ -77,14 +84,6 @@ public:
     virtual void v08();
     virtual void *v09();
     virtual void v0a(void *);
-};
-class EfEffectC814 {
-public:
-    char unk_0x0[0x20];
-    void *unk_0x20;
-    char unk_0x28[0x14];
-    unsigned short num;
-    char unk_0x3e[2];
 };
 #pragma pop
 
