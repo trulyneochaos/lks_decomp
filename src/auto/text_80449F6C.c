@@ -627,7 +627,7 @@ int fn_8044A9F0(int unused, int cmd, float *args)
 #pragma pop
 extern double __fsel(double, double, double);
 #pragma cplusplus on
-extern double __fsel(double, double, double);
+extern "C" double __fsel(double, double, double);
 #pragma dont_inline on
 #pragma fp_contract off
 extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
