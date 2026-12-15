@@ -8,7 +8,6 @@ struct Self {
     char pad1[0x78];
     int a7c;
     float a80;
-    char pad2[0x1];
     unsigned char f0;
     char pad3[3];
     char f4[0x14];
