@@ -22,6 +22,13 @@ typedef struct {
     u8 pad3[0x38];
 } Self800D88C4;
 
+typedef struct {
+    u32 pad[4];
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3d;
+
 extern void *fn_8015371C(void);
 extern int fn_80153EB4(void *, short);
 extern void *lbl_8055784C[];
@@ -47,16 +54,22 @@ int fn_800D88C4(Self800D88C4 *self)
     u8 d[4];
 
     fn_8015371C();
-    if (fn_80153EB4(fn_8015371C(), self->unk20) != 0) {
-        if (self->unk24 != 0) {
-            u32 *a = self->unk28;
-            fn_801B9078(&a, 0);
-            self->unk25 = 0;
-            return 1;
+    {
+        int r = fn_80153EB4((void **)lbl_80557820, self->unk20);
+        if (r != 0) {
+            if (self->unk24 != 0) {
+                u32 *a = self->unk28;
+                fn_801B9078(&a, 0);
+                self->unk25 = 0;
+                return 1;
+            }
         }
     }
-    ((void (*)(Self800D88C4 *, void *))(*(void ***)lbl_8055784C)[0x30 / 4])(self, &self->unk30);
-    self->unk30 = lbl_80555584 + self->unk34;
+    {
+        void *o = lbl_80557820;
+        ((void (*)(void *, void *))(*(void ***)o)[0x30 / 4])(o, &self->unk34);
+    }
+    self->unk38 = lbl_80555584 + self->unk38;
     switch (self->state) {
     case 0:
         obj = fn_801BB5A8();
