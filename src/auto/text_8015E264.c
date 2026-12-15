@@ -2,7 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct PHA8015E264 { int v[1]; } PHA8015E264;
 typedef struct Ent8015E264 { int key; int *dst; } Ent8015E264;
-extern Ent8015E264 lbl_80468040_tbl[];
+typedef struct Tbl8015E264 { Ent8015E264 e[11]; } Tbl8015E264;
+extern Tbl8015E264 lbl_80468040_t;
 extern char lbl_80468040[];
 extern void __ct__9CPackInfoFv(void *);
 extern void SetPackFile__9CPackInfoFPc(void *, int, int);
