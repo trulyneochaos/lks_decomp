@@ -10,8 +10,8 @@ static inline void Walk2(char *self, int arg)
 {
     unsigned int i;
     unsigned int j;
-    char *a = self + 0x1bc;
     char *b = self;
+    char *a = self + 0x1bc;
     for (i = 0; i < 2; i++) {
         fn_80154A48(a, *(int *)(b + 0x204), arg);
         a += 0x24;
@@ -68,7 +68,7 @@ extern "C" void fn_800E2FF8(char *self, int arg)
         for (j = 0; j < fn_8007A584(self); j++) {
             char *child = *(char **)(*(char **)(self + 0x17c) + off);
             if (child != 0) {
-                fn_800E2FF8(child, arg);
+                Walk1(child, arg);
             }
             off += 0x14;
         }
