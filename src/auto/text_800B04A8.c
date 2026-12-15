@@ -37,6 +37,7 @@ extern "C" int fn_800B04A8(void *self, Vec *out, const Vec *a, const Vec *b, flo
     Vec dir;
     float mag;
     float maxd;
+    float k;
 
     pos.x = a->x + b->x;
     pos.y = a->y + b->y;
