@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include <string.h>
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 extern int fn_8016FEB0(void *);
 extern void *fn_800D85F4(void *);
 extern void fn_800D87A0(void);
@@ -18,6 +20,10 @@ extern void *dtor_800CC27C(void *, int);
 
 int fn_80173B38(char *self)
 {
+    char *obj;
+    char *desc;
+    void *p;
+    void *q;
     char buf[0x44];
     int type;
 
@@ -39,21 +45,19 @@ int fn_80173B38(char *self)
         y = fn_8016F998(self + 0x38);
         *(int *)(buf + 0x30) = local;
         fn_800D87D4(buf + 0x28, id, buf + 0x30, x, y);
-        {
-            char *obj = (char *)fn_80059AB4() + 0x164c;
-            if (*(unsigned char *)(obj + 0x34) != 0) {
-                char *desc = obj + 0x10;
-                void *p = fn_800733DC(0x44, desc);
-                if (p != 0) {
-                    *(void **)(buf + 0x14) = buf;
-                    fn_800D85F4(buf + 0x28);
-                }
-                fn_8007347C(p, desc);
-                fn_803C7660(0, 0, 0);
-                if (p != 0) {
-                    memcpy(p, buf + 0x28, 0x44);
-                    fn_8008FBA8(obj, p);
-                }
+        obj = (char *)fn_80059AB4() + 0x164c;
+        if (*(unsigned char *)(obj + 0x34) != 0) {
+            desc = obj + 0x10;
+            p = fn_800733DC(0x44, desc);
+            if (p != 0) {
+                *(void **)(buf + 0x14) = buf;
+                fn_800D85F4(buf + 0x28);
+            }
+            fn_8007347C(p, desc);
+            fn_803C7660(0, 0, 0);
+            if (p != 0) {
+                memcpy(p, buf + 0x28, 0x44);
+                fn_8008FBA8(obj, p);
             }
         }
         break;
