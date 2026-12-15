@@ -104,6 +104,7 @@ extern const char* __THPVersion;
 extern int __THPInitFlag;
 extern void __mtspr(int, unsigned int);
 unsigned char* BTM_InqDbRead(unsigned char*);
+unsigned char* BTM_InqDbFirst(void);
 extern unsigned char btu_cb[];
 extern void btm_sec_conn_req(void*, void*);
 extern void btm_sco_conn_req(void*, void*);
