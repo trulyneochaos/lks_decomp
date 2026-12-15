@@ -3,7 +3,44 @@
 
 // --- auto/text_803739C8.c
 #pragma push
+static inline int fn_803739C8_check(unsigned int a)
+{
+    int r5 = 1;
+    int r6 = 1;
+    int r7 = 1;
+    int r8 = 1;
+    int r9 = 1;
+    int r10 = 1;
 
+    if ((a & 0xFF000000) != 0x80000000 && (a & 0xFF800000) != 0x81000000)
+        r10 = 0;
+    if (r10 != 0)
+        goto chk2;
+    if ((a & 0xF8000000) != 0x70000000)
+        r9 = 0;
+    if (r9 != 0)
+        goto chk3;
+    if ((a & 0xFF000000) != 0x40000000)
+        r8 = 0;
+    if (r8 != 0)
+        goto chk4;
+    if ((a & 0xFF800000) != 0x3F000000)
+        r7 = 0;
+    if (r7 != 0)
+        goto chk5;
+    if ((a & 0xF8000000) != 0x30000000)
+        r6 = 0;
+    if (r6 != 0)
+        goto chk6;
+    if ((a & 0xFFFFC000) != 0x20000000)
+        r5 = 0;
+chk2:
+chk3:
+chk4:
+chk5:
+chk6:
+    return r5;
+}
 #pragma pop
 
 // --- auto/text_80373B98.c
