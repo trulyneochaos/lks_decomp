@@ -62,8 +62,6 @@ typedef struct {
     unsigned char m[0x30];
 } Mat;
 
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
 int fn_800917BC(U0 *a, int b, Obj1 **c, Obj5 **e, void **f, void **g, void **h, int i, int unused)
 {
     int x0, x1, x2;
