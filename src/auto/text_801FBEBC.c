@@ -57,15 +57,18 @@ int fn_801FBEBC(Node *node, int *arg)
     int obj;
     int v;
 
+    {
+        char *p = ((char *)node) + 4;
+        id = *(int *)p;
+    }
+
     if (node->kind == 0) {
         id = *(int *)((char *)node + 4);
     } else {
-        {
-            names[0] = lbl_80473A48[0];
-            names[1] = lbl_80473A48[1];
-            names[2] = lbl_80473A48[2];
-            names[3] = lbl_80473A48[3];
-        }
+        names[0] = lbl_80473A48[0];
+        names[1] = lbl_80473A48[1];
+        names[2] = lbl_80473A48[2];
+        names[3] = lbl_80473A48[3];
         sprintf(buf, lbl_8049D6D8, names[node->kind]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
@@ -78,7 +81,6 @@ int fn_801FBEBC(Node *node, int *arg)
     if (obj == 0) {
         OSReport(lbl_80473AA8, id);
     }
-    (void)0;
     if (obj != 0) {
         v = ((ObjHdr *)(obj - 0xc))->v;
     }
