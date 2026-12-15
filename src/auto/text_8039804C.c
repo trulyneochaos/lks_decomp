@@ -40,15 +40,14 @@ extern void DCFlushRange(void*, unsigned int);
 extern void DCZeroRange(void*, unsigned int);
 #define ClearMEM2Area(p, s) \
     do { \
-        char* start = (char*)(p); \
         char* end; \
         unsigned int sz = (unsigned int)(s); \
         if (sz > 4) { \
-            end = start + (sz - 4); \
+            end = (char*)(p) + (sz - 4); \
         } else { \
-            end = start; \
+            end = (char*)(p); \
         } \
-        DCZeroRange(start, sz); \
+        DCZeroRange((char*)(p), sz); \
         DCFlushRange(end, 4); \
     } while (0)
 
@@ -887,26 +886,26 @@ void ClearMEM2Arena(void)
     unsigned long phyRegion;
     unsigned long size;
 
-    if (OSGetResetCode() & 0x80000000) {
-        if (__OSRebootParams.p4 & 0x80000000) {
-            if ((__OSRebootParams.p4 & 0xC0000000) != 0x10000000) {
-                size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
-                phyRegion = OSGetMEM2ArenaLo();
+    if (OSGetResetCode() >> 31) {
+        goto restart;
+    }
+    size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
+    phyRegion = (unsigned long)OSGetMEM2ArenaLo();
+    ClearMEM2Area(phyRegion, size);
+    return;
+restart:
+    if (__OSRebootParams.p4 & 0x80000000) {
+        if ((__OSRebootParams.p4 & 0xC0000000) != 0x10000000) {
+            size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
+            phyRegion = (unsigned long)OSGetMEM2ArenaLo();
+            ClearMEM2Area(phyRegion, size);
+        } else if ((unsigned long)OSGetMEM2ArenaLo() < (unsigned long)__OSRebootParams.p3) {
+            if (OSGetMEM2ArenaHi() > (unsigned long)__OSRebootParams.p3) {
+                size = (unsigned long)__OSRebootParams.p3 - (unsigned long)OSGetMEM2ArenaLo();
+                phyRegion = (unsigned long)OSGetMEM2ArenaLo();
                 ClearMEM2Area(phyRegion, size);
-            } else {
-                if ((unsigned long)OSGetMEM2ArenaLo() < (unsigned long)__OSRebootParams.p3) {
-                    if (OSGetMEM2ArenaHi() > (unsigned long)__OSRebootParams.p3) {
-                        size = (unsigned long)__OSRebootParams.p3 - (unsigned long)OSGetMEM2ArenaLo();
-                        phyRegion = OSGetMEM2ArenaLo();
-                        ClearMEM2Area(phyRegion, size);
-                    }
-                }
             }
         }
-    } else {
-        size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
-        phyRegion = OSGetMEM2ArenaLo();
-        ClearMEM2Area(phyRegion, size);
     }
     size = OSGetMEM2ArenaHi() - (unsigned long)__OSRebootParams.p4;
     if ((unsigned long)size) {
@@ -1347,7 +1346,6 @@ typedef unsigned int OSTick;
 extern OSTick OSGetTick(void);
 void __OSInitAudioSystem(void)
 {
-    volatile unsigned short* dsp = (volatile unsigned short*)0xCC005000;
     unsigned int start;
     unsigned short status;
 
@@ -1356,46 +1354,46 @@ void __OSInitAudioSystem(void)
         memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
         memcpy((void*)0x81000000, DSPInitCode_804B2708, 0x80);
         DCFlushRange((void*)0x81000000, 0x80);
-        dsp[9] = 0x43;
-        dsp[5] = 0x8ac;
-        dsp[5] |= 1;
-        while (dsp[5] & 1) {}
-        dsp[0] = 0;
-        while ((((unsigned int)dsp[2] << 16) | dsp[3]) & 0x80000000) {}
+        __DSPRegs[9] = 0x43;
+        __DSPRegs[5] = 0x8ac;
+        __DSPRegs[5] |= 1;
+        while (__DSPRegs[5] & 1) {}
+        __DSPRegs[0] = 0;
+        while ((((unsigned int)__DSPRegs[2] << 16) | __DSPRegs[3]) & 0x80000000) {}
         for (;;) {
-            *(volatile unsigned long*)&dsp[16] = 0x100;
-            *(volatile unsigned long*)&dsp[18] = 0;
-            *(volatile unsigned long*)&dsp[20] = 0x20;
-            status = dsp[5];
+            *(volatile unsigned long*)&__DSPRegs[16] = 0x100;
+            *(volatile unsigned long*)&__DSPRegs[18] = 0;
+            *(volatile unsigned long*)&__DSPRegs[20] = 0x20;
+            status = __DSPRegs[5];
             if (!(status & 0x20))
                 break;
-            dsp[5] = status;
+            __DSPRegs[5] = status;
         }
         for (;;) {
             start = OSGetTick();
             while ((int)(OSGetTick() - start) < 0x892) {}
-            *(volatile unsigned long*)&dsp[16] = 0x100;
-            *(volatile unsigned long*)&dsp[18] = 0;
-            *(volatile unsigned long*)&dsp[20] = 0x20;
-            status = dsp[5];
+            *(volatile unsigned long*)&__DSPRegs[16] = 0x100;
+            *(volatile unsigned long*)&__DSPRegs[18] = 0;
+            *(volatile unsigned long*)&__DSPRegs[20] = 0x20;
+            status = __DSPRegs[5];
             if (!(status & 0x20))
                 break;
-            dsp[5] = status;
+            __DSPRegs[5] = status;
         }
-        dsp[5] &= ~0x10;
-        if (!(dsp[5] & 0x10)) {
-            dsp[5] &= ~0x2;
+        __DSPRegs[5] &= ~0x10;
+        if (!(__DSPRegs[5] & 0x10)) {
+            __DSPRegs[5] &= ~0x2;
         } else {
-            dsp[5] &= ~0x4;
+            __DSPRegs[5] &= ~0x4;
         }
-        if (!(dsp[2] & 0x100)) {
-            dsp[1];
+        if (!(__DSPRegs[2] & 0x100)) {
+            __DSPRegs[1];
         }
-        dsp[1];
-        dsp[5] |= 4;
-        dsp[5] = 0x8ac;
-        dsp[5] |= 1;
-        while (dsp[5] & 1) {}
+        __DSPRegs[1];
+        __DSPRegs[5] |= 4;
+        __DSPRegs[5] = 0x8ac;
+        __DSPRegs[5] |= 1;
+        while (__DSPRegs[5] & 1) {}
         memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
     }
 }
@@ -2490,8 +2488,7 @@ int OSInitFont(void* buf)
         if (ReadFont((char*)buf - 0x2ee0, 0) == 0)
             return 0;
         p = (unsigned char*)FontDataAnsi_80557D9C;
-        size = *(unsigned int*)(p + 0x24);
-        size = (size + 0x1f) & ~0x1f;
+        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
         ExpandFontSheet(p, p + size, (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
         break;
@@ -2500,8 +2497,7 @@ int OSInitFont(void* buf)
         if (ReadFont((char*)buf + 0x3f00, 1) == 0)
             return 0;
         p = (unsigned char*)FontDataSjis_80557D98;
-        size = *(unsigned int*)(p + 0x24);
-        size = (size + 0x1f) & ~0x1f;
+        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
         ExpandFontSheet(p, p + size, (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
         break;
@@ -2513,16 +2509,14 @@ int OSInitFont(void* buf)
         if (ReadFont(font, 0) == 0)
             return 0;
         p = (unsigned char*)FontDataAnsi_80557D9C;
-        size = *(unsigned int*)(p + 0x24);
-        size = (size + 0x1f) & ~0x1f;
+        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
         ExpandFontSheet(p, p + size, (unsigned char*)FontDataAnsi_80557D9C + *(unsigned int*)((char*)FontDataAnsi_80557D9C + 0x24));
         FontDataSjis_80557D98 = (unsigned short*)((char*)FontDataAnsi_80557D9C + 0x120);
         if (ReadFont(font, 1) == 0)
             return 0;
         p = (unsigned char*)FontDataSjis_80557D98;
-        size = *(unsigned int*)(p + 0x24);
-        size = (size + 0x1f) & ~0x1f;
+        size = (*(unsigned int*)(p + 0x24) + 0x1f) & ~0x1f;
         *(unsigned int*)(p + 0x24) = size;
         ExpandFontSheet(p, p + size, (unsigned char*)FontDataSjis_80557D98 + *(unsigned int*)((char*)FontDataSjis_80557D98 + 0x24));
         break;
