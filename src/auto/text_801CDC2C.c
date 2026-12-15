@@ -3,7 +3,7 @@
 
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
-extern void fn_801813B0(int a, void *out);
+extern int fn_801813B0(char *p, float *out);
 extern void *fn_800AEE70(void);
 extern void *fn_800B59D4(void *a, int b);
 extern void *fn_800B594C(void *a);
