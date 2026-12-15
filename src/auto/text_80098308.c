@@ -66,8 +66,8 @@ void fn_80098308(char *self, char *other)
     w[2] = *(float *)(other + 8);
     v[1] = lbl_80559000;
     w[1] = lbl_80559000;
-    PSVECNormalize(v, v);
-    PSVECNormalize(w, w);
+    PSVECNormalize((Vec *)v, (Vec *)v);
+    PSVECNormalize((Vec *)w, (Vec *)w);
     d = v[0] * w[0] + v[1] * w[1] + v[2] * w[2];
     if (d > lbl_8055906C) {
         PSVECCrossProduct(v, w, c);
