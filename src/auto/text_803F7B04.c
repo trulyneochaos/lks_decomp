@@ -2102,7 +2102,7 @@ void btm_sco_chk_pend_unpark(unsigned char status, unsigned short handle, unsign
     }
 }
 
-extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
+extern int BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
 extern unsigned short BTM_GetNumScoLinks(void);
 void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out)
 {
