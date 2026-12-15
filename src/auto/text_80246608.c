@@ -30,6 +30,9 @@ static inline void vsub(Vec *a, Vec *b, Vec *out)
     out->z = a->z - b->z;
 }
 
+extern double lbl_f180;
+extern float lbl_f90;
+
 void fn_80246608(AnmSys *p, char *arg1, Vec *pos, float f1)
 {
     float f2 = p->f34;
