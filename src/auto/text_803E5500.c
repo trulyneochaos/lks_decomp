@@ -1537,6 +1537,35 @@ void SCInit(void)
         BgJobStatus_80558348 = 2;
 }
 
+int SCReloadConfFileAsync(unsigned char *buf, unsigned int size, void *callback)
+{
+    if (size < 0x4000)
+        return -0x80;
+    *(int *)(Control_80510200 + 0x15c) = (int)callback;
+    BgJobStatus_80558348 = 1;
+    *(int *)(Control_80510200 + 0x160) = 0;
+    ((unsigned char *)Control_80510200)[0x15a] = 0;
+    *(int *)(Control_80510200 + 0x17c) = 0;
+    *(int *)(Control_80510200 + 0x180) = 0;
+    *(void **)(Control_80510200 + 0x164) = ConfFileName_804953E8;
+    *(void **)(Control_80510200 + 0x168) = ProductInfoFileName_80495400;
+    *(unsigned char **)(Control_80510200 + 0x16c) = buf;
+    *(void **)(Control_80510200 + 0x170) = (void *)0x80003800;
+    *(unsigned int *)(Control_80510200 + 0x174) = 0x4000;
+    *(unsigned int *)(Control_80510200 + 0x178) = 0x100;
+    memset(Control_80510200 + 8, 0, 0x4000);
+    memcpy(buf, "@2159", 4);
+    memcpy(buf + 0x3ffc, "@2160", 4);
+    *(short *)(buf + 6) = 8;
+    ((unsigned char *)Control_80510200)[0x159] = 0;
+    ItemIDOffsetTblOffset_80558358 = 0;
+    ItemNumTotal_80558350 = 0;
+    ItemRestSize_8055834C = 0;
+    return NANDPrivateOpenAsync(*(void **)(Control_80510200 + 0x164 + ((unsigned char *)Control_80510200)[0x15a] * 4),
+                                Control_80510200 + 8, 1,
+                                (void *)OpenCallbackFromReload, (void **)(Control_80510200 + 0x94));
+}
+
 extern void ReadCallbackFromReload(int);
 void CloseCallbackFromReload(int);
 #pragma push
@@ -1609,6 +1638,49 @@ void CloseCallbackFromReload(int p)
     }
 }
 
+void FinishFromReload(void)
+{
+    unsigned char *ctrl;
+    int result;
+
+    extern unsigned char lbl_805573B8[];
+    extern unsigned char lbl_805573C0[];
+    ctrl = (unsigned char *) Control_80510200;
+    ctrl[0x15a] = ctrl[0x15a] + 1;
+    if (ctrl[0x15a] < 2)
+    {
+        ctrl[0x159] = 0;
+        if (NANDPrivateOpenAsync(*(char **)(ctrl + ctrl[0x15a] * 4 + 0x164), ctrl + 8, 1,
+                                 (void *) OpenCallbackFromReload, (void **)(ctrl + 0x94)) == 0)
+            return;
+    }
+    if (ctrl[0x15a] == 0)
+    {
+        result = *(int *)(ctrl + 0x160);
+        if (result != 0 && result != -12)
+            result = 3;
+        else
+        {
+            memset(*(void **)(ctrl + 0x16c), 0, 0x4000);
+            memcpy(*(void **)(ctrl + 0x16c), lbl_805573B8, 4);
+            memcpy(*(unsigned char **)(ctrl + 0x16c) + 0x3ffc, lbl_805573C0, 4);
+            *(unsigned short *)(*(unsigned char **)(ctrl + 0x16c) + 6) = 8;
+            *(int *)(ctrl + 0x17c) = *(int *)(ctrl + 0x174);
+        }
+    }
+    else
+    {
+        result = 3;
+    }
+    *(unsigned char *)(0x80000000 + 0x38ff) = 0;
+    if (*(void **)(ctrl + 0x15c) != 0)
+    {
+        ((void (*)(int)) *(void **)(ctrl + 0x15c))(*(int *)(ctrl + 0x160));
+        *(void **)(ctrl + 0x15c) = 0;
+    }
+    BgJobStatus_80558348 = result;
+}
+
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
@@ -1626,6 +1698,8 @@ void CloseCallbackFromReloadError(void)
 extern unsigned char ConfBuf_805103A0[];
 extern unsigned int ItemIDMaxPlus1, ItemIDOffsetTblOffset_80558358;
 
+#pragma push
+#pragma sdata_threshold 0
 int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id)
 {
     struct {
@@ -1664,6 +1738,7 @@ int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id)
 extern int CreateItemByID(unsigned int, unsigned int, void *, unsigned int);
 extern void DeleteItemByID(unsigned int);
 extern unsigned char DirtyFlag_8055835D[];
+#pragma sdata_threshold 8
 int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
 {
     struct {
@@ -1704,7 +1779,6 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
     OSRestoreInterrupts(level);
     return result;
 }
-
 extern unsigned char DirtyFlag_8055835D[];
 extern int UnpackItem(void*, void*);
 extern void* memcpy(void*, const void*, unsigned long);
