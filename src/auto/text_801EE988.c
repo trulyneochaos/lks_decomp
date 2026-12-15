@@ -45,7 +45,7 @@ int fn_801EE988(char *self)
         OSReport(lbl_80473558 + 0x65);
         return 0;
     }
-    obj = fn_800EC4AC(self);
+    obj = fn_800EC4AC(base);
     if (obj == 0) {
         return 0;
     }
