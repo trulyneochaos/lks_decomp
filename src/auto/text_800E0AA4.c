@@ -8,7 +8,7 @@ struct Sub {
     int unk4;
 };
 
-struct Obj {
+typedef struct Obj {
     void *vtable;
     float unk4;
     float unk8;
