@@ -47,7 +47,7 @@ void fn_8027BAC0(char *self)
     char *node;
     char *cur;
     char *p;
-    char *q;
+    void *fp;
 
     if (*(unsigned char *)(self + 0x10) == 0) {
         OSRestoreInterrupts(level);
@@ -64,18 +64,17 @@ void fn_8027BAC0(char *self)
             fn_80299C8C(*(void **)(p + 0xec));
             fn_80299908(*(void **)(p + 0xec));
             *(void **)(p + 0xec) = 0;
-            *(char *)(p + 0x35) = 0;
-            *(char *)(p + 0x36) = 0;
-            if (*(void (**)(void *, int, void *))(p + 0xdc) != 0) {
-                (*(void (**)(void *, int, void *))(p + 0xdc))(p, 0, *(void **)(p + 0xe0));
+            *(unsigned char *)(p + 0x35) = 0;
+            *(unsigned char *)(p + 0x36) = 0;
+            if (*(void **)(p + 0xdc) != 0) {
+                ((void (*)(char *, int, void *))*(void **)(p + 0xdc))(p, 0, *(void **)(p + 0xe0));
             }
-            q = *(char **)(p + 0xe4);
-            if (q != 0) {
-                void (**vt)(void *, void *) = *(void (***)(void *, void *))q;
-                vt[3](q, *(void **)(p + 0xe8));
+            if (*(void **)(p + 0xe4) != 0) {
+                char *q = *(char **)(p + 0xe4);
+                ((void (**)(char *, void *))*(void ***)q)[3](q, *(void **)(p + 0xe8));
             }
-            if (*(char *)(p + 0x37) != 0) {
-                *(char *)(p + 0x37) = 0;
+            if (*(unsigned char *)(p + 0x37) != 0) {
+                *(unsigned char *)(p + 0x37) = 0;
                 if (lbl_80557AB8 == 0) {
                     *(volatile int *)(lbl_804DFA18 + 8) = 0;
                     *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
