@@ -21,8 +21,8 @@ static inline int IsValidPtrAT(const void *p)
 
 // --- auto/text_803012FC.c
 #pragma push
-# pragma optimize_for_size on
-# pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 
 #pragma pop
 
@@ -118,16 +118,32 @@ void fn_80301450(unsigned char *self)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma pop
-void fn_803015A0(void *self)
+int fn_803015A0(unsigned char *self, unsigned char *a, unsigned char *b)
 {
     unsigned int v = (unsigned int)self;
+    unsigned int v2;
+    int r1;
+    int r2;
     int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
         ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
         ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
         ((v & 0xFFFFC000) == 0xE0000000);
     if (!valid) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x5c, lbl_80489DFF + 0x12, (const char *)self);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x5e, lbl_80489DFF + 0x12, (const char *)self);
     }
+    v2 = (unsigned int)b;
+    valid = ((v2 & 0xFF000000) == 0x80000000) || ((v2 & 0xFF800000) == 0x81000000) ||
+        ((v2 & 0xF8000000) == 0x90000000) || ((v2 & 0xFF000000) == 0xC0000000) ||
+        ((v2 & 0xFF800000) == 0xC1000000) || ((v2 & 0xF8000000) == 0xD0000000) ||
+        ((v2 & 0xFFFFC000) == 0xE0000000);
+    if (!valid) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x5f, lbl_80489DFF + 0x85, (const char *)b);
+    }
+    r1 = (*(int (**)(void *))(*(unsigned char **)self + 0x18))(self);
+    r2 = (*(int (**)(void *))(*(unsigned char **)b + 0x18))(b);
+    Warning__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x65, lbl_80489DFF + 0xb8,
+                                  (const char *)a, (const char *)b, (const char *)r1, (const char *)r2);
+    return 0;
 }
 
 const char* fn_803017F8(G3dObj* pObj) {
@@ -490,7 +506,6 @@ void fn_80304378(unsigned char *self, float f)
     }
     fn_802F89E0((float *)(self + 0x18), fv);
     if (*(int *)(self + 0x30) != 0) {
-        extern void fn_8030502C(void *);
         fn_8030502C(self);
     }
 }
