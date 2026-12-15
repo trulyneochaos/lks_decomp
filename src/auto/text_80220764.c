@@ -76,6 +76,3 @@ int fn_80220764(Node *a, int b)
     }
     return 1;
 }
-typedef struct {
-    void *p[4];
-} T4;
