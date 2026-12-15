@@ -3833,24 +3833,25 @@ void fn_80432B98(int *self)
 
 void setKpad__Q210homebutton10ControllerFPC11HBMKPadDatab(unsigned char *self, unsigned char *data, int unused)
 {
-    if (*(unsigned char **)data == 0)
+    unsigned char *pad = *(unsigned char **)data;
+    if (pad == 0)
         return;
     if (unused == 0) {
         *(float *)(self + 0x14) = *(float *)(data + 4);
         *(float *)(self + 0x18) = *(float *)(data + 8);
         return;
     }
-    *(float *)(self + 8) = *(float *)(*(unsigned char **)data + 0x20);
-    *(float *)(self + 0xc) = *(float *)(*(unsigned char **)data + 0x24);
-    *(unsigned int *)(self + 0x10) = *(unsigned int *)(*(unsigned char **)data + 4);
-    *(unsigned int *)(self + 0x14) = *(unsigned int *)(*(unsigned char **)data + 0);
-    *(unsigned int *)(self + 0x18) = *(unsigned int *)(*(unsigned char **)data + 8);
-    if (*(unsigned char **)data == 0 || *(unsigned char *)(*(unsigned char **)data + 0x5c) != 2 || *(unsigned int *)(data + 0xc) != 2)
+    if (pad[0x5c] != 2 || *(unsigned int *)(data + 0xc) != 2)
         return;
+    *(float *)(self + 8) = *(float *)(pad + 0x20);
+    *(float *)(self + 0xc) = *(float *)(pad + 0x24);
+    *(unsigned int *)(self + 0x10) = *(unsigned int *)(pad + 4);
+    *(unsigned int *)(self + 0x14) = *(unsigned int *)(pad + 0);
+    *(unsigned int *)(self + 0x18) = *(unsigned int *)(pad + 8);
     {
-        unsigned int u0 = *(unsigned int *)(*(unsigned char **)data + 0x60);
-        unsigned int u1 = *(unsigned int *)(*(unsigned char **)data + 0x64);
-        unsigned int u2 = *(unsigned int *)(*(unsigned char **)data + 0x68);
+        unsigned int u0 = *(unsigned int *)(pad + 0x60);
+        unsigned int u1 = *(unsigned int *)(pad + 0x64);
+        unsigned int u2 = *(unsigned int *)(pad + 0x68);
         if (u0 & 0x800) *(unsigned int *)(self + 0x14) |= 0x800;
         if (u1 & 0x800) *(unsigned int *)(self + 0x10) |= 0x800;
         if (u2 & 0x800) *(unsigned int *)(self + 0x18) |= 0x800;
@@ -4410,6 +4411,61 @@ void fn_8043CAD4();
 void fn_804349C0(void) {
     fn_80434D60();
     fn_8043CAD4();
+}
+
+extern void GXSetCullMode(int);
+extern void PSMTXIdentity(float (*)[4]);
+extern void GXLoadPosMtxImm(float (*)[4], int);
+extern void GXSetCurrentMtx(int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetNumChans(int);
+extern void GXSetChanCtrl(int, int, int, int, int, int, int);
+extern void GXSetNumTexGens(int);
+extern void GXSetNumTevStages(int);
+extern void GXSetTevOrder(int, int, int, int);
+extern void GXSetTevColorIn(int, int, int, int, int);
+extern void GXSetTevColorOp(int, int, int, int, int, int);
+extern void GXSetTevAlphaIn(int, int, int, int, int);
+extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXSetAlphaCompare(int, int, int, int, int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetAlphaUpdate(int);
+extern void GXSetZMode(int, int, int);
+extern void GXSetDispCopyGamma(int);
+extern void GXSetNumIndStages(int);
+extern void GXSetTevSwapModeTable(int, int, int, int, int);
+extern void GXSetTevSwapMode(int, int, int);
+void fn_804349E4(void)
+{
+    float mtx[3][4];
+
+    GXSetCullMode(0);
+    PSMTXIdentity(mtx);
+    GXLoadPosMtxImm(mtx, 0);
+    GXSetCurrentMtx(0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
+    GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2);
+    GXSetNumTexGens(0);
+    GXSetNumTevStages(1);
+    GXSetTevOrder(0, 0xff, 0xff, 0xff);
+    GXSetTevColorIn(0, 0xf, 0xf, 0xf, 2);
+    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+    GXSetTevAlphaIn(0, 7, 7, 7, 1);
+    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+    GXSetAlphaCompare(7, 0, 1, 7, 0);
+    GXSetBlendMode(1, 4, 5, 5);
+    GXSetAlphaUpdate(0);
+    GXSetZMode(0, 7, 0);
+    GXSetDispCopyGamma(0);
+    GXSetNumIndStages(0);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    GXSetTevSwapMode(0, 0, 0);
 }
 
 extern char lbl_805541B8[];
