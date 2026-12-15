@@ -685,7 +685,7 @@ void fn_80442D7C(float *dst, char *self, unsigned int index)
 extern char lbl_804D3268[];
 extern char *strncpy(char *, const char *, unsigned int);
 extern "C" char lbl_80495DE8p[];
-#define lbl_80495DE8p_reg ((float *)lbl_80495DE8p)[-1]
+#define lbl_80495DE8p_reg (*(float *)lbl_80495DE8p)
 extern "C" void *fn_80442E8C(char *self, char *config)
 {
     float zero;
