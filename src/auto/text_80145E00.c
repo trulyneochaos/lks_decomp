@@ -45,7 +45,7 @@ void fn_80145E00(char *self, short a2, int a3, int a4, int a5)
     *(short *)(self + 0xda) = fn_80072160(lbl_804D846C, lbl_8055A8F8);
     if (fn_8014B214(fn_8014A978(), a2) != 0) {
         fn_80148B54(fn_8014A978(), 0);
-        p = (int *)fn_8014E8E0(lbl_80557800, a3);
+        p = fn_8014E8E0(lbl_80557800, a3);
         *(int *)(self + 0xf4) = fn_8014E788(p, 1);
         *(int *)(self + 0xf8) = fn_8014E788(p, 2);
         fn_8014E774(p, 1, 1);
