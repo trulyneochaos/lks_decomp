@@ -23,11 +23,13 @@ typedef struct {
     unsigned char mode;
 } Ctx;
 extern void *fn_80333930(void *, int);
-extern void *fn_80333878(void *, int);
+extern int fn_80333930b(void);
+extern int fn_80333878(void *, int);
 extern void fn_803339F4(void *, int);
 extern void fn_803343CC(void *, int);
 extern void fn_8033436C(void *, int);
-extern void fn_80335BD0(void *, int, void *, void *, int, void *, int);
+extern void fn_80335BD0(void *, int, int, int, int, int, int);
+extern void fn_803332F0(void *, int);
 extern void fn_803333F0(void *, int);
 extern void fn_803341C0(void *, int, void *);
 extern void fn_8033427C(void *, int, int, int, int);
