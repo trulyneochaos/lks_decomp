@@ -2276,6 +2276,7 @@ extern const char lbl_804CB708[], lbl_804CB720[];
 extern unsigned short L2CA_ConnectReq(int, void *);
 extern void hidd_pm_set_now(void *);
 extern unsigned char hh_cb[];
+typedef struct S402F60_ { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60_;
 void HID_HostInit(void);
 
 extern unsigned int hidh_conn_reg(void);
