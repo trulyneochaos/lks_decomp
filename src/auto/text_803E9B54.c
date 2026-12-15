@@ -317,11 +317,11 @@ extern unsigned char uusb_g_usb_devid_found;
 extern unsigned char uusb_g_trace_state_initialized;
 typedef struct UUSBCfg {
     int w0;
-    int pad[3];
+    int pad[4];
     unsigned char b10, b11, b12, b13;
     int vid44;
-    int vid48;
-    int pad2[3];
+    int pid48;
+    int pad2[2];
     void *cb24;
     int pad3;
     unsigned char b28, b29;
