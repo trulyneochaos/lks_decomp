@@ -22,7 +22,7 @@ extern void fn_800503F8(void *);
 extern char *fn_80059AB4(void);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *, int);
-extern void fn_80116C14(void *, int, int);
+extern void fn_80116C14(void *, signed char, int);
 extern void fn_801143C8(void *, int);
 extern int fn_800EC75C(void *, int);
 extern void *fn_8008FB58(void *, int);
@@ -33,9 +33,9 @@ extern "C" void fn_8011DF48(char *self)
 {
     char *p = self + 0x688;
     unsigned int i;
-    char *obj;
-    void *r;
     int k;
+    void *r;
+    char *obj;
     int m = 0x10000;
     m -= 1;
     for (i = 0; i < 16; i++, p += 4) {
@@ -43,7 +43,7 @@ extern "C" void fn_8011DF48(char *self)
     }
     *(short *)(self + 0x686) = 0;
     if (*(unsigned int *)(self + 0x37c) != 0x3eb) {
-        ((Obj *)self)->v39(0x3f0);
+        ((Obj *)self)->v37(0x3f0);
         if (*(short *)(self + 0x638) < 0) {
             fn_803953F0(self);
             *(short *)(self + 0x638) = lbl_804F0C2C[2] - 1;
@@ -61,17 +61,18 @@ extern "C" void fn_8011DF48(char *self)
         k = *(int *)(self + 0x10);
         r = fn_800B3CE4(fn_800AEE70(), *(int *)(self + 0x208));
         if (r != 0 && k != 0) {
-            if (*(signed char *)(self + 0x384) >= 0) {
-                fn_80116C14(r, *(signed char *)(self + 0x384), -1);
+            signed char c = *(signed char *)(self + 0x384);
+            if (c >= 0) {
+                fn_80116C14(r, c, -1);
                 fn_801143C8(r, *(int *)(self + 0xc));
-                k = fn_800EC75C(self, 7);
-                r = fn_8008FB58(fn_80059AB4() + 0x164c, k);
+                r = (void *)fn_800EC75C(self, 7);
+                r = fn_8008FB58(fn_80059AB4() + 0x164c, (int)r);
                 if (r != 0) {
                     *(int *)((char *)r + 0x10) = 1;
                 }
             }
         }
-        fn_802C5084(((Obj *)self)->v9());
+        fn_802C5084(((Obj *)self)->v7());
         *(signed char *)(self + 0x384) = -1;
     }
 }
