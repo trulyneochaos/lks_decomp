@@ -23,27 +23,54 @@ struct Obj80261B64 {
 
 static inline int has_valid(Obj80261B64 *self)
 {
-    Obj80261B64 *found = 0;
-    unsigned int i;
-    unsigned short r;
-    unsigned short a;
-
-    if (*(int *)((char *)self + 0x5ec) == 0) {
+    int ret;
+    if ((unsigned int)(*(int *)((char *)self + 0x214) + 0x10000) == 0xffff) {
         return 0;
     }
-    for (i = 0; i < 0x40; i++) {
-        Obj80261B64 *p = (Obj80261B64 *)fn_800B3E78((void *)fn_800AEE70(), i);
-        if (p != 0) {
-            a = self->vt->getId(self);
-            if (a == p->vt->getId(p) && fn_80231BAC(*(unsigned short *)((char *)p + 0x658)) != 0) {
-                found = p;
-                break;
+    if (*(int *)((char *)self + 0x5ec) == 0) {
+        ret = 0;
+    } else {
+        Obj80261B64 *found = 0;
+        unsigned int i;
+        for (i = 0; i < 0x40; i++) {
+            Obj80261B64 *p = (Obj80261B64 *)fn_800B3E78((void *)fn_800AEE70(), i);
+            if (p != 0) {
+                unsigned short a = self->vt->getId(self);
+                unsigned short b = p->vt->getId(p);
+                if (a == b && fn_80231BAC(*(unsigned short *)((char *)p + 0x658)) != 0) {
+                    found = p;
+                    break;
+                }
             }
         }
+        if (found != 0) {
+            unsigned short r = fn_8023146C((char *)self + 0x5ec);
+            ret = r != (unsigned short)0xffff;
+        } else {
+            ret = 0;
+        }
     }
-    if (found != 0) {
-        r = fn_8023146C((char *)self + 0x5ec);
-        return r != (unsigned short)0xffff;
+    return ret;
+}
+
+#pragma cplusplus on
+extern "C" void fn_80261B64(char *arg0, Obj80261B64 *self)
+{
+    struct { int a, b, c; } tmp;
+    void *p;
+    float f;
+
+    if (has_valid(self)) {
+        fn_80344094(&tmp, (void *)self);
+        p = &tmp;
+    } else {
+        tmp.b = *(int *)((char *)self + 0x50c);
+        tmp.c = *(int *)((char *)self + 0x510);
+        tmp.a = *(int *)((char *)self + 0x514);
+        p = &tmp;
     }
-    return 0;
+    if (has_valid(self)) {
+        fn_803440F4((void *)self);
+    }
+    fn_800ED35C(arg0, p, *(float *)((char *)self + 0x654), lbl_8055CB14);
 }
