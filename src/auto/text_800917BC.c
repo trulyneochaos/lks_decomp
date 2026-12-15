@@ -50,3 +50,11 @@ typedef struct {
     unsigned char pad[3];
     unsigned char st[4];
 } Obj5;
+
+typedef struct {
+    unsigned char f[0x40];
+    unsigned char st[4];
+    unsigned char pad[0x54];
+    unsigned char mode;
+} U0;
+
