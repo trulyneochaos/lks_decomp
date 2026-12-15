@@ -7,7 +7,7 @@ typedef struct {
     int f14;
 } Unk802748A0;
 
-typedef struct { int level; } IntrLock;
+typedef struct { int level; int pad; } IntrLock;
 static inline void fn_802748A0_lock(IntrLock *l) { l->level = OSDisableInterrupts(); }
 
 extern char lbl_80479B70[];
@@ -29,7 +29,7 @@ int fn_802748A0(char *self)
 
     fn_802748A0_lock(&lock);
     if (*(int *)(self + 0x10) == 0) {
-        OSRestoreInterrupts(lock.level);
+        fn_802748A0_unlock(&lock);
         return 0;
     }
     p = *(char **)self;
@@ -67,13 +67,13 @@ int fn_802748A0(char *self)
         break;
     default:
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479B70, 0x67, lbl_80479B70 + 0x10);
-        OSRestoreInterrupts(lock.level);
+        fn_802748A0_unlock(&lock);
         return 0;
     }
     if (start <= (unsigned int)v && (unsigned int)v < end) {
-        OSRestoreInterrupts(lock.level);
+        fn_802748A0_unlock(&lock);
         return 1;
     }
-    OSRestoreInterrupts(lock.level);
+    fn_802748A0_unlock(&lock);
     return 0;
 }
