@@ -7,7 +7,6 @@ extern void fn_801267B8(int *, void (*)(void *, void *), void *);
 extern void fn_80126864(void *, int, void *);
 extern void fn_800E9FB0(void *, void *);
 extern char lbl_80464D68[];
-typedef struct { int unk0; void *ptr; } TabEnt;
 typedef struct { short type; short pad; void *desc; } TypedPos;
 void fn_800EA264(char *self, int arg)
 {
