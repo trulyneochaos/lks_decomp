@@ -29,6 +29,7 @@ static inline int has_valid(char *o)
     char *found;
     unsigned int i;
     unsigned short r;
+    unsigned short a;
     int ret;
     if (*(int *)(o + 0x5ec) == 0) {
         ret = 0;
