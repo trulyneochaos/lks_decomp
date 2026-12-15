@@ -12,7 +12,7 @@ typedef struct {
     int unk4;
 } Thing80204A60;
 
-extern const char *lbl_80473A48[];
+void *lbl_80473A48[];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern const char *lbl_80555040;
