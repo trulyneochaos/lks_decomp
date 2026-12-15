@@ -222,7 +222,8 @@ extern char lbl_80489DFF[];
 
 // --- auto/text_803047B0.c
 #pragma push
-
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 #pragma pop
 
 // --- auto/text_803048C4.c
