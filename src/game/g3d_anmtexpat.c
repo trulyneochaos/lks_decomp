@@ -38,8 +38,8 @@ typedef struct G3dObj {
 #pragma push
 extern char lbl_80489D78[];
 const char* fn_803017F8(G3dObj* pObj) {
-    const char* (*fn)(G3dObj*) = *(const char* (**)(G3dObj*))((char*)pObj->mpVt + 0x14);
-    return fn(pObj) + 4;
+    G3dObj vObj = *pObj;
+    return (*vObj.mpVt->GetTypeName)(pObj) + 4;
 }
 
 void *fn_80301828(void)
@@ -48,8 +48,8 @@ void *fn_80301828(void)
 }
 
 const char* fn_80301834(G3dObj* pObj) {
-    const char* (*fn)(G3dObj*) = *(const char* (**)(G3dObj*))((char*)pObj->mpVt + 0x14);
-    return fn(pObj) + 4;
+    const char* (*getTypeName)(void*) = pObj->mpVt->GetTypeName;
+    return getTypeName(pObj) + 4;
 }
 
 #pragma pop
@@ -202,7 +202,16 @@ unsigned short fn_80303FC8(Outer *o)
 
 // --- auto/text_80304500.c
 #pragma push
-
+extern char lbl_80489DFF[];
+typedef unsigned long u32;
+static inline int IsValidPtr(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80304614.c
