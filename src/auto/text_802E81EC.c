@@ -8,21 +8,27 @@ extern "C" {
     extern char *fn_802E85A8(int a, int b);
     extern int fn_802E81EC(int a, int b, char *c);
 }
+typedef struct Triple { int a, b, c, d, e, f; } Triple;
 
 #pragma cplusplus on
-int fn_802E81EC(int arg1, int arg2, char *buf) {
+extern "C" int fn_802E81EC(int arg1, int arg2, char *buf) {
     int vals[12];
     int *p;
-    int i;
     int t;
 
     p = (int *)fn_8029EFF0(*(int *)(arg1 + 8), (void *)arg2, 0x18);
-    for (i = 0; i < 6; i++) {
-        vals[i] = p[i];
-    }
-    for (i = 0; i < 6; i++) {
-        vals[6 + i] = p[i];
-    }
+    vals[0] = p[0];
+    vals[1] = p[1];
+    vals[2] = p[2];
+    vals[3] = p[3];
+    vals[4] = p[4];
+    vals[5] = p[5];
+    vals[6] = vals[0];
+    vals[7] = vals[1];
+    vals[8] = vals[2];
+    vals[9] = vals[3];
+    vals[10] = vals[4];
+    vals[11] = vals[5];
     t = vals[1];
     switch (t) {
     case 0:
