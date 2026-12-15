@@ -114,6 +114,8 @@ extern void cbForNandWrite(void);
 extern void cbForNandClose(void);
 
 extern unsigned char __wd0;
+extern void DCFlushRange(void*, unsigned int);
+extern void DCZeroRange(void*, unsigned int);
 extern unsigned char __wd1;
 extern unsigned char __wd2;
 extern unsigned char __gp1;
@@ -816,6 +818,35 @@ void __OSGetIOSRev(OSIOSRev *rev)
     rev->field_0x5 = (unsigned char)(((b >> 12) & 0xF) * 10 + ((b >> 16) & 0xF));
     t = b;
     rev->field_0x6 = (unsigned short)(((b >> 8) & 0xF) * 10 + (t & 0xF) + 2000);
+}
+
+extern unsigned long OSGetArenaHi(void);
+extern unsigned long OSGetArenaLo(void);
+void ClearArena(void)
+{
+    unsigned long size;
+
+    if (OSGetResetCode() >> 31) {
+        size = OSGetArenaHi() - OSGetArenaLo();
+        ClearMEM2Area(OSGetArenaLo(), size);
+        return;
+    }
+    if (__OSRebootParams.p3 == 0) {
+        ClearMEM2Area(OSGetArenaLo(), OSGetArenaHi() - OSGetArenaLo());
+        return;
+    }
+    if (__OSRebootParams.p3 & 0x30000000) {
+        ClearMEM2Area(OSGetArenaLo(), OSGetArenaHi() - OSGetArenaLo());
+        return;
+    }
+    if (OSGetArenaLo() >= __OSRebootParams.p3) {
+        if (OSGetArenaHi() <= __OSRebootParams.p3) {
+            ClearMEM2Area(OSGetArenaLo(), OSGetArenaHi() - OSGetArenaLo());
+            return;
+        }
+        ClearMEM2Area(OSGetArenaLo(), __OSRebootParams.p3 - OSGetArenaLo());
+    }
+    ClearMEM2Area((unsigned long)__OSRebootParams.p4, OSGetArenaHi() - (unsigned long)__OSRebootParams.p4);
 }
 
 int InquiryCallback(int result, unsigned int *params)
@@ -1806,10 +1837,10 @@ int Utf16ToArg(unsigned char *dst, const unsigned char *src) {
 extern unsigned long wcslen(const void*);
 int Utf16ToArg(unsigned char *dst, const unsigned char *src);
 int PackInstallerArgs(unsigned char *buf, int argc, char **argv) {
-    int i;
     int n;
     int g;
     unsigned char *p;
+    char **a;
 
     memset(buf, 0, 0x2000);
     if (argc == 0) {
@@ -1817,20 +1848,21 @@ int PackInstallerArgs(unsigned char *buf, int argc, char **argv) {
     } else {
         n = argc;
         p = buf + 0x2000;
+        a = argv + argc;
         while (n - 1 >= 0) {
-            int idx = n - 1;
-            if (idx % 2 != 0) {
-                char *s = (char*)argv[idx];
+            n--;
+            a--;
+            if (n % 2 != 0) {
+                char *s = *a;
                 p -= strlen(s) + 1;
                 strcpy((char*)p, s);
-                argv[idx] = (char*)(p - buf);
+                *a = (char*)(p - buf);
             } else {
-                unsigned short *s = (unsigned short*)argv[idx];
+                unsigned short *s = (unsigned short*)*a;
                 p -= wcslen(s) * 4 + 1;
                 Utf16ToArg(p, (const unsigned char*)s);
-                argv[idx] = (char*)(p - buf);
+                *a = (char*)(p - buf);
             }
-            n--;
         }
         g = (p - buf) & ~3;
         {
@@ -1912,8 +1944,8 @@ int __OSBootDol(int arg1, unsigned int arg2, char **argv)
     char buf[0x20];
     char **p;
     char **nargv;
-    int argc;
     int i;
+    int argc;
 
     OSGetSaveRegion(&start, &end);
     sprintf(buf, lbl_805570A0, arg1);
