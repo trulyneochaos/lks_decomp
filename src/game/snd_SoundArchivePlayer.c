@@ -492,26 +492,19 @@ int fn_8028FB44(char *self, char *sound, int *fileId, int *a, char **fileStream,
     if (fileStream == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x63f, lbl_8047D2B8 + 0x688);
     }
-    data = fn_8028E04C((S8028E04C *)*(void **)(self + 0x24), *fileId);
-    if (data == 0) {
+    if (fn_8028E04C((S8028E04C *)*(void **)(self + 0x24), *fileId) == 0) {
         return 4;
     }
-    off = startOffset;
+    offType = 0;
+    off = 0;
     switch (startOffsetType) {
     case 0:
-        offType = 0;
-        off = startOffset;
-        break;
-    case 1:
         offType = 1;
         break;
-    case 2:
-        offType = 0;
-        off = startOffset;
+    case 1:
         break;
     default:
-        offType = 0;
-        off = 0;
+        off = startOffset;
         break;
     }
     if (fn_8029D048(sound, *a, *fileId, *fileStream, data, off, offType, self + 0x24) == 0) {
