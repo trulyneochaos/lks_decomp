@@ -7,6 +7,7 @@ extern char lbl_80473AA8[];
 extern const char *lbl_80555040;
 typedef struct { int n[4]; } NameTbl4;
 extern NameTbl4 lbl_80473A48;
+#define PTR_473A48 ((NameTbl4 *)0x80473A48)
 extern NameTbl4 lbl_80473AA8_;
 extern int lbl_805575D8;
 extern int lbl_805575DC;
@@ -21,10 +22,11 @@ int fn_80203EC8(char *self)
 {
     char out[0x40];
     char out2[0x40];
-    NameTbl4 t;
+    NameTbl4 t, t2;
+    int *q;
     int i;
-    void *obj;
     int n;
+    void *obj;
     float val;
 
     i = *(int *)self;
@@ -40,6 +42,8 @@ int fn_80203EC8(char *self)
         OSReport(lbl_80555040);
         n = 0;
     }
+    q = (int *)0;
+    (void)q;
     fn_800AEE70();
     obj = fn_800B3CE4(n);
     if (obj == 0) {
@@ -49,8 +53,8 @@ int fn_80203EC8(char *self)
         val = *(float *)(self + 0xc);
     } else {
         i = *(int *)(self + 8);
-        t = lbl_80473A48;
-        sprintf(out2, lbl_8049D6D8, t.n[i]);
+        t2 = lbl_80473A48;
+        sprintf(out2, lbl_8049D6D8, t2.n[i]);
         if (lbl_805575D8 != 0) {
             ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, out2);
         }
