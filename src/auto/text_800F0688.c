@@ -21,7 +21,7 @@ extern int fn_800F0494(void *, void *);
 extern void dtor_80068304(void *, int);
 extern char lbl_804D6FBC[];
 #pragma use_lmw_stmw on
-int fn_800F0688(char *self, int *arg)
+int fn_800F0688_old(char *self, int *arg)
 {
     char *mgr;
     int result;
