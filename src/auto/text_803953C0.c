@@ -28,9 +28,10 @@ static inline void vec_remove_hi(Vec *v, unsigned int val)
     {
         unsigned int *p = v->data + idx;
         unsigned int k;
+        int j = idx;
         for (k = idx; k < n - 1; k++) {
-            *p = p[1];
-            p++;
+            *(v->data + j) = *(v->data + j + 1);
+            j++;
         }
     }
     v->count = n - 1;
