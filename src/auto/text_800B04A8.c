@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+typedef struct Vec { float x, y, z; } Vec;
 class IVObj {
 public:
     virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0;
