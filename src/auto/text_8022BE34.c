@@ -25,7 +25,7 @@ int fn_8022BE34(char *self)
     char *entry;
     int flag;
     char *unk;
-    unsigned char st;
+    int st;
 
     if (fn_8022AEF0(self) == 0) {
         return -1;
