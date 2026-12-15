@@ -3256,16 +3256,10 @@ extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
 static inline int find80437E80(unsigned int *table, int key, int val)
 {
-    unsigned int *p = table;
     int i;
-    for (i = 0; i < 0x25; i++) {
-        if (p[0] == key && p[1] == val)
+    for (i = 0; i < 0x25; i++, table += 4) {
+        if (table[0] == key && table[1] == val)
             return i;
-        i++;
-        p += 4;
-        if (p[0] == key && p[1] == val)
-            return i;
-        p -= 4;
     }
     return -1;
 }
