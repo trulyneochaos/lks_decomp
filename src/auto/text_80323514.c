@@ -22,3 +22,53 @@ static void CheckValidLight(const void *p)
     if (!ok1 && !ok2 && !ok3 && !ok4 && !ok5 && !ok6 && !ok7)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
 }
+
+void fn_80323514(char *self, char *setting)
+{
+    unsigned char *light;
+    unsigned int j;
+    unsigned int i;
+    int num;
+    int sel;
+    int one;
+
+    if (!fn_80315E6C()) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fa, lbl_8048C9C8 + 0x93);
+    }
+    light = lbl_804E5240 + (lbl_804E5240[2] | (lbl_804E5240[3] << 8)) * 0x30 + 0x34;
+    CheckValidLight(light);
+    ApplyViewMtx__Q34nw4r3g3d12LightSettingFRCQ34nw4r4math5MTX34Ul(self, light, *(unsigned short *)setting);
+
+    *(int *)(self + 0x10) = -1;
+    *(int *)(self + 0x14) = 0;
+    *(int *)(self + 0x18) = 0;
+    *(int *)(self + 0x1c) = 0;
+    *(int *)(self + 0x20) = 0;
+    *(signed char *)(self + 0x2b) = -1;
+    *(signed char *)(self + 0x2a) = -1;
+    *(signed char *)(self + 0x29) = -1;
+    *(signed char *)(self + 0x28) = -1;
+    *(signed char *)(self + 0x27) = -1;
+    *(signed char *)(self + 0x26) = -1;
+    *(signed char *)(self + 0x25) = -1;
+    *(signed char *)(self + 0x24) = -1;
+
+    sel = 0;
+    num = 0;
+    j = 0;
+    one = 1;
+    while (sel < 8) {
+        if (num < *(unsigned short *)self) {
+            char *l = *(char **)(self + 4) + j;
+            if (*(unsigned int *)l & 4) {
+                *(signed char *)(self + 0x24 + sel) = 0;
+                GXLoadLightObjImm(l + 4, one << sel);
+            }
+            sel++;
+            j += 0x44;
+            num++;
+        } else {
+            break;
+        }
+    }
+}
