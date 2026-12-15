@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 extern int fn_8019BAA0(void);
 extern void *fn_8019B69C(void *, int);
@@ -41,7 +42,6 @@ void fn_801915D4(char *self, int arg, void *arg2)
     table2[4] = fn_8019B69C(h, 0xd8);
     table2[5] = fn_8019B69C(h, 0xd9);
     obj = fn_8019B69C(h, 0xda);
-    (void)obj;
 
     if (*(unsigned char *)(self + fn_80191284(self + 0x18) * 0x55c + 0x1b28) != 0) {
         obj = table[*(int *)(self + fn_80191284(self + 0x18) * 0x55c + 0x1b08)];
@@ -64,4 +64,5 @@ void fn_801915D4(char *self, int arg, void *arg2)
     fn_8009CF94(font, 0);
     fn_8019EB78(h, obj);
     fn_8019EBF8(h);
+    (void)a;
 }
