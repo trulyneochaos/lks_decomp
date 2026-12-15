@@ -89,6 +89,20 @@ static inline int IsValidPtrIf(const void *p)
 // --- auto/text_803060EC.c
 #pragma push
 extern char lbl_8048A448[];
+#pragma cplusplus on
+extern "C" void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *self, int flag, bool b);
+void fn_80305D14(unsigned char *self)
+{
+    int i;
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x4a, lbl_8048A4CF + 0x12, self);
+    for (i = 0; i < ((int *)self)[4]; i++) {
+        ((unsigned short *)((unsigned char *)(((unsigned long *)self)[5])))[i] = 0x8000;
+    }
+    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+}
+#pragma cplusplus reset
+
 void *fn_803060BC(void *p)
 {
     return (char *)(*(void *(**const *)(void *))p)[5](p) + 4;
@@ -209,15 +223,6 @@ void* dtor_80306738(void* p)
         }
     }
     return p;
-}
-
-void fn_80306EA8(unsigned char *self)
-{
-    int i;
-    if (!IsValidPtrIf(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xf8, lbl_8048A4CF + 0x12, self);
-    for (i = 0; i < *(int *)(self + 0x18); i++)
-        ((void (*)(unsigned char *, int))((void **)*(void ***)self)[0x10])(self, i);
 }
 
 #pragma cplusplus reset
@@ -380,7 +385,7 @@ void fn_80309CF4(void **srcp, void *dst)
                 *(float *)((char *)dd + 0x10) = *(float *)((char *)pp + 0x14);
                 *(float *)((char *)dd + 0x14) = *(float *)((char *)pp + 0x18);
                 *(float *)((char *)dd + 0x18) = *(float *)((char *)pp + 0x1c);
-                t = (*dd & ~mask) | (*p & mask);
+                t = (*(unsigned int *)((char *)dd + 0) & ~mask) | (*p & mask);
                 *(unsigned int *)((char *)d + off) = t;
             }
         }
