@@ -23,6 +23,7 @@ void fn_802AF9E8(char *self)
     float m[12];
     float a[3], b[3], c[3];
 
+
     mgr = fn_80186BE4();
     v[0] = fn_801870AC(mgr, *(short *)(self + 0x10));
     v[1] = fn_801870AC(mgr, *(short *)(self + 0x12));
@@ -32,21 +33,21 @@ void fn_802AF9E8(char *self)
     fl[1] = *(unsigned char *)(self + 0x181);
     if (obj != 0) {
         (*(void (**)(void *))(*(char **)obj + 0xcc))(obj);
-        fn_8007EFE8(0);
-        (*(void (**)(void *))(*(char **)obj + 0xee))(obj);
-        fn_8007F12C(0);
+        fn_8007EFE8();
+        (*(void (**)(void *))(*(char **)obj + 0xcc))(obj);
+        fn_8007F12C();
         for (i = 0; i < 2; i++) {
             if (fl[i] != 0) {
                 if (v[i] != 0) {
                     if ((*(int (**)(void *, void *, void *))(*(char **)obj + 0x54))(obj, m, *(void **)(lbl_805566B8 + i * 4)) != 0) {
-                        fn_80090B8C(*(int *)m, a, b, c);
+                        fn_80090B8C((int)m, a, b, c);
                         (*(void (**)(void *, void *))(*(char **)v[i] + 0x2c))(v[i], a);
                         (*(void (**)(void *, void *))(*(char **)v[i] + 0x38))(v[i], b);
                         if ((*(int (**)(void *))(*(char **)v[i] + 0xcc))(v[i]) != 0) {
                             (*(void (**)(void *))(*(char **)v[i] + 0xcc))(v[i]);
-                            fn_8007EFE8(0);
-                            (*(void (**)(void *))(*(char **)v[i] + 0xee))(v[i]);
-                            fn_8007F12C(0);
+                            fn_8007EFE8();
+                            (*(void (**)(void *))(*(char **)v[i] + 0xcc))(v[i]);
+                            fn_8007F12C();
                         }
                     }
                 }
