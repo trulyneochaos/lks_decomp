@@ -198,6 +198,10 @@ public:
 #pragma cplusplus reset
 extern int strncmp(const void* a, const void* b, unsigned long n);
 extern void *memset(void *, int, unsigned long);
+extern int GXGetTexObjWrapS(void *);
+extern int GXGetTexObjWrapT(void *);
+extern void GXInitTexObjWrapMode(void *, int, int);
+extern void InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl(void *, void *, int);
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern void MEMFreeToAllocator(void *, void *);
 extern void *MEMAllocFromAllocator(void *, int);
@@ -640,6 +644,54 @@ void fn_80442D7C(void *dst, unsigned char *self, unsigned int index)
         *(float *)dst = 0.0f;
         *(float *)((char *)dst + 4) = 0.0f;
     }
+}
+
+extern char lbl_804D3268[];
+extern char *strncpy(char *, const char *, unsigned int);
+extern "C" void *fn_80442E8C(char *self, char *config)
+{
+    char *node1;
+    char *node2;
+    float zero;
+
+    zero = lbl_80495DE8;
+    node1 = self + 0x14;
+    node2 = self + 0x20;
+    *(int *)(self + 0x14) = 0;
+    *(int *)(self + 0x18) = 0;
+    *(int *)(self + 0x20) = 0;
+    *(int *)(self + 0x24) = 0;
+    *(int *)(self + 0x4) = 0;
+    *(int *)(self + 0x8) = 0;
+    *(void **)self = lbl_804D3268;
+    *(int *)(self + 0x10) = 0;
+    *(char **)(self + 0x14) = node1;
+    *(char **)(self + 0x18) = node1;
+    *(int *)(self + 0x1c) = 0;
+    *(char **)(self + 0x20) = node2;
+    *(char **)(self + 0x24) = node2;
+    *(float *)(self + 0x4c) = zero;
+    *(float *)(self + 0x50) = zero;
+    *(int *)(self + 0xc) = 0;
+    *(int *)(self + 0x28) = 0;
+    *(unsigned char *)(self + 0xd0) = 0;
+    *(unsigned char *)(self + 0xcc) = *(unsigned char *)(config + 0x9);
+    strncpy(self + 0xb4, config + 0xc, 0x10);
+    strncpy(self + 0xc4, config + 0x1c, 8);
+    *(float *)(self + 0x2c) = *(float *)(config + 0x24);
+    *(float *)(self + 0x30) = *(float *)(config + 0x28);
+    *(float *)(self + 0x34) = *(float *)(config + 0x2c);
+    *(float *)(self + 0x38) = *(float *)(config + 0x30);
+    *(float *)(self + 0x3c) = *(float *)(config + 0x34);
+    *(float *)(self + 0x40) = *(float *)(config + 0x38);
+    *(float *)(self + 0x44) = *(float *)(config + 0x3c);
+    *(float *)(self + 0x48) = *(float *)(config + 0x40);
+    *(float *)(self + 0x4c) = *(float *)(config + 0x44);
+    *(float *)(self + 0x50) = *(float *)(config + 0x48);
+    *(unsigned char *)(self + 0xcd) = *(unsigned char *)(config + 0xa);
+    *(unsigned char *)(self + 0xce) = *(unsigned char *)(config + 0xa);
+    *(unsigned char *)(self + 0xcf) = *(unsigned char *)(config + 0x8);
+    return self;
 }
 
 #pragma cplusplus reset
