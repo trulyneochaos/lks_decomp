@@ -2413,6 +2413,47 @@ int l2cu_find_lcb_by_state(int id);
 
 void RFCOMM_Init(void);
 
+extern const char lbl_804CD2C8[];
+void RFCOMM_ParNegReq(unsigned char *, int, unsigned short);
+void rfc_check_mcb_active(unsigned char *);
+void port_release_port(unsigned char *);
+void PORT_StartCnf(unsigned char *p_params, unsigned int result)
+{
+    extern const char lbl_804CD2B0[];
+    unsigned char *p;
+    int i;
+    int found = 1;
+    if (rfc_cb[0x414] >= 4)
+        ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x90003, lbl_804CD2B0, result);
+    p = rfc_cb + 0x68;
+    for (i = 0; i < 5; i++, p += 0xa4) {
+        if (*(unsigned int *)(p + 0x6c) == (unsigned int)p_params) {
+            found = 0;
+            if (result == 0) {
+                RFCOMM_ParNegReq(p_params, p[0xd], *(unsigned short *)(p + 0x12));
+            } else {
+                if (rfc_cb[0x414] >= 2)
+                    ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x90001, lbl_804CD2C8, result);
+                if (result == 4)
+                    p[0xe] = 0x18;
+                else
+                    p[0xe] = 0xc;
+                ((void (*)(unsigned char *))rfc_release_multiplexer_channel)(p_params);
+                *(unsigned int *)(p + 0x6c) = 0;
+                if (*(void (**)(unsigned int, unsigned char))(p + 0x8c) != 0) {
+                    if (*(unsigned int *)(p + 0x88) & 0x8000)
+                        (*(void (**)(unsigned int, unsigned char))(p + 0x8c))(0x8000, p[0]);
+                }
+                if (*(void (**)(unsigned int, unsigned char))(p + 0x90) != 0)
+                    (*(void (**)(unsigned int, unsigned char))(p + 0x90))(0xc, p[0]);
+                port_release_port(p);
+            }
+        }
+    }
+    if (found)
+        rfc_check_mcb_active(p_params);
+}
+
 void PORT_StartInd(void *self)
 {
     unsigned char *entry;
@@ -2458,6 +2499,77 @@ void PORT_ParNegCnf(unsigned char *p_port, unsigned int dlci, unsigned int mtu, 
             RFCOMM_DlcEstablishReq(p_port, p[0xd], *(unsigned short *)(p + 0x12));
     }
 }
+
+extern const char lbl_804CD388[];
+#pragma push
+extern const char lbl_804CD388[];
+void RFCOMM_PortNegReq(unsigned char *, unsigned int, int);
+void RFCOMM_ControlReq(unsigned char *, unsigned int, int);
+void rfc_timer_stop(int);
+#pragma push
+void PORT_DlcEstablishCnf(unsigned char *p_mcb, unsigned int dlci, int mtu, int result)
+{
+    unsigned char *p = port_find_mcb_dlci_port(p_mcb, dlci);
+    if (rfc_cb[0x414] >= 4)
+        ((void (*)(int, const char *, unsigned char *, unsigned int, int))LogMsg_3)(0x90003, lbl_804CD388, p_mcb, dlci, mtu);
+    if (p == 0)
+        return;
+    if (result != 0) {
+        p[0xe] = 0xc;
+        port_rfc_closed(p, 0xc);
+        return;
+    }
+    if (dlci != 0 && dlci < *(unsigned short *)(p + 0x14))
+        *(unsigned short *)(p + 0x14) = dlci;
+    rfc_timer_stop((int)p_mcb);
+    if (*(void (**)(unsigned int, unsigned char))(p + 0x8c) != 0) {
+        if (*(unsigned int *)(p + 0x88) & 0x200)
+            (*(void (**)(unsigned int, unsigned char))(p + 0x8c))(0x200, p[0]);
+    }
+    if (*(void (**)(unsigned int, unsigned char))(p + 0x90) != 0)
+        (*(void (**)(unsigned int, unsigned char))(p + 0x90))(0, p[0]);
+    p[2] = 2;
+    if (*(unsigned short *)(p + 0x4) == 0x1103 || *(unsigned short *)(p + 0x4) == 0x1111) {
+        if (*(unsigned short *)(p + 0x4) == 0x1103)
+            RFCOMM_PortNegReq(*(unsigned char **)(p + 0x6c), p[0xd], 0);
+        else
+            RFCOMM_ControlReq(*(unsigned char **)(p + 0x6c), p[0xd], (int)(p + 0x5a));
+    }
+}
+#pragma pop
+void PORT_PortNegInd(unsigned char *p_mcb, unsigned int dlci, unsigned char *p_pars, unsigned int param_mask)
+{
+    extern const char lbl_804CD3B8[];
+    extern unsigned char *port_find_dlci_port(unsigned int);
+    extern void RFCOMM_PortNegRsp(char *, int, int, int);
+    unsigned char *p_port = port_find_mcb_dlci_port(p_mcb, dlci);
+    unsigned char *q;
+    if (rfc_cb[0x414] >= 4)
+        ((void (*)(int, const char *))LogMsg_0)(0x90003, lbl_804CD3B8);
+    if (p_port == 0) {
+        q = port_find_dlci_port(dlci);
+        p_port = q;
+        if (q == 0) {
+            q = port_find_dlci_port(dlci);
+            p_port = q;
+        } else {
+            int i;
+            for (i = 0; i < 9; i++)
+                q[0x51 + i] = p_pars[i];
+            RFCOMM_PortNegRsp((char *)p_mcb, dlci, (int)p_pars, 0);
+            return;
+        }
+    }
+    ((unsigned char *)(p_mcb))[dlci + 0x24] = p_port[0];
+    {
+        int i;
+        for (i = 0; i < 9; i++)
+            p_port[0x51 + i] = p_pars[i];
+    }
+    RFCOMM_PortNegRsp((char *)p_mcb, dlci, (int)p_pars, param_mask);
+}
+
+#pragma pop
 
 extern const char lbl_804CD278[];
 void PORT_PortNegCnf(unsigned char *self, unsigned int index, unsigned int param_3, unsigned int param_4)
