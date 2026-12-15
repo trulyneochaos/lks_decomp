@@ -61,10 +61,8 @@ static inline int fn_80373B98_check(void *p, int line)
     int r9 = 1;
     int t;
 
-    if ((a & 0xFF000000) == 0x80000000)
-        goto ok;
-    if ((a & 0xFF800000) == 0x81000000)
-        goto ok;
+    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
+        return 1;
     if ((a & 0xF8000000) != 0x90000000)
         r9 = 0;
     if (r9 != 0)
@@ -136,20 +134,19 @@ unsigned int fn_80373B98(char *self)
                 if (*(char **)(node + 0xc8) != self) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x45, lbl_80491764 + 0x4c);
                 }
-                if (*(int *)(node + 0xc) != 1)
-                    continue;
-                *(unsigned short *)(self + 0x50) = *(unsigned short *)(self + 0x50) - 1;
-                (*(void (**)(void *))(*(char **)(node + 0x1c) + 0xc))(node);
-                *(int *)(node + 0xc) = 2;
-                if (*(int *)(node + 0x10) == 0)
-                    (*(void (**)(void *))(*(char **)(node + 0x1c) + 8))(node);
-                count++;
+                if (*(int *)(node + 0xc) == 1) {
+                    *(unsigned short *)(self + 0x50) = *(unsigned short *)(self + 0x50) - 1;
+                    (*(void (**)(void *))(*(char **)(node + 0x1c) + 0xc))(node);
+                    *(int *)(node + 0xc) = 2;
+                    if (*(int *)(node + 0x10) == 0)
+                        (*(void (**)(void *))(*(char **)(node + 0x1c) + 8))(node);
+                    count = count + 1;
+                }
             }
         }
     }
     return count;
 }
-
 // --- auto/text_80373D60.c
 #pragma push
 
