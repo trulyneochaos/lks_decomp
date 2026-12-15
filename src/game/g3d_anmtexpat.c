@@ -26,7 +26,15 @@ static inline int IsValidPtrAT(const void *p)
 
 // --- auto/text_80301450.c
 #pragma push
-extern void Panic__Q24nw4r2dbFPCicaPCciPCce(void);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, int, int);
+extern char lbl_80489DFF[];
+#pragma pop
+#define ISVALID3(v) ((((v) & 0xFF000000u) == 0x80000000u) || (((v) & 0xFF800000u) == 0x81000000u) || \
+    (((v) & 0xF8000000u) == 0x90000000u) || (((v) & 0xFF000000u) == 0xC0000000u) || \
+    (((v) & 0xFF800000u) == 0xC1000000u) || (((v) & 0xF8000000u) == 0xD0000000u) || \
+    (((v) & 0xFFFFC000u) == 0xE0000000u))
+#pragma push
 #pragma pop
 
 // --- auto/text_803015A0.c
