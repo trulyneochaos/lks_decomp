@@ -4,7 +4,6 @@
 
 extern void *fn_8019BAA0(void);
 extern void *fn_8023E494(void);
-extern int fn_8024291C(void *);
 extern int fn_80271B5C(void *, int, int, int, int, int, int);
 extern int fn_80191284(void *);
 extern void fn_80272558(void *, int, int);
