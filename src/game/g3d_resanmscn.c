@@ -193,7 +193,7 @@ void *fn_8032D984(void *, unsigned int);
 #pragma use_lmw_stmw on
 void *fn_8032E224(void *self, unsigned int idx)
 {
-    char *res = *(char **)self;
+    char *res;
     char *tbl;
     int ok;
     unsigned int flags;
@@ -202,9 +202,10 @@ void *fn_8032E224(void *self, unsigned int idx)
     void *ret;
     int r4, r5, r7, r8, r9, r10;
 
-    if (res == 0) {
+    if (*(void **)self == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x11c, lbl_8048D698 + 0x12);
     }
+    res = *(char **)self;
     if (*(unsigned short *)(res + 0x44) <= idx) {
         return *(void **)fn_8032D984((char *)&ret - 4, 0);
     }
