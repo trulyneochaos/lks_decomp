@@ -346,6 +346,24 @@ void fn_80306FE8(char *self)
 extern float lbl_8055E3C0;
 #pragma optimize_for_size on
 #pragma inline_depth off
+#pragma cplusplus on
+struct G3dAnmObj {
+    virtual void unk0();
+    virtual void unk1();
+    virtual void unk2();
+    virtual void unk3();
+    virtual void unk4();
+    virtual void unk5();
+    virtual void unk6();
+    virtual void unk7();
+    virtual void unk8();
+    virtual void unk9();
+    virtual void unk10();
+    virtual void unk11();
+    virtual void unk12();
+    virtual void unk13();
+};
+#pragma cplusplus reset
 static inline int IsValidPtrIfY(const void *p)
 {
     unsigned long v = (unsigned long)p;
@@ -373,12 +391,11 @@ extern float lbl_8055E3C4;
 #pragma inline_depth off
 float fn_803075E4(unsigned char *self)
 {
-    int *p = (int *)(self + 0x18);
     int i;
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x13f, lbl_8048A4CF + 0x12, self);
-    for (i = 0; i < p[0]; ++i) {
-        void *obj = ((void **)p[1])[i];
+    for (i = 0; i < ((int *)self)[6]; ++i) {
+        void *obj = ((void **)((int *)self)[7])[i];
         if (obj)
             (*(void (**)(void *))((char *)*(void **)obj + 0x2c))(obj);
     }
