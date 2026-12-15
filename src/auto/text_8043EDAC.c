@@ -146,7 +146,7 @@ extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkLi
 extern void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
 extern float lbl_80495DB4;
-extern void *lbl_804D3190;
+extern char lbl_804D3190[];
 extern char lbl_804D3220[];
 extern void __destroy_arr(void *, void *, int, int);
 extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(int *, int);
@@ -296,6 +296,47 @@ extern "C" void *fn_8043EF4C(char *self)
     *(unsigned char *)(self + 0x20) = 0;
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8043EF94(void *self, int flag)
+{
+    if (self != 0) {
+        *(void **)self = lbl_804D3190;
+        if (*(void **)((char *)self + 0x14) != 0) {
+            __dt__Q36nw4hbm3lyt14GroupContainerFv(*(void **)((char *)self + 0x14), -1);
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x14));
+        }
+        if (*(void **)((char *)self + 0x10) != 0) {
+            if (*(unsigned char *)(*(char **)((char *)self + 0x10) + 0xd0) == 0) {
+                (*(void (**)(void *, int))(**(char ***)((char *)self + 0x10) + 8))(*(void **)((char *)self + 0x10), -1);
+            }
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x10));
+        }
+        {
+            char *node = *(char **)((char *)self + 0x8);
+            char *end = (char *)self + 0x8;
+            while (node != end) {
+                char *curr = node;
+                node = *(char **)node;
+                {
+                    void *it = curr;
+                    Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char *)self + 0x4, &it);
+                }
+                curr -= 4;
+                (*(void (**)(char *))(*(char **)curr + 8))(curr);
+                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], curr);
+            }
+        }
+        if ((char *)self + 0x4 != 0) {
+            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((int *)((char *)self + 0x4), 0);
+        }
+        if (flag > 0) {
+            __dl__FPv(self);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -378,32 +419,36 @@ void fn_8043F628(float *out, unsigned char *src)
 #pragma cplusplus on
 extern "C" float fn_80447F48(float x);
 extern "C" float fn_80447ED4(float x);
+#pragma cplusplus on
+extern float lbl_80495DB8[];
 extern "C" void fn_8043FA58(float *out, float *in)
 {
-    float a = fn_80447F48(0.5f);
-    float s = a * 0.5f;
-    float c = fn_80447ED4(0.0f);
+    float c = fn_80447F48(lbl_80495DB8[5] * in[2]);
+    float half = lbl_80495DB8[5];
+    float zero = lbl_80495DB8[4];
+    float a = half * c;
+    float b = fn_80447ED4(lbl_80495DB8[5] * in[2]);
     float in0 = in[0];
     float in1 = in[1];
     float in2 = in[2];
     float in3 = in[3];
     float in4 = in[4];
-    float w11 = s * in3;
-    float w12 = -c * in4;
-    float w22 = s * in4;
-    float w21 = c * in3;
+    float w11 = a * in3;
+    float w12 = -b * in4;
+    float w22 = a * in4;
+    float w21 = b * in3;
     out[0] = w11;
     out[4] = w12;
-    out[8] = 0.0f;
+    out[8] = zero;
     out[0x10] = w21;
     out[0x14] = w22;
-    out[0x18] = 0.0f;
+    out[0x18] = zero;
     out[3] = w12 * -in2 + (in0 + in1);
-    out[7] = w21 * -in2 + (in1 + in4 * 0.0f);
-    out[0x20] = 0.0f;
-    out[0x24] = 0.0f;
-    out[0x28] = 1.0f;
-    out[0x2c] = 0.0f;
+    out[7] = w21 * -in2 + (in1 + zero * in4);
+    out[0x20] = zero;
+    out[0x24] = zero;
+    out[0x28] = lbl_80495DB8[6];
+    out[0x2c] = zero;
 }
 #pragma cplusplus reset
 
@@ -800,20 +845,24 @@ void PSMTXConcat(const void *, const void *, void *);
 void PSMTXCopy(const void *, void *);
 void GXLoadPosMtxImm(const void *, unsigned int);
 void GXSetCurrentMtx(unsigned int);
+#pragma cplusplus on
 extern "C" void fn_80443BE0(char *root, char *self)
 {
     float mtx[3][4];
+    float d;
 
     if (self[0x50] & 1) {
-        PSMTXConcat(self + 0x4, root + 0x84, mtx);
-        if (!(*(float *)(self + 0x40) - *(float *)(self + 0x38) <= lbl_80495DE8)) {
+        PSMTXConcat(self + 4, root + 0x84, mtx);
+        d = *(float *)(self + 0x40) - *(float *)(self + 0x38);
+        if (!(d <= lbl_80495DE8)) {
             mtx[0][3] = -mtx[0][3];
             mtx[1][3] = -mtx[1][3];
             mtx[2][3] = -mtx[2][3];
         }
         GXLoadPosMtxImm(mtx, 0);
     } else {
-        if (!(*(float *)(self + 0x40) - *(float *)(self + 0x38) <= lbl_80495DE8)) {
+        d = *(float *)(self + 0x40) - *(float *)(self + 0x38);
+        if (!(d <= lbl_80495DE8)) {
             PSMTXCopy(root + 0x84, mtx);
             mtx[0][3] = -mtx[0][3];
             mtx[1][3] = -mtx[1][3];
@@ -825,9 +874,6 @@ extern "C" void fn_80443BE0(char *root, char *self)
     }
     GXSetCurrentMtx(0);
 }
-
-#pragma cplusplus on
-#pragma cplusplus reset
 static int mod3(int v)
 {
     return v % 3;
