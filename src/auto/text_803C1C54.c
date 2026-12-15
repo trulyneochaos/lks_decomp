@@ -2166,6 +2166,16 @@ void GXInitTexObjUserData(unsigned int *object, unsigned int value) {
     object[4] = value;
 }
 
+typedef struct {
+    unsigned int mode0;
+    unsigned int mode1;
+    unsigned int mode2;
+    unsigned int mode3;
+    void* image;
+    unsigned char flag1e;
+    unsigned char flag1f;
+    unsigned short size;
+} GXTexObj;
 void* GXGetTexObjUserData(void* p) {
     return *(void**)((char*)p + 0x10);
 }
