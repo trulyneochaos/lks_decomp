@@ -184,7 +184,7 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
                 Conv c;
                 c.u.lo = ((Font *)fn_80448550(w))->width(ch) ^ 0x80000000;
                 c.u.hi = 0x43300000;
-                x += (float)(c.d - bias) * scale;
+                x += (float)((float)(c.d - bias) * scale);
             }
             r->left = r->left > x ? x : r->left;
             r->right = r->right < x ? x : r->right;
