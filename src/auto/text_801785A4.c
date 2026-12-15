@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
     const char *names[4];
-} ArgumentTypeNames __attribute__((aligned(4)));
+} ArgumentTypeNames;
 extern const ArgumentTypeNames lbl_8046D4C0;
 
 extern char lbl_8049D6D8[], lbl_8049D6C8[], *lbl_80555040;
