@@ -1974,23 +1974,23 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
 {
     unsigned short enc = FontEncode;
     unsigned int size;
+    void* tmp;
 
-    if (enc != 0xffff)
-        goto load;
-    switch (*(int*)0x800000CC) {
-    case 0:
-        enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
-        FontEncode = enc;
-        break;
-    case 1:
-    case 2:
-    default:
-        enc = 0;
-        FontEncode = enc;
-        break;
+    if (enc == 0xffff) {
+        switch (*(int*)0x800000CC) {
+        case 0:
+            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            FontEncode = enc;
+            break;
+        case 1:
+        case 2:
+        default:
+            enc = 0;
+            FontEncode = enc;
+            break;
+        }
+        ParseString = (void (*)(void))ParseStringS;
     }
-    ParseString = (void (*)(void))ParseStringS;
-load:
     switch ((unsigned short)enc) {
     case 0:
         FontDataAnsi_80557D9C = (unsigned short*)font;
@@ -2006,9 +2006,9 @@ load:
         FontDataAnsi_80557D9C = (unsigned short*)font;
         size = ReadFont(font, 0);
         if (size != 0) {
-                    unsigned short* sjis = (unsigned short*)((unsigned char*)FontDataAnsi_80557D9C + size);
-        FontDataSjis_80557D98 = sjis;
-        size += ReadFont((OSFontHeader*)sjis, 1);
+            tmp = (unsigned char*)FontDataAnsi_80557D9C + size;
+            FontDataSjis_80557D98 = (unsigned short*)tmp;
+            size += ReadFont(tmp, 1);
         }
         break;
     default:
