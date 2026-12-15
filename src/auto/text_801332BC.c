@@ -22,19 +22,30 @@ typedef struct Unk801332BC_Node {
     void *next;
 } Unk801332BC_Node;
 
+typedef struct Unk801332BC_Slot {
+    short unk0;
+    short unk2;
+    void *unk4;
+    void *unk8;
+    void *unkc;
+} Unk801332BC_Slot;
+
 typedef struct Unk801332BC {
     unsigned char pad[4];
     void *ctx;
     unsigned char pad1[0xc];
     void *unk10;
-    unsigned char buf[0xd8];
-    void *unkf4;
-    unsigned short id;
+    unsigned char pad2[4];
+    unsigned char buf[0xe0];
+    Unk801332BC_Node *unkf4;
+    unsigned char buf2[0xc];
+    short unk108;
     unsigned char pad3[2];
-    unsigned short unk11c;
+    short unk10c;
+    void *unk110;
+    unsigned char buf3[8];
+    Unk801332BC_Slot *unk11c;
     unsigned char pad4[8];
-    unsigned char unk124;
-    unsigned char pad5[3];
     void *unk128;
 } Unk801332BC;
 
@@ -46,7 +57,7 @@ typedef struct Unk801332BC_Base {
     void (*unk10)(Unk801332BC *self, int arg);
 } Unk801332BC_Base;
 
-extern int sprintf(char *, const char *, ...);
+extern void OSReport(const char *, ...);
 extern char lbl_80466E70[];
 unsigned short fn_80132240(void *p, unsigned short idx);
 
@@ -64,12 +75,11 @@ int fn_801332BC(Unk801332BC *self)
     if (id == 0xffff) {
         OSReport("%s", lbl_80466E70 + 0x43);
         OSReport("%s", lbl_80466E70 + 0x6f);
-        r = ((int (*)(void))**(void ***)self->ctx)();
+        r = 0;
         OSReport("%s", lbl_80466E70 + 0x80);
     } else {
-        self->id = id;
+        self->unk108 = id;
         self->unk11c = 0;
-        self->unk124 = 1;
         self->unk128 = cur->arg;
     }
     (void)r;
