@@ -102,6 +102,8 @@ struct GlyphUnk804559CC {
     unsigned short yOffset;
 };
 
+extern "C" float __fabsf(float);
+
 struct SUnk804559CC {
     char pad0[0x24];
     float scaleX;
