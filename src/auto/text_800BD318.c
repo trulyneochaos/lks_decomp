@@ -9,7 +9,7 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4(float *);
-    virtual void vf5();
+    virtual void vf5(float *);
     virtual void vf6(float *);
     virtual void vf7(float *);
     virtual void vf8(float *);
