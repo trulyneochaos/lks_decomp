@@ -5,7 +5,7 @@
 
 struct Quad { float v[8]; };
 struct Obj { char pad[1]; };
-extern void *fn_80122A28(char *self, int a, int type);
+extern void *fn_80122A28(void *self, int type, int a);
 extern void fn_80166494(void *q);
 extern void *fn_800EC870(char *obj, unsigned int idx);
 extern float fn_8016F998(void *v);
@@ -24,6 +24,7 @@ void fn_8026B19C(char *self)
     int i;
     int found;
 
+    found = 0;
     o = fn_80122A28(self, 2, 2);
     if (o != 0)
         o -= 0xc;
@@ -31,6 +32,7 @@ void fn_8026B19C(char *self)
         fn_801703C8(self, 0);
         return;
     }
+    p = o;
     fn_80166494(&q.v[0]);
     fn_80166494(&q.v[2]);
     fn_80166494(&q.v[4]);
@@ -39,7 +41,7 @@ void fn_8026B19C(char *self)
     fn_80166494(&r.v[2]);
     fn_80166494(&r.v[4]);
     fn_80166494(&r.v[6]);
-    p = (char *)fn_800EC870(o + 0xc, 0);
+    p = (char *)fn_800EC870(p + 0xc, 0);
     found = 0;
     if (p != 0) {
         q.v[0] = fn_8016F998(p);
