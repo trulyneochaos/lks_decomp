@@ -22,12 +22,7 @@ struct unkDataE5A58 {
 
 static void fmtE5A58(char *buf, int idx)
 {
-    char *tbl[4];
-    tbl[0] = lbl_804734A0[0];
-    tbl[1] = lbl_804734A0[1];
-    tbl[2] = lbl_804734A0[2];
-    tbl[3] = lbl_804734A0[3];
-    sprintf(buf, lbl_8049D6D8, tbl[idx]);
+    sprintf(buf, lbl_8049D6D8, lbl_804734A0[idx]);
     if (lbl_805575D8) {
         lbl_805575D8(lbl_805575DC, buf);
     }
