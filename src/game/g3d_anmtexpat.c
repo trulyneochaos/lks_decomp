@@ -66,7 +66,7 @@ int fn_803011A4(unsigned char *self, int matId)
     if (matId >= *(int *)(self + 0x10)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3c, lbl_80489DFF + 0x45, (const char *)matId);
     }
-    return (*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) & 0x4000) != 0;
+    return ((*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) >> 14) & 1) != 0;
 }
 
 const char* fn_803017F8(G3dObj* pObj) {
@@ -268,20 +268,7 @@ static inline int IsValidPtr2(const void *p)
 
 // --- auto/text_80302724.c
 #pragma push
-#pragma cplusplus on
-#pragma push
-#pragma cplusplus on
-struct G3dChild {
-    virtual void unk08() = 0;
-    virtual void unk0C() = 0;
-    virtual void unk10() = 0;
-    virtual void unk14() = 0;
-    virtual void unk18() = 0;
-    virtual void unk1C() = 0;
-    virtual void unk20() = 0;
-    virtual void unk24() = 0;
-};
-#pragma pop
+
 #pragma pop
 
 // --- auto/text_80302874.c
