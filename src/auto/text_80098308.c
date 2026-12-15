@@ -21,10 +21,10 @@ typedef struct Self {
 
 extern float fn_8007231C(void);
 extern void fn_80072780(void *out, void *in);
-extern float fn_8008F64C(const void *v);
 extern unsigned int fn_8012EDDC(void);
-extern void PSVECNormalize(void *dst, void *src);
-extern float PSVECCrossProduct(void *a, void *b, void *out);
+extern float fn_8008F64C(const Vec *v);
+extern void PSVECNormalize(const Vec *dst, Vec *src);
+extern void PSVECCrossProduct(const Vec *a, const Vec *b, Vec *out);
 extern const float lbl_80559000;
 extern const float lbl_80559030;
 extern const float lbl_8055904C;
