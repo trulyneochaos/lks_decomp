@@ -1394,21 +1394,19 @@ int ISFS_GetAttr(char* path, unsigned int* ownerId, unsigned short* groupId, uns
     char* request = 0;
     int result;
     unsigned long len;
-    void* dummy = 0;
     if (path == 0 || __fsFd_80557268 < 0 || (len = strnlen(path, 64)) == 64)
         goto invalid;
     if (ownerId == 0 || groupId == 0 || attr == 0 || ownerAcc == 0 || groupAcc == 0)
         goto invalid;
     if (othersAcc == 0) {
     invalid:
-        return -101;
+        return -0x65;
     }
     request = iosAllocAligned(hId_80558304, 0x140, 32);
     if (request == 0)
-        return -22;
+        return -0x16;
     memcpy(request, path, len + 1);
-    dummy = (void*)(((unsigned int)request + 0x5f) & ~31);
-    result = IOS_Ioctl(__fsFd_80557268, 6, request, 0x40, dummy, 0x4c);
+    result = IOS_Ioctl(__fsFd_80557268, 6, request, 0x40, (void*)(((unsigned int)request + 0x5f) & ~31), 0x4c);
     if (result == 0) {
         *ownerId = *(unsigned int*)request;
         *groupId = *(unsigned short*)(request + 4);
@@ -2283,7 +2281,7 @@ int IOS_IoctlAsync(int fd, int type, void *in, int inSize, void *out, int outSiz
             (*outp)[9] = (unsigned int)context;
             (*outp)[10] = 0;
             p[0] = 6;
-            (*outp)[2] = (unsigned int)fd;
+            p[2] = (unsigned int)fd;
         }
     }
     if (!result) {
@@ -2348,44 +2346,49 @@ int IOS_Ioctl(int fd, int type, void *in, int inSize, void *out, int outSize)
 }
 
 typedef struct IoctlvVec { unsigned int *addr; unsigned int len; } IoctlvVec;
+typedef struct IoctlvReq { unsigned int f[3]; unsigned int cmd; unsigned int numIn; unsigned int numOut; IoctlvVec *vector; } IoctlvReq;
+#pragma push
+#pragma optimize_for_size on
 int __ios_Ioctlv(void *request, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector)
 {
+    unsigned int *p;
+    IoctlvVec *v;
     int result = 0;
-    unsigned char *p;
     unsigned int i;
-    unsigned int *v;
 
-    if (!request)
-        return -4;
-    *(unsigned int *)((unsigned char *)request + 0xc) = cmd;
-    *(unsigned int *)((unsigned char *)request + 0x10) = numIn;
-    *(unsigned int *)((unsigned char *)request + 0x14) = numOut;
-    *(unsigned int *)((unsigned char *)request + 0x18) = (unsigned int)vector;
-    p = (unsigned char *)request;
-    v = vector;
-    for (i = 0; i < numOut; i++, v += 2) {
-        DCFlushRange((void *)*v, v[1]);
-        if (*v)
-            *v = (unsigned int)((unsigned char *)*v + 0x80000000);
+    if (!request) {
+        result = -4;
+    } else {
+        p = request;
+        p[3] = cmd;
+        p[4] = numIn;
+        p[5] = numOut;
+        p[6] = (unsigned int)vector;
+        v = (IoctlvVec *)vector;
+        for (i = 0; i < numOut; i++, v++) {
+            DCFlushRange((void *)v->addr, v->len);
+            if (v->addr)
+                v->addr = (unsigned int *)((unsigned char *)v->addr + 0x80000000);
+            else
+                v->addr = 0;
+        }
+        v = (IoctlvVec *)vector;
+        for (i = 0; i < numIn; i++, v++) {
+            DCFlushRange((void *)v->addr, v->len);
+            if (v->addr)
+                v->addr = (unsigned int *)((unsigned char *)v->addr + 0x80000000);
+            else
+                v->addr = 0;
+        }
+        DCFlushRange((void *)p[6], (numIn + numOut) * 8);
+        if (vector)
+            p[6] = (unsigned int)((unsigned char *)vector + 0x80000000);
         else
-            *v = 0;
+            p[6] = 0;
     }
-    v = vector;
-    for (i = 0; i < numIn; i++, v += 2) {
-        DCFlushRange((void *)*v, v[1]);
-        if (*v)
-            *v = (unsigned int)((unsigned char *)*v + 0x80000000);
-        else
-            *v = 0;
-    }
-    DCFlushRange(*(void **)(p + 0x18), (numIn + numOut) * 8);
-    if (vector)
-        *(unsigned int *)(p + 0x18) = (unsigned int)((unsigned char *)vector + 0x80000000);
-    else
-        *(unsigned int *)(p + 0x18) = 0;
     return result;
 }
-
+#pragma pop
 int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context)
 {
     unsigned int *request;
