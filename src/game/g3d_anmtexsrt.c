@@ -673,6 +673,8 @@ static inline int IsValidPtrIfZ(const void *p)
            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
            ((v & 0xFFFFC000) == 0xE0000000);
 }
+void fn_802F89E0(float *, float);
+void fn_803098DC(unsigned char *self);
 #pragma pop
 
 // --- auto/text_80308DB4.c
