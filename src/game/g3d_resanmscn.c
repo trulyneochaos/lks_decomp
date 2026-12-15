@@ -17,23 +17,23 @@ void *fn_80332DB4(void *, unsigned int);
 
 // --- auto/text_8032DEE0.c
 #pragma push
-void fn_8032DD40(void);
+int fn_8032DD40(void);
 void *fn_8032DBA0(void *self, unsigned int idx)
 {
-    char *res;
+    char *res = *(char **)self;
     char *tbl;
     int ok;
     unsigned int flags;
     unsigned int tmp;
+    char *entry;
     void *ret;
+    unsigned char m0, m1, m2, m3, m4, m5, m6, m7;
 
-    if (*(void **)self == 0) {
+    if (res == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x7d, lbl_8048D698 + 0x12);
     }
-    res = *(char **)self;
     if (*(unsigned short *)(res + 0x3c) <= idx) {
-        *(unsigned int *)fn_801BA658((char *)&res - 4, 0);
-        return 0;
+        return *(void **)fn_801BA658((char *)&ret - 4, 0);
     }
     tmp = *(unsigned int *)(res + 0x14);
     if (tmp != 0) {
@@ -42,23 +42,24 @@ void *fn_8032DBA0(void *self, unsigned int idx)
         tbl = 0;
     }
     flags = *(unsigned int *)tbl;
-    ok = 1;
-    if ((flags & 0xff000000) == 0x80000000) ok = 0;
-    if ((flags & 0xff800000) == 0x7f000000) ok = 0;
-    if ((flags & 0xf8000000) == 0x70000000) ok = 0;
-    if ((flags & 0xc0000000) == 0x40000000) ok = 0;
-    if ((flags & 0xff800000) == 0x3f000000) ok = 0;
-    if ((flags & 0xf8000000) == 0x30000000) ok = 0;
-    if ((flags & 0xc000) == 0x2000) ok = 0;
-    if (ok == 0) {
+    ok = 1; m0 = ok;
+    m1 = 1; m2 = 1; m3 = 1; m4 = 1; m5 = 1; m6 = 1; m7 = 1;
+    if ((flags & 0xff000000) == 0x80000000) m0 = 0;
+    if ((flags & 0xff800000) == 0x7f000000) m1 = 0;
+    if ((flags & 0xf8000000) == 0x70000000) m2 = 0;
+    if ((flags & 0xc0000000) == 0x40000000) m3 = 0;
+    if ((flags & 0xff800000) == 0x3f000000) m4 = 0;
+    if ((flags & 0xf8000000) == 0x30000000) m5 = 0;
+    if ((flags & 0xc000) == 0x2000) m6 = 0;
+    if ((flags & 0xff000000) == 0x80000000) m7 = 0;
+    if (m0 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x87, lbl_8048D698 + 0x32);
     }
-    ret = tbl + idx * 0x4c;
-    tmp = *(unsigned int *)((char *)ret + 0xc);
-    if (tmp < *(unsigned short *)(res + 0x3c)) {
-        *(unsigned int *)fn_801BA658((char *)&ret - 4, (unsigned int)ret);
+    entry = tbl + idx * 0x4c;
+    if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x3c)) {
+        fn_801BA658((char *)&ret - 4, (unsigned int)entry);
     } else {
-        *(unsigned int *)fn_801BA658((char *)&ret - 4, 0);
+        fn_801BA658((char *)&ret - 4, 0);
     }
     return *(void **)fn_801BA658((char *)&ret - 4, 0);
 }
