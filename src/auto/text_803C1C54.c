@@ -2212,18 +2212,7 @@ extern unsigned int* const __GXData;
 extern void* memset(void*, int, unsigned long);
 extern double lbl_8055F098;
 extern unsigned short lbl_8055F090_sh;
-typedef struct {
-    unsigned int mode0;
-    unsigned int mode1;
-    unsigned int image0;
-    unsigned int image3;
-    void* userData;
-    unsigned int fmt;
-    unsigned int tlutName;
-    unsigned short loadCnt;
-    unsigned char loadFmt;
-    unsigned char flags;
-} GXTexObjImpl;
+typedef struct GXTexObjImpl GXTexObjImpl;
 
 unsigned int GXSetTlutRegionCallback(unsigned int v);
 
