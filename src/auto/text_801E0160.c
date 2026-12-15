@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { void *p[4]; } T4;
 
-extern void sprintf();
+extern void fprintf();
 extern void OSReport();
 extern void fn_800AEE70();
 extern void *fn_800B3E98();
@@ -16,6 +16,7 @@ extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_80555040[];
 extern void (*lbl_805575D8)(char *, char *);
+extern void *lbl_805575DC;
 int fn_801E0160(char *self) {
     char buf[0x40];
     char buf2[0x40];
