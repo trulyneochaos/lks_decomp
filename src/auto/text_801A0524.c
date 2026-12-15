@@ -18,6 +18,9 @@ struct Obj801A0524 {
 struct CharMsg {
     char pad[0xc];
 };
+struct Vp {
+    void *p;
+};
 
 void fn_8019F194(void *, int, int);
 void fn_80068FB0(void *, void *);
