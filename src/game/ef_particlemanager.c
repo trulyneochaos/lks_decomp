@@ -61,9 +61,7 @@ static inline int fn_80373B98_check(void *p, int line)
     int r9 = 1;
     int t;
 
-    if ((a & 0xFF000000) == 0x80000000)
-        goto ok;
-    if ((a & 0xFF800000) == 0x81000000)
+    if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
         goto ok;
     if ((a & 0xF8000000) != 0x90000000)
         r9 = 0;
