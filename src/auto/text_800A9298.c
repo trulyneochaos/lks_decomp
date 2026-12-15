@@ -14,7 +14,7 @@ extern int fn_800A8E80(void *);
 extern void fn_800A8F2C(void *, void *, int);
 extern void fn_8009897C(void *, void *, void *);
 extern float lbl_805592E8;
-extern double lbl_80559300;
+extern char lbl_80559300[];
 int fn_800A9298(char *self, int idx, Weights *w, int limit)
 {
     int count;
