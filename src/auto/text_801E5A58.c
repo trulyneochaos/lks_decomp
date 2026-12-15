@@ -77,6 +77,7 @@ int fn_801E5A58(struct unkDataE5A58 *d)
         fmtE5A58(buf3, d->x10);
         c = 0;
     }
-    callFinE5A58(a, b, c);
+    fn_801CBBC4();
+    fn_801CC128(a, b, c);
     return 1;
 }
