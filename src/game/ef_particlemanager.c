@@ -252,7 +252,7 @@ chk5:
 chk6:
     if (r5 != 0)
         b = 1;
-    return b;
+    (void)b;
 }
 
 static void fn_803770D4_scale(unsigned char *c, char *self)
