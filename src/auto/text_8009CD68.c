@@ -13,7 +13,7 @@ extern "C" void fn_8034711C(void *);
 extern "C" void fn_8009CF94(void *, int);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(int, const char *, int, const char *, ...);
 extern "C" float lbl_80559180;
-extern "C" double lbl_80559184;
+extern "C" float lbl_80559184;
 extern "C" void fn_80165C98(void *, void *, const char *);
 extern "C" void fn_8004BDB4(void *, const void *);
 extern "C" void *fn_80165E6C(void);
