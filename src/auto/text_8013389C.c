@@ -26,14 +26,7 @@ static inline float getVal(AnimCtrl *ctrl, float *p)
 
     if (n != 0 && n->type == 0) {
         OSReport(lbl_80466F10);
-        if (n->type == 3) {
-            v = n->f;
-        } else {
-            v = lbl_8055A80C;
-        }
-        return v;
-    }
-    if (n->type == 4) {
+    } else if (n->type == 4) {
         int idx = ctrl != 0 ? n->idx : -1;
         AnimNode *b = ctrl->nodes + idx;
 
