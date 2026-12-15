@@ -3,7 +3,9 @@
 
 // --- auto/text_8032DBA0.c
 #pragma push
-
+extern char lbl_8048D698[];
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
+void *fn_801BA658(void *, unsigned int);
 #pragma pop
 
 // --- auto/text_8032DD40.c
@@ -50,6 +52,7 @@ int fn_8032E3C4(int self, int *param_2)
     int res;
     int a;
     int b;
+    int zero;
 
     if (*param_2 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x144, lbl_8048D698 + 0x67);
@@ -59,12 +62,12 @@ int fn_8032E3C4(int self, int *param_2)
     for (i = 0; i < (unsigned int)count; i++) {
         a = fn_8032CD68(self, i);
         b = *param_2;
+        zero = 0;
         res = fn_80332DD4(&b, &a);
         if (res != 0 && ok != 0) {
-            ok = 1;
-        } else {
-            ok = 0;
+            zero = 1;
         }
+        ok = zero;
     }
     return ok;
 }
