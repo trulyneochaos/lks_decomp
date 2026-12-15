@@ -194,10 +194,13 @@ void fn_80272D74(void* p);
 void fn_80272D94(void* p, int flag);
 
 typedef struct ParamT { f32 f0, f4; u32 a8, ac; } ParamT;
-static inline void fillZero(ParamT* d, const ParamT* s, u32 n)
+static inline void fillZero(ParamT* d, u32 n)
 {
     while (n-- > 0) {
-        *d = *s;
+        d->f0 = 0.0f;
+        d->f4 = 0.0f;
+        d->a8 = 0;
+        d->ac = 0;
         d++;
     }
 }
