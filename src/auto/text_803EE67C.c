@@ -1978,6 +1978,56 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
     bta_hh_sm_execute(obj, 0x1707, buf);
 }
 
+extern char lbl_804C92E8[];
+extern char lbl_804C9308[];
+extern unsigned char lbl_80557430[];
+void HID_HostSetSecurityLevel(unsigned char*, unsigned char);
+void bta_hh_clean_up_kdev(unsigned char*);
+void bta_hh_trace_dev_db(void);
+extern unsigned char HID_HostRemoveDev(unsigned int);
+extern int HID_HostOpenDev(unsigned int);
+void bta_hh_sdp_cmpl(unsigned char* self, unsigned char* o)
+{
+    unsigned char buf[8];
+    unsigned char dev_handle;
+    unsigned char status;
+
+    if (appl_trace_level >= 5) {
+        ((void (*)(int, char*, unsigned char))LogMsg_1)(0x504, lbl_804C92E8, *o);
+    }
+    memset(buf, 0, 8);
+    buf[7] = self[0x16];
+    bdcpy(buf + 8, self + 8);
+    status = *o;
+    if (status == 0) {
+        if (self[0x19] == 0) {
+            HID_HostSetSecurityLevel(lbl_80557430, self[0x14]);
+            dev_handle = (unsigned char)HID_HostOpenDev(self[0x16]);
+            status = dev_handle;
+            if (status != 0) {
+                if (appl_trace_level >= 5) {
+                    ((void (*)(int, char*, unsigned char))LogMsg_1)(0x504, lbl_804C9308, dev_handle);
+                }
+                HID_HostRemoveDev(self[0x16]);
+            }
+        }
+    }
+    bta_hh_sm_execute(self, 0x170b, 0);
+    if (status != 0) {
+        if (*o == 0xff) {
+            buf[6] = 0xa;
+        } else {
+            buf[6] = 0x7;
+        }
+        (*(void (**)(int, void*))(bta_hh_cb + 0x224))(2, buf);
+    }
+    bta_hh_sm_execute(self, 0x1701, 0);
+    if (self[0x15] == 0 && self[0x19] == 0) {
+        bta_hh_clean_up_kdev(self);
+        bta_hh_trace_dev_db();
+    }
+}
+
 void bta_hh_api_disc_act(unsigned char* self, unsigned short* o) {
     unsigned char buf[8];
     unsigned char v;
@@ -2606,10 +2656,7 @@ int BTM_ReadLinkQuality(unsigned char *p, int v)
     }
     acl = btm_cb + 0x34;
     for (i = 0; i < 4; i++, acl += 0x11c) {
-        if (acl[0x119]) {
-            if (memcmp(acl + 8, p, 6) != 0) {
-                continue;
-            }
+        if (acl[0x119] && memcmp(acl + 8, p, 6) == 0) {
             goto found;
         }
     }
