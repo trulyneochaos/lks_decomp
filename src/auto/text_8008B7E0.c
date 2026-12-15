@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
-    int unk0;
+    int (*unk0)(void *, void *);
     void (*unk4)(void *, int);
     float (*unkC)(void *, void *);
     float (*unk10)(void *, void *);
@@ -17,13 +17,13 @@ int fn_8008B7E0(char *self, char *arg)
 {
     Vtbl4 *vt;
     int i;
-    char *p;
+    Vtbl4 **p;
 
     vt = &lbl_80498E68;
     if (arg != 0)
-        p = arg;
+        p = (Vtbl4 **)arg;
     else
-        p = (char *)&vt;
+        p = &vt;
     switch (*(int *)(self + 4)) {
     case 0:
         if (*(unsigned char *)(self + 8) != 0)
@@ -33,32 +33,32 @@ int fn_8008B7E0(char *self, char *arg)
         *(int *)(self + 4) = 2;
         break;
     case 2:
-        *(float *)(self + 0x14) = vt->unkC(p, p);
+        *(float *)(self + 0x14) = (*p)->unkC(*p, *p);
         *(float *)(self + 0x10) = lbl_80558B80;
         break;
     case 3:
-        *(float *)(self + 0x10) = *(float *)(self + 0x10) + vt->unkC(p, p);
-        if (*(float *)(self + 0x10) > vt->unkC(p, p)) {
+        *(float *)(self + 0x10) = *(float *)(self + 0x10) + (*p)->unkC(*p, *p);
+        if (*(float *)(self + 0x10) > (*p)->unkC(*p, *p)) {
             *(int *)(self + 4) = 3;
         }
         break;
     case 4:
         *(float *)(self + 0x10) = lbl_80558B80;
-        *(float *)(self + 0x14) = vt->unk10(p, p);
+        *(float *)(self + 0x14) = (*p)->unk10(*p, *p);
         *(float *)(self + 0x18) = lbl_80558B84 * *(float *)(self + 0x14);
-        *(int *)(self + 0xc) = vt->unk14(p, p);
+        *(int *)(self + 0xc) = (*p)->unk14(*p, *p);
         for (i = 0; i < *(int *)(self + 0xc); i++) {
             *(float *)(self + 0x1c + i * 0xc) = lbl_80558B80;
             *(float *)(self + 0x20 + i * 0xc) = lbl_80558B88 * *(float *)(self + 0x14);
             *(float *)(self + 0x24 + i * 0xc) = *(float *)(self + 0x14);
-            vt->unk18(p, i, *(void **)(self + 0x4c + i * 0x24), (float *)(self + 0x4c + i * 0x24));
+            (*p)->unk18(*p, i, *(void **)(self + 0x4c + i * 0x24), (float *)(self + 0x4c + i * 0x24));
         }
-        vt->unk1C(p, self + 0xdc);
+        (*p)->unk1C(*p, self + 0xdc);
         *(int *)(self + 4) = 4;
         break;
     case 5:
         *(int *)(self + 4) = 5;
-        *(float *)(self + 0x10) = *(float *)(self + 0x10) + vt->unkC(p, p);
+        *(float *)(self + 0x10) = *(float *)(self + 0x10) + (*p)->unkC(*p, *p);
         if (*(float *)(self + 0x10) > *(float *)(self + 0x14)) {
             if (*(unsigned char *)(self + 8) != 0)
                 *(int *)(self + 4) = 1;
