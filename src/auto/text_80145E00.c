@@ -53,7 +53,7 @@ void fn_80145E00(char *self, short a2, int a3, int a4, int a5)
         fn_8015141C(self + 0x1c, 0x40, 1);
         o = (CmdObj *)fn_80145B80(self);
         ((void (*)(CmdObj *, float *))o->tab[0x34 / 4])(o, v);
-        p = (int *)fn_800FFBE0((char *)fn_800651A8() + 4, a4);
+        p = fn_800FFBE0((char *)fn_800651A8() + 4, a4);
         if (p == 0) {
             OSReport(lbl_80467527 + 0x9b, a4);
             *(int *)(self + 0xd4) = -2;
