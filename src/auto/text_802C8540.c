@@ -8,6 +8,7 @@ extern int fn_800683D8(void);
 extern void OSReport(const char *, ...);
 extern int lbl_80557B98;
 extern char lbl_80484A78[];
+typedef struct { int v[5]; } T5_802C8540;
 extern int lbl_8048441C[5];
 void fn_802C8540(char *self)
 {
