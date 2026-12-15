@@ -36,7 +36,6 @@ static inline void fn_802CC724_mark(AllocPool *p, unsigned int i, int n) {
 
 static inline int fn_802CC724_raw(AllocPool *p, int addr) {
     unsigned int idx, i;
-    int j;
     int ret = 0;
     if (addr == 0) return 0;
     idx = (unsigned int)(addr - 1 - p->base) / (unsigned int)p->stride + 1;
@@ -44,23 +43,17 @@ static inline int fn_802CC724_raw(AllocPool *p, int addr) {
         for (i = 0; i < p->count - idx + 1; i++) {
             if (p->flags[i] & 1) continue;
             if (fn_chk2((char *)p, i)) {
-                for (j = 0; j < (int)idx; j++) {
-                    p->flags[i + j] |= 1;
-                    if (j) p->flags[i + j] |= 2;
-                }
+                fn_802CC724_mark(p, i, idx);
                 ret = p->base + i * p->stride;
                 goto done;
             }
         }
         goto done;
     }
-    for (i = p->count - idx + 1; (int)i >= 0; i--) {
+    for (i = fn_802CC724_span(p, addr); (int)i >= 0; i--) {
         if (p->flags[i] & 1) continue;
         if (fn_chk2((char *)p, i)) {
-            for (j = 0; j < (int)idx; j++) {
-                p->flags[i + j] |= 1;
-                if (j) p->flags[i + j] |= 2;
-            }
+            fn_802CC724_mark(p, i, idx);
             ret = p->base + i * p->stride;
             goto done;
         }
