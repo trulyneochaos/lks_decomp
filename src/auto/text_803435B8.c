@@ -16,9 +16,7 @@ typedef struct {
     unsigned int count;
     unsigned int unkC;
     unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    float unk1C, unk20, unk24, unk28, unk2C, unk30;
+    float unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30;
 } Obj;
 
 extern float lbl_8055E7AC;
