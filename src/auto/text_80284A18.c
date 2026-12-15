@@ -3,14 +3,17 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
+extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern "C" void OSLockMutex(void *);
+extern "C" void OSUnlockMutex(void *);
 class Guard80284A18 {
 public:
     char *p1;
     char *p2;
-    static void lock(Guard80284A18 *g);
-    static void unlock(Guard80284A18 *g);
-    Guard80284A18();
-    ~Guard80284A18();
+    static void lock(Guard80284A18 *g) { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    static void unlock(Guard80284A18 *g) { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    Guard80284A18() { lock(this); }
+    ~Guard80284A18() { unlock(this); }
 };
 #pragma cplusplus reset
 
