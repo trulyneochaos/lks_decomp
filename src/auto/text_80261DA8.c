@@ -10,9 +10,18 @@ extern void fn_800ED35C(char *, void *, float, float);
 extern float lbl_8055CB14;
 extern float lbl_8055CB54;
 
+typedef struct VObj VObj;
+typedef struct VTbl {
+    char pad[0x23c];
+    unsigned short (*f23c)(VObj *);
+} VTbl;
+struct VObj {
+    VTbl *vt;
+};
+
 static inline unsigned short vc(char *o)
 {
-    return ((unsigned short (*)(char *))(*(void ***)o)[0x23c / 4])(o);
+    return ((VObj *)o)->vt->f23c((VObj *)o);
 }
 
 static inline int has_valid(char *o)
