@@ -2298,7 +2298,8 @@ unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 }
 extern char lbl_804C9814[];
 #pragma push
-#pragma inline off
+#pragma force_active on
+#pragma dont_inline on
 unsigned char bta_hh_hdl_event_dummy(void) { return 0; }
 #pragma pop
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
@@ -2503,22 +2504,23 @@ void btm_acl_device_down(void)
     }
 }
 
+int btsnd_hcic_switch_role();
 void btm_acl_encrypt_change(unsigned short handle, unsigned char status, unsigned char encr_enable)
 {
-    int xx = 0;
+    unsigned short xx = 0;
     unsigned char *p;
 
     if (btm_cb[0x14d] != 0) {
         if (*(unsigned short *)(btm_cb + 0x34) == handle) goto found;
         xx = 1;
         if (btm_cb[0x269] != 0) {
-            if (*(unsigned short *)(btm_cb + 0x26c) == handle) goto found;
+            if (*(unsigned short *)(btm_cb + 0x150) == handle) goto found;
             xx = 2;
             if (btm_cb[0x385] != 0) {
-                if (*(unsigned short *)(btm_cb + 0x388) == handle) goto found;
+                if (*(unsigned short *)(btm_cb + 0x26c) == handle) goto found;
                 xx = 3;
                 if (btm_cb[0x4a1] != 0) {
-                    if (*(unsigned short *)(btm_cb + 0x4a4) == handle) goto found;
+                    if (*(unsigned short *)(btm_cb + 0x388) == handle) goto found;
                     xx = 4;
                 }
             }
@@ -2528,25 +2530,26 @@ void btm_acl_encrypt_change(unsigned short handle, unsigned char status, unsigne
 found:
     if (xx < 4) {
         p = btm_cb + 0x34 + xx * 0x11c;
-        if (p[0x11b] == 2) {
-            if (status != 0) {
-                p[0x11b] = 0;
-            } else {
-                p[0x11b] = 3;
-            }
-            if (!btsnd_hcic_switch_role(p + 8, !p[0x11a])) {
-                p[0x11b] = 0;
-                if (*(void **)(btm_cb + 0x62c)) {
-                    (*(void (**)(void *))(btm_cb + 0x62c))(btm_cb + 0x624);
-                    *(void **)(btm_cb + 0x62c) = 0;
-                }
-            }
-        } else if (p[0x11b] == 4) {
+    } else {
+        return;
+    }
+    if (p[0x11b] == 2) {
+        if (status != 0)
+            p[0x11b] = 0;
+        else
+            p[0x11b] = 3;
+        if (!btsnd_hcic_switch_role(p + 8, (unsigned char)(p[0x11a] ^ 1))) {
             p[0x11b] = 0;
             if (*(void **)(btm_cb + 0x62c)) {
                 (*(void (**)(void *))(btm_cb + 0x62c))(btm_cb + 0x624);
                 *(void **)(btm_cb + 0x62c) = 0;
             }
+        }
+    } else if (p[0x11b] == 4) {
+        p[0x11b] = 0;
+        if (*(void **)(btm_cb + 0x62c)) {
+            (*(void (**)(void *))(btm_cb + 0x62c))(btm_cb + 0x624);
+            *(void **)(btm_cb + 0x62c) = 0;
         }
     }
 }
