@@ -4,10 +4,7 @@
 extern char lbl_804AF574[];
 extern char lbl_804AF558[];
 extern char lbl_80498B88[];
-#pragma push
-#pragma section ".sdata2"
-static char lbl_80556C90;
-#pragma pop
+extern char lbl_80556C90[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void *fn_80330EC4(void *, void **);
 void *fn_80330AE4(void *, void **);
