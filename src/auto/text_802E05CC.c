@@ -20,7 +20,7 @@ static inline int getArgP(int *p, int ok)
 {
 	int type = *p;
 	if (type == ok) {
-		return *(p + 1);
+		return p[1];
 	} else {
 		char buf[0x40];
 		NameTbl t = lbl_80486740;
@@ -54,15 +54,15 @@ int fn_802E05CC(int *p, int n)
 	for (i = 0, r = 0; r < *(int *)((char *)mgr + 0x1c); i += 0x2c, r++) {
 		base = *(char **)((char *)mgr + 0x20);
 		if (*(int *)(base + i + 4) == id) {
-			node = base + r * 0x2c;
+			node = *(char **)((char *)mgr + 0x20) + r * 0x2c;
 			break;
 		}
 	}
 	if (node != 0 && fn_8020CB48(node) >= 0) {
 		q = (char *)fn_8005FE94(0);
-		found = fn_800608D4(q + 0x60, fn_8020CB48(node));
-		if (found != 0) {
-			found[0] = kind;
+		obj = fn_800608D4(q + 0x60, fn_8020CB48(node));
+		if (obj != 0) {
+			obj[0] = kind;
 		}
 	} else {
 		OSReport(lbl_80486750 + 0x19, lbl_804AD430);
