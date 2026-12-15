@@ -62,6 +62,15 @@ extern void *fn_802FA91C(void);
 // --- auto/text_802FA91C.c
 #pragma push
 extern char lbl_80488F9C[];
+unsigned char fn_802FA3EC(const void *self, int idx)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x36, lbl_80488FE7 + 0xf, self);
+    if (idx > *(int *)((char *)self + 0x10) - 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x37, lbl_80488FE7 + 0x42, idx);
+    return (*(unsigned short **)((char *)self + 0x14))[idx] != 0;
+}
+
 const char *fn_802FA8EC(G3dObj *self)
 {
     return (*(const char *(*)(G3dObj *))(*(void ***)self + 5))(self) + 4;
@@ -126,6 +135,14 @@ void* dtor_802FABF0(void* p) {
     }
     return p;
 }
+
+float fn_802FB5C4(G3dAnmClr *self)
+{
+    if (!IsValidPtr2(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x275, lbl_80488FE7 + 0xf, self);
+    return self->mFrame;
+}
+
 #pragma pop
 
 // --- auto/text_802FAC30.c
@@ -155,7 +172,7 @@ extern char lbl_80488FE7[];
 #pragma inline_depth off
 typedef unsigned char u8;
 typedef unsigned long u32;
-static inline int IsValidPtr2(const void *p)
+static inline int IsValidPtr2(volatile const void *p)
 {
     u32 v = (u32)p;
     return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
