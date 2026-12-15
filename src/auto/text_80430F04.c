@@ -5288,6 +5288,7 @@ void *fn_80433BFC(int id)
     ((unsigned char *)seq)[0x2e1c] = 1;
     return seq;
 }
+#pragma global_optimizer reset
 #pragma pop
 // --- auto/text_8042C858.c
 typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
