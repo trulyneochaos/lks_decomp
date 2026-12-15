@@ -298,6 +298,7 @@ struct DtorObj {
 };
 extern "C" void fn_8043DB50(void);
 struct Tmp { unsigned char pad[0xfd]; unsigned char flags; unsigned char pad2[2]; };
+struct DtorObj2 : DtorObj { virtual void w0(); virtual void w1(); };
 extern "C" void fn_804446F8(char *self, int deleting)
 {
     if (self == 0)
