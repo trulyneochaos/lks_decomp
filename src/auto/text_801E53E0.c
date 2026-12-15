@@ -23,6 +23,10 @@ extern void fn_8012381C(float *, void *);
 extern void *memmove(void *, const void *, unsigned long);
 
 typedef struct { void *p[4]; } NameTable;
+typedef struct { float v[3]; } Vec3;
+typedef struct { float m[12]; } Mtx;
+typedef struct { float f[3]; float pad; } F4;
+typedef struct { void *p[200]; } Big;
 
 int fn_801E53E0(char *self)
 {
