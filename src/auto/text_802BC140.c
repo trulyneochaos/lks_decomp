@@ -37,7 +37,7 @@ extern "C" void fn_802BBD6C(void *self, int a);
 extern "C" void fn_802BBC8C(void *self, void *str);
 extern "C" void fn_802BBD70(void *p, float *src);
 
-extern "C" int fn_802BC140(int a, int b, void *c, void *d)
+extern "C" int fn_802BC140(char *a, int b, Node802BC140 *c, void **d)
 {
     Blob cur;
     Blob next;
@@ -46,7 +46,7 @@ extern "C" int fn_802BC140(int a, int b, void *c, void *d)
     float v[3];
     Node802BC140 *n;
 
-    if (*(void **)((char *)c + 4) == 0)
+    if (c->p14 == 0)
         return 0;
     fn_800A5FFC(&cur, c);
     while (fn_800A60CC(&cur)) {
@@ -55,27 +55,30 @@ extern "C" int fn_802BC140(int a, int b, void *c, void *d)
         v[1] = base->f2c;
         v[2] = base->f30;
         obj = fn_800733DC(0xd4, (void *)b, v);
-        if (obj != 0)
+        if (obj != 0) {
             *(void **)((char *)obj + 0x10) = fn_802BBBE8((char *)obj + 0x10);
+        }
         fn_8007347C(obj, (void *)b);
         fn_803C7660(0, 0, 0);
         if (obj == 0)
             return 0;
-        (*(void (**)(void))(*(char **)obj + 0xc))();
-        fn_802BBD6C(obj, -1);
-        fn_802BBC8C(obj, *(void **)((char *)c + 4));
-        fn_802BBD70(obj, v);
-        (*(void (**)(void))(*(char **)obj + 0x10))();
-        if (*(void **)d == 0) {
-            *(void **)d = obj;
+        ((Obj802BC140 *)obj)->slot1();
+        fn_802BBD6C((char *)obj, -1);
+        fn_802BBC8C(obj, c->p14);
+        fn_802BBD70(obj, &v[0]);
+        ((Obj802BC140 *)obj)->slot2();
+        if (*d == 0) {
+            *d = obj;
         } else {
             n = (Node802BC140 *)fn_802BBBE8((char *)obj + 0x10);
-            while (n != 0 && n->p14 != 0)
-                n = (Node802BC140 *)n->p14;
-            if (n != 0)
-                n->p14 = obj;
+            if (n != 0) {
+                while (n->p14 != 0)
+                    n = (Node802BC140 *)n->p14;
+            }
+            n = (Node802BC140 *)obj;
+            *(void **)((char *)obj + 8) = (void *)n;
             if (obj != 0)
-                *(void **)((char *)obj + 4) = n;
+                *(void **)((char *)obj + 4) = (void *)n;
         }
         fn_800A6064(&next, &cur);
         cur = next;
