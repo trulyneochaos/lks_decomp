@@ -25,6 +25,32 @@ void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
 char lbl_80557100;
 
+typedef struct {
+    unsigned int p0;
+    unsigned int p1;
+    unsigned int p2;
+    unsigned int p3;
+    unsigned int p4;
+} OSExecParams;
+extern OSExecParams __OSRebootParams;
+extern unsigned int OSGetResetCode(void);
+extern void DCFlushRange(void*, unsigned int);
+extern void DCZeroRange(void*, unsigned int);
+static void ClearMEM2Area(unsigned long phyRegion, unsigned long size)
+{
+    char* start;
+    char* end;
+
+    start = (char*)phyRegion;
+    if ((unsigned long)size > 4) {
+        end = (char*)phyRegion + size - 4;
+    } else {
+        end = (char*)phyRegion;
+    }
+    DCZeroRange(start, size);
+    DCFlushRange(end, 4);
+}
+
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
 extern unsigned short DriveInfo;
