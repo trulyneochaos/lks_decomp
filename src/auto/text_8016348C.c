@@ -7,6 +7,14 @@ typedef struct {
 } Vec_8016348C;
 
 typedef struct {
+    void **vtable;
+} Obj_8016348C;
+
+typedef struct {
+    void (*fn)(Obj_8016348C *, float *);
+} VT_8016348C;
+
+typedef struct {
     int id;
     float dist;
 } Entry_8016348C;
@@ -38,7 +46,7 @@ void fn_8016348C(char *self, Entry_8016348C *list, int count)
                 *(unsigned int *)(self + 0x4594) = 0;
                 *(unsigned char *)(self + 0x5380) = 0;
             }
-            return;
+            goto end;
         }
         if (*(unsigned char *)(self + 0x0) == 0 && *(unsigned char *)(self + 0x584) == 0) {
             memset(self + 0x4bbc, -1, 0x620);
@@ -96,4 +104,5 @@ void fn_8016348C(char *self, Entry_8016348C *list, int count)
         } while (i < count);
     }
     *(unsigned char *)(self + 0x5380) = 1;
+end:;
 }
