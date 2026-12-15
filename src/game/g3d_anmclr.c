@@ -205,7 +205,13 @@ float fn_802FB5C4(unsigned char *self)
 
 // --- auto/text_802FB43C.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_80488FE7[];
+extern int __fpclassifyf(float);
+#pragma inline_depth off
+#define IsValidPtr IsValidPtr2
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 #pragma pop
 
 // --- auto/text_802FB5C4.c
@@ -236,10 +242,14 @@ extern float lbl_8055E380;
 void fn_802FC0EC(unsigned char *self);
 void fn_802FB6D8(unsigned char *self, float v)
 {
+    int ok = 0;
     if (!IsValidPtr3(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x27d, lbl_80488FE7 + 0xf, self);
-    if (__fpclassifyf(v) > 2 && __fpclassifyf(v) != 1) {
-    } else {
+    if (__fpclassifyf(v) > 2) {
+        if (__fpclassifyf(v) != 1)
+            ok = 1;
+    }
+    if (!ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x27e, lbl_80488FE7 + 0x2d2, v);
     }
     *(float *)(self + 0x1c) = v;
@@ -268,21 +278,45 @@ void fn_802F89E0(float *p, float x);
 void fn_802FC0EC(unsigned char *self);
 void fn_802FB988(unsigned char *self)
 {
-    float v, a, b;
+    float v;
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x295, lbl_80488FE7 + 0xf, self);
     v = ((float *)(self + 0x1c))[0];
     if (lbl_8055E380 != v) {
-        b = ((float *)(self + 0x18))[0];
-        a = ((float *)(self + 0x1c))[0];
-        fn_802F89E0((float *)(self + 0x18), a * lbl_80556A68 + b);
+        float *p = (float *)(self + 0x18);
+        fn_802F89E0(p, p[1] * lbl_80556A68 + p[0]);
         if (*(int *)(self + 0x30) != 0)
             fn_802FC0EC(self);
     }
 }
 
-#pragma pop
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+void fn_802FC34C(unsigned char *self, int type, void *arg)
+{
+    if (!IsValidPtr(self)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x310, lbl_80488FE7 + 0xf, self);
+    }
+    switch (type) {
+    case 8:
+        (*(void (**)(unsigned char *))(*(char **)self + 0x24))(self);
+        break;
+    case 0x10002:
+        if (*(char **)(self + 4) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x31c, lbl_80488FE7 + 0x383);
+        }
+        *(char **)(self + 4) = 0;
+        break;
+    case 0x10004:
+        if (*(char **)(self + 4) != 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x323, lbl_80488FE7 + 0x3a5);
+        }
+        *(void **)(self + 4) = arg;
+        break;
+    default:
+        break;
+    }
+}
 // --- auto/text_802FB988.c
 #pragma push
 
