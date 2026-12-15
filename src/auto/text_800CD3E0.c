@@ -4,9 +4,9 @@ typedef unsigned char u8;
 
 typedef struct VObj800CD3E0 VObj800CD3E0;
 struct VObj800CD3E0 {
-    VObj800CD3E0 *(*vt[64])(VObj800CD3E0 *, void *, void *);
+    void *(*vt[64])();
     u8 pad4[0xc];
-    unsigned int unk_10;
+    void *unk_10;
 };
 
 typedef struct {
