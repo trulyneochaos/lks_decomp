@@ -2207,6 +2207,24 @@ void GXInvalidateTexAll(void);
 unsigned int GXSetTexRegionCallback(unsigned int v);
 
 extern unsigned int* const __GXData;
+
+#define GX_BITSET(field, pos, size, value) __rlwimi((field), (value), 31 - (pos) - (size) + 1, (pos), (pos) + (size) - 1)
+extern void* memset(void*, int, unsigned long);
+typedef struct {
+    unsigned int mode0;
+    unsigned int mode1;
+    unsigned int image0;
+    unsigned int image3;
+    void* userData;
+    unsigned int fmt;
+    unsigned int tlutName;
+    unsigned short loadCnt;
+    unsigned char loadFmt;
+    unsigned char flags;
+} GXTexObjImpl;
+extern double lbl_8055F098;
+extern unsigned short lbl_8055F090_sh;
+
 unsigned int GXSetTlutRegionCallback(unsigned int v);
 
 void __SetSURegs(int a, int b);
