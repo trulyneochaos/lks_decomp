@@ -44,7 +44,7 @@ int fn_80147324(char *self)
         f1 = fn_80451410(lbl_8055A8E8 * spd);
         v[0] = v[0] + f0 * f1;
         f1 = fn_80451478(lbl_8055A8E8 * spd);
-        v[2] = v[2] + f0 * f1;
+        v[2] = f0 * f1 + v[2];
         fn_80147A8C(self, (const char *)v, 0);
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
