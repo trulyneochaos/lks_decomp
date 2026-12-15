@@ -48,10 +48,6 @@ typedef struct Node {
 typedef struct Iterator {
     Node *node;
 } Iterator;
-typedef struct List {
-    char pad_0[0x10];
-    char freeList[8];
-} List0;
 typedef struct Vm {
     char pad_0[4];
     void *list0[2];
@@ -60,6 +56,7 @@ typedef struct Vm {
     void *list3[2];
     int field10;
     char pad_14[4];
+    char freeList[8];
     void *first;
 } Vm;
 extern char lbl_804AAADC[];
