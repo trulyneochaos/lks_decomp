@@ -6,8 +6,8 @@ struct MemBlock {
     MemBlock *next;
     MemBlock *unk8;
     MemBlock *unkc;
-    unsigned int unk10;
     unsigned int size;
+    unsigned int unk10;
     char flag14;
     char pad[3];
 };
@@ -38,7 +38,7 @@ MemBlock *fn_80082E00(MemManager *mgr, unsigned int size)
                 if (b->next != 0)
                     b->next->prev = b->prev;
                 if (mgr->unk2c != 0)
-                    mgr->unk2c->prev = b;
+                    *(MemBlock **)mgr->unk2c = b;
                 b->next = mgr->unk2c;
                 b->prev = 0;
                 b->flag14 = 1;
@@ -46,16 +46,17 @@ MemBlock *fn_80082E00(MemManager *mgr, unsigned int size)
                 return (MemBlock *)((char *)b + 0x20);
             } else {
                 MemBlock *nb = (MemBlock *)((char *)b + n);
+                char *p = (char *)nb;
 
-                nb->prev = b->prev;
+                *(MemBlock **)p = b->prev;
                 nb->next = b->next;
                 nb->size = b->size - n - 0x20;
-                nb->unk10 = b->unk10;
                 nb->flag14 = 0;
-                if (b->unk8 != 0) {
-                    b->unk8->unkc = nb;
-                    nb->unk8 = b;
-                    b->unk8 = 0;
+                nb->unk10 = b->unk10;
+                if (b->unkc != 0) {
+                    b->unkc->unk8 = nb;
+                    nb->unkc = b;
+                    b->unkc = 0;
                 }
                 if (b->prev != 0)
                     b->prev->next = nb;
@@ -64,7 +65,7 @@ MemBlock *fn_80082E00(MemManager *mgr, unsigned int size)
                 if (b->next != 0)
                     b->next->prev = nb;
                 if (mgr->unk2c != 0)
-                    mgr->unk2c->prev = b;
+                    *(MemBlock **)mgr->unk2c = b;
                 b->next = mgr->unk2c;
                 b->prev = 0;
                 b->size = n;
