@@ -2174,23 +2174,26 @@ void bta_dm_rm_cback(int a, unsigned int b, unsigned char c, int d)
 {
     int i;
     unsigned char j;
+    unsigned char *t;
 
     if (a == 0) {
         for (i = 0; i < bta_dm_cb[0x4d]; i++) {
             unsigned char* p = bta_dm_cb + i * 0xb;
-            if (bdcmp(p, (unsigned char*)&lbl_805573E8[c * 3]) != 0) {
-                p[6] = 1;
-                for (j = 1; j <= lbl_805573E8[c * 3 + 1]; j++) {
-                    unsigned char* e = &lbl_805573E8[c * 3 + 1 + j * 3];
-                    if ((unsigned int)e[1] == b) {
-                        break;
+            t = lbl_805573E8;
+            if (bdcmp(p, t) == 0) {
+                continue;
+            }
+            p[6] = 1;
+            for (j = 1; j <= t[1]; j++) {
+                unsigned char* e = &t[j * 3 - 2];
+                if ((unsigned int)e[1] == b) {
+                    break;
+                }
+                if (e[1] == 0xff && (unsigned int)e[0] == 3) {
+                    if (e[2] > p[7]) {
+                        p[7] = e[2];
                     }
-                    if (e[1] == 0xff && (unsigned int)e[0] == 3) {
-                        if (e[2] > p[7]) {
-                            p[7] = e[2];
-                        }
-                        break;
-                    }
+                    break;
                 }
             }
         }
