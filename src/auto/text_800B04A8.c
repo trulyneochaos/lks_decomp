@@ -68,12 +68,10 @@ extern "C" int fn_800B04A8(void *self, Vec *out, const Vec *a, const Vec *b, flo
         v.x = -dir.x * (maxd - mag);
         v.y = -dir.y * (maxd - mag);
         v.z = -dir.z * (maxd - mag);
-        {
-            float k = fn_80117E24(p);
-            v.x *= k;
-            v.y *= k;
-            v.z *= k;
-        }
+        k = fn_80117E24(p);
+        v.x = v.x * k;
+        v.y = v.y * k;
+        v.z = v.z * k;
         flag = 1;
         pos.x += v.x;
         pos.y += v.y;
