@@ -3138,6 +3138,35 @@ int ARCCloseDir(void)
     return 0x1;
 }
 
+u8 __THPReadScaneHeader(void)
+{
+    u8 i;
+    u8 selector;
+
+    __THPInfo->c += 2;
+    if (*(__THPInfo->c++) != 3) {
+        return 12;
+    }
+    for (i = 0; i < 3; i++) {
+        __THPInfo->c++;
+        selector = *(__THPInfo->c++);
+        __THPInfo->components[i].DCTableSelector = selector >> 4;
+        __THPInfo->components[i].ACTableSelector = selector & 0xF;
+        if (!(__THPInfo->validHuffmanTabs & (1 << (selector >> 4)))) {
+            return 15;
+        }
+        if (!(__THPInfo->validHuffmanTabs & (1 << ((selector & 0xF) + 1)))) {
+            return 15;
+        }
+    }
+    __THPInfo->c += 3;
+    __THPInfo->MCUsPerRow = (u16)((__THPInfo->xPixelSize + 15) / 16);
+    __THPInfo->components[0].predDC = 0;
+    __THPInfo->components[1].predDC = 0;
+    __THPInfo->components[2].predDC = 0;
+    return 0;
+}
+
 int THPInit(void)
 {
     OSRegisterVersion(__THPVersion);
