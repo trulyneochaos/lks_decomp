@@ -30,10 +30,9 @@ static inline void Walk(void **list, int sel)
     void *node;
     int slot;
 
-    slot = sel == 0 ? 0x14 : sel == 2 ? 0xc : 0x10;
     cur = (void **)list[0];
     it = list;
-    do {
+    while (cur != it) {
         node = cur;
         cur = (void **)cur[0];
         if (node == 0) {
@@ -42,9 +41,15 @@ static inline void Walk(void **list, int sel)
         }
         {
             void *v = node;
-            ((void (*)(void *))(*(void ***)((char *)v + 8))[slot >> 2])(v);
+            if (sel == 0) {
+                (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + 0x14))(v);
+            } else if (sel == 2) {
+                (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + 0xc))(v);
+            } else {
+                (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + 0x10))(v);
+            }
         }
-    } while (cur != it);
+    }
 }
 
 void fn_802925B4(char *self)
