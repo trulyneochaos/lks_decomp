@@ -24,7 +24,8 @@ extern void OSReport(const char *, ...);
 extern int sprintf(char *, const char *, ...);
 extern void *lbl_80557568;
 extern char lbl_80484138[];
-extern char lbl_80556758[];
+typedef char RunStr[4];
+extern RunStr lbl_80556758;
 extern float lbl_8055DA50, lbl_8055DA54, lbl_8055DA10;
 extern void *fn_8005631C(void *, int);
 extern int fn_8014D0B8(void *);
@@ -37,7 +38,7 @@ extern int fn_8015B618(void *, int, int);
 extern int fn_802B657C(void *, float, float);
 int fn_802C58F0(Self58 *self)
 {
-    char buf[0x38];
+    char buf[0x20];
     void *obj;
     unsigned char r;
 
@@ -60,6 +61,8 @@ int fn_802C58F0(Self58 *self)
         }
         fn_8015B5E4((void *)fn_80158654(), r, self->field50, 0);
         switch (fn_8004F544(obj)) {
+        default:
+            break;
         case 0:
             self->field58 = lbl_8055DA50;
             break;
@@ -79,7 +82,7 @@ int fn_802C58F0(Self58 *self)
             OSReport(lbl_80484138 + 0xdb, buf);
             if (fn_802B657C(buf, self->field54, self->field58) == 0) {
                 OSReport(lbl_80484138 + 0xe1, lbl_80484138 + 0x124,
-                         self->field48, self->field40, self->field44, lbl_80556758);
+                         self->field48, self->field40, self->field44, "Run");
             }
             self->state = self->state + 1;
         }
@@ -92,7 +95,7 @@ int fn_802C58F0(Self58 *self)
     }
     if ((unsigned int)++self->field3c > 0x258) {
         OSReport(lbl_80484138 + 0x142, lbl_80484138 + 0x124,
-                 self->field48, self->field40, self->field44, lbl_80556758);
+                 self->field48, self->field40, self->field44, "Run");
         return 1;
     }
     return 2;
