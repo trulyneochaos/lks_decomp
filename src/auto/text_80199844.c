@@ -9,6 +9,7 @@ extern int fn_80181F60();
 extern int fn_80166CB8();
 extern int fn_80164D88();
 extern float lbl_8055B4CC;
+extern float lbl_8055B4D0;
 extern float lbl_8055B4D4;
 extern void *lbl_80555D30;
 extern void fn_8019AB9C();
@@ -47,7 +48,7 @@ int fn_80199844(char *self, int a, int b) {
     }
     fn_8019AB9C(self, 1.0f);
     if (fn_80166CB8(*(void **)(self + 0x78), 3)) {
-        fn_80164D88(0, 1, lbl_8055B4D4, lbl_80555D30, 0);
+        fn_80164D88(0, 0, 1.0f, lbl_80555D30, 1);
     }
     return 1;
 }
