@@ -3,6 +3,7 @@
 typedef struct {
     int a;
     int b;
+    int c;
     union {
         float f;
         int i;
