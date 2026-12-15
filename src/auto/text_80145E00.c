@@ -32,7 +32,7 @@ void fn_80145E00(char *self, short a2, int a3, int a4, int a5)
 {
     float zero = lbl_8055A8D0;
     int cmd;
-    int *p;
+    void *p;
     float v[16];
     float v2[16];
     float pos[3];
