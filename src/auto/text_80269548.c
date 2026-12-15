@@ -14,6 +14,15 @@ static inline float u16_to_float(unsigned int v)
     return (float)c.d - *(const float *)&lbl_8055CC18;
 }
 
+typedef struct {
+    float x, y, z, w;
+} Quad;
+
+typedef struct {
+    char pad[0x3dc];
+    float height;
+} Obj;
+
 extern char *fn_80122A28();
 extern void fn_80059E4C(void);
 extern void fn_80095E60(void);
@@ -39,6 +48,7 @@ extern const float lbl_8055CC2C;
 extern const float lbl_8055CC30;
 extern const float lbl_8055CC34;
 extern const float lbl_8055CC38;
+extern const float lbl_8055CC36;
 int fn_80269548(char *self, int arg, int y)
 {
     volatile float *position = (volatile float *)0xcc008000;
@@ -49,7 +59,7 @@ int fn_80269548(char *self, int arg, int y)
     char mtx[0x100];
     int i;
     float x, yv;
-    float ox, oy, oh;
+    float step;
 
     if (obj != 0) {
         obj -= 0xc;
@@ -68,25 +78,26 @@ int fn_80269548(char *self, int arg, int y)
     GXSetLineWidth(0x12, 0);
     fn_801AD540(mtx);
     fn_801AD5A8(mtx);
-    ox = *(float *)(obj + 0x3dc);
-    fn_801AD75C(mtx, view[0], lbl_8055CC28 + ox, view[2]);
-    fn_801AD770(mtx, lbl_8055CC2C, lbl_8055CC2C, lbl_8055CC2C);
+    fn_801AD75C(mtx, view[0], lbl_8055CC28 + *(float *)(obj + 0x3dc), view[2]);
+    fn_801AD770(mtx, lbl_8055CC36, lbl_8055CC36, lbl_8055CC36);
     fn_801AD85C(mtx, buf);
     fn_801AD6A4(mtx, 0);
     fn_80187608();
     GXBegin(0xa0, 7, 0x22);
-    *position = lbl_8055CC20;
-    *position = lbl_8055CC20;
-    *position = lbl_8055CC20;
+    *position = *(const volatile float *)&lbl_8055CC20;
+    *position = *(const volatile float *)&lbl_8055CC20;
+    *position = *(const volatile float *)&lbl_8055CC20;
     *color = 0xc8;
     *color = 0xc8;
     *color = 0xc8;
     *color = 0;
+    step = lbl_8055CC30;
     for (i = 0; i < 0x21; i++) {
-        fn_804514D0(&x, &yv, lbl_8055CC34 * (lbl_8055CC30 * u16_to_float(i)));
+        fn_804514D0(&x, &yv, lbl_8055CC34 * (step * u16_to_float(i)));
+        yv = lbl_8055CC38 * yv;
         *position = lbl_8055CC38 * x;
-        *position = lbl_8055CC20;
-        *position = lbl_8055CC38 * yv;
+        *position = *(const volatile float *)&lbl_8055CC20;
+        *position = yv;
         *color = 0;
         *color = 0;
         *color = 0;
