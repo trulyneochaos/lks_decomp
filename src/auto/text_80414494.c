@@ -3251,7 +3251,7 @@ void WPADiCheckContInputs(int chan)
                 }
                 p_wpd[0x986] = 1;
                 OSRestoreInterrupts(enable);
-                (void)WPADControlLed(chan, 0, DisconnectCallback);
+                WPADControlLed(chan, 0, DisconnectCallback);
             }
         }
     }
