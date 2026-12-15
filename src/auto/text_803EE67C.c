@@ -1952,10 +1952,10 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
 {
     unsigned char* obj = *(unsigned char**)(bta_hh_cb + 0x210);
     unsigned char buf[16];
-    unsigned short handle = (unsigned short)(int)bd;
+    unsigned short handle;
     buf[0] = 0x10;
     if (status == 0 && obj[0x14] != 0) {
-        handle |= 0x8000;
+        handle = (unsigned short)(int)bd | 0x8000;
         if (appl_trace_level >= 4) {
             ((void (*)(int, char*, void*, unsigned short))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
         }
@@ -1971,7 +1971,7 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
                 obj[0x15] = 0;
             }
         }
-    } else if (status != 0) {
+    } else {
         buf[0] = 0xff;
         fn_803EBD30((void**)(bta_hh_cb + 0x228));
     }
@@ -2007,7 +2007,7 @@ void bta_hh_sdp_cmpl(unsigned char* self, unsigned char* o)
             status = dev_handle;
             if (status != 0) {
                 if (appl_trace_level >= 5) {
-                    ((void (*)(int, char*, unsigned char))LogMsg_1)(0x504, lbl_804C9308, status);
+                    ((void (*)(int, char*, unsigned char))LogMsg_1)(0x504, lbl_804C9308, dev_handle);
                 }
                 HID_HostRemoveDev(self[0x16]);
             }
@@ -2295,44 +2295,35 @@ unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 extern char lbl_804C9814[];
 #pragma push
 #pragma peephole off
+#pragma global_optimizer off
 unsigned char bta_hh_hdl_event_dummy(void) { return 0; }
 #pragma pop
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
 {
     unsigned char idx = 0;
-    unsigned char *p_cb = 0;
+    void *p_cb = 0;
 
     switch (*(unsigned short *)p_msg) {
     case 0x170c: bta_hh_api_enable(); break;
     case 0x170d: bta_hh_api_disable(); break;
     case 0x170e: bta_hh_disc_cmpl(); break;
     case 0x170f: bta_hh_get_acl_q_info(); break;
-    case 0x1700:
-        p_cb = bta_hh_find_cb(p_msg + 8);
-        break;
-    case 0x170a: {
-        unsigned short i = *(unsigned short *)(p_msg + 6);
-        if (*(unsigned short *)(p_msg + 0x10) == 0xb) {
+    case 0x1700: p_cb = bta_hh_find_cb(p_msg + 8); break;
+    case 0x170a:
+        if (*(unsigned short *)(p_msg + 0x10) == 0xb)
             p_cb = bta_hh_find_cb(p_msg + 8);
-        } else {
-            idx = bta_hh_cb[i + 0x214];
-        }
+        else
+            idx = bta_hh_cb[*(unsigned short *)(p_msg + 6) + 0x214];
+        break;
+    default:
+        if (*(unsigned short *)(p_msg + 6) < 0x10)
+            idx = bta_hh_cb[*(unsigned short *)(p_msg + 6) + 0x214];
         break;
     }
-    default: {
-        unsigned short i = *(unsigned short *)(p_msg + 6);
-        if (i < 0x10) {
-            idx = bta_hh_cb[i + 0x214];
-        }
-        break;
-    }
-    }
-    if (idx != 0x10) {
-        p_cb = bta_hh_cb + idx * 0x20 + 0x10;
-    }
-    if (appl_trace_level >= 5) {
+    if (idx != 0x10)
+        p_cb = &bta_hh_cb[idx * 0x20 + 0x10];
+    if (appl_trace_level >= 5)
         ((void (*)(int, const char *, unsigned int, unsigned int))LogMsg_2)(0x504, lbl_804C9814, *(unsigned short *)(p_msg + 6), idx);
-    }
     bta_hh_sm_execute(p_cb, *(unsigned short *)p_msg, p_msg);
     return 1;
 }
