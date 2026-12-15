@@ -1,19 +1,23 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-extern void fn_8029252C(char *, char *);
-extern char *fn_8027CF48(void);
-extern void fn_8027D0E8(char *, char *);
-extern void fn_80286768(void *);
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern char lbl_8047C130[];
-extern char lbl_804A9688[];
-extern void __dl__FPv(void *);
+#pragma cplusplus on
+extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern "C" void OSLockMutex(void *);
+extern "C" void OSUnlockMutex(void *);
+extern "C" void fn_8029252C(char *, char *);
+extern "C" char *fn_8027CF48(void);
+extern "C" void fn_8027D0E8(char *, char *);
+extern "C" void fn_80286768(void *);
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" char lbl_8047C130[];
+extern "C" char lbl_804A9688[];
+extern "C" void __dl__FPv(void *);
+struct SoundThreadLock80284310 {
+    SoundThreadLock80284310() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    ~SoundThreadLock80284310() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+};
+#pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_80284310(char *self, int flag) {
