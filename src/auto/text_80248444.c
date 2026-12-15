@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char *const lbl_80478388[4];
+extern char *lbl_80478388[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char *lbl_80555040;
@@ -16,44 +16,42 @@ extern void fn_802B224C(float);
 int fn_80248444(int *self, int a)
 {
     float f;
-    float *pf;
-    int idx;
-    int zero;
+    float g;
+    int idx0;
+    int idx1;
+    char buf1[0x40];
+    char buf2[0x40];
 
     if (a != 2) {
         return 0;
     }
-    idx = self[0];
-    if (idx == 1) {
+    idx0 = self[0];
+    if (idx0 == 1) {
         f = *(float *)(self + 1);
-        zero = 0;
     } else {
-        char buf[64];
-        sprintf(buf, lbl_8049D6D8, lbl_80478388[idx], "Integer");
-        if (lbl_805575D8) {
-            lbl_805575D8(lbl_805575DC, buf);
+        sprintf(buf1, lbl_8049D6D8, lbl_80478388[idx0], "Integer");
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf1);
         }
-        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_8049D6C8, buf1);
         OSReport(lbl_80555040);
         f = lbl_8055CAE8;
-        zero = 0;
     }
-    idx = self[2];
-    if (idx == 1) {
-        pf = (float *)(self + 3);
+    idx1 = self[2];
+    if (idx1 == 1) {
+        g = *(float *)(self + 3);
     } else {
-        char buf[64];
-        sprintf(buf, lbl_8049D6D8, lbl_80478388[idx], "Integer");
-        if (lbl_805575D8) {
-            lbl_805575D8(lbl_805575DC, buf);
+        sprintf(buf2, lbl_8049D6D8, lbl_80478388[idx1], "Integer");
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf2);
         }
-        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_8049D6C8, buf2);
         OSReport(lbl_80555040);
-        pf = (float *)&lbl_8055CAE8;
+        g = lbl_8055CAE8;
     }
     if (fn_802AF3BC() != 0) {
         fn_802B2254(f);
-        fn_802B224C(*pf);
+        fn_802B224C(g);
     }
     return 1;
 }
