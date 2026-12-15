@@ -209,14 +209,16 @@ static inline void fillP1(ParamT* first, ParamT* last)
 
 static inline void fillP(ParamT* first, ParamT* last)
 {
+    ParamT* p;
     if (first < last) {
-        ParamT* p; ParamT* e;
-        for (p = first, e = last; p < e; p++) {
+        p = first;
+        do {
             p->f0 = 0.0f;
             p->f4 = 0.0f;
             p->a8 = 0;
             p->ac = 0;
-        }
+            p++;
+        } while (p < last);
     }
 }
 
