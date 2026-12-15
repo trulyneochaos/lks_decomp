@@ -278,6 +278,7 @@ unsigned short fn_8044545C(char *self, void *src, unsigned short start, unsigned
 #pragma cplusplus on
 extern char lbl_804D338C[];
 extern float lbl_80495E10[];
+extern "C" double fn_80442FB8();
 extern "C" void fn_80442FB4(void *, int);
 extern "C" void __destroy_arr(void *, void *, int, int);
 struct DtorObj {
