@@ -3,7 +3,7 @@
 
 extern unsigned char lbl_80557039;
 extern float lbl_80557678;
-extern char lbl_80557568[];
+extern unsigned char *lbl_80557568;
 extern void *fn_803153F4(void);
 extern void *fn_801BB5A8(void);
 extern void *fn_80064C80(void *p, int a);
