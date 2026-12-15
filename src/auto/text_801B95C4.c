@@ -43,6 +43,7 @@ typedef struct {
     char m1[0x30];
     A34 m4[2];
     S801B97A4 s;
+    unsigned char pad170[0x14];
     S801B9858 t[2];
     int x190, x194, x198, x19c, x1a0, x1a4, x1a8, x1ac, x1b0;
     unsigned char x1b4[4];
