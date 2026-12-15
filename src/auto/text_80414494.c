@@ -3593,19 +3593,21 @@ void WPADRead(int chan, void *status)
 {
     unsigned char *p_data;
     unsigned char *p;
+    unsigned char *p_wpd;
     int enable;
     unsigned char index;
     unsigned int fmt;
     char err;
 
     enable = OSDisableInterrupts();
-    p = _wpdcb[chan];
-    index = (unsigned char)((unsigned int)__cntlzw(*(unsigned char *)(p + 0x8c8)) >> 5);
-    p_data = p + index * 0x60 + 0xa0;
-    err = *(signed char *)(p_data + 0x29);
+    p_wpd = _wpdcb[chan];
+    index = (unsigned char)((unsigned int)__cntlzw(*(unsigned char *)(p_wpd + 0x8c8)) >> 5);
+    p = p_wpd + index * 0x60 + 0xa0;
+    err = *(signed char *)(p + 0x29);
+    p_data = p;
     switch (err) {
     case 0:
-        fmt = *(unsigned int *)(p + 0x8b8);
+        fmt = *(unsigned int *)(p_wpd + 0x8b8);
         if (fmt <= 2) {
             memcpy(status, p_data, 0x2a);
         } else if (fmt - 3 <= 2) {
@@ -3621,7 +3623,7 @@ void WPADRead(int chan, void *status)
         memcpy(status, p_data, 0x2a);
         break;
     default:
-        fmt = *(unsigned int *)(p + 0x8b8);
+        fmt = *(unsigned int *)(p_wpd + 0x8b8);
         if (fmt <= 2) {
             memset(status, 0, 0x2a);
         } else if (fmt - 3 <= 2) {
@@ -3876,6 +3878,21 @@ void __dpdCb(int index)
     *(int *)(p + 0x838) = p[0x8cc] != 0;
 }
 
+int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int addr, int callback)
+{
+    unsigned char length = 1;
+    WPADCommand_8041 c;
+    int result;
+    c.command = 0x16;
+    c.len = 0x15;
+    c.callback = (void (*)(int, int))callback;
+    memcpy(c.data, &addr, sizeof(addr));
+    memcpy(c.data + 4, &length, sizeof(length));
+    memcpy(c.data + 5, &cmd, 1);
+    result = WPADiPushCommand(queue, c);
+    return result;
+}
+
 void WPADiClearQueue(unsigned char *p)
 {
     int enabled = OSDisableInterrupts();
@@ -3929,23 +3946,37 @@ void abortInitExtension(int chan, int result)
 int getGameInfo(int chan, int a2, int index)
 {
     unsigned char *p = _wpdcb[chan];
-    unsigned char *data;
-    int i;
+    unsigned char *data = *(unsigned char **)(p + 0x974);
     unsigned int sum = 0;
+    unsigned char *q;
+    int i;
 
-    data = *(unsigned char **)(p + 0x974);
     if (a2 == 0) {
-        for (i = 0; i < 0x15; i++) {
-            sum += data[i];
+        for (q = data; q != data + 0x15; q += 7) {
+            sum += q[0];
+            sum += q[1];
+            sum += q[2];
+            sum += q[3];
+            sum += q[4];
+            sum += q[5];
+            sum += q[6];
         }
+        sum += data[0x14];
         if (data[0x2f] == (unsigned char)(sum + 0x55)) {
             memcpy(p, data, 0x38);
             *(int *)(p + index * 4 + 0x38) = 0;
         }
     } else {
-        for (i = 0; i < 0x15; i++) {
-            sum += data[i];
+        for (q = data; q != data + 0x15; q += 7) {
+            sum += q[0];
+            sum += q[1];
+            sum += q[2];
+            sum += q[3];
+            sum += q[4];
+            sum += q[5];
+            sum += q[6];
         }
+        sum += data[0x14];
         if (data[0x2f] == (unsigned char)(sum + 0x55)) {
             memcpy(p, data, 0x38);
             *(int *)(p + index * 4 + 0x38) = -4;
@@ -4546,3 +4577,6 @@ extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, u
 #pragma global_optimizer off
 int fn_8043E028(int chan, int a2, int index);
 #pragma global_optimizer reset
+#pragma optimize_for_size on
+int fn_8043E028(int chan, int a2, int index);
+#pragma optimize_for_size reset
