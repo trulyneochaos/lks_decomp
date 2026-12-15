@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void *fn_800733DC();
 extern int fn_8008B0CC();
+extern void fn_80135084();
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
