@@ -9,7 +9,7 @@ typedef struct Unk800E97BCEntry {
 } Unk800E97BCEntry;
 extern "C" void CPackFile__CPackFile_2(CPackFile *, char *);
 extern "C" int GetPackageType__9CPackFileFPc(CPackFile *, char *);
-extern "C" char *LoadPackage__9CPackFileFPCcPvUi(CPackFile *, char *, void *, unsigned int);
+extern "C" int LoadPackage__9CPackFileFPCcPvUi(CPackFile *, char *, void *, unsigned int);
 extern "C" int GetFileFromPack__9CPackFileFPCcPv(CPackFile *, char *, void *);
 extern "C" void __dt__9CPackFileFv(CPackFile *, int);
 #pragma cplusplus reset
