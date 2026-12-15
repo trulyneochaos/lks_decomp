@@ -627,6 +627,9 @@ struct TexSrtChildT {
     void unk5(float v);
 };
 typedef void (*vtFnF)(void *, float);
+struct TexSrtChildF {
+    vtFnF *vt;
+};
 #pragma cplusplus reset
 
 #pragma pop
@@ -909,13 +912,13 @@ extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsign
         self->v8();
         break;
     case 8:
-        if (*(void **)((char *)pInfo + 4) == 0) {
+        if (*(char **)((char *)pInfo + 4) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x31f, lbl_8048A4CF + 0x386, self);
-            *(void **)((char *)self + 4) = 0;
+            *(int **)((char *)self + 4) = 0;
         }
         break;
     case 0x10006:
-        if (*(void **)((char *)self + 4) != 0) {
+        if (*(char **)((char *)self + 4) != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x326, lbl_8048A4CF + 0x3a8, self);
             *(void **)((char *)pInfo + 4) = self;
         }
