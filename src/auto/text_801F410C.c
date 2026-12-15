@@ -6,7 +6,7 @@ extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void*, char*);
 extern void* lbl_805575DC;
 extern char* lbl_80555040;
-extern char sprintf(char*, const char*, ...);
+extern int sprintf(char*, const char*, ...);
 extern void OSReport(const char*, ...);
 extern void* fn_800AEE70(void);
 extern void* fn_800B4654(void*, int);
