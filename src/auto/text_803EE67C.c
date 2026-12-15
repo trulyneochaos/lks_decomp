@@ -1953,11 +1953,9 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
     unsigned char buf[16];
     unsigned short handle;
     buf[0] = 0x10;
-    if (status != 0) {
-        buf[0] = 0xff;
-        fn_803EBD30((void**)(bta_hh_cb + 0x228));
-    } else if (obj[0x14] != 0) {
-        handle = (unsigned short)(int)bd | 0x8000;
+    if (status == 0 && obj[0x14] != 0) {
+        handle = (unsigned short)(int)bd;
+        handle |= 0x8000;
         if (appl_trace_level >= 4) {
             ((void (*)(int, char*, void*, unsigned short))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
         }
@@ -1973,6 +1971,9 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
                 obj[0x15] = 0;
             }
         }
+    } else if (status != 0) {
+        buf[0] = 0xff;
+        fn_803EBD30((void**)(bta_hh_cb + 0x228));
     }
     bta_hh_sm_execute(obj, 0x1707, buf);
 }
@@ -2579,6 +2580,40 @@ void btm_qos_setup_complete(signed char a, short b, unsigned char *p)
         }
         cb(buf);
     }
+}
+
+extern unsigned char lbl_804C9FB8[];
+int BTM_ReadLinkQuality(unsigned char *p, int v)
+{
+    unsigned char *acl;
+    unsigned int i;
+    if (btm_cb[0x27c0] >= 3) {
+        ((void (*)(int, unsigned char*, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804C9FB8, p[0], p[1], p[2], p[3], p[4], p[5]);
+    }
+    if (*(int *)(btm_cb + 0x5fc) != 0) {
+        return 2;
+    }
+    acl = btm_cb + 0x34;
+    for (i = 0; i < 4; i++, acl += 0x11c) {
+        if (acl[0x119]) {
+            if (memcmp(acl + 8, p, 6) == 0) {
+                goto found;
+            }
+        }
+    }
+    acl = 0;
+found:
+    if (acl != 0) {
+        btu_start_timer(btm_cb + 0x5e4, 9, 3);
+        *(int *)(btm_cb + 0x5fc) = v;
+        if (!(unsigned char)btsnd_hcic_get_link_quality(*(unsigned short *)acl)) {
+            btu_stop_timer((int)(btm_cb + 0x5e4));
+            *(int *)(btm_cb + 0x5fc) = 0;
+            return 3;
+        }
+        return 1;
+    }
+    return 7;
 }
 
 extern const char lbl_804C9FF4[];
@@ -3696,6 +3731,7 @@ unsigned char _WUDGetLinkNumber(void);
 void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
 
 void bta_hh_co_open(unsigned char handle, unsigned char subClass, unsigned short attrMask, unsigned char appId);
+#pragma global_optimizer reset
 
 void bta_hh_co_close(void);
 
