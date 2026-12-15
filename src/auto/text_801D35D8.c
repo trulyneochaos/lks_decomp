@@ -28,7 +28,7 @@ extern char lbl_8047329C[];
 extern float lbl_8055BDC8;
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
-extern void *fn_800651A8(void);
+extern unsigned long fn_800651A8(void);
 extern void *fn_800FFBE0(char *, int);
 extern int fn_8010153C(char *, void *, int);
 extern void fn_80181410(void *, void *);
@@ -38,12 +38,12 @@ int fn_801D35D8(Node *a, int b)
 {
     int d;
     int e;
+    int ok;
     char buf1[64];
     char buf2[64];
     T4 names;
-    void *p;
-    char result[32];
-    int ok;
+    char *p;
+    int result[4];
 
     if (b != 6) {
         return 0;
@@ -72,13 +72,14 @@ int fn_801D35D8(Node *a, int b)
         OSReport(lbl_80555040);
         e = 0;
     }
-    p = fn_800FFBE0((char *)fn_800651A8() + 4, d);
+    p = (char *)fn_800FFBE0((char *)fn_800651A8() + 4, d);
     if (p != 0) {
         if (fn_8010153C(p, result, e) != 0) {
-            fn_80181410(a + 0x10, result);
-            if (a->pad28 == 3 && a->pad2c != 0) {
+            fn_80181410((char *)a + 0x10, result);
+            ok = a->pad28 == 3 && a->pad2c != 0;
+            if (ok) {
                 if (*(int *)a->pad2c == 1) {
-                    *(float *)(a->pad2c + 4) = *(float *)(result + 0xc);
+                    *(float *)(a->pad2c + 4) = *(float *)&result[3];
                 }
             }
         } else {
