@@ -115,6 +115,43 @@ void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
     dst[7] = b3;
 }
 
+void fn_80449164(unsigned char *self, const unsigned char *c)
+{
+    unsigned char *p;
+
+    self[0x18] = c[0];
+    self[0x19] = c[1];
+    self[0x1a] = c[2];
+    self[0x1b] = c[3];
+    self[0x8] = c[0];
+    self[0x9] = c[1];
+    self[0xa] = c[2];
+    self[0xb] = c[3];
+
+    p = (*(int *)(self + 0x20) != 1) ? self + 0x18 : self + 0x1c;
+    self[0xc] = p[0];
+    self[0xd] = p[1];
+    self[0xe] = p[2];
+    self[0xf] = p[3];
+
+    p = (*(int *)(self + 0x20) != 2) ? self + 0x18 : self + 0x1c;
+    self[0x10] = p[0];
+    self[0x11] = p[1];
+    self[0x12] = p[2];
+    self[0x13] = p[3];
+
+    p = (*(int *)(self + 0x20) == 0) ? self + 0x18 : self + 0x1c;
+    self[0x14] = p[0];
+    self[0x15] = p[1];
+    self[0x16] = p[2];
+    self[0x17] = p[3];
+
+    self[0xb] = self[0xb] * self[0x42] / 255;
+    self[0xf] = self[0xf] * self[0x42] / 255;
+    self[0x13] = self[0x13] * self[0x42] / 255;
+    self[0x17] = self[0x17] * self[0x42] / 255;
+}
+
 float fn_80449444(const void *self)
 {
     return *(const float *)((const char *)self + 0x24);
