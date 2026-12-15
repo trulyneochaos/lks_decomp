@@ -15,8 +15,7 @@ public:
     virtual void p7();
     virtual void p8();
     virtual void p9();
-    virtual void p10();
-        virtual int v12();
+            virtual int v12();
 };
 
 #pragma use_lmw_stmw on
