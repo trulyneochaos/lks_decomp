@@ -9,15 +9,15 @@ typedef struct {
     void *slots[0x144];
 } Obj522D8;
 
-void *fn_8014EDAC(void *);
-void *fn_8015371C(void);
+int fn_8014EDAC(void *);
+int fn_8015371C(void);
 int fn_8004E370(void *obj, int idx);
-short fn_8014D6A0(void *);
+int fn_8014D6A0(void *);
 int fn_8004DB88(void *p, int mask);
 float fn_80052474(void *a, void *v);
 short fn_8004B504(void *);
 void fn_801B7B5C(void *p, int b, int c);
-void *fn_80153EB4(void *a, int b);
+int fn_80153EB4(int a, int b);
 void fn_80050034(void *self, void *pos);
 void fn_8004B924(void *p);
 extern short lbl_8055756C;
