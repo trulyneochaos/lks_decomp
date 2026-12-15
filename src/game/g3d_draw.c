@@ -204,7 +204,7 @@ void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int
         model = fn_80336EEC(self, *(unsigned short *)(unk + 6));
         if (attr == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, &lbl_80554F0C, &lbl_80556B40);
-        fn_80312284((char *)buf + 0x20, *(unsigned short *)unk, *(unsigned int *)((char *)attr + 0xc));
+        fn_80312284((char *)pre + 0x2c, *(unsigned short *)unk, *(unsigned int *)((char *)attr + 0xc));
         buf[2] = mtx;
         buf[3] = model;
         buf[4] = attr;
