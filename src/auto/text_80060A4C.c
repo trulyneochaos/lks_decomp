@@ -15,17 +15,19 @@ extern void fn_80056AF0(void *, void *, int);
 extern void fn_80181F4C(char *, int, int);
 extern void fn_80181F70(char *, int, char);
 extern int fn_8017FA20(void);
-void fn_80060A4C(char *self, unsigned int arg1)
+extern void *fn_8018034C(void *, int);
+void fn_80060A4C(char *self, int arg1)
 {
     char *a;
     char *p;
     char *mgr;
     char *r;
     char *q;
-    int i;
-    int j;
-    int k;
+    unsigned int i;
+    unsigned short j;
+    unsigned int k;
     short buf[8];
+    float f;
 
     a = fn_8020A620(self);
     mgr = (char *)fn_8005FE94(0) + 0x32030;
@@ -37,8 +39,9 @@ void fn_80060A4C(char *self, unsigned int arg1)
                 continue;
             if (*(short *)(p + 0x1e) < 0)
                 continue;
-            self[*(short *)(p + 0x1e) * 0x10c] = p[0x19];
-            *(unsigned char *)(self + *(short *)(p + 0x1e) * 0x10c + 3) = (*(unsigned char *)(self + *(short *)(p + 0x1e) * 0x10c + 3) & 0xffffffc0) | 2;
+            *(unsigned char *)(self + *(short *)(p + 0x1e) * 0x10c) = p[0x19];
+            *(unsigned char *)(self + *(short *)(p + 0x1e) * 0x10c + 3) =
+                (*(unsigned char *)(self + *(short *)(p + 0x1e) * 0x10c + 3) & 0x3f) | 2;
             for (j = 0; j < *(unsigned short *)(p + 0x24); j++) {
                 for (k = 0; k < 2; k++) {
                     fn_8005785C(buf);
@@ -49,7 +52,11 @@ void fn_80060A4C(char *self, unsigned int arg1)
                     fn_80057890(buf);
                     q = fn_80054590(mgr, buf, 0);
                     if (q != 0 && fn_8005631C(mgr, q) != 0) {
-                        *(float *)((char *)buf + 12) = lbl_80558800[0];
+                        *(int *)((char *)buf + 8) = *(int *)(p + 0xc);
+                        *(int *)((char *)buf + 12) = *(int *)(p + 0x10);
+                        *(int *)((char *)buf + 16) = *(int *)(p + 0x14);
+                        f = 1.0f;
+                        *(float *)((char *)buf + 12) = f;
                         (*(void (**)(char *))(*(int *)q + 0x14))(q);
                         fn_80056AF0(mgr, q, 1);
                     }
