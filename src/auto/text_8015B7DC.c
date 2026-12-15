@@ -15,3 +15,32 @@ extern void fn_800728C0(void *p);
 extern void fn_800728E4(void *p, void *base, int a, int b);
 extern void fn_80239AB8(void *ctx, u32 id, const int *flags, int a, const char *buf, void *p, void *q, void *r, int s);
 extern int sprintf(char *, const char *, ...);
+
+typedef struct { int v[2]; } Pair;
+
+void fn_8015B7DC(char *self)
+{
+    char buf[256];
+    int flags[32];
+    char *ctx;
+    char *q;
+    u32 i;
+    u32 n;
+
+    ctx = fn_8023976C();
+    fn_800809D8(lbl_804D9398, 7, 0);
+    sprintf(buf, lbl_80555B68);
+    q = lbl_80557828;
+    n = *(u32 *)(q + 0x6f4c);
+    for (i = 0; i < n; i++) {
+        flags[i] = 0;
+        *(u32 *)(q + 0x6f50 + i * 4) = 1;
+    }
+    for (i = 0; i < n; i++) {
+        flags[i] = *(u32 *)(q + 0x6e4c + i * 4);
+    }
+    *(int *)(*(char **)(self + 0x10)) = 0;
+    fn_800728C0(*(void **)(self + 0x1c));
+    fn_800728E4(*(void **)(self + 0x1c), *(void **)(self + 0x14), *(int *)(self + 0x18), 1);
+    fn_80239AB8(ctx, 7, flags, 1, buf, *(void **)(self + 0x10), *(void **)(self + 0x1c), *(void **)(self + 0x14), n);
+}
