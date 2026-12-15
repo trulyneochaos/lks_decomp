@@ -35,8 +35,10 @@ void fn_801A0F24(char *self)
         return;
     fn_8019DAB4((void *)h, 0xb);
     obj = (void *)fn_801A1134((void *)fn_8019BAA0());
-    fn_80059AB4();
-    obj = fn_8008FB58(fn_8019E5D0(fn_80059AB4()), (int)obj);
+    {
+        char *p = (char *)fn_80059AB4();
+        obj = fn_8008FB58(fn_8019E5D0(p), (int)obj);
+    }
     r = 0;
     if (*(int *)(self + 0x6184) != (int)fn_801917E0(fn_8005FE94(0), 0x384)) {
         if (*(int *)(self + 0x6188) == (int)fn_801917E0(fn_8005FE94(0), 0x385) &&
