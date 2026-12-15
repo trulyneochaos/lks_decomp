@@ -24,8 +24,9 @@ typedef struct {
     u8 unk68[4];
 } Self800D88C4;
 
-extern void fn_8015371C(void);
-extern int fn_80153EB4(void *, int);
+extern void *fn_8015371C(void);
+extern int fn_80153EB4(void *, short);
+extern void (*lbl_8055784C)(void *, void *);
 extern void *fn_801BB5A8(void);
 extern int fn_801BC2A8(void);
 extern void *fn_801BC238(void *, int);
