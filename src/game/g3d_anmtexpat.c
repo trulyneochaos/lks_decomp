@@ -97,6 +97,20 @@ void* dtor_80301E34(void* p) {
     }
     return p;
 }
+
+#pragma push
+void fn_803025E4(void *self)
+{
+    int i;
+    if (!IsValidPtr2(self)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xf7, lbl_80489DFF + 0x12, self);
+    }
+    for (i = 0; i < *(int *)((char *)self + 0x18); i++) {
+        (*(void (**)(void *, int))(**(char ***)self + 0x40))(self, i);
+    }
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_80301E74.c
@@ -117,6 +131,7 @@ void* dtor_80301E34(void* p) {
 // --- auto/text_803025E4.c
 #pragma push
 typedef unsigned int uint;
+#pragma inline_depth off
 static inline int IsValidPtr2(const void *p)
 {
     uint v = (uint)p;
@@ -205,14 +220,14 @@ float fn_803044EC(unsigned char *p);
 float fn_80304500(unsigned char *self)
 {
     unsigned long v = (unsigned long)self;
-    int a0 = (v & 0xFF000000) == 0x80000000;
-    int a1 = (v & 0xFF800000) == 0x81000000;
-    int a2 = (v & 0xF8000000) == 0x90000000;
-    int a3 = (v & 0xFF000000) == 0xC0000000;
-    int a4 = (v & 0xFF800000) == 0xC1000000;
-    int a5 = (v & 0xF8000000) == 0xD0000000;
-    int a6 = (v & 0xFFFFC000) == 0xE0000000;
-    if (!a0) if (!a1) if (!a2) if (!a3) if (!a4) if (!a5) if (!a6)
+    int a = (v & 0xFF000000) == 0x80000000;
+    int b = (v & 0xFF800000) == 0x81000000;
+    int c = (v & 0xF8000000) == 0x90000000;
+    int d = (v & 0xFF000000) == 0xC0000000;
+    int e = (v & 0xFF800000) == 0xC1000000;
+    int f = (v & 0xF8000000) == 0xD0000000;
+    int g = (v & 0xFFFFC000) == 0xE0000000;
+    if (!(a || b || c || d || e || f || g))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x273, lbl_80489DFF + 0x12, (const char *)self);
     return ((float *)(self + 0x18))[0];
 }
