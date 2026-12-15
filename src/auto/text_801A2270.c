@@ -20,6 +20,7 @@ extern char *CDPMenuKingdomPlanDataBase_GetListImage(void *, int);
 extern int fn_801A2064(void *, int);
 #pragma use_lmw_stmw on
 extern int lbl_80470208[];
+#pragma use_lmw_stmw on
 int fn_801A2270(char *self)
 {
     int ids[6];
@@ -40,18 +41,18 @@ int fn_801A2270(char *self)
     selected = 0;
     found = 0;
     i = 0;
-    for (; (unsigned int)i < (unsigned int)CDPMenuKingdomPlanDataBase_GetAreaNameFile(db); i++) {
+    for (; (unsigned int)i < (unsigned int)GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv((struct CDPMenuKingdomPlanDataBase *)db); i++) {
         if ((unsigned int)i >= 0xc) {
-            OSReport(lbl_8047027B, CDPMenuKingdomPlanDataBase_GetAreaNameFile(db), 0xc, lbl_8047027B + 0x158);
+            OSReport(lbl_8047027B, GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv((struct CDPMenuKingdomPlanDataBase *)db), 0xc, lbl_8047027B + 0x158);
         } else if ((unsigned int)i >= 0x12) {
-            OSReport(lbl_8047027B, CDPMenuKingdomPlanDataBase_GetAreaNameFile(db), 0x12, lbl_8047027B + 0x1b2);
+            OSReport(lbl_8047027B, GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv((struct CDPMenuKingdomPlanDataBase *)db), 0x12, lbl_8047027B + 0x1b2);
         } else {
             k = *(int *)(self + 0x108);
-            *(char **)(self + k * 0x55c + 0x118) = CDPMenuKingdomPlanDataBase_GetListName(db, i);
+            *(char **)(self + k * 0x55c + 0x118) = GetListName__25CDPMenuKingdomPlanDataBaseFi((struct CDPMenuKingdomPlanDataBase *)db, i);
             k = *(int *)(self + 0x108);
-            *(char **)(self + k * 0x55c + 0x11c) = CDPMenuKingdomPlanDataBase_GetListText(db, i);
+            *(char **)(self + k * 0x55c + 0x11c) = GetListText__25CDPMenuKingdomPlanDataBaseFi((struct CDPMenuKingdomPlanDataBase *)db, i);
             k = *(int *)(self + 0x108);
-            *(char **)(self + k * 0x55c + 0x120) = CDPMenuKingdomPlanDataBase_GetListImage(db, i);
+            *(char **)(self + k * 0x55c + 0x120) = GetListImage__25CDPMenuKingdomPlanDataBaseFi((struct CDPMenuKingdomPlanDataBase *)db, i);
             k = *(int *)(self + 0x108);
             *(char *)(self + k * 0x55c + 0x664) = selected;
             k = *(int *)(self + 0x108);
