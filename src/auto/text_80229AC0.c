@@ -5,7 +5,7 @@ typedef struct { const char *s[4]; } NameTbl;
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void *fn_8017FA20(void);
-extern void *fn_801811E4(void);
+extern char *fn_801811E4(char *p);
 extern int fn_80229710(void *a, int b);
 extern void fn_80229208(int a, int b);
 extern void (*lbl_805575D8)(int ctx, char *buf);
