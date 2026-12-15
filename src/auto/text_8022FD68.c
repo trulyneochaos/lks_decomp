@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
+struct Object8022FD68;
+
 struct Object8022FD68 {
     virtual void unk04();
     virtual void unk08();
@@ -20,6 +22,8 @@ struct Object8022FD68 {
     virtual void unk40();
     virtual void unk44();
     virtual void unk48();
+    virtual void unk4C();
+    virtual void unk50();
 };
 
 #pragma use_lmw_stmw on
@@ -68,7 +72,9 @@ int fn_8022FD68(char *self)
                 fn_8019DF58();
                 if (mgr != 0)
                     fn_8021E6E0(mgr);
+                fn_801C7C0C();
                 ((Object8022FD68 *)fn_801C4070(fn_801C7C0C(), 4))->unk3C();
+                fn_80059AB4();
                 fn_80065010(fn_802158C0(fn_80059AB4()), 0xf, -1);
                 *(int *)(self + 0x16c4) = 6;
                 fn_801903A4(obj, 0xf);
