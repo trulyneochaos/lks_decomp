@@ -1447,7 +1447,7 @@ void DMAErrorHandler(unsigned char error, void *ctx, ...)
     unsigned int hid2 = PPCMfhid2();
 
     OSReport("DMA Error!!\n");
-    OSReport("DMA Register = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
+    OSReport("DMA Register = %x\n", hid2, *(unsigned int *)((char *)ctx + 0x19c));
     if (((hid2 >> 28) & 0xF) != 0) {
         if ((*(unsigned int *)((char *)ctx + 0x19c) & 0x200000) == 0) {
             OSReport("DMA write to unknown address\n");
@@ -1964,9 +1964,7 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
 extern unsigned short* FontDataAnsi_80557D9C;
 extern unsigned short* FontDataSjis_80557D98;
 unsigned int GetFontCode(int, unsigned short);
-extern void LoadFontDataPlaceholder(void);
-typedef unsigned short *FontDataPtr;
-extern FontDataPtr FontDataPtr_gFontDataAnsiGeta(void);
+
 unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2)
 {
     unsigned short* conv;
