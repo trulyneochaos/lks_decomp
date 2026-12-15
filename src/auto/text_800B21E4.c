@@ -54,4 +54,3 @@ void fn_800B21E4(int self, void *arg)
         fn_8012DB54(found, arg);
     }
 }
-typedef struct VObj { char *vt; } VObj;
