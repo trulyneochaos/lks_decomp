@@ -35,6 +35,33 @@ static inline void *LockPtr(AutoInterruptLock *l) {
     l->mIntrStatus = OSDisableInterrupts();
     return l;
 }
+static inline void LockCtor(AutoInterruptLock *l) {
+    l->mIntrStatus = OSDisableInterrupts();
+}
+typedef struct Node {
+    char pad_0[0x98];
+    void (*fn)(void *, int, int);
+    int arg;
+    char pad_a4[0x70];
+    char link[0x114];
+} Node;
+typedef struct Iterator {
+    Node *node;
+} Iterator;
+typedef struct List {
+    char pad_0[0x10];
+    char freeList[8];
+} List0;
+typedef struct Vm {
+    char pad_0[4];
+    void *list0[2];
+    void *list1[2];
+    void *list2[2];
+    void *list3[2];
+    int field10;
+    char pad_14[4];
+    void *first;
+} Vm;
 extern char lbl_804AAADC[];
 extern char lbl_804AAAB8[];
 extern char lbl_804AAA7C[];
@@ -117,7 +144,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
   void *it;
   AutoInterruptLock nested;
   new_var3 = (char *) self;
-  LockCtor(&outer);
+  outer.mIntrStatus = OSDisableInterrupts();
   if (((volatile int *) self)[4] == 0)
   {
     count = 0;
@@ -137,7 +164,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
     victim = ((char *) n) - 0x114;
     if (victim == 0)
     {
-      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, lbl_804AAA88);
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AAAAC, 0x193, (0, lbl_804AAA88));
     }
     if ((*((int *) (((char *) victim) + 0xa4))) > prio)
     {
@@ -185,7 +212,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
   }
   new_var = node;
   *((int *) (((char *) new_var) + 0xa4)) = prio & 0xff;
-  LockCtor(&nested);
+  nested.mIntrStatus = OSDisableInterrupts();
   if (new_var == 0)
   {
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
