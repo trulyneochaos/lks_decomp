@@ -76,7 +76,7 @@ void fn_8027BAC0(char *self)
             }
             if (*(char *)(p + 0x37) != 0) {
                 *(char *)(p + 0x37) = 0;
-                if (lbl_80557AB8[0] == 0) {
+                if (lbl_80557AB8 == 0) {
                     *(volatile int *)(lbl_804DFA18 + 8) = 0;
                     *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
                     *(volatile int *)(lbl_804DFA18 + 0) = 0;
