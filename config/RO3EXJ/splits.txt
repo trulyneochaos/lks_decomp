@@ -41257,10 +41257,11 @@ auto/text_80272558.c:
 	extabindex  start:0x80042150 end:0x8004215C
 	.text       start:0x80272558 end:0x802725B0
 
-nw4r/snd/snd_AxfxImpl.c:
+nw4r/snd/snd_AxfxImpl.cpp:
 	extab       start:0x80020BE4 end:0x80020C04
 	extabindex  start:0x8004215C end:0x8004218C
 	.text       start:0x802725B0 end:0x802726E4
+	.sbss       start:0x80557A98 end:0x80557AA0
 
 nw4r/snd/text_802726E4.c:
 	extab       start:0x80020C04 end:0x80020C0C

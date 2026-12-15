@@ -11924,7 +11924,7 @@ config.libs = [
             Object(NonMatching, "auto/text_80272328.c"),
             Object(NonMatching, "auto/text_80272500.c"),
             Object(NonMatching, "auto/text_80272558.c"),
-            Object(NonMatching, "nw4r/snd/snd_AxfxImpl.c"),
+            Object(Matching, "nw4r/snd/snd_AxfxImpl.cpp"),
             Object(NonMatching, "nw4r/snd/text_802726E4.c"),
             Object(NonMatching, "nw4r/snd/text_802727C0.c"),
             Object(NonMatching, "nw4r/snd/snd_AxManager.c"),
