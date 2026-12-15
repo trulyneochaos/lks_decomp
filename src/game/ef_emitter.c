@@ -373,20 +373,53 @@ void CalcEmission__Q34nw4r2ef7EmitterFv(char *self)
 }
 
 #pragma push
+extern "C" {
 extern const float lbl_8055EBE8;
 extern float fn_80380150(char *, int);
 extern void fn_803800A8(void *, void *, void *);
 extern void fn_80380020(void *, const void *, const void *);
 extern void fn_8037E3A0(void *, void *);
 extern void fn_80371924(void *);
+extern float *fn_8037FE34_r(void *, float, float, float) __attribute__((alias("fn_8037FE34")));
+}
 typedef struct M34 { float m[12]; } M34;
 void fn_803711D4(char *self)
 {
-    *(char *)(self + 0x120) = 1;
-    *(int *)(self + 0x8a) = 0;
-    lbl_8049123C[0] = 0;
-    List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0xc0, 0);
-    Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0, lbl_8049123C);
+    M34 m98, m68, m38;
+    float m8[12];
+    int flags;
+
+    if (*(int *)(self + 0xc) == 1 || *(int *)(self + 0xc) == 2) {
+        flags = *(int *)(self + 0x24);
+        if ((flags & 0x10000) || (flags & 0x8000)) {
+            *(char *)(self + 0x120) = 1;
+            *(float *)(self + 0xb0) = lbl_8055EBC4;
+            *(float *)(self + 0xac) = lbl_8055EBC4;
+            *(float *)(self + 0xa8) = lbl_8055EBC4;
+            fn_803717D4(self, &m98);
+            PSMTXConcat((char *)*(int *)(self + 0xbc) + 0x20 + 0x10000 - 0x6fd4, &m98, &m68);
+            m38 = m68;
+            m38.m[0] = fn_80380150((char *)&m38, 0);
+            m38.m[8] = lbl_8055EBC4;
+            m38.m[4] = lbl_8055EBC4;
+            m38.m[5] = fn_80380150((char *)&m38, 1);
+            m38.m[7] = lbl_8055EBC4;
+            m38.m[1] = lbl_8055EBC4;
+            m38.m[10] = fn_80380150((char *)&m38, 2);
+            m38.m[6] = lbl_8055EBC4;
+            m38.m[2] = lbl_8055EBC4;
+            if (*(int *)(self + 0x24) & 0x8000) {
+                float *r = ((float *(*)(void *, float, float, float))fn_8037FE34)(m8, lbl_8055EBE8, lbl_8055EBC4, lbl_8055EBC4);
+                PSMTXConcat(&m38, m8, r);
+            }
+            PSMTXInverse(&m68, &m68);
+            PSMTXConcat(&m68, &m38, &m68);
+            fn_803800A8(&m68, &m68, self + 0xa8);
+            fn_80380020(&m68, self + 0x9c, &m68);
+            fn_8037E3A0(&m68, self + 0xa8);
+            fn_80371924(self);
+        }
+    }
 }
 #pragma pop
 
