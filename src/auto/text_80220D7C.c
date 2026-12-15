@@ -4,7 +4,11 @@
 extern char lbl_8049D6D8[], lbl_8049D6C8[], *lbl_80555040;
 extern void (*lbl_805575D8)(char *, char *);
 extern char *lbl_805575DC;
-extern int lbl_80475E00[];
+struct Names {
+    const char **n;
+    int pad;
+};
+extern struct Names lbl_80475E00;
 int sprintf(char *, const char *, ...);
 void OSReport(const char *, ...);
 void dtor_8004B794(void);
@@ -32,7 +36,7 @@ int fn_80220D7C(char *self)
     if (idx == 2) {
         name = (char *)p[1];
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80475E00[idx]);
+        sprintf(buf, lbl_8049D6D8, lbl_80475E00.n[idx]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -44,7 +48,7 @@ int fn_80220D7C(char *self)
     if (idx == 0) {
         self2 = (char *)p[3];
     } else {
-        sprintf(buf2, lbl_8049D6D8, lbl_80475E00[idx]);
+        sprintf(buf2, lbl_8049D6D8, lbl_80475E00.n[idx]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
         }
@@ -58,11 +62,7 @@ int fn_80220D7C(char *self)
     fn_802C52B4(buf, (short)v, self2);
     fn_802C53A8(buf);
     fn_802C4BBC(buf, 3);
-    __destroy_arr(buf + 0x18c, dtor_8004B794, 4, 1);
-    dtor_801B6E84(buf + 0x100, 0);
+    __destroy_arr(buf + 0xfc, dtor_8004B794, 4, 1);
+    dtor_801B6E84(buf + 0x70, 0);
     return one;
 }
-struct Names {
-    const char *n[4];
-    int pad[8];
-};
