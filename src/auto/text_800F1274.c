@@ -38,7 +38,7 @@ void fn_800F1274(unsigned char* self, int id)
     *(char**)b = lbl_8049BD1C;
     fn_80231FA4(b, id);
     okB = *(unsigned int*)(b + 4) != 0;
-    if ((unsigned char)okB) {
+    if (okB & 0xff) {
         *(unsigned char**)(self + 0xc4) = (unsigned char*)fn_80232000(b, 0);
         *(unsigned short*)(self + 0xc8) = fn_80231FF4(b);
     }
