@@ -61,11 +61,10 @@ int fn_801FBEBC(Node *node, int *arg)
         id = *(int *)((char *)node + 4);
     } else {
         {
-            const char *t[4];
-            names[0] = (const char *)lbl_80473A48[0];
-            names[1] = (const char *)lbl_80473A48[1];
-            names[2] = (const char *)lbl_80473A48[2];
-            names[3] = (const char *)lbl_80473A48[3];
+            names[0] = lbl_80473A48[0];
+            names[1] = lbl_80473A48[1];
+            names[2] = lbl_80473A48[2];
+            names[3] = lbl_80473A48[3];
         }
         sprintf(buf, lbl_8049D6D8, names[node->kind]);
         if (lbl_805575D8 != 0) {
