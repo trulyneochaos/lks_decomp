@@ -13,7 +13,8 @@ struct F2478Entry {
 };
 
 struct F2478TlutObj {
-    unsigned char unk_0[0x1c];
+    unsigned char unk_0[0x18];
+    int unk_18;
     unsigned short unk_1c;
 };
 
@@ -47,6 +48,8 @@ int fn_800F2478(F2478Obj *self, void *heap)
 {
     F2478Entry **arr;
     int i, count;
+    int off;
+    F2478Entry *e;
     F2478Sprites *sp;
     F2478TlutObj *sp2;
 
@@ -57,29 +60,32 @@ int fn_800F2478(F2478Obj *self, void *heap)
     self->count = count;
     arr = (F2478Entry **)fn_8007342C(count * 0x10 + 0x10, heap);
     if (arr != 0) {
-        __construct_new_array(arr, fn_800F2654, 0, 0x10, count);
+        arr = (F2478Entry **)__construct_new_array(arr, (void *)fn_800F2654, 0, 0x10, count);
     }
+    fn_8007351C(arr, heap);
     fn_803C7660(0, 0, 0);
     self->unk_18 = arr;
-    for (i = 0; i < self->count; i++) {
-        arr[i * 2] = (F2478Entry *)fn_80330CC0(&self->unk_8, i);
-        if (arr[i * 2] == 0) {
+    for (i = 0, off = 0; i < (unsigned)self->count; i++, off += 0x10) {
+        e = (F2478Entry *)fn_80330CC0(&self->unk_8, i);
+        *(F2478Entry **)((char *)self->unk_18 + off) = e;
+        if (*(F2478Entry **)((char *)self->unk_18 + off) == 0) {
             Panic(lbl_8049BE18, 0x2a, lbl_8049BDFC, lbl_80555750, lbl_8055573C);
         }
-        if (*(int *)((unsigned char *)arr[i * 2] + 0x10) != 0) {
-            sp = (F2478Sprites *)((unsigned char *)arr[i * 2] + *(int *)((unsigned char *)arr[i * 2] + 0x10));
+        e = *(F2478Entry **)((char *)self->unk_18 + off);
+        if (*(int *)((char *)e + 0x10) != 0) {
+            sp = (F2478Sprites *)((char *)e + *(int *)((char *)e + 0x10));
         } else {
             sp = 0;
         }
-        if (arr[i * 2] == 0) {
+        if (*(F2478Entry **)((char *)self->unk_18 + off) == 0) {
             Panic(lbl_8049BE48, 0x2a, lbl_8049BE2C, lbl_80555750, lbl_80555738);
         }
-        sp2 = (F2478TlutObj *)arr[i * 2];
-        if (arr[i * 2] == 0) {
+        sp2 = *(F2478TlutObj **)((char *)self->unk_18 + off);
+        if (*(F2478Entry **)((char *)self->unk_18 + off) == 0) {
             Panic(lbl_8049BE48, 0x2a, lbl_8049BE2C, lbl_80555750, lbl_80555738);
         }
-        GXInitTlutObj((unsigned char *)&arr[i * 2] + 4, sp, (int)sp2->unk_0,
-                      *(unsigned short *)((unsigned char *)arr[i * 2] + 0x1c));
+        GXInitTlutObj((unsigned char *)self->unk_18 + off + 4, sp, *(int *)((char *)sp2 + 0x18),
+                      *(unsigned short *)((char *)sp2 + 0x1c));
     }
     return 1;
 }
