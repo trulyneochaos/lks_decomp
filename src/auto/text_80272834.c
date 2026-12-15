@@ -189,14 +189,11 @@ void fn_80272D94(void* p, int flag);
 typedef struct ParamT { f32 f0, f4; u32 a8, ac; } ParamT;
 static inline void fillP(ParamT* first, ParamT* last)
 {
-    if (first < last) {
-        do {
-            first->f0 = 0.0f;
-            first->f4 = 0.0f;
-            first->a8 = 0;
-            first->ac = 0;
-            ++first;
-        } while (first < last);
+    for (; first < last; ++first) {
+        first->f0 = 0.0f;
+        first->f4 = 0.0f;
+        first->a8 = 0;
+        first->ac = 0;
     }
 }
 
@@ -215,104 +212,44 @@ AxMgr* fn_80272834(AxMgr* self)
     base[0x18] = 0;
     base[0x19] = 1;
     p = ((Param*)(base + 0x1c));
-    p->f0 = 0.0f;
-    p->f4 = 0.0f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.0f; p->f4 = 0.0f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0x2c));
-    p->f0 = 0.0f;
-    p->f4 = 0.0f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.0f; p->f4 = 0.0f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0x3c));
-    p->f0 = 0.0f;
-    p->f4 = 0.0f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.0f; p->f4 = 0.0f; p->a8 = 0; p->ac = 0;
     *(u32*)(base + 0x4c) = 0;
     *(u32*)(base + 0x50) = -1;
     p = ((Param*)(base + 0x54));
-    p->f0 = 0.0f;
-    p->f4 = 0.0f;
-    p->a8 = 0;
-    p->ac = 0;
-    p = (Param*)(base + 0x64);
-    if (p < (Param*)(base + 0x84)) {
-        do {
-        p->f0 = 0.0f;
-        p->f4 = 0.0f;
-        p->a8 = 0;
-        p->ac = 0;
-            ++p;
-        } while (p < (Param*)(base + 0x84));
-    }
+    p->f0 = 0.0f; p->f4 = 0.0f; p->a8 = 0; p->ac = 0;
+    fillP((ParamT*)(base + 0x64), (ParamT*)(base + 0x84));
     p = ((Param*)(base + 0x84));
-    p->f0 = 0.0f;
-    p->f4 = 0.0f;
-    p->a8 = 0;
-    p->ac = 0;
-    p = (Param*)(base + 0x94);
-    if (p < (Param*)(base + 0xb4)) {
-        do {
-        p->f0 = 0.0f;
-        p->f4 = 0.0f;
-        p->a8 = 0;
-        p->ac = 0;
-            ++p;
-        } while (p < (Param*)(base + 0xb4));
-    }
+    p->f0 = 0.0f; p->f4 = 0.0f; p->a8 = 0; p->ac = 0;
+    fillP((ParamT*)(base + 0x94), (ParamT*)(base + 0xb4));
     __construct_array(base + 0xb4, (void*)fn_80272D74, (void*)fn_80272D94, 12, 3);
     p = ((Param*)(base + 0x2c));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0x1c));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0x3c));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0x54));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0x84));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     *(u32*)(base + 0xd8) = 0;
     *(u32*)(base + 0xe4) = 0;
     *(u32*)(base + 0xf4) = 0;
     p = ((Param*)(base + 0x64));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0x94));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     *(u32*)(base + 0xdc) = 0;
     *(u32*)(base + 0xe8) = 0;
     *(u32*)(base + 0xf8) = 0;
     p = ((Param*)(base + 0x74));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     p = ((Param*)(base + 0xa4));
-    p->f0 = 0.5f;
-    p->f4 = 0.5f;
-    p->a8 = 0;
-    p->ac = 0;
+    p->f0 = 0.5f; p->f4 = 0.5f; p->a8 = 0; p->ac = 0;
     *(u32*)(base + 0xe0) = 0;
     *(u32*)(base + 0xec) = 0;
     *(u32*)(base + 0xfc) = 0;
