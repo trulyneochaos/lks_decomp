@@ -2348,6 +2348,8 @@ extern void __OSPlayTimeRebootThread(void);
 extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 #pragma pop
+extern float lbl_8055EF90;
+extern double sqrt(double x);
 
 void C_QUATSlerp(const Quaternion* p, const Quaternion* q, Quaternion* r, float t) {
     float scale = one_8055EF88;
