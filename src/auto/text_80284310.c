@@ -14,6 +14,7 @@ extern "C" char lbl_8047C130[];
 extern "C" char lbl_804A9688[];
 extern "C" void __dl__FPv(void *);
 struct SoundThreadLock80284310 {
+    unsigned char pad[4];
     SoundThreadLock80284310() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
     ~SoundThreadLock80284310() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 };
@@ -66,11 +67,11 @@ void fn_80284310(char *self, int flag) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         } else {
             char *o;
-            void **vt;
+            void *vt;
             fn_80286768(*(void **)(cur + 0x11c));
             o = *(char **)(self + 0x110);
-            vt = *(void ***)o;
-            ((void (*)(void *, void *))vt[4])(o, *(void **)(cur + 0x11c));
+            vt = *(void **)o;
+            ((void (*)(void *, void *))*(void **)((char *)vt + 0x10))(o, *(void **)(cur + 0x11c));
             *(int *)(cur + 0x11c) = 0;
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         }
