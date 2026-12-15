@@ -12,11 +12,11 @@ extern char lbl_8047A544[];
 extern void fn_8028A510(char *self, void *data);
 extern void fn_80289E6C(char *self, void *data);
 extern void fn_8028A43C(char *self, char *name);
+#define NW4R_ASSERT(exp) ((void)((exp) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8047A544, 0x74, lbl_8047A544 + 0xa5), 0)))
 int fn_8027D548(char *self, char *path)
 {
     int entrynum;
-    int ret = 0;
-    unsigned char buf[0x118];
+    int ret;
 
     entrynum = DVDConvertPathToEntrynum(path);
     if (entrynum < 0) {
@@ -31,11 +31,13 @@ int fn_8027D548(char *self, char *path)
     }
     *(unsigned char *)(self + 0x188) = ret;
     if (ret) {
-        if (DVDReadPrio(self + 0x14c, (void *)(((unsigned int)buf + 0x1f) & ~0x1f), 0x40, 0, 2) != 0x40) {
+        unsigned char buf[0x118];
+        unsigned char *aligned = (unsigned char *)(((unsigned int)buf + 0x1f) & ~0x1f);
+        if (DVDReadPrio(self + 0x14c, aligned, 0x40, 0, 2) != 0x40) {
             Warning__Q24nw4r2dbFPCciPCce(lbl_8047A544, 0xcd, lbl_8047A544 + 0x49);
             ret = 0;
         } else {
-            fn_8028A510(self + 0x108, (void *)(((unsigned int)buf + 0x1f) & ~0x1f));
+            fn_8028A510(self + 0x108, aligned);
             fn_80289E6C(self, self + 0x108);
             ret = 1;
         }
@@ -49,20 +51,22 @@ int fn_8027D548(char *self, char *path)
     if (ret == 0)
         return 0;
     {
+        char pathbuf[0x108];
         int i = strlen(path) - 1;
-        if (i >= 0) {
-            for (; i >= 0; i--) {
-                char c = path[i];
-                if (c == '/' || c == '\\') {
-                    if (i >= 0x100)
-                        Panic__Q24nw4r2dbFPCciPCce(lbl_8047A544, 0x74, lbl_8047A544 + 0xa5);
-                    if (i >= 0x100)
-                        return 0;
-                    strncpy((char *)buf, path, i);
-                    buf[i] = 0;
-                    fn_8028A43C(self, (char *)buf);
-                    break;
+        for (; i >= 0; i--) {
+            char c = path[i];
+            if (c == '/' || c == '\\') {
+                if (!(i < 0x100)) {
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_8047A544, 0x74, lbl_8047A544 + 0xa5);
                 }
+                if (i >= 0x100)
+                    return 0;
+                {
+                    char *p = strncpy(pathbuf, path, i);
+                    *(p + i) = 0;
+                    fn_8028A43C(self, pathbuf);
+                }
+                break;
             }
         }
     }
