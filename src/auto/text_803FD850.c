@@ -206,7 +206,7 @@ void gap_config_cfm(void);
 void gap_disconnect_ind(void);
 void gap_data_ind(void);
 void gap_congestion_ind(void);
-void btu_hcif_send_cmd(void);
+void btu_hcif_send_cmd();
 void bta_dm_reset_complete(void);
 void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
 void btsnd_hcic_write_inqscan_type(void*, int);
@@ -2144,33 +2144,48 @@ void gap_btm_cback1(void)
 
 int gap_find_addr_inq_cb(unsigned char *p)
 {
-    unsigned short status;
-    void *inq;
-    if (!gap_cb[0x7e])
-        return 0;
-    if (gap_cb[0x28] >= 4)
+    unsigned char *cb = gap_cb;
+    unsigned short *status = (unsigned short *)(gap_cb + 0x34);
+    if (!cb[0x7e])
+        return;
+    if (cb[0x28] >= 4)
         LogMsg_2(0xe0003, lbl_804CB650, p[0], p[1]);
     if (p[0] == 0) {
-        *(unsigned short *)(gap_cb + 0x34) = 0x111;
-        inq = BTM_InqDbFirst();
-        *(void **)(gap_cb + 0x30) = inq;
-        if (inq != 0) {
-            BTM_ReadRemoteDeviceName((unsigned char *)inq + 2, gap_find_addr_name_cb);
-            if ((unsigned char)inq != 1)
-                *(unsigned short *)(gap_cb + 0x34) = gap_convert_btm_status(p[0]);
-            else
-                return 0;
+        *status = 0x111;
+        *(void **)(cb + 0x30) = BTM_InqDbFirst();
+        if (*(void **)(cb + 0x30) != 0) {
+            if ((unsigned char)BTM_ReadRemoteDeviceName((unsigned char *)*(void **)(cb + 0x30) + 2, gap_find_addr_name_cb) == 1)
+                goto done;
+            switch (p[0]) {
+            case 0: *status = 0; break;
+            case 1: *status = 0x10b; break;
+            case 2: *status = 0x103; break;
+            case 3: *status = 0x109; break;
+            case 4: *status = 0x10c; break;
+            case 5: *status = 0x10d; break;
+            case 6: *status = 0x115; break;
+            default: *status = 0x114; break;
+            }
         } else {
-            *(unsigned short *)(gap_cb + 0x34) = 0x102;
+            *status = 0x102;
         }
     } else {
-        *(unsigned short *)(gap_cb + 0x34) = gap_convert_btm_status(p[0]);
+        switch (p[0]) {
+        case 0: *status = 0; break;
+        case 1: *status = 0x10b; break;
+        case 2: *status = 0x103; break;
+        case 3: *status = 0x109; break;
+        case 4: *status = 0x10c; break;
+        case 5: *status = 0x10d; break;
+        case 6: *status = 0x115; break;
+        default: *status = 0x114; break;
+        }
     }
-    if (*(void (**)(int, void *))(gap_cb + 0x2c) != 0)
-        (*(void (**)(int, void *))(gap_cb + 0x2c))(5, gap_cb + 0x34);
-    gap_cb[0x7e] = 0;
-    *(void **)(gap_cb + 0x2c) = 0;
-    return 0;
+done:
+    if (*(void (**)(int, void *))(cb + 0x2c) != 0)
+        (*(void (**)(int, void *))(cb + 0x2c))(5, status);
+    cb[0x7e] = 0;
+    *(void **)(cb + 0x2c) = 0;
 }
 
 int gap_convert_btm_status(unsigned int param_1)
@@ -2821,6 +2836,56 @@ int btsnd_hcic_reset(void)
     return 1;
 }
 
+void btsnd_hcic_set_event_filter(void *buffer, unsigned char filt_type, unsigned char cond_type, unsigned char *condition, unsigned char cond_len)
+{
+    unsigned char *p = (unsigned char *)buffer;
+    unsigned char *pp;
+    unsigned char *cp = condition;
+    unsigned int x;
+
+    *(unsigned short *)(p + 4) = 0;
+    p[8] = 5;
+    p[9] = 0xc;
+    if (filt_type) {
+        *(unsigned short *)(p + 2) = cond_len + 5;
+        p[10] = cond_len + 2;
+        p[11] = filt_type;
+        p[12] = cond_type;
+        pp = p + 13;
+        if (cond_type == 1) {
+            pp[0] = cp[2];
+            pp[1] = cp[1];
+            pp[2] = cp[0];
+            pp[3] = cp[5];
+            pp[4] = cp[4];
+            pp[5] = cp[3];
+            pp += 6;
+            cp += 6;
+            cond_len -= 6;
+        } else if (cond_type == 2) {
+            pp[0] = cp[5];
+            pp[1] = cp[4];
+            pp[2] = cp[3];
+            pp[3] = cp[2];
+            pp[4] = cp[1];
+            pp[5] = cp[0];
+            pp += 6;
+            cp += 6;
+            cond_len -= 6;
+        }
+        if (cond_len) {
+            for (x = 0; x < cond_len; x++) {
+                *pp++ = cp[x];
+            }
+        }
+    } else {
+        *(unsigned short *)(p + 2) = 4;
+        p[10] = 1;
+        p[11] = filt_type;
+    }
+    btu_hcif_send_cmd();
+}
+
 int btsnd_hcic_write_pin_type(int a)
 {
     unsigned char* p = GKI_getpoolbuf(2);
@@ -2850,6 +2915,36 @@ void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned cha
     p[0xf] = k[1];
     p[0x10] = k[0];
     p[0x11] = c;
+    btu_hcif_send_cmd();
+}
+
+void btsnd_hcic_write_stored_key(void *p_, unsigned int num_keys, int bd_, int lk_)
+{
+    unsigned char *p = (unsigned char *)p_;
+    unsigned char *bd_addr = (unsigned char *)bd_;
+    unsigned char *link_key = (unsigned char *)lk_;
+    unsigned char *pp;
+    int j;
+    int k;
+    unsigned int len = 4 + 22 * num_keys;
+
+    pp = p + 8;
+    *(unsigned short *)(p + 2) = len;
+    *(unsigned short *)(p + 4) = 0;
+    *pp++ = 0x11;
+    *pp++ = 0xc;
+    *pp++ = (unsigned short)len - 3;
+    if (num_keys > 11)
+        num_keys = 11;
+    *pp++ = num_keys;
+    for (j = 0; j < (int)num_keys; j++) {
+        for (k = 0; k < 6; k++)
+            *pp++ = bd_addr[5 - k];
+        bd_addr += 6;
+        for (k = 0; k < 16; k++)
+            *pp++ = link_key[15 - k];
+        link_key += 16;
+    }
     btu_hcif_send_cmd();
 }
 
