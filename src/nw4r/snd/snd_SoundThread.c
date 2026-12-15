@@ -17,6 +17,7 @@ void *dtor_80291DD8(void *self, int deleting)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::snd::detail::AxManager::CallbackListNode::~CallbackListNode()
 void *__dt__Q54nw4r3snd6detail9AxManager16CallbackListNodeFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -73,6 +74,7 @@ extern void *__dt__Q44nw4r3snd6detail11SoundThreadFv(char *, int);
 extern void OSInitMessageQueue(void *, void *, int);
 extern void OSInitThreadQueue(void *);
 extern void OSInitMutex(void *);
+// nw4r::snd::detail::SoundThread::GetInstance()
 void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void)
 {
     if (lbl_80557AF8 == 0) {
@@ -110,6 +112,7 @@ void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void)
 extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *p, int flag);
 extern void __dl__FPv(void *p);
 
+// nw4r::snd::detail::SoundThread::~SoundThread()
 void *__dt__Q44nw4r3snd6detail11SoundThreadFv(char *self, int flag)
 {
     if (self != 0) {
@@ -211,6 +214,7 @@ void fn_802734FC(void* a, void* b, void* c);
 void fn_802925B4(void* p);
 void fn_80273598(void* a, void* b);
 void fn_80292318(void);
+// nw4r::snd::detail::SoundThread::SoundThreadFunc(void*)
 int SoundThreadFunc__Q44nw4r3snd6detail11SoundThreadFPv(char* p) {
     void* q = GetInstance__Q44nw4r3snd6detail9AxManagerFv();
     fn_802734FC(q, p + 0x36c, (void*)fn_80292318);

@@ -131,6 +131,7 @@ int fn_80455EB4(void* p, unsigned int arg);
 
 unsigned char fn_80455F6C(void *self);
 
+// nw4r::ut::ResFont::ResFont()
 void* __ct__Q34nw4r2ut7ResFontFv(void** p)
 {
     fn_80455A3C(p);
@@ -138,6 +139,7 @@ void* __ct__Q34nw4r2ut7ResFontFv(void** p)
     return p;
 }
 
+// nw4r::ut::ResFont::~ResFont()
 void *__dt__Q34nw4r2ut7ResFontFv(void *p, int flag)
 {
     if (p != 0) {
@@ -149,11 +151,13 @@ void *__dt__Q34nw4r2ut7ResFontFv(void *p, int flag)
     return p;
 }
 
+// nw4r::ut::ResFont::RemoveResource()
 void* RemoveResource__Q34nw4r2ut7ResFontFv(void* p)
 {
     return fn_80455ADC(p);
 }
 
+// nw4r::ut::ResFont::Rebuild(nw4r::ut::BinaryFileHeader*)
 void *Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p)
 {
     char *blk;

@@ -5,6 +5,7 @@
 #pragma push
 extern char lbl_804815D0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
+// nw4r::snd::detail::WaveFileReader::WaveFileReader(const nw4r::snd::detail::WaveFile::FileHeader*)
 int *__ct__Q44nw4r3snd6detail14WaveFileReaderFPCQ54nw4r3snd6detail8WaveFile10FileHeader(int *self, int *data)
 {
     *self = 0;
@@ -25,6 +26,7 @@ int *__ct__Q44nw4r3snd6detail14WaveFileReaderFPCQ54nw4r3snd6detail8WaveFile10Fil
 
 // --- auto/text_8029CC3C.c
 #pragma push
+// nw4r::snd::detail::WaveFileReader::WaveFileReader(const nw4r::snd::detail::WaveFile::WaveInfo*)
 void __ct__Q44nw4r3snd6detail14WaveFileReaderFPCQ54nw4r3snd6detail8WaveFile8WaveInfo(int* arg0, int arg1) {
     *arg0 = arg1;
 }

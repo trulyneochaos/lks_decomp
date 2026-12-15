@@ -184,6 +184,7 @@ extern SinCosEntry sSinCosTbl__Q24nw4r4math[];
 extern const float lbl_8055F878;
 extern const float lbl_8055F87C;
 extern unsigned char ExpTab_804D5E20[];
+// nw4r::math::detail::FExp(float)
 float FExp__Q34nw4r4math6detailFf(float x)
 {
     float y;
@@ -205,6 +206,7 @@ float FExp__Q34nw4r4math6detailFf(float x)
 }
 
 extern unsigned char ExpTab_804D5F28[];
+// nw4r::math::detail::FLog(float)
 float FLog__Q34nw4r4math6detailFf(float x)
 {
     volatile float l, v;
@@ -228,6 +230,7 @@ float FLog__Q34nw4r4math6detailFf(float x)
     return 1.44269504f;
 }
 
+// nw4r::math::FrSqrt(float)
 float FrSqrt__Q24nw4r4mathFf(float x)
 {
     float y;

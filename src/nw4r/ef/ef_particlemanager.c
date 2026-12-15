@@ -4,6 +4,7 @@
 
 extern char __vt__Q34nw4r2ef15ParticleManager[];
 void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *, int);
+// nw4r::ef::ParticleManager::ParticleManager()
 char *__ct__Q34nw4r2ef15ParticleManagerFv(char *self)
 {
     *(void **)(self + 0x1c) = __vt__Q34nw4r2ef15ParticleManager;
@@ -23,11 +24,13 @@ typedef struct {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8036EA50(void *, Unk8036C564 *);
+// nw4r::ef::ParticleManager::SendClosing()
 int SendClosing__Q34nw4r2ef15ParticleManagerFv(Unk8036C564 *obj)
 {
     return fn_8036EA50(obj->unk_0x20, obj);
 }
 
+// nw4r::ef::ParticleManager::DestroyFunc()
 void DestroyFunc__Q34nw4r2ef15ParticleManagerFv(void) {
 }
 
@@ -86,6 +89,7 @@ void *fn_80374448(void *self, int deleting)
 // --- auto/text_80376E30.c
 #pragma push
 #pragma scheduling 603
+// nw4r::ef::ParticleManager::BeginCalc(bool)
 void BeginCalc__Q34nw4r2ef15ParticleManagerFb(char *p, int arg)
 {
     int i = *(int *)(p + 0x38);
@@ -100,6 +104,7 @@ void BeginCalc__Q34nw4r2ef15ParticleManagerFb(char *p, int arg)
         }
     }
 }
+// nw4r::ef::ParticleManager::EndCalc()
 void EndCalc__Q34nw4r2ef15ParticleManagerFv(char *p)
 {
     int i;

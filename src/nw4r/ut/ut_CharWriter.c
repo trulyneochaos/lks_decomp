@@ -140,6 +140,7 @@ void* RemoveResource__Q34nw4r2ut7ResFontFv(void* p);
 void *Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p);
 
 #pragma auto_inline off
+// nw4r::ut::CharWriter::~CharWriter()
 void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag)
 {
     if (p != 0 && flag > 0) {
@@ -150,6 +151,7 @@ void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag)
 
 #pragma push
 #pragma cplusplus on
+// nw4r::ut::CharWriter::SetFontSize(float, float)
 extern "C" void SetFontSize__Q34nw4r2ut10CharWriterFff(SUnk80457CCC* p, float a, float b)
 {
     class Dimensions {
@@ -165,6 +167,7 @@ extern "C" void SetFontSize__Q34nw4r2ut10CharWriterFff(SUnk80457CCC* p, float a,
     *(float *)((char *)p + 0x24) = scaledX;
 }
 
+// nw4r::ut::CharWriter::GetFontWidth() const
 extern "C" float GetFontWidth__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     return p->unk24 * (float)p->unk48->v0C();
@@ -174,18 +177,21 @@ extern "C" float GetFontWidth__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 
 #pragma push
 #pragma cplusplus on
+// nw4r::ut::CharWriter::GetFontHeight() const
 extern "C" float GetFontHeight__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     return (float)p->unk48->v10() * p->unk28;
 }
 
 extern const double lbl_8055F8F0;
+// nw4r::ut::CharWriter::GetFontAscent() const
 extern "C" float GetFontAscent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     float value = (float)p->unk48->v14();
     return p->unk28 * value;
 }
 
+// nw4r::ut::CharWriter::GetFontDescent() const
 extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     return (float)p->unk48->v18() * p->unk28;

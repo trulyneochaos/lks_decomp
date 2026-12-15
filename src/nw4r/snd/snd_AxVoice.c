@@ -7,6 +7,7 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 // --- snd_AxVoice.c
 #pragma push
+// nw4r::snd::detail::AxVoice::AxVoice()
 void __ct__Q44nw4r3snd6detail7AxVoiceFv(char *p) {
     *(int *)(p + 0) = 0;
     *(unsigned short *)(p + 8) = 0x8000;

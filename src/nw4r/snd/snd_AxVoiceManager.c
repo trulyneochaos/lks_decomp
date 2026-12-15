@@ -8,6 +8,7 @@
 
 extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 extern void __dl__FPv(void *);
+// nw4r::snd::detail::AxVoiceManager::~AxVoiceManager()
 void *__dt__Q44nw4r3snd6detail14AxVoiceManagerFv(char *self, int flag)
 {
     if (self != 0) {

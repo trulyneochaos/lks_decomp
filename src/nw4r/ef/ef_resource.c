@@ -3,6 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char mResource__Q34nw4r2ef8Resource[];
+// nw4r::ef::Resource::GetInstance()
 void *GetInstance__Q34nw4r2ef8ResourceFv(void)
 {
     return mResource__Q34nw4r2ef8Resource;
@@ -13,6 +14,7 @@ void *GetInstance__Q34nw4r2ef8ResourceFv(void)
 // split_file divides it into the game's real files (file_status shows its range).
 
 void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *, int);
+// nw4r::ef::Resource::Initialize()
 void Initialize__Q34nw4r2ef8ResourceFv(char *self)
 {
     List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(self, 4);

@@ -29,6 +29,7 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+// nw4r::g3d::ScnRoot::ZSort()
 extern "C" void ZSort__Q34nw4r3g3d7ScnRootFv(Object80321420* p) {
     p->unkE8->slot14();
     p->slot0C(0x10004, 0, p->unkE8);
@@ -183,6 +184,7 @@ void *fn_803215E0(void *self, int a, int b, int c, int d, int e, int f, int g, i
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::g3d::LightSetting::~LightSetting()
 void *__dt__Q34nw4r3g3d12LightSettingFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -212,6 +214,7 @@ struct Obj {
     V *sub;
 };
 
+// nw4r::g3d::ScnRoot::~ScnRoot()
 extern "C" void *__dt__Q34nw4r3g3d7ScnRootFv(void *p)
 {
     V *o;
@@ -242,6 +245,7 @@ typedef int (*Cmp)(void *, void *);
 void fn_803219B8(void *begin, void *end, Cmp cmp);
 int fn_80321938(char *a, char *b);
 int fn_80321978(char *a, char *b);
+// nw4r::g3d::ScnObjGather::ZSort()
 void ZSort__Q34nw4r3g3d12ScnObjGatherFv(void *p)
 {
     fn_803219B8(*(void **)((char *)p + 4), (char *)*(void **)((char *)p + 4) + (*(unsigned int *)((char *)p + 0x10) << 2), (Cmp)fn_80321938);
@@ -338,6 +342,7 @@ int fn_80322200(struct Obj80322200 *a, struct Obj80322200 *b);
 class Cmp80322290;
 extern "C" int fn_80322290(Cmp80322290 *a, Cmp80322290 *b);
 #pragma cplusplus reset
+// nw4r::g3d::ScnObjGather::Sort()
 void Sort__Q34nw4r3g3d12ScnObjGatherFv(void *p)
 {
     fn_803219B8(*(void **)((char *)p + 4), (char *)*(void **)((char *)p + 4) + (*(unsigned int *)((char *)p + 0x10) << 2), (Cmp)fn_80322200);
@@ -424,6 +429,7 @@ extern "C" int fn_80322290(Cmp80322290 *a, Cmp80322290 *b)
 
 // --- src/nw4r/g3d/g3d_scnroot_80321174_80322320.c
 #pragma push
+// nw4r::g3d::ScnObjGather::Sort(bool (*)(const nw4r::g3d::ScnObj*, const nw4r::g3d::ScnObj*), bool (*)(const nw4r::g3d::ScnObj*, const nw4r::g3d::ScnObj*))
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -446,6 +452,7 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+// nw4r::g3d::ScnObjGather::DrawOpa(nw4r::g3d::ResMdlDrawMode*)
 extern "C" void DrawOpa__Q34nw4r3g3d12ScnObjGatherFPQ34nw4r3g3d14ResMdlDrawMode(char *self, void *arg)
 {
     unsigned int off = 0;
@@ -465,6 +472,7 @@ extern "C" void DrawOpa__Q34nw4r3g3d12ScnObjGatherFPQ34nw4r3g3d14ResMdlDrawMode(
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 
 #pragma cplusplus on
+// nw4r::g3d::ScnObjGather::DrawXlu(nw4r::g3d::ResMdlDrawMode*)
 extern "C" void DrawXlu__Q34nw4r3g3d12ScnObjGatherFPQ34nw4r3g3d14ResMdlDrawMode(char *self, void *arg)
 {
     unsigned int off = 0;

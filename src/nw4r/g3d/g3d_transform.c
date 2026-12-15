@@ -90,6 +90,7 @@ static inline int MTX34Inv(register MTX34* pOut, register const MTX34* pM)
 
 typedef float v4f __attribute__((ext_vector_type(4)));
 typedef float mtx[3][4];
+// nw4r::g3d::detail::CalcViewNrmMtx(nw4r::math::MTX33*, const nw4r::math::MTX34*)
 int CalcViewNrmMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(float *out, float *m)
 {
     float m00 = m[0], m01 = m[1], m02 = m[2];
@@ -125,6 +126,7 @@ int CalcViewNrmMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(f
     return 0;
 }
 
+// nw4r::g3d::detail::CalcViewTexMtx(nw4r::math::MTX34*, const nw4r::math::MTX34*)
 int CalcViewTexMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(float *out, const float *m)
 {
     float m00 = m[0], m01 = m[1], m02 = m[2];
@@ -183,6 +185,7 @@ int CalcViewTexMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(f
     return 0;
 }
 
+// nw4r::g3d::detail::CalcInvWorldMtx(nw4r::math::MTX34*, const nw4r::math::MTX34*)
 int CalcInvWorldMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(MTX34* pOut, const MTX34* pM)
 {
     return MTX34Inv(pOut, pM);

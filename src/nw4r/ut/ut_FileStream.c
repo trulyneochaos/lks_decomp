@@ -3,10 +3,12 @@
 
 typedef struct Cursor { unsigned int size; unsigned int pos; } Cursor;
 
+// nw4r::ut::FileStream::Cancel()
 void Cancel__Q34nw4r2ut10FileStreamFv(void)
 {
 }
 
+// nw4r::ut::FileStream::CancelAsync(void (*)(long, nw4r::ut::IOStream*, void*), void*)
 int CancelAsync__Q34nw4r2ut10FileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv(void)
 {
     return 0x1;

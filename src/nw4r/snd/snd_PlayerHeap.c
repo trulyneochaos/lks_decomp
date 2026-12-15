@@ -220,6 +220,7 @@ extern "C" char lbl_804A9668[];
 extern void __dl__FPv(void *);
 #pragma pop
 #pragma push
+// nw4r::snd::detail::PlayerHeap::Create(void*, unsigned long)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 

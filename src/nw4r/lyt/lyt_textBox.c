@@ -4,6 +4,7 @@
 
 extern void *mspAllocator__Q34nw4r3lyt6Layout;
 extern void MEMFreeToAllocator(void *, void *);
+// nw4r::lyt::TextBox::FreeStringBuffer()
 void FreeStringBuffer__Q34nw4r3lyt7TextBoxFv(unsigned char *self) {
     void *data = *(void **)(self + 0xd8);
 
@@ -119,6 +120,7 @@ int fn_8038D580(Str *self, void *src, unsigned int idx, unsigned int count)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::ut::Font::~Font()
 void *__dt__Q34nw4r2ut4FontFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -135,6 +137,7 @@ extern void PSMTXConcat(void *, void *, void *);
 extern void PSMTXCopy(void *, void *);
 extern void GXLoadPosMtxImm(void *, int);
 extern void GXSetCurrentMtx(int);
+// nw4r::lyt::TextBox::LoadMtx(const nw4r::lyt::DrawInfo&)
 void LoadMtx__Q34nw4r3lyt7TextBoxFRCQ34nw4r3lyt8DrawInfo(char *self, void *entry)
 {
     struct EntryFlags {

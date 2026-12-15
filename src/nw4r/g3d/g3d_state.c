@@ -16,6 +16,7 @@ typedef struct S5240 { unsigned short flags; unsigned short n; char data[0x11000
 
 extern void GDSetIndTexMtx__Q34nw4r3g3d4fifoFUlRCQ34nw4r4math5MTX34(int, void *);
 
+// nw4r::g3d::G3DState::IndTexMtxInfo::FifoSend() const
 void FifoSend__Q44nw4r3g3d8G3DState13IndTexMtxInfoCFv(unsigned int *p)
 {
     if ((*p & 1) != 0) {
@@ -32,6 +33,7 @@ void FifoSend__Q44nw4r3g3d8G3DState13IndTexMtxInfoCFv(unsigned int *p)
 
 // --- src/nw4r/g3d/g3d_state_80323508.c
 #pragma push
+// nw4r::g3d::LightObj::LightObj()
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -100,6 +102,7 @@ extern unsigned char lbl_80557C30;
 void GXSetZCompLoc(unsigned char);
 unsigned char fn_80334560(void);
 
+// nw4r::g3d::G3DState::LoadResMatMisc(nw4r::g3d::ResMatMisc)
 void LoadResMatMisc__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d10ResMatMisc(int *p)
 {
     unsigned char x;
@@ -203,6 +206,7 @@ extern unsigned char cm2hw__Q34nw4r3g3d4fifo_8055E4A0[8];
 extern unsigned char lbl_80557C30;
 extern void fn_80333520(int *, unsigned char);
 extern void fn_80335098(int *, unsigned char, unsigned char);
+// nw4r::g3d::G3DState::LoadResMatPix(nw4r::g3d::ResMatPix)
 void LoadResMatPix__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d9ResMatPix(int *object)
 {
   unsigned char *config;
@@ -233,6 +237,7 @@ void LoadResMatPix__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d9ResMatPix(int *object)
 }
 
 extern void fn_803335B0(int *, unsigned char);
+// nw4r::g3d::G3DState::LoadResMatTevColor(nw4r::g3d::ResMatTevColor)
 void LoadResMatTevColor__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d14ResMatTevColor(int *object)
 {
   unsigned char *config;
@@ -262,6 +267,7 @@ void LoadResMatTevColor__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d14ResMatTevColor(int *o
   fn_803335B0(object, previous);
 }
 
+// nw4r::g3d::G3DState::LoadResMatIndMtxAndScale(nw4r::g3d::ResMatIndMtxAndScale)
 void LoadResMatIndMtxAndScale__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d20ResMatIndMtxAndScale(int *object)
 {
     unsigned int mode;
@@ -332,6 +338,7 @@ void LoadResMatIndMtxAndScale__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d20ResMatIndMtxAnd
 
 extern int lbl_804E19F0[3];
 extern void GXSetArray(int, int, int);
+// nw4r::g3d::G3DState::SetViewPosNrmMtxArray(const nw4r::math::MTX34*, const nw4r::math::MTX33*, const nw4r::math::MTX34*)
 void SetViewPosNrmMtxArray__Q34nw4r3g3d8G3DStateFPCQ34nw4r4math5MTX34PCQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(int a, int b, int c) {
     lbl_804E19F0[0] = a;
     lbl_804E19F0[1] = b;
@@ -468,6 +475,7 @@ extern void GXSetFog(int a, float f1, float f2, float f3, float f4, void *p);
 extern void fn_80315018(void *dst, void *src);
 extern void fn_80315230(void *p);
 
+// nw4r::g3d::G3DState::LoadFog(int)
 void LoadFog__Q34nw4r3g3d8G3DStateFi(int fog)
 {
     int type;
@@ -493,10 +501,12 @@ void LoadFog__Q34nw4r3g3d8G3DStateFi(int fog)
 
 extern char lbl_804E2814[];
 int fn_80323514(void* a, int b);
+// nw4r::g3d::G3DState::SetLightSetting(const nw4r::g3d::LightSetting&)
 int SetLightSetting__Q34nw4r3g3d8G3DStateFRCQ34nw4r3g3d12LightSetting(int x) {
     return fn_80323514(lbl_804E2814, x);
 }
 
+// nw4r::g3d::G3DState::GetLightObj(int)
 void* GetLightObj__Q34nw4r3g3d8G3DStateFi(int idx) {
     if (idx >= 0 && idx < 128) {
         return (char*)lbl_804E2814 + 0x2c + idx * 0x44;
@@ -513,6 +523,7 @@ void* GetLightObj__Q34nw4r3g3d8G3DStateFi(int idx) {
 
 extern void fn_8032370C(void* p, int a, int b, int c, int d, int e, int f);
 extern char lbl_804E2814[];
+// nw4r::g3d::G3DState::LoadLightSet(int, unsigned long*, unsigned long*, unsigned long*, unsigned long*, nw4r::g3d::AmbLightObj*)
 void LoadLightSet__Q34nw4r3g3d8G3DStateFiPUlPUlPUlPUlPQ34nw4r3g3d11AmbLightObj(int a, int b, int c, int d, int e, int f)
 {
     fn_8032370C(lbl_804E2814, a, b, c, d, e, f);
@@ -590,6 +601,7 @@ char *fn_80326358(int i)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804E6C74[];
+// nw4r::g3d::G3DState::GetRenderModeObj()
 void *GetRenderModeObj__Q34nw4r3g3d8G3DStateFv(void)
 {
     return lbl_804E6C74;
@@ -602,6 +614,7 @@ void *GetRenderModeObj__Q34nw4r3g3d8G3DStateFv(void)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::g3d::G3DState::IndMtxOp::~IndMtxOp()
 void *__dt__Q44nw4r3g3d8G3DState8IndMtxOpFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -623,6 +636,7 @@ void *__dt__Q44nw4r3g3d8G3DState8IndMtxOpFv(void *self, int deleting)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void PSMTXIdentity(void*);
+// nw4r::g3d::G3DState::IndMtxOpStd::Reset()
 void Reset__Q44nw4r3g3d8G3DState11IndMtxOpStdFv(char* p)
 {
     PSMTXIdentity(p + 8);
@@ -653,6 +667,7 @@ typedef struct IndMtxOpStdT {
 
 
 
+// nw4r::g3d::G3DState::IndMtxOpStd::operator()(nw4r::g3d::G3DState::IndTexMtxInfo*)
 void __cl__Q44nw4r3g3d8G3DState11IndMtxOpStdFPQ44nw4r3g3d8G3DState13IndTexMtxInfo(char *self, char *pInfo)
 {
     MTX34 *dst = (MTX34 *)(pInfo + 4);
@@ -684,6 +699,7 @@ void __cl__Q44nw4r3g3d8G3DState11IndMtxOpStdFPQ44nw4r3g3d8G3DState13IndTexMtxInf
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::g3d::G3DState::IndMtxOpStd::~IndMtxOpStd()
 void *__dt__Q44nw4r3g3d8G3DState11IndMtxOpStdFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {

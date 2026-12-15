@@ -74,6 +74,7 @@ void *fn_80289B44(void *self, int destroy)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8027E624(char *a, int b);
+// nw4r::snd::SoundActor::StopAllSound(int)
 void StopAllSound__Q34nw4r3snd10SoundActorFi(char *p, int x)
 {
     char *q = p + 8;

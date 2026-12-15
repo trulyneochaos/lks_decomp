@@ -51,6 +51,7 @@ void *fn_80454834(void *p)
     return p;
 }
 
+// nw4r::ut::DvdLockedFileStream::~DvdLockedFileStream()
 void *__dt__Q34nw4r2ut19DvdLockedFileStreamFv(void *p, int flag)
 {
     if (p != 0) {
@@ -63,6 +64,7 @@ void *__dt__Q34nw4r2ut19DvdLockedFileStreamFv(void *p, int flag)
 }
 
 #pragma scheduling off
+// nw4r::ut::DvdLockedFileStream::Close()
 void Close__Q34nw4r2ut19DvdLockedFileStreamFv(void *p)
 {
     Close__Q34nw4r2ut13DvdFileStreamFv(p);
@@ -74,6 +76,7 @@ extern int OSTryLockMutex(void *p);
 extern void OSUnlockMutex(void *p);
 extern void OSSleepThread(void *q);
 extern int Read__Q34nw4r2ut13DvdFileStreamFPvUl(void *p, int a, int b);
+// nw4r::ut::DvdLockedFileStream::Read(void*, unsigned long)
 int Read__Q34nw4r2ut19DvdLockedFileStreamFPvUl(void *p, int a, int b)
 {
     int ret;
@@ -104,6 +107,7 @@ done:
 }
 
 extern int Peek__Q34nw4r2ut13DvdFileStreamFPvUl(void *p, int a, int b);
+// nw4r::ut::DvdLockedFileStream::Peek(void*, unsigned long)
 int Peek__Q34nw4r2ut19DvdLockedFileStreamFPvUl(void *p, int a, int b)
 {
     int ret;

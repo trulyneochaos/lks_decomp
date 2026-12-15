@@ -7,6 +7,7 @@ typedef struct PoolImpl {
 } PoolImpl;
 void FreeImpl(PoolImpl *self, void *p);
 extern void OSRestoreInterrupts(int);
+// nw4r::snd::detail::PoolImpl::FreeImpl(void*)
 void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void **head, void **node)
 {
     register int level;

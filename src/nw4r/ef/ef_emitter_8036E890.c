@@ -322,6 +322,7 @@ extern void fn_803717D4(void *, void *);
 extern void PSMTXConcat(const void *, const void *, void *);
 extern void fn_80370834(void *, void *, void *);
 
+// nw4r::ef::Emitter::CalcEmission()
 void CalcEmission__Q34nw4r2ef7EmitterFv(char *self)
 {
     char *pManager;

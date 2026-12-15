@@ -3296,6 +3296,7 @@ extern void fn_8043387C(int, int);
 extern void fn_8043398C(int, int);
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern void WPADControlSpeaker(void *, int, void (*)(void));
+// homebutton::RemoteSpk::DelaySpeakerOnCallback(OSAlarm*, OSContext*)
 void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void)
 {
     void *context = ((void *(*)(void))OSGetAlarmUserData)();
@@ -3331,6 +3332,7 @@ void fn_8043387C(int chan, int result)
 }
 
 extern void fn_8043398C(int, int);
+// homebutton::RemoteSpk::DelaySpeakerPlayCallback(OSAlarm*, OSContext*)
 void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void)
 {
     void *context = ((void *(*)(void))OSGetAlarmUserData)();
@@ -3386,6 +3388,7 @@ void fn_80433A70(unsigned char *self, int index)
     }
 }
 
+// homebutton::RemoteSpk::Play(long, int, signed char)
 void Play__Q210homebutton9RemoteSpkFliSc(unsigned char *self, int index, int id, signed char volume)
 {
     unsigned int entry[4];
@@ -3405,11 +3408,13 @@ void Play__Q210homebutton9RemoteSpkFliSc(unsigned char *self, int index, int id,
     }
 }
 
+// homebutton::RemoteSpk::isPlaying(long) const
 int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i)
 {
     return *(int*)(base + i * 0x68 + 0x50) != 0;
 }
 
+// homebutton::RemoteSpk::isPlayingId(long, int) const
 int isPlayingId__Q210homebutton9RemoteSpkCFli(void *self, int index, int value)
 {
     char *entry = (char *)self + index * 0x68;
@@ -3418,6 +3423,7 @@ int isPlayingId__Q210homebutton9RemoteSpkCFli(void *self, int index, int value)
     return 0;
 }
 
+// homebutton::RemoteSpk::isPlayReady(long) const
 int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
 {
     return *(unsigned char*)((char*)self + index * 0x68 + 0x62) != 0;

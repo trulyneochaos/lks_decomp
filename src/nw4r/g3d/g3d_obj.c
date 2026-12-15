@@ -3,6 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char __vt__Q34nw4r3g3d6G3dObj[];
+// nw4r::g3d::G3dObj::~G3dObj()
 void *__dt__Q34nw4r3g3d6G3dObjFv(void *p) {
     if (p != 0) {
         *(void **)p = __vt__Q34nw4r3g3d6G3dObj;
@@ -33,6 +34,7 @@ public:
     Child80316324* child;
 };
 
+// nw4r::g3d::G3dObj::Destroy()
 extern "C" void Destroy__Q34nw4r3g3d6G3dObjFv(Obj80316324* self)
 {
     if (self->child)

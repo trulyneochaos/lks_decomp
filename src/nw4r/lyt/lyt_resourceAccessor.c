@@ -3,6 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::lyt::ResourceAccessor::~ResourceAccessor()
 void *__dt__Q34nw4r3lyt16ResourceAccessorFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -16,6 +17,7 @@ void *__dt__Q34nw4r3lyt16ResourceAccessorFv(void *self, int deleting)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_804B1AC8[];
+// nw4r::lyt::ResourceAccessor::ResourceAccessor()
 void __ct__Q34nw4r3lyt16ResourceAccessorFv(void** p) {
     *p = lbl_804B1AC8;
 }

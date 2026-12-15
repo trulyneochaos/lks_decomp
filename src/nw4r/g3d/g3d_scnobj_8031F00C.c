@@ -2,6 +2,7 @@
 
 // --- src/nw4r/g3d/g3d_scnobj_8031F00C.c
 #pragma push
+// nw4r::g3d::ScnObj::GetScnObjOption(unsigned long, unsigned long*) const
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -71,6 +72,7 @@ int GetScnObjOption__Q34nw4r3g3d6ScnObjCFUlPUl(char *self, unsigned int index, i
 
 extern void PSMTXCopy(const void *src, void *dst);
 extern void PSMTXIdentity(void *p);
+// nw4r::g3d::ScnObj::SetMtx(nw4r::g3d::ScnObj::ScnObjMtxType, const nw4r::math::MTX34*)
 int SetMtx__Q34nw4r3g3d6ScnObjFQ44nw4r3g3d6ScnObj13ScnObjMtxTypePCQ34nw4r4math5MTX34(char *self, unsigned int idx, int val)
 {
     if (idx < 3) {
@@ -93,6 +95,7 @@ int SetMtx__Q34nw4r3g3d6ScnObjFQ44nw4r3g3d6ScnObj13ScnObjMtxTypePCQ34nw4r4math5M
 
 // --- src/nw4r/g3d/g3d_scnobj_8031F00C_8031F300.c
 #pragma push
+// nw4r::g3d::ScnObj::GetMtx(nw4r::g3d::ScnObj::ScnObjMtxType, nw4r::math::MTX34*) const
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -108,6 +111,7 @@ int GetMtx__Q34nw4r3g3d6ScnObjCFQ44nw4r3g3d6ScnObj13ScnObjMtxTypePQ34nw4r4math5M
 // --- src/nw4r/g3d/g3d_scnobj_8031F00C_8031F34C.c
 #pragma push
 typedef struct Blob6 { unsigned int w[6]; } Blob6;
+// nw4r::g3d::ScnObj::GetValueForSortOpa() const
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -131,11 +135,13 @@ public:
 };
 #pragma cplusplus reset
 
+// nw4r::g3d::ScnObj::GetValueForSortXlu() const
 float GetValueForSortXlu__Q34nw4r3g3d6ScnObjCFv(void* self)
 {
     return *(float*)((unsigned char*)self + 0x98);
 }
 
+// nw4r::g3d::ScnObj::SetPriorityDrawXlu(int)
 void SetPriorityDrawXlu__Q34nw4r3g3d6ScnObjFi(void* self, int v)
 {
     if (v < 0)
@@ -149,6 +155,7 @@ void fn_8031F404(void)
 {
 }
 
+// nw4r::g3d::ScnObj::GetBoundingVolume(nw4r::g3d::ScnObj::ScnObjBoundingVolumeType, nw4r::math::AABB*) const
 int GetBoundingVolume__Q34nw4r3g3d6ScnObjCFQ44nw4r3g3d6ScnObj24ScnObjBoundingVolumeTypePQ34nw4r4math4AABB(char *p, int i, unsigned int *out) {
     if (out != 0) {
         if (i < 2) {
@@ -171,6 +178,7 @@ int GetBoundingVolume__Q34nw4r3g3d6ScnObjCFQ44nw4r3g3d6ScnObj24ScnObjBoundingVol
 
 // --- src/nw4r/g3d/g3d_scnobj_8031F00C_8031F468.c
 #pragma push
+// nw4r::g3d::ScnLeaf::ForEach(nw4r::g3d::ScnObj::ForEachResult (*)(nw4r::g3d::ScnObj*, void*), void*, bool)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -189,6 +197,7 @@ int ForEach__Q34nw4r3g3d7ScnLeafFPFPQ34nw4r3g3d6ScnObjPv_Q44nw4r3g3d6ScnObj13For
 int SetScnObjOption__Q34nw4r3g3d6ScnObjFUlUl(int self, int msg, int value);
 int GetScnObjOption__Q34nw4r3g3d6ScnObjCFUlPUl(char *self, unsigned int index, int *out);
 
+// nw4r::g3d::ScnLeaf::SetScnObjOption(unsigned long, unsigned long)
 int SetScnObjOption__Q34nw4r3g3d7ScnLeafFUlUl(int self, int msg, int value, int cls)
 {
     switch (msg) {
@@ -205,6 +214,7 @@ int SetScnObjOption__Q34nw4r3g3d7ScnLeafFUlUl(int self, int msg, int value, int 
     return 1;
 }
 
+// nw4r::g3d::ScnLeaf::GetScnObjOption(unsigned long, unsigned long*) const
 int GetScnObjOption__Q34nw4r3g3d7ScnLeafCFUlPUl(int self, int msg, unsigned int *out, int cls)
 {
     if (out == 0) {
@@ -224,6 +234,7 @@ int GetScnObjOption__Q34nw4r3g3d7ScnLeafCFUlPUl(int self, int msg, unsigned int 
 
 // --- src/nw4r/g3d/g3d_scnobj_8031F00C_8031F534.c
 #pragma push
+// nw4r::g3d::ScnLeaf::CalcWorldMtx(const nw4r::math::MTX34*, unsigned long*)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -366,6 +377,7 @@ static inline int has_bit(void *self, unsigned int n)
     return 0;
 }
 
+// nw4r::g3d::ScnGroup::G3dProc(unsigned long, unsigned long, void*)
 void G3dProc__Q34nw4r3g3d8ScnGroupFUlUlPv(void *self, unsigned int n, int a, int b)
 {
     if (has_bit(self, n)) return;

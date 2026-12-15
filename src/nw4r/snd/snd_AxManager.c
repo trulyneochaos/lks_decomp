@@ -307,6 +307,7 @@ extern char lbl_804DF8C0[];
 void *__dt__Q44nw4r3snd6detail9AxManagerFv(void *, int);
 void __register_global_object(void *, void *, void *);
 
+// nw4r::snd::detail::AxManager::GetInstance()
 void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void) {
     if (lbl_80557AA0 == 0) {
         fn_80272834((AxMgr *)lbl_804DF8D0);
@@ -322,6 +323,7 @@ void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void) {
 extern void __destroy_arr(void *, void *, int, int);
 extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 extern void __dl__FPv(void *);
+// nw4r::snd::detail::AxManager::~AxManager()
 extern void *__dt__Q44nw4r3snd6detail9AxManagerFv(void *p, int d) {
     if (p != 0) {
         __destroy_arr((char *)p + 0xb4, (void *)fn_80272D94, 0xc, 3);
@@ -392,6 +394,7 @@ void fn_80273EDC(char *self, int idx);
 void AXRegisterAuxACallback(void *a, void *b);
 void AXRegisterAuxBCallback(void *a, void *b);
 void AXRegisterAuxCCallback(void *a, void *b);
+// nw4r::snd::detail::AxManager::Shutdown()
 void Shutdown__Q44nw4r3snd6detail9AxManagerFv(char *self)
 {
     if (*(unsigned char *)(self + 0x18) != 0) {
@@ -458,6 +461,7 @@ typedef struct Node80273618 {
 
 // --- snd_AxManager_80273788.c
 #pragma push
+// nw4r::snd::detail::AxManager::GetOutputMode()
 void* GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(void* p)
 {
     return *(void**)((char*)p + 0x0);
@@ -599,6 +603,7 @@ void __register_global_object(void *, void *, void *);
 void AXSetMaxDspCycles(int);
 void *AIRegisterDMACallback(DmaCallback);
 float GetOutputVolume__Q44nw4r3snd6detail9AxManagerCFv(void *self);
+// nw4r::snd::detail::AxManager::AiDmaCallbackFunc()
 void AiDmaCallbackFunc__Q44nw4r3snd6detail9AxManagerFv(void)
 {
     char *q;

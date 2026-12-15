@@ -19,6 +19,7 @@ extern int fn_80454CD4(char *self, int a, int b);
 extern void fn_80454DBC();
 extern char lbl_804D6930[];
 typedef void (*CbFn)(int, char*, int);
+// nw4r::ut::NandFileStream::NandAsyncCallback_(long, NANDCommandBlock*)
 void NandAsyncCallback___Q34nw4r2ut14NandFileStreamFlP16NANDCommandBlock(int a, char* b)
 {
     char* p = *(char**)(b + 0x148);
@@ -88,6 +89,7 @@ extern "C" DtorV *dtor_80454C5C(DtorV *self, int flag) {
 #pragma cplusplus reset
 
 void NANDClose(char *);
+// nw4r::ut::NandFileStream::Close()
 void Close__Q34nw4r2ut14NandFileStreamFv(char *p) {
     if (*(unsigned char *)(p + 0x16c) != 0 && *(unsigned char *)(p + 4) != 0) {
         NANDClose(p + 0xd8);
@@ -95,6 +97,7 @@ void Close__Q34nw4r2ut14NandFileStreamFv(char *p) {
     }
 }
 
+// nw4r::ut::NandFileStream::Read(void*, unsigned long)
 int Read__Q34nw4r2ut14NandFileStreamFPvUl(char* self, int a, int b)
 {
     int r;
@@ -108,6 +111,7 @@ int Read__Q34nw4r2ut14NandFileStreamFPvUl(char* self, int a, int b)
 
 extern int NANDReadAsync(void* p, int a, int b, void *c, void *d);
 extern int NANDWriteAsync(void* p, int a, int b, void *c, void *d);
+// nw4r::ut::NandFileStream::ReadAsync(void*, unsigned long, void (*)(long, nw4r::ut::IOStream*, void*), void*)
 int ReadAsync__Q34nw4r2ut14NandFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(char *p, int a, int b, int c, int d)
 {
     int ok;
@@ -126,6 +130,7 @@ int ReadAsync__Q34nw4r2ut14NandFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(char
 
 extern int NANDWrite(void* p, int a, int b);
 extern void Append__Q44nw4r2ut10FileStream12FilePositionFl(void* p, int n);
+// nw4r::ut::NandFileStream::Write(const void*, unsigned long)
 int Write__Q34nw4r2ut14NandFileStreamFPCvUl(char* self, int a, int b)
 {
     int r;
@@ -137,6 +142,7 @@ int Write__Q34nw4r2ut14NandFileStreamFPCvUl(char* self, int a, int b)
     return r;
 }
 
+// nw4r::ut::NandFileStream::WriteAsync(const void*, unsigned long, void (*)(long, nw4r::ut::IOStream*, void*), void*)
 int WriteAsync__Q34nw4r2ut14NandFileStreamFPCvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(char *p, int a, int b, int c, int d)
 {
     int r;
@@ -153,15 +159,18 @@ int WriteAsync__Q34nw4r2ut14NandFileStreamFPCvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(ch
     return r == 0;
 }
 
+// nw4r::ut::NandFileStream::Seek(long, unsigned long)
 void Seek__Q34nw4r2ut14NandFileStreamFlUl(char *obj)
 {
     Seek__Q44nw4r2ut10FileStream12FilePositionFlUl(obj + 0x14);
 }
 
+// nw4r::ut::NandFileStream::GetSize() const
 int GetSize__Q34nw4r2ut14NandFileStreamCFv(void* p) {
     return *(int*)((char*)p + 0x14);
 }
 
+// nw4r::ut::NandFileStream::Tell() const
 int Tell__Q34nw4r2ut14NandFileStreamCFv(char* p) {
     return *(int*)(p + 0x18);
 }

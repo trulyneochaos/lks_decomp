@@ -1,4 +1,5 @@
 #pragma push
+// nw4r::g3d::ScnObj::CalcWorldMtx(const nw4r::math::MTX34*, unsigned long*)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -23,6 +24,7 @@ void CalcWorldMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34PUl(char *self, int ar
 }
 #pragma pop
 #pragma push
+// nw4r::g3d::ScnObj::CalcViewMtx(const nw4r::math::MTX34*)
 /* (duplicate declaration removed when merging pieces) */
 void CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(char *p, int v)
 {

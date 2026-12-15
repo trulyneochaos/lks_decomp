@@ -40,6 +40,7 @@ void fn_8027DE98(unkStruct_DE54* self, float f)
 }
 
 #pragma scheduling off
+// nw4r::snd::detail::EnvGenerator::Reset(float)
 void Reset__Q44nw4r3snd6detail12EnvGeneratorFf(unkStruct_DE54* self, float f)
 {
     float c = lbl_8055CF20;
@@ -47,6 +48,7 @@ void Reset__Q44nw4r3snd6detail12EnvGeneratorFf(unkStruct_DE54* self, float f)
     self->unk04 = c * f;
 }
 #pragma scheduling reset
+// nw4r::snd::detail::EnvGenerator::GetValue() const
 float GetValue__Q44nw4r3snd6detail12EnvGeneratorCFv(unkStruct_DE54* self)
 {
     if (self->unk00 == 0) {

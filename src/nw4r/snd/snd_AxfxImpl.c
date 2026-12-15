@@ -4,6 +4,7 @@
 // --- snd_AxfxImpl.c
 #pragma push
 extern int MEMCreateFrmHeapEx(int, int, int);
+// nw4r::snd::detail::AxfxImpl::CreateHeap(void*, unsigned long)
 int CreateHeap__Q44nw4r3snd6detail8AxfxImplFPvUl(int *out, int a, int b)
 {
     int r;
@@ -21,6 +22,7 @@ int CreateHeap__Q44nw4r3snd6detail8AxfxImplFPvUl(int *out, int a, int b)
 // --- snd_AxfxImpl_80272618.c
 #pragma push
 extern void* MEMDestroyFrmHeap(void* p);
+// nw4r::snd::detail::AxfxImpl::DestroyHeap()
 void DestroyHeap__Q44nw4r3snd6detail8AxfxImplFv(void** p) {
     if (*p != 0) {
         MEMDestroyFrmHeap(*p);
@@ -37,6 +39,7 @@ extern void fn_803BA628(int a, int b);
 extern void fn_803BA634(unsigned int* a, unsigned int* b);
 extern void fn_802726E4(void);
 extern void fn_802727C0(void);
+// nw4r::snd::detail::AxfxImpl::HookAlloc(void* (**)(unsigned long), void (**)(void*))
 void HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(int param_1, unsigned int* param_2, unsigned int* param_3)
 {
     fn_803BA634(param_2, param_3);

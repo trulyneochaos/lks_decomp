@@ -19,6 +19,7 @@ extern void GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
 extern void fn_802778B4(void);
 extern void GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void Shutdown__Q44nw4r3snd6detail9AxManagerFv(void);
+// nw4r::snd::SoundSystem::ShutdownSoundSystem()
 void ShutdownSoundSystem__Q34nw4r3snd11SoundSystemFv(void) {
     if (lbl_80557AF0 != 0) {
         GetInstance__Q44nw4r3snd6detail11SoundThreadFv();

@@ -1,3 +1,4 @@
+// nw4r::snd::detail::SeqSound::SeqLoadTask::Cancel()
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -10,6 +11,7 @@ void Cancel__Q54nw4r3snd6detail8SeqSound11SeqLoadTaskFv(void *object)
     }
 }
 
+// nw4r::snd::detail::SeqSound::SeqLoadTask::OnCancel()
 void OnCancel__Q54nw4r3snd6detail8SeqSound11SeqLoadTaskFv(void *object)
 {
     typedef void (*ChildCallback)(void *);
@@ -41,6 +43,7 @@ unsigned char fn_80286320(const void *object)
 }
 
 extern int typeInfo__Q44nw4r3snd6detail8SeqSound;
+// nw4r::snd::detail::SeqSound::GetRuntimeTypeInfo() const
 void* GetRuntimeTypeInfo__Q44nw4r3snd6detail8SeqSoundCFv(void) {
     return &typeInfo__Q44nw4r3snd6detail8SeqSound;
 }

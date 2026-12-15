@@ -47,6 +47,7 @@ typedef struct {
 
 void at_0x0c__Q34nw4r3snd12Sound3DActorFPvPQ44nw4r3snd6detail10BasicSound(Src80287F80* self, Dst80287F80* dst);
 
+// nw4r::snd::Sound3DActor::at_0x0c(void*, nw4r::snd::detail::BasicSound*)
 void at_0x0c__Q34nw4r3snd12Sound3DActorFPvPQ44nw4r3snd6detail10BasicSound(Src80287F80* self, Dst80287F80* dst)
 {
     dst->unk0 = self->unk64;

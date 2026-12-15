@@ -9,6 +9,7 @@ typedef struct {
 extern char lbl_80557AD8;
 extern char lbl_804DFA50[];
 extern void __ct__Q34nw4r3snd13RemoteSpeakerFv(void *);
+// nw4r::snd::detail::RemoteSpeakerManager::GetInstance()
 void *GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void)
 {
     int i;
@@ -60,6 +61,7 @@ extern long long OSGetTime(void);
 extern void OSSetPeriodicAlarm(void* alarm, long long start, long long period, void* handler);
 extern void fn_80283CC8(void*);
 #define OS_BUS_CLOCK_SPEED (*(volatile unsigned int *)0x800000F8)
+// nw4r::snd::detail::RemoteSpeakerManager::Setup()
 void Setup__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* self, unsigned int arg)
 {
     if (self[0] == 0) {
@@ -73,6 +75,7 @@ void Setup__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* self, unsi
 // --- auto/text_80283C84.c
 #pragma push
 extern void OSCancelAlarm(void*);
+// nw4r::snd::detail::RemoteSpeakerManager::Shutdown()
 void Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(unsigned char* state) {
     if (*state != 0) {
         OSCancelAlarm(state + 8);

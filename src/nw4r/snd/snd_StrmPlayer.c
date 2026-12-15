@@ -1,4 +1,5 @@
 #pragma push
+// nw4r::snd::detail::StrmPlayer::StrmHeaderLoadTask::Cancel()
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -61,6 +62,7 @@ extern "C" void fn_80296A58(S80296A58* self)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char __vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask[];
+// nw4r::snd::detail::StrmPlayer::StrmDataLoadTask::StrmDataLoadTask()
 void __ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(int* p) {
     p[1] = 0;
     p[2] = 0;

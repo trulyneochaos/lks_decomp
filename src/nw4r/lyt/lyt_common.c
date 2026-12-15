@@ -1,6 +1,7 @@
 
 // --- nw4r/lyt/lyt_common.c
 #pragma push
+// nw4r::lyt::detail::TestFileHeader(const nw4r::lyt::res::BinaryFileHeader&, unsigned long)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -12,6 +13,7 @@ int TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeaderUl(uns
     return r;
 }
 
+// nw4r::lyt::detail::TexCoordAry::TexCoordAry()
 void __ct__Q44nw4r3lyt6detail11TexCoordAryFv(unsigned char* p) {
     p[0] = 0;
     p[1] = 0;
@@ -27,6 +29,7 @@ void __ct__Q44nw4r3lyt6detail11TexCoordAryFv(unsigned char* p) {
 
 extern void *mspAllocator__Q34nw4r3lyt6Layout;
 extern void MEMFreeToAllocator(void *, void *);
+// nw4r::lyt::detail::TexCoordAry::Free()
 void Free__Q44nw4r3lyt6detail11TexCoordAryFv(unsigned char *self) {
     void *data = *(void **)(self + 4);
 
@@ -125,6 +128,7 @@ extern float lbl_8055ED58;
 extern float lbl_8055ED5C;
 extern signed char lbl_80557CC8;
 void SetSize__Q44nw4r3lyt6detail11TexCoordAryFUc(unsigned char *param_1, unsigned int param_2);
+// nw4r::lyt::detail::TexCoordAry::SetSize(unsigned char)
 void SetSize__Q44nw4r3lyt6detail11TexCoordAryFUc(unsigned char *param_1, unsigned int param_2)
 {
     unsigned char start;

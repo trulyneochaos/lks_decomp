@@ -5,6 +5,7 @@
 extern void fn_80289A44(void *);
 extern const float lbl_8055D040;
 extern char __vt__Q34nw4r3snd12Sound3DActor[];
+// nw4r::snd::Sound3DActor::Sound3DActor(nw4r::snd::SoundArchivePlayer&, nw4r::snd::Sound3DManager&)
 unsigned char *__ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(unsigned char *self, int param_2, int param_3) {
     float zero;
 

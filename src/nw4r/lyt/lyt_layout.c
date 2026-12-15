@@ -117,6 +117,7 @@ public:
 };
 extern "C" void fn_80381314(Tmp *);
 
+// nw4r::lyt::Layout::CreateAnimTransform(const void*, nw4r::lyt::ResourceAccessor*)
 extern "C" void CreateAnimTransform__Q34nw4r3lyt6LayoutFPCvPQ34nw4r3lyt16ResourceAccessor(V *self, int a, int b)
 {
     Tmp t;
@@ -136,6 +137,7 @@ public:
     virtual Obj8038446C *v4();
 };
 
+// nw4r::lyt::Layout::CreateAnimTransform(const nw4r::lyt::AnimResource&, nw4r::lyt::ResourceAccessor*)
 extern "C" Obj8038446C *CreateAnimTransform__Q34nw4r3lyt6LayoutFRCQ34nw4r3lyt12AnimResourcePQ34nw4r3lyt16ResourceAccessor(Obj8038446C *self, int *arg, void *extra)
 {
     int key = arg[1];
@@ -166,6 +168,7 @@ public:
     virtual void unk_0x38(); virtual void unk_0x3C(); virtual void unk_0x40(); virtual void unk_0x44(int, int);
 };
 
+// nw4r::lyt::Layout::BindAnimation(nw4r::lyt::AnimTransform*)
 extern "C" void BindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(void *p)
 {
     Dispatch803844F0a *self = *(Dispatch803844F0a **)((char *)p + 0x10);
@@ -177,6 +180,7 @@ extern "C" void BindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(vo
 
 #pragma push
 #pragma cplusplus on
+// nw4r::lyt::Layout::UnbindAnimation(nw4r::lyt::AnimTransform*)
 extern "C" void UnbindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(void *p)
 {
     Dispatch803844F0 *self = *(Dispatch803844F0 **)((char *)p + 0x10);
@@ -188,6 +192,7 @@ extern "C" void UnbindAnimation__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransform(
 
 #pragma push
 #pragma cplusplus on
+// nw4r::lyt::Layout::UnbindAllAnimation()
 extern "C" void UnbindAllAnimation__Q34nw4r3lyt6LayoutFv(Dispatch803844F0 *self)
 {
     self->unk_0x20(0);
@@ -213,12 +218,16 @@ public:
     virtual void unk_0x58(); virtual void unk_0x5C(int, int, int);
 };
 
+// nw4r::lyt::Layout::SetAnimationEnable(nw4r::lyt::AnimTransform*, bool)
 extern "C" void SetAnimationEnable__Q34nw4r3lyt6LayoutFPQ34nw4r3lyt13AnimTransformb(void* p, int a, int b) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x5C(a, b, 1); }
 
+// nw4r::lyt::Layout::CalculateMtx(const nw4r::lyt::DrawInfo&)
 extern "C" void CalculateMtx__Q34nw4r3lyt6LayoutFRCQ34nw4r3lyt8DrawInfo(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x10(); }
 
+// nw4r::lyt::Layout::Draw(const nw4r::lyt::DrawInfo&)
 extern "C" void Draw__Q34nw4r3lyt6LayoutFRCQ34nw4r3lyt8DrawInfo(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x14(); }
 
+// nw4r::lyt::Layout::Animate(unsigned long)
 extern "C" void Animate__Q34nw4r3lyt6LayoutFUl(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x1C(); }
 #pragma cplusplus reset
 #pragma pop

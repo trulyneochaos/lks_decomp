@@ -57,6 +57,7 @@ extern "C" void fn_803892AC(DispatchObject2 *object, int arg)
 #pragma cplusplus reset
 
 #pragma cplusplus on
+// nw4r::lyt::Pane::UnbindAllAnimation(bool)
 extern "C" void UnbindAllAnimation__Q34nw4r3lyt4PaneFb(DispatchObject2 *object, int arg)
 {
     object->slot48(0, arg);
@@ -73,6 +74,7 @@ extern "C" void UnbindAllAnimation__Q34nw4r3lyt4PaneFb(DispatchObject2 *object, 
 class V { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); };
 extern "C" void fn_80381D88(void *, int);
 
+// nw4r::lyt::Pane::UnbindAnimationSelf(nw4r::lyt::AnimTransform*)
 extern "C" void UnbindAnimationSelf__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform(char *p, int a) {
     V *o = *(V **)(p + 0x28);
     if (o) o->v3();
@@ -327,6 +329,7 @@ typedef struct { char pad[0x50]; unsigned char flag : 1; } S50_803895FC;
 extern void PSMTXConcat(void*, void*, void*);
 extern void GXLoadPosMtxImm(void*, int);
 extern void GXSetCurrentMtx(int);
+// nw4r::lyt::Pane::LoadMtx(const nw4r::lyt::DrawInfo&)
 void LoadMtx__Q34nw4r3lyt4PaneFRCQ34nw4r3lyt8DrawInfo(char* a, S50_803895FC* b) {
     char buf[56];
     void* p;

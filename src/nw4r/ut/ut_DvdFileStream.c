@@ -11,6 +11,7 @@ extern int DVDReadAsyncPrio();
 extern void DVDCancel();
 extern int DVDFastOpen();
 extern char __vt__Q34nw4r2ut13DvdFileStream[];
+// nw4r::ut::DvdFileStream::DvdAsyncCallback_(long, DVDFileInfo*)
 void DvdAsyncCallback___Q34nw4r2ut13DvdFileStreamFlP11DVDFileInfo(int a, char *b)
 {
     char *p = *(char **)(b + 0x3c);
@@ -23,6 +24,7 @@ void DvdAsyncCallback___Q34nw4r2ut13DvdFileStreamFlP11DVDFileInfo(int a, char *b
     }
 }
 
+// nw4r::ut::DvdFileStream::DvdCBAsyncCallback_(long, DVDCommandBlock*)
 void DvdCBAsyncCallback___Q34nw4r2ut13DvdFileStreamFlP15DVDCommandBlock(int a, char *b)
 {
     char *p = *(char **)(b + 0x3c);
@@ -34,6 +36,7 @@ void DvdCBAsyncCallback___Q34nw4r2ut13DvdFileStreamFlP15DVDCommandBlock(int a, c
     }
 }
 
+// nw4r::ut::DvdFileStream::DvdFileStream(long)
 char *__ct__Q34nw4r2ut13DvdFileStreamFl(char *p, int a)
 {
     int ok;
@@ -67,6 +70,7 @@ char *__ct__Q34nw4r2ut13DvdFileStreamFl(char *p, int a)
 
 #pragma cplusplus on
 extern "C" void __dl__FPv(void *);
+// nw4r::ut::DvdFileStream::~DvdFileStream()
 extern "C" char *__dt__Q34nw4r2ut13DvdFileStreamFv(char *self, int flag)
 {
   if (self != 0)
@@ -87,6 +91,7 @@ extern "C" char *__dt__Q34nw4r2ut13DvdFileStreamFv(char *self, int flag)
 
 extern void DVDClose(char *);
 extern unsigned int DVDCancelAsync(char *, void (*)(int, char *));
+// nw4r::ut::DvdFileStream::Close()
 void Close__Q34nw4r2ut13DvdFileStreamFv(char *p)
 {
     if (*(unsigned char *)(p + 0x6e) != 0 && *(unsigned char *)(p + 4) != 0) {
@@ -95,6 +100,7 @@ void Close__Q34nw4r2ut13DvdFileStreamFv(char *p)
     }
 }
 
+// nw4r::ut::DvdFileStream::Read(void*, unsigned long)
 int Read__Q34nw4r2ut13DvdFileStreamFPvUl(char *p, int x, unsigned int size)
 {
     unsigned int b = *(unsigned int *)(p + 0x18);
@@ -110,6 +116,7 @@ int Read__Q34nw4r2ut13DvdFileStreamFPvUl(char *p, int x, unsigned int size)
     return r;
 }
 
+// nw4r::ut::DvdFileStream::ReadAsync(void*, unsigned long, void (*)(long, nw4r::ut::IOStream*, void*), void*)
 int ReadAsync__Q34nw4r2ut13DvdFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(char *p, int x, unsigned int size, int c, int d)
 {
     unsigned int a = *(unsigned int *)(p + 0x14);
@@ -133,6 +140,7 @@ int ReadAsync__Q34nw4r2ut13DvdFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(char 
     return res;
 }
 
+// nw4r::ut::DvdFileStream::Peek(void*, unsigned long)
 int Peek__Q34nw4r2ut13DvdFileStreamFPvUl(char *p, int x, unsigned int size)
 {
     unsigned int b = *(unsigned int *)(p + 0x18);
@@ -143,6 +151,7 @@ int Peek__Q34nw4r2ut13DvdFileStreamFPvUl(char *p, int x, unsigned int size)
     return DVDReadPrio(p + 0x28, x, size, b, *(int *)(p + 0x68), a);
 }
 
+// nw4r::ut::DvdFileStream::PeekAsync(void*, unsigned long, void (*)(long, nw4r::ut::IOStream*, void*), void*)
 int PeekAsync__Q34nw4r2ut13DvdFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(char *p, int x, unsigned int size, int c, int d)
 {
     unsigned int a = *(unsigned int *)(p + 0x14);
@@ -156,16 +165,19 @@ int PeekAsync__Q34nw4r2ut13DvdFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(char 
     return DVDReadAsyncPrio(p + 0x28, x, size, b, DvdAsyncCallback___Q34nw4r2ut13DvdFileStreamFlP11DVDFileInfo, *(int *)(p + 0x68)) != 0;
 }
 
+// nw4r::ut::DvdFileStream::Seek(long, unsigned long)
 void Seek__Q34nw4r2ut13DvdFileStreamFlUl(char *obj)
 {
     Seek__Q44nw4r2ut10FileStream12FilePositionFlUl(obj + 0x14);
 }
 
+// nw4r::ut::DvdFileStream::Cancel()
 void Cancel__Q34nw4r2ut13DvdFileStreamFv(char *p)
 {
     DVDCancel(p + 0x28);
 }
 
+// nw4r::ut::DvdFileStream::CancelAsync(void (*)(long, nw4r::ut::IOStream*, void*), void*)
 unsigned int CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv(char *p, int a, int b)
 {
     unsigned int r;
@@ -178,20 +190,24 @@ unsigned int CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vP
     return (-r | r) >> 31;
 }
 
+// nw4r::ut::DvdFileStream::CanCancel() const
 int CanCancel__Q34nw4r2ut13DvdFileStreamCFv(void)
 {
     return 0x1;
 }
 
+// nw4r::ut::DvdFileStream::GetSize() const
 int GetSize__Q34nw4r2ut13DvdFileStreamCFv(void* p) {
     return *(int*)((char*)p + 0x14);
 }
 
+// nw4r::ut::DvdFileStream::Tell() const
 int Tell__Q34nw4r2ut13DvdFileStreamCFv(char* p) {
     return *(int*)(p + 0x18);
 }
 
 extern int typeInfo__Q34nw4r2ut13DvdFileStream;
+// nw4r::ut::DvdFileStream::GetRuntimeTypeInfo() const
 void* GetRuntimeTypeInfo__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return &typeInfo__Q34nw4r2ut13DvdFileStream;
 }

@@ -8,6 +8,7 @@ extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
 extern void *__dt__Q44nw4r3snd6detail14ChannelManagerFv(void *, int);
 extern void __register_global_object();
+// nw4r::snd::detail::ChannelManager::GetInstance()
 void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void)
 {
     if (lbl_80557AB8 == 0) {
@@ -32,6 +33,7 @@ void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void)
 #pragma push
 extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *p, int flag);
 extern void __dl__FPv(void *p);
+// nw4r::snd::detail::ChannelManager::~ChannelManager()
 void *__dt__Q44nw4r3snd6detail14ChannelManagerFv(void *p, int flag)
 {
     if (p != 0) {
@@ -324,6 +326,7 @@ void fn_8027C79C(char *self)
 
 // --- auto/text_8027C8EC.c
 #pragma push
+// nw4r::snd::detail::Channel::UpdateSweep(int)
 void UpdateSweep__Q44nw4r3snd6detail7ChannelFi(int p, int d)
 {
     int v = *(int *)(p + 0xa4) + d;

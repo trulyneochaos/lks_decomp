@@ -3036,12 +3036,14 @@ void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, floa
 void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
 
 extern char __vt__Q210homebutton18GroupAnmController[];
+// homebutton::GroupAnmController::GroupAnmController()
 void __ct__Q210homebutton18GroupAnmControllerFv(void **o) {
     o[8] = 0;
     o[0] = __vt__Q210homebutton18GroupAnmController;
     o[9] = 0;
 }
 
+// homebutton::GroupAnmController::~GroupAnmController()
 void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f)
 {
     if (p != 0 && f > 0)
@@ -3049,6 +3051,7 @@ void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f)
     return p;
 }
 
+// homebutton::GroupAnmController::do_calc()
 void do_calc__Q210homebutton18GroupAnmControllerFv(char* self)
 {
     int flag;

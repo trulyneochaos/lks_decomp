@@ -3,6 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void OSInitMutex();
+// nw4r::snd::detail::SoundArchiveLoader::SoundArchiveLoader(const nw4r::snd::SoundArchive&)
 int __ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(int p, int a) {
     *(int*)(p + 0x18) = a;
     *(int*)(p + 0x21c) = 0;
@@ -15,6 +16,7 @@ int __ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(int
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::snd::detail::SoundArchiveLoader::~SoundArchiveLoader()
 void *__dt__Q44nw4r3snd6detail18SoundArchiveLoaderFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -52,6 +54,7 @@ typedef struct Unk_8028C5E8 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+// nw4r::snd::detail::FileStreamHandle::~FileStreamHandle()
 extern "C" void *__dt__Q44nw4r3snd6detail16FileStreamHandleFv(Unk_8028C5E8 *p, int flag) {
     if (p) {
         if (p->unk_0x0) {

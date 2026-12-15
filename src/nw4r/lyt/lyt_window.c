@@ -7,6 +7,7 @@
 extern void dtor_8004B298(void *, int);
 void __destroy_arr(void *, void (*)(void *, int), int, int);
 void __dl__FPv(void *);
+// nw4r::lyt::Window::Content::~Content()
 void *__dt__Q44nw4r3lyt6Window7ContentFv(void *self, int flag) {
     if (self != 0) {
         __destroy_arr(self, dtor_8004B298, 4, 4);
@@ -316,6 +317,7 @@ extern "C" void fn_8038F0DC(unsigned char *self) {
 // --- auto/text_8038F21C.c
 #pragma push
 void fn_80389084(char *p);
+// nw4r::lyt::Window::AnimateSelf(unsigned long)
 void AnimateSelf__Q34nw4r3lyt6WindowFUl(char *p, unsigned int f)
 {
   fn_80389084(p);
@@ -346,6 +348,7 @@ struct VObj {
 };
 
 void UnbindAnimationSelf__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform(void* p, void* a);
+// nw4r::lyt::Window::UnbindAnimationSelf(nw4r::lyt::AnimTransform*)
 void UnbindAnimationSelf__Q34nw4r3lyt6WindowFPQ34nw4r3lyt13AnimTransform(char* p, void* a) {
     int off = 0;
     int i = 0;

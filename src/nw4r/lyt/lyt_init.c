@@ -7,6 +7,7 @@ extern const char lbl_80556FA8[];
 #pragma cplusplus on
 extern "C" void OSRegisterVersion(const char* version);
 extern "C" const char lbl_80556FA8[];
+// nw4r::lyt::LytInit()
 extern "C" void LytInit__Q24nw4r3lytFv(void)
 {
     OSRegisterVersion(lbl_80556FA8);

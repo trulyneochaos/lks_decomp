@@ -3031,6 +3031,7 @@ int ARCCloseDir(void);
 
 int THPInit(void);
 
+// homebutton::FrameController::init(int, float, float, float)
 void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, float a, float b, float c)
 {
     float value;
@@ -3047,6 +3048,7 @@ void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, floa
     *(float *)(p + 0xc) = value;
 }
 
+// homebutton::FrameController::initFrame()
 void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self)
 {
     float f;

@@ -4,6 +4,7 @@
 
 extern void DVDClose(void *);
 extern void Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
+// nw4r::snd::DvdSoundArchive::Close()
 void Close__Q34nw4r3snd15DvdSoundArchiveFv(unsigned char *self) {
     if (self[0x188] != 0) {
         DVDClose(self + 0x14c);

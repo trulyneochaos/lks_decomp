@@ -7,6 +7,7 @@ extern const float lbl_8055ED60;
 extern const float lbl_8055ED64;
 extern void *memset(void *, int, unsigned int);
 extern void PSMTXIdentity(void *);
+// nw4r::lyt::DrawInfo::DrawInfo()
 void *__ct__Q34nw4r3lyt8DrawInfoFv(void *p)
 {
     float *f = (float *)p;
@@ -28,6 +29,7 @@ void *__ct__Q34nw4r3lyt8DrawInfoFv(void *p)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::ut::Rect::~Rect()
 void *__dt__Q34nw4r2ut4RectFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {

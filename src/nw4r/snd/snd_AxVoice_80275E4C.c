@@ -28,6 +28,7 @@ typedef struct { unsigned short v[8]; } Half8;
 typedef struct { short l, r; } MixPair;
 typedef struct { short f0, f2, f4, f6, f8, fA, fC, fE; } RemoteMixParam;
 extern void fn_802772E4(void *, void *);
+// nw4r::snd::detail::AxVoice::SetRmtMix(const nw4r::snd::detail::AxVoice::RemoteMixParam&)
 void SetRmtMix__Q44nw4r3snd6detail7AxVoiceFRCQ54nw4r3snd6detail7AxVoice14RemoteMixParam(void *a, unsigned short *p) {
     unsigned short a0, a1, a2, a3, a4, a5, a6, a7;
     int i;

@@ -43,6 +43,7 @@ extern char lbl_80490E88[];
 extern void Panic__Q24nw4r2dbFPCciPCce();
 extern unsigned short fn_8037D650(void *, void *, unsigned short);
 extern int fn_8036CB80(int);
+// nw4r::ef::ActivityList::ActivityList()
 void *__ct__Q34nw4r2ef12ActivityListFv(void *self)
 {
     List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(self, 0);

@@ -8,6 +8,7 @@
 extern char __vt__Q34nw4r2ef6Effect[];
 extern void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *, int);
 
+// nw4r::ef::Effect::Effect()
 char *__ct__Q34nw4r2ef6EffectFv(char *p)
 {
     *(void **)(p + 0x1c) = __vt__Q34nw4r2ef6Effect;
@@ -27,6 +28,7 @@ char *__ct__Q34nw4r2ef6EffectFv(char *p)
 extern char __vt__Q34nw4r2ef6Effect[];
 int fn_8036CB80(void *);
 void __dl__FPv(void *);
+// nw4r::ef::Effect::~Effect()
 void *__dt__Q34nw4r2ef6EffectFv(void *p, int flag) {
     if (p != 0) {
         *(void **)((char *)p + 0x1c) = __vt__Q34nw4r2ef6Effect;
@@ -125,11 +127,13 @@ int fn_8036CD64(unsigned char *self)
 class Disp { public: virtual void v0(); virtual void v1(); virtual void v2(void *, int); };
 struct Obj { char pad[0x50]; unsigned int flags; char pad2[0x48]; Disp *d; };
 
+// nw4r::ef::Effect::Draw(const nw4r::ef::DrawInfo&)
 extern "C" void Draw__Q34nw4r2ef6EffectFRCQ34nw4r2ef8DrawInfo(Obj *o, int a) {
     if (o->flags & 2) return;
     o->d->v2(o, a);
 }
 
+// nw4r::ef::Effect::GetNumEmitter() const
 extern "C" unsigned short GetNumEmitter__Q34nw4r2ef6EffectCFv(void *p) { return *(unsigned short *)((char *)p + 0x2c); }
 #pragma pop
 
@@ -208,6 +212,7 @@ int fn_8036D3E8(char *self, void (*cb)(void *, void *), void *arg, int flag, voi
 extern void PSMTXCopy(void *, void *);
 extern void fn_80371924(void *);
 extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
+// nw4r::ef::Effect::SetRootMtx(const nw4r::math::MTX34&)
 void SetRootMtx__Q34nw4r2ef6EffectFRCQ34nw4r4math5MTX34(char *self, void *arg) {
     void *p;
     PSMTXCopy(arg, self + 0x54);

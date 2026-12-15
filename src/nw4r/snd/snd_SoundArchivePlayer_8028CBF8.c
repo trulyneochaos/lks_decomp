@@ -422,6 +422,7 @@ typedef struct Unk8028FF54 {
     Unk8028FF54_Hdr *hdr;
 } Unk8028FF54;
 
+// nw4r::snd::SoundArchivePlayer::InvalidateData(const void*, const void*)
 void InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(char *p, unsigned int lo, unsigned int hi)
 {
     Unk8028FF54_Hdr *hdr = *(Unk8028FF54_Hdr **)(p + 0x14);
@@ -450,6 +451,7 @@ void InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(char *p, unsigned in
     }
 }
 
+// nw4r::snd::SoundArchivePlayer::InvalidateWaveData(const void*, const void*)
 void InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv(Unk8028FF54 *p, unsigned int a, unsigned int b)
 {
     int i;

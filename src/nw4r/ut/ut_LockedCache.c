@@ -12,6 +12,7 @@ void LCStoreBlocks(void);
 void LCEnable(void);
 void LCLoadBlocks(void);
 void LCDisable(void);
+// nw4r::ut::LC::Lock()
 int Lock__Q34nw4r2ut2LCFv(void) {
     int r;
     OSLockMutex(lbl_80554E28.mutex);
@@ -27,6 +28,7 @@ int Lock__Q34nw4r2ut2LCFv(void) {
     return r;
 }
 
+// nw4r::ut::LC::Unlock()
 void Unlock__Q34nw4r2ut2LCFv(void) {
     while (LCQueueLength() != 0) {
         OSYieldThread();
@@ -34,9 +36,12 @@ void Unlock__Q34nw4r2ut2LCFv(void) {
     OSUnlockMutex(lbl_80554E28.mutex);
 }
 
+// nw4r::ut::LC::LoadBlocks(void*, void*, unsigned long)
 void LoadBlocks__Q34nw4r2ut2LCFPvPvUl(void) { LCLoadBlocks(); }
 
+// nw4r::ut::LC::StoreBlocks(void*, void*, unsigned long)
 void StoreBlocks__Q34nw4r2ut2LCFPvPvUl(void) { LCStoreBlocks(); }
 
+// nw4r::ut::LC::StoreData(void*, void*, unsigned long)
 void StoreData__Q34nw4r2ut2LCFPvPvUl(void) { LCStoreData(); }
 

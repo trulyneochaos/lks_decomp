@@ -211,6 +211,7 @@ void fn_803812FC(int *value)
 
 // --- nw4r/lyt/lyt_animation_803804F4_803814B0.c
 #pragma push
+// nw4r::lyt::AnimResource::GetGroupNum() const
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -220,20 +221,24 @@ unsigned short GetGroupNum__Q34nw4r3lyt12AnimResourceCFv(char *p) {
     return 0;
 }
 
+// nw4r::lyt::AnimResource::GetGroupArray() const
 int GetGroupArray__Q34nw4r3lyt12AnimResourceCFv(char *p) {
     char *q = *(char **)(p + 8);
     if (q != 0) return (int)q + *(int *)(q + 0x10);
     return 0;
 }
 
+// nw4r::lyt::AnimResource::IsDescendingBind() const
 unsigned char IsDescendingBind__Q34nw4r3lyt12AnimResourceCFv(char *p) {
     char *q = *(char **)(p + 8);
     if (q != 0) return *(unsigned char *)(q + 0x18) & 1;
     return 0;
 }
 
+// nw4r::lyt::AnimResource::GetAnimationShareInfoNum() const
 unsigned short GetAnimationShareInfoNum__Q34nw4r3lyt12AnimResourceCFv(char *p) { char *q = *(char **)(p + 0xc); if (q) return *(unsigned short *)(q + 0xc); return 0; }
 
+// nw4r::lyt::AnimResource::GetAnimationShareInfoArray() const
 int GetAnimationShareInfoArray__Q34nw4r3lyt12AnimResourceCFv(char *p) {
     char *q = *(char **)(p + 0xc);
     if (q != 0) return (int)q + *(int *)(q + 8);
@@ -328,6 +333,7 @@ int fn_80381618(char *r3, char *list, char *r5) {
 
 // --- nw4r/lyt/lyt_animation_803804F4_8038169C.c
 #pragma push
+// nw4r::lyt::detail::AnimPaneTree::Init()
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 

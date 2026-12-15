@@ -162,6 +162,7 @@ void fn_80279CD8(BasicSoundU *self, int flag)
     self->i48 = 0;
 }
 
+// nw4r::snd::detail::BasicSound::StartPrepared()
 void StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(unsigned char *state)
 {
     if (state[0x79] == 0) {
@@ -602,6 +603,7 @@ void fn_8027B674(Obj8027B674 *p, int v) {
     r->v = v;
 }
 
+// nw4r::snd::detail::BasicSound::SetPanMode(nw4r::snd::PanMode)
 void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(int *self, int v)
 {
     int *r = (*((int *(**)(int *))(*(char **)self + 0x24)))(self);

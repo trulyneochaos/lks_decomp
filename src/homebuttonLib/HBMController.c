@@ -3178,6 +3178,7 @@ int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void);
 
 void fn_80432844(void *self, void *arg);
 
+// homebutton::Controller::soundOnCallback(OSAlarm*, OSContext*)
 void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void)
 {
     extern void OSGetAlarmUserData(void);
@@ -3237,6 +3238,7 @@ void fn_80432B98(int *self)
 }
 
 #pragma global_optimizer reset
+// homebutton::Controller::clrKpadButton()
 void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p)
 {
     *(unsigned int*)(p + 0x10) = 0;
@@ -3244,6 +3246,7 @@ void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p)
     *(unsigned int*)(p + 0x18) = 0;
 }
 
+// homebutton::Controller::setInValidPos()
 void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p)
 {
     float f = lbl_804959D4[0];
@@ -3306,6 +3309,7 @@ void fn_8043319C(void *self)
     isPlayReady__Q210homebutton9RemoteSpkCFl(*(void **)((char *)self + 0x20), *(int *)self);
 }
 
+// homebutton::Controller::getController()
 void getController__Q210homebutton10ControllerFv(void)
 {
 }
@@ -3319,6 +3323,7 @@ void fn_804331B0(char *p) {
 }
 
 #pragma global_optimizer off
+// homebutton::Controller::stopMotor()
 void stopMotor__Q210homebutton10ControllerFv(unsigned char *p)
 {
     int index = *(int *)p;
@@ -3341,6 +3346,7 @@ int fn_80433244(int *self, int arg)
 #pragma optimize_for_size reset
 
 #pragma global_optimizer reset
+// homebutton::Controller::ControllerCallback(long, long)
 void ControllerCallback__Q210homebutton10ControllerFll(int i, int status)
 {
     if (status != 0) return;
@@ -3348,12 +3354,14 @@ void ControllerCallback__Q210homebutton10ControllerFll(int i, int status)
     sBatteryFlag__Q210homebutton10Controller[i] = 1;
 }
 
+// homebutton::Controller::getBatteryFlag() const
 int getBatteryFlag__Q210homebutton10ControllerCFv(int* p)
 {
     if (*p >= 4) return 0;
     return sBatteryFlag__Q210homebutton10Controller[*p];
 }
 
+// homebutton::Controller::clrBatteryFlag()
 void clrBatteryFlag__Q210homebutton10ControllerFv(int* p)
 {
     int i = *p;

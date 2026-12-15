@@ -75,6 +75,7 @@ void *fn_803862C0x(Self803862C0 *self, int deleting);
 #pragma cplusplus reset
 
 typedef void (*VtFunc803862C0)(void *);
+// nw4r::lyt::Material::~Material()
 void *__dt__Q34nw4r3lyt8MaterialFv(Self803862C0 *self, int deleting)
 {
     if (self != 0) {
@@ -96,23 +97,28 @@ void *__dt__Q34nw4r3lyt8MaterialFv(Self803862C0 *self, int deleting)
 }
 
 
+// nw4r::lyt::Material::GetTexMapAry() const
 int GetTexMapAry__Q34nw4r3lyt8MaterialCFv(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
 
+// nw4r::lyt::Material::GetTexMapAry()
 int GetTexMapAry__Q34nw4r3lyt8MaterialFv(void* arg0) {
     return *(int*)((char*)arg0 + 0x40);
 }
 
+// nw4r::lyt::Material::GetTexSRTAry()
 int GetTexSRTAry__Q34nw4r3lyt8MaterialFv(void* arg0) {
     return *(int*)((char*)arg0 + 0x40) + (*(unsigned int*)((char*)arg0 + 0x38) >> 28) * 0x1c;
 }
 
+// nw4r::lyt::Material::GetTexCoordGenAry()
 int GetTexCoordGenAry__Q34nw4r3lyt8MaterialFv(void* arg0) {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
     return ((w >> 24) & 0xF) * 0x14 + *(int*)((char*)arg0 + 0x40) + (w >> 28) * 0x1c;
 }
 
+// nw4r::lyt::Material::GetMatColAry() const
 int GetMatColAry__Q34nw4r3lyt8MaterialCFv(void* arg0) {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
     return ((w >> 24) & 0xF) * 0x14 + ((w >> 28) & 0xF) * 0x1c + ((w >> 6) & 4) + ((w >> 18) & 0x3C) + *(int*)((char*)arg0 + 0x40);
@@ -125,6 +131,7 @@ extern "C" char lbl_80492BFC[];
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" float lbl_8055ED78;
 #pragma cplusplus off
+// nw4r::lyt::Material::GetIndTexSRTAry()
 int GetIndTexSRTAry__Q34nw4r3lyt8MaterialFv(void* arg0)
 {
     unsigned int w = *(unsigned int*)((char*)arg0 + 0x38);
@@ -217,18 +224,21 @@ public:
 
 void fn_80381D88(void *);
 #pragma cplusplus on
+// nw4r::lyt::Material::BindAnimation(nw4r::lyt::AnimTransform*)
 extern "C" void BindAnimation__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransform(void *arg, DispatchObject *object)
 {
     object->slot18(arg, 0);
 }
 #pragma cplusplus reset
 
+// nw4r::lyt::Material::UnbindAnimation(nw4r::lyt::AnimTransform*)
 void UnbindAnimation__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransform(char *p)
 {
     fn_80381D88(p + 4);
 }
 
 #pragma cplusplus on
+// nw4r::lyt::Material::UnbindAllAnimation()
 extern "C" void UnbindAllAnimation__Q34nw4r3lyt8MaterialFv(DispatchObject *object)
 {
     object->slot14(0);

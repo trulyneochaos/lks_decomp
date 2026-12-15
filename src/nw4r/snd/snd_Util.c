@@ -108,6 +108,7 @@ extern const double lbl_8055D170;
 extern const double lbl_8055D168;
 extern const double lbl_8055D160;
 extern double pow(double, double);
+// nw4r::snd::detail::Util::CalcLpfFreq(float)
 int CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(float x)
 {
     float f;
@@ -129,6 +130,7 @@ int CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(float x)
 #pragma peephole off
 extern unsigned int lbl_805565E0;
 extern unsigned char RemoteFilterCoefTable__Q44nw4r3snd6detail4Util[];
+// nw4r::snd::detail::Util::GetRemoteFilterCoefs(int, unsigned short*, unsigned short*, unsigned short*, unsigned short*, unsigned short*)
 void GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(int i, unsigned short* p0, unsigned short* p1, unsigned short* p2, unsigned short* p3, unsigned short* p4)
 {
     if (i > 0x7f)
@@ -142,6 +144,7 @@ void GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(int i, unsig
     *p4 = *(unsigned short*)(RemoteFilterCoefTable__Q44nw4r3snd6detail4Util + i * 10 + 8);
 }
 
+// nw4r::snd::detail::Util::CalcRandom()
 unsigned int CalcRandom__Q44nw4r3snd6detail4UtilFv(void)
 {
     lbl_805565E0 = lbl_805565E0 * 0x19660d + 0x3c6ef35f;

@@ -156,6 +156,7 @@ void fn_80352164(float* p, float a, float b, float c, float d, float e, float f,
 #pragma pop
 #pragma pop
 #pragma push
+// nw4r::ef::DrawStrategyImpl::CalcAhead_NoDesign(nw4r::math::VEC3*, nw4r::ef::DrawStrategyImpl::AheadContext*, nw4r::ef::Particle*)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -179,6 +180,7 @@ void CalcAhead_NoDesign__Q34nw4r2ef16DrawStrategyImplFPQ34nw4r4math4VEC3PQ44nw4r
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::ef::DrawDirectionalStrategy::~DrawDirectionalStrategy()
 void *__dt__Q34nw4r2ef23DrawDirectionalStrategyFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {

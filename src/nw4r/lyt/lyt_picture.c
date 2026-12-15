@@ -203,6 +203,7 @@ void SetupGX__Q34nw4r3lyt8MaterialFbUc(void *, unsigned char, unsigned char);
 void DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPCQ34nw4r3lyt8TexCoordPCQ34nw4r2ut5ColorUc(Vec2 *base, Size *size, unsigned char num, Vec2 (*pCoords)[4], Color *pColors,
                                                                                       unsigned char alpha);
 
+// nw4r::lyt::Picture::DrawSelf(const nw4r::lyt::DrawInfo&)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -232,6 +233,7 @@ void DrawSelf__Q34nw4r3lyt7PictureFRCQ34nw4r3lyt8DrawInfo(PictureData *self, voi
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int typeInfo__Q34nw4r3lyt7Picture;
+// nw4r::lyt::Picture::GetRuntimeTypeInfo() const
 void* GetRuntimeTypeInfo__Q34nw4r3lyt7PictureCFv(void) {
     return &typeInfo__Q34nw4r3lyt7Picture;
 }

@@ -3,6 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned char __vt__Q34nw4r3snd12SoundArchive[];
+// nw4r::snd::SoundArchive::SoundArchive()
 void __ct__Q34nw4r3snd12SoundArchiveFv(unsigned char *object)
 {
     *(unsigned char **)object = __vt__Q34nw4r3snd12SoundArchive;
@@ -16,6 +17,7 @@ void __ct__Q34nw4r3snd12SoundArchiveFv(unsigned char *object)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
+// nw4r::snd::SoundArchive::~SoundArchive()
 void *__dt__Q34nw4r3snd12SoundArchiveFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -25,6 +27,7 @@ void *__dt__Q34nw4r3snd12SoundArchiveFv(void *self, int deleting)
 }
 #pragma pop
 #pragma push
+// nw4r::snd::SoundArchive::IsAvailable() const
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -70,6 +73,7 @@ void fn_80289E6C(int *p, int v)
 // --- auto/text_80289EC4.c
 #pragma push
 void fn_8028B58C(void* p);
+// nw4r::snd::SoundArchive::Shutdown()
 void Shutdown__Q34nw4r3snd12SoundArchiveFv(char* p) {
     *(int*)(p + 4) = 0;
     p[8] = 0x2f;

@@ -16,6 +16,7 @@ static inline int has_bit(void *self, unsigned int n)
 
 int *fn_8030FD74(int **out, int *value);
 #pragma global_optimizer off
+// nw4r::g3d::ScnRoot::GetCamera(int)
 int GetCamera__Q34nw4r3g3d7ScnRootFi(int param_1, int param_2) {
     int *value;
     int *zero;
@@ -48,6 +49,7 @@ void fn_803208E4(char *p, int flag)
 
 int* fn_80315018(int* arg0, int arg1);
 #pragma optimization_level 3
+// nw4r::g3d::ScnRoot::GetFog(int)
 int GetFog__Q34nw4r3g3d7ScnRootFi(int param_1, int param_2)
 {
     int index = param_2;
@@ -67,6 +69,7 @@ invalid:
 // split_file divides it into the game's real files (file_status shows its range).
 
 void GetLightSet__Q34nw4r3g3d12LightSettingFi(int, int);
+// nw4r::g3d::ScnRoot::GetLightSet(int)
 void GetLightSet__Q34nw4r3g3d7ScnRootFi(int a, int b)
 {
   GetLightSet__Q34nw4r3g3d12LightSettingFi(a, b + 0x2878);
@@ -117,6 +120,7 @@ public:
     Child80320B38 *child;
 };
 
+// nw4r::g3d::ScnRoot::UpdateFrame()
 extern "C" void UpdateFrame__Q34nw4r3g3d7ScnRootFv(Obj80320B38 *self)
 {
     if (self->child)

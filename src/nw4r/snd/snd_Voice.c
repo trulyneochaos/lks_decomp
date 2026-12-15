@@ -165,6 +165,7 @@ void fn_80298ED0(Voice *self, int channelCount, int voiceOutCount, int a3, int a
 
 extern int fn_802748A0(int);
 typedef void (*cb_t)(void *, int, int);
+// nw4r::snd::detail::Voice::StopFinished()
 void StopFinished__Q44nw4r3snd6detail5VoiceFv(unsigned char *self)
 {
     int ok;
@@ -648,6 +649,7 @@ void fn_8029A584(char *grid)
 
 extern void fn_80275E4C(void *, void *);
 
+// nw4r::snd::detail::Voice::SetAdpcmLoop(int, const nw4r::snd::detail::AdpcmLoopParam*)
 void SetAdpcmLoop__Q44nw4r3snd6detail5VoiceFiPCQ44nw4r3snd6detail14AdpcmLoopParam(char *self, int idx, void *arg)
 {
     char *p = self + idx * 16;
@@ -667,6 +669,7 @@ void SetAdpcmLoop__Q44nw4r3snd6detail5VoiceFiPCQ44nw4r3snd6detail14AdpcmLoopPara
 // split_file divides it into the game's real files (file_status shows its range).
 
 int fn_8027508C(void *);
+// nw4r::snd::detail::Voice::GetCurrentPlayingSample() const
 int GetCurrentPlayingSample__Q44nw4r3snd6detail5VoiceCFv(char *p)
 {
     void *object = *(void **)(p + 0xc);

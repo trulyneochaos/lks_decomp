@@ -40,6 +40,7 @@ struct ScnMdlSimpleV {
 // --- auto/text_8031CDC0.c
 #pragma push
 extern void __dl__FPv(void *);
+// nw4r::g3d::FuncObjCalcWorld::~FuncObjCalcWorld()
 void *__dt__Q34nw4r3g3d16FuncObjCalcWorldFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -50,6 +51,7 @@ void *__dt__Q34nw4r3g3d16FuncObjCalcWorldFv(void *self, int deleting)
 
 #pragma push
 #pragma cplusplus on
+// nw4r::g3d::ScnMdlSimple::ScnMdlSmpl_G3DPROC_GATHER_SCNOBJ(unsigned long, nw4r::g3d::IScnObjGather*)
 extern "C" void ScnMdlSmpl_G3DPROC_GATHER_SCNOBJ__Q34nw4r3g3d12ScnMdlSimpleFUlPQ34nw4r3g3d13IScnObjGather(int self, unsigned int flag, int *gather)
 {
     unsigned int bits = *(unsigned int *)(self + 0xcc);
@@ -90,6 +92,7 @@ extern "C" void ScnMdlSmpl_G3DPROC_GATHER_SCNOBJ__Q34nw4r3g3d12ScnMdlSimpleFUlPQ
 
 int GetScnObjOption__Q34nw4r3g3d7ScnLeafCFUlPUl(int self, int msg, unsigned int *out, int cls);
 int SetScnObjOption__Q34nw4r3g3d7ScnLeafFUlUl(int self, int msg, int value, int cls);
+// nw4r::g3d::ScnMdlSimple::SetScnObjOption(unsigned long, unsigned long)
 int SetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleFUlUl(int self, int msg, int value)
 {
     int cls = 0x20000;
@@ -108,6 +111,7 @@ int SetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleFUlUl(int self, int msg, int value
     return 1;
 }
 
+// nw4r::g3d::ScnMdlSimple::GetScnObjOption(unsigned long, unsigned long*) const
 int GetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleCFUlPUl(int self, int msg, unsigned int *out)
 {
     int cls;

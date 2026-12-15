@@ -218,6 +218,7 @@ void fn_80455C88(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
+// nw4r::ut::detail::ResFontBase::GetGlyph(nw4r::ut::Glyph*, unsigned short) const
 void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void *p, void *a, unsigned int arg)
 {
   void *node;

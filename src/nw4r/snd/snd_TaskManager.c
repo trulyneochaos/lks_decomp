@@ -10,6 +10,7 @@
 extern void *dtor_8029797C(void*, int);
 extern void __destroy_arr(void*, void*, int, int);
 extern void __dl__FPv(void*);
+// nw4r::snd::detail::TaskManager::~TaskManager()
 void *__dt__Q44nw4r3snd6detail11TaskManagerFv(void *self, int flag) {
     if (self != 0) {
         __destroy_arr(self, (void *)dtor_8029797C, 0xc, 3);
@@ -126,6 +127,7 @@ struct Obj80298014 { virtual void v0(); virtual void v1(); char pad[8]; char fC;
 extern "C" void *fn_80297B28(void);
 extern "C" void OSWakeupThread(void *p);
 
+// nw4r::snd::detail::TaskManager::ExecuteTask()
 extern "C" Obj80298014 *ExecuteTask__Q44nw4r3snd6detail11TaskManagerFv(char *self)
 {
     Obj80298014 *obj = (Obj80298014 *)fn_80297B28();

@@ -28,6 +28,7 @@ GXBool GXGetTexObjMipMap(const GXTexObj* obj);
 
 extern unsigned int sTlutRegionNum_80557C1C;
 extern unsigned char saaTlutRegion_804E1668[][16];
+// TlutRegionCallback(unsigned long)
 void *TlutRegionCallback__FUl(unsigned int index)
 {
     void *entry = 0;

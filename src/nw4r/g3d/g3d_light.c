@@ -42,6 +42,7 @@ void fn_80315410(char *self, const unsigned char *color)
 // split_file divides it into the game's real files (file_status shows its range).
 
 void GXInitLightPos(void *, float, float, float);
+// nw4r::g3d::LightObj::InitLightPos(float, float, float)
 void InitLightPos__Q34nw4r3g3d8LightObjFfff(unsigned int *work)
 {
     ((void (*)(void *))GXInitLightPos)(work + 1);
@@ -55,6 +56,7 @@ void InitLightPos__Q34nw4r3g3d8LightObjFfff(unsigned int *work)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void GXInitLightDir(void *, float, float, float);
+// nw4r::g3d::LightObj::InitLightDir(float, float, float)
 void InitLightDir__Q34nw4r3g3d8LightObjFfff(unsigned char* p)
 {
     ((void (*)(void *))GXInitLightDir)(p + 4);
@@ -68,6 +70,7 @@ void InitLightDir__Q34nw4r3g3d8LightObjFfff(unsigned char* p)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void GXInitLightSpot(void*);
+// nw4r::g3d::LightObj::InitLightSpot(float, _GXSpotFn)
 void InitLightSpot__Q34nw4r3g3d8LightObjFf9_GXSpotFn(unsigned char* p)
 {
     GXInitLightSpot(p + 4);
@@ -81,6 +84,7 @@ void InitLightSpot__Q34nw4r3g3d8LightObjFf9_GXSpotFn(unsigned char* p)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void GXInitLightAttnA(void*);
+// nw4r::g3d::LightObj::InitLightAttnA(float, float, float)
 void InitLightAttnA__Q34nw4r3g3d8LightObjFfff(unsigned char* p)
 {
     GXInitLightAttnA(p + 4);
@@ -94,6 +98,7 @@ void InitLightAttnA__Q34nw4r3g3d8LightObjFfff(unsigned char* p)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void GXInitLightDistAttn(void*);
+// nw4r::g3d::LightObj::InitLightDistAttn(float, float, _GXDistAttnFn)
 void InitLightDistAttn__Q34nw4r3g3d8LightObjFff13_GXDistAttnFn(unsigned char* p)
 {
     GXInitLightDistAttn(p + 4);
@@ -107,6 +112,7 @@ void InitLightDistAttn__Q34nw4r3g3d8LightObjFff13_GXDistAttnFn(unsigned char* p)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void GXInitLightAttnK(void*);
+// nw4r::g3d::LightObj::InitLightAttnK(float, float, float)
 void InitLightAttnK__Q34nw4r3g3d8LightObjFfff(unsigned char* p)
 {
     GXInitLightAttnK(p + 4);
@@ -120,6 +126,7 @@ void InitLightAttnK__Q34nw4r3g3d8LightObjFfff(unsigned char* p)
 // split_file divides it into the game's real files (file_status shows its range).
 
 void GXInitLightDir(void *, float, float, float);
+// nw4r::g3d::LightObj::InitSpecularDir(float, float, float)
 void InitSpecularDir__Q34nw4r3g3d8LightObjFfff(unsigned int* p) {
     ((void (*)(void *))GXInitLightDir)(p + 1);
     *p = (*p & 0xfffffffe) | 10;
@@ -147,6 +154,7 @@ void fn_80315614(unsigned int* p, float x) {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void GXGetLightPos(void *src, float *a, float *b, float *c);
+// nw4r::g3d::LightObj::GetLightPos(nw4r::math::VEC3*) const
 void GetLightPos__Q34nw4r3g3d8LightObjCFPQ34nw4r4math4VEC3(unsigned char* arg0, float* arg1) {
     if (arg1 == 0) {
         return;
@@ -155,6 +163,7 @@ void GetLightPos__Q34nw4r3g3d8LightObjCFPQ34nw4r4math4VEC3(unsigned char* arg0, 
 }
 
 extern void GXGetLightDir(void *src, float *a, float *b, float *c);
+// nw4r::g3d::LightObj::GetLightDir(nw4r::math::VEC3*) const
 void GetLightDir__Q34nw4r3g3d8LightObjCFPQ34nw4r4math4VEC3(unsigned char* arg0, float* arg1) {
     if (arg1 == 0) {
         return;
@@ -204,6 +213,7 @@ static void rot_vec3(float *dst, const void *mtx, const float *src)
     mtx34_rotate_vec3(dst, mtx, src);
 }
 
+// nw4r::g3d::LightSetting::ApplyViewMtx(const nw4r::math::MTX34&, unsigned long)
 void ApplyViewMtx__Q34nw4r3g3d12LightSettingFRCQ34nw4r4math5MTX34Ul(char *self, const void *mtx, unsigned long count)
 {
     unsigned short num;

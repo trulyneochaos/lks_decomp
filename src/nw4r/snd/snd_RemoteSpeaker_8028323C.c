@@ -3,6 +3,7 @@
 
 // --- auto/text_8028323C.c
 #pragma push
+// nw4r::snd::RemoteSpeaker::EnableOutput(bool)
 int EnableOutput__Q34nw4r3snd13RemoteSpeakerFb(unsigned char* p, char v)
 {
     if (*p == 0) {

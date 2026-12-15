@@ -3042,6 +3042,7 @@ void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f);
 
 void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
 
+// homebutton::gui::Component::isVisible()
 int isVisible__Q310homebutton3gui9ComponentFv(void)
 {
     return 0x1;
@@ -3049,30 +3050,36 @@ int isVisible__Q310homebutton3gui9ComponentFv(void)
 
 extern unsigned char* lbl_80557408;
 extern unsigned char lbl_804C9A9C[];
+// homebutton::gui::Component::isPointed(int)
 unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n)
 {
     return *(p + n + 4);
 }
 
+// homebutton::gui::Component::onMove(float, float)
 void onMove__Q310homebutton3gui9ComponentFff(void)
 {
 }
 
 #pragma global_optimizer off
+// homebutton::gui::Manager::onEvent(unsigned long, unsigned long, void*)
 void onEvent__Q310homebutton3gui7ManagerFUlUlPv(void *self) {
     void **volatile *p = (void ***)((char *)self + 4);
     void **obj = *p;
     if (obj == 0) return;
     ((void (*)(void *))(*(void ** volatile *)obj)[2])(obj);
 }
+// homebutton::gui::EventHandler::onEvent(unsigned long, unsigned long, void*)
 void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void)
 {
 }
 
+// homebutton::gui::Component::getID()
 int getID__Q310homebutton3gui9ComponentFv(char* p) {
     return *(int*)(p + 0x20);
 }
 
+// homebutton::gui::Component::setPointed(int, bool)
 void setPointed__Q310homebutton3gui9ComponentFib(int param_1, int param_2, unsigned char param_3)
 {
     *(unsigned char *)(param_1 + param_2 + 4) = param_3;
@@ -3085,14 +3092,17 @@ extern void BTM_ClearInqDb(int);
 extern void BTM_StartInquiry(void*, void*, void*);
 extern void bta_dm_inq_results_cb();
 extern void bta_dm_inq_cmpl_cb();
+// homebutton::gui::Component::onPoint()
 void onPoint__Q310homebutton3gui9ComponentFv(void)
 {
 }
 
+// homebutton::gui::Component::offPoint()
 void offPoint__Q310homebutton3gui9ComponentFv(void)
 {
 }
 
+// homebutton::gui::Manager::~Manager()
 void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag)
 {
     void *node;
@@ -3116,6 +3126,7 @@ void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag)
 }
 
 #pragma optimize_for_size on
+// homebutton::gui::Manager::init()
 void init__Q310homebutton3gui7ManagerFv(unsigned char *p)
 {
     unsigned int i;
@@ -3126,6 +3137,7 @@ void init__Q310homebutton3gui7ManagerFv(unsigned char *p)
     }
 }
 #pragma optimize_for_size reset
+// homebutton::gui::Component::init()
 void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 {
     p[0x18] = 0;
@@ -3146,6 +3158,7 @@ extern void fn_80449F84(void *, void *);
 extern "C" int MEMAllocFromAllocator(void *, int);
 extern "C" void *fn_800733C4(int);
 extern "C" void fn_80449F84(void *, void *);
+// homebutton::gui::Manager::addComponent(homebutton::gui::Component*)
 extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, GuiComponent8043 *obj)
 {
     int id = obj->getId();
@@ -3169,6 +3182,7 @@ extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Com
     }
 }
 #pragma pop
+// homebutton::gui::Component::setManager(homebutton::gui::Manager*)
 void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v)
 {
     *(unsigned int*)((char*)self + 0x28) = v;
@@ -3190,16 +3204,19 @@ void fn_804317F8(unsigned char *p, void *obj)
         __dl__FPv(node);
 }
 
+// homebutton::gui::Manager::getComponent(unsigned long)
 unsigned int getComponent__Q310homebutton3gui7ManagerFUl(unsigned char *p, int index)
 {
     return ((unsigned int *)fn_8044A080(p + 8, (unsigned short)index))[1];
 }
 
+// homebutton::gui::Component::isTriggerTarger()
 unsigned char isTriggerTarger__Q310homebutton3gui9ComponentFv(unsigned char* p)
 {
     return p[0x24];
 }
 
+// homebutton::gui::Component::onTrig(unsigned long, Vec&)
 void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask, float *position)
 {
     unsigned char *p = state;
@@ -3212,6 +3229,7 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
     p[0x18] = 1;
 }
 
+// homebutton::gui::Manager::calc()
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
@@ -3224,12 +3242,14 @@ void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 #pragma frame_pointer reset
 extern int BTM_IsInquiryActive(void);
 extern void BTM_CancelInquiry(void);
+// homebutton::gui::Interface::calc()
 void calc__Q310homebutton3gui9InterfaceFv(void)
 {
 }
 
 #pragma push
 #pragma cplusplus on
+// homebutton::gui::Manager::draw()
 extern "C" void draw__Q310homebutton3gui7ManagerFv(unsigned char *p)
 {
     unsigned int i;
@@ -3242,12 +3262,14 @@ extern "C" void draw__Q310homebutton3gui7ManagerFv(unsigned char *p)
 #pragma pop
 extern void bta_dm_discover_next_device(void);
 extern unsigned char lbl_804C90A0[];
+// homebutton::gui::Interface::draw()
 void draw__Q310homebutton3gui9InterfaceFv(void)
 {
 }
 
 #pragma push
 #pragma cplusplus on
+// homebutton::gui::Manager::setAllComponentTriggerTarget(bool)
 extern "C" void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg)
 {
     unsigned int i;
@@ -3258,15 +3280,18 @@ extern "C" void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsig
     }
 }
 #pragma pop
+// homebutton::gui::Component::setTriggerTarget(bool)
 void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned char v) {
     p[0x24] = v;
 }
 
+// homebutton::gui::PaneComponent::~PaneComponent()
 void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f) {
     if (p != 0 && f > 0) __dl__FPv(p);
     return p;
 }
 
+// homebutton::gui::Component::~Component()
 void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f)
 {
     if (p != 0 && f > 0)
@@ -3321,6 +3346,7 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 #pragma push
 #pragma optimization_level 4
 #pragma peephole on
+// homebutton::gui::PaneManager::setAllBoundingBoxComponentTriggerTarget(bool)
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg)
 {
     extern char lbl_805541D0[];
@@ -3354,6 +3380,7 @@ checked:
 }
 #pragma pop
 
+// homebutton::gui::PaneManager::getDrawInfo()
 int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p) {
     return *(int*)(p + 0x24);
 }
@@ -3390,6 +3417,7 @@ int fn_80432708(int* p) {
     return p[3];
 }
 
+// homebutton::gui::PaneComponent::isVisible()
 int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1)
 {
   unsigned char *new_var;
@@ -3442,27 +3470,34 @@ int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1)
   return fn_804325FC((void *) (*((int *) (iVar1 + 0xc))));
 }
 
+// homebutton::gui::Interface::draw(float(&)[3][4])
 void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void) {
 }
 
+// homebutton::gui::Interface::create()
 void create__Q310homebutton3gui9InterfaceFv(void) {}
 
+// homebutton::gui::Component::update(int, const KPADStatus*, float, float, void*)
 int update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void)
 {
     return 0x0;
 }
 
+// homebutton::gui::Component::setDraggingButton(unsigned long)
 void setDraggingButton__Q310homebutton3gui9ComponentFUl(void* self, int value) {
     *(int*)((char*)self + 0x1C) = value;
 }
 
+// homebutton::gui::Component::onDrag(float, float)
 void onDrag__Q310homebutton3gui9ComponentFff(void) {
 }
 
+// homebutton::gui::PaneComponent::getPane()
 int getPane__Q310homebutton3gui13PaneComponentFv(char *p) { return *(int *)(p + 0x2c); }
 
 #pragma push
 #pragma cplusplus on
+// homebutton::gui::Manager::setEventHandler(homebutton::gui::EventHandler*)
 extern "C" void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj)
 {
     self[1] = obj;
@@ -3471,10 +3506,12 @@ extern "C" void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui1
     }
 }
 #pragma pop
+// homebutton::gui::EventHandler::setManager(homebutton::gui::Manager*)
 void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(int* p, int v) {
     p[1] = v;
 }
 
+// homebutton::gui::Manager::update(int, const KPADStatus*, float, float, void*)
 int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void)
 {
     return 0x0;
