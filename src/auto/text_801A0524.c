@@ -16,7 +16,9 @@ struct Obj801A0524 {
 };
 
 struct CharMsg {
-    char pad[0x28];
+    float x;
+    float y;
+    float z;
 };
 
 void fn_8019F194(void *, int, int);
@@ -30,11 +32,12 @@ int fn_80191284(void *);
 void fn_80068E30(void *, void *);
 void fn_8009CF94(void *, int);
 extern char lbl_8047027B[];
+void fn_8004AF20(struct CharMsg *);
 void fn_801A0524(char *self, char *arg, struct Obj801A0524 *obj, int a4)
 {
     char s1[4];
     char s2[4];
-    float v[3];
+    struct CharMsg msg;
     char buf[12];
 
     fn_8019F194(s1, 2, 0xff);
@@ -44,15 +47,18 @@ void fn_801A0524(char *self, char *arg, struct Obj801A0524 *obj, int a4)
     fn_80069040(obj, s2);
     dtor_8004B298(s2, -1);
 
-    fn_8004AF14(v, 0, 0xc);
+    fn_8004AF20(&msg);
 
     if (*(int *)(self + 0x7c) == 0) {
-        if ((unsigned long)a4 > 0x80 || *(unsigned int *)(self + 0x108) < 1) {
+        if ((unsigned long)a4 > 0x80) {
+            return;
+        }
+        if (*(unsigned int *)(self + 0x108) < 1) {
             return;
         }
         fn_80165C98(buf, arg, lbl_8047027B + 0xc1);
-        fn_8004BDB4(v, buf);
-        obj->vt->fn0c(obj, v[0], v[1]);
+        fn_8004BDB4(&msg, buf);
+        obj->vt->fn0c(obj, *(float *)((char *)&msg + 0), *(float *)((char *)&msg + 4));
         fn_80191284(self + 0x18);
         fn_80068E30(obj, *(void **)(self + 0x11c + fn_80191284(self + 0x18) * 0x55c));
         obj->vt->fn14(obj);
@@ -61,9 +67,9 @@ void fn_801A0524(char *self, char *arg, struct Obj801A0524 *obj, int a4)
             return;
         }
         fn_80165C98(buf, arg, lbl_8047027B + 0xc1);
-        fn_8004BDB4(v, buf);
+        fn_8004BDB4(&msg, buf);
         fn_8009CF94(obj, 0);
-        obj->vt->fn0c(obj, v[0], v[1]);
+        obj->vt->fn0c(obj, *(float *)((char *)&msg + 0), *(float *)((char *)&msg + 4));
         fn_80191284(self + 0x80);
         fn_80068E30(obj, *(void **)(self + 0x138 + fn_80191284(self + 0x18) * 0x55c + fn_80191284(self + 0x80) * 0x1c));
         obj->vt->fn14(obj);
