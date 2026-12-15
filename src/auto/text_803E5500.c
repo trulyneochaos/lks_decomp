@@ -1513,6 +1513,10 @@ extern const char *__SCVersion;
 extern void OSInitThreadQueue(void *);
 extern int NANDInit(void);
 extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
+extern char ConfFileName_804953E8[];
+extern char ProductInfoFileName_80495400[];
+extern unsigned int ItemNumTotal_80558350;
+extern unsigned int ItemRestSize_8055834C;
 void SCInit(void)
 {
     int en = OSDisableInterrupts();
@@ -1653,6 +1657,57 @@ int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id)
     }
     OSRestoreInterrupts(level);
     return copied;
+}
+
+extern int CreateItemByID(unsigned int, unsigned int, void *, unsigned int);
+extern void DeleteItemByID(unsigned int);
+extern unsigned char DirtyFlag_8055835D[];
+int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
+{
+    struct {
+        unsigned char pad[0xf];
+        unsigned char type;
+        unsigned char reserved[3];
+        unsigned short a;
+        unsigned short b;
+        unsigned char x3[0x1c];
+    } item;
+    struct {
+        unsigned char type;
+        unsigned char reserved[7];
+        unsigned long length;
+        unsigned char reserved2[4];
+        void *item_data;
+    } *it = (void *)&item;
+    int level;
+    int result = 0;
+    unsigned char *buf;
+    unsigned int table;
+    unsigned short offset;
+    int found;
+
+    level = OSDisableInterrupts();
+    buf = ConfBuf_805103A0;
+    if (id < ItemIDMaxPlus1 && (table = ItemIDOffsetTblOffset_80558358) != 0 &&
+        (offset = (-id)[(unsigned short *)(buf + table)]) != 0) {
+        found = UnpackItem(buf + *(unsigned short *)(buf + offset), &item);
+    } else {
+        found = 0;
+    }
+    if (found != 0) {
+        if (it->type == len) {
+            if (memcmp(data, it->item_data, it->length) != 0) {
+                memcpy(it->item_data, data, it->length);
+                DirtyFlag_8055835D[0] = 1;
+                result = 1;
+            }
+        } else {
+            DeleteItemByID(id);
+            result = CreateItemByID(id, len, data, 0);
+        }
+    }
+    OSRestoreInterrupts(level);
+    return result;
 }
 
 extern int UnpackItem(void*, void*);
