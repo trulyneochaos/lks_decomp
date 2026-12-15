@@ -331,6 +331,10 @@ extern "C" void *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(char *self, 
 #pragma cplusplus on
 #pragma push
 #pragma cplusplus on
+inline void *LayoutObj::check()
+{
+    return type() == (void *)lbl_80554218 ? (void *)1 : 0;
+}
 extern "C" void fn_8043EDAC(char *self, int *a);
 extern "C" void fn_8043EDAC(char *self, int *a)
 {
@@ -340,13 +344,13 @@ extern "C" void fn_8043EDAC(char *self, int *a)
     LayoutObj *c;
 
     p = (a != 0) ? (char *)o : 0;
-    if (p != 0 && o->type() == (void *)lbl_80554218)
-        return;
+    if (o->check() != 0)
+        p = (char *)o;
     if (p != 0)
         *(int **)(p + 0xf4) = a;
     for (node = *(void ***)((char *)o + 0x14); node != (void **)((char *)o + 0x14); node = (void **)*node) {
         c = (LayoutObj *)(node - 1);
-        if (c->type() == (void *)lbl_80554218)
+        if (c->check() != 0)
             *(int **)((char *)c + 0xf4) = a;
     }
 }
