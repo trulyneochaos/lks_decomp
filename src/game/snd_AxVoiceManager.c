@@ -150,10 +150,6 @@ void fn_802784D4(char *self, char *node)
 // --- auto/text_802781B4.c
 #pragma push
 #pragma use_lmw_stmw on
-typedef struct Node {
-    char pad_0[0x1d];
-    unsigned char flag;
-} Node;
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void Warning__Q24nw4r2dbFPCciPCce(char *, int, char *);
