@@ -1264,6 +1264,16 @@ void exit(int status);
 void PSMTXIdentity(Mtx* m);
 
 extern float Unit01;
+typedef struct DvdContext {
+    void *callback;
+    unsigned int field_0x4;
+    unsigned int field_0x8;
+    unsigned int field_0xc;
+    unsigned int field_0x10;
+    unsigned int field_0x14;
+    unsigned int field_0x18;
+    unsigned int field_0x1c;
+} DvdContext;
 #pragma push
 #pragma ppc_ps on
 extern void PSMTXConcat(const float (*a)[4], const float (*b)[4], float (*c)[4]);
@@ -1877,7 +1887,6 @@ int DVDLowSetMaximumRotation(int flags)
 
 int DVDLowSeek(unsigned int offset, void *callback)
 {
-    extern unsigned char dvdContexttrs_placeholder[];
     extern unsigned char dvdContexts_804F6E60[];
     extern unsigned int freeDvdContext_80557F40;
     extern int requestInProgress_80557F38;
@@ -1892,28 +1901,29 @@ int DVDLowSeek(unsigned int offset, void *callback)
     *(unsigned char *)&requestInProgress_80557F38 = 1;
     i = freeDvdContext_80557F40;
     ctx = dvdContexts_804F6E60 + i * 0x20;
-    if (ctx[8] >= 1) {
+    if ((unsigned int)(-ctx[8] | ctx[8]) >> 31) {
         OSReport(lbl_804C0C48 + 0x240, i);
         OSReport(lbl_804C0C48 + 0x278);
-    } else {
-        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
-            OSReport(lbl_804C0C48 + 0x2a8);
-        }
-        *(void **)ctx = (void *)DVDLowSeek;
-        *(unsigned int *)(ctx + 4) = 1;
-        ctx[8] = 1;
-        i++;
-        freeDvdContext_80557F40 = i;
-        if ((int)i >= 4) {
-            freeDvdContext_80557F40 = 0;
-        }
+        goto skip;
     }
+    if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+        OSReport(lbl_804C0C48 + 0x2a8);
+    }
+    *(void **)ctx = (void *)DVDLowSeek;
+    *(unsigned int *)(ctx + 4) = 1;
+    ctx[8] = 1;
+    i++;
+    freeDvdContext_80557F40 = i;
+    if ((int)i >= 4) {
+        freeDvdContext_80557F40 = 0;
+    }
+skip:
     i = freeCommandBuf_80557F3C;
     freeCommandBuf_80557F3C = i + 1;
+    ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
     if ((int)freeCommandBuf_80557F3C >= 4) {
         freeCommandBuf_80557F3C = 0;
     }
-    ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
     diCommand_80557F54[i * 0x20] = 0xab;
     *(unsigned int *)(diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20 + 4) = offset;
     if (IOS_IoctlAsync(DiFD, 0xab, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
