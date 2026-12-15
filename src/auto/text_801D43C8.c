@@ -29,7 +29,10 @@ int fn_801D43C8(char *self, int a)
     if (idx == 0) {
         idx = *(int *)(self + 4);
     } else {
-        names0 = *(T4 *)lbl_80473058;
+        names0.p[0] = lbl_80473058[0];
+        names0.p[1] = lbl_80473058[1];
+        names0.p[2] = lbl_80473058[2];
+        names0.p[3] = lbl_80473058[3];
         sprintf(buf0, lbl_8049D6D8, names0.p[idx]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf0);
