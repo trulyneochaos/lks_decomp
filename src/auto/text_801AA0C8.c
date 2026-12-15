@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 typedef struct PMF_801AA0C8 { int unk0; short delta; short idx; } PMF_801AA0C8;
-typedef struct Buf_801AA0C8 { PMF_801AA0C8 pmf[6]; } Buf_801AA0C8;
+typedef struct Buf_801AA0C8 { PMF_801AA0C8 pmf[2]; } Buf_801AA0C8;
 
 extern char lbl_80470E6C[];
 extern char lbl_80470EAA[];
@@ -25,7 +25,7 @@ extern void *fn_80056288(void);
 extern int fn_801571A4(void);
 extern void fn_80157AA0(void *, int, void *, int, void *);
 extern void dtor_80083214(void *, int);
-int fn_801AA0C8(char *self)
+extern "C" int fn_801AA0C8(char *self)
 {
     Buf_801AA0C8 cmds;
     int i;
