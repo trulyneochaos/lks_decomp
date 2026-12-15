@@ -11,3 +11,53 @@ struct Obj7A364 {
     void *unk_178;
     struct Elem7A364 *unk_17c;
 };
+
+extern char lbl_8045FCF0[];
+extern char lbl_80497E38[];
+extern void OSReport(const char *, ...);
+extern void *__construct_new_array(void *, void *, void *, int, int);
+extern void *fn_8007E62C(void *);
+extern void *fn_800730CC(void *);
+extern void *fn_8031B5C4(void *, void *, int, void *);
+extern void *fn_8007342C(unsigned int, void *);
+extern void fn_8007351C(void *, void *);
+extern void fn_8007A104(void *);
+extern void dtor_8007A114(void *);
+extern void fn_803C7660(int, int, int);
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+void fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
+{
+    struct Elem7A364 *arr;
+    void *ctx;
+    int i;
+
+    if (self->unk_178 != 0) {
+        OSReport(lbl_8045FCF0, 0);
+        return;
+    }
+    if (count < 1)
+        return;
+    if (fn_8007E62C(self) == 0)
+        return;
+    ctx = fn_8007E62C(self);
+    fn_800730CC(arg);
+    self->unk_178 = fn_8031B5C4(0, arg, (int)count, ctx);
+    arr = (struct Elem7A364 *)fn_8007342C(count * 0x14 + 0x10, arg);
+    if (arr != 0) {
+        arr = (struct Elem7A364 *)__construct_new_array(arr, (void *)fn_8007A104,
+                                                  (void *)dtor_8007A114, 0x14, (int)count);
+    }
+    fn_8007351C(arr, arg);
+    fn_803C7660(0, 0, 0);
+    self->unk_17c = arr;
+    if (arr != 0) {
+        for (i = 0; i < count; i++) {
+            self->unk_17c[i].p = 0;
+            self->unk_17c[i].b4 = 0;
+        }
+    } else {
+        OSReport(lbl_8045FCF0 + 0x10, count);
+    }
+}
