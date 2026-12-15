@@ -102,6 +102,23 @@ typedef struct {
     unsigned char secondAlarm[4][0x30];
     unsigned char *entries[4];
 } StateAlarmTable;
+typedef struct WPADCmdQueue_8041 {
+    signed char head;
+    signed char tail;
+    unsigned char *cmd;
+    unsigned int cmdlen;
+} WPADCmdQueue_8041;
+typedef struct WPADCommand_8041 {
+    unsigned int command;
+    unsigned char data[22];
+    unsigned short len;
+    unsigned char *readBuf;
+    unsigned short readLen;
+    unsigned int readAddr;
+    void *info;
+    void (*callback)(int, int);
+} WPADCommand_8041;
+int WPADiPushCommand(WPADCmdQueue_8041 *queue, WPADCommand_8041 cmd);
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
 extern unsigned char _dev_handle_index[];
@@ -2903,6 +2920,43 @@ int IUSB_CloseLib(void)
     return 0x0;
 }
 
+void _intrBlkCtrlIsoCb(void *arg, unsigned char *cb)
+{
+    const char *messages = lbl_804CE658;
+    unsigned int i;
+
+    USB_LOG(messages + 0x88, arg);
+    USB_LOG(messages + 0xa8, *(unsigned int *)(cb + 0x34));
+    if (*(unsigned int *)(cb + 0x34) == 7 || *(unsigned int *)(cb + 0x34) == 3 ||
+        *(unsigned int *)(cb + 0x34) == 0 || *(unsigned int *)(cb + 0x34) == 4 ||
+        *(unsigned int *)(cb + 0x34) == 2) {
+        for (i = 0; i < *(unsigned int *)(cb + 0x34); i++) {
+            void *p = ((void **)cb)[i];
+            USB_LOG(messages + 0xf0, i, p);
+            if (p != 0) {
+                int err = iosFree(hId_80557478, p);
+                if (err < 0)
+                    USB_ERR(messages + 0x108, hId_80557478, p, err);
+            }
+        }
+        *(unsigned int *)(cb + 0x34) = 0;
+        USB_LOG(messages + 0x128, *(void **)cb, *(void **)(cb + 8));
+        if (*(void **)cb != 0) {
+            ((void (*)(void *, void *))(*(void **)cb))(arg, *(void **)(cb + 8));
+        } else if (*(void **)(cb + 4) != 0) {
+            USB_LOG(messages + 0x13c);
+            ((void (*)(void *, void *, void *))(*(void **)(cb + 4)))(arg, *(void **)(cb + 0xc), *(void **)(cb + 8));
+        }
+    } else {
+        USB_ERR(messages + 0xc8);
+    }
+    if (cb != 0) {
+        int err = iosFree(hId_80557478, cb);
+        if (err < 0)
+            USB_ERR(messages + 0x108, hId_80557478, cb, err);
+    }
+}
+
 extern int iosFree(int, void *);
 extern int IOS_Open(const char *, unsigned int);
 extern void USB_ERR(const char *, ...);
@@ -3534,19 +3588,19 @@ int WPADSaveConfig(void (*callback)(int))
     return mode;
 }
 
+int __cntlzw(unsigned int);
 void WPADRead(int chan, void *status)
 {
-    unsigned char *self;
     unsigned char *p_data;
     unsigned char *p;
     int enable;
-    int index;
+    unsigned int index;
     unsigned int fmt;
     char err;
 
     enable = OSDisableInterrupts();
     p = _wpdcb[chan];
-    index = (*(unsigned char *)(p + 0x8c8)) ? 0 : 1;
+    index = (unsigned int)__cntlzw(*(unsigned char *)(p + 0x8c8)) >> 5;
     p_data = p + index * 0x60 + 0xa0;
     err = *(signed char *)(p_data + 0x29);
     switch (err) {
@@ -3872,17 +3926,15 @@ void abortInitExtension(int chan, int result)
     }
 }
 
-int getGameInfo(int chan, void *a2, int index)
+int getGameInfo(int chan, int a2, int index)
 {
     unsigned char *p = _wpdcb[chan];
     unsigned char *data;
     int i;
-    unsigned int sum;
-    unsigned int sum2;
+    unsigned int sum = 0;
 
     data = *(unsigned char **)(p + 0x974);
     if (a2 == 0) {
-        sum = 0;
         for (i = 0; i < 0x15; i++) {
             sum += data[i];
         }
@@ -3891,16 +3943,15 @@ int getGameInfo(int chan, void *a2, int index)
             *(int *)(p + index * 4 + 0x38) = 0;
         }
     } else {
-        unsigned int sum2 = 0;
         for (i = 0; i < 0x15; i++) {
-            sum2 += data[i];
+            sum += data[i];
         }
-        if (data[0x2f] == (unsigned char)(sum2 + 0x55)) {
+        if (data[0x2f] == (unsigned char)(sum + 0x55)) {
             memcpy(p, data, 0x38);
-            *(int *)(p + index * 4 + 0x38) = 0;
+            *(int *)(p + index * 4 + 0x38) = -4;
         }
     }
-    return sum2;
+    return sum;
 }
 
 #pragma global_optimizer off
