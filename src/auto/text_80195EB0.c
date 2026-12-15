@@ -48,6 +48,4 @@ void fn_80195EB0(char *self, char *a1)
     }
 }
 
-void fn_80195EB0_dummy(void)
-{
-}
+
