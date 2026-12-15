@@ -8,13 +8,14 @@ struct Vtbl110 { char pad[0x110]; virtual int v110(); };
 struct VtblFECD8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(int, int); };
 struct FaceObj { char pad[0xe4]; int f; };
 
-extern void fn_800647B8(void *, void *, void *);
-extern char *fn_801009C0(void *);
-extern int fn_80100974(void *);
-extern int fn_800FBB5C(void *);
-extern int fn_800F6A9C(void *);
-extern int fn_80104E18(void *);
-extern int fn_80104E4C(void *);
+extern "C" void fn_800647B8(void *, void *, void *);
+extern "C" char *fn_80100974(void *);
+extern "C" int fn_800FBB5C(void *);
+extern "C" int fn_800F6A9C(void *);
+extern "C" int fn_80104E4C(void *);
+extern "C" int fn_801009C0(void *);
+extern "C" int fn_80104E18(void *);
+void fn_800FECD8(char *self, char *a2, void *a3, int mode);
 extern "C" void fn_800FECD8(char *self, char *a2, void *a3, int mode)
 {
     char buf[0x20];
