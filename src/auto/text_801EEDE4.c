@@ -20,6 +20,7 @@ int fn_801EEDE4(void *self)
 {
     unsigned int a;
     void *b;
+    T4_801EEDE4 t4;
     char buf[64];
     void *names[4];
 
