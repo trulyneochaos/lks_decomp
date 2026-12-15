@@ -12,6 +12,7 @@ extern int fn_80115484(void *, int);
 extern void fn_800EC560(void *, void *);
 extern void fn_800EC728(void *, int, int);
 extern float PSVECMag(const void *);
+extern int fn_800EC75C_(void);
 void fn_8011D3A4(void *self)
 {
     float dist;
