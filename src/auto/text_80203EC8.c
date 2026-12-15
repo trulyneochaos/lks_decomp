@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
+extern char lbl_80473AA8_fmt[];
 extern char lbl_80473AA8[];
 extern const char *lbl_80555040;
 typedef struct { int n[4]; } NameTbl4;
