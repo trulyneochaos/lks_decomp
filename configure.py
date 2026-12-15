@@ -1293,6 +1293,11 @@ parser.add_argument(
     help="generate map file(s)",
 )
 parser.add_argument(
+    "--no-merge-link",
+    action="store_true",
+    help="link split objects individually instead of pre-merging them (slow)",
+)
+parser.add_argument(
     "--debug",
     action="store_true",
     help="build with debug info (non-matching)",
@@ -1365,6 +1370,8 @@ config.objdiff_path = args.objdiff
 config.binutils_path = args.binutils
 config.compilers_path = args.compilers
 config.generate_map = args.map
+# Maps keep per-unit file attribution only when split objects are linked individually
+config.merge_link_objects = not (args.map or args.no_merge_link)
 config.non_matching = args.non_matching
 config.sjiswrap_path = args.sjiswrap
 config.ninja_path = args.ninja

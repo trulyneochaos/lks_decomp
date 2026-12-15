@@ -1415,9 +1415,10 @@ class Importer:
         toks = " ".join(stmt).split()[3:]
         toks = toks[: toks.index("|")] if "|" in toks else toks
         objs = [t for t in toks if t.endswith(".o")]
-        src_objs = [t for t in objs if t.startswith(f"build/{VERSION}/src/")]
-        if src_objs:
-            self.run([NINJA, "-k", "0", *src_objs], check=False)
+        # Compiled and merged (pre-linked split) objects are ninja outputs.
+        built_objs = [t for t in objs if t.startswith((f"build/{VERSION}/src/", f"build/{VERSION}/merged/"))]
+        if built_objs:
+            self.run([NINJA, "-k", "0", *built_objs], check=False)
         defs, undefs, problems = defaultdict(list), [], []
         for o in objs:
             path = self.root / o
