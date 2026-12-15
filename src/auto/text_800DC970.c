@@ -16,7 +16,7 @@ void *fn_800DC970(char *name, char *src)
     char buf[0x54];
 
     fn_800DC8E8(buf);
-    if ((unsigned int)(strlen(name) - 1) >= 9) {
+    if ((unsigned int)(strlen(name) - 1) >= 8) {
         OSReport(lbl_80464944 + 0xde, name);
     }
     strcpy(buf + 0x20, name);
