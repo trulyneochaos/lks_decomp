@@ -1145,6 +1145,26 @@ int OSEnableScheduler(void)
     return reschedule;
 }
 
+void UnsetRun(char *thread)
+{
+    char *queue;
+    char *next;
+    char *prev;
+
+    queue = *(char **)(thread + 0x2dc);
+    next = *(char **)(thread + 0x2e0);
+    prev = *(char **)(thread + 0x2e4);
+    if (next == 0)
+        *(char **)(queue + 4) = prev;
+    else
+        *(char **)(next + 0x2e4) = prev;
+    if (prev == 0)
+        *(char **)queue = next;
+    else
+        *(char **)(prev + 0x2e0) = next;
+    *(char **)(thread + 0x2dc) = 0;
+}
+
 int __OSGetEffectivePriority(char *thread)
 {
     int priority = *(int *)(thread + 0x2d4);
@@ -1540,8 +1560,6 @@ extern void __OSPlayTimeRebootThread(void);
 extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 void __OSPlayTimeRebootCallback(void);
-// The SDK header declares OSSuspendThread as void(void*); the real function
-// returns the previous suspend count.
 
 extern int ESP_GetTicketViews(unsigned int, unsigned int, int, unsigned int *);
 extern int NANDSecretGetUsage(char *, unsigned int *, unsigned int *);
