@@ -1266,32 +1266,31 @@ void OSSleepThread(void *queue)
 void OSWakeupThread(void* queue)
 {
     int enabled = OSDisableInterrupts();
-    void* thread;
-    OSThreadQueue* q = (OSThreadQueue*)queue;
-    void* tail;
-    OSThreadQueue* target;
+    char* thread;
+    char* tail;
+    char* target;
 
-    while ((thread = q->head) != 0) {
-        tail = *(void**)((char*)thread + 0x2e0);
+    while ((thread = *(char**)queue) != 0) {
+        tail = *(char**)(thread + 0x2e0);
         if (tail == 0)
-            q->tail = 0;
+            *(char**)((char*)queue + 4) = 0;
         else
-            *(void**)((char*)tail + 0x2e4) = 0;
-        q->head = tail;
-        *(unsigned short*)((char*)thread + 0x2c8) = 1;
-        if (*(int*)((char*)thread + 0x2cc) > 0)
+            *(char**)(tail + 0x2e4) = 0;
+        *(char**)queue = tail;
+        *(unsigned short*)(thread + 0x2c8) = 1;
+        if (*(int*)(thread + 0x2cc) > 0)
             continue;
-        target = &RunQueue[*(int*)((char*)thread + 0x2d0)];
-        *(OSThreadQueue**)((char*)thread + 0x2dc) = target;
-        tail = target->head;
+        target = (char*)RunQueue + (*(int*)(thread + 0x2d0) << 3);
+        *(char**)(thread + 0x2dc) = target;
+        tail = *(char**)target;
         if (tail == 0)
-            target->head = thread;
+            *(char**)target = thread;
         else
-            *(void**)((char*)tail + 0x2e0) = thread;
-        *(void**)((char*)thread + 0x2e4) = tail;
-        *(void**)((char*)thread + 0x2e0) = 0;
-        target->tail = thread;
-        RunQueueBits_80557DD8 |= 1 << (31 - *(int*)((char*)thread + 0x2d0));
+            *(char**)(tail + 0x2e0) = thread;
+        *(char**)(thread + 0x2e4) = tail;
+        *(char**)(thread + 0x2e0) = 0;
+        *(char**)(*(char**)(thread + 0x2dc) + 4) = thread;
+        RunQueueBits_80557DD8 |= 1 << (31 - *(int*)(thread + 0x2d0));
         RunQueueHint_80557DD4 = 1;
     }
     if (RunQueueHint_80557DD4 != 0)
