@@ -15,7 +15,10 @@ struct Node8010E744 {
     unsigned char count;
     char pad21[0x24 - 0x21];
     void *arr;
-    char pad28[0x74 - 0x28];
+    char pad20[0x20 - 0x1c];
+    void *field_20;
+    char pad24[0x50 - 0x24];
+    char list[0x24];
     Node8010E744 *head;
     Node8010E744 *cur;
     unsigned short n;
@@ -34,7 +37,7 @@ void fn_8010E744(Node8010E744 *self)
     Node8010E744 *node;
     Node8010E744 *other;
     Node8010E744 *list[64];
-    unsigned int count;
+    unsigned char count;
     int total;
     int ok;
 
@@ -47,11 +50,11 @@ void fn_8010E744(Node8010E744 *self)
             ok = 1;
             if (fn_8010C8F4(node, other, 0) == 0)
                 ok = 0;
-            if (node->kind == 2 && other->kind == 2)
+            else if (node->kind == 2 && other->kind == 2)
                 ok = 0;
             if (ok != 0) {
                 list[count++] = other;
-                if ((unsigned int)count >= 0x40)
+                if (count >= 0x40)
                     break;
             }
             other = other->next;
