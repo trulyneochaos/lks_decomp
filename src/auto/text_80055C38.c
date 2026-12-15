@@ -10,7 +10,7 @@ extern int fn_8004EB50(void *);
 extern short fn_8004F060(void *);
 extern int fn_8004F18C(void *);
 extern int fn_80051B3C(void *, int, int, void *, void *);
-extern int fn_8004C550(void *, void *, int);
+extern unsigned int fn_8004C550(void *, void *, int);
 extern unsigned char fn_8014D0B8(void *);
 extern int fn_8014ECBC(unsigned char);
 extern void fn_80050228(void *);
