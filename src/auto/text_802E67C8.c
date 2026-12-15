@@ -70,7 +70,7 @@ void fn_802E67C8(char *self)
     if (res != 0) {
         fn_800A225C();
     } else {
-        OSReport(lbl_80486B71 + 0x8c, lbl_80486B71 + 0x4e, 0x44, lbl_804AD738, lbl_80486B71 + 0x67);
+        fail_check(0x44, lbl_80486B71 + 0x8c, lbl_80486B71 + 0x67, 0);
         return;
     }
 
