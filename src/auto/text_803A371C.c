@@ -1165,6 +1165,52 @@ extern unsigned long IpcBufferHi_80557DE0;
 int fn_803A4D58(long long, int);
 int SCCheckStatus(void);
 int SCGetCounterBias(long long *bias);
+unsigned char* OSUTF8to32(unsigned char* src, unsigned int* dst)
+{
+    unsigned int c, val, out;
+    unsigned int count, i;
+    c = *src;
+    if (c == 0) return 0;
+    src++;
+    if ((c & 0x80) == 0) {
+        count = 0;
+    } else if ((c & 0xe0) == 0xc0) {
+        val = c & 0x1f;
+        count = 1;
+    } else if ((c & 0xf0) == 0xe0) {
+        val = c & 0x0f;
+        count = 2;
+    } else if ((c & 0xf8) == 0xf0) {
+        val = c & 0x07;
+        count = 3;
+    } else {
+        return 0;
+    }
+    for (i = 0; i < count; i++) {
+        c = *src;
+        src++;
+        if ((c & 0xc0) != 0x80) return 0;
+        out = c & 0x3f;
+        val = (val << 6) | out;
+    }
+    if (val <= 0x7f) {
+        if (count == 0) goto done;
+        return 0;
+    }
+    if (val <= 0x7ff) {
+        if (count == 1) goto done;
+        return 0;
+    }
+    if (val <= 0xffff) {
+        if (count == 2) goto done;
+        return 0;
+    }
+    if (val >= 0xd800 && val <= 0xdfff) return 0;
+done:
+    *dst = val;
+    return src;
+}
+
 unsigned short* OSUTF16to32(unsigned short* src, unsigned int* dst)
 {
     unsigned int val;
@@ -1244,7 +1290,7 @@ extern int StmEhDesc_80557DF4;
 extern unsigned char StmEhInBuf_804F1B00[];
 extern unsigned char StmEhOutBuf_804F1B20[];
 extern void __OSDefaultResetCallback(void);
-extern void __OSStateEventHandler(int, void*);
+extern int __OSStateEventHandler(int, void*);
 extern int lbl_805570D8;
 extern int lbl_80557E30;
 extern int lbl_80557E34;
@@ -1384,6 +1430,44 @@ ResetCb OSSetPowerCallback(ResetCb callback)
   return prev;
 }
 
+extern char lbl_804BFBA8[];
+extern char lbl_804BFBBC[];
+extern char lbl_804BFBE8[];
+extern int ResetDown_80557DE8;
+int __OSInitSTM(void)
+{
+    int enabled;
+    int r;
+
+    PowerCallback_80557E00 = __OSDefaultPowerCallback;
+    ResetCallback_80557E04 = __OSDefaultResetCallback;
+    ResetDown_80557DE8 = 0;
+    if (StmReady_80557DEC != 0) {
+        return 1;
+    }
+    StmVdInUse_80557DFC = 0;
+    StmImDesc_80557DF0 = IOS_Open(lbl_804BFBA8, 0);
+    if (StmImDesc_80557DF0 < 0) {
+        StmReady_80557DEC = 0;
+        return 0;
+    }
+    StmEhDesc_80557DF4 = IOS_Open(lbl_804BFBBC, 0);
+    if (StmEhDesc_80557DF4 < 0) {
+        StmReady_80557DEC = 0;
+        return 0;
+    }
+    enabled = OSDisableInterrupts();
+    r = IOS_IoctlAsync(StmEhDesc_80557DF4, 0x1000, StmEhInBuf_804F1B00, 0x20,
+                       StmEhOutBuf_804F1B20, 0x20, __OSStateEventHandler, 0);
+    if (r != 0)
+        StmEhRegistered_80557DF8 = 0;
+    else
+        StmEhRegistered_80557DF8 = 1;
+    OSRestoreInterrupts(enabled);
+    StmReady_80557DEC = 1;
+    return 1;
+}
+
 void __OSShutdownToSBY(void)
 {
     *(volatile unsigned short *)0xCC002002 = 0;
@@ -1413,16 +1497,21 @@ extern unsigned char StmVdOutBuf[];
 int __OSSetVIForceDimming(int param_1, int param_2, unsigned param_3)
 {
     int r;
+    int enabled;
+    unsigned int tmp;
     if (StmReady_80557DEC == 0)
         return -10;
-    OSDisableInterrupts();
+    enabled = OSDisableInterrupts();
     if (StmVdInUse_80557DFC != 0) {
-        OSRestoreInterrupts(0);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
-    *(volatile int *)&StmVdInUse_80557DFC = 1;
-    OSRestoreInterrupts(0);
-    *(unsigned int *)StmVdInBuf = (param_1 << 7 | param_2 << 3) | param_3;
+    StmVdInUse_80557DFC = 1;
+    OSRestoreInterrupts(enabled);
+    tmp = param_1 << 7;
+    r = param_3 | tmp;
+    r |= param_2 << 3;
+    *(unsigned int *)StmVdInBuf = r;
     *(unsigned int *)(StmVdInBuf + 0x4) = 0;
     *(unsigned int *)(StmVdInBuf + 0x8) = 0;
     *(unsigned int *)(StmVdInBuf + 0xc) = 0;
@@ -1431,8 +1520,9 @@ int __OSSetVIForceDimming(int param_1, int param_2, unsigned param_3)
     *(unsigned int *)(StmVdInBuf + 0x18) = 0xffff0000;
     *(unsigned int *)(StmVdInBuf + 0x1c) = 0;
     r = IOS_IoctlAsync(StmImDesc_80557DF0, 0x5001, StmVdInBuf, 0x20, StmVdOutBuf, 0x20, (void *)__OSVIDimReplyHandler, 0);
-    if (r == 0)
+    if (r == 0) {
         r = 1;
+    }
     return r;
 }
 
@@ -1497,7 +1587,8 @@ int __OSWriteStateFlags(void *flags)
     int result;
 
     memcpy(StateFlags, flags, 0x20);
-    sum = *(unsigned int *)(StateFlags + 0x4) + *(unsigned int *)(StateFlags + 0x8);
+    sum = *(unsigned int *)(StateFlags + 0x4);
+    sum += *(unsigned int *)(StateFlags + 0x8);
     sum += *(unsigned int *)(StateFlags + 0xc);
     sum += *(unsigned int *)(StateFlags + 0x10);
     sum += *(unsigned int *)(StateFlags + 0x14);
@@ -1505,8 +1596,7 @@ int __OSWriteStateFlags(void *flags)
     sum += *(unsigned int *)(StateFlags + 0x1c);
     *(unsigned int *)StateFlags = sum;
 
-    result = NANDOpen(lbl_804BFCB8, fileInfo, 2);
-    if (result == 0) {
+    if (NANDOpen(lbl_804BFCB8, fileInfo, 2) == 0) {
         result = NANDWrite(fileInfo, StateFlags, 0x20);
         if ((unsigned int)result != 0x20) {
             NANDClose(fileInfo);
@@ -1516,7 +1606,37 @@ int __OSWriteStateFlags(void *flags)
         if (result == 0) {
             return 1;
         }
-        return 0;
+    }
+    return 0;
+}
+
+int __OSReadStateFlags(void *flags)
+{
+    unsigned char fileInfo[0x80];
+    unsigned int sum;
+    int result;
+
+    if (NANDOpen(lbl_804BFCB8, fileInfo, 1) == 0) {
+        result = NANDRead(fileInfo, StateFlags, 0x20);
+        NANDClose(fileInfo);
+        if ((unsigned int)result != 0x20) {
+            NANDDelete(lbl_804BFCB8);
+            memset(flags, 0, 0x20);
+            return 0;
+        }
+        sum = *(unsigned int *)(StateFlags + 0x4);
+        sum += *(unsigned int *)(StateFlags + 0x8);
+        sum += *(unsigned int *)(StateFlags + 0xc);
+        sum += *(unsigned int *)(StateFlags + 0x10);
+        sum += *(unsigned int *)(StateFlags + 0x14);
+        sum += *(unsigned int *)(StateFlags + 0x18);
+        sum += *(unsigned int *)(StateFlags + 0x1c);
+        if (*(unsigned int *)StateFlags != sum) {
+            memset(flags, 0, 0x20);
+            return 0;
+        }
+        memcpy(flags, StateFlags, 0x20);
+        return 1;
     }
     return 0;
 }
@@ -1597,9 +1717,6 @@ int NWC24SuspendScheduler(void)
     if (rt == 0) {
         return -1;
     }
-    rt = 0;
-    if (rt < 0)
-        return rt;
     fd = IOS_Open(lbl_804BFDA0, 0);
     if (fd < 0) {
         if (fd == -6)
@@ -1610,18 +1727,19 @@ int NWC24SuspendScheduler(void)
         rt = 0;
     }
     if (rt < 0)
-        return rt;
+        goto end;
     rt = IOS_Ioctl(fd, 1, 0, 0, lbl_804F1E00, 0x20);
-    if (rt < 0)
-        return -0x2a;
+    if (rt < 0) {
+        rt = -0x2a;
+        goto end;
+    }
     rt = *lbl_804F1E00;
     closeRt = IOS_Close((void *)fd);
-    if (closeRt < 0)
-        closeRt = -0x2a;
-    if (closeRt >= 0)
-        closeRt = 0;
-    if (closeRt < 0)
-        return closeRt;
+    if (closeRt < 0) {
+        rt = -0x2a;
+        goto end;
+    }
+end:
     return rt;
 }
 
