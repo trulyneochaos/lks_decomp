@@ -111,6 +111,7 @@ void *fn_80306128(void)
 
 // --- auto/text_80306280.c
 #pragma push
+extern void Warn__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 
 #pragma pop
 
@@ -243,6 +244,66 @@ unsigned short fn_8030887C(int **self)
     }
     return *(unsigned short *)((char *)*self + 0x22);
 }
+
+float fn_80308DB4(unsigned char *self)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x278, lbl_8048A4CF +0x12, self);
+    return ((float *)(self + 0x18))[0];
+}
+
+#pragma inline_depth off
+typedef unsigned char u8;
+float fn_80309064(unsigned char *self)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x290, lbl_8048A4CF + 0x12, self);
+    return ((float *)(self + 0x1c))[0];
+}
+
+extern char lbl_804AE62C[];
+extern char lbl_804AE612[];
+extern char lbl_804AE608[];
+extern char lbl_80556AD8;
+void fn_80309CF4(char *r3, char *r4)
+{
+    int i;
+    char *src;
+    char *dst;
+    int f1, f2;
+    int r9;
+    int r3off;
+    if (r4 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x339, lbl_8048A4CF + 0x676);
+    }
+    if (*(int *)r3 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AE62C, 0x6b, lbl_804AE612, lbl_804AE608, &lbl_80556AD8);
+    }
+    dst = *(char **)r3;
+    f1 = *(int *)r4;
+    f2 = *(int *)dst;
+    r3off = 0;
+    r9 = 0xf;
+    while ((f1 & 1) != 0 && (f2 & 1) != 0) {
+        src = r4 + r3off;
+        dst = *(char **)r3;
+        dst = dst + r3off;
+        *(int *)(dst + 4) = *(int *)(r4 + 8);
+        *(float *)(dst + 8) = *(float *)(src + 0xc);
+        *(float *)(dst + 0xc) = *(float *)(src + 0x10);
+        *(float *)(dst + 0x10) = *(float *)(src + 0x14);
+        *(float *)(dst + 0x14) = *(float *)(src + 0x18);
+        *(float *)(dst + 0x18) = *(float *)(src + 0x1c);
+        *(int *)dst = (*(int *)dst & ~r9) | (*(int *)r4 & r9);
+        f1 >>= 4;
+        f2 >>= 4;
+        r9 <<= 4;
+        r3off += 0x14;
+        if (f1 == 0) break;
+        if (f2 == 0) break;
+    }
+}
+
 #pragma pop
 
 // --- auto/text_803088E0.c
