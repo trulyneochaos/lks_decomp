@@ -1952,7 +1952,7 @@ void GXSetMisc(int token, unsigned int val) {
     }
 }
 
-extern volatile unsigned short* const __memReg;
+extern volatile unsigned short* __memReg;
 #define GX_ABORT_READ_VITIME(out, reg)                                        \
     do {                                                                     \
         unsigned short _hi = __memReg[reg];                                  \
@@ -2010,6 +2010,61 @@ void __GXAbort(void)
     time = OSGetTime();
     while (OSGetTime() - time < (long long)idle)
         ;
+}
+
+void GXAbortFrame(void)
+{
+    char *gx = (char *)__GXData;
+    unsigned int last;
+    unsigned int cur;
+    unsigned short hi;
+    unsigned short hi2;
+    unsigned short lo;
+    long long t;
+
+    if (*(unsigned char *)(gx + 0x5fa) != 0 && __GXIsGPFifoReady() != 0) {
+        do {
+            hi = __memReg[0x4e / 2];
+            lo = __memReg[0x50 / 2];
+            hi2 = __memReg[0x4e / 2];
+        } while (hi != hi2);
+        last = ((unsigned int)hi2 << 16) | lo;
+        t = OSGetTime();
+        while (OSGetTime() - t <= 8)
+            ;
+        do {
+            do {
+                hi = __memReg[0x4e / 2];
+                lo = __memReg[0x50 / 2];
+                hi2 = __memReg[0x4e / 2];
+            } while (hi != hi2);
+            cur = ((unsigned int)hi2 << 16) | lo;
+            if (cur == last)
+                break;
+            last = cur;
+        } while (1);
+        *(volatile unsigned int *)0xCC003018 = 1;
+        t = OSGetTime();
+        while (OSGetTime() - t <= 50)
+            ;
+        *(volatile unsigned int *)0xCC003018 = 0;
+        t = OSGetTime();
+        while (OSGetTime() - t <= 5)
+            ;
+    }
+    if (__GXIsGPFifoReady() != 0) {
+        __GXCleanGPFifo();
+        __GXInitRevisionBits();
+        *(int *)(gx + 0x5fc) = 0;
+        if (*(int *)(gx + 0x5fc) != 0)
+            __GXSetDirtyState();
+        {
+            unsigned int z = 0;
+            volatile unsigned int *w = (volatile unsigned int *)0xCC008000;
+            *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z;
+            PPCSync();
+        }
+    }
 }
 
 void GXDrawDone(void) {
@@ -2179,6 +2234,8 @@ void __GXPEInit(void)
     *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
 }
 
+#pragma optimize_for_size off
+void GXBegin(unsigned int type, unsigned int fmt, unsigned short count);
 typedef union uPPCWGPipe {
     unsigned char u8;
     unsigned short u16;
