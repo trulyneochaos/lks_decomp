@@ -1,4 +1,5 @@
 extern void __mtspr(int, unsigned int);
+extern char lbl_804C0C48[];
 extern void wrHID4_5E20(unsigned int);
 extern void __mtspr_hid4(int, unsigned int);
 extern unsigned int __AXAuxDspReadPosition;
@@ -1687,6 +1688,162 @@ int DVDLowFinalize(void)
     return 1;
 }
 
+int DVDLowReadDiskID(void *out, void *callback)
+{
+    extern unsigned char dvdContexts_804F6E60[];
+    extern unsigned int freeDvdContext_80557F40;
+    extern int requestInProgress_80557F38;
+    extern unsigned int freeCommandBuf_80557F3C;
+    extern unsigned char diCommand_80557F54[];
+    extern unsigned long diRegValCache[8];
+    extern int DiFD;
+    extern char lbl_804C0C48[];
+    unsigned char *ctx;
+    unsigned char *pkt;
+    unsigned int i;
+    int r;
+
+    *(unsigned char *)&requestInProgress_80557F38 = 1;
+    i = freeDvdContext_80557F40;
+    ctx = dvdContexts_804F6E60 + i * 0x20;
+    if ((unsigned int)(-ctx[8] | ctx[8]) >> 31) {
+        OSReport(lbl_804C0C48 + 0x240, i);
+        OSReport(lbl_804C0C48 + 0x278);
+    } else {
+        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+            OSReport(lbl_804C0C48 + 0x2a8);
+        }
+        *(void **)ctx = out;
+        *(unsigned int *)(ctx + 4) = 1;
+        ctx[8] = 1;
+        i++;
+        freeDvdContext_80557F40 = i;
+        if ((int)i >= 4) {
+            freeDvdContext_80557F40 = 0;
+        }
+    }
+    ctx = dvdContexts_804F6E60 + i * 0x20;
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if ((int)(i + 1) >= 4) {
+        freeCommandBuf_80557F3C = 0;
+    }
+    pkt = diCommand_80557F54 + i * 0x20;
+    pkt[0] = 0x70;
+    r = IOS_IoctlAsync(DiFD, 0x70, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
+                       (void *)diRegValCache, 0x20, doTransactionCallback, ctx);
+    if (r != 0) {
+        OSReport(lbl_804C0C48 + 0x324, r);
+        ctx[8] = 0;
+        return 0;
+    }
+    return 1;
+}
+
+int DVDLowUnencryptedRead(void *dst, unsigned int length, unsigned int offset, void *callback)
+{
+    extern unsigned char dvdContexts_804F6E60[];
+    extern unsigned int freeDvdContext_80557F40;
+    extern int requestInProgress_80557F38;
+    extern unsigned int freeCommandBuf_80557F3C;
+    extern unsigned char diCommand_80557F54[];
+    extern int DiFD;
+    extern char lbl_804C0C48[];
+    extern unsigned long readLength_80557F4C;
+    unsigned char *base;
+    unsigned char *ctx;
+    unsigned char *pkt;
+    unsigned int i;
+    int r;
+
+    *(unsigned char *)&requestInProgress_80557F38 = 1;
+    base = dvdContexts_804F6E60;
+    i = freeDvdContext_80557F40;
+    ctx = base + i * 0x20;
+    if ((unsigned char)!ctx[8] == 1) {
+        OSReport(lbl_804C0C48 + 0x240, i);
+        OSReport(lbl_804C0C48 + 0x278);
+    } else {
+        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+            OSReport(lbl_804C0C48 + 0x2a8);
+        }
+        *(void **)ctx = dst;
+        *(unsigned int *)(ctx + 4) = 1;
+        ctx[8] = 1;
+        freeDvdContext_80557F40 = i + 1;
+        if ((int)(i + 1) >= 4) {
+            freeDvdContext_80557F40 = 0;
+        }
+    }
+    readLength_80557F4C = length;
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if ((int)(i + 1) >= 4) {
+        freeCommandBuf_80557F3C = 0;
+    }
+    ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
+    i = freeCommandBuf_80557F3C;
+    pkt = diCommand_80557F54 + i * 0x20;
+    pkt[0] = 0x8d;
+    r = IOS_IoctlAsync(DiFD, 0x8d, pkt, 0x20, 0, 0x20, (void *)doTransactionCallback, ctx);
+    if (r != 0) {
+        OSReport(lbl_804C0C48 + 0x6a8, r);
+        ctx[8] = 0;
+        return 0;
+    }
+    return 1;
+}
+
+void DVDLowStopMotor(int a, int b, void (*cb)(void))
+{
+    extern unsigned char dvdContexts_804F6E60[];
+    extern unsigned int freeDvdContext_80557F40;
+    extern int requestInProgress_80557F38;
+    extern unsigned int freeCommandBuf_80557F3C;
+    extern unsigned char diCommand_80557F54[];
+    extern unsigned long diRegValCache[8];
+    extern int DiFD;
+    extern char lbl_804C0C48[];
+    unsigned char *ctx;
+    unsigned int i;
+    int dvd;
+
+    *(unsigned char *)&requestInProgress_80557F38 = 1;
+    i = freeDvdContext_80557F40;
+    ctx = dvdContexts_804F6E60 + i * 0x20;
+    if (ctx[8] != 0) {
+        OSReport(lbl_804C0C48 + 0x240, i);
+        OSReport(lbl_804C0C48 + 0x278);
+    } else {
+        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+            OSReport(lbl_804C0C48 + 0x2a8);
+        }
+        *(void **)ctx = (void *)DVDLowStopMotor;
+        *(unsigned int *)(ctx + 4) = 1;
+        ctx[8] = 1;
+        freeDvdContext_80557F40 = i + 1;
+        if ((int)(i + 1) >= 4) {
+            freeDvdContext_80557F40 = 0;
+        }
+    }
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if ((int)(i + 1) >= 4) {
+        freeCommandBuf_80557F3C = 0;
+    }
+    i = freeCommandBuf_80557F3C;
+    diCommand_80557F54[i * 0x20] = 0x6b;
+    *(unsigned int *)(diCommand_80557F54 + i * 0x20 + 4) = (unsigned int)a;
+    *(unsigned int *)(diCommand_80557F54 + i * 0x20 + 8) = (unsigned int)b;
+    dvd = IOS_IoctlAsync(DiFD, 0x6b, diCommand_80557F54 + i * 0x20, 0x20,
+                         (void *)diRegValCache, 0x20, doTransactionCallback, ctx);
+    if (dvd != 0) {
+        OSReport(lbl_804C0C48 + 0x6e8, dvd);
+        ctx[8] = 0;
+        return;
+    }
+}
+
 int DVDLowInquiry(void *out, void *callback)
 {
     extern unsigned char dvdContexts_804F6E60[];
@@ -1705,7 +1862,7 @@ int DVDLowInquiry(void *out, void *callback)
     i = freeDvdContext_80557F40;
     ctx = dvdContexts_804F6E60 + i * 0x20;
     if (ctx[8] != 0) {
-        OSReport(lbl_804C0C48 + 0x248, i);
+        OSReport(lbl_804C0C48 + 0x240, i);
         OSReport(lbl_804C0C48 + 0x278);
     } else {
         if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
@@ -1854,14 +2011,14 @@ int DVDLowSetMaximumRotation(int flags)
     *(unsigned char *)&requestInProgress_80557F38 = 1;
     i = freeDvdContext_80557F40;
     ctx = dvdContexts_804F6E60 + i * 0x20;
-    if ((unsigned char)ctx[8] == 1) {
-        OSReport(lbl_804C0C48 + 0x6c8, i);
-        OSReport(lbl_804C0C48 + 0x700);
+    if (ctx[8] != 0) {
+        OSReport(lbl_804C0C48 + 0x240, i);
+        OSReport(lbl_804C0C48 + 0x278);
     } else {
         if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
-            OSReport(lbl_804C0C48 + 0x730);
+            OSReport(lbl_804C0C48 + 0x2a8);
         }
-        *(void **)ctx = DVDLowSetMaximumRotation;
+        *(void **)ctx = (void *)DVDLowSetMaximumRotation;
         *(unsigned int *)(ctx + 4) = 1;
         ctx[8] = 1;
         i++;
@@ -1872,16 +2029,14 @@ int DVDLowSetMaximumRotation(int flags)
     }
     ctx = dvdContexts_804F6E60 + i * 0x20;
     i = freeCommandBuf_80557F3C;
-    i++;
-    freeCommandBuf_80557F3C = i;
-    if (i >= 4) {
+    freeCommandBuf_80557F3C = i + 1;
+    if ((int)(i + 1) >= 4) {
         freeCommandBuf_80557F3C = 0;
     }
-    pkt = diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20;
+    pkt = diCommand_80557F54 + i * 0x20;
     pkt[0] = 0xdd;
     *(unsigned int *)(pkt + 4) = (flags >> 8) & 3;
-    dvd = IOS_IoctlAsync(DiFD, 0xdd, diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20, 0x20,
-                         0, 0, doTransactionCallback, ctx);
+    dvd = IOS_IoctlAsync(DiFD, 0xdd, pkt, 0x20, 0, 0, (void *)doTransactionCallback, ctx);
     if (dvd != 0) {
         OSReport(lbl_804C0C48 + 0xc4c, dvd);
         ctx[8] = 0;
@@ -2036,7 +2191,7 @@ extern int DVDLowPrepareStatusRegister(void)
     i = freeDvdContext_80557F40;
     ctx = dvdContexts_804F6E60 + i * 0x20;
     state = ctx[8];
-    if ((unsigned int)!state == 1) {
+    if ((unsigned char)!state == 1) {
         OSReport(msg + 0x240);
         OSReport(msg + 0x278);
     } else {
@@ -2044,7 +2199,7 @@ extern int DVDLowPrepareStatusRegister(void)
             OSReport(msg + 0x2a8);
         }
         *(void **)ctx = (void *)DVDLowPrepareStatusRegister;
-        *(unsigned int *)(ctx + 4) = 1;
+        *(unsigned int *)(ctx +4) = 1;
         ctx[8] = 1;
         j = i + 1;
         freeDvdContext_80557F40 = j;
