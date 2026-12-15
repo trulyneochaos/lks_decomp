@@ -218,6 +218,19 @@ void fn_80455C88(void *self, unsigned char value)
     (*(unsigned char **)((char *)self + 0x14))[1] = value;
 }
 
+signed char fn_80455C94(void *self)
+{
+    unsigned int v;
+    unsigned char *buf;
+
+    v = (*(int (**)(void *))(*(char **)self))(self);
+    buf = (unsigned char *)&v;
+    buf[0] = (unsigned char)(v >> 24);
+    buf[1] = (unsigned char)(v >> 16);
+    buf[2] = (unsigned char)(v >> 8);
+    return (signed char)buf[2];
+}
+
 void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void *p, void *a, unsigned int arg)
 {
   void *node;
@@ -272,6 +285,51 @@ unsigned char fn_80455F6C(void *self)
     return (*(unsigned char **)((char *)self + 0x14))[7];
 }
 
+void fn_8045604C(void* p, void* a, unsigned short idx)
+{
+    unsigned char* fi = *(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
+    unsigned char* out = (unsigned char*)a;
+    unsigned int cols = *(unsigned short*)(fi + 0xc);
+    unsigned int rows = *(unsigned short*)(fi + 0xe);
+    unsigned int perSheet = cols * rows;
+    unsigned int cw = fi[0] + 1;
+    unsigned int ch = fi[1] + 1;
+    unsigned int sheetSize = *(unsigned int*)(fi + 4);
+    unsigned char* base = *(unsigned char**)(fi + 0x14);
+    unsigned int sheet = idx / perSheet;
+    unsigned int inSheet = idx - sheet * perSheet;
+    unsigned int row = inSheet / cols;
+    unsigned int col = inSheet - row * cols;
+    unsigned char* w;
+    char* font;
+    unsigned int x, y;
+    *(unsigned char**)out = base + sheet * sheetSize;
+    font = *(char**)((char*)p + 0x14);
+    x = col * cw;
+    y = row * ch;
+    {
+        unsigned char* n;
+        for (n = *(unsigned char**)(font + 0xc); n != 0; n = *(unsigned char**)(n + 4)) {
+            if (*(unsigned short*)n <= idx && idx <= *(unsigned short*)(n + 2)) {
+                unsigned int d = idx - *(unsigned short*)n;
+                w = n + (d * 4 - d) + 8;
+                goto found;
+            }
+        }
+        w = (unsigned char*)font + 4;
+    }
+found:
+    out[4] = w[0];
+    out[5] = w[1];
+    out[6] = w[2];
+    out[7] = fi[1];
+    *(unsigned int*)(out + 8) = *(unsigned short*)(fi + 0xa);
+    *(unsigned short*)(out + 0xc) = *(unsigned short*)(fi + 0x10);
+    *(unsigned short*)(out + 0xe) = *(unsigned short*)(fi + 0x12);
+    *(unsigned short*)(out + 0x10) = x + 1;
+    *(unsigned short*)(out + 0x12) = y + 1;
+}
+
 void* __ct__Q34nw4r2ut7ResFontFv(void** p)
 {
     fn_80455A3C(p);
@@ -289,6 +347,64 @@ void *__dt__Q34nw4r2ut7ResFontFv(void *p, int flag)
     }
     return p;
 }
+
+extern int IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs(void* p, unsigned long sig, unsigned short version, unsigned short count);
+extern void* Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p);
+extern void fn_80455AD0(void* p, void* a, void* b);
+extern int GetEncoding__Q34nw4r2ut7ResFontCFv(void *self);
+extern void InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding(void *self, int encoding);
+#pragma push
+#pragma cplusplus on
+extern "C" int SetResource__Q34nw4r2ut7ResFontFPv(void* self, void* resource)
+{
+    char *blk;
+    void *info;
+    int i;
+    unsigned long magic;
+    unsigned short n;
+
+    if (*(void **)((char *)self + 0x10) != 0) {
+        return 0;
+    }
+
+    magic = 0;
+    info = (void *)magic;
+    i = magic;
+    if (*(unsigned long *)resource == 0x52464E55) {
+        blk = (char *)resource + *(unsigned short *)((char *)resource + 0xc);
+        n = *(unsigned short *)((char *)resource + 0xe);
+        for (; i < n; i++) {
+            magic = *(unsigned long *)blk;
+            switch (magic) {
+            case 0x46494E46:
+                info = blk + 8;
+                break;
+            }
+            blk += *(unsigned long *)(blk + 4);
+        }
+    }
+
+    if (*(unsigned short *)((char *)resource + 6) == 0x104) {
+        if (!IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs(resource, 0x52464E54, 0x104, 2)) {
+            return 0;
+        }
+    } else {
+        if (!IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs(resource, 0x52464E54, 0x102, 2)) {
+            return 0;
+        }
+    }
+
+    {
+        void *p = Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(resource);
+        if (p == 0) {
+            return 0;
+        }
+        fn_80455AD0(self, resource, p);
+    }
+    InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding(self, GetEncoding__Q34nw4r2ut7ResFontCFv(self));
+    return 1;
+}
+#pragma pop
 
 void* RemoveResource__Q34nw4r2ut7ResFontFv(void* p)
 {
@@ -393,6 +509,40 @@ extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     return (float)p->unk48->v18() * p->unk28;
 }
+
+void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
+{
+    unsigned char *p;
+
+    self[0x8] = self[0x18];
+    self[0x9] = self[0x19];
+    self[0xa] = self[0x1a];
+    self[0xb] = self[0x1b];
+
+    p = (*(int *)(self + 0x20) != 1) ? self + 0x18 : self + 0x1c;
+    self[0xc] = p[0];
+    self[0xd] = p[1];
+    self[0xe] = p[2];
+    self[0xf] = p[3];
+
+    p = (*(int *)(self + 0x20) != 2) ? self + 0x18 : self + 0x1c;
+    self[0x10] = p[0];
+    self[0x11] = p[1];
+    self[0x12] = p[2];
+    self[0x13] = p[3];
+
+    p = (*(int *)(self + 0x20) == 0) ? self + 0x18 : self + 0x1c;
+    self[0x14] = p[0];
+    self[0x15] = p[1];
+    self[0x16] = p[2];
+    self[0x17] = p[3];
+
+    self[0xb] = self[0xb] * self[0x42] / 255;
+    self[0xf] = self[0xf] * self[0x42] / 255;
+    self[0x13] = self[0x13] * self[0x42] / 255;
+    self[0x17] = self[0x17] * self[0x42] / 255;
+}
+
 #pragma pop
 
 #pragma auto_inline reset
@@ -436,6 +586,30 @@ extern "C" float fn_80457CCC(SUnk80457CCC* p)
     float f = p->unk28 * (float)n;
     return p->unk54 + f;
 }
+
+extern void fn_8045871C(void *self, float *out, int *count);
+void fn_80458DA4(void *self, float *rect, int a, int b)
+{
+    float *v = (float *)((char *)self + 0x10);
+    float cur = lbl_8055F90C;
+    int n = a;
+    int end = a + b;
+
+    rect[0] = cur;
+    rect[1] = cur;
+    rect[2] = cur;
+    rect[3] = cur;
+    *(float *)((char *)self + 0x2c) = cur;
+    *(float *)((char *)self + 0x30) = cur;
+    for (; n < end; n++) {
+        fn_8045871C(self, v, &n);
+        if (v[0] < rect[0]) rect[0] = v[0];
+        if (v[1] < rect[1]) rect[1] = v[1];
+        if (v[2] > rect[2]) rect[2] = v[2];
+        if (v[3] > rect[3]) rect[3] = v[3];
+    }
+}
+
 #pragma pop
 
 extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
@@ -455,5 +629,29 @@ void fn_8045A158(void *p)
 {
     fn_8045A904(p);
 }
+
+extern void fn_8045A7D0(void* self, float* out, int* count);
+extern void fn_8045A15C(void* self, float* out, int* count);
+void fn_8045A7E4(void* self, float* rect, int a, int b)
+{
+    float* v = (float*)((char*)self + 0x10);
+    float cur = lbl_8055F90C;
+    int sum = a + b;
+
+    rect[0] = cur;
+    rect[1] = cur;
+    rect[2] = cur;
+    rect[3] = cur;
+    *(float*)((char*)self + 0x2c) = cur;
+    *(float*)((char*)self + 0x30) = cur;
+    for (; a < sum; a++) {
+        fn_8045A15C(self, v, &a);
+        if (rect[0] > v[0]) rect[0] = v[0];
+        if (rect[1] > v[1]) rect[1] = v[1];
+        if (rect[2] < v[2]) rect[2] = v[2];
+        if (rect[3] < v[3]) rect[3] = v[3];
+    }
+}
+
 #pragma pop
 
