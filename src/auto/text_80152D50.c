@@ -24,6 +24,7 @@ extern void *fn_802BEA70(void);
 extern void *fn_8014A7B8(void *p);
 extern void *fn_80149060(void *a, int b, int c);
 extern void *fn_802BED80(void *a, int b, void *c);
+typedef struct { char pad[0x3e]; short v; } HS;
 extern short lbl_8055AA38;
 extern int fn_802BE954(void *p);
 extern int fn_80152C78(void *a, int b, void *c);
