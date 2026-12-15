@@ -15,42 +15,52 @@ void fn_802CC6E0(char *p, int base, int n, unsigned int count) {
 #pragma optimize_for_size reset
 void fn_802CC720(void) {}
 
-static inline int fn_chk2(char *p, unsigned int idx);
-#pragma optimize_for_size on
-void *fn_802CC724(char *p, int addr) {
+typedef struct {
+    int base;
+    char *flags;
+    int stride;
+    unsigned int count;
+} AllocPool;
+
+int fn_802CC724_raw(AllocPool *p, int addr) {
     unsigned int idx, i;
-    int n, j;
-    void *ret = 0;
+    int j;
+    int ret = 0;
     if (addr == 0) return 0;
-    idx = (unsigned int)((unsigned int)(addr - 1) - *(int *)(p + 4)) / *(unsigned int *)(p + 0xc) + 1;
+    idx = (unsigned int)(addr - 1 - p->base) / (unsigned int)p->stride + 1;
     if (!(idx & 1)) {
-        for (i = 0; i < *(unsigned int *)(p + 0x10) - idx + 1; i++) {
-            if (*(unsigned char *)(*(int *)(p + 8) + i) & 1) continue;
-            if (fn_chk2(p, i)) {
+        for (i = 0; i < p->count - idx + 1; i++) {
+            if (p->flags[i] & 1) continue;
+            if (fn_chk2((char *)p, i)) {
                 for (j = 0; j < (int)idx; j++) {
-                    *(unsigned char *)(*(int *)(p + 8) + i + j) |= 1;
-                    if (j) *(unsigned char *)(*(int *)(p + 8) + i + j) |= 2;
+                    p->flags[i + j] |= 1;
+                    if (j) p->flags[i + j] |= 2;
                 }
-                ret = (void *)(*(int *)(p + 4) + i * *(int *)(p + 0xc));
+                ret = p->base + i * p->stride;
                 goto done;
             }
         }
         goto done;
     }
-    for (i = *(unsigned int *)(p + 0x10) - idx + 1; (int)i >= 0; i--) {
-        if (*(unsigned char *)(*(int *)(p + 8) + i) & 1) continue;
-        if (fn_chk2(p, i)) {
+    for (i = p->count - idx + 1; (int)i >= 0; i--) {
+        if (p->flags[i] & 1) continue;
+        if (fn_chk2((char *)p, i)) {
             for (j = 0; j < (int)idx; j++) {
-                *(unsigned char *)(*(int *)(p + 8) + i + j) |= 1;
-                if (j) *(unsigned char *)(*(int *)(p + 8) + i + j) |= 2;
+                p->flags[i + j] |= 1;
+                if (j) p->flags[i + j] |= 2;
             }
-            ret = (void *)(*(int *)(p + 4) + i * *(int *)(p + 0xc));
+            ret = p->base + i * p->stride;
             goto done;
         }
     }
 done:
     return ret;
 }
+#pragma optimize_for_size on
+void *fn_802CC724(char *p, int addr) {
+    return (void *)(int)fn_802CC724_raw((AllocPool *)p, addr);
+}
+#pragma optimize_for_size reset
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size on
