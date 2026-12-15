@@ -1009,7 +1009,7 @@ extern "C" void fn_80443BE0(char *root, char *self)
     float d;
 
     if (self[0x50] & 1) {
-        PSMTXConcat(self + 4, root + 0x84, mtx);
+        PSMTXConcat(self + 0x4, root + 0x84, mtx);
         d = *(float *)(self + 0x40) - *(float *)(self + 0x38);
         if (!(d <= lbl_80495DE8)) {
             mtx[0][3] = -mtx[0][3];
@@ -1150,10 +1150,10 @@ public:
 };
 extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 
-extern void PSMTXConcat(void *, void *, void *);
-extern void PSMTXCopy(void *, void *);
-extern void GXLoadPosMtxImm(void *, int);
-extern void GXSetCurrentMtx(int);
+extern "C" void PSMTXConcat(void *, void *, void *);
+extern "C" void PSMTXCopy(void *, void *);
+extern "C" void GXLoadPosMtxImm(void *, int);
+extern "C" void GXSetCurrentMtx(int);
 #pragma cplusplus on
 extern "C" void fn_80443918(int arg, ChildA *object)
 {
