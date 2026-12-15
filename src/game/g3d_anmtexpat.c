@@ -75,7 +75,8 @@ void *fn_80301864(void)
 
 // --- auto/text_803019BC.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma pop
 
 // --- auto/text_80301AFC.c
