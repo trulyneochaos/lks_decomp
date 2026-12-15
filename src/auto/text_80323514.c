@@ -32,6 +32,8 @@ fail:
     Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
 }
 
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 void fn_80323514(char *self, char *setting)
 {
     unsigned char *light;
@@ -65,18 +67,14 @@ void fn_80323514(char *self, char *setting)
     num = 0;
     j = 0;
     one = 1;
-    while (sel < 8) {
-        if (num < *(unsigned short *)self) {
-            unsigned char *l = *(unsigned char **)(self + 4) + j;
-            if (*(unsigned int *)l & 4) {
-                *(signed char *)(self + 0x24 + sel) = 0;
-                GXLoadLightObjImm(l + 4, one << sel);
-            }
+    while (sel < 8 && num < *(unsigned short *)self) {
+        unsigned char *l = *(unsigned char **)(self + 4) + j;
+        if (*(unsigned int *)l & 4) {
+            *(signed char *)(self + 0x24 + sel) = 0;
+            GXLoadLightObjImm(l + 4, one << sel);
             sel++;
-            j += 0x44;
-            num++;
-        } else {
-            break;
         }
+        j += 0x44;
+        num++;
     }
 }
