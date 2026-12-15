@@ -20,7 +20,7 @@ void sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 
 #pragma global_optimizer off
-int fn_801EE988(char *self, char *self2)
+int fn_801EE988(char *self)
 {
     char out[0x40];
     NameTbl t;
