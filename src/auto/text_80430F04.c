@@ -5131,8 +5131,8 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
     float f1, f2, f3, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14;
     if (count == 1 || frame <= keys[0].frame)
         return keys[0].value;
-    if (frame >= keys[count - 1].frame)
-        return keys[count - 1].value;
+    if (frame >= (keys + count)[-1].frame)
+        return (keys + count)[-1].value;
     hi = count - 1;
     lo = 0;
     while (lo != hi - 1 && lo != hi) {
