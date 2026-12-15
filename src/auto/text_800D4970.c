@@ -20,3 +20,34 @@ extern "C" float lbl_80559B90;
 extern "C" VObj *fn_80050844(void *, int);
 extern "C" void *fn_8007F794(void *, char *);
 extern "C" float fn_8008538C(void *);
+
+static inline void ClearBoth(VObj *a, VObj *b)
+{
+    a->f68(0, lbl_8046361D + 0xd1b);
+    b->f68(0, lbl_8046361D + 0xd1b);
+}
+
+extern "C" void fn_800D4970(char *self, VObj *a, VObj *b)
+{
+    void *c1 = fn_8007F794(fn_80050844(a, 0), lbl_8046361D + 0xd14);
+    void *c2 = fn_8007F794(fn_80050844(b, 0), lbl_8046361D + 0xd14);
+    if (c1 != 0 && c2 != 0) {
+        float f = lbl_80559488;
+        if (*(short *)(self + 0x22) == 9)
+            f = lbl_80559B90;
+        f = fn_8008538C(c2) - f;
+        if (fn_8008538C(c1) < f) {
+            b->f38(lbl_8046361D + 0xd14, 0x10);
+            self[0x39] = 1;
+        } else {
+            a->f38(lbl_8046361D + 0xd14, 0x10);
+            b->f38(lbl_8046361D + 0x158, 0x11);
+            self[0x39] = 0;
+            a->f68(0, lbl_8046361D + 0xd1b);
+            b->f68(0, lbl_8046361D + 0xd1b);
+        }
+        self[0x18] = 9;
+    } else {
+        self[0x18] = 0xc;
+    }
+}
