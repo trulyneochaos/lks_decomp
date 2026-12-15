@@ -11,7 +11,7 @@ typedef void (*VFnx)(void *, ...);
 
 typedef struct {
     char pad0[8];
-    void *vt;
+    int vt;
 } Obj800AE7BC;
 
 typedef struct {
