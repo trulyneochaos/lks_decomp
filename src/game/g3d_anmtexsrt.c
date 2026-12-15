@@ -626,6 +626,7 @@ struct TexSrtChildT {
     vtFnT *vt;
     void unk5(float v);
 };
+typedef void (*vtFnF)(void *, float);
 #pragma cplusplus reset
 
 #pragma pop
