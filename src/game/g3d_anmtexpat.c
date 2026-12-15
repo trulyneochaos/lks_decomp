@@ -156,7 +156,7 @@ float fn_80302D20(void* self)
     for (i = 0; i < *(int *)((char *)self + 0x18); i++) {
         char* p = *(char **)(*(char **)((char *)self + 0x1c) + i * 4);
         if (p != 0) {
-            (*(void (**)(void *, int))(*(char **)p + 0x2c))(p, i);
+            (*(void (**)(void *))(*(char **)p + 0x2c))(p);
         }
     }
     return lbl_8055E3B4;
@@ -206,6 +206,7 @@ static inline int IsValidPtr2(const void *p)
 
 // --- auto/text_80302724.c
 #pragma push
+#pragma cplusplus on
 #pragma cplusplus on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
