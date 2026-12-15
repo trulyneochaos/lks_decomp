@@ -662,6 +662,40 @@ void SIInit(void)
     Initialized = 1;
 }
 
+int __SITransfer(int chan, void *output, unsigned outputBytes, void *input, unsigned inputBytes, void *callback)
+{
+    int enabled;
+    unsigned sr;
+    unsigned cr;
+    unsigned i;
+    unsigned words;
+    enabled = OSDisableInterrupts();
+    if (Si_804C87B8[0] != -1) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    sr = *(volatile unsigned *)0xCD006438;
+    sr &= 0x0F000000 >> (chan * 8);
+    *(volatile unsigned *)0xCD006438 = sr;
+    Si_804C87B8[0] = chan;
+    Si_804C87B8[4] = (int)callback;
+    Si_804C87B8[2] = inputBytes;
+    Si_804C87B8[3] = (int)input;
+    words = (outputBytes + 3) >> 2;
+    for (i = 0; i < words; i++)
+        ((volatile unsigned *)0xCD006480)[i] = ((unsigned *)output)[i];
+    cr = *(volatile unsigned *)0xCD006434;
+    cr |= 0x80000000;
+    cr = (cr & ~0x40000000) | ((callback ? 1u : 0u) << 30);
+    cr = (cr & ~0x007F0000) | ((outputBytes == 128 ? 0 : outputBytes) << 16);
+    cr = (cr & ~0x00007F00) | ((inputBytes == 128 ? 0 : inputBytes) << 8);
+    cr = (cr & ~0x00000006) | (chan << 1);
+    cr |= 1;
+    *(volatile unsigned *)0xCD006434 = cr;
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 unsigned int SISetXY(unsigned int x, unsigned int y)
 {
     unsigned int xy;
@@ -678,6 +712,7 @@ unsigned int SISetXY(unsigned int x, unsigned int y)
 
 extern unsigned char Alarm[];
 extern int __SITransfer();
+volatile unsigned int __SIRegs_[64] : 0xCD006400;
 int AlarmHandler(void *p)
 {
     unsigned char *base = Alarm;
