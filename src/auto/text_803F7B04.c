@@ -2594,6 +2594,34 @@ void btu_hcif_esco_connection_comp_evt(unsigned char *p)
     btm_sco_connected(kind, buf, id, out);
 }
 
+extern void GKI_enqueue_head(int *, void *);
+extern void btu_hcif_hdl_command_complete(unsigned short, unsigned char *, unsigned short);
+void btu_hcif_command_complete_evt(unsigned char *p, unsigned short evt_len)
+{
+    unsigned short opcode;
+    unsigned short qop;
+    unsigned char *q;
+    *(unsigned short *)(btu_cb + 0x80) = p[0];
+    opcode = p[1] + (p[2] << 8);
+    if (opcode != 0xc03 && opcode != 0xc35 && opcode != 0) {
+        q = GKI_dequeue((int *)(btu_cb + 0x70));
+        if (q != 0) {
+            qop = q[8] + (q[9] << 8);
+            if (opcode == 0xfc4c && qop != opcode) {
+                GKI_enqueue_head((int *)(btu_cb + 0x70), q);
+                return;
+            }
+            GKI_freebuf(q);
+        }
+        if (GKI_queue_is_empty((int)(btu_cb + 0x70)) == 0)
+            ((void (*)(void *, int, int))btu_start_timer)(btu_cb + 0x4c, 0x3c, 8);
+        else
+            btu_stop_timer((int)(btu_cb + 0x4c));
+    }
+    btu_hcif_hdl_command_complete(opcode, p + 3, evt_len - 3);
+    ((void (*)(int))btu_hcif_send_cmd)(0);
+}
+
 void btu_hcif_link_key_notification_evt(unsigned char *p)
 {
     unsigned char a[0x17];
