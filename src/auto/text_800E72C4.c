@@ -15,7 +15,7 @@ typedef struct {
 } Tri;
 
 extern float lbl_80559E1C;
-extern void *lbl_80557800;
+extern char lbl_80557800[];
 extern void *lbl_80557568;
 extern void *fn_800AEE70(void);
 extern void fn_8004BDB4(void *, void *);
@@ -32,6 +32,9 @@ extern int fn_80056EB8(void *, int);
 extern int fn_800E7288(const void *, const void *);
 extern void qsort(void *, int, int, void *);
 extern void *memset(void *, int, unsigned int);
+extern int fn_80105278();
+extern int fn_8014EE98();
+extern s16 fn_80105020();
 void fn_800E72C4(char *self, void *arg)
 {
     Tri tmp;
@@ -56,12 +59,12 @@ void fn_800E72C4(char *self, void *arg)
     saved = 0;
     if (n == 0)
         goto out;
-    if (fn_80105278(*(void **)(self + 0x8c)) == 0)
+    if (fn_80105278(*(int *)(self + 0x8c)) == 0)
         goto out;
     *(s16 *)(self + 0x88) = fn_80105020((void *)n);
     memset(buf, 0, 0x288);
     v = fn_80105020((void *)n);
-    cnt16 = (u16)fn_8014EE98(lbl_80557800, v, buf, 0x144);
+    cnt16 = (u16)fn_8014EE98((char *)lbl_80557800, (int)v, buf, 0x144);
     if ((s16)cnt16 <= 0)
         goto out;
     for (i = 0; i < cnt16; i++) {
