@@ -116,7 +116,8 @@ void* dtor_80301E34(void* p) {
 
 // --- auto/text_803025E4.c
 #pragma push
-
+#if 0
+#endif
 #pragma pop
 
 // --- auto/text_80302724.c
@@ -197,7 +198,7 @@ float fn_80304500(unsigned char *self)
 {
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x273, lbl_80489DFF + 0x12, (const char *)self);
-    return ((float *)(self + 0x18))[0];
+    return *(float *)(self + 0x18);
 }
 
 float fn_803047B0(unsigned char *self)
