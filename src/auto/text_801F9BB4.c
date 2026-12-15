@@ -14,7 +14,6 @@ extern char *lbl_80555040;
 extern void sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 extern void *fn_800AEE70(void);
-extern void *fn_800B3E98(void *, int);
 #pragma cplusplus on
 struct V801 {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -28,3 +27,4 @@ struct V801 {
     virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
     virtual void s24(); virtual void s25(int);
 };
+extern "C" V801 *fn_800B3E98(void *, int);
