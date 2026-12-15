@@ -256,6 +256,14 @@ void* dtor_80306738(void* p)
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 #pragma pop
+void fn_80306EA8(unsigned char *self)
+{
+    int i;
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xf8, lbl_8048A4CF + 0x12, self);
+    for (i = 0; i < *(int *)(self + 0x18); i++)
+        ((void (*)(unsigned char *, int))((void **)*(void ***)self)[0x10])(self, i);
+}
 
 // --- auto/text_80306FE8.c
 #pragma push
