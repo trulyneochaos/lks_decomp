@@ -11,7 +11,6 @@ extern float lbl_8055A418;
 extern float lbl_8055A41C;
 extern float lbl_8055A420;
 extern float lbl_8055A424;
-extern char lbl_80557568[];
 extern void *fn_8005631C(void *, int);
 extern void *fn_80050D1C(void);
 extern void fn_8004F9B8(void *);
