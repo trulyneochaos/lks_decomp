@@ -120,6 +120,7 @@ typedef struct WPADCommand_8041 {
     void (*callback)(int, int);
 } WPADCommand_8041;
 int WPADiPushCommand(void *queue, WPADCommand_8041 cmd);
+int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, unsigned int addr, int callback);
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
 extern unsigned char _dev_handle_index[];
@@ -2931,13 +2932,14 @@ void _intrBlkCtrlIsoCb(void *arg, unsigned char *cb)
     if (*(unsigned int *)(cb + 0x34) == 7 || *(unsigned int *)(cb + 0x34) == 3 ||
         *(unsigned int *)(cb + 0x34) == 0 || *(unsigned int *)(cb + 0x34) == 4 ||
         *(unsigned int *)(cb + 0x34) == 2) {
-        for (i = 0; i < *(unsigned int *)(cb + 0x34); i++) {
-            void *p = ((void **)cb)[i];
-            USB_LOG(messages + 0xf0, i, p);
-            if (p != 0) {
-                int err = iosFree(hId_80557478, p);
+        unsigned char *p = cb + 0x14;
+        for (i = 0; i < *(unsigned int *)(cb + 0x34); i++, p += 4) {
+            void *buf = *(void **)p;
+            USB_LOG(messages + 0xf0, i, buf);
+            if (buf != 0) {
+                int err = iosFree(hId_80557478, buf);
                 if (err < 0)
-                    USB_ERR(messages + 0x108, hId_80557478, p, err);
+                    USB_ERR(messages + 0x108, hId_80557478, buf, err);
             }
         }
         *(unsigned int *)(cb + 0x34) = 0;
@@ -3124,15 +3126,17 @@ int IsControllerDataChanged();
 extern unsigned char _sleepTime;
 long long __OSGetSystemTime(void);
 int OSTicksToSeconds(long long);
+void WPADControlLed(int, int, void (*)(int, int));
 void WPADiCheckContInputs(int chan)
 {
-    unsigned char *p_wpd = _wpdcb[chan];
+    unsigned char *p_wpd;
     int diff = 0;
     int enable;
     int screen = 0;
     unsigned char *p_data;
     int index;
 
+    p_wpd = _wpdcb[chan];
     if (*(int *)(p_wpd + 0x8bc) == -1)
         return;
 
@@ -3158,7 +3162,21 @@ void WPADiCheckContInputs(int chan)
         long long t = __OSGetSystemTime();
         int sec = OSTicksToSeconds(t - *(long long *)(p_wpd + 0x8f0));
         if (sec > 60 * _sleepTime) {
-            WPADiDisconnect(chan, 1);
+            if (*(int *)(p_wpd + 0x8bc) != -1) {
+                enable = OSDisableInterrupts();
+                if (*(int *)(p_wpd + 0x8bc) != -1) {
+                    enable = OSDisableInterrupts();
+                    if (p_wpd[0x986] == 0) {
+                        p_wpd[0x986] = 1;
+                        OSRestoreInterrupts(enable);
+                        WPADControlLed(chan, 0, DisconnectCallback);
+                    } else {
+                        OSRestoreInterrupts(enable);
+                    }
+                } else {
+                    OSRestoreInterrupts(enable);
+                }
+            }
         }
     }
 
