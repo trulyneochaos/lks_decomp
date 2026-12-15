@@ -5,8 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
+
 
 extern char lbl_80477B08[];
 extern char lbl_805562E8[];
@@ -17,6 +16,7 @@ extern void fn_8023E110();
 extern void *fn_8005FE94(int);
 extern void fn_80181F70();
 extern void fn_802B5FB0();
+extern char lbl_805562E8[1];
 void fn_80240AE4(u8 *self, u32 id)
 {
     u8 *slots;
@@ -26,17 +26,21 @@ void fn_80240AE4(u8 *self, u32 id)
     u16 *ent;
     u8 *base;
     u16 v;
-    int r;
+    u8 *e;
+    u16 t;
+    int k;
 
     fn_8023E790();
     OSReport(lbl_80477B08 + 0x309, 0x51f, lbl_80477B08 + 0x7a, lbl_805562E8, id);
     slots = *(u8 **)(self + 0x24);
     found = 0;
     for (i = 0; i < *(u32 *)slots; i++) {
-        u8 *e = slots + i * 0xc;
-        if (*(u16 *)(e + 0x20) == id) {
+        k = i * 0xc;
+        e = slots + k;
+        if (*(u16 *)(e + 0x20) == (u16)id) {
             found = 1;
-            if (*(u16 *)(e + 0x22) != 3) {
+            t = *(u16 *)(e + 0x22);
+            if (t != 3) {
                 OSReport(lbl_80477B08 + 0x33b, 0x526, lbl_80477B08 + 0x7a, lbl_805562E8, id);
                 break;
             }
@@ -47,15 +51,11 @@ void fn_80240AE4(u8 *self, u32 id)
                 ent = *(u16 **)(buf + 0x14);
                 v = ent[0x45];
                 if (v >= 0x1fa4 && v < 0x2198) {
-                    r = 1;
-                    r = r != 0;
-                    if (r) {
-                        fn_80181F70(base, v - 0x1f00, -1);
-                    }
+                    fn_80181F70(base, v - 0x1f00, -1);
                 }
             } else {
                 fn_802B5FB0(self + 0x67e4, id);
-                *(u16 *)(e + 0x22) = 0xfe;
+                *(u16 *)(slots + k + 0x22) = 0xfe;
             }
             break;
         }
