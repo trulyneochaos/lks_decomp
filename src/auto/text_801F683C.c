@@ -46,7 +46,7 @@ extern const char lbl_80473910[];
 #pragma push
 #pragma cplusplus on
 #pragma force_active on
-int fn_801F683C(int *self)
+extern "C" int fn_801F683C(int *self)
 {
     int v;
     char buf[0x40];
