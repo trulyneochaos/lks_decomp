@@ -23,6 +23,8 @@ struct Obj80261B64 {
 
 static inline int has_valid(Obj80261B64 *self)
 {
+    Obj80261B64 *found = 0;
+    unsigned int i;
     int ret;
     if ((unsigned int)(*(int *)((char *)self + 0x214) + 0x10000) == 0xffff) {
         return 0;
@@ -30,8 +32,6 @@ static inline int has_valid(Obj80261B64 *self)
     if (*(int *)((char *)self + 0x5ec) == 0) {
         ret = 0;
     } else {
-        Obj80261B64 *found = 0;
-        unsigned int i;
         for (i = 0; i < 0x40; i++) {
             Obj80261B64 *p = (Obj80261B64 *)fn_800B3E78((void *)fn_800AEE70(), i);
             if (p != 0) {
