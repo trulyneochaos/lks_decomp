@@ -1,5 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct Vec2 { float x, y, z; } Vec2;
 typedef struct Vec3 { float x, y, z, w; } Vec3;
 typedef struct Vec3N { float x, y, z, w; } Vec3N;
 typedef struct Obj8034428C Obj8034428C;
