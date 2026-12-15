@@ -78,8 +78,12 @@ void fn_8036E948(char *self)
 // --- auto/text_8036E948.c
 #pragma push
 #pragma use_lmw_stmw on
-#pragma optimization_level 4
 #pragma optimize_for_size on
+#pragma optimization_level 4
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma pop
 #pragma pop
 
 // --- auto/text_8036EA50.c
