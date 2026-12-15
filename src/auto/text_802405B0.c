@@ -2,16 +2,21 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct QuestEntry {
-    int unk0;
-    char pad[0x1e];
+    char pad[0x22];
     unsigned short flag;
     char pad2[0x2];
 } QuestEntry;
 
+typedef struct QuestList {
+    int unk0;
+    char pad[0x1c];
+    QuestEntry *entries;
+} QuestList;
+
 typedef struct QuestMgr {
     int unk0;
     char pad[0x20];
-    QuestEntry *entries;
+    QuestList *list;
     int unk28;
     char quests[0x12c][0x18];
 } QuestMgr;
@@ -24,32 +29,32 @@ extern void fn_802B93DC(char *p);
 void fn_802405B0(QuestMgr *self)
 {
     int i;
-    QuestEntry *arr;
+    int j;
+    QuestList *list = self->list;
 
     OSReport(lbl_80477B08 + 0x260);
 
     for (i = 0; i < 0x12b; i++) {
-        arr = self->entries;
-        if (arr[i].flag == 0) {
-            int j;
-            for (j = i + 1; j < 0x12c; j++) {
-                if (arr[j].flag != 0) {
+        if (list->entries[i].flag == 0) {
+            j = i + 1;
+            for (; j < 0x12c; j++) {
+                if (list->entries[j].flag != 0) {
                     break;
                 }
             }
-            if (j < 0x12c) {
-                memcpy(&arr[i], &arr[j], 0xc);
-                memcpy((char *)self + 0x28 + i * 0x18, (char *)self + 0x28 + j * 0x18, 0x18);
-                fn_802B93DC((char *)&arr[i]);
-                memset((char *)self + 0x28 + i * 0x18, 0, 0x18);
+            if (j != 0x12c) {
+                memcpy(&list->entries[i], &list->entries[j], 0xc);
+                memcpy(self->quests[i], self->quests[j], 0x18);
+                fn_802B93DC((char *)&list->entries[i]);
+                memset(self->quests[i], 0, 0x18);
             }
         }
     }
 
-    self->entries->unk0 = 0;
+    list->unk0 = 0;
     for (i = 0; i < 0x32; i++) {
-        if (self->entries[i].flag != 0) {
-            self->entries->unk0++;
+        if (list->entries[i].flag != 0) {
+            list->unk0++;
         }
     }
 }
