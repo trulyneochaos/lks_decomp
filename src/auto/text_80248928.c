@@ -19,12 +19,9 @@ extern void fn_802C7C88(char *self);
 
 static void print_name(char *fmt, char *buf, int idx)
 {
-    const char *tbl[4];
-    int k;
+    char *tbl[4];
 
-    for (k = 0; k < 4; k++) {
-        tbl[k] = lbl_80478388[k];
-    }
+    memcpy(tbl, lbl_80478388, sizeof(tbl));
     sprintf(buf, fmt, tbl[idx]);
     if (lbl_805575D8 != 0) {
         ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf);
