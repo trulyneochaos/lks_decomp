@@ -6,6 +6,7 @@ extern char lbl_8046361D[];
 extern int rand();
 extern int fn_800C2F08(void *a, OBJ *b, OBJ *c);
 #pragma optimize_for_size on
+#pragma use_lmw_stmw on
 
 int fn_800C2F08(void *a, OBJ *b, OBJ *c) {
     int *p = (int *)a;
@@ -14,7 +15,7 @@ int fn_800C2F08(void *a, OBJ *b, OBJ *c) {
     switch (p[8]) {
     case 4:
         r = rand() % 10;
-        if (r) {
+        if (r != 0) {
             ((void (*)(void *, char *, int))b->vt->f38)(b, lbl_8046361D + 0x158, 0x11);
         } else {
             ((void (*)(void *, char *, int))b->vt->f38)(b, lbl_8046361D + 0x42a, 0x11);
@@ -22,7 +23,7 @@ int fn_800C2F08(void *a, OBJ *b, OBJ *c) {
         break;
     case 3:
         r = rand() % 10;
-        if (r) {
+        if (r != 0) {
             ((void (*)(void *, char *, int))b->vt->f38)(b, lbl_8046361D + 0x158, 0x11);
         } else {
             ((void (*)(void *, char *, int))b->vt->f38)(b, lbl_8046361D + 0x43b, 0x11);
