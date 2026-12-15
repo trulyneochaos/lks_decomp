@@ -51,7 +51,7 @@ void fn_8022F3F4(unsigned char *self)
             q = self + i * 0x1c + 0xfc;
             *q = 0;
         }
-        if (*q != 0) {
+        if (p[0xfc] != 0) {
             p = self + i * 0x1c;
             *(int *)(p + 0xe4) = fn_802CA488(count, i);
             *(int *)(p + 0xe8) = fn_802CA498(count, i);
