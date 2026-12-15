@@ -13,16 +13,6 @@
 
 // --- auto/text_802882F0.c
 #pragma push
-
-#pragma pop
-
-// --- auto/text_802884C0.c
-#pragma push
-
-#pragma pop
-
-// --- auto/text_802888D8.c
-#pragma push
 typedef struct {
     float x, y, z;
 } Vec;
@@ -35,6 +25,23 @@ extern void Panic__Q44nw4r2dbFPCciPCce(const char *file, int line, const char *m
 extern char lbl_8047C948[];
 extern float PSVEC2(Vec *);
 extern double fn_803D4D38(float, float);
+extern int GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(void);
+extern void PSMTXMultVec(void *, void *, void *);
+extern float PSVECMag(void *);
+extern void fn_802884C0(void *, float, float, float, float, float, float, void *, void *);
+extern void fn_802888D8(void *, float, float, float, float, void *, void *);
+extern float lbl_8055D050;
+extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+#pragma pop
+
+// --- auto/text_802884C0.c
+#pragma push
+
+#pragma pop
+
+// --- auto/text_802888D8.c
+#pragma push
+
 #pragma pop
 
 // --- auto/text_80288B14.c
