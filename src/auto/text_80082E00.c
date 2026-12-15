@@ -10,6 +10,7 @@ struct MemBlock {
     char flag14;
     char pad[3];
     unsigned int unk10;
+    unsigned int unk1c;
 };
 
 typedef struct {
