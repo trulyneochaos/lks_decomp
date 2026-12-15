@@ -61,10 +61,12 @@ typedef struct G3dObj {
 extern char lbl_80489D78[];
 int fn_803011A4(unsigned char *self, int matId)
 {
+    int max;
     if (!IsValidPtrAT(self)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3b, lbl_80489DFF + 0x12, (const char *)self);
     }
-    if (matId >= *(int *)(self + 0x10) - 1) {
+    max = *(int *)(self + 0x10) - 1;
+    if (matId > max) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3c, lbl_80489DFF + 0x45, (const char *)matId);
     }
     return !(*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) & 0x4000);
@@ -80,12 +82,10 @@ int fn_803012FC(unsigned char *self, int matId)
         ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
         ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
         ((v & 0xFFFFC000) == 0xE0000000);
-    int max;
     if (!valid) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x44, lbl_80489DFF + 0x12, (const char *)self);
     }
-    max = *(int *)(self + 0x10) - 1;
-    if (matId > max) {
+    if (matId > *(int *)(self + 0x10) - 1) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x45, lbl_80489DFF + 0x45, (const char *)matId);
     }
     return ((*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) >> 15) & 1) == 0;
@@ -94,7 +94,33 @@ int fn_803012FC(unsigned char *self, int matId)
 void fn_80301450(unsigned char *self)
 {
     int i;
-    if (!ISVALID3(self))
+    unsigned int v = (unsigned int)self;
+    int valid = 1;
+    if ((v & 0xFF000000u) != 0x80000000u) {
+        if ((v & 0xFF800000u) != 0x81000000u)
+            valid = 0;
+    }
+    if (valid) {
+        if ((v & 0xF8000000u) != 0x90000000u)
+            valid = 0;
+    }
+    if (valid) {
+        if ((v & 0xFF000000u) != 0xC0000000u)
+            valid = 0;
+    }
+    if (valid) {
+        if ((v & 0xFF800000u) != 0xC1000000u)
+            valid = 0;
+    }
+    if (valid) {
+        if ((v & 0xF8000000u) != 0xD0000000u)
+            valid = 0;
+    }
+    if (valid) {
+        if ((v & 0xFFFFC000u) != 0xE0000000u)
+            valid = 0;
+    }
+    if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x4d, lbl_80489DFF + 0x12, (const char *)self);
     for (i = 0; i < ((int *)self)[4]; i++) {
         ((unsigned short *)(((unsigned int *)self)[5]))[i] = 0x8000;
@@ -205,35 +231,17 @@ float fn_80302A2C(unsigned char *self);
 #pragma inline_depth off
 float fn_80302A20(unsigned char *self)
 {
-    unsigned long v = (unsigned long)self;
     int i;
-    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
-    if ((v & 0xFF000000) != 0x80000000 && (v & 0xFF800000) != 0x81000000) {
-        b10 = 0;
-    }
-    if (b10 != 0) {
-        if ((v & 0xF8000000) != 0x90000000) b9 = 0;
-    }
-    if (b9 != 0) {
-        if ((v & 0xFF000000) != 0xC0000000) b8 = 0;
-    }
-    if (b8 != 0) {
-        if ((v & 0xFF800000) != 0xC1000000) b7 = 0;
-    }
-    if (b7 != 0) {
-        if ((v & 0xF8000000) != 0xD0000000) b6 = 0;
-    }
-    if (b6 != 0) {
-        if ((v & 0xFFFFC000) != 0xE0000000) b5 = 0;
-    }
-    if (b5 == 0) {
+    if (!IsValidPtrAT(self)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x11e, lbl_80489DFF + 0x12, (const char *)self);
     }
     for (i = 0; i < *(int *)(self + 0x18); i++) {
-        char *obj = *(char **)(*(char **)(self + 0x1c) + i * 4);
+        int idx;
+        void *obj = *(void **)(*(char **)(self + 0x1c) + i * 4);
         if (obj != 0) {
-            (*(void (**)(char *))(*(char **)obj + 0x20))(obj);
+            (*(void (**)(void *))(*(char **)obj + 0x20))(obj);
         }
+        idx = i + 1;
     }
     return lbl_8055E3B0;
 }
@@ -259,6 +267,35 @@ float fn_80302D20(void* self)
         }
     }
     return lbl_8055E3B4;
+}
+
+void fn_8030306C(unsigned char *self)
+{
+    unsigned long v = (unsigned long)self;
+    int i;
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1, b11 = 1;
+    if ((v & 0xFF000000) != 0x80000000) b5 = 0;
+    if ((v & 0xFF800000) != 0x81000000) b10 = 0;
+    if (b10 != 0)
+        if ((v & 0xF8000000) != 0x90000000) b9 = 0;
+    if (b9 != 0)
+        if ((v & 0xFF000000) != 0xC0000000) b8 = 0;
+    if (b8 != 0)
+        if ((v & 0xFF800000) != 0xC1000000) b7 = 0;
+    if (b7 != 0)
+        if ((v & 0xF8000000) != 0xD0000000) b6 = 0;
+    if (b6 != 0)
+        if ((v & 0xFFFFC000) != 0xE0000000) b5 = 0;
+    if (b5 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x172, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    for (i = 0; i < *(int *)(self + 0x18); i++) {
+        char *p = *(char **)(*(char **)(self + 0x1c) + i * 4);
+        if (p != 0) {
+            (*(void (**)(void *, int))(*(char **)p + 0x34))(p, 0);
+        }
+    }
+    fn_80301450(self);
 }
 
 #pragma pop
@@ -352,15 +389,6 @@ public:
 #pragma use_lmw_stmw on
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-typedef struct G3dObjVtDes {
-    char pad[0x34];
-    void (*dtor)(void *pThis, int flag);
-} G3dObjVtDes;
-typedef struct G3dObjDes {
-    G3dObjVtDes *mpVt;
-} G3dObjDes;
-#undef G3dObjDes
-#define G3dObjDes G3dObjDes
 #pragma pop
 
 // --- auto/text_803031C4.c
