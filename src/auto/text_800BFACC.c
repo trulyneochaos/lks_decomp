@@ -6,8 +6,8 @@
 extern char *fn_80059AB4(void);
 extern char *fn_8008FEC8(void *, int);
 extern char *fn_800BFE90(char *);
-extern void *fn_800733DC(unsigned long, void *);
-extern void fn_8007347C(void *, void *);
+extern char *fn_800733DC(unsigned long, void *);
+extern char *fn_8007347C(char *, char *);
 extern void fn_803C7660(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern int fn_8008FBA8(void *, void *);
