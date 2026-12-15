@@ -158,6 +158,14 @@ char *fn_8028DFE0(S8028DFE0 *self, unsigned int i)
 
 // --- auto/text_8028E04C.c
 #pragma push
+typedef struct S8028E04C_vt { char pad[8]; int (*f08)(void *); int (*f0c)(void *, int); } S8028E04C_vt;
+typedef struct S8028E04C_o { S8028E04C_vt *vt; } S8028E04C_o;
+typedef struct S8028E04C {
+    char pad[0x10];
+    S8028E04C_o *a10;
+    S8028E1A4_tbl *a14;
+    S8028E04C_o *a18;
+} S8028E04C;
 
 #pragma pop
 
