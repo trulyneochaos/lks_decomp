@@ -9,7 +9,7 @@ extern void fn_802CC0A0(void);
 extern int fn_8022F584(void);
 extern int fn_802CA564(void);
 extern unsigned int fn_802B7D48(void);
-extern void OSReport(const char*, int, int, int, char*, int, int);
+extern void OSReport(const char*, ...);
 extern void fn_8005FE94(int);
 extern int fn_8019BDF8(void);
 extern int fn_80238E18(int, int);
