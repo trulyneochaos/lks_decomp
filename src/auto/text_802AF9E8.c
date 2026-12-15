@@ -10,6 +10,7 @@ extern char lbl_8055D5AC[];
 extern char lbl_8055D5AD[];
 extern char lbl_805566B8[];
 extern void *lbl_80557B38;
+
 #pragma push
 #pragma use_lmw_stmw on
 void fn_802AF9E8(char *self)
