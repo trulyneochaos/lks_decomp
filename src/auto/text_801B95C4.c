@@ -33,6 +33,7 @@ typedef struct {
     float m0;
     char m1[0x30];
     A34 m4[2];
+    char m2[0x64];
     S801B97A4 s;
     char pad170[0x18];
     S801B9858 t[2];
