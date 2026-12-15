@@ -11,28 +11,18 @@ static inline void CheckValidLight(void *p)
 {
     unsigned int r = (unsigned int)p;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
-    if ((((r & 0xFF000000) == 0x80000000) || ((r & 0xFF800000) == 0x7F000000))) ok1 = 0;
-    if (ok1 == 0) return;
-    if ((r & 0xF8000000) == 0x70000000) {
-        ok2 = 0;
-    }
-    if (ok2 == 0) return;
-    if ((r & 0xF0000000) == 0x40000000) {
-        ok3 = 0;
-    }
-    if (ok3 == 0) return;
-    if ((r & 0xFF800000) == 0x3F000000) {
-        ok4 = 0;
-    }
-    if (ok4 == 0) return;
-    if ((r & 0xF8000000) == 0x30000000) {
-        ok5 = 0;
-    }
-    if (ok5 == 0) return;
-    if ((r & 0xFFFFC000) == 0x20000000) {
-        ok6 = 0;
-    }
-    if (ok6 == 0) return;
+    ok1 = ((r & 0xFF000000) == 0x80000000) || ((r & 0xFF800000) == 0x7F000000);
+    if (!ok1) return;
+    ok2 = (r & 0xF8000000) == 0x70000000;
+    if (ok2) return;
+    ok3 = (r & 0xF0000000) == 0x40000000;
+    if (ok3) return;
+    ok4 = (r & 0xFF800000) == 0x3F000000;
+    if (ok4) return;
+    ok5 = (r & 0xF8000000) == 0x30000000;
+    if (ok5) return;
+    ok6 = (r & 0xFFFFC000) == 0x20000000;
+    if (ok6) return;
     Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
 }
 
