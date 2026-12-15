@@ -3,26 +3,35 @@
 #pragma cplusplus on
 static inline int ok_v9(unsigned int v)
 {
-    int ok = 1;
+    int a0, a1, a2, a3, a4, a5;
+    a0 = 1;
+    a1 = 1;
+    a2 = 1;
+    a3 = 1;
+    a4 = 1;
+    a5 = 1;
     if ((v & 0xff000000) != 0x80000000) {
-        if ((v & 0xff800000) != 0x81000000) ok = 0;
+        if ((v & 0xff800000) != 0x81000000) a0 = 0;
     }
-    if (!ok) {
-        if ((v & 0xf8000000) != 0x90000000) ok = 0;
+    if (a0 != 0) {
+        if ((v & 0xf8000000) != 0x90000000) a1 = 0;
     }
-    if (!ok) {
-        if ((v & 0xff000000) != 0xc0000000) ok = 0;
+    if (a1 != 0) {
+        if ((v & 0xff000000) != 0xc0000000) a2 = 0;
     }
-    if (!ok) {
-        if ((v & 0xff800000) != 0xc1000000) ok = 0;
+    if (a2 != 0) {
+        if ((v & 0xff800000) != 0xc1000000) a3 = 0;
     }
-    if (!ok) {
-        if ((v & 0xf8000000) != 0xd0000000) ok = 0;
+    if (a3 != 0) {
+        if ((v & 0xf8000000) != 0xd0000000) a4 = 0;
     }
-    if (!ok) {
-        if ((v & 0xffffc000) != 0xe0000000) ok = 0;
+    if (a4 != 0) {
+        if ((v & 0xffffc000) != 0xe0000000) a5 = 0;
     }
-    return ok;
+    if (a5 != 0) {
+        return 1;
+    }
+    return 0;
 }
 #pragma cplusplus reset
 
@@ -36,11 +45,10 @@ extern float lbl_8055BAE8;
 extern float lbl_8055BAEC;
 extern char lbl_804976A7[];
 extern char lbl_80497674[];
+#pragma cplusplus on
 extern "C" void fn_801C1E50(char *self)
 {
     float h;
-    unsigned int v;
-    short ok9, ok8, ok7, ok6, ok5, ok4;
 
     *(int *)(self + 4) = 0;
     *(short *)(self + 8) = 0;
@@ -48,32 +56,7 @@ extern "C" void fn_801C1E50(char *self)
     *(float *)(self + 0xc) = lbl_8055BAE0;
     *(float *)(self + 0xb4) = lbl_8055BAE4;
     h = GetFontHeight__Q34nw4r2ut10CharWriterCFv(self + 0x10);
-    v = (unsigned int)(self + 0x10);
-    ok9 = 1;
-    ok8 = 1;
-    ok7 = 1;
-    ok6 = 1;
-    ok5 = 1;
-    ok4 = 1;
-    if ((v & 0xff000000) != 0x80000000) {
-        if ((v & 0xff800000) != 0x81000000) ok9 = 0;
-    }
-    if (ok9 != 0) {
-        if ((v & 0xf8000000) != 0x90000000) ok8 = 0;
-    }
-    if (ok8 != 0) {
-        if ((v & 0xff000000) != 0xc0000000) ok7 = 0;
-    }
-    if (ok7 != 0) {
-        if ((v & 0xff800000) != 0xc1000000) ok6 = 0;
-    }
-    if (ok6 != 0) {
-        if ((v & 0xf8000000) != 0xd0000000) ok5 = 0;
-    }
-    if (ok5 != 0) {
-        if ((v & 0xffffc000) != 0xe0000000) ok4 = 0;
-    }
-    if (ok4 == 0) {
+    if (!ok_v9((unsigned int)(self + 0x10))) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804976A7, 0x5d, lbl_80497674, self + 0x10);
     }
     *(float *)(self + 0x64) = lbl_8055BAE8 * h;
