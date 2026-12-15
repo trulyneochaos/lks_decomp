@@ -12,29 +12,25 @@ typedef struct Vec {
 } Vec;
 static inline void vec_remove_hi(Vec *v, unsigned int val)
 {
-    unsigned int n = v->count;
     int idx = -1;
     int i;
-    unsigned int *q;
-    for (i = 0, q = v->data; i < (int)n; i++, q++) {
-        if (*q == val)
-            goto found;
-    }
-    idx = -1;
-found:
-    if (idx < 0)
-        return;
-    if ((unsigned int)idx >= n)
-        return;
-    {
-        unsigned int *p = v->data + idx;
-        int k;
-        for (k = idx; k < (int)(n - 1); k++) {
-            *p = p[1];
-            p++;
+    for (i = 0; i < (int)v->count; i++) {
+        if (v->data[i] == val) {
+            idx = i;
+            break;
         }
     }
-    v->count = n - 1;
+    if (idx < 0)
+        return;
+    if ((unsigned int)idx >= v->count)
+        return;
+    {
+        int k;
+        for (k = idx; k < (int)v->count - 1; k++) {
+            v->data[k] = v->data[k + 1];
+        }
+    }
+    v->count = v->count - 1;
 }
 static inline void vec_remove(Vec *v, unsigned int val)
 {
