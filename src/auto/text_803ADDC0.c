@@ -1390,7 +1390,7 @@ typedef struct DVDErrorInfo {
 extern DVDErrorInfo CancelCallback;
 extern DVDErrorInfo CancelCallback;
 extern int DVDLowClearCoverInterrupt(int);
-extern void DVDLowSetMaximumRotation(int, void (*)(void));
+extern int DVDLowSetMaximumRotation(int);
 void cbForStateDownRotation(void);
 extern unsigned int OSGetTick(void);
 extern void DVDLowStopMotor(int, int, void (*)(void));
