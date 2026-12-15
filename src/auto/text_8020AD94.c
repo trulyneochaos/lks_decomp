@@ -1,6 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    char *unk0;
+    unsigned char count;
+    char *array;
+} Unk8020AD94;
 extern char lbl_804744A1[];
 extern char *lbl_805579B0;
 extern char *lbl_805579B8;
