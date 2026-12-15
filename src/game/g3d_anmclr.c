@@ -79,11 +79,17 @@ extern char lbl_80488F9C[];
 #pragma use_lmw_stmw on
 unsigned long fn_802FA3EC(const void *self, int idx)
 {
-    if (!IsValidPtr(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x36, lbl_80488FE7 + 0xf, self);
-    if (idx > *(int *)((char *)self + 0x10) - 1)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x37, lbl_80488FE7 + 0x42, idx);
-    return (unsigned short)((*(unsigned short **)((char *)self + 0x14))[idx]) == 0;
+  int new_var;
+  if (!IsValidPtr(self))
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x36, lbl_80488FE7 + 0xf, self);
+  }
+  if (idx > ((*((int *) (((char *) self) + 0x10))) - 1))
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x37, lbl_80488FE7 + 0x42, idx);
+  }
+  new_var = ((unsigned short) (*((unsigned short **) (((char *) self) + 0x14)))[idx]) == 0;
+  return new_var;
 }
 typedef unsigned short u16;
 void fn_802FA544(u8 *self)
@@ -129,17 +135,27 @@ void *fn_802FA958(void)
 }
 
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_802FA964(unsigned char *self, int arg)
 {
+    const char *name;
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x6a, lbl_80488FE7 + 0xf, self);
-    Warning__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x70, lbl_80488FE7 + 0xfc, arg,
-                ((const char *(*)(unsigned char *))(*(void ***)self)[6])(self));
+    name = ((const char *(*)(unsigned char *))(*(void ***)self)[6])(self);
+    Warning__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x70, lbl_80488FE7 + 0xfc, arg, name);
     return 0;
 }
-
-#pragma pop
-
+#pragma inline_depth off
+const char *fn_802FAAB0(unsigned char *self)
+{
+    const char *name;
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x78, lbl_80488FE7 + 0xf, self);
+    name = (*(const char *(*)(unsigned char *))(*(void ***)self + 6))(self);
+    Warning__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x7e, lbl_80488FE7 + 0x13b, name);
+    return name;
+}
 // --- auto/text_802FA964.c
 #pragma push
 #pragma optimize_for_size on
@@ -211,7 +227,22 @@ static inline int IsValidPtr2(const void *p)
 
 // --- auto/text_802FB6D8.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_80488FE7[];
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned long u32;
+static inline int IsValidPtr3(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
+extern float lbl_8055E380;
+extern int __fpclassifyf(float);
+void fn_802FC0EC(unsigned char *self);
 #pragma pop
 
 // --- auto/text_802FB874.c
