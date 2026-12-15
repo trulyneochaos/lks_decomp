@@ -145,6 +145,24 @@ float fn_8030B69C(unsigned char *self)
     return ((float *)(self + 0x1c))[0];
 }
 
+extern float lbl_8055E3E0;
+extern float lbl_80556A68[];
+typedef void (*ObjFn)(void *self, int a, int b);
+void fn_8030B7B0(u8 *self)
+{
+    float (*fn)(float, float, float);
+    float tmp;
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x27c, lbl_8048AC40 + 0xf, self);
+    if (((float *)(self + 0x1c))[0] != lbl_8055E3E0) {
+        fn = *(float (**)(float, float, float))(self + 0x28);
+        tmp = fn(((float *)(self + 0x18))[0], ((float *)(self + 0x1c))[0] * lbl_80556A68[0],
+                 ((float *)(self + 0x20))[0]);
+        ((float *)(self + 0x18))[0] = tmp;
+    }
+    (*(ObjFn *)(*(u8 **)(*(u8 **)self + 0xc)))(self, 8, 0);
+}
+
 float fn_8030B414(unsigned char *self)
 {
     if (!IsValidPtr(self))
@@ -208,6 +226,8 @@ typedef struct Res_8030C050 {
     u32 numFrames;
     unsigned short *constFlags;
 } Res_8030C050;
+#pragma pop
+#pragma push
 extern char lbl_8048AC40[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern unsigned long fn_80337004(void *);
