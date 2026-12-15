@@ -70,6 +70,22 @@ public:
 
 #pragma pop
 
+// --- auto/text_80308F90.c
+#pragma push
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+typedef unsigned long u32;
+#pragma inline_depth off
+static inline int IsValidPtrIf(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
+#pragma pop
+
 // --- auto/text_803060EC.c
 #pragma push
 extern char lbl_8048A448[];
