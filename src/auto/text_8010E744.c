@@ -15,9 +15,9 @@ struct Node8010E744 {
     unsigned char count;
     char pad21[0x24 - 0x21];
     void *arr;
+    Node8010E744 *head;
     void *field_20;
     char pad24[0x74 - 0x24];
-    Node8010E744 *head;
     Node8010E744 *cur;
     unsigned short n;
     char pad7e[0x80 - 0x7e];
