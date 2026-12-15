@@ -2,6 +2,17 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+#pragma cplusplus on
+struct G3dChild {
+    virtual void unk08() = 0;
+    virtual void unk0C() = 0;
+    virtual void unk10() = 0;
+    virtual void unk14() = 0;
+    virtual void unk18() = 0;
+    virtual void unk20() = 0;
+    virtual void unk24() = 0;
+    virtual void unk28(float) = 0;
+};
 extern int __fpclassifyf(float);
 extern char lbl_8048869B[];
 typedef struct Bits { unsigned int f0 : 1; unsigned int f1 : 1; unsigned int f2 : 6; unsigned int f3 : 8; unsigned int f4 : 8; unsigned int f5 : 8; } Bits;
