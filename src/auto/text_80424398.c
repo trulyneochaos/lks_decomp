@@ -2966,34 +2966,36 @@ int WUDiClearUnregisteredDevice(void)
     unsigned char *dev;
     void *info;
     int level;
+    int ret = 2;
 
-    if (wcb[0xe] != 0)
-        return 2;
-    for (i = 0; i < 16; i++) {
-        level = OSDisableInterrupts();
-        if (i >= 0 && i < 10)
-            dev = wcb + i * 0x60 + 0xe4;
-        else
-            dev = wcb + (i - 10) * 0x60 + 0x4a4;
-        OSRestoreInterrupts(level);
-        if (dev[0x59] != 0) {
-            if (dev[0x5c] == 1) {
-                wcb[0xe] = 3;
-                BTM_DeleteStoredLinkKey(dev + 0x40, (int)WUDStoredLinkKeyCallback);
-                dev[0x5c] = 0;
-                return 2;
-            }
-            if (dev[0x5c] != 3) {
-                info = WUDiGetDevInfo(dev + 0x40);
-                if (info != 0) {
-                    level = OSDisableInterrupts();
-                    memset(info, 0, 0x60);
-                    OSRestoreInterrupts(level);
+    if (wcb[0xe] == 0) {
+        for (i = 0; i < 16; i++) {
+            level = OSDisableInterrupts();
+            if (i >= 0 && i < 10)
+                dev = wcb + i * 0x60 + 0xe4;
+            else
+                dev = _wcb + 0x4a4 + (i - 10) * 0x60;
+            OSRestoreInterrupts(level);
+            if (dev[0x59] != 0) {
+                if (dev[0x5c] == 1) {
+                    wcb[0xe] = 3;
+                    BTM_DeleteStoredLinkKey(dev + 0x40, (int)WUDStoredLinkKeyCallback);
+                    dev[0x5c] = 0;
+                    return 2;
+                }
+                if (dev[0x5c] != 3) {
+                    info = WUDiGetDevInfo(dev + 0x40);
+                    if (info != 0) {
+                        level = OSDisableInterrupts();
+                        memset(info, 0, 0x60);
+                        OSRestoreInterrupts(level);
+                    }
                 }
             }
         }
+        ret = 3;
     }
-    return 3;
+    return ret;
 }
 
 extern void EnableStackHandler(void);
@@ -3343,6 +3345,19 @@ void install_patch_cb(int a)
     return;
   }
   BTM_DeviceReset((unsigned int) reset_again_cb);
+}
+
+static inline unsigned char *WUDiGetDevByIdx(int idx)
+{
+    unsigned char *base = _wcb;
+    unsigned char *r;
+    int level = OSDisableInterrupts();
+    if (idx >= 0 && idx < 10)
+        r = base + idx * 0x60 + 0xe4;
+    else
+        r = base + (idx - 10) * 0x60 + 0x4a4;
+    OSRestoreInterrupts(level);
+    return r;
 }
 
 void* WUDiGetDevInfo(void* key)
