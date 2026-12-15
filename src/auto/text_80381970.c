@@ -31,7 +31,7 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_80389324(void *, void *);
 extern void fn_803883E4(void *, void *);
 
-static inline AnimLink *findLink(AnimLink *link, Anim *anim)
+static AnimLink *findLink(AnimLink *link, Anim *anim)
 {
     if (link == 0) {
         AnimLink *base = (AnimLink *)*(void **)((char *)anim + 0x18);
