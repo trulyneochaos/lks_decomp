@@ -54,7 +54,7 @@ typedef struct { float angle, value; } TrigEntry;
 extern TrigEntry lbl_804D3520[];
 extern float lbl_80495E40[];
 extern float lbl_80495E44[];
-typedef struct { float x, y, z, a, b, c, d; } ColorWheelHdr;
+typedef struct { float x, y, z, a, b, c, d, e, f, g; } ColorWheelHdr;
 typedef struct { float key, scale; } ColorWheelEntry;
 extern ColorWheelEntry lbl_804D4530[];
 
@@ -268,18 +268,18 @@ unsigned int fn_8044B36C(const void *self);
 
 float fn_80447FA8(float x, float y)
 {
+    ColorWheelHdr *h = (ColorWheelHdr *)lbl_80495E40;
     float f0;
     float f3;
     float f4;
     int r0;
 
-    f0 = lbl_80495E40[1];
-    if (f0 == y && f0 == x) {
-        x = f0;
+    if (h->y == y && h->y == x) {
+        x = h->y;
         goto out;
     }
 
-    f4 = lbl_80495E40[1];
+    f4 = h->y;
     if (y > f4) {
         if (x > f4) {
             if (y > x) {
@@ -287,7 +287,7 @@ float fn_80447FA8(float x, float y)
                 r0 = 0;
             } else {
                 f3 = x;
-                f4 = lbl_80495E40[3];
+                f4 = h->z;
                 x = y;
                 r0 = 1;
             }
@@ -298,7 +298,7 @@ float fn_80447FA8(float x, float y)
                 r0 = 1;
             } else {
                 f3 = x;
-                f4 = lbl_80495E40[5];
+                f4 = h->c;
                 x = y;
                 r0 = 0;
             }
@@ -308,11 +308,11 @@ float fn_80447FA8(float x, float y)
             f0 = -y;
             if (f0 > x) {
                 f3 = f0;
-                f4 = lbl_80495E40[6];
+                f4 = h->d;
                 r0 = 1;
             } else {
                 f3 = x;
-                f4 = lbl_80495E40[3];
+                f4 = h->z;
                 x = f0;
                 r0 = 0;
             }
@@ -321,11 +321,11 @@ float fn_80447FA8(float x, float y)
             x = -x;
             if (f0 > x) {
                 f3 = f0;
-                f4 = lbl_80495E40[7];
+                f4 = h->a;
                 r0 = 0;
             } else {
                 f3 = x;
-                f4 = lbl_80495E40[5];
+                f4 = h->c;
                 x = f0;
                 r0 = 1;
             }
@@ -333,12 +333,12 @@ float fn_80447FA8(float x, float y)
     }
 
     if (r0) {
-        float t = (x / f3) * lbl_80495E40[2];
+        float t = (x / f3) * h->x;
         int idx = (int)t & 0xffff;
         float frac = t - (float)idx;
         x = f4 - (lbl_804D4530[idx].key + frac * lbl_804D4530[idx].scale);
     } else {
-        float t = (x / f3) * lbl_80495E40[2];
+        float t = (x / f3) * h->x;
         int idx = (int)t & 0xffff;
         float frac = t - (float)idx;
         x = f4 + (lbl_804D4530[idx].key + frac * lbl_804D4530[idx].scale);
