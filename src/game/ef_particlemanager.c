@@ -175,6 +175,58 @@ void fn_803770D0(void) {}
 extern void PSMTXMultVec(const void *mtx, const float *src, float *dst);
 extern float PSVECMag(const float *v);
 extern char lbl_804F0B38[];
+extern const float lbl_8055ECB0;
+extern const float lbl_8055ECB4;
+
+static int fn_803770D4_check(unsigned int a)
+{
+    int r5 = 1;
+    int r6 = 1;
+    int r7 = 1;
+    int r8 = 1;
+    int r9 = 1;
+    int r10 = 1;
+
+    if ((a & 0xFF000000) != 0x80000000 && (a & 0xFF800000) != 0x81000000)
+        r10 = 0;
+    if (r10 != 0) goto chk2;
+    if ((a & 0xF8000000) != 0x90000000)
+        r9 = 0;
+chk2:
+    if (r9 != 0) goto chk3;
+    if ((a & 0xFF000000) != 0x40000000)
+        r8 = 0;
+chk3:
+    if (r8 != 0) goto chk4;
+    if ((a & 0xFF800000) != 0x3F000000)
+        r7 = 0;
+chk4:
+    if (r7 != 0) goto chk5;
+    if ((a & 0xF8000000) != 0x30000000)
+        r6 = 0;
+chk5:
+    if (r6 != 0) goto chk6;
+    if ((a & 0xFFFFC000) != 0x20000000)
+        r5 = 0;
+chk6:
+    return r5;
+}
+
+static void fn_803770D4_scale(unsigned char *c, char *self)
+{
+    c[0] = (unsigned char)((c[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
+    c[1] = (unsigned char)((c[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
+    c[2] = (unsigned char)((c[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
+    c[3] = (unsigned char)((c[3] * (unsigned char)self[0x70] + 0x80) >> 8);
+}
+
+static void fn_803770D4_lerp(unsigned char *c, char *self, int t)
+{
+    c[0] = (unsigned char)((((((unsigned char)self[0x71] << 8) + t * ((unsigned char)self[0x6d] - (unsigned char)self[0x71])) & 0xffff) * c[0] + 0x80) >> 16);
+    c[1] = (unsigned char)((((((unsigned char)self[0x72] << 8) + t * ((unsigned char)self[0x6e] - (unsigned char)self[0x72])) & 0xffff) * c[1] + 0x80) >> 16);
+    c[2] = (unsigned char)((((((unsigned char)self[0x73] << 8) + t * ((unsigned char)self[0x6f] - (unsigned char)self[0x73])) & 0xffff) * c[2] + 0x80) >> 16);
+    c[3] = (unsigned char)((((((unsigned char)self[0x74] << 8) + t * ((unsigned char)self[0x70] - (unsigned char)self[0x74])) & 0xffff) * c[3] + 0x80) >> 16);
+}
 
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
