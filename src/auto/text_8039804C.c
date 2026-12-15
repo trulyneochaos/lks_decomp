@@ -1983,8 +1983,9 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
         FontDataAnsi_80557D9C = (unsigned short*)font;
         size = ReadFont(font, 0);
         if (size != 0) {
-            FontDataSjis_80557D98 = (unsigned short*)((unsigned char*)font + size);
-            size += ReadFont((void*)((unsigned char*)font + size), 1);
+                    unsigned short* sjis = (unsigned short*)((unsigned char*)FontDataAnsi_80557D9C + size);
+        FontDataSjis_80557D98 = sjis;
+        size += ReadFont((OSFontHeader*)sjis, 1);
         }
         break;
     default:
@@ -2040,7 +2041,7 @@ unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2
 
 #pragma push
 #pragma optimize_for_size on
-const char* OSGetFontTexture(const char* string, void** image, unsigned short* x, unsigned short* y, unsigned short* width)
+const char* OSGetFontTexture(const char* string, void** image, int* x, int* y, int* width)
 {
     const char* next;
     unsigned short enc = FontEncode;
@@ -2068,8 +2069,8 @@ const char* OSGetFontTexture(const char* string, void** image, unsigned short* x
     cell = index / (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c));
     *image = font + *(int*)(font + 0x24) + *(int*)(font + 0x14) * cell;
     row = (index - cell * (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c))) / *(unsigned short*)(font + 0x1a);
-    *x = (unsigned short)(row % *(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x10));
-    *y = (unsigned short)(cell * *(unsigned short*)(font + 0x12));
+    *x = (row - (row / *(unsigned short*)(font + 0x1a)) * *(unsigned short*)(font + 0x1a)) * *(unsigned short*)(font + 0x1a);
+    *y = cell * *(unsigned short*)(font + 0x12);
     if (width)
         *width = font[*(unsigned short*)(font + 0x22) + index];
     return next;
