@@ -18,6 +18,7 @@ struct SoundThreadLock80284310 {
     SoundThreadLock80284310() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
     ~SoundThreadLock80284310() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 };
+#define ETHREADLOCK80284310(name) struct SoundThreadLock80284310 name
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
