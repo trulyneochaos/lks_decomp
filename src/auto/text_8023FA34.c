@@ -2,13 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
     unsigned int unk00;
-    unsigned short pad[0xa];
-    unsigned short unk18;
-    unsigned short pad2[0x3];
+    unsigned char pad04[4];
+    unsigned short unk08;
+    unsigned char pad0a[0x16];
+    unsigned short unk20;
     unsigned short unk22;
-    unsigned char pad3[4];
+    unsigned int unk24;
     unsigned int unk28;
-    unsigned char pad4[0x20];
+    unsigned char pad2c[0xc];
 } Entry;
 
 typedef struct {
