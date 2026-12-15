@@ -340,6 +340,8 @@ void fn_80306FE8(char *self)
 }
 extern float lbl_8055E3C0;
 #pragma optimize_for_size on
+#pragma inline_depth off
+
 float fn_803072E4(unsigned char *self)
 {
     int i;
@@ -356,28 +358,20 @@ float fn_803072E4(unsigned char *self)
 #pragma inline_depth off
 extern float lbl_8055E3C4;
 #pragma inline_depth off
-#pragma optimize_for_size on
 void fn_803075E4(unsigned char *self)
 {
     int i;
-    int b = 1;
-    unsigned int v = (unsigned int)self;
-    if (!((v & 0xff000000) == 0x80000000 ||
-          (v & 0xff800000) == 0x81000000 ||
-          (v & 0xf8000000) == 0x90000000 ||
-          (v & 0xff000000) == 0xc0000000 ||
-          (v & 0xff800000) == 0xc1000000 ||
-          (v & 0xf8000000) == 0xd0000000 ||
-          (v & 0xffffc000) == 0xe0000000)) {
-        if ((v & 0x1FF) == 0x100) b = 0;
-        if (b && (v & 0xFF800000) == 0x7F000000) b = 0;
-        if (b && (v & 0xF8000000) == 0x70000000) b = 0;
-        if (b && (v & 0xFF000000) == 0x40000000) b = 0;
-        if (b && (v & 0xFF800000) == 0x3F000000) b = 0;
-        if (b && (v & 0xF8000000) == 0x30000000) b = 0;
-        if (b && (v & 0xFFC00000) == 0x20000000) b = 0;
-    }
-    if (b) {
+    int v6 = 1, v5 = 1, v4 = 1, v3 = 1, v2 = 1, v1 = 1;
+    unsigned int id = (unsigned int)self;
+
+    if (!((id & 0xff000000u) == 0x80000000u) && !((id & 0xff800000u) == 0x81000000u)) v1 = 0;
+    if (!(v1) && !((id & 0xf8000000u) == 0x90000000u)) v2 = 0;
+    if (!(v2) && !((id & 0xff000000u) == 0xc0000000u)) v3 = 0;
+    if (!(v3) && !((id & 0xff800000u) == 0xc1000000u)) v4 = 0;
+    if (!(v4) && !((id & 0xf8000000u) == 0xd0000000u)) v5 = 0;
+    if (!(v5) && !((id & 0xffffc000u) == 0xe0000000u)) v6 = 0;
+    if (!v6) v6 = 1;
+    if (!v1 || !v2 || !v3 || !v4 || !v5 || !v6) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x13f, lbl_8048A4CF + 0x12, self);
     }
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
