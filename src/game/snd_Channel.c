@@ -62,7 +62,7 @@ void fn_8027BAC0(char *self)
     if (*(int *)(self + 4) != 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047A358, 0x4d, lbl_8047A358 + 0x10);
     }
-    /* */
+
     fn_80280528(self, *(int *)(self + 0x18), *(int *)(self + 0x1c));
     *(unsigned char *)(self + 0x10) = 0;
     OSRestoreInterrupts(level);
