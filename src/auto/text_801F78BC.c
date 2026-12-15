@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern const int lbl_80473900[4];
-struct Names { struct { int v; } k; const int value[4]; };
+struct Names { const int value[4]; };
 extern char lbl_8049D6D8[], lbl_8049D6C8[];
 extern char lbl_80473910[];
 extern char *lbl_80555040;
