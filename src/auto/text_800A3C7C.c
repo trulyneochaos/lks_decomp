@@ -11,7 +11,13 @@ typedef struct {
 
 typedef struct {
     unsigned short idx[3];  /* 0x0 */
+    unsigned char pad[2];   /* 0x6 */
 } Face3;
+
+typedef struct {
+    unsigned short idx[3];  /* 0x0 */
+    unsigned char pad[2];   /* 0x6 */
+} Face3x;
 
 typedef struct {
     Vec2 a;   /* 0x0 */
@@ -67,56 +73,49 @@ int fn_800A3C7C(UnkA *self, Vec3 *pos, Rect2 *rc, Vec3 *out, Vec3 *out2, Vec3 *o
     int i;
     int found;
     int best;
-    Tri2 triA;
+    Tri2 local;
     Tri2 triB;
     Tri2 triC;
     Tri2 triD;
     Vec3 tmp;
     Vec3 d;
     Face3 *f;
-    float x, y, z;
+    Vec3 *v;
 
     if (self->v == 0) {
         return 0;
     }
-    triA.a.x = self->v->x;
-    triA.a.y = self->v->y;
-    triA.b.x = rc->a.x;
-    triA.b.y = rc->a.y;
-    triA.c.x = rc->b.x;
-    triA.c.y = rc->b.y;
-    triB.a.x = rc->a.x;
-    triB.a.y = rc->a.y;
-    triC.a.x = rc->a.x;
-    triC.a.y = rc->a.y;
-    triD.a.x = rc->a.x;
-    triD.a.y = rc->a.y;
-    if (!fn_800A7B60(&triA, &triB, &triC, &triD)) {
+    v = (Vec3 *)((char *)self + 8);
+    local.a.x = rc->a.x;
+    local.a.y = rc->b.y;
+    local.b.x = v->x;
+    local.b.y = v->y;
+    local.c.x = v->x;
+    local.c.y = v->y;
+    if (!fn_800A7B60(&triB, &triC, &triD, &local)) {
         return 0;
     }
     found = 0;
     f = self->faces;
-    if (f != 0) {
-        best = 0;
-        for (i = 0; i < self->num; i++, f++) {
-            if (out2 != 0 && fn_800A7830(pos, &triD, &triC, &tmp)) {
-                x = tmp.x - pos->x;
-                y = tmp.y - pos->y;
-                z = tmp.z - pos->z;
-                d.x = x;
-                d.y = y;
-                d.z = z;
-                if (PSVECMag(&d) < lbl_80559258) {
-                    out->x = tmp.x;
-                    out->y = tmp.y;
-                    out->z = tmp.z;
-                    if (out2 != 0) {
-                        out2->x = tmp.x;
-                        out2->y = tmp.y;
-                        out2->z = tmp.z;
-                    }
-                    found = 1;
+    best = 0;
+    if (f == 0) {
+        return 0;
+    }
+    for (i = 0; i < self->num; i++, f++) {
+        if (out2 != 0 && fn_800A7830(pos, &local, rc, &tmp)) {
+            d.x = tmp.x - pos->x;
+            d.y = tmp.y - pos->y;
+            d.z = tmp.z - pos->z;
+            if (PSVECMag(&d) < lbl_80559258) {
+                out->x = tmp.x;
+                out->y = tmp.y;
+                out->z = tmp.z;
+                if (out2 != 0) {
+                    out2->x = tmp.x;
+                    out2->y = tmp.y;
+                    out2->z = tmp.z;
                 }
+                found = 1;
             }
         }
     }
