@@ -13,6 +13,23 @@ extern int fn_801C7C0C();
 extern int fn_801C4070(int, int);
 extern void fn_801C2FC8(int, int);
 
+static inline int getArgS(int type, int ok, int val)
+{
+    if (type == ok) {
+        return val;
+    } else {
+        NameTbl t = lbl_8046D360;
+        char buf[0x40];
+        sprintf(buf, lbl_8049D6D8, t.n[type]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        return 0;
+    }
+}
+
 static inline int getArg(int type, int ok, int val)
 {
     if (type == ok) {
