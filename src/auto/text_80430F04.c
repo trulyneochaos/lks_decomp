@@ -4294,24 +4294,24 @@ static char **seqSlotList(char *base, int id)
         return (char **)(base + 0x1433c);
     return (char **)(base + 0x14334);
 }
-static void seqUnlink(char *p, char **slot)
-{
-    HBMSEQSetState(p, 0);
-    HBMSEQRemoveSequence(p);
-    p[0x2e1c] = 0;
-    if (*(char **)(p + 0x2e24) == 0) {
-        slot[0] = *(char **)(p + 0x2e20);
-    } else {
-        *(char **)(*(char **)(p + 0x2e24) + 0x2e20) = *(char **)(p + 0x2e20);
+#define seqUnlink(p, s) \
+    { \
+        HBMSEQSetState(p, 0); \
+        HBMSEQRemoveSequence(p); \
+        (p)[0x2e1c] = 0; \
+        if (*(char **)((p) + 0x2e24) == 0) { \
+            (s)[0] = *(char **)((p) + 0x2e20); \
+        } else { \
+            *(char **)(*(char **)((p) + 0x2e24) + 0x2e20) = *(char **)((p) + 0x2e20); \
+        } \
+        if (*(char **)((p) + 0x2e20) == 0) { \
+            (s)[1] = *(char **)((p) + 0x2e24); \
+        } else { \
+            *(char **)(*(char **)((p) + 0x2e20) + 0x2e24) = *(char **)((p) + 0x2e24); \
+        } \
+        *(char **)((p) + 0x2e20) = 0; \
+        *(char **)((p) + 0x2e24) = 0; \
     }
-    if (*(char **)(p + 0x2e20) == 0) {
-        slot[1] = *(char **)(p + 0x2e24);
-    } else {
-        *(char **)(*(char **)(p + 0x2e20) + 0x2e24) = *(char **)(p + 0x2e24);
-    }
-    *(char **)(p + 0x2e20) = 0;
-    *(char **)(p + 0x2e24) = 0;
-}
 void HBMSEQSetVolume(char *obj, int vol);
 extern char lbl_804D21B0[];
 void *fn_80433BFC(int id);
@@ -5342,9 +5342,8 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                     int off = *(int *)(m + 8 + j * 4);
                     char *k = m + off;
                     unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 0x8)), *(unsigned short *)(k + 0x4), *(float *)(self + 0x10));
-                    int v = (int)r;
                     unsigned char b = out[0xcf];
-                    b = (b & ~2u) | (((-v) | v) & 1) << 1;
+                    b = (b & ~2u) | (((-r) | r) & 1) << 1;
                     out[0xcf] = b;
                 }
             }
@@ -5520,24 +5519,30 @@ void *fn_80433BFC(int id)
     char **list;
     void *seq;
     int i;
+    int count;
+    char *entry;
 
-    if (id == 0x17 || id == 4 || id == 0x19)
-        list = (char **)(lbl_80554198 + 0x1433c);
-    else
-        list = (char **)(lbl_80554198 + 0x14334);
-
+    base = lbl_80554198;
+    if (id == 0x17 || id == 4 || id == 0x19) {
+        list = (char **)(base + 0x1433c);
+        count = 3;
+        entry = base + 0x14750;
+    } else {
+        list = (char **)(base + 0x14334);
+        count = 4;
+        entry = base;
+    }
     seq = 0;
-    for (i = 0; i < 4; i++) {
-        if (lbl_80554198[i * 0x2e2c + 0x2e1c] == 0) {
-            seq = lbl_80554198 + i * 0x2e2c;
-            ((unsigned char *)seq)[0x2e1c] = 1;
+    for (i = 0; i < count; i++) {
+        if (entry[0x2e1c] == 0) {
+            seq = entry;
+            entry[0x2e1c] = 1;
             break;
         }
+        entry += 0x2e2c;
     }
-    if (seq == 0) {
-        *(unsigned int *)(*list) = (unsigned int)list;
+    if (seq == 0)
         return 0;
-    }
     base = lbl_80554198;
     if (*(int *)((char *)seq + 0x2e28) == 0x17 || *(int *)((char *)seq + 0x2e28) == 4 || *(int *)((char *)seq + 0x2e28) == 0x19)
         list = (char **)(base + 0x1433c);
