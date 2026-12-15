@@ -31,32 +31,42 @@ void fn_800F4AB4(char *self)
     struct V3 v;
     char *e;
     int i;
-    int j;
     int flag;
     void *buf;
     char *res;
     u32 val;
+    u32 val2;
+    const char *s;
 
     if (*(u32 *)(self + 0x5a8) == 3) {
         fn_80100CF8(self + 0x5d8);
         e = (char *)fn_801011B8(self + 0x5d8);
         if (e != 0) {
             if (*(u32 *)(e + 4) == 0x2764) {
-                res = fn_80056288(*(int *)lbl_80557568);
-                (*(void (**)(void *, struct V3 *, char *))(*(int *)res + 0x18))(res, &v, res + 0x18);
+                res = fn_80056288(*lbl_80557568);
+                (*(void (**)(void *, struct V3 *))(*(int *)res + 0x18))(res, &v);
                 for (i = 0; i < 8; i++) {
-                    if (PSVECSquareDistance(&v, &lbl_8049BE90[i]) < lbl_8049BE90[i].z * lbl_8049BE90[i].z) {
+                    if (PSVECSquareDistance(&v, (const struct V3 *)&lbl_8049BE90[i]) <
+                        *(f32 *)((char *)lbl_8049BE90 + i * 0x40 + 0xc) *
+                        *(f32 *)((char *)lbl_8049BE90 + i * 0x40 + 0xc)) {
                         fn_801009C0(self + 0x5d8);
                         buf = fn_800FB240(self + 0x5d8);
                         if (buf != 0) {
                             flag = 0;
-                            if (*(u32 *)((char *)buf + 0xec) != 0) {
-                                for (j = 0; j < 0x10; j++) {
-                                    val = fn_80336DCC((void **)&buf);
-                                    if (j == 0) {
+                            val2 = *(u32 *)((char *)buf + 0xec);
+                            if (val2 != 0) {
+                                for (i = 0; i < 0x10; i++) {
+                                    if (i == 0) {
+                                        val = fn_80336DCC((void **)&val2);
                                         fn_801057FC(buf, &val, 1);
                                     } else {
-                                        fn_801057FC(buf, &val, 0);
+                                        val = 0;
+                                        if (*(u32 *)((char *)lbl_8049BE90 + i * 4 + 0x28) != 0) {
+                                            val = fn_80336DCC((void **)&val2);
+                                            fn_801057FC(buf, &val, 0);
+                                            continue;
+                                        }
+                                        break;
                                     }
                                 }
                             }
@@ -68,21 +78,22 @@ void fn_800F4AB4(char *self)
             if (*(s8 *)(e + 0xd) == 0) {
                 fn_801009C0(self + 0x5d8);
                 buf = fn_800FB240(self + 0x5d8);
+                s = lbl_80465228;
                 if (buf != 0) {
-                    val = 0;
-                    if (*(u32 *)((char *)buf + 0xec) != 0) {
-                        val = fn_80336DCC((void **)&buf);
-                        if (val != 0) {
-                            res = (char *)fn_80181F60((u32)fn_8005FE94(0) + 0x22030, 0x220);
-                            fn_801057FC(buf, &val, (u32)res);
+                    val2 = *(u32 *)((char *)buf + 0xec);
+                    if (val2 != 0) {
+                        val = fn_80336DCC((void **)&val2);
+                        if (val == 0) {
+                            OSReport(s + 0x45, s + 0x79, 0x3a6, lbl_80555788);
                         } else {
-                            OSReport(lbl_80465228 + 0x45, lbl_80465228 + 0x79, 0x3a6, lbl_80555788);
+                            res = (char *)fn_80181F60((u32)fn_8005FE94(0) + 0x2030 + 0x20000, 0x220);
+                            fn_801057FC(buf, &val, (u32)res);
                         }
                     } else {
-                        OSReport(lbl_80465228 + 0x45, lbl_80465228 + 0x79, 0x3aa, lbl_80555788);
+                        OSReport(s + 0x45, s + 0x79, 0x3aa, lbl_80555788);
                     }
                 } else {
-                    OSReport(lbl_80465228 + 0x45, lbl_80465228 + 0x79, 0x3ae, lbl_80555788);
+                    OSReport(s + 0x45, s + 0x79, 0x3ae, lbl_80555788);
                 }
             }
         } else {
