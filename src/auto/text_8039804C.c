@@ -114,7 +114,8 @@ extern void cbForNandClose(void);
 
 extern unsigned char __wd0;
 extern void DCFlushRange(void*, unsigned int);
-extern void DCZeroRange(void*, unsigned int);
+extern unsigned long OSGetMEM2ArenaHi(void);
+extern unsigned long OSGetMEM2ArenaLo(void);
 extern unsigned char __wd1;
 extern unsigned char __wd2;
 extern unsigned char __gp1;
@@ -2092,51 +2093,54 @@ unsigned int GetFontCode(int font, unsigned short c)
     return 0;
 }
 
-void Decode(unsigned char *p, unsigned char *d, int size)
+void Decode(unsigned char *p, unsigned char *dst, int size)
 {
-    unsigned int val;
-    unsigned int tmp;
-    unsigned int count;
-    unsigned int cnt;
+    unsigned int word = 0;
+    int bits = 0;
     int i;
-    unsigned char *s;
-    int bit;
+    int pos;
+    unsigned char *src;
+    unsigned int h;
+    unsigned int len;
+    int cnt;
+    int copy;
+    int j;
+    int n;
 
-    s = p + *(unsigned int *)(p + 0xc);
-    bit = 0;
+    pos = 0;
+    src = p + *(unsigned int *)(p + 0xc);
     for (i = 0; i < size; i++) {
-        if (bit == 0) {
-            val = *(unsigned int *)(p + 0x10);
+        if (bits == 0) {
+            word = *(unsigned int *)(p + 0x10);
             *(unsigned int *)(p + 0x10) += 4;
-            bit = 32;
-            if (val & 0x80000000) {
-                d[i] = *s++;
+            bits = 32;
+            if (word & 0x80000000) {
+                dst[i++] = *src++;
+                bits--;
+                word <<= 1;
                 continue;
             }
         }
-        {
-            unsigned int off = *(unsigned int *)(p + 8);
-            unsigned int h = (p[off] << 8) | p[off + 1];
-            *(unsigned int *)(p + 8) = off + 2;
-            tmp = (int)h >> 12;
-            count = h & 0xFFF;
-            if (tmp == 0) {
-                tmp = *s++ + 0x12;
-            } else {
-                tmp += 2;
-            }
-            if ((int)tmp > 0) {
-                int n = count - i;
-                int j;
-                for (j = 0; j < (int)tmp; j++) {
-                    d[i] = d[n + j];
-                    i++;
-                }
-                i--;
+        h = (p[*(unsigned int *)(p + 8)] << 8) | p[*(unsigned int *)(p + 8) + 1];
+        *(unsigned int *)(p + 8) += 2;
+        len = (int)h >> 12;
+        cnt = h & 0xFFF;
+        n = pos - cnt;
+        if (len == 0) {
+            len = *src++ + 0x12;
+        } else {
+            len += 2;
+        }
+        if ((int)len > 0) {
+            copy = len;
+            for (j = 0; j < copy; j++) {
+                dst[pos] = dst[n];
+                pos++;
+                n++;
             }
         }
-        bit--;
-        val <<= 1;
+        bits--;
+        word <<= 1;
     }
 }
 
