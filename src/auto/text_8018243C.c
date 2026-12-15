@@ -18,7 +18,6 @@ extern char lbl_8046DAA0[];
 extern float lbl_8055B0E8, lbl_8055B0EC, lbl_8055B0F0;
 
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 void fn_8018243C(char *self, int a, int b, int c)
 {
     void *obj;
@@ -28,7 +27,8 @@ void fn_8018243C(char *self, int a, int b, int c)
     if (obj == 0 || fn_8007E62C(self) == 0 || fn_8007E62C(obj) == 0)
         return;
 
-    if (b == 0) {
+    switch (b) {
+    case 0:
         p = (baseobj_t *)(self + 0x24c);
         *(baseobj_t **)(self + 0x2e4) = p;
         ((void (*)(baseobj_t *))p->vtable[3])(p);
@@ -43,7 +43,8 @@ void fn_8018243C(char *self, int a, int b, int c)
         p = *(baseobj_t **)(self + 0x2e4);
         ((void (*)(baseobj_t *))p->vtable[9])(p);
         fn_8020E7A0(self + 0x30c, *(void **)(self + 0x2e4));
-    } else if (b == 1) {
+        break;
+    case 1:
         p = (baseobj_t *)(self + 0x29c);
         *(baseobj_t **)(self + 0x2e8) = p;
         ((void (*)(baseobj_t *))p->vtable[3])(p);
@@ -56,5 +57,6 @@ void fn_8018243C(char *self, int a, int b, int c)
         p = *(baseobj_t **)(self + 0x2e8);
         ((void (*)(baseobj_t *))p->vtable[9])(p);
         fn_8020E7A0(self + 0x30c, *(void **)(self + 0x2e4));
+        break;
     }
 }
