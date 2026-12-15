@@ -20,8 +20,10 @@ extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
 extern s32 GetCurrentPlayingSample__Q44nw4r3snd6detail5VoiceCFv(void *);
-extern f32 lbl_8055D100;
-extern f32 lbl_8055D104;
+extern const f32 lbl_8055D100;
+extern const f32 lbl_8055D104;
+extern const double lbl_8055D108;
+extern const double lbl_8055D110;
 f32 fn_80294A58(u8 *self)
 {
     f32 ret;
