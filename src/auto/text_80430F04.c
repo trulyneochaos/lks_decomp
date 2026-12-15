@@ -4131,7 +4131,7 @@ void fn_80434398(void)
 extern unsigned char lbl_804959E0[];
 typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
 void HBMSEQSetVolume(char *obj, int vol);
-extern char *lbl_804D21B0[];
+extern char lbl_804D21B0[];
 void *fn_80433BFC(int id);
 
 extern void HBMSEQSetVolume(char *obj, int vol);
@@ -4175,19 +4175,20 @@ char *fn_80434074(int id)
     unsigned int entry[4];
     char *mem;
     char *seq;
-    char *base = lbl_80554198;
+    char *base;
     SeqSlot_t *slot;
 
+    base = lbl_80554198;
     mem = 0;
     if (ARCOpen(base + 0x1434c, *((char **)lbl_804D21B0 + id), entry)) {
         mem = (char *)ARCGetStartAddrInMem(entry);
     }
     if (mem != 0) {
         seq = (char *)fn_80433BFC(id);
-        HBMSEQAddSequence(seq, mem, *(void **)(base + 0x146b4), *(void **)(base + 0x146b8), 0);
+        HBMSEQAddSequence(seq, mem, *(void **)(lbl_80554198 + 0x146b4), *(void **)(lbl_80554198 + 0x146b8), 0);
         HBMSEQSetState(seq, 1);
         *(int *)(seq + 0x2e28) = id;
-        if (id == 4 || id == 0x17 || id == 0x19) {
+        if (id == 0x17 || id == 4 || id == 0x19) {
             slot = (SeqSlot_t *)(lbl_80554198 + 0x1433c);
         } else {
             slot = (SeqSlot_t *)(lbl_80554198 + 0x14334);
@@ -4510,7 +4511,6 @@ extern void fn_8043469C(void (*)(void));
 void fn_80435E18(unsigned char *self)
 {
     void (*cb)(int, int);
-    float *c;
 
     cb = *(void (**)(int, int))(*(unsigned char **)(self + 4) + 0x14);
     if (cb != 0) {
@@ -4522,13 +4522,12 @@ void fn_80435E18(unsigned char *self)
     fn_803BA634(self + 0x62c, self + 0x630);
     AXGetAuxACallback(self + 0x794, self + 0x798);
     fn_803BA628(fn_804346A0, fn_804346B0);
-    c = (float *)(self + 0x77c);
-    c[4] = lbl_80495A18[0xb8];
-    c[2] = lbl_80495A18[0xc6];
-    c[0] = lbl_80495A18[0xc7];
-    c[3] = lbl_80495A18[0xb8];
-    c[5] = lbl_80495A18[0xb8];
-    c[1] = lbl_80495A18[0xb9];
+    *(float *)(self + 0x78c) = lbl_80495A18[0xb8];
+    *(float *)(self + 0x784) = lbl_80495A18[0xc6];
+    *(float *)(self + 0x77c) = lbl_80495A18[0xc7];
+    *(float *)(self + 0x788) = lbl_80495A18[0xb8];
+    *(float *)(self + 0x790) = lbl_80495A18[0xb8];
+    *(float *)(self + 0x780) = lbl_80495A18[0xb9];
     AXFXReverbHiInit(self + 0x634);
     AXRegisterAuxACallback(AXFXReverbHiCallback, self + 0x634);
     fn_803B700C(0x8000);
