@@ -2724,16 +2724,6 @@ found:
 }
 
 int btsnd_hcic_switch_role();
-static inline unsigned char *btm_bda_to_acl_SwitchRole(unsigned char *bda)
-{
-    unsigned char *p = btm_cb + 0x34;
-    unsigned int xx;
-    for (xx = 0; xx < 4; xx++, p += 0x11c) {
-        if (p[0x119] != 0 && memcmp(p + 8, bda, 6) == 0)
-            return p;
-    }
-    return 0;
-}
 void btm_acl_encrypt_change(unsigned short handle, unsigned char status, unsigned char encr_enable)
 {
     unsigned short xx = 0;
