@@ -112,6 +112,7 @@ extern void gap_conn_init(void);
 extern void btm_cback_803FD850(int, int);
 extern unsigned char lbl_804C9738[];
 extern unsigned char btm_cb[];
+int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b);
 extern unsigned char lbl_80557438[];
 extern int memcmp(void*, void*, int);
 extern char lbl_804CA8A8[];
@@ -2679,8 +2680,9 @@ unsigned char BTM_SwitchRole(unsigned char *remote_bd_addr, unsigned char new_ro
     p = btm_cb + 0x34;
     for (xx = 0; xx < 4; xx++, p += 0x11c) {
         if (p[0x119] != 0) {
-            if (memcmp(p + 8, remote_bd_addr, 6) == 0)
-                goto found;
+            if (memcmp(p + 8, remote_bd_addr, 6) != 0)
+                continue;
+            goto found;
         }
     }
     p = 0;
