@@ -796,8 +796,7 @@ int EXISelect(int chan, unsigned int dev, unsigned int freq)
     }
     exi->state |= 4;
     regs = (volatile unsigned int *)((volatile char *)__EXIRegs + chan * 0x14);
-    t = *regs;
-    t = (t & 0x405) | (freq << 4);
+    t = (*regs & 0x405) | (freq << 4);
     t |= (1 << dev) << 7;
     *regs = t;
     if (exi->state & 8) {
@@ -844,6 +843,45 @@ int EXIDeselect(int chan)
         return 1;
     return 0;
 }
+
+void TCIntrruptHandler(int interrupt, void *context)
+{
+    volatile EXIControl *exi;
+    int chan;
+    EXICallback callback;
+    volatile unsigned int *regs;
+    int i;
+    unsigned char *buf;
+    int len;
+    unsigned int data;
+
+    chan = (interrupt - 10) / 3;
+    exi = &Ecb_8050D4D0[chan];
+    __OSMaskInterrupts(0x80000000u >> interrupt);
+    regs = (volatile unsigned int *)((volatile char *)__EXIRegs + chan * 0x14);
+    regs[0] = (regs[0] & 0x7f5) | 8;
+    callback = exi->tcCallback;
+    if (callback) {
+        OSContext exceptionContext;
+        exi->tcCallback = 0;
+        if (exi->state & 3) {
+            if ((exi->state & 2) && (len = exi->immLen) != 0) {
+                buf = exi->immBuf;
+                data = regs[4];
+                for (i = 0; i < len; i++) {
+                    *buf++ = data >> ((3 - i) * 8);
+                }
+            }
+            exi->state &= ~3;
+        }
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        callback(chan, context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
+}
+
 #pragma scheduling reset
 extern unsigned long lbl_805541B0[8];
 #pragma scheduling off
@@ -868,7 +906,46 @@ void EXTIntrruptHandler(short interrupt, OSContext *context)
         OSSetCurrentContext(context);
     }
 }
-#pragma dont_inline on
+
+#pragma scheduling off
+#pragma opt_propagation off
+void EXIInit(void)
+{
+    unsigned int id;
+
+    if ((__EXIRegs[3] & 1) == 1) return;
+    if ((__EXIRegs[8] & 1) == 1) return;
+    if ((__EXIRegs[13] & 1) == 1) return;
+    __OSMaskInterrupts(0x7f8000);
+    __EXIRegs[0] = 0;
+    __EXIRegs[5] = 0;
+    __EXIRegs[10] = 0;
+    __EXIRegs[0] = 0x2000;
+    __OSSetInterruptHandler(9, EXIIntrruptHandler);
+    __OSSetInterruptHandler(10, TCIntrruptHandler);
+    __OSSetInterruptHandler(11, (void (*)(int, void *))EXTIntrruptHandler);
+    __OSSetInterruptHandler(12, EXIIntrruptHandler);
+    __OSSetInterruptHandler(13, TCIntrruptHandler);
+    __OSSetInterruptHandler(14, (void (*)(int, void *))EXTIntrruptHandler);
+    __OSSetInterruptHandler(15, EXIIntrruptHandler);
+    __OSSetInterruptHandler(16, TCIntrruptHandler);
+    EXIGetID(0, 2, &IDSerialPort1_80558280);
+    if (__OSInIPL) {
+        *(volatile unsigned int *)0x800030c4 = 0;
+        *(volatile unsigned int *)0x800030c0 = 0;
+        Ecb_8050D4D0[1].idTime = 0;
+        Ecb_8050D4D0[0].idTime = 0;
+        __EXIProbe(0);
+        __EXIProbe(1);
+    } else if (EXIGetID(0, 0, &id) && id == 0x7010000) {
+        __OSEnableBarnacle(1, 0);
+    } else if (EXIGetID(1, 0, &id) && id == 0x7010000) {
+        __OSEnableBarnacle(0, 2);
+    }
+    OSRegisterVersion(__EXIVersion);
+}
+#pragma opt_propagation reset
+#pragma scheduling reset
 int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
 {
     EXIControl *exi = &Ecb_8050D4D0[chan];
