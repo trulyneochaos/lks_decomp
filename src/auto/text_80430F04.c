@@ -3466,30 +3466,24 @@ extern void MEMFreeToAllocator(void *, void *);
 #pragma cplusplus on
 extern "C" void fn_804320C4(char *self, char *arg)
 {
-    char *cur;
-    char *target;
     char *node = *(char **)(arg + 4);
     char *end = arg + 4;
+    char *cur;
+    char *target;
     char *o;
 
-    if (node == end)
-        return;
-    goto body;
+    goto top;
     do {
-        cur = (char *)fn_8044A060(self + 0x18, 0);
-        goto loop;
-        for (;;) {
-            if (cur == 0)
-                goto next;
-            cur = (char *)fn_8044A060(self + 0x18, cur);
-        loop:
+        for (cur = (char *)fn_8044A060(self + 0x18, 0), target = node - 4;; cur = (char *)fn_8044A060(self + 0x18, cur)) {
             if (*(char **)cur == target)
                 break;
+            if (cur == 0)
+                goto next;
         }
         ((void (*)(char *, char *))((void **)*(void **)self)[9])(self, *(char **)(cur + 4));
         fn_80449FF4(self + 0x18, cur);
         lbl_80553FF0[0] = lbl_80553FF0[0] - 1;
-        if (*(char **)(self + 0x14) != 0) {
+        if (*(*(char ***)(self + 0x14)) != 0) {
             MEMFreeToAllocator(*(void **)(self + 0x14), *(void **)(cur + 4));
             MEMFreeToAllocator(*(void **)(self + 0x14), cur);
         } else {
@@ -3501,8 +3495,7 @@ extern "C" void fn_804320C4(char *self, char *arg)
         ((void (*)(char *, char *))((void **)*(void **)self)[0x18])(self, node + 8);
     next:
         node = *(char **)node;
-    body:
-        target = node - 4;
+    top:;
     } while (node != end);
 }
 #pragma pop
@@ -4197,7 +4190,7 @@ char *fn_80434074(int id)
         mem = (char *)ARCGetStartAddrInMem(entry);
     }
     if (mem != 0) {
-        seq = fn_80433BFC(id);
+        seq = (char *)fn_80433BFC(id);
         HBMSEQAddSequence(seq, mem, *(void **)(base + 0x146b4), *(void **)(base + 0x146b8), 0);
         HBMSEQSetState(seq, 1);
         *(int *)(seq + 0x2e28) = id;
@@ -4407,8 +4400,11 @@ void *fn_80434CA8(char *self, int flag)
 void fn_80434D14(void* a)
 {
     void* p = (void*)fn_804346A0(0x7a0);
-    if (p != 0 && p != 0)
-        lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
+    if (p == 0)
+        return;
+    if (p == 0)
+        return;
+    lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
 }
 
 unsigned char *fn_80434D60(void)
@@ -4419,25 +4415,31 @@ unsigned char *fn_80434D60(void)
 void fn_804355CC(char *self)
 {
     char *in = *(char **)(self + 4);
-    char *p = *(char **)(in + 0xc);
-    int len = *(int *)(in + 0x28);
-    char *end = p + len;
+    char *buf = *(char **)(in + 0xc);
+    char *end = buf + *(int *)(in + 0x28);
+    char *p;
     int i = 0;
 
-    while (p[i] != 0 && p[i] != ',')
+    for (p = buf; *p != 0; p++) {
+        if (*p == ',' || *p == 0)
+            break;
         i++;
+    }
     *(char **)(self + 0xb0) = (char *)fn_804346A0(i + 1);
-    strncpy(*(char **)(self + 0xb0), p, i);
+    strncpy(*(char **)(self + 0xb0), buf, i);
     *(*(char **)(self + 0xb0) + i) = 0;
-    p = &p[i + 1];
+    p = buf + i + 1;
 
     i = 0;
-    while (p[i] != 0 && p[i] != ',')
+    for (; *p != 0; p++) {
+        if (*p == ',' || *p == 0)
+            break;
         i++;
+    }
     *(char **)(self + 0xb4) = (char *)fn_804346A0(i + 1);
-    strncpy(*(char **)(self + 0xb4), p, i);
+    strncpy(*(char **)(self + 0xb4), buf + i + 1, i);
     *(*(char **)(self + 0xb4) + i) = 0;
-    p += i;
+    p = buf + i + 1 + i;
 
     {
         char *q = self + 0xa0;
@@ -4600,27 +4602,27 @@ void *fn_8043C6E8(void *self, void *unused)
 {
     unsigned char *p = (unsigned char *)self;
     int mode = (int)unused;
+    int active = p[0x2a8] | (mode == 0);
     float f0, f1;
 
-    p[0x2a8] = (p[0x2a8] & 0xDF) | ((mode != 0) ? 0x20 : 0);
+    p[0x2a8] = active;
     p[0x8f] = (mode == 0);
-    f0 = lbl_80495CFC;
-    if (mode != 0) {
-        f0 = *(float *)(*(unsigned char **)(p + 4) + 0x34);
-        f1 = *(float *)(*(unsigned char **)(p + 4) + 0x38);
-    }
+    if (mode == 0)
+        return self;
+    f1 = *(float *)(*(unsigned char **)(p + 4) + 0x38);
+    f0 = *(float *)(*(unsigned char **)(p + 4) + 0x34);
     *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x44) = f0;
     *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x238) + 0x10) + 0x48) = f1;
-    if (*(int *)(*(unsigned char **)(p + 4) + 0x20) == 0) {
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x23c) + 0x10) + 0x44) = f0;
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x23c) + 0x10) + 0x48) = f1;
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x240) + 0x10) + 0x44) = f0;
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x240) + 0x10) + 0x48) = f1;
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x244) + 0x10) + 0x44) = f0;
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x244) + 0x10) + 0x48) = f1;
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x248) + 0x10) + 0x44) = f0;
-        *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x248) + 0x10) + 0x48) = f1;
-    }
+    if (*(int *)(*(unsigned char **)(p + 4) + 0x20) != 0)
+        return self;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x23c) + 0x10) + 0x44) = f0;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x23c) + 0x10) + 0x48) = f1;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x240) + 0x10) + 0x44) = f0;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x240) + 0x10) + 0x48) = f1;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x244) + 0x10) + 0x44) = f0;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x244) + 0x10) + 0x48) = f1;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x248) + 0x10) + 0x44) = f0;
+    *(float *)(*(unsigned char **)(*(unsigned char **)(p + 0x248) + 0x10) + 0x48) = f1;
     return self;
 }
 
