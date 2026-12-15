@@ -22,15 +22,6 @@ void *dtor_80315E2C(void *self, int deleting)
 #pragma push
 extern char lbl_8048BAC0[];
 extern void fn_802F35B4(void *dst, const void *src, unsigned long size);
-
-typedef struct {
-    unsigned short count;
-    unsigned short pad;
-    unsigned int *flags;
-    unsigned char *bytes;
-    unsigned char *colors;
-} EntryData;
-
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, int msg);
 extern void mtx34_rotate_vec3(void *dst, const void *mtx, const void *src);
 extern void GXGetLightDir(void *light, void *px, void *py, void *pz);
