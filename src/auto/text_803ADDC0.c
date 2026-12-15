@@ -2017,7 +2017,9 @@ int VIEnableDimming(int enable)
 
 extern unsigned int g_current_time_to_dim_80557FF8;
 extern unsigned int NEW_TIME_TO_DIMMING_80557F74;
+extern unsigned int CurrTvMode_80557FD0;
 extern func jumptable_804C203C[];
+static int VITvModeFromTable(void) { return CurrTvMode_80557FD0 <= 8 ? jumptable_804C203C[CurrTvMode_80557FD0]() : 1; }
 int VISetTimeToDimming(unsigned int time);
 int VISetTimeToDimming(unsigned int time)
 {
