@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct Blob3 { int a, b, c; } Blob3;
-typedef struct { int w[3]; } Blob3f;
+typedef struct { float x, y, z; } Vec3;
 
 extern void OSReport(char *fmt, ...);
 extern int fn_80108098(void *self, int id);
