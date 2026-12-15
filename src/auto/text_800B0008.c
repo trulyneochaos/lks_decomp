@@ -5,3 +5,39 @@ typedef struct Slot800B0008 {
     void *ptr;
     char pad1[0x2f0 - 0x1c8 - 4];
 } Slot800B0008;
+
+typedef struct Vt800B0008 {
+    char pad[0x14];
+    void (*fn)(void *self, void *arg);
+} Vt800B0008;
+
+typedef struct Obj800B0008 {
+    Vt800B0008 *vt;
+} Obj800B0008;
+
+extern int fn_802CC970(void *p);
+extern void *fn_802CC968(void *p);
+extern char *fn_800651A8(void);
+extern void fn_802CC6E0(void *p, int a, int b, int c);
+void fn_800B0008(char *self) {
+    void *p = self + 0x114;
+
+    if (p != 0 && fn_802CC970(p) != 0) {
+        unsigned int found = 0;
+        int i;
+        for (i = 0; i < 40; i++) {
+            if (((Slot800B0008 *)self)[i].ptr == p) {
+                found = 1;
+                break;
+            }
+        }
+        if (found != 1) {
+            char *o = fn_800651A8();
+            void *q = fn_802CC968(p);
+            void (**vt)(void *, void *) = *(void (***)(void *, void *))(o + 0xc4);
+            vt[5](o + 0xa4, q);
+            fn_802CC6E0(p, 0, 0, 0);
+            self[0x128] = 0;
+        }
+    }
+}
