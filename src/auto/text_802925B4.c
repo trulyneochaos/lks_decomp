@@ -1,2 +1,51 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern char lbl_804AA4EC[];
+extern char lbl_804AA4C8[];
+extern char lbl_804AA54C[];
+extern char lbl_804AA528[];
+extern char lbl_8047DF48[];
+typedef unsigned int u32;
+typedef unsigned int OSMessage;
+extern int OSReceiveMessage(void *queue, OSMessage *msg, u32 flags);
+extern void OSLockMutex(void *mutex);
+extern void OSUnlockMutex(void *mutex);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern u32 OSGetTick(void);
+extern void fn_802785F8(void);
+extern char fn_8027BCA0[];
+extern char fn_8029C43C[];
+extern char fn_802730D8[];
+extern void *GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
+extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+extern void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void);
+extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
+extern char CalcRandom__Q44nw4r3snd6detail4UtilFv[];
+
+static void Walk(void **list, int sel)
+{
+    void **cur;
+    void **it;
+    void *node;
+
+    cur = (void **)*list;
+    it = list;
+    while (cur != it) {
+        node = cur;
+        cur = (void **)*cur;
+        if (node == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA4EC, 0x23d, lbl_804AA4C8);
+        }
+        {
+            void *v = node;
+            if (sel == 0) {
+                ((void (*)(void *))(*(void ***)((char *)v + 8))[3])(v);
+            } else if (sel == 1) {
+                ((void (*)(void *))(*(void ***)((char *)v + 8))[4])(v);
+            } else if (sel == 2) {
+                ((void (*)(void *))(*(void ***)((char *)v + 8))[5])(v);
+            }
+        }
+    }
+}
+
