@@ -46,10 +46,6 @@ static void fmtE5A58(char *buf, int idx)
     repE5A58(buf);
 }
 
-static void fmtOkE5A58(char *buf, int idx)
-{
-    fmtE5A58(buf, idx);
-}
 
 
 int fn_801E5A58(struct unkDataE5A58 *d)
