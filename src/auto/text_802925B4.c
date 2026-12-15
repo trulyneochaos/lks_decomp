@@ -29,6 +29,8 @@ static inline void Walk(void **list, int sel)
     void **it;
     void *node;
     int slot;
+    char *file;
+    char *msg;
 
     cur = (void **)list[0];
     it = list;
