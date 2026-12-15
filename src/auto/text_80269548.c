@@ -11,7 +11,7 @@ static inline float u16_to_float(unsigned int v)
 
     c.w[1] = 0x43300000;
     c.w[0] = v ^ 0x80000000;
-    return (float)(c.d - lbl_8055CC18);
+    return (float)c.d - *(const float *)&lbl_8055CC18;
 }
 
 extern char *fn_80122A28();
