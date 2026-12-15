@@ -214,7 +214,9 @@ void gap_config_cfm(void);
 void gap_disconnect_ind(void);
 void gap_data_ind(void);
 void gap_congestion_ind(void);
-void btu_hcif_send_cmd(void);
+void btu_hcif_send_cmd();
+extern void GKI_enqueue(void *, void *);
+extern void bte_hcisu_send(void *, int);
 void bta_dm_reset_complete(void);
 void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
 void btsnd_hcic_write_inqscan_type(void*, int);
@@ -2882,7 +2884,7 @@ extern char lbl_804CB318[];
 void btu_hcif_cmd_timeout(void)
 {
     unsigned char *q;
-    short opcode;
+    unsigned short opcode;
     unsigned char *e;
     unsigned char status[1];
 
@@ -2896,17 +2898,24 @@ void btu_hcif_cmd_timeout(void)
         e = q + *(unsigned short *)(q + 4);
         opcode = e[8] + (e[9] << 8);
         ((void (*)(int, char *, int))LogMsg_1)(0x70001, lbl_804CB318, opcode);
-        if (opcode == 0x419 || opcode == 0x401 || opcode == 0xd || opcode == 0x405 ||
-            opcode == 0x801 || opcode == 0x802) {
+        switch (opcode) {
+        case 0x419:
+        case 0x401:
+        case 0xd:
+        case 0x405:
+        case 0x801:
+        case 0x802:
             status[0] = 31;
-            ((void (*)(int, unsigned char *, int))btu_hcif_hdl_command_complete)(opcode, status, 1);
-        } else {
-            btu_hcif_hdl_command_status((unsigned int)opcode, 0x1f, e + 0xa);
+            btu_hcif_hdl_command_complete(opcode, status, 1);
+            break;
+        default:
+            btu_hcif_hdl_command_status(opcode, 0x1f, e + 0xa);
+            break;
         }
         GKI_freebuf(q);
     }
     btm_report_device_status((void *)2);
-    btu_hcif_send_cmd();
+    ((void (*)(int))btu_hcif_send_cmd)(0);
 }
 
 void btu_hcif_link_key_notification_evt(unsigned char *p)
