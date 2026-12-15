@@ -6,6 +6,8 @@
 extern char lbl_8048D698[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
 void *fn_801BA658(void *, unsigned int);
+void *fn_80332DB4(void *, unsigned int);
+#pragma use_lmw_stmw on
 #pragma pop
 
 // --- auto/text_8032DD40.c
