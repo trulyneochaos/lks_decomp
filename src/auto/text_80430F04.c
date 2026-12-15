@@ -5085,23 +5085,27 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
             return keys[hi + 1].value;
         return keys[hi].value;
     }
-    f7 = frame - keys[lo].frame;
-    f6 = keys[lo].value;
-    f5 = f6 / (keys[hi].frame - keys[lo].frame);
-    f2 = f5 * (f7 * f7);
-    f12 = f2 * f5;
-    f3 = (float)keys[lo].pad * f12;
-    f13 = f7 * f2;
-    f14 = (float)keys[lo].value * f2;
-    f3 = f13 - f3;
-    f5 = f13 - f12;
-    f1 = f13 * (float)keys[lo].value;
-    f1 = (float)keys[lo].pad * f1 - f14;
-    f3 = f7 + f3;
-    f8 = (float)keys[hi].value * f3;
-    f10 = (float)keys[hi].pad * (f13 * f5);
-    f9 = (float)keys[lo].value + f1;
-    return (unsigned short)(f8 + f10 + (float)keys[hi].pad * f5 + (float)keys[lo].pad * f9);
+    {
+        float d0 = keys[lo].frame;
+        float y0 = keys[lo].value;
+        float m0 = keys[lo].pad;
+        float y1 = keys[hi].value;
+        float m1 = keys[hi].pad;
+        float f0 = keys[hi].frame;
+        f7 = frame - d0;
+        f5 = y0 / (f0 - d0);
+        f2 = f5 * (f7 * f7);
+        f12 = f2 * f5;
+        f3 = m0 * f12;
+        f13 = f7 * f2;
+        f14 = y1 * f2;
+        f3 = f13 - f3;
+        f3 = f7 + f3;
+        f11 = f13 * f5;
+        f1 = m0 * f11 - f14;
+        f9 = y0 + f1;
+        return (unsigned short)(y1 * f3 + m1 * (f13 - f12) + m1 * f9 * 0 + m0 * f9);
+    }
 }
 
 #pragma pop
