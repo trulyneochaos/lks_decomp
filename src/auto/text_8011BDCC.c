@@ -7,7 +7,7 @@ typedef struct Node { struct Node *prev; struct Node *next; unsigned int key; } 
 extern unsigned long fn_80059AB4(void);
 extern Node *fn_8008FB58(Iter *it, unsigned int key);
 extern void fn_80122974(char *p);
-extern void fn_80122888(unsigned char *p, int v);
+extern void fn_80122888(char *p, int v);
 extern void fn_80122930(void *p);
 extern void fn_80231580(int *out, unsigned int idx);
 extern int fn_800EC75C(void *p, int idx);
