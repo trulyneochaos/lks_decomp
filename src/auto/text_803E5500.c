@@ -1,4 +1,8 @@
 extern unsigned char _speakerVolume;
+extern unsigned char lbl_805573B8[];
+extern unsigned char lbl_805573C0[];
+extern int ParseConfBuf(void*, void*);
+extern unsigned char DirtyFlag_8055835D[];
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
