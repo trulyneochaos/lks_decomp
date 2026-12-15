@@ -4330,7 +4330,6 @@ extern double fn_803D4D40(void);
 void fn_8043457C(float arg0)
 {
     int i;
-    int vol;
     int r29;
     unsigned char *p;
 
@@ -4340,10 +4339,9 @@ void fn_8043457C(float arg0)
     if (arg0 == *(float *)(lbl_804959E0 + 0x28)) {
         r29 = -0x388;
     } else {
-        vol = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
-        if (vol > 0x3c) vol = 0x3c;
-        if (vol < -0x388) vol = -0x388;
-        r29 = vol;
+        r29 = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
+        if (r29 > 0x3c) r29 = 0x3c;
+        if (r29 < -0x388) r29 = -0x388;
     }
     for (i = 0; i < 4; i++) {
         p = (unsigned char *)lbl_80554198 + i * 0x2e2c;
@@ -4736,6 +4734,48 @@ void fn_80435724(unsigned char *p)
     }
 }
 
+extern unsigned char WPADGetSpeakerVolume(void);
+extern void WPADSetSpeakerVolume(unsigned int);
+extern void initFrame__Q210homebutton15FrameControllerFv(unsigned char *);
+void fn_80435C18(unsigned char *self)
+{
+    register unsigned char *base = (unsigned char *)(lbl_804959C0 + 16);
+    int i, j;
+    unsigned char vol;
+
+    vol = WPADGetSpeakerVolume();
+    *(int *)(self + 0x84) = (int)(*(float *)(base + 0x304) + *(float *)(base + 0x308) * ((float)vol - *(double *)(base + 0x2e8)));
+    WPADSetSpeakerVolume(0x7f);
+    for (i = 0; i < 4; i++) {
+        unsigned char *ctl = *(unsigned char **)(self + 0x2ac + i * 4);
+        fn_80432E50(ctl, ((float)*(int *)(self + 0x84) - *(double *)(base + 0x310)) / *(float *)(base + 0x30c));
+        fn_80432E3C(ctl);
+    }
+    for (i = 0; i < 10; i++) {
+        unsigned int *tbl = (unsigned int *)(base + 0x68);
+        int idx = -1;
+        for (j = 0; j < 37; j++, tbl += 4) {
+            if (tbl[0] == i + 0x15 && tbl[1] == 10) {
+                idx = j;
+                break;
+            }
+        }
+        if (idx < 0) {
+            for (j = 0; j < 37; j++, tbl += 4) {
+                if (tbl[0] == i + 0x15 && tbl[1] == 9) {
+                    idx = j;
+                    break;
+                }
+            }
+        }
+        if (idx >= 0) {
+            unsigned char *fc = *(unsigned char **)(self + 0x2f0 + idx * 4);
+            initFrame__Q210homebutton15FrameControllerFv(fc);
+            *(int *)(fc + 0x14) = 1;
+        }
+    }
+}
+
 extern unsigned short fn_803B6FDC(void);
 extern unsigned short fn_803B6FE4(void);
 extern unsigned short fn_803B6FEC(void);
@@ -4794,7 +4834,6 @@ void fn_80435E18(unsigned char *self)
 
 extern unsigned int lbl_80495A80[];
 extern unsigned int lbl_804D2D60[];
-static int find80437E80(unsigned int *table, int key, int val);
 void fn_80437E80(unsigned char *self, int arg)
 {
     unsigned char *s = self + arg * 0x18;
@@ -4805,13 +4844,17 @@ void fn_80437E80(unsigned char *self, int arg)
     unsigned char *f;
 
     for (i = 0; i < 4; i++, tbl++) {
-        c = *(unsigned char **)(self + 0x238);
-        c = *(unsigned char **)(c + 0x10);
-        c = *(unsigned char **)c;
-        ((void (*)(void *, unsigned int, int))(*(void **)(c + 0x3c)))(c, *tbl, 1);
         if (i < s[0x1c0]) {
+            c = *(unsigned char **)(self + 0x238);
+            c = *(unsigned char **)(c + 0x10);
+            c = *(unsigned char **)c;
+            ((void (*)(void *, unsigned int, int))(*(void **)(c + 0x3c)))(c, *tbl, 1);
             c[0xcf] |= 1;
         } else {
+            c = *(unsigned char **)(self + 0x238);
+            c = *(unsigned char **)(c + 0x10);
+            c = *(unsigned char **)c;
+            ((void (*)(void *, unsigned int, int))(*(void **)(c + 0x3c)))(c, *tbl, 1);
             c[0xcf] &= ~1;
         }
     }
@@ -5174,7 +5217,9 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
     int hi, lo;
     float diff;
     int close;
-    float f1, f2, f3, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14;
+    float w5;
+    float r1;
+    float a, b, c, e, r;
     if (count == 1 || frame <= keys[0].frame)
         return keys[0].value;
     if (frame >= (keys + count)[-1].frame)
@@ -5182,10 +5227,12 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
     hi = count - 1;
     lo = 0;
     while (lo != hi - 1 && lo != hi) {
+        int less;
         int mid = (lo + hi) / 2;
-        if (frame < keys[mid].frame)
+        less = frame < keys[mid].frame;
+        if (less)
             hi = mid;
-        else
+        if (!less)
             lo = mid;
     }
     diff = frame - keys[hi].frame;
@@ -5194,28 +5241,39 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
         if (hi < count - 1 && keys[hi].frame == keys[hi + 1].frame)
             return keys[hi + 1].value;
         return keys[hi].value;
+    } else {
+        float y0 = keys[lo].frame;
+        float x1 = frame - y0;
+        float y1 = keys[lo].value;
+        float m0 = keys[lo].pad;
+        float y2 = keys[hi].value;
+        float m1 = keys[hi].pad;
+        float s = y1 / (keys[hi].frame - y0);
+        float w1 = x1 * x1;
+        float w2 = s * w1;
+        float w12 = w2 * s;
+        float w3 = m0 * w12;
+        float w13 = x1 * w2;
+        float w13s = w13 * s;
+        float w14 = y2 * w2;
+        float r0;
+        w3 = w13 - w3;
+        w5 = w13 - w12;
+        r1 = m0 * w13s;
+        r0 = m1 * w13s;
+        w3 = x1 + w3;
+        r1 = r1 - w14;
+        r0 = r0 + w14;
+        a = y2 * w3;
+        b = m1 * r0;
+        r1 = y1 + r1;
+        c = m1 * w5;
+        e = m0 * r1;
+        r = e + b;
+        r = a + r;
+        r = c + r;
+        return (unsigned short)r;
     }
-    if (count == 3) {
-        const StepKey *a = keys + lo;
-        const StepKey *b = keys + hi;
-        float d0 = a->frame;
-        float x = frame - d0;
-        float s = a->value / (b->frame - d0);
-        float d2 = s * (x * x);
-        float d3 = d2 * s;
-        float t = d3 * (float)a->pad;
-        float d13 = x * d2;
-        float d5 = b->value * d2;
-        float d11 = d13 * s;
-        float d8 = (float)a->value * s;
-        float d9 = (float)b->value * (d13 - t + x);
-        float d10 = (float)a->value * (float)b->pad;
-        float d12 = (float)b->pad * (d13 - d3);
-        float d14 = (float)a->pad * ((float)a->value * d11 - d5);
-        float d0b = (float)b->value * (float)a->value;
-        return (unsigned short)(d9 + d14 + d10 + d12 + d0b + d8);
-    }
-    return keys[lo].value;
 }
 
 #pragma pop
