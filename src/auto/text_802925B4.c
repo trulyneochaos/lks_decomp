@@ -39,7 +39,7 @@ static inline void Walk(void **list, int slot, char *file, char *msg)
         }
         {
             void *v = node;
-            (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + slot))(v);
+            (**(void (***)(void *))(*(void ***)((char *)v + 8) + (slot >> 2)))(v);
         }
     }
 }
