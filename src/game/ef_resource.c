@@ -19,6 +19,31 @@
 // --- auto/text_8037B650.c
 #pragma push
 
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+
+static int IsValidPtr(const void *p)
+{
+    unsigned int a = (unsigned int)p;
+    int ok = 1;
+
+    if ((a & 0xFF000000) != 0x80000000)
+        ok = 0;
+    if (ok && (a & 0xFF800000) != 0x7F000000)
+        ok = 0;
+    if (ok && (a & 0xF8000000) != 0x70000000)
+        ok = 0;
+    if (ok && (a & 0xC0000000) != 0x40000000)
+        ok = 0;
+    if (ok && (a & 0xFF800000) != 0x3F000000)
+        ok = 0;
+    if (ok && (a & 0xF8000000) != 0x30000000)
+        ok = 0;
+    if (ok && (a & 0xFFFFC000) != 0x20000000)
+        ok = 0;
+    return ok;
+}
+
 #pragma pop
 
 // --- auto/text_8037B7E8.c
@@ -78,3 +103,138 @@ extern const char lbl_80491CA8[];
 #pragma push
 
 #pragma pop
+
+char *fn_8037B4A4(char *self, unsigned int idx)
+{
+    unsigned int addr = (unsigned int)self;
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    unsigned short count;
+    unsigned short i;
+    char *p;
+    unsigned int off;
+
+    if (addr == 0)
+        goto fail;
+    if ((addr & 0xFF000000U) == 0x80000000U) goto c2;
+    if ((addr & 0xFF800000U) == 0x7F000000U) goto c2;
+    ok6 = 0;
+c2:
+    if (ok6) goto c3;
+    if ((addr & 0xF8000000U) == 0x70000000U) goto c3;
+    ok5 = 0;
+c3:
+    if (ok5) goto c4;
+    if ((addr & 0xFF000000U) == 0x40000000U) goto c4;
+    ok4 = 0;
+c4:
+    if (ok4) goto c5;
+    if ((addr & 0xFF800000U) == 0x3F000000U) goto c5;
+    ok3 = 0;
+c5:
+    if (ok3) goto c6;
+    if ((addr & 0xF8000000U) == 0x30000000U) goto c6;
+    ok2 = 0;
+c6:
+    if (ok2) goto c7;
+    if ((addr & 0xFFFFC000U) == 0x20000000U) goto c7;
+    ok1 = 0;
+c7:
+    if (!ok1)
+    fail:
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0xde, lbl_80491CA8 + 0x10, self);
+
+    p = self + *(unsigned int *)self;
+    count = *(unsigned short *)(p + 4);
+    if (idx < count) {
+        char *rec = p + 8;
+        for (i = 0; i < count; i++) {
+            off = ((unsigned int)(unsigned char)rec[0] << 8) + (unsigned char)rec[1];
+            rec = rec + 2 + off;
+            off = ((unsigned int)(unsigned char)rec[3] << 24) + ((unsigned int)(unsigned char)rec[1] << 16) +
+                  ((unsigned char)rec[2] << 8) + (unsigned char)rec[0];
+            rec = rec + 8;
+            if (i == idx)
+                return p + off;
+        }
+    }
+    return 0;
+}
+
+int fn_8037B650(char *self)
+{
+    unsigned int a = (unsigned int)self;
+
+    if (!((a & 0xFF000000) == 0x80000000 ||
+          (a & 0xFF800000) == 0x7F000000 ||
+          (a & 0xF8000000) == 0x70000000 ||
+          (a & 0xC0000000) == 0x40000000 ||
+          (a & 0xFF800000) == 0x3F000000 ||
+          (a & 0xF8000000) == 0x30000000 ||
+          (a & 0xFFFFC000) == 0x20000000))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x10a, lbl_80491CA8 + 0x10, self);
+
+    {
+        char *base = self + *(unsigned int *)self;
+        char *node = base + 8;
+        unsigned int i = 0;
+
+        for (; i < *(unsigned short *)(base + 4); i++) {
+            unsigned int ofs = ((unsigned int)(unsigned char)node[0] << 8) | (unsigned char)node[1];
+            char *tag = node + 2;
+            char *data;
+            unsigned int val;
+            char *p;
+
+            node = tag + ofs;
+            val = ((unsigned int)(unsigned char)node[0] << 24) |
+                  ((unsigned int)(unsigned char)node[1] << 16) |
+                  ((unsigned int)(unsigned char)node[2] << 8) |
+                  (unsigned int)(unsigned char)node[3];
+            node += 8;
+            data = base + val;
+            *(char **)data = tag;
+            p = data + 0x20;
+            *(char **)(data + 0x18) = p;
+            *(char **)(data + 0x1c) = (char *)((char *)*(char **)(data + 8) + (int)p);
+        }
+    }
+    return 1;
+}
+
+unsigned short fn_8037C3C8(void *self, unsigned int idx)
+{
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    unsigned int hi;
+
+    if (idx == 0)
+        goto fail;
+    hi = idx & 0xFF000000;
+    if (hi == 0x80000000) goto c2;
+    if ((idx & 0xFF800000) == 0x7F000000) goto c2;
+    ok6 = 0;
+c2:
+    if (ok6) goto c3;
+    if ((idx & 0xF8000000) == 0x70000000) goto c3;
+    ok5 = 0;
+c3:
+    if (ok5) goto c4;
+    if (hi == 0x40000000) goto c4;
+    ok4 = 0;
+c4:
+    if (ok4) goto c5;
+    if ((idx & 0xFF800000) == 0x3F000000) goto c5;
+    ok3 = 0;
+c5:
+    if (ok3) goto c6;
+    if ((idx & 0xF8000000) == 0x30000000) goto c6;
+    ok2 = 0;
+c6:
+    if (ok2) goto c7;
+    if ((idx & 0xFFFFC000) == 0x20000000) goto c7;
+    ok1 = 0;
+c7:
+    if (ok1) return 1;
+fail:
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x97, lbl_80491CA8 + 0x10, self);
+    return *(unsigned short *)((char *)self + *(unsigned int *)self + 4);
+}
