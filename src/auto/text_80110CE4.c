@@ -8,7 +8,7 @@ struct Elem {
 
 struct Arr {
     char pad[0x10];
-    struct Elem *e;
+    struct Elem e[1];
 };
 
 struct Obj {
