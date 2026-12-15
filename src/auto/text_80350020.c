@@ -44,5 +44,3 @@ void fn_80350020(float *out, void *arg1, void *arg2)
         }
     }
 }
-#pragma paired on
-typedef float f32x2 __attribute__((vector_size(8)));
