@@ -3,6 +3,7 @@
 
 typedef struct { float x, y, z; } Vec38F0;
 
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern int fn_8005FE94(int);
