@@ -48,11 +48,11 @@ void fn_801B95C4(S801B95C4 *dst, S801B95C4 *src)
     dst->m0 = src->m0;
     fn_801B97A4(&dst->m4[0], &src->m4[0]);
     fn_801B97A4(&dst->m4[1], &src->m4[1]);
-    fn_801B97A4(&dst->m4[2], &src->m4[2]);
-    dst->s.idx = src->s.idx;
     fn_801B97A4((A34 *)&dst->s, (A34 *)&src->s);
-    fn_801B97A4((A34 *)&dst->s.b[0], (A34 *)&src->s.b[0]);
-    fn_801B97A4((A34 *)&dst->s.b[8], (A34 *)&src->s.b[8]);
+    fn_801B97A4((A34 *)&dst->s.m4[0], (A34 *)&src->s.m4[0]);
+    fn_801B97A4((A34 *)&dst->s.m5[0], (A34 *)&src->s.m5[0]);
+    fn_801B97A4((A34 *)&dst->s.pad[0], (A34 *)&src->s.pad[0]);
+    dst->s.idx = src->s.idx;
     {
         int i;
         for (i = 0; i < 4; i++) {
