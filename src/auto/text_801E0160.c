@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { void *p[4]; } T4;
 
-extern void fprintf();
+extern int sprintf(char *, const char *, ...);
 extern void OSReport();
 extern void fn_800AEE70();
 extern void *fn_800B3E98();
@@ -20,26 +20,31 @@ extern void *lbl_805575DC;
 int fn_801E0160(char *self) {
     char buf[0x40];
     char buf2[0x40];
+    void *names0[4];
+    void *names1[4];
     int r30;
     char *r29;
     if (*(int *)self == 0) {
         r30 = *(int *)(self + 4);
     } else {
-        sprintf(buf2, lbl_8049D6D8, lbl_80473358[*(int *)self]);
-        if (lbl_805575D8) {
-            lbl_805575D8(lbl_80473358, buf2);
+        *(T4 *)names0 = *(T4 *)lbl_80473358;
+        fprintf(buf2, lbl_8049D6D8, names0[*(int *)self], names0[1]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf2);
         }
         OSReport(lbl_8049D6C8, buf2);
         OSReport(lbl_80555040);
         r30 = 0;
     }
+    fn_800AEE70();
     r29 = fn_800B3E98(r30);
     if (*(int *)(self + 8) == 2) {
         r30 = *(int *)(self + 0xc);
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80473358[*(int *)(self + 8)]);
-        if (lbl_805575D8) {
-            lbl_805575D8(lbl_80473358, buf);
+        *(T4 *)names1 = *(T4 *)lbl_80473358;
+        fprintf(buf, lbl_8049D6D8, names1[*(int *)(self + 8)], names1[1]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
         }
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
