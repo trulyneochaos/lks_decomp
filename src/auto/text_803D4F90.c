@@ -716,9 +716,47 @@ EXICallback EXISetExiCallback(int chan, EXICallback callback)
 }
 #pragma dont_inline reset
 #pragma scheduling reset
-extern int __EXIProbe(int);
 #pragma scheduling off
 extern volatile unsigned int __EXIRegs[0x10] : 0xCD006800;
+int __EXIProbe(int chan)
+{
+    int enabled;
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    volatile unsigned int *regs;
+    int retval;
+
+    if (chan == 2) {
+        return 1;
+    }
+
+    retval = 1;
+    enabled = OSDisableInterrupts();
+    regs = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
+    if (!(exi->state & 8)) {
+        if (regs[0x1a00] & 0x1000) {
+            regs[0x1a00] = (regs[0x1a00] & 0x7f5) | 0x800;
+            exi->idTime = 0;
+            *(volatile unsigned int *)(0x800030c0 + chan * 4) = 0;
+            if (!(regs[0x1a00] & 0x2000)) {
+                retval = 0;
+            }
+        }
+    }
+    if (retval) {
+        if (*(volatile unsigned int *)(0x800030c0 + chan * 4) != 0) {
+            long long time = OSGetTime();
+            unsigned int idTime = (unsigned int)(time / 15000) + 1;
+            if (*(volatile unsigned int *)(0x800030c0 + chan * 4) == 0) {
+                *(volatile unsigned int *)(0x800030c0 + chan * 4) = idTime;
+            }
+            if (idTime - *(volatile unsigned int *)(0x800030c0 + chan * 4) < 3) {
+                retval = 0;
+            }
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return retval;
+}
 int EXISelect(int chan, unsigned int dev, unsigned int freq)
 {
     volatile EXIControl *exi = &Ecb_8050D4D0[chan];
