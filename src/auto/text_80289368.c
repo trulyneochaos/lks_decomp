@@ -32,10 +32,11 @@ void fn_80289368(Target *s, M12 *m) {
     s->z = c;
     if (s->flag != 0) {
         *(M12 *)s->pad0 = *m;
+        s->flag = 0;
     } else {
-        s->x = a - m->f[0];
-        s->y = b - m->f[1];
-        s->z = c - m->f[2];
+        s->dx = s->x - m->f[0];
+        s->dy = s->y - m->f[1];
+        s->dz = s->z - m->f[2];
         *(M12 *)s->pad0 = *m;
     }
 }
