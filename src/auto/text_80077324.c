@@ -26,7 +26,7 @@ typedef struct {
     int unk14;
     int unk18;
     char *stk;
-    char unk20[0x104];
+    char unk20[4];
     char unk124[0x100];
     char unk224[0x100];
 } Machine;
@@ -37,6 +37,8 @@ void fn_80077324(Machine* this, int* arg)
     int r0;
     int idx;
     double oneD = 0.0;
+    Var t;
+    int zero = 0;
 
     if (this->cur > this->base + (this->unk18 << 3)) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xdd);
@@ -50,15 +52,19 @@ void fn_80077324(Machine* this, int* arg)
     }
     this->cur -= 8;
     v = (Var*)this->cur;
-    v->type = 0;
-    v->v.i = 0;
-    if (v->v.i == 1) {
+    t.type = zero;
+    t.v.i = zero;
+    *v = t;
+    t = *v;
+    if (t.type == 1) {
         r0 = !(oneD == oneD);
     } else {
-        r0 = (v->v.i != 0);
+        r0 = (t.v.i != 0);
     }
-    if ((arg[1] != 0) != (r0 != 0)) {
-        return;
+    if (arg[1] == 0) {
+        if (r0 != 0) return;
+    } else {
+        if (r0 == 0) return;
     }
     idx = *arg;
     this->stk = (char*)this->unk10 + lbl_8045F54C[idx];
