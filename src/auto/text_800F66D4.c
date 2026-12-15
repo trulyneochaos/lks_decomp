@@ -8,4 +8,4 @@ int fn_800FB914(void *);
 int fn_800FBB5C(void *);
 int fn_80397C58(void *, float);
 float lbl_8055A0B0;
-typedef void VTab;
+
