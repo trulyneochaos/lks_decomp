@@ -28,6 +28,7 @@ typedef struct {
     char *stk;
     char unk20[0x104];
     char unk124[0x100];
+    char unk224[0x100];
 } Machine;
 
 void fn_80077324(Machine* this, int* arg)
