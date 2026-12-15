@@ -2880,7 +2880,6 @@ void InitFlushCallback(int a)
     _wcb[0x10] = 4;
 }
 
-#pragma inline off
 #pragma use_lmw_stmw on
 int WUDiIsSyncDisabled(void)
 {
@@ -2908,23 +2907,26 @@ int WUDiIsSyncDisabled(void)
             return 0xe;
     }
     if (base[0x6e7] != 0) {
-        for (i = 0; i < 0x10; i++) {
+        unsigned char *b = _wcb;
+        i = 0;
+        while (i < 0x10) {
+            int idx;
             level = OSDisableInterrupts();
-            if (i >= 0 && i < 10)
-                p = base + i * 0x60 + 0xe4;
+            idx = i;
+            if (idx >= 0 && idx < 10)
+                p = b + idx * 0x60 + 0xe4;
             else
-                p = base + (i - 10) * 0x60 + 0x4a4;
+                p = b + (idx - 10) * 0x60 + 0x4a4;
             OSRestoreInterrupts(level);
             if (p[0x59] == 9) {
-                unsigned short params[5];
-                params[0] = 0;
+                unsigned int params[3];
+                params[0] = 0x00010000;
                 params[1] = 0;
-                params[2] = 1;
-                params[3] = 0;
-                params[4] = 0;
-                BTM_SetPowerMode(base[0x70a], p + 0x40, params);
+                params[2] = 0;
+                BTM_SetPowerMode(b[0x70a], p + 0x40, (void *)params);
                 return 1;
             }
+            i++;
         }
     }
     if ((signed char)base[0x6e8] > 0)
@@ -2932,6 +2934,8 @@ int WUDiIsSyncDisabled(void)
     *(unsigned short *)(base + 0x748) = 0x32;
     return 0x1d;
 }
+#pragma optimize_for_size reset
+#pragma inline reset
 int WUDiSaveDeviceToNand(void)
 {
     unsigned char *node;
@@ -2963,6 +2967,59 @@ int WUDiSaveDeviceToNand(void)
     return 0x16;
 }
 
+extern const char lbl_804D0A9C[];
+#pragma push
+#pragma global_optimizer off
+#pragma inline on
+#pragma optimize_for_size off
+int WUDiSyncDone(void)
+{
+    unsigned char *base = _wcb;
+    unsigned char *p;
+    int i;
+    int level;
+    if (base[0x6e7] != 0) {
+        for (i = 0; i < 0x10; i++) {
+            level = OSDisableInterrupts();
+            if (i >= 0 && i < 10)
+                p = base + i * 0x60 + 0xe4;
+            else
+                p = base + (i - 10) * 0x60 + 0x4a4;
+            OSRestoreInterrupts(level);
+            if (p[0x59] == 8) {
+                struct {
+                    unsigned short min;
+                    unsigned short max;
+                    unsigned short latency;
+                    unsigned short timeout;
+                    unsigned char mode;
+                } params;
+                params.min = 8;
+                params.max = 8;
+                params.latency = 1;
+                params.timeout = 0;
+                params.mode = 2;
+                BTM_SetPowerMode(base[0x70a], p + 0x40, (void *)&params);
+                return 0xe;
+            }
+        }
+    }
+    OSCancelAlarm(base + 0x710);
+    if (_abortSync == 0) {
+        level = OSDisableInterrupts();
+        base[0x6eb] = 0;
+        base[0x6ea] = 1;
+        OSRestoreInterrupts(level);
+        BTA_DmSetVisibility(0, 1);
+        if (base[0x6e9] == 0)
+            (*(void (**)(int, int))(base + 4))(1, base[0x6e6]);
+        else
+            (*(void (**)(int, int))(base + 0))(1, base[0x6e6]);
+        WUD_DEBUGPrint(lbl_804D0A9C);
+    }
+    return 0;
+}
+#pragma pop
 extern unsigned char __WUDHandlerStack[];
 extern void SyncHandler(void);
 int SyncHandler0(void *arg0, void *arg1) {
@@ -3560,7 +3617,6 @@ void WUDiRemoveDevice(void *addr)
     char *dbg = lbl_804D08E8;
     unsigned char *base = _wcb;
     unsigned char *info;
-    int r;
     int level = OSDisableInterrupts();
     WUD_DEBUGPrint(dbg + 0x6d8);
     info = WUDiGetDevInfo(addr);
@@ -3568,6 +3624,7 @@ void WUDiRemoveDevice(void *addr)
         WUD_DEBUGPrint(dbg + 0x6f0, info[0x56], info[0x40], info[0x41], info[0x42], info[0x43], info[0x44], info[0x45]);
         WUD_DEBUGPrint(dbg + 0x728);
         if (memcmp(info, dbg + 0x1c4, 0x10) == 0) {
+            int r;
             WUD_DEBUGPrint(dbg + 0x74c);
             WUD_DEBUGPrint(dbg + 0x760, info[0x56]);
             BTA_HhRemoveDev(info[0x56]);
