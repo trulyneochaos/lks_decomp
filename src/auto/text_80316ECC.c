@@ -4,7 +4,7 @@ extern char lbl_8048BD4C[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *kind, int line, const char *msg, ...);
 extern void *MEMAllocFromAllocator(void *allocator, unsigned int size);
 extern void *fn_80316D6C(void *p, void *a, void *b, void *c, void *d, int e, void *f);
-extern void fn_8031747C(void *p, void *a, int b, int c, int d, void *e, void *f, void *g);
+extern void fn_8031747C(void *p, void *a, int b, int c, void *d, void *e, void *f, void *g);
 extern void fn_803C7660(int a, int b, int c);
 
 struct Tree80316ECC {
