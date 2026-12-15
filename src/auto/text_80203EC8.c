@@ -8,6 +8,7 @@ extern const char *lbl_80555040;
 typedef struct { int n[4]; } NameTbl4;
 extern NameTbl4 lbl_80473A48;
 #define PTR_473A48 ((NameTbl4 *)0x80473A48)
+#define label_tbl47(x) ((x) = lbl_80473A48)
 extern NameTbl4 lbl_80473AA8_;
 extern int lbl_805575D8;
 extern int lbl_805575DC;
