@@ -36,6 +36,7 @@ typedef struct {
     int unk118;
     char pad2[0x146 - 0x11c];
     char unk146;
+    char unk147;
     char unk148;
     char unk149;
 } Machine2;
@@ -52,7 +53,7 @@ int fn_80074104(Machine2 *this, Project *arg)
         return 0;
     }
     this->unk18 = arg;
-    if (fn_80090B34((char *)this->unk18 + 0x1c, (char *)&lbl_80558958, 4) != 0) {
+    if (fn_80090B34((char *)this->unk18 + 0x1c, lbl_80558958, 4) != 0) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0x8e);
         if (this->unk14 != 0) {
             if (this->unk10 != 0) {
