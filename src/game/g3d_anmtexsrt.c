@@ -207,24 +207,26 @@ void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name)
 #pragma cplusplus on
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 #pragma cplusplus on
-extern "C" bool fn_80306280(void *p)
+extern "C" void fn_80306280(AnmTexSrt_G3dObj *p)
 {
-    int q = (int)p;
-    bool b = false;
-    if ((q & 0x1FF) == 0x100) b = true;
-    if (!b && (q & 0xFF800000) == 0x7F000000) b = true;
-    if (!b && (q & 0xF8000000) == 0x70000000) b = true;
-    if (!b && (q & 0xFF800000) == 0x40000000) b = true;
-    if (!b && (q & 0xFF800000) == 0x3F000000) b = true;
-    if (!b && (q & 0xF8000000) == 0x30000000) b = true;
-    if (!b && (q & 0xFFC00000) == 0x20000000) b = true;
-    if (!b) {
+    unsigned long q = (unsigned long)p;
+    bool b5 = true;
+    bool b6 = true;
+    bool b7 = true;
+    bool b8 = true;
+    bool b9 = true;
+    bool b10 = true;
+    unsigned long hi = q & 0xFF000000;
+    if (hi != 0x80000000 && (q & 0xFF800000) != 0x81000000) b10 = false;
+    if (!b10 && (q & 0xF8000000) != 0x90000000) b9 = false;
+    if (!b9 && hi != 0xC0000000) b8 = false;
+    if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = false;
+    if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = false;
+    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = false;
+    if (!b5) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x79, lbl_8048A4CF + 0x12, p);
     }
-    if (!(*(bool (*)(void *))((char *)*(void **)p + 0x18))(p)) {
-        Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x7f, lbl_8048A4CF + 0x13e, p);
-    }
-    return true;
+    Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x7f, lbl_8048A4CF + 0x13e, p->GetTypeName());
 }
 #pragma cplusplus reset
 
@@ -388,16 +390,18 @@ float fn_803072E4(unsigned char *self)
 
 #pragma inline_depth off
 extern float lbl_8055E3C4;
-#pragma inline_depth off
+#pragma optimize_for_size on
 float fn_803075E4(unsigned char *self)
 {
     int i;
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x13f, lbl_8048A4CF + 0x12, self);
-    for (i = 0; i < ((int *)self)[6]; ++i) {
-        void *obj = ((void **)((int *)self)[7])[i];
+    i = 0;
+    while (i < *(int *)(self + 0x18)) {
+        void *obj = (*(void ***)(self + 0x1c))[i];
         if (obj)
             (*(void (**)(void *))((char *)*(void **)obj + 0x2c))(obj);
+        i++;
     }
     return lbl_8055E3C4;
 }
@@ -405,8 +409,6 @@ extern void fn_80305D14(unsigned char *self);
 void fn_80305D14(unsigned char *self);
 void fn_80307930(unsigned char *self)
 {
-    void **vt;
-    unsigned char *obj;
     int i;
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
     unsigned int r = (unsigned int)self;
@@ -426,11 +428,9 @@ void fn_80307930(unsigned char *self)
     if (!ok6)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x174, lbl_8048A4CF + 0x12, self);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        obj = (*(unsigned char ***)(self + 0x1c))[i];
-        if (obj) {
-            vt = *(void ***)obj;
-            ((void (*)(unsigned char *))vt[0xd])(obj);
-        }
+        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        if (obj)
+            ((void (*)(unsigned char *))(*(void ***)obj)[0xd])(obj);
     }
     fn_80305D14(self);
 }
