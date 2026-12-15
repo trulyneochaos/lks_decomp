@@ -12,12 +12,13 @@ typedef struct {
 } Entry;
 
 extern char lbl_8049BD28[], lbl_8049BD1C[];
-void fn_80231F28(char* p, unsigned short v);
+void fn_80231F28(char* p, int v);
 int fn_80231F84(char* p, unsigned int idx);
 unsigned short fn_80231F78(char* p);
-void fn_80231FA4(char* p, unsigned short v);
+void fn_80231FA4(char* p, int v);
 int fn_80232000(char* p, unsigned int idx);
 unsigned short fn_80231FF4(char* p);
+#pragma use_lmw_stmw on
 void fn_800F1274(unsigned char* self, int id)
 {
     char a[8];
@@ -45,4 +46,3 @@ void fn_800F1274(unsigned char* self, int id)
     pb = b;
     pa = a;
 }
-#pragma use_lmw_stmw on
