@@ -174,7 +174,21 @@ extern "C" bool fn_80306280(void *p)
 
 // --- auto/text_80306134.c
 #pragma push
-
+#pragma inline_depth off
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+static inline bool IsValidPtrIf2(const void *p)
+{
+    unsigned long v = (unsigned long)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
+extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80306280.c
