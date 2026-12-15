@@ -40,7 +40,8 @@ typedef struct {
 } ObjHdr;
 
 extern char lbl_8049D6D8[], lbl_8049D6C8[], lbl_80473AA8[];
-extern char *lbl_80473A48[];
+typedef struct { const char *p[4]; } T4;
+extern T4 lbl_80473A48;
 extern const char *lbl_80555040;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
