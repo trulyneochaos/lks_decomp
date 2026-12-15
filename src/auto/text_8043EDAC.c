@@ -14,8 +14,8 @@ typedef struct {
 } Bfh;
 
 typedef struct {
+    unsigned int type;
     int off;
-    unsigned short type;
     unsigned short i1;
     unsigned short i2;
     unsigned short i3;
