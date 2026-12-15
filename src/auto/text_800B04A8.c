@@ -39,10 +39,10 @@ extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b
     pos[0] = a[0] + b[0];
     pos[1] = a[1] + b[1];
     pos[2] = a[2] + b[2];
-    found = 0;
     flag = 0;
     i = 0;
     off = 0;
+    found = 0;
     for (; i < 0x5f; i++, off += 4) {
         p = i < 0x40 ? *(IVObj **)(*(char **)((char *)self + 0x76e4) + off) : 0;
         if (p == 0)
@@ -57,7 +57,7 @@ extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b
         maxd = dt + p->getScale();
         if (mag > maxd)
             continue;
-        if (lbl_805593F0 == mag)
+        if (mag == lbl_805593F0)
             continue;
         PSVECNormalize(dir, dir);
         v[0] = -dir[0] * (maxd - mag);
