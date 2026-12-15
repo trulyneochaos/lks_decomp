@@ -50,5 +50,4 @@ int fn_8013E4E0(void *self, void *pos, int type)
     *(int *)((char *)(*(char **)((char *)self + 8)) + a * 8) = 2;
     return 0;
 }
-typedef void (*VFn)(void);
-typedef struct Vec3 { float x, y, z; } Vec3;
+// split_file divides it into the game's real files (file_status shows its range).
