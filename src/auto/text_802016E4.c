@@ -14,6 +14,10 @@ void OSReport(const char *, ...);
 int fn_800AEE70();
 int fn_800B3CE4();
 void fn_80264658();
+static inline const char *GetTypeName(int i) {
+    ArgumentTypeNames types = lbl_80473A48;
+    return types.names[i];
+}
 
 int fn_802016E4(int *args) {
     int id, obj;
