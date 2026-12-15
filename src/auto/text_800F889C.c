@@ -14,7 +14,9 @@ void fn_800F889C(void *a, void *b, void *c, signed char p4, signed char p5, sign
     unsigned short x = p4, y = p5, w = p4, h = p5;
     int xm, ym;
 
-    (void)w; (void)h; (void)heat;
+    xm = x0 + x1;
+    ym = y0 + y1;
+    (void)heat;
 
     GXInitTexObj(t0, a, x, y, 1, 0, 0, 0);
     GXInitTexObjLOD(t0, 1, 1, lbl_8055A0E8, lbl_8055A0E8, lbl_8055A0E8, 0, 0, 0);
