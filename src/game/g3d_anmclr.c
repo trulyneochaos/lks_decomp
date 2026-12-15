@@ -78,7 +78,20 @@ void *fn_802FA958(void)
 
 // --- auto/text_802FA964.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void fn_8045BED0(const char *file, int line, const char *msg, ...);
+extern char lbl_80488FE7[];
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned long u32;
+static inline int IsValidPtr3(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_802FAAB0.c
