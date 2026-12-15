@@ -7,7 +7,7 @@ struct P7A708 {
 };
 
 struct Elem7A708 {
-    void *p;
+    struct P7A708 *p;
     char name[0x10];
 };
 
