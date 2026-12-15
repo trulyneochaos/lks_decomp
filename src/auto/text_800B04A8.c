@@ -53,7 +53,7 @@ extern "C" int fn_800B04A8(void *self, Vec *out, const Vec *a, const Vec *b, flo
             continue;
         if (fn_802312B4((char *)p + 0x360) != 0)
             continue;
-        p->getPos(&v.x);
+        p->getPos((float *)&v);
         dir.x = pos.x - v.x;
         dir.y = pos.y - v.y;
         dir.z = pos.z - v.z;
