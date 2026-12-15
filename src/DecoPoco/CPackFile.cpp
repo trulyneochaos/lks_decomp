@@ -92,6 +92,13 @@ char* GetFileType__9CPackFileFv(CPackFile* self)
 {
     return LoadPackage__9CPackFileFPcPvUi(self, 0, 0, 0);
 }
+#pragma force_active reset
+#pragma inline_depth reset
+char* CPackFile::GetFileType__9CPackFileFv(CPackFile* self)
+{
+    return LoadPackage(0, 0);
+}
+#pragma force_active on
 #pragma inline_depth reset
 #pragma force_active reset
 
@@ -242,7 +249,7 @@ char* CPackFile::LoadPackage(char* name, void* info, unsigned int max)
 #pragma pop
 char* CPackFile::GetFileType()
 {
-    return LoadPackage();
+    return LoadPackage(0, 0, 0);
 }
 
 #pragma name_mangling off
