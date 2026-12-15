@@ -25,5 +25,5 @@ struct Obj7A708 {
     char unk_184[0x100];
 };
 
-extern void *fn_8007E62C(void *);
+extern void fn_8007E62C(void *);
 extern void OSReport(const char *, ...);
