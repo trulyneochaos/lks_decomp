@@ -33,6 +33,7 @@ struct C6D5B0 {
     int unk28;
     unsigned char pad2[4];
     int *unk30;
+    unsigned char pad3[0x400 - 0x34];
     C6D5B0() { fn_8016D56C(this); }
     static void *operator new(unsigned long size, void *self) { return fn_800733DC(size, self); }
     static void operator delete(void *p, void *self) { fn_8007347C(p, self); }
