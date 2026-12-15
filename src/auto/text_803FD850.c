@@ -2928,15 +2928,15 @@ void btsnd_hcic_write_stored_key(void *p_, unsigned int num_keys, int bd_, int l
     int k;
     unsigned int len = 4 + 22 * num_keys;
 
-    pp = p + 8;
     *(unsigned short *)(p + 2) = len;
     *(unsigned short *)(p + 4) = 0;
-    *pp++ = 0x11;
-    *pp++ = 0xc;
-    *pp++ = (unsigned short)len - 3;
+    p[8] = 0x11;
+    p[9] = 0xc;
+    p[10] = (unsigned short)len - 3;
     if (num_keys > 11)
         num_keys = 11;
-    *pp++ = num_keys;
+    p[0xb] = num_keys;
+    pp = p + 0xc;
     for (j = 0; j < (int)num_keys; j++) {
         for (k = 0; k < 6; k++)
             *pp++ = bd_addr[5 - k];
@@ -2945,7 +2945,7 @@ void btsnd_hcic_write_stored_key(void *p_, unsigned int num_keys, int bd_, int l
             *pp++ = link_key[15 - k];
         link_key += 16;
     }
-    btu_hcif_send_cmd();
+    btu_hcif_send_cmd(p);
 }
 
 #pragma global_optimizer off
