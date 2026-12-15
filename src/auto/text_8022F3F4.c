@@ -23,39 +23,42 @@ extern int fn_8019BAA0(void);
 extern int fn_8019B69C(int, int);
 extern char lbl_80476839[];
 extern char lbl_80556259[];
-void fn_8022F3F4(unsigned char *self) {
-    int i;
+void fn_8022F3F4(unsigned char *self)
+{
+    unsigned int i;
     int count;
     int h;
     unsigned char *p;
     unsigned char *q;
     int v;
+    int t;
 
     fn_802CC0A0();
     count = fn_8022F584();
     *(int *)(self + 0xe0) = fn_802CA564();
-    if (*(int *)(self + 0xe0) != fn_802B7D48()) {
+    if (*(unsigned int *)(self + 0xe0) != fn_802B7D48()) {
         v = fn_802B7D48();
-        OSReport(lbl_80476839 + 0x204, 0x163, lbl_80476839 + 0x4a, "SetData", v, *(int *)(self + 0xe0));
+        OSReport(lbl_80476839 + 0x204, 0x163, lbl_80476839 + 0x4a, "SetData", v, *(unsigned int *)(self + 0xe0));
     }
-    *(int *)(self + 0xe0) = fn_802B7D48() - 3;
+    *(unsigned int *)(self + 0xe0) = fn_802B7D48() - 3;
     fn_8005FE94(0);
     h = fn_8019BDF8();
-    for (i = 0; i < *(int *)(self + 0xe0); i++) {
-        p = self + i * 0x1c;
-        q = p + 0xfc;
+    for (i = 0; i < *(unsigned int *)(self + 0xe0); i++) {
         if (fn_80238E18(h, i + 1) != 0) {
-            *q = 1;
+            p = self + i * 0x1c;
+            *(p + 0xfc) = 1;
         } else {
-            *q = 0;
+            p = self + i * 0x1c;
+            *(p + 0xfc) = 0;
         }
-        if (*q != 0) {
+        if (*(p + 0xfc) != 0) {
             *(int *)(p + 0xe4) = fn_802CA488(count, i);
             *(int *)(p + 0xe8) = fn_802CA498(count, i);
             *(int *)(p + 0xec) = fn_802CA4C8(count, i);
             *(int *)(p + 0xf0) = fn_802CA4A8(count, i);
-            *(int *)(p + 0xf4) = fn_802CA4D8(count, i);
+            t = fn_802CA4D8(count, i);
             *(int *)(p + 0xf8) = fn_802CA4E8(count, i);
+            *(int *)(p + 0xf4) = t;
         } else {
             *(int *)(p + 0xe4) = fn_8019B69C(fn_8019BAA0(), 0x109);
             *(int *)(p + 0xe8) = fn_8019B69C(fn_8019BAA0(), 0x109);
