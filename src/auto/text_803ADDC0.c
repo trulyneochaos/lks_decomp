@@ -1753,7 +1753,27 @@ char *getTiming_803B1028(unsigned int id) {
     case 13: return timing_804C1B50 + 0x156;
     case 14: return timing_804C1B50 + 0x17c;
     case 15: return timingExtra_80557FB4;
-    default: return 0;
+    default:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+    case 30:
+    case 31:
+    case 32:
+    case 33:
+    case 34:
+        return 0;
     }
 }
 
@@ -1810,6 +1830,8 @@ extern unsigned int lbl_80557F7A0;
 extern unsigned int flushFlag_80558008;
 extern unsigned int flushFlag3in1_80558004;
 extern unsigned int NextBufAddr_80557FCC;
+extern unsigned char lbl_804F7000[];
+extern unsigned int lbl_80557FAC;
 void VIFlush(void)
 {
     int enabled;
@@ -1823,27 +1845,28 @@ void VIFlush(void)
     shdwChangeMode_80557FA0 = shdwChangeMode_80557FA0 | changeMode_80557F90;
     changeMode_80557F90 = zero;
     hi = shdwChanged_80557FA8;
-    lo = lbl_80557F7A0;
+    lo = lbl_80557FAC;
     shdwChanged_80557FA8 = hi | changed;
-    lbl_80557F7A0 = lo | lbl_80557F9C;
-    while (shdwChanged_80557FA8 | lbl_80557F7A0) {
+    lbl_80557FAC = lo | lbl_80557F9C;
+    while (shdwChanged_80557FA8 | lbl_80557FAC) {
         hi = shdwChanged_80557FA8;
-        lo = lbl_80557F7A0;
+        lo = lbl_80557FAC;
+        lo = lo & -1;
         if ((int)__cntlzw(hi) < 32) {
             idx = __cntlzw(hi);
         } else {
             idx = __cntlzw(lo) + 32;
         }
+        *(unsigned short *)(lbl_804F7000 + idx * 2) = *(unsigned short *)(lbl_804F7000 + 0x78 + idx * 2);
         hi = 1;
         lo = 0;
         __shl2i(hi, lo, 63 - idx);
-        *(unsigned short *)(regs + idx * 2) = *(unsigned short *)(HorVer + 0x78 + idx * 2);
     }
     changed = changed | zero;
     lbl_80557F9C = lbl_80557F9C | zero;
     flushFlag_80558008 = 1;
     flushFlag3in1_80558004 = 1;
-    NextBufAddr_80557FCC = *(unsigned int *)(HorVer + 0xf0 + 0x30);
+    NextBufAddr_80557FCC = *(unsigned int *)(lbl_804F7000 + 0xf0 + 0x30);
     OSRestoreInterrupts(enabled);
 }
 
