@@ -42,6 +42,10 @@ static inline AutoInterruptLock *LockInit(AutoInterruptLock *l) {
 static inline void LockCtor(AutoInterruptLock *l) {
     l->mIntrStatus = OSDisableInterrupts();
 }
+static inline AutoInterruptLock *LockCtorRet(AutoInterruptLock *l) {
+    l->mIntrStatus = OSDisableInterrupts();
+    return l;
+}
 static inline int LockAndInit(AutoInterruptLock *l) {
     return l->mIntrStatus = OSDisableInterrupts();
 }
@@ -135,7 +139,6 @@ skip:
 void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
 {
   void *node;
-  void *victim;
   char *v;
   void *n;
   char *p;
@@ -213,7 +216,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
   }
   Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((char *) self + 0x10, (char *) node + 0x114);
-  lst = (It *) *((void **) ((char *) self + 8));
+  lst = (It *) ((char *) self + 8);
   while (lst != (It *) *((void **) ((char *) self + 8)))
   {
     n = lst->node;
@@ -230,7 +233,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
     {
       break;
     }
-    lst = (It *) lst[1].node;
+    lst = (It *) *((void **) ((char *) lst + 4));
   }
   if (node == 0)
   {
