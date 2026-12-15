@@ -131,6 +131,7 @@ public:
 
 extern float lbl_80495E00;
 extern float lbl_80495DE8;
+extern float lbl_80495DE0;
 
 typedef struct {
     unsigned char f0;
@@ -631,7 +632,7 @@ unsigned short GXGetTexObjHeight(int *p);
 unsigned short GXGetTexObjWidth(unsigned int *p);
 void fn_80442D7C(void *dst, unsigned char *self, unsigned int index);
 extern int GXInitTexOK;
-extern "C" void fn_80442D7C(void *dst, unsigned char *self, unsigned int index)
+void fn_80442D7C(float *out, char *self, unsigned int index)
 {
     float w, h;
 
@@ -640,11 +641,11 @@ extern "C" void fn_80442D7C(void *dst, unsigned char *self, unsigned int index)
         ((void (*)(unsigned int *, unsigned int))GXInitTexObjUserData)((unsigned int *)entry, 0);
         h = (float)GXGetTexObjHeight((int *)entry);
         w = (float)GXGetTexObjWidth((unsigned int *)entry);
-        ((float *)dst)[1] = h - 1.0f;
-        ((float *)dst)[0] = w - 1.0f;
+        out[1] = h - 1.0f;
+        out[0] = w - 1.0f;
     } else {
-        *(float *)dst = 0.0f;
-        *(float *)((char *)dst + 4) = 0.0f;
+        out[0] = 0.0f;
+        out[1] = 0.0f;
     }
 }
 
