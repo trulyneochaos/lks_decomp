@@ -68,10 +68,8 @@ int fn_80269548(char *self, int arg, int y)
     GXSetLineWidth(0x12, 0);
     fn_801AD540(mtx);
     fn_801AD5A8(mtx);
-    ox = view[0];
-    oy = view[1];
-    oh = view[2];
-    fn_801AD75C(mtx, ox, oh + lbl_8055CC28, oy);
+    ox = *(float *)(obj + 0x3dc);
+    fn_801AD75C(mtx, view[0], lbl_8055CC28 + ox, view[2]);
     fn_801AD770(mtx, lbl_8055CC2C, lbl_8055CC2C, lbl_8055CC2C);
     fn_801AD85C(mtx, buf);
     fn_801AD6A4(mtx, 0);
