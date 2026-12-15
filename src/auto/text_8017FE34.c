@@ -19,8 +19,10 @@ extern int fn_800728E4(void*, void*, int, int);
 struct Vtbl {
     char pad[0xc];
     void* (*cb)(void*);
+    char pad2[0x10];
 };
 struct Obj52 {
+    char pad[0x20];
     struct Vtbl* vt;
 };
 extern void* fn_80059AB4(void);
