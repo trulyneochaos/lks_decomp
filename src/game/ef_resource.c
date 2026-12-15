@@ -49,6 +49,9 @@
 // --- auto/text_8037C3C8.c
 #pragma push
 
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+
 #pragma pop
 
 // --- auto/text_8037C4F4.c
