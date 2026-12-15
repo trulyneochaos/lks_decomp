@@ -376,7 +376,7 @@ extern "C" void fn_80306EA8(unsigned char *self)
 }
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-void fn_80306FE8(char *self)
+extern "C" void fn_80306FE8(char *self)
 {
     int i;
     if (!IsValidPtrIf(self))
