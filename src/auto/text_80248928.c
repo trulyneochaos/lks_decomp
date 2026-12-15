@@ -17,9 +17,15 @@ extern unsigned long strlen(const char *s);
 extern char *fn_80059AB4(void);
 extern void fn_802C7C88(char *self);
 
-static void print_name(char *buf, int idx)
+static void print_name(char *fmt, char *buf, int idx)
 {
-    sprintf(buf, lbl_8049D6D8, lbl_80478388[idx]);
+    const char *tbl[4];
+    int k;
+
+    for (k = 0; k < 4; k++) {
+        tbl[k] = lbl_80478388[k];
+    }
+    sprintf(buf, fmt, tbl[idx]);
     if (lbl_805575D8 != 0) {
         ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf);
     }
