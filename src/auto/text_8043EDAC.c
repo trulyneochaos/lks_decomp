@@ -144,7 +144,8 @@ typedef struct {
     float x, y, z, w;
 } Quad;
 
-extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *list, void *iterator);
+typedef struct LinkNode { struct LinkNode *next; struct LinkNode *prev; } LinkNode;
+extern void *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *list, void *iterator);
 extern void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
 extern float lbl_80495DB0;
 extern float lbl_80495DB4;
@@ -320,22 +321,25 @@ extern "C" void fn_8043EF94(void *self, int flag)
             MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x10));
         }
         {
-            char *node = *(char **)((char *)self + 0x8);
-            char *end = (char *)self + 0x8;
+            char *end = (char *)self + 8;
+            char *node = *(char **)((char *)self + 8);
             while (node != end) {
-                char *curr = node;
-                node = *(char **)node;
+                char *p;
+                void *it;
+                register char *node2;
+                p = node;
+                node = *(char **)p;
+                it = p;
+                Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char *)self + 4, &it);
                 {
-                    void *it = curr;
-                    Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char *)self + 0x4, &it);
+                    char *obj = p - 4;
+                    (*(void (**)(char *, int))(*(char **)obj + 8))(obj, -1);
+                    MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], obj);
                 }
-                curr -= 4;
-                (*(void (**)(char *))(*(char **)curr + 8))(curr);
-                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], curr);
             }
         }
-        if ((char *)self + 0x4 != 0) {
-            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((int *)((char *)self + 0x4), 0);
+        if ((char *)self + 4 != 0) {
+            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((int *)((char *)self + 4), 0);
         }
         if (flag > 0) {
             __dl__FPv(self);
@@ -535,6 +539,34 @@ void fn_80441880(void *self, unsigned int count)
     *(unsigned int *)((char *)self + 0x50) = (*(unsigned int *)((char *)self + 0x50) & 0xF0000000) | ((count & 0xF) << 24);
 }
 
+void fn_80441910(char *self, int count)
+{
+    unsigned int w4c, w50;
+    unsigned int idx, row;
+    unsigned char *p;
+
+    if (count == 0) {
+        return;
+    }
+    w4c = *(unsigned int *)(self + 0x4c);
+    w50 = *(unsigned int *)(self + 0x50);
+    idx = (w4c >> 4) & 0xf;
+    row = (w50 >> 8) & 0xf;
+    p = (unsigned char *)(*(unsigned int *)(self + 0x58) + idx * 0x14) + ((w4c >> 17) & 0x78);
+    if (row < count) {
+        unsigned int i;
+
+        for (i = row; i < count; i++) {
+            p[0] = 1;
+            p[1] = 4;
+            p[2] = 0x3c;
+            p[3] = 0;
+            p += 4;
+        }
+        *(unsigned int *)(self + 0x50) = (w50 & ~0xFFF00) | ((count & 0xf) << 8);
+    }
+}
+
 void fn_80441A64(void *self, unsigned char index, void *arg)
 {
     char *p = (char *)(*(int *)((char *)self + 0x58) + index * 0x20);
@@ -632,20 +664,20 @@ unsigned short GXGetTexObjHeight(int *p);
 unsigned short GXGetTexObjWidth(unsigned int *p);
 void fn_80442D7C(void *dst, unsigned char *self, unsigned int index);
 extern int GXInitTexOK;
-void fn_80442D7C(float *out, char *self, unsigned int index)
+void fn_80442D7C(float *dst, char *self, unsigned int index)
 {
     float w, h;
 
     if (index < (*(unsigned int *)(self + 0x50) >> 28)) {
         char *entry = *(char **)(self + 0x58) + (index << 5);
-        ((void (*)(unsigned int *, unsigned int))GXInitTexObjUserData)((unsigned int *)entry, 0);
+        ((void (*)(char *, int))GXInitTexObjUserData)(entry, 0);
         h = (float)GXGetTexObjHeight((int *)entry);
         w = (float)GXGetTexObjWidth((unsigned int *)entry);
-        out[1] = h - 1.0f;
-        out[0] = w - 1.0f;
+        dst[1] = h - 1.0f;
+        dst[0] = w - 1.0f;
     } else {
-        out[0] = 0.0f;
-        out[1] = 0.0f;
+        dst[0] = 0.0f;
+        dst[1] = 0.0f;
     }
 }
 
@@ -657,7 +689,7 @@ extern "C" void *fn_80442E8C(char *self, char *config)
     char *node2;
     float zero;
 
-    zero = lbl_80495DE8;
+    zero = lbl_80495DE0;
     node1 = self + 0x14;
     node2 = self + 0x20;
     *(int *)(self + 0x14) = 0;
@@ -701,29 +733,30 @@ extern "C" void *fn_80442E8C(char *self, char *config)
 extern "C" void *fn_80442FB4(void *self, int flag)
 {
     if (self != 0) {
+        void **node;
+        void *it;
+        char *g;
+
         *(char **)self = lbl_804D3268;
-        char *node = *(char **)((char *)self + 0x14);
-        char *end = (char *)self + 0x14;
-        while (node != end) {
-            char *curr = node;
-            node = *(char **)node;
-            void *it = curr;
+        node = *(void ***)((char *)self + 0x14);
+        while (node != (void **)((char *)self + 0x14)) {
+            void *p = node;
+            node = (void **)*node;
+            it = p;
             Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((char *)self + 0x10, &it);
-            if (!*(unsigned char *)(curr + 0xcc)) {
-                curr -= 4;
-                (*(void (**)(char *, int))(*(char **)curr + 8))(curr, -1);
-                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], curr);
+            if (!*((unsigned char *)p + 0xcc)) {
+                p = (char *)p - 4;
+                (*(void (**)(void *, int))(*(void ***)p + 2))(p, -1);
+                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], p);
             }
         }
-        (*(void (**)(void *, int))(*(char **)self + 0x50))(self, 0);
-        {
-            char *g = *(char **)((char *)self + 0x28);
-            if (g != 0) {
-                if (!*(unsigned char *)(g + 0x54)) {
-                    (*(void (**)(char *, int))(*(char **)g + 8))(g, -1);
-                }
-                MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x28));
+        (*(void (**)(void *, int))(*(void ***)self + 20))(self, 0);
+        g = *(char **)((char *)self + 0x28);
+        if (g != 0) {
+            if (!*((unsigned char *)g + 0x54)) {
+                (*(void (**)(char *, int))(*(void ***)g + 2))(g, -1);
             }
+            MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x28));
         }
         if ((char *)self + 0x1c != 0) {
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv((int *)((char *)self + 0x1c), 0);
