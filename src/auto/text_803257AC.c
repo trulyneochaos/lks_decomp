@@ -52,12 +52,6 @@ typedef struct
     unsigned int field_28;
 } GenTexModeBlock;
 
-typedef struct
-{
-    unsigned char coord;
-    unsigned char pad[3];
-    unsigned char texMtxIdx;
-} GenTexCoordEntry2;
 
 typedef struct
 {
