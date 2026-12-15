@@ -71,7 +71,7 @@ void fn_802925B4(char *self)
         fn_8029C43C();
         b = OSGetTick();
         *(u32 *)(self + 0x390) = b - a;
-        Walk((void **)(self + 0x37c), 0);
+        Walk((void **)(self + 0x37c), 2);
         OSUnlockMutex(lock);
         return;
     }
