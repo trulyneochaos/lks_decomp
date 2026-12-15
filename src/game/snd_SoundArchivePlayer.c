@@ -528,8 +528,6 @@ int fn_8028FB44(char *self, char *sound, int *fileId, int *a, char **fileStream,
     return 0;
 }
 
-#pragma pop
-
 // --- auto/text_8028FCE8.c
 #pragma push
 
