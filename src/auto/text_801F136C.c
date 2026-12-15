@@ -6,9 +6,9 @@ extern char lbl_8049D6C8[];
 extern const char *lbl_80555040;
 typedef struct { int n[4]; } NameTbl;
 extern NameTbl lbl_80473548;
-extern int lbl_805575D8;
-extern int lbl_805575DC;
-extern char lbl_80557568[];
+extern void (*lbl_805575D8)(void *, char *);
+extern void *lbl_805575DC;
+extern void *lbl_80557568;
 extern void *fn_8005631C(void *, int);
 extern void sprintf(char *buf, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
@@ -30,7 +30,7 @@ int fn_801F136C(char *self, int a)
         id1 = *(int *)(self + 4);
     } else {
         t = lbl_80473548;
-        sprintf(out0, lbl_8049D6D8, t.n[r0]);
+        sprintf(out0, lbl_8049D6D8, t.n[0], t.n[r0]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out0);
         }
@@ -43,7 +43,7 @@ int fn_801F136C(char *self, int a)
         self = *(char **)(self + 0xc);
     } else {
         t = lbl_80473548;
-        sprintf(out1, lbl_8049D6D8, t.n[r0]);
+        sprintf(out1, lbl_8049D6D8, t.n[0], t.n[r0]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out1);
         }
@@ -55,7 +55,7 @@ int fn_801F136C(char *self, int a)
     if (obj != 0) {
         (*(void (**)(void *, int, char *))(*(char **)obj + 0x68))(obj, 0, self);
     } else {
-        OSReport((char *)((char *)lbl_80557568 + 0x308));
+        OSReport(lbl_80473558 + 0x308);
     }
     return 1;
 }
