@@ -16,41 +16,42 @@ extern char lbl_80558A6C[];
 void fn_8007EE58(char *self, float f)
 {
     int count;
+    int list;
     int i;
-    int n;
-    int *p1;
-    int *p2;
+    char *env;
+    int h;
+    unsigned char col[4];
+    char *p;
 
     if (fn_8007C0BC(self) == 0)
         return;
-    n = fn_8007C188(self);
-    count = n;
-    p2 = &count;
-    if (n == 0)
+    count = fn_8007C188(self);
+    p = (char *)&count;
+    if (count == 0)
         return;
     if (f < *(float *)lbl_80558A58 || *(float *)lbl_80558A5C < f) {
         OSReport(lbl_8045FDD0 + 0x1ca, f);
     }
-    i = fn_80337CD8(p2);
+    list = (int)fn_80337CD8(p);
     switch (*(int *)(self + 4)) {
     case 1:
-        p1 = (int *)fn_8007E62C(self);
-        for (i = 0; i < n; i++) {
-            fn_80317F38(&count, p1, i);
-            if (count != 0) {
-                int v = fn_8031782C(&count, 0);
-                int v2 = v;
-                int *q = &v2;
-                if (v != 0) {
-                    unsigned char color[4];
-                    color[0] = 0;
-                    color[1] = 0;
-                    color[2] = 0;
-                    color[3] = (unsigned char)(*(float *)lbl_80558A6C * f);
-                    fn_80335558(q, 2, color);
+        env = fn_8007E62C(self);
+        for (i = 0; i < list; i++) {
+            fn_80317F38(p + 4, env, i);
+            if (*(int *)(p + 4) != 0) {
+                h = fn_8031782C(p + 4, 0);
+                if (h != 0) {
+                    col[0] = 0;
+                    col[1] = 0;
+                    col[2] = 0;
+                    col[3] = (unsigned char)(*(float *)lbl_80558A6C * f);
+                    fn_80335558(&h, 2, col);
                 }
             }
         }
+        break;
+    default:
+        OSReport(lbl_8045FDD0 + 0x1d7);
         break;
     }
 }
