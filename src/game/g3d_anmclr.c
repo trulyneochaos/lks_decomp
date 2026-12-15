@@ -240,7 +240,6 @@ static inline int IsValidPtr3(const void *p)
            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
            ((v & 0xFFFFC000) == 0xE0000000);
 }
-extern float lbl_8055E380;
 extern int __fpclassifyf(float);
 void fn_802FC0EC(unsigned char *self);
 #pragma pop
