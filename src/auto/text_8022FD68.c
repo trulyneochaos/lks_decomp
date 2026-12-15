@@ -83,7 +83,8 @@ int fn_8022FD68(char *self)
             ((Object8022FD68 *)fn_801C4070(fn_801C7C0C(), 4))->unk3C();
             *(int *)(self + 0x16c4) = 5;
             fn_801903A4(obj, 0xf);
-            return;
+            return 1;
         }
     }
+    return 0;
 }
