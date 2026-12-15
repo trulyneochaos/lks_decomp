@@ -20,6 +20,21 @@ extern unsigned fn_80127288(void **);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(float *, float, float, float);
 extern void PSMTXConcat(const void *, const void *, void *);
 extern void fn_8033878C(float *, float *);
+typedef struct {
+    char pad0[0xc];
+    char f0[0x6c];
+    float a0, a4, a8, ac;
+    char f1[4];
+    char v[0xc];
+    char f2[0xc];
+    char f3[0x38];
+    float x, y, z;
+    char f4[0x10];
+    void *ptr;
+    void **link;
+    char f5[4];
+} Obj80128050;
+
 void fn_80128050(char *self)
 {
     float v[3];
