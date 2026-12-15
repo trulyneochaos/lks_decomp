@@ -27,11 +27,11 @@ extern void dtor_800A60F0(void *, int);
 extern void fn_800F6868(void *, void *, void *, void *, void *);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-static inline void PSVECAdd(const void *a, const void *b, void *out)
+static inline void VECAdd(const Vec *a, const Vec *b, Vec *out)
 {
-    ((Vec *)out)->x = ((const Vec *)a)->x + ((const Vec *)b)->x;
-    ((Vec *)out)->y = ((const Vec *)a)->y + ((const Vec *)b)->y;
-    ((Vec *)out)->z = ((const Vec *)a)->z + ((const Vec *)b)->z;
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
 }
 int fn_80104BE4(char *p, void *arg1, int arg2, void *arg4, void *arg5, void *arg6)
 {
