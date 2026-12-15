@@ -55,7 +55,7 @@ extern char *strcpy(char *, const char *);
 extern int fn_80090AD4(char *, char *);
 extern void fn_800E960C(void *);
 extern void fn_800E97BC(void *, void *);
-extern int fn_80123FC8(void *, void *);
+extern int fn_800B0218(void *, void *);
 extern int fn_800E9D64(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void dtor_800AEC94(void);
