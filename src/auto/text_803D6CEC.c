@@ -629,6 +629,11 @@ extern int OSRestoreInterrupts(int);
 extern const char *__SIVersion;
 extern int Si_804C87B8[];
 volatile unsigned int __SIRegs_[64] : 0xCD006400;
+extern unsigned int Type_804C87D0[4];
+extern long long TypeTime_8050D630[4];
+extern void GetTypeCallback(void);
+extern long long __OSGetSystemTime(void);
+extern int SITransfer(int, void *, unsigned, void *, unsigned, void *, long long);
 typedef struct { unsigned short v[3]; } SI_XYEntry;
 typedef struct { unsigned short h; unsigned char sample; unsigned char pad; } SI_XYCfg;
 extern SI_XYEntry XYNTSC_804C87E0[];
@@ -665,34 +670,39 @@ void SIInit(void)
 
 int __SITransfer(int chan, void *output, unsigned outputBytes, void *input, unsigned inputBytes, void *callback)
 {
+    typedef struct { unsigned pad0[13]; unsigned comcsr; unsigned sr; unsigned pad1[17]; unsigned buf[32]; } SIR;
+    volatile SIR *r = (volatile SIR *)0xCD006400;
     int enabled;
     unsigned sr;
     unsigned cr;
     unsigned i;
     unsigned words;
+    unsigned outl, inl;
     enabled = OSDisableInterrupts();
     if (Si_804C87B8[0] != -1) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    sr = *(volatile unsigned *)0xCD006438;
+    sr = r->sr;
     sr &= 0x0F000000 >> (chan * 8);
-    *(volatile unsigned *)0xCD006438 = sr;
+    r->sr = sr;
     Si_804C87B8[0] = chan;
     Si_804C87B8[4] = (int)callback;
     Si_804C87B8[2] = inputBytes;
     Si_804C87B8[3] = (int)input;
     words = (outputBytes + 3) >> 2;
     for (i = 0; i < words; i++)
-        ((volatile unsigned *)0xCD006480)[i] = ((unsigned *)output)[i];
-    cr = *(volatile unsigned *)0xCD006434;
+        r->buf[i] = ((unsigned *)output)[i];
+    outl = outputBytes == 128 ? 0 : outputBytes;
+    inl = inputBytes == 128 ? 0 : inputBytes;
+    cr = r->comcsr;
     cr |= 0x80000000;
-    cr = (cr & ~0x40000000) | ((callback ? 1u : 0u) << 30);
-    cr = (cr & ~0x007F0000) | ((outputBytes == 128 ? 0 : outputBytes) << 16);
-    cr = (cr & ~0x00007F00) | ((inputBytes == 128 ? 0 : inputBytes) << 8);
-    cr = (cr & ~0x00000006) | (chan << 1);
+    cr = (cr & ~0x40000000) | (((callback != 0) << 30) & 0x40000000);
+    cr = (cr & ~0x007F0000) | ((outl << 16) & 0x007F0000);
+    cr = (cr & ~0x00007F00) | ((inl << 8) & 0x00007F00);
+    cr = (cr & ~0x00000006) | ((chan << 1) & 0x00000006);
     cr |= 1;
-    *(volatile unsigned *)0xCD006434 = cr;
+    r->comcsr = cr;
     OSRestoreInterrupts(enabled);
     return 1;
 }
