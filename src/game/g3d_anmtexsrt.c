@@ -872,7 +872,39 @@ struct AnmTexSrt_G3dProcArgs {
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo);
-void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo);
+extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo)
+{
+    unsigned long q = (unsigned long)self;
+    bool b5 = true;
+    bool b6 = true;
+    bool b7 = true;
+    bool b8 = true;
+    bool b9 = true;
+    bool b10 = true;
+    unsigned long hi = q & 0xFF000000;
+    if (hi != 0x80000000 && (q & 0xFF800000) != 0x81000000) b10 = false;
+    if (!b10 && (q & 0xF8000000) != 0x90000000) b9 = false;
+    if (!b9 && hi != 0xC0000000) b8 = false;
+    if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = false;
+    if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = false;
+    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = false;
+    if (!b5) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x313, lbl_8048A4CF + 0x12, self);
+    }
+    if (task == 0x10002 || task == 0x10004) {
+        self->v9();
+    } else if (task == 8) {
+        if (*(void **)((char *)self + 4) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x31f, lbl_8048A4CF + 0x386, self);
+            *(void **)((char *)self + 4) = 0;
+        }
+    } else if (task != 0x1000a) {
+    } else {
+        if (*(void **)((char *)self + 4) != 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x326, lbl_8048A4CF + 0x3a8, self);
+        }
+    }
+}
 #pragma cplusplus reset
 #pragma pop
 
