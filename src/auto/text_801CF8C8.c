@@ -51,6 +51,11 @@ int fn_801CF8C8(char *self, int mode)
     pos.b = 1.0f;
     pos.b = pos.b;
     pos.b = *(float *)((char *)&pos + 4);
+    pos.b = pos.b;
+    pos.b = *(float *)((char *)&pos + 4);
+    pos.b = pos.b;
+    pos.b = *(float *)((char *)&pos + 4);
+    pos.b = 1.0f;
     if (mode == 5) {
         fn_801813B0(self + 0x10, &pos);
         pos.b = pos.b - lbl_8055BD58;
