@@ -26,6 +26,7 @@ extern const char lbl_80491CA8[];
 
 // --- auto/text_8037B7E8.c
 #pragma push
+#pragma use_lmw_stmw on
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern const char lbl_80491CA8[];
@@ -199,6 +200,90 @@ int fn_8037B650(char *self)
         }
     }
     return 1;
+}
+
+char *fn_8037B7E8(char *self, char *name)
+{
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    unsigned int v = (unsigned int)self;
+    unsigned int t;
+
+    t = v & 0xff000000;
+    if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
+        ok6 = 0;
+    }
+    if (!ok6 && (t = v & 0xf8000000) == 0x70000000u) {
+        ok5 = 0;
+    }
+    if (!ok5 && (t = v & 0xff000000) == 0x40000000u) {
+        ok4 = 0;
+    }
+    if (!ok4 && (t = v & 0xff800000) == 0x3f000000u) {
+        ok3 = 0;
+    }
+    if (!ok3 && (t = v & 0xf8000000) == 0x30000000u) {
+        ok2 = 0;
+    }
+    if (!ok2 && (t = v & 0xffffc000) == 0x20000000u) {
+        ok1 = 0;
+    }
+    if (!ok1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x132, lbl_80491CA8 + 0x10, self);
+
+    ok6 = 1; ok5 = 1; ok4 = 1; ok3 = 1; ok2 = 1; ok1 = 1;
+    v = (unsigned int)name;
+    t = v & 0xff000000;
+    if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
+        ok6 = 0;
+    }
+    if (!ok6 && (t = v & 0xf8000000) == 0x70000000u) {
+        ok5 = 0;
+    }
+    if (!ok5 && (t = v & 0xff000000) == 0x40000000u) {
+        ok4 = 0;
+    }
+    if (!ok4 && (t = v & 0xff800000) == 0x3f000000u) {
+        ok3 = 0;
+    }
+    if (!ok3 && (t = v & 0xf8000000) == 0x30000000u) {
+        ok2 = 0;
+    }
+    if (!ok2 && (t = v & 0xffffc000) == 0x20000000u) {
+        ok1 = 0;
+    }
+    if (!ok1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x133, lbl_80491CA8 + 0x46, name);
+
+    {
+        char *base = self + *(unsigned int *)self;
+        unsigned short count = *(unsigned short *)(base + 4);
+        char *node = base + 8;
+        unsigned int i;
+        char *tag;
+
+        for (i = 0; i < count; i++) {
+            unsigned int b0 = (unsigned char)node[0];
+            unsigned int b1 = (unsigned char)node[1];
+            unsigned int ofs = (b0 << 8) + b1;
+            char *data;
+            unsigned int val;
+
+            tag = node + 2;
+            node = tag + ofs;
+            {
+                unsigned int c0 = (unsigned char)node[0];
+                unsigned int c1 = (unsigned char)node[1];
+                unsigned int c2 = (unsigned char)node[2];
+                unsigned int c3 = (unsigned char)node[3];
+                val = (c2 << 8) + c3;
+                val = ((c0 << 24) + (c1 << 16)) + val;
+            }
+            node += 8;
+            if (strcmp(name, tag) == 0)
+                return base + val;
+        }
+    }
+    return 0;
 }
 
 void *fn_8037B220(char *self, unsigned int id);
