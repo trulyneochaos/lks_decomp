@@ -8,7 +8,7 @@ extern int fn_80233338(void *, int);
 extern void fn_802B6570(void *);
 extern void fn_80457D48(void *, void *, int);
 extern char lbl_80477010[];
-extern char lbl_804D846C[];
+extern unsigned char lbl_804D846C[];
 extern float lbl_8055C924;
 extern float lbl_8055C928;
 extern float lbl_8055C92C;
@@ -21,13 +21,11 @@ void fn_80235BB4(char *self)
     char *p;
     int i;
     int t;
-    unsigned short u;
     float f;
 
     t = *(int *)(self + 0x7a8) + 1;
-    if (t <= 0xffffc350) {
-        *(int *)(self + 0x7a8) = t;
-    } else {
+    *(int *)(self + 0x7a8) = t;
+    if ((unsigned int)t + 0x10000 > 0x10000 - 0x3cb0) {
         *(int *)(self + 0x7a8) = 0x1388;
     }
     sys = (char *)fn_802322A0();
@@ -43,11 +41,9 @@ void fn_80235BB4(char *self)
             memmove(self + 0x58, self + 0x28, 0x750);
             {
                 float f1 = *(float *)(self + 0x28) + *(float *)(self + 0x44);
-                float f2;
+                float f2 = lbl_8055C938;
                 if (lbl_804D846C[0x3c] != 0) {
-                    f2 = 853.0f;
-                } else {
-                    f2 = 640.0f;
+                    f2 = lbl_8055C940;
                 }
                 *(float *)(self + 0x28) = f2;
                 if (f1 > f2) {
@@ -71,8 +67,7 @@ void fn_80235BB4(char *self)
             *(int *)(self + 0x40) = t;
             fn_80457D48(self + 0x19b0, p + 4, t);
             *(float *)(self + 0x44) = 20.0f + *(float *)(self + 0x44);
-            u = fn_80233338(sys, i);
-            *(int *)(self + 0x48) = u;
+            *(int *)(self + 0x48) = fn_80233338(sys, i);
             *(float *)(self + 0x4c) = 0.0f;
             *(float *)(self + 0x38) = 0.0f;
             *(float *)(self + 0x2c) = *(float *)(self + 0) - 4.0f;
