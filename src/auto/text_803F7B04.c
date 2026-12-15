@@ -177,6 +177,16 @@ typedef struct {
     unsigned int unk10;
 } P80544C58;
 #define G80544C58 ((Global80544C58*)btm_cb)
+typedef struct {
+    unsigned char pad0[0x1934];
+    unsigned char (*conn_req_cb)(void *, void *);
+    unsigned char pad1938[0x27b4 - 0x1938];
+    unsigned char req_bda[6];
+    unsigned char req_dc[3];
+    unsigned char pad27bd[0x27c0 - 0x27bd];
+    unsigned char trace_level;
+    unsigned char pad27c1[0x197a - 0x27c1 + 0x10000];
+} BtmCb80544C58;
 void btm_inq_db_reset(void);
 void btm_discovery_db_reset(void);
 void btm_acl_device_down(void);
@@ -2343,6 +2353,42 @@ void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e)
     }
 }
 
+extern void l2c_link_hci_conn_req(void *);
+extern void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
+extern const char lbl_804CAE40[];
+void btm_sec_conn_req(void *bda, void *dc)
+{
+    unsigned char *p;
+    unsigned char r;
+
+    if (btm_cb[0x197a] != 0) {
+        p = btm_find_dev(bda);
+        if (p != 0 && (p[0x76] & 0x10) == 0) {
+            if (btm_cb[0x27c0] >= 4)
+                LogMsg_0(0xd0003, lbl_804CAE40);
+            p = GKI_getpoolbuf(2);
+            if (p != 0) {
+                btsnd_hcic_reject_conn(p, bda, 0xf);
+                return;
+            }
+            return;
+        }
+    }
+    r = 0;
+    if (*(void **)(btm_cb + 0x1934) != 0)
+        r = ((unsigned char (*)(void *, void *))*(void **)(btm_cb + 0x1934))(bda, dc);
+    if (r == 0) {
+        p = GKI_getpoolbuf(2);
+        if (p == 0)
+            return;
+        btsnd_hcic_reject_conn(p, bda, 0xf);
+        return;
+    }
+    memcpy(btm_cb + 0x27b4, bda, 6);
+    memcpy(btm_cb + 0x27ba, dc, 3);
+    l2c_link_hci_conn_req(bda);
+}
+
 void btm_sec_init(int v)
 {
     btm_cb[0x1978] = v;
@@ -2429,6 +2475,73 @@ int btm_sec_disconnect(unsigned short id, int arg)
         return 1;
     p[0x7f] = old;
     return 3;
+}
+
+void btm_sec_disconnected(unsigned short handle, unsigned short reason)
+{
+    unsigned char *p = btm_find_dev_by_handle(handle);
+    if (p != 0) {
+        if (p[0x81] & 0x40) {
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c) != 0) {
+                if (reason == 0x17)
+                    (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))(p + 0x1c, p + 0x22, p + 0x35, 0x17);
+                else
+                    (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))(p + 0x1c, p + 0x22, p + 0x35, 5);
+            }
+        }
+        if (*(int *)(btm_cb + 0x194c) != 0 && memcmp(btm_cb + 0x1954, p + 0x1c, 6) == 0) {
+            btu_stop_timer((int)(btm_cb + 0x193c));
+            *(int *)(btm_cb + 0x194c) = 0;
+            memset(btm_cb + 0x1954, 0xff, 6);
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c) != 0)
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))(p + 0x1c, p + 0x22, p + 0x35, 0xe);
+        }
+        *(unsigned short *)(p + 0x18) = 0xffff;
+        p[0x7f] = 0;
+        p[0x76] = (unsigned char)(p[0x76] & 0xf0);
+        p[0x81] = (unsigned char)(p[0x81] >> 7) << 7;
+        *(int *)(p + 4) = 0;
+    }
+}
+
+extern unsigned char* btm_find_dev(void* key);
+extern unsigned char* btm_sec_alloc_dev(void* key);
+extern void btsnd_hcic_link_key_req_reply(void* bd_addr, void* link_key);
+extern char lbl_804CF000[];
+void btm_sec_link_key_request(unsigned char *p_bda)
+{
+    unsigned char *p_dev_rec = btm_find_dev(p_bda);
+    unsigned char (*cb)(unsigned char *, unsigned char *);
+    unsigned char key[0x20];
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, const char *, int, int, int, int, int, int))LogMsg_6)(0xd0003, lbl_804CF000,
+            p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
+    if (p_dev_rec != 0) {
+        if (p_dev_rec[0x76] & 0x10) {
+            btsnd_hcic_link_key_req_reply(p_bda, p_dev_rec + 0x25);
+            return;
+        }
+    }
+    if (p_dev_rec == 0) {
+        p_dev_rec = btm_sec_alloc_dev(p_bda);
+    }
+    if (!(p_dev_rec[0x81] & 0x40)) {
+        cb = *(unsigned char (**)(unsigned char *, unsigned char *))(btm_cb + 0x1918);
+        if (cb != 0) {
+            if (p_dev_rec != 0) {
+                if (cb(p_bda, p_dev_rec + 0x25) == 0) {
+                    btsnd_hcic_link_key_req_reply(p_bda, p_dev_rec + 0x25);
+                    return;
+                }
+            } else {
+                if (cb(p_bda, key) == 0) {
+                    btsnd_hcic_link_key_req_reply(p_bda, key);
+                    return;
+                }
+            }
+        }
+    }
+    btsnd_hcic_link_key_neg_reply(p_bda);
 }
 
 void btm_sec_pin_code_request_timeout(void) {
@@ -2633,6 +2746,74 @@ void btu_hcif_esco_connection_comp_evt(unsigned char *p)
     btm_sco_connected(kind, buf, id, out);
 }
 
+extern void btm_process_inq_complete(unsigned char status);
+extern void btm_event_filter_complete(unsigned char *p);
+extern void btm_write_stored_link_key_complete(unsigned char *p);
+extern void btm_delete_stored_link_key_complete(unsigned char *p);
+extern void btm_read_link_policy_complete(unsigned char *p);
+extern void btm_read_hci_buf_size_complete(unsigned char *p, unsigned short x);
+extern void btm_read_local_features_complete(unsigned char *p, unsigned short x);
+extern void btm_read_link_quality_complete(unsigned char *p);
+extern void btm_read_rssi_complete(unsigned char *p);
+extern void btm_reset_complete(void);
+extern void btm_read_stored_link_key_complete(unsigned char *p);
+extern void btm_read_version_complete(unsigned char *p);
+extern void btm_read_local_name_complete(unsigned char *p);
+extern void btm_read_addr_complete(unsigned char *p);
+extern void btm_read_local_version_complete(unsigned char *p);
+extern void btm_read_local_addr_complete(unsigned char *p);
+void btu_hcif_hdl_command_complete(unsigned short opcode, unsigned char *p, unsigned short evt_len)
+{
+    switch (opcode) {
+    case 0x402:
+        btm_reset_complete();
+        break;
+    case 0x80c:
+        btm_process_inq_complete(0);
+        break;
+    case 0xc03:
+        btm_event_filter_complete(p);
+        break;
+    case 0xc05:
+        btm_read_stored_link_key_complete(p);
+        break;
+    case 0xc0d:
+        btm_write_stored_link_key_complete(p);
+        break;
+    case 0xc11:
+        btm_delete_stored_link_key_complete(p);
+        break;
+    case 0xc14:
+        btm_read_local_version_complete(p);
+        break;
+    case 0x1001:
+        btm_read_link_policy_complete(p);
+        break;
+    case 0x1003:
+        btm_read_hci_buf_size_complete(p, evt_len);
+        break;
+    case 0x1005:
+        btm_read_local_features_complete(p, evt_len);
+        break;
+    case 0x1009:
+        btm_read_local_name_complete(p);
+        break;
+    case 0x1403:
+        btm_read_local_addr_complete(p);
+        break;
+    case 0x1405:
+        btm_read_link_quality_complete(p);
+        break;
+    case 0x1406:
+        btm_read_rssi_complete(p);
+        break;
+    default:
+        if ((opcode & 0xfc00) == 0xfc00)
+            btm_vsc_complete(p, opcode, evt_len);
+        break;
+    }
+}
+
 extern void GKI_enqueue_head(int *, void *);
 extern void btu_hcif_hdl_command_complete(unsigned short, unsigned char *, unsigned short);
 void btu_hcif_command_complete_evt(unsigned char *p, unsigned short evt_len)
@@ -2659,6 +2840,40 @@ void btu_hcif_command_complete_evt(unsigned char *p, unsigned short evt_len)
     }
     btu_hcif_hdl_command_complete(opcode, p + 3, evt_len - 3);
     ((void (*)(int))btu_hcif_send_cmd)(0);
+}
+
+extern const char lbl_804CB2D0[];
+void btu_hcif_hdl_command_status(unsigned short, unsigned char, unsigned char *);
+void btu_hcif_command_status_evt(unsigned char *p)
+{
+    unsigned char status = p[0];
+    unsigned short opcode;
+    unsigned char *q = 0;
+    unsigned char *msg = 0;
+
+    *(unsigned short *)(btu_cb + 0x80) = p[1];
+    opcode = p[2] + (p[3] << 8);
+    if (opcode != 0xc03 && opcode != 0xc35 && opcode != 0) {
+        q = GKI_dequeue((int *)(btu_cb + 0x70));
+        if (q != 0) {
+            unsigned short qop;
+            unsigned char *e = q + *(unsigned short *)(q + 4);
+            qop = e[8] + (e[9] << 8);
+            msg = e + 0xa;
+            if (qop != opcode) {
+                ((void (*)(int, const char *, unsigned short))LogMsg_2)(0x70001, lbl_804CB2D0, opcode);
+                msg = 0;
+            }
+        }
+        if (GKI_queue_is_empty((int)(btu_cb + 0x70)) == 0)
+            ((void (*)(void *, int, int))btu_start_timer)(btu_cb + 0x4c, 0x3c, 8);
+        else
+            btu_stop_timer((int)(btu_cb + 0x4c));
+    }
+    btu_hcif_hdl_command_status(opcode, status, msg);
+    if (q != 0)
+        GKI_freebuf(q);
+    btu_hcif_send_cmd();
 }
 
 void btu_hcif_link_key_notification_evt(unsigned char *p)
