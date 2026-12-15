@@ -27,7 +27,7 @@ extern float lbl_8055EDC8;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void GXGetTexObjAll(void *obj, void **image, unsigned short *width, unsigned short *height, int *fmt, int *wrap_s, int *wrap_t, unsigned char *mipmap);
 void GXGetTexObjLODAll(void *obj, int *min_filt, int *mag_filt, float *min_lod, float *max_lod, float *lod_bias, unsigned char *bias_clamp, unsigned char *do_edge_lod, int *aniso);
-#pragma optimize_for_size on
+#pragma optimize_for_size off
 void fn_8038A180(TexObj2 *self, void *tex)
 {
     void *image;
