@@ -216,7 +216,7 @@ void fn_8027A8E8(int* s) {
 
 // --- auto/text_8027ACB4.c
 #pragma push
-typedef struct VT8027ACB4 {
+struct VT8027ACB4 {
     void (*f0)(void);
     void (*f4)(void);
     void (*f8)(void);
@@ -227,10 +227,10 @@ typedef struct VT8027ACB4 {
     void (*f1c)(void);
     void (*f20)(void);
     void (*f24)(void);
-} VT8027ACB4;
+};
 
-typedef struct Obj8027ACB4 {
-    VT8027ACB4 *vt;
+struct Obj8027ACB4 {
+    struct VT8027ACB4 *vt;
     int i4;
     void *h8;
     void *hc;
