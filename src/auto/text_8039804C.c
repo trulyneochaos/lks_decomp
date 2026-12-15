@@ -502,7 +502,7 @@ extern int __OSInIPL;
 extern unsigned short FontEncode;
 extern void (*ParseString)(void);
 unsigned char* ParseStringS(int, unsigned char*, void*, void*);
-void ParseStringW(void);
+unsigned char* ParseStringW(int, unsigned char*, void*, void*);
 extern unsigned int __AXContextAuxA;
 int VIGetTvFormat(void);
 void VIConfigure(void*);
@@ -2092,49 +2092,51 @@ unsigned int GetFontCode(int font, unsigned short c)
     return 0;
 }
 
-void Decode(void *p0, unsigned char *d, unsigned int size)
+void Decode(unsigned char *p, unsigned char *d, int size)
 {
     unsigned int val;
     unsigned int tmp;
     unsigned int count;
     unsigned int cnt;
-    unsigned int i;
+    int i;
     unsigned char *s;
-    unsigned char *p = p0;
+    int bit;
 
-    s = *(unsigned char **)(p + 0x14);
+    s = p + *(unsigned int *)(p + 0xc);
+    bit = 0;
     for (i = 0; i < size; i++) {
-        cnt = 0;
-        while (cnt == 0) {
+        if (bit == 0) {
             val = *(unsigned int *)(p + 0x10);
             *(unsigned int *)(p + 0x10) += 4;
-            cnt = 32;
+            bit = 32;
             if (val & 0x80000000) {
                 d[i] = *s++;
-                break;
+                continue;
             }
-            {
-                unsigned short h = *(unsigned short *)(p + *(unsigned int *)(p + 4));
-                *(unsigned int *)(p + 4) += 2;
-                tmp = (h >> 12) & 0xF;
-                count = h & 0xFFF;
-                if (tmp == 0) {
-                    tmp = *s++ + 0x12;
-                } else {
-                    tmp += 2;
-                }
-                if (tmp > 0) {
-                    unsigned int n = count - i;
-                    unsigned int j;
-                    for (j = 0; j < tmp; j++) {
-                        d[i + j] = d[n + j];
-                    }
-                    i += tmp - 1;
-                }
-            }
-            val <<= 1;
-            cnt--;
         }
+        {
+            unsigned int off = *(unsigned int *)(p + 8);
+            unsigned int h = (p[off] << 8) | p[off + 1];
+            *(unsigned int *)(p + 8) = off + 2;
+            tmp = (int)h >> 12;
+            count = h & 0xFFF;
+            if (tmp == 0) {
+                tmp = *s++ + 0x12;
+            } else {
+                tmp += 2;
+            }
+            if ((int)tmp > 0) {
+                int n = count - i;
+                int j;
+                for (j = 0; j < (int)tmp; j++) {
+                    d[i] = d[n + j];
+                    i++;
+                }
+                i--;
+            }
+        }
+        bit--;
+        val <<= 1;
     }
 }
 
