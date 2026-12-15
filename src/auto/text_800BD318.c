@@ -13,5 +13,11 @@ public:
     virtual void vf6(float *);
     virtual void vf7(float *);
     virtual void vf8(float *);
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14(char *, int);
 };
 #pragma cplusplus reset
