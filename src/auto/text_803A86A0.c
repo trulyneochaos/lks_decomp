@@ -1345,6 +1345,11 @@ int DVDFastOpen(int entrynum, void* fileinfo);
 extern unsigned int LastError;
 extern unsigned int executing;
 extern unsigned int LastState;
+extern DVDCommandBlock lbl_804F6A00[];
+typedef struct { unsigned int field_0; unsigned int field_4; unsigned int field_8; unsigned int field_0x38; } BootInfo;
+extern BootInfo *bootInfo_80557F08;
+void cbForStateReadingFST(void);
+extern char lbl_804C0248[];
 extern unsigned int NumInternalRetry;
 void stateDownRotation(void);
 
@@ -1910,6 +1915,55 @@ void __DVDResetWithNoSpinup(void)
     }
 }
 
+void __DVDPrepareResetAsync(void (*cb)(int, DVDCommandBlock*))
+{
+    int level1;
+    int level2;
+    DVDCommandBlock* cmdBlock;
+
+    level1 = OSDisableInterrupts();
+    __DVDClearWaitingQueue();
+    if (Canceling_80557E90 != 0) {
+        CancelCallback_80557F00 = cb;
+        goto out;
+    }
+    cmdBlock = (DVDCommandBlock*)executing_80557F10;
+    if (cmdBlock == 0) {
+        if (cb != 0) {
+            cb(0, 0);
+        }
+    } else {
+        cmdBlock->callback = 0;
+        level2 = OSDisableInterrupts();
+        level2 = OSDisableInterrupts();
+        PauseFlag = 1;
+        if (executing_80557F10 == 0) {
+            PausingFlag = 1;
+            OSRestoreInterrupts(level2);
+            goto common;
+        }
+        DVDCancelAsync(cmdBlock, 0);
+        if (__DVDPopWaitingQueue() == 0) {
+            if (executing_80557F10 != 0) {
+                DVDCancelAsync(cmdBlock, cb);
+            } else if (cb != 0) {
+                cb(0, 0);
+            }
+        }
+    }
+common:
+    level2 = OSDisableInterrupts();
+    PauseFlag = 0;
+    if (PausingFlag != 0) {
+        PausingFlag = 0;
+        stateReady();
+    }
+    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(level1);
+out:
+    OSRestoreInterrupts(level1);
+}
+
 extern int Prepared;
 
 extern int MotorState_80557EF0;
@@ -2040,6 +2094,54 @@ void cbForStateCoverClosed(unsigned int intType)
 
 void fn_803AD008(void) {
     Prepared = 1;
+}
+
+extern void __DVDClearWaitingQueue(void);
+extern DVDCommandBlock* __DVDPopWaitingQueue(void);
+extern int DVDCancelAsync(DVDCommandBlock*, void (*)(int, DVDCommandBlock*));
+extern void fn_803AD008(void);
+extern void stateReady(void);
+extern int OSEnableInterrupts(void);
+int __DVDPrepareReset(void)
+{
+    int enabled;
+    int level;
+
+    OSDisableInterrupts();
+    Prepared = 0;
+    enabled = OSDisableInterrupts();
+    __DVDClearWaitingQueue();
+    if (Canceling_80557E90 != 0) {
+        CancelCallback_80557F00 = (void*)fn_803AD008;
+    } else if (executing_80557F10 != 0) {
+        *(int*)(executing_80557F10 + 0x28) = 0;
+        OSDisableInterrupts();
+        level = OSDisableInterrupts();
+        PauseFlag = 1;
+        if (executing_80557F10 == 0) {
+            PausingFlag = 1;
+        }
+        OSRestoreInterrupts(level);
+        DVDCancelAsync((DVDCommandBlock*)executing_80557F10, 0);
+    } else if (__DVDPopWaitingQueue() == 0) {
+        if (executing_80557F10 != 0) {
+            DVDCancelAsync((DVDCommandBlock*)executing_80557F10, (void (*)(int, DVDCommandBlock*))fn_803AD008);
+        } else if ((void*)fn_803AD008 != 0) {
+            Prepared = 1;
+        }
+    }
+    level = OSDisableInterrupts();
+    PauseFlag = 0;
+    if (PausingFlag != 0) {
+        PausingFlag = 0;
+        stateReady();
+    }
+    OSRestoreInterrupts(level);
+    OSRestoreInterrupts(enabled);
+    OSEnableInterrupts();
+    if (Prepared == 1) {
+    }
+    return Prepared;
 }
 
 int __DVDStopMotorAsync(void)
