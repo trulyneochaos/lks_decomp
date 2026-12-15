@@ -45,6 +45,6 @@ extern "C" void fn_802F5FA0(char *self, float f)
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
         G3dChild *obj = (*(G3dChild ***)(self + 0x1c))[i];
         if (obj)
-            ((void (*)(void *, float))((void **)(*(void ***)obj))[7])(obj, f);
+            obj->unk28(f);
     }
 }
