@@ -9,6 +9,11 @@ extern void fn_80090B8C(int, void *, void *, void *);
 extern unsigned char lbl_8055D5AC;
 extern unsigned char lbl_8055D5AD;
 extern void *lbl_805566B8[2];
+
+static void callInterface(void *obj, int off)
+{
+    (*(void (**)(void *))(*(char **)obj + off))(obj);
+}
 extern void *lbl_80557B38;
 
 #pragma push
@@ -38,7 +43,7 @@ void fn_802AF9E8(char *self)
         for (i = 0; i < 2; i++) {
             if (fl[i] != 0) {
                 if (v[i] != 0) {
-                    if ((*(int (**)(void *, void *, void *))(*(char **)obj + 0x54))(obj, m, ((void **)lbl_805566B8)[i]) != 0) {
+                    if ((*(int (**)(void *, void *, void *))(*(char **)obj + 0x54))(obj, m, lbl_805566B8[i]) != 0) {
                         fn_80090B8C((int)m, a, b, c);
                         (*(void (**)(void *, void *))(*(char **)v[i] + 0x2c))(v[i], a);
                         (*(void (**)(void *, void *))(*(char **)v[i] + 0x38))(v[i], b);
