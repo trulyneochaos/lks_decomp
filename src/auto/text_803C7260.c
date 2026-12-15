@@ -34,11 +34,9 @@ void fn_803C715C(void *a, void *b, void *c);
 int fn_803C6330(Rec *r);
 int __throw_catch_compare(void *a, void *b, void *c);
 
-static inline void FinishTok(char *self, UnkLoc *loc, char *p, int *delta)
+static inline void SetOut(char *self, char *p, int *delta)
 {
-    char **out;
-    fn_803C6A58(self, loc, p);
-    out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
+    char **out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 12));
     out[0] = *(char **)(self + 0x298);
     out[1] = *(char **)(self + 0x294);
     out[2] = *(char **)(self + 0x29c);
@@ -48,7 +46,6 @@ static inline void FinishTok(char *self, UnkLoc *loc, char *p, int *delta)
     } else {
         out[3] = *(char **)(self + 0x298) + *delta;
     }
-    fn_803C715C(self, (void *)loc->unk_14, loc->unk_04 + *(int *)(p + 8));
 }
 
 #pragma optimization_level 4
