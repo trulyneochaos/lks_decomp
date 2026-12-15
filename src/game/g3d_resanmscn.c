@@ -166,24 +166,22 @@ void *fn_8032E084(void *self, unsigned int idx)
         tbl = 0;
     }
     v = *(unsigned int *)tbl;
-    if (!(((v & 0xffffff00) == 0x80000000) || ((v & 0xfffffe00) == 0x7f000000))) ok2 = 0;
+    if (!(((v & 0xffffff00) == 0x80000000) || ((v & 0x30000000) == 0x30000000))) ok2 = 0;
     if (!((v & 0xffffffe0) == 0x70000000)) ok3 = 0;
     if (!((v & 0xc000) == 0x4000)) ok4 = 0;
     if (!((v & 0xfffffe00) == 0x3f000000)) ok5 = 0;
     if (!((v & 0xffffffe0) == 0x30000000)) ok6 = 0;
     if (!((v & 0xffffc000) == 0x2000)) ok7 = 0;
-    if (ok2 != 0 && ok3 != 0 && ok4 != 0 && ok5 != 0 && ok6 != 0) {
-        if (ok7 != 0) {
-            entry = tbl + idx * 0x28;
-            if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x42)) {
-                fn_8032D768(&ret, entry);
-            } else {
-                fn_8032D768(&ret, 0);
-            }
-            return *(void **)fn_8032D768(&ret, 0);
-        }
-    }
+    if (ok2 == 0) goto fail;
+    if (ok3 == 0) goto fail;
+    if (ok4 == 0) goto fail;
+    if (ok5 == 0) goto fail;
+    if (ok6 == 0) goto fail;
+    if (ok7 == 0) goto fail;
+    goto ok_out;
+fail:
     Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xfe, lbl_8048D698 + 0x32);
+ok_out:
     entry = tbl + idx * 0x28;
     if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x42)) {
         fn_8032D768(&ret, entry);
