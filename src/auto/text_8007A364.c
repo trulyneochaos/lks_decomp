@@ -10,6 +10,8 @@ struct Obj7A364 {
     char pad[0x178];
     void *unk_178;
     struct Elem7A364 *unk_17c;
+    char pad7a364[0x1c];
+    void *unk_198;
 };
 
 extern char lbl_8045FCF0[];
@@ -27,7 +29,7 @@ extern void fn_803C7660(int, int, int);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-void fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
+int fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
 {
     struct Elem7A364 *arr;
     void *ctx;
@@ -35,12 +37,12 @@ void fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
 
     if (self->unk_178 != 0) {
         OSReport(lbl_8045FCF0, 0);
-        return;
+        return 0;
     }
     if (count < 1)
-        return;
+        return 0;
     if (fn_8007E62C(self) == 0)
-        return;
+        return 0;
     ctx = fn_8007E62C(self);
     fn_800730CC(arg);
     self->unk_178 = fn_8031B5C4(0, arg, (int)count, ctx);
@@ -54,10 +56,11 @@ void fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
     self->unk_17c = arr;
     if (arr != 0) {
         for (i = 0; i < count; i++) {
-            self->unk_17c[i].p = 0;
-            self->unk_17c[i].b4 = 0;
+            arr[i].p = 0;
+            arr[i].b4 = 0;
         }
     } else {
         OSReport(lbl_8045FCF0 + 0x10, count);
     }
+    return self->unk_178 != 0;
 }
