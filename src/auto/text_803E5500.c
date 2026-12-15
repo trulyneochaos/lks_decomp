@@ -4,6 +4,7 @@ extern char lbl_805573C0[4];
 extern int ParseConfBuf(void*, void*);
 extern unsigned char DirtyFlag_8055835D;
 extern unsigned int ItemIDMaxPlus1;
+extern unsigned int ItemIDMaxPlus1_80558354;
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -1729,6 +1730,60 @@ extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
 void CloseCallbackFromReloadError(void)
 {
     FinishFromReload();
+}
+
+void DeleteItemByID(unsigned int id)
+{
+    unsigned char *buf = ConfBuf_805103A0;
+    unsigned int table;
+    unsigned short *offsets;
+    unsigned short *item;
+    unsigned short *first;
+    unsigned short *last;
+    unsigned short *p;
+    unsigned int off;
+    unsigned int size;
+    unsigned int end;
+    unsigned int i;
+
+    if (id >= ItemIDMaxPlus1)
+        return;
+    table = ItemIDOffsetTblOffset_80558358;
+    if (table == 0)
+        return;
+    offsets = (unsigned short *)(buf + table);
+    off = (-id)[offsets];
+    if (off == 0)
+        return;
+    if (ItemNumTotal_80558350 == 0)
+        return;
+    item = (unsigned short *)(buf + off);
+    first = (unsigned short *)(buf + 6);
+    last = first + ItemNumTotal_80558350;
+    size = (item[1] - item[0]) + 2;
+    end = *last;
+    memmove(item, item + 1, item[0] - (off + 2));
+    for (p = last - 1; p >= first; p--) {
+        if (p < item)
+            *p -= 2;
+        else
+            *p -= size;
+    }
+    memmove(buf + item[0], buf + item[0] + size, end - (item[0] + size));
+    memset(buf + (end - size), 0, size);
+    for (i = 0; i < ItemIDMaxPlus1; i++) {
+        unsigned int v = (-i)[offsets];
+        if (v >= off) {
+            if (v > off)
+                (-i)[offsets] = v - 2;
+            else
+                (-i)[offsets] = 0;
+        }
+    }
+    ItemRestSize_8055834C += size;
+    DirtyFlag_8055835D = 1;
+    ItemNumTotal_80558350--;
+    *(unsigned short *)(buf + 4) = ItemNumTotal_80558350;
 }
 
 #pragma pop
