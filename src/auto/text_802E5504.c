@@ -34,7 +34,6 @@ extern char *strcpy(char *, const char *);
 extern void fn_8015F734(void *, char *);
 struct CPackInfo {
     char packHeader[8];
-    char pad[8];
     char *name;
     int size;
 };
