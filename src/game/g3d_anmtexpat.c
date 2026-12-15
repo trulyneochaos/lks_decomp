@@ -272,6 +272,7 @@ struct G3dChild {
     virtual void unk24() = 0;
 };
 #pragma pop
+#pragma pop
 
 // --- auto/text_80302874.c
 #pragma push
