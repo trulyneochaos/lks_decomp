@@ -5,84 +5,102 @@
 #define NULL ((void *)0)
 
 extern int atoi(const char *);
+static char *advance(char *p, char *zero);
 extern unsigned int strlen(const char *);
-void fn_8015E674(void *self, void *arg)
+signed char *fn_8015E674_next(signed char *p, char *zero);
+void fn_8015E674(char *self, char *arg)
 {
     char *p;
     char *line;
     char *t;
-    int n;
-    int i;
-    int skip;
     char *f1;
     char *f2;
     char *f3;
+    int count;
+    int i;
 
-    p = *(char **)((char *)arg + 4);
+    p = *(char **)(arg + 0x4);
     if (p == 0) {
         return;
     }
-    skip = 0;
-    while (1) {
-        signed char c = p[0];
-        if (c == '\n') {
-            break;
-        }
-        if (c == '\r') {
-            p[0] = 0;
-            if (p[0] != 0) {
+
+    for (; *p != '\n'; ) {
+        if (*p == '\r') {
+            *p = 0;
+            if (*p != 0) {
                 p += 2;
-            } else {
-                p += 1;
+                continue;
             }
-        } else {
-            p += 1;
         }
+        p += 1;
     }
-    p[0] = 0;
+    *p = 0;
     p += 1;
-    skip = atoi(p);
+    count = atoi(p);
 
     i = 0;
-    line = *(char **)((char *)arg + 4);
-    while (i < skip) {
-        t = line;
-        if (p[0] == '\n') {
+    for (line = *(char **)(arg + 0x4); i < count; i++) {
+        t = p;
+        if (*p == '\n') {
             break;
         }
-        while (1) {
-            signed char c = p[0];
-            if (c == '\n') {
-                break;
-            }
-            if (c == '\r') {
-                p[0] = 0;
-                if (p[0] != 0) {
+        for (; *p != '\n'; ) {
+            if (*p == '\r') {
+                *p = 0;
+                if (*p != 0) {
                     p += 2;
-                } else {
-                    p += 1;
+                    continue;
                 }
-            } else {
-                p += 1;
             }
+            p += 1;
         }
-        p[0] = 0;
-        n = strlen(t);
-        if (n == 0) {
+        *p = 0;
+        if (strlen(t) == 0) {
             break;
         }
-        if (p[0] != 0) {
+        if (*p != 0) {
             p += 2;
         } else {
             p += 1;
         }
-        if ((unsigned char)n != 0) {
+        if (strlen(t) != 0) {
             t += 1;
         } else {
             t += 2;
         }
-        while (t[0] != 9) {
+        while (*t != '\t') {
+            t++;
+        }
+        *t = 0;
+        if (*t != 0) {
+            t += 2;
+        } else {
             t += 1;
         }
+        f1 = t;
+        while (*t != '\t') {
+            t++;
+        }
+        *t = 0;
+        if (*t != 0) {
+            t += 2;
+        } else {
+            t += 1;
+        }
+        f2 = t;
+        while (*t != '\t') {
+            t++;
+        }
+        *t = 0;
+        if (*t != 0) {
+            t += 2;
+        } else {
+            t += 1;
+        }
+        f3 = t;
+        *(char **)(self + 0x14 + i * 4) = f1;
+        *(char **)(self + 0x414 + i * 4) = f2;
+        *(char **)(self + 0x814 + i * 4) = f3;
     }
+    *(int *)(self + 0x10) = i;
 }
