@@ -4,9 +4,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
+typedef char *(*VtFn10)(void *, int, int);
+
 typedef struct {
     char pad[0x10];
-    char *(*fn10)(void *, int, int);
+    VtFn10 *fn10;
     char pad18[0xc];
     void *(*fn20)(void *, int, int);
 } Vt;
