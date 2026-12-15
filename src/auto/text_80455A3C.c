@@ -422,16 +422,14 @@ extern "C" int SetResource__Q34nw4r2ut7ResFontFPv(void* self, void* resource)
     }
 
     magic = 0;
-    info = (int *)magic;
+    info = 0;
     i = magic;
     if (*(unsigned long *)resource == 0x52464E55) {
         blk = (char *)resource + *(unsigned short *)((char *)resource + 0xc);
         for (; i < *(unsigned short *)((char *)resource + 0xe); i++) {
             magic = *(unsigned long *)blk;
-            switch (magic) {
-            case 0x46494E46:
+            if (magic == 0x46494E46) {
                 info = (int *)(blk + 8);
-                break;
             }
             blk += *(unsigned long *)(blk + 4);
         }
@@ -452,8 +450,7 @@ extern "C" int SetResource__Q34nw4r2ut7ResFontFPv(void* self, void* resource)
         return 0;
     }
 
-    *(void **)((char *)self + 0x10) = resource;
-    *(void **)((char *)self + 0x14) = info;
+    fn_80455AD0(self, resource, info);
     InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding(self, GetEncoding__Q34nw4r2ut7ResFontCFv(self));
     return 1;
 }
@@ -565,7 +562,6 @@ extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 
 #pragma push
 #pragma cplusplus on
-#pragma optimize_for_size on
 extern "C" void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void* p, void* a, unsigned int arg);
 extern "C" void PrintGlyph__Q34nw4r2ut10CharWriterFfffRCQ34nw4r2ut5Glyph(void* p, float x, float y, float z, void* glyph);
 extern "C" float Print__Q34nw4r2ut10CharWriterFUs(SUnk804559CC* p, unsigned short ch)
