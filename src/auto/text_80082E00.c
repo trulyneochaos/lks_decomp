@@ -6,9 +6,9 @@ struct MemBlock {
     MemBlock *next;
     MemBlock *unk8;
     MemBlock *unkc;
-    unsigned int size;
     unsigned int unk10;
-    unsigned char flag14;
+    unsigned int size;
+    char flag14;
     char pad[3];
 };
 
@@ -22,3 +22,60 @@ typedef struct {
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 extern char lbl_8049894C[];
 extern char lbl_80498930[];
+
+MemBlock *fn_80082E00(MemManager *mgr, unsigned int size)
+{
+    unsigned int n = (size + 0x1f) & ~0x1f;
+    MemBlock *b;
+
+    for (b = mgr->head; b != 0; b = b->next) {
+        if (b->size >= n) {
+            if (b->size < n + 0x40) {
+                if (b->prev != 0)
+                    b->prev->next = b->next;
+                else
+                    mgr->head = b->next;
+                if (b->next != 0)
+                    b->next->prev = b->prev;
+                if (mgr->unk2c != 0)
+                    mgr->unk2c->prev = b;
+                b->next = mgr->unk2c;
+                b->prev = 0;
+                b->flag14 = 1;
+                mgr->unk2c = b;
+                return (MemBlock *)((char *)b + 0x20);
+            } else {
+                MemBlock *nb = (MemBlock *)((char *)b + n);
+
+                nb->prev = b->prev;
+                nb->next = b->next;
+                nb->size = b->size - n - 0x20;
+                nb->unk10 = b->unk10;
+                nb->flag14 = 0;
+                if (b->unk8 != 0) {
+                    b->unk8->unkc = nb;
+                    nb->unk8 = b;
+                    b->unk8 = 0;
+                }
+                if (b->prev != 0)
+                    b->prev->next = nb;
+                else
+                    mgr->head = nb;
+                if (b->next != 0)
+                    b->next->prev = nb;
+                if (mgr->unk2c != 0)
+                    mgr->unk2c->prev = b;
+                b->next = mgr->unk2c;
+                b->prev = 0;
+                b->size = n;
+                b->flag14 = 1;
+                mgr->unk2c = b;
+                return (MemBlock *)((char *)b + 0x20);
+            }
+        }
+    }
+    if (b == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049894C, 0x244, lbl_80498930);
+    }
+    return 0;
+}
