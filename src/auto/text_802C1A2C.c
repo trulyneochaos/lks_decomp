@@ -7,7 +7,7 @@ extern char *fn_80169180(void);
 extern char lbl_804D8578[];
 extern char lbl_804D846C[];
 extern void fn_80212730(Vec3 *, void *);
-extern void fn_802125650(void *, Vec3 *);
+extern void fn_802125AC(void *, Vec3 *);
 extern float lbl_8055D9A8;
 extern float lbl_8055D9AC;
 extern float lbl_8055D9B0;
