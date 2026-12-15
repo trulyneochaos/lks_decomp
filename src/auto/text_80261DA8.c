@@ -37,8 +37,7 @@ static inline int has_valid(char *o)
         for (i = 0; i < 0x40; i++) {
             char *p = fn_800B3E78(fn_800AEE70(), i);
             if (p != 0) {
-                unsigned short a = vc(o);
-                if (a == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
+                if (vc(o) == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
                     found = p;
                     break;
                 }
@@ -53,7 +52,7 @@ static inline int has_valid(char *o)
     return ret;
 }
 
-void fn_80261DA8(char *self, char *arg)
+extern "C" void fn_80261DA8(char *self, char *arg)
 {
     int tmp[3];
     int *p;
