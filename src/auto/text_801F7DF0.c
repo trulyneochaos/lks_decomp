@@ -14,12 +14,10 @@ extern void *fn_800AEE70(void);
 extern char *fn_800B3E98(void *, int);
 extern void fn_80228CFC(void *, unsigned char);
 
-static char s_errbuf[0x40];
-
 static void fmt_err(int dummy, int type)
 {
     NameTbl table;
-    char *buf = s_errbuf;
+    char buf[0x40];
 
     table = lbl_80473900;
     sprintf(buf, lbl_8049D6D8, table.n[type]);
