@@ -30,6 +30,18 @@ extern void BTA_Init(void);
 extern int _initialized;
 extern unsigned char _sensorBarPos;
 extern unsigned char _wcb[];
+static inline unsigned char *WUDiGetDevByIdx(int idx)
+{
+    unsigned char *base = _wcb;
+    unsigned char *r;
+    int level = OSDisableInterrupts();
+    if (idx >= 0 && idx < 10)
+        r = base + idx * 0x60 + 0xe4;
+    else
+        r = base + (idx - 10) * 0x60 + 0x4a4;
+    OSRestoreInterrupts(level);
+    return r;
+}
 extern char lbl_804D108C[];
 extern int rfc_alloc_multiplexer_channel(int, int);
 extern void L2CA_ConnectRsp(int, int, int, int, int);
