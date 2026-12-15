@@ -1528,6 +1528,19 @@ extern unsigned int ItemRestSize_8055834C;
 extern void MyNandCallback_803E75A0(int, void *);
 void OSWakeupThread(void *p);
 void __SCFlushSyncCallback(void);
+static inline void FinishFromFlushP(unsigned char *ctrl)
+{
+    if (*(int *)(ctrl + 0x188) != 0)
+        DirtyFlag_8055835D = 1;
+    if (*(void **)(ctrl + 0x184) != 0) {
+        void (*cb)(int) = *(void (**)(int))(ctrl + 0x184);
+        *(int *)(ctrl + 0x184) = 0;
+        cb(*(int *)(ctrl + 0x188));
+        if (*(int *)ctrl != 0)
+            OSWakeupThread(ctrl);
+    }
+    BgJobStatus_80558348 = *(int *)(ctrl + 0x188);
+}
 static inline void FinishFromFlush(void)
 {
     unsigned char *ctrl = (unsigned char *)Control_80510200;
