@@ -43,6 +43,8 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
     *(volatile unsigned char *)0xCC008000 = t;
 }
 
+typedef struct { float x, y, z; } VecT8 __attribute__((aligned(8)));
+
 extern void GXBegin(int, int, int);
 
 void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, int tex)
@@ -266,17 +268,35 @@ void fn_80352164(float* p, float a, float b, float c, float d, float e, float f,
 }
 
 extern float lbl_8055EA68;
-void fn_803521A8(float *out, int dir, float cos, float sin, float *mtx, float tx, float ty)
+void fn_803521A8(float *out, int dir, float sin, float cos, float *m, float tx, float ty)
 {
+    float x, y, z, h, p, q;
+
     if (dir == 0) {
-        float a, b;
-        out[0] = mtx[0] * cos + -mtx[2] * sin;
-        out[1] = mtx[1] * cos + mtx[0] * sin;
-        a = cos * -mtx[2] / 1;
-        b = sin * mtx[0];
-        out[2] = 0.0f;
+        h = tx + ty;
+        p = cos * 1.0f;
+        q = h - 1.0f;
+        q = sin * q;
+
+        x = m[4] * cos - m[5] * p;
+        y = m[0] * cos + m[1] * q;
+        z = m[8] * cos - m[9] * p;
+
+        out[0] = m[0] * cos;
+        out[2] = m[5] * q;
+        out[4] = m[8] * cos;
+        out[10] = m[10] * cos;
+        out[5] = m[5] * q + sin;
+        out[3] = m[1] * q + cos;
+        out[7] = tx + x;
+        out[6] = m[6] * q;
+        out[8] = m[2] * cos;
+        out[1] = m[1] * q;
+        out[11] = m[11] * cos - m[10] * p;
+        out[9] = m[9] * cos;
     } else if (dir == 1) {
-        out[0] = mtx[0] * cos;
+        q = sin * cos;
+        x = m[8] * cos - m[10] * p;
     }
 }
 
@@ -339,7 +359,7 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x27f, lbl_8048FB4C + 0x4f, a);
     }
 
-    fn_8035CBD4(self, a, *(float **)((char *)self + 0x24) + 0x27, a);
+    fn_8035CBD4(self, a, (float *)(*(int *)((char *)a + 0x24) + 0x9c), a);
     GXEnableTexOffsets(0, 1, 1);
     GXSetArray(0xd, lbl_80556EA0, 2);
     GXClearVtxDesc();
