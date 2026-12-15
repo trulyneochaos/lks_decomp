@@ -25,7 +25,7 @@ extern void fn_8007347C(void *p, void *heap);
 extern void fn_803C7660(int, int, int);
 extern void *fn_801571DC(void *p);
 extern void fn_80082374(void *p);
-extern void *fn_800826D4(void);
+extern void fn_800826D4(void);
 extern void fn_80082550(void *a, void *b);
 extern void fn_800826E0(void *a, void *b, void *c);
 extern void fn_80082F84(void *a, int b);
