@@ -745,6 +745,7 @@ struct AnmTexSrt_G3dProcArgs {
 };
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
+void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo);
 #pragma cplusplus reset
 #pragma pop
 
