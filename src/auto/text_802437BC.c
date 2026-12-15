@@ -8,7 +8,7 @@ typedef struct Node802437BC {
     unsigned char pad6[2];
     Mtx34 out;
     unsigned char pad38[0xc];
-    unsigned char flags44;
+    union { unsigned char flags44; struct { unsigned char f : 1; unsigned char r : 7; } b44; };
     unsigned char pad45[3];
     float pos[3];
     float rot[3];
@@ -31,3 +31,35 @@ extern void PSMTXScaleApply(const Mtx34, Mtx34, float, float, float);
 extern void PSMTXConcat(const Mtx34, const Mtx34, Mtx34);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(Mtx34 *, float, float, float);
 extern void fn_802465F8(float *, float *);
+
+void fn_802437BC(Obj802437BC *self) {
+    Node802437BC *n = self->nodes;
+    unsigned int i;
+    float k;
+    if (n == 0) return;
+    k = lbl_8055CA70;
+    for (i = 0; i < 0x40; i++, n++) {
+        Mtx34 ident, trans, scaled, res;
+        Mtx34S rot;
+        float t[3];
+        if (n->id == 0xffff || n->id == 0xfffe) continue;
+        if (n->flags78 & 0x80) {
+            fn_802465F8(&n->out[0][0], &n->fixed[0][0]);
+            continue;
+        }
+        PSMTXIdentity(ident);
+        t[0] = n->pos[0] + n->off[0];
+        t[1] = n->pos[1] + n->off[1];
+        t[2] = n->pos[2] + n->off[2];
+        PSMTXTransApply(ident, trans, t[0], t[1], t[2]);
+        if (n->flags44 & 0x80) {
+            rot = self->rotOverride;
+        } else {
+            MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(&rot.m, k * n->rot[0], k * n->rot[1], k * n->rot[2]);
+        }
+        PSMTXScaleApply(ident, scaled, n->scale[0], n->scale[1], n->scale[2]);
+        PSMTXConcat(trans, rot.m, res);
+        PSMTXConcat(res, scaled, res);
+        fn_802465F8(&n->out[0][0], &res[0][0]);
+    }
+}
