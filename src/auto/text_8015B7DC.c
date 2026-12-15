@@ -1,7 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
 typedef unsigned char u8;
@@ -35,8 +34,14 @@ void fn_8015B7DC(char *self)
     fn_800809D8(lbl_804D9398, 7, 0);
     sprintf(buf, lbl_80555B68);
     q = lbl_80557828;
-    for (i = 0; i < 0x20; i++) {
-        flags[i] = ((int *)lbl_80467E58)[i];
+    {
+        u8 *d = (u8 *)flags;
+        u8 *s = (u8 *)lbl_80467E58;
+        for (i = 0; i < 4; i++) {
+            *(Blk8 *)d = *(Blk8 *)s;
+            d += 0x20;
+            s += 0x20;
+        }
     }
     n = *(u32 *)(q + 0x6f4c);
     for (i = 0; i < n; i++) {
