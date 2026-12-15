@@ -33,6 +33,8 @@ extern char dtor_8012D5A8[];
 extern void OSReport(char *fmt, ...);
 extern void *__construct_new_array(void *p, char *ctor, char *dtor, int size, int count, int a);
 
+void fn_80110CE4_placeholder(void) {}
+
 int fn_80110CE4(char *self, char *heap, char *list)
 {
     char *mem;
