@@ -2147,6 +2147,39 @@ void btm_remove_sco_links(void *k)
     } while (i < 3);
 }
 
+extern void btm_chg_all_acl_pkt_types(int);
+void btm_sco_removed(unsigned short hci_handle, unsigned char reason)
+{
+    unsigned char *p;
+    int cnt = 0;
+    unsigned short xx;
+    *(unsigned short *)(btm_cb + 0x18f6) = reason;
+    p = btm_cb + 0x1854;
+    for (xx = 0; xx < 3; xx++, p += 0x34) {
+        switch (*(unsigned short *)(p + 8)) {
+        case 2: case 3: case 4: case 5: case 6:
+            cnt++;
+            break;
+        default:
+            break;
+        }
+    }
+    if ((unsigned char)cnt <= 1)
+        btm_chg_all_acl_pkt_types(0);
+    p = btm_cb + 0x1854;
+    for (xx = 0; xx < 3; xx++, p += 0x34) {
+        if (*(unsigned short *)(p + 8) != 0 && *(unsigned short *)(p + 8) != 1 &&
+            *(unsigned short *)(p + 0xa) == hci_handle) {
+            *(unsigned short *)(p + 8) = 0;
+            *(unsigned short *)(p + 0xa) = 0xffff;
+            p[0xd] = 0;
+            *(int *)(p + 0x10) = 0;
+            (*(void (**)(int))(p + 4))(xx);
+            break;
+        }
+    }
+}
+
 void btm_sco_acl_removed(void *key) {
     unsigned char *p = btm_cb + 0x1854;
     unsigned int i;
