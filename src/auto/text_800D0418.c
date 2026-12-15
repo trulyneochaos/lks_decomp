@@ -15,6 +15,12 @@ extern float lbl_80559488;
 extern float fn_8004E634(void *p);
 extern void *lbl_80557568;
 extern int fn_800D03C0(short *x, short *y);
+typedef struct Entry Entry;
+struct Entry {
+    int id;
+    short field;
+    short pad;
+};
 void fn_800D0418(char *self)
 {
     short buf[256];
