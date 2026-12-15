@@ -5,7 +5,7 @@ extern "C" void fn_80154A48(void *, int, int);
 extern "C" unsigned int fn_8007A584(void *);
 extern "C" void fn_800E2FF8(char *self, int arg);
 #pragma use_lmw_stmw on
-#pragma inline_depth(4)
+#pragma inline_depth(2)
 
 extern "C" void fn_800E2FF8(char *self, int arg)
 {
