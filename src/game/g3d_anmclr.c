@@ -121,9 +121,7 @@ void* dtor_802FABF0(void* p) {
 
 // --- auto/text_802FB5C4.c
 #pragma push
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-extern char lbl_80488FE7[];
-#pragma inline_depth off
+
 #pragma pop
 
 // --- auto/text_802FB6D8.c
