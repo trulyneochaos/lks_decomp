@@ -781,7 +781,6 @@ void fn_80309CF4(void **srcp, void *dst)
 
 // --- auto/text_80308C2C.c
 #pragma push
-#pragma use_lmw_stmw on
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 typedef unsigned long u32;
