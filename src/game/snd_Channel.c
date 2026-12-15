@@ -246,12 +246,31 @@ void fn_8027C90C(int param_1, unsigned int param_2, unsigned char param_3, float
     *(unsigned int *)(param_1 + 0xa8) = param_2;
     *(unsigned char *)(param_1 + 0x38) = param_3;
 }
+
+void fn_8027C924(char *self, int kind, char *unit)
+{
+    int flag;
+    void *(*unkVt)(void *, int) = *(void *(**)(void *, int))0;
+
+    (void)unkVt;
+    (void)flag;
+    (void)unit;
+}
+
 #pragma pop
 
 // --- auto/text_8027C924.c
 #pragma push
 extern char lbl_8047A358[];
-extern char lbl_8047A358_end[];
+extern char lbl_804DFA18[];
+extern char lbl_804DFA08[];
+extern char lbl_804A8F24[];
+extern char lbl_804A8F00[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void __register_global_object(void *, void *, void *, void *);
+extern void __dt__Q44nw4r3snd6detail14ChannelManagerFv(void *, int);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+extern void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
 
 #pragma pop
 
