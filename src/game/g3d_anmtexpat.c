@@ -322,7 +322,6 @@ public:
     virtual void unk20();
     virtual void unk24();
 };
-#pragma cplusplus reset
 
 // --- auto/text_80302874.c
 #pragma push
