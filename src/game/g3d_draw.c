@@ -171,13 +171,16 @@ void fn_80312D50(unsigned int *self, unsigned int *unk, unsigned int count, int 
 
 void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int flags, int unused)
 {
-    unsigned int buf[16];
+    unsigned int buf[4];
+    unsigned int pre[11];
     int i;
     unsigned int last = 0;
     int step = 1;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < 4; i++)
         buf[i] = 0;
+    for (i = 0; i < 11; i++)
+        pre[i] = 0;
     if (flags & 0x8)
         step |= 8;
     if (flags & 0x4)
@@ -194,8 +197,8 @@ void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int
         if (mtx == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B5C);
         if (*(unsigned int *)((char *)mtx + 0x34) & 0x2) {
-                    unk += 12;
-        continue;
+            unk += 12;
+            continue;
         }
         attr = fn_80337BC0(self, *(unsigned short *)(unk + 8));
         model = fn_80336EEC(self, *(unsigned short *)(unk + 6));
