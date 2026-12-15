@@ -966,6 +966,15 @@ extern IpcRespQ_t __responses_8050FCA0;
 extern int __mailboxAck_80557278;
 extern int __relnchFl_80558320;
 extern IpcRelnch_t *__relnchRpc_80558324;
+static inline int IpcRespEmpty_(IpcRespQ_t *q)
+{
+    unsigned n;
+    if (q->b < q->a)
+        n = q->b - q->a;
+    else
+        n = q->b - q->a;
+    return n == 0;
+}
 extern void IpcReplyHandler(int, int);
 void IPCiProfAck(void);
 void OSWakeupThread(void *p);
@@ -1892,24 +1901,24 @@ void IPCInterruptHandler(int intr, void *ctx)
             ack++;
             __mailboxAck_80557278 = ack;
             IPCiProfAck();
-            if (ack > 0) {
-                if (__relnchFl_80558320) {
-                    __relnchRpc_80558324->f4 = 0;
-                    __relnchFl_80558320 = 0;
-                    OSWakeupThread(__relnchRpc_80558324->thr);
-                    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 8);
-                }
-                if (!(__responses_8050FCA0.a == __responses_8050FCA0.b)) {
-                    IpcReq_t *req = __responses_8050FCA0.arr[__responses_8050FCA0.idx];
-                    if (req) {
-                        if (req->ack)
-                            __mailboxAck_80557278--;
-                        IPCWriteReg(0, (unsigned)req + 0x80000000);
+        }
+        if (ack > 0) {
+            if (__relnchFl_80558320) {
+                __relnchRpc_80558324->f4 = 0;
+                __relnchFl_80558320 = 0;
+                OSWakeupThread(__relnchRpc_80558324->thr);
+                IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 8);
+            }
+            if (!(__responses_8050FCA0.b - __responses_8050FCA0.a == 0)) {
+                IpcReq_t *req = __responses_8050FCA0.arr[__responses_8050FCA0.idx];
+                if (req) {
+                    if (req->ack)
                         __mailboxAck_80557278--;
-                        __responses_8050FCA0.a++;
-                        __responses_8050FCA0.idx = (__responses_8050FCA0.idx + 1) & 0xf;
-                        IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
-                    }
+                    IPCWriteReg(0, (unsigned)req + 0x80000000);
+                    __mailboxAck_80557278--;
+                    __responses_8050FCA0.a++;
+                    __responses_8050FCA0.idx = (__responses_8050FCA0.idx + 1) & 0xf;
+                    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
                 }
             }
         }
