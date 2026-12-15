@@ -2528,6 +2528,29 @@ unsigned char* BTM_InqDbFirst(void) {
     }
     return 0;
 }
+
+unsigned char* BTM_InqDbNext(unsigned char* p)
+{
+    unsigned char* e;
+    unsigned short i;
+
+    if (p != 0) {
+        i = (int)((p - 8) - (btm_cb + 0x16e4)) / 0x1c + 1;
+        for (e = btm_cb + 0x16e4 + i * 0x1c; i < 12; i++, e += 0x1c) {
+            if (e[0x1a] != 0) {
+                return e + 8;
+            }
+        }
+        return 0;
+    }
+    e = btm_cb + 0x16e4;
+    for (i = 0; i < 12; i++) {
+        if (e[0x1a] != 0) return e + 8;
+        e += 0x1c;
+    }
+    return 0;
+}
+
 #pragma opt_propagation reset
 
 #pragma dont_inline on
