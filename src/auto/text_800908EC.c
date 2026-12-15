@@ -14,8 +14,3 @@ void fn_800908EC(int value, unsigned char *buf, int count) {
         value %= (int)lbl_80461058[i];
     }
 }
-static int getDigitCount(int n) {
-    if (n > 0x7fffffff)
-        return 0;
-    return 1;
-}
