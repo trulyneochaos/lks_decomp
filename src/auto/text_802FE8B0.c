@@ -4,7 +4,15 @@
 typedef unsigned int u32;
 typedef unsigned char bool;
 
-typedef struct {
-    void *vtable;
+typedef struct ErrObj ErrObj;
+typedef struct ErrObjVTable {
+    void (*fn0)();
+    void (*fn1)();
+    void (*fn2)();
+    void (*fn3)();
+    void (*fn4)(ErrObj *);
+} ErrObjVTable;
+struct ErrObj {
+    ErrObjVTable *vtable;
     void *obj;
-} ErrObj;
+};
