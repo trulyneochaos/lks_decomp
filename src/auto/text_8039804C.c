@@ -40,14 +40,15 @@ extern void DCFlushRange(void*, unsigned int);
 extern void DCZeroRange(void*, unsigned int);
 #define ClearMEM2Area(p, s) \
     do { \
+        char* end; \
         unsigned long sz = (unsigned long)(s); \
-        if (sz > 4UL) { \
-            DCZeroRange((char*)(p), (unsigned int)sz); \
-            DCFlushRange((char*)(p) + (sz - 4), 4UL); \
+        if (sz > 4) { \
+            end = (char*)(p) + (sz - 4); \
         } else { \
-            DCZeroRange((char*)(p), (unsigned int)sz); \
-            DCFlushRange((char*)(p), 4UL); \
+            end = (char*)(p); \
         } \
+        DCZeroRange((char*)(p), (unsigned int)sz); \
+        DCFlushRange(end, 4); \
     } while (0)
 
 extern unsigned int lbl_80003140;
