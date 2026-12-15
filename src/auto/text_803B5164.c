@@ -1736,9 +1736,8 @@ void __AICallbackStackSwitch(void (*handler)(void))
 
 void __AI_SRC_INIT(void)
 {
-    long long time;
-    long long time2;
-    long long diff;
+    unsigned long long time;
+    unsigned long long time2;
     unsigned int count = 0;
     unsigned int timecount = 0;
     unsigned int tmp;
@@ -1746,20 +1745,24 @@ void __AI_SRC_INIT(void)
     *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~0x20) | 0x20;
     *(volatile unsigned int *)0xCD006C00 &= ~0x40;
     *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~1) | 0x20;
-
-    while ((((*(volatile unsigned int *)0xCD006C00 >> 6) & 1) ^ 1) != 0) {
-        time = OSGetTime();
-        *(volatile unsigned int *)0xCD006C00 &= ~0x40;
-        *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~1) | 0x20;
-        while ((((*(volatile unsigned int *)0xCD006C00 >> 6) & 1) ^ 1) != 0) {
-            time2 = OSGetTime();
-            diff = time2 - time;
-            *(volatile unsigned int *)0xCD006C00 &= ~0x40;
+    while (1) {
+        if ((*(volatile unsigned int *)0xCD006C08 & 1) != (*(volatile unsigned int *)0xCD006C08 & 1)) {
+            break;
+        }
+        time = (unsigned long long)OSGetTime();
+        *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~0x40) | 2;
+        *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~1) | 1;
+        while (1) {
+            if ((*(volatile unsigned int *)0xCD006C08 & 1) == (*(volatile unsigned int *)0xCD006C08 & 1)) {
+                break;
+            }
+            time2 = (unsigned long long)OSGetTime();
+            *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~0x40) | 0;
             *(volatile unsigned int *)0xCD006C00 &= ~1;
-            if (diff > (long long)(lbl_80558064 - lbl_80558044)) {
+            if (time2 - time > (long long)(lbl_80558064 + lbl_80558044)) {
                 count = max_wait;
                 timecount = lbl_8055804C;
-            } else if (diff < (long long)(lbl_80558064 + lbl_80558044)) {
+            } else if (time2 - time > (long long)lbl_80558064 + lbl_80558044) {
                 count = min_wait;
                 timecount = lbl_80558054;
             }
@@ -1767,7 +1770,7 @@ void __AI_SRC_INIT(void)
         }
         if (count != 0) {
             tmp = timecount;
-            time = OSGetTime() - (tmp + time);
+            time = (unsigned long long)OSGetTime() - (tmp + time);
         }
     }
 }
@@ -2338,6 +2341,37 @@ void __AXDSPRequestCallback(void);
 void DSPInit(void);
 unsigned long DSPCheckInit(void);
 void* DSPAddTask(void*);
+static inline void __AXOutZeroWords(unsigned int* p, int n, int count)
+{
+    int i;
+
+    for (i = 0; i < count; i++, p += n) {
+        switch (n) {
+        case 9:
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0;
+            p[5] = 0;
+            p[6] = 0;
+            p[7] = 0;
+            p[8] = 0;
+            break;
+        case 8:
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0;
+            p[5] = 0;
+            p[6] = 0;
+            p[7] = 0;
+            break;
+        }
+    }
+}
+
 #define lbl_804FB280_a ((Ctx *)__AXDSPTask)
 void __AXOutInitDSP(void)
 {
@@ -2365,6 +2399,60 @@ void __AXOutInitDSP(void)
     DSPAddTask(__AXDSPTask);
     while (__AXDSPInitFlag == 0) {
     }
+}
+
+extern char lbl_804FA520[];
+void __AXOutInitDSP(void);
+unsigned int AIRegisterDMACallback(unsigned int);
+void fn_803B7284(void);
+void __AXNextFrame(void*, void*, void*);
+void AIStartDMA(void);
+void __AXOutInit(int mode)
+{
+    __AXOutputBufferMode = mode;
+    __AXDebugSteppingMode = 0;
+    __AXOutFrame = 0;
+    __AXAiDmaFrame = 0;
+
+    memset1(lbl_804FA520 + 0x8e0, 0, 0x480);
+    DCFlushRange(lbl_804FA520 + 0x8e0, 0x480);
+
+    memset1(lbl_804FA520 + 0x5e0, 0, 0x300);
+    DCFlushRange(lbl_804FA520 + 0x5e0, 0x300);
+
+    memset1(lbl_804FA520 + 0x40, 0, 0x5a0);
+    DCFlushRange(lbl_804FA520 + 0x40, 0x5a0);
+
+    __AXOutInitDSP();
+    AIRegisterDMACallback((unsigned int)fn_803B7284);
+
+    __AXRmtCpuPtr = 0x12;
+    __AXRmtDspPtr = 0x12;
+    __AXRmtBuffLen = 0xb4;
+
+    {
+        void* rmt[4];
+        rmt[0] = lbl_804FA520 + 0x40;
+        rmt[1] = lbl_804FA520 + 0x40 + 0x168;
+        rmt[2] = lbl_804FA520 + 0x40 + 0x2d0;
+        rmt[3] = lbl_804FA520 + 0x40 + 0x438;
+        if (__AXOutputBufferMode == 1) {
+            __AXNextFrame(lbl_804FA520 + 0x5e0, lbl_804FA520 + 0x8e0 + 0x300, rmt);
+        } else {
+            __AXNextFrame(lbl_804FA520 + 0x5e0, lbl_804FA520 + 0x8e0 + 0x180, rmt);
+        }
+    }
+
+    __AXOutDspReady = 1;
+    __AXUserFrameCallback = 0;
+    if (__AXOutputBufferMode == 1) {
+        AIInitDMA(lbl_804FA520 + 0x8e0 + __AXAiDmaFrame * 0x180, 0x180);
+        __AXAiDmaFrame++;
+    } else {
+        AIInitDMA(lbl_804FA520 + 0x8e0 + __AXOutFrame * 0x180, 0x180);
+    }
+    AIStartDMA();
+    __AXExceedCallback = 0;
 }
 
 void fn_803B7690(void) {
