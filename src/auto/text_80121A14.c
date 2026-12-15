@@ -10,7 +10,7 @@ public:
     virtual void r4() = 0; virtual void r5() = 0; virtual void r6() = 0; virtual void r7() = 0;
     virtual void r8() = 0; virtual void r9() = 0; virtual void r10() = 0; virtual void r11() = 0;
     virtual void r12() = 0; virtual void r13() = 0; virtual void r14() = 0; virtual void r15() = 0;
-    virtual void r16() = 0; virtual void r17() = 0; virtual float getF() = 0;
+    virtual void r16() = 0; virtual float getF() = 0;
     virtual void r19() = 0; virtual void r20() = 0; virtual void r21() = 0;
 };
 extern "C" unsigned short fn_80231534(void *);
@@ -28,16 +28,7 @@ extern const float lbl_8055A400;
 
 extern "C" void fn_80121A14(void *a, void *b, void *c, void *d)
 {
-    class Obj {
-    public:
-        virtual void r0() = 0; virtual void r1() = 0; virtual void r2() = 0; virtual void r3() = 0;
-        virtual void r4() = 0; virtual void r5() = 0; virtual void r6() = 0; virtual void r7() = 0;
-        virtual void r8() = 0; virtual void r9() = 0; virtual void r10() = 0; virtual void r11() = 0;
-        virtual void r12() = 0; virtual void r13() = 0; virtual void r14() = 0; virtual void r15() = 0;
-        virtual void r16() = 0; virtual void r17() = 0; virtual float getF() = 0;
-        virtual void r19() = 0; virtual void r20() = 0; virtual void r21() = 0;
-    };
-    Obj *obj = (Obj *)c;
+    Obj80121A14 *obj = (Obj80121A14 *)c;
     unsigned short n;
     unsigned short i;
     float f30;
@@ -50,8 +41,8 @@ extern "C" void fn_80121A14(void *a, void *b, void *c, void *d)
 
     if (obj == 0)
         return;
-    f30 = fn_800862C8(obj);
-    f29 = obj->getF();
+    f29 = fn_800862C8(obj);
+    f30 = obj->getF();
     n = fn_80231534(a);
     for (i = 0; i < n; i++) {
         fn_80231540(tmp, a, i);
