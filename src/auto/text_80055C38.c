@@ -56,10 +56,11 @@ void fn_80055C38(char *self, char *a, char *b, int c)
         }
     }
     fn_80050228(a);
+    fn = *(void (**)(char *, int))(*(char **)a + 0x10c);
     if (c == fn_8014D6A0(*(void **)(a + 0x10))) {
-        (*(void (**)(char *, int))(*(char **)a + 0x10c))(a, 1);
+        fn(a, 1);
     } else {
-        (*(void (**)(char *, int))(*(char **)a + 0x10c))(a, 0);
+        fn(a, 0);
     }
     *(char *)(a + 0x4c8) = 0;
     fn_80052104(a);
