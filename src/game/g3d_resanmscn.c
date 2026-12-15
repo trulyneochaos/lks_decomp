@@ -68,52 +68,6 @@ void fn_8032DEE0(void) {
     fn_8032DD40();
 }
 
-void *fn_8032D984(void *, unsigned int);
-void *fn_8032E224(void *self, unsigned int idx)
-{
-    char *res;
-    char *tbl;
-    char *ent;
-    int ok;
-    unsigned int flags;
-    unsigned int tmp;
-    void *ret;
-
-    if (*(void **)self == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x11c, lbl_8048D698 + 0x12);
-    }
-    res = *(char **)self;
-    if (*(unsigned short *)(res + 0x44) <= idx) {
-        return *(void **)fn_8032D984((char *)&res - 4, 0);
-    }
-    tmp = *(unsigned int *)(res + 0x20);
-    if (tmp != 0) {
-        tbl = res + tmp;
-    } else {
-        tbl = 0;
-    }
-    flags = *(unsigned int *)tbl;
-    ok = 1;
-    if ((flags & 0xff000000) == 0x80000000) ok = 0;
-    if ((flags & 0xff800000) == 0x7f000000) ok = 0;
-    if ((flags & 0xf8000000) == 0x70000000) ok = 0;
-    if ((flags & 0xc0000000) == 0x40000000) ok = 0;
-    if ((flags & 0xff800000) == 0x3f000000) ok = 0;
-    if ((flags & 0xf8000000) == 0x30000000) ok = 0;
-    if ((flags & 0xc000) == 0x2000) ok = 0;
-    if (ok == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x126, lbl_8048D698 + 0x32);
-    }
-    ent = tbl + idx * 0x58;
-    tmp = *(unsigned int *)(ent + 0x10);
-    if (tmp < *(unsigned short *)(res + 0x44)) {
-        ret = fn_8032D984((char *)&ent - 4, (unsigned int)ent);
-    } else {
-        ret = fn_8032D984((char *)&ent - 4, 0);
-    }
-    return *(void **)ret;
-}
-
 #pragma pop
 
 // --- auto/text_8032DEE4.c
