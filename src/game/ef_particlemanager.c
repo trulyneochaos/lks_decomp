@@ -179,50 +179,74 @@ extern char lbl_804F0B38[];
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     int t;
+    unsigned char *mb = (unsigned char *)b;
+    unsigned char *mc = (unsigned char *)c;
 
     t = 1;
-    if ((((a & 0xff000000) == 0x80000000) || ((a & 0xff800000) == 0x81000000) ||
-         ((a & 0xf8000000) == 0x90000000) || ((a & 0xff000000) == 0xc0000000) ||
-         ((a & 0xff800000) == 0xc1000000) || ((a & 0xf8000000) == 0xd0000000) ||
-         ((a & 0xffffc000) == 0xe0000000))) {
+    if ((((a & 0xff000000) == 0x80000000) || ((a & 0xff800000) == 0x81000000)) ||
+        (((a & 0xf8000000) == 0x90000000) || ((a & 0xff000000) == 0xc0000000))) {
+        t = 0;
+    } else if ((((a & 0xff800000) == 0xc1000000) || ((a & 0xf8000000) == 0xd0000000)) ||
+               ((a & 0xffffc000) == 0xe0000000)) {
         t = 0;
     }
     if (t != 0) {
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x333, (const char *)0x80491764 + 0x475, a);
     }
     t = 1;
-    if ((((b & 0xff000000) == 0x80000000) || ((b & 0xff800000) == 0x81000000) ||
-         ((b & 0xf8000000) == 0x90000000) || ((b & 0xff000000) == 0xc0000000) ||
-         ((b & 0xff800000) == 0xc1000000) || ((b & 0xf8000000) == 0xd0000000) ||
-         ((b & 0xffffc000) == 0xe0000000))) {
+    if ((((b & 0xff000000) == 0x80000000) || ((b & 0xff800000) == 0x81000000)) ||
+        (((b & 0xf8000000) == 0x90000000) || ((b & 0xff000000) == 0xc0000000))) {
+        t = 0;
+    } else if ((((b & 0xff800000) == 0xc1000000) || ((b & 0xf8000000) == 0xd0000000)) ||
+               ((b & 0xffffc000) == 0xe0000000)) {
         t = 0;
     }
     if (t != 0) {
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x334, (const char *)0x80491764 + 0x4a6, b);
     }
     t = 1;
-    if ((((c & 0xff000000) == 0x80000000) || ((c & 0xff800000) == 0x81000000) ||
-         ((c & 0xf8000000) == 0x90000000) || ((c & 0xff000000) == 0xc0000000) ||
-         ((c & 0xff800000) == 0xc1000000) || ((c & 0xf8000000) == 0xd0000000) ||
-         ((c & 0xffffc000) == 0xe0000000))) {
+    if ((((c & 0xff000000) == 0x80000000) || ((c & 0xff800000) == 0x81000000)) ||
+        (((c & 0xf8000000) == 0x90000000) || ((c & 0xff000000) == 0xc0000000))) {
+        t = 0;
+    } else if ((((c & 0xff800000) == 0xc1000000) || ((c & 0xf8000000) == 0xd0000000)) ||
+               ((c & 0xffffc000) == 0xe0000000)) {
         t = 0;
     }
     if (t != 0) {
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x335, (const char *)0x80491764 + 0x4dd, c);
     }
-    {
-        unsigned char *p = (unsigned char *)b;
-        unsigned char *q = (unsigned char *)c;
-        int o;
-        p[0] = (unsigned char)((p[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
-        p[1] = (unsigned char)((p[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
-        p[2] = (unsigned char)((p[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
-        p[3] = (unsigned char)((p[3] * (unsigned char)self[0x70] + 0x80) >> 8);
-        q[0] = (unsigned char)((q[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
-        q[1] = (unsigned char)((q[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
-        q[2] = (unsigned char)((q[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
-        q[3] = (unsigned char)((q[3] * (unsigned char)self[0x70] + 0x80) >> 8);
-        o = 0;
+    switch (*(unsigned char *)(self + 0x6c)) {
+    case 0:
+        mb[0] = (unsigned char)((mb[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
+        mb[1] = (unsigned char)((mb[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
+        mb[2] = (unsigned char)((mb[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
+        mb[3] = (unsigned char)((mb[3] * (unsigned char)self[0x70] + 0x80) >> 8);
+        mc[0] = (unsigned char)((mc[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
+        mc[1] = (unsigned char)((mc[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
+        mc[2] = (unsigned char)((mc[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
+        mc[3] = (unsigned char)((mc[3] * (unsigned char)self[0x70] + 0x80) >> 8);
+        break;
+    case 1: {
+        float v[3];
+
+        PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(self + 0xac), v);
+        v[0] -= *(float *)(self + 0x7c);
+        v[1] -= *(float *)(self + 0x80);
+        v[2] -= *(float *)(self + 0x84);
+        if (PSVECMag(v) > *(float *)(self + 0x78)) {
+            mb[0] = (unsigned char)((mb[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
+            mb[1] = (unsigned char)((mb[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
+            mb[2] = (unsigned char)((mb[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
+            mb[3] = (unsigned char)((mb[3] * (unsigned char)self[0x70] + 0x80) >> 8);
+            mc[0] = (unsigned char)((mc[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
+            mc[1] = (unsigned char)((mc[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
+            mc[2] = (unsigned char)((mc[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
+            mc[3] = (unsigned char)((mc[3] * (unsigned char)self[0x70] + 0x80) >> 8);
+        }
+        break;
+    }
+    default:
+        break;
     }
 }
 
@@ -230,9 +254,5 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 
 // --- auto/text_803770D4.c
 #pragma push
-extern void PSMTXMultVec(const void *mtx, const float *src, float *dst);
-extern float PSVECMag(const float *v);
-extern float lbl_8055ECB0;
-extern float lbl_8055ECB4;
-extern char lbl_804F0B38[];
+
 #pragma pop
