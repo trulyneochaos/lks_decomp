@@ -77,6 +77,8 @@ void *fn_80301864(void)
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern char lbl_80489DFF[];
+typedef struct G3dObjVt2 { char pad[0x18]; const char* (*GetRefNum)(void* pThis); } G3dObjVt2;
 #pragma pop
 
 // --- auto/text_80301AFC.c
@@ -190,6 +192,27 @@ unsigned short fn_80303FC8(Outer *o)
     }
     return o->p->v;
 }
+
+float fn_80304500(unsigned char *self)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x273, lbl_80489DFF + 0x12, (const char *)self);
+    return ((float *)(self + 0x18))[0];
+}
+
+float fn_803047B0(unsigned char *self)
+{
+    if (!((((unsigned int)self & 0xFF000000) == 0x80000000) ||
+          (((unsigned int)self & 0xFF800000) == 0x81000000) ||
+          (((unsigned int)self & 0xF8000000) == 0x90000000) ||
+          (((unsigned int)self & 0xFF000000) == 0xC0000000) ||
+          (((unsigned int)self & 0xFF800000) == 0xC1000000) ||
+          (((unsigned int)self & 0xF8000000) == 0xD0000000) ||
+          (((unsigned int)self & 0xFFFFC000) == 0xE0000000)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x28b, lbl_80489DFF + 0x12, (const char *)self);
+    return ((float *)(self + 0x1c))[0];
+}
+
 #pragma pop
 
 // --- auto/text_8030402C.c
