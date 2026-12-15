@@ -43,11 +43,10 @@ static inline int has_valid(Obj80261B64 *self)
                 }
             }
         }
-        if (found == 0) {
-            ret = 0;
+        if (found != 0) {
+            ret = fn_8023146C((char *)self + 0x5ec) != 0xffff;
         } else {
-            unsigned short r = fn_8023146C((char *)self + 0x5ec);
-            ret = r != (unsigned short)0xffff;
+            ret = 0;
         }
     }
     return ret;
