@@ -86,14 +86,12 @@ typedef struct InitParams3 {
     u32 a3c;
 } InitParams3;
 
-typedef struct Region {
-    union {
-        f32 f0;
-        f32 f4;
-        u32 a8;
-        u32 ac;
-    };
-} Region;
+typedef struct MultiParams {
+    InitParams p0;
+    InitParams p1;
+    InitParams p2;
+    InitParams p4;
+} MultiParams;
 
 typedef struct EvenParams {
     f32 f0;
