@@ -2686,7 +2686,7 @@ int port_flow_control_user(unsigned char *entry);
 
 unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
-extern int L2CA_Register(int, void *);
+extern int L2CA_Register(unsigned short, unsigned char *);
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
 extern void RFCOMM_ConnectCnf(void);
 extern void RFCOMM_ConfigInd(void);
