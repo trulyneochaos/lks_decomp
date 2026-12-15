@@ -252,12 +252,10 @@ extern void fn_8037FE34(float, float, float, void *);
 extern void PSMTXConcat(const void *, const void *, void *);
 extern void fn_8037FFA0(void *, const void *, const void *);
 
-#define DEBUG_FN_803717D4 1
 void fn_803717D4(char *self, void *out)
 {
+    int debug_803717D4;
     unsigned char m[0x30];
-    unsigned int *d, *s;
-    int i;
 
     if (*(unsigned char *)(self + 0x120) == 0) {
         return;
@@ -276,15 +274,6 @@ void fn_803717D4(char *self, void *out)
     PSMTXConcat(self + 0x124, m, self + 0x124);
     fn_8037FFA0(self + 0x124, self + 0x124, self + 0x9c);
     *(unsigned char *)(self + 0x120) = 0;
-    if (out != 0) {
-        d = (unsigned int *)out;
-        s = (unsigned int *)(self + 0x124);
-        for (i = 0; i < 0xc; i++) {
-            d[i] = s[i];
-        }
-    } else {
-        out = self + 0x124;
-    }
 }
 #pragma pop
 
