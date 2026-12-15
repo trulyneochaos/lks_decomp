@@ -23,6 +23,7 @@ void fn_802E67C8(char *self)
     void *(*get)(void *, int, int);
     void *res;
     int arg;
+    register char *lbl asm("r31");
 
     fn_8029EE30(self);
     *(int *)(self + 0x5c0) = 0;
