@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern char lbl_804D846C[];
