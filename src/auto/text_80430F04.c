@@ -5267,6 +5267,7 @@ void *fn_80433BFC(int id)
         *(unsigned int *)(*list) = (unsigned int)list;
         return 0;
     }
+    base = lbl_80554198;
     if (*(int *)((char *)seq + 0x2e28) == 0x17 || *(int *)((char *)seq + 0x2e28) == 4 || *(int *)((char *)seq + 0x2e28) == 0x19)
         list = (char **)(base + 0x1433c);
     else
