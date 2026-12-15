@@ -2379,7 +2379,8 @@ int OSTryLockMutex(char *mutex);
 
 extern unsigned int __OSNextPartitionType;
 extern int __OSBootDol(int, unsigned int, char **);
-void __OSBootDolSimple(int, unsigned int, unsigned int, const char **, int, int);
+
+
 void __OSReboot(unsigned int offset, int arg);
 
 #pragma pop
