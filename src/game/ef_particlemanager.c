@@ -50,34 +50,37 @@ chk6:
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_80491764[];
 
-static inline int fn_80373B98_check(void *p)
+static inline int fn_80373B98_check(void *p, int line)
 {
     unsigned int a = (unsigned int)p;
     int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1;
 
     if ((a & 0xFF000000) == 0x80000000 || (a & 0xFF800000) == 0x81000000)
         goto ok;
+    if ((a & 0xF8000000) == 0x90000000)
+        goto ok;
     r9 = 0;
-    if (r9 != 0) goto chk2;
-    if ((a & 0xF8000000) == 0x90000000) goto ok;
+    if (r9 != 0) goto ok;
+    if ((a & 0xFF000000) == 0x40000000)
+        goto ok;
     r8 = 0;
-    if (r8 != 0) goto chk2;
-    if ((a & 0xFF000000) == 0x40000000) goto ok;
+    if (r8 != 0) goto ok;
+    if ((a & 0xFF800000) == 0x3F000000)
+        goto ok;
     r7 = 0;
-    if (r7 != 0) goto chk2;
-    if ((a & 0xFF800000) == 0x3F000000) goto ok;
+    if (r7 != 0) goto ok;
+    if ((a & 0xF8000000) == 0x30000000)
+        goto ok;
     r6 = 0;
-    if (r6 != 0) goto chk2;
-    if ((a & 0xF8000000) == 0x30000000) goto ok;
+    if (r6 != 0) goto ok;
+    if ((a & 0xFFFFC000) == 0x20000000)
+        goto ok;
     r5 = 0;
-    if (r5 != 0) goto chk2;
-    if ((a & 0xFFFFC000) == 0x20000000) goto ok;
+    if (r5 != 0) goto ok;
     r4 = 0;
-    if (r4 != 0) goto chk2;
-    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x44, lbl_80491764 + 0x17, p);
-    return 0;
+    if (r4 != 0) goto ok;
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, lbl_80491764 + 0x17, p);
 ok:
-chk2:
     return r4 + r5 + r6 + r7 + r8 + r9;
 }
 
@@ -88,7 +91,7 @@ unsigned int fn_80373B98(char *self)
 
     for (node = *(char **)(self + 0x38); node != 0; node = *(char **)(node + *(unsigned short *)(self + 0x42) + 4)) {
         if (*(int *)(node + 0xc) == 1) {
-            if (!fn_80373B98_check(node))
+            if (!fn_80373B98_check(node, 0x44))
                 continue;
             if (*(int *)(node + 0xc) == 1) {
                 void (*dtor)(void *);
