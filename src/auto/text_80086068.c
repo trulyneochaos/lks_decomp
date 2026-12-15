@@ -9,6 +9,13 @@ typedef struct {
     void *pdata;
 } AnmObj;
 
+typedef struct { int *p; } AnmChrRef;
+typedef struct { int *p; } AnmTexPatRef;
+typedef struct { int *p; } AnmTexSrtRef;
+typedef struct { int *p; } AnmClrRef;
+typedef struct { int *p; } AnmVisRef;
+typedef struct { int *p; } AnmShpRef;
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 extern char lbl_80498C6C[];
 extern char lbl_80498C50[];
@@ -51,7 +58,7 @@ void *fn_80086068(AnmObj *self)
             p = 0;
         p = *(void **)((char *)p + 0x2c);
         if (p == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50, lbl_80498C44, lbl_80555140);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50, lbl_80498C44, &lbl_80555140);
         }
         return *(void **)((char *)p + 0x24);
     case 1:
@@ -61,7 +68,7 @@ void *fn_80086068(AnmObj *self)
             p = 0;
         p = *(void **)((char *)p + 0x2c);
         if (p == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, lbl_8055514C);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, &lbl_8055514C);
         }
         return *(void **)((char *)p + 0x38);
     case 2:
@@ -71,7 +78,7 @@ void *fn_80086068(AnmObj *self)
             p = 0;
         p = *(void **)((char *)p + 0x2c);
         if (p == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, &lbl_80555150);
         }
         return *(void **)((char *)p + 0x28);
     case 3:
@@ -81,7 +88,7 @@ void *fn_80086068(AnmObj *self)
             p = 0;
         p = *(void **)((char *)p + 0x2c);
         if (p == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, lbl_80555144);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, &lbl_80555144);
         }
         return *(void **)((char *)p + 0x24);
     case 4:
@@ -91,7 +98,7 @@ void *fn_80086068(AnmObj *self)
             p = 0;
         p = *(void **)((char *)p + 0x2c);
         if (p == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80498BF4, 0x27, lbl_80498BD8, lbl_80498BCC, lbl_80555148);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498BF4, 0x27, lbl_80498BD8, lbl_80498BCC, &lbl_80555148);
         }
         return *(void **)((char *)p + 0x24);
     case 5:
@@ -101,7 +108,7 @@ void *fn_80086068(AnmObj *self)
             p = 0;
         p = *(void **)((char *)p + 0x2c);
         if (p == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80498B30, 0xa7, lbl_80498B14, lbl_80498B08, lbl_80555154);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498B30, 0xa7, lbl_80498B14, lbl_80498B08, &lbl_80555154);
         }
         return *(void **)((char *)p + 0x28);
     }
