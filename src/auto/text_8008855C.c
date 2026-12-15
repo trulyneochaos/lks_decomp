@@ -22,6 +22,17 @@ struct Mgr {
     float val;
 };
 
+struct Node {
+    int unk0;
+    int unk4;
+    int unk8;
+    int flag;
+    int unk10;
+    int unk14;
+    int unk18;
+    float val;
+};
+
 extern float lbl_80558B18;
 extern int lbl_805575D8(int, int);
 extern int fn_80181410(Mgr *, int);
