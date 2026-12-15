@@ -11,7 +11,18 @@ typedef struct {
     Sub *a;
     Sub *b;
     Sub *c;
+    Sub *d;
 } Node;
+
+typedef struct {
+    int field0;
+    char pad[0x8];
+} ObjPre;
+
+typedef struct {
+    unsigned short unk[0x3a];
+    unsigned short v;
+} ObjHdr;
 
 extern char lbl_8049D6D8[], lbl_8049D6C8[], lbl_80473AA8[];
 extern int lbl_80473A48[];
@@ -28,13 +39,12 @@ int fn_801FBEBC(Node *node, int *arg)
     int id;
     char buf[0x40];
     void *obj;
-    int v;
+    unsigned short v;
 
     if (node->kind == 0) {
         id = *(int *)((char *)node + 4);
     } else {
-        id = ((int *)lbl_80473A48)[node->kind];
-        sprintf(buf, lbl_8049D6D8, id);
+        sprintf(buf, lbl_8049D6D8, ((char **)lbl_80473A48)[node->kind]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -46,23 +56,22 @@ int fn_801FBEBC(Node *node, int *arg)
     if (obj == 0) {
         OSReport(lbl_80473AA8);
     }
-    v = 0;
     if (obj != 0) {
-        v = *(unsigned short *)((char *)obj + -0xc + 0x744);
+        v = *(unsigned short *)((char *)obj + 0x738);
     }
     fn_800B4BD4(fn_800AEE70(), (void *)id);
     if (node->a->kind == 3 && node->a->value != 0) {
         if (*(int *)node->a->value == 0)
-            *(void **)((char *)node->a->value + 4) = 0;
+            *(int *)((char *)node->a->value + 4) = 0;
     }
     if (*arg > 2) {
         if (node->b->kind == 3 && node->b->value != 0) {
             if (*(int *)node->b->value == 0)
-                *(void **)((char *)node->b->value + 4) = obj;
+                *(int *)((char *)node->b->value + 4) = (int)obj;
         }
         if (node->c->kind == 3 && node->c->value != 0) {
             if (*(int *)node->c->value == 0)
-                *(void **)((char *)node->c->value + 4) = (void *)v;
+                *(int *)((char *)node->c->value + 4) = v;
         }
     }
     return 1;
