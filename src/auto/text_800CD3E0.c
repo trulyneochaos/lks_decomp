@@ -7,6 +7,10 @@ struct VObj800CD3E0 {
     void **vt;
     u8 pad4[0xc];
     void *unk_10;
+    u8 pad14[0x8];
+    int unk1c;
+    short unk20;
+    char unk22;
 };
 
 typedef struct {
