@@ -3,7 +3,7 @@
 
 typedef struct { void *p[4]; } Names;
 
-extern void *lbl_80473358[4];
+extern Names lbl_80473358;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char *lbl_80555040;
@@ -16,17 +16,14 @@ extern void fn_800EC508(char *);
 int fn_801DDC9C(char *self, int a)
 {
     void *p;
-    int n;
-    void *names[4];
+    int n = 0x11;
+    Names names;
     char buf[64];
     if (*(int *)self == 2) {
         p = *(void **)(self + 4);
     } else {
-        *(void **)names = *(void **)lbl_80473358;
-        *(void **)((char *)names + 4) = *(void **)((char *)lbl_80473358 + 4);
-        *(void **)((char *)names + 8) = *(void **)((char *)lbl_80473358 + 8);
-        *(void **)((char *)names + 12) = *(void **)((char *)lbl_80473358 + 12);
-        sprintf(buf, lbl_8049D6D8, names[*(int *)self]);
+        names = lbl_80473358;
+        sprintf(buf, lbl_8049D6D8, names.p[*(int *)self]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -38,11 +35,8 @@ int fn_801DDC9C(char *self, int a)
         if (*(int *)(self + 8) == 0) {
             n = *(int *)(self + 0xc);
         } else {
-            *(void **)names = *(void **)lbl_80473358;
-            *(void **)((char *)names + 4) = *(void **)((char *)lbl_80473358 + 4);
-            *(void **)((char *)names + 8) = *(void **)((char *)lbl_80473358 + 8);
-            *(void **)((char *)names + 12) = *(void **)((char *)lbl_80473358 + 12);
-            sprintf(buf, lbl_8049D6D8, names[*(int *)(self + 8)]);
+            names = lbl_80473358;
+            sprintf(buf, lbl_8049D6D8, names.p[*(int *)(self + 8)]);
             if (lbl_805575D8 != 0) {
                 lbl_805575D8(lbl_805575DC, buf);
             }
@@ -50,9 +44,7 @@ int fn_801DDC9C(char *self, int a)
             OSReport(lbl_80555040);
             n = 0;
         }
-    } else {
-        n = 0x11;
     }
-    fn_800EC508((char *)*lbl_80557778);
+    fn_800EC508(*lbl_80557778);
     return 1;
 }
