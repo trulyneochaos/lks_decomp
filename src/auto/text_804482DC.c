@@ -125,13 +125,13 @@ void fn_80449014(unsigned char *self, int mode)
     self[0xa] = self[0x1a];
     self[0xb] = self[0x1b];
 
-    p = (*(int *)(self + 0x20) == 1) ? self + 0x18 : self + 0x1c;
+    p = (*(int *)(self + 0x20) != 1) ? self + 0x18 : self + 0x1c;
     self[0xc] = p[0];
     self[0xd] = p[1];
     self[0xe] = p[2];
     self[0xf] = p[3];
 
-    p = (*(int *)(self + 0x20) == 2) ? self + 0x18 : self + 0x1c;
+    p = (*(int *)(self + 0x20) != 2) ? self + 0x18 : self + 0x1c;
     self[0x10] = p[0];
     self[0x11] = p[1];
     self[0x12] = p[2];
