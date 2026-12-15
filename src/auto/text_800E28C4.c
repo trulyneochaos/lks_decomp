@@ -3,10 +3,10 @@
 
 #pragma use_lmw_stmw on
 
-extern int fn_8007A584(void *);
-extern void *fn_803C5660(void *, int, const char *, const char *, int);
-extern int fn_8007C0BC(void *);
-extern int fn_80154884(char *, int, int);
+struct Obj {
+    char pad[0x68];
+    void (*vfunc)(struct Obj *, char *, const char *);
+};
 extern int fn_8007A584(void *);
 extern void *fn_803C5660(void *, int, const char *, const char *, int);
 extern int fn_8007C0BC(void *);
