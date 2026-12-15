@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
-extern char lbl_80557568[];
+extern void *lbl_80557568;
 extern void fn_8014CB9C(char *);
 extern int fn_80056F54(void *, int, int, int);
 extern unsigned short fn_80230F94(char *);
@@ -11,11 +11,20 @@ void fn_800B84BC(char *self, int mode, int *a, char *b)
 {
     char msg[24];
     char *stage = *(char **)(self + 0x77e4);
+    char *mgr = lbl_80557568;
     int i;
 
     fn_8014CB9C(msg);
     msg[2] = 1;
     switch (mode) {
+    case 0:
+        *(short *)msg = 9;
+        for (i = 0; i < 30; i++) {
+            if (*(int *)(stage + 0x288) != 0)
+                fn_80056FAC(mgr, *(int *)(stage + 0x288), msg);
+            stage += 0x6c8;
+        }
+        break;
     case 1: {
         char *o = *(char **)(b + 0x10);
         int *p = *(int **)a;
@@ -33,22 +42,14 @@ void fn_800B84BC(char *self, int mode, int *a, char *b)
                 }
             }
             if (k != 0) {
-                if (fn_80056F54(lbl_80557568, *p, k, 1) == 0) {
+                if (fn_80056F54(mgr, *p, k, 1) == 0) {
                     *(short *)msg = k;
-                    fn_80056FAC(lbl_80557568, *p, msg);
+                    fn_80056FAC(mgr, *p, msg);
                 }
             }
         }
         break;
     }
-    case 0:
-        *(short *)msg = 9;
-        for (i = 0; i < 30; i++) {
-            if (*(int *)(stage + 0x288) != 0)
-                fn_80056FAC(lbl_80557568, *(int *)(stage + 0x288), msg);
-            stage += 0x6c8;
-        }
-        break;
     case 2:
     case 3:
     case 4:
@@ -56,13 +57,13 @@ void fn_800B84BC(char *self, int mode, int *a, char *b)
         *(int *)(msg + 4) = *a;
         for (i = 0; i < 30; i++) {
             if (*(int *)(stage + 0x288) != 0)
-                fn_80056FAC(lbl_80557568, *(int *)(stage + 0x288), msg);
+                fn_80056FAC(mgr, *(int *)(stage + 0x288), msg);
             stage += 0x6c8;
         }
         break;
     case 5:
         *(short *)msg = 4;
-        fn_80056FAC(lbl_80557568, *a, msg);
+        fn_80056FAC(mgr, *a, msg);
         break;
     case 6:
     case 7:
@@ -70,7 +71,7 @@ void fn_800B84BC(char *self, int mode, int *a, char *b)
         *(int *)(msg + 4) = *a;
         for (i = 0; i < 30; i++) {
             if (*(int *)(stage + 0x288) != 0)
-                fn_80056FAC(lbl_80557568, *(int *)(stage + 0x288), msg);
+                fn_80056FAC(mgr, *(int *)(stage + 0x288), msg);
             stage += 0x6c8;
         }
         break;
