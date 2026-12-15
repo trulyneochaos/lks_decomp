@@ -267,21 +267,22 @@ int fn_8032E3C4(int self, int *param_2)
     int count;
     unsigned int i;
     int ok;
-    int zero;
+    int res;
     int a;
     int b;
+    int zero;
 
     if (*param_2 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x144, lbl_8048D698 + 0x67);
     }
     count = fn_8032CFA4(self);
     ok = 1;
-    i = 0;
-    for (; i < (unsigned int)count; i++) {
+    for (i = 0; i < (unsigned int)count; i++) {
         a = fn_8032CD68(self, i);
         b = *param_2;
         zero = 0;
-        if (fn_80332DD4(&b, &a) != 0 && ok != 0) {
+        res = fn_80332DD4(&b, &a);
+        if (res != 0 && ok != 0) {
             zero = 1;
         }
         ok = zero;
