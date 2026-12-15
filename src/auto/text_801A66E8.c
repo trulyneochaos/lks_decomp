@@ -37,7 +37,7 @@ void fn_801A66E8(char *self) {
     fn_80169180();
     c = fn_801A0F14();
     if (fn_801A68C0(a) != 0) {
-        if (fn_80079CF8(lbl_804D8578, 0, 5) == 0 &&
+        if (fn_80079CF8(lbl_804D8578, 0, 5) != 0 ||
             fn_80079CF8(lbl_804D8578, 0, 4) != 0) {
             *(int *)(self + 0x10) = 0;
         }
@@ -52,8 +52,7 @@ void fn_801A66E8(char *self) {
             fn_801BD9D0();
         }
     } else if (*(int *)(self + 0x7c) == 2) {
-        fn_801BD27C();
-        if (fn_801A6500(a) != 0) {
+        if (fn_801A6500(fn_801BD27C()) != 0) {
             fn_802EE2D8();
             fn_802EE354();
             if (fn_8021224C(b) != 0) {
