@@ -120,6 +120,14 @@ typedef struct WPADCommand_8041 {
     void (*callback)(int, int);
 } WPADCommand_8041;
 int WPADiPushCommand(void *queue, WPADCommand_8041 cmd);
+static inline int __GetCmdNumber(WPADCmdQueue_8041 *queue)
+{
+    int curr = (signed char)(queue->tail - queue->head);
+    if (curr < 0) {
+        curr += queue->cmdlen;
+    }
+    return (signed char)curr;
+}
 int WPADiPushCmd(void *queue, WPADCommand_8041 *cmd);
 int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, unsigned int addr, int callback);
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
@@ -3943,7 +3951,8 @@ int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int 
     memcpy(c.data, &addr, sizeof(addr));
     memcpy(c.data + 4, &length, sizeof(length));
     memcpy(c.data + 5, &cmd, 1);
-    return WPADiPushCommand(queue, c);
+    result = WPADiPushCommand(queue, c);
+    return result;
 }
 
 int WPADiSendWriteData(unsigned char *queue, void *p_buf, unsigned short len,
@@ -4115,12 +4124,12 @@ void __a1_30_data_type(int a, unsigned char *data)
     int i;
 
     enabled = OSDisableInterrupts();
-    cb = _wpdcb[a];
+    cb = _wpdcb[(unsigned char)a];
     p = cb + 0xa0 + cb[0x8c8] * 0x60;
     for (i = 0; i < 0x30; i++) {
         p[i] = 0;
     }
-    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    *(__attribute__((aligned(1))) unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
     if (*(unsigned int *)(cb + 0x8b8) == 0) {
         p[0x29] = 0;
     } else {
