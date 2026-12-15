@@ -25,7 +25,7 @@ void fn_8011D3A4(void *self)
     if (fn_800EC75C(self, 1) != 4)
         return;
     base = fn_800AEE70();
-    if ((int)((short)*(short *)(base + 0x78a0) + fn_800B8370(fn_800AEE70(), 0x1c)) <= 0)
+    if ((int)(*(unsigned short *)(base + 0x78a0) + fn_800B8370(fn_800AEE70(), 0x1c)) <= 0)
         return;
     best = 999.0f;
     base = fn_800AEE70();
