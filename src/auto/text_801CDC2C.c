@@ -27,7 +27,7 @@ int fn_801CDC2C(char *self, int argc)
     if (argc < 3) {
         return 0;
     }
-    fn_801813B0(3, buf0);
+    fn_801813B0(0, (float *)buf0);
     f0 = 0;
     if (argc >= 4) {
         if (*(int *)(self + 0x18) == 0) {
@@ -35,7 +35,7 @@ int fn_801CDC2C(char *self, int argc)
         } else {
             NameTbl t0 = lbl_80472DE8;
             sprintf(buf1, lbl_8049D6D8, t0.n[*(int *)(self + 0x18)], buf0);
-            if (lbl_805575D8 != 0) {
+            if (lbl_805575D8) {
                 lbl_805575D8(lbl_805575DC, buf1);
             }
             OSReport(lbl_8049D6C8, buf1);
@@ -50,7 +50,7 @@ int fn_801CDC2C(char *self, int argc)
         } else {
             NameTbl t1 = lbl_80472DE8;
             sprintf(buf2, lbl_8049D6D8, t1.n[*(int *)(self + 0x20)], buf0);
-            if (lbl_805575D8 != 0) {
+            if (lbl_805575D8) {
                 lbl_805575D8(lbl_805575DC, buf2);
             }
             OSReport(lbl_8049D6C8, buf2);
@@ -66,7 +66,7 @@ int fn_801CDC2C(char *self, int argc)
     if (r != 0) {
         (*(void (**)(void *, void *))(*(char **)r + 0x14))(r, buf0);
         if (argc >= 4) {
-            if (f0 - 1 <= 1) {
+            if ((unsigned)(f0 - 1) <= 1) {
                 o = fn_800B449C(fn_800AEE70(), *(void **)(*(char **)((char *)r + 0x3bc)));
                 (*(void (**)(void *, int))(*(char **)o + 0x9c))(o, 0x3eb);
             }
