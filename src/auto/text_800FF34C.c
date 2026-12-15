@@ -4,7 +4,7 @@
 typedef struct { float x, y, z; } Vec3;
 typedef struct { float f; Vec3 v; } G;
 typedef struct { Vec3 v; float f; int i; } E;
-typedef struct { int a; int b; int c; int d; int e[10]; } S44;
+typedef struct { int a; int b; int c; int d; int e[8]; } S44;
 
 extern char *fn_80100974(void *);
 extern int *fn_8008CFA8(void *, void *);
