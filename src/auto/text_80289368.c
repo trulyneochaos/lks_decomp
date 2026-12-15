@@ -14,8 +14,8 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x30];
-    M12 w;
     float x, y, z;
+    float w;
     float dx, dy, dz;
     u8 pad54[4];
     u8 flag;
@@ -24,14 +24,14 @@ typedef struct {
 void fn_80289368(Target *s, M12 *m) {
     float a, b, c;
 
-    s->w = *m;
-    a = -m->f[8] * m->f[11] + (m->f[4] * m->f[7] + m->f[0] * m->f[3]);
-    b = -m->f[9] * m->f[11] + (m->f[5] * m->f[7] + m->f[1] * m->f[3]);
-    c = -m->f[10] * m->f[11] + (m->f[6] * m->f[7] + m->f[2] * m->f[3]);
-
+    a = m->f[0] * m->f[3] + m->f[4] * m->f[7];
+    b = m->f[1] * m->f[3] + m->f[5] * m->f[7];
+    c = m->f[2] * m->f[3] + m->f[6] * m->f[7];
     s->x = a;
     s->y = b;
     s->z = c;
+    s->w = -(m->f[8] * m->f[11] + m->f[9] * m->f[11] + m->f[10] * m->f[11]) + m->f[0];
+    s->w = s->x - m->f[0];
     if (s->flag != 0) {
         *(M12 *)s->pad0 = *m;
     } else {
