@@ -7,12 +7,16 @@ typedef struct {
 
 typedef struct {
     int kind;
-    int pad;
+    int flag;
     Sub *a;
     Sub *b;
     Sub *c;
     Sub *d;
 } Node;
+
+typedef struct {
+    int field0;
+} Obj;
 
 typedef struct {
     int field0;
@@ -74,8 +78,8 @@ int fn_801FBEBC(Node *node, int *arg)
     if (obj == 0) {
         OSReport(lbl_80473AA8, id);
     }
-    if (obj != 0) {
-        v = ((ObjHdr *)(obj - 0xc))->v;
+    if (obj) {
+        v = ((ObjHdr *)((char *)obj - 0xc))->v;
     }
     fn_800B4BD4(fn_800AEE70(), (void *)id);
     if (is_slot(node->a)) {
