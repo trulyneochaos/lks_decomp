@@ -1952,23 +1952,24 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
 {
     unsigned char* obj = *(unsigned char**)(bta_hh_cb + 0x210);
     unsigned char buf[16];
-    unsigned short handle;
     buf[0] = 0x10;
     if (status == 0 && obj[0x14] != 0) {
-        handle = (unsigned short)(int)bd | 0x8000;
-        if (appl_trace_level >= 4) {
-            ((void (*)(int, char*, void*, unsigned short))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
-        }
-        if ((unsigned char)bta_hh_tod_spt(obj, p[0x64])) {
-            if (obj[0x16] == 0xff) {
-                buf[0] = HID_HostAddDev(obj + 8, handle, buf + 9);
-                if (buf[0] == 0) {
-                    unsigned char idx = buf[9];
-                    (bta_hh_cb + idx)[0x214] = obj[0x12];
-                    bta_hh_add_device_to_list(obj, idx, handle, (unsigned char*)(p + 0x68), p[0x64], obj[0x15]);
+        {
+            unsigned short handle = (unsigned short)(int)bd | 0x8000;
+            if (appl_trace_level >= 4) {
+                ((void (*)(int, char*, void*, unsigned short))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
+            }
+            if ((unsigned char)bta_hh_tod_spt(obj, p[0x64])) {
+                if (obj[0x16] == 0xff) {
+                    buf[0] = HID_HostAddDev(obj + 8, handle, buf + 9);
+                    if (buf[0] == 0) {
+                        unsigned char idx = buf[9];
+                        (bta_hh_cb + idx)[0x214] = obj[0x12];
+                        bta_hh_add_device_to_list(obj, idx, handle, (unsigned char*)(p + 0x68), p[0x64], obj[0x15]);
+                    }
+                } else {
+                    obj[0x15] = 0;
                 }
-            } else {
-                obj[0x15] = 0;
             }
         }
     } else {
@@ -2296,7 +2297,6 @@ unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 extern char lbl_804C9814[];
 #pragma push
 #pragma peephole off
-#pragma global_optimizer off
 unsigned char bta_hh_hdl_event_dummy(void) { return 0; }
 #pragma pop
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
@@ -2500,6 +2500,55 @@ void btm_acl_device_down(void)
         }
     }
 }
+
+void btm_acl_encrypt_change(unsigned short handle, unsigned char status, unsigned char encr_enable)
+{
+    int xx = 0;
+    unsigned char *p;
+
+    if (btm_cb[0x14d] != 0) {
+        if (*(unsigned short *)(btm_cb + 0x34) == handle) goto found;
+        xx = 1;
+        if (btm_cb[0x269] != 0) {
+            if (*(unsigned short *)(btm_cb + 0x26c) == handle) goto found;
+            xx = 2;
+            if (btm_cb[0x385] != 0) {
+                if (*(unsigned short *)(btm_cb + 0x388) == handle) goto found;
+                xx = 3;
+                if (btm_cb[0x4a1] != 0) {
+                    if (*(unsigned short *)(btm_cb + 0x4a4) == handle) goto found;
+                    xx = 4;
+                }
+            }
+        }
+    }
+
+found:
+    if (xx < 4) {
+        p = btm_cb + 0x34 + xx * 0x11c;
+        if (p[0x11b] == 2) {
+            if (status != 0) {
+                p[0x11b] = 0;
+            } else {
+                p[0x11b] = 3;
+            }
+            if (!btsnd_hcic_switch_role(p + 8, !p[0x11a])) {
+                p[0x11b] = 0;
+                if (*(void **)(btm_cb + 0x62c)) {
+                    (*(void (**)(void *))(btm_cb + 0x62c))(btm_cb + 0x624);
+                    *(void **)(btm_cb + 0x62c) = 0;
+                }
+            }
+        } else if (p[0x11b] == 4) {
+            p[0x11b] = 0;
+            if (*(void **)(btm_cb + 0x62c)) {
+                (*(void (**)(void *))(btm_cb + 0x62c))(btm_cb + 0x624);
+                *(void **)(btm_cb + 0x62c) = 0;
+            }
+        }
+    }
+}
+
 #pragma dont_inline reset
 
 void BTM_SetDefaultLinkPolicy(unsigned short v) {
