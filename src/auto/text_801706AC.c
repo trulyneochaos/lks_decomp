@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } V3;
+typedef float f32x2 __attribute__((vector_size(8)));
 typedef struct { V3 v; float w; } V4;
 
 extern void *fn_802CC0A0(void);
@@ -24,15 +25,16 @@ extern float lbl_8055AEB8;
 extern float lbl_8055AEA8;
 int fn_801706AC(char *self, int arg)
 {
-    float c[4];
-    float a[4];
+    float c[0x12];
+    V4 a;
+    V4 tmp;
+    V4 b;
     float out[3];
-    float tmp[0x10];
-    float b[3];
+    float v[3];
     void *h;
-    void *p;
     void *g;
     void *o;
+    float f;
     int st;
 
     if (arg != 1) {
@@ -43,34 +45,33 @@ int fn_801706AC(char *self, int arg)
     h = fn_80059AB4();
     o = fn_80095E60(h);
     g = lbl_804DE6B8;
-    fn_8018371C(g, a);
+    fn_8018371C(g, &a);
     switch (*(int *)c) {
     case 1:
-        fn_8018354C(g, tmp);
-        fn_80183674(g, b);
-        fn_80183F00(g, c[4]);
+        fn_8018354C(g, &tmp);
+        fn_80183674(g, &b);
+        fn_80183F00(g, c[0x11]);
         break;
     case 2:
-        tmp[0] = a[0] - b[0];
-        tmp[1] = a[1] - b[1];
-        tmp[2] = a[2] - b[2];
-        fn_80183674(g, b);
-        fn_801844B0(g, a[4], Atan2FIdx__Q24nw4r4mathFff(tmp[0], tmp[1]) * lbl_8055AEB4, lbl_8055AEB8, 1);
-        fn_80183F00(g, c[4]);
+        v[0] = a.v.x - b.v.x;
+        v[1] = a.v.y - b.v.y;
+        v[2] = a.v.z - b.v.z;
+        f = a.w;
+        fn_80183674(g, &b);
+        fn_801844B0(g, f, Atan2FIdx__Q24nw4r4mathFff(v[0], v[1]) * lbl_8055AEB4, lbl_8055AEB8, 1);
+        fn_80183F00(g, c[0x11]);
         break;
     }
-    fn_8018371C(g, a);
-    b[0] = a[0];
-    b[1] = a[1];
-    b[2] = a[2];
-    fn_802D3DB0((char *)fn_80059AB4() + 0x24bc, h, c, b);
+    fn_8018371C(g, &a);
+    b.v = a.v;
+    fn_802D3DB0((char *)fn_80059AB4() + 0x24bc, h, c, &b);
     fn_800592C4(o, lbl_8055AEA8);
     if (*(int *)c >= 6 && *(int *)c < 8) {
         fn_80058F20(o, out);
-        fn_80058E8C(o, tmp);
+        fn_80058E8C(o, &tmp);
         fn_8018354C(g, out);
-        fn_80183674(g, tmp);
-        fn_80183F00(g, c[4]);
+        fn_80183674(g, &tmp);
+        fn_80183F00(g, c[0x11]);
     }
     return 1;
 }
