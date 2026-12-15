@@ -4,11 +4,14 @@
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus on
 struct G3dChild {
+    virtual void unk00() = 0;
+    virtual void unk04() = 0;
     virtual void unk08() = 0;
     virtual void unk0C() = 0;
     virtual void unk10() = 0;
     virtual void unk14() = 0;
     virtual void unk18() = 0;
+    virtual void unk1C() = 0;
     virtual void unk20() = 0;
     virtual void unk24() = 0;
     virtual void unk28(float) = 0;
@@ -23,45 +26,33 @@ extern void fn_802F62A0(void *, float);
 #pragma optimize_for_size on
 #pragma optimization_level 4
 #pragma use_lmw_stmw on
-void fn_802F62A0(void *self, float x)
+extern "C" void fn_802F62A0(char *self, float x)
 {
-    int ok2 = 1;
-    int ok3 = 1;
-    int ok4 = 1;
-    int ok5 = 1;
-    int ok6 = 1;
-    int ok7 = 1;
-    int okf;
     int i;
-
-#define PK(top) (((unsigned int)(self)) & ~(0xffffffffu >> (top)) & ~(top))
-
-    if (!((PK(8) == 0x80000000u) || (PK(9) == 0x7f000000u))) ok2 = 0;
-    if (ok2) {
-        if (PK(11) != 0x70000000u) ok3 = 0;
-    }
-    if (ok3) {
-        if (PK(8) != 0x40000000u) ok4 = 0;
-    }
-    if (ok4) {
-        if (PK(9) != 0x3f000000u) ok5 = 0;
-    }
-    if (ok5) {
-        if (PK(11) != 0x30000000u) ok6 = 0;
-    }
-    if (ok6) {
-        if (PK(14) != 0x20000000u) ok7 = 0;
-    }
-    if (!ok7) Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x172, lbl_8048869B + 0x61, self);
+    int ok7 = 1, ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1;
+    int okf;
+    unsigned int r = (unsigned int)self;
+    unsigned int region = r & 0xff000000;
+    if (region != 0x80000000 && (r & 0xff800000) != 0x81000000)
+        ok2 = 0;
+    if (!ok2 && (r & 0xf8000000) != 0x90000000)
+        ok3 = 0;
+    if (!ok3 && region != 0xc0000000)
+        ok4 = 0;
+    if (!ok4 && (r & 0xff800000) != 0xc1000000)
+        ok5 = 0;
+    if (!ok5 && (r & 0xf8000000) != 0xd0000000)
+        ok6 = 0;
+    if (!ok6 && (r & 0xffffc000) != 0xe0000000)
+        ok7 = 0;
+    if (!ok7)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x172, lbl_8048869B + 0x61, self);
     okf = (__fpclassifyf(x) > 2 && __fpclassifyf(x) != 1);
-    if (!okf) Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x173, lbl_8048869B + 0x39c, x);
-    for (i = 0; i < *(int *)((char *)self + 0x18); i++) {
-        void *o = *(void **)(*(char **)((char *)self + 0x1c) + i * 4);
-        if (o != 0) {
-            (*(void (**)(void *, float))(*(char **)o + 0x28))(o, x);
-        }
+    if (!okf)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x173, lbl_8048869B + 0x39c, x);
+    for (i = 0; i < *(int *)(self + 0x18); ++i) {
+        G3dChild *obj = (*(G3dChild ***)(self + 0x1c))[i];
+        if (obj)
+            obj->unk28(x);
     }
 }
-#pragma optimize_for_size on
-#pragma optimization_level 4
-#pragma use_lmw_stmw on
