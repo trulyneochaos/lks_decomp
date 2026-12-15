@@ -42,6 +42,7 @@ extern char lbl_80489DFF[];
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma inline_depth off
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
@@ -140,7 +141,10 @@ int fn_803015A0(unsigned char *self, unsigned char *a, unsigned char *b)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x5f, lbl_80489DFF + 0x85, (const char *)b);
     }
     r1 = (*(int (**)(void *))(*(unsigned char **)self + 0x18))(self);
-    r2 = (*(int (**)(void *))(*(unsigned char **)b + 0x18))(b);
+    {
+        int (*f)(void *) = *(int (**)(void *))(*(unsigned char **)b + 0x18);
+        r2 = f(b);
+    }
     Warning__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x65, lbl_80489DFF + 0xb8,
                                   (const char *)a, (const char *)b, (const char *)r1, (const char *)r2);
     return 0;
