@@ -1,7 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { char *names[4]; } Names;
-typedef struct { unsigned int unk; char *obj; } State;
+typedef struct State State;
+typedef struct { void (**vtbl)(void *); } StateVtbl;
+struct State { void (**vtbl)(void *); char *obj; };
 typedef struct { unsigned int data[4]; } Handle;
 typedef struct { float x, y, z; } Vec;
 
