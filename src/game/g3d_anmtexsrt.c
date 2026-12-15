@@ -358,7 +358,7 @@ static inline int IsValidPtrIfY(const void *p)
 float fn_803072E4(unsigned char *self)
 {
     int i;
-    if (!IsValidPtrIf(self))
+    if (!IsValidPtrIfY(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x120, lbl_8048A4CF + 0x12, self);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
         unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
@@ -373,11 +373,12 @@ extern float lbl_8055E3C4;
 #pragma inline_depth off
 float fn_803075E4(unsigned char *self)
 {
+    int *p = (int *)(self + 0x18);
     int i;
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x13f, lbl_8048A4CF + 0x12, self);
-    for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        void *obj = (*(void ***)(self + 0x1c))[i];
+    for (i = 0; i < p[0]; ++i) {
+        void *obj = ((void **)p[1])[i];
         if (obj)
             (*(void (**)(void *))((char *)*(void **)obj + 0x2c))(obj);
     }
@@ -453,22 +454,8 @@ void fn_80307930(unsigned char *self)
 // --- auto/text_80307930.c
 #pragma push
 #pragma cplusplus on
-struct G3dChild {
-    virtual void unk0();
-    virtual void unk1();
-    virtual void unk2();
-    virtual void unk3();
-    virtual void unk4();
-    virtual void unk5();
-    virtual void unk6();
-    virtual void unk7();
-    virtual void unk8();
-    virtual void unk9();
-    virtual void unk10();
-    virtual void unk11();
-    virtual void unk12();
-    virtual void unk13();
-};
+typedef void (*Fn)(void *);
+typedef struct { Fn f[16]; } Vt;
 #pragma cplusplus reset
 #pragma pop
 
