@@ -234,7 +234,7 @@ extern int fn_80289F54(void *, int, void *);
 extern void *__ct__Q44nw4r3snd6detail4BankFPCv(void *, void *);
 extern void *__dt__Q44nw4r3snd6detail4BankFv(void *, int);
 extern int fn_802788EC(void *, int);
-extern char lbl_80556570[];
+extern char lbl_80556570;
 extern char lbl_804AA298[];
 extern char lbl_8047D2B8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
