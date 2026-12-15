@@ -4,7 +4,7 @@ typedef unsigned char u8;
 
 typedef struct VObj800CD3E0 VObj800CD3E0;
 struct VObj800CD3E0 {
-    void *(*vt[64])();
+    void **vt;
     u8 pad4[0xc];
     void *unk_10;
 };
