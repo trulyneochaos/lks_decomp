@@ -3606,16 +3606,16 @@ void fn_8043245C(unsigned char *self)
     }
     drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
         w - f * lbl_804959C0[2], x - x * lbl_804959C0[2], w + f * lbl_804959C0[2], x - x * lbl_804959C0[2],
-        lbl_804959C0[0], color);
+        *(unsigned char *)((char *)lbl_804959C0 + 0), color);
     drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
         w + f * lbl_804959C0[2], x - x * lbl_804959C0[2], w + f * lbl_804959C0[2], x + x * lbl_804959C0[2],
-        lbl_804959C0[0], color);
+        *(unsigned char *)((char *)lbl_804959C0 + 0), color);
     drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
         w + f * lbl_804959C0[2], x + x * lbl_804959C0[2], w - f * lbl_804959C0[2], x + x * lbl_804959C0[2],
-        lbl_804959C0[0], color);
+        *(unsigned char *)((char *)lbl_804959C0 + 0), color);
     drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
         w - f * lbl_804959C0[2], x + x * lbl_804959C0[2], w - f * lbl_804959C0[2], x - x * lbl_804959C0[2],
-        lbl_804959C0[0], color);
+        *(unsigned char *)((char *)lbl_804959C0 + 0), color);
 }
 
 unsigned char fn_804326FC(void *);
@@ -4204,6 +4204,75 @@ extern unsigned char bta_dm_reg;
 extern unsigned char bta_dm_search_reg;
 void fn_80434398(void)
 {
+}
+
+extern void HBMSEQSetState(void *seq, int state);
+extern void HBMSEQRemoveSequence(void *seq);
+void fn_8043439C(void)
+{
+    char **base;
+    char *p;
+    char **slot;
+    int i;
+
+    base = (char **)lbl_80554198;
+    if (*(int *)base == 0) {
+        return;
+    }
+
+    for (i = 0; i < 4; i++) {
+        p = (char *)base + i * 0x2e2c;
+        if (p[0x2e1c] != 0) {
+            int id = *(int *)(p + 0x2e28);
+            if (id == 0x17 || id == 4 || id == 0x19) {
+                slot = (char **)((char *)base + 0x1433c);
+            } else {
+                slot = (char **)((char *)base + 0x14334);
+            }
+            HBMSEQSetState(p, 0);
+            HBMSEQRemoveSequence(p);
+            p[0x2e1c] = 0;
+            if (*(char **)(p + 0x2e24) == 0) {
+                slot[0] = *(char **)(p + 0x2e20);
+            } else {
+                *(char **)(*(char **)(p + 0x2e24) + 0x2e20) = *(char **)(p + 0x2e20);
+            }
+            if (*(char **)(p + 0x2e20) == 0) {
+                slot[1] = *(char **)(p + 0x2e24);
+            } else {
+                *(char **)(*(char **)(p + 0x2e20) + 0x2e24) = *(char **)(p + 0x2e24);
+            }
+            *(char **)(p + 0x2e20) = 0;
+            *(char **)(p + 0x2e24) = 0;
+        }
+    }
+
+    for (i = 0; i < 3; i++) {
+        p = (char *)base + 0x14750 + i * 0x2e2c;
+        if (p[0x2e1c] != 0) {
+            int id = *(int *)(p + 0x2e28);
+            if (id == 0x17 || id == 4 || id == 0x19) {
+                slot = (char **)((char *)base + 0x1433c);
+            } else {
+                slot = (char **)((char *)base + 0x14334);
+            }
+            HBMSEQSetState(p, 0);
+            HBMSEQRemoveSequence(p);
+            p[0x2e1c] = 0;
+            if (*(char **)(p + 0x2e24) == 0) {
+                slot[0] = *(char **)(p + 0x2e20);
+            } else {
+                *(char **)(*(char **)(p + 0x2e24) + 0x2e20) = *(char **)(p + 0x2e20);
+            }
+            if (*(char **)(p + 0x2e20) == 0) {
+                slot[1] = *(char **)(p + 0x2e24);
+            } else {
+                *(char **)(*(char **)(p + 0x2e20) + 0x2e24) = *(char **)(p + 0x2e24);
+            }
+            *(char **)(p + 0x2e20) = 0;
+            *(char **)(p + 0x2e24) = 0;
+        }
+    }
 }
 
 extern unsigned char lbl_804959E0[];
