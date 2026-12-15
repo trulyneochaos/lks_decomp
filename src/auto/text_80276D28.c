@@ -33,6 +33,13 @@ typedef struct {
     u32 field1c;
 } S80276D28Head;
 
+/* Offset-0 view of the same object (offset 8 must stay out of bounds). */
+typedef struct {
+    u16 cur;
+    s16 fielda;
+    u16 end;
+} S80276D28Head0;
+
 extern BOOL OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(BOOL);
 
