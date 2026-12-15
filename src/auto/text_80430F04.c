@@ -5188,12 +5188,10 @@ unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
     hi = count - 1;
     lo = 0;
     while (lo != hi - 1 && lo != hi) {
-        int less;
         int mid = (lo + hi) / 2;
-        less = frame < keys[mid].frame;
-        if (less)
+        if (frame < keys[mid].frame)
             hi = mid;
-        if (!less)
+        else
             lo = mid;
     }
     diff = frame - keys[hi].frame;
