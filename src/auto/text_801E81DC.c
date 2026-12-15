@@ -17,10 +17,13 @@ static inline int getArgC(int *q, int ok)
 
     if (q[0] == ok)
         return q[1];
-    t[0] = lbl_804734A0[0];
-    t[1] = lbl_804734A0[1];
-    t[2] = lbl_804734A0[2];
-    t[3] = lbl_804734A0[3];
+    {
+        void *p = (void *)lbl_804734A0;
+        *(void **)&t = *(void **)p;
+        *(void **)((char *)&t + 4) = *(void **)((char *)p + 4);
+        *(void **)((char *)&t + 8) = *(void **)((char *)p + 8);
+        *(void **)((char *)&t + 12) = *(void **)((char *)p + 12);
+    }
     sprintf(buf, lbl_8049D6D8, t[q[0]]);
     if (lbl_805575D8 != 0)
         ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf);
