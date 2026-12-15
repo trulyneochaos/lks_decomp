@@ -99,10 +99,16 @@ void* dtor_80301E34(void* p) {
 }
 
 #pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 void fn_803025E4(void *self)
 {
     int i;
-    if (!IsValidPtr2(self)) {
+    unsigned long v = (unsigned long)self;
+    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+          ((v & 0xFFFFC000) == 0xE0000000))) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xf7, lbl_80489DFF + 0x12, self);
     }
     for (i = 0; i < *(int *)((char *)self + 0x18); i++) {
@@ -115,7 +121,16 @@ void fn_803025E4(void *self)
 
 // --- auto/text_80301E74.c
 #pragma push
-
+extern char lbl_804AE368[];
+typedef unsigned int uint_;
+static inline int IsValidPtr76(const void *p)
+{
+    uint_ v = (uint_)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80301FBC.c
@@ -220,14 +235,15 @@ float fn_803044EC(unsigned char *p);
 float fn_80304500(unsigned char *self)
 {
     unsigned long v = (unsigned long)self;
-    int a = (v & 0xFF000000) == 0x80000000;
-    int b = (v & 0xFF800000) == 0x81000000;
-    int c = (v & 0xF8000000) == 0x90000000;
-    int d = (v & 0xFF000000) == 0xC0000000;
-    int e = (v & 0xFF800000) == 0xC1000000;
-    int f = (v & 0xF8000000) == 0xD0000000;
-    int g = (v & 0xFFFFC000) == 0xE0000000;
-    if (!(a || b || c || d || e || f || g))
+    int res = 1;
+    if ((v & 0xFF000000u) != 0x80000000u) res = 0;
+    if ((v & 0xFF800000u) != 0x81000000u) res &= 0;
+    if ((v & 0xF8000000u) != 0x90000000u) res &= 1 - 1;
+    if ((v & 0xFF000000u) != 0xC0000000u) res = res & 0;
+    if ((v & 0xFF800000u) != 0xC1000000u) res = 0;
+    if ((v & 0xF8000000u) != 0xD0000000u) res = 0;
+    if ((v & 0xFFFFC000u) != 0xE0000000u) res = 0;
+    if (!res)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x273, lbl_80489DFF + 0x12, (const char *)self);
     return ((float *)(self + 0x18))[0];
 }
