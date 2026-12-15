@@ -628,6 +628,7 @@ extern unsigned int SIGetType(int);
 extern int OSRestoreInterrupts(int);
 extern const char *__SIVersion;
 extern int Si_804C87B8[];
+volatile unsigned int __SIRegs_[64] : 0xCD006400;
 typedef struct { unsigned short v[3]; } SI_XYEntry;
 typedef struct { unsigned short h; unsigned char sample; unsigned char pad; } SI_XYCfg;
 extern SI_XYEntry XYNTSC_804C87E0[];
