@@ -25,6 +25,7 @@ typedef struct {
     int unk10;
     int unk14;
     char *stk;
+    int unk18;
     int unk1c;
     Var stack[64];
     char unk124[0x100];
