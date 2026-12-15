@@ -814,8 +814,7 @@ void __OSDBIntegrator(void)
 void OSExceptionVector(void);
 void __OSDBJump(void)
 {
-	void (*fn)(void) = OSExceptionVector;
-	fn();
+	OSExceptionVector();
 }
 
 typedef void (*OSExceptionHandlerFn)(unsigned char, void*);
@@ -1449,7 +1448,20 @@ void DMAErrorHandler(unsigned char error, void *ctx, ...)
 
     OSReport("DMA Error!!\n");
     OSReport("DMA Register = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
-    __DMAErrHandler(ctx);
+    if (((hid2 >> 28) & 0xF) != 0) {
+        if ((*(unsigned int *)((char *)ctx + 0x19c) & 0x200000) == 0) {
+            OSReport("DMA write to unknown address\n");
+            OSDumpContext(ctx);
+            PPCHalt();
+        }
+    }
+    OSReport("HID2 = %x\n", hid2);
+    OSReport("DMA control register = %x\n", hid2);
+    if (hid2 & 0x800000) OSReport("DMA read error\n");
+    if (hid2 & 0x400000) OSReport("DMA write error\n");
+    if (hid2 & 0x200000) OSReport("DMA invalid address error\n");
+    if (hid2 & 0x100000) OSReport("DMA invalid length error\n");
+    PPCMthid2(hid2);
 }
 
 void __OSCacheInit(void)
@@ -1952,8 +1964,9 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
 extern unsigned short* FontDataAnsi_80557D9C;
 extern unsigned short* FontDataSjis_80557D98;
 unsigned int GetFontCode(int, unsigned short);
-#define FontDataAnsi_80557D9C (*(unsigned short**)&FontDataAnsi_80557D9C)
-#define FontDataSjis_80557D98 (*(unsigned short**)&FontDataSjis_80557D98)
+extern void LoadFontDataPlaceholder(void);
+typedef unsigned short *FontDataPtr;
+extern FontDataPtr FontDataPtr_gFontDataAnsiGeta(void);
 unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2)
 {
     unsigned short* conv;
@@ -1993,6 +2006,41 @@ unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2
     *(unsigned int*)out2 = GetFontCode(type, c);
     return src;
 }
+
+#pragma push
+#pragma optimize_for_size on
+const char* OSGetFontTexture(const char* string, void** image, unsigned int* x, unsigned int* y, unsigned int* width)
+{
+    const char* next;
+    unsigned short enc = FontEncode;
+    unsigned char* font;
+    unsigned int index;
+
+    if (enc == 0xffff) {
+        switch (*(int*)0x800000CC) {
+        case 0:
+            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            FontEncode = enc;
+            break;
+        case 1:
+        case 2:
+        default:
+            enc = 0;
+            FontEncode = enc;
+            break;
+        }
+        enc = (unsigned short)enc;
+        ParseString = (void (*)(void))ParseStringS;
+    }
+    next = ((const char* (*)(unsigned short, const char*, unsigned char**, unsigned int*))ParseString)(enc, string, &font, &index);
+    *image = font + *(unsigned int*)(font + 0x24) + *(unsigned int*)(font + 0x14) * (index / (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c)));
+    *x = (index / *(unsigned short*)(font + 0x1a) % *(unsigned short*)(font + 0x1a)) * *(unsigned short*)(font + 0x10);
+    *y = (index / *(unsigned short*)(font + 0x1a) / *(unsigned short*)(font + 0x1c)) * *(unsigned short*)(font + 0x12);
+    if (width)
+        *width = font[*(unsigned short*)(font + 0x22) + index];
+    return next;
+}
+#pragma pop
 
 #pragma push
 #pragma optimize_for_size on
