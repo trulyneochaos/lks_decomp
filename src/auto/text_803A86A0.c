@@ -1364,12 +1364,12 @@ typedef struct DVDCommandBlock2 {
 extern char lbl_804F6A00[];
 extern BootInfo *bootInfo_80557F08;
 extern DVDCommandBlock2 BB2_804F6A00;
-void cbForStateReadingFST(void);
+void cbForStateReadingFST(unsigned int);
 extern char lbl_804C0248[];
 extern char lbl_80557114[]; /* string, passed as li @sda21 by target */
 extern unsigned int NumInternalRetry;
 void DVDLowClearCoverInterrupt(int);
-int DVDLowRead(void *, unsigned int, unsigned int, void (*)(void));
+int DVDLowRead(void *, unsigned int, unsigned int, void (*)(unsigned int));
 void stateDownRotation(void);
 
 int DVDClose(void *self);
@@ -1592,6 +1592,44 @@ void cbForUnrecoveredErrorRetry(unsigned int intType)
         __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
     } else {
         __DVDStoreErrorCode((unsigned int)DVDLowGetImmBufferReg(), cbForStoreErrorCode1);
+    }
+}
+
+void cbForStateCheckID2(unsigned int intType)
+{
+    int level;
+    unsigned int offset;
+    unsigned int length;
+
+    level = OSDisableInterrupts();
+    if (*(volatile int *)&CommandInfoCounter == 0) {
+        *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
+    } else {
+        *(unsigned int*)((char*)__ErrorInfo + (*(volatile int *)&CommandInfoCounter) * 0x14 + 0x14) = intType;
+    }
+    OSRestoreInterrupts(level);
+    if (intType == 0x10) {
+        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
+    } else if (intType == 0x20) {
+        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
+    } else if ((intType & 1) != 0) {
+        NumInternalRetry = 0;
+        LastState = (unsigned int)stateReadingFST;
+        if (bootInfo_80557F08->field_8 > BB2_804F6A00.completed) {
+            OSPanic(lbl_80557114, 0x43b, lbl_804C0248);
+        }
+        DVDLowClearCoverInterrupt(0);
+        offset = BB2_804F6A00.offset >> __DVDLayoutFormat;
+        length = ((BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f) & ~0x1f;
+        StampCommand(0x25, offset, length);
+        DVDLowRead((void *)bootInfo_80557F08->field_38,
+                   ((BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f) & ~0x1f,
+                   BB2_804F6A00.offset >> __DVDLayoutFormat,
+                   cbForStateReadingFST);
+    } else {
+        extern void cbForStateGettingError(void);
+        StampCommand(0x27, 0, 0);
+        DVDLowRequestError(cbForStateGettingError);
     }
 }
 
@@ -2201,6 +2239,82 @@ void cbForStateCoverClosed(unsigned int intType)
     } else {
         StampCommand(0x27, 0, 0);
         DVDLowRequestError(cbForStateGettingError);
+    }
+}
+
+void cbForPrepareCoverRegister(void)
+{
+    extern unsigned int WaitingForCoverClose_80557EA8;
+    extern unsigned int WaitingForCoverOpen_80557EA4;
+    extern char CoverAlarm_804F6A80[];
+    extern unsigned int CurrCommand_80557F04;
+    extern int ChangedDisc_80557EB0;
+    extern int MotorState_80557EF0;
+    extern unsigned int executing_80557F10;
+    extern unsigned int ResumeFromHere_80557E94;
+    extern int PreparingCover;
+
+    PreparingCover = 0;
+    if (WaitingForCoverClose_80557EA8 != 0) {
+        if (!(DVDLowGetCoverRegister() & 1)) {
+            OSCancelAlarm((OSAlarm*)CoverAlarm_804F6A80);
+            WaitingForCoverClose_80557EA8 = 0;
+            WaitingForCoverOpen_80557EA4 = 0;
+            if (CurrCommand_80557F04 == 3) {
+                ChangedDisc_80557EB0 = 1;
+                if (MotorState_80557EF0 == 2) {
+                    if (executing_80557F10 != 0) {
+                        *(int*)(executing_80557F10 + 0xc) = 0xc;
+                    }
+                    return;
+                }
+                DVDLowMaskCoverInterrupt();
+                if (executing_80557F10 != 0) {
+                    *(int*)(executing_80557F10 + 0xc) = 3;
+                }
+                stateCoverClosed_803AA854();
+                return;
+            }
+            ResumeFromHere_80557E94 = 7;
+            return;
+        }
+        if (DVDLowGetCoverRegister() & 1) {
+            WaitingForCoverOpen_80557EA4 = 0;
+            WaitingForCoverClose_80557EA8 = 1;
+            if (MotorState_80557EF0 == 2) {
+                if (executing_80557F10 != 0) {
+                    *(int*)(executing_80557F10 + 0xc) = 0xc;
+                    return;
+                }
+                return;
+            }
+            if (executing_80557F10 != 0) {
+                *(int*)(executing_80557F10 + 0xc) = 5;
+            }
+            return;
+        }
+    }
+    if (DVDLowGetCoverRegister() & 4) {
+        OSCancelAlarm((OSAlarm*)CoverAlarm_804F6A80);
+        WaitingForCoverOpen_80557EA4 = 0;
+        DVDLowClearCoverInterrupt(0);
+        WaitingForCoverClose_80557EA8 = 0;
+        if (CurrCommand_80557F04 == 3) {
+            ChangedDisc_80557EB0 = 1;
+            if (MotorState_80557EF0 == 2) {
+                if (executing_80557F10 != 0) {
+                    *(int*)(executing_80557F10 + 0xc) = 0xc;
+                }
+                return;
+            }
+            DVDLowMaskCoverInterrupt();
+            if (executing_80557F10 != 0) {
+                *(int*)(executing_80557F10 + 0xc) = 3;
+            }
+            stateCoverClosed_803AA854();
+            return;
+        }
+        ResumeFromHere_80557E94 = 7;
     }
 }
 
