@@ -8,7 +8,6 @@
 
 // --- auto/text_803508E0.c
 #pragma push
-void fn_803506B8(void) {}
 
 void fn_803508E0(void) {}
 #pragma pop
