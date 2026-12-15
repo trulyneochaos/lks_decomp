@@ -4,4 +4,11 @@
 // --- auto/text_802807D4.c
 #pragma push
 
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct {
+    f32 m0; f32 m4; u8 pad8[4]; u8 m12; u8 pad13[3]; f32 m16; f32 m20;
+} Lfo_;
+
 #pragma pop
