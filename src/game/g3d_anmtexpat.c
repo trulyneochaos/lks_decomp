@@ -70,12 +70,15 @@ int fn_803011A4(unsigned char *self, int matId)
     if (!IsValidPtrAT(self)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3b, lbl_80489DFF + 0x12, (const char *)self);
     }
-    if (matId >= *(int *)(self + 0x10)) {
+    if (matId >= *(int *)(self + 0x10) - 1) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3c, lbl_80489DFF + 0x45, (const char *)matId);
     }
     return !(*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) & 0x4000);
 }
 
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_803012FC(unsigned char *self, int matId)
 {
     unsigned int v = (unsigned int)self;
@@ -93,7 +96,7 @@ int fn_803012FC(unsigned char *self, int matId)
     }
     return ((*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) >> 15) & 1) == 0;
 }
-
+#pragma pop
 void fn_80301450(unsigned char *self)
 {
     int i;
@@ -363,6 +366,7 @@ typedef struct G3dObjVtDes {
 typedef struct G3dObjDes {
     G3dObjVtDes *mpVt;
 } G3dObjDes;
+#undef G3dObjDes
 #define G3dObjDes G3dObjDes
 #pragma pop
 
