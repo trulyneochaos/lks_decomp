@@ -45,13 +45,14 @@ void fn_8022F3F4(unsigned char *self)
     h = fn_8019BDF8();
     for (i = 0; i < *(unsigned int *)(self + 0xe0); i++) {
         if (fn_80238E18(h, i + 1) != 0) {
-            p = self + i * 0x1c;
-            *(p + 0xfc) = 1;
+            q = self + i * 0x1c + 0xfc;
+            *q = 1;
         } else {
-            p = self + i * 0x1c;
-            *(p + 0xfc) = 0;
+            q = self + i * 0x1c + 0xfc;
+            *q = 0;
         }
-        if (*(p + 0xfc) != 0) {
+        if (*q != 0) {
+            p = self + i * 0x1c;
             *(int *)(p + 0xe4) = fn_802CA488(count, i);
             *(int *)(p + 0xe8) = fn_802CA498(count, i);
             *(int *)(p + 0xec) = fn_802CA4C8(count, i);
@@ -59,7 +60,9 @@ void fn_8022F3F4(unsigned char *self)
             t = fn_802CA4D8(count, i);
             *(int *)(p + 0xf8) = fn_802CA4E8(count, i);
             *(int *)(p + 0xf4) = t;
+
         } else {
+            p = self + i * 0x1c;
             *(int *)(p + 0xe4) = fn_8019B69C(fn_8019BAA0(), 0x109);
             *(int *)(p + 0xe8) = fn_8019B69C(fn_8019BAA0(), 0x109);
             *(int *)(p + 0xec) = fn_8019B69C(fn_8019BAA0(), 0x109);
