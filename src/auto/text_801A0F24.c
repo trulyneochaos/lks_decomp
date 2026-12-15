@@ -38,12 +38,14 @@ void fn_801A0F24(char *self)
     fn_80059AB4();
     obj = fn_8008FB58(fn_8019E5D0(fn_80059AB4()), (int)obj);
     r = 0;
-    if (*(int *)(self + 0x6184) != (int)fn_801917E0(fn_8005FE94(0), 0x384) &&
-        !(*(int *)(self + 0x6188) == (int)fn_801917E0(fn_8005FE94(0), 0x385) &&
-          (int)fn_801917E0(fn_8005FE94(0), 0x384) != 0 &&
-          (int)fn_801917E0(fn_8005FE94(0), 0x385) != 0)) {
-        fn_8017FE34((void *)fn_8017FA20(), 0x842);
-        r = 1;
+    if (*(int *)(self + 0x6184) != (int)fn_801917E0(fn_8005FE94(0), 0x384)) {
+        if (*(int *)(self + 0x6188) == (int)fn_801917E0(fn_8005FE94(0), 0x385) &&
+            (int)fn_801917E0(fn_8005FE94(0), 0x384) != 0 &&
+            (int)fn_801917E0(fn_8005FE94(0), 0x385) != 0) {
+        } else {
+            fn_8017FE34((void *)fn_8017FA20(), 0x842);
+            r = 1;
+        }
     }
     if (r == 0 && *(int *)(self + 0x618c) != (int)fn_801917E0(fn_8005FE94(0), 0x386) &&
         (int)fn_801917E0(fn_8005FE94(0), 0x386) != 0) {
