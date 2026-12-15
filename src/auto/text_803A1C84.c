@@ -1540,8 +1540,8 @@ extern void __OSPlayTimeRebootThread(void);
 extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 void __OSPlayTimeRebootCallback(void);
-// OSSuspendThread was declared void(void*) in RVL SDK headers; here it returns the
-// previous suspend count.
+// The SDK header declares OSSuspendThread as void(void*); the real function
+// returns the previous suspend count.
 
 extern int ESP_GetTicketViews(unsigned int, unsigned int, int, unsigned int *);
 extern int NANDSecretGetUsage(char *, unsigned int *, unsigned int *);
