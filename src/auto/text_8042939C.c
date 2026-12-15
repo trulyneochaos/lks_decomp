@@ -1,6 +1,17 @@
 extern unsigned char _speakerVolume;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
+extern float lbl_8055F7D0;
+extern float lbl_8055F7D4;
+extern float lbl_8055F7D8;
+extern float lbl_8055F7DC;
+extern float kp_err_outside_frame;
+extern float kp_err_dist_speed;
+extern float kp_ah_circle_radius;
+extern float kp_err_dist_min;
+extern float kp_dist_vv1_80558440;
+extern unsigned short kp_ah_circle_ct;
+typedef struct { float x; float y; } KVec2;
 extern double sqrt(double x);
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
@@ -3210,49 +3221,55 @@ extern unsigned short kp_ah_circle_ct;
 void calc_acc_horizon(char *self)
 {
     float *p = (float *)self;
-    float a, b, c, d, len, u, v, k, t;
+    float a, b, c, d, len, u, v, k, m;
     unsigned short *ct = (unsigned short *)(self + 0x4c8);
 
     len = (float)sqrt((double)(p[0x4a4/4] * p[0x4a4/4] + p[0x4a8/4] * p[0x4a8/4]));
     if (len == lbl_8055F7C0)
         goto done;
-    if (len > lbl_8055F7E0)
-        goto done;
-    u = p[0x4a4/4] / len;
-    v = p[0x4a8/4] / len;
-    if (len > lbl_8055F7D4) {
-        k = lbl_8055F7E0 - len;
-    } else {
-        k = len;
-    }
-    k = k * (k * kp_acc_horizon_pw);
-    t = p[0xac/4] * v + p[0xa8/4] * u;
-    d = t - p[0x4b8/4];
-    t = p[0xac/4] * u - p[0xa8/4] * v;
-    d = k * d + p[0x4b8/4];
-    c = k * (t - p[0x4bc/4]) + p[0x4bc/4];
-    u = (float)sqrt((double)(d * d + c * c));
-    if (u == lbl_8055F7C0)
-        goto done;
-    u = d / u;
-    v = c / u;
-    p[0x4b8/4] = u;
-    p[0x4bc/4] = v;
-    u = u - p[0x4c0/4];
-    v = v - p[0x4c4/4];
-    c = p[0x4c0/4] + kp_ah_circle_pw * u;
-    p[0x4c0/4] = c;
-    d = p[0x4c4/4] + kp_ah_circle_pw * v;
-    p[0x4c4/4] = d;
-    u = u - c;
-    v = v - d;
-    if (u * u + v * v <= p[0x50c/4]) {
-        if (*ct != 0) {
-            (*ct)--;
-            return;
+    if (len <= lbl_8055F7E0) {
+        u = p[0x4a4/4] / len;
+        v = p[0x4a8/4] / len;
+        if (len > lbl_8055F7D4)
+            k = lbl_8055F7E0 - len;
+        else
+            k = len;
+        a = p[0xac/4] * v;
+        b = p[0xa8/4] * u;
+        c = p[0xac/4] * u;
+        d = p[0xa8/4] * v;
+        k = k * kp_acc_horizon_pw;
+        a = b + a;
+        c = c - d;
+        k = k * k;
+        d = k * (a - p[0x4b8/4]);
+        d = d + p[0x4b8/4];
+        c = c - p[0x4bc/4];
+        c = k * c;
+        c = c + p[0x4bc/4];
+        u = (float)sqrt((double)(d * d + c * c));
+        if (u != lbl_8055F7C0) {
+            m = d / u;
+            u = c / u;
+            p[0x4b8/4] = m;
+            p[0x4bc/4] = u;
+            a = m - p[0x4c0/4];
+            b = u - p[0x4c4/4];
+            c = p[0x4c0/4] + kp_ah_circle_pw * a;
+            p[0x4c0/4] = c;
+            a = c - m;
+            d = p[0x4c4/4] + kp_ah_circle_pw * b;
+            p[0x4c4/4] = d;
+            b = d - u;
+            if (a * a + b * b <= p[0x50c/4]) {
+                if (*ct != 0) {
+                    (*ct)--;
+                    return;
+                }
+            }
+            *ct = kp_ah_circle_ct;
         }
     }
-    *ct = kp_ah_circle_ct;
 done: ;
 }
 
@@ -3291,7 +3308,7 @@ int select_2obj_first(char *self)
 {
     float best, nx, ny, len, r, vwx, vwy, vw2x, vw2y, rx, ry, d;
     char *a, *b, *end;
-    char *p1 = 0, *p2 = 0;
+    char *p1, *p2;
 
     best = kp_err_first_inpr;
     a = self + 0xc4;
