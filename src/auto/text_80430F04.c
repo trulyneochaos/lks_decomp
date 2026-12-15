@@ -4105,7 +4105,7 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
     return *(unsigned char*)((char*)self + index * 0x68 + 0x62) != 0;
 }
 
-extern char **lbl_80554198;
+extern char *lbl_80554198;
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
@@ -4559,8 +4559,6 @@ void fn_80438080(unsigned char *self)
     unsigned char r;
     void *p;
     GXColor80438080 col;
-    unsigned long c;
-    GXColor80438080 col2;
 
     fn_804349E4();
     p = *(void **)(self + 0x238);
@@ -4582,21 +4580,17 @@ void fn_80438080(unsigned char *self)
         r = (unsigned char)((n * 256 - n) / d);
     }
     fn_804349E4();
-    c = 0;
     if (self[0x460] != 0) {
         col.r = self[0x461];
         col.g = self[0x462];
         col.b = self[0x463];
-        col.a = r;
-        c = *(unsigned long *)&col;
     } else {
-        col2.r = 0;
-        col2.g = 0;
-        col2.b = 0;
-        col2.a = r;
-        c = *(unsigned long *)&col2;
+        col.r = 0;
+        col.g = 0;
+        col.b = 0;
     }
-    GXSetTevColor(1, c);
+    col.a = r;
+    GXSetTevColor(1, *(unsigned long *)&col);
     GXBegin(0x80, 0, 4);
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
