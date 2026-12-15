@@ -1501,42 +1501,56 @@ extern int ESP_GetDataDir(unsigned long long, char *);
 extern int ESP_CloseLib(void);
 int NANDInit(void)
 {
-    unsigned long long title;
-    int rc;
-    int level = OSDisableInterrupts();
-    if (s_libState_80558338 == 1) {
-        OSRestoreInterrupts(level);
-        return -3;
-    }
-    if (s_libState_80558338 == 2) {
-        OSRestoreInterrupts(level);
-        return 0;
-    }
-    s_libState_80558338 = 1;
+  unsigned long long title;
+  char **new_var;
+  int rc;
+  char *base = lbl_804C89E0;
+  int level = OSDisableInterrupts();
+  if (s_libState_80558338 == 1)
+  {
     OSRestoreInterrupts(level);
-    rc = ISFS_OpenLib();
-    if (rc == 0) {
-        rc = ESP_InitLib();
-        if (rc == 0)
-            rc = ESP_GetTitleId(&title);
-        if (rc == 0)
-            rc = ESP_GetDataDir(title, s_homeDir_8050FEC0);
-        if (rc == 0)
-            strcpy(lbl_804C89E0 + 0x60, s_homeDir_8050FEC0);
-        ESP_CloseLib();
-        if (rc != 0)
-            OSReport(lbl_804C89E0 + 0x130);
-        OSRegisterShutdownFunction(lbl_804C89E0 + 0xa0);
-        level = OSDisableInterrupts();
-        s_libState_80558338 = 2;
-        OSRestoreInterrupts(level);
-        OSRegisterVersion(__NANDVersion);
-        return 0;
+    return -3;
+  }
+  if (s_libState_80558338 == 2)
+  {
+    OSRestoreInterrupts(level);
+    return 0;
+  }
+  s_libState_80558338 = 1;
+  OSRestoreInterrupts(level);
+  rc = ISFS_OpenLib();
+  if (rc == 0)
+  {
+    rc = ESP_InitLib();
+    if (rc == 0)
+    {
+      rc = ESP_GetTitleId(&title);
     }
+    new_var = &base;
+    if (rc == 0)
+    {
+      rc = ESP_GetDataDir(title, s_homeDir_8050FEC0);
+    }
+    if (rc == 0)
+    {
+      strcpy(base + 0x60, s_homeDir_8050FEC0);
+    }
+    ESP_CloseLib();
+    if (rc != 0)
+    {
+      OSReport((*new_var) + 0x130);
+    }
+    OSRegisterShutdownFunction(base + 0xa0);
     level = OSDisableInterrupts();
-    s_libState_80558338 = 0;
+    s_libState_80558338 = 2;
     OSRestoreInterrupts(level);
-    return nandConvertErrorCode(rc);
+    OSRegisterVersion(__NANDVersion);
+    return 0;
+  }
+  level = OSDisableInterrupts();
+  s_libState_80558338 = 0;
+  OSRestoreInterrupts(level);
+  return nandConvertErrorCode(rc);
 }
 
 extern long long OSGetTime(void);
