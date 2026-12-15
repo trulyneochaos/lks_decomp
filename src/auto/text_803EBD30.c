@@ -138,6 +138,7 @@ typedef struct { unsigned char dev_class[3]; unsigned char pad; unsigned short l
 typedef struct { unsigned char padding[0x72]; unsigned char disabling; unsigned char pad73; void (*timer_cback)(void); void (*sec_cback)(int, void*); int timer[4]; int timer_fn; } BtaDmCbHdr;
 extern unsigned char bta_security[];
 extern unsigned char bta_dm_compress_cback[];
+extern unsigned char bta_dm_compress_srvcs_tbl[];
 extern BtaDmCfg const lbl_80495448;
 extern void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
 extern void bta_dm_local_addr_cback(void* a);
