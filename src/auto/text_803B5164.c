@@ -1668,27 +1668,26 @@ unsigned int AIGetDSPSampleRate(void)
 void AIInit(unsigned int *stack)
 {
     unsigned int t;
-    unsigned int z = 0;
     int enabled;
 
     if ((int)__AI_init_flag == 1) {
         return;
     }
     OSRegisterVersion(__AIVersion);
-    t = (*(unsigned int *)0x800000F8 / 4) / 125000;
-    bound_32KHz = z;
-    bound_48KHz = z;
-    min_wait = z;
-    max_wait = z;
-    buffer = z;
-    lbl_80558064 = (t * 31524) / 8000;
-    lbl_8055805C = (t * 42024) / 8000;
-    lbl_80558054 = (t * 42000) / 8000;
-    lbl_8055804C = (t * 63000) / 8000;
-    lbl_80558044 = (t * 3000) / 8000;
+    t = *(unsigned int *)0x800000F8 / 4 / 125000;
+    bound_32KHz = 0;
+    bound_48KHz = 0;
+    min_wait = 0;
+    max_wait = 0;
+    buffer = 0;
+    lbl_80558064 = t * 31524 / 8000;
+    lbl_8055805C = t * 42024 / 8000;
+    lbl_80558054 = t * 42000 / 8000;
+    lbl_8055804C = t * 63000 / 8000;
+    lbl_80558044 = t * 3000 / 8000;
     *(volatile unsigned int *)0xCD006C00 &= ~0x15;
-    *(volatile unsigned int *)0xCD006C04 = z;
-    *(volatile unsigned int *)0xCD006C0C = z;
+    *(volatile unsigned int *)0xCD006C04 = 0;
+    *(volatile unsigned int *)0xCD006C0C = 0;
     *(volatile unsigned int *)0xCD006C00 = (*(volatile unsigned int *)0xCD006C00 & ~0x20) | 0x20;
     if ((((*(volatile unsigned int *)0xCD006C00 >> 6) & 1) ^ 1) != 0) {
         *(volatile unsigned int *)0xCD006C00 &= ~0x40;
@@ -1889,6 +1888,66 @@ void AXFreeVoice(int* p)
     OSRestoreInterrupts(enabled);
 }
 
+int* AXAcquireVoice(int prio, void* callback, int userContext)
+{
+    int* voice;
+    int enabled = OSDisableInterrupts();
+    int i;
+
+    voice = (int*)__AXStackHead[0];
+    if (voice != 0)
+        __AXStackHead[0] = (void*)voice[0];
+    if (voice == 0) {
+        for (i = 1; i < (unsigned int)prio; i++) {
+            int* head = (int*)__AXStackHead[i];
+            int* tail;
+            int* next;
+            voice = 0;
+            if (head != 0) {
+                tail = (int*)__AXStackTail[i];
+                if (head == tail) {
+                    __AXStackTail[i] = 0;
+                    voice = head;
+                    __AXStackHead[i] = 0;
+                } else if (tail != 0) {
+                    voice = tail;
+                    next = (int*)tail[1];
+                    __AXStackTail[i] = (void*)next;
+                    next[0] = 0;
+                }
+            }
+        }
+        if (voice != 0) {
+            if (*(unsigned short*)((char*)voice + 0x38) == 1)
+                voice[8] = 1;
+            if (voice[4] != 0) {
+                ((void (*)(int*))voice[4])(voice);
+                goto done;
+            }
+        }
+    }
+    if (voice != 0) {
+        int* head;
+        int* tail;
+        head = (int*)__AXStackHead[prio];
+        tail = (int*)__AXStackTail[prio];
+        voice[0] = (int)head;
+        voice[1] = 0;
+        if (head != 0)
+            head[1] = (int)voice;
+        else
+            __AXStackTail[prio] = voice;
+        __AXStackHead[prio] = voice;
+        voice[3] = prio;
+        voice[4] = (int)callback;
+        voice[5] = userContext;
+        __AXSetPBDefault(voice);
+    }
+done:
+    OSRestoreInterrupts(enabled);
+    return voice;
+}
+
 void AXSetVoicePriority(int* p, int idx)
 {
     void** slot;
@@ -1917,7 +1976,7 @@ void __AXAuxInit(void)
 {
     int i;
     unsigned int *c = (unsigned int *)((char *)__AXBufferAuxA + 0x2400);
-    unsigned int *a = (unsigned int *)__AXBufferAuxA[0].pad0;
+    unsigned int *a = (unsigned int *)((char *)__AXBufferAuxA + 0);
     unsigned int *b = (unsigned int *)((char *)__AXBufferAuxA + 0x1200);
 
     __AXCallbackAuxA = 0;
@@ -2415,6 +2474,42 @@ void __AXDepopFadeRmt(int* a, int* b, short* c) {
     *c = 0;
 }
 
+extern int __AXSpbAL_8055817C, __AXSpbAAL_80558170, __AXSpbABL_80558164, __AXSpbACL_80558158;
+extern int __AXSpbAR_80558178, __AXSpbAAR_8055816C, __AXSpbABR_80558160, __AXSpbACR_80558154;
+extern int __AXSpbAS_80558174, __AXSpbAAS_80558168, __AXSpbABS_8055815C, __AXSpbACS_80558150;
+extern int __AXSpbMain0_8055814C, __AXSpbMain1_80558148, __AXSpbMain2_80558144, __AXSpbMain3_80558140;
+extern int __AXSpbAux0_8055813C, __AXSpbAux1_80558138, __AXSpbAux2_80558134, __AXSpbAux3_80558130;
+extern void __AXDepopFadeMain(int* a, int* b, short* c);
+extern void __AXDepopFadeRmt(int* a, int* b, short* c);
+extern char lbl_804FB320[];
+#pragma pack(push, 1)
+#pragma pack(pop)
+extern char __AXStudio_804FB320[];
+void __AXPrintStudio(void)
+{
+    char* studio = __AXStudio_804FB320;
+    __AXDepopFadeMain(&__AXSpbAL_8055817C, (int*)studio, (short*)(studio + 4));
+    __AXDepopFadeMain(&__AXSpbAR_80558178, (int*)(studio + 6), (short*)(studio + 10));
+    __AXDepopFadeMain(&__AXSpbAS_80558174, (int*)(studio + 12), (short*)(studio + 16));
+    __AXDepopFadeMain(&__AXSpbAAL_80558170, (int*)(studio + 18), (short*)(studio + 22));
+    __AXDepopFadeMain(&__AXSpbAAR_8055816C, (int*)(studio + 24), (short*)(studio + 28));
+    __AXDepopFadeMain(&__AXSpbAAS_80558168, (int*)(studio + 30), (short*)(studio + 34));
+    __AXDepopFadeMain(&__AXSpbABL_80558164, (int*)(studio + 36), (short*)(studio + 40));
+    __AXDepopFadeMain(&__AXSpbABR_80558160, (int*)(studio + 42), (short*)(studio + 46));
+    __AXDepopFadeMain(&__AXSpbABS_8055815C, (int*)(studio + 48), (short*)(studio + 52));
+    __AXDepopFadeMain(&__AXSpbACL_80558158, (int*)(studio + 54), (short*)(studio + 58));
+    __AXDepopFadeMain(&__AXSpbACR_80558154, (int*)(studio + 60), (short*)(studio + 64));
+    __AXDepopFadeMain(&__AXSpbACS_80558150, (int*)(studio + 66), (short*)(studio + 70));
+    __AXDepopFadeRmt(&__AXSpbMain0_8055814C, (int*)(studio + 72), (short*)(studio + 76));
+    __AXDepopFadeRmt(&__AXSpbMain1_80558148, (int*)(studio + 84), (short*)(studio + 88));
+    __AXDepopFadeRmt(&__AXSpbMain2_80558144, (int*)(studio + 96), (short*)(studio + 100));
+    __AXDepopFadeRmt(&__AXSpbMain3_80558140, (int*)(studio + 108), (short*)(studio + 112));
+    __AXDepopFadeRmt(&__AXSpbAux0_8055813C, (int*)(studio + 78), (short*)(studio + 82));
+    __AXDepopFadeRmt(&__AXSpbAux1_80558138, (int*)(studio + 90), (short*)(studio + 94));
+    __AXDepopFadeRmt(&__AXSpbAux2_80558134, (int*)(studio + 102), (short*)(studio + 106));
+    __AXDepopFadeRmt(&__AXSpbAux3_80558130, (int*)(studio + 114), (short*)(studio + 118));
+    DCFlushRange(studio, 0x78);
+}
 extern unsigned int __AXSpbAux3, __AXSpbAux2, __AXSpbAux1, __AXSpbAux0, __AXSpbMain3, __AXSpbMain2, __AXSpbMain1, __AXSpbMain0, __AXSpbACS, __AXSpbACR, __AXSpbACL, __AXSpbABS, __AXSpbABR, __AXSpbABL, __AXSpbAAS, __AXSpbAAR, __AXSpbAAL, __AXSpbAS, __AXSpbAR, __AXSpbAL;
 #define __AXSpbAL_8055817C __AXSpbAL
 #define __AXSpbAAL_80558170 __AXSpbAAL
