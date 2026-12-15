@@ -19,3 +19,8 @@ extern int fn_8020DBD4();
 extern int fn_8020CD04();
 extern int fn_8020CE88();
 extern int OSReport();
+extern int fn_8020DC30();
+
+struct S8020CF7C {
+    char pad[0x38];
+};
