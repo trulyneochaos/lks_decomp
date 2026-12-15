@@ -35,7 +35,7 @@ void fn_80338ED0(void *self)
     fn_8033AA64(&t, buf1, &flag);
     fn_80338B00(self, 9, buf1[0], flag);
     v = fn_80338CC8(self);
-    /* test */
+    
     if (v != 0) {
         fn_8033AC64(&v, buf1, &flag);
         fn_80338B00(self, 10, buf1[0], flag);
