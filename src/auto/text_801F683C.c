@@ -12,9 +12,23 @@ typedef struct {
 } Vtbl_801F683C;
 
 typedef struct VObj_801F683C VObj_801F683C;
+#ifdef __cplusplus
+class VObj_801F683C {
+public:
+    virtual void pad0();
+    virtual void pad1();
+    virtual void pad2();
+    virtual void pad3();
+    virtual void pad4();
+    virtual void pad5();
+    virtual void pad6();
+    virtual void f(Vec3_801F683C *);
+};
+#else
 struct VObj_801F683C {
     struct { char pad[0x1c]; void (*f)(VObj_801F683C *, Vec3_801F683C *); } *vt;
 };
+#endif
 
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
