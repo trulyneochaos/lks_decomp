@@ -10,6 +10,14 @@ typedef struct S8028E1A4 {
     S8028E1A4_tbl *a14;
     S8028E1A4_o *a18;
 } S8028E1A4;
+typedef struct S8028E04C_vt { char pad[8]; int (*f08)(void *); int (*f0c)(void *, int); } S8028E04C_vt;
+typedef struct S8028E04C_o { S8028E04C_vt *vt; } S8028E04C_o;
+typedef struct S8028E04C {
+    char pad[0x10];
+    S8028E04C_o *a10;
+    S8028E1A4_tbl *a14;
+    S8028E04C_o *a18;
+} S8028E04C;
 extern char lbl_8047D2B8[];
 extern int fn_80289F6C(void *, int, void *);
 extern int fn_80289F74(void *, int, int, void *);
