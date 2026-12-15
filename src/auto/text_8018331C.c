@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } Vec;
 typedef struct { float x, y, z, w; } Vec4;
+typedef float f32x2 __attribute__((vector_size(8)));
 struct Obj_8018331C
 {
     void *m;
@@ -42,8 +43,7 @@ extern void fn_80397C34(float, float);
 #pragma paired on
 void fn_8018331C(struct Obj_8018331C *self)
 {
-    Vec p1;
-    Vec p2;
+    Vec a, b, e;
     Vec4 d;
     float f;
     float angle;
@@ -51,26 +51,21 @@ void fn_8018331C(struct Obj_8018331C *self)
     float r;
 
     if (self->m != 0) {
-        d.x = self->rx;
-        d.y = self->ry;
-        d.z = self->rz;
-        p1.x = self->x;
-        p1.y = self->y;
-        p1.z = self->z;
-        fn_801815C4(&p1, &d, self->f4);
-        p2.x = self->x;
-        p2.y = self->y;
-        p2.z = self->z;
-        fn_801815C4(&p2, &d, self->f4);
-        angle = Atan2FIdx__Q24nw4r4mathFff(p1.z, p1.x);
-        p1.y = lbl_8055B100;
-        p1.z = lbl_8055B10C * angle;
-        f = p2.y;
-        dist = PSVECMag(&p1);
+        a.x = self->x;
+        a.y = self->y;
+        a.z = self->z;
+        *(Vec *)&d = *(Vec *)((char *)self + 0x20);
+        e = a;
+        fn_80072780(&e, &e);
+        angle = Atan2FIdx__Q24nw4r4mathFff(e.z, e.x);
+        d.y = lbl_8055B100;
+        d.z = lbl_8055B10C * angle;
+        f = e.y;
+        dist = PSVECMag((Vec *)&d.x);
         angle = Atan2FIdx__Q24nw4r4mathFff(f, dist);
-        p2.y = lbl_8055B100;
-        p2.z = lbl_8055B10C * angle;
-        r = PSVECSquareDistance(&p1, &p2);
+        b.y = lbl_8055B100;
+        b.z = lbl_8055B10C * angle;
+        r = PSVECSquareDistance((Vec *)&d.x, &b);
         dist = lbl_8055B100;
         if (dist == r) {
             dist = lbl_8055B100;
@@ -91,11 +86,11 @@ void fn_8018331C(struct Obj_8018331C *self)
         }
         fn_80089B7C(self->m, self->f8);
         fn_80089C28(self->m, self->f4);
-        fn_80089EDC(self->m, lbl_8055B110 * p2.z, lbl_8055B110 * p1.z, lbl_8055B110 * p1.y);
+        fn_80089EDC(self->m, lbl_8055B110 * e.x, lbl_8055B110 * e.y, lbl_8055B110 * e.z);
         fn_8008A058(self->m, dist);
         fn_8008A0A4(self->m, &d.x);
         fn_800899B0(self->m);
-        fn_80397B64(&self->x, &d.x);
+        fn_80397B64(&self->x, &b.x);
         fn_80397C34(lbl_8055B114, lbl_8055B108);
     }
 }
