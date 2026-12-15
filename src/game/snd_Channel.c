@@ -87,7 +87,7 @@ void fn_8027BAC0(char *self)
                     lbl_804DFA18[0x10] = 0;
                     *(volatile int *)(lbl_804DFA18 + 0x14) = 0;
                     __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
-                    lbl_80557AB8[0] = 1;
+                    *(unsigned char *)lbl_80557AB8 = 1;
                 }
                 if (p == 0) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
