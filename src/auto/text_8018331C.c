@@ -3,6 +3,8 @@
 typedef struct { float x, y, z; } Vec;
 typedef struct { float x, y, z, w; } Vec4;
 typedef float f32x2 __attribute__((vector_size(8)));
+static inline f32x2 vec2sub(f32x2 a, f32x2 b) { return a - b; }
+static inline f32x2 vec2add(f32x2 a, f32x2 b) { return a + b; }
 struct Obj_8018331C
 {
     void *m;
@@ -43,7 +45,7 @@ extern void fn_80397C34(float, float);
 #pragma paired on
 void fn_8018331C(struct Obj_8018331C *self)
 {
-    Vec a, b, e;
+    Vec p1, p2;
     Vec4 d;
     float f;
     float angle;
@@ -51,21 +53,21 @@ void fn_8018331C(struct Obj_8018331C *self)
     float r;
 
     if (self->m != 0) {
-        a.x = self->x;
-        a.y = self->y;
-        a.z = self->z;
-        *(Vec *)&d = *(Vec *)((char *)self + 0x20);
-        e = a;
-        fn_80072780(&e, &e);
-        angle = Atan2FIdx__Q24nw4r4mathFff(e.z, e.x);
+        p1.x = self->rx;
+        p1.y = self->ry;
+        p1.z = self->rz;
+        p2.x = self->x;
+        p2.y = self->y;
+        p2.z = self->z;
+        fn_80072780(&p2, &p1);
+        angle = Atan2FIdx__Q24nw4r4mathFff(p2.z, p2.x);
+        d.x = lbl_8055B10C * angle;
         d.y = lbl_8055B100;
-        d.z = lbl_8055B10C * angle;
-        f = e.y;
-        dist = PSVECMag((Vec *)&d.x);
-        angle = Atan2FIdx__Q24nw4r4mathFff(f, dist);
-        b.y = lbl_8055B100;
-        b.z = lbl_8055B10C * angle;
-        r = PSVECSquareDistance((Vec *)&d.x, &b);
+        d.z = p1.z;
+        angle = Atan2FIdx__Q24nw4r4mathFff(p2.y, PSVECMag(&p2));
+        p2.x = lbl_8055B10C * angle;
+        p2.y = lbl_8055B100;
+        r = PSVECSquareDistance(&p1, &p2);
         dist = lbl_8055B100;
         if (dist == r) {
             dist = lbl_8055B100;
@@ -86,11 +88,11 @@ void fn_8018331C(struct Obj_8018331C *self)
         }
         fn_80089B7C(self->m, self->f8);
         fn_80089C28(self->m, self->f4);
-        fn_80089EDC(self->m, lbl_8055B110 * e.x, lbl_8055B110 * e.y, lbl_8055B110 * e.z);
+        fn_80089EDC(self->m, lbl_8055B110 * d.x, lbl_8055B110 * p2.x, lbl_8055B110 * p2.y);
         fn_8008A058(self->m, dist);
         fn_8008A0A4(self->m, &d.x);
         fn_800899B0(self->m);
-        fn_80397B64(&self->x, &b.x);
+        fn_80397B64(&p1, &d.x);
         fn_80397C34(lbl_8055B114, lbl_8055B108);
     }
 }
