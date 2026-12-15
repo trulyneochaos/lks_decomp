@@ -1909,7 +1909,7 @@ void IPCInterruptHandler(int intr, void *ctx)
                 OSWakeupThread(__relnchRpc_80558324->thr);
                 IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 8);
             }
-            if (!(__responses_8050FCA0.b - __responses_8050FCA0.a == 0)) {
+            if (!IpcRespEmpty_(&__responses_8050FCA0)) {
                 IpcReq_t *req = __responses_8050FCA0.arr[__responses_8050FCA0.idx];
                 if (req) {
                     if (req->ack)
@@ -2501,6 +2501,8 @@ int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigne
 }
 
 extern unsigned int __heaps_8050FD40[32];
+typedef struct HeapNode { unsigned int magic; unsigned int size; struct HeapNode *prev; struct HeapNode *next; } HeapNode;
+typedef struct HeapInfo { HeapNode *first; unsigned int unknown; unsigned int size; HeapNode *last; } HeapInfo;
 int iosCreateHeap(void *base, unsigned int size)
 {
     int id;
