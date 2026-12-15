@@ -35,9 +35,9 @@ int fn_80147324(char *self)
     case 1: {
         float v[3];
         float f0 = lbl_8055A914;
-        float f1;
         void *o;
         void **vt;
+        static char cvt;
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
         ((void (*)(void *, float *))vt[0xc])(o, v);
