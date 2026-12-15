@@ -120,6 +120,7 @@ typedef struct WPADCommand_8041 {
     void (*callback)(int, int);
 } WPADCommand_8041;
 int WPADiPushCommand(void *queue, WPADCommand_8041 cmd);
+int WPADiPushCmd(void *queue, WPADCommand_8041 *cmd);
 int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, unsigned int addr, int callback);
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
