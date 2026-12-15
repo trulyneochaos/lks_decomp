@@ -96,12 +96,7 @@ unsigned int fn_8031B3BC(void *arg0, int arg1) {
 
 // --- auto/text_8031B1C4.c
 #pragma push
-#pragma cplusplus on
-class ScnObj8031B1C4 {
-public:
-    virtual void v0(); virtual void v1(int, int, void *);
-};
-#pragma cplusplus off
+struct ScnObj8031B1C4;
 
 #pragma pop
 
