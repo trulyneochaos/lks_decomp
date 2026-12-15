@@ -78,6 +78,66 @@ int fn_8031B1A4(void *a, int *b)
     return 0;
 }
 
+extern int fn_803371E4(int *);
+extern int fn_80337158(int *, int);
+extern void fn_8033AB48(void *, void *);
+extern int fn_803373C4(int *);
+extern int fn_80337338(int *, int);
+extern void fn_8033AD48(void *, void *);
+extern int fn_803375A4(int *);
+extern int fn_80337518(int *, int);
+extern void fn_8033AF60(void *, void *);
+extern void fn_8031E1B4(char *, void *);
+extern void G3dProc8031B1C4(void *, int, int, void *);
+int fn_8031B1C4(int self, void *obj)
+{
+    if (obj == 0)
+        return 0;
+    if (*(void **)(self + 0x13c) == obj) {
+        G3dProc8031B1C4(obj, 0x10003, 0, (void *)self);
+        *(void **)(self + 0x13c) = 0;
+        if ((*(unsigned int *)(self + 0x188) & 1) == 0) {
+            *(unsigned int *)(self + 0x148) |= 1;
+            return 1;
+        }
+    }
+    if (*(char **)(self + 0x17c) != 0) {
+        unsigned int n = fn_803371E4((int *)(self + 0xec));
+        unsigned int i;
+        char *p = *(char **)(self + 0x17c);
+        for (i = 0; i < n; i++) {
+            void *v = (void *)fn_80337158((int *)(self + 0xec), i);
+            if ((unsigned int)v != *(unsigned int *)(p + i * 4)) {
+                fn_8033AB48(&v, (void *)self);
+            }
+        }
+    }
+    if (*(char **)(self + 0x180) != 0) {
+        unsigned int n = fn_803373C4((int *)(self + 0xec));
+        unsigned int i;
+        char *p = *(char **)(self + 0x180);
+        for (i = 0; i < n; i++) {
+            void *v = (void *)fn_80337338((int *)(self + 0xec), i);
+            if ((unsigned int)v != *(unsigned int *)(p + i * 4)) {
+                fn_8033AD48(&v, (void *)self);
+            }
+        }
+    }
+    if (*(char **)(self + 0x184) != 0) {
+        unsigned int n = fn_803375A4((int *)(self + 0xec));
+        unsigned int i;
+        char *p = *(char **)(self + 0x184);
+        for (i = 0; i < n; i++) {
+            void *v = (void *)fn_80337518((int *)(self + 0xec), i);
+            if ((unsigned int)v != *(unsigned int *)(p + i * 4)) {
+                fn_8033AF60(&v, (void *)self);
+            }
+        }
+    }
+    return 1;
+    fn_8031E1B4((char *)self, obj);
+}
+
 unsigned int fn_8031E32C(void *, int);
 unsigned int fn_8031B3BC(void *arg0, int arg1) {
     unsigned int v;
@@ -96,7 +156,9 @@ unsigned int fn_8031B3BC(void *arg0, int arg1) {
 
 // --- auto/text_8031B1C4.c
 #pragma push
-struct ScnObj8031B1C4;
+struct ScnObj8031B1C4 {
+    char **vtable;
+};
 
 #pragma pop
 
