@@ -1366,7 +1366,7 @@ extern BootInfo *bootInfo_80557F08;
 extern DVDCommandBlock2 BB2_804F6A00;
 void cbForStateReadingFST(void);
 extern char lbl_804C0248[];
-extern char lbl_80557114[];
+extern char lbl_80557114[]; /* string, passed as li @sda21 by target */
 extern unsigned int NumInternalRetry;
 void DVDLowClearCoverInterrupt(int);
 int DVDLowRead(void *, unsigned int, unsigned int, void (*)(void));
@@ -1429,9 +1429,9 @@ void stateReadingFST(void)
         OSPanic(lbl_80557114, 0x43b, lbl_804C0248);
     }
     DVDLowClearCoverInterrupt(0);
-    offset = BB2_804F6A00.offset >> __DVDLayoutFormat;
-    length = (BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f;
-    length &= ~0x1f;
+    level = __DVDLayoutFormat;
+    offset = BB2_804F6A00.offset >> level;
+    length = ((BB2_804F6A00.length << (1 - (level & 1))) + 0x1f) & ~0x1f;
     level = OSDisableInterrupts();
     if (CommandInfoCounter_80557E80 >= 5) {
         CommandInfoCounter_80557E80 = 0;
@@ -1445,9 +1445,9 @@ void stateReadingFST(void)
     *(unsigned int *)((char *)__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
     CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
     OSRestoreInterrupts(level);
-    offset = BB2_804F6A00.offset >> __DVDLayoutFormat;
-    length = (BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f;
-    length &= ~0x1f;
+    level = __DVDLayoutFormat;
+    offset = BB2_804F6A00.offset >> level;
+    length = ((BB2_804F6A00.length << (1 - (level & 1))) + 0x1f) & ~0x1f;
     DVDLowRead((void *)bootInfo_80557F08->field_38, length, offset, cbForStateReadingFST);
 }
 
