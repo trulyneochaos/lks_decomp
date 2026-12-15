@@ -18,6 +18,51 @@ void *fn_80332DB4(void *, unsigned int);
 // --- auto/text_8032DEE0.c
 #pragma push
 void fn_8032DD40(void);
+void *fn_8032DBA0(void *self, unsigned int idx)
+{
+    char *res;
+    char *tbl;
+    int ok;
+    unsigned int flags;
+    unsigned int tmp;
+    void *ret;
+
+    if (*(void **)self == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x7d, lbl_8048D698 + 0x12);
+    }
+    res = *(char **)self;
+    if (*(unsigned short *)(res + 0x3c) <= idx) {
+        *(unsigned int *)fn_801BA658((char *)&res - 4, 0);
+        return 0;
+    }
+    tmp = *(unsigned int *)(res + 0x14);
+    if (tmp != 0) {
+        tbl = res + tmp;
+    } else {
+        tbl = 0;
+    }
+    flags = *(unsigned int *)tbl;
+    ok = 1;
+    if ((flags & 0xff000000) == 0x80000000) ok = 0;
+    if ((flags & 0xff800000) == 0x7f000000) ok = 0;
+    if ((flags & 0xf8000000) == 0x70000000) ok = 0;
+    if ((flags & 0xc0000000) == 0x40000000) ok = 0;
+    if ((flags & 0xff800000) == 0x3f000000) ok = 0;
+    if ((flags & 0xf8000000) == 0x30000000) ok = 0;
+    if ((flags & 0xc000) == 0x2000) ok = 0;
+    if (ok == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x87, lbl_8048D698 + 0x32);
+    }
+    ret = tbl + idx * 0x4c;
+    tmp = *(unsigned int *)((char *)ret + 0xc);
+    if (tmp < *(unsigned short *)(res + 0x3c)) {
+        *(unsigned int *)fn_801BA658((char *)&ret - 4, (unsigned int)ret);
+    } else {
+        *(unsigned int *)fn_801BA658((char *)&ret - 4, 0);
+    }
+    return *(void **)fn_801BA658((char *)&ret - 4, 0);
+}
+
 void fn_8032DEE0(void) {
     fn_8032DD40();
 }
@@ -25,7 +70,12 @@ void fn_8032DEE0(void) {
 
 // --- auto/text_8032DEE4.c
 #pragma push
-struct S_8032DEE4 { int a[0x10]; };
+extern char lbl_8048D698[];
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
+void *fn_80066E50(void *, void *);
+struct S_8032DEE4 {
+    int a[0x10];
+};
 #pragma pop
 
 // --- auto/text_8032E084.c
