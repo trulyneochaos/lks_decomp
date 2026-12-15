@@ -2078,6 +2078,44 @@ void bta_hh_get_dscp_act(int a) {
     (*(void (**)(int, int))(bta_hh_cb + 0x224))(10, a);
 }
 
+void bta_hh_maint_dev_act(unsigned char* self, unsigned short* o)
+{
+    unsigned char buf[8];
+    unsigned char buf2[16];
+    unsigned char h;
+    buf[0] = 6;
+    buf[1] = 0xff;
+    switch (o[8]) {
+    case 0xb:
+        bdcpy(buf2, (unsigned char*)o + 8);
+        if (self[0x16] == 0xff) {
+            buf[1] = (unsigned char)HID_HostAddDev((unsigned char*)o + 8, o[7], buf);
+            if (buf[1] == 0) {
+                buf[0] = 0;
+                h = buf[1];
+                bta_hh_add_device_to_list(self, h, o[7], 0, o[9], o[0x13]);
+                (bta_hh_cb + h)[0x214] = self[0x12];
+            }
+        } else {
+            buf[1] = 0xff;
+            buf[0] = 0;
+        }
+        break;
+    case 0xc:
+        h = self[0x16];
+        buf[1] = (unsigned char)HID_HostRemoveDev(h);
+        if (buf[1] == 0) {
+            buf[0] = 0;
+            bta_hh_clean_up_kdev(self);
+        }
+        break;
+    }
+    if (appl_trace_level >= 5) {
+        ((void (*)(int, const char*))LogMsg_0)(0x504, lbl_804C9568);
+    }
+    (*(void (**)(int, void*))(bta_hh_cb + 0x224))(o[8], buf);
+}
+
 void bta_hh_get_acl_q_info(void) {
     unsigned short buf[15];
     unsigned int n = 0;
@@ -3791,6 +3829,7 @@ void bta_hh_co_data(int event, void *data, int length, int a, int b, int status)
 
 void bta_hh_co_open(unsigned char handle, unsigned char subClass, unsigned short attrMask, unsigned char appId);
 #pragma global_optimizer reset
+unsigned char HID_HostWriteDev(unsigned char handle, unsigned char type, unsigned char param, unsigned short data, unsigned char report_id, unsigned int buf);
 
 void bta_hh_co_close(void);
 
