@@ -17,16 +17,25 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    char pad0[4];
+    int f0;
     int f4;
-    char pad8[8];
+    int f8;
     int f10;
-    char pad14[0x1a8 - 0x14];
+    int f14;
+    int f18;
+    int f1c;
+    int f20;
+    int f24;
+    int f28;
+    char pad2c[0x1a4 - 0x2c];
+    int f1a4;
+    char pad1a8[4];
     char b1a8[0x20];
     char b1c8[0x20];
     char b1e8[0x20];
     int f208;
-    char pad20c[0x218 - 0x20c];
+    char pad20c[0x214 - 0x20c];
+    int f214;
     short f218;
     float f21c;
     unsigned char f220;
@@ -51,12 +60,4 @@ typedef struct {
     unsigned char f27b;
     int f27c;
     unsigned char f280;
-    int f0;
-    int f214;
-    int f1a4;
-    int f20;
-    int f24;
-    int f28;
-    int f1c;
-    int f8;
 } S800EB9A4;
