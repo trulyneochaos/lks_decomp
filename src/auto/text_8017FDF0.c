@@ -14,3 +14,4 @@ void fn_8017FDF0(void)
         fn_8005631C(p, i);
     }
 }
+#pragma pop
