@@ -16,16 +16,18 @@ typedef struct {
     float valB;
 } Arg801DFB18;
 
-typedef struct {
-    void* sub;
-} Parent801DFB18;
+typedef struct { char pad[0x10]; char* sub; } Parent801DFB18;
 
 typedef struct {
     void** vtbl;
     int (*getSub)(void*);
     void (*setPos)(void*, Vec3*);
-    int (*method)(void*);
 } SubVtbl801DFB18;
+
+typedef struct {
+    void** vtbl;
+    int (*getVal)(void*);
+} ObjVtbl801DFB18;
 
 extern Tbl801DFB18 lbl_80473358;
 extern const char lbl_8049D6D8[];
