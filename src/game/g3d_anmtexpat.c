@@ -251,9 +251,6 @@ static inline int IsValidPtr2(const void *p)
 // --- auto/text_80302724.c
 #pragma push
 #pragma cplusplus on
-#pragma cplusplus on
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
 struct G3dChild {
     virtual void unk08() = 0;
     virtual void unk0C() = 0;
