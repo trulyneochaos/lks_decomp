@@ -128,6 +128,10 @@ void fn_80305A68(unsigned char *self, int matId)
 }
 #pragma pop
 
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 int fn_80305BC0(int *self, int index)
 {
     int max;
@@ -140,6 +144,7 @@ int fn_80305BC0(int *self, int index)
     }
     return (((unsigned int)((unsigned short *)self[5])[index] >> 15) & 1) ^ 1;
 }
+#pragma pop
 
 void fn_80305D14(unsigned char *self)
 {
