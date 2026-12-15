@@ -1,7 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } Vec;
-typedef struct { char pad[0x100]; } Big;
+typedef struct {
+    char pad0[0x4b4];
+    Vec base;
+    char pad1[0x4];
+    char pad2[0x10];
+    unsigned char count;
+    Vec pts[8];
+} Buf;
 
 extern float PSVECMag(const Vec *v);
 extern void PSVECNormalize(const Vec *src, Vec *dst);
