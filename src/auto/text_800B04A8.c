@@ -21,3 +21,57 @@ extern "C" float fn_80117E24(void *);
 extern "C" float PSVECMag(const void *);
 extern "C" void PSVECNormalize(const void *, void *);
 extern "C" const float lbl_805593F0;
+
+extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b, float dt)
+{
+    void *found;
+    unsigned int i;
+    unsigned int off;
+    int flag;
+    IVObj *p;
+    float pos[3];
+    float dir[3];
+    float v[3];
+    float mag;
+    float maxd;
+
+    pos[0] = a[0] + b[0];
+    pos[1] = a[1] + b[1];
+    pos[2] = a[2] + b[2];
+    found = 0;
+    flag = 0;
+    i = 0;
+    off = 0;
+    for (; i < 0x5f; i++, off += 4) {
+        p = i < 0x40 ? *(IVObj **)(*(char **)((char *)self + 0x76e4) + off) : 0;
+        if (p == 0)
+            continue;
+        if (fn_801151F8(p) != 0)
+            continue;
+        p->getPos(v);
+        dir[0] = pos[0] - v[0];
+        dir[1] = pos[1] - v[1];
+        dir[2] = pos[2] - v[2];
+        mag = PSVECMag(dir);
+        maxd = dt + p->getScale();
+        if (mag > maxd)
+            continue;
+        if (lbl_805593F0 == mag)
+            continue;
+        PSVECNormalize(dir, dir);
+        v[0] = -dir[0] * (maxd - mag);
+        v[1] = -dir[1] * (maxd - mag);
+        v[2] = -dir[2] * (maxd - mag);
+        v[0] *= fn_80117E24(p);
+        v[1] *= fn_80117E24(p);
+        v[2] *= fn_80117E24(p);
+        flag = 1;
+        pos[0] += v[0];
+        pos[1] += v[1];
+        pos[2] += v[2];
+    }
+    ((float *)out)[0] = pos[0] - a[0];
+    ((float *)out)[1] = pos[1] - a[1];
+    ((float *)out)[2] = pos[2] - a[2];
+    return flag;
+}
