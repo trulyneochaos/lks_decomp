@@ -4,7 +4,7 @@
 typedef struct {
     char *name[4];
 } NameTbl;
-extern char *lbl_80478388[4];
+extern char *const lbl_80478388[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char *lbl_80555040;
@@ -24,6 +24,7 @@ int fn_80248444(int *self, int a)
     int idx1;
     char buf1[0x40];
     char buf2[0x40];
+    NameTbl tbl;
 
     if (a != 2) {
         return 0;
@@ -31,7 +32,7 @@ int fn_80248444(int *self, int a)
     if (self[0] == 1) {
         f = *(float *)(self + 1);
     } else {
-        NameTbl tbl = *(const NameTbl *)lbl_80478388;
+        tbl = *(const NameTbl *)lbl_80478388;
         sprintf(buf1, lbl_8049D6D8, tbl.name[self[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf1);
@@ -43,7 +44,7 @@ int fn_80248444(int *self, int a)
     if (self[2] == 1) {
         g = *(float *)(self + 3);
     } else {
-        NameTbl tbl = *(const NameTbl *)lbl_80478388;
+        tbl = *(const NameTbl *)lbl_80478388;
         sprintf(buf2, lbl_8049D6D8, tbl.name[self[2]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
