@@ -1347,8 +1347,8 @@ extern unsigned int executing;
 extern unsigned int LastState;
 typedef struct { unsigned int field_0; unsigned int field_4; unsigned int field_8; unsigned int pad_0xc[11]; unsigned int field_38; } BootInfo;
 typedef struct DVDCommandBlock2 {
-    void* next;
-    void* prev;
+    struct DVDCommandBlock2 *next;
+    struct DVDCommandBlock2 *prev;
     unsigned int state;
     unsigned int command;
     unsigned int offset;
@@ -1360,8 +1360,6 @@ typedef struct DVDCommandBlock2 {
     void* callback;
     void* userData;
     unsigned int completed;
-    unsigned int field_0x40;
-    unsigned int field_0x44;
 } DVDCommandBlock2;
 extern char lbl_804F6A00[];
 extern BootInfo *bootInfo_80557F08;
