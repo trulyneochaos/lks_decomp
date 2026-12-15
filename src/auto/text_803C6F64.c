@@ -23,7 +23,9 @@ typedef struct CatchTable {
     char *name[1];
 } CatchTable;
 
-struct exception;
+struct exception {
+    char what[1];
+};
 
 extern char lbl_80494044[];
 extern char lbl_804C7E60[];
@@ -31,3 +33,36 @@ extern void fn_803C7660(void *a, void *b, void *c);
 extern void terminate__3stdFv(void);
 extern void unexpected__3stdFv(void);
 extern int __throw_catch_compare(const char *a, const char *b, long *c);
+
+void fn_803C6F64(struct exception *self)
+{
+    ThrowRecord *rec = *(ThrowRecord **)((char *)self + 0x14);
+    CatchTable *ct;
+    long offset;
+    int i, x;
+
+    unexpected__3stdFv();
+    for (i = 0; i < rec->count; i++) {
+        x = (signed char)__throw_catch_compare(lbl_80494044 + 0x0, rec->unk_04[i], &offset);
+        if (x) break;
+    }
+    if (x) {
+        fn_803C7660(0, 0, 0);
+    }
+    for (i = 0; i < rec->count; i++) {
+        x = (signed char)__throw_catch_compare(lbl_80494044 + 0x11, rec->unk_04[i], &offset);
+        if (x) break;
+    }
+    if (x) {
+        fn_803C7660(lbl_80494044, lbl_804C7E60, lbl_80494044 + 0x11);
+    }
+    for (i = 0; i < rec->count; i++) {
+        x = (signed char)__throw_catch_compare(lbl_80494044 + 0x37, rec->unk_04[i], &offset);
+        if (x) break;
+    }
+    if (x) {
+        fn_803C7660(lbl_80494044, lbl_804C7E60, lbl_80494044 + 0x11);
+    }
+    fn_803C77A4(ct);
+    terminate__3stdFv();
+}
