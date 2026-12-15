@@ -25,16 +25,14 @@ struct Obj80261B64 {
 
 static inline int has_valid(Obj80261B64 *self)
 {
-    Obj80261B64 *found;
-    unsigned int i;
     int ret;
     if ((unsigned int)(*(int *)((char *)self + 0x214) + 0x10000) == 0xffff) {
-        return 0;
-    }
-    if (*(int *)((char *)self + 0x5ec) == 0) {
+        ret = 0;
+    } else if (*(int *)((char *)self + 0x5ec) == 0) {
         ret = 0;
     } else {
-        found = 0;
+        Obj80261B64 *found = 0;
+        unsigned int i;
         for (i = 0; i < 0x40; i++) {
             Obj80261B64 *p = (Obj80261B64 *)fn_800B3E78((void *)fn_800AEE70(), i);
             if (p != 0) {
@@ -60,7 +58,6 @@ extern "C" void fn_80261B64(char *arg0, Obj80261B64 *self)
 {
     struct { int a, b, c; } tmp;
     void *p;
-    float f;
 
     if (has_valid(self)) {
         fn_80344094(&tmp, (void *)self);
