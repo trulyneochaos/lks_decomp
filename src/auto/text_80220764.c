@@ -8,6 +8,9 @@ typedef struct {
     int pad10;
     int state;
 } Node;
+typedef struct {
+    void *p[4];
+} T4;
 
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
