@@ -16,6 +16,8 @@ extern void fn_8014A7B8(void *);
 extern void fn_8014A294(void *);
 extern void fn_80148974(void *);
 extern void OSReport(const char *, ...);
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_80152F10(char *self)
 {
     int id;
@@ -28,16 +30,19 @@ int fn_80152F10(char *self)
     node = fn_8014B214(b, *(short *)self);
     OSReport(lbl_804678E4 + 0xef);
     OSReport(lbl_804678E4 + 0xfd, *(short *)self);
-    id = fn_8014A744(node);
-    do {
-        OSReport(lbl_804678E4 + 0x10c, (short)id);
-        fn_8014A7B8(node);
-        fn_8014A294(node);
-        fn_80148974(node);
-        node = fn_8014B214(b, (short)id);
-        if (node == 0)
-            break;
-        id = fn_8014A744(node);
-    } while (id != *(short *)self);
+    if (node != 0) {
+        for (;;) {
+            id = fn_8014A744(node);
+            if (id == *(short *)self)
+                break;
+            OSReport(lbl_804678E4 + 0x10c, (short)id);
+            fn_8014A7B8(node);
+            fn_8014A294(node);
+            fn_80148974(node);
+            node = fn_8014B214(b, (short)id);
+            if (node == 0)
+                break;
+        }
+    }
     return 1;
 }
