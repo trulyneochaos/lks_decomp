@@ -279,7 +279,7 @@ extern char lbl_804F0B38[];
 extern const float lbl_8055ECB0;
 extern const float lbl_8055ECB4;
 
-static inline int fn_803770D4_check(unsigned int a)
+static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, unsigned int val)
 {
     int r5 = 1;
     int r6 = 1;
@@ -287,8 +287,7 @@ static inline int fn_803770D4_check(unsigned int a)
     int r8 = 1;
     int r9 = 1;
     int r10 = 1;
-    int b = 0;
-    (void)0;
+    int b = val;
 
     if ((a & 0xFF000000) != 0x80000000 && (a & 0xFF800000) != 0x81000000)
         r10 = 0;
@@ -317,9 +316,9 @@ chk3:
 chk4:
 chk5:
 chk6:
-    if (r5 != 0)
-        b = 1;
     (void)b;
+    if (r5 != 0)
+        Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, line, msg, val);
 }
 
 static void fn_803770D4_scale(unsigned char *c, char *self)
@@ -344,15 +343,9 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
     unsigned char *mc = (unsigned char *)c;
     float v[3];
 
-    if (fn_803770D4_check(a) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x333, (const char *)0x80491764 + 0x475, a);
-    }
-    if (fn_803770D4_check(b) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x334, (const char *)0x80491764 + 0x4a6, b);
-    }
-    if (fn_803770D4_check(c) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x335, (const char *)0x80491764 + 0x4dd, c);
-    }
+    fn_803770D4_check(a, 0x333, (const char *)0x80491764 + 0x475, a);
+    fn_803770D4_check(b, 0x334, (const char *)0x80491764 + 0x4a6, b);
+    fn_803770D4_check(c, 0x335, (const char *)0x80491764 + 0x4dd, c);
     switch (*(unsigned char *)(self + 0x6c)) {
     case 0:
         fn_803770D4_scale(mb, self);
