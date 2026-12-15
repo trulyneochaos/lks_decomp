@@ -197,12 +197,14 @@ typedef struct ParamT { f32 f0, f4; u32 a8, ac; } ParamT;
 typedef ParamT* ParamP;
 static inline void fillP(ParamT* first, ParamT* last)
 {
-    ParamT *p;
-    for (p = first; p < last; ++p) {
-        p->f0 = 0.0f;
-        p->f4 = 0.0f;
-        p->a8 = 0;
-        p->ac = 0;
+    if (first < last) {
+        do {
+            first->f0 = 0.0f;
+            first->f4 = 0.0f;
+            first->a8 = 0;
+            first->ac = 0;
+            ++first;
+        } while (first < last);
     }
 }
 
