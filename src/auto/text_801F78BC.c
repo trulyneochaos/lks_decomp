@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern const int lbl_80473900[4];
-struct Names { const int value[4]; };
+struct Names { struct { int v; } k; const int value[4]; };
 extern char lbl_8049D6D8[], lbl_8049D6C8[];
 extern char lbl_80473910[];
 extern char *lbl_80555040;
@@ -20,11 +20,16 @@ int fn_801F78BC(int *p)
     char buf2[64];
     void *obj;
     int r4;
+    struct Names names;
+    int n;
+    int *q;
 
     if (p[0] == 0) {
         id = p[1];
     } else {
-        id = lbl_80473900[p[0]];
+        n = p[0];
+        names = *(const struct Names *)lbl_80473900;
+        id = names.value[n];
         sprintf(buf, lbl_8049D6D8, id);
         if (lbl_805575D8 != 0) {
             lbl_805575D8((void *)lbl_805575DC, buf);
@@ -41,7 +46,9 @@ int fn_801F78BC(int *p)
     if (p[2] == 0) {
         r4 = p[3];
     } else {
-        r4 = lbl_80473900[p[2]];
+        n = p[2];
+        names = *(const struct Names *)lbl_80473900;
+        r4 = names.value[n];
         sprintf(buf2, lbl_8049D6D8, r4);
         if (lbl_805575D8 != 0) {
             lbl_805575D8((void *)lbl_805575DC, buf2);
@@ -50,13 +57,13 @@ int fn_801F78BC(int *p)
         OSReport(lbl_80555040);
         r4 = 0;
     }
-    r4 = fn_800EC708(obj, r4);
-    r4 = 0;
-    if (p[4] == 3 && p[5] != 0) r4 = 1;
-    if (r4 != 0) {
-        int *q = (int *)p[5];
+    fn_800EC708(obj, r4);
+    n = 0;
+    if (p[4] == 3 && p[5] != 0) n = 1;
+    if (n != 0) {
+        q = (int *)p[5];
         if (q[0] == 0) {
-            q[1] = r4;
+            q[1] = n;
         }
     }
     return 1;
