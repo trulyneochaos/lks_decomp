@@ -29,17 +29,18 @@ int fn_801FD7E0(struct Arg *args, int n)
     void *obj;
     int id;
     int count;
+    void **lp;
     int i;
     int ok;
     struct Sub *s;
     struct Arg *a;
     int m;
 
-    if (args->type == 0) {
-        id = args->unk4;
+    if (args[0].type == 0) {
+        id = args[0].unk4;
     } else {
         *(T4 *)names = *(T4 *)lbl_80473A48;
-        sprintf(buf, lbl_8049D6D8, ((void **)names)[args->type]);
+        sprintf(buf, lbl_8049D6D8, ((void **)names)[args[0].type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -53,17 +54,16 @@ int fn_801FD7E0(struct Arg *args, int n)
         obj = fn_800B3E78(fn_800AEE70(), i);
         if (obj != 0) {
             if (id == (unsigned short)fn_80230F94((char *)obj + 0x360)) {
-                list[count] = *(void **)((char *)obj + 0x18);
-                count++;
+                list[count++] = *(void **)((char *)obj + 0x18);
             }
         }
     }
     ok = 0;
-    if (args->type == 3 && args->sub != 0) {
+    if (args[0].type == 3 && args[0].sub != 0) {
         ok = 1;
     }
     if (ok) {
-        s = args->sub;
+        s = args[0].sub;
         if (s->a == 0) {
             s->b = count;
         }
