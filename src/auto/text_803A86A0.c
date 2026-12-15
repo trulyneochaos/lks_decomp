@@ -1351,15 +1351,17 @@ typedef struct DVDCommandBlock2 {
     void* prev;
     unsigned int state;
     unsigned int command;
-    void* addr;
+    unsigned int offset;
     unsigned int length;
+    void* addr;
     unsigned int currTransferSize;
     unsigned int transferredSize;
     void* id;
     void* callback;
     void* userData;
-    unsigned int offset;
     unsigned int completed;
+    unsigned int field_0x40;
+    unsigned int field_0x44;
 } DVDCommandBlock2;
 extern DVDCommandBlock lbl_804F6A00[];
 extern BootInfo *bootInfo_80557F08;
@@ -1425,7 +1427,7 @@ void stateReadingFST(void)
     unsigned int i;
 
     LastState = (unsigned int)stateReadingFST;
-    if (bootInfo_80557F08->field_8 > BB2_804F6A00.state) {
+    if (bootInfo_80557F08->field_8 > BB2_804F6A00.completed) {
         OSPanic(lbl_80557114, 0x43b, lbl_804C0248);
     }
     DVDLowClearCoverInterrupt(0);
