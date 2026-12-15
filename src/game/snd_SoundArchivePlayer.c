@@ -183,6 +183,13 @@ extern void fn_8045BED0(const char *, int, const char *, ...);
 
 // --- auto/text_8028DF90.c
 #pragma push
+extern int fn_80289F24(void *, int, void *);
+extern int fn_80289F54(void *, int, void *);
+extern void *__ct__Q44nw4r3snd6detail4BankFPCv(void *, void *);
+extern void *__dt__Q44nw4r3snd6detail4BankFv(void *, int);
+extern int fn_802788EC(void *, int);
+extern char lbl_80556570[];
+extern char lbl_804AA298[];
 extern char lbl_8047D2B8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma pop
@@ -208,6 +215,52 @@ char *fn_8028DFE0(S8028DFE0 *self, unsigned int i)
     return self->items + i * 0x5c;
 }
 
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+int fn_8028E04C(S8028E04C *self, int id)
+{
+    int b8[2];
+    int b20[4];
+    int b10[4];
+    unsigned int i;
+    int r;
+    char *p;
+    S8028E04C_o *o18 = self->a18;
+
+    if (o18 != 0) {
+        r = o18->vt->f08(o18);
+        if (r != 0) {
+            return r;
+        }
+    }
+    r = self->a10->vt->f0c(self->a10, id);
+    if (r != 0) {
+        return r;
+    }
+    if (fn_80289F6C(self->a10, id, b10) == 0) {
+        return 0;
+    }
+    for (i = 0; i < (unsigned int)b10[3]; i++) {
+        if (fn_80289F74(self->a10, id, i, b8) != 0) {
+            int *t = (int *)self->a14;
+            unsigned int k = b8[0];
+            if (t == 0) {
+                fn_8045BED0(lbl_8047D2B8, 0x316, lbl_8047D2B8 + 0x311);
+                p = 0;
+            } else if (k >= (unsigned int)t[0]) {
+                p = 0;
+            } else {
+                p = (char *)t[k * 2 + 1];
+            }
+            if (p != 0) {
+                if (fn_80289F64(self->a10, b8[0], b8[1], b20) != 0) {
+                    return (int)(p + b20[1]);
+                }
+            }
+        }
+    }
+    return 0;
+}
 int fn_8028E1A4(void *obj, int id)
 {
     S8028E1A4 *self = (S8028E1A4 *)obj;
