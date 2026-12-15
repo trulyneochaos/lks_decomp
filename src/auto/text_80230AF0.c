@@ -21,7 +21,7 @@ int fn_8014E8E0(void *, short);
 char *fn_800651A8(void);
 char *fn_8020A620(void);
 int fn_800FFBE0(char *, int);
-int fn_80101F3C(...);
+int fn_80101F3C(int, short, int *);
 char *fn_8020C058(char *, int);
 float *fn_8020C5FC(char *, int);
 float fn_8007235C(float);
@@ -39,6 +39,7 @@ extern "C" int fn_80230AF0(int a, int b, int c)
     float v1[3];
     void *t;
     void *g;
+    int h;
 
     t = fn_8015371C(a);
     g = lbl_80557800;
@@ -47,9 +48,10 @@ extern "C" int fn_80230AF0(int a, int b, int c)
     if (fn_8014E8E0(g, (short)o->v28()) == 0) return -1;
     p = fn_800651A8();
     q = fn_8020A620();
-    if (fn_800FFBE0(p + 4, a) == 0) return -1;
+    h = fn_800FFBE0(p + 4, a);
+    if (h == 0) return -1;
     idx = -1;
-    if (fn_80101F3C((short)b, tmp) != 0 && tmp[0] != 0) {
+    if (fn_80101F3C(h, (short)b, tmp) != 0 && tmp[0] != 0) {
         idx = *(int *)(tmp[0] + 0x10);
     }
     if (idx < 0) return 0;
