@@ -52,12 +52,20 @@ void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, int tex)
     GXBegin(0x80, 0, 4);
     PSVECSubtract(p1, p2, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(0, tex);
     PSVECSubtract(p1, p3, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(1, tex);
     PSVECAdd(p1, p2, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(2, tex);
     PSVECAdd(p1, p3, &tmp);
     GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(3, tex);
 }
 
 #pragma pop
@@ -339,7 +347,6 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
 
 // --- auto/text_803521A8.c
 #pragma push
-extern float lbl_8055EA68;
 
 static inline void fn_803521A8_col(float *out, float one, float cos, float sin, float *m, float tx, float ty)
 {
