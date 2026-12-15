@@ -61,7 +61,7 @@ int fn_801EE988(char *self)
         OSReport(lbl_80555040);
         f = lbl_8055BF74;
     }
-    if (*(int *)(self + 0x10) == 0) {
+    if (*(int *)(base + 0x10) == 0) {
         return 0;
     }
     if (f > 1.0f) {
