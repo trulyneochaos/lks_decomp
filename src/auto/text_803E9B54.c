@@ -315,6 +315,19 @@ typedef struct S80540EC0 {
 extern S80540EC0 usb;
 extern unsigned char uusb_g_usb_devid_found;
 extern unsigned char uusb_g_trace_state_initialized;
+typedef struct UUSBCfg {
+    int w0;
+    int pad[3];
+    unsigned char b10, b11, b12, b13;
+    int vid44;
+    int vid48;
+    int pad2[3];
+    void *cb24;
+    int pad3;
+    unsigned char b28, b29;
+    unsigned char pad4[2];
+} UUSBCfg;
+extern UUSBCfg usb_cfg;
 extern unsigned char hcisu_h2_cb[];
 void UUSB_Register(void *);
 void UUSB_Open(void *, void (*)(void));
@@ -1848,6 +1861,84 @@ void uusb_WriteBulkDataCB(int a, unsigned char *b)
         usb.b38++;
         GKI_enable();
     }
+}
+
+extern unsigned char uusb_g_trace_state_initialized_80558361;
+extern unsigned char __ntd_pid_vid_specified_8055836C;
+extern int __ntd_vid_80558370;
+extern int __ntd_pid_80558374;
+extern int __ntd_ohci_init_flag;
+extern int __ntd_ohci;
+extern int __ntd_ios_file_descriptor_805573DC;
+extern const char lbl_805573E0[];
+extern const char lbl_805573E4[];
+extern int IPCCltInit(void);
+extern int IUSB_OpenLib(void);
+extern int IUSB_OpenDeviceIds(const char *did, unsigned short vid, unsigned short pid, int *fd);
+extern void GKI_init_q(int *p);
+extern unsigned char GKI_create_pool(unsigned short size, unsigned short count, unsigned char permission, void *attrib);
+extern int wait4hci;
+void UUSB_Register(void *cb)
+{
+    unsigned char *u = (unsigned char *)usb_80540EC0;
+    int fd;
+
+    memset(u, 0, 0x4c);
+    GKI_disable();
+    u[0x29] = 5;
+    GKI_enable();
+    if (!uusb_g_trace_state_initialized_80558361) {
+        u[0x28] = 0;
+        uusb_g_trace_state_initialized_80558361 = 1;
+    }
+    if (IPCCltInit() != 0)
+        return;
+    if (IUSB_OpenLib() != 0)
+        return;
+    *(void **)(u + 0x24) = cb;
+    if (__ntd_pid_vid_specified_8055836C == 1) {
+        *(int *)(u + 0x14) = __ntd_vid_80558370;
+        *(int *)(u + 0x18) = __ntd_pid_80558374;
+    } else {
+        *(int *)(u + 0x14) = 0x57e;
+        *(int *)(u + 0x18) = 0x305;
+    }
+    u[0x10] = 0;
+    u[0x11] = 0;
+    u[0x12] = 0;
+    u[0x13] = 0;
+    if (__ntd_ohci_init_flag == 1) {
+        if (__ntd_ohci == 0)
+            fd = IUSB_OpenDeviceIds(lbl_805573E0, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+        else if (__ntd_ohci == 1)
+            fd = IUSB_OpenDeviceIds(lbl_805573E4, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+        else
+            fd = IUSB_OpenDeviceIds(lbl_805573E4, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+    } else {
+        fd = IUSB_OpenDeviceIds(lbl_805573E4, *(int *)(u + 0x14), *(int *)(u + 0x18), 0);
+    }
+    if (fd >= 0)
+        *(int *)&__ntd_ios_file_descriptor_805573DC = fd;
+    if (fd < 0)
+        return;
+    u[0x10] = 2;
+    u[0x11] = 0x82;
+    u[0x12] = 0x81;
+    u[0x13] = 0;
+    GKI_init_q((int *)(u + 0x2c));
+    u[0x38] = 0;
+    GKI_init_q((int *)(u + 0x3c));
+    u[0x48] = 0;
+    u[0x1c] = GKI_create_pool(0x294, 0x2d, 1, 0);
+    u[0x1d] = GKI_create_pool(0x708, 0x1e, 1, 0);
+    if (u[0x1c] == 0xff)
+        return;
+    if (u[0x1d] == 0xff)
+        return;
+    GKI_disable();
+    u[0x29] = 4;
+    GKI_enable();
+    wait4hci = 1;
 }
 
 int wait4hci;
