@@ -291,7 +291,7 @@ struct DtorObj {
     virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
     virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
     virtual void v31(); virtual void v32();
-    virtual float v33();
+    virtual float v33(); virtual float v34();
 };
 extern "C" void fn_8043DB50(void);
 extern "C" void fn_804446F8(DtorObj *self, int deleting)
