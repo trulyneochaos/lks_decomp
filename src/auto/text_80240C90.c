@@ -23,3 +23,10 @@ extern void *fn_800ED600(void);
 extern void fn_8023E110(void *qdb, int n, void *entry);
 extern int fn_800EDCF0(void *handle, u16 id);
 extern void *memset(void *dst, int val, unsigned long n);
+
+#pragma use_lmw_stmw on
+int fn_80240C90(Mgr *self)
+{
+    (void)self;
+    return 0;
+}
