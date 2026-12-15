@@ -22,7 +22,7 @@ typedef struct {
     unsigned int count;
 } AllocPool;
 
-int fn_802CC724_raw(AllocPool *p, int addr) {
+static inline int fn_802CC724_raw(AllocPool *p, int addr) {
     unsigned int idx, i;
     int j;
     int ret = 0;
