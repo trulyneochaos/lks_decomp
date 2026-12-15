@@ -19,8 +19,8 @@ static inline int i2f_802A1750(int v, const double* base)
         double d;
     } c;
     c.w[1] = 0x43300000;
-    c.w[0] = (unsigned int)v;
-    return (int)((float)(c.d - 0 - *base) + 0.5f);
+    c.w[0] = v;
+    return 0.5f + (c.d - *base);
 }
 
 extern const double lbl_8055D290;
