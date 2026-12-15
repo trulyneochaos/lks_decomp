@@ -198,6 +198,8 @@ typedef ParamT* ParamP;
 static inline void fillP(ParamT* first, ParamT* last)
 {
     if (first < last) {
+        if (first < last) {
+        }
         do {
             first->f0 = 0.0f;
             first->f4 = 0.0f;
