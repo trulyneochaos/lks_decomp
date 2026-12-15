@@ -10,7 +10,7 @@ struct Obj7A364 {
     char pad[0x178];
     void *unk_178;
     struct Elem7A364 *unk_17c;
-    char pad7a364[0x1c];
+    char pad7a364[0x18];
     void *unk_198;
 };
 
@@ -41,11 +41,11 @@ int fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
     }
     if (count < 1)
         return 0;
-    if (fn_8007E62C(self) == 0)
-        return 0;
+    if (!fn_8007E62C(self))
+        goto fail;
     ctx = fn_8007E62C(self);
     fn_800730CC(arg);
-    self->unk_178 = fn_8031B5C4(0, arg, (int)count, ctx);
+    self->unk_198 = fn_8031B5C4(0, arg, (int)count, ctx);
     arr = (struct Elem7A364 *)fn_8007342C(count * 0x14 + 0x10, arg);
     if (arr != 0) {
         arr = (struct Elem7A364 *)__construct_new_array(arr, (void *)fn_8007A104,
@@ -60,7 +60,8 @@ int fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
             arr[i].b4 = 0;
         }
     } else {
+fail:
         OSReport(lbl_8045FCF0 + 0x10, count);
     }
-    return self->unk_178 != 0;
+    return self->unk_198 != 0;
 }
