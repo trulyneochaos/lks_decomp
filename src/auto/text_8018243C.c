@@ -3,7 +3,7 @@
 
 typedef struct {
     void **vtable;
-    char pad0[0x30];
+    char pad0[0x2c];
     float f30;
     float f34;
     float f38;
