@@ -3,7 +3,27 @@
 
 // --- auto/text_8027BAC0.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern char lbl_8047A358[];
+extern char lbl_804A8F54[];
+extern char lbl_804A8F30[];
+extern char lbl_804A8F24[];
+extern char lbl_804A8F00[];
+extern char lbl_804DFA18[];
+extern char lbl_804DFA08[];
+extern char lbl_80557AB8[];
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void __register_global_object(void *, void *, void *, void *);
+extern void __dt__Q44nw4r3snd6detail14ChannelManagerFv(void *, int);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+extern void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
+extern void fn_80299C8C(void *);
+extern void fn_80299908(void *);
+extern void fn_80280528(void *, int, int);
+extern void fn_8027BE34(void *, int);
 #pragma pop
 
 // --- auto/text_8027BCA0.c
