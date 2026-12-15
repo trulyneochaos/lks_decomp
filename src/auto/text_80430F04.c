@@ -4855,6 +4855,7 @@ void fn_80437E80(unsigned char *self, int arg)
     unsigned int *tbl = &lbl_804D2D60[arg * 4];
     int i;
     int idx;
+    unsigned int cmp;
     unsigned int *p;
     unsigned char *c;
     unsigned char *f;
@@ -4876,7 +4877,7 @@ void fn_80437E80(unsigned char *self, int arg)
     }
     if (s[0x1c0] < 2) {
         for (idx = 0, p = lbl_80495A80; idx < 0x25; idx++, p += 4) {
-            if (p[0] == arg + 0x1f && p[1] == 0x15)
+            if ((int)p[0] == arg + 0x1f && (int)p[1] == 0x15)
                 break;
         }
         if (idx == 0x25)
@@ -4886,7 +4887,7 @@ void fn_80437E80(unsigned char *self, int arg)
         *(int *)(f + 0x14) = 1;
     } else {
         for (idx = 0, p = lbl_80495A80; idx < 0x25; idx++, p += 4) {
-            if (p[0] == arg + 0x1f && p[1] == 0x11)
+            if ((int)p[0] == arg + 0x1f && (int)p[1] == 0x11)
                 break;
         }
         if (idx == 0x25)
