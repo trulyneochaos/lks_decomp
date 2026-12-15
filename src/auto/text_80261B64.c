@@ -37,8 +37,8 @@ static inline int has_valid(Obj80261B64 *self)
         for (i = 0; i < 0x40; i++) {
             Obj80261B64 *p = (Obj80261B64 *)fn_800B3E78((void *)fn_800AEE70(), i);
             if (p != 0) {
-                unsigned short a = self->vt->getId(self);
-                unsigned short b = p->vt->getId(p);
+                unsigned short a = vcall_getId(self);
+                unsigned short b = vcall_getId(p);
                 if (a == b && fn_80231BAC(*(unsigned short *)((char *)p + 0x658)) != 0) {
                     found = p;
                     break;
