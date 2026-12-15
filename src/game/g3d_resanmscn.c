@@ -33,20 +33,25 @@ typedef union {
 int fn_8032DD40(void);
 void *fn_8032DBA0(void *self, unsigned int idx)
 {
-    char *res = *(char **)self;
+    char *res;
     char *tbl;
-    int ok;
-    unsigned int flags;
-    unsigned int tmp;
+    int ok7 = 1;
+    int ok6 = 1;
+    int ok5 = 1;
+    int ok4 = 1;
+    int ok3 = 1;
+    int ok2 = 1;
+    unsigned int v;
     char *entry;
+    unsigned int tmp;
     void *ret;
-    unsigned char m0, m1, m2, m3, m4, m5, m6, m7;
 
-    if (res == 0) {
+    if (*(void **)self == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x7d, lbl_8048D698 + 0x12);
     }
+    res = *(char **)self;
     if (*(unsigned short *)(res + 0x3c) <= idx) {
-        return *(void **)fn_801BA658((char *)&ret - 4, 0);
+        return *(void **)fn_801BA658(&ret, 0);
     }
     tmp = *(unsigned int *)(res + 0x14);
     if (tmp != 0) {
@@ -54,27 +59,21 @@ void *fn_8032DBA0(void *self, unsigned int idx)
     } else {
         tbl = 0;
     }
-    flags = *(unsigned int *)tbl;
-    ok = 1; m0 = ok;
-    m1 = 1; m2 = 1; m3 = 1; m4 = 1; m5 = 1; m6 = 1; m7 = 1;
-    if ((flags & 0xff000000) == 0x80000000) m0 = 0;
-    if ((flags & 0xff800000) == 0x7f000000) m1 = 0;
-    if ((flags & 0xf8000000) == 0x70000000) m2 = 0;
-    if ((flags & 0xc0000000) == 0x40000000) m3 = 0;
-    if ((flags & 0xff800000) == 0x3f000000) m4 = 0;
-    if ((flags & 0xf8000000) == 0x30000000) m5 = 0;
-    if ((flags & 0xc000) == 0x2000) m6 = 0;
-    if ((flags & 0xff000000) == 0x80000000) m7 = 0;
-    if (m0 == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x87, lbl_8048D698 + 0x32);
-    }
+    v = ((Ptr8032DBA0 *)tbl)->word;
+    if (!(((v & 0xffffff00) == 0x80000000) || ((v & 0xfffffe00) == 0x7f000000))) ok2 = 0;
+    if (!((v & 0xffffffe0) == 0x70000000)) ok3 = 0;
+    if (!((v & 0xc000) == 0x4000)) ok4 = 0;
+    if (!((v & 0xfffffe00) == 0x3f000000)) ok5 = 0;
+    if (!((v & 0xffffffe0) == 0x30000000)) ok6 = 0;
+    if (!((v & 0xffffc000) == 0x2000)) ok7 = 0;
+    if (ok7 == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x87, lbl_8048D698 + 0x32);
     entry = tbl + idx * 0x4c;
     if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x3c)) {
-        fn_801BA658((char *)&ret - 4, (unsigned int)entry);
+        fn_801BA658(&ret, (unsigned int)entry);
     } else {
-        fn_801BA658((char *)&ret - 4, 0);
+        fn_801BA658(&ret, 0);
     }
-    return *(void **)fn_801BA658((char *)&ret - 4, 0);
+    return *(void **)fn_801BA658(&ret, 0);
 }
 
 void fn_8032DEE0(void) {
@@ -129,13 +128,12 @@ void *fn_8032DEE4(void *self, unsigned int idx)
     }
     return *(void **)fn_80066E50((char *)&entry - 8, 0);
 }
-#pragma pop
 
 // --- auto/text_8032E084.c
 #pragma push
 extern char lbl_8048D698[];
-void *fn_8032D768(int *, unsigned int);
-void *fn_801BA658(void *, unsigned int);
+void *fn_8032D768();
+void *fn_801BA658();
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
 void *fn_8032E084(int, int);
 
