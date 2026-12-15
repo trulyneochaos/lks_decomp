@@ -14,9 +14,9 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x30];
-    Vec pos;
-    Vec a;
-    Vec b;
+    float x, y, z;
+    float dx, dy, dz;
+    u8 pad54;
     u8 flag;
 } Target;
 
@@ -27,16 +27,15 @@ void fn_80289368(Target *s, M12 *m) {
     vy = m->f[5] * m->f[7] + m->f[1] * m->f[3] - m->f[9] * m->f[11];
     vz = m->f[6] * m->f[7] + m->f[2] * m->f[3] - m->f[10] * m->f[11];
 
-    s->pos.x = vx;
-    s->pos.y = vy;
-    s->pos.z = vz;
-    *(M12 *)s->pad0 = *m;
+    s->x = vx;
+    s->y = vy;
+    s->z = vz;
     if (s->flag != 0) {
         *(M12 *)s->pad0 = *m;
     } else {
-        s->a.x = s->pos.x - m->f[0];
-        s->a.y = s->pos.y - m->f[1];
-        s->a.z = s->pos.z - m->f[2];
+        s->dx = s->x - m->f[0];
+        s->dy = s->y - m->f[1];
+        s->dz = s->z - m->f[2];
         *(M12 *)s->pad0 = *m;
     }
 }
