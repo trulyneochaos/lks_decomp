@@ -27,13 +27,18 @@ struct LinkListImpl {
     void *head;
     void *tail;
 };
-static inline void *deref(LinkListImpl *l)
+typedef struct Pair Pair;
+struct Pair {
+    Pair *first;
+    Pair *second;
+};
+static inline void *deref(Pair *l)
 {
-    if (l->head == 0)
+    if (l->second == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A9244, 0x23d, lbl_804A9220);
-    if (l->head == 0)
+    if (l->second == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A9274, 0x193, lbl_804A9250);
-    return l->head;
+    return l->second;
 }
 void *dtor_8027EC40(char *self, int flag)
 {
