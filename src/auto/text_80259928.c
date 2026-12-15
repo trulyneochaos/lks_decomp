@@ -32,6 +32,7 @@ extern int fn_800ED1DC(Vec2 *, Vec2 *);
 extern void fn_802EDA50(void *);
 extern void fn_80346198(void *, int);
 extern int fn_8022ED91C();
+extern int __cntlzw(unsigned int);
 void fn_80259928(char *self)
 {
     float a;
