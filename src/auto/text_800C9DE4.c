@@ -19,27 +19,28 @@ extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(float *m, float
 void fn_800C9DE4(u32 *self, u32 *param_2, int param_3, int param_4, void *param_5, u16 *param_6)
 {
     f32 mtx[12];
-    f32 rot[12];
+    f32 rotA[12];
+    f32 rotB[12];
     f32 vec[3];
-    int idx;
+    int id;
     int v;
 
     if (self[0xa6] == param_6[3]) {
         PSMTXCopy((void *)*param_2, mtx);
         fn_8004BDB4(vec, (const f32 *)((char *)self + 0x18));
-        idx = fn_8007A5D0((char *)self, lbl_8046361D + 0x5ba);
-        v = fn_8007E194(&idx);
-        if (v == param_6[3]) {
-            MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(rot, -vec[0] * lbl_805594B0, lbl_80559488, lbl_80559488);
-            PSMTXConcat(rot, mtx, mtx);
+        id = fn_8007A5D0((char *)self, lbl_8046361D + 0x5ba);
+        v = fn_8007E194(&id);
+        if ((u32)v == param_6[3]) {
+            MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(rotA, vec[0] * -40.7437f, lbl_80559488, lbl_80559488);
+            PSMTXConcat(rotA, mtx, mtx);
             fn_800C9DC4(param_2, mtx);
-            idx = fn_8007A5D0((char *)self, lbl_8046361D + 0x870);
-            v = fn_8007E194(&idx);
+            id = fn_8007A5D0((char *)self, lbl_8046361D + 0x870);
+            v = fn_8007E194(&id);
             param_6[3] = (u16)v;
             self[0xa6] = v;
         } else {
-            MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(rot, lbl_80559488, vec[1] * lbl_805594B0, lbl_80559488);
-            PSMTXConcat(rot, mtx, mtx);
+            MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(rotB, lbl_80559488, vec[1] * lbl_805594B0, lbl_80559488);
+            PSMTXConcat(rotB, mtx, mtx);
             fn_800C9DC4(param_2, mtx);
             if (fn_80084044((char *)self + 0x29c)) {
                 fn_800845A0((char *)self + 0x29c, mtx);
@@ -47,8 +48,8 @@ void fn_800C9DE4(u32 *self, u32 *param_2, int param_3, int param_4, void *param_
             if (fn_80084044((char *)self + 0x2a8)) {
                 fn_800845A0((char *)self + 0x2a8, mtx);
             }
-            idx = fn_8007A5D0((char *)self, lbl_8046361D + 0x5ba);
-            v = fn_8007E194(&idx);
+            id = fn_8007A5D0((char *)self, lbl_8046361D + 0x5ba);
+            v = fn_8007E194(&id);
             param_6[3] = (u16)v;
             self[0xa6] = v;
         }
@@ -56,6 +57,7 @@ void fn_800C9DE4(u32 *self, u32 *param_2, int param_3, int param_4, void *param_
         param_6[3] = (u16)self[0xa6];
     }
 }
+typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
