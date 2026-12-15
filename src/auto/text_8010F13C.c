@@ -18,8 +18,8 @@ typedef struct Node {
     struct Node *pad1;
     struct Node *next;
     char data[0x10];
-    unsigned int key;
     void *list;
+    unsigned int key;
     struct Node *pad4;
     int pad5;
     unsigned int field38;
@@ -38,39 +38,34 @@ void fn_8010F13C(char *self, void *arg)
     unsigned int i;
     unsigned char buf[0x28];
     char *entry;
+    Node *node;
 
     i = 0;
     base = *(char **)(self + 0x30);
     while (i < 0x5c) {
-        entry = base + i * 0x98;
+        entry = base;
         r = fn_8010C144(entry + 4, arg);
         if (r != 10 && r != 0) {
             found = fn_8010F5BC(self, *(unsigned int *)(entry + 0x94));
             if (found != 0) {
-                Node *node = *(Node **)(found + 0x2c);
-                if (r < 4) {
-                    if (r == 0 || r == 1 || r == 2 || r == 3) {
-                        switch (r) {
-                        case 0:
-                            node->state = 0;
-                            break;
-                        case 1:
-                            node->state = 4;
-                            break;
-                        case 2:
-                            node->state = 3;
-                            break;
-                        case 3:
-                            node->state = 0;
-                            break;
-                        }
-                    }
-                } else if (r == 4) {
+                node = *(Node **)(found + 0x2c);
+                switch (r) {
+                case 4:
                     node->state = 5;
-                } else if (r == 20) {
-                    if (r < 4) {
-                        node->state = 4;
-                    }
+                    break;
+                case 20:
+                    node->state = 4;
+                    break;
+                case 0:
+                case 3:
+                    node->state = 0;
+                    break;
+                case 1:
+                    node->state = 4;
+                    break;
+                case 2:
+                    node->state = 3;
+                    break;
                 }
                 fn_80073208(node->list);
                 fn_80073194(node->list);
@@ -84,13 +79,13 @@ void fn_8010F13C(char *self, void *arg)
     base = *(char **)(self + 0x30);
     i = 0;
     while (i < 0x5c) {
-        entry = base + i * 0x98;
+        entry = base;
         if (fn_8010BF58(entry + 4) == 1) {
-            Node *node = *(Node **)(self + 0x1038);
+            node = *(Node **)(self + 0x1038);
             if (node == 0) {
                 node = 0;
             } else {
-                *(unsigned int *)(self + 0x1038) = (unsigned int)node->next;
+                *(Node **)(self + 0x1038) = node->next;
             }
             if (node != 0) {
                 if (node->field38 <= *(unsigned int *)base) {
@@ -98,11 +93,11 @@ void fn_8010F13C(char *self, void *arg)
                     fn_8010B6F8(buf + 0x10);
                     fn_8010B818(buf, node->data);
                     fn_8010B818(buf + 0x10, node->data + 0x10);
-                    *(void **)(buf + 0x20) = (void *)node->key;
-                    *(unsigned short *)(buf + 0x24) = (unsigned short)*(short *)((char *)node->key + 0x30);
+                    *(unsigned int *)(buf + 0x20) = node->key;
+                    *(short *)(buf + 0x24) = *(short *)(node->key + 0x30);
                     if (fn_8010BB38(entry + 4, buf, self + 4, node->key) != 0) {
                         *(unsigned int *)(entry + 0x94) = node->key;
-                        node->pad4 = (void *)(entry + 4);
+                        node->field3c = (unsigned int)(entry + 4);
                         node->state = 1;
                         fn_8010F398((void **)(self + 0x1034), node);
                     } else {
