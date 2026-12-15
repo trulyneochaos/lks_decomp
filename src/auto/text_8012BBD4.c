@@ -43,7 +43,6 @@ extern "C" int fn_8012BBD4(Manager* self, void* a, void* b, void* d, void* e)
         } catch (...) {
             fn_8007347C(p, e);
             fn_803C7660(0, 0, 0);
-            for (;;) {}
         }
     }
     *(void**)(self->data + ofs + 8) = p;
