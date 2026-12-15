@@ -34,20 +34,35 @@ void fn_803C715C(void *a, void *b, void *c);
 int fn_803C6330(Rec *r);
 int __throw_catch_compare(void *a, void *b, void *c);
 
+static inline void FinishTok(char *self, UnkLoc *loc, char *p, int rel)
+{
+    char **out = (char **)(*(char **)(self + 0x288) + rel);
+    out[0] = *(char **)(self + 0x298);
+    out[1] = *(char **)(self + 0x294);
+    out[2] = *(char **)(self + 0x29c);
+    if (**(char **)(self + 0x294) == '*') {
+        out[3] = (char *)&out[4];
+        out[4] = **(char ***)(self + 0x298) + *(int *)(p + 16);
+    } else {
+        out[3] = *(char **)(self + 0x298) + *(int *)(p + 16);
+    }
+    fn_803C715C(self, (void *)loc->unk_14, loc->unk_04 + *(int *)(p + 8));
+}
+
 #pragma optimization_level 4
 #pragma optimize_for_size off
 #pragma use_lmw_stmw on
 void fn_803C7260(char *self)
 {
-    Rec r;
     UnkLoc loc;
+    Rec r;
     int offset, tmp;
     unsigned int op;
     char *p, **out;
 
     fn_803C6180(*(void **)(self + 0x290), &loc);
     if (!loc.unk_00)
-        terminate__3stdFv();
+        fn_803C5020();
     *(char **)(self + 0x288) = (*(unsigned short *)loc.unk_00 >> 4 & 1) ?
         *(char **)(self + 0x27c) : *(char **)(self + 0x284);
     if (!*(char **)(self + 0x294)) {
@@ -59,7 +74,7 @@ void fn_803C7260(char *self)
         for (;;) {
             switch ((unsigned char)op) {
             default:
-                terminate__3stdFv();
+                fn_803C5020();
                 break;
             case 0: case 2: case 3: case 4: case 5: case 6: case 7:
             case 8: case 9: case 10: case 11: case 12: case 15: case 16:
@@ -85,11 +100,11 @@ void fn_803C7260(char *self)
     for (;;) {
         switch ((unsigned char)op) {
         case 15:
-            if (!(signed char)__throw_catch_compare(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+            if (!(signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
                 goto next;
             goto found;
         case 16:
-            if (!(signed char)__throw_catch_compare(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
+            if (!(signed char)fn_803C5038(*(void **)(self + 0x294), *(void **)(r.f8 + 4), &offset))
                 goto next;
             goto found;
         case 14: {
@@ -99,7 +114,7 @@ void fn_803C7260(char *self)
             char *entry = list;
             int matched;
             for (i = 0; i < *(unsigned short *)(list + 2); entry += 4, i++)
-                if (TestAnon(type, entry, &tmp)) {
+                if ((signed char)fn_803C5038(type, *(void **)(entry + 12), &tmp)) {
                     matched = 1;
                     goto checked;
                 }
@@ -121,7 +136,7 @@ checked:
         case 8: case 9: case 10: case 11: case 12:
             break;
         default:
-            terminate__3stdFv();
+            fn_803C5020();
             goto found;
         }
 next:
