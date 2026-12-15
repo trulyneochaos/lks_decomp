@@ -961,7 +961,7 @@ extern int IOS_Open(const char *, int);
 extern void *__iosAlloc(int, unsigned, unsigned);
 typedef struct IpcReq_t { int pad[10]; int ack; } IpcReq_t;
 typedef struct IpcRespQ_t { unsigned a; unsigned b; unsigned idx; unsigned pad; IpcReq_t *arr[16]; } IpcRespQ_t;
-typedef struct IpcRelnch_t { int pad[1]; int f4; int pad2[10]; char thr[1]; } IpcRelnch_t;
+typedef struct IpcRelnch_t { int pad[1]; int f4; int pad2[9]; char thr[1]; } IpcRelnch_t;
 extern IpcRespQ_t __responses_8050FCA0;
 extern int __mailboxAck_80557278;
 extern int __relnchFl_80558320;
