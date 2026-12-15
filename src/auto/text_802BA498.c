@@ -78,13 +78,13 @@ void fn_802BA498(Unk802BA498* self, Vec4* color)
     fn_801AD530(m2, lbl_8055D8D4, lbl_8055D8D4, lbl_8055D8D4);
     fn_801AD418(m2, 30);
     fn_802B97FC(self->unk_0x40, 255, 255, 255, 255);
-    f3 = color->v[0];
-    f2 = color->v[1];
-    f1 = color->v[2];
-    f0 = color->v[3];
-    c2.v[0] = f3;
-    c2.v[1] = f2;
-    c2.v[2] = f1;
-    c2.v[3] = f0;
+    f0 = color->v[0];
+    f1 = color->v[1];
+    f2 = color->v[2];
+    f3 = color->v[3];
+    c2.v[0] = f0;
+    c2.v[1] = f1;
+    c2.v[2] = f2;
+    c2.v[3] = f3;
     fn_802B9810(self->unk_0x40, self->unk_0x8, self->unk_0x18, &c2);
 }
