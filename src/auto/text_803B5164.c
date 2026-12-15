@@ -905,6 +905,9 @@ int OSSwitchFiber(int (*fn)(void));
 
 void* memset(void* dst, int val, unsigned long n);
 extern char __clearAuxA;
+extern char __clearAuxB;
+extern char __clearAuxC;
+extern unsigned int __AXAuxCpuReadWritePosition;
 void OSClearContext(void* context);
 
 void OSInitContext(unsigned char* ctx, unsigned int srr0, unsigned int gpr1);
