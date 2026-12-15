@@ -997,10 +997,10 @@ extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int r
     }
 }
 
-void PSMTXConcat(const void *, const void *, void *);
-void PSMTXCopy(const void *, void *);
-void GXLoadPosMtxImm(const void *, unsigned int);
-void GXSetCurrentMtx(unsigned int);
+extern "C" void PSMTXConcat(const void *, const void *, void *);
+extern "C" void PSMTXCopy(const void *, void *);
+extern "C" void GXLoadPosMtxImm(const void *, unsigned int);
+extern "C" void GXSetCurrentMtx(unsigned int);
 #pragma cplusplus on
 extern "C" void fn_80443BE0(char *root, char *self)
 {
