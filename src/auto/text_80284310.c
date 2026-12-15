@@ -80,6 +80,10 @@ void fn_80284310(char *self, int flag) {
 }
 #pragma cplusplus on
 extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+struct SoundThreadLock80284310 {
+    SoundThreadLock80284310() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+    ~SoundThreadLock80284310() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
+};
 extern "C" void OSLockMutex(void *);
 extern "C" void OSUnlockMutex(void *);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
