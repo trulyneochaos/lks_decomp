@@ -13,7 +13,7 @@ extern void *lbl_805575DC;
 extern void *fn_800AEE70(void);
 extern void *fn_800B4654(void *, int);
 extern void *fn_800B3CE4(void *, int);
-extern char *fn_8011FB3C(void *);
+extern void *fn_8011FB3C();
 extern unsigned char fn_80115474(void *);
 extern void *fn_802D6990(void);
 extern unsigned char fn_802D6F74(void *, unsigned int, unsigned int);
@@ -21,11 +21,10 @@ int fn_801ED49C(int *args, int count)
 {
   char buf1[64];
   char buf2[64];
+  void *obj;
   int index;
   int valid;
-  void *obj;
-  int result;
-  unsigned char value;
+  unsigned char result;
 
   if (count != 3) {
     return 0;
@@ -42,7 +41,7 @@ int fn_801ED49C(int *args, int count)
     OSReport(lbl_80555040);
     index = 0;
   }
-  if (!fn_800B4654(fn_800AEE70(), index)) {
+  if (fn_800B4654(fn_800AEE70(), index) == 0) {
     OSReport(lbl_80473558 + 0x20, index);
     return 0;
   }
@@ -59,12 +58,11 @@ int fn_801ED49C(int *args, int count)
     OSReport(lbl_80555040);
     index = 0;
   }
-  if (!fn_800B3CE4(fn_800AEE70(), index)) {
+  if (fn_800B3CE4(fn_800AEE70(), index) == 0) {
     OSReport(lbl_80473558 + 0x3b, index);
     return 0;
   }
-  value = fn_80115474(obj);
-  result = fn_802D6F74(fn_802D6990(), (unsigned int)obj, value);
+  result = fn_802D6F74(fn_802D6990(), fn_80115474(obj), (unsigned int)obj);
   valid = 0;
   if (args[4] == 3) {
     if (args[5] != 0) {
@@ -73,7 +71,7 @@ int fn_801ED49C(int *args, int count)
   }
   if (valid) {
     if (*(int *)args[5] == 0) {
-      ((int *)args[5])[1] = result;
+      ((int *)args[5])[1] = (int)result;
     }
   }
   return 1;
