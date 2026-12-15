@@ -746,6 +746,36 @@ int __DBIsExceptionMarked(unsigned char ex);
 
 void DBPrintf(const char *fmt, ...);
 
+void __OSFPRInit(void)
+{
+    unsigned int msr;
+    unsigned int hid2;
+
+    msr = PPCMfmsr();
+    PPCMtmsr(msr | 0x2000);
+    hid2 = PPCMfhid2();
+    if ((hid2 >> 29) & 1) {
+        double zero[2] = { 0.0, 0.0 };
+        double one = 1.0;
+        double f0 = zero[0];
+        double f1 = f0, f2 = f0, f3 = f0, f4 = f0, f5 = f0, f6 = f0, f7 = f0;
+        double f8 = f0, f9 = f0, f10 = f0, f11 = f0, f12 = f0, f13 = f0, f14 = f0, f15 = f0;
+        double f16 = f0, f17 = f0, f18 = f0, f19 = f0, f20 = f0, f21 = f0, f22 = f0, f23 = f0;
+        double f24 = f0, f25 = f0, f26 = f0, f27 = f0, f28 = f0, f29 = f0, f30 = f0, f31 = f0;
+        double g1 = one, g2 = one, g3 = one, g4 = one, g5 = one, g6 = one, g7 = one;
+        double g8 = one, g9 = one, g10 = one, g11 = one, g12 = one, g13 = one, g14 = one, g15 = one;
+        double g16 = one, g17 = one, g18 = one, g19 = one, g20 = one, g21 = one, g22 = one, g23 = one;
+        double g24 = one, g25 = one, g26 = one, g27 = one, g23b = one, g28 = one, g29 = one, g30 = one, g31 = one;
+        __mtfsf(f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8 + f9 + g1 + g2 + g3 + g4 + g31 + g31 + g31 + g31 + g31);
+        (void)f16; (void)f17; (void)f18; (void)f19; (void)f20; (void)f21; (void)f22; (void)f23;
+        (void)f24; (void)f25; (void)f26; (void)f27; (void)f28; (void)f29; (void)f30; (void)f31;
+        (void)g5; (void)g6; (void)g7; (void)g8; (void)g9; (void)g10; (void)g11; (void)g12;
+        (void)g13; (void)g14; (void)g15; (void)g16; (void)g17; (void)g18; (void)g19; (void)g20;
+        (void)g21; (void)g22; (void)g23; (void)g24; (void)g25; (void)g26; (void)g27; (void)g23b;
+        (void)g28; (void)g29; (void)g30;
+    }
+}
+
 void __OSGetIOSRev(OSIOSRev *rev)
 {
     unsigned int a = lbl_80003140;
@@ -1729,24 +1759,32 @@ unsigned int GetFontCode(int font, unsigned short c)
         lo = c & 0xff;
         index = (hi - 0x88) * 0xbc;
         ok = 0;
-        if (lo >= 0x40 && lo <= 0xfc && lo != 0x7f)
-            ok = 1;
+        if (lo >= 0x40) {
+            if (lo <= 0xfc && lo != 0x7f)
+                ok = 1;
+        }
         if (!ok)
             return 0;
-        if (lo >= 0x40 && lo < 0x80)
-            ;
-        return index + (lo - 0x40) + 0x2be;
+        lo -= 0x40;
+        if (lo >= 0x40)
+            lo--;
+        return index + lo + 0x2be;
     }
     else if (c >= 0x8140 && c < 0x879e) {
         hi = (c >> 8) & 0xff;
         lo = c & 0xff;
         index = (hi - 0x81) * 0xbc;
         ok = 0;
-        if (lo >= 0x40 && lo <= 0xfc && lo != 0x7f)
-            ok = 1;
+        if (lo >= 0x40) {
+            if (lo <= 0xfc && lo != 0x7f)
+                ok = 1;
+        }
         if (!ok)
             return 0;
-        return Zenkaku2Code_804B30B0[index + (lo - 0x40)];
+        lo -= 0x40;
+        if (lo >= 0x40)
+            lo--;
+        return Zenkaku2Code_804B30B0[index + lo];
     }
     else if (c > 0x20 && c <= 0xff) {
         return c - 0x20;
@@ -1806,6 +1844,33 @@ unsigned short OSSetFontEncode(unsigned short encode)
             ParseString = ParseStringW;
     }
     return old;
+}
+
+typedef struct OSFontHeader OSFontHeader;
+extern char FontEncode_805570B0[];
+extern char ParseString_80557D90[];
+extern char FontDataSjjsisjPlaceholder[];
+unsigned int ReadFont(OSFontHeader* font, int sjis);
+unsigned int OSLoadFont(OSFontHeader* font, void* dst)
+{
+    unsigned short enc = *(unsigned short*)FontEncode_805570B0;
+    unsigned int size;
+
+    if (enc == 0xffff) {
+        switch (*(int*)0x800000CC) {
+        case 0:
+            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            *(unsigned short*)FontEncode_805570B0 = enc;
+            break;
+        case 1:
+        case 2:
+        default:
+            enc = 0;
+            *(unsigned short*)FontEncode_805570B0 = enc;
+            break;
+        }
+    }
+    return 0;
 }
 
 extern unsigned short* FontDataAnsi_80557D9C;
