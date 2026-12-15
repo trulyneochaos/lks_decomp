@@ -1367,7 +1367,6 @@ extern char lbl_804F6A00[];
 extern BootInfo *bootInfo_80557F08;
 extern DVDCommandBlock2 BB2_804F6A00;
 void cbForStateReadingFST(void);
-extern void (*states_804F6A00[])(void);
 extern char lbl_804C0248[];
 extern char lbl_80557114[];
 extern unsigned int NumInternalRetry;
