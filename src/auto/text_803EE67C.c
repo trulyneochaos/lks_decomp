@@ -3608,7 +3608,6 @@ unsigned char _WUDGetLinkNumber(void);
 #pragma global_optimizer off
 void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
 
-void bta_hta_dummy_never_used(void);
 void bta_hh_co_open(unsigned char handle, unsigned char subClass, unsigned short attrMask, unsigned char appId);
 
 void bta_hh_co_close(void);
