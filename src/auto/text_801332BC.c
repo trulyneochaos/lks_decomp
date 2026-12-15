@@ -44,7 +44,7 @@ typedef struct Unk801332BC_Ctl {
 } Unk801332BC_Ctl;
 
 typedef struct Unk801332BC {
-    unsigned char pad[4];
+    unsigned char pad[8];
     void *ctx;
     unsigned char pad1[4];
     void *unk10;
