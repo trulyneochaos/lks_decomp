@@ -21,6 +21,7 @@ typedef struct {
     Vec_80342D54 pos;
     Vec_80342D54 rot;
     Vec_80342D54 pad4;
+    Vec_80342D54 pad5;
     int version;
 } Obj_80342D54;
 
@@ -48,6 +49,9 @@ void fn_80342D54(Obj_80342D54 *obj)
     tmp[2] = tmp[2] * (2.5f / obj->sca.z);
 
     fn_8004BDB4(z, (float *)&obj->pos);
+    z[0] = obj->pos.x / obj->sca.x;
+    z[1] = obj->pos.y / obj->sca.y;
+    z[2] = obj->pos.z / obj->sca.z;
     fn_8004BFF4(tmp, tmp, z);
     fn_8004BFF4(tmp, tmp, &zero);
     PSMTXRotRad(&mtx, 0x78, 0.1f);
