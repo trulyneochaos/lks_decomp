@@ -294,6 +294,9 @@ void stateReady(void);
 void cbForStateError();
 void cbForPrepareCoverRegister(void);
 extern volatile unsigned int CommandInfoCounter_80557E80;
+void __DVDStoreErrorCode(unsigned int, void (*)(void));
+void cbForUnrecoveredErrorRetry(unsigned int);
+void DVDLowRequestError(void (*)(void));
 void DVDLowStopMotor(int, int, void (*)(void));
 int DVDLowSetSpinupFlag(int);
 void DVDLowReset(void (*)(void));
@@ -2365,15 +2368,9 @@ void cbForStateCoverClosed(unsigned int intType)
 
 void cbForPrepareCoverRegister(void)
 {
-    extern unsigned int CurrCommand_80557F04;
     extern int ChangedDisc_80557EB0;
-    extern int MotorState_80557EF0;
-    extern unsigned int executing_80557F10;
     extern unsigned int ResumeFromHere_80557E94;
     extern int PreparingCover;
-    extern char CoverAlarm_804F6A80[];
-    extern unsigned int WaitingForCoverClose_80557EA8;
-    extern unsigned int WaitingForCoverOpen_80557EA4;
 
     PreparingCover = 0;
     if (WaitingForCoverClose_80557EA8 != 0) {
