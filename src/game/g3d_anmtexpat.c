@@ -48,6 +48,17 @@ typedef struct G3dObj {
 // --- auto/text_80301828.c
 #pragma push
 extern char lbl_80489D78[];
+int fn_803011A4(unsigned char *self, int matId)
+{
+    if (!IsValidPtrAT(self)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3b, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    if (matId >= *(int *)(self + 0x10)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x3c, lbl_80489DFF + 0x45, (const char *)matId);
+    }
+    return (*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) & 0x4000) != 0;
+}
+
 const char* fn_803017F8(G3dObj* pObj) {
     G3dObj vObj = *pObj;
     return (*vObj.mpVt->GetTypeName)(pObj) + 4;
@@ -285,7 +296,18 @@ struct G3dChild {
 
 // --- auto/text_8030306C.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void fn_80301450(void *p);
+struct G3dObjVtDes {
+    char pad[0x34];
+    void (*dtor)(void *pThis, int flag);
+};
+struct G3dObjDes {
+    struct G3dObjVtDes *mpVt;
+};
 #pragma pop
 
 // --- auto/text_803031C4.c
