@@ -182,7 +182,7 @@ typedef struct {
     unsigned char (*conn_req_cb)(void *, void *);
     unsigned char pad1938[0x42];
     unsigned char sec_req_enable;
-    unsigned char pad197b[0xe45];
+    unsigned char pad197b[0xe39];
     unsigned char req_bda[6];
     unsigned char req_dc[3];
     unsigned char pad27bd[3];
@@ -2896,8 +2896,8 @@ void btu_hcif_cmd_timeout(void)
         e = q + *(unsigned short *)(q + 4);
         opcode = e[8] + (e[9] << 8);
         ((void (*)(int, char *, int))LogMsg_1)(0x70001, lbl_804CB318, opcode);
-        if (opcode == 0xd || (opcode >= 0x401 && opcode <= 0x405) ||
-            (opcode >= 0x801 && opcode <= 0x802) || opcode == 0x419) {
+        if (opcode == 0x419 || opcode == 0x401 || opcode == 0xd || opcode == 0x405 ||
+            opcode == 0x801 || opcode == 0x802) {
             status[0] = 31;
             ((void (*)(int, unsigned char *, int))btu_hcif_hdl_command_complete)(opcode, status, 1);
         } else {
