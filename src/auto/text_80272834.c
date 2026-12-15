@@ -93,25 +93,6 @@ typedef struct MultiParams {
     InitParams p4;
 } MultiParams;
 
-typedef struct EvenParams {
-    f32 f0;
-    f32 f4;
-    u32 a8;
-    u32 ac;
-    f32 f10;
-    f32 f14;
-    u32 a18;
-    u32 a1c;
-    f32 f20;
-    f32 f24;
-    u32 a28;
-    u32 a40;
-    f32 f30;
-    f32 f34;
-    u32 a38;
-    u32 a3c;
-} EvenParams;
-
 typedef struct AxMgrBase3 {
     u32 pad[3];
     LinkList list;      /* 0xc */
