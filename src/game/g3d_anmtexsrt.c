@@ -785,6 +785,9 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *m
 extern char lbl_8048A4CF[];
 typedef unsigned long u32;
 #pragma inline_depth off
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 static inline int IsValidPtrIfZ(const void *p)
 {
     u32 v = (u32)p;
