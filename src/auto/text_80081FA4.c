@@ -30,10 +30,35 @@ struct CBase {
 };
 struct Obj {
     CBase *vtable;
-    char pad[0x28];
+    char pad[4];
+    unsigned char f4;
+    char pad2[0x1f];
     NodeOver over;
     NodeBig big[8];
     CBase *vtable2;
 };
 extern float lbl_80558AC8;
 extern "C" void *lbl_804985C0[];
+
+extern "C" Obj *fn_80081FA4(Obj *self)
+{
+    int i;
+    if ((char *)&self->over < (char *)&self->big[8]) {
+        NodeBig *p = (NodeBig *)&self->over;
+        NodeBig *end = &self->big[8];
+        for (; p < end; p++) {
+            p->f0 = 0;
+            p->f20 = -1;
+            p->f24 = lbl_80558AC8;
+            p->f28 = 0;
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        self->big[i].f0 = 0;
+        self->big[i].f20 = -1;
+        self->big[i].f24 = lbl_80558AC8;
+    }
+    self->vtable2 = (CBase *)lbl_804985C0;
+    self->vtable2->vc();
+    return self;
+}
