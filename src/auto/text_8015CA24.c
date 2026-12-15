@@ -6,7 +6,7 @@ typedef unsigned int u32;
 extern char *lbl_80557828;
 extern char lbl_804D9398[];
 extern const char lbl_804985B0[], lbl_8049858C[];
-extern const char *lbl_80555B74[];
+extern const char *const lbl_80555B74[];
 extern const float lbl_8055AA98, lbl_8055AA9C;
 extern int sprintf(char *, const char *, ...);
 extern void *fn_8023976C(void);
