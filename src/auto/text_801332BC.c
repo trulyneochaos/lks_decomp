@@ -22,13 +22,17 @@ typedef struct Unk801332BC_Node {
     void *next;
 } Unk801332BC_Node;
 
-typedef struct Unk801332BC_Slot {
-    unsigned short unk0;
-    unsigned short unk2;
+typedef struct Unk801332BC_Obj {
+    void *vtable;
+} Unk801332BC_Obj;
+
+typedef struct Unk801332BC_Vt {
+    void *unk0;
     void *unk4;
     void *unk8;
     void *unkc;
-} Unk801332BC_Slot;
+    int (*unk10)(void *self);
+} Unk801332BC_Vt;
 
 typedef struct Unk801332BC {
     unsigned char pad[4];
@@ -37,27 +41,21 @@ typedef struct Unk801332BC {
     void *unk10;
     unsigned char buf[0xe0];
     Unk801332BC_Node *unkf4;
-    unsigned char buf0[0x14];
-    unsigned short unk108;
+    unsigned char buf2[0x14];
+    short unk108;
     unsigned char pad3[2];
-    unsigned short unk11c;
-    unsigned char pad4[4];
+    short unk10c;
+    unsigned char pad4[8];
+    short unk118;
+    unsigned char pad5[2];
+    short unk11c;
+    unsigned char pad6[2];
+    unsigned char unk120;
+    unsigned char pad7[3];
     unsigned char unk124;
-    unsigned char pad5[3];
-    Unk801332BC_Slot *unk128;
+    unsigned char pad8[3];
+    void *unk128;
 } Unk801332BC;
-
-typedef struct Unk801332BC_Base {
-    int (*run)(Unk801332BC *self);
-    void (*stop)(Unk801332BC *self, int arg);
-    void (*unk8)(Unk801332BC *self);
-    void (*unkc)(Unk801332BC *self);
-    void (*unk10)(Unk801332BC *self, int arg);
-} Unk801332BC_Base;
-
-typedef struct Unk801332BC_Obj {
-    void *vtable;
-} Unk801332BC_Obj;
 
 extern void OSReport(const char *, ...);
 extern char lbl_80466E70[];
@@ -66,17 +64,24 @@ unsigned short fn_80132240(void *p, unsigned short idx);
 int fn_801332BC(Unk801332BC *self)
 {
     Unk801332BC_Node *cur;
+    unsigned short id;
+    Unk801332BC_Vt *vt;
+    int r;
 
     cur = self->unkf4;
     if (cur == 0) {
         return 0;
     }
-    if (cur->a == 0xffff) {
+    id = cur->a;
+    if (id == 0xffff) {
         OSReport(lbl_80466E70 + 0x43);
-        OSReport(lbl_80466E70 + 0x6f, cur->a);
-        OSReport(lbl_80466E70 + 0x80, ((int (*)(void))**(void ***)self->ctx)());
+        OSReport(lbl_80466E70 + 0x6f, id);
+        vt = *(Unk801332BC_Vt **)self->ctx;
+        r = vt->unk10(self->ctx);
+        OSReport(lbl_80466E70 + 0x80, r);
     } else {
-        self->unk108 = cur->a;
+        self->unk108 = id;
+        self->unk118 = id;
         self->unk11c = 0;
         self->unk124 = 1;
         self->unk128 = cur->arg;
