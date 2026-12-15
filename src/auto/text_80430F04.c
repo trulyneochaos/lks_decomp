@@ -3528,8 +3528,9 @@ int fn_80432328(unsigned char *self, float f1, float f2)
     unsigned char *obj;
     int r;
     float pos[4];
-    float m[16];
     float v1[4];
+    float out[4];
+    float m[16];
     float v2[4];
 
     obj = *(unsigned char **)(self + 0x28);
