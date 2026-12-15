@@ -107,7 +107,6 @@ extern char NandInfo[];
 extern char NandCb[];
 extern int NextOffset;
 extern void (*Callback)(int, int);
-extern void DCFlushRange(void*, unsigned int);
 extern int NANDWriteAsync(char*, char*, unsigned int, void*, char*);
 extern int NANDCloseAsync(char*, void*, char*);
 extern void cbForNandWrite(void);
@@ -1275,6 +1274,46 @@ void* OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align)
     return ptr;
 }
 
+extern void* memcpy(void*, const void*, unsigned long);
+extern void __AIClockInit(int);
+extern unsigned char DSPInitCode_804B2708[];
+void __OSInitAudioSystem(void)
+{
+    volatile unsigned short* dsp = (volatile unsigned short*)0xCC005000;
+    unsigned int start;
+    unsigned short status;
+
+    if (__OSInIPL == 0) {
+        __AIClockInit(1);
+        memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
+        memcpy((void*)0x81000000, DSPInitCode_804B2708, 0x80);
+        DCFlushRange((void*)0x81000000, 0x80);
+        dsp[9] = 0x43;
+        dsp[5] = 0x8ac;
+        dsp[5] |= 1;
+        while (dsp[5] & 1) {}
+        dsp[0] = 0;
+        while ((((unsigned int)dsp[2] << 16) | dsp[3]) & 0x80000000) {}
+        dsp[0x10] = 0;
+        dsp[0x12] = 0x100;
+        dsp[0x14] = 0x20;
+        dsp[0x10] = 0;
+        dsp[0] = 0;
+        while (dsp[2] & 0x400) {}
+        dsp[5] |= 1;
+        while (dsp[5] & 1) {}
+        while (dsp[2] & 0x100) {}
+        dsp[5] &= ~0x20;
+        dsp[5] &= ~0x10;
+        dsp[5] &= ~0x8;
+        dsp[5] &= ~0x4;
+        dsp[5] &= ~0x2;
+        dsp[5] &= ~0x1;
+        while (dsp[5] & 1) {}
+        memcpy((void*)0x81000000, (void*)(OSGetArenaHi() - 0x80), 0x80);
+    }
+}
+
 extern unsigned int OSGetTick( void );
 void __OSStopAudioSystem(void)
 {
@@ -2051,6 +2090,52 @@ unsigned int GetFontCode(int font, unsigned short c)
         return c - 0x20;
     }
     return 0;
+}
+
+void Decode(void *p0, unsigned char *d, unsigned int size)
+{
+    unsigned int val;
+    unsigned int tmp;
+    unsigned int count;
+    unsigned int cnt;
+    unsigned int i;
+    unsigned char *s;
+    unsigned char *p = p0;
+
+    s = *(unsigned char **)(p + 0x14);
+    for (i = 0; i < size; i++) {
+        cnt = 0;
+        while (cnt == 0) {
+            val = *(unsigned int *)(p + 0x10);
+            *(unsigned int *)(p + 0x10) += 4;
+            cnt = 32;
+            if (val & 0x80000000) {
+                d[i] = *s++;
+                break;
+            }
+            {
+                unsigned short h = *(unsigned short *)(p + *(unsigned int *)(p + 4));
+                *(unsigned int *)(p + 4) += 2;
+                tmp = (h >> 12) & 0xF;
+                count = h & 0xFFF;
+                if (tmp == 0) {
+                    tmp = *s++ + 0x12;
+                } else {
+                    tmp += 2;
+                }
+                if (tmp > 0) {
+                    unsigned int n = count - i;
+                    unsigned int j;
+                    for (j = 0; j < tmp; j++) {
+                        d[i + j] = d[n + j];
+                    }
+                    i += tmp - 1;
+                }
+            }
+            val <<= 1;
+            cnt--;
+        }
+    }
 }
 
 #pragma global_optimizer reset
