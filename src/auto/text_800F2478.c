@@ -25,3 +25,61 @@ typedef struct F2478Obj F2478Obj;
 typedef struct F2478Entry F2478Entry;
 typedef struct F2478TlutObj F2478TlutObj;
 typedef struct F2478Sprites F2478Sprites;
+
+extern void *fn_8007342C(unsigned int, void *);
+extern void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
+extern void fn_803C7660(void *, void *, void *);
+extern int fn_803322C4(void *);
+extern int fn_80330CC4(void *);
+extern int fn_80330CC0(void *, int);
+extern void Panic(const char *file, int line, const char *fmt, const char *a, const char *b, ...);
+extern char lbl_8049BE18[];
+extern char lbl_8049BDFC[];
+extern char lbl_8049BE48[];
+extern char lbl_8049BE2C[];
+extern char lbl_80555750[];
+extern char lbl_80555738[];
+extern char lbl_8055573C[];
+extern void GXInitTlutObj(unsigned char *, void *, int, unsigned short);
+extern void fn_800F2654(void *);
+extern void fn_8007351C(void *, void *);
+int fn_800F2478(F2478Obj *self, void *heap)
+{
+    F2478Entry **arr;
+    int i, count;
+    F2478Sprites *sp;
+    F2478TlutObj *sp2;
+
+    if (fn_803322C4(&self->unk_8) == 0) {
+        return 0;
+    }
+    count = fn_80330CC4(&self->unk_8);
+    self->count = count;
+    arr = (F2478Entry **)fn_8007342C(count * 0x10 + 0x10, heap);
+    if (arr != 0) {
+        __construct_new_array(arr, fn_800F2654, 0, 0x10, count);
+    }
+    fn_803C7660(0, 0, 0);
+    self->unk_18 = arr;
+    for (i = 0; i < self->count; i++) {
+        arr[i * 2] = (F2478Entry *)fn_80330CC0(&self->unk_8, i);
+        if (arr[i * 2] == 0) {
+            Panic(lbl_8049BE18, 0x2a, lbl_8049BDFC, lbl_80555750, lbl_8055573C);
+        }
+        if (*(int *)((unsigned char *)arr[i * 2] + 0x10) != 0) {
+            sp = (F2478Sprites *)((unsigned char *)arr[i * 2] + *(int *)((unsigned char *)arr[i * 2] + 0x10));
+        } else {
+            sp = 0;
+        }
+        if (arr[i * 2] == 0) {
+            Panic(lbl_8049BE48, 0x2a, lbl_8049BE2C, lbl_80555750, lbl_80555738);
+        }
+        sp2 = (F2478TlutObj *)arr[i * 2];
+        if (arr[i * 2] == 0) {
+            Panic(lbl_8049BE48, 0x2a, lbl_8049BE2C, lbl_80555750, lbl_80555738);
+        }
+        GXInitTlutObj((unsigned char *)&arr[i * 2] + 4, sp, (int)sp2->unk_0,
+                      *(unsigned short *)((unsigned char *)arr[i * 2] + 0x1c));
+    }
+    return 1;
+}
