@@ -4,6 +4,34 @@
 extern int lbl_804F0C2C[];
 extern int lbl_804F0CBC[];
 extern char lbl_804F0BA8[];
+typedef struct Vec {
+    unsigned int count;
+    unsigned int *data;
+    unsigned int cap;
+} Vec;
+static inline void vec_remove(Vec *v, unsigned int val)
+{
+    int idx = -1;
+    unsigned int i;
+    for (i = 0; i < v->count; i++) {
+        if (v->data[i] == val) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx < 0)
+        return;
+    if ((unsigned int)idx >= v->count)
+        return;
+    {
+        unsigned int *p = v->data + idx;
+        for (i = idx; i < v->count - 1; i++) {
+            *p = p[1];
+            p++;
+        }
+    }
+    v->count = v->count - 1;
+}
 typedef struct N { int v; struct N *next; } N;
 static inline void N_init(N *n, void *next)
 {
