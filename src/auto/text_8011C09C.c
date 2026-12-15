@@ -2,9 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern char *strcpy(char *, const char *);
 extern int fn_8011BDCC();
-extern char lbl_80557568[];
-
-extern char lbl_80557568[];
+extern void *lbl_80557568;
 extern char lbl_804663A4[];
 extern float lbl_8055A410;
 extern float lbl_805556C0;
@@ -50,10 +48,11 @@ void fn_8011C09C(Obj8011C09C *self, int a2, int a3, int a4)
 {
     void *o;
     void *v;
+    float *f;
 
-    fn_8011BDCC((char *)self);
-    self->i688 = a2;
-    self->i684 = 1000;
+    fn_8011BDCC((char *)self, a2);
+    *(int *)((char *)self + 0x288) = a2;
+    *(int *)((char *)self + 0x37c) = 1000;
     o = fn_8005631C(lbl_80557568, a2);
     self->field10 = o;
     if (o != 0)
@@ -69,8 +68,8 @@ void fn_8011C09C(Obj8011C09C *self, int a2, int a3, int a4)
             *(int *)((char *)v + 0x30) = 2;
             v = (*(void *(**)(void *))(*(char **)self->field10 + 0x8c))(self->field10);
             *(int *)((char *)v + 0x34) = 1;
-            v = (*(void *(**)(void *))(*(char **)self->field10 + 0x8c))(self->field10);
-            *(float *)((char *)v + 0x38) = lbl_805556C0;
+            f = (float *)(*(void *(**)(void *))(*(char **)self->field10 + 0x8c))(self->field10);
+            *(float *)((char *)f + 0x38) = lbl_805556C0;
         }
     }
     else
@@ -80,19 +79,19 @@ void fn_8011C09C(Obj8011C09C *self, int a2, int a3, int a4)
     self->state = 2;
     fn_800EC560((char *)self, a3);
     fn_800EC4A0((char *)self, *(void **)((char *)self + 0x63c), 1);
-    self->f328 = lbl_8055A414;
-    self->f32c = lbl_8055A418;
+    *(float *)((char *)self + 0x328) = lbl_8055A414;
+    *(float *)((char *)self + 0x32c) = lbl_8055A418;
     strcpy((char *)self + 0x330, lbl_804663A4);
-    self->f350 = lbl_8055A41C;
-    self->f354 = lbl_8055A420;
+    *(float *)((char *)self + 0x350) = lbl_8055A41C;
+    *(float *)((char *)self + 0x354) = lbl_8055A420;
     strcpy((char *)self + 0x358, lbl_804663A4 + 5);
-    self->f21c = lbl_8055A424;
+    *(float *)((char *)self + 0x21c) = lbl_8055A424;
     if (a4 != 0)
     {
         fn_8012299C((int *)((char *)self + 0x2c), *(int *)a4, *(int *)(a4 + 4));
         fn_801229B0((int *)((char *)self + 0x2c), 0);
     }
-    self->b680 = 1;
-    self->i684 = 2;
+    *(char *)((char *)self + 0x680) = 1;
+    *(int *)((char *)self + 0x284) = 2;
     *(char *)((char *)self + 0x384) = -1;
 }
