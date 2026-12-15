@@ -29,6 +29,8 @@ float fn_8007235C(float);
 
 extern "C" int fn_80230AF0(int a, int b, int c)
 {
+    void *g;
+    void *t;
     VObj80230AF0 *o;
     char *p;
     char *q;
@@ -37,8 +39,6 @@ extern "C" int fn_80230AF0(int a, int b, int c)
     int tmp[5];
     float v2[3];
     float v1[3];
-    void *t;
-    void *g;
     int h;
 
     t = fn_8015371C(a);
