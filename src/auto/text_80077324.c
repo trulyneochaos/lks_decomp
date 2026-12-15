@@ -26,20 +26,21 @@ typedef struct {
     int unk14;
     int unk18;
     char *stk;
-    char unk20[4];
-    char unk124[0x100];
-    char unk224[0x100];
+    char unk20[0x104];
 } Machine;
 
 void fn_80077324(Machine* this, int* arg)
 {
     Var* v;
+    Var* top;
     int r0;
     int idx;
-    double oneD = 0.0;
-    Var t;
-    int zero = 0;
+    int n = arg[1];
+    int m = arg[2];
+    Var zero;
 
+    zero.type = 0;
+    zero.v.i = 0;
     if (this->cur > this->base + (this->unk18 << 3)) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xdd);
         if (this->unk14 != 0) {
@@ -52,20 +53,22 @@ void fn_80077324(Machine* this, int* arg)
     }
     this->cur -= 8;
     v = (Var*)this->cur;
-    t.type = zero;
-    t.v.i = zero;
-    *v = t;
-    t = *v;
-    if (t.type == 1) {
-        r0 = !(oneD == oneD);
+    *v = zero;
+    top = (Var*)this->cur;
+    if (top->type == 0) {
+        r0 = (top->v.i != 0);
+    } else if (top->type == 1) {
+        r0 = 1;
     } else {
-        r0 = (t.v.i != 0);
+        r0 = 0;
     }
-    if (arg[1] == 0) {
-        if (r0 != 0) return;
+    if (m == 0) {
+        if (r0 != 0) goto done;
     } else {
-        if (r0 == 0) return;
+        if (r0 == 0) goto done;
     }
     idx = *arg;
     this->stk = (char*)this->unk10 + lbl_8045F54C[idx];
+done:
+    if (n == 0) return;
 }
