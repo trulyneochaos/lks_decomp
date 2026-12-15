@@ -10,6 +10,12 @@ typedef struct {
 extern Unk_804F72A0_600 lbl_804F72A0_600[];
 void __OSFPRInit(void);
 void OSReport(const char *, ...);
+extern volatile int RunQueueBits_80557DD8;
+extern volatile int RunQueueHint_80557DD4;
+extern char RunQueue_804F1410[];
+extern void UnsetRun(char *thread);
+extern int SelectThread(int);
+extern int __OSGetEffectivePriority(char *thread);
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
