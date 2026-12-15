@@ -41,13 +41,13 @@ extern void DCZeroRange(void*, unsigned int);
 #define ClearMEM2Area(p, s) \
     do { \
         char* end; \
-        unsigned int sz = (unsigned int)(s); \
-        if ((unsigned long)(s) > 4) { \
-            end = (char*)(p) + ((unsigned long)(s) - 4); \
+        unsigned long sz = (unsigned long)(s); \
+        if (sz > 4) { \
+            end = (char*)(p) + (sz - 4); \
         } else { \
             end = (char*)(p); \
         } \
-        DCZeroRange((char*)(p), sz); \
+        DCZeroRange((char*)(p), (unsigned int)sz); \
         DCFlushRange(end, 4); \
     } while (0)
 
