@@ -4,8 +4,6 @@
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus on
 struct G3dChild {
-    virtual void unk00() = 0;
-    virtual void unk04() = 0;
     virtual void unk08() = 0;
     virtual void unk0C() = 0;
     virtual void unk10() = 0;
