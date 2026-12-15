@@ -254,7 +254,6 @@ extern void MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ3
 extern void fn_8037FE34(float, float, float, void *);
 extern void PSMTXConcat(const void *, const void *, void *);
 extern void fn_8037FFA0(void *, const void *, const void *);
-#pragma optimize_for_size on
 
 void fn_803717D4(char *self, void *out)
 {
