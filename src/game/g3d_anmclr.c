@@ -79,15 +79,11 @@ extern char lbl_80488F9C[];
 #pragma use_lmw_stmw on
 unsigned long fn_802FA3EC(const void *self, int idx)
 {
-    unsigned short tmp;
-    unsigned short val;
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x36, lbl_80488FE7 + 0xf, self);
     if (idx > *(int *)((char *)self + 0x10) - 1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x37, lbl_80488FE7 + 0x42, idx);
-    tmp = (*(unsigned short **)((char *)self + 0x14))[idx];
-    val = tmp;
-    return val == 0;
+    return (unsigned short)((*(unsigned short **)((char *)self + 0x14))[idx]) == 0;
 }
 typedef unsigned short u16;
 void fn_802FA544(u8 *self)
@@ -131,11 +127,22 @@ void *fn_802FA958(void)
 {
     return lbl_80488F88;
 }
+
+extern void fn_8045BED0(const char *file, int line, const char *msg, ...);
+int fn_802FA964(unsigned char *self, int arg)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x6a, lbl_80488FE7 + 0xf, self);
+    fn_8045BED0(lbl_80488FE7, 0x70, lbl_80488FE7 + 0xfc, arg,
+                ((const char *(*)(unsigned char *))(*(void ***)self)[6])(self));
+    return 0;
+}
+
 #pragma pop
 
 // --- auto/text_802FA964.c
 #pragma push
-
+#pragma use_lmw_stmw on
 #pragma pop
 
 // --- auto/text_802FAAB0.c
