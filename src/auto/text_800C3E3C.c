@@ -3,10 +3,7 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern char lbl_80557568[];
-#pragma sda_rel off
-
-extern char lbl_80557568[];
+extern void *lbl_80557568;
 extern char lbl_8046361D[];
 extern char lbl_804D8578[];
 extern void *fn_801C7C0C(void);
