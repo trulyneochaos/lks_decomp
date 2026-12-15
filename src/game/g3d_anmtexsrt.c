@@ -803,7 +803,6 @@ typedef unsigned long u32;
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 static inline int IsValidPtrIfZ(const void *p)
 {
     u32 v = (u32)p;
