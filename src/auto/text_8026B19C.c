@@ -22,14 +22,20 @@ void fn_8026B19C(char *self)
     char *p;
     char *o;
     int i;
-    int found = 0;
+    int found;
 
+    found = 0;
     o = (char *)fn_80122A28(self, 2, 2);
-    p = o - 0xc;
-    if (p == 0) {
+    if (o != 0) {
+        o = o - 0xc;
+    } else {
+        o = 0;
+    }
+    if (o == 0) {
         fn_801703C8(self, 0);
         return;
     }
+    p = o;
     fn_80166494(&q);
     fn_80166494(&q);
     fn_80166494(&q);
