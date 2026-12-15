@@ -28,7 +28,7 @@ typedef struct AutoInterruptLock {
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 static inline AutoInterruptLock *AutoInterruptLock_ctor(AutoInterruptLock *l) {
-    l->mIntrStatus = OSDisableInterrupts();
+    OSDisableInterrupts();
     return l;
 }
 extern char lbl_804AAADC[];
