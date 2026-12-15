@@ -19,6 +19,8 @@ extern char lbl_804D6D8C[];
 extern char lbl_8045E9A7[];
 extern unsigned char lbl_805575AD;
 extern int lbl_805575B0;
+extern void __mtspr(int, unsigned int);
+#pragma intrinsic __mtspr
 void fn_80063F74(void)
 {
     char buf[0x40];
