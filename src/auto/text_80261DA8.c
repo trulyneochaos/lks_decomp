@@ -37,10 +37,9 @@ static inline int has_valid(char *o)
         }
         if (found != 0) {
             r = fn_8023146C(o + 0x5ec);
-            ret = r != (unsigned short)0xffff;
-        } else {
-            ret = 0;
+            return r != (unsigned short)0xffff;
         }
+        ret = 0;
     }
     return ret;
 }
