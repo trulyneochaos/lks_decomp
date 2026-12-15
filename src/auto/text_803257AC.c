@@ -54,6 +54,13 @@ typedef struct
 
 typedef struct
 {
+    unsigned char coord;
+    unsigned char pad[3];
+    unsigned char texMtxIdx;
+} GenTexCoordEntry2;
+
+typedef struct
+{
     unsigned short scaleS;
     unsigned short scaleT;
 } TexCoordScale;
