@@ -52,6 +52,7 @@ extern "C" Nw4rPaneType *lbl_80554218[];
 class LayoutObj {
 public:
     virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    Nw4rPaneType *type();
 };
 class Returned {
 public:
@@ -542,6 +543,33 @@ void fn_8043F628(float *out, unsigned char *src)
         out[3] = *(float *)(src + 0x1c);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8043F694(char *self, int val)
+{
+    DispatchObject **slot;
+    DispatchObject *o;
+    Returned *r;
+
+    slot = (DispatchObject **)(self + 0x10);
+    o = *slot;
+    r = o->slot20(0);
+    if (r != 0)
+        r->unk_0xE = (val == 0);
+    if (*slot != 0) {
+        void **node = *(void ***)(self + 0x14);
+        void **end = (void **)(self + 0x14);
+        while (node != end) {
+            o = *(DispatchObject **)(node - 1);
+            node = (void **)*node;
+            r = o->slot20(0);
+            if (r != 0)
+                r->unk_0xE = (val == 0);
+        }
+    }
+    memset(self, 0, 4);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" float fn_80447F48(float x);
