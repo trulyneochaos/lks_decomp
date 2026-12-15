@@ -1250,31 +1250,151 @@ void __OSPlayTimeRebootCallback(void);
 extern int ESP_GetTicketViews(unsigned int, unsigned int, int, unsigned int *);
 extern int NANDSecretGetUsage(char *, unsigned int *, unsigned int *);
 extern char lbl_804BFEC0[];
-int __OSCheckTmdSysVersion(int param_1)
+typedef unsigned long long ESTitleId;
+int NANDGetHomeDir();
+int NANDGetStatus();
+unsigned char OSGetAppType();
+unsigned int OSGetConsoleType();
+unsigned int DVDGetCurrentDiskID();
+int sprintf(char *, const char *, ...);
+extern char lbl_804BFEA8[];
+int __OSCheckCompanyCode(unsigned long long titleId, int diskApp)
 {
-    unsigned int a;
-    unsigned int b;
-    unsigned int c;
-    char buf[128];
-    unsigned int v1;
-    unsigned int v2;
+    char path[128];
+    char status[16];
+    unsigned int hi;
+    unsigned int lo;
+    unsigned int diskId;
+    int restore;
 
-    a = 0;
-    b = 0;
-    c = 0;
-    v2 = *(unsigned int *)(param_1 + 8);
-    v1 = *(unsigned int *)(param_1 + 4);
-    if (ESP_GetTicketViews(v1, v2, 0, &a) == 0 && a == 1) {
-        sprintf(buf, lbl_804BFEC0, v1, v2);
-        if (NANDSecretGetUsage(buf, &b, &c) == 0) {
-            if (c > 2) {
-                return 1;
+    hi = (unsigned int)(titleId >> 32);
+    lo = (unsigned int)titleId;
+    if (NANDGetHomeDir(path) != 0) {
+        return 0;
+    }
+    if (NANDGetStatus(status) != 0) {
+        return 0;
+    }
+    diskId = *(unsigned short *)(status + 4);
+    if (diskId == 2) {
+        restore = OSGetAppType();
+        if ((unsigned char)restore == 0x80 && (OSGetConsoleType() & 0xF0000000) == 0x10000000) {
+            diskId = *(unsigned short *)((char *)DVDGetCurrentDiskID() + 4);
+            if (diskApp != 0) {
+                diskId = *(unsigned short *)((char *)DVDGetCurrentDiskID() + 4);
             }
+            sprintf(path, lbl_804BFEA8, hi, lo);
+            if (NANDGetStatus(status) != 0) {
+                return 0;
+            }
+            return (*(unsigned short *)(status + 4) == diskId);
         }
     }
     return 0;
 }
 
+int __OSCheckTmdSysVersion(void *param_1)
+{
+    unsigned int views;
+    unsigned int blocks;
+    unsigned int inodes;
+    char path[128];
+    unsigned int hi;
+    unsigned int lo;
+
+    hi = 0;
+    views = 0;
+    blocks = 0;
+    inodes = 0;
+    hi = *(unsigned int *)((char *)param_1 + 4);
+    lo = *(unsigned int *)((char *)param_1 + 8);
+    if (ESP_GetTicketViews(hi, lo, 0, &views) != 0) {
+        return 0;
+    }
+    if (views != 1) {
+        return 0;
+    }
+    sprintf(path, lbl_804BFEC0, hi, lo);
+    if (NANDSecretGetUsage(path, &blocks, &inodes) != 0) {
+        return 0;
+    }
+    if (inodes > 2) {
+        return 1;
+    }
+    return 0;
+}
+
+extern int ESP_InitLib(void);
+extern void* OSAllocFromMEM1ArenaLo(unsigned long, unsigned long);
+extern int __OSGetValidTicketIndex(void *, unsigned int);
+typedef unsigned int ESId;
+typedef unsigned int ESContentId;
+typedef unsigned long long ESTitleId;
+typedef unsigned long long ESTicketId;
+typedef unsigned char ESVersion;
+typedef unsigned short ESTitleVersion;
+typedef ESTitleId ESSysVersion;
+typedef unsigned int ESTitleType;
+typedef unsigned short ESContentType;
+typedef unsigned char ESTmdReserved[62];
+typedef unsigned char ESTicketReserved[48];
+typedef unsigned char ESSysAccessMask[2];
+typedef unsigned char ESCidxMask[64];
+#pragma pack(push, 4)
+typedef struct {
+    ESVersion version;
+    ESTicketId ticketID;
+    ESId devID;
+    ESTitleId titleID;
+    ESSysAccessMask sysAccessMask;
+    unsigned short ticketVer;
+    unsigned int accTitleID;
+    unsigned int accTitleMask;
+    unsigned char license;
+    ESTicketReserved reserved;
+    unsigned char audit;
+    ESCidxMask cidxMask;
+    unsigned int limits[8][2];
+} ESTicketView;
+#pragma pack(pop)
+typedef int __OSPlayTimeType;
+extern int __OSGetPlayTime(void *, __OSPlayTimeType *, unsigned int *);
+extern void* memset(void *, int, unsigned long);
+extern void* memcpy(void *, const void *, unsigned long);
+extern int ESP_LaunchTitle64(unsigned int, unsigned int, int);
+int __OSLaunchTitle(unsigned int tHi, unsigned int tLo, int ticket)
+{
+    unsigned int count = 1;
+    unsigned char *buf;
+    unsigned char *views;
+    int index;
+
+    if (ESP_InitLib() == 0) {
+        buf = OSAllocFromMEM1ArenaLo(0xe0, 0x20);
+        if (buf != 0) {
+            memset(buf, 0, 0xe0);
+            if (ESP_GetTicketViews(tHi, tLo, ticket, &count) == 0) {
+                views = OSAllocFromMEM1ArenaLo((count * 0xd8 + 31) & ~31, 0x20);
+                if (views != 0) {
+                    if (ESP_GetTicketViews(tHi, tLo, ticket, &count) == 0) {
+                        index = __OSGetValidTicketIndex(views, count);
+                        if (index >= 0) {
+                            memcpy(buf, views + index * 0xd8, 0xd8);
+                            if (ESP_LaunchTitle64(tHi, tLo, (int)buf) == 0) {
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+#pragma push
+#pragma use_lmw_stmw on
+#pragma peephole on
+#pragma pop
 extern void __init_cpp(void);
 void __init_user(void);
 
