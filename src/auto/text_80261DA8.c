@@ -20,13 +20,15 @@ static inline int has_valid(char *o)
     char *found;
     unsigned int i;
     unsigned short r;
-    int ret = 0;
-    if (*(int *)(o + 0x5ec) != 0) {
+    int ret;
+    if (*(int *)(o + 0x5ec) == 0) {
+        ret = 0;
+    } else {
         found = 0;
         for (i = 0; i < 0x40; i++) {
             char *p = fn_800B3E78(fn_800AEE70(), i);
             if (p != 0) {
-                unsigned short a = vc(o);
+                volatile unsigned short a = vc(o);
                 if (a == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
                     found = p;
                     break;
@@ -36,6 +38,8 @@ static inline int has_valid(char *o)
         if (found != 0) {
             r = fn_8023146C(o + 0x5ec);
             ret = r != (unsigned short)0xffff;
+        } else {
+            ret = 0;
         }
     }
     return ret;
