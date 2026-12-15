@@ -6,6 +6,9 @@ typedef float ps2 __attribute__((vector_size(8)));
 typedef struct { float x; float y; float z; } Vec3;
 typedef struct { float x; float y; } Vec2;
 
+static inline ps2 vadd(ps2 a, ps2 b) { return a + b; }
+static inline ps2 vsub(ps2 a, ps2 b) { return a - b; }
+
 extern const float lbl_8055CB14;
 extern const float lbl_8055CB18;
 extern const float lbl_8055CBC4;
