@@ -45,59 +45,60 @@ typedef struct BasicSoundU {
 void fn_80279B7C(char *self, int priority, unsigned char *arg)
 {
     int ok = 0;
+    int z = 0;
 
     *(char **)(self + 0x0) = lbl_804A8EC8;
-    *(int *)(self + 4) = 0;
-    *(int *)(self + 8) = 0;
-    *(int *)(self + 0xc) = 0;
-    *(int *)(self + 0x10) = 0;
-    *(int *)(self + 0x14) = 0;
-    *(int *)(self + 0x18) = 0;
-    *(int *)(self + 0x1c) = 0;
-    *(int *)(self + 0x20) = 0;
-    *(int *)(self + 0x24) = 0;
-    *(int *)(self + 0x28) = 0;
-    *(int *)(self + 0x2c) = 0;
+    *(int *)(self + 4) = z;
+    *(int *)(self + 8) = z;
+    *(int *)(self + 0xc) = z;
+    *(int *)(self + 0x10) = z;
+    *(int *)(self + 0x14) = z;
+    *(int *)(self + 0x18) = z;
+    *(int *)(self + 0x1c) = z;
+    *(int *)(self + 0x20) = z;
+    *(int *)(self + 0x24) = z;
+    *(int *)(self + 0x28) = z;
+    *(int *)(self + 0x2c) = z;
     *(float *)(self + 0x30) = lbl_8055CEE0;
     *(float *)(self + 0x34) = lbl_8055CEE0;
     *(float *)(self + 0x38) = lbl_8055CEE4;
     *(float *)(self + 0x3c) = lbl_8055CEE4;
     *(float *)(self + 0x40) = lbl_8055CEE4;
     *(float *)(self + 0x44) = lbl_8055CEE4;
-    *(int *)(self + 0x48) = 0;
+    *(int *)(self + 0x48) = z;
     *(float *)(self + 0x4c) = lbl_8055CEE0;
     *(float *)(self + 0x50) = lbl_8055CEE0;
     *(float *)(self + 0x54) = lbl_8055CEE4;
     *(float *)(self + 0x58) = lbl_8055CEE4;
     *(float *)(self + 0x5c) = lbl_8055CEE4;
-    *(int *)(self + 0x60) = 0;
-    *(int *)(self + 0x64) = 0;
+    *(int *)(self + 0x60) = z;
+    *(int *)(self + 0x64) = z;
     *(float *)(self + 0x68) = lbl_8055CEE4;
     *(float *)(self + 0x6c) = lbl_8055CEE4;
-    *(int *)(self + 0x70) = 0;
-    *(int *)(self + 0x74) = 0;
+    *(int *)(self + 0x70) = z;
+    *(int *)(self + 0x74) = z;
     *(int *)(self + 0x90) = -1;
     *(float *)(self + 0x94) = lbl_8055CEE4;
     *(float *)(self + 0x98) = lbl_8055CEE4;
-    *(int *)(self + 0x9c) = 0;
-    *(int *)(self + 0xa0) = 0;
-    *(int *)(self + 0xe0) = 0;
-    *(int *)(self + 0xe4) = 0;
-    *(int *)(self + 0xe8) = 0;
-    *(int *)(self + 0xec) = 0;
-    *(int *)(self + 0xf0) = 0;
-    *(int *)(self + 0xf4) = 0;
-    *(int *)(self + 0xf8) = 0;
-    *(int *)(self + 0xfc) = 0;
+    *(int *)(self + 0x9c) = z;
+    *(int *)(self + 0xa0) = z;
+    *(int *)(self + 0xe0) = z;
+    *(int *)(self + 0xe4) = z;
+    *(int *)(self + 0xe8) = z;
+    *(int *)(self + 0xec) = z;
+    *(int *)(self + 0xf0) = z;
+    *(int *)(self + 0xf4) = z;
+    *(int *)(self + 0xf8) = z;
+    *(int *)(self + 0xfc) = z;
     if (priority >= 0 && priority <= 0x7f)
         ok = 1;
     if (!ok)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x32, lbl_80479FC0 + 0x13, priority, 0, 0x7f);
-    *(int *)(self + 0x1c) = 0;
-    *(int *)(self + 0x20) = 0;
-    *(int *)(self + 0x24) = 0;
-    *(int *)(self + 0x28) = 0;
-    *(int *)(self + 0x2c) = 0;
+    *(int *)(self + 0x1c) = z;
+    *(int *)(self + 0x20) = z;
+    *(int *)(self + 0x24) = z;
+    *(int *)(self + 0x28) = z;
+    *(int *)(self + 0x2c) = z;
     *(unsigned char *)(self + 0x8d) = 1;
     *(unsigned char *)(self + 0x8c) = priority;
     *(unsigned char **)(self + 0x48) = arg;
@@ -172,7 +173,20 @@ void StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(unsigned char *state)
 
 // --- auto/text_80279E34.c
 #pragma push
-
+extern const float lbl_8055CEE0;
+extern const float lbl_8055CEE4;
+extern const double lbl_8055CEE8;
+typedef struct BasicSoundE {
+    void **vt;
+    char pad4[0x0c];
+    int *p10;
+    char pad14[0x44];
+    float f58, f5c;
+    int i60, i64;
+    char pad68[0x24];
+    unsigned char b8c;
+} BasicSoundE;
+extern void fn_80290A30(int, int *);
 #pragma pop
 
 // --- auto/text_8027A01C.c
