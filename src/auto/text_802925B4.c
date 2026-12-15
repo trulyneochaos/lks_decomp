@@ -23,14 +23,11 @@ extern void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void CalcRandom__Q44nw4r3snd6detail4UtilFv(void);
 
-static inline void Walk(void **list, int sel)
+static inline void Walk(void **list, int slot, char *file, char *msg)
 {
     void **cur;
     void **it;
     void *node;
-    int slot;
-    char *file;
-    char *msg;
 
     cur = (void **)list[0];
     it = list;
@@ -38,18 +35,11 @@ static inline void Walk(void **list, int sel)
         node = cur;
         cur = (void **)cur[0];
         if (node == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(sel == 1 ? lbl_804AA54C : lbl_804AA4EC, 0x23d,
-                                       sel == 1 ? lbl_804AA528 : lbl_804AA4C8);
+            Panic__Q24nw4r2dbFPCciPCce(file, 0x23d, msg);
         }
         {
             void *v = node;
-            if (sel == 0) {
-                (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + 0x14))(v);
-            } else if (sel == 2) {
-                (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + 0xc))(v);
-            } else {
-                (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + 0x10))(v);
-            }
+            (*(void (**)(void *))((char *)(*(void ***)((char *)v + 8)) + slot))(v);
         }
     }
 }
@@ -59,19 +49,17 @@ void fn_802925B4(char *self)
     OSMessage msg;
     u32 a;
     u32 b;
-    void *lock;
 
     OSReceiveMessage(self + 0x320, &msg, 1);
     if (msg == 1) {
-        lock = self + 0x354;
-        OSLockMutex(lock);
-        Walk((void **)(self + 0x37c), 0);
+        OSLockMutex(self + 0x354);
+        Walk((void **)(self + 0x37c), 0x14, lbl_804AA4EC, lbl_804AA4C8);
         a = OSGetTick();
         GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv();
         fn_802785F8();
         GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         fn_802730D8();
-        Walk((void **)(self + 0x388), 1);
+        Walk((void **)(self + 0x388), 0x10, lbl_804AA54C, lbl_804AA528);
         GetInstance__Q44nw4r3snd6detail14ChannelManagerFv();
         fn_8027BCA0();
         CalcRandom__Q44nw4r3snd6detail4UtilFv();
@@ -79,8 +67,8 @@ void fn_802925B4(char *self)
         fn_8029C43C();
         b = OSGetTick();
         *(u32 *)(self + 0x390) = b - a;
-        Walk((void **)(self + 0x37c), 2);
-        OSUnlockMutex(lock);
+        Walk((void **)(self + 0x37c), 0xc, lbl_804AA4EC, lbl_804AA4C8);
+        OSUnlockMutex(self + 0x354);
         return;
     }
     if (msg != 2) {
@@ -89,6 +77,6 @@ void fn_802925B4(char *self)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8047DF48, 0x139, lbl_8047DF48 + 0xbf);
         }
     } else {
-        Walk((void **)(self + 0x388), 4);
+        Walk((void **)(self + 0x388), 0x10, lbl_804AA54C, lbl_804AA528);
     }
 }
