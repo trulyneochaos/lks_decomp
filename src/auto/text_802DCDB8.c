@@ -47,9 +47,9 @@ int fn_802DCDB8(Curve *c, int a, char *b, float t)
         f = (t - lo) / (hi - lo);
         fn_80099198(c, i, lbl_8055DED4 * f, a, v[0]);
         fn_80099198(c, i - 1, lbl_8055DED4 * (1.0f - f) + lbl_8055DED4, a, v[2]);
-        fn_8004BFE4(v[4], v[2], 1.0f - f);
-        fn_8004BFC0(v[3], v[0], f);
-        fn_8004BFEC(v[1], v[3], v[4]);
+        fn_8004BFD8(v[4], v[2], 1.0f - f);
+        fn_8004BFD8(v[3], v[0], f);
+        fn_8004BFF4(v[1], v[3], v[4]);
         fn_8004BDB4(b, v[1]);
     } else {
         f = (t - lo) / (hi - lo);
