@@ -22,9 +22,6 @@ struct Object8022FD68 {
     virtual void unk40();
     virtual void unk44();
     virtual void unk48();
-    virtual void unk4C();
-    virtual void unk50();
-    virtual void unk54();
 };
 
 #pragma use_lmw_stmw on
