@@ -1,6 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+typedef int s32;
 
 struct S802403B0Entry {
     u8 pad0[0x20];
