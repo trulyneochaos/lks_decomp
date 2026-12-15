@@ -371,7 +371,7 @@ static inline void fn_803770D4_scale(unsigned char *c, char *self)
     c[3] = (unsigned char)((c[3] * (unsigned char)self[0x70] + 0x80) >> 8);
 }
 
-static void fn_803770D4_lerp(unsigned char *c, char *self, int t)
+static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 {
     c[0] = (unsigned char)((((((unsigned char)self[0x71] << 8) + t * ((unsigned char)self[0x6d] - (unsigned char)self[0x71])) & 0xffff) * c[0] + 0x80) >> 16);
     c[1] = (unsigned char)((((((unsigned char)self[0x72] << 8) + t * ((unsigned char)self[0x6e] - (unsigned char)self[0x72])) & 0xffff) * c[1] + 0x80) >> 16);
