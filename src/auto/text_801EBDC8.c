@@ -47,11 +47,11 @@ int fn_801EBDC8(int *p, int a)
     entry = fn_800FFBE0((char *)fn_800651A8() + 4, r);
     kind = ((char *)fn_801011B8(entry))[0xd];
     v = 0;
-    if (lbl_80557778 != 0) {
+    if (*(void **)lbl_80557778 != 0) {
         tmp = fn_8011FB3C(*(void **)lbl_80557778);
         entry = fn_80208F20(fn_80207C74(), (unsigned char)tmp);
         if (entry != 0 && kind >= 0) {
-            v = entry[0x52];
+            v = entry[0x52 + kind];
         }
     }
     ok = 0;
