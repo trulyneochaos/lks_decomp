@@ -18,9 +18,9 @@ struct Weights {
 
 extern int fn_800A9298(char *self, int idx, void *w, int limit);
 extern float fabs(float);
-extern float lbl_805592E8;
-extern const float lbl_80555398;
-extern const float lbl_8055539C;
+#define lbl_805592E8 (0.0f)
+#define lbl_80555398 (0.16f)
+#define lbl_8055539C (0.3f)
 void fn_800A9078(char *self)
 {
     unsigned char c = self[0x46c];
