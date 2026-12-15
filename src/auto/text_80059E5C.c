@@ -35,15 +35,16 @@ extern "C" void fn_800E3B08(void *);
 extern "C" void fn_80155680(void *);
 extern "C" void fn_801556A4(void *);
 extern "C" void fn_8009D3F0(void *);
-extern "C" void fn_80059E5C(char *self)
+extern "C" char *fn_80059E5C(char *self)
 {
     int i;
     char *p;
+    char *a;
 
     *(void **)(self + 0x18) = 0;
-    *(void **)(self + 0x14) = lbl_80497110;
+    *(void **)(self + 0x14) = a = lbl_80497110;
     fn_8010F7B8(self + 0x34);
-    *(void **)(self + 0x80) = lbl_80497110;
+    *(void **)(self + 0x80) = a;
     *(void **)(self + 0x84) = 0;
     *(void **)(self + 0x118) = lbl_80497300;
     *(short *)(self + 0x11c) = 0;
@@ -67,8 +68,9 @@ extern "C" void fn_80059E5C(char *self)
     fn_802243C4(self + 0x2524);
     fn_802C72AC(self + 0x28f8);
     for (i = 0; i < 2; i++) {
-        self[0x15fc + i * 0xc] = 0;
-        self[0x15fd + i * 0xc] = 0;
+        p = self + 0x15e8 + i * 0xc;
+        p[0xc] = 0;
+        p[0xd] = 0;
     }
     self[0x160c] = 0;
     *(void **)(self + 0x1610) = 0;
@@ -81,4 +83,5 @@ extern "C" void fn_80059E5C(char *self)
     *(short *)(self + 0x24e8) = 0;
     *(void **)(self + 0x24ec) = 0;
     fn_8009D3F0(self);
+    return self;
 }
