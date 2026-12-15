@@ -4311,7 +4311,7 @@ static char **seqSlotList(char *base, int id)
         } \
         *(char **)((p) + 0x2e20) = 0; \
         *(char **)((p) + 0x2e24) = 0; \
-    }
+    } while (0)
 void HBMSEQSetVolume(char *obj, int vol);
 extern char lbl_804D21B0[];
 void *fn_80433BFC(int id);
@@ -5311,6 +5311,8 @@ void fn_8043D0F0(char *self, char *arg) {
 }
 
 extern float lbl_80495D94[];
+extern unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame);
+extern unsigned short fn_8043278(const StepKey *keys, unsigned int count, float frame);
 void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, unsigned char *out)
 {
     char *data = *(char **)(self + 0xc);
@@ -5330,7 +5332,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 for (j = 0; j < *(unsigned char *)(m + 0x4); j++) {
                     int off = *(int *)(m + 8 + j * 4);
                     char *k = m + off;
-                    float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 0x8)), *(unsigned short *)(k + 0x4), *(float *)(self + 0x10));
+                    float v = fn_8043278((const StepKey *)(k + *(int *)(k + 0x8)), *(unsigned short *)(k + 0x4), *(float *)(self + 0x10));
                     *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
                 }
             }
@@ -5354,7 +5356,7 @@ void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, u
                 for (j = 0; j < *(unsigned char *)(m + 0x4); j++) {
                     int off = *(int *)(m + 8 + j * 4);
                     char *k = m + off;
-                    float v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 0x8)), *(unsigned short *)(k + 0x4), *(float *)(self + 0x10));
+                    float v = fn_8043278((const StepKey *)(k + *(int *)(k + 0x8)), *(unsigned short *)(k + 0x4), *(float *)(self + 0x10));
                     v = v + lbl_80495D94[0];
                     (*(void (**)(unsigned char *, int, int))(*(char **)out + 0x30))(out, *(unsigned char *)(k + 1), (int)v);
                 }
