@@ -91,9 +91,6 @@ void *fn_8030A754(void)
 #pragma push
 extern char lbl_8048AC40[];
 extern void fn_8045BED0(const char*, int, const char*, ...);
-typedef struct AnmObj AnmObj;
-typedef struct AnmObjStub AnmObjStub;
-typedef struct AnmObjVtbl AnmObjVtbl;
 
 #pragma pop
 
