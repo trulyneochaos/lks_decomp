@@ -330,23 +330,23 @@ extern "C" void *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(char *self, 
 #pragma cplusplus on
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_8043EDAC(char *self, int a);
-extern "C" void fn_8043EDAC(char *self, int a)
+extern "C" void fn_8043EDAC(char *self, int *a);
+extern "C" void fn_8043EDAC(char *self, int *a)
 {
-    char *p = (a != 0) ? self : 0;
+    LayoutObj *o = (LayoutObj *)self;
+    char *p;
+    void **node;
+    LayoutObj *c;
+
+    p = (a != 0) ? (char *)o : 0;
+    if (p != 0 && o->type() == (void *)lbl_80554218)
+        return;
     if (p != 0)
-        *(int *)(p + 0xf4) = a;
-    for (void **node = *(void ***)(self + 0x14); node != (void **)(self + 0x14); node = (void **)*node) {
-        char *c = (a != 0) ? (char *)(node - 1) : 0;
-        if (c != 0)
-            *(int *)(c + 0xf4) = a;
-        for (void **n2 = *(void ***)(c + 0x14); n2 != (void **)(c + 0x14); n2 = (void **)*n2) {
-            char *c2 = (a != 0) ? (char *)(n2 - 1) : 0;
-            if (c2 != 0)
-                *(int *)(c2 + 0xf4) = a;
-            for (void **n3 = *(void ***)(c2 + 0x14); n3 != (void **)(c2 + 0x14); n3 = (void **)*n3)
-                fn_8043EDAC((char *)(n3 - 1), a);
-        }
+        *(int **)(p + 0xf4) = a;
+    for (node = *(void ***)((char *)o + 0x14); node != (void **)((char *)o + 0x14); node = (void **)*node) {
+        c = (LayoutObj *)(node - 1);
+        if (c->type() == (void *)lbl_80554218)
+            *(int **)((char *)c + 0xf4) = a;
     }
 }
 #pragma pop
