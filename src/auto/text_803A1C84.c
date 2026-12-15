@@ -1437,7 +1437,7 @@ void SleepAlarmHandler(void) {
 
 void OSSleepTicks(long long ticks)
 {
-    extern void OSSuspendThread(void*);
+    void OSSuspendThread(void*);
     unsigned char alarm[0x38];
     void* thread;
     int enabled;
