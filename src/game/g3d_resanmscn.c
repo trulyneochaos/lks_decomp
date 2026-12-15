@@ -144,12 +144,8 @@ void *fn_8032E084(void *self, unsigned int idx)
 {
     char *res;
     char *tbl;
-    int ok2 = 1;
-    int ok3 = 1;
-    int ok4 = 1;
-    int ok5 = 1;
-    int ok6 = 1;
-    int ok7 = 1;
+    int ok = 1;
+    int r4, r5, r7, r8, r9, r10;
     unsigned int v;
     char *entry;
     void *ret;
@@ -168,22 +164,35 @@ void *fn_8032E084(void *self, unsigned int idx)
         tbl = 0;
     }
     v = *(unsigned int *)tbl;
-    if (!(((v & 0xffffff00) == 0x80000000) || ((v & 0x30000000) == 0x30000000))) ok2 = 0;
-    if (!((v & 0xffffffe0) == 0x70000000)) ok3 = 0;
-    if (!((v & 0xc000) == 0x4000)) ok4 = 0;
-    if (!((v & 0xfffffe00) == 0x3f000000)) ok5 = 0;
-    if (!((v & 0xffffffe0) == 0x30000000)) ok6 = 0;
-    if (!((v & 0xffffc000) == 0x2000)) ok7 = 0;
-    if (ok2 == 0) goto fail;
-    if (ok3 == 0) goto fail;
-    if (ok4 == 0) goto fail;
-    if (ok5 == 0) goto fail;
-    if (ok6 == 0) goto fail;
-    if (ok7 == 0) goto fail;
-    goto ok_out;
-fail:
-    Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xfe, lbl_8048D698 + 0x32);
-ok_out:
+    if ((v & 0xff000000) == 0x80000000) ok = 0;
+    r4 = 1; r5 = 1; r7 = 1; r8 = 1; r9 = 1; r10 = 1;
+    if ((v & 0xff800000) == 0x7f000000) r10 = 0;
+    if ((v & 0xf8000000) == 0x70000000) r9 = 0;
+    if ((v & 0xc0000000) == 0x40000000) r8 = 0;
+    if ((v & 0xff800000) == 0x3f000000) r7 = 0;
+    if ((v & 0xf8000000) == 0x30000000) r5 = 0;
+    if ((v & 0xc000) == 0x2000) r4 = 0;
+    if (ok != 0) {
+        ok = r10;
+        if (ok != 0) {
+            ok = r9;
+            if (ok != 0) {
+                ok = r8;
+                if (ok != 0) {
+                    ok = r7;
+                    if (ok != 0) {
+                        ok = r5;
+                        if (ok != 0) {
+                            ok = r4;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (ok == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xfe, lbl_8048D698 + 0x32);
+    }
     entry = tbl + idx * 0x28;
     if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x42)) {
         fn_8032D768(&ret, entry);
@@ -269,9 +278,10 @@ int fn_8032E3C4(int self, int *param_2)
     int count;
     unsigned int i;
     int ok;
-    int zero;
+    int res;
     int a;
     int b;
+    int zero;
 
     if (*param_2 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0x144, lbl_8048D698 + 0x67);
@@ -282,7 +292,8 @@ int fn_8032E3C4(int self, int *param_2)
         a = fn_8032CD68(self, i);
         b = *param_2;
         zero = 0;
-        if (fn_80332DD4(&b, &a) != 0 && ok != 0) {
+        res = fn_80332DD4(&b, &a);
+        if (res != 0 && ok != 0) {
             zero = 1;
         }
         ok = zero;
