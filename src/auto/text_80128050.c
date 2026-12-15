@@ -55,17 +55,4 @@ void fn_80128050(char *self)
         fn_8033878C((float *)(self + 0xb4), (float *)(self + 0xb4));
     }
 }
-typedef struct {
-    char pad0[0xc];
-    char f0[0x6c];
-    float a0, a4, a8, ac;
-    char f1[4];
-    char v[0xc];
-    char f2[0xc];
-    char f3[0x38];
-    float x, y, z;
-    char f4[0x10];
-    void *ptr;
-    void **link;
-    char f5[4];
-} Obj80128050;
+
