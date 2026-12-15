@@ -2648,6 +2648,51 @@ void* btm_read_trusted_mask(void* key) {
     return 0;
 }
 
+void btu_hcif_send_cmd(unsigned char *p)
+{
+    unsigned char *buf;
+    unsigned short opcode;
+    unsigned char *cb;
+
+    if (p != 0 && *(unsigned short *)(btu_cb + 0x6c) != 0) {
+        GKI_enqueue(btu_cb + 0x64, p);
+        p = 0;
+    }
+    if (*(unsigned short *)(btu_cb + 0x80) == 0 && btm_cb[0x64e] == 0) {
+        *(unsigned short *)(btu_cb + 0x80) = *(unsigned short *)(btu_cb + 0x6c) + 1;
+    }
+    cb = btu_cb;
+    while (*(unsigned short *)(cb + 0x80) != 0) {
+        if (p == 0) {
+            p = GKI_dequeue((int *)(cb + 0x64));
+        }
+        if (p == 0) {
+            break;
+        }
+        {
+            unsigned char *h = p + *(unsigned short *)(p + 4);
+            opcode = h[8] + (h[9] << 8);
+        }
+        if (opcode != 0xc03 && opcode != 0xc35) {
+            buf = GKI_getpoolbuf(2);
+            if (buf != 0) {
+                memcpy(buf, p, 8);
+                memcpy(buf + *(unsigned short *)(buf + 4) + 8,
+                       p + *(unsigned short *)(p + 4) + 8,
+                       *(unsigned short *)(p + 2));
+                GKI_enqueue(cb + 0x70, buf);
+                btu_start_timer(cb + 0x4c, 0x3c, 8);
+            }
+        }
+        *(unsigned short *)(cb + 0x80) = *(unsigned short *)(cb + 0x80) - 1;
+        bte_hcisu_send(p, 0x2000);
+        p = 0;
+    }
+    if (p != 0) {
+        GKI_enqueue(btu_cb + 0x64, p);
+    }
+}
+
 void btu_hcif_connection_comp_evt(unsigned char *p)
 {
     unsigned char buf[6];
@@ -2988,7 +3033,6 @@ unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int 
 
 unsigned char btsnd_hcic_disconnect(unsigned short a, int b);
 #pragma optimize_for_size reset
-int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
 #pragma scheduling reset
 void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
 
