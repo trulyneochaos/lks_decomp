@@ -36,16 +36,15 @@ extern OSExecParams __OSRebootParams;
 extern unsigned int OSGetResetCode(void);
 extern void DCFlushRange(void*, unsigned int);
 extern void DCZeroRange(void*, unsigned int);
-static void ClearMEM2Area(unsigned long phyRegion, unsigned long size)
+static __inline__ void ClearMEM2Area(unsigned long phyRegion, unsigned long size)
 {
-    char* start;
+    char* start = (char*)phyRegion;
     char* end;
 
-    start = (char*)phyRegion;
     if ((unsigned long)size > 4) {
-        end = (char*)phyRegion + size - 4;
+        end = start + ((unsigned long)size - 4);
     } else {
-        end = (char*)phyRegion;
+        end = start;
     }
     DCZeroRange(start, size);
     DCFlushRange(end, 4);
@@ -831,26 +830,88 @@ void ClearArena(void)
 
     if (OSGetResetCode() >> 31) {
         size = OSGetArenaHi() - OSGetArenaLo();
-        ClearMEM2Area(OSGetArenaLo(), size);
+        lo = OSGetArenaLo();
+        if (size > 4) {
+            DCFlushRange((char*)lo + size - 4, 4);
+        } else {
+            DCFlushRange((char*)lo, 4);
+        }
+        DCZeroRange((char*)lo, size);
         return;
     }
-    if (__OSRebootParams.p3 == 0) {
-        ClearMEM2Area(OSGetArenaLo(), OSGetArenaHi() - OSGetArenaLo());
+    if (__OSRebootParams.p3 == 0 || (__OSRebootParams.p3 & 0x30000000) == 0) {
+        size = OSGetArenaHi() - OSGetArenaLo();
+        lo = OSGetArenaLo();
+        if (size > 4) {
+            DCFlushRange((char*)lo + size - 4, 4);
+        } else {
+            DCFlushRange((char*)lo, 4);
+        }
+        DCZeroRange((char*)lo, size);
         return;
     }
-    if (__OSRebootParams.p3 & 0x30000000) {
-        ClearMEM2Area(OSGetArenaLo(), OSGetArenaHi() - OSGetArenaLo());
-        return;
-    }
-    if (OSGetArenaLo() >= __OSRebootParams.p3) {
-        if (OSGetArenaHi() <= __OSRebootParams.p3) {
-            ClearMEM2Area(OSGetArenaLo(), OSGetArenaHi() - OSGetArenaLo());
+    if (__OSRebootParams.p3 > OSGetArenaLo()) {
+        if (__OSRebootParams.p3 >= OSGetArenaHi()) {
+            size = OSGetArenaHi() - OSGetArenaLo();
+            lo = OSGetArenaLo();
+            if (size > 4) {
+                DCFlushRange((char*)lo + size - 4, 4);
+            } else {
+                DCFlushRange((char*)lo, 4);
+            }
+            DCZeroRange((char*)lo, size);
             return;
         }
-        ClearMEM2Area(OSGetArenaLo(), __OSRebootParams.p3 - OSGetArenaLo());
+        size = __OSRebootParams.p3 - OSGetArenaLo();
+        lo = OSGetArenaLo();
+        if (size > 4) {
+            DCFlushRange((char*)lo + size - 4, 4);
+        } else {
+            DCFlushRange((char*)lo, 4);
+        }
+        DCZeroRange((char*)lo, size);
     }
-    ClearMEM2Area((unsigned long)__OSRebootParams.p4, OSGetArenaHi() - (unsigned long)__OSRebootParams.p4);
+    if (__OSRebootParams.p4 < OSGetArenaHi()) {
+        size = OSGetArenaHi() - __OSRebootParams.p4;
+        if (size > 4) {
+            DCFlushRange((char*)__OSRebootParams.p4 + size - 4, 4);
+        } else {
+            DCFlushRange((char*)__OSRebootParams.p4, 4);
+        }
+        DCZeroRange((char*)__OSRebootParams.p4, size);
+    }
 }
+
+void ClearMEM2Arena(void)
+{
+    unsigned long phyRegion;
+    unsigned long size;
+
+    if (__OSRebootParams.p4 & 0x80000000) {
+        if ((__OSRebootParams.p4 & 0xC0000000) != 0x10000000) {
+            size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
+            phyRegion = OSGetMEM2ArenaLo();
+            ClearMEM2Area(phyRegion, size);
+        } else {
+            if ((unsigned long)OSGetMEM2ArenaLo() < (unsigned long)__OSRebootParams.p3) {
+                if (OSGetMEM2ArenaHi() > (unsigned long)__OSRebootParams.p3) {
+                    size = __OSRebootParams.p3 - (unsigned long)OSGetMEM2ArenaLo();
+                    phyRegion = OSGetMEM2ArenaLo();
+                    ClearMEM2Area(phyRegion, size);
+                }
+            }
+        }
+    } else {
+        size = OSGetMEM2ArenaHi() - OSGetMEM2ArenaLo();
+        phyRegion = OSGetMEM2ArenaLo();
+        ClearMEM2Area(phyRegion, size);
+    }
+    size = OSGetMEM2ArenaHi() - (unsigned long)__OSRebootParams.p4;
+    if ((long)size > 0) {
+        ClearMEM2Area((unsigned long)__OSRebootParams.p4, size);
+    }
+}
+
 int InquiryCallback(int result, unsigned int *params)
 {
     if (params[3] != 0) {
@@ -2100,49 +2161,52 @@ void Decode(unsigned char *p, unsigned char *dst, int size)
     unsigned int word = 0;
     int bits = 0;
     int i;
-    int pos;
+    int o;
     unsigned char *src;
     unsigned int h;
     unsigned int len;
-    int cnt;
-    int copy;
-    int j;
+    int off;
     int n;
+    int j;
 
-    pos = 0;
     src = p + *(unsigned int *)(p + 0xc);
+    off = *(unsigned int *)(p + 8);
+    o = 0;
     for (i = 0; i < size; i++) {
         if (bits == 0) {
             word = *(unsigned int *)(p + 0x10);
             *(unsigned int *)(p + 0x10) += 4;
             bits = 32;
-            if (word & 0x80000000) {
-                dst[i++] = *src++;
-                bits--;
-                word <<= 1;
-                continue;
-            }
+            if ((int)word < 0)
+                goto literals;
+            goto copy;
         }
-        h = (p[*(unsigned int *)(p + 8)] << 8) | p[*(unsigned int *)(p + 8) + 1];
-        *(unsigned int *)(p + 8) += 2;
-        len = (int)h >> 12;
-        cnt = h & 0xFFF;
-        n = pos - cnt;
-        if (len == 0) {
-            len = *src++ + 0x12;
+    literals:
+        if ((int)word < 0) {
+            dst[o] = *src++;
+            o++;
         } else {
-            len += 2;
-        }
-        if ((int)len > 0) {
-            copy = len;
-            for (j = 0; j < copy; j++) {
-                dst[pos] = dst[n];
-                pos++;
-                n++;
+        copy:
+            h = *(unsigned char *)(p + off) << 8;
+            h |= *(unsigned char *)(p + off + 1);
+            off += 2;
+            len = (int)h >> 12;
+            n = h & 0xFFF;
+            n = o - n;
+            if (len == 0) {
+                len = *src++ + 0x12;
+            } else {
+                len += 2;
+            }
+            if ((int)len > 0) {
+                for (j = 0; j < (int)len; j++) {
+                    dst[o] = dst[n + j];
+                    o++;
+                }
             }
         }
-        bits--;
         word <<= 1;
+        bits--;
     }
 }
 
@@ -2294,6 +2358,83 @@ unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2
             }
         }
         break;
+    }
+    *(unsigned short**)out1 = conv;
+    *(unsigned int*)out2 = GetFontCode(type, c);
+    return src;
+}
+
+extern int FixedPitch_80557D94;
+char* OSUTF8to32(char*, unsigned int*);
+unsigned short* OSUTF16to32(unsigned short*, unsigned int*);
+unsigned char OSUTF32toANSI(unsigned int);
+unsigned short OSUTF32toSJIS(unsigned int);
+unsigned char* ParseStringW(int type, unsigned char* src, void* out1, void* out2)
+{
+    unsigned short* conv = 0;
+    unsigned short c = 0;
+    unsigned int utf32 = 0;
+    unsigned char ansi;
+    unsigned short sjis;
+    int sjisOk = 0;
+    int ok;
+
+    switch (type) {
+    case 0:
+        c = *src;
+        conv = FontDataAnsi_80557D9C;
+        if (c != 0) {
+            src = src + 1;
+        }
+        break;
+    case 1:
+        c = *src;
+        conv = FontDataSjis_80557D98;
+        if (c != 0) {
+            src = src + 1;
+            ok = 0;
+            if ((c >= 0x81 && c <= 0x9f) || (c >= 0xe0 && c <= 0xfc))
+                ok = 1;
+            if (ok) {
+                unsigned int c2 = *src;
+                ok = 0;
+                if (c2 >= 0x40 && c2 <= 0xfc && c2 != 0x7f)
+                    ok = 1;
+                if (ok) {
+                    c = (unsigned short)((c << 8) | *src);
+                    src = src + 1;
+                }
+            }
+        }
+        break;
+    case 4:
+        src = (unsigned char*)OSUTF8to32((char*)src, &utf32);
+        break;
+    case 5:
+        src = (unsigned char*)OSUTF16to32((unsigned short*)src, &utf32);
+        break;
+    case 6:
+        utf32 = *(unsigned int*)src;
+        if (utf32 != 0) {
+            src = src + 4;
+        }
+        break;
+    }
+    if (type >= 3) {
+        c = 0;
+        if (utf32 != 0) {
+            ansi = OSUTF32toANSI(utf32);
+            c = ansi;
+            conv = FontDataAnsi_80557D9C;
+            if (c == 0 || (FixedPitch_80557D94 == 0 && utf32 <= 0x7f)) {
+                sjis = OSUTF32toSJIS(utf32);
+                c = sjis;
+                if (c != 0) {
+                    sjisOk = 1;
+                    conv = FontDataSjis_80557D98;
+                }
+            }
+        }
     }
     *(unsigned short**)out1 = conv;
     *(unsigned int*)out2 = GetFontCode(type, c);
