@@ -21,7 +21,6 @@ typedef struct Node {
     void *list;
     unsigned int key;
     struct Node *pad4;
-    int pad5;
     unsigned int field38;
     int pad6;
     int state;
@@ -53,23 +52,20 @@ void fn_8010F13C(char *self, void *arg)
             found = fn_8010F5BC(self, *(unsigned int *)(entry + 0x94));
             if (found != 0) {
                 node = *(Node **)(found + 0x2c);
-                switch (r) {
-                case 4:
+                if (r < 4) {
+                    if (r == 0) {
+                        node->state = 0;
+                    } else if (r == 1) {
+                        node->state = 4;
+                    } else if (r == 2) {
+                        node->state = 3;
+                    } else if (r == 3) {
+                        node->state = 0;
+                    }
+                } else if (r == 4) {
                     node->state = 5;
-                    break;
-                case 20:
+                } else if (r == 20) {
                     node->state = 4;
-                    break;
-                case 0:
-                case 3:
-                    node->state = 0;
-                    break;
-                case 1:
-                    node->state = 4;
-                    break;
-                case 2:
-                    node->state = 3;
-                    break;
                 }
                 fn_80073208(node->list);
                 fn_80073194(node->list);
@@ -98,7 +94,7 @@ void fn_8010F13C(char *self, void *arg)
                     fn_8010B818(buf, node->data);
                     fn_8010B818(buf + 0x10, node->data + 0x10);
                     *(unsigned int *)(buf + 0x20) = node->key;
-                    *(short *)(buf + 0x24) = *(short *)(node->key + 0x30);
+                    *(short *)(buf + 0x24) = *(short *)((char *)node->key + 0x30);
                     if (fn_8010BB38(entry + 4, buf, self + 4, node->key) != 0) {
                         *(unsigned int *)(entry + 0x94) = node->key;
                         node->field3c = (unsigned int)(entry + 4);
