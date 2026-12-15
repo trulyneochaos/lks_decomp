@@ -43,6 +43,32 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
     *(volatile unsigned char *)0xCC008000 = t;
 }
 
+extern void GXBegin(int, int, int);
+
+void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, const VecT *p4, int tex)
+{
+    VecT tmp;
+    int i;
+
+    GXBegin(0x80, 0, 4);
+    PSVECSubtract(p1, p2, &tmp);
+    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(0, tex);
+    PSVECSubtract(p1, p3, &tmp);
+    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(1, tex);
+    PSVECAdd(p1, p2, &tmp);
+    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(2, tex);
+    PSVECAdd(p1, p3, &tmp);
+    GXPosition3f32(tmp.x, tmp.y, tmp.z);
+    if (tex != 0)
+        GXTexCoord2u8(3, tex);
+}
+
 #pragma pop
 
 // --- auto/text_80350A70.c
