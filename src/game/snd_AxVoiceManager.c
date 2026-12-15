@@ -50,6 +50,7 @@ extern void OSRestoreInterrupts(int);
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
 extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
 extern int fn_80277DAC(char *self);
+extern void Panic__Q24nw4r2dbFPCciPCce();
 extern char fn_80275274[];
 extern void fn_802747F4(void *self, int deleting);
 extern void fn_80276EE8(void *self, int v);
