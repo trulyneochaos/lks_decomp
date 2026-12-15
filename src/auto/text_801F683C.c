@@ -11,6 +11,11 @@ typedef struct {
     void (*v[8])(Obj_801F683C *, Vec3_801F683C *);
 } Vtbl_801F683C;
 
+typedef struct VObj_801F683C VObj_801F683C;
+struct VObj_801F683C {
+    struct { char pad[0x1c]; void (*f)(VObj_801F683C *, Vec3_801F683C *); } *vt;
+};
+
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void *fn_800AEE70(void);
@@ -24,23 +29,24 @@ extern const char lbl_8049D6D8[];
 extern const NameTbl lbl_80473900;
 extern const char lbl_80473910[];
 
+#pragma push
+#pragma force_active on
 int fn_801F683C(int *self)
 {
     int v;
     char buf[0x40];
     Vec3_801F683C vec;
-    Obj_801F683C *obj;
-    void *vt;
-    const char *arg;
+    void *obj;
+    void *o;
+    void (*fn)(void *, Vec3_801F683C *);
 
     if (self[0] == 0) {
         v = self[1];
     } else {
-        NameTbl tbl;
+        const NameTbl tbl = lbl_80473900;
 
-        tbl = lbl_80473900;
-        arg = tbl.s[self[0]];
-        sprintf(buf, lbl_8049D6D8, arg);
+
+        sprintf(buf, lbl_8049D6D8, tbl.s[self[0]]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -48,13 +54,15 @@ int fn_801F683C(int *self)
         OSReport(lbl_80555040);
         v = 0;
     }
-    obj = (Obj_801F683C *)fn_800B3E98(fn_800AEE70(), v);
+    obj = (void *)fn_800B3E98(fn_800AEE70(), v);
     if (obj == 0) {
         OSReport(lbl_80473910 + 0x2b, v);
     } else {
         fn_801813B0((char *)self + 8, &vec);
-        vt = (void *)obj->self;
-        (*((void (**)(Obj_801F683C *, Vec3_801F683C *))(&((void **)*(void **)vt)[7])))(vt, &vec);
+        o = *(void **)((char *)obj + 0x10);
+        fn = *(void (**)(void *, Vec3_801F683C *))(*(int *)o + 0x1c);
+        ((void (*)(void *, Vec3_801F683C *))fn)(o, &vec);
     }
     return 1;
 }
+#pragma pop
