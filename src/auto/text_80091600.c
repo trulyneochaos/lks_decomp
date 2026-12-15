@@ -11,6 +11,38 @@ extern void *fn_8031779C(void *, void *);
 extern void *fn_803177E4(void *, void *);
 extern void *fn_803179DC(void *, void *);
 extern int fn_800917BC(void *, int, void **, void **, void **, void **, void **, void **, int);
+typedef struct {
+    int filed;
+    unsigned char pad[4];
+    int flag;
+    unsigned char opts;
+    unsigned char pad2[0x4c];
+    unsigned char* big;
+    unsigned int mask;
+    unsigned char pad3[0x1c];
+    unsigned char mode;
+} Ctx;
+extern void *fn_80333930(void *, int);
+extern void *fn_80333878(void *, int);
+extern void fn_803339F4(void *, int);
+extern void fn_803343CC(void *, int);
+extern void fn_8033436C(void *, int);
+extern void fn_80335BD0(void *, int, void *, void *, int, void *, int);
+extern void fn_803333F0(void *, int);
+extern void fn_803341C0(void *, int, void *);
+extern void fn_8033427C(void *, int, int, int, int);
+extern void fn_8033A05C(void *, int);
+extern void fn_80339804(void *, int, int);
+extern void fn_80339358(void *, int, int, int, int, int);
+extern void fn_80339434(void *, int, int, int);
+extern void fn_80339BB4(void *, int, int, int, int);
+extern void fn_80339DBC(void *, int, int, int, int, int);
+extern void fn_80339EE8(void *, int, int, int, int, int, int);
+extern void fn_80339560(void *, int, int, int, int, int);
+extern void fn_80339690(void *, int, int, int, int, int, int);
+extern void fn_8033A378(void *, int);
+extern void PSMTXIdentity(void *);
+extern float lbl_80558CE8;
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_80091600(void *self, void *arg, int a, void *b)
