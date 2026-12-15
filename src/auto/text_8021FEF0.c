@@ -12,6 +12,7 @@ extern "C" char lbl_8049D6C8[];
 extern "C" char lbl_8049D6D8[];
 extern "C" char *lbl_80475E00[];
 extern "C" char *lbl_80555040;
+typedef struct { char *names[4]; } NameTable;
 
 #pragma cplusplus on
 extern "C" int fn_8021FEF0(unsigned char *self)
@@ -45,7 +46,7 @@ extern "C" int fn_8021FEF0(unsigned char *self)
     } else {
         tbl[0] = lbl_80475E00[0];
         tbl[1] = lbl_80475E00[1];
-        tbl[2] = lbl_80475E00[2];
+        tbl[2] = lbl_80475E00[3 - 1];
         tbl[3] = lbl_80475E00[3];
         sprintf(buf2, lbl_8049D6D8, tbl[i]);
         if (lbl_805575D8 != 0) {
