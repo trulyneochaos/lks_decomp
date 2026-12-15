@@ -10,7 +10,7 @@ extern char *fn_800733DC(unsigned long, void *);
 extern char *fn_8007347C(char *, char *);
 extern void fn_803C7660(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
-extern int fn_8008FBA8(void *, void *);
+extern char *fn_8008FBA8(char *, char *);
 extern char *fn_8019BAA0(void);
 extern void fn_8010F7B8(void *);
 extern void *fn_800BA1D8(void *, char *, float);
