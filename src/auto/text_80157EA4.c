@@ -10,3 +10,15 @@ extern void fn_80157F24(void);
 extern void dtor_8004B794(void);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_80083F70(void *);
+
+void *fn_80157EA4(char *self)
+{
+    char *p = self + 8;
+    *(char **)self = lbl_804A23F0;
+    fn_801B6E6C(p);
+    *(char **)p = lbl_804A23FC;
+    __construct_array(p + 0x8c, fn_80157F24, dtor_8004B794, 4, 1);
+    fn_80083F70(self + 0x98);
+    self[4] = 0;
+    return self;
+}
