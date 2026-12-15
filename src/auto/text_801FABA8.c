@@ -25,14 +25,14 @@ struct V801 {
     virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
     virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
     virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(int);
+    virtual void s24(); virtual void s25(int); virtual void s26(); virtual void s27(int);
 };
 extern "C" V801* fn_800B3E98(void*, int);
 
-int fn_801FABA8(int* p)
+extern "C" int fn_801FABA8(int* p)
 {
     int a;
-    int* o;
+    V801* o;
     int b;
     if (p[0] == 0) {
         a = p[1];
@@ -47,7 +47,7 @@ int fn_801FABA8(int* p)
         OSReport(lbl_80555040);
         a = 0;
     }
-    o = (int*)fn_800B3E98(fn_800AEE70(), a);
+    o = fn_800B3E98(fn_800AEE70(), a);
     if (o == 0) {
         OSReport(lbl_80473910 + 0x2b, a);
     } else {
@@ -64,7 +64,7 @@ int fn_801FABA8(int* p)
             OSReport(lbl_80555040);
             b = 0;
         }
-        ((void (*)(int*, int))((int*)*o)[0x27])(o, b);
+        o->s27(b);
     }
     return 1;
 }
