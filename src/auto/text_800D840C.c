@@ -51,12 +51,20 @@ extern void fn_801B91D4(void *, float);
 extern void fn_801B91E8(void *, int, float);
 extern float lbl_80559BB8;
 extern float lbl_80559BC4;
+typedef struct {
+    int a[3];
+    int b[3];
+    u8 d[4];
+    int id;
+} Args;
+
 int fn_800D840C(u8 *self)
 {
-    void *obj;
+    u8 *obj;
     int r4;
     int tmp;
     f32 f;
+    int a;
 
     fn_80059AB4();
     obj = fn_801BB5A8();
@@ -70,49 +78,61 @@ int fn_800D840C(u8 *self)
             return 1;
         }
         tmp = fn_801BC238(obj);
+        a = tmp;
         *(int *)(self + 0x2c) = tmp;
         if (tmp == 0) {
             return 1;
         }
-        *(u32 *)(tmp + 0x1c) &= ~3;
-        *(u32 *)(tmp + 0x1c) |= 2;
+        *(u32 *)(a + 0x1c) &= ~3;
         {
-            int a = *(int *)(self + 0x2c);
-            self[0x28] = 0;
-            fn_801B9078(&a, 1);
+            int b = *(int *)(self + 0x2c);
+            *(u32 *)(b + 0x1c) |= 2;
+        }
+        self[0x28] = 0;
+        {
+            int v = *(int *)(self + 0x2c);
+            fn_801B9078(&v, 1);
         }
         self[0x18] = self[0x18] + 1;
         fn_800D7EE8(self + 0x68, self + 0x3c);
         f = *(f32 *)(self + 0x44);
         {
-            int a = *(int *)(self + 0x2c);
             int w[3];
+            int v[3];
             w[0] = *(int *)(self + 0x48);
             w[1] = *(int *)(self + 0x4c);
             w[2] = *(int *)(self + 0x50);
-            fn_801B90FC(&a, self + 0x30, w);
+            v[0] = *(int *)(self + 0x30);
+            v[1] = *(int *)(self + 0x34);
+            v[2] = *(int *)(self + 0x38);
+            {
+                int x = *(int *)(self + 0x2c);
+                fn_801B90FC(w, v, &x);
+            }
         }
         {
-            int a = *(int *)(self + 0x2c);
             u8 d[4];
             d[0] = self[0x3c];
             d[1] = self[0x3d];
             d[2] = self[0x3e];
             d[3] = self[0x3f];
-            fn_801B9188(&a, d);
+            {
+                int x = *(int *)(self + 0x2c);
+                fn_801B9188(d, &x);
+            }
         }
         {
-            int a = *(int *)(self + 0x2c);
-            fn_801B91D4(&a, f);
+            int x = *(int *)(self + 0x2c);
+            fn_801B91D4(&x, f);
         }
         {
-            int a = *(int *)(self + 0x2c);
-            fn_801B91E8(&a, *(int *)(self + 0x5c), *(f32 *)(self + 0x60));
+            int x = *(int *)(self + 0x2c);
+            fn_801B91E8(&x, *(int *)(self + 0x5c), *(f32 *)(self + 0x60));
         }
         if (*(int *)(self + 0x64) > 0) {
             if (--*(int *)(self + 0x64) <= 0) {
-                int a = *(int *)(self + 0x2c);
-                fn_801B9078(&a, 0);
+                int x = *(int *)(self + 0x2c);
+                fn_801B9078(&x, 0);
                 self[0x28] = 1;
                 return 1;
             }
