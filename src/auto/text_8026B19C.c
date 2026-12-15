@@ -26,7 +26,8 @@ void fn_8026B19C(char *self)
     int i;
     int found = 0;
 
-    p = (struct Quad *)((char *)fn_80122A28(self, 2, 2) - 0xc);
+    o = (struct Obj *)fn_80122A28(self, 2, 2);
+    p = (struct Quad *)((char *)o - 0xc);
     if (p == 0) {
         fn_801703C8(self, 0);
         return;
