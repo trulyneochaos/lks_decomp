@@ -66,6 +66,3 @@ void fn_8025A2C0(char *self)
     }
     cnt = cnt;
 }
-typedef struct {
-    float x, y, z;
-} V3;
