@@ -116,8 +116,15 @@ void* dtor_80301E34(void* p) {
 
 // --- auto/text_803025E4.c
 #pragma push
-#if 0
-#endif
+typedef unsigned int uint;
+static inline int IsValidPtr2(const void *p)
+{
+    uint v = (uint)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80302724.c
@@ -194,11 +201,20 @@ unsigned short fn_80303FC8(Outer *o)
     return o->p->v;
 }
 
+float fn_803044EC(unsigned char *p);
 float fn_80304500(unsigned char *self)
 {
-    if (!IsValidPtr(self))
+    unsigned long v = (unsigned long)self;
+    int a0 = (v & 0xFF000000) == 0x80000000;
+    int a1 = (v & 0xFF800000) == 0x81000000;
+    int a2 = (v & 0xF8000000) == 0x90000000;
+    int a3 = (v & 0xFF000000) == 0xC0000000;
+    int a4 = (v & 0xFF800000) == 0xC1000000;
+    int a5 = (v & 0xF8000000) == 0xD0000000;
+    int a6 = (v & 0xFFFFC000) == 0xE0000000;
+    if (!a0) if (!a1) if (!a2) if (!a3) if (!a4) if (!a5) if (!a6)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x273, lbl_80489DFF + 0x12, (const char *)self);
-    return *(float *)(self + 0x18);
+    return ((float *)(self + 0x18))[0];
 }
 
 float fn_803047B0(unsigned char *self)
