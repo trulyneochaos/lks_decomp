@@ -26,39 +26,48 @@ struct S8020CF7C {
     char pad[0x38];
 };
 
-int fn_8020CF7C(int *self, char *arg, int a2, struct S8020CF7C *a3, int a4, int sel)
-{
+struct S8020CF7D {
+    char pad[0x18];
     char *p;
+};
+
+int fn_8020CF7C(int *self, char *arg, int a2, int a3, int sel, int a5)
+{
     int i;
     int cnt;
     int r;
 
-    lbl_805579D8 = a4;
+    lbl_805579D8 = a2;
     lbl_805579DC = 0;
     switch (sel) {
     case 0:
-        self[1] = ((int (*)(struct S8020CF7C *, int))(*(void **)(*(char **)((char *)a3 + 0x20) + 0xc)))(a3, a2);
+        self[1] = ((int (*)(int, int))(*(void **)(*(char **)(a3 + 0x20) + 0xc)))(a3, a2);
         fn_800721F4(*(void **)((char *)self + 4), arg, a2);
         self[0] = 0;
         cnt = 0;
-        while (fn_8020DC08(self, cnt) != 0) {
+        goto cond0;
+    loop0:
+        if (fn_8020DC08(self, cnt) != 0) {
             r = fn_8020DC08(self, cnt);
-            i = *(short *)(r + 8);
-            if (i > self[0]) {
-                self[0] = i;
+            if (*(short *)(r + 8) > (short)self[0]) {
+                self[0] = *(short *)(r + 8);
             }
             cnt++;
+        cond0:
+            goto loop0;
         }
         break;
     case 1:
+        goto l12;
     case 2:
+    l12:
         {
             char sp3c[0x14];
             char sp48[0x14];
 
             fn_8018F410(sp3c);
             fn_801C798C(sp48);
-            *(void **)sp48 = lbl_804747E7 + 0x2c;
+            *(void **)sp48 = lbl_804A6D20;
             fn_8018F0A8(sp48, lbl_805579D8);
             fn_8018F0B0(sp48, arg, a2);
             ((int (*)(char *, char *))(*(void **)(*(char **)sp48 + 0xc)))(sp48, sp3c);
@@ -86,18 +95,20 @@ int fn_8020CF7C(int *self, char *arg, int a2, struct S8020CF7C *a3, int a4, int 
         break;
     case 4:
     default:
-        self[2] = ((int (*)(struct S8020CF7C *, int))(*(void **)(*(char **)((char *)a3 + 0x20) + 0xc)))(a3, a2);
+        self[2] = ((int (*)(int, int))(*(void **)(*(char **)(a3 + 0x20) + 0xc)))(a3, a2);
         fn_800721F4(*(void **)((char *)self + 4), arg, a2);
         i = 0;
-        p = (char *)self[2] + 0x10;
-        while (i < *(unsigned short *)((char *)self[2])) {
-            r = fn_8020DBD4(self, *(short *)(p + 2));
-            *(int *)(p + 4) = r;
-            if (r == 0) {
-                OSReport((char *)lbl_804747E7 + 0x6e, *(short *)(p + 2));
+        {
+            char *p = (char *)self[2] + 0x10;
+            while (i < *(unsigned short *)((char *)self[2])) {
+                r = fn_8020DBD4(self, *(short *)(p + 2));
+                *(int *)(p + 0x10) = r;
+                if (r == 0) {
+                    OSReport(lbl_804747E7 + 0x6e, *(short *)(p + 2));
+                }
+                i++;
+                p += 0x1c;
             }
-            i++;
-            p += 0x1c;
         }
         break;
     }
