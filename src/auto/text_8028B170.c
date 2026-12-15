@@ -10,8 +10,7 @@ extern char lbl_804A9C78[];
 extern char lbl_804A9AC0[];
 extern char lbl_804A9D18[];
 extern char lbl_804A8C10[];
-#pragma use_lmw_stmw on
-
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 int fn_8028B170(int a, unsigned int idx, char *out)
 {
