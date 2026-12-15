@@ -1968,6 +1968,7 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
         }
         ParseString = (void (*)(void))ParseStringS;
     }
+load:
     switch ((unsigned short)enc) {
     case 0:
         FontDataAnsi_80557D9C = (unsigned short*)font;
@@ -2047,7 +2048,7 @@ const char* OSGetFontTexture(const char* string, void** image, int* x, int* y, i
     unsigned short enc = FontEncode;
     unsigned char* font;
     unsigned short index;
-    int cell, row;
+    int cell, row, col;
 
     if (enc == 0xffff) {
         switch (*(int*)0x800000CC) {
@@ -2069,7 +2070,8 @@ const char* OSGetFontTexture(const char* string, void** image, int* x, int* y, i
     cell = index / (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c));
     *image = font + *(int*)(font + 0x24) + *(int*)(font + 0x14) * cell;
     row = (index - cell * (*(unsigned short*)(font + 0x1a) * *(unsigned short*)(font + 0x1c))) / *(unsigned short*)(font + 0x1a);
-    *x = (row - (row / *(unsigned short*)(font + 0x1a)) * *(unsigned short*)(font + 0x1a)) * *(unsigned short*)(font + 0x1a);
+    col = row - (row / *(unsigned short*)(font + 0x1a)) * *(unsigned short*)(font + 0x1a);
+    *x = col * *(unsigned short*)(font + 0x10);
     *y = cell * *(unsigned short*)(font + 0x12);
     if (width)
         *width = font[*(unsigned short*)(font + 0x22) + index];
