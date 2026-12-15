@@ -4138,10 +4138,10 @@ extern void HBMSEQSetVolume(char *obj, int vol);
 extern double fn_803D4D40(void);
 void fn_8043457C(float arg0)
 {
-    int i;
-    int vol;
+    int i, j;
     int r29;
     unsigned char *p;
+    char *base;
 
     if (*(int *)lbl_80554198 == 0) {
         return;
@@ -4149,10 +4149,9 @@ void fn_8043457C(float arg0)
     if (arg0 == *(float *)(lbl_804959E0 + 0x28)) {
         r29 = -0x388;
     } else {
-        vol = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
-        if (vol > 0x3c) vol = 0x3c;
-        if (vol < -0x388) vol = -0x388;
-        r29 = vol;
+        r29 = (int)(*(float *)(lbl_804959E0 + 0x2c) * (*(float *)(lbl_804959E0 + 0x30) * (float)fn_803D4D40()));
+        if (r29 > 0x3c) r29 = 0x3c;
+        if (r29 < -0x388) r29 = -0x388;
     }
     for (i = 0; i < 4; i++) {
         p = (unsigned char *)lbl_80554198 + i * 0x2e2c;
@@ -4160,14 +4159,17 @@ void fn_8043457C(float arg0)
             HBMSEQSetVolume((char *)p, r29);
         }
     }
-    for (i = 0; i < 3; i++) {
-        p = (unsigned char *)lbl_80554198 + 0x14750 + i * 0x2e2c;
+    for (j = 0; j < 3; j++) {
+        p = (unsigned char *)lbl_80554198 + 0x14750 + j * 0x2e2c;
         if (p[0x2e1c] != 0) {
             HBMSEQSetVolume((char *)p, r29);
         }
     }
+    base = 0;
 }
 
+extern int ARCOpen(void *, const char *, void *);
+extern void *fn_80433BFC(int id);
 char *fn_80434074(int id)
 {
     unsigned int entry[4];
@@ -4177,7 +4179,7 @@ char *fn_80434074(int id)
     SeqSlot_t *slot;
 
     mem = 0;
-    if (ARCOpen(base + 0x1434c, lbl_804D21B0[id], entry)) {
+    if (ARCOpen(base + 0x1434c, (const char *)(lbl_804D21B0 + id * 4)[0], entry)) {
         mem = (char *)ARCGetStartAddrInMem(entry);
     }
     if (mem != 0) {
@@ -4391,11 +4393,8 @@ void *fn_80434CA8(char *self, int flag)
 void fn_80434D14(void* a)
 {
     void* p = (void*)fn_804346A0(0x7a0);
-    if (p == 0)
-        return;
-    if (p == 0)
-        return;
-    lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
+    if (p != 0 && p != 0)
+        lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
 }
 
 unsigned char *fn_80434D60(void)
@@ -4501,9 +4500,12 @@ extern void fn_803B7014(int);
 extern void fn_803B701C(int);
 extern unsigned char SCGetSoundMode(void);
 extern float lbl_80495A18[];
+extern unsigned char SCGetSoundMode();
+extern void fn_8043469C(void (*)(void));
 void fn_80435E18(unsigned char *self)
 {
     void (*cb)(int, int);
+    float *c;
 
     cb = *(void (**)(int, int))(*(unsigned char **)(self + 4) + 0x14);
     if (cb != 0) {
@@ -4515,12 +4517,13 @@ void fn_80435E18(unsigned char *self)
     fn_803BA634(self + 0x62c, self + 0x630);
     AXGetAuxACallback(self + 0x794, self + 0x798);
     fn_803BA628(fn_804346A0, fn_804346B0);
-    *(float *)(self + 0x78c) = lbl_80495A18[0xb8];
-    *(float *)(self + 0x784) = lbl_80495A18[0xc6];
-    *(float *)(self + 0x77c) = lbl_80495A18[0xc7];
-    *(float *)(self + 0x788) = lbl_80495A18[0xb8];
-    *(float *)(self + 0x790) = lbl_80495A18[0xb8];
-    *(float *)(self + 0x780) = lbl_80495A18[0xb9];
+    c = (float *)self;
+    c[0x1e3] = lbl_80495A18[0xb8];
+    c[0x1e1] = lbl_80495A18[0xc6];
+    c[0x1df] = lbl_80495A18[0xc7];
+    c[0x1e2] = lbl_80495A18[0xb8];
+    c[0x1e4] = lbl_80495A18[0xb8];
+    c[0x1e0] = lbl_80495A18[0xb9];
     AXFXReverbHiInit(self + 0x634);
     AXRegisterAuxACallback(AXFXReverbHiCallback, self + 0x634);
     fn_803B700C(0x8000);
@@ -4530,8 +4533,58 @@ void fn_80435E18(unsigned char *self)
     if (cb != 0) {
         cb(1, 0);
     }
-    fn_8043469C((void *)SCGetSoundMode);
+    fn_8043469C((void (*)(void))SCGetSoundMode());
     self[0x97] = 1;
+}
+
+extern void fn_804349E4(void);
+extern void GXSetTevColor(int, unsigned long);
+extern void GXBegin(int, int, int);
+extern float lbl_80495D10[];
+extern float lbl_80495D48[];
+void fn_80438080(unsigned char *self)
+{
+    int i;
+    unsigned char r;
+    void *p;
+
+    fn_804349E4();
+    p = *(void **)(self + 0x238);
+    ((void (*)(void *, void *))(*(void ***)p)[10])(p, self + 0x258);
+    if (*(int *)(*(unsigned char **)(self + 4) + 0x20) == 0) {
+        int offset = 0xc;
+        for (i = 0; i < 3; i++) {
+            p = *(void **)(self + offset + 0x230);
+            ((void (*)(void *, void *))(*(void ***)p)[10])(p, self + 0x258);
+            offset -= 4;
+        }
+    }
+    {
+        int n = *(int *)(self + 0x454);
+        int d = *(int *)(self + 0x458);
+        int v = n * 256;
+        r = (unsigned char)((v - n) / d);
+    }
+    fn_804349E4();
+    {
+        unsigned long col;
+        if (self[0x460] != 0) {
+            col = *(unsigned long *)(self + 0x461) & 0xffffff00 | r;
+        } else {
+            col = ((unsigned long)r << 24);
+        }
+        col <<= 8;
+        GXSetTevColor(1, col);
+    }
+    GXBegin(0x80, 0, 4);
+    *(volatile float *)0xCC008000 = lbl_80495D10[0];
+    *(volatile float *)0xCC008000 = lbl_80495D10[0];
+    *(volatile float *)0xCC008000 = lbl_80495D10[0];
+    *(volatile float *)0xCC008000 = lbl_80495D48[0];
+    *(volatile float *)0xCC008000 = lbl_80495D48[0];
+    *(volatile float *)0xCC008000 = lbl_80495D48[0];
+    *(volatile float *)0xCC008000 = lbl_80495D48[0];
+    *(volatile float *)0xCC008000 = lbl_80495D10[0];
 }
 
 void OSSetAlarmUserData(void *, int);
@@ -4796,30 +4849,30 @@ void fn_8043CEA8(unsigned char *self, LaytMaterialInfo_8043CEA8 *info, void *mat
 {
     unsigned short i;
     unsigned short count;
-    unsigned char *data;
+    unsigned char *base;
 
     *(void **)(self + 0xc) = info;
     *(int *)(self + 0x14) = 0;
     count = info->count;
-    if (count == 0)
+    if (count * 4 == 0)
         return;
-    *(int *)(self + 0x14) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 2);
+    *(int *)(self + 0x14) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count * 4);
     if (*(int *)(self + 0x14) == 0)
         return;
-    data = self + 0x1c;
-    for (i = 0; i < count; i++) {
-        int off = *(int *)((unsigned char *)info + i * 4);
+    base = (unsigned char *)info + 0x14;
+    for (i = 0; i < info->count; i++) {
         void *(*fn)(void *, const char *, unsigned short, int);
         fn = (void *(*)(void *, const char *, unsigned short, int))(*((void ***)material))[3];
-        *(void **)(*(int *)(self + 0x14) + i * 4) = fn(material, (const char *)(data + off), 0x6d67, 0);
+        *(void **)(*(int *)(self + 0x14) + i * 4) =
+            fn(material, (const char *)(base + *(int *)((unsigned char *)info + i * 4)), 0x6d67, 0);
     }
     count = info->texCount;
     *(void **)(self + 0x18) = (void *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], count << 4);
     if (*(int *)(self + 0x18) == 0)
         return;
-    *(unsigned short *)(self + 0x1c) = count;
-    memset(*(void **)(self + 0x18), 0, count << 4);
-    for (i = 0; i < count; i++) {
+    *(unsigned short *)(self + 0x1c) = info->texCount;
+    memset(*(void **)(self + 0x18), 0, info->texCount << 4);
+    for (i = 0; i < info->texCount; i++) {
         unsigned char *p = (unsigned char *)*(int *)(self + 0x18) + (i << 4);
         if (p != 0) {
             *(int *)(p + 0) = 0;
