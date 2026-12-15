@@ -279,9 +279,9 @@ int fn_8032E3C4(int self, int *param_2)
     count = fn_8032CFA4(self);
     ok = 1;
     for (i = 0; i < (unsigned int)count; i++) {
-        zero = 0;
         a = fn_8032CD68(self, i);
         b = *param_2;
+        zero = 0;
         if (fn_80332DD4(&b, &a) != 0 && ok != 0) {
             zero = 1;
         }
