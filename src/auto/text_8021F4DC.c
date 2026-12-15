@@ -9,7 +9,7 @@ extern char *lbl_80475E00[];
 extern int lbl_805575DC;
 
 void *fn_800AEE70(void);
-void *fn_800B3E98(void *, int);
+int fn_800B3E98(void *, int);
 void fn_800ECC10(void *);
 int sprintf(char *, const char *, ...);
 int OSReport(const char *, ...);
