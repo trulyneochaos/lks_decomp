@@ -652,6 +652,14 @@ typedef struct OSSramControl {
 } OSSramControl;
 
 extern OSSramControl Scb_804F10A0;
+typedef struct {
+    unsigned char pad0[0x14];
+    unsigned char sram[0x40];
+    unsigned offset;
+    int interruptLevel;
+    int locked;
+    int sync;
+} OSSramControlRaw;
 void UnlockSram(int, int);
 int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int);
@@ -1103,6 +1111,70 @@ int __OSCallShutdownFunctions(int arg1, int arg2)
     return !failed;
 }
 
+extern void __OSStopAudioSystem(void);
+extern int __PADDisableRecalibration(int disable);
+extern void OSCancelThread(void *);
+extern void LCDisable(void);
+extern int __OSSyncSram(void);
+void __OSShutdownDevices(unsigned int event)
+{
+    unsigned int disableRecalibration;
+    int done;
+    OSShutdownFunctionInfo* info;
+    void* thread;
+
+    switch (event) {
+    case 0:
+    case 6:
+    case 7:
+        done = 1;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    default:
+        done = 0;
+        break;
+    }
+    __OSStopAudioSystem();
+    if (!done) {
+        disableRecalibration = __PADDisableRecalibration(1);
+        done = 0;
+        for (info = ShutdownFunctionQueue_80557DC8.head; info != 0; info = info->next) {
+            if (done && info->priority != event) {
+                break;
+            }
+            done |= (info->func(0, event) == 0);
+        }
+        if ((done | (__OSSyncSram() == 0)) != 0) {
+            done = 1;
+        }
+    } else {
+        __OSSyncSram();
+        if (__OSSyncSram()) {
+            OSDisableInterrupts();
+            for (info = ShutdownFunctionQueue_80557DC8.head; info != 0; info = info->next) {
+                info->func(1, event);
+            }
+            __OSSyncSram();
+            LCDisable();
+            thread = (void*)(*(unsigned int*)0x800000dc);
+            while (*(unsigned short*)((char*)thread + 0x2c8) == 1 || *(unsigned short*)((char*)thread + 0x2c8) == 4) {
+                OSCancelThread(thread);
+                thread = *(void**)((char*)thread + 0x2fc);
+                if (thread == 0) {
+                    break;
+                }
+            }
+        }
+    }
+    if (!done) {
+        __PADDisableRecalibration(disableRecalibration);
+    }
+}
+
 int __OSGetDiscState(unsigned int arg)
 {
     unsigned int flags;
@@ -1315,6 +1387,96 @@ void OSReturnToSetting(int setting)
 void OSResetSystem(int arg)
 {
     OSPanic(lbl_804B3A80, 0x46a, lbl_804B3C8C);
+}
+
+extern int EXIImmEx(int, void *, int, int);
+void WriteSramCallback(int chan, void *context)
+{
+    unsigned offset = Scb_804F10A0.offset;
+    unsigned size = 64 - offset;
+    unsigned char *data = (unsigned char *)&Scb_804F10A0 + offset;
+    unsigned cmd;
+    int err, result;
+    if (!EXILock(0, 1, WriteSramCallback)) {
+        result = 0;
+    } else if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
+        result = 0;
+    } else {
+        cmd = 0xa0000000 | ((offset << 6) + 0x100);
+        err = !EXIImm(0, &cmd, 4, 1, 0);
+        err |= !EXISync(0);
+        err |= !EXIImmEx(0, data, size, 1);
+        err |= !EXIDeselect(0);
+        EXIUnlock(0);
+        result = !err;
+    }
+    Scb_804F10A0.sync = result;
+    if (result)
+        Scb_804F10A0.offset = 64;
+}
+
+extern unsigned short OSGetWirelessID(int);
+extern int EXIDeselect(int);
+extern int EXISync(int);
+extern int EXIUnlock(int);
+extern int EXISelect(int, int, int);
+extern int EXILock(int, int, void *);
+extern int EXIImm(int, void *, int, int, void *);
+void __OSInitSram(void)
+{
+    OSSramEx* sramEx;
+    unsigned short* id;
+    unsigned cmd;
+    int err;
+    unsigned short wirelessId;
+    int enabled;
+
+    Scb_804F10A0.locked = 0;
+    Scb_804F10A0.sync = 0;
+    DCInvalidateRange(&Scb_804F10A0, 0x40);
+    if (!EXILock(0, 1, 0)) return;
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
+        return;
+    }
+    cmd = 0x20000100;
+    err = !EXIImm(0, &cmd, 4, 1, 0);
+    err |= !EXISync(0);
+    err |= !EXIDma(0, &Scb_804F10A0, 0x40, 0, 0);
+    err |= !EXISync(0);
+    err |= !EXIDeselect(0);
+    EXIUnlock(0);
+    Scb_804F10A0.sync = !err;
+    Scb_804F10A0.offset = 0x40;
+    enabled = OSDisableInterrupts();
+    if (Scb_804F10A0.locked) {
+        OSRestoreInterrupts(enabled);
+        sramEx = 0;
+    } else {
+        Scb_804F10A0.interruptLevel = enabled;
+        Scb_804F10A0.locked = 1;
+        sramEx = &Scb_804F10A0.sramEx;
+    }
+    wirelessId = sramEx->wirelessPadID[0];
+    UnlockSram(0, 0x14);
+    if (((wirelessId >> 4) & 0xffe) != 0x5000 && wirelessId != 0xc000)
+        wirelessId = 0;
+    enabled = OSDisableInterrupts();
+    if (Scb_804F10A0.locked) {
+        OSRestoreInterrupts(enabled);
+        sramEx = 0;
+    } else {
+        Scb_804F10A0.interruptLevel = enabled;
+        Scb_804F10A0.locked = 1;
+        sramEx = &Scb_804F10A0.sramEx;
+    }
+    if (wirelessId != sramEx->wirelessPadID[0]) {
+        sramEx->wirelessPadID[0] = wirelessId;
+        UnlockSram(1, 0x14);
+    } else {
+        UnlockSram(0, 0x14);
+    }
 }
 
 int __OSSyncSram(void)
