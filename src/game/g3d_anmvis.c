@@ -114,17 +114,30 @@ extern char lbl_8048AC40[];
 #pragma inline_depth off
 typedef unsigned char u8;
 typedef unsigned long u32;
+static inline int IsValidPtr(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 float fn_8030B69C(unsigned char *self)
 {
     const char *file = lbl_8048AC40;
+    unsigned long p = (unsigned long)self;
     switch (0)
     {
     case 0:
-        if ((((u32)self & 0xff000000) == 0x80000000)) goto ok;
-        if ((((u32)self & 0xff800000) == 0x7f800000)) goto ok;
+        if ((p & 0xff000000) == 0x80000000) break;
+        if ((p & 0xff800000) == 0x7f800000) break;
+        if ((p & 0xffe00000) == 0x7fe00000) break;
+        if ((p & 0xc0000000) == 0x40000000) break;
+        if ((p & 0xff800000) == 0x3f800000) break;
+        if ((p & 0xffe00000) == 0x3fe00000) break;
+        if ((p & 0xc0000000) == 0x20000000) break;
         Panic__Q24nw4r2dbFPCciPCce(file, 0x274, file + 0xf, self);
     }
-ok:
     return ((float *)(self + 0x1c))[0];
 }
 
