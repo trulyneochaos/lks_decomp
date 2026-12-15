@@ -29,7 +29,7 @@ extern void fn_800A225C(void);
 extern void fn_800724AC(void *v);
 extern char lbl_80486B71[];
 extern char lbl_804AD738[];
-static void fail_check(int line, const char *msg, void *a, void *b)
+static void fail_check(int line, const char *msg, char *a, char *b)
 {
     OSReport(msg, lbl_80486B71 + 0x4e, line, lbl_804AD738, a, b);
 }
