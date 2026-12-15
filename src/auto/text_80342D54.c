@@ -15,12 +15,13 @@ typedef struct {
     unsigned char unk00[4];
     Child_80342D54 *children;
     unsigned int count;
-    Vec4_80342D54 vec0;
-    Vec4_80342D54 vec1;
-    Vec4_80342D54 sca;
-    Vec4_80342D54 pos;
-    Vec4_80342D54 pad4;
-    Vec4_80342D54 pad5;
+    unsigned char pad0[4];
+    Vec_80342D54 vec0;
+    Vec_80342D54 vec1;
+    Vec_80342D54 sca;
+    Vec_80342D54 pos;
+    Vec_80342D54 pad4;
+    Vec_80342D54 pad5;
     int version;
 } Obj_80342D54;
 
