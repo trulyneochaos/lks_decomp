@@ -1952,6 +1952,8 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
 extern unsigned short* FontDataAnsi_80557D9C;
 extern unsigned short* FontDataSjis_80557D98;
 unsigned int GetFontCode(int, unsigned short);
+#define FontDataAnsi_80557D9C (*(unsigned short**)&FontDataAnsi_80557D9C)
+#define FontDataSjis_80557D98 (*(unsigned short**)&FontDataSjis_80557D98)
 unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2)
 {
     unsigned short* conv;
