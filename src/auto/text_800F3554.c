@@ -15,7 +15,7 @@ int fn_800F3554(void *obj, int idx, int param) {
     void *image;
     int fmt, wrapS, wrapT;
     unsigned short w, h;
-    unsigned char mip;
+    int mip;
 
     if (idx == 0) {
         return 0;
