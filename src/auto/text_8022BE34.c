@@ -20,7 +20,6 @@ extern char lbl_804762CC[];
 extern char lbl_804D8578[];
 extern float lbl_8055C850;
 extern float lbl_8055C854;
-#pragma push
 int fn_8022BE34(char *self)
 {
     char *entry;
