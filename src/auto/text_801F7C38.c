@@ -29,11 +29,13 @@ static void fmt_err(int dummy, int type)
 
 static int fmt_chk(int* q)
 {
-    if (q[0] != 0) {
-        fmt_err(0, q[0]);
-        return 0;
+    int t;
+    if (*q == 0) {
+        return 1;
     }
-    return 1;
+    t = *q;
+    fmt_err(0, t);
+    return 0;
 }
 
 int fn_801F7C38(int* q)
