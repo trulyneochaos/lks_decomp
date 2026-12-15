@@ -14,14 +14,13 @@ static inline int getArgC(int *q, int ok)
 {
     char buf[0x40];
     void *t[4];
-    void *p;
-    int i;
 
     if (q[0] == ok)
         return q[1];
-    p = (void *)lbl_804734A0;
-    for (i = 0; i < 4; i++)
-        t[i] = ((void **)p)[i];
+    t[0] = lbl_804734A0[0];
+    t[1] = lbl_804734A0[1];
+    t[2] = lbl_804734A0[2];
+    t[3] = lbl_804734A0[3];
     sprintf(buf, lbl_8049D6D8, t[q[0]]);
     if (lbl_805575D8 != 0)
         ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf);
