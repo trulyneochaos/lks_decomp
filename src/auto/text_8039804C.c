@@ -784,7 +784,8 @@ void __OSDBIntegrator(void)
 void OSExceptionVector(void);
 void __OSDBJump(void)
 {
-	((void (*)(void))((char*)OSExceptionVector + 0x38))();
+	void (*fn)(void) = OSExceptionVector;
+	fn();
 }
 
 typedef void (*OSExceptionHandlerFn)(unsigned char, void*);
@@ -898,6 +899,47 @@ void OSSetPeriodicAlarm(OSAlarm* alarm, long long start, long long period, OSAla
     alarm->period = period;
     alarm->start = __OSTimeToSystemTime(start);
     InsertAlarm(alarm, 0, h);
+    OSRestoreInterrupts(enabled);
+}
+
+void OSCancelAlarm(OSAlarm* alarm)
+{
+    OSAlarmQueue* queue;
+    int enabled;
+
+    enabled = OSDisableInterrupts();
+    if (alarm->handler == 0) {
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+
+    queue = &AlarmQueue_80557D58;
+    if (alarm->prev != 0) {
+        alarm->prev->next = alarm->next;
+    } else {
+        queue->head = alarm->next;
+    }
+
+    if (alarm->next != 0) {
+        alarm->next->prev = alarm->prev;
+    } else {
+        queue->tail = alarm->prev;
+    }
+
+    if (queue->head != 0) {
+        long long time = __OSGetSystemTime();
+        long long dif = time - queue->head->start;
+
+        if (dif < 0) {
+            PPCMtdec(0);
+        } else if (dif > 0x7fffffff) {
+            PPCMtdec(0x7fffffff);
+        } else {
+            PPCMtdec((unsigned int)dif);
+        }
+    }
+
+    alarm->handler = 0;
     OSRestoreInterrupts(enabled);
 }
 
@@ -1370,6 +1412,14 @@ int LCQueueWait(unsigned int n)
 {
     return ((PPCMfhid2() >> 4) & 0xF) > n;
 }
+
+void __OSLoadFPUContext(unsigned char *ctx)
+{
+    if (*(unsigned short *)(ctx + 0x1A2) & 1) {
+        *(volatile double *)0xCC000000; /* placeholder removed below */
+    }
+}
+
 extern void __OSSaveFPUContext(int a, int b, void *c);
 #pragma global_optimizer off
 void OSSaveFPUContext(int a, int b)
@@ -1416,10 +1466,57 @@ int OSSaveContext(unsigned char* ctx)
     return 0;
 }
 
+void OSLoadContext(unsigned int* ctx)
+{
+    register unsigned int gqr;
+    register unsigned int msr;
+
+    if (ctx[0x198 / 4] >= (unsigned int)OSDisableInterrupts &&
+        ctx[0x198 / 4] < (unsigned int)OSDisableInterrupts + 12)
+        ctx[0x198 / 4] = (unsigned int)OSDisableInterrupts;
+    *(ctx + 0) = *(ctx + 0);
+    *(ctx + 1) = *(ctx + 1);
+    *(ctx + 2) = *(ctx + 2);
+    if (*(unsigned short*)((char*)ctx + 0x1A2) & 2)
+        *(unsigned short*)((char*)ctx + 0x1A2) &= ~2;
+    else
+        __restoregpr();
+    gqr = ctx[0x1A8 / 4];
+    __mtspr(0x390, gqr);
+    gqr = ctx[0x1AC / 4];
+    __mtspr(0x391, gqr);
+    gqr = ctx[0x1B0 / 4];
+    __mtspr(0x392, gqr);
+    gqr = ctx[0x1B4 / 4];
+    __mtspr(0x393, gqr);
+    gqr = ctx[0x1B8 / 4];
+    __mtspr(0x394, gqr);
+    gqr = ctx[0x1BC / 4];
+    __mtspr(0x395, gqr);
+    gqr = ctx[0x1C0 / 4];
+    __mtspr(0x396, gqr);
+    gqr = ctx[0x80 / 4];
+    __mtspr(0x3FF, gqr);
+    gqr = ctx[0x84 / 4];
+    __mtspr(0x100, gqr);
+    gqr = ctx[0x88 / 4];
+    __mtspr(0x2C8, gqr);
+    gqr = ctx[0x8C / 4];
+    __mtspr(0x3FB, gqr);
+    msr = __mfmsr();
+    msr = (msr & ~0x8000) & ~0x4;
+    __mtmsr(msr);
+    __mtsrr0(ctx[0x198 / 4]);
+    __mtsrr1(ctx[0x19C / 4]);
+    __restoregpr3();
+}
+
 #pragma global_optimizer reset
 unsigned int OSGetStackPointer(void) {
-    register unsigned int sp;
-    __builtin_ppc_get_sp(sp);
+    unsigned int sp;
+    register unsigned int r1;
+
+    sp = r1;
     return sp;
 }
 
@@ -1615,6 +1712,48 @@ void ConfigureVideo(unsigned short fbWidth, unsigned short xfbHeight)
     VIConfigure(&rmode);
     VIConfigurePan(0, 0, 0x280, 0x1e0);
 }
+
+extern unsigned short HankakuToCode_804B2F30[];
+extern unsigned short Zenkaku2Code_804B30B0[];
+unsigned int GetFontCode(int font, unsigned short c)
+{
+    int ok;
+    unsigned int hi, lo, index;
+
+    if (font == 1) {
+        if (c >= 0x20 && c <= 0xdf)
+            return HankakuToCode_804B2F30[c - 0x20];
+    }
+    else if (c > 0x889e && c <= 0x9872) {
+        hi = (c >> 8) & 0xff;
+        lo = c & 0xff;
+        index = (hi - 0x88) * 0xbc;
+        ok = 0;
+        if (lo >= 0x40 && lo <= 0xfc && lo != 0x7f)
+            ok = 1;
+        if (!ok)
+            return 0;
+        if (lo >= 0x40 && lo < 0x80)
+            ;
+        return index + (lo - 0x40) + 0x2be;
+    }
+    else if (c >= 0x8140 && c < 0x879e) {
+        hi = (c >> 8) & 0xff;
+        lo = c & 0xff;
+        index = (hi - 0x81) * 0xbc;
+        ok = 0;
+        if (lo >= 0x40 && lo <= 0xfc && lo != 0x7f)
+            ok = 1;
+        if (!ok)
+            return 0;
+        return Zenkaku2Code_804B30B0[index + (lo - 0x40)];
+    }
+    else if (c > 0x20 && c <= 0xff) {
+        return c - 0x20;
+    }
+    return 0;
+}
+
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
@@ -2218,6 +2357,7 @@ void stateDownRotation(void);
 int DVDClose(void *self);
 
 extern void OSPanic(const char*, int, const char*, ...);
+extern char lbl_804B2BA0[];
 extern int DVDReadAbsAsyncPrio(int, int, int, int, void*, int);
 extern void cbForReadAsync(void);
 extern char lbl_804C0198[];
