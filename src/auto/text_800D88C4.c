@@ -34,7 +34,7 @@ extern void fn_801B9078(void *, int);
 extern void fn_800D7EE8(void *, void *);
 extern void fn_801B90D4(void *, void *, int);
 extern void fn_801B9188(void *, void *, int);
-extern void fn_801B91D4(void *, float);
+extern void fn_801B91D4(void *, int);
 extern void fn_801B91C0(void *, float);
 extern float fn_8007235C(float);
 extern float lbl_80555584;
