@@ -2007,19 +2007,21 @@ void bta_dm_discover(unsigned char* p)
 {
     unsigned short* msg;
     int x;
+    void (*cb)(int, int, void*);
     *(int*)bta_dm_search_cb = *(int*)(p + 0x14);
     *(int*)(bta_dm_search_cb + 8) = *(int*)(p + 0x10);
-    *(int*)(bta_dm_search_cb + 0xc) = *(int*)(p + 0x10);
+    *(int*)(bta_dm_search_cb + 0xc) = *(int*)(bta_dm_search_cb + 8);
     bta_dm_search_cb[0x70] = 0;
     *(int*)(bta_dm_search_cb + 0x10) = 0;
     bta_dm_search_cb[0x20] = 0;
-    BTM_SecAddRmtNameNotifyCallback((unsigned int)bta_dm_service_search_remname_cback);
+    cb = bta_dm_service_search_remname_cback;
+    BTM_SecAddRmtNameNotifyCallback((unsigned int)cb);
     bdcpy(bta_dm_search_cb + 0x1a, p + 8);
     if (*(int*)(bta_dm_search_cb + 8) != 0) {
         bta_dm_find_services(bta_dm_search_cb + 0x1a);
     } else {
         x = *(unsigned short*)(btm_cb + 0x64c);
-        if (x < 0x7530) {
+        if ((unsigned int)x < 0x7530) {
             bta_sys_start_timer((int)(bta_dm_search_cb + 0x58), 0x205, x + 0x64);
         }
         if ((unsigned char)BTM_ReadRemoteDeviceName(bta_dm_search_cb + 0x1a, bta_dm_disc_remname_cback) == 1) {
@@ -2111,7 +2113,7 @@ void bta_dm_pinname_cback(unsigned short* a)
 extern const char lbl_804C90C0[];
 int bta_dm_pin_cback_803ED404(unsigned char* a, unsigned char* b, unsigned char* c)
 {
-    unsigned char buf[0x30];
+    unsigned char buf[0x110];
 
     if (*(void (**)(int, void*))(bta_dm_cb + 0x50) == 0) {
         return 0xb;
@@ -2121,12 +2123,15 @@ int bta_dm_pin_cback_803ED404(unsigned char* a, unsigned char* b, unsigned char*
         bta_dm_cb[0xfe] = b[0];
         bta_dm_cb[0xff] = b[1];
         bta_dm_cb[0x100] = b[2];
-        if ((unsigned char)BTM_ReadRemoteDeviceName(a, bta_dm_pinname_cback) == 1) {
-            return 1;
+        if ((unsigned char)BTM_ReadRemoteDeviceName(a, bta_dm_pinname_cback) != 1) {
+            goto send;
         }
-    } else if (appl_trace_level >= 2) {
+        return 1;
+    }
+    if (appl_trace_level >= 2) {
         LogMsg_0(0x501, lbl_804C90C0);
     }
+send:
     bdcpy(buf, a);
     buf[0xfe] = b[0];
     buf[0xff] = b[1];
