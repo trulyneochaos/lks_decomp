@@ -22,7 +22,7 @@ static inline int is_heap_ptr(unsigned int v)
         if (((v & 0xfffffe00) + 0x3f000000u) == 0)
             b7 = 0;
     }
-    if (b6) {
+    if (b7) {
         if (((v & 0xffffffe0) + 0x30000000u) == 0)
             b6 = 0;
     }
