@@ -111,7 +111,6 @@ extern void gap_btm_cback1(void);
 extern void gap_conn_init(void);
 extern void btm_chg_all_acl_pkt_types(int);
 extern void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c);
-extern void btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, unsigned int b, unsigned int c, unsigned short d, unsigned short e, unsigned char f);
 extern char lbl_804CA5A8[];
 extern void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
 extern void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
@@ -2064,6 +2063,59 @@ void btm_sco_init(void)
     *(unsigned short*)(btm_cb + 0x18f6) = 0xffff;
     *(Q4*)(btm_cb + 0x18f8) = *(Q4*)btm_esco_defaults;
     btm_cb[0x1909] = 2;
+}
+
+unsigned char btm_esco_conn_rsp(unsigned char *hci_status, unsigned char *bd_addr, unsigned short hci_handle, unsigned char *tx_bandwidth, unsigned char *rx_bandwidth, unsigned short max_latency, unsigned short voice_setting, unsigned char retrans_effort, unsigned short packet_types)
+{
+    unsigned char *p = 0;
+    unsigned char *out = GKI_getpoolbuf(2);
+    int dummy;
+    unsigned short a, b, pkt;
+    signed char st;
+
+    if (out == 0) {
+        if (btm_cb[0x27c0] >= 1)
+            LogMsg_0(0xd0003, lbl_804CA5A8);
+        return 0;
+    }
+
+    if (hci_handle < 3) {
+        p = btm_cb + 0x1854 + hci_handle * 0x34;
+        if (hci_status != 0) {
+            if (p != 0) {
+                st = (signed char)*(unsigned short *)(p + 8) - 2;
+                *(unsigned short *)(p + 8) = (unsigned short)(st == 0);
+            }
+            if (btm_cb[0x1908] == 0)
+                btsnd_hcic_reject_conn(out, bd_addr, (unsigned char)hci_status);
+            else
+                btsnd_hcic_reject_esco_conn(out, bd_addr, (unsigned char)hci_status);
+            return 0;
+        }
+        btm_chg_all_acl_pkt_types(1);
+        *(unsigned short *)(p + 8) = 3;
+    }
+    if (btm_cb[0x1908] != 0 && p[0x2e] == 2) {
+        if (tx_bandwidth != 0) {
+            *(unsigned int *)(p + 0x14) = *(unsigned int *)(tx_bandwidth + 0);
+            *(unsigned int *)(p + 0x18) = *(unsigned int *)(tx_bandwidth + 4);
+            *(unsigned int *)(p + 0x1c) = *(unsigned int *)(tx_bandwidth + 8);
+            *(unsigned int *)(p + 0x20) = *(unsigned int *)(tx_bandwidth + 0xc);
+        }
+        a = *(unsigned short *)(btm_cb + 0x1904);
+        *(unsigned short *)(p + 0x20) = a;
+        b = *(unsigned short *)(btm_cb + 0x656);
+        pkt = a & b & 0x3f;
+        if (pkt == 0)
+            pkt = (pkt | 8) & 0xffff;
+        if (btm_cb[0x636] >= 3)
+            pkt = pkt | ((a | b) & 0x3c0);
+        btsnd_hcic_accept_esco_conn(out, bd_addr, *(unsigned int *)(p + 0x14), *(unsigned int *)(p + 0x18), *(unsigned short *)(p + 0x1c), *(unsigned short *)(p + 0x1e), p[0x22]);
+        *(unsigned short *)(p + 0x20) = pkt;
+    } else {
+        btsnd_hcic_accept_conn(out, bd_addr, 0);
+    }
+    return 0;
 }
 
 extern char lbl_804CA684[];
