@@ -1753,7 +1753,7 @@ void uusb_WriteBulkDataCB(int a, unsigned char *b)
 }
 
 extern int wait4hci;
-extern void uusb_ReadBulkDataCB(void);
+extern void uusb_ReadBulkDataCB(int, unsigned short *);
 extern int IUSB_ReadBlkMsgAsync(int, int, unsigned long, void *, int, int);
 void UUSB_Open(void *unused, void (*cb)(void))
 {
