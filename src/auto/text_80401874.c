@@ -2408,6 +2408,46 @@ void hidh_conn_dereg(void)
     L2CA_Deregister(0x13);
 }
 
+extern char lbl_804CBC58[];
+extern unsigned char *l2cu_allocate_rcb(unsigned short);
+int L2CA_Register(unsigned short psm, unsigned char *p_reg_info)
+{
+    unsigned char *p_rcb;
+    if (l2cb[0] >= 3)
+        ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80002, lbl_804CBC58, psm);
+    if (!*(unsigned int *)(p_reg_info + 0x10) || !*(unsigned int *)(p_reg_info + 0x0c) ||
+        !*(unsigned int *)(p_reg_info + 0x20) || !*(unsigned int *)(p_reg_info + 0x14)) {
+        if (l2cb[0] >= 1)
+            ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, lbl_804CBC58 + 0x30, psm);
+        return 0;
+    }
+    if ((psm & 0x101) != 0x1) {
+        if (l2cb[0] >= 1)
+            ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, lbl_804CBC58 + 0x58, psm);
+        return 0;
+    }
+    p_rcb = l2cu_find_rcb_by_psm(psm);
+    if (!p_rcb) {
+        p_rcb = l2cu_allocate_rcb(psm);
+        if (!p_rcb) {
+            if (l2cb[0] >= 2)
+                ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x80001, lbl_804CBC58 + 0x80, psm);
+            return 0;
+        }
+    }
+    *(unsigned int *)(p_rcb + 4) = *(unsigned int *)p_reg_info;
+    *(unsigned int *)(p_rcb + 8) = *(unsigned int *)(p_reg_info + 4);
+    *(unsigned int *)(p_rcb + 0xc) = *(unsigned int *)(p_reg_info + 8);
+    *(unsigned int *)(p_rcb + 0x10) = *(unsigned int *)(p_reg_info + 0xc);
+    *(unsigned int *)(p_rcb + 0x14) = *(unsigned int *)(p_reg_info + 0x10);
+    *(unsigned int *)(p_rcb + 0x18) = *(unsigned int *)(p_reg_info + 0x14);
+    *(unsigned int *)(p_rcb + 0x1c) = *(unsigned int *)(p_reg_info + 0x18);
+    *(unsigned int *)(p_rcb + 0x20) = *(unsigned int *)(p_reg_info + 0x1c);
+    *(unsigned int *)(p_rcb + 0x24) = *(unsigned int *)(p_reg_info + 0x20);
+    *(unsigned int *)(p_rcb + 0x28) = *(unsigned int *)(p_reg_info + 0x24);
+    return 1;
+}
+
 extern void l2cu_release_rcb(unsigned char *);
 void L2CA_Deregister(int handle)
 {
@@ -2687,6 +2727,9 @@ int port_flow_control_user(unsigned char *entry);
 unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
 
 extern int L2CA_Register(unsigned short, unsigned char *);
+#define L2CAP_TRACE_API1(m,p1) {if (l2cb[0] >= 3) ((void (*)(unsigned int, const char *, unsigned int))LogMsg_1)(0x80002, m, p1);}
+#define L2CAP_TRACE_EVENT1(m,p1) {if (l2cb[0] >= 2) ((void (*)(unsigned int, const char *, unsigned int))LogMsg_1)(0x80001, m, p1);}
+#define L2CAP_TRACE_WARNING1(m,p1) {if (l2cb[0] >= 1) ((void (*)(unsigned int, const char *, unsigned int))LogMsg_1)(0x80001, m, p1);}
 extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
 extern void RFCOMM_ConnectCnf(void);
 extern void RFCOMM_ConfigInd(void);
