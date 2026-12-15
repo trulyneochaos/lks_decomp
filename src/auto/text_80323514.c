@@ -13,21 +13,29 @@ static void CheckValidLight(unsigned char *p)
     int ok1, ok2, ok3, ok4, ok5, ok6, ok7;
 
     ok1 = ((r & 0xFF000000) == 0x80000000);
-    ok2 = ((r & 0xFF800000) == 0x80800000);
-    ok3 = ((r & 0xF8000000) == 0x70000000);
-    ok4 = ((r & 0xC0000000) == 0xC0000000);
-    ok5 = ((r & 0xFF800000) == 0xBF800000);
-    ok6 = ((r & 0xF8000000) == 0xB0000000);
-    ok7 = ((r & 0xFFFFC000) == 0x20000000);
-    if (!ok1 && !ok2 && !ok3 && !ok4 && !ok5 && !ok6 && !ok7)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
+    if (ok1) goto fail;
+    ok1 = ((r & 0xFF800000) == 0x80800000);
+    if (ok1) goto fail;
+    ok2 = ((r & 0xF8000000) == 0x70000000);
+    if (ok2) goto fail;
+    ok3 = ((r & 0xC0000000) == 0xC0000000);
+    if (ok3) goto fail;
+    ok4 = ((r & 0xFF800000) == 0xBF800000);
+    if (ok4) goto fail;
+    ok5 = ((r & 0xF8000000) == 0xB0000000);
+    if (ok5) goto fail;
+    ok6 = ((r & 0xFFFFC000) == 0x20000000);
+    if (ok6) goto fail;
+    ok7 = 1;
+    if (ok7 == 0) return;
+fail:
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
 }
 
 void fn_80323514(char *self, char *setting)
 {
     unsigned char *light;
     unsigned int j;
-    unsigned int i;
     int num;
     int sel;
     int one;
@@ -35,7 +43,7 @@ void fn_80323514(char *self, char *setting)
     if (!fn_80315E6C()) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fa, lbl_8048C9C8 + 0x93);
     }
-    light = lbl_804E5240 + (lbl_804E5240[2] | (lbl_804E5240[3] << 8)) * 0x30 + 0x34;
+    light = lbl_804E5240 + *(unsigned short *)(lbl_804E5240 + 2) * 0x30 + 0x34;
     CheckValidLight(light);
     ApplyViewMtx__Q34nw4r3g3d12LightSettingFRCQ34nw4r4math5MTX34Ul(self, light, *(unsigned short *)setting);
 
@@ -59,7 +67,7 @@ void fn_80323514(char *self, char *setting)
     one = 1;
     while (sel < 8) {
         if (num < *(unsigned short *)self) {
-            char *l = *(char **)(self + 4) + j;
+            unsigned char *l = *(unsigned char **)(self + 4) + j;
             if (*(unsigned int *)l & 4) {
                 *(signed char *)(self + 0x24 + sel) = 0;
                 GXLoadLightObjImm(l + 4, one << sel);
