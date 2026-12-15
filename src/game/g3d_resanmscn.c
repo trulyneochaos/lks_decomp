@@ -88,10 +88,47 @@ void fn_8032DEE0(void) {
 extern char lbl_8048D698[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
 void *fn_80066E50(void *, void *);
-struct S_8032DEE4 {
-    int a[0x10];
-};
-typedef struct S_8032DEE4 S_8032DEE4;
+#pragma use_lmw_stmw on
+void *fn_8032DEE4(void *self, unsigned int idx)
+{
+    char *res;
+    char *tbl;
+    char *entry;
+    int ok;
+    unsigned int flags;
+    unsigned int tmp;
+
+    if (*(void **)self == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xcd, lbl_8048D698 + 0x12);
+    }
+    res = *(char **)self;
+    if (*(unsigned short *)(res + 0x40) <= idx) {
+        return *(void **)fn_80066E50((char *)&res - 4, 0);
+    }
+    tmp = *(unsigned int *)(res + 0x1c);
+    if (tmp != 0) {
+        tbl = res + tmp;
+    } else {
+        tbl = 0;
+    }
+    flags = *(unsigned int *)tbl;
+    ok = 1;
+    if ((flags & 0xff000000) == 0x80000000) ok = 0;
+    if ((flags & 0xff800000) == 0x7f000000) ok = 0;
+    if ((flags & 0xf8000000) == 0x70000000) ok = 0;
+    if ((flags & 0xc0000000) == 0x40000000) ok = 0;
+    if ((flags & 0xff800000) == 0x3f000000) ok = 0;
+    if ((flags & 0xf8000000) == 0x30000000) ok = 0;
+    if ((flags & 0xc000) == 0x2000) ok = 0;
+    if (ok == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D698, 0xd7, lbl_8048D698 + 0x32);
+    }
+    entry = tbl + idx * 0x5c;
+    if (*(unsigned int *)(entry + 0xc) < *(unsigned short *)(res + 0x40)) {
+        return *(void **)fn_80066E50((char *)&entry - 8, (void *)entry);
+    }
+    return *(void **)fn_80066E50((char *)&entry - 8, 0);
+}
 #pragma pop
 
 // --- auto/text_8032E084.c
