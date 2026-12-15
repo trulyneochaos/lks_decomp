@@ -4,8 +4,6 @@
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void *lbl_804734A0[];
-extern void *lbl_804734A8[];
-extern void *lbl_804734AC[];
 extern void *__memcpy(void *, const void *, unsigned long);
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
