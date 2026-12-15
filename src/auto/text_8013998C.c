@@ -15,7 +15,9 @@ extern float lbl_8055A890;
 extern float lbl_8055A894;
 extern char *lbl_80557800;
 extern char *lbl_80557568;
+#pragma push
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_8013998C(char *self)
 {
     char *tbl = (char *)fn_8005FE94(0) + 0x32030;
