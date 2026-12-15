@@ -8,18 +8,18 @@ public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Initialize();
+    virtual void Slot3();
+    virtual void Slot4();
 };
 
 extern "C" void fn_80193564(void *);
 extern "C" char lbl_804AD7C8[];
-void *fn_802E88E4(void *self)
+#pragma cplusplus on
+extern "C" void *fn_802E88E4(Object802E88E4 *self)
 {
-    char *table = lbl_804AD7C8;
-    char *secondary = table + 0x24;
-
     fn_80193564(self);
-    *(char **)self = table;
-    *(char **)((char *)self + 0x90) = secondary;
-    (*(void (**)(void *))(*(char *volatile *)self + 0x10))(self);
+    *(char **)self = lbl_804AD7C8;
+    *(char **)((char *)self + 0x90) = lbl_804AD7C8 + 0x24;
+    self->Slot1();
     return self;
 }
