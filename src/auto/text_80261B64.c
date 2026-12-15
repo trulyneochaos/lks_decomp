@@ -43,11 +43,11 @@ static inline int has_valid(Obj80261B64 *self)
                 }
             }
         }
-        if (found != 0) {
+        if (found == 0) {
+            ret = 0;
+        } else {
             unsigned short r = fn_8023146C((char *)self + 0x5ec);
             ret = r != (unsigned short)0xffff;
-        } else {
-            ret = 0;
         }
     }
     return ret;
@@ -64,9 +64,9 @@ extern "C" void fn_80261B64(char *arg0, Obj80261B64 *self)
         fn_80344094(&tmp, (void *)self);
         p = &tmp;
     } else {
-        tmp.b = *(int *)((char *)self + 0x50c);
-        tmp.c = *(int *)((char *)self + 0x510);
-        tmp.a = *(int *)((char *)self + 0x514);
+        tmp.a = *(int *)((char *)self + 0x50c);
+        tmp.b = *(int *)((char *)self + 0x510);
+        tmp.c = *(int *)((char *)self + 0x514);
         p = &tmp;
     }
     if (has_valid(self)) {
