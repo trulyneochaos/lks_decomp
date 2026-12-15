@@ -26,7 +26,6 @@ int fn_8031A2D4(int self, int msg, int value)
 {
     int base;
 
-    base = 1 + 0x30000;
     switch (msg) {
     case 0x30001:
         if (value != 0)
@@ -47,7 +46,6 @@ int fn_8031A31C(int self, int msg, unsigned int *out)
 
     if (out == 0)
         return 0;
-    base = 1 + 0x30000;
     switch (msg) {
     case 0x30001:
         *out = !(*(unsigned int *)(self + 0x140) & 2);
@@ -98,6 +96,12 @@ unsigned int fn_8031B3BC(void *arg0, int arg1) {
 
 // --- auto/text_8031B1C4.c
 #pragma push
+#pragma cplusplus on
+class ScnObj8031B1C4 {
+public:
+    virtual void v0(); virtual void v1(int, int, void *);
+};
+#pragma cplusplus off
 
 #pragma pop
 
