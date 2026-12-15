@@ -21,11 +21,33 @@ extern float lbl_8055E81C;
 extern double lbl_8055E820;
 extern double lbl_8055E828;
 
+static inline void vec_sub_b(Vec3N *dst, const Vec3N *a, const Vec3N *b)
+{
+	dst->x = a->x - b->x;
+	dst->y = a->y - b->y;
+	dst->z = a->z - b->z;
+}
+
+static inline void vec_scale_b(Vec3N *dst, float s)
+{
+	dst->x = dst->x * s;
+	dst->y = dst->y * s;
+	dst->z = dst->z * s;
+}
+
+static inline void vec_add_b(Vec3N *dst, const Vec3N *a, const Vec3N *b)
+{
+	dst->x = a->x + b->x;
+	dst->y = a->y + b->y;
+	dst->z = a->z + b->z;
+}
+
 void fn_8034428C(Vec3 *out, Obj8034428C *self)
 {
 	Obj8034428C *p = fn_802644B4(self);
 	char *g = fn_800AEE70();
-	Vec3 d;
+	Vec3N d;
+	Vec3N e;
 	Vec3N axis;
 	Vec3N cross;
 	float scale, t, a, b;
@@ -33,37 +55,39 @@ void fn_8034428C(Vec3 *out, Obj8034428C *self)
 	d.x = *(float *)(g + 0x7864);
 	d.y = *(float *)(g + 0x7868);
 	d.z = *(float *)(g + 0x786c);
-	d.x -= *(float *)((char *)p + 0x4b4);
-	d.y -= *(float *)((char *)p + 0x4b8);
-	d.z -= *(float *)((char *)p + 0x4bc);
-	if (PSVECMag((Vec3N *)&d) == lbl_8055E80C)
+	e.x = *(float *)((char *)p + 0x4b4);
+	e.y = *(float *)((char *)p + 0x4b8);
+	e.z = *(float *)((char *)p + 0x4bc);
+	d.x = d.x - e.x;
+	d.y = d.y - e.y;
+	d.z = d.z - e.z;
+	if (PSVECMag(&d) == lbl_8055E80C)
 		d.x = lbl_8055E808;
-	PSVECNormalize((Vec3N *)&d, (Vec3N *)&d);
-	axis.x = 1.0f;
+	PSVECNormalize(&d, &d);
+	axis.x = lbl_8055E80C;
 	axis.y = lbl_8055E808;
-	axis.z = 1.0f;
-	PSVECCrossProduct(&axis, (Vec3N *)&d, &cross);
-	a = (float)(*(unsigned short *)((char *)p + 0x668) - 1);
-	scale = *(float *)((char *)p + 0x4b4);
-	t = p->vt->f(self);
+	axis.z = lbl_8055E80C;
+	PSVECCrossProduct(&axis, &d, &cross);
+	a = (float)(*(unsigned short *)(*(char **)((char *)self + 0x668) + 0xac) - 1);
+	scale = p->vt->f(self);
 	b = p->vt->f(p);
-	scale += lbl_8055E810;
-	scale += t + b;
-	d.x *= scale;
-	d.y *= scale;
-	d.z *= scale;
-	d.x += *(float *)((char *)p + 0x4b4);
-	d.y += *(float *)((char *)p + 0x4b8);
-	d.z += *(float *)((char *)p + 0x4bc);
-	t = p->vt->f(self);
-	t = lbl_8055E81C * t + lbl_8055E818;
-	a = fn_80264564(self);
-	a = lbl_8055E814 - a;
-	scale = (a + lbl_8055E810) * t;
-	cross.x *= scale;
-	cross.y *= scale;
-	cross.z *= scale;
-	out->x = cross.x + d.x;
-	out->y = cross.y + d.y;
-	out->z = cross.z + d.z;
+	scale = scale + lbl_8055E810;
+	scale = scale + b;
+	t = scale * a;
+	scale = t * a;
+	e.x = scale * d.x + e.x;
+	e.y = scale * d.y + e.y;
+	e.z = scale * d.z + e.z;
+	scale = p->vt->f(self);
+	scale = lbl_8055E81C * scale + lbl_8055E818;
+	b = (float)fn_80264564(self);
+	t = lbl_8055E814 - b;
+	t = -t;
+	scale = t * scale;
+	cross.x = cross.x * scale;
+	cross.y = cross.y * scale;
+	cross.z = cross.z * scale;
+	out->x = e.x + cross.x;
+	out->y = e.y + cross.y;
+	out->z = e.z + cross.z;
 }
