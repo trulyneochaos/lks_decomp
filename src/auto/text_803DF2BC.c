@@ -715,6 +715,7 @@ extern void nandGenerateAbsPath(char*, const char*);
 extern char s_currentDir_804C8A40[];
 extern void nandConvertPath(char*, const char*, const char*);
 extern int nandIsPrivatePath(const char*);
+extern void nandCallback(int, void *);
 extern int nandIsRelativePath(const char*);
 extern int ISFS_Delete(const char*);
 #pragma global_optimizer off
