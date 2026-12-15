@@ -1951,28 +1951,26 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
 {
     unsigned char* obj = *(unsigned char**)(bta_hh_cb + 0x210);
     unsigned char buf[16];
-    unsigned short handle = (unsigned short)(int)bd;
+    unsigned short handle;
     buf[0] = 0x10;
     if (status != 0) {
         buf[0] = 0xff;
         fn_803EBD30((void**)(bta_hh_cb + 0x228));
-    } else {
-        if (obj[0x14] != 0) {
-            handle |= 0x8000;
-            if (appl_trace_level >= 4) {
-                ((void (*)(int, const char*, void*, int))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
-            }
-            if (bta_hh_tod_spt(obj, p[0x64]) != 0) {
-                if (obj[0x16] == 0xff) {
-                    buf[0] = HID_HostAddDev(obj + 8, handle, buf + 9);
-                    if (buf[0] == 0) {
-                        unsigned char idx = buf[9];
-                        bta_hh_cb[idx + 0x214] = obj[0x12];
-                        bta_hh_add_device_to_list(obj, idx, handle, (unsigned char*)(p + 0x68), p[0x64], obj[0x15]);
-                    }
-                } else {
-                    obj[0x15] = 0;
+    } else if (obj[0x14] != 0) {
+        handle = (unsigned short)(int)bd | 0x8000;
+        if (appl_trace_level >= 4) {
+            ((void (*)(int, char*, void*, unsigned short))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
+        }
+        if (bta_hh_tod_spt(obj, p[0x64])) {
+            if (obj[0x16] == 0xff) {
+                buf[0] = HID_HostAddDev(obj + 8, handle, buf + 9);
+                if (buf[0] == 0) {
+                    unsigned char idx = buf[9];
+                    (bta_hh_cb + idx)[0x214] = obj[0x12];
+                    bta_hh_add_device_to_list(obj, idx, handle, (unsigned char*)(p + 0x68), p[0x64], obj[0x15]);
                 }
+            } else {
+                obj[0x15] = 0;
             }
         }
     }
@@ -2165,6 +2163,56 @@ void BTA_HhGetAclQueueInfo(void)
         p[0] = 0x170e;
         bta_sys_sendmsg(p);
     }
+}
+
+extern void bta_hh_api_enable(void);
+extern void bta_hh_api_disable(void);
+extern void bta_hh_disc_cmpl(void);
+extern void bta_hh_get_acl_q_info(void);
+extern void *bta_hh_find_cb(void *);
+extern char lbl_804C9814[];
+unsigned char bta_hh_hdl_event(unsigned char *p_msg)
+{
+    unsigned char idx = 0;
+    void *p_cb = 0;
+
+    switch (*(unsigned short *)p_msg) {
+    case 0x170c:
+        bta_hh_api_enable();
+        return 1;
+    case 0x170d:
+        bta_hh_api_disable();
+        return 1;
+    case 0x170e:
+        bta_hh_disc_cmpl();
+        return 1;
+    case 0x170f:
+        bta_hh_get_acl_q_info();
+        return 1;
+    case 0x1700:
+        p_cb = bta_hh_find_cb(p_msg + 8);
+        break;
+    case 0x170a:
+        if (*(unsigned short *)(p_msg + 0x10) == 0x0b) {
+            p_cb = bta_hh_find_cb(p_msg + 8);
+        } else {
+            idx = bta_hh_cb[*(unsigned short *)(p_msg + 6) + 0x214];
+        }
+        break;
+    default:
+        if (*(unsigned short *)(p_msg + 6) < 0x10) {
+            idx = bta_hh_cb[*(unsigned short *)(p_msg + 6) + 0x214];
+        }
+        break;
+    }
+    if (idx != 0x10) {
+        p_cb = &bta_hh_cb[idx * 0x20 + 0x10];
+    }
+    if (appl_trace_level >= 5) {
+        ((void (*)(int, const char *, unsigned int, unsigned int))LogMsg_2)(0x504, lbl_804C9814, *(unsigned short *)(p_msg + 6), idx);
+    }
+    bta_hh_sm_execute(p_cb, *(unsigned short *)p_msg, p_msg);
+    return 1;
 }
 
 unsigned char* bta_hh_evt_code_803F1050(int evt)
@@ -2966,7 +3014,6 @@ void btsnd_hcic_read_buffer_size(unsigned char *p);
 #pragma optimize_for_size on
 int btsnd_hcic_read_bd_addr(void);
 #pragma optimize_for_size reset
-int btsnd_hcic_get_link_quality(unsigned short a);
 int btsnd_hcic_read_rssi(unsigned short a);
 
 void btsnd_hcic_write_inqscan_type(void *buffer, int value);
