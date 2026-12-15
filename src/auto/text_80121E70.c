@@ -25,6 +25,7 @@ int fn_80121E70(Vec4 *a, Vec4 *b, float f1, float f2, int mode)
     Entry *e;
     int ok;
     int r;
+    int cnt;
 
     ok = 0;
     holder.count = 0;
