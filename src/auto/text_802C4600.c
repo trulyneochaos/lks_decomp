@@ -15,10 +15,10 @@ struct CompareObj {
     virtual void v8();
     virtual void v9();
     virtual int getType();
-    char *str;
     struct {
         int a, b, c;
     } *p;
+    char *str;
     unsigned char f8;
 };
 
