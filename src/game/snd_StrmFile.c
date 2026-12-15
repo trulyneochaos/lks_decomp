@@ -24,6 +24,58 @@ extern char lbl_805565B0;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 extern void Panic__Q24nw4r2dbFPCciPCce();
+extern char lbl_804AA648[];
+extern char lbl_805565B8;
+#pragma dont_inline on
+void fn_80292AE8(void *self, void *out)
+{
+    unsigned char *hdr;
+    unsigned char *info;
+    int i;
+
+    if (*(int *)self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xb8, lbl_8047E110 + 0x149);
+
+    hdr = *(unsigned char **)((char *)self + 4);
+    {
+        unsigned char *q = hdr + 8;
+        if (q[9] != 0)
+            Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B8, 0x88, lbl_804AA648);
+        info = fn_80298B38(q[8], *(unsigned int *)(q + 0xc), q);
+    }
+    if (*(unsigned short *)(info + 6) & 0x1f)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc0, lbl_8047E110 + 0x171);
+    if (*(unsigned int *)(info + 0x18) & 0x1f)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc1, lbl_8047E110 + 0x1ca);
+    if (*(unsigned int *)(info + 0x28) & 0x1f)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc2, lbl_8047E110 + 0x21b);
+
+    switch (info[0]) {
+    case 0:
+        *(int *)out = 1;
+        break;
+    case 1:
+        *(int *)out = 2;
+        break;
+    case 2:
+    case 3:
+        *(int *)out = 3;
+        break;
+    default:
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x14d, lbl_8047E110 + 0x276);
+        *(int *)out = 3;
+        break;
+    }
+    ((unsigned char *)out)[4] = info[1] != 0;
+    *(int *)((char *)out + 8) = info[2];
+    *(unsigned int *)((char *)out + 0xc) = ((unsigned int)info[3] << 16) + *(unsigned short *)(info + 4);
+    *(unsigned short *)((char *)out + 0x10) = *(unsigned short *)(info + 6);
+    for (i = 0; i < 0xb; i++) {
+        *(int *)((char *)out + 0x14 + i * 4) = *(int *)(info + 8 + i * 4);
+    }
+}
+#pragma dont_inline reset
+
 unsigned char fn_802933C8(unsigned char *self)
 {
     unsigned char *data;
@@ -46,6 +98,7 @@ unsigned char fn_802933C8(unsigned char *self)
 
 // --- auto/text_80293468.c
 #pragma push
+void fn_80292AE8(void* p, void* out);
 extern char lbl_8047E110[];
 extern char lbl_804AA5F8[];
 extern char lbl_805565A8;
