@@ -4,7 +4,6 @@
 typedef struct PMF_801AA0C8 { int unk0; short delta; short idx; } PMF_801AA0C8;
 typedef struct Buf_801AA0C8 { PMF_801AA0C8 pmf[6]; } Buf_801AA0C8;
 
-extern "C" int fn_801AA0C8(char *self);
 extern char lbl_80470E6C[];
 extern char lbl_80470EAA[];
 extern float lbl_8055B748;
