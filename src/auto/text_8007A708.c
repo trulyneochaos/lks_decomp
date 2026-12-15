@@ -34,13 +34,12 @@ extern char lbl_80497E48[];
 extern void *fn_8031BC48(void *, void *, void *);
 #pragma push
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
+#pragma optimize_for_size off
 int fn_8007A708(struct Obj7A708 *self, struct P7A708 *p, char *name)
 {
     int i;
     struct Mgr7A708 *mgr = self->unk_178;
     int n;
-    int found;
     void *res;
     struct Elem7A708 *arr = self->unk_17c;
 
@@ -52,22 +51,15 @@ int fn_8007A708(struct Obj7A708 *self, struct P7A708 *p, char *name)
         OSReport(lbl_8045FCF0 + 0x41, 0);
         return 0;
     }
-    n = (p != 0) ? mgr->unk_e0 : 0;
-    found = 0;
-    for (i = 0; i < n; i++) {
-        if ((void *)arr[i].p == (void *)p) {
-            found = 1;
-            break;
-        }
-    }
-    if (found) {
-        OSReport(lbl_8045FCF0 + 0x5d, name);
-        return 0;
-    }
     if (p != 0) {
+        for (i = 0, n = mgr->unk_e0; i < n; i++) {
+            if (arr[i].p == (void *)p) {
+                OSReport(lbl_8045FCF0 + 0x5d, name);
+                return 0;
+            }
+        }
         res = fn_8031BC48(mgr, p->unk_178, name);
     } else {
-        fn_8007E62C(p);
         res = fn_8031BC48(mgr, 0, name);
     }
     if (res == 0) {
