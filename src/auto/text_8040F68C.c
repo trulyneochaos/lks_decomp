@@ -2681,11 +2681,11 @@ void rfc_port_closed(unsigned int self, int res)
     if (p != 0) {
         *(unsigned char *)(p + 0xd + p_port[0xd] + 0x24) = 0;
         p_port[0xd] = 0;
-        for (i = 0; i < 0x3d; i++) {
-            if (p[(unsigned short)i + 0x24] != 0) {
-                p[0x74] = 0;
-                goto done;
-            }
+        {
+            unsigned int k = 0;
+            for (; k < 0x3d; k++)
+                if (p[(unsigned short)k + 0x24] != 0)
+                    break;
         }
         if (p[0x74] != 0) {
             p[0x74] = 0;
@@ -2977,19 +2977,18 @@ extern void btu_start_timer_(void *, short, int);
 
 int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
 {
-    AH_RFC_CB *p_cb = (AH_RFC_CB *)rfc_cb;
     AH_RFC_MCB *p_mcb;
     unsigned char i;
 
-    if (p_cb->rfc_mcb[0].port_inx[0]) {
-        if (memcmp((void *)bd_addr, p_cb->rfc_mcb[0].bd_addr, 6) == 0) {
-            if (p_cb->trace >= 4)
+    if (((AH_RFC_CB *)rfc_cb)->rfc_mcb[0].port_inx[0]) {
+        if (memcmp((void *)bd_addr, ((AH_RFC_CB *)rfc_cb)->rfc_mcb[0].bd_addr, 6) == 0) {
+            if (((AH_RFC_CB *)rfc_cb)->trace >= 4)
                 SHOW_LOG_0(0x90003, lbl_804CDEE8);
-            p_mcb = &p_cb->rfc_mcb[0];
+            p_mcb = &((AH_RFC_CB *)rfc_cb)->rfc_mcb[0];
             btu_stop_timer_(&p_mcb->tle);
             return (int)p_mcb;
         }
-        i = p_cb->rfc.last_mux + 1;
+        i = ((AH_RFC_CB *)rfc_cb)->rfc.last_mux + 1;
         if (i >= 4)
             i = 0;
     } else {
@@ -2997,7 +2996,7 @@ int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
     }
 
     if (i < 4) {
-        p_mcb = &p_cb->rfc_mcb[i];
+        p_mcb = &((AH_RFC_CB *)rfc_cb)->rfc_mcb[i];
         if (p_mcb->port_inx[0] == 0) {
             memset(p_mcb, 0, 0x78);
             memcpy(p_mcb->bd_addr, (void *)bd_addr, 6);
@@ -3005,12 +3004,12 @@ int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
 
             p_mcb->is_initiator = (unsigned char)is_initiator;
 
-            if (p_cb->trace >= 4)
+            if (((AH_RFC_CB *)rfc_cb)->trace >= 4)
                 SHOW_LOG_1(0x90003, lbl_804CDEF8, 60);
             p_mcb->tle.p_cback = p_mcb;
             btu_start_timer_(&p_mcb->tle, 0xb, 60);
 
-            p_cb->rfc.last_mux = i;
+            ((AH_RFC_CB *)rfc_cb)->rfc.last_mux = i;
             return (int)p_mcb;
         }
     }
