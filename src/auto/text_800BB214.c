@@ -7,7 +7,7 @@
 extern void *lbl_80557568;
 extern char lbl_8046361D[];
 extern void *fn_8005631C(void *, int);
-extern int fn_80056614(void *, int);
+extern char *fn_80056614(void *, short);
 extern int fn_800BB1F8(int, int);
 extern int fn_8014D474(void *);
 extern short fn_8014E488(void *);
