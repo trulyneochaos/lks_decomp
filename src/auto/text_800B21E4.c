@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma cplusplus on
 typedef struct VObj { char *vt; } VObj;
 extern char *fn_8012D790(void *);
 extern int fn_800EC478(void *);
@@ -18,7 +19,7 @@ void fn_800B21E4(int self, void *arg)
     unsigned int off;
     void *found;
     unsigned int i;
-    void *p;
+    VObj *p;
     float best;
     float d;
 
@@ -28,10 +29,10 @@ void fn_800B21E4(int self, void *arg)
     best = lbl_80559438;
     for (; i < 0x5f; i++, off += 4) {
         void *r;
-        p = *(void **)(*(char **)(self + 0x77f4) + off);
+        p = *(VObj **)(*(char **)(self + 0x77f4) + off);
         if (p == 0)
             continue;
-        if ((*(int (**)(void *))(*(char **)p + 0x78))(p) != 0)
+        if (((int (*)(void *))*(void **)(p->vt + 0x78))(p) != 0)
             continue;
         if (fn_800EC478(p) != 0)
             continue;
@@ -40,7 +41,7 @@ void fn_800B21E4(int self, void *arg)
         if ((fn_80231794(fn_8012D790(arg) + 0x10) & fn_800ECDAC(p)) == 0)
             continue;
         if ((fn_80231794(fn_8012D790(arg) + 0x10) & 1) == 0
-            && (*(short (**)(void *))(*(char **)p + 0x24))(p) == *(short *)(fn_8012D790(arg) + 8))
+            && ((short (*)(void *))*(void **)(p->vt + 0x24))(p) == *(short *)(fn_8012D790(arg) + 8))
             continue;
         r = fn_800EBFA8(p, arg, &d);
         if (r != 0 && d < best) {
