@@ -6,6 +6,7 @@ extern char *fn_800EDCF0(void *, int);
 extern void fn_8023E110(void *, int, void *);
 extern void fn_8023F5A0(void *, int);
 extern void *memset(void *, int, unsigned);
+typedef struct { unsigned short v[18]; } Ids80240E74;
 extern unsigned short lbl_80477A98[18];
 void fn_80240E74(char *self)
 {
