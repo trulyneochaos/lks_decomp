@@ -19,7 +19,7 @@ typedef struct {
     float unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30;
 } Obj;
 
-extern float lbl_8055E7AC;
+#define lbl_8055E7AC 0.0f
 extern float lbl_8055E7BC;
 
 #pragma optimization_level 4
@@ -40,11 +40,12 @@ void fn_803435B8(Obj *obj, float *arg, float f29, float f28)
     float t;
     Child *child;
     unsigned int i;
+    float vec[3];
 
     if (obj->children != 0) {
-        fn_8004BFD8(&v[1], &obj->unk28, lbl_8055E7BC);
+        fn_8004BFD8(&vec[1], &obj->unk28, lbl_8055E7BC);
         fn_80059BA8(v, arg, &obj->unk18);
-        fn_8004BFF4(v, v, v);
+        fn_8004BFF4(v, v, &vec[1]);
         v[0] = v[0] / obj->unk28;
         v[1] = v[1] / obj->unk2C;
         v[2] = v[2] / obj->unk30;
@@ -53,12 +54,12 @@ void fn_803435B8(Obj *obj, float *arg, float f29, float f28)
         for (i = 0; i < obj->count; i++, child++) {
             if (child->flag0) {
                 fn_80059BA8(d, &child->v34, v);
-                d[2] = lbl_8055E7AC;
+                d[2] = 0.0f;
                 len = PSVECMag(d);
                 t = (t - len) / f29;
-                if (t > lbl_8055E7AC) {
+                if (t > 0.0f) {
                     fn_80059BA8(dir, &child->v34, v);
-                    dir[2] = lbl_8055E7AC;
+                    dir[2] = 0.0f;
                     PSVECNormalize(dir, dir);
                     fn_8004BFD8(dir, dir, f28 * (t * t));
                     fn_8004BFF4(&child->v34, &child->v34, dir);
