@@ -4105,7 +4105,7 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
     return *(unsigned char*)((char*)self + index * 0x68 + 0x62) != 0;
 }
 
-extern char *lbl_80554198;
+extern char **lbl_80554198;
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
@@ -4175,12 +4175,10 @@ char *fn_80434074(int id)
     unsigned int entry[4];
     char *mem;
     char *seq;
-    char *base;
     SeqSlot_t *slot;
 
-    base = lbl_80554198;
     mem = 0;
-    if (ARCOpen(base + 0x1434c, *((char **)lbl_804D21B0 + id), entry)) {
+    if (ARCOpen(lbl_80554198 + 0x1434c, *((char **)lbl_804D21B0 + id), entry)) {
         mem = (char *)ARCGetStartAddrInMem(entry);
     }
     if (mem != 0) {
@@ -4511,6 +4509,7 @@ extern void fn_8043469C(void (*)(void));
 void fn_80435E18(unsigned char *self)
 {
     void (*cb)(int, int);
+    float f3, f2, f1, f0;
 
     cb = *(void (**)(int, int))(*(unsigned char **)(self + 4) + 0x14);
     if (cb != 0) {
@@ -4522,12 +4521,16 @@ void fn_80435E18(unsigned char *self)
     fn_803BA634(self + 0x62c, self + 0x630);
     AXGetAuxACallback(self + 0x794, self + 0x798);
     fn_803BA628(fn_804346A0, fn_804346B0);
-    *(float *)(self + 0x78c) = lbl_80495A18[0xb8];
-    *(float *)(self + 0x784) = lbl_80495A18[0xc6];
-    *(float *)(self + 0x77c) = lbl_80495A18[0xc7];
-    *(float *)(self + 0x788) = lbl_80495A18[0xb8];
-    *(float *)(self + 0x790) = lbl_80495A18[0xb8];
-    *(float *)(self + 0x780) = lbl_80495A18[0xb9];
+    f3 = lbl_80495A18[0xb8];
+    f2 = lbl_80495A18[0xc6];
+    f1 = lbl_80495A18[0xc7];
+    f0 = lbl_80495A18[0xb9];
+    *(float *)(self + 0x78c) = f3;
+    *(float *)(self + 0x784) = f2;
+    *(float *)(self + 0x77c) = f1;
+    *(float *)(self + 0x788) = f3;
+    *(float *)(self + 0x790) = f3;
+    *(float *)(self + 0x780) = f0;
     AXFXReverbHiInit(self + 0x634);
     AXRegisterAuxACallback(AXFXReverbHiCallback, self + 0x634);
     fn_803B700C(0x8000);
