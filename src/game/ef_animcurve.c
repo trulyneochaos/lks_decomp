@@ -46,10 +46,38 @@ unsigned int fn_80367798(int a, int b, int c, int d)
 
 // --- auto/text_80367C80.c
 #pragma push
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-extern float lbl_8055EB78, lbl_8055EB9C, lbl_8055EBA0, lbl_8055EBA4, lbl_8055EBA8, lbl_8055EBAC;
 extern char lbl_80490758[];
 
+unsigned char fn_80367C80(int a, int b, int c, unsigned int flags)
+{
+    extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+    extern float lbl_8055EB78, lbl_8055EB9C, lbl_8055EBA0, lbl_8055EBA4, lbl_8055EBA8, lbl_8055EBAC;
+    float t = (float)((c - b) / 65536.0);
+    float v;
+    float x, y;
+
+    switch (flags & 3) {
+    case 0:
+        return (unsigned char)(b + (((a * (c - b)) & 0xffffffff) >> 16));
+    case 1:
+        if (flags == 1) {
+            v = t * (t * (lbl_8055EB9C - lbl_8055EBA0 * t) * (float)(c - b)) + (float)b;
+        } else {
+            x = (flags & 4) ? lbl_8055EBA4 : lbl_8055EB78;
+            y = (flags & 8) ? lbl_8055EBA4 : lbl_8055EB78;
+            v = (float)(c - b) * t * (x + (t * (t * ((x + y) - lbl_8055EBA0)) + t * (lbl_8055EB9C + (lbl_8055EBA8 - lbl_8055EBA8 * x)))) + (float)b;
+        }
+        if (v < lbl_8055EB78)
+            return 0;
+        if (v > lbl_8055EBAC)
+            return 255;
+        return (int)v;
+    case 2:
+        return (unsigned char)b;
+    }
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x2c4, lbl_80490758 + 0x320);
+    return 0;
+}
 #pragma pop
 
 // --- auto/text_80367E34.c
@@ -90,61 +118,61 @@ float fn_80368734(unsigned int flags, float t, float p0, float p1)
 
 extern char lbl_804B0C90[];
 extern char lbl_804B0CC6[];
-void fn_80369750(unsigned int *out, int key, int stride, unsigned int a, unsigned int b, int upper)
+#pragma push
+#pragma use_lmw_stmw on
+void fn_80369750(unsigned int *out, int key, int stride, int a, int b, int upper)
 {
-    int lo = 0;
-    int lo2 = 0;
-    int hi = 0;
-    int hi2 = 0;
-    int hi3 = 0;
-    int hi4 = 0;
+    int valid = 1, d = 1, c = 1, b2 = 1, a2 = 1, first = 1;
+    unsigned int high = key & 0xff000000;
     int mid;
 
-    if (!((key & 0xff000000) == 0x80000000) && !((key & 0xff800000) == 0x81000000))
-        lo = 1;
-    if (!lo && !((key & 0xf8000000) == 0x90000000))
-        hi = 1;
-    if (!hi && !((key & 0xff000000) == 0xc0000000))
-        hi2 = 1;
-    if (!hi2 && !((key & 0xff800000) == 0xc1000000))
-        hi3 = 1;
-    if (!hi3 && !((key & 0xf8000000) == 0xd0000000))
-        hi4 = 1;
-    if (!hi4 && !((key & 0xffffc000) == 0xe0000000))
+    if (!(high == 0x80000000) && !((key & 0xff800000) == 0x81000000))
+        first = 0;
+    if (!first && !((key & 0xf8000000) == 0x90000000))
+        a2 = 0;
+    if (!a2 && !(high == 0xc0000000))
+        b2 = 0;
+    if (!b2 && !((key & 0xff800000) == 0xc1000000))
+        c = 0;
+    if (!c && !((key & 0xf8000000) == 0xd0000000))
+        d = 0;
+    if (!d && !((key & 0xffffc000) == 0xe0000000))
+        valid = 0;
+    if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B0CC6, 0x24e, lbl_804B0C90, key);
 
-    if ((int)a > *(unsigned short *)(key + b * stride) ||
-        (a == *(unsigned short *)(key + b * stride) && upper == 0)) {
+    if (*(unsigned short *)(key + b * stride) < a ||
+        (*(unsigned short *)(key + b * stride) == a && !upper)) {
         *out = b;
         return;
     }
-    if ((int)a < *(unsigned short *)(key + a * stride) ||
-        (a == *(unsigned short *)(key + a * stride) && upper != 0)) {
+    if (*(unsigned short *)(key + a * stride) > a ||
+        (*(unsigned short *)(key + a * stride) == a && upper)) {
         *out = a;
         return;
     }
     mid = (a + b) / 2;
-    if ((int)mid < (int)a)
+    if (mid < a)
         return;
     for (;;) {
         unsigned int v = *(unsigned short *)(key + mid * stride);
-        if (mid == a) {
+        if (a == v) {
             if (upper)
                 b = mid;
             else
                 a = mid;
-        } else if (v < (unsigned int)a) {
-            a = mid;
-        } else if (v > (unsigned int)a) {
+            break;
+        } else if (a < (int)v) {
             b = mid;
+        } else {
+            a = mid;
         }
         mid = (a + b) / 2;
-        if (mid <= (int)a)
+        if (mid <= a)
             break;
     }
     *out = a;
 }
-
 #pragma pop
 
 // --- auto/text_80368834.c
