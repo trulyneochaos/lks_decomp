@@ -347,17 +347,6 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
 
 // --- auto/text_803521A8.c
 #pragma push
-
-static inline void fn_803521A8_col(float *out, float one, float cos, float sin, float *m, float tx, float ty)
-{
-    out[0] = m[0] * cos - m[1] * sin;
-    out[1] = m[0] * sin + m[1] * cos;
-    out[2] = m[2] * sin;
-    out[3] = m[2] * cos;
-    out[4] = m[3] * cos - m[3] * sin;
-    out[5] = ty * sin + (m[3] * sin) * one;
-}
-
 #pragma pop
 
 // --- auto/text_80352398.c
