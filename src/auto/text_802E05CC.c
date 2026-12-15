@@ -4,7 +4,7 @@ typedef struct { char *n[4]; } NameTbl;
 extern NameTbl lbl_80486740;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
-extern char lbl_80555040[];
+extern char *lbl_80555040;
 extern char lbl_80486750[];
 extern char lbl_804AD430[];
 extern void (*lbl_805575D8)(void *, char *);
