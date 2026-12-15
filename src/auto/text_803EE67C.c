@@ -2091,25 +2091,27 @@ void bta_hh_maint_dev_act(unsigned char* self, unsigned char* o)
         bdcpy(buf + 2, o + 8);
         if (self[0x16] == 0xff) {
             if (HID_HostAddDev(o + 8, *(unsigned short*)(o + 0xe), &dev) == 0) {
+                register unsigned char d = dev;
                 buf[0] = 0;
-                buf[1] = dev;
-                bta_hh_add_device_to_list(self, dev, *(unsigned short*)(o + 0xe), 0, self[0x12], self[0x13]);
-                (bta_hh_cb + dev)[0x214] = self[0x12];
+                buf[1] = d;
+                bta_hh_add_device_to_list(self, d, *(unsigned short*)(o + 0xe), 0, self[0x12], self[0x13]);
+                (bta_hh_cb + d)[0x214] = self[0x12];
             } else {
                 buf[0] = 0;
                 buf[1] = 0xff;
             }
         } else {
-            bta_hh_trace_dev_db();
-            buf[0] = 0;
             buf[1] = 0xff;
+            buf[0] = 0;
+            bta_hh_trace_dev_db();
         }
         break;
     case 0xc:
-        buf[1] = *(unsigned char*)(o + 6);
+        buf[1] = (unsigned char)(*(unsigned short*)(o + 6) & 0xff);
         bdcpy(buf + 2, self + 8);
         if (self[0x1c] != 3) {
             if (HID_HostRemoveDev(buf[1]) == 0) {
+                register unsigned char d = self[0x12];
                 buf[0] = 0;
                 bta_hh_clean_up_kdev(self);
             }
@@ -2296,7 +2298,7 @@ unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 }
 extern char lbl_804C9814[];
 #pragma push
-#pragma scheduling off
+#pragma inline off
 unsigned char bta_hh_hdl_event_dummy(void) { return 0; }
 #pragma pop
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
