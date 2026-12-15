@@ -255,6 +255,8 @@ void* dtor_80306738(void* p)
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 #pragma pop
 void fn_80306EA8(unsigned char *self)
 {
