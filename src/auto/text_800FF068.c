@@ -3,6 +3,7 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma force_frame_pointer on
 extern char *fn_800651A8(void);
 extern int fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
@@ -19,9 +20,10 @@ extern char lbl_8049C278[];
 int fn_800FF068(char *self, int a, char *str)
 {
     char *heap = fn_800651A8() + 0xa4;
+    char *ctx;
     void *obj = (void *)fn_800733DC(0x6c, heap);
     if (obj != 0) {
-        fn_8008CE08(heap + 0x1c);
+        ctx = (char *)fn_8008CE08((char *)0 + (unsigned int)heap);
     }
     fn_8007347C(obj, heap);
     fn_803C7660(0, 0, 0);
