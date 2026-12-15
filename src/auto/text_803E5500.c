@@ -1515,6 +1515,7 @@ extern int NANDInit(void);
 extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
 extern char ConfFileName_804953E8[];
 extern char ProductInfoFileName_80495400[];
+extern unsigned int ItemIDOffsetTblOffset_80558358;
 extern unsigned int ItemNumTotal_80558350;
 extern unsigned int ItemRestSize_8055834C;
 void SCInit(void)
