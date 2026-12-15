@@ -2554,9 +2554,10 @@ typedef struct {
     char *input_arg_area;
     char *reg_save_area;
 } __va_list_struct;
-typedef __va_list_struct va_list[1];
+typedef __va_list_struct _va_list[1];
+typedef _va_list _VA_LIST;
 extern void __builtin_va_info(void *);
-extern void vprintf(const char *, va_list);
+extern void vprintf(const char *, _VA_LIST);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 #define va_end(ap) ((void)0)
 extern int DVDReadAbsAsyncPrio(int, int, int, int, void*, int);
