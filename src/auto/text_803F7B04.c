@@ -2489,6 +2489,61 @@ void BTM_SetPinType(int a, void *b, int c) {
     memcpy(btm_cb + 0x22, b, c);
 }
 
+extern int strncmp(const void *, const void *, unsigned int);
+extern void LogMsg_3(const char *);
+extern void LogMsg_6(const char *);
+int BTM_SetSecurityLevel(unsigned char is_originator, char *p_name, unsigned char service_id,
+                         unsigned short sec_level, unsigned short psm, unsigned int mx_proto_id,
+                         unsigned int mx_chan_id)
+{
+    char *s = lbl_804CA8A8;
+    unsigned char *rec;
+    unsigned short ii;
+    unsigned short first_unused = 0xffff;
+    int allocated = 0;
+
+    rec = btm_cb + 0x1990;
+    for (ii = 0; ii < 0x18; ii++, rec += 0x3c) {
+        if (rec[0xe] & 0x80) {
+            if (*(unsigned short *)(rec + 0xc) == psm && *(unsigned int *)rec == mx_proto_id &&
+                service_id == rec[0xf] &&
+                (!strncmp(p_name, rec + 0x10, 0x15) || !strncmp(p_name, rec + 0x26, 0x15))) {
+                allocated = 1;
+                break;
+            }
+        } else if (!allocated) {
+            allocated = 1;
+            first_unused = ii;
+        }
+    }
+    if (allocated) {
+        if (ii >= 0x18) {
+            ii = first_unused;
+            rec = btm_cb + 0x1990 + ii * 0x3c;
+        }
+        *(unsigned short *)(rec + 0xc) = psm;
+        rec[0xf] = service_id;
+        *(unsigned int *)rec = mx_proto_id;
+        if (is_originator) {
+            *(unsigned int *)(rec + 4) = mx_chan_id;
+            rec[0xe] &= ~0x38;
+            strncpy(rec + 0x10, p_name, 0x15);
+        } else {
+            *(unsigned int *)(rec + 8) = mx_chan_id;
+            rec[0xe] &= ~0x7;
+            strncpy(rec + 0x26, p_name, 0x15);
+        }
+        rec[0xe] |= (sec_level | 0x80);
+        if (btm_cb[0x27c0] >= 3)
+            ((void (*)(int, char *, int, int, int, int, int, int))LogMsg_6)(0xd0002, s + 0xe0, ii, service_id, is_originator, psm, mx_proto_id, mx_chan_id);
+        if (btm_cb[0x27c0] >= 3)
+            ((void (*)(int, char *, int, char *, int))LogMsg_3)(0xd0002, s + 0x128, rec[0xe], p_name, 0x15);
+    } else if (btm_cb[0x27c0] >= 2) {
+        ((void (*)(int, char *, int))LogMsg_1)(0xd0001, s + 0x170, 0x18);
+    }
+    return allocated;
+}
+
 void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e)
 {
     unsigned char* g = btm_cb;
