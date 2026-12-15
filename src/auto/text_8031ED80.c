@@ -25,21 +25,22 @@ extern float lbl_8055E490;
 void *fn_8031ED80(void *p, unsigned int id)
 {
     int v6 = 1, v5 = 1, v4 = 1, v3 = 1, v2 = 1, v1 = 1;
-    int i;
+    unsigned int t = id & 0xff000000u;
+    int i, r, c;
     float f;
 
     *(char **)p = __vt__Q34nw4r3g3d6G3dObj;
     *(unsigned int *)((char *)p + 4) = 0;
     *(unsigned int *)((char *)p + 8) = id;
 
-    if (!((id & 0xff000000u) == 0x80000000u) && !((id & 0xff800000u) == 0x81000000u)) v1 = 0;
+    if (!((t) == 0x80000000u) && !((id & 0xff800000u) == 0x81000000u)) v1 = 0;
     if (!(v1) && !((id & 0xf8000000u) == 0x90000000u)) v2 = 0;
-    if (!(v2) && !((id & 0xff000000u) == 0xc0000000u)) v3 = 0;
+    if (!(v2) && !((t) == 0xc0000000u)) v3 = 0;
     if (!(v3) && !((id & 0xff800000u) == 0xc1000000u)) v4 = 0;
     if (!(v4) && !((id & 0xf8000000u) == 0xd0000000u)) v5 = 0;
     if (!(v5) && !((id & 0xffffc000u) == 0xe0000000u)) v6 = 0;
     if (!v6) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADE89, 0x9c, lbl_804ADE55, id, 0);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADE89, 0x9c, lbl_804ADE55, id);
     }
 
     *((unsigned char *)p + 0xd2) = 0;
@@ -63,9 +64,11 @@ void *fn_8031ED80(void *p, unsigned int id)
         ((float *)((char *)p + 0x9c))[i] = f;
     }
     {
-        float buf[12];
-        for (i = 0; i < 12; i++) {
-            buf[i] = f;
+        float buf[4][3];
+        for (r = 3; r >= 0; r--) {
+            for (c = 0; c < 3; c++) {
+                buf[r][c] = f;
+            }
         }
     }
     return p;
