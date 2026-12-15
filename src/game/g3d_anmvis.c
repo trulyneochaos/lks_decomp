@@ -129,6 +129,13 @@ float fn_8030B69C(unsigned char *self)
     return ((float *)(self + 0x1c))[0];
 }
 
+float fn_8030B414(unsigned char *self)
+{
+    if (!IsValidPtr(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x263, lbl_8048AC40 + 0xf, self);
+    return ((float *)(self + 0x18))[0];
+}
+
 #pragma pop
 
 // --- auto/text_8030AAB8.c
