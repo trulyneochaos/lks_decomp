@@ -25,7 +25,7 @@ extern Cfg lbl_804D6CF0;
 extern char lbl_804D6CCC[];
 extern unsigned char lbl_80554F60;
 extern void *lbl_80557588;
-extern void *lbl_8055758C;
+extern char *lbl_8055758C;
 extern int lbl_80557590;
 extern void fn_800728E4(void *, void *, int, int);
 extern void fn_80059DC0(void);
