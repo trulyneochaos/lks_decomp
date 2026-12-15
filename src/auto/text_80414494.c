@@ -3091,6 +3091,31 @@ int noFree(void) {
     return 0;
 }
 
+extern int __SendData(int, void *);
+int WPADiSendData(int chan, void *cmd)
+{
+    unsigned char *p_wpd;
+    int level;
+    int status;
+    int ret = 0;
+    unsigned char sleepTime = *(unsigned char *)0x800000f8 + 0x10000000;
+
+    p_wpd = _wpdcb[chan];
+    level = OSDisableInterrupts();
+    status = *(int *)(p_wpd + 0x8bc);
+    OSRestoreInterrupts(level);
+    if (status != 0) {
+        level = OSDisableInterrupts();
+        if (p_wpd[0x8c0] != 0) {
+            ret = -2;
+        } else {
+            __SendData(chan, cmd);
+            ret = -2;
+        }
+    }
+    return ret;
+}
+
 void WPADiRadioSensitivity(int chan) {
     unsigned char *p = _wpdcb[chan];
     unsigned int packet = 2;
@@ -3226,7 +3251,7 @@ void WPADiCheckContInputs(int chan)
                 }
                 p_wpd[0x986] = 1;
                 OSRestoreInterrupts(enable);
-                WPADControlLed(chan, 0, DisconnectCallback);
+                (void)WPADControlLed(chan, 0, DisconnectCallback);
             }
         }
     }
@@ -3979,10 +4004,9 @@ int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int 
     return 1;
 }
 
-int WPADiSendWriteData(unsigned char *queue_, void *p_buf, unsigned short len,
+int WPADiSendWriteData(WPADCmdQueue_8041 *queue, void *p_buf, unsigned short len,
                        unsigned int addr, int callback)
 {
-    WPADCmdQueue_8041 *queue = (WPADCmdQueue_8041 *)queue_;
     WPADCommand_8041 c;
     unsigned char length = (unsigned char)(len & 0x1f);
     int enabled;
@@ -3997,18 +4021,17 @@ int WPADiSendWriteData(unsigned char *queue_, void *p_buf, unsigned short len,
     WPADiPushCommand(queue, c);
 
     enabled = OSDisableInterrupts();
-    enabled = OSDisableInterrupts();
+    OSRestoreInterrupts(OSDisableInterrupts());
     curr = (signed char)(queue->tail - queue->head);
     if (curr < 0) {
         curr = (signed char)(curr + queue->cmdlen);
     }
     OSRestoreInterrupts(enabled);
     if ((unsigned int)(queue->cmdlen - 1) == (unsigned int)curr) {
-        OSRestoreInterrupts(enabled);
         return 0;
     }
-    memset((unsigned char *)(*(void **)(queue_ + 4)) + queue_[-4] * 0x30, 0, 0x30);
-    memcpy((unsigned char *)(*(void **)(queue_ + 4)) + queue_[-4] * 0x30, &c, 0x30);
+    memset((unsigned char *)(*(void **)(queue + 4)) + queue->tail * 0x30, 0, 0x30);
+    memcpy((unsigned char *)(*(void **)(queue + 4)) + queue->tail * 0x30, &c, 0x30);
     queue->tail = (signed char)(queue->tail == (signed char)(queue->cmdlen - 1) ? 0 : queue->tail + 1);
     OSRestoreInterrupts(enabled);
     return 1;
