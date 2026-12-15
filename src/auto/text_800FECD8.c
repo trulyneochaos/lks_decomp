@@ -25,7 +25,7 @@ extern "C" void fn_800FECD8(char *self, char *a2, void *a3, int mode)
 
     if (a2 == 0)
         return;
-    fn_800647B8(self + 0xbd8, a3, buf);
+    fn_800647B8(self, a3, buf);
     list = *(char ***)(self + 0x10);
     if (mode == 2) {
         FaceObj *f = (FaceObj *)a2;
