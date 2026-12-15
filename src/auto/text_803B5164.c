@@ -1917,7 +1917,7 @@ void __AXAuxInit(void)
 {
     int i;
     unsigned int *c = (unsigned int *)((char *)__AXBufferAuxA + 0x2400);
-    unsigned int *a = (unsigned int *)((char *)__AXBufferAuxA + 0);
+    unsigned int *a = (unsigned int *)__AXBufferAuxA[0].pad0;
     unsigned int *b = (unsigned int *)((char *)__AXBufferAuxA + 0x1200);
 
     __AXCallbackAuxA = 0;
@@ -2441,6 +2441,30 @@ void __AXSPBInit(void)
 
 void fn_803B7B6C(void)
 {
+}
+
+void __AXDepopVoice(AXDepopVoicePB* pb)
+{
+    __AXSpbAL_8055817C += pb->al;
+    __AXSpbAAL_80558170 += pb->aal;
+    __AXSpbABL_80558164 += pb->abl;
+    __AXSpbACL_80558158 += pb->acl;
+    __AXSpbAR_80558178 += pb->ar;
+    __AXSpbAAR_8055816C += pb->aar;
+    __AXSpbABR_80558160 += pb->abr;
+    __AXSpbACR_80558154 += pb->acr;
+    __AXSpbAS_80558174 += pb->as;
+    __AXSpbAAS_80558168 += pb->aas;
+    __AXSpbABS_8055815C += pb->abs;
+    __AXSpbACS_80558150 += pb->acs;
+    __AXSpbMain0_8055814C += pb->main0;
+    __AXSpbMain1_80558148 += pb->main1;
+    __AXSpbMain2_80558144 += pb->main2;
+    __AXSpbMain3_80558140 += pb->main3;
+    __AXSpbAux0_8055813C += pb->aux0;
+    __AXSpbAux1_80558138 += pb->aux1;
+    __AXSpbAux2_80558134 += pb->aux2;
+    __AXSpbAux3_80558130 += pb->aux3;
 }
 
 extern unsigned long __AXNumVoices;
