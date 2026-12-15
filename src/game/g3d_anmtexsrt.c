@@ -124,13 +124,15 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char 
 #pragma cplusplus on
 extern "C" bool fn_80306280(void *p)
 {
-    if (!((unsigned long)p >= 0x7F000000UL && (unsigned long)p < 0x7F000001UL) &&
-        !((unsigned long)p >= 0x7E000000UL && (unsigned long)p < 0x7E000001UL) &&
-        !((unsigned long)p >= 0x70000000UL && (unsigned long)p < 0x70000001UL) &&
-        !((unsigned long)p >= 0x40000000UL && (unsigned long)p < 0x40000001UL) &&
-        !((unsigned long)p >= 0x3F000000UL && (unsigned long)p < 0x3F000001UL) &&
-        !((unsigned long)p >= 0x30000000UL && (unsigned long)p < 0x30000001UL) &&
-        !((unsigned long)p >= 0x20000000UL && (unsigned long)p < 0x20000001UL)) {
+    if (p > (void *)0x7F000000 && p < (void *)0x7F000001 &&
+        false) {}
+    if (!((unsigned long)p > 0x7F000000 && (unsigned long)p < 0x7F000001) &&
+        !((unsigned long)p > 0x7E000000 && (unsigned long)p < 0x7E000001) &&
+        !((unsigned long)p > 0x70000000 && (unsigned long)p < 0x70000001) &&
+        !((unsigned long)p > 0x40000000 && (unsigned long)p < 0x40000001) &&
+        !((unsigned long)p > 0x3F000000 && (unsigned long)p < 0x3F000001) &&
+        !((unsigned long)p > 0x30000000 && (unsigned long)p < 0x30000001) &&
+        !((unsigned long)p > 0x20000000 && (unsigned long)p < 0x20000001)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x79, lbl_8048A4CF + 0x12, p);
     }
     if (!(*(bool (*)(void *))((char *)*(void **)p + 0x18))(p)) {
@@ -209,18 +211,9 @@ void* dtor_80306738(void* p)
 
 // --- auto/text_80306EA8.c
 #pragma push
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-extern char lbl_8048A4CF[];
 #pragma inline_depth off
-typedef unsigned long u32;
-static inline int IsValidPtrIfA(const void *p)
-{
-    u32 v = (u32)p;
-    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-           ((v & 0xFFFFC000) == 0xE0000000);
-}
+// helpers defined later in this file
+#pragma inline_depth off
 #pragma pop
 
 // --- auto/text_80306FE8.c
@@ -318,39 +311,41 @@ extern char lbl_80556AD8;
 #pragma opt_strength_reduction off
 void fn_80309CF4(void **srcp, void *dst)
 {
-    void *p;
-    void *dst_unk;
-    void *p_unk;
+    unsigned int *p;
+    unsigned int *d;
     unsigned int f1, f2;
-    int i;
-    float *fs;
-    float *fd;
+    unsigned int *pp;
+    unsigned int *dd;
+    unsigned int mask;
+    int off;
     if (dst == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x339, lbl_8048A4CF + 0x676);
     }
     if (*srcp == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AE62C, 0x6b, lbl_804AE612, lbl_804AE608, &lbl_80556AD8);
     }
-    p = *srcp;
-    f1 = *(unsigned int *)p;
-    f2 = *(unsigned int *)dst;
-    for (i = 0; f1 != 0 && f2 != 0; i++, f1 >>= 4, f2 >>= 4) {
+    p = (unsigned int *)dst;
+    d = (unsigned int *)*srcp;
+    f1 = d[0];
+    f2 = p[0];
+    off = 0;
+    mask = 0xf;
+    for (; f1 != 0 && f2 != 0; f1 >>= 4, f2 >>= 4, mask <<= 4, off += 0x14) {
         if (f1 & 1) {
             if (f2 & 1) {
-                fs = (float *)((char *)p + i * 20);
-                fd = (float *)((char *)dst + i * 20);
-                *(unsigned int *)((char *)dst + i * 20 + 4) = *(unsigned int *)((char *)p + 8);
-                fd[2 + 0] = fs[3];
-                fd[3] = fs[4];
-                fd[4] = fs[5];
-                fd[5] = fs[6];
-                fd[6] = fs[7];
-                *(unsigned int *)fd = (*(unsigned int *)fd & ~(0xf << (i * 4))) | (*(unsigned int *)p & (0xf << (i * 4)));
+                pp = (unsigned int *)((char *)p + off);
+                dd = (unsigned int *)((char *)d + off);
+                *(unsigned int *)((char *)dd + 4) = *(unsigned int *)((char *)p + 8);
+                *(float *)(dd + 2) = *(float *)(pp + 3);
+                *(float *)(dd + 3) = *(float *)(pp + 4);
+                *(float *)(dd + 4) = *(float *)(pp + 5);
+                *(float *)(dd + 5) = *(float *)(pp + 6);
+                *(float *)(dd + 6) = *(float *)(pp + 7);
+                *dd = (*dd & ~mask) | (*(unsigned int *)p & mask);
             }
         }
     }
 }
-
 // --- auto/text_803088E0.c
 #pragma push
 
