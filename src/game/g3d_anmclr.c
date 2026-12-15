@@ -214,6 +214,7 @@ extern int __fpclassifyf(float);
 #pragma use_lmw_stmw on
 
 // --- auto/text_802FB5C4.c
+#pragma pop
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_80488FE7[];
