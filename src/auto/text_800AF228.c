@@ -47,3 +47,48 @@ typedef struct Unk_800AF228H {
     int unk_8;
     int unk_c;
 } Pair_800AF228;
+
+extern void fn_802317C4(void *);
+extern void fn_802317D0(void *, unsigned short);
+extern void *fn_80231858(void *);
+extern char *strcpy(char *, const char *);
+extern int fn_80090AD4(char *, char *);
+extern void fn_800E960C(void *);
+extern void fn_800E97BC(void *, void *);
+extern int fn_80123FC8(void *, void *);
+extern int fn_800E9D64(void *, void *);
+extern void __destroy_arr(void *, void *, int, int);
+extern void dtor_800AEC94(void);
+extern void dtor_800AECD4(void);
+extern void dtor_8004CD58(void);
+extern unsigned short lbl_80461D90[];
+int fn_800AF228(char *self, char *arg1, char *arg2)
+{
+    int i;
+    char name[0x80];
+    char buf[0x90];
+    Obj_800AF228 *obj;
+
+    for (i = 0; i < 0x12; i++) {
+        int ok;
+        if (i >= 0x12) {
+            ok = 0;
+        } else {
+            char local[0x80];
+            fn_802317C4(local);
+            fn_802317D0(local, lbl_80461D90[i]);
+            if (*(int *)(local + 4) != 0) {
+                strcpy(name, (char *)fn_80231858(local));
+                ok = 1;
+            } else {
+                ok = 0;
+            }
+        }
+        if (ok) {
+            if (fn_80090AD4(arg1, name) == 0) {
+                lbl_80461D90[0] = lbl_80461D90[0];
+            }
+        }
+    }
+    return 0;
+}
