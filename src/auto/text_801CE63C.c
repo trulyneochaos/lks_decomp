@@ -4,6 +4,7 @@ typedef struct { char *names[4]; } Names;
 typedef struct State State;
 typedef struct { void (**vtbl)(void *); } StateVtbl;
 struct State { void (**vtbl)(void *); char *obj; };
+struct State2 { void (**vtbl)(void *); };
 typedef struct { unsigned int data[4]; } Handle;
 typedef struct { float x, y, z; } Vec;
 
