@@ -3541,6 +3541,7 @@ checked:
 }
 
 extern float lbl_804959C0[];
+extern float lbl_804959CC[];
 void PSMTXInverse(void *, void *);
 void PSMTXMultVec(void *, void *, void *);
 void fn_80443138(void *, void *, void *);
