@@ -5,7 +5,7 @@ typedef struct VT { void (*f[64])(void *, int); } VT;
 #pragma cplusplus on
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual short v7();
     virtual void v8(); virtual short v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
@@ -27,7 +27,7 @@ extern int fn_800EC75C(void *, int);
 extern void *fn_8008FB58(void *, int);
 extern void fn_802C5084(int);
 extern int lbl_804F0C2C[];
-void fn_8011DF48(char *self)
+extern "C" void fn_8011DF48(char *self)
 {
     char *p = self + 0x688;
     unsigned int i;
@@ -41,7 +41,7 @@ void fn_8011DF48(char *self)
     }
     *(short *)(self + 0x686) = 0;
     if (*(unsigned int *)(self + 0x37c) != 0x3eb) {
-        (*(VT **)self)->f[0x9c / 4](self, 0x3f0);
+        ((Obj *)self)->v39(0x3f0);
         if (*(short *)(self + 0x638) < 0) {
             fn_803953F0(self);
             *(short *)(self + 0x638) = lbl_804F0C2C[2] - 1;
@@ -69,7 +69,7 @@ void fn_8011DF48(char *self)
                 }
             }
         }
-        fn_802C5084(((short (*)(void *))(*(VT **)self)->f[0x24 / 4])(self));
+        fn_802C5084(((Obj *)self)->v9());
         *(signed char *)(self + 0x384) = -1;
     }
 }
