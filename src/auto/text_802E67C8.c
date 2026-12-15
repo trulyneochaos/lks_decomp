@@ -14,7 +14,6 @@ extern void fn_800A225C(void);
 extern void fn_800724AC(void *v);
 extern char lbl_80486B71[];
 extern char lbl_804AD738[];
-extern void OSReport(const char *, ...);
 
 
 void fn_802E67C8(char *self)
