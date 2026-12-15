@@ -12,14 +12,15 @@ extern char *fn_8014CF58();
 extern void fn_8014CF78(void *p, int v);
 extern void fn_8014CF90(void *a, short b);
 extern void fn_8014CFA8(void *a, short b);
-extern void fn_8014D068(void *p, char v);
-extern void fn_8014D0AC(void *p, char v);
+extern void fn_8014D068();
+extern void fn_8014D0AC();
 extern void fn_8014D114(void *p, unsigned idx, short v);
 extern void fn_8014D154(void *a, short b);
 extern void *fn_80207C74(void);
 extern short fn_80208F94(void *a, int b);
 extern signed char fn_80060340(void);
 extern void OSReport();
+#pragma use_lmw_stmw on
 int fn_80052884(char *self, int idx)
 {
     void *obj;
