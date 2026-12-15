@@ -48,10 +48,7 @@ public:
     virtual void s0();
     static Nw4rPaneType *type();
 };
-inline Nw4rPaneType *dyncast(Nw4rPaneType *p)
-{
-    return p->s0(), p->type() == p->type() ? p : 0;
-}
+extern "C" Nw4rPaneType *lbl_80554218[];
 class LayoutObj {
 public:
     virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
