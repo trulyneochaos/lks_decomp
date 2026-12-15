@@ -2488,6 +2488,7 @@ extern char lbl_804CA8A8[];
 void rfc_save_lcid_mcb(unsigned int v, int i);
 
 void rfc_mx_conf_ind(void *p, unsigned short *data);
+extern void rfc_mx_sm_sabme_wait_ua_8040C270_dummy(void);
 void rfc_mx_sm_execute(void* self, int event, unsigned short* data)
 {
     switch ((unsigned int)*(unsigned char*)((char*)self + 0x6c)) {
@@ -2505,6 +2506,7 @@ extern char lbl_804CD9CC[];
 void rfc_mx_sm_state_wait_sabme(void *self, int event, unsigned short *data)
 {
     unsigned char *p = (unsigned char *)self;
+    unsigned char r = 0;
     if (rfc_cb[0x414] >= 4)
         ((void (*)(int, const char *, int))LogMsg_1)(0x90003, lbl_804CD9CC, event);
     switch (event) {
@@ -2522,15 +2524,13 @@ void rfc_mx_sm_state_wait_sabme(void *self, int event, unsigned short *data)
             rfc_send_ua(p, 0);
             p[0x6c] = 5;
             p[0x71] = 1;
+            r = 1;
         }
         break;
-    default:
-        break;
     }
-    if (rfc_cb[0x414] >= 4) {
+    r |= 0;
+    if (rfc_cb[0x414] >= 4)
         ((void (*)(int, const char *, int, int))LogMsg_2)(0x90003, lbl_804CD8A0, event, p[0x6c]);
-        return;
-    }
 }
 
 void rfc_mx_sm_state_disc_wait_ua_8040C61C(void* self, int event, unsigned short* data)
