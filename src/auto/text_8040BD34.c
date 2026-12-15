@@ -2602,6 +2602,48 @@ void rfc_port_sm_orig_wait_sec_check_8040CED4(unsigned char *p, unsigned int eve
     }
 }
 
+void rfc_process_msc(unsigned char *p, int status, unsigned char *event)
+{
+    unsigned char *entry;
+    unsigned char sigs;
+    unsigned char ctrl[8];
+    unsigned char fc;
+
+    sigs = event[9];
+    entry = port_find_mcb_dlci_port(p, event[0]);
+    if (entry == 0)
+        return;
+
+    ctrl[0] = 0;
+    if (sigs & 0x4)
+        ctrl[0] |= 0x1;
+    if (sigs & 0x8)
+        ctrl[0] |= 0x2;
+    if (sigs & 0x40)
+        ctrl[0] |= 0x4;
+    if (sigs & 0x80)
+        ctrl[0] |= 0x8;
+    ctrl[4] = (sigs >> 1) & 1;
+    ctrl[1] = event[10] ? event[11] : 0;
+    ctrl[2] = 0;
+    ctrl[3] = 1;
+
+    if (status) {
+        rfc_send_msc(p, event[0], 0, ctrl);
+        if ((*(unsigned char **)(entry + 0x6c))[0x72] != 2) {
+            fc = ctrl[4];
+            entry[0x63] = fc;
+            if (fc != entry[0x24])
+                PORT_FlowInd(p, event[0], (unsigned char)(fc == 0));
+        }
+        PORT_ControlInd(p, event[0], ctrl);
+    } else if (entry[0x69] & 0x8) {
+        entry[0x69] &= ~0x8;
+        rfc_port_timer_stop(entry);
+        PORT_ControlCnf(*(unsigned char **)(entry + 0x6c), entry[0xd], ctrl);
+    }
+}
+
 #pragma global_optimizer reset
 void rfc_process_rls(unsigned char *p, int status, unsigned char *event)
 {
