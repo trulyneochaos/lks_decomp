@@ -194,17 +194,11 @@ void fn_80272D74(void* p);
 void fn_80272D94(void* p, int flag);
 
 typedef struct ParamT { f32 f0, f4; u32 a8, ac; } ParamT;
-static inline void fillP(ParamT* first, ParamT* last)
+static inline void fillZero(ParamT* d, const ParamT* s, u32 n)
 {
-    ParamT* p = first;
-    if (p < last) {
-        do {
-            p->f0 = 0.0f;
-            p->f4 = 0.0f;
-            p->a8 = 0;
-            p->ac = 0;
-            p++;
-        } while (p < last);
+    while (n-- > 0) {
+        *d = *s;
+        d++;
     }
 }
 
@@ -215,11 +209,11 @@ AxMgr* fn_80272834(AxMgr* self)
     Param* p;
     ((volatile AxMgr*)self)->a0c = 0;
     ((volatile AxMgr*)self)->a10 = 0;
+    self->a0c = (u32)&self->a0c;
+    self->a10 = (u32)&self->a0c;
     self->pad[0] = 0;
     self->pad[1] = 0;
     self->pad[2] = 0;
-    self->a0c = (u32)&self->a0c;
-    self->a10 = (u32)&self->a0c;
     base[0x18] = 0;
     base[0x19] = 1;
     p = ((Param*)(base + 0x1c));
