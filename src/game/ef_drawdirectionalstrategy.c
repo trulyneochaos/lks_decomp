@@ -49,7 +49,6 @@ typedef struct { float x, y, z; } VecT8 __attribute__((aligned(8)));
 typedef struct { unsigned int w[12]; } Copy30_t;
 
 #pragma paired on
-extern void GXBegin(int, int, int);
 
 void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, int tex)
 {
