@@ -40,7 +40,13 @@ extern char lbl_80489DFF[];
 
 // --- auto/text_803015A0.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void fn_802F89E0(float *p, float x);
+extern void fn_8030502C(void *self);
 #pragma pop
 
 // --- auto/text_803017F8.c
