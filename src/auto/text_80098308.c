@@ -9,13 +9,14 @@ typedef struct Self {
     char pad1[7];
     float f_c;
     float f_10;
-    char pad2[0x10];
+    char pad2[0xc];
+    float f_20;
+    float f_24;
+    float f_28;
     Vec dir;
-    char pad3[4];
-    char pad4[0x10];
-    unsigned char grow;
     float f_38;
     float f_3c;
+    unsigned char grow;
     unsigned char flag2;
 } Self;
 
@@ -35,43 +36,39 @@ extern const float lbl_80559064;
 extern const float lbl_80559068;
 extern const float lbl_8055906C;
 extern const float lbl_80559070;
-void fn_80098308(char *self, char *other)
+void fn_80098308(Self *self, Vec *other)
 {
-    float v[3];
-    float w[3];
+    Vec v;
+    Vec w;
+    Vec c;
     float d;
-    float c[3];
     unsigned char *flag;
 
-    flag = (unsigned char *)(self + 4);
+    flag = &self->flag;
     *flag = 0;
-    *(float *)(self + 0x20) = lbl_8055904C - lbl_80559058 * fn_8007231C();
-    *(float *)(self + 0x24) = lbl_8055904C * fn_8007231C();
-    *(float *)(self + 0x28) = lbl_80559058 * fn_8007231C();
-    fn_80072780(self + 0x2c, self + 0x20);
-    *(float *)(self + 0x10) = lbl_8055905C;
-    *(float *)(self + 0xc) = lbl_80559060;
-    *(float *)(self + 0x38) = lbl_80559064 + lbl_80559068 * fn_8007231C();
-    if (self[0x40] == 0)
-        *(float *)(self + 0x3c) = *(float *)(self + 0x38) - lbl_80559030 * *(float *)(self + 0xc);
+    self->dir.x = lbl_8055904C - lbl_80559058 * fn_8007231C();
+    self->dir.y = lbl_8055904C * fn_8007231C();
+    self->dir.z = lbl_80559058 * fn_8007231C();
+    fn_80072780(&self->dir, self + 0x20);
+    self->f_10 = lbl_8055905C;
+    self->f_c = lbl_80559060;
+    self->f_38 = lbl_80559064 + lbl_80559068 * fn_8007231C();
+    if (self->grow == 0)
+        self->f_3c = self->f_38 - lbl_80559030 * self->f_c;
     else
-        self[0x40] = 0;
-    if (fn_8008F64C((Vec *)(self + 0x2c)) <= lbl_8055904C || fn_8008F64C((Vec *)other) <= lbl_8055904C)
+        self->grow = 0;
+    if (fn_8008F64C(&self->dir) <= lbl_8055904C || fn_8008F64C(other) <= lbl_8055904C)
         return;
-    v[0] = *(float *)(self + 0x2c);
-    v[1] = *(float *)(self + 0x30);
-    v[2] = *(float *)(self + 0x34);
-    w[0] = *(float *)(other + 0);
-    w[1] = *(float *)(other + 4);
-    w[2] = *(float *)(other + 8);
-    v[1] = lbl_80559000;
-    w[1] = lbl_80559000;
-    PSVECNormalize((Vec *)v, (Vec *)v);
-    PSVECNormalize((Vec *)w, (Vec *)w);
-    d = v[0] * w[0] + v[1] * w[1] + v[2] * w[2];
+    v = self->dir;
+    w = *other;
+    v.y = lbl_80559000;
+    w.y = lbl_80559000;
+    PSVECNormalize(&v, &v);
+    PSVECNormalize(&w, &w);
+    d = v.x * w.x + v.y * w.y + v.z * w.z;
     if (d > lbl_8055906C) {
-        PSVECCrossProduct((Vec *)v, (Vec *)w, (Vec *)c);
-        if (c[1] > lbl_80559000)
+        PSVECCrossProduct(&v, &w, &c);
+        if (c.y > lbl_80559000)
             *flag = 1;
         else
             *flag = 0;
