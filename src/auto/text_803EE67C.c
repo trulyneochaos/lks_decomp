@@ -1951,10 +1951,10 @@ void bta_hh_sdp_cback(int status, unsigned char* bd, unsigned char* p)
 {
     unsigned char* obj = *(unsigned char**)(bta_hh_cb + 0x210);
     unsigned char buf[16];
-    unsigned short handle;
+    unsigned short handle = (unsigned short)(int)bd;
     buf[0] = 0x10;
     if (status == 0 && obj[0x14] != 0) {
-        handle = (unsigned short)(int)bd | 0x8000;
+        handle |= 0x8000;
         if (appl_trace_level >= 4) {
             ((void (*)(int, char*, void*, unsigned short))LogMsg_3)(0x503, lbl_804C9210, obj, handle);
         }
@@ -2301,6 +2301,7 @@ int bta_hh_tod_spt(unsigned char* obj, unsigned int id)
 }
 
 extern char lbl_804C9A18[];
+extern char lbl_804C9568[];
 void bta_hh_trace_dev_db(void)
 {
     unsigned char i;
