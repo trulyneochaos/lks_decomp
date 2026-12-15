@@ -25,7 +25,7 @@ extern void fn_802EDA18(float *, float);
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 
-int fn_80204A60(Thing80204A60 *arg)
+int fn_80204A60(Thing80204A60 *arg, int a2)
 {
     char buf1[0x40];
     char buf2[0x40];
