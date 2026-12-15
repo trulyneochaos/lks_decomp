@@ -3,7 +3,7 @@
 
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { float w; int id; } Entry;
-typedef struct { unsigned short count; unsigned char pad[2]; Entry e[0xc4]; } Holder;
+typedef struct { unsigned short count; unsigned char pad[2]; Entry e[0x100]; } Holder;
 
 void fn_8009FE58(void);
 void dtor_800566D4(void);
@@ -24,24 +24,25 @@ int fn_80121E70(Vec4 *a, Vec4 *b, float f1, float f2, int mode)
     Vec4 v;
     Entry *e;
     int ok;
-    int r;
     int cnt;
 
     ok = 0;
     holder.count = 0;
     __construct_array(&holder.e[0], fn_8009FE58, dtor_800566D4, 8, 0xc4);
     fn_800A04B0((void *)&holder, a, b, f1, mode);
+    cnt = holder.count;
     for (i = 0; (unsigned short)i < holder.count; i++) {
-        if ((unsigned int)i < holder.count)
+        if ((unsigned short)i < cnt)
             e = &holder.e[i];
         else
             e = 0;
         fn_800A0060(&v, e);
-        r = 0;
         if (fn_8008D2C0(a, b, &v) < f2) {
-            r = (PSVECSquareDistance(a, &v) <= f1 * f1);
+            ok = (PSVECSquareDistance(a, &v) <= f1 * f1);
+        } else {
+            ok = 0;
         }
-        if (r != 0) {
+        if (ok) {
             char *p = fn_8009FEA4((char *)e);
             if (p != 0) {
                 int *q = *(int **)(p + 0x3bc);
