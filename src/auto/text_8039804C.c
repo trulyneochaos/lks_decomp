@@ -754,13 +754,7 @@ void __OSFPRInit(void)
     msr = PPCMfmsr();
     PPCMtmsr(msr | 0x2000);
     hid2 = PPCMfhid2();
-    if ((hid2 & 0x20000000) != 0) {
-        double zero = 0.0;
-        double one = 1.0;
-        double f1 = zero, f2 = zero;
-        (void)one; (void)f1; (void)f2;
-    }
-    if (0) {
+    if ((hid2 >> 29) & 1) {
         double zero[2] = { 0.0, 0.0 };
         double one = 1.0;
         double f0 = zero[0];
@@ -820,7 +814,8 @@ void __OSDBIntegrator(void)
 void OSExceptionVector(void);
 void __OSDBJump(void)
 {
-	OSExceptionVector();
+	void (*fn)(void) = OSExceptionVector;
+	fn();
 }
 
 typedef void (*OSExceptionHandlerFn)(unsigned char, void*);
@@ -1475,14 +1470,16 @@ void __OSCacheInit(void)
 {
     unsigned int msr;
     unsigned int l2cr;
+    const char *msg;
 
+    msg = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     if (!(PPCMfhid0() & 0x8000)) {
         ICEnable();
-        DBPrintf("%s(): %s", "__OSCacheInit", "L1 i-cache enabled\n");
+        DBPrintf(msg + 0x1b4);
     }
     if (!(PPCMfhid0() & 0x4000)) {
         DCEnable();
-        DBPrintf("%s(): %s", "__OSCacheInit", "L1 d-cache enabled\n");
+        DBPrintf(msg + 0x1d0);
     }
     if ((PPCMfl2cr() & 0x80000000) == 0) {
         msr = PPCMfmsr();
@@ -1491,29 +1488,29 @@ void __OSCacheInit(void)
         __sync();
         __sync();
         l2cr = PPCMfl2cr();
-        PPCMtl2cr(l2cr & 0xFFFFFFFE);
+        PPCMtl2cr(l2cr & ~1u);
         __sync();
         __sync();
         l2cr = PPCMfl2cr();
-        PPCMtl2cr(l2cr & 0xFFFFFFFE);
+        PPCMtl2cr(l2cr & ~1u);
         __sync();
         l2cr = PPCMfl2cr();
         PPCMtl2cr(l2cr | 0x200000);
         if ((PPCMfl2cr() & 0x1) == 0) {
             l2cr = PPCMfl2cr();
-            PPCMtl2cr(l2cr & 0xFFFFFBFF);
+            PPCMtl2cr(l2cr & ~0x400000u);
         } else {
-            DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache not enabled\n");
+            DBPrintf(msg + 0);
         }
         if ((PPCMfl2cr() & 0x1) == 0) {
             PPCMtmsr(msr);
         }
         l2cr = PPCMfl2cr() | 0x80000000;
-        PPCMtl2cr(l2cr & 0xFFFFFBFF);
-        DBPrintf("%s(): %s", "__OSCacheInit", "L2 cache enabled\n");
+        PPCMtl2cr(l2cr & ~0x400000u);
+        DBPrintf(msg + 0x1ec);
     }
     OSSetErrorHandler(0x1, DMAErrorHandler);
-    DBPrintf("%s(): %s", "__OSCacheInit", "OSCacheInit(): Finished\n");
+    DBPrintf(msg + 0x204);
 }
 
 void __OSLoadFPUContext(unsigned char *ctx)
@@ -1540,7 +1537,7 @@ extern void __OSSaveFPUContext(int a, int b, void *c);
 #pragma global_optimizer off
 void OSSaveFPUContext(int a, int b)
 {
-    __OSSaveFPUContext(a, b, (void *)(a + 0));
+    __OSSaveFPUContext(a, b, (void *)(a + 4));
 }
 
 void OSSetCurrentContext(void*);
@@ -1780,6 +1777,44 @@ int Utf16ToArg(unsigned char *dst, const unsigned char *src) {
     return 1;
 }
 
+extern unsigned long wcslen(const void*);
+int Utf16ToArg(unsigned char *dst, const unsigned char *src);
+int PackInstallerArgs(unsigned char *buf, int argc, char **argv) {
+    int i;
+    int n;
+    int g;
+    unsigned char *p;
+
+    memset(buf, 0, 0x2000);
+    if (argc == 0) {
+        *(int*)(buf + 8) = 0;
+        return 1;
+    }
+    n = argc;
+    p = buf + 0x2000;
+    for (i = n - 1; i >= 0; i--) {
+        if ((i & 1) != 0) {
+            char *s = (char*)argv[i];
+            p -= strlen(s) + 1;
+            strcpy((char*)p, s);
+            argv[i] = (char*)(p - buf);
+        } else {
+            unsigned short *s = (unsigned short*)argv[i];
+            p -= wcslen(s) * 2 + 1;
+            Utf16ToArg(p, (const unsigned char*)s);
+            argv[i] = (char*)(p - buf);
+        }
+    }
+    g = (p - buf) & ~3;
+    memcpy(buf + g - (n + 1) * 4, argv, (n + 1) * 4);
+    {
+        int *q = (int*)(buf + g - (n + 1) * 28);
+        q[-1] = n;
+        *(int*)(buf + 8) = (int)((char*)(q - 1) - (char*)buf);
+    }
+    return 1;
+}
+
 void Run(void (*addr)(void))
 {
     int __OSInIPL;
@@ -1984,7 +2019,6 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
     unsigned short enc = FontEncode;
     unsigned int size;
     void* tmp;
-    void* f = font;
 
     if (enc == 0xffff) {
         switch (*(int*)0x800000CC) {
@@ -1999,17 +2033,17 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
             FontEncode = enc;
             break;
         }
-        enc = (unsigned short)enc;
         ParseString = (void (*)(void))ParseStringS;
+        enc = (unsigned short)enc;
     }
     switch ((unsigned short)enc) {
     case 0:
-        FontDataAnsi_80557D9C = (unsigned short*)f;
-        size = ReadFont(f, 0);
+        FontDataAnsi_80557D9C = (unsigned short*)font;
+        size = ReadFont(font, 0);
         break;
     case 1:
-        FontDataSjis_80557D98 = (unsigned short*)f;
-        size = ReadFont(f, 1);
+        FontDataSjis_80557D98 = (unsigned short*)font;
+        size = ReadFont(font, 1);
         break;
     case 2:
         size = 0;
@@ -2017,8 +2051,8 @@ unsigned int OSLoadFont(OSFontHeader* font, void* dst)
     case 3:
     case 4:
     case 5:
-        FontDataAnsi_80557D9C = (unsigned short*)f;
-        size = ReadFont(f, 0);
+        FontDataAnsi_80557D9C = (unsigned short*)font;
+        size = ReadFont(font, 0);
         if (size != 0) {
             tmp = (char*)FontDataAnsi_80557D9C + size;
             FontDataSjis_80557D98 = (unsigned short*)tmp;
@@ -2318,7 +2352,8 @@ void __OSUnlockAllMutex(char *thread);
 int OSTryLockMutex(char *mutex);
 
 extern unsigned int __OSNextPartitionType;
-extern void __OSBootDol(int, unsigned int, int *);
+extern int __OSBootDol(int, unsigned int, char **);
+void __OSBootDolSimple(int, unsigned int, unsigned int, const char **, int, int);
 void __OSReboot(unsigned int offset, int arg);
 
 #pragma pop
