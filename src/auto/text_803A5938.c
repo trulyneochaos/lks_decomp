@@ -1414,13 +1414,12 @@ extern int __OSWriteNandbootInfo(void*);
 extern int ESP_LaunchTitle();
 void __OSRelaunchTitle(void *p)
 {
-    typedef struct { unsigned int hi; unsigned int lo; } TId;
-    TId tid;
+    unsigned long long tid;
     unsigned int count;
     unsigned char *buf;
     unsigned char *views;
     unsigned char *boot;
-    unsigned char flags[0x40];
+    OSStateFlags flags;
     int type;
     unsigned int playTime;
     int rv;
@@ -1436,20 +1435,20 @@ void __OSRelaunchTitle(void *p)
         __OSReturnToMenuForError();
     }
     buf = OSAllocFromMEM1ArenaLo(0xe0, 0x20);
-    if (buf == 0) {
+    if (!buf) {
         __OSReturnToMenuForError();
     }
     memset(buf, 0, 0xe0);
     rv = ESP_DiGetTicketView(0, buf);
     if (rv == -0x3f9) {
-        if (ESP_GetTicketViews(tid.hi, tid.lo, 0, (unsigned int *)&count) != 0) {
+        if (ESP_GetTicketViews(tid >> 32, (unsigned int)tid, 0, &count) != 0) {
             __OSReturnToMenuForError();
         }
         views = OSAllocFromMEM1ArenaLo((count * 0xd8 + 31) & ~31, 0x20);
-        if (views == 0) {
+        if (!views) {
             __OSReturnToMenuForError();
         }
-        if (ESP_GetTicketViews(tid.hi, tid.lo, (int)views, (unsigned int *)&count) != 0) {
+        if (ESP_GetTicketViews(tid >> 32, (unsigned int)tid, (int)views, &count) != 0) {
             __OSReturnToMenuForError();
         }
         memcpy(buf, views, 0xd8);
@@ -1458,8 +1457,8 @@ void __OSRelaunchTitle(void *p)
         __OSReturnToMenuForError();
     }
     if (OSPlayTimeIsLimited()) {
-        playTime = 0xFFFFFFFF;
         type = 0;
+        playTime = 0xFFFFFFFF;
         __OSGetPlayTime(buf, &type, &playTime);
         if (playTime == 0) {
             __OSWriteExpiredFlag();
@@ -1469,17 +1468,16 @@ void __OSRelaunchTitle(void *p)
     boot = OSAllocFromMEM1ArenaLo(0x2000, 0x40);
     boot = boot + 0xfe0;
     memset(boot, 0, 0x2000);
-    *(unsigned int *)(boot + 0x18) = tid.hi;
-    *(unsigned int *)(boot + 0x1c) = tid.lo;
+    *(unsigned long long *)(boot + 0x18) = tid;
     boot[0xa] = OSGetAppType();
     boot[0xb] = 1;
     *(unsigned int *)(boot + 0xc) = arg | 0x80000000;
     __OSCreateNandbootInfo();
     __OSWriteNandbootInfo(boot);
-    __OSReadStateFlags(flags);
-    flags[5] = 3;
-    __OSWriteStateFlags(flags);
-    if (ESP_LaunchTitle(tid.hi, tid.lo, buf) != 0) {
+    __OSReadStateFlags(&flags);
+    flags.lastDiscState = 3;
+    __OSWriteStateFlags(&flags);
+    if (ESP_LaunchTitle(tid >> 32, (unsigned int)tid, buf) != 0) {
         __OSReturnToMenuForError();
     }
 }
