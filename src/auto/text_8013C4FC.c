@@ -24,7 +24,6 @@ public:
     virtual void v1C();
     virtual void v20();
     virtual void v24();
-    virtual void v28();
     virtual void v30(float* out);
     virtual void v34(float* out);
 };
@@ -61,6 +60,6 @@ extern "C" int fn_8013C4FC(CUnk8013C4FC* self, int arg, unsigned int mode)
     p->v30(v);
     fn_8013C20C(&self->unk8[i0], v[0]);
     fn_8013C20C(&self->unk8[i1], v[1]);
-    fn_8013C20C(&self->unk8[i2], v[1]);
+    fn_8013C20C(&self->unk8[i2], v[2]);
     return 0;
 }
