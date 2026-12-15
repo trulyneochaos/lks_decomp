@@ -2350,6 +2350,29 @@ void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on)
 
 extern const char lbl_804CB9D4[];
 #pragma optimize_for_size reset
+int hidh_proc_repage_timeout(unsigned int index)
+{
+    S402F60_ *dev = (S402F60_ *)hh_cb + (index & 0xff);
+    unsigned char idx;
+    if (!dev->st) {
+        dev->a = 0;
+        dev->b = 0;
+        *(unsigned short *)&dev->x3[2] = 0x100;
+        dev->x2[0] = 1;
+        if (!(dev->a = L2CA_ConnectReq(0x11, dev->x1))) {
+            if (hh_cb[0x401] >= 2)
+                LogMsg_0(0x1e0001, lbl_804CB9D4);
+            (*(void (**)(int, int, int, int))(hh_cb + 0x340))(
+                (unsigned char)((dev - (S402F60_ *)hh_cb) / sizeof(*dev)), 1, 14, 0);
+        } else {
+            dev->st = 1;
+        }
+    } else
+        dev->x1[1]++;
+    idx = index & 0xff;
+    (*(void (**)(int, int, int, int))(hh_cb + 0x340))(idx, 2, 0, 0);
+    return 0;
+}
 int hidh_conn_initiate(unsigned int handle)
 {
     S402F60 *dev = (S402F60 *)hh_cb + handle;
