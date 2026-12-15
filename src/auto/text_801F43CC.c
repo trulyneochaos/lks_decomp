@@ -3,8 +3,10 @@
 typedef struct {
     int a;
     int b;
-    float c;
-    float d;
+    union {
+        float f;
+        int i;
+    } u;
 } Arg43CC;
 
 extern const char *lbl_80473548[4];
