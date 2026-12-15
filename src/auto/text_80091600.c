@@ -15,17 +15,19 @@ extern int fn_800917BC(void *, int, void **, void **, void **, void **, void **,
 #pragma optimize_for_size on
 void fn_80091600(void *self, void *arg, int a, void *b)
 {
+    void *obj;
     void *r25, *r26, *r27, *r28, *r29, *r30;
 
     if (*(void **)arg == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804610A0, 0x249, lbl_804610A0 + 0x14, lbl_804610A0 + 0x44);
     }
-    r25 = fn_80317874(*(void **)arg, b);
-    r26 = fn_8031794C(*(void **)arg, b);
-    r27 = fn_80317994(*(void **)arg, b);
-    r28 = fn_8031779C(*(void **)arg, b);
-    r29 = fn_803177E4(*(void **)arg, b);
-    r30 = fn_803179DC(*(void **)arg, b);
+    obj = *(void **)arg;
+    r25 = fn_80317874(obj, b);
+    r26 = fn_8031794C(obj, b);
+    r27 = fn_80317994(obj, b);
+    r28 = fn_8031779C(obj, b);
+    r29 = fn_803177E4(obj, b);
+    r30 = fn_803179DC(obj, b);
     if (r25 == 0) OSReport(lbl_804610A0 + 0x6e);
     if (r26 == 0) OSReport(lbl_804610A0 + 0x77);
     if (r27 == 0) OSReport(lbl_804610A0 + 0x81);
