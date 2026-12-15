@@ -3837,17 +3837,22 @@ void setKpad__Q210homebutton10ControllerFPC11HBMKPadDatab(unsigned char *self, u
     if (pad == 0)
         return;
     if (unused == 0) {
-        *(float *)(self + 0x14) = *(float *)(data + 4);
-        *(float *)(self + 0x18) = *(float *)(data + 8);
+        if (pad[0x5c] != 2 || *(unsigned int *)(data + 0xc) != 2) {
+            /* fallthrough */
+        } else {
+            *(float *)(self + 8) = *(float *)(data + 4);
+            *(float *)(self + 0xc) = *(float *)(data + 8);
+            return;
+        }
         return;
     }
-    if (pad[0x5c] != 2 || *(unsigned int *)(data + 0xc) != 2)
-        return;
     *(float *)(self + 8) = *(float *)(pad + 0x20);
     *(float *)(self + 0xc) = *(float *)(pad + 0x24);
     *(unsigned int *)(self + 0x10) = *(unsigned int *)(pad + 4);
     *(unsigned int *)(self + 0x14) = *(unsigned int *)(pad + 0);
     *(unsigned int *)(self + 0x18) = *(unsigned int *)(pad + 8);
+    if (pad[0x5c] != 2 || *(unsigned int *)(data + 0xc) != 2)
+        return;
     {
         unsigned int u0 = *(unsigned int *)(pad + 0x60);
         unsigned int u1 = *(unsigned int *)(pad + 0x64);
@@ -4944,6 +4949,19 @@ unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame)
         return keys[hi].value;
     return keys[lo].value;
 }
+
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size off
+#pragma global_optimizer on
+#pragma frame_pointer off
+unsigned short fn_8043278(const StepKey *keys, unsigned int count, float frame);
+#pragma pop
+unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame)
+{
+    return fn_8043CC14(keys, count, frame);
+}
+
 #pragma pop
 unsigned short fn_8043CDD8(const char *self)
 {
@@ -5221,6 +5239,7 @@ void *fn_8043DB90(void)
 }
 
 char* nandGetHomeDir(void);
+extern float lbl_804959C0[];
 
 extern void wcsncpy(unsigned short *, const unsigned short *, int);
 extern int wcscmp(const unsigned short *, const unsigned short *);
