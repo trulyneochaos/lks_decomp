@@ -28,6 +28,14 @@ extern void fn_8045BED0(const char *, int, const char *, ...);
 
 // --- auto/text_8028CFBC.c
 #pragma push
+typedef struct S8028CFBCa { int count; int size; } S8028CFBCa;
+typedef struct S8028CFBCb { int f0; int f4; int f8; int fc; int f10; int f14; } S8028CFBCb;
+extern char lbl_8047D2B8[];
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+int fn_80289F44(void *self, void *out);
+extern int fn_80289EE4(void *);
+extern int fn_80289EEC(void *);
+extern int fn_80289F3C(void *, int, void *);
 
 #pragma pop
 
