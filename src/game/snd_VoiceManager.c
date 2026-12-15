@@ -35,6 +35,9 @@ static inline void *LockPtr(AutoInterruptLock *l) {
     l->mIntrStatus = OSDisableInterrupts();
     return l;
 }
+static inline void *LockCtor(AutoInterruptLock *l) {
+    return LockPtr(l);
+}
 extern char lbl_804AAADC[];
 extern char lbl_804AAAB8[];
 extern char lbl_804AAA7C[];
@@ -117,7 +120,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
   void *it;
   AutoInterruptLock nested;
   new_var3 = (char *) self;
-  outer.mIntrStatus = OSDisableInterrupts();
+  LockPtr(&outer);
   if (((volatile int *) self)[4] == 0)
   {
     count = 0;
@@ -185,7 +188,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
   }
   new_var = node;
   *((int *) (((char *) new_var) + 0xa4)) = prio & 0xff;
-  nested.mIntrStatus = OSDisableInterrupts();
+  LockPtr(&nested);
   if (new_var == 0)
   {
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
