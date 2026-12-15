@@ -1,2 +1,40 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void OSReport(const char *fmt, ...);
+extern const char lbl_80466F10[];
+extern const float lbl_8055A80C;
+
+typedef struct {
+    int type;
+    int idx;
+    float f;
+} AnimNode;
+
+typedef struct {
+    char pad[8];
+    AnimNode *nodes;
+} AnimCtrl;
+
+static inline float getVal(AnimCtrl *ctrl, AnimNode **p)
+{
+    AnimNode *n = *p;
+    AnimNode *a;
+
+    if (n != 0 && n->type == 0) {
+        OSReport(lbl_80466F10);
+    }
+    if (n->type == 4) {
+        if (ctrl == 0) {
+            a = &ctrl->nodes[-1];
+        } else {
+            a = &ctrl->nodes[n->idx];
+        }
+    } else {
+        a = n;
+    }
+    if (a->type == 3) {
+        return a->f;
+    }
+    return lbl_8055A80C;
+}
