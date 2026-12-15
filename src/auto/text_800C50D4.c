@@ -3,6 +3,7 @@
 #pragma cplusplus on
 
 class VObj {
+
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
     virtual void v10(); virtual void v14(void *); virtual void v18(void *); virtual void v1C(void *);
@@ -29,27 +30,23 @@ extern "C" void fn_800E9268(void *, void *, void *, void *, void *);
 extern "C" int fn_800C50D4(unsigned char *self)
 {
     VObj *obj;
-    unsigned char c;
     float f;
-    float f0;
-    float f1;
-    float f2;
-    float f3;
-    float f4;
-    float f5;
-    float f6;
-    void *p1;
     void *p2;
+    float v[4];
+    float w[4];
+    float z;
+    int r;
 
     obj = (VObj *)fn_8005631C(lbl_80557568, 1);
     if (obj == 0)
         return 1;
     fn_8004C018();
-    obj->v18(0);
+    obj->v18(self + 0x44);
     switch (self[0x18]) {
     case 0:
         obj->v38(lbl_8046361D + 0x680, 0);
-        if (fn_8007F794((VObj *)fn_80050844(obj, 0)) != 0) {
+        p2 = fn_80050844(obj, 0);
+        if (fn_8007F794((VObj *)p2) != 0) {
             *(float *)(self + 0x28) = fn_8008538C();
         } else {
             *(float *)(self + 0x28) = lbl_805594A4;
@@ -58,25 +55,26 @@ extern "C" int fn_800C50D4(unsigned char *self)
         break;
     case 1:
         f = lbl_80559488;
+        z = lbl_80559720;
         *(float *)(self + 0x40) = f;
         *(float *)(self + 0x38) = f;
         *(float *)(self + 0x3c) = f;
-        if (*(float *)(self + 0x28) > lbl_80559720) {
+        if (*(float *)(self + 0x28) > z) {
             *(float *)(self + 0x30) = f;
             *(float *)(self + 0x2c) = f;
             *(float *)(self + 0x34) = lbl_80559724;
             fn_801B4544(*(float *)(self + 0x28));
-            f1 = 0.0f;
             p2 = fn_801B62B8();
-            fn_800E9268((char *)&f1 + 8, (char *)&f1 + 4, (char *)&f1, (char *)&f1 - 4, p2);
-            obj->v14(&f1);
+            fn_800E9268(w, w + 1, w + 2, w + 3, p2);
+            obj->v14(v);
         }
         obj->v1C(&f);
         *(float *)(self + 0x28) = *(float *)(self + 0x28) - lbl_805594A4;
-        if (obj->f3C() != 0)
-            break;
-        if (*(float *)(self + 0x28) <= lbl_80559488)
-            return 1;
+        r = obj->f3C();
+        if (r == 0) {
+            if (*(float *)(self + 0x28) <= lbl_80559488)
+                return 1;
+        }
         break;
     }
     return 2;
