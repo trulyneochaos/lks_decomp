@@ -128,7 +128,6 @@ void *fn_80374448(void *self, int deleting)
     return self;
 }
 
-extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 int fn_80374488(char *p, int a, unsigned int *b, int *c, float fl, int g, int h, int i, int j)
 {
     char *r;
