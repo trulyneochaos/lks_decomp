@@ -29,44 +29,50 @@ typedef struct Unk801332BC_Obj {
 typedef struct Unk801332BC_Vt {
     void *unk0;
     void *unk4;
-    void *unk8;
+    void (*unk8)(void *self, int a);
     void *unkc;
     int (*unk10)(void *self);
 } Unk801332BC_Vt;
+
+typedef struct Unk801332BC_Ctl {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkc;
+    void *unk10;
+    void (*unk14)(void *self, int a);
+} Unk801332BC_Ctl;
 
 typedef struct Unk801332BC {
     unsigned char pad[4];
     void *ctx;
     unsigned char pad1[0xc];
     void *unk10;
-    unsigned char buf[0xe0];
+    unsigned char buf[0xd4];
     Unk801332BC_Node *unkf4;
-    unsigned char buf2[0x14];
-    short unk108;
-    unsigned char pad3[2];
-    short unk10c;
-    unsigned char pad4[8];
-    short unk118;
-    unsigned char pad5[2];
-    short unk11c;
-    unsigned char pad6[2];
-    unsigned char unk120;
-    unsigned char pad7[3];
+    unsigned char pad2[4];
+    char cbuf[0x40];
+    unsigned short unk11c;
+    unsigned char pad3[6];
     unsigned char unk124;
-    unsigned char pad8[3];
+    unsigned char pad4[3];
     void *unk128;
 } Unk801332BC;
 
 extern void OSReport(const char *, ...);
 extern char lbl_80466E70[];
 unsigned short fn_80132240(void *p, unsigned short idx);
+void *memcpy(void *dst, const void *src, unsigned int n);
 
 int fn_801332BC(Unk801332BC *self)
 {
     Unk801332BC_Node *cur;
     unsigned short id;
     Unk801332BC_Vt *vt;
+    Unk801332BC_Ctl *ctl;
     int r;
+    int seq;
+    Unk801332BC_Node *next;
 
     cur = self->unkf4;
     if (cur == 0) {
@@ -80,11 +86,33 @@ int fn_801332BC(Unk801332BC *self)
         r = vt->unk10(self->ctx);
         OSReport(lbl_80466E70 + 0x80, r);
     } else {
-        self->unk108 = id;
-        self->unk118 = id;
-        self->unk11c = 0;
-        self->unk124 = 1;
-        self->unk128 = cur->arg;
+        *(unsigned short *)((char *)self + 0xc) = id;
+        *(unsigned short *)((char *)self + 0x11c) = 0;
+        *(unsigned char *)((char *)self + 0x124) = 1;
+        *(void **)((char *)self + 0x128) = cur->arg;
     }
-    return 0;
+    if (self->unkf4->a == 0xffff) {
+        return 0;
+    }
+    seq = self->unkf4->b;
+    if (self->ctx != 0) {
+        seq = self->unkf4->b;
+    }
+    if (seq < 0) {
+        OSReport(lbl_80466E70);
+        if (self->unk10 != 0) {
+            ((Unk801332BC_Vt *)*(void **)self->unk10)->unk10(self->unk10);
+        }
+        ((Unk801332BC_Vt *)*(void **)self->unk10)->unk8(self->unk10, -1);
+        ctl = *(Unk801332BC_Ctl **)((char *)self + 0x118);
+        ctl->unk14((char *)self + 0xf8, 0);
+        self->unk10 = 0;
+        *(unsigned short *)((char *)self + 0x11c) = 0;
+    } else {
+        *(unsigned short *)((char *)self + 0x11c) = seq;
+        if (*(unsigned short *)((char *)self + 0x11c) >= fn_80132240(self->ctx, *(unsigned short *)((char *)self + 0xc))) {
+            return 1;
+        }
+    }
+    return 1;
 }
