@@ -4,7 +4,7 @@ typedef struct { void *p[4]; } T4;
 
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
-extern void fn_800AEE70();
+extern void *fn_800AEE70();
 extern void *fn_800B3E98();
 extern void fn_801813B0();
 extern void *fn_800EC4C8();
