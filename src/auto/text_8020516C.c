@@ -21,7 +21,7 @@ int fn_8020516C(char *self)
     int r;
     int ok;
 
-    base = (char *)fn_80122A28(self, 0, 4);
+    base = (char *)fn_80122A28(self, 0, 4); /* fn */
     if (base != 0) {
         base -= 0xc;
     }
