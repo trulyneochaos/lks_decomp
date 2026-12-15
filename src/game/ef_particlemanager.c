@@ -109,6 +109,7 @@ unsigned int fn_80373B98(char *self)
     return count;
 }
 
+extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 #pragma pop
 
 // --- auto/text_80373D60.c
