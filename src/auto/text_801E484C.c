@@ -41,7 +41,7 @@ int fn_801E484C(char *self, void *b)
     int type;
     void **names;
 
-    fn_801813B0(self + 0x18, v);
+    fn_801813B0(self + 0x18, &v);
     type = *(int *)(self + 0x18);
     if (type == 1) {
         ang = *(float *)(self + 0x1c);
