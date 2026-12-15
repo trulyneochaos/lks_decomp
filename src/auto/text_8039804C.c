@@ -1448,19 +1448,19 @@ void DMAErrorHandler(unsigned char error, void *ctx, ...)
 
     OSReport("DMA Error!!\n");
     OSReport("DMA Register = %x\n", hid2, *(unsigned int *)((char *)ctx + 0x19c));
-    if (((hid2 >> 28) & 0xF) != 0) {
+    if ((hid2 & 0x00F00000) != 0) {
         if ((*(unsigned int *)((char *)ctx + 0x19c) & 0x200000) == 0) {
             OSReport("DMA write to unknown address\n");
             OSDumpContext(ctx);
             PPCHalt();
         }
     }
-    OSReport("HID2 = %x\n", hid2);
-    OSReport("DMA control register = %x\n", hid2);
-    if (hid2 & 0x800000) OSReport("DMA read error\n");
-    if (hid2 & 0x400000) OSReport("DMA write error\n");
-    if (hid2 & 0x200000) OSReport("DMA invalid address error\n");
-    if (hid2 & 0x100000) OSReport("DMA invalid length error\n");
+    OSReport("DMA control = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
+    OSReport("DMA status register = %x\n", *(unsigned int *)((char *)ctx + 0x19c));
+    if (hid2 & 0x800000) OSReport("DMA FIFO reset\n");
+    if (hid2 & 0x400000) OSReport("DMA read error\n");
+    if (hid2 & 0x200000) OSReport("DMA write error\n");
+    if (hid2 & 0x100000) OSReport("DMA invalid address\n");
     PPCMthid2(hid2);
 }
 
@@ -2007,7 +2007,7 @@ unsigned char* ParseStringS(int type, unsigned char* src, void* out1, void* out2
 
 #pragma push
 #pragma optimize_for_size on
-const char* OSGetFontTexture(const char* string, void** image, unsigned int* x, unsigned int* y, unsigned int* width)
+const char* OSGetFontTexture(const char* string, void** image, int* x, int* y, int* width)
 {
     const char* next;
     unsigned short enc = FontEncode;
@@ -2555,9 +2555,8 @@ typedef struct {
     char *reg_save_area;
 } __va_list_struct;
 typedef __va_list_struct _va_list[1];
-typedef _va_list _VA_LIST;
 extern void __builtin_va_info(void *);
-extern void vprintf(const char *, _VA_LIST);
+extern void vprintf(const char *, _va_list);
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 #define va_end(ap) ((void)0)
 extern int DVDReadAbsAsyncPrio(int, int, int, int, void*, int);
