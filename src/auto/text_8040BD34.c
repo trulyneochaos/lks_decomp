@@ -5,6 +5,12 @@ extern unsigned char _speakerVolume;
 
 // --- auto/text_803D0CAC.c
 #pragma push
+extern void rfc_send_ua(unsigned char *self, unsigned char channel);
+extern void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
+extern void rfc_save_lcid_mcb(unsigned int v, int i);
+extern void PORT_CloseInd(unsigned int id);
+extern char lbl_804CDA44[];
+extern char lbl_804CD8A0[];
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
 typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
 extern char *sdpu_find_ccb_by_cid(unsigned int);
@@ -2562,6 +2568,48 @@ void rfc_port_sm_execute(int self, int event, int data)
     case 3: rfc_port_sm_term_wait_sec_check_8040CD18(); break;
     case 4: rfc_port_sm_opened_8040D024(); break;
     case 5: rfc_port_sm_disc_wait_ua_8040D210(); break;
+    }
+}
+
+void rfc_port_sm_state_closed_8040CA08(unsigned char *p, unsigned int event, unsigned char *data)
+{
+    switch (event) {
+    case 9:
+        p[0x68] = 2;
+        btm_sec_mx_access_request(*(unsigned char **)(p + 0x6c) + 0x62, 3, 1, 3, p[0xd] >> 1, rfc_sec_check_complete, p);
+        break;
+    case 13:
+        break;
+    case 14:
+        GKI_freebuf(data);
+        break;
+    case 0:
+        p[0x68] = 3;
+        btm_sec_mx_access_request(*(unsigned char **)(p + 0x6c) + 0x62, 3, 0, 3, p[0xd] >> 1, rfc_sec_check_complete, p);
+        break;
+    case 1:
+        break;
+    case 2:
+        rfc_port_closed(p);
+        break;
+    case 4:
+        GKI_freebuf(data);
+        rfc_send_dm(*(unsigned char **)(p + 0x6c), p[0xd], 0);
+        break;
+    case 3:
+        rfc_send_dm(*(unsigned char **)(p + 0x6c), p[0xd], 0);
+        break;
+    case 5:
+        Port_TimeOutCloseMux(*(unsigned int *)(p + 0x6c));
+        if (rfc_cb[0x414] >= 1) {
+            ((void (*)(int, const char *, int, unsigned int))LogMsg_2)(0x90000, lbl_804CDAFC, p[0x68], event);
+        }
+        break;
+    default:
+        if (rfc_cb[0x414] >= 2) {
+            ((void (*)(int, const char *, unsigned int))LogMsg_1)(0x90001, lbl_804CDB1C, event);
+        }
+        break;
     }
 }
 
