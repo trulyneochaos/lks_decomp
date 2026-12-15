@@ -4542,7 +4542,7 @@ void fn_80435E18(unsigned char *self)
     if (cb != 0) {
         cb(1, 0);
     }
-    fn_8043469C((void (*)(void))SCGetSoundMode());
+    ((void (*)(int))fn_8043469C)(SCGetSoundMode());
     self[0x97] = 1;
 }
 
@@ -4580,17 +4580,20 @@ void fn_80438080(unsigned char *self)
         r = (unsigned char)((n * 256 - n) / d);
     }
     fn_804349E4();
+    GXSetTevColor(1, 0);
     if (self[0x460] != 0) {
         col.r = self[0x461];
         col.g = self[0x462];
         col.b = self[0x463];
+        col.a = r;
+        GXSetTevColor(1, *(unsigned long *)&col);
     } else {
         col.r = 0;
         col.g = 0;
         col.b = 0;
+        col.a = r;
+        GXSetTevColor(1, *(unsigned long *)&col);
     }
-    col.a = r;
-    GXSetTevColor(1, *(unsigned long *)&col);
     GXBegin(0x80, 0, 4);
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
