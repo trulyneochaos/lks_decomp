@@ -7,8 +7,10 @@ extern const float lbl_8055A80C;
 
 typedef struct {
     int type;
-    int idx;
-    float f;
+    union {
+        int idx;
+        float f;
+    };
 } AnimNode;
 
 typedef struct {
