@@ -175,6 +175,7 @@ int CDPMenuKingdomPlanDataBase::GetKingsomPlanElementNameType(int index, int typ
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 extern "C" int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type);
+extern "C" int GetKingdomPlanElementTextType(CDPMenuKingdomPlanDataBase* self, int index, int type);
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -183,10 +184,9 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 {
 	unsigned int elemNum = 0;
 	unsigned int elemIndex = 0;
-	unsigned int count;
 
 	for (;;) {
-		count = mValCount;
+		unsigned int count = mValCount;
 		if (!(elemIndex < count)) break;
 		if (!(elemNum < (unsigned int)index)) {
 			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
@@ -200,7 +200,7 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 		}
 		elemIndex++;
 	}
-	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x6b, 0x125, lbl_804AD084_img, index, type);
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084_img, index, type);
 	return 0;
 }
 #pragma pop
