@@ -38,14 +38,13 @@ typedef struct Unk801332BC {
     unsigned char pad2[4];
     unsigned char buf[0xe0];
     Unk801332BC_Node *unkf4;
-    unsigned char buf2[0xc];
-    short unk108;
+    unsigned char buf2[8];
+    unsigned short unk108;
     unsigned char pad3[2];
-    short unk10c;
-    void *unk110;
-    unsigned char buf3[8];
-    Unk801332BC_Slot *unk11c;
-    unsigned char pad4[8];
+    unsigned short unk11c;
+    unsigned char pad4[4];
+    unsigned char unk124;
+    unsigned char pad5[3];
     void *unk128;
 } Unk801332BC;
 
