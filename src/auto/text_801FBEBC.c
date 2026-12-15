@@ -76,8 +76,8 @@ int fn_801FBEBC(Node *node, int *arg)
     obj = (int)fn_800B3E98(fn_800AEE70(), id);
     if (obj == 0) {
         OSReport(lbl_80473AA8, id);
-        v = 0;
-    } else {
+    }
+    if (obj != 0) {
         v = ((ObjHdr *)(obj - 0xc))->v;
     }
     fn_800B4BD4(fn_800AEE70(), (void *)id);
