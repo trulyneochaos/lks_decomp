@@ -13,21 +13,26 @@ static inline int ok_v9(unsigned int v)
     if ((v & 0xff000000) != 0x80000000) {
         if ((v & 0xff800000) != 0x81000000) a0 = 0;
     }
-    if (a0 != 0) {
-        if ((v & 0xf8000000) != 0x90000000) a1 = 0;
+    if (a0 == 0) {
+        return 0;
     }
-    if (a1 != 0) {
-        if ((v & 0xff000000) != 0xc0000000) a2 = 0;
+    if ((v & 0xf8000000) != 0x90000000) a1 = 0;
+    if (a1 == 0) {
+        return 0;
     }
-    if (a2 != 0) {
-        if ((v & 0xff800000) != 0xc1000000) a3 = 0;
+    if ((v & 0xff000000) != 0xc0000000) a2 = 0;
+    if (a2 == 0) {
+        return 0;
     }
-    if (a3 != 0) {
-        if ((v & 0xf8000000) != 0xd0000000) a4 = 0;
+    if ((v & 0xff800000) != 0xc1000000) a3 = 0;
+    if (a3 == 0) {
+        return 0;
     }
-    if (a4 != 0) {
-        if ((v & 0xffffc000) != 0xe0000000) a5 = 0;
+    if ((v & 0xf8000000) != 0xd0000000) a4 = 0;
+    if (a4 == 0) {
+        return 0;
     }
+    if ((v & 0xffffc000) != 0xe0000000) a5 = 0;
     if (a5 != 0) {
         return 1;
     }
@@ -46,7 +51,7 @@ extern float lbl_8055BAEC;
 extern char lbl_804976A7[];
 extern char lbl_80497674[];
 #pragma cplusplus on
-extern "C" void fn_801C1E50(char *self)
+extern "C" void fn_801C1E50(char *self, int dummy)
 {
     float h;
 
