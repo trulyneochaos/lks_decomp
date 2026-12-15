@@ -1713,45 +1713,43 @@ void cbForStateCheckID1(unsigned int intType)
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
         __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
-        return;
-    }
-    if (intType == 0x20) {
+    } else if (intType == 0x20) {
         __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
-        return;
-    }
-    if ((intType & 2) != 0) {
+    } else if ((intType & 2) != 0) {
         __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
-        return;
-    }
-    NumInternalRetry_80557E98 = 0;
-    if (Canceling_80557E90 != 0) {
-        unsigned int cb = executing_80557F10;
-        ResumeFromHere_80557E94 = 1;
-        Canceling_80557E90 = 0;
-        executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
-        *(unsigned int *)(cb + 0xc) = 0xa;
-        if (*(void **)(cb + 0x28) != 0) {
-            ((void (*)(int, unsigned int))*(void **)(cb + 0x28))(-3, cb);
-        }
-        if (CancelCallback_80557F00 != 0) {
-            ((void (*)(int, unsigned int))CancelCallback_80557F00)(0, cb);
-        }
-        stateReady();
-        valid = 1;
     } else {
-        valid = 0;
-    }
-    if (valid) {
-        return;
-    }
-    *(unsigned int *)(executing_80557F10 + 0xc) = 6;
-    MotorState_80557EF0 = 1;
-    if (WaitingForCoverOpen_80557EA4 != 0 || WaitingForCoverClose_80557EA8 != 0) {
-        WaitingForCoverOpen_80557EA4 = 1;
-        OSCreateAlarm((int*)CoverAlarm_804F6A80);
-        OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
-                           (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
-                           (OSAlarmHandler)CoverAlarmHandler);
+        unsigned int one;
+        NumInternalRetry_80557E98 = 0;
+        if (Canceling_80557E90 != 0) {
+            unsigned int cb = executing_80557F10;
+            ResumeFromHere_80557E94 = 1;
+            Canceling_80557E90 = 0;
+            executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
+            *(unsigned int *)(cb + 0xc) = 0xa;
+            if (*(void **)(cb + 0x28) != 0) {
+                ((void (*)(int, unsigned int))*(void **)(cb + 0x28))(-3, cb);
+            }
+            if (CancelCallback_80557F00 != 0) {
+                ((void (*)(int, unsigned int))CancelCallback_80557F00)(0, cb);
+            }
+            stateReady();
+            valid = 1;
+        } else {
+            valid = 0;
+        }
+        if (valid) {
+            return;
+        }
+        *(unsigned int *)(executing_80557F10 + 0xc) = 6;
+        one = 1;
+        MotorState_80557EF0 = one;
+        if (WaitingForCoverOpen_80557EA4 != 0 || WaitingForCoverClose_80557EA8 != 0) {
+            WaitingForCoverOpen_80557EA4 = one;
+            OSCreateAlarm((int*)CoverAlarm_804F6A80);
+            OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
+                               (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
+                               (OSAlarmHandler)CoverAlarmHandler);
+        }
     }
 }
 
@@ -1962,6 +1960,30 @@ extern char CoverAlarm_804F6A80[];
 extern int MotorState_80557EF0;
 extern unsigned int executing_80557F10;
 extern unsigned int CurrCommand_80557F04;
+extern void stateCoverClosed_803AA854(void);
+extern int DVDLowMaskCoverInterrupt(void);
+static void prepared_cover_closed_common(void)
+{
+    extern int ChangedDisc_80557EB0;
+    extern unsigned int ResumeFromHere_80557E94;
+
+    if (CurrCommand_80557F04 == 3) {
+        ChangedDisc_80557EB0 = 1;
+        if (MotorState_80557EF0 == 2) {
+            if (executing_80557F10 != 0) {
+                *(int*)(executing_80557F10 + 0xc) = 0xc;
+            }
+        } else {
+            DVDLowMaskCoverInterrupt();
+            if (executing_80557F10 != 0) {
+                *(int*)(executing_80557F10 + 0xc) = 3;
+            }
+            stateCoverClosed_803AA854();
+        }
+    } else {
+        ResumeFromHere_80557E94 = 7;
+    }
+}
 int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
 {
     extern unsigned int executing_80557F10;
