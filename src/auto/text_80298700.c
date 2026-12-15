@@ -11,34 +11,38 @@ static inline unsigned int UDiv(unsigned int a, unsigned int b)
 {
     return a / b;
 }
+
+static unsigned int s_OctaveUnit = 0xc00;
 float CalcPitchRatio__Q44nw4r3snd6detail4UtilFi(int pitch)
 {
     float ratio = lbl_8055D138;
     int octave = 0;
+    int i;
     if (pitch < 0) {
-        octave -= (0xbff - pitch) / 0xc00;
-        pitch += -(octave * 0xc00);
+        octave = -UDiv(0xbff - pitch, 0xc00u);
+        pitch += octave * -0xc00;
     } else if (pitch >= 0xc00) {
-        octave += pitch / 0xc00;
+        octave = UDiv(pitch, 0xc00u);
         pitch -= octave * 0xc00;
     }
-    if (octave > 0) {
-        int i = octave;
-        while (i > 0) {
-            ratio *= lbl_8055D13C;
-            i--;
-        }
-    } else if (octave < 0) {
-        int i = -octave;
-        while (i > 0) {
+    if ((unsigned int)octave >= 0x80000000u) {
+        i = -octave;
+        while (i) {
             ratio *= lbl_8055D140;
             i--;
         }
+    } else if (octave > 0) {
+        i = octave;
+        while (i) {
+            ratio *= lbl_8055D13C;
+            i--;
+        }
     }
-    if (pitch != 0) {
+    if ((pitch >> 8) != 0) {
         ratio *= NoteTable__Q44nw4r3snd6detail4Util[pitch >> 8];
     }
-    if (pitch % 0x100 != 0) {
+    if ((pitch << 24) != 0) {
+        ratio *= PitchTable__Q44nw4r3snd6detail4Util[pitch & 0xff];
     }
     return ratio;
 }
