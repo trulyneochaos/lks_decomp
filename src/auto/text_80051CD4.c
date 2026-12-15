@@ -1,13 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+struct VT51CD4;
+
+typedef void *(*VT51CD4Fn)(struct VT51CD4 *, int, int);
+
 struct VT51CD4 {
     void *fn[4];
-    void *(*fn10)(void *, int, int);
+    VT51CD4Fn fn10;
     void *fn14;
     void *fn18;
     void *fn1c;
-    struct VT51CD4 *fn20;
+    VT51CD4Fn fn20;
 };
 
 #pragma use_lmw_stmw on
