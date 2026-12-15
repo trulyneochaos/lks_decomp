@@ -70,9 +70,10 @@ extern "C" int fn_802BC140(int a, int b, void *c, void *d)
             *(void **)d = obj;
         } else {
             n = (Node802BC140 *)fn_802BBBE8((char *)obj + 0x10);
-            while (n->p14 != 0)
+            while (n != 0 && n->p14 != 0)
                 n = (Node802BC140 *)n->p14;
-            n->p14 = obj;
+            if (n != 0)
+                n->p14 = obj;
             if (obj != 0)
                 *(void **)((char *)obj + 4) = n;
         }
