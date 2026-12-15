@@ -5241,6 +5241,51 @@ extern unsigned short lbl_805572A4[];
 extern unsigned char lbl_805572A0[];
 void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
 
+void *fn_80433BFC(int id)
+{
+    char *base;
+    char **list;
+    void *seq;
+    int i;
+
+    base = lbl_80554198;
+    if (id == 0x17 || id == 4 || id == 0x19)
+        list = (char **)(base + 0x1433c);
+    else
+        list = (char **)(base + 0x14334);
+
+    seq = 0;
+    for (i = 0; i < 4; i++) {
+        if (base[i * 0x2e2c + 0x2e1c] == 0) {
+            seq = base + i * 0x2e2c;
+            ((unsigned char *)seq)[0x2e1c] = 1;
+            break;
+        }
+    }
+    if (seq == 0) {
+        *(unsigned int *)(*list) = (unsigned int)list;
+        return 0;
+    }
+    if (*(int *)((char *)seq + 0x2e28) == 0x17 || *(int *)((char *)seq + 0x2e28) == 4 || *(int *)((char *)seq + 0x2e28) == 0x19)
+        list = (char **)(base + 0x1433c);
+    else
+        list = (char **)(base + 0x14334);
+    HBMSEQSetState(seq, 0);
+    HBMSEQRemoveSequence(seq);
+    ((unsigned char *)seq)[0x2e1c] = 0;
+    if (*(void **)((char *)seq + 0x2e24) == 0)
+        *list = *(char **)((char *)seq + 0x2e20);
+    else
+        *(void **)(*(char **)((char *)seq + 0x2e24) + 0x2e20) = *(void **)((char *)seq + 0x2e20);
+    if (*(void **)((char *)seq + 0x2e20) == 0)
+        list[1] = *(char **)((char *)seq + 0x2e24);
+    else
+        *(void **)(*(char **)((char *)seq + 0x2e20) + 0x2e24) = *(void **)((char *)seq + 0x2e24);
+    *(void **)((char *)seq + 0x2e20) = 0;
+    *(void **)((char *)seq + 0x2e24) = 0;
+    ((unsigned char *)seq)[0x2e1c] = 1;
+    return seq;
+}
 #pragma pop
 // --- auto/text_8042C858.c
 typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
