@@ -1572,16 +1572,17 @@ void __VISetYUVSEL(unsigned char mode)
     case 0:
         Vdac_Flag_Region_80558028 = 2;
         break;
-            case 1:
-        case 5:
-            Vdac_Flag_Region_80558028 = 1;
-            break;
-        case 2:
-            Vdac_Flag_Region_80558028 = 0;
-            break;
-        default:
-            break;
-        }
+    case 2:
+        Vdac_Flag_Region_80558028 = 0;
+        break;
+    case 1:
+    case 5:
+        Vdac_Flag_Region_80558028 = 1;
+        break;
+    default:
+        Vdac_Flag_Region_80558028 = 0;
+        break;
+    }
     buf[0] = 1;
     buf[1] = (mode << 5) | Vdac_Flag_Region_80558028;
     __VISendI2CData(0xe0, buf, 2);
@@ -1626,6 +1627,49 @@ void __VISetClosedCaption(void)
     buf[3] = __cc3 & 0x7f;
     buf[4] = __cc4 & 0x7f;
     __VISendI2CData(0xe0, buf, 5);
+    WaitMicroTime(2);
+}
+
+void __VISetGammaImm(void* data)
+{
+    unsigned char buf[0x22];
+    unsigned short* s = (unsigned short*)data;
+    unsigned char* b = (unsigned char*)data;
+    buf[0] = 0x10;
+    buf[1] = (s[0] >> 8) & 0xff;
+    buf[2] = s[0];
+    buf[3] = (s[1] >> 8) & 0xff;
+    buf[4] = s[1];
+    buf[5] = (s[2] >> 8) & 0xff;
+    buf[6] = s[2];
+    buf[7] = (s[3] >> 8) & 0xff;
+    buf[8] = s[3];
+    buf[9] = (s[4] >> 8) & 0xff;
+    buf[10] = s[4];
+    buf[11] = (s[5] >> 8) & 0xff;
+    buf[12] = s[5];
+    buf[13] = b[0xc];
+    buf[14] = b[0xd];
+    buf[15] = b[0xe];
+    buf[16] = b[0xf];
+    buf[17] = b[0x10];
+    buf[18] = b[0x11];
+    buf[19] = b[0x12];
+    buf[20] = (s[10] >> 8) & 0xff;
+    buf[21] = s[10] & 0xc0;
+    buf[22] = (s[11] >> 8) & 0xff;
+    buf[23] = s[11] & 0xc0;
+    buf[24] = (s[12] >> 8) & 0xff;
+    buf[25] = s[12] & 0xc0;
+    buf[26] = (s[13] >> 8) & 0xff;
+    buf[27] = s[13] & 0xc0;
+    buf[28] = (s[14] >> 8) & 0xff;
+    buf[29] = s[14] & 0xc0;
+    buf[30] = (s[15] >> 8) & 0xff;
+    buf[31] = s[15] & 0xc0;
+    buf[32] = (s[16] >> 8) & 0xff;
+    buf[33] = s[16] & 0xc0;
+    __VISendI2CData(0xe0, buf, 0x22);
     WaitMicroTime(2);
 }
 
