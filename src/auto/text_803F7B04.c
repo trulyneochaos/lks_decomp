@@ -2061,6 +2061,7 @@ void btm_sco_init(void)
 
 extern char lbl_804CA684[];
 extern char lbl_804CA634[];
+extern char lbl_804CA5A8[];
 extern unsigned char btsnd_hcic_setup_esco_conn(unsigned short handle, unsigned int tx_bw, unsigned int rx_bw, unsigned short max_latency, unsigned short voice, unsigned char retx, unsigned short pkt);
 void btm_sco_chk_pend_unpark(unsigned char status, unsigned short handle, unsigned char mode)
 {
