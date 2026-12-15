@@ -37,12 +37,8 @@ static void fmtE5A58(char *buf, int idx)
 {
     void *tbl[4];
     __memcpy(tbl, lbl_804734A0, 16);
-    test_crclr1(sprintf(buf, lbl_8049D6D8, tbl[idx]));
-    if (lbl_805575D8) {
-        lbl_805575D8(lbl_805575DC, buf);
-    }
-    test_crclr2(OSReport(lbl_8049D6C8, buf) != 0);
-    OSReport(lbl_80555040);
+    sprintf(buf, lbl_8049D6D8, tbl[idx]);
+    repE5A58(buf);
 }
 
 
