@@ -5,7 +5,7 @@
 #pragma optimize_for_size on
 extern void fn_802CC0A0(void);
 extern char *fn_801A3454(char *);
-extern void *fn_802DA748(void *);
+extern void fn_802DA748(void *);
 extern void *fn_802DA770(void *, unsigned int);
 extern void fn_802DA750(void *, void *);
 extern void fn_802DA760(void *, void *);
