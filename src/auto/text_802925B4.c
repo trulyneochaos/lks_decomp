@@ -27,26 +27,23 @@ static inline void Walk(void **list, int sel)
     void **cur;
     void **it;
     void *node;
+    int slot;
 
-    cur = (void **)*list;
+    slot = sel == 0 ? 0xc : sel == 1 ? 0x10 : sel == 2 ? 0x14 : 0x10;
+    cur = (void **)list[0];
     it = list;
-    while (cur != it) {
+    do {
         node = cur;
-        cur = (void **)*cur;
+        cur = (void **)cur[0];
         if (node == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA4EC, 0x23d, lbl_804AA4C8);
+            Panic__Q24nw4r2dbFPCciPCce(sel == 1 ? lbl_804AA54C : lbl_804AA4EC, 0x23d,
+                                       sel == 1 ? lbl_804AA528 : lbl_804AA4C8);
         }
         {
             void *v = node;
-            if (sel == 0) {
-                ((void (*)(void *))(*(void ***)((char *)v + 8))[3])(v);
-            } else if (sel == 1) {
-                ((void (*)(void *))(*(void ***)((char *)v + 8))[4])(v);
-            } else if (sel == 2) {
-                ((void (*)(void *))(*(void ***)((char *)v + 8))[5])(v);
-            }
+            ((void (*)(void *))(*(void ***)((char *)v + 8))[slot >> 2])(v);
         }
-    }
+    } while (cur != it);
 }
 
 void fn_802925B4(char *self)
