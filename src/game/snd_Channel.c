@@ -43,7 +43,7 @@ extern char lbl_804A8F54[];
 extern char lbl_804A8F30[];
 void fn_8027BAC0(char *self)
 {
-    register int level = OSDisableInterrupts();
+    int level = OSDisableInterrupts();
     char *node;
     char *cur;
 
@@ -51,7 +51,7 @@ void fn_8027BAC0(char *self)
         OSRestoreInterrupts(level);
         return;
     }
-    for (node = *(char **)(self + 8); node != self + 8; ) {
+    for (node = *(char **)(self + 8); node != (char *)&level; ) {
         cur = node;
         node = *(char **)node;
         if (cur == 0) {
