@@ -7,9 +7,9 @@ struct MemBlock {
     MemBlock *unk8;
     MemBlock *unkc;
     unsigned int size;
-    unsigned int unk10;
     char flag14;
     char pad[3];
+    unsigned int unk10;
 };
 
 typedef struct {
