@@ -46,7 +46,6 @@ extern unsigned char _wcb[];
 typedef struct WUDMoveDevList { unsigned char *devInfo; struct WUDMoveDevList *prev; struct WUDMoveDevList *next; } WUDMoveDevList;
 #define _wcbp ((WUDMoveCB *)(void *)_wcb)
 typedef struct WUDMoveCB { unsigned char pad0[0x64]; WUDMoveDevList *stdListHead; WUDMoveDevList *stdListTail; WUDMoveDevList stdList[10]; } WUDMoveCB;
-extern WUDMoveCB * const _wcbAs;
 extern WUDMoveCB _wcbType;
 static inline unsigned char *WUDiGetDevByIdx(int idx)
 {
