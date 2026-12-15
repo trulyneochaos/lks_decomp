@@ -2503,6 +2503,8 @@ int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigne
 typedef struct HeapNode { unsigned int magic; unsigned int size; struct HeapNode *prev; struct HeapNode *next; } HeapNode;
 typedef struct HeapInfo { HeapNode *first; unsigned int unknown; unsigned int size; HeapNode *last; } HeapInfo;
 extern HeapInfo __heaps_8050FD40[8];
+#pragma push
+#pragma optimize_for_size on
 int iosCreateHeap(void *base, unsigned int size)
 {
     int id;
