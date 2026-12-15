@@ -84,6 +84,7 @@ extern void (*__a1_input_reports_array[])(void *, unsigned char *);
 extern void WUD_DEBUGPrint(const char *, ...);
 extern const char lbl_804D09C4[];
 extern void WPADiInitSub(void);
+extern void DisconnectCallback(int, int);
 extern unsigned char _regShutdown;
 extern int _startup, _initialized, _recFlag, _recCnt;
 extern unsigned char ShutdownFunctionInfo[];
