@@ -53,12 +53,6 @@ extern char lbl_80555274;
 extern char lbl_80556D60;
 extern int lbl_8048E790[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-#pragma inline_depth(0)
-static inline unsigned int ld32(const void *p)
-{
-    const unsigned char *b = (const unsigned char *)p;
-    return b[0] << 24 | b[1] << 16 | b[2] << 8 | b[3];
-}
 #pragma pop
 
 // --- auto/text_80339BB4.c
