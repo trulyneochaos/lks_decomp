@@ -22,6 +22,7 @@ void fn_800F889C(void *a, void *b, void *c, signed char p4, signed char p5, sign
     GXInitTexObjLOD(t0, 1, 1, lbl_8055A0E8, lbl_8055A0E8, lbl_8055A0E8, 0, 0, 0);
     GXLoadTexObj(t0, 0);
     GXInitTexObj(t1, b, x >> 1, y >> 1, 1, 0, 0, 0);
+    (void)w;
     GXInitTexObjLOD(t1, 1, 1, lbl_8055A0E8, lbl_8055A0E8, lbl_8055A0E8, 0, 0, 0);
     GXLoadTexObj(t1, 1);
     GXInitTexObj(t2, c, w >> 1, h >> 1, 1, 0, 0, 0);
