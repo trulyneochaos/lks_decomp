@@ -55,7 +55,7 @@ void fn_801A0F24(char *self)
     }
 skip:
     if (r == 0 && *(int *)(self + 0x618c) != (int)fn_801917E0(fn_8005FE94(0), 0x386) &&
-        (int)fn_801917E0(fn_8005FE94(0), 0x386) != 0) {
+        !((int)fn_801917E0(fn_8005FE94(0), 0x386) != 0)) {
         fn_8017FE34((void *)fn_8017FA20(), 0x843);
         r = 1;
     }
