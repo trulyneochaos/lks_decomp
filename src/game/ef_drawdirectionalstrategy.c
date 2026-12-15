@@ -348,20 +348,6 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
 #pragma push
 extern float lbl_8055EA68;
 
-static inline void fn_803521A8_col(float *out, float cos, float sin, float mtx[3][4], float tx, float ty)
-{
-    float v, one;
-    int i, j;
-
-    for (i = 0; i < 3; i++) {
-        one = lbl_8055EA68 - cos;
-        v = mtx[i][0] * sin;
-        v = mtx[i][1] * sin;
-        v = mtx[i][3] * sin;
-        out[0] = v;
-    }
-}
-
 #pragma pop
 
 // --- auto/text_80352398.c
