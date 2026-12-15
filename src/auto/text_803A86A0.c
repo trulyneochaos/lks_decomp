@@ -1840,7 +1840,8 @@ void DVDResume(void)
 extern int Canceling;
 extern int Breaking;
 extern int WaitingForCoverOpen;
-extern int WaitingForCoverClose;
+extern unsigned int WaitingForCoverClose_80557EA8;
+extern unsigned int WaitingForCoverOpen_80557EA4;
 int DVDCancelAsync(DVDCommandBlock* cmd, void (*cb)(int, DVDCommandBlock*))
 {
     extern unsigned int executing_80557F10;
