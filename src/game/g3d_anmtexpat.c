@@ -430,6 +430,7 @@ void fn_80304378(unsigned char *self, float f)
     }
     fn_802F89E0((float *)(self + 0x18), fv);
     if (*(int *)(self + 0x30) != 0) {
+        extern void fn_8030502C(void *);
         fn_8030502C(self);
     }
 }
