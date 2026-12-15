@@ -7,29 +7,31 @@ extern void GXLoadLightObjImm(const void *light, unsigned int id);
 extern char lbl_8048C9C8[];
 extern unsigned char lbl_804E5240[];
 
-static void CheckValidLight(unsigned char *p)
+static inline void CheckValidLight(void *p)
 {
     unsigned int r = (unsigned int)p;
-    int ok1, ok2, ok3, ok4, ok5, ok6, ok7;
-
-    ok1 = ((r & 0xFF000000) == 0x80000000);
-    if (ok1) goto fail;
-    ok1 = ((r & 0xFF800000) == 0x80800000);
-    if (ok1) goto fail;
-    ok2 = ((r & 0xF8000000) == 0x70000000);
-    if (ok2) goto fail;
-    ok3 = ((r & 0xC0000000) == 0xC0000000);
-    if (ok3) goto fail;
-    ok4 = ((r & 0xFF800000) == 0xBF800000);
-    if (ok4) goto fail;
-    ok5 = ((r & 0xF8000000) == 0xB0000000);
-    if (ok5) goto fail;
-    ok6 = ((r & 0xFFFFC000) == 0x20000000);
-    if (ok6) goto fail;
-    ok7 = 1;
-    if (ok7 == 0) return;
-fail:
-    Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
+    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1, ok7 = 1;
+    if ((r & 0xFF000000) == 0x80000000) ok1 = 0;
+    if (ok1 && (r & 0xFF800000) == 0x80800000) { ok7 = 0; }
+    if (!ok7) return;
+    if (ok1) {
+        if ((r & 0xF8000000) != 0x70000000) ok2 = 0;
+    }
+    if (ok2) {
+        if ((r & 0xC0000000) != 0xC0000000) ok3 = 0;
+    }
+    if (ok3) {
+        if ((r & 0xFF800000) != 0xBF800000) ok4 = 0;
+    }
+    if (ok4) {
+        if ((r & 0xF8000000) != 0xB0000000) ok5 = 0;
+    }
+    if (ok5) {
+        if ((r & 0xFFFFC000) != 0x20000000) ok6 = 0;
+    }
+    if (!ok6) ok7 = 0;
+    if (!ok7)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x4fd, lbl_8048C9C8 + 0xb1, p);
 }
 
 #pragma optimize_for_size on
