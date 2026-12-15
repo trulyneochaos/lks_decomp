@@ -2,7 +2,18 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 class VObj { public: virtual void v0(); virtual void v1(); virtual short v2(); virtual void v3(); virtual int v4(); };
-struct Self { char pad0[4]; VObj *o; char pad1[0x78]; int a7c; int a80; int a84; char pad2[0x60]; unsigned char f0; char pad3[3]; char f4[0x14]; };
+struct Self {
+    char pad0[4];
+    VObj *o;
+    char pad1[0x78];
+    int a7c;
+    float a80;
+    char pad2[0x1];
+    unsigned char f0;
+    char pad3[3];
+    char f4[0x14];
+    int a84;
+};
 
 #pragma cplusplus on
 extern "C" void* fn_8014A978();
