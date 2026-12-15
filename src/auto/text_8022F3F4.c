@@ -22,6 +22,7 @@ extern int fn_802CA4E8(int, int);
 extern int fn_8019BAA0(void);
 extern int fn_8019B69C(int, int);
 extern char lbl_80476839[];
+extern char lbl_80556259[];
 void fn_8022F3F4(unsigned char *self) {
     int i;
     int count;
@@ -35,7 +36,7 @@ void fn_8022F3F4(unsigned char *self) {
     *(int *)(self + 0xe0) = fn_802CA564();
     if (*(int *)(self + 0xe0) != fn_802B7D48()) {
         v = fn_802B7D48();
-        OSReport(lbl_80476839 + 0x4a, 0x163, 0, 0, "SetData", v, *(int *)(self + 0xe0));
+        OSReport(lbl_80476839 + 0x204, 0x163, lbl_80476839 + 0x4a, "SetData", v, *(int *)(self + 0xe0));
     }
     *(int *)(self + 0xe0) = fn_802B7D48() - 3;
     fn_8005FE94(0);
