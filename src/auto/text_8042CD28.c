@@ -3138,6 +3138,32 @@ int ARCCloseDir(void)
     return 0x1;
 }
 
+u8 __THPReadFrameHeader(void) {
+    u8 i;
+    u8 tmp;
+
+    __THPInfo->c += 2;
+    if (*(__THPInfo->c++) != 8) {
+        return 10;
+    }
+    __THPInfo->yPixelSize = (u16)((__THPInfo->c[0] << 8) | __THPInfo->c[1]);
+    __THPInfo->c += 2;
+    __THPInfo->xPixelSize = (u16)((__THPInfo->c[0] << 8) | __THPInfo->c[1]);
+    __THPInfo->c += 2;
+    if (*(__THPInfo->c++) != 3) {
+        return 12;
+    }
+    for (i = 0; i < 3; i++) {
+        __THPInfo->c++;
+        tmp = *(__THPInfo->c++);
+        if ((i == 0 && tmp != 0x22) || (i != 0 && tmp != 0x11)) {
+            return 19;
+        }
+        __THPInfo->components[i].quantizationTableSelector = *(__THPInfo->c++);
+    }
+    return 0;
+}
+
 u8 __THPReadScaneHeader(void)
 {
     u8 i;
