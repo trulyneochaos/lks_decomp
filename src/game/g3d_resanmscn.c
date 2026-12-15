@@ -7,6 +7,19 @@ extern char lbl_8048D698[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, ...);
 void *fn_801BA658(void *, unsigned int);
 void *fn_80332DB4(void *, unsigned int);
+typedef struct {
+    unsigned int a2 : 1;
+    unsigned int a3 : 2;
+    unsigned int a4 : 3;
+    unsigned int a5 : 3;
+    unsigned int a6 : 3;
+    unsigned int a7 : 14;
+    unsigned int a8 : 6;
+} Bits8032DBA0;
+typedef union {
+    unsigned int word;
+    Bits8032DBA0 bits;
+} Ptr8032DBA0;
 #pragma use_lmw_stmw on
 #pragma pop
 
