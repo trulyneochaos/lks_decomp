@@ -234,6 +234,18 @@ extern char lbl_80488FE7[];
 extern int __fpclassifyf(float);
 extern float lbl_8055E380;
 void fn_802FC0EC(unsigned char *self);
+void fn_802FB6D8(unsigned char *self, float v)
+{
+    if (!IsValidPtr3(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x27d, lbl_80488FE7 + 0xf, self);
+    if (__fpclassifyf(v) > 2 && __fpclassifyf(v) != 1) {
+    } else {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x27e, lbl_80488FE7 + 0x2d2, v);
+    }
+    *(float *)(self + 0x1c) = v;
+    if (lbl_8055E380 == v && *(int *)(self + 0x30) != 0)
+        fn_802FC0EC(self);
+}
 #pragma pop
 
 // --- auto/text_802FB874.c
