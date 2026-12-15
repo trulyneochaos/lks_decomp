@@ -5242,6 +5242,7 @@ extern unsigned short lbl_805572A4[];
 extern unsigned char lbl_805572A0[];
 void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
 
+#pragma global_optimizer off
 void *fn_80433BFC(int id)
 {
     char *base;
@@ -5249,16 +5250,15 @@ void *fn_80433BFC(int id)
     void *seq;
     int i;
 
-    base = lbl_80554198;
     if (id == 0x17 || id == 4 || id == 0x19)
-        list = (char **)(base + 0x1433c);
+        list = (char **)(lbl_80554198 + 0x1433c);
     else
-        list = (char **)(base + 0x14334);
+        list = (char **)(lbl_80554198 + 0x14334);
 
     seq = 0;
     for (i = 0; i < 4; i++) {
-        if (base[i * 0x2e2c + 0x2e1c] == 0) {
-            seq = base + i * 0x2e2c;
+        if (lbl_80554198[i * 0x2e2c + 0x2e1c] == 0) {
+            seq = lbl_80554198 + i * 0x2e2c;
             ((unsigned char *)seq)[0x2e1c] = 1;
             break;
         }
