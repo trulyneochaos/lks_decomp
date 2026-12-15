@@ -6,7 +6,6 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int __fpclassifyf(float);
 #pragma cplusplus on
 struct G3dChild {
-    virtual void unk08() = 0;
     virtual void unk0C() = 0;
     virtual void unk10() = 0;
     virtual void unk14() = 0;
@@ -14,6 +13,7 @@ struct G3dChild {
     virtual void unk20() = 0;
     virtual void unk24() = 0;
     virtual void unk28(float) = 0;
+    virtual void unk2C() = 0;
 };
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
