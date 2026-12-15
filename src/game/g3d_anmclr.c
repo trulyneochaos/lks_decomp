@@ -96,9 +96,7 @@ void *fn_802FA958(void)
 
 // --- auto/text_802FA964.c
 #pragma push
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void fn_8045BED0(const char *file, int line, const char *msg, ...);
-extern char lbl_80488FE7[];
 #pragma inline_depth off
 typedef unsigned char u8;
 typedef unsigned long u32;
@@ -190,16 +188,17 @@ float fn_802FB874(unsigned char *self)
 extern float lbl_8055E380, lbl_80556A68;
 void fn_802F89E0(float *p, float x);
 void fn_802FC0EC(unsigned char *self);
-float fn_802FB988(unsigned char *self)
+void fn_802FB988(unsigned char *self)
 {
+    float v;
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x295, lbl_80488FE7 + 0xf, self);
-    if (((float *)(self + 0x1c))[0] != lbl_8055E380) {
+    v = ((float *)(self + 0x1c))[0];
+    if (lbl_8055E380 != v) {
         fn_802F89E0((float *)(self + 0x18), ((float *)(self + 0x1c))[0] * lbl_80556A68 + ((float *)(self + 0x18))[0]);
         if (*(int *)(self + 0x30) != 0)
             fn_802FC0EC(self);
     }
-    return ((float *)(self + 0x1c))[0];
 }
 
 #pragma pop
