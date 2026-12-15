@@ -24,6 +24,7 @@ struct Object8022FD68 {
     virtual void unk48();
     virtual void unk4C();
     virtual void unk50();
+    virtual void unk54();
 };
 
 #pragma use_lmw_stmw on
@@ -50,7 +51,7 @@ extern char *fn_802158C0(char *);
 extern void fn_80065010(void *, int, int);
 extern int fn_801904BC(char *);
 extern int fn_801904D0(char *);
-int fn_8022FD68(char *self)
+extern "C" int fn_8022FD68(char *self)
 {
     int flag;
     char *obj;
@@ -72,9 +73,7 @@ int fn_8022FD68(char *self)
                 fn_8019DF58();
                 if (mgr != 0)
                     fn_8021E6E0(mgr);
-                fn_801C7C0C();
                 ((Object8022FD68 *)fn_801C4070(fn_801C7C0C(), 4))->unk3C();
-                fn_80059AB4();
                 fn_80065010(fn_802158C0(fn_80059AB4()), 0xf, -1);
                 *(int *)(self + 0x16c4) = 6;
                 fn_801903A4(obj, 0xf);
