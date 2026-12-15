@@ -1525,6 +1525,23 @@ extern char ProductInfoFileName_80495400[];
 extern unsigned int ItemIDOffsetTblOffset_80558358;
 extern unsigned int ItemNumTotal_80558350;
 extern unsigned int ItemRestSize_8055834C;
+extern void MyNandCallback_803E75A0(int, void *);
+void OSWakeupThread(void *p);
+void __SCFlushSyncCallback(void);
+static inline void FinishFromFlush(void)
+{
+    unsigned char *ctrl = (unsigned char *)Control_80510200;
+    if (*(int *)(ctrl + 0x188) != 0)
+        DirtyFlag_8055835D = 1;
+    if (*(void **)(ctrl + 0x184) != 0) {
+        void (*cb)(int) = *(void (**)(int))(ctrl + 0x184);
+        *(int *)(ctrl + 0x184) = 0;
+        cb(*(int *)(ctrl + 0x188));
+        if (*(int *)ctrl != 0)
+            OSWakeupThread(ctrl);
+    }
+    BgJobStatus_80558348 = *(int *)(ctrl + 0x188);
+}
 void SCInit(void)
 {
     int en = OSDisableInterrupts();
@@ -1732,21 +1749,82 @@ void CloseCallbackFromReloadError(void)
     FinishFromReload();
 }
 
+int UnpackItem(void *packedItem, void *itemp)
+{
+    struct {
+        unsigned char pad[8];
+        unsigned char type8;
+        unsigned char type9;
+        unsigned char pad2[2];
+        unsigned int nameLen;
+        unsigned int size;
+        unsigned char *packed;
+        unsigned char *data;
+        unsigned int next;
+    } *item = itemp;
+    unsigned char *p = packedItem;
+    unsigned int type;
+    unsigned int n;
+
+    memset(item, 0, 0x20);
+    item->packed = p + 1;
+    n = (*p & 0x1f) + 1;
+    type = *p & 0xe0;
+    item->nameLen = n;
+    item->data = p + n + 1;
+    switch (type) {
+    case 0x60:
+    case 0xe0:
+        item->size = 1;
+        break;
+    case 0x80:
+        item->size = 2;
+        break;
+    case 0xa0:
+        item->size = 4;
+        break;
+    case 0xc0:
+        item->size = 8;
+        break;
+    case 0x40:
+        item->size = *item->data + 1;
+        item->data += 1;
+        item->next += 1;
+        break;
+    case 0x20:
+        item->size = ((item->data[0] << 8) | item->data[1]) + 1;
+        item->data += 2;
+        item->next += 2;
+        break;
+    }
+    if (type == 0x40 || type == 0x20)
+        item->type9 = 0x40;
+    else {
+        item->type8 = type;
+        memcpy(item, item->data, item->size);
+    }
+    *(unsigned int *)((char *)item + 0x1c) = item->nameLen + item->size + item->next + 1;
+    return item->size != 0;
+}
+
 void DeleteItemByID(unsigned int id)
 {
     unsigned char *buf = ConfBuf_805103A0;
-    unsigned int table;
+    unsigned int off;
+    unsigned int size;
     unsigned short *offsets;
     unsigned short *item;
+    unsigned int end;
     unsigned short *first;
     unsigned short *last;
     unsigned short *p;
-    unsigned int off;
-    unsigned int size;
-    unsigned int end;
+    unsigned int table;
+    unsigned int d;
     unsigned int i;
+    unsigned int v;
+    void *src;
 
-    if (id >= ItemIDMaxPlus1)
+    if (id >= ItemIDMaxPlus1_80558354)
         return;
     table = ItemIDOffsetTblOffset_80558358;
     if (table == 0)
@@ -1760,19 +1838,21 @@ void DeleteItemByID(unsigned int id)
     item = (unsigned short *)(buf + off);
     first = (unsigned short *)(buf + 6);
     last = first + ItemNumTotal_80558350;
+    src = item;
     size = (item[1] - item[0]) + 2;
     end = *last;
-    memmove(item, item + 1, item[0] - (off + 2));
+    memmove(item, (unsigned short *)src + 1, item[0] - (off + 2));
     for (p = last - 1; p >= first; p--) {
         if (p < item)
             *p -= 2;
         else
             *p -= size;
     }
-    memmove(buf + item[0], buf + item[0] + size, end - (item[0] + size));
+    d = item[0];
+    memmove(buf + d, d + (buf + size), end - (d + size));
     memset(buf + (end - size), 0, size);
-    for (i = 0; i < ItemIDMaxPlus1; i++) {
-        unsigned int v = (-i)[offsets];
+    for (i = 0; i < ItemIDMaxPlus1_80558354; i++) {
+        v = (-i)[offsets];
         if (v >= off) {
             if (v > off)
                 (-i)[offsets] = v - 2;
