@@ -649,7 +649,7 @@ typedef struct OSSramControl {
     int interruptLevel;
     int locked;
     int sync;
-} OSSramControl;
+} __attribute__((packed)) OSSramControl;
 
 extern OSSramControl Scb_804F10A0;
 void UnlockSram(int, int);
