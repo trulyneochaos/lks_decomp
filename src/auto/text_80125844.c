@@ -7,11 +7,11 @@ typedef struct {
 
 #pragma use_lmw_stmw on
 extern char *lbl_80557568;
-extern char *lbl_804667D0;
-extern char *lbl_8049723F;
-extern char *lbl_80497225;
-extern char *lbl_80497270;
-extern char *lbl_80497250;
+extern char lbl_804667D0[];
+extern char lbl_8049723F[];
+extern char lbl_80497225[];
+extern char lbl_80497270[];
+extern char lbl_80497250[];
 extern char *lbl_80554F24;
 extern char *lbl_80555970;
 extern void *fn_8005843C(void *, unsigned int);
