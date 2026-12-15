@@ -1595,17 +1595,20 @@ void cbForUnrecoveredErrorRetry(unsigned int intType)
     }
 }
 
-void cbForStateCheckID2(unsigned int intType)
+extern void cbForStateGettingError_alias();
+extern volatile unsigned int CommandInfoCounter_80557E80;
+void cbForStateOpenPartition(unsigned int intType)
 {
     int level;
-    unsigned int offset;
-    unsigned int length;
+    extern unsigned char __ErrorInfo[0x80];
+    extern volatile unsigned int CommandInfoCounter_80557E80;
+    extern unsigned int NumInternalRetry_80557E98;
 
     level = OSDisableInterrupts();
-    if (*(volatile int *)&CommandInfoCounter == 0) {
-        *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
+    if (CommandInfoCounter_80557E80 == 0) {
+        *(unsigned int *)((char *)__ErrorInfo + 0x78) = intType;
     } else {
-        *(unsigned int*)((char*)__ErrorInfo + (*(volatile int *)&CommandInfoCounter) * 0x14 + 0x14) = intType;
+        *(unsigned int *)((char *)__ErrorInfo + (CommandInfoCounter_80557E80 - 1) * 0x14 + 0x28) = intType;
     }
     OSRestoreInterrupts(level);
     if (intType == 0x10) {
@@ -1613,15 +1616,59 @@ void cbForStateCheckID2(unsigned int intType)
     } else if (intType == 0x20) {
         __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
     } else if ((intType & 1) != 0) {
-        NumInternalRetry = 0;
+        NumInternalRetry_80557E98 = 0;
+        DVDLowClearCoverInterrupt(0);
+        level = OSDisableInterrupts();
+        if (CommandInfoCounter_80557E80 >= 5) {
+            CommandInfoCounter_80557E80 = 0;
+        }
+        *(unsigned int *)((char *)__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x1c) = 0x108;
+        *(unsigned int *)((char *)__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x20) = 0x20;
+        *(unsigned int *)((char *)__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x24) = 1;
+        *(unsigned int *)((char *)__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
+        CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
+        OSRestoreInterrupts(level);
+        {
+            extern char lbl_804F6A00[];
+            extern void cbForStateCheckID2_alias();
+
+            DVDLowRead(lbl_804F6A00, 0x20, 0x108, (void (*)(unsigned int))cbForStateCheckID2_alias);
+        }
+    } else {
+        StampCommand(0x27, 0, 0);
+        DVDLowRequestError(cbForStateGettingError_alias);
+    }
+}
+
+void cbForStateCheckID2(unsigned int intType)
+{
+    extern volatile unsigned int CommandInfoCounter_80557E80;
+    extern unsigned int NumInternalRetry_80557E98;
+    int level;
+    unsigned int offset;
+    unsigned int length;
+
+    level = OSDisableInterrupts();
+    if (CommandInfoCounter_80557E80 == 0) {
+        *(unsigned int*)((char*)__ErrorInfo + 0x78) = intType;
+    } else {
+        *(unsigned int*)((char*)__ErrorInfo + (CommandInfoCounter_80557E80 - 1) * 0x14 + 0x28) = intType;
+    }
+    OSRestoreInterrupts(level);
+    if (intType == 0x10) {
+        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
+    } else if (intType == 0x20) {
+        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
+    } else if ((intType & 1) != 0) {
+        NumInternalRetry_80557E98 = 0;
         LastState = (unsigned int)stateReadingFST;
-        if (bootInfo_80557F08->field_8 > BB2_804F6A00.completed) {
+        if (BB2_804F6A00.completed < bootInfo_80557F08->field_8) {
             OSPanic(lbl_80557114, 0x43b, lbl_804C0248);
         }
         DVDLowClearCoverInterrupt(0);
         offset = BB2_804F6A00.offset >> __DVDLayoutFormat;
         length = ((BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f) & ~0x1f;
-        StampCommand(0x25, offset, length);
+        StampCommand(1, offset, length);
         DVDLowRead((void *)bootInfo_80557F08->field_38,
                    ((BB2_804F6A00.length << (1 - (__DVDLayoutFormat & 1))) + 0x1f) & ~0x1f,
                    BB2_804F6A00.offset >> __DVDLayoutFormat,
