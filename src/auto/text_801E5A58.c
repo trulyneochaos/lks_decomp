@@ -33,6 +33,16 @@ static void fmtE5A58(char *buf, int idx)
     OSReport(lbl_80555040);
 }
 
+static int fmtNameE5A58(struct unkDataE5A58 *d, int off, char *buf)
+{
+    int idx = *(int *)((char *)d + off);
+    if (idx != 0) {
+        fmtE5A58(buf, idx);
+        return 0;
+    }
+    return *(int *)((char *)d + off + 4);
+}
+
 int fn_801E5A58(struct unkDataE5A58 *d)
 {
     char buf1[0x40];
