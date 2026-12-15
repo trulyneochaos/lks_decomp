@@ -5,18 +5,27 @@
 static inline int is_heap_ptr(unsigned int v)
 {
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
-    if (!(v + 0x80000000u == 0 || (v & 0xfffffe00u) + 0x7f000000u == 0))
+    if (!(((v & 0xffffff00) == 0x80000000u) || ((v & 0xfffffe00) == 0x7f000000u)))
         b10 = 0;
-    if (b10 && ((v & 0xffffffe0u) + 0x70000000u) == 0) {
-        b9 = 0;
-    } else if (b9 && ((v & 0xffffff00u) + 0x40000000u) == 0) {
-        b8 = 0;
-    } else if (b8 && ((v & 0xfffffe00u) + 0x3f000000u) == 0) {
-        b7 = 0;
-    } else if (b7 && ((v & 0xffffffe0u) + 0x30000000u) == 0) {
-        b6 = 0;
-    } else if (b6 && ((v & 0xffffc000u) + 0x20000000u) == 0) {
-        b5 = 0;
+    if (b10) {
+        if (((v & 0xffffffe0) + 0x70000000u) == 0)
+            b9 = 0;
+    }
+    if (b9) {
+        if (((v & 0xffffff00) + 0x40000000u) == 0)
+            b8 = 0;
+    }
+    if (b8) {
+        if (((v & 0xfffffe00) + 0x3f000000u) == 0)
+            b7 = 0;
+    }
+    if (b7) {
+        if (((v & 0xffffffe0) + 0x30000000u) == 0)
+            b6 = 0;
+    }
+    if (b6) {
+        if (((v & 0x20000000u) + 0x20000000u) == 0)
+            b5 = 0;
     }
     return b5;
 }
