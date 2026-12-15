@@ -112,12 +112,14 @@ void fn_80312D50(unsigned int *self, unsigned int *unk, unsigned int count, int 
 
 void fn_80312E84(unsigned int *self, unsigned int *unk, unsigned int count, int flags)
 {
-    unsigned int buf[14];
+    unsigned int buf[4];
+    unsigned char scratch[48];
     int i;
     unsigned int last = 0;
     int step = 1;
 
-    memset(buf, 0, sizeof(buf));
+    memset(buf, 0, 0x40);
+    (void)scratch;
     if (flags & 0x8)
         step |= 8;
     if (flags & 0x4)
