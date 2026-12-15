@@ -81,7 +81,7 @@ typedef struct {
 
 // --- auto/text_80315E6C.c
 #pragma push
-#pragma use_lmw_stmw on
+
 typedef struct {
     unsigned short numLightObj;
     unsigned short numLightSet;
