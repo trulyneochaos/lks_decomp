@@ -6,7 +6,7 @@ extern char lbl_80499793[];
 extern char lbl_80499782[];
 extern char lbl_80499747[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
-static int check(unsigned int a, const char *file, int line, const char *msg)
+static inline int check(unsigned int a, const char *file, int line, const char *msg)
 {
     int c7, c6, c5, c4, c3, c2, c1;
 
