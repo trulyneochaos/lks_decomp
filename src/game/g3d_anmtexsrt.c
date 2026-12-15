@@ -340,8 +340,10 @@ void fn_80306EA8(unsigned char *self)
     int i;
     if (!IsValidPtrIf(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xf8, lbl_8048A4CF + 0x12, self);
-    for (i = 0; i < *(int *)(self + 0x18); i++)
-        ((void (*)(unsigned char *, int))((void **)*(void ***)self)[0x10])(self, i);
+    for (i = 0; i < *(int *)(self + 0x18); i++) {
+        void **vt = *(void ***)self;
+        ((void (*)(unsigned char *, int))vt[0x10])(self, i);
+    }
 }
 #pragma pop
 
