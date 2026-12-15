@@ -29,7 +29,11 @@ typedef struct AnmObj {
 extern char TYPE_NAME__Q34nw4r3g3d12AnmObjVisRes[];
 void *fn_8030A6E8(AnmObj* pObj)
 {
-    return (char*)(*pObj->vtbl->getTypeName)(pObj) + 4;
+    register unsigned char* tmp;
+    register unsigned char* vt;
+    tmp = (unsigned char*)pObj;
+    vt = *(unsigned char**)tmp;
+    return (void*)(((const char* (*)(void*))*(void**)(vt + 0x14))(pObj) + 4);
 }
 
 void *fn_8030A718(void)
@@ -104,6 +108,26 @@ void* dtor_8030AA78(void* p) {
     }
     return p;
 }
+
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048AC40[];
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned long u32;
+float fn_8030B69C(unsigned char *self)
+{
+    const char *file = lbl_8048AC40;
+    switch (0)
+    {
+    case 0:
+        if ((((u32)self & 0xff000000) == 0x80000000)) goto ok;
+        if ((((u32)self & 0xff800000) == 0x7f800000)) goto ok;
+        Panic__Q24nw4r2dbFPCciPCce(file, 0x274, file + 0xf, self);
+    }
+ok:
+    return ((float *)(self + 0x1c))[0];
+}
+
 #pragma pop
 
 // --- auto/text_8030AAB8.c
