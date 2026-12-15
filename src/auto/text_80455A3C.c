@@ -558,6 +558,29 @@ extern "C" float GetFontHeight__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 }
 
 extern const double lbl_8055F8F0;
+extern const float lbl_8055F8F8;
+class ResFontBaseVt804559CC {
+public:
+    virtual void v08();
+    virtual void v0C();
+    virtual int v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void GetGlyph(void* glyph, unsigned short ch);
+};
 extern "C" float GetFontAscent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 {
     float value = (float)p->unk48->v14();
@@ -622,10 +645,10 @@ extern "C" void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
     self[0x16] = p[2];
     self[0x17] = p[3];
 
-    self[0xb] = ((unsigned int)self[0xb] * 65535) / 255 / 65535;
-    self[0xf] = ((unsigned int)self[0xf] * 65535) / 255 / 65535;
-    self[0x13] = ((unsigned int)self[0x13] * 65535) / 255 / 65535;
-    self[0x17] = ((unsigned int)self[0x17] * 65535) / 255 / 65535;
+    self[0xb] = self[0xb] * self[0x42] / 255 * self[0x42] / 255;
+    self[0xf] = self[0xf] * self[0x42] / 255 * self[0x42] / 255;
+    self[0x13] = self[0x13] * self[0x42] / 255 * self[0x42] / 255;
+    self[0x17] = self[0x17] * self[0x42] / 255 * self[0x42] / 255;
 }
 
 #pragma pop
