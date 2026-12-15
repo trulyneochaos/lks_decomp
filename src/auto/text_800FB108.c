@@ -18,7 +18,7 @@ struct VHolder {
 #pragma cplusplus on
 extern "C" void fn_800FB108(VHolder *p)
 {
-    p->sub.v2();
+    p->sub.v1();
     fn_8012BA98((char *)p + 0x13c);
 }
 #pragma cplusplus reset
