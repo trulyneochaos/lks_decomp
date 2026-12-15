@@ -250,6 +250,8 @@ void fn_8027C90C(int param_1, unsigned int param_2, unsigned char param_3, float
 
 // --- auto/text_8027C924.c
 #pragma push
+extern char lbl_8047A358[];
+extern char lbl_8047A358_end[];
 
 #pragma pop
 
