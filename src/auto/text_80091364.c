@@ -20,9 +20,9 @@ extern char lbl_80498308[];
 extern char lbl_804982C2[];
 extern char lbl_8049829C[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void *fn_800915AC(void *);
-extern void *fn_8007C78C(void *);
-extern int fn_803361E8(void *);
+extern void *fn_800915AC();
+extern void *fn_8007C78C();
+extern int fn_803361E8();
 extern int fn_800917BC(void *, int, void *, void *, void *, void *, void *, void *, int);
 extern void fn_80333470(void *, int);
 void fn_80091364(void *self, unsigned char **arg)
