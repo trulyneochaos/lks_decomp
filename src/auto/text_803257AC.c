@@ -26,12 +26,21 @@ typedef struct
     unsigned int flags;
 } TexCoordGenConfig;
 
+/* Per-texcoord entry, size 5, stride between entries is 5 bytes */
 typedef struct
 {
     unsigned char coord;
     unsigned char pad[3];
     unsigned char texMtxIdx;
 } GenTexCoordEntry;
+
+/* Per-texcoord 8-byte block, with the scale output at +0x24 */
+typedef struct
+{
+    unsigned char pad[0x24];
+    unsigned short scaleS;
+    unsigned short scaleT;
+} GenTexCoordBlock;
 
 typedef struct
 {
