@@ -2489,24 +2489,28 @@ void rfc_mx_sm_execute(void* self, int event, unsigned short* data)
 void rfc_mx_conf_cnf(unsigned char *p, unsigned short *result)
 {
     unsigned short r;
+    unsigned char d;
 
     if (rfc_cb[0x414] >= 4) {
         r = result ? *result : 0;
-        LogMsg_2(lbl_804CDAA8, 9, p, r);
-    }
-    if (rfc_cb[0x414] >= 4 && result != 0 && *result != 0) {
-        if (p[0x6d] != 0) {
-            PORT_StartCnf(p, *result);
-            L2CA_DisconnectReq((void *)*(unsigned short *)(p + 0x68));
-            rfc_release_multiplexer_channel(p);
-        } else {
-            p[0x6e] = 1;
-            if (p[0x6c] == 2 && p[0x6f] != 0) {
-                if (p[0x6d] != 0) {
-                    p[0x6c] = 3;
-                    rfc_send_sabme(p, 0);
-                } else {
-                    p[0x6c] = 4;
+        ((void (*)(int, const char *, unsigned char *, int))LogMsg_2)(9, lbl_804CDAA8, p, r);
+        if (result != 0 && *result != 0) {
+            if (p[0x6d] != 0) {
+                PORT_StartCnf(p, *result);
+                L2CA_DisconnectReq((void *)*(unsigned short *)(p + 0x68));
+                rfc_release_multiplexer_channel(p);
+            } else {
+                p[0x6e] = 1;
+                d = p[0x6d];
+                if (p[0x6c] == 2) {
+                    if (p[0x6f] != 0) {
+                        if (d != 0) {
+                            p[0x6c] = 3;
+                            rfc_send_sabme(p, 0);
+                        } else {
+                            p[0x6c] = 4;
+                        }
+                    }
                 }
             }
         }
@@ -2529,7 +2533,7 @@ extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
 extern unsigned char lbl_804CDAE8[];
 extern void rfc_port_sm_state_closed_8040CA08(void);
 extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
+extern void rfc_port_sm_orig_wait_sec_check_8040CED4();
 extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
 extern void rfc_port_sm_opened_8040D024(void);
 extern void rfc_port_sm_disc_wait_ua_8040D210(void);
