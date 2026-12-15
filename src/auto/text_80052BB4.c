@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_80557568[];
+extern void *lbl_80557568;
 extern char lbl_8045C666[];
 extern void OSReport(const char *, ...);
 extern int fn_80052AA4(const int *entry);
@@ -14,10 +14,9 @@ int fn_80052BB4(int self, int args)
     float vec[3];
     void *obj;
     int n;
-    int i;
-    int v;
+    char *key = lbl_80557568;
 
-    obj = fn_8005631C(lbl_80557568, fn_80052AA4((int *)args));
+    obj = fn_8005631C(key, fn_80052AA4((int *)args));
     if (obj == 0) {
         OSReport(lbl_8045C666 + 0xb7);
         return 0;
@@ -34,7 +33,7 @@ int fn_80052BB4(int self, int args)
     if (*(int *)(args + 0x18) == 2) {
         vec[2] = (float)fn_80052AA4((int *)(args + 0x18));
     }
-    (*(void (**)(void *, float *))(*(char **)obj + 0x14))(obj, vec);
+    ((void (**)(void *, float *))(*(void ***)obj))[5](obj, vec);
     n = fn_80052AA4((int *)(args + 0x20));
     fn_8005069C(obj, 0, n);
     fn_8005069C(obj, 1, 0);
