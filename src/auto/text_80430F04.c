@@ -5,21 +5,18 @@ extern unsigned char _speakerVolume;
 
 typedef struct {
     unsigned char pad0[0xc];
-    float padF[4];
-    unsigned short fieldCount;
+    unsigned short count;
     unsigned short pad1e;
     unsigned char pad20[8];
+    unsigned char pad28[8];
 } LaytMaterialInfo_8043CEA8;
 
 typedef struct {
-    unsigned short pad0;
-    unsigned short pad2;
-    unsigned int pad4;
-    unsigned char pad8[4];
+    unsigned char pad0[0xc];
+    unsigned char padC[0x12];
     unsigned short count;
-    unsigned short pad12;
-    unsigned int pad14;
-} LaytMaterialInfo_8043CEA8_B;
+    unsigned char pad20[8];
+} LaytMaterialInfo_8043CEA8_C;
 
 // --- auto/text_803D0CAC.c
 #pragma push
@@ -3387,21 +3384,17 @@ void *__dt__Q310homebutton3gui11PaneManagerFv(unsigned char *p, int flag)
     void *heap;
     if (p) {
         *(void **)p = __vt__Q310homebutton3gui11PaneManager;
-        node = fn_8044A060(p + 0x18, 0);
-        while (node) {
+        for (node = fn_8044A060(p + 0x18, 0); node; node = fn_8044A060(p + 0x18, 0)) {
             fn_80449FF4(p + 0x18, node);
-            heap = *(void **)(p + 0x14);
-            if (heap)
-                MEMFreeToAllocator(heap, *(void **)((char *)node + 4));
-            else if (*(void **)((char *)node + 4)) {
+            if (*(void **)(p + 0x14)) {
+                MEMFreeToAllocator(*(void **)(p + 0x14), *(void **)((char *)node + 4));
+                MEMFreeToAllocator(*(void **)(p + 0x14), node);
+            } else {
                 void *o = *(void **)((char *)node + 4);
-                ((void (*)(void *, int))(*(void ***)o)[7])(o, 1);
-            }
-            if (heap)
-                MEMFreeToAllocator(heap, node);
-            else
+                if (o != 0)
+                    ((void (*)(void *, int))(*(void ***)o)[7])(o, 1);
                 __dl__FPv(node);
-            node = fn_8044A060(p + 0x18, 0);
+            }
         }
         if (flag > 0)
             __dl__FPv(p);
