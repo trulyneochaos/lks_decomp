@@ -30,6 +30,18 @@ extern void BTA_Init(void);
 extern int _initialized;
 extern unsigned char _sensorBarPos;
 extern unsigned char _wcb[];
+typedef struct WUDDevInfoList2 {
+    unsigned char *devInfo;
+    struct WUDDevInfoList2 *prev;
+    struct WUDDevInfoList2 *next;
+} WUDDevInfoList2;
+typedef struct WUDCB2 {
+    unsigned char pad[0x64];
+    WUDDevInfoList2 *stdListHead;
+    WUDDevInfoList2 *stdListTail;
+    WUDDevInfoList2 stdList[10];
+} WUDCB2;
+extern WUDCB2 _wcb2;
 extern unsigned char _wcb[];
 typedef struct WUDMoveDevList { unsigned char *devInfo; struct WUDMoveDevList *prev; struct WUDMoveDevList *next; } WUDMoveDevList;
 #define _wcbp ((WUDMoveCB *)(void *)_wcb)
