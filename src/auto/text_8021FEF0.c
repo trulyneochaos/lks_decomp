@@ -43,7 +43,11 @@ extern "C" int fn_8021FEF0(unsigned char *self)
     if (i == 0) {
         obj2 = *(int *)(self + 0xc);
     } else {
-        sprintf(buf2, lbl_8049D6D8, lbl_80475E00[i]);
+        tbl[0] = lbl_80475E00[0];
+        tbl[1] = lbl_80475E00[1];
+        tbl[2] = lbl_80475E00[2];
+        tbl[3] = lbl_80475E00[3];
+        sprintf(buf2, lbl_8049D6D8, tbl[i]);
         if (lbl_805575D8 != 0) {
             ((void (*)(int, char *))lbl_805575D8)(lbl_805575DC, buf2);
         }
