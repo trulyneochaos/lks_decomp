@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef float vec2[2] __attribute__((vector_size(8)));
+typedef float ps2 __attribute__((vector_size(8)));
 
 typedef struct { float x; float y; float z; } Vec3;
 typedef struct { float x; float y; } Vec2;
