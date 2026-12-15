@@ -10,6 +10,7 @@ extern const float lbl_8055BB98;
 extern const float lbl_8055BBA4;
 extern const float lbl_8055BBA8;
 extern const double lbl_8055BBB0;
+extern const float lbl_8055BBB8;
 extern char lbl_804D846C[];
 extern char lbl_80497630[];
 extern char lbl_80497663[];
