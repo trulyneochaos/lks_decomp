@@ -309,7 +309,6 @@ extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void* obj);
 extern float fn_80457CCC(void *obj);
 #pragma cplusplus on
 extern "C" double __fsel(double, double, double);
-static inline float __fsel_f(float c, float a, float b) { return __fsel(c, a, b); }
 #pragma fp_contract off
 extern "C" int fn_80453B08(void* unused, float* out, int cmd, float* args)
 {
