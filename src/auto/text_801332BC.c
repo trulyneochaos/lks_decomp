@@ -46,9 +46,9 @@ typedef struct Unk801332BC_Ctl {
 typedef struct Unk801332BC {
     unsigned char pad[4];
     void *ctx;
-    unsigned char pad1[0xc];
+    unsigned char pad1[8];
     void *unk10;
-    unsigned char buf[0xd4];
+    unsigned char buf[0xe0];
     Unk801332BC_Node *unkf4;
     unsigned char pad2[4];
     char cbuf[0x40];
@@ -69,10 +69,9 @@ int fn_801332BC(Unk801332BC *self)
     Unk801332BC_Node *cur;
     unsigned short id;
     Unk801332BC_Vt *vt;
-    Unk801332BC_Ctl *ctl;
+    Unk801332BC_Vt *ctl;
     int r;
     int seq;
-    Unk801332BC_Node *next;
 
     cur = self->unkf4;
     if (cur == 0) {
@@ -95,17 +94,16 @@ int fn_801332BC(Unk801332BC *self)
         return 0;
     }
     seq = self->unkf4->b;
-    if (self->ctx != 0) {
-        seq = self->unkf4->b;
-    }
-    if (seq < 0) {
+    if (self->ctx == 0) {
+        seq = 0;
+    } else if (seq < 0) {
         OSReport(lbl_80466E70);
         if (self->unk10 != 0) {
             ((Unk801332BC_Vt *)*(void **)self->unk10)->unk10(self->unk10);
         }
         ((Unk801332BC_Vt *)*(void **)self->unk10)->unk8(self->unk10, -1);
-        ctl = *(Unk801332BC_Ctl **)((char *)self + 0x118);
-        ctl->unk14((char *)self + 0xf8, 0);
+        ctl = *(Unk801332BC_Vt **)((char *)self + 0x118);
+        ctl->unk8((char *)self + 0xf8, 0);
         self->unk10 = 0;
         *(unsigned short *)((char *)self + 0x11c) = 0;
     } else {
@@ -113,6 +111,16 @@ int fn_801332BC(Unk801332BC *self)
         if (*(unsigned short *)((char *)self + 0x11c) >= fn_80132240(self->ctx, *(unsigned short *)((char *)self + 0xc))) {
             return 1;
         }
+        *(unsigned char *)((char *)self + 0x124) = 1;
+        memcpy((char *)self + 0x14, (char *)self->unkf4 + 4, 0x40);
+        cur = self->unkf4;
+        *(unsigned short *)((char *)cur + 0x0) = 0xffff;
+        *(unsigned short *)((char *)cur + 0x2) = 0;
+        *(void **)((char *)cur + 0x48) = 0;
+        *(void **)((char *)cur + 0x4c) = 0;
+        *(void **)((char *)cur + 0x44) = 0;
+        self->unkf4 = *(Unk801332BC_Node **)((char *)cur + 0x4c);
+        return 1;
     }
     return 1;
 }
