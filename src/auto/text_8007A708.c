@@ -3,7 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 struct P7A708 {
     char pad[0x178];
-    void *unk_178;
+    struct P7A708 *unk_178;
 };
 
 struct Elem7A708 {
