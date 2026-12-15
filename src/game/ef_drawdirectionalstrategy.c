@@ -44,6 +44,7 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
 }
 
 typedef struct { float x, y, z; } VecT8 __attribute__((aligned(8)));
+typedef struct { unsigned int w[12]; } Copy30_t;
 
 extern void GXBegin(int, int, int);
 
