@@ -12,7 +12,7 @@ typedef struct Vt800B0008 {
 } Vt800B0008;
 
 typedef struct Obj800B0008 {
-    char pad[0x20];
+    char pad[0xc4];
     Vt800B0008 *vt;
 } Obj800B0008;
 
