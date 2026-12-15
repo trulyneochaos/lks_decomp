@@ -23,8 +23,8 @@ typedef struct Unk801332BC_Node {
 } Unk801332BC_Node;
 
 typedef struct Unk801332BC_Slot {
-    short unk0;
-    short unk2;
+    unsigned short unk0;
+    unsigned short unk2;
     void *unk4;
     void *unk8;
     void *unkc;
@@ -35,17 +35,16 @@ typedef struct Unk801332BC {
     void *ctx;
     unsigned char pad1[0xc];
     void *unk10;
-    unsigned char pad2[4];
     unsigned char buf[0xe0];
     Unk801332BC_Node *unkf4;
-    unsigned char buf2[8];
+    unsigned char buf0[0x14];
     unsigned short unk108;
     unsigned char pad3[2];
     unsigned short unk11c;
     unsigned char pad4[4];
     unsigned char unk124;
     unsigned char pad5[3];
-    void *unk128;
+    Unk801332BC_Slot *unk128;
 } Unk801332BC;
 
 typedef struct Unk801332BC_Base {
@@ -56,6 +55,10 @@ typedef struct Unk801332BC_Base {
     void (*unk10)(Unk801332BC *self, int arg);
 } Unk801332BC_Base;
 
+typedef struct Unk801332BC_Obj {
+    void *vtable;
+} Unk801332BC_Obj;
+
 extern void OSReport(const char *, ...);
 extern char lbl_80466E70[];
 unsigned short fn_80132240(void *p, unsigned short idx);
@@ -63,24 +66,20 @@ unsigned short fn_80132240(void *p, unsigned short idx);
 int fn_801332BC(Unk801332BC *self)
 {
     Unk801332BC_Node *cur;
-    unsigned short id;
-    int r;
 
     cur = self->unkf4;
     if (cur == 0) {
         return 0;
     }
-    id = cur->a;
-    if (id == 0xffff) {
-        OSReport("%s", lbl_80466E70 + 0x43);
-        OSReport("%s", lbl_80466E70 + 0x6f);
-        r = 0;
-        OSReport("%s", lbl_80466E70 + 0x80);
+    if (cur->a == 0xffff) {
+        OSReport(lbl_80466E70 + 0x43);
+        OSReport(lbl_80466E70 + 0x6f, cur->a);
+        OSReport(lbl_80466E70 + 0x80, ((int (*)(void))**(void ***)self->ctx)());
     } else {
-        self->unk108 = id;
+        self->unk108 = cur->a;
         self->unk11c = 0;
+        self->unk124 = 1;
         self->unk128 = cur->arg;
     }
-    (void)r;
     return 0;
 }
