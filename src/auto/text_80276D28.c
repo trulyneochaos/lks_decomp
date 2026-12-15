@@ -26,9 +26,9 @@ typedef struct {
 } S80276D28Dev;
 
 typedef struct {
-    s16 cur;
+    u16 cur;
     s16 fielda;
-    s16 end;
+    u16 end;
     u8 pad10[8];
     u32 field1c;
 } S80276D28Head;
