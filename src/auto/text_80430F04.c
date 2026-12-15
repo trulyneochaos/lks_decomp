@@ -3254,11 +3254,11 @@ void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 
 extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
-static int find80437E80(unsigned int *table, int key, int val)
+static inline int find80437E80(unsigned int *table, int key, int val)
 {
     int i;
     for (i = 0; i < 0x25; i++, table += 4) {
-        if (table[0] == (unsigned int)key && (int)table[1] == val)
+        if ((int)table[0] == key && (int)table[1] == val)
             return i;
     }
     return -1;
@@ -4744,7 +4744,7 @@ void fn_80435C18(unsigned char *self)
     register unsigned char *base = (unsigned char *)(lbl_804959C0 + 16);
     int i, j;
     int vol;
-    unsigned int *p;
+    unsigned int *ctl;
     unsigned int *tbl;
     int idx;
 
@@ -4753,15 +4753,15 @@ void fn_80435C18(unsigned char *self)
         float a = *(double *)(base + 0x2e8);
         float b = *(float *)(base + 0x308);
         float c = *(float *)(base + 0x304);
-        *(int *)(self + 0x84) = (int)(c + b * ((float)vol - a));
+        *(int *)(self + 0x84) = (int)(c + b * ((float)(int)vol - a));
     }
     WPADSetSpeakerVolume(0x7f);
     {
         float d = *(double *)(base + 0x310);
         float e = *(float *)(base + 0x30c);
-        for (i = 0, p = (unsigned int *)(self + 0x2ac); i < 4; i++, p++) {
-            fn_80432E50((void *)*p, ((float)*(int *)(self + 0x84) - d) / e);
-            fn_80432E3C((void *)*p);
+        for (i = 0, ctl = (unsigned int *)(self + 0x2ac); i < 4; i++, ctl++) {
+            fn_80432E50((void *)*ctl, ((float)*(int *)(self + 0x84) - d) / e);
+            fn_80432E3C((void *)*ctl);
         }
     }
     for (i = 0; i < 10; i++) {
@@ -4855,7 +4855,6 @@ void fn_80437E80(unsigned char *self, int arg)
     unsigned int *tbl = &lbl_804D2D60[arg * 4];
     int i;
     int idx;
-    unsigned int cmp;
     unsigned int *p;
     unsigned char *c;
     unsigned char *f;
