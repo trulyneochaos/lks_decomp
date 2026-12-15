@@ -26,9 +26,9 @@ typedef struct {
 } S80276D28Dev;
 
 typedef struct {
-    u16 cur;
+    s16 cur;
     s16 fielda;
-    u16 end;
+    s16 end;
     u8 pad10[8];
     u32 field1c;
 } S80276D28Head;
@@ -39,35 +39,36 @@ extern void OSRestoreInterrupts(BOOL);
 void fn_80276D28(S80276D28 *self)
 {
     BOOL level = OSDisableInterrupts();
-    S80276D28Dev *dev = (S80276D28Dev *)self->p0;
+    S80276D28Head *head = (S80276D28Head *)self;
     int range;
     int limit;
 
-    if (dev == 0) {
+    if (self->p0 == 0) {
         OSRestoreInterrupts(level);
         return;
     }
-    dev->cur = (s16)self->cur;
-    range = (u16)(self->end - self->cur) / 0x60;
+    *(u16 *)(self->p0 + 0x92) = head->cur;
+    range = (self->end - head->cur) / 0x60;
     limit = range != 0 ? 1 : -1;
-    if ((s16)(range * 0x60) < (s16)(limit * 0x60)) {
-        dev->delta = (s16)range;
+    if ((s16)(self->end - (u16)(head->cur + range * 0x60)) <
+        (s16)(self->end - (u16)(head->cur + limit * 0x60))) {
+        *(s16 *)(self->p0 + 0x94) = (s16)range;
     } else {
-        dev->delta = (s16)limit;
+        *(s16 *)(self->p0 + 0x94) = (s16)limit;
     }
-    if ((s16)(self->cur + dev->delta * 0x60) < 0) {
-        dev->delta = (s16)(-((int)self->cur / 0x60));
-    } else if (self->cur + dev->delta * 0x60 > 0x7fff) {
-        dev->delta = (s16)((0x7fff - self->cur) / 0x60);
+    if ((s16)(head->cur + *(s16 *)(self->p0 + 0x94) * 0x60) < 0) {
+        *(s16 *)(self->p0 + 0x94) = (s16)(-((int)head->cur / 0x60));
+    } else if (head->cur + *(s16 *)(self->p0 + 0x94) * 0x60 > 0x7fff) {
+        *(s16 *)(self->p0 + 0x94) = (s16)((0x7fff - head->cur) / 0x60);
     }
-    if (dev->delta == 0 && self->fielda == 0) {
-        dev->cur = (s16)self->end;
+    if (*(s16 *)(self->p0 + 0x94) == 0 && head->fielda == 0) {
+        *(u16 *)(self->p0 + 0x92) = head->end;
     }
 
     self->flags = (self->flags & ~0x200U) | 0x100;
-    self->cur = dev->cur;
-    self->fielda = dev->delta;
-    dev->field1c = (self->flags | 0x100) | dev->field1c;
+    head->cur = *(u16 *)(self->p0 + 0x92);
+    head->fielda = *(s16 *)(self->p0 + 0x94);
+    head->field1c = head->field1c | (self->flags | 0x100);
     self->flags = 0;
 
     OSRestoreInterrupts(level);
