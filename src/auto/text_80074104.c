@@ -25,7 +25,7 @@ typedef struct Project {
 } Project;
 
 typedef struct {
-    int unk0;
+    Var *unk0;
     int unk4;
     int unk8;
     int unkC;
