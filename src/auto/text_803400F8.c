@@ -5,27 +5,18 @@
 static inline int is_heap_ptr(unsigned int v)
 {
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
-    if (!(((v & 0xffffff00) == 0x80000000u) || ((v & 0xfffffe00) == 0x7f000000u)))
+    if (!(v + 0x80000000u == 0 || (v & 0xfffffe00u) + 0x7f000000u == 0))
         b10 = 0;
-    if (b10) {
-        if (((v & 0xffffffe0) + 0x70000000u) == 0)
-            b9 = 0;
-    }
-    if (b9) {
-        if (((v & 0xffffff00) + 0x40000000u) == 0)
-            b8 = 0;
-    }
-    if (b8) {
-        if (((v & 0xfffffe00) + 0x3f000000u) == 0)
-            b7 = 0;
-    }
-    if (b7) {
-        if (((v & 0xffffffe0) + 0x30000000u) == 0)
-            b6 = 0;
-    }
-    if (b6) {
-        if (((v & 0xffffc000) + 0x20000000u) == 0)
-            b5 = 0;
+    if (b10 && ((v & 0xffffffe0u) + 0x70000000u) == 0) {
+        b9 = 0;
+    } else if (b9 && ((v & 0xffffff00u) + 0x40000000u) == 0) {
+        b8 = 0;
+    } else if (b8 && ((v & 0xfffffe00u) + 0x3f000000u) == 0) {
+        b7 = 0;
+    } else if (b7 && ((v & 0xffffffe0u) + 0x30000000u) == 0) {
+        b6 = 0;
+    } else if (b6 && ((v & 0xffffc000u) + 0x20000000u) == 0) {
+        b5 = 0;
     }
     return b5;
 }
@@ -54,7 +45,7 @@ extern "C" void fn_803400F8(char* self, int arg)
         virtual void Reset() = 0;
         virtual void SetMode(int) = 0;
     };
-    unsigned int state2[2];
+    int pad;
     unsigned int state[4];
     char* object;
     *(int*)(self + 4) = arg;
@@ -69,9 +60,10 @@ extern "C" void fn_803400F8(char* self, int arg)
     if (!is_heap_ptr((unsigned int)object))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804976A7, 0x5d, lbl_80497674, object);
     *(float*)(object + 0x54) = lbl_8055E5C0;
-    fn_8019F194(state2, 1, 0xff);
-    fn_80069040(object, state2);
+    fn_8019F194(state, 1, 0xff);
+    fn_80069040(object, state);
     *(unsigned char*)(self + 0x11f8) = 0;
     *(unsigned char*)(self + 0x11f9) = 0;
+    pad = 0;
 }
 #pragma cplusplus reset
