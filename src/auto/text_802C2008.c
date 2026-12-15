@@ -7,11 +7,10 @@ typedef struct {
     float z;
 } Vec3;
 
-void fn_802C18AC(char *self);
-
 extern void *lbl_80557568;
 void *fn_802322A0(void);
 void fn_802C18AC(char *self);
+void fn_802C18AC2(char *self, int reset);
 void *fn_8005631C(void *mgr, int id);
 int fn_802C26A4(char *self, unsigned char c);
 void fn_80232BEC(void *sw, int id, int v);
