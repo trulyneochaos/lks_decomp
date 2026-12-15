@@ -4,7 +4,8 @@
 
 typedef struct Node8010E744 Node8010E744;
 struct Node8010E744 {
-    char pad0[0xc];
+    char pad0[8];
+    Node8010E744 *next;
     short a;
     short b;
     short c;
