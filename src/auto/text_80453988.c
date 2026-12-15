@@ -306,8 +306,8 @@ int fn_804539D8(void* unused, int cmd, float* args)
     return 0;
 }
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void* obj);
-extern double __fsel(double, double, double);
 extern float fn_80457CCC(void *obj);
+static float __fsel_f32(float c, float a, float b) { return __builtin_fsel(c, a, b); }
 #pragma cplusplus on
 extern "C" double __fsel(double, double, double);
 #pragma fp_contract off
@@ -394,6 +394,8 @@ extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
 #pragma fp_contract off
 #pragma optimize_for_size on
+#pragma fp_relaxed on
+#pragma optimization_level 4
 int fn_80453E70(void *unused, float *out, int cmd, float *args)
 {
     unsigned char *a;
@@ -416,24 +418,23 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         e = *(float *)(a + 0x30);
         x = e + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
         {
-            float f0 = out[1];
-            float f6 = out[1];
-            float t0 = f0 - f6;
-            float f7 = out[0];
-            float f5 = out[2];
-            float t1 = f5 - f7;
-            out[1] = __fsel(t0, f6, f0);
-            out[0] = __fsel(t1, f7, f5);
-            out[2] = __fsel(t1, f5, f7);
-            out[3] = __fsel(t0, f0, f6);
+            float f1 = out[1];
+            float f2 = out[0];
+            float f3 = out[2];
+            float f4 = x - f1;
+            float f5 = f3 - f2;
+            out[1] = (float)__fsel((double)f4, (double)f1, (double)x);
+            out[0] = (float)__fsel((double)f5, (double)f2, (double)f3);
+            out[2] = (float)__fsel((double)f5, (double)f3, (double)f2);
+            out[3] = (float)__fsel((double)f4, (double)x, (double)f1);
         }
         return 3;
     case 9:
         a = *(unsigned char **)args;
         out[0] = *(float *)(a + 0x2c);
-        b = *(unsigned char **)args;
-        n = *(int *)(b + 0x58);
+        n = *(int *)(*(unsigned char **)args + 0x58);
         if (n > 0) {
+            b = *(unsigned char **)args;
             if (*(unsigned char *)(b + 0x43) != 0)
                 x = *(float *)(b + 0x44);
             else
@@ -447,16 +448,16 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         out[1] = *(float *)(a + 0x30);
         e = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
         {
-            float f0 = e;
-            float f6 = out[0];
             float f2 = out[1];
+            float f6 = out[0];
             float f4 = out[2];
-            float t1 = f4 - f6;
-            float t0 = f0 - f2;
-            out[0] = __fsel(t1, f6, f4);
-            out[2] = __fsel(t1, f4, f6);
-            out[1] = __fsel(t0, f2, f0);
-            out[3] = __fsel(t0, f0, f2);
+            float f0 = e;
+            float f1 = f4 - f6;
+            float f3 = e - f2;
+            out[0] = (float)__fsel((double)f1, (double)f6, (double)f4);
+            out[2] = (float)__fsel((double)f1, (double)f4, (double)f6);
+            out[1] = (float)__fsel((double)f3, (double)f2, (double)e);
+            out[3] = (float)__fsel((double)f3, (double)e, (double)f2);
         }
         return 1;
     }
