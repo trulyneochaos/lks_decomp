@@ -24,7 +24,4 @@ void fn_803277A8(float *out, float *m)
     out[6] = lbl_8055E4E0;
     out[7] = v;
 }
-static inline void fn_803277A8_sc(float *s, float *c, float a)
-{
-    fn_804514D0(s, c, lbl_8055E4E8 * a);
-}
+
