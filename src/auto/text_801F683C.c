@@ -51,22 +51,18 @@ public:
     virtual void pad2();
     virtual void pad3();
     virtual void pad4();
-    virtual void pad5();
-    virtual void pad6();
     virtual void f(Vec3_801F683C *);
 };
 #pragma cplusplus reset
 #pragma push
 #pragma cplusplus on
 #pragma force_active on
-int fn_801F683C(int *self)
+extern "C" int fn_801F683C(int *self)
 {
     int v;
     char buf[0x40];
     Vec3_801F683C vec;
-    void *obj;
-    void *o;
-    void *fn;
+    Obj801F683C *obj;
 
     if (self[0] == 0) {
         v = self[1];
@@ -82,14 +78,12 @@ int fn_801F683C(int *self)
         OSReport(lbl_80555040);
         v = 0;
     }
-    obj = (void *)fn_800B3E98(fn_800AEE70(), v);
+    obj = (Obj801F683C *)fn_800B3E98(fn_800AEE70(), v);
     if (obj == 0) {
         OSReport(lbl_80473910 + 0x2b, v);
     } else {
         fn_801813B0((char *)self + 8, &vec);
-        o = *(void **)((char *)obj + 0x10);
-        fn = *(void **)(*(int *)o + 0x1c);
-        ((void (*)(void *, Vec3_801F683C *))fn)(o, &vec);
+        ((Obj801F683C *)*(void **)((char *)obj + 0x10))->f(&vec);
     }
     return 1;
 }
