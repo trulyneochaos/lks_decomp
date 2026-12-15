@@ -44,6 +44,12 @@ typedef struct {
 extern float lbl_8055D04C;
 extern float lbl_8055D068;
 extern float lbl_8055D06C;
+static inline void PSVECSubtract(const Vec *a, const Vec *b, Vec *out)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
 #pragma pop
 
 // --- auto/text_802884C0.c
@@ -158,6 +164,51 @@ void fn_8028818C(void *a, void *mtx, void *p3, void *src, void *dst1, void *dst2
         *((float *)dst2) = zero;
         break;
     }
+}
+
+void fn_802882F0(Obj *self, Obj *a, Obj *p3, int p4, float *out)
+{
+    Vec v;
+    float mag;
+    float ang;
+    float d1, d2;
+
+    if (p4 == 0) {
+        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x94, lbl_8047C948 + 0x70, 0);
+    }
+    if (self->radius == lbl_8055D050) {
+        *out = lbl_8055D04C;
+        return;
+    }
+    v.x = p3->x - a->x;
+    v.y = p3->y - a->y;
+    v.z = p3->z - a->z;
+    mag = PSVECMag(&v);
+    if (mag > lbl_8055D050) {
+        float t = lbl_8055D04C / mag;
+        v.x *= t;
+        v.y *= t;
+        v.z *= t;
+    }
+    ang = (float)p3->unk1e * lbl_8055D068;
+    if (mag > lbl_8055D050) {
+        d1 = -(p3->x * a->x + p3->y * a->y + p3->z * a->z);
+        d2 = -(v.x * a->x + v.y * a->y + v.z * a->z);
+    } else {
+        d1 = -PSVECMag(&p3->x);
+        d2 = -PSVECMag(&a->x);
+    }
+    d1 *= ang;
+    d2 *= ang;
+    if (d2 > self->radius) {
+        *out = lbl_8055D050;
+        return;
+    }
+    if (d1 <= self->radius) {
+        *out = lbl_8055D06C;
+        return;
+    }
+    *out = (self->radius - d2) / (self->radius - d1);
 }
 
 void fn_80288B14(const V *src, float radius, float *angle, float *dist)
