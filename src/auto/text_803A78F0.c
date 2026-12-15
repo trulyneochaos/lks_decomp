@@ -1279,6 +1279,8 @@ int PSMTXInverse(const float (*a)[4], float (*b)[4]);
 #pragma pop
   extern float lbl_8055EF84;
   #pragma fp_contract off
+  #pragma push
+  #pragma fp_contract off
   typedef struct { float x, y, z, w; } Quaternion;
   extern float one_8055EF88;
   extern float lbl_8055EF8C;
