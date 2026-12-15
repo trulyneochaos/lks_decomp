@@ -27,6 +27,12 @@ struct exception {
     char what[1];
 };
 
+struct exc_block {
+    char pad1[6];
+    void *dest[3];
+    char pad2[4];
+};
+
 extern char lbl_80494044[];
 extern char lbl_804C7E60[];
 extern void fn_803C7660(void *a, void *b, void *c);
@@ -38,30 +44,43 @@ void fn_803C6F64(struct exception *self)
 {
     ThrowRecord *rec = *(ThrowRecord **)((char *)self + 0x14);
     CatchTable *ct;
+    char *p;
     long offset;
-    int i, x;
+    int i, x, y;
 
     unexpected__3stdFv();
+    x = 0;
+    p = *(char **)((char *)self + 0x24);
     for (i = 0; i < rec->count; i++) {
-        x = (signed char)__throw_catch_compare(lbl_80494044 + 0x0, rec->unk_04[i], &offset);
-        if (x) break;
+        if ((signed char)__throw_catch_compare(p, rec->unk_04[i], &offset) != 0) {
+            x = 1;
+            break;
+        }
     }
     if (x) {
         fn_803C7660(0, 0, 0);
     }
+    y = 0;
+    p = lbl_80494044;
     for (i = 0; i < rec->count; i++) {
-        x = (signed char)__throw_catch_compare(lbl_80494044 + 0x11, rec->unk_04[i], &offset);
-        if (x) break;
+        if ((signed char)__throw_catch_compare(p, rec->unk_04[i], &offset) != 0) {
+            y = 1;
+            break;
+        }
     }
-    if (x) {
-        fn_803C7660(lbl_80494044, lbl_804C7E60, lbl_80494044 + 0x11);
+    if (y) {
+        fn_803C7660(lbl_80494044 + 0x11, lbl_804C7E60, (void *)0x803C711C);
     }
+    y = 0;
+    p = lbl_80494044 + 0x37;
     for (i = 0; i < rec->count; i++) {
-        x = (signed char)__throw_catch_compare(lbl_80494044 + 0x37, rec->unk_04[i], &offset);
-        if (x) break;
+        if ((signed char)__throw_catch_compare(p, rec->unk_04[i], &offset) != 0) {
+            y = 1;
+            break;
+        }
     }
-    if (x) {
-        fn_803C7660(lbl_80494044, lbl_804C7E60, lbl_80494044 + 0x11);
+    if (y) {
+        fn_803C7660(lbl_80494044 + 0x11, lbl_804C7E60, (void *)0x803C711C);
     }
     fn_803C77A4(ct);
     terminate__3stdFv();
