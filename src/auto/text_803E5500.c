@@ -2098,6 +2098,7 @@ int SCFlushAsync(void (*callback)(int))
     OSRestoreInterrupts(en);
     return 0;
 }
+#pragma pop
 
 unsigned char SCGetAspectRatio(void);
 
