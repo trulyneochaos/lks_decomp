@@ -336,8 +336,10 @@ chk2:
 chk3:
     if (r9 != 0)
         goto chk4;
-    if ((a & 0xFF000000) == 0x40000000)
-        goto chk4;
+    if ((a & 0xFF000000) >= 0xC0000000) {
+        if ((a & 0xFF000000) == 0xC0000000 || (a & 0xFF800000) == 0xC1000000 || (a & 0xF8000000) == 0xD0000000)
+            goto chk4;
+    }
     r8 = 0;
 chk4:
     if (r8 != 0)
@@ -381,8 +383,8 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
-    unsigned char *colA = (unsigned char *)b;
-    unsigned char *colB = (unsigned char *)c;
+    unsigned char *mb = (unsigned char *)b;
+    unsigned char *mc = (unsigned char *)c;
     float v[3];
 
     fn_803770D4_check(a, 0x333, (const char *)0x80491764 + 0x475, a);
@@ -390,13 +392,13 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
     fn_803770D4_check(c, 0x335, (const char *)0x80491764 + 0x4dd, c);
     switch (*(unsigned char *)(self + 0x6c)) {
     case 0:
-        fn_803770D4_scale(colA, self);
-        fn_803770D4_scale(colB, self);
+        fn_803770D4_scale(mb, self);
+        fn_803770D4_scale(mc, self);
         break;
     case 1:
         if (*(float *)(self + 0x78) < lbl_8055ECB0) {
-            fn_803770D4_scale(colA, self);
-            fn_803770D4_scale(colB, self);
+            fn_803770D4_scale(mb, self);
+            fn_803770D4_scale(mc, self);
         } else {
             float mag;
 
@@ -406,13 +408,13 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
             v[2] -= *(float *)(self + 0x84);
             mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
-                fn_803770D4_scale(colA, self);
-                fn_803770D4_scale(colB, self);
+                fn_803770D4_scale(mb, self);
+                fn_803770D4_scale(mc, self);
             } else {
                 int it = (int)(lbl_8055ECB4 * mag / *(float *)(self + 0x78));
 
-                fn_803770D4_lerp(colA, self, it);
-                fn_803770D4_lerp(colB, self, it);
+                fn_803770D4_lerp(mb, self, it);
+                fn_803770D4_lerp(mc, self, it);
             }
         }
         break;
