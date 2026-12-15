@@ -11,8 +11,6 @@ extern void *lbl_80555040;
 extern int OSReport(const char *fmt, ...);
 extern void fn_801CBBC4(void);
 extern void fn_801CC128(int, int, int);
-static void test_crclr1(int x) {}
-static void test_crclr2(int x) {}
 
 static void repE5A58(char *buf)
 {
