@@ -4175,21 +4175,23 @@ char *fn_80434074(int id)
     unsigned int entry[4];
     char *mem;
     char *seq;
+    char *base;
     SeqSlot_t *slot;
 
+    base = *lbl_80554198;
     mem = 0;
-    if (ARCOpen(lbl_80554198 + 0x1434c, *((char **)lbl_804D21B0 + id), entry)) {
+    if (ARCOpen(base + 0x1434c, *((char **)lbl_804D21B0 + id), entry)) {
         mem = (char *)ARCGetStartAddrInMem(entry);
     }
     if (mem != 0) {
         seq = (char *)fn_80433BFC(id);
-        HBMSEQAddSequence(seq, mem, *(void **)(lbl_80554198 + 0x146b4), *(void **)(lbl_80554198 + 0x146b8), 0);
+        HBMSEQAddSequence(seq, mem, *(void **)(base + 0x146b4), *(void **)(base + 0x146b8), 0);
         HBMSEQSetState(seq, 1);
         *(int *)(seq + 0x2e28) = id;
         if (id == 0x17 || id == 4 || id == 0x19) {
-            slot = (SeqSlot_t *)(lbl_80554198 + 0x1433c);
+            slot = (SeqSlot_t *)(base + 0x1433c);
         } else {
-            slot = (SeqSlot_t *)(lbl_80554198 + 0x14334);
+            slot = (SeqSlot_t *)(base + 0x14334);
         }
         if (slot->next == 0) {
             slot->seq = seq;
@@ -4509,7 +4511,7 @@ extern void fn_8043469C(void (*)(void));
 void fn_80435E18(unsigned char *self)
 {
     void (*cb)(int, int);
-    float f3, f2, f1, f0;
+    float f0, f1, f2, f3;
 
     cb = *(void (**)(int, int))(*(unsigned char **)(self + 4) + 0x14);
     if (cb != 0) {
@@ -4549,40 +4551,47 @@ extern void GXSetTevColor(int, unsigned long);
 extern void GXBegin(int, int, int);
 extern float lbl_80495D10[];
 extern float lbl_80495D48[];
+typedef struct { unsigned char r, g, b, a; } GXColor80438080;
+
 void fn_80438080(unsigned char *self)
 {
     int i;
     unsigned char r;
     void *p;
+    GXColor80438080 col;
 
     fn_804349E4();
     p = *(void **)(self + 0x238);
     ((void (*)(void *, void *))(*(void ***)p)[10])(p, self + 0x258);
     if (*(int *)(*(unsigned char **)(self + 4) + 0x20) == 0) {
-        int offset = 0xc;
-        for (i = 0; i < 3; i++) {
-            p = *(void **)(self + offset + 0x230);
+        unsigned char *q;
+        i = 3;
+        q = self + 0xc;
+        do {
+            p = *(void **)(q + 0x230);
             ((void (*)(void *, void *))(*(void ***)p)[10])(p, self + 0x258);
-            offset -= 4;
-        }
+            i--;
+            q -= 4;
+        } while (i >= 0);
     }
     {
         int n = *(int *)(self + 0x454);
         int d = *(int *)(self + 0x458);
-        int v = n * 256;
-        r = (unsigned char)((v - n) / d);
+        r = (unsigned char)((n * 256 - n) / d);
     }
     fn_804349E4();
-    {
-        unsigned long col;
-        if (self[0x460] != 0) {
-            col = *(unsigned long *)(self + 0x461) & 0xffffff00 | r;
-        } else {
-            col = ((unsigned long)r << 24);
-        }
-        col <<= 8;
-        GXSetTevColor(1, col);
+    if (self[0x460] != 0) {
+        col.r = self[0x461];
+        col.g = self[0x462];
+        col.b = self[0x463];
+        col.a = r;
+    } else {
+        col.r = 0;
+        col.g = 0;
+        col.b = 0;
+        col.a = r;
     }
+    GXSetTevColor(1, *(unsigned long *)&col);
     GXBegin(0x80, 0, 4);
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
