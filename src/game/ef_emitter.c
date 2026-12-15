@@ -97,6 +97,7 @@ unsigned long fn_8036ECD8(char *self)
     unsigned short i;
     char *e;
     void *vt;
+    int a, b, c, d, f, g, h;
 
     if (*(unsigned short *)(self + 0xc8) >= 0x200) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x90, lbl_8049123C + 0xf);
@@ -105,13 +106,46 @@ unsigned long fn_8036ECD8(char *self)
     for (i = 0; i < count; i++) {
         e = entries[i];
         if (*(int *)(e + 0xc) == 1) {
-            vt = *(void **)(e + 0x1c);
-            (*(void (**)(char *))((char *)vt + 0xc))(e);
-            *(int *)(e + 0xc) = 2;
-            if (*(int *)(e + 0x10) == 0) {
-                (*(void (**)(char *))((char *)vt + 0x8))(e);
+            h = 1;
+            f = h;
+            g = h;
+            a = h;
+            b = h;
+            c = h;
+            d = h;
+            if ((unsigned)(((unsigned)e & 0xff000000) + 0x80000000) != 0) {
+                if ((unsigned)(((unsigned)e & 0xffff8000) + 0x7f000000) != 0) d = 0;
             }
-            total += 1;
+            if (d != 0) {
+                if ((unsigned)(((unsigned)e & 0xf8000000) + 0x70000000) != 0) c = 0;
+            }
+            if (c != 0) {
+                if ((unsigned)(((unsigned)e & 0xff000000) + 0x40000000) != 0) b = 0;
+            }
+            if (b != 0) {
+                if ((unsigned)(((unsigned)e & 0xffff8000) + 0x3f000000) != 0) a = 0;
+            }
+            if (a != 0) {
+                if ((unsigned)(((unsigned)e & 0xf8000000) + 0x30000000) != 0) g = 0;
+            }
+            if (g != 0) {
+                if ((unsigned)(((unsigned)e & 0xffffc000) + 0x20000000) != 0) f = 0;
+            }
+            if (f != 0) {
+            }
+            if (d == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x7f, lbl_8049123C + 0xc9, e);
+            }
+            if (*(int *)(e + 0xc) == 1) {
+                vt = *(void **)(e + 0x1c);
+                *(unsigned short *)(self + 0xd8) -= 1;
+                (*(void (**)(char *))((char *)vt + 0xc))(e);
+                *(int *)(e + 0xc) = 2;
+                if (*(int *)(e + 0x10) == 0) {
+                    (*(void (**)(char *))((char *)vt + 0x8))(e);
+                }
+                total += 1;
+            }
         }
     }
     return total;
@@ -211,6 +245,88 @@ float fn_80370708(void *self, const void *p, float f1, float f2, float f3)
 
 // --- auto/text_80370E3C.c
 #pragma push
+extern char lbl_804B0EF0[];
+extern char lbl_804B0EC4[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern unsigned short fn_8036CA04(void *, void *);
+extern void fn_80367E34(void *, int, int, int);
+extern void fn_80371924(char *);
+
+void fn_80370E3C(char *self)
+{
+    int num;
+    int numUndo;
+    int hadReset;
+
+    if ((*(unsigned int *)(self + 0x20) & 0x100) != 0) {
+        return;
+    }
+    if (*(int *)(self + 0xc) != 1) {
+        return;
+    }
+    if (*(int *)(self + 0xb4) != 0) {
+        return;
+    }
+    if (*(unsigned short *)(self + 0xde) != 0) {
+        return;
+    }
+    num = *(int *)(self + 0xe4);
+    if ((*(unsigned int *)(self + 0x20) & 4) == 0) {
+        if ((unsigned int)num >= *(unsigned short *)(self + 0x3c)) {
+            fn_8036CA04(*(void **)(self + 0xbc), self);
+            return;
+        }
+        numUndo = *(unsigned short *)(self + 0x3c);
+        if (num == 0) {
+            numUndo = 0;
+        }
+    } else {
+        if ((unsigned int)(num + 1) >= 0x10000) {
+            fn_8036CA04(*(void **)(self + 0xbc), self);
+            return;
+        }
+        numUndo = -1;
+    }
+    hadReset = 0;
+    {
+        int global = *(int *)(self + 0xb8);
+        int p = *(int *)(global + 4) + global;
+        int tracks;
+        unsigned short count;
+        unsigned short i;
+        unsigned short cur;
+
+        p = *(int *)(p + 8) + p;
+        tracks = p + *(unsigned short *)(p + 4) * 8;
+        count = *(unsigned short *)(tracks + 6);
+        cur = *(unsigned short *)(tracks + 4);
+        if (num == 0) {
+            i = 0;
+        } else {
+            i = *(unsigned short *)(self + 0xf8);
+        }
+        for (; i < count; i++) {
+            int e;
+            if (i >= cur) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804B0EF0, 0x2e1, lbl_804B0EC4);
+            }
+            e = ((int *)(tracks + 8))[i];
+            if (*(unsigned char *)(e + 4) & 8) {
+                continue;
+            }
+            if ((unsigned char)(*(unsigned char *)e + 0x55) > 1) {
+                continue;
+            }
+            fn_80367E34(self + 0x21 + *(unsigned char *)(e + 1), *(int *)(self + 0xe4), *(unsigned short *)(self + 0xea), numUndo);
+            if (*(unsigned char *)(e + 1) >= 0x70) {
+                hadReset = 1;
+            }
+        }
+    }
+    if (hadReset) {
+        fn_80371924(self);
+    }
+}
 
 #pragma pop
 
