@@ -24,7 +24,7 @@ extern float lbl_8055E7EC;
 extern float lbl_8055E7F0;
 extern char *fn_80059AB4(void);
 extern char *fn_80059E4C(void);
-extern char *fn_80095E60(int);
+extern char *fn_80095E60();
 extern void fn_8008A0DC(char *, float *);
 extern void fn_8008A0C0(char *, float *);
 extern void fn_80059BA8(float *, const float *, const float *);
