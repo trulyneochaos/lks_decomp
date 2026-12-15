@@ -42,9 +42,9 @@ extern char lbl_8049BE18[];
 extern char lbl_8049BDFC[];
 extern char lbl_8049BE48[];
 extern char lbl_8049BE2C[];
-extern char lbl_80555750[];
-extern char lbl_80555738[];
-extern char lbl_8055573C[];
+extern char *lbl_80555750;
+extern char *lbl_80555738;
+extern char *lbl_8055573C;
 extern void GXInitTlutObj(unsigned char *, void *, int, unsigned short);
 extern void fn_800F2654(void *);
 extern void fn_8007351C(void *, void *);
@@ -75,7 +75,7 @@ int fn_800F2478(F2478Obj *self, void *heap)
         if (*(F2478Entry **)((char *)self->unk_18 + off) == 0) {
             Panic(lbl_8049BE18, 0x2a, lbl_8049BDFC, lbl_80555750, lbl_8055573C);
         }
-        e = *(F2478Entry **)((char *)self->unk_18 + off);
+        e = tmp;
         if (*(int *)((char *)e + 0x10) != 0) {
             sp = (F2478Sprites *)((char *)e + *(int *)((char *)e + 0x10));
         } else {
