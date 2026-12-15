@@ -1,11 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma cplusplus on
 struct CDPMenuKingdomPlanDataBase;
-extern int GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv(struct CDPMenuKingdomPlanDataBase *self);
-extern char *GetListName__25CDPMenuKingdomPlanDataBaseFi(struct CDPMenuKingdomPlanDataBase *self, int index);
-extern char *GetListText__25CDPMenuKingdomPlanDataBaseFi(struct CDPMenuKingdomPlanDataBase *self, int index);
-extern char *GetListImage__25CDPMenuKingdomPlanDataBaseFi(struct CDPMenuKingdomPlanDataBase *self, int index);
+extern "C" int GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv(CDPMenuKingdomPlanDataBase *self);
+extern "C" char *GetListName__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase *self, int index);
+extern "C" char *GetListText__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase *self, int index);
+extern "C" char *GetListImage__25CDPMenuKingdomPlanDataBaseFi(CDPMenuKingdomPlanDataBase *self, int index);
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 extern void *fn_802CC0A0(void);
