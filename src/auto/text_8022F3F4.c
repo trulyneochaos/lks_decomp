@@ -45,10 +45,13 @@ void fn_8022F3F4(unsigned char *self)
     h = fn_8019BDF8();
     for (i = 0; i < *(unsigned int *)(self + 0xe0); i++) {
         if (fn_80238E18(h, i + 1) != 0) {
-            q = self + i * 0x1c + 0xfc;
+            q = self + i * 0x1c;
+            q += 0xfc;
             *q = 1;
         } else {
-            q = self + i * 0x1c + 0xfc;
+            q = self + i * 0x1c;
+            q += 0x100;
+            q -= 4;
             *q = 0;
         }
         if (*q != 0) {
