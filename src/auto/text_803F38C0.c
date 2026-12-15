@@ -1,4 +1,8 @@
 extern unsigned char _speakerVolume;
+extern char lbl_804CA128[];
+void BTM_SetPinType(int a, void *b, int c);
+void btsnd_hcic_read_buffer_size(unsigned char *p);
+void l2cu_device_reset(void);
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -2486,20 +2490,22 @@ int BTM_SetConnectability(unsigned short page_mode, unsigned short window, unsig
         scan_mode |= 2;
         if (window != *(unsigned short *)(p + 0x169c) || interval != *(unsigned short *)(p + 0x169e)) {
             r = GKI_getpoolbuf(2);
-            if (r == 0)
+            if (r != 0) {
+                *(unsigned short *)(p + 0x169c) = window;
+                *(unsigned short *)(p + 0x169e) = interval;
+                btsnd_hcic_write_pagescan_cfg(r, interval, window);
+            } else
                 return 3;
-            *(unsigned short *)(p + 0x169c) = window;
-            *(unsigned short *)(p + 0x169e) = interval;
-            btsnd_hcic_write_pagescan_cfg(r, interval, window);
         }
     }
     r = GKI_getpoolbuf(2);
-    if (r == 0)
+    if (r != 0) {
+        if (*(unsigned short *)(p + 0x1698) != 0)
+            scan_mode = (unsigned char)(scan_mode | 1);
+        *(unsigned short *)(p + 0x169a) = page_mode;
+        btsnd_hcic_write_scan_enable(r, scan_mode);
+    } else
         return 3;
-    if (*(unsigned short *)(p + 0x1698) != 0)
-        scan_mode = (unsigned char)(scan_mode | 1);
-    *(unsigned short *)(p + 0x169a) = page_mode;
-    btsnd_hcic_write_scan_enable(r, scan_mode);
     return 0;
 }
 
@@ -2622,6 +2628,77 @@ unsigned char* BTM_InqDbNext(unsigned char* p)
         e += 0x1c;
     }
     return 0;
+}
+
+void btm_inq_db_reset(void)
+{
+    unsigned char* b = btm_cb;
+    unsigned char t0;
+    unsigned short t1;
+    unsigned char t2;
+    unsigned char v;
+    unsigned char* p;
+    unsigned char* q;
+    unsigned int i;
+    void (*cb)(void*);
+
+    btu_stop_timer((int)(b + 0x16c4));
+    v = b[0x1848];
+    if (v != 0) {
+        b[0x1848] = 0;
+        if ((unsigned char)(v - 1) <= 1) {
+            cb = *(void (**)(void*))(b + 0x16b0);
+            if (cb != 0) {
+                t0 = 0;
+                cb(&t0);
+            }
+        }
+    }
+    if (b[0x16ae] & 1) {
+        btu_stop_timer((int)(b + 0x1680));
+        b[0x16ae] = 0;
+        memset(b + 0x16a8, 0, 6);
+        cb = *(void (**)(void*))(b + 0x167c);
+        if (cb != 0) {
+            t1 = 0xc;
+            cb(&t1);
+            *(void**)(b + 0x167c) = 0;
+        }
+    }
+    if (b[0x1844] != 0) {
+        cb = *(void (**)(void*))(b + 0x16b8);
+        b[0x1844] = 0;
+        if (cb != 0) {
+            t2 = 0xc;
+            cb(&t2);
+        }
+    }
+    q = btm_cb;
+    b[0x1847] = 0;
+    b[0x1845] = 0;
+    *(int*)(b + 0x16b4) = 0;
+    p = q + 0x16e4;
+    for (i = 0; i < 12; i++) {
+        if (p[0x1a] != 0) {
+            p[0x1a] = 0;
+            cb = *(void (**)(void*))(q + 0x16bc);
+            if (cb != 0) {
+                ((void (*)(void*, int))cb)(p + 8, 0);
+            }
+        }
+        p += 0x1c;
+    }
+    q = btm_cb;
+    if (*(void**)(q + 0x16dc) != 0) {
+        GKI_freebuf(*(void**)(q + 0x16dc));
+        *(void**)(q + 0x16dc) = 0;
+    }
+    *(unsigned short*)(q + 0x16e0) = 0;
+    *(unsigned short*)(q + 0x16e2) = 0;
+    *(unsigned short*)(b + 0x1698) = 0;
+    *(unsigned short*)(b + 0x169a) = 0;
+    *(unsigned short*)(b + 0x16a6) = 0;
+    *(unsigned short*)(b + 0x16a4) = 0;
 }
 
 #pragma opt_propagation reset
