@@ -2296,7 +2296,7 @@ unsigned char *bta_hh_find_cb(unsigned char *p_bda)
 }
 extern char lbl_804C9814[];
 #pragma push
-#pragma peephole off
+#pragma scheduling off
 unsigned char bta_hh_hdl_event_dummy(void) { return 0; }
 #pragma pop
 unsigned char bta_hh_hdl_event(unsigned char *p_msg)
