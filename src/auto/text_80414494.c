@@ -3204,8 +3204,8 @@ void WPADiCheckContInputs(int chan)
         screen = 1;
         *(long long *)(p_wpd + 0x8f0) = __OSGetSystemTime();
     } else if (_sleepTime > 0) {
-        long long t = __OSGetSystemTime();
-        if (OSTicksToSeconds(t - *(long long *)(p_wpd + 0x8f0)) > 60 * _sleepTime) {
+        int sec = (int)((long long)(__OSGetSystemTime() - *(long long *)(p_wpd + 0x8f0)) / *(long long *)0x800000f8);
+        if (sec > 60 * _sleepTime) {
             p_wpd = _wpdcb[chan];
             enable = OSDisableInterrupts();
             ch = *(int *)(p_wpd + 0x8bc);
@@ -4714,7 +4714,6 @@ typedef struct {
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
 
-extern void* _memcpy_call(void *, const void *, unsigned long);
 #pragma global_optimizer off
 #pragma optimize_for_size on
 #pragma opt_lifetimes off
