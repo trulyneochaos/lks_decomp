@@ -3577,6 +3577,46 @@ int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p) {
     return *(int*)(p + 0x24);
 }
 
+void drawLine___Q210homebutton3guiFfffffUcR8_GXColor(float, float, float, float, float, unsigned char *);
+void fn_8043245C(unsigned char *self)
+{
+    unsigned char *obj;
+    unsigned char *info;
+    unsigned char color[4];
+    float f;
+    float x;
+    float w, h;
+
+    obj = *(unsigned char **)(self + 0x28);
+    if (((int (*)(void *))(*(void ***)obj)[0x14])(obj) == 0)
+        return;
+    info = *(unsigned char **)(self + 0x2c);
+    color[0] = *((unsigned char *)lbl_804959C0 + 4);
+    color[1] = *((unsigned char *)lbl_804959C0 + 5);
+    color[2] = *((unsigned char *)lbl_804959C0 + 6);
+    color[3] = *((unsigned char *)lbl_804959C0 + 7);
+    f = *(float *)(info + 0x4c);
+    x = *(float *)(info + 0x50);
+    w = *(float *)(info + 0x90);
+    h = *(float *)(info + 0xa0);
+    if (*(unsigned char *)(self + 0x4) != 0) {
+        color[0] = 0;
+        color[2] = 0xff;
+    }
+    drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
+        w - f * lbl_804959C0[2], x - x * lbl_804959C0[2], w + f * lbl_804959C0[2], x - x * lbl_804959C0[2],
+        lbl_804959C0[0], color);
+    drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
+        w + f * lbl_804959C0[2], x - x * lbl_804959C0[2], w + f * lbl_804959C0[2], x + x * lbl_804959C0[2],
+        lbl_804959C0[0], color);
+    drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
+        w + f * lbl_804959C0[2], x + x * lbl_804959C0[2], w - f * lbl_804959C0[2], x + x * lbl_804959C0[2],
+        lbl_804959C0[0], color);
+    drawLine___Q210homebutton3guiFfffffUcR8_GXColor(
+        w - f * lbl_804959C0[2], x + x * lbl_804959C0[2], w - f * lbl_804959C0[2], x - x * lbl_804959C0[2],
+        lbl_804959C0[0], color);
+}
+
 unsigned char fn_804326FC(void *);
 int fn_80432708(int *);
 extern unsigned char fn_804326FC(void *);
@@ -3788,6 +3828,41 @@ void fn_80432B98(int *self)
     case -1:
         ((unsigned char *)self)[0x40] = 0;
         break;
+    }
+}
+
+void setKpad__Q210homebutton10ControllerFPC11HBMKPadDatab(unsigned char *self, unsigned char *data, int unused)
+{
+    if (*(unsigned char **)data == 0)
+        return;
+    if (unused == 0) {
+        *(float *)(self + 0x14) = *(float *)(data + 4);
+        *(float *)(self + 0x18) = *(float *)(data + 8);
+        return;
+    }
+    *(float *)(self + 8) = *(float *)(*(unsigned char **)data + 0x20);
+    *(float *)(self + 0xc) = *(float *)(*(unsigned char **)data + 0x24);
+    *(unsigned int *)(self + 0x10) = *(unsigned int *)(*(unsigned char **)data + 4);
+    *(unsigned int *)(self + 0x14) = *(unsigned int *)(*(unsigned char **)data + 0);
+    *(unsigned int *)(self + 0x18) = *(unsigned int *)(*(unsigned char **)data + 8);
+    if (*(unsigned char **)data == 0 || *(unsigned char *)(*(unsigned char **)data + 0x5c) != 2 || *(unsigned int *)(data + 0xc) != 2)
+        return;
+    {
+        unsigned int u0 = *(unsigned int *)(*(unsigned char **)data + 0x60);
+        unsigned int u1 = *(unsigned int *)(*(unsigned char **)data + 0x64);
+        unsigned int u2 = *(unsigned int *)(*(unsigned char **)data + 0x68);
+        if (u0 & 0x800) *(unsigned int *)(self + 0x14) |= 0x800;
+        if (u1 & 0x800) *(unsigned int *)(self + 0x10) |= 0x800;
+        if (u2 & 0x800) *(unsigned int *)(self + 0x18) |= 0x800;
+        if (u0 & 0x10) *(unsigned int *)(self + 0x14) |= 0x10;
+        if (u1 & 0x10) *(unsigned int *)(self + 0x10) |= 0x10;
+        if (u2 & 0x10) *(unsigned int *)(self + 0x18) |= 0x10;
+        if (u0 & 0x1000) *(unsigned int *)(self + 0x14) |= 0x1000;
+        if (u1 & 0x1000) *(unsigned int *)(self + 0x10) |= 0x1000;
+        if (u2 & 0x1000) *(unsigned int *)(self + 0x18) |= 0x1000;
+        if (u0 & 0x8000) *(unsigned int *)(self + 0x14) |= 0x8000;
+        if (u1 & 0x8000) *(unsigned int *)(self + 0x10) |= 0x8000;
+        if (u2 & 0x8000) *(unsigned int *)(self + 0x18) |= 0x8000;
     }
 }
 
@@ -4106,6 +4181,7 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
 }
 
 extern char *lbl_80554198;
+void *fn_80433BFC(int id);
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
@@ -4558,15 +4634,14 @@ void fn_80438080(unsigned char *self)
     int i;
     unsigned char r;
     void *p;
-    GXColor80438080 col;
+    union { GXColor80438080 c; unsigned long l; } col;
 
     fn_804349E4();
     p = *(void **)(self + 0x238);
     ((void (*)(void *, void *))(*(void ***)p)[10])(p, self + 0x258);
     if (*(int *)(*(unsigned char **)(self + 4) + 0x20) == 0) {
-        unsigned char *q;
+        unsigned char *q = self + 0xc;
         i = 3;
-        q = self + 0xc;
         do {
             p = *(void **)(q + 0x230);
             ((void (*)(void *, void *))(*(void ***)p)[10])(p, self + 0x258);
@@ -4574,26 +4649,18 @@ void fn_80438080(unsigned char *self)
             q -= 4;
         } while (i >= 0);
     }
-    {
-        int n = *(int *)(self + 0x454);
-        int d = *(int *)(self + 0x458);
-        r = (unsigned char)((n * 256 - n) / d);
-    }
+    r = (unsigned char)((*(int *)(self + 0x454) * 256 - *(int *)(self + 0x454)) / *(int *)(self + 0x458));
     fn_804349E4();
-    GXSetTevColor(1, 0);
     if (self[0x460] != 0) {
-        col.r = self[0x461];
-        col.g = self[0x462];
-        col.b = self[0x463];
-        col.a = r;
-        GXSetTevColor(1, *(unsigned long *)&col);
+        col.c.r = self[0x461];
+        col.c.g = self[0x462];
+        col.c.b = self[0x463];
+        col.c.a = r;
     } else {
-        col.r = 0;
-        col.g = 0;
-        col.b = 0;
-        col.a = r;
-        GXSetTevColor(1, *(unsigned long *)&col);
+        col.l = 0;
+        col.c.a = r;
     }
+    GXSetTevColor(1, col.l);
     GXBegin(0x80, 0, 4);
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
     *(volatile float *)0xCC008000 = lbl_80495D10[0];
