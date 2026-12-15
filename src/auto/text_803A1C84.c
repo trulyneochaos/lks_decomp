@@ -1226,6 +1226,82 @@ void OSExitThread(void *thread)
     OSRestoreInterrupts(enabled);
 }
 
+void OSCancelThread(void *thread_)
+{
+    char *thread = (char *)thread_;
+    int enabled = OSDisableInterrupts();
+
+    switch (*(unsigned short *)(thread + 0x2c8)) {
+    case 1:
+        if (*(int *)(thread + 0x2cc) <= 0)
+            UnsetRun(thread);
+        break;
+    case 2:
+    case 3:
+        RunQueueHint_80557DD4 = 1;
+        break;
+    case 4:
+        {
+            char *next = *(char **)(thread + 0x2e0);
+            char *prev = *(char **)(thread + 0x2e4);
+            if (next == 0)
+                *(char **)(*(char **)(thread + 0x2dc) + 4) = prev;
+            else
+                *(char **)(next + 0x2e4) = prev;
+            if (prev == 0)
+                **(char ***)(thread + 0x2dc) = next;
+            else
+                *(char **)(prev + 0x2e0) = next;
+            *(char **)(thread + 0x2dc) = 0;
+            if (*(int *)(thread + 0x2cc) <= 0) {
+                char *owner = *(char **)(thread + 0x2f0);
+                if (owner != 0) {
+                    char *o = *(char **)(owner + 8);
+                    if (*(int *)(o + 0x2cc) <= 0) {
+                        int priority = *(int *)(o + 0x2d4);
+                        char *mutex = *(char **)(o + 0x2f4);
+                        while (mutex != 0) {
+                            char *t = *(char **)mutex;
+                            if (t != 0 && *(int *)(t + 0x2d0) < priority)
+                                priority = *(int *)(t + 0x2d0);
+                            mutex = *(char **)(mutex + 0x10);
+                        }
+                        if (priority != *(int *)(o + 0x2d0))
+                            if (SetEffectivePriority(o, priority) == 0)
+                                goto done;
+                    }
+                }
+            }
+        }
+        break;
+    default:
+        goto done;
+    }
+
+    OSClearContext(thread);
+    if (*(unsigned short *)(thread + 0x2ca) & 1) {
+        char *next = *(char **)(thread + 0x2fc);
+        char *prev = *(char **)(thread + 0x300);
+        if (next == 0)
+            *(char **)0x800000E0 = prev;
+        else
+            *(char **)(next + 0x300) = prev;
+        if (prev == 0)
+            *(char **)0x800000DC = next;
+        else
+            *(char **)(prev + 0x2fc) = next;
+        *(unsigned short *)(thread + 0x2c8) = 0;
+    } else {
+        *(unsigned short *)(thread + 0x2c8) = 8;
+    }
+    __OSUnlockAllMutex(thread);
+    OSWakeupThread(thread + 0x2e8);
+    if (RunQueueHint_80557DD4 != 0)
+        SelectThread(0);
+done:
+    OSRestoreInterrupts(enabled);
+}
+
 void OSSleepThread(void *queue)
 {
     char *cur;
@@ -1444,6 +1520,7 @@ int NWC24SuspendScheduler(void);
 int fn_803A4C34(int param_1, void* param_2);
 #pragma optimize_for_size reset
 int fn_803A4E7C(int value, void* out);
+typedef unsigned int u32;
 
 extern unsigned int spinUpValue;
 extern char lbl_804BFE48[];
