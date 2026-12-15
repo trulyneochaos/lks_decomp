@@ -387,6 +387,39 @@ extern "C" void fn_80306FE8(char *self)
             obj->unk24();
     }
 }
+
+extern "C" int __fpclassifyf(float);
+extern "C" void fn_80307138(char *self, float x)
+{
+    int i;
+    int ok7 = 1, ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1;
+    int okf;
+    unsigned int r = (unsigned int)self;
+    unsigned int region = r & 0xff000000;
+    if (region != 0x80000000 && (r & 0xff800000) != 0x81000000)
+        ok2 = 0;
+    if (!ok2 && (r & 0xf8000000) != 0x90000000)
+        ok3 = 0;
+    if (!ok3 && region != 0xc0000000)
+        ok4 = 0;
+    if (!ok4 && (r & 0xff800000) != 0xc1000000)
+        ok5 = 0;
+    if (!ok5 && (r & 0xf8000000) != 0xd0000000)
+        ok6 = 0;
+    if (!ok6 && (r & 0xffffc000) != 0xe0000000)
+        ok7 = 0;
+    if (!ok7)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x111, lbl_8048A4CF + 0x12, self);
+    okf = (__fpclassifyf(x) > 2 && __fpclassifyf(x) != 1);
+    if (!okf)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x112, lbl_8048A4CF + 0x297, x);
+    for (i = 0; i < *(int *)(self + 0x18); ++i) {
+        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        if (obj)
+            (*(void (**)(unsigned char *, float))((char *)*(void **)obj + 0x1c))(obj, x);
+    }
+}
+
 #pragma cplusplus reset
 #pragma pop
 extern float lbl_8055E3C0;
@@ -449,6 +482,59 @@ float fn_803075E4(unsigned char *self)
     }
     return lbl_8055E3C4;
 }
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern int fn_80305BC0(int *self, int index);
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+int fn_80307738(unsigned char *self, int *res)
+{
+    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
+    unsigned int r = (unsigned int)self;
+    unsigned int region = r & 0xff000000;
+    int i;
+    int ret = 0;
+    if (region != 0x80000000 && (r & 0xff800000) != 0x81000000)
+        ok1 = 0;
+    if (!ok1 && (r & 0xf8000000) != 0x90000000)
+        ok2 = 0;
+    if (!ok2 && region != 0xc0000000)
+        ok3 = 0;
+    if (!ok3 && (r & 0xff800000) != 0xc1000000)
+        ok4 = 0;
+    if (!ok4 && (r & 0xf8000000) != 0xd0000000)
+        ok5 = 0;
+    if (!ok5 && (r & 0xffffc000) != 0xe0000000)
+        ok6 = 0;
+    if (!ok6)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x14f, lbl_8048A4CF + 0x12, self);
+    if (*res == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x150, lbl_8048A4CF + 0x312);
+    for (i = 0; i < *(int *)(self + 0x18); ++i) {
+        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        if (obj) {
+            int found = ((int (*)(unsigned char *, int *))(*(void ***)obj)[0xc])(obj, res);
+            if (!ret) {
+                if (found)
+                    ret = 1;
+                else {
+                    unsigned int j;
+                    for (j = 0; j < (unsigned int)*(int *)(self + 0x10); ++j) {
+                        if (fn_80305BC0((int *)obj, j))
+                            ((unsigned short *)(*(void **)(self + 0x14)))[j] = i;
+                    }
+                }
+            }
+        }
+    }
+    ((void (*)(unsigned char *, int, int))SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb)(self, 4, 1);
+    return ret;
+}
+#pragma pop
+
 extern void fn_80305D14(unsigned char *self);
 void fn_80305D14(unsigned char *self);
 void fn_80307930(unsigned char *self)
@@ -614,6 +700,42 @@ float fn_80309178(unsigned char *self)
     }
 }
 
+#pragma cplusplus on
+void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo)
+{
+    unsigned long q = (unsigned long)self;
+    bool b5 = true;
+    bool b6 = true;
+    bool b7 = true;
+    bool b8 = true;
+    bool b9 = true;
+    bool b10 = true;
+    unsigned long hi = q & 0xFF000000;
+    if (hi != 0x80000000 && (q & 0xFF800000) != 0x81000000) b10 = false;
+    if (!b10 && (q & 0xF8000000) != 0x90000000) b9 = false;
+    if (!b9 && hi != 0xC0000000) b8 = false;
+    if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = false;
+    if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = false;
+    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = false;
+    if (!b5) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x313, lbl_8048A4CF + 0x12, self);
+    }
+    if (task == 0x10002 || task == 0x10004) {
+        (*(void (**)(struct AnmTexSrt_G3dProcArgs *))(*(void ***)self + 0x24))(self);
+    } else if (task == 8) {
+        if (*(void **)((char *)self + 4) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x31f, lbl_8048A4CF + 0x386, self);
+            *(void **)((char *)self + 4) = 0;
+        }
+    } else if (task != 0x1000a) {
+    } else {
+        if (*(void **)((char *)self + 4) != 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x326, lbl_8048A4CF + 0x3a8, self);
+        }
+    }
+}
+#pragma cplusplus reset
+
 extern char lbl_804AE62C[];
 extern char lbl_804AE612[];
 extern char lbl_804AE608[];
@@ -744,6 +866,7 @@ struct AnmTexSrt_G3dProcArgs {
 };
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
+extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo);
 void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsigned int param, void *pInfo);
 #pragma cplusplus reset
 #pragma pop
