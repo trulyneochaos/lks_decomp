@@ -154,13 +154,13 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char 
 #pragma cplusplus on
 extern "C" bool fn_80306280(void *p)
 {
-    if (p == 0 || ((unsigned long)p & 0xFF000000u) != 0x7F000000u ||
-        ((unsigned long)p & 0xFF000000u) != 0x7E000000u ||
-        ((unsigned long)p & 0xFF000000u) != 0x70000000u ||
-        ((unsigned long)p & 0xFF000000u) != 0x40000000u ||
-        ((unsigned long)p & 0xFF000000u) != 0x3F000000u ||
-        ((unsigned long)p & 0xFF000000u) != 0x30000000u ||
-        ((unsigned long)p & 0xFF000000u) != 0x20000000u) {
+    if ((((u32)p & 0xFF000000) != 0x7F000000) &&
+        (((u32)p & 0xFF000000) != 0x7E000000) &&
+        (((u32)p & 0xF8000000) != 0x70000000) &&
+        (((u32)p & 0xFF000000) != 0x40000000) &&
+        (((u32)p & 0xFF000000) != 0x3F000000) &&
+        (((u32)p & 0xF8000000) != 0x30000000) &&
+        (((u32)p & 0xFFC00000) != 0x20000000)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x79, lbl_8048A4CF + 0x12, p);
     }
     if (!(*(bool (*)(void *))((char *)*(void **)p + 0x18))(p)) {
@@ -255,8 +255,6 @@ void* dtor_80306738(void* p)
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
 #pragma pop
 void fn_80306EA8(unsigned char *self)
 {
