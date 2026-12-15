@@ -18,6 +18,12 @@ void *dtor_80315E2C(void *self, int deleting)
 }
 #pragma pop
 
+typedef struct {
+    unsigned short pad;
+    unsigned short pad2;
+    void *flags;
+} TmpLightEntry;
+
 // --- auto/text_80315E6C.c
 #pragma push
 extern char lbl_8048BAC0[];
