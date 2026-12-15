@@ -15,6 +15,9 @@ extern char lbl_804A9274[], lbl_804A9250[], lbl_804A9214[], lbl_804A91F0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
+extern char lbl_8047ACF8[], lbl_804A92D4[], lbl_804A92B0[];
+extern void *MEMAllocFromFrmHeapEx(void *, int, int);
+extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, int *, void *);
 extern void MEMFreeToFrmHeap(void *, int);
 extern void MEMDestroyFrmHeap(void *);
 
