@@ -652,16 +652,6 @@ typedef struct OSSramControl {
 } OSSramControl;
 
 extern OSSramControl Scb_804F10A0;
-typedef struct {
-    unsigned char pad0[0x14];
-    unsigned char sram[0x30];
-    unsigned short wirelessId;
-    unsigned char pad1[8];
-    unsigned offset;
-    int interruptLevel;
-    int locked;
-    int sync;
-} OSSramControlRaw;
 void UnlockSram(int, int);
 int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int);
