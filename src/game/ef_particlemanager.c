@@ -3,7 +3,6 @@
 
 // --- auto/text_803739C8.c
 #pragma push
-#pragma use_lmw_stmw on
 static inline int fn_803739C8_check(unsigned int a)
 {
     int r5 = 1;
