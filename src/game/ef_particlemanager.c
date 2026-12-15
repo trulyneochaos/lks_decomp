@@ -86,8 +86,10 @@ static inline int fn_80373B98_check(void *p, int line)
     r4 = 0;
 ok:
     t = r4 + r5 + r6 + r7 + r8 + r9;
-    return t;
+    if (r4 != 0)
+        return r4;
     Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x44, lbl_80491764 + 0x17, (void *)a);
+    return 0;
 }
 
 extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
