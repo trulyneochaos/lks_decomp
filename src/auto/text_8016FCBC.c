@@ -17,16 +17,16 @@ extern char lbl_804DE6B8[];
 extern float lbl_8055AEA4;
 extern float lbl_8055AEA8;
 extern void *fn_80095E60(void *);
-extern void fn_80058E50(void *, float *);
-extern void fn_80058C0C(void *, int);
-extern void fn_800591A4(void *, float *);
-extern void fn_80059070(void *, float *);
-extern void fn_80095A38(void *, void *, int);
-extern void fn_800592C4(void *, float);
-extern void fn_80058E8C(void *, float *);
-extern void fn_80058F20(void *, float *);
-extern void fn_80183674(void *, float *);
-extern void fn_8018354C(void *, float *);
+extern void fn_80058E50();
+extern void fn_80058C0C();
+extern void fn_800591A4();
+extern void fn_80059070();
+extern void fn_80095A38();
+extern void fn_800592C4();
+extern void fn_80058E8C();
+extern void fn_80058F20();
+extern void fn_80183674();
+extern void fn_8018354C();
 extern void fn_80183F00(void *, float);
 int fn_8016FCBC(char *self, int arg)
 {
