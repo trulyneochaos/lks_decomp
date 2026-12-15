@@ -1616,6 +1616,7 @@ void hcisu_h2_usb_cback(int a, signed char b)
 }
 
 unsigned short UUSB_Write(int, unsigned char *, unsigned short, void *);
+void GKI_enqueue(void *, void *);
 void hcisu_h2_send_msg_now(void *cb, int msg)
 {
     typedef struct { unsigned short event, len, offset, layer; } H;
