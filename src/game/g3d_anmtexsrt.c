@@ -685,7 +685,7 @@ float fn_80309064(unsigned char *self)
 
 #pragma inline_depth off
 extern float lbl_8055E3C0, lbl_80556A68;
-void fn_803098DC(unsigned char *self);
+
 float fn_80309178(unsigned char *self)
 {
     float v;
