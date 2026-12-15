@@ -215,8 +215,6 @@ void fn_8027A8E8(int* s) {
 
 // --- auto/text_8027ACB4.c
 #pragma push
-#pragma cplusplus on
-#pragma cplusplus reset
 typedef struct VT8027ACB4 {
     void (*f0)(void);
     void (*f4)(void);
