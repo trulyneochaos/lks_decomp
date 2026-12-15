@@ -2,17 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 struct Obj;
+typedef void *(*ObjGetFn)(struct Obj *, int, int);
+typedef void *(*ObjGet2Fn)(struct Obj *, char *, int, int);
 struct ObjVt {
     void *pad[4];
-    void *(*get)(struct Obj *, int, int);
+    ObjGetFn get;
     void *pad2[7];
-    void *(*get2)(struct Obj *, int, int);
-};
-
-struct Obj {
-    void *vtable; /* 0x0 */
-    char pad4[0x7c];
-    char inner[0x3c0]; /* 0x80 */
+    ObjGet2Fn get2;
 };
 
 
