@@ -13,7 +13,6 @@ struct G3dChild {
     virtual void unk20() = 0;
     virtual void unk24() = 0;
     virtual void unk28(float) = 0;
-    virtual void unk2C() = 0;
 };
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
