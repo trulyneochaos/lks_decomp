@@ -14,3 +14,43 @@ extern void OSReport(const char *fmt, ...);
 extern void *fn_800AEE70(void);
 extern void *fn_800B4654(void *self, unsigned int id);
 extern void fn_8011FB9C(void *a, int b);
+
+int fn_801EEDE4(void *self)
+{
+    unsigned int a;
+    void *b;
+    char buf[64];
+    void *names[4];
+
+    if (*(int *)self == 0) {
+        a = *(unsigned int *)((char *)self + 0x4);
+    } else {
+        *(T4_801EEDE4 *)names = *(T4_801EEDE4 *)lbl_80473548;
+        sprintf(buf, lbl_8049D6D8, names[*(int *)self], names[1]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        a = 0;
+    }
+    if (*(int *)((char *)self + 0x8) == 0) {
+        b = *(void **)((char *)self + 0xc);
+    } else {
+        *(T4_801EEDE4 *)names = *(T4_801EEDE4 *)lbl_80473548;
+        sprintf(buf + 64, lbl_8049D6D8, names[*(int *)((char *)self + 0x8)], names[1]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf + 64);
+        }
+        OSReport(lbl_8049D6C8, buf + 64);
+        OSReport(lbl_80555040);
+        b = 0;
+    }
+    if (fn_800B4654(fn_800AEE70(), a) == 0) {
+        OSReport(lbl_80473558 + 0x65);
+        return 0;
+    }
+    fn_8011FB9C(b, 0);
+    return 1;
+}
+typedef struct { void *p[4]; } T4;
