@@ -43,16 +43,10 @@ typedef struct {
 } CopyBuf;
 
 #pragma cplusplus on
-class Nw4rPaneType {
-public:
-    virtual void s0();
-    static Nw4rPaneType *type();
-};
-extern "C" Nw4rPaneType *lbl_80554218;
+extern "C" char lbl_80554218[];
 class LayoutObj {
 public:
-    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
-    Nw4rPaneType *type();
+    virtual void s08(); virtual void s0C(); virtual LayoutObj *s10(); virtual void s14();
 };
 class Returned {
 public:
@@ -742,20 +736,20 @@ void fn_80441B3C(void *self, int a, int b)
     unsigned char *p = (unsigned char *)self;
     unsigned char *q;
     unsigned int w;
-    long c;
+    short c;
     int i;
 
     if (a < 0x10) {
+        if (a < 0) return;
         if (a < 4) {
-            if (a < 0) return;
-            if (((*(unsigned int *)(p + 0x50) >> 8) & 1) == 0) return;
-            w = *(unsigned int *)(p + 0x4c);
-            q = (unsigned char *)((w >> 4 & 0xf) * 0x14
-                + ((w << 14) >> 26) + ((w << 9) >> 23)
-                + ((w << 26) >> 29) + *(unsigned int *)(p + 0x58)
-                + (w >> 28) * 0x1c);
-            c = (short)b;
-            if (c < 0) c = 0;
+            if ((((unsigned int *)(p + 0x50))[0] >> 8 & 1) < 1) return;
+            w = ((unsigned int *)(p + 0x4c))[0];
+            q = (unsigned char *)((((w & 0xf) << 14) >> 0x1a) * 0x14
+                + ((w >> 4 & 0xf) * 0x14)
+                + ((w >> 28) * 0x1c));
+            q = q + ((w << 26) >> 29) + ((w << 14) >> 26) + ((w << 9) >> 23)
+                + ((unsigned int *)(p + 0x58))[0];
+            c = (short)((b < 0) ? 0 : b);
             if (c > 0xff) c = 0xff;
             switch (a & 3) {
             case 0: q[0] = c; break;
@@ -764,10 +758,9 @@ void fn_80441B3C(void *self, int a, int b)
             case 3: q[3] = c; break;
             }
         } else {
-            i = (a - 4) >> 2;
-            c = (short)b;
-            if (c < 0) c = 0;
+            c = (short)((b < 0) ? 0 : b);
             if (c > 0xff) c = 0xff;
+            i = (a - 4) >> 2;
             switch (a & 3) {
             case 0: ((short *)(p + 0x58))[i * 4] = c; break;
             case 1: ((short *)(p + 0x58))[i * 4 + 1] = c; break;
@@ -777,10 +770,9 @@ void fn_80441B3C(void *self, int a, int b)
         }
     } else {
         if (a >= 0x20) return;
-        i = (a - 0x10) >> 2;
-        c = (short)b;
-        if (c < 0) c = 0;
+        c = (short)((b < 0) ? 0 : b);
         if (c > 0xff) c = 0xff;
+        i = (a - 0x10) >> 2;
         switch (a & 3) {
         case 0: p[0x40 + i * 4] = c; break;
         case 1: p[0x40 + i * 4 + 1] = c; break;
