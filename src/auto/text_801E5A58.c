@@ -22,10 +22,45 @@ struct unkDataE5A58 {
 
 static void fmtE5A58(char *buf, int idx)
 {
-    sprintf(buf, lbl_8049D6D8, lbl_804734A0[idx]);
+    char *tbl[4];
+    tbl[0] = lbl_804734A0[0];
+    tbl[1] = lbl_804734A0[1];
+    tbl[2] = lbl_804734A0[2];
+    tbl[3] = lbl_804734A0[3];
+    sprintf(buf, lbl_8049D6D8, tbl[idx]);
     if (lbl_805575D8) {
         lbl_805575D8(lbl_805575DC, buf);
     }
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
+}
+
+int fn_801E5A58(struct unkDataE5A58 *d)
+{
+    char buf1[0x40];
+    char buf2[0x40];
+    char buf3[0x40];
+    int a, b, c;
+
+    if (d->x0 == 0) {
+        a = d->x4;
+    } else {
+        fmtE5A58(buf1, d->x0);
+        a = 0;
+    }
+    if (d->x8 == 0) {
+        b = d->xc;
+    } else {
+        fmtE5A58(buf2, d->x8);
+        b = 0;
+    }
+    if (d->x10 == 0) {
+        c = d->x14;
+    } else {
+        fmtE5A58(buf3, d->x10);
+        c = 0;
+    }
+    fn_801CBBC4();
+    fn_801CC128(a, b, c);
+    return 1;
 }
