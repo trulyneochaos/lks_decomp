@@ -185,5 +185,11 @@ float fn_8030B414(unsigned char *self)
 
 // --- auto/text_8030C050.c
 #pragma push
-
+typedef struct Res_8030C050 {
+    u32 front;
+    u8 pad[0x0c];
+    u32 flags;
+    u32 numFrames;
+    unsigned short *constFlags;
+} Res_8030C050;
 #pragma pop
