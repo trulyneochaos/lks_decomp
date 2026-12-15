@@ -684,29 +684,23 @@ void fn_80442D7C(float *dst, char *self, unsigned int index)
 
 extern char lbl_804D3268[];
 extern char *strncpy(char *, const char *, unsigned int);
+extern float *lbl_80495DE8p;
 extern "C" void *fn_80442E8C(char *self, char *config)
 {
-    char *node1;
-    char *node2;
     float zero;
-    unsigned char v;
+    float f1, f2, f3, f4, f5, f6, f7, f8, f9, f10;
+    unsigned char v1, v2, v3;
 
     zero = lbl_80495DE8;
-    node1 = self + 0x14;
-    node2 = self + 0x20;
-    *(int *)(self + 0x14) = 0;
-    *(int *)(self + 0x18) = 0;
-    *(int *)(self + 0x20) = 0;
-    *(int *)(self + 0x24) = 0;
     *(int *)(self + 0x4) = 0;
     *(int *)(self + 0x8) = 0;
-    *(void **)self = lbl_804D3268;
     *(int *)(self + 0x10) = 0;
-    *(char **)(self + 0x14) = node1;
-    *(char **)(self + 0x18) = node1;
+    *(void **)self = lbl_804D3268;
+    *(char **)(self + 0x14) = self + 0x14;
+    *(char **)(self + 0x18) = self + 0x14;
     *(int *)(self + 0x1c) = 0;
-    *(char **)(self + 0x20) = node2;
-    *(char **)(self + 0x24) = node2;
+    *(char **)(self + 0x20) = self + 0x20;
+    *(char **)(self + 0x24) = self + 0x20;
     *(float *)(self + 0x4c) = zero;
     *(float *)(self + 0x50) = zero;
     *(int *)(self + 0xc) = 0;
@@ -715,20 +709,31 @@ extern "C" void *fn_80442E8C(char *self, char *config)
     *(unsigned char *)(self + 0xcc) = *(unsigned char *)(config + 0x9);
     strncpy(self + 0xb4, config + 0xc, 0x10);
     strncpy(self + 0xc4, config + 0x1c, 8);
-    *(float *)(self + 0x2c) = *(float *)(config + 0x24);
-    *(float *)(self + 0x30) = *(float *)(config + 0x28);
-    *(float *)(self + 0x34) = *(float *)(config + 0x2c);
-    *(float *)(self + 0x38) = *(float *)(config + 0x30);
-    *(float *)(self + 0x3c) = *(float *)(config + 0x34);
-    *(float *)(self + 0x40) = *(float *)(config + 0x38);
-    *(float *)(self + 0x44) = *(float *)(config + 0x3c);
-    *(float *)(self + 0x48) = *(float *)(config + 0x40);
-    v = *(unsigned char *)(config + 0x8);
-    *(float *)(self + 0x4c) = *(float *)(config + 0x44);
-    *(float *)(self + 0x50) = *(float *)(config + 0x48);
-    *(unsigned char *)(self + 0xcd) = *(unsigned char *)(config + 0xa);
-    *(unsigned char *)(self + 0xce) = *(unsigned char *)(config + 0xa);
-    *(unsigned char *)(self + 0xcf) = v;
+    v1 = *(unsigned char *)(config + 0xa);
+    f1 = *(float *)(config + 0x24);
+    f2 = *(float *)(config + 0x28);
+    f3 = *(float *)(config + 0x2c);
+    f4 = *(float *)(config + 0x30);
+    f5 = *(float *)(config + 0x34);
+    f6 = *(float *)(config + 0x38);
+    f7 = *(float *)(config + 0x3c);
+    f8 = *(float *)(config + 0x40);
+    f9 = *(float *)(config + 0x44);
+    f10 = *(float *)(config + 0x48);
+    v2 = *(unsigned char *)(config + 0x8);
+    *(float *)(self + 0x2c) = f1;
+    *(float *)(self + 0x30) = f2;
+    *(float *)(self + 0x34) = f3;
+    *(float *)(self + 0x38) = f4;
+    *(float *)(self + 0x3c) = f5;
+    *(float *)(self + 0x40) = f6;
+    *(float *)(self + 0x44) = f7;
+    *(float *)(self + 0x48) = f8;
+    *(float *)(self + 0x4c) = f9;
+    *(float *)(self + 0x50) = f10;
+    *(unsigned char *)(self + 0xcd) = v1;
+    *(unsigned char *)(self + 0xce) = v1;
+    *(unsigned char *)(self + 0xcf) = v2;
     return self;
 }
 
