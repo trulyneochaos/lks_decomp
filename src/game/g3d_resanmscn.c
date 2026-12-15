@@ -76,6 +76,7 @@ void *fn_80066E50(void *, void *);
 struct S_8032DEE4 {
     int a[0x10];
 };
+typedef struct S_8032DEE4 S_8032DEE4;
 #pragma pop
 
 // --- auto/text_8032E084.c
