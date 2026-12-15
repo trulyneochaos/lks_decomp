@@ -103,7 +103,7 @@ void fn_80301450(unsigned char *self)
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x4d, lbl_80489DFF + 0x12, (const char *)self);
     for (i = 0; i < ((int *)self)[4]; i++) {
-        ((unsigned short *)((unsigned long *)self)[5])[i] = 0x8000;
+        ((unsigned short *)((char *)(((unsigned int *)self)[5]) + i * 2))[0] = 0x8000;
     }
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
@@ -505,8 +505,7 @@ float fn_80304500(unsigned char *self)
     return ((float *)(self + 0x18))[0];
 }
 
-extern int __fpclassifyf(float);
-int __fpclassifyf(float);
+extern "C" int __fpclassifyf(float);
 void fn_80304614(unsigned char *self, float f)
 {
     unsigned long v = (unsigned long)self;
