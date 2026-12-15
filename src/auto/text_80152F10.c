@@ -23,26 +23,22 @@ int fn_80152F10(char *self)
     int id;
     char *b;
     char *node;
+    short s;
 
-    if (fn_80152FE0(self) != *(short *)self)
+    s = fn_80152FE0(self);
+    if (s != *(short *)self)
         return 0;
     b = fn_8014A978();
     node = fn_8014B214(b, *(short *)self);
     OSReport(lbl_804678E4 + 0xef);
     OSReport(lbl_804678E4 + 0xfd, *(short *)self);
-    if (node != 0) {
-        for (;;) {
-            id = fn_8014A744(node);
-            if (id == *(short *)self)
-                break;
-            OSReport(lbl_804678E4 + 0x10c, (short)id);
-            fn_8014A7B8(node);
-            fn_8014A294(node);
-            fn_80148974(node);
-            node = fn_8014B214(b, (short)id);
-            if (node == 0)
-                break;
-        }
+    while (node != 0) {
+        id = fn_8014A744(node);
+        OSReport(lbl_804678E4 + 0x10c, (short)id);
+        fn_8014A7B8(node);
+        fn_8014A294(node);
+        fn_80148974(node);
+        node = fn_8014B214(b, (short)id);
     }
     return 1;
 }
