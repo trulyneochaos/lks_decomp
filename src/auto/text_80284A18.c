@@ -2,6 +2,17 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma cplusplus on
+class Guard80284A18 {
+public:
+    char *p1;
+    char *p2;
+    static void lock(Guard80284A18 *g);
+    static void unlock(Guard80284A18 *g);
+    Guard80284A18();
+    ~Guard80284A18();
+};
+#pragma cplusplus reset
 
 extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
@@ -21,3 +32,54 @@ typedef struct Vt80284A18 {
 typedef struct Obj80284A18 {
     Vt80284A18 *vt;
 } Obj80284A18;
+
+void fn_80284A18(char *self) {
+    int i;
+    char *cur = self;
+
+    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    if (*(unsigned char *)(self + 0xe9) != 0) {
+        char *p = self;
+        if (self != 0) {
+            p = self + 0xdc;
+        }
+        fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
+        *(unsigned char *)(self + 0xe9) = 0;
+    }
+    if (*(unsigned char *)(self + 0xe8) != 0) {
+        char *q = self;
+        if (self != 0) {
+            q = self + 0xd0;
+        }
+        fn_8027D0E8(fn_8027CF48(), q);
+        *(unsigned char *)(self + 0xe8) = 0;
+    }
+    for (i = 0; i < 16; i++) {
+        int ok = 0;
+        void *e;
+        OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+        if (i >= 0 && i < 16) {
+            ok = 1;
+        }
+        if (!ok) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
+        }
+        if (i > 15) {
+            e = 0;
+        } else {
+            e = *(void **)(cur + 0x11c);
+        }
+        if (e != 0) {
+            Obj80284A18 *o;
+            fn_80286768(*(void **)(cur + 0x11c));
+            o = *(Obj80284A18 **)(self + 0x110);
+            o->vt->fn(o, *(void **)(cur + 0x11c));
+            *(int *)(cur + 0x11c) = 0;
+        }
+        OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+        cur += 4;
+    }
+    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+}
