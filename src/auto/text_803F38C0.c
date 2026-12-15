@@ -413,7 +413,7 @@ extern int BTM_CancelRemoteDeviceName(void);
 extern void* bta_sys_sendmsg(void* p);
 extern void BTM_ClearInqDb(int);
 extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
+extern int BTM_CancelInquiry(void);
 int GKI_get_taskid(void);
 extern void GKI_disable(void);
 extern void GKI_enable(void);
