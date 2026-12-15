@@ -15,6 +15,7 @@ extern void* fn_800AEE70(void);
 extern void* fn_800B4634(void*, int);
 extern void fn_800EC8F4(void*, void*);
 extern int fn_800ED160(float*, char*, float);
+int fn_8026A218(int w, void* a, void* b);
 
 int fn_8026A21C(char* self)
 {
