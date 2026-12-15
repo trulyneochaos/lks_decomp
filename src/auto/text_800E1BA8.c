@@ -15,7 +15,6 @@ extern char lbl_8049850D[];
 extern char lbl_804984ED[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 
 void fn_800E1BA8(void *self, int color)
 {
