@@ -46,7 +46,6 @@ int fn_80203704(void *self)
                 fn_800EC8F4(obj, &cur);
                 dist = PSVECSquareDistance(&pos, &cur);
                 if (lbl_8055C00C == dist) {
-                    dist = lbl_8055C00C;
                 } else if (dist < lbl_8055C00C) {
                     OSReport(lbl_80498F76);
                     dist = lbl_8055C00C;
@@ -54,10 +53,12 @@ int fn_80203704(void *self)
                     OSReport(lbl_80498F60);
                     dist = lbl_8055C00C;
                 } else {
+                    if (!(lbl_8055C00C < dist)) {
+                        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
+                    }
                     if (lbl_8055C00C < dist) {
                         dist = dist * FrSqrt__Q24nw4r4mathFf(dist);
                     } else {
-                        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
                         dist = lbl_8055C00C;
                     }
                 }
