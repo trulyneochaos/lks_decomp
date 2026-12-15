@@ -98,7 +98,6 @@ unsigned char fn_802933C8(unsigned char *self)
 
 // --- auto/text_80293468.c
 #pragma push
-void fn_80292AE8(void* p, void* out);
 extern char lbl_8047E110[];
 extern char lbl_804AA5F8[];
 extern char lbl_805565A8;
