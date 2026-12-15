@@ -22,8 +22,7 @@ typedef struct {
     unsigned char pad3[0x1c];
     unsigned char mode;
 } Ctx;
-extern void *fn_80333930(void *, int);
-extern int fn_80333930b(void);
+extern int fn_80333930(void *, int);
 extern int fn_80333878(void *, int);
 extern void fn_803339F4(void *, int);
 extern void fn_803343CC(void *, int);
