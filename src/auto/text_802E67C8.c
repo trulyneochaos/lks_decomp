@@ -3,8 +3,7 @@
 
 struct Obj;
 typedef void *(*ObjGetFn)(struct Obj *, int, int);
-struct ObjVt2;
-typedef void *(*ObjGet2Fn)(struct ObjVt2 *, char *, int, int);
+typedef void *(*ObjGet2Fn)(void *, char *, int, int);
 struct ObjVt {
     void *pad[4];
     ObjGetFn get;
