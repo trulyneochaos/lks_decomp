@@ -959,6 +959,15 @@ extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse
     }
     return 0;
 }
+static void *listFind(DispatchObject *o)
+{
+    return 0;
+}
+static void *castIt(void *p)
+{
+    return p;
+}
+static void *castIt2(void *p);
 #pragma cplusplus on
 extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse)
 {
