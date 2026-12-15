@@ -3254,12 +3254,18 @@ void init__Q310homebutton3gui9ComponentFv(unsigned char *p)
 
 extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
-static int find80437E80(unsigned int *table, int key, int val)
+static int find80437E80(unsigned int *p, int key, int val)
 {
-    int i;
-    for (i = 0; i < 0x25; i++) {
-        if (table[i * 4] == key && table[i * 4 + 1] == val)
-            return i;
+    int n = 0x25;
+    int idx = 0;
+    while (n != 0) {
+        if (p[0] == key && p[1] == val)
+            return idx;
+        if (p[2] == key && p[3] == val)
+            return idx + 1;
+        p += 4;
+        idx += 2;
+        n--;
     }
     return -1;
 }
