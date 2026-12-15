@@ -8,6 +8,10 @@
 
 // --- auto/text_80373B98.c
 #pragma push
+#pragma optimize_for_size on
+
+static int fn_80373B98_chk1(unsigned int a) { (void)a; return 0; }
+static int fn_80373B98_chk2(unsigned int a) { (void)a; return 0; }
 
 #pragma pop
 
@@ -19,6 +23,30 @@
 // --- auto/text_80374448.c
 #pragma push
 extern void __dl__FPv(void *);
+extern char lbl_80491764[];
+unsigned int fn_80373B98(char *self)
+{
+    char *node;
+    int count = 0;
+
+    for (node = *(char **)(self + 0x38); node != 0; node = *(char **)(node + *(unsigned short *)(self + 0x42) + 4)) {
+        void (*dtor)(void *);
+        void (*nullfn)(void *);
+
+        if (*(int *)(node + 0xc) == 1) {
+            dtor = *(void (**)(void *))(*(char **)(node + 0x1c) + 0xc);
+            dtor(node);
+            *(int *)(node + 0xc) = 2;
+            if (*(int *)(node + 0x10) == 0) {
+                nullfn = *(void (**)(void *))(*(char **)(node + 0x1c) + 8);
+                nullfn(node);
+            }
+            count++;
+        }
+    }
+    return count;
+}
+
 void *fn_80374448(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -241,6 +269,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
     unsigned char *mc = (unsigned char *)c;
+    float v[3];
 
     if (fn_803770D4_check(a) != 0) {
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, 0x333, (const char *)0x80491764 + 0x475, a);
@@ -256,9 +285,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
         fn_803770D4_scale(mb, self);
         fn_803770D4_scale(mc, self);
         break;
-    case 1: {
-        float v[3];
-
+    case 1:
         PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(self + 0xac), v);
         v[0] -= *(float *)(self + 0x7c);
         v[1] -= *(float *)(self + 0x80);
@@ -273,7 +300,6 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
             fn_803770D4_lerp(mc, self, (int)t);
         }
         break;
-    }
     default:
         break;
     }
