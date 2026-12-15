@@ -55,7 +55,7 @@ void fn_80338ED0(void *self)
     }
     t = fn_803389E4(self);
     fn_803392D8(&t, 0);
-    p = fn_80339068p(self);
+    p = (int *)fn_80339068(self);
     if (p == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AFC9F, 0x151, lbl_804AFC85, lbl_804AFC4F, &lbl_80556D48);
     t = fn_80339068(self);
