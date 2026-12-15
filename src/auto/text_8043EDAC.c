@@ -46,7 +46,8 @@ typedef struct {
 extern "C" char lbl_80554218[];
 class LayoutObj {
 public:
-    virtual void s08(); virtual void s0C(); virtual LayoutObj *s10(); virtual void s14();
+    virtual void s08(); virtual void s0C(); virtual void s14();
+    virtual void *type();
 };
 class Returned {
 public:
