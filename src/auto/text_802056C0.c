@@ -10,7 +10,7 @@ extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern int fn_80122A28(char *, int, int);
-extern void fn_801164E0();
+extern int fn_801164E0();
 extern float lbl_8055C00C;
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
@@ -31,9 +31,11 @@ int fn_802056C0(int *self)
 {
     int res;
     char buf[64];
+    W4 names;
     int *p;
+    int v;
 
-    p = (int *)fn_80122A28((char *)self, (int)self, 2);
+    p = (int *)fn_80122A28((char *)self, 2, 2);
     if (p == 0) {
         return 0;
     }
@@ -41,17 +43,31 @@ int fn_802056C0(int *self)
     if (p == 0) {
         return 0;
     }
-    if (p[0] == 0) {
-        res = p[1];
+    if (self[0] == 0) {
+        res = self[1];
     } else {
-        report(self[0], buf);
+        names = *(const W4 *)&lbl_80473A48;
+        sprintf(buf, lbl_8049D6D8, ((char **)&names)[self[0]]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
         res = 0;
     }
-    if (p[0] == 1) {
-        fn_801164E0(res);
+    fn_801164E0(p, res);
+    if (self[0] == 1) {
+        v = (int)*(float *)((char *)self + 4);
     } else {
-        report(self[0], buf);
-        fn_801164E0((int)lbl_8055C00C);
+        names = *(const W4 *)&lbl_80473A48;
+        sprintf(buf, lbl_8049D6D8, ((char **)&names)[self[0]]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
+        }
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        v = (int)lbl_8055C00C;
     }
+    fn_801164E0(p, v);
     return 1;
 }
