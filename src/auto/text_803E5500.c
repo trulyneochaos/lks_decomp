@@ -1786,9 +1786,6 @@ int SCReplaceIntegerItem(void *data, unsigned int id, unsigned int len)
     return result;
 }
 extern unsigned char DirtyFlag_8055835D[];
-extern unsigned char lbl_805573B8[];
-extern unsigned char lbl_805573C0[];
-extern int ParseConfBuf(void*, void*);
 extern int UnpackItem(void*, void*);
 extern void* memcpy(void*, const void*, unsigned long);
 #pragma push
