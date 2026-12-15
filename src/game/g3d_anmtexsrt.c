@@ -190,12 +190,28 @@ void *fn_80306128(void)
 
 #pragma push
 #pragma inline_depth off
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name)
 {
-    if (!IsValidPtrIf(self)) {
+    unsigned long q = (unsigned long)self;
+    bool b5 = true;
+    bool b6 = true;
+    bool b7 = true;
+    bool b8 = true;
+    bool b9 = true;
+    bool b10 = true;
+    unsigned long hi = q & 0xFF000000;
+    if (hi != 0x80000000 && (q & 0xFF800000) != 0x81000000) b10 = false;
+    if (!b10 && (q & 0xF8000000) != 0x90000000) b9 = false;
+    if (!b9 && hi != 0xC0000000) b8 = false;
+    if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = false;
+    if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = false;
+    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = false;
+    if (!b5) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x6b, lbl_8048A4CF + 0x12, self);
     }
     Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x71, lbl_8048A4CF + 0xff, name, self->GetTypeName());
