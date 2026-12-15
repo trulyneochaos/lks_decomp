@@ -409,6 +409,30 @@ unsigned short fn_80303FC8(Outer *o)
     return o->p->v;
 }
 
+void fn_80304378(unsigned char *self, float f)
+{
+    unsigned long v = (unsigned long)self;
+    int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+        ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+        ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+        ((v & 0xFFFFC000) == 0xE0000000);
+    float fv = f;
+    if (!valid) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x265, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    if (!(fv - fv == 0.0f)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x266, lbl_80489DFF + 0x297, 0);
+    }
+    {
+        extern void fn_802F89E0(float *p, float x);
+        extern void fn_8030502C(void *self);
+        fn_802F89E0((float *)(self + 0x18), fv);
+        if (*(int *)(self + 0x30) != 0) {
+            fn_8030502C(self);
+        }
+    }
+}
+
 float fn_803044EC(unsigned char *p);
 float fn_80304500(unsigned char *self)
 {
@@ -458,14 +482,7 @@ extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 void fn_802F89E0(float *p, float x);
 void fn_8030502C(void *self);
-static inline int IsValidPtr5(const void *p)
-{
-    unsigned long v = (unsigned long)p;
-    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-           ((v & 0xFFFFC000) == 0xE0000000);
-}
+void fn_80304378(unsigned char *self, float f);
 #pragma pop
 
 // --- auto/text_80304500.c
