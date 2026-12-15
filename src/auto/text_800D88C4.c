@@ -19,8 +19,7 @@ typedef struct {
     f32 unk34;
     f32 unk38;
     u8 unk3c[4];
-    u8 pad3[0x28];
-    u8 unk68[4];
+    u8 pad3[0x38];
 } Self800D88C4;
 
 extern void *fn_8015371C(void);
