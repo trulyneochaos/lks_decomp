@@ -3,7 +3,6 @@
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma div_by_const on
 extern char lbl_804863D0[];
 extern char lbl_804AD390[];
 
