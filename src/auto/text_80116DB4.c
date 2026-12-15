@@ -5,7 +5,7 @@ typedef struct {
     char pad0[0x4b4];
     Vec base;
     char pad1[0x4];
-    char pad2[0x28];
+    char pad2[0x1c];
     unsigned char count;
     Vec pts[8];
 } Buf;
