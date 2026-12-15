@@ -3,7 +3,7 @@
 
 // --- auto/text_803739C8.c
 #pragma push
-#pragma optimize_for_size on
+#pragma gpr_save 29
 static inline int fn_803739C8_check(unsigned int a)
 {
     int r5 = 1;
