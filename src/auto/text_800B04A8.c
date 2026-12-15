@@ -29,9 +29,9 @@ extern "C" int fn_800B04A8(void *self, void *out, const float *a, const float *b
     unsigned int off;
     int flag;
     IVObj *p;
+    float v[3];
     float pos[3];
     float dir[3];
-    float v[3];
     float mag;
     float maxd;
 
