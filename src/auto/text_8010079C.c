@@ -20,11 +20,7 @@ extern void fn_8012A2FC(void *);
 extern void fn_800F59EC(void *);
 extern void fn_800A570C(void *);
 extern void fn_8009A864(void *);
-typedef struct Vtbl { int (*slot[0x42])(void *, u16, int); } Vtbl;
-static int (*vt_call(void *o, unsigned int n, u16 a, int b))(void *, u16, int)
-{
-    return (*(Vtbl **)o)->slot[n / 4];
-}
+static void fn_8010079C_a(char *p, char *q);
 
 typedef struct Obj Obj;
 struct Obj {
