@@ -14,7 +14,11 @@ extern void fn_8029E638(char *);
 extern void fn_8027C6C0();
 extern void fn_8027CDA8();
 extern void fn_8029DAF0(char *, int, int, int);
-void fn_8029DB98(char *self, int a, int b, int c, int d, int e, int f, int g)
+static void noop_lock(void *p)
+{
+    p = 0;
+}
+int fn_8029DB98(char *self, int a, int b, int c, int d, int e, int f, int g)
 {
     int ok;
     char *p;
@@ -57,10 +61,13 @@ void fn_8029DB98(char *self, int a, int b, int c, int d, int e, int f, int g)
     *(int *)(self + 0x108) = b;
     *(int *)(self + 0x10c) = c;
     *(int *)(self + 0x110) = d;
-    p = self != 0 ? self : self;
-    if (self != 0)
-        p = self + 0xd0;
-    fn_8027D070(fn_8027CF48(), p);
+    {
+        char *m = self != 0 ? self : self;
+        if (self != 0)
+            m = self + 0xd0;
+        fn_8027D070(fn_8027CF48(), m);
+    }
     *(unsigned char *)(self + 0xe8) = 1;
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    return 1;
 }
