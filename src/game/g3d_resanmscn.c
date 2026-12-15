@@ -25,7 +25,7 @@ void fn_8032DEE0(void) {
 
 // --- auto/text_8032DEE4.c
 #pragma push
-
+struct S_8032DEE4 { int a[0x10]; };
 #pragma pop
 
 // --- auto/text_8032E084.c
