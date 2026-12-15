@@ -26,3 +26,42 @@ static void fmt_err(int dummy, int type)
     OSReport(lbl_8049D6C8, tmp);
     OSReport(lbl_80555040);
 }
+
+static int fmt_chk(int* q)
+{
+    if (q[0] != 0) {
+        fmt_err(0, q[0]);
+        return 0;
+    }
+    return 1;
+}
+
+int fn_801F7C38(int* q)
+{
+    char* o;
+    void* obj;
+    void* r;
+
+    if (q[0] == 0) {
+        o = (char*)q[1];
+    } else {
+        fmt_err(0, q[0]);
+        o = 0;
+    }
+    r = fn_800AEE70();
+    if ((obj = fn_800B3E98(r, o)) == 0) {
+        OSReport(lbl_80473910 + 0x5b);
+        return 0;
+    }
+    if (q[2] == 0) {
+        o = (char*)q[3];
+    } else {
+        fmt_err(0, q[2]);
+        o = 0;
+    }
+    {
+        void* p = *(void**)((char*)obj + 0x10);
+        ((void (*)(void*, int))(*(void ***)p)[0x10c / 4])(p, 0);
+    }
+    return 1;
+}
