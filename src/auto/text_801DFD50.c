@@ -1,6 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct UnkDFD50 UnkDFD50;
+struct UnkDFD50 {
+    int state;
+    int field4;
+    int field8;
+    float value;
+    int field10;
+    int field14;
+};
+
 extern void *fn_80122A28();
 extern void fn_800EC8F4(void *, float *);
 extern void fn_80122B14();
