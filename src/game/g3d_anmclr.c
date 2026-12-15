@@ -241,6 +241,7 @@ static inline int IsValidPtr3(const void *p)
            ((v & 0xFFFFC000) == 0xE0000000);
 }
 extern int __fpclassifyf(float);
+extern float lbl_8055E380;
 void fn_802FC0EC(unsigned char *self);
 #pragma pop
 
