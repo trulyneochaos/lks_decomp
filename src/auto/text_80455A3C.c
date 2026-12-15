@@ -565,6 +565,7 @@ extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p)
 
 #pragma push
 #pragma cplusplus on
+#pragma optimize_for_size on
 extern "C" void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void* p, void* a, unsigned int arg);
 extern "C" void PrintGlyph__Q34nw4r2ut10CharWriterFfffRCQ34nw4r2ut5Glyph(void* p, float x, float y, float z, void* glyph);
 extern "C" float Print__Q34nw4r2ut10CharWriterFUs(SUnk804559CC* p, unsigned short ch)
