@@ -115,6 +115,40 @@ void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
     dst[7] = b3;
 }
 
+void fn_80449014(unsigned char *self, int mode)
+{
+    unsigned char *p;
+
+    *(int *)(self + 0x20) = mode;
+    self[0x8] = self[0x18];
+    self[0x9] = self[0x19];
+    self[0xa] = self[0x1a];
+    self[0xb] = self[0x1b];
+
+    p = (*(int *)(self + 0x20) == 1) ? self + 0x18 : self + 0x1c;
+    self[0xc] = p[0];
+    self[0xd] = p[1];
+    self[0xe] = p[2];
+    self[0xf] = p[3];
+
+    p = (*(int *)(self + 0x20) == 2) ? self + 0x18 : self + 0x1c;
+    self[0x10] = p[0];
+    self[0x11] = p[1];
+    self[0x12] = p[2];
+    self[0x13] = p[3];
+
+    p = (*(int *)(self + 0x20) == 0) ? self + 0x18 : self + 0x1c;
+    self[0x14] = p[0];
+    self[0x15] = p[1];
+    self[0x16] = p[2];
+    self[0x17] = p[3];
+
+    self[0xb] = self[0xb] * self[0x42] / 255;
+    self[0xf] = self[0xf] * self[0x42] / 255;
+    self[0x13] = self[0x13] * self[0x42] / 255;
+    self[0x17] = self[0x17] * self[0x42] / 255;
+}
+
 void fn_80449164(unsigned char *self, const unsigned char *c)
 {
     unsigned char *p;
@@ -269,6 +303,50 @@ float fn_80449658(void* self)
 {
     return *(float*)((unsigned char*)self + 0x44);
 }
+
+#pragma cplusplus on
+extern "C" void fn_804497E8(void *, void *);
+extern "C" void fn_80449660(void *self, void *arg)
+{
+    class Dispatch {
+    public:
+        virtual void unk_0x08() = 0;
+        virtual void unk_0x0C() = 0;
+        virtual void unk_0x10() = 0;
+        virtual void unk_0x14() = 0;
+        virtual void unk_0x18() = 0;
+        virtual void unk_0x1C() = 0;
+        virtual void unk_0x20() = 0;
+        virtual void unk_0x24() = 0;
+        virtual void unk_0x28() = 0;
+        virtual void unk_0x2C() = 0;
+        virtual void unk_0x30() = 0;
+        virtual void unk_0x34() = 0;
+        virtual void unk_0x38() = 0;
+        virtual void unk_0x3C() = 0;
+        virtual void unk_0x40() = 0;
+        virtual void unk_0x44() = 0;
+        virtual void unk_0x48() = 0;
+        virtual void unk_0x4C() = 0;
+        virtual void unk_0x50(void *dst, void *arg) = 0;
+    };
+    volatile unsigned char buf[8];
+    char *bytes = (char *)self;
+    float x, y;
+
+    (*(Dispatch **)(bytes + 0x48))->unk_0x50((void *)buf, arg);
+    if (bytes[0x43] != 0) {
+        x = (float)(signed char)buf[2] * *(float *)(bytes + 0x24);
+        x = (1.0f - x) * (*(float *)(bytes + 0x44) * 0.5f);
+        y = (float)(signed char)buf[0] * *(float *)(bytes + 0x24);
+    } else {
+        x = (float)(signed char)buf[2] * *(float *)(bytes + 0x24);
+        y = (float)(signed char)buf[0] * *(float *)(bytes + 0x24);
+        fn_804497E8(bytes, (void *)buf);
+        *(float *)(bytes + 0x2c) += x;
+    }
+}
+#pragma cplusplus reset
 
 void fn_8044979C(void* p, float a, float b) {
     *(float*)((char*)p + 0x2c) = a;
@@ -443,4 +521,6 @@ int fn_8044B35C(char* p);
 void fn_8044B364(void *self, unsigned int value);
 
 unsigned int fn_8044B36C(const void *self);
+
+void fn_804497E8(void *, void *);
 
