@@ -37,7 +37,7 @@ unsigned char *fn_8006E654(char *self, const char *path, void *obj,
     if (fn_8006D96C(work, path, *(int *)(self + 0x8)) != 0) {
         if (loadSize == 0) {
             size = *(int *)(work + 0x9c);
-            handle = ((int (*)(void *, int))(*((void ***)obj + 4))[2])(obj, size);
+            handle = ((int (*)(void *, int))(*(void ***)obj)[3])(obj, size);
         } else {
             size = loadSize;
             handle = size;
@@ -60,7 +60,7 @@ unsigned char *fn_8006E654(char *self, const char *path, void *obj,
             dtor_8006D89C(work, -1);
             return (unsigned char *)self;
         }
-        ((void (*)(void *, int))(*((void ***)obj + 4))[4])(obj, handle);
+        ((void (*)(void *, int))(*(void ***)obj)[5])(obj, handle);
         dtor_8006D89C(work, -1);
         return 0;
     }
