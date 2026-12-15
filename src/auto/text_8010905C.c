@@ -5,7 +5,7 @@ extern float lbl_8055A21C;
 
 typedef struct {
     char pad0[0x1c8];
-    unsigned short count;
+    unsigned short n;
 } Group8010905C;
 
 typedef struct {
