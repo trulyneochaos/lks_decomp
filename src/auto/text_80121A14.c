@@ -9,7 +9,7 @@ public:
     virtual void r0() = 0; virtual void r1() = 0; virtual void r2() = 0; virtual void r3() = 0;
     virtual void r4() = 0; virtual void r5() = 0; virtual void r6() = 0; virtual void r7() = 0;
     virtual void r8() = 0; virtual void r9() = 0; virtual void r10() = 0; virtual void r11() = 0;
-    virtual void r12() = 0; virtual void r13() = 0; virtual void r14() = 0; virtual void r15() = 0;
+    virtual void r12() = 0; virtual void r13() = 0; virtual void r14() = 0; virtual int r15() = 0;
     virtual void r16() = 0; virtual float getF() = 0;
     virtual void r19() = 0; virtual void r20() = 0; virtual void r21() = 0;
 };
