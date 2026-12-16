@@ -2,36 +2,6 @@ extern unsigned char _speakerVolume;
 extern unsigned char btm_sec_execute_procedure(unsigned char *);
 extern const char lbl_804CAE00[];
 typedef void (*BtmSecCb)(unsigned char *, void *, unsigned char);
-#pragma push
-#pragma inline force
-extern unsigned char btm_cb[];
-static inline unsigned char *btm_first_service(unsigned short psm)
-{
-    int i;
-    unsigned char *service;
-    for (i = 0, service = btm_cb + 0x1990; i < 24; i++, service += 0x3c) {
-        if ((service[14] & 0x80) && *(unsigned short *)(service + 12) == psm)
-            return service;
-    }
-    return 0;
-}
-
-static inline unsigned char *btm_next_service(unsigned char *service)
-{
-    unsigned char *p;
-    int i;
-    int found = 0;
-    for (i = 0, p = btm_cb + 0x1990; i < 24; i++, p += 0x3c) {
-        if ((p[14] & 0x80) && *(unsigned short *)(p + 12) == *(unsigned short *)(service + 12)) {
-            if (found)
-                return p;
-            if (service == p)
-                found = 1;
-        }
-    }
-    return 0;
-}
-#pragma pop
 
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
@@ -3102,8 +3072,8 @@ void btm_sec_connected(unsigned char *addr, unsigned short handle, unsigned char
         if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1914))
                 (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1914))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
         for (i = 0; i < 2; i++) {
-            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1924 + i * 4))
-                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1924 + i * 4))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + i * 4 + 0x1924))
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + i * 4 + 0x1924))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
         }
         if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))
                 (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))(p + 0x1c, p + 0x22, p + 0x35, 0);
