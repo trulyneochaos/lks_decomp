@@ -1,5 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+// DB units are C code whose member spellings are unmangled
+// (GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii).
+#pragma cplusplus on
 #include "DecoPoco/CPackInfo.hpp"
 class CDPMenuKingdomPlanDataBase
 {
@@ -173,7 +176,6 @@ int CDPMenuKingdomPlanDataBase::GetKingsomPlanElementNameType(int index, int typ
 	return 0;
 }
 
-#pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
@@ -183,7 +185,7 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 
 	for (;;) {
 		int count = mValCount;
-		if (!(elemIndex < count)) break;
+		if (!(elemIndex < count)) { break; }
 		if (!(elemNum < (unsigned int)index)) {
 			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
 			elemIndex = 0;
@@ -199,10 +201,6 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084_img, index, type);
 	return 0;
 }
-#pragma pop
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
 extern "C" int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type);
 int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type)
 {
