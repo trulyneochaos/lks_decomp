@@ -386,7 +386,6 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
     c[3] = (unsigned char)((((((unsigned char)self[0x74] << 8) + t * ((unsigned char)self[0x70] - (unsigned char)self[0x74])) & 0xffff) * c[3] + 0x80) >> 16);
 }
 
-#pragma inline_depth off
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
