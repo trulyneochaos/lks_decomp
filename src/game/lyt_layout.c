@@ -191,6 +191,7 @@ extern "C" void UnbindAllAnimation__Q34nw4r3lyt6LayoutFv(Dispatch803844F0 *self)
 // --- auto/text_80384550.c
 #pragma push
 #pragma cplusplus on
+#pragma cplusplus on
 typedef struct AnimLinkNode_80384550 AnimLinkNode_80384550;
 struct AnimLinkNode_80384550 { AnimLinkNode_80384550 *prev; AnimLinkNode_80384550 *next; };
 
