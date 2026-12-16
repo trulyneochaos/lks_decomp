@@ -7,13 +7,14 @@ typedef struct {
     char *name;
     char *unk8;
     char *unkc;
-    char pad10[0x38];
-    float f8;
-    float fc;
+    char pad10[8];
+    float f18;
+    char pad1c[0x24];
+    float unk40;
+    char pad44[4];
     float unk48;
     char pad4c[4];
     int unk50;
-    char pad54[0x40];
 } Sub;
 
 typedef struct {
