@@ -27,7 +27,7 @@ int fn_8020EA58(Parser *p, u8 *s)
 {
     s32 n;
     int i;
-    int found;
+    unsigned int found;
     char *five[5];
     char **t;
     char *cp;
