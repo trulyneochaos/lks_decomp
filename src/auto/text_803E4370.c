@@ -1592,6 +1592,7 @@ extern int ISFS_ReadDir(const char *path, int a, int *out);
 #pragma dont_inline reset
 static inline int nandRelInl(const char *p) { int r; if (*p == '/') r = 0; else r = 1; return r; }
 static inline int nandPrivInl(const char *p) { int r; if (strncmp(p, lbl_804C8A90, 8) == 0) r = 1; else r = 0; return r; }
+static inline int nandPrivInl9(const char *p) { int r; if (strncmp(p, lbl_804C8A9C, 9) == 0 && (signed char)p[9] != 0) r = 1; else r = 0; return r; }
 #define nandAbsPathInl(absPath, path)                                  \
     do {                                                               \
         int len;                                                       \
@@ -1692,6 +1693,95 @@ void nandCallback(int result, void* block)
 {
     result = nandConvertErrorCode(result);
     (*(void (**)(int, void*))((char*)block + 4))(result, block);
+}
+
+extern char lbl_80557288[];
+extern void nandGetTypeCallback(int, void*);
+int ISFS_ReadDir(const char* path, int flag, int* out);
+int nandGetType(const char* path, unsigned char* type, int* block, int async, int priv)
+{
+    int cnt;
+    int rc;
+    if (strlen(path) == 0)
+        return -101;
+    if (async) {
+        char* absPath = (char*)block + 0x34;
+        int len;
+        if (strlen(path) == 0) {
+            strcpy(absPath, "");
+        } else {
+            int rel;
+            if (*(const unsigned char*)path == '/')
+                rel = 0;
+            else
+                rel = 1;
+            if (rel != 0) {
+                nandConvertPath(absPath, s_currentDir_804C8A40, path);
+            } else {
+                strcpy(absPath, path);
+                len = strlen(absPath);
+                if (len != 0) {
+                    if (absPath[len - 1] == '/' && len - 1 != 0)
+                        absPath[len - 1] = 0;
+                }
+            }
+        }
+        {
+            int bad;
+            if (!priv && strncmp(absPath, lbl_804C8A9C, 9) == 0 && (signed char)absPath[9] != 0)
+                bad = 1;
+            else
+                bad = 0;
+            if (bad != 0)
+                return -102;
+        }
+        *(int*)((char*)block + 0x88) = (int)type;
+        *(void**)((char*)block + 4) = 0;
+        return ISFS_ReadDirAsync(absPath, 0, block + 0xc, nandGetTypeCallback, block);
+    } else {
+        char absPath[0x40] = {0};
+        int len;
+        if (strlen(path) == 0) {
+            strcpy(absPath, "");
+        } else {
+            int rel;
+            if (*(const unsigned char*)path == '/')
+                rel = 0;
+            else
+                rel = 1;
+            if (rel != 0) {
+                nandConvertPath(absPath, s_currentDir_804C8A40, path);
+            } else {
+                strcpy(absPath, path);
+                len = strlen(absPath);
+                if (len != 0) {
+                    if (absPath[len - 1] == '/' && len - 1 != 0)
+                        absPath[len - 1] = 0;
+                }
+            }
+        }
+        {
+            int bad;
+            if (!priv && strncmp(absPath, lbl_804C8A9C, 9) == 0 && (signed char)absPath[9] != 0)
+                bad = 1;
+            else
+                bad = 0;
+            if (bad != 0)
+                return -102;
+        }
+        cnt = 0;
+        rc = ISFS_ReadDir(absPath, 0, &cnt);
+        if (rc == 0) {
+            return 0;
+        } else if (rc == -102) {
+            *type = 2;
+            return 0;
+        } else if (rc == -101) {
+            *type = 1;
+            return 0;
+        }
+        return rc;
+    }
 }
 
 extern int nandGetType(const char*, unsigned char*, int*, int, int);
