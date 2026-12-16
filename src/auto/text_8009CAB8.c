@@ -1,2 +1,41 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+typedef struct Fn8009CAB8Obj {
+    unsigned char pad[0x1f00];
+    unsigned char state;
+    signed char timer;
+    short time;
+    unsigned char pad2[0x1c];
+} Fn8009CAB8Obj;
+
+typedef struct Fn8009CAB8Vtbl {
+    char pad[0x18];
+    void (*fn)(void *, float *);
+} Fn8009CAB8Vtbl;
+
+extern void *lbl_80557568;
+extern const float lbl_80559160;
+extern const float lbl_80555318;
+extern const float lbl_8055917C;
+extern char lbl_804D846C[];
+extern unsigned char *fn_8005631C(void *, int);
+extern void *fn_8004CCE0(float *, float, float, float);
+extern void *fn_800AEE70(void);
+extern unsigned char *fn_8005FE94(int);
+extern void fn_800651A8(void);
+extern int fn_800683D8(void);
+extern void fn_8017FA20(void);
+extern int fn_801802D8(void);
+extern void fn_801B4544(void);
+extern int fn_801B6330(void);
+extern int fn_800B48F0(unsigned char *);
+extern unsigned int fn_800B6394(int);
+extern int fn_800B4220(char *);
+extern int fn_800B9FA0(unsigned char *, float *, float);
+extern void fn_8023E494(void);
+extern int fn_80241A68(void);
+extern int fn_80181F60(unsigned char *, int);
+extern void fn_8016D730(void);
+extern int fn_8016DFF8(void);
+extern unsigned int fn_80072160(char *, float);
