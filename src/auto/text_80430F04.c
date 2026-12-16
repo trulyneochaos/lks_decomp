@@ -4062,16 +4062,14 @@ void fn_80433330(void)
                 int vol;
 
                 data = *(short **)(base + 0x50);
-                count = (int)((unsigned int)*(int *)(base + 0x54) >> 1);
+                count = *(int *)(base + 0x54) >> 1;
+                if (count <= 0)
+                    count = 40;
                 if (count > 40)
                     count = 40;
                 vol = (signed char)base[0x5d];
-                if (count <= 0) {
-                    count = 40;
-                } else {
-                    for (j = 0; j < count; j++)
-                        buf[j] = (short)((int)data[j] * vol / 100);
-                }
+                for (j = 0; j < count; j++)
+                    buf[j] = (short)((int)data[j] * vol / 100);
                 n = count;
                 for (; n < 40; n++)
                     buf[n] = 0;
@@ -4421,6 +4419,9 @@ static char **seqSlotList(char *base, int id)
 }
 
 #pragma push
+#pragma sdata_threshold 0
+#pragma sdata_threshold 8
+#pragma sdata_threshold 0
 void fn_80433E1C(void)
 {
     extern int OSReceiveMessage(void *queue, int *msg, int flags);
