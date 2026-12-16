@@ -28,7 +28,7 @@ static inline float u32_to_float(unsigned int v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v ^ 0x80000000;
-    return (float)c.d - (float)lbl_8055D000;
+    return (float)c.d - *(const float *)&lbl_8055D000;
 }
 void fn_80285678(char *self)
 {
