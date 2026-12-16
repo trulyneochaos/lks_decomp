@@ -48,7 +48,7 @@ static int count_entries(void)
     char *p;
     int *entry;
     int count;
-    int i;
+    unsigned int i;
     p = fn_8005FE94(0) + 0x32030;
     count = 0;
     entry = lbl_804AD938;
