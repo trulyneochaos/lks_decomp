@@ -63,3 +63,26 @@ static inline Var push(Machine *this, Var v)
     }
     return t;
 }
+
+void fn_80077688(Machine *this, Var *arg)
+{
+    Var v;
+    Var t;
+    Var u;
+    Var w;
+
+    if (this->unk18) {
+        fn_80077EB8(this, (char *)this->unk14 + this->unk10 * 4);
+    }
+    t = push(this, v);
+    u = push(this, w);
+    if (u.type != 0) {
+        OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xf1);
+    }
+    w = push(this, arg[0]);
+    if (w.type != 3) {
+        OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0x10e);
+    }
+    this->sp = (Var *)arg[0].v.i;
+    this->cur = *(Var **)((char *)this + 0xc);
+}
