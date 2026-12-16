@@ -32,7 +32,8 @@ typedef struct {
 
 typedef struct {
     char pad0[8];
-    char pad8[0x28];
+    char pad8[0x24];
+    int unk2c;
     float f30;
     float f34;
     float f38;
