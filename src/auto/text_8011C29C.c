@@ -17,7 +17,7 @@ extern int fn_80208F20(int);
 extern void fn_802C4FA4(int, int);
 extern char *fn_8020DA60(int, int);
 extern void fn_800EC6D0(char *, int, int);
-extern int fn_8014D130(int, int);
+extern short fn_8014D130(int, int);
 extern void fn_8011DDF4(char *, int);
 extern int fn_8020D1E4(int, int);
 extern int fn_8020D9DC(int, int, int);
