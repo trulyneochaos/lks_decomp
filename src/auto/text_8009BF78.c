@@ -36,7 +36,7 @@ extern void fn_802D7DF0(void);
 extern void fn_800651A8(void);
 extern int fn_800683D8(void);
 extern void fn_8004CCE0(float *p, float a, float b, float c);
-extern void fn_80099334(void *);
+extern void *fn_80099334(void);
 extern void fn_801BBE70(void *self, float a, float b, void *c);
 extern void PSVECCrossProduct(void *a, void *b, void *c);
 extern void PSMTXIdentity(float *m);
