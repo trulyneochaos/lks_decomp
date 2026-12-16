@@ -25,7 +25,7 @@ static inline float fn_801FA288_get(int type, float val)
     } else {
         {
             const char *tab[4];
-            const char *const *src = lbl_80473900;
+            const char **src = lbl_80473900;
             int n = type;
             int k;
             for (k = 0; k < 4; k++) {
