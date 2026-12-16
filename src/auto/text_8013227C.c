@@ -20,7 +20,7 @@ typedef struct {
     int pad;
     int fieldF4;
     char subF8[0x30];
-    int field118;
+    void *field118;
     unsigned short field11c;
     int field120;
     unsigned char field124;
