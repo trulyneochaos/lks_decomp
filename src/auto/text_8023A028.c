@@ -39,6 +39,26 @@ typedef struct {
 } Entry2;
 
 typedef struct {
+    int m_0;
+    int m_4;
+    unsigned char m_8[0x100];
+    int m_108;
+    unsigned char m_10c[0x40];
+    int m_14c;
+    unsigned char m_150[4];
+    int m_154;
+    int m_158;
+    float m_15c;
+    float m_160;
+    float m_164;
+    unsigned char m_168[0x40];
+    unsigned char **m_1a8;
+    int *m_1ac;
+    int *m_1b0;
+    unsigned char m_1b4[0x40];
+} Msg2;
+
+typedef struct {
     char pad_000[0x1a8];
     unsigned char **m_1a8;
     unsigned char *m_1ac;
