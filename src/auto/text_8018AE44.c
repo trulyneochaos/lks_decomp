@@ -17,9 +17,8 @@ struct List {
     int pad8;
     int padc;
     int pad10;
-    int pad14;
-    int pad18;
-    int pad1c;
+    int a;
+    int b;
     void *count_data;
     void *last;
 };
