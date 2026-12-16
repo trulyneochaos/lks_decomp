@@ -55,9 +55,10 @@ void *fn_801F84B0(S2 *s2, int mode)
     S3 *s = (S3 *)s2;
     S *t = (S *)s2;
     void *out;
-    char buf0[0xc0];
+    char buf0[0x80];
     char buf1[0x40];
     char buf2[0x40];
+    char buf3[0x40];
     T4 names;
     void *h;
     int ok;
