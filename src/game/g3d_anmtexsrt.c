@@ -71,7 +71,11 @@ static inline int IsValidPtrIf05BC0(const void *p)
 
 // --- auto/text_80305E64.c
 #pragma push
-
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_803060BC.c
