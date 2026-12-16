@@ -25,6 +25,10 @@ typedef struct
     Entry801620B4 entries[20];
     char pad2[0x4c];
     unsigned int count;
+    float timer;
+    char f5380;
+    char pad3[0x203];
+    char f584;
 } Self801620B4;
 
 extern int fn_801AFE3C(void);
@@ -67,7 +71,7 @@ void fn_801620B4(Self801620B4 *self)
         return;
     ((V18_801620B4 *)state)->fn(state, self->pad + 0x64);
     ((V20_801620B4 *)state)->fn(state, self->pad + 0x58);
-    d = lbl_8055AB14;
+    d = 0.0f;
     fn_804514D0(self->pad + 0xc, self->pad[0x5c] * lbl_8055AB68);
     fn_8004CCE0(self->pad + 0x4c, lbl_8055AB14, self->pad[0x8], lbl_8055AB14);
     fn_800651A8();
