@@ -61,7 +61,9 @@ void *fn_80320520(void *alloc, int a, int b, int c, int d, int e, int f, int g, 
     off3 = (off2 + c * 0x44 + 3) & ~3u;
     off4 = (off3 + d * 4 + 3) & ~3u;
     total = (off4 + e * 0xc + 3) & ~3u;
-    IsValidPtrIf((unsigned int)alloc);
+    if (alloc != 0) {
+        IsValidPtrIf((unsigned int)alloc);
+    }
     *(unsigned int *)g = total;
     if (alloc == 0) {
         fn_803C7660(0, 0, 0);
