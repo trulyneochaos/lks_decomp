@@ -29,7 +29,6 @@ extern void *memcpy(void *, void *, unsigned);
 #pragma use_lmw_stmw on
 extern void Panic__Q24nw4r2dbFPCciPCce();
 extern void fn_8037660(int, int, int);
-#pragma push
 #pragma fp off
 int fn_8011475C(char *self, void *heap, void *arg)
 {
