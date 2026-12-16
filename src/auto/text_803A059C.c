@@ -668,7 +668,14 @@ typedef struct OSSramControl {
 } OSSramControl;
 
 typedef struct ScbMain {
-    OSSram sram;
+    union {
+        OSSram sram;
+        struct {
+            OSSramSettings settings;
+            unsigned char padX[0x14 - sizeof(OSSramSettings)];
+            OSSramEx sramEx;
+        };
+    };
     unsigned offset;
     int interruptLevel;
     int locked;
@@ -1499,46 +1506,51 @@ void __OSInitSram(void)
 
 int UnlockSram(int commit, int offset)
 {
+    ScbMain* sram = (ScbMain*)&Scb_804F10A0;
     unsigned char* p;
     unsigned short* c16;
     int i;
+    int enabled;
 
     if (commit == 0) {
-        if ((Scb_804F10A0.offset & 3) > 2) {
-            Scb_804F10A0.offset &= ~3;
-        }
-        if (Scb_804F10A0.offset == 0) {
-            memset(&Scb_804F10A0, 0, 0x14);
-            Scb_804F10A0.sram.settings.checksum = 0xffff;
-        } else if (Scb_804F10A0.offset == 1) {
-            Scb_804F10A0.sram.settings.wireless = Scb_804F10A0.sram.settings.offset;
+        if (sram->offset == 0) {
+            sram->sram.settings.checksum = 0xffff;
+            sram->sram.settings.inverse = 0;
+            for (i = 0; i < 4; i++) {
+                ((unsigned short*)((unsigned char*)sram + 0xc))[i] = 0;
+            }
+        } else if (sram->offset == 1) {
+            sram->sram.settings.wireless = sram->sram.settings.offset;
         } else {
-            Scb_804F10A0.sram.settings.offset = Scb_804F10A0.sram.settings.wireless;
+            sram->sram.settings.offset = sram->sram.settings.wireless;
         }
-        c16 = &Scb_804F10A0.sram.settings.offset;
+        c16 = &sram->sram.settings.offset;
         p = (unsigned char*)c16;
         p -= 2;
         for (i = 0; i < 4; i++) {
             c16[i] = ~(p[2 * i] + p[2 * i + 1]);
         }
         if (offset == 0) {
-            Scb_804F10A0.sram.settings.checksum = ~Scb_804F10A0.sram.settings.checksum;
+            sram->sram.settings.checksum = ~sram->sram.settings.checksum;
+            sram->sram.settings.inverse = ~sram->sram.settings.inverse;
         }
-        Scb_804F10A0.sync = 0;
-        Scb_804F10A0.locked = 0;
-        Scb_804F10A0.offset = offset;
+        enabled = OSDisableInterrupts();
+        sram->locked = 0;
+        OSRestoreInterrupts(enabled);
+        sram->offset = offset;
         return 1;
     } else {
         int result;
         int err;
 
-        if (offset != 0 && Scb_804F10A0.offset < (unsigned int)offset) {
-            Scb_804F10A0.offset = offset;
+        if (offset != 0 && sram->offset < (unsigned int)offset) {
+            sram->offset = offset;
         }
-        if (Scb_804F10A0.offset <= 0x14 &&
-            !((Scb_804F10A0.sram.settings.offset & 0xffe) == 0x5000 ||
-              Scb_804F10A0.sram.settings.offset == 0xc000)) {
-            Scb_804F10A0.sram.settings.offset = 0;
+        if (sram->offset <= 0x14) {
+            if (sram->sram.settings.offset != 0x5000 &&
+                sram->sram.settings.offset != 0xc000) {
+                sram->sram.settings.offset = 0;
+            }
         }
         err = !EXILock(0, 1, WriteSramCallback);
         if (err) {
@@ -1547,18 +1559,18 @@ int UnlockSram(int commit, int offset)
             EXIUnlock(0);
             result = 0;
         } else {
-            unsigned cmd = 0xa0000000 | (Scb_804F10A0.offset * 64 + 0x100);
+            unsigned cmd = 0xa0000000 | (sram->offset * 64 + 0x100);
             int err2 = !EXIImm(0, &cmd, 4, 1, 0);
             err2 |= !EXISync(0);
-            err2 |= !EXIImmEx(0, (unsigned char*)&Scb_804F10A0 + Scb_804F10A0.offset,
-                              64 - Scb_804F10A0.offset, 1);
+            err2 |= !EXIImmEx(0, (unsigned char*)sram + sram->offset,
+                              sram->offset - 64, 1);
             err2 |= !EXIDeselect(0);
             EXIUnlock(0);
             result = !err2;
         }
-        Scb_804F10A0.sync = result;
+        sram->sync = result;
         if (result) {
-            Scb_804F10A0.offset = 64;
+            sram->offset = 64;
         }
         return result;
     }
