@@ -1694,7 +1694,7 @@ void nandCallback(int result, void* block)
     (*(void (**)(int, void*))((char*)block + 4))(result, block);
 }
 
-extern int nandGetType(void*, void*, int*, int, int);
+extern int nandGetType(const char*, unsigned char*, int*, int, int);
 int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block)
 {
     if (s_libState_80558338 != 2)
