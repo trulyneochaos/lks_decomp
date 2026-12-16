@@ -3360,11 +3360,12 @@ done:
 
 int __IntrBlkMsgInt(int fd, int ep, unsigned long len, void *data, int cmd, int cb, int arg, int async)
 {
-    void **vec, **ctx;
+    char *msg = lbl_804CE658;
+    void **ctx;
+    int ret, err;
+    void **vec;
     unsigned char *endpoint;
     unsigned short *length;
-    int ret, err;
-    char *msg = lbl_804CE658;
 
     vec = iosAllocAligned(hId_80557478, 96, 32);
     if (!vec)
@@ -3493,6 +3494,114 @@ extern const char lbl_804CED50[];
 int noFree(void) {
     DEBUGPrint(lbl_804CED50);
     return 0;
+}
+
+int fn_80416660(int final, int event) {
+    int result = 0;
+    int status = WUDGetStatus();
+    if (!final) {
+        if (status == 3) {
+            if (WUDIsBusy()) {
+                WUDCancelSyncDevice();
+                result = 0;
+            } else switch (event) {
+            case 0:
+                DEBUGPrint(lbl_804CED6C);
+                WUDRegisterAllocator((int)noAlloc, (int)noFree);
+            case 2:
+            case 3:
+            {
+                int level = OSDisableInterrupts();
+                if (_shutdown_805583C5) {
+                    OSRestoreInterrupts(level);
+                } else {
+                    int i;
+                    _shutdown_805583C5 = 1;
+                    WUDSetVisibility(0, 0);
+                    for (i = 10; i < 14; i++)
+                        memset(_scArray + i * 70 + 1, 0, 70);
+                    OSCancelAlarm(_managerAlarm);
+                    WUDSetHidRecvCallback(0);
+                    WUDShutdown(0);
+                    OSRestoreInterrupts(level);
+                }
+            }
+                result = 0;
+                break;
+            case 5:
+                if (__OSIsReturnToIdle) {
+                int level = OSDisableInterrupts();
+                if (_shutdown_805583C5) {
+                    OSRestoreInterrupts(level);
+                } else {
+                    int i;
+                    _shutdown_805583C5 = 1;
+                    WUDSetVisibility(0, 0);
+                    for (i = 10; i < 14; i++)
+                        memset(_scArray + i * 70 + 1, 0, 70);
+                    OSCancelAlarm(_managerAlarm);
+                    WUDSetHidRecvCallback(0);
+                    WUDShutdown(0);
+                    OSRestoreInterrupts(level);
+                }
+            } else {
+                int level = OSDisableInterrupts();
+                if (!_startup_805583B8) {
+                    OSRestoreInterrupts(level);
+                } else if (_shutdown_805583C5) {
+                    OSRestoreInterrupts(level);
+                } else {
+                    _shutdown_805583C5 = 1;
+                    _recFlag_8055748C = 1;
+                    DEBUGPrint(lbl_804CED9C, _recCnt_805583BC);
+                    OSRestoreInterrupts(level);
+                }
+            }
+                result = 0;
+                break;
+            case 1:
+            case 4:
+            {
+                int level = OSDisableInterrupts();
+                if (!_startup_805583B8) {
+                    OSRestoreInterrupts(level);
+                } else if (_shutdown_805583C5) {
+                    OSRestoreInterrupts(level);
+                } else {
+                    _shutdown_805583C5 = 1;
+                    _recFlag_8055748C = 1;
+                    DEBUGPrint(lbl_804CED9C, _recCnt_805583BC);
+                    OSRestoreInterrupts(level);
+                }
+            }
+                result = 0;
+                break;
+            case 6:
+            {
+                int level = OSDisableInterrupts();
+                if (!_startup_805583B8) {
+                    OSRestoreInterrupts(level);
+                } else if (_shutdown_805583C5) {
+                    OSRestoreInterrupts(level);
+                } else {
+                    _shutdown_805583C5 = 1;
+                    _recFlag_8055748C = 1;
+                    DEBUGPrint(lbl_804CED9C, _recCnt_805583BC);
+                    OSRestoreInterrupts(level);
+                }
+            }
+                result = 0;
+                break;
+            }
+        } else if (status == 5) {
+            WUDStopSyncSimple();
+            result = 0;
+        } else if (status == 4 || status == 1 || status == 2)
+            result = 0;
+        else if (!status)
+            result = 1;
+    } else result = 1;
+    return result;
 }
 
 extern int __SendData(int, void *);
