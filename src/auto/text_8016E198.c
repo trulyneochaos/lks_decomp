@@ -70,24 +70,21 @@ extern "C" void *fn_8016E198(char *self, void *v2, int a3, int *a4)
     int idx;
     int i;
     char buf[0x140];
-    volatile float f;
 
     idx = fn_8016E5B0(self);
     if (idx < 0) {
-        OSReport(lbl_8046CD8C, 0);
+        OSReport(lbl_8046CD8C);
         return 0;
     }
-    obj = (char *)fn_800733DC(0x880, v2);
+    obj = (char *)fn_800733DC(0x880, a2);
     if (obj != 0) {
         fn_8016E6C4(obj);
     } else {
-        fn_8007347C(obj, v2);
+        fn_8007347C(obj, a2);
         fn_803C7660(0, 0, 0);
     }
-    if (obj == 0) {
-        OSReport(lbl_8046CD8C + 0x55, a3);
-        fn_8016F1C4(obj, a3);
-        return 0;
+    if (!obj) {
+        goto fail;
     }
     fn_800728E4(obj + 0x4c, obj + 0x80, 0x79c, 1);
     o2 = (char *)fn_800733DC(0x138, obj + 0x4c);
@@ -109,10 +106,9 @@ extern "C" void *fn_8016E198(char *self, void *v2, int a3, int *a4)
         fn_8009AFAC(buf + 0x88, *(int *)(buf + 0xc));
         fn_8007BBFC(buf + 0x58);
         fn_8009B084(buf + 0x88, buf + 0x58);
-        *(unsigned char *)(buf + 0xf8) = 0;
+        *(unsigned char *)(buf + 0xf0) = 0;
         *(int *)(buf + 0xf4) = 2;
         *(int *)(buf + 0xf8) = 0;
-        *(unsigned char *)(buf + 0xf0) = 0;
         *(char **)(buf + 0x64) = obj + 0x4c;
         if (fn_8007C800(o2, buf + 0x58) != 0) {
             *(int *)(buf + 0x10) = *(int *)(obj + 0x28);
@@ -122,12 +118,13 @@ extern "C" void *fn_8016E198(char *self, void *v2, int a3, int *a4)
         } else {
             OSReport(lbl_8046CD8C + 0x2a, a3);
         }
-        ((VObj8016E198 *)obj)->v14(v2);
+        ((VObj8016E198 *)obj)->v14(a2);
         fn_8016F138(obj);
         *(void **)(obj + 0xc) = *(void **)(a2 + 0x3c);
         fn_8016E654(a2);
         __destroy_arr(buf + 0x8c, (void *)dtor_8004CD58, 8, 0xa);
     } else {
+    fail:
         OSReport(lbl_8046CD8C + 0x55, a3);
         fn_8016F1C4(obj, a3);
     }
@@ -137,11 +134,10 @@ extern "C" void *fn_8016E198(char *self, void *v2, int a3, int *a4)
     fn_800E7618(buf + 0xdc);
     for (i = 0; i < 0x14; i++) {
         fn_800E7670(buf + 0xdc);
-        fn_8004BDB4((float *)(buf + 0x1c), (float *)v2);
-        f = lbl_8055AE20 - (float)i;
-        *(float *)(buf + 0x20) = *(float *)(buf + 0x20) + f;
+        fn_8004BDB4((float *)(buf + 0x1c), (float *)a2);
+        *(float *)(buf + 0x20) = *(float *)(buf + 0x20) + (lbl_8055AE20 - (float)i);
         *(float *)(buf + 0x128) = (float)(-i);
-        fn_800E8FB0(obj, buf + 0xdc, f);
+        fn_800E8FB0(obj, buf + 0xdc, (float)i);
         if (*(unsigned char *)(buf + 0x160) != 0) {
             break;
         }
