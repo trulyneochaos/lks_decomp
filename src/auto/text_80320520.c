@@ -20,31 +20,19 @@ static inline int IsValidPtrIf(unsigned int p)
     d = f;
     e = f;
     g = f;
-    if ((p & 0x7f800000) + 0x80000000u) {
-        if ((p & 0x7f000000) + 0x7f000000u) g = 0;
+    if ((p & 0xff000000) != 0x80000000) {
+        if ((p & 0xff800000) != 0x81000000) a = 0;
     }
-    if (g != 0) {
-        if ((p & 0x7e000000) + 0x70000000u) f = 0;
-    }
-    if (f != 0) {
-        if ((p & 0x7f800000) + 0x40000000u) e = 0;
-    }
-    if (e != 0) {
-        if ((p & 0x7f000000) + 0x3f000000u) d = 0;
-    }
-    if (d != 0) {
-        if ((p & 0x7e000000) + 0x30000000u) c = 0;
-    }
-    if (c != 0) {
-        if ((p & 0x3fffc000) + 0x20000000u) b = 0;
-    }
-    if (b != 0) {
-        if ((p & 0x0f000000) + 0x80000000u) a = 0;
-    }
-    if (a == 0) {
+    if ((p & 0xf8000000) != 0x90000000) b = 0;
+    if ((p & 0xff000000) != 0xc0000000) c = 0;
+    if ((p & 0xff800000) != 0xc1000000) d = 0;
+    if ((p & 0xf8000000) != 0xd0000000) e = 0;
+    if ((p & 0xffffc000) != 0xe0000000) g = 0;
+    if (a && b && c && d && e && g) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C79C, 0x4a, lbl_8048C79C + 0x10, p);
+        return 0;
     }
-    return a;
+    return 1;
 }
 
 #pragma use_lmw_stmw on
