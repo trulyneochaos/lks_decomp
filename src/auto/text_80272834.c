@@ -197,17 +197,20 @@ typedef struct ParamT { f32 f0, f4; u32 a8, ac; } ParamT;
 typedef ParamT* ParamP;
 static inline void fillP(ParamT* first, ParamT* last)
 {
-    if (first < last) {
+    ParamT* p = first;
+    ParamT* e = last;
+    if (p < e) {
         do {
-            first->f0 = 0.0f;
-            first->f4 = 0.0f;
-            first->a8 = 0;
-            first->ac = 0;
-            ++first;
-        } while (first < last);
+            p->f0 = 0.0f;
+            p->f4 = 0.0f;
+            p->a8 = 0;
+            p->ac = 0;
+            ++p;
+        } while (p < e);
     }
 }
 
+#pragma inline_depth 0
 AxMgr* fn_80272834(AxMgr* self)
 {
     typedef struct { f32 f0, f4; u32 a8, ac; } Param;
