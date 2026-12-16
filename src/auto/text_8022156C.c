@@ -6,11 +6,12 @@ extern void *lbl_80475E00[];
 extern float lbl_8055C6B8;
 int sprintf(char *, const char *, ...);
 void OSReport(const char *, ...);
-extern void *lbl_8049D6D8;
-extern void *lbl_8049D6C8;
+extern void *lbl_8049D6D8[];
+extern void *lbl_8049D6C8[];
 extern void *lbl_805575D8;
 extern void *lbl_805575DC;
 extern void *lbl_80555040;
+int fn_80391A90(void *obj, const float *v);
 int fn_8022156C(void *self, int arg)
 {
     void *obj;
@@ -21,12 +22,9 @@ int fn_8022156C(void *self, int arg)
     if (*(int *)self == 0) {
         obj = *(void **)((char *)self + 4);
     } else {
-        void *names[4];
-        names[0] = lbl_80475E00[0];
-        names[1] = lbl_80475E00[1];
-        names[2] = lbl_80475E00[2];
-        names[3] = lbl_80475E00[3];
-        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)names)[*(int *)self]);
+        Name4 names;
+        names = *(Name4 *)lbl_80475E00;
+        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)&names)[*(int *)self]);
         if (lbl_805575D8 != 0)
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         OSReport((const char *)lbl_8049D6C8, buf);
@@ -36,12 +34,9 @@ int fn_8022156C(void *self, int arg)
     if (*(int *)((char *)self + 8) == 1)
         x = *(float *)((char *)self + 0xc);
     else {
-        void *names[4];
-        names[0] = lbl_80475E00[0];
-        names[1] = lbl_80475E00[1];
-        names[2] = lbl_80475E00[2];
-        names[3] = lbl_80475E00[3];
-        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)names)[*(int *)((char *)self + 8)]);
+        Name4 names;
+        names = *(Name4 *)lbl_80475E00;
+        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)&names)[*(int *)((char *)self + 8)]);
         if (lbl_805575D8 != 0)
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         OSReport((const char *)lbl_8049D6C8, buf);
@@ -51,12 +46,9 @@ int fn_8022156C(void *self, int arg)
     if (*(int *)((char *)self + 0x10) == 1)
         y = *(float *)((char *)self + 0x14);
     else {
-        void *names[4];
-        names[0] = lbl_80475E00[0];
-        names[1] = lbl_80475E00[1];
-        names[2] = lbl_80475E00[2];
-        names[3] = lbl_80475E00[3];
-        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)names)[*(int *)((char *)self + 0x10)]);
+        Name4 names;
+        names = *(Name4 *)lbl_80475E00;
+        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)&names)[*(int *)((char *)self + 0x10)]);
         if (lbl_805575D8 != 0)
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         OSReport((const char *)lbl_8049D6C8, buf);
@@ -66,12 +58,9 @@ int fn_8022156C(void *self, int arg)
     if (*(int *)((char *)self + 0x18) == 1)
         z = *(float *)((char *)self + 0x1c);
     else {
-        void *names[4];
-        names[0] = lbl_80475E00[0];
-        names[1] = lbl_80475E00[1];
-        names[2] = lbl_80475E00[2];
-        names[3] = lbl_80475E00[3];
-        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)names)[*(int *)((char *)self + 0x18)]);
+        Name4 names;
+        names = *(Name4 *)lbl_80475E00;
+        sprintf(buf, (const char *)lbl_8049D6D8, ((char **)&names)[*(int *)((char *)self + 0x18)]);
         if (lbl_805575D8 != 0)
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         OSReport((const char *)lbl_8049D6C8, buf);
