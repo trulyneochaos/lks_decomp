@@ -1895,7 +1895,7 @@ int BTM_IsAclConnectionUp(unsigned char* p);
 
 unsigned short BTM_GetNumAclLinks(void);
 
-unsigned char btm_get_acl_disc_reason_code(void);
+unsigned short btm_get_acl_disc_reason_code(void);
 
 unsigned short BTM_GetHCIConnHandle(void* key);
 
@@ -2534,13 +2534,13 @@ extern const char lbl_804CBB10[];
 extern const char lbl_804CBB3C[];
 void hidh_l2cif_disconnect_ind_80402A54(unsigned short l2cap_cid, int ack_needed)
 {
-    S402F60_ *p = 0;
-    unsigned short disc_res = 0;
     unsigned char i;
+    S402F60_ *p = 0;
+    int disc_res = 0;
 
     for (i = 0; i < 0x10; i++) {
         S402F60_ *e = (S402F60_ *)hh_cb + i;
-        if (e->used && e->st && (e->a == l2cap_cid || e->b == l2cap_cid)) {
+        if (e->used && e->st && (l2cap_cid == e->a || l2cap_cid == e->b)) {
             break;
         }
     }
@@ -2567,7 +2567,7 @@ void hidh_l2cif_disconnect_ind_80402A54(unsigned short l2cap_cid, int ack_needed
             disc_res = btm_get_acl_disc_reason_code();
         {
             unsigned short r = *(unsigned short *)((char *)p + 0xa);
-            unsigned int d = disc_res;
+            unsigned short d = disc_res;
             if (d == 5 || d == 6 || d == 0xe || d == 0x18 || d == 0x26 || d == 0x29 || d == 0x25 || d == 0x17)
                 r = 0xf;
             (*(void (**)(int, int, int, int))(hh_cb + 0x340))(i, 1, r, 0);
