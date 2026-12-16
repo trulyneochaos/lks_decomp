@@ -1590,8 +1590,8 @@ void nandShutdownCallback(int result, int *done)
 void fn_803E4E44(int result, void* block);
 extern int ISFS_ReadDir(const char *path, int a, int *out);
 #pragma dont_inline reset
-static inline int nandRelInl(const char *p) { return *p == '/' ? 0 : 1; }
-static inline int nandPrivInl(const char *p) { return strncmp(p, lbl_804C8A90, 8) == 0; }
+static inline int nandRelInl(const char *p) { if (*p == '/') return 0; return 1; }
+static inline int nandPrivInl(const char *p) { if (strncmp(p, lbl_804C8A90, 8) == 0) return 1; return 0; }
 #define nandAbsPathInl(absPath, path)                                  \
     do {                                                               \
         int len;                                                       \
