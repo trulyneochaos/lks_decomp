@@ -132,5 +132,3 @@ void fn_8033E428(char *self)
         }
     }
 }
-typedef struct VT { char pad[0x10]; void (*fn)(void *); } VT;
-typedef struct Obj { int a; int b; VT *vt; } Obj;
