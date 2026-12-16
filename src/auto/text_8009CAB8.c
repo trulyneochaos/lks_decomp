@@ -32,7 +32,7 @@ extern int fn_801B6330(void);
 extern int fn_800B48F0(unsigned char *);
 extern unsigned int fn_800B6394(int);
 extern int fn_800B4220(char *);
-extern int fn_800B9FA0(unsigned char *, float *, float);
+extern int fn_800B9FA0(unsigned char *, void *, float);
 extern void fn_8023E494(void);
 extern int fn_80241A68(void);
 extern int fn_80181F60(unsigned char *, int);
