@@ -444,16 +444,13 @@ extern "C" int fn_80306B80(unsigned char *self, int matId)
     if (anm != 0) {
         if (!IsValidPtrIf05BC0(anm))
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xd0, lbl_8048A4CF + 0x264, anm);
-        {
-            void (*fn)(unsigned char *, int, int, unsigned int) = (void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3];
-            fn(anm, 0x10003, 0, (unsigned int)self);
-        }
+        ((void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3])(anm, 0x10003, 0, (unsigned int)self);
         *(unsigned char **)(*(char **)(self + 0x1c) + matId * 4) = 0;
         found = 0;
         for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
             n = 0x8000;
             for (j = 0; j < *(int *)(self + 0x18); j++) {
-                unsigned char *p = *(unsigned char **)(*(char **)(self + 0x1c) + j * 4);
+                char *p = *(char **)(*(char **)(self + 0x1c) + j * 4);
                 if (p != 0) {
                     if (fn_80305BC0((int *)p, i) != 0) {
                         found = 1;
@@ -972,6 +969,16 @@ static inline int IsValidPtrC(const void *p)
            ((v & 0xFF800000) == 0x3F000000) || ((v & 0xF8000000) == 0x30000000) ||
            ((v & 0xFFFFC000) == 0x20000000);
 }
+#define PTRCHK_92C4(q, line, off) { \
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
+    unsigned long hi = (q) & 0xFF000000; \
+    if (hi != 0x80000000 && ((q) & 0xFF800000) != 0x7F000000) b10 = 0; \
+    if (!b10 && ((q) & 0xF8000000) != 0x70000000) b9 = 0; \
+    if (!b9 && ((q) & 0xF0000000) != 0x40000000) b8 = 0; \
+    if (!b8 && ((q) & 0xFF800000) != 0x3F000000) b7 = 0; \
+    if (!b7 && ((q) & 0xF8000000) != 0x30000000) b6 = 0; \
+    if (!b6 && ((q) & 0xFFFFC000) != 0x20000000) b5 = 0; \
+    if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, line, lbl_8048A4CF + off, (void *)(q)); }
 #pragma pop
 
 // --- auto/text_8030887C.c
