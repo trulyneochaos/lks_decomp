@@ -40,7 +40,7 @@ extern float lbl_80555158;
 extern float lbl_80558B00;
 extern void *fn_800733DC(int, void *);
 extern void *fn_800730CC(void *);
-extern void fn_80301034(int, void *, void *, void *, int);
+extern int fn_80301034(int, void *, void *, void *, int);
 extern int fn_80073314(void *, void *);
 extern void OSReport(const char *, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
