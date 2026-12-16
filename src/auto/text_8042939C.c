@@ -1,6 +1,11 @@
 extern unsigned char _speakerVolume;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
+extern int WPADRead(int chan, void *buf);
+extern int WPADControlDpd(int chan, int cmd, void (*cb)(int, int));
+extern unsigned char lbl_804D1ACC[];
+extern float lbl_8055F820;
+extern float lbl_8055F824;
 extern float lbl_8055F7D0;
 extern float lbl_8055F7D4;
 extern float lbl_8055F7D8;
