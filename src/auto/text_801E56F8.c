@@ -3,10 +3,7 @@
 typedef struct { void *p[4]; } T4;
 typedef struct {
     int type;
-    union {
-        int value;
-        void *ptr;
-    };
+    int value;
 } Arg;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
