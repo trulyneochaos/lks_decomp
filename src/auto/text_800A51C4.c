@@ -27,7 +27,7 @@ typedef struct {
 
 typedef struct {
     int unk0;
-    int unk4;
+    char *unk4;
 } SubRef;
 
 typedef struct {
