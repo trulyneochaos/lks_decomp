@@ -57,7 +57,7 @@ extern "C" unsigned char fn_802A1F04(char *self)
     case 0:
         *(unsigned char *)(self + 0x28) = fn_8014CB7C(c, 1);
         fn_8014CB54(c, 1, 0);
-        if (fn_800AEE70() != 0) {
+                    if (fn_800AEE70() != 0) {
             fn_800AEE70();
             fn_800B8B68();
             fn_80065094();
