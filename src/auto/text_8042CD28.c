@@ -3370,6 +3370,10 @@ u8 __THPReadScaneHeader(void)
     return 0;
 }
 
+extern u8* __THPWorkArea;
+extern u8* __THPHuffmanSizeTab;
+extern u16* __THPHuffmanCodeTab;
+extern u8* __THPHuffmanBits;
 extern THPHuffmanTab* Ydchuff;
 extern THPHuffmanTab* Udchuff;
 extern THPHuffmanTab* Vdchuff;
