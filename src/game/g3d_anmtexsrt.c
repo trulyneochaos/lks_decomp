@@ -1065,7 +1065,16 @@ void fn_80309E14(unsigned char *self, void *out, unsigned int ret)
 
 // --- auto/text_803088E0.c
 #pragma push
-
+#pragma cplusplus on
+typedef struct AnmTexSrtRes {
+    int unk0;
+    char unk4[0x1c];
+    unsigned short unk20;
+    char unk22[2];
+    int unk24;
+    int unk28;
+} AnmTexSrtRes;
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80308C2C.c
