@@ -93,7 +93,7 @@ int fn_802B480C(Data802B480C *data, u32 *out, In802B480C *in)
     fn_802B52D8(&x1, data, mode);
     fn_802B5354(&t0, data, mode);
     fn_802B53D0(&t1, data, mode);
-    fn_802B544C((u16 *)((char *)&t1 + 0), data, mode);
+    fn_802B544C((u16 *)((char *)t1 + 0), data, mode);
     fn_802B54C8((u16 *)&t0, data, mode, idx);
     fn_802B561C((u16 *)&t1, data, mode, idx);
     out[0] = (u32)fn_8029EFA4(in->unk_4, e.b);
