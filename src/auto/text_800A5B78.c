@@ -15,7 +15,7 @@ int fn_800A5B78_lookup(int self, void *name)
     n = **(int **)(self + 0x40);
     p = *(int **)(self + 4);
     for (i = 0; i < n; i++, p += 0x12) {
-        if (fn_80090AD4((void *)p[14], name) == 0)
+        if (fn_80090AD4((void *)p[14], name) != 0)
             return 1;
     }
     return 0;
@@ -35,7 +35,7 @@ int fn_800A5B78(int self, void *name, int out, int max)
         return 0;
     if (*(int *)(self + 4) == 0)
         return 0;
-    if (name != 0 && *(char *)name == 0)
+    if (name != 0 && *(signed char *)name == 0)
         name = *(void **)(*(int *)(self + 4) + 0x38);
     if (fn_800A5B78_lookup(self, name) == 0)
         return 0;
@@ -44,7 +44,7 @@ int fn_800A5B78(int self, void *name, int out, int max)
     n = **(int **)(self + 0x40);
     arr = *(int **)(self + 4);
     for (i = 0; i < n; i++, arr += 0x12) {
-        if (*(char *)(arr + 0x11) == 0)
+        if (*(signed char *)(arr + 0x11) == 0)
             continue;
         if (fn_80090AD4((void *)arr[14], name) == 0)
             continue;
