@@ -6,7 +6,7 @@ typedef struct {
 
 int nz(int x)
 {
-    return (x > 0) | (x < 0);
+    return (x < 0) != (x > 0);
 }
 
 #pragma use_lmw_stmw on
