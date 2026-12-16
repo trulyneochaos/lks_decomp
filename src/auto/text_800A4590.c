@@ -15,11 +15,14 @@ struct Ent {
 };
 
 typedef struct {
-    char pad0[0x2c];
-    Vec4 nxl;       /* 0x2c */
-    Vec4 n2l;       /* 0x2c */
-    Vec3 n2;        /* 0x2c */
-} Ent3;
+    Vec3 center;    /* 0x0 */
+    char padc[0xc];
+    Vec4 nx;        /* 0xc */
+    Vec4 nx2;       /* 0x2c */
+    Vec3 n;         /* 0x38 */
+    Vec3 tmp;       /* 0x44 */
+    unsigned int f54, f58, f5c, f60;
+} Ent2b;
 
 typedef struct {
     Vec3 center;    /* 0x0 */
