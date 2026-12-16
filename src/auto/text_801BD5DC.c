@@ -14,14 +14,17 @@ extern int fn_801BE1C8(char *);
 extern int fn_801BE948(void *, int);
 extern int fn_801BF028(char *, void *, void *, int, int, int);
 extern char lbl_80555EA8[];
+void *fn_801BD5DC_look(int n);
+#pragma inline_depth 0
 void *fn_801BD5DC_look(int n)
 {
     return (void *)n;
 }
+#pragma inline_depth 1
 void fn_801BD5DC(char *self, char *out)
 {
-    char *b = (char *)look(0x640 + ((0x1f - ((unsigned int)look(0x640) & 0x1f)) & 0x1f));
-    char *buf = (char *)look(0x1c0);
+    char *b = (char *)fn_801BD5DC_look(0x640 + ((0x1f - ((unsigned int)fn_801BD5DC_look(0x640) & 0x1f)) & 0x1f));
+    char *buf = (char *)fn_801BD5DC_look(0x1c0);
     int r = 0;
     int res;
     int i;
