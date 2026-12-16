@@ -33,3 +33,4 @@ int fn_80180C7C(char *self, int idx, char *src, int n)
     OSReport(lbl_8046D713 + 0xc6, idx, (int)q >> 10, n >> 10);
     return 1;
 }
+#pragma use_lmw_stmw reset
