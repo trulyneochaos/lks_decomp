@@ -30,8 +30,7 @@ typedef struct Machine {
 #define STACK_POP(val) do {                                                      \
         char *p_ = self->sp - 8;                                                 \
         self->sp = p_;                                                           \
-        (val).type = *(int *)p_;                                                 \
-        (val).v.i = *(int *)(p_ + 4);                                            \
+        (val) = *(Var *)p_;                                                      \
         *(int *)(self->sp) = 0;                                                  \
         *(int *)(self->sp + 4) = 0;                                              \
     } while (0)
