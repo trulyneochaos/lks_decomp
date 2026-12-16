@@ -149,8 +149,8 @@ extern void GXSetTevColorIn(int, unsigned char, unsigned char, unsigned char, un
 extern void GXSetTevAlphaIn(int, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void GXSetTevColorOp(int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void GXSetTevAlphaOp(int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-extern void GXSetTevKColorSel(int, int);
-extern void GXSetTevKAlphaSel(int, int);
+extern void GXSetTevKColorSel(int, unsigned char);
+extern void GXSetTevKAlphaSel(int, unsigned char);
 extern void GXSetTevSwapMode(int, int, int);
 extern void GXSetTevOrder(int, int, int, int);
 extern void GXSetNumIndStages(int);
@@ -190,18 +190,18 @@ void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
     GXSetClipMode(info->f_0 >> 3 & 1);
     GXSetNumTevStages(info->f_5);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
-    p1 = (char*)info + 8;
-    p2x = (char*)info + 0x10;
+    p1 = (char*)info;
+    p2x = (char*)info;
     for (i = 0; i < info->f_5; i++) {
         GXSetTevDirect(i);
-        GXSetTevColorIn(i, p1[4], p1[5], p1[6], p1[7]);
-        GXSetTevAlphaIn(i, p1[0x28], p1[0x29], p1[0x2a], p1[0x2b]);
-        GXSetTevColorOp(i, p2x[4], p2x[5], p2x[6], p2x[7], p2x[8]);
-        GXSetTevAlphaOp(i, p2x[0x28], p2x[0x29], p2x[0x2a], p2x[0x2b], p2x[0x2c]);
-        GXSetTevKColorSel(i, info->f_8[i + 0x50]);
-        GXSetTevKAlphaSel(i, info->f_8[i + 0x54]);
+        GXSetTevColorIn(i, p1[0xc], p1[0xd], p1[0xe], p1[0xf]);
+        GXSetTevAlphaIn(i, p1[0x30], p1[0x31], p1[0x32], p1[0x33]);
+        GXSetTevColorOp(i, p2x[0x1c], p2x[0x1d], p2x[0x1e], p2x[0x1f], p2x[0x20]);
+        GXSetTevAlphaOp(i, p2x[0x40], p2x[0x41], p2x[0x42], p2x[0x43], p2x[0x44]);
+        GXSetTevKColorSel(i, p1[0x54]);
+        GXSetTevKAlphaSel(i, p1[0x58]);
         GXSetTevSwapMode(i, 0, 0);
-        t = p1[0];
+        t = p1[8];
         if (t == 0) {
             if (*(int*)(self + 0xc4) != 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, 0x86, lbl_804902C0 + 0x18);
