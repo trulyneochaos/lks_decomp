@@ -18,6 +18,15 @@ static inline __vec2 ps_merge00(f32x2 a, f32x2 b)
     return (__vec2)(v2sf)(aa + bb);
 }
 
+static inline __vec2 ps_madds0(__vec2 a, float s, __vec2 c)
+{
+    f32x2 sa;
+    __vec2 sb;
+    sa = (f32x2)(v2sf)s;
+    sb = ps_merge00(sa, sa);
+    return a * sb + c;
+}
+
 extern char lbl_8048B4F8[];
 extern char lbl_804984AB[];
 extern char lbl_80498491[];
@@ -34,7 +43,7 @@ void fn_8030FAC0(void *out, void *a, void *b, void *bl, void *p, const char *nam
 {
     char *res;
     unsigned char *anim;
-    f32x2 w[3];
+    f32x2 w0, w1, w2;
     int i;
 
     if (a == 0) {
@@ -49,7 +58,11 @@ void fn_8030FAC0(void *out, void *a, void *b, void *bl, void *p, const char *nam
         if (type == 3) {
             unsigned int node = (anim[2] << 8) + anim[3];
             unsigned int count = anim[4];
-            float *zero = (float *)&w[0];
+            f32x2 zero;
+            float *zf = (float *)&zero;
+            zf[0] = lbl_8055E404;
+            zf[1] = lbl_8055E404;
+            w0 = w1 = w2 = zero;
             *(unsigned int *)((char *)b + node * 4) = 0xf000;
             anim += 4;
             for (i = 0; i < count; i++) {
@@ -62,15 +75,15 @@ void fn_8030FAC0(void *out, void *a, void *b, void *bl, void *p, const char *nam
                 mptr = (float *)(res + idx * 0x30);
                 weight = (float)(((anim[2] << 24) | (anim[3] << 16) | (anim[4] << 8) | anim[5]));
                 m = (f32x2 *)mptr;
-                w[0] = m[0] * weight + w[0];
-                w[1] = m[1] * weight + w[1];
-                w[2] = m[2] * weight + w[2];
+                w0 = m[0] * weight + w0;
+                w1 = m[1] * weight + w1;
+                w2 = m[2] * weight + w2;
                 *(unsigned int *)((char *)b + idx * 4) &= *(unsigned int *)((char *)b + node * 4);
                 anim += 6;
             }
-            *(f32x2 *)((char *)out + node * 0x30 + 0) = w[0];
-            *(f32x2 *)((char *)out + node * 0x30 + 8) = w[1];
-            *(f32x2 *)((char *)out + node * 0x30 + 16) = w[2];
+            *(f32x2 *)((char *)out + node * 0x30 + 0) = w0;
+            *(f32x2 *)((char *)out + node * 0x30 + 8) = w1;
+            *(f32x2 *)((char *)out + node * 0x30 + 16) = w2;
         } else if (type == 5) {
             unsigned int node = (anim[1] << 8) + anim[2];
             unsigned int node2 = (anim[3] << 8) + anim[4];
