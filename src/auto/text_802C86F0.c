@@ -39,7 +39,7 @@ typedef struct {
 } Time802C86F0;
 
 extern int fn_80158654(void);
-extern char *fn_8015DFD0(int);
+extern int fn_8015DFD0(char *);
 extern int fn_802E57FC(Slot802C86F0 *);
 extern char *fn_802E5818(Slot802C86F0 *, int);
 extern void fn_801B6EC4(void *, int);
