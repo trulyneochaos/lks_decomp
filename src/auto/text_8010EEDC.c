@@ -3,6 +3,7 @@
 typedef unsigned int u32;
 typedef struct Vec3f { float x, y, z; } Vec3f;
 typedef struct Node8010EEDC Node8010EEDC;
+#define NODE_OWNER next
 typedef struct Cmd8010EEDC Cmd8010EEDC;
 typedef struct Obj8010EEDC Obj8010EEDC;
 struct Node8010EEDC {
@@ -50,3 +51,66 @@ extern char lbl_80497281[];
 extern const float lbl_8055A280;
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern float FrSqrt__Q24nw4r4mathFf(float);
+
+int fn_8010EEDC(Obj8010EEDC *self, Cmd8010EEDC *cmd)
+{
+    Node8010EEDC *node;
+    Node8010EEDC *tail;
+    Obj8010EEDC *ctx;
+    float v1[3];
+    float v2[3];
+    int r1;
+    int r2;
+    int r;
+    float dx, dy, dz, dist;
+
+    ctx = cmd->mgr;
+    if (ctx == 0)
+        return 1;
+    if (fn_8010F5BC(ctx, cmd->field2c) != 0)
+        return 2;
+    node = fn_8010F4C0(self);
+    if (node == 0)
+        return 3;
+    fn_8010C838(ctx);
+    fn_8010B734(v1, cmd);
+    fn_8010B734(v2, cmd->c);
+    r1 = fn_8010AEE8(self, v1);
+    r2 = fn_8010AEE8(self, v2);
+    if (r1 == 0) {
+        r = fn_8010B2C8(self, v1);
+        r = fn_8010F600(self, (void *)r, (void *)r2);
+        node->field38 = r;
+        if (r == -1)
+            return 4;
+    }
+    node->field30 = self->count;
+    fn_8010B818(node->d1, cmd);
+    fn_8010B818(node->d2, cmd->c);
+    node->field2c = (int)ctx;
+    node->field34 = 2;
+    if (self->freeList == 0) {
+        self->freeList = node;
+    } else {
+        tail = self->freeList;
+        while (tail->field38 != 0)
+            tail = (Node8010EEDC *)tail->field38;
+        tail->field38 = (int)node;
+    }
+    node->owner = ctx;
+    node->field3c = cmd->field0;
+    dx = v2[0] - v1[0];
+    dy = v2[1] - v1[1];
+    dz = v2[2] - v1[2];
+    dist = dx * dx + dy * dy + dz * dz;
+    if (!(dist >= lbl_8055A280))
+        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
+    if (dist <= lbl_8055A280)
+        dist = lbl_8055A280;
+    else
+        dist = dist * FrSqrt__Q24nw4r4mathFf(dist);
+    self->count = self->count + 1;
+    if (self->count >= 0xffffffff)
+        self->count = 1;
+    return 0;
+}
