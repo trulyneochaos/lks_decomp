@@ -600,8 +600,6 @@ float fn_803047B0(unsigned char *self)
     return ((float *)(self + 0x1c))[0];
 }
 
-extern void fn_8032E69C(float *p, void *obj, int idx, float f);
-extern float lbl_80556A68;
 void fn_8030502C(unsigned char *self)
 {
     int i;
