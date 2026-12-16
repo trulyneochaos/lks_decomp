@@ -5,7 +5,6 @@ extern int lbl_804F0C2C[];
 extern int lbl_804F0CBC[];
 typedef struct { unsigned int field0; unsigned int *data; unsigned int count; } Tbl;
 extern char lbl_804F0BA8[];
-#pragma global_optimizer off
 static inline void Tbl_rm(Tbl *v, unsigned int val)
 {
     unsigned int n = v->count;
@@ -20,10 +19,8 @@ static inline void Tbl_rm(Tbl *v, unsigned int val)
         break;
     }
     if (idx >= 0 && (unsigned int)idx < n) {
-        q = &v->data[idx];
         for (i = idx; i < (int)v->count - 1; i++) {
-            *q = q[1];
-            q++;
+            v->data[i] = v->data[i + 1];
         }
         v->count = v->count - 1;
     }
