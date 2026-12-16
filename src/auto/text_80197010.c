@@ -17,8 +17,6 @@ typedef float v2sf __attribute__((mode(V2SF)));
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf2 __attribute__((mode(V2SF)));
-#pragma pop
-#pragma pop
 
 static inline void vec3_sub(Vec3f *o, const Vec3f *a, const Vec3f *b)
 {
