@@ -30,9 +30,7 @@ static inline void *resPtr_check(void *p)
 
 static inline void *resPtr_get(void *p)
 {
-    unsigned addr = (unsigned)p;
-
-    if (!((addr >> 27) == 0x14 || ((addr >> 19) & 0xfff) == 0x1c1 || ((addr >> 21) & 0x7ff) == 0x1e0))
+    if (p == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
     if (*(int *)((char *)p + 0x18) != 0)
         return (char *)p + *(int *)((char *)p + 0x18);
@@ -75,7 +73,7 @@ void *fn_80086AEC(void *out, int arg, int *params, int type)
 {
     struct AnimEntry *entry;
     int k;
-    char *src;
+    void *src;
 
     if (*params == 0)
         return 0;
@@ -97,10 +95,10 @@ void *fn_80086AEC(void *out, int arg, int *params, int type)
         return 0;
     }
     if (entry->unk10 == 2) {
-        int a = *(int *)(arg + 4);
-        int c = *params;
+        int a2 = *(int *)(arg + 4);
+        int c2 = *params;
         fn_800730CC(*(void **)arg);
-        fn_80308420(*(void **)arg, &entry->unk14, &a, &c, 0);
+        fn_80308420(*(void **)arg, &entry->unk14, &a2, &c2, 0);
         entry->unk18 = 0;
     }
     if (*(void **)params == 0) {
@@ -115,9 +113,22 @@ void *fn_80086AEC(void *out, int arg, int *params, int type)
         return 0;
     }
 call:
-    src = resPtr_check(*(void **)params);
+    if (*(void **)params == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
+    src = *(void **)params;
+    if (*(int *)((char *)src + 0x18) != 0)
+        src = (char *)src + *(int *)((char *)src + 0x18);
+    else
+        src = 0;
     if (fn_80073314(src, *(void **)arg) == 0) {
-        OSReport(lbl_80460BE4 + 0xbd, resPtr_check(*(void **)params));
+        if (*(void **)params == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
+        src = *(void **)params;
+        if (*(int *)((char *)src + 0x18) != 0)
+            src = (char *)src + *(int *)((char *)src + 0x18);
+        else
+            src = 0;
+        OSReport(lbl_80460BE4 + 0xbd, src);
         return 0;
     }
     if (*(int *)(arg + 8) != 0) {
