@@ -18,11 +18,7 @@ struct NoCtor {
     NoCtor() {}
     ~NoCtor() {}
 };
-struct CtorObj {
-    CtorObj() {}
-    ~CtorObj();
-    void *p;
-};
+void fn_801073A8_dummy(void);
 extern "C" void *__end__catch(void *);
 inline void *keepArr(void **p, void *a)
 {
