@@ -9,8 +9,6 @@ extern char lbl_804A70B0[];
 extern char lbl_804D8578[];
 extern void *fn_80166CB8(void *, int);
 extern void fn_80168024(void *, int);
-extern int fn_80169180(void);
-extern void *fn_80190C38(void *);
 extern void fn_802124EC(void *, int);
 extern void fn_8004AF20(void *);
 extern int sprintf(char *, const char *, ...);
@@ -35,11 +33,15 @@ extern void fn_801669A8(void *, int, int);
 extern void fn_8019C0B4(int, int);
 extern void OSReport(const char *, ...);
 extern float lbl_8055C3AC, lbl_8055C3B0, lbl_8055C3B4, lbl_8055C3E0;
+extern int fn_80169180();
+extern void *fn_80190C38();
+extern int fn_801A1134();
+#pragma use_lmw_stmw on
 void fn_8021BA8C(char *self)
 {
     void *obj, *scene;
     int res;
-    float tmp[8];
+    float pos[3];
     char buf[0x20];
 
     obj = fn_80166CB8(*(void **)(self + 0x78), lbl_8055DB18);
@@ -48,18 +50,17 @@ void fn_8021BA8C(char *self)
         obj = fn_80166CB8(*(void **)(self + 0x78), lbl_8055DB18);
         if (obj != 0) {
             fn_80169180();
-            scene = fn_80190C38(obj);
+            scene = fn_80190C38();
             fn_802124EC(scene, 1);
             fn_8004AF20(buf);
             sprintf(buf + 0xc, lbl_80475639, lbl_80475639 + 7, 2);
-            fn_80165BF0(tmp + 5, obj, buf + 0xc);
-            fn_8004BDB4(buf, tmp + 5);
+            fn_80165BF0(pos, obj, buf + 0xc);
+            fn_8004BDB4(buf, pos);
             if (*(int *)(self + 0x17c) != 0) {
-                tmp[1] = lbl_8055C3AC * (float)(*(int *)(self + 0x17c) - 1) + tmp[1];
+                pos[1] = lbl_8055C3AC * (float)(*(unsigned int *)(self + 0x17c) - 1) + pos[1];
             }
-            tmp[0] = (float)fn_80191284(self + 0x18);
-            tmp[0] = lbl_8055C3E0 + (tmp[1] - lbl_8055C3B0 * (float)fn_80191284(self + 0x18)) + lbl_8055C3B4;
-            fn_80212614(scene, tmp, lbl_8055C3E0);
+            pos[0] = (float)fn_80191284(self + 0x18);
+            fn_80212614(scene, pos, lbl_8055C3E0 + (pos[1] - lbl_8055C3B0 * (float)fn_80191284(self + 0x18)) + lbl_8055C3B4);
             if (*(int *)(self + 0x17c) == 0) {
                 *(int *)(self + 0x10) = 1;
                 fn_80271B5C(self + 0x18, 0, *(int *)(self + 0x17c), 1, 0, 1, 1);
@@ -86,7 +87,7 @@ void fn_8021BA8C(char *self)
                         fn_801A1134();
                         fn_80059AB4();
                         fn_8019E5D0();
-                        if (fn_8008FB58(0, 1)) {
+                        if (fn_8008FB58((void *)fn_8019E5D0(fn_80059AB4(fn_80059AB4(fn_80059AB4(fn_8019E5D0(fn_80059AB4(fn_80059AB4(0))))))), 1)) {
                             fn_800C30A4();
                             *(int *)(self + 0x10) = 1;
                             fn_802D1450(self);
@@ -108,19 +109,19 @@ void fn_8021BA8C(char *self)
                         fn_8021B9DC(self);
                         fn_802124EC(scene, 0);
                         fn_801669A8(*(void **)(self + 0x78), lbl_8055DB18, 0);
-                        fn_8019C0B4(0, 0x44);
+                        fn_8019C0B4(res, 0x44);
                         break;
                     case 1:
                         fn_8021B9DC(self);
                         fn_802124EC(scene, 0);
                         fn_801669A8(*(void **)(self + 0x78), lbl_8055DB18, 0);
-                        fn_8019C0B4(0, 0x45);
+                        fn_8019C0B4(res, 0x45);
                         break;
                     case 2:
                         fn_8021B9DC(self);
                         fn_802124EC(scene, 0);
                         fn_801669A8(*(void **)(self + 0x78), lbl_8055DB18, 0);
-                        fn_8019C0B4(0, 0x12);
+                        fn_8019C0B4(res, 0x12);
                         break;
                     case 4:
                         fn_800C0668(3);
