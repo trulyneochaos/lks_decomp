@@ -64,8 +64,8 @@ static inline void release_slot2(char *self, int k)
     if (p) {
         if (!(self + k * 0x78 + 0x844))
             Panic__Q24nw4r2dbFPCciPCce(lbl_804985B0, 0x233, lbl_8049858C);
-        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(p + 12, self + k * 0x78 + 0x8a0);
-        fn_8007347C(*(void **)(slot + 0x83c), self + 0x1068);
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(p + 12, self + k * 0x78 + 0x8c0);
+        fn_8007347C(p, self + 0x1068);
         *(void **)(slot + 0x83c) = 0;
     }
     if (*(int *)(self + k * 4 + 0x1308)) {
