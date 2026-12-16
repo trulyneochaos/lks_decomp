@@ -26,6 +26,11 @@ struct Vec3 {
     float x, y, z;
 };
 
+#pragma push
+#pragma ppc_ps on
+typedef float __vec2 __attribute__((vector_size(8)));
+#pragma pop
+
 /* Area of the triangle (pos, center, p): normal of the two edge vectors in the XZ plane. */
 static inline float tri_area(const struct Vec3 *p, const struct Vec3 *q)
 {
