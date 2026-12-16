@@ -34,7 +34,7 @@ extern "C" float lbl_8055D20C;
 #pragma cplusplus on
 extern "C" void fn_8029F5B4(char *, char *, char *);
 #pragma cplusplus on
-void fn_8029F5B4(char *self, char *str, char *arg)
+void fn_8029F5B4(char *self, char *str, char *arg, float w, float h, float d1)
 {
     class Component {
     public:
@@ -51,22 +51,25 @@ void fn_8029F5B4(char *self, char *str, char *arg)
     unsigned int d;
     float pos[2];
     char buf[0x100];
-    float w, h, tmp;
+    float tmp;
     int old;
+    float lineH, lineH2;
+    unsigned int u;
 
     if (fn_8019E070() == 0) {
         *(float *)(arg + 4) = *(float *)(arg + 4) + lbl_8055D208;
-        w = lbl_8055D1F0 * w;
-        h = lbl_8055D1F0 * h;
+        w = w * lbl_8055D1F0;
+        h = h * lbl_8055D1F0;
         old = fn_8029F49C(self);
         GetFontWidth__Q34nw4r2ut10CharWriterCFv(self);
         tmp = GetFontHeight__Q34nw4r2ut10CharWriterCFv(self);
         fn_80092BD4(pos, arg);
-        fn_8009CF94(self, 0x300);
+        u = __cvt_fp2unsigned(tmp * h);
         pos[0] = pos[0] + lbl_8055D20C;
-        pos[1] = pos[1] + (tmp * h - 176.0f - 4.0f);
+        pos[1] = pos[1] + ((float)u - lbl_8055D200 - lbl_8055D1EC);
+        fn_8009CF94(self, 0x300);
         fn_80062088(&a, lbl_8055B594, lbl_8055B595, lbl_8055B596, 0xff);
-        fn_80062088(&b, lbl_8055B594, lbl_8055B594, lbl_8055B59C, 0xff);
+        fn_80062088(&b, lbl_8055B59B, lbl_8055B59B, lbl_8055B59C, 0xff);
         fn_8016534C(&c, &b);
         fn_80068FB0(self, &c);
         dtor_8004B298(&c, -1);
@@ -78,23 +81,24 @@ void fn_8029F5B4(char *self, char *str, char *arg)
         sprintf(buf, lbl_80481A6A + 0x15, str);
         fn_8019E9CC(self, w, h);
         fn_8009F958(self, buf);
-        h = h - 4.0f - 0.0f;
+        lineH = h - lbl_8055D1EC;
         fn_8019E9CC(self, w, lbl_8055D1F0 * h);
         fn_8009F958(self, lbl_80481A6A + 1);
+        lineH2 = -lineH;
         fn_8019E9CC(self, w, h);
         ((Component *)self)->SetPos(pos[0], pos[1]);
         fn_80068E30(self, buf);
         ((Component *)self)->Draw();
         fn_8019E9CC(self, w, lbl_8055D1F0 * h);
-        pos[0] = pos[0] + (0.0f - 0.0f);
-        pos[1] = pos[1] + -(tmp * h - 176.0f);
+        u = __cvt_fp2unsigned(tmp * h);
+        pos[0] = pos[0] + lineH;
+        pos[1] = pos[1] + ((float)u - lbl_8055D200 - lbl_8055D200);
         ((Component *)self)->SetPos(pos[0], pos[1]);
         fn_80068E30(self, lbl_80481A6A + 1);
         ((Component *)self)->Draw();
         fn_80271AC4(buf);
-        pos[0] = pos[0] + (0.0f - 0.0f);
-        pos[1] = pos[1] + (tmp * h - 176.0f);
-        ((Component *)self)->SetPos(pos[0], pos[1]);
+        pos[0] = pos[0] + lineH;
+        ((Component *)self)->SetPos(lineH2 + pos[0], pos[1]);
         fn_8019E9CC(self, w, h);
         fn_80068E30(self, buf);
         ((Component *)self)->Draw();
@@ -102,6 +106,4 @@ void fn_8029F5B4(char *self, char *str, char *arg)
     }
 }
 #pragma cplusplus reset
-extern "C" void fn_8029F5B4(char *, char *, char *);
-void fn_8029F5B4(char *self, char *str, char *arg);
 #pragma cplusplus reset
