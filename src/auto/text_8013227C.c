@@ -39,4 +39,5 @@ extern void fn_800728C0(void *);
 extern void fn_800728E4(void *, void *, int, int);
 extern void *fn_8015371C(void);
 extern void *fn_80153EB4(void *, short);
+typedef void (*Fn8013227C)(void *);
 
