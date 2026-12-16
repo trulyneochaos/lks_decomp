@@ -6,7 +6,7 @@ typedef struct Obj {
 
 static inline int fn_802FF8D4_IsValid(unsigned int p)
 {
-  int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
+  int f = 1, e = 1, d = 1, c = 1, b = 1, a = 1;
   if (!((p & 0xFF000000) == 0x80000000 || (p & 0xFF800000) == 0x81000000)) f = 0;
   if (f == 0 && (p & 0xF8000000) != 0x90000000) e = 0;
   if (e == 0 && (p & 0xFF000000) != 0xC0000000) d = 0;
@@ -27,25 +27,17 @@ extern char lbl_804AE222[];
 extern void dtor_802FFB60(void *, int);
 int *fn_802FF8D4(Obj *self, int **out, int arg)
 {
-  char tmp[8];
+  char tmp[16];
   int *res;
   int v;
   float f1, f2;
   unsigned char b0, b1, b2, b3;
-  unsigned int p = (unsigned int)self;
-  int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
-  if (!((p & 0xFF000000) == 0x80000000 || (p & 0xFF800000) == 0x81000000)) f = 0;
-  if (f == 0 && (p & 0xF8000000) != 0x90000000) e = 0;
-  if (e == 0 && (p & 0xFF000000) != 0xC0000000) d = 0;
-  if (d == 0 && (p & 0xFF800000) != 0xC1000000) c = 0;
-  if (c == 0 && (p & 0xF8000000) != 0xD0000000) b = 0;
-  if (b == 0 && (p & 0xFFFFC000) != 0xE0000000) a = 0;
-  if (a == 0)
+  if (!fn_802FF8D4_IsValid((unsigned int)self))
     Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x5b0, lbl_804896EB + 0xf, self);
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x5b1, lbl_804896EB + 0x441);
   *(int *)(tmp + 0xc) = -1;
-  res = ((int *(*)(Obj *, char *, int))((void **)self->vtbl)[0x88 / 4])(self, tmp, arg);
+  res = ((int *(*)(Obj *, char *, int))(*(void ***)self)[0x88 / 4])(self, tmp, arg);
   v = *res;
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AE1EE, 0x41, lbl_804AE1CE);
