@@ -327,6 +327,19 @@ void fn_8030B528(unsigned char *self, float f)
 
 // --- auto/text_8030B918.c
 #pragma push
+extern char lbl_80498BF4[];
+extern char lbl_80498BD8[];
+extern char lbl_80498BCC[];
+extern char lbl_804ADDB7[];
+extern char lbl_804ADD9D[];
+extern char lbl_804ADD8C[];
+extern char lbl_804ADD54[];
+extern char lbl_80498544[];
+extern char lbl_8049851E[];
+extern char lbl_8049719D[];
+extern char lbl_8049717D[];
+extern unsigned long fn_80336E58(void *, void *);
+extern unsigned long fn_80337004(void *);
 static inline int IsValidPtr3(const void *p)
 {
     unsigned long v = (unsigned long)p;
