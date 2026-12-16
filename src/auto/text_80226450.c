@@ -30,6 +30,13 @@ extern float lbl_8055C700, lbl_8055C720, lbl_8055C738, lbl_8055C73C, lbl_8055C74
 extern float lbl_8055C758, lbl_8055C75C, lbl_8055C760, lbl_8055C764, lbl_8055C768, lbl_8055C76C;
 extern float lbl_8055C770, lbl_8055C774, lbl_8055C778, lbl_8055C77C, lbl_8055C780, lbl_8055C784;
 extern float lbl_8055C788, lbl_8055C78C;
+/* float-value aliases: the sda21 literals are addressed through a float lvalue,
+   which the compiler is allowed to fold into a plain dereference. */
+extern float lbl_8055C700v, lbl_8055C720v;
+#define lbl_8055C700 (*&lbl_8055C700v)
+#define lbl_8055C720 (*&lbl_8055C720v)
+#define lbl_8055C73C (*&lbl_8055C73Cv)
+extern float lbl_8055C73Cv;
 
 void fn_80226450(char *self, char *arg)
 {
