@@ -74,12 +74,6 @@ extern "C" char lbl_804B20F4[];
 struct WindowMaterial {
     virtual ~WindowMaterial();
 };
-extern "C" void MEMFreeToAllocator(void *, void *);
-extern "C" void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void *);
-extern "C" void dtor_8004B298(void *, int);
-extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
-extern "C" void dtor_80388700(void *, int);
-extern "C" void __dl__FPv(void *);
 #pragma cplusplus on
 #pragma global_optimizer on
 #pragma optimize_for_size on
