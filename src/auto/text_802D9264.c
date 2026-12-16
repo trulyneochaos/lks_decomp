@@ -16,7 +16,7 @@ typedef struct {
 } Ent802D9264;
 
 extern void *fn_80059AB4(void);
-extern int fn_80095E60(void *);
+extern int fn_80095E60();
 extern void fn_80058E8C();
 extern unsigned int fn_8012EDDC(void);
 extern float fn_80451410(float);
