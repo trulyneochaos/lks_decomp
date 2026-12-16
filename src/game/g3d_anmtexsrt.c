@@ -303,11 +303,7 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 
 // --- auto/text_803063C0.c
 #pragma push
-#pragma cplusplus on
-extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-extern char lbl_8048A4CF[];
-extern char lbl_804AE548[];
-#pragma cplusplus reset
+
 #pragma pop
 
 // --- auto/text_803066F8.c
@@ -1012,7 +1008,7 @@ void fn_80309E14(unsigned char *self, void *out, unsigned int ret)
     unsigned int q = ret;
     int b10 = 1, b9 = 1, b8 = 1, b7 = 1, b6 = 1, b4 = 1;
     float lm;
-    if ((q & 0xFE000000) != 0x80000000 && (q & 0xFF800000) != 0x7F000000) b10 = 0;
+    if ((q & 0xFE000000) != 0x80000000 && (q & 0xFF800000) != 0x7F800000) b10 = 0;
     if (b10 != 0 && (q & 0xF8000000) != 0x70000000) b9 = 0;
     if (b9 != 0 && (q & 0xFE000000) != 0x40000000) b8 = 0;
     if (b8 != 0 && (q & 0xFF800000) != 0x3F000000) b7 = 0;
@@ -1038,11 +1034,19 @@ void fn_80309E14(unsigned char *self, void *out, unsigned int ret)
                 float s;
                 fn_803119D0(v, 1, p + 0xc, n & 0xf);
                 lm = fn_800A8D58(v[0]);
-                lm = (lm < fn_800A8D58(v[1])) ? fn_800A8D58(v[1]) : lm;
-                lm = (lm < fn_800A8D58(v[3])) ? fn_800A8D58(v[3]) : lm;
-                lm = (lm < fn_800A8D58(v[4])) ? fn_800A8D58(v[4]) : lm;
-                lm = (lm < fn_800A8D58(v[5])) ? fn_800A8D58(v[5]) : lm;
-                lm = (lm < fn_800A8D58(v[7])) ? fn_800A8D58(v[7]) : lm;
+                if (lbl_8055E3D0 > lm)
+                    lm = lbl_8055E3D0;
+                lm = fn_800A8D58(1.0f / (1.0f / lm));
+                if (fn_800A8D58(v[1]) > lm)
+                    lm = fn_800A8D58(v[1]);
+                if (fn_800A8D58(v[3]) > lm)
+                    lm = fn_800A8D58(v[3]);
+                if (fn_800A8D58(v[4]) > lm)
+                    lm = fn_800A8D58(v[4]);
+                if (fn_800A8D58(v[5]) > lm)
+                    lm = fn_800A8D58(v[5]);
+                if (fn_800A8D58(v[7]) > lm)
+                    lm = fn_800A8D58(v[7]);
                 {
                     union { float f; unsigned int u; } uv;
                     uv.f = lm;
@@ -1057,7 +1061,7 @@ void fn_80309E14(unsigned char *self, void *out, unsigned int ret)
                 v[4] *= s;
                 v[5] *= s;
                 v[6] *= s;
-                fn_8033539C(self, i - 7, v + 4, e);
+                fn_8033539C(self, i - 7, v + 2, e);
             }
         }
     }
