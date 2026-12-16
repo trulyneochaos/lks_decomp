@@ -43,7 +43,7 @@ struct Vtbl800DDB4C {
     void (*v0A)(void *, char *, int);
     void (*v0B)(void *);
     void (*v0C)(void *);
-    void (*v0D)(void *);
+    int (*v0D)(void *);
     void (*v0E)(void *);
     void (*v0F)(void *);
     void (*v10)(void *);
@@ -56,7 +56,8 @@ struct Vtbl800DDB4C {
 void fn_800DDB4C(char *self)
 {
     int pad;
-    int arg;
+    int r4;
+    int r3;
     void *o;
     int s;
     int idx;
@@ -69,7 +70,7 @@ void fn_800DDB4C(char *self)
     o = fn_8005631C(lbl_80557568, 4);
     s = (int)fn_8005631C(lbl_80557568, 0xf);
     fn_802BE78C();
-    arg = fn_802BF788(0x13, 0, -1);
+    r3 = fn_802BF788(0x13, 0, -1);
     if (o != 0 && s == 0) {
         return;
     }
@@ -99,5 +100,7 @@ void fn_800DDB4C(char *self)
             }
             break;
         }
+    }
+    if (r3 != 0 || pad != 0) {
     }
 }
