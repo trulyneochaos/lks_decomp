@@ -7,14 +7,16 @@ public:
     virtual void v08(int);
     virtual void v14(int);
 };
-class V80169194B {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14(int);
+struct V80169194V {
+    void (*v00)();
+    void (*v04)();
+    void (*v08)();
+    void (*v0C)();
+    void (*v10)();
+    void (*v14)(void *, int);
+};
+struct V80169194B {
+    V80169194V *vt;
 };
 #pragma cplusplus reset
 
