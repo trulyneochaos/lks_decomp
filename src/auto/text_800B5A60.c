@@ -1,23 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static inline char *findCurrentEntry800B5A60(char *self, char *current)
-{
-    int id = current ? *(int *)(current + 0x288) : 0;
-    int i;
-    char *p = *(char **)(self + 0x77e4);
-    for (i = 0; i < 30; i++, p += 0x6c8) {
-        if (*(int *)(p + 0x288) && id == *(int *)(p + 0x288))
-            return p;
-    }
-    p = *(char **)(self + 0x77e8);
-    if (p && id == *(int *)(p + 0x288))
-        return p;
-    p = *(char **)(self + 0x77ec);
-    if (p && id == *(int *)(p + 0x288))
-        return p;
-    return 0;
-}
 static inline char *findEntry800B5A60(char *self, int key)
 {
     int i;
