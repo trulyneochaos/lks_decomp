@@ -9,24 +9,31 @@ static inline void Tbl_rm(Tbl *v, unsigned int val)
 {
     unsigned int n = v->count;
     unsigned int *q = v->data;
-    int idx;
-    int i;
-    for (i = 0; i < (int)n; i++, q++) {
-        if (*q == val)
-            goto found;
+    int idx = -1;
+    unsigned int i;
+    for (i = 0; i < n; i++, q++) {
+        if (*q != val) {
+            continue;
+        }
+        idx = i;
+        break;
     }
-    idx = -1;
-found:
-    if (idx >= 0 && (unsigned int)idx < n) {
-        i = idx;
-        q = &v->data[idx];
-        do {
-            *q = q[1];
-            q++;
-            i++;
-        } while (i < (int)v->count - 1);
-        v->count = v->count - 1;
+    if (idx < 0)
+        return;
+    if ((unsigned int)idx >= n)
+        return;
+    {
+        unsigned int *p = &v->data[idx];
+        int k = idx;
+        for (;;) {
+            *p = p[1];
+            p++;
+            k++;
+            if (k >= (int)v->count - 1)
+                break;
+        }
     }
+    v->count = v->count - 1;
 }
 typedef struct Vec {
     int count;
