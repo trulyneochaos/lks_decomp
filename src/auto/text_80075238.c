@@ -56,7 +56,6 @@ static inline void push(Machine *this, Var v)
         }
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
-        return;
     }
     *this->cur = v;
     this->cur++;
