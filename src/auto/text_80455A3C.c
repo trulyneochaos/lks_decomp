@@ -1178,7 +1178,8 @@ void fn_80458DA4(void *self, float *rect, int a, int b)
 #pragma pop
 
 typedef struct { unsigned char r, g, b, a; } UtColor80455A3C;
-struct UtCharWriter80455A3C { unsigned char pad[4]; };
+typedef struct { unsigned char pad[4]; } UtCharWriter80455A3C;
+extern void GXSetFog(int, float, float, float, float, UtColor80455A3C);
 extern void GXSetFog(int, float, float, float, float, UtColor80455A3C);
 extern void GXSetTevSwapModeTable(int, int, int, int, int);
 extern void GXSetZTexture(int, int, int);
