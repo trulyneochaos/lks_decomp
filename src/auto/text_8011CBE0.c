@@ -11,7 +11,7 @@ extern "C" int fn_80115474();
 extern "C" void fn_800EC8F4(void *, void *);
 extern "C" void fn_8011DF48();
 extern "C" int fn_800EC75C(void *, int);
-extern "C" int fn_801151D0();
+extern "C" int fn_801151D0(void *);
 extern "C" void fn_8011CEC0(void *, void *);
 extern "C" void fn_8011CFF0(void *, void *);
 extern "C" void fn_8011D3A4();
