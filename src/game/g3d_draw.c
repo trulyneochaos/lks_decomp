@@ -22,15 +22,33 @@
 static inline int nw4rDbCheckPtrG3D(const void *ptr)
 {
     unsigned int v = (unsigned int)ptr;
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
 
-    if (((v & 0xff000000u) + 0x80000000u) == 0) return 1;
-    if (((v & 0xff800000u) + 0x7f000000u) == 0) return 1;
-    if (((v & 0xf8000000u) + 0x70000000u) == 0) return 1;
-    if (((v & 0xff000000u) + 0x40000000u) == 0) return 1;
-    if (((v & 0xff800000u) + 0x3f000000u) == 0) return 1;
-    if (((v & 0xf8000000u) + 0x30000000u) == 0) return 1;
-    if (((v & 0xffffc000u) + 0x20000000u) == 0) return 1;
-    return 0;
+    if (((v & 0xff000000u) + 0x80000000u) == 0) goto c2;
+    if (((v & 0xff800000u) + 0x7f000000u) == 0) goto c2;
+    ok6 = 0;
+c2:
+    if (ok6) goto c3;
+    if (((v & 0xf8000000u) + 0x70000000u) == 0) goto c3;
+    ok5 = 0;
+c3:
+    if (ok5) goto c4;
+    if (((v & 0xff000000u) + 0x40000000u) == 0) goto c4;
+    ok4 = 0;
+c4:
+    if (ok4) goto c5;
+    if (((v & 0xff800000u) + 0x3f000000u) == 0) goto c5;
+    ok3 = 0;
+c5:
+    if (ok3) goto c6;
+    if (((v & 0xf8000000u) + 0x30000000u) == 0) goto c6;
+    ok2 = 0;
+c6:
+    if (ok2) goto c7;
+    if (((v & 0xffffc000u) + 0x20000000u) == 0) goto c7;
+    ok1 = 0;
+c7:
+    return (ok1 != 0);
 }
 
 #pragma pop
@@ -162,6 +180,70 @@ void fn_803127EC(unsigned int *self, unsigned char *unk, int count, int flags)
         buf[3] = mtx;
         n = fn_80311B34(&buf[0], &buf[1], &buf[2]);
         fn_80314BE0(&buf[3], &buf[2], 0, 0, 0, cur, n);
+    next:
+        unk += 8;
+        if (unk[0] != 1)
+            break;
+    }
+}
+
+void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
+{
+    unsigned int buf[14];
+    unsigned int prev = 0;
+    int step = 1;
+    int i;
+
+    if (!nw4rDbCheckPtrG3D(unk))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x146, lbl_8048B7D0 + 0x95, unk);
+    for (i = 0; i < 14; i++)
+        buf[i] = 0;
+    if (flags & 0x8)
+        step |= 8;
+    if (flags & 0x4)
+        step |= 0x10;
+
+    for (i = 0; i < count; i++) {
+        int mtx;
+        int attr;
+        int model;
+        unsigned int n;
+        int cur;
+
+        if (unk[0] != 4)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x150, lbl_8048B7D0 + 0xc8);
+        model = fn_80336EEC(self, (unk[5] << 8) | unk[6]);
+        attr = fn_80337DA0(self, (unk[3] << 8) | unk[4]);
+        if (*(unsigned int *)((char *)unk + 4) != 0) {
+            if (model == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+            if ((((unsigned char *)((char *)model + 0x4c))[0] & 1) == 0)
+                goto next;
+        } else {
+            if (model == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, &lbl_80554F24, &lbl_80556B54);
+            if (!(((*(unsigned int *)((char *)model + 0x14) >> 8) & 1)))
+                goto next;
+        }
+        if (attr == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B5C);
+        if (*(unsigned int *)((char *)attr + 0x34) & 0x2)
+            goto next;
+
+        mtx = fn_80337BC0(self, (unk[1] << 8) | unk[2]);
+        if (mtx == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, &lbl_80554F0C, &lbl_80556B40);
+        fn_80312284((char *)buf + 0x20, *(unsigned int *)((char *)unk + 4), *(unsigned int *)((char *)mtx + 0xc));
+        buf[2] = attr;
+        buf[3] = model;
+        buf[4] = mtx;
+        cur = step;
+        if (mtx == prev)
+            cur = step | 0x10;
+        prev = mtx;
+        buf[5] = mtx;
+        n = fn_80311B34(&buf[4], &buf[3], &buf[2]);
+        fn_80314BE0(&buf[6], &buf[5], 0, 0, 0, cur, n);
     next:
         unk += 8;
         if (unk[0] != 1)
