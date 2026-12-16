@@ -43,7 +43,7 @@ extern char lbl_80498B30[];
 extern char lbl_80498B14[];
 extern char lbl_80498B08[];
 extern char lbl_80555154[];
-#define ASSERT_MSG(lbl, file, line, msg) Panic__Q24nw4r2dbFPCciPCce(file, line, msg, lbl)
+#define ASSERT_MSG(exp, file, line, msg, value) Panic__Q24nw4r2dbFPCciPCce(file, line, msg, exp, value)
 extern float fn_8008538C(char *self);
 #pragma push
 #pragma optimize_for_size off
