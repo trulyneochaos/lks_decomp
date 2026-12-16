@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct { unsigned char frame, value0; int value; } Key;
+typedef struct { signed char frame; unsigned char pad[3]; float value; } Key;
 typedef struct { unsigned short count, pad; float scale, factor, offset; Key keys[1]; } Curve;
 typedef union { int offset; float value; } Track;
 extern const char lbl_8048D120[];
