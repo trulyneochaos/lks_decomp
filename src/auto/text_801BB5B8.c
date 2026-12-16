@@ -6,6 +6,7 @@ struct PackHdr { int count; char pad[0x24]; int a; int b; };
 class CPackFile {
 public:
     static CPackFile *CPackFile_2(char **, int);
+    static void __dt__9CPackFileFv(void *, int);
 };
 class CPackInfo {
 public:
