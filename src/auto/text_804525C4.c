@@ -247,14 +247,18 @@ static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 
 static inline void VEC3ScalePS(Vec3f *out, const Vec3f *in, float s)
 {
-    ((v2sf_ps *)out)[0] = ((const v2sf_ps *)in)[0] * s;
-    ((v2sf_ps *)out)[1] = ((const v2sf_ps *)in)[1] * s;
+    v4f_ps v = *(const v4f_ps *)in;
+    v4f_ps sv = __builtin_shufflevector(v, v, 4, 4, 4, 4);
+    v4f_ps r = v * sv;
+    *(v4f_ps *)out = r;
 }
 
 static inline void VEC3AddPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 {
-    ((v2sf_ps *)out)[0] = ((const v2sf_ps *)a)[0] + ((const v2sf_ps *)b)[0];
-    ((v2sf_ps *)out)[1] = ((const v2sf_ps *)a)[1] + ((const v2sf_ps *)b)[1];
+    v4f_ps va = *(const v4f_ps *)a;
+    v4f_ps vb = *(const v4f_ps *)b;
+    v4f_ps r = va + vb;
+    *(v4f_ps *)out = r;
 }
 
 static inline float VEC3DotPS(const Vec3f *a, const Vec3f *b)
