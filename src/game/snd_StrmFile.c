@@ -153,10 +153,20 @@ int fn_80293544(void* p, void* out)
     return 1;
 }
 
-extern char lbl_804AA558[];
-extern char lbl_804AA580[];
-extern char lbl_80556588;
-extern char lbl_80556590;
+typedef struct {
+    unsigned char dataType;
+    unsigned char pad1;
+    unsigned char pad2;
+    unsigned char pad3;
+    unsigned int dataOffset;
+} StrmBlkRef;
+
+typedef struct {
+    unsigned char count;
+    unsigned char pad[7];
+    StrmBlkRef refs[1];
+} StrmBlk;
+
 int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, int idx)
 {
     unsigned char *hdr;
