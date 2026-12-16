@@ -52,7 +52,7 @@ extern char lbl_804A9280[], lbl_804A92A4[];
 #define CHECK_PTR(p, file, line, msg) \
     do { if ((p) == 0) Panic__Q24nw4r2dbFPCciPCce(file, line, msg); } while (0)
 
-void Fh_destroyHeap(FhHeap *heap)
+static inline void Fh_destroyHeap(FhHeap *heap)
 {
     FhSection *section;
     FhBlock *block;
@@ -111,7 +111,8 @@ int fn_8027EE00(FhHeap *heap, unsigned unkSize, int size)
     int iter[4];
     FhNode *anchor;
 
-    CHECK_PTR(heap->handle, lbl_8047ACF8, 0x4b, lbl_8047ACF8 + 0x12);
+    if (heap->handle == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047ACF8, 0x4b, lbl_8047ACF8 + 0x12);
     Fh_destroyHeap(heap);
     if (heap->handle != 0)
         return 0;
