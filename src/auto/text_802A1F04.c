@@ -76,7 +76,6 @@ extern "C" unsigned char fn_802A1F04(char *self)
     case 3:
         break;
     case 4: {
-        char buf[0x40];
         Obj *o;
         void *obj;
         fn_8010DA00(buf);
