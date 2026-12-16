@@ -31,11 +31,14 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
     int n;
     int x;
 
+    Holder8007C450 h;
+
     if (!fn_8007C0BC())
         return;
-    list.p = fn_8007C188(self);
-    if (list.p == 0)
+    h.p = fn_8007C188(self);
+    if (!HolderOk8007C450(&h))
         return;
+    list.p = h.p;
     n = fn_80337CD8(&list);
     switch (*(int *)(self + 4)) {
     case 0:
@@ -44,10 +47,10 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
         if (a < 0) {
             int i;
             for (i = 0; i < n; i++) {
-                List r;
-                fn_80317F38(&r, list.p, i);
-                if (r.p != 0) {
-                    x = fn_80317904(&r, 0);
+                Holder8007C450 e;
+                fn_80317F38(&e, h.p, i);
+                if (HolderOk8007C450(&e)) {
+                    x = fn_80317904(&e, 0);
                     if (x != 0) {
                         fn_803349F8(&x, b, c, d);
                         fn_80333270(&x, 0);
@@ -55,10 +58,10 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
                 }
             }
         } else {
-            List r;
-            fn_80317F38(&r, list.p, a);
-            if (r.p != 0) {
-                x = fn_80317904(&r, 0);
+            Holder8007C450 e;
+            fn_80317F38(&e, h.p, a);
+            if (HolderOk8007C450(&e)) {
+                x = fn_80317904(&e, 0);
                 if (x != 0) {
                     fn_803349F8(&x, b, c, d);
                     fn_80333270(&x, 0);
