@@ -44,7 +44,8 @@ void fn_802F2A88(char *self, char *str, int flag) {
             cmd.b = self[5];
         } else if (*(short *)(self + 6) != -1) {
             fn_8020EFF4(&buf, *(short *)(self + 6), 0);
-            cmd = buf;
+            cmd.a = buf.a;
+            cmd.b = buf.b;
         }
         if (cmd.a != 0xff && ctx != 0) {
             char *t = fn_8015DFD8(ctx);
