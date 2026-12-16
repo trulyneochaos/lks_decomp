@@ -7,12 +7,15 @@ typedef struct { float x, y, z; } Vec3;
 
 #pragma paired on
 typedef float v2sf __attribute__((mode(V2SF)));
-typedef float v2sf2 __attribute__((vector_size(8)));
+typedef v2sf __vec2 __attribute__((vector_size(8)));
+typedef v2sf v2sf2;
 #pragma ppc_ps on
 
-static inline f32x2 ps_merge00(f32x2 a, f32x2 b)
+static inline __vec2 ps_merge00(f32x2 a, f32x2 b)
 {
-    return __builtin_shufflevector(a, b, 0, 2);
+    v2sf aa = (v2sf)a;
+    v2sf bb = (v2sf)b;
+    return (__vec2)(v2sf)(aa + bb);
 }
 
 extern char lbl_8048B4F8[];
