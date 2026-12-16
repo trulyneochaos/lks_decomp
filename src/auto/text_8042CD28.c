@@ -4048,13 +4048,12 @@ extern u32 __THPOldGQR6;
 #define GQR5 917
 #define GQR6 918
 typedef double f64;
-extern const unsigned char __THPJpegNaturalOrder_80495928[80];
+extern const u8 __THPJpegNaturalOrder_80495928[80];
 extern const f64 __THPAANScaleFactor_80495978[8];
 extern const f64 lbl_8055F838;
 static inline u8 __THPReadByte(void) {
-    u8 b = *__THPInfo->c;
-    __THPInfo->c++;
-    return b;
+    __THPInfo->c = __THPInfo->c + 1;
+    return *(__THPInfo->c - 1);
 }
 extern u8* __THPWorkArea;
 extern u8* __THPHuffmanSizeTab;
