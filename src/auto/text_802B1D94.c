@@ -13,6 +13,8 @@ typedef struct ArgName { float pad[0x11]; } ArgName;
 typedef struct ArgEntry { s16 key; ArgName name; } ArgEntry;
 typedef struct ArgTable { u16 count; ArgEntry entries[0]; } ArgTable;
 
+typedef struct { float x, y, z, w; } Vec4;
+
 typedef struct Handle {
     char pad0[0x14];
     char *a;
