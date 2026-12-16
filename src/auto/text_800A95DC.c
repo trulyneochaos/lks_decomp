@@ -6,6 +6,16 @@ typedef struct {
 
 typedef float V2SF __attribute__((mode(V2SF)));
 
+static inline void vec_magsq(float *out, const float *v)
+{
+    V2SF xy = ((const V2SF *)v)[0];
+    V2SF x2 = xy * xy;
+    float z = v[2];
+    float z2 = z * z;
+    V2SF sum = x2 + z2;
+    ((V2SF *)out)[0] = sum + x2;
+}
+
 typedef struct {
     unsigned char pad0[0x4];
     int unk4;
@@ -32,36 +42,38 @@ extern void PSVECNormalize(const void *, void *);
 extern void PSVECCrossProduct(const void *, const void *, void *);
 void fn_800A95DC(Unk800A95DC *self)
 {
-    float v1[4];
-    float v2[4];
-    float v3[4];
-    float d[4];
+    Vec3 v1;
+    Vec3 v2;
+    Vec3 v3;
+    Vec3 d;
     float dy2, dx2;
+    float m1, m2;
     int a;
     int b;
     int old;
     int type;
 
     fn_800A8898(self + 1);
-    fn_800A8F2C(v1, (char *)self + 8, 0);
-    fn_800A8F98(v2, (char *)self + 8, 0);
+    fn_800A8F2C(&v1, (char *)self + 8, 0);
+    fn_800A8F98(&v2, (char *)self + 8, 0);
     a = 0;
     b = 0;
-    d[0] = v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2];
-    d[1] = v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2];
-    if (lbl_80559310 >= d[0]) {
-        if (d[1] >= lbl_80559314 && lbl_80559310 + 1.0f > d[1]) {
+    m1 = v1.z * v1.z + v1.x * v1.x + v1.y * v1.y;
+    m2 = v2.z * v2.z + v2.x * v2.x + v2.y * v2.y;
+    if (lbl_80559310 >= m1) {
+        if (m2 >= lbl_80559314 && lbl_80559310 + 1.0f > m2) {
             a = 1;
         }
-        if (d[1] >= lbl_80559318 && lbl_80559310 >= d[1]) {
+        if (m2 >= lbl_80559318 && lbl_80559310 >= m2) {
             b = 1;
         }
     }
-    fn_800A8F98(v3, (char *)self + 8, 3);
-    d[0] = v2[0] - v3[0];
-    d[1] = v2[1] - v3[1];
-    dy2 = __fabsf(d[0]);
-    dx2 = __fabsf(d[1]);
+    fn_800A8F98(&v3, (char *)self + 8, 3);
+    d.x = v2.x - v3.x;
+    d.y = v2.y - v3.y;
+    d.z = v2.z - v3.z;
+    dy2 = __fabsf(d.y);
+    dx2 = __fabsf(d.x);
     if (dy2 < lbl_80559318)
         dy2 = lbl_8055931c;
     if (dx2 < lbl_80559318)
@@ -72,14 +84,14 @@ void fn_800A95DC(Unk800A95DC *self)
         dy2 = lbl_8055931c;
     type = 0;
     if (dx2 > dy2) {
-        if (d[1] > lbl_80559320)
+        if (d.x > lbl_80559320)
             type = 1;
-        if (d[1] < lbl_80559324)
+        if (d.x < lbl_80559324)
             type = 2;
     } else {
-        if (d[0] > lbl_80559320)
+        if (d.y > lbl_80559320)
             type = 3;
-        if (d[0] < lbl_80559324)
+        if (d.y < lbl_80559324)
             type = 4;
     }
     if (a != 0 && type == 2) {
