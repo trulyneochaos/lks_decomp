@@ -3,7 +3,7 @@
 
 typedef struct {
     int vt;
-    char pad0[0x1c];
+    char pad4[0x1c];
     char name[0x20];
     int flags3c;
     float f40;
