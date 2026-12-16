@@ -29,6 +29,7 @@ typedef float v2sfx_800592C4 __attribute__((mode(V2SF)));
 #pragma paired on
 typedef float v4f_800592C4 __attribute__((ext_vector_type(4)));
 typedef float f32x2_800592C4 __attribute__((vector_size(8)));
+typedef float v2sf __attribute__((vector_size(8)));
 void fn_800592C4(char *self, float dt)
 {
     char *handle;
@@ -37,8 +38,8 @@ void fn_800592C4(char *self, float dt)
     Vec4_800592C4 d;
     float x;
     float r;
-    f32x2_800592C4 *a;
-    f32x2_800592C4 *b;
+    v2sfx_800592C4 *a;
+    v2sfx_800592C4 *b;
 
     handle = *(char **)(self + 0x9c);
     if (*(unsigned char *)(self + 0x14b) && lbl_8055874C < dt) {
@@ -55,24 +56,24 @@ void fn_800592C4(char *self, float dt)
 
     if (*(unsigned char *)(self + 0x148) && lbl_8055874C < dt) {
         float f = *(float *)(self + 0x8) * dt;
-        f32x2_800592C4 t0, t1;
-        a = (f32x2_800592C4 *)(self + 0x30);
-        b = (f32x2_800592C4 *)(self + 0x3c);
+        v2sfx_800592C4 t0, t1;
+        a = (v2sfx_800592C4 *)(self + 0x30);
+        b = (v2sfx_800592C4 *)(self + 0x3c);
         t0 = a[0] + b[0];
         t1 = a[1] + b[1];
         {
-            f32x2_800592C4 *p;
-            p = (f32x2_800592C4 *)(self + 0x24);
+            v2sfx_800592C4 *p;
+            p = (v2sfx_800592C4 *)(self + 0x24);
             p[0] = p[0] + (t0 - p[0]) * f;
-            p = (f32x2_800592C4 *)(self + 0x2c);
+            p = (v2sfx_800592C4 *)(self + 0x2c);
             p[0] = p[0] + (t1 - p[0]) * f;
         }
     } else {
-        a = (f32x2_800592C4 *)(self + 0x30);
-        b = (f32x2_800592C4 *)(self + 0x3c);
+        a = (v2sfx_800592C4 *)(self + 0x30);
+        b = (v2sfx_800592C4 *)(self + 0x3c);
         a[0] = a[0] + b[0];
-        a = (f32x2_800592C4 *)(self + 0x38);
-        b = (f32x2_800592C4 *)(self + 0x44);
+        a = (v2sfx_800592C4 *)(self + 0x38);
+        b = (v2sfx_800592C4 *)(self + 0x44);
         a[0] = a[0] + b[0];
     }
     v.x = *(float *)(self + 0x24);
@@ -81,13 +82,13 @@ void fn_800592C4(char *self, float dt)
     fn_8008A0A4(handle, &v.x);
 
     if (*(unsigned char *)(self + 0x149) && lbl_8055874C < dt) {
-        a = (f32x2_800592C4 *)(self + 0x54);
-        b = (f32x2_800592C4 *)(self + 0x60);
-        ((f32x2_800592C4 *)&out)[0] = a[0] + b[0];
-        ((f32x2_800592C4 *)&out)[1] = a[1] + b[1];
+        a = (v2sfx_800592C4 *)(self + 0x54);
+        b = (v2sfx_800592C4 *)(self + 0x60);
+        ((v2sfx_800592C4 *)&out)[0] = a[0] + b[0];
+        ((v2sfx_800592C4 *)&out)[1] = a[1] + b[1];
         fn_80089904(&out.x);
-        ((f32x2_800592C4 *)&d)[0] = ((f32x2_800592C4 *)&out)[0] - ((f32x2_800592C4 *)(self + 0x48))[0];
-        ((f32x2_800592C4 *)&d)[1] = ((f32x2_800592C4 *)&out)[1] - ((f32x2_800592C4 *)(self + 0x48))[1];
+        ((v2sfx_800592C4 *)&d)[0] = ((v2sfx_800592C4 *)&out)[0] - ((v2sfx_800592C4 *)(self + 0x48))[0];
+        ((v2sfx_800592C4 *)&d)[1] = ((v2sfx_800592C4 *)&out)[1] - ((v2sfx_800592C4 *)(self + 0x48))[1];
         if (lbl_80558740 > d.y) {
             d.y = d.y - lbl_80558750;
             if (lbl_80558740 > d.y) {
@@ -98,15 +99,15 @@ void fn_800592C4(char *self, float dt)
             }
         }
         r = *(float *)(self + 0xc) * dt;
-        ((f32x2_800592C4 *)&d)[0] = ((f32x2_800592C4 *)&d)[0] * r;
-        ((f32x2_800592C4 *)&d)[1] = ((f32x2_800592C4 *)&d)[1] * r;
-        ((f32x2_800592C4 *)(self + 0x48))[0] = ((f32x2_800592C4 *)(self + 0x48))[0] + ((f32x2_800592C4 *)&d)[0];
-        ((f32x2_800592C4 *)(self + 0x48))[1] = ((f32x2_800592C4 *)(self + 0x48))[1] + ((f32x2_800592C4 *)&d)[1];
+        ((v2sfx_800592C4 *)&d)[0] = ((v2sfx_800592C4 *)&d)[0] * r;
+        ((v2sfx_800592C4 *)&d)[1] = ((v2sfx_800592C4 *)&d)[1] * r;
+        ((v2sfx_800592C4 *)(self + 0x48))[0] = ((v2sfx_800592C4 *)(self + 0x48))[0] + ((v2sfx_800592C4 *)&d)[0];
+        ((v2sfx_800592C4 *)(self + 0x48))[1] = ((v2sfx_800592C4 *)(self + 0x48))[1] + ((v2sfx_800592C4 *)&d)[1];
     } else {
-        a = (f32x2_800592C4 *)(self + 0x54);
-        b = (f32x2_800592C4 *)(self + 0x60);
-        ((f32x2_800592C4 *)(self + 0x48))[0] = a[0] + b[0];
-        ((f32x2_800592C4 *)(self + 0x48))[1] = a[1] + b[1];
+        a = (v2sfx_800592C4 *)(self + 0x54);
+        b = (v2sfx_800592C4 *)(self + 0x60);
+        ((v2sfx_800592C4 *)(self + 0x48))[0] = a[0] + b[0];
+        ((v2sfx_800592C4 *)(self + 0x48))[1] = a[1] + b[1];
     }
     fn_80089904((float *)(self + 0x48));
     v.x = *(float *)(self + 0x48);
