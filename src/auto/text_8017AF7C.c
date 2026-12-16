@@ -1,12 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma push
-#pragma optimization_level 0
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-#pragma force_frame_pointer on
-#pragma pop
+
 
 extern char lbl_8046D53C[];
 extern float lbl_8055AF60;
