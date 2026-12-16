@@ -19,6 +19,11 @@ extern int fn_8007E62C();
 extern void fn_800FB3EC(void*, unsigned char*);
 extern unsigned char lbl_80554FB8, lbl_80554FB9, lbl_80554FBA, lbl_80554FBB;
 
+typedef void (*VFn)(void*, int);
+typedef struct {
+    unsigned char r, g, b, a;
+} Color4;
+
 int fn_8017113C(char* self, int type)
 {
     int id;
@@ -30,7 +35,7 @@ int fn_8017113C(char* self, int type)
     int flag;
     unsigned char color[4];
     void* handle2;
-    void (*vfn)(void*, int);
+    VFn* vt;
 
     if (type != 2) return 0;
 
@@ -47,8 +52,7 @@ int fn_8017113C(char* self, int type)
         OSReport(lbl_80555040);
         id = 0;
     }
-    handle2 = fn_80182810();
-    handle = fn_8018298C(handle2, (short)id);
+    handle = fn_8018298C(fn_80182810(), (short)id);
     if (handle == 0) {
         OSReport(lbl_8046CF80 + 0x151);
         return 0;
@@ -72,28 +76,26 @@ err:
 done:
     switch (flag) {
     case 0:
-        vfn = (void (*)(void*, int))(*(void ***)handle)[0x13];
-        vfn(handle, 0);
-        vfn = (void (*)(void*, int))(*(void ***)handle)[0x14];
-        vfn(handle, -1);
+        vt = (VFn*)*(void***)handle;
+        vt[0x13](handle, 0);
+        vt = (VFn*)*(void***)handle;
+        vt[0x14](handle, -1);
         color[0] = lbl_80554FB8;
         color[1] = lbl_80554FB9;
         color[2] = lbl_80554FBA;
         color[3] = lbl_80554FBB;
-        fn_8007E62C(handle, color);
-        fn_800FB3EC(handle, color);
+        fn_800FB3EC((void*)fn_8007E62C(handle), color);
         break;
     case 1:
-        vfn = (void (*)(void*, int))(*(void ***)handle)[0x13];
-        vfn(handle, 0);
-        vfn = (void (*)(void*, int))(*(void ***)handle)[0x14];
-        vfn(handle, 0);
+        vt = (VFn*)*(void***)handle;
+        vt[0x13](handle, 0);
+        vt = (VFn*)*(void***)handle;
+        vt[0x14](handle, 0);
         color[0] = lbl_80554FB8;
         color[1] = lbl_80554FB9;
         color[2] = lbl_80554FBA;
         color[3] = lbl_80554FBB;
-        fn_8007E62C(handle, color);
-        fn_800FB3EC(handle, color);
+        fn_800FB3EC((void*)fn_8007E62C(handle), color);
         break;
     }
     return 1;
