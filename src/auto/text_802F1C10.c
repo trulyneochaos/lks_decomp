@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
+#pragma sdata_threshold 0
+#pragma sdata_threshold 8
 typedef struct {
     void *p0;
     void *p1;
@@ -64,6 +66,7 @@ extern "C" unsigned char lbl_8055B598[];
 extern "C" unsigned char lbl_8055B599[];
 extern "C" unsigned char lbl_8055B59A[];
 
+#pragma sdata_threshold 0
 extern "C" void fn_802F1C10(char *self, void *arg1)
 {
     class Component {
@@ -85,13 +88,11 @@ extern "C" void fn_802F1C10(char *self, void *arg1)
     void *o;
     void *h;
     int i;
-    float fv;
     int k;
     (void)k;
-    (void)fv;
     (void)i;
     o = fn_80166CB8(*(void **)(self + 0x78), *(void **)(self + 0x7c));
-    h = fn_80165E6C(o, *(void **)&lbl_805569E8);
+    h = fn_80165E6C(o, (void *)*(int *)lbl_805569E8);
     fn_80190E50(&wp, h);
     fn_80062088(&c1, 0xa7, 0x2d, 0x8, 0xff);
     fn_80062088(&c2, 0xee, 0xd9, 0xaa, 0xff);
@@ -101,15 +102,11 @@ extern "C" void fn_802F1C10(char *self, void *arg1)
     for (i = 0; i < *(int *)(self + 0xa0d0); i++) {
         fn_80165C98(&wp, o, lbl_80487B64 + 0x11f);
         if (i < (int)*(unsigned int *)(self + 0xa0d0)) {
-            float d = *(float *)(self + 0xa0dc);
-            float b = *(float *)&wp;
-            float t = lbl_8055E2F0 * ((float)i - lbl_8055E2E0);
-            fv = wp.x - d;
-            fv = fv + t * b;
-            wp.x = fv;
-            if (fv < lbl_8055E2CC)
+            float t = *(float *)(self + 0xa0e4) * ((float)i - *(float *)&lbl_8055E2E0);
+            wp.x = (wp.x - *(float *)(self + 0xa0dc)) + t * *(float *)&wp;
+            if (wp.x < lbl_8055E2F0)
                 continue;
-            if (lbl_8055E2F4 < fv)
+            if (lbl_8055E2CC < wp.x)
                 continue;
         }
         k = i * 0xa0;
