@@ -321,6 +321,95 @@ void fn_80381970(void *, Layout_80384550 *, void *, void *);
 extern char lbl_80492A84[];
 extern char lbl_804B129C[];
 extern char lbl_804B1278[];
+
+bool fn_80384550(Layout_80384550 *self, AnimResource_80384550 *anim, ResourceAccessor_80384550 *acc)
+{
+    AnimTransformBasic_80384550 *trans;
+    unsigned short groupNum;
+    unsigned short total;
+    AnimLinkNode_80384550 *node;
+    AnimGroup_80384550 *group;
+    AnimGroup_80384550 *group2;
+    void *share;
+    unsigned short shareNum;
+    void *shareArr;
+    AnimPlayLink_80384550 *link;
+    char panetree[0x28];
+    int i, j;
+    unsigned short resolved;
+
+    if (self->v8(0) == 0)
+        return false;
+    if (anim->p4 == 0)
+        return false;
+    trans = self->CreateAnimTransform();
+    if (trans == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x16e, lbl_80492A84 + 0xa1);
+    groupNum = GetGroupNum__Q34nw4r3lyt12AnimResourceCFv(anim);
+    total = 0;
+    if (groupNum == 0) {
+        AnimTransform_80384550 *t = (AnimTransform_80384550 *)anim->p4;
+        trans->v10(anim->p4, *(unsigned short *)((char *)t->v0() + 0xe));
+        ((AnimTransform_80384550b *)self->v8(0))->v44(trans, 1, 1);
+    } else {
+        group = (AnimGroup_80384550 *)GetGroupArray__Q34nw4r3lyt12AnimResourceCFv(anim);
+        group2 = group;
+        for (i = 0; i < groupNum; i++) {
+            node = fn_80383838((ResourceAccessor_80384550 *)self->v4(), group);
+            if (node == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x185, lbl_80492A84 + 0xcc);
+            resolved = (unsigned short)fn_80381618(anim, node, IsDescendingBind__Q34nw4r3lyt12AnimResourceCFv(anim));
+            total += resolved;
+            group++;
+        }
+        trans->v10(anim->p4, total);
+        for (i = 0; i < groupNum; i++) {
+            node = fn_80383838((ResourceAccessor_80384550 *)self->v4(), group2);
+            fn_8038E7E4(node, trans, IsDescendingBind__Q34nw4r3lyt12AnimResourceCFv(anim), 1);
+            group2++;
+        }
+    }
+    shareNum = GetAnimationShareInfoNum__Q34nw4r3lyt12AnimResourceCFv(anim);
+    if (shareNum != 0) {
+        shareArr = GetAnimationShareInfoArray__Q34nw4r3lyt12AnimResourceCFv(anim);
+        if (shareArr == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x19b, lbl_80492A84 + 0xf3);
+        for (j = 0; j < shareNum; j++) {
+            share = ((AnimTransform_80384550b *)self->v8(0))->v4C(shareArr);
+            if (share == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x1a0, lbl_80492A84 + 0x124);
+            fn_803812FC(panetree);
+            Init__Q44nw4r3lyt6detail12AnimPaneTreeFv(panetree);
+            fn_803816D4(panetree, share, anim);
+            node = fn_80383838((ResourceAccessor_80384550 *)self->v4(), (char *)share + 0x11);
+            if (node == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x1a4, lbl_80492A84 + 0xcc);
+            link = (AnimPlayLink_80384550 *)node->next;
+            while (link != (AnimPlayLink_80384550 *)&node->next) {
+                if (link == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804B129C, 0x23d, lbl_804B1278);
+                if (link->anim == share) {
+                    link = link->prev;
+                    continue;
+                }
+                if (groupNum != 0) {
+                    if (link == 0)
+                        Panic__Q24nw4r2dbFPCciPCce(lbl_804B129C, 0x23d, lbl_804B1278);
+                    if (fn_80383BBC((ResourceAccessor_80384550 *)self->v4(), groupNum,
+                                    GetGroupArray__Q34nw4r3lyt12AnimResourceCFv(anim),
+                                    IsDescendingBind__Q34nw4r3lyt12AnimResourceCFv(anim), link->anim)) {
+                        if (link == 0)
+                            Panic__Q24nw4r2dbFPCciPCce(lbl_804B129C, 0x23d, lbl_804B1278);
+                        fn_80381970(panetree, self, anim, link->anim);
+                    }
+                }
+                link = link->prev;
+            }
+            shareArr = (char *)shareArr + 0x24;
+        }
+    }
+    return true;
+}
 #pragma cplusplus reset
 #pragma pop
 
