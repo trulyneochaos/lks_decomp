@@ -26,3 +26,33 @@ typedef struct Machine {
     char pad[0x154 - 0x20];
     int *unk154;
 } Machine;
+
+#define STACK_POP(val) do {                                                      \
+        char *p_ = self->sp - 8;                                                 \
+        self->sp = p_;                                                           \
+        (val) = *(Var *)p_;                                                      \
+        *(int *)(self->sp) = 0;                                                  \
+        *(int *)(self->sp + 4) = 0;                                              \
+    } while (0)
+
+#define STACK_PUSH(val) do {                                                     \
+        Var *q_ = (Var *)self->sp;                                               \
+        *q_ = (val);                                                             \
+        self->sp = (char *)(q_ + 1);                                             \
+        {                                                                        \
+            int n_ = (self->sp - (char *)self->base) / 8;                        \
+            if (*self->unk154 < n_)                                              \
+                *self->unk154 = n_;                                              \
+        }                                                                        \
+    } while (0)
+
+#define VM_ERROR(msg) do {                                                       \
+        OSReport(lbl_8045F69C + 0x78, (msg));                                    \
+        if (self->unk14 != 0) {                                                  \
+            if (self->unk10 != 0) {                                              \
+                OSReport(lbl_8045F69C + 0x8a, (msg));                            \
+                fn_80077EB8(self, self->unk14 + self->unk10 * 4);                \
+                exit(1);                                                         \
+            }                                                                    \
+        }                                                                        \
+    } while (0)
