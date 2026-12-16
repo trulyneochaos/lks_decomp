@@ -1589,6 +1589,7 @@ void nandShutdownCallback(int result, int *done)
 
 void fn_803E4E44(int result, void* block);
 extern int ISFS_ReadDir(const char *path, int a, int *out);
+#pragma dont_inline reset
 static inline int nandRelInl(const char *p) { return *p == '/' ? 0 : 1; }
 static inline int nandPrivInl(const char *p) { return strncmp(p, lbl_804C8A90, 8) == 0; }
 #define nandAbsPathInl(absPath, path)                                  \
@@ -1612,7 +1613,7 @@ int fn_803E4B24(int *path, int *block, int async, int priv)
 {
     if (async) {
         nandAbsPathInl((char *)block + 0x34, (char *)path);
-        if (priv == 0 && (strncmp((char *)block + 0x34, lbl_804C8A90, 8) == 0 ? 1 : 0) != 0)
+        if (priv == 0 && nandPrivInl((char *)block + 0x34) != 0)
             return -102;
         return ISFS_ReadDirAsync((char *)block + 0x34, 0, block + 0xc, (void (*)(int, void *))fn_803E4E44, block);
     } else {
@@ -1621,7 +1622,7 @@ int fn_803E4B24(int *path, int *block, int async, int priv)
         int rc;
         unsigned long level;
         nandAbsPathInl(abs, (char *)path);
-        if (priv == 0 && (strncmp(abs, lbl_804C8A90, 8) == 0 ? 1 : 0) != 0)
+        if (priv == 0 && nandPrivInl(abs) != 0)
             return -102;
         rc = ISFS_ReadDir(abs, 0, &cnt);
         if (rc == 0) {
