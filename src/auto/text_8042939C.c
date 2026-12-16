@@ -31,8 +31,7 @@ extern int kp_cl_trigger_max;
 extern int kp_stick_clamp_cross;
 extern void clamp_stick_circle(float *out, int x, int y, int deadzone, int max);
 extern void clamp_stick_cross(float *self, int x, int y, int min, int max);
-extern void (*clamp_stick_circle_p)(float *out, int x, int y, int deadzone, int max);
-extern void (*clamp_stick_cross_p)(float *self, int x, int y, int min, int max);
+#define FUNC_ADDR(f) ((void (*)(float *, int, int, int, int))(&(f)))
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
