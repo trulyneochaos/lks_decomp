@@ -232,7 +232,9 @@ void fn_80365094();
 void fn_8036460C();
 #pragma pop
 
-typedef struct Vec3x { float x, y, z; } Vec3x;
+  typedef struct Vec3x { float x, y, z; } Vec3x;
+  extern float lbl_8055EB50;
+  extern float FrSqrt__Q24nw4r4mathFf(float);
 // --- auto/text_80364230.c
 #pragma push
 extern float lbl_8055EB50;
