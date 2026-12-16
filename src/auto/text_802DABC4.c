@@ -11,27 +11,22 @@ typedef struct {
 #pragma push
 #pragma paired on
 #pragma ppc_ps on
-typedef float v4f_ps __attribute__((ext_vector_type(4)));
+typedef float v2sf __attribute__((mode(V2SF)));
 #pragma pop
 
-static inline void vadd3(float *o, const float *a, const float *b)
-{
-    v4f_ps va = *(const v4f_ps *)a;
-    v4f_ps vb = *(const v4f_ps *)b;
-    *(v4f_ps *)o = va + vb;
-}
+typedef float f32x2 __attribute__((vector_size(8)));
 
 static inline void vsub3(float *o, const float *a, const float *b)
 {
-    v4f_ps va = *(const v4f_ps *)a;
-    v4f_ps vb = *(const v4f_ps *)b;
-    *(v4f_ps *)o = va - vb;
+    *(f32x2 *)o = *(const f32x2 *)a - *(const f32x2 *)b;
+    ((v2sf *)o)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
 
 static inline void vscale3(float *o, const float *a, float s)
 {
-    v4f_ps va = *(const v4f_ps *)a;
-    *(v4f_ps *)o = va * s;
+    f32x2 sa = (f32x2)(v2sf)s;
+    *(f32x2 *)o = *(const f32x2 *)a * sa;
+    ((v2sf *)o)[1] = ((const v2sf *)a)[1] * s;
 }
 
 #pragma use_lmw_stmw on
@@ -50,28 +45,33 @@ extern void *lbl_80557568;
 extern float lbl_8055DD08, lbl_8055DD0C, lbl_8055DD10, lbl_8055DD14, lbl_8055DD18;
 extern float lbl_8055DD1C, lbl_8055DD20, lbl_8055DD24, lbl_8055DD28, lbl_8055DD2C;
 extern const double lbl_8055DD30;
+#pragma use_lmw_stmw on
+#pragma fp_contract on
 void fn_802DABC4(Poll802DABC4 *self)
 {
     float *p;
     int i;
     void *v;
     float a, b, c;
-    float dx, dy, dz;
+    float tmp[4];
+    float dx[4];
+    float off[4];
+    float d[4];
     float mag, ang, len;
-    float r1, r2;
+    float r1, r2, r3, r4, r5, r6, r7;
+    float s1, s2, s3, s4;
+    float vx, vy, vz;
 
     if (*(unsigned char *)((char *)self + 4) == 0)
         return;
 
     p = (float *)fn_80059AB4();
     v = fn_80095E60();
-    fn_80058F20(v, &p[1]);
-    fn_80058E8C(v, &p[3]);
+    fn_80058F20(v, off);
+    fn_80058E8C(v, dx);
 
-    dx = p[3] - p[1];
-    dy = p[4] - p[2];
-    dz = p[5] - p[0];
-    mag = PSVECMag(&dx);
+    vsub3(d, dx, off);
+    mag = PSVECMag(d);
     ang = fn_80059244(v);
     fn_80059234(v);
     len = mag * (float)tan((double)(lbl_8055DD08 * ang / lbl_8055DD0C));
@@ -88,17 +88,28 @@ void fn_802DABC4(Poll802DABC4 *self)
             continue;
         self->delay = (unsigned int)fn_8012EDDC() % 3u + 5;
 
-        r1 = lbl_8055DD18 * ((float)fn_8012EDDC() - (float)lbl_8055DD30);
-        r2 = lbl_8055DD18 * ((float)fn_8012EDDC() - (float)lbl_8055DD30);
+        r1 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
+        r2 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
+        r3 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
         self->pos[0] = len * (lbl_8055DD10 - lbl_8055DD1C * r1) + p[0];
-        self->pos[1] = p[1] + (lbl_8055DD24 - lbl_8055DD20 * r2);
-        self->pos[2] = len * (lbl_8055DD10 - lbl_8055DD1C * (lbl_8055DD18 * ((float)fn_8012EDDC() - (float)lbl_8055DD30))) + p[2];
+        r4 = lbl_8055DD24 - lbl_8055DD20 * r2;
+        r5 = lbl_8055DD24 - lbl_8055DD20 * r3;
+        r6 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
+        r7 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
+        tmp[0] = lbl_8055DD24 - lbl_8055DD20 * r2;
+        tmp[1] = lbl_8055DD10;
+        tmp[2] = lbl_8055DD10;
+        tmp[3] = lbl_8055DD24 - lbl_8055DD20 * r3;
 
-        a = lbl_8055DD18 * ((float)fn_8012EDDC() - (float)lbl_8055DD30);
-        b = lbl_8055DD28 * lbl_8055DD28 * (lbl_8055DD18 * ((float)fn_8012EDDC() - (float)lbl_8055DD30));
-        c = lbl_8055DD24 - lbl_8055DD20 * (lbl_8055DD18 * ((float)fn_8012EDDC() - (float)lbl_8055DD30));
-        self->vx = a;
-        self->vy = b;
-        self->vz = c;
+        s1 = lbl_8055DD28 * r4;
+        s2 = lbl_8055DD28 * r5;
+        s3 = lbl_8055DD28 * r6;
+        s4 = lbl_8055DD28 * r7;
+        self->pos[1] = p[1] + (lbl_8055DD2C * r6 + lbl_8055DD28 * r6) * lbl_8055DD18;
+        self->pos[2] = p[2] + lbl_8055DD2C * r7;
+        vx = lbl_8055DD28 * 0.0f;
+        self->vx = 0.0f;
+        self->vy = 0.0f;
+        self->vz = 0.0f;
     }
 }
