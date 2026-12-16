@@ -1,5 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status is not a promise).
+// split_file divides it into the game's real files (file_status shows its range).
+
+typedef struct
+{
+    float x, y, z;
+} Vec3;
 
 extern char lbl_804D8578[];
 extern float lbl_8055C270;
