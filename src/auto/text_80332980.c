@@ -12,7 +12,7 @@ extern char lbl_80556CB8;
 extern char lbl_80498BF4[];
 extern char lbl_80498BD8[];
 extern char lbl_80498BCC[];
-extern char lbl_80556CBC[];
+extern char lbl_80556CBC;
 extern char lbl_80498C30[];
 extern char lbl_80498C14[];
 extern char lbl_80498C08[];
