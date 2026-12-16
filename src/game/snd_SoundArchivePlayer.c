@@ -532,12 +532,12 @@ void fn_8028E2F8(int a, int b, int c, int d, int e)
 #pragma optimize_for_size off
 #pragma inline_depth(0)
 extern int fn_8028F840_never();
-extern char lbl_804AA0AC[];
-extern char lbl_804AA088[];
-extern char lbl_804AA04C[];
-extern char lbl_804AA028[];
-extern char lbl_804AA07C[];
-extern char lbl_804AA058[];
+extern char *lbl_804AA0AC;
+extern char *lbl_804AA088;
+extern char *lbl_804AA04C;
+extern char *lbl_804AA028;
+extern char *lbl_804AA07C;
+extern char *lbl_804AA058;
 extern float lbl_8055D0E8;
 extern double lbl_8055D0F0;
 extern int fn_8027CDC0(int);
