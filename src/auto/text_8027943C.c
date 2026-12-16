@@ -1,6 +1,89 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern char lbl_804A8EA0[];
+extern float lbl_8055CED8;
+extern float lbl_8055CEDC;
+void fn_8027943C(char *self)
+{
+    float zero = 0.0f;
+    float one = 1.0f;
+    int i;
+
+    *(void **)self = lbl_804A8EA0;
+    *(float *)(self + 0x6c) = one;
+    *(float *)(self + 0x70) = one;
+    *(float *)(self + 0x74) = zero;
+    *(float *)(self + 0x78) = zero;
+    *(float *)(self + 0x7c) = zero;
+    *(float *)(self + 0x80) = zero;
+    for (i = 0; i < 8; i++) {
+        *(float *)(self + 0x84 + i * 24) = one;
+        *(float *)(self + 0x88 + i * 24) = one;
+        *(float *)(self + 0x8c + i * 24) = zero;
+        *(float *)(self + 0x90 + i * 24) = zero;
+        *(float *)(self + 0x94 + i * 24) = zero;
+        *(float *)(self + 0x98 + i * 24) = zero;
+    }
+    for (i = 0; i < 8; i++) {
+        *(float *)(self + 0xcc + i * 24) = one;
+        *(float *)(self + 0xd0 + i * 24) = one;
+        *(float *)(self + 0xd4 + i * 24) = zero;
+        *(float *)(self + 0xd8 + i * 24) = zero;
+        *(float *)(self + 0xdc + i * 24) = zero;
+        *(float *)(self + 0xe0 + i * 24) = zero;
+    }
+    *(float *)(self + 0xc) = zero;
+    *(int *)(self + 0xcc) = -1;
+    *(float *)(self + 0x10) = zero;
+    *(float *)(self + 0x14) = zero;
+    *(int *)(self + 0x18) = 0;
+    *(int *)(self + 0x1c) = 1;
+    *(float *)(self + 0x20) = one;
+    *(float *)(self + 0x24) = zero;
+    *(int *)(self + 0x28) = 0;
+    *(int *)(self + 0x2c) = 0;
+    *(float *)(self + 0x30) = zero;
+    *(float *)(self + 0x34) = zero;
+    *(float *)(self + 0x38) = zero;
+    *(float *)(self + 0x3c) = one;
+    *(float *)(self + 0x4c) = zero;
+    *(float *)(self + 0x5c) = zero;
+    *(float *)(self + 0x40) = one;
+    *(float *)(self + 0x50) = zero;
+    *(float *)(self + 0x60) = zero;
+    *(float *)(self + 0x44) = one;
+    *(float *)(self + 0x54) = zero;
+    *(float *)(self + 0x64) = zero;
+    *(float *)(self + 0x48) = one;
+    *(float *)(self + 0x58) = zero;
+    *(float *)(self + 0x68) = zero;
+    *(float *)(self + 0x6c) = one;
+    *(float *)(self + 0x70) = one;
+    *(float *)(self + 0x74) = zero;
+    *(float *)(self + 0x78) = zero;
+    *(float *)(self + 0x7c) = zero;
+    *(float *)(self + 0x80) = zero;
+    *(float *)(self + 0x84) = one;
+    *(float *)(self + 0x88) = one;
+    *(float *)(self + 0x8c) = zero;
+    *(float *)(self + 0x90) = zero;
+    *(float *)(self + 0x94) = zero;
+    *(float *)(self + 0x98) = zero;
+    *(float *)(self + 0x9c) = one;
+    *(float *)(self + 0xa0) = one;
+    *(float *)(self + 0xa4) = zero;
+    *(float *)(self + 0xa8) = zero;
+    *(float *)(self + 0xac) = zero;
+    *(float *)(self + 0xb0) = zero;
+    *(float *)(self + 0xb4) = one;
+    *(float *)(self + 0xb8) = one;
+    *(float *)(self + 0xbc) = zero;
+    *(float *)(self + 0xc0) = zero;
+    *(float *)(self + 0xc4) = zero;
+    *(float *)(self + 0xc8) = zero;
+}
+
 void fn_80279730(float *p)
 {
     float zero = 0.0f;
