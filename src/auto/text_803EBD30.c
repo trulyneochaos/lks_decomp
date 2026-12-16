@@ -142,6 +142,13 @@ extern unsigned char bta_security[];
 extern void bta_dm_compress_cback();
 extern unsigned char* lbl_805573EC;
 extern char lbl_804C9144[];
+extern unsigned short bta_service_id_to_uuid_lkup_tbl[];
+extern int BTM_SecReadDevName(void *key);
+char *SDP_FindAttributeInRec(char *p, unsigned int id);
+void *SDP_FindServiceInDb(void *self, unsigned id, void *after);
+int BTM_SecDeleteRmtNameNotifyCallback();
+void bta_dm_find_services(void *bd_addr);
+void bta_dm_service_search_remname_cback();
 extern char lbl_804C9180[];
 extern unsigned char bta_dm_compress_srvcs_tbl[];
 extern BtaDmCfg const lbl_80495448;
@@ -2426,18 +2433,18 @@ int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c, int d, un
     return r;
 }
 
-void bta_dm_compress_cback(int event, unsigned int id, unsigned int app_id, unsigned char *bd_addr)
+void bta_dm_compress_cback(unsigned int event, unsigned int id, unsigned int app_id, unsigned char *bd_addr)
 {
-    unsigned char i;
-    unsigned char j;
-    unsigned char k;
+    unsigned char *tbl;
     unsigned char *e;
     unsigned char *s;
-    unsigned char *tbl;
     unsigned int n;
     unsigned int m;
     unsigned int cnt;
     int found;
+    unsigned char i;
+    unsigned char j;
+    unsigned char k;
 
     if (event == 0) {
         tbl = lbl_805573EC;
@@ -2452,7 +2459,7 @@ void bta_dm_compress_cback(int event, unsigned int id, unsigned int app_id, unsi
                     e = tbl + j * 3;
                     if (e[2] == 2) {
                         for (k = 0; k < cnt; k++) {
-                            if (bta_dm_conn_srvcs[k * 9 + 7] == e[0]) found = 1;
+                            if (e[0] == bta_dm_conn_srvcs[k * 9 + 7]) found = 1;
                         }
                     }
                 }
