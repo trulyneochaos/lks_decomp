@@ -15,12 +15,12 @@ extern float lbl_8055DEB8;
 extern float lbl_8055DEA4;
 extern float lbl_8055DD68;
 extern double lbl_8055DEC0;
-extern int fn_80397C58(void *pos, float r);
 void fn_802DC62C(char *self)
 {
     void *obj;
     unsigned int i;
     int a, b, c, d;
+    unsigned int r;
     float f31, f27, f28, f29, f30;
 
     if (!fn_802DC918(self, 1))
@@ -41,32 +41,36 @@ void fn_802DC62C(char *self)
     for (i = 0; i < 3; i++) {
         b = 1;
         if (*(int *)(self + i * 0x1c + 8) <= 0) {
-        } else {
-            if (fn_80397C58((float *)(*(char **)obj + 0x10), lbl_8055DD68) == 0)
-                b = 0;
+            if (b == 0)
+                continue;
+            *(char *)(self + i * 0x1c + 0x100) = 1;
+            b = 1;
         }
-        if (b == 0)
-            continue;
-        *(char *)(self + i * 0xac + 0x100) = 0;
+        if (b == 0) {
+            if (fn_80397C58((float *)(*(char **)obj + 0x10), lbl_8055DD68) == 0)
+                continue;
+        }
+        *(char *)(self + i * 0x1c + 0x100) = 0;
         a = 0;
         c = 0;
         switch (*(int *)(self + i * 0xac + 0x58)) {
         case 0:
             a = 1;
             c = 1;
-            *(float *)(self + i * 0xac + 0xf8) = f27 * ((float)((unsigned int)fn_8012EDDC() % 0x3e8u) - (float)lbl_8055DEC0) + f31;
+            r = (unsigned int)fn_8012EDDC() % 1000;
+            *(float *)(self + i * 0xac + 0xf8) = f27 * ((float)r - (float)lbl_8055DEC0) + f31;
             *(int *)(self + i * 0xac + 0x58) = 1;
             break;
         case 1:
             *(int *)(self + i * 0xac + 0x58) = 2;
             a = 1;
-            *(float *)(self + i * 0xac + 0xf8) = f30 * (f28 * (f27 * ((float)((unsigned int)fn_8012EDDC() % 0x3e8u) - (float)lbl_8055DEC0) + f29) * *(float *)(self + i * 0xac + 0xfc)) + *(float *)(self + i * 0xac + 0xf8);
+            r = (unsigned int)fn_8012EDDC() % 1000;
+            *(float *)(self + i * 0xac + 0xf8) = f30 * (f28 * (f27 * ((float)r - (float)lbl_8055DEC0) + f29) * *(float *)(self + i * 0xac + 0xfc)) + *(float *)(self + i * 0xac + 0xf8);
             break;
         case 2:
             *(float *)(self + i * 0xac + 0xf8) = *(float *)(self + i * 0xac + 0xf8) - f31;
-            if (!(*(float *)(self + i * 0xac + 0xf8) > f31)) {
-                *(char *)(self + i * 0xac + 0x100) = 1;
-            }
+            if (!(*(float *)(self + i * 0xac + 0xf8) > f31))
+                *(char *)(self + i * 0x1c + 0x100) = 1;
             break;
         }
         if (c)
