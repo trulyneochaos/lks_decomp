@@ -14,7 +14,7 @@ static inline float i2f(int v)
 
     c.w[1] = 0x43300000;
     c.w[0] = (unsigned int)v ^ 0x80000000;
-    return (float)c.d - lbl_8055C168;
+    return (float)(c.d - lbl_8055C168);
 }
 
 void fn_802108D4(unsigned char *self)
@@ -22,7 +22,7 @@ void fn_802108D4(unsigned char *self)
     int n = *(int *)(self + 0x110);
     int k = *(int *)(self + 0x114);
 
-    if (k == n / 2) {
+    if (k == (unsigned int)n >> 1) {
         float a = *(float *)(self + 0xcc);
         float b = *(float *)(self + 0xd0);
         float c = *(float *)(self + 0xd4);
@@ -68,29 +68,49 @@ void fn_802108D4(unsigned char *self)
         int n2 = *(int *)(self + 0x110);
         int k2 = *(int *)(self + 0x114);
 
-        if (k2 == n2 / 2 + 1) {
-            float t = *(float *)(self + 0x24) - *(float *)(self + 0xc);
-            float t2 = *(float *)(self + 0x28) - *(float *)(self + 0x10);
+        if (k2 == ((unsigned int)n2 >> 1) + 1) {
             float v = i2f(n2);
-            float f1 = lbl_8055C15C * t;
-            float f2 = lbl_8055C15C * t2;
-            float den = v - lbl_8055C14C;
-            *(float *)(self + 0x6c) = lbl_8055C14C;
-            *(float *)(self + 0x84) = lbl_8055C14C;
-            *(float *)(self + 0x88) = lbl_8055C14C;
-            *(float *)(self + 0x8c) = lbl_8055C14C;
-            *(float *)(self + 0x90) = lbl_8055C14C;
-            *(float *)(self + 0x7c) = f1 / den;
-            *(float *)(self + 0x94) = lbl_8055C14C;
-            *(float *)(self + 0x98) = lbl_8055C14C;
-            *(float *)(self + 0xb4) = lbl_8055C14C;
-            *(float *)(self + 0xb8) = lbl_8055C14C;
-            *(float *)(self + 0xbc) = lbl_8055C14C;
-            *(float *)(self + 0xc0) = lbl_8055C14C;
-            *(float *)(self + 0xc4) = lbl_8055C14C;
-            *(float *)(self + 0xc8) = lbl_8055C14C;
-            *(float *)(self + 0x108) = lbl_8055C14C;
-            *(float *)(self + 0x70) = f2 / den;
+            float inv = lbl_8055C15C;
+            float d1 = *(float *)(self + 0x24) - *(float *)(self + 0xc);
+            float d2 = *(float *)(self + 0x28) - *(float *)(self + 0x10);
+            float d3 = *(float *)(self + 0x2c) - *(float *)(self + 0x14);
+            float d4 = *(float *)(self + 0x30) - *(float *)(self + 0x18);
+            float d5 = *(float *)(self + 0x34) - *(float *)(self + 0x1c);
+            float d6 = *(float *)(self + 0x38) - *(float *)(self + 0x20);
+            float d7 = *(float *)(self + 0x3c) - *(float *)(self + 0x54);
+            float d8 = *(float *)(self + 0x40) - *(float *)(self + 0x58);
+            float d9 = *(float *)(self + 0x44) - *(float *)(self + 0x5c);
+            float d10 = *(float *)(self + 0x48) - *(float *)(self + 0x60);
+            float d11 = *(float *)(self + 0x4c) - *(float *)(self + 0x64);
+            float d12 = *(float *)(self + 0x50) - *(float *)(self + 0x68);
+            float d13 = *(float *)(self + 0x104) - v;
+
+            *(float *)(self + 0x84) = 0.0f;
+            *(float *)(self + 0x88) = 0.0f;
+            *(float *)(self + 0x8c) = 0.0f;
+            *(float *)(self + 0x90) = 0.0f;
+            *(float *)(self + 0x94) = 0.0f;
+            *(float *)(self + 0x98) = 0.0f;
+            *(float *)(self + 0xb4) = 0.0f;
+            *(float *)(self + 0xb8) = 0.0f;
+            *(float *)(self + 0xbc) = 0.0f;
+            *(float *)(self + 0xc0) = 0.0f;
+            *(float *)(self + 0xc4) = 0.0f;
+            *(float *)(self + 0xc8) = 0.0f;
+            *(float *)(self + 0x108) = 0.0f;
+            *(float *)(self + 0x6c) = d13;
+            *(float *)(self + 0x70) = inv * d2 / (d2 - d1);
+            *(float *)(self + 0x74) = inv * d3 / d4;
+            *(float *)(self + 0x78) = inv * d4 / d5;
+            *(float *)(self + 0x7c) = inv * d5 / d6;
+            *(float *)(self + 0x80) = inv * d6 / d7;
+            *(float *)(self + 0x9c) = inv * d7 / d8;
+            *(float *)(self + 0xa0) = inv * d8 / d9;
+            *(float *)(self + 0xa4) = inv * d9 / d10;
+            *(float *)(self + 0xa8) = inv * d10 / d11;
+            *(float *)(self + 0xac) = inv * d11 / d12;
+            *(float *)(self + 0xb0) = inv * d12 / d13;
+            *(float *)(self + 0x104) = inv * d1 / d2;
         }
     }
 }
