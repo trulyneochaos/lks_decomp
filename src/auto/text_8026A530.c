@@ -26,11 +26,7 @@ static inline float getArgF(int type, int ok, float val)
         s[1] = lbl_804786E8.n[1];
         s[2] = lbl_804786E8.n[2];
         s[3] = lbl_804786E8.n[3];
-        t.n[0] = s[0];
-        t.n[1] = s[1];
-        t.n[2] = s[2];
-        t.n[3] = s[3];
-        sprintf(buf, lbl_8049D6D8, t.n[type]);
+        sprintf(buf, lbl_8049D6D8, s[type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
