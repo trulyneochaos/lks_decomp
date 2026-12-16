@@ -20,4 +20,5 @@ extern void fn_8005FE94(int a);
 extern void fn_80181F4C(u8 *p, int id, int flag);
 extern int fn_8023F89C(u8 *self, u16 idx);
 extern void fn_80240AE4(u8 *self, u16 id);
-extern char lbl_804973C0[];
+extern int lbl_804973C0;
+extern void *memset(void *p, int c, unsigned long n);
