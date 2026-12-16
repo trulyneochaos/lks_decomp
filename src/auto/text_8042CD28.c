@@ -2982,6 +2982,7 @@ int ARCInitHandle(unsigned int *data, unsigned int *archive)
     return 1;
 }
 
+unsigned int fn_8042D320(unsigned int *h, int entrynum, char *string, unsigned int maxlen);
 typedef struct ARCHandle ARCHHandle;
 struct ARCHandle {
     unsigned int *archiveStart;
