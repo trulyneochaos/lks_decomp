@@ -6,7 +6,7 @@
 extern char lbl_804A8DF4[];
 extern char lbl_804A8DD0[];
 extern char lbl_80479C00[];
-void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
 typedef struct AutoInterruptLock {
     volatile int mIntrStatus;
@@ -47,10 +47,9 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *);
-extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
 extern int fn_80277DAC(char *self);
-extern void Panic__Q24nw4r2dbFPCciPCce();
 extern char fn_80275274[];
 extern void fn_802747F4(void *self, int deleting);
 extern void fn_80276EE8(void *self, int v);
