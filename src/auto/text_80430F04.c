@@ -4057,22 +4057,25 @@ void fn_80433330(void)
             int enabled = OSDisableInterrupts();
             if (WPADCanSendStreamData(i)) {
                 short buf[40];
-                int n, j, count;
-                short *data;
+                int count;
                 int vol;
+                short *data;
+                int j;
 
                 data = *(short **)(base + 0x50);
                 count = *(int *)(base + 0x54) >> 1;
-                if (count <= 0)
-                    count = 40;
                 if (count > 40)
                     count = 40;
                 vol = (signed char)base[0x5d];
-                for (j = 0; j < count; j++)
-                    buf[j] = (short)((int)data[j] * vol / 100);
-                n = count;
-                for (; n < 40; n++)
-                    buf[n] = 0;
+                if (count > 0) {
+                    for (j = 0; j < count; j++)
+                        buf[j] = (short)((int)data[j] * vol / 100);
+                }
+                else {
+                    count = 40;
+                }
+                for (j = count; j < 40; j++)
+                    buf[j] = 0;
                 WENCGetEncodeData((int *)(base + 0x30), base[0x5c] == 0, buf, 40, base + 0x8c8);
                 WPADSendStreamData(i, base + 0x8c8, 20);
                 base[0x5c] = 0;
@@ -4424,11 +4427,6 @@ static char **seqSlotList(char *base, int id)
 #pragma sdata_threshold 0
 void fn_80433E1C(void)
 {
-    extern int OSReceiveMessage(void *queue, int *msg, int flags);
-    extern void HBMSEQRunAudioFrame(void);
-    extern void fn_8044E66C(void);
-    extern void fn_8044D950(void);
-    extern int HBMSEQGetState(void *seq);
     int msg = 0;
     HomeButtonSeq *seq;
     HomeButtonSeqList *list;
@@ -4441,7 +4439,8 @@ void fn_80433E1C(void)
         fn_8044E66C();
         fn_8044D950();
         if (lbl_80554198 != 0) {
-            for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14334); seq != 0; seq = seq->next) {
+            for (seq = (list = (HomeButtonSeqList *)(lbl_80554198 + 0x14334), (HomeButtonSeq *)(lbl_80554198 + 0x14334));
+                 seq != 0; seq = seq->next) {
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
                     list = (HomeButtonSeqList *)(lbl_80554198 + (isPatchedSeqId_80433E1C(seq->seqId) ? 0x1433c : 0x14334));
                     HBMSEQSetState(seq, 0);
