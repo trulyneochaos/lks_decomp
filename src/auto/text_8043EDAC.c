@@ -570,6 +570,7 @@ extern "C" void fn_8043F694(char *self, int val)
     memset(self, 0, 4);
 }
 
+typedef struct { int a, b, c, d; } ArgS;
 extern void *fn_80442E8C(char *self, char *config);
 extern void *fn_80443E00(char *self, char *param, char *snd);
 extern void *fn_80444444(char *self, char *param, char *snd);
@@ -667,37 +668,35 @@ extern "C" void fn_8043FB70(unsigned long id, const float *m)
     float m00, m01, m02, m10, m11, m12;
     float a00, a01, a02, a10, a11, a12;
     signed char scaleExp = 0;
-    float *c;
 
-    c = lbl_80495DB8;
     m00 = m[0]; m01 = m[1]; m02 = m[2];
     m10 = m[3]; m11 = m[4]; m12 = m[5];
 
     a00 = __fabsf(m00); a01 = __fabsf(m01); a02 = __fabsf(m02);
     a10 = __fabsf(m10); a11 = __fabsf(m11); a12 = __fabsf(m12);
 
-    if (a00 >= c[7] || a01 >= c[7] || a02 >= c[7] || a10 >= c[7] ||
-        a11 >= c[7] || a12 >= c[7]) {
+    if (a00 >= 1.0f || a01 >= 1.0f || a02 >= 1.0f || a10 >= 1.0f ||
+        a11 >= 1.0f || a12 >= 1.0f) {
         do {
             if (scaleExp >= 46)
                 break;
             scaleExp++;
-            m00 *= c[4]; m01 *= c[4]; m02 *= c[4];
-            m10 *= c[4]; m11 *= c[4]; m12 *= c[4];
-            a00 *= c[4]; a01 *= c[4]; a02 *= c[4];
-            a10 *= c[4]; a11 *= c[4]; a12 *= c[4];
-        } while (a00 >= c[7] || a01 >= c[7] || a02 >= c[7] || a10 >= c[7] ||
-                 a11 >= c[7] || a12 >= c[7]);
-    } else if (a00 < c[4] && a01 < c[4] && a02 < c[4] && a10 < c[4] &&
-               a11 < c[4] && a12 < c[4]) {
+            m00 /= 2.0f; m01 /= 2.0f; m02 /= 2.0f;
+            m10 /= 2.0f; m11 /= 2.0f; m12 /= 2.0f;
+            a00 /= 2.0f; a01 /= 2.0f; a02 /= 2.0f;
+            a10 /= 2.0f; a11 /= 2.0f; a12 /= 2.0f;
+        } while (a00 >= 1.0f || a01 >= 1.0f || a02 >= 1.0f || a10 >= 1.0f ||
+                 a11 >= 1.0f || a12 >= 1.0f);
+    } else if (a00 < 0.5f && a01 < 0.5f && a02 < 0.5f && a10 < 0.5f &&
+               a11 < 0.5f && a12 < 0.5f) {
         do {
             scaleExp--;
-            m00 *= c[8]; m01 *= c[8]; m02 *= c[8];
-            m10 *= c[8]; m11 *= c[8]; m12 *= c[8];
-            a00 *= c[8]; a01 *= c[8]; a02 *= c[8];
-            a10 *= c[8]; a11 *= c[8]; a12 *= c[8];
-        } while (a00 < c[4] && a01 < c[4] && a02 < c[4] && a10 < c[4] &&
-                 a11 < c[4] && a12 < c[4] && scaleExp > -17);
+            m00 *= 2.0f; m01 *= 2.0f; m02 *= 2.0f;
+            m10 *= 2.0f; m11 *= 2.0f; m12 *= 2.0f;
+            a00 *= 2.0f; a01 *= 2.0f; a02 *= 2.0f;
+            a10 *= 2.0f; a11 *= 2.0f; a12 *= 2.0f;
+        } while (a00 < 0.5f && a01 < 0.5f && a02 < 0.5f && a10 < 0.5f &&
+                 a11 < 0.5f && a12 < 0.5f && scaleExp > -17);
     }
 
     if (scaleExp > -17) {
