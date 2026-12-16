@@ -32,6 +32,7 @@ extern int fn_8027D0E8();
 extern int fn_8027C6C0();
 extern int fn_8029E474();
 extern int fn_8029E638();
+#pragma inline off
 void fn_8029E190(unsigned char *self)
 {
     int a, b, c, active;
@@ -60,8 +61,13 @@ void fn_8029E190(unsigned char *self)
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             return;
         }
-    } else {
-        fn_8029E638(self);
+    }
+    if (c != 0 || self[0xeb] == 0) {
+        if (c != 0 || *(void **)(self + 0x130) != 0) {
+            fn_8029E638(self);
+        }
+    }
+    if (c != 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return;
     }
