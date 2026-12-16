@@ -25,7 +25,7 @@ typedef struct Parser {
 
 int fn_8020EA58(Parser *p, u8 *s)
 {
-    s32 n;
+    u32 n;
     int i;
     unsigned int found;
     char *five[5];
