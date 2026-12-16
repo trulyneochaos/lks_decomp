@@ -4,6 +4,7 @@
 #pragma use_lmw_stmw on
 typedef struct { int v[21]; } Tbl801D7D78;
 extern Tbl801D7D78 lbl_80473248;
+typedef struct { char *v[4]; } Names801D7D78;
 extern char *lbl_80473058[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
@@ -25,19 +26,20 @@ extern char lbl_8049719D[];
 extern char lbl_8049717D[];
 int fn_801D7D78(int *self)
 {
-    int tbl[21];
-    char buf2[64];
+    Tbl801D7D78 tbl;
     char buf1[64];
+    char buf2[64];
+    int res[4];
     char *names1[4];
     char *names2[4];
-    int res[4];
-    int a, b, i;
+    int a;
+    unsigned int b;
+    int i;
     void **obj;
-    char *p;
     int *t;
     void *q;
 
-    ;
+    tbl = lbl_80473248;
     if (self[0] == 0) {
         a = self[1];
     } else {
@@ -66,7 +68,7 @@ int fn_801D7D78(int *self)
         OSReport(lbl_8047329C + 0x61, a);
         return 1;
     }
-    t = &tbl[1];
+    t = &tbl.v[1];
     for (i = 0; i < 21; i++) {
         void *r = fn_8007A5D0(fn_801135FC(obj), *t);
         if (r == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
