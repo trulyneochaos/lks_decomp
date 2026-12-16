@@ -319,6 +319,10 @@ typedef struct BasicSoundPlayerA91C {
     float f54;
     float f58;
     float f5c;
+    int i60;
+    int i64;
+    float f68;
+    float f6c;
 } BasicSoundPlayerA91C;
 
 typedef struct BasicSoundA91CX {
