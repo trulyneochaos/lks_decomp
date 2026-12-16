@@ -61,7 +61,7 @@ static inline int IsValidAnmObjChr(void *p)
         e = 0;
     if (!e)
         return 0;
-    if ((v & 0x0003FFFF) == 0x2000)
+    if ((v & 0xFFFFC000) == 0x2000)
         f = 0;
     if (!f)
         return 0;
