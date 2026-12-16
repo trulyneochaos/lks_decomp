@@ -3371,6 +3371,7 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
 
 void *fn_80431BE0(unsigned char *obj);
 void *fn_80431CD0(unsigned char *obj, int owned);
+void *fn_80431CE0(unsigned char *obj);
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
@@ -5302,6 +5303,49 @@ int fn_804383AC(int a)
     }
 }
 
+void fn_804395C8(unsigned char *self)
+{
+    int mode = *(int *)self;
+    int i;
+    const char **tbl;
+    unsigned char *a;
+    unsigned char *b;
+    int flag;
+
+    if (mode == 0) {
+        for (i = 0, tbl = lbl_804D2C08; i < 10; i++, tbl++) {
+            if (i < 2 || i >= 7) {
+                a = *(unsigned char **)(self + 0x238);
+                a = *(unsigned char **)(a + 0x10);
+                a = *(unsigned char **)a;
+                flag = 0;
+                ((void (*)(void *, const char *, int))(*(void **)(a + 0x3c)))(a, *tbl, 1);
+                if (i == 9)
+                    flag = 1;
+                b = *(unsigned char **)(self + 0x250);
+                b = /* self->250 */
+                    (unsigned char *)((void *(*)(void *, const void *))(*(void **)(b + 0x4c)))(b, (const void *)a);
+                ((void (*)(void *, const char *, int))(*(void **)(b + 0x50)))(b, *tbl, flag);
+            }
+        }
+    } else if (mode == 1) {
+        for (i = 0, tbl = lbl_804D2C08; i < 10; i++, tbl++) {
+            if (i > 0 && i < 7) {
+                a = *(unsigned char **)(self + 0x238);
+                a = *(unsigned char **)(a + 0x10);
+                a = *(unsigned char **)a;
+                flag = 0;
+                ((void (*)(void *, const char *, int))(*(void **)(a + 0x3c)))(a, *tbl, 1);
+                if (i == 9)
+                    flag = 1;
+                b = *(unsigned char **)(self + 0x250);
+                b = (unsigned char *)((void *(*)(void *, const void *))(*(void **)(b + 0x4c)))(b, (const void *)a);
+                ((void (*)(void *, const char *, int))(*(void **)(b + 0x50)))(b, *tbl, flag);
+            }
+        }
+    }
+}
+
 extern unsigned int lbl_80495A20[];
 void fn_8043C3BC(unsigned char *self)
 {
@@ -5786,6 +5830,65 @@ extern float lbl_80495D94[];
 extern unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame);
 extern unsigned short fn_8043278(const StepKey *keys, unsigned int count, float frame);
 void fn_8043D1AC(unsigned char *self, unsigned int group, unsigned char *pane, unsigned char *out)
+{
+    char *data = *(char **)(self + 0xc);
+    int *offsets = (int *)(data + *(int *)(data + 0x10));
+    char *entry = data + offsets[group];
+    unsigned char *p;
+    int i;
+
+    for (i = 0, p = (unsigned char *)(entry + 0x18); i < *(unsigned char *)(entry + 0x14); i++, p += 4) {
+        int rel = *(int *)p;
+        unsigned int type = *(unsigned int *)(entry + rel);
+        char *m = entry + rel;
+        unsigned int *m8 = (unsigned int *)(m + 8);
+        float frame = *(float *)(self + 0x10);
+
+        switch (type) {
+        case 'AP':
+            {
+                int j;
+                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
+                    char *k = m + m8[j];
+                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
+                    *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
+                }
+            }
+            break;
+        case 'RL':
+            {
+                int j;
+                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
+                    char *k = m + m8[j];
+                    unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
+                    unsigned char b = out[0xcf];
+                    b = (b & ~2u) | (((-r) | r) & 1) << 1;
+                    out[0xcf] = b;
+                }
+            }
+            break;
+        case 'RC':
+            {
+                int j;
+                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
+                    char *k = m + m8[j];
+                    unsigned short v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
+                    v = v + lbl_80495D94[0];
+                    (*(void (**)(unsigned char *, int, int))(*(char **)out + 0x30))(out, *(unsigned char *)(k + 1), (int)v);
+                }
+            }
+            break;
+        }
+    }
+}
+
+unsigned short fn_8043CC14(const StepKey *keys, unsigned int count, float frame);
+unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame);
+int fn_804417F4(void *p);
+int fn_80441828(void *p);
+void fn_80441A64(void *self, unsigned char index, void *arg);
+void fn_80441B3C(void *self, int a, int b);
+void fn_8043D39C(unsigned char *self, unsigned int group, unsigned char *pane, unsigned char *out)
 {
     char *data = *(char **)(self + 0xc);
     int *offsets = (int *)(data + *(int *)(data + 0x10));
