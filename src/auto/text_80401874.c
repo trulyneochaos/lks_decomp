@@ -2320,6 +2320,67 @@ int hidh_sec_check_complete_term(unsigned char bdaddr, unsigned char *p_cb)
     return 0;
 }
 
+void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned int lcid, unsigned char *req)
+{
+    unsigned char *base = hh_cb;
+    unsigned char *p;
+    int i;
+    int ok;
+
+    if (base[0x401] >= 4)
+        ((void (*)(int, const char *, char *, unsigned int))LogMsg_2)(0x1e0003, lbl_804CB870 + 0x58, bd_addr, psm);
+    for (i = 0; i < 0x10; i++) {
+        if (hh_cb[i * 0x34] && memcmp(bd_addr, hh_cb + i * 0x34 + 1, 6) == 0)
+            break;
+    }
+    if (i == 0x10) {
+        L2CA_ConnectRsp((int)bd_addr, lcid, psm, 3, 0);
+        return;
+    }
+    p = hh_cb + i * 0x34;
+    ok = 1;
+    if (psm == 0x13) {
+        if (*(unsigned short *)(p + 0x14) == 0) {
+            if (base[0x401] >= 2)
+                ((void (*)(int, const char *))LogMsg_0)(0x1e0001, lbl_804CB870 + 0x8c);
+            ok = 0;
+        }
+    } else if (psm == 6) {
+        if (p[0x10] != 2) {
+            if (base[0x401] >= 2)
+                ((void (*)(int, const char *, int))LogMsg_1)(0x1e0001, lbl_804CB870 + 0xc0, p[0x10]);
+            ok = 0;
+        }
+    } else {
+        if (p[0x10] != 0) {
+            if (base[0x401] >= 2)
+                ((void (*)(int, const char *, int))LogMsg_1)(0x1e0001, lbl_804CB870 + 0xf0, p[0x10]);
+            ok = 0;
+        }
+    }
+    if (!ok) {
+        L2CA_ConnectRsp((int)bd_addr, lcid, psm, 4, 0);
+        return;
+    }
+    if (psm == 0x11) {
+        p[0x11] = 0;
+        *(unsigned short *)(p + 0x14) = lcid;
+        p[0x12] = (unsigned char)psm;
+        *(unsigned short *)(p + 0x1a) = 0x100;
+        p[0x10] = 6;
+        btm_sec_mx_access_request(p + 1, 0x11, 0, 6, (*(unsigned short *)(p + 0x8) >> 15) ? 1 : 2,
+                                  hidh_sec_check_complete_term, 0);
+    } else {
+        p[0x10] = 3;
+        *(unsigned short *)(p + 0x16) = lcid;
+        L2CA_ConnectRsp((int)bd_addr, lcid, psm, 0, 0);
+        L2CA_ConfigReq(lcid, hh_cb + 0x344);
+        base = hh_cb;
+        if (base[0x401] >= 4)
+            ((void (*)(int, const char *, unsigned int, unsigned int))LogMsg_2)(0x1e0003, lbl_804CB870 + 0x120, psm, lcid);
+    }
+}
+
 extern const char lbl_804CBBB8[], lbl_804CBBF0[];
 void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on)
 {
@@ -2386,14 +2447,15 @@ int hidh_proc_repage_timeout(int *p_tle)
 void hidh_sec_check_complete_orig(unsigned char *bd_addr, void *p_ref_data, int res)
 {
     unsigned char *p_hcon = (unsigned char *)hh_cb + ((unsigned char *)p_ref_data - hh_cb);
-    int idx = ((unsigned char *)p_ref_data - hh_cb) / 0x34;
+    unsigned char idx = ((unsigned char *)p_ref_data - hh_cb) / 0x34;
     char *msg = lbl_804CB870;
 
     if (!res && p_hcon[0x10] == 6) {
         if (hh_cb[0x401] >= 4)
             ((void (*)(int, const char *))LogMsg_0)(0x1e0003, msg + 0x180);
         *(unsigned short *)(p_hcon + 0x1a) = 0;
-        if (!(*(unsigned short *)(p_hcon + 0x16) = L2CA_ConnectReq(0x13, p_hcon + 0x14))) {
+        *(unsigned short *)(p_hcon + 0x16) = L2CA_ConnectReq(0x13, p_hcon + 0x14);
+        if (*(unsigned short *)(p_hcon + 0x16) == 0) {
             if (hh_cb[0x401] >= 2)
                 ((void (*)(int, const char *))LogMsg_0)(0x1e0001, msg + 0x1a0);
             if (hh_cb[0x401] >= 4)
@@ -2407,7 +2469,7 @@ void hidh_sec_check_complete_orig(unsigned char *bd_addr, void *p_ref_data, int 
                 if (*(unsigned short *)(p_hcon + 0x14) != 0)
                     L2CA_DisconnectReq((void *)*(unsigned short *)(p_hcon + 0x14));
             }
-            (*(void (**)(int, int, int, int))(hh_cb + 0x340))(idx, 1, 0x200, 0);
+            (*(void (**)(unsigned char, int, int, int))(hh_cb + 0x340))(idx, 1, 0x200, 0);
             return;
         }
         p_hcon[0x10] = 2;
@@ -2776,7 +2838,7 @@ void l2c_process_timeout(void *message);
 
 extern void l2c_link_adjust_allocation(int, void *);
 void *l2cu_allocate_lcb(void *id);
-void *l2cu_allocate_ccb(void *lcb);
+void l2cu_allocate_ccb(void);
 
 char *l2cu_find_lcb_by_bd_addr(void *key);
 
