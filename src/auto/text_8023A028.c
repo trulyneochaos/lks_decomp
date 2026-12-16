@@ -21,6 +21,21 @@ extern int fn_8023A628(char *, int, char *, void *, void *);
 extern unsigned char *fn_8006E654(char *, const char *, void *, unsigned char **, int, int *);
 extern char lbl_804D9398[];
 extern char lbl_804D6FBC[];
+typedef struct {
+    char m_000[0x328];
+    int m_328;
+    char m_32c[0xa0];
+    int m_3cc;
+    char m_3d0[0x3c74];
+    int m_4c44;
+    int m_4c40;
+} Obj;
+
+typedef struct {
+    int m_id;
+    unsigned char m_res;
+    unsigned char m_pad[3];
+} Entry;
 void fn_8023A028(int *self)
 {
     char *sp = (char *)self;
