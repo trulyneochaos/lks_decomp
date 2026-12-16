@@ -44,7 +44,7 @@ extern void fn_802DC5E4(void);
 extern void *fn_80166698(void);
 extern void fn_80169180(void);
 extern void fn_80169194(void *, void *);
-extern int fn_80073194(void);
+extern unsigned int fn_80073194(void);
 extern void *fn_80064C80(void *, int);
 extern void fn_80064CAC(void *, int);
 extern void *fn_80095E60(void *);
