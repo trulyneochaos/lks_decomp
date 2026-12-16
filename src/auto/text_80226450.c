@@ -52,7 +52,10 @@ void fn_80226450(char *self, char *arg)
     hdl = *(void **)(h + 0x9c);
     fn_80058B9C(*(void **)(*(char **)(arg + 0x10c) + 0x9c), *(int *)((char *)hdl + 0x20));
     fn_80058C04(h, 0);
-    fn_80310564(&hdl, lbl_8055C74C, lbl_8055C720, lbl_8055C750, lbl_8055C738);
+    {
+        void *q = *(void **)(h + 0x9c);
+        fn_80310564(&q, lbl_8055C74C, lbl_8055C720, lbl_8055C750, lbl_8055C738);
+    }
     sm = fn_80056288();
     (*(void (**)(char *, void *))(*(char **)sm + 0x18))(sm, &rect);
     if (!lbl_80557A18) {
