@@ -25,7 +25,7 @@ int fn_801785A4(int *args, int count) {
     } else {
         char buf[72];
         ArgumentTypeNames types = lbl_8046D4C0;
-        sprintf(buf, lbl_8049D6D8, types.names[args[2]], *(char **)&types);
+        sprintf(buf, lbl_8049D6D8, types.names[args[2]], *types.names);
         if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
