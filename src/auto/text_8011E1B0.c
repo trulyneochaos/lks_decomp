@@ -9,9 +9,9 @@ typedef struct Obj {
     void (*v08)(struct Obj *);
     void *(*v0c)(struct Obj *, int, int, int);
     void (*v10)(struct Obj *);
-    void (*v14)(struct Obj *);
+    void (*v14)(struct Obj *, void *);
     void (*v18)(struct Obj *, Vec3 *);
-    void (*v1c)(struct Obj *);
+    void *(*v1c)(struct Obj *);
     void *(*v20)(struct Obj *, void *, void *);
     void *(*v24)(struct Obj *);
     void *(*v28)(struct Obj *);
