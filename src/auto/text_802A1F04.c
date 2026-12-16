@@ -50,6 +50,8 @@ extern "C" unsigned char fn_802A1F04(char *self)
     char *b = (char *)fn_800651A8();
     char *c = (char *)fn_8014C77C();
     unsigned char ret = 2;
+    char *p;
+    char buf[0x40];
 
     switch (*(unsigned char *)(self + 0x18)) {
     case 0:
@@ -93,9 +95,9 @@ extern "C" unsigned char fn_802A1F04(char *self)
                 char pack[0x54];
                 char buf[0x40];
                 int info[2];
-                int i;
+                unsigned int i;
                 CPackFile__CPackFile_2(pack, (char *)fn_800A224C(self));
-                for (i = 0; i < *(int *)a; i++) {
+                for (i = 0; i < *(unsigned int *)a; i++) {
                     char *entry;
                     fn_8010D9B8(buf, i);
                     entry = fn_8010A914(a, i);
