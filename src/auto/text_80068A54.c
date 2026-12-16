@@ -1,2 +1,50 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern char lbl_80497B34[];
+extern char lbl_80497B00[];
+extern char lbl_80497AF0[];
+extern char lbl_80497AB8[];
+extern char lbl_804976A7[];
+extern char lbl_80497674[];
+extern char lbl_80497A38[];
+extern char lbl_804D846C[];
+extern const float lbl_80558898;
+extern const float lbl_8055889C;
+extern const float lbl_805588A0;
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void fn_80457C18(void *);
+extern void *fn_8006C9F0(void);
+extern void SetFontSize__Q34nw4r2ut10CharWriterFff(void *, float, float);
+extern unsigned short fn_800721DC(void *);
+extern unsigned short fn_800721E4(void *);
+
+#define PTR_CHECK(PTR, FILE, LINE, MSG, L1, L2, L3, L4, L5, L6)                   \
+    {                                                                             \
+        unsigned int a = (unsigned int)(PTR);                                     \
+        int b1 = 1, b2 = 1, b3 = 1, b4 = 1, b5 = 1, b6 = 1;                       \
+        if (((a & 0xff000000u) + 0x80000000u) == 0) goto L1;                      \
+        if (((a & 0xfffffe00u) + 0x7f000000u) == 0) goto L1;                      \
+        b1 = 0;                                                                   \
+    L1:                                                                           \
+        if (b1 == 0) goto L2;                                                     \
+        if (((a & 0xffffffe0u) + 0x70000000u) == 0) goto L2;                      \
+        b2 = 0;                                                                   \
+    L2:                                                                           \
+        if (b2 == 0) goto L3;                                                     \
+        if (((a & 0xff000000u) + 0x40000000u) == 0) goto L3;                      \
+        b3 = 0;                                                                   \
+    L3:                                                                           \
+        if (b3 == 0) goto L4;                                                     \
+        if (((a & 0xfffffe00u) + 0x3f000000u) == 0) goto L4;                      \
+        b4 = 0;                                                                   \
+    L4:                                                                           \
+        if (b4 == 0) goto L5;                                                     \
+        if (((a & 0xffffffe0u) + 0x30000000u) == 0) goto L5;                      \
+        b5 = 0;                                                                   \
+    L5:                                                                           \
+        if (b5 == 0) goto L6;                                                     \
+        if (((a & 0xffffc000u) + 0x20000000u) == 0) goto L6;                      \
+        b6 = 0;                                                                   \
+    L6:                                                                           \
+        if (b6 == 0) Panic__Q24nw4r2dbFPCciPCce(FILE, LINE, MSG, PTR);            \
+    }
