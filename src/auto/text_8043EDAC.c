@@ -605,6 +605,56 @@ extern "C" void fn_8043FA58(float *out, float *in)
     out[0x28] = lbl_80495DB8[6];
     out[0x2c] = zero;
 }
+
+extern void GXSetIndTexMtx(int, const float (*)[3], signed char);
+extern "C" float __fabsf(float);
+#pragma fp_contract off
+extern "C" void fn_8043FB70(unsigned long id, const float *m)
+{
+    float m00, m01, m02, m10, m11, m12;
+    float a00, a01, a02, a10, a11, a12;
+    signed char scaleExp = 0;
+    float *c;
+
+    c = lbl_80495DB8;
+    m00 = m[0]; m01 = m[1]; m02 = m[2];
+    m10 = m[3]; m11 = m[4]; m12 = m[5];
+
+    a00 = __fabsf(m00); a01 = __fabsf(m01); a02 = __fabsf(m02);
+    a10 = __fabsf(m10); a11 = __fabsf(m11); a12 = __fabsf(m12);
+
+    if (a00 >= c[7] || a01 >= c[7] || a02 >= c[7] || a10 >= c[7] ||
+        a11 >= c[7] || a12 >= c[7]) {
+        do {
+            if (scaleExp >= 46)
+                break;
+            scaleExp++;
+            m00 *= c[4]; m01 *= c[4]; m02 *= c[4];
+            m10 *= c[4]; m11 *= c[4]; m12 *= c[4];
+            a00 *= c[4]; a01 *= c[4]; a02 *= c[4];
+            a10 *= c[4]; a11 *= c[4]; a12 *= c[4];
+        } while (a00 >= c[7] || a01 >= c[7] || a02 >= c[7] || a10 >= c[7] ||
+                 a11 >= c[7] || a12 >= c[7]);
+    } else if (a00 < c[4] && a01 < c[4] && a02 < c[4] && a10 < c[4] &&
+               a11 < c[4] && a12 < c[4]) {
+        do {
+            scaleExp--;
+            m00 *= c[8]; m01 *= c[8]; m02 *= c[8];
+            m10 *= c[8]; m11 *= c[8]; m12 *= c[8];
+            a00 *= c[8]; a01 *= c[8]; a02 *= c[8];
+            a10 *= c[8]; a11 *= c[8]; a12 *= c[8];
+        } while (a00 < c[4] && a01 < c[4] && a02 < c[4] && a10 < c[4] &&
+                 a11 < c[4] && a12 < c[4] && scaleExp > -17);
+    }
+
+    if (scaleExp > -17) {
+        float mm[2][3];
+        mm[0][0] = m00; mm[0][1] = m01; mm[0][2] = m02;
+        mm[1][0] = m10; mm[1][1] = m11; mm[1][2] = m12;
+        GXSetIndTexMtx(id, mm, scaleExp);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
