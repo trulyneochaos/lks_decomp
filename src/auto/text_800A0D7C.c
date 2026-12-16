@@ -5,17 +5,17 @@ typedef struct { int pad; V v; } A;
 typedef struct { int pad; A *a; A *b; char c, d; float len; } B;
 extern float PSVECMag(V *);
 
+#pragma paired on
+typedef float f32x2 __attribute__((vector_size(8)));
+#pragma push
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
 static inline void PSVECSubtract(V *a, V *b, V *out)
 {
-    *(v2sf *)out = *(const v2sf *)a - *(const v2sf *)b;
+    *((v2sf *)out) = *((const v2sf *)a) - *((const v2sf *)b);
     out->z = a->z - b->z;
 }
-
-#pragma paired on
-typedef float f32x2 __attribute__((vector_size(8)));
-static inline f32x2 vec2sub(f32x2 a, f32x2 b) { return a - b; }
+#pragma pop
 void fn_800A0D7C(B *self, A *a, A *b, char c, char d)
 {
     V v;
