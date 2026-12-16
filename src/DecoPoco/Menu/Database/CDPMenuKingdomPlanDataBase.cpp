@@ -3,6 +3,7 @@
 // DB units are C code whose member spellings are unmangled
 // (GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii).
 #pragma cplusplus on
+#pragma name_mangling off
 #include "DecoPoco/CPackInfo.hpp"
 class CDPMenuKingdomPlanDataBase
 {
