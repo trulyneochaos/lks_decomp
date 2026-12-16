@@ -20,14 +20,13 @@ extern void OSReport(const char *, ...);
 extern char lbl_8046D208[];
 extern char lbl_804A2C08[];
 extern short lbl_8055AA38;
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
 
 int fn_80174754(char *self, int arg) {
-    int a, r, v, kind;
+    int a, r, v, kind, res;
     void *h1, *h2, *h3;
     if (arg != 3) return 0;
     kind = lbl_8055AA38;
+    res = lbl_8055AA38;
     a = fn_8016FEB0(self + 8);
     r = fn_8016FEB0(self + 0x10);
     h1 = fn_80186BE4();
@@ -40,7 +39,7 @@ int fn_80174754(char *self, int arg) {
             OSReport(lbl_8046D208, lbl_804A2C08, r);
             return 0;
         }
-        a = fn_80186C80(h1, v, a);
+        res = fn_80186C80(h1, v, a);
         break;
     case 1:
         v = (int)fn_8018298C(h2, (short)r);
@@ -48,7 +47,7 @@ int fn_80174754(char *self, int arg) {
             OSReport(lbl_8046D208 + 0x31, lbl_804A2C08, r);
             return 0;
         }
-        a = fn_80186D7C(h1, v, a);
+        res = fn_80186D7C(h1, v, a);
         break;
     case 2:
         v = (int)fn_800B8814(r);
@@ -56,7 +55,7 @@ int fn_80174754(char *self, int arg) {
             OSReport(lbl_8046D208 + 0x69, lbl_804A2C08, r);
             return 0;
         }
-        a = fn_80186E78(h1, v, a);
+        res = fn_80186E78(h1, v, a);
         break;
     case 3:
         v = (int)fn_800B86D8(r);
@@ -64,7 +63,7 @@ int fn_80174754(char *self, int arg) {
             OSReport(lbl_8046D208 + 0xa5, lbl_804A2C08, r);
             return 0;
         }
-        a = fn_80186E78(h1, v, a);
+        res = fn_80186E78(h1, v, a);
         break;
     case 4:
         v = (int)fn_800B3FB8((short)r);
@@ -76,10 +75,10 @@ int fn_80174754(char *self, int arg) {
             OSReport(lbl_8046D208 + 0x107, lbl_804A2C08, r);
             return 0;
         }
-        a = fn_80186E78(h1, v, a);
+        res = fn_80186E78(h1, v, a);
         break;
     }
-    if ((short)a != lbl_8055AA38) return 0;
+    if ((short)res != lbl_8055AA38) return 0;
     fn_801703C8(self, a);
     return 1;
 }
