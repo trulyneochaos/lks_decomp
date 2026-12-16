@@ -10,8 +10,9 @@ typedef struct {
     /* 0x010 */ char unk010[0xc0];
     /* 0x0D0 */ u8 f_0d0;
     /* 0x0D1 */ u8 f_0d1;
-    /* 0x0D2 */ char unk0d2[0x2d6];
-    /* 0x3A8 */ char unk3a8[0x50];
+    /* 0x0D2 */ char unk0d2[0xef6];
+    /* 0xFC8 */ char unkfc8[4];
+    /* 0xFCC */ char unkfcc[0x18];
     /* 0x3F8 */ char unk3f8[0x8];
     /* 0x400 */ char unk400[0xa60];
     /* 0xE60 */ u32 f_e60;
@@ -49,3 +50,95 @@ void *fn_8005FE94();
 void fn_80068F8C();
 f32 fn_80068F94();
 void fn_801C78F8();
+
+void fn_801C5204(Obj801C *self)
+{
+    int a, b, c;
+    int sel;
+    int flag;
+    u8 col;
+    f32 v;
+    f32 v2;
+    Ent801C e;
+    Arr801C *arr;
+    char *p;
+
+    a = fn_80079CF8(lbl_804D8578, 0, 4);
+    b = fn_80079CF8(lbl_804D8578, 0, 4);
+    c = fn_80079CF8(lbl_804D8578, 0, 4);
+
+    p = fn_8005FE94(0);
+    if (p != 0 && *(short *)(p + 0x54) == 0) {
+        b = 0;
+    }
+    if (self->f_0d0 == 0) {
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    if (self->f_feb != 0) {
+        a = 1;
+        b = 1;
+        c = 1;
+    }
+    col = self->f_0d0;
+    if (self->f_fb4 != col) {
+        self->f_fb4 = col;
+    }
+
+    sel = ((int (*)(Obj801C *))((void **)self->vtable)[5])(self);
+    if (self->f_e60 > 9) {
+        flag = 0;
+    } else {
+        switch (self->f_e60) {
+        case 0: flag = 1; break;
+        case 1: flag = 0; break;
+        case 2: flag = 0; break;
+        case 3: flag = 1; break;
+        case 4: flag = 1; break;
+        case 5: flag = 1; break;
+        case 6: flag = 0; break;
+        case 7: flag = 1; break;
+        case 8: flag = 1; break;
+        case 9: flag = 1; break;
+        }
+    }
+    if (flag == 1) {
+        if (self->f_fb5 != 0 && a != 0) {
+            if (((int (*)(Obj801C *))((void **)self->vtable)[5])(self) == 1 && self->f_fea == 0) {
+                ((void (*)(Obj801C *))((void **)self->vtable)[0x12])(self);
+            }
+            if (col == 0) {
+                if (self->f_fb5 != 0 && b != 0) {
+                    if (((int (*)(Obj801C *))((void **)self->vtable)[5])(self) == 2) {
+                        self->f_0d1 = 1;
+                    }
+                }
+            } else {
+                if (c != 0) {
+                    self->f_0d0 = 0;
+                    if (self->f_fac != 0) {
+                        self->f_fa8 = self->f_fa8 + 1;
+                        self->f_fac = 0;
+                        self->f_fb0 = self->f_0c;
+                    }
+                }
+            }
+        }
+    } else {
+        if (c != 0) {
+            self->f_0d0 = 0;
+            if (self->f_fac != 0) {
+                self->f_fa8 = self->f_fa8 + 1;
+                self->f_fac = 0;
+                self->f_fb0 = self->f_0c;
+            }
+        }
+    }
+
+    (void)sel;
+    (void)v;
+    (void)v2;
+    (void)e;
+    (void)arr;
+}
