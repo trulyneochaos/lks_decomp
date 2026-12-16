@@ -42,6 +42,10 @@ extern int strcmp(const char *, const char *);
 // --- auto/text_8037BD90.c
 #pragma push
 
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+extern int strncmp(const char *, const char *, unsigned long);
+
 #pragma pop
 
 // --- auto/text_8037BFE0.c
@@ -178,9 +182,7 @@ int fn_8037B650(char *self)
             unsigned int b1 = (unsigned char)node[1];
             unsigned int ofs = (b0 << 8) + b1;
             char *tag = node + 2;
-            char *data;
             unsigned int val;
-            char *p;
 
             node = tag + ofs;
             {
@@ -192,11 +194,9 @@ int fn_8037B650(char *self)
                 val = ((c0 << 24) + (c1 << 16)) + val;
             }
             node += 8;
-            data = base + val;
-            *(char **)data = tag;
-            p = data + 0x20;
-            *(char **)(data + 0x18) = p;
-            *(char **)(data + 0x1c) = (char *)((char *)*(char **)(data + 8) + (int)p);
+            *(char **)(base + val) = tag;
+            *(char **)(base + val + 0x18) = base + val + 0x20;
+            *(char **)(base + val + 0x1c) = (char *)((char *)*(char **)(base + val + 8) + (int)(base + val + 0x20));
         }
     }
     return 1;
