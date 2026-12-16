@@ -20,6 +20,8 @@ public:
     virtual void vf13();
     virtual void vf14(char *, int);
     virtual int vf15();
+    virtual void vf16();
+    virtual void vf17();
 };
 #pragma cplusplus reset
 
@@ -48,7 +50,6 @@ extern "C" int fn_800C34EC(char *self)
     float v20[3];
     float v2c[3];
     float v44[3];
-    float *dec;
     float v24[3];
     int ok;
 
@@ -62,9 +63,9 @@ extern "C" int fn_800C34EC(char *self)
         camera->vf6(v38);
         camera->vf8(v44);
         fn_8004CCE0(v8, lbl_805594C0, lbl_80559488, lbl_805594C0);
-        v14[0] = v8[0];
-        v14[1] = v8[1];
-        v14[2] = v8[2];
+        *(unsigned int *)&v14[0] = *(unsigned int *)&v8[0];
+        *(unsigned int *)&v14[1] = *(unsigned int *)&v8[1];
+        *(unsigned int *)&v14[2] = *(unsigned int *)&v8[2];
         fn_80050034(camera, v14);
         fn_8004BDB4(v20, v44);
         fn_80092BF0(v2c, v38, (float *)(self + 0x24), lbl_8055948C);
