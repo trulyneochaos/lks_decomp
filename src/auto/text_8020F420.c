@@ -22,17 +22,28 @@ static inline float FSqrt(float x)
     return x * FrSqrt__Q24nw4r4mathFf(x);
 }
 
-static inline void fn_8020F420_inline(char *self, float f, const float *pos, const float *center, float *dir, float *out)
-{
-    float dx = pos[0] - center[0];
-    float dy = pos[1] - center[1];
-    float dz = pos[2] - center[2];
+struct Vec3 {
+    float x, y, z;
+};
 
-    dir[0] = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(dz, dx);
-    dir[1] = dx;
-    out[0] = FSqrt(dx * dx + dz * dz);
-    out[1] = dy;
-    out[2] = FSqrt(dy * dy + dz * dz);
+/* Area of the triangle (pos, center, p): normal of the two edge vectors in the XZ plane. */
+static inline float tri_area(const struct Vec3 *p, const struct Vec3 *q)
+{
+    float a = q->x - p->x;
+    float b = q->z - p->z;
+    return FSqrt(b * b + a * a);
+}
+
+static inline void transform_point(struct Vec3 *out, const struct Vec3 *pos, const struct Vec3 *center)
+{
+    float dx = pos->x - center->x;
+    float dy = pos->y - center->y;
+    float dz = pos->z - center->z;
+
+    out->x = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(dz, dx);
+    out->y = dx;
+    out->z = dz;
+    (void)dy;
 }
 
 void fn_8020F420(char *self, float *pos, float *center, float f)
