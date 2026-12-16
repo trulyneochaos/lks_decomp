@@ -4,6 +4,10 @@ extern const float lbl_80558B00;
 extern const float lbl_80555158;
 
 typedef struct {
+    int unk0;
+} Hdr870DC;
+
+typedef struct {
     void *vtable;
     int unk04;
     unsigned short unk08;
