@@ -26,6 +26,9 @@ typedef unsigned char u8;
 #define VT44(p) (((void **)(*(void ***)(p)))[0x44 / 4])
 #define VT48(p) (((void **)(*(void ***)(p)))[0x48 / 4])
 #define VT20(p) (((void **)(*(void ***)(p)))[0x20 / 4])
+#define VT(p, off) (((void **)(*(void ***)(p)))[(off) / 4])
+#define OBJ(p) (*(char **)(p + 0x24))
+#define GETOBJ(self) (*(void **)(self + 0x24))
 typedef unsigned short u16;
 
 extern char *fn_80059AB4(void);
