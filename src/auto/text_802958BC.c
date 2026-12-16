@@ -47,7 +47,7 @@ static inline float u32_to_float(unsigned int v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v ^ 0x80000000;
-    return (float)(c.d - lbl_8055D108);
+    return (float)c.d - (float)lbl_8055D108;
 }
 
 static inline float u32_to_float2(unsigned int v)
@@ -76,16 +76,16 @@ void fn_802958BC(char* self, Arg* arg)
     }
 
     f31 = lbl_8055D118 * *(float*)(self + 4);
-    f31 = f31 * u32_to_float_x(arg->f8);
+    f31 = f31 * (u32_to_float2(arg->f8) / lbl_8055D11C);
     f31 = f31 * arg->f30;
 
     f30 = lbl_8055D118 * *(float*)(self + 8);
     f29 = lbl_8055D100 + *(float*)(self + 0xc);
 
     if (arg->f9 > 1) {
-        f29 = f29 + u32_to_float(arg->f9 - 0x3f);
+        f29 = f29 + u32_to_float(arg->f9 - 0x3f) / lbl_8055D120;
     } else {
-        f29 = f29 + u32_to_float(arg->f9 - 0x40);
+        f29 = f29 + u32_to_float(arg->f9 - 0x40) / lbl_8055D120;
     }
 
     f29 = f29 + arg->f34;
