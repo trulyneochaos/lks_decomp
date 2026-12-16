@@ -46,7 +46,7 @@ void fn_80102EA8(int **list, int *out, int *count, int max)
     }
 }
 #pragma use_lmw_stmw on
-static void emit(int **list, int *out, int *count)
+static void emit_node(int **list, int *out, int *count)
 {
     if (*list == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
