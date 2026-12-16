@@ -35,41 +35,42 @@ extern "C" char lbl_804B0D44[];
 extern "C" char lbl_804B0D20[];
 extern "C" char lbl_804B0DF4[];
 extern "C" char lbl_804B0DB8[];
+#pragma push
+#pragma cplusplus on
 extern "C" int fn_8036C574(char *self, unsigned int mask, char *obj)
 {
+    char *p;
     if ((mask & 0xFF000000) == 0x80000000 || (mask & 0xFE000000) == 0x7F000000
         || (mask & 0xF8000000) == 0x70000000 || (mask & 0xFF000000) == 0x40000000
         || (mask & 0xFE000000) == 0x3F000000 || (mask & 0xF8000000) == 0x30000000
         || (mask & 0xFFFFC000) == 0x20000000) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x64, lbl_80490CB0 + 0xb7, mask);
     }
-    if (*(char **)(obj + 0xf4) != 0) {
-        char *p = *(char **)(obj + 0xf4);
+    p = *(char **)(obj + 0xf4);
+    if (p != 0) {
         if (*(int *)(p + 0x10) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
         }
         if (--*(int *)(p + 0x10) == 0 && *(int *)(p + 0xc) == 2) {
-            (*(void (**)(void *, int))(*(char **)(p + 0x1c) + 8))(p, 2);
+            (*(void (**)(void *))(*(char **)(p + 0x1c) + 8))(p);
         }
     }
-    if (*(char **)(obj + 0xf8) != 0) {
-        char *p = *(char **)(obj + 0xf8);
+    p = *(char **)(obj + 0xf8);
+    if (p != 0) {
         if (*(int *)(p + 0x10) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
         }
         if (--*(int *)(p + 0x10) == 0 && *(int *)(p + 0xc) == 2) {
-            (*(void (**)(void *, int))(*(char **)(p + 0x1c) + 8))(p, 2);
+            (*(void (**)(void *))(*(char **)(p + 0x1c) + 8))(p);
         }
         *(char **)(obj + 0xf8) = 0;
     }
-    {
-        char *p = *(char **)(obj + 0xbc);
-        if (*(int *)(p + 0x10) == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
-        }
-        if (--*(int *)(p + 0x10) == 0 && *(int *)(p + 0xc) == 2) {
-            (*(void (**)(void *, int))(*(char **)(p + 0x1c) + 8))(p, 2);
-        }
+    p = *(char **)(obj + 0xbc);
+    if (*(int *)(p + 0x10) == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
+    }
+    if (--*(int *)(p + 0x10) == 0 && *(int *)(p + 0xc) == 2) {
+        (*(void (**)(void *))(*(char **)(p + 0x1c) + 8))(p);
     }
     if (*(unsigned short *)(self + 0x2c) >= *(unsigned short *)(self + 0x3c)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B0DF4, 0x86, lbl_804B0DB8);
@@ -282,16 +283,68 @@ void SetRootMtx__Q34nw4r2ef6EffectFRCQ34nw4r4math5MTX34(char *self, void *arg) {
         }
     }
 }
+
+#pragma push
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *data);
+extern char lbl_80498994[];
+extern char lbl_80498960[];
+char *fn_8036D528(char *self, char **objp, int a, int b)
+{
+    char *obj = *objp;
+    char *et;
+    unsigned mask;
+    mask = (unsigned)obj;
+    if (!(((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000)
+          || ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000)
+          || ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000)
+          || ((mask & 0xFFFFC000) == 0x20000000)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498994, 0x5f, lbl_80498960, obj);
+    obj = *objp;
+    mask = (unsigned)obj;
+    if (!(((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000)
+          || ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000)
+          || ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000)
+          || ((mask & 0xFFFFC000) == 0x20000000)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x79, lbl_80490CB0 + 0x44, obj);
+    if (!(*(unsigned *)(obj + 8) & 2))
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x7d, lbl_80490CB0 + 0xec, obj);
+    et = (char *)(*(void *(**)(void *))(**(char ***)(self + 0x20) + 0x24))(*(void **)(self + 0x20));
+    if (et == 0)
+        return 0;
+    if (!(*(int (**)(void *, char *, char *, int, int))(*(char **)(et + 0x1c) + 0x10))(et, self, obj, (int)objp, a)) {
+        (*(void (**)(void *, char *))(**(char ***)(self + 0x20) + 0x28))(*(void **)(self + 0x20), et);
+        return 0;
+    }
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x24, et);
+    *(unsigned short *)(self + 0x3c) += 1;
+    *(int *)(et + 0xc) = 1;
+    *(unsigned short *)(et + 0xe8) += b;
+    return et;
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_8036D528.c
 #pragma push
 #pragma cplusplus on
-static inline int IsValidObj_8036D528(unsigned mask)
+static inline bool IsValidObj_8036D528(unsigned mask)
 {
-    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000)
-        || ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000)
-        || ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000)
-        || ((mask & 0xFFFFC000) == 0x20000000);
+    bool r9, r8, r7, r6, r5, r4;
+    if ((mask & 0xFF000000) == 0x80000000 || (mask & 0xFE000000) == 0x7F000000)
+        return true;
+    r9 = r8 = r7 = r6 = r5 = r4 = true;
+    if ((mask & 0xF8000000) == 0x70000000) r9 = false;
+    if (r9 != false) return false;
+    if ((mask & 0xFF000000) == 0x40000000) r8 = false;
+    if (r8 != false) return false;
+    if ((mask & 0xFE000000) == 0x3F000000) r7 = false;
+    if (r7 != false) return false;
+    if ((mask & 0xF8000000) == 0x30000000) r6 = false;
+    if (r6 != false) return false;
+    if ((mask & 0xFFFFC000) == 0x20000000) r5 = false;
+    return r5 == false;
 }
 #pragma pop
