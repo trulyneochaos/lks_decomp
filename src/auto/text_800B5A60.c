@@ -75,7 +75,8 @@ extern "C" int fn_800B5A60(char *self)
     }
     if (count < 1)
         return 0;
-    p = findCurrentEntry800B5A60(self, fn_80395A6C());
+    count = currentId800B5A60();
+    p = findEntry800B5A60(self, count);
     if (!p) {
         OSReport(lbl_80461E90 + 0x210);
         return 0;
