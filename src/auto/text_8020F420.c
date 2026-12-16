@@ -40,12 +40,12 @@ static inline void make_bbox(float *box, const float *p, const float *q)
     box[0] = p[0];
     box[1] = p[1];
     box[2] = p[2];
-    box[3] = q[0];
-    box[4] = q[1];
-    box[5] = q[2];
-    box[0] = box[3] - box[0];
-    box[1] = box[4] - box[1];
-    box[2] = box[5] - box[2];
+    box[2] = q[0];
+    box[3] = q[1];
+    box[4] = q[2];
+    box[0] = box[2] - box[0];
+    box[1] = box[3] - box[1];
+    box[2] = box[4] - box[2];
     box[3] = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(box[2], box[0]);
     box[4] = box[1];
     box[5] = FSqrt(box[1] * box[1] + box[2] * box[2]);
@@ -56,7 +56,7 @@ static inline void make_bbox(float *box, const float *p, const float *q)
 void fn_8020F420(char *self, float *pos, float *center, float f)
 {
     make_bbox((float *)(self + 0x24), pos, center);
-    make_bbox((float *)(self + 0x54), pos + 2, center + 2);
+    make_bbox((float *)(self + 0x54), pos, center);
     if (__fpclassifyf(f) == 1) {
         *(float *)(self + 0x100) = fn_80183F48(*(void **)self);
     } else {
