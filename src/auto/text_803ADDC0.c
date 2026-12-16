@@ -2938,7 +2938,7 @@ void VIWaitForRetrace(void)
     OSRestoreInterrupts(enabled);
 }
 
-void setFbbRegs(unsigned char *p, unsigned char *a, unsigned char *b, unsigned char *c, unsigned char *d)
+void setFbbRegs_old(unsigned char *p, unsigned char *a, unsigned char *b, unsigned char *c, unsigned char *d)
 {
 	unsigned int v;
 	unsigned int w;
