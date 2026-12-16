@@ -19,9 +19,22 @@ typedef struct {
 } Unk2b8;
 
 typedef struct {
-    char pad[0x1a4];
-    char pad2[0x1a4];
-} Unk1a4;
+    char pad[0x2e4];
+    float f0;
+    float f4;
+    float f8;
+    float fc;
+    float f10;
+} Unk2e4;
+
+typedef struct {
+    char pad[0x2f8];
+    float f0;
+    float f4;
+    float f8;
+    float fc;
+    float f10;
+} Unk2f8;
 
 extern char lbl_804D9080[];
 extern char lbl_80460198[];
