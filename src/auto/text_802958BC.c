@@ -47,7 +47,7 @@ static inline float u32_to_float(unsigned int v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)(c.d - lbl_8055D108);
+    return (float)c.d - (float)lbl_8055D108;
 }
 
 static inline float u32_to_float2(unsigned int v)
@@ -61,68 +61,69 @@ static inline float u32_to_float2(unsigned int v)
     return (float)(c.d - lbl_8055D110);
 }
 
-void fn_802958BC(char* r3, unsigned char* r4)
+void fn_802958BC(char* self, Arg* arg)
 {
     float f31, f30, f29, f27, f26, f25, f28;
-    float v4[3], v1[4], v2[4], v3[4];
+    float v4[3];
+    float v1[4];
+    float v2[4];
+    float v3[4];
     int i;
-    int* r25;
+    char* p;
 
-    if (r4[0] == 0) {
+    if (arg->f0 == 0) {
         return;
     }
 
-    f31 = lbl_8055D118 * *(float*)(r3 + 4);
-    f31 = f31 * ((float)r4[8] - lbl_8055D110) / lbl_8055D11C;
-    f31 = f31 * *(float*)(r4 + 0x30);
+    f31 = lbl_8055D118 * *(float*)(self + 4);
+    f31 = f31 * (u32_to_float2(arg->f8) / lbl_8055D11C);
+    f31 = f31 * arg->f30;
 
-    f30 = lbl_8055D118 * *(float*)(r3 + 8);
-    f29 = lbl_8055D100 + *(float*)(r3 + 0xc);
+    f30 = lbl_8055D118 * *(float*)(self + 8);
+    f29 = lbl_8055D100 + *(float*)(self + 0xc);
 
-    if (r4[9] == 1) {
-        f29 = f29 + ((float)(r4[9] - 0x40) - lbl_8055D108) / lbl_8055D120;
-    } else if (r4[9] >= 1) {
-        f29 = f29 + ((float)(r4[9] - 0x3f) - lbl_8055D108) / lbl_8055D120;
+    if (arg->f9 > 1) {
+        f29 = f29 + u32_to_float(arg->f9 - 0x3f) / lbl_8055D120;
+    } else {
+        f29 = f29 + u32_to_float(arg->f9 - 0x40) / lbl_8055D120;
     }
 
-    f29 = f29 + *(float*)(r4 + 0x34);
-    f27 = lbl_8055D100 + *(float*)(r3 + 0x10);
-    f26 = lbl_8055D118 + *(float*)(r3 + 0x14);
-    f25 = lbl_8055D100 + *(float*)(r3 + 0x24);
+    f29 = f29 + arg->f34;
+    f27 = lbl_8055D100 + *(float*)(self + 0x10);
+    f26 = lbl_8055D118 + *(float*)(self + 0x14);
+    f25 = lbl_8055D100 + *(float*)(self + 0x24);
     f28 = f25;
-    {
-        int* p = (int*)(r3 + 0x18);
-        for (i = 0; i < 3; i++) {
-            v4[i] = f28;
-            fn_8027989C(r3, i);
-            v4[i] += *(float*)((char*)v4 + i * 4);
-        }
+    for (i = 0; i < 3; i++) {
+        v4[i] = f28;
+        fn_8027989C(self, i);
+        v4[i] += *(float*)(v4 + i);
     }
-    (void)f28;
+    f28 = lbl_8055D100;
     for (i = 0; i < 4; i++) {
-        v1[i] = lbl_8055D100;
-        fn_802799B0(r3, i);
-        v1[i] += *(float*)((char*)v1 + i * 4);
-        v2[i] = lbl_8055D100;
-        fn_80279A34(r3, i);
-        v2[i] += *(float*)((char*)v2 + i * 4);
-        v3[i] = lbl_8055D100;
-        fn_80279AB8(r3, i);
-        v3[i] += *(float*)((char*)v3 + i * 4);
+        v1[i] = f28;
+        fn_802799B0(self, i);
+        v2[i] = f28;
+        fn_80279A34(self, i);
+        v3[i] = f28;
+        fn_80279AB8(self, i);
+        v1[i] += *(float*)(v1 + i);
+        v2[i] += *(float*)(v2 + i);
+        v3[i] += *(float*)(v3 + i);
     }
+    p = self + 0x18;
     {
         int s = OSDisableInterrupts();
-        r25 = (int*)*(int*)(r4 + 4);
+        int r25 = *(int*)(arg + 4);
         if (r25 != 0) {
             fn_80299DD8(r25, f31);
             fn_80299EC0(r25, f30);
             fn_80299F20(r25, f29);
             fn_80299F40(r25, f27);
             fn_80299F60(r25, f26);
-            fn_80299FA4(r25, *(int*)(r3 + 0x18));
-            fn_80299FDC(r25, *(int*)(r3 + 0x1c));
-            fn_80299FFC(r25, *(float*)(r3 + 0x20));
-            fn_8029A040(r25, f25);
+            fn_80299FA4(r25, *(void**)p);
+            fn_80299FDC(r25, *(int*)(p + 4));
+            fn_8029A040(r25, *(float*)(p + 8));
+            fn_80299FFC(r25, f25);
             for (i = 0; i < 3; i++) {
                 fn_8029A088(r25, i, v4[i]);
             }
@@ -132,8 +133,8 @@ void fn_802958BC(char* r3, unsigned char* r4)
                 fn_8029A308(r25, i, v3[i]);
             }
         }
-        for (i = 0; i < *(int*)(r3 + 0x830); i++) {
-            fn_8029A3DC(r25, i, r3 + 0x6c + i * 0x18);
+        for (i = 0; i < *(int*)(self + 0x830); i++) {
+            fn_8029A3DC(r25, i, self + 0x6c + i * 0x18);
         }
         OSRestoreInterrupts(s);
     }
