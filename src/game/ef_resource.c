@@ -72,23 +72,23 @@ static inline int fn_8037BA6C_ptrok(unsigned int v)
 
     if ((v & 0xff000000u) == 0x80000000u || (v & 0xff800000u) == 0x7f000000u) ok6 = 0;
     if (ok6) goto c3;
-    if ((v & 0xf8000000u) == 0x70000000u) goto c3;
+    if (((v & 0xff800000u) + 0x81000000u) == 0) goto c3;
     ok5 = 0;
 c3:
     if (ok5) goto c4;
-    if ((v & 0xff000000u) == 0x40000000u) goto c4;
+    if (((v + 0xc0000000u) & 0xff000000u) == 0) goto c4;
     ok4 = 0;
 c4:
     if (ok4) goto c5;
-    if ((v & 0xff800000u) == 0x3f000000u) goto c5;
+    if (((v & 0xff800000u) + 0xc1000000u) == 0) goto c5;
     ok3 = 0;
 c5:
     if (ok3) goto c6;
-    if ((v & 0xf8000000u) == 0x30000000u) goto c6;
+    if (((v & 0xf8000000u) + 0xd0000000u) == 0) goto c6;
     ok2 = 0;
 c6:
     if (ok2) goto c7;
-    if ((v & 0xffffc000u) == 0x20000000u) goto c7;
+    if (((v & 0xffffc000u) + 0xe0000000u) == 0) goto c7;
     ok1 = 0;
 c7:
     if (!ok1) return 0;
