@@ -47,4 +47,4 @@ static inline int IsValidAnmObjChr(void *p)
 extern char lbl_8048869B[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern int fn_80337004(char *self);
-extern int fn_802F4320(char *node, int idx);
+extern int fn_802F4320(char **node, int idx);
