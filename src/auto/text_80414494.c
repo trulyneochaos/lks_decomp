@@ -123,6 +123,17 @@ int WPADiPushCommand(void *queue, WPADCommand_8041 cmd);
 int WPADiPushCmd(void *queue, WPADCommand_8041 *cmd);
 int WPADiPushCmd(void *queue, WPADCommand_8041 *cmd);
 int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, unsigned int addr, int callback);
+typedef struct WPADInfo_8041 {
+    int dpd;
+    int speaker;
+    int attach;
+    int lowBat;
+    int nearempty;
+    unsigned char battery;
+    unsigned char led;
+    unsigned char protocol;
+    unsigned char firmware;
+} WPADInfo_8041;
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
 extern unsigned char _dev_handle_index[];
@@ -4103,6 +4114,53 @@ void __dpdCb(int index)
     *(int *)(p + 0x838) = p[0x8cc] != 0;
 }
 
+int fn_8041D6B8(void *queue, unsigned int cmd, unsigned char length, int callback)
+{
+    char buf[0x30];
+    int enabled;
+    signed char curr;
+
+    *(unsigned int *)buf = 0x16;
+    *(unsigned short *)(buf + 0x1a) = 0x15;
+    memset(buf, 0, 0x30);
+    if (cmd <= 9) {
+        switch (cmd) {
+        case 0: buf[5] = 0x30; break;
+        case 1: buf[5] = 0x31; break;
+        case 2: buf[5] = 0x33; break;
+        case 3: buf[5] = 0x32; break;
+        case 4: buf[5] = 0x35; break;
+        case 5: buf[5] = 0x37; break;
+        case 6: buf[5] = 0x32; break;
+        case 7: buf[5] = 0x35; break;
+        case 8: buf[5] = 0x37; break;
+        case 9: buf[5] = 0x3e; break;
+        }
+    }
+    *(int *)(buf + 0x2c) = callback;
+
+    enabled = OSDisableInterrupts();
+    {
+        unsigned char *q = *(unsigned char **)((unsigned char *)queue + 4);
+        signed char *head = (signed char *)queue;
+        signed char *tail = (signed char *)queue + 1;
+        int cap = *(int *)((unsigned char *)queue + 8);
+
+        curr = (signed char)(*tail - *head);
+        if (curr < 0)
+            curr = (signed char)(curr + cap);
+        if ((unsigned int)(cap - 1) == (unsigned int)curr) {
+            OSRestoreInterrupts(enabled);
+            return 0;
+        }
+        memset(q + (signed char)*tail * 0x30, 0, 0x30);
+        memcpy(q + (signed char)*tail * 0x30, buf, 0x30);
+        *tail = (signed char)((*tail == (signed char)(cap - 1)) ? 0 : *tail + 1);
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int addr, int callback)
 {
     unsigned char length = 1;
@@ -4350,42 +4408,74 @@ void __a1_34_data_type(int chan, unsigned char *data)
     int enabled;
     unsigned char *cb;
     unsigned char *p;
-    int block;
     int i;
 
     enabled = OSDisableInterrupts();
     cb = _wpdcb[chan];
     p = cb + 0xa0 + cb[0x8c8] * 0x60;
     for (i = 0; i < 0x30; i += 8) {
-        p[i] = 0;
-        p[i+1] = 0;
-        p[i+2] = 0;
-        p[i+3] = 0;
-        p[i+4] = 0;
-        p[i+5] = 0;
-        p[i+6] = 0;
-        p[i+7] = 0;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        p[4] = 0;
+        p[5] = 0;
+        p[6] = 0;
+        p[7] = 0;
+        p += 8;
     }
-    *(unsigned short *)p = (unsigned short)((((data[2] << 8) | data[1]) & 0x9f1f));
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
     p[0x29] = 0xfc;
     p[0x28] = cb[0x8c1];
     *(unsigned int *)(cb + 0x848) = (data[1] >> 7) & 1;
     memcpy(checkBuffer_805506D8, data + 3, 0x13);
     WPADiDecode(chan, data + 3, 0x13, 0);
-    block = *(int *)(cb + 0x840);
-    if (block != 0) {
-        if (memcmp(checkBuffer_805506D8, checkInvalidData_804CF0A0, 0x13) == 0) {
-            block = 0;
+    if (*(int *)(cb + 0x840) != 0) {
+        if (memcmp(checkBuffer_805506D8, checkInvalidData_804CF0A0, 0x13) != 0) {
+            goto end;
         }
-    }
-    if (block != 0) {
-        goto end;
     }
     if ((signed char)p[0x29] != 0) {
         goto end;
     }
     p[0x29] = -7;
-    cb[0x8c8] = !cb[0x8c8];
+    cb[0x8c8] = (cb[0x8c8] & 1) ^ 1;
+end:
+    OSRestoreInterrupts(enabled);
+}
+
+void __a1_36_data_type(int chan, unsigned char *data)
+{
+    int enabled;
+    unsigned char *cb;
+    unsigned char *p;
+    int i;
+
+    cb = _wpdcb[chan];
+    enabled = OSDisableInterrupts();
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    for (i = 0; i < 0x30; i++) {
+        p[i] = 0;
+    }
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    p[0x29] = 0xfc;
+    p[0x28] = cb[0x8c1];
+    *(unsigned int *)(cb + 0x848) = (data[1] >> 7) & 1;
+    __parse_dpd_data(chan, data + 3, (int)cb[0x8cb], 0xa, &p);
+    memcpy(checkBuffer_805506D8, data + 0xd, 9);
+    WPADiDecode(chan, data + 0xd, 9, 0);
+    if (*(int *)(cb + 0x840) != 0) {
+        if (memcmp(checkBuffer_805506D8, checkInvalidData_804CF0A0, 9) == 0) {
+            goto check;
+        }
+        goto end;
+    }
+check:
+    if ((signed char)p[0x29] != 0) {
+        goto end;
+    }
+    p[0x29] = -7;
+    cb[0x8c8] = (cb[0x8c8] & 1) ^ 1;
 end:
     OSRestoreInterrupts(enabled);
 }
