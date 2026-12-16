@@ -54,6 +54,15 @@ static inline int IsValidPtr5(const void *p)
 }
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+struct G3dObj5;
+typedef const char *(*G3dObj5GetNameFn)(struct G3dObj5 *);
+typedef struct G3dObj5Vtbl {
+    unsigned char pad[0x18];
+    G3dObj5GetNameFn getName;
+} G3dObj5Vtbl;
+typedef struct G3dObj5 {
+    G3dObj5Vtbl *vtbl;
+} G3dObj5;
 #pragma pop
 
 // --- auto/text_802FA8EC.c
@@ -116,6 +125,20 @@ void fn_802FA544(u8 *self)
         ((u16 *)((u8 *)(((u32 *)self)[5])))[i] = 0x8000;
     }
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+}
+
+int fn_802FA694(unsigned char *self, unsigned char *arg1, unsigned char *arg2)
+{
+    const char *name1;
+    const char *name2;
+    if (!IsValidPtr5(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x5a, lbl_80488FE7 + 0xf, self);
+    if (!IsValidPtr5(arg2))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x5b, lbl_80488FE7 + 0x82, arg2);
+    name1 = (*(const char *(*)(unsigned char *))(*(void ***)self + 6))(self);
+    name2 = (*(const char *(*)(unsigned char *))(*(void ***)arg2 + 6))(arg2);
+    Warning__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x61, lbl_80488FE7 + 0xb5, arg1, arg2, name1, name2);
+    return 0;
 }
 
 const char *fn_802FA8EC(G3dObj *self)
