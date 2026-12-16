@@ -1110,6 +1110,7 @@ int OSDisableScheduler(void);
 void __OSShutdownDevices(unsigned int);
 extern unsigned char GPFifoReady_80558211;
 extern unsigned char CPGPLinked_80558228;
+extern char GPFifo_8050D120[];
 int OSEnableScheduler(void);
 void __OSRelaunchTitle(void*);
 void __OSReboot(unsigned int, int);
