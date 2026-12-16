@@ -15,6 +15,10 @@ static inline int IsValidPtr(const void *p)
 #pragma pop
 #pragma inline_depth on
 
+typedef struct {
+    void *p;
+} Mdl;
+
 extern char lbl_8048869B[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, int, int);
@@ -29,6 +33,7 @@ int fn_802F92FC(void *self, void *resMdl, int idx, int isResult)
     unsigned char *s = (unsigned char *)self;
     int found;
     int v;
+    int i;
 
     if (!IsValidPtr(self)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x482, lbl_8048869B + 0x61, self);
@@ -41,14 +46,14 @@ int fn_802F92FC(void *self, void *resMdl, int idx, int isResult)
     }
     found = 0;
     if (isResult == 1) {
-        signed int i;
         int num = fn_802F4320(&resMdl, idx);
         if (num > *(int *)(s + 0x10)) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x492, lbl_8048869B + 0x725);
         }
         for (i = idx; i < num; i++) {
             int *node = (int *)fn_80336F78(resMdl, i);
-            int name = (int)fn_802F9630(node);
+            int name;
+            name = (int)fn_802F9630(node);
             v = fn_802F96A8(s + 0x2c, &name);
             if (v == -1)
                 continue;
@@ -60,7 +65,8 @@ int fn_802F92FC(void *self, void *resMdl, int idx, int isResult)
         }
     } else if (isResult == 0) {
         int *node = (int *)fn_80336F78(resMdl, idx);
-        int name = (int)fn_802F9630(node);
+        int name;
+        name = (int)fn_802F9630(node);
         v = fn_802F96A8(s + 0x2c, &name);
         if (v != -1) {
             if (v < 0 || v > 0xffff) {
