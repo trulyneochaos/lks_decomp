@@ -8,15 +8,25 @@ typedef struct {
 extern const float lbl_8055B408;
 extern const float lbl_8055B40C;
 extern const float lbl_8055B33C;
+
+typedef struct Vec80212614 { float x, y, z; } Vec80212614;
 void fn_801973C0(float *out, float *in, float w)
 {
-    if (in[0] < lbl_8055B408 || in[0] > lbl_8055B40C) {
+    float x;
+    float y;
+    float z;
+    float *o;
+
+    x = in[0];
+    if (x < lbl_8055B408 || in[0] > lbl_8055B40C) {
         in[2] = lbl_8055B33C;
         in[1] = lbl_8055B33C;
         in[0] = lbl_8055B33C;
     }
+    o = out;
     out[0] = in[0];
-    out[1] = in[1];
-    out[2] = in[2];
+    o[1] = in[1];
+    o[2] = in[2];
     out[3] = w;
+    *o = *o;
 }
