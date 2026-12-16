@@ -21,7 +21,7 @@ extern unsigned char lbl_804AD958[];
 typedef struct {
     char pad0[4];
     int state;
-    char pad1[0x10];
+    char pad1[0x0c];
     unsigned char f14;
     char pad2[3];
     int f18;
