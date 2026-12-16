@@ -29,36 +29,6 @@ extern int OSCreateThread(void *, void *, void *, void *, unsigned long, int, un
 extern void OSResumeThread(void *);
 extern int fn_802242CC(void *);
 
-static int checkTerminate(unsigned char *self)
-{
-    int terminate = 0;
-    if (self[0x18000] == 0) {
-        terminate = OSIsThreadTerminated(self + 0x48) == 0;
-    } else if (self[0x3c] == 4) {
-        if (fn_803A3210() == 0)
-            terminate = 1;
-    } else {
-        terminate = 1;
-    }
-    return terminate;
-}
-
-static void createThread(unsigned char *self)
-{
-    int n = *(int *)(self + 0x360);
-    *(int *)(self + 0x364) = 0;
-    if (n != 0) {
-        ((void (*)(void *))((char *)*(void **)(self + 0x38) + 0x14))(*(void **)(self + 0x38));
-    }
-    n = ((int (*)(void *))((char *)*(void **)(self + 0x38) + 0xc))(*(void **)(self + 0x38));
-    *(int *)(self + 0x360) = n;
-    if (!OSCreateThread((void *)(self + 0x48 + n), fn_802242CC, self, (void *)n, 0x1000, 1, 2)) {
-        *(int *)(self + 0x364) = 3;
-    } else {
-        OSResumeThread(self + 0x48 + n);
-    }
-}
-
 extern int fn_8006EE14(void *);
 extern int OSIsThreadTerminated(void *);
 extern int fn_803A3210(void);
