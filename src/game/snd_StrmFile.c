@@ -166,19 +166,29 @@ typedef struct {
 } StrmBlkRef;
 
 typedef struct {
+    unsigned char dataType;
+    unsigned char pad1;
+    unsigned int dataOffset;
+} StrmDataRef;
+
+typedef struct {
     unsigned char count;
     unsigned char pad[7];
     StrmBlkRef refs[1];
 } StrmBlk;
 
+typedef struct {
+    unsigned char type;
+    unsigned char pad1;
+    unsigned int dataOffset;
+} StrmTypeBlk;
+
 int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, int idx)
 {
     unsigned char *hdr;
     unsigned char *info;
-    unsigned char *data;
     StrmBlk *blk;
     StrmBlkRef *ref;
-    int i;
 
     if (*(unsigned int *)(self + 4) == 0)
         return 0;
@@ -202,6 +212,7 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
     blk = (StrmBlk *)fn_80298B38(hdr[0x18], *(unsigned int *)(hdr + 0x1c), hdr + 8);
     if (idx >= blk->count)
         return 1;
+
     ref = (StrmBlkRef *)((unsigned char *)blk + (idx << 3));
     if (ref->pad3 != 0)
         return 0;
