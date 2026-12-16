@@ -16,6 +16,17 @@ void OSReport(const char *, ...);
 
 #define __DSPRegs ((volatile unsigned short*)0xCC005000)
 
+extern void VIInit(void);
+extern void VISetBlack(int black);
+extern void VIFlush(void);
+extern void EXISetExiCallback(int chan, void* callback);
+extern int EXISync(int chan);
+extern int EXIDeselect(int chan);
+extern int EXIUnlock(int chan);
+extern int EXILock(int chan, int dev, void* callback);
+extern void GXAbortFrame(void);
+extern int Halt(void*);
+
 // --- auto/text_80397E00.c
 typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
 #pragma push
@@ -1202,10 +1213,9 @@ void OSCancelAlarm(OSAlarm* alarm)
 #pragma scheduling off
 void DecrementerExceptionCallback(unsigned char exception, struct OSContext* context)
 {
-    long long t;
+    unsigned long long t;
     OSAlarm* alarm;
     OSAlarm* next;
-    OSAlarmHandler handler;
     unsigned char ctx[0x2c8];
     long long dif;
 
@@ -1235,40 +1245,36 @@ void DecrementerExceptionCallback(unsigned char exception, struct OSContext* con
         PPCMtdec((unsigned int)dif);
     }
 
-    next = alarm->next;
-    if (next) {
-        next->prev = 0;
+    AlarmQueue_80557D58.head = alarm->next;
+    if (AlarmQueue_80557D58.head != 0) {
+        AlarmQueue_80557D58.head->prev = 0;
     } else {
         AlarmQueue_80557D58.tail = 0;
     }
 
-    handler = alarm->handler;
     alarm->handler = 0;
-    AlarmQueue_80557D58.head = next;
+    next = alarm->next;
 
     if (alarm->period != 0) {
-        InsertAlarm(alarm, 0, handler);
+        InsertAlarm(alarm, 0, 0);
     }
 
-    if (alarm == 0) {
-        alarm = AlarmQueue_80557D58.head;
-        if (alarm) {
-            t = __OSGetSystemTime();
-            dif = alarm->fire - t;
-            if (dif < 0) {
-                PPCMtdec(0);
-            } else if (dif > 0x7fffffff) {
-                PPCMtdec(0x7fffffff);
-            } else {
-                PPCMtdec((unsigned int)dif);
-            }
+    if (next != 0) {
+        t = __OSGetSystemTime();
+        dif = next->fire - t;
+        if (dif < 0) {
+            PPCMtdec(0);
+        } else if (dif > 0x7fffffff) {
+            PPCMtdec(0x7fffffff);
+        } else {
+            PPCMtdec((unsigned int)dif);
         }
     }
 
     OSDisableScheduler();
     OSClearContext((void*)ctx);
     OSSetCurrentContext((void*)ctx);
-    handler(alarm, context);
+    alarm->handler(alarm, context);
     OSClearContext((void*)ctx);
     OSSetCurrentContext(context);
     OSEnableScheduler();
