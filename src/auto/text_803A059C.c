@@ -658,18 +658,22 @@ typedef struct OSSram {
 } OSSram;
 
 typedef struct OSSramControl {
-    union {
-        OSSram sram;
-        struct {
-            unsigned char pad0[0x14];
-            OSSramEx sramEx;
-        };
-    };
+    unsigned char pad0[0x14];
+    OSSramEx sramEx;
     unsigned offset;
     int interruptLevel;
     int locked;
     int sync;
+    OSSram sram;
 } OSSramControl;
+
+typedef struct ScbMain {
+    OSSram sram;
+    unsigned offset;
+    int interruptLevel;
+    int locked;
+    int sync;
+} ScbMain;
 
 
 
