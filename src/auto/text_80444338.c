@@ -124,6 +124,7 @@ void fn_80444948(char *p, unsigned int i, char v) {
 extern float lbl_80495E10[];
 extern double lbl_80495E18[];
 extern "C" void fn_804497A8(void *, float);
+extern "C" void fn_804452F4(Rec *, Rec *);
 extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, int len, unsigned char *overflow, float limit)
 {
     struct Reader { unsigned short *p; unsigned short (Reader::*next)(); };
@@ -132,13 +133,12 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
     struct Processor { virtual void a(); virtual void b(); virtual int process(Rect *, unsigned short, Context *); };
     struct Font { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual int width(unsigned short); };
     union Conv { double d; struct { unsigned int hi, lo; } u; };
-    Conv c;
     register Context ctx = {w, start, 0, 0, 0};
     Reader reader;
-    fn_80448550(w);
-    float x = lbl_80495E10[0];
-    fn_804452F4((Rec *)&reader, (Rec *)fn_80448550(w));
-    int space = 0;
+    Rec *fr = (Rec *)fn_80448550(w);
+    register float x = lbl_80495E10[0];
+    register int space = 0;
+    fn_804452F4((Rec *)&reader, fr);
     register unsigned short *prev = reader.p;
     Rect *r = (Rect *)out;
     r->right = r->left = x;
@@ -153,6 +153,7 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
     saved.top = r->top;
     saved.right = r->right;
     saved.bottom = r->bottom;
+    Conv *c = (Conv *)&ctx.flags;
     unsigned short ch = (reader.*reader.next)();
     float zero = lbl_80495E10[0];
     double bias = lbl_80495E18[0];
@@ -183,9 +184,11 @@ extern "C" int fn_80444EC8(float *out, unsigned char *w, unsigned short *start, 
             if (fn_80449650(w)) x += fn_80449658(w);
             else {
                 float scale = fn_80449444(w);
-                c.u.lo = ((Font *)fn_80448550(w))->width(ch) ^ 0x80000000;
-                c.u.hi = 0x43300000;
-                x += (float)(c.d - bias) * scale;
+                register unsigned int bits = ((Font *)fn_80448550(w))->width(ch);
+                c->u.lo = bits ^ 0x80000000;
+                c->u.hi = 0x43300000;
+                float v = ((float)c->d - (float)bias) * scale;
+                x += v;
             }
             r->left = r->left > x ? x : r->left;
             r->right = r->right < x ? x : r->right;
@@ -306,19 +309,19 @@ extern "C" void fn_804446F8(char *self, int deleting)
     *(void **)self = lbl_804D338C;
     Tmp *t = (Tmp *)self;
     if (((t->flags << 24) & 0x40000000) != 0) {
-        ((DtorObj2 *)*(void **)(self + 0xe0))->w0();
+        (*(DtorObj **)(self + 0xe0))->v2();
         MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)(self + 0xe0));
         t->flags &= ~0xc0;
         *(void **)(self + 0xe0) = 0;
     } else {
-        ((DtorObj2 *)*(void **)(self + 0xe0))->v0();
-        ((DtorObj2 *)*(void **)(self + 0xe0))->v1();
+        (*(DtorObj **)(self + 0xe0))->v0();
+        (*(DtorObj **)(self + 0xe0))->v1();
         float f2 = (float)(MEMGetArena() - 0x80000000u);
         *(float *)(self + 0xe8) = f2;
         *(float *)(self + 0xe4) = (float)((double)f2 - *(double *)(*(char **)(self + 0xe0) + 0x5e18));
     }
     if (*(void **)(self + 0x28) != 0 && *(unsigned char *)(*(char **)(self + 0x28) + 0x54) == 0) {
-        ((DtorObj2 *)*(void **)(self + 0x28))->w0();
+        (*(DtorObj **)(self + 0x28))->v2();
         MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)(self + 0x28));
         *(void **)(self + 0x28) = 0;
     }
@@ -343,4 +346,49 @@ void *fn_80445A04(void)
 {
     return lbl_80554218;
 }
+
+#pragma cplusplus on
+class LytResBase {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual int v4(int);
+    virtual int v5(int);
+};
+class LytAnimRes {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual int v2();
+    virtual int v3();
+    virtual int v4(int);
+    virtual int v5(int);
+};
+struct LytRes {
+    int unk0;
+    int unk4;
+};
+struct LytSrc {
+    char pad0[0x4c];
+    unsigned short unk4c;
+    unsigned short unk4e;
+    unsigned short unk50;
+    unsigned short unk52;
+    unsigned char unk54;
+    char pad55[3];
+    int unk58;
+    int unk5c;
+    int unk60;
+    float unk64;
+    float unk68;
+    float unk6c;
+    float unk70;
+};
+struct LytChild {
+    unsigned char pad0[0x54];
+    unsigned char unk54;
+};
+#pragma cplusplus reset
 
