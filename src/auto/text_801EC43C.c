@@ -16,6 +16,7 @@ typedef struct {
     void *pad[14];
     void (*fn)(void*, int, int);
 } Vtbl801EC43C;
+extern "C" {
 extern const Tbl801791AC lbl_80473548;
 extern const char lbl_8049D6D8[];
 extern const char lbl_8049D6C8[];
@@ -26,6 +27,7 @@ extern void* lbl_80557568;
 extern void OSReport(const char* format, ...);
 extern int sprintf(char* str, const char* format, ...);
 extern void* fn_8005631C(void*, int);
+}
 
 extern "C" int fn_801EC43C(int *p, int count)
 {
