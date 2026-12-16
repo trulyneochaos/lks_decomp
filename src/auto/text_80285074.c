@@ -45,7 +45,7 @@ extern "C" int fn_80285074(char *self, int arg)
       if (!(i >= 0 && i < 16)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
       }
-      if ((i > 15) ? 0 : *(char **)(cur + 0x11c)) {
+      if ((i <= 15) ? *(char **)(cur + 0x11c) : (char *)0) {
         fn_80286768(e);
         ((SoundList *) *(char **)(self + 0x110))->Remove(*(char **)(cur + 0x11c));
         *(char **)(cur + 0x11c) = 0;
