@@ -30,7 +30,7 @@ extern void fn_8029A15C();
 extern void fn_8029A230();
 extern void fn_8029A308();
 extern void fn_8029A3DC();
-extern double lbl_8055D110;
+    extern double lbl_8055D110;
 extern float lbl_8055D11C;
 extern float lbl_8055D118;
 extern float lbl_8055D100;
