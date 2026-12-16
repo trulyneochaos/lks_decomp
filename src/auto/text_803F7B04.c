@@ -2615,9 +2615,13 @@ void BTM_SecBond(void *bd_addr, int pin_len, void *p_pin, void *p_cb)
 unsigned char btm_sec_l2cap_access_req(unsigned char *addr, unsigned short psm, unsigned short handle, unsigned char originator, BtmSecCb cb)
 {
     char *s = lbl_804CA8A8;
-    unsigned char *dev, *service, *p;
-    unsigned char flags, found, status;
+    unsigned char *dev, *service;
+    
+    unsigned int flags;
+    unsigned char status;
+    int found;
     int i;
+    unsigned char *p;
 
     dev = btm_find_dev(addr);
     if (!dev && !(dev = btm_sec_alloc_dev(addr))) {
@@ -2647,10 +2651,12 @@ check_service:
     found = 0;
     for (i = 0, p = btm_cb + 0x1990; i < 24; i++, p += 0x3c) {
         if ((p[14] & 0x80) && *(unsigned short *)(p + 12) == *(unsigned short *)(service + 12)) {
-            if (found)
+            if (!found) {
+                if (service == p)
+                    found = 1;
+            } else {
                 goto check_next;
-            if (service == p)
-                found = 1;
+            }
         }
     }
     p = 0;
@@ -2881,17 +2887,17 @@ void btm_sec_rmt_name_request_complete(unsigned char *bd_addr, unsigned char *bd
     }
 }
 
-void btm_sec_auth_complete(unsigned short handle, unsigned char *bd_addr)
+void btm_sec_auth_complete(unsigned short handle, unsigned char status)
 {
     unsigned char *p_dev_rec;
     unsigned char *p;
-    unsigned char status;
+    unsigned char res;
     unsigned char prev_state;
     unsigned char cb_flag;
 
     p_dev_rec = btm_find_dev_by_handle(handle);
     if (btm_cb[0x27c0] >= 4)
-        ((void (*)(int, const char *, unsigned char *, int))LogMsg_2)(0xd0003, lbl_804CAEB4, bd_addr,
+        ((void (*)(int, const char *, unsigned char, int))LogMsg_2)(0xd0003, lbl_804CAEB4, status,
             (p_dev_rec ? p_dev_rec[0x7f] : 0));
     if (btm_cb[0x197b] != 0) {
         btm_cb[0x197b] = 0;
@@ -2925,25 +2931,25 @@ void btm_sec_auth_complete(unsigned short handle, unsigned char *bd_addr)
         }
     }
     if (p_dev_rec != 0) {
-        if (p_dev_rec[0x7f] == 1) {
-            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c) != 0) {
-                if (bd_addr != 0)
-                    (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c))(
-                        p_dev_rec + 0x1c, p_dev_rec + 0x22, p_dev_rec + 0x35, bd_addr);
+        if (p_dev_rec[0x7f] != 1) {
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char))(btm_cb + 0x191c) != 0) {
+                if (status != 0)
+                    (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char))(btm_cb + 0x191c))(
+                        p_dev_rec + 0x1c, p_dev_rec + 0x22, p_dev_rec + 0x35, status);
             }
         } else {
-            if (handle == 0x0c && (p_dev_rec[0x76] & 6) == 6)
-                bd_addr = 0;
-            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c) != 0)
-                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c))(
-                    p_dev_rec + 0x1c, p_dev_rec + 0x22, p_dev_rec + 0x35, bd_addr);
+            if (status == 0x0c && (p_dev_rec[0x76] & 6) == 6)
+                status = 0;
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char))(btm_cb + 0x191c) != 0)
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char))(btm_cb + 0x191c))(
+                    p_dev_rec + 0x1c, p_dev_rec + 0x22, p_dev_rec + 0x35, status);
             p_dev_rec[0x7f] = 0;
             if (p_dev_rec[0x81] & 0x40) {
                 p_dev_rec[0x81] &= ~0x50;
                 btsnd_hcic_disconnect(*(unsigned short *)(p_dev_rec + 0x18), 0x13);
                 return;
             }
-            if (bd_addr != 0) {
+            if (status != 0) {
                 if (*(void (**)(unsigned char *, unsigned int, int))(p_dev_rec + 4) != 0) {
                     if (p_dev_rec[0x80] != 0) {
                         unsigned char *q = *(unsigned char **)p_dev_rec;
@@ -2958,8 +2964,8 @@ void btm_sec_auth_complete(unsigned short handle, unsigned char *bd_addr)
                 return;
             }
             p_dev_rec[0x76] |= 2;
-            status = btm_sec_execute_procedure(p_dev_rec);
-            if (status == 1)
+            res = btm_sec_execute_procedure(p_dev_rec);
+            if (res == 1)
                 return;
             if (*(void (**)(unsigned char *, unsigned int, int))(p_dev_rec + 4) != 0) {
                 if (p_dev_rec[0x80] != 0) {
@@ -2968,7 +2974,7 @@ void btm_sec_auth_complete(unsigned short handle, unsigned char *bd_addr)
                         *(int *)(q + 4) = 0;
                 }
                 (*(void (**)(unsigned char *, unsigned int, int))(p_dev_rec + 4))(
-                    p_dev_rec + 0x1c, *(unsigned int *)(p_dev_rec + 8), status);
+                    p_dev_rec + 0x1c, *(unsigned int *)(p_dev_rec + 8), res);
                 *(int *)(p_dev_rec + 4) = 0;
             }
         }
