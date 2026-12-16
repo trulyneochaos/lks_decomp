@@ -22,6 +22,19 @@ static inline float FSqrt(float x)
     return x * FrSqrt__Q24nw4r4mathFf(x);
 }
 
+static inline void fn_8020F420_inline(char *self, float f, const float *pos, const float *center, float *dir, float *out)
+{
+    float dx = pos[0] - center[0];
+    float dy = pos[1] - center[1];
+    float dz = pos[2] - center[2];
+
+    dir[0] = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(dz, dx);
+    dir[1] = dx;
+    out[0] = FSqrt(dx * dx + dz * dz);
+    out[1] = dy;
+    out[2] = FSqrt(dy * dy + dz * dz);
+}
+
 void fn_8020F420(char *self, float *pos, float *center, float f)
 {
     float *s = (float *)(self + 0x54);
