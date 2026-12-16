@@ -4,6 +4,8 @@
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma inline auto
+#pragma inline_max_size 1000
+#pragma inline_depth 4
 
 typedef unsigned char u8;
 extern char lbl_804D9398[];
