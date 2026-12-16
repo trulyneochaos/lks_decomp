@@ -403,7 +403,7 @@ char *fn_8037BD90(char *self)
     return bhd + 0x18;
 }
 
-void *fn_8037B220(char *self, unsigned int id);
+char *fn_8037B220(char *self, char *name);
 void *List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *list, const void *obj);
 void *fn_8037BFE0(char *self, unsigned int id, char *node)
 {
@@ -436,12 +436,12 @@ c7:
     if (!ok1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x1ac, lbl_80491CA8 + 0x27b, 0);
 
-    if (node != 0 && fn_8037B220(node, id) != 0)
+    if (node != 0 && fn_8037B220(node, (char *)id) != 0)
         return node;
 
     node = List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, node);
     while (node != 0) {
-        if (fn_8037B220(node, id) != 0)
+        if (fn_8037B220(node, (char *)id) != 0)
             return node;
         node = List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, node);
     }
