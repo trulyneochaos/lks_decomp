@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma paired on
 typedef struct Vec3x { float x, y, z; } Vec3x;
+typedef struct { float x, y, z, w; } Vec4;
 
 extern char lbl_80490014[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
