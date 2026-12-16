@@ -225,33 +225,9 @@ static inline int fn_8037C788_ptrok2(unsigned int v)
      (int)(((unsigned int)(p) & 0xf8000000u) + 0x30000000u) != 0 && \
      (int)(((unsigned int)(p) & 0xffffc000u) + 0x20000000u))
 
-static inline int fn_8037CAAC_ptrok_i(unsigned int id)
-{
-    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
-    unsigned int v = id;
-    unsigned int t;
-
-    t = v & 0xff000000u;
-    if (t == 0x80000000u || (t = v & 0xff800000u) == 0x7f000000u) {
-        ok6 = 0;
-    }
-    if (!ok6 && (t = v & 0xf8000000u) == 0x70000000u) {
-        ok5 = 0;
-    }
-    if (!ok5 && (t = v & 0xff000000u) == 0x40000000u) {
-        ok4 = 0;
-    }
-    if (!ok4 && (t = v & 0xff800000u) == 0x3f000000u) {
-        ok3 = 0;
-    }
-    if (!ok3 && (t = v & 0xf8000000u) == 0x30000000u) {
-        ok2 = 0;
-    }
-    if (!ok2 && (t = v & 0xffffc000u) == 0x20000000u) {
-        ok1 = 0;
-    }
-    return ok1;
-}
+extern unsigned short fn_8037CAAC_none;
+static void fn_8037CAAC_panic(unsigned int id, char *name);
+static void fn_8037CAAC_warn(int line, const char *fmt, void *a, char *name);
 
 #pragma pop
 
