@@ -69,9 +69,9 @@ public:
     virtual void unk18();
     virtual char *load(const char *, int, int);
 };
-#pragma cplusplus off
+#pragma cplusplus on
 #pragma optimize_for_size on
-int fn_802A265C(unsigned char *self)
+extern "C" int fn_802A265C(unsigned char *self)
 {
     char *ctx = fn_8005FE94(0);
     char *loader = fn_8008B3B8();
@@ -118,7 +118,7 @@ int fn_802A265C(unsigned char *self)
         }
         break;
     case 20:
-        item = (*(char *(***)())(loader + 8))[7](loader, lbl_80481C0F + 0x3a, -1, 0x40);
+        item = ((Loader802A *)loader)->load(lbl_80481C0F + 0x3a, -1, 0x40);
         *(char **)(self + 0x38) = item;
         if (item) fn_800A225C(item);
         self[0x18]++;
@@ -127,9 +127,9 @@ int fn_802A265C(unsigned char *self)
         item = *(char **)(self + 0x38);
         if (item) {
             if (*(int *)(item + 0x80) == 3) {
-                char *sys = lbl_80557568;
-                int size = fn_800A2254(item);
-                fn_80052DEC(sys, fn_800A224C(*(char **)(self + 0x38)), size, 0);
+                loader = lbl_80557568;
+                ctx = (char *)fn_800A2254(item);
+                fn_80052DEC(loader, fn_800A224C(*(char **)(self + 0x38)), (int)ctx, 0);
                 *(int *)(*(char **)(self + 0x38) + 0x80) = 4;
                 self[0x18] = 30;
             }
@@ -138,7 +138,7 @@ int fn_802A265C(unsigned char *self)
         }
         break;
     case 30:
-        item = (*(char *(***)())(loader + 8))[7](loader, lbl_80481C0F + 0x5a, -1, 0x40);
+        item = ((Loader802A *)loader)->load(lbl_80481C0F + 0x5a, -1, 0x40);
         *(char **)(self + 0x38) = item;
         if (item) fn_800A225C(item);
         self[0x18]++;
@@ -147,9 +147,9 @@ int fn_802A265C(unsigned char *self)
         item = *(char **)(self + 0x38);
         if (item) {
             if (*(int *)(item + 0x80) == 3) {
-                char *sys = lbl_80557568;
-                int size = fn_800A2254(item);
-                fn_80052DEC(sys, fn_800A224C(*(char **)(self + 0x38)), size, 1);
+                loader = lbl_80557568;
+                ctx = (char *)fn_800A2254(item);
+                fn_80052DEC(loader, fn_800A224C(*(char **)(self + 0x38)), (int)ctx, 1);
                 *(int *)(*(char **)(self + 0x38) + 0x80) = 4;
                 self[0x18] = 40;
             }
@@ -181,12 +181,12 @@ int fn_802A265C(unsigned char *self)
         break;
     case 101:
         if (fn_801AFC30()) {
-            char *value = fn_80166698();
-            fn_80169194(fn_80169180(), value);
+            self = (unsigned char *)fn_80166698();
+            fn_80169194(fn_80169180(), self);
             fn_80169AA4(fn_80169180());
-            item = fn_8017FA20();
-            fn_80180014(item);
-            fn_8017FE34(item, 0x834);
+            char *obj = fn_8017FA20();
+            fn_80180014(obj);
+            fn_8017FE34(obj, 0x834);
             return 1;
         }
         break;
