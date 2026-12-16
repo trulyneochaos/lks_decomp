@@ -3020,34 +3020,6 @@ int ARCOpen(unsigned int *h, const char *path, unsigned int *info)
     return 1;
 }
 
-static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
-{
-    unsigned int i;
-    for (i = maxlen; i != 0 && *src != '\0'; --i) {
-        *dst++ = *src++;
-    }
-    return maxlen - i;
-}
-
-#pragma inline_recursion on
-unsigned int fn_8042D320(unsigned int *h, int entrynum, char *string, unsigned int maxlen)
-{
-    unsigned int *nodes = (unsigned int *)h[1];
-    const char *name;
-    unsigned int written;
-
-    if (entrynum == 0) {
-        return 0;
-    }
-    name = (const char *)h[4] + (nodes[entrynum * 3] & 0xffffff);
-    written = fn_8042D320(h, nodes[entrynum * 3 + 1], string, maxlen);
-    if (written == maxlen) {
-        return written;
-    }
-    string[written++] = '/';
-    return written + myStrncpy(string + written, name, maxlen - written);
-}
-
 typedef struct ARCHandle ARCHHandle;
 struct ARCHandle {
     unsigned int *archiveStart;
