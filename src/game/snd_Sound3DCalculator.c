@@ -32,6 +32,13 @@ extern void fn_802884C0(void *, float, float, float, float, float, float, void *
 extern void fn_802888D8(void *, float, float, float, float, void *, void *);
 extern float lbl_8055D050;
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+extern float PSVECDotProduct(const Vec *, const Vec *);
+static inline void PSVECSubtract3(const Vec *a, const Vec *b, Vec *o)
+{
+    o->x = a->x - b->x;
+    o->y = a->y - b->y;
+    o->z = a->z - b->z;
+}
 typedef struct {
     float x, y, z;
     float pad[3];
@@ -130,10 +137,16 @@ void fn_80287FCC(void *mgr, void *listener, void *param, float *volume, int *pri
     unsigned char mode;
     float vol;
     int count;
+    v2sf *pv = (v2sf *)vec;
+    v2sf a0 = *(v2sf *)param;
+    v2sf b0 = *(v2sf *)((char *)listener + 0x30);
+    v2sf a1;
+    v2sf b1;
 
-    vec[0] = *(float *)param - *(float *)((char *)listener + 0x30);
-    vec[1] = *((float *)param + 1) - *(float *)((char *)listener + 0x34);
-    vec[2] = *((float *)param + 2) - *(float *)((char *)listener + 0x38);
+    pv[0] = a0 - b0;
+    a1 = *(v2sf *)((char *)param + 8);
+    b1 = *(v2sf *)((char *)listener + 0x38);
+    pv[1] = a1 - b1;
 
     mag = PSVECMag(vec);
     volumeDiff = (float)*((unsigned char *)param + 0x1d) * lbl_8055D048;
@@ -149,7 +162,7 @@ void fn_80287FCC(void *mgr, void *listener, void *param, float *volume, int *pri
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0xd0, lbl_8047C948 + 0x44);
     }
 
-    vol = lbl_8055D04C;
+    vol = lbl_8055D050;
     if (mag > priorityRange) {
         switch (mode) {
         case 1:
