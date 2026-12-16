@@ -32,7 +32,7 @@ extern void fn_802D1450(void *);
 extern void fn_8019DF38(void);
 extern void fn_8021B9DC(void *);
 extern void fn_801669A8(void *, int, int);
-extern void fn_8019C0B4(void *, int);
+extern void fn_8019C0B4(int, int);
 extern void OSReport(const char *, ...);
 extern float lbl_8055C3AC, lbl_8055C3B0, lbl_8055C3B4, lbl_8055C3E0;
 void fn_8021BA8C(char *self)
