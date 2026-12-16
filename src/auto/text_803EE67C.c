@@ -229,6 +229,7 @@ extern unsigned char* lbl_805573F0;
 extern void btsnd_hcic_write_dev_class(void*, void*);
 extern void bta_dm_pm_cback(unsigned int, unsigned int, unsigned int, unsigned char *);
 extern unsigned char* lbl_805573F4;
+extern const char lbl_804C91C0[];
 extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
 extern int BTM_PmRegister(int, void*, void*);
 extern void bta_dm_pm_set_mode(void*, int);
