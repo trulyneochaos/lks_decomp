@@ -57,7 +57,7 @@ void fn_80053368(char *self, char *arg)
     obj = fn_8005631C(self, 1);
     fn_8004CCE0(pos, lbl_805586A8, lbl_805586A8, lbl_805586A8);
     if (obj != 0) {
-        id = (short)fn_8014D6A0(*(void **)((char *)obj + 0x10));
+        id = fn_8014D6A0(*(void **)((char *)obj + 0x10));
     }
     fn_800646B0((int *)arg, pos);
     slot = (char **)(self + 0x3a18);
