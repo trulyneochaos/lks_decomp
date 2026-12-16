@@ -15,10 +15,10 @@ struct SoundLock {
     ~SoundLock() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 };
 struct SoundList {
-    virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
-      virtual void reserved3();
+      virtual void reserved0();
+  virtual void reserved1();
+  virtual void reserved2();
+  virtual void reserved3();
   virtual void reserved4();
   virtual void Remove(void *);
 };
