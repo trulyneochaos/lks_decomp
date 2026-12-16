@@ -391,12 +391,14 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
     c[3] = (unsigned char)((k3 * c[3] + 0x80) >> 16);
 }
 
+#pragma ppc_ps on
+typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
 static inline void fn_803770D4_vsub(const float *a, const float *b, float *out)
 {
-    out[0] = a[0] - b[0];
-    out[1] = a[1] - b[1];
+    *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)a - *(const fn_803770D4_v2sf *)b;
     out[2] = a[2] - b[2];
 }
+#pragma ppc_ps reset
 
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
