@@ -20,6 +20,7 @@ extern const char *lbl_80473A48[4];
 extern const char lbl_8049D6D8[];
 extern const char lbl_8049D6C8[];
 extern const char *lbl_80555040;
+extern char lbl_805575DC[];
 extern const char lbl_80473AA8[];
 extern const char lbl_80498F76[];
 extern const char lbl_80498F60[];
