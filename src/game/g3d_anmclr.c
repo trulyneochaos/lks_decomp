@@ -60,7 +60,6 @@ struct G3dObj5 {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
     virtual const char *getName();
 };
 #pragma cplusplus reset
@@ -335,6 +334,8 @@ void fn_802FC0EC(unsigned char *self)
 {
     u32 i;
     float f;
+    u16 ch;
+    u32 a;
 
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2fa, lbl_80488FE7 + 0xf, self);
@@ -342,9 +343,9 @@ void fn_802FC0EC(unsigned char *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2fb, lbl_80488FE7 + 0x637);
     f = *(float *)(self + 0x18);
     for (i = 0; i < *(u32 *)(self + 0x10); i++) {
-        u16 ch = ((u16 *)*(void **)(self + 0x14))[i];
+        ch = ((u16 *)*(void **)(self + 0x14))[i];
         if (!(ch & 0x8000)) {
-            u32 a = ch & 0x3fff;
+            a = ch & 0x3fff;
             fn_8032BBDC((float *)(self + 0x2c), *(u32 *)(self + 0x30) + a * 0x5c, f);
         }
     }
