@@ -226,6 +226,9 @@ void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
 void btsnd_hcic_write_inqscan_type(void*, int);
 int BTM_SetDiscoverability(int, int, int);
 extern char lbl_804CA358[];
+void btm_pm_reset(void);
+int btsnd_hcic_read_local_ver(void);
+int btsnd_hcic_read_bd_addr(void);
 void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b);
 void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data);
 int BTM_SetConnectability(unsigned short, unsigned short, unsigned short);
@@ -2496,6 +2499,7 @@ int BTM_SetDiscoverability(int inq_mode, int window, int interval)
     unsigned char *dc;
     unsigned char *buf;
     unsigned short cls;
+    unsigned char hi;
     int lim;
 
     if (inq_mode != 0 && (unsigned int)inq_mode != 1 && (unsigned int)inq_mode != 2)
@@ -2551,11 +2555,13 @@ int BTM_SetDiscoverability(int inq_mode, int window, int interval)
     }
 
     dc = BTM_ReadDeviceClass();
-    cls = (dc[0] << 8) + (dc[1] & 0xE0);
+    hi = dc[0];
     lim = inq_mode & 1;
-    if (lim != ((cls >> 5) & 1)) {
-        unsigned char b2 = dc[2] & 0xFC;
+    cls = (unsigned short)(hi << 8);
+    cls += dc[1] & 0xE0;
+    if ((lim ^ ((cls >> 5) & 1)) != 0) {
         unsigned char lo = dc[1] & 0x1F;
+        unsigned char b2 = dc[2] & 0xFC;
         unsigned short v = cls & ~0x20;
         if (lim != 0)
             v = cls | 0x20;
