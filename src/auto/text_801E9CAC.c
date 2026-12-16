@@ -10,7 +10,6 @@ extern Names4 lbl_804734A0;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern int sprintf(char *, const char *, ...);
-extern char *lbl_80473500;
 extern void OSReport(const char *, ...);
 extern char lbl_804E6F14[];
 extern float lbl_8055BF30;
