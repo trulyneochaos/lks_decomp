@@ -57,7 +57,7 @@ void fn_803C7260(char *self)
     Rec r;
     UnkLoc loc;
     int offset, tmp;
-    unsigned int op;
+    register unsigned int op;
     char *p, **out;
 
     fn_803C6180(*(void **)(self + 0x290), &loc);
@@ -121,13 +121,15 @@ void fn_803C7260(char *self)
             matched = 0;
 checked:
             if (!matched) {
-                p = (char *)r.f8;
-                fn_803C6A58(self, &loc, p);
-                out = (char **)(*(char **)(self + 0x288) + *(int *)(p + 8));
-                out[0] = *(char **)(self + 0x298);
-                out[1] = *(char **)(self + 0x294);
-                out[2] = *(char **)(self + 0x29c);
-                    fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(int *)(p + 4));
+                char *hp = (char *)r.f8;
+                char **o2;
+                fn_803C6A58(self, &loc, hp);
+                o2 = (char **)(*(char **)(self + 0x288) + *(int *)(hp + 8));
+                o2[0] = *(char **)(self + 0x298);
+                o2[1] = *(char **)(self + 0x294);
+                o2[2] = *(char **)(self + 0x29c);
+                o2[5] = hp;
+                fn_803C715C(self, (void *)loc.unk_14, loc.unk_04 + *(int *)(hp + 4));
             }
             break;
         }
