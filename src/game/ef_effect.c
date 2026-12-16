@@ -13,9 +13,9 @@ extern "C" float lbl_8055EBB0;
 static inline int isvalidobj_8036C230(void *obj)
 {
     unsigned mask = (unsigned)obj;
-    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFF800000) == 0x7F000000) ||
-           ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000) ||
-           ((mask & 0xFF800000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000) ||
+    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFFFFFC00) == 0x7F000000) ||
+           ((mask & 0xFFFFF800) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000) ||
+           ((mask & 0xFFFFFC00) == 0x3F000000) || ((mask & 0xFFFFF800) == 0x30000000) ||
            ((mask & 0xFFFFC000) == 0x20000000);
 }
 extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
@@ -48,13 +48,17 @@ extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
     *(float *)(self + 0x84) = zero;
     *(float *)(self + 0x88) = zero;
     *(float *)(self + 0x8c) = zero;
-    et = (char *)(*(void *(**)(void *))(**(char ***)obj + 0x24))(*(void **)obj);
+    {
+        char *mgr = *(char **)obj;
+        et = (char *)(*(void *(**)(void *))(*(char **)mgr + 0x24))(mgr);
+    }
     if (!et) {
         OSReport(lbl_80490CB0 + 0x75, *(void **)arg);
         return 0;
     }
     if (!(*(int (**)(void *, char *, void *, int))(*(char **)(et + 0x1c) + 0x10))(et, self, arg, 0x80)) {
-        (*(void (**)(void *, char *))(**(char ***)obj + 0x28))(*(void **)obj, et);
+        char *mgr = *(char **)obj;
+        (*(void (**)(void *, char *))(*(char **)mgr + 0x28))(mgr, et);
         OSReport(lbl_80490CB0 + 0x94, *(void **)arg);
         return 0;
     }
