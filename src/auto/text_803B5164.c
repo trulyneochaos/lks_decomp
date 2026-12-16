@@ -2075,6 +2075,12 @@ void AXSetVoicePriority(int* p, int idx)
     OSRestoreInterrupts(enabled);
 }
 
+extern unsigned int __AXAuxADspWrite;
+extern unsigned int __AXAuxBDspWrite;
+extern unsigned int __AXAuxADspRead;
+extern unsigned int __AXAuxBDspRead;
+extern unsigned int __AXAuxCDspWrite;
+extern unsigned int __AXAuxCDspRead;
 #pragma push
 #pragma optimize_for_size on
 void __AXAuxInit(void)
