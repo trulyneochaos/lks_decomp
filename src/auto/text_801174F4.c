@@ -9,6 +9,7 @@ struct NodeInv {
     float f8;
     int field_c;
     float f10;
+    float f14;
 };
 
 struct SelfInv {
