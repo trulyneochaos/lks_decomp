@@ -48,6 +48,7 @@ extern "C" unsigned char fn_802A1F04(char *self)
     char *b = (char *)fn_800651A8();
     char *c = (char *)fn_8014C77C();
     unsigned char ret = 2;
+    char pad_alloc0[0x30];
     char buf[0x40];
     char pack[0x54];
     int info[2];
@@ -70,9 +71,6 @@ extern "C" unsigned char fn_802A1F04(char *self)
     case 1:
         fn_800FDB78(b + 4);
         *(unsigned char *)(self + 0x18) = 4;
-        break;
-    case 2:
-    case 3:
         break;
     case 4: {
         Obj *o;
@@ -139,6 +137,8 @@ extern "C" unsigned char fn_802A1F04(char *self)
         fn_80059AB4();
         fn_8005E34C(fn_8014A978(), 5);
         *(unsigned char *)(self + 0x18) += 1;
+        break;
+    default:
         break;
     }
     if (a != 0) {
