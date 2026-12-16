@@ -190,7 +190,6 @@ static inline __attribute__((always_inline)) int fn_80361840_chk(void *p)
     }
     return q5 != 0;
 }
-#pragma dont_inline reset
 #pragma pop
 
 // --- auto/text_80361BF0.c
