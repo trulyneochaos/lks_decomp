@@ -6,6 +6,23 @@ extern unsigned char _speakerVolume;
 extern int errno;
 extern double __ieee754_log(double);
 extern const double zero_80558278;
+extern const double zero_80558270;
+extern const double lbl_8055F338;
+extern const double lbl_8055F340;
+extern const double lbl_8055F348;
+extern const double lbl_8055F350;
+extern const double lbl_8055F358;
+extern const double lbl_8055F360;
+extern const double lbl_8055F368;
+extern const double lbl_8055F370;
+extern const double lbl_8055F378;
+extern const double lbl_8055F380;
+extern const double lbl_8055F388;
+extern const double lbl_8055F390;
+extern const double lbl_8055F398;
+extern const double lbl_8055F3A0;
+extern const double lbl_8055F3A8;
+extern const double lbl_8055F3B0;
 extern const double lbl_8055F3B8;
 extern const double lbl_8055F3C0;
 extern const double lbl_8055F3C8;
@@ -3371,3 +3388,41 @@ typedef struct {
 } WUEntry_8042C858;
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+
+#pragma fp_contract off
+double __ieee754_log10(double x)
+{
+	double y, z, t;
+	int i, k, hx;
+	unsigned int lx;
+
+	hx = __HI(x);
+	lx = __LO(x);
+
+	k = 0;
+	if (hx < 0x00100000)
+	{
+		if (((hx & 0x7fffffff) | lx) == 0)
+		{
+			errno = 33;
+			return lbl_8055F3B8 / zero_80558278;
+		}
+		if (hx < 0)
+		{
+			errno = 33;
+			return (x - x) / zero_80558278;
+		}
+		k -= 54;
+		x *= lbl_8055F3C0;
+		hx = __HI(x);
+	}
+	if (hx >= 0x7ff00000)
+		return x + x;
+	k += (hx >> 20) - 1023;
+	i = ((unsigned int)k & 0x80000000) >> 31;
+	hx = (hx & 0x000fffff) | ((0x3ff - i) << 20);
+	y = (double)(k + i);
+	__HI(x) = hx;
+	z = y * lbl_8055F3E0 + lbl_8055F3D0 * __ieee754_log(x);
+	return z + lbl_8055F3C8 * y;
+}
