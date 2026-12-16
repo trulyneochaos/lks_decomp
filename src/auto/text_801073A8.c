@@ -18,6 +18,7 @@ struct NoCtor {
     NoCtor() {}
     ~NoCtor() {}
 };
+extern "C" void *__end__catch(void *);
 inline void *keepArr(void **p, void *a)
 {
     *p = a;
@@ -39,7 +40,7 @@ extern "C" void fn_801073A8(void **self, void *heap)
             fn_803C7660(0, 0, 0);
         }
     }
-    *self = array;
+    *self = keepArr(self, array);
     for (unsigned int i = 0; i < 9; i++) {
         fn_80109454((char *)self[0] + i * 0x320);
     }
