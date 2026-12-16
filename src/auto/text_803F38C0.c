@@ -2555,9 +2555,10 @@ int BTM_SetDiscoverability(int inq_mode, int window, int interval)
     }
 
     dc = BTM_ReadDeviceClass();
-    lim = inq_mode & 1;
     hi = dc[0];
-    cls = (unsigned short)(hi << 8);
+    lim = inq_mode & 1;
+    cls = hi;
+    cls <<= 8;
     cls += dc[1] & 0xE0;
     if ((lim ^ ((cls >> 5) & 1)) != 0) {
         unsigned char lo = dc[1] & 0x1F;
