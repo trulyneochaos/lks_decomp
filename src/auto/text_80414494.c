@@ -3019,6 +3019,61 @@ void sdpu_build_n_send_error(unsigned char *p_ccb, unsigned short trans_num, uns
     L2CA_DataWrite(*(unsigned short *)(p_ccb + 0x22), p_buf);
 }
 
+#pragma global_optimizer on
+unsigned char *sdpu_extract_uid_seq(unsigned char *p, unsigned size, SdpuUidSeq *seq)
+{
+    unsigned char type, flags;
+    unsigned len;
+    unsigned char *end;
+    int i;
+
+    seq->count = 0;
+    type = *p++;
+    flags = type & 7;
+    if ((type >> 3) != 6U)
+        return 0;
+    switch (flags) {
+    case 1: len = 2; break;
+    case 2: len = 4; break;
+    case 4: len = 16; break;
+    case 5: len = *p++; break;
+    case 6: len = (unsigned short)((p[0] << 8) + p[1]); p += 2; break;
+    case 7: len = ((unsigned)p[0] << 24) + (p[1] << 16) + (p[3] + (p[2] << 8)); p += 4; break;
+    default: return 0;
+    }
+    if (len >= size)
+        return 0;
+    end = p + len;
+    while (p < end) {
+        type = *p++;
+        flags = type & 7;
+        if ((type >> 3) != 3U)
+            return 0;
+        switch (flags) {
+        case 1: len = 2; break;
+        case 2: len = 4; break;
+        case 4: len = 16; break;
+        case 5: len = *p++; break;
+        case 6: len = (unsigned short)((p[0] << 8) + p[1]); p += 2; break;
+        case 7: len = ((unsigned)p[0] << 24) + (p[1] << 16) + (p[3] + (p[2] << 8)); p += 4; break;
+        default: return 0;
+        }
+        if (len == 2 || len == 4 || len == 16) {
+            seq->uuid[seq->count].len = len;
+            for (i = 0; i < (int)len; i++)
+                seq->uuid[seq->count].data[i] = *p++;
+            seq->count++;
+        } else {
+            return 0;
+        }
+        if (seq->count >= 16)
+            return 0;
+    }
+    if (p != end)
+        return 0;
+    return p;
+}
+#pragma global_optimizer off
 typedef struct { unsigned short start; unsigned short end; } TATT_ENT_8041;
 unsigned char *sdpu_extract_attr_seq(unsigned char *p, unsigned short param_len, unsigned short *p_seq)
 {
@@ -3485,6 +3540,37 @@ extern int _startup_805583B8, _recCnt_805583BC, _recFlag_8055748C, __OSIsReturnT
 extern char lbl_804CED6C[], lbl_804CED9C[], _managerAlarm[];
 void WUDShutdown(int);
 
+static inline void wpadShutdownNow(void) {
+    int level = OSDisableInterrupts();
+    if (_shutdown_805583C5) {
+        OSRestoreInterrupts(level);
+    } else {
+        int i;
+        unsigned char *p;
+        _shutdown_805583C5 = 1;
+        WUDSetVisibility(0, 0);
+        for (i = 10, p = _scArray + 701; i < 14; i++, p += 70)
+            memset(p, 0, 70);
+        OSCancelAlarm(_managerAlarm);
+        WUDSetHidRecvCallback(0);
+        WUDShutdown(0);
+        OSRestoreInterrupts(level);
+    }
+}
+
+static inline void wpadShutdownReconnect(void) {
+    int level = OSDisableInterrupts();
+    if (!_startup_805583B8) {
+        OSRestoreInterrupts(level);
+    } else if (_shutdown_805583C5) {
+        OSRestoreInterrupts(level);
+    } else {
+        _shutdown_805583C5 = 1;
+        _recFlag_8055748C = 1;
+        DEBUGPrint(lbl_804CED9C, _recCnt_805583BC);
+        OSRestoreInterrupts(level);
+    }
+}
 int noAlloc(void) {
     DEBUGPrint(lbl_804CED34);
     return 0;
@@ -3497,8 +3583,8 @@ int noFree(void) {
 }
 
 int fn_80416660(int final, int event) {
-    int result = 0;
     int status = WUDGetStatus();
+    int result = 0;
     if (!final) {
         if (status == 3) {
             if (WUDIsBusy()) {
@@ -3516,10 +3602,11 @@ int fn_80416660(int final, int event) {
                     OSRestoreInterrupts(level);
                 } else {
                     int i;
+                    unsigned char *p;
                     _shutdown_805583C5 = 1;
                     WUDSetVisibility(0, 0);
-                    for (i = 10; i < 14; i++)
-                        memset(_scArray + i * 70 + 1, 0, 70);
+                    for (i = 10, p = _scArray + 701; i < 14; i++, p += 70)
+                        memset(p, 0, 70);
                     OSCancelAlarm(_managerAlarm);
                     WUDSetHidRecvCallback(0);
                     WUDShutdown(0);
@@ -3535,10 +3622,11 @@ int fn_80416660(int final, int event) {
                     OSRestoreInterrupts(level);
                 } else {
                     int i;
+                    unsigned char *p;
                     _shutdown_805583C5 = 1;
                     WUDSetVisibility(0, 0);
-                    for (i = 10; i < 14; i++)
-                        memset(_scArray + i * 70 + 1, 0, 70);
+                    for (i = 10, p = _scArray + 701; i < 14; i++, p += 70)
+                        memset(p, 0, 70);
                     OSCancelAlarm(_managerAlarm);
                     WUDSetHidRecvCallback(0);
                     WUDShutdown(0);
