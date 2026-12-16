@@ -35,15 +35,17 @@ typedef struct {
 } Ctx;
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma global_optimizer off
 void fn_801157F8(char *self)
 {
     unsigned short tag;
+    unsigned short tag2;
     unsigned long a;
     int ok;
     int i;
     Ctx ctx;
     char *obj;
-    short v;
+    unsigned short v;
 
     fn_800EBDD4(self + 0xc);
     fn_800EBDE8(self + 0xc);
@@ -56,7 +58,7 @@ void fn_801157F8(char *self)
     a = (*(unsigned long (**)(char *))(*(int *)self + 0x23c))(self);
     ok = 0;
     obj = (char *)fn_802A62CC();
-    if (fn_80230F94(self + 0x360) != 0) {
+    if (fn_80230F94(self + 0x360) > 0) {
         tag = fn_802A63AC(obj, a);
         if (tag != 0xffff) {
             fn_8017FFCC(fn_8017FA20(), tag, 1);
@@ -64,9 +66,9 @@ void fn_801157F8(char *self)
         }
     }
     if (ok == 0) {
-        tag = fn_802A634C(obj, a);
-        if (tag != 0xffff) {
-            fn_8017FFCC(fn_8017FA20(), tag, 1);
+        tag2 = fn_802A634C(obj, a);
+        if (tag2 != 0xffff) {
+            fn_8017FFCC(fn_8017FA20(), tag2, 1);
         }
     }
     if ((*(int (**)(char *))(*(int *)(self + 0xc) + 0x98))(self + 0xc) == 0) {
@@ -84,14 +86,14 @@ void fn_801157F8(char *self)
             }
         }
         if (ok) {
-            fn_802C3EE0(&ctx);
-            v = (*(short (**)(char *))(*(int *)obj + 0x24))(obj);
-            fn_802C5300(&ctx, v, fn_80121DB8(obj));
-            fn_802C5340(&ctx, lbl_8055A29C, lbl_8055A29C, lbl_8055A29C);
-            fn_802C4BBC(&ctx, 1);
+            fn_802C3EE0(&ctx.name);
+            v = (*(unsigned short (**)(char *))(*(int *)obj + 0x24))(obj);
+            fn_802C5300(&ctx.name, v, fn_80121DB8(obj));
+            fn_802C5340(&ctx.name, lbl_8055A29C, lbl_8055A29C, lbl_8055A29C);
+            fn_802C4BBC(&ctx.name, 1);
         }
     }
-    __destroy_arr(&ctx.obj, dtor_8004B794, 4, 1);
+    __destroy_arr(&ctx.name, dtor_8004B794, 4, 1);
     dtor_801B6E84(&ctx, 0);
     fn_800ECBAC(self + 0xc, 1);
 }
