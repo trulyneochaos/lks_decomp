@@ -18,6 +18,50 @@ static inline int isvalidobj_8036C230(void *obj)
            ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000) ||
            ((mask & 0xFFFFC000) == 0x20000000);
 }
+void *fn_8036C230(char *self, void *obj, void *arg, int a)
+{
+    char *et;
+    if (!isvalidobj_8036C230(obj)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x2c, lbl_80490CB0 + 0xe, obj);
+    }
+    if (!isvalidobj_8036C230(arg)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x2d, lbl_80490CB0 + 0x44, arg);
+    }
+    *(void **)(self + 0x10) = 0;
+    *(int *)(self + 0xc) = 1;
+    *(void **)(self + 0x24) = 0;
+    *(unsigned short *)(self + 0x2c) = 0;
+    *(void **)(self + 0x28) = 0;
+    *(void **)(self + 0x30) = 0;
+    *(unsigned short *)(self + 0x38) = 0;
+    *(void **)(self + 0x34) = 0;
+    *(unsigned short *)(self + 0x3c) = 0;
+    *(int *)(self + 0x9c) = *(int *)((char *)obj + 4);
+    PSMTXIdentity(self + 0x54);
+    *(void **)(self + 0x20) = obj;
+    *(void **)(self + 0x44) = 0;
+    *(void **)(self + 0x48) = 0;
+    *(void **)(self + 0x4c) = 0;
+    *(void **)(self + 0x50) = 0;
+    *(float *)(self + 0x84) = lbl_8055EBB0;
+    *(float *)(self + 0x88) = lbl_8055EBB0;
+    *(float *)(self + 0x8c) = lbl_8055EBB0;
+    et = (char *)(*(void *(**)(void *))(**(char ***)obj + 0x24))(*(void **)obj);
+    if (!et) {
+        OSReport(lbl_80490CB0 + 0x75, *(void **)arg);
+        return 0;
+    }
+    if (!(*(int (**)(void *, char *, void *, int))(*(char **)(et + 0x1c) + 0x10))(et, self, arg, 0x80)) {
+        (*(void (**)(void *, char *))(**(char ***)obj + 0x28))(*(void **)obj, et);
+        OSReport(lbl_80490CB0 + 0x94, *(void **)arg);
+        return 0;
+    }
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x24, et);
+    *(unsigned short *)(self + 0x3c) += 1;
+    *(int *)(et + 0xc) = 1;
+    *(unsigned short *)(et + 0xe8) += (unsigned short)a;
+    return et;
+}
 #pragma pop
 
 // --- auto/text_8036C564.c
