@@ -35,7 +35,6 @@ extern void OSReport(const char *, ...);
 extern float lbl_8055C3AC, lbl_8055C3B0, lbl_8055C3B4, lbl_8055C3E0;
 extern int fn_80169180();
 extern void *fn_80190C38();
-extern int fn_801A1134();
 #pragma use_lmw_stmw on
 void fn_8021BA8C(char *self)
 {
