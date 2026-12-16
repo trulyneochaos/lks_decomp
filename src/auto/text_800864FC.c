@@ -9,9 +9,7 @@ typedef struct {
     void *field18;
     void *field1c;
     float field20;
-    char pad24[0x10];
     void *field34;
-    int field38;
 } Entry;
 
 typedef struct {
@@ -38,12 +36,14 @@ extern char lbl_80498C50[];
 extern char lbl_80498C44[];
 extern float lbl_80555158;
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
-void *fn_800864FC(void *list, Arg *a, Arg *b, char *name)
+void *fn_800864FC(void *list, Arg *a, Arg *b, int mode)
 {
     Entry *e;
-    int r;
     char *res;
-    int local0, local1, local2, local3;
+    int r;
+    int v[3];
+    int w;
+    int *p;
 
     if (b->field0 == 0)
         return 0;
@@ -52,46 +52,43 @@ void *fn_800864FC(void *list, Arg *a, Arg *b, char *name)
 
     e = (Entry *)fn_800733DC(0x24, (void *)a->field0);
     if (e != 0) {
+        e->fieldc = 0;
         e->vtable = lbl_80498AF0;
         e->field18 = 0;
         e->field1c = 0;
         e->field14 = 0;
         e->field20 = lbl_80558B00;
-        e->field34 = &local0;
-        e->field10 = name;
+        e->field34 = &w;
+        e->field10 = (void *)mode;
     }
     if (e == 0) {
-        OSReport(lbl_80460BE4 + 0x7c, name, lbl_80498A30);
+        OSReport(lbl_80460BE4 + 0x7c, mode, lbl_80498A30);
         return 0;
     }
 
-    if (e->field10 != 0) {
-        goto skip;
-    }
-    local2 = a->field4;
-    local1 = b->field0;
-    res = fn_800730CC((void *)a->field0);
-    r = (int)fn_802F804C(res, (void *)&local0, (void *)&local1, (void *)&local2, 0);
-    e->field18 = (void *)r;
-    local3 = a->field4;
     if (e->field10 == 0) {
-        res = 0;
-    } else {
-        res = (char *)e->field34;
-        r = ((int (*)(void *, char *))(*(void ***)e->field18)[0x30 / 4])(e->field18, res);
-        if (r == 0) {
+        v[2] = a->field4;
+        v[1] = b->field0;
+        res = fn_800730CC((void *)a->field0);
+        r = (int)fn_802F804C(res, &v[1], &v[2], &v[0], 0);
+        e->field18 = (void *)r;
+        w = a->field4;
+        if (e->field18 == 0) {
+            return 0;
+        }
+        if (((int (*)(void *, void *))(*(void ***)e->field18)[0x30 / 4])(e->field18, &w) == 0) {
             OSReport(lbl_80460BE4 + 0x9c, lbl_80498A30);
-            goto fail;
+            return 0;
         }
     }
-skip:
     if (b->field0 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50, lbl_80498C44, lbl_80555140);
     if (*(int *)((char *)b->field0 + 0x18) != 0)
         res = (char *)b->field0 + *(int *)((char *)b->field0 + 0x18);
     else
         res = 0;
-    if (fn_80073314(res, (char *)a->field0) == 0) {
+    r = fn_80073314(res, (char *)a->field0);
+    if (r == 0) {
         if (b->field0 == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50, lbl_80498C44, lbl_80555140);
         if (*(int *)((char *)b->field0 + 0x18) != 0)
@@ -103,7 +100,8 @@ skip:
     }
     e->field14 = (void *)r;
     if (a->field8 != 0) {
-        if (fn_80073314((char *)a->field8, (char *)a->field0) == 0) {
+        r = fn_80073314((char *)a->field8, (char *)a->field0);
+        if (r == 0) {
             OSReport(lbl_80460BE4 + 0xd1, a->field8);
             return 0;
         }
@@ -115,6 +113,4 @@ skip:
     e->field20 = a->field10 * lbl_80555158;
     List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(list, e);
     return e;
-fail:
-    return 0;
 }
