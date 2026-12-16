@@ -87,6 +87,101 @@ void fn_8036E948(char *self)
 }
 
 #pragma push
+#pragma use_lmw_stmw off
+extern char lbl_804B0EB8[];
+extern char lbl_804B0E84[];
+extern char lbl_804B0D44[];
+extern char lbl_804B0D20[];
+extern char lbl_804B0DF4[];
+extern char lbl_804B0DB8[];
+extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+void fn_8036EA50(char *self, char *eh)
+{
+    char *pm;
+    void **vt;
+    int ok7, ok6, ok5, ok4, ok3, ok2, ok1;
+    unsigned int addr;
+
+    ok7 = ok6 = ok5 = ok4 = ok3 = ok2 = ok1 = 1;
+    addr = (unsigned int)eh;
+    if ((addr & 0xFF000000) != 0x80000000) {
+        if ((addr & 0xFF800000) != 0x7F000000)
+            ok7 = 0;
+    }
+    if (!ok7) {
+        if ((addr & 0xF8000000) != 0x70000000)
+            ok6 = 0;
+    }
+    if (!ok6) {
+        if ((addr & 0xFF000000) != 0x40000000)
+            ok5 = 0;
+    }
+    if (!ok5) {
+        if ((addr & 0xFF800000) != 0x3F000000)
+            ok4 = 0;
+    }
+    if (!ok4) {
+        if ((addr & 0xF8000000) != 0x30000000)
+            ok3 = 0;
+    }
+    if (!ok3) {
+        if ((addr & 0xFFFFC000) != 0x20000000)
+            ok2 = 0;
+    }
+    if (!ok2) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x73, lbl_8049123C + 0xc9, eh);
+    }
+    pm = *(char **)(self + 0xbc);
+    ok7 = ok6 = ok5 = ok4 = ok3 = ok2 = ok1 = 1;
+    addr = (unsigned int)pm;
+    if ((addr & 0xFF000000) != 0x80000000) {
+        if ((addr & 0xFF800000) != 0x7F000000)
+            ok7 = 0;
+    }
+    if (!ok7) {
+        if ((addr & 0xF8000000) != 0x70000000)
+            ok6 = 0;
+    }
+    if (!ok6) {
+        if ((addr & 0xFF000000) != 0x40000000)
+            ok5 = 0;
+    }
+    if (!ok5) {
+        if ((addr & 0xFF800000) != 0x3F000000)
+            ok4 = 0;
+    }
+    if (!ok4) {
+        if ((addr & 0xF8000000) != 0x30000000)
+            ok3 = 0;
+    }
+    if (!ok3) {
+        if ((addr & 0xFFFFC000) != 0x20000000)
+            ok2 = 0;
+    }
+    if (!ok2) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0EB8, 0xf2, lbl_804B0E84, pm);
+    }
+    vt = *(void ***)(pm + 0x9c);
+    ((void (*)(void *, char *))vt[3])(vt, eh);
+    if (*(int *)(eh + 0x10) == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
+    }
+    *(int *)(eh + 0x10) -= 1;
+    if (*(int *)(eh + 0x10) == 0 && *(int *)(eh + 0xc) == 2) {
+        vt = *(void ***)(eh + 0x1c);
+        ((void (*)(char *))vt[2])(eh);
+    }
+    if (*(unsigned short *)(self + 0xc8) < *(unsigned short *)(self + 0xd8)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0DF4, 0x86, lbl_804B0DB8);
+    }
+    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0xc0, eh);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0xcc, eh);
+    *(int *)(eh + 0xc) = 3;
+}
+#pragma pop
+
+#pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 unsigned long fn_8036ECD8(char *self)
