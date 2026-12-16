@@ -29,6 +29,7 @@ typedef struct {
     short digits;
 } decform_t;
 
+#pragma sdata_threshold 0
 extern char *lbl_804C8138;
 extern void __num2dec(const decform_t *f, double x, decimal_t *d);
 extern char *strcpy(char *dst, const char *src);
