@@ -344,6 +344,55 @@ void* dtor_80306738(void* p)
     return p;
 }
 
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" int fn_80306880(unsigned char *self, int matId, unsigned char *anm)
+{
+    bool ok6 = true, ok5 = true, ok4 = true, ok3 = true, ok2 = true, ok1 = true;
+    unsigned int r = (unsigned int)self;
+    if ((r & 0xff000000) != 0x80000000 && (r & 0xff800000) != 0x81000000) ok1 = false;
+    if (!ok1 && (r & 0xf8000000) != 0x90000000) ok2 = false;
+    if (!ok2 && ((unsigned int)self & 0xff000000) != 0xc0000000) ok3 = false;
+    if (!ok3 && (r & 0xff800000) != 0xc1000000) ok4 = false;
+    if (!ok4 && (r & 0xf8000000) != 0xd0000000) ok5 = false;
+    if (!ok5 && (r & 0xffffc000) != 0xe0000000) ok6 = false;
+    if (!ok6)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa6, lbl_8048A4CF + 0x12, self);
+    if (matId < 0 || matId > *(int *)(self + 0x18) - 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa7, lbl_8048A4CF + 0x22c, matId, 0, *(int *)(self + 0x18) - 1);
+    {
+        bool b6 = true, b5 = true, b4 = true, b3 = true, b2 = true, b1 = true;
+        unsigned int r2 = (unsigned int)anm;
+        if ((r2 & 0xff000000) != 0x80000000 && (r2 & 0xff800000) != 0x81000000) b1 = false;
+        if (!b1 && (r2 & 0xf8000000) != 0x90000000) b2 = false;
+        if (!b2 && (r2 & 0xff000000) != 0xc0000000) b3 = false;
+        if (!b3 && (r2 & 0xff800000) != 0xc1000000) b4 = false;
+        if (!b4 && (r2 & 0xf8000000) != 0xd0000000) b5 = false;
+        if (!b5 && (r2 & 0xffffc000) != 0xe0000000) b6 = false;
+        if (!b6)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa8, lbl_8048A4CF + 0x85, anm);
+    }
+    {
+        int ret = (*(int (**)(unsigned char *, int))(*(unsigned char **)(*(void **)self) + 0x40))(self, matId);
+        int any = 0;
+        unsigned int i;
+        for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
+            if (fn_80305BC0((int *)anm, i) != 0) {
+                any = 1;
+                ((unsigned short *)(*(void **)(self + 0x14)))[i] = matId;
+            }
+        }
+        if (any != 0)
+            SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 1);
+        *(unsigned char **)((unsigned char *)*(void **)(self + 0x1c) + matId * 4) = anm;
+        ((void (*)(unsigned char *, int, int, unsigned char *))(*(void ***)anm)[3])(anm, 0x10002, 0, self);
+        return ret;
+    }
+}
+#pragma pop
+
 #pragma cplusplus reset
 
 // --- auto/text_80306880.c
@@ -681,6 +730,36 @@ extern "C" void fn_80307A88(unsigned char *self, int idx, const char *p, unsigne
     }
     i = idx;
 }
+
+#pragma push
+#pragma inline_depth off
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_80308178(unsigned char *self, int *a, int matId)
+{
+    int i;
+    int max;
+    if (!IsValidPtrIf(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x1f4, lbl_8048A4CF + 0x12, self);
+    if (!IsValidPtrIf(a))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x1f5, lbl_8048A4CF + 0x475, a);
+    max = *(int *)(self + 0x10) - 1;
+    if (matId > max)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x1f6, lbl_8048A4CF + 0x45, matId);
+    for (i = *(int *)(self + 0x18) - 1; i >= 0; --i) {
+        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        if (obj && ((int (*)(unsigned char *, int))fn_80305A68)(obj, matId)) {
+            if (*(int *)((*(unsigned char *(**)(unsigned char *, int *, int))((char *)*(void **)obj + 0x38))(obj, a, matId)) != 0)
+                goto done;
+        }
+    }
+done:
+    *a = 0;
+}
+#pragma cplusplus reset
+#pragma pop
+
 #pragma cplusplus reset
 #pragma pop
 
@@ -771,6 +850,23 @@ extern char lbl_8048A4CF[];
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
+struct AnmTexSrtChildW {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void *v14(int *a, int matId);
+};
 #pragma cplusplus reset
 #pragma pop
 
