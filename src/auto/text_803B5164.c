@@ -260,8 +260,9 @@ typedef struct {
     unsigned short ve[2];
     unsigned short addr[8];
     unsigned short adpcm[20];
-    unsigned short src[7];
     unsigned int srcRatio;
+    unsigned short srcFrac;
+    unsigned short srcLast[4];
     unsigned short adpcmLoop[3];
     unsigned short lpfOn, lpfYn1, lpfA0, lpfB0;
     unsigned short biquadOn;
