@@ -382,10 +382,7 @@ extern unsigned char ConfBuf_805103A0[];
 extern unsigned char gki_cb[];
 extern unsigned char bta_sys_cb[];
 extern void WUDRegisterAllocator();
-extern unsigned char btu_count;
-extern int execute_btu;
-extern int _btu_g_count;
-extern int _btu_last_timer_tick;
+
 extern void btu_init_core(void);
 extern void BTE_InitStack(void);
 extern void bta_sys_init(void);
