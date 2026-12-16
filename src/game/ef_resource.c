@@ -225,9 +225,8 @@ static inline int fn_8037C788_ptrok2(unsigned int v)
      (int)(((unsigned int)(p) & 0xf8000000u) + 0x30000000u) != 0 && \
      (int)(((unsigned int)(p) & 0xffffc000u) + 0x20000000u))
 
-extern unsigned short fn_8037CAAC_none;
-static void fn_8037CAAC_panic(unsigned int id, char *name);
-static void fn_8037CAAC_warn(int line, const char *fmt, void *a, char *name);
+#define NW4R_ASSERT(ptr, line) \
+    do { if ((unsigned int)(ptr) == 0) {} } while (0)
 
 #pragma pop
 
