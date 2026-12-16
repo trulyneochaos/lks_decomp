@@ -25,7 +25,7 @@ extern void fn_801489BC(void *);
 extern void fn_80050910(void *, int);
 extern void fn_80050988(void *, int, int, int);
 extern void fn_8004F63C(void *, int);
-extern void fn_800DBF04(int);
+extern void fn_800DBF04(short);
 extern void fn_800DA4E0(void);
 extern int fn_8014E458(void *);
 extern int fn_8014E470(void *);
@@ -39,30 +39,30 @@ extern void fn_8014A88C(void *, int);
 extern short lbl_8055AA38;
 extern float lbl_8055A930;
 extern float lbl_8055A92C;
-void fn_80149070(char *self, int arg)
+void fn_80149070(void *self, unsigned int arg)
 {
+    char *p = (char *)self;
     void *unk2c;
     void *unk30;
     UnkA938 *s;
-    int i;
 
-    unk2c = *(void **)(self + 0x2c);
+    unk2c = *(void **)(p + 0x2c);
     if (unk2c == 0)
         return;
     if (arg == 4) {
-        fn_8014A618(self, 0);
-        fn_8014A6F0(self, lbl_8055AA38);
-        fn_8014A728(self, lbl_8055AA38);
+        fn_8014A618(p, 0);
+        fn_8014A6F0(p, lbl_8055AA38);
+        fn_8014A728(p, lbl_8055AA38);
         if (fn_8014D818(unk2c) != 0) {
-            fn_80148974(self);
-            fn_801489BC(self);
+            fn_80148974(p);
+            fn_801489BC(p);
         }
         return;
     }
     fn_8014D254(unk2c, arg);
-    fn_8014A6F0(self, lbl_8055AA38);
-    fn_8014A728(self, lbl_8055AA38);
-    unk30 = *(void **)(self + 0x30);
+    fn_8014A6F0(p, lbl_8055AA38);
+    fn_8014A728(p, lbl_8055AA38);
+    unk30 = *(void **)(p + 0x30);
     if (unk30 == 0)
         return;
     s = (UnkA938 *)fn_8014D2FC(unk2c, arg);
@@ -80,7 +80,7 @@ void fn_80149070(char *self, int arg)
     if (s->flag3 == 1)
         (*(void (**)(void *))(*(int *)unk30 + 0x118))(unk30);
     if (s->flag4 == 0) {
-        fn_800DBF04((*(short (**)(void))(*(int *)*(void **)(self + 0x28) + 0x10))());
+        fn_800DBF04((*(short (**)(void))(*(int *)*(void **)(p + 0x28) + 0x10))());
         if (fn_8014E458(unk2c) > 0)
             fn_800DA4E0();
         if (fn_8014E470(unk2c) > 0)
@@ -100,6 +100,6 @@ void fn_80149070(char *self, int arg)
         fn_8014E4F4(unk2c, -1);
     }
     if (s->flag8 == 0) {
-        fn_8014A88C(self, 0);
+        fn_8014A88C(p, 0);
     }
 }
