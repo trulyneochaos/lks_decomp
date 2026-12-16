@@ -187,8 +187,8 @@ typedef struct AxMgr {
 
 
 
-extern f32 lbl_8055CE70;
-extern f32 lbl_8055CE74;
+extern const f32 lbl_8055CE70;
+extern const f32 lbl_8055CE74;
 void __construct_array(void* p, void* ctor, void* dtor, u32 size, u32 n);
 void fn_80272D74(void* p);
 void fn_80272D94(void* p, int flag);
@@ -215,13 +215,15 @@ AxMgr* fn_80272834(AxMgr* self)
     typedef struct { f32 f0, f4; u32 a8, ac; } Param;
     u8* base = (u8*)self;
     Param* p;
+    u32 head;
+    head = (u32)&self->a0c;
     ((volatile AxMgr*)self)->a0c = 0;
     ((volatile AxMgr*)self)->a10 = 0;
-    self->a0c = (u32)&self->a0c;
-    self->a10 = (u32)&self->a0c;
     self->pad[0] = 0;
     self->pad[1] = 0;
     self->pad[2] = 0;
+    self->a0c = (u32)head;
+    self->a10 = (u32)head;
     base[0x18] = 0;
     base[0x19] = 1;
     p = ((Param*)(base + 0x1c));
