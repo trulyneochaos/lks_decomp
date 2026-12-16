@@ -72,7 +72,7 @@ int fn_8010EEDC(Obj8010EEDC *self, Cmd8010EEDC *cmd)
     node = fn_8010F4C0(self);
     if (node == 0)
         return 3;
-    fn_8010C838(ctx);
+    fn_8010C838((void *)cmd->mgr);
     fn_8010B734(v1, cmd);
     fn_8010B734(v2, cmd->c);
     r1 = fn_8010AEE8(self, v1);
