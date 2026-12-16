@@ -16,6 +16,10 @@ typedef struct {
     int y2c;
 } Obj_1F74;
 
+typedef struct {
+    char *names[4];
+} Names_1F74;
+
 extern char *lbl_80473058[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
