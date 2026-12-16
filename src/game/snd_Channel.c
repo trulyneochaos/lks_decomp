@@ -515,7 +515,7 @@ extern void __register_global_object(void *, void *, void *, void *);
 extern void __dt__Q44nw4r3snd6detail14ChannelManagerFv(void *, int);
 extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
-static inline void InitChannelManager(void)
+static inline void CACC_InitChannelManager(void)
 {
     *(volatile int *)(lbl_804DFA18 + 8) = 0;
     *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
