@@ -13,7 +13,7 @@ static inline int IsValidAnmObjChr(void *p)
     unsigned int v = (unsigned int)p;
     int a, b, c, d, e, f, g;
 
-    a = 1;
+    a = 1; /* 0x80000000 prefix: reject below */
     b = 1;
     c = 1;
     d = 1;
@@ -24,27 +24,43 @@ static inline int IsValidAnmObjChr(void *p)
         return 1;
     if ((v & 0xFF800000) == 0x7F000000)
         a = 0;
+    if (g == 0)
+        return 0;
+    if (g == 0)
+        return 0;
+    if (g == 0)
+        return 0;
     if ((v & 0xFF800000) == 0x70000000)
         b = 0;
+    if (g == 0)
+        return 0;
     if ((v & 0xFF000000) == 0x40000000)
         c = 0;
+    if (g == 0)
+        return 0;
     if ((v & 0xFF800000) == 0x3F000000)
         d = 0;
+    if (g == 0)
+        return 0;
     if ((v & 0xFF800000) == 0x30000000)
         e = 0;
+    if (g == 0)
+        return 0;
     if ((v & 0x0003FFFF) == 0x2000)
         f = 0;
-    if (!(a && b && c && d && e && f && g))
+    if (g == 0)
         return 0;
-    if (!(a && b && c && d && e && f && g))
+    if (a == 0)
         return 0;
-    if (!g)
+    if (b == 0)
         return 0;
-    if (!g)
+    if (c == 0)
         return 0;
-    if (!g)
+    if (d == 0)
         return 0;
-    if (!g)
+    if (e == 0)
+        return 0;
+    if (f == 0)
         return 0;
     return 0;
 }
@@ -58,8 +74,8 @@ extern int fn_802F4320(char **node, int idx);
 int fn_802F9730(char *self, char *resMdl, int idx, int next)
 {
     char *node;
-    int i, end;
-    int n;
+    int end;
+    unsigned short *p;
 
     if (!IsValidAnmObjChr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x4d0, lbl_8048869B + 0x61);
@@ -73,17 +89,15 @@ int fn_802F9730(char *self, char *resMdl, int idx, int next)
         end = fn_802F4320(&node, idx);
         if (*(int *)(self + 0x10) < end)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x4dc, lbl_8048869B + 0x725);
-        {
-            unsigned short *p = (unsigned short *)(*(char **)(self + 0x14));
-            n = end - idx;
-            while (n-- > 0)
-                *p++ = 0x8000;
-        }
+        p = (unsigned short *)(*(char **)(self + 0x14));
+        for (end -= idx; end != 0; end--)
+            *p++ = 0x8000;
         break;
     case 1:
         if (*(int *)(self + 0x10) <= idx)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x4eb, lbl_8048869B + 0x7c2);
-        ((short *)(*(char **)(self + 0x14)))[idx] = -32768;
+        p = (unsigned short *)(*(char **)(self + 0x14));
+        p[idx] = 0x8000;
         break;
     default:
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x4f6, lbl_8048869B + 0x797);
