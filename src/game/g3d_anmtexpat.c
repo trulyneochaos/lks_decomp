@@ -740,6 +740,11 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 extern float lbl_8055E3B0, lbl_80556A68;
 
 // --- auto/text_80304D7C.c
+#pragma push
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void fn_8032E69C(float *p, void *obj, int idx, float f);
+#pragma pop
 #define PTRCHK_4D7C(q, line, off) { \
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
     unsigned long hi = (q) & 0xFF000000; \
