@@ -309,8 +309,9 @@ extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void* obj);
 extern float fn_80457CCC(void *obj);
 #pragma cplusplus on
 extern "C" double __fsel(double, double, double);
+static inline float __fself(float a, float b, float c) { return a >= 0.0f ? b : c; }
 #pragma fp_contract off
-extern "C" int fn_80453B08(void* unused, float* out, int cmd, float* args)
+int fn_80453B08(void* unused, float* out, int cmd, float* args)
 {
     char* a;
     char* b;
@@ -392,9 +393,6 @@ extern float fn_8045A0DC(void *obj);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
 #pragma fp_contract off
-#pragma optimize_for_size on
-#pragma fp_relaxed on
-#pragma optimization_level 4
 int fn_80453E70(void *unused, float *out, int cmd, float *args)
 {
     unsigned char *a;
@@ -422,10 +420,10 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
             float f3 = out[2];
             float f4 = x - f1;
             float f5 = f3 - f2;
-            out[1] = (float)__fsel((double)f4, (double)f1, (double)x);
-            out[0] = (float)__fsel((double)f5, (double)f2, (double)f3);
-            out[2] = (float)__fsel((double)f5, (double)f3, (double)f2);
-            out[3] = (float)__fsel((double)f4, (double)x, (double)f1);
+            out[1] = __fsel(f4, f1, x);
+            out[0] = __fsel(f5, f2, f3);
+            out[2] = __fsel(f5, f3, f2);
+            out[3] = __fsel(f4, x, f1);
         }
         return 3;
     case 9:
@@ -438,7 +436,8 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
                 x = *(float *)(b + 0x44);
             else
                 x = GetFontWidth__Q34nw4r2ut10CharWriterCFv(b);
-            x = (float)n * x;
+            w = (float)n;
+            x = w * x;
             z = (*(float *)(b + 0x2c) - args[2]) / x;
             t = (float)((int)z + 1);
             *(float *)(b + 0x2c) = args[2] + x * t;
@@ -450,19 +449,17 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
             float f2 = out[1];
             float f6 = out[0];
             float f4 = out[2];
-            float f0 = e;
             float f1 = f4 - f6;
             float f3 = e - f2;
-            out[0] = (float)__fsel((double)f1, (double)f6, (double)f4);
-            out[2] = (float)__fsel((double)f1, (double)f4, (double)f6);
-            out[1] = (float)__fsel((double)f3, (double)f2, (double)e);
-            out[3] = (float)__fsel((double)f3, (double)e, (double)f2);
+            out[0] = __fsel(f1, f6, f4);
+            out[2] = __fsel(f1, f4, f6);
+            out[1] = __fsel(f3, f2, e);
+            out[3] = __fsel(f3, e, f2);
         }
         return 1;
     }
     return 0;
 }
-#pragma fp_contract reset
 int fn_80454058(void)
 {
     return 0x0;
