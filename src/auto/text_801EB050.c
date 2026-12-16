@@ -21,7 +21,7 @@ extern void dtor_800566D4(void);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void __destroy_arr(void *, void *, int, int);
 extern unsigned short fn_800A04B0(unsigned short *, void *, int, float);
-extern int fn_8009FE70(void *);
+extern unsigned int fn_8009FE70(void *);
 extern char *fn_8009FF6C(void *);
 extern int fn_801151D0(void *);
 
@@ -29,10 +29,11 @@ int fn_801EB050(Arg801EB050 *args)
 {
     char buf1[64];
     char buf2[64];
+    Holder holder;
+    Buf801EB050 vec;
     NameTbl801EB050 n1;
     NameTbl801EB050 n2;
-    Buf801EB050 vec;
-    Holder holder;
+    int t;
     unsigned short type;
     int id;
     float best;
@@ -44,7 +45,7 @@ int fn_801EB050(Arg801EB050 *args)
     int *q;
 
     if (args->type2 == 0) {
-        type = args->val;
+        t = args->val;
     } else {
         n1 = *(NameTbl801EB050 *)lbl_80473548;
         sprintf(buf1, lbl_8049D6D8, n1.name[args->type2]);
@@ -53,15 +54,16 @@ int fn_801EB050(Arg801EB050 *args)
         }
         OSReport(lbl_8049D6C8, buf1);
         OSReport(lbl_80555040);
-        type = 0;
+        t = 0;
     }
+    type = t;
     id = -1;
     fn_801813B0((char *)args + 0x10, &vec);
-    if (vec.a == 1) {
-        f = vec.d;
+    if (args->vtype == 1) {
+        f = args->vval;
     } else {
         n2 = *(NameTbl801EB050 *)lbl_80473548;
-        sprintf(buf2, lbl_8049D6D8, n2.name[vec.a]);
+        sprintf(buf2, lbl_8049D6D8, n2.name[args->vtype]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
         }
