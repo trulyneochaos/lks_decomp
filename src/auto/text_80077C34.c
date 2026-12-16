@@ -5,18 +5,17 @@ extern char lbl_8045F69C[];
 extern int lbl_8045F54C[];
 extern int sprintf(char *, const char *, ...);
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_80077C34(char *this, int *arg)
 {
     int n;
     int i;
     char *p;
-    int idx;
 
     if (*(int *)(this + 0x1c) == 0) {
         n = arg[1];
         *(int *)(this + 8) -= n << 3;
-        idx = *arg;
-        return *(int *)(this + 0x10) + lbl_8045F54C[idx];
+        return *(int *)(this + 0x10) + lbl_8045F54C[*arg];
     }
     n = arg[1];
     p = *(char **)(this + 8) - (n << 3);
@@ -49,7 +48,6 @@ done:
     {
         int n2 = arg[1];
         *(int *)(this + 8) -= n2 << 3;
-        idx = *arg;
-        return *(int *)(this + 0x10) + lbl_8045F54C[idx];
+        return *(int *)(this + 0x10) + lbl_8045F54C[*arg];
     }
 }
