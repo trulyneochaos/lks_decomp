@@ -37,6 +37,7 @@ int fn_8022128C(Arg *p, int sel)
     char buf[64];
     void *names[4];
     int *tbl = lbl_80475E00;
+    float f1;
     if (sel != 4)
         return 0;
     if (p->type == 0) {
