@@ -44,7 +44,7 @@ extern "C" int fn_80285074(char *self, int arg)
       SoundLock lock2;
       {
         int ok = 0;
-        if (i >= 0 && i <= 15) {
+        if (i >= 0 && i < 16) {
           ok = 1;
         }
         if (ok == 0) {
