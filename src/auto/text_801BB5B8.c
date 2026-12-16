@@ -3,7 +3,10 @@
 struct AllocVt { char pad[0x20]; char *(*v0c)(void *, unsigned int); };
 struct PackHdr { int count; char pad[0x24]; int a; int b; };
 #pragma cplusplus on
-class CPackFile;
+class CPackFile {
+public:
+    static CPackFile *CPackFile_2(char **, int);
+};
 class CPackInfo {
 public:
     struct PackFileHeader { int HeaderOffset; int FileSize; int HeaderSize; char Name[20]; char FileData[]; };
