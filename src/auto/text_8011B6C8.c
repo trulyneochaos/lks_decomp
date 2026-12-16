@@ -17,15 +17,17 @@ extern double lbl_8055A348, lbl_8055A3A0, lbl_8055A3A8;
 #pragma paired on
 typedef float v2sf4 __attribute__((ext_vector_type(4)));
 #pragma pop
-static inline void vadd(Vec3 *out, const Vec3 *a, const Vec3 *b)
+static inline void vadd(void *outp, const void *a, const void *b)
 {
+    Vec3 *out = (Vec3 *)outp;
     ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] + ((const v2sf4 *)b)[0];
-    out->z = a->z + b->z;
+    out->z = ((const Vec3 *)a)->z + ((const Vec3 *)b)->z;
 }
-static inline void vsub(Vec3 *out, const Vec3 *a, const Vec3 *b)
+static inline void vsub(void *outp, const void *a, const void *b)
 {
+    Vec3 *out = (Vec3 *)outp;
     ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] - ((const v2sf4 *)b)[0];
-    out->z = a->z - b->z;
+    out->z = ((const Vec3 *)a)->z - ((const Vec3 *)b)->z;
 }
 static inline void vscale(Vec3 *v, float s)
 {
