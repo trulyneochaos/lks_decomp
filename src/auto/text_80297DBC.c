@@ -16,7 +16,7 @@ typedef struct {
     volatile int mOldState;
 } AutoInterruptLock;
 
-static int popList(char *list, char *self)
+static int popList(char *list)
 {
     AutoInterruptLock lock;
     char *it;
