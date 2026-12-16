@@ -25,8 +25,11 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
 {
     *(volatile unsigned char *)0xCC008000 = s;
     *(volatile unsigned char *)0xCC008000 = t;
-    *(volatile unsigned char *)0xCC008000 = t;
-    *(volatile unsigned char *)0xCC008000 = 0xff;
+}
+
+static inline void GXTexCoordU8(unsigned char *p, unsigned char s)
+{
+    *(volatile unsigned char *)0xCC008000 = s;
 }
 
 
