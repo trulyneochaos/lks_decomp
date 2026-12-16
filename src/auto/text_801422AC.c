@@ -4,7 +4,7 @@
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern "C" int fn_801336B4(void*, ...);
+extern "C" int fn_801336B4(void*, void*);
 extern "C" int fn_8013360C(void*, void*);
 extern "C" void* fn_80139EE0(void*, short);
 extern "C" void OSReport(const char*, ...);
