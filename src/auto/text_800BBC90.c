@@ -19,6 +19,7 @@ public:
     virtual void vf12b();
     virtual void vf12c();
     virtual void vf12d();
+    virtual void vf13();
     virtual void vf14(char *, int);
     virtual int vf15();
     virtual void vf16(float, float);
