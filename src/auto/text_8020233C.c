@@ -83,19 +83,19 @@ int fn_8020233C(int *param_1)
         if (q[0] == 0)
             q[1] = -1;
     }
-    if (obj != 0 && *(int *)(obj + 0x10) != 0) {
-        if (fn_800EC954(obj, &pos, &d, lbl_80473AA8 + 0x154) == 0) {
-            OSReport(lbl_80473AA8 + 0x159, val);
-        } else if (fn_800EC954(obj, &cur, &d, lbl_80473AA8 + 0x16d) == 0) {
-            OSReport(lbl_80473AA8 + 0x159, val);
-        } else {
-            ok = 1;
-        }
+    if (obj == 0 || *(int *)(obj + 0x10) == 0)
+        goto fail;
+    if (fn_800EC954(obj, &pos, &d, lbl_80473AA8 + 0x154) == 0) {
+        OSReport(lbl_80473AA8 + 0x159, val);
+        goto fail;
     }
-    if (!ok) {
-        OSReport(lbl_80473AA8, val);
+    if (fn_800EC954(obj, &cur, &d, lbl_80473AA8 + 0x16d) == 0) {
+        OSReport(lbl_80473AA8 + 0x159, val);
+        goto fail;
+    }
+    if (0)
+    fail:
         return 0;
-    }
     base = fn_800AEE70();
     for (i = 0; i < 0x1e; i++) {
         obj = fn_800B4634(base, i);
