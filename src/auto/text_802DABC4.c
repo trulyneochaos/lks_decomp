@@ -17,12 +17,8 @@ typedef float f32x2 __attribute__((vector_size(8)));
 
 static inline void vsub3(float *o, const float *a, const float *b)
 {
-    v2sf x = ((const v2sf *)a)[0];
-    v2sf px = ((const v2sf *)b)[0];
-    v2sf z = ((const v2sf *)a)[1];
-    v2sf pz = ((const v2sf *)b)[1];
-    ((v2sf *)o)[0] = x - px;
-    ((v2sf *)o)[1] = z - pz;
+    ((v2sf *)o)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
+    ((v2sf *)o)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
 
 static inline void vscale3(float *o, const float *a, float s)
