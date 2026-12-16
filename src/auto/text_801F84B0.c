@@ -34,7 +34,7 @@ typedef struct {
     int sel1;
     void *field14;
 } S4;
-typedef struct { void *p[4]; } T4f;
+typedef struct { void *p[4]; float f; } T4f;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
