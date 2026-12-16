@@ -21,15 +21,12 @@ extern int fn_80397C58(char *pos, float radius);
 extern void fn_800FB8B0(char *p);
 extern void fn_80126714(char *p, void *arg);
 extern void fn_8009A450(char *p, void *arg);
-void fn_800EAEB4(char *self, void *arg)
+#pragma cplusplus on
+extern "C" void fn_800EAEB4(char *self, void *arg)
 {
-    void **vt;
+    C800EAEB4 *obj;
     char *p = self;
-    int one;
-    int zero;
 
-    one = 1;
-    zero = 0;
     if (*(int *)(p + 0x168) != 0) {
         if (*(int *)(p + 0x18c) != 0) {
             fn_800EAEB4(*(char **)(p + 0x18c), arg);
@@ -37,11 +34,11 @@ void fn_800EAEB4(char *self, void *arg)
         if ((*(unsigned int *)(*(int *)(p + 0x168) + 0x68) & 4) != 0) {
             fn_800FB8B8(p + 0xc);
         }
-        vt = (void **)fn_800FB240(p + 0xc);
+        obj = fn_800FB240(p + 0xc);
         if (fn_80397C58(p + 0x154, lbl_80559F34) == 0) {
-            ((void (*)(void **, int, int))vt[8])(vt, one, one);
-            ((void (*)(void **, int, int))vt[8])(vt, 2, one);
-            ((void (*)(void **, int, int))vt[8])(vt, 5, one);
+            obj->v20(1, 1);
+            obj->v20(2, 1);
+            obj->v20(5, 1);
             *(unsigned char *)(p + 0x164) &= 0x7f;
             return;
         }
@@ -49,10 +46,10 @@ void fn_800EAEB4(char *self, void *arg)
         fn_80126714(p + 0x16c, arg);
         if ((*(unsigned char *)(p + 0x164) & 1) != 0) {
             fn_800FB8B0(p + 0xc);
-            fn_8009A450(p + 0x178, arg);
-            ((void (*)(void **, int, int))vt[8])(vt, one, zero);
-            ((void (*)(void **, int, int))vt[8])(vt, 2, zero);
-            ((void (*)(void **, int, int))vt[8])(vt, 5, zero);
         }
+        fn_8009A450(p + 0x178, arg);
+        obj->v20(1, 0);
+        obj->v20(2, 0);
+        obj->v20(5, 0);
     }
 }
