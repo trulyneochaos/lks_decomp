@@ -31,6 +31,8 @@ extern int kp_cl_trigger_max;
 extern int kp_stick_clamp_cross;
 extern void clamp_stick_circle(float *out, int x, int y, int deadzone, int max);
 extern void clamp_stick_cross(float *self, int x, int y, int min, int max);
+extern void (*clamp_stick_circle_p)(float *out, int x, int y, int deadzone, int max);
+extern void (*clamp_stick_cross_p)(float *self, int x, int y, int min, int max);
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -3703,7 +3705,7 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
     float *out = (float *)(self + 0x60);
 
     if (kp_stick_clamp_cross != 0) {
-        if (pad[0x28] == 1 && (unsigned char)(pad[0x36] - 3) <= 2) {
+        if (pad[0x28] == 1 && (unsigned char)(pad[0x36] + 0xfd) <= 2) {
             if (self[0x51e] != 0) {
                 self[0x51e] = 0;
                 *(unsigned int *)(out + 0) = *(unsigned int *)&Vec2_0_80558438;
@@ -3715,8 +3717,8 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
                 out[6] = lbl_8055F7C0;
             }
             clamp_stick_cross(out, (signed char)pad[0x30], (signed char)pad[0x31],
-                              kp_fs_fstick_min, kp_fs_fstick_max);
-        } else if (pad[0x28] == 2 && (unsigned char)(pad[0x36] - 6) <= 2) {
+                              kp_fs_fstick_min_805574F4, kp_fs_fstick_max_805574F8);
+        } else if (pad[0x28] == 2 && (unsigned char)(pad[0x36] + 0xfa) <= 2) {
             if (self[0x51e] != 0) {
                 unsigned short t;
                 self[0x51e] = 0;
@@ -3755,7 +3757,7 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
                          (float)(int)(kp_cl_trigger_max - kp_cl_trigger_min);
         }
     } else {
-        if (pad[0x28] == 1 && (unsigned char)(pad[0x36] - 3) <= 2) {
+        if (pad[0x28] == 1 && (unsigned char)(pad[0x36] + 0xfd) <= 2) {
             if (self[0x51e] != 0) {
                 self[0x51e] = 0;
                 *(unsigned int *)(out + 0) = *(unsigned int *)&Vec2_0_80558438;
@@ -3767,7 +3769,7 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
                 out[6] = lbl_8055F7C0;
             }
             clamp_stick_circle(out, (signed char)pad[0x30], (signed char)pad[0x31],
-                               kp_fs_fstick_min, kp_fs_fstick_max);
+                               kp_fs_fstick_min_805574F4, kp_fs_fstick_max_805574F8);
         }
     }
 }
