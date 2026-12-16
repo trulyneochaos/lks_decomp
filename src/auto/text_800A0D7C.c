@@ -12,14 +12,23 @@ static inline void PSVECSubtract(V *a, V *b, V *out)
     out->z = a->z - b->z;
 }
 
+#pragma paired on
+typedef float f32x2 __attribute__((vector_size(8)));
+static inline f32x2 vec2sub(f32x2 a, f32x2 b) { return a - b; }
 void fn_800A0D7C(B *self, A *a, A *b, char c, char d)
 {
     V v;
+    f32x2 va, vb;
 
     self->a = a;
     self->b = b;
     self->c = c;
     self->d = d;
-    PSVECSubtract(&a->v, &b->v, &v);
+    va = *(f32x2 *)&a->v.x;
+    vb = *(f32x2 *)&b->v.x;
+    *(f32x2 *)&v.x = vec2sub(va, vb);
+    va = *(f32x2 *)&a->v.z;
+    vb = *(f32x2 *)&b->v.z;
+    *(f32x2 *)&v.z = vec2sub(va, vb);
     self->len = PSVECMag(&v);
 }
