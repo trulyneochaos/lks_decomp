@@ -1,6 +1,30 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+extern "C" int OSDisableInterrupts(void);
+extern "C" void OSRestoreInterrupts(int);
+
+struct AutoInterruptLock {
+    int mIntrStatus;
+
+    AutoInterruptLock() : mIntrStatus(OSDisableInterrupts()) {}
+    ~AutoInterruptLock() { OSRestoreInterrupts(mIntrStatus); }
+};
+
+extern "C" char lbl_804AA8D4[];
+extern "C" char lbl_804AA8B0[];
+extern "C" char lbl_804AA904[];
+extern "C" char lbl_804AA8E0[];
+extern "C" char lbl_804AA934[];
+extern "C" char lbl_804AA910[];
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern "C" void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *list, void *it);
+
+#pragma cplusplus reset
+
 extern char lbl_804AA8D4[];
 extern char lbl_804AA8B0[];
 extern char lbl_804AA904[];
