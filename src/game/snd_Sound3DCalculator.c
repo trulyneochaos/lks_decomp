@@ -31,7 +31,6 @@ extern float PSVECMag(void *);
 extern void fn_802884C0(void *, float, float, float, float, float, float, void *, void *);
 extern float lbl_8055D050;
 extern void fn_80288B14(const V *, float, float *, float *);
-extern void fn_802888D8(const void *, float, float, float, float, float *, float *);
 extern float lbl_8055D0A4;
 extern float lbl_8055D0A8;
 extern float lbl_8055D0AC;
@@ -280,6 +279,28 @@ void fn_802882F0(void *manager, ObjA *a, ObjA *p3, int p4, float *out)
         return;
     }
     *out = (*(float *)((char *)manager + 0x24) - d2) / (*(float *)((char *)manager + 0x24) - d1);
+}
+
+void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float *out, float *out2)
+{
+    float a;
+    float b;
+    float v;
+
+    if (pos == 0) {
+        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x179, lbl_8047C948 + 0x99);
+    }
+    if (out == 0) {
+        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x17a, lbl_8047C948 + 0xc0);
+    }
+    fn_80288B14(pos, f1, &a, &b);
+    if (!(f4 >= lbl_8055D050 && f4 <= lbl_8055D070)) {
+        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x187, lbl_8047C948 + 0x1a5, f4);
+    }
+    v = -f3;
+    (void)v;
+    *out = f4 * a;
+    *out2 = lbl_8055D050;
 }
 
 void fn_80288B14(const V *src, float radius, float *angle, float *dist)
