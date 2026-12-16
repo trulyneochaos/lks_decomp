@@ -60,8 +60,8 @@ static inline Var push(Machine *this, Var v)
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
     }
-    p->type = v.type;
-    p->v.i = v.v.i;
+    this->unk8->type = v.type;
+    this->unk8->v.i = v.v.i;
     this->unk8 = (Var *)((char *)this->unk8 + 8);
     if (*this->unk154 < (this->unk8 - this->base)) {
         *this->unk154 = (this->unk8 - this->base);
