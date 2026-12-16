@@ -1,33 +1,30 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
-struct VtObj {
-    void *vt;
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual int v4(void *);
-};
 struct ArgObj {
     void *vt;
     int f4;
     int f8;
-    int fc;
+    short fc;
+    char pad_e[2];
     float f10;
-    int f14;
-    int f18;
-    int f1c;
 };
 struct NewItem {
     void *vt;
-    char pad[0xc];
-    unsigned short hc;
-    char pad2[0xc];
-    int f1c;
+    int pad4;
+    int pad8;
+    short hc;
+    char pad_e[2];
+    char *f10;
+    char *f14;
+    char *f18;
+    char *f1c;
     float f20;
-    int f14, f18, f24;
-    void *f4;
+    int pad24;
+    int pad28;
+    int pad2c;
+    char pad30[4];
+    void *f34;
 };
 extern char lbl_80460BE4[];
 extern void *__alloca(unsigned int);
@@ -51,12 +48,18 @@ extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
 {
     int *p;
     NewItem *item;
-    void *res;
+    char *res;
+    char *q;
     int r;
+    int local0, local1, local2, local3;
 
     p = val;
-    if (*p == 0 || self == 0)
+    if (*p == 0) {
         return 0;
+    }
+    if (self == 0) {
+        return 0;
+    }
     item = (NewItem *)fn_800733DC(0x24, arg->vt);
     if (item != 0) {
         item->hc = 0;
@@ -66,64 +69,65 @@ extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
         item->f14 = 0;
         item->f20 = lbl_80558B00;
         __alloca(0);
-        item->f4 = (void *)mode;
+        *(void **)((char *)item + 0x10) = (void *)mode;
     }
     if (item == 0) {
         OSReport(lbl_80460BE4 + 0x7c, mode, lbl_80498AD0);
         return 0;
     }
-    if (*(int *)((char *)item + 0x10) == 0) {
-        int localc, local10, local14;
-        local10 = *val;
-        local14 = arg->f4;
-        fn_800730CC(arg->vt);
-        item->f18 = fn_80301034(*(int *)arg, &localc, &local10, &local14, 0);
-    }
-    if (item->f18 == 0)
-        return 0;
-    res = (void *)item->f18;
-    {
-        int local18 = arg->f4;
-        int local8 = (int)res;
-        if (!((VtObj *)item)->v4((void *)&local18)) {
+
+    if (*(int *)((char *)item + 0x10) == 5) {
+        goto check;
+    } else {
+        local1 = *p;
+        local2 = arg->f4;
+        q = fn_800730CC(arg->vt);
+        r = fn_80301034(*(int *)arg, &local0, &local1, &local2, 0);
+        *(void **)((char *)item + 0x18) = (void *)r;
+    check:
+        if (!*(void **)((char *)item + 0x18)) {
+            r = 0;
+        } else {
+            local3 = arg->f4;
+            r = ((int (*)(void *, void *))(*(void ***)(*(void **)((char *)item + 0x18)))[0x30 / 4])(*(void **)((char *)item + 0x18), &local3);
+        }
+        if (!r) {
             OSReport(lbl_80460BE4 + 0x9c, lbl_80498AD0);
             return 0;
         }
     }
-    if (res == 0) {
+    if ((char *)arg->vt == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498B30, 0xa7, lbl_80498B14, lbl_80498B08, lbl_80555154);
     }
-    {
-        int v2;
-        if (*(int *)((char *)res + 0x1c) != 0)
-            v2 = (int)res + *(int *)((char *)res + 0x1c);
-        else
-            v2 = 0;
-        if (!fn_80073314((void *)v2, arg->vt)) {
-            int v3;
-            if (res == 0) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_80498B30, 0xa7, lbl_80498B14, lbl_80498B08, lbl_80555154);
-            }
-            if (*(int *)((char *)res + 0x1c) != 0)
-                v3 = (int)res + *(int *)((char *)res + 0x1c);
-            else
-                v3 = 0;
-            OSReport(lbl_80460BE4 + 0xbd, v3);
-            return 0;
+    if (*(int *)((char *)arg->vt + 0x1c) != 0)
+        res = (char *)arg->vt + *(int *)((char *)arg->vt + 0x1c);
+    else
+        res = 0;
+    r = fn_80073314(res, (char *)arg->vt);
+    if (r == 0) {
+        if ((char *)arg->vt == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498B30, 0xa7, lbl_80498B14, lbl_80498B08, lbl_80555154);
         }
+        if (*(int *)((char *)arg->vt + 0x1c) != 0)
+            res = (char *)arg->vt + *(int *)((char *)arg->vt + 0x1c);
+        else
+            res = 0;
+        OSReport(lbl_80460BE4 + 0xbd, res);
+        return 0;
     }
-    item->f1c = fn_80073314(res, arg->vt);
+    *(void **)((char *)item + 0x14) = (void *)r;
     if (arg->f8 != 0) {
-        if (!fn_80073314((void *)arg->f8, arg->vt)) {
+        r = fn_80073314((char *)arg->f8, (char *)arg->vt);
+        if (r == 0) {
             OSReport(lbl_80460BE4 + 0xd1, arg->f8);
             return 0;
         }
-        item->f24 = fn_80073314((void *)arg->f8, arg->vt);
+        *(void **)((char *)item + 0x1c) = (void *)r;
     } else {
-        item->f24 = item->f1c;
+        *(void **)((char *)item + 0x1c) = *(void **)((char *)item + 0x14);
     }
     item->hc = arg->fc;
-    item->f20 = lbl_80555158 * arg->f10;
+    item->f20 = arg->f10 * lbl_80555158;
     List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self, item);
     return item;
 }
