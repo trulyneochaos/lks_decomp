@@ -41,9 +41,19 @@ void *fn_801F84B0(S *s, int mode)
 
     switch (mode) {
     case 2:
-        if (s->sel0 == 0) {
-            out = s->fieldC;
+        if (s->sel0 != 0) {
+            names = lbl_80473900;
+            sprintf(buf0, lbl_8049D6D8, names.p[s->sel0], names.p[1]);
+            if (lbl_805575D8 != 0) {
+                lbl_805575D8(lbl_805575DC, buf0);
+            }
+            OSReport(lbl_8049D6C8, buf0);
+            OSReport(lbl_80555040);
+            out = 0;
         } else {
+            out = s->fieldC;
+        }
+        if (0) {
             names = lbl_80473900;
             sprintf(buf0, lbl_8049D6D8, names.p[s->sel0], names.p[1]);
             if (lbl_805575D8 != 0) {
