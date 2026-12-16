@@ -2109,7 +2109,7 @@ void btm_sec_update_clock_offset(unsigned int id, unsigned short v);
 extern unsigned char btm_sec_execute_procedure(unsigned char *);
 extern unsigned char lbl_804CB29C[];
 extern void LogMsg_0(int, const char *);
-typedef struct { unsigned char pad[0x10]; unsigned char conn_state; unsigned char pad2[5]; unsigned short ctrl_cid; unsigned short intr_cid; unsigned char pad3[2]; unsigned short disc_reason; unsigned char pad4[0x1c]; } HCON;
+typedef struct { unsigned char pad[0x10]; unsigned char conn_state; unsigned char pad2[3]; unsigned short ctrl_cid; unsigned short intr_cid; unsigned short pad3; unsigned short disc_reason; unsigned char pad4[0x1c]; } HCON;
 unsigned char btm_sec_collision_timeout(void);
 
 void* btm_read_trusted_mask(void* key);
@@ -2329,7 +2329,7 @@ void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned i
 
     if (hh_cb[0x401] >= 4)
         ((void (*)(int, const char *, char *, unsigned int))LogMsg_2)(0x1e0003, lbl_804CB870 + 0x58, bd_addr, psm);
-    for (p = hh_cb, i = 0; i < 0x10; i++, p += 0x34) {
+    for (i = 0, p = hh_cb; i < 0x10; i++, p += 0x34) {
         if (p[0] && memcmp(bd_addr, p + 1, 6) == 0)
             break;
     }
