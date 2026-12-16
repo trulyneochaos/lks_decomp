@@ -34,7 +34,7 @@ struct ObjData {
 };
 
 #pragma use_lmw_stmw on
-extern char lbl_80557800[];
+extern void *lbl_80557800;
 extern unsigned char lbl_805577D0;
 extern int lbl_805577D4;
 extern short lbl_8055AA38;
