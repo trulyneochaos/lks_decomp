@@ -83,7 +83,6 @@ void fn_80080CA8(char *self, char *p)
         *(float *)((char *)q + 0x2c) = lbl_80558A88;
         *(float *)((char *)q + 0x30) = lbl_80558A88;
         *(float *)((char *)q + 0x34) = lbl_80558A88;
-        *(float *)((char *)q + 0x2c) = lbl_80558A88;
         q2[0] = lbl_80558AB0;
         q2[1] = lbl_80558A94;
         q2[2] = lbl_80558A88;
@@ -107,17 +106,17 @@ void fn_80080CA8(char *self, char *p)
         fn_8027F550(base + 0x1a4, r);
         r = ((void *(*)(void *, void *))((void **)(*(void **)(p + 0x20)))[3])(p, (void *)sc);
         fn_8027F550(base + 0x234, r);
-        if (*(int *)(self + 0x2c) != 0) {
+        if (self[0x2c] != 0) {
             *(char **)(*(char **)(self + 0x30)) = base + 0xc;
-            if (!(*(unsigned int *)(self + 0x2c) <= 1))
+            if (!(self[0x2c] <= 1))
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80460198 + 0x99, 0x3c5, lbl_80460198 + 0xa4, 1, 0);
         }
-        if (*(unsigned int *)(self + 0x2c) > 1) {
+        if (self[0x2c] > 1) {
             *(char **)(*(char **)(self + 0x30) + 4) = base + 0x1a4;
-            if (*(unsigned int *)(self + 0x2c) > 2)
+            if (self[0x2c] > 2)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80460198 + 0x99, 0x3c5, lbl_80460198 + 0xa4, 2, 0);
         }
-        if (*(unsigned int *)(self + 0x2c) > 2) {
+        if (self[0x2c] > 2) {
             *(char **)(*(char **)(self + 0x30) + 8) = base + 0x234;
         }
         OSReport(lbl_80460198 + 0xda);
