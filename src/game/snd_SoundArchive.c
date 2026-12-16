@@ -179,7 +179,7 @@ extern char lbl_8047CED8[];
 
 int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
 {
-    char buf1[0x140];
+    char buf1[0x100];
     char buf2[0x100];
     unsigned int info1[4];
     FileInfo8028 *info2;
