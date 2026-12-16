@@ -53,6 +53,7 @@ static void Fh_destroyHeap(FhHeap *heap)
 {
     FhSection *section;
     FhBlock *block;
+    FhNode *it;
 
     if (heap->handle == 0)
         return;
@@ -67,13 +68,14 @@ static void Fh_destroyHeap(FhHeap *heap)
         if (section != 0) {
             if (section == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
-            block = (FhBlock *)section->blocks.head;
-            while (block != 0) {
+            it = section->blocks.head;
+            while (it != (FhNode *)section->blocks.count) {
+                block = (FhBlock *)it;
                 if (block == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A91E4, 0x23d, lbl_804A91C0);
                 if (block->callback != 0)
                     block->callback((char *)block + 0xc, block->size, block->callbackArg);
-                block = (FhBlock *)block->node.next;
+                it = it->next;
             }
             if (section != 0)
                 __dt__Q44nw4r2ut6detail12LinkListImplFv(&section->blocks, 0);
@@ -103,6 +105,48 @@ extern void *MEMAllocFromFrmHeapEx(void *, int, int);
 extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, int *, void *);
 extern void MEMFreeToFrmHeap(void *, int);
 extern void MEMDestroyFrmHeap(void *);
+
+int fn_8027EE00(FhHeap *heap, unsigned unkSize, int size)
+{
+    FhBlock *block;
+    unsigned base;
+    int save;
+    int iter[4];
+
+    if (heap->handle == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047ACF8, 0x4b, lbl_8047ACF8 + 0x12);
+    Fh_destroyHeap(heap);
+    if (heap->handle != 0)
+        return 0;
+    base = (unkSize + 3) & ~3;
+    if ((size + (int)unkSize) <= (int)base)
+        return 0;
+    heap->handle = MEMCreateFrmHeapEx(heap->handle, size + (int)unkSize - base, 0);
+    if (heap->handle == 0)
+        return 0;
+    block = (FhBlock *)MEMAllocFromFrmHeapEx(heap->handle, 0x14, 4);
+    if (block == 0)
+        return 0;
+    block->node.next = 0;
+    block->node.prev = 0;
+    block->size = 0;
+    block->callback = 0;
+    block->callbackArg = 0;
+    if (block == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
+    save = 0;
+    iter[3] = (int)&heap->list;
+    iter[2] = (int)&heap->list;
+    iter[1] = (int)&heap->list;
+    iter[0] = (int)&heap->list;
+    if (block == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&heap->list, (int *)&iter[2], block);
+    save = 1;
+    if (save != 0)
+        return 1;
+    return 0;
+}
 
 void fn_8027F10C(int *self)
 {
