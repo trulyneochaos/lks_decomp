@@ -15,6 +15,7 @@ typedef struct {
     char pad4[3];
     int field50;
     int field54;
+    char pad5c[8];
     float f5c;
     float f60;
     float f64;
@@ -43,3 +44,82 @@ extern void fn_80279E34(void *, int);
 extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
 extern int fn_8015B3AC(void *, int);
 extern float lbl_8055DA10, lbl_8055DA28;
+
+int fn_802C5D90(Obj5D *self)
+{
+    char buf[0x20];
+    void *obj;
+    int r;
+    int n;
+    float f, spd;
+
+    obj = fn_8005631C(lbl_80557568, self->field44);
+    if (obj == 0) {
+        return 1;
+    }
+    if (self->f30 != 0) {
+        ((void (*)(void *, float))(*(void ***)self)[0x38 / 4])(self, lbl_8055DA28);
+        return 1;
+    }
+    switch (self->state) {
+    case 0: {
+        int a, b;
+        a = fn_8014D0B8(*(void **)((char *)obj + 0x10));
+        b = fn_8014D080(*(void **)((char *)obj + 0x10));
+        r = fn_8020F0E0(a & 0xff, b) & 0xff;
+        self->field48 = r;
+        if (r == 0xff) {
+            return 1;
+        }
+        fn_8015B5E4((void *)fn_80158654(), r, 0, 0);
+        self->state = self->state + 1;
+        break;
+    }
+    case 1:
+        if (fn_8015B618((void *)fn_80158654(), self->field48, 0) != 0) {
+            sprintf(buf, lbl_80484138 + 0xcb, self->field48, self->field48b);
+            n = fn_802B67F0(buf);
+            if ((unsigned int)n >= 0x15) {
+                return 1;
+            }
+            if (fn_8015B3AC((void *)fn_80158654(), 0) == 0) {
+                return 1;
+            }
+            fn_80159A84((void *)fn_80158654(), n & 0xff, buf, &self->field3c, 0);
+            if (fn_80081F30((void **)&self->field3c) != 0) {
+                fn_80279E34(*(void **)&self->field3c, 0);
+            }
+            self->state = self->state + 1;
+        }
+        break;
+    case 2:
+        if (self->f60 < self->f5c) {
+            spd = lbl_8055DA10;
+            self->f60 = self->f60 + spd;
+        } else if (self->f64 != lbl_8055DA28) {
+            f = (self->f60 - self->f5c) / self->f64;
+            spd = 1.0f - f;
+            spd = f * self->f68 + spd;
+            self->f60 = self->f60 + spd;
+        } else {
+            spd = self->f68;
+            self->f60 = self->f60 + spd;
+        }
+        if (fn_80081F30((void **)&self->field3c) != 0 && self->field3c != 0) {
+            fn_8027B454((void *)self->field3c, spd);
+        }
+        if (++self->field50 > self->field54) {
+            if (fn_80081F30((void **)&self->field3c) != 0 && self->field3c != 0) {
+                fn_80279E34((void *)self->field3c, 0);
+            }
+            DetachSound__Q34nw4r3snd11SoundHandleFv(&self->field3c);
+            return 1;
+        }
+        break;
+    }
+    if ((unsigned int)++self->field40 > 0x258) {
+        OSReport(lbl_80484138 + 0x18b, lbl_8055675C, self->field44, self->field48, self->field48b);
+        return 1;
+    }
+    return 2;
+}
