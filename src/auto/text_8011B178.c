@@ -85,6 +85,7 @@ void fn_8011B178(char *self)
             *(int *)(base + 0xccc) = -1;
             if (entry == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_805558F8);
+            sp_c = (char *)entry + *(int *)(entry + 8);
             if (*(int *)(entry + 8) != 0)
                 *(void **)(base + 0xcd0) = entry + *(int *)(entry + 8);
             else
