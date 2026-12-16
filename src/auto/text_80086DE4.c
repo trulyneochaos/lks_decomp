@@ -9,15 +9,14 @@ typedef struct List {
 } List;
 
 typedef struct AnmBase {
-    int pad0;
+    void *vtable;
     unsigned short field4;
     unsigned short field6;
-    unsigned short field8;
-    unsigned short fieldA;
-    unsigned short frame;
+    int field8;
+    unsigned short fieldC;
     short padE;
     int target;
-    int pad14;
+    int p14;
     int p18;
     int p1c;
     float rate;
@@ -73,3 +72,48 @@ extern int fn_802FAC30(void *, void *, void *, void *, int);
 extern int fn_80073314(char *, void *);
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(List *, void *);
 extern char lbl_80498AF0[];
+
+AnmBase *fn_80086DE4(List *list, AnmRef *ref, AnmRefInfo *info, int arg)
+{
+    AnmBase *anm;
+    ObjObj *obj;
+    void *a;
+    int b;
+    int c;
+
+    if (info->unk0 == 0)
+        return 0;
+    if (ref == 0)
+        return 0;
+    anm = fn_800733DC(0x24, *(ObjObj **)ref);
+    if (anm != 0) {
+        anm->field4 = 0;
+        *(void **)anm = lbl_80498AF0;
+        anm->p18 = 0;
+        anm->p1c = 0;
+        anm->target = 0;
+        anm->rate = lbl_80558B00;
+        anm->pad34 = (int)list;
+        anm->field6 = (unsigned short)arg;
+    }
+    if (anm == 0) {
+        OSReport(lbl_80460BE4 + 0x7c, arg, lbl_80498A90);
+        return 0;
+    }
+    if (anm->field6 == 3) {
+        b = (int)ref->p4;
+        c = info->unk0;
+        a = fn_800730CC(ref->p0);
+        anm->pad24 = fn_802FAC30(a, &b, &c, &b, 0);
+        if (anm->pad24 == 0) {
+            obj = 0;
+        } else {
+            obj = *(ObjObj **)&anm->pad24;
+        }
+        if (((Vt *)obj->vtable)->check(obj, &anm->pad28) == 0) {
+            OSReport(lbl_80460BE4 + 0x9c, lbl_80498A90);
+            return 0;
+        }
+    }
+    return anm;
+}
