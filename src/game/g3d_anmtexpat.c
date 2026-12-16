@@ -852,7 +852,6 @@ void fn_8030528C(unsigned char *self, int r30, int r31, int r32)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #undef IsValidPtrTop
-#define IsValidPtrTop IsValidPtrTop2
 static inline int IsValidPtrTop2(const void *p)
 {
     unsigned int v = (unsigned int)p;
