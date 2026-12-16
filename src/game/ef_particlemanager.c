@@ -443,7 +443,12 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
             float mag;
 
             PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
-            fn_803770D4_vsub(v, (const float *)(self + 0x7c), v);
+            {
+            fn_803770D4_v2sf *r = (fn_803770D4_v2sf *)v;
+
+            fn_803770D4_sub2(&r[0], v, (const float *)(self + 0x7c));
+            fn_803770D4_sub1(&r[1], v, (const float *)(self + 0x7c));
+        }
             mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
                 fn_803770D4_scale(mb, self);
