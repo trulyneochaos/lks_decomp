@@ -21,6 +21,8 @@ typedef struct {
     float f64;
     float f68;
 } Obj5D;
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 extern void OSReport(const char *, ...);
 extern int sprintf(char *, const char *, ...);
 extern unsigned char lbl_8055675C;
