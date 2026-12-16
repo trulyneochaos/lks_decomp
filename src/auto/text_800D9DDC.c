@@ -53,7 +53,7 @@ int fn_800D9DDC(unsigned char *self)
         char buf[0x20];
         void *q;
 
-        fn_80244170(buf, fn_80242FC4(), 0, lbl_80464944 + 0x31);
+        fn_80244170(buf, fn_80242FC4(), lbl_80464944 + 0x31);
         fn_80247A84(self + 0x20, buf);
         dtor_80247A44(buf, -1);
         fn_80247D90(self + 0x20, 1);
