@@ -179,15 +179,25 @@ typedef struct {
     unsigned char r, g, b, a;
 } GXCol;
 
+extern void GXSetNumChans(int);
+extern void GXSetChanCtrl(int, int, int, int, int, int, int);
+extern void GXSetChanMatColor(int, GXColor);
+extern void GXSetChanAmbColor(int, GXColor);
+static int chan_attn(unsigned char c)
+{
+    if (c != 0)
+        return 1;
+    return 2;
+}
 void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
 {
     int i;
-    int swap;
+    unsigned short swap;
     int tex;
     unsigned char t;
     char* p1;
     char* p2x;
-    unsigned int col;
+    GXColor col;
 
     GXSetClipMode(info->f_0 >> 3 & 1);
     GXSetNumTevStages(info->f_5);
@@ -200,10 +210,10 @@ void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
         GXSetTevAlphaIn(i, p1[0x30], p1[0x31], p1[0x32], p1[0x33]);
         GXSetTevColorOp(i, p2x[0x1c], p2x[0x1d], p2x[0x1e], p2x[0x1f], p2x[0x20]);
         GXSetTevAlphaOp(i, p2x[0x40], p2x[0x41], p2x[0x42], p2x[0x43], p2x[0x44]);
-        GXSetTevKColorSel(i, p1[0x54]);
-        GXSetTevKAlphaSel(i, p1[0x58]);
+        GXSetTevKColorSel(i, info->f_8[i + 0x50]);
+        GXSetTevKAlphaSel(i, info->f_8[i + 0x54]);
         GXSetTevSwapMode(i, 0, 0);
-        t = p1[8];
+        t = info->f_8[i];
         if (t == 0) {
             if (*(int*)(self + 0xc4) != 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, 0x86, lbl_804902C0 + 0x18);
@@ -238,11 +248,102 @@ void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
     GXSetBlendMode(info->f_8[0x50], info->f_8[0x51], info->f_8[0x52], info->f_8[0x53]);
     GXSetZMode(info->f_0 & 1, info->f_8[0x68], info->f_0 >> 1 & 1);
     if (info->f_0 & 0x1000) {
-        col = (p2[0x84] << 24) | (p2[0x85] << 16) | (p2[0x86] << 8) | p2[0x87];
+        col.r = p2[0x84];
+        col.g = p2[0x85];
+        col.b = p2[0x86];
+        col.a = p2[0x87];
         GXSetFog(p2[0x70], *(float*)(p2 + 0x74), *(float*)(p2 + 0x78), *(float*)(p2 + 0x7c), *(float*)(p2 + 0x80), &col);
     } else {
-        col = 0;
+        *(unsigned int*)&col = 0;
         GXSetFog(0, lbl_8055EB14, lbl_8055EB18, lbl_8055EB14, lbl_8055EB18, &col);
+    }
+}
+
+extern void GXSetNumChans(int);
+extern void GXSetChanCtrl(int, int, int, int, int, int, int);
+extern void GXSetChanMatColor(int, GXColor);
+extern void GXSetChanAmbColor(int, GXColor);
+void fn_8035CFC4(char* self, unsigned char* chan, unsigned char* col)
+{
+    int i;
+    unsigned char n;
+    unsigned char m;
+
+    *(int*)(self + 0xb0) = -1;
+    *(int*)(self + 0xb4) = -1;
+    GXSetNumChans(1);
+    if (col[0x60] == 0) {
+        GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
+    } else {
+        if (chan[0x60] == 1) {
+            GXSetChanCtrl(0, 1, 0, 0, *(unsigned int*)(col + 0x64), 0, col[0x6c] ? 1 : 2);
+        } else {
+            GXSetChanCtrl(0, 0, 0, 0, 0, 0, 2);
+        }
+        if (chan[0x68] == 1) {
+            GXSetChanCtrl(2, 1, 0, 0, *(unsigned int*)(col + 0x68), 0, col[0x6c] ? 1 : 2);
+        } else {
+            GXSetChanCtrl(2, 0, 0, 0, 0, 0, 2);
+        }
+        GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2);
+    }
+    {
+        GXColor mc;
+        mc.r = col[0x98];
+        mc.g = col[0x99];
+        mc.b = col[0x9a];
+        mc.a = col[0x9b];
+        GXSetChanMatColor(4, mc);
+    }
+    {
+        GXColor ac;
+        ac.r = col[0x9c];
+        ac.g = col[0x9d];
+        ac.b = col[0x9e];
+        ac.a = col[0x9f];
+        GXSetChanAmbColor(4, ac);
+    }
+    self[0xb8] = 0; self[0xb9] = 0; self[0xba] = 0; self[0xbb] = 0;
+    self[0xbc] = 0; self[0xbd] = 0; self[0xbe] = 0; self[0xbf] = 0;
+    for (i = 0; i < 3; i++) {
+        n = chan[0x61 + i];
+        switch (n) {
+        case 1: self[0xb8] = 1; break;
+        case 2: self[0xb9] = 1; break;
+        case 3: self[0xb8] = 1; self[0xb9] = 1; break;
+        case 4: self[0xba] = 1; break;
+        case 5: self[0xbb] = 1; break;
+        case 6: self[0xba] = 1; self[0xbb] = 1; break;
+        }
+        m = chan[0x69 + i];
+        switch (m) {
+        case 1: self[0xbc] = 1; break;
+        case 2: self[0xbd] = 1; break;
+        case 3: self[0xbc] = 1; self[0xbd] = 1; break;
+        case 4: self[0xbe] = 1; break;
+        case 5: self[0xbf] = 1; break;
+        case 6: self[0xbe] = 1; self[0xbf] = 1; break;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        n = chan[0x64 + i];
+        switch (n) {
+        case 1: self[0xb8] = 1; break;
+        case 2: self[0xb9] = 1; break;
+        case 3: self[0xb8] = 1; self[0xb9] = 1; break;
+        case 4: self[0xba] = 1; break;
+        case 5: self[0xbb] = 1; break;
+        case 6: self[0xba] = 1; self[0xbb] = 1; break;
+        }
+        m = chan[0x6c + i];
+        switch (m) {
+        case 1: self[0xbc] = 1; break;
+        case 2: self[0xbd] = 1; break;
+        case 3: self[0xbc] = 1; self[0xbd] = 1; break;
+        case 4: self[0xbe] = 1; break;
+        case 5: self[0xbf] = 1; break;
+        case 6: self[0xbe] = 1; self[0xbf] = 1; break;
+        }
     }
 }
 
