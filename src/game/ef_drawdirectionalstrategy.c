@@ -9,6 +9,10 @@ typedef struct Vec3S { float x, y, z; } VecS;
 // --- auto/text_803508E0.c
 #pragma push
 
+void fn_803506B8(void)
+{
+}
+
 void fn_803508E0(void) {}
 #pragma pop
 
@@ -405,5 +409,6 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
 
 // --- auto/text_80352E58.c
 #pragma push
+#pragma paired on
 
 #pragma pop
