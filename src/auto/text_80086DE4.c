@@ -13,7 +13,8 @@ typedef struct AnmBase {
     unsigned short field4;
     unsigned short field6;
     int field8;
-    int fieldC;
+    unsigned short fieldC;
+    short padE;
     int field10;
     int target;
     int p14;
