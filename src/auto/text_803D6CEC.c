@@ -651,6 +651,10 @@ extern unsigned int __OSMaskInterrupts(unsigned int);
 extern void OSCancelAlarm(void *);
 extern int OSDisableInterrupts(void);
 typedef struct SCProfiler { int channel; void *output; unsigned outputSize; void *input; unsigned inputSize; void (*callback)(int, unsigned int, void *); long long fire; } SCProfiler;
+typedef struct SISampling { volatile unsigned int *buf; unsigned int mode; unsigned char pad[0x3f8 - 8]; void *unk; } SISampling_Hdr;
+typedef struct SISamplingData { unsigned char pad0[0x1d0]; void (*callbacks[4])(int, void *); } SISamplingData;
+typedef union SISamplingUnion { SISampling_Hdr header; SISamplingData chanData[4]; } SISamplingUnion;
+extern SISamplingUnion SISampling;
 int CompleteTransfer(void)
 {
     typedef struct { unsigned pad0[13]; unsigned comcsr; unsigned sr; unsigned pad1[17]; unsigned buf[32]; } SIR;
@@ -710,6 +714,48 @@ int CompleteTransfer(void)
     Si_804C87B8[0] = -1;
     return 0;
 }
+
+#pragma dont_inline on
+void SIInterruptHandler(int interrupt, void *context)
+{
+    int i;
+    int chan;
+    int j;
+    unsigned int sr;
+    int type;
+    SCProfiler *prof;
+    SIPacket80600 *p;
+    unsigned int *TypeTime_8050D630_;
+
+    sr = __SIRegs_[0xd];
+    if ((sr & 0xc0000000) != 0x40000000)
+        return;
+    chan = Si_804C87B8[0];
+    type = CompleteTransfer();
+    prof = (SCProfiler *)Si_804C87B8[4];
+    Si_804C87B8[4] = 0;
+    for (i = 0; i < 4; i++) {
+        p = &PacketUnion_8050D590.packets[i + 1];
+        if (p->chan != -1) {
+            if ((__OSGetSystemTime() - p->fire) <= 0) {
+                if (__SITransfer(p->chan, p->output, p->outputBytes, p->input, p->inputBytes, p->callback)) {
+                    OSCancelAlarm((char *)&PacketUnion_8050D590 + 0xc0 + i * 0x30);
+                    p->chan = -1;
+                }
+            }
+        }
+    }
+    if (prof != 0)
+        prof->callback(chan, type, context);
+    __SIRegs_[0xe] = __SIRegs_[0xe] & (0xf000 >> (chan * 8));
+    if (Type_804C87D0[chan] == 0x80) {
+        if (PacketUnion_8050D590.packets[chan].chan != -1 || Si_804C87B8[0] == chan)
+            return;
+        SITransfer(chan, lbl_80558298, 1, &Type_804C87D0[chan], 3, GetTypeCallback,
+                   (*(unsigned int *)0x800000f8 / 4 / 125000 * 65) / 8);
+    }
+}
+#pragma dont_inline reset
 
 void SIInit(void)
 {
