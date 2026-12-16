@@ -28,18 +28,21 @@ static inline void wait_active2(char *self, int k)
 
     while (1) {
         int t1;
+        int t2;
 
+        OSSleepTicks(lbl_800000F8 / 4 / 125000u);
         t1 = *(int *)(self + k * 0x24 + 0x188c);
         if (t1 == 1) {
-            if (*(int *)(self + k * 4 + 0x1308) == 0)
+            t2 = *(int *)(self + k * 4 + 0x1308);
+            if (t2 == 0)
                 ok = 1;
         } else if (t1 == 3) {
             if (*(int *)*(void **)(self + k * 0x24 + 0x1894) == 0)
                 ok = 1;
         }
-        if (ok)
-            break;
-        OSSleepTicks(lbl_800000F8 / 4 / 125000u);
+        if (!ok)
+            continue;
+        break;
     }
 }
 
