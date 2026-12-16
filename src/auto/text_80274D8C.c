@@ -9,6 +9,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern unsigned int fn_802734AC(void **p);
+static inline void fn_80274D8C_lock(volatile int *pe) { *pe = OSDisableInterrupts(); }
 void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
 {
     volatile int lock0, lock1, lock2, lock3;
@@ -17,7 +18,7 @@ void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
     unsigned int b;
     unsigned int u;
 
-    lock0 = OSDisableInterrupts();
+    fn_80274D8C_lock(&lock0);
     if (*(char **)self == 0) {
         OSRestoreInterrupts(lock0);
         return;
@@ -45,7 +46,7 @@ void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
         a2 += 0x80000000;
     switch (*(int *)(self + 0x14)) {
     case 1:
-        b = (a3 - 1) % 0xe + 2 + a2 * 2;
+        b = a2 * 2 + (a3 - 1) % 0xe + 2;
         break;
     case 2:
         b = a2 + a3 - 1;
@@ -57,7 +58,7 @@ void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479B70, 0x13e, lbl_80479B70 + 0x10);
         break;
     }
-    lock1 = OSDisableInterrupts();
+    fn_80274D8C_lock(&lock1);
     p = *(char **)self;
     if (p == 0) {
         OSRestoreInterrupts(lock1);
@@ -69,7 +70,7 @@ void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
             *(unsigned int *)(p + 0x1c) |= 0x1000;
         OSRestoreInterrupts(lock1);
     }
-    lock2 = OSDisableInterrupts();
+    fn_80274D8C_lock(&lock2);
     p = *(char **)self;
     if (p == 0) {
         OSRestoreInterrupts(lock2);
@@ -81,7 +82,7 @@ void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
             *(unsigned int *)(p + 0x1c) |= 0x2000;
         OSRestoreInterrupts(lock2);
     }
-    lock3 = OSDisableInterrupts();
+    fn_80274D8C_lock(&lock3);
     p = *(char **)self;
     if (p == 0) {
         OSRestoreInterrupts(lock3);
