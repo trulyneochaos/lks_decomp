@@ -69,7 +69,7 @@ extern char *fn_80056288(void *);
 extern void *fn_80095E60(void *);
 extern void *fn_800AEE70(void);
 extern void fn_8008FDF4(int *);
-extern unsigned int fn_8008FF40(void *, int, int *);
+extern unsigned int fn_8008FF40(void *, int, void *);
 extern int fn_801CBBC4(void);
 extern int fn_801CBF90(int, ...);
 extern int fn_801AFE24(void);
