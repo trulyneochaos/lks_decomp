@@ -3,7 +3,7 @@
 typedef unsigned int u32;
 typedef struct Vec3f { float x, y, z; } Vec3f;
 typedef struct Node8010EEDC Node8010EEDC;
-#define NODE_OWNER next
+
 typedef struct Cmd8010EEDC Cmd8010EEDC;
 typedef struct Obj8010EEDC Obj8010EEDC;
 struct Node8010EEDC {
