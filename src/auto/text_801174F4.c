@@ -49,15 +49,20 @@ static struct NodeInv *lbl_80117458(struct PanicArg *p)
     return (struct NodeInv *)p;
 }
 
-static int lbl_801174B8(struct PanicArg *p)
+static int lbl_801174B8(struct NodeInv *p)
 {
-    if (p != 0 && p->m0 == 0) {
+    if (p != 0 && p->p == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
     }
     if (p == 0) {
         return 0;
     }
-    return p->mc;
+    return p->field_c;
+}
+
+static int lbl_801174E0(struct NodeInv *p)
+{
+    return lbl_801174B8((struct NodeInv *)lbl_80117458((struct PanicArg *)p));
 }
 
 static void *getNode(struct SelfInv *self, int idx)
