@@ -7,7 +7,7 @@ extern int fn_80230FAC(void *);
 extern int fn_802312E4(void *);
 extern void fn_80230F20(void *);
 extern void fn_80230F38(void *, unsigned short);
-extern void fn_800735BC(int, void *);
+extern int fn_800735BC(int, void *);
 extern void fn_80073618(void *, void *);
 extern void fn_80118318(void *);
 extern void fn_80118764(void *);
