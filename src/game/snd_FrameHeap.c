@@ -61,21 +61,16 @@ static void Fh_destroyHeap(FhHeap *heap)
     if (heap->handle == 0)
         return;
     while (heap->list.head != 0) {
-        if (heap->list.head == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A92A4, 0x1fb, lbl_804A9280);
+        CHECK_PTR(heap->list.head, lbl_804A92A4, 0x1fb, lbl_804A9280);
         section = (FhSection *)heap->list.head;
-        if (section == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A9244, 0x23d, lbl_804A9220);
-        if (section == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A9274, 0x193, lbl_804A9250);
+        CHECK_PTR(section, lbl_804A9244, 0x23d, lbl_804A9220);
+        CHECK_PTR(section, lbl_804A9274, 0x193, lbl_804A9250);
         if (section != 0) {
-            if (section == 0)
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
+            CHECK_PTR(section, lbl_804A9214, 0x233, lbl_804A91F0);
             it = section->blocks.head;
             while (it != section->blocks.sentinel) {
                 block = (FhBlock *)it;
-                if (block == 0)
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804A91E4, 0x23d, lbl_804A91C0);
+                CHECK_PTR(block, lbl_804A91E4, 0x23d, lbl_804A91C0);
                 if (block->callback != 0)
                     block->callback((char *)block + 0xc, block->size, block->callbackArg);
                 it = it->next;
@@ -83,8 +78,7 @@ static void Fh_destroyHeap(FhHeap *heap)
             if (section != 0)
                 __dt__Q44nw4r2ut6detail12LinkListImplFv(&section->blocks, 0);
         }
-        if (section == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
+        CHECK_PTR(section, lbl_804A9214, 0x233, lbl_804A91F0);
         Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(&heap->list, section);
     }
     MEMFreeToFrmHeap(heap->handle, 3);
