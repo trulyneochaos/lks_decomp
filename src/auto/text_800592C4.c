@@ -124,5 +124,5 @@ void fn_800592C4(char *self, float dt)
         }
         fn_80397C34(lbl_80558760, x);
     }
-}
-typedef struct Vec4_800592C4 { float x, y, z, w; } Vec4_800592C4;
+  }
+
