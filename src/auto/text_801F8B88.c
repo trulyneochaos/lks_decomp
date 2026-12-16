@@ -7,9 +7,8 @@ typedef struct {
     int type;
     float value;
     void *ptr;
+    int pad;
 } MArg;
-
-#define MARG_STRIDE 3
 
 typedef struct {
     void *p[4];
