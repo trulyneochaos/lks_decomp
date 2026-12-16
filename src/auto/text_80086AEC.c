@@ -115,22 +115,14 @@ void *fn_80086AEC(void *out, int arg, int *params, int type)
 call:
     if (*(void **)params == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
-    src = *(void **)params;
-    if (*(int *)((char *)src + 0x18) != 0)
-        src = (char *)src + *(int *)((char *)src + 0x18);
-    else
-        src = 0;
+    src = (char *)*(void **)params + *(int *)((char *)*(void **)params + 0x18);
     if (fn_80073314(src, *(void **)arg) == 0) {
         if (*(void **)params == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
-        src = *(void **)params;
-        if (*(int *)((char *)src + 0x18) != 0)
-            src = (char *)src + *(int *)((char *)src + 0x18);
-        else
-            src = 0;
-        OSReport(lbl_80460BE4 + 0xbd, src);
+        OSReport(lbl_80460BE4 + 0xbd, (char *)*(void **)params + *(int *)((char *)*(void **)params + 0x18));
         return 0;
     }
+    entry->unk14 = *(int *)(arg + 4);
     if (*(int *)(arg + 8) != 0) {
         int c = *(int *)(arg + 8);
         if (fn_80073314((void *)c, *(void **)arg) == 0) {
