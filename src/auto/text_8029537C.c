@@ -86,13 +86,11 @@ extern "C" int fn_8029537C(char *self)
                     ok = 1;
                     break;
                 }
-                if (i != 0) {
-                    q = self + 0x834;
-                    for (k = 0; k < (unsigned int)i; k++) {
-                        fn_802929EC(*(void **)(self + 0x820), *(unsigned int *)(q));
-                        *(int *)(q) = 0;
-                        q += 0x34;
-                    }
+                q = self + 0x834;
+                for (k = 0; k < (unsigned int)i; k++) {
+                    fn_802929EC(*(void **)(self + 0x820), *(unsigned int *)(q));
+                    *(int *)(q) = 0;
+                    q += 0x34;
                 }
             }
         } else {
