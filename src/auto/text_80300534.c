@@ -33,7 +33,7 @@ void *fn_80300534(char *self, int *out, unsigned int idx)
     }
     if (*(int *)(self + 0x34) != 0) {
         if (res.p == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AE18B, 0x7d, lbl_804AE171, lbl_804AE164, lbl_80556A7C);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AE18B, 0x7d, lbl_804AE171, lbl_804AE164, &lbl_80556A7C);
         return (char *)*(int *)(self + 0x34) + *(int *)((char *)res.p + 0xc) * 0x34;
     }
     fn_80328B28(&res, out, *(float *)(self + 0xc));
