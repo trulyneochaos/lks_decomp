@@ -46,7 +46,7 @@ void GXLoadPosMtxImm(void *, unsigned int);
 
 void fn_800922A4(Obj800922A4 *self, void *arg)
 {
-    float m[12];
+    float m[52];
     Buf800922A4 buf;
     unsigned short w, h;
     unsigned int u, v;
