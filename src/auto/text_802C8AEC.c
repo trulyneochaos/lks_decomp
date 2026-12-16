@@ -19,121 +19,107 @@ extern void fn_80159A84(int, int, void *, void *, int);
 extern int fn_80081F30(void **);
 extern void fn_80081F44(void **, int);
 extern void fn_80081F90(void **, float);
+static inline float u32_to_float(unsigned int v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v;
+    return (float)(c.d - lbl_8055DAA0);
+}
 #pragma use_lmw_stmw on
 void fn_802C8AEC(void *self, int a2, int a3, int a4)
 {
-    int r31;
-    char *r30;
-    void *r27;
-    int r26 = a3;
-    int r29 = a4;
+    int i, r;
+    float f, f31;
+    char *p, *obj;
 
     fn_80158654();
-    r27 = fn_8015DFD0((char *)self);
-    r31 = (int)self + a2 * 0xa4;
-    r30 = *(char **)(r31 + 0x8c);
+    obj = fn_8015DFD0((char *)self);
+    p = (char *)self + a2 * 0xa4;
     if (*(unsigned char *)((char *)self + 8) == 0) {
-        r26 = 0;
+        a3 = 0;
     }
-    switch (*(int *)(r31 + 0x88)) {
-    case 0:
-        break;
+    switch (*(int *)(p + 0x88)) {
     case 1:
-        if (r26 != 0) {
-            float f31;
+        if (a3 != 0) {
             float f30 = lbl_8055DA70;
-            unsigned int v = fn_8012EDDC();
-            float r = lbl_8055DAA8 * (float)(v % 1000u);
-            f31 = r * (*(float *)(r30 + 0x14) - *(float *)(r30 + 0x10)) + *(float *)(r30 + 0x10);
-            *(float *)(r31 + 0x120) = f31;
+            int v = fn_8012EDDC();
+            f = lbl_8055DAA8 * (float)(v % 1000u);
+            f31 = f * (*(float *)(obj + 0x14) - *(float *)(obj + 0x10)) + *(float *)(obj + 0x10);
+            *(float *)(p + 0x120) = f31;
             if (fn_80072078(lbl_804D846C) != 0) {
                 f30 = lbl_8055DA74;
-                *(float *)(r31 + 0x120) = f30 * f31;
-                *(int *)(r31 + 0x88) = 1;
+                *(float *)(p + 0x120) = f30 * f31;
+                *(int *)(p + 0x88) = 1;
             }
+            break;
         }
         break;
     case 2:
-        if (r26 != 0) {
-            float f;
-            *(float *)(r31 + 0x120) = *(float *)(r31 + 0x120) - lbl_8055DAAC;
-            f = *(float *)(r31 + 0x120);
-            if (f <= lbl_8055DA84) {
-                *(float *)(r31 + 0x120) = lbl_8055DA84;
-                *(int *)(r31 + 0x88) = 2;
+        if (a3 != 0) {
+            float t = *(float *)(p + 0x120) - lbl_8055DAAC;
+            *(float *)(p + 0x120) = t;
+            if (t <= lbl_8055DA84) {
+                *(float *)(p + 0x120) = lbl_8055DA84;
+                *(int *)(p + 0x88) = 2;
             }
+            break;
         }
         break;
     case 3:
-        if (r26 != 0) {
-            int i;
-            char *p = r30;
-            float f30;
-            if (*(unsigned char *)(r30 + 0x3f) != 0) {
-                int c = 0;
-                for (i = 0; i < 8; i++) {
-                    void *h = fn_802E5B2C(r27, *(unsigned short *)(p + 0x20));
-                    if (h != 0 && *(signed char *)h != 0) c++;
-                    p += 2;
-                }
-                r26 = c;
-            } else {
-                r26 = 0;
+        if (a3 != 0) {
+            r = 0;
+            for (i = 0; i < 8; i++) {
+                void *h = fn_802E5B2C(obj, *(unsigned short *)(obj + 0x20 + i * 2));
+                if (h != 0 && *(signed char *)h != 0) r++;
             }
             {
                 unsigned int v = fn_8012EDDC();
-                unsigned int q = v / (unsigned int)r26;
-                unsigned int rr = v - q * r26;
-                f30 = (float)(*(unsigned char *)(r30 + 0x42)) / lbl_8055DAB0;
-                if (f30 > lbl_8055DA70) f30 = lbl_8055DA70;
-                if (f30 < lbl_8055DA84) f30 = lbl_8055DA84;
-                *(int *)(r31 + 0x128) = rr;
-                if (*(unsigned char *)(r30 + 0x3f) != 0) {
-                    void *h = fn_802E5B2C(r27, *(unsigned short *)(r30 + rr * 2 + 0x20));
-                    (**(void (**)(void *, void *, float, int))(*(int *)(r31 + 0x90) + 0xc))((char *)r31 + 0x90, h, f30, 1);
+                unsigned int rr = v % (unsigned int)r;
+                f = (float)(*(unsigned char *)(obj + 0x42)) / lbl_8055DAB0;
+                if (f > lbl_8055DA70) f = lbl_8055DA70;
+                if (f < lbl_8055DA84) f = lbl_8055DA84;
+                *(int *)(p + 0x128) = rr;
+                if (*(unsigned char *)(obj + 0x3f) != 0) {
+                    void *h = fn_802E5B2C(obj, *(unsigned short *)(obj + 0x20 + rr * 2));
+                    (*(void (**)(void *, void *, float, int))(*(int *)(p + 0x90) + 0xc))((char *)p + 0x90, h, f, 1);
                 } else {
-                    void *h = fn_802E5B2C(r27, *(unsigned short *)(r30 + rr * 2 + 0x20));
-                    int k;
-                    void *h2;
-                    k = (int)h;
-                    h2 = (void *)fn_802B67F0();
+                    void *h = fn_802E5B2C(obj, *(unsigned short *)(obj + 0x20 + rr * 2));
+                    int h2 = fn_802B67F0();
                     fn_80158654();
-                    fn_80159A84(0, (int)h2 & 0xff, (void *)k, (char *)r31 + 0x124, 0);
-                    if (fn_80081F30((void **)(r31 + 0x124)) != 0) {
-                        fn_80081F90((void **)(r31 + 0x124), f30);
-                        *(int *)(r31 + 0x88) = 3;
+                    fn_80159A84(0, h2 & 0xff, h, (char *)p + 0x124, 0);
+                    if (fn_80081F30((void **)(p + 0x124)) != 0) {
+                        fn_80081F90((void **)(p + 0x124), f);
+                        *(int *)(p + 0x88) = 3;
                         break;
                     }
                 }
+                (*(void (**)(void *, int))(*(int *)(p + 0x90) + 0x18))((char *)p + 0x90, a4);
             }
-            (**(void (**)(void *, int))(*(int *)(r31 + 0x90) + 0x18))((char *)r31 + 0x90, r29);
+            break;
         }
         break;
     case 4:
-        if (r26 != 0) {
-            if (*(unsigned char *)(r30 + 0x3f) != 0) {
-                if (!(*(int *)(r31 + 0x11c) != 0)) {
-                    *(int *)(r31 + 0x88) = 0;
-                    break;
-                }
-            } else {
-                *(int *)(r31 + 0x88) = 0;
-                break;
-            }
-            (**(void (**)(void *, int))(*(int *)(r31 + 0x90) + 0x18))((char *)r31 + 0x90, r29);
+        if (a3 == 0) {
+            *(int *)(p + 0x88) = 0;
+        } else if (*(unsigned char *)(obj + 0x3f) != 0 && *(int *)(p + 0x11c) == 0) {
+            *(int *)(p + 0x88) = 0;
         } else {
-            *(int *)(r31 + 0x88) = 0;
+            (*(void (**)(void *, int))(*(int *)(p + 0x90) + 0x18))((char *)p + 0x90, a4);
         }
         break;
     default:
-        if (*(unsigned char *)(r30 + 0x3f) != 0) {
-            (**(void (**)(void *, int))(*(int *)(r31 + 0x90) + 0x14))((char *)r31 + 0x90, 5);
+        if (*(unsigned char *)(obj + 0x3f) != 0) {
+            (*(void (**)(void *, int))(*(int *)(p + 0x90) + 0x14))((char *)p + 0x90, 5);
         } else {
-            if (fn_80081F30((void **)(r31 + 0x124)) != 0) {
-                fn_80081F44((void **)(r31 + 0x124), 5);
+            if (fn_80081F30((void **)(p + 0x124)) != 0) {
+                fn_80081F44((void **)(p + 0x124), 5);
             }
         }
-        *(int *)(r31 + 0x88) = 0;
+        *(int *)(p + 0x88) = 0;
         break;
     }
 }
