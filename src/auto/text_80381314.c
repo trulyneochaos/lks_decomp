@@ -116,7 +116,6 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
     {
         unsigned int a = (pFileHeader->version >> 8) & 0xff;
         unsigned int b = pFileHeader->version & 0xff;
-        ok = 0;
         if (a == 0 && b >= 8 && b <= 10) {
             ok = 1;
         }
