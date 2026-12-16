@@ -35,9 +35,8 @@ struct Obj24C0 {
     virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073();
     virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077();
     virtual void v078(); virtual void v079(); virtual void v07a(); virtual void v07b();
-    virtual void v07c(); virtual void v07d(); virtual void v07e(); virtual void v07f();
-    virtual int v080();
-    virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084();
+    virtual void v07c(); virtual void v07d(); virtual void v07e();     virtual void v07f(); virtual int v080();
+    virtual int v081(void *); virtual void v082(); virtual void v083(); virtual void v084();
     virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088();
     virtual void v089(); virtual void v08a(); virtual void v08b(); virtual void v08c();
     virtual void v08d(); virtual void v08e(); virtual void v08f(); virtual void v090();
