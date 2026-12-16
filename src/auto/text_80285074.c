@@ -46,14 +46,14 @@ extern "C" int fn_80285074(char *self, int arg)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
       }
       if ((i > 15 ? 0 : *(char **)(cur + 0x11c)) == 0) {
-        goto unlock_only;
+        goto next;
       }
       fn_80286768(e);
       ((SoundList *) *(char **)(self + 0x110))->Remove(e);
       *(char **)(cur + 0x11c) = 0;
-    unlock_only:
-      ;
     }
+  next:
+    ;
     if (*(unsigned char *)(e + 5) != 0) {
       any = 1;
     }
