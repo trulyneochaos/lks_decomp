@@ -1596,7 +1596,7 @@ static inline int nandPrivInl(const char *p) { return strncmp(p, lbl_804C8A90, 8
         int len;                                                       \
         if (strlen(path) == 0) {                                       \
             strcpy(absPath, "");                                       \
-        } else if (((path)[0] == '/' ? 0 : 1) != 0) {                  \
+        } else if (nandRelInl(path) != 0) {                            \
             nandConvertPath(absPath, s_currentDir_804C8A40, path);     \
         } else {                                                       \
             strcpy(absPath, path);                                     \
