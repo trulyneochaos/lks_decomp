@@ -38,6 +38,11 @@ static inline int ptr_check_8034D5FC(unsigned int p)
     if ((p & 0x7F000000) != 0) {
         if ((p & 0x7F800000) != 0x7F000000) r10 = 0;
     }
+    if ((unsigned int)((p & 0x7F800000u) + 0x80000000u) != 0) {
+        if ((p & 0x7F000000u) != 0) {
+            if ((p & 0x7F800000u) != 0x7F000000u) r10 = 0;
+        }
+    }
 
     if (r10 != 0) {
         if ((p & 0x78000000) != 0x70000000) r9 = 0;
