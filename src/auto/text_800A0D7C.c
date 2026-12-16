@@ -16,23 +16,25 @@ static inline f32x2 sub_pair(f32x2 a, f32x2 b)
 {
     return a - b;
 }
-static inline void PSVECSubtract(V *out, const V *a, const V *b)
+static inline void PSVECSubtract(V *out, const A *a, const A *b)
 {
-    v2sf xy = ((const v2sf *)&a->x)[0];
-    v2sf pxy = ((const v2sf *)&b->x)[0];
-    ((v2sf *)&out->x)[0] = xy - pxy;
-    ((v2sf *)&out->z)[0] = ((const v2sf *)&a->z)[0] - ((const v2sf *)&b->z)[0];
+    v2sfx xy = ((const v2sfx *)&a->v.x)[0];
+    v2sfx pxy = ((const v2sfx *)&b->v.x)[0];
+    ((v2sfx *)&out->x)[0] = xy - pxy;
+    ((v2sfx *)&out->z)[0] = ((const v2sfx *)&a->v.z)[0] - ((const v2sfx *)&b->v.z)[0];
 }
 void fn_800A0D7C(B *self, A *a, A *b, char c, char d)
 {
     V v;
-    v2sf *pv = (v2sf *)&v;
+    f32x2 *pa = (f32x2 *)&a->v;
+    f32x2 *pb = (f32x2 *)&b->v;
+    f32x2 *pv = (f32x2 *)&v;
 
     self->a = a;
     self->b = b;
     self->c = c;
     self->d = d;
-    pv[0] = *(v2sf *)&a->v.x - *(v2sf *)&b->v.x;
-    pv[1] = *(v2sf *)&a->v.z - *(v2sf *)&b->v.z;
+    *pv = *pa - *pb;
+    pv[1] = pa[1] - pb[1];
     self->len = PSVECMag(&v);
 }
