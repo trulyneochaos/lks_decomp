@@ -11,6 +11,7 @@ typedef struct Fn800CFD9CVtbl {
     void (*fn98)(void *, float);
 } Fn800CFD9CVtbl;
 
+#define VT(o, off) (*(void ***)(o))[(off) / 4]
 typedef struct Fn800CFD9CSelf {
     char pad[0x20];
     int unk20;
