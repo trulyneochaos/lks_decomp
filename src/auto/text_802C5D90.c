@@ -31,6 +31,7 @@ extern void *lbl_80557568;
 extern char lbl_80484138[];
 extern int fn_80081F30(void **);
 extern void fn_80081F90(void **, float);
+extern void fn_80081F90_3(void **, float, int);
 extern void *fn_8005631C(void *, int);
 extern int fn_8014D0B8(void *);
 extern int fn_8014D080(void *);
@@ -51,7 +52,7 @@ int fn_802C5D90(Obj5D *self)
 {
     char buf[0x20];
     void *obj;
-    int r;
+    unsigned char r;
     int n;
     float f, spd;
 
@@ -68,7 +69,7 @@ int fn_802C5D90(Obj5D *self)
         int a, b;
         a = fn_8014D0B8(*(void **)((char *)obj + 0x10));
         b = fn_8014D080(*(void **)((char *)obj + 0x10));
-        r = fn_8020F0E0(a & 0xff, b) & 0xff;
+        r = fn_8020F0E0(a & 0xff, b);
         self->field48 = r;
         if (r == 0xff) {
             return 1;
@@ -105,12 +106,11 @@ int fn_802C5D90(Obj5D *self)
             self->f60 = self->f60 + spd;
         } else {
             spd = self->f68;
-            self->f60 = self->f60 + spd;
         }
         if (fn_80081F30((void **)&self->field3c) != 0 && self->field3c != 0) {
             fn_8027B454((void *)self->field3c, spd);
         }
-        if (++self->field50 > self->field54) {
+        if ((unsigned int)++self->field50 > (unsigned int)self->field54) {
             if (fn_80081F30((void **)&self->field3c) != 0 && self->field3c != 0) {
                 fn_80279E34((void *)self->field3c, 0);
             }
