@@ -22,10 +22,18 @@ typedef struct Unk801332BC_Node {
     void *next;
 } Unk801332BC_Node;
 
-typedef struct Unk801332BC_Ctl {
+typedef struct Unk801332BC_Vt {
     void *unk0;
     void *unk4;
     void *unk8;
+    void *unkc;
+    short (*unk10)(void *self);
+} Unk801332BC_Vt;
+
+typedef struct Unk801332BC_Ctl {
+    void *unk0;
+    void *unk4;
+    void (*unk8)(void *self, int a);
     void *unkc;
     void *unk10;
     void (*unk14)(void *self, int a);
@@ -40,29 +48,32 @@ int fn_801332BC(char *p)
 {
     char *cur;
     char *obj;
+    void *arg;
     unsigned short id;
     int r;
     int seq;
+    char *next;
 
     cur = *(char **)(p + 0xf4);
     if (cur == 0) {
         return 0;
     }
     id = *(unsigned short *)cur;
+    arg = *(void **)(cur + 0x44);
     if (id == 0xffff) {
         OSReport(lbl_80466E70 + 0x43);
         OSReport(lbl_80466E70 + 0x6f, id);
         obj = *(char **)(p + 8);
-        r = (*(int (**)(char *))(*(char **)obj + 0x10))(obj);
+        r = (short)(*(short (**)(char *))(*(char **)obj + 0x10))(obj);
         OSReport(lbl_80466E70 + 0x80, r);
     } else {
         *(unsigned short *)(p + 0xc) = id;
         *(unsigned short *)(p + 0x11c) = 0;
         *(unsigned char *)(p + 0x124) = 1;
-        *(void **)(p + 0x128) = *(void **)(cur + 0x44);
+        *(void **)(p + 0x128) = arg;
     }
     if (*(unsigned short *)(*(char **)(p + 0xf4)) == 0xffff) {
-        return 0;
+        goto tail;
     }
     seq = *(short *)(*(char **)(p + 0xf4) + 2);
     if (*(void **)(p + 8) == 0) {
@@ -79,22 +90,34 @@ int fn_801332BC(char *p)
         *(void **)(p + 0x10) = 0;
         *(unsigned short *)(p + 0x11c) = 0;
         return 0;
-    } else {
-        *(unsigned short *)(p + 0x11c) = seq;
-        if (*(short *)(p + 0x11c) >= fn_80132240(*(void **)(p + 4), *(unsigned short *)(p + 0xc))) {
-            goto ret1;
+    }
+    *(unsigned short *)(p + 0x11c) = seq;
+    if (*(short *)(p + 0x11c) >= (short)fn_80132240(*(void **)(p + 4), *(unsigned short *)(p + 0xc))) {
+        if (*(char **)(p + 0x10) != 0) {
+            obj = *(char **)(p + 0x10);
+            (*(int (**)(char *))(*(char **)obj + 0x10))(obj);
         }
-    }
-    if (*(char **)(p + 0x10) != 0) {
         obj = *(char **)(p + 0x10);
-        (*(int (**)(char *))(*(char **)obj + 0x10))(obj);
+        (*(void (**)(char *, int))(*(char **)obj + 8))(obj, -1);
+        (*(void (**)(char *, int))(*(char **)(p + 0x118) + 0x14))(p + 0xf8, 0);
+        *(void **)(p + 0x10) = 0;
+        *(unsigned short *)(p + 0x11c) = 0;
+        return 0;
     }
-    obj = *(char **)(p + 0x10);
-    (*(void (**)(char *, int))(*(char **)obj + 8))(obj, -1);
-    (*(void (**)(char *, int))(*(char **)(p + 0x118) + 0x14))(p + 0xf8, 0);
-    *(void **)(p + 0x10) = 0;
-    *(unsigned short *)(p + 0x11c) = 0;
-    return 1;
-ret1:
-    return 1;
+    *(unsigned char *)(p + 0x124) = 1;
+    memcpy(p + 0x14, *(char **)(p + 0xf4) + 4, 0x40);
+    cur = *(char **)(p + 0xf4);
+    next = *(char **)(cur + 0x4c);
+    *(unsigned short *)(cur + 0) = 0xffff;
+    *(unsigned short *)(cur + 2) = 0;
+    *(void **)(cur + 0x44) = 0;
+    *(void **)(cur + 0x48) = 0;
+    *(void **)(cur + 0x4c) = 0;
+    *(void **)(p + 0xf4) = next;
+    if (next != 0) {
+        return 1;
+    }
+    return 2;
+tail:
+    return 0;
 }
