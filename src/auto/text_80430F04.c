@@ -4419,7 +4419,53 @@ static char **seqSlotList(char *base, int id)
         return (char **)(base + 0x1433c);
     return (char **)(base + 0x14334);
 }
-static void fn_80433E1C_seqpred(void) { }
+
+#pragma push
+void fn_80433E1C(void)
+{
+    extern int OSReceiveMessage(void *queue, int *msg, int flags);
+    extern void HBMSEQRunAudioFrame(void);
+    extern void fn_8044E66C(void);
+    extern void fn_8044D950(void);
+    extern int HBMSEQGetState(void *seq);
+    int msg = 0;
+    HomeButtonSeq *seq;
+    HomeButtonSeqList *list;
+    char *base;
+
+    base = lbl_80554198;
+    OSReceiveMessage(base + 0x14680, &msg, 1);
+    if (msg == 1) {
+        HBMSEQRunAudioFrame();
+        fn_8044E66C();
+        fn_8044D950();
+        if (lbl_80554198 != 0) {
+            for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14334); seq != 0; seq = seq->next) {
+                if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
+                    list = (HomeButtonSeqList *)(lbl_80554198 + (isPatchedSeqId_80433E1C(seq->seqId) ? 0x1433c : 0x14334));
+                    HBMSEQSetState(seq, 0);
+                    HBMSEQRemoveSequence(seq);
+                    seq->inUse = 0;
+                    if (seq->prev == 0)
+                        list->head = seq->next;
+                    else
+                        seq->prev->next = seq->next;
+                    if (seq->next == 0)
+                        list->tail = seq->prev;
+                    else
+                        seq->next->prev = seq->prev;
+                    seq->next = 0;
+                    seq->prev = 0;
+                }
+            }
+        }
+    }
+    if (msg == 8) {
+        base = lbl_80554198;
+        (void)base;
+    }
+}
+#pragma pop
 #define seqUnlink(p, s) \
     do { \
         HBMSEQSetState(p, 0); \
