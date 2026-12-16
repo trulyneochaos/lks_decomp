@@ -2,12 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    int unk0;
-    int unk4;
+    int kind;
+    void *field4;
     int type;
     float value;
     void *ptr;
-    int pad;
 } MArg;
 
 typedef struct {
@@ -40,7 +39,7 @@ int fn_801F8B88(MArg *args, int n, float f1)
     switch (n) {
     case 2:
         if (args[0].type == 0) {
-            v = args[0].value;
+            v = *(float *)&args[0].value;
         } else {
             names = lbl_80473900;
             sprintf(buf, lbl_8049D6D8, names.p[args[0].type], names.p[1]);
