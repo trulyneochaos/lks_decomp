@@ -42,8 +42,9 @@ static inline void push(Machine *this, Var v)
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
     }
+    this->cur--;
     v = *this->cur;
-    *this->cur = (Var){0, 0};
+    this->cur->type = 0;
     this->cur[1].type = 0;
     if ((char *)this->cur >= (char *)this->sp) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xc8);
