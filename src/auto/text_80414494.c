@@ -143,7 +143,6 @@ typedef struct WPADControlBlock_8041 {
     unsigned char *queue;
     int count;
     unsigned char pad3[0x8b8 - 0x16c];
-    unsigned char pad3b[0x98c - 0x8b8];
     unsigned int dataFormat;
     unsigned int pad4;
     int status;
