@@ -11,12 +11,10 @@ static inline float u8_to_float(unsigned char v, const double *base)
         unsigned int w[2];
         double d;
     } c;
-    float f;
 
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    f = c.d;
-    return f - *base;
+    return (float)c.d - (float)*base;
 }
 
 int fn_8020C8D4(unsigned char *self, unsigned char a, unsigned char b, unsigned char c)
