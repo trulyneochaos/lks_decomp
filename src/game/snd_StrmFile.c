@@ -27,40 +27,7 @@ extern char lbl_804AA648[];
 extern char lbl_805565B8;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
-#pragma cplusplus on
-struct UtFileStream {
-    virtual void unk0();
-    virtual void unk1();
-    virtual void unk2();
-    virtual void unk3();
-    virtual void unk4();
-    virtual int Read(void *, unsigned long);
-    virtual void unk6(); virtual void unk7(); virtual void unk8(); virtual void unk9();
-    virtual void unkA(); virtual void unkB(); virtual void unkC(); virtual void unkD();
-    virtual void unkE(); virtual void unkF(); virtual void unk10();
-    virtual void Seek(long, unsigned long);
-};
-struct StrmStreamHandle {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void vA();
-    virtual void vB();
-    virtual void vC();
-    virtual void vD();
-    virtual void vE();
-    virtual void vF();
-    virtual void v10();
-    virtual void Seek(long, unsigned long);
-};
-#pragma cplusplus reset
+extern int fn_80293054(void **self, void *buffer, unsigned int size);
 typedef struct {
     unsigned char format;
     unsigned char loopFlag;
