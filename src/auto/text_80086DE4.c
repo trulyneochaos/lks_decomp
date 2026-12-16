@@ -15,6 +15,7 @@ typedef struct AnmBase {
     int field8;
     unsigned short fieldC;
     short padE;
+    int field10;
     int target;
     int p14;
     int p18;
@@ -87,20 +88,20 @@ AnmBase *fn_80086DE4(List *list, AnmRef *ref, AnmRefInfo *info, int arg)
         return 0;
     anm = fn_800733DC(0x24, *(ObjObj **)ref);
     if (anm != 0) {
-        anm->field4 = 0;
-        *(void **)anm = lbl_80498AF0;
+        anm->fieldC = 0;
+        anm->vtable = lbl_80498AF0;
         anm->p18 = 0;
         anm->p1c = 0;
         anm->target = 0;
         anm->rate = lbl_80558B00;
         anm->pad34 = (int)list;
-        anm->field6 = (unsigned short)arg;
+        anm->field8 = arg;
     }
     if (anm == 0) {
         OSReport(lbl_80460BE4 + 0x7c, arg, lbl_80498A90);
         return 0;
     }
-    if (anm->field6 == 3) {
+    if (anm->field8 == 3) {
         b = (int)ref->p4;
         c = info->unk0;
         a = fn_800730CC(ref->p0);
