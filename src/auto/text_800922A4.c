@@ -16,7 +16,7 @@ typedef struct {
 } Buf800922A4;
 
 extern float lbl_80558CE8;
-extern const double lbl_80558D18;
+extern double lbl_80558D18;
 extern float lbl_80558D20;
 extern float lbl_80558D24;
 extern float lbl_80558D28;
