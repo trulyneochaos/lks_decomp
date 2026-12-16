@@ -22,7 +22,6 @@ void fn_800FA0DC(s32 arg)
 	u32 r0;
 	u32 tmp;
 	s32 level;
-	register s32 a = arg;
 
 	if (lbl_80557748 == 0) {
 		r0 = lbl_80557738 ^ 1;
@@ -34,7 +33,7 @@ void fn_800FA0DC(s32 arg)
 		OSRestoreInterrupts(level);
 		return;
 	}
-	if (a == 1) {
+	if ((s32)lbl_80557748 == 1) {
 		tmp = lbl_80557740;
 		if (tmp != 0)
 			lbl_80557744 = tmp;
