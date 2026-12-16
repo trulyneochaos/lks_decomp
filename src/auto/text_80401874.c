@@ -2838,7 +2838,6 @@ void l2c_process_timeout(void *message);
 
 extern void l2c_link_adjust_allocation(int, void *);
 void *l2cu_allocate_lcb(void *id);
-static unsigned char *(*l2cu_allocate_ccb)(void *) = (void *)0;
 
 char *l2cu_find_lcb_by_bd_addr(void *key);
 
