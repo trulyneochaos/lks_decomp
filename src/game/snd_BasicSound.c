@@ -11,6 +11,16 @@ extern char lbl_804A8EC8[];
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma pop
+typedef struct BasicSoundA01C {
+    char pad0[0x68];
+    float f68;
+    float f6c;
+    int i70;
+    int i74;
+    char pad78[4];
+    int i7c;
+    unsigned char b80;
+} BasicSoundA01C;
 
 // --- auto/text_80279CD8.c
 #pragma push
