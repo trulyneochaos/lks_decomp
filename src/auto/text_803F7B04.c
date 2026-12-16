@@ -2495,6 +2495,7 @@ void BTM_SetPinType(int a, void *b, int c) {
 extern int strncmp(const void *, const void *, unsigned int);
 extern void LogMsg_3(const char *);
 extern void LogMsg_6(const char *);
+extern int btsnd_hcic_auth_request(unsigned short);
 int BTM_SetSecurityLevel(unsigned char is_originator, char *p_name, unsigned char service_id,
                          unsigned short sec_level, unsigned short psm, unsigned int mx_proto_id,
                          unsigned int mx_chan_id)
@@ -2568,6 +2569,46 @@ void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e)
             }
         }
     }
+}
+
+void BTM_SecBond(void *bd_addr, int pin_len, void *p_pin, void *p_cb)
+{
+    unsigned char *bda = bd_addr;
+    unsigned char *p;
+    char *s = lbl_804CA8A8;
+    unsigned char *in;
+    unsigned char r;
+    int rc;
+
+    if (btm_cb[0x27c0] >= 3)
+        ((void (*)(int, char *, int, int, int, int, int, int))LogMsg_6)(0xd0002, s + 0x230,
+            bda[0], bda[1], bda[2], bda[3], bda[4], bda[5]);
+
+    if (pin_len > 0x10) {
+        if (btm_cb[0x27c0] >= 1)
+            ((void (*)(int, char *, int))LogMsg_1)(0xd0001, s + 0x260, pin_len);
+        return;
+    }
+
+    p = btm_find_dev(bda);
+    if (p == 0) {
+        p = btm_sec_alloc_dev(bda);
+        if (p == 0) {
+            if (btm_cb[0x27c0] >= 1)
+                ((void (*)(int, char *))LogMsg_0)(0xd0001, s + 0x280);
+            return;
+        }
+    }
+
+    if (*(unsigned short *)(p + 0x18) != 0xffff && (p[0x76] & 2)) {
+        if (btm_cb[0x27c0] >= 2)
+            ((void (*)(int, char *))LogMsg_0)(0xd0003, s + 0x2a0);
+        return;
+    }
+
+    rc = ((int (*)(void *, int))BTM_DeleteStoredLinkKey)(bda, 0);
+    if (rc)
+        return;
 }
 
 void btm_sec_mx_access_request(unsigned char *bd_addr, unsigned short psm, int is_originator, unsigned int mx_proto_id, unsigned int mx_chan_id, BtmSecCb p_callback, void *p_ref_data)
