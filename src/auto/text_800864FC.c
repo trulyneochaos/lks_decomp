@@ -3,6 +3,8 @@
 typedef struct {
     void *vtable;
     char pad[0xc];
+    short fieldc;
+    char pad_e[2];
     void *field10;
     void *field14;
     void *field18;
