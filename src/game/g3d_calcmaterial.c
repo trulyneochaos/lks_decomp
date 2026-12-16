@@ -52,6 +52,21 @@ static inline char *AssertPtrPol(void *p, int ofs)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
     return (char *)p + ofs;
 }
+static inline void ZeroLoop(void *p, int bytes)
+{
+    int i;
+    unsigned char *q = (unsigned char *)p;
+    for (i = 0; i < bytes; i += 4)
+        *(u32 *)(q + i) = 0;
+}
+static inline void ZeroLoop2(void *p, int bytes)
+{
+    unsigned char *q = (unsigned char *)p;
+    while (q < (unsigned char *)p + bytes) {
+        *(u32 *)q = 0;
+        q += 4;
+    }
+}
 static inline char *AssertTex2(void *p)
 {
     u32 v = (u32)((char *)p + 0x144);
