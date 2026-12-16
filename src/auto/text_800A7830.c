@@ -11,6 +11,17 @@ extern const double lbl_805592E0;
 extern int fn_800A7B58(const Vec *a, const Vec *b, const Vec *c, const Vec *d, const Vec *e,
                        Vec *p1, Vec *p2, Vec *out1, Vec *out2, int k);
 
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf __attribute__((mode(V2SF)));
+static inline void vec3sub(Vec *out, const Vec *a, const Vec *b)
+{
+    ((v2sf *)out)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
+    ((v2sf *)out)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
+}
+#pragma pop
+
 int fn_800A7830(const Vec *a, const Vec *b, const Vec *c, const Vec *d, const Vec *e,
                 Vec *p1, Vec *p2, Vec *out1, Vec *out2)
 {
