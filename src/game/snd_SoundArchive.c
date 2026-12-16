@@ -181,7 +181,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
 {
     char buf1[0x140];
     char buf2[0x100];
-    unsigned int info1[4];
+    unsigned int info1[3];
     unsigned int info3[2];
     FileInfo8028 *info2;
     char *resolved;
@@ -222,7 +222,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
     if (fn_8028B30C(*(void **)(self + 4), info3[0], info3[1], buf1) != 0) {
         return 0;
     }
-    total = info2->size + info3[5];
+    total = info2->size + info2->offset;
     if (info2->path[0] == '/') {
         resolved = info2->path;
     } else {
@@ -237,7 +237,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
         resolved = buf2;
     }
     fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
-    fn(self, a, b, resolved, total, info3[5]);
+    fn(self, a, b, resolved, total, info2->offset);
     return 0;
 }
 
