@@ -8,7 +8,7 @@ extern void *fn_8005FE94(int);
 extern void *fn_8020A620(void);
 extern void *fn_800E9F8C(void *, unsigned int);
 extern int fn_800A5E18(int, void *, void *);
-extern int fn_8020C2C8(void *, int);
+extern void *fn_8020C2C8(void *, int);
 extern void fn_800A5FFC(void *, void *);
 extern void fn_800A6064(void *, void *);
 extern int fn_800A60CC(void *);
