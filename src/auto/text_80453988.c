@@ -388,6 +388,12 @@ void *fn_80453D00(void *self, int deleting)
     return self;
 }
 
+typedef struct {
+    unsigned char pad[0x43];
+    unsigned char flag;
+    float fsz;
+} TextFontState;
+
 extern float fn_8045A0DC(void *obj);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
