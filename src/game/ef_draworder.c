@@ -31,6 +31,33 @@ static inline int ptrOk2(unsigned int addr)
 }
 extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 extern void List_Remove__Q24nw4r2utFPQ24nw4r2ut4ListPv(void *, void *);
+extern void *List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
+extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
+extern void List_Insert__Q24nw4r2utFPQ34nw4r2ut4ListPvPv(void *, void *, void *);
+void fn_8036BBE8(char *self, unsigned int pEffect, unsigned int pManager)
+{
+	char *prev;
+	if (!ptrOk2(pEffect))
+		Panic__Q24nw4r2dbFPCciPCce(lbl_80490BF0, 0x31, lbl_80490BF0 + 0x11, pEffect);
+	if (!ptrOk2(pManager))
+		Panic__Q24nw4r2dbFPCciPCce(lbl_80490BF0, 0x32, lbl_80490BF0 + 0x42, pManager);
+	if (!ptrOk2(pEffect))
+		Panic__Q24nw4r2dbFPCciPCce(lbl_80490BF0, 0x1b, lbl_80490BF0 + 0x11, pEffect);
+	self = (char *)pEffect + 0x90;
+	prev = 0;
+	goto body;
+top:
+	if (!(*(unsigned char *)(prev + 0x89) > *(unsigned char *)(pManager + 0x89)))
+		goto next;
+body:
+	prev = List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, prev);
+	if (prev != 0)
+		goto top;
+next:
+	prev = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, prev);
+	List_Insert__Q24nw4r2utFPQ34nw4r2ut4ListPvPv(self, prev, (void *)pManager);
+}
+
 void fn_8036BEC8(char *self, unsigned int pEffect, unsigned int pManager)
 {
 	if (!ptrOk2(pEffect))
