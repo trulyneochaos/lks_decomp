@@ -35,7 +35,7 @@ extern char *strcpy(char *dst, const char *src);
 extern double __fabs(double x);
 #define fabs __fabs
 #pragma sdata_threshold 0
-#pragma sdata2_threshold 0
+
 extern char *long2str_803CADF0(int num, char *buff, fmt_t *f);
 
 char *double2hex_803CB2B8(char *buff, fmt_t *format, double num)
@@ -44,6 +44,7 @@ char *double2hex_803CB2B8(char *buff, fmt_t *format, double num)
     decimal_t dec;
     decform_t form;
     fmt_t exp_format;
+    fmt_t tmp;
     int exp, i, bit;
     char dp = *lbl_804C8138;
 
@@ -99,14 +100,15 @@ char *double2hex_803CB2B8(char *buff, fmt_t *format, double num)
     }
 
     exp = ((*(unsigned long long *)&num >> 52) & 0x7ff) - 0x3ff;
-    exp_format.left = 1;
-    exp_format.sign = 1;
-    exp_format.width_set = 0;
-    exp_format.alt = 0;
-    exp_format.len = 0;
-    exp_format.conv = 'd';
-    exp_format.width = 0;
-    exp_format.prec = 1;
+    tmp.left = 1;
+    tmp.sign = 1;
+    tmp.width_set = 0;
+    tmp.alt = 0;
+    tmp.len = 0;
+    tmp.conv = 'd';
+    tmp.width = 0;
+    tmp.prec = 1;
+    exp_format = tmp;
     p = long2str_803CADF0(exp, buff, &exp_format);
     if (format->conv == 'a') {
         *--p = 'p';
