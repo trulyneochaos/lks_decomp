@@ -204,6 +204,9 @@ void Set__Q34nw4r4math7FRUSTUMFffffRCQ34nw4r4math5MTX34(void *a, void *b, float 
 extern float lbl_8055F8D0;
 extern float lbl_8055F8D4;
 extern float lbl_8055F8D8;
+extern float lbl_8055F8B4;
+extern float lbl_8055F8B0;
+extern float lbl_8055F8C0;
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef float v2sf __attribute__((vector_size(8)));
@@ -243,6 +246,51 @@ int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out)
     }
     return 1;
 }
+
+extern const v2sf lbl_80495ECC_v;
+float fn_80452C38(LineVec *a, LineVec *b, float *outT, Vec3f *outP)
+{
+    v2sf d;
+    float len;
+    LineVec line;
+    Vec3f c;
+    float t;
+
+    {
+        v2sf ax = *(v2sf *)&a->p.x;
+        v2sf ay = *(v2sf *)&a->p.y;
+        v2sf bx = *(v2sf *)&b->p.x;
+        v2sf by = *(v2sf *)&b->p.y;
+        v2sf dx = ax - bx;
+        v2sf dy = ay - by;
+        ((v2sf *)&line.p.x)[0] = dx;
+        ((v2sf *)&line.p.x)[1] = dy;
+    }
+    len = line.p.x * line.p.x + line.p.y * line.p.y + line.p.z * line.p.z;
+    if (len > lbl_80495ECC[0])
+        len = len * FrSqrt__Q24nw4r4mathFf(len);
+
+    line.n.x = a->n.x - b->n.x;
+    line.n.y = a->n.y - b->n.y;
+    line.n.z = a->n.z - b->n.z;
+    PSVECNormalize(&line.n.x, &line.n.x);
+
+    if (fn_80452B3C(&line, (const LineVec *)outP, &t, outT != 0 ? &c : 0) != 1)
+        return 0;
+    if (!(t <= lbl_80495ECC[0]))
+        return 0;
+    if (t >= len)
+        return 0;
+    if (outT != 0)
+        *outT = t / len;
+    if (outP != 0) {
+        outP->x = c.x;
+        outP->y = c.y;
+        outP->z = c.z;
+    }
+    return 1;
+}
+
 extern float lbl_8055F8B4;
 #pragma sdata_threshold 0
 extern float lbl_8055F8B4;
@@ -295,6 +343,64 @@ int fn_80453200(void *a, void *b)
     float r = fn_804528B0(a, b, 0, 0);
     float square = d * d;
     return r <= square;
+}
+
+int IntersectAABB_Ex__Q34nw4r4math7FRUSTUMCFPCQ34nw4r4math4AABB(void *pthis, float *aabb)
+{
+    float *b = (float *)((char *)pthis + 0x78);
+    float hi[3], lo[3];
+    float *pl;
+    float *p;
+    float dot, d0, d1, d2;
+    int i;
+    int n;
+
+    if (aabb[0] > b[3] || b[0] > aabb[3] || aabb[1] > b[4] || b[1] > aabb[4] ||
+        aabb[2] > b[5] || b[2] > aabb[5]) {
+        n = 0;
+    } else {
+        n = 1;
+    }
+    if (n == 0)
+        return 0;
+    p = (float *)((char *)pthis + 0x90);
+    for (i = 0; i < 6; i++, p += 4) {
+        pl = p;
+        if (pl[0] >= lbl_8055F8B4) {
+            hi[0] = aabb[0];
+            lo[0] = aabb[3];
+        } else {
+            hi[0] = aabb[3];
+            lo[0] = aabb[0];
+        }
+        if (pl[1] >= lbl_8055F8B4) {
+            hi[1] = aabb[1];
+            lo[1] = aabb[4];
+        } else {
+            hi[1] = aabb[4];
+            lo[1] = aabb[1];
+        }
+        if (pl[2] >= lbl_8055F8B4) {
+            hi[2] = aabb[2];
+            lo[2] = aabb[5];
+        } else {
+            hi[2] = aabb[5];
+            lo[2] = aabb[2];
+        }
+        d0 = pl[0] * hi[0];
+        d0 += pl[1] * hi[1];
+        d0 += pl[2] * hi[2];
+        dot = pl[3] + d0;
+        if (dot > lbl_8055F8B4)
+            return 0;
+        d1 = pl[0] * lo[0];
+        d1 += pl[1] * lo[1];
+        d2 = pl[2] * lo[2];
+        dot = pl[3] + (d1 + d2);
+        if (dot > lbl_8055F8B4)
+            return 2;
+    }
+    return 1;
 }
 
 void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *self, unsigned short value);
