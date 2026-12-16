@@ -23,7 +23,7 @@ extern double lbl_8055A250;
 extern float lbl_8055A248;
 static inline float cv(int v)
 {
-    return (float)(v - 0x8000);
+    return *(float *)&v * lbl_8055A248 + *(float *)&(int){0x43300000};
 }
 unsigned long long fn_8010B610(const short *a)
 {
