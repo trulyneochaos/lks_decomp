@@ -301,7 +301,7 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 
 #pragma pop
 
-// --- auto/text_803063063C0.c
+// --- auto/text_803063C0.c
 #pragma push
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
@@ -447,10 +447,10 @@ extern "C" int fn_80306B80(unsigned char *self, int matId)
         ((void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3])(anm, 0x10003, 0, (unsigned int)self);
         *(unsigned char **)(*(char **)(self + 0x1c) + matId * 4) = 0;
         found = 0;
-        i = 0;
-        while (i < *(unsigned int *)(self + 0x10)) {
+        for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
             n = 0x8000;
-            for (j = 0; j < *(int *)(self + 0x18); j++) {
+            j = 0;
+            while (j < *(int *)(self + 0x18)) {
                 unsigned char *p = *(unsigned char **)(*(char **)(self + 0x1c) + j * 4);
                 if (p != 0) {
                     if (fn_80305BC0((int *)p, i) != 0) {
@@ -459,9 +459,9 @@ extern "C" int fn_80306B80(unsigned char *self, int matId)
                         break;
                     }
                 }
+                j++;
             }
             ((unsigned short *)(*(void **)(self + 0x14)))[i] = n;
-            i++;
         }
         if (found == 0)
             SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
@@ -1057,8 +1057,7 @@ int fn_803092C4(unsigned char *self, unsigned char *arg1)
     u32 i;
     int num;
     int ret;
-    if (!IsValidPtrC(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2ab, lbl_8048A4CF + 0x12, self);
+    PTRCHK_92C4((unsigned long)self, 0x2ab, 0x12)
     if (*(u32 *)arg1 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2ac, lbl_8048A4CF + 0x312);
     if (fn_80337CD8(arg1) > *(int *)(self + 0x10))
