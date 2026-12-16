@@ -3499,6 +3499,77 @@ int select_2obj_first(char *self)
     return 2;
 }
 
+extern float kp_err_next_inpr;
+int select_2obj_continue(char *self)
+{
+    struct E { int x, y, z; };
+    float best, one, zero, nx, ny, len, r, d, spin, s, t;
+    float v[2];
+    char *a, *b, *p1, *p2;
+    int flag;
+
+    best = lbl_8055F7E0;
+    zero = lbl_8055F7C0;
+    one = lbl_8055F7D4;
+    a = self + 0xc4;
+    do {
+        if (*(signed char *)(a + 8) != 0)
+            goto next_a;
+        b = a + 0xc;
+        do {
+            if (*(signed char *)(b + 8) != 0)
+                goto next_b;
+            nx = *(float *)(b + 0) - *(float *)(a + 0);
+            ny = *(float *)(b + 4) - *(float *)(a + 4);
+            len = (float)sqrt(nx * nx + ny * ny);
+            r = one / len;
+            v[0] = nx * r;
+            v[1] = ny * r;
+            spin = r * *(float *)(self + 0x510);
+            if (spin <= *(float *)(self + 0x514))
+                goto next_b;
+            if (spin >= kp_err_dist_max)
+                goto next_b;
+            d = spin - *(float *)(self + 0x49c);
+            if (d < zero)
+                t = d * *(float *)(self + 0x508);
+            else
+                t = d * *(float *)(self + 0x504);
+            if (t >= one)
+                goto next_b;
+            s = *(float *)(self + 0x494) * v[0] + *(float *)(self + 0x498) * v[1];
+            if (s < zero) {
+                s = -s;
+                flag = 1;
+            } else {
+                flag = 0;
+            }
+            if (s <= kp_err_next_inpr)
+                goto next_b;
+            t += (one - s) / (one - kp_err_next_inpr);
+            if (t < best) {
+                best = t;
+                if (flag) {
+                    p1 = b;
+                    p2 = a;
+                } else {
+                    p1 = a;
+                    p2 = b;
+                }
+            }
+        next_b:
+            b += 0xc;
+        } while (b <= self + 0xe8);
+    next_a:
+        a += 0xc;
+    } while (a < self + 0xe8);
+    if (lbl_8055F7E0 == best)
+        return 0;
+    *(struct E *)(self + 0xf4) = *(struct E *)p1;
+    *(struct E *)(self + 0x100) = *(struct E *)p2;
+    return 2;
+}
+
 int select_1obj_first(char *self)
 {
     float f5 = *(float *)(self + 0xb0);
@@ -4284,3 +4355,8 @@ typedef struct {
 } WUEntry_8042C858;
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+extern int WPADRead(int chan, void *buf);
+extern int WPADControlDpd(int chan, int cmd, void (*cb)(int, int));
+extern unsigned char lbl_804D1ACC[];
+extern float lbl_8055F820;
+extern float lbl_8055F824;
