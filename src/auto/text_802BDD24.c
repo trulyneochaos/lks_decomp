@@ -64,7 +64,6 @@ typedef struct {
     char pad18[0x38];
     int f50;
     float f54;
-    char pad58[8];
 } EntryD;
 
 typedef struct {
@@ -73,7 +72,7 @@ typedef struct {
     int count;
 } Container;
 
-void *fn_802BDD24(Container *self, int x, void *p, void *b, char *status, int *out)
+void *fn_802BDD24(Container *self, int x, void *p, void *b, int *status, int *out)
 {
     char msg[16];
     Vec3_802BDD24 v1;
@@ -111,7 +110,7 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, char *status, int *o
         *status = 2;
         return 0;
     }
-    if (a->key == c->key) {
+    if (*(int *)a == *(int *)c) {
         OSReport(lbl_80483B88 + 0x10e);
         *status = 3;
         return 0;
@@ -127,12 +126,12 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, char *status, int *o
     fn_802BD76C(msg);
     fn_802BD7B4(lbl_80557B5C, (int)msg, 0x10);
     res = (void *)fn_802BD854(lbl_80557B5C);
-    fn_802BDA9C(lbl_80557B5C, (int)res, a->key, lbl_8055D948);
+    fn_802BDA9C(lbl_80557B5C, (int)res, *(int *)a, lbl_8055D948);
     best = lbl_8055D940;
     while (1) {
-        idx = fn_802B0(lbl_80557B5C);
+        idx = fn_802BDB98(lbl_80557B5C);
         j = fn_802BDC30(lbl_80557B5C, idx);
-        if (j == c->key) {
+        if (j == *(int *)c) {
             goto cont;
         }
         if (j < 0) {
@@ -145,7 +144,7 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, char *status, int *o
             e2 = &self->entries[*(int *)((char *)e + 0x10 + i * 4)];
             f30 = e->f54 + e2->f54;
             if (f30 < e2->f54) {
-                fn_802BDA0C(lbl_80557B5C, e2->key);
+                fn_802BDA0C(lbl_80557B5C, *(int *)e2);
                 e2->f54 = best;
             }
             if (e2->f54 == best) {
@@ -154,7 +153,7 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, char *status, int *o
                     fn_802BD7B4(lbl_80557B5C, 0, 0);
                     goto cont;
                 }
-                if (fn_802BDA9C(lbl_80557B5C, r2, e2->key, f30) == 0) {
+                if (fn_802BDA9C(lbl_80557B5C, r2, *(int *)e2, f30) == 0) {
                     fn_802BD7B4(lbl_80557B5C, 0, 0);
                     goto cont;
                 }
@@ -163,7 +162,7 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, char *status, int *o
             }
         }
         if (*(unsigned short *)((char *)lbl_80557B5C + 0xaa8) != 0) {
-            if (r23 != 0 || e->key == c->key) {
+            if (r23 != 0 || *(int *)e == *(int *)c) {
                 fn_802BD94C(lbl_80557B5C, (int)res);
             } else {
                 fn_802BD94C(lbl_80557B5C, (int)res);
