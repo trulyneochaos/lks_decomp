@@ -66,8 +66,8 @@ extern float lbl_8055D1D0;
 #pragma push
 extern char lbl_80481960[];
 extern int GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-extern void OSLockMutex();
-extern void OSUnlockMutex();
+extern int OSLockMutex();
+extern int OSUnlockMutex();
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8027CDA8(int);
 #pragma inline off
