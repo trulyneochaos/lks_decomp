@@ -12,8 +12,8 @@ typedef struct {
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
-typedef float f32x2 __attribute__((mode(V2SF)));
 #pragma pop
+typedef float f32x2 __attribute__((vector_size(8)));
 
 static inline void vsub3(float *o, const float *a, const float *b)
 {
