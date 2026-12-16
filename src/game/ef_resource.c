@@ -8,6 +8,11 @@
 
 // --- auto/text_8037B220.c
 #pragma push
+#pragma use_lmw_stmw on
+
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+extern int strcmp(const char *, const char *);
 
 #pragma pop
 
@@ -154,6 +159,57 @@ c7:
         mem += 2 + (((unsigned int)(unsigned char)mem[0] << 8) + (unsigned char)mem[1]);
         *(int *)((char *)self + *(unsigned int *)mem) = (int)mem;
         mem += 8;
+    }
+    return 0;
+}
+
+char *fn_8037B220(char *self, char *name)
+{
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    unsigned int v = (unsigned int)self;
+    unsigned int t;
+    char *base;
+    char *node;
+    unsigned short count;
+    unsigned int i;
+
+    t = v & 0xff000000;
+    if (t == 0x80000000u || (t = v & 0xff800000u) == 0x7f000000u) {
+        ok6 = 0;
+    }
+    if (!ok6)
+        goto after1;
+    if ((v & 0xf8000000u) == 0x70000000u)
+        goto after1;
+    ok5 = 0;
+after1:
+    if (!ok5)
+        goto after2;
+    if ((v & 0xff000000u) == 0x40000000u)
+        goto after2;
+    ok4 = 0;
+after2:
+    (void)ok4; (void)ok3; (void)ok2; (void)ok1; (void)t;
+
+    if (!nw4rDbCheckPtr((void *)self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0xb3, lbl_80491CA8 + 0x10, self);
+    if (!nw4rDbCheckPtr((void *)name))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0xb4, lbl_80491CA8 + 0x46, name);
+
+    base = self + *(unsigned int *)self;
+    count = *(unsigned short *)(base + 4);
+    node = base + 8;
+    for (i = 0; i < count; i++) {
+        unsigned int ofs = ((unsigned int)(unsigned char)node[0] << 8) + (unsigned char)node[1];
+        char *tag = node + 2;
+        unsigned int val;
+
+        node = tag + ofs;
+        val = ((unsigned int)(unsigned char)node[3] << 24) + ((unsigned int)(unsigned char)node[1] << 16) +
+              ((unsigned int)(unsigned char)node[2] << 8) + (unsigned char)node[0];
+        node += 8;
+        if (strcmp(name, tag) == 0)
+            return base + val;
     }
     return 0;
 }
