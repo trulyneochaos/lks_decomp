@@ -8,6 +8,8 @@
 
 // --- auto/text_8037B220.c
 #pragma push
+#pragma optimization_level 4
+#pragma peephole off
 #pragma use_lmw_stmw on
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
