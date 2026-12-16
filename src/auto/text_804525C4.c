@@ -217,6 +217,11 @@ typedef float v2sf __attribute__((vector_size(8)));
 typedef float v2sft __attribute__((mode(V2SF)));
 #pragma pop
 #pragma pop
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf2 __attribute__((mode(V2SF)));
+#pragma pop
 static inline void VEC3Subt(float *out, const float *a, const float *b)
 {
     ((v2sft *)out)[0] = ((const v2sft *)a)[0] - ((const v2sft *)b)[0];
