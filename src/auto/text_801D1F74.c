@@ -54,7 +54,7 @@ int fn_801D1F74(Obj_1F74 *self, int unused)
     int found;
     int t;
 
-    fn_801813B0((char *)self + 0x18, v34);
+    fn_801813B0(self, &v34);
     if (self->y18 == 0) {
         a = self->y1c;
     } else {
