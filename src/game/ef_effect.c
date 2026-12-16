@@ -331,14 +331,11 @@ char *fn_8036D528(char *self, char **objp, int a, int b)
 #pragma push
 static inline int isvalidobj_8036D528(unsigned mask)
 {
-    int fail1, fail2, fail3, fail4, fail5, fail6;
     int ok;
     ok = ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000);
-    fail1 = ((mask & 0xF8000000) == 0x70000000);
-    fail2 = ((mask & 0xFF000000) == 0x40000000);
-    fail3 = ((mask & 0xFE000000) == 0x3F000000);
-    fail4 = ((mask & 0xF8000000) == 0x30000000);
-    fail5 = ((mask & 0xFFFFC000) == 0x20000000);
-    return ok || fail1 || fail2 || fail3 || fail4 || fail5;
+    if (ok) return 1;
+    return ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000)
+        || ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000)
+        || ((mask & 0xFFFFC000) == 0x20000000);
 }
 #pragma pop
