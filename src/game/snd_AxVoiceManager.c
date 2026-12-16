@@ -160,19 +160,6 @@ void fn_802784D4(char *self, char *node)
 #pragma pop
 
 // --- auto/text_80277DAC.c
-extern char lbl_804DF9DC[], lbl_804DF9D0[];
-extern signed char lbl_80557AA8;
-extern char lbl_804A8DC4[];
-extern char lbl_804A8DA0[];
-extern char lbl_804A8D64[];
-extern char lbl_804A8D40[];
-extern char lbl_804A8D94[];
-extern char lbl_804A8D70[];
-extern void __dt__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
-extern void __register_global_object(void *, void *, void *);
-extern void AXFreeVoice(void *);
-extern void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *,void *);
-extern void __ct__Q44nw4r3snd6detail7AxVoiceFv(void *);
 
 #pragma push
 
