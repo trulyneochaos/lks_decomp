@@ -46,7 +46,7 @@ static inline float u32_to_float(unsigned int v)
         double d;
     } c;
     c.w[1] = 0x43300000;
-    c.w[0] = v;
+    c.w[0] = v ^ 0x80000000;
     return (float)(c.d - lbl_8055D108);
 }
 
