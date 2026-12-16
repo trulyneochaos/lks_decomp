@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-struct AllocVt { char pad[0x20]; void *(*v0c)(void *, unsigned int); };
+struct AllocVt { char pad[0x20]; char *(*v0c)(void *, unsigned int); };
 struct PackHdr { int count; char pad[0x24]; int a; int b; };
 #pragma cplusplus on
 class CPackFile;
