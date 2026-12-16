@@ -178,6 +178,31 @@ int fn_8036DF90(char *self, unsigned int r4)
 extern char lbl_80490E88[];
 // no prototype: keeps cr1eq cleared for the log level
 extern void Panic__Q24nw4r2dbFPCciPCce();
+static int is_valid(float *p)
+{
+    int b7, b6, b5, b4, b3, b2, b1, b0;
+
+    b7 = ((unsigned int)p & 0x80000000U) ? 1 : 0;
+    b6 = ((unsigned int)p & 0x40000000U) ? 1 : 0;
+    b5 = ((unsigned int)p & 0x20000000U) ? 1 : 0;
+    b4 = ((unsigned int)p & 0x10000000U) ? 1 : 0;
+    b3 = ((unsigned int)p & 0x08000000U) ? 1 : 0;
+    b2 = ((unsigned int)p & 0x04000000U) ? 1 : 0;
+    b1 = ((unsigned int)p & 0x02000000U) ? 1 : 0;
+    b0 = ((unsigned int)p & 0x01000000U) ? 1 : 0;
+    if (b7 == 0 || b6 == 0) {
+        if (b5 == 0 && b4 == 0) {
+            if (b7 == 0 || b3 == 0) {
+                if (b7 == 0 || b2 == 0) {
+                    if (b1 == 0 && (b7 == 0 || b0 == 0)) {
+                        return 0;
+                    }
+                }
+            }
+        }
+    }
+    return 1;
+}
 int fn_8036E144(void *self, int index)
 {
     void *entries[0x100];
@@ -196,14 +221,14 @@ int fn_8036E144(void *self, int index)
         if (obj[3] == 1) {
             int b7, b6, b5, b4, b3, b2, b1, b0;
 
-            b7 = ((unsigned int)obj & 0x80000000U) ? 1 : 0;
-            b6 = ((unsigned int)obj & 0x40000000U) ? 1 : 0;
-            b5 = ((unsigned int)obj & 0x20000000U) ? 1 : 0;
-            b4 = ((unsigned int)obj & 0x10000000U) ? 1 : 0;
-            b3 = ((unsigned int)obj & 0x08000000U) ? 1 : 0;
-            b2 = ((unsigned int)obj & 0x04000000U) ? 1 : 0;
-            b1 = ((unsigned int)obj & 0x02000000U) ? 1 : 0;
-            b0 = ((unsigned int)obj & 0x01000000U) ? 1 : 0;
+            b7 = ((unsigned int)obj & 0x80000000U) != 0;
+            b6 = ((unsigned int)obj & 0x40000000U) != 0;
+            b5 = ((unsigned int)obj & 0x20000000U) != 0;
+            b4 = ((unsigned int)obj & 0x10000000U) != 0;
+            b3 = ((unsigned int)obj & 0x08000000U) != 0;
+            b2 = ((unsigned int)obj & 0x04000000U) != 0;
+            b1 = ((unsigned int)obj & 0x02000000U) != 0;
+            b0 = ((unsigned int)obj & 0x01000000U) != 0;
             if ((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
                 (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x9f, lbl_80490E88 + 0x76, obj);
