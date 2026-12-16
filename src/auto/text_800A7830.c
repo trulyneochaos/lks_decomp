@@ -13,12 +13,12 @@ extern int fn_800A7B58(const Vec *a, const Vec *b, const Vec *c, const Vec *d, c
 
 #pragma push
 #pragma paired on
-#pragma ppc_ps on
-typedef float v2sf __attribute__((mode(V2SF)));
+typedef float v4f_ps __attribute__((ext_vector_type(4)));
 static inline void vec3sub(Vec *out, const Vec *a, const Vec *b)
 {
-    ((v2sf *)out)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
-    ((v2sf *)out)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
+    v4f_ps va = *(const v4f_ps *)a;
+    v4f_ps vb = *(const v4f_ps *)b;
+    *(v4f_ps *)out = va - vb;
 }
 #pragma pop
 
