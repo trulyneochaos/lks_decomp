@@ -10,6 +10,8 @@ typedef struct {
     int pad;
 } MArg;
 
+#define ARG1(a) ((MArg *)((char *)(a) + 12))
+
 typedef struct {
     void *p[4];
 } MNames4;
