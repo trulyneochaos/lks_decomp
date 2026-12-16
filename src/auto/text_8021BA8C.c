@@ -40,8 +40,9 @@ void fn_8021BA8C(char *self)
 {
     void *obj, *scene;
     int res;
-    float pos[4];
-    char buf[0x40];
+    float pos[3];
+    char buf[0x20];
+    char tmp2[0x10];
 
     obj = fn_80166CB8(*(void **)(self + 0x78), lbl_8055DB18);
     if (obj == 0) {
