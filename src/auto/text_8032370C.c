@@ -10,6 +10,22 @@ static const unsigned char *FindIter(const unsigned char *it, const unsigned cha
     return it;
 }
 
+static inline void GetAmb8032370C(char *self, int idx, unsigned char *pAmb)
+{
+    int amb = *(signed char *)(self + 0x2434 + idx * 0xc);
+    if (amb < 0) {
+        pAmb[3] = 0xff;
+        pAmb[2] = 0xff;
+        pAmb[1] = 0xff;
+        pAmb[0] = 0xff;
+    } else {
+        pAmb[0] = *(unsigned char *)(self + 0x222c + amb * 4);
+        pAmb[1] = *(unsigned char *)(self + 0x222d + amb * 4);
+        pAmb[2] = *(unsigned char *)(self + 0x222e + amb * 4);
+        pAmb[3] = *(unsigned char *)(self + 0x222f + amb * 4);
+    }
+}
+
 #define FindNext(it, end, v) \
     for (; (it) != (end); (it)++) \
         if ((int)*(const signed char *)(it) == (v)) \
