@@ -22,13 +22,17 @@ extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void *fn_802781B4(char *self, unsigned int prio, void *userContext, void *callback);
 extern void fn_80278358(void *, void *);
 extern void fn_80275398(void **, int);
-extern void fn_80298ED0_actual(void *, int, int, int, int);
 extern char fn_8029AB30[];
 #define Panic() Panic__Q24nw4r2dbFPCciPCce(lbl_804AA9E8, 0x242, lbl_804AA9C4)
 #define PanicA() Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x183, lbl_804810C4 + 0xc8)
+typedef struct {
+    char pad[0x38];
+    char *list;
+} VoiceList;
+extern void fn_80298ED0(Voice *self, int channelCount, int voiceOutCount, int a3, int a4);
 #define Check2(x) do { int ok = ((x) >= 1 && (x) <= 2); if (!ok) Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x144, lbl_804810C4 + 0xe, x, 1, 2); } while (0)
 #define Check4(x) do { int ok = ((x) >= 1 && (x) <= 4); if (!ok) Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x147, lbl_804810C4 + 0x58, x, 1, 4); } while (0)
-#define Clamp(x, lo, hi) ((x) > (hi) ? (hi) : ((x) < (lo) ? (lo) : (x)))
+static int clampMinMax(int v, int lo, int hi) { if (v > hi) return hi; if (v < lo) return lo; return v; }
 
 #pragma use_lmw_stmw on
 int fn_802995B4(Voice *self, int channelCount, int voiceOutCount, int prio, int a4, int a5)
@@ -46,18 +50,10 @@ int fn_802995B4(Voice *self, int channelCount, int voiceOutCount, int prio, int 
     int rem;
     void *v;
 
-    if (!(channelCount >= 1 && channelCount <= 2)) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x144, lbl_804810C4 + 0xe, channelCount, 1, 2);
-    }
-    if (!(voiceOutCount >= 1 && voiceOutCount <= 4)) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x147, lbl_804810C4 + 0x58, voiceOutCount, 1, 4);
-    }
-    if (channelCount > 2) {
-        channelCount = 2;
-    }
-    if (voiceOutCount > 4) {
-        voiceOutCount = 4;
-    }
+    Check2(channelCount);
+    Check4(voiceOutCount);
+    channelCount = Clamp(channelCount, 1, 2);
+    voiceOutCount = Clamp(voiceOutCount, 1, 4);
     prioFlag = (prio == 0xff) ? 0x1f : 0x10;
     interrupt = OSDisableInterrupts();
     if (*(unsigned char *)((char *)self + 0x9c) != 0) {
@@ -100,7 +96,7 @@ int fn_802995B4(Voice *self, int channelCount, int voiceOutCount, int prio, int 
             }
             v = fn_802781B4((char *)GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), prioFlag == 0x1f ? 0x1f : 0x11, self, fn_8029AB30);
             if (v == 0) {
-                Panic();
+                PanicA();
                 for (i = 0; i < n; i++) {
                     fn_80278358(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), voices[i]);
                 }
