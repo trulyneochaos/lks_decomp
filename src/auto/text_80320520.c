@@ -32,7 +32,7 @@ static inline int IsValidPtrIf(unsigned int p)
     if (e) {
         if ((p & 0xffffc000) != 0xe0000000) g = 0;
     }
-    if (a && b && c && d && e && g) {
+    if (a == 1 && b == 1 && c == 1 && d == 1 && e == 1 && g == 1) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C79C, 0x4a, lbl_8048C79C + 0x10, p);
         return 0;
     }
