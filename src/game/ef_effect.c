@@ -12,7 +12,7 @@ extern "C" char lbl_80490CB0[];
 extern "C" float lbl_8055EBB0;
 static inline int isvalidobj_8036C230(void *obj)
 {
-    unsigned mask = (unsigned)obj;
+    unsigned mask = (unsigned long)obj;
     return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFFFFFC00) == 0x7F000000) ||
            ((mask & 0xFFFFF800) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000) ||
            ((mask & 0xFFFFFC00) == 0x3F000000) || ((mask & 0xFFFFF800) == 0x30000000) ||
