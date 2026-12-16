@@ -2983,6 +2983,43 @@ int ARCInitHandle(unsigned int *data, unsigned int *archive)
     return 1;
 }
 
+extern const char lbl_804D1B2C[];
+int ARCOpen(unsigned int *h, const char *path, unsigned int *info)
+{
+    unsigned int *nodes = (unsigned int *)h[1];
+    int entrynum = ARCConvertPathToEntrynum(h, path);
+
+    if (entrynum < 0) {
+        char dir[128];
+        int cur = h[6];
+        unsigned int written;
+        nodes = (unsigned int *)h[1];
+        written = fn_8042D320(h, cur, dir, 128);
+        if (written == 128) {
+            dir[127] = '\0';
+        } else {
+            if ((nodes[cur * 3] & 0xff000000) != 0) {
+                if (written == 127) {
+                    dir[written] = '\0';
+                    goto done;
+                }
+                dir[written++] = '/';
+            }
+            dir[written] = '\0';
+        }
+    done:
+        OSReport(lbl_804D1B2C, path, dir);
+        return 0;
+    }
+    if ((nodes[entrynum * 3] & 0xff000000) != 0) {
+        return 0;
+    }
+    info[0] = (unsigned int)h;
+    info[1] = nodes[entrynum * 3 + 1];
+    info[2] = nodes[entrynum * 3 + 2];
+    return 1;
+}
+
 typedef struct ARCHandle ARCHHandle;
 struct ARCHandle {
     unsigned int *archiveStart;
@@ -3981,31 +4018,5 @@ void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
 void __THPDecompressiMCURowNxN(void);
 
-static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
-{
-    unsigned int i;
-    for (i = maxlen; i != 0 && *src != '\0'; --i) {
-        *dst++ = *src++;
-    }
-    return maxlen - i;
-}
-
-unsigned int fn_8042D320(unsigned int *h, int entrynum, char *string, unsigned int maxlen)
-{
-    unsigned int *nodes = (unsigned int *)h[1];
-    const char *name;
-    unsigned int written;
-
-    if (entrynum == 0) {
-        return 0;
-    }
-    name = (const char *)h[4] + (nodes[entrynum * 3] & 0xffffff);
-    written = fn_8042D320(h, nodes[entrynum * 3 + 1], string, maxlen);
-    if (written == maxlen) {
-        return written;
-    }
-    string[written++] = '/';
-    return written + myStrncpy(string + written, name, maxlen - written);
-}
 
 
