@@ -65,8 +65,7 @@ void fn_802ED540(Frame *self)
     float f2;
     int count;
     int st;
-
-    if (self->f14 != check_flag()) {
+    if (self->f14 != (unsigned char)check_flag()) {
         count = count_entries();
         fn_802EDA18((char *)self + 8, *(float *)(lbl_804AD958 + count * 0x14 + 0xc));
         self->state = 0;
