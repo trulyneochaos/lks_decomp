@@ -28,11 +28,10 @@ typedef struct S80 {
 
 typedef struct Self {
     int unk0;
-    Node* head;
-    int unk8;
-    float unk10;
-    u8 pad14[0x64];
-    Node* unk78;
+    u8 pad4[8];
+    float unkC;
+    u8 pad10[0x64];
+    Node* unk74;
 } Self;
 
 extern char lbl_80465DE2[];
