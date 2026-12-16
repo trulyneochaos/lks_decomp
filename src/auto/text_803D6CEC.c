@@ -633,7 +633,7 @@ extern unsigned int Type_804C87D0[4];
 extern long long TypeTime_8050D630[4];
 extern void GetTypeCallback(int chan, unsigned int type);
 typedef struct SIPacket80600 { int chan; void *output; unsigned outputBytes; void *input; unsigned inputBytes; void (*callback)(int, unsigned int); long long fire; } SIPacket80600;
-typedef struct SIChannel80600 { unsigned char pad0[0x1d0]; void *callbacks[4]; } SIChannel80600;
+typedef struct SIChannel80600 { unsigned char pad0[0x1d0]; void (*callbacks[4])(int, unsigned int); } SIChannel80600;
 typedef union SIPacketUnion80600 { SIPacket80600 packets[27]; SIChannel80600 channels[4]; } SIPacketUnion80600;
 extern SIPacketUnion80600 PacketUnion_8050D590;
 extern unsigned int __SIPadFixBits;
