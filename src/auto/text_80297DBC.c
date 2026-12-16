@@ -23,6 +23,36 @@ extern "C" char lbl_804AA910[];
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern "C" void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *list, void *it);
 
+static inline int eraseList(char *list)
+{
+    AutoInterruptLock lock;
+    int result = 0;
+    int done = 0;
+
+    if (*(int *)list == 0) {
+        result = 1;
+        done = 1;
+    } else {
+        if (*(int *)list == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
+        }
+        {
+            char *it = *(char **)(list + 4);
+            if (it == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
+            }
+            if (it - 4 == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(list, &it);
+        }
+        if (*(int *)list != 0) {
+            done = 1;
+        }
+    }
+    return result;
+}
+
 #pragma cplusplus reset
 
 extern char lbl_804AA8D4[];
