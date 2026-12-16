@@ -36,7 +36,7 @@ extern int fn_80057CB0(void *, int, int);
 extern int fn_80057F18(void *, int);
 extern void *fn_8019BAA0(void);
 extern void *fn_8019B69C(void *, int);
-extern void *fn_8005631C(void *, int);
+extern int fn_8005631C(void *, void *);
 extern void *fn_80198F40(void *);
 extern void *fn_8014D7F4(void);
 extern int fn_8014D0C4(void *);
