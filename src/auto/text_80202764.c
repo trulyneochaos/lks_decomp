@@ -27,7 +27,6 @@ extern const char lbl_80498F60[];
 extern const char lbl_804972A4[];
 extern const char lbl_80497281[];
 extern void (*lbl_805575D8)(void *, const char *);
-extern char lbl_805575DC[];
 extern int lbl_80557568;
 extern void *fn_800AEE70(void);
 extern void *fn_800B3E98(void *, int);
