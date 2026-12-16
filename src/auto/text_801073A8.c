@@ -20,7 +20,7 @@ struct NoCtor {
 };
 struct Arr {
     void *newArray(void **self, void *heap);
-    ~Arr();
+    inline ~Arr() {}
 };
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
