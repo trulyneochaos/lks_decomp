@@ -2,7 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
     float x, y, z;
-} Vec3;
+} Vec3 __attribute__((aligned(8)));
+
+typedef float V2SF __attribute__((mode(V2SF)));
 
 typedef struct {
     unsigned char pad0[0x4];
@@ -26,13 +28,15 @@ extern float lbl_80559324;
 extern int fn_800A8898();
 extern void fn_800A8F2C();
 extern void fn_800A8F98();
+extern void PSVECNormalize(const void *, void *);
+extern void PSVECCrossProduct(const void *, const void *, void *);
 void fn_800A95DC(Unk800A95DC *self)
 {
-    float v1[3];
-    float v2[3];
-    float v3[3];
+    float v1[4];
+    float v2[4];
+    float v3[4];
+    float d[4];
     float dy2, dx2;
-    float c;
     int a;
     int b;
     int old;
@@ -43,19 +47,21 @@ void fn_800A95DC(Unk800A95DC *self)
     fn_800A8F98(v2, (char *)self + 8, 0);
     a = 0;
     b = 0;
-    c = sqrtf(v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2]);
-    dx2 = sqrtf(v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2]);
-    if (lbl_80559310 >= c) {
-        if (dx2 >= lbl_80559314 && lbl_80559310 + 1.0f > dx2) {
+    d[0] = v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2];
+    d[1] = v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2];
+    if (lbl_80559310 >= d[0]) {
+        if (d[1] >= lbl_80559314 && lbl_80559310 + 1.0f > d[1]) {
             a = 1;
         }
-        if (dx2 >= lbl_80559318 && lbl_80559310 >= dx2) {
+        if (d[1] >= lbl_80559318 && lbl_80559310 >= d[1]) {
             b = 1;
         }
     }
     fn_800A8F98(v3, (char *)self + 8, 3);
-    dy2 = __fabsf(v2[0] - v3[0]);
-    dx2 = __fabsf(v2[1] - v3[1]);
+    d[0] = v2[0] - v3[0];
+    d[1] = v2[1] - v3[1];
+    dy2 = __fabsf(d[0]);
+    dx2 = __fabsf(d[1]);
     if (dy2 < lbl_80559318)
         dy2 = lbl_8055931c;
     if (dx2 < lbl_80559318)
@@ -66,14 +72,14 @@ void fn_800A95DC(Unk800A95DC *self)
         dy2 = lbl_8055931c;
     type = 0;
     if (dx2 > dy2) {
-        if ((v2[1] - v3[1]) > lbl_80559320)
+        if (d[1] > lbl_80559320)
             type = 1;
-        if ((v2[1] - v3[1]) < lbl_80559324)
+        if (d[1] < lbl_80559324)
             type = 2;
     } else {
-        if ((v2[0] - v3[0]) > lbl_80559320)
+        if (d[0] > lbl_80559320)
             type = 3;
-        if ((v2[0] - v3[0]) < lbl_80559324)
+        if (d[0] < lbl_80559324)
             type = 4;
     }
     if (a != 0 && type == 2) {
