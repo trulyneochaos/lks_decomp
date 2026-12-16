@@ -24,8 +24,7 @@ void **fn_80122A28(int *, int, int);
 void fn_800EC8F4(void *, float *);
 void fn_800EC924(void *, float *);
 float fn_800ECE24(float *, float *, float, float);
-typedef struct Actor Actor;
-struct Actor { void (**vt)(Actor *, float *); };
+
 
 #pragma cplusplus on
 extern "C" int fn_801DF9D4(int *self, int arg)
