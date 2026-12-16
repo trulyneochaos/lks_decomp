@@ -3,7 +3,7 @@
 
 extern char lbl_8045F69C[];
 extern int lbl_8045F54C[];
-extern int sprintf(char *, const char *, ...);
+extern void sprintf(char *, const char *, ...);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma inline_depth 1
