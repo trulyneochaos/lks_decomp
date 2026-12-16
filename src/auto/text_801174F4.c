@@ -3,7 +3,7 @@
 
 struct NodeInv {
     void *p;
-    unsigned char pad0[4];
+    unsigned char pad[4];
     unsigned char field5;
     unsigned char flag6;
     float f8;
@@ -86,8 +86,8 @@ void fn_801174F4(struct SelfInv *self, int idx, void *arg, unsigned char flag)
                     s->flag6 = 0;
                     s->field_c = 0;
                     *(float *)((char *)s + 0x10) = lbl_8055A29C;
-                    *(float *)((char *)s + 0xc) = lbl_8055A29C;
-                    *(float *)((char *)s + 0x8) = lbl_8055A29C;
+                    s->field_c = lbl_8055A29C;
+                    s->f8 = lbl_8055A29C;
                     s->field5 = 1;
                     s->flag6 = 1;
                     s->field5 = flag;
