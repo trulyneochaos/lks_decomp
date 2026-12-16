@@ -44,7 +44,7 @@ extern void fn_8009AF9C(void *p, int n);
 extern int fn_80106DF0(char *p);
 extern float PSVECMag(const Vec3 *v);
 extern void fn_800FC62C(void *p);
-extern void fn_800FC6B4(void *p, int a, void *b);
+extern void fn_800FC6B4(void *p, int a, int b);
 extern void fn_800FC6C8(void *p, void *v);
 extern void fn_800FC6E4(void *p, void *v);
 extern void fn_800FC700(void *p, void *v);
