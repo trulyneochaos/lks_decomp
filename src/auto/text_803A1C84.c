@@ -33,6 +33,11 @@ typedef struct { OSThread_803A1C84 *head; OSThread_803A1C84 *tail; } OSThreadQue
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+typedef void (*OSErrorHandler)(unsigned char, void*, void*);
+extern OSErrorHandler __OSErrorTable[17];
+extern unsigned int __OSFpscrEnableBits;
+void OSExitThread(void *thread);
+
 // --- auto/text_80397E00.c
 typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
 #pragma push
@@ -1224,7 +1229,9 @@ int SelectThread(int param_1)
 {
     OSThread_803A1C84 *cur;
     OSThread_803A1C84 *next;
+    OSThread_803A1C84 *p;
     OSThreadQueue_803A1C84 *queue;
+    char *q;
 
     if (Reschedule_80557DD0 > 0)
         return 0;
@@ -1232,28 +1239,29 @@ int SelectThread(int param_1)
         cur = (OSThread_803A1C84 *)OSGetCurrentContext();
         if (cur != *(OSThread_803A1C84 **)0x800000E4)
             return 0;
-        if (cur == 0 || cur->state != 2) {
-        } else {
-            if (param_1 == 0 && cur->priority <= 31 - RunQueueBits_80557DD8) {
-                cur->state = 1;
-                queue = (OSThreadQueue_803A1C84 *)(RunQueue_804F1410 + (cur->priority << 3));
-                cur->queue = queue;
-                if (queue->head == 0) {
-                    queue->head = cur;
-                    cur->queueNext = 0;
-                } else {
-                    queue->head->queuePrev = cur;
-                    cur->queueNext = queue->head;
-                }
-                cur->queuePrev = 0;
-                queue->tail = cur;
-                RunQueueBits_80557DD8 |= 1 << (31 - cur->priority);
-                RunQueueHint_80557DD4 = 1;
-            }
-            if (!(cur->attr & 2)) {
-                if (OSSaveContext((unsigned char *)cur)) {
-                }
-            }
+        if (cur == 0 || cur->state != 2)
+            goto after;
+        if (param_1 == 0) {
+            if (cur->priority <= __cntlzw((unsigned int)RunQueueBits_80557DD8))
+                return 0;
+        }
+        cur->state = 1;
+        queue = (OSThreadQueue_803A1C84 *)(RunQueue_804F1410 + (cur->priority << 3));
+        cur->queue = queue;
+        p = queue->head;
+        if (p == 0)
+            queue->head = cur;
+        else
+            p->queuePrev = cur;
+        cur->queueNext = p;
+        cur->queuePrev = 0;
+        q = (char *)cur + 0x2dc;
+        *(char **)(*(char **)q + 4) = (char *)cur;
+        RunQueueBits_80557DD8 |= 1 << (31 - cur->priority);
+        RunQueueHint_80557DD4 = 1;
+        if (!(cur->attr & 2)) {
+            if (OSSaveContext((unsigned char *)cur) != 0)
+                return 0;
         }
     }
     if (RunQueueBits_80557DD8 == 0) {
@@ -1261,15 +1269,16 @@ int SelectThread(int param_1)
         *(OSThread_803A1C84 **)0x800000E4 = 0;
         OSSetCurrentContext(IdleContext_804F1510);
         OSEnableInterrupts();
-        while (RunQueueBits_80557DD8 == 0) {
+        while (1) {
             if (RunQueueBits_80557DD8 != 0)
                 break;
             OSDisableInterrupts();
-            if (RunQueueBits_80557DD8 == 0) {
-                OSClearContext(IdleContext_804F1510);
-            }
+            if (RunQueueBits_80557DD8 != 0)
+                break;
+            OSClearContext(IdleContext_804F1510);
         }
     }
+after:
     RunQueueHint_80557DD4 = 0;
     queue = (OSThreadQueue_803A1C84 *)(RunQueue_804F1410 + (31 - RunQueueBits_80557DD8) * 8);
     next = queue->head;
