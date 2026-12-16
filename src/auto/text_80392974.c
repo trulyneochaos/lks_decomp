@@ -1,10 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static void setused(unsigned char *used, char *name)
+static void setused(unsigned char *used, char **names, int i)
 {
-    if (name[0] != 0)
-        used[name[1]] = 1;
+    char *p = names[i * 7];
+    if (p[0] != 0) {
+        int c = p[1];
+        used[c] = 1;
+    }
 }
 
 extern void memset(void *, int, int);
