@@ -78,6 +78,29 @@ void fn_80304378(unsigned char *self, float f)
 }
 #pragma pop
 
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma inline_depth off
+void fn_8030502C(unsigned char *self)
+{
+    float f;
+    int i;
+
+    if (!IsValidPtrTop(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x2f7, lbl_80489DFF + 0x12, (const char *)self);
+    if (!IsValidPtrTop(*(void **)(self + 0x30)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x2f8, lbl_80489DFF + 0x5be, (const char *)self);
+    f = ((float *)(self + 0x18))[0];
+    for (i = 0; i < *(int *)(self + 0x10); i++) {
+        unsigned short idx = ((unsigned short *)*(void **)(self + 0x14))[i];
+        if (!(idx & 0x4000)) {
+            fn_8032E69C((float *)(self + 0x2c), (char *)(*(void **)(self + 0x30)) + (idx & 0x3fff) * 0x44, i, f);
+        }
+    }
+}
+#pragma pop
+
 // --- auto/text_803017F8.c
 #pragma push
 typedef struct G3dObjVt {
