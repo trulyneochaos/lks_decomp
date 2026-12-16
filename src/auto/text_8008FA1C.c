@@ -13,17 +13,18 @@ struct NodeStorage8008FEC8 {
     Node8008FEC8 *next;
 };
 
-class Node8008FA1C : public NodeStorage8008FEC8 {
+class Node8008FA1C {
 public:
-    int unk08;
-    int unk0C;
-    unsigned int flags;
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual void v4();
     virtual int check(int id);
+    int unk04;
+    Node8008FA1C *next;
+    int unk0C;
+    unsigned int flags;
 };
 
 class List8008FA1C : public ListStorage8008FA1C {
