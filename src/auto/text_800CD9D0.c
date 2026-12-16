@@ -18,7 +18,7 @@ extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
 extern void fn_803C7660(void);
 extern void *memcpy(void *, const void *, unsigned long);
-extern void *fn_8008FBA8(void *, void *);
+extern int fn_8008FBA8(void *, void *);
 extern void *fn_8008FB58(void *, int);
 extern int fn_800CDF8C(void *);
 extern void fn_800CDFA4(void *, int);
