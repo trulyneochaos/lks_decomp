@@ -62,14 +62,15 @@ extern "C" void ScnMdlSmpl_G3DPROC_GATHER_SCNOBJ__Q34nw4r3g3d12ScnMdlSimpleFUlPQ
         1);
 }
 
-extern void CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(char *, void *);
-extern int Lock__Q34nw4r2ut2LCFv(void);
-extern void Unlock__Q34nw4r2ut2LCFv(void);
-extern void DCStoreRange(void *, unsigned int);
-extern void fn_8030E888(char *, char *, int, int, char *, int, char *, int, int);
-extern void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
-extern void fn_8030D784(char *, char *, int, int, char *, int, char *, int, int);
-static void ScnMdlSimple_Draw(char *self, void *mtx, int arg3)
+#pragma push
+#pragma cplusplus on
+extern "C" void CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(char *, void *);
+extern "C" int Lock__Q34nw4r2ut2LCFv(void);
+extern "C" void Unlock__Q34nw4r2ut2LCFv(void);
+extern "C" void DCStoreRange(void *, unsigned int);
+extern "C" void fn_8030E888(char *, char *, int, int, char *, int, char *, int, int);
+extern "C" void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
+extern "C" void fn_8031CE34(char *self, void *mtx, int arg3)
 {
     unsigned short n;
     unsigned char idx;
@@ -99,6 +100,67 @@ static void ScnMdlSimple_Draw(char *self, void *mtx, int arg3)
         Unlock__Q34nw4r2ut2LCFv();
     }
 }
+#pragma cplusplus reset
+#pragma pop
+
+extern void CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(char *, void *);
+extern int Lock__Q34nw4r2ut2LCFv(void);
+extern void Unlock__Q34nw4r2ut2LCFv(void);
+extern void DCStoreRange(void *, unsigned int);
+extern void fn_8030E888(char *, char *, int, int, char *, int, char *, int, int);
+extern void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
+extern void fn_8030D784(char *, char *, int, int, char *, int, char *, int, int);
+#pragma push
+#pragma cplusplus on
+extern "C" void CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(char *, void *);
+extern "C" int Lock__Q34nw4r2ut2LCFv(void);
+extern "C" void Unlock__Q34nw4r2ut2LCFv(void);
+extern "C" void DCStoreRange(void *, unsigned int);
+extern "C" void fn_8030E888(char *, char *, int, int, char *, int, char *, int, int);
+extern "C" void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
+static void calcW(char *self)
+{
+    unsigned short n;
+    unsigned char idx;
+    unsigned int s2;
+    char *a;
+    char *b;
+    int tmp;
+
+    n = *(unsigned short *)(self + 0x106);
+    idx = *(unsigned char *)(self + 0x105);
+    s2 = idx * ((n * 0x30 + 0x1f) & ~0x1f);
+    if (*(char **)(self + 0xfc) != 0) {
+        a = *(char **)(self + 0xfc) + idx * ((n * 0x24 + 0x1f) & ~0x1f);
+    } else {
+        a = 0;
+    }
+    if (*(char **)(self + 0x100) != 0) {
+        b = *(char **)(self + 0x100) + s2;
+    } else {
+        b = 0;
+    }
+    tmp = *(int *)(self + 0xec);
+    if ((*(unsigned int *)(self + 0x108) & 1) != 0) {
+        fn_8030DF10(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, tmp, b, idx, 0);
+    } else {
+        fn_8030E888(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, tmp, b, idx, 0);
+    }
+}
+extern "C" void ScnMdlSimple_CalcViewMtx(char *self, void *mtx, int arg3)
+{
+    *(unsigned char *)(self + 0x105) = (*(unsigned char *)(self + 0x105) + 1) % *(unsigned char *)(self + 0x104);
+    CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(self, mtx);
+    if (Lock__Q34nw4r2ut2LCFv()) {
+        if ((*(unsigned int *)(self + 0x108) & 1) != 0) {
+            DCStoreRange(*(void **)(self + 0xf0), *(unsigned short *)(self + 0x106) * 0x30);
+        }
+        calcW(self);
+        Unlock__Q34nw4r2ut2LCFv();
+    }
+}
+#pragma cplusplus reset
+#pragma pop
 
 #pragma cplusplus reset
 #pragma pop
