@@ -279,7 +279,7 @@ public:
     virtual void v30();
     virtual void v34();
     virtual void v38();
-    virtual AnimTransformBasic_80384550 *v3C(int, void *);
+    virtual AnimTransformBasic_80384550 *v3C(void *);
     virtual void v40();
     virtual void v44(void *, int, int);
     virtual void v48(AnimTransformBasic_80384550 *);
