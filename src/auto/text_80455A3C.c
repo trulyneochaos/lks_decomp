@@ -1014,7 +1014,7 @@ extern "C" void fn_80458290(unsigned char *p)
     *(unsigned int *)(buf + 0x58) = *(unsigned int *)(p + 0x58);
     *(unsigned int *)(buf + 0x5c) = *(unsigned int *)(p + 0x5c);
     *(unsigned int *)(buf + 0x60) = *(unsigned int *)(p + 0x60);
-    fn_80458DA4(buf);
+    fn_80458DA4(buf, 0, 0, 0);
     __dt__Q34nw4r2ut10CharWriterFv(buf, 0);
 }
 #pragma pop
