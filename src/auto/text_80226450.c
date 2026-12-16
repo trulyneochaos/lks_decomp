@@ -26,7 +26,6 @@ extern float PSVECMag(const void *);
 extern float lbl_804DF618[18];
 extern char lbl_80557A18;
 extern void *lbl_80557568;
-extern char *fn_80056288v(void *);
 extern float lbl_8055C700, lbl_8055C720, lbl_8055C738, lbl_8055C73C, lbl_8055C74C, lbl_8055C750;
 extern float lbl_8055C758, lbl_8055C75C, lbl_8055C760, lbl_8055C764, lbl_8055C768, lbl_8055C76C;
 extern float lbl_8055C770, lbl_8055C774, lbl_8055C778, lbl_8055C77C, lbl_8055C780, lbl_8055C784;
