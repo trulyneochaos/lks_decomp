@@ -35,6 +35,11 @@ typedef struct {
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+struct Allocator6D5B0 {
+    unsigned char pad[0x20];
+    virtual void unk08();
+    virtual int allocate(int size);
+};
 struct C6D5B0 {
     unsigned char pad0[0x24];
     int unk24;
@@ -57,7 +62,7 @@ extern "C" void *fn_8016D5B0(void *self)
         goto end;
     }
     ((T6D5B0 *)lbl_80557850)->unk28 = 0xc000;
-    ((T6D5B0 *)lbl_80557850)->unk24 = ((int (*)(void *, int))((T6D5B0Self *)self)->vt[3])(self, ((T6D5B0 *)lbl_80557850)->unk28);
+    ((T6D5B0 *)lbl_80557850)->unk24 = ((int (*)(void *, int))((T6D5B0Self *)self)->vt[3])(self, ((T6D5B0 *)lbl_80557850)->unk28) ;
     ((void (*)(void *, int, int, int))fn_800728E4)(lbl_80557850, ((T6D5B0 *)lbl_80557850)->unk24, ((T6D5B0 *)lbl_80557850)->unk28, 2);
     q = fn_8007342C(0x90, self);
     ((T6D5B0 *)lbl_80557850)->unk30 = (int *)q;
@@ -67,7 +72,7 @@ extern "C" void *fn_8016D5B0(void *self)
     for (i = 0; i < 0x30; i++) {
         fn_8016D554((char *)lbl_80557850 + i * 0x14 + 0x40);
     }
-end:
     fn_8016E654(lbl_80557850);
+end:
     return lbl_80557850;
 }
