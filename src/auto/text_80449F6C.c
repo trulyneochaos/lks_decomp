@@ -660,11 +660,10 @@ extern float fn_80449658(void *);
 extern float fn_80449524(void *);
 extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
 {
-    __fsel(0.0, 0.0, 0.0);
     switch (cmd) {
     case 10: {
-        void *a = *(void **)args;
         void *b;
+        void *a = *(void **)args;
         float f;
         out[2] = fn_804497D8(a);
         out[1] = fn_804497E0(a);
@@ -672,24 +671,26 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
         f = args[2];
         fn_8044979C(b, f, fn_804497E0(b) + fn_8044B170(b));
         out[0] = fn_804497D8(a);
-        out[1] = fn_804497E0(a) + fn_80449588(b);
+        float top = fn_804497E0(a) + fn_80449588(*(void **)args);
         {
-            float f6 = out[1];
-            float f7 = out[0];
-            float f5 = out[2];
-            float t0 = out[1] - f6;
-            float t1 = f5 - f7;
-            out[1] = __fsel(t0, f6, out[1]);
-            out[0] = __fsel(t1, f7, f5);
-            out[2] = __fsel(t1, f5, f7);
-            out[3] = __fsel(t0, out[1], f6);
+            float f2 = out[1];
+            float f6 = out[0];
+            float f4 = out[2];
+            float f0 = top;
+            float f1 = f4 - f6;
+            float f3 = f0 - f2;
+            out[0] = __fsel(f1, f6, f4);
+            out[2] = __fsel(f1, f4, f6);
+            out[1] = __fsel(f3, f2, f0);
+            out[3] = __fsel(f3, f0, f2);
         }
         return 3;
     }
     case 9: {
-        void *a = *(void **)args;
-        void *b;
         int n;
+        void *b;
+        void *a = *(void **)args;
+
         float step;
         out[0] = fn_804497D8(a);
         b = *(void **)args;
@@ -700,17 +701,17 @@ extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
                 step = fn_80449658(b);
             else
                 step = fn_80449524(b);
-            cur = fn_804497D8(b);
-            step = step * (float)n;
-            fn_804497A8(b, args[2] + step * (float)((int)((cur - args[2]) / step) + 1));
+            cur = fn_804497D8(b) - args[2];
+            step = (float)n * step;
+            fn_804497A8(b, args[2] + step * (float)((int)(cur / step) + 1));
             out[2] = fn_804497D8(a);
             out[1] = fn_804497E0(a);
-            out[1] = out[1] + fn_80449588(a);
             {
+                float f0 = fn_80449588(a);
                 float f2 = out[1];
                 float f6 = out[0];
                 float f4 = out[2];
-                float f0 = f2 + out[1];
+                f0 = f2 + f0;
                 float f1 = f4 - f6;
                 float f3 = f0 - f2;
                 out[0] = __fsel(f1, f6, f4);
@@ -980,6 +981,38 @@ float fn_8044B590(void *self, unsigned short *str)
 }
 
 extern int fn_8044B7C8(void*, void*, int, int);
+
+#pragma cplusplus on
+class Text80449F6C {
+public:
+    virtual void unk_0();
+};
+typedef void (Text80449F6C::*Method80449F6C)();
+typedef int (Text80449F6C::*IntMethod80449F6C)(int, float*, unsigned short, void*);
+typedef int (Text80449F6C::*IntMethod2_80449F6C)(int);
+typedef void (Text80449F6C::*VoidMethod80449F6C)(int);
+class Dim80449F6C {
+public:
+    virtual void unk_0();
+    virtual void unk_4();
+    virtual void unk_8();
+    virtual void unk_c();
+    virtual void unk_10();
+    virtual void unk_14();
+    virtual void unk_18();
+    virtual void unk_1c();
+    virtual void unk_20();
+    virtual void unk_24();
+    virtual void unk_28();
+    virtual void unk_2c();
+    virtual void unk_30();
+    virtual int height();
+};
+typedef int (Dim80449F6C::*DimMethod80449F6C)();
+struct PMF2_80449F6C {
+    int a, b, c;
+};
+#pragma cplusplus reset
 int fn_8044BBA4(void *a, float *b, int c, int d)
 {
         int r;
