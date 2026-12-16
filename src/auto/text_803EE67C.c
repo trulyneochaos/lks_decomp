@@ -2131,6 +2131,69 @@ void bta_hh_data_act(unsigned char* a, unsigned char* b) {
     fn_803EBD30((void**)&d);
 }
 
+void bta_hh_handsk_act(unsigned char *self, unsigned char *o)
+{
+    unsigned char buf[16];
+    char *s;
+    unsigned char v;
+
+    if (appl_trace_level >= 5) {
+        s = lbl_804C9210 + 0x200;
+        switch (*(unsigned short *)(self + 0x10)) {
+        case 0: s = lbl_804C9210 + 0x16c; break;
+        case 1: s = lbl_804C9210 + 0x180; break;
+        case 2: s = lbl_804C9210 + 0x194; break;
+        case 3: s = lbl_804C9210 + 0x1ac; break;
+        case 4: s = lbl_804C9210 + 0x1c4; break;
+        case 5: s = lbl_804C9210 + 0x1d8; break;
+        case 6: s = lbl_804C9210 + 0x1f0; break;
+        case 7: break;
+        case 8: break;
+        case 9: break;
+        }
+        ((void (*)(int, char *, int, char *))LogMsg_3)(0x504, lbl_804C9210 + 0x210, *(int *)(o + 8), s);
+    }
+    buf[0] = 0;
+    switch (*(unsigned short *)(self + 0x10)) {
+    case 1: {
+        int r = *(int *)(o + 8);
+        buf[0] = r < 5 ? (r >= 0 ? (r < 0x10 ? r : 0) : 0) : 5;
+        buf[1] = self[0x16];
+        (*(void (**)(int, void *))(bta_hh_cb + 0x224))(*(unsigned short *)(self + 0x10), buf);
+        *(unsigned short *)(self + 0x10) = 0;
+        break;
+    }
+    case 2: {
+        int r = *(int *)(o + 8);
+        buf[0] = r < 5 ? (r >= 0 ? (r < 0x10 ? r : 0) : 0) : 5;
+        buf[1] = self[0x16];
+        (*(void (**)(int, void *))(bta_hh_cb + 0x224))(*(unsigned short *)(self + 0x10), buf);
+        *(unsigned short *)(self + 0x10) = 0;
+        break;
+    }
+    case 3: {
+        if (*(int *)(o + 8) != 0) {
+            buf[0] = 8;
+            buf[1] = self[0x16];
+            bdcpy(buf + 2, self + 8);
+            (*(void (**)(int, void *))(bta_hh_cb + 0x228))(*(unsigned short *)(self + 0x10), buf);
+            bta_hh_trace_dev_db();
+            *(unsigned short *)(self + 0x10) = 0;
+            if (buf[0] == 0)
+                self[0x1a] = 1;
+        } else {
+            *(unsigned short *)(self + 0x10) = 0;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    if (appl_trace_level >= 5)
+        ((void (*)(int, const char *))LogMsg_0)(0x504, lbl_804C9210 + 0x23c);
+    bta_sys_idle(0x17, self[0x15], (int)(self + 8));
+}
+
 void bta_hh_ctrl_dat_act(unsigned char* self, unsigned char* o)
 {
     unsigned char *a = *(unsigned char**)(o + 0xc);
@@ -2577,18 +2640,32 @@ extern char lbl_804C9A18[];
 extern char lbl_804C9568[];
 void bta_hh_trace_dev_db(void)
 {
-    unsigned char i;
-    char *s = lbl_804C9A18;
+  unsigned char new_var;
+  unsigned char i;
+  char *s = lbl_804C9A18;
+  unsigned char *new_var2;
+  if (appl_trace_level >= 5)
+  {
+    ((void (*)(int, const char *)) LogMsg_0)(0x504, s + 0x1e4);
+  }
+  new_var2 = bta_hh_cb;
+  for (i = 0; i < 0x10; i++)
+  {
     if (appl_trace_level >= 5)
-        ((void (*)(int, const char *))LogMsg_0)(0x504, s + 0x1e4);
-    for (i = 0; i < 0x10; i++) {
-        if (appl_trace_level >= 5)
-            ((void (*)(int, const char *, unsigned int, unsigned char, unsigned char))LogMsg_3)(0x504, s + 0x220, i, bta_hh_cb[i * 0x20 + 0x28], bta_hh_cb[i * 0x20 + 0x26]);
-        if (appl_trace_level >= 5)
-            ((void (*)(int, const char *, unsigned int, unsigned char, unsigned char, unsigned char))LogMsg_4)(0x504, s + 0x244, *(unsigned short *)(bta_hh_cb + i * 0x20 + 0x1e), bta_hh_cb[i * 0x20 + 0x2c], bta_hh_cb[i * 0x20 + 0x23], bta_hh_cb[i * 0x20 + 0x22]);
+    {
+      ((void (*)(int, const char *, unsigned int, unsigned char, unsigned char)) LogMsg_3)(0x504, s + 0x220, i, bta_hh_cb[(i * 0x20) + 0x28], bta_hh_cb[(i * 0x20) + 0x26]);
     }
     if (appl_trace_level >= 5)
-        ((void (*)(int, const char *))LogMsg_0)(0x504, s + 0x280);
+    {
+      new_var = i;
+      ((void (*)(int, const char *, unsigned int, unsigned char, unsigned char, unsigned char)) LogMsg_4)(0x504, s + 0x244, *((unsigned short *) ((bta_hh_cb + (new_var * 0x20)) + 0x1e)), bta_hh_cb[(new_var * 0x20) + 0x2c], bta_hh_cb[(i * 0x20) + 0x23], new_var2[(i * 0x20) + 0x22]);
+    }
+  }
+
+  if (appl_trace_level >= 5)
+  {
+    ((void (*)(int, const char *)) LogMsg_0)(0x504, s + 0x280);
+  }
 }
 
 #pragma optimize_for_size off
@@ -2824,6 +2901,76 @@ void btm_read_remote_version_complete(unsigned char *p)
         }
     }
 }
+
+extern unsigned char *btm_find_dev_by_handle(unsigned int id);
+extern int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b);
+extern int btsnd_hcic_write_link_super_tout(int a, unsigned int b);
+extern int BTM_SetLinkPolicy(unsigned char *remote_bda, unsigned short *settings);
+extern char lbl_804C9D18[];
+void btm_read_remote_features_complete(unsigned char *p)
+{
+    unsigned char *e = btm_cb + 0x34;
+    int i;
+
+    if (p[0] == 0) {
+        unsigned short handle = (unsigned short)(p[1] + (p[2] << 8));
+        for (i = 0; i < 4; i++, e += 0x11c) {
+            if (e[0x119] && *(unsigned short *)e == handle) {
+                unsigned short mask;
+                unsigned short pkt;
+                unsigned int t;
+                unsigned char *dev;
+                unsigned char *q;
+                unsigned short h;
+
+                e[0x110] = p[3];
+                e[0x111] = p[4];
+                e[0x112] = p[5];
+                e[0x113] = p[6];
+                e[0x114] = p[7];
+                e[0x115] = p[8];
+                e[0x116] = p[9];
+                e[0x117] = p[10];
+                dev = btm_find_dev_by_handle(handle);
+                if (dev != 0) {
+                    memcpy(dev + 0x77, e + 0x110, 8);
+                    mask = *(unsigned short *)(btm_cb + 0x654);
+                    t = mask & 0xcc18;
+                    pkt = t & ~0x3306;
+                    if (btm_cb[0x636] >= 3)
+                        pkt = (unsigned short)(t | (mask & 0x3306));
+                    if (btm_cb[0x27c0] >= 4)
+                        ((void (*)(int, char *, unsigned int))LogMsg_1)(0xd0003, lbl_804C9D18, (unsigned short)pkt);
+                    if ((unsigned char)btsnd_hcic_change_conn_type(*(unsigned short *)e, pkt)) {
+                        *(unsigned short *)(e + 2) = pkt;
+                        if (*(unsigned short *)(btm_cb + 0x4c4) != 0)
+                            BTM_SetLinkPolicy(e + 8, (unsigned short *)(btm_cb + 0x4c4));
+                    }
+                }
+                h = *(unsigned short *)(btm_cb + 0x4c6);
+                q = btm_cb + 0x34;
+                for (i = 0; i < 4; i++, q += 0x11c) {
+                    if (q[0x119]) {
+                        if (memcmp(q + 8, e + 8, 6) == 0)
+                            goto found;
+                    }
+                }
+                q = 0;
+            found:
+                if (q != 0) {
+                    *(unsigned short *)(q + 0x10e) = h;
+                    if (q[0x11a] == 0)
+                        btsnd_hcic_write_link_super_tout(*(unsigned short *)q, h);
+                }
+                if (*(void **)(btm_cb + 0x4c8) != 0)
+                    (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x4c8))
+                        (e + 8, e + 0xe, e + 0x11, e + 0x110, 1);
+                return;
+            }
+        }
+    }
+}
+
 #pragma optimize_for_size reset
 extern unsigned char btsnd_hcic_disconnect(unsigned short, int);
 extern void BTM_DeleteStoredLinkKey(void*, int);
@@ -3221,6 +3368,70 @@ done:
     if (btsnd_hcic_disconnect(id, 0x13) == 0)
         return 3;
     return 0;
+}
+
+extern char lbl_804C9CD8[];
+void btm_chg_all_acl_pkt_types(int entering_sco)
+{
+    char *s = lbl_804C9CD8;
+    unsigned int i;
+    unsigned char *p = btm_cb + 0x34;
+    unsigned char pm[12];
+    unsigned char mode;
+    unsigned short allowed;
+    unsigned int t;
+    unsigned short mask;
+    unsigned int pkt;
+
+    if (entering_sco) {
+        for (i = 0; i < 4; i++, p += 0x11c) {
+            if (p[0x119] != 0) {
+                if (btm_cb[0x27c0] >= 5)
+                    ((void (*)(int, char *, unsigned int))LogMsg_1)(0xd0004, s + 0x38c, *(unsigned short *)p);
+                *(unsigned short *)(p + 4) = *(unsigned short *)(p + 2);
+                mask = 0x18;
+                if (btm_cb[0x636] >= 3)
+                    mask |= 0x3300;
+                allowed = *(unsigned short *)(btm_cb + 0x654);
+                t = mask & allowed & 0xcc18;
+                pkt = t & ~0x3306;
+                if (btm_cb[0x636] >= 3)
+                    pkt = (unsigned short)(t | ((mask | allowed) & 0x3306));
+                if (btm_cb[0x27c0] >= 4)
+                    ((void (*)(int, char *, unsigned int))LogMsg_1)(0xd0003, s + 0x40, (unsigned short)pkt);
+                if ((unsigned char)btsnd_hcic_change_conn_type(*(unsigned short *)p, (unsigned short)pkt))
+                    *(unsigned short *)(p + 2) = pkt;
+            }
+        }
+    } else {
+        for (i = 0; i < 4; i++, p += 0x11c) {
+            if (p[0x119] != 0 && *(unsigned short *)(p + 4) != 0) {
+                if ((unsigned char)BTM_ReadPowerMode(p + 8, &mode) == 0) {
+                    if (mode == 2) {
+                        if (btm_cb[0x27c0] >= 5)
+                            ((void (*)(int, char *, unsigned int))LogMsg_1)(0xd0004, s + 0x3bc, *(unsigned short *)p);
+                        pm[8] = 0;
+                        BTM_SetPowerMode(0x80, p + 8, pm);
+                    } else {
+                        if (btm_cb[0x27c0] >= 5)
+                            ((void (*)(int, char *, unsigned int, unsigned int))LogMsg_2)(0xd0004, s + 0x3ec, *(unsigned short *)p, *(unsigned short *)(p + 2));
+                        mask = *(unsigned short *)(p + 4);
+                        allowed = *(unsigned short *)(btm_cb + 0x654);
+                        t = mask & allowed & 0xcc18;
+                        pkt = t & ~0x3306;
+                        if (btm_cb[0x636] >= 3)
+                            pkt = (unsigned short)(t | ((mask | allowed) & 0x3306));
+                        if (btm_cb[0x27c0] >= 4)
+                            ((void (*)(int, char *, unsigned int))LogMsg_1)(0xd0003, s + 0x40, (unsigned short)pkt);
+                        if ((unsigned char)btsnd_hcic_change_conn_type(*(unsigned short *)p, (unsigned short)pkt)) {
+                            *(unsigned short *)(p + 2) = pkt;
+                            *(unsigned short *)(p + 4) = 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 int BTM_SecDeleteDevice(void* key);
@@ -4688,3 +4899,26 @@ typedef struct {
 } WUEntry_8042C858;
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+typedef struct hh_dev_803EE67C {
+    unsigned char pad0[8];
+    unsigned char bda[6];
+    unsigned char attr;
+    unsigned char psm;
+    unsigned char state;
+    unsigned char pad1[2];
+    unsigned char idx;
+    unsigned char pad2[3];
+    unsigned char link_up;
+    unsigned char pad3;
+    unsigned int evt;
+    unsigned char pad4[2];
+} hh_dev_803EE67C;
+typedef struct hh_cb_803EE67C {
+    hh_dev_803EE67C dev[16];
+    unsigned char idx_map[16];
+    unsigned char pad0[0x10];
+    void *p_cback;
+    void *sdp;
+    unsigned char pad1[4];
+} hh_cb_803EE67C;
+extern unsigned char bta_hh_cb[];
