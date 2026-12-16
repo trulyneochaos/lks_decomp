@@ -51,7 +51,7 @@ void fn_801AE678(int a, int b, int c)
     fn_801B3760(entry, 8, 0, 0, 0, 0xff);
     fn_801B3650(entry, lbl_8055B810, (float)a);
     fn_801B3AE0(manager, 2, entry, 1, (float)a);
-    if ((lbl_805578F0 >> 24) != 0) {
+    if ((lbl_805578F0 & 0xff) != 0) {
         if (lbl_805578F0 & 1) {
             h = fn_8008A6C4();
             fn_8008A864(h, 1);
