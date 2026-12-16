@@ -24,7 +24,7 @@ extern float lbl_8055AB28;
 extern float lbl_8055AB40;
 extern float lbl_8055AB18;
 extern unsigned short fn_80230F94(void *);
-extern float fn_80264E24(void *);
+extern int fn_80264E24(void *);
 extern void fn_80059BA8(float *, const float *, const float *);
 extern void PSVECNormalize(float *, float *);
 extern void fn_8004BFD8(float *, float *, float);
@@ -64,6 +64,7 @@ int fn_80161388(char *self, char *arg, float arg2)
     st.b = *(int *)(arg + 0x364);
     sel = fn_80230F94(&st);
     *(unsigned short *)(self + 0x4592) = sel;
+    flag = 1;
     switch (sel) {
     case 0xf:
     case 0x2e:
@@ -74,19 +75,17 @@ int fn_80161388(char *self, char *arg, float arg2)
     case 0x33:
     case 0x34:
     case 0x23ad:
-        flag = 1;
         break;
     default:
         flag = 0;
         break;
     }
-    sel = sel & 0xffff;
     if (flag == 0) {
         return 0;
     }
     f31 = ((float (*)(void *))(*(void ***)arg)[0x228 / 4])(arg);
     f30 = lbl_8055AB14;
-    if ((signed char)fn_80264E24(arg) == 4) {
+    if ((signed char)((int)fn_80264E24(arg)) == 4) {
         f31 = f31 * lbl_8055AB24;
         f30 = lbl_8055AB28;
     }
