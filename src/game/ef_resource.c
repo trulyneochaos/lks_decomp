@@ -225,8 +225,8 @@ static inline int fn_8037C788_ptrok2(unsigned int v)
      (int)(((unsigned int)(p) & 0xf8000000u) + 0x30000000u) != 0 && \
      (int)(((unsigned int)(p) & 0xffffc000u) + 0x20000000u))
 
-#define NW4R_ASSERT(ptr, line) \
-    do { if ((unsigned int)(ptr) == 0) {} } while (0)
+#define NW4R_ASSERT(line, ptr, fmt) \
+    do { if (!fn_8037CAAC_ptrok(ptr)) Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, (line), lbl_80491CA8 + (fmt), (ptr)); } while (0)
 
 #pragma pop
 
