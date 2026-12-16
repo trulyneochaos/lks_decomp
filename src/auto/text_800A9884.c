@@ -55,7 +55,7 @@ int fn_800A9884(char *self, char *src, char *name, int (*create)(void *, char *,
         return 0;
     }
     SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(block + 0xc, block + 0x10);
-    __ct__Q29CPackInfo16PackHeaderAccessFv(block + 0x8);
+    __clone__Q29CPackInfo16PackHeaderAccessFv(block + 0x8, block + 0x10);
     while (areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(block + 0xc, block + 0x8) != 0) {
         strcpy(block + 0x18, GetFileName__Q29CPackInfo16PackHeaderAccessFv(block + 0xc));
         name = (char *)GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(block + 0xc);
