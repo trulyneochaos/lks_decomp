@@ -391,6 +391,124 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
     GXSetCurrentMtx(0);
 }
 
+extern void fn_80350020();
+extern void fn_803501EC();
+extern void fn_803502A8();
+extern void fn_803502C4();
+extern void fn_803503D4();
+extern void CalcAhead_NoDesign__Q34nw4r2ef16DrawStrategyImplFPQ34nw4r4math4VEC3PQ44nw4r2ef16DrawStrategyImpl12AheadContextPQ34nw4r2ef8Particle();
+void fn_80352E58(char *self, char *pManager)
+{
+    char *pm;
+    char *res;
+    unsigned int addr;
+    int a, b, c, d, e, f;
+    void (*ahead)(float *, char *, void *);
+    float *vec;
+
+    addr = (unsigned int)pManager;
+    a = 1;
+    b = 1;
+    c = 1;
+    d = 1;
+    e = 1;
+    f = 1;
+    if ((addr & 0xff000000) != 0x80000000 &&
+        (addr & 0xff800000) != 0x81000000) {
+        f = 0;
+    }
+    if (f && (addr & 0xf8000000) != 0x90000000) {
+        e = 0;
+    }
+    if (e && (addr & 0xff000000) != 0xc0000000) {
+        d = 0;
+    }
+    if (d && (addr & 0xff800000) != 0xc1000000) {
+        c = 0;
+    }
+    if (c && (addr & 0xf8000000) != 0xd0000000) {
+        b = 0;
+    }
+    if (b && (addr & 0xffffc000) != 0xe0000000) {
+        a = 0;
+    }
+    if (a != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x2a2, lbl_8048FB4C + 0x4f, pManager);
+    }
+    pm = *(char **)(pManager + 0x24);
+    addr = (unsigned int)pm;
+    if ((addr & 0xff000000) != 0x80000000 &&
+        (addr & 0xff800000) != 0x81000000) {
+        f = 0;
+    }
+    if (f && (addr & 0xf8000000) != 0x90000000) {
+        e = 0;
+    }
+    if (e && (addr & 0xff000000) != 0xc0000000) {
+        d = 0;
+    }
+    if (d && (addr & 0xff800000) != 0xc1000000) {
+        c = 0;
+    }
+    if (c && (addr & 0xf8000000) != 0xd0000000) {
+        b = 0;
+    }
+    if (b && (addr & 0xffffc000) != 0xe0000000) {
+        a = 0;
+    }
+    if (a != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x2a3, lbl_8048FB4C + 0x80, pm);
+    }
+    res = pm + 0x9c;
+    addr = (unsigned int)res;
+    if ((addr & 0xff000000) != 0x80000000 &&
+        (addr & 0xff800000) != 0x81000000) {
+        f = 0;
+    }
+    if (f && (addr & 0xf8000000) != 0x90000000) {
+        e = 0;
+    }
+    if (e && (addr & 0xff000000) != 0xc0000000) {
+        d = 0;
+    }
+    if (d && (addr & 0xff800000) != 0xc1000000) {
+        c = 0;
+    }
+    if (c && (addr & 0xf8000000) != 0xd0000000) {
+        b = 0;
+    }
+    if (b && (addr & 0xffffc000) != 0xe0000000) {
+        a = 0;
+    }
+    if (a != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0x2a6, lbl_8048FB4C + 0xbc, res);
+    }
+    switch (*(unsigned char *)(res + 0x12)) {
+    case 0:
+    case 6:
+    case 7:
+        ahead = fn_80350020;
+        break;
+    case 1:
+        ahead = fn_803501EC;
+        break;
+    case 2:
+        ahead = fn_803502A8;
+        break;
+    case 3:
+        ahead = fn_803502C4;
+        break;
+    case 4:
+        ahead = CalcAhead_NoDesign__Q34nw4r2ef16DrawStrategyImplFPQ34nw4r4math4VEC3PQ44nw4r2ef16DrawStrategyImpl12AheadContextPQ34nw4r2ef8Particle;
+        break;
+    default:
+        ahead = fn_803503D4;
+        break;
+    }
+    vec = *(float **)((char *)self + 0x24);
+    ahead(vec, (char *)pManager + 0x9c, *(void **)((char *)pManager + 0x24));
+}
+
 #pragma pop
 
 // --- auto/text_803521A8.c
@@ -410,5 +528,16 @@ void fn_80352C94(float *self, void *a, unsigned int flags)
 // --- auto/text_80352E58.c
 #pragma push
 #pragma paired on
+static inline int ptrOk(unsigned int addr)
+{
+    if ((addr & 0xff000000) == 0x80000000) return 1;
+    if ((addr & 0xff800000) == 0x81000000) return 1;
+    if ((addr & 0xf8000000) == 0x90000000) return 1;
+    if ((addr & 0xff000000) == 0xc0000000) return 1;
+    if ((addr & 0xff800000) == 0xc1000000) return 1;
+    if ((addr & 0xf8000000) == 0xd0000000) return 1;
+    if ((addr & 0xffffc000) == 0xe0000000) return 1;
+    return 0;
+}
 
 #pragma pop
