@@ -64,8 +64,6 @@ void *fn_801F84B0(S2 *s2, int mode)
     char pad[0x40];
     int ok;
 
-    pad[0] = 0;
-
     switch (mode) {
     case 2:
         if (s->sel0 == 0) {
