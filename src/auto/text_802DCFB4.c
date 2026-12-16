@@ -13,7 +13,7 @@ extern void fn_8004BDB4(void *, void *);
 extern float fn_8007235C(float);
 extern void fn_8008B640(void *);
 extern void fn_8008B69C(void *, void *, int);
-extern void fn_802DCDB8(void *, float, void *, void *, void *);
+extern void fn_802DCDB8(void *, float, void *, void *);
 extern void fn_802DCBC4(void *, void *);
 extern void dtor_8008B650(void *, int);
 extern float lbl_8055DEDC;
