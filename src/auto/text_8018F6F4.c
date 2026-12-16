@@ -7,15 +7,12 @@ extern int strncmp(const char *s1, const char *s2, unsigned long n);
 static inline int chrp(const char *s, char c)
 {
     int flag = 0;
-    while (1) {
+    do {
         if (*s == c)
             flag = 1;
         else if (flag)
             break;
-        if (*s == 0)
-            break;
-        s++;
-    }
+    } while (*++s != 0);
     return flag;
 }
 
