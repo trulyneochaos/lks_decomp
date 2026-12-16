@@ -13,6 +13,7 @@ typedef void (*FnT)(char *);
 typedef FnT *FnTPtr;
 typedef void *(*FnV1)(void *, char *, int, int);
 typedef void *(*FnV2)(void *, char *);
+typedef void *(*FnV6)(void *, char *);
 typedef void (*FnV3)(void *);
 typedef void (*FnV4)(void *, int);
 
