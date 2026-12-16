@@ -27,6 +27,16 @@ typedef struct {
     Obj803101A0 *obj;
 } Self803101A0;
 
+static inline void fn_803101A0_setmode(Obj803101A0 *o, unsigned int m)
+{
+    o->flags = (o->flags & ~7) | m;
+}
+
+static inline void fn_803101A0_clean(Obj803101A0 *o)
+{
+    o->flags &= ~8;
+}
+
 static inline int fn_803101A0_ne3(const float *a, const float *b)
 {
     return a[0] != b[0] || a[1] != b[1] || a[2] != b[2];
@@ -43,9 +53,7 @@ void fn_803101A0(Self803101A0 *self, Arg803101A0 *a)
         o = self->obj;
         switch (a->type) {
         case 0:
-            if (!(o->flags & 1) ||
-                (a->f1[0] != o->v1[0] || a->f1[1] != o->v1[1] || a->f1[2] != o->v1[2]) ||
-                (a->f2[0] != o->v2[0] || a->f2[1] != o->v2[1] || a->f2[2] != o->v2[2])) {
+            if (!(o->flags & 1) || fn_803101A0_ne3(a->f1, o->v1) || fn_803101A0_ne3(a->f2, o->v2)) {
                 o->flags = (o->flags & ~7) | 1;
                 o->v1[0] = a->f1[0];
                 o->v1[1] = a->f1[1];
@@ -57,8 +65,7 @@ void fn_803101A0(Self803101A0 *self, Arg803101A0 *a)
             }
             break;
         case 1:
-            if (!(o->flags & 2) ||
-                (a->f3[0] != o->v3[0] || a->f3[1] != o->v3[1] || a->f3[2] != o->v3[2])) {
+            if (!(o->flags & 2) || fn_803101A0_ne3(a->f3, o->v3)) {
                 o->flags = (o->flags & ~7) | 2;
                 o->v3[0] = a->f3[0];
                 o->v3[1] = a->f3[1];
@@ -67,9 +74,7 @@ void fn_803101A0(Self803101A0 *self, Arg803101A0 *a)
             }
             break;
         case 2:
-            if (!(o->flags & 4) ||
-                (a->f2[0] != o->v2[0] || a->f2[1] != o->v2[1] || a->f2[2] != o->v2[2]) ||
-                a->f4 != o->v4) {
+            if (!(o->flags & 4) || fn_803101A0_ne3(a->f2, o->v2) || a->f4 != o->v4) {
                 o->flags = (o->flags & ~7) | 4;
                 o->v2[0] = a->f2[0];
                 o->v2[1] = a->f2[1];
