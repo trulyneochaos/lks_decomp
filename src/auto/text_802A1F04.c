@@ -44,12 +44,12 @@ extern int CPackFile__GetFileFromPack(void *self, const char *name, void *info);
 extern void __dt__9CPackFileFv(void *self, int flag);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" int fn_802A1F04(char *self)
+extern "C" unsigned char fn_802A1F04(char *self)
 {
     char *a = (char *)fn_8010EB68() + 4;
     char *b = (char *)fn_800651A8();
     char *c = (char *)fn_8014C77C();
-    int ret = 2;
+    unsigned char ret = 2;
 
     switch (*(unsigned char *)(self + 0x18)) {
     case 0:
