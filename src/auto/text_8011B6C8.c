@@ -62,8 +62,10 @@ void fn_8011B6C8(char *self)
 {
     Vec3 v1, v2, v3;
     Vec4 w, out;
+    VPadPsa *buf;
     char *o;
     float f;
+    float n;
     unsigned char m;
 
     if (*(signed char *)(self + 0xec6) < 0) {
@@ -92,17 +94,27 @@ void fn_8011B6C8(char *self)
             *(float *)(self + 0xc24) = lbl_8055A338;
         }
     }
+    f = lbl_8055A39C;
+    buf = (VPadPsa *)(self + 0xb64);
+    vadd(&v1, self + 0xb40, buf);
+    vadd(&v2, self + 0xb58, buf);
+    vadd(&v3, self + 0xb4c, buf);
+    vscale(&v1, f);
+    vscale(&v2, f);
+    vscale(&v3, f);
+
     if (*(void **)(self + 0xaf0) != 0 && fn_801011B8(*(void **)(self + 0xaf0)) != 0) {
         m = *(unsigned char *)((char *)fn_801011B8(*(void **)(self + 0xaf0)) + 0xd);
     } else {
         m = 0xff;
     }
     if (m != 4) {
-        f = lbl_8055A338 - *(float *)(self + 0xc24);
-        vsum3(&out, self + 0xb40, self + 0xb58, self + 0xb4c, *(float *)(self + 0xc24), f, f);
+        n = *(float *)(self + 0xc24);
+        f = lbl_8055A338 - n;
+        vmix3(&out, self + 0xb40, self + 0xb58, self + 0xb4c, n, f, f);
     }
-    w.x = v1.x; w.y = v1.y; w.z = v1.z;
     w.w = lbl_8055A360;
+    vcopy(&w, &v1);
     out.w = lbl_8055A360;
     out.y = lbl_8055A3B4;
     out.z = ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
