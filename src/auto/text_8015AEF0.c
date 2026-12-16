@@ -30,7 +30,7 @@ static inline void wait_active2(char *self, int k)
         int t1;
         int t2;
 
-        OSSleepTicks((int)(lbl_800000F8 * 0x10624DD3ull >> 38));
+        OSSleepTicks(((lbl_800000F8 >> 2) / 1000u) * 10u / 8u);
         t1 = *(int *)(self + k * 0x24 + 0x188c);
         if (t1 == 1) {
             t2 = *(int *)(self + k * 4 + 0x1308);
