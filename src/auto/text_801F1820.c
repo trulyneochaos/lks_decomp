@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { int n[4]; } NameTbl;
+typedef struct { char pad[0x24]; int f20; float f24; int f28; int f2c; } Obj802C5B20c;
+typedef struct { char pad[0x44]; int a44; char c4c; char pad4d[3]; } S802C5BC0;
 
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
@@ -20,22 +22,21 @@ extern void fn_802C5B20(void *);
 extern void fn_802C5BC0(void *, float, int, int, int, int, int);
 extern void fn_802C5CB0(void *);
 extern void dtor_80081EAC(void *, int);
-int fn_801F1820(int *self)
+int fn_801F1820(int *params)
 {
-    char *s = (char *)self;
+    char *s = (char *)params;
     int a, b, c, d, e, g;
     float f;
-    char buf0[0x40], buf1[0x40], buf2[0x40], buf3[0x40], buf4[0x40], buf5[0x40];
     char obj[0x3c];
+    char buf0[0x40], buf1[0x40], buf2[0x40], buf3[0x40], buf4[0x40], buf5[0x40];
 
     if (*(int *)(s + 0x0) == 0) {
         a = *(int *)(s + 0x4);
     } else {
         NameTbl t = lbl_80473548;
         sprintf(buf0, lbl_8049D6D8, t.n[*(int *)(s + 0x0)]);
-        if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf0);
-        }
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf0);
         OSReport(lbl_8049D6C8, buf0);
         OSReport(lbl_80555040);
         a = 0;
@@ -45,9 +46,8 @@ int fn_801F1820(int *self)
     } else {
         NameTbl t = lbl_80473548;
         sprintf(buf1, lbl_8049D6D8, t.n[*(int *)(s + 0x8)]);
-        if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf1);
-        }
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf1);
         OSReport(lbl_8049D6C8, buf1);
         OSReport(lbl_80555040);
         b = 0;
@@ -57,9 +57,8 @@ int fn_801F1820(int *self)
     } else {
         NameTbl t = lbl_80473548;
         sprintf(buf2, lbl_8049D6D8, t.n[*(int *)(s + 0x10)]);
-        if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf2);
-        }
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf2);
         OSReport(lbl_8049D6C8, buf2);
         OSReport(lbl_80555040);
         c = 0;
@@ -69,9 +68,8 @@ int fn_801F1820(int *self)
     } else {
         NameTbl t = lbl_80473548;
         sprintf(buf3, lbl_8049D6D8, t.n[*(int *)(s + 0x18)]);
-        if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf3);
-        }
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf3);
         OSReport(lbl_8049D6C8, buf3);
         OSReport(lbl_80555040);
         d = 0;
@@ -81,9 +79,8 @@ int fn_801F1820(int *self)
     } else {
         NameTbl t = lbl_80473548;
         sprintf(buf4, lbl_8049D6D8, t.n[*(int *)(s + 0x20)]);
-        if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf4);
-        }
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf4);
         OSReport(lbl_8049D6C8, buf4);
         OSReport(lbl_80555040);
         f = lbl_8055BF74;
@@ -93,9 +90,8 @@ int fn_801F1820(int *self)
     } else {
         NameTbl t = lbl_80473548;
         sprintf(buf5, lbl_8049D6D8, t.n[*(int *)(s + 0x28)]);
-        if (lbl_805575D8 != 0) {
-            ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, buf5);
-        }
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf5);
         OSReport(lbl_8049D6C8, buf5);
         OSReport(lbl_80555040);
         g = 0;
