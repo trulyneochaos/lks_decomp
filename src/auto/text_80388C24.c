@@ -10,6 +10,7 @@ typedef struct Joint_s {
     float fx, fy, fz;
     char pad6[4];
     float rx, ry, rz;
+    char pad7[4];
     float sx;
     float sy;
     char pad4[8];
