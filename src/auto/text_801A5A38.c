@@ -30,6 +30,15 @@ extern char lbl_804A4FF8[];
 extern float lbl_8055B6B8, lbl_8055B6B0, lbl_8055B6B4, lbl_8055B6A8, lbl_8055B6AC, lbl_8055B69C, lbl_8055B6A0, lbl_8055B6A4, lbl_8055B6BC;
 extern float lbl_8055B688;
 extern int lbl_8055DB18;
+typedef struct {
+    unsigned char pad0[0x10];
+    int state;
+    unsigned char pad1[8];
+    unsigned char sub[0x164];
+    int count;
+    unsigned char pad[4];
+    int table[8];
+} Self;
 #pragma use_lmw_stmw on
 void fn_801A5A38(char *self)
 {
