@@ -470,8 +470,8 @@ extern int __AXCommandListPosition;
 extern unsigned int __AXCallbackAuxA;
 extern unsigned int __AXCallbackAuxB;
 extern unsigned int __AXCallbackAuxC;
+typedef void (*AXCallbackAux)(void**, unsigned int);
 
-struct OSContext;
 typedef struct OSAlarm OSAlarm;
 typedef void (*OSAlarmHandler)(OSAlarm* alarm, struct OSContext* context);
 struct OSAlarm {
