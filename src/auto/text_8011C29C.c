@@ -6,7 +6,7 @@
 extern void fn_8011DF48(char *);
 extern char *fn_800AEE70(void);
 extern void fn_800B6494(char *, char *, char *);
-extern unsigned char fn_8014D0B8(int);
+extern int fn_8014D0B8(int);
 extern char fn_8011360C(char *);
 extern int fn_8020CF34(void);
 extern int fn_80207C74(void);
@@ -48,23 +48,26 @@ void fn_8011C29C(char *self, char *p)
     fn_80207C74();
     b = fn_8004F18C(v);
     fn_800EC560(self, *(int *)(p + 0x18));
+    *(int *)(self + 0x37c) = 1;
     if (*(int *)(self + 0x288) != 0) {
         c = *(int *)(self + 0x208);
     } else {
         c = -1;
     }
-    *(int *)(self + 0x37c) = 1;
-    if (c != -1) {
+    if ((unsigned int)(c + 1) != 0xffff) {
         p2 = (char *)fn_800B3CE4(fn_800AEE70(), c);
         if (p2 != 0) {
             r1 = fn_8011360C(p2);
         }
     }
-    if (r1 >= 0 && r1 < 4) {
+    if (r1 < 0) {
+        e = 0;
+    } else if (r1 < 4) {
         fn_8014D0B8(*(int *)(v + 0x10));
-        v = fn_80208F20(r0);
-        if (v != 0) {
-            e = *(unsigned char *)(v + r1 + 0x4c);
+        g = fn_80207C74();
+        g = fn_80208F20(r0);
+        if (g != 0) {
+            e = *(unsigned char *)(g + r1 + 0x4c);
         } else {
             e = 0;
         }
