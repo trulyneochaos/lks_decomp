@@ -1108,6 +1108,8 @@ void __OSStopPlayRecord(void);
 int __OSUnRegisterStateEvent(void);
 int OSDisableScheduler(void);
 void __OSShutdownDevices(unsigned int);
+extern unsigned char GPFifoReady_80558211;
+extern unsigned char CPGPLinked_80558228;
 int OSEnableScheduler(void);
 void __OSRelaunchTitle(void*);
 void __OSReboot(unsigned int, int);
