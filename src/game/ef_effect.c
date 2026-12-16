@@ -321,7 +321,7 @@ char *fn_8036D528(char *self, char **objp, int a, int b)
           || ((mask & 0xFFFFC000) == 0x20000000)))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x79, lbl_80490CB0 + 0x44, obj);
     if (!(*(unsigned *)(obj + 8) & 2))
-        Warning__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x7d, lbl_80490CB0 + 0xec, obj);
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x7d, lbl_80490CB0 + 0xec, *(char **)obj);
     et = (char *)(*(void *(**)(void *))(**(char ***)(self + 0x20) + 0x24))(*(void **)(self + 0x20));
     if (et == 0)
         return 0;
