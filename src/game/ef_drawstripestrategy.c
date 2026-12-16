@@ -113,7 +113,9 @@ void fn_80361840(char *self, char *info, char *pManager)
             break;
         if (ptcl == 0)
             break;
+        cnt++;
     }
+    (void)cnt;
 }
 
 
