@@ -7,6 +7,7 @@ typedef struct {
     int type;
     float value;
     void *ptr;
+    int pad;
 } MArg;
 
 typedef struct {
@@ -39,7 +40,7 @@ int fn_801F8B88(MArg *args, int n, float f1)
     switch (n) {
     case 2:
         if (args[0].type == 1) {
-            v = args[0].value;
+            *(float *)&v = args[0].value;
         } else {
             names = lbl_80473900;
             sprintf(buf, lbl_8049D6D8, names.p[args[0].type], names.p[1]);
@@ -48,7 +49,6 @@ int fn_801F8B88(MArg *args, int n, float f1)
             }
             OSReport(lbl_8049D6C8, buf);
             OSReport(lbl_80555040);
-            fn_800EC7E8(*(void **)lbl_80557778, 0);
             v = fn_800EC7E8(*(void **)lbl_80557778, 0);
         }
         if (args[0].type == 3 && args[0].ptr != 0) {
