@@ -7,7 +7,7 @@ struct S8018FCE4 {
     unsigned int field8;
     int fieldC;
     char field10[0x1420];
-    int field1430;
+    unsigned int field1430;
     unsigned int field1434;
     unsigned int field1438;
     unsigned char field143C;
