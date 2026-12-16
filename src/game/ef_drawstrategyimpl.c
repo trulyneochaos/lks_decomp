@@ -139,6 +139,107 @@ char *fn_8035F41C(char *self, char *current)
     return p;
 }
 
+extern float lbl_8055EB14;
+extern float lbl_8055EB18;
+extern void GXSetClipMode(int);
+extern void GXSetNumTevStages(int);
+extern void GXSetTevSwapModeTable(int, int, int, int, int);
+extern void GXSetTevDirect(int);
+extern void GXSetTevColorIn(int, int, int, int, int);
+extern void GXSetTevAlphaIn(int, int, int, int, int);
+extern void GXSetTevColorOp(int, int, int, int, int, int);
+extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXSetTevKColorSel(int, int);
+extern void GXSetTevKAlphaSel(int, int);
+extern void GXSetTevSwapMode(int, int, int);
+extern void GXSetTevOrder(int, int, int, int);
+extern void GXSetNumIndStages(int);
+extern void GXSetIndTexOrder(int, int, int);
+extern void GXSetIndTexCoordScale(int, int, int);
+extern void GXSetIndTexMtx(int, void*, int);
+extern void GXSetTevIndirect(int, int, int, int, int, int, int, int, int, int);
+extern void GXSetZCompLoc(int);
+extern void GXSetCullMode(int);
+extern void GXSetCoPlanar(int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetZMode(int, int, int);
+extern void GXSetFog(int, float, float, float, float, void*);
+
+typedef struct {
+    unsigned short f_0;      /* 0x0 */
+    unsigned char f_2[3];    /* 0x2 */
+    unsigned char f_5;       /* 0x5: tev stage count */
+    unsigned char f_6;       /* 0x6 */
+    unsigned char f_7;       /* 0x7: indirect flags */
+    unsigned char f_8[0x58]; /* 0x8: per-stage arrays */
+} EFDrawInfo;
+
+typedef struct {
+    unsigned char r, g, b, a;
+} GXCol;
+
+void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
+{
+    int i;
+    int swap;
+    unsigned char f0byte;
+
+    GXSetClipMode(info->f_0 >> 3 & 1);
+    GXSetNumTevStages(info->f_5);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    for (i = 0; i < info->f_5; i++) {
+        GXSetTevDirect(i);
+        f0byte = info->f_8[i];
+        GXSetTevColorIn(i, info->f_8[i + 4], info->f_8[i + 5], info->f_8[i + 6], info->f_8[i + 7]);
+        GXSetTevAlphaIn(i, info->f_8[i + 0x28], info->f_8[i + 0x29], info->f_8[i + 0x2a], info->f_8[i + 0x2b]);
+        GXSetTevColorOp(i, info->f_8[i + 0x14], info->f_8[i + 0x15], info->f_8[i + 0x16], info->f_8[i + 0x17], info->f_8[i + 0x18]);
+        GXSetTevAlphaOp(i, info->f_8[i + 0x38], info->f_8[i + 0x39], info->f_8[i + 0x3a], info->f_8[i + 0x3b], info->f_8[i + 0x3c]);
+        GXSetTevKColorSel(i, info->f_8[i + 0x50]);
+        GXSetTevKAlphaSel(i, info->f_8[i + 0x54]);
+        GXSetTevSwapMode(i, 0, 0);
+        switch (f0byte) {
+        case 0:
+            GXSetTevOrder(i, 0, 0, 4);
+            break;
+        case 1:
+            GXSetTevOrder(i, self[0xc8], self[0xc8], 4);
+            break;
+        default:
+            GXSetTevOrder(i, 0xff, 0xff, 4);
+            break;
+        }
+    }
+    if (info->f_0 & 0x40) {
+        GXSetNumIndStages(1);
+        GXSetIndTexOrder(0, self[0xcc], self[0xcc]);
+        GXSetIndTexCoordScale(0, 0, 0);
+        GXSetIndTexMtx(1, (void*)((char*)info + 0x90), info->f_8[0xa0]);
+        swap = 1;
+        for (i = 0; i < info->f_5; i++) {
+            if (info->f_7 & swap)
+                GXSetTevIndirect(i, 0, 0, 7, 1, 0, 0, 0, 0, 0);
+            swap <<= 1;
+        }
+    } else {
+        GXSetNumIndStages(0);
+    }
+    GXSetZCompLoc(info->f_0 >> 2 & 1);
+    GXSetCullMode(0);
+    GXSetCoPlanar(0);
+    GXSetBlendMode(info->f_5 + 0x57, info->f_5 + 0x58, info->f_5 + 0x59, info->f_5 + 0x5a);
+    GXSetZMode(info->f_0 & 1, info->f_8[0x6c], info->f_0 >> 1 & 1);
+    if (info->f_0 & 0x1000) {
+        GXSetFog(p2[0x70], *(float*)(p2 + 0x74), *(float*)(p2 + 0x78), *(float*)(p2 + 0x7c), *(float*)(p2 + 0x80), p2 + 0x84);
+    } else {
+        GXCol col;
+        col.r = 0;
+        col.g = 0;
+        col.b = 0;
+        col.a = 0;
+        GXSetFog(0, lbl_8055EB14, lbl_8055EB18, lbl_8055EB14, lbl_8055EB18, &col);
+    }
+}
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 void* fn_8035F564(char* self, char* node)
 {
