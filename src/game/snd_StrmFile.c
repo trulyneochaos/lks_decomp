@@ -218,9 +218,6 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
         Panic__Q24nw4r2dbFPCciPCce(&lbl_80556588, 0x88, lbl_804AA558);
     if (ref->dataType != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_80556590, 0x88, lbl_804AA580);
-    hdr = *(unsigned char **)(self + 8);
-    in = (unsigned short *)fn_80298B38(ref->dataType, ref->dataOffset, hdr + 8);
-    out[0] = in[0];
     return 1;
 }
 
