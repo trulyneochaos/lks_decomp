@@ -48,7 +48,7 @@ void fn_80213E60(char *self)
     fn_80166CB8(*(void **)(self + 0x78), 0x10);
     a = fn_80191284(self + 0x1278);
     fn_80169180();
-    fn_802124EC(fn_80190C38(), 1);
+    fn_80212492(fn_80190C38(), 1);
     state = (int *)(self + 0x1270);
     switch (*state) {
     case 0:
