@@ -49,6 +49,35 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const 
 extern void fn_802F89E0(float *p, float x);
 extern void fn_8030502C(unsigned char *self);
 extern int __fpclassifyf(float);
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma inline_depth off
+static inline int IsValidPtrTop(const void *p)
+{
+    unsigned int v = (unsigned int)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
+void fn_80304378(unsigned char *self, float f)
+{
+    int ok = 0;
+    if (!IsValidPtrTop(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x265, lbl_80489DFF + 0x12, (const char *)self);
+    if (__fpclassifyf(f) > 2) {
+        if (__fpclassifyf(f) != 1)
+            ok = 1;
+    }
+    if (!ok) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x266, lbl_80489DFF + 0x297, 0);
+    }
+    fn_802F89E0((float *)(self + 0x18), f);
+    if (*(int *)(self + 0x30) != 0)
+        fn_8030502C(self);
+}
+#pragma pop
 
 // --- auto/text_803017F8.c
 #pragma push
