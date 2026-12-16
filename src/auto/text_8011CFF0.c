@@ -31,9 +31,13 @@ typedef float v2sf_pair __attribute__((vector_size(8)));
 
 static inline void vsub(Vec *out, const Vec *a, const Vec *b)
 {
-    ((v2sfx *)out)[0] = ((const v2sfx *)a)[0] - ((const v2sfx *)b)[0];
-    *(float *)((char *)out + 8) = a->z;
-    ((v2sfx *)((char *)out + 4))[0] = *(const v2sfx *)((const char *)a + 4) - *(const v2sfx *)((const char *)b + 4);
+    v2sfx x = ((const v2sfx *)a)[0];
+    v2sfx y = ((const v2sfx *)a)[1];
+    v2sfx px = ((const v2sfx *)b)[0];
+    v2sfx py = ((const v2sfx *)b)[1];
+    ((v2sfx *)out)[0] = x - px;
+    ((v2sfx *)out)[1] = y - py;
+    out->z = a->z - b->z;
 }
 
 extern float lbl_8055A45C;
