@@ -16,16 +16,14 @@ static inline int check(void *ptr, const char *file, int line, const char *msg)
 {
     unsigned int self = (unsigned int)ptr;
     int a, b, c, d, e, f, g;
-    int flag;
 
-    flag = 1;
-    a = flag;
-    b = flag;
-    c = flag;
-    d = flag;
-    e = flag;
-    f = flag;
-    g = flag;
+    f = 1;
+    a = f;
+    b = f;
+    c = f;
+    d = f;
+    e = f;
+    g = f;
     if ((unsigned int)((self & 0x7f800000) + 0x80000000) != 0) {
         if ((unsigned int)((self & 0x7f000000) + 0x7f000000) != 0) g = 0;
     }
