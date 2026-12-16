@@ -10,6 +10,14 @@ extern const float lbl_8055B40C;
 extern const float lbl_8055B33C;
 
 typedef struct Vec80212614 { float x, y, z; } Vec80212614;
+
+static inline void copy4_(float *dst, const float *src, float w)
+{
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = w;
+}
 void fn_801973C0(float *out, float *in, float w)
 {
     float x;
