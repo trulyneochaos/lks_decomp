@@ -153,6 +153,7 @@ extern char lbl_804C9180[];
 extern unsigned char bta_dm_compress_srvcs_tbl[];
 extern BtaDmCfg const lbl_80495448;
 extern void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
+typedef struct { unsigned char bd[6]; unsigned char st2; unsigned char pad; } BtaDmDevEnt;
 extern void bta_dm_local_addr_cback(void* a);
 extern void bta_dm_rm_cback(int a, unsigned int b, unsigned char c, int d);
 extern int BTM_SetDeviceClass(void* p);
@@ -1845,6 +1846,78 @@ void bta_dm_disc_rmt_name(unsigned char* p)
     (*(void (**)(int, unsigned char*))bta_dm_search_cb)(2, p + 8);
 }
 
+void bta_dm_sdp_result(unsigned char *p_data)
+{
+    unsigned short result = *(unsigned short *)(p_data + 8);
+    void *p_sdp_rec = 0;
+    int found = 0;
+    unsigned short service;
+    unsigned short attr = 0x8001;
+    unsigned char *msg;
+    char *name;
+
+    if (result == 0 || result == 0xfff0 || result == 0xfff4) {
+        service = bta_service_id_to_uuid_lkup_tbl[bta_dm_search_cb[0x70] - 1];
+        if (result != 0xfff4) {
+            p_sdp_rec = SDP_FindServiceInDb(*(void **)(bta_dm_search_cb + 0x14), service, 0);
+        }
+        if (p_sdp_rec != 0) {
+            if (service == 0x1200) {
+                if (p_sdp_rec != 0 && SDP_FindAttributeInRec((char *)p_sdp_rec, attr) != 0) {
+                    found = 1;
+                }
+            } else {
+                found = 1;
+            }
+            if (found) {
+                *(unsigned int *)(bta_dm_search_cb + 0x10) |= 1 << (bta_dm_search_cb[0x70] - 1);
+            }
+        }
+        GKI_freebuf(*(void **)(bta_dm_search_cb + 0x14));
+        *(void **)(bta_dm_search_cb + 0x14) = 0;
+        if (*(unsigned int *)(bta_dm_search_cb + 0xc) != 0) {
+            bta_dm_find_services(bta_dm_search_cb + 0x1a);
+        } else {
+            BTM_SecDeleteRmtNameNotifyCallback((unsigned int)bta_dm_service_search_remname_cback);
+            msg = GKI_getbuf(0x110);
+            if (msg != 0) {
+                *(unsigned short *)msg = 0x208;
+                msg[0x10c] = 0;
+                *(unsigned int *)(msg + 0x108) = *(unsigned int *)(bta_dm_search_cb + 0x10);
+                bdcpy(msg + 8, bta_dm_search_cb + 0x1a);
+                name = (char *)(bta_dm_search_cb + 0x20);
+                if (*(char *)(bta_dm_search_cb + 0x20) == 0) {
+                    char *n = (char *)BTM_SecReadDevName(bta_dm_search_cb + 0x1a);
+                    if (n != 0)
+                        name = n;
+                }
+                strncpy(msg + 0xe, name, 0x20);
+                bta_sys_sendmsg(msg);
+            }
+        }
+    } else if (result == 0xfff1 || (unsigned short)(result + 10) <= 1) {
+        bta_dm_search_cb[0x78] = 0;
+        GKI_freebuf(*(void **)(bta_dm_search_cb + 0x14));
+        *(void **)(bta_dm_search_cb + 0x14) = 0;
+        BTM_SecDeleteRmtNameNotifyCallback((unsigned int)bta_dm_service_search_remname_cback);
+        msg = GKI_getbuf(0x110);
+        if (msg != 0) {
+            *(unsigned short *)msg = 0x208;
+            msg[0x10c] = 1;
+            *(unsigned int *)(msg + 0x108) = *(unsigned int *)(bta_dm_search_cb + 0x10);
+            bdcpy(msg + 8, bta_dm_search_cb + 0x1a);
+            name = (char *)(bta_dm_search_cb + 0x20);
+            if (*(char *)(bta_dm_search_cb + 0x20) == 0) {
+                char *n = (char *)BTM_SecReadDevName(bta_dm_search_cb + 0x1a);
+                if (n != 0)
+                    name = n;
+            }
+            strncpy(msg + 0xe, name, 0x20);
+            bta_sys_sendmsg(msg);
+        }
+    }
+}
+
 void bta_dm_search_cmpl(void)
 {
     (*(void (**)(int, void*))bta_dm_search_cb)(3, 0);
@@ -2376,6 +2449,70 @@ void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned cha
         *(unsigned short*)p = 0x105;
         bta_sys_sendmsg(p);
     }
+}
+
+extern void bta_dm_disable_conn_down_timer_cback(void);
+extern const char lbl_804C9100[];
+extern unsigned char btm_get_acl_disc_reason_code(void);
+void bta_dm_discover_next_device(void);
+void LogMsg_0(int, const char *);
+int bdcmp(unsigned char*, unsigned char*);
+void bta_dm_acl_change(unsigned char* p_bd_addr)
+{
+    unsigned char buf[0x118];
+    unsigned char *p = p_bd_addr + 0xb;
+    unsigned char i;
+    void (*cb)(int, void*);
+
+    if (bta_dm_cb[0xa] != 0) {
+        for (i = 0; i < bta_dm_cb[0x4d]; i++) {
+            if (bdcmp(bta_dm_cb + i * 0xb, p) == 0) break;
+        }
+        if (i == bta_dm_cb[0x4d]) {
+            bdcpy(bta_dm_cb + i * 0xb, p);
+            bta_dm_cb[0x4d] = i + 1;
+        } else {
+            for (; i < bta_dm_cb[0x4d]; i++) {
+                memcpy(bta_dm_cb + i * 0xb, bta_dm_cb + (i + 1) * 0xb, 0xb);
+            }
+            bta_dm_cb[0x4d]--;
+        }
+        bta_dm_cb[i * 0xb + 6] = 1;
+        bta_dm_cb[i * 0xb + 7] = 0;
+        bdcpy(buf, p);
+        cb = *(void (**)(int, void*))(bta_dm_cb + 0x50);
+        cb(5, buf);
+        return;
+    }
+
+    for (i = 0; i < bta_dm_cb[0x4d]; i++) {
+        if (bdcmp(bta_dm_cb + i * 0xb, p) == 0) break;
+    }
+    if (i == bta_dm_cb[0x4d]) return;
+    for (; i < bta_dm_cb[0x4d]; i++) {
+        memcpy(bta_dm_cb + i * 0xb, bta_dm_cb + (i + 1) * 0xb, 0xb);
+    }
+    bta_dm_cb[0x4d]--;
+    if (bta_dm_search_cb[0x78] != 0 && bdcmp(bta_dm_search_cb + 0x1a, p) == 0) {
+        bta_dm_search_cb[0x78] = 0;
+        if (bta_dm_search_cb[0x79] != 0) {
+            if (appl_trace_level >= 4) {
+                LogMsg_0(0x503, lbl_804C9100);
+            }
+            bta_sys_stop_timer((int)(bta_dm_search_cb + 0x40));
+            bta_dm_discover_next_device();
+        }
+    }
+    if (bta_dm_cb[0x72] != 0 && BTM_GetNumAclLinks() == 0) {
+        bta_dm_cb[0x72] = 0;
+        bta_sys_stop_timer((int)(bta_dm_cb + 0x74));
+        *(void (**)(void))(bta_dm_cb + 0x7c) = bta_dm_disable_conn_down_timer_cback;
+        bta_sys_start_timer((int)(bta_dm_cb + 0x74), 0, 1000);
+    }
+    bdcpy(buf, p_bd_addr);
+    buf[6] = btm_get_acl_disc_reason_code();
+    cb = *(void (**)(int, void*))(bta_dm_cb + 0x50);
+    cb(6, buf);
 }
 
 void bta_dm_disable_conn_down_timer_cback(void)
