@@ -534,6 +534,14 @@ typedef struct {
     unsigned char b;
     unsigned char a;
 } Color80455A3C;
+typedef struct {
+    Color80455A3C start;
+    Color80455A3C end;
+    int mode;
+} TextColor80455A3C;
+typedef struct {
+    Color80455A3C c[4];
+} VertexColor80455A3C;
 void __ct__Q34nw4r2ut10CharWriterFv(void *self)
 {
     unsigned char *p = (unsigned char *)self;
@@ -849,10 +857,10 @@ extern "C" float fn_80458518(unsigned char *p)
     *(unsigned int *)(buf + 0x58) = *(unsigned int *)(p + 0x58);
     *(unsigned int *)(buf + 0x5c) = *(unsigned int *)(p + 0x5c);
     *(unsigned int *)(buf + 0x60) = *(unsigned int *)(p + 0x60);
-    ret = fn_80458EB4(&buf[0]);
+    ret = fn_80458EB4(buf);
     *(float *)(p + 0x2c) = *(float *)(buf + 0x2c);
     *(float *)(p + 0x30) = *(float *)(buf + 0x30);
-    __dt__Q34nw4r2ut10CharWriterFv(&buf[0], 0);
+    __dt__Q34nw4r2ut10CharWriterFv(buf, 0);
     return ret;
 }
 #pragma pop
