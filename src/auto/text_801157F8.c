@@ -18,7 +18,7 @@ extern void fn_802C3EE0(void *);
 extern char *fn_80121DB8(void *);
 extern void fn_802C5300(void *, short, char *);
 extern float lbl_8055A29C;
-extern void fn_802C5340(char *, float, float, float);
+extern void fn_802C5340(void *, float, float, float);
 extern void fn_802C4BBC(void *, int);
 extern void dtor_8004B794(void);
 extern void __destroy_arr(void *, void *, int, int);
