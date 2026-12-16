@@ -55,31 +55,21 @@ extern "C" unsigned char lbl_8055B59C;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8029F09C(char *, unsigned short, char *, short, int, int, int);
+extern "C" void fn_8029F09C(char *, int, char *, int, int, int, int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-void fn_8029F09C(char *self, unsigned short x, char *str, short y, int a, int b, int c)
+void fn_8029F09C(char *self, int x, char *str, int y, int a, int b, int c)
 {
-    class Component {
-    public:
-        virtual void Reserved() = 0;
-        virtual void Reserved2() = 0;
-        virtual void Reserved3() = 0;
-        virtual void Reserved4() = 0;
-        virtual void SetPos(float, float) = 0;
-        virtual void Reserved5() = 0;
-        virtual void Draw() = 0;
-    };
     unsigned int r1, r2, r3;
     float pos[2];
     char buf[0x100];
     float saveW, saveH;
     float lineH;
     int old;
-    float fX, fY, fZ;
+    float fX, fY, fZ, fW;
     unsigned int u;
-    int i;
+    unsigned char FH;
 
     if (fn_8019E070() == 0) {
         fX = lbl_8055D1F0 * x;
@@ -100,38 +90,43 @@ void fn_8029F09C(char *self, unsigned short x, char *str, short y, int a, int b,
             if (y < 0) {
                 fn_8016534C(&r1, &r3);
                 fn_80068FB0(self, &r1);
+                dtor_8004B298(&r1, -1);
             } else {
                 fn_8016534C(&r2, &r2);
                 fn_80068FB0(self, &r2);
+                dtor_8004B298(&r2, -1);
             }
             fn_80069040(self, &r3);
+            dtor_8004B298(&r3, -1);
+            dtor_8004B298(&r2, -1);
+            dtor_8004B298(&r1, -1);
         }
         fn_8019E9CC(self, fX, lbl_8055D1F0 * fY);
         saveW = fZ + fn_8009F958(self, lbl_80481A6A + 1);
-        i = fn_80271AD0(lbl_80481A6A + 5, 0xa);
-        saveH = (float)i - lbl_8055D200;
-        fZ = lbl_8055D1FC * (lbl_8055D1FC - fX) * fZ + fX * ((float)0 - lbl_8055D200);
+        FH = (unsigned char)((char *)fn_80271AD0(lbl_80481A6A + 5, 0xa))[0xa];
+        saveH = (float)FH - lbl_8055D200;
+        fW = lbl_8055D1F8 * (lbl_8055D1FC * (lbl_8055D1FC - fX) - lbl_8055D200);
         fn_8019E9CC(self, fX, lbl_8055D1F0 * fY);
-        ((Component *)self)->SetPos(saveH - fZ, pos[1]);
+        TextObj_SetPos(self, pos[0] - fX, pos[1] - fZ);
         fn_80068E30(self, lbl_80481A6A + 1);
-        ((Component *)self)->Draw();
+        TextObj_Draw(self);
         fn_8019E9CC(self, fX, lbl_8055D1F0 * fY);
         if (b) {
             if (y > 0) {
-                sprintf(buf, lbl_80481A6A + 0x10, y);
+                sprintf(buf + 0x10, lbl_80481A6A + 0x10, y);
             } else {
-                sprintf(buf, lbl_80481A6A, y);
+                sprintf(buf + 0x10, lbl_80481A6A, y);
             }
         }
-        ((Component *)self)->SetPos(saveH - saveW - lbl_8055D1EC, pos[1]);
-        fn_80068E30(self, buf);
-        ((Component *)self)->Draw();
+        TextObj_SetPos(self, pos[0] - fW - saveW + lbl_8055D1EC, pos[1]);
+        fn_80068E30(self, buf + 0x10);
+        TextObj_Draw(self);
         if (c) {
-            fn_80271AC4(buf);
-            ((Component *)self)->SetPos(pos[0], pos[1]);
+            fn_80271AC4(buf + 0x40);
+            TextObj_SetPos(self, pos[0], pos[1]);
             fn_8019E9CC(self, fX, fY);
-            fn_80068E30(self, buf);
-            ((Component *)self)->Draw();
+            fn_80068E30(self, buf + 0x40);
+            TextObj_Draw(self);
         }
         fn_8009CF94(self, old);
     }
