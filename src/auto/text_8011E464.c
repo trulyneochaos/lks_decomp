@@ -12,6 +12,11 @@ extern unsigned char fn_802D7200(void *, unsigned int, unsigned int);
 extern unsigned int fn_8012EDDC(void);
 extern int fn_800ECBAC(void *, int);
 #pragma use_lmw_stmw on
+typedef struct {
+    void (*fn_unk)(char *, int);
+    void *pad[0x26];
+    void (*fn_27)(char *, int);
+} Vtbl;
 int fn_8011E464(char *self, void *arg)
 {
     unsigned short a;
@@ -20,15 +25,11 @@ int fn_8011E464(char *self, void *arg)
     int ok;
     unsigned int roll;
     unsigned int limit;
+    int t;
 
-    switch (fn_80228CD8(*(void **)(self + 0x14))) {
-    case 2:
-    case 8:
-    case 10:
-        break;
-    default:
+    t = fn_80228CD8(*(void **)(self + 0x14));
+    if (t != 2 && t != 8 && t != 0xa)
         return 0;
-    }
 
     a = fn_80231748(fn_8012D790(arg) + 0x10);
     b = fn_802317A0(fn_8012D790(arg) + 0x10);
@@ -51,7 +52,7 @@ int fn_8011E464(char *self, void *arg)
     case 2:
     case 3:
     case 4:
-        limit = 0x50 + 0x14;
+        limit = 0x64;
         break;
     case 0x13:
         limit = 0x64;
