@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
-typedef int (*CreateFn)(char *, int, int);
+typedef int (*CreateFn)(void *, char *, int);
 extern void OSReport(const char *, ...);
 extern void *memcpy(void *, const void *, unsigned long);
 extern int fn_80090AD4(char *, char *);
