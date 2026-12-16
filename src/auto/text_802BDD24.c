@@ -134,7 +134,7 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, int *status, int *ou
         idx = fn_802BDB98(lbl_80557B5C);
         j = fn_802BDC30(lbl_80557B5C, idx);
         if (j == *(int *)c) {
-            goto cont;
+            continue;
         }
         if (j < 0) {
             fn_802BD7B4(lbl_80557B5C, 0, 0);
