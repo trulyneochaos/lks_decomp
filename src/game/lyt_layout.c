@@ -213,6 +213,112 @@ extern "C" void CalculateMtx__Q34nw4r3lyt6LayoutFRCQ34nw4r3lyt8DrawInfo(void* p)
 extern "C" void Draw__Q34nw4r3lyt6LayoutFRCQ34nw4r3lyt8DrawInfo(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x14(); }
 
 extern "C" void Animate__Q34nw4r3lyt6LayoutFUl(void* p) { Dispatch803848D4* o = *(Dispatch803848D4**)((char*)p + 0x10); if (o) o->unk_0x1C(); }
+
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+extern void *mspAllocator__Q34nw4r3lyt6Layout;
+void *MEMAllocFromAllocator(void *, int);
+void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void *fn_803C7660(int, int, int);
+void fn_803885C8(void *, void *);
+void *fn_80389808(void *, void *, void *);
+void *fn_8038A7A8(void *, void *, void *);
+void *fn_8038E8D4(void *, void *, void *);
+void *fn_803825AC(void *, void *, void *);
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+extern "C" void *fn_80384BB8(int kind, void *arg, void *blk)
+{
+    switch (kind) {
+    case 0x70696331: {
+        void *obj, *ret;
+        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xd8)) == 0) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
+        }
+        if (obj != 0) {
+            fn_803885C8(obj, arg);
+            ret = obj;
+        } else {
+            ret = fn_803C7660(0, 0, 0);
+        }
+        return ret;
+    }
+    case 0x70616e31: {
+        int tmp[4];
+        void *obj, *ret;
+        tmp[0] = ((int *)arg)[0];
+        tmp[1] = ((int *)arg)[1];
+        tmp[2] = ((int *)arg)[2];
+        tmp[3] = ((int *)arg)[3];
+        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xf0)) == 0) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
+        }
+        if (obj != 0) {
+            ret = fn_80389808(obj, arg, tmp);
+        } else {
+            ret = fn_803C7660(0, 0, 0);
+        }
+        return ret;
+    }
+    case 0x74787431: {
+        int tmp[4];
+        void *obj, *ret;
+        tmp[0] = ((int *)arg)[0];
+        tmp[1] = ((int *)arg)[1];
+        tmp[2] = ((int *)arg)[2];
+        tmp[3] = ((int *)arg)[3];
+        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0x104)) == 0) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
+        }
+        if (obj != 0) {
+            ret = fn_8038A7A8(obj, arg, tmp);
+        } else {
+            ret = fn_803C7660(0, 0, 0);
+        }
+        return ret;
+    }
+    case 0x776e6431: {
+        int tmp[4];
+        void *obj, *ret;
+        tmp[0] = ((int *)arg)[0];
+        tmp[1] = ((int *)arg)[1];
+        tmp[2] = ((int *)arg)[2];
+        tmp[3] = ((int *)arg)[3];
+        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0x108)) == 0) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
+        }
+        if (obj != 0) {
+            ret = fn_8038E8D4(obj, arg, tmp);
+        } else {
+            ret = fn_803C7660(0, 0, 0);
+        }
+        return ret;
+    }
+    case 0x626e6431: {
+        int tmp[4];
+        void *obj, *ret;
+        tmp[0] = ((int *)arg)[0];
+        tmp[1] = ((int *)arg)[1];
+        tmp[2] = ((int *)arg)[2];
+        tmp[3] = ((int *)arg)[3];
+        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xd8)) == 0) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
+        }
+        if (obj != 0) {
+            ret = fn_803825AC(obj, arg, tmp);
+        } else {
+            ret = fn_803C7660(0, 0, 0);
+        }
+        return ret;
+    }
+    }
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x23c, lbl_80492A84 + 0x14d);
+    return 0;
+}
+#pragma pop
+
 #pragma cplusplus reset
 #pragma pop
 
@@ -239,5 +345,25 @@ void fn_80384958(char *self, char *anim);
 
 // --- auto/text_80384BB8.c
 #pragma push
-
+#pragma cplusplus on
+#pragma global_optimizer off
+class BuildPaneArg {
+public:
+    int kind;
+    void *res;
+    void *blk;
+};
+extern char lbl_804A26D0[];
+extern char lbl_804A26BC[];
+extern char lbl_80492A84[];
+extern void *mspAllocator__Q34nw4r3lyt6Layout;
+void *MEMAllocFromAllocator(void *, int);
+void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void *fn_803C7660(int, int, int);
+void fn_803885C8(void *, void *);
+void *fn_80389808(void *, void *, void *);
+void *fn_8038A7A8(void *, void *, void *);
+void *fn_8038E8D4(void *, void *, void *);
+void *fn_803825AC(void *, void *, void *);
 #pragma pop
