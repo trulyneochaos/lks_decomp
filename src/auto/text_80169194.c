@@ -9,8 +9,8 @@ public:
     virtual void v0C();
     virtual void v10();
     virtual void v14(int);
-    virtual void v18();
-    virtual void v1c();
+    virtual void v18(int);
+    virtual void v1c(int);
 };
 #pragma cplusplus reset
 
