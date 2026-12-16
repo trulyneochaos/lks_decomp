@@ -163,10 +163,9 @@ typedef signed long s32_8041;
 typedef unsigned long u32_8041;
 typedef s32_8041 (*WCBack_8041)(s32_8041, s32_8041);
 typedef struct WCQuery_8041 { u32_8041 dummy; } WCQuery_8041;
-typedef struct WPADInfo_8041x { int dpd; int speaker; int attach; int home; } WPADInfo_8041x;
-typedef struct DPDObject_8041x { s16_8041 x; s16_8041 y; u8_8041 size; u8_8041 traceId; u16_8041 dummy; } DPDObject_8041x;
-typedef struct WPADVec2_8041x { s16_8041 x; s16_8041 y; } WPADVec2_8041x;
-typedef struct WPADAcc_8041x { WPADVec2_8041x acc1g0; WPADVec2_8041x acc1g1; } WPADAcc_8041x;
+typedef struct WPADInfo_8041x { int dpd; int speaker; int attach; int lowBat; int nearempty; u8_8041 battery; u8_8041 led; u8_8041 protocol; u8_8041 firmware; } WPADInfo_8041x;
+typedef struct DPDObject_8041x { s16_8041 x; s16_8041 y; u16_8041 size; u8_8041 traceId; } DPDObject_8041x;
+typedef struct WPADAcc_8041x { s16_8041 x; s16_8041 y; s16_8041 z; } WPADAcc_8041x;
 typedef struct WPADConfig_8041x {
     DPDObject_8041x obj[4];
     WPADAcc_8041x acc_0g;
@@ -174,7 +173,10 @@ typedef struct WPADConfig_8041x {
     u8_8041 motor;
     u8_8041 volume;
 } WPADConfig_8041x;
-typedef struct WPADExtConfig_8041x { u8_8041 data[0x20]; } WPADExtConfig_8041x;
+typedef struct WPADStick_8041x { s16_8041 x; s16_8041 x_min; s16_8041 x_max; s16_8041 y; s16_8041 y_min; s16_8041 y_max; } WPADStick_8041x;
+typedef struct WPADFsConfig_8041x { WPADStick_8041x stick; WPADAcc_8041x acc_0g; WPADAcc_8041x acc_1g; } WPADFsConfig_8041x;
+typedef struct WPADClConfig_8041x { WPADStick_8041x lstk; WPADStick_8041x rstk; u8_8041 triggerL; u8_8041 triggerR; } WPADClConfig_8041x;
+typedef union WPADExtConfig_8041x { WPADFsConfig_8041x fs; WPADClConfig_8041x cl; } WPADExtConfig_8041x;
 typedef struct WPADCommand_8041x {
     u32_8041 command;
     u8_8041 data[22];
@@ -3084,43 +3086,43 @@ int sdpu_is_base_uuid(const unsigned char *arg0)
     return 1;
 }
 
-unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen)
+unsigned char sdpu_compare_uuid_arrays(const void *p_uuid1, unsigned len1, const void *p_uuid2, unsigned len2)
 {
-    unsigned char *p_uuid1 = (unsigned char *)a;
-    unsigned char *p_uuid2 = (unsigned char *)b;
+    unsigned char *p_uuid1b = (unsigned char *)p_uuid1;
+    unsigned char *p_uuid2b = (unsigned char *)p_uuid2;
     unsigned char base[16], tmp[16];
 
-    if (alen == blen) {
-        if (alen == 2) {
-            return p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1];
+    if (len1 == len2) {
+        if (len1 == 2) {
+            return p_uuid1b[0] == p_uuid2b[0] && p_uuid1b[1] == p_uuid2b[1];
         }
-        if (alen == 4) {
-            return p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1] && p_uuid1[2] == p_uuid2[2] && p_uuid1[3] == p_uuid2[3];
+        if (len1 == 4) {
+            return p_uuid1b[0] == p_uuid2b[0] && p_uuid1b[1] == p_uuid2b[1] && p_uuid1b[2] == p_uuid2b[2] && p_uuid1b[3] == p_uuid2b[3];
         }
-        return memcmp(p_uuid1, p_uuid2, alen) == 0;
+        return memcmp(p_uuid1b, p_uuid2b, len1) == 0;
     }
-    if (alen > blen) {
-        if (alen == 4) {
-            return p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1];
+    if (len1 > len2) {
+        if (len1 == 4) {
+            return p_uuid1b[0] == 0 && p_uuid1b[1] == 0 && p_uuid1b[2] == p_uuid2b[0] && p_uuid1b[3] == p_uuid2b[1];
         }
-        memcpy(tmp, p_uuid1, 16);
+        memcpy(tmp, p_uuid1b, 16);
         memcpy(base, sdp_base_uuid, 16);
-        if (blen == 4) {
-            memcpy(base, p_uuid2, blen);
+        if (len2 == 4) {
+            memcpy(base, p_uuid2b, len2);
         } else {
-            memcpy(base + 2, p_uuid2, blen);
+            memcpy(base + 2, p_uuid2b, len2);
         }
         return memcmp(tmp, base, 16) == 0;
     }
-    if (alen == 4) {
-        return p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1];
+    if (len1 == 4) {
+        return p_uuid2b[0] == 0 && p_uuid2b[1] == 0 && p_uuid2b[2] == p_uuid1b[0] && p_uuid2b[3] == p_uuid1b[1];
     }
-    memcpy(base, p_uuid2, 16);
+    memcpy(base, p_uuid2b, 16);
     memcpy(tmp, sdp_base_uuid, 16);
-    if (alen == 4) {
-        memcpy(tmp, p_uuid1, alen);
+    if (len1 == 4) {
+        memcpy(tmp, p_uuid1b, len1);
     } else {
-        memcpy(tmp + 2, p_uuid1, alen);
+        memcpy(tmp + 2, p_uuid1b, len1);
     }
     return memcmp(tmp, base, 16) == 0;
 }
@@ -4638,6 +4640,49 @@ int WPADiHIDParser(void *p, unsigned char *event)
         result = -1;
     }
     return result;
+}
+
+extern char lbl_804CF5E0[], lbl_804CF5F0[], lbl_804CF5F4[], lbl_804CF600[], lbl_804CF61C[];
+void __a1_22_ack(int chan, unsigned char *data)
+{
+    int enabled;
+    unsigned char *cb;
+    unsigned char *p;
+    int i;
+    unsigned char a;
+    unsigned char b;
+    int n;
+
+    enabled = OSDisableInterrupts();
+    DEBUGPrint(lbl_804CF5E0);
+    cb = _wpdcb[(unsigned char)chan];
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    for (i = 0; i < 0x30; i++) {
+        p[i] = 0;
+    }
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    a = data[3];
+    b = data[4];
+    DEBUGPrint(lbl_804CF5F0, a, b);
+    p[0x29] = 0xfe;
+    p[0x28] = cb[0x8c1];
+    *(int *)(cb + 0x848) = (data[1] >> 7) & 1;
+    if (b != 0) {
+        DEBUGPrint(lbl_804CF600, a, b);
+        if (cb[0x987] != a) {
+            goto out;
+        }
+        if (*(void (**)(int, unsigned char *))(cb + 0x89c) != 0) {
+            (*(void (**)(int, unsigned char *))(cb + 0x89c))(chan, p);
+        }
+        *(int *)(cb + 0x89c) = 0;
+        *(int *)(cb + 0x8bc) = 0;
+    } else {
+        DEBUGPrint(lbl_804CF61C);
+    }
+out:
+    cb[0x8c8] = (cb[0x8c8] & 1) ^ 1;
+    OSRestoreInterrupts(enabled);
 }
 
 extern int OSDisableInterrupts();
