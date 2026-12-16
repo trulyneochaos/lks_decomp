@@ -144,3 +144,17 @@ struct Mgr24C0 {
 #pragma cplusplus on
 extern "C" void fn_800B24C0(char *);
 #pragma cplusplus on
+
+extern void *lbl_80557568;
+extern void fn_8011DD78(void *, void *);
+extern int fn_8011C8F4(void *);
+extern void fn_8007AC00(void *);
+extern void *fn_8016D730(void);
+extern int fn_8016E198(void *, int, void *, int);
+extern void fn_8016F750(void *, unsigned short);
+extern void fn_8016F784(void *);
+extern float fn_8016F73C(void *, float);
+extern void fn_802C5084(short);
+extern void fn_800B7E40(void *, int, int);
+extern void fn_8015371C(void);
+extern void fn_80153C54(void *, int);
