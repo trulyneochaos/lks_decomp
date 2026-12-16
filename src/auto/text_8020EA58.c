@@ -45,9 +45,9 @@ int fn_8020EA58(Parser *p, u8 *s)
             p->state = 3;
             return n;
         }
+        if (c == 0xa)
+            return 1;
         if (c != 0xd) {
-            if (c == 0xa)
-                return 1;
             for (i = 0; i < 5; i++)
                 five[i] = lbl_80474980[i];
             for (i = 0; i < 5; i++) {
