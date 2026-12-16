@@ -11,7 +11,7 @@ extern const float lbl_8055B37C;
 extern const float lbl_8055B380;
 extern int fn_80166CB8(void *, int);
 extern Vec3f *fn_80165BB0(void *);
-extern int fn_80164F58(char *, void *, const char *);
+extern int fn_80164F58(char *, void *, void *);
 
 static inline void clamp_(float *p, float lo)
 {
