@@ -165,7 +165,7 @@ void (*fn_80363E9C(void *self, unsigned char **p))()
 
 // --- auto/text_80361840.c
 #pragma push
-#pragma always_inline on
+#pragma inline_max_size 1000
 static inline __attribute__((always_inline)) int fn_80361840_chk(void *p)
 {
     unsigned int a = (unsigned int)p;
