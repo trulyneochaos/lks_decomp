@@ -15,9 +15,8 @@ typedef struct {
     /* 0x3F8 */ char unk3f8[0x8];
     /* 0x400 */ char unk400[0xa60];
     /* 0xE60 */ u32 f_e60;
-    /* 0xE64 */ char unkE64[0x160];
-    /* 0xFC8 */ char unkfc8[4];
-    /* 0xFCC */ char unkfcc[0x16];
+    /* 0xE64 */ char unkE64[0x164];
+    /* 0xFC8 */ u8 f_fc8;
     /* 0xFA8 */ u32 f_fa8;
     /* 0xFAC */ u8 f_fac;
     /* 0xFAD */ char unkfad[3];
