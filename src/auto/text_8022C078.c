@@ -28,6 +28,36 @@ static inline int nw4r_ptr_ok1(u32 p)
     return ok;
 }
 
+extern char lbl_804762CC[];
+
+static inline int nw4r_ptr_ok2(u32 p)
+{
+    int ok = 1;
+    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r3;
+    if ((p & 0xFF000000) == 0x80000000) goto out;
+    r3 = (p & 0xFF800000) == 0x81000000;
+    if (r3) goto out;
+    r3 = (p & 0xF8000000) == 0x90000000;
+    if (r3) goto out;
+    if ((p & 0xFF000000) == 0xC0000000) goto out;
+    r3 = (p & 0xFF000000) == 0xB0000000;
+    return 0;
+out:
+    return 0;
+}
+
+static inline int nw4r_ptr_ok3(u32 p)
+{
+    int ok = 1;
+    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r3 = 1;
+    if ((p & 0xFF000000) == 0x80000000) ok = r9 = 0;
+    if (ok) {
+        r3 = (p & 0xFF800000) == 0x81000000;
+        if (r3) ok = r9 = 0;
+    }
+    return ok;
+}
+
 extern void *fn_80069024(void *);
 extern void fn_80166698(void);
 extern void *fn_80166CB8(void *, int);
@@ -46,46 +76,49 @@ void fn_8022C078(u8 *self)
     u8 *tw;
     f32 f31, f30;
     void *r;
-    void *r28;
-    u32 r31;
+    u32 n;
+    f32 h;
+    float px;
+    float py;
+    float dx;
+    V3 v;
 
     if (self[0xa] == 0)
         return;
 
     tw = self + 0x30;
     fn_80069024(tw);
-    f31 = ((f32 *)fn_80069024(tw))[1];
+    f31 = *(f32 *)((u8 *)fn_80069024(tw) + 4);
     fn_80069024(tw);
-    f30 = ((f32 *)fn_80069024(tw))[3];
+    fn_80069024(tw);
+    f30 = *(f32 *)((u8 *)fn_80069024(tw) + 0xc);
     fn_80069024(tw);
     f30 = f30 - f31;
     fn_80166698();
-    r = fn_80166CB8(0, 0x78);
-    r28 = r;
+    r = fn_80166CB8((void *)0x78, 1);
     if (r == 0)
         return;
     if (self[0x1818] == 0)
         return;
-    r31 = (u32)fn_802B8674(self + 0x1010);
-    if (!nw4r_ptr_ok1((u32)(self + 0x30)))
+    n = (u32)fn_802B8674(self + 0x1010);
+    if (!nw4r_ptr_ok1((u32)tw))
         return;
-    {
-        f32 x;
-        f32 y;
-        f32 h;
-        struct { f32 a, b; } v;
-
-        f31 = *(f32 *)(self + 0x30 + 0x24);
-        h = GetFontHeight__Q34nw4r2ut10CharWriterCFv(self + 0x30);
-        v.a = lbl_8055C850;
-        v.b = lbl_8055C850;
-        x = (f31 + h) * ((f32)r31 - *(f32 *)lbl_8055C860);
-        y = x * *(f32 *)lbl_8055C858;
-        fn_80164F58(r28, &v, lbl_804762CC + 0x30);
-        v.a = lbl_8055C850;
-        v.b = *(f32 *)lbl_8055C85C - y;
-        fn_80164F58(r28, &v, lbl_804762CC + 0x35);
-        fn_80165F08(&v, r28, lbl_804762CC + 0x35);
-        fn_80165250(r28, &v, lbl_804762CC + 0x35);
-    }
+    if (!nw4r_ptr_ok1((u32)self))
+        return;
+    f31 = *(f32 *)(tw + 0x24);
+    h = GetFontHeight__Q34nw4r2ut10CharWriterCFv(tw);
+    px = lbl_8055C850;
+    py = lbl_8055C850;
+    dx = (f32)(n - 1);
+    v.x = px;
+    v.y = py;
+    v.z = dx * ((h + f31) * (dx - lbl_8055C860));
+    v.w = 0;
+    fn_80164F58(r, &v, lbl_804762CC + 0x30);
+    v.x = px;
+    v.y = py;
+    v.z = lbl_8055C85C - v.z;
+    fn_80164F58(r, &v, lbl_804762CC + 0x35);
+    fn_80165F08(&v, r, lbl_804762CC + 0x35);
+    fn_80165250(r, &v, lbl_804762CC + 0x35);
 }
