@@ -7,7 +7,9 @@ typedef struct {
     unsigned char pad04[0xa];
     unsigned short a;      /* 0xa */
     unsigned short b;      /* 0xc */
-    unsigned char pad0e[0x9a];
+    unsigned char pad0e[0x8];
+    unsigned char flag8;   /* 0x16 */
+    unsigned char pad17[0x91];
     unsigned char flag;    /* 0xa8 */
 } Obj800922A4;
 
