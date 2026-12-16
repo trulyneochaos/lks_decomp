@@ -24,7 +24,7 @@ void *lbl_805577B8;
 #pragma cplusplus off
 
 #pragma cplusplus on
-void *fn_80135834(void *arg)
+extern "C" void *fn_80135834(void *arg)
 {
     Obj *obj;
     unsigned short *p;
@@ -33,9 +33,9 @@ void *fn_80135834(void *arg)
     if (arg) {
         obj = (Obj *)fn_800733DC(0x30, arg);
         if (obj) {
-            p = (unsigned short *)((char *)obj + 4);
             obj->vt = (Vtbl *)lbl_8049F968;
-            end = (unsigned short *)((char *)obj + 0x14);
+            p = obj->pad;
+            end = obj->pad + 8;
             do {
                 *p = 0;
                 p++;
@@ -50,4 +50,3 @@ void *fn_80135834(void *arg)
     }
     return lbl_805577B8;
 }
-
