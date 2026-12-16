@@ -4,7 +4,7 @@ typedef struct { float w; int id; } Entry;
 typedef struct { unsigned short count; Entry e[0xc4]; } Holder;
 typedef struct { char *name[4]; } NameTbl801EB050;
 typedef struct { int a; int b; int c; float d; } Buf801EB050;
-typedef struct { int type; int *p; int type2; int val; } Arg801EB050;
+typedef struct { int type; int *p; int type2; int val; char pad[0x18]; int vtype; float vval; } Arg801EB050;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char *lbl_80473548[4];
@@ -24,3 +24,105 @@ extern unsigned short fn_800A04B0(unsigned short *, void *, int, float);
 extern int fn_8009FE70(void *);
 extern char *fn_8009FF6C(void *);
 extern int fn_801151D0(void *);
+
+int fn_801EB050(Arg801EB050 *args)
+{
+    char buf1[64];
+    char buf2[64];
+    NameTbl801EB050 n1;
+    NameTbl801EB050 n2;
+    Buf801EB050 vec;
+    Holder holder;
+    unsigned short type;
+    int id;
+    float best;
+    float f;
+    unsigned short i;
+    Entry *e;
+    char *obj;
+    int r;
+    int *q;
+
+    if (args->type2 == 0) {
+        type = args->val;
+    } else {
+        n1 = *(NameTbl801EB050 *)lbl_80473548;
+        sprintf(buf1, lbl_8049D6D8, n1.name[args->type2]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf1);
+        }
+        OSReport(lbl_8049D6C8, buf1);
+        OSReport(lbl_80555040);
+        type = 0;
+    }
+    id = -1;
+    fn_801813B0((char *)args + 0x10, &vec);
+    if (vec.a == 1) {
+        f = vec.d;
+    } else {
+        n2 = *(NameTbl801EB050 *)lbl_80473548;
+        sprintf(buf2, lbl_8049D6D8, n2.name[vec.a]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf2);
+        }
+        OSReport(lbl_8049D6C8, buf2);
+        OSReport(lbl_80555040);
+        f = lbl_8055BF74;
+    }
+    holder.count = 0;
+    __construct_array(&holder.e[0], fn_8009FE58, dtor_800566D4, 8, 0xc4);
+    fn_800A04B0(&holder.count, &vec, 0x3c0, f);
+    best = lbl_8055BF7C;
+    for (i = 0; i < holder.count; i++) {
+        if (holder.count <= i)
+            e = 0;
+        else
+            e = &holder.e[i];
+        if (fn_8009FE70(e) == 6) {
+            obj = fn_8009FF6C(e);
+            if (obj != 0) {
+                if (type == (unsigned short)((int (*)(void *))(*(void ***)obj)[0x23c / 4])(obj)) {
+                    if (fn_801151D0(obj) != 0) {
+                        if (best > e->w) {
+                            best = e->w;
+                            id = *(int *)(obj + 0x18);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (id == -1) {
+        for (i = 0; i < holder.count; i++) {
+            if (holder.count <= i)
+                e = 0;
+            else
+                e = &holder.e[i];
+            if (fn_8009FE70(e) != 6) {
+                obj = fn_8009FF6C(e);
+                if (obj != 0) {
+                    if (type == (unsigned short)((int (*)(void *))(*(void ***)obj)[0x23c / 4])(obj)) {
+                        if (fn_801151D0(obj) != 0) {
+                            if (best > e->w) {
+                                best = e->w;
+                                id = *(int *)(obj + 0x18);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    r = 0;
+    if (args->type == 3 && args->p != 0) {
+        r = 1;
+    }
+    if (r != 0) {
+        q = args->p;
+        if (q[0] == 0) {
+            q[1] = id;
+        }
+    }
+    __destroy_arr(&holder.e[0], dtor_800566D4, 8, 0xc4);
+    return 1;
+}
