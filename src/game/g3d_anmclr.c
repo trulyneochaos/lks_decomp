@@ -283,10 +283,12 @@ typedef unsigned long u32;
 static inline int IsValidPtrZ(const void *p)
 {
     u32 v = (u32)p;
-    return (v & 0xFF800000) == 0x7F000000 || (v & 0xFF000000) == 0x80000000 ||
-           (v & 0xF8000000) == 0x70000000 || (v & 0xF0000000) == 0x40000000 ||
-           (v & 0xFF800000) == 0x3F000000 || (v & 0xF8000000) == 0x30000000 ||
-           (v & 0xFFFFC000) == 0x2000;
+    if (!((v & 0xFF000000) == 0x80000000 || (v & 0xFF800000) == 0x7F000000 ||
+          (v & 0xF8000000) == 0x70000000 || (v & 0xF0000000) == 0x40000000 ||
+          (v & 0xFF800000) == 0x3F000000 || (v & 0xF8000000) == 0x30000000 ||
+          (v & 0xFFFFC000) == 0x20000000))
+        return 0;
+    return 1;
 }
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
