@@ -227,7 +227,7 @@ public:
 class Layout_80384550 {
 public:
     virtual AnimTransformBasic_80384550 *CreateAnimTransform();
-    virtual void *v4();
+    virtual AnimTransformBasic_80384550 *v4();
     virtual void *v8(int);
     virtual AnimTransform_80384550 *vC();
     virtual void *v10();
@@ -235,6 +235,7 @@ public:
     virtual void *v18();
     virtual void *v1C();
 };
+extern "C" AnimTransformBasic_80384550 *CreateAnimTransform__Q34nw4r3lyt6LayoutFPCv(Layout_80384550 *);
 
 struct AnimPlayLink_80384550 {
     AnimPlayLink_80384550 *prev;
