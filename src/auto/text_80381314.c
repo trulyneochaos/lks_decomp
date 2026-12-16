@@ -44,7 +44,38 @@ static inline void InitAnimRes(AnimResourceRes *p)
     p->mpTagBlock = 0;
 }
 
-extern void Init__Q34nw4r3lyt12AnimResourceFv(char *p);
+static inline void SetAnimResource(AnimResourceRes *p, const void *anmResBuf)
+{
+    const BinaryFileHeader *pFileHeader = (const BinaryFileHeader *)anmResBuf;
+    const DataBlockHeader *pBlock;
+    int i;
+
+    if (!TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeaderUl((unsigned int *)pFileHeader, FILESIGNATURE_RLAN)) {
+        return;
+    }
+    if (!((unsigned int)((pFileHeader->version >> 8) & 0xff) == 0 &&
+          (unsigned int)(pFileHeader->version & 0xff) >= 8 &&
+          (unsigned int)(pFileHeader->version & 0xff) <= 10)) {
+        return;
+    }
+    p->mpFileHeader = (void *)pFileHeader;
+    pBlock = (const DataBlockHeader *)((const char *)pFileHeader + pFileHeader->headerSize);
+    for (i = 0; i < ((const BinaryFileHeader *)p->mpFileHeader)->dataBlocks; i++) {
+        switch (*(const unsigned int *)pBlock->kind) {
+        case DATABLOCKKIND_PANEANIMTAG:
+            p->mpTagBlock = (void *)pBlock;
+            break;
+        case DATABLOCKKIND_PANEANIMSHARE:
+            p->mpResAccessor = (void *)pBlock;
+            break;
+        case DATABLOCKKIND_PANEANIMINFO:
+            p->mpResBlock = (void *)pBlock;
+            break;
+        }
+        pBlock = (const DataBlockHeader *)((const char *)pBlock + pBlock->size);
+    }
+}
+
 void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
 {
     const BinaryFileHeader *pFileHeader;
