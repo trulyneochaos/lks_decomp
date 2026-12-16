@@ -28,21 +28,12 @@ typedef struct {
     char pad[0x38];
 } MemObj;
 
-extern "C" struct Mem *fn_80382164_ret;
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct MemLink {
-    void *block;
-};
-#pragma cplusplus on
 extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *desc,
-                           void *arc, void *path, void *arg, char **out, void *arg2)
+                           void *arc, void *path, void *arg, void *out, void *arg2)
 {
-    void *r;
+    char *r;
     int i;
-    struct MemLink ml;
+    MemObj ml;
 
     *(void **)((char *)self + 0xb0) = arg;
     if (desc == 0) {
@@ -50,16 +41,16 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         return 0;
     }
     *(void **)((char *)self + 0xac) = desc;
-    r = fn_800733DC(0xa4, path);
+    r = (char *)fn_800733DC(0xa4, path);
     if (r != 0) {
-        ml.block = &ml;
-        fn_80163C5C(&ml);
+        *(void **)(r + 0x34) = &ml;
+        fn_80163C5C(r);
         *(void **)((char *)self + 0xc) = r;
     }
-    r = fn_800733DC(0x20, path);
+    r = (char *)fn_800733DC(0x20, path);
     if (r != 0) {
-        ml.block = &ml;
-        fn_80383CC0(&ml);
+        *(void **)(r + 0x1c) = &ml;
+        fn_80383CC0(r);
     }
     fn_8007347C(r, path);
     fn_803C7660(0, 0, 0);
@@ -73,7 +64,7 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         return 0;
     }
     fn_8038232C(self, *(void **)((char *)self + 0xc));
-    r = ((Object80163950 *)vt)->slot0C(vt, (void *)0, out);
+    r = (char *)((Object80163950 *)vt)->slot0C(vt, (void *)0, out);
     if (r == 0) {
         OSReport(lbl_80468528 + 0xc3, 0x88, lbl_804A24D0, name, out);
         return 0;
