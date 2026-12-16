@@ -19,6 +19,7 @@ static inline float fn_801FA288_get(int type, float val)
     char buf[0x20];
     float ret;
 
+    ret = val;
     if (type == 1) {
         ret = val;
     } else {
