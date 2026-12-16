@@ -24,8 +24,8 @@ typedef struct Parser {
 int fn_8020EA58(Parser *p, u8 *s)
 {
     s32 n;
-    s32 i;
-    s32 found;
+    int i;
+    int found;
     char *five[5];
     char **t;
     char *cp;
@@ -37,7 +37,7 @@ int fn_8020EA58(Parser *p, u8 *s)
     p->ptr = s;
     n = ((s[0] >> 7) & 1) + 1;
     found = 0;
-    if ((u32)(n - 1) <= 1) {
+    if ((u32)n - 1 <= 1) {
         c = (s8)s[0];
         if (c == 0) {
             p->state = 3;
