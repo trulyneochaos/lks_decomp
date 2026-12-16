@@ -12,23 +12,18 @@ typedef struct {
     unsigned char pad20[0x10];
 } LaytMaterialInfo_8043CEA8;
 
-#pragma force_active on
-static inline void itemDo395C8(unsigned char *self, const char *name, int idx)
+static inline void itemDo395C8(unsigned char *self, const char *name, int i)
 {
     unsigned char *a;
     unsigned char *b;
-    int on;
 
-    on = 0;
     a = *(unsigned char **)(self + 0x238);
     a = *(unsigned char **)(a + 0x10);
     a = *(unsigned char **)a;
     ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)a + 0x3c)))(a, name, 1);
-    if (idx == 9)
-        on = 1;
     b = *(unsigned char **)(self + 0x250);
     b = (unsigned char *)((void *(*)(void *, void *))(*(void **)(*(unsigned char **)b + 0x4c)))(b, a);
-    ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, name, on);
+    ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, name, i == 9);
 }
 
 // --- auto/text_803D0CAC.c
@@ -5979,9 +5974,9 @@ int fn_804417F4(void *p);
 int fn_80441828(void *p);
 void fn_80441A64(void *self, unsigned char index, void *arg);
 void fn_80441B3C(void *self, int a, int b);
-void fn_8043D39C(unsigned int *self, unsigned int group, unsigned char *pane, unsigned char *out)
+void fn_8043D39C(unsigned char *self, unsigned int group, unsigned char *pane, unsigned char *out)
 {
-    char *data = *(char **)(self + 3);
+    char *data = *(char **)(self + 0xc);
     int *offsets = (int *)(data + *(int *)(data + 0x10));
     char *entry = data + offsets[group];
     unsigned char *p;
@@ -5989,18 +5984,17 @@ void fn_8043D39C(unsigned int *self, unsigned int group, unsigned char *pane, un
 
     for (i = 0, p = (unsigned char *)(entry + 0x18); i < *(unsigned char *)(entry + 0x14); i++, p += 4) {
         int rel = *(int *)p;
+        unsigned int type = *(unsigned int *)(entry + rel);
         char *m = entry + rel;
-        unsigned int type = *(unsigned int *)m;
         unsigned int *m8 = (unsigned int *)(m + 8);
 
         switch (type) {
         case 'AP':
             {
                 int j;
-                float frame = *(float *)((char *)self + 0x10);
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
+                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
                 }
             }
@@ -6008,62 +6002,12 @@ void fn_8043D39C(unsigned int *self, unsigned int group, unsigned char *pane, un
         case 'RL':
             {
                 int j;
-                float frame = *(float *)((char *)self + 0x10);
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
+                    unsigned int r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
                     unsigned char b = out[0xcf];
                     b = (b & ~2u) | (((-r) | r) & 1) << 1;
-                    out[0xcf] = b;
-                }
-            }
-            break;
-        case 'RC':
-            {
-                int j;
-                float frame = *(float *)((char *)self + 0x10);
-                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
-                    char *k = m + m8[j];
-                    unsigned short v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
-                    float f = v + lbl_80495D94[0];
-                    (*(void (**)(unsigned char *, int, int))(*(char **)out + 0x30))(out, *(unsigned char *)(k + 1), (int)f);
-                }
-            }
-            break;
-        case 'MI':
-            {
-                int j;
-                float frame = *(float *)((char *)self + 0x10);
-                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
-                    char *k = m + m8[j];
-                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
-                    char *o = (char *)out + *(int *)((char *)out + 0x4c);
-                    (*(void (**)())(o + 0x30))();
-                    *(float *)(o + 0x2c) = v;
-                }
-            }
-            break;
-        case 'MS':
-            {
-                int j;
-                float frame = *(float *)((char *)self + 0x10);
-                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
-                    char *k = m + m8[j];
-                    unsigned short r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
-                    char *o = (char *)out + *(int *)((char *)out + 0x4c);
-                    o[0x30 + 0xcf] = (o[0x30 + 0xcf] & ~2u) | (((-r) | r) & 1) << 1;
-                }
-            }
-            break;
-        case 'MC':
-            {
-                int j;
-                float frame = *(float *)((char *)self + 0x10);
-                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
-                    char *k = m + m8[j];
-                    unsigned short v = fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
-                    float f = v + lbl_80495D94[0];
-                    (*(void (**)(unsigned char *, int, int))(*(char **)(out + *(int *)((char *)out + 0x4c)) + 0x30))(out, *(unsigned char *)(k + 1), (int)f);
+                    out[0x48 + *(unsigned char *)(k + 1) * 4] = b;
                 }
             }
             break;
