@@ -8,7 +8,7 @@ extern unsigned int lbl_800000F8;
 extern void fn_80081F44(void *, int);
 extern int fn_80081F30(void *);
 extern int fn_802B67F0(void *);
-extern void fn_80158654();
+extern int fn_80158654();
 extern void fn_80159A84();
 extern void fn_8027B454();
 extern void fn_8027B34C();
