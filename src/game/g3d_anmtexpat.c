@@ -376,11 +376,11 @@ void fn_803022BC(unsigned char *self, int idx)
 	}
 	w = *(unsigned int *)(self + 0x10);
 	for (i = 0; i < w; i++) {
-		unsigned int cur = 0x8000;
+		int cur = 0x8000;
 		for (j = 0; j < *(int *)(self + 0x18); j++) {
 			void *p = *(void **)(*(char **)(self + 0x1c) + j * 4);
 			if (p != 0) {
-				if (fn_80301284((unsigned char *)p, i)) {
+				if (fn_80301284(p, i)) {
 					found = 1;
 					cur = 0;
 					break;
@@ -766,7 +766,6 @@ void fn_8030402C(unsigned char *self, void *arg1, void *arg2, void *arg3, void *
     if (*(void **)(self + 0x30) != 0)
         fn_8030502C(self);
 }
-
 extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 extern float lbl_80556A68;
 float fn_803044EC(unsigned char *p);
@@ -969,31 +968,7 @@ static inline int IsValidPtr3(const void *p)
 
 // --- auto/text_80304A10.c
 #pragma push
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-#pragma inline_depth off
-extern char lbl_80489DFF[];
-extern char lbl_80498BB4[];
-extern char lbl_80556AA8;
-extern char lbl_80498B98[];
-extern char lbl_80498B88[];
-extern char lbl_804ADDB7[];
-extern char lbl_804ADD9D[];
-extern char lbl_804ADD8C[];
-extern char lbl_804ADD54[];
-extern char lbl_80497136[];
-extern char lbl_8049711C[];
-extern char lbl_80556AA8;
-extern char lbl_80556A40;
-extern char lbl_80556A98;
-extern char lbl_80554F0C;
-extern char lbl_80556AAC;
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, int, int);
-extern unsigned short fn_80303FC8(void *);
-extern int fn_80337CD8(void *);
-extern int fn_80337B2C(void *, void **);
-extern void fn_802F92A8(void *out, void *arg);
+
 #pragma pop
 
 // --- auto/text_80304D7C.c
