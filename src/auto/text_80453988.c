@@ -314,8 +314,7 @@ int fn_80453B08(void *unused, float *out, int cmd, float *args)
 {
     char *a;
     char *b;
-    float f, t, step, x0, x1, hi, e, base;
-    double ratio;
+    float f, t, step, e, base;
     int n;
 
     switch (cmd) {
@@ -333,13 +332,16 @@ int fn_80453B08(void *unused, float *out, int cmd, float *args)
         base = *(float *)(a + 0x30);
         e = base + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
         {
-            float x = out[0];
-            float y = out[1];
-            float z = out[2];
-            out[0] = __fsel(z - x, x, z);
-            out[2] = __fsel(z - x, z, x);
-            out[1] = __fsel(e - y, y, e);
-            out[3] = __fsel(e - y, e, y);
+            float f7 = out[0];
+            float f6 = out[1];
+            float f5 = out[2];
+            float f3 = f5 - f7;
+            float f2 = e - f6;
+            float f4 = f3;
+            out[1] = __fsel(f2, f6, e);
+            out[0] = __fsel(f3, f7, f5);
+            out[2] = __fsel(f4, f5, f7);
+            out[3] = __fsel(f2, e, f6);
         }
         return 3;
     case 9:
@@ -362,13 +364,15 @@ int fn_80453B08(void *unused, float *out, int cmd, float *args)
         out[1] = *(float *)(a + 0x30);
         e = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
         {
-            float x = out[0];
-            float y = out[1];
-            float z = out[2];
-            out[0] = __fsel(z - x, x, z);
-            out[1] = __fsel(e - y, y, e);
-            out[2] = __fsel(z - x, z, x);
-            out[3] = __fsel(e - y, e, y);
+            float f2 = out[1];
+            float f6 = out[0];
+            float f4 = out[2];
+            float f1 = f4 - f6;
+            float f3 = e - f2;
+            out[0] = __fsel(f1, f6, f4);
+            out[2] = __fsel(f1, f4, f6);
+            out[1] = __fsel(f3, f2, e);
+            out[3] = __fsel(f3, e, f2);
         }
         return 1;
     }
@@ -406,7 +410,7 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
 {
     unsigned char *a;
     unsigned char *b;
-    float t, z, w, x, e, h;
+    float t, z, w, x, e;
     int n;
 
     switch (cmd) {
@@ -415,22 +419,24 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         out[2] = *(float *)(a + 0x2c);
         out[1] = *(float *)(a + 0x30);
         b = *(unsigned char **)args;
-        z = *(float *)(b + 0x30);
         t = args[2];
+        z = *(float *)(b + 0x30);
         w = z + fn_8045A0DC(b);
         *(float *)(b + 0x2c) = t;
         *(float *)(b + 0x30) = w;
         out[0] = *(float *)(a + 0x2c);
         e = *(float *)(a + 0x30);
-        h = e + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
+        x = e + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
         {
             float f1 = out[1];
             float f2 = out[0];
             float f3 = out[2];
-            out[1] = __fsel_f(h - f1, f1, h);
-            out[0] = __fsel_f(f3 - f2, f2, f3);
-            out[2] = __fsel_f(f3 - f2, f3, f2);
-            out[3] = __fsel_f(h - f1, h, f1);
+            float f4 = x - f1;
+            float f5 = f3 - f2;
+            out[1] = __fsel(f4, f1, x);
+            out[0] = __fsel(f5, f2, f3);
+            out[2] = __fsel(f5, f3, f2);
+            out[3] = __fsel(f4, x, f1);
         }
         return 3;
     case 9:
@@ -450,15 +456,18 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         }
         out[2] = *(float *)(a + 0x2c);
         out[1] = *(float *)(a + 0x30);
-        h = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
+        e = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
         {
             float f2 = out[1];
             float f6 = out[0];
             float f4 = out[2];
-            out[0] = __fsel_f(f4 - f6, f6, f4);
-            out[2] = __fsel_f(f4 - f6, f4, f6);
-            out[1] = __fsel_f(h - f2, f2, h);
-            out[3] = __fsel_f(h - f2, h, f2);
+            float f0 = e;
+            float f1 = f4 - f6;
+            float f3 = e - f2;
+            out[0] = __fsel(f1, f6, f4);
+            out[2] = __fsel(f1, f4, f6);
+            out[1] = __fsel(f3, f2, e);
+            out[3] = __fsel(f3, e, f2);
         }
         return 1;
     }
