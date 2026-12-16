@@ -10,6 +10,11 @@ static const unsigned char *FindIter(const unsigned char *it, const unsigned cha
     return it;
 }
 
+#define FindNext(it, end, v) \
+    for (; (it) != (end); (it)++) \
+        if ((int)*(const signed char *)(it) == (v)) \
+            break;
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void GXLoadLightObjImm(const void *light, unsigned int id);
 extern char lbl_8048C9C8[];
@@ -82,24 +87,32 @@ void fn_8032370C(char *self, int idx, int *p1, int *p2, int *p3, int *p4, unsign
     one = 1;
     sel = 0;
     end = (const unsigned char *)self + 0x2c;
+    it = (const unsigned char *)self + 0x24;
     for (i = 0; i < 8; i++) {
         unsigned char c = *(unsigned char *)(lightSet + i);
         if ((signed char)c >= 0) {
             light = self + 0x2c + (int)c * 0x44;
             if (*(unsigned int *)light & 4) {
-                it = FindIter((const unsigned char *)self + 0x24, end, c);
-                if (it != end) {
-                    GXLoadLightObjImm(light + 0x30, one << (it - (const unsigned char *)(self + 0x24)));
-                    *(signed char *)it = c;
+                char *f;
+                for (f = (char *)self + 0x24; f != (char *)end; f++) {
+                    if (*(const signed char *)f == (int)c)
+                        break;
+                }
+                if (f != (char *)end) {
+                    GXLoadLightObjImm(light + 0x30, one << (f - (self + 0x24)));
+                    *(signed char *)f = c;
                 } else {
-                    it = FindIter((const unsigned char *)self + 0x24, end, lbl_80556C38);
-                    if (it == end) {
+                    for (f = (char *)self + 0x24; f != (char *)end; f++) {
+                        if (*(const signed char *)f == lbl_80556C38)
+                            break;
+                    }
+                    if (f == (char *)end) {
                         if (sel == 8)
                             Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x607, lbl_8048C9C8 + 0xe7);
-                        it = (const unsigned char *)self + 0x24 + sel;
+                        f = self + 0x24 + sel;
                     }
-                    GXLoadLightObjImm(light + 0x30, one << (it - (const unsigned char *)(self + 0x24)));
-                    *(signed char *)((void *)it) = c;
+                    GXLoadLightObjImm(light + 0x30, one << (f - (self + 0x24)));
+                    *(signed char *)f = c;
                     sel++;
                 }
             } else {
