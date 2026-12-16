@@ -37,6 +37,13 @@ typedef struct
 #define DATABLOCKKIND_PANEANIMINFO 0x70616931
 #define DATABLOCKKIND_PANEANIMSHARE 0x70616831
 
+static inline void InitAnimRes(AnimResourceRes *p)
+{
+    p->mpFileHeader = 0;
+    p->mpResBlock = 0;
+    p->mpTagBlock = 0;
+}
+
 void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
 {
     const BinaryFileHeader *pFileHeader;
@@ -62,9 +69,11 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
     }
 
     ok = 0;
-    if (((unsigned int)pFileHeader->byteOrder << 16) >> 24 == pFileHeader->version &&
-        pFileHeader->version >= 8 && pFileHeader->version <= 10) {
-        ok = 1;
+    {
+        unsigned short ver = pFileHeader->version;
+        if ((ver >> 8) == 0 && (ver & 0xff) >= 8 && (ver & 0xff) <= 10) {
+            ok = 1;
+        }
     }
     if (!ok) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_804B1318, 0x56, lbl_804B12D8, 0, 8);
@@ -75,16 +84,22 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
 
     p->mpFileHeader = (void *)pFileHeader;
     pBlock = (const DataBlockHeader *)((const char *)pFileHeader + pFileHeader->headerSize);
-    for (i = 0; i < pFileHeader->dataBlocks; i++) {
-        switch (*(const unsigned int *)pBlock->kind) {
-        case DATABLOCKKIND_PANEANIMINFO:
-            p->mpResBlock = (void *)pBlock;
-            break;
-        case DATABLOCKKIND_PANEANIMTAG:
-            p->mpTagBlock = (void *)pBlock;
-            break;
+    {
+        const BinaryFileHeader *hdr = pFileHeader;
+        for (i = 0; i < hdr->dataBlocks; i++) {
+            switch (*(const unsigned int *)pBlock->kind) {
+            case DATABLOCKKIND_PANEANIMTAG:
+                p->mpTagBlock = (void *)pBlock;
+                break;
+            case DATABLOCKKIND_PANEANIMSHARE:
+                p->mpResAccessor = (void *)pBlock;
+                break;
+            case DATABLOCKKIND_PANEANIMINFO:
+                p->mpResBlock = (void *)pBlock;
+                break;
+            }
+            pBlock = (const DataBlockHeader *)((const char *)pBlock + pBlock->size);
         }
-        pBlock = (const DataBlockHeader *)((const char *)pBlock + pBlock->size);
     }
 
     if (p->mpResBlock == 0) {
