@@ -400,12 +400,12 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
-#pragma ppc_ps reset
 static inline void fn_803770D4_vsub(float *a, const float *b, float *out)
 {
-    *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)(char *)a - *(const fn_803770D4_v2sf *)(char *)b;
-    out[2] = *(float *)((char *)a + 8) - *(float *)((char *)b + 8);
+    *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)a - *(const fn_803770D4_v2sf *)b;
+    out[2] = a[2] - b[2];
 }
+#pragma ppc_ps reset
 
 #pragma ppc_ps on
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
@@ -430,8 +430,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
             float mag;
 
             PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
-            *(fn_803770D4_v2sf *)v = *(const fn_803770D4_v2sf *)v - *(const fn_803770D4_v2sf *)(self + 0x7c);
-            v[2] = v[2] - *(const float *)(self + 0x84);
+            fn_803770D4_vsub(v, (const float *)(self + 0x7c), v);
             mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
                 fn_803770D4_scale(mb, self);
