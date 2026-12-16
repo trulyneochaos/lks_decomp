@@ -9,38 +9,24 @@ typedef float f32x2_8011A94C __attribute__((vector_size(8)));
 typedef float v2sfps __attribute__((mode(V2SF)));
 #pragma ppc_ps on
 #pragma paired on
-typedef float v2sf_dummy_8011A94C __attribute__((mode(V2SF)));
-typedef struct { v2sfps xy; float z; } __attribute__((aligned(8))) VPadPsa;
-#pragma push
-#pragma ppc_ps on
-#pragma paired on
-typedef float v4f_ps __attribute__((ext_vector_type(4)));
-#pragma pop
 
 static inline void vadd(void *o, const void *a, const void *b)
 {
-    *(v4f_ps *)o = *(const v4f_ps *)a + *(const v4f_ps *)b;
-    *(float *)o = *(const float *)o;
-    *((float *)o + 1) = *((const float *)o + 1);
-    *((float *)o + 2) = *((const float *)o + 2);
-    *((float *)o + 3) = *((const float *)o + 3);
+    *(v2sfps *)o = *(const v2sfps *)a + *(const v2sfps *)b;
+    *((float *)o + 2) = *((const float *)a + 2) + *((const float *)b + 2);
 }
 static inline void vsub(void *o, const void *a, const void *b)
 {
-    *(v4f_ps *)o = *(const v4f_ps *)a - *(const v4f_ps *)b;
-    *(float *)o = *(const float *)o;
-    *((float *)o + 1) = *((const float *)o + 1);
-    *((float *)o + 2) = *((const float *)o + 2);
-    *((float *)o + 3) = *((const float *)o + 3);
+    *(v2sfps *)o = *(const v2sfps *)a - *(const v2sfps *)b;
+    *((float *)o + 1) = *((const float *)a + 2) * 0.0f + *((const float *)o + 1);
+    *((float *)o + 2) = *((const float *)a + 2) - *((const float *)b + 2);
 }
 static inline void vscale(void *o, const void *a, float s)
 {
-    *(v4f_ps *)o = *(const v4f_ps *)a * s;
-    *(float *)o = *(const float *)o;
-    *((float *)o + 1) = *((const float *)o + 1);
-    *((float *)o + 2) = *((const float *)o + 2);
-    *((float *)o + 3) = *((const float *)o + 3);
+    *(v2sfps *)o = *(const v2sfps *)a * s;
+    *((float *)o + 2) = *((const float *)a + 2) * s;
 }
+#pragma pop
 
 extern void *fn_801011B8(void *o);
 extern void fn_800651A8(void);
