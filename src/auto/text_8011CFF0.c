@@ -31,12 +31,8 @@ typedef float v2sf_pair __attribute__((vector_size(8)));
 
 static inline void vsub(Vec *out, const Vec *a, const Vec *b)
 {
-    v2sfx x = ((const v2sfx *)a)[0];
-    v2sfx y = ((const v2sfx *)a)[1];
-    v2sfx px = ((const v2sfx *)b)[0];
-    v2sfx py = ((const v2sfx *)b)[1];
-    ((v2sfx *)out)[0] = x - px;
-    ((v2sfx *)out)[1] = y - py;
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
     out->z = a->z - b->z;
 }
 
