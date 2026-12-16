@@ -4089,6 +4089,64 @@ void CleanupCallback(int a)
     }
 }
 
+extern unsigned char _discRssi_80558421;
+extern unsigned char _discNumResps_80558422;
+extern unsigned char _discResp_805512F8[];
+extern unsigned char write_ram_params_804D17CC[];
+extern int BTM_WritePageTimeout(int n);
+void WUDSearchCallback(int event, unsigned char *p)
+{
+    char *dbg = lbl_804D08E8;
+    unsigned char *resp;
+    int timeout = 0x1800;
+
+    switch (event) {
+    case 0:
+        WUD_DEBUGPrint(dbg + 0xa44, p[0], p[1], p[2], p[3], p[4], p[5], p[6],
+                       p[7], p[8], (signed char)p[9]);
+        _discRssi_80558421 = p[9];
+        if (_wcb[0x6e7] == 1) {
+        } else if (_wcb[0x6e7] == 0) {
+            int level = OSDisableInterrupts();
+            unsigned char state = _wcb[0x6e5];
+            OSRestoreInterrupts(level);
+            if (state >= 3)
+                timeout = 0x8000;
+        } else {
+            break;
+        }
+        BTM_WritePageTimeout(timeout);
+        break;
+    case 1:
+        WUD_DEBUGPrint(dbg + 0xa88);
+        break;
+    case 2:
+        memcpy(_discResp_805512F8, p, 6);
+        memcpy(_discResp_805512F8 + 6, p + 6, 0x40);
+        *(unsigned int *)(_discResp_805512F8 + 0x100) = *(unsigned int *)(p + 0x100);
+        _discNumResps_80558422 = _discNumResps_80558422 + 1;
+        WUD_DEBUGPrint(dbg + 0xa9c, _discResp_805512F8[0], _discResp_805512F8[1],
+                       _discResp_805512F8[2], _discResp_805512F8[3],
+                       _discResp_805512F8[4], _discResp_805512F8[5],
+                       *(unsigned int *)(_discResp_805512F8 + 0x100));
+        break;
+    case 3:
+        WUD_DEBUGPrint(dbg + 0xadc);
+        _wcb[0xc] = 4;
+        break;
+    case 4:
+        WUD_DEBUGPrint(dbg + 0xaf0);
+        BTM_VendorSpecificCommand(0xfc4c, 0x1c, write_ram_params_804D17CC, 0);
+        _discNumResps_80558422 = 0;
+        memset(_discResp_805512F8, 0, 0x108);
+        _wcb[0xc] = 4;
+        break;
+    default:
+        WUD_DEBUGPrint(dbg + 0xb00);
+        break;
+    }
+}
+
 extern char lbl_804D14A8[];
 extern char lbl_804D14C4[];
 extern unsigned int _dev_handle_to_bda[];
@@ -4101,7 +4159,7 @@ void WUDDeviceStatusCallback(unsigned int status)
 
 extern unsigned char _work[];
 extern char lbl_804D0E50[];
-void WUDPowerManagerCallback(unsigned char *pInfo, int pmResult, int pmMode, int a4)
+void WUDPowerManagerCallback(unsigned char *pInfo, int pmResult, int a3, int pmMode)
 {
     char *dbg = lbl_804D08E8;
     unsigned char *info;
@@ -4123,11 +4181,9 @@ void WUDPowerManagerCallback(unsigned char *pInfo, int pmResult, int pmMode, int
         info[0x59] = 8;
         break;
     case 2:
-    case 3:
         info[0x59] = 9;
         break;
     }
-    (void)a4;
     WUD_DEBUGPrint(dbg + 0xe50, info[0x40], info[0x41], info[0x42], info[0x43], info[0x44], info[0x45], info[0x59]);
 }
 
