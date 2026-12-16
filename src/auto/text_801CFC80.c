@@ -61,6 +61,7 @@ extern "C" int fn_801CFC80(char *p, int param_2)
     }
     obj = lbl_8055797C;
     if (((int (*)(void *, int, void *))(*(void ***)obj)[0x15])(obj, i, v0) == 0) {
+        void **lp = (void **)lbl_8055797C;
         OSReport(lbl_80472FC8 + 0x31, i, *(int *)((char *)lp[1] + 0x180));
         return 0;
     }
