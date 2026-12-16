@@ -7,7 +7,7 @@ typedef int s32;
 typedef struct Blk { u32 ptr; u16 w[24]; } Blk;
 typedef struct Chan { u8 used; u8 pad1[3]; void* voice; u32 pad8; s32 count; u8 idx[0x28]; } Chan;
 typedef struct Strm {
-    u8 pad0[0xdc]; s32 fmt; u8 pade0[8]; u32 e8; u8 pade[0xc]; u32 cnt;
+    u8 pad0[0xdc]; s32 fmt; u8 pade0[8]; u32 e8; u8 pade[0x10]; u32 cnt;
     u8 pad100[0x1e]; u8 active; u8 started; u8 pad120[0xc]; s32 v12c; u8 pad130[8];
     u32 v138; u8 pad13c[0x14]; u32 v150; u8 pad154[0x6cc];
     void* v820; u8 pad824[4]; s32 nChan; s32 nBlk; s32 v830;
@@ -30,7 +30,7 @@ extern void fn_80296104(Strm*, int);
 extern void fn_80296644(Strm*);
 
 s32 fn_80294230(Strm* p) {
-    u32 a = 0, b = 0, c = 0;
+    u32 a, b, c;
     u32 irq;
     s32 i, j, len;
     Blk tmp[16];
@@ -52,6 +52,7 @@ s32 fn_80294230(Strm* p) {
             OSUnlockMutex((char*)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             return 0;
         }
+        a = 0; b = 0; c = 0;
         if (fn_8029670C(p, &a, &b, &c) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0x120, lbl_8047E4CC + 0x19d);
             OSUnlockMutex((char*)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
