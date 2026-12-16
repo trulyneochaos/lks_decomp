@@ -204,14 +204,15 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
         Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B8, 0x88, lbl_804AA648);
     info = fn_80298B38(hdr[8], *(unsigned int *)(hdr + 0xc), hdr + 8);
     if (info[0] != 2)
-        return 1;
+        return 0;
 
     hdr = *(unsigned char **)(self + 8);
     if (hdr[0x19] != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_805565A8, 0x88, lbl_804AA5F8);
-        blk = (StrmBlk *)fn_80298B38(hdr[0x18], *(unsigned int *)(hdr + 0x1c), hdr + 8);
+    blk = (StrmBlk *)fn_80298B38(hdr[0x18], *(unsigned int *)(hdr + 0x1c), hdr + 8);
     if (idx >= blk->count)
-        return 1;
+        return 0;
+
     ref = (StrmBlkRef *)((unsigned char *)blk + (idx << 3));
     if (ref->pad1 != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_80556588, 0x88, lbl_804AA558);
