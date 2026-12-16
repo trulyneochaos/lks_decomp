@@ -4431,22 +4431,22 @@ static char **seqSlotList(char *base, int id)
 #pragma sdata_threshold 0
 #pragma sdata_threshold 8
 #pragma sdata_threshold 0
-static void seqUnlink80433E1C(HomeButtonSeq *seq, HomeButtonSeqList *list)
-{
-    HBMSEQSetState(seq, 0);
-    HBMSEQRemoveSequence(seq);
-    seq->inUse = 0;
-    if (seq->prev == 0)
-        list->head = seq->next;
-    else
-        seq->prev->next = seq->next;
-    if (seq->next == 0)
-        list->tail = seq->prev;
-    else
-        seq->next->prev = seq->prev;
-    seq->next = 0;
-    seq->prev = 0;
-}
+#define seqUnlink80433E1C(seq, list) \
+    do { \
+        HBMSEQSetState((seq), 0); \
+        HBMSEQRemoveSequence((seq)); \
+        (seq)->inUse = 0; \
+        if ((seq)->prev == 0) \
+            (list)->head = (seq)->next; \
+        else \
+            (seq)->prev->next = (seq)->next; \
+        if ((seq)->next == 0) \
+            (list)->tail = (seq)->prev; \
+        else \
+            (seq)->next->prev = (seq)->prev; \
+        (seq)->next = 0; \
+        (seq)->prev = 0; \
+    } while (0)
 void fn_80433E1C(void)
 {
     int msg = 0;
@@ -4464,24 +4464,22 @@ void fn_80433E1C(void)
             for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14334);
                  seq != 0; seq = seq->next) {
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
-                    list = (HomeButtonSeqList *)(lbl_80554198 + (isPatchedSeqId_80433E1C(seq->seqId) ? 0x433c : 0x4334));
-                    (void)list;
-                    list = (HomeButtonSeqList *)((char *)list + 0x10000);
+                    list = (HomeButtonSeqList *)(lbl_80554198 + (seq->seqId == 0x17 || seq->seqId == 4 || seq->seqId == 0x19 ? 0x1433c : 0x14334));
                     seqUnlink80433E1C(seq, list);
                 }
             }
             for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14750);
                  seq != 0; seq = seq->next) {
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
-                    list = (HomeButtonSeqList *)(lbl_80554198 + (isPatchedSeqId_80433E1C(seq->seqId) ? 0x433c : 0x4334));
-                    list = (HomeButtonSeqList *)((char *)list + 0x10000);
+                    list = (HomeButtonSeqList *)(lbl_80554198 + (seq->seqId == 0x17 || seq->seqId == 4 || seq->seqId == 0x19 ? 0x1433c : 0x14334));
                     seqUnlink80433E1C(seq, list);
                 }
             }
         }
-        if (msg == 8) {
-            return;
-        }
+    }
+    if (msg == 8) {
+        base = lbl_80554198;
+        (void)base;
     }
 }
 #pragma pop
