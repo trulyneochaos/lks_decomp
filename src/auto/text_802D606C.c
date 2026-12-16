@@ -18,7 +18,7 @@ extern void __dt__9CPackFileFv(void *, int);
 
 extern void fn_800721F4(void *, void *, int);
 extern int fn_800730CC(void *);
-extern void fn_80316ECC(void *, int, int, int, void *);
+extern void fn_80316ECC(char *, int, int, int, void *);
 extern void fn_80332888(void *);
 extern void fn_803327B0(void *, void *);
 extern int fn_803306BC(void *, char *);
