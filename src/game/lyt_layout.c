@@ -353,8 +353,8 @@ public:
     void *res;
     void *blk;
 };
-extern char lbl_804A26D0[];
-extern char lbl_804A26BC[];
+extern char lbl_804A263A[];
+extern char lbl_804A2626[];
 extern char lbl_80492A84[];
 extern void *mspAllocator__Q34nw4r3lyt6Layout;
 void *MEMAllocFromAllocator(void *, int);
