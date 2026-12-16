@@ -27,13 +27,6 @@ extern float lbl_8055CBDC;
 extern float lbl_8055CBE0;
 extern double lbl_8055CB30;
 extern void *jumptable_804A8860[];
-extern void *fn_800AEE70(void);
-extern void *fn_800B3E98(void *base, int id);
-extern void *fn_800EC4AC(void *obj);
-extern float PSVECSquareDistance(const float *a, const float *b);
-extern int fn_801217F0(void *p);
-extern int fn_8012EDDC(void);
-extern void fn_800EC8F4(void *obj, float *out);
 int fn_8025F83C(char *self, void **buf, int n)
 {
     int i;
