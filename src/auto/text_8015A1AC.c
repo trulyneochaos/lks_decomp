@@ -25,7 +25,7 @@ static inline void wait_active(char *self, int k)
 {
     int ok = 0;
 
-    while (!ok) {
+    while (1) {
         if (*(int *)(self + k * 0x24 + 0x184) == 1) {
             if (*(int *)(self + k * 4 + 0x12e8) == 0)
                 ok = 1;
@@ -33,8 +33,9 @@ static inline void wait_active(char *self, int k)
             if (*(int *)*(void **)(self + k * 0x24 + 0x18c) == 0)
                 ok = 1;
         }
-        if (!ok)
-            OSSleepTicks(0x10624DD3u / 0x4000u);
+        if (ok)
+            break;
+        OSSleepTicks(0x10624DD3u / 0x4000u);
     }
 }
 
