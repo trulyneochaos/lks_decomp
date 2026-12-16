@@ -3012,6 +3012,7 @@ unsigned int fn_8042D320(unsigned int *h, int entrynum, char *string, unsigned i
 }
 
 extern const char lbl_804D1B2C[];
+#pragma optimize_for_size on
 int ARCOpen(unsigned int *h, const char *path, unsigned int *info)
 {
     unsigned int *nodes = (unsigned int *)h[1];
@@ -3047,7 +3048,6 @@ int ARCOpen(unsigned int *h, const char *path, unsigned int *info)
     info[2] = nodes[entrynum * 3 + 2];
     return 1;
 }
-
 typedef struct ARCHandle ARCHHandle;
 struct ARCHandle {
     unsigned int *archiveStart;
@@ -4041,6 +4041,15 @@ extern u32 __THPOldGQR5;
 extern u32 __THPOldGQR6;
 #define GQR5 917
 #define GQR6 918
+typedef double f64;
+extern const u8 __THPJpegNaturalOrder_80495928[80];
+extern const f64 __THPAANScaleFactor_80495978[8];
+extern const f64 lbl_8055F838;
+static inline u8 __THPReadByte(void) {
+    u8 b = *__THPInfo->c;
+    __THPInfo->c++;
+    return b;
+}
 void __THPPrepBitStream(void);
 void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
