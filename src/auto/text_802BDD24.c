@@ -14,7 +14,7 @@ extern void fn_80073114(void *a, int b);
 extern void fn_80072A80(void *a);
 extern void dtor_800728BC(void *p, int flag);
 extern void *fn_802BD76C(void *p);
-extern void fn_802BD7B4(void *p, int a, int b);
+extern void fn_802BD7B4(void *p, int a, ...);
 extern int fn_802BD854(void *p);
 extern int fn_802BDA9C(void *self, int idx, short value, float f);
 extern int fn_802BDB98(void *self);
