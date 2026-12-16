@@ -59,8 +59,12 @@ void fn_801C2808(char *self, void *a, void *b)
     *(int *)(self + 0x3f8) = 0;
     *(char **)((char *)&tmp + 0xc) = self + 0xd8;
     fn_802D0680(&tmp, self + 0x10);
-    check(self + 0x10, lbl_804997C6, 0x97, lbl_80499793);
-    check(&tmp, lbl_80499782, 0x98, lbl_80499747);
+    if (self + 0x10 != 0) {
+        check(self + 0x10, lbl_804997C6, 0x97, lbl_80499793);
+    }
+    if (&tmp != 0) {
+        check(&tmp, lbl_80499782, 0x98, lbl_80499747);
+    }
     *(void **)(self + 0x70) = &tmp;
     fn_80068E7C(self + 0x10, b, a);
     fn_80069088(self + 0x10);
