@@ -3,8 +3,9 @@
 
 typedef struct {
     int vt;
-    char pad4[0x1c];
-    char name[0x20];
+    char pad4[0xc];
+    char name[0x10];
+    char pad20[0x1c];
     int flags3c;
     float f40;
     char pad44[0x1c];
@@ -62,7 +63,7 @@ int fn_802C417C(Obj802C417C *self)
     char buf[0x10];
     int n;
 
-    if (self->b61) {
+    if (self->b8d) {
         fn_802C3E4C(&self->unk70, lbl_8055DA28);
         return 1;
     }
@@ -78,7 +79,7 @@ int fn_802C417C(Obj802C417C *self)
             return 1;
         }
     }
-    if (self->b60) {
+    if (self->b61) {
         if ((unsigned int)fn_802C44C4(&self->unk70) < 1) {
             int flag = 0;
             if (o != 0 && (self->flags3c & 0x400) != 0 && *((unsigned char *)o + 0x89) != 0) {
@@ -103,12 +104,13 @@ int fn_802C417C(Obj802C417C *self)
             }
         }
         self->i108++;
-        if (self->i108 == self->i10c) {
+        if ((unsigned int)self->i108 == (unsigned int)self->i10c) {
+            unsigned int idx = self->i110;
             float g = lbl_8055DA10;
             if (fn_80072078(lbl_804D846C) != 0) {
                 g = lbl_8055DA14;
             }
-            ((void (*)(void *, int))(*(void ***)&self->unk70)[7])(&self->unk70, (int)(g * (float)self->i110 + lbl_8055DA18));
+            ((void (*)(void *, unsigned int))(*(void ***)&self->unk70)[7])(&self->unk70, (unsigned int)(g * (float)idx + lbl_8055DA18));
         }
         if (strlen(self->name) == 0) {
             return 1;
