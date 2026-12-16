@@ -20,9 +20,11 @@ extern char lbl_804A9160[];
 
 static inline int ClampPriority(int v)
 {
-    if (v > 0x7f)
-        return 0x7f;
-    return v & ~(v >> 31);
+    int r = v;
+
+    if (r > 0x7f)
+        r = 0x7f;
+    return r & ~(r >> 31);
 }
 
 #pragma pop
@@ -108,15 +110,15 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
     }
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     prio = ClampPriority(*(int *)((u8 *)sound + 0x48) + *(u8 *)((u8 *)sound + 0x8c));
-    if (player->mSoundList.size == 0) {
+    if (*(int *)player == 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 0;
     }
     lowest = 0;
-    end = &player->mSoundList.node;
+    end = (SoundNode *)((u8 *)player + 4);
     min = 0x80;
     {
-        SoundNode *it = player->mSoundList.node.next;
+        SoundNode *it = *(SoundNode **)((u8 *)player + 4);
 
         for (; it != end; it = it->next) {
             BasicSound *cur = (BasicSound *)((u8 *)it - 0xf8);
@@ -149,7 +151,7 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
         return 0;
     }
     lowest->vtbl->unk10(lowest);
-    if ((int)player->mSoundList.size < (int)player->mPlayableCount) {
+    if (*(int *)player < *(int *)((u8 *)player + 0xc)) {
         if (sound == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A9184, 0x233, lbl_804A9160);
         }
