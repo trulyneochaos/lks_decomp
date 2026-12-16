@@ -34,7 +34,16 @@ void fn_8029E01C(char *p, char v) { p[0xec] = v; }
 
 // --- auto/text_8029E190.c
 #pragma push
-
+extern char lbl_80481960[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void fn_8029252C();
+extern void fn_8027CF48();
+extern void fn_8027D0E8();
+extern void fn_8027C6C0();
+extern void fn_8027CDA8();
+extern int fn_8029E474();
+extern void fn_8029E638();
+#pragma inline off
 #pragma pop
 
 // --- auto/text_8029E474.c
