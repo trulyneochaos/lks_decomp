@@ -3,8 +3,8 @@
 
 static inline char *findCurrentEntry800B5A60(char *self, char *current)
 {
-    int i;
     int id = current ? *(int *)(current + 0x288) : 0;
+    int i;
     char *p = *(char **)(self + 0x77e4);
     for (i = 0; i < 30; i++, p += 0x6c8) {
         if (*(int *)(p + 0x288) && id == *(int *)(p + 0x288))
@@ -75,7 +75,7 @@ extern "C" int fn_800B5A60(char *self)
     }
     if (count < 1)
         return 0;
-    p = findEntry800B5A60(self, currentId800B5A60());
+    p = findCurrentEntry800B5A60(self, fn_80395A6C());
     if (!p) {
         OSReport(lbl_80461E90 + 0x210);
         return 0;
