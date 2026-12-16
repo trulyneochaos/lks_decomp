@@ -59,7 +59,6 @@ extern void rfc_port_sm_opened_8040D024(void);
 extern void rfc_port_sm_disc_wait_ua_8040D210(void);
 extern void rfc_check_send_cmd(unsigned char *, int);
 struct s805572A0 { unsigned short a; unsigned short b; };
-void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
 void fn_80444378(void *);
 extern unsigned char lbl_804D2FD8[];
