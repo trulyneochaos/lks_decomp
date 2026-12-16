@@ -35,6 +35,7 @@ typedef struct
 #define FILESIGNATURE_RLAN 0x524c414e
 #define DATABLOCKKIND_PANEANIMTAG 0x70617431
 #define DATABLOCKKIND_PANEANIMINFO 0x70616931
+#define DATABLOCKKIND_PANEANIMSHARE 0x70616831
 
 void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
 {
@@ -42,7 +43,6 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
     const DataBlockHeader *pBlock;
     unsigned int sig;
     int ok;
-    int blocks;
     int i;
 
     if (pResAccessor == 0) {
@@ -62,7 +62,8 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
     }
 
     ok = 0;
-    if (pFileHeader->version == 0 && pFileHeader->byteOrder >= 8 && pFileHeader->byteOrder <= 10) {
+    if (((unsigned int)pFileHeader->byteOrder << 16) >> 24 == pFileHeader->version &&
+        pFileHeader->version >= 8 && pFileHeader->version <= 10) {
         ok = 1;
     }
     if (!ok) {
@@ -74,10 +75,8 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
 
     p->mpFileHeader = (void *)pFileHeader;
     pBlock = (const DataBlockHeader *)((const char *)pFileHeader + pFileHeader->headerSize);
-    blocks = pFileHeader->dataBlocks;
-    for (i = 0; i < blocks; i++) {
-        unsigned int kind = *(const unsigned int *)pBlock->kind;
-        switch (kind) {
+    for (i = 0; i < pFileHeader->dataBlocks; i++) {
+        switch (*(const unsigned int *)pBlock->kind) {
         case DATABLOCKKIND_PANEANIMINFO:
             p->mpResBlock = (void *)pBlock;
             break;
