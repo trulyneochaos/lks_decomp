@@ -104,13 +104,4 @@ void fn_802958BC(char* r3, unsigned char* r4)
         OSRestoreInterrupts(s);
     }
 }
-typedef struct {
-    unsigned char f0;
-    unsigned char pad[3];
-    void* ptr4;
-    unsigned char f8;
-    unsigned char f9;
-    unsigned char pad2[0x26];
-    float f30;
-    float f34;
-} Arg;
+
