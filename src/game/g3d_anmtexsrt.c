@@ -158,17 +158,18 @@ void fn_80305D14(unsigned char *self)
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-extern "C" int fn_80305E64(unsigned char *self, unsigned char *a, unsigned char *b)
+extern "C" int fn_80305E64(AnmTexSrt_G3dObj *self, unsigned char *a, AnmTexSrt_G3dObj *b)
 {
-    bool b5 = true;
-    bool b6 = true;
-    bool b7 = true;
-    bool b8 = true;
-    bool b9 = true;
-    bool b10 = true;
-    if (b10 && ((unsigned long)self & 0xFF000000) != 0x80000000) b10 = false;
-    if (b10 && ((unsigned long)self & 0xFF800000) != 0x81000000) b10 = false;
-    if (!b10 && ((unsigned long)self & 0xF8000000) != 0x90000000) {}
+    const char *name1;
+    const char *name2;
+    if (!IsValidPtrIf05BC0(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x5b, lbl_8048A4CF + 0x12, (const char *)self);
+    if (!IsValidPtrIf05BC0(b))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x5c, lbl_8048A4CF + 0x85, (const char *)b);
+    name1 = self->GetTypeName();
+    name2 = b->GetTypeName();
+    Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x62, lbl_8048A4CF + 0xb8,
+                                 (const char *)a, (const char *)b, name2, name1);
     return 0;
 }
 #pragma pop
