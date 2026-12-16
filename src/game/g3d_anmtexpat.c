@@ -95,7 +95,7 @@ void fn_8030502C(unsigned char *self)
     for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
         unsigned short idx = ((unsigned short *)*(void **)(self + 0x14))[i];
         if (!(idx & 0x8000)) {
-            fn_8032E69C((float *)(self + 0x2c), (char *)(*(void **)(self + 0x30)) + (idx & 0x3fff) * 0x44, i, f);
+            fn_8032E69C((float *)(self + 0x2c), (char *)(*(void **)(self + 0x30)) + (idx & 0x3fff) * 0x44, idx, f);
         }
     }
 }
@@ -271,6 +271,35 @@ void* dtor_80301E34(void* p) {
         }
     }
     return p;
+}
+
+int fn_80301FBC(unsigned char *self, int idx, unsigned char *obj)
+{
+    int ret;
+    int found = 0;
+    unsigned int i;
+    if (!IsValidPtrAT(self)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xa9, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    if (!(idx >= 0 && idx <= *(int *)(self + 0x18) - 1)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xaa, lbl_80489DFF + 0x22c, (const char *)idx, 0, *(int *)(self + 0x18) - 1);
+    }
+    if (!IsValidPtrAT(obj)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xab, lbl_80489DFF + 0x85, (const char *)obj);
+    }
+    ret = (*(int (**)(void *, int))(*(unsigned char **)self + 0x40))(self, idx);
+    for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
+        if (fn_803012FC(obj, i)) {
+            *(unsigned short *)(*(unsigned char **)(self + 0x14) + i * 2) = 0;
+            found = 1;
+        }
+    }
+    if (found) {
+        SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 1);
+    }
+    ((unsigned char **)*(unsigned char **)(self + 0x1c))[idx] = obj;
+    (*(void (**)(void *, int, int, void *))(*(unsigned char **)obj + 0xc))(obj, 0x10002, 0, self);
+    return ret;
 }
 
 #pragma push
@@ -709,6 +738,18 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 #pragma pop
 
 extern float lbl_8055E3B0, lbl_80556A68;
+
+// --- auto/text_80304D7C.c
+#define PTRCHK_4D7C(q, line, off) { \
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
+    unsigned long hi = (q) & 0xFF000000; \
+    if (hi != 0x80000000 && ((q) & 0xFF800000) != 0x81000000) b10 = 0; \
+    if (!b10 && ((q) & 0xF8000000) != 0x90000000) b9 = 0; \
+    if (!b9 && hi != 0xC0000000) b8 = 0; \
+    if (!b8 && ((q) & 0xFF800000) != 0xC1000000) b7 = 0; \
+    if (!b7 && ((q) & 0xF8000000) != 0xD0000000) b6 = 0; \
+    if (!b6 && ((q) & 0xFFFFC000) != 0xE0000000) b5 = 0; \
+    if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, line, lbl_80489DFF + off, (void *)(q)); }
 
 // --- auto/text_803048C4.c
 #pragma push
