@@ -324,6 +324,7 @@ static inline int IsValidPtr8036EA50(const void *p)
 
 // --- auto/text_8036F350.c
 #pragma push
+extern char lbl_804B0E44[];
 extern char lbl_804B0E78[];
 extern char lbl_804B0E44[];
 extern unsigned short fn_8037D650(void *list, void **out, unsigned short max);
