@@ -234,6 +234,8 @@ float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 #pragma ppc_ps on
 typedef float v2sf_ps __attribute__((mode(V2SF)));
 #pragma pop
+typedef float v4f_ps __attribute__((ext_vector_type(4)));
+typedef struct Vector4 { float x, y, z, w; float dummy; } Vector4_ps;
 
 static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 {
