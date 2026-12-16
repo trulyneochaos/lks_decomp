@@ -73,7 +73,7 @@ void fn_80077688(Machine *this, Var *arg)
     Var u;
     Var w;
 
-    if (this->unk18) {
+    if (this->unk144) {
         fn_80077EB8(this, (char *)this->unk14 + this->unk10 * 4);
     }
     t = push(this, v);
