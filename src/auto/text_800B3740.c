@@ -1,5 +1,24 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern void *fn_8015371C(void);
+extern void fn_80153C54(void *, int);
+extern void fn_80153A8C(void *, int, int);
+extern int fn_80230FAC(void *);
+extern int fn_802312E4(void *);
+extern void fn_80230F20(void *);
+extern void fn_80230F38(void *, unsigned short);
+extern void fn_800735BC(int, void *);
+extern void fn_80073618(void *, void *);
+extern void fn_80118318(void *);
+extern void fn_80118764(void *);
+extern void fn_8011BBC8(void *);
+extern void fn_801185F0(void *);
+extern void fn_80114510(void *);
+extern void fn_80114534(void *);
+extern void fn_80114540(void *);
+extern void fn_803C7660(int, int, int);
+extern short lbl_8055AA38;
+extern int lbl_805576AC;
 #define V1(n) virtual void n##a();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V8(n) V4(n##0) V4(n##1)
