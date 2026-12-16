@@ -57,9 +57,9 @@ typedef struct {
     short key;
     char pad2[2];
     float f4;
-    char pad8[0x18];
-    float f20;
-    char pad24[0x2c];
+    char pad8[0x28];
+    float f30;
+    char pad34[0x1c];
     unsigned short f50;
     char pad52[2];
     float f54;
