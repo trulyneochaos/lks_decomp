@@ -687,7 +687,6 @@ extern char lbl_80489DFF[];
 
 // --- auto/text_80304614.c
 #pragma push
-extern int __fpclassifyf(float);
 typedef unsigned long u32;
 #pragma inline_depth off
 static inline int IsValidPtr46(const void *p)
