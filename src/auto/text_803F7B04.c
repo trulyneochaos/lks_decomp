@@ -1,4 +1,7 @@
 extern unsigned char _speakerVolume;
+extern unsigned char btm_sec_execute_procedure(unsigned char *);
+extern const char lbl_804CAE00[];
+typedef void (*BtmSecCb)(unsigned char *, void *, unsigned char);
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
