@@ -6,7 +6,8 @@ extern char lbl_804ACCC4[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern int fn_80069024(void *);
 extern int fn_801CB418(char **);
-extern int fn_80457D48(void *, void *, int);
+extern int fn_80457D48(char **, void *, int);
+typedef struct { char *ptr; } Cursor;
 
 static inline void setVal(void *self, float v)
 {
@@ -59,7 +60,7 @@ int fn_802D0258(char *self, char **p)
     int n;
 
     q = (unsigned char *)*p;
-    c = *(char *)q;
+    c = *(unsigned char *)(*(char **)(self + 0));
     *p = (char *)(q + 1);
     q = (unsigned char *)fn_80069024(*(void **)(self + 8));
     x = *(float *)(q);
