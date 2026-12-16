@@ -21,18 +21,29 @@ extern float lbl_8055C6B8;
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void fn_803919C8(void *p, float, float, float);
+static void show(int type, char *buf)
+{
+    void *names[4];
+    *(void **)names = *(void **)(lbl_80475E00);
+    sprintf(buf, lbl_8049D6D8, names[type]);
+    if (lbl_805575D8 != 0)
+        lbl_805575D8(lbl_805575DC, buf);
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+}
 int fn_8022128C(Arg *p, int sel)
 {
     float v0, v1, v2;
     char buf[64];
     void *names[4];
+    int *tbl = lbl_80475E00;
     if (sel != 4)
         return 0;
     if (p->type == 0) {
         p = *(Arg **)&p->value;
     } else {
-        *(void **)names = *(void **)lbl_80475E00;
-        sprintf(buf, lbl_8049D6D8, names[p->type]);
+        *(void **)names = *(void **)tbl;
+        sprintf(buf, lbl_8049D6D8, (void *)names[p->type]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
@@ -42,8 +53,8 @@ int fn_8022128C(Arg *p, int sel)
     if (p[2].type == 1) {
         v0 = p[2].value;
     } else {
-        *(void **)names = *(void **)lbl_80475E00;
-        sprintf(buf, lbl_8049D6D8, names[p[2].type]);
+        *(void **)names = *(void **)tbl;
+        sprintf(buf, lbl_8049D6D8, (void *)names[p[2].type]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
@@ -53,8 +64,8 @@ int fn_8022128C(Arg *p, int sel)
     if (p[3].type == 1) {
         v1 = p[3].value;
     } else {
-        *(void **)names = *(void **)lbl_80475E00;
-        sprintf(buf, lbl_8049D6D8, names[p[3].type]);
+        *(void **)names = *(void **)tbl;
+        sprintf(buf, lbl_8049D6D8, (void *)names[p[3].type]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
@@ -64,8 +75,8 @@ int fn_8022128C(Arg *p, int sel)
     if (p[4].type == 1) {
         v2 = p[4].value;
     } else {
-        *(void **)names = *(void **)lbl_80475E00;
-        sprintf(buf, lbl_8049D6D8, names[p[4].type]);
+        *(void **)names = *(void **)tbl;
+        sprintf(buf, lbl_8049D6D8, (void *)names[p[4].type]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
