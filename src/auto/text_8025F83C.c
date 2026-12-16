@@ -5,14 +5,7 @@ extern double lbl_8055CB30;
 
 static inline float i32_to_float(int v, const double *base)
 {
-    union
-    {
-        unsigned int w[2];
-        double d;
-    } c;
-    c.w[1] = 0x43300000;
-    c.w[0] = v ^ 0x80000000;
-    return (float)c.d - lbl_8055CB30;
+    return (float)v - (float)*base;
 }
 
 extern void *fn_800AEE70(void);
