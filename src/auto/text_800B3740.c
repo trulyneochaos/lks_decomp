@@ -21,7 +21,7 @@ typedef struct Ctx800B3740 {
 
 extern void *fn_8015371C(void);
 extern void fn_80153C54(void *, int);
-extern void fn_80153A8C(void *, int, int);
+extern short fn_80153A8C(void *, void *, int, short);
 extern int fn_80230FAC(void *);
 extern int fn_802312E4(void *);
 extern void fn_80230F20(void *);
