@@ -46,6 +46,20 @@ typedef struct {
     unsigned int adpcmDataInterval;
     unsigned int adpcmDataSize;
 } StrmDataInfo;
+
+typedef struct {
+    void **vtable;
+} StrmVt;
+
+typedef struct {
+    void *obj;
+    unsigned char *header;
+    unsigned char *headBlock;
+} StrmLoader;
+
+typedef struct {
+    void **vtable;
+} StrmStreamVt;
 #pragma pop
 
 // --- auto/text_802933C8.c
