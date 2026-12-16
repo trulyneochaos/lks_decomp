@@ -20,8 +20,8 @@ extern void *fn_802734AC(void **p);
 static inline void fn_802748A0_unlock(IntrLock *l) { OSRestoreInterrupts(l->level); }
 int fn_802748A0(char *self)
 {
-  volatile int lock[1];
-  volatile int *lp = &lock[0];
+  volatile int lock;
+  volatile int *lp = &lock;
   int format;
   int level;
   char *p;
