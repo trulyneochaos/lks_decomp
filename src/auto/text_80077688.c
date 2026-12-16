@@ -18,13 +18,15 @@ typedef struct Var {
 
 typedef struct Machine {
     Var *base;
-    Var *cur;
+    int unk4;
     Var *sp;
-    int unkC;
+    Var *cur;
     int unk10;
     int unk14;
-    int unk18;
-    char pad[0x154 - 0x20];
+    unsigned char unk18;
+    char pad[0x144 - 0x19];
+    unsigned char unk144;
+    char pad2[0x154 - 0x145];
     int *unk154;
 } Machine;
 
