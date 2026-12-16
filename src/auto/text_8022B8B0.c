@@ -22,6 +22,7 @@ static inline int ptrOkMask(unsigned int addr)
 		return 1;
 	return 0;
 }
+#define PTR_FALSE(x) ((void)0)
 static inline int ptrOk2(unsigned int addr)
 {
 	return ((addr & 0xff000000) == 0x80000000) || ((addr & 0xff800000) == 0x81000000) ||
