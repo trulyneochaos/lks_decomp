@@ -50,5 +50,5 @@ struct Vtbl800DDB4C {
     void (*v11)(void *);
     void (*v12)(void *);
     void (*v13)(void *);
-    void (*v14)(void *);
+    int (*v14)(void *);
 };
