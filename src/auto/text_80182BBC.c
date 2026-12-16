@@ -28,7 +28,7 @@ extern void fn_8012CEAC(void *);
 struct Fn80182BBCVt {
     int pad0[3];
     char *(*f0c)(void *, void *);
-    int pad1[0x1c - 4];
+    int pad1[15];
     void (*f4c)(void *, int);
     void (*f50)(void *, int);
 };
