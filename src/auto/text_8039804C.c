@@ -14,6 +14,27 @@ typedef void (*OSErrorHandler)(unsigned char, void *, ...);
 extern OSErrorHandler __OSErrorTable[17];
 extern unsigned int __OSFpscrEnableBits;
 OSErrorHandler OSSetErrorHandler(unsigned short, OSErrorHandler);
+typedef struct {
+    unsigned int gpr[32];
+    unsigned int fpr[32];
+    unsigned int psf[32];
+    unsigned int cr;
+    unsigned int lr;
+    unsigned int ctr;
+    unsigned int xer;
+    unsigned int msr;
+    unsigned int fpscr;
+    unsigned int srr0;
+    unsigned int srr1;
+    unsigned int exc;
+    unsigned short state;
+    unsigned short pad0;
+    unsigned int pc;
+} OSContext_OSH;
+typedef struct OSThread_OSH {
+    unsigned char pad0x0[0x2fc];
+    struct OSThread_OSH *next;
+} OSThread_OSH;
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
