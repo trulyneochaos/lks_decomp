@@ -1589,6 +1589,24 @@ void nandShutdownCallback(int result, int *done)
 
 void fn_803E4E44(int result, void* block);
 extern int ISFS_ReadDir(const char *path, int a, int *out);
+static inline void nandAbsPathInl(char *absPath, const char *path)
+{
+    int len;
+
+    if (strlen(path) == 0) {
+        strcpy(absPath, "");
+    } else if (path[0] != '/') {
+        nandConvertPath(absPath, s_currentDir_804C8A40, path);
+    } else {
+        strcpy(absPath, path);
+        len = strlen(absPath);
+        if (len != 0) {
+            if ((absPath[len - 1] == '/') && (len - 1 != 0)) {
+                absPath[len - 1] = '\0';
+            }
+        }
+    }
+}
 int fn_803E4B24(int *path, int *block, int async, int priv)
 {
     if (async) {
