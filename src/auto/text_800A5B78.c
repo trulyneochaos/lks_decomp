@@ -15,7 +15,7 @@ int fn_800A5B78_lookup(int self, void *name)
     n = **(int **)(self + 0x40);
     p = *(int **)(self + 4);
     for (i = 0; i < n; i++, p += 0x12) {
-        if (fn_80090AD4((void *)p[14], name) != 0)
+        if (fn_80090AD4((void *)p[14], name) == 0)
             return 1;
     }
     return 0;
