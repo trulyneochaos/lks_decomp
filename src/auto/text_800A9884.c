@@ -22,10 +22,10 @@ extern int areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAcc
 extern char lbl_80461A20[];
 extern char lbl_80461A68[];
 extern char lbl_80461A84[];
-extern char lbl_805553B8[];
+extern char *lbl_805553B8;
 extern void __clone__Q29CPackInfo16PackHeaderAccessFv(void *, void *);
 #pragma use_lmw_stmw on
-int fn_800A9884(char *self, char *src, char *name, int (*create)(void *, char *, int))
+int fn_800A9884(char *self, char *src, char *name, void *arg4)
 {
     char block[0x48];
     int res;
@@ -34,23 +34,24 @@ int fn_800A9884(char *self, char *src, char *name, int (*create)(void *, char *,
     int idx;
     char *tok;
 
-    if (create == 0) {
+    if (arg4 == 0) {
         return 0;
     }
     if (src == 0) {
         return 0;
     }
-    *(void **)(self + 0x16c) = create;
-    res = create(name, 0, 0);
+    *(void **)(self + 0x16c) = arg4;
+    res = (*(CreateFn *)(*(char **)arg4 + 0x10))(arg4, name, 0);
     *(int *)(self + 0x168) = res;
     if (res == 0) {
-        OSReport(lbl_80461A84 + 0x31, 0x2b, lbl_805553B8, lbl_80461A84, name);
+        OSReport("FILE:%s:LINE:%d:FUNC:%s:Create(%s) failed.\n", "CGuidMap.cpp", 0x2b, lbl_805553B8, name);
         return 0;
     }
-    memcpy((void *)res, src, (unsigned long)name);
+    p = (char *)res;
+    memcpy(p, src, (unsigned long)name);
     __ct__9CPackInfoFv(block + 0x10);
-    if (SetPackFile__9CPackInfoFPc(block + 0x10, (char *)*(int *)(self + 0x168), (int)name) == 0) {
-        OSReport(lbl_80461A84 + 0x3e, 0x34, lbl_805553B8, lbl_80461A84);
+    if (SetPackFile__9CPackInfoFPc(block + 0x10, *(char **)(self + 0x168), (int)name) == 0) {
+        OSReport("FILE:%s:LINE:%d:FUNC:%s:Create(%s) failed.\n", "CGuidMap.cpp", 0x34, lbl_805553B8, lbl_80461A84);
         __dt__9CPackInfoFv(block + 0x10, -1);
         return 0;
     }
@@ -59,7 +60,7 @@ int fn_800A9884(char *self, char *src, char *name, int (*create)(void *, char *,
     while (areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(block + 0xc, block + 0x8) != 0) {
         strcpy(block + 0x18, GetFileName__Q29CPackInfo16PackHeaderAccessFv(block + 0xc));
         name = (char *)GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(block + 0xc);
-        tok = strtok(block + 0x18, lbl_80461A84 + 0x91);
+        tok = strtok(block + 0x18, ".");
         if (tok != 0) {
             for (i = 0; i < 9; i++) {
                 if (fn_80090AD4(block + 0x18, *(char **)(lbl_80461A20 + i * 8 + 4)) == 0) {
@@ -67,7 +68,7 @@ int fn_800A9884(char *self, char *src, char *name, int (*create)(void *, char *,
                     goto found;
                 }
             }
-            OSReport(lbl_80461A84 + 0x93, 0x6c, lbl_80461A68, lbl_80461A84);
+            OSReport("FILE:%s:LINE:%d:FUNC:%s:Create(%s) failed.\n", "GetResIndex", 0x6c, lbl_80461A84 + 0x31, block + 0x18);
             idx = -1;
         found:
             if (idx != -1) {
@@ -76,7 +77,7 @@ int fn_800A9884(char *self, char *src, char *name, int (*create)(void *, char *,
         }
         AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(block + 0xc, 0);
         if (areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(block + 0xc, block + 0x8) == 0) {
-            OSReport(lbl_80461A84 + 0xd6, 0x43, lbl_805553B8, lbl_80461A84, GetFileName__Q29CPackInfo16PackHeaderAccessFv(block + 0xc));
+            OSReport("FILE:%s:LINE:%d:FUNC:%s:Create(%s) failed.\n", "CGuidMap.cpp", 0x43, lbl_805553B8, GetFileName__Q29CPackInfo16PackHeaderAccessFv(block + 0xc));
             __dt__Q29CPackInfo16PackHeaderAccessFv(block + 0x8, -1);
             __dt__Q29CPackInfo16PackHeaderAccessFv(block + 0xc, -1);
             __dt__9CPackInfoFv(block + 0x10, -1);
