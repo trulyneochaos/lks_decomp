@@ -40,7 +40,7 @@ typedef struct {
 typedef struct {
     u32 vtable;
     u8 p4, p5, p6, p7;
-    u32 unk8;
+    union { Mtx34_ mtx; u32 unk8; };
     u32 unkc;
 } GrpHead;
 
@@ -63,13 +63,17 @@ void fn_802494AC(Self802494AC *self, Mtx34_ **mtxp, int unused, CallbackEntry *c
 {
     Mtx34_ work;
     GrpHead *w;
-    u32 idx;
 
     if (self->field_860 != 0) {
         if (self->unk508 == cb->field_6) {
             PSMTXCopy(*mtxp, &work);
             PSMTXConcat(&work, &self->mtx, &work);
             PSMTXCopy(&work, *mtxp);
+        } else {
+            int r = self->unk508;
+            if (r >= 0) {
+                cb->field_6 = r;
+            }
         }
         return;
     }
@@ -77,11 +81,8 @@ void fn_802494AC(Self802494AC *self, Mtx34_ **mtxp, int unused, CallbackEntry *c
     if (w->vtable == 0) {
         Panic__Q24nw4r2dbFPCciPCce(0, lbl_8049719D, 0x38, lbl_8049717D);
     }
-    idx = cb->field_6;
-    if (w->vtable != 0) {
-        if (idx != w->vtable) return;
-    } else {
-        if (idx != 0) return;
+    if (cb->field_6 != ((w->vtable != 0) ? w->unkc : 0)) {
+        return;
     }
     switch (w->p4) {
     case 0:
@@ -104,7 +105,7 @@ void fn_802494AC(Self802494AC *self, Mtx34_ **mtxp, int unused, CallbackEntry *c
         break;
     case 5:
         PSMTXCopy(*mtxp, &work);
-        MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(&work, lbl_8055CB10 * w->unkc, lbl_8055CB10 * w->unk8, lbl_8055CB10 * w->unk8);
+        MTX34RotXYZFIdx__Q34nw4r4mathFPQ34nw4r4math5MTX34fff(&work, lbl_8055CB10 * w->unkc, lbl_8055CB10 * w->unk8, lbl_8055CB10 * w->unk8);
         PSMTXConcat(&work, &work, &work);
         PSMTXCopy(&work, *mtxp);
         break;
