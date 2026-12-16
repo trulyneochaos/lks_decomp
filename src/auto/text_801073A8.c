@@ -14,18 +14,13 @@ static void *constructArray(void *array)
 }
 
 #pragma cplusplus on
-struct NoCtor {
-    NoCtor() {}
-    ~NoCtor() {}
-};
-void fn_801073A8_dummy(void);
 struct ArrEntry {
     char data[0x320];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
-    ArrEntry();
-    ~ArrEntry();
+    static void *operator new[](unsigned long size) { return fn_8007342C(size, 0); }
 };
+void fn_801073A8_dummy(void);
 extern "C" void *__end__catch(void *);
 inline void *keepArr(void **p, void *a)
 {
