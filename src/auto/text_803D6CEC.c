@@ -645,6 +645,12 @@ extern int MEMAllocFromExpHeapEx(void *, int, int);
 void UnlockedHandler(int chan, void *context);
 
 extern long long XferTime[4];
+extern unsigned char lbl_80558298[];
+extern unsigned int VIGetCurrentLine(void);
+extern unsigned int __OSMaskInterrupts(unsigned int);
+extern void OSCancelAlarm(void *);
+extern int OSDisableInterrupts(void);
+typedef struct SCProfiler { int channel; void *output; unsigned outputSize; void *input; unsigned inputSize; void (*callback)(int, unsigned int, void *); long long fire; } SCProfiler;
 int CompleteTransfer(void)
 {
     typedef struct { unsigned pad0[13]; unsigned comcsr; unsigned sr; unsigned pad1[17]; unsigned buf[32]; } SIR;
