@@ -2301,6 +2301,18 @@ void __SetSURegs(int a, int b)
     *(unsigned short*)(g + 2) = 0;
 }
 
+#define TX_SETIMAGE1(tmem, w, h, type, rid) \
+    ((unsigned int)(tmem) | (unsigned int)(w) << 15 | (unsigned int)(h) << 18 | \
+     (unsigned int)(type) << 21 | (unsigned int)(rid) << 24)
+#define TX_SETIMAGE2(tmem, w, h, rid) \
+    ((unsigned int)(tmem) | (unsigned int)(w) << 15 | (unsigned int)(h) << 18 | \
+     (unsigned int)(rid) << 24)
+#define GX_BP_LOAD_REG(data) \
+    { \
+        *(volatile unsigned char*)0xCC008000 = 0x61; \
+        *(volatile unsigned int*)0xCC008000 = (unsigned int)(data); \
+    }
+
 void __GXSetSUTexRegs(void)
 {
     char* g = (char*)__GXData;
