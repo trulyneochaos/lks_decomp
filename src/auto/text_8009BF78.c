@@ -9,7 +9,7 @@ extern float lbl_80557678;
 extern float lbl_804D9980[];
 extern float lbl_80554F9C;
 
-extern void *fn_80064C80(void *p, int a);
+extern char *fn_80064C80(void *p, int a);
 extern void *fn_80090FAC(void);
 extern void *fn_801BB5A8(void);
 extern void fn_80064668(void *a, void *b);
