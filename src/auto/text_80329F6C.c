@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80329EAC(const unsigned short *src, float *dst);
-typedef struct { unsigned short pad; unsigned short v : 12; unsigned short hi : 4; } F6C;
+typedef struct { unsigned int pad : 8; unsigned int v : 12; unsigned int hi : 12; } F6C;
 float fn_80329F6C(const unsigned char *param, float *self)
 {
     unsigned short v;
