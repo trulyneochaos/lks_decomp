@@ -124,6 +124,7 @@ void *fn_801F84B0(S2 *s2, int mode)
                 ok = 1;
             }
         }
+        buf3[0] = 0;
         if (ok != 0 && *s2->field4 == 0) {
             *s2->field4 = out;
         }
