@@ -51,12 +51,10 @@ static int count_entries(void)
     unsigned int i;
     p = fn_8005FE94(0) + 0x32030;
     count = 0;
-    entry = lbl_804AD938;
-    for (i = 0; i < 8; i++) {
+    for (entry = lbl_804AD938, i = 0; i < 8; i++, entry++) {
         if (fn_80181F60(p, *entry) != 0) {
             count++;
         }
-        entry++;
     }
     return count;
 }
