@@ -42,11 +42,7 @@ typedef struct {
     unsigned char **m_1a8;
     unsigned char *m_1ac;
     int *m_1b0;
-    char m_1b4[0x150];
-    int m_304;
-    int m_308;
-    int m_30c;
-    char pad_310[0x42c];
+    char m_1b4[0x7d4];
 } Msg;
 /* unused */
 void fn_8023A028(int *self)
