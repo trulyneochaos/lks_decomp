@@ -671,7 +671,7 @@ typedef struct OSSramControl {
 } OSSramControl;
 
 extern OSSramControl Scb_804F10A0;
-void UnlockSram(int, int);
+int UnlockSram(int, int);
 int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int);
 unsigned int SetInterruptMask(unsigned int, unsigned int);
