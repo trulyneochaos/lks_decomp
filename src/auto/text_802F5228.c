@@ -9,12 +9,30 @@ extern char lbl_804ADC68[];
 
 static inline int okp(u32 p)
 {
-    if ((p & 0xFF000000) == 0x80000000) return 0;
-    if ((p & 0xFF800000) == 0x81000000) return 0;
-    if ((p & 0xF8000000) == 0x90000000) return 0;
-    if ((p & 0xFF000000) == 0xC0000000) return 0;
-    if ((p & 0xFF800000) == 0xC1000000) return 0;
-    if ((p & 0xF8000000) == 0xD0000000) return 0;
-    if ((p & 0xFFFFC000) == 0xE0000000) return 0;
-    return 1;
+    int ok = ((p & 0xFF000000) != 0x80000000)
+        && ((p & 0xFF800000) != 0x81000000)
+        && ((p & 0xF8000000) != 0x90000000)
+        && ((p & 0xFF000000) != 0xC0000000)
+        && ((p & 0xF8000000) != 0xD0000000)
+        && ((p & 0xFFFFC000) != 0xE0000000);
+    return ok;
+}
+
+void *fn_802F5228(u8 *self, u32 a, u32 b, void *c, u32 d, void *e, u32 f, void *g)
+{
+    int i;
+
+    fn_802F4480();
+    *(void **)self = lbl_804ADC68;
+    *(u32 *)(self + 0x18) = f;
+    *(u32 *)(self + 0x1c) = d;
+    if (okp(a) == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xd7, lbl_8048869B + 0x245, a);
+    if (okp(b) == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xd8, lbl_8048869B + 0x279, b);
+    if (okp((u32)g) == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xd9, lbl_8048869B + 0x2b6, g);
+    for (i = 0; i < *(u32 *)(self + 0x18); i++)
+        ((u32 *)*(u32 *)(self + 0x1c))[i] = 0;
+    return self;
 }
