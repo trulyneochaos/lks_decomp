@@ -13,7 +13,7 @@ extern char lbl_80497225[];
 extern char lbl_80554F24[];
 extern char lbl_80556B88[];
 extern char TYPE_NAME__Q34nw4r3g3d6ScnMdl[];
-extern void Panic__Q24nw4r2dbFPCciPCce(int, const char *, int, const char *, ...);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, ...);
 extern u32 fn_8007C3FC(u32 *, int);
 extern u32 fn_80337BC0(u32 *, int);
 extern u32 fn_80337DA0(u32 *, int);
