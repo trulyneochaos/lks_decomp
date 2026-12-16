@@ -32,14 +32,32 @@ static inline char *popFront(char *list)
     if (*(int *)list == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
     }
-    char *it = *(char **)(list + 4);
-    if (it == 0) {
+    node = *(char **)(list + 4);
+    if (node == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
     }
-    node = it - 4;
+    node = node - 4;
     if (node == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
     }
+    char *it = *(char **)(list + 4);
     Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(list, &it);
     return node;
+}
+
+extern "C" char *fn_80297B28(char *self)
+{
+    AutoInterruptLock lock;
+    char *n;
+
+    n = popFront(self + 0x18);
+    if (n != 0)
+        return n;
+    n = popFront(self + 0xc);
+    if (n != 0)
+        return n;
+    n = popFront(self);
+    if (n != 0)
+        return n;
+    return 0;
 }
