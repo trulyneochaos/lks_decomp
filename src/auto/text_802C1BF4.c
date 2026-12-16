@@ -4,7 +4,7 @@ extern long long OSCheckStopwatch(void *p);
 extern unsigned long long __div2i(unsigned long long, unsigned int, unsigned int, unsigned int);
 extern long long fn_802322A0(void);
 extern long long fn_802322A0(void);
-extern void fn_80059AB4(void);
+extern char *fn_80059AB4(void);
 extern void fn_8005E180(void);
 extern void fn_80079DF0(void *self, int index, void *state);
 extern int fn_80079CF8(void *self, unsigned int index, int button);
