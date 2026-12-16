@@ -457,11 +457,11 @@ float fn_804497E0(const void *self)
     return *(const float *)((const char *)self + 0x30);
 }
 
-#pragma sdata_threshold 8
-extern int lbl_80554228[];
-#pragma sdata_threshold 0
-#pragma sdata_threshold 8
+extern signed char lbl_80554228[];
 extern char fn_8043DB50[];
+#pragma sdata_threshold 0
+#pragma sdata2_threshold 0
+#pragma sdata_threshold 8
 extern void *__register_global_object(void *, void *, void *);
 extern void GXSetFog(int, float, float, float, float, unsigned char *);
 extern void GXSetTevSwapModeTable(int, int, int, int, int);
