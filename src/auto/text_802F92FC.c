@@ -12,6 +12,7 @@ static inline int IsValidPtr(const void *p)
            ((v & 0xFF800000) == 0x3F000000) || ((v & 0xF8000000) == 0x30000000) ||
            ((v & 0xFFFFC000) == 0x20000000);
 }
+#pragma pop
 #pragma inline_depth on
 
 extern char lbl_8048869B[];
