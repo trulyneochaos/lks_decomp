@@ -44,6 +44,23 @@ public:
     virtual void w0c0(); virtual void w0c4(); virtual void w0c8(); virtual void w0cc();
     virtual int w0d4(); virtual int w0d8();
 };
+class Unk800C4238AVt2 : public Unk800C4238AVt {
+public:
+    virtual int w0dc(); virtual int w0e0(); virtual int w0e4(); virtual int w0e8();
+    virtual int w0ec(); virtual int w0f0(); virtual int w0f4(); virtual int w0f8();
+    virtual int w0fc(); virtual int w100(); virtual int w104(); virtual int w108();
+    virtual int w10c(); virtual int w110(); virtual int w114(); virtual int w118();
+    virtual int w11c(); virtual int w120(); virtual int w124(); virtual int w128();
+    virtual int w12c(); virtual int w130(); virtual int w134(); virtual int w138();
+    virtual int w13c(); virtual int w140(); virtual int w144(); virtual int w148();
+    virtual int w14c(); virtual int w150(); virtual int w154(); virtual int w158();
+    virtual int w15c(); virtual int w160(); virtual int w164(); virtual int w168();
+    virtual int w16c(); virtual int w170(); virtual int w174(); virtual int w178();
+    virtual int w17c(); virtual int w180(); virtual int w184(); virtual int w188();
+    virtual int w18c(); virtual int w190(); virtual int w194(); virtual int w198();
+    virtual int w19c(); virtual int w1a0(); virtual int w1a4(); virtual int w1a8();
+    virtual int w1ac(); virtual int w1b0(); virtual int w1b4();
+};
 class Unk800C4238A {
 public:
     Unk800C4238AVt *vt;
