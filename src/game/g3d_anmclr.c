@@ -249,7 +249,7 @@ extern void fn_802FC0EC(unsigned char *);
 extern char lbl_80498C30[];
 extern char lbl_80498C14[];
 extern char lbl_80498C08[];
-extern char lbl_80556A4C[];
+extern char lbl_80556A4C[4];
 extern char lbl_804ADE48[];
 extern char lbl_804ADE0A[];
 extern char lbl_804ADDFD[];
@@ -257,6 +257,7 @@ extern char lbl_804ADDC8[];
 extern char lbl_804ADEC8[];
 extern void *lbl_80555138[];
 extern float lbl_8055E380;
+extern float lbl_8055E384;
 extern double lbl_8055E388;
 #if 0
 void fn_802FA284(void *a, void *b, void *c, void *d);
