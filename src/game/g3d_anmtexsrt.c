@@ -420,7 +420,52 @@ extern "C" int fn_80306880(unsigned char *self, int matId, unsigned char *anm)
 
 // --- auto/text_80306B80.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" int fn_80305BC0(int *self, int index);
+extern "C" int fn_80306B80(unsigned char *self, int matId)
+{
+    unsigned char *anm;
+    int found = 0;
+    unsigned int i;
+    int j;
+    unsigned short n;
+    int ok;
+    if (!IsValidPtrIf05BC0(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xc9, lbl_8048A4CF + 0x12, self);
+    ok = 0;
+    if (matId >= 0) {
+        if (matId <= *(int *)(self + 0x18) - 1)
+            ok = 1;
+    }
+    if (ok == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xca, lbl_8048A4CF + 0x22c, matId, 0, *(int *)(self + 0x18) - 1);
+    anm = *(unsigned char **)(*(char **)(self + 0x1c) + matId * 4);
+    if (anm != 0) {
+        if (!IsValidPtrIf05BC0(anm))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xd0, lbl_8048A4CF + 0x264, anm);
+        ((void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3])(anm, 0x10003, 0, (unsigned int)self);
+        *(unsigned char **)(*(char **)(self + 0x1c) + matId * 4) = 0;
+        for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
+            n = 0x8000;
+            for (j = 0; j < *(int *)(self + 0x18); j++) {
+                unsigned char *p = *(unsigned char **)(*(char **)(self + 0x1c) + j * 4);
+                if (p != 0) {
+                    if (fn_80305BC0((int *)p, i) != 0) {
+                        found = 1;
+                        n = 0;
+                        break;
+                    }
+                }
+            }
+            ((unsigned short *)(*(void **)(self + 0x14)))[i] = n;
+        }
+        if (found == 0)
+            SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+    }
+    return (int)anm;
+}
 #pragma pop
 
 // --- auto/text_80306EA8.c
