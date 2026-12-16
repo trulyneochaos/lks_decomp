@@ -10,6 +10,16 @@ struct Node {
     unsigned short fieldE;
     unsigned short field10;
 };
+typedef struct Entry2 {
+    void *vtable;
+    unsigned short field4;
+    unsigned short pad6;
+    unsigned short field8;
+    unsigned short padA;
+    unsigned short fieldC;
+    unsigned short padE;
+    unsigned short field10;
+} Entry2;
 typedef struct Node2 {
     unsigned short pad;
     unsigned short field2;
