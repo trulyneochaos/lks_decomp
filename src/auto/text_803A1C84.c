@@ -17,11 +17,13 @@ extern void UnsetRun(char *thread);
 extern int SelectThread(int);
 extern int __OSGetEffectivePriority(char *thread);
 typedef struct OSThread_803A1C84 {
-    char *field_0x00[0xac];
+    char *field_0x00[0xb2];
     unsigned short state;
     unsigned short attr;
     int suspend;
     int priority;
+    int field_0x2d4;
+    void *field_0x2d8;
     void *queue;
     struct OSThread_803A1C84 *queueNext;
     struct OSThread_803A1C84 *queuePrev;
