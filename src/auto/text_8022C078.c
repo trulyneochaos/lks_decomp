@@ -46,16 +46,28 @@ out:
     return 0;
 }
 
-static inline int nw4r_ptr_ok3(u32 p)
+typedef struct {
+    f32 x, y, z;
+    f32 w;
+} V4;
+
+static inline int nw4r_ptr_ok3(const char *p)
 {
-    int ok = 1;
-    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r3 = 1;
-    if ((p & 0xFF000000) == 0x80000000) ok = r9 = 0;
-    if (ok) {
-        r3 = (p & 0xFF800000) == 0x81000000;
-        if (r3) ok = r9 = 0;
-    }
-    return ok;
+    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r3;
+    r3 = ((unsigned)p & 0xFF000000) == 0x80000000;
+    if (r3) goto skip;
+    r3 = ((unsigned)p & 0xFF800000) == 0x81000000;
+    if (r3) goto tag1;
+    r3 = ((unsigned)p & 0xF8000000) == 0x90000000;
+    if (r3) goto tag2;
+    return 0;
+skip:
+    r9 = 0;
+    r3 = 0;
+tag1:
+    return 0;
+tag2:
+    return 0;
 }
 
 extern void *fn_80069024(void *);
