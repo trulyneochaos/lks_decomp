@@ -12,6 +12,7 @@ struct Ent {
     float x, y, z;
     char pad2[0x4];
     unsigned short *shape;
+    char pad50[0x0];
 };
 
 typedef struct {
@@ -62,7 +63,6 @@ static inline float vecDot(const Vec3 *a, const Vec3 *b)
 int fn_800A4590(Ent800A4590 *dst, int pos, Ent **cand, int n)
 {
     Ent *out[8];
-    int count;
     int n2;
     int i;
     Ent *e1;
@@ -75,7 +75,8 @@ int fn_800A4590(Ent800A4590 *dst, int pos, Ent **cand, int n)
     float t;
     Vec3 outv;
     Vec3 tmp;
-    Vec3 v;
+    Ent2 *p1;
+    Ent2 *p2;
 
     if (pos == 0) {
         return 0;
@@ -84,10 +85,9 @@ int fn_800A4590(Ent800A4590 *dst, int pos, Ent **cand, int n)
     lbl_804D9990.x = *(float *)(pos + 0);
     lbl_804D9990.y = *(float *)(pos + 4);
     lbl_804D9990.z = *(float *)(pos + 8);
-    if (n2 < 2 || n2 > 8) {
+    if (n2 <= 0 || n2 > 8 || n2 < 0) {
         qsort(out, n2, 4, (void *)fn_800A44EC);
     }
-    count = n2;
     if (n2 >= 2) {
         int c = 0;
         for (i = 0; i < n2; i++) {
@@ -95,45 +95,66 @@ int fn_800A4590(Ent800A4590 *dst, int pos, Ent **cand, int n)
                 out[c++] = out[i];
             }
         }
-        count = c;
+        n2 = c;
     }
-    if (count >= 2) {
+    if (n2 >= 2) {
         e1 = out[0];
-        if (e1->id != 3) {
-            return 0;
-        }
-        e2 = out[1];
-        if (e2->id != 3) {
-            return 0;
-        }
-        {
-            float d = vecDot((const Vec3 *)&e1->x, (const Vec3 *)&e2->x);
-            if (d <= lbl_80559264 || d >= lbl_80559260) {
-                return 0;
+        if (e1->id == 3) {
+            e2 = out[1];
+            if (e2->id == 3) {
+                float d = vecDot((const Vec3 *)&e1->x, (const Vec3 *)&e2->x);
+                if (d > lbl_80559264 && d < lbl_80559260) {
+                    PSVECCrossProduct(((const Vec3 *)&e1->x), ((const Vec3 *)&e2->x), &cross);
+                    n1 = *(Vec3 *)&e1->x;
+                    dir.x = -vecDot(&cross, &n1);
+                    {
+                        float len = n1.x * n1.x + n1.y * n1.y + n1.z * n1.z;
+                        float s = FrSqrt__Q24nw4r4mathFf(len);
+                        dir.x *= s;
+                        dir.y *= s;
+                        dir.z *= s;
+                    }
+                    PSVECCrossProduct(&cross, ((const Vec3 *)&e2->x), &dir);
+                    p1 = (Ent2 *)e1;
+                    p2 = (Ent2 *)e2;
+                    l1 = p1->nx;
+                    PSVECNormalize((const Vec3 *)&l1, (Vec3 *)&l2);
+                    if (fn_80452B3C(&l1, &l2, &t, &tmp) == 1) {
+                        if (__fpclassifyf(tmp.x) != 1) {
+                            dst->n = tmp;
+                            outv.x = p1->nx.x + p2->nx.x;
+                            outv.y = p1->nx.y + p2->nx.y;
+                            outv.z = p1->nx.z + p2->nx.z;
+                            PSVECNormalize(&outv, &outv);
+                            PSVECNormalize((const Vec3 *)&p1->nx2, (Vec3 *)&dst->nx2);
+                            dst->nx.x = (p1->nx2.x + p2->nx2.x) * lbl_8055925C;
+                            dst->nx.y = (p1->nx2.y + p2->nx2.y) * lbl_8055925C;
+                            dst->nx.z = (p1->nx2.z + p2->nx2.z) * lbl_8055925C;
+                            for (i = 0; i < 8; i++) {
+                                ((unsigned int *)dst)[i + 3] = ((unsigned int *)p1)[i + 3];
+                            }
+                            dst->f54 = p1->f54;
+                            dst->f58 = p1->f58;
+                            dst->f5c = p1->f5c;
+                            dst->f60 = p1->f60;
+                            return 1;
+                        }
+                    }
+                }
             }
         }
-        PSVECCrossProduct(((const Vec3 *)&e1->x), ((const Vec3 *)&e2->x), &cross);
-        v = *(Vec3 *)&e1->x;
-        n1 = v;
-        dir.x = -vecDot(&cross, &n1);
-        {
-            float len = n1.x * n1.x + n1.y * n1.y + n1.z * n1.z;
-            float s = FrSqrt__Q24nw4r4mathFf(len);
-            dir.x *= s;
-            dir.y *= s;
-            dir.z *= s;
-        }
-        PSVECCrossProduct(&cross, ((const Vec3 *)&e2->x), &dir);
-        l1 = *(Vec4 *)&e2->x;
-        PSVECNormalize((const Vec3 *)&l1, (Vec3 *)&l2);
-        if (fn_80452B3C(&l1, &l2, &t, &tmp) != 1) {
-            return 0;
-        }
-        if (__fpclassifyf(tmp.x) == 1) {
-            return 0;
-        }
-        return 1;
     }
+    e1 = out[0];
+    p1 = (Ent2 *)e1;
+    dst->center = p1->center;
+    ((unsigned int *)&dst->center)[3] = ((unsigned int *)&p1->center)[3];
+    for (i = 0; i < 8; i++) {
+        ((unsigned int *)dst)[i + 3] = ((unsigned int *)p1)[i + 3];
+    }
+    dst->f54 = p1->f54;
+    dst->f58 = p1->f58;
+    dst->f5c = p1->f5c;
+    dst->f60 = p1->f60;
     return 1;
 }
 #pragma pop
