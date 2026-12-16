@@ -15,6 +15,7 @@ extern double lbl_8055A348, lbl_8055A3A0, lbl_8055A3A8;
 
 #pragma push
 #pragma paired on
+#pragma ppc_ps on
 typedef float v4f_ps __attribute__((ext_vector_type(4)));
 #pragma pop
 #pragma push
@@ -62,7 +63,6 @@ void fn_8011B6C8(char *self)
 {
     Vec3 v1, v2, v3;
     Vec4 w, out;
-    VPadPsa *buf;
     char *o;
     float f;
     float n;
@@ -94,11 +94,13 @@ void fn_8011B6C8(char *self)
             *(float *)(self + 0xc24) = lbl_8055A338;
         }
     }
+    {
+        VPadPsa *dir = (VPadPsa *)(self + 0xb64);
+        vadd(&v1, self + 0xb40, dir);
+        vadd(&v2, self + 0xb58, dir);
+        vadd(&v3, self + 0xb4c, dir);
+    }
     f = lbl_8055A39C;
-    buf = (VPadPsa *)(self + 0xb64);
-    vadd(&v1, self + 0xb40, buf);
-    vadd(&v2, self + 0xb58, buf);
-    vadd(&v3, self + 0xb4c, buf);
     vscale(&v1, f);
     vscale(&v2, f);
     vscale(&v3, f);
