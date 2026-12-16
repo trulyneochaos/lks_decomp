@@ -79,11 +79,6 @@ extern char lbl_8048A4CF[];
 
 // --- auto/text_803060BC.c
 #pragma push
-
-#pragma pop
-
-// --- auto/text_80308F90.c
-#pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 typedef unsigned long u32;
