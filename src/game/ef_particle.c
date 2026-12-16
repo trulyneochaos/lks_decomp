@@ -18,7 +18,7 @@ typedef struct {
     unsigned char unk_00[0x98];
     signed char unk_98;
     unsigned char unk_99;
-    unsigned char unk_9a[0xdc - 0x9a];
+    unsigned char unk_9a[0x42];
     unsigned short unk_dc;
     unsigned char unk_de[0x10d - 0xde];
     unsigned char unk_10d;
@@ -48,20 +48,19 @@ unsigned char fn_80373714(void *self)
     unsigned short u4;
     unsigned short fifo;
     short sv;
-    int delta;
+    int i;
 
     type = emitter->unk_10d;
     if (type == 0)
         return 0xff;
 
-    u4 = emitter->unk_10e;
-    delta = (int)((unsigned int)(0x14a4299b * (unsigned int)((int)emitter->unk_110 * (int)u4 * (int)((signed char)((unsigned char *)self)[0x99]))) >> 10);
-    delta = ((int)((unsigned int)delta + ((unsigned int)delta >> 31))) + u4;
-    if ((unsigned int)delta > 0xffff)
+    i = emitter->unk_10e +
+        (int)((unsigned int)(emitter->unk_110 * emitter->unk_10e * (int)emitter->unk_99) * 0x14a4299bu) / 1024;
+    if ((unsigned int)i > 0xffff)
         goto panic;
-    u4 = (unsigned short)delta;
+    u4 = (unsigned short)i;
 
-    fifo = (unsigned short)(((int)((unsigned char *)self)[0xdc] - 1) % (int)u4);
+    fifo = (unsigned short)((((int)((unsigned char *)self)[0xdc]) - 1) % (int)u4);
     sv = 0;
 
     switch (type) {
