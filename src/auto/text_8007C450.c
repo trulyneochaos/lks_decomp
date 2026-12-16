@@ -16,15 +16,16 @@ extern void *fn_8007C738(void *);
 
 extern char lbl_80498416[];
 extern char lbl_804983FC[];
-extern char lbl_80554F78[];
+extern char lbl_805550CF;
+extern char lbl_805550BC;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-static inline int db_assert_check(int cond)
+static inline void *db_assert_check(void *p)
 {
-    int ok = cond;
+    char ok = p != 0;
     if (!ok) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_80554F78);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_805550BC);
     }
-    return ok;
+    return p;
 }
 
 void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
