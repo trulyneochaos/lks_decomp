@@ -12,8 +12,8 @@ extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
-extern void *fn_800AEE70(void);
-extern void *fn_800B3CE4(void *mgr, int id);
+extern unsigned int fn_800AEE70(void);
+extern void *fn_800B3CE4(unsigned int mgr, int id);
 extern void *fn_801135FC(void *obj);
 extern void *lbl_80473A48[4];
 int fn_801FE0A8(char *self)
