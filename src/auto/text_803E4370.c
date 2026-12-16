@@ -1589,6 +1589,7 @@ void nandShutdownCallback(int result, int *done)
 
 void fn_803E4E44(int result, void* block);
 extern int ISFS_ReadDir(const char *path, int a, int *out);
+#pragma always_inline on
 static inline void nandAbsPathInl(char *absPath, const char *path)
 {
     int len;
@@ -1611,8 +1612,8 @@ int fn_803E4B24(int *path, int *block, int async, int priv)
 {
     if (async) {
         char *abs = (char *)block + 0x34;
-        nandGenerateAbsPath(abs, (char *)path);
-        if (priv == 0 && nandIsPrivatePath(abs))
+        nandAbsPathInl(abs, (char *)path);
+        if (priv == 0 && strncmp(abs, lbl_804C8A90, 8) == 0)
             return -102;
         return ISFS_ReadDirAsync(abs, 0, block + 0xc, (void (*)(int, void *))fn_803E4E44, block);
     } else {
@@ -1620,8 +1621,8 @@ int fn_803E4B24(int *path, int *block, int async, int priv)
         char abs[0x40] = {0};
         int rc;
         unsigned long level;
-        nandGenerateAbsPath(abs, (char *)path);
-        if (priv == 0 && nandIsPrivatePath(abs))
+        nandAbsPathInl(abs, (char *)path);
+        if (priv == 0 && strncmp(abs, lbl_804C8A90, 8) == 0)
             return -102;
         rc = ISFS_ReadDir(abs, 0, &cnt);
         if (rc == 0) {
