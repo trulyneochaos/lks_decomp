@@ -21,10 +21,16 @@ extern char lbl_80556D38;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 static inline void *db_assert_check(void *p)
 {
-    if (p == 0) {
+    struct {
+        void *slot;
+        unsigned char ok;
+    } a;
+    a.slot = p;
+    a.ok = (a.slot != 0);
+    if (!a.ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556D38);
     }
-    return p;
+    return a.slot;
 }
 
 void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
