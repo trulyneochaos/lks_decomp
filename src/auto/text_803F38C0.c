@@ -2200,6 +2200,7 @@ int BTM_ReadLocalVersion(unsigned short* p)
     return 0;
 }
 
+#pragma dont_inline on
 int BTM_SetDeviceClass(void* p)
 {
     unsigned char* b = btm_cb;
@@ -2219,6 +2220,7 @@ int BTM_SetDeviceClass(void* p)
     }
     return ret;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void *BTM_ReadDeviceClass(void)
