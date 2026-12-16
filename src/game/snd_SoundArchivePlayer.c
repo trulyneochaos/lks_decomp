@@ -251,6 +251,13 @@ int fn_8028D114(int unused, void *self)
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma cplusplus on
+struct ArchivePlayerLock {
+    void *mutex;
+    ArchivePlayerLock(void *m) : mutex(m) { OSLockMutex(m); }
+    ~ArchivePlayerLock() { OSUnlockMutex(mutex); }
+};
+#pragma cplusplus off
 extern int fn_8028D6BC(char *, void *, unsigned int *, unsigned int);
 extern unsigned int fn_80280390(void *, void *, unsigned int, int);
 extern unsigned int fn_8028203C(void *, void *, unsigned int);
