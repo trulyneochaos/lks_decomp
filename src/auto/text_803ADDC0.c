@@ -3023,6 +3023,7 @@ void setHorizontalRegs(unsigned char *p)
 extern char regs_804F7078[];
 extern unsigned int changed_80557F98;
 extern unsigned int lbl_804F707C[1];
+static void fbbregs_inline_helper(unsigned char *p, unsigned char *a, unsigned char *b);
 #define fbbregs_inline_helper(p, a, b) do { \
 	unsigned int n_ = *(unsigned char *)((p) + 0x2c) << 5; \
 	unsigned int v_ = n_ * *(unsigned short *)((p) + 0xe) + \
