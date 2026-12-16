@@ -48,14 +48,26 @@ extern void Panic__Q24nw4r2dbFPCciPCce();
 extern unsigned short fn_8037D650(void *, void *, unsigned short);
 extern int fn_8036CB80(int);
 extern void *__ct__Q34nw4r2ef12ActivityListFv(void *self);
+#pragma push
+#pragma use_lmw_stmw on
 int fn_8036D8A0(char *self, char *pManager, int maxGroupID)
 {
+    int b7, b6, b5, b4, b3, b2, b1, b0;
     char *pBuf;
     char *pList;
     int i;
     char *(*allocHeap)(char *, int);
 
-    if (!((unsigned int)pManager >= 0x80000000U && (unsigned int)pManager < 0xFFFFFFFFU)) {
+    b7 = ((unsigned int)pManager & 0x80000000U) ? 1 : 0;
+    b6 = ((unsigned int)pManager & 0x40000000U) ? 1 : 0;
+    b5 = ((unsigned int)pManager & 0x20000000U) ? 1 : 0;
+    b4 = ((unsigned int)pManager & 0x10000000U) ? 1 : 0;
+    b3 = ((unsigned int)pManager & 0x08000000U) ? 1 : 0;
+    b2 = ((unsigned int)pManager & 0x04000000U) ? 1 : 0;
+    b1 = ((unsigned int)pManager & 0x02000000U) ? 1 : 0;
+    b0 = ((unsigned int)pManager & 0x01000000U) ? 1 : 0;
+    if ((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
+        (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x4f, lbl_80490E88 + 0x14);
     }
     if (pManager == 0) {
@@ -71,11 +83,17 @@ int fn_8036D8A0(char *self, char *pManager, int maxGroupID)
     }
     *(char **)(self + 0x9018) = pBuf;
     *(int *)(self + 0x9014) = maxGroupID;
-    for (i = 0; i < *(int *)(self + 0x9014); i++) {
+    for (i = 0; i < maxGroupID; i++) {
         pList = pBuf + i * 0x1c;
         List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(pList, 0x14);
         List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(pList + 0xc, 0x14);
         *(unsigned short *)(pList + 0x18) = 0;
+        *(char **)pList = 0;
+        *(char **)(pList + 8) = 0;
+        *(char **)(pList + 4) = 0;
+        *(char **)(pList + 0x10) = 0;
+        *(char **)(pList + 0xc) = 0;
+        *(unsigned short *)(pList + 0x14) = 0;
     }
     *(int *)(self + 0x9014) = 0;
     *(char **)(self + 4) = 0;
@@ -83,7 +101,7 @@ int fn_8036D8A0(char *self, char *pManager, int maxGroupID)
     *(char **)(self + 0xc) = 0;
     return 1;
 }
-
+#pragma pop
 void *__ct__Q34nw4r2ef12ActivityListFv(void *self)
 {
     List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(self, 0);
@@ -231,8 +249,8 @@ static inline int is_valid(float *p)
     b2 = ((unsigned int)p & 0x04000000U) ? 1 : 0;
     b1 = ((unsigned int)p & 0x02000000U) ? 1 : 0;
     b0 = ((unsigned int)p & 0x01000000U) ? 1 : 0;
-    if ((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
-        (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) {
+    if (((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
+         (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) != 0) {
         return 0;
     }
     return 1;
