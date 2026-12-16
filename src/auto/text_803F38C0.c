@@ -224,7 +224,8 @@ void btu_hcif_send_cmd(void);
 void bta_dm_reset_complete(void);
 void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
 void btsnd_hcic_write_inqscan_type(void*, int);
-void BTM_SetDiscoverability(int, int, int);
+int BTM_SetDiscoverability(int, int, int);
+extern char lbl_804CA358[];
 int BTM_SetConnectability(unsigned short, unsigned short, unsigned short);
 void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
 void bta_dm_disable_pm(void);
@@ -2952,7 +2953,7 @@ void btm_process_inq_results(unsigned char *p, int inq_res_mode)
     unsigned char *b = btm_cb;
     void *cbpm = *(void **)(b + 0x16b4);
     unsigned char bd[8];
-    inq_db_ent *e;
+    unsigned char *e;
     int j;
     int flag = 1;
     unsigned char rssi = 0;
@@ -2960,13 +2961,15 @@ void btm_process_inq_results(unsigned char *p, int inq_res_mode)
     unsigned char rssi2;
     unsigned char idx;
     unsigned char *q;
-    unsigned char *cb2;
+    unsigned char *cb2 = 0;
+    unsigned char len;
     int i;
 
     if (b[0x1848] == 0)
         return;
+    len = p[0];
     q = p + 1;
-    for (i = 0; i < p[0]; i++) {
+    for (i = 0; i < (int)len; i++) {
         bd[5] = q[0];
         bd[4] = q[1];
         bd[3] = q[2];
@@ -2991,41 +2994,40 @@ void btm_process_inq_results(unsigned char *p, int inq_res_mode)
         }
         if (btm_inq_find_bdaddr(bd) == 0) {
             cb2 = *(unsigned char **)(b + 0x184c);
-            if (cb2 == 0 || ((unsigned char (*)(void *, void *))cb2)(bd, bd + 4) != 0) {
-                e = (inq_db_ent *)(b + 0x16e4);
-                for (j = 0; j < 12; j++, e = (inq_db_ent *)((unsigned char *)e + 0x1c)) {
-                    if (e->in_use != 0 && memcmp((unsigned char *)e + 0xa, bd, 6) == 0)
+            if (cb2 == 0 || ((unsigned char (*)(void *, void *))cb2)(bd, bd + 4)) {
+                e = b + 0x16e4;
+                for (j = 0; j < 12; j++) {
+                    if (e[0x1a] != 0 && memcmp(e + 0xa, bd, 6) == 0)
                         break;
+                    e += 0x1c;
                 }
-                if (j >= 12)
+                if (j == 12)
                     e = 0;
                 if (e == 0) {
-                    e = (inq_db_ent *)btm_inq_db_new(bd);
+                    e = (unsigned char *)btm_inq_db_new(bd);
                     flag = 1;
-                } else if (e->inq_count == *(unsigned int *)(b + 0x16c0)) {
+                } else if (*(unsigned int *)(e + 4) == *(unsigned int *)(b + 0x16c0)) {
                     flag = 0;
-                } else {
-                    flag = 1;
                 }
-                if (flag != 0) {
-                    unsigned char *r = (unsigned char *)e + 8;
-                    ((unsigned char *)e)[0x13] = rssi2;
-                    ((unsigned char *)e)[0x14] = idx;
-                    ((unsigned char *)e)[0x15] = (unsigned char)num;
-                    ((unsigned char *)e)[0x10] = bd[2];
-                    ((unsigned char *)e)[0x11] = bd[1];
-                    ((unsigned char *)e)[0x12] = bd[0];
+                if (flag) {
+                    unsigned char *r = e + 8;
+                    e[0x13] = rssi2;
+                    e[0x14] = idx;
+                    e[0x15] = (unsigned char)num;
+                    e[0x10] = bd[2];
+                    e[0x11] = bd[1];
+                    e[0x12] = bd[0];
                     *(unsigned short *)r = num | 0x8000;
                     if (inq_res_mode != 0)
                         r[6] = rssi;
                     else
                         r[6] = 0x7f;
-                    e->time_of_resp = GKI_get_tick_count();
-                    e->inq_count = *(unsigned int *)(b + 0x16c0);
+                    *(unsigned int *)e = GKI_get_tick_count();
+                    *(unsigned int *)(e + 4) = *(unsigned int *)(b + 0x16c0);
                     b[0x183f] = b[0x183f] + 1;
                     if ((b[0x1848] & 4) == 0 && b[0x1836] != 0 && b[0x183f] == b[0x1836])
                         btsnd_hcic_inq_cancel();
-                    ((unsigned char *)e)[0x18] = 0;
+                    e[0x18] = 0;
                     if (cbpm != 0)
                         ((void (*)(unsigned char *))cbpm)(r);
                     if (*(void **)(b + 0x16bc) != 0)
