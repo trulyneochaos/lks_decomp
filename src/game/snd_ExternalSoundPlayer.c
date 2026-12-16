@@ -20,10 +20,10 @@ extern char lbl_804A9160[];
 
 typedef struct BasicSound BasicSound;
 
-static inline int CmpPriority(int v)
+static inline int clamp_prio(int v)
 {
     if (v > 0x7f)
-        return 0x7f;
+        v = 0x7f;
     return v & ~(v >> 31);
 }
 
@@ -103,17 +103,20 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
     int prio;
     BasicSound *lowest;
     SoundNode *end;
+    SoundNode *it;
     int min;
 
     if (sound == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047AC88, 0x81, lbl_8047AC88 + 0x1c);
     }
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    prio = *(u8 *)((u8 *)sound + 0x8c);
-    prio += *(int *)((u8 *)sound + 0x48);
-    if (prio > 0x7f)
-        prio = 0x7f;
-    prio &= ~(prio >> 31);
+    {
+        int t = *(u8 *)((u8 *)sound + 0x8c) + *(int *)((u8 *)sound + 0x48);
+
+        if (t > 0x7f)
+            t = 0x7f;
+        prio = t & ~(t >> 31);
+    }
     if (*(int *)((u8 *)player + 0xc) == 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 0;
@@ -122,32 +125,36 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
     end = (SoundNode *)((u8 *)player + 4);
     min = 0x80;
     {
-        SoundNode *it = *(SoundNode **)((u8 *)player + 4);
+        int stop = 0;
 
-        for (; it != end; it = it->next) {
-            BasicSound *cur = (BasicSound *)((u8 *)it - 0xf8);
-            int p;
-
-            if (it == 0) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804A91B4, 0x23d, lbl_804A9190);
-            }
-            p = *(u8 *)((u8 *)cur + 0x8c);
-            p += *(int *)((u8 *)cur + 0x48);
-            if (p > 0x7f)
-                p = 0x7f;
-            p &= ~(p >> 31);
-            if (min > p) {
-                BasicSound *l;
+        it = player->mSoundList.node.next;
+        while (!stop) {
+            if (it == end) {
+                stop = 1;
+            } else {
+                int p;
 
                 if (it == 0) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A91B4, 0x23d, lbl_804A9190);
                 }
-                l = (BasicSound *)((u8 *)it - 0x180);
-                if (l == 0) {
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804A9154, 0x193, lbl_804A9130);
+                p = *(u8 *)((u8 *)it - 0x6c) + *(int *)((u8 *)it - 0xb0);
+                if (p > 0x7f)
+                    p = 0x7f;
+                p &= ~(p >> 31);
+                if (p < min) {
+                    BasicSound *l;
+
+                    if (it == 0) {
+                        Panic__Q24nw4r2dbFPCciPCce(lbl_804A91B4, 0x23d, lbl_804A9190);
+                    }
+                    l = (BasicSound *)((u8 *)it - 0x180);
+                    if (l == 0) {
+                        Panic__Q24nw4r2dbFPCciPCce(lbl_804A9154, 0x193, lbl_804A9130);
+                    }
+                    lowest = l;
+                    min = p;
                 }
-                lowest = l;
-                min = p;
+                it = it->next;
             }
         }
     }
@@ -156,22 +163,26 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
         return 0;
     }
     {
-        int lp = *(u8 *)((u8 *)lowest + 0x8c);
-        lp += *(int *)((u8 *)lowest + 0x48);
-        if (lp > 0x7f)
-            lp = 0x7f;
-        lp &= ~(lp >> 31);
-        if (prio < lp) {
+        int p = *(u8 *)((u8 *)lowest + 0x8c) + *(int *)((u8 *)lowest + 0x48);
+
+        if (p > 0x7f)
+            p = 0x7f;
+        p &= ~(p >> 31);
+        if (prio < p) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             return 0;
         }
     }
     lowest->vtbl->unk10(lowest);
     if (*(int *)player < *(int *)((u8 *)player + 0xc)) {
+        SoundNode *loc[1];
+        SoundNode *q = (SoundNode *)((u8 *)player + 4);
+
         if (sound == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A9184, 0x233, lbl_804A9160);
         }
-        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(player, &end, (u8 *)sound + 0xf8);
+        loc[0] = q;
+        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(player, loc, (u8 *)sound + 0xf8);
     }
     fn_8027B114(sound, player);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
