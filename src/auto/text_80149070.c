@@ -29,7 +29,7 @@ extern void fn_800DBF04(short);
 extern void fn_800DA4E0(void);
 extern int fn_8014E458(void *);
 extern int fn_8014E470(void *);
-extern int fn_8014E500(void *);
+extern short fn_8014E500(void *);
 extern void fn_8014E44C(void *, int);
 extern void fn_8014D1A4(void *, int);
 extern void fn_8014E464(void *, int);
