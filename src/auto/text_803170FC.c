@@ -4,7 +4,6 @@
 #pragma use_lmw_stmw on
 extern char lbl_8048BD4C[];
 extern char lbl_804AEAF8[];
-extern char lbl_804AEB00[];
 extern char lbl_804AEBEE[];
 extern char lbl_804AEBB4[];
 extern char lbl_804AEBDB[];
