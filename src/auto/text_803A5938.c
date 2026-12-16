@@ -1416,6 +1416,8 @@ void __OSRelaunchTitle(void *p)
 {
     unsigned long long tid;
     unsigned int count;
+    unsigned int zero;
+    unsigned char *mem;
     unsigned char *buf;
     unsigned char *views;
     unsigned char *boot;
@@ -1425,6 +1427,7 @@ void __OSRelaunchTitle(void *p)
     int rv;
     unsigned int arg = (unsigned int)p;
 
+    zero = 0;
     count = 1;
     OSSetArenaLo(0x81280000);
     OSSetArenaHi(0x812f0000);
@@ -1434,8 +1437,10 @@ void __OSRelaunchTitle(void *p)
     if (ESP_GetTitleId(&tid) != 0) {
         __OSReturnToMenuForError();
     }
-    buf = OSAllocFromMEM1ArenaLo(0xe0, 0x20);
-    if (!buf) {
+    mem = OSAllocFromMEM1ArenaLo(0xe0, 0x20);
+    buf = mem;
+    if ((unsigned int)mem != zero) {
+    } else {
         __OSReturnToMenuForError();
     }
     memset(buf, 0, 0xe0);
@@ -1445,7 +1450,8 @@ void __OSRelaunchTitle(void *p)
             __OSReturnToMenuForError();
         }
         views = OSAllocFromMEM1ArenaLo((count * 0xd8 + 31) & ~31, 0x20);
-        if (!views) {
+        if ((unsigned int)views != zero) {
+        } else {
             __OSReturnToMenuForError();
         }
         if (ESP_GetTicketViews(tid >> 32, (unsigned int)tid, (int)views, &count) != 0) {
@@ -1465,8 +1471,7 @@ void __OSRelaunchTitle(void *p)
             __OSReturnToMenuForError();
         }
     }
-    boot = OSAllocFromMEM1ArenaLo(0x2000, 0x40);
-    boot = boot + 0xfe0;
+    boot = (unsigned char *)OSAllocFromMEM1ArenaLo(0x2000, 0x40) + 0xfe0;
     memset(boot, 0, 0x2000);
     *(unsigned long long *)(boot + 0x18) = tid;
     boot[0xa] = OSGetAppType();
@@ -1549,6 +1554,103 @@ int __OSLaunchTitle(unsigned int tHi, unsigned int tLo, int ticket)
     }
     return 0;
 }
+
+extern signed char SCGetProductGameRegion(void);
+extern void __DVDResetWithNoSpinup(void);
+extern int OSLaunchNoReturnFlag;
+extern char lbl_805570E8[8];
+extern int ESP_GetTmdView(unsigned long long, void *, unsigned int *);
+extern int __OSCheckCompanyCode(unsigned long long, int);
+extern void fn_803A5938(void *, int, char **);
+void LaunchCommon(unsigned long long title, unsigned int value, char **argv, int check)
+{
+    char *messages = lbl_804BFEA8;
+    unsigned int region;
+    unsigned char *view = 0;
+    OSNandbootInfoHeader *boot;
+    OSStateFlags flags;
+    char name[24];
+    unsigned long long current __attribute__((aligned(32)));
+    unsigned int size __attribute__((aligned(32))) = 0;
+    int valid;
+    if (ESP_InitLib()) __OSReturnToMenuForError();
+    if (ESP_GetTmdView(title, view, &size)) __OSReturnToMenuForError();
+    view = OSAllocFromMEM1ArenaLo((size + 31) & ~31, 64);
+    {
+        unsigned int nullAddress = 0;
+        if ((unsigned int)view == nullAddress) __OSReturnToMenuForError();
+    }
+    if (ESP_GetTmdView(title, view, &size)) __OSReturnToMenuForError();
+    if (!__OSCheckTmdSysVersion(view)) {
+        OSReport(messages + 0x68);
+        __OSReturnToMenuForError();
+    }
+    if (check) {
+        if (!__OSCheckCompanyCode(title, 0)) {
+            OSReport(messages + 0x94);
+            __OSReturnToMenuForError();
+        }
+        region = *(unsigned int *)(view + 0x1a);
+        if (region == 3) valid = 1;
+        else if (region == SCGetProductGameRegion()) valid = 1;
+        else valid = 0;
+        if (!valid) {
+            OSReport(messages + 0xc4);
+            __OSReturnToMenuForError();
+        }
+    }
+    valid = (view[0x32] & 1) ? 1 : 0;
+    if (!valid && __DVDGetCoverStatus() == 2) __DVDResetWithNoSpinup();
+    if (argv || value) {
+        unsigned char *mem = OSAllocFromMEM1ArenaLo(0x2000, 64);
+        int count, i, err;
+        char **args;
+        boot = (OSNandbootInfoHeader *)(mem + 0xfe0);
+        sprintf(name, lbl_805570E8, title);
+        count = 0;
+        if (argv) while (argv[count]) count++;
+        count++;
+        args = OSAllocFromMEM1ArenaLo((count + 1) * 4, 1);
+        args[0] = name;
+        for (i = 1; i < count; i++) args[i] = argv[i - 1];
+        fn_803A5938(mem, count, args);
+        if (__OSInIPL || OSLaunchNoReturnFlag) {
+            current = 0x100000002ULL;
+        } else {
+            err = ESP_InitLib();
+            if (err) {
+                OSReport(messages + 0xf4, err, 0x30f);
+                __OSHotResetForError();
+            }
+            err = ESP_GetTitleId(&current);
+            if (err) {
+                OSReport(messages + 0xf4, err, 0x317);
+                __OSHotResetForError();
+            }
+        }
+        boot->LastTitleId = current;
+        boot->ArgOffset = *(unsigned int *)(mem + 8);
+        boot->LastAppType = OSGetAppType();
+        if (title == 0x100000002ULL) boot->ReturnType = 4;
+        else boot->ReturnType = 2;
+        boot->ArgValue = value;
+        __OSCreateNandbootInfo();
+        __OSWriteNandbootInfo(boot);
+        __OSReadStateFlags(&flags);
+        flags.lastShutdown = 3;
+        if (title == 0x100000002ULL) {
+            flags.lastDiscState = __OSGetDiscState(flags.lastDiscState);
+            flags.menuMode = 2;
+        }
+        __OSWriteStateFlags(&flags);
+    }
+    OSDisableScheduler();
+    __OSShutdownDevices(6);
+    OSEnableScheduler();
+    ((void (*)(unsigned long long))__OSLaunchTitle)(title);
+    __OSLaunchMenu();
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 #pragma peephole on
