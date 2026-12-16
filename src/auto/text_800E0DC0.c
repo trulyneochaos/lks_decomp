@@ -14,4 +14,5 @@ extern float lbl_80559D70;
 extern float lbl_80555688;
 extern float lbl_80559D88;
 typedef struct { float x, y, z; } V3;
+typedef struct { void *vtable; } Hdr;
 int fn_800E0DC0(u8 *self);
