@@ -1384,7 +1384,7 @@ int NANDGetHomeDir(char* path);
 void nandCallback(int result, void* block);
 
 extern int nandGetType(void*, void*, int*, int, int);
-int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block);
+int NANDPrivateGetTypeAsync(void* path, void* type, int callback, void* block);
 
 void nandGetTypeCallback(int result, void* block);
 
